@@ -707,4 +707,983 @@ finite. As their weights are finite, $u_Z$ and $u_V$ are finite, no
 derivation has the weight $\infty$, nothing is masked, and (2) gives (4).
 \end{proof}
 
-%%PART3%%
+% ---------------------------------------------------------------------------
+\subsubsection{Cosets, twisted inertia and invariance}%
+\label{context:app-cosets}\label{context:app-inertia}%
+\label{context:app-invariance}
+
+\begin{lemma}[Cosets]\label{lem:cosets}
+Let $X$ be as in Definition~\ref{def:character}. Choose an object
+$x_\kappa$ in each class $\kappa$ of degree $n$ whose labelled list is a
+variant of $K$, and a frame $\psi_\kappa$ of $x_\kappa$ by $K$, and let
+$H_\kappa := \psi_\kappa^{-1}\, p(\Aut(x_\kappa))\, \psi_\kappa$ be the
+framed image of the group of $\kappa$. Then $F_X(n, K)$ is isomorphic to
+the disjoint union of the sets of cosets $\Aut_{\Rc}(K)/H_\kappa$, on which
+$\Aut_{\Rc}(K)$ acts by multiplication on the left, and
+\begin{leftdisplay}
+  \chi_X(n, K; y) = \sum_\kappa
+    \frac{|C(y)|\, |H_\kappa \cap y^{\Aut_{\Rc}(K)}|}{|H_\kappa|},
+\end{leftdisplay}
+where $C(y)$ is the centraliser of $y$ in $\Aut_{\Rc}(K)$ and
+$y^{\Aut_{\Rc}(K)}$ its conjugacy class.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A pair $(x, \psi)$ with $x$ in the class $\kappa$ lies in the class of the
+pair $(x_\kappa, p(h)\psi)$, for an isomorphism $h \colon x \to x_\kappa$,
+and pairs whose objects lie in distinct classes lie in distinct classes.
+The frames of $x_\kappa$ by $K$ are the $\psi_\kappa a$ for
+$a \in \Aut_{\Rc}(K)$, and $(x_\kappa, \psi_\kappa a)$ and
+$(x_\kappa, \psi_\kappa a')$ lie in one class exactly when
+$\psi_\kappa a' = p(h)\, \psi_\kappa a$ for some $h \in \Aut(x_\kappa)$,
+that is, when $a' a^{-1} \in H_\kappa$. So the classes over $\kappa$ are the
+cosets $H_\kappa a$, on which $y$ acts by
+$H_\kappa a \mapsto H_\kappa a y^{-1}$, and
+$H_\kappa a \mapsto a^{-1} H_\kappa$ carries this action to multiplication
+on the left. A coset $a H$ of a subgroup $H$ is fixed by $y$ exactly when
+$a^{-1} y a \in H$. Each element of $H \cap y^{\Aut_{\Rc}(K)}$ is
+$a^{-1} y a$ for exactly $|C(y)|$ elements $a$, and these elements $a$
+form cosets $aH$; so $y$ fixes $|C(y)|\, |H \cap y^{\Aut_{\Rc}(K)}| / |H|$
+cosets of $H$.
+\end{proof}
+
+Let $X$ be as in Definition~\ref{def:character}, $K$ a labelled list and
+$y \in \Aut_{\Rc}(K)$. The \emph{twisted inertia groupoid}
+$\Lambda_{K,y}(X)$ has as objects the triples $(x, \psi, g)$ of an object
+$x$, a frame $\psi$ of $x$ by $K$ and an automorphism $g$ of $x$ with
+$p(g)\, \psi = \psi y$, as morphisms
+$h \colon (x, \psi, g) \to (x', \psi', g')$ the morphisms
+$h \colon x \to x'$ with $p(h)\, \psi = \psi'$ and $h g = g' h$, and gives
+$(x, \psi, g)$ the degree of $x$. Its cardinality is that of
+Section~\ref{sec:polynomial}. For $K = \emptyconf$ and $y = 1$ it is the
+inertia groupoid $\Lambda X$ of Section~\ref{sec:observations}.
+
+\begin{lemma}\label{lem:inertia}
+Let $X$ be as in Definition~\ref{def:character}, and
+$y \in \Aut_{\Rc}(K)$. For an object $x$, let $\Theta_y(x)$ be the set of
+the pairs $(\psi, g)$ of a frame $\psi$ of $x$ by $K$ and an automorphism
+$g$ of $x$ with $p(g)\, \psi = \psi y$. Then $\Lambda_{K,y}(X)$ is finite
+in each degree, and
+\begin{leftdisplay}
+  \chi_X(n, K; y) = \sum_x \frac{|\Theta_y(x)|}{|\Aut(x)|},
+  \qquad
+  |\Lambda_{K,y}(X)| = \chi_X(K; y),
+\end{leftdisplay}
+the sum running over one object $x$ in each class of degree $n$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $x = x_\kappa$, with the frame $\psi_\kappa$ and the framed image
+$H_\kappa$ of Lemma~\ref{lem:cosets}, and let $N$ be the kernel of $p$ on
+$\Aut(x)$, so that $|H_\kappa| = |\Aut(x)|/|N|$. A frame is
+$\psi_\kappa a$ for one $a \in \Aut_{\Rc}(K)$, and
+$p(g)\, \psi_\kappa a = \psi_\kappa a y$ says that
+$\psi_\kappa^{-1}\, p(g)\, \psi_\kappa = a y a^{-1}$; so for each $a$ with
+$a y a^{-1} \in H_\kappa$ there are $|N|$ elements $g$, and none for the
+others. The elements $a$ with $a y a^{-1} \in H_\kappa$ are $|C(y)|$ for
+each element of $H_\kappa \cap y^{\Aut_{\Rc}(K)}$, so
+$|\Theta_y(x)|/|\Aut(x)| = |C(y)|\, |H_\kappa \cap y^{\Aut_{\Rc}(K)}| /
+|H_\kappa|$, and Lemma~\ref{lem:cosets} gives the first identity. For the
+second, the full subgroupoid of $\Lambda_{K,y}(X)$ on the triples with the
+object $x$ is the groupoid of the action
+$h \cdot (\psi, g) := (p(h)\, \psi, h g h^{-1})$ of $\Aut(x)$ on
+$\Theta_y(x)$, and every triple $(x', \psi', g')$ with an isomorphism
+$h \colon x' \to x$ is isomorphic, by $h$, to
+$(x, p(h)\, \psi', h g' h^{-1})$, which lies in it. So the part of
+$\Lambda_{K,y}(X)$ over the class of $x$ is equivalent to this finite
+action groupoid, whose cardinality is $z^{n(x)}\, |\Theta_y(x)| /
+|\Aut(x)|$ by the orbit--stabiliser theorem; summing over the classes and
+over $n$ gives the finiteness and the second identity.
+\end{proof}
+
+\begin{lemma}\label{lem:character-invariance}
+Let $X$ and $W$ be groupoids over $\Rc$ with degrees, finite in each
+degree.
+\begin{enumerate}
+\item If $(G, a) \colon X \to X'$ is an equivalence over $\Rc$ that keeps
+  degrees, then $\chi_X = \chi_{X'}$. In particular, programmes equivalent
+  over $\Rc$ have the same character.
+\item $\chi_{X + W} = \chi_X + \chi_W$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The map from $F_X(n, K)$ to $F_{X'}(n, K)$ that sends the class of
+$(x, \psi)$ to the class of $(G x, a_x \psi)$ is well defined, since
+$a_{x'}\, p(h)\, \psi = p(G h)\, a_x \psi$ by naturality, and it
+commutes with the actions. It is injective, since $G$ is full: if
+$a_{x'} \psi' = p(k)\, a_x \psi$ for a morphism
+$k \colon G x \to G x'$, then $k = G h$ for a morphism $h \colon x \to x'$,
+and $\psi' = p(h)\, \psi$. It is onto, since $G$ is essentially surjective:
+a pair $(x'', \psi'')$ with an isomorphism $k \colon G x \to x''$ lies in
+the class of $(G x, p(k)^{-1} \psi'')$, the image of the class of
+$(x, a_x^{-1} p(k)^{-1} \psi'')$. Programmes equivalent over $\Rc$ are
+related by such an equivalence (Definition~\ref{def:equivalence}).
+(2) The framed fibre of $X + W$ is the disjoint union of those of
+$X$ and of $W$, with the same actions.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Counts compose}\label{context:app-counts-compose}
+
+\begin{proof}[Proof of Theorem~\ref{thm:counts-compose}]
+Write $Z := \Ext_F(X)$.
+
+\emph{Finiteness.} An object $(b, x)$ of $Z$ has the degree
+$\sum_u n(x_u) \ge |\Lf_b| \ge 1$, as shapes have leaves. If the degree is
+$m$, then $b$ has at most $m$ leaves, filled by objects of degree at most
+$m$, whose lists lie in finitely many classes of variants; the input of
+each leaf is, through its frame, a variant of the list of its object, so by
+local finiteness $b$ lies in one of finitely many classes. A morphism
+$\beta \colon b \to b'$ of shapes lifts to the morphism
+$(\beta, (\mathrm{id}_{x_u})_u)$ from $(b, x)$ to the object $(b', x')$
+with $x'_{\beta_* u} := x_u$ and
+$\omega'_{\beta_* u} := \omega_u\, \polin(\beta_u)^{-1}$. By such a lift
+and a morphism $(\mathrm{id}_b, (h_u)_u)$, $(b, x)$ is isomorphic to an
+object over a chosen shape whose leaves carry chosen objects of the classes
+of $X$, each with one of finitely many frames; and it has finitely many
+automorphisms, as $b$ has and isomorphic objects of $X$ have finitely many
+morphisms between them. So $Z$ is finite in each degree, and
+$\chi_Z(K; y) = |\Lambda_{K,y}(Z)|$ (Lemma~\ref{lem:inertia}).
+
+\emph{Forgetting the objects.} Read $\Sh$ over $\Rc$ by $\polout$; the
+objects $(b, \psi, \beta)$ of $\Lambda_{K,y}(\Sh)$, with
+$\polout(\beta)\, \psi = \psi y$, have finitely many automorphisms. As $Z$
+lies over $\Rc$ by $\polout$, sending $((b, x), \psi, (\beta, \xi))$ to
+$(b, \psi, \beta)$ and $(\alpha, \zeta)$ to $\alpha$ is a functor
+$\pi \colon \Lambda_{K,y}(Z) \to \Lambda_{K,y}(\Sh)$. It lifts morphisms:
+for $\alpha \colon (b, \psi, \beta) \to (b', \psi', \beta')$ and
+$a = ((b, x), \psi, (\beta, \xi))$, let
+$\hat\alpha \colon (b, x) \to (b', x')$ be the lift of $\alpha$ above.
+Then $\hat\alpha\, (\beta, \xi)\, \hat\alpha^{-1}$ is an automorphism of
+$(b', x')$ over $\alpha\beta\alpha^{-1} = \beta'$, so
+$a' := ((b', x'), \psi', \hat\alpha\, (\beta, \xi)\, \hat\alpha^{-1})$ lies
+in $\Lambda_{K,y}(Z)$, and $\hat\alpha \colon a \to a'$ lies over $\alpha$.
+By Lemma~\ref{lem:fibred-cardinality}, $|\Lambda_{K,y}(Z)|$ is the sum of
+$|\pi^{-1}(c)| / |\Aut(c)|$ over one object $c$ in each class of
+$\Lambda_{K,y}(\Sh)$.
+
+\emph{The fibres.} The objects of the fibre over $(b, \psi, \beta)$ are
+the families $(x_u, \omega_u, \xi_u)_{u \in \Lf_b}$ with morphisms
+$\xi_u \colon x_u \to x_{\beta_* u}$ such that
+\begin{leftdisplay}
+  p(\xi_u)\, \omega_u = \omega_{\beta_* u}\, \polin(\beta_u)
+  \qquad (\dagger),
+\end{leftdisplay}
+and as morphisms the families $\zeta_u \colon x_u \to x'_u$ with
+$p(\zeta_u)\, \omega_u = \omega'_u$ and
+$\zeta_{\beta_* u}\, \xi_u = \xi'_u\, \zeta_u$. These conditions relate only
+leaves of one cycle of $\beta$, so the fibre is the product, with degrees
+added, of the groupoids $\mathfrak{F}_c$ of the same data on the leaves of
+each cycle $c = (u_1, \dots, u_l)$, where $u_{l+1} := u_1$. Composing
+$(\dagger)$ along $c$ gives
+$p(g)\, \omega_{u_1} = \omega_{u_1}\, \mathrm{hol}_c(\beta)$ for
+$g := \xi_{u_l} \cdots \xi_{u_1}$; so
+$(x_{u_i}, \omega_{u_i}, \xi_{u_i})_i \mapsto (x_{u_1}, \omega_{u_1}, g)$,
+$\zeta \mapsto \zeta_{u_1}$, is a functor from $\mathfrak{F}_c$ to
+$\Lambda_{\polin(u_1), \mathrm{hol}_c(\beta)}(X)$, and an equivalence. It
+is fully faithful: the conditions force
+$\zeta_{u_{i+1}} = \xi'_{u_i}\, \zeta_{u_i}\, \xi_{u_i}^{-1}$ for $i < l$;
+for any morphism $h$ between two images, these with $\zeta_{u_1} := h$
+satisfy the conditions on frames, by $(\dagger)$ and induction on $i$, and
+the remaining condition, at $u_l$, is $h g = g' h$. It is essentially
+surjective: $(x, \omega, g)$ is the image of the family with every
+$x_{u_i} := x$, $\omega_{u_1} := \omega$,
+$\omega_{u_{i+1}} := \omega_{u_i}\, \polin(\beta_{u_i})^{-1}$ and
+$\xi_{u_i} := \mathrm{id}$ for $i < l$, and $\xi_{u_l} := g$, which
+satisfies $(\dagger)$ at $u_l$ as
+$p(g)\, \omega = \omega\, \mathrm{hol}_c(\beta)$. The objects of a family
+are isomorphic, so the functor divides degrees by $l$; with
+Lemma~\ref{lem:inertia}, and as cardinality is multiplicative on finite
+products,
+\begin{leftdisplay}
+  |\pi^{-1}(b, \psi, \beta)| = f(\beta) := \prod_c
+  \chi_X\bigl(\polin(u_c); \mathrm{hol}_c(\beta)\bigr)(z^{|c|}).
+\end{leftdisplay}
+
+\emph{Assembly.} By transport, the part of $\Lambda_{K,y}(\Sh)$ over the
+class of $b$ is equivalent to the groupoid of the action
+$\alpha \cdot (\psi, \beta) := (\polout(\alpha)\, \psi,
+\alpha\beta\alpha^{-1})$ of $\Aut(b)$ on the set $S_b$ of the pairs with
+$\polout(\beta)\, \psi = \psi y$. The cycles of $\alpha\beta\alpha^{-1}$
+are the $\alpha_* c$, with holonomies conjugate by $\polin(\alpha_{u_1})$,
+so $f$ is constant on orbits, characters being invariant under conjugation
+(Section~\ref{sec:characters}), and by the orbit--stabiliser theorem these
+classes contribute
+\begin{leftdisplay}
+  \frac{1}{|\Aut(b)|} \sum_{(\psi, \beta) \in S_b} f(\beta)
+  = \frac{1}{|\Aut(b)|} \sum_{\beta \in \Aut(b)} N(\beta)\, f(\beta),
+\end{leftdisplay}
+where $N(\beta)$ counts the $\psi \colon K \to \polout(b)$ with
+$\psi^{-1}\, \polout(\beta)\, \psi = y$: they are the $\psi_0 a$ for
+$a \in C(y)$ and any one of them $\psi_0$, which exists exactly when
+$\polout(b) \var K$ and $\beta$ lies over the class of $y$. So $N(\beta)$ is
+$|C(y)|$ or $0$, and summing over the classes of shapes gives the formula;
+in degree $m$ only shapes with at most $m$ leaves, whose inputs are
+variants of the lists of objects of degree at most $m$, contribute:
+finitely many classes, by local finiteness.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Framed fibres compose}\label{context:app-framed}
+
+Let $F$ be a polynomial from $\Rc$ to $\Rc$ and $X$ a groupoid over $\Rc$
+with degrees, finite in each degree, and write $F_X(L)$ for the union of
+the $F_X(n, L)$ over $n$, graded by $n$. A morphism $k \colon L \to L'$ of
+$\Rc$ gives the bijection $k_\sharp \colon F_X(L) \to F_X(L')$ of
+Section~\ref{sec:characters}, the class of $(x, \omega)$ going to that of
+$(x, \omega k^{-1})$. An object $(b, (x_u, \omega_u)_u)$ of $\Ext_F(X)$
+carries at each leaf $u$ a frame $\omega_u$ of $x_u$ by $\polin(u)$, so an
+element $e_u := [(x_u, \omega_u)]$ of $F_X(\polin(u))$; and a morphism
+$(\beta, \xi)$ to $(b', (x'_u, \omega'_u)_u)$ satisfies $(\dagger)$ exactly
+when $p(\xi_u)\, \omega_u\, \polin(\beta_u)^{-1} = \omega'_{\beta_* u}$
+for every $u$. So, for a given $\beta$, morphisms $\xi$ exist exactly when
+$e'_{\beta_* u} = \polin(\beta_u)_\sharp\, e_u$ for every leaf $u$, a
+condition on each leaf separately. Each object is isomorphic, by lifting a
+morphism of shapes, to one over a chosen shape $b$ in each class. Hence the
+classes of the pairs of an object of $\Ext_F(X)$ and a frame $\psi$ of it
+by $K$ are, over the chosen shape $b$, the orbits of $\Aut(b)$ on
+$\Rc(K, \polout(b)) \times \prod_u F_X(\polin(u))$, with $\beta$ sending
+$(\psi, (e_u)_u)$ to
+$(\polout(\beta)\, \psi, (\polin(\beta_u)_\sharp\, e_u)_{\beta_* u})$, and
+$\Aut_{\Rc}(K)$ acts through $\psi$. This involves $X$ only through the
+sets $F_X(L)$, their gradings and the bijections $k_\sharp$, which are
+determined, up to isomorphism, by one $\Aut_{\Rc}(L)$-set $F_X(L)$ for each
+class of variants $L$.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Characters of executions}%
+\label{context:app-characters-executions}
+
+\begin{corollary}[Characters of executions]\label{cor:characters-executions}
+Let $X$ be a groupoid over $\Rc$ with degrees, finite in each degree, $A$
+a set of symbols and $\selr$ a requirement, and give an interaction over
+$X$ the degree $\sum_v n(x_v)$. Then $\Int_{A,\selr}(X)$ is finite in each
+degree, and
+\begin{leftdisplay}
+  \chi_{\Int_{A,\selr}(X)}(K; y) = |C(y)| \sum_{\Gamma}
+  \frac{1}{|\Aut(\Gamma)|} \sum_{(\phi, g)}
+  \prod_{(v_1 \cdots v_l)} \chi_X(K_{v_1}; g_{v_l} \cdots g_{v_1})(z^l),
+\end{leftdisplay}
+where $\Gamma$ runs over one interaction in each class of $\Sh_{A,\selr}$
+with $\res(\Gamma) \var K$, $(\phi, g)$ over the automorphisms of $\Gamma$
+that lie over the class of $y$, $(v_1 \cdots v_l)$ over the cycles of
+$\phi$, with $\phi(v_i) = v_{i+1}$, and $K_{v_1}$ is the labelled list of
+the instance $v_1$. For a programme $X$ finite in each degree, the
+character of $X_A$ is the case $\selr = \Req(X)$, and that of $X^{\cp}_A$
+the case $\selr = \selr_{\cp}$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The polynomial $\Pol_{A,\selr}$ is locally finite. A shape has finitely
+many instances, at least one, and finitely many automorphisms, since the
+hom-sets of $\Rc$ are finite. A shape whose instances carry, through a
+bijection, variants of the lists of a family $(L_1, \ldots, L_m)$ is
+isomorphic, by renaming its instances and by Lemma~\ref{lem:transport}, to
+one with the instances $1, \ldots, m$ carrying the lists $L_i$, which is
+determined by its links, a set of pairs of its finitely many occurrences.
+The leaves of a shape are its instances, with
+$\polin((\phi, g)_v) = g_v$, and $(\phi, g)_*$ is $\phi$, so the holonomy
+of $(\phi, g)$ around a cycle $(v_1 \cdots v_l)$ of $\phi$ is
+$g_{v_l} \cdots g_{v_1}$. Theorem~\ref{thm:counts-compose} gives the
+formula for $\Pol_{A,\selr}(X)$, and Theorem~\ref{thm:representation} and
+Lemma~\ref{lem:character-invariance}(1) carry it to $\Int_{A,\selr}(X)$, as
+the equivalence of Theorem~\ref{thm:representation} keeps the degrees;
+that theorem also gives the last statement.
+\end{proof}
+
+The counts of an execution see less: only the positions that the
+interactions link.
+
+\begin{lemma}[Linked positions]\label{context:lem-linked}
+In the setting of Corollary~\ref{cor:characters-executions}, let $\Gamma$
+be a shape, and, for each instance $v$, $S_v$ the set of the positions of
+its list $K_v$ that are linked in $\Gamma$. The automorphisms of $\Gamma$
+that fix every instance and every linked occurrence form the subgroup
+$\prod_v N_{S_v}$; let $\Aut_{\mathrm{lk}}(\Gamma)$ be the quotient. Then
+the number of classes of $\Int_{A,\selr}(X)$ of degree $n$ over $K$ is the
+coefficient of $z^n$ in
+\begin{leftdisplay}
+  \sum_{\Gamma} \frac{1}{|\Aut_{\mathrm{lk}}(\Gamma)|}
+  \sum_{(\phi, g)} \prod_{(v_1 \cdots v_l)}
+  \chi N_X(K_{v_1}, S_{v_1}; g_{v_l} \cdots g_{v_1})(z^l),
+\end{leftdisplay}
+where $\Gamma$ runs as in Corollary~\ref{cor:characters-executions},
+$(\phi, g)$ over one automorphism of $\Gamma$ in each element of
+$\Aut_{\mathrm{lk}}(\Gamma)$, the holonomy is read in $H_{S_{v_1}}$, and
+$\chi N_X(K, S; y) := \sum_{n} \chi N_X(n, K, S; y)\, z^n$. So the counts
+of the executions of $X$ depend on $X$ only through its characters at the
+sets of linked positions, and its requirement; under completeness on
+$\Sym$ these sets are the sets of literal positions.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:cosets} and Burnside's lemma, the number of classes is
+$\frac{1}{|\Aut_{\Rc}(K)|} \sum_y \chi_{\Int_{A,\selr}(X)}(n, K; y)$. In the
+formula of Corollary~\ref{cor:characters-executions}, the elements $y$ of
+one conjugacy class contribute together $|\Aut_{\Rc}(K)|$ times the sum
+over the automorphisms of $\Gamma$ that lie over that class; so the number
+is the coefficient of $z^n$ in
+$\sum_\Gamma \frac{1}{|\Aut(\Gamma)|} \sum_{(\phi, g)} \prod
+\chi_X(K_{v_1}; g_{v_l} \cdots g_{v_1})(z^l)$, over all the automorphisms
+of $\Gamma$. Replacing each $g_v$ by $g_v u_v$ with $u_v \in N_{S_v}$
+keeps every link, so gives an automorphism with the same action on the
+linked occurrences; and two automorphisms with the same action on them
+differ so, since an automorphism that fixes every linked occurrence fixes
+every instance, an instance of a shape with two or more instances having a
+linked occurrence. So
+$|\Aut(\Gamma)| = |\Aut_{\mathrm{lk}}(\Gamma)| \prod_v |N_{S_v}|$. Along a
+cycle, $g_{v_1}$ carries $S_{v_1}$ onto $S_{v_2}$, so
+$g_{v_1}^{-1} N_{S_{v_2}} g_{v_1} = N_{S_{v_1}}$, and likewise around the
+cycle; so the holonomy of the $g_{v_i} u_{v_i}$ is the holonomy $h$ of the
+$g_{v_i}$ times an element of $N_{S_{v_1}}$, each element arising
+$|N_{S_{v_1}}|^{l - 1}$ times, and the sum over the $u_{v_i}$ of the cycle
+is $|N_{S_{v_1}}|^l$ times $\chi N_X(K_{v_1}, S_{v_1}; h)(z^l)$. The
+cycles are independent, and dividing by $|\Aut(\Gamma)|$ gives the
+formula. Under completeness on $\Sym$ every literal occurrence is required,
+hence linked, and a plain term is never linked.
+\end{proof}
+
+For a programme $W$ that is not finite in each degree, the inclusion and
+exclusion of the proof of Corollary~\ref{cor:factoring}(2) carries the
+lemma to $X + W$: counts beside every context depend on $X$ only through
+its requirement and its characters at the sets of linked positions.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Factoring and the Gassmann obstruction}%
+\label{context:app-factoring}\label{context:app-gassmann}
+
+\begin{proof}[Proof of Corollary~\ref{cor:factoring}]
+(1) By Definition~\ref{def:completion} and
+Proposition~\ref{prop:execution-programme},
+$Y^{(k)} = \Int_{A_k, \selr_k}(Y^{(k-1)} + W^{(k)})$ and
+$\Req(Y^{(k)}) = \selr_k$, with
+$\selr_k := \Req(Y^{(k-1)}) \cup \Req(W^{(k)})$ under structural
+maximality and $\selr_k := \selr_{\cp}$, the set of all literals, under
+completeness (Theorem~\ref{thm:representation}). Induction on $k$, with
+Lemma~\ref{lem:character-invariance}(2) and
+Corollary~\ref{cor:characters-executions}, gives the first statement. By
+Lemma~\ref{lem:cosets}, each class of degree $n$ over $K$ gives one orbit
+of $\Aut_{\Rc}(K)$ on $F_{Y^{(k)}}(n, K)$, and distinct classes give
+distinct orbits; Burnside's lemma gives their number. The residuals are the
+labelled configurations with a nonzero count.
+
+(2) For a set $S$ of classes of $W$, let $W|_S$ be the full subgroupoid of
+$W$ on the objects in the classes of $S$, with the weights, degrees and
+requirement of $W$, a programme. An isomorphism of interactions carries
+each instance to one whose object is isomorphic, so isomorphic interactions
+meet the same classes of $W$, finitely many. The interactions over
+$X + W|_S$ are those over $X + W$ that meet only classes in $S$, accepted
+under the same conditions, as the requirements are the same, with the same
+residuals, degrees and isomorphisms. So, for finite $S$, the number $N_S$
+of the classes of $(X + W|_S)^\gamma_B$ of degree $n$ over $K$ is the sum
+of the numbers $c_{S'}$, for $S' \subseteq S$, of the classes of
+$(X + W)^\gamma_B$ of degree $n$ over $K$ that meet exactly the classes
+$S'$ of $W$, and by inclusion and exclusion
+\begin{leftdisplay}
+  c_S = \sum_{S' \subseteq S} (-1)^{|S \setminus S'|}\, N_{S'}.
+\end{leftdisplay}
+By (1), with the single context $W|_{S'}$, which has finitely many classes
+and so is finite in each degree, each $N_{S'}$ is finite and the same for
+$X$ and $X'$. So is each $c_S$, and so is their sum over the finite sets
+$S$, which is the number of classes of $(X + W)^\gamma_B$ of degree $n$
+over $K$.
+
+(3) A programme is equivalent over $\Rc$ to its skeletal presentations,
+and sums and executions respect equivalence over $\Rc$, carrying each class
+to one with a variant of its residual, its weight, its degree and an
+isomorphic group (Lemma~\ref{staging:lem:maps}); so we may take $W$ to be a
+skeletal presentation, and $X + W$ and $X' + W$ are skeletal presentations
+with the same indices. By Lemma~\ref{lem:orbit-stabiliser}, the
+interactions over them are those over the same presentations with all
+groups made trivial, which have the same indices, labelled lists and
+requirement; so they are the same, accepted under the same conditions,
+with the same residuals. Let $U$ and $U'$ be the presentations of the index
+$j_0$ alone in $X$ and in $X'$, and $V$ that of the other indices, all with
+the requirement of $X$, so that $X = U + V$ and $X' = U' + V$. By
+Lemma~\ref{lem:cosets}, with the frame $\mathrm{id}_L$, the framed images
+of the groups of $U$ and $U'$ are $\rho(G)$ and $\rho'(G')$; when these are
+Gassmann equivalent, the formula of that lemma gives $U$ and $U'$ the same
+character over $L$, hence over its variants, and both characters vanish
+elsewhere. They are finite in each degree, with the same requirement, and
+(2), with the context $V + W$, gives the counts. When
+$w / |G| = w' / |G'|$, the series $\sum_j (w_j / |G_j|)\, z^{n_j} L_j$ of
+$X$ and of $X'$ are equal, and Theorem~\ref{thm:weights}(2) gives the
+weights; with faithful actions and Gassmann equivalent images,
+$|G| = |\rho(G)| = |\rho'(G')| = |G'|$. Under completeness,
+$(X + W)^{\cp} = X^{\cp} + W$, and $X^{\cp}$ and $X'^{\cp}$ again differ
+only at $j_0$. The contextual equivalences are the case $B = \Sym$, with
+$W$ free of $H$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Full abstraction for counts}\label{context:app-full-counts}
+
+Throughout, $U$ is a programme, finite in each degree, whose values are
+literals or plain terms, and whose label at each position with a literal
+value is that value; the labelled lists $L$ below are of the same kind. For
+such a list, $L^\tau$ is the set of its positions whose values are plain
+terms, $L^\ell$ that of the others, and $\mathrm{var}^\ell(L)$ the set of
+the variables of its values at $L^\ell$. Two counts compare a list with its
+instances: a substitution does not decrease the number of occurrences of
+symbols, variables and pairs, and keeps it only if it maps the variables to
+variables or constants; it then does not increase the number of distinct
+variables, and keeps it only if it renames them. So an instance with as
+many occurrences and as many distinct variables is a variant. A list $K$ is
+\emph{strictly more general} than $L$ when $L$, read through some bijection
+of positions, is an instance of $K$ but not a variant of it; along strict
+generality the number of occurrences increases, or stays while the number
+of distinct variables decreases, so it is a strict order on the classes of
+variants.
+
+\emph{Contracted fibres.} Let $K'$ and $L$ be lists, renamed apart, and $N$
+a matching of the values of $K'$ (Definition~\ref{calculus:contraction})
+whose equations are solvable. An \emph{l-map} from $(K', N)$ to $L$ is a
+bijection $\eta$ from the positions of $K'$ outside the pairs of $N$ onto
+those of $L$, mapping the literal positions onto $L^\ell$, such that:
+\begin{enumerate}
+\item[(a)] for each literal position $q$ of $K'$ outside the pairs of $N$,
+  the literals $K'_q$ and $L_{\eta(q)}$ have one symbol and one sign, and
+  the equations of $N$, with the equations between the arguments of the
+  $K'_q$ and of the $L_{\eta(q)}$, have a unifier that fixes
+  $\mathrm{var}^\ell(L)$; let $s_0$ be a most general one;
+\item[(b)] one renaming that is the identity on $\mathrm{var}^\ell(L)$ and
+  maps the other variables outside it carries $K'_q[s_0]$ to
+  $L_{\eta(q)}$, for every $q$ whose value is a plain term, and the label
+  at each such $q$ is a renaming of the label at $\eta(q)$.
+\end{enumerate}
+Two choices of $s_0$ differ by a renaming that fixes
+$\mathrm{var}^\ell(L)$, all of whose variables occur in the values
+$K'_q[s_0] = L_{\eta(q)}$ at literal positions, so (b) does not depend on
+the choice. By (a), $L^\ell$, read through $\eta$, is an instance of the
+contraction $K'/N$ at its literal positions; by (b), the plain terms are
+carried along, up to renaming. The \emph{contracted fibre} $E_U(n, L)$ is
+the set of the classes of the triples $(x, N, \eta)$ of an object $x$ of
+degree $n$, a matching $N$ of $p(x)$ with solvable equations and an l-map
+$\eta$ from $(p(x), N)$ to $L$, where $(x, N, \eta)$ and
+$(x', p(g) N, \eta\, p(g)^{-1})$ lie in one class for every morphism
+$g \colon x \to x'$. An automorphism $w$ of $L$, with the renaming $\pi$,
+carries l-maps to l-maps: $s_0$ followed by $\pi$ on the variables of $K'$
+gives (a) for $w\eta$, and $\pi^{-1}$, the renaming of (b) and $\pi$,
+composed, give (b). So $\Aut_{\Rc}(L)$ acts on $E_U(n, L)$ by
+$w \cdot [x, N, \eta] := [x, N, w\eta]$. For $y \in H_{L^\ell}$, let
+$\chi E_U(n, L; y)$ be the number of the orbits of $N_{L^\ell}$ on
+$E_U(n, L)$ that $y$ fixes; when $L^\tau$ is empty, $N_{L^\ell}$ is
+trivial, and it is the number of the elements that $y$ fixes. Two literal
+positions of $L$ with the values $f^s(t)$ and $f^{\bar s}(t)$, with one
+symbol, opposite signs and one argument, form a \emph{cancelling} pair. Let
+$\mathcal{D}(L)$ be the set of the sets $D$ of disjoint cancelling pairs of
+$L$ such that $L_D$, the list $L$ without the positions of the pairs of
+$D$, has a literal position, and every variable of $\mathrm{var}^\ell(L)$
+that occurs in a value at $L^\tau$ is in $\mathrm{var}^\ell(L_D)$.
+
+\begin{lemma}[Contracted fibres]\label{context:lem-contracted}
+For a list $K'$, let $J(K', L)$ be the set of the pairs $(N, \eta)$ of a
+matching $N$ of $K'$ with solvable equations and an l-map $\eta$ from
+$(K', N)$ to $L$, and, for $a \in \Aut_{\Rc}(K')$ and $y \in H_{L^\ell}$
+with a representative $\hat y$,
+\begin{leftdisplay}
+  j(a, y) := \frac{1}{|N_{L^\ell}|}\, \#\{(N, \eta, u) :
+    (N, \eta) \in J(K', L),\ u \in N_{L^\ell},\ aN = N,\
+    \eta a = \hat y u \eta\}.
+\end{leftdisplay}
+\begin{enumerate}
+\item $j(a, y)$ depends only on the image of $a$ in $H_{K'^\ell}$, and
+  \begin{leftdisplay}
+    \chi E_U(n, L; y) = \sum_{[K']} \frac{1}{|H_{K'^\ell}|}
+      \sum_{a \in H_{K'^\ell}} \chi N_U(n, K', K'^\ell; a)\, j(a, y),
+  \end{leftdisplay}
+  the sum running over the classes of variants $[K']$ of lists.
+\item $J(K', L)$ is empty unless $|K'^\tau| = |L^\tau|$ and either
+  $|K'^\ell| > |L^\ell|$, or $|K'^\ell| = |L^\ell|$ and $K'^\ell$ is
+  strictly more general than $L^\ell$, or $K'$ is a variant of $L$. The
+  term of the class of $L$ is $\chi N_U(n, L, L^\ell; y)$.
+\item If $U$ has semiregular framed images, $\chi E_U(n, L; y) = 0$ unless
+  the group generated by $y$ acts semiregularly on $L^\ell$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Choose a list $K'$ in each class of variants, and a frame
+$\psi_x \colon K' \to p(x)$ of each object $x$ whose list is a variant of
+$K'$. Sending the class of $(x, N, \eta)$ to the orbit of
+$([x, \psi_x], (\psi_x^{-1} N, \eta \psi_x))$ is a bijection, compatible
+with the actions of $\Aut_{\Rc}(L)$, from $E_U(n, L)$ onto the disjoint
+union over the classes $[K']$ of the sets of orbits of
+$G := \Aut_{\Rc}(K')$ on $F_U(n, K') \times J(K', L)$, where $a \in G$ sends
+$([x, \psi], (N, \eta))$ to $([x, \psi a], (a^{-1} N, \eta a))$: another
+frame $\psi a$ gives the same orbit, and the orbit of
+$([x, \psi], (N', \eta'))$ goes back to the class of
+$(x, \psi N', \eta' \psi^{-1})$. An orbit is fixed by
+$w \in \Aut_{\Rc}(L)$ when $w$ moves one of its elements as some $a \in G$
+does, and then each of its elements is so moved by a coset of its
+stabiliser; so the number of the orbits that $w$ fixes is
+$\frac{1}{|G|} \sum_{a \in G} \chi_U(n, K'; a)\, \#\{(N, \eta) \in
+J(K', L) : aN = N,\ \eta a = w \eta\}$, as $a$ and $a^{-1}$ fix the same
+elements of $F_U(n, K')$. Likewise, as $N_{L^\ell}$ is normal, the number of
+its orbits that $y$ fixes is the average over $u \in N_{L^\ell}$ of the
+number of the elements that $\hat y u$ fixes. Together these give the
+formula with the sum over $a \in G$ and the factor $\frac{1}{|G|}$. For
+$a' \in N_{K'^\ell}$, the renaming of $a'$ fixes $\mathrm{var}^\ell(K')$,
+and, taking $s_0$ to move only variables of its equations, the variables
+that it moves are not moved by $s_0$; so it commutes with $s_0$, and by (b),
+for $(N, \eta) \in J(K', L)$, $\eta a' \eta^{-1}$ is an automorphism of $L$
+that fixes $L^\ell$ pointwise. As $a' N = N$,
+$u \mapsto u\, \eta a' \eta^{-1}$ is a bijection from the $u$ counted for
+$a$ onto those counted for $a a'$; so $j(a a', y) = j(a, y)$, and grouping
+the elements $a$ by their images in $H_{K'^\ell} = G/N_{K'^\ell}$ gives the
+formula.
+
+(2) An l-map from $(K', N)$ is a bijection onto the positions of $L$ that
+maps literal positions to literal positions, so $|K'^\tau| = |L^\tau|$ and
+$|K'^\ell| = |L^\ell| + 2|N|$. If $N$ is empty, $L^\ell$, read through
+$\eta$, is the instance of $K'^\ell$ by $s_0$. If it is a variant, the two
+counts show that $s_0$ renames $\mathrm{var}^\ell(K')$ onto
+$\mathrm{var}^\ell(L)$, and with the renaming of (b), which maps the other
+variables outside $\mathrm{var}^\ell(L)$, this is one renaming that carries
+each value of $K'$ to the value at its image by $\eta$; the labels at the
+plain terms are carried to renamings by (b), and the labels at the literals
+are the values. So $\eta$ is a morphism $K' \to L$ of $\Rc$, and
+conversely every morphism $K' \to L$ is an l-map with $N$ empty. For
+$K' = L$, $N$ is empty and $L^\ell$, read through $\eta$, is an instance of
+itself, hence a variant; so $J(L, L) = \{\emptyset\} \times
+\Aut_{\Rc}(L)$. The term of the class of $L$ is then
+$\frac{1}{|\Aut_{\Rc}(L)|\, |N_{L^\ell}|} \sum_{\eta} \sum_a
+\chi_U(n, L; a)\, \#\{u : \eta a \eta^{-1} = \hat y u\}$, and as $\chi_U$
+is constant on conjugacy classes, each $\eta$ contributes
+$\sum_{u} \chi_U(n, L; \hat y u) = |N_{L^\ell}|\, \chi N_U(n, L, L^\ell;
+y)$.
+
+(3) Let $y$ fix the orbit of $[x, N, \eta]$: $\hat y u \eta = \eta\, p(g)$
+for some $u \in N_{L^\ell}$ and some automorphism $g$ of $x$ with
+$p(g) N = N$. If $y^k$ fixes a position $r$ of $L^\ell$, so does
+$(\hat y u)^k$, as $N_{L^\ell}$ fixes $L^\ell$ pointwise; so $p(g^k)$ fixes
+$\eta^{-1}(r)$, and it is the identity, as the framed images are
+semiregular. Then $(\hat y u)^k \eta = \eta$, so $(\hat y u)^k$ fixes every
+position of $L$, and $y^k = 1$.
+\end{proof}
+
+\emph{Readings.} Three kinds of contexts read sums of the $\chi E_U$. Each
+carries the literals $\opp{L_r}$, $r \in L^\ell$, which are the literals of
+$L$ with their signs changed.
+
+\emph{Probes.} When $L^\tau$ is empty, with the values $f_r^{s_r}(t_r)$ at
+its positions $r$, fix a symbol $\sy m$, let $T_L$ be the list of the
+expressions $f_r^{\bar s_r}(t_r)$ and $\sy m(t_r)$, for each $r$, labelled
+by itself, and $L^{\mathrm{m}}$ the list of the terms $\sy m(t_r)$,
+labelled by itself. An automorphism of $L$ carries the value at $r$ to the
+value at its image by one renaming, so it gives the automorphism of $T_L$
+that sends the two expressions of $r$ to those of its image. For a cyclic
+subgroup $C$ of $\Aut_{\Rc}(L)$, the \emph{probe} $T^{L,C}$ is the
+programme with one object, the list $T_L$, weight and degree $1$, the
+requirement that its expressions present, and the group $C$ acting so.
+
+\emph{Ground wheels.} When $L$ is ground and $L^\tau$ is empty, it is, up
+to the order of its positions, distinct literals $\ell_i$ with
+multiplicities $d_i$, and $\Aut_{\Rc}(L) = \prod_i \mathfrak{S}_{d_i}$,
+whose conjugacy classes are the families $\lambda = (\lambda_i)_i$ of
+partitions $\lambda_i$ of $d_i$. For such a $\lambda$, let $a_{l,i}$ be the
+number of parts of $\lambda_i$ equal to $l$, and choose distinct symbols
+$\sy b_l$ and $\sy c_l$ for each $l$ with some $a_{l,i} > 0$. The
+\emph{wheel} $W^\lambda_L$ is the plain programme with, for each such $l$,
+the clause $M_l$ of the literals $\opp{\ell_i}$, $a_{l,i}$ times for each
+$i$, and of the expressions $\sy b_l^+(x)$, $\sy b_l^-(x)$ and
+$\sy c_l(x)$, the last a plain term; its \emph{target} $R^\lambda_L$ is the
+labelled list with, for each such $l$, $l$ positions carrying
+$(\sy c_l(y_l) \mid \sy c_l(x))$, the variables $y_l$ being distinct, and
+$d_\lambda$ is the sum of these $l$. Number the positions of $L$ that carry
+$\ell_i$ as $(l, k, j)$, for the lengths $l$, $k \le a_{l,i}$ and
+$j \in \mathbb{Z}/l$, and let $\mathrm{Rot}_\lambda \le \Aut_{\Rc}(L)$ be
+the group of the permutations $(l, k, j) \mapsto (l, k, j + j_l)$, for
+$(j_l)_l \in \prod_l \mathbb{Z}/l$. A pair of positions $(l, k, j)$ and
+$(l', k', j')$, of any literals, \emph{joins} $M_l$ and $M_{l'}$; a set $D$
+of such pairs \emph{joins the clauses} of $W^\lambda_L$ when each $M_l$ is
+joined, through a chain of pairs of $D$, to some $M_{l'}$ with a position
+$(l', k', j')$ outside the pairs of $D$. Let $\mathcal{D}_\lambda(L)$ be the
+set of the $D \in \mathcal{D}(L)$ that join the clauses of $W^\lambda_L$; it
+contains $\emptyset$, as each $l$ numbers some position, and
+$\mathrm{Rot}_\lambda$, which keeps the length $l$ of each position, maps it
+onto itself.
+
+\emph{Wheels at an element.} Let $L^\ell$ be nonempty, and let
+$y \in H_{L^\ell}$ generate a subgroup of order $h$ that acts semiregularly
+on $L^\ell$. A representative $\hat y$ carries each value at $L^\ell$ to
+the value at its image by a renaming $\nu$ of $\mathrm{var}^\ell(L)$, which
+depends only on $y$; as $\hat y^h$ fixes $L^\ell$ pointwise, $\nu^h$ is the
+identity. Let $o_1, \ldots, o_{|L^\ell|/h}$ be representatives of the
+orbits of $\langle y \rangle$ on $L^\ell$, $V$ the tuple of the variables
+of $\mathrm{var}^\ell(L)$ in a fixed order, $\nu^i V$ the tuple of their
+images under $\nu^i$, $z$ a further variable, and $\sy b$ and $\sy c$ two
+symbols. The \emph{wheel} $W^{L,y}$ is the plain programme with one clause
+\begin{leftdisplay}
+  M := [\opp{L_{o_1}}, \ldots, \opp{L_{o_{|L^\ell|/h}}},\ \sy b^+(V, z),\
+    \sy b^-(\nu^{-1} V, z),\ \sy c(V, z)],
+\end{leftdisplay}
+where $\sy b^+(V, z)$ is the literal whose arguments are the variables of
+$V$ and then $z$, as in Definition~\ref{def:terms}, and likewise; its
+\emph{target} $T_{L,y}$ is the labelled list of the $h$ terms
+$(\sy c(\nu^i V, z) \mid \sy c(V, z))$, $0 \le i < h$, followed by the
+positions $L^\tau$ with their values and labels.
+
+\begin{lemma}[Readings]\label{context:lem-readings}
+Let $L$ be a list with $L^\ell$ nonempty, whose literals are not on $H$,
+and $Q$ one of the following contexts, with the target $T$, the degree $d$
+and the group $C$, where the symbols $\sy b_l$, $\sy c_l$, $\sy b$ and
+$\sy c$ lie outside $H$ and occur neither in $L$ nor in any list of $U$:
+\begin{enumerate}
+\item if $L^\tau$ is empty and either the values of $U$ are literals or the
+  symbol $\sy m$ occurs in no list of $U$, the probe $T^{L,C}$, for a
+  cyclic subgroup $C$ of $\Aut_{\Rc}(L)$, with $T := L^{\mathrm{m}}$ and
+  $d := 1$;
+\item if $L$ is ground and $L^\tau$ is empty, the wheel $W^\lambda_L$, for
+  a conjugacy class $\lambda$ of $\Aut_{\Rc}(L)$, with $T := R^\lambda_L$,
+  $d := d_\lambda$ and $C := \mathrm{Rot}_\lambda$;
+\item the wheel $W^{L,y}$, with $T := T_{L,y}$, $d := h$ and
+  $C := \langle y \rangle$.
+\end{enumerate}
+Let $P(n)$ be the number of the classes of $(U + Q)^{\cp}_{\Sym}$ of degree
+$n + d$ over $T$, and $P_{<}(n)$ the number of those whose instances of $U$
+all have degrees less than $n$. Then
+\begin{leftdisplay}
+  P(n) = P_{<}(n) + \frac{1}{|C|} \sum_{c \in C}\ \sum_{D \in
+    \mathcal{D}_Q(L),\ cD = D} \chi E_U(n, L_D; c|_{L_D}),
+\end{leftdisplay}
+where $\mathcal{D}_Q(L)$ is $\mathcal{D}(L)$ in (1) and (3) and
+$\mathcal{D}_\lambda(L)$ in (2), $c|_{L_D}$ is the element that $c$
+induces on $L_D$, and $P_{<}(n)$ is determined by $Q$ and the characters
+of $U$ at the sets of literal positions in degrees less than $n$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\Gamma$ be an interaction over $U + Q$, accepted on $\Sym$ under
+completeness, of degree $n + d$, with a residual that is a variant of $T$.
+Every occurrence of a literal is required, hence linked, and no plain term
+is linked. In (1), each instance of $T_L$ leaves its $|L|$ terms
+$\sy m(t_r)$ unlinked, and $T$ has $|L|$ terms, all headed by $\sy m$.
+Without an instance of $T_L$, no term of the residual is headed by
+$\sy m$: the residual is then empty if the values of $U$ are literals, and
+otherwise $\sy m$ occurs in no list of $U$, hence in no equation of
+$\Gamma$, and a principal unifier does not introduce it. So $\Gamma$ has
+one instance $u$ of $T_L$, and its terms $\sy m(t_r)$ are the unlinked
+occurrences. In (3), no list of $U$, no value of $L$ and no literal of $M$
+contains $\sy c$, so the terms headed by $\sy c$ in the residual are the
+markers $\sy c(V, z)$ of the instances of $M$, which are therefore $h$.
+Every literal $\sy b^+(V, z)$ is linked to a literal
+$\sy b^-(\nu^{-1} V, z)$, as $\sy b$ occurs nowhere else, and this is a
+permutation $\beta$ of the instances of $M$; the variables $z$ of two
+instances are identified exactly when they lie on one cycle of $\beta$, as
+$z$ occurs in no other literal, and the markers of $T$ share their last
+variable, so $\beta$ is one cycle $u_0 \to u_1 \to \cdots \to u_{h-1}$. A
+link from $u_t$ to $u_{t+1}$ identifies each variable $v$ of $u_{t+1}$
+with the variable $\nu v$ of $u_t$; so, written with the variables of
+$u_0$, $u_t$ carries the literals $\opp{L_{\hat y^t(o_j)}}$ and the marker
+$\sy c(\nu^t V, z)$, and the cycle closes, as $\nu^h$ is the identity. As
+$\langle y \rangle$ acts semiregularly, the cycle carries each
+$\opp{L_r}$, $r \in L^\ell$, once. In (2), likewise, the markers
+$\sy c_l(x)$ give $l$ instances of $M_l$ for each $l$, whose links on
+$\sy b_l$ form one cycle, as the $l$ positions of $R^\lambda_L$ on
+$\sy c_l$ share a variable; numbering the instances along the cycles by
+$j \in \mathbb{Z}/l$, and the occurrences of $\opp{\ell_i}$ in each by
+$k \le a_{l,i}$, the cycles carry each $\opp{L_r}$ once, at the occurrence
+$(l, k, j)$. In all three cases we write $u$ for the probe or the cycles,
+whose other occurrences are markers or linked among themselves, and $u_0$
+for the probe, an instance on each cycle, or $u_0$ itself.
+
+The instances of $U$ have the total degree $n$. If there are several, each
+has a degree less than $n$; these classes are those of degree $n + d$ over
+$T$ of $(U_{<n} + Q)^{\cp}_{\Sym}$, where $U_{<n}$ is the full
+subprogramme of $U$ on its objects of degree less than $n$, as in the proof
+of Corollary~\ref{cor:factoring}(2). It has finitely many classes, so
+Lemma~\ref{context:lem-linked} gives their number $P_{<}(n)$ from $Q$ and
+the characters of $U_{<n}$ at the sets of linked positions, which are the
+sets of literal positions. Otherwise there is one, $x$, and the links of
+$\Gamma$ outside $u$ are a matching $N$ of $p(x)$, with solvable
+equations; a set $D$ of disjoint pairs of positions of $L^\ell$ whose duals
+are linked to each other; and a bijection $\varepsilon$ from the literal
+positions of $x$ outside $N$ onto those of $L^\ell$ outside $D$, whose
+duals they are linked to. By connectedness $\varepsilon$ is not empty. In
+(2), the cycle of the instances of each $M_l$ carries the duals of the
+positions $(l, k, j)$, and it is linked to the rest of $\Gamma$ only through
+$\varepsilon$, at the duals of those outside $D$, and through pairs of $D$;
+so, by connectedness, $D$ joins the clauses of $W^\lambda_L$. Let
+$\theta$ be a principal unifier of $\Gamma$. The residual consists of the
+markers and the plain terms of $x$, under $\theta$. A variant of a list has
+as many occurrences and as many distinct variables; as the markers hold
+every variable of $u_0$, the residual is a variant of $T$ only if $\theta$
+maps the variables of $u_0$ injectively to variables.
+
+Suppose that it does. The duals of a pair of $D$ are complementary, and
+their arguments have one image under $\theta$, which is injective on their
+variables; so the values of the pair have one symbol, opposite signs and
+one argument, and $D$ is a set of cancelling pairs. We may take the
+renaming of the variant to be a renaming $\rho$ with $v[\theta][\rho] = v$
+for the variables $v$ of $u_0$: in (1) and (2) the inverse of $\theta$ on
+them does, and in (3) we compose with a power of the renaming of $\hat y$
+on all the variables of $L$, which carries $T$ onto itself up to the order
+of its positions. Then $s := \theta\rho$ fixes the variables of $u_0$ and
+unifies the equations of $N$ and of $\varepsilon$; every unifier of these
+that fixes $\mathrm{var}^\ell(L_D)$, with the identity on the variables of
+$u_0$, unifies the equations of $\Gamma$, as those of the pairs of $D$ are
+trivial, so it is an instance of $\theta$, hence of $s$. So $s$ is a most
+general one, which gives (a) for $\varepsilon$, and $\rho$ carries the plain
+terms of $x$ under $\theta$ onto $L^\tau$, which gives (b) with the
+identity, the labels being kept. A variable $v \in \mathrm{var}^\ell(L)$
+that is not in $\mathrm{var}^\ell(L_D)$ occurs in $u$ only in markers, in
+literals on $\sy b$ and in duals of pairs of $D$, so $v[\theta]$ occurs in
+no image under $\theta$ of a value of $x$; as $\rho$ carries these images
+onto $L^\tau$, $v$ occurs in no value at $L^\tau$. So
+$D \in \mathcal{D}_Q(L)$, and $\varepsilon$, extended through $\rho$ on the
+plain terms, is an l-map $\eta$ from $(p(x), N)$ to $L_D$. Conversely,
+given $D \in \mathcal{D}_Q(L)$ and $(x, N, \eta)$ with $\eta$ an l-map onto
+$L_D$, linking each literal position $q$ of $x$ outside $N$ to the dual of
+$\eta(q)$ in $u$, the pairs of $N$ to each other and the duals of each pair
+of $D$ to each other gives an interaction that is admissible, complete, as
+every literal is linked, and connected: $x$ is linked to $u$, as $L_D$ has
+a literal position; in (1) and (3), $u$ is one probe or one cycle; in (2),
+as $D$ joins the clauses of $W^\lambda_L$, each cycle is joined, through a
+chain of pairs of $D$, to a cycle that carries the dual of a position
+outside $D$, which is linked to $x$. Identifying the variables of the
+instances of $u$ along the cycles, and then applying $s_0$, is a unifier
+$s$ that fixes the variables of $u_0$; a principal unifier, of which $s$ is
+an instance, therefore maps them injectively to variables, and followed by
+the inverse renaming it is an instance of $s$, as $s_0$ is most general; so
+$s$ is principal. The residual under $s$ is a variant of $T$, through the
+renaming of (b) and the identity on the variables of $u_0$, which is
+injective by the condition on variables in $\mathcal{D}(L)$. In (1) and (2)
+there are no plain terms, and $\eta = \varepsilon$.
+
+An isomorphism of such interactions carries $u$ to $u$, through an element
+$c$ of $C$ (in (2) and (3) a rotation of the cycles, as plain programmes
+have only identities), and $x$ to $x'$, through a morphism $g$; it sends
+$(x, N, D, \eta)$ to $(x', p(g) N, cD, \hat c\, \eta\, p(g)^{-1})$, with
+$\hat c$ a representative of $c$, and every such pair $(g, c)$ gives one.
+Two l-maps with the same restriction to the literal positions differ by an
+element of $N_{L_D^\ell}$, and every such element gives one; so these
+classes are the orbits of $C$ on the union over $D \in \mathcal{D}_Q(L)$ of
+the sets of the orbits of $N_{L_D^\ell}$ on $E_U(n, L_D)$, $c$ carrying the
+part of $D$ to that of $cD$, which lies in $\mathcal{D}_Q(L)$ too, and
+Burnside's lemma gives the formula.
+\end{proof}
+
+The ground wheels read every class function, by an induction on the
+number of cycles.
+
+\begin{lemma}[Rotations]\label{context:lem-rotations}
+Let $L$ be ground with $L^\tau$ empty, and $\lambda$ a conjugacy class of
+$\Aut_{\Rc}(L)$, with $\mathrm{parts}(\lambda)$ parts in all. Every element of
+$\mathrm{Rot}_\lambda$ has at least $\mathrm{parts}(\lambda)$ cycles on the positions of
+$L$, with equality exactly when it lies in the class $\lambda$, and some
+element lies in $\lambda$. Hence two functions $f$ and $f'$ on
+$\Aut_{\Rc}(L)$, constant on conjugacy classes, with
+$\sum_{c \in \mathrm{Rot}_\lambda} f(c) = \sum_{c \in \mathrm{Rot}_\lambda}
+f'(c)$ for every class $\lambda$, are equal.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The element that rotates by $(j_l)_l$ moves the $l$ positions $(l, k, j)$,
+$j \in \mathbb{Z}/l$, of each pair $(k, i)$ in $\gcd(j_l, l)$ cycles of
+length $l / \gcd(j_l, l)$, with $\gcd(0, l) = l$; so it has
+$\sum_{l, i} a_{l,i} \gcd(j_l, l) \ge \sum_{l,i} a_{l,i} = \mathrm{parts}(\lambda)$
+cycles, with equality exactly when every $j_l$ is prime to $l$, and then
+it has, on the positions of each $\ell_i$, $a_{l,i}$ cycles of length $l$:
+it lies in the class $\lambda$, as every $j_l = 1$ shows. The number of
+cycles of an element is the number of parts of its class. So
+$\sum_{c \in \mathrm{Rot}_\lambda} f(c)$ is $e_\lambda f(\lambda)$, with
+$e_\lambda \ge 1$ elements of $\mathrm{Rot}_\lambda$ in $\lambda$, plus
+values of $f$ at classes with more parts than $\lambda$; by induction on
+$|L| - \mathrm{parts}(\lambda)$, starting at the class of the identity, where
+$\mathrm{Rot}_\lambda$ is trivial, $f(\lambda) = f'(\lambda)$ for every
+$\lambda$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Wheels}\label{context:app-wheels}
+
+Let $d \ge 1$, and let $L_d$ and $X^\rho$ be as in
+Section~\ref{sec:characters}. For a partition $\lambda$ of $d$, with $a_l$
+parts equal to $l$, choose distinct symbols $\sy b_l$ and $\sy c_l$, for
+each $l$ with $a_l > 0$, outside $H \cup \{\sy e\}$. The \emph{wheel}
+$W^\lambda$ is the plain programme with one clause
+\begin{leftdisplay}
+  M_l := [\sy e^-(\sy a), \ldots, \sy e^-(\sy a), \sy b_l^+(x),
+  \sy b_l^-(x), \sy c_l^+(x)],
+\end{leftdisplay}
+with $a_l$ literals $\sy e^-(\sy a)$, for each $l$ with $a_l > 0$, and
+$R_\lambda$ is the labelled list with, for each such $l$, $l$ positions
+carrying $(\sy c_l^+(y_l) \mid \sy c_l^+(x))$, the variables $y_l$ being
+distinct. If $\sy e \notin H$, $W^\lambda$ is a plain context for $H$.
+
+\begin{theorem}[Wheels]\label{thm:wheels}
+Let $d \ge 1$, let $H$ be a set of symbols with $\sy e \notin H$ and at
+least $2d$ symbols outside $H \cup \{\sy e\}$, and let $G$ and $G'$ be
+finite groups with homomorphisms $\rho \colon G \to \mathfrak{S}_d$ and
+$\rho' \colon G' \to \mathfrak{S}_d$. The following are equivalent:
+\begin{enumerate}
+\item $\rho(G)$ and $\rho'(G')$ are Gassmann equivalent in
+  $\mathfrak{S}_d$;
+\item $X^\rho \cxc{H} X^{\rho'}$;
+\item $(X^\rho + T)_{\Sym}$ and $(X^{\rho'} + T)_{\Sym}$ have the same
+  counts for every plain context $T$ for $H$;
+\item for every partition $\lambda$ of $d$, $(X^\rho + W^\lambda)_{\Sym}$
+  and $(X^{\rho'} + W^\lambda)_{\Sym}$ have the same number of classes over
+  $R_\lambda$.
+\end{enumerate}
+Moreover $X^\rho \cxs{H} X^{\rho'}$ always, and
+$X^\rho \simeq^H_\mu X^{\rho'}$ exactly when $|G| = |G'|$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The relation $\cxs{H}$, and (1) implies (2), are
+Corollary~\ref{cor:factoring}(3); (2) implies (3), since plain contexts are
+contexts, and (3) implies (4), since each $W^\lambda$ is a plain context
+for $H$, there being at least $2d$ symbols outside $H \cup \{\sy e\}$. If
+$|G| = |G'|$, Corollary~\ref{cor:factoring}(3) gives
+$X^\rho \simeq^H_\mu X^{\rho'}$; conversely, the empty context gives
+$X^\rho$ the series $(1/|G|)\, z\, L_d$.
+
+(4) implies (1). Fix $\lambda$, and let $\tilde W^\lambda$ be $W^\lambda$
+with each marker $\sy c_l^+(x)$ replaced by the plain term $\sy c_l(x)$:
+the ground wheel $W^\lambda_{L_d}$, with the target $R^\lambda_{L_d}$. The
+requirement of $X^\rho + W^\lambda$ is presented by $\sy e^+(\sy a)$ and the
+expressions of $W^\lambda$, so it contains every label of
+$X^\rho + W^\lambda$ but $\sy c_l^+(x)$, as no expression is complementary
+to it; and no link can join an occurrence of $\sy c_l^+(x)$, nor of the
+plain term $\sy c_l(x)$. So an interaction over $X^\rho + W^\lambda$ and
+the same interaction over $X^\rho + \tilde W^\lambda$ have the same links
+and equations, and the same required occurrences, all but the markers,
+relative to $\Req(X^\rho + W^\lambda)$ in the first and under completeness
+in the second; one is accepted on $\Sym$ exactly when the other is, with
+residuals over $R_\lambda$ and over $R^\lambda_{L_d}$ together, and with
+the same isomorphisms. By the markers, as in the proof of
+Lemma~\ref{context:lem-readings}, such an interaction has $l$ instances of
+each $M_l$, hence $d$ occurrences of $\sy e^-(\sy a)$, and so exactly one
+instance of $L_d$, whose $d$ occurrences are required: its degree is
+$1 + d_\lambda$. So the number of classes of $(X^\rho + W^\lambda)_{\Sym}$
+over $R_\lambda$ is the number $P(1)$ of
+Lemma~\ref{context:lem-readings}(2), with $U := X^\rho$, $L := L_d$ and
+$n := 1$, which applies, as the symbols $\sy b_l$ and $\sy c_l$ lie outside
+$H \cup \{\sy e\}$. Here $P_{<}(1) = 0$, as each such class has one instance of $L_d$, of
+degree $1$, and $\mathcal{D}(L_d) = \{\emptyset\}$, as $L_d$ has no
+cancelling pair. A matching of $L_d$ with
+solvable equations is empty, as no two of its literals are complementary,
+and every bijection of the positions of $L_d$ is an l-map from
+$(L_d, \emptyset)$ to $L_d$, its literals being equal and ground, and an
+automorphism of $L_d$ in $\Rc$; so $E_{X^\rho}(1, L_d)$ is the
+framed fibre $F_{X^\rho}(1, L_d)$ and
+\begin{leftdisplay}
+  P(1) = \frac{1}{|\mathrm{Rot}_\lambda|}
+  \sum_{c \in \mathrm{Rot}_\lambda} \chi_{X^\rho}(1, L_d; c).
+\end{leftdisplay}
+If (4) holds, Lemma~\ref{context:lem-rotations} gives
+$\chi_{X^\rho}(1, L_d; \cdot) = \chi_{X^{\rho'}}(1, L_d; \cdot)$. By
+Lemma~\ref{lem:cosets} with the frame $\mathrm{id}_{L_d}$, this character is
+$|C(y)|\, |\rho(G) \cap y^{\mathfrak{S}_d}| / |\rho(G)|$ at $y$; its value
+$d!/|\rho(G)|$ at the identity gives $|\rho(G)| = |\rho'(G')|$, and then
+its values give $|\rho(G) \cap \mathcal{C}| = |\rho'(G') \cap \mathcal{C}|$
+for every conjugacy class $\mathcal{C}$ of $\mathfrak{S}_d$, which is (1).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-counts}]
+Write $Z := X^{\cp}_H$ and $V := Y^{\cp}_H$. Under completeness on $H$
+every occurrence on $H$ is required, so none survives in a residual, and no
+value of $Z$ or of $V$ is a literal on $H$. For $W$ free of $H$,
+$(X + W)^{\cp} = X^{\cp} + W$, and Corollary~\ref{cor:laws}(3), for
+$X^{\cp}$, $H$ and $\Sym$, gives $(X + W)^{\cp}_{\Sym} \simeq
+(Z + W)_{\Sym}$, which is $(Z + W)^{\cp}_{\Sym}$, since
+$\Req(Z) = \Req(X^{\cp})$ is $\selr_{\cp}$, the set of all literals
+(Proposition~\ref{prop:execution-programme}). Likewise for $Y$ and $V$. By
+\textup{(W1)} a position has a literal label exactly when it has a literal
+value, in $Z$ and in $Z'$ alike, so under completeness the same occurrences
+are required, and the labels differ only at required ones; by
+Lemma~\ref{context:lem-required-labels}, as $Z$ and $Z'$ have the same
+groupoid, $(Z + W)^{\cp}_{\Sym}$ and $(Z' + W)^{\cp}_{\Sym}$ have the same
+classes, residuals and degrees, for every programme $W$; when the values
+are literals, $Z' = Z^{\mathrm{v}}$. We write $U := Z'$ and $U' := V'$.
+
+\emph{Sufficiency.} In (1) and (2), if $\chi_{Z^{\mathrm{v}}} =
+\chi_{V^{\mathrm{v}}}$, Corollary~\ref{cor:factoring}(2), under
+completeness, gives $(U + W)^{\cp}_{\Sym}$ and $(U' + W)^{\cp}_{\Sym}$ the
+same counts, refined by degree, for every programme $W$, hence
+$(X + W)^{\cp}_{\Sym}$ and $(Y + W)^{\cp}_{\Sym}$ for every $W$ free of
+$H$, and plain contexts for $H$ are free of $H$. In (3), if the characters
+of $U$ and $U'$ at the literal positions agree, so do those of $U + W$ and
+$U' + W$, characters being additive over sums
+(Lemma~\ref{lem:character-invariance}), and
+Lemma~\ref{context:lem-linked}, with the remark after it, gives the same
+counts beside every $W$. So in (3) the third condition implies the first,
+which implies the second.
+
+\emph{Necessity.} Let the counts agree beside every programme free of $H$
+in (1), and beside every plain context for $H$ in (2) and (3). By
+induction on $n$, let the characters of $U$ and $U'$ at the sets of
+literal positions agree in degrees less than $n$; by
+Lemma~\ref{context:lem-readings}, beside any of its contexts, the numbers
+$P_{<}(n)$ agree. Call a list \emph{relevant} when it is the list of an
+object of $U$ or of $U'$ with some positions removed; the relevant lists
+contain none of the symbols that the probes and wheels below add, and their
+literals are not on $H$.
+
+\emph{Step A: for every relevant list $L$, $\chi E_U(n, L; y) =
+\chi E_{U'}(n, L; y)$ for every $y$}, by induction on $|L^\ell|$. If
+$L^\ell$ is empty, $H_{L^\ell}$ is trivial, and beside the empty context
+the classes of degree $n$ over $L$ are counted by $P_{<}(n)$, as in the
+proof of Lemma~\ref{context:lem-readings}, and, for a single instance $x$,
+by the orbits of $N_{L^\ell} = \Aut_{\Rc}(L)$ on $E_U(n, L)$, with $N$
+covering the literal positions of $x$; so the empty context reads
+$\chi E(n, L; 1)$. Let $L^\ell$ be nonempty. In each reading of
+Lemma~\ref{context:lem-readings}, the terms with $D \ne \emptyset$ are
+values of $\chi E$ at the relevant lists $L_D$, with fewer literal
+positions, which agree, and the sum has the terms of $D = \emptyset$, as
+$\emptyset \in \mathcal{D}_\lambda(L)$ in (2); so the context reads
+$\sum_{c \in C} \chi E(n, L; c)$. A permutation fixes what the group it
+generates fixes, so $\chi E(n, L; c)$ depends only on $\langle c \rangle$.
+In (1), the values of $U$ are literals, so $L^\tau$ is empty, and the
+probes give these sums for every cyclic subgroup $C$ of $\Aut_{\Rc}(L)$;
+grouping the elements of $C$ by the subgroups that they generate, each
+counted by its number of generators, which is at least $1$, an induction on
+$|C|$ gives $\chi E(n, L; c)$ for every $c$. In (3), the wheels give the
+sums for the cyclic subgroups of $H_{L^\ell}$ that act semiregularly on
+$L^\ell$, whose subgroups do too; the same induction gives
+$\chi E(n, L; c)$ whenever $\langle c \rangle$ acts semiregularly, and
+Lemma~\ref{context:lem-contracted}(3), applied to $U$ and to $U'$, which
+have the framed images of $Z$ and of $V$, gives $0$ for the other $c$. In
+(2), $L$ is ground; take for the symbols $\sy b_l$ and $\sy c_l$ of
+$W^\lambda_L$ symbols outside $H$ that occur in no list of $Z$ or of $V$.
+The reading is $\sum_{c \in \mathrm{Rot}_\lambda} \chi E(n, L; c)$, for
+every class $\lambda$, and $\chi E(n, L; \cdot)$, the permutation character
+of $\Aut_{\Rc}(L)$ on $E_U(n, L)$, is constant on conjugacy classes; so
+Lemma~\ref{context:lem-rotations} gives it.
+
+\emph{Step B: the characters of $U$ and $U'$ at the literal positions agree
+in degree $n$.} The lists of the objects of degree $n$ of $U$ and of $U'$
+lie in finitely many classes of variants, and both characters vanish at
+the others. If they differed, take a list $L$ at which they differ with
+$|L^\ell|$ largest, and, among those, one that is minimal for strict
+generality of the literal parts; it exists, as strict generality is a
+strict order. Then the two characters agree at every $K'$ with
+$|K'^\ell| > |L^\ell|$, and at every $K'$ with $|K'^\ell| = |L^\ell|$ and
+$K'^\ell$ strictly more general than $L^\ell$. By
+Lemma~\ref{context:lem-contracted}(1) and (2), $\chi E(n, L; y)$ is
+$\chi N(n, L, L^\ell; y)$ plus terms at such lists $K'$, which agree, the
+numbers $j(a, y)$ not depending on the programme; $L$ is relevant, so by
+Step A $\chi E(n, L; y)$ agrees, and so does $\chi N(n, L, L^\ell; y)$: a
+contradiction.
+
+So the characters of $Z'$ and $V'$ at the literal positions agree in every
+degree. In (1) and (2), where the values are literals, these are the
+characters of $Z^{\mathrm{v}}$ and $V^{\mathrm{v}}$, which is the claim;
+in (3) this is the third condition. When the values are literals, the
+residual of an interaction in Lemma~\ref{context:lem-readings}(3) consists
+of the markers alone, which are therefore $h$ whatever their head; so the
+plain term $(V, z)$ can replace $\sy c(V, z)$ in the wheels, and the symbol
+$\sy c$ is not needed.
+\end{proof}

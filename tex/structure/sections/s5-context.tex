@@ -923,6 +923,21 @@ Let $\gamma$ be a completion.
   $\Req(X) = \Req(X')$. Then for every programme $W$, finite in each degree
   or not, and every set of symbols $B$, $(X + W)^\gamma_B$ and
   $(X' + W)^\gamma_B$ have the same counts, refined by degree.
+\item \emph{The Gassmann obstruction.} Let $X$ and $X'$ be programmes with
+  skeletal presentations that differ only at one index $j_0$: they have the
+  same indices, labelled lists, requirement and degrees, the same weights
+  and groups at the other indices, and at $j_0$ the labelled list $L$ with
+  the groups $G$ and $G'$, acting through
+  $\rho \colon G \to \Aut_{\Rc}(L)$ and $\rho' \colon G' \to \Aut_{\Rc}(L)$,
+  and the weights $w$ and $w'$. Let $W$ be a programme and $B$ a set of
+  symbols. Then $(X + W)^\gamma_B$ and $(X' + W)^\gamma_B$ have the same
+  residuals; the same counts, refined by degree, if $\rho(G)$ and
+  $\rho'(G')$ are Gassmann equivalent in $\Aut_{\Rc}(L)$; and the same
+  weights if $w / |G| = w' / |G'|$, a condition that reads $w = w'$ when
+  the images are Gassmann equivalent and both actions faithful. So
+  $X \cxs{H} X'$ for every set of symbols $H$, $X \cxc{H} X'$ when the
+  images are Gassmann equivalent, and $X \simeq^H_\mu X'$ when
+  $w / |G| = w' / |G'|$.
 \end{enumerate}
 \end{corollary}
 % status: by hand, proof in the paper
@@ -932,8 +947,14 @@ $\Req(X)$, the $W^{(i)}$ and the completion determine, and characters are
 additive and compose; the classes of degree $n$ over $K$ are the orbits of
 $\Aut_{\Rc}(K)$ on the framed fibre, and Burnside's lemma counts them.
 Part~(2) follows from (1) by inclusion and exclusion over the finite sets
-of classes of $W$ that an interaction meets
-(Appendix~\ref{context:app-factoring}). So counts compose through the
+of classes of $W$ that an interaction meets. In (3), the interactions over
+$X + W$ and $X' + W$ are the same, accepted under the same conditions, as
+the groups do not enter acceptance (Lemma~\ref{lem:orbit-stabiliser}); the
+index $j_0$ alone has the same character in $X$ and in $X'$, by
+Lemma~\ref{lem:cosets} with the frame $\mathrm{id}_L$, so that (2) applies
+with the other indices, beside $W$, as the context; and $X$ and $X'$
+present the same series (Theorem~\ref{thm:weights}(2);
+Appendix~\ref{context:app-factoring}). So counts compose through the
 character: two programmes with the same character, and under structural
 maximality the same requirement, have the same counts beside every
 context, and after any number of stages beside contexts finite in each
@@ -944,30 +965,7 @@ that they meet, would be coarser still, and they do not suffice (the record
 contexts cannot separate is a group replaced by one whose framed image is
 Gassmann equivalent.
 
-\begin{remark}[The Gassmann obstruction]\label{rem:gassmann}
-Let $X$ and $X'$ be programmes with skeletal presentations that differ only
-at one index $j_0$: they have the same indices, labelled lists,
-requirement and degrees, the same weights and groups at the other indices,
-and at $j_0$ the labelled list $L$ with the groups $G$ and $G'$, acting
-through $\rho \colon G \to \Aut_{\Rc}(L)$ and
-$\rho' \colon G' \to \Aut_{\Rc}(L)$, and the weights $w$ and $w'$. Let $W$
-be a programme and $B$ a set of symbols. Then
-$\Res((X + W)_B) = \Res((X' + W)_B)$; if $\rho(G)$ and $\rho'(G')$ are
-Gassmann equivalent in $\Aut_{\Rc}(L)$, the two executions have the same
-counts, refined by degree; and if $w / |G| = w' / |G'|$, they have the same
-weights, a condition that reads $w = w'$ when the images are Gassmann
-equivalent and both actions faithful. The same holds under completeness.
-So $X \cxs{H} X'$ for every set of symbols $H$, $X \cxc{H} X'$ when the
-images are Gassmann equivalent, and $X \simeq^H_\mu X'$ when
-$w / |G| = w' / |G'|$. Indeed, the interactions over $X + W$ and $X' + W$
-are the same, accepted under the same conditions
-(Lemma~\ref{lem:orbit-stabiliser}); the index $j_0$ alone has the same
-character in $X$ and in $X'$, by Lemma~\ref{lem:cosets} with the frame
-$\mathrm{id}_L$, so that Corollary~\ref{cor:factoring}(2) applies with the
-other indices, beside $W$, as the context; and $X$ and $X'$ present the
-same series (Theorem~\ref{thm:weights}(2);
-Appendix~\ref{context:app-gassmann}).
-
+\paragraph{Sixteen positions.}\label{context:par-sixteen}
 For $d \ge 1$, let $L_d := [\sy e^+(\sy a), \ldots, \sy e^+(\sy a)]$ have
 $d$ positions, labelled by itself; every permutation of them is an
 automorphism in $\Rc$, so $\Aut_{\Rc}(L_d) = \mathfrak{S}_d$. For a finite
@@ -987,16 +985,17 @@ permutes the $16$ positions in $16/o$ cycles of length $o$, and the
 conjugacy classes of $\mathfrak{S}_{16}$ are the cycle types; so $\rho(G)$
 and $\rho'(G')$ meet the classes of the cycle types $1^{16}$, $2^8$ and
 $4^4$ in $1$, $3$ and $12$ elements and no other class, and they are
-Gassmann equivalent. The actions are faithful, so $X^\rho \cxs{H}
-X^{\rho'}$, $X^\rho \cxc{H} X^{\rho'}$ and $X^\rho \simeq^H_\mu X^{\rho'}$
+Gassmann equivalent. The actions are faithful, so by Corollary~\ref{cor:factoring}(3),
+$X^\rho \cxs{H} X^{\rho'}$, $X^\rho \cxc{H} X^{\rho'}$ and $X^\rho \simeq^H_\mu X^{\rho'}$
 for every $H$. Yet $X^\rho \not\simeq X^{\rho'}$: an equivalence over $\Rc$
 would give an isomorphism between the automorphism groups of the two
 objects, $G$ and $G'$, and $G$ is commutative while $G'$ is not. As each is
 equivalent to its own residual programme on $H$, a fully abstract
 equivalence must identify them. With weights $w$ and $w'$ in place of $1$,
 the empty context gives the series $(w/16)\, z\, L_{16}$ and
-$(w'/16)\, z\, L_{16}$, so the condition on the weights cannot be dropped.
-\end{remark}
+$(w'/16)\, z\, L_{16}$, so the condition on the weights in Corollary~\ref{cor:factoring}(3)
+cannot be dropped.
+
 
 The obstruction is not a failure of composition: the framed fibres of
 $\Ext_F(X)$, as sets with an action, are determined by those of $X$
@@ -1016,7 +1015,7 @@ that labels, requirements and groups suffice, not that they are needed.
 programmes themselves, that holds exactly when no context tells them
 apart. Equivalence over $\Rc$ is not one: it keeps the requirement, and
 replacing the requirement by a pruning changes no observation
-(Lemma~\ref{lem:pruning}); and by Remark~\ref{rem:gassmann} contexts see the
+(Lemma~\ref{lem:pruning}); and by Corollary~\ref{cor:factoring}(3) contexts see the
 group of a clause, through residuals and counts, only up to Gassmann
 equivalence of its framed image, and through weights only in the ratio
 $w/|G|$. Plain contexts already see the Gassmann class: on the programmes
