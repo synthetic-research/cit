@@ -74,6 +74,7 @@ import TranscendentalSyntax.Width.Chains.PathClosure
 import TranscendentalSyntax.Width.BinaryClauses.Size
 import TranscendentalSyntax.Width.Patterns.FiniteSupport
 import TranscendentalSyntax.Width.Patterns.ProbeShape
+import TranscendentalSyntax.Width.Scanner.Classes
 import TranscendentalSyntax.Width.Scanner.Conservation
 import TranscendentalSyntax.Width.Scanner.Execution
 import TranscendentalSyntax.Width.Scanner.Observational
