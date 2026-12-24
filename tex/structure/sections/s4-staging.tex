@@ -149,10 +149,13 @@ $N_v$ of each $C_v$. Then
 % status: Lean Contraction.ContractionSystem.contract_prod, with
 % Contraction.ContractionSystem.prod, Contraction.ContractionSystem.prodOpt,
 % Contraction.ContractionSystem.sigmaPairs and
-% Contraction.ContractionSystem.sigmaUnmatchedEquiv, at main b3147621. There
+% Contraction.ContractionSystem.sigmaUnmatchedEquiv, at main 14a91df5. There
 % the product is formed along a list of the indices, each once, bracketed to
-% the right, as the paragraph above allows, and every order of the indices
-% gives it (Contraction.ContractionSystem.prod_eq_listProd); a product of
+% the right, as the paragraph above allows, and closed by the unit, which the
+% right unit law removes (Contraction.ContractionSystem.transport_mul_one), so
+% that one index gives C_v (Contraction.ContractionSystem.prod_unique); every
+% order of the indices gives the same product
+% (Contraction.ContractionSystem.prod_eq_listProd); a product of
 % contractions is undefined when one of them is; and the positions outside
 % the union of the N_v form a subtype, which the bijection that keeps tags
 % and positions identifies with the tagged positions outside the N_v. The

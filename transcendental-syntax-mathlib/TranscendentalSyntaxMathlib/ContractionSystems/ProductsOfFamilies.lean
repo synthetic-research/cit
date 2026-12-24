@@ -18,10 +18,15 @@ each position `r`; it does not depend on the order and the bracketing.
   `ListPos.tag` gives each of its positions its tag and its position.
 * `prod`: Paper I's `∏_v C_v` on `Σ v, S_v`, the product along a chosen list of the indices,
   each once, transported along the tags.
+* `transport_mul_one`, `prod_unique`: the unit `∅` that closes the list is removed by the right
+  unit law, `C ∅ = C` up to `S ⊔ ∅ = S`, which follows from commutativity and the left unit law;
+  so for one index `v` the product is `C_v`, transported along `r ↦ (v, r)`.
 * `prod_eq_listProd`: the order does not matter: the product along any list of the indices, each
   once, transported along the tags, is `prod`. Two orders are related by the bijections that move
   the tags (`exists_tagEquiv_perm`), as Paper I argues. The bracketing is fixed to the right,
   which Paper I allows; its independence of the bracketing is not needed here.
+* `isMatching_prod_sigmaPairs`: `⊔_v N_v` is a matching of `∏_v C_v` when each `N_v` is a
+  matching of `C_v`.
 * **Lemma 4.3** (`contract_prod`): in a contraction system with (C2), (C3) and (C4), for a finite
   family of configurations `C_v` with a matching `N_v` of each, `(∏_v C_v) / ⊔_v N_v` is
   `∏_v (C_v / N_v)`, an equality of partial maps. `⊔_v N_v` is `sigmaPairs N`, the pairs of the
@@ -33,6 +38,9 @@ each position `r`; it does not depend on the order and the bracketing.
   (`exists_contract_listProd`): each step is `contract_cons`, which is (C4)
   (`contract_stagedUnion`), then (C3), then (C3) in the second factor (`contract_mul_inr`),
   which follows from (C2), (C3) and commutativity, as Paper I says after the axioms.
+
+Paper II's lemma for two factors, in the linear contraction systems of its Definition 3.1, is
+`contract_mul_union` in `TranscendentalSyntaxMathlib/ContractionSystems/ContractionOfProducts.lean`.
 
 No package or core declaration is used beyond
 `TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`.
@@ -137,21 +145,32 @@ def listProd (C : ∀ v, Conf (S v)) : ∀ l : List V, Conf (ListPos S l)
   | [] => K.one
   | v :: l => K.mul (C v) (listProd C l)
 
-/-- A list of the elements of a finite type, each once. -/
-noncomputable def enum (V : Type u) [Finite V] : List V :=
+/-- **The right unit law** `C ∅ = C`, transported along `S ⊔ ∅ = S`, from commutativity and the
+left unit law. It removes the unit that closes `listProd`. -/
+theorem transport_mul_one {T : Type u} [Finite T] (C : Conf T) :
+    K.transport (Equiv.sumEmpty T PEmpty) (K.mul C K.one) = C := by
+  rw [← K.mul_comm K.one C, ← K.transport_trans]
+  refine (K.transport_congr (Equiv.ext fun r => ?_) _).trans (K.one_mul C)
+  rcases r with r | r
+  · exact r.elim
+  · rfl
+
+/-- The order of the factors of `prod`: a list of the elements of a finite type, each once. -/
+noncomputable def productOrder (V : Type u) [Finite V] : List V :=
   @Finset.toList V (@Finset.univ V (Fintype.ofFinite V))
 
-theorem enum_nodup (V : Type u) [Finite V] : (enum V).Nodup :=
+theorem productOrder_nodup (V : Type u) [Finite V] : (productOrder V).Nodup :=
   Finset.nodup_toList _
 
-theorem mem_enum {V : Type u} [Finite V] (v : V) : v ∈ enum V :=
+theorem mem_productOrder {V : Type u} [Finite V] (v : V) : v ∈ productOrder V :=
   Finset.mem_toList.2 (@Finset.mem_univ V (Fintype.ofFinite V) v)
 
 /-- **The product of a finite family** `∏_v C_v`, on the positions `Σ v, S v`: the product along
 a list of the indices, each once, transported along the bijection that keeps tags and
 positions. For no index it is the unit `∅`, transported. -/
 noncomputable def prod [Finite V] (C : ∀ v, Conf (S v)) : Conf (Σ v, S v) :=
-  K.transport (ListPos.tagEquiv S (enum V) (enum_nodup V) mem_enum) (K.listProd S C (enum V))
+  K.transport (ListPos.tagEquiv S (productOrder V) (productOrder_nodup V) mem_productOrder)
+    (K.listProd S C (productOrder V))
 
 variable [∀ v, Finite (S v)]
 
@@ -196,11 +215,24 @@ the product along any list of the indices, each once, transported along the tags
 theorem prod_eq_listProd [Finite V] (C : ∀ v, Conf (S v)) (l : List V) (h₁ : l.Nodup)
     (h₂ : ∀ v, v ∈ l) :
     K.prod S C = K.transport (ListPos.tagEquiv S l h₁ h₂) (K.listProd S C l) := by
-  have hp : (enum V).Perm l :=
-    (List.perm_ext_iff_of_nodup (enum_nodup V) h₁).2 fun v => ⟨fun _ => h₂ v, fun _ => mem_enum v⟩
+  have hp : (productOrder V).Perm l :=
+    (List.perm_ext_iff_of_nodup (productOrder_nodup V) h₁).2 fun v =>
+      ⟨fun _ => h₂ v, fun _ => mem_productOrder v⟩
   obtain ⟨π, hπ, hC⟩ := K.exists_tagEquiv_perm S C hp
   rw [prod, ← hC, ← K.transport_trans]
   exact K.transport_congr (Equiv.ext fun p => (hπ p).symm) _
+
+/-- **One factor**: for one index `v`, `∏_v C_v` is `C_v`, transported along `r ↦ (v, r)`; the
+unit that closes the list is removed by the right unit law (`transport_mul_one`). -/
+theorem prod_unique [Unique V] (C : ∀ v, Conf (S v)) :
+    K.prod S C = K.transport (Equiv.uniqueSigma S).symm (C default) := by
+  rw [K.prod_eq_listProd S C [default] (List.nodup_singleton _)
+    (fun v => List.mem_singleton.2 (Unique.eq_default v)), listProd, listProd]
+  conv_rhs => rw [← K.transport_mul_one (C default), ← K.transport_trans]
+  refine K.transport_congr (Equiv.ext fun r => ?_) _
+  rcases r with r | r
+  · rfl
+  · exact r.elim
 
 end Products
 
@@ -247,12 +279,12 @@ theorem transport_prod [Finite V] [Finite V'] [∀ v, Finite (S v)] [∀ v', Fin
     (s : ∀ v, S v ≃ S' (φ v)) (C : ∀ v, Conf (S v)) (C' : ∀ v', Conf (S' v'))
     (hC : ∀ v, K.transport (s v) (C v) = C' (φ v)) :
     K.transport (Equiv.sigmaCongr φ s) (K.prod S C) = K.prod S' C' := by
-  have h₁ : ((enum V).map φ).Nodup := (enum_nodup V).map φ.injective
-  have h₂ : ∀ v', v' ∈ (enum V).map φ := fun v' =>
-    List.mem_map.2 ⟨φ.symm v', mem_enum _, φ.apply_symm_apply v'⟩
-  rw [K.prod_eq_listProd S' C' ((enum V).map φ) h₁ h₂, prod,
-    ← K.listProd_mapEquiv φ s C C' hC (enum V), ← K.transport_trans, ← K.transport_trans]
-  exact K.transport_congr (Equiv.ext fun p => (ListPos.tag_mapEquiv φ s (enum V) p).symm) _
+  have h₁ : ((productOrder V).map φ).Nodup := (productOrder_nodup V).map φ.injective
+  have h₂ : ∀ v', v' ∈ (productOrder V).map φ := fun v' =>
+    List.mem_map.2 ⟨φ.symm v', mem_productOrder _, φ.apply_symm_apply v'⟩
+  rw [K.prod_eq_listProd S' C' ((productOrder V).map φ) h₁ h₂, prod,
+    ← K.listProd_mapEquiv φ s C C' hC (productOrder V), ← K.transport_trans, ← K.transport_trans]
+  exact K.transport_congr (Equiv.ext fun p => (ListPos.tag_mapEquiv φ s (productOrder V) p).symm) _
 
 end Naturality
 
@@ -304,7 +336,7 @@ variable {J : Type u} {V : J → Type u} {S : (Σ j, V j) → Type u}
 list of `V j`. -/
 noncomputable def sigmaList [∀ j, Finite (V j)] : List J → List (Σ j, V j)
   | [] => []
-  | j :: l => (enum (V j)).map (Sigma.mk j) ++ sigmaList l
+  | j :: l => (productOrder (V j)).map (Sigma.mk j) ++ sigmaList l
 
 theorem mem_sigmaList [∀ j, Finite (V j)] {x : Σ j, V j} :
     ∀ {l : List J}, x ∈ sigmaList l ↔ x.1 ∈ l
@@ -318,7 +350,7 @@ theorem mem_sigmaList [∀ j, Finite (V j)] {x : Σ j, V j} :
     · rintro (h | h)
       · obtain ⟨j', v⟩ := x
         obtain rfl : j' = j := h
-        exact Or.inl ⟨v, mem_enum v, rfl⟩
+        exact Or.inl ⟨v, mem_productOrder v, rfl⟩
       · exact Or.inr h
 
 theorem nodup_sigmaList [∀ j, Finite (V j)] :
@@ -326,7 +358,7 @@ theorem nodup_sigmaList [∀ j, Finite (V j)] :
   | [], _ => List.nodup_nil
   | j :: l, hl => by
     obtain ⟨hj, hl'⟩ := List.nodup_cons.1 hl
-    refine List.nodup_append.2 ⟨(enum_nodup (V j)).map sigma_mk_injective,
+    refine List.nodup_append.2 ⟨(productOrder_nodup (V j)).map sigma_mk_injective,
       nodup_sigmaList hl', fun a ha b hb hab => hj ?_⟩
     obtain ⟨v, _, rfl⟩ := List.mem_map.1 ha
     subst hab
@@ -338,10 +370,11 @@ along `l` of the products of the `V j` against the product along the pairs `(j, 
 noncomputable def ListPos.sigmaEquiv [∀ j, Finite (V j)] :
     ∀ l : List J, ListPos (fun j => Σ v, S ⟨j, v⟩) l ≃ ListPos S (sigmaList l)
   | [] => Equiv.refl _
-  | j :: l => (((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (enum (V j)) (enum_nodup _)
-      mem_enum).symm.trans (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
-        (enum (V j)))).sumCongr (ListPos.sigmaEquiv l)).trans
-      (ListPos.appendEquiv ((enum (V j)).map (Sigma.mk j)) (sigmaList l))
+  | j :: l => (((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (productOrder (V j))
+      (productOrder_nodup _) mem_productOrder).symm.trans
+        (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+          (productOrder (V j)))).sumCongr (ListPos.sigmaEquiv l)).trans
+      (ListPos.appendEquiv ((productOrder (V j)).map (Sigma.mk j)) (sigmaList l))
 
 theorem ListPos.tag_sigmaEquiv [∀ j, Finite (V j)] :
     ∀ (l : List J) (p : ListPos (fun j => Σ v, S ⟨j, v⟩) l),
@@ -349,15 +382,15 @@ theorem ListPos.tag_sigmaEquiv [∀ j, Finite (V j)] :
         ⟨⟨(ListPos.tag _ l p).1, (ListPos.tag _ l p).2.1⟩, (ListPos.tag _ l p).2.2⟩
   | [], p => PEmpty.elim p
   | j :: l, .inl x => by
-    have e₁ := ListPos.tag_appendEquiv_inl ((enum (V j)).map (Sigma.mk j)) (sigmaList l)
-      (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩)) (enum (V j))
-        ((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (enum (V j)) (enum_nodup _) mem_enum).symm x))
-    have e₂ := ListPos.tag_mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩)) (enum (V j))
-      ((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (enum (V j)) (enum_nodup _) mem_enum).symm x)
-    have e₃ : ListPos.tag (fun v => S ⟨j, v⟩) (enum (V j))
-        ((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (enum (V j)) (enum_nodup _) mem_enum).symm x) =
-          x :=
-      (ListPos.tagEquiv (fun v => S ⟨j, v⟩) (enum (V j)) (enum_nodup _) mem_enum).apply_symm_apply x
+    set e := ListPos.tagEquiv (fun v => S ⟨j, v⟩) (productOrder (V j))
+      (productOrder_nodup _) mem_productOrder
+    have e₁ := ListPos.tag_appendEquiv_inl ((productOrder (V j)).map (Sigma.mk j))
+      (sigmaList l) (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+        (productOrder (V j)) (e.symm x))
+    have e₂ := ListPos.tag_mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+      (productOrder (V j)) (e.symm x)
+    have e₃ : ListPos.tag (fun v => S ⟨j, v⟩) (productOrder (V j)) (e.symm x) = x :=
+      e.apply_symm_apply x
     refine e₁.trans (e₂.trans ?_)
     rw [e₃]
     rfl
@@ -371,18 +404,20 @@ theorem listProd_sigmaList [∀ j, Finite (V j)] [∀ x, Finite (S x)] (C : ∀ 
   | [] => (K.transport_refl _).symm
   | j :: l => by
     have h := listProd_sigmaList C l
-    have h₁ : K.listProd S C ((enum (V j)).map (Sigma.mk j)) =
-        K.transport ((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (enum (V j)) (enum_nodup _)
-          mem_enum).symm.trans (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
-            (enum (V j)))) (K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩) := by
+    have h₁ : K.listProd S C ((productOrder (V j)).map (Sigma.mk j)) =
+        K.transport ((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (productOrder (V j))
+          (productOrder_nodup _) mem_productOrder).symm.trans
+            (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+              (productOrder (V j)))) (K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩) := by
       rw [K.transport_trans, prod, K.transport_symm_transport,
         K.listProd_mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩)) _ C
           (fun v => K.transport_refl _)]
-    have key : K.listProd S C ((enum (V j)).map (Sigma.mk j) ++ sigmaList l) =
-        K.transport ((((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (enum (V j)) (enum_nodup _)
-          mem_enum).symm.trans (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
-            (enum (V j)))).sumCongr (ListPos.sigmaEquiv S l)).trans
-          (ListPos.appendEquiv ((enum (V j)).map (Sigma.mk j)) (sigmaList l)))
+    have key : K.listProd S C ((productOrder (V j)).map (Sigma.mk j) ++ sigmaList l) =
+        K.transport ((((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (productOrder (V j))
+          (productOrder_nodup _) mem_productOrder).symm.trans
+            (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+              (productOrder (V j)))).sumCongr (ListPos.sigmaEquiv S l)).trans
+          (ListPos.appendEquiv ((productOrder (V j)).map (Sigma.mk j)) (sigmaList l)))
           (K.mul (K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩)
             (K.listProd (fun j => Σ v, S ⟨j, v⟩)
               (fun j => K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩) l)) := by
@@ -394,11 +429,11 @@ theorem listProd_sigmaList [∀ j, Finite (V j)] [∀ x, Finite (S x)] (C : ∀ 
 theorem prod_sigma [Finite J] [∀ j, Finite (V j)] [∀ x, Finite (S x)] (C : ∀ x, Conf (S x)) :
     K.transport (Equiv.sigmaAssoc fun j v => S ⟨j, v⟩) (K.prod S C) =
       K.prod (fun j => Σ v, S ⟨j, v⟩) fun j => K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩ := by
-  rw [K.prod_eq_listProd S C (sigmaList (enum J)) (nodup_sigmaList (enum_nodup J))
-    (fun x => mem_sigmaList.2 (mem_enum x.1)), K.listProd_sigmaList C (enum J),
+  rw [K.prod_eq_listProd S C (sigmaList (productOrder J)) (nodup_sigmaList (productOrder_nodup J))
+    (fun x => mem_sigmaList.2 (mem_productOrder x.1)), K.listProd_sigmaList C (productOrder J),
     ← K.transport_trans, ← K.transport_trans, prod]
   refine K.transport_congr (Equiv.ext fun p => ?_) _
-  exact congrArg (Equiv.sigmaAssoc fun j v => S ⟨j, v⟩) (ListPos.tag_sigmaEquiv (enum J) p)
+  exact congrArg (Equiv.sigmaAssoc fun j v => S ⟨j, v⟩) (ListPos.tag_sigmaEquiv (productOrder J) p)
 
 end Sigma
 
@@ -408,9 +443,11 @@ section Matchings
 
 variable {K}
 
-/-- Pairs of `T`, read in `S ⊔ T` through the second tag. -/
-def inrEmb (S T : Type u) : Sym2 T ↪ Sym2 (S ⊕ T) :=
-  ⟨Sym2.map Sum.inr, Sym2.map.injective Sum.inr_injective⟩
+/-- The pairs of a set `M` of pairs of `T`, read in `S ⊕ T` through the second tag, as
+`Unmatched.inl` reads pairs through the first. -/
+def _root_.Contraction.Unmatched.inr (S : Type u) {T : Type u} (M : Finset (Sym2 T)) :
+    Finset (Sym2 (S ⊕ T)) :=
+  M.map ⟨Sym2.map Sum.inr, Sym2.map.injective Sum.inr_injective⟩
 
 /-- `N ∪ N'.map (lift N)`, for pairs `N'` of positions outside `⋃ N`. It is stated once for
 every `S`, so that its decidable equality on pairs is the one of (C4). -/
@@ -426,14 +463,14 @@ theorem mem_stagedUnion {S : Type u} {N : Finset (Sym2 S)} {N' : Finset (Sym2 (U
 the first factor. -/
 noncomputable abbrev secondPairs {S T : Type u} (N : Finset (Sym2 S)) (M : Finset (Sym2 T)) :
     Finset (Sym2 (Unmatched (Unmatched.inl T N))) :=
-  (M.map (inrEmb (Unmatched N) T)).map (sym2Equiv (Unmatched.inlEquiv T N)).toEmbedding
+  (Unmatched.inr (Unmatched N) M).map (sym2Equiv (Unmatched.inlEquiv T N)).toEmbedding
 
 theorem lift_secondPairs {S T : Type u} (N : Finset (Sym2 S)) (M : Finset (Sym2 T)) :
-    (secondPairs N M).map (Unmatched.lift (Unmatched.inl T N)) = M.map (inrEmb S T) := by
-  rw [secondPairs, Finset.map_map, Finset.map_map]
+    (secondPairs N M).map (Unmatched.lift (Unmatched.inl T N)) = Unmatched.inr S M := by
+  rw [secondPairs, Unmatched.inr, Unmatched.inr, Finset.map_map, Finset.map_map]
   congr 1
   refine Function.Embedding.ext fun t => ?_
-  simp only [Function.Embedding.trans_apply, sym2Equiv_apply, Unmatched.lift_apply, inrEmb,
+  simp only [Function.Embedding.trans_apply, sym2Equiv_apply, Unmatched.lift_apply,
     Function.Embedding.coeFn_mk, Sym2.map_map]
   rfl
 
@@ -455,7 +492,7 @@ theorem IsMatching.inl {S T : Type u} [Finite S] [Finite T] {C : Conf S} (P : Co
 
 theorem IsMatching.inr {S T : Type u} [Finite S] [Finite T] (D : Conf S) {P : Conf T}
     {M : Finset (Sym2 T)} (h : K.IsMatching P M) :
-    K.IsMatching (K.mul D P) (M.map (inrEmb S T)) := by
+    K.IsMatching (K.mul D P) (Unmatched.inr S M) := by
   refine ⟨fun t ht => ?_, fun t ht t' ht' hne a ha ha' => ?_⟩
   · obtain ⟨t₀, ht₀, rfl⟩ := Finset.mem_map.1 ht
     obtain ⟨a, b, hab, rfl, hc⟩ := h.1 t₀ ht₀
@@ -467,6 +504,25 @@ theorem IsMatching.inr {S T : Type u} [Finite S] [Finite T] (D : Conf S) {P : Co
     obtain ⟨a₀, ha₀, rfl⟩ := Sym2.mem_map.1 ha
     obtain ⟨a₀', ha₀', e⟩ := Sym2.mem_map.1 ha'
     rw [Sum.inr_injective e] at ha₀'
+    exact h.2 t₀ ht₀ t₀' ht₀' (fun e' => hne (by rw [e'])) a₀ ha₀ ha₀'
+
+/-- A matching, transported along a bijection, is a matching of the transported configuration. -/
+theorem IsMatching.transport {S S' : Type u} [Finite S] {C : Conf S} {N : Finset (Sym2 S)}
+    (s : S ≃ S') (h : K.IsMatching C N) :
+    K.IsMatching (K.transport s C) (N.map (sym2Equiv s).toEmbedding) := by
+  have hs : ∀ a, K.typ (K.transport s C) (s a) = K.typ C a := fun a => by
+    rw [K.typ_transport]
+    simp
+  refine ⟨fun t ht => ?_, fun t ht t' ht' hne a ha ha' => ?_⟩
+  · obtain ⟨t₀, ht₀, rfl⟩ := Finset.mem_map.1 ht
+    obtain ⟨a, b, hab, rfl, hc⟩ := h.1 t₀ ht₀
+    refine ⟨s a, s b, fun e => hab (s.injective e), rfl, ?_⟩
+    rwa [hs, hs]
+  · obtain ⟨t₀, ht₀, rfl⟩ := Finset.mem_map.1 ht
+    obtain ⟨t₀', ht₀', rfl⟩ := Finset.mem_map.1 ht'
+    obtain ⟨a₀, ha₀, rfl⟩ := Sym2.mem_map.1 ha
+    obtain ⟨a₀', ha₀', e⟩ := Sym2.mem_map.1 ha'
+    rw [s.injective e] at ha₀'
     exact h.2 t₀ ht₀ t₀' ht₀' (fun e' => hne (by rw [e'])) a₀ ha₀ ha₀'
 
 /-- A matching `N`, with pairs of positions outside `⋃ N` that form a matching, gives the
@@ -500,9 +556,10 @@ theorem contract_stagedUnion (h4 : K.Staged) {S : Type u} [Finite S] {C : Conf S
         (K.contract D N').map (K.transport (Unmatched.unionEquiv N N')) :=
   h4.2 h
 
-/-- `S ⊔ (T \ ⋃ M) = (S ⊔ T) \ ⋃ M`, with `M` read through the second tag. -/
-def inrEquiv (S : Type u) {T : Type u} (M : Finset (Sym2 T)) :
-    S ⊕ Unmatched M ≃ Unmatched (M.map (inrEmb S T)) where
+/-- `S ⊔ (T \ ⋃ M) = (S ⊔ T) \ ⋃ M`, with `M` read through the second tag, as
+`Unmatched.inlEquiv` for the first. -/
+def _root_.Contraction.Unmatched.inrEquiv (S : Type u) {T : Type u} (M : Finset (Sym2 T)) :
+    S ⊕ Unmatched M ≃ Unmatched (Unmatched.inr S M) where
   toFun
     | .inl s => ⟨.inl s, fun t ht hs => by
         obtain ⟨t', _, rfl⟩ := Finset.mem_map.1 ht
@@ -520,11 +577,11 @@ def inrEquiv (S : Type u) {T : Type u} (M : Finset (Sym2 T)) :
   right_inv r := by rcases r with ⟨a | a, h⟩ <;> rfl
 
 theorem inl_map_sumComm (S T : Type u) (M : Finset (Sym2 T)) :
-    (Unmatched.inl S M).map (sym2Equiv (Equiv.sumComm T S)).toEmbedding = M.map (inrEmb S T) := by
-  rw [Unmatched.inl, Finset.map_map]
+    (Unmatched.inl S M).map (sym2Equiv (Equiv.sumComm T S)).toEmbedding = Unmatched.inr S M := by
+  rw [Unmatched.inl, Unmatched.inr, Finset.map_map]
   congr 1
   refine Function.Embedding.ext fun t => ?_
-  simp only [Function.Embedding.trans_apply, sym2Equiv_apply, inrEmb,
+  simp only [Function.Embedding.trans_apply, sym2Equiv_apply,
     Function.Embedding.coeFn_mk, Sym2.map_map]
   rfl
 
@@ -533,8 +590,8 @@ variable (K) in
 the second tag; from (C2), (C3) and commutativity, as Paper I says after the axioms. -/
 theorem contract_mul_inr (h2 : K.Natural) (h3 : K.Local) {S T : Type u} [Finite S] [Finite T]
     (D : Conf S) {P : Conf T} {M : Finset (Sym2 T)} (hM : K.IsMatching P M) :
-    K.contract (K.mul D P) (M.map (inrEmb S T)) =
-      (K.contract P M).map fun E => K.transport (inrEquiv S M) (K.mul D E) := by
+    K.contract (K.mul D P) (Unmatched.inr S M) =
+      (K.contract P M).map fun E => K.transport (Unmatched.inrEquiv S M) (K.mul D E) := by
   have hN := inl_map_sumComm S T M
   rw [← K.mul_comm P D, K.contract_congr _ hN, h2 (Equiv.sumComm T S) (hM.inl D), h3 D hM]
   cases K.contract P M with
@@ -565,7 +622,7 @@ theorem mem_listPairs_cons {N : ∀ v, Finset (Sym2 (S v))} {v : V} {l : List V}
       (∃ t₀ ∈ N v, Sym2.map Sum.inl t₀ = t) ∨ (∃ t₁ ∈ listPairs N l, Sym2.map Sum.inr t₁ = t) := by
   change t ∈ stagedUnion _ _ ↔ _
   rw [mem_stagedUnion, lift_secondPairs]
-  simp only [Unmatched.inl, Finset.mem_map, inrEmb, Function.Embedding.coeFn_mk]
+  simp only [Unmatched.inl, Unmatched.inr, Finset.mem_map, Function.Embedding.coeFn_mk]
 
 /-- The product along a list of configurations that may be undefined: defined when each is. -/
 def listProdOpt {T : V → Type u} (D : ∀ v, Option (Conf (T v))) :
@@ -591,8 +648,8 @@ theorem isMatching_listPairs [∀ v, Finite (S v)] {C : ∀ v, Conf (S v)}
 noncomputable def consEquiv {W T Q : Type u} (Nv : Finset (Sym2 W)) (NL : Finset (Sym2 T))
     (e₁ : Q ≃ Unmatched NL) :
     Unmatched Nv ⊕ Q ≃ Unmatched (stagedUnion (Unmatched.inl T Nv) (secondPairs Nv NL)) :=
-  ((Equiv.refl _).sumCongr e₁).trans ((inrEquiv (Unmatched Nv) NL).trans
-    ((Unmatched.mapEquiv (Unmatched.inlEquiv T Nv) (NL.map (inrEmb (Unmatched Nv) T))).trans
+  ((Equiv.refl _).sumCongr e₁).trans ((Unmatched.inrEquiv (Unmatched Nv) NL).trans
+    ((Unmatched.mapEquiv (Unmatched.inlEquiv T Nv) (Unmatched.inr (Unmatched Nv) NL)).trans
       (Unmatched.unionEquiv (Unmatched.inl T Nv) (secondPairs Nv NL))))
 
 variable (K) in
@@ -611,9 +668,9 @@ theorem contract_cons (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged) {W T Q : T
   | some D =>
     simp only [Option.map_some, Option.bind_some]
     have hC2 : K.contract (K.transport (Unmatched.inlEquiv T Nv) (K.mul D P)) (secondPairs Nv NL) =
-        (K.contract (K.mul D P) (NL.map (inrEmb (Unmatched Nv) T))).map
+        (K.contract (K.mul D P) (Unmatched.inr (Unmatched Nv) NL)).map
           (K.transport (Unmatched.mapEquiv (Unmatched.inlEquiv T Nv)
-            (NL.map (inrEmb (Unmatched Nv) T)))) :=
+            (Unmatched.inr (Unmatched Nv) NL))) :=
       h2 _ (hNL.inr D)
     rw [hC2, contract_mul_inr K h2 h3 D hNL, hB]
     cases B with
@@ -717,6 +774,29 @@ theorem exists_listPairs_tag {N : ∀ v, Finset (Sym2 (S v))} {w : V} {t₀ : Sy
       exact ⟨Sym2.map Sum.inr t₁, mem_listPairs_cons.2 (Or.inr ⟨t₁, ht₁, rfl⟩),
         (ListPos.map_tag_inr t₁).trans e⟩
 
+/-- The pairs of the `N_v` in the product along `productOrder V`, transported along the tags, are
+`⊔_v N_v`. -/
+theorem map_listPairs_productOrder [Fintype V] (N : ∀ v, Finset (Sym2 (S v))) :
+    (listPairs N (productOrder V)).map (sym2Equiv
+      (ListPos.tagEquiv S (productOrder V) (productOrder_nodup V) mem_productOrder)).toEmbedding =
+        sigmaPairs N := by
+  ext t
+  rw [Finset.mem_map]
+  constructor
+  · rintro ⟨t₀, ht₀, rfl⟩
+    exact map_tag_mem_sigmaPairs ht₀
+  · intro ht
+    obtain ⟨w, t₀, ht₀, rfl⟩ := mem_sigmaPairs.1 ht
+    exact exists_listPairs_tag ht₀ (mem_productOrder w)
+
+/-- **Matchings of the factors give a matching of the product**: `⊔_v N_v` is a matching of
+`∏_v C_v` when each `N_v` is a matching of `C_v`. -/
+theorem isMatching_prod_sigmaPairs [Fintype V] [∀ v, Finite (S v)] {C : ∀ v, Conf (S v)}
+    {N : ∀ v, Finset (Sym2 (S v))} (hN : ∀ v, K.IsMatching (C v) (N v)) :
+    K.IsMatching (K.prod S C) (sigmaPairs N) := by
+  rw [← map_listPairs_productOrder N]
+  exact (isMatching_listPairs hN (productOrder V)).transport _
+
 variable (K) in
 /-- The product of a finite family of configurations that may be undefined: defined when each
 is, as Paper I reads an expression with an undefined part. -/
@@ -770,21 +850,11 @@ theorem contract_prod (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged) [Fintype V
     K.contract (K.prod S C) (sigmaPairs N) =
       (K.prodOpt fun v => K.contract (C v) (N v)).map
         (K.transport (sigmaUnmatchedEquiv N).symm) := by
-  obtain ⟨e, he, hc⟩ := K.exists_contract_listProd h2 h3 h4 C N hN (enum V)
-  have hpairs : (listPairs N (enum V)).map
-      (sym2Equiv (ListPos.tagEquiv S (enum V) (enum_nodup V) mem_enum)).toEmbedding =
-        sigmaPairs N := by
-    ext t
-    rw [Finset.mem_map]
-    constructor
-    · rintro ⟨t₀, ht₀, rfl⟩
-      exact map_tag_mem_sigmaPairs ht₀
-    · intro ht
-      obtain ⟨w, t₀, ht₀, rfl⟩ := mem_sigmaPairs.1 ht
-      exact exists_listPairs_tag ht₀ (mem_enum w)
-  rw [prod, K.contract_congr _ hpairs, h2 _ (isMatching_listPairs hN (enum V)), hc,
-    prodOpt_eq_listProdOpt _ (enum V) (enum_nodup V) mem_enum]
-  cases K.listProdOpt (fun v => K.contract (C v) (N v)) (enum V) with
+  obtain ⟨e, he, hc⟩ := K.exists_contract_listProd h2 h3 h4 C N hN (productOrder V)
+  rw [prod, K.contract_congr _ (map_listPairs_productOrder N),
+    h2 _ (isMatching_listPairs hN (productOrder V)), hc,
+    prodOpt_eq_listProdOpt _ (productOrder V) (productOrder_nodup V) mem_productOrder]
+  cases K.listProdOpt (fun v => K.contract (C v) (N v)) (productOrder V) with
   | none => rfl
   | some b =>
     simp only [Option.map_some]

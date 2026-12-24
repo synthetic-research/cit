@@ -7,15 +7,22 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ProductsOfFamilies
 # Families and executions in a contraction system
 
 Paper I (Structure) at main 0e8f3800, Section 4.3: the groupoid `Fam(X)` of finite families of
-objects of a groupoid `X` over `R_k` (Definition 4.10(2), `def:two-groupoids`, STR-053).
+objects of a groupoid `X` over `R_k`, and the groupoid `Int_σ(X)` of executions
+(Definition 4.10(2) and (3), `def:two-groupoids`, STR-053).
 
+* `typ_prod`: the types of a product are those of its factors.
 * `Family X`: a family `(x_v)_{v ∈ V}` of objects of `X` indexed by a finite type `V`;
-  `FamilyHom`: a bijection `φ : V → V'` with morphisms `g_v : x_v → x'_{φ v}`, composed as in
+  `Family.Hom`: a bijection `φ : V → V'` with morphisms `g_v : x_v → x'_{φ v}`, composed as in
   Definition 4.4.
 * `fam X`: `Fam(X)` over `R_k` by the product: the family has the positions `(v, r)`,
   `r ∈ S_{x_v}`, and the configuration `∏_v C_{x_v}` (`prod`); `(φ, g)` has the bijection
   `(v, r) ↦ (φ v, p(g_v) r)`, a morphism of `R_k` because products are natural in bijections
   (`transport_prod`). Its weight is `∏_v w(x_v)` and its degree `∑_v n(x_v)`.
+* `Family.linkGraph`: the graph on the instances of a family whose edges join two distinct
+  instances that a pair joins.
+* `Execution σ X`: an object of `E_σ(Fam(X))` whose instances are nonempty and connected by its
+  pairs; `int h2 σ X`: `Int_σ(X)`, the full subgroupoid of `E_σ(Fam(X))` on the executions, over
+  `R_k` by the residual, with the weight and the degree of the family.
 
 The index sets of families are types in the universe of positions, so the objects of `Fam(X)`
 lie one universe up.
@@ -32,7 +39,7 @@ namespace ContractionSystem
 variable {Sym : Type w} {Ty : Type w'} {Conf : Type u → Type v}
   {K : ContractionSystem Sym Ty Conf}
 
-/-! ## Types and matchings of products -/
+/-! ## Types of products -/
 
 section Products
 
@@ -49,32 +56,11 @@ theorem typ_listProd [∀ v, Finite (S v)] (C : ∀ v, Conf (S v)) :
 /-- The types of a product are those of its factors. -/
 theorem typ_prod [Finite V] [∀ v, Finite (S v)] (C : ∀ v, Conf (S v)) (r : Σ v, S v) :
     K.typ (K.prod S C) r = K.typ (C r.1) r.2 := by
-  have e := (ListPos.tagEquiv S (enum V) (enum_nodup V) mem_enum).apply_symm_apply r
+  have e := (ListPos.tagEquiv S (productOrder V) (productOrder_nodup V)
+    mem_productOrder).apply_symm_apply r
   rw [prod, K.typ_transport, Function.comp_apply, typ_listProd]
-  rw [show ListPos.tag S (enum V)
-    ((ListPos.tagEquiv S (enum V) (enum_nodup V) mem_enum).symm r) = r from e]
-
-theorem map_listPairs_enum [Fintype V] (N : ∀ v, Finset (Sym2 (S v))) :
-    (listPairs N (enum V)).map
-      (sym2Equiv (ListPos.tagEquiv S (enum V) (enum_nodup V) mem_enum)).toEmbedding =
-        sigmaPairs N := by
-  ext t
-  rw [Finset.mem_map]
-  constructor
-  · rintro ⟨t₀, ht₀, rfl⟩
-    exact map_tag_mem_sigmaPairs ht₀
-  · intro ht
-    obtain ⟨w, t₀, ht₀, rfl⟩ := mem_sigmaPairs.1 ht
-    exact exists_listPairs_tag ht₀ (mem_enum w)
-
-/-- The pairs of matchings of the factors form a matching of the product. -/
-theorem isMatching_prod [Fintype V] [∀ v, Finite (S v)] {C : ∀ v, Conf (S v)}
-    {N : ∀ v, Finset (Sym2 (S v))} (hN : ∀ v, K.IsMatching (C v) (N v)) :
-    K.IsMatching (K.prod S C) (sigmaPairs N) := by
-  have h := isMatching_map (X := ⟨ListPos S (enum V), K.listProd S C (enum V)⟩)
-    (Y := ⟨Σ v, S v, K.prod S C⟩)
-    ⟨ListPos.tagEquiv S (enum V) (enum_nodup V) mem_enum, rfl⟩ (isMatching_listPairs hN (enum V))
-  rwa [map_listPairs_enum] at h
+  rw [show ListPos.tag S (productOrder V) ((ListPos.tagEquiv S (productOrder V)
+    (productOrder_nodup V) mem_productOrder).symm r) = r from e]
 
 end Products
 
