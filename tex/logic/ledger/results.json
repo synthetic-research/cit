@@ -14709,7 +14709,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 3816,
-     "end_line": 4013
+     "end_line": 4015
     }
    ],
    "cites": [
@@ -14734,7 +14734,7 @@
     "cfg:rem-one-configuration"
    ],
    "fingerprint": "38e4739562ac8af5",
-   "proof_fingerprint": "2a2b7f2ab1182d8e",
+   "proof_fingerprint": "c7a106bf5af7cdfb",
    "statement": "Every derivation with parameters of $\\Delta \\vdash C$ has a cut-free one\nwith the same series, whose names are among those of the first;\nparameter rules may be copied or erased.",
    "checks": []
   },
@@ -14756,8 +14756,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4016,
-     "end_line": 4028
+     "line": 4018,
+     "end_line": 4030
     }
    ],
    "cites": [
@@ -14793,8 +14793,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4031,
-     "end_line": 4057
+     "line": 4033,
+     "end_line": 4059
     }
    ],
    "cites": [
@@ -14870,8 +14870,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4060,
-     "end_line": 4081
+     "line": 4062,
+     "end_line": 4083
     }
    ],
    "cites": [
@@ -14909,8 +14909,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4084,
-     "end_line": 4104
+     "line": 4086,
+     "end_line": 4106
     }
    ],
    "cites": [
@@ -14946,8 +14946,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4107,
-     "end_line": 4122
+     "line": 4109,
+     "end_line": 4124
     }
    ],
    "cites": [
@@ -15023,8 +15023,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4125,
-     "end_line": 4148
+     "line": 4127,
+     "end_line": 4150
     }
    ],
    "cites": [],
@@ -15056,8 +15056,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4151,
-     "end_line": 4195
+     "line": 4153,
+     "end_line": 4197
     }
    ],
    "cites": [
@@ -15095,8 +15095,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4198,
-     "end_line": 4225
+     "line": 4200,
+     "end_line": 4227
     }
    ],
    "cites": [
@@ -15135,8 +15135,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4228,
-     "end_line": 4251
+     "line": 4230,
+     "end_line": 4253
     }
    ],
    "cites": [
@@ -15230,8 +15230,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4254,
-     "end_line": 4362
+     "line": 4256,
+     "end_line": 4364
     }
    ],
    "cites": [
@@ -15299,8 +15299,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4365,
-     "end_line": 4416
+     "line": 4367,
+     "end_line": 4418
     }
    ],
    "cites": [
@@ -15333,8 +15333,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4419,
-     "end_line": 4492
+     "line": 4421,
+     "end_line": 4494
     }
    ],
    "cites": [
@@ -15395,8 +15395,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4495,
-     "end_line": 4541
+     "line": 4497,
+     "end_line": 4543
     }
    ],
    "cites": [
@@ -15432,8 +15432,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4544,
-     "end_line": 4566
+     "line": 4546,
+     "end_line": 4568
     }
    ],
    "cites": [],
@@ -15465,8 +15465,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4569,
-     "end_line": 4631
+     "line": 4571,
+     "end_line": 4633
     }
    ],
    "cites": [
@@ -15506,8 +15506,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4634,
-     "end_line": 4727
+     "line": 4636,
+     "end_line": 4729
     }
    ],
    "cites": [
@@ -15599,8 +15599,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4730,
-     "end_line": 4858
+     "line": 4732,
+     "end_line": 4860
     }
    ],
    "cites": [
@@ -15633,8 +15633,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4861,
-     "end_line": 4975
+     "line": 4863,
+     "end_line": 4977
     }
    ],
    "cites": [
@@ -15673,8 +15673,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4978,
-     "end_line": 5014
+     "line": 4980,
+     "end_line": 5016
     }
    ],
    "cites": [
@@ -15710,8 +15710,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5017,
-     "end_line": 5142
+     "line": 5019,
+     "end_line": 5144
     }
    ],
    "cites": [
