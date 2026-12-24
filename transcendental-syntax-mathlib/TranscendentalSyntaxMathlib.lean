@@ -149,6 +149,7 @@ import TranscendentalSyntaxMathlib.Lists.Families.StagedFamily
 import TranscendentalSyntaxMathlib.Lists.Families.StagingOnSets
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Automorphisms
+import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Counts
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Degrees
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Frames
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Weights
