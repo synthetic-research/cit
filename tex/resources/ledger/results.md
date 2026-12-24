@@ -119,8 +119,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-066](#res-066) | Lemma 6.10 | Pivots | by hand |  | [sections/s6-deciding.tex:591](../sections/s6-deciding.tex#L591) |
 | [RES-067](#res-067) | Lemma 6.11 | A sign filter | by hand |  | [sections/s6-deciding.tex:616](../sections/s6-deciding.tex#L616) |
 | [RES-068](#res-068) | Proposition 6.12 | One weight | by hand |  | [sections/s6-deciding.tex:665](../sections/s6-deciding.tex#L665) |
-| [RES-069](#res-069) | Lemma 6.13 | A polynomial support | partly Lean | 4 | [sections/s6-deciding.tex:723](../sections/s6-deciding.tex#L723) |
-| [RES-070](#res-070) | Theorem 6.14 | Deciding the rank | by hand |  | [sections/s6-deciding.tex:835](../sections/s6-deciding.tex#L835) |
+| [RES-069](#res-069) | Lemma 6.13 | A polynomial support | partly Lean | 4 | [sections/s6-deciding.tex:724](../sections/s6-deciding.tex#L724) |
+| [RES-070](#res-070) | Theorem 6.14 | Deciding the rank | by hand |  | [sections/s6-deciding.tex:836](../sections/s6-deciding.tex#L836) |
 | [RES-071](#res-071) | Lemma 7.1 | Clashes and cycles | by hand |  | [sections/s7-fragments.tex:90](../sections/s7-fragments.tex#L90) |
 | [RES-072](#res-072) | Definition 7.2 | Height bounds |  |  | [sections/s7-fragments.tex:127](../sections/s7-fragments.tex#L127) |
 | [RES-073](#res-073) | Example 7.3 | Growth that stops |  |  | [sections/s7-fragments.tex:139](../sections/s7-fragments.tex#L139) |
@@ -253,10 +253,10 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-106](#res-106) | Lemma A.21 |  | by hand |  | [sections/app-proofs-deciding.tex:582](../sections/app-proofs-deciding.tex#L582) |
 | [RES-107](#res-107) | Proposition A.22 |  | by hand |  | [sections/app-proofs-deciding.tex:651](../sections/app-proofs-deciding.tex#L651) |
 | [RES-108](#res-108) | Proposition A.23 |  | by hand |  | [sections/app-proofs-deciding.tex:680](../sections/app-proofs-deciding.tex#L680) |
-| [RES-109](#res-109) | Lemma A.24 | Clocked simulation | by hand |  | [sections/app-proofs-deciding.tex:810](../sections/app-proofs-deciding.tex#L810) |
-| [RES-110](#res-110) | Proposition A.25 |  | by hand |  | [sections/app-proofs-deciding.tex:875](../sections/app-proofs-deciding.tex#L875) |
-| [RES-111](#res-111) | Proposition A.26 |  | by hand |  | [sections/app-proofs-deciding.tex:1014](../sections/app-proofs-deciding.tex#L1014) |
-| [RES-112](#res-112) | Lemma A.27 |  | by hand |  | [sections/app-proofs-deciding.tex:1222](../sections/app-proofs-deciding.tex#L1222) |
+| [RES-109](#res-109) | Lemma A.24 | Clocked simulation | by hand |  | [sections/app-proofs-deciding.tex:812](../sections/app-proofs-deciding.tex#L812) |
+| [RES-110](#res-110) | Proposition A.25 |  | by hand |  | [sections/app-proofs-deciding.tex:877](../sections/app-proofs-deciding.tex#L877) |
+| [RES-111](#res-111) | Proposition A.26 |  | by hand |  | [sections/app-proofs-deciding.tex:1016](../sections/app-proofs-deciding.tex#L1016) |
+| [RES-112](#res-112) | Lemma A.27 |  | by hand |  | [sections/app-proofs-deciding.tex:1224](../sections/app-proofs-deciding.tex#L1224) |
 | [RES-113](#res-113) | Lemma A.28 | Copies along walks | by hand |  | [sections/app-proofs-fragments.tex:87](../sections/app-proofs-fragments.tex#L87) |
 | [RES-114](#res-114) | Lemma A.29 | Forced labels | by hand |  | [sections/app-proofs-fragments.tex:222](../sections/app-proofs-fragments.tex#L222) |
 | [RES-115](#res-115) | Lemma A.30 | Paths and runs | by hand |  | [sections/app-proofs-fragments.tex:271](../sections/app-proofs-fragments.tex#L271) |
@@ -3436,7 +3436,7 @@ is decided in space polynomial in $n$.
 <a id="res-062"></a>
 
 - Label `thm:table`; [sections/s6-deciding.tex:319–341](../sections/s6-deciding.tex#L319); Section 6.3 (The table).
-- Proofs: [sections/app-proofs-deciding.tex:1198–1220](../sections/app-proofs-deciding.tex#L1198).
+- Proofs: [sections/app-proofs-deciding.tex:1200–1222](../sections/app-proofs-deciding.tex#L1200).
 - Status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded, TranscendentalSyntax.ProtectedFork.prune_step, TranscendentalSyntax.ProtectedFork.prune_no_incomparable and TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, at main 603d9447, for the supports; by hand: the rest, proof in the paper checked by computation: the scripts of checks/deciding listed for this theorem in Appendix app:checks
 - Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L69), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L228).
 - Cites: [Proposition A.17](#res-102), [Proposition A.20](#res-105), [Proposition A.22](#res-107), [Theorem 6.9](#res-065), [Lemma 6.13](#res-069), [Lemma 6.3](#res-059), [Lemma 6.5](#res-061), [Fact A.16](#res-101), [Lemma 5.4](#res-047), [Proposition A.25](#res-110), [Proposition A.26](#res-111).
@@ -3616,11 +3616,11 @@ integer $\eta$ with $\eta > 0$ exactly when every $\eta_j > 0$.
 
 <a id="res-068"></a>
 
-- Label `dec:one-weight`; [sections/s6-deciding.tex:665–692](../sections/s6-deciding.tex#L665); Section 6.5 (One variable).
-- Proofs: [sections/app-proofs-deciding.tex:748–798](../sections/app-proofs-deciding.tex#L748).
+- Label `dec:one-weight`; [sections/s6-deciding.tex:665–693](../sections/s6-deciding.tex#L665); Section 6.5 (One variable).
+- Proofs: [sections/app-proofs-deciding.tex:748–800](../sections/app-proofs-deciding.tex#L748).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045), [Proposition A.17](#res-102), [Proposition A.23](#res-108), [Fact A.16](#res-101).
-- Fingerprint `2bd43afd1912f7ea`, proofs `a0b1ee4738bc5f18`.
+- Fingerprint `89bb967409898da1`, proofs `7ed6eea8bca5c6df`.
 
 ```latex
 Let $P$ be a finite programme of rules $E_i = [\sy a^-(t_i), \sy
@@ -3640,8 +3640,9 @@ $w_i \in [0, \infty)$.
     [\sy a^-(\sy m_{i,k}(t_i)),\ \sy a^+(\sy e(t'_i))],
   \end{leftdisplay}
   each of weight $1/2$. Then no rule of $P''$ is repeated, its rules are
-  balanced when those of $P$ are, $P''$ has the rank of $P$, and its
-  scalar is $\mval(z^2)$.
+  balanced when those of $P$ are, the rank of $P''$ is at most that of
+  $P$, and the same when every $w_i$ is positive, and its scalar is
+  $\mval(z^2)$.
 
 \item $\prob{Fin}_0$ and $\prob{GoI}_0$ are $\cc{PL}$-hard under logspace
   reductions, and $\prob{Fin}_1$ and $\prob{GoI}_1$ are $\cc{PosSLP}$-hard
@@ -3655,8 +3656,8 @@ $w_i \in [0, \infty)$.
 
 <a id="res-069"></a>
 
-- Label `lem:support`; [sections/s6-deciding.tex:723–736](../sections/s6-deciding.tex#L723); Section 6.6 (Two variables).
-- Proofs: [sections/app-proofs-deciding.tex:857–873](../sections/app-proofs-deciding.tex#L857).
+- Label `lem:support`; [sections/s6-deciding.tex:724–737](../sections/s6-deciding.tex#L724); Section 6.6 (Two variables).
+- Proofs: [sections/app-proofs-deciding.tex:859–875](../sections/app-proofs-deciding.tex#L859).
 - Status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded (closed walks in K), TranscendentalSyntax.ProtectedFork.prune_step and TranscendentalSyntax.ProtectedFork.prune_no_incomparable (the pruning steps), at main 603d9447; by hand: the bound (1 + m)h(h + 1)/2 + m of Lemma Pruning(3), sharper than the (1 + 2m)(h + 1)^2 + m of TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, and the assembly for ground walks, proof in the paper checked by computation: checks/deciding/check_h4_pruning.py and ts660_s24.py (Appendix app:checks)
 - Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L69), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L228).
 - Cites: [Lemma 5.4](#res-047), [Proposition 5.2](#res-045), [Lemma 3.9](#res-016).
@@ -3682,8 +3683,8 @@ time.
 
 <a id="res-070"></a>
 
-- Label `thm:rank-complexity`; [sections/s6-deciding.tex:835–857](../sections/s6-deciding.tex#L835); Section 6.8 (Deciding the rank).
-- Proofs: [sections/app-proofs-deciding.tex:1260–1414](../sections/app-proofs-deciding.tex#L1260).
+- Label `thm:rank-complexity`; [sections/s6-deciding.tex:836–858](../sections/s6-deciding.tex#L836); Section 6.8 (Deciding the rank).
+- Proofs: [sections/app-proofs-deciding.tex:1262–1416](../sections/app-proofs-deciding.tex#L1262).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/cr5_public_compiler.py (Appendix app:checks)
 - Cites: [Definition 6.2](#res-058), [Lemma A.27](#res-112), [Proposition 2.8](#res-009), [Lemma 2.7](#res-008), [Theorem 3.1](#res-011), [Theorem 3.11](#res-018), [Proposition A.22](#res-107), [Lemma A.21](#res-106), [Proposition A.25](#res-110), [Proposition A.26](#res-111), [Theorem 3.3](#res-013), [Theorem 4.53](#res-041).
 - Cites sections: `dec:sec-one`.
@@ -7127,8 +7128,8 @@ polynomial-time many-one reductions, already for weights in $\{1/2, 1\}$.
 
 <a id="res-109"></a>
 
-- Label `dec:clocked`; [sections/app-proofs-deciding.tex:810–835](../sections/app-proofs-deciding.tex#L810); Section A.5 (Proofs for Section~\ref{sec:deciding}).
-- Proofs: [sections/app-proofs-deciding.tex:838–853](../sections/app-proofs-deciding.tex#L838).
+- Label `dec:clocked`; [sections/app-proofs-deciding.tex:812–837](../sections/app-proofs-deciding.tex#L812); Section A.5 (Proofs for Section~\ref{sec:deciding}).
+- Proofs: [sections/app-proofs-deciding.tex:840–855](../sections/app-proofs-deciding.tex#L840).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045).
 - Cited by: [Proposition A.25](#res-110), [Proposition A.26](#res-111).
@@ -7165,8 +7166,8 @@ Then $P$ has a solvable word exactly when $M$ accepts its input.
 
 <a id="res-110"></a>
 
-- Label `dec:two-stack`; [sections/app-proofs-deciding.tex:875–878](../sections/app-proofs-deciding.tex#L875); Section A.5 (Proofs for Section~\ref{sec:deciding}).
-- Proofs: [sections/app-proofs-deciding.tex:882–1010](../sections/app-proofs-deciding.tex#L882).
+- Label `dec:two-stack`; [sections/app-proofs-deciding.tex:877–880](../sections/app-proofs-deciding.tex#L877); Section A.5 (Proofs for Section~\ref{sec:deciding}).
+- Proofs: [sections/app-proofs-deciding.tex:884–1012](../sections/app-proofs-deciding.tex#L884).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/ts660_s23.py (Appendix app:checks)
 - Cites: [Lemma A.24](#res-109).
 - Cited by: [Theorem 6.6](#res-062), [Theorem 6.14](#res-070), [Theorem 7.14](#res-140), [Proposition A.26](#res-111).
@@ -7181,8 +7182,8 @@ already for deterministic programmes whose rules keep the size of a term.
 
 <a id="res-111"></a>
 
-- Label `dec:zipper`; [sections/app-proofs-deciding.tex:1014–1018](../sections/app-proofs-deciding.tex#L1014); Section A.5 (Proofs for Section~\ref{sec:deciding}).
-- Proofs: [sections/app-proofs-deciding.tex:1022–1194](../sections/app-proofs-deciding.tex#L1022).
+- Label `dec:zipper`; [sections/app-proofs-deciding.tex:1016–1020](../sections/app-proofs-deciding.tex#L1016); Section A.5 (Proofs for Section~\ref{sec:deciding}).
+- Proofs: [sections/app-proofs-deciding.tex:1024–1196](../sections/app-proofs-deciding.tex#L1024).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/ts660_s25.py, ts660_s25_navigation.py, ts660_phase_audit.py, ts660_fixed_signature.py and check_invariants.py (Appendix app:checks)
 - Cites: [Lemma A.24](#res-109), [Proposition A.25](#res-110).
 - Cites sections: `comp:scanner`, `dec:sec-one`.
@@ -7199,8 +7200,8 @@ of a term.
 
 <a id="res-112"></a>
 
-- Label `dec:rank-points`; [sections/app-proofs-deciding.tex:1222–1230](../sections/app-proofs-deciding.tex#L1222); Section A.5 (Proofs for Section~\ref{sec:deciding}).
-- Proofs: [sections/app-proofs-deciding.tex:1233–1258](../sections/app-proofs-deciding.tex#L1233).
+- Label `dec:rank-points`; [sections/app-proofs-deciding.tex:1224–1232](../sections/app-proofs-deciding.tex#L1224); Section A.5 (Proofs for Section~\ref{sec:deciding}).
+- Proofs: [sections/app-proofs-deciding.tex:1235–1260](../sections/app-proofs-deciding.tex#L1235).
 - Status: by hand, proof in the paper
 - Cites: [Definition 6.2](#res-058), [Proposition 2.8](#res-009), [Lemma 2.7](#res-008), [Definition 4.2](#res-020), [Theorem 4.12](#res-030), [Theorem 4.53](#res-041).
 - Cited by: [Theorem 6.14](#res-070).

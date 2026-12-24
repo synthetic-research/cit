@@ -3823,8 +3823,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1198,
-     "end_line": 1220
+     "line": 1200,
+     "end_line": 1222
     }
    ],
    "cites": [
@@ -4038,7 +4038,7 @@
    "label": "dec:one-weight",
    "file": "sections/s6-deciding.tex",
    "line": 665,
-   "end_line": 692,
+   "end_line": 693,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4048,7 +4048,7 @@
     {
      "file": "sections/app-proofs-deciding.tex",
      "line": 748,
-     "end_line": 798
+     "end_line": 800
     }
    ],
    "cites": [
@@ -4059,9 +4059,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "2bd43afd1912f7ea",
-   "proof_fingerprint": "a0b1ee4738bc5f18",
-   "statement": "Let $P$ be a finite programme of rules $E_i = [\\sy a^-(t_i), \\sy\na^+(t'_i)]$, for $i \\in J$, over the symbols of \\compIII, with weights\n$w_i \\in [0, \\infty)$.\n\\begin{enumerate}\n\\item Let $P'$ be obtained from $P$ by replacing a rule $E_i$ by two rules\n  with the arguments of $E_i$ and weights $w', w'' \\ge 0$ with $w' + w'' =\n  w_i$. Then $P$ and $P'$ have the same scalar $\\mval(z)$, as a power\n  series, and the rules of $P'$ are those of $P$.\n\n\\item Let every $4 w_i$ be an integer, let $\\sy e$ and $\\sy m_{i,k}$, for\n  $i \\in J$ and $1 \\le k \\le 4 w_i$, be distinct symbols that do not occur\n  in $P$, and let $P''$ have, for each such $i$ and $k$, the two rules\n  \\begin{leftdisplay}\n  &[\\sy a^-(\\sy e(t_i)),\\ \\sy a^+(\\sy m_{i,k}(t_i))], \\qquad\n    [\\sy a^-(\\sy m_{i,k}(t_i)),\\ \\sy a^+(\\sy e(t'_i))],\n  \\end{leftdisplay}\n  each of weight $1/2$. Then no rule of $P''$ is repeated, its rules are\n  balanced when those of $P$ are, $P''$ has the rank of $P$, and its\n  scalar is $\\mval(z^2)$.\n\n\\item $\\prob{Fin}_0$ and $\\prob{GoI}_0$ are $\\cc{PL}$-hard under logspace\n  reductions, and $\\prob{Fin}_1$ and $\\prob{GoI}_1$ are $\\cc{PosSLP}$-hard\n  under polynomial-time many-one reductions, already on programmes all of\n  whose rules have the weight $1/2$ and in which no rule is repeated.\n\n\\end{enumerate}",
+   "fingerprint": "89bb967409898da1",
+   "proof_fingerprint": "7ed6eea8bca5c6df",
+   "statement": "Let $P$ be a finite programme of rules $E_i = [\\sy a^-(t_i), \\sy\na^+(t'_i)]$, for $i \\in J$, over the symbols of \\compIII, with weights\n$w_i \\in [0, \\infty)$.\n\\begin{enumerate}\n\\item Let $P'$ be obtained from $P$ by replacing a rule $E_i$ by two rules\n  with the arguments of $E_i$ and weights $w', w'' \\ge 0$ with $w' + w'' =\n  w_i$. Then $P$ and $P'$ have the same scalar $\\mval(z)$, as a power\n  series, and the rules of $P'$ are those of $P$.\n\n\\item Let every $4 w_i$ be an integer, let $\\sy e$ and $\\sy m_{i,k}$, for\n  $i \\in J$ and $1 \\le k \\le 4 w_i$, be distinct symbols that do not occur\n  in $P$, and let $P''$ have, for each such $i$ and $k$, the two rules\n  \\begin{leftdisplay}\n  &[\\sy a^-(\\sy e(t_i)),\\ \\sy a^+(\\sy m_{i,k}(t_i))], \\qquad\n    [\\sy a^-(\\sy m_{i,k}(t_i)),\\ \\sy a^+(\\sy e(t'_i))],\n  \\end{leftdisplay}\n  each of weight $1/2$. Then no rule of $P''$ is repeated, its rules are\n  balanced when those of $P$ are, the rank of $P''$ is at most that of\n  $P$, and the same when every $w_i$ is positive, and its scalar is\n  $\\mval(z^2)$.\n\n\\item $\\prob{Fin}_0$ and $\\prob{GoI}_0$ are $\\cc{PL}$-hard under logspace\n  reductions, and $\\prob{Fin}_1$ and $\\prob{GoI}_1$ are $\\cc{PosSLP}$-hard\n  under polynomial-time many-one reductions, already on programmes all of\n  whose rules have the weight $1/2$ and in which no rule is repeated.\n\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4072,8 +4072,8 @@
    "title": "A polynomial support",
    "label": "lem:support",
    "file": "sections/s6-deciding.tex",
-   "line": 723,
-   "end_line": 736,
+   "line": 724,
+   "end_line": 737,
    "section": "6.6",
    "section_title": "Two variables",
    "status_class": "partly Lean",
@@ -4103,8 +4103,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 857,
-     "end_line": 873
+     "line": 859,
+     "end_line": 875
     }
    ],
    "cites": [
@@ -4129,8 +4129,8 @@
    "title": "Deciding the rank",
    "label": "thm:rank-complexity",
    "file": "sections/s6-deciding.tex",
-   "line": 835,
-   "end_line": 857,
+   "line": 836,
+   "end_line": 858,
    "section": "6.8",
    "section_title": "Deciding the rank",
    "status_class": "by hand",
@@ -4139,8 +4139,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1260,
-     "end_line": 1414
+     "line": 1262,
+     "end_line": 1416
     }
    ],
    "cites": [
@@ -8856,8 +8856,8 @@
    "title": "Clocked simulation",
    "label": "dec:clocked",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 810,
-   "end_line": 835,
+   "line": 812,
+   "end_line": 837,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8866,8 +8866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 838,
-     "end_line": 853
+     "line": 840,
+     "end_line": 855
     }
    ],
    "cites": [
@@ -8891,8 +8891,8 @@
    "title": null,
    "label": "dec:two-stack",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 875,
-   "end_line": 878,
+   "line": 877,
+   "end_line": 880,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8901,8 +8901,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 882,
-     "end_line": 1010
+     "line": 884,
+     "end_line": 1012
     }
    ],
    "cites": [
@@ -8928,8 +8928,8 @@
    "title": null,
    "label": "dec:zipper",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 1014,
-   "end_line": 1018,
+   "line": 1016,
+   "end_line": 1020,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8938,8 +8938,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1022,
-     "end_line": 1194
+     "line": 1024,
+     "end_line": 1196
     }
    ],
    "cites": [
@@ -8967,8 +8967,8 @@
    "title": null,
    "label": "dec:rank-points",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 1222,
-   "end_line": 1230,
+   "line": 1224,
+   "end_line": 1232,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8977,8 +8977,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1233,
-     "end_line": 1258
+     "line": 1235,
+     "end_line": 1260
     }
    ],
    "cites": [
