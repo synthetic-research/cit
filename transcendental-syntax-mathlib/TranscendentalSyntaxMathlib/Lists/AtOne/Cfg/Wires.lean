@@ -406,6 +406,7 @@ theorem card_equiv_eq (κ ν : Type*) [Fintype κ] [Fintype ν] [DecidableEq κ]
   · exact Fintype.card_equiv (Fintype.equivOfCardEq h)
   · exact Fintype.card_eq_zero_iff.2 ⟨fun e => h (Fintype.card_congr e)⟩
 
+omit [DecidableEq μ] in
 /-- **The count with wires**: the complete solvable matchings on `a` of a list beside wires are
 the bijections between its literals on `a` and the wires, each with the list relabelled to `b`
 as contraction. -/
