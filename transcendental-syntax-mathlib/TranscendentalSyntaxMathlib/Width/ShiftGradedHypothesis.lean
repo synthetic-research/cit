@@ -4,8 +4,8 @@ import TranscendentalSyntaxMathlib.Width.OneSymbolData
 /-!
 # Deciding the hypothesis of the decision of (H)
 
-The decision of (H) in Theorem "Shift-graded clauses"(1) (RES-139, being placed in Paper IV
-(Resources) Section 7.9, the clause "(H) is decidable") takes, with the programme `P` and the set
+The decision of (H) in Theorem "Shift-graded clauses"(2) (RES-139, being placed in Paper IV
+(Resources) Section 7.9, the decidability clause) takes, with the programme `P` and the set
 `R`, the proof that `P` is a shift-graded one-symbol programme on `R`
 (`IsShiftGradedOneSymbol.decideSatisfiesH`, `Width/OneSymbolData.lean`). Here that hypothesis is
 decided from `P` on a list `idx` of all its indices, so that the decision of (H) needs only
@@ -478,7 +478,7 @@ variable {P : ι → Clause Symbol} {R : Symbol → Prop} [DecidablePred R] [Dec
   [DecidableEq ι] {idx : List ι}
 
 /-- **The check of (H) is correct on the programmes that pass the class check** (Theorem
-"Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9, the clause "(H) is
+"Shift-graded clauses"(2), RES-139, being placed in Paper IV Section 7.9, the clause "(H) is
 decidable"): when `idx` lists every index and `shiftGradedOneSymbolB` passes, `shiftGradedCheckOf`
 passes exactly when `P` satisfies (H) on `R`. Both checks compute from `P`, `R` and `idx`. -/
 theorem shiftGradedCheckOf_iff_of_check (hidx : ∀ j, j ∈ idx)
@@ -489,7 +489,7 @@ theorem shiftGradedCheckOf_iff_of_check (hidx : ∀ j, j ∈ idx)
   · simp only [shiftGradedCheckOf, symbolOf_eq_none hno idx, true_iff]
     exact satisfiesH_of_forall_not_hasPosition hno
 
-/-- **(H) is decidable from decidable data** (Theorem "Shift-graded clauses"(1), RES-139, being
+/-- **(H) is decidable from decidable data** (Theorem "Shift-graded clauses"(2), RES-139, being
 placed in Paper IV Section 7.9): for a programme with finitely many indices, listed in `idx`, that
 passes the computed class check `shiftGradedOneSymbolB`, by `shiftGradedCheckOf`, through
 `decidable_of_iff`. -/
@@ -515,7 +515,7 @@ theorem hDecision_eq_none_iff (hidx : ∀ j, j ∈ idx) :
   unfold hDecision
   split <;> simp_all
 
-/-- **`hDecision` decides (H) where it applies** (Theorem "Shift-graded clauses"(1), RES-139,
+/-- **`hDecision` decides (H) where it applies** (Theorem "Shift-graded clauses"(2), RES-139,
 being placed in Paper IV Section 7.9): it returns `some v` exactly when `P` is in the class of the
 decision and `v` says whether `P` satisfies (H) on `R`. -/
 theorem hDecision_eq_some_iff (hidx : ∀ j, j ∈ idx) (v : Bool) :
@@ -575,8 +575,8 @@ section DecisionOn
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} [DecidablePred R] [DecidableEq Symbol]
   [DecidableEq ι]
 
-/-- **The decision of (H) on a list of every index** (Theorem "Shift-graded clauses"(1), RES-139,
-being placed in Paper IV Section 7.9, the clause "(H) is decidable"): `hDecision` on the list of
+/-- **The decision of (H) on a list of every index** (Theorem "Shift-graded clauses"(2), RES-139,
+being placed in Paper IV Section 7.9, the decidability clause): `hDecision` on the list of
 `idx`, whose answers need no further hypothesis (`hDecisionOn_eq_none_iff`,
 `hDecisionOn_eq_some_iff`). -/
 def hDecisionOn (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R]
@@ -589,7 +589,7 @@ theorem hDecisionOn_eq_none_iff (idx : IndexList ι) :
     hDecisionOn P R idx = none ↔ ¬ (IsShiftGradedOneSymbol P R ∨ ∀ i, ¬ HasPosition P R i) :=
   hDecision_eq_none_iff idx.mem_list
 
-/-- **`hDecisionOn` decides (H) where it applies** (Theorem "Shift-graded clauses"(1), RES-139,
+/-- **`hDecisionOn` decides (H) where it applies** (Theorem "Shift-graded clauses"(2), RES-139,
 being placed in Paper IV Section 7.9): it returns `some v` exactly when `P` is in the class of the
 decision and `v` says whether `P` satisfies (H) on `R`. -/
 theorem hDecisionOn_eq_some_iff (idx : IndexList ι) (v : Bool) :
