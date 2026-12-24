@@ -28,7 +28,8 @@ the monoidal structure (`monoidalCategory`), the symmetry (`symmetricCategory`) 
 `R*` (`rigidCategory`); the functor to Prog of the calculus is monoidal and an equivalence
 (`toCalculusMonoidal`, `equivalence`). Read in `Sym`, `f ⊗ g = f + g`
 (`toSym_tensorHom_of_disjoint`), and cup and cap are the wires of `id_R` (`toSym_cup`,
-`toSym_cap`); `compactClosed` collects the statements of Theorem 2.8.
+`toSym_cap`); `compactClosed` collects the statements of Theorem 2.8. Its left duals make it
+monoidal closed (`monoidalClosed`), with the internal hom `R* ⊗ S` (`ihom_obj`).
 
 Definition 2.7 leaves implicit which relabelled copies replace interfaces that share symbols;
 here one copy is chosen for each pair of interfaces, by `Interface.copy`.
@@ -549,6 +550,17 @@ theorem rightDual_eq (R : InterfaceProg Sym) : HasRightDual.rightDual R = R.dual
   rfl
 
 theorem leftDual_eq (R : InterfaceProg Sym) : HasLeftDual.leftDual R = R.dual :=
+  rfl
+
+/-- **Paper III's `Prog` is monoidal closed**, by its left duals (Paper III at main 0e8f3800,
+Section 4): the internal hom from `R` to `S` is `R* ⊗ S` (`ihom_obj`), the par of `R*` and `S`,
+as the par of interfaces is their tensor. So the theorems of `Types/` on slack, interval and
+tight types over a monoidal closed category with a focus hold for the paper's own `Prog`, with
+the par of `A*` and `B` read as the internal hom. -/
+noncomputable instance monoidalClosed : MonoidalClosed (InterfaceProg Sym) :=
+  monoidalClosedOfLeftRigidCategory _
+
+theorem ihom_obj (R S : InterfaceProg Sym) : (ihom R).obj S = R.dual ⊗ S :=
   rfl
 
 /-! ## The equivalence with Prog of the calculus -/
