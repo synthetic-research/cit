@@ -136,7 +136,7 @@ not involve the
 obligations, and $\Req_A(O) \subseteq \Req_A(O')$, so an interaction
 complete relative to $O'$ is complete relative to $O$. An isomorphism
 carries interactions accepted relative to $O'$ to such interactions
-(\compI, Proposition~``The residual functor''(1)). On shapes, the inclusion of leaves
+(\compI, Proposition~``Execution is a programme''). On shapes, the inclusion of leaves
 keeps the instances, so it is bijective on fibres; and $\Phi$ is given by
 the same formula on both sides. (2) Relative to $\emptyset$ nothing is
 required, and the lone instance of $[\sy c^+]$ is accepted. Relative to
@@ -189,7 +189,7 @@ $\{\sy c^+, \sy c^-\}$.
 \section{Expansion and collapse}\label{sec:lifts}
 % ---------------------------------------------------------------------------
 
-By \compI, Corollary~``Residuals never link'', no link of an
+By \compI, Lemma~``Inert survivors'', no link of an
 interaction over $Q + r(P_A)$, admissible on $A$, joins two instances of
 clauses of $r(P_A)$, or two positions of one. Expansion
 (\compI, Definition~``Plain expansion''), and collapse below, are
@@ -288,7 +288,7 @@ without a partner in $Q$, or one of a $Q$-instance, which
 (1) The links of $\varepsilon$ between $Q$-instances are kept, and the
 links inside the copies are links of the $\delta_\kappa$; no link of
 $\varepsilon$ joins two positions of $r(P_A)$
-(\compI, Corollary~``Residuals never link''). A link of $\varepsilon$ between position $p$
+(\compI, Lemma~``Inert survivors''). A link of $\varepsilon$ between position $p$
 of $r_\kappa$, whose expression is $\ell[\theta_\kappa]$ for the literal
 $\ell$ at the corresponding occurrence of $\delta_\kappa$, and a literal $m$
 of a $Q$-instance has $\ell[\theta_\kappa] \dual m$, so $\ell \dual m$ by
@@ -371,7 +371,7 @@ a unifier of the whole interaction factors through the principal unifier of
 each block (\compI, Fact~``Staged unification''(1)), and the result is
 complete, because values have no more partners than the literals they come
 from (\compI, Fact~``Complementarity descends from instances'') and never link to each other
-(\compI, Corollary~``Residuals never link'').
+(\compI, Lemma~``Inert survivors'').
 
 (1) The block $b$ is connected by definition, admissible on $A$, and its
 links are disjoint as links of $\delta$. Its equations are among those of
@@ -422,7 +422,7 @@ of $r_{\kappa(b)}$}, it is $\ell[\theta_b]$ for the literal $\ell$ of an
 occurrence of $b$ that is unlinked in $\delta$, and $\ell$ is complementary
 to no literal of $Q + P$; so $\ell[\theta_b]$ is complementary to no
 literal of $Q$, by \compI, Fact~``Complementarity descends from instances'' again, and to no literal of
-$r(P_A)$, by \compI, Corollary~``Residuals never link''.
+$r(P_A)$, by \compI, Lemma~``Inert survivors''.
 
 (3) Expanding $\Collapse(\delta)$ puts a copy of $\delta_{\kappa(b)}$ in
 place of each block, and $\phi_b^{-1}$ maps it onto $b$, compatibly with
@@ -593,7 +593,7 @@ expansions (Lemma~\ref{lem:expansion}(2), which uses no condition).
 (2) A reattachment $\varepsilon^\alpha$ of an accepted $\varepsilon$ is
 accepted, with a variant plain residual. Since $\res(\alpha_v)$ is an
 automorphism of $\res(\delta_\kappa)$ in $\Rc$
-(\compI, Proposition~``The residual functor''(2)), one renaming $\tau_v$ carries the
+(\compI, Proposition~``Execution is a programme''), one renaming $\tau_v$ carries the
 expression of $r_\kappa$ at each position $p$ to the expression at
 $\alpha_v(p)$ (\compI, Definition~``The groupoid $\Rc$''). The renaming that applies $\tau_v$
 to the variables of each instance $v$ of a clause of $r(P_A)$ carries the
@@ -1804,7 +1804,7 @@ $\Req(X')$, as into $\Req(X)$.
 
 Let $W$ be free of $H$, and let $Z$ and $V$ be the skeletal presentations
 of $X_H$ and $X'_H$ with the classes above; by \compI, Corollary~``The laws''(3)
-and \compI, Lemma~``Execution respects equivalence'', $(Z + W)_{\Sym}$ and $(V + W)_{\Sym}$ are
+and \compI, Lemma~``Maps and equivalences'', $(Z + W)_{\Sym}$ and $(V + W)_{\Sym}$ are
 equivalent over $\Rc$ to $(X + W)_{\Sym}$ and $(X' + W)_{\Sym}$. Pair the
 interactions over $Z + W$ and $V + W$ that have the same instances and
 links, the two clauses of $Z$ standing for those of $V$, which have the
@@ -2661,8 +2661,9 @@ and none in $r(P_{\Sym}) = \zs$.
 \end{proof}
 
 \paragraph{Competition with labels.}
-For \compI, Proposition~``Executing part of a plain programme'' without \cond{private}, let $P := [\sy b^+] +
-[\sy b^-]$ and $Q := [\sy b^-, \sy d]$, with both stages on $\{\sy b\}$.
+\compI, Theorem~``The staging theorem'', read on plain programmes, gives
+$(P_A + Q)_B \simeq (P + Q)_B$ under \cond{private}. Without \cond{private},
+let $P := [\sy b^+] + [\sy b^-]$ and $Q := [\sy b^-, \sy d]$, with both stages on $\{\sy b\}$.
 Then
 \begin{leftdisplay}
 &r\bigl((P + Q)_{\sy b}\bigr) = \emptyconf + [\sy d], \qquad
@@ -2691,9 +2692,10 @@ many staged classes as direct ones over each plain residual.
 Let $Y$ be a skeletal presentation of $P_A$, with the representatives
 $\delta_\kappa$, so that $(P_A)^\flat = Y^\flat$ and $Z = (Q + Y^\flat)_B$.
 Under structural maximality \cond{separated} says that $Q$ is separated from
-$P$ on $A$ (\compI, Theorem~``Separation''), so by part~(4) of that
-theorem the comparison $q$ of \compI, Theorem~``Forgetting the groups'' maps the classes
-of $Z$ onto those of $(Q + P)_B$, keeping residuals, which gives the sets.
+$P$ on $A$, so that expansion is an equivalence and the comparison $q$ of
+\compI, Theorem~``Forgetting the groups'' maps the classes of $Z$ onto those
+of $(Q + P)_B$, keeping residuals (\compI, Theorem~``The staging theorem'',
+for programmes separated on $A$); this gives the sets.
 Values require only what their labels require
 (\compI, Lemma~``What acceptance reads''(3)): an occurrence of an interaction over
 $Y^\flat + Q$ whose value is complementary to a value of $r(P_A)$, or to a

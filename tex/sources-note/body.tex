@@ -698,7 +698,7 @@ associativity is exactly the two-party comparison of
   r\bigl(\bigl(r((P + Q)_{\Sym})\bigr)_{\Sym}\bigr).
 \]
 Since the plain residuals of an execution never link
-(\compI, Corollary~``Residuals never link''), $r((r(P'_{\Sym}))_{\Sym})$ and
+(\compI, Lemma~``Inert survivors''), $r((r(P'_{\Sym}))_{\Sym})$ and
 $r(P'_{\Sym})$ have the same counts for every plain programme $P'$, so this
 comparison is Lemma~3.17 with $A = B$, without a premise. When $R$ is
 inert, both sides gain the same clauses $r(R_{\Sym})$. The triple
@@ -794,7 +794,7 @@ as in Section~\ref{app:es2022}.
   literal whose symbol lies in $A$ has the same partners in $P + T$ as in
   its own part. A literal of $r(P_A)$ whose symbol lies in $A$ has no
   partner in $T$, by \compI, Fact~``Complementarity descends from instances'', and none in $r(P_A)$, by
-  \compI, Corollary~``Residuals never link''; so each clause of $r(P_A)$ is a class of
+  \compI, Lemma~``Inert survivors''; so each clause of $r(P_A)$ is a class of
   $(r(P_A) + T)_A$ by itself, and the other classes are those of $T$. So
   under walks the statement holds for $\perp^{\mathrm{fin}}$ and $\perp^1$,
   on sets and on counts, and fails for $\perp^{\mathrm{roots}}$ by~(1).
@@ -908,10 +908,10 @@ completions (\leanref{F39}). So the thesis proves the laws on sets under
 completeness; we also study ES2022's saturation, structural maximality, and
 ask when the laws hold, on sets and on counts. We found in its Chapter~4 no
 counterpart of the residual programme, of the staging theorem
-(\compI, Theorem~``The staging theorem''), or of the rigidity lemma of \compI,
-\compI, Proposition~``Rigidity from finiteness'',
-\compI, Corollary~``The finite case'' and the results on the limits
-of plain representations (Section~``Plain representations and their
+(\compI, Theorem~``The staging theorem''), of the rigidity lemma
+(\compI, Lemma~``Rigidity''), of Proposition~``Rigidity from finiteness'' and Corollary~``The finite
+case'' of the maximality supplement~\cite{MaximalitySupplement}, or of the
+results on the limits of plain representations (Section~``Plain representations and their
 limits'' of the record~\cite{StructureRecord}),
 nor the observations listed as not found in the paragraph \emph{What Eng
 and Seiller diagnose}; its Chapter~5 concerns interaction graphs, like the work
@@ -988,7 +988,7 @@ that the roots be the only plain residual, up to variants.
 
 The three tests are symmetric, since $T + P \cong P + T$, and unchanged
 when a clause is replaced by a variant, since the programmes are then
-equivalent over $\Rc$ (\compI, Lemma~``Execution respects equivalence'') and the roots, renamed apart,
+equivalent over $\Rc$ (\compI, Lemma~``Maps and equivalences'') and the roots, renamed apart,
 change into a variant. Counted in total, over all residuals, the classes
 need no groups.
 
@@ -1107,9 +1107,11 @@ on counts and on sets.
 
 \begin{proof}
 The tests on the left observe the staged execution with $T$ as the rest,
-and those on the right the direct execution. On counts this is
-\compI, Theorem~``Counting under completeness''(2), and on sets it follows from
-\compI, Theorem~``Plain staging under completeness''(2).
+and those on the right the direct execution. On counts this is the counting part of
+\compI, Theorem~``Plain staging under completeness'', by which, under
+\cond{private}, the staged execution has finitely many classes, or exactly
+one, exactly when the direct one has; on sets it follows from part~(2) of
+that theorem.
 \end{proof}
 
 The third test does not survive staging, even with \cond{private}: a first
@@ -1446,7 +1448,7 @@ follows.
 (2) By~(1), $\mathrm{ef}_A(P)$ has, up to reindexing and variants, the
 clauses of $r(P^{\cp}_A)$, in which $\sy k$ does not occur, and two plain
 programmes related so have the same executions, up to variants of the
-plain residuals (\compI, Lemma~``Execution respects equivalence'' and \compI, Definition~``Equivalence over $\Rc$'').
+plain residuals (\compI, Lemma~``Maps and equivalences'' and \compI, Definition~``Equivalence over $\Rc$'').
 Applying~(1) to $X := r(P^{\cp}_A)$ on $B$, and to $X := P$ on $A \cup B$,
 the two sides have the counts of $r((r(P^{\cp}_A))^{\cp}_B)$ and of
 $r(P^{\cp}_{A \cup B})$, which \compI, Theorem~``Plain staging under completeness''(1) compares on
