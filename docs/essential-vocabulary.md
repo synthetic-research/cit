@@ -607,7 +607,7 @@ Throughout, programmes are plain and executed under completeness, and series are
   2. Suppose moreover that, for every class E without literals, the weights t(E) of the scalars t with q(t) have a finite supremum. Then:
      - every type determined by each side is of one of the three sorts in (1);
      - every series on that interface is a point of its type under every interpretation.
-- **III Thm 5.52 (LOG-066), the closed wire.** [checked]
+- **III Thm 5.56 (LOG-066), the closed wire.** [checked]
   - **Setting.** Let w be the series [a_1⁻(y), a_2⁺(y)] of weight 1. It is a point of R_w := {a_1 with −, a_2 with +}, and the identity of {a_1 with +}.
   - **The equivalence.** If q accepts [ ], the following are equivalent:
     - (i) with types with closed sides, and the closed tensor and par, for every formula, a series is a point of its type under every interpretation exactly when it is the series of a proof net of the formula;
@@ -615,16 +615,16 @@ Throughout, programmes are plain and executed under completeness, and series are
     - (iii) on the points of R_w, the predicate satisfied by w alone is closed;
     - (iv) for every formula, the predicate satisfied exactly by the series of its proof nets is closed;
     - (v) as (ii), with types determined by each side.
-  - **If they hold,** 8 + ⌈log₂ k⌉ interpretations suffice for a formula with k atoms (III Cor 5.41).
+  - **If they hold,** 8 + ⌈log₂ k⌉ interpretations suffice for a formula with k atoms (III Cor 5.45).
   - **If q rejects [ ],** these still hold:
     - (i) implies (ii) and (iv);
     - each of (ii), (iv) and (v) implies (iii);
     - (ii) and (v) are equivalent.
   - **Now:** the wire, w, is closed.
-- **III Thm 5.111 (LOG-070), factorisation of proof tests.** [checked]
+- **III Thm 5.115 (LOG-070), factorisation of proof tests.** [checked]
   - **The tests.** For a formula F there are:
     - a set H_F of maps h out of the interface of F, built from the switching graphs of F, one-literal tests, identities and two coding maps;
-    - for each h, a finite set Φ_h of maps p into R_w (III Lemma 5.49).
+    - for each h, a finite set Φ_h of maps p into R_w (III Lemma 5.53).
   1. Suppose q accepts [ ], and the predicate satisfied by w alone is closed. Then the points of F's interface that pass every test z ∘ p ∘ h, with z ranging over the tests of R_w that w passes, are exactly the series of the proof nets of F.
   2. At F_[ ], eight tests z suffice, so finitely many tests in all. At F_1, the same finitely many tests single out the proof nets among the points without terms.
 - **III Thm 7.26 (LOG-107), point rigidity.** [checked]
@@ -866,7 +866,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | focus, outcome, orthogonal | predicate on scalars, x ∘ u, passes | III Def 3.2 |
 | slack, interval and tight type | type, type with closed sides, type determined by each side | III Def 4.1 |
 | uniform point | a point under every interpretation | III Def 5.1 |
-| the wire is closed | the predicate satisfied by w alone is closed | III Thm 5.52 |
+| the wire is closed | the predicate satisfied by w alone is closed | III Thm 5.56 |
 | absorbs; bounded; degenerate; lossless | q(s + c) whenever q(s); a finite supremum of weights; no point or no test; no clause without literals | III Defs 3.12 and 3.16, Thm 5.10 |
 | finite flat point | finite point of binary clauses | IV Def 4.2 |
 | ground relation, ground weight | ground instances of the binary clauses; their total weight | IV Def 4.2 |
