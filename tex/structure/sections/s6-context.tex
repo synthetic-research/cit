@@ -417,19 +417,21 @@ In the setting above:
 \end{enumerate}
 No finiteness is assumed for (1).
 \end{theorem}
-% status: partly Lean: for A in B and programmes whose clauses carry no
-% groups and whose requirements are presented,
-% Programme.expansionClass_surjective,
-% Programme.hiding_resolventsAgree,
-% Programme.expansionClass_injectiveAt_iff,
-% Programme.injectiveOn_of_countsAgree,
-% Programme.countsAgree_of_injectiveOn,
-% Programme.hiding_sameCounts_of_rigidPub,
-% Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses,
-% at main 8438f77d; by hand: the general case, including clauses with groups
-% and requirements that are not presented, the counts from injectivity over
-% the residuals with finitely many direct classes, summed over degrees and
-% degree by degree, and the necessity of rigid_pub(A, B), proof in the paper
+% status: partly Lean: for programmes whose clauses carry no groups and for A
+% in B, (1) Programme.expansionClass_surjective,
+% Programme.hiding_resolventsAgree; (2) the fibres,
+% Programme.expansionClass_eq_iff, Contraction.finite_fibre_expansionClass,
+% Programme.expansionClass_injectiveAt_iff, and the counts, for every
+% reading of residuals that does not separate variants,
+% Contraction.counts_eq_iff, Contraction.mk_direct_lt_staged, on resolvents
+% Contraction.countsAgree_iff_injective, and refined by degree,
+% Contraction.classDegree_expansionClass,
+% Contraction.countsByDegree_eq_iff,
+% Contraction.mk_direct_lt_staged_degree; (3) Programme.rigidPub_iff, with
+% plain probes Programme.rigidPub_iff_embed, and
+% Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses; at main
+% af213c67; by hand: A not in B, and the general case, with clauses with groups,
+% proof in the paper
 
 The proof (Appendix~\ref{context:app-forgetting}) rests on one
 factorisation. An isomorphism $(\phi, g)$ over $Y + W$ between two
@@ -545,14 +547,17 @@ symbols.
 \end{enumerate}
 Neither rigidity nor finiteness is assumed.
 \end{theorem}
-% status: partly Lean: for A in B and programmes whose clauses carry no
-% groups and whose requirements are presented, (3), with the degrees
-% forgotten (each coefficient summed over all degrees), is
-% Contraction.weightedExecution_union_hide with
-% Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre
-% and Contraction.finsum_inv_autCard_symmetricClass, at main 8438f77d; by
-% hand: (1), (2), the grading of (3) and its general case, including clauses
-% with groups and requirements that are not presented, proof in the paper
+% status: partly Lean: for programmes whose clauses carry no groups and for A
+% in B, (3): the first identity,
+% Contraction.finsum_inv_autCard_symmetricClass, with
+% Contraction.tsum_inv_autCard_fibre; the second, coefficient by
+% coefficient at each degree and each labelled list up to variants that
+% keep labels, Contraction.gradedWeightedExecution_union_hide, with
+% Contraction.tsum_gradedWeightedExecution, and summed over the degrees,
+% Contraction.weightedExecution_union_hide, with
+% Contraction.tsum_groupoidWeight_fibre; at main af213c67; by hand: (1), (2),
+% (3) for A not in B, and the general case, with clauses with groups, proof
+% in the paper
 
 \begin{proof}
 (1) is Lemma~\ref{lem:orbit-stabiliser} with $J'$ all indices. In (3), the
