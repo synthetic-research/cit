@@ -10,14 +10,13 @@ executed: when $\Sym$ contains a symbol $\sy b$ besides $\nil$ and
 $\sy a$, the set $\{\sy a^+(x)\}$ requires $\sy a^-(\sy b)$, and
 $\{\sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z))\}$ does not, while for
 $\Sym = \{\nil, \sy a\}$ the two require the same literals
-(Example~\ref{ex:fresh-needed}(2)). This chapter describes the sets of
-obligations for one requirement by normal forms, decides the question over
-a finite set of symbols and says what deciding it costs, and shows that a
-requirement is presented by a set of expressions exactly when it is ground
+(Example~\ref{ex:fresh-needed}(2)). The sets of obligations for one
+requirement have normal forms; over a finite set of symbols the question
+is decidable, and we measure what deciding it costs; and a requirement is
+presented by a set of expressions exactly when it is ground
 (Theorem~\ref{thm:ground-instances}(4)).
 
-\paragraph{What this chapter uses.}
-It uses only the calculus of \compI, recalled here. Terms are built from
+We recall the calculus of \compI. Terms are built from
 variables and the symbols of a fixed set $\Sym$, which contains a
 designated symbol $\nil$, by pairing $(t, u)$; a literal $f^s(t)$ has the
 symbol $\sym(f^s(t)) := f$, a sign $s \in \{+, -\}$, with opposite $\bar s$,
