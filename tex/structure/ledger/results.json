@@ -11754,8 +11754,8 @@
      "line": 66
     }
    ],
-   "fingerprint": "792f6cbbb1654079",
-   "statement": "with the same objects and the same isomorphisms. For programmes whose\nclauses carry no groups and whose requirements are presented, Lean checks\nthese statements (Appendix~\\ref{app:mechanisation})."
+   "fingerprint": "518db11b480b64e0",
+   "statement": "with the same objects and the same isomorphisms. For programmes whose\nclauses carry no groups, Lean checks these statements\n(Appendix~\\ref{app:mechanisation})."
   },
   {
    "file": "sections/s7-plain.tex",

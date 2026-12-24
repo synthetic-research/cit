@@ -9467,12 +9467,12 @@ sides are those of the example.
 - [sections/s4-staging.tex:1130–1132](../sections/s4-staging.tex#L1130); Section A (Proofs).
 - Status: partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, Programme.labelsUnlinkable_hide, Programme.LabelsUnlinkable.union, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, in the paragraph above
 - Lean: [`Programme.labelsUnlinkable_hide`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L631), [`Programme.LabelsUnlinkable.union`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L638), [`Programme.accepted_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L161), [`Contraction.accepted_union_hide_or_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L66).
-- Fingerprint `792f6cbbb1654079`.
+- Fingerprint `518db11b480b64e0`.
 
 ```latex
 with the same objects and the same isomorphisms. For programmes whose
-clauses carry no groups and whose requirements are presented, Lean checks
-these statements (Appendix~\ref{app:mechanisation}).
+clauses carry no groups, Lean checks these statements
+(Appendix~\ref{app:mechanisation}).
 ```
 
 ### sections/s7-plain.tex:404
