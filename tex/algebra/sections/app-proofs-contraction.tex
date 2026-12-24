@@ -2343,20 +2343,77 @@ relations of $H$ are linearly dependent.
 (2) Let $\lvert B\rvert = 4$, and $H$ a complete intersection. If $H$ has
 rank $4$ or $3$, (c) applies.
 
-\emph{Rank $2$.} Let $H$ be the sum of $H_1$ and $H_2$ over $d$, two
-complete intersections, and $G_i$ the group that $H_i$ generates. By
-Lemma~\ref{lem:contraction-free-side}, whose first lines do not use that
-$H_1$ is free, $B_i$ is the Hilbert basis of $H_i$. As
-$G_1 \cap G_2 = \mathbb Z d$ has rank $1$ and $G_1 + G_2$, the group that
-$H$ generates, has rank $2$, the ranks of $H_1$ and $H_2$ add up to $3$.
-As $1 \le \operatorname{rank} H_i \le \lvert B_i\rvert$ and
-$\lvert B_1\rvert + \lvert B_2\rvert = 4$, one of them, $H_1$ say, has
-rank $\lvert B_1\rvert$, and is free. By
-Lemma~\ref{lem:contraction-free-side}, $H$ is a free extension of $H_2$,
-which is a complete intersection with at most three elements in its
-Hilbert basis, hence an iterated free extension, by (1). So $H$ is an
-iterated free extension, and the two weightings agree at every
-annotation.
+\emph{Rank $2$.} As $\lvert B\rvert$ minus the rank of $H$ is $2$, two
+binomials $f_j = x^{\mu_j} - x^{\nu_j}$, $j = 1, 2$, generate $I_H$, and
+neither generates it alone: by (a), the difference of its exponents would
+generate $L$, which has rank $2$. So $f_1$ and $f_2$ are nonzero, and
+$f_j$ has the two monomials $x^{\mu_j} \ne x^{\nu_j}$. Neither of them is
+$1$: as $\deg \mu_j = \deg \nu_j$, and as $\deg \gamma \ne 0$ for every
+nonzero $\gamma \in \mathbb N^B$, the elements of $B$ being nonzero
+elements of $\mathbb N^V$, $\mu_j = 0$ would give $\nu_j = 0$, and
+conversely. And no variable $x_b$ divides both monomials of $f_j$.
+Otherwise $f_j = x_b f$ for the binomial
+$f := x^{\mu_j - e_b} - x^{\nu_j - e_b}$, with $e_b$ the unit vector at
+$b$, which lies in $I_H$ and has the degree $r := \deg \mu_j - b$. In an
+expression $f = q_1 f_1 + q_2 f_2$, we may keep in each $q_i$ only the
+monomials $x^\gamma$ with $\deg \gamma$ plus the degree of $f_i$ equal to
+$r$, as in (d): the products of the other monomials with $f_i$ have other
+degrees, so that they add up to $0$. For $q_j$, this $\deg \gamma$ would
+be $-b$, which is the degree of no monomial, as $b \ne 0$ lies in
+$\mathbb N^V$; so $f$ is a multiple of the other binomial, and so is
+$f_j = x_b f$, and the other binomial would generate $I_H$ alone.
+Finally, every monomial of an element of $I_H$, which is
+$q_1 f_1 + q_2 f_2$ for some polynomials $q_1$ and $q_2$, occurs in
+$q_1 f_1$ or in $q_2 f_2$, so that it is a multiple of a monomial of $f_1$
+or of $f_2$, which is not $1$.
+
+The nonnegative real combinations of the elements of $B$ form a cone $C$
+that spans a plane, as $H$ has rank $2$, and contains no line, as
+$C \subseteq \mathbb R_{\ge 0}^V$. So, as in the first lines of the proof
+of Lemma~\ref{lem:contraction-rank-two-basis}, which do not use
+normality, $C$ has two edges, half-lines that contain elements of $B$
+and meet only at $0$, and $C$ is the set of the nonnegative combinations
+of any two nonzero points, one on each edge. If two elements $b$ and
+$b'$ of $B$ lie on one edge, then $b'$ is a positive multiple of $b$,
+rational as both have integer entries, so that $sb = tb'$ for some
+positive integers $s$ and $t$, and $x_b^s - x_{b'}^t$ lies in $I_H$. If
+an element $b$ of $B$ lies on neither edge, let $b'$ and $b''$ be
+elements of $B$ on the two edges; then $b = \sigma b' + \tau b''$ for
+some nonnegative reals $\sigma$ and $\tau$, which are positive, as $b$
+lies on neither edge, and rational, as $b'$ and $b''$ are linearly
+independent and $b$, $b'$ and $b''$ have integer entries; so
+$cb = sb' + tb''$ for some positive integers $c$, $s$ and $t$, and
+$x_b^c - x_{b'}^s x_{b''}^t$ lies in $I_H$. By the end of the previous
+paragraph, applied to $x_b^s$ or to $x_b^c$, some monomial of $f_1$ or of
+$f_2$ is a power of $x_b$ other than $1$; and, applied to
+$x_{b'}^s x_{b''}^t$, some monomial of $f_1$ or of $f_2$ other than $1$
+has no variable other than $x_{b'}$ and $x_{b''}$.
+
+This gives three monomials of $f_1$ and $f_2$, none of them $1$, no two
+of which share a variable. Indeed, each edge contains an element of $B$,
+and no element of $B$ lies on both. If an edge contains two or more
+elements of $B$, then every element of $B$ shares an edge with another or
+lies on neither edge, except at most one, alone on the other edge; so
+three elements of $B$ give powers of three different variables. Otherwise
+each edge contains a single element of $B$, $b_1$ and $b_2$, and the other
+two, $b_3$ and $b_4$, lie on neither edge; they give a power of $x_{b_3}$,
+a power of $x_{b_4}$ and, with $b' = b_1$ and $b'' = b_2$, a monomial in
+$x_{b_1}$ and $x_{b_2}$ alone. These three monomials are different, as
+none is $1$ and no two share a variable, and each is a monomial of $f_1$
+or of $f_2$, which have two monomials each; so one of $f_1$ and $f_2$ has
+two of the three as its two monomials, and the third is a monomial of the
+other. Up to sign, which does not change the ideal that they generate,
+write the first as $x^{\beta_1} - x^{\alpha_1}$ and the second as
+$x^{\beta_2} - x^{\alpha_2}$, with $x^{\beta_2}$ the third monomial. The
+supports of $\beta_1$ and $\beta_2$ are disjoint, and that of $\alpha_1$
+misses that of $\beta_2$, as no two of the three monomials share a
+variable; that of $\alpha_1$ misses that of $\beta_1$, and that of
+$\alpha_2$ that of $\beta_2$, as no variable divides both monomials of
+$f_1$, nor both of $f_2$. These are the conditions of
+Proposition~\ref{prop:contraction-iterated-free} for these two nonzero
+binomials, in this order; so $H$ is an iterated free extension, and the
+two weightings agree at every annotation, by
+Theorem~\ref{thm:contraction-agreement}(1).
 
 \emph{Rank $1$.} By (e), let $H \subseteq \mathbb N$, with the Hilbert
 basis $B$ of four elements, which have no common divisor other than $1$.
