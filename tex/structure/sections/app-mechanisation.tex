@@ -1,2 +1,140 @@
 % The coordinator writes this file at integration.
 \section{Mechanisation and computed checks}\label{app:mechanisation}
+
+Which results of this paper has a machine checked? A Lean~4 library
+\cite{TSRepo}, at commit \texttt{8438f77d}, formalises the calculus of
+Section~\ref{sec:calculus} and proves the results of Table~\ref{tab:lean},
+as stated or in the reading that the table gives; the others are proved by
+hand. Its core depends on Lean alone, and a second package on Mathlib and
+the core; its continuous integration treats every warning as an error and
+admits no axiom beyond Lean's three standard ones. Its general objects are
+programmes whose groups are trivial and whose requirements are presented,
+without weights or degrees; the second package adds the groups of the
+classes of one execution, and weights. Table~\ref{tab:computed} lists the
+computed checks. The repository, at the tag \papertag{} of this paper,
+holds in the folder \texttt{tex/structure/record} the declarations and what
+they prove, item by item, and the inventory of the computed checks, and in
+the folder \texttt{tex/structure/checks} the scripts of the first two
+checks and of one check for the record \cite{StructureRecord}, the logs of
+their runs and how to run them. The declaration list also covers the
+results that moved to the record, to the maximality supplement
+\cite{MaximalitySupplement} and to the note on Eng and Seiller's statements
+\cite{SourcesNote}.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Items & What Lean proves \\
+\midrule
+Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
+  as stated, with lists of equations for sets \\
+Definitions~\ref{def:completion}, \ref{def:execution}
+  and~\ref{def:forget}, for plain programmes & F7 &
+  execution, for every completion; the plain residual of a class does not
+  depend on its representative or on the unifier \\
+Definition~\ref{def:interaction} and the reading after it, for plain
+  programmes; Fact~\ref{fact:covers};
+  Example~\ref{ex:labels-at-work}(1) & F45, F34, F48 &
+  the two executions of plain programmes agree; covers, for plain
+  programmes; the example \\
+\midrule
+Theorem~\ref{thm:staging} & package &
+  for $X$ whose groups are trivial and $W$ free of $A$: expansion is a
+  bijection from the classes of $(X_A + W)_B$ onto those of
+  $(X + W)_{A \cup B}$ that keeps residuals up to variants, and a
+  bijection on automorphisms; for $A \subseteq B$ and every $W$, the fully
+  faithful half of the separation part \\
+Corollary~\ref{cor:laws}, for trivial groups & F47, F49 &
+  with the groups of the classes forgotten: sums, congruence, executing
+  twice, associativity and idempotence \\
+Section~\ref{staging:sec:programmes}, paragraph \emph{Executing part of a
+  plain programme} & F50 & with the groups forgotten, under
+  \cond{private}: the same plain residuals, and the same counts under
+  $\rigpub{A}{B}$ \\
+\midrule
+Definition~\ref{def:readings}; Example~\ref{ex:abstract-group} &
+  F8, F9, F13 &
+  the comparisons of executions on sets and on counts; the covers of the
+  loop $[\sy b^+(x), \sy b^-(x)]$, pairwise not isomorphic, and their
+  automorphisms, the rotations \\
+Theorem~\ref{thm:forgetting} & F46 &
+  in part, for trivial groups and $A \subseteq B$: the comparison is onto
+  and keeps residuals; its fibres; the tree and finite cases \\
+Theorem~\ref{thm:weights} & package &
+  the weights of one execution, for $A \subseteq B$, with weights on the
+  indices and no degrees \\
+Lemma~\ref{lem:rigidity} & F40 & as stated \\
+\midrule
+Examples~\ref{ex:competition}, \ref{ex:eligibility}
+  and~\ref{ex:symmetry}; Table~\ref{tab:mechanisms} &
+  F10--F15, C1 &
+  the witnesses of the mechanisms, under each completion \\
+Theorem~\ref{thm:closure} & C2--C5 &
+  (1); (2) under \cond{private}, and its inclusion; (3); and the
+  witnesses that their hypotheses are needed \\
+\midrule
+Fact~\ref{fact:maximality} & F32 & as stated \\
+Definition~\ref{def:expansion}, Theorem~\ref{thm:surjection},
+  Corollary~\ref{cor:surjection} & F36--F38, F42 &
+  as stated, the finite case of the corollary included, and under
+  completeness with \cond{private} \\
+Proposition~\ref{prop:rig-finite} & F41 & as stated \\
+The statements of ES2022 and of Eng's thesis that fail \cite{SourcesNote} &
+  F2, F3, F5, F6, F16--F27 &
+  the readings of their definitions; each failure on its
+  witnesses, for the selections closed under $\operatorname{op}$; the
+  premises \\
+\bottomrule
+\end{tabularx}
+\caption{The results that the Lean library proves. The items are those of
+the declaration list in the repository, which also names the declarations
+that no item covers and says what is by hand; ``package'' refers to its
+section on the second package.}
+\label{tab:lean}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & What is computed, and the outcome \\
+\midrule
+Theorem~\ref{thm:staging}, with Corollary~\ref{cor:laws} and
+  Theorem~\ref{thm:weights} &
+  both sides, class by class, on ground programmes with groups and
+  kernels, up to $7$ leaves: $8$ by hand and $1{,}138$ random or targeted,
+  which agree where the hypotheses hold; three broken comparisons, on $400$
+  more, each of which fails on some \\
+Theorem~\ref{thm:multiplicities} &
+  the wire, to degree~$5$; on $390$ programmes with variables, to
+  degree~$3$, the $2^k$ splittings, the series of two and three stages,
+  commutation and two mutants: agreement, and the mutants are told apart \\
+Theorem~\ref{thm:staging}: (P2) is needed only on $A \setminus B$ &
+  both sides, on small programmes up to degree~$4$: agreement \\
+Theorem~\ref{thm:counts-compose}, against
+  Definition~\ref{def:character} &
+  brute force on kernels, both completions, cycles with holonomy and the
+  group $D_4$: no mismatch in more than $4{,}000$ pairs $(K, y)$ \\
+Theorem~\ref{thm:wheels}, Corollary~\ref{cor:factoring}(3) &
+  for the subgroups of $\mathfrak{S}_2$ to $\mathfrak{S}_4$, as many
+  classes beside the wheels as double cosets; for those of
+  $\mathfrak{S}_1$ to $\mathfrak{S}_6$, the same numbers of double cosets
+  exactly for Gassmann-equivalent subgroups; the Gassmann pairs in
+  $\mathfrak{S}_6$ to $\mathfrak{S}_8$ agree, one of them beside $13$
+  contexts \\
+Theorem~\ref{thm:full-counts} & its probes, in $14$ cases: agreement; with
+  labels forgotten, a witness beside $6$ contexts: equal counts \\
+Theorem~\ref{thm:full-weights} & the probe reading, for three modules to
+  degree~$3$: agreement \\
+Theorem~\ref{thm:masking} &
+  $60$ random derivation systems: agreement, with no failure \\
+\bottomrule
+\end{tabularx}
+\caption{The computed checks, evidence on finite examples, not proofs. The
+inventory in the repository describes each, with the checks for the
+companions; the scripts of the first two are in the repository.}
+\label{tab:computed}
+\end{table}
