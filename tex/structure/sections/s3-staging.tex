@@ -417,10 +417,10 @@ Let $\sel = (\selm, \selq)$ be a selection of a contraction system.
   $(v, r) \mapsto (\phi(v), p(g_v)(r))$. Its weight is $\prod_v w(x_v)$,
   with $0 \cdot \infty = 0$ and the empty product $1$, and its degree is
   $\sum_v n(x_v)$.
-\item An object $((x_v)_{v \in V}, N, c)$ of $\Econf_\sel(\Fam(X))$ is
-  \emph{connected} when $V$ is nonempty and every two elements of $V$ are
-  joined by a path of pairs of $N$. The \emph{execution} $\Int_\sel(X)$ is
-  the full subgroupoid of $\Econf_\sel(\Fam(X))$ on the connected objects.
+\item The \emph{execution} $\Int_\sel(X)$ is the full subgroupoid of
+  $\Econf_\sel(\Fam(X))$ on the \emph{connected} objects
+  $((x_v)_{v \in V}, N, c)$: those with $V$ nonempty and every two elements
+  of $V$ joined by a path of pairs of $N$.
 \end{enumerate}
 \end{definition}
 
@@ -646,14 +646,15 @@ is.
 literals with one symbol, the \emph{symbol} of the link, and the link is
 \emph{on} $A$ when its symbol is in $A$. A position that an execution
 leaves unlinked keeps its type, and that type is not required
-(Lemma~\ref{lem:inert}). In stellar resolution, relative to a requirement
+(Lemma~\ref{lem:inert}(1)). In stellar resolution, relative to a requirement
 that contains $\Req(X)$, no label of $X$ is then complementary to a label
 on $A$ that an interaction accepted on $A$ leaves unlinked, and no two
 values that two such interactions leave unlinked on $A$ are complementary:
-residuals never link on $A$. So a context free of $A$ can neither link the
-residuals of $X_A$ on $A$ nor require them, and a second execution is
-blind to $A$: $\Int_B(X_A + W) = \Int_{A \cup B}(X_A + W)$ for $W$ free of
-$A$ and every set of symbols $B$. The survivors stay in the residuals;
+residuals never link on $A$ (Lemma~\ref{lem:inert}(2)). So a context free
+of $A$ can neither link the residuals of $X_A$ on $A$ nor require them, and
+a second execution is blind to $A$: $\Int_B(X_A + W) = \Int_{A \cup B}(X_A
++ W)$ for $W$ free of $A$ and every set of symbols $B$
+(Lemma~\ref{lem:inert}(3)). The survivors stay in the residuals;
 execution does not eliminate $A$. In the first stage, a programme with no
 label on $A$ stays aside: executing $X + W$ on $A$, relative to any
 requirement, executes $X$ and leaves each object of $W$ alone
@@ -915,9 +916,11 @@ not (Theorem~\ref{thm:forgetting}(3)).
   \node[ts star=2] (r\row) at (0,\y) {$\sy e^+$\nodepart{two}$\sy e^+$};
   \node[ts block, fit=(r\row)] (rb\row) {};
   \node[ts star=2, anchor=one north] (rl\row) at
-    ($(r\row.one south)+(-0.9,-0.95)$) {$\sy e^-$\nodepart{two}$\sy \l$};
+    ($(r\row.one south)+(-0.9,-0.95)$)
+    {$\sy e^-$\nodepart{two}$\sy \l\vphantom{\sy d}$};
   \node[ts star=2, anchor=one north] (rr\row) at
-    ($(r\row.two south)+(0.9,-0.95)$) {$\sy e^-$\nodepart{two}$\sy \r$};
+    ($(r\row.two south)+(0.9,-0.95)$)
+    {$\sy e^-$\nodepart{two}$\sy \r\vphantom{\sy d}$};
   \draw[ts link] (r\row.one south) --
     node[ts colour, left=1.5pt] {$\sy e$} (rl\row.one north);
   \draw[ts link] (r\row.two south) --
@@ -937,7 +940,7 @@ not (Theorem~\ref{thm:forgetting}(3)).
 \node[ts star=3, right=7mm of u1] (u2)
   {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
 \node[ts star=2, anchor=one north] (ua) at ($(u1.three south)+(0,-1.1)$)
-  {$\sy e^-$\nodepart{two}$\sy a$};
+  {$\sy e^-$\nodepart{two}$\sy a\vphantom{\sy d}$};
 \node[ts star=2, anchor=one north] (ud) at ($(u2.three south)+(0,-1.1)$)
   {$\sy e^-$\nodepart{two}$\sy d$};
 \draw[ts link] (u1.three south) --
