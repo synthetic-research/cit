@@ -169,6 +169,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Series
 import TranscendentalSyntaxMathlib.Lists.AtOne.Staging
 import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
+import TranscendentalSyntaxMathlib.Lists.AtOne.Graded.Values
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.AtomTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ChoiceInteractions
