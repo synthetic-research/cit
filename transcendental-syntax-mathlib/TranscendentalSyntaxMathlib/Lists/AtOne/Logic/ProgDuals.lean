@@ -31,9 +31,10 @@ on `R*`, through the unitor `R* ⊗ I ≅ R*` (`InterfaceProg.ihomUnitIso`):
   are those of `(R*, X, U)`.
 * Polars move to `R*` (`InterfaceProg.polar_image_testPoint`,
   `InterfaceProg.testPolar_image_pointTest`), so the dual of an interval or tight type is one
-  (`InterfaceProg.isInterval_dualType_iff`, `InterfaceProg.isTight_dualType_iff`), and Theorem
-  4.3(3) (LOG-030) holds on `R*`: `⟨U, U'⟩* = ⟨pol(U'), pol(U)⟩`
-  (`InterfaceProg.dualType_ival`).
+  (`InterfaceProg.isInterval_dualType_iff`, `InterfaceProg.isTight_dualType_iff`,
+  `InterfaceProg.dualIntervalType`, `InterfaceProg.dualTightType`), and the forgetful functors and
+  the inclusion of tight types into interval types keep the dual; Theorem 4.3(3) (LOG-030) holds
+  on `R*`: `⟨U, U'⟩* = ⟨pol(U'), pol(U)⟩` (`InterfaceProg.dualType_ival`).
 * `A** = A`: with `R** = R` (`Interface.dual_dual`), the identity of `R` is an isomorphism of slack
   types `A ≅ A**` (`InterfaceProg.dualTypeDualIso`), natural in `A` as `f** = f`
   (`InterfaceProg.transpose_transpose`, `InterfaceProg.dualTypeInvolution`).
@@ -524,7 +525,8 @@ dual interface; a morphism `f : R → S` is the morphism `f : S* → R*` with th
 unitor `R* ⊗ I ≅ R*` carries Lean's dual of a morphism to it, and is an isomorphism of slack types
 from Lean's dual `A ⊸ ⊥s` to `A*`, and from `clt(A ⊸ ⊥)` to `A*` for an interval type `A`, whose
 points and tests are those of `Contraction.Logic.SlackType.starAutonomy` and
-`Contraction.Logic.SlackType.intervalStarAutonomy`; the dual of an interval or tight type is one;
+`Contraction.Logic.SlackType.intervalStarAutonomy`; the dual of an interval or tight type is one,
+so the forgetful functors and the inclusion `ι` of tight types into interval types keep the dual;
 `⟨U, U'⟩* = ⟨pol(U'), pol(U)⟩`; `A** = A` on `R** = R`, with `f** = f`; and Paper III's
 formulation of star-autonomy holds for the three kinds with the involution `A ↦ A*`: the dual on
 `R*`, acting on maps as the same series, and `A** = A`. -/
@@ -547,6 +549,10 @@ theorem dualType_comparison :
       (intervalHomDualIso A hA).hom.hom = (ihomUnitIso A.interface).hom) ∧
     (∀ A : SlackType q, IsInterval q (dualType q A) ↔ IsInterval q A) ∧
     (∀ A : SlackType q, IsTight q (dualType q A) ↔ IsTight q A) ∧
+    (∀ A : IntervalType q, (dualIntervalType q A).obj = dualType q A.obj) ∧
+    (∀ A : TightType q, (dualTightType q A).obj = dualType q A.obj ∧
+      (TightType.toInterval q).obj (dualTightType q A) =
+        dualIntervalType q ((TightType.toInterval q).obj A)) ∧
     (∀ (R : InterfaceProg Sym) (U U' : Set (𝟙_ (InterfaceProg Sym) ⟶ R)) (h : U ⊆ U'),
       q.IsClosed U → dualType q (ival q U U' h) =
         ival q (testPoint R '' q.polar U') (testPoint R '' q.polar U)
@@ -574,6 +580,7 @@ theorem dualType_comparison :
     fun _ _ f => pre_app_unit f,
     fun A => ⟨rfl, comp_ihomUnitIso_hom A.interface, ihomUnitIso_hom_comp_pointTest A.interface⟩,
     fun _ _ => rfl, fun _ => isInterval_dualType_iff, fun _ => isTight_dualType_iff,
+    fun _ => rfl, fun _ => ⟨rfl, rfl⟩,
     fun _ _ _ h hU => dualType_ival h hU, fun _ => rfl, fun f => transpose_transpose f,
     ⟨rfl, fun f => dualTypeFunctor_map_hom f, fun _ => rfl⟩,
     ⟨rfl, fun f => dualIntervalTypeFunctor_map_hom f, fun _ => rfl⟩,
