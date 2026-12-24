@@ -826,14 +826,14 @@ rounds, for each given $k$.
 \end{theorem}
 % status: partly Lean: in row 14, (H) exactly when H_h,
 % Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31; in row
-% 15, (H) exactly when H_d for the larger d = 2^(h + c nu + 2),
-% Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff at main
-% b4bfaee2, and a decision, from the clauses, of whether P lies in row 15
+% 15, (H) exactly when H_d for d = h + c nu,
+% Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main
+% b1f9737b, and a decision, from the clauses, of whether P lies in row 15
 % and, if it does, whether it satisfies (H),
 % Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand:
-% the decision in row 14 and the bound h + c nu of row 15, the other rows,
-% the costs, and the decisions of whether P lies in the other rows or is
-% stable after k rounds; computed, Appendix \ref{app:checks}:
+% the decision in row 14, the other rows, the costs, and the decisions of
+% whether P lies in the other rows or is stable after k rounds; computed,
+% Appendix \ref{app:checks}:
 % check_flat_H.py, check_unary_H.py, check_multi_unary_H.py,
 % check_flat_branching_H.py, check_linear_address_H.py,
 % check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py,
@@ -1716,17 +1716,18 @@ $j$ with a position on $R$, counted up to renamings of the variables.
   decidable.
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: (1), with h, c and nu as Contraction.Matchings.hgt,
+% status: Lean: (1), with h, c and nu as Contraction.Matchings.hgt,
 % Contraction.Matchings.shiftBound and Contraction.Matchings.stateCount:
 % Contraction.Matchings.OneSymbol.shiftGraded_flow_heights (the bound) and
 % Contraction.Matchings.OneSymbol.shiftGraded_flows_cover (finitely many
-% flows); in (2), H_d for the larger d = max(h, 2^(h + c nu + 1) - 2),
-% Contraction.Matchings.OneSymbol.shiftGraded_satisfiesHeight_max, so that
-% (H) holds exactly when H_d does for d = 2^(h + c nu + 2),
-% Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff; at main
-% b4bfaee2; and the decision of (H),
-% Contraction.Matchings.OneSymbol.decideSatisfiesH, at main 3e222cec; by
-% hand: in (2), H_d for d = h + c nu, and the least such d
+% flows), at main b4bfaee2; (2),
+% Contraction.Matchings.OneSymbol.shiftGraded_satisfiesHeight_bound (H_d
+% for d = h + c nu),
+% Contraction.Matchings.OneSymbol.shiftGraded_isLeast_wordHeights (the
+% least such d) and
+% Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound (the
+% equivalence), and the decision of (H),
+% Contraction.Matchings.OneSymbol.decideSatisfiesH, at main b1f9737b
 
 The proof (Appendix~\ref{frag:app-graded}) follows the lows of the shifts.
 In a word whose flow is not disjoint, let $s_i$ be the shift of the flow of
