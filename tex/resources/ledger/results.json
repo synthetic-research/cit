@@ -790,7 +790,7 @@
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
-   "status": "Lean: ResourceScanner.Split.split_composite, where e' is a new symbol (ResourceScanner.Split.q) that occurs in no argument: rk f_D = 3 and rk g_D = 1 (ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks, the rank being the number of distinct variables), exactly one class on S under completeness (ResourceScanner.Split.split_one_class), a path from the entry to the exit through 5 * 2^D - 2 instances other than the wire and 5 * 2^D - 4 instances of the wire, with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow); Contraction.QuantitativeZeta.split_scanner_coefficient: with weights in (0, infinity), the coefficient of the class is the product of the weights of the instances of the path, in (0, infinity), and 1 when every weight is 1; at main fd1576b9",
+   "status": "Lean: ResourceScanner.Split.split_composite, where e' is a new symbol (ResourceScanner.Split.q), none of the symbols of the scanner (ResourceScanner.source_symbols): rk f_D = 3 and rk g_D = 1 (ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks, the rank being the number of distinct variables), exactly one class on S under completeness (ResourceScanner.Split.split_one_class), a path from the entry to the exit through 5 * 2^D - 2 instances other than the wire and 5 * 2^D - 4 instances of the wire, with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow); Contraction.QuantitativeZeta.split_scanner_coefficient: with weights in (0, infinity), the coefficient of the class is the product of the weights of the instances of the path, in (0, infinity), and 1 when every weight is 1; at main fd1576b9",
    "lean": [
     {
      "name": "ResourceScanner.Split.split_composite",
@@ -801,6 +801,11 @@
      "name": "ResourceScanner.Split.q",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Scanner.lean",
      "line": 21
+    },
+    {
+     "name": "ResourceScanner.source_symbols",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean",
+     "line": 437
     },
     {
      "name": "ResourceScanner.Split.F_ranks",
@@ -831,8 +836,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 506,
-     "end_line": 525
+     "line": 507,
+     "end_line": 526
     }
    ],
    "cites": [
@@ -856,8 +861,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 564,
-   "end_line": 587,
+   "line": 565,
+   "end_line": 588,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -889,8 +894,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 628,
-   "end_line": 640,
+   "line": 629,
+   "end_line": 641,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -899,8 +904,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 643,
-     "end_line": 656
+     "line": 644,
+     "end_line": 657
     }
    ],
    "cites": [],
@@ -921,8 +926,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 662,
-   "end_line": 671,
+   "line": 663,
+   "end_line": 672,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -931,8 +936,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 677,
-     "end_line": 691
+     "line": 678,
+     "end_line": 692
     }
    ],
    "cites": [
@@ -959,8 +964,8 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 706,
-   "end_line": 718,
+   "line": 707,
+   "end_line": 719,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -995,8 +1000,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 763,
-   "end_line": 770,
+   "line": 764,
+   "end_line": 771,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -1025,8 +1030,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 784,
-   "end_line": 796,
+   "line": 785,
+   "end_line": 797,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
