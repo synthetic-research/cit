@@ -18,7 +18,7 @@
   - Paper II at a8191558;
   - Paper III at b4852e2b;
   - Paper IV at e2082f50.
-- Since 2026-12-22 a programme carries a requirement (Section 7, item 3). The entries and restatements that this changed were compared again with Paper I at aebc8e0f (structure/requirements) and Paper II at 36e19fc8 (algebra/requirements; its later head b6d172fa changes none of the statements used here). Their numbers are still those of the heads above, and the ledger ids identify the results on both.
+- Since 2026-12-22 a programme carries a requirement (Section 7, item 3). The entries and restatements that this changed were compared again with Paper I at aebc8e0f (structure/requirements) and Paper II at 36e19fc8 (algebra/requirements; its later head b6d172fa changes none of the statements used here). The result numbers in this file have since been updated to those of main at e60e961b; the ledger ids identify the results at every head.
 - The test changed the core. Section 6 lists what it found and what was corrected.
 
 **Companion files.**
