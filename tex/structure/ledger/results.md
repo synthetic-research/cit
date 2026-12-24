@@ -70,35 +70,35 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-054](#str-054) | Lemma 4.11 | Maps and equivalences | partly Lean | 11 | [sections/s4-staging.tex:526](../sections/s4-staging.tex#L526) |
 | [STR-055](#str-055) | Lemma 4.12 | The stellar reading | by hand |  | [sections/s4-staging.tex:572](../sections/s4-staging.tex#L572) |
 | [STR-056](#str-056) | Theorem 4.13 | Staging one configuration | Lean | 16 | [sections/s4-staging.tex:622](../sections/s4-staging.tex#L622) |
-| [STR-057](#str-057) | Theorem 4.14 | Families | Lean | 18 | [sections/s4-staging.tex:729](../sections/s4-staging.tex#L729) |
-| [STR-058](#str-058) | Definition 4.15 | Gluing |  |  | [sections/s4-staging.tex:823](../sections/s4-staging.tex#L823) |
-| [STR-059](#str-059) | Lemma 4.16 | Solving in stages | by hand |  | [sections/s4-staging.tex:849](../sections/s4-staging.tex#L849) |
-| [STR-060](#str-060) | Definition 4.17 | Expansion and collapse |  |  | [sections/s4-staging.tex:910](../sections/s4-staging.tex#L910) |
-| [STR-061](#str-061) | Theorem 4.18 | Two stages are one marked stage | by hand |  | [sections/s4-staging.tex:940](../sections/s4-staging.tex#L940) |
-| [STR-062](#str-062) | Lemma 4.19 | Lone instances | by hand |  | [sections/s4-staging.tex:1008](../sections/s4-staging.tex#L1008) |
-| [STR-402](#str-402) | Proposition 4.20 | Comparing selections | by hand |  | [sections/s4-staging.tex:1061](../sections/s4-staging.tex#L1061) |
-| [STR-063](#str-063) | Definition 4.21 | Modules and contexts |  |  | [sections/s4-staging.tex:1125](../sections/s4-staging.tex#L1125) |
-| [STR-064](#str-064) | Lemma 4.22 | Inert survivors | by hand |  | [sections/s4-staging.tex:1174](../sections/s4-staging.tex#L1174) |
-| [STR-065](#str-065) | Corollary 4.23 | Sums | by hand |  | [sections/s4-staging.tex:1229](../sections/s4-staging.tex#L1229) |
-| [STR-066](#str-066) | Theorem 4.24 | The staging theorem | partly Lean | 14 | [sections/s4-staging.tex:1277](../sections/s4-staging.tex#L1277) |
-| [STR-067](#str-067) | Proposition 4.25 | Privacy | by hand |  | [sections/s4-staging.tex:1438](../sections/s4-staging.tex#L1438) |
-| [STR-068](#str-068) | Corollary 4.26 | The laws | by hand |  | [sections/s4-staging.tex:1523](../sections/s4-staging.tex#L1523) |
-| [STR-069](#str-069) | Proposition 4.27 | Coherence | by hand |  | [sections/s4-staging.tex:1563](../sections/s4-staging.tex#L1563) |
-| [STR-070](#str-070) | Corollary 4.28 | One execution, with the groups of its classes | partly Lean | 6 | [sections/s4-staging.tex:1613](../sections/s4-staging.tex#L1613) |
-| [STR-071](#str-071) | Example 4.29 | Executing twice |  |  | [sections/s4-staging.tex:1672](../sections/s4-staging.tex#L1672) |
-| [STR-072](#str-072) | Corollary 4.30 | Staging on sets | partly Lean | 7 | [sections/s4-staging.tex:1794](../sections/s4-staging.tex#L1794) |
-| [STR-073](#str-073) | Definition 4.31 | Contextual equivalence |  |  | [sections/s4-staging.tex:1840](../sections/s4-staging.tex#L1840) |
-| [STR-074](#str-074) | Proposition 4.32 | The same clauses | by hand |  | [sections/s4-staging.tex:1867](../sections/s4-staging.tex#L1867) |
-| [STR-075](#str-075) | Theorem 4.33 | The algebra of execution | partly Lean | 10 | [sections/s4-staging.tex:1912](../sections/s4-staging.tex#L1912) |
-| [STR-076](#str-076) | Theorem 4.34 | Staging adds multiplicities | by hand |  | [sections/s4-staging.tex:2015](../sections/s4-staging.tex#L2015) |
-| [STR-077](#str-077) | Corollary 4.35 | Forgetting stage marks | by hand |  | [sections/s4-staging.tex:2077](../sections/s4-staging.tex#L2077) |
-| [STR-078](#str-078) | Corollary 4.36 | Counting stages | by hand |  | [sections/s4-staging.tex:2135](../sections/s4-staging.tex#L2135) |
-| [STR-079](#str-079) | Corollary 4.37 | Two stages | by hand |  | [sections/s4-staging.tex:2176](../sections/s4-staging.tex#L2176) |
-| [STR-080](#str-080) | Theorem 4.38 | Exactness | by hand |  | [sections/s4-staging.tex:2212](../sections/s4-staging.tex#L2212) |
-| [STR-081](#str-081) | Corollary 4.39 | Unique factorisation | by hand |  | [sections/s4-staging.tex:2251](../sections/s4-staging.tex#L2251) |
-| [STR-082](#str-082) | Theorem 4.40 | Idempotence | by hand |  | [sections/s4-staging.tex:2297](../sections/s4-staging.tex#L2297) |
-| [STR-083](#str-083) | Remark 4.41 | Where multiplicities matter |  |  | [sections/s4-staging.tex:2353](../sections/s4-staging.tex#L2353) |
-| [STR-084](#str-084) | Proposition 4.42 | Each property is needed | by hand |  | [sections/s4-staging.tex:2469](../sections/s4-staging.tex#L2469) |
+| [STR-057](#str-057) | Theorem 4.14 | Families | Lean | 21 | [sections/s4-staging.tex:729](../sections/s4-staging.tex#L729) |
+| [STR-058](#str-058) | Definition 4.15 | Gluing |  |  | [sections/s4-staging.tex:824](../sections/s4-staging.tex#L824) |
+| [STR-059](#str-059) | Lemma 4.16 | Solving in stages | by hand |  | [sections/s4-staging.tex:850](../sections/s4-staging.tex#L850) |
+| [STR-060](#str-060) | Definition 4.17 | Expansion and collapse |  |  | [sections/s4-staging.tex:911](../sections/s4-staging.tex#L911) |
+| [STR-061](#str-061) | Theorem 4.18 | Two stages are one marked stage | by hand |  | [sections/s4-staging.tex:941](../sections/s4-staging.tex#L941) |
+| [STR-062](#str-062) | Lemma 4.19 | Lone instances | by hand |  | [sections/s4-staging.tex:1009](../sections/s4-staging.tex#L1009) |
+| [STR-402](#str-402) | Proposition 4.20 | Comparing selections | by hand |  | [sections/s4-staging.tex:1062](../sections/s4-staging.tex#L1062) |
+| [STR-063](#str-063) | Definition 4.21 | Modules and contexts |  |  | [sections/s4-staging.tex:1126](../sections/s4-staging.tex#L1126) |
+| [STR-064](#str-064) | Lemma 4.22 | Inert survivors | by hand |  | [sections/s4-staging.tex:1175](../sections/s4-staging.tex#L1175) |
+| [STR-065](#str-065) | Corollary 4.23 | Sums | by hand |  | [sections/s4-staging.tex:1230](../sections/s4-staging.tex#L1230) |
+| [STR-066](#str-066) | Theorem 4.24 | The staging theorem | partly Lean | 14 | [sections/s4-staging.tex:1278](../sections/s4-staging.tex#L1278) |
+| [STR-067](#str-067) | Proposition 4.25 | Privacy | by hand |  | [sections/s4-staging.tex:1439](../sections/s4-staging.tex#L1439) |
+| [STR-068](#str-068) | Corollary 4.26 | The laws | by hand |  | [sections/s4-staging.tex:1524](../sections/s4-staging.tex#L1524) |
+| [STR-069](#str-069) | Proposition 4.27 | Coherence | by hand |  | [sections/s4-staging.tex:1564](../sections/s4-staging.tex#L1564) |
+| [STR-070](#str-070) | Corollary 4.28 | One execution, with the groups of its classes | partly Lean | 6 | [sections/s4-staging.tex:1614](../sections/s4-staging.tex#L1614) |
+| [STR-071](#str-071) | Example 4.29 | Executing twice |  |  | [sections/s4-staging.tex:1673](../sections/s4-staging.tex#L1673) |
+| [STR-072](#str-072) | Corollary 4.30 | Staging on sets | partly Lean | 7 | [sections/s4-staging.tex:1795](../sections/s4-staging.tex#L1795) |
+| [STR-073](#str-073) | Definition 4.31 | Contextual equivalence |  |  | [sections/s4-staging.tex:1841](../sections/s4-staging.tex#L1841) |
+| [STR-074](#str-074) | Proposition 4.32 | The same clauses | by hand |  | [sections/s4-staging.tex:1868](../sections/s4-staging.tex#L1868) |
+| [STR-075](#str-075) | Theorem 4.33 | The algebra of execution | partly Lean | 10 | [sections/s4-staging.tex:1913](../sections/s4-staging.tex#L1913) |
+| [STR-076](#str-076) | Theorem 4.34 | Staging adds multiplicities | by hand |  | [sections/s4-staging.tex:2016](../sections/s4-staging.tex#L2016) |
+| [STR-077](#str-077) | Corollary 4.35 | Forgetting stage marks | by hand |  | [sections/s4-staging.tex:2078](../sections/s4-staging.tex#L2078) |
+| [STR-078](#str-078) | Corollary 4.36 | Counting stages | by hand |  | [sections/s4-staging.tex:2136](../sections/s4-staging.tex#L2136) |
+| [STR-079](#str-079) | Corollary 4.37 | Two stages | by hand |  | [sections/s4-staging.tex:2177](../sections/s4-staging.tex#L2177) |
+| [STR-080](#str-080) | Theorem 4.38 | Exactness | by hand |  | [sections/s4-staging.tex:2213](../sections/s4-staging.tex#L2213) |
+| [STR-081](#str-081) | Corollary 4.39 | Unique factorisation | by hand |  | [sections/s4-staging.tex:2252](../sections/s4-staging.tex#L2252) |
+| [STR-082](#str-082) | Theorem 4.40 | Idempotence | by hand |  | [sections/s4-staging.tex:2298](../sections/s4-staging.tex#L2298) |
+| [STR-083](#str-083) | Remark 4.41 | Where multiplicities matter |  |  | [sections/s4-staging.tex:2354](../sections/s4-staging.tex#L2354) |
+| [STR-084](#str-084) | Proposition 4.42 | Each property is needed | by hand |  | [sections/s4-staging.tex:2470](../sections/s4-staging.tex#L2470) |
 | [STR-085](#str-085) | Example 5.1 | A fixed requirement |  |  | [sections/s5-polynomial.tex:12](../sections/s5-polynomial.tex#L12) |
 | [STR-086](#str-086) | Definition 5.2 | Groupoids over a groupoid |  |  | [sections/s5-polynomial.tex:118](../sections/s5-polynomial.tex#L118) |
 | [STR-087](#str-087) | Definition 5.3 | Polynomials |  |  | [sections/s5-polynomial.tex:144](../sections/s5-polynomial.tex#L144) |
@@ -1711,8 +1711,8 @@ Let $\sel = (\selm, \selq)$ be a selection of a contraction system.
 
 - Label `staging:lem:maps`; [sections/s4-staging.tex:526–547](../sections/s4-staging.tex#L526); Section 4.3 (Three theorems).
 - Proofs: [sections/app-proofs-staging.tex:12–88](../sections/app-proofs-staging.tex#L12).
-- Status: partly Lean: (1) for the groupoids of marked matchings, Contraction.ContractionSystem.marked, with Contraction.ContractionSystem.Marked.instGroupoid and Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map over R_k induces on them, Contraction.ContractionSystem.markedMap, which keeps weights and degrees when the map does, Contraction.ContractionSystem.markedMap_keeps, at main 5a68ddc7; (1) for families and executions, Contraction.ContractionSystem.fam and Contraction.ContractionSystem.int, and in (2) the maps induced on them, Contraction.ContractionSystem.famMap and Contraction.ContractionSystem.intMap, which keep weights and degrees when the map does, Contraction.ContractionSystem.famMap_keeps and Contraction.ContractionSystem.intMap_keeps, at main 153629d6; by hand: in (2) that the induced maps keep identities and composites and that an isomorphism over R_k between two maps induces one between the induced maps; and (3), proof in the paper
-- Lean: [`Contraction.ContractionSystem.marked`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L219), [`Contraction.ContractionSystem.Marked.instGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L142), [`Contraction.ContractionSystem.Marked.resFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L191), [`Contraction.ContractionSystem.markedMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L324), [`Contraction.ContractionSystem.markedMap_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L336), [`Contraction.ContractionSystem.fam`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L219), [`Contraction.ContractionSystem.int`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L281), [`Contraction.ContractionSystem.famMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L332), [`Contraction.ContractionSystem.intMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L375), [`Contraction.ContractionSystem.famMap_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L347), [`Contraction.ContractionSystem.intMap_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L381).
+- Status: partly Lean: (1) for the groupoids of marked matchings, Contraction.ContractionSystem.marked, with Contraction.ContractionSystem.Marked.instGroupoid and Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map over R_k induces on them, Contraction.ContractionSystem.markedMap, which keeps weights and degrees when the map does, Contraction.ContractionSystem.markedMap_keeps, at main 5a68ddc7; (1) for families and executions, Contraction.ContractionSystem.fam and Contraction.ContractionSystem.int, and in (2) the maps induced on them, Contraction.ContractionSystem.famMap and Contraction.ContractionSystem.intMap, which keep weights and degrees when the map does, Contraction.ContractionSystem.famMap_keeps and Contraction.ContractionSystem.intMap_keeps, at main 9ce9bda0; by hand: in (2) that the induced maps keep identities and composites and that an isomorphism over R_k between two maps induces one between the induced maps; and (3), proof in the paper
+- Lean: [`Contraction.ContractionSystem.marked`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L219), [`Contraction.ContractionSystem.Marked.instGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L142), [`Contraction.ContractionSystem.Marked.resFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L191), [`Contraction.ContractionSystem.markedMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L324), [`Contraction.ContractionSystem.markedMap_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean#L336), [`Contraction.ContractionSystem.fam`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L219), [`Contraction.ContractionSystem.int`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L281), [`Contraction.ContractionSystem.famMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L332), [`Contraction.ContractionSystem.intMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L375), [`Contraction.ContractionSystem.famMap_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L347), [`Contraction.ContractionSystem.intMap_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L393).
 - Cites sections: `staging:sec:systems`.
 - Cited by: [Theorem 4.18](#str-061), [Proposition 4.20](#str-402), [Theorem 4.24](#str-066), [Proposition 4.27](#str-069), [Proposition 4.32](#str-074), [Corollary 4.36](#str-078).
 - Fingerprint `48a43fa86dfbfbaf`, proofs `ee97ca2b8234185f`.
@@ -1820,9 +1820,9 @@ a contraction system that satisfies \textup{(C1)}, \textup{(C2)} and
 <a id="str-057"></a>
 
 - Label `thm:families`; [sections/s4-staging.tex:729–754](../sections/s4-staging.tex#L729); Section 4.3 (Three theorems).
-- Proofs: [sections/s4-staging.tex:786–809](../sections/s4-staging.tex#L786), [sections/app-proofs-staging.tex:94–179](../sections/app-proofs-staging.tex#L94).
-- Status: Lean Contraction.ContractionSystem.unionMap, with Contraction.ContractionSystem.unionFunctor, Contraction.ContractionSystem.unionIso and Contraction.ContractionSystem.unionMap_isEquivalence; Contraction.ContractionSystem.unionMap_keeps; Contraction.ContractionSystem.unionMap_natural, with Contraction.ContractionSystem.famMap and Contraction.ContractionSystem.intMap; Contraction.ContractionSystem.cutMap, with Contraction.ContractionSystem.cut and Contraction.ContractionSystem.cutFunctor; Contraction.ContractionSystem.cutMap_comp_unionMap and Contraction.ContractionSystem.unionMap_comp_cutMap, by renamings, Contraction.ContractionSystem.cutHom_base_g and Contraction.ContractionSystem.unionCutIso_hom_app_g_heq; and Contraction.ContractionSystem.nonempty_iso_union_iff_connected, at main 153629d6. There the positions outside a matching form a subtype, so the bijections on residuals are those of the positions they restrict; selections give marks to every pair of types, read only on the complementary pairs; an equivalence of groupoids is a functor that is full, faithful and essentially surjective; maps isomorphic over R_k are those for which a natural isomorphism as in the definition exists (Contraction.ContractionSystem.MapOver.IsoOver); naturality in a map (G, a) over R_k is an isomorphism over R_k between Union after Fam(Int(G, a)) and E(Fam(G, a)) after Union whose components are the identities of instances, where the appendix has the two composites equal; the bijections of Cut on residuals are those that make the renamings isomorphisms over R_k (Contraction.ContractionSystem.MapOver.quasiInverse); the isomorphism of Cut after Union with the identity runs towards the identity, the inverse of the appendix's; and the connectedness of an index set by a matching, that of the graph of its links, includes nonemptiness
-- Lean: [`Contraction.ContractionSystem.unionMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L346), [`Contraction.ContractionSystem.unionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L332), [`Contraction.ContractionSystem.unionIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L339), [`Contraction.ContractionSystem.unionMap_isEquivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L958), [`Contraction.ContractionSystem.unionMap_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L351), [`Contraction.ContractionSystem.unionMap_natural`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1144), [`Contraction.ContractionSystem.famMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L332), [`Contraction.ContractionSystem.intMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L375), [`Contraction.ContractionSystem.cutMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L998), [`Contraction.ContractionSystem.cut`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L810), [`Contraction.ContractionSystem.cutFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L963), [`Contraction.ContractionSystem.cutMap_comp_unionMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1003), [`Contraction.ContractionSystem.unionMap_comp_cutMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1009), [`Contraction.ContractionSystem.cutHom_base_g`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L879), [`Contraction.ContractionSystem.unionCutIso_hom_app_g_heq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L990), [`Contraction.ContractionSystem.nonempty_iso_union_iff_connected`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1016), [`Contraction.ContractionSystem.MapOver.IsoOver`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L906), [`Contraction.ContractionSystem.MapOver.quasiInverse`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L913).
+- Proofs: [sections/s4-staging.tex:787–810](../sections/s4-staging.tex#L787), [sections/app-proofs-staging.tex:94–179](../sections/app-proofs-staging.tex#L94).
+- Status: Lean Contraction.ContractionSystem.unionMap, with Contraction.ContractionSystem.unionFunctor, Contraction.ContractionSystem.unionIso, Contraction.ContractionSystem.unionMap_pos and Contraction.ContractionSystem.unionMap_isEquivalence; Contraction.ContractionSystem.unionMap_keeps; Contraction.ContractionSystem.unionMap_natural_by, with Contraction.ContractionSystem.famMap, Contraction.ContractionSystem.intMap and Contraction.ContractionSystem.unionNatIso_hom_app_base; Contraction.ContractionSystem.cutMap, with Contraction.ContractionSystem.cut and Contraction.ContractionSystem.cutFunctor; Contraction.ContractionSystem.cutMap_comp_unionMap_by and Contraction.ContractionSystem.unionMap_comp_cutMap_by, by renamings, Contraction.ContractionSystem.cutUnionIso_hom_app, Contraction.ContractionSystem.cutHom_renames, Contraction.ContractionSystem.cutHom_base_g and Contraction.ContractionSystem.unionCutIso_hom_app_g_heq; and Contraction.ContractionSystem.nonempty_iso_union_iff_connected, at main 9ce9bda0. There the positions outside a matching form a subtype, so the bijections on residuals are those of the positions they restrict; selections give marks to every pair of types, read only on the complementary pairs; an equivalence of groupoids is a functor that is full, faithful and essentially surjective; naturality in a map (G, a) over R_k is an isomorphism over R_k between Union after Fam(Int(G, a)) and E(Fam(G, a)) after Union whose components are the identities of instances, where the appendix has the two composites equal; the bijections of Cut on residuals are those that make the renamings isomorphisms over R_k (Contraction.ContractionSystem.MapOver.quasiInverse); the isomorphism of Cut after Union with the identity runs towards the identity, the inverse of the appendix's; and the connectedness of an index set by a matching, that of the graph of its links, includes nonemptiness
+- Lean: [`Contraction.ContractionSystem.unionMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L348), [`Contraction.ContractionSystem.unionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L334), [`Contraction.ContractionSystem.unionIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L341), [`Contraction.ContractionSystem.unionMap_pos`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L353), [`Contraction.ContractionSystem.unionMap_isEquivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L987), [`Contraction.ContractionSystem.unionMap_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L358), [`Contraction.ContractionSystem.unionMap_natural_by`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1201), [`Contraction.ContractionSystem.famMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L332), [`Contraction.ContractionSystem.intMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean#L375), [`Contraction.ContractionSystem.unionNatIso_hom_app_base`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1193), [`Contraction.ContractionSystem.cutMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1033), [`Contraction.ContractionSystem.cut`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L817), [`Contraction.ContractionSystem.cutFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L992), [`Contraction.ContractionSystem.cutMap_comp_unionMap_by`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1038), [`Contraction.ContractionSystem.unionMap_comp_cutMap_by`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1051), [`Contraction.ContractionSystem.cutUnionIso_hom_app`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1006), [`Contraction.ContractionSystem.cutHom_renames`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L886), [`Contraction.ContractionSystem.cutHom_base_g`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L891), [`Contraction.ContractionSystem.unionCutIso_hom_app_g_heq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1025), [`Contraction.ContractionSystem.nonempty_iso_union_iff_connected`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L1066), [`Contraction.ContractionSystem.MapOver.quasiInverse`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean#L930).
 - Cites: [Lemma 4.3](#str-046).
 - Cites sections: `staging:app:families`, `staging:sec:systems`.
 - Cited by: [Theorem 4.18](#str-061).
@@ -1859,7 +1859,7 @@ matching.
 
 <a id="str-058"></a>
 
-- Label `def:gluing`; [sections/s4-staging.tex:823–843](../sections/s4-staging.tex#L823); Section 4.3 (Three theorems).
+- Label `def:gluing`; [sections/s4-staging.tex:824–844](../sections/s4-staging.tex#L824); Section 4.3 (Three theorems).
 - Cited by: [Lemma 4.16](#str-059), [Theorem 4.34](#str-076).
 - Fingerprint `7b8a7d2cf600e066`.
 
@@ -1889,8 +1889,8 @@ carries the mark of the pair it comes from.
 
 <a id="str-059"></a>
 
-- Label `lem:stages`; [sections/s4-staging.tex:849–867](../sections/s4-staging.tex#L849); Section 4.3 (Three theorems).
-- Proofs: [sections/s4-staging.tex:870–895](../sections/s4-staging.tex#L870).
+- Label `lem:stages`; [sections/s4-staging.tex:850–868](../sections/s4-staging.tex#L850); Section 4.3 (Three theorems).
+- Proofs: [sections/s4-staging.tex:871–896](../sections/s4-staging.tex#L871).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.15](#str-058), [Lemma 4.3](#str-046).
 - Cited by: [Theorem 4.18](#str-061).
@@ -1920,7 +1920,7 @@ $\Gamma[\delta]$ be a gluing as in Definition~\ref{def:gluing}.
 
 <a id="str-060"></a>
 
-- Label `def:expand`; [sections/s4-staging.tex:910–938](../sections/s4-staging.tex#L910); Section 4.3 (Three theorems).
+- Label `def:expand`; [sections/s4-staging.tex:911–939](../sections/s4-staging.tex#L911); Section 4.3 (Three theorems).
 - Fingerprint `f43b82fea4c543cc`.
 
 ```latex
@@ -1957,8 +1957,8 @@ over $\Rk$.
 
 <a id="str-061"></a>
 
-- Label `thm:marked-stage`; [sections/s4-staging.tex:940–967](../sections/s4-staging.tex#L940); Section 4.3 (Three theorems).
-- Proofs: [sections/s4-staging.tex:970–997](../sections/s4-staging.tex#L970), [sections/app-proofs-staging.tex:185–221](../sections/app-proofs-staging.tex#L185).
+- Label `thm:marked-stage`; [sections/s4-staging.tex:941–968](../sections/s4-staging.tex#L941); Section 4.3 (Three theorems).
+- Proofs: [sections/s4-staging.tex:971–998](../sections/s4-staging.tex#L971), [sections/app-proofs-staging.tex:185–221](../sections/app-proofs-staging.tex#L185).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.11](#str-054), [Theorem 4.14](#str-057), [Theorem 4.13](#str-056), [Lemma 4.16](#str-059).
 - Cites sections: `staging:app:marked-stage`, `staging:app:families`.
@@ -1998,8 +1998,8 @@ is assumed.
 
 <a id="str-062"></a>
 
-- Label `staging:lem:lone`; [sections/s4-staging.tex:1008–1025](../sections/s4-staging.tex#L1008); Section 4.3 (Three theorems).
-- Proofs: [sections/s4-staging.tex:1028–1038](../sections/s4-staging.tex#L1028).
+- Label `staging:lem:lone`; [sections/s4-staging.tex:1009–1026](../sections/s4-staging.tex#L1009); Section 4.3 (Three theorems).
+- Proofs: [sections/s4-staging.tex:1029–1039](../sections/s4-staging.tex#L1029).
 - Status: by hand, proof in the paper
 - Cited by: [Corollary 4.23](#str-065), [Theorem 4.24](#str-066), [Theorem 4.34](#str-076), [Theorem 4.40](#str-082), [Proposition 4.42](#str-084).
 - Fingerprint `cde2691f5cf05051`, proofs `867c433775f39409`.
@@ -2027,7 +2027,7 @@ groupoid $X$ over $\Rk$.
 
 <a id="str-402"></a>
 
-- Label `staging:prop:compare`; [sections/s4-staging.tex:1061–1095](../sections/s4-staging.tex#L1061); Section 4.3 (Three theorems).
+- Label `staging:prop:compare`; [sections/s4-staging.tex:1062–1096](../sections/s4-staging.tex#L1062); Section 4.3 (Three theorems).
 - Proofs: [sections/app-proofs-staging.tex:227–313](../sections/app-proofs-staging.tex#L227).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.10](#str-053), [Lemma 4.11](#str-054).
@@ -2075,7 +2075,7 @@ $\Rk^L$.
 
 <a id="str-063"></a>
 
-- Label `def:contexts`; [sections/s4-staging.tex:1125–1136](../sections/s4-staging.tex#L1125); Section 4.4 (Corollaries for programmes).
+- Label `def:contexts`; [sections/s4-staging.tex:1126–1137](../sections/s4-staging.tex#L1126); Section 4.4 (Corollaries for programmes).
 - Fingerprint `95062f312c5c6fda`.
 
 ```latex
@@ -2095,8 +2095,8 @@ $P$.
 
 <a id="str-064"></a>
 
-- Label `lem:inert`; [sections/s4-staging.tex:1174–1182](../sections/s4-staging.tex#L1174); Section 4.4 (Corollaries for programmes).
-- Proofs: [sections/s4-staging.tex:1185–1192](../sections/s4-staging.tex#L1185).
+- Label `lem:inert`; [sections/s4-staging.tex:1175–1183](../sections/s4-staging.tex#L1175); Section 4.4 (Corollaries for programmes).
+- Proofs: [sections/s4-staging.tex:1186–1193](../sections/s4-staging.tex#L1186).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.12](#str-055).
 - Cited by: [Theorem 4.40](#str-082), [Remark 4.41](#str-083).
@@ -2116,8 +2116,8 @@ complementary to $\ell_o$.
 
 <a id="str-065"></a>
 
-- Label `cor:sums`; [sections/s4-staging.tex:1229–1243](../sections/s4-staging.tex#L1229); Section 4.4 (Corollaries for programmes).
-- Proofs: [sections/s4-staging.tex:1246–1258](../sections/s4-staging.tex#L1246).
+- Label `cor:sums`; [sections/s4-staging.tex:1230–1244](../sections/s4-staging.tex#L1230); Section 4.4 (Corollaries for programmes).
+- Proofs: [sections/s4-staging.tex:1247–1259](../sections/s4-staging.tex#L1247).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.19](#str-062).
 - Cited by: [Theorem 4.24](#str-066), [Proposition 5.13](#str-097).
@@ -2143,8 +2143,8 @@ $W$ is a literal on $A$.
 
 <a id="str-066"></a>
 
-- Label `thm:staging`; [sections/s4-staging.tex:1277–1327](../sections/s4-staging.tex#L1277); Section 4.4 (Corollaries for programmes).
-- Proofs: [sections/s4-staging.tex:1349–1415](../sections/s4-staging.tex#L1349).
+- Label `thm:staging`; [sections/s4-staging.tex:1278–1328](../sections/s4-staging.tex#L1278); Section 4.4 (Corollaries for programmes).
+- Proofs: [sections/s4-staging.tex:1350–1416](../sections/s4-staging.tex#L1350).
 - Status: partly Lean: for programmes whose clauses carry no groups, for all A and B and W free of A: expansion is an equivalence of groupoids, Contraction.stagingEquivalence, with Contraction.expansionFunctor, Contraction.expansionFullyFaithful and Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is its quasi-inverse, Contraction.collapse, with Contraction.collapseIso, Contraction.stagingEquivalence_unitIso and Contraction.stagingEquivalence_counitIso; both keep weights and degrees, Contraction.interactionWeight_expansionFunctor, Contraction.interactionDegree_expansionFunctor, Contraction.interactionWeight_collapse, Contraction.interactionDegree_collapse; expansion keeps residuals up to variants, Contraction.residual_expansionFunctor, and is a bijection on classes, Contraction.SymmetricClass.expansionEquivOr; at main e8beedce; by hand: the equivalence over Rc on isomorphisms (Lean compares the residuals of objects), the composites isomorphic to the identities by renamings of instances alone (Lean reads X_A on a skeletal presentation, so collapse chooses an isomorphism onto the representative of each block), the consequences (X_A)_B ≃ X_{A ∪ B} and X_∅ ≃ X, the general case, with clauses with groups, and the general form (i) and (ii), proof in the paper
 - Lean: [`Contraction.stagingEquivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L262), [`Contraction.expansionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L156), [`Contraction.expansionFullyFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L173), [`Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L90), [`Contraction.collapse`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L244), [`Contraction.collapseIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L233), [`Contraction.stagingEquivalence_unitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L293), [`Contraction.stagingEquivalence_counitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L286), [`Contraction.interactionWeight_expansionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L317), [`Contraction.interactionDegree_expansionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L324), [`Contraction.interactionWeight_collapse`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L331), [`Contraction.interactionDegree_collapse`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L339), [`Contraction.residual_expansionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L307), [`Contraction.SymmetricClass.expansionEquivOr`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L124).
 - Cites: [Definition 4.7](#str-050), [Theorem 4.18](#str-061), [Proposition 4.20](#str-402), [Corollary 4.23](#str-065), [Lemma 4.12](#str-055), [Lemma 4.11](#str-054), [Lemma 3.20](#str-037), [Lemma 4.19](#str-062).
@@ -2207,8 +2207,8 @@ that keeps weights and degrees.
 
 <a id="str-067"></a>
 
-- Label `prop:privacy`; [sections/s4-staging.tex:1438–1475](../sections/s4-staging.tex#L1438); Section 4.4 (Corollaries for programmes).
-- Proofs: [sections/s4-staging.tex:1478–1511](../sections/s4-staging.tex#L1478).
+- Label `prop:privacy`; [sections/s4-staging.tex:1439–1476](../sections/s4-staging.tex#L1439); Section 4.4 (Corollaries for programmes).
+- Proofs: [sections/s4-staging.tex:1479–1512](../sections/s4-staging.tex#L1479).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.24](#str-066), [Example 4.1](#str-044).
 - Cited by: [Corollary 4.26](#str-068).
@@ -2257,8 +2257,8 @@ Let $X$ and $Y$ be programmes and $A$ and $B$ sets of symbols.
 
 <a id="str-068"></a>
 
-- Label `cor:laws`; [sections/s4-staging.tex:1523–1539](../sections/s4-staging.tex#L1523); Section 4.4 (Corollaries for programmes).
-- Proofs: [sections/s4-staging.tex:1542–1555](../sections/s4-staging.tex#L1542).
+- Label `cor:laws`; [sections/s4-staging.tex:1524–1540](../sections/s4-staging.tex#L1524); Section 4.4 (Corollaries for programmes).
+- Proofs: [sections/s4-staging.tex:1543–1556](../sections/s4-staging.tex#L1543).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.24](#str-066), [Proposition 4.25](#str-067), [Lemma 3.20](#str-037).
 - Cited by: [Example 4.29](#str-071), [Corollary 4.30](#str-072), [Theorem 4.33](#str-075), [Theorem 6.38](#str-133), [Theorem 6.48](#str-261), [Proposition A.9](#str-276), [Corollary A.12](#str-186), [Example A.33](#str-193), [Theorem B.4](#str-214).
@@ -2286,7 +2286,7 @@ Let $X$, $Y$ and $W$ be programmes, and $A$ and $B$ sets of symbols.
 
 <a id="str-069"></a>
 
-- Label `prop:coherence`; [sections/s4-staging.tex:1563–1591](../sections/s4-staging.tex#L1563); Section 4.4 (Corollaries for programmes).
+- Label `prop:coherence`; [sections/s4-staging.tex:1564–1592](../sections/s4-staging.tex#L1564); Section 4.4 (Corollaries for programmes).
 - Proofs: [sections/app-proofs-staging.tex:319–401](../sections/app-proofs-staging.tex#L319).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.24](#str-066), [Lemma 4.11](#str-054), [Theorem 4.13](#str-056), [Corollary 4.35](#str-077).
@@ -2327,8 +2327,8 @@ symbols under union.
 
 <a id="str-070"></a>
 
-- Label `cor:one-execution`; [sections/s4-staging.tex:1613–1631](../sections/s4-staging.tex#L1613); Section 4.4 (Corollaries for programmes).
-- Proofs: [sections/s4-staging.tex:1643–1663](../sections/s4-staging.tex#L1643).
+- Label `cor:one-execution`; [sections/s4-staging.tex:1614–1632](../sections/s4-staging.tex#L1614); Section 4.4 (Corollaries for programmes).
+- Proofs: [sections/s4-staging.tex:1644–1664](../sections/s4-staging.tex#L1644).
 - Status: partly Lean: Contraction.SymmetricClass.expansionEquiv, Contraction.SymmetricClass.expansionEquivOr, Contraction.SymmetricClass.residual_expansionClass, Contraction.SymmetricClass.residual_expansionEquivOr, Contraction.autMulEquiv, Contraction.expansionClass_eq_iff_toSymmetricClass_eq, at main 8438f77d, for programmes whose groups are trivial and whose requirements are presented, and in (2) and (3) for A in B; by hand: programmes with groups, programmes whose requirements are not presented, and (2) and (3) for other A and B, proof in the paper
 - Lean: [`Contraction.SymmetricClass.expansionEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Adequacy.lean#L389), [`Contraction.SymmetricClass.expansionEquivOr`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L124), [`Contraction.SymmetricClass.residual_expansionClass`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Adequacy.lean#L414), [`Contraction.SymmetricClass.residual_expansionEquivOr`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L144), [`Contraction.autMulEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Adequacy.lean#L439), [`Contraction.expansionClass_eq_iff_toSymmetricClass_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Adequacy.lean#L488).
 - Cites: [Theorem 4.24](#str-066).
@@ -2357,7 +2357,7 @@ $Y$ a skeletal presentation of $X_A$.
 
 <a id="str-071"></a>
 
-- Label `ex:executing-twice`; [sections/s4-staging.tex:1672–1716](../sections/s4-staging.tex#L1672); Section 4.4 (Corollaries for programmes).
+- Label `ex:executing-twice`; [sections/s4-staging.tex:1673–1717](../sections/s4-staging.tex#L1673); Section 4.4 (Corollaries for programmes).
 - Cites: [Corollary 4.26](#str-068).
 - Cites sections: `sec:context`.
 - Cited by: [Proposition 4.42](#str-084).
@@ -2413,8 +2413,8 @@ classes over $[\sy a, \sy d]$ and three over $[\sy a, \sy a, \sy d]$
 
 <a id="str-072"></a>
 
-- Label `cor:sets`; [sections/s4-staging.tex:1794–1809](../sections/s4-staging.tex#L1794); Section 4.4 (Corollaries for programmes).
-- Proofs: [sections/s4-staging.tex:1821–1830](../sections/s4-staging.tex#L1821).
+- Label `cor:sets`; [sections/s4-staging.tex:1795–1810](../sections/s4-staging.tex#L1795); Section 4.4 (Corollaries for programmes).
+- Proofs: [sections/s4-staging.tex:1822–1831](../sections/s4-staging.tex#L1822).
 - Status: partly Lean: (1) for X and W whose requirements are presented, for A in B and X with trivial groups, Programme.expansionClass_surjective, Programme.hiding_resolventsAgree, Programme.hiding_sameClauses, and for all A and B, Programme.hide_union_hide_sameClauses; (2) and (3), the same with Programme.embedding_union and Programme.embedding, in (2) for programmes in place of T whose requirements are presented; (4) for the pruned programmes, Programme.ofModule_union, at main 8438f77d; by hand: the rest, including requirements that are not presented in (1) and in (2), proof in the paper
 - Lean: [`Programme.expansionClass_surjective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean#L602), [`Programme.hiding_resolventsAgree`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean#L631), [`Programme.hiding_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean#L656), [`Programme.hide_union_hide_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L206), [`Programme.embedding_union`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L162), [`Programme.embedding`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Embedding.lean#L150), [`Programme.ofModule_union`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Union.lean#L632).
 - Cites: [Lemma 3.20](#str-037), [Theorem 4.24](#str-066), [Corollary 4.26](#str-068).
@@ -2441,7 +2441,7 @@ programmes.
 
 <a id="str-073"></a>
 
-- Label `def:ctx-equiv`; [sections/s4-staging.tex:1840–1857](../sections/s4-staging.tex#L1840); Section 4.4 (Corollaries for programmes).
+- Label `def:ctx-equiv`; [sections/s4-staging.tex:1841–1858](../sections/s4-staging.tex#L1841); Section 4.4 (Corollaries for programmes).
 - Fingerprint `bcff3b049ec210a7`.
 
 ```latex
@@ -2467,7 +2467,7 @@ Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
 
 <a id="str-074"></a>
 
-- Label `prop:same-clauses`; [sections/s4-staging.tex:1867–1875](../sections/s4-staging.tex#L1867); Section 4.4 (Corollaries for programmes).
+- Label `prop:same-clauses`; [sections/s4-staging.tex:1868–1876](../sections/s4-staging.tex#L1868); Section 4.4 (Corollaries for programmes).
 - Proofs: [sections/app-proofs-staging.tex:407–447](../sections/app-proofs-staging.tex#L407).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.19](#str-036), [Lemma 3.20](#str-037), [Lemma 4.11](#str-054), [Lemma 4.12](#str-055), [Lemma 3.13](#str-030).
@@ -2489,8 +2489,8 @@ Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
 
 <a id="str-075"></a>
 
-- Label `thm:algebra`; [sections/s4-staging.tex:1912–1936](../sections/s4-staging.tex#L1912); Section 4.4 (Corollaries for programmes).
-- Proofs: [sections/s4-staging.tex:1951–1979](../sections/s4-staging.tex#L1951).
+- Label `thm:algebra`; [sections/s4-staging.tex:1913–1937](../sections/s4-staging.tex#L1913); Section 4.4 (Corollaries for programmes).
+- Proofs: [sections/s4-staging.tex:1952–1980](../sections/s4-staging.tex#L1952).
 - Status: partly Lean: for programmes whose requirements are presented, with the groups forgotten, on sets, and on counts under rigidity, Programme.union_comm, Programme.hide_hide_sameClauses, Programme.hide_or_sameClauses_hide_hide, Programme.hide_hide_sameCounts, Programme.compose_assoc_sameClauses, Programme.compose_assoc_sameCounts, Programme.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of (ii) and (iv), Programme.ContextEquivE.union, Programme.ContextEquivE.hide_symbol, Programme.compose_assoc_contextEquivE; at main 8438f77d; by hand: the equivalences of the theorem, with labels and groups kept, also for requirements that are not presented, proof in the paper
 - Lean: [`Programme.union_comm`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Objects.lean#L219), [`Programme.hide_hide_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L237), [`Programme.hide_or_sameClauses_hide_hide`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L245), [`Programme.hide_hide_sameCounts`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L324), [`Programme.compose_assoc_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L288), [`Programme.compose_assoc_sameCounts`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L333), [`Programme.hide_hide_self`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L486), [`Programme.ContextEquivE.union`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean#L154), [`Programme.ContextEquivE.hide_symbol`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean#L179), [`Programme.compose_assoc_contextEquivE`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L592).
 - Cites: [Theorem 4.24](#str-066), [Proposition 4.32](#str-074), [Corollary 4.26](#str-068), [Lemma 3.20](#str-037), [Proposition 3.16](#str-033), [Proposition 3.25](#str-042), [Lemma A.2](#str-179).
@@ -2528,8 +2528,8 @@ No rigidity and no finiteness is assumed.
 
 <a id="str-076"></a>
 
-- Label `thm:multiplicities`; [sections/s4-staging.tex:2015–2048](../sections/s4-staging.tex#L2015); Section 4.5 (Multiplicities).
-- Proofs: [sections/s4-staging.tex:2051–2062](../sections/s4-staging.tex#L2051).
+- Label `thm:multiplicities`; [sections/s4-staging.tex:2016–2049](../sections/s4-staging.tex#L2016); Section 4.5 (Multiplicities).
+- Proofs: [sections/s4-staging.tex:2052–2063](../sections/s4-staging.tex#L2052).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.15](#str-058), [Proposition 4.27](#str-069), [Lemma 4.9](#str-052), [Theorem 4.18](#str-061), [Lemma 4.19](#str-062), [Lemma 4.12](#str-055).
 - Cited by: [Corollary 4.36](#str-078), [Corollary 4.37](#str-079), [Theorem 4.38](#str-080), [Corollary 4.39](#str-081), [Remark 4.41](#str-083), [Theorem 5.15](#str-099).
@@ -2574,8 +2574,8 @@ requirement $\selr$ and every groupoid $X$ over $\Rc$.
 
 <a id="str-077"></a>
 
-- Label `cor:forgetting-colours`; [sections/s4-staging.tex:2077–2102](../sections/s4-staging.tex#L2077); Section 4.5 (Multiplicities).
-- Proofs: [sections/s4-staging.tex:2105–2117](../sections/s4-staging.tex#L2105).
+- Label `cor:forgetting-colours`; [sections/s4-staging.tex:2078–2103](../sections/s4-staging.tex#L2078); Section 4.5 (Multiplicities).
+- Proofs: [sections/s4-staging.tex:2106–2118](../sections/s4-staging.tex#L2106).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.24](#str-066), [Proposition 4.27](#str-069), [Proposition 4.20](#str-402), [Lemma 4.9](#str-052).
 - Cites sections: `staging:app:coherence`.
@@ -2613,7 +2613,7 @@ Let $m$ be a multiplicity and $L$ a set of types.
 
 <a id="str-078"></a>
 
-- Label `cor:counting-stages`; [sections/s4-staging.tex:2135–2163](../sections/s4-staging.tex#L2135); Section 4.5 (Multiplicities).
+- Label `cor:counting-stages`; [sections/s4-staging.tex:2136–2164](../sections/s4-staging.tex#L2136); Section 4.5 (Multiplicities).
 - Proofs: [sections/app-proofs-staging.tex:456–494](../sections/app-proofs-staging.tex#L456).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.20](#str-402), [Theorem 4.34](#str-076), [Lemma 4.11](#str-054).
@@ -2654,8 +2654,8 @@ Let $m$ be a multiplicity and $X$ a groupoid over $\Rk$.
 
 <a id="str-079"></a>
 
-- Label `cor:two-stages`; [sections/s4-staging.tex:2176–2195](../sections/s4-staging.tex#L2176); Section 4.5 (Multiplicities).
-- Proofs: [sections/s4-staging.tex:2198–2206](../sections/s4-staging.tex#L2198).
+- Label `cor:two-stages`; [sections/s4-staging.tex:2177–2196](../sections/s4-staging.tex#L2177); Section 4.5 (Multiplicities).
+- Proofs: [sections/s4-staging.tex:2199–2207](../sections/s4-staging.tex#L2199).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.34](#str-076), [Corollary 4.36](#str-078).
 - Cited by: [Remark 4.41](#str-083).
@@ -2686,8 +2686,8 @@ Let $A$ and $B$ be sets of symbols and $X$ a groupoid over $\Rk$.
 
 <a id="str-080"></a>
 
-- Label `thm:exactness`; [sections/s4-staging.tex:2212–2226](../sections/s4-staging.tex#L2212); Section 4.5 (Multiplicities).
-- Proofs: [sections/s4-staging.tex:2229–2238](../sections/s4-staging.tex#L2229).
+- Label `thm:exactness`; [sections/s4-staging.tex:2213–2227](../sections/s4-staging.tex#L2213); Section 4.5 (Multiplicities).
+- Proofs: [sections/s4-staging.tex:2230–2239](../sections/s4-staging.tex#L2230).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.35](#str-077), [Theorem 4.34](#str-076), [Lemma 4.5](#str-048).
 - Cited by: [Remark 4.41](#str-083), [Proposition 4.42](#str-084).
@@ -2713,7 +2713,7 @@ three conditions are equivalent.
 
 <a id="str-081"></a>
 
-- Label `cor:factorisation`; [sections/s4-staging.tex:2251–2274](../sections/s4-staging.tex#L2251); Section 4.5 (Multiplicities).
+- Label `cor:factorisation`; [sections/s4-staging.tex:2252–2275](../sections/s4-staging.tex#L2252); Section 4.5 (Multiplicities).
 - Proofs: [sections/app-proofs-staging.tex:496–534](../sections/app-proofs-staging.tex#L496).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.35](#str-077), [Theorem 4.34](#str-076), [Proposition 4.20](#str-402), [Theorem 4.18](#str-061).
@@ -2748,7 +2748,7 @@ groupoid of the factorisations of $\Delta$.
 
 <a id="str-082"></a>
 
-- Label `thm:idempotence`; [sections/s4-staging.tex:2297–2329](../sections/s4-staging.tex#L2297); Section 4.5 (Multiplicities).
+- Label `thm:idempotence`; [sections/s4-staging.tex:2298–2330](../sections/s4-staging.tex#L2298); Section 4.5 (Multiplicities).
 - Proofs: [sections/app-proofs-staging.tex:536–586](../sections/app-proofs-staging.tex#L536).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.19](#str-062), [Lemma 4.22](#str-064), [Theorem 4.24](#str-066), [Corollary 4.36](#str-078).
@@ -2793,7 +2793,7 @@ Let $L$ be a set of types and $A$ a set of symbols.
 
 <a id="str-083"></a>
 
-- Label `rem:multiplicity-scope`; [sections/s4-staging.tex:2353–2391](../sections/s4-staging.tex#L2353); Section 4.5 (Multiplicities).
+- Label `rem:multiplicity-scope`; [sections/s4-staging.tex:2354–2392](../sections/s4-staging.tex#L2354); Section 4.5 (Multiplicities).
 - Cites: [Theorem 4.24](#str-066), [Corollary 4.35](#str-077), [Theorem 4.34](#str-076), [Theorem 4.38](#str-080), [Corollary 4.37](#str-079), [Lemma 4.9](#str-052), [Lemma 4.22](#str-064).
 - Cites sections: `sec:polynomial`.
 - Fingerprint `28a05d33b7a2f359`.
@@ -2842,7 +2842,7 @@ supports add only where nothing cancels.
 
 <a id="str-084"></a>
 
-- Label `prop:staging-witnesses`; [sections/s4-staging.tex:2469–2570](../sections/s4-staging.tex#L2469); Section 4.6 (What staging uses).
+- Label `prop:staging-witnesses`; [sections/s4-staging.tex:2470–2571](../sections/s4-staging.tex#L2470); Section 4.6 (What staging uses).
 - Proofs: [sections/app-proofs-staging.tex:592–822](../sections/app-proofs-staging.tex#L592).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.9](#str-026), [Corollary 4.35](#str-077), [Theorem 4.38](#str-080), [Theorem 4.24](#str-066), [Theorem 4.40](#str-082), [Definition 2.7](#str-011), [Lemma 4.5](#str-048), [Fact 2.4](#str-008), [Example 4.29](#str-071), [Example 6.6](#str-106), [Example 6.1](#str-101), [Lemma 4.19](#str-062).
@@ -9467,9 +9467,9 @@ maximality the first stage still gives $[\sy e^+(\sy a)]$; so the two
 sides are those of the example.
 ```
 
-### sections/s4-staging.tex:1213
+### sections/s4-staging.tex:1214
 
-- [sections/s4-staging.tex:1213–1215](../sections/s4-staging.tex#L1213); Section A (Proofs).
+- [sections/s4-staging.tex:1214–1216](../sections/s4-staging.tex#L1214); Section A (Proofs).
 - Status: partly Lean: for programmes whose clauses carry no groups, with every requirement, Programme.labelsNotRequired_hide, Programme.LabelsNotRequired.union, Programme.required_or_iff, Programme.admissible_or_iff, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: clauses with groups, in the paragraph above
 - Lean: [`Programme.labelsNotRequired_hide`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L105), [`Programme.LabelsNotRequired.union`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L115), [`Programme.required_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L130), [`Programme.admissible_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L141), [`Programme.accepted_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L161), [`Contraction.accepted_union_hide_or_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L66).
 - Fingerprint `518db11b480b64e0`.
