@@ -38,11 +38,6 @@ namespace ResourceScanner
 
 open ResourceInteraction ResourcePath ResourceOverlay ResourceClosure FiniteUnification
 
-/-- The flow `E_fine` of Paper IV, Section 3.3: the entry record of a full
-tree of depth `D` with distinct variables at its leaves, to the exit record
-of the same tree. -/
-def fineFlow (D : Nat) : Flow Sym := ⟨.a,.b,template D .enter,template D .done⟩
-
 /-- `E_fine` is a balanced flow of rank `2^D`: its two arguments are linear,
 have the same variables at the same depths, and have `2^D` occurrences of
 variables each. -/
