@@ -14,17 +14,21 @@ read in `Sym` as series, through `InterfaceProg.scalarEquiv`, `InterfaceProg.hom
   `InterfaceProg.scalarEquiv_id`); it is zero-sum-free (`InterfaceProg.comp_eq_id_iff`) and
   nontrivial (`InterfaceProg.scalar_emptyConfiguration_ne_id`);
 * (2) `s_∞` is absorbing (`InterfaceProg.comp_scalarInfinity`);
-* (3) the action `f ↦ f + s` on the morphisms between interfaces with no common symbol
-  (`InterfaceProg.addScalar`, `InterfaceProg.toSym_addScalar`) commutes with composition
-  (`InterfaceProg.addScalar_comp`, `InterfaceProg.comp_addScalar`), by
-  `Series.compose_add_scalar_left` and `Series.compose_add_scalar_right`;
+* (3) the action `f ↦ f + s` on every hom-set (`InterfaceProg.addScalar`) adds the series of
+  `s` to that of `f`, read in `Sym` along any placement of the two interfaces, on copies when
+  they have a common symbol (`InterfaceProg.toSym_addScalar`), and commutes with composition
+  (`InterfaceProg.addScalar_comp`, `InterfaceProg.comp_addScalar`): it is the action of Prog of
+  the calculus (`Contraction.Logic.Prog.Hom.addScalar`), whose morphisms are placed on disjoint
+  copies of their interfaces, with the scalar carried by the wires between the unit and the
+  empty interface (`InterfaceProg.calculusScalar`);
 * (4) the vacuum `x ∘ 0 = lfree(x)` and `0 ∘ u = lfree(u)`
   (`InterfaceProg.scalarEquiv_zeroPoint_comp`, `InterfaceProg.scalarEquiv_comp_zeroTest`), by
   `Series.execution_eq_literalFree_of_liesOn`, and `x ∘ (0 + s) = lfree(x) + s`
   (`InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp`);
 * (5) the dimension `dim R := cap_R ∘ swap ∘ cup_R` (`InterfaceProg.dim`) is `∞ · ∅` for an
-  interface with a symbol and `0` for `I` (`InterfaceProg.scalarEquiv_dim_of_nonempty`,
-  `InterfaceProg.scalarEquiv_dim_empty`). The cup, the symmetry and the cap of `Prog` are those
+  interface with a symbol, that is for `R ≠ I` (`InterfaceProg.scalarEquiv_dim_of_nonempty`,
+  `InterfaceProg.scalarEquiv_dim_of_ne_empty`), and `0` for `I`
+  (`InterfaceProg.scalarEquiv_dim_empty`). The cup, the symmetry and the cap of `Prog` are those
   of the category of the series at 1 read through wires, so `dim R` is the dimension there
   (`InterfaceProg.dim_hom`), computed in `Lists/AtOne/Prog/Dimension.lean`.
 
@@ -98,52 +102,50 @@ theorem comp_scalarInfinity (s : (empty : InterfaceProg Sym) ⟶ empty) :
 theorem liesOn_zero (H : Set (TranscendentalSyntax.Sign × Sym)) : (0 : Series Sym).LiesOn H :=
   fun _ hE => absurd rfl hE
 
-/-- Adding a scalar keeps a series on its signed symbols. -/
-theorem liesOn_add_scalar {σ s : Series Sym} {H : Set (TranscendentalSyntax.Sign × Sym)}
-    (hσ : σ.LiesOn H) (hs : s.IsScalar) : (σ + s).LiesOn H := by
-  intro E hE p hp
-  by_cases h : σ E = 0
-  · have hsE : s E ≠ 0 := fun h' => hE (by rw [Pi.add_apply, h, h', add_zero])
-    exact absurd (Set.mem_univ p.2) (Configuration.free_iff_heads.1 (hs E hsE) p hp)
-  · exact hσ E h hp
+/-- A scalar of Paper III's `Prog` as a scalar of Prog of the calculus, through the wires between
+the unit and the empty interface. -/
+noncomputable def calculusScalar (s : (empty : InterfaceProg Sym) ⟶ empty) :
+    (Prog.unit : CalculusProg Sym) ⟶ Prog.unit :=
+  Prog.wires Interface.emptyRelabelling ≫ s.hom ≫ Prog.wires Interface.emptyRelabelling.symm
 
 /-- **The action of the scalars on a hom-set** (Paper III at main 0e8f3800, Lemma 2.14(3),
-LOG-013): `f ↦ f + s`, for interfaces with no common symbol. -/
-noncomputable def addScalar {R S : InterfaceProg Sym} (h : Disjoint R.symbols S.symbols)
-    (f : R ⟶ S) (s : (empty : InterfaceProg Sym) ⟶ empty) : R ⟶ S :=
-  (homEquiv R S h).symm ⟨(homEquiv R S h f).1 + (scalarEquiv s).1,
-    liesOn_add_scalar (homEquiv R S h f).2 (scalarEquiv s).2⟩
+LOG-013): `f ↦ f + s`, for any interfaces `R` and `S`, the action of Prog of the calculus. -/
+noncomputable def addScalar {R S : InterfaceProg Sym} (f : R ⟶ S)
+    (s : (empty : InterfaceProg Sym) ⟶ empty) : R ⟶ S :=
+  InducedCategory.homMk (f.hom.addScalar (calculusScalar s))
 
-theorem toSym_addScalar {R S : InterfaceProg Sym} (h : Disjoint R.symbols S.symbols)
+/-- **`f + s` read in `Sym`** (Paper III at main 0e8f3800, Lemma 2.14(3), LOG-013): along any
+placement of `R` and `S` in `Sym`, on copies when they have a common symbol, the series of
+`f + s` is that of `f` plus that of `s`. -/
+theorem toSym_addScalar {R S : InterfaceProg Sym} (i : R.symbols ⊕ S.symbols ↪ Sym)
     (f : R ⟶ S) (s : (empty : InterfaceProg Sym) ⟶ empty) :
-    toSym (R.place S h) (addScalar h f s) = toSym (R.place S h) f + (scalarEquiv s).1 := by
-  show (homEquiv R S h (addScalar h f s)).1 = _
-  rw [addScalar, Equiv.apply_symm_apply]
-  rfl
+    toSym i (addScalar f s) = toSym i f + (scalarEquiv s).1 := by
+  rw [scalarEquiv_apply]
+  unfold toSym CalculusProg.toSym
+  refine (congrArg sortSeries.symm (map_add (ExecutionRules.relabel i) _ _)).trans ?_
+  refine (map_add sortSeries.symm _ _).trans (congrArg _ (congrArg sortSeries.symm ?_))
+  refine (congrArg (ExecutionRules.relabel i) (congrArg (ExecutionRules.relabel _)
+    ((Prog.wires_comp_series _ _).trans (congrArg (ExecutionRules.relabel _)
+      (Prog.comp_wires_series _ _))))).trans ?_
+  refine (congrArg (ExecutionRules.relabel i) ((congrArg (ExecutionRules.relabel _)
+    (ExecutionRules.relabel_relabel _ _ _)).trans (ExecutionRules.relabel_relabel _ _ _))).trans ?_
+  refine (ExecutionRules.relabel_relabel _ _ _).trans
+    (ExecutionRules.relabel_congr (fun a => ?_) _)
+  rcases a with a | a <;> exact (Finset.notMem_empty _ a.2).elim
 
 /-- **Composition commutes with the action, on the left** (Paper III at main 0e8f3800, Lemma
-2.14(3), LOG-013): `g ∘ (f + s) = (g ∘ f) + s`. -/
-theorem addScalar_comp {R S Q : InterfaceProg Sym} (hRS : Disjoint R.symbols S.symbols)
-    (hRQ : Disjoint R.symbols Q.symbols) (hSQ : Disjoint S.symbols Q.symbols) (f : R ⟶ S)
+2.14(3), LOG-013): `g ∘ (f + s) = (g ∘ f) + s`, for any interfaces. -/
+theorem addScalar_comp {R S Q : InterfaceProg Sym} (f : R ⟶ S)
     (s : (empty : InterfaceProg Sym) ⟶ empty) (g : S ⟶ Q) :
-    addScalar hRS f s ≫ g = addScalar hRQ (f ≫ g) s := by
-  classical
-  refine (homEquiv R Q hRQ).injective (Subtype.ext ?_)
-  rw [homEquiv_apply, homEquiv_apply, toSym_addScalar, toSym_comp hRS hRQ hSQ,
-    toSym_comp hRS hRQ hSQ, toSym_addScalar]
-  exact Series.compose_add_scalar_left _ _ (scalarEquiv s).2 _
+    addScalar f s ≫ g = addScalar (f ≫ g) s :=
+  InducedCategory.hom_ext (Prog.addScalar_comp f.hom (calculusScalar s) g.hom)
 
 /-- **Composition commutes with the action, on the right** (Paper III at main 0e8f3800, Lemma
-2.14(3), LOG-013): `(g + s) ∘ f = (g ∘ f) + s`. -/
-theorem comp_addScalar {R S Q : InterfaceProg Sym} (hRS : Disjoint R.symbols S.symbols)
-    (hRQ : Disjoint R.symbols Q.symbols) (hSQ : Disjoint S.symbols Q.symbols) (f : R ⟶ S)
-    (g : S ⟶ Q) (s : (empty : InterfaceProg Sym) ⟶ empty) :
-    f ≫ addScalar hSQ g s = addScalar hRQ (f ≫ g) s := by
-  classical
-  refine (homEquiv R Q hRQ).injective (Subtype.ext ?_)
-  rw [homEquiv_apply, homEquiv_apply, toSym_addScalar, toSym_comp hRS hRQ hSQ,
-    toSym_comp hRS hRQ hSQ, toSym_addScalar]
-  exact Series.compose_add_scalar_right _ _ (scalarEquiv s).2 _
+2.14(3), LOG-013): `(g + s) ∘ f = (g ∘ f) + s`, for any interfaces. -/
+theorem comp_addScalar {R S Q : InterfaceProg Sym} (f : R ⟶ S) (g : S ⟶ Q)
+    (s : (empty : InterfaceProg Sym) ⟶ empty) :
+    f ≫ addScalar g s = addScalar (f ≫ g) s :=
+  InducedCategory.hom_ext (Prog.comp_addScalar f.hom g.hom (calculusScalar s))
 
 theorem _root_.Contraction.AtOne.Interface.signed_eq_empty {T : Interface Sym}
     (h : T.symbols = ∅) : T.signed = ∅ := by
@@ -224,12 +226,22 @@ LOG-013): a scalar `s`, read as the point `0 + s` of `R`, meets `x : R → I` in
 `x ∘ (0 + s) = lfree(x) + s`. -/
 theorem scalarEquiv_addScalar_zeroPoint_comp (R : InterfaceProg Sym) (x : R ⟶ empty)
     (s : (empty : InterfaceProg Sym) ⟶ empty) :
-    (scalarEquiv (addScalar (Interface.disjoint_empty_left R) (zeroPoint R) s ≫ x)).1 =
+    (scalarEquiv (addScalar (zeroPoint R) s ≫ x)).1 =
       Series.literalFree (toSym (R.place empty (Interface.disjoint_empty_right R)) x) +
         (scalarEquiv s).1 := by
-  rw [addScalar_comp (Interface.disjoint_empty_left R) disjoint_empty_empty
-    (Interface.disjoint_empty_right R), scalarEquiv_apply, toSym_addScalar, ← scalarEquiv_apply,
+  rw [addScalar_comp, scalarEquiv_apply, toSym_addScalar, ← scalarEquiv_apply,
     scalarEquiv_zeroPoint_comp]
+
+/-- An interface other than `I` has a symbol. -/
+theorem _root_.Contraction.AtOne.Interface.symbols_nonempty_of_ne_empty {R : Interface Sym}
+    (hR : R ≠ Interface.empty) : R.symbols.Nonempty := by
+  rcases R with ⟨symbols, sign⟩
+  refine Finset.ne_empty_iff_nonempty.1 fun h => hR ?_
+  subst h
+  show Interface.mk ∅ sign = Interface.mk ∅ _
+  congr 1
+  funext a
+  exact absurd a.2 (Finset.notMem_empty _)
 
 section Dimension
 
@@ -297,6 +309,12 @@ theorem scalarEquiv_dim_of_nonempty (R : InterfaceProg Sym) (hR : R.symbols.None
   exact (congrArg sortSeries.symm (SortedSeries.mapHeads_infiniteEmpty _)).trans
     sortSeries_symm_infiniteEmpty
 
+/-- **The dimension of an interface other than `I`** (Paper III at main 0e8f3800, Lemma 2.14(5),
+LOG-013): `dim R = ∞ · ∅` for `R ≠ I`. -/
+theorem scalarEquiv_dim_of_ne_empty (R : InterfaceProg Sym) (hR : R ≠ empty) :
+    (scalarEquiv (dim R)).1 = (⊤ : ℝ≥0∞) • Series.emptyConfiguration :=
+  scalarEquiv_dim_of_nonempty R (Interface.symbols_nonempty_of_ne_empty hR)
+
 /-- **The dimension of `I`** (Paper III at main 0e8f3800, Lemma 2.14(5), LOG-013):
 `dim I = 0`. -/
 theorem scalarEquiv_dim_empty : (scalarEquiv (dim (empty : InterfaceProg Sym))).1 = 0 := by
@@ -314,10 +332,11 @@ theorem scalarEquiv_dim_empty : (scalarEquiv (dim (empty : InterfaceProg Sym))).
 /-- **Lemma 2.14 for Paper III's own `Prog`** (Paper III at main 0e8f3800, LOG-013), with its
 scalars and morphisms read in `Sym` as series: (1) the scalars compose by addition, with
 `id_I = 0`, they commute, and their monoid is zero-sum-free and nontrivial; (2) `s_∞` is
-absorbing; (3) on the morphisms between interfaces with no common symbol, the action `f ↦ f + s`
-commutes with composition on both sides; (4) the vacuum, `x ∘ 0 = lfree(x)` and
+absorbing; (3) on every hom-set, the action `f ↦ f + s` adds the series of `s`, read along any
+placement of the two interfaces, on copies when they have a common symbol, and it commutes with
+composition on both sides; (4) the vacuum, `x ∘ 0 = lfree(x)` and
 `0 ∘ u = lfree(u)`, with `0` the empty series, and `x ∘ (0 + s) = lfree(x) + s`; (5)
-`dim R = ∞ · ∅` for an interface with a symbol, and `dim I = 0`. -/
+`dim R = ∞ · ∅` for `R ≠ I`, and `dim I = 0`. -/
 theorem scalars :
     ((∀ s t : (empty : InterfaceProg Sym) ⟶ empty,
         (scalarEquiv (s ≫ t)).1 = (scalarEquiv s).1 + (scalarEquiv t).1) ∧
@@ -328,13 +347,11 @@ theorem scalars :
       scalar Series.emptyConfiguration Series.emptyConfiguration_isScalar ≠
         𝟙 (empty : InterfaceProg Sym)) ∧
     (∀ s : (empty : InterfaceProg Sym) ⟶ empty, s ≫ scalarInfinity = scalarInfinity) ∧
-    (∀ (R S Q : InterfaceProg Sym) (hRS : Disjoint R.symbols S.symbols)
-        (hRQ : Disjoint R.symbols Q.symbols) (hSQ : Disjoint S.symbols Q.symbols)
+    (∀ (R S Q : InterfaceProg Sym) (i : R.symbols ⊕ S.symbols ↪ Sym)
         (f : R ⟶ S) (g : S ⟶ Q) (s : (empty : InterfaceProg Sym) ⟶ empty),
-        toSym (R.place S hRS) (addScalar hRS f s) =
-          toSym (R.place S hRS) f + (scalarEquiv s).1 ∧
-        addScalar hRS f s ≫ g = addScalar hRQ (f ≫ g) s ∧
-        f ≫ addScalar hSQ g s = addScalar hRQ (f ≫ g) s) ∧
+        toSym i (addScalar f s) = toSym i f + (scalarEquiv s).1 ∧
+        addScalar f s ≫ g = addScalar (f ≫ g) s ∧
+        f ≫ addScalar g s = addScalar (f ≫ g) s) ∧
     (∀ (R : InterfaceProg Sym) (x : R ⟶ empty) (u : empty ⟶ R),
         toSym (Interface.place empty R (Interface.disjoint_empty_left R)) (zeroPoint R) = 0 ∧
         toSym (R.place empty (Interface.disjoint_empty_right R)) (zeroTest R) = 0 ∧
@@ -343,20 +360,19 @@ theorem scalars :
         (scalarEquiv (u ≫ zeroTest R)).1 = Series.literalFree
           (toSym (Interface.place empty R (Interface.disjoint_empty_left R)) u) ∧
         ∀ s : (empty : InterfaceProg Sym) ⟶ empty,
-          (scalarEquiv (addScalar (Interface.disjoint_empty_left R) (zeroPoint R) s ≫ x)).1 =
+          (scalarEquiv (addScalar (zeroPoint R) s ≫ x)).1 =
             Series.literalFree (toSym (R.place empty (Interface.disjoint_empty_right R)) x) +
               (scalarEquiv s).1) ∧
-    (∀ R : InterfaceProg Sym, R.symbols.Nonempty →
+    (∀ R : InterfaceProg Sym, R ≠ empty →
         (scalarEquiv (dim R)).1 = (⊤ : ℝ≥0∞) • Series.emptyConfiguration) ∧
     (scalarEquiv (dim (empty : InterfaceProg Sym))).1 = 0 :=
   ⟨⟨scalarEquiv_comp, scalarEquiv_id, comp_comm, comp_eq_id_iff,
       scalar_emptyConfiguration_ne_id⟩,
     comp_scalarInfinity,
-    fun _ _ _ hRS hRQ hSQ f g s => ⟨toSym_addScalar hRS f s, addScalar_comp hRS hRQ hSQ f s g,
-      comp_addScalar hRS hRQ hSQ f g s⟩,
+    fun _ _ _ i f g s => ⟨toSym_addScalar i f s, addScalar_comp f s g, comp_addScalar f g s⟩,
     fun R x u => ⟨toSym_zeroPoint R, toSym_zeroTest R, scalarEquiv_zeroPoint_comp R x,
       scalarEquiv_comp_zeroTest R u, scalarEquiv_addScalar_zeroPoint_comp R x⟩,
-    scalarEquiv_dim_of_nonempty, scalarEquiv_dim_empty⟩
+    scalarEquiv_dim_of_ne_empty, scalarEquiv_dim_empty⟩
 
 end Dimension
 
