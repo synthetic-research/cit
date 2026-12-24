@@ -1,2 +1,537 @@
 % Part A writes this file.
 \subsection{Proofs for Section~\ref{sec:calculus}}\label{app:proofs-calculus}\label{app:proofs-remember}
+
+\subsubsection{The running example}\label{proofs-calculus:symmetry}
+
+\begin{proof}[Proof of the claims of Example~\ref{ex:symmetry}]
+The proof finds the classes of the three executions; the first and the
+third share one argument about cycles. Here
+$P = [\sy b^+, \sy b^-, \sy e^+]$ and
+$T = [\sy e^-, \sy a] + [\sy e^-, \sy d]$, and $E_m$ is the list of $m$
+expressions $\sy e^+$. Every literal has the argument $\nil$, so every
+equation is $\nil \eqd \nil$ and every interaction is solvable. Every
+programme here is plain, so an isomorphism keeps the index of each instance
+and the positions of its expressions.
+
+\emph{Step 1 (the two settings agree).} The only complementary pairs of
+literals are $\sy b^+, \sy b^-$ and $\sy e^+, \sy e^-$. Over $P$, structural
+maximality on all symbols and completeness on $\{\sy b\}$ both require
+exactly the occurrences of $\sy b^\pm$ and allow links only between a
+$\sy b^+$ and a $\sy b^-$. Over $T + r(P_{\Sym})$ and over $T + P$, every
+literal has a partner, so structural maximality on all symbols and
+completeness on $\{\sy b, \sy e\}$ both require every literal and allow
+the same links. So at each stage the two settings accept the same
+interactions.
+
+\emph{Step 2 (cycles).} Let $\Gamma$ be an interaction whose links on
+$\sy b$ each join a $\sy b^+$ to a $\sy b^-$, whose occurrences of
+$\sy b^\pm$ are all linked and lie in $k \ge 1$ instances of $P$, and whose
+instances of $P$ are connected by its links on $\sy b$. For an instance $v$
+of $P$, let $v^+$ be the instance whose $\sy b^-$ is linked to the
+$\sy b^+$ of $v$. Each $\sy b^-$ lies on one link, so $v \mapsto v^+$ is
+injective, hence a permutation of the instances of $P$; the instances that
+links on $\sy b$ join to $v$ are $v^+$ and the instance $w$ with
+$w^+ = v$, so by connectedness the permutation is one cycle. Numbering the
+instances along it gives $v^+ = v + 1$ modulo $k$. An isomorphism to
+another such interaction maps instances of $P$ to instances of $P$ and the
+link at position~$1$ of $v$ to the link at position~$1$ of the image of
+$v$, so it commutes with $v \mapsto v^+$: in the numberings it is a
+rotation $v \mapsto v + c$.
+
+\emph{Step 3 (the first stage).} An interaction accepted over $P$ links
+every $\sy b^\pm$, on $\sy b$, and is connected, so by Step~2 it is
+isomorphic to the cycle $\delta_k$, whose links join position~$1$ of $v$
+to position~$2$ of $v + 1$. Each $\delta_k$, $k \ge 1$, is accepted, with
+the plain residual $E_k$, and $\delta_k \not\cong \delta_{k'}$ for
+$k \ne k'$. By Step~2 the automorphisms of $\delta_k$ are rotations, and
+every rotation is one. So
+\begin{leftdisplay}
+r(P_{\Sym}) = r(P^{\cp}_{\sy b}) = E_1 + E_2 + E_3 + \cdots, \qquad
+\Aut(\delta_k) \cong \mathbb{Z}/k.
+\end{leftdisplay}
+
+\emph{Step 4 (the staged classes are the nonempty words).} Let
+$\varepsilon$ be accepted over $T + r(P_{\Sym})$. Every literal is linked,
+to one occurrence, and links join an $\sy e^-$ to an $\sy e^+$. An instance
+of a clause of $T$ has one literal, so it lies on exactly one link, to an
+instance of some $E_m$, and no path of links passes through it. Two
+instances of clauses $E_m$ are not linked to each other, so, $\varepsilon$
+being connected and nonempty, it has exactly one instance $u$ of a clause
+$E_m$, whose $m$ positions are linked to $m$ distinct instances of clauses
+of $T$, which are all the other instances. Let
+$w_p \in \{\sy a, \sy d\}$ be the constant of the instance linked to
+position $p$; the plain residual of $\varepsilon$ is the list of these
+constants, $[w_1, \dots, w_m]$, and we call $w_1 \cdots w_m$ its
+\emph{word}. An
+isomorphism keeps indices and positions, so it maps $u$ to the instance of
+$E_m$ of the other interaction, and the instance linked to each position
+of $u$ to the instance linked to the same position: isomorphic
+interactions have the same word. Conversely, interactions with the same
+word are isomorphic, and every nonempty word is the word of an accepted
+interaction. So the staged classes are the nonempty words in $\sy a$ and
+$\sy d$: the classes over $[\sy a, \sy d]$ are $\sy a \sy d$ and
+$\sy d \sy a$, and those over $[\sy a, \sy a, \sy d]$ are
+$\sy a \sy a \sy d$, $\sy a \sy d \sy a$ and $\sy d \sy a \sy a$.
+
+\emph{Step 5 (the direct classes are the nonempty necklaces).} Let
+$\varepsilon$ be accepted over $T + P$. Links join a $\sy b^+$ to a
+$\sy b^-$ or an $\sy e^+$ to an $\sy e^-$, and, as in Step~4, each instance
+of a clause of $T$ lies on exactly one link, to the $\sy e^+$ of an
+instance of $P$, and no path passes through it. So $\varepsilon$ has an
+instance of $P$, and its instances of $P$ are connected by the links
+between them, which are on $\sy b$, since every $\sy e^-$ lies in a clause
+of $T$; by Step~2 they form a cycle of some length $k$. The
+$\sy e^+$ of each of them is linked to an instance of a clause of $T$ of
+its own, and these are all the other instances. Reading their constants
+along the cycle gives a word up to rotation, a \emph{necklace}, and the
+plain residual is the list of its letters. By Step~2 an isomorphism is a
+rotation of the cycle, and it carries the instance of a clause of $T$ at
+each instance of $P$ along, keeping its index; so two such interactions are
+isomorphic exactly when their words are rotations of each other. The words
+$\sy a \sy d$ and $\sy d \sy a$ are rotations of each other, and so are
+the three words with two letters $\sy a$ and one $\sy d$, so
+\begin{leftdisplay}
+|\Dir([\sy a, \sy d])| = |\Dir([\sy a, \sy a, \sy d])| = 1.
+\end{leftdisplay}
+
+\emph{Step 6 (the verdict).} On both sides the plain residuals are, up to
+variants, exactly the nonempty lists of the constants $\sy a$ and $\sy d$.
+Over $[\sy a, \sy d]$ the staged side has two classes and the direct side
+one.
+\end{proof}
+% status: partly Lean: one direct class and two staged classes with the
+% plain residual [a, d], under both completions,
+% Examples.WitnessSymmetry.direct_maximal,
+% Examples.WitnessSymmetry.staged_maximal,
+% Examples.WitnessSymmetry.direct_closed,
+% Examples.WitnessSymmetry.staged_closed, at main 8438f77d; by hand: the
+% description of the classes, the sets of plain residuals and the counts of
+% [a, a, d], proof in the paper
+
+\subsubsection{Unifiers and contraction}\label{proofs-calculus:locality}
+
+\begin{lemma}[Principal unifiers]\label{lem:principal-unique}
+Let $E$ be a set of equations.
+\begin{enumerate}
+\item If $\theta$ and $\theta'$ are principal unifiers of $E$, then
+  $\theta' = \theta\sigma$ for a substitution $\sigma$ that is a renaming
+  of the variables occurring in the terms $x[\theta]$, $x \in \Var$. In
+  particular, for every family of expressions $(e_i)_i$, the family
+  $(e_i[\theta'])_i$ is a variant of $(e_i[\theta])_i$, by one renaming for
+  the whole family.
+\item Let $\pi$ be a permutation of $\Var$, read as a substitution. A
+  substitution $\theta$ is a principal unifier of $E[\pi]$ exactly when
+  $\pi\theta$ is a principal unifier of $E$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Since $\theta'$ is a unifier and $\theta$ is principal,
+$\theta' = \theta\sigma$ for some $\sigma$; symmetrically,
+$\theta = \theta'\sigma'$ for some $\sigma'$. Then
+$\theta\sigma\sigma' = \theta$, so $\sigma\sigma'$ fixes every term
+$x[\theta]$, hence every variable $y$ that occurs in one. For such a $y$,
+the term $y[\sigma]$ is a variable, since a substitution sends a symbol to
+itself and a pair to a pair, and $(y[\sigma])[\sigma'] = y$; and
+$y_1[\sigma] = y_2[\sigma]$ gives
+$y_1 = y_1[\sigma\sigma'] = y_2[\sigma\sigma'] = y_2$. So $\sigma$ is a
+renaming of these variables. Every variable of an expression $e_i[\theta]$
+is of this kind, and $e_i[\theta'] = (e_i[\theta])[\sigma]$.
+
+(2) For every substitution $\tau$ and term $t$,
+$t[\pi][\tau] = t[\pi\tau]$, so $\tau$ unifies $E[\pi]$ exactly when
+$\pi\tau$ unifies $E$. The inverse permutation $\pi^{-1}$ satisfies
+$\pi\pi^{-1} = \pi^{-1}\pi = \mathrm{id}$, so $\tau \mapsto \pi\tau$ is a
+bijection from the unifiers of $E[\pi]$ onto those of $E$, with inverse
+$\tau \mapsto \pi^{-1}\tau$. If $\theta$ is principal for $E[\pi]$ and
+$\tau$ unifies $E$, then $\pi^{-1}\tau = \theta\sigma$ for some $\sigma$,
+so $\tau = \pi\theta\sigma$. If $\pi\theta$ is principal for $E$ and $\tau$
+unifies $E[\pi]$, then $\pi\tau = \pi\theta\sigma$ for some $\sigma$, so
+$\tau = \theta\sigma$.
+\end{proof}
+
+\begin{fact}[Staged unification]\label{fact:staged-unification}
+Let $E$ and $F$ be finite sets of equations, and $\theta$ a principal
+unifier of $E$.
+\begin{enumerate}
+\item Every unifier $\sigma$ of $E \cup F$ factors as
+  $\sigma = \theta\theta'$ for some substitution $\theta'$.
+\item If $\rho$ is a principal unifier of $F[\theta]$, then $\theta\rho$ is
+  a principal unifier of $E \cup F$; and
+  \begin{leftdisplay}
+  E \cup F \text{ is solvable} \iff F[\theta] \text{ is solvable}.
+  \end{leftdisplay}
+\end{enumerate}
+\end{fact}
+% status: Lean FiniteUnification.Principal.factor_append,
+% FiniteUnification.Principal.compose_append,
+% FiniteUnification.Principal.solvable_append_iff, at main 8438f77d
+
+\begin{proof}
+(1) A unifier $\sigma$ of $E \cup F$ unifies $E$, and $\theta$ is
+principal. (2) The substitution $\theta\rho$ unifies $E$, as $\theta$ does,
+and $F$, as $t[\theta\rho] = t[\theta][\rho]$. If $\sigma$ unifies
+$E \cup F$, then $\sigma = \theta\theta'$ by (1), and $\theta'$ unifies
+$F[\theta]$, since $t[\theta][\theta'] = t[\sigma] = u[\sigma] =
+u[\theta][\theta']$ for $t \eqd u$ in $F$; so $\theta' = \rho\sigma'$ for
+some $\sigma'$, and $\sigma = \theta\rho\sigma'$. The same argument shows
+that $F[\theta]$ is solvable when $E \cup F$ is; conversely, if $F[\theta]$
+is solvable, it has a principal unifier $\rho$, being finite, and
+$\theta\rho$ unifies $E \cup F$.
+\end{proof}
+
+\begin{fact}[Complementarity descends from instances]\label{fact:descent}
+For literals $\ell$, $m$ and substitutions $\theta$, $\theta'$,
+\begin{leftdisplay}
+\infrule{\ell[\theta] \dual m[\theta']}{\ell \dual m}
+\end{leftdisplay}
+\end{fact}
+% status: Lean Literal.Complementary.of_subst, at main 8438f77d
+
+Indeed a common instance of the arguments of $\ell[\theta]$ and
+$m[\theta']$, renamed apart, is a common instance of those of $\ell$ and
+$m$, renamed apart.
+
+Locality rests on the following property of principal unifiers: a
+variable that no equation constrains could be sent anywhere, and every
+unifier factors through the principal one.
+
+\begin{lemma}[Variables outside the equations]%
+\label{proofs-calculus:outside}
+Let $E$ be a set of equations, $V$ the set of the variables that occur in
+it, and $\theta$ a principal unifier of $E$.
+\begin{enumerate}
+\item For every variable $y \notin V$, the term $y[\theta]$ is a variable.
+\item For distinct variables $y_1, y_2 \notin V$,
+  $y_1[\theta] \ne y_2[\theta]$.
+\item For variables $y \notin V$ and $x \in V$, the variable $y[\theta]$
+  does not occur in the term $x[\theta]$.
+\end{enumerate}
+\end{lemma}
+% status: partly Lean: (1) FiniteUnification.Principal.var_of_unused,
+% (2) FiniteUnification.Principal.injective_unused, at main 8438f77d;
+% (3) by hand, proof in the paper
+
+\begin{proof}
+A substitution $\tau$ that agrees with $\theta$ on $V$ unifies $E$, so
+$\tau = \theta\sigma$ for some $\sigma$, and
+\begin{leftdisplay}
+x[\theta] = x[\tau] = x[\theta][\sigma] \quad (x \in V), \qquad
+y[\tau] = y[\theta][\sigma] \quad (y \notin V).
+\end{leftdisplay}
+(1) Let $\tau$ send $y$ to a variable. Then $y[\theta][\sigma]$ is a
+variable, so $y[\theta]$ is one, since a substitution sends a symbol to
+itself and a pair to a pair. (2) Let $\tau$ send $y_1$ to $\nil$ and $y_2$
+to $(\nil, \nil)$. If $y_1[\theta] = y_2[\theta]$, then
+$\nil = y_1[\theta][\sigma] = y_2[\theta][\sigma] = (\nil, \nil)$, which
+is false. (3) Let $|t|$ be the number of occurrences of symbols and
+variables in a term $t$, let $g$ be a ground term with
+$|g| > |x[\theta]|$, such as $(\nil, (\nil, \dots (\nil, \nil) \dots))$
+with enough occurrences of $\nil$, and let $\tau$ send $y$ to $g$. If the
+variable $z := y[\theta]$ occurred in $x[\theta]$, then
+$z[\sigma] = y[\tau] = g$ would occur in $x[\theta][\sigma] = x[\theta]$,
+so $|g| \le |x[\theta]|$, a contradiction.
+\end{proof}
+
+\begin{lemma}[Locality]\label{lem:locality}
+Let $K$ and $K'$ be lists on disjoint sets of positions with no variable in
+common, and $N$ a matching of $K$. Then $N$ is a matching of
+$K \sqcup K'$ with the same equations, so $(K \sqcup K')/N$ is defined
+exactly when $K/N$ is. In that case, computing both with one principal
+unifier $\theta_N$ of $E(N)$,
+\begin{leftdisplay}
+(K \sqcup K')/N = (K/N) \sqcup K'[\theta_N],
+\end{leftdisplay}
+and $\theta_N$ maps the variables of $K'$ injectively to variables that do
+not occur in $K/N$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The pairs of $N$ hold the same literals in $K \sqcup K'$ as in $K$, so $N$
+is a matching of $K \sqcup K'$ with the same equations $E(N)$. Let the
+contractions be defined, let $\theta := \theta_N$, and let $V$ be the set
+of the variables of $E(N)$. They occur in $K$, so none of them is a
+variable of $K'$. The positions of $K'$ lie outside the pairs of $N$, so
+the displayed equality holds by Definition~\ref{calculus:contraction}. By
+Lemma~\ref{proofs-calculus:outside}(1) and~(2), $\theta$ maps the variables
+of $K'$ injectively to variables. Let $y'$ be a variable of $K'$. A
+variable of $K/N$ occurs in a term $x[\theta]$ for a variable $x$ of $K$.
+If $x \in V$, then $y'[\theta]$ does not occur in $x[\theta]$, by
+Lemma~\ref{proofs-calculus:outside}(3). If $x \notin V$, then $x[\theta]$
+is a variable, by Lemma~\ref{proofs-calculus:outside}(1), and it differs
+from $y'[\theta]$ by Lemma~\ref{proofs-calculus:outside}(2), as $x \ne y'$.
+\end{proof}
+
+So $K'[\theta_N]$ is a variant of $K'$ fixing positions with no variable in
+$K/N$, and any other such variant $K''$ gives a variant
+$(K/N) \sqcup K''$ of $(K \sqcup K')/N$ fixing positions, by the renaming
+that fixes the variables of $K/N$ and carries $K'[\theta_N]$ onto $K''$.
+
+\subsubsection{Transport and execution}\label{proofs-calculus:transport}%
+\label{proofs-calculus:groupoid}
+
+\begin{lemma}[Transport]\label{lem:transport}
+Let $\Gamma$ be an interaction over a programme $X$ and $\Gamma'$ one over
+a programme $X'$. Let $\phi$ be a bijection from the instances of $\Gamma$
+to those of $\Gamma'$, and $s_v \colon p(x_v) \to p'(x'_{\phi(v)})$ a
+morphism of $\Rc$ for each instance $v$, such that the map
+$\hat s \colon (v, r) \mapsto (\phi(v), s_v(r))$ carries the links of
+$\Gamma$ onto those of $\Gamma'$. Then, for every set of symbols $A$ and
+requirement $\selr$:
+\begin{enumerate}
+\item $\Gamma$ is admissible on $A$, connected, solvable, or complete on $A$
+  relative to $\selr$ exactly when $\Gamma'$ is;
+\item if $\Gamma$ is solvable, $\hat s$ restricted to the unlinked
+  occurrences is a morphism $\res(\Gamma) \to \res(\Gamma')$ of $\Rc$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For an occurrence $o$ write $o' := \hat s(o)$; the map $\hat s$ is a
+bijection between the occurrences. Since $s_v$ is a morphism of $\Rc$, the
+label $\ell_{o'}$ is a renaming of $\ell_o$, and one renaming $\rho_v$ of
+the variables of the values of $p(x_v)$ carries the value at each position
+$r$ to the value of $p'(x'_{\phi(v)})$ at $s_v(r)$. The instances are
+renamed apart, so the maps $y_v \mapsto (y[\rho_v])_{\phi(v)}$ combine into
+one injective map from the variables of the values of $\Gamma$ to
+variables. These variables are finitely many and $\Var$ is infinite, so
+the map extends to a permutation $\pi$ of $\Var$, and
+$e_o[\pi] = e_{o'}$ for every occurrence $o$.
+
+(1) Complementarity and symbols are unchanged by renaming each literal, so
+a link of $\Gamma$ is admissible on $A$ exactly when its image is. The
+links correspond, and so do the instances they join, so $\Gamma$ is
+connected exactly when $\Gamma'$ is. A requirement is closed under
+renaming, so $o$ is required on $A$ relative to $\selr$ exactly when $o'$
+is, and $o$ is linked exactly when $o'$ is; so completeness transfers.
+Finally $\pi$ carries the equation of each link of $\Gamma$ to the equation
+of its image, so $E(\Gamma)[\pi] = E(\Gamma')$, and $\tau$ unifies
+$E(\Gamma')$ exactly when $\pi\tau$ unifies $E(\Gamma)$, as in the proof of
+Lemma~\ref{lem:principal-unique}(2); so solvability transfers.
+
+(2) By (1), $\Gamma'$ is solvable. By
+Lemma~\ref{lem:principal-unique}(2), applied to $E(\Gamma)$ and $\pi$, the
+substitution $\pi\theta_{\Gamma'}$ is a principal unifier of $E(\Gamma)$.
+By Lemma~\ref{lem:principal-unique}(1), applied to $\theta_\Gamma$ and
+$\pi\theta_{\Gamma'}$, one renaming $\sigma$ of the variables of the terms
+$x[\theta_\Gamma]$ gives, for every unlinked occurrence $o$,
+\begin{leftdisplay}
+e_{o'}[\theta_{\Gamma'}] = (e_o[\pi])[\theta_{\Gamma'}]
+= e_o[\pi\theta_{\Gamma'}] = (e_o[\theta_\Gamma])[\sigma].
+\end{leftdisplay}
+The unlinked occurrences of $\Gamma'$ are the images of those of $\Gamma$.
+So one renaming, $\sigma$, carries each value of $\res(\Gamma)$ to the
+value of $\res(\Gamma')$ at the image position, and each label of
+$\res(\Gamma')$ is a renaming of the label at the corresponding position of
+$\res(\Gamma)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:execution-programme}]
+(1) The identity of $\Gamma$ is $(\mathrm{id}, (\mathrm{id}_{x_v})_v)$. In
+a composite, $g'_{\phi(v)} g_v$ is a morphism $x_v \to x''_{\phi'\phi(v)}$,
+and the occurrence map of the composite is the composite of the occurrence
+maps, since $p$ is a functor; so it carries links onto links. Composition
+is associative because it is so in each component. The inverse of
+$(\phi, g)$ is $(\phi^{-1}, (g^{-1}_{\phi^{-1}(v')})_{v'})$, whose
+occurrence map is the inverse bijection. There are finitely many bijections
+between two finite sets of instances, and each hom-set of $X$ is finite, so
+each hom-set of $\Int_{A,\selr}(X)$ is finite. Lemma~\ref{lem:transport}(1),
+with $s_v := p(g_v)$, shows that an isomorphism carries accepted
+interactions to accepted ones.
+
+(2) By Lemma~\ref{lem:transport}(2), again with $s_v := p(g_v)$, the
+restriction of the occurrence map of $(\phi, g)$ is a morphism of $\Rc$.
+The identity goes to the identity, and since occurrence maps compose, so do
+their restrictions.
+
+(3) An isomorphism $(\phi, g)$ gives isomorphisms
+$g_v \colon x_v \to x'_{\phi(v)}$, and weights and degrees are constant on
+isomorphism classes of $X$; so the products and sums agree. By (2) the
+residuals are variants, and the plain residuals are their lists of values.
+
+(4) By (1)--(3), $X_A$ is a groupoid with finite hom-sets, with the
+functor $\res$ to $\Rc$ and weights and degrees constant on classes. Each
+weight is a finite product in $[0, \infty]$, with $0 \cdot \infty = 0$, and
+each degree is at least $1$, since an interaction has at least one instance
+and every degree of $X$ is at least $1$. The labels of $\res(\Gamma)$ are
+labels of the lists $p(x_v)$, unchanged by unification, so, by the
+representation invariant of $X$, what they require lies in $\Req(X)$,
+which is $\Req(X_A)$.
+\end{proof}
+
+\begin{fact}[Covers]\label{fact:covers}
+Let $P$ be a plain programme, $A$ a set of symbols and $\gamma$ a
+completion. If an interaction accepted on $A$ for $\gamma$ has a link on a
+cycle, then infinitely many classes of interactions are accepted on $A$ for
+$\gamma$. Hence, when finitely many are, every accepted interaction is a
+tree: it has no cycle, no loop and no parallel links.
+\end{fact}
+% status: Lean Execution.not_finiteClasses_of_not_isBridge,
+% Execution.isTree_of_finiteClasses, Interaction.IsTree.not_loop,
+% Interaction.IsTree.not_parallel, at main 8438f77d
+
+\begin{proof}
+Let $\Gamma$ be accepted, with a link $\lambda = \{(v_1, r_1), (v_2,
+r_2)\}$ on a cycle, so that $\Gamma$ without $\lambda$ is still connected.
+For $k \ge 1$, the cover $\Gamma_k$ has the instances $(v, i)$, for $v$ an
+instance of $\Gamma$ and $i \in \mathbb{Z}/k$, with the index of $v$; each
+link $\{(v, r), (v', r')\} \ne \lambda$ of $\Gamma$ gives the links
+$\{((v, i), r), ((v', i), r')\}$, and $\lambda$ gives the links
+$\{((v_1, i), r_1), ((v_2, i + 1), r_2)\}$. An occurrence of $\Gamma_k$ is
+linked exactly when the occurrence of $\Gamma$ under it is, and linked
+occurrences carry the same labels; so $\Gamma_k$ is admissible on $A$ and
+complete on $A$ for $\gamma$. The substitution that sends the copy at
+$(v, i)$ of a variable $y$ to $y_v[\theta_\Gamma]$ unifies $E(\Gamma_k)$,
+since it sends the two sides of each equation of $\Gamma_k$ to those of an
+equation of $\Gamma$ under $\theta_\Gamma$. Each copy $\{(v, i) : v\}$ is connected
+without the links that $\lambda$ gives, and these join the copy $i$ to the
+copy $i + 1$; so $\Gamma_k$ is connected. So the covers $\Gamma_k$ are
+accepted, and they are pairwise not isomorphic, having $k$ times as many
+instances as $\Gamma$. A loop, and each of two parallel links, lies on a
+cycle.
+\end{proof}
+
+\subsubsection{Pruning and the requirement after execution}%
+\label{proofs-calculus:after}
+
+\begin{definition}[Pruning]\label{def:pruning}
+Let $H'$ be a set of symbols and $X$ a programme. A requirement $\selr'$ is
+a \emph{pruning} of $\Req(X)$ for $H'$ when it contains
+$\Req(\labels(X))$, the requirement of the labels of $X$, and agrees with
+$\Req(X)$ off $H'$ and at the labels of $X$: a literal whose symbol is not
+in $H'$, or which is a label of $X$, lies in $\selr'$ exactly when it lies
+in $\Req(X)$. Then $X$ with the requirement $\selr'$ is a \emph{pruning} of
+$X$ for $H'$.
+\end{definition}
+
+\begin{lemma}[Pruning]\label{lem:pruning}
+Let $X'$ be a pruning of a programme $X$ for a set of symbols $H'$. Then
+$\Int_B(X' + W) = \Int_B(X + W)$ for every set of symbols $B$ and every
+programme $W$ free of $H'$, with the same objects, isomorphisms, residuals,
+weights and degrees. Moreover $X' + W$ is a pruning of $X + W$ for $H'$, and
+$X'_B$ one of $X_B$; so the same holds for the programmes obtained from
+$X'$ and from $X$ by the same sums with programmes free of $H'$ and the
+same executions.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The programmes $X' + W$ and $X + W$ have the same objects, labelled lists,
+morphisms, weights and degrees, so they have the same interactions, with
+the same links, equations, isomorphisms and residuals; admissibility,
+connectedness and solvability do not read the requirement. Completeness
+reads it only at the labels of occurrences: an occurrence is required on
+$B$ relative to $\selr' \cup \Req(W)$, or to $\Req(X) \cup \Req(W)$, when
+its label lies in that set and its symbol in $B$. A label of $X$ lies in
+$\selr'$ exactly when it lies in $\Req(X)$. A label of $W$ is not a literal
+on $H'$, since $W$ is free of $H'$ (Section~\ref{sec:programmes}), so it
+too lies in $\selr'$ exactly when it lies in $\Req(X)$. So the same
+occurrences are required on both sides, and
+$\Int_B(X' + W) = \Int_B(X + W)$.
+
+The requirement $\selr' \cup \Req(W)$ of $X' + W$ contains what the labels
+of $X + W$ require, and by the argument above it agrees with
+$\Req(X) \cup \Req(W)$ off $H'$ and at the labels of $X + W$; so $X' + W$ is
+a pruning of $X + W$ for $H'$. With $W := \zs$, the first part shows that
+$X'_B$ is $X_B$ with the requirement $\selr'$, up to the canonical
+isomorphisms $X' + \zs \cong X'$ and $X + \zs \cong X$. The labels of
+$X_B$ are labels of $X$ (Proposition~\ref{prop:execution-programme}), so
+$\selr'$ contains what they require and agrees with $\Req(X_B) = \Req(X)$
+at them; so $X'_B$ is a pruning of $X_B$ for $H'$. The last statement
+follows by induction on the number of sums and executions.
+\end{proof}
+
+\begin{proposition}[Executing private symbols]\label{prop:private-execution}
+Let $P$ be a plain programme and $H$ a set of symbols. The labelled lists
+of $P_H$ are the residuals of the classes of $P$ on $H$, each unlinked
+occurrence carrying its value under the principal unifier and, as its
+label, the expression of $P$ at that occurrence; its requirement is
+$\Req(P)$; and no label of $P_H$ on $H$ lies in $\Req(P)$. So the
+requirement presented by the labels of $P_H$ and the literals of $P$ whose
+symbol is not in $H$,
+\begin{leftdisplay}
+\Req\bigl(\labels(P_H) \cup \lit_{\Sym \setminus H}(P)\bigr) =
+\Req(\labels(P_H)) \cup \Req_{\Sym \setminus H}(P),
+\end{leftdisplay}
+is a pruning of $\Req(P)$ for $H$, and by Lemma~\ref{lem:pruning} it may
+replace $\Req(P)$ beside every programme free of $H$.
+\end{proposition}
+% status: partly Lean: the labelled lists (Programme.embedding and
+% the declarations listed after Definition def:interaction), at main
+% 8438f77d; by hand: the requirement and its pruning, proof in the paper
+
+\begin{proof}
+The labelled lists are the residuals of the classes, with the labels of the
+reading of plain programmes after Definition~\ref{def:interaction}, and
+the requirement is $\Req(P)$ by
+Proposition~\ref{prop:execution-programme}(4). A label of $P_H$ with its
+symbol in $H$ is the expression at an unlinked occurrence of an interaction
+complete on $H$ relative to $\Req(P)$, so it does not lie in $\Req(P)$. A
+literal has a partner in $P$ with its symbol outside $H$ exactly when it
+has one in $\lit_{\Sym \setminus H}(P)$, so
+$\Req_{\Sym \setminus H}(P) = \Req(\lit_{\Sym \setminus H}(P))$, which
+gives the displayed equality. Let $\selr'$ be the requirement displayed. It
+contains what the labels of $P_H$ require, and it is contained in
+$\Req(P)$, since the labels of $P_H$ are expressions of $P$. It contains
+$\Req_{\Sym \setminus H}(P)$, so it agrees with $\Req(P)$ off $H$. A label
+of $P_H$ on $H$ lies in neither: not in $\Req(P)$, as shown, and so not in
+$\selr' \subseteq \Req(P)$. So $\selr'$ is a pruning of $\Req(P)$ for $H$.
+\end{proof}
+
+For a set of symbols $H$, a programme $X$ is \emph{well formed} for $H$
+when no label of $X$ whose symbol is in $H$ lies in $\Req(X)$. Then the
+literals of $\Req(X)$ off $H$, together with $\Req(\labels(X))$, form a
+pruning of $\Req(X)$ for $H$: this requirement contains $\Req(\labels(X))$
+and is contained in $\Req(X)$, it agrees with $\Req(X)$ off $H$, and a
+label of $X$ on $H$ lies in neither. By
+Proposition~\ref{prop:private-execution}, $P_H$ and $(P_H)^\flat$ are well
+formed for $H$.
+
+\begin{lemma}[The requirement after execution]%
+\label{lem:requirement-after-execution}
+Let $X$ be well formed for $H$, and let $f$ be a symbol not in $H$. Then
+$X_f$ is well formed for $H \cup \{f\}$. So the literals of $\Req(X)$ off
+$H \cup \{f\}$, together with $\Req(\labels(X_f))$, form a pruning of
+$\Req(X_f)$ for $H \cup \{f\}$. The same holds for $(X_f)^\flat$, which has
+the labels and the requirement of $X_f$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Execution keeps the requirement, and every label of $X_f$ is a label of $X$
+(Proposition~\ref{prop:execution-programme}). A label of $X_f$ with its
+symbol in $H$ is a label of $X$ on $H$, so it does not lie in $\Req(X)$,
+since $X$ is well formed. A label with the symbol $f$ is the label at an
+unlinked occurrence of an interaction on $f$ that is complete relative to
+$\Req(X)$, so it does not lie in $\Req(X)$ either. So $X_f$ is well formed
+for $H \cup \{f\}$, and the rest is the remark above, for $X_f$ and
+$H \cup \{f\}$.
+\end{proof}
+
+So the requirement grows with every sum, and an execution keeps it whole;
+but after an execution on $f$, the literals on $f$ that no remaining label
+requires may be pruned. The literals with the symbol $f$ act during the
+execution on $f$, where they make occurrences on $f$ required, and never
+afterwards. For example, let
+\begin{leftdisplay}
+P = [\sy a^-, \sy a^+, \sy a^+, \sy c^+] + [\sy c^-, \sy n],
+\end{leftdisplay}
+with $\sy n$ a constant. On $\sy a$ the first clause drops out, as $K$ does
+in Section~\ref{sec:mechanisms}: the literals on $\sy a$ of its instances
+must be linked to each other, in pairs of an $\sy a^+$ and an $\sy a^-$,
+and there are twice as many $\sy a^+$ as $\sy a^-$. So $P_{\sy a}$ has the
+one labelled list $[\sy c^-, \sy n]$, and its requirement, presented by
+the expressions of $P$, contains $\sy c^-$, which $\sy c^+$ requires; its
+literals on $\sy a$ may be pruned for $\sy a$. Executing on $\sy c$ then
+gives no class: the label $\sy c^-$ is required, and no clause has a
+literal $\sy c^+$. This agrees with $P_{\{\sy a, \sy c\}}$, which has no
+class: no accepted interaction has an instance of the first clause, as on
+$\sy a$, and an instance of $[\sy c^-, \sy n]$ must be linked to the
+$\sy c^+$ of one. Both keep the requirement of $P$,
+and with no label left, all its literals on $\{\sy a, \sy c\}$ may be
+pruned. If the requirement of $P_{\sy a}$ did not contain $\sy c^-$,
+executing on $\sy c$ would keep $[\sy c^-, \sy n]$.
+% status: by hand, proof in the paper

@@ -1,2 +1,276 @@
 % Part A writes this file.
 \section{Related work and open problems}\label{sec:related}\label{sec:conclusion}\label{sec:open}
+
+How do these results stand to Eng and Seiller's, to Girard's, and to other
+compositional semantics, and what remains open?
+
+% ---------------------------------------------------------------------------
+\subsection{Eng, Seiller and Girard}\label{sec:related-stellar}
+% ---------------------------------------------------------------------------
+
+Under their execution, structural maximality, each of the following
+compositional statements of Eng and Seiller fails on a plain programme that
+meets its premise as the companion note on Eng and Seiller's statements
+\cite{SourcesNote} reads it, and Lean proves a failure of each: ES2022's
+partial pre-execution lemma \cite[Lemma~3.17, p.~28]{EngSeiller2022}, its
+confluence theorem \cite[Thm.~3.18, p.~29]{EngSeiller2022}, its invariance
+of orthogonality under execution
+\cite[Lemmas~5.2 and~5.12, pp.~45 and~48]{EngSeiller2022}, its
+associativity theorem, trefoil property and adjunction
+\cite[Thms.~5.20--5.21, Cor.~5.22, pp.~50--51]{EngSeiller2022}, and the
+corresponding statements of Eng's thesis \cite{Eng2023}, its Lemma~64.9,
+Theorem~64.10 and \S\S69.43, 69.44 and~69.46. The note gives the premises
+as it reads them, and the witnesses with their proofs. The mechanisms are
+those of Section~\ref{sec:mechanisms}: consumption, competition, drop-out,
+instantiation and witness symmetry. One witness is the triple
+$\mathcal{A}$ of the note, Example ``The triple $\mathcal{A}$'', with the
+parts $[\sy c^-]$, $[\sy c^+] + [\sy c^-]$ and $G$: it is ground and meets
+the premise of ES2022's associativity theorem, and its right bracketing
+gives $[\sy c^-] + \emptyconf + G$ and its left one
+$\emptyconf + \emptyconf + G$, since the first stage on the right consumes
+the partner that the rest needs. The premises restrict the variables
+(ES2022) or the rays (the thesis) that the parties share, while every
+witness of consumption, competition and drop-out is ground; and no premise
+on what all three parties share can rescue associativity, since such a
+premise holds as soon as one party is empty or links nothing outside
+itself, as $G$ does.
+
+A precedent for keeping, between stages, what plain execution discards is
+inside transcendental syntax itself. Girard observes that normalising a
+constellation colour by colour can terminate where normalising it at once
+does not, and proposes to add stars to coloured stars: ``the normal forms
+thus obtained, the explicit forms, enjoy a full Church-Rosser property''
+\cite[p.~9]{Girard2017TS1}. In June 2024 he replaced this repair by
+\emph{invisible stars}, the residual stars that still carry the colours
+being eliminated, with the rays of those colours removed
+\cite[p.~7]{Girard2024Wo}. Transplanted to our calculus, explicit forms
+reconstruct compositionally, on sets, the complete part of execution,
+which is completeness on all symbols, and not ES2022's execution; on
+counts, staging by parts can still differ by witness symmetry. Invisible
+stars supply partners, while residual programmes keep labels, the
+requirement and groups. The companion note compares these definitions with
+ours (Proposition ``Explicit forms'') and proves none of Girard's claims.
+
+So Eng and Seiller's completion is the first obstacle. Structural
+maximality decides the requirement relative to the programme at hand, so a
+part cannot know what the whole will require, and feeding back plain
+residuals composes only under conditions that the printed premises do not
+state. Completeness removes this obstacle, since it requires every literal
+on the executed symbols whatever the programme; under structural
+maximality, residual programmes carry the requirement along with the
+labels. The losses of partners and of symmetries remain under both
+completions, and privacy and groups answer them.
+
+% ---------------------------------------------------------------------------
+\subsection{Interaction graphs, polynomial functors and other semantics}%
+\label{sec:related-ig}
+% ---------------------------------------------------------------------------
+
+Maestracci's thesis \cite{Maestracci2025} gives ``a new version of this
+model, correcting and refining essential definitions and properties''
+\cite[Abstract]{Maestracci2025}, whose saturation is our completeness
+\cite[p.~126 and Def.~431, p.~128]{Maestracci2025}. Its proofs establish
+its staging laws, by symbols and, under a premise on the links between the
+parties, by parts \cite[Def.~469, p.~141, and pp.~142--143]{Maestracci2025},
+on sets of plain residuals; but its executions are multisets, and on counts
+both laws fail by witness symmetry, by parts in Example~\ref{ex:symmetry}
+and by symbols in the companion note \cite{SourcesNote}. The step that fails
+is that ``these two processes, reduction and expansion, are dual to one
+another'' \cite[p.~143]{Maestracci2025}: expansion is onto, but its fibre
+over a class consists of the classes of the reattachments, as in
+Theorem~\ref{thm:forgetting}. The premise of the thesis for staging by
+parts, that no literal executed first has a partner in the rest, says,
+under completeness, that the rest is separated from the first part on the
+symbols executed first (Theorem~\ref{thm:staging}).
+
+ES2022 points to Seiller's interaction graphs for the restriction that it
+needs \cite[p.~50]{EngSeiller2022}. There, execution is associative for
+three graphs whose sets of vertices have no common element
+\cite{Seiller2012IGM,MaestracciSeiller2026}, an assumption that comes from
+the locativity of the framework, and composition up to delocation is
+associative \cite{Seiller2012IGM}. Paths consume nothing, so a three-way
+premise suffices there. For plain execution none does, under either
+completion, since such a premise holds when one party is empty: with $P$
+and $T$ as in Example~\ref{ex:competition}(1), the triple $(T, P, \zs)$ has
+four classes in its left bracketing and two in its right one. Seiller's
+habilitation has the closest precedent we found in this family for keeping
+what execution discards: when paths may use no edge twice, ``One therefore
+has to bookkeep some information to avoid using twice an edge once
+execution is performed'', and a relation on edges that execution carries
+along does so \cite[\S10.4, pp.~186--187]{Seiller2024HDR}.
+% Seiller2012IGM: Prop. 12, and p. 8 on delocation; MaestracciSeiller2026,
+% Thm. 2.5, p. 3, for the statement with V_G, V_H and V_J. ES2022 p. 50:
+% the remark after Theorem 5.20.
+
+Several abstract frameworks for linear realisability take an associative
+execution as an axiom \cite[Def.~10.1.1]{Seiller2024HDR},
+\cite[Def.~10]{LucquinPellissierSeiller2026},
+\cite[Def.~11]{GastaldiJarvisSeillerTerilla2026}, and the first two list
+transcendental syntax among their examples. Plain execution is associative
+only under conditions, under either completion, as the triples above show;
+kept as a programme, execution is associative whenever each programme added
+is free of the symbols executed before it (Corollary~\ref{cor:laws}).
+Maestracci and Seiller recover the data that composition loses in
+interaction graphs with wagers, and ask: ``But why lose and then recover
+the data?'' \cite[p.~8]{MaestracciSeiller2026}. We take this as an analogy
+for the residual programme, which also keeps more than plain execution,
+composes, and then projects.
+% Seiller2024HDR: Def. 10.1.1 (p. 175) and Ch. 10 (p. 191);
+% LucquinPellissierSeiller2026: Def. 10 and p. 3;
+% GastaldiJarvisSeillerTerilla2026: Def. 11 (v1 and v2).
+
+Section~\ref{sec:polynomial} reads execution through the polynomial
+functors of Gambino and Kock \cite{GambinoKock2013}, taken over groupoids
+as Kock takes them \cite{Kock2012}; the polynomials of execution have
+finite coverings as their middle functors. The weights are groupoid
+cardinalities in the sense of Baez and Dolan \cite{BaezDolan2001}, graded
+by degree. The formula by which counts compose
+(Theorem~\ref{thm:counts-compose}) follows P\'olya's mechanism: a cycle of
+length $l$ of an automorphism of a shape contributes the inner series at
+$z^l$, evaluated at the holonomy. For species with an action of a fixed
+finite group, equation~(14) of Gainer-Dewar \cite[p.~9]{GainerDewar2015},
+which that paper attributes to Henderson, is the case in which every
+holonomy is a power of one element; for the groups of Kannan and Song
+\cite[(1.1), p.~3]{KannanSong2026}, the action that their Lemma~2
+characterises \cite[p.~8]{KannanSong2026} is the case of full symmetric
+groups. Here each labelled list has its own group, made by the variables
+that its positions share, and the class of the holonomy in that group, not
+its cycle type, is needed (the record \cite{StructureRecord}, Chapter
+``Refinements and witnesses'', Proposition ``Cycle types do not
+suffice''). We found no count-level substitution theorem
+for polynomials over groupoids whose groups are arbitrary, in the works we
+read.
+
+The same pattern, an observable that is not compositional and a richer
+object that repairs it, appears elsewhere; we cite these as analogies and
+prove nothing about them. In logic programming, compositionality under
+union is obtained ``by choosing a semantic domain based on clauses''
+\cite{BossiGabbrielliLeviMeo1994}, as Etalle and Gabbrielli recount
+\cite[p.~6]{EtalleGabbrielli1995}, and pre-executing part of a program is
+correct under closedness and independence conditions
+\cite{LloydShepherdson1991,LeuschelBruynooghe2002}. In CSP, failures,
+which record what a process can still refuse
+\cite[\S3.3, pp.~93--94]{Roscoe1997}, give a congruence for parallel
+composition with synchronisation where the traces on which a process can
+deadlock do not \cite[\S8.1, pp.~184--185]{Roscoe1997}. Linearity excludes
+competition, as in interaction nets \cite[Cor.~5.4]{deFalco2010}, and in
+Girard's geometry of interaction staged execution needs only nilpotency
+\cite{Girard1995GoI3}. In game semantics with symmetry, congruence relies
+on thin strategies, ``without which congruence fails''
+\cite[p.~24:46]{CastellanClairambault2024}, as counts rely on rigidity here
+once the groups are forgotten (Theorem~\ref{thm:forgetting}).
+% Sources: Lloyd--Shepherdson through Leuschel--Bruynooghe; Bossi et al.,
+% following Gaifman--Shapiro, through Etalle--Gabbrielli (CWI report p. 6);
+% Roscoe, Sections 3.3 (pp. 93-94) and 8.1 (pp. 184-185); de Falco,
+% Cor. 5.4; GoI III at its Theorem 1 ("transitivity of cut") and Remark 4.
+% Not consulted: the published version of Etalle--Gabbrielli.
+
+% ---------------------------------------------------------------------------
+\subsection{Open problems}\label{sec:other-problems}
+% ---------------------------------------------------------------------------
+
+The staging theorem is adequacy: labels, requirements and groups suffice.
+Each is needed on some programme. Staging fails on a small programme if
+the two stages read different requirements
+(Example~\ref{staging:ex:context} and Theorem~\ref{thm:staging}).
+By the record \cite{StructureRecord}, Chapter ``Refinements and
+witnesses'', it also fails if a residual labels its values by themselves,
+or if the second stage forgets the groups (Proposition ``Each property is
+needed''); and if the residual programme, with its groups forgotten, gives
+each class its weight times $f(m)$, for a function $f$ of the order $m$ of
+its group with $f(1) = 1$, then staging keeps weights only if
+$f(m) = 1/m$ (Proposition ``The weights are forced''). The open problems
+follow; where the material is in a companion, the item names it.
+\begin{enumerate}
+\item \emph{Minimality and full abstraction.} Is the residual programme the
+  least that suffices for each observation, and can the contexts see all
+  of it? Under completeness, on one-sided literal families finite in each
+  degree, with counts refined by degree,
+  Corollary~\ref{cor:counts-weights} answers the second question for counts
+  and weights together: the same character and the same weight series,
+  with labels forgotten. Under structural maximality, the maximality
+  supplement \cite{MaximalitySupplement} says, each in its scope, what
+  contexts see of the counts and of the weights (Theorems ``Counts under
+  structural maximality'' and ``Weights under structural maximality'').
+  Outside these scopes both questions are open.
+\item \emph{Closed classes.} Are there plain programmes $X$ and $Y$ with
+  finitely many clauses, and a set of symbols $H$, such that $X_H$ and
+  $Y_H$ have requirements that agree off $H$ and at their labels, and
+  equivalent parts over the labelled lists other than $\emptyconf$, while
+  their parts over $\emptyconf$ have the same weights and are not
+  equivalent as groupoids over $\Rc$ with weights and degrees? With
+  infinitely many clauses there are. The record \cite{StructureRecord},
+  Chapter ``One partner and closed classes'', states the question, gives
+  the cases in which the weights decide the parts over $\emptyconf$, and
+  reports searches by computer over small ground programmes that found no
+  such pair, an observation and not a theorem.
+\item \emph{Contexts with trivial groups.} Let $H$ be a set of symbols with
+  infinitely many symbols outside it, and consider modules with private
+  symbols $H$ whose residual programmes under completeness are finite in
+  each degree and have literal values. Which relation between the
+  characters of these residual programmes, with labels forgotten, do the
+  counts, refined by degree, beside the programmes free of $H$ with trivial
+  groups decide? All programmes free of $H$ decide the equality of the
+  characters (Theorem~\ref{thm:full-counts}); those with trivial groups
+  decide a strictly coarser relation (the record \cite{StructureRecord},
+  Chapter ``Counts beside contexts with trivial groups'', Theorem
+  ``Contexts with groups see more''). That chapter states the question
+  and answers it on several families of lists.
+\item \emph{Counts beyond the scopes.} Beyond
+  Theorem~\ref{thm:full-counts} and the maximality supplement's Theorem
+  ``Counts under structural maximality'', what contexts see of the counts
+  is open: under completeness, for values that are plain terms when the
+  framed images are not semiregular; under structural maximality, for
+  labels that are not ground when the framed images are not semiregular.
+\item \emph{Forgetting the groups.} Let two modules have the same counts
+  beside every programme free of their private symbols $H$. Executed on a
+  set of symbols $A$, with their groups kept, they have the same counts
+  beside every programme free of $H \cup A$, by contextual staging
+  (Corollary~\ref{cor:laws}). With the groups of that stage forgotten,
+  they do if a rigidity condition holds for both, and not always if it
+  holds for one; they also do if their executions on $A$ are finite in
+  each degree and have the same counts, refined by degree, with the same
+  requirement under structural maximality; and under completeness, with
+  literal values, there is a criterion. A criterion under structural
+  maximality is open (the record \cite{StructureRecord}, Chapter
+  ``Refinements and witnesses'', Propositions ``Rigidity on both sides''
+  and ``Forgetting the groups after a stage'').
+\item \emph{Weights.} Under structural maximality the weights are known
+  exactly when the residual programmes have finite weights and finitely
+  many classes in each degree, given infinitely many fresh symbols; beyond
+  these hypotheses the exact invariant is open, and it is not made of the
+  sums of the coefficients of the weight series over classes of
+  configurations; whether fewer fresh symbols suffice is open too (the
+  maximality supplement \cite{MaximalitySupplement}, Theorem ``Weights
+  under structural maximality'' and Proposition ``Finiteness is needed'').
+  Under completeness, for values that are plain terms, the exact invariant
+  is open.
+\item \emph{Obligations.} Two sets of obligations act alike in every
+  context exactly when they require the same literals on the symbols
+  executed (Section~\ref{sec:programmes}). The record
+  \cite{StructureRecord}, Chapter ``Obligations up to their requirement'',
+  proves this (Proposition ``Equivalent obligations'') and describes the
+  classes of this equivalence by their bases, which can be infinite. A
+  finite description of the basis in general, whether its finiteness is
+  decidable, and a criterion for it read off the obligations, are open.
+\item \emph{Public links and plain representations.} The record
+  \cite{StructureRecord}, Chapter ``Plain representations and their
+  limits'', says when a live public link of a plain module can be executed
+  on sets: exactly when it is transparent (Theorem ``Executing a live
+  public link''), a property that is undecidable for finite modules
+  (Theorem ``Transparency is undecidable''). Open are the links that are
+  not live and executions with stubs, in cases that the chapter lists;
+  whether transparency is decidable when the private literals of the
+  module are ground; whether narrow plain contexts, whose literals have
+  the symbols of public literals of the requirements, are as strong as
+  plain contexts in general (Chapter ``Counts beside contexts with trivial
+  groups'', Proposition ``Narrow contexts''); and a bound on the number of
+  distinct links that a plain representation needs.
+\item \emph{Eng and Seiller.} ES2020 states associativity under a premise
+  on locations \cite[Thm.~68]{EngSeiller2020}. Do the witnesses of the
+  companion note \cite{SourcesNote} meet it?
+\end{enumerate}
+
+If types are to emerge from interaction, as transcendental syntax
+proposes, composition is among the structures they must inherit, and the
+results above describe what an execution has to keep for that.
