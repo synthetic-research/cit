@@ -949,7 +949,7 @@ The F7 rows are by hand, checked. An idempotent monoid is cancellative up to abs
   - Prog;
   - Kar(Prog) (III Lemma 7.3);
   - the chain Prog₁ ⊆ Prog₂ ⊆ Prog_bal ⊆ Prog_flow ⊆ Prog_pf ⊆ Prog, of compact closed subcategories: balanced flows of width at most 1 and 2, balanced flows, flows, and morphisms without plain terms. Prog₁ and Prog₂ are IV Thm 3.2; the rest are [hand]. Width at most 3 is not closed under composition (IV Prop 3.8). For each height h, the balanced flows of height at most h give a compact closed subcategory Prog_{bal,h}, and inside it width at most k is closed under the principal product exactly when k ≤ 2 or k ≥ 2^h [hand, checked; F8b];
-  - double gluing G(Prog) at the focus "true" (III Rem 5.43);
+  - double gluing G(Prog) at the focus "true" (III Rem 5.42);
   - #680's arbitrary categories, and commutative monoids with a predicate.
 
 ### 5.5 Points and programmes
@@ -991,7 +991,7 @@ The mathematics and the artefact are judged separately: a family can be core mat
 | types, general part (III Def 4.1 to Prop 4.13; #680) | structure over a category with a focus | core | state once over any category with a focus | #680: core; apply it at Prog | state once |
 | types, Prog-specific (III Thm 4.7, Props 4.16 to 4.18 and examples) | model | supporting | model and examples | — | examples |
 | the closed wire (III Thm 5.52, LOG-066) | characterisation | principal | keep: when the focus accepts [ ], interval types are complete for every formula exactly when the wire is closed | — | keep |
-| factorisation of proof tests (III Thm 5.110, LOG-070) | characterisation | principal | keep: when the wire is closed, tests made from the tests that the wire passes single out the proofs of a formula; at F_e finitely many suffice | — | keep |
+| factorisation of proof tests (III Thm 5.111, LOG-070) | characterisation | principal | keep: when the wire is closed, tests made from the tests that the wire passes single out the proofs of a formula; at F_e finitely many suffice | — | keep |
 | III Section 5's non-closure results | examples | supporting | examples under III Thm 5.52 | — | examples |
 | configurations composed whole, and the additives (III Section 8; III Thm 8.3, LOG-127; III Thm 8.5, LOG-129; III Thm 8.7, LOG-132) | construction and obstruction | core | keep: configurations composed whole form a compact closed category Cfg, and the exponential is a strict symmetric monoidal functor from Prog to it; no two interfaces have a product in Cfg (III Prop 8.4, LOG-128), while Kar(Cfg) has biproducts, whose additives on types need not coincide: at a focus that rejects the empty series, A & B ≠ A ⊕ B whenever A has a point and B a test, though not for every pair (III Prop 8.51(2), LOG-130); Kar(Cfg) is a Lafont category, Cfg is not (III Prop 8.10, LOG-133), and the dimensions of Cfg force infinite weights (III Prop 8.11, LOG-134) | — | keep |
 | exponentials and their limits (III Section 7; III Thm 7.26, LOG-107; III Thm 7.35, LOG-111) | construction and obstruction | principal | keep: the exponentials; point rigidity, the points of !A are the packings of the points of A; no slack lift characterises MELL or its intuitionistic fragment | — | keep |

@@ -615,16 +615,16 @@ Throughout, programmes are plain and executed under completeness, and series are
     - (iii) on the points of R_w, the predicate satisfied by w alone is closed;
     - (iv) for every formula, the predicate satisfied exactly by the series of its proof nets is closed;
     - (v) as (ii), with types determined by each side.
-  - **If they hold,** 8 + ⌈log₂ k⌉ interpretations suffice for a formula with k atoms (III Cor 5.42).
+  - **If they hold,** 8 + ⌈log₂ k⌉ interpretations suffice for a formula with k atoms (III Cor 5.41).
   - **If q rejects [ ],** these still hold:
     - (i) implies (ii) and (iv);
     - each of (ii), (iv) and (v) implies (iii);
     - (ii) and (v) are equivalent.
   - **Now:** the wire, w, is closed.
-- **III Thm 5.110 (LOG-070), factorisation of proof tests.** [checked]
+- **III Thm 5.111 (LOG-070), factorisation of proof tests.** [checked]
   - **The tests.** For a formula F there are:
     - a set H_F of maps h out of the interface of F, built from the switching graphs of F, one-literal tests, identities and two coding maps;
-    - for each h, a finite set Φ_h of maps p into R_w (III Lemma 5.50).
+    - for each h, a finite set Φ_h of maps p into R_w (III Lemma 5.49).
   1. Suppose q accepts [ ], and the predicate satisfied by w alone is closed. Then the points of F's interface that pass every test z ∘ p ∘ h, with z ranging over the tests of R_w that w passes, are exactly the series of the proof nets of F.
   2. At F_[ ], eight tests z suffice, so finitely many tests in all. At F_1, the same finitely many tests single out the proof nets among the points without terms.
 - **III Thm 7.26 (LOG-107), point rigidity.** [checked]

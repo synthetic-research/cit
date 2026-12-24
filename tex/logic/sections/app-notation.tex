@@ -460,6 +460,11 @@ $\sy a^\pm(t)$, $\sy a^\mp(t)$ & with the sign of $\sy a$ in $R$, and
 $[\sy a^\mp(t)] \, w$ & a \emph{marked} clause: a \emph{counter} when $t$
   is a variable, a \emph{ground probe} when $t$ is ground &
   Sec.~\ref{sec:closed-proofs} \\
+$\mu^i$, $\aux^i$; $r$, $\mathcal M$; $\theta^b$; $T_b$ & a \emph{leaf
+  part} at a leaf $i$: a clause of literals at $i$, and its
+  \emph{auxiliary} clauses; a \emph{record map} on the \emph{shifts}; the
+  \emph{block test} of a block $b$; the tensor of its leaves &
+  Lem.~\ref{lem:leaf-part-blocks} \\
 $\Sigma_b$; $\er(\sigma)$ & the sums $\sum_{i \in b} v^i$; the erasure,
   without plain terms; \compIV, Lemma ``Erasure'' &
   Lem.~\ref{lem:closed-block-tests}, Sec.~\ref{sec:closed-proofs} \\
@@ -547,11 +552,13 @@ $E_1 = [q_1]$, $h$; (a)--(e); $\foc_{N, h}$, $T(s^*)$; $\foc_{T, h}$;
   \lambda_2 w_2(c) + \lambda_3 w_3(d) + \lambda_4 w_4(d)$ &
   Cor.~\ref{proofs:cor:one-term} \\
 $\Gamma_a$, $\Lambda(\Gamma)$; $\hat x$, $\hat u$, $\hat y$, $\hat v$;
-  $g_s$, $u_s$, $K_{s t}$, $J$, $y_0$; $\foc_Z$ & a class with a wire in
-  each link, and the total weight of the wires; $h E_1 + [\sy a^\mp(c),
-  q_1]$, and the same with $d$; the twisted register; the focus of
-  Remark~\ref{proofs:rem:one-term-foci} & App.~\ref{proofs:app-closed-wire}
-  \\
+  $g_s$, $u_s$, $K_{s t}$, partner, $g$, $g'$; $\foc_Z$ & a class with a
+  wire in each link, and the total weight of the wires; $h E_1 + [\sy
+  a^\mp(c), q_1]$, and the same with $d$; the generators and the clauses
+  of a register, the term $d_i$ of $c_i$ and $c_i$ of $d_i$, and the
+  points $\sum_i \alpha_i g_{c_i}$ and $\sum_i \alpha_i g_{d_i}$; the
+  focus of Remark~\ref{proofs:rem:one-term-foci} &
+  App.~\ref{proofs:app-closed-wire} \\
 $\sy a'_j$; $\sigma^{(12)}$, $\sigma^{(13)(24)}$; $\bar s$, $A^\sharp$ &
   the symbol of the leaf of $D^*$ that dualises the leaf $j$; the exchange
   of the leaves of $\alpha$, with the signs reversed, and of the atoms; the
@@ -566,14 +573,16 @@ $\tau \circ \sigma$; $h(\sigma)$, $h(\foc) = \foc$ & the composite of two
   maps $D \to D$; $\sigma$ with the symbols inside its terms renamed by a
   bijection $h$, and a focus that this renaming keeps &
   Lem.~\ref{proofs:lem:composites} \\
-$N_\foc(E_1)$; $h_0$, gap; $p_0, \dots, p_3$ & the accepted scalars
-  other than $\zs$ with the weight $0$ on $E_1$; the least number with
-  $(h_0, \infty) \subseteq S_\foc(E_1)$, and $h_0 > 0$; the states of the
-  twisted register & Thm.~\ref{proofs:thm:one-term-gap} \\
-anchor of $\foc$; $\tau_0$; partner, $g$, $g'$ & an anchor of
-  $N_\foc(E_1)$; $\inf T(s^*)$; the term $d_i$ of $c_i$ and $c_i$ of $d_i$
-  in a split register, and its points $\sum_i \alpha_i g_{c_i}$ and
-  $\sum_i \alpha_i g_{d_i}$ & Thm.~\ref{proofs:thm:one-term-anchor} \\
+$P_\sigma(a_1, a_2, b_1, b_2)$; $p_0, \dots, p_3$, $J$, $v_0$, $y_0$;
+  twisted register, split register & $\lambda_1(a_1) \lambda_2(a_2)
+  \lambda_3(b_1) \lambda_4(b_2)$; the states, clauses, first point and
+  test on the atom $\beta$ of the registers; the registers with $n = 1$
+  and $n \ge 2$ & Lem.~\ref{proofs:lem:one-term-registers} \\
+$N_\foc(E_1)$; $h_0$, gap & the accepted scalars other than $\zs$ with
+  the weight $0$ on $E_1$; the least number with $(h_0, \infty) \subseteq
+  S_\foc(E_1)$, and $h_0 > 0$ & Thm.~\ref{proofs:thm:one-term-gap} \\
+anchor of $\foc$; $\tau_0$ & an anchor of $N_\foc(E_1)$; $\inf T(s^*)$ &
+  Thm.~\ref{proofs:thm:one-term-anchor} \\
 $\foc_{\mathrm{ot}}$, $\foc^0_{\mathrm{ot}}$ & the focus that accepts
   $\lambda [\nil]$, $\lambda > 0$, and $t [\sy e]$, $0 < t \le 1$, and the
   same with $\zs$ & Remark~\ref{proofs:rem:one-term-foci} \\
@@ -587,10 +596,9 @@ levelled direction $(E, L)$; levelled scale factor; $\foc_{\mathrm{lv}}$
 $\foc^{\sy e'}_{\mathrm{lv}}$ & the focus $\foc_{\mathrm{lv}}$ with the
   scalars $a \emptyconf + a' [\sy e']$, $a, a' > 0$, as well &
   Prop.~\ref{proofs:prop:levelled-undecided} \\
-$\Pi_\foc$; $P_\sigma(a_1, a_2, b_1, b_2)$ & the numbers $0 < P \le 1$
-  with $\foc(P s^*)$ for every $s^* \in N_\foc(E_1)$, and $0$ if
-  $\foc(\zs)$; $\lambda_1(a_1) \lambda_2(a_2) \lambda_3(b_1)
-  \lambda_4(b_2)$ & Prop.~\ref{proofs:prop:one-term-products} \\
+$\Pi_\foc$ & the numbers $0 < P \le 1$ with $\foc(P s^*)$ for every $s^*
+  \in N_\foc(E_1)$, and $0$ if $\foc(\zs)$ &
+  Prop.~\ref{proofs:prop:one-term-products} \\
 $\foc_{\mathrm{hb}}$ & the focus that accepts $\lambda [\nil]$, $\lambda >
   0$, and $\lambda [\sy e]$, $0 < \lambda \le \frac12$ or $\lambda = 1$ &
   Prop.~\ref{proofs:prop:focus-hb} \\
@@ -724,11 +732,8 @@ $p_M$; $A$; $\mathcal P$ & $[\sy a^+(y)] \, M + \rec(M)$; the atom $A_y$;
 $\sy o_1, \dots, \sy o_4$; $\sy i_1, \dots, \sy i_4$ & the symbols of the
   leaves $\alpha$, $\alpha^*$, $\beta$, $\beta^*$ of $D$; of their copies
   in $D^*$ & Sec.~\ref{proofs:sec:rec} \\
-$\mu^i$, $\aux^i$; $\theta^b$ & a \emph{leaf part} at a leaf $i$: a
-  clause of literals at $i$, and its \emph{auxiliary} clauses; the
-  \emph{recorded block test} $(\prod_{i \in b} \mu^i) M_b + \sum_{i \in b}
-  \aux^i + \rec(M_b)$ of a block $b$, with the \emph{shift} $M_b$ &
-  Lem.~\ref{proofs:lem:rec-blocks} \\
+$\theta^b$ & the \emph{recorded block test}: the block test for the
+  record map $\rec$ & Lem.~\ref{proofs:lem:rec-blocks} \\
 $\pi_\lambda$ & $\pi$ with the wires at $\alpha$ and $\alpha^*$ weighted
   by $\lambda$ and $\lambda^{-1}$ & Rem.~\ref{proofs:rem:gauge} \\
 $w_{j i}$; $f_W$; $f_\sigma$ & the wire $[\sy a_j^-(y), \sy a'^+_i(y)]$;
@@ -989,6 +994,9 @@ $u = (u_o)$; $\Gamma[u]$, $C[v]$; $D[x{:}m]$ & a family of series on the
 $\chi$; $u \circ \chi$; $\#_\ell(o)$ & a selection; $(u_{\chi(j)})_j$;
   the number of the leaves of level $\ell$ that $\chi$ sends to $o$ &
   Def.~\ref{copying:def-positive} \\
+$x(\lambda)$, $y_c(\lambda)$; $Z_c$ & an input linear in weights, and
+  candidate images; the weights at which $c$ serves &
+  Lem.~\ref{copying:lem-pinning}, App.~\ref{copying:app-pinning} \\
 $Y_\ell$, $Y^\Gamma_K$; $\nu_o$ & the points with $\emptyconf$ at one
   leaf of level $\ell$, or of the block of $K$; weights &
   Prop.~\ref{copying:prop-balanced} \\
@@ -1008,10 +1016,9 @@ $\mathrm{ev}$; $f_q$; $g_f$; $q_\lambda$ & the evaluation; $\mathrm{ev}
   \circ (\mathrm{id}_H \otimes q)$; $\hat\varphi_E \circ r(f \circ
   (\mathrm{id} \otimes \rho))$; $\pk(\dec(R) + \lambda h^2)$ &
   Thm.~\ref{copying:thm-fresh-conclusion} \\
-$\mathrm{Rec}$, $\mathrm{Rec}_y$; $A_e$, $B_e$; $Z_e$ & the recorder,
-  without tests and with the test $r^{-1}(y)$; $\phi \circ \pk(e)$ and
-  $\rho \circ \pk(e)$; the parameters at which $e$ is the point &
-  App.~\ref{copying:app-fresh-conclusion} \\
+$\mathrm{Rec}$, $\mathrm{Rec}_y$; $A_e$, $B_e$ & the recorder, without
+  tests and with the test $r^{-1}(y)$; $\phi \circ \pk(e)$ and $\rho \circ
+  \pk(e)$ & App.~\ref{copying:app-fresh-conclusion} \\
 $1$, $1^*$; ${!E} \multimap 1$ & the units of MELL with units, read as
   $\cunitp$ and $\cunitm$; ${?E^*} \tm 1$ & Sec.~\ref{copying:positive} \\
 $A^\foc_0$; $z_D$ & the type with the point $\zs$ and the tests $x + s$,
@@ -1028,10 +1035,9 @@ $\Gamma_{p, r}$; $\pi_{w, j}$; $\pi_n$ & $p$ copies of ${!({!\alpha}
   \multimap \alpha)}$ and $r$ of ${!\alpha}$; the proof that applies the
   word $w$ to the $j$-th copy of ${!\alpha}$; the Church numerals &
   Thm.~\ref{copying:thm-iterated} \\
-$e_j$; $\lambda$; $\psi_i$, $v'_j$, $\mathrm{ap}^\lambda_w$; $Z_{w, j}$ &
-  the markers; the weights; the actions and series that they give, and
-  their composites; the weights at which $(w, j)$ gives the image &
-  App.~\ref{copying:app-iterated} \\
+$e_j$; $\lambda$; $\psi_i$, $v'_j$, $\mathrm{ap}^\lambda_w$ & the markers;
+  the weights; the actions and series that they give, and their
+  composites & App.~\ref{copying:app-iterated} \\
 $\{\sy d\}$; $\pk^\flat_R$, $\dec^\flat(R)$; $N^\flat$, ${!^\flat}$,
   $\der^\flat$; $\iota$ & the interface, the packing and the decoder of
   another packing; its right adjoint, comonad and counit; the isomorphism
@@ -1223,7 +1229,7 @@ $\mathcal{K}$; $A^\vee$, $X^\vee$; $\varepsilon$ & $\CatI$ or $\CatT$;
   App.~\ref{app:not-compact} \\
 $\Gamma$ & also the type of a sequent & App.~\ref{app:nets-uniform} \\
 $b_G$, $b_H$; $\omega_J$ & root blocks; the weight of the clauses at $J$
-  & App.~\ref{proofs:app-slack} \\
+  & App.~\ref{proofs:app-closed-wire}, App.~\ref{proofs:app-slack} \\
 $\sy d_0$, $\sy d_1$; $A$, $B$; $f$, $g$ & in step~(e), the symbols of
   $\alpha_0 \tp \alpha_1$; its types; maps & App.~\ref{proofs:app-slack}
   \\
@@ -1293,11 +1299,10 @@ $Q$; $\mathrm{out}(E)$; $\pi_u$, $\rho_u$ & the packed symbols of the
 $D_n$, $W^n_{\sy e, \xi}$, $V^n_\xi$, $D^n_{ij}$; $w^n_{ij}$, $w_i$ &
   the clauses of $\dec$, of $\symm$, of $\dig$ and of $\dec_{ij}$; their
   weights & App.~\ref{copying:app-small} \\
-$\mathrm{I}_u$; $m$, $m'$; $u^\lambda$; $F_\lambda$, $H_k$; $\chi'_\lambda$,
-  $\chi_{u, m}$ & the interpretation whose points are the $u_o$; choices
-  of markers; $u$ with the markers added, with the weights $\lambda_o$;
-  its image under $f$ and the terms of its expansion; the selections
-  found & App.~\ref{copying:app-selection} \\
+$\mathrm{I}_u$; $m$, $e$; $u^{\nu, \lambda}$ & the interpretation whose
+  points are the $u_o$; the markers and their family; $u$ with the weights
+  $\nu_o$ and the markers added, with the weights $\lambda_o$ &
+  App.~\ref{copying:app-selection} \\
 $n(K, \ell)$ & the number of copies of the box $K$ derelicted at the
   level $\ell$ & App.~\ref{copying:app-access} \\
 $F$; $Y$ & in $(F + \mathrm{id}_Y)_Y$, a morphism and an interface &
