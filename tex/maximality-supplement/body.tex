@@ -78,8 +78,8 @@ instance of $\delta$, and $o$ is unlinked in $\delta$, since a link of
 $\delta$ at $o$ would be a second link of $\delta'$ at $o$, and distinct
 links are disjoint. As $\delta'$ is admissible on $A$, the label at $o$ has
 its symbol in $A$ and is complementary to the label at the other end of
-$L$, an expression of $P$. So it is required on $A$ relative to $\ob(P)$
-(\compI, Section~``Calculus and programmes''), and $\delta$ is not
+$L$, an expression of $P$. So it is required on $A$ relative to $\Req(P)$
+(\compI, Definition~``The two completions''), and $\delta$ is not
 complete.
 
 Conversely, suppose that $\delta$ is not complete: an unlinked occurrence
@@ -111,28 +111,30 @@ interaction, and its form in ES2022's words (\leanref{F32}).
 \section{Inclusions and partial maps}\label{maximality:inclusions}
 % ---------------------------------------------------------------------------
 
-The following two propositions are those that \compI,
-Section~``Plain staging under the two completions'', cites on
-structural maximality and functoriality; $\Progsub$ is the category of
+The second of the following two propositions is the one that \compI,
+Section~``Plain staging under the two completions'', cites on structural
+maximality and functoriality, and the first proves the contravariance of
+the requirement that it recalls there; $\Progsub$ is the category of
 programmes and inclusions defined there.
 
-\begin{proposition}[The obligations act contravariantly]%
+\begin{proposition}[The requirement acts contravariantly]%
 \label{prop:contravariant}
-Let $A$ be a set of symbols and $O \subseteq O'$ sets of expressions.
+Let $A$ be a set of symbols and $\selr \subseteq \selr'$ requirements.
 \begin{enumerate}
-\item For every groupoid $X$ over $\Rc$, $\Int_{A,O'}(X)$ is a full
-  subgroupoid of $\Int_{A,O}(X)$ with no morphism to the rest. The
-  inclusions $\Sh_{A,O'} \subseteq \Sh_{A,O}$ and
-  $\Lf_{A,O'} \subseteq \Lf_{A,O}$, with identity natural isomorphisms,
-  form a cartesian morphism $\Pol_{A,O'} \to \Pol_{A,O}$, whose induced
-  maps are these inclusions under the representations.
+\item For every groupoid $X$ over $\Rc$, $\Int_{A,\selr'}(X)$ is a full
+  subgroupoid of $\Int_{A,\selr}(X)$ with no morphism to the rest. The
+  inclusions $\Sh_{A,\selr'} \subseteq \Sh_{A,\selr}$ and
+  $\Lf_{A,\selr'} \subseteq \Lf_{A,\selr}$, with identity natural
+  isomorphisms, form a cartesian morphism
+  $\Pol_{A,\selr'} \to \Pol_{A,\selr}$, whose induced maps are these
+  inclusions under the representations.
 \item In general no map over $\Rc$ goes the other way: for
-  $A = \{\sy c\}$, $O = \emptyset$, $O' = \{\sy c^-\}$ and
-  $X = [\sy c^+]$, $\Int_{A,O}(X)$ has an object over $[\sy c^+]$ and
-  $\Int_{A,O'}(X)$ is empty.
+  $A = \{\sy c\}$, $\selr = \emptyset$, $\selr' = \Req(\{\sy c^-\})$ and
+  $X = [\sy c^+]$, $\Int_{A,\selr}(X)$ has an object over $[\sy c^+]$ and
+  $\Int_{A,\selr'}(X)$ is empty.
 \item For a morphism $X \to Y$ of $\Progsub$,
   \[
-    X_A \subseteq \Int_{A, \ob(X)}(Y) \supseteq Y_A,
+    X_A \subseteq \Int_{A, \Req(X)}(Y) \supseteq Y_A,
   \]
   both inclusions of full subgroupoids with no morphism to the rest.
 \end{enumerate}
@@ -141,32 +143,33 @@ Let $A$ be a set of symbols and $O \subseteq O'$ sets of expressions.
 
 \begin{proof}
 We prove this by hand. (1) Admissibility, connectedness and solvability do
-not involve the
-obligations, and $\Req_A(O) \subseteq \Req_A(O')$, so an interaction
-complete relative to $O'$ is complete relative to $O$. An isomorphism
-carries interactions accepted relative to $O'$ to such interactions
-(\compI, Proposition~``Execution is a programme''). On shapes, the inclusion of leaves
-keeps the instances, so it is bijective on fibres; and $\Phi$ is given by
-the same formula on both sides. (2) Relative to $\emptyset$ nothing is
-required, and the lone instance of $[\sy c^+]$ is accepted. Relative to
-$\{\sy c^-\}$, $\sy c^+$ is required, and no link is possible, as $X$ has
-the one label $\sy c^+$. (3) An interaction over $X$ is an interaction over
-$Y$, accepted relative to $\ob(X)$ on both readings, and an isomorphism of
-interactions over $Y$ moves the objects of $X$ only within $X$; so
-$X_A = \Int_{A,\ob(X)}(X)$ is a full subgroupoid of $\Int_{A,\ob(X)}(Y)$
-with no morphism to the rest. The second inclusion is~(1), for
-$\ob(X) \subseteq \ob(Y)$.
+not involve the requirement, and $\selr \subseteq \selr'$, so an
+interaction complete relative to $\selr'$ is complete relative to $\selr$.
+An isomorphism carries interactions accepted relative to $\selr'$ to such
+interactions (\compI, Proposition~``Execution is a programme''). On shapes,
+the inclusion of leaves keeps the instances, so it is bijective on fibres;
+and $\Phi$ is given by the same formula on both sides. (2) Relative to
+$\emptyset$ nothing is required, and the lone instance of $[\sy c^+]$ is
+accepted. Relative to $\Req(\{\sy c^-\})$, $\sy c^+$ is required, and no
+link is possible, as $X$ has the one label $\sy c^+$. (3) An interaction
+over $X$ is an interaction over $Y$, accepted relative to $\Req(X)$ on both
+readings, and an isomorphism of interactions over $Y$ moves the objects of
+$X$ only within $X$; so $X_A = \Int_{A,\Req(X)}(X)$ is a full subgroupoid
+of $\Int_{A,\Req(X)}(Y)$ with no morphism to the rest. The second inclusion
+is~(1), for $\Req(X) \subseteq \Req(Y)$.
 \end{proof}
 
-So $O \mapsto \Pol_{A,O}$ is contravariant, by cartesian inclusions of
-summands, while structural maximality evaluates it at $\ob(X)$, which grows
-along $\Progsub$. The two directions meet in the cospan of~(3), not in a
+So $\selr \mapsto \Pol_{A,\selr}$ is contravariant, by cartesian inclusions
+of summands, while structural maximality evaluates it at $\Req(X)$, which
+grows along $\Progsub$. The two directions meet in the cospan of~(3), not in a
 map; this is the mechanism of \compI, Theorem~``Structural maximality is not a functor''.
 
 \begin{proposition}[Structural maximality into partial maps]%
 \label{prop:partial}
 For a morphism $X \to Y$ of $\Progsub$, let
-$D(X, Y) := \Int_{A, \ob(Y)}(X)$. Then $D(X, Y)$ is a full subgroupoid with
+$D(X, Y) := \Int_{A, \Req(Y)}(X)$, equivalent over $\Rc$ to its polynomial
+form $\Pol_{A, \Req(Y)}(X)$ (\compI, Theorem~``Execution is a polynomial
+functor''(1)). Then $D(X, Y)$ is a full subgroupoid with
 no morphism to the rest of $X_A$, and of $Y_A$; $D(X, X) = X_A$; and for
 morphisms $X \to Y \to Z$, $D(X, Y) \cap D(Y, Z) = D(X, Z)$ in $Y_A$. So
 the partial maps $X_A \rightharpoonup Y_A$ that are the identity on
@@ -178,15 +181,15 @@ $D(X, X + W)$ is empty.
 % status: by hand, proof in the supplement
 
 \begin{proof}
-We prove this by hand. $D(X, Y) \subseteq \Int_{A,\ob(X)}(X) = X_A$ by
+We prove this by hand. $D(X, Y) \subseteq \Int_{A,\Req(X)}(X) = X_A$ by
 Proposition~\ref{prop:contravariant}(1), and $D(X, Y)$ consists of the
 objects of $Y_A$ that use only objects of $X$, a full subgroupoid with no
 morphism to the rest, as in Proposition~\ref{prop:contravariant}(3).
 $D(X, X) = X_A$ by definition. In $Y_A$, $D(X, Y)$ consists of the
-interactions over $X$ accepted relative to $\ob(Y)$, and $D(Y, Z)$ of those
-over $Y$ accepted relative to $\ob(Z)$; since $\ob(Y) \subseteq \ob(Z)$,
-an interaction accepted relative to $\ob(Z)$ is accepted relative to
-$\ob(Y)$, so the intersection is $D(X, Z)$. The composite of the partial
+interactions over $X$ accepted relative to $\Req(Y)$, and $D(Y, Z)$ of
+those over $Y$ accepted relative to $\Req(Z)$; since
+$\Req(Y) \subseteq \Req(Z)$, an interaction accepted relative to $\Req(Z)$
+is accepted relative to $\Req(Y)$, so the intersection is $D(X, Z)$. The composite of the partial
 maps for $X \to Y$ and $Y \to Z$ is the identity on
 $D(X, Y) \cap D(Y, Z) = D(X, Z)$, which is the partial map for $X \to Z$.
 In \compI, Theorem~``Structural maximality is not a functor'', no
@@ -198,19 +201,20 @@ $\{\sy c^+, \sy c^-\}$.
 \section{Expansion and collapse}\label{sec:lifts}
 % ---------------------------------------------------------------------------
 
-By \compI, Lemma~``Inert survivors'', no link of an
-interaction over $Q + r(P_A)$, admissible on $A$, joins two instances of
+By \compI, Lemma~``Inert survivors'', \emph{Residuals never link}, no
+link of an interaction over $Q + r(P_A)$, admissible on $A$, joins two instances of
 clauses of $r(P_A)$, or two positions of one. Expansion
 (\compI, Definition~``Plain expansion''), and collapse below, are
 the plain forms of the expansion and collapse of programmes with groups
-(\compI, Section~``Staging''): they glue along values only, as there
-with each $s_v$ the identity of the positions of $r_\kappa$, which is a
-morphism of $\Rc$ only when every value of $r_\kappa$ is a renaming of its
-expression of $P$, since $r(P_A)$ is labelled by its values. So the parts
-of the lemma there on solving in stages that read only values hold with
-the same proofs: in~(1), the bijection of unlinked
-occurrences; in~(2), connectedness; and~(3), with the plain residuals in
-place of the residuals. The labels at corresponding occurrences, and with
+(\compI, Section~``Staging''): they glue along the identity of the
+positions of $r_\kappa$, which is a morphism of $\Rc$ only when every value
+of $r_\kappa$ is a renaming of its expression of $P$, since $r(P_A)$ is
+labelled by its values. So the parts of \compI, Theorem~``Two stages are
+one marked stage'', and the steps of its proof that read only values hold
+with the same proofs: in~(1), the bijection of unlinked occurrences;
+in~(2), connectedness; and solvability, by \compI, Fact~``Staged
+unification'', with the plain residuals in place of the residuals. The
+labels at corresponding occurrences, and with
 them admissibility and completeness, need not correspond;
 Lemma~\ref{lem:expansion} gives what remains of them, and this is where
 eligibility is lost. In Example~``A faithful staging'' of the
@@ -469,10 +473,14 @@ $\pz \Expand$ is onto.
 
 Assume \cond{rigid}, and let
 $\phi \colon \Expand(\varepsilon_1) \to \Expand(\varepsilon_2)$ be an
-isomorphism. In $\Expand(\varepsilon_i)$ no link joins two different
-copies, since no link of $\varepsilon_i$ joins two instances of clauses of
-$r(P_A)$, and each copy is connected: the blocks of $\Expand(\varepsilon_i)$
-are exactly the copies. As $\phi$ preserves the index of each instance and
+isomorphism. In $\Expand(\varepsilon_i)$ no link outside the copies joins
+two of their occurrences, since no link of $\varepsilon_i$ joins two
+positions of instances of clauses of $r(P_A)$: by \compI, Lemma~``Inert
+survivors'', \emph{Residuals never link}, or directly, because the
+expressions of $P$ at the two positions would be partners in $P$, hence
+required, and so linked in the classes $\delta_\kappa$, where they are
+unlinked. As each copy is
+connected, the blocks of $\Expand(\varepsilon_i)$ are exactly the copies. As $\phi$ preserves the index of each instance and
 the symbols of links, it maps blocks onto blocks: the copy of
 $\delta_\kappa$ at an instance $v$ of $\varepsilon_1$ onto the copy of some
 $\delta_{\kappa'}$ at an instance $v'$ of $\varepsilon_2$. Then
@@ -649,10 +657,10 @@ Lean proves the corollary (\leanref{F36}). It is a diagnostic of the
 direction in which staging fails, not a characterisation. A plain residual
 that only the direct execution has points to competition; one that only the
 staged execution has points to lost eligibility. The converses fail: in
-\compI, Example~``Competition''(1) \cond{separated} fails and
+\compI, Example~``Competition'', \emph{On counts}, \cond{separated} fails and
 $\Res(\Dir) = \Res(\St)$, and Remark~\ref{rem:coincidence} gives a failure
 of \cond{finds partners} with $\Res(\Dir) = \Res(\St)$. The examples of
-\compI, Section~``The problem'' fit: in \compI, Example~``Competition''(2), only
+\compI, Section~``The problem'' fit: in \compI, Example~``Competition'', \emph{On sets}, only
 \cond{separated} fails, and $\Res(\St) \subsetneq \Res(\Dir)$; in the
 drop-out and instantiation examples, \cond{separated} holds and
 $\Res(\Dir) \subsetneq \Res(\St)$. In the consumption example
@@ -664,7 +672,7 @@ the direct execution never has more classes with a given plain residual
 than the staged one; when \cond{keeps partners}, \cond{finds partners} and
 $\rigex$ hold, the staged execution never has more. The same reattachments
 decide the counts when the groups of the residual programme are forgotten
-(\compI, Theorem~``Forgetting the groups''(2)).
+(\compI, Theorem~``Forgetting the groups'', \emph{Counts}).
 
 % ---------------------------------------------------------------------------
 \section{Rigidity and the finite case}\label{sec:rigidity}
@@ -716,7 +724,7 @@ finiteness may be that of $P_A$, of the direct execution or of the staged
 one: under \cond{separated}, \cond{keeps partners} and \cond{finds
 partners} the staged execution is finite exactly when the direct one is,
 since $\pz \Expand$ is onto with finite fibres
-(Proposition~\ref{prop:split}(2)), and when either is, expansion is a
+(Proposition~\ref{prop:split}(1) and~(2)), and when either is, expansion is a
 bijection. So witness symmetry needs infinitely many classes on both
 sides. Lean proves the corollary as a
 bijection $\St(C) \to \Dir(C)$ for every configuration $C$, and these two
@@ -1021,7 +1029,7 @@ complementary to no literal of the first stage's plain residuals
 $[\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$: \cond{keeps partners in plain
 residuals} fails by instantiation. The example of witness symmetry fails
 the rigidity hypothesis. Under completeness, staging by symbols needs no
-condition on sets (\compI, Theorem~``Plain staging under completeness''(1),
+condition on sets (\compI, Theorem~``Plain staging under completeness'', \emph{By symbols},
 \leanref{C2}), and on counts
 only the rigidity hypothesis, which Lean proves too.
 % status: Lean Staging.sameCounts_twoStages_closed, at main 8438f77d
@@ -1130,7 +1138,6 @@ are irredundant (Proposition~\ref{prop:irredundance}).
 % the supplement
 
 % ---------------------------------------------------------------------------
-\providecommand{\selr}{\mathsf{R}}
 
 \section{Weights under structural maximality}\label{context:app-sm-weights}
 
@@ -1163,7 +1170,7 @@ class. Let $Z^{\mathrm{pv}}$ be $Z$ with the label of each public position
 replaced by its value, and call $Z$ \emph{saturated} when every public
 position is starred.
 
-\begin{proposition}[Weights under structural maximality]%
+\begin{proposition}[Weights on either side of a gap]%
 \label{context:prop-sm-weights}
 In this setting:
 \begin{enumerate}
@@ -1218,7 +1225,7 @@ facts hold.
 So acceptance reads the values, which positions are starred, and the
 labels at the other positions; and a residual shows no starred position,
 since an accepted interaction links it. By the last sentence of
-\compI, Theorem~``Weights''(2), replacing $Z$ by $\mu(Z)$ read as a
+\compI, Theorem~``Weights'', \emph{Presentations}, replacing $Z$ by $\mu(Z)$ read as a
 programme, with trivial groups, positive weights and the requirement
 $\Req(X)$, changes no weight beside $W$; so we may assume that $Z$ and $V$
 are of this form, with the same labels as before.
@@ -1437,7 +1444,7 @@ Proposition~\ref{context:prop-forced}, Theorem~\ref{context:thm-sm-weights}
 and Proposition~\ref{context:prop-sm-limits}, in the same setting, with $Z$
 and $V$ reduced as above.
 
-\begin{lemma}[Forced positions]\label{context:lem-forced}
+\begin{lemma}[Links at forced positions]\label{context:lem-forced}
 Let $W$ be free of $H$, and $K$ a labelled list of $Z$.
 \begin{enumerate}
 \item In an interaction over $Z + W$ that is admissible on $\Sym$ and
@@ -1568,7 +1575,7 @@ Proposition~\ref{context:prop-sm-weights}(2). The proofs follow. For (1), forced
 on both sides, by Proposition~\ref{context:prop-forced}(1), and for
 solvable interactions admissibility reads only the values; so moving the
 links along forced equivalences keeps acceptance, and
-\compI, Lemma~``Merging'' applies, as for \compI, Theorem~``Weights''(2).
+\compI, Lemma~``Merging'' applies, as for \compI, Theorem~``Weights'', \emph{Presentations}.
 For (2), the plain probe of a forced form caps the forced positions of one
 instance by ground literals, complementary to its values with their
 variables replaced by distinct fresh symbols, each with a marker. Beside
@@ -1812,7 +1819,7 @@ which takes part in no class, is what puts every literal $\sy f^-(t)$ into
 $\Req(X')$, as into $\Req(X)$.
 
 Let $W$ be free of $H$, and let $Z$ and $V$ be the skeletal presentations
-of $X_H$ and $X'_H$ with the classes above; by \compI, Corollary~``The laws''(3)
+of $X_H$ and $X'_H$ with the classes above; by \compI, Corollary~``The laws'', \emph{Contextual staging},
 and \compI, Lemma~``Maps and equivalences'', $(Z + W)_{\Sym}$ and $(V + W)_{\Sym}$ are
 equivalent over $\Rc$ to $(X + W)_{\Sym}$ and $(X' + W)_{\Sym}$. Pair the
 interactions over $Z + W$ and $V + W$ that have the same instances and
@@ -1965,16 +1972,12 @@ $\Req(W)$. Counts are compared degree by
 degree (\compI, Definition~``Contextual equivalence''). We say that $Z$ and $V$ have the
 \emph{same characters at $(K, S)$} when $\chi N_Z(n, K, S; y) = \chi N_V(n,
 K, S; y)$ for every $n \ge 1$ and every $y \in H_S$. A context sees what $Z$
-forms with itself.
-
-\begin{definition}[Linked closure]\label{context:def-linked-closure}
-The \emph{linked closure} of a programme $Z$ is the programme
+forms with itself: the \emph{linked closure} of a programme $Z$, defined
+before \compI, Lemma~``Linked closures'', is the programme
 $Z^* := \Int_{\Sym, \emptyset}(Z)$, the execution of $Z$ on all symbols
-relative to the empty requirement, with the requirement of $Z$. Its objects
-are the
-interactions over $Z$ that are admissible on $\Sym$, connected and
-solvable, with their residuals, degrees and isomorphisms.
-\end{definition}
+relative to the empty requirement, with the requirement of $Z$; its objects
+are the interactions over $Z$ that are admissible on $\Sym$, connected and
+solvable, with their residuals, weights, degrees and isomorphisms.
 
 Each instance of $Z$ alone is an object of $Z^*$, and $Z^* \simeq Z$ when no
 two labels of $Z$ are complementary; $Z^*$ is finite in each degree when $Z$
@@ -2137,7 +2140,7 @@ those of $(X + W^\circ)_{\Sym}$ whose residual has no label in $\Req(W)$,
 with the same residuals and degrees, and likewise for $Y$, as above; as $W^\circ$ is free of $H$,
 we may take $W = W^\circ$. Its requirement is then $\Req(\Omega)$, for the
 set $\Omega$ of its literal labels, which are public; let
-$\selr := \Req(X) \cup \Req(\Omega)$. \compI, Corollary~``The laws''(3) gives
+$\selr := \Req(X) \cup \Req(\Omega)$. \compI, Corollary~``The laws'', \emph{Contextual staging}, gives
 $(X + W)_{\Sym} \simeq (Z + W)_{\Sym}$, and
 \compI, Lemma~``Linked closures''(1) identifies the classes of the latter,
 with their residuals and degrees, with those of the sparse interactions
@@ -2459,7 +2462,9 @@ $Z^*$ and $V^*$ together.
 \end{example}
 
 Whether, without this condition, plain contexts see everything that
-contexts see in the setting of (4) is open (Question~``What contexts with trivial groups see'' of the record~\cite{StructureRecord}).
+contexts see in the setting of (4) is open; Question~``What contexts with
+trivial groups see'' of the record~\cite{StructureRecord} asks a question
+akin to it under completeness.
 Counts summed over the degrees, which can be infinite, are compared under
 structural maximality in a supplement \cite{SummedCountsSupplement}.
 
@@ -2713,7 +2718,10 @@ that literal. So, by \compI, Lemma~``What acceptance reads''(2), every interacti
 in $\Int_B(Q + Y^\flat)$ lies in $\Int_B(Q + r(P_A))$, with the same
 isomorphisms and plain residual, and the classes of $Z$ are some of the
 classes of $\St$; with $q$, this gives $\Res(\Dir) \subseteq \Res(\St)$ and
-the inequality of counts. By \compI, Theorem~``Forgetting the groups''(2), $q$ is
+the inequality of counts. The description of the fibres in \compI,
+Theorem~``Forgetting the groups'', \emph{Counts}, uses only that expansion
+is an equivalence, which holds here (\compI, Theorem~``The staging
+theorem''). By it, $q$ is
 injective at the class of $\Gamma$ when every automorphism of each
 $\delta_{\kappa(v)}$, $v$ a residual instance of $\Gamma$, fixes the
 unlinked occurrences of $\delta_{\kappa(v)}$, as then every reattachment of

@@ -94,12 +94,16 @@ $g$, the
 \begin{leftdisplay}
 &\Stub(S) := \bigl([e, g^+, g^+, g^-]\bigr)_{e \in S},
 \end{leftdisplay}
-each clause renamed apart, and a plain module $P$ has $\Stub(P) :=
-\Stub(\lit_{\Sym \setminus H}(P))$, one stub for each public literal, with
-a symbol $g$ fresh for $P$. With $g$ executed, and no literal on $g$
-elsewhere, no accepted interaction contains a stub, by the count of
-Lemma~``A stuck list'' of the maximality supplement~\cite{MaximalitySupplement}, and a literal whose symbol is not $g$ is
-complementary to a literal of the stub of $e$ exactly when it is
+each clause renamed apart. A plain module $P$ has one stub for each public
+literal, $\Stub(P) := \Stub(\lit_{\Sym \setminus H}(P))$, with a symbol
+$g$ fresh for $P$. With $g$ executed, and no literal on $g$
+elsewhere, no accepted interaction contains a stub: as $g^+$ and $g^-$ are
+complementary, every occurrence on $g$ is required, hence linked to one of
+the opposite sign in a stub, and disjoint links cannot pair the $2n$
+occurrences of $g^+$ in $n \ge 1$ stubs with their $n$ occurrences of
+$g^-$ (the count of Lemma~``A stuck list'' of the maximality
+supplement~\cite{MaximalitySupplement}). A literal whose symbol is not $g$
+is complementary to a literal of the stub of $e$ exactly when it is
 complementary to $e$. Stubs are Girard's catch-alls restricted to the
 module's own public literals (Section~``Girard's explicit forms'' of the
 note on Eng and Seiller's statements~\cite{SourcesNote}). For a programme
@@ -195,10 +199,10 @@ fresh for $P$, is fresh for $Y$ and for $\Lambda$, so
 Theorem~\ref{thm:stubs}, with $X := Y$, $S := \Lambda$, $W := T$ and $B :=
 \Sym$, gives $\Int_{\Sym}(P^{\mathrm{lab}} + T) = \Int_{\Sym}(Y + T)$, with
 the same residuals; note that $Y^\circ = ((P_H)^\flat)^\circ$. By
-\compI, Theorem~``Forgetting the groups''(1), with $X := P$, $A := H$, $B := \Sym$ and $W
+\compI, Theorem~``Forgetting the groups'', \emph{Sets}, with $X := P$, $A := H$, $B := \Sym$ and $W
 := T$, these residuals are those of $(P + T)_{\Sym}$. If every class of
 $\Int_H(P)$ is a tree, $\rigpub{H}{\Sym}$ holds for $P$, whose groups are
-trivial (\compI, Theorem~``Forgetting the groups''(3)), and the counts agree as well;
+trivial (\compI, Theorem~``Forgetting the groups'', \emph{Rigidity}), and the counts agree as well;
 when $\Int_H(P)$ has finitely many classes, each is a tree
 (\compI, Fact~``Covers''). If $P$ is ground, a substitution fixes every
 expression of $P$, so the value at each unlinked occurrence of a class of
@@ -287,11 +291,11 @@ side, and an unlinked occurrence is required on one side exactly when it is
 on the other.
 
 Hence $\Res(r((V + W)_{\Sym})) = \Res(r(((P_H)^\flat + W)_{\Sym}))$, with the
-same counts. By \compI, Theorem~``Forgetting the groups''(1), with $X := P$, $A := H$
+same counts. By \compI, Theorem~``Forgetting the groups'', \emph{Sets}, with $X := P$, $A := H$
 and $B := \Sym$, $\Res(((P_H)^\flat + W)_{\Sym}) = \Res((P + W)_{\Sym})$, and
 forgetting the labels gives the plain residuals. When $\rigpub{H}{\Sym}$
 holds for $P$, $((P_H)^\flat + W)_{\Sym}$ and $(P + W)_{\Sym}$ have the
-same counts (\compI, Theorem~``Forgetting the groups''(2) and~(3)), and so do their
+same counts (\compI, Theorem~``Forgetting the groups'', \emph{Counts} and \emph{Rigidity}), and so do their
 plain residuals.
 
 For stubs, prune first. Let $\Lambda := \lit_{\Sym \setminus H}(P)$, and
@@ -1321,7 +1325,7 @@ representation
 \end{leftdisplay}
 the sides with stubs and with labels and requirement reduce to
 $P^{\lambda,\cp}$, since stubs are dead and values decide
-(\compI, Lemma~``What acceptance reads''(4)). A probe now meets a class that may
+(\compI, Lemma~``What acceptance reads'', \emph{Values decide under completeness}). A probe now meets a class that may
 leave public literals unlinked, and these must be linked too. A \emph{cap}
 of an unlinked occurrence $o$ whose value is the literal $v$ is the clause
 $[v']$, $v'$ a fresh copy of $\opp{v}$, and a \emph{marked cap} is $[v',
@@ -1633,7 +1637,7 @@ of $P$, is a pruning of it for $H \cup \{h\}$, which changes no interaction
 against $T$ (\compI, Proposition~``Executing private symbols'' and
 \compI, Lemma~``Pruning''), and forgetting its groups keeps the plain
 residuals
-(\compI, Theorem~``Forgetting the groups''(1)); the result is
+(\compI, Theorem~``Forgetting the groups'', \emph{Sets}); the result is
 $P^{\lambda,\mathrm{lab}}$.
 \end{proof}
 
