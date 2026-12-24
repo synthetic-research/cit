@@ -2034,8 +2034,11 @@ in its context, as $A^* = {!D}$ would give $A = {?D^*}$.
 ${\vdash} \Delta, (A^*)^n$ with $n \ge 1$ designated copies of $A^*$, the
 multiple cut $\mathrm{Cut}_n(\pi_1, \pi_2)$, of ${\vdash} \Gamma^n,
 \Delta$, stands for $n$ cuts, one at each designated copy, each with its
-own copy of $\pi_1$ \cite[pp.~10--11]{Bierman1994}; it occurs only with
-$n = 1$ or $A = {!B}$, and every step below keeps this so. Read $\pi_1$ as
+own copy of $\pi_1$ \cite[p.~11]{Bierman1994}; over $\Kar(\Prog)$ every
+copy of a subproof, here and below, carries fresh packed symbols, and its
+series is that of the subproof with its packed symbols renamed. The
+multiple cut occurs only with $n = 1$ or $A = {!B}$, and every step below
+keeps this so. Read $\pi_1$ as
 $f \colon \lb \Gamma^* \rb \to \lb A \rb$ and $\pi_2$ as $g \colon \lb A
 \rb^{\otimes n} \otimes \lb \Delta_1^* \rb \to \lb \Delta_2 \rb$, for a
 split of $\Delta$ into $\Delta_1$ and $\Delta_2$; the multiple cut reads
@@ -2094,7 +2097,11 @@ $f_1$; a box enters a box only through its principal door.
 \emph{(d) Both rules introduce $A$.} By (a) and~(b), $A$ is not an atom.
 Except in (d6), when $n \ge 2$ the other $n - 1$ copies are first removed
 by a multiple cut of $\pi_1$ with the premise of the rule of $\pi_2$,
-which has a smaller depth, and we write each step for the one copy left;
+which has a smaller depth, and we write each step for the one copy left.
+That copy's cut is reduced at once, so for $n \ge 2$ the result of~(d4) is
+$\mathrm{Cut}(\pi'_1, \mathrm{Cut}_{n-1}(\pi_1, \pi'))$ and that of~(d5) is
+$\mathrm{Cut}_{n-1}(\pi_1, \pi')$ followed by the weakenings, with $\pi'$
+the premise of the rule of $\pi_2$; both are of the form required above.
 $A$ has no main connective $\multimap$, so case~(d3) of
 Appendix~\ref{cfg:app-cut} does not arise.
 \begin{enumerate}
@@ -2586,7 +2593,8 @@ weakenings. The formula ${!\beta}$ is introduced by a promotion of a
 sequent with $\beta$, which enters only through an axiom $\vdash \beta^*,
 \beta$. Its $\beta^*$ would have to become part of the formula $\alpha^*
 \tm {?\beta^*}$, which does not occur; so no cut-free proof exists, with
-or without the nullary mix rule, and by cut elimination no proof.
+or without the nullary mix rule, and by cut elimination
+(Lemma~\ref{copying:lem-cut-series}(1)) no proof.
 
 \emph{A uniform point.} The object of an atom is an interface, whose
 identity has clauses with one input and one output. So, at every
@@ -2639,7 +2647,8 @@ by a dereliction of one of ${?\alpha^*}$. As in the proof of
 Lemma~\ref{copying:lem-depth-two}, its series is $w_\beta + k [\sy
 b^-(c_1)]$, where $k \in \mathbb{N}$ counts the derelictions of weakened
 occurrences of ${?\alpha^*}$. As $\lambda \notin \mathbb{N}$, this
-contradicts cut elimination. \qed
+contradicts Lemma~\ref{copying:lem-cut-series}(1), by which every proof
+has the series of a cut-free proof. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{copying:thm-empty-code}}\label{copying:app-empty-code}
@@ -3124,8 +3133,8 @@ $\vdash {?\alpha} \tp {?\beta}$, the last rule introduces the formula
 ${?\alpha} \tp {?\beta}$, which is not of the form ${?C}$ or ${!C}$; so it
 is the tensor rule, with the premises $\vdash {?\alpha}$ and $\vdash
 {?\beta}$, and the series is $\emptyconf + \emptyconf = 2 \emptyconf$.
-By cut elimination, as in the proof of Theorem~\ref{thm:no-lift}, every
-proof has this series. \qed
+By Lemma~\ref{copying:lem-cut-series}(1), as in the proof of
+Theorem~\ref{thm:no-lift}, every proof has this series. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{scope:point-quotient}}\label{scope:app-point-quotient}

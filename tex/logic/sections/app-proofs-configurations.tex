@@ -2087,8 +2087,8 @@ ${!(A^*)}$, as $\weak$ is a map to the unit
 $s$ is a test of the unit (Proposition~\ref{cfg:prop-slack}(2) and
 Lemma~\ref{cfg:lem-closure-kinds}(3)); so it is a point of ${?A}$. A
 cut-free proof of ${\vdash} {?\alpha}$ would hold no formula but ${?\alpha}$
-and $\alpha$, so no axiom; and cut elimination \cite{Girard1987} leaves
-no other proof. \qed
+and $\alpha$, so no axiom; and cut elimination
+(Lemma~\ref{copying:lem-cut-series}(1)) leaves no other proof. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Trees of a uniform point}\label{cfg:app-four-lifts}
@@ -3694,7 +3694,7 @@ the copies of $\ell$ and two copies of $E_S$: none qualifies. \qed
 $A \to A$ for every type $A$, so a uniform point of $\alpha \vdash \alpha$,
 whatever the lift. A proof of $\alpha \vdash \alpha$ has the series
 $\mathrm{id}$ of the axiom, its only cut-free proof, by the subformula
-property and Lemma~\ref{copying:lem-cut-series}(2); and $c \cdot
+property and Lemma~\ref{copying:lem-cut-series}(1) and~(2); and $c \cdot
 \mathrm{id} \ne \mathrm{id}$. The foci
 are read off Table~\ref{cfg:tab-stab}; at the empty focus every scalar
 keeps the focus.
@@ -3860,7 +3860,7 @@ them, each with the equation that makes it sound.
 derivation $\pi_2$ of $\Delta, A^n \vdash B$ with $n \ge 1$ designated
 copies of $A$, the multiple cut $\mathrm{Cut}_n(\pi_1, \pi_2)$, of
 $\Gamma^n, \Delta \vdash B$, stands for $n$ cuts, one at each designated
-copy \cite[pp.~10--11]{Bierman1994}; with $f := \lb \pi_1 \rb$ and $g :=
+copy \cite[p.~11]{Bierman1994}; with $f := \lb \pi_1 \rb$ and $g :=
 \lb \pi_2 \rb$ it reads $g \circ (\mathrm{id} \otimes f^{\otimes n})$, up
 to symmetries. It is \emph{topmost} when $\pi_1$ and $\pi_2$ are
 cut-free. We reduce every topmost multiple cut to a cut-free derivation

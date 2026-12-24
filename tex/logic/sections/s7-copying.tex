@@ -1720,14 +1720,22 @@ cut elimination is used.
 The computations below list the cut-free proofs of a sequent, which have
 the subformula property. The following lemma shows that their series are
 the series of all its proofs, over $\Kar(\Prog)$ and over the category
-$\Kar(\Cfg)$ of Section~\ref{sec:configurations}.
+$\Kar(\Cfg)$ of Section~\ref{sec:configurations}. In its parts~(1)
+and~(2), the cut-free proof is reached by Bierman's steps of cut
+elimination, except that a cut enters a promotion through its context
+only when its other premise ends with a promotion; each step keeps the
+series also inside a larger proof. Part~(2) over $\Kar(\Cfg)$ and
+part~(3) restate lemmas of Section~\ref{sec:configurations} and can be
+skipped on a first reading.
 
 \begin{lemma}[Cut-free proofs with the same series]\label{copying:lem-cut-series}
 Let $\mathcal C$ be $\Kar(\Prog)$, with the exponential of
 Theorem~\ref{thm:exponential}, or $\Kar(\Cfg)$, with that of
 Corollary~\ref{cfg:cor-free-exponential}. Read the proofs in $\mathcal C$
 as in this subsection and in Theorem~\ref{cfg:thm-sound}, the units on the
-unit object, the nullary mix rule as a fixed scalar $m_0$, and the binary
+unit object, with the rule of $\unitp$ read as its identity and the rule
+of $\unitm$ as a unitor, the nullary mix rule as a fixed scalar $m_0$, and
+the binary
 mix rule as the tensor of a fixed scalar $\mu$ with the series of its
 premises; over $\Kar(\Prog)$, $\mu = \zs$ gives their sum.
 \begin{enumerate}
@@ -1745,23 +1753,25 @@ premises; over $\Kar(\Prog)$, $\mu = \zs$ gives their sum.
   units as in Definition~\ref{cfg:def-mall-series}, in any compact closed
   category with finite biproducts, such as $\Kar(\Cfg)$. This reading does
   not change under the steps of cut elimination, and every proof of a
-  sequent has a cut-free proof of it with the same reading.
+  sequent has a cut-free proof of it with the same reading. This is
+  Lemma~\ref{cfg:lem-mall-cut}.
 \end{enumerate}
 In~(1) and~(2) the cut-free proof is reached by steps of cut
 elimination, among which a cut moves into a promotion through its context
 only when its other premise ends with a promotion; each of these steps
-keeps the series wherever it is applied. So a sequent without a
-cut-free proof has no proof, and the series of the proofs of a sequent
-are those of its cut-free proofs.
+keeps the series wherever it is applied. By~(1) to~(3), a sequent without
+a cut-free proof has no proof, and the series of the proofs of a sequent
+are those of its cut-free proofs (in~(3), the readings).
 \end{lemma}
 % status: by hand, proof in the paper
 
-The proof takes its cases from Bierman's cut elimination for
-intuitionistic linear logic \cite[Lemma~1, pp.~11--22]{Bierman1994}, read
-in the one-sided calculus for~(1), and eliminates topmost cuts first; each
-case is an equation between series that uses the exponential only through
-three properties of promotion (Appendix~\ref{copying:app-cut-series}). The
-restriction on promotions cannot be dropped.
+The proof of~(1) and~(2) takes its cases from Bierman's cut elimination
+for intuitionistic linear logic \cite[Lemma~1, pp.~11--22]{Bierman1994},
+read in the one-sided calculus for~(1), and eliminates topmost cuts first;
+each case is an equation between series that uses the exponential only
+through three properties of promotion
+(Appendix~\ref{copying:app-cut-series}). The restriction on promotions
+cannot be dropped (Remark~\ref{copying:rem-cut-order}).
 
 \begin{remark}[The order of the steps]\label{copying:rem-cut-order}
 Bierman's case~2(q) moves a cut into a promotion through its context
@@ -1769,8 +1779,9 @@ whenever the other premise of the cut proves a sequent ${!\Gamma} \vdash
 {!B}$, whatever its last rule \cite[p.~21]{Bierman1994}. Without
 the restriction of Lemma~\ref{copying:lem-cut-series}, such a step can
 change the series, and a proof can have cut-free forms with different
-series. Let $A$ be the object of $\alpha$, and write $f^\sharp$ for the
-promotion of $f$, which is $\pk(f)$ over $\Kar(\Prog)$. Let $\pi_1$ be the
+series. Let $A$ be the object of $\alpha$, write $\lb \pi \rb$ for the
+series of a proof $\pi$, and $f^\sharp$ for the promotion of $f$, which is
+$\pk(f)$ over $\Kar(\Prog)$. Let $\pi_1$ be the
 dereliction of the axiom of ${!\alpha}$, a proof of ${!!\alpha} \vdash
 {!\alpha}$, that is $\vdash {??\alpha^*}, {!\alpha}$, of series
 $\der_{!A}$, and $\pi_2$ the promotion of the dereliction of the axiom of
@@ -1800,7 +1811,8 @@ More precisely, in both categories, the cut of a proof $\pi_1$ of
 ${!\Gamma} \vdash {!B}$ with every promotion whose context holds ${!B}$
 can be moved into the promotion without changing the series exactly when
 $\lb \pi_1 \rb = (\der \circ \lb \pi_1 \rb)^\sharp$: if so, by the
-property~(P3) of promotion (Appendix~\ref{copying:app-cut-series}); and
+property~(P3) of promotion, that it commutes with precomposition by
+promotions (Appendix~\ref{copying:app-cut-series}); and
 for the promotion of the dereliction of the axiom of $B$, of series
 $\mathrm{id}$, the two series are $\lb \pi_1 \rb$ and $(\der \circ \lb
 \pi_1 \rb)^\sharp$. Over $\Kar(\Cfg)$, where ${!C}$ is the cofree
@@ -1811,7 +1823,7 @@ Among Bierman's reductions on terms, the only one that moves a
 cut into a promotion on its right has a promotion on the left
 \cite[Chapter~3, Figure~3.10 and \S4.3, pp.~81--82
 and~85--87]{Bierman1994}, and so it is for Benton, Bierman, de Paiva and
-Hyland \cite[\S5.2]{BentonBiermanDePaivaHyland1993}. So every proof has a
+Hyland \cite[\S5 and~\S5.2]{BentonBiermanDePaivaHyland1993}. So every proof has a
 cut-free proof with its series, and the steps of the lemma keep the
 series; but the series is not invariant under arbitrary reductions, such
 as case~2(q) read literally.
@@ -3066,7 +3078,7 @@ Take a lift with extraction maps.
   \circ \mathrm{ex}$ and of $\mathrm{ex}$. Their only selection lacks
   access, so they have no cut-free proof in MELL, nor with the binary and
   the nullary mix rules (Proposition~\ref{copying:prop-access}(2)), and by
-  cut elimination no proof in MELL.
+  cut elimination (Lemma~\ref{copying:lem-cut-series}(1)) no proof in MELL.
 \item ${!(\alpha \tp {!(\beta \tp {!\gamma})})} \vdash \gamma$ has one
   uniform class, whose selection lacks access at the two outer boxes. The
   proof of Theorem~\ref{copying:thm-positive-classes} splits the middle
