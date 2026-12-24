@@ -43,14 +43,17 @@ states associativity under a premise on locations
 \cite[Thm.~68]{EngSeiller2020}; we have not checked whether our witnesses
 meet that premise.
 
-Three further sections follow. Section~\ref{sec:tests} reads Eng and
-Seiller's tests in our calculus and says when they survive execution.
-Section~\ref{sec:related-stellar} gathers the compositional statements
-that fail, with what ES2022 rests on them, and works through the triple
-$\mathcal{A}$. Section~\ref{sec:explicit-forms} compares Girard's explicit
-forms with residual programmes, and proves that explicit forms,
-transplanted to our calculus, compose the complete part of execution on
-sets (Proposition~\ref{prop:explicit-forms}).
+Eng and Seiller's first two tests survive execution: for programmes with
+trivial groups they read the same on the staged side, with its groups
+forgotten, as on the direct side (Corollary~\ref{cor:tests}), and under
+completeness they survive staging (Corollary~\ref{cor:closure-tests});
+the test by the roots does not (Example~\ref{ex:roots-staging}). ES2022
+rests the associativity of its composition on the associativity of
+execution, and its monoidal closure on the adjunction, and both fail as
+printed (Section~\ref{sec:related-stellar} and
+Example~\ref{ex:tripleA}). Girard's explicit forms, transplanted to our
+calculus, compose the complete part of execution on sets
+(Proposition~\ref{prop:explicit-forms}).
 
 Section~\ref{note-typing:typing} turns to the typing statements of
 ES2022, which Paper~III \compIII\ meets when it asks whether the type of a
