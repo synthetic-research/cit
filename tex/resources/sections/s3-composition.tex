@@ -135,7 +135,10 @@ series $\lambda \emptyconf$, for $\lambda \in [0, \infty]$.
 % compact closed category, in its one set of symbols, as in the status of
 % that theorem (Contraction.AtOne.CalculusProg.homEquiv and
 % Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the
-% composites for interfaces placed in that set with disjoint images)
+% composites for interfaces placed in that set with disjoint images), and
+% with it the condition on the clauses across that identification: that a
+% morphism has each clause [ ] or a balanced flow of rank at most k exactly
+% when its image under Contraction.AtOne.CalculusProg.homEquiv has
 
 The theorem is stated in the calculus of \compIII, with its infinite set
 of symbols and its weights in $[0, \infty]$; a morphism of $\Prog_k$ may
@@ -754,12 +757,14 @@ argument.
 % status: Lean: Contraction.Residuals.largest_residuals (for
 % h >= 1 and m >= 2h + 1, both arguments of the residual of every such
 % path, renamed apart, have at most M(m, h) nodes, for every principal
-% unifier, and some path reaches M(m, h) in its left argument),
+% unifier, and some path reaches M(m, h) in its left argument) and
 % Contraction.Residuals.residual_witness (the path of the paper, of
-% h(h + 1)/2 flows with the one symbol c besides their variables, whose
-% residual has a left argument of M(m, h) nodes for every principal
-% unifier) and Contraction.Residuals.residual_witness_reversed (the
-% reversed path reaches M(m, h) in the right argument), at main 1bf154c4;
+% h(h + 1)/2 flows with the one symbol c besides their variables, has a
+% principal unifier, and every principal unifier gives it a residual whose
+% left argument has M(m, h) nodes), at main 1bf154c4;
+% Contraction.Residuals.residual_witness_reversed (the reversed path has a
+% principal unifier too, and every principal unifier gives it a residual
+% whose right argument has M(m, h) nodes), at main ec8bed8d;
 % Contraction.Residuals.witness_flows_distinct (the flows of the witness
 % are distinct: no one of them is a renaming of another, even for a
 % substitution that sends variables to variables without being
