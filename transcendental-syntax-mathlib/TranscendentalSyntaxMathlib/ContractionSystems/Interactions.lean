@@ -94,6 +94,42 @@ noncomputable instance (P : X.PairProperty) (F : IndexedFamily Y) :
     Fintype ((pairSets P).obj F) :=
   Fintype.ofFinite _
 
+/-! ## Interactions and connected interactions of a selection -/
+
+variable (X) in
+/-- `N` is an *interaction* matching of `F` for a selection `σ = (m, q)`: a matching complete for
+`q` whose pairs have nonzero marks. -/
+def IsInteraction (σ : Selection k Ty) (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) :
+    Prop :=
+  X.IsFamMatching F N ∧ X.FamComplete σ.required F N ∧ X.famMarks σ.marks F N ≠ 0
+
+variable (X) in
+/-- The interaction matchings of a selection, a property kept by morphisms. -/
+def interactionProperty (σ : Selection k Ty) : X.PairProperty where
+  holds := X.IsInteraction σ
+  holds_image f N := by
+    rw [IsInteraction, IsInteraction, isFamMatching_image, famComplete_image, famMarks_image]
+  isFamMatching h := h.1
+
+variable (X) in
+/-- The connected interaction matchings of a selection, a property kept by morphisms. -/
+def connectedProperty (σ : Selection k Ty) : X.PairProperty where
+  holds F N := X.IsInteraction σ F N ∧ X.FamConnected F N
+  holds_image f N := by
+    rw [IsInteraction, IsInteraction, isFamMatching_image, famComplete_image, famMarks_image,
+      famConnected_image]
+  isFamMatching h := h.1.1
+
+variable (X) in
+/-- **The groupoid of the interactions** of `X` for a selection `σ = (m, q)`: complete for `q`,
+with nonzero marks. -/
+abbrev Interactions (σ : Selection k Ty) : Type _ := (pairSets (X.interactionProperty σ)).Elements
+
+variable (X) in
+/-- **The groupoid of the connected interactions** of `X` for a selection. -/
+abbrev ConnectedInteractions (σ : Selection k Ty) : Type _ :=
+  (pairSets (X.connectedProperty σ)).Elements
+
 /-! ## The valued groupoid of interactions -/
 
 variable [Infinite Pos]
@@ -136,42 +172,6 @@ theorem finiteInEachDegree_pairsValued (h1 : K.TypesKept) (h2 : K.Natural) (m : 
   finiteInEachDegree_elements _ X.toValued.indexedFamilies.degree
     (fun f => X.toValued.indexedFamilies.degree_eq_of_hom f) (fun _ => rfl)
     (ValuedGroupoid.FiniteInEachDegree.indexedFamilies X.toValued hn hX)
-
-/-! ## Interactions and connected interactions of a selection -/
-
-variable (X) in
-/-- `N` is an *interaction* matching of `F` for a selection `σ = (m, q)`: a matching complete for
-`q` whose pairs have nonzero marks. -/
-def IsInteraction (σ : Selection k Ty) (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) :
-    Prop :=
-  X.IsFamMatching F N ∧ X.FamComplete σ.required F N ∧ X.famMarks σ.marks F N ≠ 0
-
-variable (X) in
-/-- The interaction matchings of a selection, a property kept by morphisms. -/
-def interactionProperty (σ : Selection k Ty) : X.PairProperty where
-  holds := X.IsInteraction σ
-  holds_image f N := by
-    rw [IsInteraction, IsInteraction, isFamMatching_image, famComplete_image, famMarks_image]
-  isFamMatching h := h.1
-
-variable (X) in
-/-- The connected interaction matchings of a selection, a property kept by morphisms. -/
-def connectedProperty (σ : Selection k Ty) : X.PairProperty where
-  holds F N := X.IsInteraction σ F N ∧ X.FamConnected F N
-  holds_image f N := by
-    rw [IsInteraction, IsInteraction, isFamMatching_image, famComplete_image, famMarks_image,
-      famConnected_image]
-  isFamMatching h := h.1.1
-
-variable (X) in
-/-- **The groupoid of the interactions** of `X` for a selection `σ = (m, q)`: complete for `q`,
-with nonzero marks. -/
-abbrev Interactions (σ : Selection k Ty) : Type _ := (pairSets (X.interactionProperty σ)).Elements
-
-variable (X) in
-/-- **The groupoid of the connected interactions** of `X` for a selection. -/
-abbrev ConnectedInteractions (σ : Selection k Ty) : Type _ :=
-  (pairSets (X.connectedProperty σ)).Elements
 
 variable (X) in
 /-- The valued groupoid of the interactions of a selection, under (C1) and (C2). -/
