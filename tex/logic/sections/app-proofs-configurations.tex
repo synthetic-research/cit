@@ -2490,8 +2490,13 @@ the term of $\tau$ is, up to a symmetry, the tensor of the $Q_{T_i}
 \circ J_{T'_j}$ over the pairs $(i, j)$ that $\tau$ matches, which is
 $\zs$ unless each such pair has one shape. If $T$ and $T'$ have
 different shapes, no bijection matches their children by shapes, and
-every term is $\zs$. The same computation, keeping the term of the
-identity, gives $Q_T \circ J_T \ge \frac1a \, \mathrm{id}$ for some
+every term is $\zs$. For $T' = T$, the term of $\tau$ is nonzero only
+if $\tau$ matches each child $T_i$ with a child $T_{\tau(i)}$ of the same
+shape; then $J_{T_{\tau(i)}} = J_{T_i} \circ \pi_i$ for the permutation
+$\pi_i$ of a reordering, by~(1), and by induction the term is a
+combination with nonnegative coefficients of the permutations of
+reorderings of $T$ onto itself, the elements of $G_T$. The term of the
+identity gives $Q_T \circ J_T \ge \frac1a \, \mathrm{id}$ for some
 integer $a \ge 1$, so $Q_T \circ J_T \ne \zs$.
 
 (3) As the comultiplication is coassociative and counital,
@@ -3136,7 +3141,8 @@ composing with $J_T$ and Lemma~\ref{cfg:lem-formula-trees}(2) show that
 $T'$ has the shape of $T$; reordering $T'$, with $Q_{T'}$ and $\sigma'$
 changed by the same permutation, we may take $T' = T$, and then $\sigma'
 \in \sigma \circ G_T$, as $Q_T \circ J_T$ is a positive combination of the
-permutations in $G_T$ that contains the identity, and distinct
+permutations in $G_T$ that contains the identity
+(Lemma~\ref{cfg:lem-formula-trees}(2)), and distinct
 permutations have distinct wires. So $H(t)$ depends only on $t$. If $t'$
 is $t$ reordered, with the permutation $\pi$ of the leaves, then $Q_{t'} =
 \pi^{-1} \circ Q_t$, so $H(t') = \pi^{-1} \cdot H(t)$, and $\kappa \cdot

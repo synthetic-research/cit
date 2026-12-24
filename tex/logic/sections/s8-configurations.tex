@@ -37,7 +37,11 @@ Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ a single lift
 characterises this sequent and every ${!^d\alpha} \vdash \alpha$
 (Theorem~\ref{cfg:thm-one-lift}). For $d \ge 3$ the four lifts no longer
 suffice on ${!^d\alpha} \vdash {!\alpha}$ at these foci
-(Theorem~\ref{cfg:thm-deeper}). In the \intv\ and \tgt\ types no lift
+(Theorem~\ref{cfg:thm-deeper}). Two lifts, one that reads forests and
+one that reads random forests and compares them across numbers of copies
+through square-root parameters, characterise every positive sequent with
+units at every focus that accepts an invertible multiple of $\emptyconf$
+(Theorem~\ref{cfg:thm-two-lifts}). In the \intv\ and \tgt\ types no lift
 characterises intuitionistic MELL at any focus
 (Theorem~\ref{cfg:thm-closure-kinds}). Lastly
 the additives: they are a product and a coproduct, and in \slack\ types
@@ -1579,13 +1583,15 @@ Q_T := \mathrm{id}$ for a leaf and for $\diamond$, $J_T := J_{T_1}
 \otimes J_{T_2}$ and $Q_T := Q_{T_1} \otimes Q_{T_2}$ for a pair, the
 tensors of those of the members for a family, and, for a list, $J_T$ and
 $Q_T$ as in Subsection~\ref{cfg:counts}, with $J^{\lb X' \rb}_k$ and
-$Q^{\lb X' \rb}_k$; so, with $A$ the object of an atom,
+$Q^{\lb X' \rb}_k$; so, writing $A^{\otimes |T|}$ for the tensor, over
+the leaves of $T$, of the objects of their atoms,
 \begin{leftdisplay}
 &J_T \colon A^{\otimes |T|} \to \lb X \rb, \qquad Q_T \colon \lb X \rb
   \to A^{\otimes |T|}.
 \end{leftdisplay}
 Reordering the lists of $T$ gives the trees of the same \emph{shape},
-each with a permutation of the leaves. For a point $u_o$ of the object of
+each with a permutation of the leaves; the permutations of the
+reorderings with $T' = T$ form a group $G_T$. For a point $u_o$ of the object of
 each leaf $o$ of $X$, $X[u]$ is the point of $\lb X \rb$ built from them
 by products and promotions, with $\emptyconf$ at each $\unitp$.
 
@@ -1598,7 +1604,10 @@ Let $X$ be a positive formula with units, or a list of them.
   $l$ is a copy; and a reordering $T'$ of $T$, with the permutation $\pi$
   of the leaves, has $J_{T'} = J_T \circ \pi$ and $Q_{T'} = \pi^{-1}
   \circ Q_T$.
-\item $Q_T \circ J_{T'} = \zs$ unless $T$ and $T'$ have the same shape.
+\item $Q_T \circ J_{T'} = \zs$ unless $T$ and $T'$ have the same shape;
+  and $Q_T \circ J_T$ is a combination with nonnegative coefficients of
+  the permutations in $G_T$, with a positive coefficient at the identity,
+  so $Q_T \circ J_T \ne \zs$.
 \item For every object $B$ and all $k_1, \dots, k_p \ge 0$, $(Q^B_{k_1}
   \otimes \dots \otimes Q^B_{k_p}) \circ \dup^{(p)} = Q^B_{k_1 + \dots +
   k_p}$; and for every commutative comonoid $(D, \omega, \delta)$ and
@@ -1664,7 +1673,8 @@ Let $X$ be a positive formula with units, or a list of them, and $r \ge
   labels may repeat.
 \item A \emph{template} $\mathcal T = (S, C)$ in $r$ variables is a
   labelled shape $S$ of $X$, the \emph{skeleton}, with, for each list
-  node $v$ of $S$, a node of a formula ${!X_v}$, and each $l \le r$, a
+  node $v$ of $S$, which lies at a node of a formula ${!X_v}$, and
+  each $l \le r$, a
   finite multiset $C_{v, l}$ of labelled shapes of $X_v$, a
   \emph{decoration}. Its value $\mathcal T(n)$ is $S$ with $\sum_l n_l
   \cdot C_{v, l}$ added to the children of each list node $v$. A function
@@ -2136,7 +2146,10 @@ characterises ${!!\alpha} \vdash {!\alpha}$; four lifts together do,
 wherever the focus accepts an invertible multiple of $\emptyconf$, and
 one lift built from the same four does at every focus of
 Table~\ref{copying:table-foci} but $\widetilde{\Fe}$; one exponential
-deeper, the four lifts no longer suffice at these foci. In the \intv\
+deeper, the four lifts no longer suffice at these foci, but two lifts,
+one reading forests and one reading random forests with square-root
+parameters, characterise every positive sequent with units wherever the
+focus accepts an invertible multiple of $\emptyconf$. In the \intv\
 and \tgt\ types no lift characterises intuitionistic MELL at any focus:
 the scalars that keep the focus, or the copy counts, give uniform points
 that are no proofs. The additives are
