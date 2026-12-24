@@ -7,8 +7,8 @@ Section~\ref{sec:staging} stages executions by expansion and collapse,
 which act in the same way on every programme. Is execution itself one
 construction, applied to every programme alike? And what does staging
 become when the requirement is fixed in advance, instead of being read off
-the programme executed? The loop of Definition~\ref{def:multiplicities}
-shows what changes: one instance of $[\sy c^+, \sy c^-]$, with its
+the programme executed? The loop of Figure~\ref{staging:fig:loop} shows
+what changes: one instance of $[\sy c^+, \sy c^-]$, with its
 $\sy c^+$ linked to its own $\sy c^-$. Relative to the empty requirement,
 two executions on $\sy c$ may form the loop in the first stage or in the
 second, and the two routes give two classes that expand to one
@@ -38,15 +38,15 @@ a \emph{shape} $b$ with a set $E_b$ of \emph{leaves}, each filled with an
 element of $X$. The free monoid is one, with one shape of each length $n$
 and $n$ leaves on it. Gambino and Kock write a polynomial functor in
 several variables as a diagram $I \leftarrow E \rightarrow B \rightarrow
-J$, and its extension as pulling back along the first map, taking products
+J$ (our $\Lf$ and $\Sh$ for $E$ and $B$), and its extension as pulling back along the first map, taking products
 along the second and sums along the third \cite[\S1.4]{GambinoKock2013};
 polynomial functors compose by substituting shapes into leaves
 \cite[\S\S1.11 and~1.13]{GambinoKock2013}, and the morphisms of diagrams
 whose middle square is a pullback, the cartesian morphisms, induce strong
 natural transformations \cite[\S2.1]{GambinoKock2013}. Kock takes the
-extension over groupoids \cite[\S2.4]{Kock2012}, where the groupoids over
-$I$ and their maps form the homotopy slice over $I$
-\cite[\S\S2.1--2.2]{Kock2012}; when the fibres of the middle functor are
+extension over groupoids \cite[\S2.4]{Kock2012}, where a map of groupoids
+over $I$ commutes with the functors to $I$ up to a natural isomorphism, as
+in Definition~\ref{def:over} below \cite[\S\S2.1--2.2]{Kock2012}; when the fibres of the middle functor are
 finite sets the polynomial is combinatorial \cite[\S3.5]{Kock2012}, and
 over each shape the extension is a family indexed by its leaves, by his
 product formula for discrete fibres \cite[\S3.3]{Kock2012}. Execution
@@ -218,7 +218,8 @@ of $\hat\alpha$ on the fibre.
 \end{definition}
 
 The middle square is then a pullback (Lemma~\ref{lem:cartesian}(1)), and
-these are Gambino and Kock's cartesian morphisms, with the outputs kept up
+these are the groupoid form of Gambino and Kock's cartesian morphisms,
+with the outputs kept up
 to the isomorphism $a^{\mathrm{out}}$. We need only that the induced maps
 are maps over $J$, natural in $X$ (Lemma~\ref{lem:cartesian}(2)):
 $\hat\alpha$ carries lifts to lifts, so $\polin \circ \hat\alpha =
@@ -228,22 +229,24 @@ $\hat\alpha$ carries lifts to lifts, so $\polin \circ \hat\alpha =
 \subsection{The polynomial of execution}\label{sec:polynomial-execution}
 % ---------------------------------------------------------------------------
 
-Interactions, their acceptance, residuals and isomorphisms
+Of a programme, interactions, their acceptance, residuals and isomorphisms
 (Definitions~\ref{def:interaction}, \ref{def:solvable}, \ref{def:iso}
-and~\ref{def:groupoid}), stage marks and Lemma~\ref{lem:transport} use of
-a programme, apart from the finiteness of hom-sets, only its groupoid and
-its functor to $\Rc$. So for every groupoid $X$ over $\Rc$, multiplicity
-$m$ and requirement $\selr$, the groupoid $\Int_{m,\selr}(X)$ of the
-interactions over $X$ accepted on $|m|$ relative to $\selr$, with stage
-marks, lies over $\Rc$ by $\res$ (Lemma~\ref{staging:lem:stellar-reading}),
-and $\Int_{1_A,\selr}(X) = \Int_{A,\selr}(X)$ for a set of symbols $A$. When
-$X$ has weights and degrees, equal on isomorphic objects, an interaction
-has the product of the weights and the sum of the degrees of its
-instances, as for programmes (Proposition~\ref{prop:execution-programme}).
+and~\ref{def:groupoid}), stage marks and Lemma~\ref{lem:transport} use
+only its groupoid and its functor to $\Rc$, apart from the finiteness of
+hom-sets. So for every groupoid $X$ over $\Rc$, multiplicity $m$ and
+requirement $\selr$, the groupoid $\Int_{m,\selr}(X)$ of the interactions
+over $X$ accepted on $|m|$ relative to $\selr$, with stage marks, lies over
+$\Rc$ by $\res$ (Lemma~\ref{staging:lem:stellar-reading}), and
+$\Int_{1_A,\selr}(X) = \Int_{A,\selr}(X)$ for a set of symbols $A$ (every
+stage mark is then $1$). When $X$ has weights and degrees, equal on
+isomorphic objects, an interaction has the product of the weights and the
+sum of the degrees of its instances, as for programmes
+(Definition~\ref{def:groupoid}).
 A map $(G, a) \colon X \to Y$ over $\Rc$ induces a map
 $G_* \colon \Int_{m,\selr}(X) \to \Int_{m,\selr}(Y)$ over $\Rc$, an
-equivalence when $(G, a)$ is one (Lemma~\ref{staging:lem:maps}): $G_*
-\Gamma$ has the instances of $\Gamma$, the objects $G(x_v)$, and the links
+equivalence when $(G, a)$ is one (Lemma~\ref{staging:lem:maps}(2)
+and~(3), read by Lemma~\ref{staging:lem:stellar-reading}): $G_* \Gamma$
+has the instances of $\Gamma$, the objects $G(x_v)$, and the links
 of $\Gamma$ moved by $(v, r) \mapsto (v, a_{x_v}(r))$, with their stage
 marks, and $G_*(\phi, g) := (\phi, (G g_v)_v)$. The \emph{generic
 programme} is $\Rc$, over itself by the identity; an interaction over it
@@ -454,8 +457,9 @@ $\Pol_{A \cup B,\selr}(X)$ and of the extension over the shapes with a
 mark $2$, such as the loop formed in the second stage. That second summand
 is empty for every $X$ exactly when no shape has a free link on $A \cap
 B$, that is, when every two complementary literals with their symbol in $A
-\cap B$ include one in $\selr$: the condition on $A \cap B$ of
-Theorem~\ref{thm:staging}, for all labels at once. Under completeness
+\cap B$ include one in $\selr$: condition (b) of the exactness part of
+Theorem~\ref{thm:staging}, with $L$ the set of all labels. Under
+completeness
 every literal is required, and $\Pol^{\cp}_B \circ \Pol^{\cp}_A \simeq
 \Pol^{\cp}_{A \cup B}$. Whatever $\selr$ is, $1_A + 1_B = 1_B + 1_A$ gives
 $\Pol_B(\Pol_A(X)) \simeq \Pol_A(\Pol_B(X))$, naturally in $X$, and $n$

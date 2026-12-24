@@ -196,7 +196,7 @@ Whether $K/N$ is defined does not depend on $\theta_N$, and another choice
 of $\theta_N$ changes $K/N$ into a variant fixing positions, by
 Lemma~\ref{lem:principal-unique}(1). Renaming $K$ first changes nothing
 more: a renaming of the variables of $K$ extends to a permutation $\pi$ of
-$\Var$, since $\Var$ is infinite, and by
+$\Var$, since $K$ has finitely many variables, and by
 Lemma~\ref{lem:principal-unique}(2) the substitution $\pi^{-1}\theta_N$ is
 a principal unifier of the equations of $N$ in $K[\pi]$, with which
 $K[\pi]/N = K/N$. So contraction is a partial function on lists up to
@@ -380,7 +380,7 @@ group is a groupoid with one object, and the automorphisms of an object $x$
 of a groupoid form a group $\Aut(x)$. Functors and natural isomorphisms
 between groupoids are those of categories, and a functor is an
 \emph{equivalence} of groupoids when it is bijective on hom-sets and meets
-every isomorphism class. An equivalence then induces a bijection between
+every isomorphism class (fully faithful and essentially surjective). An equivalence then induces a bijection between
 the sets of isomorphism classes, and isomorphisms between the automorphism
 groups of corresponding objects. We need groupoids because an execution
 keeps its interactions with their isomorphisms, and Section~\ref{sec:context}
@@ -421,8 +421,11 @@ A \emph{programme} $X$ consists of
 The last condition is the \emph{representation invariant}.
 \end{definition}
 
-The degrees serve only to grade the weights and counts of
-Section~\ref{sec:context}, and may be ignored until then. The requirement
+The weights serve Section~\ref{sec:context}, which reads an execution
+through them; a plain programme gives every clause the weight $1$
+(Definition~\ref{def:clauses}). The degrees serve only to grade the
+weights and counts of Section~\ref{sec:context}, and may be ignored until
+then. The requirement
 is part of the data, not computed from the clauses: after an execution, a
 programme keeps in its requirement what the expressions of clauses that
 took part in no class require (Example~\ref{ex:labels-at-work}(2)).
@@ -436,7 +439,8 @@ $p_j \colon G_j \to \Aut_{\Rc}(L_j)$. It is the programme whose objects are
 the indices $j$, with $\mathrm{Hom}(j, j) = G_j$ and no morphism between
 distinct indices, with $p(j) = L_j$ and $p(g) = p_j(g)$, and with the
 requirement $\selr$. Every programme $X$ has one: choose an object $j$ in
-each isomorphism class, and take $L_j = p(j)$, $G_j = \Aut(j)$ and
+each isomorphism class, and take $L_j = p(j)$, $w_j = w(j)$, $n_j = n(j)$,
+$G_j = \Aut(j)$, $p_j$ the restriction of $p$ to $\Aut(j)$, and
 $\selr = \Req(X)$.
 \end{definition}
 
@@ -526,7 +530,8 @@ $\sym(\ell_o) \in A$, and $\Gamma$ is
   \text{ is linked}.
 \end{leftdisplay}
 It is \emph{accepted} on $A$ relative to $\selr$ when it is admissible on
-$A$, connected, solvable, and complete on $A$ relative to $\selr$.
+$A$, connected, solvable, and complete on $A$ relative to $\selr$. The
+completions of Definition~\ref{def:completion} choose $\selr$.
 Relative to a set $O$ of expressions, or to the expressions of a plain
 programme, means relative to the requirement that they present. Loops,
 links between two positions of one instance, and parallel links, two links
@@ -622,9 +627,10 @@ So every interaction accepted under completeness is accepted under
 structural maximality. The requirement of completeness depends only on
 symbols, and that of structural maximality on the whole programme. For
 plain programmes, structural maximality is the saturation of Eng and
-Seiller: a connected admissible interaction is maximal for extension, as
-their saturated diagrams are, exactly when it links every literal that
-structural maximality requires (Fact~\ref{fact:maximality}). In the
+Seiller: a connected interaction admissible on $A$ is maximal for
+extension among such interactions, as their saturated diagrams are,
+exactly when it links every occurrence that structural maximality requires
+on $A$ (Fact~\ref{fact:maximality}). In the
 example above, each instance has one literal on $\sy c$, which an accepted
 interaction on $\sy c$ links to a literal on $\sy c$ of an instance of the
 other clause; links are disjoint and the interaction is connected, so it is
@@ -802,15 +808,16 @@ degrees and $\Req(X) = \Req(Y)$. We write $X \simeq Y$ when there is one.
 A programme is equivalent over $\Rc$ to each of its skeletal presentations:
 the inclusion of the chosen objects is an equivalence, with $a$ the
 identity. Two skeletal presentations are equivalent over $\Rc$ exactly when
-a bijection of their indices carries each labelled list to a variant, by a
-morphism $a_j$ of $\Rc$, and keeps weights, degrees, and groups with their
-actions up to conjugation by $a_j$, and the requirements are equal: an
+a bijection $\beta$ of their indices carries each labelled list to a
+variant, by a morphism $a_j$ of $\Rc$, and keeps weights and degrees, with
+isomorphisms $G_j \cong G'_{\beta(j)}$ that intertwine the actions up to
+conjugation by $a_j$, and the requirements are equal: an
 equivalence between groupoids with no morphisms between distinct objects
 is a bijection of objects with isomorphisms of their groups. Sums respect
 $\simeq$: if $X \simeq X'$, then $X + Y \simeq X' + Y$. Executions respect
 it too: an equivalence $X \simeq Y$ induces equivalences
 $\Int_{A,\selr}(X) \simeq \Int_{A,\selr}(Y)$ over $\Rc$ that keep weights
-and degrees, and $X_A \simeq Y_A$ (Lemma~\ref{staging:lem:maps}). So a
+and degrees, and $X_A \simeq Y_A$ (Lemma~\ref{staging:lem:maps}(4)). So a
 skeletal presentation may be used at every stage, and replacing a clause
 of a plain programme by another list of the same configuration changes no
 execution, up to equivalence over $\Rc$.
