@@ -11844,17 +11844,27 @@
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose clauses carry no groups and whose requirements are presented, Programme.labelsUnlinkable_hide, Programme.LabelsUnlinkable.union, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the general case, including clauses with groups and requirements that are not presented, in the paragraph above",
+   "status": "partly Lean: for programmes whose clauses carry no groups, with every requirement, Programme.labelsNotRequired_hide, Programme.LabelsNotRequired.union, Programme.required_or_iff, Programme.admissible_or_iff, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: clauses with groups, in the paragraph above",
    "lean": [
     {
-     "name": "Programme.labelsUnlinkable_hide",
+     "name": "Programme.labelsNotRequired_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 631
+     "line": 105
     },
     {
-     "name": "Programme.LabelsUnlinkable.union",
+     "name": "Programme.LabelsNotRequired.union",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 638
+     "line": 115
+    },
+    {
+     "name": "Programme.required_or_iff",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
+     "line": 130
+    },
+    {
+     "name": "Programme.admissible_or_iff",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
+     "line": 141
     },
     {
      "name": "Programme.accepted_or_iff",

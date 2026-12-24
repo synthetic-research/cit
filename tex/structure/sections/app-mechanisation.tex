@@ -4,7 +4,8 @@
 Which results of this paper has a machine checked? A Lean~4 library
 \cite{TSRepo}, at commit \texttt{8438f77d}, and at commit
 \texttt{e8beedce} for Theorems~\ref{thm:staging}, \ref{thm:forgetting}
-and~\ref{thm:weights}, formalises the calculus of
+and~\ref{thm:weights}, and at commit \texttt{5a68ddc7} for
+Theorem~\ref{thm:one-configuration}, formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
 the others are proved by hand. Its core depends on Lean alone, and a second
@@ -12,7 +13,8 @@ package on Mathlib and the core; its continuous integration treats every
 warning as an error and admits no axiom beyond Lean's three standard ones.
 Its general objects are programmes whose groups are trivial, with any
 requirement, and without weights or degrees; the second package adds the
-groups of the classes of one execution, weights and degrees.
+groups of the classes of one execution, weights and degrees, and the
+contraction systems of Definition~\ref{def:contraction-system}.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -39,6 +41,11 @@ Proposition~\ref{prop:embedding}; Fact~\ref{fact:covers};
   the two executions of plain programmes agree; covers, for plain
   programmes; the example \\
 \midrule
+Theorem~\ref{thm:one-configuration} & package &
+  as stated, for every contraction system with \textup{(C1)},
+  \textup{(C2)} and \textup{(C4)}: the positions outside a matching form a
+  subtype, an isomorphism of groupoids is a functor bijective on objects,
+  full and faithful, and the equations of (3) are heterogeneous \\
 Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
   equivalence of groupoids from $\Int_B(X_A + W)$ onto

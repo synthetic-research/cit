@@ -1163,12 +1163,12 @@ solvability and isomorphisms do not depend on the set of symbols:
 with the same objects and the same isomorphisms. For programmes whose
 clauses carry no groups, Lean checks these statements
 (Appendix~\ref{app:mechanisation}).
-% status: partly Lean: for programmes whose clauses carry no groups and whose
-% requirements are presented, Programme.labelsUnlinkable_hide,
-% Programme.LabelsUnlinkable.union, Programme.accepted_or_iff,
-% Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: the
-% general case, including clauses with groups and requirements that are not
-% presented, in the paragraph above
+% status: partly Lean: for programmes whose clauses carry no groups, with
+% every requirement, Programme.labelsNotRequired_hide,
+% Programme.LabelsNotRequired.union, Programme.required_or_iff,
+% Programme.admissible_or_iff, Programme.accepted_or_iff,
+% Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: clauses
+% with groups, in the paragraph above
 
 So the residuals of an execution on $A$ cannot link with each other on $A$,
 and a context free of $A$ can neither link them on $A$ nor require them: a
