@@ -266,16 +266,16 @@ $[\sy d]$, and $\St = \Dir = [\sy d]$.}
 \label{fig:expansion}
 \end{figure}
 
-\paragraph{Plain modules.}\label{plain:representations}
-A plain module $P$ with private symbols $H$ is executed against plain
-contexts, which have no literal on $H$ (Definition~\ref{def:contexts}).
-Can the plain programme $r(P^{\cp}_H)$ stand in for it? A clause of a plain
-programme weighs $1$, so a class weighs the inverse of the order of its
-group, and the \emph{weight} of an execution over a plain residual $C$ is
-the sum, in $[0, \infty]$, of the weights of its classes with plain
-residual $C$, whatever their degrees.
-
 Which stagings are faithful under completeness, on sets and on counts?
+One case asks whether a module can be replaced by the plain residuals of
+its execution.\label{plain:representations} A plain module $P$ with
+private symbols $H$ is executed against plain contexts, which have no
+literal on $H$ (Definition~\ref{def:contexts}); can the plain programme
+$r(P^{\cp}_H)$ stand in for it, on sets, counts and weights? A clause of a
+plain programme weighs $1$, so a class weighs the inverse of the order of
+its group, and the \emph{weight} of an execution over a plain residual $C$
+is the sum, in $[0, \infty]$, of the weights of its classes with plain
+residual $C$, whatever their degrees.
 
 \begin{theorem}[Plain staging under completeness]\label{thm:closure}
 Let $P$ and $Q$ be plain programmes and $A$ and $B$ sets of symbols, every
@@ -530,8 +530,9 @@ $P := [\sy b^+] + [\sy b^-]$ and $Q := [\sy b^-, \sy d]$, both stages on
 $\{\sy b\}$, the direct execution has the class
 $[\sy b^+] \lk{\sy b} [\sy b^-, \sy d]$, with plain residual $[\sy d]$,
 while the first stage has the single class $[\sy b^+] \lk{\sy b} [\sy
-b^-]$, with an empty residual, beside which the $\sy b^-$ of $Q$, still
-required, finds no partner.
+b^-]$, with an empty residual; beside it, in the second stage, the
+$\sy b^-$ of $Q$ is still required, by the requirement of
+$P_{\{\sy b\}}$, and finds no partner.
 
 When does feeding back plain residuals still work under structural
 maximality? In the rest of this subsection both stages are under
@@ -549,10 +550,10 @@ maximality supplement \cite{MaximalitySupplement}, Proposition
 
 \begin{corollary}[Plain staging under structural maximality]%
 \label{cor:surjection}
-Let both stages be under structural maximality on $A$, assume
-\cond{separated}, \cond{keeps partners} and \cond{finds partners}, and let
-$\St(C)$ and $\Dir(C)$ be the staged and the direct classes over a
-configuration $C$. Then:
+Let $P$ and $Q$ be plain programmes, with both stages under structural
+maximality on $A$, assume \cond{separated}, \cond{keeps partners} and
+\cond{finds partners}, and let $\St(C)$ and $\Dir(C)$ be the staged and the
+direct classes over a configuration $C$. No finiteness is assumed. Then:
 \begin{enumerate}
 \item $\Res(\Dir) = \Res(\St)$: the two executions have the same plain
   residuals;
@@ -609,5 +610,6 @@ conditions that read the whole of $P$, or through the labels and the
 requirement of the residual programme, which make every condition on $P$
 unnecessary. Plain residuals compose under completeness, beside rests
 that offer no partner to what was executed first; under structural
-maximality, the semantics of Eng and Seiller, they compose only under
-conditions on partners, and on counts under rigidity as well.
+maximality, the semantics of Eng and Seiller, they compose under three
+conditions on partners, each of which can fail alone and change the
+result, and on counts under rigidity as well.

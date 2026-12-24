@@ -88,8 +88,9 @@ expressions at the two occurrences of $\Delta$ that it is moved to, and
 each of $\sigma$ and $\tau$ is $\theta_\kappa$ at a position of an
 instance of $r_\kappa$ and the identity at an occurrence of $Q$; so the
 moved link joins complementary literals with that symbol
-(Fact~\ref{fact:descent}), and $\Delta$ is admissible on $B$. Its equations
-are $E_{\mathrm{in}} \cup F$, with $E_{\mathrm{in}}$ those of the copies
+(Fact~\ref{fact:descent}), and $\Delta$ is admissible on $B$.
+
+The equations of $\Delta$ are $E_{\mathrm{in}} \cup F$, with $E_{\mathrm{in}}$ those of the copies
 and $F$ those of the moved links. The copies have disjoint variables, so
 $E_{\mathrm{in}}$ has the principal unifier $\theta$ that acts on each copy
 as $\theta_\kappa$ renamed for it, and $F[\theta]$ is, up to renaming, the
@@ -122,7 +123,9 @@ linked in $\Gamma$, which is complete on $B \supseteq A$, to a partner of
 that literal, which lies on $A$ and, by the hypothesis, in an instance of a
 clause of $P$, hence in $b$. So $b$ is accepted on $A$, and isomorphic to
 the representative $\delta_\kappa$ of one class $\kappa$; choose such an
-isomorphism. The links of $\Gamma$ that meet $b$ and are not links of $b$
+isomorphism.
+
+The links of $\Gamma$ that meet a block $b$ and are not links of $b$
 meet it at occurrences unlinked in $b$, which the isomorphism carries to
 unlinked occurrences of $\delta_\kappa$, that is, to positions of
 $r_\kappa$. Replacing each block $b$ by an instance of $r_\kappa$, and
@@ -225,8 +228,9 @@ residual $C \ne \emptyconf$, and over $\emptyconf$ up to the \emph{closed}
 classes $\kappa$ of $P^{\cp}_H$, those with no unlinked occurrence: each
 contributes $1$ on the staged side, as the lone instance of $r_\kappa =
 \emptyconf$, and $1/|\Aut(\delta_\kappa)|$ on the direct side. If every
-closed class has a trivial group, the weights agree. Otherwise let
-$\delta_\kappa$ be closed, with $V$ instances and an automorphism other
+closed class has a trivial group, the weights agree.
+
+Otherwise let $\delta_\kappa$ be closed, with $V$ instances and an automorphism other
 than the identity. By Lemma~\ref{lem:rigidity} it is not a tree, so it has
 a link $\lambda$ whose removal leaves it connected. For $n \ge 1$, its
 \emph{$n$-fold cover} along $\lambda$ has the instances $(v, i)$, for $v$
