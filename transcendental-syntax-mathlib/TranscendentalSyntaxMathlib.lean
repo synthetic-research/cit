@@ -191,6 +191,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NetPoints
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.OneSetModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgFoci
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgStarAutonomy
