@@ -78,6 +78,7 @@ import TranscendentalSyntaxMathlib.ExecutionRules.Scalars
 import TranscendentalSyntaxMathlib.Types.Closing
 import TranscendentalSyntaxMathlib.Types.Currying
 import TranscendentalSyntaxMathlib.Types.Duals
+import TranscendentalSyntaxMathlib.Types.IntervalMonoidal
 import TranscendentalSyntaxMathlib.Types.Intervals
 import TranscendentalSyntaxMathlib.Types.Monoidal
 import TranscendentalSyntaxMathlib.Types.Par
@@ -192,6 +193,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgFoci
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgStarAutonomy
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount

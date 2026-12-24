@@ -105,6 +105,44 @@ theorem evalRight_braiding [BraidedCategory C] (z : S ⊗ R ⟶ K) (v : 𝟙_ C 
 
 end Staging
 
+/-! ## Identities as comparison maps
+
+The equations that a functor satisfies when it carries a monoidal structure with identities as
+comparison maps: those of `Monoidal.InducingFunctorData` and of `Functor.CoreMonoidal`. Each holds
+in every monoidal category, and is used where the two sides agree up to unfolding. -/
+
+namespace Strict
+
+variable {D : Type*} [Category D]
+
+theorem map_eq {X Y : D} (f : X ⟶ Y) : f = 𝟙 X ≫ f ≫ 𝟙 Y := by simp
+
+theorem natural {X Y : D} (f : X ⟶ Y) : f ≫ 𝟙 Y = 𝟙 X ≫ f := by simp
+
+variable [MonoidalCategory D]
+
+theorem associator_eq {X₁ X₂ X₃ : D} (a : (X₁ ⊗ X₂) ⊗ X₃ ⟶ X₁ ⊗ (X₂ ⊗ X₃)) :
+    a = (𝟙 _ ≫ (𝟙 (X₁ ⊗ X₂) ⊗ₘ 𝟙 X₃)) ≫ a ≫ ((𝟙 X₁ ⊗ₘ 𝟙 (X₂ ⊗ X₃)) ≫ 𝟙 _) := by
+  simp
+
+theorem leftUnitor_eq {X₁ : D} (a : 𝟙_ D ⊗ X₁ ⟶ X₁) : a = (𝟙 _ ≫ (𝟙 (𝟙_ D) ⊗ₘ 𝟙 X₁)) ≫ a := by
+  simp
+
+theorem rightUnitor_eq {X₁ : D} (a : X₁ ⊗ 𝟙_ D ⟶ X₁) : a = (𝟙 _ ≫ (𝟙 X₁ ⊗ₘ 𝟙 (𝟙_ D))) ≫ a := by
+  simp
+
+theorem associativity {X₁ X₂ X₃ : D} (a : (X₁ ⊗ X₂) ⊗ X₃ ⟶ X₁ ⊗ (X₂ ⊗ X₃)) :
+    𝟙 (X₁ ⊗ X₂) ▷ X₃ ≫ 𝟙 _ ≫ a = a ≫ X₁ ◁ 𝟙 (X₂ ⊗ X₃) ≫ 𝟙 _ := by
+  simp
+
+theorem left_unitality {X₁ : D} (a : 𝟙_ D ⊗ X₁ ⟶ X₁) : a = 𝟙 (𝟙_ D) ▷ X₁ ≫ 𝟙 _ ≫ a := by
+  simp
+
+theorem right_unitality {X₁ : D} (a : X₁ ⊗ 𝟙_ D ⟶ X₁) : a = X₁ ◁ 𝟙 (𝟙_ D) ≫ 𝟙 _ ≫ a := by
+  simp
+
+end Strict
+
 namespace SlackType
 
 variable {K : C} {q : Focus (𝟙_ C) K}
@@ -270,31 +308,16 @@ instance monoidalCategoryStruct : MonoidalCategoryStruct (SlackType q) where
 @[simp] theorem rightUnitor_inv_hom (A : SlackType q) :
     (ρ_ A).inv.hom = (ρ_ A.interface).inv := rfl
 
-omit [MonoidalCategory C] in
-private theorem eq_id_comp_comp_id {X Y : C} (f : X ⟶ Y) : f = 𝟙 X ≫ f ≫ 𝟙 Y := by simp
-
-private theorem eq_associator_aux {X₁ X₂ X₃ : C} (a : (X₁ ⊗ X₂) ⊗ X₃ ⟶ X₁ ⊗ (X₂ ⊗ X₃)) :
-    a = (𝟙 _ ≫ (𝟙 (X₁ ⊗ X₂) ⊗ₘ 𝟙 X₃)) ≫ a ≫ ((𝟙 X₁ ⊗ₘ 𝟙 (X₂ ⊗ X₃)) ≫ 𝟙 _) := by
-  simp
-
-private theorem eq_leftUnitor_aux {X₁ : C} (a : 𝟙_ C ⊗ X₁ ⟶ X₁) :
-    a = (𝟙 _ ≫ (𝟙 (𝟙_ C) ⊗ₘ 𝟙 X₁)) ≫ a := by
-  simp
-
-private theorem eq_rightUnitor_aux {X₁ : C} (a : X₁ ⊗ 𝟙_ C ⟶ X₁) :
-    a = (𝟙 _ ≫ (𝟙 X₁ ⊗ₘ 𝟙 (𝟙_ C))) ≫ a := by
-  simp
-
 /-- The forgetful functor carries the monoidal data, with identities. -/
 def inducingFunctorData : Monoidal.InducingFunctorData (forget q) where
   μIso _ _ := Iso.refl _
-  whiskerLeft_eq X _ _ f := eq_id_comp_comp_id (X.interface ◁ f.hom)
-  whiskerRight_eq f Y := eq_id_comp_comp_id (f.hom ▷ Y.interface)
-  tensorHom_eq f g := eq_id_comp_comp_id (f.hom ⊗ₘ g.hom)
+  whiskerLeft_eq X _ _ f := Strict.map_eq (X.interface ◁ f.hom)
+  whiskerRight_eq f Y := Strict.map_eq (f.hom ▷ Y.interface)
+  tensorHom_eq f g := Strict.map_eq (f.hom ⊗ₘ g.hom)
   εIso := Iso.refl _
-  associator_eq X Y Z := eq_associator_aux (α_ X.interface Y.interface Z.interface).hom
-  leftUnitor_eq X := eq_leftUnitor_aux (λ_ X.interface).hom
-  rightUnitor_eq X := eq_rightUnitor_aux (ρ_ X.interface).hom
+  associator_eq X Y Z := Strict.associator_eq (α_ X.interface Y.interface Z.interface).hom
+  leftUnitor_eq X := Strict.leftUnitor_eq (λ_ X.interface).hom
+  rightUnitor_eq X := Strict.rightUnitor_eq (ρ_ X.interface).hom
 
 /-- **Slack types form a monoidal category** (Proposition 4.10(4)), with the slack tensor and unit
 and the structure maps of `C`. -/
@@ -459,7 +482,8 @@ variable [MonoidalClosed C]
 /-- **Proposition 4.10(4)**, last sentence: the internal hom from `A` to `⊥s` is
 `A* = (R*, X, U)`, with `R*` read as `R ⊸ I`: its points name the tests of `A`. -/
 theorem linearHom_slackParUnit_points (A : SlackType q) :
-    (linearHom A (slackParUnit q)).points = {g | pointHom g ∈ A.tests} :=
+    (linearHom A (slackParUnit q)).points =
+      {g : 𝟙_ C ⟶ (ihom A.interface).obj (𝟙_ C) | pointHom g ∈ A.tests} :=
   Set.ext fun g => isMap_slackParUnit_iff (pointHom g)
 
 /-- **Proposition 4.10(4)**, last sentence: the tests of the internal hom from `A` to `⊥s` are
@@ -574,7 +598,8 @@ theorem starAutonomy (hC : IsDualising (𝟙_ C)) :
       (∀ A B : SlackType q,
         (forget q).map ((ihom.ev A).app B) = (ihom.ev A.interface).app B.interface) ∧
       (∀ A : SlackType q,
-        (linearHom A (slackParUnit q)).points = {g | pointHom g ∈ A.tests} ∧
+        (linearHom A (slackParUnit q)).points =
+          {g : 𝟙_ C ⟶ (ihom A.interface).obj (𝟙_ C) | pointHom g ∈ A.tests} ∧
         (linearHom A (slackParUnit q)).tests =
           (fun u => evalTest u (𝟙 (𝟙_ C))) '' A.points) :=
   ⟨isDualising_slackParUnit hC, forget_μ, forget_ε, fun _ _ => rfl, fun _ _ => rfl,
