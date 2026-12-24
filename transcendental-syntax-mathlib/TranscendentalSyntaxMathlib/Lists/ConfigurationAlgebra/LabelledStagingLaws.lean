@@ -26,7 +26,8 @@ algebra:
 * Theorem 5.14(1): `labelledSystem_coefficientwise_algebraExpectation_eq_self_iff`.
 * Theorem 5.14(2): `labelledSystem_coefficientwise_algebraExpectation_module_law_iff`.
 * Corollary 5.16(3), for the executions `S_B := log E_{B,R}[e^S]`:
-  `labelledSystem_algebraExecution_algebraExecution_iff` and `labelledSystem_algebraExecution_add_iff`.
+  `labelledSystem_algebraExecution_algebraExecution_iff` and
+  `labelledSystem_algebraExecution_add_iff`.
 * Corollary 5.17(1) and (2): `labelledSystem_algebraExecution_empty`,
   `labelledSystem_algebraExecution_add_of_noOccurrenceOn` and
   `labelledSystem_algebraExecution_union_add`. A labelled configuration has no occurrence on `A`,
@@ -38,7 +39,8 @@ The package declarations used are `labelledSystem`, `labelledSystem_typesKept`,
 `labelledSystem_natural`, `labelledSystem_local`, `labelledSystem_staged`, `labelledSystem_realised`
 and `labelledSystem_productsRealised`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean`); `Label`
-and `Label.sym` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledConfiguration.lean`);
+and `Label.sym`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedLabelledConfiguration.lean`);
 `FreeSymbol`, `CoveredSymbol`, `Covering` and `Full`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `NoPositionOn`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean`); `seriesIn`, `typedAlgebra`,
@@ -70,7 +72,8 @@ omit [CharZero k] [Infinite Pos] in
 /-- **No occurrence on `A`** (Paper II at main 0e8f3800, Definition 2.2, ALG-003): a labelled
 configuration has no position on `A` in stellar resolution exactly when none of its labels is a
 literal on `A`. -/
-theorem labelledSystem_noPositionOn_iff {A : Set Symbol} {C : LabelledConfiguration Symbol Pos} :
+theorem labelledSystem_noPositionOn_iff {A : Set Symbol}
+    {C : PlacedLabelledConfiguration Symbol Pos} :
     (labelledSystem k Symbol Pos).NoPositionOn A C ↔
       ∀ p ∈ C.positions, ∀ f ∈ A, (C.label p).sym ≠ some f := by
   refine forall₂_congr fun p _ => ?_

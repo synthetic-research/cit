@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.LabelledConfiguration
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PlacedLabelledConfiguration
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ListContractionSystem
 
 /-!
@@ -10,45 +10,49 @@ closing sentence of Theorem 5.14 (ALG-053) adds that its products are realised.
 
 * `labelledSystem k Symbol Pos`: the types are the expressions up to renaming (`Label`), with
   complementarity of literals (`Label.Complementary`); the symbol of a literal label is its symbol.
-  The configurations on positions are the labelled lists on positions in `Pos` up to variants fixing
-  positions (`LabelledConfiguration`), and contraction along a set of pairs is that of Definition
-  2.3 (ALG-004), `LabelledConfiguration.contract`, one labelled configuration with coefficient `1`,
-  or `0`. A pair of the system is a pair of positions whose labels are complementary literals, and
-  it is on `B` when their symbol is in `B`, as in Definition 2.3; an occurrence on `B` is a
-  position whose label is a literal on `B` (`labelledSystem_mem_typesOn`), as in Definition 2.2.
+  The configurations on positions are the labelled lists on positions in `Pos` up to variants
+  fixing positions (`PlacedLabelledConfiguration`), and contraction along a set of pairs is that of
+  Definition 2.3 (ALG-004), `PlacedLabelledConfiguration.contract`, one labelled configuration
+  with coefficient `1`, or `0`. A pair of the system is a pair of positions whose labels are
+  complementary literals, and it is on `B` when their symbol is in `B`, as in Definition 2.3; an
+  occurrence on `B` is a position whose label is a literal on `B` (`labelledSystem_mem_typesOn`),
+  as in Definition 2.2.
 * `labelledSystem_typesKept`, `labelledSystem_natural`, `labelledSystem_local`,
   `labelledSystem_staged` and `labelledSystem_unitary`: (C1)–(C4) and (U).
 * `labelledSystem_realised` and `labelledSystem_productsRealised`: (R), and products realised,
   when `Pos` has two distinct elements. Every label is that of an expression on one position,
-  labelled by itself (`LabelledConfiguration.single`). For two complementary labels, the literals
-  labelled by themselves on two positions have a product that contracts along its pair
-  (`LabelledConfiguration.contract_single_mul_single_isSome`): once the second is renamed apart,
-  a common instance of the arguments solves the equation of the pair.
+  labelled by itself (`PlacedLabelledConfiguration.single`). For two complementary labels, the
+  literals labelled by themselves on two positions have a product that contracts along its pair
+  (`PlacedLabelledConfiguration.contract_single_mul_single_isSome`): once the second is renamed
+  apart, a common instance of the arguments solves the equation of the pair.
 * `labelledSystem_axioms`: all of these together.
 
 The rest of Proposition 3.17(1), "Its algebra is `Λ`, and `D_B` and `cp_{B,R}` are the operators on
 `Λ` given by Definition 3.7", identifies the configuration algebra of this system, that of the
 classes of labelled configurations on positions under the permutations of `Pos`, with the algebra
-`Λ` of Definition 2.7 (ALG-008), whose basis is the labelled configurations. The library has no
-separate construction of `Λ`, so that identification is not stated here.
+`Λ` of Definition 2.7 (ALG-008), whose basis is the labelled configurations: `labelledAlgEquiv`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean`).
 
 The package declarations used are `LinearContractionSystem`, `IsMatching`, `TypesKept`, `Natural`,
 `Local`, `Staged`, `Unitary`, `Realised`, `typesOn` and `mem_pairSupport`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `ProductsRealised`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean`); `optionSingle`,
 `optionSingle_some`, `optionSingle_map`, `optionSingle_bind`, `mem_support_optionSingle` and
-`contract_isSome` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean`);
+`contract_isSome`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean`);
 the labelled configurations on positions and their contraction
-(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledConfiguration.lean`);
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedLabelledConfiguration.lean`);
 `PlacedList`, `PlacedList.glue`, `PlacedList.rename`, `PlacedList.Apart`, `PlacedList.apartPerm`,
 `PlacedList.apart_rename_apartPerm`, `PlacedConfiguration.mk`, `PlacedConfiguration.mk_rename` and
 `PlacedConfiguration.mk_mul_mk_of_apart`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
-`PlacedList.solves_equations_iff` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean`);
+`PlacedList.solves_equations_iff`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean`);
 `Item.arg` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`); and
-`Item.mem_vars_rename` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Configuration.lean`).
-The core declarations used are `Item`, `Literal`, `Literal.Complementary`, `Term`, `Term.subst_congr`
-and `Term.subst_rename`.
+`Item.mem_vars_rename`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Configuration.lean`).
+The core declarations used are `Item`, `Literal`, `Literal.Complementary`, `Term`,
+`Term.subst_congr` and `Term.subst_rename`.
 -/
 
 namespace Contraction
@@ -65,40 +69,44 @@ variable (k : Type*) [Field k] (Symbol : Type u) (Pos : Type v) [DecidableEq Pos
 Proposition 3.17(1), ALG-023; Definition 3.1, ALG-013). The types are the expressions up to
 renaming, with complementarity of literals; the symbol of a literal label is its symbol. The
 configurations are the labelled lists on positions in `Pos` up to variants fixing positions
-(`LabelledConfiguration`), and contraction is that of Definition 2.3
-(`LabelledConfiguration.contract`), one labelled configuration with coefficient `1`, or `0`. -/
+(`PlacedLabelledConfiguration`), and contraction is that of Definition 2.3
+(`PlacedLabelledConfiguration.contract`), one labelled configuration with coefficient `1`, or
+`0`. -/
 noncomputable def labelledSystem :
-    LinearContractionSystem k Symbol (Label Symbol) Pos (LabelledConfiguration Symbol Pos) where
+    LinearContractionSystem k Symbol (Label Symbol) Pos
+      (PlacedLabelledConfiguration Symbol Pos) where
   Compl := Label.Complementary
   compl_symm := Label.Complementary.symm
   sym := Label.sym
   isSome_sym := Label.Complementary.isSome_sym
   sym_eq := Label.Complementary.sym_eq
-  positions := LabelledConfiguration.positions
-  typ := LabelledConfiguration.label
-  positions_smul := LabelledConfiguration.positions_smul
-  typ_smul := LabelledConfiguration.label_smul
-  smul_eq_self := LabelledConfiguration.smul_eq_self
+  positions := PlacedLabelledConfiguration.positions
+  typ := PlacedLabelledConfiguration.label
+  positions_smul := PlacedLabelledConfiguration.positions_smul
+  typ_smul := PlacedLabelledConfiguration.label_smul
+  smul_eq_self := PlacedLabelledConfiguration.smul_eq_self
   mul := (· * ·)
   one := 1
-  positions_one := LabelledConfiguration.positions_one
-  positions_mul _ := LabelledConfiguration.positions_mul _ _
-  typ_mul_left _ hp := LabelledConfiguration.label_mul_of_mem_left hp
-  typ_mul_right h hp := LabelledConfiguration.label_mul_of_mem_right (Finset.disjoint_right.1 h hp)
-  smul_mul := LabelledConfiguration.smul_mul
-  mul_comm_of_disjoint := LabelledConfiguration.mul_comm_of_disjoint
-  mul_assoc_of_disjoint _ _ _ := LabelledConfiguration.mul_assoc _ _ _
-  one_mul_eq := LabelledConfiguration.one_mul
+  positions_one := PlacedLabelledConfiguration.positions_one
+  positions_mul _ := PlacedLabelledConfiguration.positions_mul _ _
+  typ_mul_left _ hp := PlacedLabelledConfiguration.label_mul_of_mem_left hp
+  typ_mul_right h hp :=
+    PlacedLabelledConfiguration.label_mul_of_mem_right (Finset.disjoint_right.1 h hp)
+  smul_mul := PlacedLabelledConfiguration.smul_mul
+  mul_comm_of_disjoint := PlacedLabelledConfiguration.mul_comm_of_disjoint
+  mul_assoc_of_disjoint _ _ _ := PlacedLabelledConfiguration.mul_assoc _ _ _
+  one_mul_eq := PlacedLabelledConfiguration.one_mul
   contract C N := optionSingle k (C.contract N)
   positions_contract _ _ hD :=
-    LabelledConfiguration.positions_of_contract_eq_some (mem_support_optionSingle.1 hD)
+    PlacedLabelledConfiguration.positions_of_contract_eq_some (mem_support_optionSingle.1 hD)
 
 variable {k Symbol Pos}
 
-theorem labelledSystem_contract (C : LabelledConfiguration Symbol Pos) (N : Finset (Sym2 Pos)) :
+theorem labelledSystem_contract (C : PlacedLabelledConfiguration Symbol Pos)
+    (N : Finset (Sym2 Pos)) :
     (labelledSystem k Symbol Pos).contract C N = optionSingle k (C.contract N) := rfl
 
-theorem labelledSystem_mul (C C' : LabelledConfiguration Symbol Pos) :
+theorem labelledSystem_mul (C C' : PlacedLabelledConfiguration Symbol Pos) :
     (labelledSystem k Symbol Pos).mul C C' = C * C' := rfl
 
 /-- Two labels are complementary in the system exactly when they are complementary literals. -/
@@ -112,13 +120,14 @@ theorem labelledSystem_mem_typesOn {B : Set Symbol} {a : Label Symbol} :
     a ∈ (labelledSystem k Symbol Pos).typesOn B ↔ ∃ f ∈ B, a.sym = some f :=
   Iff.rfl
 
-theorem pairSupport_subset_of_labelledSystem_isMatching {C : LabelledConfiguration Symbol Pos}
+theorem pairSupport_subset_of_labelledSystem_isMatching {C : PlacedLabelledConfiguration Symbol Pos}
     {N : Finset (Sym2 Pos)} (h : (labelledSystem k Symbol Pos).IsMatching C N) :
     pairSupport N ⊆ C.positions := fun p hp => by
   obtain ⟨P, hP, hpP⟩ := mem_pairSupport.1 hp
   exact (h.1 P hP).2.1 p hpP
 
-theorem disjoint_pairSupport_of_labelledSystem_isMatching {C : LabelledConfiguration Symbol Pos}
+theorem disjoint_pairSupport_of_labelledSystem_isMatching
+    {C : PlacedLabelledConfiguration Symbol Pos}
     {N N' : Finset (Sym2 Pos)} (hd : Disjoint N N')
     (h : (labelledSystem k Symbol Pos).IsMatching C (N ∪ N')) :
     Disjoint (pairSupport N) (pairSupport N') := by
@@ -137,28 +146,29 @@ theorem disjoint_pairSupport_of_labelledSystem_isMatching {C : LabelledConfigura
 contraction keeps the labels. -/
 theorem labelledSystem_typesKept : (labelledSystem k Symbol Pos).TypesKept :=
   fun _ _ _ _ hD _ hp =>
-    LabelledConfiguration.label_of_contract_eq_some (mem_support_optionSingle.1 hD) hp
+    PlacedLabelledConfiguration.label_of_contract_eq_some (mem_support_optionSingle.1 hD) hp
 
 /-- **(C2)** for stellar resolution (Paper II at main 0e8f3800, Proposition 3.17(1), ALG-023). -/
 theorem labelledSystem_natural : (labelledSystem k Symbol Pos).Natural := by
   intro π C N _
-  rw [labelledSystem_contract, labelledSystem_contract, LabelledConfiguration.contract_smul,
+  rw [labelledSystem_contract, labelledSystem_contract, PlacedLabelledConfiguration.contract_smul,
     optionSingle_map]
 
 /-- **(C3)** for stellar resolution (Paper II at main 0e8f3800, Proposition 3.17(1), ALG-023). -/
 theorem labelledSystem_local : (labelledSystem k Symbol Pos).Local := by
   intro C C' N hd hN
   rw [labelledSystem_mul, labelledSystem_contract, labelledSystem_contract,
-    LabelledConfiguration.contract_mul hd (pairSupport_subset_of_labelledSystem_isMatching hN),
+    PlacedLabelledConfiguration.contract_mul hd
+      (pairSupport_subset_of_labelledSystem_isMatching hN),
     optionSingle_map]
   rfl
 
 /-- **(C4)** for stellar resolution (Paper II at main 0e8f3800, Proposition 3.17(1), ALG-023). -/
 theorem labelledSystem_staged : (labelledSystem k Symbol Pos).Staged := by
   refine ⟨fun C => ?_, fun C N N' hd h => ?_⟩
-  · rw [labelledSystem_contract, LabelledConfiguration.contract_empty, optionSingle_some]
+  · rw [labelledSystem_contract, PlacedLabelledConfiguration.contract_empty, optionSingle_some]
   · rw [labelledSystem_contract,
-      LabelledConfiguration.contract_union C
+      PlacedLabelledConfiguration.contract_union C
         (disjoint_pairSupport_of_labelledSystem_isMatching hd h),
       optionSingle_bind]
     rfl
@@ -174,10 +184,10 @@ theorem labelledSystem_unitary : (labelledSystem k Symbol Pos).Unitary := by
 
 /-! ## Realisation -/
 
-namespace LabelledConfiguration
+namespace PlacedLabelledConfiguration
 
 /-- The labelled configuration on one position `p`: the expression `e` labelled by itself. -/
-noncomputable def single (p : Pos) (e : Item Symbol) : LabelledConfiguration Symbol Pos :=
+noncomputable def single (p : Pos) (e : Item Symbol) : PlacedLabelledConfiguration Symbol Pos :=
   ⟨PlacedConfiguration.mk ⟨{p}, fun _ => e⟩, fun r => if r = p then Label.mk e else Label.off,
     fun _ hr => ite_eq_right fun h => hr (Finset.mem_singleton.2 h), fun r hr => by
       obtain rfl := Finset.mem_singleton.1 hr
@@ -186,10 +196,10 @@ noncomputable def single (p : Pos) (e : Item Symbol) : LabelledConfiguration Sym
       exact Label.isInstance_self e⟩
 
 theorem positions_single (p : Pos) (e : Item Symbol) :
-    (single p e : LabelledConfiguration Symbol Pos).positions = {p} := rfl
+    (single p e : PlacedLabelledConfiguration Symbol Pos).positions = {p} := rfl
 
 theorem label_single (p : Pos) (e : Item Symbol) :
-    (single p e : LabelledConfiguration Symbol Pos).label p = Label.mk e :=
+    (single p e : PlacedLabelledConfiguration Symbol Pos).label p = Label.mk e :=
   ite_eq_left rfl
 
 /-- **Two complementary literals contract along their pair**: on two positions, each labelled by
@@ -198,14 +208,15 @@ product, and a common instance of the arguments gives a substitution that solves
 the pair. -/
 theorem contract_single_mul_single_isSome {p q : Pos} (hpq : p ≠ q) {a b : Literal Symbol}
     (hab : Literal.Complementary a b) :
-    ((single p (.literal a) * single q (.literal b) : LabelledConfiguration Symbol Pos).contract
+    ((single p (.literal a) * single q (.literal b) :
+      PlacedLabelledConfiguration Symbol Pos).contract
       {s(p, q)}).isSome := by
   let L₁ : PlacedList Symbol Pos := ⟨{p}, fun _ => .literal a⟩
   let L₂ : PlacedList Symbol Pos := ⟨{q}, fun _ => .literal b⟩
   let σ := PlacedList.apartPerm L₁ L₂
   have hap : L₁.Apart (L₂.rename σ) := PlacedList.apart_rename_apartPerm L₁ L₂
   have hv : (single p (.literal a) * single q (.literal b) :
-      LabelledConfiguration Symbol Pos).values =
+      PlacedLabelledConfiguration Symbol Pos).values =
         PlacedConfiguration.mk (L₁.glue (L₂.rename σ)) := by
     rw [mul_values]
     show PlacedConfiguration.mk L₁ * PlacedConfiguration.mk L₂ = _
@@ -246,9 +257,9 @@ theorem contract_single_mul_single_isSome {p q : Pos} (hpq : p ≠ q) {a b : Lit
   obtain ⟨D, hD⟩ := Option.isSome_iff_exists.1 hsome
   simp only [contract_of_values_eq_some hD, Option.isSome_some]
 
-end LabelledConfiguration
+end PlacedLabelledConfiguration
 
-open LabelledConfiguration in
+open PlacedLabelledConfiguration in
 /-- **Products are realised** for stellar resolution (Paper II at main 0e8f3800, Theorem 5.14(2),
 ALG-053, closing sentence), when `Pos` has two elements: two complementary literals, each labelled
 by itself on one position, have a product that contracts along its pair. -/
@@ -268,7 +279,7 @@ theorem labelledSystem_productsRealised [Nontrivial Pos] :
       rw [hD, optionSingle_some]
       exact Finsupp.single_ne_zero.2 one_ne_zero
 
-open LabelledConfiguration in
+open PlacedLabelledConfiguration in
 /-- **(R)** for stellar resolution (Paper II at main 0e8f3800, Proposition 3.17(1), ALG-023), when
 `Pos` has two elements: every label is the label of an expression on one position, labelled by
 itself, and every two complementary labels are the labels of a labelled configuration on two
@@ -285,13 +296,13 @@ theorem labelledSystem_realised [Nontrivial Pos] : (labelledSystem k Symbol Pos)
         obtain ⟨la, lb, rfl, rfl, hl⟩ := hab
         refine ⟨single p (.literal la) * single q (.literal lb), p, q, hpq, ?_, ?_, ?_, ?_⟩
         · show (single p (.literal la) * single q (.literal lb) :
-            LabelledConfiguration Symbol Pos).positions = {p, q}
+            PlacedLabelledConfiguration Symbol Pos).positions = {p, q}
           rw [positions_mul, positions_single, positions_single, Finset.insert_eq]
         · show (single p (.literal la) * single q (.literal lb) :
-            LabelledConfiguration Symbol Pos).label p = Label.mk (.literal la)
+            PlacedLabelledConfiguration Symbol Pos).label p = Label.mk (.literal la)
           rw [label_mul_of_mem_left (Finset.mem_singleton_self p), label_single]
         · show (single p (.literal la) * single q (.literal lb) :
-            LabelledConfiguration Symbol Pos).label q = Label.mk (.literal lb)
+            PlacedLabelledConfiguration Symbol Pos).label q = Label.mk (.literal lb)
           rw [label_mul_of_mem_right fun h => hpq (Finset.mem_singleton.1 h).symm, label_single]
         · rw [labelledSystem_contract]
           obtain ⟨D, hD⟩ := Option.isSome_iff_exists.1 (contract_single_mul_single_isSome hpq hl)

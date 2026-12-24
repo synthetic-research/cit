@@ -9,10 +9,10 @@ Paper II (Algebra) at main 0e8f3800, Lemma 2.6, *Labels and values* (ALG-007), a
 3.18, *Forgetting the labels* (ALG-024), for the two linear contraction systems of Proposition
 3.17 (ALG-023): stellar resolution, `labelledSystem k Symbol Pos`, and stellar resolution without
 labels, `listSystem k Symbol Pos`. A labelled configuration on positions forgets to the
-configuration of its values on the same positions, `LabelledConfiguration.values`.
+configuration of its values on the same positions, `PlacedLabelledConfiguration.values`.
 
 * **Lemma 2.6** (`labelledSystem_pair_iff`, `labelledSystem_matching_iff` and
-  `LabelledConfiguration.map_values_contract`): a pair of positions is admissible on `B` and
+  `PlacedLabelledConfiguration.map_values_contract`): a pair of positions is admissible on `B` and
   solvable exactly when its two values form a solvable pair on `B`; the solvable matchings on `B` of
   a labelled configuration and of its values are the same sets of pairs, with
   `Forget(K/M) = Forget(K)/M`. One direction is (W1): an instance has the sign and the symbol of
@@ -46,7 +46,8 @@ The package declarations used are `IsPair`, `IsMatching`, `pairSupport` and `mem
 `rep`, `classOf_rep`, `classOf_eq_classOf_iff`, `classOf_smul`, `exists_classOf_eq`,
 `classOf_mul_classOf`, `classOf_one`, `ClassAlgebra`, `toClassAlgebra` and `toClassAlgebra_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `classContraction` and
-`classContraction_single` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`);
+`classContraction_single`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`);
 `fusionBracket` (`TranscendentalSyntaxMathlib/ContractionSystems/OrderTwoOperators.lean`);
 `coefficientwise` and `coeff_coefficientwise`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); `Complementary`,
@@ -56,9 +57,10 @@ The package declarations used are `IsPair`, `IsMatching`, `pairSupport` and `mem
 `PlacedConfiguration.ind`, `PlacedConfiguration.typ` and `PlacedConfiguration.typ_mk_of_mem`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`); `listSystem`,
 `listSystem_contract`, `listSystem_natural`, `optionSingle`, `optionSingle_map` and
-`contract_isSome` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean`);
+`contract_isSome`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean`);
 the labelled configurations on positions
-(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledConfiguration.lean`);
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedLabelledConfiguration.lean`);
 `labelledSystem`, `labelledSystem_contract` and `labelledSystem_natural`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean`); and
 `Item.head` and `Item.arg` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`).
@@ -169,22 +171,22 @@ theorem LabelledBy.complementary_of_contract_isSome {V : PlacedConfiguration Sym
 
 end PlacedConfiguration
 
-namespace LabelledConfiguration
+namespace PlacedLabelledConfiguration
 
-theorem typ_values {C : LabelledConfiguration Symbol Pos} {p : Pos} (hp : p ∈ C.positions) :
+theorem typ_values {C : PlacedLabelledConfiguration Symbol Pos} {p : Pos} (hp : p ∈ C.positions) :
     C.values.typ p = (C.label p).head :=
   C.labelledBy.typ_eq hp
 
-theorem contract_isSome_iff {C : LabelledConfiguration Symbol Pos} {N : Finset (Sym2 Pos)} :
+theorem contract_isSome_iff {C : PlacedLabelledConfiguration Symbol Pos} {N : Finset (Sym2 Pos)} :
     (C.contract N).isSome ↔ (C.values.contract N).isSome := by
   rw [← map_values_contract, Option.isSome_map]
 
-end LabelledConfiguration
+end PlacedLabelledConfiguration
 
-open LabelledConfiguration
+open PlacedLabelledConfiguration
 
 /-- A pair of complementary labels is a pair of the values. -/
-theorem listSystem_isPair_of_labelledSystem_isPair {C : LabelledConfiguration Symbol Pos}
+theorem listSystem_isPair_of_labelledSystem_isPair {C : PlacedLabelledConfiguration Symbol Pos}
     {P : Sym2 Pos} (h : (labelledSystem k Symbol Pos).IsPair C P) :
     (listSystem k Symbol Pos).IsPair C.values P :=
   ⟨h.1, h.2.1, fun p hp q hq hpq => by
@@ -193,7 +195,7 @@ theorem listSystem_isPair_of_labelledSystem_isPair {C : LabelledConfiguration Sy
     exact Label.Complementary.head (h.2.2 p hp q hq hpq)⟩
 
 /-- A pair of the values that can be contracted is a pair of complementary labels. -/
-theorem labelledSystem_isPair_of_listSystem_isPair {C : LabelledConfiguration Symbol Pos}
+theorem labelledSystem_isPair_of_listSystem_isPair {C : PlacedLabelledConfiguration Symbol Pos}
     {P : Sym2 Pos} (h : (listSystem k Symbol Pos).IsPair C.values P)
     (hs : (C.values.contract {P}).isSome) : (labelledSystem k Symbol Pos).IsPair C P :=
   ⟨h.1, h.2.1, fun p hp q hq hpq => by
@@ -203,7 +205,7 @@ theorem labelledSystem_isPair_of_listSystem_isPair {C : LabelledConfiguration Sy
       (h.2.2 p hp q hq hpq) hs⟩
 
 /-- A pair of complementary labels is on `B` exactly when it is on `B` as a pair of the values. -/
-theorem labelledSystem_edgeOn_iff {C : LabelledConfiguration Symbol Pos} {P : Sym2 Pos}
+theorem labelledSystem_edgeOn_iff {C : PlacedLabelledConfiguration Symbol Pos} {P : Sym2 Pos}
     (h : (labelledSystem k Symbol Pos).IsPair C P) {B : Set Symbol} :
     (labelledSystem k Symbol Pos).EdgeOn B ((labelledSystem k Symbol Pos).edge C P) ↔
       (listSystem k Symbol Pos).EdgeOn B ((listSystem k Symbol Pos).edge C.values P) := by
@@ -219,7 +221,7 @@ theorem labelledSystem_edgeOn_iff {C : LabelledConfiguration Symbol Pos} {P : Sy
 /-- **Lemma 2.6, one pair** (Paper II at main 0e8f3800, ALG-007): a pair of positions of a
 labelled configuration is admissible on `B` and solvable exactly when its two values form a
 solvable pair on `B`. -/
-theorem labelledSystem_pair_iff {C : LabelledConfiguration Symbol Pos} {P : Sym2 Pos}
+theorem labelledSystem_pair_iff {C : PlacedLabelledConfiguration Symbol Pos} {P : Sym2 Pos}
     {B : Set Symbol} :
     ((labelledSystem k Symbol Pos).IsPair C P ∧
         (labelledSystem k Symbol Pos).EdgeOn B ((labelledSystem k Symbol Pos).edge C P) ∧
@@ -237,8 +239,8 @@ theorem labelledSystem_pair_iff {C : LabelledConfiguration Symbol Pos} {P : Sym2
 
 /-- **Lemma 2.6, matchings** (Paper II at main 0e8f3800, ALG-007): the solvable matchings on `B`
 of a labelled configuration and of its values are the same sets of pairs of positions; for each
-of them `Forget(K/M) = Forget(K)/M` (`LabelledConfiguration.map_values_contract`). -/
-theorem labelledSystem_matching_iff {C : LabelledConfiguration Symbol Pos}
+of them `Forget(K/M) = Forget(K)/M` (`PlacedLabelledConfiguration.map_values_contract`). -/
+theorem labelledSystem_matching_iff {C : PlacedLabelledConfiguration Symbol Pos}
     {N : Finset (Sym2 Pos)} {B : Set Symbol} :
     ((labelledSystem k Symbol Pos).IsMatching C N ∧
         (∀ P ∈ N, (labelledSystem k Symbol Pos).EdgeOn B ((labelledSystem k Symbol Pos).edge C P)) ∧
@@ -261,7 +263,7 @@ theorem labelledSystem_matching_iff {C : LabelledConfiguration Symbol Pos}
 
 /-- **Proposition 3.18 on formal combinations** (Paper II at main 0e8f3800, ALG-024): forgetting
 the labels of the configurations takes `D_B` of stellar resolution to `D_B` without labels. -/
-theorem mapDomain_values_contraction (B : Set Symbol) (C : LabelledConfiguration Symbol Pos) :
+theorem mapDomain_values_contraction (B : Set Symbol) (C : PlacedLabelledConfiguration Symbol Pos) :
     Finsupp.mapDomain values
         ((labelledSystem k Symbol Pos).contraction B (Finsupp.single C 1)) =
       (listSystem k Symbol Pos).contraction B (Finsupp.single C.values 1) := by
@@ -310,7 +312,7 @@ noncomputable def forgetLabelsClass :
     obtain ⟨C, rfl⟩ : ∃ C, (labelledSystem k Symbol Pos).classOf C = x :=
       ⟨_, (labelledSystem k Symbol Pos).classOf_rep x⟩
     obtain ⟨D, hCD, rfl⟩ := (labelledSystem k Symbol Pos).exists_classOf_eq C y
-    have key : ∀ E : LabelledConfiguration Symbol Pos,
+    have key : ∀ E : PlacedLabelledConfiguration Symbol Pos,
         (listSystem k Symbol Pos).classOf ((labelledSystem k Symbol Pos).rep
           ((labelledSystem k Symbol Pos).classOf E)).values =
           (listSystem k Symbol Pos).classOf E.values := fun E => by
@@ -320,7 +322,7 @@ noncomputable def forgetLabelsClass :
     rw [(labelledSystem k Symbol Pos).classOf_mul_classOf hCD, key, key, key]
     exact ((listSystem k Symbol Pos).classOf_mul_classOf (C := C.values) (D := D.values) hCD).symm
 
-theorem forgetLabelsClass_classOf (C : LabelledConfiguration Symbol Pos) :
+theorem forgetLabelsClass_classOf (C : PlacedLabelledConfiguration Symbol Pos) :
     forgetLabelsClass k Symbol Pos ((labelledSystem k Symbol Pos).classOf C) =
       (listSystem k Symbol Pos).classOf C.values := by
   obtain ⟨π, hπ⟩ := (labelledSystem k Symbol Pos).classOf_eq_classOf_iff.1
@@ -338,13 +340,13 @@ noncomputable def forgetLabels :
     (labelledSystem k Symbol Pos).ClassAlgebra →ₐ[k] (listSystem k Symbol Pos).ClassAlgebra :=
   MonoidAlgebra.mapDomainAlgHom k k (forgetLabelsClass k Symbol Pos)
 
-theorem forgetLabels_single (C : LabelledConfiguration Symbol Pos) (a : k) :
+theorem forgetLabels_single (C : PlacedLabelledConfiguration Symbol Pos) (a : k) :
     forgetLabels k Symbol Pos (MonoidAlgebra.single ((labelledSystem k Symbol Pos).classOf C) a) =
       MonoidAlgebra.single ((listSystem k Symbol Pos).classOf C.values) a := by
   rw [forgetLabels, MonoidAlgebra.mapDomainAlgHom_apply, MonoidAlgebra.mapDomain_single,
     forgetLabelsClass_classOf]
 
-theorem forgetLabels_toClassAlgebra (w : LabelledConfiguration Symbol Pos →₀ k) :
+theorem forgetLabels_toClassAlgebra (w : PlacedLabelledConfiguration Symbol Pos →₀ k) :
     forgetLabels k Symbol Pos ((labelledSystem k Symbol Pos).toClassAlgebra w) =
       (listSystem k Symbol Pos).toClassAlgebra (Finsupp.mapDomain values w) := by
   induction w using Finsupp.induction_linear with

@@ -19,15 +19,17 @@ and configurations are those of Definition 2.2 (ALG-003). Positions are taken in
   "Complementary literals" (`Literal.Complementary`). `Label.IsInstance e a`: the value `e` is an
   instance of the label `a`, condition (W1). Complementarity descends from instances
   (`Item.Complementary.of_isInstance`), Fact 2.4(1) (ALG-005).
-* `LabelledConfiguration`: a labelled configuration on positions, given by the configuration of its
-  values (`PlacedConfiguration`, the values up to one renaming) and a label at each position, the
-  label `Label.off` off the positions, with every value an instance of its label
+* `PlacedLabelledConfiguration`: a labelled configuration on positions, given by the configuration
+  of its values (`PlacedConfiguration`, the values up to one renaming) and a label at each
+  position, the label `Label.off` off the positions, with every value an instance of its label
   (`PlacedConfiguration.LabelledBy`). These are the labelled lists on positions up to variants
-  fixing positions: a list of labelled expressions on positions (`LabelledList`) gives one
-  (`LabelledList.toConfiguration`), every labelled configuration comes from one
-  (`LabelledList.exists_toConfiguration_eq`), and two give the same exactly when one renaming of
-  the values and a renaming of each label carry one onto the other
-  (`LabelledList.toConfiguration_eq_iff`).
+  fixing positions: a list of labelled expressions on positions (`PlacedLabelledList`) gives one
+  (`PlacedLabelledList.toConfiguration`), every labelled configuration comes from one
+  (`PlacedLabelledList.exists_toConfiguration_eq`), and two give the same exactly when one
+  renaming of the values and a renaming of each label carry one onto the other
+  (`PlacedLabelledList.toConfiguration_eq_iff`). The labelled configurations without positions,
+  the classes of these under the permutations of `Pos`, are `LabelledConfiguration`
+  (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledConfiguration.lean`).
 * The permutations of `Pos` act by moving the values and the labels; the product puts the values
   side by side after renaming apart and keeps the labels (`mul_values`, `mul_label`), with unit
   the configuration on no position. With `positions_smul`, `label_smul`, `smul_eq_self`,
@@ -344,9 +346,9 @@ end PlacedConfiguration
 ALG-003, and Proposition 3.17(1), ALG-023): the configuration of its values, a list on positions up
 to one renaming, with a label at each position, `Label.off` off the positions, such that every
 value is an instance of its label (W1). It is a labelled list on positions up to variants fixing
-positions (`LabelledList.toConfiguration_eq_iff`). -/
+positions (`PlacedLabelledList.toConfiguration_eq_iff`). -/
 @[ext]
-structure LabelledConfiguration (Symbol : Type u) (Pos : Type v) where
+structure PlacedLabelledConfiguration (Symbol : Type u) (Pos : Type v) where
   /-- The configuration of the values. -/
   values : PlacedConfiguration Symbol Pos
   /-- The label at each position. -/
@@ -354,40 +356,41 @@ structure LabelledConfiguration (Symbol : Type u) (Pos : Type v) where
   label_eq_off : ∀ p ∉ values.positions, label p = Label.off
   labelledBy : values.LabelledBy label
 
-namespace LabelledConfiguration
+namespace PlacedLabelledConfiguration
 
 variable {Pos : Type v}
 
 /-- The positions of a labelled configuration: its occurrences. -/
-def positions (C : LabelledConfiguration Symbol Pos) : Finset Pos := C.values.positions
+def positions (C : PlacedLabelledConfiguration Symbol Pos) : Finset Pos := C.values.positions
 
 /-! ### Transport -/
 
 /-- Permutations of `Pos` transport labelled configurations, values and labels together. -/
-instance : MulAction (Equiv.Perm Pos) (LabelledConfiguration Symbol Pos) where
+instance : MulAction (Equiv.Perm Pos) (PlacedLabelledConfiguration Symbol Pos) where
   smul π C := ⟨π • C.values, fun p => C.label (π.symm p), fun p hp => C.label_eq_off _ fun h =>
       hp (by rw [PlacedConfiguration.positions_smul]; exact Finset.mem_map_equiv.2 h),
     C.labelledBy.smul π⟩
-  one_smul C := LabelledConfiguration.ext (one_smul _ C.values) rfl
-  mul_smul π π' C := LabelledConfiguration.ext (mul_smul π π' C.values) rfl
+  one_smul C := PlacedLabelledConfiguration.ext (one_smul _ C.values) rfl
+  mul_smul π π' C := PlacedLabelledConfiguration.ext (mul_smul π π' C.values) rfl
 
-@[simp] theorem smul_values (π : Equiv.Perm Pos) (C : LabelledConfiguration Symbol Pos) :
+@[simp] theorem smul_values (π : Equiv.Perm Pos) (C : PlacedLabelledConfiguration Symbol Pos) :
     (π • C).values = π • C.values := rfl
 
-@[simp] theorem smul_label (π : Equiv.Perm Pos) (C : LabelledConfiguration Symbol Pos) (p : Pos) :
+@[simp] theorem smul_label (π : Equiv.Perm Pos) (C : PlacedLabelledConfiguration Symbol Pos)
+    (p : Pos) :
     (π • C).label p = C.label (π.symm p) := rfl
 
-theorem positions_smul (π : Equiv.Perm Pos) (C : LabelledConfiguration Symbol Pos) :
+theorem positions_smul (π : Equiv.Perm Pos) (C : PlacedLabelledConfiguration Symbol Pos) :
     (π • C).positions = C.positions.map π.toEmbedding :=
   PlacedConfiguration.positions_smul π C.values
 
-theorem label_smul (π : Equiv.Perm Pos) (C : LabelledConfiguration Symbol Pos) (p : Pos) :
+theorem label_smul (π : Equiv.Perm Pos) (C : PlacedLabelledConfiguration Symbol Pos) (p : Pos) :
     (π • C).label (π p) = C.label p := by
   rw [smul_label, Equiv.symm_apply_apply]
 
-theorem smul_eq_self {π : Equiv.Perm Pos} {C : LabelledConfiguration Symbol Pos}
+theorem smul_eq_self {π : Equiv.Perm Pos} {C : PlacedLabelledConfiguration Symbol Pos}
     (h : ∀ p ∈ C.positions, π p = p) : π • C = C := by
-  refine LabelledConfiguration.ext (PlacedConfiguration.smul_eq_self h) (funext fun p => ?_)
+  refine PlacedLabelledConfiguration.ext (PlacedConfiguration.smul_eq_self h) (funext fun p => ?_)
   rw [smul_label]
   by_cases hp : p ∈ C.positions
   · have hfix : π.symm p = p := by
@@ -403,15 +406,16 @@ theorem smul_eq_self {π : Equiv.Perm Pos} {C : LabelledConfiguration Symbol Pos
 /-! ### The product -/
 
 /-- The configuration on no position, the unit of the product. -/
-instance : One (LabelledConfiguration Symbol Pos) :=
+instance : One (PlacedLabelledConfiguration Symbol Pos) :=
   ⟨⟨1, fun _ => Label.off, fun _ _ => rfl, PlacedConfiguration.labelledBy_one _⟩⟩
 
-@[simp] theorem one_values : (1 : LabelledConfiguration Symbol Pos).values = 1 := rfl
+@[simp] theorem one_values : (1 : PlacedLabelledConfiguration Symbol Pos).values = 1 := rfl
 
-@[simp] theorem one_label (p : Pos) : (1 : LabelledConfiguration Symbol Pos).label p = Label.off :=
+@[simp] theorem one_label (p : Pos) :
+    (1 : PlacedLabelledConfiguration Symbol Pos).label p = Label.off :=
   rfl
 
-theorem positions_one : (1 : LabelledConfiguration Symbol Pos).positions = ∅ := rfl
+theorem positions_one : (1 : PlacedLabelledConfiguration Symbol Pos).positions = ∅ := rfl
 
 variable [DecidableEq Pos]
 
@@ -419,40 +423,40 @@ variable [DecidableEq Pos]
 ALG-003): the values side by side after renaming apart, and the labels kept. On labelled
 configurations with disjoint positions it is Paper II's product; on others the first factor
 wins. -/
-instance : Mul (LabelledConfiguration Symbol Pos) where
+instance : Mul (PlacedLabelledConfiguration Symbol Pos) where
   mul C C' := ⟨C.values * C'.values,
     fun p => if p ∈ C.values.positions then C.label p else C'.label p, fun p hp => by
       rw [PlacedConfiguration.positions_mul, Finset.mem_union, not_or] at hp
       rw [ite_eq_right hp.1, C'.label_eq_off _ hp.2],
     C.labelledBy.mul C'.labelledBy⟩
 
-@[simp] theorem mul_values (C C' : LabelledConfiguration Symbol Pos) :
+@[simp] theorem mul_values (C C' : PlacedLabelledConfiguration Symbol Pos) :
     (C * C').values = C.values * C'.values := rfl
 
-theorem mul_label (C C' : LabelledConfiguration Symbol Pos) (p : Pos) :
+theorem mul_label (C C' : PlacedLabelledConfiguration Symbol Pos) (p : Pos) :
     (C * C').label p = if p ∈ C.positions then C.label p else C'.label p := rfl
 
-theorem positions_mul (C C' : LabelledConfiguration Symbol Pos) :
+theorem positions_mul (C C' : PlacedLabelledConfiguration Symbol Pos) :
     (C * C').positions = C.positions ∪ C'.positions :=
   PlacedConfiguration.positions_mul C.values C'.values
 
-theorem label_mul_of_mem_left {C C' : LabelledConfiguration Symbol Pos} {p : Pos}
+theorem label_mul_of_mem_left {C C' : PlacedLabelledConfiguration Symbol Pos} {p : Pos}
     (hp : p ∈ C.positions) : (C * C').label p = C.label p := by
   rw [mul_label, ite_eq_left hp]
 
-theorem label_mul_of_mem_right {C C' : LabelledConfiguration Symbol Pos} {p : Pos}
+theorem label_mul_of_mem_right {C C' : PlacedLabelledConfiguration Symbol Pos} {p : Pos}
     (hp : p ∉ C.positions) : (C * C').label p = C'.label p := by
   rw [mul_label, ite_eq_right hp]
 
-theorem smul_mul (π : Equiv.Perm Pos) (C C' : LabelledConfiguration Symbol Pos) :
+theorem smul_mul (π : Equiv.Perm Pos) (C C' : PlacedLabelledConfiguration Symbol Pos) :
     π • (C * C') = π • C * π • C' := by
-  refine LabelledConfiguration.ext (PlacedConfiguration.smul_mul π C.values C'.values)
+  refine PlacedLabelledConfiguration.ext (PlacedConfiguration.smul_mul π C.values C'.values)
     (funext fun p => ?_)
   simp only [smul_label, mul_label, positions_smul, Finset.mem_map_equiv]
 
-theorem mul_comm_of_disjoint {C C' : LabelledConfiguration Symbol Pos}
+theorem mul_comm_of_disjoint {C C' : PlacedLabelledConfiguration Symbol Pos}
     (h : Disjoint C.positions C'.positions) : C * C' = C' * C := by
-  refine LabelledConfiguration.ext (PlacedConfiguration.mul_comm_of_disjoint h)
+  refine PlacedLabelledConfiguration.ext (PlacedConfiguration.mul_comm_of_disjoint h)
     (funext fun p => ?_)
   rw [mul_label, mul_label]
   by_cases hp : p ∈ C.positions
@@ -462,30 +466,31 @@ theorem mul_comm_of_disjoint {C C' : LabelledConfiguration Symbol Pos}
     · rw [ite_eq_left hp']
     · rw [ite_eq_right hp', C.label_eq_off _ hp, C'.label_eq_off _ hp']
 
-theorem mul_assoc (C C' C'' : LabelledConfiguration Symbol Pos) :
+theorem mul_assoc (C C' C'' : PlacedLabelledConfiguration Symbol Pos) :
     C * C' * C'' = C * (C' * C'') := by
-  refine LabelledConfiguration.ext (PlacedConfiguration.mul_assoc C.values C'.values C''.values)
+  refine PlacedLabelledConfiguration.ext
+    (PlacedConfiguration.mul_assoc C.values C'.values C''.values)
     (funext fun p => ?_)
   simp only [mul_label, positions_mul, Finset.mem_union]
   by_cases hp : p ∈ C.positions
   · simp only [hp, true_or, ↓reduceIte]
   · by_cases hp' : p ∈ C'.positions <;> simp [hp, hp']
 
-theorem one_mul (C : LabelledConfiguration Symbol Pos) : 1 * C = C :=
-  LabelledConfiguration.ext (PlacedConfiguration.one_mul C.values) (funext fun p => by
+theorem one_mul (C : PlacedLabelledConfiguration Symbol Pos) : 1 * C = C :=
+  PlacedLabelledConfiguration.ext (PlacedConfiguration.one_mul C.values) (funext fun p => by
     rw [mul_label, positions_one, ite_eq_right (Finset.notMem_empty p)])
 
 /-! ### Contraction -/
 
 /-- The residual of a contraction of the values of `C`: the values `D`, with the labels of `C`
 kept at the positions of `D`. -/
-def residual (C : LabelledConfiguration Symbol Pos) (D : PlacedConfiguration Symbol Pos)
-    (hD : ∃ N, C.values.contract N = some D) : LabelledConfiguration Symbol Pos :=
+def residual (C : PlacedLabelledConfiguration Symbol Pos) (D : PlacedConfiguration Symbol Pos)
+    (hD : ∃ N, C.values.contract N = some D) : PlacedLabelledConfiguration Symbol Pos :=
   ⟨D, fun p => if p ∈ D.positions then C.label p else Label.off, fun _ hp => ite_eq_right hp, by
     obtain ⟨N, hN⟩ := hD
     exact (C.labelledBy.of_contract hN).congr fun p hp => (ite_eq_left hp).symm⟩
 
-theorem residual_congr (C : LabelledConfiguration Symbol Pos)
+theorem residual_congr (C : PlacedLabelledConfiguration Symbol Pos)
     {D D' : PlacedConfiguration Symbol Pos}
     (hD : ∃ N, C.values.contract N = some D) (hD' : ∃ N, C.values.contract N = some D')
     (h : D = D') : C.residual D hD = C.residual D' hD' := by
@@ -498,19 +503,21 @@ when the values contract along the pairs (`PlacedConfiguration.contract`: the pa
 positions and their equations have a unifier, and then a principal unifier is applied to the
 values), the labelled configuration of the positions outside the pairs, with the values contracted
 and the labels kept; otherwise nothing. -/
-noncomputable def contract (C : LabelledConfiguration Symbol Pos) (N : Finset (Sym2 Pos)) :
-    Option (LabelledConfiguration Symbol Pos) :=
+noncomputable def contract (C : PlacedLabelledConfiguration Symbol Pos) (N : Finset (Sym2 Pos)) :
+    Option (PlacedLabelledConfiguration Symbol Pos) :=
   if h : ∃ D, C.values.contract N = some D then some (C.residual h.choose ⟨N, h.choose_spec⟩)
   else none
 
-theorem contract_of_values_eq_some {C : LabelledConfiguration Symbol Pos} {N : Finset (Sym2 Pos)}
+theorem contract_of_values_eq_some {C : PlacedLabelledConfiguration Symbol Pos}
+    {N : Finset (Sym2 Pos)}
     {D : PlacedConfiguration Symbol Pos} (hD : C.values.contract N = some D) :
     C.contract N = some (C.residual D ⟨N, hD⟩) := by
   have h : ∃ D, C.values.contract N = some D := ⟨D, hD⟩
   rw [contract, dite_eq_left h]
   exact congrArg some (C.residual_congr _ _ (Option.some.inj (h.choose_spec.symm.trans hD)))
 
-theorem contract_of_values_eq_none {C : LabelledConfiguration Symbol Pos} {N : Finset (Sym2 Pos)}
+theorem contract_of_values_eq_none {C : PlacedLabelledConfiguration Symbol Pos}
+    {N : Finset (Sym2 Pos)}
     (h : C.values.contract N = none) : C.contract N = none := by
   rw [contract, dite_eq_right]
   rintro ⟨D, hD⟩
@@ -518,7 +525,7 @@ theorem contract_of_values_eq_none {C : LabelledConfiguration Symbol Pos} {N : F
   exact (Option.some_ne_none D) hD.symm
 
 /-- The values of a contraction are the contraction of the values. -/
-theorem map_values_contract (C : LabelledConfiguration Symbol Pos) (N : Finset (Sym2 Pos)) :
+theorem map_values_contract (C : PlacedLabelledConfiguration Symbol Pos) (N : Finset (Sym2 Pos)) :
     (C.contract N).map values = C.values.contract N := by
   cases h : C.values.contract N with
   | none => rw [contract_of_values_eq_none h, Option.map_none]
@@ -526,7 +533,7 @@ theorem map_values_contract (C : LabelledConfiguration Symbol Pos) (N : Finset (
     rw [contract_of_values_eq_some h]
     rfl
 
-theorem eq_residual_of_contract_eq_some {C E : LabelledConfiguration Symbol Pos}
+theorem eq_residual_of_contract_eq_some {C E : PlacedLabelledConfiguration Symbol Pos}
     {N : Finset (Sym2 Pos)} (h : C.contract N = some E) :
     ∃ hE : C.values.contract N = some E.values, E = C.residual E.values ⟨N, hE⟩ := by
   have hE : C.values.contract N = some E.values := by
@@ -534,7 +541,7 @@ theorem eq_residual_of_contract_eq_some {C E : LabelledConfiguration Symbol Pos}
   exact ⟨hE, Option.some.inj (h.symm.trans (contract_of_values_eq_some hE))⟩
 
 /-- The positions of a contraction are those outside the pairs. -/
-theorem positions_of_contract_eq_some {C E : LabelledConfiguration Symbol Pos}
+theorem positions_of_contract_eq_some {C E : PlacedLabelledConfiguration Symbol Pos}
     {N : Finset (Sym2 Pos)} (h : C.contract N = some E) :
     E.positions = C.positions \ pairSupport N := by
   obtain ⟨hE, -⟩ := eq_residual_of_contract_eq_some h
@@ -542,7 +549,7 @@ theorem positions_of_contract_eq_some {C E : LabelledConfiguration Symbol Pos}
 
 /-- **(C1)** for labelled configurations (Paper II at main 0e8f3800, Proposition 3.17(1),
 ALG-023): a contraction keeps the labels. -/
-theorem label_of_contract_eq_some {C E : LabelledConfiguration Symbol Pos}
+theorem label_of_contract_eq_some {C E : PlacedLabelledConfiguration Symbol Pos}
     {N : Finset (Sym2 Pos)} (h : C.contract N = some E) {p : Pos} (hp : p ∈ E.positions) :
     E.label p = C.label p := by
   obtain ⟨hE, hEq⟩ := eq_residual_of_contract_eq_some h
@@ -550,7 +557,7 @@ theorem label_of_contract_eq_some {C E : LabelledConfiguration Symbol Pos}
   exact ite_eq_left hp
 
 /-- **(C2)** for labelled configurations: `(π • C)/(πN) = π • (C/N)`, for every set of pairs. -/
-theorem contract_smul (π : Equiv.Perm Pos) (C : LabelledConfiguration Symbol Pos)
+theorem contract_smul (π : Equiv.Perm Pos) (C : PlacedLabelledConfiguration Symbol Pos)
     (N : Finset (Sym2 Pos)) :
     (π • C).contract (N.image (Sym2.map π)) = (C.contract N).map (π • ·) := by
   have hv := PlacedConfiguration.contract_smul π C.values N
@@ -561,13 +568,13 @@ theorem contract_smul (π : Equiv.Perm Pos) (C : LabelledConfiguration Symbol Po
   | some D =>
     rw [hD, Option.map_some] at hv
     rw [contract_of_values_eq_some hv, contract_of_values_eq_some hD, Option.map_some]
-    refine congrArg some (LabelledConfiguration.ext rfl (funext fun p => ?_))
+    refine congrArg some (PlacedLabelledConfiguration.ext rfl (funext fun p => ?_))
     simp only [residual, smul_label, PlacedConfiguration.positions_smul,
       Finset.mem_map_equiv]
 
 /-- **(C3)** for labelled configurations: `(C C')/N = (C/N) C'` for every set of pairs `N` in the
 positions of `C`, when `C` and `C'` have disjoint positions. -/
-theorem contract_mul {C C' : LabelledConfiguration Symbol Pos} {N : Finset (Sym2 Pos)}
+theorem contract_mul {C C' : PlacedLabelledConfiguration Symbol Pos} {N : Finset (Sym2 Pos)}
     (hd : Disjoint C.positions C'.positions) (hN : pairSupport N ⊆ C.positions) :
     (C * C').contract N = (C.contract N).map (· * C') := by
   have hv := PlacedConfiguration.contract_mul hd hN
@@ -579,7 +586,7 @@ theorem contract_mul {C C' : LabelledConfiguration Symbol Pos} {N : Finset (Sym2
     rw [hD, Option.map_some] at hv
     rw [contract_of_values_eq_some (C := C * C') hv, contract_of_values_eq_some hD,
       Option.map_some]
-    refine congrArg some (LabelledConfiguration.ext rfl (funext fun p => ?_))
+    refine congrArg some (PlacedLabelledConfiguration.ext rfl (funext fun p => ?_))
     have hDpos : D.positions = C.positions \ pairSupport N :=
       PlacedConfiguration.positions_of_contract_eq_some hD
     simp only [residual, mul_label, positions, PlacedConfiguration.positions_mul, hDpos,
@@ -594,16 +601,16 @@ theorem contract_mul {C C' : LabelledConfiguration Symbol Pos} {N : Finset (Sym2
       · simp [hp, hp', C'.label_eq_off]
 
 /-- **(C4)**, first part, for labelled configurations: `C/∅ = C`. -/
-theorem contract_empty (C : LabelledConfiguration Symbol Pos) : C.contract ∅ = some C := by
+theorem contract_empty (C : PlacedLabelledConfiguration Symbol Pos) : C.contract ∅ = some C := by
   rw [contract_of_values_eq_some (PlacedConfiguration.contract_empty C.values)]
-  refine congrArg some (LabelledConfiguration.ext rfl (funext fun p => ?_))
+  refine congrArg some (PlacedLabelledConfiguration.ext rfl (funext fun p => ?_))
   by_cases hp : p ∈ C.values.positions
   · exact ite_eq_left hp
   · exact (ite_eq_right hp).trans (C.label_eq_off p hp).symm
 
 /-- **(C4)**, second part, for labelled configurations: `C/(N ∪ N') = (C/N)/N'` for all sets of
 pairs `N` and `N'` whose positions are disjoint. -/
-theorem contract_union (C : LabelledConfiguration Symbol Pos) {N N' : Finset (Sym2 Pos)}
+theorem contract_union (C : PlacedLabelledConfiguration Symbol Pos) {N N' : Finset (Sym2 Pos)}
     (h : Disjoint (pairSupport N) (pairSupport N')) :
     C.contract (N ∪ N') = (C.contract N).bind fun D => D.contract N' := by
   have hv := PlacedConfiguration.contract_union C.values h
@@ -621,7 +628,7 @@ theorem contract_union (C : LabelledConfiguration Symbol Pos) {N N' : Finset (Sy
     | some E =>
       rw [hE] at hv
       rw [contract_of_values_eq_some hv, contract_of_values_eq_some (C := C.residual D ⟨N, hD⟩) hE]
-      refine congrArg some (LabelledConfiguration.ext rfl (funext fun p => ?_))
+      refine congrArg some (PlacedLabelledConfiguration.ext rfl (funext fun p => ?_))
       have hEpos : E.positions = D.positions \ pairSupport N' :=
         PlacedConfiguration.positions_of_contract_eq_some hE
       simp only [residual]
@@ -630,34 +637,34 @@ theorem contract_union (C : LabelledConfiguration Symbol Pos) {N N' : Finset (Sy
         simp [hp, hpD]
       · simp [hp]
 
-end LabelledConfiguration
+end PlacedLabelledConfiguration
 
 /-! ## Labelled lists on positions -/
 
 /-- A *labelled list on positions* (Paper II at main 0e8f3800, Definition 2.2, ALG-003): a finite
 set of positions with a labelled expression at each, a value and a label, the value an instance of
 the label (W1). The values share their variables; each label has variables of its own. -/
-structure LabelledList (Symbol : Type u) (Pos : Type v) where
+structure PlacedLabelledList (Symbol : Type u) (Pos : Type v) where
   /-- The values, on the positions. -/
   values : PlacedList Symbol Pos
   /-- The label at each position. -/
   label : Pos → Item Symbol
   isInstance : ∀ p ∈ values.positions, Item.IsInstance (values.item p) (label p)
 
-namespace LabelledList
+namespace PlacedLabelledList
 
 variable {Pos : Type v}
 
 /-- Two labelled lists on positions are *variants fixing positions* (Paper II, Definition 2.2):
 they have the same positions, one renaming of the values carries the values of one onto those of
 the other, and a renaming of each label carries it onto the other's label. -/
-def Variant (L L' : LabelledList Symbol Pos) : Prop :=
+def Variant (L L' : PlacedLabelledList Symbol Pos) : Prop :=
   L.values.Variant L'.values ∧ ∀ p ∈ L.values.positions, Item.Renaming (L.label p) (L'.label p)
 
 open Classical in
 /-- The labelled configuration of a labelled list on positions. -/
-noncomputable def toConfiguration (L : LabelledList Symbol Pos) :
-    LabelledConfiguration Symbol Pos :=
+noncomputable def toConfiguration (L : PlacedLabelledList Symbol Pos) :
+    PlacedLabelledConfiguration Symbol Pos :=
   ⟨PlacedConfiguration.mk L.values,
     fun p => if p ∈ L.values.positions then Label.mk (L.label p) else Label.off,
     fun p hp => ite_eq_right hp,
@@ -667,20 +674,21 @@ noncomputable def toConfiguration (L : LabelledList Symbol Pos) :
 
 /-- **Labelled configurations are labelled lists up to variants fixing positions** (Paper II at main
 0e8f3800, Proposition 3.17(1), ALG-023). -/
-theorem toConfiguration_eq_iff {L L' : LabelledList Symbol Pos} :
+theorem toConfiguration_eq_iff {L L' : PlacedLabelledList Symbol Pos} :
     L.toConfiguration = L'.toConfiguration ↔ L.Variant L' := by
   constructor
   · intro h
     have hv : PlacedConfiguration.mk L.values = PlacedConfiguration.mk L'.values :=
-      congrArg LabelledConfiguration.values h
+      congrArg PlacedLabelledConfiguration.values h
     have hvar := PlacedConfiguration.mk_eq_mk.1 hv
     refine ⟨hvar, fun p hp => ?_⟩
-    have hl := congrFun (congrArg LabelledConfiguration.label h) p
+    have hl := congrFun (congrArg PlacedLabelledConfiguration.label h) p
     have hp' : p ∈ L'.values.positions := hvar.1 ▸ hp
     simp only [toConfiguration, hp, hp', ↓reduceIte] at hl
     exact Label.mk_eq_mk.1 hl
   · rintro ⟨hvar, hlab⟩
-    refine LabelledConfiguration.ext (PlacedConfiguration.mk_eq_mk.2 hvar) (funext fun p => ?_)
+    refine PlacedLabelledConfiguration.ext (PlacedConfiguration.mk_eq_mk.2 hvar)
+      (funext fun p => ?_)
     by_cases hp : p ∈ L.values.positions
     · have hp' : p ∈ L'.values.positions := hvar.1 ▸ hp
       simp only [toConfiguration, hp, hp', ↓reduceIte]
@@ -689,12 +697,12 @@ theorem toConfiguration_eq_iff {L L' : LabelledList Symbol Pos} :
       simp only [toConfiguration, hp, hp', ↓reduceIte]
 
 /-- Every labelled configuration on positions is that of a labelled list on positions. -/
-theorem exists_toConfiguration_eq (C : LabelledConfiguration Symbol Pos) :
-    ∃ L : LabelledList Symbol Pos, L.toConfiguration = C := by
+theorem exists_toConfiguration_eq (C : PlacedLabelledConfiguration Symbol Pos) :
+    ∃ L : PlacedLabelledList Symbol Pos, L.toConfiguration = C := by
   obtain ⟨V, ℓ, hoff, hW⟩ := C
   induction V using PlacedConfiguration.ind with
   | h L =>
-    refine ⟨⟨L, fun p => (ℓ p).out, fun p hp => ?_⟩, LabelledConfiguration.ext rfl
+    refine ⟨⟨L, fun p => (ℓ p).out, fun p hp => ?_⟩, PlacedLabelledConfiguration.ext rfl
       (funext fun p => ?_)⟩
     · have h := hW p hp
       rw [← Quotient.out_eq (ℓ p)] at h
@@ -705,6 +713,6 @@ theorem exists_toConfiguration_eq (C : LabelledConfiguration Symbol Pos) :
       · simp only [toConfiguration, hp, ↓reduceIte]
         exact (hoff p hp).symm
 
-end LabelledList
+end PlacedLabelledList
 
 end Contraction
