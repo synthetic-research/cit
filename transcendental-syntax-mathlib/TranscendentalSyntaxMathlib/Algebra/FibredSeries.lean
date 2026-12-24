@@ -95,6 +95,18 @@ theorem constantCoeff_series (hn : ∀ y, 1 ≤ X.degree y) :
   rw [h]
   exact finsum_mem_empty
 
+/-- With degrees at least `1`, the series with values in an algebra has no constant term. -/
+theorem constantCoeff_algebraSeries (hn : ∀ y, 1 ≤ X.degree y) :
+    PowerSeries.constantCoeff X.algebraSeries = 0 := by
+  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_algebraSeries]
+  have h : {κ : IsoClasses Y | X.degree κ.out = 0} = ∅ :=
+    Set.eq_empty_of_forall_notMem fun κ hκ => by
+      have := hn κ.out
+      rw [Set.mem_ofPred_eq] at hκ
+      omega
+  rw [h]
+  exact finsum_mem_empty
+
 /-- **Copies with values in an algebra** (Lemma 4.8(1), abstract form, read in `A`): for `X` with
 finite hom-sets and degrees at least `1`, finite in each degree, over a field of characteristic
 `0`, `e^{μ(X)} = μ(Fam(X))` in `A[[z]]`. -/
