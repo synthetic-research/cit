@@ -389,7 +389,7 @@ Each choice comes with a recommendation; the counts are from the census, as uses
    - **Recommended: keep "frame" with the gloss.** It is exact by analogy with the frame of a vector space, an isomorphism from a fixed model. Once IV's frames become "layer", it has one sense.
    - **Alternative:** "identification", which is plainer, but which the papers also use in its ordinary sense.
 6. **Expectation, in Paper II.**
-   - **Recommended: the linking operator E,** keeping the letter. Paper II shows that E is a conditional expectation in the full regime: Section 5, and II Cor 5.13 for stellar resolution under completeness. In the covering regime its witnesses break linearity, and E is only an idempotent with the tower property. It is Gaussian only on ground configurations. Those phrases are kept where they hold.
+   - **Recommended: the linking operator E,** keeping the letter. Paper II shows that E is a conditional expectation in the full regime: Section 5, and II Cor 5.15 for stellar resolution under completeness. In the covering regime its witnesses break linearity, and E is only an idempotent with the tower property. It is Gaussian only on ground configurations. Those phrases are kept where they hold.
    - **Cost:** "expectation" is used II 45 (9), with Lean 68 declaration names.
    - **Alternative:** keep "expectation" with a caveat at its definition.
 7. **Obligations.**
@@ -470,4 +470,4 @@ Checked by hand unless marked as reported.
 - **Two statements that differ:**
   - I Lemma B.5 (STR-215) and III Lemma 2.3 (LOG-003), both titled "Free action": III's bound is per index, and I's adds positions and the ends of links (reported);
   - Paper I's "(L1) Staging" is its "(3) Contextual staging" without a context (reported).
-- **One condition with two names.** "Products realised" (II Thm 5.12(2), #677) and "realisation by fusion" (map §5.1) are the same condition (reported).
+- **One condition with two names.** "Products realised" (II Thm 5.14(2), #677) and "realisation by fusion" (map §5.1) are the same condition (reported).

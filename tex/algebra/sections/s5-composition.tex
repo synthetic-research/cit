@@ -69,12 +69,13 @@ and~\ref{sec:contraction}. A graph on the types records both answers.
 
 \begin{definition}[Contraction graph and regimes]\label{def:graph}
 For a set of symbols $B$, the \emph{contraction graph} $\Graph_B$ has the
-types as vertices, and an edge $\{\ell, \ell'\}$ whenever $\ell$ and
-$\ell'$ are complementary types with their symbol in $B$, a loop when
-$\ell = \ell'$; the \emph{symbol} of the edge is the symbol of its ends.
+types as vertices and the complementary pairs on $B$ as edges, the
+complementary pair $\{\ell\}$ of a type complementary to itself being a
+loop; the \emph{symbol} of an edge is the symbol of the complementary pair.
 For a set of types $L$, $\Graph_B[L]$ is the subgraph induced on $L$.
-Relative to a requirement set $R$, an edge is \emph{forced} when at least
-one of its ends lies in $R$, and \emph{free} when neither does. The set $L$
+Relative to a requirement set $R$, a complementary pair is \emph{forced}
+when at least one of its types lies in $R$, and \emph{free} when neither
+does. The set $L$
 is in
 \begin{itemize}
 \item the \emph{covering regime} for $B$ and $R$ when every edge of
@@ -87,9 +88,10 @@ In stellar resolution, an algebraic programme $(S, R)$ is in a regime on
 $B$ when the labels of $S$ are.
 \end{definition}
 
-The edges of $\Graph_B[L]$ are the pairs on $B$ that types in $L$ can
-form; in stellar resolution the vertices are the labels, and the edges the
-admissible pairs. Figure~\ref{composition:fig-regimes} shows one graph
+The edges of $\Graph_B[L]$ are the complementary pairs on $B$ of types in
+$L$; in stellar resolution the vertices are the labels, and a pair of
+positions is admissible on $B$ exactly when its two labels form an edge.
+Figure~\ref{composition:fig-regimes} shows one graph
 with three requirement sets. The full regime implies the covering regime.
 Both pass to subsets of $B$, since $\Graph_{B'}[L]$ is a subgraph of
 $\Graph_B[L]$ for $B' \subseteq B$, and to subsets of $L$. If $R$ contains
@@ -192,34 +194,45 @@ extension, and not only on its own labels.
 
 What does staging compute when it is not union? It does not fail at
 random: in Example~\ref{composition:twice} the pair of $K$, whose edge is
-free, is contracted once at each stage. Counting, for each symbol, the
-stages that contain it gives an exact law of staging, in every regime.
+free, is contracted once at each stage. One law covers every case: two
+stages are the one stage that \compI\ calls their composite selection, in
+every regime, and counting, for each symbol, the stages that contain it is
+a case of this law.
 
-\begin{definition}[Free pairs and multiplicities]\label{def:multiplicity}
-Fix a requirement set $R$.
+\begin{definition}[Free pairs and multiplicities]%
+\label{def:multiplicity}
+For selections $\sel = (\selm, \selq)$ and $\sel' = (\selm', \selq')$
+(Definition~\ref{def:execution}), the \emph{composite}, first $\sel$ and
+then $\sel'$, is that of \compI\ (Definition ``Selections''),
+$\sel \cdot \sel' := (\selm + [\text{no type in } \selq] \, \selm',
+\selq \cup \selq')$, where a statement in square brackets is $1$ when it
+holds and $0$ otherwise, and the \emph{restriction} $\sel|_L$ to a set of
+types $L$ keeps the marks of the complementary pairs with both types in $L$
+and the required types in $L$. Fix a requirement set $R$.
 \begin{enumerate}
 \item A pair of positions with complementary types, and a link, is
-  \emph{free} or \emph{forced} as the edge that its two types form is, and
-  its \emph{symbol} is the symbol of that edge.
-\item For a set $\Phi$ of edges of the contraction graph $\Graph_{\Sym}$
-  of all symbols, the operator $\D_\Phi$ sends a configuration $C$ to the
-  sum of $\ctr{C}{P}$ over the pairs $P$ of positions of $C$ whose types
-  form an edge in $\Phi$, and extends linearly and coefficientwise. For a
-  set of symbols $B$, $\Dforced_B$ and $\Dfree_B$ are $\D_\Phi$ for the
-  forced and for the free edges of $\Graph_B$, so that
-  $\D_B = \Dforced_B + \Dfree_B$. For a parameter vector
-  $\tau \in \field^{\Sym}$ (Section~\ref{execution:flow}),
-  $\Dfree_\tau := \sum_{f \in \Sym} \tau_f \, \Dfree_{\{f\}}$.
+  \emph{free} or \emph{forced} as the complementary pair it forms is, and
+  its \emph{symbol} is the symbol of that complementary pair.
+\item For a set $\Phi$ of complementary pairs, $\D_\Phi$ is the contraction
+  operator of the marks $1$ on $\Phi$ and $0$ elsewhere. For a set of
+  symbols $B$, $\Dforced_B$ and $\Dfree_B$ are $\D_\Phi$ for the forced and
+  for the free complementary pairs on $B$, so that $\D_B = \Dforced_B +
+  \Dfree_B$. For a parameter vector $\tau \in \field^{\Sym}$
+  (Section~\ref{execution:flow}), $\Dfree_\tau := \sum_{f \in \Sym} \tau_f
+  \, \Dfree_{\{f\}}$.
 \item A \emph{multiplicity} is a function $m \colon \Sym \to \mathbb{N}$,
   with \emph{support} $|m| := \{f : m_f \ne 0\}$, as in \compI\
   (Definition ``Multiplicities''). Multiplicities add pointwise, and a set
   of symbols $B$ is the multiplicity $1_B$, which is $1$ on $B$ and $0$
   elsewhere.
-\item For a parameter vector $\tau$ and a set of symbols $B$, the
-  \emph{forced support},
+\item For a parameter vector $\tau$ and a set of symbols $B$, called the
+  \emph{forced support}, $\sel_R(\tau, B)$ is the selection that requires
+  $R \cap \Types_B$ and marks a forced complementary pair on $f$ with $[f
+  \in B]$ and a free one with $\tau_f$:
   \begin{leftdisplay}
   &\D_{(\tau,B),R} := \Dforced_B + \Dfree_\tau, \qquad
-    \E_{(\tau,B),R}[F] := \cp_{B,R} \, e^{\D_{(\tau,B),R}} F;
+    \E_{(\tau,B),R} := \E_{\sel_R(\tau,B)}
+    = \cp_{B,R} \, e^{\D_{(\tau,B),R}};
   \end{leftdisplay}
   for a multiplicity $m$, $\D_{m,R} := \D_{(m,|m|),R}$ and
   $\E_{m,R} := \E_{(m,|m|),R}$; and $S_m := \log \E_{m,R}[e^S]$ for
@@ -228,11 +241,12 @@ Fix a requirement set $R$.
 \end{enumerate}
 \end{definition}
 
-Like $\E_{B,R}$, the operator $\E_{(\tau,B),R}$ is linear over
+By Proposition~\ref{prop:expectation}, $\E_\sel$ is linear over
 $\field[\![z]\!]$, keeps the degree in $z$ and sends $e^S$ into
 $1 + z\series{\Lam}$, and under (C1) it maps $\series{\Lam_L}$ into itself
-for every set of types $L$ (Appendix~\ref{composition:app-operators}).
-Since $\D_B = \Dforced_B + \Dfree_B$,
+for every set of types $L$ (Appendix~\ref{composition:app-operators}). The
+selection $(B, R)$ is $\sel_R(1_B, B)$, with the mark $1$ on the
+complementary pairs on $B$, and since $\D_B = \Dforced_B + \Dfree_B$,
 \begin{leftdisplay}
 &\E_{1_B,R} = \E_{B,R}, \qquad S_{1_B} = S_B,
 \end{leftdisplay}
@@ -240,40 +254,93 @@ so sets of symbols are the multiplicities $1_B$. The operator $\D_{m,R}$
 contracts a forced pair on $f \in |m|$ with the factor $1$ and a free pair
 on $f$ with the factor $m_f$: on the free pairs it is the operator $\D_m$
 of the contraction flow (Theorem~\ref{thm:flow}), and under completeness,
-where no edge is free, $\D_{m,R} = \D_{|m|}$. Two facts about the
-operators $\D_\Phi$ carry the proofs of this section.
+where no complementary pair is free, $\D_{m,R} = \D_{|m|}$. Two facts about the
+operators $\D_\selm$ carry the proofs of this section.
 
 \begin{lemma}[Contractions selected by labels]\label{lem:selected}
-In a linear contraction system that satisfies (C1) and (C2), let $\Phi$
-and $\Phi'$ be sets of edges of $\Graph_{\Sym}$, $B$ a set of symbols and
-$R$ a requirement set.
+In a linear contraction system that satisfies (C1) and (C2), let $\selm$
+and $\selm'$ be marks in $\field$ on the complementary pairs, and $\selq$ a
+set of types.
 \begin{enumerate}
 \item If the system also satisfies (C4), then
-  $\D_\Phi \D_{\Phi'} = \D_{\Phi'} \D_\Phi$.
-\item $\cp_{B,R} \, \D_\Phi = \D_\Phi \, \cp_{B,R}$ if every edge of
-  $\Phi$ is free or has its symbol outside $B$.
+  $\D_\selm \D_{\selm'} = \D_{\selm'} \D_\selm$.
+\item $\cp_\selq \, \D_\selm = \D_\selm \, \cp_\selq$ if no complementary
+  pair with a nonzero mark has a type in $\selq$.
 \end{enumerate}
 In particular, under (C4), $\D_B$, $\Dforced_B$ and $\Dfree_\tau$ commute
 with each other, for all sets $B$ and parameter vectors $\tau$; and
-$\cp_{B,R}$ commutes with $\Dfree_\tau$, also on the symbols of $B$.
+$\cp_{B,R}$ commutes with $\Dfree_\tau$, also on the symbols of $B$, and
+with $\D_\Phi$ if every complementary pair in $\Phi$ is free or has its
+symbol outside $B$.
 \end{lemma}
-% status: partly Lean: on formal combinations of configurations, with D_Phi
-% the operator Contraction.LinearContractionSystem.selected, (1)
-% Contraction.LinearContractionSystem.weighted_comm and (2)
-% Contraction.LinearContractionSystem.project_weighted_comm; on the
+% status: partly Lean: on formal combinations of configurations, with D_n the
+% operator Contraction.LinearContractionSystem.weighted and D_Phi its case
+% Contraction.LinearContractionSystem.selected, (1)
+% Contraction.LinearContractionSystem.weighted_comm and (2), for Q the set
+% R cap T_B, Contraction.LinearContractionSystem.project_weighted_comm; on the
 % configuration algebra through Contraction.commute_descend,
 % Contraction.LinearContractionSystem.weighted_equivariant and
 % Contraction.LinearContractionSystem.project_equivariant; and the closing
 % sentence through the fields of the operators
 % Contraction.LinearContractionSystem.classOperators, at main d26d58cd; by
-% hand: the series, coefficientwise, proof in the paper
+% hand: (2) for other sets Q, the series, coefficientwise, proof in the paper
 
 Both parts are read pair by pair. By (C1), contracting a pair keeps the
-types of the other positions, so it does not change which later pairs
-$\Phi$ or $\Phi'$ selects; and by (C4), contracting $P$ and then $Q$ is
-contracting $\{P, Q\}$, which gives~(1). A pair selected as in~(2)
-contains no position required on $B$, so contracting it neither creates
+types of the other positions, so it does not change the marks of the
+later pairs; and by (C4), contracting $P$ and then $Q$ is contracting
+$\{P, Q\}$, which gives~(1). A pair with a nonzero mark as in~(2) has no
+position whose type lies in $\selq$, so contracting it neither creates
 nor removes one (Appendix~\ref{composition:app-selected}).
+
+\begin{theorem}[The selection law]\label{thm:selection-law}
+In a linear contraction system that satisfies (C2), let $\sel$ and
+$\sel'$ be selections with marks in $\field$, and $L$ a set of types.
+\begin{enumerate}
+\item If the system satisfies (C1) and (C4), then, on $\series{\Lam}$,
+  \begin{leftdisplay}
+  &\E_{\sel'} \, \E_\sel = \E_{\sel \cdot \sel'}, \qquad
+    \E_{(0, \emptyset)} = \mathrm{id};
+  \end{leftdisplay}
+  and the composite is associative, with the unit $(0, \emptyset)$.
+\item The identity $\E_{\sel'} \E_\sel = \E_{\sel \cdot \sel'}$ holds for
+  all selections exactly when the operators $\D_e$ of the marks $1$ on
+  one complementary pair $e$ and $0$ elsewhere commute with each other, and
+  $\cp_\selq \D_e = \D_e \cp_\selq$ for every set of types $\selq$ and
+  every complementary pair $e$ with no type in $\selq$. The same holds with
+  marks in $\mathbb{N}$.
+\item \emph{Restriction.} Under (C1), $\E_\sel$ maps $\series{\Lam_L}$
+  into itself and depends there only on $\sel|_L$. Under (R),
+  $\E_\sel = \E_{\sel'}$ on $\series{\Lam_L}$ only if
+  $\sel|_L = \sel'|_L$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The composite is forced by the operators: under (R), item~(3) for the set
+of all types makes $\sel \mapsto \E_\sel$ injective, so $\sel \cdot \sel'$
+is the only selection whose expectation is the two stages. It keeps the
+first mark on a complementary pair with a type in $\selq$, whose required
+type the first stage must link, and adds the marks on the other
+complementary pairs, which either stage may link. Neither axiom of~(1) can
+be dropped. Commutative contraction satisfies (C1)--(C3) and not (C4); under
+completeness the selections of $\{\sy a\}$ and of $\{\sy b\}$ compose to that of
+$\{\sy a, \sy b\}$, while the coefficients $2$ and $\frac32$ of
+Proposition~\ref{prop:contraction-commutative} tell the two sides apart.
+In \compI's system where labels become values (Proposition ``Each
+property is needed''(1)), which satisfies (C2)--(C4) and not (C1), let
+$R := \{\sy e^+(\sy a)\}$ and $C := [\sy c^-(x), \sy e^+(x)] \,
+[\sy c^+(\sy a)]$. The selections $(\{\sy e\}, R)$ and $(\{\sy c\}, R)$
+compose to $(\{\sy c, \sy e\}, R)$, but
+\begin{leftdisplay}
+&\E_{\{\sy c\},R} \, \E_{\{\sy e\},R}[C] = C + [\sy e^+(\sy a)], \qquad
+  \E_{\{\sy c, \sy e\},R}[C] = C:
+\end{leftdisplay}
+contraction relabels $\sy e^+(x)$ as $\sy e^+(\sy a)$, which the stage on
+$\sy e$ never saw (Appendix~\ref{composition:app-selection-law}). For a
+unitary system and marks in $\mathbb{N}$, (1) is the cardinality of
+\compI's Theorem ``Staging one configuration''
+(Proposition~\ref{prop:expectation}), and \compI's Theorem
+``Two stages are one marked stage'' is its form for interactions.
 
 \begin{theorem}[Staging adds multiplicities]\label{thm:multiplicities}
 In a linear contraction system that satisfies (C1), (C2) and (C4), let $R$
@@ -303,15 +370,16 @@ support contains $f$, after which no forced pair on $f$ can be formed; a
 free pair requires nothing, and every stage contracts it with its own
 parameter. So on the free pairs the stages add their parameters, as the
 contraction flow does (Theorem~\ref{thm:flow}), and on the forced pairs
-only the first stage acts. The proof turns this into the identity with
-Lemma~\ref{lem:selected}: on the image of the first projection the second
-stage acts as $\Dforced_{B' \setminus B} + \Dfree_{\tau'}$, which commutes
-with the first projection and with the first contraction operator
-(Appendix~\ref{composition:app-thm-multiplicities}). For a unitary system
-and multiplicities, the theorem is the cardinality of \compI's Theorem
-``Staging one configuration'' at the selections of $m$ and $m'$, which
-compose to that of $m + m'$ (\compI, Lemma ``Selections form a
-monoid''(3)).
+only the first stage acts: the selections of the stages compose,
+\begin{leftdisplay}
+&\sel_R(\tau, B) \cdot \sel_R(\tau', B') = \sel_R(\tau + \tau', B \cup B'),
+\end{leftdisplay}
+and the theorem is the selection law (Theorem~\ref{thm:selection-law}(1))
+at these selections (Appendix~\ref{composition:app-thm-multiplicities}).
+For a unitary system and multiplicities, it is the cardinality of
+\compI's Theorem ``Staging one configuration'' at the selections of $m$
+and $m'$, which compose to that of $m + m'$ (\compI, Lemma ``Selections
+form a monoid''(3)).
 
 \paragraph{Why the forced support is a separate parameter.} The support
 of a multiplicity is read off its values, and $|m + m'| = |m| \cup |m'|$
@@ -469,14 +537,12 @@ contraction system''), so there every ``only then'' holds.
 % computed, (3) in check L3 and in the exact-conditions check of Appendix
 % app:checks
 
-On a symbol $f$ outside $\Sym_{\mathrm{free}}$ every edge of
-$\Graph_{\{f\}}[L]$ is forced, so $\Dfree_{\{f\}}$ vanishes on $\Lam_L$,
-and on a symbol outside both sets execution does nothing. Two witnesses
-tell the rest apart. By (R), a free edge on $f$ is the pair $P$ of a
-configuration $C$ on two positions with
-$\E_{m,R}[z C] = z C + m_f \, z \, \ctr{C}{P}$, and a type of $L \cap R$
-on $f$ is the type of a configuration on one position, which $\E_{m,R}$
-kills exactly when $f \in |m|$
+Item~(1) is the selection law restricted to $L$
+(Theorem~\ref{thm:selection-law}(3)): there the selection
+$\sel_R(m, |m|)$ marks a free complementary pair on $f$ with $m_f$ and a
+forced one with $\min(m_f, 1)$, and requires the types of $L \cap R$ on
+$|m|$, so a symbol outside both sets changes nothing, and under (R)
+configurations on one and on two positions tell the rest apart
 (Appendix~\ref{composition:app-staging-monoid}). On one series the action
 may identify more multiplicities, since the values can block the pairs
 that the types allow: in stellar resolution, with distinct constants
@@ -487,11 +553,32 @@ clause is solvable, so $S_m = S$ for every $m$.
 
 \paragraph{Requirements that change.}\label{rem:changing-requirements}
 All of this fixes the requirement set. When it changes from stage to
-stage, Lemma~\ref{lem:selected} still computes the composite, which is
-\compI's composite of selections (Definition ``Selections'';
-Appendix~\ref{composition:app-changing}), but staging need not commute.
-The pair of $K$ in Example~\ref{composition:twice} is free relative to
-$\emptyset$ and forced relative to $\{\sy c^+\}$, and
+stage, the selection law still computes the composite, and its
+restriction gives the exact conditions under which two stages are one.
+
+\begin{corollary}[Two requirement sets]\label{cor:two-requirements}
+In a linear contraction system that satisfies (C1), (C2) and (C4), let $A$
+and $B$ be sets of symbols, $R_1$ and $R_2$ requirement sets and $L$ a set
+of types. Then $\E_{B,R_2} \, \E_{A,R_1} = \E_\sel$ for the composite
+$\sel := (A, R_1) \cdot (B, R_2)$, which marks twice the complementary pairs on
+$A \cap B$ with no type in $R_1$; and
+$\E_{B,R_2} \, \E_{A,R_1} = \E_{A \cup B,R_2}$ on $\series{\Lam_L}$ if
+\begin{description}
+\item[\textup{(a)}] $R_1 \cap \Types_A \cap L \subseteq R_2$ and
+  $R_2 \cap \Types_{A \setminus B} \cap L \subseteq R_1$; and
+\item[\textup{(b)}] $L$ is in the covering regime for $A \cap B$ and
+  $R_1$;
+\end{description}
+under (R), only then.
+\end{corollary}
+% status: by hand, proof in the paper
+
+These are the conditions of \compI's Theorem ``The staging theorem'',
+which proves the groupoid form (Appendix~\ref{composition:app-changing}).
+For $R_1 = R_2$, (a) holds, and the corollary is the tower of
+Corollary~\ref{cor:staging-monoid}(3). Staging need not commute. The pair
+of $K$ in Example~\ref{composition:twice} is free relative to $\emptyset$
+and forced relative to $\{\sy c^+\}$, and
 \begin{leftdisplay}
 &\E_{\{\sy c\},\{\sy c^+\}} \, \E_{\{\sy c\},\emptyset}[z K]
   = 2 z \, \emptyconf, \qquad
@@ -524,13 +611,14 @@ stellar resolution $\ctr{C}{M}$ is $\zs$ unless $M$ is solvable.
 \end{proposition}
 % status: by hand, proof in the paper
 
-The proof is that of Proposition~\ref{prop:matching}, with the factor of
-each pair read on its types, which contraction keeps
-(Appendix~\ref{composition:app-matching}). So $\E_{m,R}$ is the
-expectation $\E_{(m,R)}$ of the selection $(m, R)$ of \compI\
-(Section~\ref{execution:counts}): both sum over the matchings on $|m|$
-that contain every required position, each once for every choice of stage
-marks, and a free pair on $f$ has $m_f$ of them.
+By Definition~\ref{def:multiplicity}(4), $\E_{m,R}$ is the expectation of
+the selection $\sel_R(m, |m|)$, whose marks are $m_f$ on a free
+complementary pair on $f$, $1$ on a forced complementary pair on a symbol
+of $|m|$ and $0$ on the other complementary pairs; so the
+proposition is Proposition~\ref{prop:expectation} for this selection
+(Appendix~\ref{composition:app-matching}). Its marks lie in $\mathbb{N}$,
+and it is the selection $(m, R)$ of~\compI\
+(Section~\ref{execution:counts}).
 
 \begin{corollary}[Staging counts free links]\label{cor:free-links}
 In stellar resolution, let $X$ be a programme finite in each degree, $R$
@@ -552,8 +640,8 @@ links of $\Gamma$ on $A \cap B$.
 % Appendix app:checks, for programmes with trivial groups
 
 \begin{proof}
-By Proposition~\ref{prop:matching-multiplicities},
-$\E_{m,R} = \E_{(m,R)}$. Lemma~\ref{lem:valuation}(3) and~(5), for the
+By Definition~\ref{def:multiplicity}(4), $\E_{m,R} = \E_{(m,R)}$ for the
+selection $(m, R)$ of~\compI. Lemma~\ref{lem:valuation}(3) and~(5), for the
 selection $(m, R)$, give the sum over the classes of the execution of
 $(|m|, R)$, which is $\Int_{|m|,R}(X)$ (\compI, Lemma ``The stellar
 reading''), each with the product of the numbers of marks of its links,
@@ -617,8 +705,9 @@ $\E_B := \E_{B,R}$ and $\Img := \Img_{B,R}$.
   (C1), the identity holds for every $F \in \series{\Lam_L}$ and every
   $G \in \series{\Img \cap \Lam_L}$ when $L$ is in the full regime for $B$
   and $R$; and only then if \emph{products are realised}: every two
-  complementary types are the types of two configurations on one position
-  each, whose product contracts along its pair to a nonzero combination.
+  complementary types, possibly equal, are the types of two configurations
+  on one position each, whose product contracts along its pair to a nonzero
+  combination.
 \end{enumerate}
 Stellar resolution satisfies (C1)--(C4) and (R), and its products are
 realised.
@@ -744,10 +833,11 @@ a fixed requirement set $R$ write $S_B := \log \E_{B,R}[e^S]$, as
 before.
 
 \begin{corollary}[Staging and the module law]\label{cor:series-laws}
-In stellar resolution, fix $R$, and let $L$ be a set of labels, $B$ and
-$B'$ sets of symbols, and $S, T \in z\series{\Lam_L}$.
+In a linear contraction system that satisfies (C1)--(C4), fix $R$, and
+let $L$ be a set of types, $B$ and $B'$ sets of symbols, and
+$S, T \in z\series{\Lam_L}$.
 \begin{enumerate}
-\item If $T$ has no occurrence on $B$, then $(S + T)_B = S_B + T$. If
+\item If $T$ has no position on $B$, then $(S + T)_B = S_B + T$. If
   moreover $L$ is in the covering regime for $B \cap B'$ and $R$, which
   holds whenever $B \cap B' = \emptyset$, then
   \begin{leftdisplay}
@@ -755,28 +845,30 @@ $B'$ sets of symbols, and $S, T \in z\series{\Lam_L}$.
   \end{leftdisplay}
 \item If $L$ is in the full regime for $B$ and $R$, the same two
   identities hold for every $T \in z\series{\Img_{B,R} \cap \Lam_L}$.
-\item The conditions are exact: $(S_B)_{B'} = S_{B \cup B'}$ holds for
-  every $S \in z\series{\Lam_L}$ if and only if $L$ is in the covering
-  regime for $B \cap B'$ and $R$; and $(S + T)_B = S_B + T$ holds for all
-  $S \in z\series{\Lam_L}$ and $T \in z\series{\Img_{B,R} \cap \Lam_L}$ if
-  and only if $L$ is in the full regime for $B$ and $R$.
+\item Under (R), the conditions are exact: $(S_B)_{B'} = S_{B \cup B'}$
+  holds for every $S \in z\series{\Lam_L}$ if and only if $L$ is in the
+  covering regime for $B \cap B'$ and $R$; and, if products are realised,
+  $(S + T)_B = S_B + T$ holds for all $S \in z\series{\Lam_L}$ and
+  $T \in z\series{\Img_{B,R} \cap \Lam_L}$ if and only if $L$ is in the
+  full regime for $B$ and $R$.
 \end{enumerate}
+Stellar resolution satisfies these axioms and conditions, with the labels
+for the types and the occurrences for the positions.
 \end{corollary}
 % status: by hand, proof in the paper; computed, the exact-conditions check
 % of Appendix app:checks
 
-Items~(1) and~(2) are the cardinalities of \compI's Corollary ``Sums'',
-which keeps aside a part with no occurrence on the executed symbols, and
-Theorem ``Exactness'', which makes two stages one in the covering regime;
-Lemma~\ref{lem:valuation}(3) and~(4) turn these equivalences into
-equalities of series (Appendix~\ref{composition:app-series-laws}). The
-algebraic route is one line, in every linear contraction system that
-satisfies (C1)--(C4): $e^{(S + T)_B} = \E_B[e^S e^T] = \E_B[e^S] \, e^T$
-by the module law of Theorem~\ref{thm:classification}(2), and
-$\E_{B \cup B'} = \E_{B'} \E_B$ by
-Corollary~\ref{cor:staging-monoid}(3). For~(3), the witnesses of
-Theorem~\ref{thm:classification} separate the two sides in degree~$1$ and
-in degree~$2$.
+The proof is the algebraic route, in one line:
+$e^{(S + T)_B} = \E_B[e^S e^T] = \E_B[e^S] \, e^T$ by the module law of
+Theorem~\ref{thm:classification}(2), and $\E_{B \cup B'} = \E_{B'} \E_B$
+by Corollary~\ref{cor:staging-monoid}(3); for~(3), the operator
+identities are the coefficients of the series identities in degree~$1$
+and in degree~$2$ (Appendix~\ref{composition:app-series-laws}). In
+stellar resolution, items~(1) and~(2) are the cardinalities of \compI's
+Corollary ``Sums'', which keeps aside a part with no occurrence on the
+executed symbols, and Theorem ``Exactness'', which makes two stages one in
+the covering regime; Lemma~\ref{lem:valuation}(3) and~(4) turn these
+equivalences into equalities of series.
 
 Two consequences hold with no condition at all. A set of symbols on
 which nothing is linked changes nothing, and executions on parts with no symbol
@@ -1024,24 +1116,23 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 
 \begin{proof}
 Let $R := \Req(X) \cup \Req(Y)$, the requirement of $X + Y$ and of
-$X_A + Y$, since execution keeps the requirement. By (P2), a label of $X$
-that is a literal on $A$ lies in $R$ only if it lies in $\Req(X)$; so the
-projections $\cp_{A,\Req(X)}$ and $\cp_{A,R}$ agree on the configurations
-whose labels are labels of $X$, since a projection reads only the
-requirement of the labels present, and $e^{\D_A}$ keeps labels. So, by
-Theorem~\ref{thm:correspondence}, $\mu(X_A) = \log
-\E_{A,R}[e^{\mu(X)}] = \mu(X)_A$, executed relative to $R$. By (P1),
-$\mu(Y)$ has no occurrence on $A$; and by the representation invariant
-$\Req(\labels(X + Y)) \subseteq R$, so the labels of $X + Y$ are in the
-full regime for every set of symbols (Lemma~\ref{lem:regimes-source}(1)),
-in particular in the covering regime for $A \cap B$. So
-Theorem~\ref{thm:correspondence} and Corollary~\ref{cor:series-laws}(1),
-relative to $R$, give
+$X_A + Y$, since execution keeps the requirement, and $R_X := \Req(X)$.
+By Theorem~\ref{thm:correspondence}, and by the module law of
+Theorem~\ref{thm:classification}(2), since by (P1) $\mu(Y)$ has no
+occurrence on $A$,
 \begin{leftdisplay}
-\mu\bigl((X_A + Y)_B\bigr) &= \bigl(\mu(X)_A + \mu(Y)\bigr)_B
-  = \bigl(\mu(X) + \mu(Y)\bigr)_{A \cup B}\\
-&= \mu\bigl((X + Y)_{A \cup B}\bigr).
+e^{\mu((X_A + Y)_B)} &= \E_{B,R}\bigl[\E_{A,R_X}[e^{\mu(X)}] \,
+  e^{\mu(Y)}\bigr] = \E_{B,R} \, \E_{A,R_X}\bigl[e^{\mu(X + Y)}\bigr].
 \end{leftdisplay}
+On the set $L$ of the labels of $X + Y$,
+Corollary~\ref{cor:two-requirements}, for $R_1 = R_X$ and $R_2 = R$, turns
+the right side into $\E_{A \cup B,R}[e^{\mu(X + Y)}]$, which is
+$e^{\mu((X + Y)_{A \cup B})}$. Its conditions hold. By (P1), the labels in
+$L$ on $A$ are labels of $X$, and the representation invariant puts
+$\Req(\labels(X))$ in $R_X$; so both ends of an edge of $\Graph_A[L]$ lie
+in $R_X$ (Lemma~\ref{lem:regimes-source}(1)), which gives~(b). And
+$R_X \subseteq R$, while a label of $X$ on $A \setminus B$ that lies in
+$\Req(Y)$ lies in $R_X$ by (P2), which gives~(a).
 \end{proof}
 
 The proof uses no rigidity and counts no orbits, and it needs neither
@@ -1084,9 +1175,9 @@ The filter is the projection $\cp_{A,R}$ applied to the series of $X_A$,
 so it computes the first stage relative to $R$ from the first stage
 relative to $\Req(X)$ without redoing any unification: the projections
 nest, and a projection is an algebra homomorphism
-(Proposition~\ref{prop:closure}(1)). The proof gives $X$ the requirement
-$R$, which contains $\Req(X)$, so that (P2) holds trivially, and applies
-Theorem~\ref{thm:weighted-staging} (Appendix~\ref{composition:app-filter}).
+(Proposition~\ref{prop:closure}(1)). The proof is that of
+Theorem~\ref{thm:weighted-staging} with the first stage relative to $R$,
+which needs no (P2) (Appendix~\ref{composition:app-filter}).
 An interaction accepted on $A$ relative to $\Req(X)$ is accepted relative
 to $R$ exactly when its residual has no occurrence on $A$ required
 relative to $R$, so the groupoid of $\widetilde{X_A}$ is $\Int_{A,R}(X)$,
@@ -1118,16 +1209,14 @@ For programmes of stellar resolution this is the cardinality of \compI's
 Proposition ``Privacy''(1), which proves the staging under the same
 hypotheses as an equivalence of groupoids over $\Rcat$ that keeps weights
 and degrees; Lemma~\ref{lem:valuation}(4) turns it into the identity. The
-algebra shows why (P2) is needed only on $A \setminus B$. The filter
-removes the classes of $X_A$ with an occurrence whose label $\ell$ is on
-$A$ and lies in $\Req(X) \cup \Req(Y)$, but not in $\Req(X)$. By (P2) on
-$A \setminus B$, the symbol of $\ell$ lies in $A \cap B$, so the second
-stage requires that occurrence, and it can never link it: a partner among
-the labels of $X$ would put $\ell$ in $\Req(X)$, and (P1) leaves none in
-$Y$. So the configurations with such an occurrence form an ideal that the
-second expectation kills,
-and the classes that the filter removes contribute nothing; with
-Corollary~\ref{cor:filter}, this proves the corollary without groupoids
+algebra shows why (P2) is needed only on $A \setminus B$. In
+Corollary~\ref{cor:two-requirements}, for $R_1 = \Req(X)$ and
+$R_2 = \Req(X) \cup \Req(Y)$, condition~(a) asks that the two stages
+together require the labels that the direct execution requires. A label
+on $A \cap B$ that $\Req(Y)$ requires is required again by the second
+stage, whose symbols contain its symbol; on $A \setminus B$ only the first
+stage acts, and (a) is (P2) there. So the proof of
+Theorem~\ref{thm:weighted-staging} gives the corollary without groupoids
 (Appendix~\ref{composition:app-privacy-sharp}). Condition (P2) on
 $A \setminus B$ is not necessary for given $X$ and $Y$, but it is needed
 across the programmes with the same requirements: whenever it fails at a
@@ -1534,8 +1623,9 @@ the algebraic route gives only the weights. It is needed where there is
 no groupoid to count, in linear contraction systems that are not unitary,
 and for identities between operators on all series: the module law with
 its product witness, the monoid of Corollary~\ref{cor:staging-monoid}, and
-the forced supports of Theorem~\ref{thm:multiplicities}, whose parameters
-lie in $\field$.
+the selection law of Theorem~\ref{thm:selection-law} and its instance
+Theorem~\ref{thm:multiplicities}, whose marks and parameters lie in
+$\field$.
 
 \emph{Necessity transfers.} Every algebraic counterexample is a structural
 one, by Lemma~\ref{lem:valuation}(4); the converse fails, since
@@ -1544,10 +1634,11 @@ counts. In Example~\ref{composition:twice}, the two-stage execution has two
 classes over $\emptyconf$, with the link formed in the first stage or in
 the second, where the direct execution has one; \compI's Corollary ``Two
 stages'' is the groupoid form of the factor $2^k$ of
-Corollary~\ref{cor:free-links}. So for one requirement set the structural
-and the algebraic conditions for staging coincide, and the module law for
-a part with no occurrence on the executed symbols needs no condition on
-either side.
+Corollary~\ref{cor:free-links}. So the structural and the algebraic
+conditions for staging coincide, for one requirement set and for two
+(Corollary~\ref{cor:two-requirements}), and the module law for a part
+with no occurrence on the executed symbols needs no condition on either
+side.
 
 % ---------------------------------------------------------------------------
 \subsection{What the weights change}\label{composition:weights-change}
