@@ -160,6 +160,7 @@ import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Decomposition
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Equivalence
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Isomorphisms
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Selection
+import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Weights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cappings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Completeness
 import TranscendentalSyntaxMathlib.Lists.AtOne.Identity
