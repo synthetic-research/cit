@@ -18,11 +18,13 @@ meaning, the types and proofs that are read through execution. Paper~IV
 execution and to represent what an observation keeps.
 
 \paragraph{The calculus in brief.}
-A programme is a sum of configurations, such as
+In this section a programme is a \emph{plain programme}, a sum of
+configurations, such as
 \begin{leftdisplay}
 [\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]
 \end{leftdisplay}
-(Section~\ref{sec:calculus} gives the definitions). A configuration is a
+(Section~\ref{sec:calculus} gives the definitions, and the programmes of
+which plain programmes are a case). A configuration is a
 list of expressions, up to renaming its variables and reordering it. Its
 expressions are literals, such as $\sy c^+(x)$ and $\sy c^-(\sy a)$, which
 carry a sign and a symbol, and plain terms, such as $\sy d(x)$ and the
@@ -62,7 +64,9 @@ solution $x \mapsto \sy a$, is the plain residual $[\sy d(\sy a)]$.}
 The \emph{completion} decides which literals must be linked: under
 \emph{completeness}, every literal on $A$; under \emph{structural
 maximality}, the completion of Eng and Seiller \cite{EngSeiller2022},
-only those with a partner in the programme. We write $P^{\cp}_A$ and $P_A$
+only those with a \emph{partner} in the programme: a literal of the same
+symbol and the opposite sign whose argument has a common instance with its
+own, once their variables are renamed apart. We write $P^{\cp}_A$ and $P_A$
 for the two executions, $r(P^{\cp}_A)$ and $r(P_A)$ for the sums of their
 plain residuals, one for each class, and $\zs$ for the empty sum, which an
 execution with no class gives. In Figure~\ref{fig:one-link} both
@@ -76,8 +80,9 @@ executions (Definition~\ref{def:staging}),
 \St := r\bigl((T + r(P_A))_B\bigr), \qquad
 \Dir := r\bigl((T + P)_B\bigr),
 \end{leftdisplay}
-and likewise under completeness. $\St(C)$ and $\Dir(C)$ are the classes
-over a configuration $C$, those with the plain residual $C$. The two sides
+and likewise under completeness. $\St(C)$ and $\Dir(C)$ are the classes of
+$(T + r(P_A))_B$ and of $(T + P)_B$ whose plain residual is a
+configuration $C$. The two sides
 agree \emph{on sets} when they have the same plain residuals, and \emph{on
 counts} when they have as many classes over each configuration.
 
@@ -161,14 +166,9 @@ Competition and stranding both need a link, between the two parts, on a
 symbol executed first. Neither can occur when no literal of the rest has a
 symbol executed first: when those symbols are \emph{private} to $P$. This
 remedy is a condition on the composition, not information to keep, since
-the first stage has already decided the links of its literals. In
-Example~\ref{ex:competition}(2), under completeness on $\{\sy c\}$, the
-residual programme of $P$ (Definition~\ref{def:execution}) has one clause,
-$[(\sy d \mid \sy d)]$, the value $\sy d$ with its label $\sy d$, and a
-trivial group; it keeps everything that execution keeps, and beside $T$ it
-still gives the plain residuals $[\sy d]$ and $[\sy a]$ only. For
-programmes, it suffices for privacy that the rest be free of the symbols
-executed first (Section~\ref{sec:staging}).
+the first stage has already decided the links of its literals (see the end
+of this subsection). For programmes, it suffices for privacy that the rest
+be free of the symbols executed first (Section~\ref{sec:staging}).
 
 \paragraph{Requirements.}
 Under structural maximality, a literal on the executed symbols must be
@@ -182,12 +182,12 @@ three ways. Let
 K := [\sy c^-, \sy c^+, \sy c^+, \sy e^+], \qquad
 G := [\sy b^+, \sy b'^+],
 \end{leftdisplay}
-where the literals of $G$ have no partner in any programme below. When $K$
-is the only clause with a literal on $\sy c$, no accepted interaction on a
-set containing $\sy c$ has an instance of $K$, under either completion:
-the literals on $\sy c$ of its instances must be linked, to each other, in
-pairs of a $\sy c^+$ and a $\sy c^-$, and there are twice as many
-$\sy c^+$ as $\sy c^-$.
+where the literals of $G$ have no partner in any programme below. When
+every clause with a literal on $\sy c$ is $K$, the literals on $\sy c$ of
+the instances of $K$ in an interaction accepted on a set containing
+$\sy c$ must be linked, under either completion, to each other, in pairs of
+a $\sy c^+$ and a $\sy c^-$; as there are twice as many $\sy c^+$ as
+$\sy c^-$, no accepted interaction has an instance of $K$.
 
 \begin{example}[Lost eligibility]\label{ex:eligibility}
 Structural maximality on all symbols.
@@ -285,8 +285,9 @@ $\emptyconf$ against two direct ones.
 % main 8438f77d
 Privacy does not prevent lost eligibility: with the same two stages, the
 symbol $\sy c$ is private to $P$ in the instantiation example, and under
-structural maximality the first stage still gives $[\sy e^+(\sy a)]$, so
-the two sides are those of the example.
+structural maximality the first stage still gives $[\sy e^+(\sy a)]$; as
+every literal has its symbol in $\{\sy c, \sy e\}$, the two sides are
+those of the example.
 % status: by hand, proof in the paper
 Lost eligibility comes from reading the requirement on values, and on the
 expressions present, when it was decided on the expressions of $P$. The
@@ -388,6 +389,14 @@ class, its automorphisms, acting on the positions of its residual: the
 second stage then counts attachments up to them, and finds one class over
 $[\sy a, \sy d]$ (Example~\ref{ex:executing-twice}).
 
+Privacy, by contrast, is a condition and not information. In
+Example~\ref{ex:competition}(2), under completeness on $\{\sy c\}$, the
+residual programme of $P$ (Definition~\ref{def:execution}), which keeps
+labels, the requirement and groups, has one clause,
+$[(\sy d \mid \sy d)]$, the value $\sy d$ with its label $\sy d$, and a
+trivial group; it keeps everything that execution keeps, and beside $T$ it
+still gives the plain residuals $[\sy d]$ and $[\sy a]$ only.
+
 \begin{table}[tbp]
 \centering
 \small
@@ -455,22 +464,28 @@ each observation needs. The principal results are these.
 \item \emph{Each observation needs less than the groups.} Beside a context
   free of $A$, sets of residuals need none of the groups of the first
   stage; counts need none where forgetting them is injective on classes,
-  as it is beside every such context exactly under a rigidity condition
-  (Theorem~\ref{thm:forgetting}); weights need only the orders of the
+  as it is beside every such context exactly under a rigidity condition:
+  every symmetry of a class of the first stage fixes the positions of its
+  residual that the second stage can link (Theorem~\ref{thm:forgetting});
+  weights need only the orders of the
   groups (Theorem~\ref{thm:weights}); and counts compose through the
   characters of the groups (Theorem~\ref{thm:counts-compose},
   Corollary~\ref{cor:factoring}).
 \item \emph{What contexts see}, under completeness, with labels forgotten,
-  of modules whose residual programmes have literal values: of the
-  weights, the weight series up to masking, when it is locally finite
-  (Theorems~\ref{thm:masking} and~\ref{thm:full-weights}); of the counts,
-  refined by degree, exactly the character, when the residual programmes
-  are finite in each degree (Theorem~\ref{thm:full-counts}); and both
-  together on one-sided literal families
+  of modules, programmes with private symbols that contexts do not use,
+  whose residual programmes have literal values: of the weights, the
+  weight series up to masking, which hides the weight at a pattern that
+  other classes already reach with infinite weight, when the series is
+  locally finite (Theorems~\ref{thm:masking} and~\ref{thm:full-weights});
+  of the counts, refined by degree, exactly the character, when the
+  residual programmes are finite in each degree
+  (Theorem~\ref{thm:full-counts}); and both together on one-sided literal
+  families, with one sign for each symbol
   (Corollary~\ref{cor:counts-weights}).
 \item \emph{Plain residuals.} Under completeness, plain staging keeps the
-  sets of plain residuals, by symbols always and by parts under privacy,
-  and the counts under rigidity (Lemma~\ref{plain:values-decide},
+  sets of plain residuals, by symbols always and by parts when no literal
+  executed first has a partner in the rest, and the counts under rigidity,
+  by parts also under privacy (Lemma~\ref{plain:values-decide},
   Theorem~\ref{thm:closure}). Structural maximality, which is Eng and
   Seiller's saturation (Fact~\ref{fact:maximality}), is not a functor
   (Theorem~\ref{thm:not-functor}); with one set of symbols for both

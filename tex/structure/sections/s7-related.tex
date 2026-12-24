@@ -45,7 +45,9 @@ thus obtained, the explicit forms, enjoy a full Church-Rosser property''
 being eliminated, with the rays of those colours removed
 \cite[p.~7]{Girard2024Wo}. Transplanted to our calculus, explicit forms
 reconstruct compositionally, on sets, the complete part of execution,
-which is completeness on all symbols, and not ES2022's execution; on
+which is completeness on all symbols, and not ES2022's execution: by
+symbols always, and by parts when no literal executed first has partners
+both in its own part and in the rest; on
 counts, staging by parts can still differ by witness symmetry. Invisible
 stars supply partners, while residual programmes keep labels, the
 requirement and groups. The companion note compares these definitions with
@@ -81,7 +83,9 @@ over a class consists of the classes of the reattachments, as in
 Theorem~\ref{thm:forgetting}. The premise of the thesis for staging by
 parts, that no literal executed first has a partner in the rest, says,
 under completeness, that the rest is separated from the first part on the
-symbols executed first (Theorem~\ref{thm:staging}).
+symbols executed first, that is, no literal of the first part on those
+symbols has a partner in the rest (Theorem~\ref{thm:staging}, its
+separation part, and Theorem~\ref{thm:closure}(2)).
 
 ES2022 points to Seiller's interaction graphs for the restriction that it
 needs \cite[p.~50]{EngSeiller2022}. There, execution is associative for
@@ -109,7 +113,7 @@ execution as an axiom \cite[Def.~10.1.1]{Seiller2024HDR},
 transcendental syntax among their examples. Plain execution is associative
 only under conditions, under either completion, as the triples above show;
 kept as a programme, execution is associative whenever each programme added
-is free of the symbols executed before it (Corollary~\ref{cor:laws}).
+is free of the symbols executed before it (Corollary~\ref{cor:laws}(3)).
 Maestracci and Seiller recover the data that composition loses in
 interaction graphs with wagers, and ask: ``But why lose and then recover
 the data?'' \cite[p.~8]{MaestracciSeiller2026}. We take this as an analogy
@@ -230,8 +234,10 @@ follow; where the material is in a companion, the item names it.
   they do if a rigidity condition holds for both, and not always if it
   holds for one; they also do if their executions on $A$ are finite in
   each degree and have the same counts, refined by degree, with the same
-  requirement under structural maximality; and under completeness, with
-  literal values, there is a criterion. A criterion under structural
+  requirement under structural maximality; and under completeness, for
+  executions on $A$ finite in each degree with literal values, they do
+  whenever $A$ contains $H$, and an exact criterion decides the other
+  stages. A criterion under structural
   maximality is open (the record \cite{StructureRecord}, Chapter
   ``Refinements and witnesses'', Propositions ``Rigidity on both sides''
   and ``Forgetting the groups after a stage'').
@@ -256,16 +262,21 @@ follow; where the material is in a companion, the item names it.
 \item \emph{Public links and plain representations.} The record
   \cite{StructureRecord}, Chapter ``Plain representations and their
   limits'', says when a live public link of a plain module can be executed
-  on sets: exactly when it is transparent (Theorem ``Executing a live
-  public link''), a property that is undecidable for finite modules
-  (Theorem ``Transparency is undecidable''). Open are the links that are
+  on sets, with labels and requirement under structural maximality:
+  exactly when it is transparent; and a link that is live under
+  completeness can be executed on sets under completeness exactly when it
+  is transparent for completeness (Theorem ``Executing a live public
+  link''). Transparency is undecidable for finite modules (Theorem
+  ``Transparency is undecidable''). Open are the links that are
   not live and executions with stubs, in cases that the chapter lists;
   whether transparency is decidable when the private literals of the
   module are ground; whether narrow plain contexts, whose literals have
   the symbols of public literals of the requirements, are as strong as
   plain contexts in general (Chapter ``Counts beside contexts with trivial
   groups'', Proposition ``Narrow contexts''); and a bound on the number of
-  distinct links that a plain representation needs.
+  distinct links that a plain representation needs, beyond the bound class
+  by class of the record's Proposition ``Lower bounds for plain
+  representations''.
 \item \emph{Eng and Seiller.} ES2020 states associativity under a premise
   on locations \cite[Thm.~68]{EngSeiller2020}. Do the witnesses of the
   companion note \cite{SourcesNote} meet it?

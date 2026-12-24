@@ -220,18 +220,20 @@ $\tau = \theta\sigma$ for some $\sigma$, and
 x[\theta] = x[\tau] = x[\theta][\sigma] \quad (x \in V), \qquad
 y[\tau] = y[\theta][\sigma] \quad (y \notin V).
 \end{leftdisplay}
-(1) Let $\tau$ send $y$ to a variable. Then $y[\theta][\sigma]$ is a
-variable, so $y[\theta]$ is one, since a substitution sends a symbol to
-itself and a pair to a pair. (2) Let $\tau$ send $y_1$ to $\nil$ and $y_2$
-to $(\nil, \nil)$. If $y_1[\theta] = y_2[\theta]$, then
+(1) Let $\tau$ agree with $\theta$ on $V$ and send $y$ to a variable. Then
+$y[\theta][\sigma]$ is a variable, so $y[\theta]$ is one, since a
+substitution sends a symbol to itself and a pair to a pair. (2) Let $\tau$
+agree with $\theta$ on $V$ and send $y_1$ to $\nil$ and $y_2$ to
+$(\nil, \nil)$. If $y_1[\theta] = y_2[\theta]$, then
 $\nil = y_1[\theta][\sigma] = y_2[\theta][\sigma] = (\nil, \nil)$, which
 is false. (3) Let $|t|$ be the number of occurrences of symbols and
 variables in a term $t$, let $g$ be a ground term with
 $|g| > |x[\theta]|$, such as $(\nil, (\nil, \dots (\nil, \nil) \dots))$
-with enough occurrences of $\nil$, and let $\tau$ send $y$ to $g$. If the
-variable $z := y[\theta]$ occurred in $x[\theta]$, then
-$z[\sigma] = y[\tau] = g$ would occur in $x[\theta][\sigma] = x[\theta]$,
-so $|g| \le |x[\theta]|$, a contradiction.
+with enough occurrences of $\nil$, and let $\tau$ agree with $\theta$ on
+$V$ and send $y$ to $g$. If the variable $z := y[\theta]$ occurred in
+$x[\theta]$, then $z[\sigma] = y[\tau] = g$ would occur in
+$x[\theta][\sigma] = x[\theta]$, so $|g| \le |x[\theta]|$, as a term that
+occurs in a term $t$ has at most $|t|$ occurrences, a contradiction.
 \end{proof}
 
 \begin{lemma}[Locality]\label{lem:locality}
@@ -297,7 +299,7 @@ the variables of the values of $p(x_v)$ carries the value at each position
 $r$ to the value of $p'(x'_{\phi(v)})$ at $s_v(r)$. The instances are
 renamed apart, so the maps $y_v \mapsto (y[\rho_v])_{\phi(v)}$ combine into
 one injective map from the variables of the values of $\Gamma$ to
-variables. These variables are finitely many and $\Var$ is infinite, so
+variables. These variables are finitely many, so
 the map extends to a permutation $\pi$ of $\Var$, and
 $e_o[\pi] = e_{o'}$ for every occurrence $o$.
 
@@ -371,7 +373,8 @@ tree: it has no cycle, no loop and no parallel links.
 \end{fact}
 % status: Lean Execution.not_finiteClasses_of_not_isBridge,
 % Execution.isTree_of_finiteClasses, Interaction.IsTree.not_loop,
-% Interaction.IsTree.not_parallel, at main 8438f77d
+% Interaction.IsTree.not_parallel, at main 8438f77d; also by hand, proof in
+% the paper
 
 \begin{proof}
 Let $\Gamma$ be accepted, with a link $\lambda = \{(v_1, r_1), (v_2,
@@ -465,7 +468,7 @@ replace $\Req(P)$ beside every programme free of $H$.
 
 \begin{proof}
 The labelled lists are the residuals of the classes, with the labels of the
-reading of plain programmes after Definition~\ref{def:interaction}, and
+reading of plain programmes after Definitions~\ref{def:interaction} and~\ref{def:solvable}, and
 the requirement is $\Req(P)$ by
 Proposition~\ref{prop:execution-programme}(4). A label of $P_H$ with its
 symbol in $H$ is the expression at an unlinked occurrence of an interaction
