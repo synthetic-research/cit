@@ -8,7 +8,7 @@ import Mathlib.Data.Sym.Sym2
 /-!
 # Contraction systems with partial contraction
 
-Paper I (Structure) at main 0e8f3800, Section 4.1: contraction systems (Definition 4.1,
+Paper I (Structure) at main 0e8f3800, Section 4.1: contraction systems (Definition 4.2,
 `def:contraction-system`, STR-045), the groupoid `R_k` of configurations, and the groupoids and
 maps over it (the paragraph "The groupoid of configurations" after Definition 4.4).
 
@@ -18,7 +18,7 @@ sets that are equal as subsets, such as `S \ ⋃ (N ∪ N')` and `(S \ ⋃ N) \ 
 types and transports along the canonical bijection between them (`Unmatched.unionEquiv` and its
 companions below).
 
-* `ContractionSystem`: the data of Definition 4.1. `Conf S` is the set of configurations on the
+* `ContractionSystem`: the data of Definition 4.2. `Conf S` is the set of configurations on the
   positions `S`, with its types `typ`, transports along bijections, a product on the tagged union
   `S ⊕ S'` with its unit `one`, natural, associative, commutative and unital up to the bijections
   that move the tags, and a contraction `contract C N`, which may be undefined (`none`). Paper I
@@ -163,7 +163,7 @@ end Unmatched
 
 /-! ## Contraction systems -/
 
-/-- **Contraction systems** (Paper I, Definition 4.1, `def:contraction-system`, STR-045): types with
+/-- **Contraction systems** (Paper I, Definition 4.2, `def:contraction-system`, STR-045): types with
 a complementarity and a partial symbol map; configurations on sets of positions, with their types
 and their transports along bijections; a product on the tagged union, natural, associative,
 commutative and unital up to the bijections that move the tags; and a contraction along a set of
