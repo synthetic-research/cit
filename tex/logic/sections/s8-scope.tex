@@ -847,50 +847,6 @@ atoms, at least one, and one atom or tensor of atoms
 Theorem~\ref{thm:later}(2) is not of this form, as $D$ is neither a type
 nor the dual of one.
 
-\paragraph{Jumps.}
-Theorem~\ref{thm:jumps} decides whether a structure is the structure of a
-proof by a search over jumps, and, for intuitionistic sequents,
-Corollary~\ref{cor:erased-results} reduces the search to one jump for each
-erased result, to an output of its level. For intuitionistic MELL with
-units, is there a condition on the structure alone, without jumps, that is
-equivalent to correctness and can be checked in polynomial time, or a
-choice of jumps, computed from the structure in polynomial time, that
-passes the criterion whenever some choice does? Acyclicity and a count of components do not suffice: the
-example at the start of Section~\ref{sec:jumps} satisfies both and has no
-proof.
-For classical MLL with units, deciding correctness is NP-hard, already
-for the empty linking: a sequent without atoms has only the empty linking,
-which by Theorem~\ref{thm:jumps}(1) is correct exactly when the sequent
-has a proof, and deciding this is NP-complete \cite{LincolnWinkler1994},
-as Girard \cite[App.~A.2]{Girard2017ProofNets} and Di Donna
-\cite[Rem.~3.48]{DiDonna2026Thesis} observe. So, unless $\mathrm{P} =
-\mathrm{NP}$, no condition without jumps that can be checked in
-polynomial time is equivalent to correctness there.
-In the intuitionistic fragment this argument is empty: every
-intuitionistic sequent without atoms has a proof, by induction on its
-size, applying the rule of a hypothesis $\unitp$ or $B \tp B'$, or
-weakening to a hypothesis ${!B}$, else the rule of the conclusion $B
-\multimap B'$, else that of a hypothesis $B \multimap B'$, with the
-premise $\vdash B$, else, with no hypothesis left, that of the conclusion
-$\unitp$, $B \tp B'$ or ${!B}$. Compare Kanovich's remark that the
-fragment with $\tp$, $\multimap$ and $\unitp$ alone is trivial
-\cite[Thm.~1.3(1)]{Kanovich1994}.
-Conditions without jumps are known for other restricted shapes.
-Acyclicity and the count of components suffice for multiplicative
-structures in which no premise of a tensor is erasing in the sense of Di
-Donna and Tortora de Falco \cite[Def.~30]{DiDonnaTortoraDeFalco2026},
-under which a par whose premises are all erasing is erasing too
-(Section~\ref{sec:jumps}), and for a class of polarised proof structures
-that includes those of polarised MELL, where they are equivalent to a
-condition on one directed graph for each box, which can be checked in
-linear time and on polarised MELL is Laurent's criterion, as Di Donna,
-Guerrieri and Tortora de Falco show
-\cite[Thm.~20, Rem.~21 and Cor.~28]{DiDonnaGuerrieriTortoraDeFalco2026}.
-Without units, Lamarche's criterion for intuitionistic MLL asks one
-directed graph to be acyclic and to satisfy a condition of dominance
-\cite[Thm.~12]{MurawskiOng2003}, which Murawski and Ong check in linear
-time with dominator trees \cite{MurawskiOng2000}.
-
 \paragraph{Deciding (H).}
 Whether the measurement is finite and whether it is $1$ are decidable
 under (H) (Corollary~\ref{cor:decide}), and not in general

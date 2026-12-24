@@ -1808,10 +1808,8 @@ applies (Appendix~\ref{proofs:app-linear}). Acclavio, Heijltjes and
 Hughes state, without detailed proof, that proof nets without jumps, the
 links from an occurrence of the unit
 \cite[Definition~3.1]{AcclavioHeijltjesHughes2026}, form a quotient of the
-% PIN AHH VERSION
 free symmetric monoidal closed category that is conservative over maps
 between objects without the unit \cite[\S6]{AcclavioHeijltjesHughes2026}.
-% PIN AHH VERSION
 The theorem itself does not extend to the unit.
 
 \begin{remark}[The unit]\label{proofs:rem:unit-terms}
@@ -1850,7 +1848,6 @@ category that their graphs do not tell apart
 \cite[\S4.2]{BluteCockettSeelyTrimble1996}, \cite[\S10.1]{MurawskiOng2003};
 Acclavio, Heijltjes and Hughes note that proof nets without jumps identify
 them, as the series do \cite[\S6]{AcclavioHeijltjesHughes2026}.
-% PIN AHH VERSION
 
 % ===========================================================================
 \subsection{Units, boxes and jumps}\label{sec:jumps}
@@ -2071,19 +2068,33 @@ with units, Hughes defines a proof net as a function from the duals of
 atoms and the occurrences of $\unitm$ to the atoms and the occurrences of
 $\unitp$, which pairs the leaves and gives each $\unitm$ a jump, such that
 every switching graph with these edges is a tree
-\cite[\S3]{Hughes2005Units}. Acclavio, Heijltjes and Hughes give each
-negative unit of intuitionistic multiplicative linear logic a jump, and
-characterise the proof nets by acyclicity and two conditions on paths
-\cite[Def.~3.8 and Thm.~3.11]{AcclavioHeijltjesHughes2026}. Their jumps
-% PIN AHH VERSION
-may go to any vertex \cite[Def.~3.1]{AcclavioHeijltjesHughes2026}, while
-% PIN AHH VERSION
-a proof puts each jump at a vertex that is positive in their sense
-\cite[Defs~2.1 and~3.4]{AcclavioHeijltjesHughes2026}, and the
-% PIN AHH VERSION
-characterisation fails as printed: on $\unitp, \alpha
-\vdash \alpha$, the jump from $\unitp$ to the hypothesis $\alpha$ meets
-their conditions, and the only proof jumps to the conclusion. In
+\cite[\S3]{Hughes2005Units}. Acclavio, Heijltjes and Hughes, in the first
+arXiv version of their preprint \cite{AcclavioHeijltjesHughes2026}, give
+each negative unit of intuitionistic multiplicative linear logic a jump: a
+\emph{link} is a pair $\langle v, w\rangle$ ``such that $v$ is a negative
+leaf'', and a \emph{jump} when $v$ is an occurrence of $\unitp$
+\cite[Def.~3.1]{AcclavioHeijltjesHughes2026}. A \emph{pre-net}, a sequent
+with a linking, is \emph{correct} when its \emph{test}, a directed graph on
+the vertices of the sequent with an edge for each link and edges given by
+the subformula relation \cite[Def.~3.6]{AcclavioHeijltjesHughes2026}, has
+no cycle, has a path from every subformula to the conclusion, and
+satisfies ``if $L \multimap R$ is a (positive) sub-formula in $\Gamma
+\vdash A$, then any maximal path in the test starting from $L$ contains
+$R$'' \cite[Def.~3.8]{AcclavioHeijltjesHughes2026}; their Theorem~3.11
+states that ``a pre-net $\Lambda :: \Gamma \vdash A$ is a proof net if and
+only if it is correct'', with a sketch of proof. A proof net carries the
+linking of a proof, whose rule from $\Gamma \vdash A$ to $\Gamma, \unitp
+\vdash A$ gives the new $\unitp$ the jump to $A$
+\cite[Def.~3.4 and Fig.~5]{AcclavioHeijltjesHughes2026}, a positive vertex
+in their sense \cite[Def.~2.1]{AcclavioHeijltjesHughes2026}, while their
+Definition~3.1 lets a jump go to any vertex, and their Remark~4.4 treats
+jumps to negative vertices. So the theorem fails as printed: on $\unitp,
+\alpha \vdash \alpha$, the linking that pairs the two occurrences of
+$\alpha$ and gives $\unitp$ the jump to the hypothesis $\alpha$ has a test
+with two edges, from $\unitp$ to the hypothesis $\alpha$ and from there to
+the conclusion $\alpha$, which meets the three conditions, but the only
+cut-free proof of the sequent applies the rule for $\unitp$ to $\alpha
+\vdash \alpha$, and its jump goes to the conclusion. In
 multiplicative linear logic with units, our vertices $\unitm$, and the
 pars of erased parts, are erasing in the sense of Di Donna and Tortora de
 Falco \cite[Def.~30]{DiDonnaTortoraDeFalco2026}, and when no premise of a
