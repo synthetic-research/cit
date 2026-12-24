@@ -169,6 +169,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Series
 import TranscendentalSyntaxMathlib.Lists.AtOne.Staging
 import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rules
