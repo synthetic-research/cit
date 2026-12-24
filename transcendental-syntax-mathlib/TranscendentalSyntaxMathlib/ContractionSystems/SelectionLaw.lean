@@ -57,9 +57,9 @@ The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locEx
 `Natural`, `Staged`, `Realised`, `IsPair`, `isMatching_singleton` and `linearMap_apply_eq_sum`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `IsFree`, `EdgeOn`,
 `Kept`, `edge`, `edge_mem_iff`, `edgeSymbol`, `pairs`, `mem_pairs`, `positions_of_mem_support`,
-`project`, `project_single_of_kept`, `project_single_of_not_kept`, `typesOn`, `typesOn_union`,
-`expectation`, `weighted`, `weighted_single`, `weighted_add`, `weighted_zero`, `weighted_comm`,
-`locallyNilpotent_weighted` and `linearMap_ext_single`
+`card_positions_of_mem_support`, `project`, `project_single_of_kept`, `project_single_of_not_kept`,
+`typesOn`, `typesOn_union`, `expectation`, `weighted`, `weighted_single`, `weighted_add`,
+`weighted_zero`, `weighted_comm`, `locallyNilpotent_weighted` and `linearMap_ext_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`,
 `toOrbits`, `toOrbits_single`, `transport_single`, `Equivariant`, `descend`, `descend_toOrbits`,
 `descend_add`, `descend_zero`, `descend_one`, `descend_mul`, `commute_descend`,
@@ -74,12 +74,10 @@ The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locEx
 (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `coefficientwise`,
 `coefficientwise_mul`, `coefficientwise_one`, `locExp_zero` and `mul_locExp_mul_mul_locExp`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
-`coefficientwise_C` (`TranscendentalSyntaxMathlib/ContractionSystems/OrderTwoOperators.lean`);
 `algebraExpectation` (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
-`toAlgebraEnd`, `toAlgebraEnd_mul`, `toAlgebraEnd_one`, `coeff_toAlgebraEnd`,
-`toAlgebraEnd_eq_iff`, `toAlgebraEnd_mem_supportedAlgebra`, `typedAlgebra`, `seriesIn`,
-`coefficientwise_eq_iff`, `coefficientwise_mem_seriesIn`, `algebraExpectationAt` and
-`algebraExpectationAt_indicator`
+`toAlgebraEnd`, `toAlgebraEnd_mul`, `toAlgebraEnd_one`, `toAlgebraEnd_eq_iff`,
+`toAlgebraEnd_mem_supportedAlgebra`, `typedAlgebra`, `seriesIn`, `coefficientwise_eq_iff`,
+`coefficientwise_mem_seriesIn`, `algebraExpectationAt` and `algebraExpectationAt_indicator`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`);
 and `classWeighted` and `descend_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`).
@@ -272,9 +270,7 @@ variable {g : X → ℕ}
 
 theorem eq_zero_of_mem_supported_of_forall_notMem {s : Set X} {w : X →₀ k}
     (hw : w ∈ Finsupp.supported k k s) (hs : ∀ y, y ∉ s) : w = 0 := by
-  ext y
-  by_contra h
-  exact hs y (hw (Finsupp.mem_support_iff.2 h))
+  rwa [Set.eq_empty_iff_forall_notMem.2 hs, Finsupp.supported_empty, Submodule.mem_bot] at hw
 
 theorem LowersBy.mem {T : Module.End k (X →₀ k)} {d : ℕ} (hT : LowersBy g T d) {b n : ℕ}
     {w : X →₀ k} (hw : w ∈ Finsupp.supported k k {y | g y + b = n}) :
@@ -1037,8 +1033,9 @@ theorem restriction_eq_of_classSelectionExpectation_eq (h2 : K.Natural) (hR : K.
 /-! ## The selections of sets of symbols -/
 
 /-- The selection `(B, R)` of a set of symbols `B` relative to a requirement set `R`
-(Definition 4.1, ALG-027): the mark `1` on the complementary pairs on `B` and `0` on the others,
-and the required types `R ∩ 𝕋_B`. -/
+(Definition 4.1, ALG-027): the mark `1` on the sets of at most two types whose symbol lies in `B`,
+among them the complementary pairs on `B`, the only marks that the operators read, and `0` on the
+others; and the required types `R ∩ 𝕋_B`. -/
 noncomputable def selectionOn (B : Set Sym) (R : Set Ty) : Selection k Ty :=
   ⟨{e | K.EdgeOn B e}.indicator 1, R ∩ K.typesOn B⟩
 
@@ -1206,8 +1203,6 @@ theorem algebraExpectation_mul_algebraExpectation [CharZero k] (h1 : K.TypesKept
   rw [algebraExpectation_eq_algebraSelectionExpectation,
     algebraExpectation_eq_algebraSelectionExpectation, K.algebraSelectionExpectation_mul h1 h2 h4]
 
-/-! ## On the series -/
-
 /-! ## Theorem 5.6(2): when the selection law holds -/
 
 /-- The marks of `σ` lie on the complementary pairs, as in the selections of Definition 4.1. -/
@@ -1237,15 +1232,7 @@ theorem weighted_single_mem_supported (c : Sym2 Ty → k) (C : Conf) :
       Finsupp.supported k k {D | (K.positions D).card + 2 = (K.positions C).card} := by
   rw [weighted_single]
   refine Submodule.sum_mem _ fun P hP => Submodule.smul_mem _ _ fun D hD => ?_
-  have hP' := (K.mem_pairs).1 hP
-  have hsub : P.toFinset ⊆ K.positions C := fun p hp => hP'.2.1 p (Sym2.mem_toFinset.1 hp)
-  have h2 : 2 ≤ (K.positions C).card := by
-    rw [← Sym2.card_toFinset_of_not_isDiag P hP'.1]
-    exact Finset.card_le_card hsub
-  show (K.positions D).card + 2 = (K.positions C).card
-  rw [K.positions_of_mem_support hP' hD, Finset.card_sdiff_of_subset hsub,
-    Sym2.card_toFinset_of_not_isDiag P hP'.1]
-  omega
+  exact K.card_positions_of_mem_support ((K.mem_pairs).1 hP) hD
 
 /-- On the classes, `D_c` lowers the number of positions by `2`. -/
 theorem lowersBy_descend_weighted (c : Sym2 Ty → k) :
@@ -1472,10 +1459,11 @@ theorem classSelectionExpectation_castMarks_mul_iff [CharZero k] (h2 : K.Natural
       Selection.castMarks_zero_mk] at h1
     exact K.commute_projectTypes_of_classSelectionExpectation_mul h2 hq h1
 
+/-- An operator on the formal combinations of classes is determined by its operator on `Λ(𝕂)`:
+`toAlgebraEnd_eq_iff` on all classes. -/
 theorem toAlgebraEnd_injective : Function.Injective K.toAlgebraEnd := fun T T' h =>
-  LinearMap.ext fun g => by
-    have h' := congrArg MonoidAlgebra.coeff (LinearMap.congr_fun h (MonoidAlgebra.ofCoeff g))
-    rwa [coeff_toAlgebraEnd, coeff_toAlgebraEnd] at h'
+  LinearMap.ext fun g => (K.toAlgebraEnd_eq_iff (s := Set.univ)).1
+    (fun x _ => LinearMap.congr_fun h x) g (by rw [Finsupp.supported_univ]; exact Submodule.mem_top)
 
 theorem commute_toAlgebraEnd_iff {T T' : Module.End k (Orbits (Equiv.Perm Pos) Conf →₀ k)} :
     Commute (K.toAlgebraEnd T) (K.toAlgebraEnd T') ↔ Commute T T' := by
@@ -1540,6 +1528,8 @@ theorem algebraSelectionExpectation_castMarks_mul_iff [CharZero k] (h2 : K.Natur
       imp_congr_right fun _ => K.commute_toAlgebraEnd_iff.symm)
       (forall_congr' fun _ => forall_congr' fun _ => imp_congr_right fun _ =>
         imp_congr_right fun _ => K.commute_toAlgebraEnd_iff.symm))
+
+/-! ## On the series -/
 
 section Series
 
@@ -1637,12 +1627,12 @@ theorem coefficientwise_algebraExpectation_comp_eq_iff [CharZero k] (h1 : K.Type
     ← algebraExpectation_eq_algebraSelectionExpectation]
   exact h F hF
 
+/-- An operator on `Λ(𝕂)` is determined by its action, coefficientwise, on the series:
+`coefficientwise_eq_iff` on all of `Λ(𝕂)`. -/
 theorem coefficientwise_injective {T T' : Module.End k K.ClassAlgebra}
     (h : ∀ F : PowerSeries K.ClassAlgebra, coefficientwise T F = coefficientwise T' F) :
     T = T' :=
-  LinearMap.ext fun x => by
-    have h0 := congrArg (coeff 0) (h (C x))
-    rwa [coefficientwise_C, coefficientwise_C, coeff_zero_C, coeff_zero_C] at h0
+  LinearMap.ext fun x => (coefficientwise_eq_iff (V := ⊤)).1 (fun F _ => h F) x Submodule.mem_top
 
 /-- **Theorem 5.6(2)** (ALG-340) on the series `Λ(𝕂)[[z]]`, the operators applied
 coefficientwise. -/
