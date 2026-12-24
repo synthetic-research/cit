@@ -1,4 +1,5 @@
 import TranscendentalSyntax.Width.Scanner.Cycles
+import TranscendentalSyntax.Width.Scanner.Sizes
 import TranscendentalSyntax.Execution.Covers
 import TranscendentalSyntax.Execution.Execution
 import TranscendentalSyntax.Execution.Rigidity
@@ -53,6 +54,12 @@ theorem fineFlow_balanced (D : Nat) :
     template_holes D .done⟩
   intro f
   simp only [fineFlow,template,measure_record]
+
+/-- `E_fine` has `2^D` distinct variables: its rank (Paper IV, Definition
+2.3) is `2^D`. -/
+theorem fineFlow_rank (D : Nat) : flowRank (fineFlow D) = 2^D :=
+  (balanced_rank _ (fineFlow_balanced D).1 (fineFlow_balanced D).2.2.1).trans
+    (fineFlow_balanced D).2.2.2.1
 
 /-! ## Reading an accepted interaction -/
 
@@ -337,10 +344,10 @@ theorem scanner_execution (D : Nat) :
       Clause.Variant (Execution.resolvent (programme Subtype.val) selected .closed κ)
         (fineFlow D).clause) ∧
     Linear (fineFlow D).left ∧ Linear (fineFlow D).right ∧
-      Profile (fineFlow D).left (fineFlow D).right ∧ holes (fineFlow D).left = 2^D :=
+      Profile (fineFlow D).left (fineFlow D).right ∧ flowRank (fineFlow D) = 2^D :=
   ⟨scanner_one_class D,fun δ h => ⟨accepted_path D δ h,accepted_rigid D δ h⟩,
     class_resolvent_variant D,(fineFlow_balanced D).1,(fineFlow_balanced D).2.1,
-    (fineFlow_balanced D).2.2.1,(fineFlow_balanced D).2.2.2.1⟩
+    (fineFlow_balanced D).2.2.1,fineFlow_rank D⟩
 
 end ResourceScanner
 end TranscendentalSyntax

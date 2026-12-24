@@ -18,10 +18,11 @@ those of the leaf `6D + 7` and those of the entry and the exit
 `D ≥ 1` (`argument_bound_attained`).
 
 The rank of a flow is its number of distinct variables (Paper IV,
-Definition 2.3), `flowRank`; on the flows of the scanner it is also the
-number of occurrences of variables in either argument (`source_ranks`).
-A flow is balanced when its arguments are linear and give each variable the
-same depth, `Linear` and `Profile`, as in `source_capped`.
+Definition 2.3), `flowRank`. A flow is balanced when its arguments are
+linear and give each variable the same depth, `Linear` and `Profile`, as in
+`source_capped`; on a balanced flow the rank is the number of occurrences of
+variables in the left argument (`balanced_rank`), and on the flows of the
+scanner also in the right argument (`source_ranks`).
 -/
 namespace TranscendentalSyntax
 namespace ResourceScanner
@@ -179,6 +180,84 @@ theorem source_size_preserving (D : Nat) (f : Flow Sym) (hf : f ∈ source D) :
 /-- The rank of a flow (Paper IV, Definition 2.3): its number of distinct
 variables. -/
 def flowRank (f : Flow Sym) : Nat := (f.left.vars ++ f.right.vars).eraseDups.length
+
+theorem absent_iff (x : Nat) (t : T) : Term.Absent x t ↔ x ∉ t.vars := by
+  induction t with
+  | var y =>
+    simp only [Term.Absent,Term.vars,List.mem_singleton]
+    exact ⟨fun h h' => h h'.symm,fun h h' => h h'.symm⟩
+  | symbol => simp [Term.Absent,Term.vars]
+  | pair a b iha ihb => simp only [Term.Absent,Term.vars,List.mem_append,iha,ihb,not_or]
+
+/-- A linear term has distinct variables. -/
+theorem linear_nodup {t : T} (h : Linear t) : t.vars.Nodup := by
+  induction t with
+  | var => simp [Term.vars]
+  | symbol => simp [Term.vars]
+  | pair a b iha ihb =>
+    obtain ⟨ha,hb,hd⟩ := h
+    simp only [Term.vars]
+    refine List.nodup_append.mpr ⟨iha ha,ihb hb,?_⟩
+    intro x hx y hy hxy
+    subst hxy
+    exact (absent_iff x b).mp (hd x (fun h => (absent_iff x a).mp h hx)) hy
+
+theorem holes_vars (t : T) : holes t = t.vars.length := by
+  induction t with
+  | var => rfl
+  | symbol => rfl
+  | pair a b iha ihb => simp only [holes,Term.vars,List.length_append,iha,ihb]
+
+theorem measure_indicator (x : Nat) (t : T) (d : Nat) :
+    0 < ResourceClosure.measure (fun y _ => if y = x then 1 else 0) d t ↔ x ∈ t.vars := by
+  induction t generalizing d with
+  | var y =>
+    by_cases h : y = x
+    · subst h
+      simp [ResourceClosure.measure,Term.vars]
+    · simp only [ResourceClosure.measure,Term.vars,List.mem_singleton,h,ite_false,
+        Nat.lt_irrefl,false_iff]
+      exact fun h' => h h'.symm
+  | symbol => simp [ResourceClosure.measure,Term.vars]
+  | pair a b iha ihb =>
+    simp only [ResourceClosure.measure,Term.vars,List.mem_append,← iha (d+1),← ihb (d+1)]
+    omega
+
+/-- The variables of the right argument of a balanced flow are variables of
+its left argument. -/
+theorem profile_subset {a b : T} (h : Profile a b) : b.vars ⊆ a.vars := by
+  intro x hx
+  have e := h (fun y _ => if y = x then 1 else 0)
+  have hb := (measure_indicator x b 0).mpr hx
+  rw [← e] at hb
+  exact (measure_indicator x a 0).mp hb
+
+theorem eraseDups_of_nodup {l : List Nat} (h : l.Nodup) : l.eraseDups = l := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    rw [List.eraseDups_cons]
+    have ha : a ∉ l := (List.nodup_cons.mp h).1
+    have hf : l.filter (fun b => !b == a) = l := by
+      apply List.filter_eq_self.mpr
+      intro b hb
+      have : b ≠ a := fun e => ha (e ▸ hb)
+      simpa using this
+    rw [hf,ih (List.nodup_cons.mp h).2]
+
+theorem removeAll_of_subset {l l' : List Nat} (h : l' ⊆ l) : l'.removeAll l = [] := by
+  unfold List.removeAll
+  apply List.filter_eq_nil_iff.mpr
+  intro x hx
+  simpa using h hx
+
+/-- On a balanced flow the rank is the number of occurrences of variables in
+the left argument (Paper IV, the remark after Definition 2.3). -/
+theorem balanced_rank (f : Flow Sym) (hl : Linear f.left) (hp : Profile f.left f.right) :
+    flowRank f = holes f.left := by
+  unfold flowRank
+  rw [List.eraseDups_append,eraseDups_of_nodup (linear_nodup hl),
+    removeAll_of_subset (profile_subset hp),List.eraseDups_nil,List.append_nil,holes_vars]
 
 theorem vars_pad (n : Nat) (t : T) : (padN n t).vars = t.vars := by
   induction n with

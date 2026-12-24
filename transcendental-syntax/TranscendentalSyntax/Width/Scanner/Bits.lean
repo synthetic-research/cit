@@ -113,10 +113,10 @@ theorem levels_nodes (D k : Nat) (hk : k ≤ D) :
     rw [e₁,e₂,e₃]
     omega
 
-theorem pow_three (D : Nat) : D^3 = D*D*D := by
+theorem cube_eq_mul (D : Nat) : D^3 = D*D*D := by
   simp [Nat.pow_succ]
 
-theorem pow_two (D : Nat) : D^2 = D*D := by
+theorem square_eq_mul (D : Nat) : D^2 = D*D := by
   simp [Nat.pow_succ]
 
 /-- **The scanner has `16D³ + 76D² + 112D + 42` nodes.** -/
@@ -134,14 +134,14 @@ theorem scannerNodes_eq (D : Nat) :
     simp only [Nat.mul_add,Nat.mul_comm,Nat.mul_assoc]
   have e' : 3*D*D = 3*(D*D) := Nat.mul_assoc 3 D D
   unfold scannerNodes
-  rw [source_levels,flowSum_append,pow_three,pow_two]
+  rw [source_levels,flowSum_append,cube_eq_mul,square_eq_mul]
   simp only [flowSum,argumentNodes,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil] at h ⊢
   omega
 
 /-- **`Θ(D³)` nodes**: for `D ≥ 1`, between `16 D³` and `246 D³`. -/
 theorem scannerNodes_bounds (D : Nat) (hD : 1 ≤ D) :
     16*D^3 ≤ scannerNodes D ∧ scannerNodes D ≤ 246*D^3 := by
-  rw [scannerNodes_eq,pow_three,pow_two]
+  rw [scannerNodes_eq,cube_eq_mul,square_eq_mul]
   have h₁ : D*D ≤ D*D*D := Nat.le_mul_of_pos_right _ hD
   have h₂ : D ≤ D*D := Nat.le_mul_of_pos_right _ hD
   have h₃ : 1 ≤ D*D*D := by
@@ -151,12 +151,12 @@ theorem scannerNodes_bounds (D : Nat) (hD : 1 ≤ D) :
 
 /-! ## Leaves, variables and symbols -/
 
-/-- The leaves of a term: its variables and its symbols, with
+/-- The number of leaves of a term: its variables and its symbols, with
 multiplicity. -/
-def leaves : T → Nat
+def leafCount : T → Nat
   | .var _ => 1
   | .symbol _ => 1
-  | .pair a b => leaves a + leaves b
+  | .pair a b => leafCount a + leafCount b
 
 /-- The symbols of a term, in order, with multiplicity. -/
 def symbolList : T → List Sym
@@ -166,23 +166,23 @@ def symbolList : T → List Sym
 
 /-- At least half the nodes of a term are leaves: a term with `n` nodes has
 `(n + 1)/2` leaves. -/
-theorem nodes_leaves (t : T) : nodes t + 1 = 2*leaves t := by
+theorem nodes_leaves (t : T) : nodes t + 1 = 2*leafCount t := by
   induction t with
   | var => rfl
   | symbol => rfl
   | pair a b iha ihb =>
-    simp only [nodes,leaves]
+    simp only [nodes,leafCount]
     omega
 
-theorem leaves_split (t : T) : leaves t = holes t + (symbolList t).length := by
+theorem leafCount_split (t : T) : leafCount t = holes t + (symbolList t).length := by
   induction t with
   | var => rfl
   | symbol => rfl
   | pair a b iha ihb =>
-    simp only [leaves,holes,symbolList,List.length_append]
+    simp only [leafCount,holes,symbolList,List.length_append]
     omega
 
-def argumentLeaves (f : Flow Sym) : Nat := leaves f.left + leaves f.right
+def argumentLeaves (f : Flow Sym) : Nat := leafCount f.left + leafCount f.right
 def argumentHoles (f : Flow Sym) : Nat := holes f.left + holes f.right
 def argumentSymbols (f : Flow Sym) : Nat := (symbolList f.left).length + (symbolList f.right).length
 
@@ -211,8 +211,8 @@ theorem flowSum_split (L : List (Flow Sym)) :
   induction L with
   | nil => rfl
   | cons f L ih =>
-    have h₁ := leaves_split f.left
-    have h₂ := leaves_split f.right
+    have h₁ := leafCount_split f.left
+    have h₂ := leafCount_split f.right
     simp only [flowSum,argumentLeaves,argumentHoles,argumentSymbols,List.map_cons,
       List.sum_cons] at ih ⊢
     omega
@@ -579,14 +579,14 @@ theorem width_le_log2 (D : Nat) (hD : 1 ≤ D) : width D ≤ Nat.log2 D + 5 := b
 theorem expand_bits (D w : Nat) :
     bits D w = 16*(D*D*D) + 76*(D*D) + 116*D + 45 +
       (8*(w*(D*D*D)) + 38*(w*(D*D)) + 68*(w*D) + 30*w) := by
-  rw [bits_eq,pow_three,pow_two,Nat.mul_add w,Nat.mul_add w,Nat.mul_add w,
+  rw [bits_eq,cube_eq_mul,square_eq_mul,Nat.mul_add w,Nat.mul_add w,Nat.mul_add w,
     Nat.mul_left_comm w 8,Nat.mul_left_comm w 38,Nat.mul_left_comm w 68,Nat.mul_comm w 30]
 
 /-- **`Θ(D³ w)` bits with identifiers of `w` bits**: for `D ≥ 1` and
 `w ≥ 1`, between `8 w D³` and `397 w D³`. -/
 theorem bits_bounds (D w : Nat) (hD : 1 ≤ D) (hw : 1 ≤ w) :
     8*w*D^3 ≤ bits D w ∧ bits D w ≤ 397*w*D^3 := by
-  rw [expand_bits,pow_three]
+  rw [expand_bits,cube_eq_mul]
   have h₁ : D*D ≤ D*D*D := Nat.le_mul_of_pos_right _ hD
   have h₂ : D ≤ D*D := Nat.le_mul_of_pos_right _ hD
   have h₃ : 1 ≤ D*D*D := by
