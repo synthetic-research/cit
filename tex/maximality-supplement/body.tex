@@ -534,7 +534,8 @@ makes every $\alpha_v$ fix the positions of $v$.
 \centering
 \small
 \begin{tabularx}{\textwidth}%
-  {@{}L{0.3\textwidth}>{\raggedright\arraybackslash}Xl@{}}
+  {@{}L{0.3\textwidth}>{\raggedright\arraybackslash}X%
+  >{\raggedright\arraybackslash\hyphenpenalty=10000}p{0.22\textwidth}@{}}
 \toprule
 Hypotheses & Result & Where \\
 \midrule
@@ -552,9 +553,9 @@ Hypotheses & Result & Where \\
 \cond{keeps partners}, \cond{finds partners} and \cond{rigid} & injective
   expansion, so $|\St(C)| \le |\Dir(C)|$ & Proposition~\ref{prop:split} \\
 \cond{separated}, \cond{keeps partners} and \cond{finds partners} &
-  surjective expansion & \compI, Theorem~``Expansion is a surjection'' \\
+  surjective expansion & \compI, Theorem ``Expansion is a surjection'' \\
 \cond{separated}, \cond{keeps partners}, \cond{finds partners} and
-  \cond{rigid} & bijective expansion & \compI, Theorem~``Expansion is a surjection'' \\
+  \cond{rigid} & bijective expansion & \compI, Theorem ``Expansion is a surjection'' \\
 \bottomrule
 \end{tabularx}
 \caption{What each hypothesis gives, for staging by parts under structural
