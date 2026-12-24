@@ -14912,9 +14912,9 @@
     "cfg:lem-foci",
     "cfg:thm-monoid-foci"
    ],
-   "fingerprint": "8ccb976efbafa48c",
+   "fingerprint": "494ff89bfe972f96",
    "proof_fingerprint": "e802155245517cf9",
-   "statement": "Let $w$ be a cut-free derivation with parameters of $\\Delta, B \\multimap\n\\unitp \\vdash C$, where $\\Delta$ is a list of formulas $H$ and $B$ and $C$\nare formulas $B$. Then there is a derivation $w'$ of $\\Delta \\vdash B \\tp\nC$ with the names of $w$ such that, up to symmetries,\n\\begin{leftdisplay}\n\\mathrm{ser}(w) = (\\mathrm{ev}_B \\otimes \\mathrm{id}_C) \\circ\n(\\mathrm{ser}(w') \\otimes \\mathrm{id}_{B \\multimap \\unitp}).\n\\end{leftdisplay}",
+   "statement": "Let $w$ be a cut-free derivation with parameters of $\\Delta, B \\multimap\n\\unitp \\vdash C$, where $\\Delta$ is a list of formulas $H$, and $B$ and\n$C$ are formulas of the form $B$. Then there is a derivation $w'$ of $\\Delta \\vdash B \\tp\nC$ with the names of $w$ such that, up to symmetries,\n\\begin{leftdisplay}\n\\mathrm{ser}(w) = (\\mathrm{ev}_B \\otimes \\mathrm{id}_C) \\circ\n(\\mathrm{ser}(w') \\otimes \\mathrm{id}_{B \\multimap \\unitp}).\n\\end{leftdisplay}",
    "checks": []
   },
   {
@@ -14991,9 +14991,9 @@
     "cfg:generic"
    ],
    "cited_by": [],
-   "fingerprint": "4e896f144ec62672",
+   "fingerprint": "d93a840d11a4756a",
    "proof_fingerprint": "630107077d39106a",
-   "statement": "Let $\\Gamma$ be a list of formulas $H$ and $B$ a formula $B$.\n\\begin{enumerate}\n\\item The maps from $\\Gamma$ to $B$ in the interpretation $c$ are the\n  series of derivations of $\\Gamma \\vdash B$ with names in $c$.\n\\item The maps in both interpretations $0$ and $1$ are the series of\n  proofs of $\\Gamma \\vdash B$; so are the maps to $H'_1 \\multimap \\dots\n  \\multimap H'_l \\multimap B$, for formulas $H'_1, \\dots, H'_l$ of the\n  form $H$, by currying, which does not change series.\n\\end{enumerate}",
+   "statement": "Let $\\Gamma$ be a list of formulas $H$, and $B$ a formula of the form $B$.\n\\begin{enumerate}\n\\item The maps from $\\Gamma$ to $B$ in the interpretation $c$ are the\n  series of derivations of $\\Gamma \\vdash B$ with names in $c$.\n\\item The maps in both interpretations $0$ and $1$ are the series of\n  proofs of $\\Gamma \\vdash B$; so are the maps to $H'_1 \\multimap \\dots\n  \\multimap H'_l \\multimap B$, for formulas $H'_1, \\dots, H'_l$ of the\n  form $H$, by currying, which does not change series.\n\\end{enumerate}",
    "checks": []
   },
   {

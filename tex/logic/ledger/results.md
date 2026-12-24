@@ -10007,12 +10007,12 @@ derivations suffice.
 - Proofs: [sections/app-proofs-configurations.tex:4123–4146](../sections/app-proofs-configurations.tex#L4123).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 8.65](#log-584), [Theorem 8.66](#log-585).
-- Fingerprint `8ccb976efbafa48c`, proofs `e802155245517cf9`.
+- Fingerprint `494ff89bfe972f96`, proofs `e802155245517cf9`.
 
 ```latex
 Let $w$ be a cut-free derivation with parameters of $\Delta, B \multimap
-\unitp \vdash C$, where $\Delta$ is a list of formulas $H$ and $B$ and $C$
-are formulas $B$. Then there is a derivation $w'$ of $\Delta \vdash B \tp
+\unitp \vdash C$, where $\Delta$ is a list of formulas $H$, and $B$ and
+$C$ are formulas of the form $B$. Then there is a derivation $w'$ of $\Delta \vdash B \tp
 C$ with the names of $w$ such that, up to symmetries,
 \begin{leftdisplay}
 \mathrm{ser}(w) = (\mathrm{ev}_B \otimes \mathrm{id}_C) \circ
@@ -10057,10 +10057,10 @@ In the interpretation $c$:
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.65](#log-584), [Lemma 8.64](#log-583), [Lemma 8.56](#log-575), [Lemma 8.57](#log-576), [Theorem 8.21](#log-461), [Lemma 8.54](#log-573), [Lemma 8.16](#log-456).
 - Cites sections: `cfg:generic`.
-- Fingerprint `4e896f144ec62672`, proofs `630107077d39106a`.
+- Fingerprint `d93a840d11a4756a`, proofs `630107077d39106a`.
 
 ```latex
-Let $\Gamma$ be a list of formulas $H$ and $B$ a formula $B$.
+Let $\Gamma$ be a list of formulas $H$, and $B$ a formula of the form $B$.
 \begin{enumerate}
 \item The maps from $\Gamma$ to $B$ in the interpretation $c$ are the
   series of derivations of $\Gamma \vdash B$ with names in $c$.

@@ -2320,8 +2320,8 @@ with $A_k = B \multimap C$, write $s_k(v) := \mathrm{ev}_B \circ (v
 
 \begin{lemma}[Removing a continuation]\label{cfg:lem-continuation}
 Let $w$ be a cut-free derivation with parameters of $\Delta, B \multimap
-\unitp \vdash C$, where $\Delta$ is a list of formulas $H$ and $B$ and $C$
-are formulas $B$. Then there is a derivation $w'$ of $\Delta \vdash B \tp
+\unitp \vdash C$, where $\Delta$ is a list of formulas $H$, and $B$ and
+$C$ are formulas of the form $B$. Then there is a derivation $w'$ of $\Delta \vdash B \tp
 C$ with the names of $w$ such that, up to symmetries,
 \begin{leftdisplay}
 \mathrm{ser}(w) = (\mathrm{ev}_B \otimes \mathrm{id}_C) \circ
@@ -2357,7 +2357,7 @@ items~(3) and~(4) follow by induction on the formulas, (3) through
 Lemma~\ref{cfg:lem-continuation} (Appendix~\ref{cfg:app-foci}).
 
 \begin{theorem}[Two monoid foci]\label{cfg:thm-monoid-foci}
-Let $\Gamma$ be a list of formulas $H$ and $B$ a formula $B$.
+Let $\Gamma$ be a list of formulas $H$, and $B$ a formula of the form $B$.
 \begin{enumerate}
 \item The maps from $\Gamma$ to $B$ in the interpretation $c$ are the
   series of derivations of $\Gamma \vdash B$ with names in $c$.
@@ -2456,7 +2456,7 @@ both; their points are not closed under convex combinations.
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{@{}p{0.22\linewidth}p{0.34\linewidth}p{0.36\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
 \toprule
 Theorem & Cleanliness & Definability \\
 \midrule
@@ -2738,7 +2738,7 @@ generic input and turns the derivation found there into a proof
 (Theorem~\ref{cfg:thm-generic}); through it, each lift to \slack\ types
 characterises, at every focus, the sequents built from operations with
 atomic results, and two foci of \tgt\ types together, or two predicates
-on points, characterise two fragments whose hypotheses may be
+on points, characterise two fragments whose hypotheses may contain
 implications between positive formulas (Table~\ref{cfg:tab-generic}). The additives are
 a product and a coproduct, and in \slack\ types the five linkings of
 Gustave's function sum to a uniform point that no proof of
