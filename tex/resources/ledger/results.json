@@ -430,9 +430,60 @@
    "end_line": 65,
    "section": "3.1",
    "section_title": "The composition bound",
-   "status_class": "partly Lean",
-   "status": "partly Lean: principal_flow_holes, principal_middle_holes and holes_le_bound (the bound, with occurrences of variables counted), sharp_principal and sharp_overlay (sharpness), overlay_count_le, excess_subadditive, principal_path_cap (ranks 1 and 2 along paths), path_profile (balance along paths), cap_three_counterexample (3 and 3 give 4), at main 603d9447; by hand: proof in the paper checked by computation: checks/composition/check.py (Appendix app:checks)",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: (1) ResourceClosure.product_bound, the rank being the number of distinct variables (ResourceClosure.distinctVars), which on a balanced flow is the number of occurrences that ResourceOverlay.resourceBound bounds (ResourceClosure.distinctVars_balanced); (2) ResourceClosure.product_bound_attained, over any alphabet with a symbol and for every principal unifier; (3) ResourceClosure.product_excess, and ResourceClosure.principal_path_excess for n flows renamed apart, by an induction along the path that unifies the links in stages; the closure at ranks 1 and 2, ResourceClosure.principal_path_rank_cap for principal products and ResourceInteraction.accepted_capped for the residuals of paths; 3 and 3 give 4, ResourceClosure.rank_three_gives_four; at main b99e0b8e checked by computation: checks/composition/check.py (Appendix app:checks)",
+   "lean": [
+    {
+     "name": "ResourceClosure.product_bound",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 138
+    },
+    {
+     "name": "ResourceClosure.distinctVars",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 40
+    },
+    {
+     "name": "ResourceOverlay.resourceBound",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean",
+     "line": 111
+    },
+    {
+     "name": "ResourceClosure.distinctVars_balanced",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 111
+    },
+    {
+     "name": "ResourceClosure.product_bound_attained",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 229
+    },
+    {
+     "name": "ResourceClosure.product_excess",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 158
+    },
+    {
+     "name": "ResourceClosure.principal_path_excess",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 344
+    },
+    {
+     "name": "ResourceClosure.principal_path_rank_cap",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 353
+    },
+    {
+     "name": "ResourceInteraction.accepted_capped",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean",
+     "line": 154
+    },
+    {
+     "name": "ResourceClosure.rank_three_gives_four",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 250
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
@@ -467,8 +518,8 @@
    "title": "Two compact closed subcategories",
    "label": "thm:caps",
    "file": "sections/s3-composition.tex",
-   "line": 101,
-   "end_line": 109,
+   "line": 108,
+   "end_line": 116,
    "section": "3.2",
    "section_title": "Two compact closed subcategories",
    "status_class": "partly Lean",
@@ -511,8 +562,8 @@
    "title": "The scanner",
    "label": "thm:scanner",
    "file": "sections/s3-composition.tex",
-   "line": 210,
-   "end_line": 232,
+   "line": 217,
+   "end_line": 239,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -602,8 +653,8 @@
    "title": "The ballast",
    "label": "comp:ballast",
    "file": "sections/s3-composition.tex",
-   "line": 299,
-   "end_line": 317,
+   "line": 306,
+   "end_line": 324,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "none",
@@ -630,8 +681,8 @@
    "title": "Ground codes",
    "label": "comp:codes",
    "file": "sections/s3-composition.tex",
-   "line": 334,
-   "end_line": 370,
+   "line": 341,
+   "end_line": 377,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -665,8 +716,8 @@
    "title": "Branching depths",
    "label": "comp:branching",
    "file": "sections/s3-composition.tex",
-   "line": 406,
-   "end_line": 427,
+   "line": 413,
+   "end_line": 434,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -700,8 +751,8 @@
    "title": "How fast the rank grows",
    "label": "comp:growth",
    "file": "sections/s3-composition.tex",
-   "line": 438,
-   "end_line": 445,
+   "line": 445,
+   "end_line": 452,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -734,8 +785,8 @@
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 473,
-   "end_line": 484,
+   "line": 480,
+   "end_line": 491,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -780,8 +831,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 499,
-     "end_line": 518
+     "line": 506,
+     "end_line": 525
     }
    ],
    "cites": [
@@ -805,8 +856,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 557,
-   "end_line": 580,
+   "line": 564,
+   "end_line": 587,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -838,8 +889,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 621,
-   "end_line": 633,
+   "line": 628,
+   "end_line": 640,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -848,8 +899,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 636,
-     "end_line": 649
+     "line": 643,
+     "end_line": 656
     }
    ],
    "cites": [],
@@ -870,8 +921,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 655,
-   "end_line": 664,
+   "line": 662,
+   "end_line": 671,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -880,8 +931,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 670,
-     "end_line": 684
+     "line": 677,
+     "end_line": 691
     }
    ],
    "cites": [
@@ -908,8 +959,8 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 699,
-   "end_line": 711,
+   "line": 706,
+   "end_line": 718,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -944,8 +995,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 756,
-   "end_line": 763,
+   "line": 763,
+   "end_line": 770,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -974,8 +1025,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 777,
-   "end_line": 789,
+   "line": 784,
+   "end_line": 796,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",

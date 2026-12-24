@@ -63,12 +63,19 @@ of $t_1' \eqd t_2$. Their principal product is $E := [\sy a^-(t_1[\theta]),
   \proofsitemlabel{comp:bound-3}
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: principal_flow_holes, principal_middle_holes and
-% holes_le_bound (the bound, with occurrences of variables counted),
-% sharp_principal and sharp_overlay (sharpness), overlay_count_le,
-% excess_subadditive, principal_path_cap (ranks 1 and 2 along paths),
-% path_profile (balance along paths), cap_three_counterexample (3 and 3
-% give 4), at main 603d9447; by hand: proof in the paper
+% status: Lean: (1) ResourceClosure.product_bound, the rank being the
+% number of distinct variables (ResourceClosure.distinctVars), which on a
+% balanced flow is the number of occurrences that
+% ResourceOverlay.resourceBound bounds
+% (ResourceClosure.distinctVars_balanced); (2)
+% ResourceClosure.product_bound_attained, over any alphabet with a symbol
+% and for every principal unifier; (3) ResourceClosure.product_excess, and
+% ResourceClosure.principal_path_excess for n flows renamed apart, by an
+% induction along the path that unifies the links in stages; the closure
+% at ranks 1 and 2, ResourceClosure.principal_path_rank_cap for principal
+% products and ResourceInteraction.accepted_capped for the residuals of
+% paths; 3 and 3 give 4, ResourceClosure.rank_three_gives_four; at main
+% b99e0b8e
 % checked by computation: checks/composition/check.py (Appendix app:checks)
 
 The proof (Appendix~\ref{app:proofs-composition}) counts comparable
