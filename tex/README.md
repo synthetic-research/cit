@@ -10,7 +10,7 @@ The four working manuscripts of *A Theory of Compositional Interaction* and thei
 | *A Theory of Compositional Interaction IV: Resources* | [resources/](resources/) |
 | *Composition under Structural Maximality* | [maximality-supplement/](maximality-supplement/) |
 | *Counts Summed over Degrees* | [summed-counts-supplement/](summed-counts-supplement/) |
-| *Where the Sources' Statements Fail* | [sources-note/](sources-note/) |
+| *Where Eng and Seiller's Statements Fail* | [sources-note/](sources-note/) |
 
 Approved versioned PDFs will be available in [Releases](https://github.com/synthetic-research/transcendental-syntax/releases). No approved research release is available yet.
 
