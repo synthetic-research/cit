@@ -9940,12 +9940,12 @@ for every expansion $S$ of $B$, then $h = h'$.
 <a id="log-575"></a>
 
 - Label `cfg:lem-cut`; [sections/s8-configurations.tex:2146–2150](../sections/s8-configurations.tex#L2146); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:3816–4013](../sections/app-proofs-configurations.tex#L3816).
+- Proofs: [sections/app-proofs-configurations.tex:3816–4015](../sections/app-proofs-configurations.tex#L3816).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.22](#log-530), [Theorem 8.7](#log-132), [Theorem 8.5](#log-129), [Corollary 8.8](#log-451), [Lemma 8.41](#log-531).
 - Cites sections: `cfg:generic`, `cfg:biproducts`.
 - Cited by: [Theorem 8.58](#log-577), [Corollary 8.63](#log-582), [Lemma 8.65](#log-584), [Theorem 8.66](#log-585), [Theorem 8.67](#log-586).
-- Fingerprint `38e4739562ac8af5`, proofs `2a2b7f2ab1182d8e`.
+- Fingerprint `38e4739562ac8af5`, proofs `c7a106bf5af7cdfb`.
 
 ```latex
 Every derivation with parameters of $\Delta \vdash C$ has a cut-free one
@@ -9958,7 +9958,7 @@ parameter rules may be copied or erased.
 <a id="log-576"></a>
 
 - Label `cfg:lem-expose`; [sections/s8-configurations.tex:2167–2182](../sections/s8-configurations.tex#L2167); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:4016–4028](../sections/app-proofs-configurations.tex#L4016).
+- Proofs: [sections/app-proofs-configurations.tex:4018–4030](../sections/app-proofs-configurations.tex#L4018).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.7](#log-132), [Corollary 8.8](#log-451).
 - Cited by: [Theorem 8.58](#log-577), [Corollary 8.63](#log-582), [Theorem 8.66](#log-585).
@@ -9986,7 +9986,7 @@ and $j$ a name.
 <a id="log-577"></a>
 
 - Label `cfg:thm-generic`; [sections/s8-configurations.tex:2189–2200](../sections/s8-configurations.tex#L2189); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:4031–4057](../sections/app-proofs-configurations.tex#L4031).
+- Proofs: [sections/app-proofs-configurations.tex:4033–4059](../sections/app-proofs-configurations.tex#L4033).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.56](#log-575), [Lemma 8.54](#log-573), [Lemma 8.57](#log-576), [Lemma 8.55](#log-574).
 - Cited by: [Corollary 8.59](#log-578), [Lemma 8.61](#log-580), [Theorem 8.62](#log-581), [Theorem 8.67](#log-586), [Remark 8.68](#log-587), [Remark 8.69](#log-588).
@@ -10031,7 +10031,7 @@ names are in $N$.
 <a id="log-579"></a>
 
 - Label `cfg:lem-term-points`; [sections/s8-configurations.tex:2252–2263](../sections/s8-configurations.tex#L2252); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:4060–4081](../sections/app-proofs-configurations.tex#L4060).
+- Proofs: [sections/app-proofs-configurations.tex:4062–4083](../sections/app-proofs-configurations.tex#L4062).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.13](#log-453), [Proposition 8.15](#log-455), [Proposition 8.18](#log-458), [Lemma 8.52](#log-571).
 - Cited by: [Lemma 8.61](#log-580), [Theorem 8.62](#log-581), [Corollary 8.63](#log-582).
@@ -10055,7 +10055,7 @@ In the term interpretation of $a$:
 <a id="log-580"></a>
 
 - Label `cfg:lem-term-define`; [sections/s8-configurations.tex:2269–2274](../sections/s8-configurations.tex#L2269); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:4084–4104](../sections/app-proofs-configurations.tex#L4084).
+- Proofs: [sections/app-proofs-configurations.tex:4086–4106](../sections/app-proofs-configurations.tex#L4086).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.54](#log-573), [Lemma 8.60](#log-579), [Theorem 8.58](#log-577).
 - Cited by: [Theorem 8.62](#log-581), [Corollary 8.63](#log-582).
@@ -10073,7 +10073,7 @@ names in $N$.
 <a id="log-581"></a>
 
 - Label `cfg:thm-atomic`; [sections/s8-configurations.tex:2281–2286](../sections/s8-configurations.tex#L2281); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:4107–4122](../sections/app-proofs-configurations.tex#L4107).
+- Proofs: [sections/app-proofs-configurations.tex:4109–4124](../sections/app-proofs-configurations.tex#L4109).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460), [Lemma 8.60](#log-579), [Lemma 8.52](#log-571), [Corollary 8.53](#log-572), [Lemma 8.61](#log-580), [Theorem 8.58](#log-577).
 - Cites sections: `cfg:generic`.
@@ -10108,7 +10108,7 @@ derivations suffice.
 <a id="log-583"></a>
 
 - Label `cfg:lem-continuation`; [sections/s8-configurations.tex:2332–2341](../sections/s8-configurations.tex#L2332); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:4125–4148](../sections/app-proofs-configurations.tex#L4125).
+- Proofs: [sections/app-proofs-configurations.tex:4127–4150](../sections/app-proofs-configurations.tex#L4127).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 8.65](#log-584), [Theorem 8.66](#log-585).
 - Fingerprint `494ff89bfe972f96`, proofs `e802155245517cf9`.
@@ -10129,7 +10129,7 @@ C$ with the names of $w$ such that, up to symmetries,
 <a id="log-584"></a>
 
 - Label `cfg:lem-foci`; [sections/s8-configurations.tex:2348–2363](../sections/s8-configurations.tex#L2348); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:4151–4195](../sections/app-proofs-configurations.tex#L4151).
+- Proofs: [sections/app-proofs-configurations.tex:4153–4197](../sections/app-proofs-configurations.tex#L4153).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.16](#log-456), [Lemma 8.56](#log-575), [Lemma 8.54](#log-573), [Corollary 8.59](#log-578), [Lemma 8.64](#log-583).
 - Cited by: [Theorem 8.66](#log-585), [Theorem 8.67](#log-586).
@@ -10157,7 +10157,7 @@ In the interpretation $c$:
 <a id="log-585"></a>
 
 - Label `cfg:thm-monoid-foci`; [sections/s8-configurations.tex:2370–2380](../sections/s8-configurations.tex#L2370); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:4198–4225](../sections/app-proofs-configurations.tex#L4198).
+- Proofs: [sections/app-proofs-configurations.tex:4200–4227](../sections/app-proofs-configurations.tex#L4200).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.65](#log-584), [Lemma 8.64](#log-583), [Lemma 8.56](#log-575), [Lemma 8.57](#log-576), [Theorem 8.21](#log-461), [Lemma 8.54](#log-573), [Lemma 8.16](#log-456).
 - Cites sections: `cfg:generic`.
@@ -10180,7 +10180,7 @@ Let $\Gamma$ be a list of formulas $H$, and $B$ a formula of the form $B$.
 <a id="log-586"></a>
 
 - Label `cfg:thm-unit-monoids`; [sections/s8-configurations.tex:2410–2422](../sections/s8-configurations.tex#L2410); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/app-proofs-configurations.tex:4228–4251](../sections/app-proofs-configurations.tex#L4228).
+- Proofs: [sections/app-proofs-configurations.tex:4230–4253](../sections/app-proofs-configurations.tex#L4230).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.65](#log-584), [Lemma 8.56](#log-575), [Lemma 8.54](#log-573), [Lemma 8.52](#log-571), [Corollary 8.53](#log-572), [Theorem 8.58](#log-577).
 - Fingerprint `4ec9fd09f9a3ec2d`, proofs `7f69d6dbaf7d1327`.
@@ -10265,7 +10265,7 @@ function with property~(P) (Lemma~\ref{cfg:lem-reconstruction}).
 <a id="log-130"></a>
 
 - Label `copying:prop-additives`; [sections/s8-configurations.tex:2525–2556](../sections/s8-configurations.tex#L2525); Section 8.10 (The additives).
-- Proofs: [sections/app-proofs-configurations.tex:4254–4362](../sections/app-proofs-configurations.tex#L4254).
+- Proofs: [sections/app-proofs-configurations.tex:4256–4364](../sections/app-proofs-configurations.tex#L4256).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.9](#log-036), [Theorem 8.5](#log-129), [Lemma 3.9](#log-017), [Lemma 3.10](#log-018).
 - Cited by: [Remark 8.12](#log-131), [Definition 8.71](#log-481), [Theorem 8.73](#log-483).
@@ -10341,7 +10341,7 @@ a cut reads the same from either side.
 <a id="log-482"></a>
 
 - Label `cfg:lem-mall-cut`; [sections/s8-configurations.tex:2611–2616](../sections/s8-configurations.tex#L2611); Section 8.10 (The additives).
-- Proofs: [sections/app-proofs-configurations.tex:4365–4416](../sections/app-proofs-configurations.tex#L4365).
+- Proofs: [sections/app-proofs-configurations.tex:4367–4418](../sections/app-proofs-configurations.tex#L4367).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.71](#log-481).
 - Cited by: [Theorem 8.73](#log-483).
@@ -10359,7 +10359,7 @@ proof of a sequent is the series of a cut-free proof of it.
 <a id="log-483"></a>
 
 - Label `cfg:thm-gustave`; [sections/s8-configurations.tex:2628–2650](../sections/s8-configurations.tex#L2628); Section 8.10 (The additives).
-- Proofs: [sections/app-proofs-configurations.tex:4419–4492](../sections/app-proofs-configurations.tex#L4419).
+- Proofs: [sections/app-proofs-configurations.tex:4421–4494](../sections/app-proofs-configurations.tex#L4421).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.70](#log-130), [Theorem 8.5](#log-129), [Definition 8.71](#log-481), [Definition 8.13](#log-453), [Lemma 8.72](#log-482).
 - Fingerprint `b3e83a5627e9ae98`, proofs `0c672e781bb76727`.
