@@ -485,7 +485,8 @@ def residual (C : LabelledConfiguration Symbol Pos) (D : PlacedConfiguration Sym
     obtain ⟨N, hN⟩ := hD
     exact (C.labelledBy.of_contract hN).congr fun p hp => (ite_eq_left hp).symm⟩
 
-theorem residual_congr (C : LabelledConfiguration Symbol Pos) {D D' : PlacedConfiguration Symbol Pos}
+theorem residual_congr (C : LabelledConfiguration Symbol Pos)
+    {D D' : PlacedConfiguration Symbol Pos}
     (hD : ∃ N, C.values.contract N = some D) (hD' : ∃ N, C.values.contract N = some D')
     (h : D = D') : C.residual D hD = C.residual D' hD' := by
   subst h
@@ -655,7 +656,8 @@ def Variant (L L' : LabelledList Symbol Pos) : Prop :=
 
 open Classical in
 /-- The labelled configuration of a labelled list on positions. -/
-noncomputable def toConfiguration (L : LabelledList Symbol Pos) : LabelledConfiguration Symbol Pos :=
+noncomputable def toConfiguration (L : LabelledList Symbol Pos) :
+    LabelledConfiguration Symbol Pos :=
   ⟨PlacedConfiguration.mk L.values,
     fun p => if p ∈ L.values.positions then Label.mk (L.label p) else Label.off,
     fun p hp => ite_eq_right hp,

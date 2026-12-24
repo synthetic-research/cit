@@ -158,7 +158,8 @@ theorem labelledSystem_staged : (labelledSystem k Symbol Pos).Staged := by
   refine ⟨fun C => ?_, fun C N N' hd h => ?_⟩
   · rw [labelledSystem_contract, LabelledConfiguration.contract_empty, optionSingle_some]
   · rw [labelledSystem_contract,
-      LabelledConfiguration.contract_union C (disjoint_pairSupport_of_labelledSystem_isMatching hd h),
+      LabelledConfiguration.contract_union C
+        (disjoint_pairSupport_of_labelledSystem_isMatching hd h),
       optionSingle_bind]
     rfl
 
@@ -204,7 +205,8 @@ theorem contract_single_mul_single_isSome {p q : Pos} (hpq : p ≠ q) {a b : Lit
   let σ := PlacedList.apartPerm L₁ L₂
   have hap : L₁.Apart (L₂.rename σ) := PlacedList.apart_rename_apartPerm L₁ L₂
   have hv : (single p (.literal a) * single q (.literal b) :
-      LabelledConfiguration Symbol Pos).values = PlacedConfiguration.mk (L₁.glue (L₂.rename σ)) := by
+      LabelledConfiguration Symbol Pos).values =
+        PlacedConfiguration.mk (L₁.glue (L₂.rename σ)) := by
     rw [mul_values]
     show PlacedConfiguration.mk L₁ * PlacedConfiguration.mk L₂ = _
     rw [← PlacedConfiguration.mk_rename σ L₂, PlacedConfiguration.mk_mul_mk_of_apart hap]
