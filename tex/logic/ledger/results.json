@@ -12521,8 +12521,8 @@
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
    "file": "sections/s8-configurations.tex",
-   "line": 96,
-   "end_line": 106,
+   "line": 97,
+   "end_line": 107,
    "section": "8.1",
    "section_title": "The category",
    "status_class": "none",
@@ -12545,8 +12545,8 @@
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
    "file": "sections/s8-configurations.tex",
-   "line": 120,
-   "end_line": 125,
+   "line": 121,
+   "end_line": 126,
    "section": "8.1",
    "section_title": "The category",
    "status_class": "by hand",
@@ -12582,8 +12582,8 @@
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
    "file": "sections/s8-configurations.tex",
-   "line": 142,
-   "end_line": 166,
+   "line": 143,
+   "end_line": 167,
    "section": "8.1",
    "section_title": "The category",
    "status_class": "by hand",
@@ -12627,8 +12627,8 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s8-configurations.tex",
-   "line": 213,
-   "end_line": 224,
+   "line": 214,
+   "end_line": 225,
    "section": "8.1",
    "section_title": "The category",
    "status_class": "by hand",
@@ -12662,8 +12662,8 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s8-configurations.tex",
-   "line": 260,
-   "end_line": 282,
+   "line": 261,
+   "end_line": 283,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12700,8 +12700,8 @@
    "title": "Countable biproducts of the unit",
    "label": "cfg:rem-countable-biproduct",
    "file": "sections/s8-configurations.tex",
-   "line": 300,
-   "end_line": 314,
+   "line": 301,
+   "end_line": 315,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12736,8 +12736,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s8-configurations.tex",
-   "line": 351,
-   "end_line": 395,
+   "line": 352,
+   "end_line": 396,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12780,8 +12780,8 @@
    "title": "The free exponential",
    "label": "cfg:cor-free-exponential",
    "file": "sections/s8-configurations.tex",
-   "line": 424,
-   "end_line": 441,
+   "line": 425,
+   "end_line": 442,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12821,8 +12821,8 @@
    "title": "The exponential of the unit",
    "label": "cfg:lem-exp-unit",
    "file": "sections/s8-configurations.tex",
-   "line": 447,
-   "end_line": 466,
+   "line": 448,
+   "end_line": 467,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12858,8 +12858,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s8-configurations.tex",
-   "line": 484,
-   "end_line": 488,
+   "line": 485,
+   "end_line": 489,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12891,8 +12891,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s8-configurations.tex",
-   "line": 518,
-   "end_line": 533,
+   "line": 519,
+   "end_line": 534,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12901,8 +12901,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 536,
-     "end_line": 558
+     "line": 537,
+     "end_line": 559
     }
    ],
    "cites": [
@@ -12926,8 +12926,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 579,
-   "end_line": 606,
+   "line": 580,
+   "end_line": 607,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -12954,8 +12954,8 @@
    "title": "\\Slack\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:def-types",
    "file": "sections/s8-configurations.tex",
-   "line": 643,
-   "end_line": 657,
+   "line": 644,
+   "end_line": 658,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "none",
@@ -12985,8 +12985,8 @@
    "title": "\\Intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:def-closure-types",
    "file": "sections/s8-configurations.tex",
-   "line": 659,
-   "end_line": 670,
+   "line": 660,
+   "end_line": 671,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "none",
@@ -13014,8 +13014,8 @@
    "title": "\\Slack\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:prop-slack",
    "file": "sections/s8-configurations.tex",
-   "line": 696,
-   "end_line": 712,
+   "line": 697,
+   "end_line": 713,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -13054,8 +13054,8 @@
    "title": "The \\intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:lem-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 719,
-   "end_line": 748,
+   "line": 720,
+   "end_line": 749,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -13098,8 +13098,8 @@
    "title": "Interpretations and lifts over $\\Kar(\\Cfg)$",
    "label": "cfg:def-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 769,
-   "end_line": 793,
+   "line": 770,
+   "end_line": 794,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -13137,8 +13137,8 @@
    "title": "Lifts are comonads, and points of \\slack\\ types are rigid",
    "label": "cfg:prop-rigid",
    "file": "sections/s8-configurations.tex",
-   "line": 795,
-   "end_line": 808,
+   "line": 796,
+   "end_line": 809,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13147,8 +13147,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 811,
-     "end_line": 828
+     "line": 812,
+     "end_line": 829
     },
     {
      "file": "sections/app-proofs-configurations.tex",
@@ -13192,8 +13192,8 @@
    "title": "Least and greatest lifts of the \\intv\\ and \\tgt\\ kinds",
    "label": "cfg:prop-closure-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 834,
-   "end_line": 882,
+   "line": 835,
+   "end_line": 883,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13228,8 +13228,8 @@
    "title": "MELL is sound over $\\Kar(\\Cfg)$",
    "label": "cfg:thm-sound",
    "file": "sections/s8-configurations.tex",
-   "line": 891,
-   "end_line": 914,
+   "line": 892,
+   "end_line": 915,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13277,8 +13277,8 @@
    "title": "MELL is sound in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-sound-closure",
    "file": "sections/s8-configurations.tex",
-   "line": 920,
-   "end_line": 944,
+   "line": 921,
+   "end_line": 945,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13317,8 +13317,8 @@
    "title": "Proofs with units",
    "label": "cfg:lem-unit-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 977,
-   "end_line": 1007,
+   "line": 978,
+   "end_line": 1008,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13361,8 +13361,8 @@
    "title": "Test comonoids and comparison lifts",
    "label": "cfg:def-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1019,
-   "end_line": 1044,
+   "line": 1020,
+   "end_line": 1045,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -13387,8 +13387,8 @@
    "title": "Comparison lifts are lifts",
    "label": "cfg:prop-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1046,
-   "end_line": 1051,
+   "line": 1047,
+   "end_line": 1052,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13426,8 +13426,8 @@
    "title": "Meets of lifts",
    "label": "cfg:prop-meets",
    "file": "sections/s8-configurations.tex",
-   "line": 1054,
-   "end_line": 1072,
+   "line": 1055,
+   "end_line": 1073,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13463,8 +13463,8 @@
    "title": "Every lift is a meet of comparison lifts",
    "label": "cfg:thm-every-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1079,
-   "end_line": 1088,
+   "line": 1080,
+   "end_line": 1089,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13499,8 +13499,8 @@
    "title": "Liftings of monads",
    "label": "cfg:rem-ksu",
    "file": "sections/s8-configurations.tex",
-   "line": 1091,
-   "end_line": 1105,
+   "line": 1092,
+   "end_line": 1106,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -13528,8 +13528,8 @@
    "title": "The lifts of this section",
    "label": "cfg:ex-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1107,
-   "end_line": 1150,
+   "line": 1108,
+   "end_line": 1151,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13566,8 +13566,8 @@
    "title": "Multiplicative linear logic over configurations",
    "label": "cfg:thm-mll",
    "file": "sections/s8-configurations.tex",
-   "line": 1166,
-   "end_line": 1189,
+   "line": 1167,
+   "end_line": 1190,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -13604,8 +13604,8 @@
    "title": "Convex foci",
    "label": "cfg:prop-convex",
    "file": "sections/s8-configurations.tex",
-   "line": 1209,
-   "end_line": 1219,
+   "line": 1210,
+   "end_line": 1220,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -13614,8 +13614,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 1222,
-     "end_line": 1239
+     "line": 1223,
+     "end_line": 1240
     }
    ],
    "cites": [
@@ -13640,8 +13640,8 @@
    "title": "Merging copies",
    "label": "cfg:lem-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 1275,
-   "end_line": 1287,
+   "line": 1276,
+   "end_line": 1288,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13682,8 +13682,8 @@
    "title": "Proofs with tensor conclusions",
    "label": "cfg:lem-tensor-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1314,
-   "end_line": 1322,
+   "line": 1315,
+   "end_line": 1323,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13720,8 +13720,8 @@
    "title": "The count lift",
    "label": "cfg:thm-count-depth",
    "file": "sections/s8-configurations.tex",
-   "line": 1325,
-   "end_line": 1337,
+   "line": 1326,
+   "end_line": 1338,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13767,8 +13767,8 @@
    "title": "Sharpness",
    "label": "cfg:rem-count-sharp",
    "file": "sections/s8-configurations.tex",
-   "line": 1362,
-   "end_line": 1372,
+   "line": 1363,
+   "end_line": 1373,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13795,8 +13795,8 @@
    "title": "Sequents without uniform points, and classical MELL",
    "label": "cfg:prop-no-points",
    "file": "sections/s8-configurations.tex",
-   "line": 1380,
-   "end_line": 1394,
+   "line": 1381,
+   "end_line": 1395,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13832,8 +13832,8 @@
    "title": "Proofs with an exponential conclusion",
    "label": "cfg:lem-promotion-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1422,
-   "end_line": 1427,
+   "line": 1423,
+   "end_line": 1428,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -13868,8 +13868,8 @@
    "title": "Four lifts suffice",
    "label": "cfg:thm-four-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1445,
-   "end_line": 1465,
+   "line": 1446,
+   "end_line": 1466,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -13909,8 +13909,8 @@
    "title": "One lift for each focus with four scalars",
    "label": "cfg:thm-one-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1485,
-   "end_line": 1497,
+   "line": 1486,
+   "end_line": 1498,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -13947,8 +13947,8 @@
    "title": "Single lifts",
    "label": "cfg:thm-single-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1514,
-   "end_line": 1535,
+   "line": 1515,
+   "end_line": 1536,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -13984,8 +13984,8 @@
    "title": "Deeper exponentials",
    "label": "cfg:thm-deeper",
    "file": "sections/s8-configurations.tex",
-   "line": 1544,
-   "end_line": 1566,
+   "line": 1545,
+   "end_line": 1567,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14019,8 +14019,8 @@
    "title": "Trees of a formula",
    "label": "cfg:lem-formula-trees",
    "file": "sections/s8-configurations.tex",
-   "line": 1606,
-   "end_line": 1625,
+   "line": 1607,
+   "end_line": 1626,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14064,8 +14064,8 @@
    "title": "Patterns and templates",
    "label": "cfg:def-templates",
    "file": "sections/s8-configurations.tex",
-   "line": 1670,
-   "end_line": 1695,
+   "line": 1671,
+   "end_line": 1696,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -14088,8 +14088,8 @@
    "title": "Proofs act through their responses",
    "label": "cfg:lem-responses",
    "file": "sections/s8-configurations.tex",
-   "line": 1701,
-   "end_line": 1711,
+   "line": 1702,
+   "end_line": 1712,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14125,8 +14125,8 @@
    "title": "Responses with templates come from proofs",
    "label": "cfg:lem-reconstruction",
    "file": "sections/s8-configurations.tex",
-   "line": 1718,
-   "end_line": 1722,
+   "line": 1719,
+   "end_line": 1723,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14162,8 +14162,8 @@
    "title": "The forest and repetition lifts",
    "label": "cfg:def-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1770,
-   "end_line": 1783,
+   "line": 1771,
+   "end_line": 1784,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -14188,8 +14188,8 @@
    "title": "The forest and repetition lifts are lifts",
    "label": "cfg:prop-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1788,
-   "end_line": 1794,
+   "line": 1789,
+   "end_line": 1795,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14226,8 +14226,8 @@
    "title": "Two lifts for positive sequents",
    "label": "cfg:thm-two-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1797,
-   "end_line": 1811,
+   "line": 1798,
+   "end_line": 1812,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14271,8 +14271,8 @@
    "title": "Both lifts are needed",
    "label": "cfg:rem-both-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1832,
-   "end_line": 1848,
+   "line": 1833,
+   "end_line": 1849,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14317,8 +14317,8 @@
    "title": "Rational means do not suffice",
    "label": "cfg:prop-rational-means",
    "file": "sections/s8-configurations.tex",
-   "line": 1854,
-   "end_line": 1862,
+   "line": 1855,
+   "end_line": 1863,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14358,8 +14358,8 @@
    "title": "The exponential in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 1892,
-   "end_line": 1911,
+   "line": 1893,
+   "end_line": 1912,
    "section": "8.8",
    "section_title": "The \\intv\\ and \\tgt\\ kinds",
    "status_class": "by hand",
@@ -14399,8 +14399,8 @@
    "title": "Copies under the comonoid maps",
    "label": "cfg:cor-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 1981,
-   "end_line": 1991,
+   "line": 1982,
+   "end_line": 1992,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14409,8 +14409,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 1994,
-     "end_line": 2003
+     "line": 1995,
+     "end_line": 2004
     }
    ],
    "cites": [
@@ -14434,8 +14434,8 @@
    "title": "Plain terms survive",
    "label": "cfg:lem-survive",
    "file": "sections/s8-configurations.tex",
-   "line": 2069,
-   "end_line": 2081,
+   "line": 2072,
+   "end_line": 2084,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14472,8 +14472,8 @@
    "title": "Two ways to remove plain terms",
    "label": "cfg:cor-clean",
    "file": "sections/s8-configurations.tex",
-   "line": 2089,
-   "end_line": 2101,
+   "line": 2092,
+   "end_line": 2104,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14482,8 +14482,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2104,
-     "end_line": 2107
+     "line": 2107,
+     "end_line": 2110
     }
    ],
    "cites": [
@@ -14508,8 +14508,8 @@
    "title": "Support and runs",
    "label": "cfg:lem-runs",
    "file": "sections/s8-configurations.tex",
-   "line": 2109,
-   "end_line": 2122,
+   "line": 2112,
+   "end_line": 2125,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14548,8 +14548,8 @@
    "title": "Decoding at a generic input",
    "label": "cfg:lem-decode",
    "file": "sections/s8-configurations.tex",
-   "line": 2131,
-   "end_line": 2136,
+   "line": 2134,
+   "end_line": 2139,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14580,8 +14580,8 @@
    "title": "Cut elimination with parameters",
    "label": "cfg:lem-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2143,
-   "end_line": 2147,
+   "line": 2146,
+   "end_line": 2150,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14591,7 +14591,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 3816,
-     "end_line": 4011
+     "end_line": 4013
     }
    ],
    "cites": [
@@ -14613,7 +14613,7 @@
     "cfg:thm-unit-monoids"
    ],
    "fingerprint": "38e4739562ac8af5",
-   "proof_fingerprint": "f59005de07399b36",
+   "proof_fingerprint": "2a2b7f2ab1182d8e",
    "statement": "Every derivation with parameters of $\\Delta \\vdash C$ has a cut-free one\nwith the same series, whose names are among those of the first;\nparameter rules may be copied or erased.",
    "checks": []
   },
@@ -14625,8 +14625,8 @@
    "title": "Exposing a name",
    "label": "cfg:lem-expose",
    "file": "sections/s8-configurations.tex",
-   "line": 2164,
-   "end_line": 2179,
+   "line": 2167,
+   "end_line": 2182,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14635,8 +14635,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4014,
-     "end_line": 4026
+     "line": 4016,
+     "end_line": 4028
     }
    ],
    "cites": [
@@ -14662,8 +14662,8 @@
    "title": "Recognition at a generic point",
    "label": "cfg:thm-generic",
    "file": "sections/s8-configurations.tex",
-   "line": 2186,
-   "end_line": 2197,
+   "line": 2189,
+   "end_line": 2200,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14672,8 +14672,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4029,
-     "end_line": 4055
+     "line": 4031,
+     "end_line": 4057
     }
    ],
    "cites": [
@@ -14704,8 +14704,8 @@
    "title": "Reading at fresh names",
    "label": "cfg:cor-fresh",
    "file": "sections/s8-configurations.tex",
-   "line": 2210,
-   "end_line": 2218,
+   "line": 2213,
+   "end_line": 2221,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14714,8 +14714,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2221,
-     "end_line": 2226
+     "line": 2224,
+     "end_line": 2229
     }
    ],
    "cites": [
@@ -14739,8 +14739,8 @@
    "title": "Points of a term interpretation",
    "label": "cfg:lem-term-points",
    "file": "sections/s8-configurations.tex",
-   "line": 2249,
-   "end_line": 2260,
+   "line": 2252,
+   "end_line": 2263,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14749,8 +14749,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4058,
-     "end_line": 4079
+     "line": 4060,
+     "end_line": 4081
     }
    ],
    "cites": [
@@ -14766,7 +14766,7 @@
     "cfg:cor-term-define"
    ],
    "fingerprint": "b9d1a4ecd18f8867",
-   "proof_fingerprint": "f636b0a8feb56c66",
+   "proof_fingerprint": "2afc8f99d36a20d9",
    "statement": "In the term interpretation of $a$:\n\\begin{enumerate}\n\\item the points of a formula $P$ are the values of its expressions;\n\\item for every name $j$ in $a$, $s_j$ is a point of $A_j$ and\n  $s_j^\\sharp$ one of ${!A_j}$; so every generic input of a list of\n  formulas $H$ with names in $a$ is a point;\n\\item no point of a formula $Y$ is $\\zs$;\n\\item every point of a formula $Y$ is owned by finitely many names in\n  $a$.\n\\end{enumerate}",
    "checks": []
   },
@@ -14778,8 +14778,8 @@
    "title": "Points are derivations",
    "label": "cfg:lem-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2266,
-   "end_line": 2271,
+   "line": 2269,
+   "end_line": 2274,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14788,8 +14788,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4082,
-     "end_line": 4102
+     "line": 4084,
+     "end_line": 4104
     }
    ],
    "cites": [
@@ -14815,8 +14815,8 @@
    "title": "Operations with atomic results",
    "label": "cfg:thm-atomic",
    "file": "sections/s8-configurations.tex",
-   "line": 2278,
-   "end_line": 2283,
+   "line": 2281,
+   "end_line": 2286,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14825,8 +14825,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4105,
-     "end_line": 4120
+     "line": 4107,
+     "end_line": 4122
     }
    ],
    "cites": [
@@ -14856,8 +14856,8 @@
    "title": "Definability",
    "label": "cfg:cor-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2293,
-   "end_line": 2297,
+   "line": 2296,
+   "end_line": 2300,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14866,8 +14866,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2300,
-     "end_line": 2309
+     "line": 2303,
+     "end_line": 2312
     }
    ],
    "cites": [
@@ -14892,8 +14892,8 @@
    "title": "Removing a continuation",
    "label": "cfg:lem-continuation",
    "file": "sections/s8-configurations.tex",
-   "line": 2329,
-   "end_line": 2338,
+   "line": 2332,
+   "end_line": 2341,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14902,8 +14902,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4123,
-     "end_line": 4146
+     "line": 4125,
+     "end_line": 4148
     }
    ],
    "cites": [],
@@ -14925,8 +14925,8 @@
    "title": "Readings at the foci",
    "label": "cfg:lem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2345,
-   "end_line": 2360,
+   "line": 2348,
+   "end_line": 2363,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14935,8 +14935,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4149,
-     "end_line": 4193
+     "line": 4151,
+     "end_line": 4195
     }
    ],
    "cites": [
@@ -14951,9 +14951,9 @@
     "cfg:thm-monoid-foci",
     "cfg:thm-unit-monoids"
    ],
-   "fingerprint": "ed27263cad4c4389",
+   "fingerprint": "357bdda74383f599",
    "proof_fingerprint": "62c641fce3035243",
-   "statement": "In the interpretation $c$:\n\\begin{enumerate}\n\\item $M_c$ is closed under products and contains $\\emptyconf$, so it is\n  the set of points and the set of tests of $\\unitp$; and each member of\n  $S^c_A$ is owned by finitely many names in $c$;\n\\item if a series $t$ from a list $\\Gamma$ to $I$ sends every generic\n  input of $\\Gamma$ with names in $c$ and given slots into $M_c$, then $t\n  = \\mathrm{ser}(w)$ for a cut-free derivation $w$ of $\\Gamma \\vdash\n  \\unitp$ with names in $c$;\n\\item every point of a formula $B$ is in $S^c_B$;\n\\item for every name $j$ in $c$, $s_j$ is a point of $A_j$; and every\n  test of a formula $B$ is the series of a derivation of $B \\vdash\n  \\unitp$ with names in $c$.\n\\end{enumerate}",
+   "statement": "In the interpretation $c$:\n\\begin{enumerate}\n\\item $M_c$ is closed under products and contains $\\emptyconf$, so it is\n  the set of points and the set of tests of $\\unitp$; and each member of\n  $S^c_A$ is owned by finitely many names in $c$;\n\\item if a series $t$ from a list $\\Gamma$ of formulas $H$ to $I$, with each slot fixed as linear or reusable, sends every generic\n  input of $\\Gamma$ with names in $c$ and these slots into $M_c$, then $t\n  = \\mathrm{ser}(w)$ for a cut-free derivation $w$ of $\\Gamma \\vdash\n  \\unitp$ with names in $c$;\n\\item every point of a formula $B$ is in $S^c_B$;\n\\item for every name $j$ in $c$, $s_j$ is a point of $A_j$; and every\n  test of a formula $B$ is the series of a derivation of $B \\vdash\n  \\unitp$ with names in $c$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -14964,8 +14964,8 @@
    "title": "Two monoid foci",
    "label": "cfg:thm-monoid-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2367,
-   "end_line": 2377,
+   "line": 2370,
+   "end_line": 2380,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14974,8 +14974,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4196,
-     "end_line": 4223
+     "line": 4198,
+     "end_line": 4225
     }
    ],
    "cites": [
@@ -15004,8 +15004,8 @@
    "title": "Two unit monoids",
    "label": "cfg:thm-unit-monoids",
    "file": "sections/s8-configurations.tex",
-   "line": 2407,
-   "end_line": 2419,
+   "line": 2410,
+   "end_line": 2422,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15014,8 +15014,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4226,
-     "end_line": 4249
+     "line": 4228,
+     "end_line": 4251
     }
    ],
    "cites": [
@@ -15041,8 +15041,8 @@
    "title": "What the observations supply",
    "label": "cfg:rem-supply",
    "file": "sections/s8-configurations.tex",
-   "line": 2428,
-   "end_line": 2462,
+   "line": 2431,
+   "end_line": 2465,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15071,8 +15071,8 @@
    "title": "Intrinsic observations",
    "label": "cfg:rem-intrinsic",
    "file": "sections/s8-configurations.tex",
-   "line": 2494,
-   "end_line": 2499,
+   "line": 2497,
+   "end_line": 2502,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15099,8 +15099,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s8-configurations.tex",
-   "line": 2522,
-   "end_line": 2553,
+   "line": 2525,
+   "end_line": 2556,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -15109,8 +15109,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4252,
-     "end_line": 4360
+     "line": 4254,
+     "end_line": 4362
     }
    ],
    "cites": [
@@ -15138,8 +15138,8 @@
    "title": "Series of proofs with additives",
    "label": "cfg:def-mall-series",
    "file": "sections/s8-configurations.tex",
-   "line": 2585,
-   "end_line": 2606,
+   "line": 2588,
+   "end_line": 2609,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "none",
@@ -15168,8 +15168,8 @@
    "title": "Cut elimination with additives",
    "label": "cfg:lem-mall-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2608,
-   "end_line": 2613,
+   "line": 2611,
+   "end_line": 2616,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -15178,8 +15178,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4363,
-     "end_line": 4414
+     "line": 4365,
+     "end_line": 4416
     }
    ],
    "cites": [
@@ -15202,8 +15202,8 @@
    "title": "Gustave's function",
    "label": "cfg:thm-gustave",
    "file": "sections/s8-configurations.tex",
-   "line": 2625,
-   "end_line": 2647,
+   "line": 2628,
+   "end_line": 2650,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -15212,8 +15212,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4417,
-     "end_line": 4490
+     "line": 4419,
+     "end_line": 4492
     }
    ],
    "cites": [
@@ -15868,8 +15868,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s8-scope.tex",
-   "line": 255,
-   "end_line": 297,
+   "line": 256,
+   "end_line": 298,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",

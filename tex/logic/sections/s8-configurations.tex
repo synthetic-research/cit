@@ -48,7 +48,8 @@ a series read at a generic input into a proof
 (Theorem~\ref{cfg:thm-generic}): each lift to \slack\ types
 characterises, at every focus, the sequents built from operations with
 atomic results (Theorem~\ref{cfg:thm-atomic}), and two foci of \tgt\
-types, or two predicates on points, characterise two fragments whose
+types with the polar lift, or two predicates on points, characterise two
+fragments whose
 hypotheses may contain implications between positive formulas
 (Theorems~\ref{cfg:thm-monoid-foci} and~\ref{cfg:thm-unit-monoids}).
 Lastly
@@ -2044,13 +2045,15 @@ occurs in no other literal, together with the plain term $(c_{j, T, m, r,
 \sy b, \ell}, y_{\sy b, \ell})$, its \emph{tag pair}. The \emph{generic
 point} of $j$ is $s_j := \sum_{T, m, r} i_T \circ a_{j, T, m, r}$, and
 $s_j^\sharp$ is its promotion, on the object of ${!A_j}$. A plain term is
-\emph{owned} by $j$ if it is a marker $c_{j, \dots}$ or a tag pair with
-first component $c_{j, \dots}$, and a series is \emph{owned} by a set of
-names when each of its plain terms is owned by a name in the set.
-Markers and tag pairs carry distinct fixed outer tags, used for nothing
-else; so no instance of a tag pair is a marker, every plain term is owned
-by at most one name, and the terms owned by the names of a set form a set
-closed under substituting terms for variables. A \emph{generic input} of
+\emph{owned} by $j$ if it is a marker $c_{j, \dots}$ or a pair $(c_{j,
+\dots}, t)$ for some term $t$, such as a tag pair or one of its instances,
+and a series is \emph{owned} by a set of names when each of its plain
+terms is owned by a name in the set. The constants $c_{j, T, m, r}$ of
+the markers and $c_{j, T, m, r, \sy b, \ell}$ of the tag pairs are
+pairwise distinct and used for nothing else; so no instance of a tag pair
+is a marker, every plain term is owned by at most one name, and the terms
+owned by the names of a set form a set closed under substituting terms
+for variables. A \emph{generic input} of
 $\Gamma = A_1, \dots, A_n$ chooses pairwise distinct names $j_1, \dots,
 j_n$, its \emph{names}, and is $G := \bigotimes_k g_k$, where either
 $A_{j_k} = A_k$ and $g_k = s_{j_k}$, the slot $k$ being \emph{linear}, or
@@ -2148,7 +2151,7 @@ parameter rules may be copied or erased.
 % status: by hand, proof in the paper
 
 The proof takes its cases from Bierman's cut elimination for
-intuitionistic linear logic \cite[Lemma~1, pp.~10--22]{Bierman1994},
+intuitionistic linear logic \cite[Lemma~1, pp.~11--22]{Bierman1994},
 with cuts of several copies of a formula, but eliminates topmost cuts
 first, by induction on the cut formula and then on the sum of the depths
 of the two premises, in place of his induction on the cut rank
@@ -2348,8 +2351,8 @@ In the interpretation $c$:
 \item $M_c$ is closed under products and contains $\emptyconf$, so it is
   the set of points and the set of tests of $\unitp$; and each member of
   $S^c_A$ is owned by finitely many names in $c$;
-\item if a series $t$ from a list $\Gamma$ to $I$ sends every generic
-  input of $\Gamma$ with names in $c$ and given slots into $M_c$, then $t
+\item if a series $t$ from a list $\Gamma$ of formulas $H$ to $I$, with each slot fixed as linear or reusable, sends every generic
+  input of $\Gamma$ with names in $c$ and these slots into $M_c$, then $t
   = \mathrm{ser}(w)$ for a cut-free derivation $w$ of $\Gamma \vdash
   \unitp$ with names in $c$;
 \item every point of a formula $B$ is in $S^c_B$;
@@ -2473,9 +2476,9 @@ operations with atomic results (\slack, every focus;
   for each alphabet, Corollary~\ref{cfg:cor-clean}(1) & the points of an
   atom are the values of expressions; implications of the conclusion by
   Theorem~\ref{cfg:thm-generic} with $N_0 \ne \emptyset$ \\
-two monoid foci (\tgt, positive arguments;
+two monoid foci (\tgt, polar lift, positive arguments;
   Theorem~\ref{cfg:thm-monoid-foci}) & the two alphabets,
-  Corollary~\ref{cfg:cor-clean}(1) & each $M_c$ is the set of series of
+  Lemmas~\ref{cfg:lem-cut} and~\ref{cfg:lem-runs}(1) & each $M_c$ is the set of series of
   derivations of ${} \vdash \unitp$ with parameters of alphabet $c$; a
   generic point of $B \multimap \unitp$ reads the conclusion, and a
   continuation is then removed (Lemma~\ref{cfg:lem-continuation}) \\
@@ -2703,6 +2706,9 @@ each kind, every focus & MELL & the series of every proof is a uniform point, fo
 \slack; every focus of Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ & ${!!\alpha} \vdash {!\alpha}$, ${!^d\alpha} \vdash \alpha$ & one lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-one-lift})\\
 \slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!^d\alpha} \vdash {!\alpha}$, $d \ge 3$ & uniform points that are no proof for the four lifts, and for single grades with the tangent and six-grade lifts (Theorem~\ref{cfg:thm-deeper})\\
 \slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & positive sequents with units & uniform for all lifts, or for the forest and repetition lifts, exactly when the series of a proof (Theorem~\ref{cfg:thm-two-lifts})\\
+\slack; every focus, the empty focus and $\eqto{\zs}$ included & $\Gamma \vdash Y$, operations with atomic results & for every lift, uniform exactly when the series of a proof (Theorem~\ref{cfg:thm-atomic})\\
+\tgt, polar lift; the foci $M_0$ and $M_1$ together & $\Gamma \vdash B$, hypotheses with implications between positive formulas & maps in both interpretations exactly when the series of a proof (Theorem~\ref{cfg:thm-monoid-foci})\\
+no types: the predicates $G_{M_0}$ and $G_{M_1}$ & $\Gamma \vdash B$, the unit, tensor and bang, hypotheses $B \multimap \unitp$ & preserves both predicates exactly when the series of a proof (Theorem~\ref{cfg:thm-unit-monoids})\\
 each kind; a focus with a scalar & ${\vdash} {?\alpha}$ & a uniform point and no proof, for every lift (Proposition~\ref{cfg:prop-no-points}(3))\\
 \intv, \tgt; every focus & ${!!\alpha} \vdash \alpha$ or $\alpha \vdash \alpha$ & for every lift, a uniform point that is no proof (Theorem~\ref{cfg:thm-closure-kinds})\\
 \intv, \tgt; the five convex foci & $\alpha \tp \alpha \vdash \alpha \tp \alpha$ & a convex combination of two proofs is uniform (Proposition~\ref{cfg:prop-convex})\\
@@ -2745,8 +2751,9 @@ that are no proofs. With implication, one scheme reads a series at a
 generic input and turns the derivation found there into a proof
 (Theorem~\ref{cfg:thm-generic}); through it, each lift to \slack\ types
 characterises, at every focus, the sequents built from operations with
-atomic results, and two foci of \tgt\ types together, or two predicates
-on points, characterise two fragments whose hypotheses may contain
+atomic results, and two foci of \tgt\ types together, with the polar
+lift, or two predicates on points, characterise two fragments whose
+hypotheses may contain
 implications between positive formulas (Table~\ref{cfg:tab-generic}). The additives are
 a product and a coproduct, and in \slack\ types the five linkings of
 Gustave's function sum to a uniform point that no proof of
