@@ -416,20 +416,31 @@ unifier of $E(\Gamma)$, with which we read $\res(\Gamma)$.
   \begin{leftdisplay}
   \Sol(h)(\theta\nu) = \theta'(\nu \circ \mu_h^{-1}).
   \end{leftdisplay}
+\item \emph{The hidden parameters made visible.} Choose a principal unifier
+  $\theta_\Gamma$ of $E(\Gamma)$ for each object $\Gamma$ of $\Int_{B,R}(X)$,
+  and let $X^+_{B,R}$ be the programme $\Int_{B,R}(X)$ with each list
+  $\res(\Gamma)$, read with $\theta_\Gamma$, extended by one new position for
+  each hidden parameter $y$ of $\Gamma$, holding the value $y$ and labelled
+  by a variable $x_0$ fixed once for all, on which an isomorphism $h$ acts
+  by $\mu_h$, and with the requirement $\Req(X)$. The variables of the list
+  of $\Gamma$ are then $\Par(\Gamma)$, and
+  \begin{leftdisplay}
+  (X^+_{B,R})^\gr \longrightarrow \Int_{B,R}(X^\gr), \qquad (\Gamma, \nu)
+    \longmapsto \Gamma^{\theta_\Gamma\nu}, \quad h \longmapsto h,
+  \end{leftdisplay}
+  is an isomorphism that keeps weights and degrees and deletes the new
+  positions from the lists.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper
 
-So $\Sol(\Gamma)$ is isomorphic to the product of the maps from the
-hidden parameters to $\Herb$ and of $\Gr(\res(\Gamma))$, naturally in
-$\Gamma$, with an isomorphism acting on the first factor by permuting the
-hidden parameters through $\mu_h$; the map of~(2) is the projection onto
-the second factor, and by Theorem~\ref{thm:grounding}(3) it is
-$\varepsilon_\Gamma$. The automorphisms of a class can move its hidden
-parameters even when the groups of the programme are trivial, since an
-interaction has automorphisms of its own
-(Example~\ref{coefficients:ex-same-hid}). For weights, the action does not
-matter.
+So executing the grounding is grounding the execution with its hidden
+parameters made visible, and the map of~(2), which is $\varepsilon_\Gamma$
+by Theorem~\ref{thm:grounding}(3), forgets the values of the new positions.
+The automorphisms of a class can move its hidden parameters even when the
+groups of the programme are trivial, since an interaction has automorphisms
+of its own (Example~\ref{coefficients:ex-same-hid}). For weights, the
+action does not matter.
 
 \begin{corollary}[Grounding and counts]\label{cor:grounding-counts}
 Let $X$ be a programme with weights that are nonnegative real numbers, and
@@ -459,13 +470,13 @@ $\lvert\Herb\rvert^0 = 1$ and $\lvert\Herb\rvert^k = \infty$ for $k \geq 1$.
 \end{corollary}
 % status: by hand, proof in the paper
 
-Part~(1) is~\compI's Lemma ``Fibred cardinality'' for the functor
-$\int \Sol \to \Int_B(X)$ that forgets $\sigma$, which lifts every
-morphism, applied to the objects whose residuals represent one ground
-configuration $K$: its fibre over $\Gamma$ is the set of the ground
-solutions with that residual, and Proposition~\ref{prop:hidden}(2) counts
-it as $\lvert\Herb\rvert^{\hid(\Gamma)}$ times the coefficient of $K$ in
-$\res(\Gamma)^\gr$ (Appendix~\ref{app:proofs-coefficients}). The
+Part~(1) is the argument for $\mu(Y^\gr) = \mu(Y)^\gr$ after
+Definition~\ref{def:grounding}, for the programme $Y = X^+_{B,\Req(X)}$ of
+Proposition~\ref{prop:hidden}(5), whose grounding is $\Int_B(X^\gr)$ with
+the new positions added: made on the old positions, it sums the
+$\res(\Gamma)[\nu]$ over the maps $\nu \colon \Par(\Gamma) \to \Herb$,
+which gives $\lvert\Herb\rvert^{\hid(\Gamma)} \res(\Gamma)^\gr$
+(Appendix~\ref{app:proofs-coefficients}). The
 comparison in~(2) is made class by class, because a total can agree where
 a class does not. When $X$ has infinitely many classes of one degree, a
 coefficient of $\mu(X_B)^\gr$ can be infinite (Remark~\ref{rem:infinite}),
@@ -1251,15 +1262,14 @@ Let $X$ be a programme and $A$ and $B$ sets of symbols.
   classes over the class of $\Delta$ have the total weight $q^{\sum_v
   \hid(\delta_v)} w(\Delta) / \lvert\Aut\Delta\rvert$, and there is more
   than one of them exactly when some $\delta_v$ has a hidden parameter.
-\item Choose a principal unifier for each object of $\Int_A(X)$, and let
-  $X_A^+$ be the programme $X_A$ with each list $\res(\delta)$ extended by
-  one new position for each hidden parameter $y$ of $\delta$, holding the
-  value $y$ and labelled by a variable $x_0$ fixed once for all, on which
-  an isomorphism $h$ acts by $\mu_h$, and with the requirement
-  $\Req(X)$. Then $(X_A^+)^\gr$ is isomorphic to $(X^\gr)_A$, by an
-  isomorphism that keeps weights and degrees and deletes the new positions
-  from the lists, and so are their executions on $B$, whose residuals
-  differ only by the new positions.
+\item Let $X_A^+ := X^+_{A,\Req(X)}$, the programme of
+  Proposition~\ref{prop:hidden}(5): $X_A$ with each list $\res(\delta)$
+  extended by one new position for each hidden parameter $y$ of $\delta$,
+  holding the value $y$ and labelled by a variable $x_0$, on which an
+  isomorphism $h$ acts by $\mu_h$. Then $(X_A^+)^\gr$ is isomorphic to
+  $(X^\gr)_A$, by an isomorphism that keeps weights and degrees and deletes
+  the new positions from the lists, and so are their executions on $B$,
+  whose residuals differ only by the new positions.
 \end{enumerate}
 \end{proposition}
 % status: by hand, proof in the paper; also computed for (2) and for (3)
