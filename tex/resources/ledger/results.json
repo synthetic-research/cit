@@ -564,17 +564,87 @@
    "section": "3.2",
    "section_title": "Two compact closed subcategories",
    "status_class": "partly Lean",
-   "status": "partly Lean: ResourceInteraction.accepted_capped and ResourceInteraction.execution_capped (every class of an execution of balanced flows of rank at most k, for k at most 2, has the residual [ ] or such a flow), at main 603d9447; by hand: the clauses [ ], and the compact closed structure from [III] A compact closed category, proof in the paper",
+   "status": "partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 0704d7c9; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images)",
    "lean": [
     {
-     "name": "ResourceInteraction.accepted_capped",
-     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean",
-     "line": 154
+     "name": "Contraction.AtOne.CalculusProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 175
     },
     {
-     "name": "ResourceInteraction.execution_capped",
+     "name": "Contraction.Configuration.Capped",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 164
+    },
+    {
+     "name": "ResourceInteraction.CappedClause",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean",
-     "line": 168
+     "line": 62
+    },
+    {
+     "name": "ResourceClosure.cappedRule_iff",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 122
+    },
+    {
+     "name": "Contraction.AtOne.CappedProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 281
+    },
+    {
+     "name": "Contraction.AtOne.Series.Capped.execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 203
+    },
+    {
+     "name": "ResourceInteraction.accepted_cappedClause",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/CappedProgrammes.lean",
+     "line": 171
+    },
+    {
+     "name": "Contraction.AtOne.cappedSeries",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 263
+    },
+    {
+     "name": "Contraction.Logic.ClosedSeries.homs",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean",
+     "line": 122
+    },
+    {
+     "name": "Contraction.AtOne.CappedProg.symmetricCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 290
+    },
+    {
+     "name": "Contraction.AtOne.CappedProg.rigidCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 297
+    },
+    {
+     "name": "Contraction.Logic.ClosedSeries.coevaluation_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean",
+     "line": 185
+    },
+    {
+     "name": "Contraction.Logic.ClosedSeries.evaluation_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean",
+     "line": 189
+    },
+    {
+     "name": "Contraction.AtOne.CappedProg.scalarEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 350
+    },
+    {
+     "name": "Contraction.AtOne.CalculusProg.homEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 267
+    },
+    {
+     "name": "Contraction.AtOne.CalculusProg.toSym_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 278
     }
    ],
    "proofs": [
@@ -603,8 +673,8 @@
    "title": "The scanner",
    "label": "thm:scanner",
    "file": "sections/s3-composition.tex",
-   "line": 217,
-   "end_line": 239,
+   "line": 233,
+   "end_line": 255,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -694,8 +764,8 @@
    "title": "The ballast",
    "label": "comp:ballast",
    "file": "sections/s3-composition.tex",
-   "line": 306,
-   "end_line": 324,
+   "line": 322,
+   "end_line": 340,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "none",
@@ -722,8 +792,8 @@
    "title": "Ground codes",
    "label": "comp:codes",
    "file": "sections/s3-composition.tex",
-   "line": 341,
-   "end_line": 377,
+   "line": 357,
+   "end_line": 393,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -757,8 +827,8 @@
    "title": "Branching depths",
    "label": "comp:branching",
    "file": "sections/s3-composition.tex",
-   "line": 413,
-   "end_line": 434,
+   "line": 429,
+   "end_line": 450,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -792,8 +862,8 @@
    "title": "How fast the rank grows",
    "label": "comp:growth",
    "file": "sections/s3-composition.tex",
-   "line": 445,
-   "end_line": 452,
+   "line": 461,
+   "end_line": 468,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -826,8 +896,8 @@
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 480,
-   "end_line": 491,
+   "line": 496,
+   "end_line": 507,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -877,8 +947,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 507,
-     "end_line": 526
+     "line": 523,
+     "end_line": 542
     }
    ],
    "cites": [
@@ -902,8 +972,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 565,
-   "end_line": 588,
+   "line": 581,
+   "end_line": 604,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -935,8 +1005,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 629,
-   "end_line": 641,
+   "line": 645,
+   "end_line": 657,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -945,8 +1015,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 644,
-     "end_line": 657
+     "line": 660,
+     "end_line": 673
     }
    ],
    "cites": [],
@@ -967,8 +1037,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 663,
-   "end_line": 672,
+   "line": 679,
+   "end_line": 688,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -998,8 +1068,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 685,
-     "end_line": 699
+     "line": 701,
+     "end_line": 715
     }
    ],
    "cites": [
@@ -1026,8 +1096,8 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 714,
-   "end_line": 726,
+   "line": 730,
+   "end_line": 742,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -1078,8 +1148,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 780,
-   "end_line": 787,
+   "line": 796,
+   "end_line": 803,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1124,8 +1194,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 806,
-   "end_line": 818,
+   "line": 822,
+   "end_line": 834,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",

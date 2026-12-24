@@ -25,19 +25,19 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-009](#res-009) | Proposition 2.8 | Paths and cycles | partly Lean | 6 | [sections/s2-flows.tex:407](../sections/s2-flows.tex#L407) |
 | [RES-010](#res-010) | Lemma 2.9 | Replacing instances | by hand |  | [sections/s2-flows.tex:550](../sections/s2-flows.tex#L550) |
 | [RES-011](#res-011) | Theorem 3.1 | Composition bound | Lean | 10 | [sections/s3-composition.tex:31](../sections/s3-composition.tex#L31) |
-| [RES-012](#res-012) | Theorem 3.2 | Two compact closed subcategories | partly Lean | 2 | [sections/s3-composition.tex:108](../sections/s3-composition.tex#L108) |
-| [RES-013](#res-013) | Theorem 3.3 | The scanner | Lean | 10 | [sections/s3-composition.tex:217](../sections/s3-composition.tex#L217) |
-| [RES-014](#res-014) | Remark 3.4 | The ballast |  |  | [sections/s3-composition.tex:306](../sections/s3-composition.tex#L306) |
-| [RES-210](#res-210) | Theorem 3.5 | Ground codes | by hand |  | [sections/s3-composition.tex:341](../sections/s3-composition.tex#L341) |
-| [RES-211](#res-211) | Theorem 3.6 | Branching depths | by hand |  | [sections/s3-composition.tex:413](../sections/s3-composition.tex#L413) |
-| [RES-212](#res-212) | Corollary 3.7 | How fast the rank grows | by hand |  | [sections/s3-composition.tex:445](../sections/s3-composition.tex#L445) |
-| [RES-015](#res-015) | Proposition 3.8 | The scanner as a composite | Lean | 8 | [sections/s3-composition.tex:480](../sections/s3-composition.tex#L480) |
-| [RES-016](#res-016) | Lemma 3.9 | Pruning | partly Lean |  | [sections/s3-composition.tex:565](../sections/s3-composition.tex#L565) |
-| [RES-017](#res-017) | Lemma 3.10 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:629](../sections/s3-composition.tex#L629) |
-| [RES-018](#res-018) | Theorem 3.11 | Polynomial residuals | Lean | 4 | [sections/s3-composition.tex:663](../sections/s3-composition.tex#L663) |
-| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | partly Lean | 3 | [sections/s3-composition.tex:714](../sections/s3-composition.tex#L714) |
-| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | Lean | 3 | [sections/s3-composition.tex:780](../sections/s3-composition.tex#L780) |
-| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:806](../sections/s3-composition.tex#L806) |
+| [RES-012](#res-012) | Theorem 3.2 | Two compact closed subcategories | partly Lean | 16 | [sections/s3-composition.tex:108](../sections/s3-composition.tex#L108) |
+| [RES-013](#res-013) | Theorem 3.3 | The scanner | Lean | 10 | [sections/s3-composition.tex:233](../sections/s3-composition.tex#L233) |
+| [RES-014](#res-014) | Remark 3.4 | The ballast |  |  | [sections/s3-composition.tex:322](../sections/s3-composition.tex#L322) |
+| [RES-210](#res-210) | Theorem 3.5 | Ground codes | by hand |  | [sections/s3-composition.tex:357](../sections/s3-composition.tex#L357) |
+| [RES-211](#res-211) | Theorem 3.6 | Branching depths | by hand |  | [sections/s3-composition.tex:429](../sections/s3-composition.tex#L429) |
+| [RES-212](#res-212) | Corollary 3.7 | How fast the rank grows | by hand |  | [sections/s3-composition.tex:461](../sections/s3-composition.tex#L461) |
+| [RES-015](#res-015) | Proposition 3.8 | The scanner as a composite | Lean | 8 | [sections/s3-composition.tex:496](../sections/s3-composition.tex#L496) |
+| [RES-016](#res-016) | Lemma 3.9 | Pruning | partly Lean |  | [sections/s3-composition.tex:581](../sections/s3-composition.tex#L581) |
+| [RES-017](#res-017) | Lemma 3.10 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:645](../sections/s3-composition.tex#L645) |
+| [RES-018](#res-018) | Theorem 3.11 | Polynomial residuals | Lean | 4 | [sections/s3-composition.tex:679](../sections/s3-composition.tex#L679) |
+| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | partly Lean | 3 | [sections/s3-composition.tex:730](../sections/s3-composition.tex#L730) |
+| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | Lean | 3 | [sections/s3-composition.tex:796](../sections/s3-composition.tex#L796) |
+| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:822](../sections/s3-composition.tex#L822) |
 | [RES-019](#res-019) | Lemma 4.1 | Erasure | by hand |  | [sections/s4-focus.tex:72](../sections/s4-focus.tex#L72) |
 | [RES-020](#res-020) | Definition 4.2 | Finite flat points |  |  | [sections/s4-focus.tex:153](../sections/s4-focus.tex#L153) |
 | [RES-021](#res-021) | Lemma 4.3 | New symbols | partly Lean |  | [sections/s4-focus.tex:199](../sections/s4-focus.tex#L199) |
@@ -668,8 +668,8 @@ of $t_1' \eqd t_2$. Their principal product is $E := [\sy a^-(t_1[\theta]),
 
 - Label `thm:caps`; [sections/s3-composition.tex:108–116](../sections/s3-composition.tex#L108); Section 3.2 (Two compact closed subcategories).
 - Proofs: [sections/app-proofs-composition.tex:64–101](../sections/app-proofs-composition.tex#L64).
-- Status: partly Lean: ResourceInteraction.accepted_capped and ResourceInteraction.execution_capped (every class of an execution of balanced flows of rank at most k, for k at most 2, has the residual [ ] or such a flow), at main 603d9447; by hand: the clauses [ ], and the compact closed structure from [III] A compact closed category, proof in the paper
-- Lean: [`ResourceInteraction.accepted_capped`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L154), [`ResourceInteraction.execution_capped`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L168).
+- Status: partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 0704d7c9; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images)
+- Lean: [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.Configuration.Capped`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L164), [`ResourceInteraction.CappedClause`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L62), [`ResourceClosure.cappedRule_iff`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L122), [`Contraction.AtOne.CappedProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L281), [`Contraction.AtOne.Series.Capped.execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L203), [`ResourceInteraction.accepted_cappedClause`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/CappedProgrammes.lean#L171), [`Contraction.AtOne.cappedSeries`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L263), [`Contraction.Logic.ClosedSeries.homs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean#L122), [`Contraction.AtOne.CappedProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L290), [`Contraction.AtOne.CappedProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L297), [`Contraction.Logic.ClosedSeries.coevaluation_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean#L185), [`Contraction.Logic.ClosedSeries.evaluation_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean#L189), [`Contraction.AtOne.CappedProg.scalarEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L350), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L267), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L278).
 - Cites: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011).
 - Fingerprint `492f9957f169f37e`, proofs `40cbd18a2cf5af2c`.
 
@@ -687,7 +687,7 @@ series $\lambda \emptyconf$, for $\lambda \in [0, \infty]$.
 
 <a id="res-013"></a>
 
-- Label `thm:scanner`; [sections/s3-composition.tex:217–239](../sections/s3-composition.tex#L217); Section 3.3 (The scanner).
+- Label `thm:scanner`; [sections/s3-composition.tex:233–255](../sections/s3-composition.tex#L233); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:103–319](../sections/app-proofs-composition.tex#L103).
 - Status: Lean: (1) ResourceScanner.scanner_flows, the rank being the number of distinct variables (ResourceScanner.flowRank), and ResourceScanner.argument_bound_attained (the bound is reached); (2) ResourceScanner.scanner_execution: one class under completeness, a path through 5 * 2^D - 2 instances from the entry to the exit with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow), of rank 2^D, and Contraction.QuantitativeZeta.scanner_groupoidWeight_one, the weight 1; (3) ResourceScanner.scanner_size, with the exact counts ResourceScanner.scannerNodes_eq and ResourceScanner.bits_eq, and Contraction.ScannerSize.scanner_rank_bounds, with the bits counted as in Definition def:problems and an identifier of the least width that names the 3D + 9 symbols for each symbol and variable of an argument and for the symbol of each literal; the hidden symbol e is written p; at main 1d4e9094 checked by computation: checks/composition/check.py (Appendix app:checks)
 - Lean: [`ResourceScanner.scanner_flows`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L343), [`ResourceScanner.flowRank`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L182), [`ResourceScanner.argument_bound_attained`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L166), [`ResourceScanner.scanner_execution`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean#L350), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L59), [`Contraction.QuantitativeZeta.scanner_groupoidWeight_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L200), [`ResourceScanner.scanner_size`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L778), [`ResourceScanner.scannerNodes_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L123), [`ResourceScanner.bits_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L551), [`Contraction.ScannerSize.scanner_rank_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerSize.lean#L125).
@@ -724,7 +724,7 @@ For every $D \ge 0$, the scanner $\sigma_D$ has the following properties.
 
 <a id="res-014"></a>
 
-- Label `comp:ballast`; [sections/s3-composition.tex:306–324](../sections/s3-composition.tex#L306); Section 3.3 (The scanner).
+- Label `comp:ballast`; [sections/s3-composition.tex:322–340](../sections/s3-composition.tex#L322); Section 3.3 (The scanner).
 - Cites: [Theorem 3.3](#res-013).
 - Cites sections: `sec:deciding`.
 - Fingerprint `8cd8c6fb794e2597`.
@@ -753,7 +753,7 @@ the ballast.
 
 <a id="res-210"></a>
 
-- Label `comp:codes`; [sections/s3-composition.tex:341–377](../sections/s3-composition.tex#L341); Section 3.3 (The scanner).
+- Label `comp:codes`; [sections/s3-composition.tex:357–393](../sections/s3-composition.tex#L357); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:422–493](../sections/app-proofs-composition.tex#L422).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.3](#res-013), [Definition 6.2](#res-058).
@@ -802,7 +802,7 @@ where either
 
 <a id="res-211"></a>
 
-- Label `comp:branching`; [sections/s3-composition.tex:413–434](../sections/s3-composition.tex#L413); Section 3.3 (The scanner).
+- Label `comp:branching`; [sections/s3-composition.tex:429–450](../sections/s3-composition.tex#L429); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:495–539](../sections/app-proofs-composition.tex#L495).
 - Status: by hand, proof in the paper
 - Cites: [Definition 2.4](#res-005), [Lemma A.1](#res-216).
@@ -836,7 +836,7 @@ a_{n+1}^+(t')]$ is defined.
 
 <a id="res-212"></a>
 
-- Label `comp:growth`; [sections/s3-composition.tex:445–452](../sections/s3-composition.tex#L445); Section 3.3 (The scanner).
+- Label `comp:growth`; [sections/s3-composition.tex:461–468](../sections/s3-composition.tex#L461); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:541–565](../sections/app-proofs-composition.tex#L541).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.6](#res-211), [Theorem 3.5](#res-210), [Proposition 2.8](#res-009).
@@ -855,8 +855,8 @@ a_{n+1}^+(t')]$ is defined.
 
 <a id="res-015"></a>
 
-- Label `comp:split`; [sections/s3-composition.tex:480–491](../sections/s3-composition.tex#L480); Section 3.3 (The scanner).
-- Proofs: [sections/s3-composition.tex:507–526](../sections/s3-composition.tex#L507).
+- Label `comp:split`; [sections/s3-composition.tex:496–507](../sections/s3-composition.tex#L496); Section 3.3 (The scanner).
+- Proofs: [sections/s3-composition.tex:523–542](../sections/s3-composition.tex#L523).
 - Status: Lean: ResourceScanner.Split.split_composite, where e' is a new symbol (ResourceScanner.Split.q), none of the symbols of the scanner (ResourceScanner.source_symbols): rk f_D = 3 and rk g_D = 1 (ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks, the rank being the number of distinct variables), exactly one class on S under completeness (ResourceScanner.Split.split_one_class), a path from the entry to the exit through 5 * 2^D - 2 instances other than the wire and 5 * 2^D - 4 instances of the wire, with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow); Contraction.QuantitativeZeta.split_scanner_coefficient: with weights in (0, infinity), the coefficient of the class is the product of the weights of the instances of the path, in (0, infinity), and 1 when every weight is 1; at main fd1576b9
 - Lean: [`ResourceScanner.Split.split_composite`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L390), [`ResourceScanner.Split.q`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Scanner.lean#L21), [`ResourceScanner.source_symbols`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L437), [`ResourceScanner.Split.F_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L60), [`ResourceScanner.Split.G_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L81), [`ResourceScanner.Split.split_one_class`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L280), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L59), [`Contraction.QuantitativeZeta.split_scanner_coefficient`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L796).
 - Cites: [Theorem 3.3](#res-013).
@@ -880,7 +880,7 @@ product of the weights of the instances of that path, again in $(0,
 
 <a id="res-016"></a>
 
-- Label `lem:pruning`; [sections/s3-composition.tex:565–588](../sections/s3-composition.tex#L565); Section 3.4 (Pruning and polynomial residuals).
+- Label `lem:pruning`; [sections/s3-composition.tex:581–604](../sections/s3-composition.tex#L581); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:567–628](../sections/app-proofs-composition.tex#L567).
 - Status: partly Lean: prune_step (pruning defined with a flag that records a fork outside the current subtree; the flow may be nonlinear, with at most two occurrences of variables on each side and the same occurrences on both), prune_no_fork, prune_no_incomparable, at main 603d9447; by hand: proof in the paper, and part (3), with the bound (1 + m)h(h + 1)/2 + m
 - Cited by: [Theorem 3.11](#res-018), [Lemma 6.13](#res-069).
@@ -915,8 +915,8 @@ linearity and the equal sets of variables on the two sides.)
 
 <a id="res-017"></a>
 
-- Label `comp:transfer`; [sections/s3-composition.tex:629–641](../sections/s3-composition.tex#L629); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:644–657](../sections/s3-composition.tex#L644).
+- Label `comp:transfer`; [sections/s3-composition.tex:645–657](../sections/s3-composition.tex#L645); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:660–673](../sections/s3-composition.tex#L660).
 - Status: Lean principal_map, at main 603d9447
 - Cited by: [Theorem 3.11](#res-018).
 - Fingerprint `13acebb0ea853b4c`, proofs `255507a1889bf134`.
@@ -939,8 +939,8 @@ substitution $\theta'$,
 
 <a id="res-018"></a>
 
-- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:663–672](../sections/s3-composition.tex#L663); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:685–699](../sections/s3-composition.tex#L685).
+- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:679–688](../sections/s3-composition.tex#L679); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:701–715](../sections/s3-composition.tex#L701).
 - Status: Lean: Contraction.Residuals.polynomial_residuals, for flows renamed apart along a path and every principal unifier: the residual is balanced, of rank at most 2 as the number of distinct variables (ResourceClosure.principal_path_rank_cap), with heights at most h (Contraction.GradedFlows.balanced_products) and sizes at most (1 + m)h(h + 1)/2 + m (Contraction.Residuals.residual_nodes_le_polynomial, through the largest residual M(m, h) of Theorem "Largest residuals", not through pruning), at main d57724d5; also, by pruning, the weaker size bound (1 + 2m)(h + 1)^2 + m for flows that need not be linear: principal_height, execution_size, principal_size, endpoint_bound and nodes_le_polynomial, at main 603d9447
 - Lean: [`Contraction.Residuals.polynomial_residuals`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PolynomialResiduals.lean#L52), [`ResourceClosure.principal_path_rank_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L353), [`Contraction.GradedFlows.balanced_products`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean#L125), [`Contraction.Residuals.residual_nodes_le_polynomial`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/LargestResiduals.lean#L162).
 - Cites: [Theorem 3.1](#res-011), [Lemma 2.7](#res-008), [Lemma 3.10](#res-017), [Lemma 3.9](#res-016).
@@ -962,7 +962,7 @@ a_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and
 
 <a id="res-213"></a>
 
-- Label `comp:residual-size`; [sections/s3-composition.tex:714–726](../sections/s3-composition.tex#L714); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:residual-size`; [sections/s3-composition.tex:730–742](../sections/s3-composition.tex#L730); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:748–841](../sections/app-proofs-composition.tex#L748).
 - Status: partly Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument), Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, whose residual has a left argument of M(m, h) nodes for every principal unifier) and Contraction.Residuals.residual_witness_reversed (the reversed path reaches M(m, h) in the right argument), at main 1bf154c4; by hand: that the flows of the witness are distinct checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
 - Lean: [`Contraction.Residuals.largest_residuals`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L630), [`Contraction.Residuals.residual_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L597), [`Contraction.Residuals.residual_witness_reversed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L614).
@@ -987,7 +987,7 @@ argument.
 
 <a id="res-214"></a>
 
-- Label `comp:closed-forms`; [sections/s3-composition.tex:780–787](../sections/s3-composition.tex#L780); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:closed-forms`; [sections/s3-composition.tex:796–803](../sections/s3-composition.tex#L796); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:843–858](../sections/app-proofs-composition.tex#L843).
 - Status: Lean: Contraction.Residuals.largestResidual_two_mul_add_one (3 M(2h + 1, h) = h^3 + 5h + 3, for every h) and Contraction.Residuals.largestResidual_eq_pow_iff (for h >= 2 and m >= 2h + 1, M(m, h) = 2^(h+1) - 1 exactly when m >= 2^(h-1) + 3), with M(m, h) as in Theorem "Largest residuals" (Contraction.Residuals.largestResidual), at main 1bf154c4
 - Lean: [`Contraction.Residuals.largestResidual_two_mul_add_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean#L65), [`Contraction.Residuals.largestResidual_eq_pow_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean#L137), [`Contraction.Residuals.largestResidual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualCounts.lean#L66).
@@ -1006,7 +1006,7 @@ argument.
 
 <a id="res-215"></a>
 
-- Label `comp:tightness`; [sections/s3-composition.tex:806–818](../sections/s3-composition.tex#L806); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:tightness`; [sections/s3-composition.tex:822–834](../sections/s3-composition.tex#L822); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:860–897](../sections/app-proofs-composition.tex#L860).
 - Status: by hand, proof in the paper
 - Fingerprint `551f7b4d762c4eeb`, proofs `ccb5da04bd9d5039`.

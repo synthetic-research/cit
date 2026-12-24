@@ -114,12 +114,28 @@ the composition, the identities, the tensor product, the unit, the duals,
 and the units and counits of the duality of $\Prog$. Its scalars are the
 series $\lambda \emptyconf$, for $\lambda \in [0, \infty]$.
 \end{theorem}
-% status: partly Lean: ResourceInteraction.accepted_capped and
-% ResourceInteraction.execution_capped (every class of an execution of
-% balanced flows of rank at most k, for k at most 2, has the residual [ ]
-% or such a flow), at main 603d9447; by hand: the clauses [ ], and the
-% compact closed structure from [III] A compact closed category, proof in
-% the paper
+% status: partly Lean: for Prog at 1 of the calculus,
+% Contraction.AtOne.CalculusProg, with its interfaces as finite types of
+% ports and the symbols inside terms in any type, and for k = 1 or 2: the
+% morphisms whose clauses are each [ ] or a balanced flow of rank at most k
+% (Contraction.Configuration.Capped, through
+% ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff)
+% form a wide subcategory, Contraction.AtOne.CappedProg, closed under
+% composition (Contraction.AtOne.Series.Capped.execution, by
+% ResourceInteraction.accepted_cappedClause, where an instance of [ ] is
+% alone and leaves [ ]), and containing the identities, the tensor products
+% and the structure morphisms (Contraction.AtOne.cappedSeries and
+% Contraction.Logic.ClosedSeries.homs); it is compact closed with the
+% structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and
+% Contraction.AtOne.CappedProg.rigidCategory, the units and counits being
+% those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and
+% Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the
+% series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 0704d7c9;
+% by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A
+% compact closed category, in its one set of symbols, as in the status of
+% that theorem (Contraction.AtOne.CalculusProg.homEquiv and
+% Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the
+% composites for interfaces placed in that set with disjoint images)
 
 The theorem is stated in the calculus of \compIII, with its infinite set
 of symbols and its weights in $[0, \infty]$; a morphism of $\Prog_k$ may
