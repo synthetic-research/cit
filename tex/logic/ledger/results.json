@@ -14128,7 +14128,7 @@
     "cfg:thm-two-lifts"
    ],
    "fingerprint": "590213130d287edb",
-   "proof_fingerprint": "f4e86dac2110b02e",
+   "proof_fingerprint": "15c8362a36851245",
    "statement": "For every positive sequent with units $\\Gamma \\vdash C$, every response\nfunction with property (P) is the response $H_\\pi$ of a cut-free proof\n$\\pi$ of $\\Gamma \\vdash C$ with atomic axioms.",
    "checks": []
   },

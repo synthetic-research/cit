@@ -125,7 +125,8 @@ rank, is what the cost depends on.
 \begin{definition}[The problems]\label{def:problems}
 Let $k \ge 0$. An \emph{instance of rank $k$} is a finite programme $P$
 of balanced rules $E_i = [\sy a^-(t_i), \sy a^+(t'_i)]$, for $i$ in a
-finite set $J$, of rank at most $k$ (Definitions~\ref{def:terms},
+finite set $J$, each of rank at most $k$ whatever its weight
+(Definitions~\ref{def:terms},
 \ref{def:flows} and~\ref{def:rules}), with weights $w_i$ that are
 nonnegative rational numbers written in binary; two indices may carry the
 same rule. Its \emph{size} counts every node of the arguments $t_i$ and
@@ -680,9 +681,9 @@ $w_i \in [0, \infty)$.
     [\sy a^-(\sy m_{i,k}(t_i)),\ \sy a^+(\sy e(t'_i))],
   \end{leftdisplay}
   each of weight $1/2$. Then no rule of $P''$ is repeated, its rules are
-  balanced when those of $P$ are, the rank of $P''$ is at most that of
-  $P$, and the same when every $w_i$ is positive, and its scalar is
-  $\mval(z^2)$.
+  balanced when those of $P$ are, the largest rank of its rules is at most
+  that of the rules of $P$, with equality when every $w_i$ is positive, and
+  its scalar is $\mval(z^2)$.
   \proofsitemlabel{dec:one-weight-split}
 \item $\prob{Fin}_0$ and $\prob{GoI}_0$ are $\cc{PL}$-hard under logspace
   reductions, and $\prob{Fin}_1$ and $\prob{GoI}_1$ are $\cc{PosSLP}$-hard

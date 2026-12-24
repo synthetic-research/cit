@@ -9536,7 +9536,7 @@ Let $\pi$ be a cut-free proof of a positive sequent with units $\Gamma
 - Cites: [Lemma A.11](#log-540).
 - Cites sections: `cfg:app-forest-templates`.
 - Cited by: [Theorem 8.47](#log-537).
-- Fingerprint `590213130d287edb`, proofs `f4e86dac2110b02e`.
+- Fingerprint `590213130d287edb`, proofs `15c8362a36851245`.
 
 ```latex
 For every positive sequent with units $\Gamma \vdash C$, every response

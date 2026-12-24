@@ -3643,7 +3643,7 @@
    "label": "def:problems",
    "file": "sections/s6-deciding.tex",
    "line": 125,
-   "end_line": 152,
+   "end_line": 153,
    "section": "6.1",
    "section_title": "The problems",
    "status_class": "none",
@@ -3662,9 +3662,9 @@
     "thm:rank-complexity",
     "dec:rank-points"
    ],
-   "fingerprint": "0c2ebef72ab7ea81",
+   "fingerprint": "ff0576bea6c9b445",
    "proof_fingerprint": null,
-   "statement": "Let $k \\ge 0$. An \\emph{instance of rank $k$} is a finite programme $P$\nof balanced rules $E_i = [\\sy a^-(t_i), \\sy a^+(t'_i)]$, for $i$ in a\nfinite set $J$, of rank at most $k$ (Definitions~\\ref{def:terms},\n\\ref{def:flows} and~\\ref{def:rules}), with weights $w_i$ that are\nnonnegative rational numbers written in binary; two indices may carry the\nsame rule. Its \\emph{size} counts every node of the arguments $t_i$ and\n$t'_i$, written as explicit trees, the bits of the identifiers of their\nsymbols and variables, and the bits of the weights.\n\\begin{enumerate}\n\\item $\\prob{Exist}_k$: does $P$ have an accepted interaction on\n  $\\{\\sy a\\}$, that is, a solvable word\n  (Proposition~\\ref{auto:prop:words})?\n\\item $\\prob{Fin}_k$: is $\\mval < \\infty$?\n\\item $\\prob{GoI}_k$: is $0 < \\mval < \\infty$?\n\\item $\\prob{Rank}_k$: here an instance is a finite programme $P$ of\n  balanced flows of rank at most $k$ together with a positive integer $j$\n  written in binary. Each flow of $P$ has its negative literal on a public\n  symbol $\\sy a$ or on a symbol of a finite set $S$ of hidden symbols, and\n  its positive literal on a public symbol $\\sy b$ or on a symbol of $S$,\n  and each of the $|P|$ flows has the weight $1/(2|P|)$. Let $u := P_S$\n  be the execution of $P$ on $S$, a point of the interface $R$ of $\\sy\n  a^-$ and $\\sy b^+$. At a given focus $\\foc$, is $\\rk_\\foc(\\cl_\\foc\\eqto\n  u) \\ge j$?\n\\end{enumerate}\nWithout the bound on the rank, the problems are written with $k =\n\\infty$.",
+   "statement": "Let $k \\ge 0$. An \\emph{instance of rank $k$} is a finite programme $P$\nof balanced rules $E_i = [\\sy a^-(t_i), \\sy a^+(t'_i)]$, for $i$ in a\nfinite set $J$, each of rank at most $k$ whatever its weight\n(Definitions~\\ref{def:terms},\n\\ref{def:flows} and~\\ref{def:rules}), with weights $w_i$ that are\nnonnegative rational numbers written in binary; two indices may carry the\nsame rule. Its \\emph{size} counts every node of the arguments $t_i$ and\n$t'_i$, written as explicit trees, the bits of the identifiers of their\nsymbols and variables, and the bits of the weights.\n\\begin{enumerate}\n\\item $\\prob{Exist}_k$: does $P$ have an accepted interaction on\n  $\\{\\sy a\\}$, that is, a solvable word\n  (Proposition~\\ref{auto:prop:words})?\n\\item $\\prob{Fin}_k$: is $\\mval < \\infty$?\n\\item $\\prob{GoI}_k$: is $0 < \\mval < \\infty$?\n\\item $\\prob{Rank}_k$: here an instance is a finite programme $P$ of\n  balanced flows of rank at most $k$ together with a positive integer $j$\n  written in binary. Each flow of $P$ has its negative literal on a public\n  symbol $\\sy a$ or on a symbol of a finite set $S$ of hidden symbols, and\n  its positive literal on a public symbol $\\sy b$ or on a symbol of $S$,\n  and each of the $|P|$ flows has the weight $1/(2|P|)$. Let $u := P_S$\n  be the execution of $P$ on $S$, a point of the interface $R$ of $\\sy\n  a^-$ and $\\sy b^+$. At a given focus $\\foc$, is $\\rk_\\foc(\\cl_\\foc\\eqto\n  u) \\ge j$?\n\\end{enumerate}\nWithout the bound on the rank, the problems are written with $k =\n\\infty$.",
    "checks": []
   },
   {
@@ -3675,8 +3675,8 @@
    "title": "Supports",
    "label": "dec:transfer",
    "file": "sections/s6-deciding.tex",
-   "line": 225,
-   "end_line": 241,
+   "line": 226,
+   "end_line": 242,
    "section": "6.2",
    "section_title": "Walks and finite supports",
    "status_class": "partly Lean",
@@ -3696,8 +3696,8 @@
    "proofs": [
     {
      "file": "sections/s6-deciding.tex",
-     "line": 244,
-     "end_line": 261
+     "line": 245,
+     "end_line": 262
     }
    ],
    "cites": [
@@ -3723,8 +3723,8 @@
    "title": "A sign test",
    "label": "dec:det-test",
    "file": "sections/s6-deciding.tex",
-   "line": 268,
-   "end_line": 272,
+   "line": 269,
+   "end_line": 273,
    "section": "6.2",
    "section_title": "Walks and finite supports",
    "status_class": "by hand",
@@ -3733,8 +3733,8 @@
    "proofs": [
     {
      "file": "sections/s6-deciding.tex",
-     "line": 275,
-     "end_line": 283
+     "line": 276,
+     "end_line": 284
     }
    ],
    "cites": [
@@ -3758,8 +3758,8 @@
    "title": "A succinct sign test",
    "label": "dec:succinct",
    "file": "sections/s6-deciding.tex",
-   "line": 292,
-   "end_line": 299,
+   "line": 293,
+   "end_line": 300,
    "section": "6.2",
    "section_title": "Walks and finite supports",
    "status_class": "by hand",
@@ -3792,8 +3792,8 @@
    "title": "The cost of deciding",
    "label": "thm:table",
    "file": "sections/s6-deciding.tex",
-   "line": 319,
-   "end_line": 341,
+   "line": 320,
+   "end_line": 342,
    "section": "6.3",
    "section_title": "The table",
    "status_class": "partly Lean",
@@ -3823,8 +3823,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1200,
-     "end_line": 1222
+     "line": 1204,
+     "end_line": 1226
     }
    ],
    "cites": [
@@ -3857,8 +3857,8 @@
    "title": "Comparing and deciding",
    "label": "dec:rem-order",
    "file": "sections/s6-deciding.tex",
-   "line": 376,
-   "end_line": 428,
+   "line": 377,
+   "end_line": 429,
    "section": "6.3",
    "section_title": "The table",
    "status_class": "none",
@@ -3889,8 +3889,8 @@
    "title": "Frames",
    "label": "dec:compiler",
    "file": "sections/s6-deciding.tex",
-   "line": 502,
-   "end_line": 517,
+   "line": 503,
+   "end_line": 518,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -3927,8 +3927,8 @@
    "title": "Finiteness at one variable",
    "label": "thm:posslp",
    "file": "sections/s6-deciding.tex",
-   "line": 575,
-   "end_line": 581,
+   "line": 576,
+   "end_line": 582,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -3968,8 +3968,8 @@
    "title": "Pivots",
    "label": "dec:pivots",
    "file": "sections/s6-deciding.tex",
-   "line": 591,
-   "end_line": 595,
+   "line": 592,
+   "end_line": 596,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4003,8 +4003,8 @@
    "title": "A sign filter",
    "label": "dec:sign-filter",
    "file": "sections/s6-deciding.tex",
-   "line": 616,
-   "end_line": 620,
+   "line": 617,
+   "end_line": 621,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4037,8 +4037,8 @@
    "title": "One weight",
    "label": "dec:one-weight",
    "file": "sections/s6-deciding.tex",
-   "line": 665,
-   "end_line": 693,
+   "line": 666,
+   "end_line": 694,
    "section": "6.5",
    "section_title": "One variable",
    "status_class": "by hand",
@@ -4048,7 +4048,7 @@
     {
      "file": "sections/app-proofs-deciding.tex",
      "line": 748,
-     "end_line": 800
+     "end_line": 804
     }
    ],
    "cites": [
@@ -4059,9 +4059,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "89bb967409898da1",
-   "proof_fingerprint": "7ed6eea8bca5c6df",
-   "statement": "Let $P$ be a finite programme of rules $E_i = [\\sy a^-(t_i), \\sy\na^+(t'_i)]$, for $i \\in J$, over the symbols of \\compIII, with weights\n$w_i \\in [0, \\infty)$.\n\\begin{enumerate}\n\\item Let $P'$ be obtained from $P$ by replacing a rule $E_i$ by two rules\n  with the arguments of $E_i$ and weights $w', w'' \\ge 0$ with $w' + w'' =\n  w_i$. Then $P$ and $P'$ have the same scalar $\\mval(z)$, as a power\n  series, and the rules of $P'$ are those of $P$.\n\n\\item Let every $4 w_i$ be an integer, let $\\sy e$ and $\\sy m_{i,k}$, for\n  $i \\in J$ and $1 \\le k \\le 4 w_i$, be distinct symbols that do not occur\n  in $P$, and let $P''$ have, for each such $i$ and $k$, the two rules\n  \\begin{leftdisplay}\n  &[\\sy a^-(\\sy e(t_i)),\\ \\sy a^+(\\sy m_{i,k}(t_i))], \\qquad\n    [\\sy a^-(\\sy m_{i,k}(t_i)),\\ \\sy a^+(\\sy e(t'_i))],\n  \\end{leftdisplay}\n  each of weight $1/2$. Then no rule of $P''$ is repeated, its rules are\n  balanced when those of $P$ are, the rank of $P''$ is at most that of\n  $P$, and the same when every $w_i$ is positive, and its scalar is\n  $\\mval(z^2)$.\n\n\\item $\\prob{Fin}_0$ and $\\prob{GoI}_0$ are $\\cc{PL}$-hard under logspace\n  reductions, and $\\prob{Fin}_1$ and $\\prob{GoI}_1$ are $\\cc{PosSLP}$-hard\n  under polynomial-time many-one reductions, already on programmes all of\n  whose rules have the weight $1/2$ and in which no rule is repeated.\n\n\\end{enumerate}",
+   "fingerprint": "71ef79e91abc6146",
+   "proof_fingerprint": "efb263362021d0a7",
+   "statement": "Let $P$ be a finite programme of rules $E_i = [\\sy a^-(t_i), \\sy\na^+(t'_i)]$, for $i \\in J$, over the symbols of \\compIII, with weights\n$w_i \\in [0, \\infty)$.\n\\begin{enumerate}\n\\item Let $P'$ be obtained from $P$ by replacing a rule $E_i$ by two rules\n  with the arguments of $E_i$ and weights $w', w'' \\ge 0$ with $w' + w'' =\n  w_i$. Then $P$ and $P'$ have the same scalar $\\mval(z)$, as a power\n  series, and the rules of $P'$ are those of $P$.\n\n\\item Let every $4 w_i$ be an integer, let $\\sy e$ and $\\sy m_{i,k}$, for\n  $i \\in J$ and $1 \\le k \\le 4 w_i$, be distinct symbols that do not occur\n  in $P$, and let $P''$ have, for each such $i$ and $k$, the two rules\n  \\begin{leftdisplay}\n  &[\\sy a^-(\\sy e(t_i)),\\ \\sy a^+(\\sy m_{i,k}(t_i))], \\qquad\n    [\\sy a^-(\\sy m_{i,k}(t_i)),\\ \\sy a^+(\\sy e(t'_i))],\n  \\end{leftdisplay}\n  each of weight $1/2$. Then no rule of $P''$ is repeated, its rules are\n  balanced when those of $P$ are, the largest rank of its rules is at most\n  that of the rules of $P$, with equality when every $w_i$ is positive, and\n  its scalar is $\\mval(z^2)$.\n\n\\item $\\prob{Fin}_0$ and $\\prob{GoI}_0$ are $\\cc{PL}$-hard under logspace\n  reductions, and $\\prob{Fin}_1$ and $\\prob{GoI}_1$ are $\\cc{PosSLP}$-hard\n  under polynomial-time many-one reductions, already on programmes all of\n  whose rules have the weight $1/2$ and in which no rule is repeated.\n\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -4072,8 +4072,8 @@
    "title": "A polynomial support",
    "label": "lem:support",
    "file": "sections/s6-deciding.tex",
-   "line": 724,
-   "end_line": 737,
+   "line": 725,
+   "end_line": 738,
    "section": "6.6",
    "section_title": "Two variables",
    "status_class": "partly Lean",
@@ -4103,8 +4103,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 859,
-     "end_line": 875
+     "line": 863,
+     "end_line": 879
     }
    ],
    "cites": [
@@ -4129,8 +4129,8 @@
    "title": "Deciding the rank",
    "label": "thm:rank-complexity",
    "file": "sections/s6-deciding.tex",
-   "line": 836,
-   "end_line": 858,
+   "line": 837,
+   "end_line": 859,
    "section": "6.8",
    "section_title": "Deciding the rank",
    "status_class": "by hand",
@@ -4139,8 +4139,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1262,
-     "end_line": 1416
+     "line": 1266,
+     "end_line": 1420
     }
    ],
    "cites": [
@@ -8856,8 +8856,8 @@
    "title": "Clocked simulation",
    "label": "dec:clocked",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 812,
-   "end_line": 837,
+   "line": 816,
+   "end_line": 841,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8866,8 +8866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 840,
-     "end_line": 855
+     "line": 844,
+     "end_line": 859
     }
    ],
    "cites": [
@@ -8891,8 +8891,8 @@
    "title": null,
    "label": "dec:two-stack",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 877,
-   "end_line": 880,
+   "line": 881,
+   "end_line": 884,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8901,8 +8901,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 884,
-     "end_line": 1012
+     "line": 888,
+     "end_line": 1016
     }
    ],
    "cites": [
@@ -8928,8 +8928,8 @@
    "title": null,
    "label": "dec:zipper",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 1016,
-   "end_line": 1020,
+   "line": 1020,
+   "end_line": 1024,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8938,8 +8938,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1024,
-     "end_line": 1196
+     "line": 1028,
+     "end_line": 1200
     }
    ],
    "cites": [
@@ -8967,8 +8967,8 @@
    "title": null,
    "label": "dec:rank-points",
    "file": "sections/app-proofs-deciding.tex",
-   "line": 1224,
-   "end_line": 1232,
+   "line": 1228,
+   "end_line": 1236,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:deciding}",
    "status_class": "by hand",
@@ -8977,8 +8977,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-deciding.tex",
-     "line": 1235,
-     "end_line": 1260
+     "line": 1239,
+     "end_line": 1264
     }
    ],
    "cites": [

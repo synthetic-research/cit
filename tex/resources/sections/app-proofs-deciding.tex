@@ -758,11 +758,14 @@ $\omega = i_1 \cdots i_n$ of $P$ weigh in total
 the sum running over the indices $i'$ of $P'$ sent to $i_r$. So every
 $a_n$, and with them $\mval(z)$, is the same for $P$ and $P'$.
 
-(2) The variables of both rules of a pair are those of $t_i$, each once on
-each side, and the symbols $\sy e$ and $\sy m_{i,k}$ lower them all by one
-level; so the rules are balanced when $E_i$ is, and each has the rank of
-$E_i$. A rule $E_i$ of weight $0$ gives no rule of $P''$, so the rank of
-$P''$ is at most that of $P$, and the same when every $w_i$ is positive.
+(2) The first rule of a pair has the variables of $t_i$, and the second
+those of $E_i$; so each has rank at most $\rk(E_i)$, and the second has
+rank $\rk(E_i)$. When $E_i$ is balanced, both have the variables of $t_i$,
+each once on each side, and the symbols $\sy e$ and $\sy m_{i,k}$ lower
+them all by one level; so the rules are balanced when $E_i$ is. A rule
+$E_i$ of weight $0$ gives no rule of $P''$, and one of positive weight
+gives $4 w_i \ge 1$ pairs; so the largest rank of a rule of $P''$ is at
+most that of a rule of $P$, with equality when every $w_i$ is positive.
 The symbol $\sy m_{i,k}$ occurs in exactly two rules of $P''$, in the
 output of the first and in the input of the second, so no rule of $P''$ is
 repeated, even where $P$ repeats one. In a word of $P''$, the output
@@ -789,8 +792,9 @@ and~\ref{dec:posslp-hard} produce programmes with weights in $\{1/2, 1,
 2\}$ and in $\{1/2, 1\}$, and the map of Fact~\ref{dec:reductions}(3),
 which carries $\prob{Fin}_0$ to $\prob{GoI}_0$, keeps the weights and adds
 only a rule of weight $1/2$. Apply~(2) to the programmes that they
-produce. Every weight is then $1/2$, no rule is repeated, the rank is
-kept, and the scalar becomes $\mval(z^2)$, whose value at $1$ is $\mval$,
+produce. Every weight is then $1/2$, no rule is repeated, the largest
+rank of a rule is kept, as every weight was positive, and the scalar
+becomes $\mval(z^2)$, whose value at $1$ is $\mval$,
 finite or not, as the coefficients are nonnegative. This is computed in
 logarithmic space. The programmes of Proposition~\ref{dec:posslp-hard}
 answer $\prob{Fin}_1$ and $\prob{GoI}_1$ alike. With repeated rules,
