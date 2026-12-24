@@ -59,8 +59,8 @@ $\Gamma \cong \Gamma'$ over $Y + W$. (E3) Each class of
 $\Int_B(Y^\flat + W)$ lies in one class of $\Int_B(Y + W)$, with the same
 interactions and residuals. We also use that \emph{residuals never link on
 $A$}: no interaction over $Y + W$ that is admissible on a set of symbols has
-a link on $A$ (Lemma~\ref{lem:inert}, as $Y \simeq X_A$ and $W$ is free of
-$A$). So, at a residual instance of an interaction over $Y + W$ admissible
+a link on $A$ (Lemma~\ref{lem:inert}(3), as $Y \simeq X_A$ and $W$ is free
+of $A$). So, at a residual instance of an interaction over $Y + W$ admissible
 on $B$, every link lies at a position whose label is a literal with its
 symbol in $B \setminus A$.
 
@@ -259,7 +259,7 @@ contains $\Req(\labels(Z^{(2)}))$ and, by hypothesis, agrees with
 $\Req(Z^{(2)})$ off $H$ and at the labels of $Z^{(2)}$: it is a pruning of
 $\Req(Z^{(2)})$ for $H$ (Definition~\ref{def:pruning}), and by
 Lemma~\ref{lem:pruning} we may give $Z^{(2)}$ the requirement of
-$Z^{(1)}$. By Lemma~\ref{staging:lem:maps} we may take $W$ on a skeletal
+$Z^{(1)}$. By Lemma~\ref{staging:lem:maps}(4) we may take $W$ on a skeletal
 presentation, and by Lemma~\ref{lem:orbit-stabiliser}, with $J'$ the
 indices of $Z^{(i)}$, replace $Z^{(i)}$ by $(Z^{(i)})'$, with trivial groups
 and the same series, without changing any weight of $(Z^{(i)} + W)_B$. Let
@@ -443,8 +443,7 @@ programmes have the same groupoid, weights and degrees, and their labels
 differ only at positions of $Z$, all required. Hence
 $(Z + W)^{\cp}_{\Sym}$ and $(Z^{\mathrm{v}} + W)^{\cp}_{\Sym}$ have the
 same accepted interactions, with the same isomorphisms, residuals, weights
-and degrees; this is also Lemma~\ref{plain:values-decide}(2), read both
-ways.
+and degrees; this is also Lemma~\ref{plain:values-decide}(4b).
 
 \begin{lemma}[Gluing]\label{context:lem-gluing}
 Let $u$ be a function on patterns, $W$ a programme, $\Gamma$ an
@@ -659,7 +658,7 @@ $\Pat_u$, admissible on $\Sym$, connected and solvable; its values,
 instances of literals, are literals, and its \emph{pattern} $q_C$ is its
 degree with its plain residual $r(C)$. By the remark after
 Lemma~\ref{context:lem-required-labels} we may replace each label of
-$\Pat_u^*$ by its value; by Lemma~\ref{staging:lem:maps}, take skeletal
+$\Pat_u^*$ by its value; by Lemma~\ref{staging:lem:maps}(4), take skeletal
 presentations of $\Pat_u^*$, with one object $C$ in each class, and of $W$;
 and, by Lemma~\ref{lem:orbit-stabiliser}, whose identities hold class by
 class, make the groups of $\Pat_u^*$ trivial, the weight of $C$ becoming
@@ -683,7 +682,7 @@ depend on the function on patterns.
 \begin{proof}[Proof of Theorem~\ref{thm:full-weights}]
 \emph{The weights through patterns.} Let $W$ be free of $H$. As
 $(X + W)^{\cp} = X^{\cp} + W$, the staging theorem and
-Lemma~\ref{staging:lem:maps} give the weights of $(X + W)^{\cp}_{\Sym}$ as
+Lemma~\ref{staging:lem:maps}(4) give the weights of $(X + W)^{\cp}_{\Sym}$ as
 those of $(Z + W)_{\Sym}$, whose requirement, that of $X^{\cp}$, is the set
 of all literals. By the remark after
 Lemma~\ref{context:lem-required-labels} these are the weights of
@@ -808,7 +807,8 @@ $h \colon (x, \psi, g) \to (x', \psi', g')$ the morphisms
 $h \colon x \to x'$ with $p(h)\, \psi = \psi'$ and $h g = g' h$, and gives
 $(x, \psi, g)$ the degree of $x$. Its cardinality is that of
 Section~\ref{sec:polynomial}. For $K = \emptyconf$ and $y = 1$ it is the
-inertia groupoid $\Lambda X$ of Section~\ref{sec:observations}.
+part of the inertia groupoid $\Lambda X$ of Section~\ref{sec:observations}
+over the objects whose labelled list is empty.
 
 \begin{lemma}[Twisted inertia]\label{lem:inertia}
 Let $X$ be as in Definition~\ref{def:character}, and
@@ -1148,7 +1148,7 @@ over $K$.
 (3) A programme is equivalent over $\Rc$ to its skeletal presentations,
 and sums and executions respect equivalence over $\Rc$, carrying each class
 to one with a variant of its residual, its weight, its degree and an
-isomorphic group (Lemma~\ref{staging:lem:maps}); so we may take $W$ to be a
+isomorphic group (Lemma~\ref{staging:lem:maps}(4)); so we may take $W$ to be a
 skeletal presentation, and $X + W$ and $X' + W$ are skeletal presentations
 with the same indices. By Lemma~\ref{lem:orbit-stabiliser}, the
 interactions over them are those over the same presentations with all
@@ -1621,9 +1621,12 @@ instance of $L_d$, whose $d$ occurrences are required: its degree is
 $1 + d_\lambda$. So the number of classes of $(X^\rho + W^\lambda)_{\Sym}$
 over $R_\lambda$ is the number $P(1)$ of
 Lemma~\ref{context:lem-readings}(2), with $U := X^\rho$, $L := L_d$ and
-$n := 1$, which applies, as the symbols $\sy b_l$ and $\sy c_l$ lie outside
-$H \cup \{\sy e\}$. Here $P_{<}(1) = 0$, as each such class has one instance of $L_d$, of
-degree $1$, and $\mathcal{D}(L_d) = \{\emptyset\}$, as $L_d$ has no
+$n := 1$, which applies: $\sy b_l$ and $\sy c_l$ lie outside
+$H \cup \{\sy e\}$, and of the condition that they occur in no list, the
+proof of that lemma uses only that $\sy b_l$ heads no literal of $L_d$ or
+$X^\rho$ and that no plain term of $X^\rho$ is headed by $\sy c_l$, which
+holds even if one of them is $\sy a$. Here $P_{<}(1) = 0$, as each such
+class has one instance of $L_d$, of degree $1$, and $\mathcal{D}(L_d) = \{\emptyset\}$, as $L_d$ has no
 cancelling pair. A matching of $L_d$ with
 solvable equations is empty, as no two of its literals are complementary,
 and every bijection of the positions of $L_d$ is an l-map from

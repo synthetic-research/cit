@@ -187,7 +187,7 @@ so an interaction over one is an interaction over the other, accepted
 under the same conditions, with the same residual; only their isomorphisms
 differ, those over $Y^\flat + W$ being the isomorphisms over $Y + W$ whose
 morphisms at the residual instances are identities. As $Y \simeq X_A$, the
-staging theorem and Lemma~\ref{staging:lem:maps} give an equivalence over
+staging theorem and Lemma~\ref{staging:lem:maps}(4) give an equivalence over
 $\Rc$
 \begin{leftdisplay}
   \mathcal{E} \colon \Int_B(Y + W) \to \Int_{A \cup B}(X + W)
@@ -539,12 +539,13 @@ differ, the patterns where they differ contain a descending chain, each
 with a derivation through the next that is positive on one side;
 substituting along the chain, and then at each source where the other side
 vanishes, gives infinitely many derivations of its first pattern that are
-positive on one side, against local finiteness. So masking cannot be
-circular: every masked pattern has a derivation of weight $\infty$ through
-unmasked patterns. Each hypothesis is needed, as four small systems show
-(Appendix~\ref{context:app-masking}). Over a finite order with values in a
-commutative monoid, the transform determines the function up to masking
-exactly when the monoid is cancellative up to absorption: the record
+positive on one side, against local finiteness. By rerouting, masking
+cannot be circular: every masked pattern has a derivation of weight
+$\infty$ through unmasked patterns. Each hypothesis is needed, as four
+small systems show (Appendix~\ref{context:app-masking}). Over a finite
+order with values in a commutative monoid, the transform determines the
+function up to masking exactly when the monoid is cancellative up to
+absorption ($a + s = b + s$ implies $a = b$ or $a + s = s$): the record
 \cite{StructureRecord}, Chapter ``Refinements and witnesses'', proves it.
 The weights of a module beside its contexts are sums over derivations.
 
@@ -574,7 +575,8 @@ each $p(z)$ replaced by $p(z)^{\mathrm{v}}$ and what the values of $Z$
 require added to its requirement. Under completeness acceptance reads only
 the values at literal positions, so, when the values of $Z$ are literals,
 $Z$ and $Z^{\mathrm{v}}$ accept the same interactions beside every
-programme, with the same residuals (Lemma~\ref{plain:values-decide}); we
+programme, with the same residuals (Lemma~\ref{plain:values-decide}(4b),
+and the remark after Lemma~\ref{context:lem-required-labels}); we
 call $\mu(Z^{\mathrm{v}})$ the weight series of $Z$ \emph{with labels
 forgotten}. The second is the masked classes of
 Example~\ref{context:ex-masked}, which we locate by reading the series as a
@@ -674,7 +676,11 @@ pattern $(1, E)$ has no derivation of positive weight, and $W_E$ reads $1$
 for $X_3$ and $0$ for $X_1$ at $z^3 M(E)$. Finite weights with infinitely
 many classes in one degree do not suffice either, and under structural
 maximality the weights see more of the labels and of the requirement (the
-maximality supplement \cite{MaximalitySupplement}).
+maximality supplement \cite{MaximalitySupplement}). Local finiteness is
+needed in (2): a programme that is not locally finite can have the normal
+form of the empty programme and yet be told apart from it by the empty
+context (the record \cite{StructureRecord}, Chapter ``Refinements and
+witnesses'', Example ``A chain'').
 
 % ---------------------------------------------------------------------------
 \subsection{Counts}\label{sec:characters}
@@ -876,8 +882,9 @@ additive and compose, and Burnside's lemma counts the orbits of
 $\Aut_{\Rc}(K)$ on the framed fibre. Part~(2) follows from (1) by
 inclusion and exclusion over the finite sets of classes of $W$ that an
 interaction meets. In (3), the groups do not enter acceptance
-(Lemma~\ref{lem:orbit-stabiliser}); the index $j_0$ alone has the same
-character in $X$ and in $X'$, by Lemma~\ref{lem:cosets} with the frame
+(Lemma~\ref{lem:orbit-stabiliser}); when $\rho(G)$ and $\rho'(G')$ are
+Gassmann equivalent, the index $j_0$ alone has the same character in $X$
+and in $X'$, by Lemma~\ref{lem:cosets} with the frame
 $\mathrm{id}_L$, so that (2) applies with the other indices, beside $W$, as
 the context; and $X$ and $X'$ present the same series
 (Theorem~\ref{thm:weights}(2); Appendix~\ref{context:app-factoring}). The
@@ -902,8 +909,10 @@ the cycle types $1^{16}$, $2^8$ and $4^4$, the conjugacy classes of
 $\mathfrak{S}_{16}$; so $\rho(G)$ and $\rho'(G')$ are Gassmann equivalent,
 and by Corollary~\ref{cor:factoring}(3) $X^\rho \cxs{H} X^{\rho'}$,
 $X^\rho \cxc{H} X^{\rho'}$ and $X^\rho \simeq^H_\mu X^{\rho'}$ for every
-$H$, the actions being faithful. Yet $X^\rho \not\simeq X^{\rho'}$, as $G$
-is commutative and $G'$ is not; as each is equivalent to its own residual
+$H$, the actions being faithful. Yet $X^\rho \not\simeq X^{\rho'}$: an
+equivalence over $\Rc$ between these programmes with one object each would
+give an isomorphism $G \cong G'$, and $G$ is commutative while $G'$ is
+not. As each is equivalent to its own residual
 programme on $H$, a fully abstract equivalence must identify them. With
 weights $w$ and $w'$ in place of $1$, the empty context reads
 $(w/16)\, z\, L_{16}$ and $(w'/16)\, z\, L_{16}$, so the condition on the
@@ -1085,14 +1094,19 @@ for counts and for weights (Section~\ref{sec:open}).
 
 So each observation composes through its own representation of the first
 stage: residuals through the labelled residuals $(X_A)^\flat$
-(Theorem~\ref{thm:forgetting}); counts through the character, with the
-requirement under structural maximality (Corollary~\ref{cor:factoring}), or
-through $(X_A)^\flat$ under rigidity; weights through the orders of the
-groups, $(X_A)'$ or $\mu(X_A)$ (Theorem~\ref{thm:weights}); and the
-groupoid, up to equivalence, through $X_A$ with its groups
-(Theorem~\ref{thm:staging}). Contexts see less still: the labels and the
-masked patterns are invisible to weights, and the labels to counts
-(Theorems~\ref{thm:full-weights} and~\ref{thm:full-counts}). Eng and
+(Theorem~\ref{thm:forgetting}); counts, for programmes finite in each
+degree, through the character, with the requirement under structural
+maximality (Corollary~\ref{cor:factoring}), or through $(X_A)^\flat$
+under rigidity; weights through the orders of the groups, $(X_A)'$ or
+$\mu(X_A)$ (Theorem~\ref{thm:weights}); and the groupoid, up to
+equivalence, through $X_A$ with its groups (Theorem~\ref{thm:staging}).
+Under completeness, for residual programmes with literal values, contexts
+see less still: the labels are invisible to weights, and to counts when
+the residual programmes are finite in each degree; when the residual
+series is locally finite, so are the masked patterns
+(Theorems~\ref{thm:full-weights} and~\ref{thm:full-counts}). Without local
+finiteness a context can see them (the record \cite{StructureRecord},
+Chapter ``Refinements and witnesses'', Example ``A chain''). Eng and
 Seiller feed back another representation, the plain residual programme
 $r(X_A)$, which keeps the values alone, one clause for each class, and
 forgets labels, the requirement, weights and groups at once.
