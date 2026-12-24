@@ -97,9 +97,9 @@ correspondence theorem below says that nothing else changes.
 Each of the four steps of the formula is one operation of the algebra.
 
 \begin{definition}[Expectation and execution]\label{def:execution}
-Let $\Confs$ be a linear contraction system. A \emph{selection}
-$\sel = (\selm, \selq)$ is a choice of marks $\selm$ on the complementary
-pairs and of a set $\selq$ of \emph{required} types
+Let $\Confs$ be a linear contraction system that satisfies \textup{(C2)}.
+A \emph{selection} $\sel = (\selm, \selq)$ is a choice of marks $\selm$ on
+the complementary pairs and of a set $\selq$ of \emph{required} types
 (Definition~\ref{def:contraction}). Its \emph{expectation} and its
 \emph{execution} are
 \begin{leftdisplay}
@@ -147,8 +147,9 @@ proposition.
 
 \begin{proposition}[Expectation of a configuration]\label{prop:expectation}
 For a selection $\sel = (\selm, \selq)$ of a linear contraction system
-$\Confs$, the expectation $\E_\sel$ is linear over $\field[\![z]\!]$, keeps
-the degree in $z$ and satisfies $\E_\sel[1] = 1$, so $S_\sel$ is a series of
+$\Confs$ that satisfies \textup{(C2)}, the expectation $\E_\sel$ is linear
+over $\field[\![z]\!]$, keeps the degree in $z$ and satisfies
+$\E_\sel[1] = 1$, so $S_\sel$ is a series of
 positive degree with its coefficients in the image of $\cp_\selq$. Under
 \textup{(C1)}, for a configuration $C$,
 \begin{leftdisplay}
@@ -579,12 +580,14 @@ that send a family to its set of members $V$, with the fibre $X^V$ of
 series $\mu(X)^{\lvert V \rvert}$ over a set with $\lvert V \rvert!$
 automorphisms, and that forget the matching or the marks. The proof of
 that lemma uses the weights only through their constancy on classes and
-the regrouping of sums. So, every object having finitely many
-automorphisms, it holds for values in a vector space over $\field$ when
-only finitely many classes have a nonzero value, or only finitely many in
-each degree, and for values $v(a)$ in a Banach space when
-$\sum_{[a]} \lVert v(a) \rVert / \lvert \Aut a \rvert$ is finite, since
-absolutely convergent sums can be regrouped. The proofs of (1), (2), (4)
+the regrouping of sums. So, when every object of both groupoids has
+finitely many automorphisms, it holds with degrees in $\mathbb{N}$, for
+values in a vector space over $\field$ when only finitely many classes have
+a nonzero value, or only finitely many in each degree, and for values
+$v(a)$ in a Banach space when
+$\sum_{[a]} \lVert v(a) \rVert / \lvert \Aut a \rvert$, over the classes
+of the groupoid above, is finite, since absolutely convergent sums can be
+regrouped. The proofs of (1), (2), (4)
 and (5) are in Appendix~\ref{app:proofs-execution}. Item (3) is the heart.
 
 \begin{proof}[Proof of \textup{(3)}]
@@ -887,8 +890,12 @@ over the class of $\Gamma'$ the sums
 \frac{1}{\lvert\Aut\Gamma'\rvert} \prod_v \sum_{j \in \phi^{-1}(k_v)} w_j
   = \frac{w'(\Gamma')}{\lvert\Aut\Gamma'\rvert}, \qquad
 \frac{1}{\lvert\Aut\Gamma'\rvert} \prod_v \sum_{j \in \phi^{-1}(k_v)}
-  \lvert w_j \rvert \geq \frac{\lvert w'(\Gamma') \rvert}{\lvert\Aut\Gamma'\rvert};
+  \lvert w_j \rvert \geq \frac{\lvert w'(\Gamma') \rvert}{\lvert\Aut\Gamma'\rvert},
 \end{leftdisplay}
+the first times $\res(\Gamma')$, and times $x^{n(\Gamma')}$ when the
+degrees agree, since every lift has the residual configuration and the
+degree of $\Gamma'$; and the second times $r^{n(\Gamma')}$, with the values
+$\lvert w(\Gamma) \rvert r^{n(\Gamma)}$, for the inequality at $r$;
 summing over the classes $[\Gamma']$ gives the inequality and the equality.
 \end{proof}
 
@@ -959,9 +966,10 @@ values in $\field$ is the coefficient there; so the flow below can be read
 both ways, and the two readings agree.
 
 In the terms of Definition~\ref{def:execution}, $\D_\tau$ is the
-contraction operator of the marks $\tau_f$ on the pairs on $f$, so the
-flow below is execution along the selection $(\tau, \emptyset)$, which
-requires nothing: $\Flow_\tau(S) = S_{(\tau, \emptyset)}$.
+contraction operator of the marks $\tau_f$ on the complementary pairs on
+$f$, so the flow below is execution along the selection
+$(\tau, \emptyset)$, which requires nothing:
+$\Flow_\tau(S) = S_{(\tau, \emptyset)}$.
 
 \begin{theorem}[Contraction flow]\label{thm:flow}
 For $S \in z\series{\Lam}$ and a parameter vector $\tau$, let
@@ -1219,8 +1227,8 @@ those complete on $B$ relative to a requirement set $R$.
 % value at 1 only, checks C3 and C6 of Appendix app:checks
 
 \begin{proof}
-The marks $\tau$ on the pairs on $B$ and $0$ on the others form the
-selection $\sel_\tau := (\tau 1_B, \emptyset)$, with
+The mark $\tau$ on the complementary pairs on $B$ and $0$ on the others
+form the selection $\sel_\tau := (\tau 1_B, \emptyset)$, with
 $\D_{\tau 1_B} = \tau \D_B$, so $\Flow_\tau(\mu(X)) =
 \log \E_{\sel_\tau}[e^{\mu(X)}]$. Stellar resolution satisfies
 (C1)--(C4) and (U), and $\bar\sel_\tau = (B, \emptyset)$, so

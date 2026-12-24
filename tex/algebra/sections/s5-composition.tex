@@ -88,9 +88,10 @@ In stellar resolution, an algebraic programme $(S, R)$ is in a regime on
 $B$ when the labels of $S$ are.
 \end{definition}
 
-The edges of $\Graph_B[L]$ are the pairs on $B$ that types in $L$ can
-form; in stellar resolution the vertices are the labels, and the edges the
-admissible pairs. Figure~\ref{composition:fig-regimes} shows one graph
+The edges of $\Graph_B[L]$ are the complementary pairs on $B$ of types in
+$L$; in stellar resolution the vertices are the labels, and a pair of
+positions is admissible on $B$ exactly when its two labels form an edge.
+Figure~\ref{composition:fig-regimes} shows one graph
 with three requirement sets. The full regime implies the covering regime.
 Both pass to subsets of $B$, since $\Graph_{B'}[L]$ is a subgraph of
 $\Graph_B[L]$ for $B' \subseteq B$, and to subsets of $L$. If $R$ contains
@@ -204,7 +205,8 @@ For selections $\sel = (\selm, \selq)$ and $\sel' = (\selm', \selq')$
 (Definition~\ref{def:execution}), the \emph{composite}, first $\sel$ and
 then $\sel'$, is that of \compI\ (Definition ``Selections''),
 $\sel \cdot \sel' := (\selm + [\text{no type in } \selq] \, \selm',
-\selq \cup \selq')$, and the \emph{restriction} $\sel|_L$ to a set of
+\selq \cup \selq')$, where a statement in square brackets is $1$ when it
+holds and $0$ otherwise, and the \emph{restriction} $\sel|_L$ to a set of
 types $L$ keeps the marks of the complementary pairs with both types in $L$
 and the required types in $L$. Fix a requirement set $R$.
 \begin{enumerate}
@@ -610,8 +612,9 @@ stellar resolution $\ctr{C}{M}$ is $\zs$ unless $M$ is solvable.
 % status: by hand, proof in the paper
 
 By Definition~\ref{def:multiplicity}(4), $\E_{m,R}$ is the expectation of
-the selection $\sel_R(m, |m|)$, whose marks are $m_f$ on a free pair on
-$f$, $1$ on a forced pair on $|m|$ and $0$ on the other pairs; so the
+the selection $\sel_R(m, |m|)$, whose marks are $m_f$ on a free
+complementary pair on $f$, $1$ on a forced complementary pair on a symbol
+of $|m|$ and $0$ on the other complementary pairs; so the
 proposition is Proposition~\ref{prop:expectation} for this selection
 (Appendix~\ref{composition:app-matching}). Its marks lie in $\mathbb{N}$,
 and it is the selection $(m, R)$ of~\compI\
@@ -637,8 +640,8 @@ links of $\Gamma$ on $A \cap B$.
 % Appendix app:checks, for programmes with trivial groups
 
 \begin{proof}
-By Proposition~\ref{prop:matching-multiplicities},
-$\E_{m,R} = \E_{(m,R)}$. Lemma~\ref{lem:valuation}(3) and~(5), for the
+By Definition~\ref{def:multiplicity}(4), $\E_{m,R} = \E_{(m,R)}$ for the
+selection $(m, R)$ of~\compI. Lemma~\ref{lem:valuation}(3) and~(5), for the
 selection $(m, R)$, give the sum over the classes of the execution of
 $(|m|, R)$, which is $\Int_{|m|,R}(X)$ (\compI, Lemma ``The stellar
 reading''), each with the product of the numbers of marks of its links,

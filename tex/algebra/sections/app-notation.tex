@@ -15,9 +15,14 @@ $\sy c$, $\sy a$ and $\nil$, and a letter that stands for any symbol is
 italic, as $f$; sans-serif, calligraphic, blackboard and fraktur letters
 are symbols of their own. Square brackets enclose lists and
 configurations, and a substitution follows its expression, as in
-$t[\theta]$. A set of symbols or a multiplicity as a subscript of a series
-or of a programme marks its execution, as in $S_B$, $X_B$ and $S_m$, which
-binds more tightly than sum, as in $X_A + Y$. Primes and indices give
+$t[\theta]$; a statement in square brackets is $1$ when it holds and $0$
+otherwise, as in $[f \in B]$. A set of symbols, a multiplicity or a
+selection as a subscript of a series or of a programme marks its
+execution, as in $S_B$, $X_B$, $S_m$ and $S_\sel$, the shape of the
+subscript telling which; for instance $S_{1_B} = S_B$, while
+$S_{(1_B, \emptyset)}$, whose selection requires nothing, is
+$\Flow_{1_B}(S)$, which differs from $S_B$ in general. The subscript binds
+more tightly than sum, as in $X_A + Y$. Primes and indices give
 further objects of the same kind, as $X'$ and $B_1$, unless a row says
 otherwise. Letters that serve one example or one step of a proof are not
 listed. Some letters have a second role in part of the paper: $A$, $C$,
@@ -274,14 +279,15 @@ $\mathfrak{S}_m$; $\wr$ & the symmetric group; the wreath product &
   Sec.~\ref{execution:counts} \\
 $\Lambda Y$ & the inertia groupoid: objects with an automorphism &
   Sec.~\ref{execution:counts} \\
-$\tau$; $1_B$ & a parameter vector $(\tau_f)_{f \in \Sym}$, a scalar
-  $\tau$ standing for $\tau 1_B$; $1$ on $B$, $0$ elsewhere &
+$\tau$; $1_B$ & a parameter vector $(\tau_f)_{f \in \Sym}$, read as the
+  marks $\tau_f$ on the complementary pairs on $f$, a scalar $\tau$
+  standing for $\tau 1_B$; $1$ on $B$, $0$ elsewhere &
   Sec.~\ref{execution:flow} \\
 $\D_\tau$; $\Flow_\tau$ & $\sum_f \tau_f \, \D_{\{f\}}$; the contraction
   flow $S \mapsto \log(e^{\D_\tau} e^S)$ & Sec.~\ref{execution:flow},
   Thm.~\ref{thm:flow} \\
-$\sel_\tau$ & the selection $(\tau 1_B, \emptyset)$, for an integer $\tau$
-  & Sec.~\ref{execution:flow} \\
+$\sel_\tau$ & the selection $(\tau 1_B, \emptyset)$: the mark $\tau$ on the
+  complementary pairs on $B$ & Sec.~\ref{execution:flow} \\
 % ---------------------------------------------------------------------------
 \midrule
 \multicolumn{3}{@{}l}{\emph{The algebra of composition}
@@ -304,9 +310,10 @@ covering, full & regimes: every edge of $\Graph_B[L]$ is forced; every
 $\D_\Phi$; $\Dforced_B$, $\Dfree_B$ & the contraction along a set $\Phi$
   of complementary pairs; along the forced and the free complementary
   pairs on $B$ & Def.~\ref{def:multiplicity} \\
-$\sel \cdot \sel'$; $\sel|_L$; $\sel_R(\tau, B)$ & the composite, first
-  $\sel$; the restriction to $L$; the selection of $\E_{(\tau,B),R}$ &
+$\sel \cdot \sel'$ & the composite, first $\sel$ &
   from \compI, Def.~\ref{def:multiplicity} \\
+$\sel|_L$; $\sel_R(\tau, B)$ & the restriction to $L$; the selection of
+  $\E_{(\tau,B),R}$ & Def.~\ref{def:multiplicity} \\
 $m$; $m_f$; $|m|$; $1_B$ & a multiplicity $\Sym \to
   \mathbb{N}$; its value at $f$; its support; the multiplicity of $B$ &
   from \compI, Def.~\ref{def:multiplicity} \\
