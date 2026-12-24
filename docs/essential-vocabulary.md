@@ -18,7 +18,7 @@
   - Paper II at a8191558;
   - Paper III at b4852e2b;
   - Paper IV at e2082f50.
-- Since 2026-12-22 a programme carries a requirement (Section 7, item 3). The entries and restatements that this changed were compared again with Paper I at aebc8e0f (structure/requirements) and Paper II at 36e19fc8 (algebra/requirements; its later head b6d172fa changes none of the statements used here). Their numbers are still those of the heads above, and the ledger ids identify the results on both.
+- Since 2026-12-22 a programme carries a requirement (Section 7, item 3). The entries and restatements that this changed were compared again with Paper I at aebc8e0f (structure/requirements) and Paper II at 36e19fc8 (algebra/requirements; its later head b6d172fa changes none of the statements used here). The result numbers in this file have since been updated to those of main at e60e961b; the ledger ids identify the results at every head.
 - The test changed the core. Section 6 lists what it found and what was corrected.
 
 **Companion files.**
@@ -141,7 +141,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
    - Links read labels.
    - In a contraction system (Section 4.1) each position has a label, and contraction keeps the labels.
    - **Now:** "type" of a position, and R_c for the groupoid.
-     - In Paper I's model the types are the labels up to renaming (I Lemma 4.5; II Prop 3.11).
+     - In Paper I's model the types are the labels up to renaming (I Lemma 4.5; II Prop 3.17).
      - For Paper II's lists without labels, a literal f^s(t) has the type f^s, its label f^s(x) up to renaming, and a term has one further type.
    - **Source:** I Defs 3.1 and 3.3; I Def 4.2.
 10. **Class of a list.**
@@ -158,7 +158,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
 ### 2.2 Contraction
 
 11. **Pair of positions, matching.**
-    - **Role:** [C]. **Abstract definition** (I Def 4.2(4); II Def 3.1): a pair of C ∈ 𝕂[S] is a two-element subset of S whose labels are partners, on B when their symbol lies in B, and a matching is a set of disjoint pairs. The two conditions below, with and without labels, are its instances in [L] (II Prop 3.11 for lists without labels).
+    - **Role:** [C]. **Abstract definition** (I Def 4.2(4); II Def 3.1): a pair of C ∈ 𝕂[S] is a two-element subset of S whose labels are partners, on B when their symbol lies in B, and a matching is a set of disjoint pairs. The two conditions below, with and without labels, are its instances in [L] (II Prop 3.17 for lists without labels).
     - **Definition:** two positions of a list that may be linked. The condition depends on the list:
       - **without labels,** the two positions hold literals with one symbol and opposite signs;
       - **with labels,** their labels are partners (entry 8). Their values then have one symbol and opposite signs, since each value is an instance of its label.
@@ -185,7 +185,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - **Decided for future writing** (the owner, 2026-12-16; Section 7):
       - one word, contraction, and "fusion" is dropped;
       - the contraction of a chain E₁⋯E_n of n ≥ 1 binary clauses (Section 4.2) along its n − 1 middle pairs is **the composite of the chain**. It is their composite as maps (entry 25; the theory map's identity I21).
-    - **Source:** I Def 2.7; II Def 2.3, Prop 3.6; IV Def 2.4.
+    - **Source:** I Def 2.7; II Def 2.3, Prop 3.10; IV Def 2.4.
 
 ### 2.3 Programmes and execution
 
@@ -194,7 +194,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - **Definition:** an entry of a programme. It has a labelled list, a **weight** and a **degree**, a whole number at least 1.
     - Weights lie in [0, ∞] in Papers I, III and IV, and in a field 𝕜 of characteristic 0 in Paper II.
     - The clauses of a series are defined in entry 21.
-    - **Source:** I Defs 2.9 and 3.4; II Def 4.4; III Def 2.2.
+    - **Source:** I Defs 2.9 and 3.4; II Def 4.6; III Def 2.2.
 14. **Programme.**
     - **Role:** [C] for the first three parts; the requirement belongs to [L]. **Abstract definition** (I Section 4.1): a groupoid with finite hom-sets, a functor to the groupoid of the system, and weights and degrees equal on isomorphic objects. The abstract execution takes its required labels from a selection, not from the programme (I Def 4.7). Programmes carry a requirement in place of obligations, and a set of obligations presents a requirement (Section 7, item 3; adopted provisionally, 2026-12-16, and carried out in Papers I to III on 2026-12-22).
     - **Definition:** a programme X has four parts:
@@ -203,7 +203,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - weights and degrees, equal on isomorphic clauses;
       - a **requirement** Req(X) (entry 15) that contains what the labels require: Req(labels) ⊆ Req(X).
 
-      The action on positions need not be faithful. An isomorphism may move no position, and it still counts (I Ex 6.1; II Rem 4.9).
+      The action on positions need not be faithful. An isomorphism may move no position, and it still counts (I Ex 6.1; II Rem 4.11).
     - Every programme is equivalent to a **presentation with one clause per class**:
       - one clause for each class;
       - a finite group, with a homomorphism to the automorphism group of that clause's labelled list.
@@ -216,9 +216,9 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
 
       In Paper I every weight and degree is 1. Paper III's programmes are plain programmes indexed by any set, with weights and degrees, and executed under completeness (entry 15).
     - **Now:** Paper I calls "Req(labels) ⊆ Req(X)" the "representation invariant", and a presentation with one clause per class a "skeletal presentation". Until 2026-12-22 a programme carried obligations, a set of expressions up to renaming that contained every label.
-    - **Source:** I Defs 3.4, 3.5 and 3.6; II Def 4.4; III Def 2.2.
+    - **Source:** I Defs 3.4, 3.5 and 3.6; II Def 4.6; III Def 2.2.
 15. **Requirement.**
-    - **Role:** [C]. **Abstract definition** (I Def 4.7; II Defs 3.3 and 5.2): any set R of labels. Obligations and Req belong to [L].
+    - **Role:** [C]. **Abstract definition** (I Def 4.7; II Defs 3.7 and 5.2): any set R of labels. Obligations and Req belong to [L].
     - **Definition:** a requirement R is a set of labels: literals up to renaming, or, in a contraction system, any set of labels. A position is **required on A relative to R** when its label lies in R and is on A. Every programme carries one (entry 14).
     - A set O of expressions **presents** the requirement Req(O), the literals with a partner among the literals of O, and is then a set of **obligations** for it. "Relative to O" means relative to Req(O).
     - **What obligations present.**
@@ -274,7 +274,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
 ### 2.4 Series
 
 21. **Series.**
-    - **Role:** [C], in a linear system. **Abstract definition** (Paper II, Section 3, after Def 3.1): a formal power series over Λ(𝕂). A groupoid over the groupoid of the system has the series Σ w(x)/|Aut x| z^{n(x)} [C_x] over its classes, as in II Thm 3.10.
+    - **Role:** [C], in a linear system. **Abstract definition** (Paper II, Section 3, after Def 3.1): a formal power series over Λ(𝕂). A groupoid over the groupoid of the system has the series Σ w(x)/|Aut x| z^{n(x)} [C_x] over its classes, as in II Thm 3.15.
     - **Definition:** a formal power series Σ_n F_n zⁿ whose coefficients are finite linear combinations of classes of lists. In Paper II the scalars lie in 𝕜, and degree 0 is allowed.
     - Its **clauses** are the pairs (degree, class) with a nonzero coefficient.
     - **The series of a programme:** μ(X) = Σ_{[x]} w(x)/|Aut x| z^{n(x)} [p(x)], over the classes of clauses.
@@ -288,9 +288,9 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - In Paper III, σ_R is the series of P_R, under completeness, for any plain programme P that presents σ.
       - In Paper II, the execution of S on B relative to R is log E_{B,R}[e^S] (entry 22, II Def 4.1).
     - **Now:** Papers III and IV say "series" for a series at 1.
-    - **Source:** II Defs 2.9 and 4.4; I Def 6.2; III Defs 2.4 and 2.5, Lemma 2.6.
+    - **Source:** II Defs 2.9 and 4.6; I Def 6.2; III Defs 2.4 and 2.5, Lemma 2.6.
 22. **The operators D_B, π_{B,R} and E_{B,R}.**
-    - **Role:** [C], in a linear system. **Abstract definition** (II Defs 3.3 and 5.2): D_B[C] := Σ_P [C/P] over the pairs P on B; π_{B,R}[C] := [C] when no label of C lies in R and is on B, and 0 otherwise; the regimes are conditions on the graph of partner labels. II Def 4.1 defines E_{B,R} := π_{B,R} e^{D_B} for lists, and the formula reads the same in any linear system.
+    - **Role:** [C], in a linear system. **Abstract definition** (II Defs 3.7 and 5.2): D_B[C] := Σ_P [C/P] over the pairs P on B; π_{B,R}[C] := [C] when no label of C lies in R and is on B, and 0 otherwise; the regimes are conditions on the graph of partner labels. II Def 4.1 defines E_{B,R} := π_{B,R} e^{D_B} for lists, and the formula reads the same in any linear system.
     - **Definition:**
       - D_B[K] is the sum of [K/P] over the pairs of positions P of K on B;
       - π_{B,R}[K] is [K] if no position of K is required on B relative to R, and 0 otherwise;
@@ -304,7 +304,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - Outside the covering regime, E_{B,R} is not idempotent. For example, let C be the class of [f⁺(x), f⁻(y)] labelled by itself, with B = {f} and R = ∅. Then E[zC] = zC + z[ ] and E(E[zC]) = zC + 2z[ ].
       - When the requirement contains what the labels require, Req(L) ⊆ R, as in every programme, the full regime holds for every B and R (II Lemma 5.3).
     - **Letters only:** E has no name. Paper II's "expectation" and the inventory's "linking operator" are not needed.
-    - **Source:** II Defs 2.10, 3.3, 4.1 and 5.2, Lemma 5.3.
+    - **Source:** II Defs 2.10, 3.7, 4.1 and 5.2, Lemma 5.3.
 23. **Staging.**
     - **Role:** [C]: (C1) and (C4), with (C2) to pass to classes (I Thms 4.13 and 4.18; II Thm 5.7; the theory map, Section 2.3). The law for programmes has a general form with requirement sets (I Thm 4.24).
     - **Definition:** executing in stages.
@@ -313,7 +313,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - in particular (X_A)_B ≃ X_{A∪B} and X_∅ ≃ X.
     - ≃ is **equivalence of programmes,** between programmes with the same requirement. It is an equivalence of groupoids, with a natural isomorphism of labelled lists, that keeps weights and degrees.
     - For series with one fixed requirement, the law holds exactly under the covering condition on A ∩ B (II Cor 5.16). In general, staging adds multiplicities (I Thm 4.34; II Thm 5.7).
-    - **Source:** I Def 3.19, Thm 4.23, Cor 4.25; II Cor 5.16.
+    - **Source:** I Def 3.19, Thm 4.24, Cor 4.26; II Cor 5.16.
 
 ### 2.5 Composition and observation
 
@@ -341,7 +341,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - a scalar is a map I → I, a series at 1 without literals.
 
       Scalars compose by addition, and the identity of I is the empty series 0.
-    - **Source:** III Def 2.7, Thm 2.8, Lemma 2.13.
+    - **Source:** III Def 2.7, Thm 2.8, Lemma 2.14.
 27. **Predicate on scalars, passing.**
     - **Role:** [F]. **Abstract definition** (Lean, #680): in a category with a focus (C, I, K, q), q is a predicate on the maps I → K, a test of R is a map R → K, and a point u passes a test x when q(x ∘ u). In Prog, K = I.
     - **Definition:** fix a predicate q on scalars. A point u passes a test x when q(x ∘ u) holds.
@@ -359,7 +359,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - the polar of a predicate U on points is the predicate "passed by every point satisfying U" on tests, and dually for a predicate on tests;
       - the closure of U is the polar of its polar;
       - U is closed when it equals its closure.
-    - **Source:** III Lemma 3.4, Section 3.
+    - **Source:** III Lemma 3.9, Section 3.
 
 ### 2.6 Types
 
@@ -502,7 +502,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
 
 ### 3.2 Paper II
 
-- **II Thm 3.10 (ALG-022), the contraction correspondence.** [checked]
+- **II Thm 3.15 (ALG-022), the contraction correspondence.** [checked]
   - **Setting.**
     - A linear contraction system (Section 4.1) with (C1)–(C3).
     - A set B of symbols and a requirement R.
@@ -513,7 +513,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
   - **Refinements.**
     - With (C4), val(Γ) is the class of the contraction of Γ.
     - With (C4) and (U), the nonzero terms are the clauses of Paper I's execution.
-- **II Thm 4.7 (ALG-033), the correspondence.** [checked]
+- **II Thm 4.9 (ALG-033), the correspondence.** [checked]
   - **Setting.** Let X be a programme with weights in 𝕜 and finitely many classes of clauses of each degree, B a set of symbols, and R any requirement.
   - **The identity.** log E_{B,R}[e^{μ(X)}] = Σ_{[Γ]} w(Γ)/|Aut Γ| z^{n(Γ)} [the contraction of Γ]. The sum runs over the classes of interactions over X accepted on B relative to R.
   - **For the requirement of X,** this is the series of X_B.
@@ -579,7 +579,7 @@ Throughout, programmes are plain and executed under completeness, and series are
   - The tensor is R ⊗ S on interfaces and f ⊗ g := f + g on maps, the unit is I, and the duals are R*.
   - The unit and counit of the duality are both the wires of the identity of R, on R* ⊗ R.
   - The maps I → I are the scalars. They compose by addition, and the identity of I is the empty series 0.
-- **III Prop 2.11 (LOG-011), execution is a trace.** [checked]
+- **III Prop 2.12 (LOG-011), execution is a trace.** [checked]
   - **Setting.** Consider the interfaces whose symbols all have the sign +.
   1. **The trace.** They form a traced symmetric monoidal category. The trace of f : R ⊗ Q → S ⊗ Q′, with Q′ a copy of Q, is (ρf)_Q: the execution on Q of the image of f under the map of symbols ρ that sends each a′ to a.
   2. **Execution as a trace.** Let σ have its literals on a finite set R, and let σ̃ : R → R′ be σ with the symbol of each positive literal moved to its copy. Then for Q ⊆ R, σ_Q is the trace on Q of σ̃, with (R ∖ Q)′ sent back to R ∖ Q.
@@ -598,7 +598,7 @@ Throughout, programmes are plain and executed under completeness, and series are
      - On maps, the tensor and the par both act as f + g.
      - Forgetting the predicates preserves the structure.
      - The internal hom into 1⁻_s is A*.
-- **III Thm 5.9 (LOG-054), the collapse theorem.** [checked]
+- **III Thm 5.10 (LOG-054), the collapse theorem.** [checked]
   - **Setting.**
     - Let q accept some scalar other than 0.
     - Suppose that for every scalar c ≠ 0, some s satisfies q(s) but not q(s + c).
@@ -607,7 +607,7 @@ Throughout, programmes are plain and executed under completeness, and series are
   2. Suppose moreover that, for every class E without literals, the weights t(E) of the scalars t with q(t) have a finite supremum. Then:
      - every type determined by each side is of one of the three sorts in (1);
      - every series on that interface is a point of its type under every interpretation.
-- **III Thm 5.21 (LOG-066), the closed wire.** [checked]
+- **III Thm 5.52 (LOG-066), the closed wire.** [checked]
   - **Setting.** Let w be the series [a_1⁻(y), a_2⁺(y)] of weight 1. It is a point of R_w := {a_1 with −, a_2 with +}, and the identity of {a_1 with +}.
   - **The equivalence.** If q accepts [ ], the following are equivalent:
     - (i) with types with closed sides, and the closed tensor and par, for every formula, a series is a point of its type under every interpretation exactly when it is the series of a proof net of the formula;
@@ -615,30 +615,30 @@ Throughout, programmes are plain and executed under completeness, and series are
     - (iii) on the points of R_w, the predicate satisfied by w alone is closed;
     - (iv) for every formula, the predicate satisfied exactly by the series of its proof nets is closed;
     - (v) as (ii), with types determined by each side.
-  - **If they hold,** 8 + ⌈log₂ k⌉ interpretations suffice for a formula with k atoms (III Cor 5.15).
+  - **If they hold,** 8 + ⌈log₂ k⌉ interpretations suffice for a formula with k atoms (III Cor 5.42).
   - **If q rejects [ ],** these still hold:
     - (i) implies (ii) and (iv);
     - each of (ii), (iv) and (v) implies (iii);
     - (ii) and (v) are equivalent.
   - **Now:** the wire, w, is closed.
-- **III Thm 5.25 (LOG-070), factorisation of proof tests.** [checked]
+- **III Thm 5.110 (LOG-070), factorisation of proof tests.** [checked]
   - **The tests.** For a formula F there are:
     - a set H_F of maps h out of the interface of F, built from the switching graphs of F, one-literal tests, identities and two coding maps;
-    - for each h, a finite set Φ_h of maps p into R_w (III Lemma 5.19).
+    - for each h, a finite set Φ_h of maps p into R_w (III Lemma 5.50).
   1. Suppose q accepts [ ], and the predicate satisfied by w alone is closed. Then the points of F's interface that pass every test z ∘ p ∘ h, with z ranging over the tests of R_w that w passes, are exactly the series of the proof nets of F.
   2. At F_[ ], eight tests z suffice, so finitely many tests in all. At F_1, the same finitely many tests single out the proof nets among the points without terms.
-- **III Thm 7.21 (LOG-107), point rigidity.** [checked]
-  - **Setting.** Fix q and a *lift†* (III Def 7.19): a type !A for every type A, such that:
+- **III Thm 7.26 (LOG-107), point rigidity.** [checked]
+  - **Setting.** Fix q and a *lift†* (III Def 7.24): a type !A for every type A, such that:
     - every point of !A passes every test of !A;
     - ! sends maps of types to maps of types;
     - dereliction, digging, weakening, duplication and the monoidal maps are maps of types.
   - **Conclusion.** For every type A on (R, φ) with the point predicate U, the points of !A are exactly the packings (Section 4.3) of the points of A that satisfy U.
-- **III Thm 7.25 (LOG-111), no lift characterises MELL or its intuitionistic fragment.** [checked]
+- **III Thm 7.35 (LOG-111), no lift characterises MELL or its intuitionistic fragment.** [checked]
   1. **Every condition on types.** Fix a condition on types (none, closed sides, or determined by each side), a lift, and a q that accepts some scalar.
      - Every scalar that q accepts is a point of the type of ⊢ ?α under every interpretation, although ⊢ ?α has no proof in MELL.
      - With the nullary mix rule read as a scalar m_0, every proof of ⊢ ?α has the series m_0.
      - So MELL with that rule is characterised only if m_0 is the only accepted scalar.
-  2. **Types with no condition: MELL.** Let d be the series of the proof of ⊢ ?α, ?α* by an axiom and two derelictions, and d^k its powers. Take q = F_[ ] with any lift, or any q closed under products with the lift of III Thm 7.14.
+  2. **Types with no condition: MELL.** Let d be the series of the proof of ⊢ ?α, ?α* by an axiom and two derelictions, and d^k its powers. Take q = F_[ ] with any lift, or any q closed under products with the lift of III Thm 7.15.
      - The d^k, for k ≥ 1, are pairwise distinct points of that sequent's type under every interpretation.
      - Every proof of the sequent in MELL has the series d, or, with the nullary mix rule, d or m_0.
      - So at F_[ ] no lift characterises MELL, with or without the rule. With (1), at none of the five predicates does a lift characterise MELL with the nullary mix rule.
@@ -700,13 +700,13 @@ Throughout, programmes are plain and executed under completeness, and series are
     - u and v pass the same tests of R: all tests, with any clauses, terms and weights;
     - N_q(u) = N_q(v)† (IV Def 4.11). That is, u([ ]) and v([ ]) lie in the same regime of q, and u and v agree on that regime's datum. The datum is nothing, or the ground instances of the binary clauses, or N.
   - **F_1 and F_[ ].** They give the same equivalence, but differ on single tests. Against every such u with u([ ]) = 0, the test [c] passes at F_1 and fails at F_[ ].
-- **IV Cor 4.24 (RES-042), hidden rank two.** [checked]
+- **IV Cor 4.54 (RES-042), hidden rank two.** [checked]
   - **Setting.**
     - σ has finitely many clauses, each a balanced binary clause with at most 2 variables, with weights in (0, ∞].
     - S is a finite set of symbols other than a and b.
     - Every literal of σ is on S, or is a negative literal on a, or a positive literal on b.
   - **Conclusion.** σ_S is a finite point of binary clauses whose binary clauses have at most 2 variables. So at each of the five predicates, the least bound of the closure of "= σ_S" is at most 2.
-- **IV Thm 4.25 (RES-043), the scanner at the five predicates.** [checked] (∞)
+- **IV Thm 4.55 (RES-043), the scanner at the five predicates.** [checked] (∞)
   - **The point.** Let D ≥ 1 and w, w′ ∈ (0, ∞), and let u_D := w E_broad + w′ E_fine, where:
     - E_broad is a binary clause with one variable;
     - E_fine is a proper instance of E_broad, with 2^D variables.
@@ -814,7 +814,7 @@ The owner chose the word on 2026-12-16 (Section 7). Paper IV calls the notion a 
   - The flows of the literature are not IV's. Aubert, Bagnol, Pistone and Seiller, whom Paper IV cites, define them differently ("Logic Programming and Logarithmic Space", arXiv 1406.2110v1, Defs 2 and 12):
     - their flow t ↼ u must have Var(t) ⊆ Var(u), while IV asks nothing of a binary clause's variables, so that [a⁻(x), b⁺(y)] is a binary clause and not one of their flows;
     - their balance asks only that all occurrences of each variable have one height, while IV's asks each variable to occur once on each side.
-  - Paper II's contraction flow (II Thm 4.12) is a flow in the standard sense of a one-parameter family: Flow_0 is the identity, and Flow_τ Flow_τ′ = Flow_{τ+τ′}. The word stays with it.
+  - Paper II's contraction flow (II Thm 4.18) is a flow in the standard sense of a one-parameter family: Flow_0 is the identity, and Flow_τ Flow_τ′ = Flow_{τ+τ′}. The word stays with it.
 
 ### 4.3 Packing, a local word
 
@@ -825,7 +825,7 @@ The owner chose the word on 2026-12-16 (Section 7). Paper IV calls the notion a 
   - **Decoder.** dec(R) is the sum over size lists n of [b⁻(c_n(y)), a_i^{±}(y_ij)].
 - **Local, not added.** Packing serves one construction, the exponential of Paper III's Section 7:
   - the comonad behind the exponential is built from packing (III Thm 7.11);
-  - the points of !A are exactly the packings of the points of A (III Thm 7.21).
+  - the points of !A are exactly the packings of the points of A (III Thm 7.26).
 
   No other paper uses it. It is defined where that construction is, like the words listed at the end of Section 5, and it stays out of the core (Section 8).
 
@@ -849,7 +849,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | type (of a position) | label | I Def 4.2, Lemma 4.5 |
 | configuration, for a labelled list up to variants | class of a list | I Def 3.3; II Def 2.2 |
 | juxtaposition | product of lists | I Section 2.1 |
-| fusion, fusion bracket | contraction across a product; the bracket {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G), kept as a letter | II Def 3.5, Prop 3.6 |
+| fusion, fusion bracket | contraction across a product; the bracket {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G), kept as a letter | II Def 3.9, Prop 3.10 |
 | principal product | the composite of a chain of binary clauses (Section 4.2) | IV Def 2.4 |
 | admissible on A | on A | I Def 2.10 |
 | free of A | no literal of the requirement is on A | I Def 3.6 |
@@ -861,17 +861,17 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | frame | isomorphism of labelled lists | I Def 6.30 |
 | privacy, (P1) and (P2) | the two conditions, spelled out | I Cor 4.26; II Def 5.23 |
 | module, private symbols, context | a programme with a set H of symbols; a programme with no literal of its requirement on H | I Def 4.21 |
-| requirement projection, contraction operator | π_{B,R}, D_B | II Defs 2.10 and 3.3 |
+| requirement projection, contraction operator | π_{B,R}, D_B | II Defs 2.10 and 3.7 |
 | expectation | E_{B,R} | II Def 4.1 |
 | focus, outcome, orthogonal | predicate on scalars, x ∘ u, passes | III Def 3.2 |
 | slack, interval and tight type | type, type with closed sides, type determined by each side | III Def 4.1 |
 | uniform point | a point under every interpretation | III Def 5.1 |
-| the wire is closed | the predicate satisfied by w alone is closed | III Thm 5.21 |
-| absorbs; bounded; degenerate; lossless | q(s + c) whenever q(s); a finite supremum of weights; no point or no test; no clause without literals | III Defs 3.7 and 3.11, Thm 5.9 |
+| the wire is closed | the predicate satisfied by w alone is closed | III Thm 5.52 |
+| absorbs; bounded; degenerate; lossless | q(s + c) whenever q(s); a finite supremum of weights; no point or no test; no clause without literals | III Defs 3.12 and 3.16, Thm 5.10 |
 | finite flat point | finite point of binary clauses | IV Def 4.2 |
 | ground relation, ground weight | ground instances of the binary clauses; their total weight | IV Def 4.2 |
 | rank (of a flow, of a series) | number of distinct variables | IV Def 2.3 |
-| rank at a focus | least bound at q | IV Def 4.22 |
+| rank at a focus | least bound at q | IV Def 4.52 |
 
 **Defined in place, not added.** These are written out where a result needs them:
 - Paper I: expansion, collapse, shape, Pol_{m,R}, pattern, derivation, masked, locally finite, character, labels forgotten;
@@ -883,7 +883,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 
 **About the theory.**
 1. **The residual is the contraction.** I Section 2.4 proves it for plain programmes, and a contraction system defines it so (I Def 4.10). "Residual" can go.
-2. **Types are labels.** In Paper I's model the types of a contraction system are the labels up to renaming (I Lemma 4.5). For Paper II's lists without labels, they are the signed symbols f^s (II Prop 3.11).
+2. **Types are labels.** In Paper I's model the types of a contraction system are the labels up to renaming (I Lemma 4.5). For Paper II's lists without labels, they are the signed symbols f^s (II Prop 3.17).
 3. **The representation invariant puts programmes in the full regime.** When every label lies in O, the full regime holds for every B and Req(O) (II Lemma 5.3).
    - This is why staging one programme, (X_A)_B ≃ X_{A∪B}, needs no condition on A and B (I Thm 4.33(iii)), while staging a series with a fixed requirement needs the covering condition (II Cor 5.16).
    - A programme W added between the stages still needs a condition: no obligation of W may be a literal on A (entry 23; I Thm 4.24).
@@ -897,7 +897,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
    - The core keeps obligations for programmes, as the presentation of a requirement, and a general requirement R, for Paper II's operators and Paper I's general form. Section 7 asks whether programmes should carry the requirement instead.
    - **Carried out on 2026-12-22** (Section 7, item 3). Programmes carry a requirement, and the core says so (entries 14, 15, 19, 20 and 23). Equivalence of programmes asks for equal requirements (I Def 3.19), and the relations of I Def 4.31(2) ask the two requirements to agree off H and at the labels. "Obligations" is kept for a set of expressions that presents a requirement (I Def 3.2).
 5. **E_{B,R} is not idempotent outside the covering regime** (the example in entry 22).
-6. **Weights.** Execution multiplies weights and does not divide them (I Prop 3.14). The series divides by the number of symmetries (II Def 4.4), and symmetries that move no position count (I Ex 6.1).
+6. **Weights.** Execution multiplies weights and does not divide them (I Prop 3.14). The series divides by the number of symmetries (II Def 4.6), and symmetries that move no position count (I Ex 6.1).
 
 **Corrections that the test forced on the first draft of the core.**
 1. A plain programme labels each list by itself (I Def 3.6). Without this, links and requirements, which read labels, would give plain programmes no links.
@@ -952,7 +952,7 @@ In the words of the restatement, "obligations" means only a set of expressions t
 
 1. **"Flow"** (decided).
    - The four questions justify a word for Paper IV's notion. They do not justify the word "flow" (the review's point, which I accept).
-   - Paper II's contraction flow is a flow in the standard sense (II Thm 4.12(1)). As syntax, Paper IV's flows are binary Horn clauses, and they are not exactly the flows of the literature (Section 4.2).
+   - Paper II's contraction flow is a flow in the standard sense (II Thm 4.18(1)). As syntax, Paper IV's flows are binary Horn clauses, and they are not exactly the flows of the literature (Section 4.2).
    - **Recommendation, changed:** keep "flow" for Paper II, in its standard sense. Call Paper IV's notion a **binary clause**, defined where it is introduced: a clause of one negative literal, one positive literal and no term. "Binary" alone would say only that there are two entries, so the convention is stated. "Balanced binary clause" and "binary clause on a" follow. The theory map's principle 5 uses established vocabulary where the identity holds exactly, and here it holds for both.
    - **"Composite" for the principal product** (a candidate from the second review) is an exact identification [hand, from IV Prop 2.8].
      - Give each place of a chain E₁⋯E_n its own fresh symbol b_1, …, b_{n+1}, so that the j-th binary clause becomes a map {b_j⁺} → {b_{j+1}⁺}.
@@ -970,7 +970,7 @@ In the words of the restatement, "obligations" means only a set of expressions t
    - The first draft recommended the opposite, keeping "flow" for IV because the literature uses it. That went against the owner's rule of 2026-12-14 that a literature name is no reason to drop one of ours.
 2. **"Fusion"** (decided: dropped).
    - The test and the review both support dissolving it.
-   - Paper II already defines the bracket from contraction and the product, {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G) (II Def 3.5). On two classes, the bracket is the contraction of their product along the pairs with one end in each (II Prop 3.6). The bracket keeps its letter.
+   - Paper II already defines the bracket from contraction and the product, {F, G}_B := D_B(FG) − D_B(F)G − F D_B(G) (II Def 3.9). On two classes, the bracket is the contraction of their product along the pairs with one end in each (II Prop 3.10). The bracket keeps its letter.
    - "Fusion" is current usage, not an owner decision (`docs/vocabulary.md`).
 3. **Obligations or requirements** (Section 6, finding 4; investigated, and adopted provisionally by the owner on 2026-12-16). A census of every use in Papers I to III and in the Lean library (record on #681, 2026-12-16) found:
    - **No result needs a requirement closed under generalisation.**

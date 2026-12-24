@@ -114,14 +114,14 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | two-position configurations acting as an identity (F5) | **identity series** (P) | "symmetric unit series"; "D8 unit" becomes "identity configuration" | The **wire** is the identity series with symbols on its ends (2.3). "Hub" is a proof device. |
 | contraction of a product along one cross pair | **fusion** (current usage) | | A subordinate instance of contraction. |
 | D_B | **contraction operator** | | Lean `contraction` becomes `contractionOperator`. |
-| {F, G}_B, II Def 3.5 (ALG-017) | **fusion bracket** | | ½{F, G}_B is exactly the carré du champ of D_B (Section 9), which is named once. |
+| {F, G}_B, II Def 3.9 (ALG-017) | **fusion bracket** | | ½{F, G}_B is exactly the carré du champ of D_B (Section 9), which is named once. |
 | selections | **selection**, **multiplicity**, **support** \|m\|, **marks**, **parameter vector**, **edge weight** | free and forced pairs and links become **optional** and **forced**; "forced support" becomes **the executed symbols** | Always "edge weight", never "weight" alone. |
 | the graph on sorts, II Def 5.2 (ALG-043) | **complementarity graph on B** | "contraction graph"; II Def 7.5's "edges" become **ground flows** | Missing from the map. |
 | the projections | **requirement projection**; the **completeness projection** cp_B is its case | Lean `closure`, `closureHom`, `closureMap` (now `completenessProjection`); `Free`, `ListFree`, `IsFreeSeries` and pr679's `Configuration.Free` (now named for "off B"); #677 `project` (now `requirementProjection`) | Missing from the map. |
 | E_{B,R} and E_σ | **linking operator** E (question 6) | "expectation", except "conditional expectation" under the full condition and "Gaussian expectation" on ground configurations | Lean `expectation` becomes `linkingOperator`; main `hide` becomes `execute`. |
 | II's two regimes | **covering condition**, **full condition** | "covering regime", "full regime" | Paper I's "L is covering on A" is the same condition. |
 | freezing | **freezing** | | The labels `def:uncolouring` and `prop:uncolouring` are renamed. |
-| II Thm 3.10 (ALG-022), II Thm 4.7 (ALG-033) | **the exponential formula**, for contraction and for execution | "Contraction correspondence", "Correspondence" | Lean `Contraction.ExponentialFormula` already has this name. |
+| II Thm 3.15 (ALG-022), II Thm 4.9 (ALG-033) | **the exponential formula**, for contraction and for execution | "Contraction correspondence", "Correspondence" | Lean `Contraction.ExponentialFormula` already has this name. |
 | factors off B pass through E | **module law** (Section 3, "module") | | The same law as Paper I's at the level of programmes. |
 | staging at every level | **staging**, **stage** (question 3); **tower law**; **idempotence** | "exactness" | |
 | II's contraction flow | described: **execution with parameters τ**, S_τ; **the Hopf–Cole equation of execution** [recalled]; **heat semigroup** e^{τD} | "flow", which is Paper IV's | |
@@ -178,7 +178,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | Kar(Prog) | described: "Prog with its idempotents split" | "idempotent completion" | The Karoubi envelope is named once. |
 | PROG (F4) | **the bicategory of programmes** (P); h₁PROG is its category of 1-cells up to equivalence | "PROG", "Prog₂" | |
 | the two moves (F4) | described: "forgetting groups into weights" and "adding the weights of equal clauses" | | |
-| models | **model of the laws**; **trivial model**; **literal-free model** | "one-point model"; "vacuum model"; III Lemma 2.13(4) "The vacuum" becomes "Composing with zero" | |
+| models | **model of the laws**; **trivial model**; **literal-free model** | "one-point model"; "vacuum model"; III Lemma 2.14(4) "The vacuum" becomes "Composing with zero" | |
 | gluing Γ[δ], and expansion | **insertion** | "gluing", "expansion"; Lean `expansionEquiv` | Paper I Def 4.17 (STR-060) defines expansion as a gluing. |
 | collapse | **collapse** (Paper I) | III's "collapse theorem" becomes **the degeneration theorem** | |
 | first-stage component | a qualifier phrase | Lean "block" and "piece" become component and representative | |
@@ -194,12 +194,12 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | --- | --- | --- | --- |
 | a category with two chosen objects and a predicate on maps between them | **a category with a pole** | | Lean `Pole (I K : C)` for `Focus`. |
 | the pass-or-fail predicate on outcomes, III Def 3.2 (LOG-015) | **pole** (question 1); the outcome **passes** or **fails** | "focus", "foci"; "accepts" and "rejects" | IV's 6 analytic "poles" become **singularity**. Track words: **one-point pole**, **pole on weights**, **pole on counts**. |
-| how a pole treats added scalars | **absorbed**, **fatal**, **bounded pole**, **absorbing pole** | III Prop 3.12's "classes" become **kinds of pole** | Lean `ScalarFocus.unit`, which is F₁, becomes `one`. |
+| how a pole treats added scalars | **absorbed**, **fatal**, **bounded pole**, **absorbing pole** | III Prop 3.17's "classes" become **kinds of pole** | Lean `ScalarFocus.unit`, which is F₁, becomes `one`. |
 | maps I → R and R → I | **point**, **test**. A test is a context whose observation is pass or fail | I's masking "points" become **elements**; IV's "sign test" becomes **sign check**; I's ⊥^fin and ⊥^1 become **orthogonalities** | ⊥^fin and ⊥^1 are poles on counts; by F4 they are not relations on Prog. |
 | x ∘ u | **outcome** | II's "outcomes" of contraction become **results** of contraction | |
 | maps I → I | **scalar**: a series without literals | IV's u([ ]), "the scalar", becomes **the weight of [ ]**; numbers are "number" or "coefficient" | The phase space is named once. |
 | the relation u ⊥ x | **passes** | Lean `Orthogonal` becomes `Passes` | Orthogonality is named once. |
-| polars | **polar** | III Lemma 3.5 "Transfer" (LOG-018) becomes "Moving a map across a test" | Reciprocity is named once, for its converse. |
+| polars | **polar** | III Lemma 3.10 "Transfer" (LOG-018) becomes "Moving a map across a test" | Reciprocity is named once, for its converse. |
 | Galois closure | **closure**, **closed predicate** | "principal closed predicate" becomes "the closure of u" | "Extent", "fact" and "behaviour" are named once. |
 | indistinguishability | **observational equivalence**, qualified by the reading and the contexts | "contextual equivalence", I Def 4.31 (STR-073); Lean `FocusEquivalent` | Lean `ObservationallyEquivalent`. The syntactic congruence is named once. |
 | keeping part of an outcome | **reading**: on sets, on counts, on weights, by a pole, by erasure; **observation** = reading after outcome; **measurement**; **augmentation** | I Def 6.2 (STR-102) "Observations" becomes "Readings"; II's "Observation" environment becomes "Finding"; I Lemma 4.12 (STR-055) "The stellar reading" becomes **the stellar translation** | |
@@ -217,13 +217,13 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | poles that see part of an outcome | **erasure**; "the pole factors through …" | "determined by the augmentation" | |
 | copying | **the exponential** !, **commutative comonoid**, **linear exponential comonad**, **Karoubi envelope**, **cofree**, **duplication** | II's e^σ becomes **the exponential series** | "The contraction rule" only for the proof rule. |
 | many copies to one symbol | **packing**, **code**, **decoder**, **symmetriser** | | |
-| types on !R | **lift of the exponential to a kind** | III Thm 7.21 becomes "Points of an exponential are packings", without "rigid"; IV Section 8's "lift" becomes **region series** | |
+| types on !R | **lift of the exponential to a kind** | III Thm 7.26 becomes "Points of an exponential are packings", without "rigid"; IV Section 8's "lift" becomes **region series** | |
 | one point below another | **observational preorder** ≤_φ; **count vector**, **count cone** | | Not the finiteness order (2.5). The specialisation preorder is named once. |
 | presentation costs, IV Def 8.1 (RES-086) | **test basis**, **test number**, **finitely based**, **finitely generated**, **finitely presented** | | "Generates", not "presents", for the least number of points. |
 | maps that agree on points | **point-equal**, **point equality**, **the point quotient** | | |
 | frames | **frame**, Paper I's sense (question 5) | IV's frames become **layer** (Lean `layerL`, `layerR`); Lean `WeightedHiding.Frame` is described as a choice of automorphisms | |
-| D* ⅋ D admits everything | **degenerate**, **lossless**, **lossy**, **half map** | III Thm 5.9 (LOG-054) "The collapse theorem" becomes **the degeneration theorem** | |
-| missing from the map | **measurement**, **observational preorder** (Section 2.9 of the map) | | Also: reciprocity, as a numbered converse of III Lemma 3.5; poles on counts (P). |
+| D* ⅋ D admits everything | **degenerate**, **lossless**, **lossy**, **half map** | III Thm 5.10 (LOG-054) "The collapse theorem" becomes **the degeneration theorem** | |
+| missing from the map | **measurement**, **observational preorder** (Section 2.9 of the map) | | Also: reciprocity, as a numbered converse of III Lemma 3.10; poles on counts (P). |
 
 ### 2.5 Masking, full abstraction and resources
 
@@ -237,7 +237,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | inversion | described: "inverting the transform" | | |
 | flow, IV Def 2.3 (RES-004) | **flow**, **input** and **output**, **input term** and **output term**, **balanced** | "left argument", "right argument" | Girard's flows are named once. |
 | the number of distinct variables of a flow, and its supremum over a series | **width** | IV's "rank" | Lean `Flow.width`, `Series.width`; Lean's staging `width` (a block size) becomes `blockSize`. |
-| IV Def 4.22 (RES-040) | **width at φ** | "rank at a focus" | Cor 4.24 becomes "Execution keeps width two"; Thm 6.14 becomes "Deciding the width". |
+| IV Def 4.52 (RES-040) | **width at φ** | "rank at a focus" | Cor 4.54 becomes "Execution keeps width two"; Thm 6.14 becomes "Deciding the width". |
 | cycle rank, matrix rank, rank of a free group | **cycle rank**, "matrix rank", "rank of a free group" | the bare "rank" of I App B | "Rank" keeps only these standard senses. |
 | excess | **excess**, Paper III's (b − 1)/\|V\| only | IV Thm 3.1(3) becomes "width minus 2 is subadditive"; IV's word excess becomes "the height of the stack after each prefix" | |
 | IV Def 2.4 (RES-005) | **the composite of the flows**: the residual of the path that links them | "principal product"; Lemma 2.6 "Products in stages" becomes "Composites two at a time" | Lean `Flow.composite`. |
@@ -260,7 +260,7 @@ Otherwise it is described where it is used. A device used inside one proof is no
 | charge | **charge**, for one flow and for a word alike | Lean `displacement` | With F8a, the ℤ^d case of the net voltage. |
 | control compatibility | **closed walk** in the control graph | Lean `ControlCompatible` | Lean `IsClosedWalk`. "Compatible" stays with the condition U ⊥ X of types. |
 | IV Def 6.2 (RES-058) | **input of width k**; **Width_k** | "instance of rank k"; Rank_k | |
-| IV Section 7 | **interaction on R**; **tree interaction**; **cover** | IV's "matching" and "tree matching"; the "covering" of Γ; Prop 7.13 "Contraction" becomes "Bounded components" | Fragment, cell, clash, round and decoration stay local words. |
+| IV Section 7 | **interaction on R**; **tree interaction**; **cover** | IV's "matching" and "tree matching"; the "covering" of Γ; Prop 7.15 "Contraction" becomes "Bounded components" | Fragment, cell, clash, round and decoration stay local words. |
 | hidden | **executed symbols**, IV's S; **scalar part**, #674's hidden scalar; **private states**; **internal variables**, II's hidden parameters | "hidden" | RES proposed "closed part" for #674's scalar; "closed" stays with closure. |
 | the I5 bridge | described: "reading counter programmes as charged edges" | | "Transfer" is retired (Section 3). |
 | the scanner | **the scanner**, an example family; ballast, pruning and forks are proof devices | Lean's `Resource` prefix | |
@@ -296,13 +296,13 @@ Each word keeps one sense. The table says which, and what the other senses becom
 | rank | cycle rank, matrix rank, the rank of a free group | IV: **width**, **width at φ**; Lean's `RankedTerms` keeps the standard "ranked alphabet" |
 | derivation | Paper I's derivation systems | II: "satisfies the Leibniz rule" |
 | regime | retired | II: **covering condition**, **full condition**; IV: **the class of the scalar part at φ** |
-| transfer | retired | III Lemma 3.5: "moving a map across a test"; I5: described; F1's "five transfers": "the five results carried along morphisms" |
+| transfer | retired | III Lemma 3.10: "moving a map across a test"; I5: described; F1's "five transfers": "the five results carried along morphisms" |
 | bridge | retired as a word of the theory; it stays a role label of the map | IV Thm 5.5: "Walks bound words" |
 | principal | principal unifier | IV's principal product: **composite**; the principal closed predicate: **the closure of u**; Paper I's principal residual: **residual** |
-| collapse | Paper I's collapse | III Thm 5.9: **the degeneration theorem**; Lean `Staging.Contraction`: `Staging.Collapse` |
-| contraction | the current sense: joining pairs | IV Prop 7.13: "Bounded components"; Lean's collapse functions: collapse; Lean `contraction A`: `contractionOperator`. The contraction rule of logic is a fixed phrase |
+| collapse | Paper I's collapse | III Thm 5.10: **the degeneration theorem**; Lean `Staging.Contraction`: `Staging.Collapse` |
+| contraction | the current sense: joining pairs | IV Prop 7.15: "Bounded components"; Lean's collapse functions: collapse; Lean `contraction A`: `contractionOperator`. The contraction rule of logic is a fixed phrase |
 | lift | the standard sense: a lift along a functor, or along a covering | IV Section 8's lift series: **region series** |
-| rigid | Paper I Def 6.7 (STR-107) and Paper II | III Thm 7.21: "rigid" dropped |
+| rigid | Paper I Def 6.7 (STR-107) and Paper II | III Thm 7.26: "rigid" dropped |
 | probe | a context chosen to read one coefficient | III's maps R → R_w: "tests into the wire's interface" |
 | reading, observation | reading: a function on outcomes; observation: a reading after an outcome | Paper I's "three observations": readings; II's "Observation" environment: "Finding"; MOR's "closed reading": described |
 | outcome | III's x ∘ u | II's outcomes of contraction: **results**; F2's outcome systems: **result systems** (P) |
@@ -456,8 +456,8 @@ Checked by hand unless marked as reported.
 - **Map §2.5 cited I Def 2.2 for literals.** Literals are in I Def 2.1 (STR-005); I Def 2.2 (STR-006) is "Unifiers". The map is corrected with this proposal.
 - **"Principal" is exact.** The unifiers of E form a right ideal of the monoid of substitutions under θσ, since t[θσ] = (t[θ])[σ]. By I Def 2.2, θ is principal exactly when that ideal is θ·Subst, the principal right ideal it generates.
 - **I Def 6.19's patterns are the possible clauses.** II Def 2.9 (ALG-010) defines the clauses of a series as the pairs (n, K) with a nonzero coefficient. I Def 6.19 (STR-119) defines patterns as all pairs (n, K) with K a configuration of literals, and Pat_u has one clause for each. So the patterns are the clauses of Pat_u, with weight u(n, K), possibly 0. The dossier's "exactly" needs these two qualifiers.
-- **Paper I calls its labelled system "stellar resolution"** (I Lemma 4.5, STR-048), but Eng and Seiller's model has no labels. Paper II says "stellar resolution without labels" for theirs (II Prop 3.6).
-- **The fusion bracket.** II Def 3.5 (ALG-017) defines {F, G}_B := D_B(FG) − D_B(F)G − F·D_B(G). So ½{F, G}_B is exactly the carré du champ of D_B. Paper II also calls the bracket "a derivation in each argument", the Leibniz sense that Section 3 rewords.
+- **Paper I calls its labelled system "stellar resolution"** (I Lemma 4.5, STR-048), but Eng and Seiller's model has no labels. Paper II says "stellar resolution without labels" for theirs (II Prop 3.10).
+- **The fusion bracket.** II Def 3.9 (ALG-017) defines {F, G}_B := D_B(FG) − D_B(F)G − F·D_B(G). So ½{F, G}_B is exactly the carré du champ of D_B. Paper II also calls the bracket "a derivation in each argument", the Leibniz sense that Section 3 rewords.
 - **The unmasked part is least for the finiteness order, not in a closure.** At the pole F_fin the empty point passes every test, so it lies in every closure.
 - **"Regime" has two unrelated senses:** II's covering and full regimes (85 uses), and IV's class of the scalar (32 uses).
 - **"Free of A" is exactly "no required literal on A".** Since 2026-12-22 this is Paper I's definition: X is free of A when Req_A(X), the set of the literals of its requirement on A, is empty (I Def 3.6, STR-023). For a set O of obligations it reads as before: a literal on A is required when it has a partner in O, and every literal has partners, so Req_A(O) = ∅ exactly when no literal of O is on A, which was Paper I's earlier definition. By the representation invariant, a programme free of A has no label on A (I, after Def 3.6).
