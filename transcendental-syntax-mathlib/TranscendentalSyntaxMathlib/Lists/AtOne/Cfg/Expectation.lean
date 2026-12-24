@@ -159,18 +159,10 @@ theorem residual_mapSymbols [Fintype ι] (hψ : Function.Injective ψ) {e : ι �
   funext r
   exact (Item.mapSymbols_subst φ ψ _ _).symm
 
+theorem Configuration.free_empty (C : Configuration S) : C.Free ∅ :=
+  Configuration.free_iff_heads.2 fun _ _ h => h
+
 end Residuals
-
-end Contraction
-
-namespace Contraction.AtOne
-
-open TranscendentalSyntax FiniteUnification
-open scoped ENNReal
-
-universe u v
-
-/-! ## Sorted contractions -/
 
 section Sorted
 
@@ -188,6 +180,23 @@ theorem Configuration.sorted_ofFamily {ι : Type*} [Fintype ι] (e : ι → Item
     (Configuration.ofFamily e).Sorted ↔ ∀ i, Item.Sorted (e i) := by
   rw [Configuration.ofFamily, Configuration.sorted_ofMultiset]
   simp
+
+end Sorted
+
+end Contraction
+
+namespace Contraction.AtOne
+
+open TranscendentalSyntax FiniteUnification
+open scoped ENNReal
+
+universe u v
+
+/-! ## Sorted contractions -/
+
+section Sorted
+
+variable {α Γ : Type u}
 
 theorem Item.Sorted.arg {x : Item (α ⊕ Γ)} (hx : Item.Sorted x) :
     Term.Within (· ∈ Set.range Sum.inr) (Item.arg x) := by
@@ -269,9 +278,6 @@ theorem expectCount_ofFamily (A : Set S) {ι : Type*} [Fintype ι] [DecidableEq 
   apply castCount_injective
   rw [castCount_expectCount, expectationMap_ofFamily, map_sum]
   simp only [castCount_single, Nat.cast_one]
-
-theorem Configuration.free_empty (C : Configuration S) : C.Free ∅ :=
-  Configuration.free_iff_heads.2 fun _ _ h => h
 
 /-- On `∅` nothing is matched: the count is the configuration itself, once. -/
 theorem expectCount_empty (C : Configuration S) : expectCount ∅ C = Finsupp.single C 1 := by
@@ -512,6 +518,16 @@ theorem SupportedOn.expect_heads {A : Set S} {Z : CfgSeries S} {H : Set (Sign ×
     (expect A Z).SupportedOn fun D => D.heads ⊆ H := fun _ hD => by
   obtain ⟨K, hK, hD⟩ := exists_of_expect_ne_zero hD
   exact (heads_subset_of_mem_support_expectCount hD).trans (hZ K hK)
+
+/-- A literal-free part stays literal-free: the expectation on `A` of a series without literals on
+`B` has none on `B`. -/
+theorem SupportedOn.expect_free {A B : Set S} {Z : CfgSeries S}
+    (hZ : Z.SupportedOn (Configuration.Free B)) : (expect A Z).SupportedOn (Configuration.Free B) :=
+  fun _ hD => by
+  obtain ⟨K, hK, hD⟩ := exists_of_expect_ne_zero hD
+  have hKB := Configuration.free_iff_heads.1 (hZ K hK)
+  exact Configuration.free_iff_heads.2 fun p hp =>
+    hKB p (heads_subset_of_mem_support_expectCount hD hp)
 
 theorem SupportedOn.expect_sorted {α Γ : Type u} {A : Set (α ⊕ Γ)} {Z : CfgSeries (α ⊕ Γ)}
     (hZ : Z.SupportedOn Configuration.Sorted) : (expect A Z).SupportedOn Configuration.Sorted :=
