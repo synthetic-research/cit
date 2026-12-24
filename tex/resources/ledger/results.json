@@ -291,17 +291,17 @@
     {
      "name": "Contraction.GradedFlows.balanced_products",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean",
-     "line": 125
+     "line": 128
     },
     {
      "name": "Contraction.GradedFlows.balanced_product_rank",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean",
-     "line": 199
+     "line": 187
     },
     {
      "name": "Contraction.GradedFlows.rank",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean",
-     "line": 138
+     "line": 142
     },
     {
      "name": "ResourceClosure.principal_flow_profile",
@@ -1093,7 +1093,7 @@
     {
      "name": "Contraction.GradedFlows.balanced_products",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean",
-     "line": 125
+     "line": 128
     },
     {
      "name": "Contraction.Residuals.residual_nodes_le_polynomial",
