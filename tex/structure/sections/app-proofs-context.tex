@@ -505,7 +505,9 @@ the programme $Z^* := \Int_{\Sym, \emptyset}(Z)$, the execution of $Z$ on
 all symbols relative to the empty requirement, with the requirement of
 $Z$: its objects are the interactions over $Z$ that are admissible on
 $\Sym$, connected and solvable, with their residuals, weights, degrees and
-isomorphisms. Each instance of $Z$ alone is an object of $Z^*$. An
+isomorphisms. It is a programme by
+Proposition~\ref{prop:execution-programme}, whose proof of~(4) holds for
+every requirement. Each instance of $Z$ alone is an object of $Z^*$. An
 interaction over $Z^* + W$ is \emph{sparse} when none of its links joins
 two occurrences of instances of $Z^*$.
 
@@ -535,9 +537,10 @@ Let $Z$ and $W$ be programmes and $\selr$ a requirement.
 (1) For a sparse interaction $\bar\Gamma$ over $Z^* + W$, with the object
 $\delta_v$ at each instance $v$ of $Z^*$, write $\bar\Gamma[\delta]$ for
 the interaction over $Z + W$ of the statement. Its instances are those of
-$W$ in $\bar\Gamma$ and the pairs $(v, u)$, for $u$ an instance of
-$\delta_v$, with the object of $u$ in $\delta_v$. Its \emph{inner} links
-are the links of each $\delta_v$, read at the instances $(v, u)$. An
+$W$ in $\bar\Gamma$, with their objects, and the pairs $(v, u)$, for $u$ an
+instance of $\delta_v$, with the object of $u$ in $\delta_v$; the two kinds
+are kept apart by a tag, which we do not write. Its \emph{inner} links are
+the links of each $\delta_v$, read at the instances $(v, u)$. An
 occurrence $((v, u), q)$ in no inner link stands for the position
 $(u, q)$ of $\res(\delta_v)$, that is, for the occurrence $(v, (u, q))$ of
 $\bar\Gamma$; let $\sigma$ send it there and fix the occurrences of the
@@ -545,70 +548,109 @@ instances of $W$. So $\sigma$ is a bijection from the occurrences outside
 the inner links onto those of $\bar\Gamma$, and it keeps labels, as a
 residual keeps the labels of its occurrences
 (Definition~\ref{def:solvable}). The \emph{outer} links are the links of
-$\bar\Gamma$ moved along $\sigma^{-1}$. We compare $\bar\Gamma[\delta]$
-with $\bar\Gamma$, each $\delta_v$ being admissible on $\Sym$, connected
-and solvable.
+$\bar\Gamma$ moved along $\sigma^{-1}$. Distinct links are disjoint, as
+those of each $\delta_v$ are, and so are those of $\bar\Gamma$. We compare
+$\bar\Gamma[\delta]$ with $\bar\Gamma$, each $\delta_v$ being admissible on
+$\Sym$, connected and solvable.
+
+\emph{Step 1: acceptance.}
 \begin{itemize}
 \item \emph{Admissibility on $\Sym$.} The inner links are admissible, and
   an outer link has the labels of its link in $\bar\Gamma$.
 \item \emph{Connectedness.} The instances $(v, u)$ of one $v$ form a
   nonempty set, connected by inner links, and identifying each such set to
-  the point $v$ turns the graph of the links of $\bar\Gamma[\delta]$ into
-  that of $\bar\Gamma$. So one is connected exactly when the other is.
+  the point $v$ turns the graph of the outer links into that of the links
+  of $\bar\Gamma$. So one is connected exactly when the other is.
 \item \emph{Completeness.} An occurrence in an inner link is linked, and
   any other is linked exactly when its image under $\sigma$ is, and has the
   same label. So $\bar\Gamma[\delta]$ is complete on $\Sym$ relative to
   $\selr$ exactly when $\bar\Gamma$ is.
-\item \emph{Solvability.} Let both be admissible. In stellar resolution
-  (Lemma~\ref{lem:stellar-system}), the product of the labelled lists of
-  the instances of an admissible interaction contracts along its links
-  exactly when the interaction is solvable, and then gives its residual, as
-  in the proof of Lemma~\ref{staging:lem:stellar-reading}. Let $C$ be this
+\item \emph{Solvability.} Let both be admissible. In stellar resolution,
+  the product, over the instances of an admissible interaction, of their
+  labelled lists is the class of the list of its occurrences, each value
+  renamed apart and each label kept (Lemma~\ref{lem:stellar-system}(3));
+  its links form a matching with the equations of the interaction, so the
+  product contracts along them exactly when the interaction is solvable,
+  and then gives its residual (Lemma~\ref{lem:stellar-system}(4),
+  Definition~\ref{def:solvable} and the remark after it). Let $C$ be this
   product for $\bar\Gamma[\delta]$, and $N_{\mathrm{in}}$ and
   $N_{\mathrm{out}}$ its inner and outer links. By (C4),
   $C/(N_{\mathrm{in}} \cup N_{\mathrm{out}}) =
-  (C/N_{\mathrm{in}})/N_{\mathrm{out}}$. By
-  Lemma~\ref{staging:lem:products} and (C2), $C/N_{\mathrm{in}}$ is
-  defined, as every $\delta_v$ is solvable, and $\sigma$ carries it to the
+  (C/N_{\mathrm{in}})/N_{\mathrm{out}}$. Transported along
+  $(v, (u, q)) \mapsto ((v, u), q)$, which fixes the occurrences of the
+  instances of $W$, $C$ is the product over the instances of $\bar\Gamma$
+  of the products $D_v$ of the lists of the instances of each $\delta_v$
+  and of the lists of the instances of $W$
+  (Section~\ref{staging:sec:systems}), and $N_{\mathrm{in}}$ is the union
+  of the links of the $\delta_v$, read in the $D_v$. Each $D_v$ contracts
+  along the links of $\delta_v$ to $\res(\delta_v)$, as $\delta_v$ is
+  solvable, and each list of an instance of $W$ contracts to itself along
+  the empty matching, by (C4). So, by Lemma~\ref{staging:lem:products}
+  and (C2), $C/N_{\mathrm{in}}$ is defined, and $\sigma$ carries it to the
   product of the residuals $\res(\delta_v)$ and of the lists of the
   instances of $W$, which is the product for $\bar\Gamma$, and carries
   $N_{\mathrm{out}}$ onto the links of $\bar\Gamma$. So, by (C2),
   $\bar\Gamma[\delta]$ is solvable exactly when $\bar\Gamma$ is, and then
-  $\sigma$ restricts to a morphism
-  $\res(\bar\Gamma[\delta]) \to \res(\bar\Gamma)$ of $\Rc$.
+  the restriction $\sigma|$ of $\sigma$ to the unlinked occurrences carries
+  the class of $\res(\bar\Gamma[\delta])$ to that of $\res(\bar\Gamma)$; as
+  the functor $E$ of Lemma~\ref{lem:stellar-system} is full and faithful,
+  $\sigma|$ is a morphism $\res(\bar\Gamma[\delta]) \to \res(\bar\Gamma)$
+  of $\Rc$.
 \end{itemize}
 So $\bar\Gamma[\delta]$ is accepted on $\Sym$ relative to $\selr$ exactly
-when $\bar\Gamma$ is, and then the two residuals are variants. On
-isomorphisms, the replacement sends $(\phi, g)$, with
-$g_v = (\phi_v, g^v)$ at an instance $v$ of $Z^*$, to the bijection
-$(v, u) \mapsto (\phi(v), \phi_v(u))$ with the morphisms $g^v_u$, and to
-$\phi$ and $g$ on the instances of $W$. It carries inner links onto inner
-links, as $g_v$ does, and, through $\sigma$, it acts outside them as the
-occurrence map of $(\phi, g)$, since $p(g_v)$ is the restriction of the
-occurrence map of $g_v$ (Proposition~\ref{prop:execution-programme}(2));
-so it carries outer links onto outer links, and the restrictions of
-$\sigma$ are natural. As no link of $\bar\Gamma$ joins two instances of
-$Z^*$, the links of $\bar\Gamma[\delta]$ between instances of $Z$ are its
-inner links, and the components of their graph are the nonempty sets of
-the instances $(v, u)$ of one $v$. An isomorphism of interactions over
-$Z + W$ maps instances of $Z$ to instances of $Z$ and links between them to
-such links, hence components to components, and is on each an isomorphism
-of interactions, a morphism of $Z^*$; so it is the image of exactly one
-isomorphism of the sparse interactions, and the replacement is fully
-faithful. It is essentially surjective. Let $\Gamma$ be accepted over
+when $\bar\Gamma$ is, and then the two residuals are variants.
+
+\emph{Step 2: a functor.} On isomorphisms, the replacement $F$ sends
+$(\phi, g)$, with $g_v = (\phi_v, g^v)$ at an instance $v$ of $Z^*$, to
+the bijection $(v, u) \mapsto (\phi(v), \phi_v(u))$ with the morphisms
+$g^v_u$, and to $\phi$ and $g$ on the instances of $W$. It carries inner
+links onto inner links, as $g_v$ does, and, through $\sigma$, it acts
+outside them as the occurrence map of $(\phi, g)$, since $p(g_v)$ is the
+restriction of the occurrence map of $g_v$
+(Proposition~\ref{prop:execution-programme}(2)); so it carries outer links
+onto outer links, and
+$\res(\phi, g) \circ \sigma| = \sigma'| \circ \res(F(\phi, g))$, where
+$\sigma'$ is the bijection $\sigma$ of the target. It keeps identities and
+composites, as isomorphisms compose componentwise
+(Definition~\ref{def:iso}).
+
+\emph{Step 3: fully faithful.} As no link of $\bar\Gamma$ joins two
+occurrences of instances of $Z^*$, the links of $\bar\Gamma[\delta]$
+between occurrences of instances of $Z$ are its inner links, and the
+components of their graph are the nonempty sets of the instances $(v, u)$
+of one $v$. An isomorphism $(\psi, h)$ from $\bar\Gamma[\delta]$ to
+$\bar\Gamma'[\delta']$ maps instances of $Z$ to instances of $Z$ and links
+between them to such links, hence components to components, and is on
+each an isomorphism of interactions over $Z$, a morphism of $Z^*$; with its
+components at the instances of $W$, this gives a bijection $\phi$ of the
+instances of $\bar\Gamma$ onto those of $\bar\Gamma'$ and morphisms $g$.
+The pair $(\phi, g)$ is an isomorphism $\bar\Gamma \to \bar\Gamma'$: its
+occurrence map is $\sigma'$ composed with the occurrence map of
+$(\psi, h)$ and with $\sigma^{-1}$
+(Proposition~\ref{prop:execution-programme}(2)), and $(\psi, h)$ carries
+outer links onto outer links. Its image under $F$ is $(\psi, h)$, and no
+other isomorphism has this image, as each set of the instances $(v, u)$ of
+one $v$ is nonempty. So $F$ is fully faithful.
+
+\emph{Step 4: essentially surjective.} Let $\Gamma$ be accepted over
 $Z + W$. The links between occurrences of instances of $Z$ make a graph on
-these instances, and each of its components, with these links, is an
-interaction $\delta$ over $Z$ that is admissible on $\Sym$, connected, and
-solvable, as its equations are among those of $\Gamma$: an object of
-$Z^*$. An occurrence of $\delta$ on any other link of $\Gamma$ lies on no
-link of $\delta$, as links are disjoint, so it is a position of
-$\res(\delta)$. Replacing each component $\delta$ by one instance of $Z^*$
-with the object $\delta$, and moving each other link to these positions,
-gives a sparse interaction $\bar\Gamma$ over $Z^* + W$ with
-$\bar\Gamma[\delta]$ equal to $\Gamma$ up to the names of its instances; so
-$\bar\Gamma$ is accepted. Degrees add and weights multiply, as the degree
-and the weight of an object of $Z^*$ are the sum and the product of those
-of its instances.
+these instances, and each of its components $c$, with these links, is an
+interaction $\varepsilon_c$ over $Z$ that is admissible on $\Sym$,
+connected, and solvable, as its equations are among those of $\Gamma$: an
+object of $Z^*$. An occurrence of $\varepsilon_c$ on any other link of
+$\Gamma$ lies on no link of $\varepsilon_c$, as links are disjoint, so it
+is a position of $\res(\varepsilon_c)$. Replacing each component $c$ by one
+instance of $Z^*$ with the object $\varepsilon_c$, and moving each other
+link to these positions, gives an interaction $\bar\Gamma$ over $Z^* + W$.
+It is sparse, as each link moved has an end at an instance of $W$, and
+$\bar\Gamma[\varepsilon]$ is $\Gamma$ up to the names of its instances. So
+$\bar\Gamma[\varepsilon]$ is accepted
+(Proposition~\ref{prop:execution-programme}(1)), hence $\bar\Gamma$ is, by
+Step~1.
+
+\emph{Step 5: degrees and weights.} Degrees add and weights multiply, as
+the degree and the weight of an object of $Z^*$ are the sum and the
+product of those of its instances.
 
 (2) In a sparse interaction, the partner of an occurrence of an instance of
 $Z^*$ is an occurrence of $W$, and the partner of an occurrence of $W$ is
@@ -641,7 +683,8 @@ programme. For every degree $n$ and every labelled configuration $M$,
     \prod_{v} \hat u(q_v),
 \end{leftdisplay}
 the sum running over the classes of the sparse interactions $\Gamma'$ over
-$\Pat + W$ accepted on $\Sym$ under completeness, of degree $n$, with a
+$\Pat + W$, those in which no link joins two occurrences of instances of
+$\Pat$, accepted on $\Sym$ under completeness, of degree $n$, with a
 residual that is a variant of $M$, where $w_W(\Gamma')$ is the product of
 the weights of the instances of $W$, and the product over the instances
 $v$ of $\Pat$, at their patterns $q_v$.
@@ -713,7 +756,8 @@ plain term. If a cap is linked to a cap, the two form $\Gamma'$, by
 connectedness, with the degree $2$ and a residual of length $2$, which is
 excluded, as $n + k \ge 3$ when $k = 2$. So each cap is linked to an
 instance of $\Pat$, each instance of $\Pat$ only to caps, as $\Gamma'$ is
-sparse, and by connectedness $\Gamma'$ is one instance $v$ of $\Pat$, at a
+sparse (no link joins two occurrences of instances of $\Pat$, even of one
+instance), and by connectedness $\Gamma'$ is one instance $v$ of $\Pat$, at a
 pattern $(n', K')$, with each of its literals capped. Each cap adds a fresh
 variable and the equation between it and the argument that it caps, so the
 residual is $M(K')$, up to variants, and the degree is $n' + |K'|$. A marker
