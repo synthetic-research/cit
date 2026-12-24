@@ -10,50 +10,46 @@ compositional semantics, and what remains open?
 
 Under their execution, structural maximality, each of the following
 compositional statements of Eng and Seiller fails on a plain programme that
-meets its premise as the companion note \cite{SourcesNote} reads it, and
-Lean proves a failure of each: ES2022's partial pre-execution lemma
-\cite[Lemma~3.17, p.~28]{EngSeiller2022}, its confluence theorem
-\cite[Thm.~3.18, p.~29]{EngSeiller2022}, its invariance of orthogonality
-under execution \cite[Lemmas~5.2 and~5.12, pp.~45 and~48]{EngSeiller2022},
-its associativity theorem, trefoil property and adjunction
+meets its premise as the companion note on Eng and Seiller's statements
+\cite{SourcesNote} reads it, and Lean proves a failure of each: ES2022's
+partial pre-execution lemma \cite[Lemma~3.17, p.~28]{EngSeiller2022}, its
+confluence theorem \cite[Thm.~3.18, p.~29]{EngSeiller2022}, its invariance
+of orthogonality under execution
+\cite[Lemmas~5.2 and~5.12, pp.~45 and~48]{EngSeiller2022}, its
+associativity theorem, trefoil property and adjunction
 \cite[Thms.~5.20--5.21, Cor.~5.22, pp.~50--51]{EngSeiller2022}, and the
 corresponding statements of Eng's thesis \cite{Eng2023}, its Lemma~64.9,
-Theorem~64.10 and \S\S69.43, 69.44 and~69.46. The mechanisms are those of
-Section~\ref{sec:mechanisms}: consumption, competition, drop-out,
+Theorem~64.10 and \S\S69.43, 69.44 and~69.46. The note gives the premises
+as it reads them, and the witnesses with their proofs. The mechanisms are
+those of Section~\ref{sec:mechanisms}: consumption, competition, drop-out,
 instantiation and witness symmetry. One witness is the triple
-$\mathcal{A}$ of the companion note, Example ``The triple $\mathcal{A}$'',
-with the parts $[\sy c^-]$, $[\sy c^+] + [\sy c^-]$ and $G$: it is ground
-and meets the premise of ES2022's associativity theorem, and its right
-bracketing gives $[\sy c^-] + \emptyconf + G$ and its left one
+$\mathcal{A}$ of the note, Example ``The triple $\mathcal{A}$'', with the
+parts $[\sy c^-]$, $[\sy c^+] + [\sy c^-]$ and $G$: it is ground and meets
+the premise of ES2022's associativity theorem, and its right bracketing
+gives $[\sy c^-] + \emptyconf + G$ and its left one
 $\emptyconf + \emptyconf + G$, since the first stage on the right consumes
 the partner that the rest needs. The premises restrict the variables
 (ES2022) or the rays (the thesis) that the parties share, while every
 witness of consumption, competition and drop-out is ground; and no premise
 on what all three parties share can rescue associativity, since such a
 premise holds as soon as one party is empty or links nothing outside
-itself, as $G$ does. ES2020 states associativity under a premise on
-locations \cite[Thm.~68]{EngSeiller2020}; we have not checked whether our
-witnesses meet that premise.
+itself, as $G$ does.
 
 A precedent for keeping, between stages, what plain execution discards is
 inside transcendental syntax itself. Girard observes that normalising a
 constellation colour by colour can terminate where normalising it at once
 does not, and proposes to add stars to coloured stars: ``the normal forms
 thus obtained, the explicit forms, enjoy a full Church-Rosser property''
-\cite[p.~9]{Girard2017TS1}. In June 2024 he replaced the repair by
+\cite[p.~9]{Girard2017TS1}. In June 2024 he replaced this repair by
 \emph{invisible stars}, the residual stars that still carry the colours
 being eliminated, with the rays of those colours removed
 \cite[p.~7]{Girard2024Wo}. Transplanted to our calculus, explicit forms
-keep exactly the classes with no unlinked literal: the complete part of
-execution, which is completeness on all symbols. Staging agrees on the
-complete part, on sets, by symbols and, under a condition on partners, by
-parts; so explicit forms reconstruct compositionally the normal form of
-Girard's first paper on transcendental syntax, not ES2022's execution, and
-on counts staging by parts can still differ by witness symmetry. Invisible
+reconstruct compositionally, on sets, the complete part of execution,
+which is completeness on all symbols, and not ES2022's execution; on
+counts, staging by parts can still differ by witness symmetry. Invisible
 stars supply partners, while residual programmes keep labels, the
-requirement and groups. The companion note on Eng and Seiller's statements
-\cite{SourcesNote} compares these definitions with ours, in its
-Proposition ``Explicit forms'', and proves none of Girard's claims.
+requirement and groups. The companion note compares these definitions with
+ours (Proposition ``Explicit forms'') and proves none of Girard's claims.
 
 So Eng and Seiller's completion is the first obstacle. Structural
 maximality decides the requirement relative to the programme at hand, so a
@@ -215,9 +211,10 @@ follow; where the material is in a companion, the item names it.
   counts, refined by degree, beside the programmes free of $H$ with trivial
   groups decide? All programmes free of $H$ decide the equality of the
   characters (Theorem~\ref{thm:full-counts}); those with trivial groups
-  decide a strictly coarser relation. The record \cite{StructureRecord},
-  Chapter ``Counts beside contexts with trivial groups'', states the
-  question and answers it on several families of lists.
+  decide a strictly coarser relation (the record \cite{StructureRecord},
+  Chapter ``Counts beside contexts with trivial groups'', Theorem
+  ``Contexts with groups see more''). That chapter states the question
+  and answers it on several families of lists.
 \item \emph{Counts beyond the scopes.} Beyond
   Theorem~\ref{thm:full-counts} and the maximality supplement's Theorem
   ``Counts under structural maximality'', what contexts see of the counts
@@ -251,19 +248,22 @@ follow; where the material is in a companion, the item names it.
   context exactly when they require the same literals on the symbols
   executed (Section~\ref{sec:programmes}). The record
   \cite{StructureRecord}, Chapter ``Obligations up to their requirement'',
-  describes the classes of this equivalence by their bases, which can be
-  infinite. A finite description of the basis in general, whether its
-  finiteness is decidable, and a criterion for it read off the
-  obligations, are open.
+  proves this (Proposition ``Equivalent obligations'') and describes the
+  classes of this equivalence by their bases, which can be infinite. A
+  finite description of the basis in general, whether its finiteness is
+  decidable, and a criterion for it read off the obligations, are open.
 \item \emph{Public links and plain representations.} The record
   \cite{StructureRecord}, Chapter ``Plain representations and their
   limits'', says when a live public link of a plain module can be executed
-  on sets (Theorem ``Executing a live public link''): exactly when it is
-  transparent, a property that is undecidable for finite modules. Open
-  are the links that are not live; whether transparency is decidable when
-  the private literals of the module are ground; whether narrow plain
-  contexts are as strong as plain contexts in general (Chapter ``Counts
-  beside contexts with trivial groups''); and a bound on the number of
+  on sets: exactly when it is transparent (Theorem ``Executing a live
+  public link''), a property that is undecidable for finite modules
+  (Theorem ``Transparency is undecidable''). Open are the links that are
+  not live and executions with stubs, in cases that the chapter lists;
+  whether transparency is decidable when the private literals of the
+  module are ground; whether narrow plain contexts, whose literals have
+  the symbols of public literals of the requirements, are as strong as
+  plain contexts in general (Chapter ``Counts beside contexts with trivial
+  groups'', Proposition ``Narrow contexts''); and a bound on the number of
   distinct links that a plain representation needs.
 \item \emph{Eng and Seiller.} Whether the witnesses of the companion note
   \cite{SourcesNote} meet the premise on locations of the associativity
