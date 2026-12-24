@@ -34,10 +34,11 @@ configuration of its values on the same positions, `PlacedLabelledConfiguration.
 
 The algebra of `listSystem` is the configuration algebra `Alg`, with its `D_B`
 (`classLinearEquiv`, `classLinearEquiv_descend_contraction`,
-`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean`). The library has no
-separate construction of the labelled configuration algebra `Λ` of Definition 2.7 (ALG-008), so
-Proposition 3.18 is stated for the algebra of `labelledSystem`, which Proposition 3.17(1) identifies
-with `Λ`.
+`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean`). Proposition 3.18
+is stated here for the algebras of the two systems. On the labelled configuration algebra `Λ` and
+the configuration algebra `Alg` of Definition 2.7 (ALG-008) themselves, which Proposition 3.17
+identifies with these algebras, it is `forgetLabelsAlg_labelledContraction`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean`).
 
 The package declarations used are `IsPair`, `IsMatching`, `pairSupport` and `mem_pairSupport`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `pairs`, `mem_pairs`,
