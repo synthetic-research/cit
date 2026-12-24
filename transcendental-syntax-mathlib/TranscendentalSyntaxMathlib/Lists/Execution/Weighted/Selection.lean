@@ -19,7 +19,8 @@ for `A ⊆ B`, when `A ∪ B = B`.
 * **The comparison** (`comparison`) is `Programme.expansionClass` on `A ∪ B` after this
   bijection, so each statement for `A ⊆ B` gives its statement for all `A` and `B`.
   Theorem 6.8(1): `q` is onto and keeps residuals up to variants (`comparison_surjective`,
-  `residual_comparison`). (2): its fibres are finite (`finite_fibre_comparison`); it is injective
+  `residual_comparison`). (2): its fibres are the classes of the reattachments
+  (`comparison_eq_iff`), finitely many (`finite_fibre_comparison`); it is injective
   at a class exactly when `Rig_exact` holds there (`comparison_injectiveAt_iff`); and the counts,
   for every reading of residuals that does not separate variants, summed over the degrees and
   degree by degree (`counts_eq_iff_or`, `mk_direct_lt_staged_or`, `countsByDegree_eq_iff_or`,
@@ -35,6 +36,7 @@ for `A ⊆ B`, when `A ∪ B = B`.
 Core declarations used: `Programme.accepted_or_iff`, `Programme.labelsNotRequired_hide`,
 `Programme.LabelsNotRequired.union`, `Programme.expansionClass`,
 `Programme.expansionClass_surjective`, `Programme.residual_expansionClass`,
+`Programme.expansionClass_eq_iff`, `Programme.accepted_reattach_hide`,
 `Programme.expansionClass_injectiveAt_iff`, `Programme.RigidPub`, `Programme.rigidPub_iff`,
 `Programme.rigidPub_iff_embed`, `ProgrammeExecution.isomorphic_rep`,
 `ProgrammeExecution.residual_mk`. Package declarations used: `InstanceIso.ofIso`,
@@ -189,6 +191,21 @@ theorem finite_fibre_comparison (hW : W.Avoids A)
   Finite.of_equiv _ (Equiv.subtypeEquiv (p := fun c => comparison hW c = d)
     (q := fun c' => Programme.expansionClass X A W _ (fun _ => Or.inl) c' = d)
     (orClassEquiv hW) fun _ => Iff.rfl).symm
+
+/-- **Theorem 6.8(2): the fibres of `q`**, with no hypothesis on `A` and `B`: the classes with the
+same image under `q` as the class of `ε` are the classes of the reattachments of `ε`. -/
+theorem comparison_eq_iff (hW : W.Avoids A)
+    {ε : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A)}
+    (hε : (W.union (X.hide A)).Accepted B ε) (c : ProgrammeExecution (W.union (X.hide A)) B) :
+    comparison hW c = comparison hW (ProgrammeExecution.mk _ B ε hε) ↔
+      ∃ α : Nat → ∀ k, TranscendentalSyntax.Interaction.Iso (ProgrammeExecution.rep X A k)
+          (ProgrammeExecution.rep X A k),
+        c = ProgrammeExecution.mk _ B (reattach X.values (ProgrammeExecution.rep X A) ε α)
+          (Programme.accepted_reattach_hide hε α) :=
+  (Programme.expansionClass_eq_iff (fun _ => Or.inl) ((accepted_union_hide_iff_or hW ε).1 hε)
+    (orClassEquiv hW c)).trans (exists_congr fun α => (orClassEquiv hW).apply_eq_iff_eq (x := c)
+      (y := ProgrammeExecution.mk _ B (reattach X.values (ProgrammeExecution.rep X A) ε α)
+        (Programme.accepted_reattach_hide hε α)))
 
 /-- **Theorem 6.8(2): `q` is injective at a class exactly when `Rig_exact` holds there**, with no
 hypothesis on `A` and `B`. -/
