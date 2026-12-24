@@ -831,9 +831,73 @@ noncomputable def cutHom : unionMarked (fun D => cutMarked z h2 h3 h4 D) h2 h3 h
   map_N := map_equiv_eq_of_mem_iff _ (mem_N_cutBase_iff z h2 h3 h4)
   map_c := c_cutBase z h2 h3 h4
 
+/-- The renaming `(D, u) ↦ u`, as an isomorphism of `E_σ(Fam(X))` from the union of the cut onto
+the object. -/
+noncomputable def cutIso : (unionFunctor h2 h3 h4).obj (cut z h2 h3 h4) ≅ z :=
+  (Groupoid.isoEquivHom _ _).symm (cutHom z h2 h3 h4)
+
+@[simp]
+theorem cutIso_hom : (cutIso z h2 h3 h4).hom = cutHom z h2 h3 h4 := rfl
+
 end Cut
 
-/-! ## The union is an equivalence -/
+/-! ## Maps over `R_k`: identities, composites and isomorphisms -/
+
+section MapsOver
+
+universe y y' t t'
+
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w', y, y'} K}
+  {Z : GroupoidOver.{u, v, w, w', t, t'} K}
+
+/-- The identity map `(𝟭, id)` over `R_k`. -/
+def MapOver.id (X : GroupoidOver.{u, v, w, w', x, x'} K) : MapOver X X where
+  G := 𝟭 _
+  a := (Functor.leftUnitor X.p).symm
+
+/-- **Maps over `R_k` compose** by `(G', a')(G, a) := (G'G, (a'_{Gy} a_y)_y)`. -/
+def MapOver.comp (F : MapOver X Y) (F' : MapOver Y Z) : MapOver X Z where
+  G := F.G ⋙ F'.G
+  a := F.a ≪≫ Functor.isoWhiskerLeft F.G F'.a ≪≫ (Functor.associator _ _ _).symm
+
+/-- Two maps `(G, a)` and `(G', a')` over `R_k` are **isomorphic over `R_k`** when a natural
+isomorphism `β : G ≅ G'` has `p'(β_y) a_y = a'_y` for every `y`. -/
+def MapOver.IsoOver (F F' : MapOver X Y) : Prop :=
+  ∃ β : F.G ≅ F'.G, ∀ y, F.a.hom.app y ≫ Y.p.map (β.hom.app y) = F'.a.hom.app y
+
+variable (F : MapOver X Y) (H : Y.Obj ⥤ X.Obj) (ε : H ⋙ F.G ≅ 𝟭 _)
+
+/-- The map `(H, b)` over `R_k` of a functor `H` with `ε : G H ≅ 𝟭`, where `(G, a)` is a map over
+`R_k`: its bijections are `b_y := a_{H y}⁻¹ p'(ε_y)⁻¹`. -/
+def MapOver.quasiInverse : MapOver Y X where
+  G := H
+  a := (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight ε.symm _ ≪≫
+    Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ F.a.symm
+
+/-- `(G, a) (H, b)` is isomorphic over `R_k` to the identity, by `ε`. -/
+theorem MapOver.quasiInverse_comp_isoOver :
+    ((F.quasiInverse H ε).comp F).IsoOver (MapOver.id _) :=
+  ⟨ε, fun y => by simp [MapOver.quasiInverse, MapOver.comp, MapOver.id, ← Functor.map_comp]⟩
+
+/-- `(H, b) (G, a)` is isomorphic over `R_k` to the identity, by any `η : H G ≅ 𝟭` with
+`G(η_x) = ε_{G x}`. -/
+theorem MapOver.comp_quasiInverse_isoOver (η : F.G ⋙ H ≅ 𝟭 _)
+    (hη : ∀ x, F.G.map (η.hom.app x) = ε.hom.app (F.G.obj x)) :
+    (F.comp (F.quasiInverse H ε)).IsoOver (MapOver.id _) := by
+  refine ⟨η, fun x => ?_⟩
+  have h := F.a.inv.naturality (η.hom.app x)
+  simp only [Functor.comp_map, Functor.id_obj, Functor.comp_obj, hη] at h
+  simp only [MapOver.quasiInverse, MapOver.comp, MapOver.id, Iso.trans_hom, Iso.symm_hom,
+    NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom,
+    Functor.whiskerLeft_app, Functor.whiskerRight_app, Functor.leftUnitor_inv_app,
+    Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp, Category.comp_id,
+    Category.assoc, Functor.id_obj, Functor.comp_obj]
+  rw [← h, ← Functor.map_comp_assoc, Iso.inv_hom_id_app]
+  simp
+
+end MapsOver
+
+/-! ## The union is an equivalence over `R_k` -/
 
 section Equivalence
 
@@ -842,10 +906,91 @@ variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
 
 /-- **The union is essentially surjective**: every object is the union of its cut. -/
 instance : (unionFunctor (X := X) (σ := σ) h2 h3 h4).EssSurj where
-  mem_essImage z := ⟨cut z h2 h3 h4, ⟨(Groupoid.isoEquivHom _ _).symm (cutHom z h2 h3 h4)⟩⟩
+  mem_essImage z := ⟨cut z h2 h3 h4, ⟨cutIso z h2 h3 h4⟩⟩
 
 /-- **The union is an equivalence of groupoids.** -/
 instance : (unionFunctor (X := X) (σ := σ) h2 h3 h4).IsEquivalence where
+
+/-- **The union is an equivalence over `R_k`** (Paper I, Theorem 4.14), with the bijections
+`(j, (v, r)) ↦ ((j, v), r)` on residuals (`unionIso`). It keeps weights and degrees
+(`unionMap_keeps`). -/
+theorem unionMap_isEquivalence : (unionMap (X := X) (σ := σ) h2 h3 h4).G.IsEquivalence :=
+  inferInstanceAs (unionFunctor h2 h3 h4).IsEquivalence
+
+/-- **Cut**, as a functor: a morphism `f : z → z'` goes to the morphism of families whose union is
+`f` read through the renamings of `z` and `z'`. -/
+noncomputable def cutFunctor : (marked h2 σ (fam X)).Obj ⥤ (fam (int h2 σ X)).Obj where
+  obj z := cut z h2 h3 h4
+  map {z z'} f :=
+    (unionFunctor h2 h3 h4).preimage ((cutIso z h2 h3 h4).hom ≫ f ≫ (cutIso z' h2 h3 h4).inv)
+  map_id z := by simp
+  map_comp f g := (unionFunctor h2 h3 h4).map_injective (by simp)
+
+/-- The union of the cut is the identity, by the renamings `(D, u) ↦ u`. -/
+noncomputable def cutUnionIso :
+    cutFunctor (X := X) (σ := σ) h2 h3 h4 ⋙ unionFunctor h2 h3 h4 ≅ 𝟭 _ :=
+  NatIso.ofComponents (fun z => cutIso z h2 h3 h4) fun f => by simp [cutFunctor]
+
+/-- The cut of the union is the identity, by the morphisms whose unions are the renamings. -/
+noncomputable def unionCutIso :
+    unionFunctor (X := X) (σ := σ) h2 h3 h4 ⋙ cutFunctor h2 h3 h4 ≅ 𝟭 _ :=
+  NatIso.ofComponents
+    (fun F => (unionFunctor h2 h3 h4).preimageIso (cutIso ((unionFunctor h2 h3 h4).obj F) h2 h3 h4))
+    fun g => (unionFunctor h2 h3 h4).map_injective (by simp [cutFunctor])
+
+/-- The union of a component of `unionCutIso` is the renaming `(D, u) ↦ u`. -/
+theorem map_unionCutIso_hom (F : (fam (int h2 σ X)).Obj) :
+    (unionFunctor h2 h3 h4).map ((unionCutIso h2 h3 h4).hom.app F) =
+      (cutUnionIso h2 h3 h4).hom.app ((unionFunctor h2 h3 h4).obj F) :=
+  (unionFunctor h2 h3 h4).map_preimage _
+
+/-- **Cut as a map over `R_k`** (Paper I, Theorem 4.14), with the bijections on residuals that
+make the renamings morphisms over `R_k`. -/
+noncomputable def cutMap : MapOver (marked h2 σ (fam X)) (fam (int h2 σ X)) :=
+  (unionMap h2 h3 h4).quasiInverse (cutFunctor h2 h3 h4) (cutUnionIso h2 h3 h4)
+
+/-- **The cut followed by the union is isomorphic over `R_k` to the identity**, by the renamings
+`(D, u) ↦ u` (Paper I, Theorem 4.14). -/
+theorem cutMap_comp_unionMap :
+    ((cutMap (X := X) (σ := σ) h2 h3 h4).comp (unionMap h2 h3 h4)).IsoOver (MapOver.id _) :=
+  MapOver.quasiInverse_comp_isoOver _ _ _
+
+/-- **The union followed by the cut is isomorphic over `R_k` to the identity**, by the morphisms
+whose unions are the renamings (Paper I, Theorem 4.14). -/
+theorem unionMap_comp_cutMap :
+    ((unionMap (X := X) (σ := σ) h2 h3 h4).comp (cutMap h2 h3 h4)).IsoOver (MapOver.id _) :=
+  MapOver.comp_quasiInverse_isoOver _ _ _ (unionCutIso h2 h3 h4) (map_unionCutIso_hom h2 h3 h4)
+
+/-- **One member** (Paper I, Theorem 4.14): an object of `E_σ(Fam(X))` is isomorphic to the union
+of a family with one element exactly when its link graph is connected, that is, when its index
+set is nonempty and connected by its matching. -/
+theorem nonempty_iso_union_iff_connected (z : K.Marked σ (fam X)) :
+    (∃ F : (fam (int h2 σ X)).Obj, Nonempty (Unique F.V) ∧
+        Nonempty ((unionFunctor h2 h3 h4).obj F ≅ z)) ↔ (z.y.linkGraph z.N).Connected := by
+  constructor
+  · rintro ⟨F, ⟨hF⟩, ⟨e⟩⟩
+    let m : unionMarked (fun j => (F.x j).toMarked) h2 h3 h4 ⟶ z := e.hom
+    have hc : ((unionFamily fun j => (F.x j).toMarked).linkGraph
+        (unionN fun j => (F.x j).toMarked)).Connected := by
+      have : Nonempty (unionFamily fun j => (F.x j).toMarked).V :=
+        ⟨⟨default, (F.x default).connected.nonempty.some⟩⟩
+      refine ⟨fun u u' => ?_⟩
+      obtain ⟨j, v⟩ := u
+      obtain ⟨j', v'⟩ := u'
+      obtain rfl : j = j' := Subsingleton.elim _ _
+      let f : (F.x j).toMarked.y.linkGraph (F.x j).toMarked.N →g
+          (unionFamily fun j => (F.x j).toMarked).linkGraph (unionN fun j => (F.x j).toMarked) :=
+        ⟨fun v => ⟨j, v⟩, fun h => adj_union_of_adj _ h⟩
+      exact ((F.x j).connected.preconnected v v').map f
+    let f : (unionFamily fun j => (F.x j).toMarked).linkGraph
+        (unionN fun j => (F.x j).toMarked) →g z.y.linkGraph z.N :=
+      ⟨m.base.φ, fun h => Marked.adj_map m h⟩
+    exact hc.map f m.base.φ.surjective
+  · intro hc
+    have := hc.preconnected.subsingleton_connectedComponent
+    exact ⟨cut z h2 h3 h4,
+      ⟨uniqueOfSubsingleton (α := (links z).ConnectedComponent)
+        ((links z).connectedComponentMk hc.nonempty.some)⟩, ⟨cutIso z h2 h3 h4⟩⟩
 
 end Equivalence
 
