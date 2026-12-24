@@ -189,6 +189,14 @@ theorem complete_reindex_iff (he : ∀ i, Q (e i) = P i) (hs : ∀ i', ∃ i, e 
   simp only [Complete, literal_reindex he, requires_reindex_iff he hs]
   rfl
 
+/-- Under closure, completeness asks nothing of the other indices: it survives reindexing along
+any map of indices that carries clauses to clauses, onto or not. -/
+theorem complete_reindex_closed_iff (he : ∀ i, Q (e i) = P i) (A : Symbol → Prop)
+    (δ : Interaction ι) :
+    (δ.reindex e).Complete Q A .closed ↔ δ.Complete P A .closed := by
+  simp only [Complete, literal_reindex he, Completion.Requires]
+  rfl
+
 theorem accepted_reindex_iff (he : ∀ i, Q (e i) = P i) (hs : ∀ i', ∃ i, e i = i')
     (A : Symbol → Prop) (c : Completion) (δ : Interaction ι) :
     (δ.reindex e).Accepted Q A c ↔ δ.Accepted P A c := by

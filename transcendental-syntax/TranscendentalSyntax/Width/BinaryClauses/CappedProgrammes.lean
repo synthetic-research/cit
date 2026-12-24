@@ -27,7 +27,7 @@ every class of the execution of a programme of such clauses (`execution_cappedCl
 
 Uses, from the core: `CappedClause`, `accepted_capped`, `programme`, `Flow`;
 `Interaction.reindex` with `admissible_reindex_iff`, `solvable_reindex_iff`,
-`literal_reindex`, `resolvent_reindex`; `Execution.Correspondence.ofRenaming`;
+`complete_reindex_closed_iff`, `resolvent_reindex`; `Execution.Correspondence.ofRenaming`;
 `Clause.Variant.renaming`; `Interaction.mem_of_closed`; `Interaction.mem_occurrences_iff`,
 `Interaction.item_eq_some`, `Interaction.literal_eq_some`, `Interaction.mem_endpoints`;
 `ResourceClosure.linear_of_mutual`, `ResourceClosure.Profile.subst`,
@@ -39,7 +39,7 @@ namespace ResourceInteraction
 
 open ResourcePath ResourceOverlay ResourceClosure FiniteUnification
 
-universe u v w
+universe u v
 variable {ι : Type u} {Symbol : Type v}
 
 /-- **Capped clauses are closed under variants**: a variant of `[ ]` is `[ ]`, and a variant of a
@@ -124,14 +124,6 @@ theorem occurrences_eq_nil_of_empty {P : ι → Clause Symbol} {A : Symbol → P
   rw [hi] at hk
   simp at hk
 
-/-- Completeness under closure asks nothing of the other indices: it survives reindexing along any
-map of indices. -/
-theorem complete_reindex_closed {ι' : Type w} {P : ι → Clause Symbol} {Q : ι' → Clause Symbol}
-    {e : ι → ι'} (he : ∀ i, Q (e i) = P i) (A : Symbol → Prop) (δ : Interaction ι) :
-    (δ.reindex e).Complete Q A .closed ↔ δ.Complete P A .closed := by
-  simp only [Interaction.Complete, Interaction.literal_reindex he, Completion.Requires]
-  rfl
-
 /-- The interaction over the indices of its own instances: its instances, each with the proof that
 it is one. -/
 def onInstances (δ : Interaction ι) : Interaction {i // i ∈ δ.instances} where
@@ -143,15 +135,16 @@ theorem reindex_onInstances (δ : Interaction ι) : (onInstances δ).reindex Sub
   simp [onInstances, Interaction.reindex]
 
 /-- The flow that a capped clause other than `[ ]` is, with its negative literal first. -/
-noncomputable def flowOf {k : Nat} {C : Clause Symbol} (h : CappedClause k C) (hC : C ≠ []) :
-    Flow Symbol :=
+noncomputable def CappedClause.flow {k : Nat} {C : Clause Symbol} (h : CappedClause k C)
+    (hC : C ≠ []) : Flow Symbol :=
   have h' : ∃ a b : Literal Symbol, a.sign = .neg ∧ b.sign = .pos ∧ cappedRule k a.arg b.arg ∧
       C.Perm [.literal a, .literal b] := h.resolve_left hC
   ⟨(Classical.choose h').symbol, (Classical.choose (Classical.choose_spec h')).symbol,
     (Classical.choose h').arg, (Classical.choose (Classical.choose_spec h')).arg⟩
 
-theorem flowOf_spec {k : Nat} {C : Clause Symbol} (h : CappedClause k C) (hC : C ≠ []) :
-    cappedRule k (flowOf h hC).left (flowOf h hC).right ∧ C.Perm (flowOf h hC).clause := by
+theorem CappedClause.flow_spec {k : Nat} {C : Clause Symbol} (h : CappedClause k C)
+    (hC : C ≠ []) :
+    cappedRule k (h.flow hC).left (h.flow hC).right ∧ C.Perm (h.flow hC).clause := by
   have h' : ∃ a b : Literal Symbol, a.sign = .neg ∧ b.sign = .pos ∧ cappedRule k a.arg b.arg ∧
       C.Perm [.literal a, .literal b] := h.resolve_left hC
   obtain ⟨ha, hb, hcap, hp⟩ := Classical.choose_spec (Classical.choose_spec h')
@@ -160,7 +153,7 @@ theorem flowOf_spec {k : Nat} {C : Clause Symbol} (h : CappedClause k C) (hC : C
       (⟨s, a.symbol, a.arg⟩ : Literal Symbol) = a := by
     rintro ⟨s', c, t⟩ s rfl
     rfl
-  simp only [flowOf, Flow.clause]
+  simp only [CappedClause.flow, Flow.clause]
   rw [key _ _ ha, key _ _ hb]
   exact hp
 
@@ -187,14 +180,14 @@ theorem accepted_cappedClause [DecidableEq Symbol] {k : Nat} (hk : k ≤ 2)
       rw [← hδ] at h'
       exact ⟨(Interaction.admissible_reindex_iff he A (onInstances δ)).1 h'.admissible,
         (Interaction.solvable_reindex_iff he (onInstances δ)).1 h'.solvable,
-        (complete_reindex_closed he A (onInstances δ)).1 h'.complete⟩
+        (Interaction.complete_reindex_closed_iff he A (onInstances δ)).1 h'.complete⟩
     have hres : (onInstances δ).resolvent Q = δ.resolvent P := by
       rw [← Interaction.resolvent_reindex he (onInstances δ), hδ]
-    let F : {i // i ∈ δ.instances} → Flow Symbol := fun i => flowOf (hP i.1 i.2) (hE' i.1 i.2)
+    let F : {i // i ∈ δ.instances} → Flow Symbol := fun i => (hP i.1 i.2).flow (hE' i.1 i.2)
     have hF : ∀ i, cappedRule k (F i).left (F i).right := fun i =>
-      (flowOf_spec (hP i.1 i.2) (hE' i.1 i.2)).1
+      ((hP i.1 i.2).flow_spec (hE' i.1 i.2)).1
     have hR : ∀ i, Clause.Renaming (Q i) (programme F i) := fun i => by
-      have hp := (flowOf_spec (hP i.1 i.2) (hE' i.1 i.2)).2
+      have hp := ((hP i.1 i.2).flow_spec (hE' i.1 i.2)).2
       exact Classical.choice (Clause.Variant.renaming
         ⟨⟨Term.var, by rw [Clause.subst_var]; exact hp⟩,
           ⟨Term.var, by rw [Clause.subst_var]; exact hp.symm⟩⟩)

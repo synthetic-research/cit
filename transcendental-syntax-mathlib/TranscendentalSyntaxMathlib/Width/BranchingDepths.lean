@@ -33,10 +33,10 @@ enough (`mem_br_step`): in a balanced product `[O, E]`, a step that unifies `E` 
 of the next flow, by a principal unifier `τ`, gives `br O[τ] ⊆ br O ∪ br G`. Indeed a branching
 pair of `O[τ]` is either a pair of `O` whose components keep their variables, so a branching pair
 of `O`, or a branching pair of `τ(x)` for a variable `x` at the depth `d` of `O`
-(`mem_br_subst`); then `x` has the depth `d` in `E` too (`varAt_of_profile`), and up to a
-renaming `τ(x)` is the subterm of the overlay of `E` and `G` (Lemma 2.5, RES-006) at the place
-of `x` in `E`, a subterm of `G` at the depth `d` or a variable (`overlay_br`). The left argument
-follows by reversing the path.
+(`mem_br_subst`); then `x` has the depth `d` in `E` too (`GradedFlows.Profile.placeAt_iff`), and
+up to a renaming `τ(x)` is the subterm of the overlay of `E` and `G` (Lemma 2.5, RES-006) at the
+place of `x` in `E`, a subterm of `G` at the depth `d` or a variable (`overlay_br`). The left
+argument follows by reversing the path.
 
 **Part (3).** As in the paper: each argument with at most `k` occurrences of variables has at
 most `k - 1` branching depths (`card_br_le`), a branching pair at the depth `δ` needs `2δ + 3`
@@ -44,7 +44,7 @@ nodes (`two_mul_add_three_le_nodes`), and `b` distinct depths need `b(b + 2)` no
 (`card_mul_le_sum`).
 
 Uses, from the core: `ResourcePath.Path` with `first`, `last`, `equations`, `freshScopes`,
-`allRules` and `allRules_mono`; `ResourceClosure.Profile`, `measure`, `cappedRule`,
+`allRules` and `allRules_mono`; `ResourceClosure.Profile`, `cappedRule`,
 `distinctVars`, `distinctVars_balanced`, `Profile.holes_eq`, `path_profile`, `subst_eq_on_occ`,
 `principal_exists`, `independent_head`, `independent_head_linear`, `independent_head_disjoint`;
 `ResourceOverlay.Overlay`, `overlay_exists`, `Overlay.realize`, `Overlay.agrees`, `holes`,
@@ -54,8 +54,9 @@ Uses, from the core: `ResourcePath.Path` with `first`, `last`, `equations`, `fre
 (`Renames`, `renames_of_mutual`), `Width/PathReversal.lean` (`reversePath`,
 `freshScopes_reverse`, `allRules_reverse`, `principal_reverse_iff`, `last_reverse`),
 `Width/Regions.lean` (`flows`, `mem_flows_reverse`), `Width/LargestResiduals.lean`
-(`disjoint_symm`) and `Width/BalancedProducts.lean` (`Balanced`, `balanced_of_cappedRule`,
-`principal_path_balanced`).
+(`disjoint_symm`), `Width/BalancedProducts.lean` (`Balanced`, `balanced_of_cappedRule`,
+`principal_path_balanced`) and `Width/GradedFlows.lean` (`PlaceAt`, `not_absent_of_placeAt`,
+`Profile.placeAt_iff`).
 -/
 
 namespace Contraction
@@ -186,74 +187,51 @@ theorem br_subst_of_renames {θ : ℕ → Term Symbol} : ∀ {t : Term Symbol}, 
 
 /-! ## Variables and their depths -/
 
-/-- `VarAt x d t`: the variable `x` occurs in `t` at the depth `d`. -/
-def VarAt (x : ℕ) : ℕ → Term Symbol → Prop
-  | d, .var y => d = 0 ∧ y = x
-  | _, .symbol _ => False
-  | d, .pair a b => ∃ d', d = d' + 1 ∧ (VarAt x d' a ∨ VarAt x d' b)
+/-! The variable `x` occurs in `t` at the depth `d` when it has a place there, `PlaceAt x d 0 t`
+(`Width/GradedFlows.lean`, with `t` read from the depth `0`). That module gives the occurrence
+(`not_absent_of_placeAt`) and, in a balanced flow, the same place in the other argument
+(`Profile.placeAt_iff`). -/
 
-theorem not_absent_of_varAt {x : ℕ} : ∀ {d : ℕ} {t : Term Symbol}, VarAt x d t →
-    ¬ Term.Absent x t
-  | _, .var _, ⟨_, hy⟩, h => h hy
-  | _, .symbol _, hx, _ => hx.elim
-  | _, .pair _ _, ⟨_, _, Or.inl hx⟩, h => not_absent_of_varAt hx h.1
-  | _, .pair _ _, ⟨_, _, Or.inr hx⟩, h => not_absent_of_varAt hx h.2
-
-/-- What a variable of `t` at the depth `d` becomes is a subterm of `t[τ]`. -/
-theorem not_absent_subst_of_varAt {τ : ℕ → Term Symbol} {x z : ℕ} :
-    ∀ {d : ℕ} {t : Term Symbol}, VarAt x d t → ¬ Term.Absent z (τ x) →
-      ¬ Term.Absent z (t.subst τ)
-  | _, .var _, ⟨_, rfl⟩, h => h
-  | _, .symbol _, hx, _ => hx.elim
-  | _, .pair _ _, ⟨_, _, Or.inl hx⟩, h => fun ha => not_absent_subst_of_varAt hx h ha.1
-  | _, .pair _ _, ⟨_, _, Or.inr hx⟩, h => fun ha => not_absent_subst_of_varAt hx h ha.2
-
-/-- The measure that counts the occurrences of `x` at the depth `d`, read from the depth `c`. -/
-theorem measure_indicator_pos (x d : ℕ) : ∀ (c : ℕ) (t : Term Symbol),
-    0 < ResourceClosure.measure (fun y n => if y = x ∧ n = d then 1 else 0) c t ↔
-      ∃ d', VarAt x d' t ∧ c + d' = d
-  | c, .var y => by
-    simp only [ResourceClosure.measure, VarAt]
-    split_ifs with hh
-    · constructor
-      · intro _
-        exact ⟨0, ⟨rfl, hh.1⟩, by omega⟩
-      · intro _
-        exact Nat.one_pos
-    · constructor
-      · intro h
-        exact absurd h (lt_irrefl 0)
-      · rintro ⟨d', ⟨rfl, rfl⟩, hc⟩
-        exact (hh ⟨rfl, by omega⟩).elim
-  | c, .symbol _ => by simp [ResourceClosure.measure, VarAt]
-  | c, .pair a b => by
-    simp only [ResourceClosure.measure, VarAt]
-    rw [Nat.add_pos_iff_pos_or_pos, measure_indicator_pos x d (c + 1) a,
-      measure_indicator_pos x d (c + 1) b]
+/-- Read from one level lower, a term has its places one level lower. -/
+theorem placeAt_succ_iff {x : ℕ} : ∀ {i d : ℕ} {t : Term Symbol},
+    PlaceAt x i (d + 1) t ↔ ∃ i', i = i' + 1 ∧ PlaceAt x i' d t
+  | i, d, .var y => by
+    change (y = x ∧ d + 1 = i) ↔ ∃ i', i = i' + 1 ∧ (y = x ∧ d = i')
     constructor
-    · rintro (⟨d', h, hd⟩ | ⟨d', h, hd⟩)
-      · exact ⟨d' + 1, ⟨d', rfl, Or.inl h⟩, by omega⟩
-      · exact ⟨d' + 1, ⟨d', rfl, Or.inr h⟩, by omega⟩
-    · rintro ⟨_, ⟨d', rfl, h | h⟩, hd⟩
-      · exact Or.inl ⟨d', h, by omega⟩
-      · exact Or.inr ⟨d', h, by omega⟩
+    · rintro ⟨hy, rfl⟩
+      exact ⟨d, rfl, hy, rfl⟩
+    · rintro ⟨i', rfl, hy, rfl⟩
+      exact ⟨hy, rfl⟩
+  | i, d, .symbol _ => by
+    change False ↔ ∃ i', i = i' + 1 ∧ False
+    simp
+  | i, d, .pair a b => by
+    change (PlaceAt x i (d + 1 + 1) a ∨ PlaceAt x i (d + 1 + 1) b) ↔
+      ∃ i', i = i' + 1 ∧ (PlaceAt x i' (d + 1) a ∨ PlaceAt x i' (d + 1) b)
+    rw [placeAt_succ_iff (t := a), placeAt_succ_iff (t := b)]
+    constructor
+    · rintro (⟨i', rfl, h⟩ | ⟨i', rfl, h⟩)
+      · exact ⟨i', rfl, Or.inl h⟩
+      · exact ⟨i', rfl, Or.inr h⟩
+    · rintro ⟨i', rfl, h | h⟩
+      · exact Or.inl ⟨i', rfl, h⟩
+      · exact Or.inr ⟨i', rfl, h⟩
 
-/-- In a balanced flow, a variable has the same depth in both arguments. -/
-theorem varAt_of_profile {a b : Term Symbol} (h : Profile a b) {x d : ℕ} (hx : VarAt x d a) :
-    VarAt x d b := by
-  have ha : 0 < ResourceClosure.measure (fun y n => if y = x ∧ n = d then 1 else 0) 0 a :=
-    (measure_indicator_pos x d 0 a).2 ⟨d, hx, zero_add d⟩
-  rw [h (fun y n => if y = x ∧ n = d then 1 else 0)] at ha
-  obtain ⟨d', hd', hdd⟩ := (measure_indicator_pos x d 0 b).1 ha
-  rw [zero_add] at hdd
-  exact hdd ▸ hd'
+/-- What a variable with a place in `t` becomes is a subterm of `t[τ]`. -/
+theorem not_absent_subst_of_placeAt {τ : ℕ → Term Symbol} {x z i : ℕ} :
+    ∀ {d : ℕ} {t : Term Symbol}, PlaceAt x i d t → ¬ Term.Absent z (τ x) →
+      ¬ Term.Absent z (t.subst τ)
+  | _, .var _, ⟨rfl, _⟩, h => h
+  | _, .symbol _, hx, _ => hx.elim
+  | _, .pair _ _, .inl hx, h => fun ha => not_absent_subst_of_placeAt hx h ha.1
+  | _, .pair _ _, .inr hx, h => fun ha => not_absent_subst_of_placeAt hx h ha.2
 
 /-! ## One step -/
 
 /-- **Branching pairs under a substitution**: a branching pair of `t[τ]` is a branching pair of
 `t`, or a branching pair of `τ(x)` for a variable `x` of `t`, at the depth of `x` plus its own. -/
 theorem mem_br_subst {τ : ℕ → Term Symbol} : ∀ {t : Term Symbol} {e : ℕ}, e ∈ br (t.subst τ) →
-    e ∈ br t ∨ ∃ x d e', VarAt x d t ∧ e' ∈ br (τ x) ∧ e = d + e'
+    e ∈ br t ∨ ∃ x d e', PlaceAt x d 0 t ∧ e' ∈ br (τ x) ∧ e = d + e'
   | .var x, e, h => Or.inr ⟨x, 0, e, ⟨rfl, rfl⟩, h, (zero_add e).symm⟩
   | .symbol _, _, h => by
     change _ ∈ br (.symbol _) at h
@@ -269,16 +247,16 @@ theorem mem_br_subst {τ : ℕ → Term Symbol} : ∀ {t : Term Symbol} {e : ℕ
     rcases h with h | h
     · rcases mem_br_subst h with h' | ⟨x, d, e', hx, he', rfl⟩
       · exact Or.inl (succ_mem_br_pair.2 (Or.inl h'))
-      · exact Or.inr ⟨x, d + 1, e', ⟨d, rfl, Or.inl hx⟩, he', by omega⟩
+      · exact Or.inr ⟨x, d + 1, e', Or.inl (placeAt_succ_iff.2 ⟨d, rfl, hx⟩), he', by omega⟩
     · rcases mem_br_subst h with h' | ⟨x, d, e', hx, he', rfl⟩
       · exact Or.inl (succ_mem_br_pair.2 (Or.inr h'))
-      · exact Or.inr ⟨x, d + 1, e', ⟨d, rfl, Or.inr hx⟩, he', by omega⟩
+      · exact Or.inr ⟨x, d + 1, e', Or.inr (placeAt_succ_iff.2 ⟨d, rfl, hx⟩), he', by omega⟩
 
 /-- **Branching pairs of an overlay**: if `E[σ]` is the overlay of `E` and `G`, what `σ` puts in
 place of a variable of `E` at the depth `d` has its branching pairs at depths `e` with `d + e` a
 branching depth of `G`: it is the subterm of `G` at the place of the variable, or a variable. -/
 theorem overlay_br {σ : ℕ → Term Symbol} {x : ℕ} {E G Ov : Term Symbol} (hO : Overlay E G Ov) :
-    ∀ {d e : ℕ}, E.subst σ = Ov → VarAt x d E → e ∈ br (σ x) → d + e ∈ br G := by
+    ∀ {d e : ℕ}, E.subst σ = Ov → PlaceAt x d 0 E → e ∈ br (σ x) → d + e ∈ br G := by
   induction hO with
   | left y b =>
     intro d e hσ hx he
@@ -288,7 +266,7 @@ theorem overlay_br {σ : ℕ → Term Symbol} {x : ℕ} {E G Ov : Term Symbol} (
     simpa using he
   | right a y =>
     intro d e hσ hx he
-    rw [subst_eq_on_occ hσ x (not_absent_of_varAt hx), br_var] at he
+    rw [subst_eq_on_occ hσ x (not_absent_of_placeAt hx), br_var] at he
     simp at he
   | symbol s =>
     intro d e _ hx _
@@ -297,11 +275,13 @@ theorem overlay_br {σ : ℕ → Term Symbol} {x : ℕ} {E G Ov : Term Symbol} (
     intro d e hσ hx he
     change Term.pair _ _ = Term.pair _ _ at hσ
     obtain ⟨hσ₁, hσ₂⟩ := Term.pair.inj hσ
-    obtain ⟨d', rfl, hx | hx⟩ := hx
-    · rw [show d' + 1 + e = (d' + e) + 1 by omega]
-      exact succ_mem_br_pair.2 (Or.inl (ih₁ hσ₁ hx he))
-    · rw [show d' + 1 + e = (d' + e) + 1 by omega]
-      exact succ_mem_br_pair.2 (Or.inr (ih₂ hσ₂ hx he))
+    rcases hx with hx | hx
+    · obtain ⟨d', rfl, hx'⟩ := placeAt_succ_iff.1 hx
+      rw [show d' + 1 + e = (d' + e) + 1 by omega]
+      exact succ_mem_br_pair.2 (Or.inl (ih₁ hσ₁ hx' he))
+    · obtain ⟨d', rfl, hx'⟩ := placeAt_succ_iff.1 hx
+      rw [show d' + 1 + e = (d' + e) + 1 by omega]
+      exact succ_mem_br_pair.2 (Or.inr (ih₂ hσ₂ hx' he))
 
 /-- **One step of the product**: in a balanced product `[O, E]` (or `[E, O]`), a step that
 unifies `E` with the term `G` of the next flow, by a principal unifier `τ`, adds to `O` no
@@ -312,7 +292,7 @@ theorem mem_br_step {O E G : Term Symbol} {τ : ℕ → Term Symbol}
   rcases mem_br_subst h with h | ⟨x, d, e', hx, he', rfl⟩
   · exact Or.inl h
   right
-  have hxE : VarAt x d E := varAt_of_profile hOE hx
+  have hxE : PlaceAt x d 0 E := (Profile.placeAt_iff hOE x d).1 hx
   have he : E.subst τ = G.subst τ := (hτ.1 (G, E) (List.mem_singleton_self _)).symm
   obtain ⟨Ov, hOv⟩ := overlay_exists he
   obtain ⟨ρ, hρE, hρG⟩ := hOv.realize hE hG hd
@@ -326,7 +306,7 @@ theorem mem_br_step {O E G : Term Symbol} {τ : ℕ → Term Symbol}
     rw [← hρE]
     exact (FactorsThrough.subst_eq hθ E).symm
   have hren : Renames θ (E.subst τ) := renames_of_mutual h₁ (hOv.agrees τ he)
-  have hrx : Renames θ (τ x) := fun z hz => hren z (not_absent_subst_of_varAt hxE hz)
+  have hrx : Renames θ (τ x) := fun z hz => hren z (not_absent_subst_of_placeAt hxE hz)
   have he'' : e' ∈ br ((τ x).subst θ) := by
     rw [br_subst_of_renames hrx]
     exact he'

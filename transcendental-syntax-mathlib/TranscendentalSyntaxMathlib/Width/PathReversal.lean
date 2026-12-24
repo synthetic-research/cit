@@ -7,7 +7,7 @@ The reversed path of a path of flows `[a₁, b₁], …, [aₙ, bₙ]` takes the
 [b₁, a₁]`. It has the same equations, each with its two sides swapped, so the same principal
 unifiers, and its residual has the two arguments of the residual of the path, swapped. This is the
 remark after Theorem "Largest residuals", being placed in Paper IV (Resources) Section 3.4 after
-Theorem 3.8 (RES-018) at main 1bc4e5e9, and the step "the reversed path has the two arguments of
+Theorem "Polynomial residuals" (RES-018), and the step "the reversed path has the two arguments of
 the residual swapped" of its proof; it also holds the paths of Definition 2.4 (RES-005) in the
 core's form, a list whose head is the first flow.
 
