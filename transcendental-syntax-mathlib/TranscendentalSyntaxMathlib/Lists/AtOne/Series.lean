@@ -172,6 +172,30 @@ theorem Configuration.free_iff_heads {R : Set Symbol} {E : Configuration Symbol}
     obtain ⟨s, f, hp, hf⟩ := isLiteralOn_iff_head.1 hl
     exact h (s, f) ⟨x, hx, hp⟩ hf
 
+/-- The heads of a product are those of its two factors. -/
+theorem Configuration.heads_mul (C D : Configuration Symbol) :
+    (C * D).heads = C.heads ∪ D.heads := by
+  induction C using Configuration.ind with | h L => ?_
+  induction D using Configuration.ind with | h L' => ?_
+  obtain ⟨L'', hL'', hap⟩ := Configuration.exists_apart L' L
+  rw [← hL'', Configuration.mk_mul_mk_of_apart hap, Configuration.heads_mk,
+    Configuration.heads_mk, Configuration.heads_mk]
+  ext p
+  simp only [listHeads, Set.mem_union, Set.mem_ofPred_eq, List.mem_append]
+  constructor
+  · rintro ⟨x, hx | hx, hp⟩
+    · exact Or.inl ⟨x, hx, hp⟩
+    · exact Or.inr ⟨x, hx, hp⟩
+  · rintro (⟨x, hx, hp⟩ | ⟨x, hx, hp⟩)
+    · exact ⟨x, Or.inl hx, hp⟩
+    · exact ⟨x, Or.inr hx, hp⟩
+
+/-- The empty configuration has no heads. -/
+theorem Configuration.heads_one : (1 : Configuration Symbol).heads = ∅ := by
+  rw [Configuration.one_def, Configuration.heads_mk]
+  ext p
+  simp [listHeads]
+
 end Configurations
 
 end Contraction

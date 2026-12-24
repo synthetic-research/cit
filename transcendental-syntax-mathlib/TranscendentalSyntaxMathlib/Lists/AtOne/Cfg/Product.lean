@@ -85,21 +85,6 @@ open scoped ENNReal
 
 universe u v
 
-/-! ## Series of one configuration -/
-
-namespace Series
-
-variable {Symbol : Type u}
-
-theorem single_apply_self (E : Configuration Symbol) (w : ℝ≥0∞) : single E w E = w := by
-  simp [single]
-
-theorem single_apply_of_ne {E D : Configuration Symbol} (h : D ≠ E) (w : ℝ≥0∞) :
-    single E w D = 0 := by
-  simp [single, h]
-
-end Series
-
 /-! ## Series under the product -/
 
 /-- **Series under the product** (Paper III at main 0e8f3800, Section 7, *Lifts*): the series at
@@ -187,11 +172,12 @@ noncomputable instance : One (CfgSeries Symbol) :=
 theorem one_eq : (1 : CfgSeries Symbol) = ofSeries (Series.single 1 1) :=
   rfl
 
-@[simp] theorem one_apply_one : (1 : CfgSeries Symbol) 1 = 1 :=
-  Series.single_apply_self 1 1
+@[simp] theorem one_apply_one : (1 : CfgSeries Symbol) 1 = 1 := by
+  simp [one_eq, Series.single]
 
-theorem one_apply_of_ne {E : Configuration Symbol} (h : E ≠ 1) : (1 : CfgSeries Symbol) E = 0 :=
-  Series.single_apply_of_ne h 1
+theorem one_apply_of_ne {E : Configuration Symbol} (h : E ≠ 1) :
+    (1 : CfgSeries Symbol) E = 0 := by
+  simp [one_eq, Series.single, h]
 
 /-- A triple product as a sum over the factorisations into three. -/
 theorem mul_mul_apply (σ τ ρ : CfgSeries Symbol) (E : Configuration Symbol) :
@@ -371,12 +357,13 @@ theorem tsum_eq_sum {ι : Type*} (s : Finset ι) (f : ι → CfgSeries Symbol) :
 noncomputable def single (K : Configuration Symbol) (w : ℝ≥0∞) : CfgSeries Symbol :=
   ofSeries (Series.single K w)
 
-@[simp] theorem single_apply_self (K : Configuration Symbol) (w : ℝ≥0∞) : single K w K = w :=
-  Series.single_apply_self K w
+@[simp] theorem single_apply_self (K : Configuration Symbol) (w : ℝ≥0∞) :
+    single K w K = w := by
+  simp [single, Series.single]
 
 theorem single_apply_of_ne {K E : Configuration Symbol} (h : E ≠ K) (w : ℝ≥0∞) :
-    single K w E = 0 :=
-  Series.single_apply_of_ne h w
+    single K w E = 0 := by
+  simp [single, Series.single, h]
 
 theorem single_one_one : single (1 : Configuration Symbol) 1 = 1 :=
   rfl
@@ -415,6 +402,104 @@ theorem single_pow (K : Configuration Symbol) (w : ℝ≥0∞) (n : ℕ) :
   | zero => rw [pow_zero, pow_zero, pow_zero, single_one_one]
   | succ n ih =>
     rw [pow_succ (single K w) n, ih, single_mul_single, ← pow_succ K n, ← pow_succ w n]
+
+/-- A series is the sum of its configurations with their weights. -/
+theorem tsum_single (σ : CfgSeries Symbol) : ∑' K, σ K • single K 1 = σ := by
+  ext E
+  rw [tsum_apply, tsum_eq_single E fun K hK => by
+    rw [smul_apply, single_apply_of_ne (Ne.symm hK), mul_zero]]
+  rw [smul_apply, single_apply_self, mul_one]
+
+theorem tsum_smul_left {ι : Type*} (a : ι → ℝ≥0∞) (σ : CfgSeries Symbol) :
+    (∑' i, a i) • σ = ∑' i, a i • σ := by
+  ext E
+  simp only [smul_apply, tsum_apply, ENNReal.tsum_mul_right]
+
+/-- The product of two series, configuration by configuration. -/
+theorem mul_eq_tsum (σ τ : CfgSeries Symbol) :
+    σ * τ = ∑' K, ∑' K', (σ K * τ K') • single (K * K') 1 := by
+  conv_lhs => rw [← tsum_single σ, ← tsum_single τ]
+  rw [tsum_mul]
+  refine tsum_congr fun K => ?_
+  rw [mul_tsum]
+  refine tsum_congr fun K' => ?_
+  rw [smul_mul_smul_comm, single_mul_single, one_mul]
+
+/-! ### Supports -/
+
+/-- A series is *supported on* a property of configurations when its configurations of nonzero
+weight have the property. -/
+def SupportedOn (σ : CfgSeries Symbol) (P : Configuration Symbol → Prop) : Prop :=
+  ∀ E, σ E ≠ 0 → P E
+
+theorem exists_of_mul_ne_zero {σ τ : CfgSeries Symbol} {E : Configuration Symbol}
+    (h : (σ * τ) E ≠ 0) : ∃ K K', K * K' = E ∧ σ K ≠ 0 ∧ τ K' ≠ 0 := by
+  rw [mul_apply] at h
+  obtain ⟨p, hp⟩ := not_forall.1 (mt tsum_eq_zero_iff.2 h)
+  exact ⟨p.1.1, p.1.2, p.2, left_ne_zero_of_mul hp, right_ne_zero_of_mul hp⟩
+
+theorem exists_of_tsum_ne_zero {ι : Type*} {f : ι → CfgSeries Symbol} {E : Configuration Symbol}
+    (h : (∑' i, f i) E ≠ 0) : ∃ i, f i E ≠ 0 := by
+  rw [tsum_apply] at h
+  exact not_forall.1 (mt tsum_eq_zero_iff.2 h)
+
+section SupportedOn
+
+variable {P Q : Configuration Symbol → Prop} {σ τ : CfgSeries Symbol}
+
+theorem SupportedOn.mono (h : σ.SupportedOn P) (hPQ : ∀ E, P E → Q E) : σ.SupportedOn Q :=
+  fun E hE => hPQ E (h E hE)
+
+theorem supportedOn_zero : (0 : CfgSeries Symbol).SupportedOn P := fun _ hE => (hE rfl).elim
+
+theorem supportedOn_single {K : Configuration Symbol} (hK : P K) (w : ℝ≥0∞) :
+    (single K w).SupportedOn P := fun E hE => by
+  by_contra h
+  refine hE (single_apply_of_ne (fun hEK => h ?_) w)
+  rw [hEK]
+  exact hK
+
+theorem supportedOn_one (h1 : P 1) : (1 : CfgSeries Symbol).SupportedOn P :=
+  supportedOn_single h1 1
+
+theorem SupportedOn.add (hσ : σ.SupportedOn P) (hτ : τ.SupportedOn P) :
+    (σ + τ).SupportedOn P := fun E hE => by
+  by_cases h : σ E = 0
+  · exact hτ E fun h' => hE (by rw [add_apply, h, h', add_zero])
+  · exact hσ E h
+
+theorem SupportedOn.smul (h : σ.SupportedOn P) (c : ℝ≥0∞) : (c • σ).SupportedOn P :=
+  fun E hE => h E (right_ne_zero_of_mul hE)
+
+theorem SupportedOn.tsum {ι : Type*} {f : ι → CfgSeries Symbol} (h : ∀ i, (f i).SupportedOn P) :
+    (∑' i, f i).SupportedOn P := fun E hE => by
+  obtain ⟨i, hi⟩ := exists_of_tsum_ne_zero hE
+  exact h i E hi
+
+variable (hP : ∀ K K', P K → P K' → P (K * K'))
+include hP
+
+theorem SupportedOn.mul (hσ : σ.SupportedOn P) (hτ : τ.SupportedOn P) :
+    (σ * τ).SupportedOn P := fun E hE => by
+  obtain ⟨K, K', rfl, hK, hK'⟩ := exists_of_mul_ne_zero hE
+  exact hP K K' (hσ K hK) (hτ K' hK')
+
+theorem SupportedOn.pow (h1 : P 1) (hσ : σ.SupportedOn P) (n : ℕ) : (σ ^ n).SupportedOn P := by
+  induction n with
+  | zero => rw [pow_zero]; exact supportedOn_one h1
+  | succ n ih => rw [pow_succ]; exact ih.mul hP hσ
+
+theorem SupportedOn.prod (h1 : P 1) {ι : Type*} (s : Finset ι) {f : ι → CfgSeries Symbol}
+    (h : ∀ i ∈ s, (f i).SupportedOn P) : (∏ i ∈ s, f i).SupportedOn P := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.prod_empty]; exact supportedOn_one h1
+  | insert i s hi ih =>
+    rw [Finset.prod_insert hi]
+    exact (h i (Finset.mem_insert_self i s)).mul hP
+      (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
+
+end SupportedOn
 
 /-! ### The exponential -/
 
@@ -501,6 +586,13 @@ theorem le_exp (σ : CfgSeries Symbol) (E : Configuration Symbol) : σ E ≤ exp
   refine le_trans (le_of_eq ?_)
     (le_tsum (fun n : ℕ => ((n.factorial : ℝ≥0∞))⁻¹ * (σ ^ n) E) 1)
   simp
+
+/-- The exponential of a series supported on a property closed under products, which `[ ]` has,
+is supported on it. -/
+theorem SupportedOn.exp {P : Configuration Symbol → Prop}
+    (hP : ∀ K K', P K → P K' → P (K * K')) (h1 : P 1) {σ : CfgSeries Symbol}
+    (hσ : σ.SupportedOn P) : (exp σ).SupportedOn P :=
+  SupportedOn.tsum fun n => (hσ.pow hP h1 n).smul _
 
 /-! ### Images of series -/
 
