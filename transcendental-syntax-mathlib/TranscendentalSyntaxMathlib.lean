@@ -153,6 +153,7 @@ import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Frames
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Weights
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Adequacy
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Decomposition
+import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Equivalence
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Isomorphisms
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Selection
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cappings
