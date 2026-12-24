@@ -924,18 +924,20 @@ labels, and so does a system with no terms at all.
   $\cp_{B,\Types}$ is the completeness projection $\cp_B$.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: (2), the system and its axioms with two positions,
+% status: Lean: (2), the system and its axioms with two positions,
 % Contraction.listSystem_axioms, its algebra with infinitely many
 % positions, Contraction.classLinearEquiv with
 % Contraction.PlacedConfiguration.forget_mul and
 % Contraction.PlacedConfiguration.forget_one, and cp_{B,Types} = cp_B,
 % Contraction.forgetLinear_project_univ, at main d7d539f7; (1), the system,
 % Contraction.labelledSystem, and its axioms with two positions,
-% Contraction.labelledSystem_axioms, at main c613a79b; by hand: in (1), that
-% its algebra is the labelled configuration algebra of Definition
-% def:algebra, with D_B and cp_{B,R} on it given by Definition
-% def:contraction, proof in the paper, which cites [I] Lemma "Stellar
-% resolution is a contraction system"
+% Contraction.labelledSystem_axioms, at main c613a79b, and its algebra with
+% infinitely many positions, the labelled configuration algebra of
+% Definition def:algebra, Contraction.labelledAlgEquiv, with D_B and
+% cp_{B,R} on it given by Definition def:contraction,
+% Contraction.labelledContraction and Contraction.labelledProjection, where
+% cp_{B,R} is the requirement projection of Definition def:requirement,
+% Contraction.labelledProjection_single, at main 3c20839f
 
 Part~(1) is \compI's lemma, with (U) since a contraction is one labelled
 configuration or undefined; part~(2) follows in the same way from the
@@ -952,16 +954,19 @@ For every set of symbols $B$, and with no condition on any requirement,
   \qquad (G, H \in \series{\Lam}).
 \end{leftdisplay}
 \end{proposition}
-% status: partly Lean: on the algebras of the two systems of Proposition
-% prop:contraction-stellar, with infinitely many positions, Forget is an
-% algebra homomorphism, Contraction.forgetLabels, that commutes with D_B,
-% Contraction.forgetLabels_classContraction, coefficientwise on the series,
-% Contraction.coefficientwise_forgetLabels_classContraction, and the
-% bracket, Contraction.forgetLabels_fusionBracket, from the same on formal
-% combinations, Contraction.mapDomain_values_contraction, at main 54af3cce;
-% by hand: the reading on the labelled configuration algebra of Definition
-% def:algebra, through Proposition prop:contraction-stellar(1), proof in the
-% paper; computed, check L6 of the checks appendix (with freezing)
+% status: Lean: on the labelled configuration algebra of Definition
+% def:algebra, with D_B on it from Proposition prop:contraction-stellar(1)
+% and on the configuration algebra that of Proposition
+% prop:contraction-stellar(2), the contraction operator of the list model by
+% Contraction.listAlgEquiv_classContraction, with infinitely many positions:
+% Forget, Contraction.forgetLabelsAlg, commutes with D_B,
+% Contraction.forgetLabelsAlg_labelledContraction, coefficientwise on the
+% series, Contraction.coefficientwise_forgetLabelsAlg_labelledContraction,
+% and the bracket, Contraction.forgetLabelsAlg_fusionBracket, at main
+% 3c20839f, from the same on the algebras of the two systems,
+% Contraction.forgetLabels_classContraction, and on formal combinations,
+% Contraction.mapDomain_values_contraction, at main 54af3cce; computed,
+% check L6 of the checks appendix (with freezing)
 
 \begin{proof}
 By Lemma~\ref{lem:labels-values}, the pairs of a labelled configuration $K$
