@@ -1,2 +1,1238 @@
 % Part B writes this file.
+
+% ===========================================================================
 \section{Staging}\label{sec:staging}
+% ===========================================================================
+
+Execution keeps its result as a programme, $X_A$, so it can be executed
+again, alone or beside other programmes. When is executing $X_A$ beside a
+programme $W$ on a set of symbols $B$ the same as executing $X$ beside $W$
+on $A \cup B$ at once? The smallest programmes already show that the answer
+depends on $W$.
+
+\begin{example}[A context that uses the first stage]%
+\label{staging:ex:context}
+Let $X := [\sy c^+]$, and let $Y$ be the programme with the one clause
+$[\sy d]$, labelled by itself, where $\sy d$ is a term, and the requirement
+that $\{\sy d, \sy c^-\}$ presents, which contains $\sy c^+$. Execute on
+$\sy c$ in two orders.
+\begin{itemize}
+\item \emph{First execute $X$ on $\sy c$, then add $Y$.} Relative to
+  $\Req(X)$, whose literals all have the sign $-$, the literal $\sy c^+$ is
+  not required, and the one accepted interaction is the instance of
+  $[\sy c^+]$ alone: $X_{\sy c} \simeq X$. The programme $X_{\sy c} + Y$
+  has two classes of objects, over $[\sy c^+]$ and over $[\sy d]$.
+\item \emph{First add $Y$, then execute on $\sy c$.} Relative to
+  $\Req(X + Y)$ the literal $\sy c^+$ is required, since $Y$ requires it,
+  and no label is a partner of it. So no accepted interaction contains
+  $[\sy c^+]$, and $(X + Y)_{\sy c}$ has one class, over $[\sy d]$.
+\end{itemize}
+\end{example}
+
+Nothing was lost in the first stage: $X_{\sy c}$ is equivalent to $X$ over
+$\Rc$. The two orders disagree because $Y$ requires a literal on the symbol
+that the first stage executed, after that stage has decided without it. So
+the condition for staging bears on how the two stages are put together, on
+the context and on the requirement of each stage, and not on what
+$X_{\sy c}$ keeps.
+
+Executing in two stages solves each interaction in two steps: first the
+links inside the interactions of the first stage, then the links between
+them. Whether this gives what solving all the links at once gives is a
+question about contraction, and the answer uses four properties of
+contraction and nothing else about the calculus. We state them as axioms,
+so that each proof shows what it uses.
+
+% ---------------------------------------------------------------------------
+\subsection{Contraction systems}\label{staging:sec:systems}
+% ---------------------------------------------------------------------------
+
+Execution puts lists side by side, with their variables renamed apart, and
+solves the equations of some links between complementary labels; each
+unlinked position keeps its label and gets a new value. The labels decide
+which links are allowed and which positions must be linked; the values
+decide whether the links can be solved. A contraction system keeps exactly
+this much.
+
+\begin{definition}[Contraction systems]\label{def:contraction-system}
+A \emph{contraction system} consists of the following data.
+\begin{enumerate}
+\item A set $\Types$ of \emph{types}; a symmetric relation $\dual$ on
+  $\Types$, \emph{complementarity}; and a partial map
+  $\sym \colon \Types \to \Sym$, the \emph{symbol}, defined at every type
+  that is complementary to some type, with $\sym(\ell) = \sym(\ell')$ when
+  $\ell \dual \ell'$. For a set of symbols $A$, $\Types_A$ is the set of
+  the types whose symbol is defined and lies in $A$.
+\item For each finite set $S$, a set $\Confs[S]$ of \emph{configurations
+  on the positions} $S$, each with its \emph{types}
+  $\typ(C) \colon S \to \Types$; and for each bijection
+  $s \colon S \to S'$, a \emph{transport}
+  $s_* \colon \Confs[S] \to \Confs[S']$, with $(\mathrm{id}_S)_* =
+  \mathrm{id}$, $(s's)_* = s'_* s_*$ and
+  $\typ(s_* C) = \typ(C) \circ s^{-1}$.
+\item A \emph{product} $C C' \in \Confs[S \sqcup S']$ of
+  $C \in \Confs[S]$ and $C' \in \Confs[S']$, on the tagged union
+  $S \sqcup S' := (\{1\} \times S) \cup (\{2\} \times S')$, with the types
+  of $C$ on $\{1\} \times S$ and those of $C'$ on $\{2\} \times S'$. It is
+  natural, $(s \sqcup s')_*(C C') = (s_* C)(s'_* C')$, and associative,
+  commutative and unital up to the bijections that move the tags:
+  \begin{leftdisplay}
+  \alpha_*\bigl((C C') C''\bigr) = C (C' C''), \qquad
+  \gamma_*(C C') = C' C, \qquad \lambda_*(\emptyconf\, C) = C,
+  \end{leftdisplay}
+  for a unit $\emptyconf \in \Confs[\emptyset]$, where $\alpha$ sends
+  $(1, (1, r))$, $(1, (2, r'))$ and $(2, r'')$ to $(1, r)$,
+  $(2, (1, r'))$ and $(2, (2, r''))$, $\gamma$ exchanges the tags $1$
+  and $2$, and $\lambda$ sends $(2, r)$ to $r$.
+\item For $C \in \Confs[S]$ and a \emph{matching} $N$ of $C$, a set of
+  pairwise disjoint two-element subsets of $S$, its \emph{pairs}, each made
+  of two positions with complementary types, a \emph{contraction}
+  $C/N \in \Confs[S \setminus \bigcup N]$, which may be undefined. The
+  matching is \emph{solvable} when $C/N$ is defined.
+\end{enumerate}
+\end{definition}
+
+Contraction is partial, so its laws are equalities of partial maps: an
+equation between expressions that may be undefined means that both sides
+are undefined, or both are defined and equal, and an expression with an
+undefined part is undefined. For a bijection $s \colon S \to S'$ and a
+matching $N$ of $C$, $sN := \{ s(P) : P \in N \}$, and
+$s| \colon S \setminus \bigcup N \to S' \setminus \bigcup sN$ is the
+restriction of $s$. The \emph{contraction axioms} are the following.
+\begin{description}
+\item[\textup{(C1)}] \emph{Types are kept}: when $C/N$ is defined, its
+  types are those of $C$ on $S \setminus \bigcup N$.
+\item[\textup{(C2)}] \emph{Naturality}: $(s_* C)/(sN) = (s|)_*(C/N)$ for
+  every bijection $s \colon S \to S'$.
+\item[\textup{(C3)}] \emph{Locality}: $(C C')/N = (C/N)\, C'$ for every
+  matching $N$ of $C$, read in $S \sqcup S'$ through $r \mapsto (1, r)$.
+\item[\textup{(C4)}] \emph{Staging}: $C/\emptyset = C$, and
+  $C/(N \cup N') = (C/N)/N'$ for every matching $N \cup N'$ of $C$ that is
+  the union of disjoint sets of pairs $N$ and $N'$.
+\end{description}
+In (C4), the pairs of $N'$ lie outside $\bigcup N$, so by (C1) they are a
+matching of $C/N$ whenever $C/N$ is defined. By (C4) a subset of a
+solvable matching is solvable, and, by induction on the number of pairs,
+$C/N$ is the composite of the contractions along the pairs of $N$, one at a
+time and in any order. Solvability is still a property of the whole
+matching, not of its pairs: in
+$[\sy c^+(\sy a), \sy c^-(x), \sy e^+(x), \sy e^-(\sy b)]$, labelled by
+itself, with distinct constants $\sy a$ and $\sy b$, the pair on $\sy c$
+gives the equation $\sy a \eqd x$ and the pair on $\sy e$ gives
+$x \eqd \sy b$; each pair is solvable, and the two together are not. With
+(C2) and commutativity, (C3) also contracts inside the second factor:
+$(C C')/N' = C\, (C'/N')$ for a matching $N'$ of $C'$, read through
+$r \mapsto (2, r)$. \compII\ takes the axioms up for contraction valued in
+finite formal combinations, in its Definition ``Linear contraction
+systems'', of which the systems here are the unitary case.
+
+For a finite family $(C_v)_{v \in V}$ with $C_v \in \Confs[S_v]$, the
+product $\prod_v C_v$ is the configuration on the positions
+$\{(v, r) : v \in V,\ r \in S_v\}$ obtained by multiplying the $C_v$ in
+some order and bracketing and transporting the result along the bijection
+that keeps, at each position, its tag $v$ and its position $r$; for $V$
+empty it is $\emptyconf$. It does not depend on the order and the
+bracketing: two of them are related by a composite of the bijections
+$\alpha$, $\gamma$ and their products with identities, which keeps the tag
+and the position of every element, and a bijection between two sets of
+tagged positions with this property is unique. For the same reason the
+product is natural in bijections of the positions of each factor and of the
+index set, and $\prod_{(v, u)} C_{v,u}$ is $\prod_v \prod_u C_{v,u}$
+transported along $((v, u), q) \mapsto (v, (u, q))$. A matching $N_v$ of
+$C_v$ is read in the product through $r \mapsto (v, r)$, and contracting a
+product along the union of matchings of its factors contracts each factor
+(Lemma~\ref{staging:lem:products}).
+
+\begin{definition}[Realisation]\label{def:realisation}
+Let $L$ be a set of types of a contraction system. The system satisfies
+\textup{(R0$_L$)} when every type in $L$ is the type of a configuration on
+one position, and every two complementary types $\ell$ and $\ell'$ in $L$,
+possibly equal, are the types of a configuration on two positions. It
+satisfies \textup{(R$_L$)} when, moreover, such a configuration $C$ on two
+positions $r$ and $q$ can be chosen with $C/\{\{r, q\}\}$ defined.
+\textup{(R0)} and \textup{(R)} are \textup{(R0$_{\Types}$)} and
+\textup{(R$_{\Types}$)}.
+\end{definition}
+
+Realisation serves only to show that conditions are needed: it provides
+the smallest configurations on which a condition can fail.
+
+\paragraph{The groupoid of configurations.} Configurations and the
+bijections of their positions form a groupoid $\Rk$, whose objects are the
+pairs $(S, C)$ with $C \in \Confs[S]$, and whose morphisms
+$(S, C) \to (S', C')$ are the bijections $s \colon S \to S'$ with
+$s_* C = C'$. A \emph{groupoid over} $\Rk$ is a groupoid $Y$ with finite
+hom-sets and a functor $p \colon Y \to \Rk$, with a \emph{weight}
+$w(y) \in [0, \infty]$ and a \emph{degree} $n(y) \in \mathbb{N}$ for each
+object, equal on isomorphic objects; we write $p(y) = (S_y, C_y)$. A
+\emph{map} $(G, a) \colon Y \to Y'$ over $\Rk$ is a functor $G$ with a
+natural isomorphism $a \colon p \Rightarrow p' G$, and maps compose by
+$(G', a')(G, a) := (G'G, (a'_{Gy} a_y)_y)$. A map is an
+\emph{equivalence over} $\Rk$ when $G$ is an equivalence of groupoids, and
+an \emph{isomorphism over} $\Rk$ when $G$ is an isomorphism of groupoids;
+it \emph{keeps weights and degrees} when $w'(Gy) = w(y)$ and
+$n'(Gy) = n(y)$. Two maps $(G, a)$ and $(G', a')$ from $Y$ to $Y'$ are
+\emph{isomorphic as maps} over $\Rk$ when a natural isomorphism
+$\beta \colon G \Rightarrow G'$ has $p'(\beta_y)\, a_y = a'_y$ for every
+$y$; such a $\beta$ is an \emph{isomorphism of maps}. So an isomorphism
+over $\Rk$ is a map, and an isomorphism of maps relates two maps. The sum
+$Y + Y'$ is the disjoint union. For a set of types $L$, $\Rk^L$ is the full
+subgroupoid of $\Rk$ on the configurations whose types all lie in $L$, and
+$Y$ lies over $\Rk^L$ when $p$ lands in it.
+
+An equivalence over $\Rk$ induces a bijection between the classes of its
+source and of its target that keeps automorphism groups up to isomorphism,
+and it carries the classes \emph{over} a configuration, those whose
+configuration is isomorphic to it in $\Rk$, onto the classes over that
+configuration; when it keeps degrees, it does so degree by degree. To show
+that two groupoids over $\Rk$ are not equivalent, we count classes over one
+configuration.
+
+\paragraph{The stellar instance.} The calculus of
+Section~\ref{sec:calculus} is a contraction system, and each of its axioms
+is a fact proved there.
+
+\begin{lemma}[Stellar resolution is a contraction system]%
+\label{lem:stellar-system}
+The following data form a contraction system that satisfies
+\textup{(C1)}--\textup{(C4)} and \textup{(R)}, and in which no type is
+complementary to itself.
+\begin{enumerate}
+\item The types are the expressions up to renaming, with the
+  complementarity of Definition~\ref{def:complementary}, under which a term
+  is complementary to nothing, and the symbol of a literal.
+\item $\Confs[S]$ is the set of the labelled lists with the positions $S$
+  up to variants fixing positions, that is, up to the morphisms of $\Rc$
+  whose bijection is the identity of $S$ (Definition~\ref{def:R}); $\typ$
+  gives each position its label, and $s_*$ renumbers the positions.
+\item The product puts two labelled lists side by side, with the variables
+  of the values of the second renamed apart from those of the first.
+\item For a matching $N$, $C/N$ contracts the values along $N$
+  (Definition~\ref{calculus:contraction}) and keeps the labels: it is
+  undefined when the equations $E(N)$ of the pairs have no unifier, and
+  otherwise it is the labelled list of the positions outside
+  $\bigcup N$, each value under a principal unifier $\theta_N$ of $E(N)$
+  and each label unchanged.
+\end{enumerate}
+The functor $E \colon \Rc \to \Rk$ that sends a labelled list to its class
+and a morphism to its bijection is full, faithful and surjective on
+objects.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Each axiom is a fact of Section~\ref{sec:calculus} read on labelled lists:
+(C1) holds because residuals keep their labels, (C2) is
+Lemma~\ref{lem:transport} for an interaction with one instance, (C3) is
+locality (Lemma~\ref{lem:locality}), and (C4) is staged unification
+(Fact~\ref{fact:staged-unification}); for (R), two complementary literals,
+renamed apart and labelled by themselves, have a solvable equation. The
+proof is in Appendix~\ref{staging:app:systems}.
+
+Since $E$ is full, faithful and surjective on objects, groupoids over $\Rc$
+with their maps, equivalences and isomorphisms of maps are the same as
+those over $\Rk$, through $E$. In the stellar instance we therefore write
+$\Rc$ for $\Rk$, and a programme is a groupoid over $\Rc$ with degrees at
+least $1$ and a requirement; the equivalences over $\Rc$ of
+Definition~\ref{def:equivalence} are the equivalences over $\Rc$ that keep
+weights, degrees and requirements.
+
+% ---------------------------------------------------------------------------
+\subsection{Selections}\label{staging:sec:selections}
+% ---------------------------------------------------------------------------
+
+Which links may a stage form, and which positions must it link? Executing
+on a set of symbols $A$ relative to a requirement $\selr$ answers both: a
+link may join two complementary labels on $A$, and a position must be
+linked when its label is a literal of $\selr$ on $A$. When a symbol is
+executed twice, a link on it can be formed in either stage. Let
+$K := [\sy c^+, \sy c^-]$, labelled by itself, and count the classes of
+interactions over the plain programme with the one clause $K$ that contain
+one instance of $K$ in all, executing on $\sy c$ relative to the empty
+requirement, so that nothing is required (Figure~\ref{staging:fig:loop}).
+\begin{itemize}
+\item \emph{Once on $\sy c$.} There are two: $K$ alone, with the residual
+  $K$, and the \emph{loop}, $K$ with its $\sy c^+$ linked to its own
+  $\sy c^-$, with the residual $[\,]$.
+\item \emph{Twice on $\sy c$.} There are three: the loop formed in the
+  first stage and left alone in the second; $K$ alone in both stages; and
+  $K$ alone in the first stage, with the loop formed in the second.
+\end{itemize}
+The first and the third two-stage classes are the same interaction, the
+loop; they differ in the stage that formed its link. What a stage requires
+restricts what the next one can form. If the second stage requires
+$\sy c^+$, the residual $K$ must be linked there, and the loops formed in
+either stage give two classes over $[\,]$. If the first stage requires
+$\sy c^+$, it forms every loop itself, and there is one class over $[\,]$.
+A selection records what a stage may link, how often a link can be formed,
+and what must be linked.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+% Top row: two stages on c.
+\node[ts row] at (-0.45,0.15) {two stages};
+\node[ts star=2] (a) at (0.9,0) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\draw[ts link] (a.one north) .. controls +(0,0.6) and +(0,0.6) ..
+  node[ts colour, above] {$\sy c$} (a.two north);
+\coordinate (atop) at ($(a.north)+(0,0.72)$);
+\node[ts block, fit=(a)(atop)] (ab) {};
+\node[ts star=2] (b) at (4.0,0) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\node[ts block, fit=(b)] (bb) {};
+\node[ts star=2] (c) at (7.1,0) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\node[ts block, fit=(c)] (cb) {};
+\draw[ts link] (c.one north) .. controls +(0,0.75) and +(0,0.75) ..
+  node[ts colour, above] {$\sy c$} (c.two north);
+% Bottom row: once on c, with the multiplicity 2.
+\node[ts row] at (-0.45,-2.45) {multiplicity $2$};
+\node[ts star=2] (a2) at (0.9,-2.6) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\draw[ts link] (a2.one north) .. controls +(0,0.6) and +(0,0.6) ..
+  node[ts colour, above] {$\sy c$, mark $1$} (a2.two north);
+\node[ts star=2] (b2) at (4.0,-2.6) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\node[ts star=2] (c2) at (7.1,-2.6) {$\sy c^+$\nodepart{two}$\sy c^-$};
+\draw[ts link] (c2.one north) .. controls +(0,0.6) and +(0,0.6) ..
+  node[ts colour, above] {$\sy c$, mark $2$} (c2.two north);
+% Expansion sends each top class to the one below it.
+\draw[ts arrow] ($(ab.south)+(0,-0.08)$) -- ($(a2.north)+(0,0.95)$);
+\draw[ts arrow] ($(bb.south)+(0,-0.08)$) -- ($(b2.north)+(0,0.25)$);
+\draw[ts arrow] ($(cb.south)+(0,-0.08)$) -- ($(c2.north)+(0,0.95)$);
+\end{tikzpicture}
+\caption{The classes with one instance of $K = [\sy c^+, \sy c^-]$ in all,
+relative to the empty requirement. Top: executed twice on $\sy c$. A
+dashed box is an instance of the second stage, carrying an interaction of
+the first; a link inside a box was formed in the first stage, and a link
+that leaves its box in the second. The left and the right are the same
+interaction, the loop. Bottom: executed once on $\sy c$ with the
+multiplicity $2$ (Definition~\ref{def:multiplicities}). The loop's link is
+free, and its stage mark records which execution formed it. Expansion
+sends each top class to the class below it
+(Theorem~\ref{thm:multiplicities}).}
+\label{staging:fig:loop}
+\end{figure}
+
+\begin{definition}[Selections]\label{def:selection}
+A \emph{selection} $\sel = (\selm, \selq)$ of a contraction system consists
+of a number $\selm\{\ell, \ell'\} \in \mathbb{N}$ for every two
+complementary types $\ell$ and $\ell'$, the number of \emph{marks} of the
+pair, and a set $\selq \subseteq \Types$ of \emph{required} types. For a
+pair $\lambda$ of positions with complementary types $\ell$ and $\ell'$,
+$\selm(\lambda) := \selm\{\ell, \ell'\}$, and $\lambda$ has an \emph{end
+in} $\selq$ when $\ell \in \selq$ or $\ell' \in \selq$. The
+\emph{composite} of $\sel$ and $\sel' = (\selm', \selq')$, first $\sel$ and
+then $\sel'$, is
+\begin{leftdisplay}
+\sel \cdot \sel' &:= \bigl(\selm \oplus_{\selq} \selm',\
+  \selq \cup \selq'\bigr),\\
+(\selm \oplus_{\selq} \selm')\{\ell, \ell'\} &:= \selm\{\ell, \ell'\} +
+  [\ell, \ell' \notin \selq]\, \selm'\{\ell, \ell'\},
+\end{leftdisplay}
+where $[\ell, \ell' \notin \selq]$ is $1$ when neither $\ell$ nor $\ell'$
+is in $\selq$, and $0$ otherwise. For a set of symbols $A$ and a set of
+types $\selr$, the \emph{selection of $A$ relative to $\selr$} is
+\begin{leftdisplay}
+(A, \selr) := \bigl(\selm_A,\ \selr \cap \Types_A\bigr), \qquad
+\selm_A\{\ell, \ell'\} := [\sym(\ell) \in A].
+\end{leftdisplay}
+\end{definition}
+
+A pair with no mark cannot be linked, and a link on a pair with $k$ marks
+carries one of $k$ marks, which isomorphisms keep. A position whose type
+the first stage requires is linked in the first stage, so no link of the
+second stage has an end in $\selq$: this is why the composite adds the
+marks of $\sel'$ only to the pairs with no end in $\selq$. In stellar
+resolution the execution on $A$ relative to a requirement $\selr$ is the
+execution of the selection $(A, \selr)$
+(Lemma~\ref{staging:lem:stellar-reading}). In the example, the composite of
+$(\{\sy c\}, \emptyset)$ with itself gives the pair
+$\{\sy c^+, \sy c^-\}$ two marks, one for each stage, and so does
+$(\{\sy c\}, \emptyset) \cdot (\{\sy c\}, \{\sy c^+\})$, while
+$(\{\sy c\}, \{\sy c^+\}) \cdot (\{\sy c\}, \emptyset)$ gives it one.
+Executing on $A$ and then on $B$ executes the symbols of $A \cap B$ twice;
+a multiplicity says how often each symbol is executed.
+
+\begin{definition}[Multiplicities]\label{def:multiplicities}
+A \emph{multiplicity} is a function $m \colon \Sym \to \mathbb{N}$, with
+the \emph{support} $|m| := \{ f : m_f \ge 1 \}$; multiplicities add
+pointwise, and $1_A$ is $1$ on a set of symbols $A$ and $0$ elsewhere. Fix
+a set of types $\selr$. A pair of complementary types, and a link whose
+ends have these types, is \emph{free} relative to $\selr$ when neither type
+is in $\selr$, and \emph{forced} otherwise. The \emph{selection of $m$
+relative to $\selr$} is
+\begin{leftdisplay}
+(m, \selr) := \bigl(\selm,\ \selr \cap \Types_{|m|}\bigr), \qquad
+\selm\{\ell, \ell'\} := \begin{cases} m_f & \text{if } \{\ell, \ell'\}
+  \text{ is free},\\ [f \in |m|] & \text{if it is forced}, \end{cases}
+\end{leftdisplay}
+where $f := \sym(\ell)$. In an execution for $(m, \selr)$
+(Definition~\ref{def:two-groupoids}), the marks of the links are their
+\emph{stage marks}: a free link on $f$ carries one of the marks
+$1, \dots, m_f$, and a forced link the one mark $1$.
+\end{definition}
+
+For a set of symbols, $(1_A, \selr) = (A, \selr)$: both give every pair the
+mark $[\sym(\ell) \in A]$ and require $\selr \cap \Types_A$. Since a forced
+link has one possible mark, stage marks amount to a mark on each free link.
+A pair of complementary labels of a programme $X$ is forced relative to
+$\Req(X)$, since each label lies in what the other requires, hence in
+$\Req(X)$ by the representation invariant; so stage marks change nothing
+for a programme executed relative to its own requirement. Selections form
+a monoid under composition, with the unit $(0, \emptyset)$, which is not
+commutative in stellar resolution, and $m \mapsto (m, \selr)$ is a monoid
+map: $(m, \selr) \cdot (m', \selr) = (m + m', \selr)$ and
+$(0, \selr) = (0, \emptyset)$ (Lemma~\ref{lem:selection-monoid}).
+
+% ---------------------------------------------------------------------------
+\subsection{Two stages are one}\label{staging:sec:three}
+% ---------------------------------------------------------------------------
+
+What is an execution in a contraction system? An interaction is a finite
+family of objects with a matching of the product of their configurations,
+and its residual is the contraction.
+
+\begin{definition}[The two groupoids of a selection]\label{def:two-groupoids}
+Let $\sel = (\selm, \selq)$ be a selection of a contraction system.
+\begin{enumerate}
+\item For a groupoid $Y$ over $\Rk$, the groupoid $\Econf_\sel(Y)$ has as
+  objects the triples $(y, N, c)$ of an object $y$ of $Y$, a solvable
+  matching $N$ of $C_y$ and \emph{marks}
+  $c(\lambda) \in \{1, \dots, \selm(\lambda)\}$ for the pairs
+  $\lambda \in N$, such that $N$ is \emph{complete}: every position of
+  $S_y$ whose type is in $\selq$ lies in a pair of $N$. A morphism
+  $g \colon (y, N, c) \to (y', N', c')$ is a morphism $g \colon y \to y'$
+  of $Y$ with $p(g) N = N'$ and $c'(p(g)\lambda) = c(\lambda)$ for
+  $\lambda \in N$. The \emph{residual} is
+  \begin{leftdisplay}
+  \res(y, N, c) := \bigl(S_y \setminus \textstyle\bigcup N,\ C_y/N\bigr),
+  \qquad \res(g) := p(g)|,
+  \end{leftdisplay}
+  and $(y, N, c)$ has the weight and the degree of $y$.
+\item For a groupoid $X$ over $\Rk$, the groupoid $\Fam(X)$ has as objects
+  the families $(x_v)_{v \in V}$ of objects of $X$ indexed by finite sets
+  $V$, the empty family included, and as morphisms
+  $(x_v)_{v \in V} \to (x'_{v'})_{v' \in V'}$ the pairs $(\phi, g)$ of a
+  bijection $\phi \colon V \to V'$ and morphisms
+  $g_v \colon x_v \to x'_{\phi(v)}$, composed as in
+  Definition~\ref{def:iso}. It lies over $\Rk$ by the product: the family
+  has the positions $(v, r)$, for $r \in S_{x_v}$, and the configuration
+  $\prod_v C_{x_v}$, and $(\phi, g)$ has the bijection
+  $(v, r) \mapsto (\phi(v), p(g_v)(r))$. Its weight is $\prod_v w(x_v)$,
+  with $0 \cdot \infty = 0$ and the empty product $1$, and its degree is
+  $\sum_v n(x_v)$.
+\item The \emph{execution} $\Int_\sel(X)$ is the full subgroupoid of
+  $\Econf_\sel(\Fam(X))$ on the \emph{connected} objects
+  $((x_v)_{v \in V}, N, c)$: those with $V$ nonempty and every two elements
+  of $V$ joined by a path of pairs of $N$.
+\end{enumerate}
+\end{definition}
+
+For an object $\Gamma = ((x_v)_{v \in V}, N, c)$ of $\Int_\sel(X)$ we keep
+the words of Section~\ref{sec:calculus}: the elements of $V$ are its
+\emph{instances}, the positions $(v, r)$ its \emph{occurrences}, the pairs
+of $N$ its \emph{links}, and $\res(\Gamma)$ its residual. Marks,
+completeness and solvability are the conditions of acceptance, read through
+the selection, and connectedness is the same as for interactions. These
+groupoids are groupoids over $\Rk$; maps and equivalences over $\Rk$ induce
+maps and equivalences of executions; and in particular equivalent
+programmes have equivalent executions: execution respects equivalence
+(Lemma~\ref{staging:lem:maps}). In stellar resolution, reading an object of
+$\Int_{(A, \selr)}(X)$ as the interaction with the same instances, objects
+and links identifies $\Int_{(A, \selr)}(X)$ with $\Int_{A, \selr}(X)$, so
+that $X_A = \Int_{(A, \Req(X))}(X)$
+(Lemma~\ref{staging:lem:stellar-reading}). For a multiplicity $m$ we write
+$\Int_{m,\selr}(X) := \Int_{(m, \selr)}(X)$: by the same reading, its
+objects are the interactions over $X$ accepted on $|m|$ relative to
+$\selr$, each with stage marks, and its morphisms are the isomorphisms of
+interactions that keep stage marks.
+
+Executing in two stages combines two simpler steps, each an equivalence.
+On one configuration, a first stage links a matching $N$ and a second a
+matching $N'$ of what remains; together they link $N \cup N'$, and the
+marks can say which stage formed each link: the first stage uses the marks
+up to $\selm$, and the second the marks beyond. Merging the two stages in
+this way is an isomorphism over $\Rk$
+(Theorem~\ref{thm:one-configuration}). And an execution of a family of
+objects falls apart into connected pieces, each an execution of the objects
+it meets; taking the union of a family of executions is an equivalence over
+$\Rk$, by locality (Theorem~\ref{thm:families}). An object of the two-stage
+execution is an execution whose instances carry executions of the first
+stage. It unfolds into a single family; conversely, an execution of the
+composite selection can be cut along the links of the second stage, which
+its marks identify.
+
+\begin{definition}[Expansion and collapse]\label{def:expand}
+Let $\sel = (\selm, \selq)$ and $\sel'$ be selections and $X$ a groupoid
+over $\Rk$.
+\begin{enumerate}
+\item An object of $\Econf_{\sel'}(\Fam(\Int_\sel(X)))$ is a triple
+  $\Gamma = ((\Gamma_j)_{j \in J}, N', c')$, where
+  $\Gamma_j = ((x_{j,v})_{v \in V_j}, N_j, c_j)$ lies in $\Int_\sel(X)$ and
+  the pairs of $N'$ join positions $(j, (v, r))$ of the residuals. Its
+  \emph{leaves} are the pairs $(j, v)$ with $v \in V_j$. Its
+  \emph{expansion} is the family of the objects at its leaves with a
+  matching and marks,
+  \begin{leftdisplay}
+  \Expand(\Gamma) := \bigl((x_{j,v})_{(j, v)},\ M,\ d\bigr),
+  \end{leftdisplay}
+  where $M$ consists of the \emph{inner} pairs
+  $\{((j, v), r), ((j, v'), r')\}$, for each pair
+  $\{(v, r), (v', r')\}$ of $N_j$, with its mark in $c_j$, and of the
+  \emph{outer} pairs $\{((j, v), r), ((j', v'), r')\}$, for each pair
+  $\lambda = \{(j, (v, r)), (j', (v', r'))\}$ of $N'$, with the mark
+  $\selm(\lambda) + c'(\lambda)$. For a morphism $(\psi, h)$, with
+  $h_j = (\phi_j, g^j)$, $\Expand(\psi, h)$ is the bijection
+  $(j, v) \mapsto (\psi(j), \phi_j(v))$ with the morphisms $g^j_v$.
+\item In an object $\Delta = ((x_u)_{u \in U}, M, d)$ of
+  $\Econf_{\sel \cdot \sel'}(\Fam(X))$, a pair $\lambda \in M$ is \emph{of
+  the first stage} when $d(\lambda) \le \selm(\lambda)$, and \emph{of the
+  second stage} otherwise. The \emph{first-stage components} of $\Delta$
+  are the classes of $U$ under paths of pairs of the first stage; for such
+  a component $D$, $\Delta|_D$ has the instances $D$ and the pairs of the
+  first stage inside $D$, with their marks. The \emph{collapse}
+  $\Collapse(\Delta)$ is the family $(\Delta|_D)_D$, indexed by the
+  first-stage components, with the pairs of the second stage, a position
+  $(u, q)$ with $u \in D$ read as the position $(D, (u, q))$, and each such
+  pair $\lambda$ marked $d(\lambda) - \selm(\lambda)$. On morphisms,
+  $\Collapse$ restricts an isomorphism to each first-stage component.
+\end{enumerate}
+\end{definition}
+
+Expansion replaces each instance $j$ by the instances of $\Gamma_j$, with
+their links, and attaches each link of the second stage where the residual
+of $\Gamma_j$ puts its position; a link of the second stage gets the marks
+beyond those of the first. Figure~\ref{fig:twice} shows an expansion and a
+collapse.
+
+\begin{theorem}[Two stages are one marked stage]\label{thm:marked-stage}
+Let $\sel$ and $\sel'$ be selections of a contraction system that
+satisfies \textup{(C1)}--\textup{(C4)}, and $X$ a groupoid over $\Rk$.
+\begin{enumerate}
+\item Expansion is an equivalence over $\Rk$,
+  \begin{leftdisplay}
+  \Expand \colon \Econf_{\sel'}\bigl(\Fam(\Int_\sel(X))\bigr) \to
+    \Econf_{\sel \cdot \sel'}\bigl(\Fam(X)\bigr),
+  \end{leftdisplay}
+  with the bijections $(j, (v, r)) \mapsto ((j, v), r)$ on residuals. It
+  keeps weights and degrees, and it is natural in maps $X \to X'$ over
+  $\Rk$.
+\item The pairs of the first stage of $\Expand(\Gamma)$ are its inner
+  pairs, and its first-stage components are the sets $\{j\} \times V_j$.
+  So $\Gamma$ is connected exactly when $\Expand(\Gamma)$ is, and
+  expansion restricts to an equivalence over $\Rk$
+  \begin{leftdisplay}
+  \Expand \colon \Int_{\sel'}\bigl(\Int_\sel(X)\bigr) \to
+    \Int_{\sel \cdot \sel'}(X).
+  \end{leftdisplay}
+\item Collapse is a functor and a quasi-inverse of expansion:
+  $\Collapse \circ \Expand$ and $\Expand \circ \Collapse$ are isomorphic,
+  as maps over $\Rk$, to the identities by the canonical renamings of
+  instances. $\Expand(\Collapse(\Delta))$ is $\Delta$ with each instance
+  $u$ renamed $(D, u)$, for its first-stage component $D$, and
+  $\Collapse(\Expand(\Gamma))$ is $\Gamma$ with each instance $j$ renamed
+  $\{j\} \times V_j$ and each $\Gamma_j$ replaced by its copy with each
+  instance $v$ renamed $(j, v)$.
+\end{enumerate}
+No covering condition, no fixed requirement and no condition on a context
+is assumed.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Expansion is the union of each family of executions of the first stage
+followed by the merging of the two stages; both are equivalences, so it is
+one. Contracting the inner pairs first contracts each $\Gamma_j$
+separately, by (C4) and locality, and leaves the configuration of
+$\Gamma$; an outer pair joins two positions that the complete $\Gamma_j$
+left unlinked, which have no type in $\selq$, so its mark lies beyond
+$\selm$, and the marks tell the stages apart. Collapse inverts expansion
+because a pair with an end in $\selq$ is never marked beyond $\selm$. For
+$\sel' = (0, \emptyset)$ expansion is the union of a family of executions,
+and the theorem says that the executions of families are the families of
+executions. The proof is in Appendix~\ref{staging:app:marked-stage}.
+
+So the two-stage execution is always an execution, of the composite
+selection, and nothing is lost: the marks record which stage formed each
+link, and the first-stage components are recovered from them. Whether it is
+the execution of $A \cup B$ is now a question about the composite selection
+alone.
+
+When is executing a groupoid the same as leaving it alone? When nothing can
+be linked and nothing is required: then the \emph{lone instances}
+$\iota_Y \colon Y \to \Int_\sel(Y)$, which send $y$ to the family with the
+one element $y$ and no pair, form an equivalence over $\Rk$; in particular
+$\Int_{(0, \emptyset)}(X) \simeq X$ for every groupoid $X$ over $\Rk$
+(Lemma~\ref{staging:lem:lone}).
+
+Which selections execute alike? Two selections \emph{agree on} a set of
+types $L$ when they give the same number of marks to every two
+complementary types in $L$ and require the same types of $L$. The
+\emph{support} of $\sel = (\selm, \selq)$ is
+$|\sel| := (\min(\selm, 1), \selq)$, with one mark on each pair that $\sel$
+marks; $\sel$ is \emph{simple on} $L$ when it agrees with $|\sel|$ on $L$,
+that is, when no two complementary types in $L$ have two marks or more. An
+object of $\Int_\sel(X)$ is written $(\Delta, c)$, where $\Delta$ is its
+family with its matching, read as an object of $\Int_{|\sel|}(X)$ with
+every mark $1$, and $c$ its marks. \emph{Forgetting marks} is
+\begin{leftdisplay}
+U_\sel \colon \Int_\sel(X) \to \Int_{|\sel|}(X), \qquad
+(\Delta, c) \mapsto \Delta, \quad g \mapsto g.
+\end{leftdisplay}
+The groupoid $\Rk^L$, over $\Rk$ by its inclusion and with every weight and
+degree $1$, is \emph{generic}: every groupoid over $\Rk^L$ maps to it over
+$\Rk$ by its functor $p$. Execution reads a selection only at the pairs
+that links join and at the types of positions. So selections that agree on
+$L$ have the same executions on groupoids over $\Rk^L$; $U_\sel$ is
+faithful and surjective on objects, it is an isomorphism at every groupoid
+over $\Rk^L$ if it is one at the generic groupoid, and both hold when
+$\sel$ is simple on $L$; and realisation provides groupoids on which
+selections that differ on $L$ execute differently
+(Proposition~\ref{staging:prop:compare}). The composite of
+Definition~\ref{def:selection} is therefore forced: in a contraction system
+that satisfies \textup{(C1)}--\textup{(C4)} and \textup{(R)}, as stellar
+resolution does, $\Int_{\sel''}(X) \simeq \Int_{\sel'}(\Int_\sel(X))$ over
+$\Rk$, keeping degrees, for every groupoid $X$ over $\Rk$ exactly when
+$\sel'' = \sel \cdot \sel'$, and $\Int_{\sel''}(X) \simeq X$ in the same
+sense for every $X$ exactly when $\sel'' = (0, \emptyset)$.
+
+% ---------------------------------------------------------------------------
+\subsection{Programmes}\label{staging:sec:programmes}
+% ---------------------------------------------------------------------------
+
+Recall that a programme is free of a set of symbols $A$ when its
+requirement has no literal on $A$ (Definition~\ref{def:clauses}); by the
+representation invariant, none of its labels or values is then a literal
+on $A$ either. The programme $Y$ of Example~\ref{staging:ex:context} is not
+free of $\{\sy c\}$.
+
+\begin{definition}[Modules and contexts]\label{def:contexts}
+A \emph{module} is a programme $X$ with a set $H$ of symbols, its
+\emph{private} symbols; every other symbol is \emph{public}, and a literal
+is private or public as its symbol is. A \emph{context} for $H$ is a
+programme free of $H$. A \emph{plain context} is a plain programme with no
+private literal; it is a context, since the literals that it requires have
+the symbols of its literals. It may use any public symbol, fresh ones
+included, and terms. A plain context $T$ is \emph{narrow} for a plain
+module $P$ when it uses only terms and literals whose symbols are public
+symbols of literals of $P$.
+\end{definition}
+
+Staging needs less than a context for the symbols of the first stage. Let
+$X$ and $W$ be programmes and $H$ a set of symbols. We say that $W$ is
+\emph{private on $H$} relative to $X$ when
+\begin{description}
+\item[\textup{(P1)}] no label of $W$ is a literal on $H$, and
+\item[\textup{(P2)}] every label of $X$ on $H$ that lies in $\Req(W)$ lies
+  in $\Req(X)$;
+\end{description}
+and that $W$ is \emph{separated from $X$ on $H$} when
+\begin{description}
+\item[\textup{(S)}] no label of $X$ on $H$ that lies in $\Req(X)$ is
+  complementary to a label of $W$.
+\end{description}
+(P1) says that $W$ has no occurrence that a link on $H$ could use; (P2)
+that the requirement of $W$ adds no requirement on $H$ to the labels of
+$X$; and (S) that no link on $H$ can join $W$ to an occurrence that $X$
+itself requires. A programme private on $H$ is separated from $X$ on $H$,
+since complementary labels have one symbol, and a context for $H$ is
+private on $H$: its requirement has no literal on $H$, and so neither have
+its labels. Every programme is private on the empty set. In
+Example~\ref{staging:ex:context}, with $H = \{\sy c\}$, (P1) holds, since
+the label of $Y$ is a term, and (P2) fails: the label $\sy c^+$ of $X$ lies
+in $\Req(Y)$ and not in $\Req(X)$; there $X_{\sy c} + Y$ and
+$(X + Y)_{\sy c}$ differ, so (P2) cannot be dropped from the module law
+below. Privacy and separation are conditions on how $X$, $W$ and the two
+stages are put together, not information that the first stage could keep:
+in Example~\ref{staging:ex:context}, $X_{\sy c} \simeq X$ keeps all there
+is.
+
+\paragraph{Survivors.} A link of an admissible interaction joins two
+literals with one symbol, the \emph{symbol} of the link, and the link is
+\emph{on} $A$ when its symbol is in $A$. A position that an execution
+leaves unlinked keeps its type, and the execution does not require that
+type (Lemma~\ref{lem:inert}(1)). In stellar resolution, relative to a requirement
+that contains $\Req(X)$, no label of $X$ is then complementary to a label
+on $A$ that an interaction accepted on $A$ leaves unlinked, and no two
+values that two such interactions leave unlinked on $A$ are complementary:
+residuals never link on $A$ (Lemma~\ref{lem:inert}(2)). So a context free
+of $A$ can neither link the residuals of $X_A$ on $A$ nor require them, and
+a second execution is blind to $A$: $\Int_B(X_A + W) = \Int_{A \cup B}(X_A
++ W)$ for $W$ free of $A$ and every set of symbols $B$
+(Lemma~\ref{lem:inert}(3)). The literals on $A$ that the first stage
+leaves unlinked, its \emph{survivors}, stay in the residuals; execution
+does not eliminate $A$. In the first stage, a programme with no
+label on $A$ stays aside: executing $X + W$ on $A$, relative to any
+requirement, executes $X$ and leaves each object of $W$ alone
+(Corollary~\ref{cor:sums}).
+
+\paragraph{The staging theorem.}\label{sec:staging-theorem} When is the
+two-stage execution the execution of $A \cup B$? By
+Theorem~\ref{thm:marked-stage}, it is the execution of the composite
+selection $(A, \selr_1) \cdot (B, \selr_2)$, so the question is when this
+selection acts as $(A \cup B, \selr_2)$ on the types that occur. It can
+fail in two ways. The requirements can differ: a type on $A$ can be
+required by the first stage and not by the direct execution, or the
+reverse, as in Example~\ref{staging:ex:context}. And a link on $A \cap B$
+whose types the first stage does not require can be formed in either
+stage, so it gets two marks, as in Figure~\ref{staging:fig:loop}. For sets
+of types $L$ and $\selr$ and a set of symbols $H$, we say that $L$ is
+\emph{covering} on $H$ relative to $\selr$ when every two complementary
+types in $L$ whose symbol lies in $H$, the two possibly one type
+complementary to itself, include one in $\selr$; this is the covering
+regime of \compII's Definition ``Contraction graph and regimes''.
+
+\begin{theorem}[The staging theorem]\label{thm:staging}
+Let $X$ and $W$ be programmes and $A$ and $B$ sets of symbols, and let $W$
+be private on $A \setminus B$ and separated from $X$ on $A \cap B$; both
+hold when $W$ is free of $A$. Expansion, which replaces each instance that
+carries an interaction $\delta$ of $X_A$ by the instances of $\delta$, with
+its links, and keeps the instances that carry objects of $W$, is an
+equivalence over $\Rc$,
+\begin{leftdisplay}
+\Expand &\colon \Int_B(X_A + W) \to \Int_{A \cup B}(X + W),
+\end{leftdisplay}
+that keeps weights and degrees. Its quasi-inverse is collapse, which cuts
+along the links on $A$ between instances that carry objects of $X$, and
+$\Collapse \circ \Expand$ and $\Expand \circ \Collapse$ are isomorphic, as
+maps over $\Rc$, to the identities by the canonical renamings of instances.
+In particular,
+\begin{leftdisplay}
+(X_A + W)_B &\simeq (X + W)_{A \cup B}, \qquad
+(X_A)_B \simeq X_{A \cup B}, \qquad X_{\emptyset} \simeq X.
+\end{leftdisplay}
+
+\emph{Separation.} If $W$ is only private on $A \setminus B$, as every
+programme is when $A \subseteq B$, expansion is still a fully faithful map
+over $\Rc$ that keeps weights and degrees, and it is an equivalence exactly
+when no object of $\Int_{A \cup B}(X + W)$ has a link between an instance
+that carries an object of $W$ and an occurrence, at an instance that
+carries an object of $X$, whose label lies in $\Req(X)$ and has its symbol
+in $A$.
+
+\emph{Exactness.} More generally, let $A$ and $B$ be sets of symbols and
+$\selr_1$, $\selr_2$ and $L$ sets of types of a contraction system that
+satisfies \textup{(C1)}--\textup{(C4)}, let $X$ be a groupoid over
+$\Rk^L$, and let $\sel := (A, \selr_1) \cdot (B, \selr_2)$. Forgetting the
+marks of expansion is a map over $\Rk$ that keeps weights and degrees,
+\begin{leftdisplay}
+\Theta := U_\sel \circ \Expand &\colon
+  \Int_{(B, \selr_2)}\bigl(\Int_{(A, \selr_1)}(X)\bigr) \to
+  \Int_{(A \cup B,\, \selq'')}(X),\\
+\selq'' &:= (\selr_1 \cap \Types_A) \cup (\selr_2 \cap \Types_B).
+\end{leftdisplay}
+Consider the conditions
+\begin{description}
+\item[\textup{(a)}] $\selr_1 \cap \Types_A \cap L \subseteq \selr_2$ and
+  $\selr_2 \cap \Types_{A \setminus B} \cap L \subseteq \selr_1$: on
+  $A \setminus B$ the first stage requires the same types of $L$ as the
+  direct execution, and on $A \cap B$ it requires only types that the
+  direct execution requires;
+\item[\textup{(b)}] $L$ is covering on $A \cap B$ relative to $\selr_1$.
+\end{description}
+\begin{enumerate}
+\item[\textup{(i)}] If (b) holds, every mark of an expansion is $1$ and
+  $\Theta$ is an equivalence. If (a) holds,
+  $\Int_{(A \cup B, \selq'')}(X) = \Int_{(A \cup B, \selr_2)}(X)$.
+\item[\textup{(ii)}] $\Theta$ is an equivalence at every groupoid over
+  $\Rk^L$ exactly when it is one at the generic groupoid $\Rk^L$; if the
+  system satisfies \textup{(R$_L$)}, this holds only if (b) holds. If (a)
+  fails and the system satisfies \textup{(R0$_L$)}, there is a groupoid
+  $X$ over $\Rk^L$ with one object and one morphism for which no
+  equivalence over $\Rk$ relates
+  $\Int_{(B, \selr_2)}(\Int_{(A, \selr_1)}(X))$ and
+  $\Int_{(A \cup B, \selr_2)}(X)$. If (b) fails and the system satisfies
+  \textup{(R$_L$)}, there is such a groupoid $X$, with its object of
+  degree $1$, for which no such equivalence keeps degrees; and none exists
+  at all if (b) fails at two types neither of which is complementary to
+  itself, as in stellar resolution.
+\end{enumerate}
+\end{theorem}
+% status: partly Lean: Contraction.SymmetricIso.acceptedExpansion,
+% Contraction.SymmetricIso.acceptedExpansion_refl,
+% Contraction.SymmetricIso.acceptedExpansion_trans,
+% Contraction.SymmetricIso.acceptedExpansion_bijective,
+% Contraction.SymmetricIso.residual_variant,
+% Contraction.exists_accepted_iso_expand,
+% Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids,
+% Contraction.SymmetricClass.expansionEquivOr, at main 8438f77d (programmes
+% whose clauses carry no groups and whose requirements are presented, with W
+% free of A; acceptedExpansion_bijective, residual_variant and
+% exists_accepted_iso_expand for A in B); by hand: that expansion keeps
+% weights and degrees, collapse as its quasi-inverse, the general case,
+% including clauses with groups and requirements that are not presented,
+% contexts that are private on A minus B and separated on the intersection,
+% the separation part, and exactness, proof in the paper
+
+By Theorem~\ref{thm:marked-stage} the two stages are one execution of the
+composite selection, and by Proposition~\ref{staging:prop:compare} the
+question is how that selection acts on the types that occur. The
+requirements agree exactly under (a), and no link gets two marks exactly
+under (b). A programme is covering: two complementary labels of $X$ each
+lie in what the other requires, hence both lie in $\Req(X)$, so every link
+between labels of $X$ is forced, and a link on $A \cap B$ between them is
+formed in the first stage or not at all. For the programme form, the proof
+tags each position with the programme it comes from, so that the first
+stage sees $X$ alone and leaves $W$ aside, by (P1) on $A \setminus B$ and
+Corollary~\ref{cor:sums}; (P2) makes the requirements agree on
+$A \setminus B$. A link on $A \cap B$ between $W$ and an occurrence that
+$X$ requires gets no mark from the composite selection, since the first
+stage had to form it and could not; such links are the ones of the
+separation part, and (S) excludes them. The proof is in
+Appendix~\ref{staging:app:programmes}.
+
+The theorem never inspects $X$: expansion substitutes the recorded
+interactions for the residual instances, and collapse cuts along the links
+of the first stage, in the same way for every programme. Lean proves the
+programme form for programmes whose clauses carry no groups and contexts
+free of $A$, on a skeletal presentation of $X_A$, in the form of a functor
+with a bijection on isomorphisms and on classes
+(Appendix~\ref{app:mechanisation}).
+
+\emph{One execution, with the groups of its classes.} The equivalence keeps
+whole automorphism groups, kernels included: it induces a bijection of
+classes
+\begin{leftdisplay}
+\pz \Expand &\colon \pz \Int_B(X_A + W) \to \pz \Int_{A \cup B}(X + W),
+\end{leftdisplay}
+which keeps residuals up to variants, with
+$\Aut(\Gamma) \cong \Aut(\Expand(\Gamma))$ for each $\Gamma$. Let $Y$ be a
+skeletal presentation of $X_A$; an instance of an interaction over $Y + W$
+that carries an index of $Y$ is a \emph{residual instance}. The
+interactions over $Y + W$ accepted on $B$ form the full subgroupoid
+$\Int_B(Y + W)$ of $\Int_B(X_A + W)$, and it meets every class, since
+execution respects equivalence (Lemma~\ref{staging:lem:maps}); so
+expansion induces a bijection on the classes of $\Int_B(Y + W)$ as well.
+With the groups of $Y$ forgotten (Definition~\ref{def:forget}), the
+interactions over $Y^\flat + W$ are those over $Y + W$, accepted under the
+same conditions, and the isomorphisms over $Y^\flat + W$ are those over
+$Y + W$ whose morphisms at the residual instances are identities. So each
+class of $\Int_B(Y^\flat + W)$ lies in one class of $\Int_B(Y + W)$, and
+the classes of $\Int_B(Y^\flat + W)$ whose expansions are isomorphic to
+$\Expand(\Gamma)$ are those contained in the class of $\Gamma$; there can be
+several (Example~\ref{ex:executing-twice}). Sending the class of an
+interaction over $Y^\flat + W$ to the class of its expansion is therefore
+onto and keeps residuals up to variants: with the groups forgotten,
+staging keeps the sets of residuals wherever expansion is an equivalence,
+in particular beside every $W$ of the theorem,
+\begin{leftdisplay}
+\Res\bigl((Y^\flat + W)_B\bigr) &= \Res\bigl((X + W)_{A \cup B}\bigr),
+\end{leftdisplay}
+and Theorem~\ref{thm:forgetting} counts the classes in each fibre.
+% status: partly Lean: for W free of A, Contraction.SymmetricClass.expansionEquiv,
+% Contraction.SymmetricClass.expansionEquivOr,
+% Contraction.SymmetricClass.residual_expansionClass,
+% Contraction.SymmetricClass.residual_expansionEquivOr,
+% Contraction.autMulEquiv,
+% Contraction.expansionClass_eq_iff_toSymmetricClass_eq, at main 8438f77d,
+% for programmes whose groups are trivial and whose requirements are
+% presented, the groups and the forgotten groups for A in B; by hand:
+% programmes with groups, programmes whose requirements are not presented,
+% the groups and the forgotten groups for other A and B, contexts that are
+% only private and separated, and the sets of residuals, proof in the paper
+
+\emph{Executing part of a plain programme.} Let $P$ and $Q$ be plain
+programmes and $A \subseteq B$ sets of symbols. Under the condition
+\cond{private}, that no literal of $Q$ has its symbol in $A$, $Q$ is free
+of $A$, and the theorem gives $(P_A + Q)_B \simeq (P + Q)_B$, with no
+hypothesis on $P$; with the groups of $P_A$ forgotten, it gives
+$\Res(((P_A)^\flat + Q)_B) = \Res((P + Q)_B)$, and
+Theorem~\ref{thm:forgetting} gives the same counts when
+$\rigpub{A}{B}$ holds for $P$. By the separation part, the equivalence
+holds as soon as $Q$ is separated from $P$ on $A$, that is, when no
+literal of $P$ on $A$ that has a partner in $P$ has one in $Q$: the
+condition \cond{separated} of Section~\ref{sec:plain}.
+% status: partly Lean: with the groups forgotten, under the condition
+% private, Programme.hide_embed_sameClauses,
+% Programme.hide_embed_sameCounts_of_rigidPub,
+% Programme.hide_embed_bijective_withResolvent, at main 8438f77d; by hand:
+% the equivalence with the groups kept, and the condition separated, proof
+% in the paper
+Programmes with the requirements of $X$ and of $W$ at which staging fails
+as soon as (P2) on $A \setminus B$ or separation fails, and a context
+satisfying (P1) alone at which it fails when $A \not\subseteq B$, are in
+the record \cite{StructureRecord}, Chapter ``Refinements and witnesses''.
+With one requirement, $\selr_1 = \selr_2 = \selr$, condition (a) holds and
+only covering can fail: $\Theta$ is an equivalence at every groupoid over
+$\Rk^L$ when $L$ is covering on $A \cap B$, in particular when $\selr$
+contains every type on $A \cap B$, as under completeness; and, in stellar
+resolution, which satisfies \textup{(R)}, only then.
+
+\begin{example}[Executing twice]\label{ex:executing-twice}
+Let
+\begin{leftdisplay}
+X &:= [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d],
+\end{leftdisplay}
+with $\sy a$ and $\sy d$ constants used as terms, and follow the plain
+residual $[\sy a, \sy d]$.
+\begin{itemize}
+\item \emph{On $\sy b$, then on $\sy e$.} Relative to $\Req(X)$, both
+  literals on $\sy b$ are required, so an accepted interaction on $\sy b$
+  that contains $[\sy b^+, \sy b^-, \sy e^+]$ links both at every instance
+  and, being connected, is a cycle $\delta_k$ of $k \ge 1$ instances, the
+  $\sy b^+$ of each linked to the $\sy b^-$ of the next. Its residual is
+  $E_k := [\sy e^+, \dots, \sy e^+]$, with $k$ positions, and its
+  automorphisms are the $k$ rotations, which rotate the positions of $E_k$.
+  The other classes of $X_{\sy b}$ are the single instances of
+  $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$. Every literal on $\sy e$ is
+  required. An interaction over $X_{\sy b}$ on $\sy e$ with the plain
+  residual $[\sy a, \sy d]$ links the two positions of one instance of
+  $\delta_2$ to $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$, in one of two
+  ways; two instances of $\delta_1$ would leave it disconnected. The
+  rotation of $\delta_2$, at that instance, is an isomorphism between the
+  two ways. So $(X_{\sy b})_{\sy e}$ has one class over $[\sy a, \sy d]$;
+  its only automorphism is the identity, which fixes the instances of the
+  two other clauses and hence both positions.
+\item \emph{On $\sy e$, then on $\sy b$.} The classes of $X_{\sy e}$ are
+  $[\sy b^+, \sy b^-, \sy e^+] \lk{\sy e} [\sy e^-, \sy a]$ and
+  $[\sy b^+, \sy b^-, \sy e^+] \lk{\sy e} [\sy e^-, \sy d]$, with residuals
+  $[\sy b^+, \sy b^-, \sy a]$ and $[\sy b^+, \sy b^-, \sy d]$ and trivial
+  groups. Over $[\sy a, \sy d]$, $(X_{\sy e})_{\sy b}$ has one class, the
+  cycle of one instance of each.
+\item \emph{On both at once.} Over $[\sy a, \sy d]$, $X_{\{\sy b, \sy e\}}$
+  has one class: two instances of $[\sy b^+, \sy b^-, \sy e^+]$ in a cycle
+  on $\sy b$, whose two $\sy e^+$ are linked to $[\sy e^-, \sy a]$ and
+  $[\sy e^-, \sy d]$; exchanging the two instances relates the two ways of
+  attaching them. The same count gives one class over
+  $[\sy a, \sy a, \sy d]$ on each of the three routes: the three ways of
+  attaching $[\sy e^-, \sy d]$ to $\delta_3$ are related by its rotations.
+\item \emph{With the groups forgotten.} Let $Y$ be a skeletal presentation
+  of $X_{\sy b}$. The class of $\delta_2$ gives $Y$ the clause
+  $[\sy e^+, \sy e^+]$, whose group exchanges its two positions. In
+  $Y^\flat$ nothing exchanges them, so $(Y^\flat)_{\sy e}$ has two classes
+  over $[\sy a, \sy d]$, as in plain staging (Example~\ref{ex:symmetry}).
+  Likewise it has three over $[\sy a, \sy a, \sy d]$, one for each position
+  of the clause $[\sy e^+, \sy e^+, \sy e^+]$ of $\delta_3$ linked to
+  $[\sy e^-, \sy d]$, where $X_{\{\sy b, \sy e\}}$ has one.
+\end{itemize}
+The first three agree, as Theorem~\ref{thm:staging} and
+Corollary~\ref{cor:laws}(5) say, and Figure~\ref{fig:twice} shows the first
+and the third. Forgetting the groups does not commute with execution, even
+with the labels and the requirement kept. In the other order nothing is
+lost: the classes of $\Int_{\sy e}(X)$ are trees, and executing $\sy e$
+first agrees on counts with executing both, with the groups forgotten or
+not (Theorem~\ref{thm:forgetting}(3)).
+\end{example}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+% Left: the two interactions over X_b, accepted on e.
+\foreach \row/\y/\l/\r in {1/0/a/d, 2/-2.75/d/a} {
+  \node[ts star=2] (r\row) at (0,\y) {$\sy e^+$\nodepart{two}$\sy e^+$};
+  \node[ts block, fit=(r\row)] (rb\row) {};
+  \node[ts star=2, anchor=one north] (rl\row) at
+    ($(r\row.one south)+(-0.9,-0.95)$)
+    {$\sy e^-$\nodepart{two}$\sy \l\vphantom{\sy d}$};
+  \node[ts star=2, anchor=one north] (rr\row) at
+    ($(r\row.two south)+(0.9,-0.95)$)
+    {$\sy e^-$\nodepart{two}$\sy \r\vphantom{\sy d}$};
+  \draw[ts link] (r\row.one south) --
+    node[ts colour, left=1.5pt] {$\sy e$} (rl\row.one north);
+  \draw[ts link] (r\row.two south) --
+    node[ts colour, right=1.5pt] {$\sy e$} (rr\row.one north);
+}
+\node[ts note, anchor=south] at ($(rb1.north)+(0,0.05)$)
+  {residual instance, $\delta_2$};
+\node[ts note, anchor=north] at (0,-4.65) {over $X_{\sy b}$, on $\sy e$};
+% Arrows.
+\draw[ts arrow] (2.1,-1.1) -- node[ts colour, above=1pt] {$\Expand$}
+  (3.9,-1.1);
+\draw[ts arrow] (3.9,-1.6) -- node[ts colour, below=1pt] {$\Collapse$}
+  (2.1,-1.6);
+% Right: the expansion, accepted on {b, e}.
+\node[ts star=3, anchor=west] (u1) at (4.4,-1.0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=3, right=7mm of u1] (u2)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=2, anchor=one north] (ua) at ($(u1.three south)+(0,-1.1)$)
+  {$\sy e^-$\nodepart{two}$\sy a\vphantom{\sy d}$};
+\node[ts star=2, anchor=one north] (ud) at ($(u2.three south)+(0,-1.1)$)
+  {$\sy e^-$\nodepart{two}$\sy d$};
+\draw[ts link] (u1.three south) --
+  node[ts colour, left=1.5pt] {$\sy e$} (ua.one north);
+\draw[ts link] (u2.three south) --
+  node[ts colour, left=1.5pt] {$\sy e$} (ud.one north);
+\draw[ts link] (u1.one north) to[out=90, in=90, looseness=1.0]
+  node[ts colour, above=1pt] {$\sy b$} (u2.two north);
+\draw[ts link] (u1.two north) to[out=90, in=90, looseness=0.9]
+  node[ts colour, above=1pt] {$\sy b$} (u2.one north);
+\node[ts block, fit=(u1)(u2)] (ub) {};
+\node[ts note, anchor=north] at (6.55,-4.65) {over $X$, on
+  $\{\sy b, \sy e\}$};
+\end{tikzpicture}
+\caption{Expansion and collapse on the programme $X$ of
+Example~\ref{ex:executing-twice}. Left: the two interactions over
+$X_{\sy b}$, accepted on $\sy e$, whose upper instance carries the cycle
+$\delta_2$, drawn as its residual $[\sy e^+, \sy e^+]$. The rotation of
+$\delta_2$ at that instance relates them, so they are one class; with the
+group of $\delta_2$ forgotten, an isomorphism keeps the positions of the
+clause, and they are two classes. Right: the expansion of either, accepted
+on $\{\sy b, \sy e\}$; the dashed box holds the two instances of the copy
+of $\delta_2$, which are linked to each other on $\sy b$, and exchanging
+them relates the two ways of attaching $[\sy e^-, \sy a]$ and
+$[\sy e^-, \sy d]$. Collapse cuts along the links on $\sy b$. All have the
+plain residual $[\sy a, \sy d]$.}
+\label{fig:twice}
+\end{figure}
+
+Which programmes can replace each other in every context? The question
+needs a set $H$ of symbols that the contexts do not use, and an
+observation. Section~\ref{sec:context} compares three observations
+(Definition~\ref{def:readings}): the \emph{residuals} $\Res(Y)$ of a
+programme $Y$, the set of its labelled lists $p(y)$ up to variants; its
+\emph{counts}, the number of classes of objects over each labelled list up
+to variants; and its \emph{weights}, the series that sums over its classes
+the groupoid weights $w(y)/|\Aut(y)|$, each at its degree and its labelled
+list.
+
+\begin{definition}[Contextual equivalence]\label{def:ctx-equiv}
+Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
+\begin{enumerate}
+\item $X \cxs{H} Y$ when $\Res((X + W)_{\Sym}) = \Res((Y + W)_{\Sym})$ for
+  every programme $W$ free of $H$. Likewise $X \cxc{H} Y$ when
+  $(X + W)_{\Sym}$ and $(Y + W)_{\Sym}$ have the same counts, refined by
+  degree, and $X \simeq^H_{\mu} Y$ when they have the same weights, for
+  every $W$ free of $H$.
+\item Let $X$ and $Y$ be skeletal presentations with trivial groups.
+  $X \apc Y$ when $\Req(X)$ and $\Req(Y)$ agree off $H$ and at the labels
+  of $X$ and $Y$, and a bijection of their indices that keeps degrees
+  carries each labelled list of $X$ to a variant of the labelled list of
+  $Y$ at the image index. $X \aps Y$ when $\Req(X)$ and $\Req(Y)$ agree off
+  $H$ and at the labels of $X$ and $Y$, and every labelled list of each is
+  a variant of a labelled list of the other.
+\end{enumerate}
+\end{definition}
+
+So $X \cxc{H} Y$ compares the numbers of classes of each degree over each
+residual, and $X \simeq^H_{\mu} Y$ the sums of their groupoid weights,
+against every context that does not use $H$. Counts are compared degree by
+degree, as weights are, so that the degrees, which grade both, are seen by
+both. Through the agreement of the requirements off $H$ (as in
+Definition~\ref{def:pruning}), $\apc$ and $\aps$ depend on $H$. Equivalent
+programmes are contextually equivalent for each observation, $X \apc Y$
+implies $X \cxc{H} Y$ and $X \cxs{H} Y$, and $X \aps Y$ implies
+$X \cxs{H} Y$ (Proposition~\ref{prop:same-clauses}): beside a context free
+of $H$ the two requirements agree at every label that can occur, as in
+Lemma~\ref{lem:pruning}, so one requirement serves both sides. Contexts
+must be free of $H$. For $H = \{\sy c\}$, let $X$ be the programme with no
+clause and the requirement $\{\sy c^-\}$, and $Y := \zs$ the empty
+programme. Then $X \apc Y$, since the two requirements agree off $\sy c$
+and neither programme has a label. Yet the plain programme $[\sy c^-]$,
+which is not free of $H$, separates them: beside $X$ its label $\sy c^-$
+is required, and it lies in no class; beside $Y$ it is not required, and
+it is a class by itself. Contexts are programmes, not only plain ones, so
+that the equivalences are congruences for sums: if $W$ and $W'$ are free of
+$H$, so is $W + W'$.
+
+\paragraph{The requirement of a context.}\label{staging:context-requirement}
+Beyond what its labels require, a context acts through its requirement only
+as a filter. For a programme $W$, let $W^\circ$ be $W$ with the requirement
+$\Req(\labels(W))$, which its labels present. The interactions over
+$X + W$ and over $X + W^\circ$ are the same, and an occurrence required
+beside $W$ and not beside $W^\circ$ has its label in $\Req(W)$. So an
+interaction is accepted on $\Sym$ beside $W$ exactly when it is accepted
+on $\Sym$ beside $W^\circ$ and no label of its residual lies in
+$\Req(W)$, since its unlinked occurrences are those of its residual. The
+classes of $(X + W)_{\Sym}$ are thus those of $(X + W^\circ)_{\Sym}$ whose
+residual has no label in $\Req(W)$, with the same residuals, groups,
+weights and degrees. As $W^\circ$ is free of $H$ when $W$ is, the relations
+of Definition~\ref{def:ctx-equiv}(1) do not change when the contexts are
+restricted to those whose requirement is presented by their labels, or to
+those whose requirement is ground.
+
+\paragraph{The laws.} Sums of programmes are commutative, associative and
+unital up to equivalence, $X + Y \simeq Y + X$,
+$(X + Y) + W \simeq X + (Y + W)$ and $X + \zs \simeq X$, by reindexing the
+objects; we use this without comment.
+
+\begin{corollary}[The laws]\label{cor:laws}
+Let $X$, $Y$ and $W$ be programmes, and $A$, $B$ and $H$ sets of symbols.
+\begin{enumerate}
+\item[\textup{(L1)}] \emph{Staging.} $(X_A)_B \simeq X_{A \cup B}$ and
+  $X_{\emptyset} \simeq X$.
+\item[\textup{(L2)}] \emph{The module law.} If $Y$ is private on $A$
+  relative to $X$, in particular if $Y$ is free of $A$, then
+  $(X + Y)_A \simeq X_A + Y$.
+\item[\textup{(3)}] \emph{Contextual staging.} If $W$ is free of $A$, then
+  $(X_A + W)_B \simeq (X + W)_{A \cup B}$, which is $(X + W)_B$ when
+  $A \subseteq B$.
+\item[\textup{(4)}] \emph{Independent parts.} If $X$ is free of $B$ and
+  $Y$ is free of $A$, then $(X + Y)_{A \cup B} \simeq X_A + Y_B$.
+\item[\textup{(5)}] \emph{Idempotence and commutativity.}
+  $(X_A)_A \simeq X_A$ and $(X_A)_B \simeq (X_B)_A$.
+\item[\textup{(6)}] \emph{Associativity.} If $W$ is free of $A$ and $X$ is
+  free of $B$, then
+  $\bigl((X + Y)_A + W\bigr)_B \simeq \bigl(X + (Y + W)_B\bigr)_A$.
+\item[\textup{(7)}] \emph{Modules.} For a plain module $P$ with private
+  symbols $H$ and a public symbol $f$, $(P_H)_f \simeq P_{H \cup \{f\}}$,
+  and the requirement of both, $\Req(P)$, has as a pruning for
+  $H \cup \{f\}$ the requirement presented by their labels and the public
+  literals of $P$ whose symbol is not $f$.
+\item[\textup{(8)}] \emph{Congruence.} Let $\simeq^H_\bullet$ be any of
+  $\cxs{H}$, $\cxc{H}$ and $\simeq^H_\mu$. If $X \simeq^H_\bullet Y$, then
+  $X + W \simeq^H_\bullet Y + W$ for every $W$ free of $H$, and
+  $X_A \simeq^{H \cup A}_\bullet Y_A$ for every $A$.
+\end{enumerate}
+No rigidity and no finiteness is assumed.
+\end{corollary}
+% status: partly Lean: for programmes whose requirements are presented, with
+% the groups forgotten, on sets, and on counts under rigidity, of (L1), (5), (6)
+% and the sums, Programme.union_comm,
+% Programme.hide_hide_sameClauses,
+% Programme.hide_or_sameClauses_hide_hide,
+% Programme.hide_hide_sameCounts, Programme.compose_assoc_sameClauses,
+% Programme.compose_assoc_sameCounts, Programme.hide_hide_self; for
+% the contextual equivalences read on plain residuals, which forget the labels
+% and are coarser than those of (6) and (8),
+% Programme.ContextEquivE.union, Programme.ContextEquivE.hide_symbol,
+% Programme.compose_assoc_contextEquivE; at main 8438f77d; by hand: the
+% equivalences of the corollary, with labels and groups kept, also for
+% requirements that are not presented, proof in the paper
+
+(L1) and (3) are the staging theorem, (L2) is its case $B = \emptyset$,
+and the other parts follow by combining them with the commutativity of sums
+and with the fact that execution respects equivalence; the congruence (8)
+uses contextual staging beside a context free of $H \cup A$. The proof is
+in Appendix~\ref{staging:app:programmes}. Together with the laws of sums,
+these are the algebra of execution. With the groups forgotten, Lean checks
+them on sets, and on counts under the rigidity of Section~\ref{sec:context}
+(Appendix~\ref{app:mechanisation}). Iterated execution is (L1) applied
+again, and the equivalences compose coherently: by the renamings of
+instances that relate the bracketings of the names of the leaves, the
+executions of programmes form a pseudo-action of the monoid of sets of
+symbols under union (Proposition~\ref{prop:coherence}). So programmes are
+reusable interfaces: execution can be applied in any grouping and any
+order, beside any context that does not use what is executed, without
+changing the groupoid of interactions up to equivalence.
+
+% ---------------------------------------------------------------------------
+\subsection{Multiplicities}\label{sec:multiplicities}
+% ---------------------------------------------------------------------------
+
+What does the two-stage execution compute where the staging theorem does
+not apply? Fix one set of required types $\selr$ for both stages and for
+the direct execution. Condition (a) of Theorem~\ref{thm:staging} then
+holds, and only covering can fail, as for the loop of
+Figure~\ref{staging:fig:loop}: executed twice on $\sy c$ relative to the
+empty requirement, it is formed in the first stage or in the second. A set
+of symbols does not record how often each symbol is executed; a
+multiplicity does, and the stage mark of a free link records the execution
+that formed it (Definition~\ref{def:multiplicities}). In stellar resolution
+$\selr$ is a requirement, and $\Int_{(m, \selr)}(X)$ is
+$\Int_{m,\selr}(X)$.
+
+\begin{theorem}[Staging adds multiplicities]\label{thm:multiplicities}
+Let $\selr$ be a set of types of a contraction system that satisfies
+\textup{(C1)}--\textup{(C4)}, and $m$ and $m'$ multiplicities. For every
+groupoid $X$ over $\Rk$, the groupoid $\Rk$ itself included, over itself by
+the identity and with every weight and degree $1$:
+\begin{enumerate}
+\item Expansion is an equivalence over $\Rk$,
+  \begin{leftdisplay}
+  \Expand \colon \Int_{(m', \selr)}\bigl(\Int_{(m, \selr)}(X)\bigr) \to
+    \Int_{(m + m', \selr)}(X),
+  \end{leftdisplay}
+  with the quasi-inverse collapse, that keeps weights and degrees and is
+  natural in maps $X \to X'$ over $\Rk$. A free link on $f$ formed in the
+  second stage with the stage mark $c'$ gets the stage mark $m_f + c'$.
+\item $\iota_X \colon X \to \Int_{(0, \selr)}(X)$ is an equivalence over
+  $\Rk$, natural in $X$, that keeps weights and degrees.
+\item The equivalences of (1) and (2) are coherent, by the renamings of
+  instances of Proposition~\ref{prop:coherence}. So
+  $m \mapsto \Int_{(m, \selr)}$ is a pseudo-action of the monoid
+  $(\mathbb{N}^{\Sym}, +, 0)$ on groupoids over $\Rk$.
+\item In particular, executions with one requirement commute and add up:
+  \begin{leftdisplay}
+  \Int_{(B, \selr)}\bigl(\Int_{(A, \selr)}(X)\bigr) \simeq
+    \Int_{(1_A + 1_B, \selr)}(X) \simeq
+    \Int_{(A, \selr)}\bigl(\Int_{(B, \selr)}(X)\bigr)
+  \end{leftdisplay}
+  for all sets of symbols $A$ and $B$, and $n$ executions on $A$ are one
+  execution with the multiplicity $n 1_A$. Let $\fr(\Delta)$ be the set of
+  the free links on $A \cap B$ of an object $\Delta$ of
+  $\Int_{(A \cup B, \selr)}(X)$, and $\mathcal{T}(X)$ the groupoid of the
+  pairs $(\Delta, \Lambda)$ with $\Lambda \subseteq \fr(\Delta)$, whose
+  morphisms $(\Delta, \Lambda) \to (\Delta', \Lambda')$ are the morphisms
+  $\Delta \to \Delta'$ that carry $\Lambda$ onto $\Lambda'$, over $\Rk$ by
+  the residual of $\Delta$ and with its weight and degree. Then
+  $\Int_{(B, \selr)}(\Int_{(A, \selr)}(X)) \simeq \mathcal{T}(X)$ over
+  $\Rk$, naturally in $X$, keeping weights and degrees, and $\Lambda$ is
+  the set of the links on $A \cap B$ formed in the second stage.
+\end{enumerate}
+No covering condition is assumed. In stellar resolution,
+$\Int_{m',\selr}(\Int_{m,\selr}(X)) \simeq \Int_{m+m',\selr}(X)$ for every
+requirement $\selr$ and every groupoid $X$ over $\Rc$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:selection-monoid}(3),
+$(m, \selr) \cdot (m', \selr) = (m + m', \selr)$, so (1) is
+Theorem~\ref{thm:marked-stage} for these selections; an outer pair
+$\lambda$ on $f$ gets the marks $\selm(\lambda) + c'(\lambda)$, and
+$\selm(\lambda) = m_f$ when $\lambda$ is free. (2) is
+Lemma~\ref{staging:lem:lone}, as $(0, \selr) = (0, \emptyset)$. (3) is
+Proposition~\ref{prop:coherence} for the selections $(m, \selr)$, which
+compose as their multiplicities add. The first part of (4) follows from
+(1), since $1_A + 1_B = 1_B + 1_A$ and $(A, \selr) = (1_A, \selr)$, and by
+induction on $n$, with (2) for $n = 0$. For $1_A + 1_B$, a free link on
+$A \cap B$ has the stage mark $1$ or $2$, and every other link the mark
+$1$; so $(\Delta, c) \mapsto (\Delta, c^{-1}(2))$ is an isomorphism over
+$\Rk$, with the identity bijections on residuals, from
+$\Int_{(1_A + 1_B, \selr)}(X)$ onto $\mathcal{T}(X)$, natural in $X$, and
+(1) gives the last part: in an expansion, the links marked $2$ are the free
+links on $A \cap B$ formed in the second stage, with the marks $1 + 1$. The
+stellar form is Lemma~\ref{staging:lem:stellar-reading}.
+\end{proof}
+
+So staging always composes once executions are indexed by multiplicities,
+and with one requirement it commutes, whether or not the labels are
+covering. \emph{Forgetting stage marks},
+$U_m := U_{(m, \selr)} \colon \Int_{(m, \selr)}(X) \to
+\Int_{(|m|, \selr)}(X)$, is faithful and surjective on objects; it is an
+isomorphism exactly when no object of $\Int_{(|m|, \selr)}(X)$ has a free
+link on a symbol $f$ with $m_f \ge 2$; and the map $\Theta$ of
+Theorem~\ref{thm:staging} with $\selr_1 = \selr_2 = \selr$ is
+$U_{1_A + 1_B} \circ \Expand$, so that sets of symbols act laxly, by the
+pseudo-action of multiplicities followed by forgetting stage marks
+(Corollary~\ref{cor:forgetting-colours}). The loop of
+Figure~\ref{staging:fig:loop}, marked $1$ or $2$, is the witness that $U_m$
+is not full. Where the requirement contains what the labels require, as
+for a programme executed relative to its own requirement, or contains every
+literal, as under completeness, every link is forced and every $U_m$ is an
+isomorphism; Theorem~\ref{thm:multiplicities} then reduces to the staging
+of sets of symbols. It says something new where the requirement is a fixed
+parameter and the input any groupoid over $\Rk$, as for the polynomial
+functors of Section~\ref{sec:polynomial}.
+
+Multiplicities are natural numbers, not elements of a ring, and not only
+because marks are counted: Lemma~\ref{lem:selection-monoid}(3) uses
+$|m + m'| = |m| \cup |m'|$, which fails as soon as values can cancel. Let
+$K := [\sy c^+, \sy c^-]$, labelled by itself, with $\sy c^+$ required.
+After a stage with the multiplicity $1$ on $\sy c$, no residual has a
+position of type $\sy c^+$ (Lemma~\ref{lem:inert}), and a later stage,
+which links positions or leaves them, cannot bring one back; a stage with
+the multiplicity $0$ keeps the class of $K$. So stages with the
+multiplicities $1$ and $-1$ on $\sy c$ could not compose to the execution
+with their sum $0$, however a negative number of marks were read. \compII\
+proves the same law for weights, in its Theorem ``Staging adds
+multiplicities'', and its Theorem ``Contraction flow'' adds parameters in a
+field when nothing is required. How many classes a two-stage execution has,
+when a two-stage execution of an object is unique, when executing twice on
+the same symbols is executing once, and which axioms each result uses, with
+a system that fails each, are in the record \cite{StructureRecord},
+Chapter ``Refinements and witnesses''.
+
+\paragraph{What was learned.} Staging rests on four properties of
+contraction: it keeps types, it is natural, it is local, and it can be
+done in stages. From them alone, executing in two stages is always one
+execution, of the composite selection, whose marks record which stage
+formed each link (Theorem~\ref{thm:marked-stage}). Whether the composite
+selection is that of $A \cup B$ is a question about requirements, with an
+exact answer: conditions (a) and (b) suffice, and with realisation each is
+needed (Theorem~\ref{thm:staging}). A programme meets both through its
+representation invariant, beside every context private on the symbols
+executed only first and separated on those executed twice; so execution of
+programmes stages exactly, keeping whole groupoids, their classes and their
+automorphism groups. With a fixed requirement, a set of symbols forgets how
+often each symbol is executed, and a multiplicity remembers it: staging
+adds multiplicities, with no condition, and the stage marks of the free
+links are exactly what the sets forget. Expansion and collapse never
+inspect the groupoid they act on. Is execution itself one construction,
+applied to every groupoid alike?
