@@ -1216,8 +1216,16 @@ all tight, such as a focus that accepts one, two or three scalars, all
 multiples $\lambda\emptyconf$ with $0 < \lambda < \infty$, as a sequent
 without exponentials has a uniform point there that is the series of no
 proof (Remark~\ref{cfg:rem-mll-unit} and Theorem~\ref{cfg:thm-crossed}),
-nor at the empty focus (Proposition~\ref{cfg:prop-imll-units}(5)); at the
-other foci the question is open. Do \intv\ or \tgt\ types
+nor at the empty focus (Proposition~\ref{cfg:prop-imll-units}(5)). In
+both cases the series is that of no proof of intuitionistic MELL with
+units either, even with cuts on formulas with exponentials: the series
+of every such proof is a uniform point at every focus
+(Subsection~\ref{cfg:generic}), while the series of the crossed linking
+is not one at the empty focus and the mean of
+Proposition~\ref{cfg:prop-imll-units}(5) is not one at
+$\eqto{\emptyconf}$ (Appendices~\ref{cfg:app-mll-unit}
+and~\ref{cfg:app-imll-units}). At the other foci the question is
+open. Do \intv\ or \tgt\ types
 characterise the proofs of multiplicative linear logic at
 $\widetilde{\foc_+}$, $\widetilde{\Fpow}$ or $\widetilde{\Frec}$, and do
 \tgt\ types exclude Gustave's function at some focus, such as
@@ -1240,19 +1248,24 @@ linear logic with units are not all series of proofs
 every linking whose series is a uniform point the linking of a cut-free
 proof? Is every uniform convex combination of series of linkings one of
 series of linkings of cut-free proofs? The second implies the first,
-and by Proposition~\ref{cfg:prop-imll-units}(4) it asks whether no
-convex combination of series of linkings of no cut-free proof is
-uniform. Two linkings of no cut-free proof are known not to give uniform
+since on every sequent a combination of series of linkings determines
+its coefficients (the first step of the proof of
+Proposition~\ref{cfg:prop-imll-units}(4)); on a sequent $\Gamma \vdash
+\unitp$, by Proposition~\ref{cfg:prop-imll-units}(4), the second asks
+whether no convex combination of series of linkings of no cut-free
+proof is uniform. Two linkings of no cut-free proof are known not to give uniform
 points there: the crossed linking of Remark~\ref{cfg:rem-mll-unit} and
 the linking of Proposition~\ref{cfg:prop-imll-units}(6). Among the foci
 that accept finitely many multiples $\lambda\emptyconf$ with $0 < \lambda
 < \infty$, and nothing else, Theorem~\ref{cfg:thm-crossed} decides where
-the crossed linking is a uniform point; at foci that accept infinitely
-many, it is open. At the focus that accepts exactly $\emptyconf$ and
+the crossed linking is a uniform point; at the other nonempty foci,
+among them those that accept infinitely many such multiples, $\zs$ or an
+infinite multiple of $\emptyconf$, it is open. At the focus that accepts exactly $\emptyconf$ and
 $2\emptyconf$, the crossed linking is a uniform point and the linking of
 a cut-free proof with both mix rules, although no reading of the binary
 mix rule is sound there (Theorem~\ref{cfg:thm-sound}(4)). Is every
 linking whose series is a uniform point there the linking of a cut-free
 proof with both mix rules, that is, by Lemma~\ref{cfg:lem-mix-units}, a
-mix net once the units are erased? The converse fails
+mix net once the units are erased, or a linking of a sequent that the
+erasure of the units empties? The converse fails
 (Remark~\ref{cfg:rem-mll-unit}).
