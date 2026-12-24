@@ -332,8 +332,11 @@ def markedMap : MapOver (marked h2 σ X) (marked h2 σ Y) where
         (Y.p.map (F.G.map g.base)).toEquiv (F.pos z.y r.1)
       rw [F.pos_naturality]
 
+/-- `E_σ(G, a)` keeps weights and degrees when `(G, a)` does (Paper I, Lemma 4.11(2)). -/
 theorem markedMap_keeps (hF : F.Keeps) : (markedMap h2 σ F).Keeps := fun z => hF z.y
 
+/-- The natural isomorphism of `E_σ(G, a)` at `(y, N, c)` is the restriction of `a_y` to
+`S_y \ ⋃ N`. -/
 theorem markedMap_pos (z : K.Marked σ X) (r : Unmatched z.N) :
     ((markedMap h2 σ F).pos z r).1 = F.pos z.y r.1 := rfl
 
@@ -374,8 +377,11 @@ def unit : MapOver Y (marked h2 1 Y) where
       (Unmatched.emptyEquiv _) rfl)
     fun _ => ContractionSystem.hom_ext <| Equiv.ext fun _ => rfl
 
+/-- `η_Y` keeps weights and degrees. -/
 theorem unit_keeps : (unit h2 h4 Y).Keeps := fun _ => ⟨rfl, rfl⟩
 
+/-- The natural isomorphism of `η_Y` is the canonical bijection `S_y = S_y \ ⋃ ∅`: Paper I's
+`res ∘ η_Y = p`. -/
 theorem unit_pos (z : Y.Obj) (r : (Y.p.obj z).S) : ((unit h2 h4 Y).pos z r).1 = r := rfl
 
 /-- `η_Y` is bijective on objects: an object of `E_{(0, ∅)}(Y)` has no pair, since no pair has a
@@ -390,9 +396,11 @@ theorem unit_bijective : Function.Bijective (unit h2 h4 Y).G.obj := by
   refine Marked.ext rfl (heq_of_eq hN.symm) (heq_of_eq (funext fun t => ?_))
   exact (w.eq_zero t (by rw [hN]; exact Finset.notMem_empty _)).symm
 
+/-- `η_Y` is full. -/
 instance unit_full : (unit h2 h4 Y).G.Full :=
   ⟨fun {_ _} f => ⟨f.base, Marked.hom_ext rfl⟩⟩
 
+/-- `η_Y` is faithful. -/
 instance unit_faithful : (unit h2 h4 Y).G.Faithful :=
   ⟨fun h => congrArg Marked.Hom.base h⟩
 

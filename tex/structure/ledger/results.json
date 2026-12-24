@@ -1932,7 +1932,7 @@
     {
      "name": "Contraction.ContractionSystem.markedMap_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 335
+     "line": 336
     }
    ],
    "proofs": [
@@ -2012,7 +2012,7 @@
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "Lean",
-   "status": "Lean (1) Contraction.ContractionSystem.merge, Contraction.ContractionSystem.merge_bijective, Contraction.ContractionSystem.merge_full, Contraction.ContractionSystem.merge_faithful, Contraction.ContractionSystem.merge_pos, Contraction.ContractionSystem.merge_keeps, Contraction.ContractionSystem.merge_naturality, Contraction.ContractionSystem.merge_naturality_pos; (2) Contraction.ContractionSystem.unit, Contraction.ContractionSystem.unit_bijective, Contraction.ContractionSystem.unit_full, Contraction.ContractionSystem.unit_faithful, Contraction.ContractionSystem.unit_pos; (3) Contraction.ContractionSystem.merge_assoc, Contraction.ContractionSystem.merge_unit_left, Contraction.ContractionSystem.merge_unit_right, at main 5a68ddc7. There the positions outside a matching form a subtype, so the equalities of residual positions are the canonical bijections that fix every position; an isomorphism of groupoids is a functor bijective on objects, full and faithful; selections give marks to every pair of types, read only on the complementary pairs; and the equations of (3) are heterogeneous, as the targets are groupoids of selections that the monoid laws make equal",
+   "status": "Lean (1) Contraction.ContractionSystem.merge, Contraction.ContractionSystem.merge_bijective, Contraction.ContractionSystem.merge_full, Contraction.ContractionSystem.merge_faithful, Contraction.ContractionSystem.merge_pos, Contraction.ContractionSystem.merge_keeps, Contraction.ContractionSystem.merge_naturality, Contraction.ContractionSystem.merge_naturality_pos; (2) Contraction.ContractionSystem.unit, Contraction.ContractionSystem.unit_bijective, Contraction.ContractionSystem.unit_full, Contraction.ContractionSystem.unit_faithful, Contraction.ContractionSystem.unit_pos; (3) Contraction.ContractionSystem.merge_assoc, Contraction.ContractionSystem.merge_unit_left, Contraction.ContractionSystem.merge_unit_right, at main 5a68ddc7. There the positions outside a matching form a subtype, so the equalities of residual positions are the canonical bijections that fix every position; an isomorphism of groupoids is a functor bijective on objects, full and faithful; selections give marks to every pair of types, read only on the complementary pairs; and the equations of (3) are heterogeneous, as their targets are the groupoids E_τ(Y) for selections τ that the monoid laws make equal, such as (σ1σ2)σ3 and σ1(σ2σ3)",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.merge",
@@ -2057,27 +2057,27 @@
     {
      "name": "Contraction.ContractionSystem.unit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 370
+     "line": 373
     },
     {
      "name": "Contraction.ContractionSystem.unit_bijective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 383
+     "line": 389
     },
     {
      "name": "Contraction.ContractionSystem.unit_full",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 393
+     "line": 400
     },
     {
      "name": "Contraction.ContractionSystem.unit_faithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 396
+     "line": 404
     },
     {
      "name": "Contraction.ContractionSystem.unit_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 379
+     "line": 385
     },
     {
      "name": "Contraction.ContractionSystem.merge_assoc",
@@ -2098,8 +2098,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 659,
-     "end_line": 701
+     "line": 660,
+     "end_line": 702
     }
    ],
    "cites": [],
@@ -2121,8 +2121,8 @@
    "title": "Families",
    "label": "thm:families",
    "file": "sections/s4-staging.tex",
-   "line": 708,
-   "end_line": 733,
+   "line": 709,
+   "end_line": 734,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "by hand",
@@ -2131,8 +2131,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 736,
-     "end_line": 759
+     "line": 737,
+     "end_line": 760
     },
     {
      "file": "sections/app-proofs-staging.tex",
@@ -2163,8 +2163,8 @@
    "title": "Gluing",
    "label": "def:gluing",
    "file": "sections/s4-staging.tex",
-   "line": 773,
-   "end_line": 793,
+   "line": 774,
+   "end_line": 794,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "none",
@@ -2190,8 +2190,8 @@
    "title": "Solving in stages",
    "label": "lem:stages",
    "file": "sections/s4-staging.tex",
-   "line": 799,
-   "end_line": 817,
+   "line": 800,
+   "end_line": 818,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "by hand",
@@ -2200,8 +2200,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 820,
-     "end_line": 845
+     "line": 821,
+     "end_line": 846
     }
    ],
    "cites": [
@@ -2225,8 +2225,8 @@
    "title": "Expansion and collapse",
    "label": "def:expand",
    "file": "sections/s4-staging.tex",
-   "line": 860,
-   "end_line": 888,
+   "line": 861,
+   "end_line": 889,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "none",
@@ -2249,8 +2249,8 @@
    "title": "Two stages are one marked stage",
    "label": "thm:marked-stage",
    "file": "sections/s4-staging.tex",
-   "line": 890,
-   "end_line": 917,
+   "line": 891,
+   "end_line": 918,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "by hand",
@@ -2259,8 +2259,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 920,
-     "end_line": 947
+     "line": 921,
+     "end_line": 948
     },
     {
      "file": "sections/app-proofs-staging.tex",
@@ -2296,8 +2296,8 @@
    "title": "Lone instances",
    "label": "staging:lem:lone",
    "file": "sections/s4-staging.tex",
-   "line": 958,
-   "end_line": 975,
+   "line": 959,
+   "end_line": 976,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "by hand",
@@ -2306,8 +2306,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 978,
-     "end_line": 988
+     "line": 979,
+     "end_line": 989
     }
    ],
    "cites": [],
@@ -2332,8 +2332,8 @@
    "title": "Comparing selections",
    "label": "staging:prop:compare",
    "file": "sections/s4-staging.tex",
-   "line": 1011,
-   "end_line": 1045,
+   "line": 1012,
+   "end_line": 1046,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "by hand",
@@ -2372,8 +2372,8 @@
    "title": "Modules and contexts",
    "label": "def:contexts",
    "file": "sections/s4-staging.tex",
-   "line": 1075,
-   "end_line": 1086,
+   "line": 1076,
+   "end_line": 1087,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -2396,8 +2396,8 @@
    "title": "Inert survivors",
    "label": "lem:inert",
    "file": "sections/s4-staging.tex",
-   "line": 1124,
-   "end_line": 1132,
+   "line": 1125,
+   "end_line": 1133,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2406,8 +2406,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1135,
-     "end_line": 1142
+     "line": 1136,
+     "end_line": 1143
     }
    ],
    "cites": [
@@ -2431,8 +2431,8 @@
    "title": "Sums",
    "label": "cor:sums",
    "file": "sections/s4-staging.tex",
-   "line": 1179,
-   "end_line": 1193,
+   "line": 1180,
+   "end_line": 1194,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2441,8 +2441,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1196,
-     "end_line": 1208
+     "line": 1197,
+     "end_line": 1209
     }
    ],
    "cites": [
@@ -2466,8 +2466,8 @@
    "title": "The staging theorem",
    "label": "thm:staging",
    "file": "sections/s4-staging.tex",
-   "line": 1227,
-   "end_line": 1277,
+   "line": 1228,
+   "end_line": 1278,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -2547,8 +2547,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1299,
-     "end_line": 1365
+     "line": 1300,
+     "end_line": 1366
     }
    ],
    "cites": [
@@ -2589,8 +2589,8 @@
    "title": "Privacy",
    "label": "prop:privacy",
    "file": "sections/s4-staging.tex",
-   "line": 1388,
-   "end_line": 1425,
+   "line": 1389,
+   "end_line": 1426,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2599,8 +2599,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1428,
-     "end_line": 1461
+     "line": 1429,
+     "end_line": 1462
     }
    ],
    "cites": [
@@ -2624,8 +2624,8 @@
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s4-staging.tex",
-   "line": 1473,
-   "end_line": 1489,
+   "line": 1474,
+   "end_line": 1490,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2634,8 +2634,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1492,
-     "end_line": 1505
+     "line": 1493,
+     "end_line": 1506
     }
    ],
    "cites": [
@@ -2668,8 +2668,8 @@
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/s4-staging.tex",
-   "line": 1513,
-   "end_line": 1541,
+   "line": 1514,
+   "end_line": 1542,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2706,8 +2706,8 @@
    "title": "One execution, with the groups of its classes",
    "label": "cor:one-execution",
    "file": "sections/s4-staging.tex",
-   "line": 1563,
-   "end_line": 1581,
+   "line": 1564,
+   "end_line": 1582,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -2747,8 +2747,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1593,
-     "end_line": 1613
+     "line": 1594,
+     "end_line": 1614
     }
    ],
    "cites": [
@@ -2769,8 +2769,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s4-staging.tex",
-   "line": 1622,
-   "end_line": 1666,
+   "line": 1623,
+   "end_line": 1667,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -2799,8 +2799,8 @@
    "title": "Staging on sets",
    "label": "cor:sets",
    "file": "sections/s4-staging.tex",
-   "line": 1744,
-   "end_line": 1759,
+   "line": 1745,
+   "end_line": 1760,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -2845,8 +2845,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1771,
-     "end_line": 1780
+     "line": 1772,
+     "end_line": 1781
     }
    ],
    "cites": [
@@ -2869,8 +2869,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s4-staging.tex",
-   "line": 1790,
-   "end_line": 1807,
+   "line": 1791,
+   "end_line": 1808,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -2893,8 +2893,8 @@
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/s4-staging.tex",
-   "line": 1817,
-   "end_line": 1825,
+   "line": 1818,
+   "end_line": 1826,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2933,8 +2933,8 @@
    "title": "The algebra of execution",
    "label": "thm:algebra",
    "file": "sections/s4-staging.tex",
-   "line": 1862,
-   "end_line": 1886,
+   "line": 1863,
+   "end_line": 1887,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -2994,8 +2994,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1901,
-     "end_line": 1929
+     "line": 1902,
+     "end_line": 1930
     }
    ],
    "cites": [
@@ -3026,8 +3026,8 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s4-staging.tex",
-   "line": 1965,
-   "end_line": 1998,
+   "line": 1966,
+   "end_line": 1999,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3036,8 +3036,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2001,
-     "end_line": 2012
+     "line": 2002,
+     "end_line": 2013
     }
    ],
    "cites": [
@@ -3070,8 +3070,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/s4-staging.tex",
-   "line": 2027,
-   "end_line": 2052,
+   "line": 2028,
+   "end_line": 2053,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3080,8 +3080,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2055,
-     "end_line": 2067
+     "line": 2056,
+     "end_line": 2068
     }
    ],
    "cites": [
@@ -3113,8 +3113,8 @@
    "title": "Counting stages",
    "label": "cor:counting-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2085,
-   "end_line": 2113,
+   "line": 2086,
+   "end_line": 2114,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3150,8 +3150,8 @@
    "title": "Two stages",
    "label": "cor:two-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2126,
-   "end_line": 2145,
+   "line": 2127,
+   "end_line": 2146,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3160,8 +3160,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2148,
-     "end_line": 2156
+     "line": 2149,
+     "end_line": 2157
     }
    ],
    "cites": [
@@ -3185,8 +3185,8 @@
    "title": "Exactness",
    "label": "thm:exactness",
    "file": "sections/s4-staging.tex",
-   "line": 2162,
-   "end_line": 2176,
+   "line": 2163,
+   "end_line": 2177,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3195,8 +3195,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2179,
-     "end_line": 2188
+     "line": 2180,
+     "end_line": 2189
     }
    ],
    "cites": [
@@ -3222,8 +3222,8 @@
    "title": "Unique factorisation",
    "label": "cor:factorisation",
    "file": "sections/s4-staging.tex",
-   "line": 2201,
-   "end_line": 2224,
+   "line": 2202,
+   "end_line": 2225,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3257,8 +3257,8 @@
    "title": "Idempotence",
    "label": "thm:idempotence",
    "file": "sections/s4-staging.tex",
-   "line": 2247,
-   "end_line": 2279,
+   "line": 2248,
+   "end_line": 2280,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3294,8 +3294,8 @@
    "title": "Where multiplicities matter",
    "label": "rem:multiplicity-scope",
    "file": "sections/s4-staging.tex",
-   "line": 2303,
-   "end_line": 2341,
+   "line": 2304,
+   "end_line": 2342,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "none",
@@ -3328,8 +3328,8 @@
    "title": "Each property is needed",
    "label": "prop:staging-witnesses",
    "file": "sections/s4-staging.tex",
-   "line": 2419,
-   "end_line": 2520,
+   "line": 2420,
+   "end_line": 2521,
    "section": "4.6",
    "section_title": "What staging uses",
    "status_class": "by hand",
@@ -11839,8 +11839,8 @@
   },
   {
    "file": "sections/s4-staging.tex",
-   "line": 1163,
-   "end_line": 1165,
+   "line": 1164,
+   "end_line": 1166,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
