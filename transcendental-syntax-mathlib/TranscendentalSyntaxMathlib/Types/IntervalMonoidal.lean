@@ -7,9 +7,9 @@ Paper III (Logic) at main 0e8f3800, Theorem 4.11(3) (LOG-038): over a symmetric 
 category with a focus on the scalars, the interval types and the tight types form
 star-autonomous categories, with the interval tensor `A ⊗ B := clp(A ⊗s B)`, its unit
 `1 := (I, pol(q), q)`, the internal hom `clt(A ⊸ B)`, Paper III's `A* ⅋ B`, and the dualising
-object `⊥ := (I, q, pol(q))`, Paper III's `1⁻ = (1⁺)*`, when the unit of the category is
-dualising; the inclusion `ι` of the tight types into the interval types and the forgetful
-functors preserve the structure. Star-autonomy is Barr's formulation
+object `⊥ := (I, q, pol(q))`, Paper III's `1⁻ = (1⁺)*`, defined here without duals, when the
+unit of the category is dualising; the inclusion `ι` of the tight types into the interval types
+and the forgetful functors preserve the structure. Star-autonomy is Barr's formulation
 (`Types/StarAutonomous.lean`).
 
 The two categories are treated at once, as the full subcategories of slack types for a property

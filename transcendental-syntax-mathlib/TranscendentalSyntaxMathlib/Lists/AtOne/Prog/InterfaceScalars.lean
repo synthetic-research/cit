@@ -14,9 +14,11 @@ read in `Sym` as series, through `InterfaceProg.scalarEquiv`, `InterfaceProg.hom
   `InterfaceProg.scalarEquiv_id`); it is zero-sum-free (`InterfaceProg.comp_eq_id_iff`) and
   nontrivial (`InterfaceProg.scalar_emptyConfiguration_ne_id`);
 * (2) `s_∞` is absorbing (`InterfaceProg.comp_scalarInfinity`);
-* (3) the action `f ↦ f + s` on every hom-set (`InterfaceProg.addScalar`) adds the series of
-  `s` to that of `f`, read in `Sym` along any placement of the two interfaces, on copies when
-  they have a common symbol (`InterfaceProg.toSym_addScalar`), and commutes with composition
+* (3) the action `f ↦ f + s` on every hom-set (`InterfaceProg.addScalar`) is an action of the
+  monoid of scalars, `f + 0 = f` and `(f + s) + t = f + (s + t)` (`InterfaceProg.addScalar_id`,
+  `InterfaceProg.addScalar_addScalar`); it adds the series of `s` to that of `f`, read in `Sym`
+  along any placement of the two interfaces, on copies when they have a common symbol
+  (`InterfaceProg.toSym_addScalar`), and commutes with composition
   (`InterfaceProg.addScalar_comp`, `InterfaceProg.comp_addScalar`): it is the action of Prog of
   the calculus (`Contraction.Logic.Prog.Hom.addScalar`), whose morphisms are placed on disjoint
   copies of their interfaces, with the scalar carried by the wires between the unit and the
@@ -99,14 +101,26 @@ theorem comp_scalarInfinity (s : (empty : InterfaceProg Sym) ⟶ empty) :
 
 /-! ## The action of the scalars and the vacuum -/
 
-theorem liesOn_zero (H : Set (TranscendentalSyntax.Sign × Sym)) : (0 : Series Sym).LiesOn H :=
-  fun _ hE => absurd rfl hE
-
 /-- A scalar of Paper III's `Prog` as a scalar of Prog of the calculus, through the wires between
 the unit and the empty interface. -/
 noncomputable def calculusScalar (s : (empty : InterfaceProg Sym) ⟶ empty) :
     (Prog.unit : CalculusProg Sym) ⟶ Prog.unit :=
   Prog.wires Interface.emptyRelabelling ≫ s.hom ≫ Prog.wires Interface.emptyRelabelling.symm
+
+/-- The scalar `0 = id_I` is the identity scalar of Prog of the calculus. -/
+theorem calculusScalar_id : calculusScalar (𝟙 (empty : InterfaceProg Sym)) = 𝟙 Prog.unit := by
+  rw [calculusScalar, InducedCategory.id_hom, Category.id_comp]
+  exact (Prog.wiresIso Interface.emptyRelabelling).hom_inv_id
+
+/-- The sum `s + t` of two scalars, their composite `s ≫ t`, is their composite in Prog of the
+calculus. -/
+theorem calculusScalar_comp (s t : (empty : InterfaceProg Sym) ⟶ empty) :
+    calculusScalar (s ≫ t) = calculusScalar s ≫ calculusScalar t := by
+  have h : ∀ g : (Interface.empty : Interface Sym).toProg ⟶ Prog.unit,
+      Prog.wires Interface.emptyRelabelling.symm ≫ Prog.wires Interface.emptyRelabelling ≫ g =
+        g :=
+    fun g => (Prog.wiresIso Interface.emptyRelabelling).inv_hom_id_assoc g
+  simp only [calculusScalar, InducedCategory.comp_hom, Category.assoc, h]
 
 /-- **The action of the scalars on a hom-set** (Paper III at main 0e8f3800, Lemma 2.14(3),
 LOG-013): `f ↦ f + s`, for any interfaces `R` and `S`, the action of Prog of the calculus. -/
@@ -132,6 +146,22 @@ theorem toSym_addScalar {R S : InterfaceProg Sym} (i : R.symbols ⊕ S.symbols �
   refine (ExecutionRules.relabel_relabel _ _ _).trans
     (ExecutionRules.relabel_congr (fun a => ?_) _)
   rcases a with a | a <;> exact (Finset.notMem_empty _ a.2).elim
+
+/-- **The scalar `0` acts trivially** (Paper III at main 0e8f3800, Lemma 2.14(3), LOG-013):
+`f + 0 = f`, with `0 = id_I` the scalar of the empty series (`scalarEquiv_id`). -/
+theorem addScalar_id {R S : InterfaceProg Sym} (f : R ⟶ S) :
+    addScalar f (𝟙 (empty : InterfaceProg Sym)) = f :=
+  InducedCategory.hom_ext
+    ((congrArg f.hom.addScalar calculusScalar_id).trans (Prog.Hom.addScalar_id f.hom))
+
+/-- **The action is an action** (Paper III at main 0e8f3800, Lemma 2.14(3), LOG-013):
+`(f + s) + t = f + (s + t)`, with `s + t = s ≫ t` the sum of the scalars
+(`scalarEquiv_comp`). -/
+theorem addScalar_addScalar {R S : InterfaceProg Sym} (f : R ⟶ S)
+    (s t : (empty : InterfaceProg Sym) ⟶ empty) :
+    addScalar (addScalar f s) t = addScalar f (s ≫ t) :=
+  InducedCategory.hom_ext ((Prog.Hom.addScalar_addScalar f.hom _ _).trans
+    (congrArg f.hom.addScalar (calculusScalar_comp s t).symm))
 
 /-- **Composition commutes with the action, on the left** (Paper III at main 0e8f3800, Lemma
 2.14(3), LOG-013): `g ∘ (f + s) = (g ∘ f) + s`, for any interfaces. -/
@@ -173,11 +203,11 @@ theorem _root_.Contraction.AtOne.Interface.image_snd_signed (T : Interface Sym) 
 
 /-- The empty series, as the morphism `0 : I → R`. -/
 noncomputable def zeroPoint (R : InterfaceProg Sym) : (empty : InterfaceProg Sym) ⟶ R :=
-  (homEquiv empty R (Interface.disjoint_empty_left R)).symm ⟨0, liesOn_zero _⟩
+  (homEquiv empty R (Interface.disjoint_empty_left R)).symm ⟨0, Series.liesOn_zero _⟩
 
 /-- The empty series, as the morphism `0 : R → I`. -/
 noncomputable def zeroTest (R : InterfaceProg Sym) : R ⟶ (empty : InterfaceProg Sym) :=
-  (homEquiv R empty (Interface.disjoint_empty_right R)).symm ⟨0, liesOn_zero _⟩
+  (homEquiv R empty (Interface.disjoint_empty_right R)).symm ⟨0, Series.liesOn_zero _⟩
 
 theorem toSym_zeroPoint (R : InterfaceProg Sym) :
     toSym (Interface.place empty R (Interface.disjoint_empty_left R)) (zeroPoint R) = 0 := by
@@ -332,8 +362,9 @@ theorem scalarEquiv_dim_empty : (scalarEquiv (dim (empty : InterfaceProg Sym))).
 /-- **Lemma 2.14 for Paper III's own `Prog`** (Paper III at main 0e8f3800, LOG-013), with its
 scalars and morphisms read in `Sym` as series: (1) the scalars compose by addition, with
 `id_I = 0`, they commute, and their monoid is zero-sum-free and nontrivial; (2) `s_∞` is
-absorbing; (3) on every hom-set, the action `f ↦ f + s` adds the series of `s`, read along any
-placement of the two interfaces, on copies when they have a common symbol, and it commutes with
+absorbing; (3) on every hom-set, the action `f ↦ f + s` is an action of the monoid of scalars,
+`f + 0 = f` and `(f + s) + t = f + (s + t)`, it adds the series of `s`, read along any placement
+of the two interfaces, on copies when they have a common symbol, and it commutes with
 composition on both sides; (4) the vacuum, `x ∘ 0 = lfree(x)` and
 `0 ∘ u = lfree(u)`, with `0` the empty series, and `x ∘ (0 + s) = lfree(x) + s`; (5)
 `dim R = ∞ · ∅` for `R ≠ I`, and `dim I = 0`. -/
@@ -348,8 +379,10 @@ theorem scalars :
         𝟙 (empty : InterfaceProg Sym)) ∧
     (∀ s : (empty : InterfaceProg Sym) ⟶ empty, s ≫ scalarInfinity = scalarInfinity) ∧
     (∀ (R S Q : InterfaceProg Sym) (i : R.symbols ⊕ S.symbols ↪ Sym)
-        (f : R ⟶ S) (g : S ⟶ Q) (s : (empty : InterfaceProg Sym) ⟶ empty),
+        (f : R ⟶ S) (g : S ⟶ Q) (s t : (empty : InterfaceProg Sym) ⟶ empty),
         toSym i (addScalar f s) = toSym i f + (scalarEquiv s).1 ∧
+        addScalar f (𝟙 empty) = f ∧
+        addScalar (addScalar f s) t = addScalar f (s ≫ t) ∧
         addScalar f s ≫ g = addScalar (f ≫ g) s ∧
         f ≫ addScalar g s = addScalar (f ≫ g) s) ∧
     (∀ (R : InterfaceProg Sym) (x : R ⟶ empty) (u : empty ⟶ R),
@@ -369,7 +402,8 @@ theorem scalars :
   ⟨⟨scalarEquiv_comp, scalarEquiv_id, comp_comm, comp_eq_id_iff,
       scalar_emptyConfiguration_ne_id⟩,
     comp_scalarInfinity,
-    fun _ _ _ i f g s => ⟨toSym_addScalar i f s, addScalar_comp f s g, comp_addScalar f g s⟩,
+    fun _ _ _ i f g s t => ⟨toSym_addScalar i f s, addScalar_id f, addScalar_addScalar f s t,
+      addScalar_comp f s g, comp_addScalar f g s⟩,
     fun R x u => ⟨toSym_zeroPoint R, toSym_zeroTest R, scalarEquiv_zeroPoint_comp R x,
       scalarEquiv_comp_zeroTest R u, scalarEquiv_addScalar_zeroPoint_comp R x⟩,
     scalarEquiv_dim_of_ne_empty, scalarEquiv_dim_empty⟩

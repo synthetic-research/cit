@@ -7,11 +7,11 @@ import Mathlib.CategoryTheory.Monoidal.Transport
 
 Paper III (Logic) at main 0e8f3800, Proposition 4.10(4) (LOG-037): the slack types over a
 symmetric monoidal closed category with a focus on the scalars form a star-autonomous category,
-with the slack tensor `⊗s`, the unit `1s` and the dualising object `⊥s := (1s)* = (I, q, {ζ})`,
-and the forgetful functor preserves the structure. Star-autonomy is Barr's formulation
-(`Types/StarAutonomous.lean`); the dual of `A` is the internal hom `A ⊸ ⊥s`, which is
-Paper III's `A* = (R*, X, U)` with `R*` read as the internal hom `R ⊸ I`
-(`linearHom_slackParUnit_points`, `linearHom_slackParUnit_tests`).
+with the slack tensor `⊗s`, the unit `1s` and the dualising object `⊥s := (I, q, {ζ})`, Paper
+III's `(1s)*`, defined here without duals, and the forgetful functor preserves the structure.
+Star-autonomy is Barr's formulation (`Types/StarAutonomous.lean`); the dual of `A` is the
+internal hom `A ⊸ ⊥s`, which is Paper III's `A* = (R*, X, U)` with `R*` read as the internal hom
+`R ⊸ I` (`linearHom_slackParUnit_points`, `linearHom_slackParUnit_tests`).
 
 * Staging with the structure maps: `evalLeft_associator_sumOfPoints`,
   `evalLeft_evalRight_associator`, `evalRight_evalRight_associator`, `sumOfPoints_leftUnitor`,
@@ -401,7 +401,8 @@ theorem IsMap.linearHom_map {A B B' : SlackType q} {g : B.interface ⟶ B'.inter
     rw [ihom_map_comp_evalTest]
     exact mem_image2_of_mem hu (hg.2 hy)
 
-theorem isMap_uncurry_iff {A B D : SlackType q} (g : B.interface ⟶ (ihom A.interface).obj D.interface) :
+theorem isMap_uncurry_iff {A B D : SlackType q}
+    (g : B.interface ⟶ (ihom A.interface).obj D.interface) :
     IsMap (tensor A B) D (uncurry g) ↔ IsMap B (linearHom A D) g := by
   rw [← isMap_curry_iff, curry_uncurry]
 
@@ -468,8 +469,9 @@ section Bottom
 variable {q : Focus (𝟙_ C) (𝟙_ C)}
 
 variable (q) in
-/-- The unit `⊥s := (1s)* = (I, q, {ζ})` of the slack par (Paper III at main 0e8f3800,
-Definition 4.9): its points are the accepted scalars and its one test is the identity `ζ`. -/
+/-- The unit `⊥s := (I, q, {ζ})` of the slack par (Paper III at main 0e8f3800, Definition 4.9,
+where it is the dual `(1s)*` of the unit of the slack tensor; Lean defines it without duals): its
+points are the accepted scalars and its one test is the identity `ζ`. -/
 @[simps]
 def slackParUnit : SlackType q :=
   ⟨𝟙_ C, q.accepted, {𝟙 (𝟙_ C)}, by

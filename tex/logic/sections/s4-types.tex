@@ -690,6 +690,7 @@ types.
 % Contraction.AtOne.InterfaceProg.linearHomDualIso, a map f : A -> B acting on
 % the duals as f : B* -> A*, the same series,
 % Contraction.AtOne.InterfaceProg.transpose,
+% Contraction.AtOne.InterfaceProg.toSym_transpose,
 % Contraction.AtOne.InterfaceProg.pre_app_unit and
 % Contraction.AtOne.InterfaceProg.dualTypeFunctor_map_hom, A** = A,
 % Contraction.AtOne.InterfaceProg.dualTypeInvolution, and the paper's
@@ -697,9 +698,10 @@ types.
 % Contraction.AtOne.InterfaceProg.slackInvolutiveDuality, by
 % Contraction.Logic.InvolutiveDuality.ofIso, collected in
 % Contraction.AtOne.InterfaceProg.dualType_comparison, at main 5c6dde32; by hand:
-% the par of A* and B as (A tensor B*)*, which Lean reads as the internal hom,
-% (2) in the paper's factor, (3) as an equality, and the last sentence of (4)
-% as an equality, R* tensor I being R* in Prog, where Lean has the unitor
+% the par as (A* tensor B*)* and its unit as (1s)*, which Lean defines without
+% duals and reads, for A* and B, as the internal hom, (1) and (2) on the same
+% series, (2) in the paper's factor, (3) as an equality, and the last sentence
+% of (4) as an equality, R* tensor I being R* in Prog, where Lean has the unitor
 
 \begin{proof}
 (1) By staging (Lemma~\ref{lem:at-one}), $z \circ (u + v) = (z \circ u +
@@ -821,8 +823,8 @@ types.
 % Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality and
 % Contraction.AtOne.InterfaceProg.tightInvolutiveDuality, collected in
 % Contraction.AtOne.InterfaceProg.dualType_comparison, at main 5c6dde32; by hand:
-% the par as (A* tensor B*)*, which Lean defines without duals and reads, for
-% A* and B, as an internal hom
+% the par as (A* tensor B*)* and its unit as 1*, which Lean defines without
+% duals and reads, for A* and B, as an internal hom
 
 The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
 by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to
@@ -909,8 +911,9 @@ test is $\mathrm{G}(R)$.
 % Contraction.AtOne.InterfaceProg.dualTightType and
 % Contraction.AtOne.InterfaceProg.dualType_comparison, at main 5c6dde32; by
 % hand: in (2) G(R) par B for interval types and the equations for tight types,
-% the rest of (3) and the closing sentence, proof in the paper, and reading
-% this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
+% the rest of (3) and the closing sentence, proof in the paper, and (2) and (3)
+% for the paper's own Prog, with the rejection of s_infinity in place of false
+% being closed (Theorem thm:prog, Lemma interfaces:lem-scalars)
 
 \begin{proof}
 (1) The interfaces of $A \otimes B$, $1$ and $A^*$ are $R \otimes S$, $I$
