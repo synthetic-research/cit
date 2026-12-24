@@ -28,7 +28,8 @@ weight, and its residual is `[ ]` or a balanced flow of rank at most `k` by the 
 the capped sorted series are a closed property of series (`cappedSeries`), and
 `TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean` makes their morphisms a compact
 closed subcategory (`CappedProg`, `CappedProg.symmetricCategory`, `CappedProg.rigidCategory`),
-whose structure is that of `Prog`.
+whose structure is that of `Prog`, with a faithful inclusion into `CalculusProg Γ`
+(`CappedProg.inclusion`).
 
 **Scalars.** A scalar of `Prog_k` lies on the empty interface, so its clauses have no literal; a
 capped configuration without literal is `[ ]`. So the scalars are the series `λ[ ]`
@@ -296,6 +297,14 @@ sides in `Prog_k`, with the units and counits of the duality of `Prog`
 `symmetricCategory`, `Prog_k` is compact closed. -/
 noncomputable instance rigidCategory : RigidCategory (CappedProg Γ hk₁ hk₂) :=
   inferInstance
+
+/-- **`Prog_k` is a subcategory of Prog at 1** (`CalculusProg Γ`): the inclusion is the identity
+on objects and on morphisms, and faithful; the tensor product, the unit, the duals and the units
+and counits of `Prog_k` are those of `CalculusProg Γ`. -/
+noncomputable abbrev inclusion : CappedProg Γ hk₁ hk₂ ⥤ CalculusProg Γ :=
+  wideSubcategoryInclusion _
+
+example : (inclusion Γ hk₁ hk₂).Faithful := inferInstance
 
 /-- The series `w[ ]`, a scalar of `Prog_k`, for `w ∈ [0, ∞]`. -/
 noncomputable def scalar (w : ℝ≥0∞) : 𝟙_ (CappedProg Γ hk₁ hk₂) ⟶ 𝟙_ (CappedProg Γ hk₁ hk₂) where
