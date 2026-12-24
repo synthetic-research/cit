@@ -191,7 +191,7 @@ theorem exists_tagEquiv_perm (C : ∀ v, Conf (S v)) {l l' : List V} (h : l.Perm
     obtain ⟨π₂, h₂, c₂⟩ := ih₂
     exact ⟨π₁.trans π₂, fun p => (h₂ _).trans (h₁ p), by rw [K.transport_trans, c₁, c₂]⟩
 
-/-- **The product does not depend on the order** (the paragraph after Paper I's Definition 4.1):
+/-- **The product does not depend on the order** (the paragraph after Paper I's Definition 4.2):
 the product along any list of the indices, each once, transported along the tags, is `prod`. -/
 theorem prod_eq_listProd [Finite V] (C : ∀ v, Conf (S v)) (l : List V) (h₁ : l.Nodup)
     (h₂ : ∀ v, v ∈ l) :
