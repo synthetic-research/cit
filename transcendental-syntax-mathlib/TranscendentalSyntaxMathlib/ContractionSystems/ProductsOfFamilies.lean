@@ -204,6 +204,58 @@ theorem prod_eq_listProd [Finite V] (C : ∀ v, Conf (S v)) (l : List V) (h₁ :
 
 end Products
 
+/-! ## Products are natural in bijections -/
+
+section Naturality
+
+variable {V V' : Type u} {S : V → Type u} {S' : V' → Type u}
+
+/-- The bijection of positions along a list that a map of indices and bijections of the factors
+give: `S_{v₁} ⊔ (⋯ ⊔ ∅) ≃ S'_{φ v₁} ⊔ (⋯ ⊔ ∅)`. -/
+def ListPos.mapEquiv (φ : V → V') (s : ∀ v, S v ≃ S' (φ v)) :
+    ∀ l : List V, ListPos S l ≃ ListPos S' (l.map φ)
+  | [] => Equiv.refl _
+  | v :: l => (s v).sumCongr (ListPos.mapEquiv φ s l)
+
+theorem ListPos.tag_mapEquiv (φ : V → V') (s : ∀ v, S v ≃ S' (φ v)) :
+    ∀ (l : List V) (p : ListPos S l),
+      ListPos.tag S' (l.map φ) (ListPos.mapEquiv φ s l p) =
+        ⟨φ (ListPos.tag S l p).1, s _ (ListPos.tag S l p).2⟩
+  | [], p => PEmpty.elim p
+  | _ :: _, .inl _ => rfl
+  | _ :: l, .inr p => ListPos.tag_mapEquiv φ s l p
+
+theorem listProd_mapEquiv [∀ v, Finite (S v)] (φ : V → V') (s : ∀ v, S v ≃ S' (φ v))
+    (C : ∀ v, Conf (S v)) (C' : ∀ v', Conf (S' v'))
+    (hC : ∀ v, K.transport (s v) (C v) = C' (φ v)) :
+    ∀ l : List V, K.transport (ListPos.mapEquiv φ s l) (K.listProd S C l) =
+      K.listProd S' C' (l.map φ)
+  | [] => K.transport_refl _
+  | v :: l => by
+    have h := listProd_mapEquiv φ s C C' hC l
+    have key : K.transport ((s v).sumCongr (ListPos.mapEquiv φ s l))
+        (K.mul (C v) (K.listProd S C l)) =
+          K.mul (C' (φ v)) (K.listProd S' C' (l.map φ)) := by
+      rw [K.transport_mul, hC, h]
+    exact key
+
+/-- **Products are natural in bijections** (the paragraph after Paper I's Definition 4.2): for a
+bijection `φ : V ≃ V'` of the indices and bijections `s_v : S_v ≃ S'_{φ v}` that carry `C_v` to
+`C'_{φ v}`, the bijection `(v, r) ↦ (φ v, s_v r)` carries `∏_v C_v` to `∏_{v'} C'_{v'}`. -/
+theorem transport_prod [Finite V] [Finite V'] [∀ v, Finite (S v)] [∀ v', Finite (S' v')]
+    (φ : V ≃ V')
+    (s : ∀ v, S v ≃ S' (φ v)) (C : ∀ v, Conf (S v)) (C' : ∀ v', Conf (S' v'))
+    (hC : ∀ v, K.transport (s v) (C v) = C' (φ v)) :
+    K.transport (Equiv.sigmaCongr φ s) (K.prod S C) = K.prod S' C' := by
+  have h₁ : ((enum V).map φ).Nodup := (enum_nodup V).map φ.injective
+  have h₂ : ∀ v', v' ∈ (enum V).map φ := fun v' =>
+    List.mem_map.2 ⟨φ.symm v', mem_enum _, φ.apply_symm_apply v'⟩
+  rw [K.prod_eq_listProd S' C' ((enum V).map φ) h₁ h₂, prod,
+    ← K.listProd_mapEquiv φ s C C' hC (enum V), ← K.transport_trans, ← K.transport_trans]
+  exact K.transport_congr (Equiv.ext fun p => (ListPos.tag_mapEquiv φ s (enum V) p).symm) _
+
+end Naturality
+
 /-! ## Matchings of a product of two configurations -/
 
 section Matchings
