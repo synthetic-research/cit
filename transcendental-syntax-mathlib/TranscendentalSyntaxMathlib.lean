@@ -75,6 +75,7 @@ import TranscendentalSyntaxMathlib.ExecutionRules.Duality
 import TranscendentalSyntaxMathlib.ExecutionRules.Monoidal
 import TranscendentalSyntaxMathlib.ExecutionRules.Rules
 import TranscendentalSyntaxMathlib.ExecutionRules.Scalars
+import TranscendentalSyntaxMathlib.ExecutionRules.Subcategories
 import TranscendentalSyntaxMathlib.Types.Closing
 import TranscendentalSyntaxMathlib.Types.Currying
 import TranscendentalSyntaxMathlib.Types.Duals
@@ -206,6 +207,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.WireSums
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Ranks.Subcategories
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace

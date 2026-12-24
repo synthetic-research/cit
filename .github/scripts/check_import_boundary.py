@@ -102,6 +102,7 @@ PACKAGE_FOLDERS = {
     "Lists/Execution/Symmetric": ["Lists/Execution/Weighted"],
     "Lists/AtOne": ["Lists/ConfigurationAlgebra", "Lists/Execution/Weighted", "core:Ground"],
     "Lists/AtOne/Prog": ["Lists/AtOne", "ExecutionRules"],
+    "Lists/AtOne/Prog/Ranks": ["Lists/AtOne/Prog", "core:Width/BinaryClauses"],
     "Lists/AtOne/Logic": ["Lists/AtOne/Prog", "Connections", "ProofNets", "UniformPoints"],
     "Lists/Observation": ["Lists/Cycles/ReverseProbes", "core:Width/SplitScanner"],
     "Lists/Cycles": ["Lists/Translation", "Algebra/Matrix", "core:Cycles"],
