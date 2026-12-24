@@ -3780,7 +3780,7 @@
    "label": "thm:classification",
    "file": "sections/s5-composition.tex",
    "line": 693,
-   "end_line": 713,
+   "end_line": 714,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
    "status_class": "partly Lean",
@@ -3833,9 +3833,9 @@
     "cor:series-laws",
     "thm:weighted-staging"
    ],
-   "fingerprint": "7cb88a6434f2e76e",
+   "fingerprint": "9f41d90a2a14f663",
    "proof_fingerprint": "c43fdf45767e8c7f",
-   "statement": "In a linear contraction system that satisfies (C2), let $L$ be a set of\ntypes, $B$ a set of symbols and $R$ a requirement set; write\n$\\E_B := \\E_{B,R}$ and $\\Img := \\Img_{B,R}$.\n\\begin{enumerate}\n\\item \\emph{Image.} $\\E_B[F] \\in \\series{\\Img}$ for every\n  $F \\in \\series{\\Lam}$. Moreover $\\E_B[G] = G$ for every\n  $G \\in \\series{\\Img \\cap \\Lam_L}$ if $L$ is in the covering regime for\n  $B$ and $R$; under (R), only then.\n\\item \\emph{Module law.} If the system satisfies (C3), then\n  $\\E_B[F G] = \\E_B[F] \\, G$ for every $F \\in \\series{\\Lam}$ and every\n  $G \\in \\series{\\Lam}$ with no position on $B$. If it also satisfies\n  (C1), the identity holds for every $F \\in \\series{\\Lam_L}$ and every\n  $G \\in \\series{\\Img \\cap \\Lam_L}$ when $L$ is in the full regime for $B$\n  and $R$; and only then if \\emph{products are realised}: every two\n  complementary types are the types of two configurations on one position\n  each, whose product contracts along its pair to a nonzero combination.\n\\end{enumerate}\nStellar resolution satisfies (C1)--(C4) and (R), and its products are\nrealised.",
+   "statement": "In a linear contraction system that satisfies (C2), let $L$ be a set of\ntypes, $B$ a set of symbols and $R$ a requirement set; write\n$\\E_B := \\E_{B,R}$ and $\\Img := \\Img_{B,R}$.\n\\begin{enumerate}\n\\item \\emph{Image.} $\\E_B[F] \\in \\series{\\Img}$ for every\n  $F \\in \\series{\\Lam}$. Moreover $\\E_B[G] = G$ for every\n  $G \\in \\series{\\Img \\cap \\Lam_L}$ if $L$ is in the covering regime for\n  $B$ and $R$; under (R), only then.\n\\item \\emph{Module law.} If the system satisfies (C3), then\n  $\\E_B[F G] = \\E_B[F] \\, G$ for every $F \\in \\series{\\Lam}$ and every\n  $G \\in \\series{\\Lam}$ with no position on $B$. If it also satisfies\n  (C1), the identity holds for every $F \\in \\series{\\Lam_L}$ and every\n  $G \\in \\series{\\Img \\cap \\Lam_L}$ when $L$ is in the full regime for $B$\n  and $R$; and only then if \\emph{products are realised}: every two\n  complementary types, possibly equal, are the types of two configurations\n  on one position each, whose product contracts along its pair to a nonzero\n  combination.\n\\end{enumerate}\nStellar resolution satisfies (C1)--(C4) and (R), and its products are\nrealised.",
    "checks": []
   },
   {
@@ -3846,8 +3846,8 @@
    "title": "Completeness is a conditional expectation",
    "label": "thm:tower",
    "file": "sections/s5-composition.tex",
-   "line": 789,
-   "end_line": 802,
+   "line": 790,
+   "end_line": 803,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
    "status_class": "partly Lean",
@@ -3877,8 +3877,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 811,
-     "end_line": 819
+     "line": 812,
+     "end_line": 820
     }
    ],
    "cites": [
@@ -3901,8 +3901,8 @@
    "title": "Staging and the module law",
    "label": "cor:series-laws",
    "file": "sections/s5-composition.tex",
-   "line": 834,
-   "end_line": 856,
+   "line": 835,
+   "end_line": 857,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "by hand",
@@ -3939,8 +3939,8 @@
    "title": "Independent parts",
    "label": "cor:independent",
    "file": "sections/s5-composition.tex",
-   "line": 876,
-   "end_line": 888,
+   "line": 877,
+   "end_line": 889,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "partly Lean",
@@ -3992,8 +3992,8 @@
    "title": "Staging under completeness",
    "label": "cor:staging",
    "file": "sections/s5-composition.tex",
-   "line": 900,
-   "end_line": 908,
+   "line": 901,
+   "end_line": 909,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "Lean",
@@ -4013,8 +4013,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 912,
-     "end_line": 917
+     "line": 913,
+     "end_line": 918
     }
    ],
    "cites": [
@@ -4039,8 +4039,8 @@
    "title": "The semilattice action",
    "label": "prop:action",
    "file": "sections/s5-composition.tex",
-   "line": 934,
-   "end_line": 946,
+   "line": 935,
+   "end_line": 947,
    "section": "5.5",
    "section_title": "The semilattice action",
    "status_class": "partly Lean",
@@ -4060,8 +4060,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 951,
-     "end_line": 963
+     "line": 952,
+     "end_line": 964
     }
    ],
    "cites": [
@@ -4084,8 +4084,8 @@
    "title": "Freezing",
    "label": "def:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 990,
-   "end_line": 1001,
+   "line": 991,
+   "end_line": 1002,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "none",
@@ -4108,8 +4108,8 @@
    "title": "When freezing commutes with execution",
    "label": "prop:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 1007,
-   "end_line": 1019,
+   "line": 1008,
+   "end_line": 1020,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -4142,8 +4142,8 @@
    "title": "Structural maximality is completeness after freezing",
    "label": "cor:structural-closure",
    "file": "sections/s5-composition.tex",
-   "line": 1039,
-   "end_line": 1047,
+   "line": 1040,
+   "end_line": 1048,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -4152,8 +4152,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1050,
-     "end_line": 1057
+     "line": 1051,
+     "end_line": 1058
     }
    ],
    "cites": [
@@ -4176,8 +4176,8 @@
    "title": "Privacy",
    "label": "def:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1076,
-   "end_line": 1091,
+   "line": 1077,
+   "end_line": 1092,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -4202,8 +4202,8 @@
    "title": "Weighted staging",
    "label": "thm:weighted-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1101,
-   "end_line": 1108,
+   "line": 1102,
+   "end_line": 1109,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -4223,8 +4223,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1116,
-     "end_line": 1135
+     "line": 1117,
+     "end_line": 1136
     }
    ],
    "cites": [
@@ -4253,8 +4253,8 @@
    "title": "A filter replaces (P2)",
    "label": "cor:filter",
    "file": "sections/s5-composition.tex",
-   "line": 1158,
-   "end_line": 1170,
+   "line": 1159,
+   "end_line": 1171,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -4288,8 +4288,8 @@
    "title": "Privacy with (P2) on $A \\setminus B$",
    "label": "cor:privacy-sharp",
    "file": "sections/s5-composition.tex",
-   "line": 1191,
-   "end_line": 1203,
+   "line": 1192,
+   "end_line": 1204,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -4321,8 +4321,8 @@
    "title": "Privacy is needed",
    "label": "ex:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1229,
-   "end_line": 1253,
+   "line": 1230,
+   "end_line": 1254,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -4345,8 +4345,8 @@
    "title": "At one",
    "label": "cor:at-one",
    "file": "sections/s5-composition.tex",
-   "line": 1279,
-   "end_line": 1287,
+   "line": 1280,
+   "end_line": 1288,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -4361,8 +4361,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1294,
-     "end_line": 1300
+     "line": 1295,
+     "end_line": 1301
     }
    ],
    "cites": [],
@@ -4384,8 +4384,8 @@
    "title": "At one, with complex weights",
    "label": "cor:at-one-complex",
    "file": "sections/s5-composition.tex",
-   "line": 1308,
-   "end_line": 1324,
+   "line": 1309,
+   "end_line": 1325,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -4394,8 +4394,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1327,
-     "end_line": 1354
+     "line": 1328,
+     "end_line": 1355
     }
    ],
    "cites": [
@@ -4419,8 +4419,8 @@
    "title": "Collapsing a stage",
    "label": "ex:collapse-stage",
    "file": "sections/s5-composition.tex",
-   "line": 1359,
-   "end_line": 1376,
+   "line": 1360,
+   "end_line": 1377,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -4446,8 +4446,8 @@
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1384,
-   "end_line": 1394,
+   "line": 1385,
+   "end_line": 1395,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -4467,8 +4467,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1401,
-     "end_line": 1405
+     "line": 1402,
+     "end_line": 1406
     }
    ],
    "cites": [
@@ -4491,8 +4491,8 @@
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1427,
-   "end_line": 1438,
+   "line": 1428,
+   "end_line": 1439,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
@@ -4522,8 +4522,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1447,
-     "end_line": 1458
+     "line": 1448,
+     "end_line": 1459
     }
    ],
    "cites": [
@@ -4544,8 +4544,8 @@
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1481,
-   "end_line": 1508,
+   "line": 1482,
+   "end_line": 1509,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -4571,8 +4571,8 @@
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1542,
-   "end_line": 1553,
+   "line": 1543,
+   "end_line": 1554,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",
@@ -7430,8 +7430,8 @@
   },
   {
    "file": "sections/s5-composition.tex",
-   "line": 1137,
-   "end_line": 1144,
+   "line": 1138,
+   "end_line": 1145,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
