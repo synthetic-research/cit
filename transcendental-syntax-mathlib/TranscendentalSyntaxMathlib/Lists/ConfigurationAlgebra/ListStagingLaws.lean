@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.ContractionSystems.ModuleLawSeries
+import TranscendentalSyntaxMathlib.ContractionSystems.SeriesLaws
 import TranscendentalSyntaxMathlib.ContractionSystems.StagingLaws
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ListContractionSystem
 
@@ -6,9 +7,10 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ListContractionSys
 # The laws of staging and the exact conditions in the list model
 
 Paper II (Algebra) at main 0e8f3800: the closing sentences of Corollary 5.9, *The laws of
-staging* (ALG-049), and of Theorem 5.14, *Exact conditions* (ALG-053), for stellar resolution
-without labels, the list model `listSystem k Symbol Pos` of Proposition 3.11(2) (ALG-023), over a
-field of characteristic `0`, with infinitely many positions.
+staging* (ALG-049), of Theorem 5.14, *Exact conditions* (ALG-053), and of Corollary 5.16,
+*Staging and the module law* (ALG-055), for stellar resolution without labels, the list model
+`listSystem k Symbol Pos` of Proposition 3.11(2) (ALG-023), over a field of characteristic `0`,
+with infinitely many positions.
 
 The list model satisfies (C1)–(C4) and (R), and its products are realised (`listSystem_axioms`),
 so every "only then" holds there, on the series of its configuration algebra:
@@ -21,6 +23,8 @@ so every "only then" holds there, on the series of its configuration algebra:
 * Corollary 5.9(3): `listSystem_coefficientwise_algebraExpectation_tower_iff`.
 * Theorem 5.14(1): `listSystem_coefficientwise_algebraExpectation_eq_self_iff`.
 * Theorem 5.14(2): `listSystem_coefficientwise_algebraExpectation_module_law_iff`.
+* Corollary 5.16(3), for the executions `S_B := log E_{B,R}[e^S]`:
+  `listSystem_algebraExecution_algebraExecution_iff` and `listSystem_algebraExecution_add_iff`.
 
 The package declarations used are `listSystem`, `listSystem_typesKept`, `listSystem_natural`,
 `listSystem_local`, `listSystem_staged`, `listSystem_realised` and `listSystem_productsRealised`
@@ -33,11 +37,13 @@ The package declarations used are `listSystem`, `listSystem_typesKept`, `listSys
 `coefficientwise_algebraMultiplicityExpectation_eq_iff`, `stagingHom`, `StagingMonoid`,
 `stagingInvariant`, `stagingEquiv_apply`, `stagingComposite`, `StagingLaw`,
 `stagingComposite_eq_iff` and `coefficientwise_algebraExpectation_tower_iff`
-(`TranscendentalSyntaxMathlib/ContractionSystems/StagingLaws.lean`); and
+(`TranscendentalSyntaxMathlib/ContractionSystems/StagingLaws.lean`);
 `coefficientwise_algebraExpectation_eq_self_iff` and
 `coefficientwise_algebraExpectation_module_law_iff`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean`). The core declaration used
-is `Sign`.
+(`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean`); and `algebraExecution`,
+`algebraExecution_algebraExecution_iff` and `algebraExecution_add_iff`
+(`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`). The core declaration used is
+`Sign`.
 -/
 
 namespace Contraction
@@ -129,5 +135,33 @@ theorem listSystem_coefficientwise_algebraExpectation_module_law_iff
       (listSystem k Symbol Pos).Full L B R :=
   (listSystem k Symbol Pos).coefficientwise_algebraExpectation_module_law_iff listSystem_typesKept
     listSystem_natural listSystem_local listSystem_productsRealised
+
+/-- **Corollary 5.16(3), staging** (Paper II at main 0e8f3800, ALG-055), for stellar resolution
+without labels, with infinitely many positions: `(S_B)_{B'} = S_{B ∪ B'}` for every
+`S ∈ zΛ_L[[z]]` exactly when `L` is in the covering regime for `B ∩ B'` and `R`. -/
+theorem listSystem_algebraExecution_algebraExecution_iff {L R : Set (Option (Sign × Symbol))}
+    {B B' : Set Symbol} :
+    (∀ S ∈ seriesIn ((listSystem k Symbol Pos).typedAlgebra L), constantCoeff S = 0 →
+      (listSystem k Symbol Pos).algebraExecution R B'
+          ((listSystem k Symbol Pos).algebraExecution R B S) =
+        (listSystem k Symbol Pos).algebraExecution R (B ∪ B') S) ↔
+      (listSystem k Symbol Pos).Covering L (B ∩ B') R :=
+  (listSystem k Symbol Pos).algebraExecution_algebraExecution_iff listSystem_typesKept
+    listSystem_natural listSystem_staged listSystem_realised
+
+/-- **Corollary 5.16(3), the module law** (Paper II at main 0e8f3800, ALG-055), for stellar
+resolution without labels, with infinitely many positions: `(S + T)_B = S_B + T` for all
+`S ∈ zΛ_L[[z]]` and `T ∈ z(Img_{B,R} ∩ Λ_L)[[z]]` exactly when `L` is in the full regime for `B`
+and `R`. -/
+theorem listSystem_algebraExecution_add_iff {L R : Set (Option (Sign × Symbol))}
+    {B : Set Symbol} :
+    (∀ S ∈ seriesIn ((listSystem k Symbol Pos).typedAlgebra L), constantCoeff S = 0 →
+      ∀ T ∈ seriesIn ((listSystem k Symbol Pos).imageAlgebra R B ⊓
+        (listSystem k Symbol Pos).typedAlgebra L), constantCoeff T = 0 →
+        (listSystem k Symbol Pos).algebraExecution R B (S + T) =
+          (listSystem k Symbol Pos).algebraExecution R B S + T) ↔
+      (listSystem k Symbol Pos).Full L B R :=
+  (listSystem k Symbol Pos).algebraExecution_add_iff listSystem_typesKept listSystem_natural
+    listSystem_local listSystem_productsRealised
 
 end Contraction
