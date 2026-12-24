@@ -299,21 +299,21 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
       - **covering on B relative to R:** of every two partner labels in L on B, at least one lies in R;
       - **full:** every label in L with a partner in L on B lies in R.
     - **Properties:**
-      - In the full regime, E_{B,R} is a conditional expectation (II Thm 5.12(2), Cor 5.13).
-      - In the covering regime, E_{B,R} is idempotent, with the tower law (II Thm 5.12(1), Cor 5.8(3)).
+      - In the full regime, E_{B,R} is a conditional expectation (II Thm 5.14(2), Cor 5.15).
+      - In the covering regime, E_{B,R} is idempotent, with the tower law (II Thm 5.14(1), Cor 5.9(3)).
       - Outside the covering regime, E_{B,R} is not idempotent. For example, let C be the class of [f⁺(x), f⁻(y)] labelled by itself, with B = {f} and R = ∅. Then E[zC] = zC + z[ ] and E(E[zC]) = zC + 2z[ ].
       - When the requirement contains what the labels require, Req(L) ⊆ R, as in every programme, the full regime holds for every B and R (II Lemma 5.3).
     - **Letters only:** E has no name. Paper II's "expectation" and the inventory's "linking operator" are not needed.
     - **Source:** II Defs 2.10, 3.3, 4.1 and 5.2, Lemma 5.3.
 23. **Staging.**
-    - **Role:** [C]: (C1) and (C4), with (C2) to pass to classes (I Thms 4.13 and 4.18; II Thm 5.6; the theory map, Section 2.3). The law for programmes has a general form with requirement sets (I Thm 4.24).
+    - **Role:** [C]: (C1) and (C4), with (C2) to pass to classes (I Thms 4.13 and 4.18; II Thm 5.7; the theory map, Section 2.3). The law for programmes has a general form with requirement sets (I Thm 4.24).
     - **Definition:** executing in stages.
     - Its law for programmes:
       - (X_A + W)_B ≃ (X + W)_{A∪B} when no literal of the requirement of W is on A;
       - in particular (X_A)_B ≃ X_{A∪B} and X_∅ ≃ X.
     - ≃ is **equivalence of programmes,** between programmes with the same requirement. It is an equivalence of groupoids, with a natural isomorphism of labelled lists, that keeps weights and degrees.
-    - For series with one fixed requirement, the law holds exactly under the covering condition on A ∩ B (II Cor 5.14). In general, staging adds multiplicities (I Thm 4.34; II Thm 5.6).
-    - **Source:** I Def 3.19, Thm 4.23, Cor 4.25; II Cor 5.14.
+    - For series with one fixed requirement, the law holds exactly under the covering condition on A ∩ B (II Cor 5.16). In general, staging adds multiplicities (I Thm 4.34; II Thm 5.7).
+    - **Source:** I Def 3.19, Thm 4.23, Cor 4.25; II Cor 5.16.
 
 ### 2.5 Composition and observation
 
@@ -517,7 +517,7 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
   - **Setting.** Let X be a programme with weights in 𝕜 and finitely many classes of clauses of each degree, B a set of symbols, and R any requirement.
   - **The identity.** log E_{B,R}[e^{μ(X)}] = Σ_{[Γ]} w(Γ)/|Aut Γ| z^{n(Γ)} [the contraction of Γ]. The sum runs over the classes of interactions over X accepted on B relative to R.
   - **For the requirement of X,** this is the series of X_B.
-- **II Thm 5.6 (ALG-047), staging adds multiplicities.** [checked]
+- **II Thm 5.7 (ALG-047), staging adds multiplicities.** [checked]
   - **Setting.** A linear contraction system with (C1), (C2) and (C4), and a requirement R.
   - **Forced and free.** A pair of positions is forced when one of its labels lies in R, and free otherwise.
   - **The operators.** For a set B of symbols and a family τ of scalars indexed by the symbols:
@@ -526,8 +526,8 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
     - E_{(τ,B),R} := π_{B,R} e^{D^forced_B + D^free_τ}.
   - **The law.** E_{(τ′,B′),R} E_{(τ,B),R} = E_{(τ+τ′,B∪B′),R}, and E_{(0,∅),R} is the identity.
   - **Multiplicities.** For a multiplicity m, E_{m,R} takes τ = m and B the symbols with m_f ≥ 1. Then E_{m′,R} E_{m,R} = E_{m+m′,R}.
-- **II Cor 5.8 (ALG-049), the laws of staging.** [checked]
-  - **Setting.** The setting of II Thm 5.6, on series whose labels lie in a set L.
+- **II Cor 5.9 (ALG-049), the laws of staging.** [checked]
+  - **Setting.** The setting of II Thm 5.7, on series whose labels lie in a set L.
     - F is the set of the symbols of two partner labels of L, possibly equal, that both lie outside R.
     - G is the set of the other symbols of labels of L that lie in R.
     - E_f := E_{{f},R}.
@@ -539,26 +539,26 @@ An entry marked [C], [X] or [F] also has an **abstract definition** in that sett
 
      Under (R), every identity between these composites follows from the three laws.
   3. E_{B′,R} E_{B,R} = E_{B∪B′,R} when, of every two partner labels of L on B ∩ B′, at least one lies in R. Under (R), only then.
-- **II Thm 5.12 (ALG-053), exact conditions.** [checked]
+- **II Thm 5.14 (ALG-053), exact conditions.** [checked]
   - **Setting.** A linear contraction system with (C2), a set L of labels, a set B of symbols and a requirement R. Write E_B := E_{B,R}.
   1. **Image.** No class of E_B[F] has a position required on B. Suppose the covering condition holds: of every two partner labels of L on B, at least one lies in R. Then E_B[G] = G for every series G whose classes have labels in L and no position required on B. Under (R), only then.
   2. **Module law.**
      - With (C3), E_B[FG] = E_B[F]G when no class of G has a position on B.
      - With (C1) as well, the law holds for every F with labels in L, and every G with labels in L and no position required on B, when the full condition holds: every label of L with a partner in L on B lies in R. When products are realised (Section 4.1), only then.
-- **II Cor 5.13 (ALG-054), completeness is a conditional expectation.** [checked] For labelled lists under completeness, write E_A := E_{A,R} with R all literals. For sets of symbols A and B and a series F:
+- **II Cor 5.15 (ALG-054), completeness is a conditional expectation.** [checked] For labelled lists under completeness, write E_A := E_{A,R} with R all literals. For sets of symbols A and B and a series F:
   1. E_A[G] = G for every series G with no position whose label is a literal on A, and no class of E_A[F] has such a position;
   2. E_A[FG] = E_A[F]G for every such G;
   3. E_B[E_A[F]] = E_{A∪B}[F].
 
   The same holds for lists without labels.
-- **II Cor 5.14 (ALG-055), staging and the module law.** [checked]
+- **II Cor 5.16 (ALG-055), staging and the module law.** [checked]
   - **Setting.** Labelled lists and a requirement R. For a series S of positive degree, write S_B := log E_{B,R}[e^S]. Let L be a set of labels, and S and T series of positive degree with labels in L.
   1. Suppose no class of T has a position whose label is a literal on B. Then (S + T)_B = S_B + T. If moreover, of every two partner labels of L on B ∩ B′, at least one lies in R, then (S_B + T)_{B′} = (S + T)_{B∪B′}.
   2. If every label of L with a partner in L on B lies in R, the same holds for every such T with no position required on B.
   3. **The conditions are exact.**
      - (S_B)_{B′} = S_{B∪B′} holds for all such S exactly when the covering condition holds on B ∩ B′.
      - The module law holds for all such S and T exactly when every label of L with a partner in L on B lies in R.
-- **II Thm 5.22 (ALG-063), weighted staging.** [checked]
+- **II Thm 5.24 (ALG-063), weighted staging.** [checked]
   - **Setting.** Let X and Y be programmes with weights in 𝕜 and finitely many classes of clauses of each degree, and A and B sets of symbols.
   - **Hypotheses.**
     - No clause of Y has a position whose label is a literal on A.
@@ -859,7 +859,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 | X^♭ | that presentation with trivial groups | I Def 3.21 |
 | equivalence over R_c | equivalence of programmes | I Def 3.19 |
 | frame | isomorphism of labelled lists | I Def 6.30 |
-| privacy, (P1) and (P2) | the two conditions, spelled out | I Cor 4.26; II Def 5.21 |
+| privacy, (P1) and (P2) | the two conditions, spelled out | I Cor 4.26; II Def 5.23 |
 | module, private symbols, context | a programme with a set H of symbols; a programme with no literal of its requirement on H | I Def 4.21 |
 | requirement projection, contraction operator | π_{B,R}, D_B | II Defs 2.10 and 3.3 |
 | expectation | E_{B,R} | II Def 4.1 |
@@ -885,7 +885,7 @@ These names are not needed: core words say them. Nothing is renamed until the ow
 1. **The residual is the contraction.** I Section 2.4 proves it for plain programmes, and a contraction system defines it so (I Def 4.10). "Residual" can go.
 2. **Types are labels.** In Paper I's model the types of a contraction system are the labels up to renaming (I Lemma 4.5). For Paper II's lists without labels, they are the signed symbols f^s (II Prop 3.11).
 3. **The representation invariant puts programmes in the full regime.** When every label lies in O, the full regime holds for every B and Req(O) (II Lemma 5.3).
-   - This is why staging one programme, (X_A)_B ≃ X_{A∪B}, needs no condition on A and B (I Thm 4.33(iii)), while staging a series with a fixed requirement needs the covering condition (II Cor 5.14).
+   - This is why staging one programme, (X_A)_B ≃ X_{A∪B}, needs no condition on A and B (I Thm 4.33(iii)), while staging a series with a fixed requirement needs the covering condition (II Cor 5.16).
    - A programme W added between the stages still needs a condition: no obligation of W may be a literal on A (entry 23; I Thm 4.24).
    - Since 2026-12-22 the invariant reads Req(labels) ⊆ Req(X), II Lemma 5.3 starts from Req(L) ⊆ R, and the condition is that no literal of the requirement of W be on A.
 4. **Obligations are read only through their requirement.**
@@ -942,7 +942,7 @@ The same reply asked for a check: does dropping the enlargement of the set of sy
 
 **Carried out on 2026-12-22: the requirement a programme carries** (the first decision above, and item 3; the decisions are unchanged). Numbers in this record are those of the restatement branches; the ids are the same on every head.
 - Paper I, on structure/requirements (PR #775): a programme carries a requirement Req(X), a set of literals closed under renaming that contains what its labels require, the representation invariant (I Def 3.4, STR-021). A set of expressions presents the requirement of the literals complementary to one of its literals, and is then a set of obligations for it (I Def 3.2, STR-019). A requirement is presented by a set of expressions exactly when it is ground (I Thm C.6(4), STR-228). The support of a programme is gone; the support |m| of a multiplicity stays.
-- Paper II, on algebra/requirements (PR #771): programmes and algebraic programmes carry a requirement set (II Defs 4.6 and 4.1, ALG-030 and ALG-027), and privacy is stated with requirements (II Def 5.21, ALG-062).
+- Paper II, on algebra/requirements (PR #771): programmes and algebraic programmes carry a requirement set (II Defs 4.6 and 4.1, ALG-030 and ALG-027), and privacy is stated with requirements (II Def 5.23, ALG-062).
 - Paper III's summary of Papers I and II, on logic/requirements (PR #773): its Section 1 says that each programme carries a requirement, and that for a fixed requirement staging is substitution of polynomial functors.
 - The Lean names are still to come: the library still speaks of obligations.
 
