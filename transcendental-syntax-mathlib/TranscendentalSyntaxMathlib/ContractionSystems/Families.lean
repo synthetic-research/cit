@@ -15,7 +15,7 @@ finite hom-sets, and the maps that a map over `R_k` induces on them (Lemma 4.11(
 * `typ_prod`: the types of a product are those of its factors.
 * `Family X`: a family `(x_v)_{v ∈ V}` of objects of `X` indexed by a finite type `V`;
   `Family.Hom`: a bijection `φ : V → V'` with morphisms `g_v : x_v → x'_{φ v}`, composed as in
-  Definition 4.4.
+  Definition 3.11.
 * `fam X`: `Fam(X)` over `R_k` by the product: the family has the positions `(v, r)`,
   `r ∈ S_{x_v}`, and the configuration `∏_v C_{x_v}` (`prod`); `(φ, g)` has the bijection
   `(v, r) ↦ (φ v, p(g_v) r)`, a morphism of `R_k` because products are natural in bijections
@@ -104,6 +104,8 @@ structure Hom (F F' : Family X) where
   /-- The morphisms. -/
   g : ∀ v, F.x v ⟶ F'.x (φ v)
 
+/-- Morphisms of families are equal when their bijections are and their morphisms agree up to
+the identity of equal indices. -/
 theorem Hom.ext' {F F' : Family X} {f f' : Hom F F'} (hφ : f.φ = f'.φ)
     (hg : ∀ v, f.g v ≫ eqToHom (by rw [hφ]) = f'.g v) : f = f' := by
   obtain ⟨φ, g⟩ := f
@@ -113,6 +115,8 @@ theorem Hom.ext' {F F' : Family X} {f f' : Hom F F'} (hφ : f.φ = f'.φ)
   cases this
   rfl
 
+/-- Morphisms of families are equal when their bijections are and their morphisms are
+heterogeneously equal. -/
 theorem Hom.hext {F F' : Family X} {f f' : Hom F F'} (hφ : f.φ = f'.φ)
     (hg : ∀ v, HEq (f.g v) (f'.g v)) : f = f' := by
   obtain ⟨φ, g⟩ := f
@@ -340,6 +344,7 @@ noncomputable def famMap : MapOver (fam X) (fam Y) where
           (famMapObj F A').Pos) = ⟨f.φ v, (Y.p.map (F.G.map (f.g v))).toEquiv (F.pos (A.x v) r)⟩
       rw [F.pos_naturality]
 
+/-- The bijections of `Fam(G, a)` send `(v, r)` to `(v, a_{x_v}(r))`. -/
 theorem famMap_pos (A : Family X) (r : A.Pos) : (famMap F).pos A r = ⟨r.1, F.pos (A.x r.1) r.2⟩ :=
   rfl
 
