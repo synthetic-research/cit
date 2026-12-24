@@ -196,7 +196,7 @@
    "section": "2.2",
    "section_title": "Series at one",
    "status_class": "Lean",
-   "status": "Lean: at 1, (X1) Contraction.AtOne.Programme.Presents.execution_eq, (X2) Contraction.AtOne.Series.execution_empty and Contraction.AtOne.Series.execution_staging, and (X3) Contraction.AtOne.Series.execution_independent; for the sorted series at 1, (X2) and (X3) as rules of Contraction.Logic.ExecutionRules, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; graded, the rules of [II], (X1) Contraction.Family.hide_programme with Contraction.Family.coeff_hide_programme_eq_finsum and Contraction.Family.weightedExecution_eq_of_programme_eq, (X2) Contraction.hide_empty and Contraction.hide_hide_add, and (X3) Contraction.hide_union_add, at main 0e8f3800; and in (X1), that execution commutes with taking values at 1, Contraction.AtOne.Series.valueAtOne_hide with Contraction.AtOne.coeff_hide_nonneg, at main a8b8a407",
+   "status": "Lean: at 1, (X1) Contraction.AtOne.Programme.Presents.execution_eq, (X2) Contraction.AtOne.Series.execution_empty and Contraction.AtOne.Series.execution_staging, and (X3) Contraction.AtOne.Series.execution_independent; for the sorted series at 1, (X2) and (X3) as rules of Contraction.Logic.ExecutionRules, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; graded, the rules of [II], (X1) Contraction.Family.hide_programme with Contraction.Family.coeff_hide_programme_eq_finsum and Contraction.Family.weightedExecution_eq_of_programme_eq, (X2) Contraction.hide_empty and Contraction.hide_hide_add, and (X3) Contraction.hide_union_add, at main 0e8f3800; and in (X1), that execution commutes with taking values at 1, Contraction.AtOne.Series.valueAtOne_hide with Contraction.AtOne.coeff_hide_nonneg, at main b9262f90",
    "lean": [
     {
      "name": "Contraction.AtOne.Programme.Presents.execution_eq",
@@ -339,47 +339,47 @@
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "Lean",
-   "status": "Lean: for the paper's own interfaces, finite sets of symbols of the infinite set Sym with a sign each, the category Contraction.AtOne.InterfaceProg, symmetric monoidal and compact closed, Contraction.AtOne.InterfaceProg.symmetricCategory and Contraction.AtOne.InterfaceProg.rigidCategory, with the tensor product of interfaces, the unit, the duals, the tensor of morphisms as their sum, cup and cap the wires of the identity, and the scalars of Definition def:at-one, which compose by addition, with id_I = 0, Contraction.AtOne.InterfaceProg.compactClosed; its morphisms, the series at 1 that lie on the tensor of R* and S, Contraction.AtOne.InterfaceProg.homEquiv, and its composite, Contraction.AtOne.InterfaceProg.toSym_comp; and its monoidal equivalence with Prog of the sorted series at 1, Contraction.AtOne.InterfaceProg.toCalculusMonoidal and Contraction.AtOne.InterfaceProg.equivalence, at main a8b8a407; built from, for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, in place of the series at 1, the category Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc, Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its symmetric monoidal structure, by Contraction.Logic.Prog.tensorHom_comp_tensorHom, Contraction.Logic.Prog.pentagon_wires, Contraction.Logic.Prog.triangle_wires and Contraction.Logic.Prog.braiding_def; its duals, by Contraction.Logic.Prog.coevaluation_evaluation, Contraction.Logic.Prog.evaluation_coevaluation, Contraction.Logic.Prog.exactPairingDual and Contraction.Logic.Prog.exactPairingOfDual, with cup and cap the wires of the identity, Contraction.Logic.Prog.coevaluation_ofDual_series and Contraction.Logic.Prog.evaluation_ofDual_series; and its scalars, Contraction.Logic.Prog.scalarsMulEquiv, Contraction.Logic.Prog.exists_scalar_relabel, Contraction.Logic.Prog.scalar_comp_series and Contraction.Logic.Prog.id_unit_series; at 1, the steps Composition, Contraction.AtOne.Series.execution_noLiteralOn, Contraction.AtOne.Series.heads_execution and Contraction.AtOne.Series.LiesOn.execution, and Identities, Contraction.AtOne.Series.execution_add_wires and Contraction.AtOne.Series.execution_add_wires_relabel; and that the series at 1 form such a family, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, so that Prog at 1 is compact closed, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2",
+   "status": "Lean: for the paper's own interfaces, finite sets of symbols of the infinite set Sym with a sign each, the category Contraction.AtOne.InterfaceProg, symmetric monoidal and compact closed, Contraction.AtOne.InterfaceProg.symmetricCategory and Contraction.AtOne.InterfaceProg.rigidCategory, with the tensor product of interfaces, the unit, the duals, the tensor of morphisms as their sum, cup and cap the wires of the identity, and the scalars of Definition def:at-one, which compose by addition, with id_I = 0, Contraction.AtOne.InterfaceProg.compactClosed; its morphisms, the series at 1 that lie on the tensor of R* and S, Contraction.AtOne.InterfaceProg.homEquiv, and its composite, Contraction.AtOne.InterfaceProg.toSym_comp; and its monoidal equivalence with Prog of the sorted series at 1, Contraction.AtOne.InterfaceProg.toCalculusMonoidal and Contraction.AtOne.InterfaceProg.equivalence, at main b9262f90; built from, for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, in place of the series at 1, the category Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc, Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its symmetric monoidal structure, by Contraction.Logic.Prog.tensorHom_comp_tensorHom, Contraction.Logic.Prog.pentagon_wires, Contraction.Logic.Prog.triangle_wires and Contraction.Logic.Prog.braiding_def; its duals, by Contraction.Logic.Prog.coevaluation_evaluation, Contraction.Logic.Prog.evaluation_coevaluation, Contraction.Logic.Prog.exactPairingDual and Contraction.Logic.Prog.exactPairingOfDual, with cup and cap the wires of the identity, Contraction.Logic.Prog.coevaluation_ofDual_series and Contraction.Logic.Prog.evaluation_ofDual_series; and its scalars, Contraction.Logic.Prog.scalarsMulEquiv, Contraction.Logic.Prog.exists_scalar_relabel, Contraction.Logic.Prog.scalar_comp_series and Contraction.Logic.Prog.id_unit_series; at 1, the steps Composition, Contraction.AtOne.Series.execution_noLiteralOn, Contraction.AtOne.Series.heads_execution and Contraction.AtOne.Series.LiesOn.execution, and Identities, Contraction.AtOne.Series.execution_add_wires and Contraction.AtOne.Series.execution_add_wires_relabel; and that the series at 1 form such a family, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, so that Prog at 1 is compact closed, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2",
    "lean": [
     {
      "name": "Contraction.AtOne.InterfaceProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
-     "line": 215
+     "line": 216
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
-     "line": 519
+     "line": 520
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.rigidCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
-     "line": 546
+     "line": 547
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.compactClosed",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
-     "line": 656
+     "line": 668
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.homEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
-     "line": 235
+     "line": 236
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.toSym_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
-     "line": 246
+     "line": 247
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.toCalculusMonoidal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
-     "line": 514
+     "line": 515
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.equivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
-     "line": 570
+     "line": 582
     },
     {
      "name": "Contraction.Logic.ExecutionRules",
@@ -3034,7 +3034,7 @@
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.SlackType.linearHom, (1) Contraction.Logic.SlackType.tensor and Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.SlackType.isMap_tensor_iff and Contraction.Logic.SlackType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.SlackType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.tensor and Contraction.Logic.SlackType.IsMap.par, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of (4), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog",
+   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.SlackType.linearHom, (1) Contraction.Logic.SlackType.tensor and Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.SlackType.isMap_tensor_iff and Contraction.Logic.SlackType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.SlackType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.tensor and Contraction.Logic.SlackType.IsMap.par, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and with the paper's own Prog as an instance, the monoidal closed category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalClosed, at main b9262f90; by hand: the rest of (4), proof in the paper",
    "lean": [
     {
      "name": "Contraction.Logic.SlackType.linearHom",
@@ -3095,13 +3095,23 @@
      "name": "Contraction.Logic.Prog.monoidalClosed",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean",
      "line": 262
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.monoidalClosed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 560
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 663,
-     "end_line": 679
+     "line": 665,
+     "end_line": 681
     },
     {
      "file": "sections/app-proofs-types.tex",
@@ -3151,8 +3161,8 @@
    "title": "Interval formulas",
    "label": "thm:interval-formulas",
    "file": "sections/s4-types.tex",
-   "line": 691,
-   "end_line": 718,
+   "line": 693,
+   "end_line": 720,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3339,8 +3349,8 @@
    "title": "The adjoints and the tensor",
    "label": "cor:adjoints-tensor",
    "file": "sections/s4-types.tex",
-   "line": 781,
-   "end_line": 807,
+   "line": 783,
+   "end_line": 809,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3400,8 +3410,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 827,
-     "end_line": 874
+     "line": 829,
+     "end_line": 876
     }
    ],
    "cites": [
@@ -3431,8 +3441,8 @@
    "title": "The ends of a tensor",
    "label": "prop:ends-tensor",
    "file": "sections/s4-types.tex",
-   "line": 884,
-   "end_line": 905,
+   "line": 886,
+   "end_line": 907,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3523,8 +3533,8 @@
    "title": "The comparisons need not be invertible",
    "label": "ex:comparisons",
    "file": "sections/s4-types.tex",
-   "line": 936,
-   "end_line": 963,
+   "line": 938,
+   "end_line": 965,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -3547,8 +3557,8 @@
    "title": "The slack tensor does not descend",
    "label": "ex:no-descent",
    "file": "sections/s4-types.tex",
-   "line": 968,
-   "end_line": 983,
+   "line": 970,
+   "end_line": 985,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -3573,8 +3583,8 @@
    "title": "Units",
    "label": "prop:units",
    "file": "sections/s4-types.tex",
-   "line": 1008,
-   "end_line": 1058,
+   "line": 1010,
+   "end_line": 1060,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "partly Lean",
@@ -3665,8 +3675,8 @@
    "title": "Not compact closed",
    "label": "prop:not-compact",
    "file": "sections/s4-types.tex",
-   "line": 1092,
-   "end_line": 1108,
+   "line": 1094,
+   "end_line": 1110,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -3704,8 +3714,8 @@
    "title": "Partitions",
    "label": "prop:partitions",
    "file": "sections/s4-types.tex",
-   "line": 1135,
-   "end_line": 1152,
+   "line": 1137,
+   "end_line": 1154,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
