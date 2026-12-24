@@ -1,7 +1,7 @@
 import Mathlib.CategoryTheory.Equivalence
 import Mathlib.CategoryTheory.Groupoid
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Selection
-import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Weights
+import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Degrees
 
 /-!
 # The staging theorem as an equivalence of groupoids
@@ -19,10 +19,10 @@ skeletal presentation: the core's `X.hide A`, one labelled clause for each class
 
 * **The two groupoids.** `AcceptedInteraction Y C`, for a programme `Y` whose clauses carry no
   groups, is `Int_C(Y)`: the interactions accepted over `Y` on `C`, with the isomorphisms of
-  Definition 2.6 taken on the instances (`InstanceIso`). `StagedInteraction X A W B` is
+  Definition 2.12 taken on the instances (`InstanceIso`). `StagedInteraction X A W B` is
   `Int_B(X_A + W)`: the interactions accepted over `W.union (X.hide A)` on `B`, with the symmetric
   isomorphisms (`SymmetricIso`), which carry an automorphism of `δ_c` at each instance of a class
-  `c`: the isomorphisms of Definition 3.12 over the skeletal presentation.
+  `c`: the isomorphisms of Definition 3.11 over the skeletal presentation.
 * **Expansion** (`expansionFunctor`) is the functor `E` of
   `SymmetricIso.acceptedExpansion`, fully faithful (`expansionFullyFaithful`, from
   `SymmetricIso.acceptedExpansion_bijective_of_avoids`).
@@ -39,10 +39,10 @@ skeletal presentation: the core's `X.hide A`, one labelled clause for each class
   `interactionDegree_expansionFunctor`, `interactionWeight_collapse`,
   `interactionDegree_collapse`). The weight of an interaction is the product of the weights of
   its instances, its degree their sum (`interactionDegree`); the class of `X` on `A` at a residual
-  instance has the weight and the degree of its representative (`classWeight`, `classDegree`),
-  those of the object `δ_c` of `X_A`. Expansion keeps both, as it replaces each residual instance
-  by the instances of `δ_c` (`interactionWeight_expand`, `interactionDegree_expand`), and so does
-  collapse. Expansion keeps residuals up to variants (`residual_expansionFunctor`).
+  instance has the weight and the degree of its representative (`classWeight`, `classDegree`,
+  in `TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Degrees`), those of the object `δ_c`
+  of `X_A`. Expansion keeps both, as it replaces each residual instance by the instances of `δ_c`
+  (`interactionWeight_expand`, `interactionDegree_expand`), and so does collapse. Expansion keeps residuals up to variants (`residual_expansionFunctor`).
 
 **Deviations from the paper.** The paper's `X_A` is the whole groupoid `Int_A(X)`, and its
 collapse needs no choice: a block is itself an object of `X_A`. On the skeletal presentation a
@@ -51,17 +51,19 @@ for each block, and the composites are isomorphic to the identities through thes
 rather than through renamings of instances alone. The paper's equivalence is over `Rc`; the
 library has no groupoid `Rc` and no residual functor on isomorphisms, so the statement over `Rc`
 is kept on objects: residuals up to variants. The paper's identification of `X_A` with its
-skeletal presentation (Lemma A.2, execution respects equivalence) is not formalised.
+skeletal presentation (Lemma 3.20, execution respects equivalence) is not formalised.
 
 Core declarations used: `Staging.Contraction`, `Staging.Contraction.nonempty`,
 `Staging.Contraction.contracted`, `Staging.Contraction.iso`, `Staging.Contraction.admissible`,
-`Staging.expand_instances`, `Staging.admissible_expand`, `Programme.accepted_blockOf`,
+`Staging.admissible_expand`, `Programme.accepted_blockOf`,
 `Programme.accepted_of_iso`, `Programme.accepted_of_accepted_expand`,
 `Programme.values_union_eq_direct`, `Programme.residual_expand_variant`,
 `ProgrammeExecution.isomorphic_rep`. Package declarations used: `InstanceIso`,
 `InstanceIso.ofIso`, `SymmetricIso`, `SymmetricIso.acceptedExpansion` and its laws,
 `SymmetricIso.acceptedExpansion_bijective_of_avoids`, `accepted_union_hide_or_iff`,
-`accepted_expand_or`, `linksAtInstances_rep`, `interactionWeight`, `interactionWeight_eq`.
+`accepted_expand_or`, `linksAtInstances_rep`, `interactionWeight`, `interactionWeight_eq`,
+`interactionDegree`, `interactionDegree_eq`, `interactionWeight_expand`,
+`interactionDegree_expand`, `classWeight`, `classDegree`.
 -/
 
 namespace Contraction
@@ -71,84 +73,6 @@ open scoped ENNReal
 
 universe u v
 
-/-! ## Degrees -/
-
-namespace InstanceIso
-
-variable {ι : Type u} {δ δ' : TranscendentalSyntax.Interaction ι}
-
-/-- An isomorphism on the instances keeps the sum of any function of the indices of the
-instances. -/
-theorem sum_map_instances {M : Type*} [AddCommMonoid M] (f : InstanceIso δ δ') (g : ι → M) :
-    (δ'.instances.map g).sum = (δ.instances.map g).sum := by
-  rw [← Fin.sum_univ_fun_getElem, ← Fin.sum_univ_fun_getElem]
-  refine (Fintype.sum_equiv f.toEquiv _ _ fun n => ?_).symm
-  have := f.index_eq n
-  simp only [Fin.getElem_fin] at this
-  rw [this]
-
-end InstanceIso
-
-section Degrees
-
-variable {ι : Type u}
-
-/-- **The degree of an interaction**: the sum of the degrees of the indices of its instances,
-the degree `n(Γ) = Σ_v n(x_v)` of an object of an execution (Paper I, Definition 3.14). -/
-def interactionDegree (n : ι → ℕ) (δ : TranscendentalSyntax.Interaction ι) : ℕ :=
-  (δ.instances.map n).sum
-
-/-- Isomorphic interactions have the same degree. -/
-theorem interactionDegree_eq {n : ι → ℕ} {δ δ' : TranscendentalSyntax.Interaction ι}
-    (f : InstanceIso δ δ') : interactionDegree n δ' = interactionDegree n δ :=
-  f.sum_map_instances n
-
-end Degrees
-
-/-! ## Expansion keeps weights and degrees -/
-
-section Expansion
-
-variable {ι : Type u} {ι' : Type u} {K : Type u} {Symbol : Type v} {Ψ : ι → Clause Symbol}
-
-/-- **Expansion keeps weights**: with the weight of its piece at each instance of a piece, an
-interaction has the weight of its expansion. -/
-theorem interactionWeight_expand (rep : K → TranscendentalSyntax.Interaction ι)
-    (wW : ι' → ℝ≥0∞) (wX : ι → ℝ≥0∞) (ε : TranscendentalSyntax.Interaction (ι' ⊕ K)) :
-    interactionWeight (Sum.elim wW wX) (expand Ψ rep ε) =
-      interactionWeight (Sum.elim wW fun k => interactionWeight wX (rep k)) ε := by
-  unfold interactionWeight
-  rw [expand_instances]
-  generalize ε.instances = L
-  induction L with
-  | nil => simp
-  | cons s L ih =>
-      rw [List.flatMap_cons, List.map_append, List.prod_append, ih, List.map_cons,
-        List.prod_cons]
-      cases s with
-      | inl j => simp [block]
-      | inr k => simp [block, List.map_map, Function.comp_def]
-
-/-- **Expansion keeps degrees**: with the degree of its piece at each instance of a piece, an
-interaction has the degree of its expansion. -/
-theorem interactionDegree_expand (rep : K → TranscendentalSyntax.Interaction ι)
-    (nW : ι' → ℕ) (nX : ι → ℕ) (ε : TranscendentalSyntax.Interaction (ι' ⊕ K)) :
-    interactionDegree (Sum.elim nW nX) (expand Ψ rep ε) =
-      interactionDegree (Sum.elim nW fun k => interactionDegree nX (rep k)) ε := by
-  unfold interactionDegree
-  rw [expand_instances]
-  generalize ε.instances = L
-  induction L with
-  | nil => simp
-  | cons s L ih =>
-      rw [List.flatMap_cons, List.map_append, List.sum_append, ih, List.map_cons,
-        List.sum_cons]
-      cases s with
-      | inl j => simp [block]
-      | inr k => simp [block, List.map_map, Function.comp_def]
-
-end Expansion
-
 /-! ## The two groupoids -/
 
 section Groupoids
@@ -157,8 +81,8 @@ variable {Symbol : Type v} {ι : Type u}
 
 variable (Y : Programme ι Symbol) (C : Symbol → Prop) in
 /-- **The groupoid `Int_C(Y)`** of a programme whose clauses carry no groups (Paper I,
-Definition 3.13): its interactions accepted on `C`. Its morphisms are the isomorphisms of
-Definition 2.6, taken on the instances (`InstanceIso`). -/
+Definition 3.12): its interactions accepted on `C`. Its morphisms are the isomorphisms of
+Definition 2.12, taken on the instances (`InstanceIso`). -/
 structure AcceptedInteraction where
   /-- The interaction. -/
   interaction : TranscendentalSyntax.Interaction ι
@@ -187,7 +111,7 @@ variable [DecidableEq Symbol] {κ : Type u}
 variable (X : Programme ι Symbol) (A : Symbol → Prop) (W : Programme κ Symbol)
   (B : Symbol → Prop) in
 /-- **The groupoid `Int_B(X_A + W)`**, with `X_A` read on its skeletal presentation (Paper I,
-Definitions 3.13 and 3.14): the interactions accepted over `W.union (X.hide A)` on `B`. Its
+Definitions 3.12 and 3.15): the interactions accepted over `W.union (X.hide A)` on `B`. Its
 morphisms are the symmetric isomorphisms (`SymmetricIso`), which carry an automorphism of the
 representative of the class at each residual instance. -/
 structure StagedInteraction where
@@ -385,18 +309,6 @@ theorem residual_expansionFunctor (hW : W.Avoids A) (δ : StagedInteraction X A 
   Programme.residual_expand_variant (fun _ => Or.inl) ((accepted_union_hide_or_iff hW).2 δ.accepted)
 
 /-! ### Weights and degrees -/
-
-variable (X A) in
-/-- **The weight of a class** of `X` on `A`: the weight of its representative, the weight
-`w(δ_c) = ∏_v w(x_v)` of the object `δ_c` of `X_A`. -/
-noncomputable def classWeight (w : ι → ℝ≥0∞) (c : ProgrammeExecution X A) : ℝ≥0∞ :=
-  interactionWeight w (ProgrammeExecution.rep X A c)
-
-variable (X A) in
-/-- **The degree of a class** of `X` on `A`: the degree of its representative, the degree
-`n(δ_c) = Σ_v n(x_v)` of the object `δ_c` of `X_A`. -/
-noncomputable def classDegree (n : ι → ℕ) (c : ProgrammeExecution X A) : ℕ :=
-  interactionDegree n (ProgrammeExecution.rep X A c)
 
 /-- **Expansion keeps weights** (Paper I, Theorem 4.24): with the weights of `W` and the weights
 `w(δ_c)` of the classes of `X` on `A`, an accepted interaction over `X_A + W` has the weight of
