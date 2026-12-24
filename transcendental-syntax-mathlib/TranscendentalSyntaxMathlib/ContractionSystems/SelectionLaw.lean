@@ -90,7 +90,7 @@ theorem freeMarks_freeMarks (q q' : Set Ty) (m : Sym2 Ty → k) :
 /-- **The monoid of selections** (Theorem 5.6(1), ALG-340, with Definition 5.4, ALG-045): the
 composite `σ · σ' = (m + [no type in q] m', q ∪ q')`, first `σ` and then `σ'`, is associative,
 with the unit `(0, ∅)`. Associativity rests on `freeMarks_freeMarks`. -/
-noncomputable instance : Monoid (Selection k Ty) where
+noncomputable instance instMonoid : Monoid (Selection k Ty) where
   mul σ σ' := ⟨σ.marks + freeMarks σ.required σ'.marks, σ.required ∪ σ'.required⟩
   one := ⟨0, ∅⟩
   mul_assoc σ σ' σ'' := by
@@ -122,6 +122,309 @@ theorem one_required : (1 : Selection k Ty).required = ∅ :=
   rfl
 
 end Selection
+
+namespace Selection
+
+variable {k Ty : Type*} [AddMonoidWithOne k]
+
+variable (k) in
+/-- The selection with marks in `k` of a selection with marks in `ℕ`. -/
+def castMarks (σ : Selection ℕ Ty) : Selection k Ty :=
+  ⟨fun e => (σ.marks e : k), σ.required⟩
+
+theorem castMarks_mul (σ σ' : Selection ℕ Ty) :
+    castMarks k (σ * σ') = castMarks k σ * castMarks k σ' := by
+  refine Selection.ext (funext fun e => ?_) rfl
+  show ((σ.marks e + freeMarks σ.required σ'.marks e : ℕ) : k) =
+    (σ.marks e : k) + freeMarks σ.required (fun e => (σ'.marks e : k)) e
+  by_cases h : LinearContractionSystem.IsFree σ.required e
+  · rw [freeMarks_of_isFree h, freeMarks_of_isFree h, Nat.cast_add]
+  · rw [freeMarks_of_not_isFree h, freeMarks_of_not_isFree h, Nat.cast_add, Nat.cast_zero]
+
+theorem castMarks_zero_mk (q : Set Ty) :
+    castMarks k (⟨0, q⟩ : Selection ℕ Ty) = ⟨0, q⟩ :=
+  Selection.ext (funext fun _ => Nat.cast_zero) rfl
+
+theorem castMarks_indicator_mk (e : Sym2 Ty) (q : Set Ty) :
+    castMarks k (⟨Set.indicator {e} 1, q⟩ : Selection ℕ Ty) = ⟨Set.indicator {e} 1, q⟩ := by
+  refine Selection.ext (funext fun e' => ?_) rfl
+  show ((Set.indicator {e} (1 : Sym2 Ty → ℕ) e' : ℕ) : k) = Set.indicator {e} (1 : Sym2 Ty → k) e'
+  by_cases h : e' ∈ ({e} : Set (Sym2 Ty))
+  · rw [Set.indicator_of_mem h, Set.indicator_of_mem h, Pi.one_apply, Pi.one_apply, Nat.cast_one]
+  · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem h, Nat.cast_zero]
+
+/-- With no type of `e` in `q`, `(0, q) · (1_e, ∅) = (1_e, q)`. -/
+theorem zero_mk_mul_indicator_mk {q : Set Ty} {e : Sym2 Ty}
+    (he : LinearContractionSystem.IsFree q e) :
+    (⟨0, q⟩ : Selection k Ty) * ⟨Set.indicator {e} 1, ∅⟩ = ⟨Set.indicator {e} 1, q⟩ := by
+  refine Selection.ext ?_ (Set.union_empty q)
+  show (0 : Sym2 Ty → k) + freeMarks q (Set.indicator {e} (1 : Sym2 Ty → k)) =
+    Set.indicator {e} 1
+  rw [zero_add]
+  funext e'
+  by_cases h : e' = e
+  · rw [h]
+    exact freeMarks_of_isFree he
+  · have h' : e' ∉ ({e} : Set (Sym2 Ty)) := h
+    by_cases hf : LinearContractionSystem.IsFree q e'
+    · rw [freeMarks_of_isFree hf]
+    · rw [freeMarks_of_not_isFree hf, Set.indicator_of_notMem h']
+
+/-- `(1_e, ∅) · (1_{e'}, ∅) = (1_e + 1_{e'}, ∅)`. -/
+theorem indicator_mk_mul_indicator_mk (e e' : Sym2 Ty) :
+    (⟨Set.indicator {e} 1, ∅⟩ : Selection k Ty) * ⟨Set.indicator {e'} 1, ∅⟩ =
+      ⟨Set.indicator {e} 1 + Set.indicator {e'} 1, ∅⟩ := by
+  refine Selection.ext ?_ (Set.union_empty ∅)
+  show Set.indicator {e} 1 + freeMarks ∅ (Set.indicator {e'} (1 : Sym2 Ty → k)) =
+    Set.indicator {e} 1 + Set.indicator {e'} 1
+  rw [freeMarks_empty]
+
+end Selection
+
+/-! ## Grades -/
+
+section Grading
+
+variable {k X : Type*} [Field k]
+
+/-- An operator on the formal combinations of `X` *lowers the grade* `g` by `d`: it sends each
+`x` to a combination of elements of grade `g x - d`, and to `0` when `g x < d`. -/
+def LowersBy (g : X → ℕ) (T : Module.End k (X →₀ k)) (d : ℕ) : Prop :=
+  ∀ x, T (Finsupp.single x 1) ∈ Finsupp.supported k k {y | g y + d = g x}
+
+variable {g : X → ℕ}
+
+theorem eq_zero_of_mem_supported_of_forall_notMem {s : Set X} {w : X →₀ k}
+    (hw : w ∈ Finsupp.supported k k s) (hs : ∀ y, y ∉ s) : w = 0 := by
+  ext y
+  by_contra h
+  exact hs y (hw (Finsupp.mem_support_iff.2 h))
+
+theorem LowersBy.mem {T : Module.End k (X →₀ k)} {d : ℕ} (hT : LowersBy g T d) {b n : ℕ}
+    {w : X →₀ k} (hw : w ∈ Finsupp.supported k k {y | g y + b = n}) :
+    T w ∈ Finsupp.supported k k {y | g y + (d + b) = n} := by
+  rw [LinearContractionSystem.linearMap_apply_eq_sum T w, Finsupp.sum]
+  refine Submodule.sum_mem _ fun y hy => Submodule.smul_mem _ _ ?_
+  have hy' : g y + b = n := hw hy
+  refine Finsupp.supported_mono (fun z hz => ?_) (hT y)
+  have hz' : g z + d = g y := hz
+  show g z + (d + b) = n
+  omega
+
+theorem LowersBy.one : LowersBy g (1 : Module.End k (X →₀ k)) 0 := fun x =>
+  Finsupp.single_mem_supported k 1 (show g x + 0 = g x from rfl)
+
+theorem LowersBy.mul {T T' : Module.End k (X →₀ k)} {d d' : ℕ} (hT : LowersBy g T d)
+    (hT' : LowersBy g T' d') : LowersBy g (T' * T) (d' + d) := fun x => by
+  rw [mul_apply_eq_comp]
+  exact hT'.mem (hT x)
+
+theorem LowersBy.pow {T : Module.End k (X →₀ k)} {d : ℕ} (hT : LowersBy g T d) :
+    ∀ i : ℕ, LowersBy g (T ^ i) (d * i)
+  | 0 => by rw [pow_zero, Nat.mul_zero]; exact LowersBy.one
+  | i + 1 => by rw [pow_succ, Nat.mul_succ]; exact hT.mul (hT.pow i)
+
+/-- A grade-keeping operator commutes with taking the part of a given grade. -/
+theorem LowersBy.filter_comm {P : Module.End k (X →₀ k)} (hP : LowersBy g P 0) (a n : ℕ)
+    (w : X →₀ k) :
+    (P w).filter (fun y => g y + a = n) = P (w.filter (fun y => g y + a = n)) := by
+  induction w using Finsupp.induction_linear with
+  | zero => simp only [map_zero, Finsupp.filter_zero]
+  | add v w hv hw => rw [map_add, Finsupp.filter_add, hv, hw, Finsupp.filter_add, map_add]
+  | single x c =>
+    rw [← Finsupp.smul_single_one, map_smul, Finsupp.filter_smul, Finsupp.filter_smul, map_smul]
+    congr 1
+    by_cases hx : g x + a = n
+    · rw [Finsupp.filter_single_of_pos (fun y => g y + a = n) hx]
+      refine (Finsupp.filter_eq_self_iff _ _).2 fun y hy => ?_
+      have h' : g y + 0 = g x := hP x (Finsupp.mem_support_iff.2 hy)
+      show g y + a = n
+      omega
+    · rw [Finsupp.filter_single_of_neg (fun y => g y + a = n) hx, map_zero]
+      refine (Finsupp.filter_eq_zero_iff _ _).2 fun y hy => ?_
+      by_contra hne
+      have h' : g y + 0 = g x := hP x (Finsupp.mem_support_iff.2 hne)
+      have hy' : g y + a = n := hy
+      omega
+
+/-- For `A` lowering the grade by `2`, the part of grade `n - (2 i + b)` of `e^A w`, for `w` of
+grade `n - b`, is `A^i w / i!`. -/
+theorem filter_locExp {A : Module.End k (X →₀ k)} (hA : LowersBy g A 2)
+    (hA' : LocallyNilpotent A) {b n : ℕ} {w : X →₀ k}
+    (hw : w ∈ Finsupp.supported k k {y | g y + b = n}) {a : ℕ} (i : ℕ) (ha : a = 2 * i + b) :
+    (locExp A w).filter (fun y => g y + a = n) = ((i.factorial : k)⁻¹) • (A ^ i) w := by
+  have hN : (A ^ (n + i + 1)) w = 0 :=
+    eq_zero_of_mem_supported_of_forall_notMem ((hA.pow _).mem hw) fun y hy => by
+      have hy' : g y + (2 * (n + i + 1) + b) = n := hy
+      omega
+  rw [locExp_apply hA' hN, expSum, Finsupp.filter_sum, Finset.sum_eq_single i]
+  · have hfi : ((A ^ i) w).filter (fun y => g y + a = n) = (A ^ i) w :=
+      (Finsupp.filter_eq_self_iff _ _).2 fun y hy => by
+        have h' : g y + (2 * i + b) = n := (hA.pow i).mem hw (Finsupp.mem_support_iff.2 hy)
+        show g y + a = n
+        omega
+    rw [Finsupp.filter_smul, hfi]
+  · intro j _ hji
+    have hfj : ((A ^ j) w).filter (fun y => g y + a = n) = 0 :=
+      (Finsupp.filter_eq_zero_iff _ _).2 fun y hy => by
+        by_contra hne
+        have h' : g y + (2 * j + b) = n := (hA.pow j).mem hw (Finsupp.mem_support_iff.2 hne)
+        have hy' : g y + a = n := hy
+        omega
+    rw [Finsupp.filter_smul, hfj, smul_zero]
+  · intro hi
+    exact absurd (Finset.mem_range.2 (by omega)) hi
+
+/-- For `A` lowering the grade by `2`, `e^A w` has no part of grade above that of `w`. -/
+theorem filter_locExp_of_lt {A : Module.End k (X →₀ k)} (hA : LowersBy g A 2)
+    (hA' : LocallyNilpotent A) {b n : ℕ} {w : X →₀ k}
+    (hw : w ∈ Finsupp.supported k k {y | g y + b = n}) {a : ℕ} (ha : a < b) :
+    (locExp A w).filter (fun y => g y + a = n) = 0 := by
+  have hN : (A ^ (n + 1)) w = 0 :=
+    eq_zero_of_mem_supported_of_forall_notMem ((hA.pow _).mem hw) fun y hy => by
+      have hy' : g y + (2 * (n + 1) + b) = n := hy
+      omega
+  rw [locExp_apply hA' hN, expSum, Finsupp.filter_sum]
+  refine Finset.sum_eq_zero fun j _ => ?_
+  have hfj : ((A ^ j) w).filter (fun y => g y + a = n) = 0 :=
+    (Finsupp.filter_eq_zero_iff _ _).2 fun y hy => by
+      by_contra hne
+      have h' : g y + (2 * j + b) = n := (hA.pow j).mem hw (Finsupp.mem_support_iff.2 hne)
+      have hy' : g y + a = n := hy
+      omega
+  rw [Finsupp.filter_smul, hfj, smul_zero]
+
+/-- **First-order part**: if `A` lowers the grade by `2`, `P` keeps it and `e^A P = P e^A`, then
+`A` and `P` commute. -/
+theorem commute_of_locExp_mul {A P : Module.End k (X →₀ k)} (hA : LowersBy g A 2)
+    (hA' : LocallyNilpotent A) (hP : LowersBy g P 0) (h : locExp A * P = P * locExp A) :
+    Commute A P := by
+  show A * P = P * A
+  refine LinearContractionSystem.linearMap_ext_single fun x => ?_
+  have hv : Finsupp.single x (1 : k) ∈ Finsupp.supported k k {y | g y + 0 = g x} :=
+    Finsupp.single_mem_supported k 1 (show g x + 0 = g x from rfl)
+  have hPv : P (Finsupp.single x 1) ∈ Finsupp.supported k k {y | g y + 0 = g x} := hP.mem hv
+  have h1 := congrArg (Finsupp.filter (fun y => g y + 2 = g x))
+    (LinearMap.congr_fun h (Finsupp.single x 1))
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, filter_locExp hA hA' hPv (a := 2) 1 rfl,
+    hP.filter_comm, filter_locExp hA hA' hv (a := 2) 1 rfl] at h1
+  simp only [Nat.factorial_one, Nat.cast_one, inv_one, one_smul, pow_one] at h1
+  rw [mul_apply_eq_comp, mul_apply_eq_comp]
+  exact h1
+
+/-- The part of grade `g x - 4` of `e^A e^B x`, for `A` and `B` lowering the grade by `2`. -/
+theorem filter_locExp_locExp {A B : Module.End k (X →₀ k)} (hA : LowersBy g A 2)
+    (hA' : LocallyNilpotent A) (hB : LowersBy g B 2) (hB' : LocallyNilpotent B) (x : X) :
+    (locExp A (locExp B (Finsupp.single x 1))).filter (fun y => g y + 4 = g x) =
+      (2 : k)⁻¹ • (A ^ 2) (Finsupp.single x 1) + A (B (Finsupp.single x 1)) +
+        (2 : k)⁻¹ • (B ^ 2) (Finsupp.single x 1) := by
+  have hv : Finsupp.single x (1 : k) ∈ Finsupp.supported k k {y | g y + 0 = g x} :=
+    Finsupp.single_mem_supported k 1 (show g x + 0 = g x from rfl)
+  have hN : (B ^ (3 + g x)) (Finsupp.single x 1) = 0 :=
+    eq_zero_of_mem_supported_of_forall_notMem ((hB.pow _).mem hv) fun y hy => by
+      have hy' : g y + (2 * (3 + g x) + 0) = g x := hy
+      omega
+  have htail : ∀ j, (locExp A (((3 + j).factorial : k)⁻¹ •
+      (B ^ (3 + j)) (Finsupp.single x 1))).filter (fun y => g y + 4 = g x) = 0 := fun j => by
+    rw [map_smul, Finsupp.filter_smul,
+      filter_locExp_of_lt hA hA' ((hB.pow (3 + j)).mem hv) (by omega), smul_zero]
+  rw [locExp_apply hB' hN, expSum, map_sum, Finsupp.filter_sum, Finset.sum_range_add,
+    Finset.sum_eq_zero fun j _ => htail j, add_zero]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, map_smul,
+    Finsupp.filter_smul]
+  rw [filter_locExp hA hA' ((hB.pow 0).mem hv) (a := 4) 2 rfl,
+    filter_locExp hA hA' ((hB.pow 1).mem hv) (a := 4) 1 rfl,
+    filter_locExp hA hA' ((hB.pow 2).mem hv) (a := 4) 0 rfl]
+  simp only [Nat.factorial_zero, Nat.factorial_one, Nat.factorial_two, Nat.cast_one,
+    Nat.cast_ofNat, inv_one, one_smul, pow_zero, pow_one, one_apply_eq_self]
+
+/-- **Second-order part**: if `A` and `B` lower the grade by `2` and `e^A e^B = e^B e^A`, then `A`
+and `B` commute. -/
+theorem commute_of_locExp_mul_locExp {A B : Module.End k (X →₀ k)} (hA : LowersBy g A 2)
+    (hA' : LocallyNilpotent A) (hB : LowersBy g B 2) (hB' : LocallyNilpotent B)
+    (h : locExp A * locExp B = locExp B * locExp A) : Commute A B := by
+  show A * B = B * A
+  refine LinearContractionSystem.linearMap_ext_single fun x => ?_
+  have h1 := congrArg (Finsupp.filter (fun y => g y + 4 = g x))
+    (LinearMap.congr_fun h (Finsupp.single x 1))
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, filter_locExp_locExp hA hA' hB hB',
+    filter_locExp_locExp hB hB' hA hA'] at h1
+  rw [mul_apply_eq_comp, mul_apply_eq_comp]
+  linear_combination (norm := module) h1
+
+end Grading
+
+/-! ## Locally finite sums of operators -/
+
+section LocallyFinite
+
+variable {k M ι : Type*} [Field k] [AddCommGroup M] [Module k M]
+
+/-- A family of operators `D c`, indexed by the marks `c : ι → k`, is a **locally finite sum** of
+the operators `T e`: on each vector it is a finite sum `∑ c e • T e`. -/
+def IsLocallyFiniteSum (D : (ι → k) → Module.End k M) (T : ι → Module.End k M) : Prop :=
+  ∀ v, ∃ S : Finset ι, (∀ e ∉ S, T e v = 0) ∧ ∀ c, D c v = ∑ e ∈ S, c e • T e v
+
+theorem IsLocallyFiniteSum.eq_sum_of_subset {D : (ι → k) → Module.End k M}
+    {T : ι → Module.End k M} {v : M} {S U : Finset ι} (hS0 : ∀ e ∉ S, T e v = 0)
+    (hS : ∀ c, D c v = ∑ e ∈ S, c e • T e v) (hSU : S ⊆ U) (c : ι → k) :
+    D c v = ∑ e ∈ U, c e • T e v := by
+  rw [hS c]
+  exact Finset.sum_subset hSU fun e _ he => by rw [hS0 e he, smul_zero]
+
+/-- If the operators `T e` commute with each other, so do the sums `D c`. -/
+theorem IsLocallyFiniteSum.commute {D : (ι → k) → Module.End k M} {T : ι → Module.End k M}
+    (h : IsLocallyFiniteSum D T) (hT : ∀ e e', Commute (T e) (T e')) (c c' : ι → k) :
+    Commute (D c) (D c') := by
+  classical
+  show D c * D c' = D c' * D c
+  refine LinearMap.ext fun v => ?_
+  obtain ⟨S, hS0, hS⟩ := h v
+  choose S' hS'0 hS' using fun e => h (T e v)
+  have hSU : S ⊆ S ∪ S.biUnion S' := Finset.subset_union_left
+  have key : ∀ (b : ι → k) e', e' ∈ S ∪ S.biUnion S' →
+      D b (T e' v) = ∑ e ∈ S ∪ S.biUnion S', b e • T e (T e' v) := by
+    intro b e' _
+    by_cases h' : e' ∈ S
+    · exact IsLocallyFiniteSum.eq_sum_of_subset (hS'0 e') (hS' e')
+        ((Finset.subset_biUnion_of_mem S' h').trans Finset.subset_union_right) b
+    · rw [hS0 e' h', map_zero]
+      simp only [map_zero, smul_zero, Finset.sum_const_zero]
+  have hL : D c (D c' v) =
+      ∑ e' ∈ S ∪ S.biUnion S', ∑ e ∈ S ∪ S.biUnion S', c' e' • c e • T e (T e' v) := by
+    rw [IsLocallyFiniteSum.eq_sum_of_subset hS0 hS hSU c', map_sum]
+    refine Finset.sum_congr rfl fun e' he' => ?_
+    rw [map_smul, key c e' he', Finset.smul_sum]
+  have hR : D c' (D c v) =
+      ∑ e ∈ S ∪ S.biUnion S', ∑ e' ∈ S ∪ S.biUnion S', c e • c' e' • T e' (T e v) := by
+    rw [IsLocallyFiniteSum.eq_sum_of_subset hS0 hS hSU c, map_sum]
+    refine Finset.sum_congr rfl fun e he => ?_
+    rw [map_smul, key c' e he, Finset.smul_sum]
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, hL, hR, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  rw [smul_comm, ← mul_apply_eq_comp, ← mul_apply_eq_comp, (hT _ _).eq]
+
+/-- If an operator `P` commutes with the operators `T e` of the nonzero marks of `c`, it commutes
+with the sum `D c`. -/
+theorem IsLocallyFiniteSum.commute_of {D : (ι → k) → Module.End k M} {T : ι → Module.End k M}
+    (h : IsLocallyFiniteSum D T) {P : Module.End k M} (c : ι → k)
+    (hP : ∀ e, c e ≠ 0 → Commute P (T e)) : Commute P (D c) := by
+  classical
+  show P * D c = D c * P
+  refine LinearMap.ext fun v => ?_
+  obtain ⟨S, hS0, hS⟩ := h v
+  obtain ⟨S', hS'0, hS'⟩ := h (P v)
+  rw [mul_apply_eq_comp, mul_apply_eq_comp,
+    IsLocallyFiniteSum.eq_sum_of_subset hS0 hS (show S ⊆ S ∪ S' from Finset.subset_union_left) c,
+    IsLocallyFiniteSum.eq_sum_of_subset hS'0 hS' (show S' ⊆ S ∪ S' from Finset.subset_union_right)
+      c, map_sum]
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [map_smul]
+  by_cases hc : c e = 0
+  · rw [hc, zero_smul, zero_smul]
+  · rw [← mul_apply_eq_comp P, (hP e hc).eq, mul_apply_eq_comp]
+
+end LocallyFinite
 
 namespace LinearContractionSystem
 
@@ -819,6 +1122,339 @@ theorem algebraExpectation_mul_algebraExpectation [CharZero k] (h1 : K.TypesKept
 
 /-! ## On the series -/
 
+/-! ## Theorem 5.6(2): when the selection law holds -/
+
+/-- The marks of `σ` lie on the complementary pairs, as in the selections of Definition 4.1. -/
+def MarksOnPairs {M : Type*} [Zero M] (σ : Selection M Ty) : Prop :=
+  ∀ e, σ.marks e ≠ 0 → K.IsComplementaryPair e
+
+theorem marksOnPairs_indicator_mk {M : Type*} [Zero M] [One M] {e : Sym2 Ty}
+    (he : K.IsComplementaryPair e) (q : Set Ty) :
+    K.MarksOnPairs (⟨Set.indicator {e} 1, q⟩ : Selection M Ty) := fun e' h => by
+  by_cases h' : e' ∈ ({e} : Set (Sym2 Ty))
+  · rwa [Set.mem_singleton_iff.1 h']
+  · exact absurd (Set.indicator_of_notMem h' _) h
+
+theorem marksOnPairs_zero_mk {M : Type*} [Zero M] (q : Set Ty) :
+    K.MarksOnPairs (⟨0, q⟩ : Selection M Ty) := fun _ h => (h rfl).elim
+
+/-- The number of positions of the configurations of a class. -/
+noncomputable def classGrade (c : Orbits (Equiv.Perm Pos) Conf) : ℕ := (K.positions c.out).card
+
+theorem card_positions_smul (π : Equiv.Perm Pos) (C : Conf) :
+    (K.positions (π • C)).card = (K.positions C).card := by
+  rw [K.positions_smul, Finset.card_map]
+
+/-- Every contraction of one pair removes two positions. -/
+theorem weighted_single_mem_supported (c : Sym2 Ty → k) (C : Conf) :
+    K.weighted c (Finsupp.single C 1) ∈
+      Finsupp.supported k k {D | (K.positions D).card + 2 = (K.positions C).card} := by
+  rw [weighted_single]
+  refine Submodule.sum_mem _ fun P hP => Submodule.smul_mem _ _ fun D hD => ?_
+  have hP' := (K.mem_pairs).1 hP
+  have hsub : P.toFinset ⊆ K.positions C := fun p hp => hP'.2.1 p (Sym2.mem_toFinset.1 hp)
+  have h2 : 2 ≤ (K.positions C).card := by
+    rw [← Sym2.card_toFinset_of_not_isDiag P hP'.1]
+    exact Finset.card_le_card hsub
+  show (K.positions D).card + 2 = (K.positions C).card
+  rw [K.positions_of_mem_support hP' hD, Finset.card_sdiff_of_subset hsub,
+    Sym2.card_toFinset_of_not_isDiag P hP'.1]
+  omega
+
+/-- On the classes, `D_c` lowers the number of positions by `2`. -/
+theorem lowersBy_descend_weighted (c : Sym2 Ty → k) :
+    LowersBy K.classGrade (descend (Equiv.Perm Pos) (K.weighted c)) 2 := fun x => by
+  rw [descend_single, one_smul]
+  exact toOrbits_mem_supported (P := fun D => (K.positions D).card + 2 = (K.positions x.out).card)
+    (fun π C => by simp only [K.card_positions_smul]) (K.weighted_single_mem_supported c x.out)
+
+/-- On the classes, `cp_q` keeps the number of positions. -/
+theorem lowersBy_descend_projectTypes (q : Set Ty) :
+    LowersBy K.classGrade (descend (Equiv.Perm Pos) (K.projectTypes q)) 0 := fun x => by
+  rw [descend_single, one_smul]
+  by_cases h : K.TypesOutside q x.out
+  · rw [K.projectTypes_single_of_outside h, toOrbits_single, Quotient.out_eq']
+    exact Finsupp.single_mem_supported k 1 (show K.classGrade x + 0 = K.classGrade x from rfl)
+  · rw [K.projectTypes_single_of_not_outside h, map_zero]
+    exact Submodule.zero_mem _
+
+theorem locallyNilpotent_descend_weighted (h2 : K.Natural) (c : Sym2 Ty → k) :
+    LocallyNilpotent (descend (Equiv.Perm Pos) (K.weighted c)) :=
+  locallyNilpotent_descend (K.weighted_equivariant h2 c) (K.locallyNilpotent_weighted c)
+
+/-- The pairs of a configuration are complementary pairs of types. -/
+theorem isComplementaryPair_edge {C : Conf} {P : Sym2 Pos} (hP : K.IsPair C P) :
+    K.IsComplementaryPair (K.edge C P) := by
+  induction P using Sym2.ind with
+  | mk p q =>
+    have hpq : p ≠ q := fun h => hP.1 (Sym2.mk_isDiag_iff.2 h)
+    exact ⟨K.typ C p, K.typ C q, hP.2.2 p (Sym2.mem_mk_left p q) q (Sym2.mem_mk_right p q) hpq,
+      rfl⟩
+
+theorem weighted_indicator_single_eq_zero {C : Conf} {e : Sym2 Ty}
+    (he : ∀ P ∈ K.pairs C, K.edge C P ≠ e) :
+    K.weighted (Set.indicator {e} (1 : Sym2 Ty → k)) (Finsupp.single C 1) = 0 := by
+  rw [weighted_single]
+  exact Finset.sum_eq_zero fun P hP => by
+    rw [Set.indicator_of_notMem (fun h => he P hP h), zero_smul]
+
+/-- `D_e = 0` when `e` is not a complementary pair. -/
+theorem weighted_indicator_eq_zero {e : Sym2 Ty} (he : ¬ K.IsComplementaryPair e) :
+    K.weighted (Set.indicator {e} (1 : Sym2 Ty → k)) = 0 :=
+  linearMap_ext_single fun C => by
+    rw [LinearMap.zero_apply]
+    exact K.weighted_indicator_single_eq_zero fun P hP h => he (by
+      rw [← h]
+      exact K.isComplementaryPair_edge ((K.mem_pairs).1 hP))
+
+/-- On a configuration, `D_c` is the finite sum of the operators `D_e` of its pairs, with the
+factors `c e`. -/
+theorem weighted_single_eq_sum (c : Sym2 Ty → k) (C : Conf) {S : Finset (Sym2 Ty)}
+    (hS : ∀ P ∈ K.pairs C, K.edge C P ∈ S) :
+    K.weighted c (Finsupp.single C 1) =
+      ∑ e ∈ S, c e • K.weighted (Set.indicator {e} 1) (Finsupp.single C 1) := by
+  simp only [weighted_single, Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun P hP => ?_
+  rw [← Finset.sum_smul]
+  congr 1
+  rw [Finset.sum_eq_single_of_mem (K.edge C P) (hS P hP) fun e _ he => by
+      rw [Set.indicator_of_notMem (fun h => he (Set.mem_singleton_iff.1 h).symm), mul_zero],
+    Set.indicator_of_mem (Set.mem_singleton _), Pi.one_apply, mul_one]
+
+/-- On the classes, the operators `D_c` are a locally finite sum of the operators `D_e`. -/
+theorem isLocallyFiniteSum_descend_weighted :
+    IsLocallyFiniteSum (fun c : Sym2 Ty → k => descend (Equiv.Perm Pos) (K.weighted c))
+      (fun e => descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} 1))) := by
+  classical
+  intro v
+  have hmem : ∀ x ∈ v.support, ∀ P ∈ K.pairs x.out,
+      K.edge x.out P ∈ v.support.biUnion fun x => (K.pairs x.out).image (K.edge x.out) :=
+    fun x hx P hP => Finset.mem_biUnion.2 ⟨x, hx, Finset.mem_image.2 ⟨P, hP, rfl⟩⟩
+  refine ⟨v.support.biUnion fun x => (K.pairs x.out).image (K.edge x.out), fun e he => ?_,
+    fun c => ?_⟩
+  · dsimp only
+    rw [descend, Finsupp.linearCombination_apply, Finsupp.sum]
+    refine Finset.sum_eq_zero fun x hx => ?_
+    rw [K.weighted_indicator_single_eq_zero (C := x.out) (e := e) fun P hP h => he (by
+      rw [← h]
+      exact hmem x hx P hP), map_zero, smul_zero]
+  · dsimp only
+    simp only [descend, Finsupp.linearCombination_apply, Finsupp.sum, Finset.smul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun x hx => ?_
+    rw [K.weighted_single_eq_sum c x.out (hmem x hx), map_sum, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun e _ => ?_
+    rw [map_smul, smul_comm]
+
+theorem classSelectionExpectation_mk_empty (h2 : K.Natural) (m : Sym2 Ty → k) :
+    K.classSelectionExpectation ⟨m, ∅⟩ = locExp (descend (Equiv.Perm Pos) (K.weighted m)) := by
+  rw [K.classSelectionExpectation_eq h2]
+  dsimp only
+  rw [projectTypes_empty, descend_one, one_mul]
+
+theorem classSelectionExpectation_zero_mk (h2 : K.Natural) (q : Set Ty) :
+    K.classSelectionExpectation ⟨0, q⟩ = descend (Equiv.Perm Pos) (K.projectTypes q) := by
+  rw [K.classSelectionExpectation_eq h2]
+  dsimp only
+  rw [weighted_zero, descend_zero, locExp_zero, mul_one]
+
+/-- **Theorem 5.6(2), sufficiency** (ALG-340), on the classes: in a linear contraction system
+that satisfies (C2), if the operators `D_e` of the complementary pairs commute with each other,
+and `cp_q D_e = D_e cp_q` whenever no type of `e` lies in `q`, then `E_{σ'} E_σ = E_{σ·σ'}` for
+all selections. -/
+theorem classSelectionExpectation_mul_of_commute [CharZero k] (h2 : K.Natural)
+    (hD : ∀ e e', K.IsComplementaryPair e → K.IsComplementaryPair e' →
+      Commute (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} 1)))
+        (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e'} 1))))
+    (hp : ∀ (q : Set Ty) (e : Sym2 Ty), K.IsComplementaryPair e → IsFree q e →
+      Commute (descend (Equiv.Perm Pos) (K.projectTypes q))
+        (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} 1))))
+    (σ σ' : Selection k Ty) :
+    K.classSelectionExpectation σ' * K.classSelectionExpectation σ =
+      K.classSelectionExpectation (σ * σ') := by
+  have hT : ∀ e e' : Sym2 Ty,
+      Commute (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} 1)))
+        (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e'} (1 : Sym2 Ty → k)))) := by
+    intro e e'
+    by_cases he : K.IsComplementaryPair e
+    · by_cases he' : K.IsComplementaryPair e'
+      · exact hD e e' he he'
+      · rw [K.weighted_indicator_eq_zero he', descend_zero]
+        exact Commute.zero_right _
+    · rw [K.weighted_indicator_eq_zero he, descend_zero]
+      exact Commute.zero_left _
+  have hDD : Commute
+      (descend (Equiv.Perm Pos) (K.weighted (Selection.freeMarks σ.required σ'.marks)))
+      (descend (Equiv.Perm Pos) (K.weighted σ.marks)) :=
+    K.isLocallyFiniteSum_descend_weighted.commute hT _ _
+  have hpD : Commute
+      (descend (Equiv.Perm Pos) (K.weighted (Selection.freeMarks σ.required σ'.marks)))
+      (descend (Equiv.Perm Pos) (K.projectTypes σ.required)) := by
+    refine (K.isLocallyFiniteSum_descend_weighted.commute_of _ fun e he => ?_).symm
+    by_cases hc : K.IsComplementaryPair e
+    · exact hp _ e hc (Selection.isFree_of_freeMarks_ne_zero he)
+    · rw [K.weighted_indicator_eq_zero hc, descend_zero]
+      exact Commute.zero_right _
+  have hXp : descend (Equiv.Perm Pos) (K.weighted σ'.marks) *
+      descend (Equiv.Perm Pos) (K.projectTypes σ.required) =
+        descend (Equiv.Perm Pos) (K.weighted (Selection.freeMarks σ.required σ'.marks)) *
+          descend (Equiv.Perm Pos) (K.projectTypes σ.required) := by
+    rw [← descend_mul (K.weighted_equivariant h2 _) (K.projectTypes_equivariant _),
+      ← descend_mul (K.weighted_equivariant h2 _) (K.projectTypes_equivariant _),
+      K.weighted_mul_projectTypes σ.required σ'.marks]
+  rw [K.classSelectionExpectation_eq h2, K.classSelectionExpectation_eq h2,
+    K.classSelectionExpectation_eq h2, Selection.mul_marks, Selection.mul_required,
+    mul_locExp_mul_mul_locExp (K.locallyNilpotent_descend_weighted h2 _)
+      (K.locallyNilpotent_descend_weighted h2 _) (K.locallyNilpotent_descend_weighted h2 _)
+      hXp hpD hDD,
+    ← descend_mul (K.projectTypes_equivariant _) (K.projectTypes_equivariant _),
+    projectTypes_mul_projectTypes, ← descend_add, ← weighted_add,
+    add_comm (Selection.freeMarks σ.required σ'.marks)]
+
+/-- **Theorem 5.6(2), necessity, first part** (ALG-340), on the classes: if the law holds for
+`(1_e, ∅)` and `(1_{e'}, ∅)` in both orders, then `D_e` and `D_{e'}` commute. The proof reads the
+part of `e^{D_{e'}} e^{D_e} = e^{D_e} e^{D_{e'}}` that lowers the number of positions by `4`. -/
+theorem commute_weighted_of_classSelectionExpectation_mul (h2 : K.Natural) (e e' : Sym2 Ty)
+    (h : K.classSelectionExpectation ⟨Set.indicator {e'} 1, ∅⟩ *
+          K.classSelectionExpectation ⟨Set.indicator {e} (1 : Sym2 Ty → k), ∅⟩ =
+        K.classSelectionExpectation
+          ((⟨Set.indicator {e} 1, ∅⟩ : Selection k Ty) * ⟨Set.indicator {e'} 1, ∅⟩))
+    (h' : K.classSelectionExpectation ⟨Set.indicator {e} 1, ∅⟩ *
+          K.classSelectionExpectation ⟨Set.indicator {e'} (1 : Sym2 Ty → k), ∅⟩ =
+        K.classSelectionExpectation
+          ((⟨Set.indicator {e'} 1, ∅⟩ : Selection k Ty) * ⟨Set.indicator {e} 1, ∅⟩)) :
+    Commute (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} 1)))
+      (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e'} (1 : Sym2 Ty → k)))) := by
+  rw [Selection.indicator_mk_mul_indicator_mk, K.classSelectionExpectation_mk_empty h2,
+    K.classSelectionExpectation_mk_empty h2, K.classSelectionExpectation_mk_empty h2] at h h'
+  rw [add_comm (Set.indicator {e'} (1 : Sym2 Ty → k)), ← h] at h'
+  exact commute_of_locExp_mul_locExp (K.lowersBy_descend_weighted _)
+    (K.locallyNilpotent_descend_weighted h2 _) (K.lowersBy_descend_weighted _)
+    (K.locallyNilpotent_descend_weighted h2 _) h'
+
+/-- **Theorem 5.6(2), necessity, second part** (ALG-340), on the classes: if the law holds for
+`(0, q)` and `(1_e, ∅)`, with no type of `e` in `q`, then `cp_q D_e = D_e cp_q`. The proof reads
+the part of `e^{D_e} cp_q = cp_q e^{D_e}` that lowers the number of positions by `2`. -/
+theorem commute_projectTypes_of_classSelectionExpectation_mul (h2 : K.Natural) {q : Set Ty}
+    {e : Sym2 Ty} (he : IsFree q e)
+    (h : K.classSelectionExpectation ⟨Set.indicator {e} 1, ∅⟩ *
+          K.classSelectionExpectation ⟨(0 : Sym2 Ty → k), q⟩ =
+        K.classSelectionExpectation ((⟨0, q⟩ : Selection k Ty) * ⟨Set.indicator {e} 1, ∅⟩)) :
+    Commute (descend (Equiv.Perm Pos) (K.projectTypes q))
+      (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} (1 : Sym2 Ty → k)))) := by
+  rw [Selection.zero_mk_mul_indicator_mk he, K.classSelectionExpectation_mk_empty h2,
+    K.classSelectionExpectation_zero_mk h2, K.classSelectionExpectation_eq h2] at h
+  exact (commute_of_locExp_mul (K.lowersBy_descend_weighted _)
+    (K.locallyNilpotent_descend_weighted h2 _) (K.lowersBy_descend_projectTypes q) h).symm
+
+/-- **Theorem 5.6(2)** (ALG-340) on the classes: in a linear contraction system that satisfies
+(C2), `E_{σ'} E_σ = E_{σ·σ'}` holds for all selections, with marks in `k` on the complementary
+pairs, exactly when the operators `D_e` of the marks `1` on one complementary pair `e` commute with
+each other, and `cp_q D_e = D_e cp_q` for every set of types `q` and every complementary pair `e`
+with no type in `q`. -/
+theorem classSelectionExpectation_mul_iff [CharZero k] (h2 : K.Natural) :
+    (∀ σ σ' : Selection k Ty, K.MarksOnPairs σ → K.MarksOnPairs σ' →
+        K.classSelectionExpectation σ' * K.classSelectionExpectation σ =
+          K.classSelectionExpectation (σ * σ')) ↔
+      (∀ e e', K.IsComplementaryPair e → K.IsComplementaryPair e' →
+          Commute (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} 1)))
+            (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e'} 1)))) ∧
+        ∀ (q : Set Ty) (e : Sym2 Ty), K.IsComplementaryPair e → IsFree q e →
+          Commute (descend (Equiv.Perm Pos) (K.projectTypes q))
+            (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} 1))) := by
+  refine ⟨fun h => ⟨fun e e' he he' => ?_, fun q e he hq => ?_⟩,
+    fun h σ σ' _ _ => K.classSelectionExpectation_mul_of_commute h2 h.1 h.2 σ σ'⟩
+  · exact K.commute_weighted_of_classSelectionExpectation_mul h2 e e'
+      (h _ _ (K.marksOnPairs_indicator_mk he ∅) (K.marksOnPairs_indicator_mk he' ∅))
+      (h _ _ (K.marksOnPairs_indicator_mk he' ∅) (K.marksOnPairs_indicator_mk he ∅))
+  · exact K.commute_projectTypes_of_classSelectionExpectation_mul h2 hq
+      (h _ _ (K.marksOnPairs_zero_mk q) (K.marksOnPairs_indicator_mk he ∅))
+
+/-- **Theorem 5.6(2) with marks in `ℕ`** (ALG-340), on the classes. -/
+theorem classSelectionExpectation_castMarks_mul_iff [CharZero k] (h2 : K.Natural) :
+    (∀ σ σ' : Selection ℕ Ty, K.MarksOnPairs σ → K.MarksOnPairs σ' →
+        K.classSelectionExpectation (Selection.castMarks k σ') *
+          K.classSelectionExpectation (Selection.castMarks k σ) =
+            K.classSelectionExpectation (Selection.castMarks k (σ * σ'))) ↔
+      (∀ e e', K.IsComplementaryPair e → K.IsComplementaryPair e' →
+          Commute (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} 1)))
+            (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e'} (1 : Sym2 Ty → k))))) ∧
+        ∀ (q : Set Ty) (e : Sym2 Ty), K.IsComplementaryPair e → IsFree q e →
+          Commute (descend (Equiv.Perm Pos) (K.projectTypes q))
+            (descend (Equiv.Perm Pos) (K.weighted (Set.indicator {e} (1 : Sym2 Ty → k)))) := by
+  refine ⟨fun h => ⟨fun e e' he he' => ?_, fun q e he hq => ?_⟩, fun h σ σ' _ _ => by
+    rw [Selection.castMarks_mul, K.classSelectionExpectation_mul_of_commute h2 h.1 h.2]⟩
+  · have h1 := h _ _ (K.marksOnPairs_indicator_mk he ∅) (K.marksOnPairs_indicator_mk he' ∅)
+    have h1' := h _ _ (K.marksOnPairs_indicator_mk he' ∅) (K.marksOnPairs_indicator_mk he ∅)
+    rw [Selection.castMarks_mul, Selection.castMarks_indicator_mk,
+      Selection.castMarks_indicator_mk] at h1 h1'
+    exact K.commute_weighted_of_classSelectionExpectation_mul h2 e e' h1 h1'
+  · have h1 := h _ _ (K.marksOnPairs_zero_mk q) (K.marksOnPairs_indicator_mk he ∅)
+    rw [Selection.castMarks_mul, Selection.castMarks_indicator_mk,
+      Selection.castMarks_zero_mk] at h1
+    exact K.commute_projectTypes_of_classSelectionExpectation_mul h2 hq h1
+
+theorem toAlgebraEnd_injective : Function.Injective K.toAlgebraEnd := fun T T' h =>
+  LinearMap.ext fun g => by
+    have h' := congrArg MonoidAlgebra.coeff (LinearMap.congr_fun h (MonoidAlgebra.ofCoeff g))
+    rwa [coeff_toAlgebraEnd, coeff_toAlgebraEnd] at h'
+
+theorem commute_toAlgebraEnd_iff {T T' : Module.End k (Orbits (Equiv.Perm Pos) Conf →₀ k)} :
+    Commute (K.toAlgebraEnd T) (K.toAlgebraEnd T') ↔ Commute T T' := by
+  show K.toAlgebraEnd T * K.toAlgebraEnd T' = K.toAlgebraEnd T' * K.toAlgebraEnd T ↔
+    T * T' = T' * T
+  rw [← toAlgebraEnd_mul, ← toAlgebraEnd_mul, K.toAlgebraEnd_injective.eq_iff]
+
+theorem algebraSelectionExpectation_mul_eq_iff (σ σ' σ'' : Selection k Ty) :
+    K.algebraSelectionExpectation σ' * K.algebraSelectionExpectation σ =
+        K.algebraSelectionExpectation σ'' ↔
+      K.classSelectionExpectation σ' * K.classSelectionExpectation σ =
+        K.classSelectionExpectation σ'' := by
+  rw [algebraSelectionExpectation, algebraSelectionExpectation, algebraSelectionExpectation,
+    ← toAlgebraEnd_mul, K.toAlgebraEnd_injective.eq_iff]
+
+/-- **Theorem 5.6(2)** (ALG-340) on `Λ(𝕂)`: in a linear contraction system that satisfies (C2),
+`E_{σ'} E_σ = E_{σ·σ'}` holds for all selections, with marks in `k` on the complementary pairs,
+exactly when the operators `D_e` on `Λ(𝕂)` of the complementary pairs commute with each other,
+and `cp_q D_e = D_e cp_q` on `Λ(𝕂)` for every set of types `q` and every complementary pair `e`
+with no type in `q`. -/
+theorem algebraSelectionExpectation_mul_iff [CharZero k] (h2 : K.Natural) :
+    (∀ σ σ' : Selection k Ty, K.MarksOnPairs σ → K.MarksOnPairs σ' →
+        K.algebraSelectionExpectation σ' * K.algebraSelectionExpectation σ =
+          K.algebraSelectionExpectation (σ * σ')) ↔
+      (∀ e e', K.IsComplementaryPair e → K.IsComplementaryPair e' →
+          Commute (K.classWeighted (Set.indicator {e} 1))
+            (K.classWeighted (Set.indicator {e'} 1))) ∧
+        ∀ (q : Set Ty) (e : Sym2 Ty), K.IsComplementaryPair e → IsFree q e →
+          Commute (K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes q)))
+            (K.classWeighted (Set.indicator {e} 1)) := by
+  simp only [K.algebraSelectionExpectation_mul_eq_iff]
+  exact (K.classSelectionExpectation_mul_iff h2).trans
+    (and_congr (forall_congr' fun _ => forall_congr' fun _ => imp_congr_right fun _ =>
+      imp_congr_right fun _ => K.commute_toAlgebraEnd_iff.symm)
+      (forall_congr' fun _ => forall_congr' fun _ => imp_congr_right fun _ =>
+        imp_congr_right fun _ => K.commute_toAlgebraEnd_iff.symm))
+
+/-- **Theorem 5.6(2) with marks in `ℕ`** (ALG-340) on `Λ(𝕂)`. -/
+theorem algebraSelectionExpectation_castMarks_mul_iff [CharZero k] (h2 : K.Natural) :
+    (∀ σ σ' : Selection ℕ Ty, K.MarksOnPairs σ → K.MarksOnPairs σ' →
+        K.algebraSelectionExpectation (Selection.castMarks k σ') *
+          K.algebraSelectionExpectation (Selection.castMarks k σ) =
+            K.algebraSelectionExpectation (Selection.castMarks k (σ * σ'))) ↔
+      (∀ e e', K.IsComplementaryPair e → K.IsComplementaryPair e' →
+          Commute (K.classWeighted (Set.indicator {e} 1))
+            (K.classWeighted (Set.indicator {e'} 1))) ∧
+        ∀ (q : Set Ty) (e : Sym2 Ty), K.IsComplementaryPair e → IsFree q e →
+          Commute (K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes q)))
+            (K.classWeighted (Set.indicator {e} 1)) := by
+  simp only [K.algebraSelectionExpectation_mul_eq_iff]
+  exact (K.classSelectionExpectation_castMarks_mul_iff h2).trans
+    (and_congr (forall_congr' fun _ => forall_congr' fun _ => imp_congr_right fun _ =>
+      imp_congr_right fun _ => K.commute_toAlgebraEnd_iff.symm)
+      (forall_congr' fun _ => forall_congr' fun _ => imp_congr_right fun _ =>
+        imp_congr_right fun _ => K.commute_toAlgebraEnd_iff.symm))
+
 section Series
 
 variable [Infinite Pos]
@@ -914,6 +1550,53 @@ theorem coefficientwise_algebraExpectation_comp_eq_iff [CharZero k] (h1 : K.Type
   rw [← K.coefficientwise_algebraExpectation_comp_eq_selection h1 h2 h4,
     ← algebraExpectation_eq_algebraSelectionExpectation]
   exact h F hF
+
+theorem coefficientwise_injective {T T' : Module.End k K.ClassAlgebra}
+    (h : ∀ F : PowerSeries K.ClassAlgebra, coefficientwise T F = coefficientwise T' F) :
+    T = T' :=
+  LinearMap.ext fun x => by
+    have h0 := congrArg (coeff 0) (h (C x))
+    rwa [coefficientwise_C, coefficientwise_C, coeff_zero_C, coeff_zero_C] at h0
+
+/-- **Theorem 5.6(2)** (ALG-340) on the series `Λ(𝕂)[[z]]`, the operators applied
+coefficientwise. -/
+theorem coefficientwise_algebraSelectionExpectation_comp_iff [CharZero k] (h2 : K.Natural) :
+    (∀ σ σ' : Selection k Ty, K.MarksOnPairs σ → K.MarksOnPairs σ' →
+      ∀ F : PowerSeries K.ClassAlgebra,
+        coefficientwise (K.algebraSelectionExpectation σ')
+            (coefficientwise (K.algebraSelectionExpectation σ) F) =
+          coefficientwise (K.algebraSelectionExpectation (σ * σ')) F) ↔
+      (∀ e e', K.IsComplementaryPair e → K.IsComplementaryPair e' →
+          Commute (K.classWeighted (Set.indicator {e} 1))
+            (K.classWeighted (Set.indicator {e'} 1))) ∧
+        ∀ (q : Set Ty) (e : Sym2 Ty), K.IsComplementaryPair e → IsFree q e →
+          Commute (K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes q)))
+            (K.classWeighted (Set.indicator {e} 1)) := by
+  rw [← K.algebraSelectionExpectation_mul_iff h2]
+  exact ⟨fun h σ σ' hσ hσ' => K.coefficientwise_injective fun F => by
+      rw [coefficientwise_mul]
+      exact h σ σ' hσ hσ' F,
+    fun h σ σ' hσ hσ' F => by rw [← coefficientwise_mul, h σ σ' hσ hσ']⟩
+
+/-- **Theorem 5.6(2) with marks in `ℕ`** (ALG-340) on the series `Λ(𝕂)[[z]]`. -/
+theorem coefficientwise_algebraSelectionExpectation_castMarks_comp_iff [CharZero k]
+    (h2 : K.Natural) :
+    (∀ σ σ' : Selection ℕ Ty, K.MarksOnPairs σ → K.MarksOnPairs σ' →
+      ∀ F : PowerSeries K.ClassAlgebra,
+        coefficientwise (K.algebraSelectionExpectation (Selection.castMarks k σ'))
+            (coefficientwise (K.algebraSelectionExpectation (Selection.castMarks k σ)) F) =
+          coefficientwise (K.algebraSelectionExpectation (Selection.castMarks k (σ * σ'))) F) ↔
+      (∀ e e', K.IsComplementaryPair e → K.IsComplementaryPair e' →
+          Commute (K.classWeighted (Set.indicator {e} 1))
+            (K.classWeighted (Set.indicator {e'} 1))) ∧
+        ∀ (q : Set Ty) (e : Sym2 Ty), K.IsComplementaryPair e → IsFree q e →
+          Commute (K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes q)))
+            (K.classWeighted (Set.indicator {e} 1)) := by
+  rw [← K.algebraSelectionExpectation_castMarks_mul_iff h2]
+  exact ⟨fun h σ σ' hσ hσ' => K.coefficientwise_injective fun F => by
+      rw [coefficientwise_mul]
+      exact h σ σ' hσ hσ' F,
+    fun h σ σ' hσ hσ' F => by rw [← coefficientwise_mul, h σ σ' hσ hσ']⟩
 
 end Series
 
