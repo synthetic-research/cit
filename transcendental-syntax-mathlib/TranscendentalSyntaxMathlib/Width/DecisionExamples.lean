@@ -210,7 +210,7 @@ variable [DecidablePred R]
 /-- **The decision of (H) from the programme alone rejects the programme**
 (`IsShiftGradedOneSymbol.shiftGradedCheckOf_iff`, Theorem "Shift-graded clauses"(2), RES-139,
 being placed in Paper IV Section 7.9): `shiftGradedCheckOf` returns `false`. The proof does not
-run the check, whose height is `2^899`; it goes through the `_iff` lemma and the failure of
+run the check, whose height is `897`; it goes through the `_iff` lemma and the failure of
 (H). -/
 theorem shiftGradedCheckOf_clashing (hR : R b) (had : a ≠ d) :
     shiftGradedCheckOf (clashingProgramme b a d) R [()] = false := by

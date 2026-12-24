@@ -212,7 +212,8 @@ noncomputable def shiftGradedBound [Fintype ι] (P : ι → Clause Symbol) (R : 
 in Paper IV Section 7.9): in a shift-graded one-symbol programme with finitely many indices in
 which the flow of every closed route that is defined closes, both arguments of the flow of every
 word that is defined have height at most `h + c ν`. A word whose flow is defined is a route
-(`isRoute_of_realizes`). Under (H) every closed route closes (part (1)); part (2) assumes it. -/
+(`isRoute_of_realizes`). Part (1) assumes this; (H) gives it (`OneSymbol.satisfiesH_iff_routes`),
+as in part (2). -/
 theorem OneSymbol.shiftGraded_flow_heights [Fintype ι] (hP : OneSymbol P R b E negAt posAt)
     (hsg : ShiftGradedOn P R E)
     (hcl : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') → IsClosedRoute E j js →
@@ -242,7 +243,7 @@ theorem OneSymbol.shiftGraded_word_heights [Fintype ι] (hP : OneSymbol P R b E 
     (hP.satisfiesH_iff_routes.mp hH).2 j js hj hjs hc
 
 /-- **The defined flows of the words are finitely many, as the proof gives it** (Theorem
-"Shift-graded clauses"(2), RES-139, being placed in Paper IV Section 7.9): in a shift-graded
+"Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9): in a shift-graded
 one-symbol programme with finitely many indices in which the flow of every closed route that is
 defined closes, the flows of the words that are defined are finitely many, up to renaming: their
 arguments have height at most `h + c ν` and are over the symbols of the arguments on `R`. -/
