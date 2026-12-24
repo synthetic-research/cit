@@ -113,7 +113,7 @@ theorem probed_reaches {n : Nat} (hn : n < (probed e cap T).instances.length) :
       omega
     exact Reaches.single ⟨_, mem_probed_links.2 ⟨k, hk, rfl⟩, Or.inl ⟨rfl, rfl⟩⟩
 
-theorem getD_eq_getElem_of_lt {k : Nat} (hk : k < T.length) : T.getD k 0 = T[k] := by
+private theorem getD_eq_getElem_of_lt {k : Nat} (hk : k < T.length) : T.getD k 0 = T[k] := by
   rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hk]
   rfl
 
