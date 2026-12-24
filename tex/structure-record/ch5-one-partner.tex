@@ -1,2 +1,2612 @@
 % Part E1 writes this file.
-\section{One partner and closed classes}\label{rec:one-partner}\label{app:one-partner}
+\section{One partner and closed classes}\label{rec:one-partner}%
+\label{app:one-partner}\label{conclusion:minimality}
+
+Is the residual programme the least that suffices, and can the contexts
+see all of it? The staging theorem is adequacy: labels, requirements and
+groups suffice (\compI, Theorem ``The staging theorem''). \emph{Minimality}
+asks whether, for each observation, the residual programme is the least
+representation that suffices. The lower bounds of
+Chapter~\ref{rec:plain-representations} concern plain representations
+only, and Proposition~\ref{prop:weights-forced} forces the weights on the
+cycles of its witness, and on every class only among weights of the form
+$w(\delta)\, f(|\Aut(\delta)|)$. \emph{Full abstraction} asks for an
+equivalence $\approx$ of programmes, read on the programmes themselves,
+such that for all modules $X$ and $Y$ with private symbols $H$ the
+relations $X \cxc{H} Y$ and $X \simeq^H_\mu Y$ hold together exactly when
+$X_H \approx Y_H$. Under completeness, on one-sided literal families
+finite in each degree, with counts refined by degree, \compI, Corollary
+``Counts and weights together'' gives it: the same characters and the same
+weight series, both with labels forgotten. Under structural maximality,
+\cite{MaximalitySupplement}, Theorems ``Counts under structural
+maximality'' and ``Weights under structural maximality'' give, each in its
+scope, what contexts see of the counts and of the weights. Outside these
+scopes both problems are open. This chapter concerns plain programmes,
+whose residual programmes have the weight $1$ at every index.
+
+When do the weights that a context sees determine a residual programme?
+On ground plain programmes with finitely many clauses in which every
+private literal has exactly one partner, they do: the residual programme is
+a sum of covers of a graph, and one plain context, which caps every public
+literal, reads it back up to its requirement, given enough symbols that
+the programmes do not use (Theorem~\ref{thm:one-partner}).
+Without finitely many clauses they need not (Example~\ref{one-partner:rings}).
+
+We use the vocabulary of \compI. A plain programme is read as the
+programme whose objects are its indices, with identity morphisms only, in
+which each clause is labelled by itself, every weight and degree is $1$,
+and the requirement is the one that its expressions present (\compI,
+Definition ``Plain programmes as programmes, sums''); the degree of an
+interaction over it is its number of instances. For a set of symbols $H$
+and a completion $\gamma$, the execution $X^\gamma_H$ has the interactions
+over $X^\gamma$ accepted on $H$ as its objects; a skeletal presentation of
+it, with one interaction in each class and its residual, weight, degree
+and automorphism group, is the \emph{residual programme} (\compI,
+Definition ``Execution''). The \emph{weights} of a programme are the series
+in which each class counts with its groupoid weight $w/|\Aut|$, at the
+power of $z$ of its degree and at its labelled list (\compI, Definition
+``Observations''). A \emph{module} is a programme with a set $H$ of
+private symbols; a \emph{context} for $H$ is a programme free of $H$, and a
+\emph{plain context} for $H$ a plain programme with no literal on $H$
+(\compI, Definition ``Modules and contexts''). The relations
+$X \simeq^H_\mu Y$ and $X \cxc{H} Y$ say that $(X + W)_{\Sym}$ and
+$(Y + W)_{\Sym}$ have the same weights, and the same counts refined by
+degree, for every context $W$ for $H$ (\compI, Definition ``Contextual
+equivalence''). Two requirements \emph{agree off $H$ and at the labels} of
+two programmes when every literal whose symbol is not in $H$, and every
+label of the two programmes, lies in both or in neither. Two groupoids over
+$\Rc$ are \emph{equivalent as groupoids over $\Rc$ with weights and
+degrees} when an equivalence of groupoids, with a natural isomorphism
+between their labelled lists, keeps weights and degrees; an equivalence
+over $\Rc$ of programmes also keeps the requirement (\compI, Definition
+``Equivalence over $\Rc$''). We write $\emptyconf$ for the empty list.
+
+\subsection{Ground programmes}\label{one-partner:ground}
+
+Throughout this subsection, $X = (X(i))_{i \in I}$ is a plain programme
+with finitely many clauses, whose expressions are ground, and $H$ is a set
+of symbols.
+
+\begin{definition}[One partner]\label{def:one-partner}
+\leavevmode
+\begin{enumerate}
+\item A \emph{private position} of $X$ is a pair $(i, r)$ of an index and a
+  position of $X(i)$ whose expression is a literal on $H$; the other
+  positions are \emph{public}. Two positions are \emph{partners} when their
+  expressions are complementary, which for ground literals means the same
+  symbol, opposite signs and equal arguments. $X$ is \emph{one-partner} on
+  $H$ when every private position has exactly one partner. Partners of
+  private positions are private, so the private positions then fall into
+  pairs of a positive and a negative literal.
+\item The \emph{partner graph} $\Pi_X$ has the indices as vertices and,
+  for each pair of partners $(i, r)$ and $(i', r')$ with the expression at
+  $(i, r)$ positive, an edge from $i$ to $i'$, a loop when $i = i'$. For a
+  connected component $C$ of $\Pi_X$, with $V_C$ vertices and $E_C$ edges,
+  the \emph{rank} is $\operatorname{rk} C := E_C - V_C + 1 \geq 0$, and
+  $N(C)$ is the list of the expressions at the public positions $(i, r)$
+  with $i$ in $C$, in a fixed order.
+\item For $m \geq 0$, an \emph{$m$-set} is a finite nonempty set $\Omega$
+  with $m$ permutations $\pi_1, \ldots, \pi_m$ of $\Omega$, that is, a
+  finite set on which the free group on $m$ generators acts; it is
+  \emph{transitive} when any two of its elements are joined by applying the
+  $\pi_k$ and their inverses. A morphism of $m$-sets is a bijection that
+  commutes with the $\pi_k$. We write $\mathrm{tr}_m(n)$ for the number of
+  transitive $m$-sets on $\{1, \ldots, n\}$, and
+  $u_m(n) := \mathrm{tr}_m(n)/n!$.
+\item For an $m$-set $\Omega$ and a ground list $N$ with positions $R$,
+  $N^{\Omega}$ is the ground list, labelled by itself, with the positions
+  $\Omega \times R$ and the expression of $N$ at $p$ at each position
+  $(\omega, p)$; a morphism $f$ of $m$-sets gives the morphism
+  $f \times \mathrm{id}$ of $\Rc$. We write $N^n$ for $N$ repeated $n$
+  times, so that $N^{\Omega}$ is a variant of $N^{|\Omega|}$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Covers]\label{prop:covers}
+Let $X$ be one-partner on $H$. Then $X_H$ is equivalent over $\Rc$ to the
+programme $T_X$ whose objects are the pairs $(C, \Omega)$ of a component
+$C$ of $\Pi_X$ and a transitive $(\operatorname{rk} C)$-set $\Omega$ on
+$\{1, \ldots, n\}$, for some $n \geq 1$, whose morphisms are the morphisms
+of $(\operatorname{rk} C)$-sets between objects with the same component,
+with $p(C, \Omega) := N(C)^{\Omega}$, the weight $1$, the degree
+$|\Omega|\, V_C$, and the requirement $\Req(X)$. Hence
+\begin{leftdisplay}
+&\mu(X_H) = \sum_C \sum_{n \geq 1}
+  u_{\operatorname{rk} C}(n)\, z^{n V_C}\, N(C)^n.
+\end{leftdisplay}
+Moreover $u_0(n)$ is $1$ for $n = 1$ and $0$ otherwise, $u_1(n) = 1/n$, and
+$(n!)^{m-1}/n \leq u_m(n) \leq (n!)^{m-1}$ for $m \geq 1$. Under
+completeness the same holds, with the requirement of $X^{\cp}$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{Accepted interactions.} The expression at the partner of a private
+position is complementary to its label, which so lies in $\Req(X)$; so
+every private occurrence is required on $H$, under structural maximality
+as under completeness; no
+public occurrence is required on $H$. A link of an interaction admissible
+on $H$ joins occurrences with complementary labels and a symbol in $H$, so
+it joins an occurrence at a private position $(i, r)$ to one at the partner
+of $(i, r)$, which is unique. Its equation $t \eqd t$ is trivial, since the
+expressions are ground; so admissible interactions are solvable, with the
+identity as principal unifier. Let $\Gamma$ be accepted on $H$, and $V_i$
+the set of its instances with the index $i$. For an edge $e$ of $\Pi_X$
+from $i$ to $i'$, between the positions $r$ and $r'$, let
+$\sigma_e \colon V_i \to V_{i'}$ send $v$ to the instance whose occurrence
+at $r'$ is linked to $(v, r)$. Every private occurrence lies on exactly one
+link, and partners are unique, so $\sigma_e$ is a bijection. Conversely,
+finite sets $V_i$, not all empty, and bijections $\sigma_e$ for the edges
+determine an interaction that is admissible on $H$, solvable and complete,
+and it is accepted when it is connected. Links join instances whose indices
+are adjacent in $\Pi_X$, so a connected $\Gamma$ lies over one component
+$C$, and as the $\sigma_e$ are bijections, $|V_i| = n$ for every vertex $i$
+of $C$, for some $n \geq 1$.
+
+\emph{The base fibre.} Fix for each component $C$ a spanning tree, which
+has $V_C - 1$ edges, a vertex $i_C$, and an order $e_1, \ldots,
+e_{\operatorname{rk} C}$ on the other edges. For a vertex $i$ of $C$ let
+$\tau_i \colon V_{i_C} \to V_i$ be the composite of the bijections
+$\sigma_e$ and $\sigma_e^{-1}$ along the path of the tree from $i_C$ to
+$i$, and for $e_k$ from $i$ to $i'$ let
+$\pi_k := \tau_{i'}^{-1} \sigma_{e_k} \tau_i$. For a tree edge $e$ from
+$i$ to $i'$, $\tau_{i'} = \sigma_e \tau_i$. Let $b(v) := \tau_i^{-1}(v)$
+for $v \in V_i$. For an edge $e$ from $i$ to $i'$ and $v \in V_i$,
+$b(\sigma_e(v))$ is $b(v)$ if $e$ is in the tree and $\pi_k(b(v))$ if
+$e = e_k$, so instances joined by a path of links have their images under
+$b$ in one orbit of the $\pi_k$. Conversely $v$ is joined to $b(v)$ along
+the tree, and $\omega$ to $\pi_k(\omega)$ through $\tau_i(\omega)$ and
+$\sigma_{e_k}(\tau_i(\omega))$. So $\Gamma$ is connected exactly when the
+$(\operatorname{rk} C)$-set $(V_{i_C}, \pi_1, \ldots,
+\pi_{\operatorname{rk} C})$ is transitive.
+
+\emph{Isomorphisms.} An isomorphism $(\phi, 1) \colon \Gamma \to \Gamma'$
+keeps indices, so it is a family of bijections
+$\phi_i \colon V_i \to V'_i$, and it carries links onto links exactly when
+$\phi_{i'} \sigma_e = \sigma'_e \phi_i$ for every edge $e$ from $i$ to
+$i'$. Then $\phi_i \tau_i = \tau'_i \phi_{i_C}$, by induction along the
+tree, and $f := \phi_{i_C}$ is a morphism of $(\operatorname{rk} C)$-sets:
+for $e_k$ from $i$ to $i'$,
+\begin{leftdisplay}
+f \pi_k &= f\, \tau_{i'}^{-1} \sigma_{e_k} \tau_i
+  = \tau'^{-1}_{i'}\, \phi_{i'}\, \sigma_{e_k} \tau_i\\
+&= \tau'^{-1}_{i'}\, \sigma'_{e_k}\, \phi_i \tau_i
+  = \tau'^{-1}_{i'}\, \sigma'_{e_k}\, \tau'_i f = \pi'_k f.
+\end{leftdisplay}
+Conversely, a morphism $f$ extends to exactly one isomorphism, by
+$\phi_i := \tau'_i f \tau_i^{-1}$, which commutes with the $\sigma_e$ on the
+tree by construction, and on the $e_k$ since $f \pi_k = \pi'_k f$.
+
+\emph{Residuals.} The unlinked occurrences of $\Gamma$ are its public ones,
+$(v, r)$ with $v \in V_i$ and $(i, r)$ public, and the value at each is the
+ground expression of $X(i)$ at $r$, which is also its label. The bijection
+$(v, r) \mapsto (b(v), (i, r))$ carries $\res(\Gamma)$ onto
+$N(C)^{V_{i_C}}$, and the residual of an isomorphism,
+$(v, r) \mapsto (\phi_i(v), r)$, onto $f \times \mathrm{id}$, since
+$b'(\phi_i(v)) = f(b(v))$.
+
+\emph{The equivalence.} Send $(C, \Omega)$ to the interaction with the
+instances $(\omega, i)$, for $\omega \in \Omega$ and $i$ a vertex of $C$,
+with the index $i$, and with the bijection $\sigma_e$ that keeps $\omega$
+for the tree edges and applies $\pi_k$ for $e_k$; its base fibre is
+$\Omega$, with the permutations $\pi_k$. With a morphism $f$ sent to the
+isomorphism $(\omega, i) \mapsto (f(\omega), i)$, and the natural
+isomorphism $(\omega, (i, r)) \mapsto ((\omega, i), r)$ from
+$N(C)^{\Omega}$ to the residual, this is a functor from $T_X$ to $X_H$ over
+$\Rc$. By the two previous steps it is fully faithful, and it is
+essentially surjective, since $\Gamma$ is isomorphic to the image of
+$(C, \Omega)$ for $\Omega$ a copy of its base fibre on
+$\{1, \ldots, |V_{i_C}|\}$. It keeps weights, all $1$, and degrees, as
+$|\Omega|\, V_C$ instances of degree $1$; the requirement is $\Req(X)$ on
+both sides.
+
+\emph{Weights.} The permutations of $\{1, \ldots, n\}$ act on the
+transitive $m$-sets on it by conjugating the $\pi_k$; the orbits are the
+isomorphism classes, and the stabilisers the automorphism groups. By the
+orbit-stabiliser theorem, the sum of $1/|\Aut(\Omega)|$ over the classes
+of size $n$ is $\mathrm{tr}_m(n)/n!$, which gives $\mu(X_H)$. A transitive
+$0$-set has one element; one permutation is transitive exactly when it is
+an $n$-cycle, and there are $(n - 1)!$ of these; for $m \geq 1$, at most
+$(n!)^m$ families of $m$ permutations are transitive, and all those with
+$\pi_1$ an $n$-cycle are.
+\end{proof}
+
+The weights of the residual programme are read in one plain context. Let
+$F$ be a finite set of symbols outside $H$, and choose distinct symbols
+$\sy m_f$ and $\bar{\sy m}_f$, for $f \in F$, outside $H \cup F$. The
+\emph{capping context} is the plain programme
+\begin{leftdisplay}
+&W_{\mathrm{cap}} := \sum_{f \in F} \bigl([f^-(x), \sy m_f(x)] +
+  [f^+(x), \bar{\sy m}_f(x)]\bigr),
+\end{leftdisplay}
+a plain context for $H$. We call its clauses \emph{caps}, their literals
+\emph{ports}, and their terms \emph{markers}. Markers are terms, so that
+neither completion requires them.
+
+\begin{lemma}[Capping]\label{lem:capping}
+Let $\gamma$ be a completion, and $Z$ and $Z'$ programmes with skeletal
+presentations whose labels are ground, so that each value is its label,
+with finite weights and finitely many indices of each degree. Suppose that
+$F$ contains the symbol of every literal label of $Z$ and $Z'$, and that
+the marker symbols occur in no label of $Z$ or $Z'$. If
+$(Z + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
+$(Z' + W_{\mathrm{cap}})^\gamma_{\Sym}$ have the same weights, then
+$\mu(Z) = \mu(Z')$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{Requirement.} In $Z + W_{\mathrm{cap}}$, every literal label
+$f^s(t)$ of $Z$ lies in $\Req(W_{\mathrm{cap}})$, through the expression
+$f^{\bar s}(x)$ of a cap, and so does every port; so, under either
+completion, every literal label is required. Terms, the markers among
+them, are neither required nor linked. So acceptance does not depend on the
+requirement of $Z$: replacing it by $\selr := \Req(Z) \cup \Req(Z')$
+changes no interaction groupoid of $Y + W_{\mathrm{cap}}$ on $\Sym$ for
+$\gamma$, for $Y$ the restriction of $Z$ to some of its indices, and
+likewise for $Z'$.
+
+\emph{Degrees.} Each cap instance of an accepted interaction $\Gamma$
+leaves exactly one marker in its residual, so the number $c$ of markers is
+read on the residual, and the \emph{$Z$-degree} $n(\Gamma) - c$ is the sum
+of the degrees of the instances of $Z$. These degrees are at least $1$, so
+a class of $Z$-degree $n \geq 1$ has either one instance of $Z$, of degree
+$n$, or several, each of degree less than $n$.
+
+\emph{Several instances.} Let $Z_{<n}$ be the restriction of $Z$ to its
+indices of degree less than $n$, with the requirement $\selr$. The classes
+of
+$Z$-degree $n$ with several instances of $Z$ are the classes of
+$(Z_{<n} + W_{\mathrm{cap}})^\gamma_{\Sym}$ of $Z$-degree $n$, with the
+same groups, weights and residuals.
+
+\emph{One instance.} Let $\Gamma$ have one instance $v$ of $Z$, at an index
+with the labelled list $L$, the group $G$ acting through $p$, the weight
+$w$ and the degree $n$. A cap linked to a cap would form with it a
+connected interaction of its own, so every cap of $\Gamma$ is linked to
+$v$. Thus $\Gamma$ is given by a \emph{self-matching} $M$ of $L$, a set of
+disjoint pairs of positions with complementary expressions, linked within
+$v$, together with a cap at each other literal position,
+$[f^-(x), \sy m_f(x)]$ at $f^+(t)$ and $[f^+(x), \bar{\sy m}_f(x)]$ at
+$f^-(t)$. Every self-matching gives an accepted interaction $\Gamma_M$:
+connected, solvable, since the expressions of $L$ are ground, and
+complete. Its residual $\mathrm{cap}_M(L)$ has the terms of $L$ and, at the
+capped positions, the markers $(\sy m_f(t) \mid \sy m_f(x))$ and
+$(\bar{\sy m}_f(t) \mid \bar{\sy m}_f(x))$: it has $c_L - 2|M|$
+markers, with $c_L$ the number of literal positions of $L$, and its degree
+is $n + c_L - 2|M|$. An isomorphism $\Gamma_M \to \Gamma_{M'}$ is an
+element $g \in G$ such that $p(g)$ carries $M$ onto $M'$, its action on the
+caps being forced; so these classes are the orbits of $G$ on the
+self-matchings, with the stabilisers as groups, and by the
+orbit-stabiliser theorem they contribute
+\begin{leftdisplay}
+&\frac{w}{|G|} \sum_M z^{n + c_L - 2|M|}\, \mathrm{cap}_M(L)
+\end{leftdisplay}
+to the weights, the sum running over all self-matchings of $L$.
+
+\emph{Induction.} Let $S_n(Z) := \sum_j (w_j / |G_j|)\, L_j$, over the
+indices $j$ of degree $n$, a finite formal sum of labelled configurations,
+so that $\mu(Z) = \sum_n z^n S_n(Z)$. We show that
+$S_n(Z) = S_n(Z')$ by induction on $n$. If it holds below $n$, then
+$\mu(Z_{<n}) = \mu(Z'_{<n})$, the requirement is $\selr$ on both sides, and
+\compI, Theorem ``Weights'', for presentations with the same weights and
+with its set $H$ empty, gives the same weights to
+$(Z_{<n} + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
+$(Z'_{<n} + W_{\mathrm{cap}})^\gamma_{\Sym}$. So the classes of $Z$-degree $n$
+with several instances of $Z$ contribute alike on both sides. The
+$Z$-degree of a class is read on its degree and its residual, the weights
+of $(Z + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
+$(Z' + W_{\mathrm{cap}})^\gamma_{\Sym}$ agree by hypothesis, and all their coefficients are finite, since a class
+of degree $D$ has at most $D$ instances, of finitely many indices. So the
+classes with one instance of $Z$, of degree $n$, contribute alike too. With
+$\delta := S_n(Z) - S_n(Z')$, whose coefficient at $K$ is written
+$\delta_K$, the last display gives
+\begin{leftdisplay}
+&\sum_K \delta_K \sum_M z^{n + c_K - 2|M|}\, \mathrm{cap}_M(K) = 0.
+\end{leftdisplay}
+If $\delta \neq 0$, take $K$ with $\delta_K \neq 0$ and $c_K$ largest. A
+term $\mathrm{cap}_M(K')$ with $\delta_{K'} \neq 0$ that is a variant of
+$\mathrm{cap}_\emptyset(K)$ has $c_K = c_{K'} - 2|M| \leq c_{K'} \leq c_K$
+markers, so $M = \emptyset$, and then $K' \var K$: the marker symbols are
+distinct and occur in no label of $Z$ or $Z'$, so the expressions of $K$
+are read back from $\mathrm{cap}_\emptyset(K)$, $\sy m_f(t)$ as $f^+(t)$
+and $\bar{\sy m}_f(t)$ as $f^-(t)$. So the coefficient of
+$z^{n + c_K}\, \mathrm{cap}_\emptyset(K)$ is $\delta_K \neq 0$, a
+contradiction.
+\end{proof}
+
+\begin{theorem}[One partner]\label{thm:one-partner}
+Let $\gamma$ be a completion, and $X$ and $Y$ plain programmes with
+finitely many clauses and ground expressions, both one-partner on $H$. Let
+$F$ be the set of the symbols of their public literals, and suppose that
+at least $2|F|$ symbols outside $H$ are fresh for both programmes; build
+$W_{\mathrm{cap}}$ with such symbols as marker symbols. If
+$(X + W_{\mathrm{cap}})^\gamma_{\Sym}$ and
+$(Y + W_{\mathrm{cap}})^\gamma_{\Sym}$ have the same weights, in particular
+if $X \simeq^H_\mu Y$ under $\gamma$, then the components of $\Pi_X$ and
+$\Pi_Y$ have the same triples $(\operatorname{rk} C, V_C, N(C))$, counted
+with multiplicity and with $N(C)$ up to the order of its expressions, and
+$X^\gamma_H$ and $Y^\gamma_H$ are equivalent as groupoids over $\Rc$, by an
+equivalence that keeps weights and degrees.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The requirements are not compared: an equivalence of programmes over $\Rc$
+also needs $\Req(X^\gamma) = \Req(Y^\gamma)$.
+
+\begin{proof}
+$W_{\mathrm{cap}}$ is a plain context for $H$, and by contextual staging
+(\compI, Corollary ``The laws''), Proposition~\ref{prop:covers} and
+\compI, Lemma ``Maps and equivalences'', $(X + W_{\mathrm{cap}})^\gamma_{\Sym}$ is equivalent
+over $\Rc$ to $(Z + W_{\mathrm{cap}})^\gamma_{\Sym}$, for $Z$ a skeletal
+presentation of $T_X$, and likewise for $Y$ with $Z'$; equivalences over
+$\Rc$ keep the weights. $Z$ and $Z'$ satisfy the hypotheses of
+Lemma~\ref{lem:capping}: their labels are public expressions of $X$ and
+$Y$, ground, with the symbols of their literals in $F$, and no marker
+symbol occurs in them; their weights are
+$1$; and each degree $D$ has finitely many indices, the classes of the
+$(C, \Omega)$ with $|\Omega|\, V_C = D$. So $\mu(Z) = \mu(Z')$, that is,
+$\mu(X^\gamma_H) = \mu(Y^\gamma_H)$, the series that
+Proposition~\ref{prop:covers} gives.
+
+A component $C$ contributes at the points $n \kappa_C$, $n \geq 1$, of the
+monoid of the pairs $(D, \nu)$ of a degree and a finite multiset of ground
+expressions, where $\kappa_C := (V_C, \nu_C)$ and $\nu_C$ is the multiset
+of the expressions of $N(C)$. A point $(D, \nu)$ with $D \geq 1$ is $k$
+times a \emph{primitive} point, one whose coordinates, $D$ and the
+multiplicities in $\nu$, have greatest common divisor $1$, for exactly one
+$k$, the greatest common divisor of its coordinates. Write
+$\kappa_C = k_C\, \pi_C$ with $\pi_C$ primitive; then $n \kappa_C$ and
+$n' \kappa_{C'}$ coincide only if $\pi_C = \pi_{C'}$. Fix a primitive
+$\pi$, and let $\delta_{m,k}$ be the number of components $C$ of $\Pi_X$
+with $\pi_C = \pi$, $\operatorname{rk} C = m$ and $k_C = k$, minus that for
+$\Pi_Y$. Comparing coefficients at $j \pi$,
+\begin{leftdisplay}
+&\sum_{m, k} \delta_{m,k}\, [k \mid j]\, u_m(j/k) = 0
+  \qquad (j \geq 1),
+\end{leftdisplay}
+with $[k \mid j]$ equal to $1$ if $k$ divides $j$ and to $0$ otherwise, and
+with finitely many $\delta_{m,k} \neq 0$, as $\Pi_X$ and $\Pi_Y$ have
+finitely many components. We show that every $\delta_{m,k}$ is $0$.
+
+\emph{Ranks $m \geq 2$.} Since $\log n! = n \log n - n + \theta_n$ with
+$1 \leq \theta_n \leq 1 + \log n$, by comparing the sum with
+$\int_1^n \log x\, dx$, the bounds of Proposition~\ref{prop:covers} give,
+for $j = kn$ and $\varrho := (m - 1)/k$,
+\begin{leftdisplay}
+&\bigl|\log u_m(j/k) - \varrho\, j \log j
+  + \varrho\, (1 + \log k)\, j\bigr| \leq m\, (1 + \log j).
+\end{leftdisplay}
+Suppose that some $\delta_{m,k}$ with $m \geq 2$ is not $0$, and among
+these take $\varrho$ largest and then $k$ smallest, at $(m^*, k^*)$, with
+$\varrho^* > 0$. For $j \in k^* \mathbb{N}$, the term of $(m^*, k^*)$
+outgrows every other: with $m \geq 2$, the ratio of another term to it is
+at most $\exp(-(\varrho^* - \varrho)\, j \log j + O(j))$ if
+$\varrho < \varrho^*$, and $\exp(-\varrho^*\, j \log(k/k^*) + O(\log j))$
+if $\varrho = \varrho^*$ and $k > k^*$; with $m \leq 1$, the term is at
+most $1$, while $u_{m^*}(j/k^*) \geq (j/k^* - 1)!$. So for large $j$ the
+sum is not $0$, a contradiction.
+
+\emph{Ranks $0$ and $1$.} Now $u_0(n)$ is $1$ for $n = 1$ and $0$
+otherwise, and $u_1(n) = 1/n$, so multiplying by $j$,
+\begin{leftdisplay}
+&g(j) := \sum_{k \mid j} k\, \delta_{1,k} = -j\, \delta_{0,j}
+  \qquad (j \geq 1).
+\end{leftdisplay}
+The function $g$ is periodic, with period the least common multiple of the
+$k$ with $\delta_{1,k} \neq 0$, and it vanishes for large $j$; so it
+vanishes, and $\delta_{0,j} = 0$ for every $j$. Then
+$j\, \delta_{1,j} = -\sum_{k \mid j,\, k < j} k\, \delta_{1,k}$ gives
+$\delta_{1,j} = 0$ by induction on $j$.
+
+So the triples agree. Choose a bijection $C \mapsto C'$ between the
+components of $\Pi_X$ and $\Pi_Y$ that keeps them, and for each $C$ a
+bijection $s_C$ from the positions of $N(C)$ to those of $N(C')$ that keeps
+expressions. Then $(C, \Omega) \mapsto (C', \Omega)$, with the identity on
+morphisms, and the morphisms $\mathrm{id} \times s_C$ of $\Rc$ from
+$N(C)^{\Omega}$ to $N(C')^{\Omega}$ form an isomorphism from $T_X$ to $T_Y$
+of groupoids over $\Rc$ that keeps weights and degrees, and
+Proposition~\ref{prop:covers} gives the equivalence of $X^\gamma_H$ and
+$Y^\gamma_H$.
+\end{proof}
+
+Beyond making $F$ finite, the proof uses finitely many clauses where it
+needs finitely many differences $\delta_{m,k}$, and without them the
+theorem fails: the programmes
+of Example~\ref{one-partner:rings} are ground and one-partner on $H$, have
+no public literal, so that $F$ is empty and $W_{\mathrm{cap}} = \zs$, and
+have the same weights, while $X^\gamma_H$ and $Y^\gamma_H$ are not
+equivalent, under either completion.
+
+\subsection{Free action, quotients and cyclic covers}%
+\label{one-partner:tools}
+
+The groups of the classes of a plain programme act on interactions in a
+special way. In this subsection $\Gamma$ is an interaction over a plain
+programme, so that an automorphism $\psi$ of $\Gamma$ sends each instance
+$v$ to an instance $\psi(v)$ with the same clause, each occurrence $(v, r)$
+to $(\psi(v), r)$, and links onto links (\compI, Definition ``Isomorphisms''). The
+variables of an instance $v$ are written $y_v$, for $y$ a variable of its
+clause.
+
+\begin{lemma}[Free action]\label{one-partner:free}
+Let $\Gamma$ be connected. An automorphism of $\Gamma$ that fixes an
+instance is the identity. So $\Aut(\Gamma)$ acts freely on the instances
+and on the occurrences of $\Gamma$, and has at most as many elements as
+$\Gamma$ has instances. If $\Gamma$ is admissible on a set of symbols, no
+automorphism of $\Gamma$ exchanges the two ends of a link.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+If $\psi(v) = v$, then $\psi$ fixes each occurrence $(v, r)$, hence the
+link at it, hence the other end $(w, s)$ of that link and its instance $w$;
+as $\Gamma$ is connected, $\psi$ fixes every instance, and is the identity.
+The orbits of a free action on the instances all have $|\Aut(\Gamma)|$
+elements. If $\psi$ exchanged the ends of a link $(v, r) \lk{} (w, s)$,
+then $(\psi(v), r) = (w, s)$, so $s = r$ and $w$ has the clause of $v$: the
+link would join two renamings of one expression, and admissibility would
+need that expression to be complementary to a renaming of itself, which is
+impossible, as complementary literals have opposite signs.
+\end{proof}
+
+How does a group of symmetries of an interaction fold it up?
+
+\begin{lemma}[Quotients]\label{one-partner:quotient}
+Let $\Gamma$ be admissible on a set of symbols $A$, solvable, and complete
+on $A$ under a completion $\gamma$, and let $S$ be a group of automorphisms
+of $\Gamma$ of which no element other than the identity fixes an instance
+or exchanges the ends of a link; if $\Gamma$ is connected, every subgroup
+of $\Aut(\Gamma)$ is such a group (Lemma~\ref{one-partner:free}). The
+\emph{quotient} $\Gamma/S$ has the $S$-orbits $[v]$ of instances, each with
+the clause of its members, and, for each $S$-orbit of links, one link
+between $([v], r)$ and $([w], s)$, for $(v, r) \lk{} (w, s)$ a link in the
+orbit.
+\begin{enumerate}
+\item $\Gamma/S$ is an interaction, admissible on $A$, solvable, and
+  complete on $A$ under $\gamma$, with $|S|$ times fewer instances than
+  $\Gamma$; it is connected, and then accepted, when $\Gamma$ is.
+\item Its unlinked occurrences are the $([v], r)$ for the unlinked
+  occurrences $(v, r)$ of $\Gamma$, with the label of $(v, r)$; the value
+  at $([v], r)$ is ground exactly when the value at $(v, r)$ is, and it is
+  then that value.
+\item If $\Gamma$ is connected, the group of $\Gamma/S$ has a subgroup
+  isomorphic to $N(S)/S$, for $N(S)$ the normaliser of $S$ in
+  $\Aut(\Gamma)$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) As $S$ acts freely on the instances, the orbits of instances have
+$|S|$ elements, and the occurrences of $[v]$ are the orbits $([v], r)$ of
+the occurrences $(v, r)$, one for each position $r$ of its clause. The link
+at $(g(v), r)$, for $g \in S$, is the image under $g$ of the link at $(v,
+r)$, so each orbit of occurrences lies on at most one orbit of links, and
+the links of $\Gamma/S$ are disjoint. The two ends of a link are distinct:
+if $([v], r) = ([w], s)$ for a link $\lambda$ between $(v, r)$ and $(w,
+s)$, then $s = r$ and $w = g(v)$ for some $g \in S$, and $g \neq 1$, as
+$\lambda$ has two distinct ends; then $g$ carries $\lambda$, the link at
+$(v, r)$, onto the link at $(w, r)$, which is $\lambda$, so it exchanges
+the ends of $\lambda$, which no element of $S$ other than the identity
+does. So $\Gamma/S$ is an interaction. It is admissible on $A$, as each of
+its links joins the expressions of a link of $\Gamma$, and connected when
+$\Gamma$ is, as paths of links map to paths of links. Its unlinked
+occurrences are the orbits of the unlinked occurrences of $\Gamma$, with
+the same labels, so they are required on $A$ under $\gamma$ exactly when
+those are, that is, never: $\Gamma/S$ is complete.
+
+\emph{Solvability.} Let $\theta$ be a principal unifier of the equations of
+$\Gamma$, and for $g \in S$ let $\sigma_g$ rename each $y_v$ to
+$y_{g(v)}$. As $g$ carries links onto links, $\sigma_g$ permutes the
+equations of $\Gamma$, so the substitution $\sigma_g$ followed by
+$\theta$ is again a principal unifier of them, and by
+\compI, Lemma ``Principal unifiers'' it is $\theta$ followed by a renaming
+$\rho_g$ of the variables of the terms $x[\theta]$. For a ground term $c$,
+let $\eta_c$ send every variable to $c$, and $\mu_c$ be $\theta$ followed
+by $\eta_c$. A renaming followed by $\eta_c$ acts as $\eta_c$, so
+$\sigma_g$ followed by $\mu_c$ is $\mu_c$: $\mu_c(y_{g(v)}) =
+\mu_c(y_v)$. So $\bar\mu_c(y_{[v]}) := \mu_c(y_v)$ is well defined, and it
+solves the equations of $\Gamma/S$, each of which is the equation of a
+link of $\Gamma$ with each $y_v$ renamed to $y_{[v]}$.
+
+(2) The first statement was shown in~(1), and the label at $([v], r)$ is
+the expression of the clause at $r$, as at $(v, r)$. Let $\bar\theta$ be a
+principal unifier of the equations of $\Gamma/S$. The substitution $y_v
+\mapsto y_{[v]}[\bar\theta]$ solves the equations of $\Gamma$, so it is
+$\theta$ followed by some substitution; if $y_v[\theta]$ is ground, then
+$y_{[v]}[\bar\theta] = y_v[\theta]$. Conversely, $\bar\mu_c$ is
+$\bar\theta$ followed by some substitution $\eta'$, so
+$y_{[v]}[\bar\theta][\eta'] = \mu_c(y_v) = y_v[\theta][\eta_c]$. If
+$y_{[v]}[\bar\theta]$ is ground, then $y_v[\theta][\eta_c]$ is that same
+ground term for every ground term $c$, so $y_v[\theta]$ has no variable,
+as there are two distinct ground terms, such as $\nil$ and
+$(\nil, \nil)$. A value is ground exactly when the images of its variables
+are, which gives~(2).
+
+(3) An element $g$ of $N(S)$ carries $S$-orbits of instances and of links
+onto $S$-orbits, as $g S = S g$, so it induces an automorphism $[v] \mapsto
+[g(v)]$ of $\Gamma/S$, and this is a homomorphism from $N(S)$ with $S$ in its kernel.
+If the induced automorphism is the identity, then $g(v) = h(v)$ for some
+$h \in S$ and one instance $v$, so $h^{-1} g$ fixes $v$ and is the
+identity by Lemma~\ref{one-partner:free}: $g \in S$. So $N(S)/S$ embeds in
+the group of $\Gamma/S$.
+\end{proof}
+
+Conversely, how can an interaction be unfolded? Orient each link from its
+positive literal to its negative one, which automorphisms respect. For $m
+\geq 1$, a \emph{voltage} is a map $\alpha$ from the links of $\Gamma$ to
+$\mathbb{Z}/m$. The \emph{net voltage} of a walk along links is the sum of
+$\alpha(\lambda)$ over the links $\lambda$ it crosses along their
+orientation, minus the sum over those it crosses against it.
+
+\begin{lemma}[Cyclic covers]\label{one-partner:cyclic}
+Let $\Gamma$ be admissible on a set of symbols $A$, solvable, and complete
+on $A$ under a completion $\gamma$, and $\alpha$ a voltage with values in
+$\mathbb{Z}/m$. The \emph{cyclic cover} $\Gamma^\alpha$ has the instances
+$(v, i)$, for $v$ an instance of $\Gamma$ and $i \in \mathbb{Z}/m$, with the
+clause of $v$, and, for each link $\lambda$ of $\Gamma$ from $(v, r)$ to
+$(w, s)$ and each $i$, its \emph{lift at $i$}, a link from $((v, i), r)$ to
+$((w, i + \alpha(\lambda)), s)$.
+\begin{enumerate}
+\item $\Gamma^\alpha$ is an interaction, admissible on $A$, solvable, and
+  complete on $A$ under $\gamma$, with $m$ times as many instances as
+  $\Gamma$. Its unlinked occurrences are the $((v, i), r)$ for the unlinked
+  occurrences $(v, r)$ of $\Gamma$, with the label of $(v, r)$, and with
+  its value when that value is ground.
+\item Let $\Gamma$ be connected. Then $\Gamma^\alpha$ is connected exactly
+  when the net voltages of the closed walks at one instance of $\Gamma$
+  make up all of $\mathbb{Z}/m$. This holds when $\alpha$ is $1$ on one link
+  whose removal leaves $\Gamma$ connected and $0$ on the other links; and,
+  when $m$ is a prime, exactly when there is no map $\beta$ from the
+  instances to $\mathbb{Z}/m$ with $\alpha(\lambda) = \beta(w) - \beta(v)$
+  for every link $\lambda$ from $v$ to $w$.
+\item The maps $t_c \colon (v, i) \mapsto (v, i + c)$, for $c \in
+  \mathbb{Z}/m$, are automorphisms of $\Gamma^\alpha$. If $g$ is an
+  automorphism of $\Gamma$ and $\beta_g$ a map from the instances to
+  $\mathbb{Z}/m$ with $\alpha(g\lambda) = \alpha(\lambda) + \beta_g(w) -
+  \beta_g(v)$ for every link $\lambda$ from $v$ to $w$, then $\tilde g
+  \colon (v, i) \mapsto (g(v), i + \beta_g(v))$ is an automorphism of
+  $\Gamma^\alpha$ that commutes with every $t_c$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(3) The map $t_c$ keeps clauses and carries the lift at $i$ of each link
+onto its lift at $i + c$. For $\tilde g$, the lift at $i$ of a link
+$\lambda$ from $(v, r)$ to $(w, s)$ goes to the pair of $((g(v), i +
+\beta_g(v)), r)$ and $((g(w), i + \alpha(\lambda) + \beta_g(w)), s)$. As
+$g\lambda$ runs from $(g(v), r)$ to $(g(w), s)$, its lift at $i +
+\beta_g(v)$ ends at $((g(w), i + \beta_g(v) + \alpha(g\lambda)), s)$, and
+$\beta_g(v) + \alpha(g\lambda) = \alpha(\lambda) + \beta_g(w)$. So $\tilde
+g$ carries links to links; it keeps clauses, and it is a bijection, with
+the inverse $(v, i) \mapsto (g^{-1}(v), i - \beta_g(g^{-1}(v)))$; as
+$\Gamma^\alpha$ has finitely many links, it carries them onto the links.
+Finally $\tilde g\, t_c(v, i) = (g(v), i + c + \beta_g(v)) = t_c\, \tilde
+g(v, i)$.
+
+(1) An occurrence $((v, i), r)$ with $(v, r)$ on a link $\lambda$ lies on
+exactly one link of $\Gamma^\alpha$: the lift of $\lambda$ at $i$ if $(v,
+r)$ is the positive end of $\lambda$, and at $i - \alpha(\lambda)$
+otherwise. The two ends of a lift are distinct, as those of $\lambda$ are.
+So $\Gamma^\alpha$ is an interaction, admissible on $A$, as each lift joins
+the expressions of a link of $\Gamma$. Its unlinked occurrences hold the
+labels of unlinked occurrences of $\Gamma$, which are not required on $A$
+under $\gamma$; so it is complete. Each of its equations is an equation of
+$\Gamma$ with $y_v$ and $y_w$ renamed to $y_{(v, i)}$ and $y_{(w, j)}$, so
+$y_{(v, i)} \mapsto y_v[\theta]$ solves them, for a unifier $\theta$ of
+the equations of $\Gamma$. By~(3) the maps $t_c$ form a group of
+automorphisms of $\Gamma^\alpha$, and for $c \neq 0$ the map $t_c$ fixes
+no instance and carries no link onto itself. The quotient
+$\Gamma^\alpha/\{t_c\}$ is $\Gamma$, with $[(v, i)]$ as $v$ and the orbit
+of the lifts of $\lambda$ as $\lambda$, so the statement on values is
+Lemma~\ref{one-partner:quotient}(2).
+
+(2) A walk of $\Gamma$ from $v$ to $w$ with the net voltage $\nu$ lifts,
+from each $(v, i)$, to a walk of $\Gamma^\alpha$ that ends at $(w, i +
+\nu)$: crossing $\lambda$ along its orientation from $(v, i)$ reaches $(w,
+i + \alpha(\lambda))$, and against it from $(w, j)$ reaches $(v, j -
+\alpha(\lambda))$; and every walk of $\Gamma^\alpha$ is such a lift of its
+image. Let $v_0$ be an instance and $\mathcal{N}$ the set of the net
+voltages of the closed walks at $v_0$, a subgroup of $\mathbb{Z}/m$. Every
+instance of $\Gamma^\alpha$ is joined to some $(v_0, i)$, as $\Gamma$ is
+connected, and $(v_0, 0)$ is joined to $(v_0, i)$ exactly when $i \in
+\mathcal{N}$; so $\Gamma^\alpha$ is connected exactly when $\mathcal{N} =
+\mathbb{Z}/m$. If $\Gamma$ without $\lambda$, from $v$ to $w$, is
+connected, a walk from $v_0$ to $v$ without $\lambda$, then $\lambda$, then
+a walk from $w$ back to $v_0$ without $\lambda$, has the net voltage $1$
+for the voltage of the statement. For a prime $m$, $\mathcal{N}$ is $0$ or
+$\mathbb{Z}/m$. If $\mathcal{N} = 0$, the net voltage $\beta(v)$ of a walk
+from $v_0$ to $v$ does not depend on the walk, and $\alpha(\lambda) =
+\beta(w) - \beta(v)$ for every link $\lambda$ from $v$ to $w$; conversely,
+such a $\beta$ gives every closed walk the net voltage $0$.
+\end{proof}
+
+\subsection{Subgroups of prime-power order}\label{one-partner:groups}
+
+Can the counts and the weights together tell the groups of two residual
+programmes apart? Not always. Let $K$ be the list of four positions
+$\sy e^+(\sy a)$, labelled by itself, whose permutations of positions are
+all automorphisms in $\Rc$; let $V_4 \le \mathfrak{S}_4$ consist of the
+identity and the three products of two disjoint transpositions, and
+$C_2 := \{1, (1\,2)(3\,4)\}$. The families of subgroups
+$(V_4, V_4, 1)$ and $(C_2, C_2, C_2)$ have the same sums of the inverse
+orders,
+\begin{leftdisplay}
+&\tfrac{1}{4} + \tfrac{1}{4} + 1 = \tfrac{3}{2} = 3 \cdot \tfrac{1}{2},
+\end{leftdisplay}
+and the same sums of their permutation characters, which count the left
+cosets in $\mathfrak{S}_4$ that a permutation fixes: $6 + 6 + 24 = 3 \cdot
+12$ at the identity, $6 + 6 + 0 = 3 \cdot 4$ at the products of two
+disjoint transpositions, and $0$ elsewhere. Let $X$ and $Y$ be modules
+with private symbols $H$ whose residual programmes have requirements that
+agree off $H$ and at their labels, and differ only over $K$: there the
+first has three classes, whose groups act on the
+positions of $K$ as $V_4$, $V_4$ and $1$, and the second three, whose
+groups act as $C_2$, $C_2$ and $C_2$, all six of one degree. Then $X
+\simeq^H_\mu Y$, by \compI, Theorem ``Weights'', \emph{Presentations},
+and contextual staging (\compI, Corollary ``The laws''), and
+$X \cxc{H} Y$, by
+\compI, Corollary ``Factoring'', with the other parts in the context,
+\compI, Lemma ``Pruning'' and contextual staging; while $X_H$ and $Y_H$ are
+not equivalent over $\Rc$. Can $X$ and $Y$ be plain? For a labelled list
+$L$ and $m \geq 1$, let $L^{(m)}$ be $L$ repeated $m$ times.
+
+\begin{theorem}[Subgroups of prime-power order]%
+\label{conclusion:p-subgroups}
+Let $X$ and $Y$ be plain programmes, $H$ a set of symbols, $\gamma$ a
+completion, $L$ a labelled list whose values are ground, $n \geq 1$, $p$ a
+prime and $j \geq 0$. Assume that for every class of $X^\gamma_H$ over a
+variant of $L^{(p^{j+1})}$, of degree $p^{j+1} n$, some class of
+$Y^\gamma_H$ over a variant of $L^{(p^{j+1})}$, of the same degree, has an
+isomorphic group. Then every nontrivial $p$-subgroup of the group of a
+class of $X^\gamma_H$ over a variant of $L$, of degree $n$, is isomorphic to
+a subgroup of the group of a class of $Y^\gamma_H$ over a variant of $L$,
+of degree $n$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof climbs and comes back down. A nontrivial $p$-group of
+automorphisms of a connected interaction lifts,
+through a cyclic cover of degree $p$, to a $p$-group with a central
+subgroup of order $p$; after $j + 1$ such covers the hypothesis carries the
+group over to $Y$, and the quotient by the image of the central subgroups
+returns to the degree $n$ and to the list $L$. Over a plain programme the
+group of a connected interaction acts freely on its instances, which is
+what makes the quotient return to $L$. The trivial subgroup must be
+excluded: for $H := \{\sy a\}$, $X := [\sy a^+] + [\sy a^-]$, $Y := \zs$,
+$L := \emptyconf$, $p := 2$, $j := 0$ and $n := 2$, the hypothesis holds,
+as $X_H$ has no class of degree $4$, while $X_H$ has a class over
+$\emptyconf$ of degree $2$ and $Y_H$ has none.
+
+\begin{proof}
+Over a plain programme the degree of an interaction is its number of
+instances. Let $\Gamma$ represent a class of $X^\gamma_H$ over a variant of
+$L$, of degree $n$, and $P$ a nontrivial $p$-subgroup of $\Aut(\Gamma)$.
+
+\emph{One cover.} $\Gamma$ has a nontrivial automorphism and is admissible,
+so it is not a tree (\compI, Lemma ``Rigidity''): with $E$ links and $V$
+instances, $E \geq V$. Let $\mathcal{C}$ be the space of voltages with
+values in $\mathbb{Z}/p$, of dimension $E$, and $\mathcal{B}$ the
+subspace of the voltages $\lambda \mapsto \beta(w) - \beta(v)$, for $\lambda$
+from $v$ to $w$, of dimension $V - 1$, as only the constant maps $\beta$
+give $0$. The group $P$ acts linearly on $\mathcal{C}$ by $(g \cdot
+\alpha)(\lambda) := \alpha(g^{-1}\lambda)$, keeping $\mathcal{B}$, as
+automorphisms keep the orientation of links; so it acts on the quotient
+space $\mathcal{C}/\mathcal{B}$, of dimension $E - V + 1 \geq 1$. The
+orbits of a $p$-group have sizes that are powers of $p$, the class of $0$
+is fixed, and $\mathcal{C}/\mathcal{B}$ has a number of elements divisible
+by $p$; so the number of fixed classes is divisible by $p$, and some class
+$\alpha + \mathcal{B}$ with $\alpha \notin \mathcal{B}$ is fixed. For each
+$g \in P$, $g^{-1} \cdot \alpha - \alpha \in \mathcal{B}$ gives a map
+$\beta_g$ as in Lemma~\ref{one-partner:cyclic}(3). By that lemma,
+$\Gamma_1 := \Gamma^\alpha$ is connected, as $\alpha \notin \mathcal{B}$,
+and accepted on $H$ under $\gamma$, of degree $pn$; its unlinked
+occurrences are $p$ copies of those of $\Gamma$, with the same labels and
+the same ground values, so it lies over a variant of $L^{(p)}$. Let $P_1$
+be the set of the automorphisms of $\Gamma_1$ of the form $(v, i) \mapsto
+(g(v), i + \beta(v))$, with $g \in P$ and $\beta$ a map from the instances
+of $\Gamma$ to $\mathbb{Z}/p$. It contains every $t_c$ and every $\tilde
+g$, it is closed under composites and inverses, and sending such an
+automorphism to its $g$ is a homomorphism onto $P$. Its kernel consists of
+the automorphisms $(v, i) \mapsto (v, i + \beta(v))$; one of them carries
+the lift at $i$ of a link from $v$ to $w$ onto the lift at $i + \beta(v)$,
+so $\beta(w) = \beta(v)$ along every link, and as $\Gamma$ is connected the
+kernel consists of the $t_c$, a subgroup of order $p$, central as every
+element of $P_1$ commutes with every $t_c$. So $P_1$ is a nontrivial
+$p$-group, with a homomorphism onto $P$ whose kernel has order $p$.
+
+\emph{Iteration.} Applying this $j + 1$ times, to $\Gamma$ and $P$, then to
+$\Gamma_1$ and $P_1$, and so on, gives an accepted connected interaction
+$\Gamma_{j+1}$ over $X$, over a variant of $L^{(p^{j+1})}$, of degree
+$p^{j+1} n$, and a subgroup $P_{j+1}$ of its group with a homomorphism onto
+$P$ whose kernel $Z$ has order $p^{j+1}$.
+
+\emph{Transfer.} By hypothesis, a class of $Y^\gamma_H$ over a variant of
+$L^{(p^{j+1})}$, of degree $p^{j+1} n$, has a representative $\Gamma'$ and
+an isomorphism $\phi \colon \Aut(\Gamma_{j+1}) \to \Aut(\Gamma')$. Let $Z'
+:= \phi(Z)$ and $P' := \phi(P_{j+1})$; then $Z'$ is normal in $P'$, and
+$P'/Z' \cong P$.
+
+\emph{Quotient.} By Lemma~\ref{one-partner:quotient}(1) and~(3),
+$\Gamma'/Z'$ is an interaction over $Y$ accepted on $H$ under $\gamma$,
+with $p^{j+1} n / |Z'| = n$ instances, and its group has a subgroup
+isomorphic to $N(Z')/Z'$, which contains $P'/Z' \cong P$, as $P'$
+normalises $Z'$. By Lemma~\ref{one-partner:quotient}(2), its unlinked
+occurrences are the $Z'$-orbits of those of $\Gamma'$, which have
+$p^{j+1}$ elements each (Lemma~\ref{one-partner:free}), each with the
+label and the ground value of its members. The members of an orbit have
+one label, the expression of their clause at their position, and one
+value: an automorphism $g$ carries the value at $(v, r)$ to a renaming of
+it at $(g(v), r)$, by \compI, Lemma ``Principal unifiers'' as in the proof of
+Lemma~\ref{one-partner:quotient}, and a ground value is its only renaming.
+So, for each label up to renaming and each value, the residual of
+$\Gamma'$ has $p^{j+1}$ times as many positions with them as that of
+$\Gamma'/Z'$. The residual of $\Gamma'$ is a variant of $L^{(p^{j+1})}$,
+whose values are ground, so it has $p^{j+1}$ times as many such positions
+as $L$; hence the residual of $\Gamma'/Z'$ has as many as $L$, and, its
+values being ground, it is a variant of $L$. So $\Gamma'/Z'$ represents a
+class of $Y^\gamma_H$ over a variant of $L$, of degree $n$, whose group has
+a subgroup isomorphic to $P$.
+\end{proof}
+
+\begin{corollary}[Four ports]\label{conclusion:four-ports}
+There are no plain programmes $X$ and $Y$, set of symbols $H$ and
+completion $\gamma$ such that the parts of $X^\gamma_H$ and $Y^\gamma_H$
+over the labelled lists that are not variants of $K$ are equivalent as
+groupoids over $\Rc$ keeping degrees, while over the variants of $K$ the
+first has exactly three classes, whose groups act on the positions of $K$
+as $V_4$, $V_4$ and $1$, and the second has exactly three, whose groups act
+as $C_2$, $C_2$ and $C_2$, all six of one degree.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The corollary holds whatever the requirements, for ground programmes and
+others. For ground programmes with finitely many clauses that are
+one-partner on $H$, Theorem~\ref{thm:one-partner} had already excluded
+such residual programmes when their requirements agree off $H$ and at
+their labels, given enough symbols outside $H$: such
+programmes satisfy $X \simeq^H_\mu Y$, as in the example above, and the
+theorem would make $X^\gamma_H$ and $Y^\gamma_H$ equivalent. When the parts
+over the empty list differ, Theorem~\ref{conclusion:p-subgroups} constrains
+their groups.
+
+\begin{proof}
+Suppose that such programmes exist, and let $n$ be the common degree of
+the six classes. Take $L := K$, whose values are ground, $p := 2$ and $j :=
+0$. The list $K^{(2)}$ has eight positions, so it is not a variant of $K$,
+and the parts of $X^\gamma_H$ and $Y^\gamma_H$ over its variants are
+equivalent, keeping degrees and groups up to isomorphism: the hypothesis of
+Theorem~\ref{conclusion:p-subgroups} holds. By
+Lemma~\ref{one-partner:free}, the group of a class acts freely on the
+unlinked occurrences of its interactions, so it is isomorphic to the group
+that it induces on the positions of $K$. So a class of $X^\gamma_H$ over
+$K$ whose group acts as $V_4$ has a group of order $4$, a nontrivial
+$2$-group, and the theorem gives a class of $Y^\gamma_H$ over a variant of
+$K$, of degree $n$, whose group has a subgroup of order $4$. But the
+classes of $Y^\gamma_H$ over the variants of $K$ have groups of order $2$.
+\end{proof}
+
+\begin{corollary}[Finitely many degrees]%
+\label{conclusion:finitely-many-degrees}
+Let $X$ and $Y$ be plain programmes, $H$ a set of symbols and $\gamma$ a
+completion. Assume that in all but finitely many degrees the classes of
+$X^\gamma_H$ and of $Y^\gamma_H$ over $\emptyconf$ of that degree form
+equivalent groupoids. Then, for every degree $d$ and prime $p$, every
+nontrivial $p$-subgroup of the group of a class of $X^\gamma_H$ over
+$\emptyconf$ of degree $d$ is isomorphic to a subgroup of the group of a
+class of $Y^\gamma_H$ over $\emptyconf$ of degree $d$, and conversely.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Take $L := \emptyconf$, so that $L^{(m)} = \emptyconf$ for every $m$. Given
+$d$ and $p$, choose $j$ such that $p^{j+1} d$ exceeds every degree in which
+the classes over $\emptyconf$ form groupoids that are not equivalent. In
+the degree $p^{j+1} d$ they form equivalent groupoids, so every class over
+$\emptyconf$ of that degree, on either side, has a class over $\emptyconf$
+of that degree on the other side with an isomorphic group, and
+Theorem~\ref{conclusion:p-subgroups} applies in both directions.
+\end{proof}
+
+\subsection{Closed classes}\label{one-partner:closed}
+
+What does the part of an execution over the empty list look like, for any
+plain programme, and what do contexts see of it? A class of $X_H$ over the
+empty list $\emptyconf$ has no position. Beside a programme $W$ free of
+$H$, an instance of it is therefore linked to nothing; as accepted
+interactions are connected, the only accepted interaction that contains it
+is that instance alone, which is accepted, with the group, weight, degree
+and residual of the class. By contextual staging (\compI, Corollary ``The
+laws''), contexts see the classes of $X_H$ over $\emptyconf$ only through
+their number and their weights in each degree.
+
+Let $X$ be a plain programme, with any index set, ground
+or not, and $H$ a set of symbols. An interaction is \emph{closed} when it
+links every occurrence, and a class is closed when its interactions are. A
+closed interaction accepted on $H$ uses only clauses whose expressions are
+all literals on $H$, and it is complete under either completion, as it
+leaves nothing unlinked; so the two completions have the same closed
+classes, which are the classes with the plain residual $\emptyconf$. A
+\emph{covering map} $f \colon \delta \to \delta'$ between closed
+interactions is a map of instances that keeps clauses and carries the link
+at each $(v, r)$ to the link at $(f(v), r)$. A closed connected interaction
+$M$ is \emph{minimal} when every covering map from $M$ to a closed
+connected interaction is an isomorphism. It has $V(M)$ instances and $E(M)$
+links, and its \emph{rank} is $r(M) := E(M) - V(M) + 1$. We write
+$n_{V,r}$ for the number of isomorphism classes of minimal interactions
+accepted on $H$ with $V$ instances and rank $r$, and
+\begin{leftdisplay}
+&S_r(z) := \sum_{n \geq 1} u_r(n)\, z^n,
+\end{leftdisplay}
+with $u_r(n)$ as in Definition~\ref{def:one-partner}.
+
+A closed interaction is a graph: its instances are the vertices, each
+occurrence is an end of an edge at its instance, and each link is an edge,
+a loop when its ends lie at one instance; every vertex carries a clause and
+every end a position. A covering map is a covering of graphs that keeps
+these labels, as it is bijective from the occurrences of $v$ onto those of
+$f(v)$, the positions of one clause. We use the covering theory of
+graphs~\cite{Stallings1983}. A connected graph $\Delta$ has a universal
+covering $T \to \Delta$, with $T$ a tree, unique up to an isomorphism over
+$\Delta$; if $T \to \Delta$ is a covering from a tree and $\Delta \to
+\Delta'$ a covering, the composite is a universal covering of $\Delta'$;
+the deck transformations of a universal covering act on each of its fibres
+simply transitively, so that $\Delta$ is the quotient of $T$ by them; and a
+group that acts on a graph freely and without exchanging the ends of an
+edge gives a covering onto the quotient graph. A covering of a closed
+interaction, with the clauses and positions of the images, has its links
+between the expressions of links of the base; when it is finite it is a
+closed interaction, and we treat a universal covering, which is infinite
+unless the base is a tree, as a closed interaction with infinitely many
+instances.
+
+\begin{proposition}[Closed classes]\label{prop:closed-classes}
+Let $X$ be a plain programme, with any index set, $H$ a set of symbols,
+and $\gamma$ either completion.
+\begin{enumerate}
+\item Every closed connected interaction $\delta$ over $X$ accepted on $H$
+  covers a minimal interaction $M$, unique up to isomorphism, by a unique
+  covering map. $M$ is accepted on $H$, its only automorphism is the
+  identity, and every finite connected closed interaction with a covering
+  map onto $M$ is accepted on $H$.
+\item The closed classes of $X^\gamma_H$ form a groupoid equivalent,
+  keeping degrees, to the disjoint union, over the isomorphism classes of
+  the minimal interactions $M$ accepted on $H$, of the groupoids of the
+  transitive $r(M)$-sets on the sets $\{1, \ldots, n\}$, $n \geq 1$, a
+  transitive $r(M)$-set $\Omega$ having the degree $|\Omega|\, V(M)$.
+\item The closed classes have the weights $\sum_M S_{r(M)}(z^{V(M)})$,
+  coefficient by coefficient in $[0, \infty]$, and
+  \begin{leftdisplay}
+  &S_r(z) = \log \sum_{n \geq 0} (n!)^{r - 1} z^n.
+  \end{leftdisplay}
+\item The closed classes have finitely many classes in each degree exactly
+  when they have finite weights in each degree, and then every $n_{V,r}$
+  is finite. For two plain programmes $X$ and $Y$ whose closed classes
+  have finitely many classes in each degree, these closed classes are
+  equivalent as groupoids over $\Rc$ with weights and degrees exactly when
+  $n_{V,r}(X) = n_{V,r}(Y)$ for all $V$ and $r$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $q \colon T \to \delta$ be a universal covering, and $G$ the group
+of the automorphisms of $T$: the bijections of its instances that keep
+clauses and carry links onto links. The proof of
+Lemma~\ref{one-partner:free} applies to $T$, which is connected and whose
+links join complementary expressions: an element of $G$ that fixes an
+instance is the identity, and none exchanges the ends of a link. So
+$\pi \colon T \to M := T/G$ is a covering, and $M$ is connected and
+closed. The deck group $G_\delta$ of $q$ lies in $G$, as $q$ keeps clauses
+and positions, and $\delta = T/G_\delta$; so $\pi$ factors through a
+covering map $\delta \to M$, which is onto. So $M$ is finite, a closed
+connected interaction.
+
+\emph{$M$ is minimal.} Let $f \colon M \to M'$ be a covering map to a
+closed connected interaction; it is onto, as $M'$ is connected. The
+composite $f\pi$ is a universal covering of $M'$, and its deck
+transformations keep clauses and positions, so they lie in $G$. If $x$ and
+$y$ are instances of $M$ with $f(x) = f(y)$, choose $\tilde x$ and $\tilde
+y$ in $T$ above them; they lie in one fibre of $f\pi$, so $\tilde y =
+g\tilde x$ for a deck transformation $g \in G$, and $y = \pi(g\tilde x) =
+x$. So $f$ is a bijection on instances, hence an isomorphism.
+
+\emph{Uniqueness.} If $\delta$ covers a minimal $M'$, the composite $T \to
+\delta \to M'$ is a universal covering, whose deck group $G'$ lies in $G$;
+so $M' = T/G'$ covers $T/G = M$, and $M' \cong M$ by minimality.
+
+\emph{Automorphisms and covering maps.} An automorphism $a$ of $M$ makes $a
+\pi$ a universal covering of $M$, so $a\pi = \pi \tilde a$ for an
+isomorphism $\tilde a$ of $T$, by uniqueness of universal coverings; it
+keeps clauses and positions, as $a$ and $\pi$ do, so $\tilde a \in G$, and
+$\pi \tilde a = \pi$. Then $a\pi = \pi$, and $a$ is the identity. Likewise,
+if $p, p' \colon \delta \to M$ are covering maps, then $pq = \pi b$ and
+$p'q = \pi b'$ with $b, b' \in G$, so $pq = \pi = p'q$, and $p = p'$, as
+$q$ is onto. In particular an isomorphism $\phi \colon \delta \to \delta'$
+of closed connected interactions that cover $M$ commutes with their
+covering maps, as $p'\phi$ is a covering map $\delta \to M$.
+
+\emph{$M$ is accepted.} It is closed, connected and admissible on $H$, as
+its links join the expressions of links of $\delta$. As $\delta$ is
+finite, $G_\delta$ has finite index in $G$, the number of instances of
+$\delta$ above each instance of $M$; the intersection $N$ of its finitely
+many conjugates is a normal subgroup of finite index, $\hat\delta := T/N$
+is a finite closed connected interaction that covers $\delta$, and $K :=
+G/N$ acts on $\hat\delta$ by automorphisms, faithfully as $G$ acts freely,
+with $\hat\delta/K = M$. A finite cover of a solvable interaction is
+solvable: for a unifier $\theta$ of the equations of $\delta$ and the
+covering map $\rho \colon \hat\delta \to \delta$, the substitution $y_v
+\mapsto y_{\rho(v)}[\theta]$ solves the equations of $\hat\delta$, each an
+equation of $\delta$ renamed. So $\hat\delta$ is accepted, and $M =
+\hat\delta/K$ is accepted by Lemma~\ref{one-partner:quotient}(1). The same
+pull-back of a unifier, of $M$ now, shows that every finite connected
+closed interaction with a covering map onto $M$ is accepted, as its links
+join the expressions of links of $M$.
+
+(2) By~(1), each closed class lies over exactly one minimal $M$ up to
+isomorphism, and its isomorphisms commute with the covering maps onto $M$.
+Orient each link of $M$ from its positive to its negative literal, and
+argue as in the proof of Proposition~\ref{prop:covers}, with the instances
+and links of $M$ in the place of the vertices and edges of a component of
+the partner graph: a closed connected interaction $\delta$ with a covering
+map onto $M$ is given by the sets $V_x$ of the instances above the
+instances $x$ of $M$, all of one size $n$, and the bijections $\sigma_e
+\colon V_x \to V_{x'}$ for the links $e$ of $M$ from $x$ to $x'$; with a
+spanning tree of $M$ and its $r(M)$ other links, $\delta$ is connected
+exactly when its base fibre is a transitive $r(M)$-set, and the
+isomorphisms that commute with the covering maps are the morphisms of these
+sets. Every transitive $r(M)$-set $\Omega$ arises, from a cover of $M$
+with $|\Omega|\, V(M)$ instances, which is accepted by~(1).
+
+(3) By the orbit-stabiliser theorem, as in the proof of
+Proposition~\ref{prop:covers}, the classes over $M$ of degree $n V(M)$ weigh
+$u_{r(M)}(n)$ in total, which gives the weights. For the formula, let $h_n
+:= (n!)^r$, the number of $r$-tuples of permutations of $\{1, \ldots, n\}$,
+and $t_n := \mathrm{tr}_r(n)$. Sorting them by the orbit of $1$,
+\begin{leftdisplay}
+&h_n = \sum_{k = 1}^n \binom{n - 1}{k - 1}\, t_k\, h_{n - k}
+  \qquad (n \geq 1),
+\end{leftdisplay}
+so $\mathcal{H} := \sum_{n \geq 0} h_n z^n / n!$ and $\mathcal{T} :=
+\sum_{n \geq 1} t_n z^n / n! = S_r(z)$ satisfy $\mathcal{H}' =
+\mathcal{T}' \mathcal{H}$ and $\mathcal{H}(0) = 1$, and $\mathcal{H} =
+\exp \mathcal{T}$, with $\mathcal{H} = \sum_{n \geq 0} (n!)^{r - 1} z^n$.
+
+(4) A closed class of degree $D$ has $D$ instances, on which its group
+acts freely (Lemma~\ref{one-partner:free}), so it weighs between $1/D$ and
+$1$; this gives the first statement. Each minimal $M$ is itself a closed
+class of degree $V(M)$, so $n_{V,r}$ is finite. If the numbers agree, (2)
+gives the equivalence, the groupoids of transitive $r$-sets depending only
+on $r$ and the degrees on $V$. Conversely, an equivalence keeps the number
+of classes of each degree whose group has a given order. Suppose that
+$n_{V',r}(X) = n_{V',r}(Y)$ for all $V' < V$ and all $r$. A class of
+degree $V$ with a trivial group lies over a minimal $M$ with $V(M)$
+dividing $V$; those with $V(M) < V$ are counted alike on both sides, and
+those with $V(M) = V$ are the minimal $M$ themselves, $\sum_r n_{V,r}$ of
+them. For a prime $p > V$, a class of degree $Vp$ whose group has order
+$p$ lies over a minimal $M$ with a transitive set $\Omega$ of size $Vp /
+V(M)$, and its group is the automorphism group of $\Omega$, which acts
+freely on $\Omega$, as $\Omega$ is transitive; so $p$ divides $|\Omega|$,
+and $V(M)$ divides $V$. Those with $V(M) < V$ are counted alike. Those
+with $V(M) = V$ have $|\Omega| = p$, and their group $A$ acts on $\Omega$
+simply transitively. The $r$ permutations of $\Omega$ commute with $A$, so,
+with $\Omega$ identified with $\mathbb{Z}/p$ through one of its elements,
+they are translations, by elements $a_1, \ldots, a_r$ that generate
+$\mathbb{Z}/p$, that is, not all $0$. Such an $r$-set has exactly $p$
+automorphisms, the translations, and two of them are isomorphic exactly
+when their families $(a_k)_k$ differ by a nonzero factor. So each minimal
+$M$ with $V$ instances and rank $r$ gives $(p^r - 1)/(p - 1)$ of these
+classes if $r \geq 1$, and none if $r = 0$, and
+\begin{leftdisplay}
+&\sum_{r \geq 1} \bigl(n_{V,r}(X) - n_{V,r}(Y)\bigr)\,
+  \bigl(1 + p + \cdots + p^{r - 1}\bigr) = 0
+\end{leftdisplay}
+for every prime $p > V$, a finite sum. The polynomials $1 + p + \cdots +
+p^{r-1}$ have distinct degrees, so $n_{V,r}(X) = n_{V,r}(Y)$ for $r \geq
+1$, and then for $r = 0$, by the count of the trivial groups.
+\end{proof}
+
+So the closed classes of a programme are fixed by its minimal interactions,
+and a programme has no other way to act on them: each closed class covers
+a unique minimal interaction, and the part over $\emptyconf$ is a sum, over
+the minimal interactions, of the finite transitive sets of a free group
+whose rank is that of the minimal interaction.
+
+\begin{remark}[What a programme prescribes]\label{one-partner:prescribes}
+Let $X$ be a plain programme and $H$ a set of symbols. The closed
+connected interactions over $X$ accepted on $H$ are exactly the finite
+connected closed interactions that cover a minimal interaction over $X$
+accepted on $H$, and they are closed under quotients: if $\delta$ is one of
+them and $S$ is a group of automorphisms of $\delta$, then $\delta/S$ is
+one of them. So a programme cannot accept a closed interaction and refuse
+its quotients by its symmetries. For instance, if two instances of one
+clause, joined by links that the exchange of the two instances permutes,
+form an accepted closed interaction, then so does one instance of that
+clause with each of these links folded into a link between two of its own
+occurrences.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The first statement is Proposition~\ref{prop:closed-classes}(1): every
+closed connected accepted interaction covers a minimal one, which is
+accepted, and every finite connected closed interaction that covers an
+accepted minimal one is accepted. As $\delta$ is connected, every group of
+its automorphisms fixes no instance other than through the identity and
+exchanges the ends of no link (Lemma~\ref{one-partner:free}), so
+$\delta/S$ is connected and accepted (Lemma~\ref{one-partner:quotient}(1)),
+and closed, as its unlinked occurrences come from those of $\delta$
+(Lemma~\ref{one-partner:quotient}(2)). In the example the exchange is an
+automorphism, and the quotient by it has one instance.
+\end{proof}
+
+A closed class $\delta$ has $V(\delta)$ instances, its degree, and
+$E(\delta)$ links. Counting each closed class with a second variable $t$,
+raised to $E(\delta) - V(\delta)$, refines the weights so that they
+determine the closed classes.
+
+\begin{remark}[Weights refined by rank]\label{one-partner:rank-weights}
+Let $H$ be a set of symbols, and $X$ a plain programme whose closed
+classes have finitely many classes in each degree. Its \emph{weights
+refined by rank} are
+\begin{leftdisplay}
+&\Psi(z, t) := \sum_{\delta} \frac{t^{E(\delta) - V(\delta)}}
+  {|\Aut(\delta)|}\, z^{V(\delta)},
+\end{leftdisplay}
+summed over the closed classes, a series in $z$ whose coefficients are
+polynomials in $t$ and $t^{-1}$; at $t = 1$ it gives the weights of the
+closed classes. Then
+\begin{leftdisplay}
+&\Psi(z, t) = \sum_M S_{r(M)}\bigl(z^{V(M)}\, t^{r(M) - 1}\bigr),
+\end{leftdisplay}
+summed over the isomorphism classes of the minimal interactions $M$
+accepted on $H$, and $\Psi$ determines every $n_{V,r}$. So two plain
+programmes whose closed classes have finitely many classes in each degree
+have equivalent closed classes, as groupoids over $\Rc$ with weights and
+degrees, exactly when their weights refined by rank agree.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A closed class is connected, so $E(\delta) \geq V(\delta) - 1$, and its
+degree is $V(\delta)$; as the closed classes of each degree are finitely
+many, each coefficient of $\Psi$ is a finite sum, which at $t = 1$ is the
+weight of the closed classes of that degree. By
+Proposition~\ref{prop:closed-classes}(1) and~(2), with the description of
+the proof of~(2), a closed class $\delta$ lies over a unique minimal $M$,
+with the same number $N$ of instances above each instance of $M$, and the
+links of $\delta$ above a link $e$ of $M$ form the bijection $\sigma_e$,
+so there are $N$ of them. Hence $V(\delta) = N\, V(M)$ and $E(\delta) -
+V(\delta) = N\, (r(M) - 1)$. The classes over $M$ with $N$ instances above
+each instance of $M$ weigh $u_{r(M)}(N)$ in total, by the proof
+of~(3); summed over $N \geq 1$, those over $M$ give $S_{r(M)}(z^{V(M)}
+t^{r(M) - 1})$, which is $z^{V(M)} t^{-1}$ when $r(M) = 0$, as $S_0(z) =
+z$. This is the display. In $S_{r(M)}(z^{V(M)} t^{r(M) - 1})$, the
+coefficient of $z^V t^{r - 1}$ is $u_{r(M)}(N)$ if $V = N\, V(M)$ and $r -
+1 = N\, (r(M) - 1)$ for some $N \geq 1$, and $0$ otherwise; for $N = 1$ it
+is $u_r(1) = 1$, at the $M$ with $V(M) = V$ and $r(M) = r$. So the
+coefficient of $z^V t^{r - 1}$ in $\Psi$ is $n_{V,r}$ plus a finite sum of
+terms $n_{V', r'}\, u_{r'}(N)$ with $N \geq 2$ and $V' = V/N < V$, and
+induction on $V$ recovers every $n_{V,r}$ from $\Psi$. Conversely the
+$n_{V,r}$ determine $\Psi$, by the display, and
+Proposition~\ref{prop:closed-classes}(4) gives the last statement.
+\end{proof}
+
+At an integer $t = c \geq 1$, the refined weights are weights again, with
+$cz$ for $z$: those of a programme that tags each literal on $H$ with one
+of $c$ constants, carried beside its argument by a pair term
+(\compI, Definition ``Syntax''). It has finitely many clauses when $X$ has.
+
+\begin{corollary}[Tag splits]\label{one-partner:tag-splits}
+Let $H$ be a set of symbols, $X$ a plain programme, $c \geq 1$, and $\sy
+d_1, \ldots, \sy d_c$ distinct constants. The \emph{tag split} $X^{[c]}$
+is the plain programme indexed by the pairs $(i, \kappa)$ of an index $i$
+of $X$ and a map $\kappa$ from the positions of $X(i)$ that hold literals
+on $H$ to $\{1, \ldots, c\}$, whose clause at $(i, \kappa)$ is $X(i)$ with
+the literal $f^s(t)$ at each such position $p$ replaced by $f^s((t, \sy
+d_{\kappa(p)}))$. If the closed classes of $X$ have finitely many classes
+in each degree, then so do those of $X^{[c]}$, and they have the weights
+$\Psi(cz, c)$. So two plain programmes $X$ and $Y$ whose closed classes
+have finitely many classes in each degree have equivalent closed classes,
+as groupoids over $\Rc$ with weights and degrees, exactly when, for every
+$c \geq 1$, the closed classes of $X^{[c]}$ and of $Y^{[c]}$ have the same
+weights in each degree. When $X$ has finitely many clauses, so has
+$X^{[c]}$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Literals $f^s((t, \sy d_j))$ and $f^{\bar s}((u, \sy d_{j'}))$ are
+complementary exactly when $j = j'$ and $f^s(t)$ and $f^{\bar s}(u)$ are,
+as substitutions fix symbols; and a substitution unifies the equations
+$(t_\lambda, \sy d_{j_\lambda}) \eqd (u_\lambda, \sy d_{j_\lambda})$ of a
+set of links $\lambda$ exactly when it unifies the equations $t_\lambda
+\eqd u_\lambda$. An interaction $\Gamma'$ over $X^{[c]}$ gives an
+interaction $\Gamma$ over $X$, with the same instances and links and the
+index $i$ in place of $(i, \kappa)$. So $\Gamma'$ is closed and accepted on
+$H$ exactly when $\Gamma$ is and the two ends of each link carry the same
+tag. A closed interaction accepted on $H$ has a literal on $H$ at each of
+its occurrences, and each occurrence is linked; so the tags of $\Gamma'$
+are then given by a map $\tau$ from the links of $\Gamma$ to $\{1, \ldots,
+c\}$, and every closed $\Gamma$ accepted on $H$ with every such $\tau$
+comes from exactly one $\Gamma'$. An isomorphism $\Gamma'_1 \to \Gamma'_2$
+keeps indices, so it is an isomorphism $\Gamma_1 \to \Gamma_2$ that carries
+$\tau_1$ to $\tau_2$, and conversely. So the closed classes of $X^{[c]}$
+over a closed class $\delta$ of $X$, of degree $V(\delta)$, correspond to
+the orbits of $\Aut(\delta)$ on the $c^{E(\delta)}$ maps $\tau$, each with
+the stabiliser of a member of its orbit as group. By the orbit-stabiliser
+theorem they weigh $c^{E(\delta)}/|\Aut(\delta)|$ in total, finitely many
+classes, and, as $c^{E(\delta)} z^{V(\delta)} = (cz)^{V(\delta)}\,
+c^{E(\delta) - V(\delta)}$, the weights are $\Psi(cz, c)$. A clause of $X$
+gives finitely many clauses of $X^{[c]}$. If the closed classes of $X$ and
+$Y$ are equivalent, their weights refined by rank agree, by
+Remark~\ref{one-partner:rank-weights}, and so do those of their tag
+splits. Conversely, the coefficient of $z^V$ in $\Psi(cz, c)$ is $c^V$
+times the coefficient of $z^V$ in $\Psi(z, t)$ at $t = c$, a polynomial in
+$t$ and $t^{-1}$; two such polynomials that agree at every integer $c \geq
+1$ are equal, and Remark~\ref{one-partner:rank-weights} applies.
+\end{proof}
+
+The refined weights can also be read from labelled interactions. For a
+plain programme $X$ whose closed classes are finitely many in each degree,
+let $b_n(t)$ be the sum of $t^{E - n}$ over the closed interactions over
+$X$ with the instances $1, \ldots, n$, connected or not, whose connected
+components are accepted on $H$, where $E$ is the number of links; and
+$b_0(t) := 1$. A closed class $\delta$ of degree $n$ has
+$n!/|\Aut(\delta)|$ members with the instances $1, \ldots, n$, and $E - n$
+adds up over components; so, sorting the interactions by the component of
+the instance $1$, as in the proof of
+Proposition~\ref{prop:closed-classes}(3),
+\begin{leftdisplay}
+&\sum_{n \geq 0} b_n(t)\, \frac{z^n}{n!} = \exp \Psi(z, t).
+\end{leftdisplay}
+So the weights of the closed classes and the numbers $b_n(1)$ determine
+each other, and so do $\Psi$ and the polynomials $b_n(t)$. Over a ground
+programme, every closed interaction whose links join complementary
+literals on $H$ is solvable, so its components are accepted. Two
+operations change the $b_n$ in a controlled way.
+
+\begin{remark}[Spines and splittings]\label{one-partner:spines}
+Let $H$ be a set of symbols, and $X$ and $Y$ plain programmes whose closed
+classes are finitely many in each degree.
+\begin{enumerate}
+\item \emph{Spines.} Let $\sy s \in H$ be a symbol fresh for both
+  programmes, and let $X^{\mathrm{sp}}$ be $X$ with the two literals $\sy
+  s^+$ and $\sy s^-$ added to each clause, and likewise $Y^{\mathrm{sp}}$.
+  Then $b_n^{\mathrm{sp}}(t) = n!\, t^n\, b_n(t)$ for every $n$. So the
+  closed classes of $X^{\mathrm{sp}}$ and $Y^{\mathrm{sp}}$ have the same
+  weights in each degree, have the same weights refined by rank, or are
+  equivalent as groupoids over $\Rc$ with weights and degrees, exactly when
+  those of $X$ and $Y$ do, or are; and $X^{\mathrm{sp}}$ has finitely many
+  clauses when $X$ has. For instance, $[\sy a^+, \sy a^-]$ with a spine is
+  $[\sy a^+, \sy a^-, \sy s^+, \sy s^-]$.
+\item \emph{Splittings.} The \emph{splitting} of a clause $C = [\ell_1,
+  \ldots, \ell_d]$ of $X$ at $i$, for $1 \leq i < d$, replaces $C$ by the
+  two clauses $[\ell_1, \ldots, \ell_i, \sy w^+(v)]$ and $[\sy w^-(v),
+  \ell_{i+1}, \ldots, \ell_d]$, where $\sy w$ is a symbol that occurs
+  nowhere else, added to $H$, and $v := (x_1, (x_2, \ldots (x_k, \nil)
+  \ldots))$ lists the variables $x_1, \ldots, x_k$ of $C$. It gives a
+  bijection from the closed classes of $X$ onto those of the new programme
+  that keeps groups and adds one instance and one link for each instance
+  of $C$. If every clause $C$ of $X$ lists an even number $d_C \geq 2$ of
+  literals on $H$, and each is split $j\,(d_C/2 - 1)$ times, for an integer
+  $j \geq 0$, through splittings of $C$ and of the clauses that replace it,
+  the new programme has the weights refined by rank $\Psi(z, z^j t)$, and
+  so the weights $\Psi(z, z^j)$.
+\end{enumerate}
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) As $\sy s$ occurs only in the added literals, each instance of a
+clause of $X^{\mathrm{sp}}$ has one occurrence of $\sy s^+$ and one of
+$\sy s^-$, and a closed interaction over $X^{\mathrm{sp}}$ with the
+instances $1, \ldots, n$ is a closed interaction over $X$ with these
+instances, connected or not, together with a permutation $\pi$ of $\{1,
+\ldots, n\}$, which links the $\sy s^+$ of each instance $v$ to the $\sy
+s^-$ of $\pi(v)$. A link on $\sy s$ joins two complementary ground literals
+and adds the equation $\nil \eqd \nil$. The instances have disjoint
+variables, so the equations of a connected component are solvable exactly
+when those of each component of its part over $X$ are; so its components
+are accepted on $H$ exactly when those of the part over $X$ are. The new
+interaction has $n$ more links, which gives $b_n^{\mathrm{sp}}(t) = n!\,
+t^n\, b_n(t)$. So the $b_n(1)$, or the $b_n(t)$, of $X^{\mathrm{sp}}$ and
+$Y^{\mathrm{sp}}$ agree exactly when those of $X$ and $Y$ do, and the
+display above and Remark~\ref{one-partner:rank-weights} give the
+statements on weights and on equivalence.
+
+(2) In a closed interaction over the new programme, the occurrence of $\sy
+w^+(v)$ of each instance of the first new clause is linked, and only to an
+occurrence of $\sy w^-(v)$, at an instance of the second, and conversely;
+so the links on $\sy w$ pair the instances of the two new clauses.
+Replacing each linked pair by one instance of $C$, with the occurrences of
+the pair other than the two on $\sy w$ and the same other links, gives a
+closed interaction over $X$, and splitting each instance of $C$ goes back.
+The link on $\sy w$ adds the equations $x_{v'} \eqd x_{v''}$ between the
+copies of each variable $x$ of $C$ at the two instances $v'$ and $v''$ of
+the pair, so a substitution unifies the equations of the new interaction
+exactly when, with $x_{v''}$ replaced by $x_{v'}$, it unifies those of the
+contracted one. The two literals on $\sy w$ are complementary, the other
+links join the same literals as before, and connectedness is kept. So the
+accepted closed interactions correspond, and so do their isomorphisms,
+which keep clauses. A closed interaction $\delta$ links every occurrence,
+so its instances have $2E(\delta)$ literals in all; with every clause
+split as stated, the new interaction has $V(\delta) + j\,(E(\delta) -
+V(\delta))$ instances and as many more links, so $E - V$ is kept, and
+$z^{V} t^{E - V}$ becomes $z^{V} (z^j t)^{E - V}$ in the definition of
+$\Psi$.
+\end{proof}
+
+\subsection{When weights decide}\label{one-partner:weights}
+
+Do the weights of the closed classes determine them? In several cases they
+do, among them when the minimal interactions of the two programmes differ
+in finitely many entries, and when one programme has finitely many clauses
+and its minimal interactions have rank at most $1$
+(Proposition~\ref{prop:weights-decide}). For $r \geq 1$, the
+\emph{Witt exponents} $\beta_r(N)$ are the integers with
+\begin{leftdisplay}
+&\sum_{n \geq 0} (n!)^{r - 1} z^n = \prod_{N \geq 1} (1 - z^N)^{-\beta_r(N)};
+\end{leftdisplay}
+they exist and are unique, since the coefficient of $z^N$ on the right is
+$\beta_r(N)$ plus an integer that depends only on the $\beta_r(N')$ with
+$N' < N$. So $\beta_1(N)$ is $1$ for $N = 1$ and $0$ otherwise, and
+$\beta_2 = 1, 1, 4, 17, 92, \ldots$; by
+Proposition~\ref{prop:closed-classes}(3), $S_r(z) = \sum_N \beta_r(N)\,
+S_1(z^N)$, with $S_1(z) = \sum_{n \geq 1} z^n/n$. Comparing coefficients,
+$a_r(n) := n\, u_r(n) = \sum_{N \mid n} N \beta_r(N)$, and
+Proposition~\ref{prop:covers} gives $(n!)^{r - 1} \le a_r(n) \le n
+(n!)^{r - 1}$. For a plain programme whose closed classes have finitely
+many classes in each degree, let
+\begin{leftdisplay}
+&c_K := \sum_{V \mid K} \sum_{r \geq 1} n_{V,r}\, \beta_r(K/V).
+\end{leftdisplay}
+
+\begin{proposition}[When weights decide]\label{prop:weights-decide}
+Let $\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ plain
+programmes whose closed classes in $X^\gamma_H$ and $Y^\gamma_H$ have
+finitely many classes in each degree; write $n_{V,r}$, $c_K$ for $X$ and
+$n'_{V,r}$, $c'_K$ for $Y$.
+\begin{enumerate}
+\item The closed classes have the same weights in each degree exactly when
+  $n_{V,0} = n'_{V,0}$ for every $V$ and $c_K = c'_K$ for every $K$.
+\item If they have the same weights in each degree and are not
+  equivalent, they differ in infinitely many degrees: for $V_0$ the least
+  $V$ at which the $n_{V,r}$ and $n'_{V,r}$ differ, and for all but
+  finitely many primes $p > V_0$, the two sides have different numbers of
+  closed classes of degree $V_0\, p$ whose group has order $p$.
+\item If they have the same weights in each degree, they are equivalent as
+  groupoids over $\Rc$ with weights and degrees in each of the following
+  cases:
+  \begin{enumerate}
+  \item $n_{V,r} \neq n'_{V,r}$ for finitely many pairs $(V, r)$ only;
+  \item every minimal interaction of $X$ and of $Y$ accepted on $H$ has
+    rank at most $1$;
+  \item there is a function $\varrho$ such that every minimal interaction
+    $M$ of $X$ or of $Y$ accepted on $H$ has rank $\varrho(V(M))$;
+  \item $X$ has finitely many clauses, and its minimal interactions
+    accepted on $H$ have rank at most $1$; here the hypothesis on $Y$
+    follows from the others.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By Proposition~\ref{prop:closed-classes}(3), with $S_0(z) = z$ and the
+Witt exponents, the weights are
+\begin{leftdisplay}
+&\sum_V n_{V,0}\, z^V + \sum_K c_K\, S_1(z^K),
+\end{leftdisplay}
+each coefficient a finite sum. Let $\nu_V := n_{V,0} - n'_{V,0}$ and
+$\xi_K := c_K - c'_K$, integers. The weights agree exactly when, at each
+$z^m$,
+\begin{leftdisplay}
+&m\, \nu_m + \sum_{K \mid m} K\, \xi_K = 0.
+\end{leftdisplay}
+Suppose so and that $\nu \neq 0$, and let $V_0$ be the least $V$ with
+$\nu_V \neq 0$. At each $m < V_0$ the display reads $\sum_{K \mid m} K
+\xi_K = 0$, so $\xi_K = 0$ for $K < V_0$, by induction on $K$; at $m
+= V_0$ it then gives $\xi_{V_0} = -\nu_{V_0}$. Let $q$ be a prime larger
+than $V_0$. The divisors of $V_0 q$ are the $d$ and the $dq$ for $d \mid
+V_0$, so at $m = V_0 q$ the display reads
+\begin{leftdisplay}
+&V_0\, q\, \nu_{V_0 q} - V_0\, \nu_{V_0}
+  + q \sum_{d \mid V_0} d\, \xi_{dq} = 0.
+\end{leftdisplay}
+So $q$ divides $V_0\, \nu_{V_0}$, hence $\nu_{V_0}$, for every prime $q >
+V_0$, and $\nu_{V_0} = 0$, a contradiction. So $\nu = 0$, and then $\xi
+= 0$, by induction on $K$. Conversely, if $\nu = 0$ and $\xi = 0$, the
+display holds.
+
+(2) The closed classes are not equivalent, so by
+Proposition~\ref{prop:closed-classes}(4) the numbers $n_{V,r}$ and
+$n'_{V,r}$ differ somewhere, and $V_0$ exists; by~(1), $n_{V_0,0} =
+n'_{V_0,0}$. As in the proof of Proposition~\ref{prop:closed-classes}(4),
+the two numbers of classes of degree $V_0 p$ with a group of order $p$
+differ by $\sum_{r \geq 1} (n_{V_0,r} - n'_{V_0,r}) (1 + p + \cdots +
+p^{r-1})$, a nonzero polynomial in $p$, with finitely many roots.
+
+(3) By Proposition~\ref{prop:closed-classes}(4), it suffices in each case
+to show that $n_{V,r} = n'_{V,r}$ for all $V$ and $r$.
+
+(3a) Suppose not; let $V_0$ be the least $V$ at which the numbers differ,
+and $q$ a prime larger than every $V$ at which they differ. By~(1), $c_{V_0 q} =
+c'_{V_0 q}$; among the $V$ at which the numbers differ, only $V_0$ divides
+$V_0 q$, so $\sum_{r \geq 1} (n_{V_0,r} - n'_{V_0,r})\, \beta_r(q) = 0$.
+Here $\beta_1(q) = 0$, and $q \beta_r(q) = a_r(q) - 1$ for $r \geq 2$, with
+$(q!)^{r-1} \le a_r(q) \le q (q!)^{r-1}$; so if the numbers differed at
+some rank $r \geq 2$, the largest such $r$ would outweigh the others for
+large $q$. Hence they agree at every rank $r \geq 2$; by~(1) at $K = V_0$,
+as $\beta_r(1) = 1$, they agree at $r = 1$, and at $r = 0$ by~(1). This
+contradicts the choice of $V_0$.
+
+(3b) As $\beta_1(N)$ is $1$ for $N = 1$ and $0$ otherwise, $c_K =
+n_{K,1}$, and~(1) gives the agreement at ranks $0$ and $1$.
+
+(3c) With $n_V$ the number of minimal interactions with $V$ instances,
+those of a rank $\varrho(V) \geq 1$ give $c_K = \sum_{V \mid K} n_V\,
+\beta_{\varrho(V)}(K/V)$ over the $V$ with $\varrho(V) \ge 1$; as
+$\beta_r(1) = 1$, induction on $K$ gives $n_K = n'_K$ when $\varrho(K)
+\geq 1$, and~(1) when $\varrho(K) = 0$.
+
+(3d) For $r \geq 2$ and $N \geq 2$, induction on $N$ gives $\beta_r(N) >
+0$: if $\beta_r(d) \geq 0$ for $d < N$, then $d \beta_r(d) \le a_r(d)$,
+and
+\begin{leftdisplay}
+&N \beta_r(N) \geq a_r(N) - \sum_{d \mid N,\, d < N} a_r(d)
+  \geq (N!)^{r-1} - \sum_{d \leq N/2} d\, (d!)^{r-1},
+\end{leftdisplay}
+where the sum is at most $(\lfloor N/2 \rfloor!)^{r-2}\bigl((\lfloor N/2
+\rfloor + 1)! - 1\bigr) < (N!)^{r - 1}$, as $\sum_{d \le k} d \cdot d! =
+(k + 1)! - 1$. So $N \beta_r(N) \geq (N!)^{r-1} (1 - \varepsilon_N)$ with
+$\varepsilon_N \to 0$, and $\beta_r(N)$ grows faster than every $C^N$. As
+$X$ has finitely many clauses, its closed classes are finitely many in each
+degree, and so are those of $Y$, whose weights are then finite in each
+degree. A closed connected interaction over $X$ with $K$ instances and
+rank $1$ is a spanning tree with one more link. Let $c$ be the number of
+clauses of $X$ and $d$ the largest number of positions of a clause. A
+depth-first walk around the tree from one of its instances, which at each
+of its $2(K - 1)$ steps either goes back or crosses a new link, choosing the
+two positions of the link and the clause at its far end, describes the
+tree with its clauses and positions; so there are at most $c\, (1 + c
+d^2)^{2K}$ such trees up to isomorphism, and the extra link has at most
+$(Kd)^2$ choices. As the minimal interactions of $X$ have rank at most
+$1$, $c_K = n_{K,1} \le C^K$ for a constant $C$. If $Y$ had a minimal interaction of rank $r \geq 2$
+with $V_0$ instances, then, all terms of $c'_K$ being nonnegative,
+$c'_{V_0 N} \geq \beta_r(N)$, which grows faster than $C^{V_0 N}$, against
+$c'_{V_0 N} = c_{V_0 N}$. So the minimal interactions of $Y$ have rank at
+most $1$, and~(3b) applies.
+\end{proof}
+
+In~(3d) the programme $X$ has at most exponentially many minimal
+interactions of each size, and the proof shows that $Y$ cannot have more.
+When both sides have at most exponentially many, the weights always decide.
+
+\begin{proposition}[Exponentially many minimal interactions]%
+\label{one-partner:exponential}
+Let $\gamma$, $H$, $X$ and $Y$ be as in
+Proposition~\ref{prop:weights-decide}.
+\begin{enumerate}
+\item If $X$ has $s$ clauses, each with at most $d$ positions, then
+  \begin{leftdisplay}
+  &n_{V,r} \leq s\, (1 + s d^2)^{2V}\, (Vd)^{2r} \qquad (V \geq 1,\ r
+    \geq 0).
+  \end{leftdisplay}
+  So if, moreover, the minimal interactions of $X$ accepted on $H$ have
+  rank at most $R$, then for constants $A$ and $B$, $X$ has at most $A B^V$
+  minimal interactions with $V$ instances accepted on $H$, for every $V$.
+\item Suppose that the clauses of $X$ and of $Y$ have at most $d$ positions
+  each, and that, for constants $A$ and $B$, each of the two programmes has
+  at most $A B^V$ minimal interactions with $V$ instances accepted on $H$,
+  for every $V$. If their closed classes have the same weights in each
+  degree, they are equivalent as groupoids over $\Rc$ with weights and
+  degrees.
+\item If $X$ and $Y$ have finitely many clauses, and their closed classes
+  have the same weights in each degree and are not equivalent, then one of
+  them, say $X$, has, for all constants $A$ and $B$, more than $A B^V$
+  minimal interactions with $V$ instances accepted on $H$ for some $V$; and
+  the ranks of the minimal interactions of $X$ accepted on $H$ are
+  unbounded.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) A minimal interaction with $V$ instances and rank $r$ is connected and
+has $V - 1 + r$ links. A spanning tree of it, with its clauses and
+positions, is described by a depth-first walk from one of its instances,
+as in the proof of Proposition~\ref{prop:weights-decide}(3d), in at most
+$s\, (1 + s d^2)^{2V}$ ways, and each of its $r$ other links joins two of
+its at most $Vd$ occurrences. Isomorphic interactions may have several
+descriptions, but distinct classes have distinct ones, which gives the
+bound. If the ranks are at most $R$, summing over $r \leq R$ gives at most
+$(R + 1)\, s\, (1 + s d^2)^{2V} (Vd)^{2R}$, which is at most $A B^V$ for
+suitable constants.
+
+(2) By Proposition~\ref{prop:weights-decide}(1), $n_{V,0} = n'_{V,0}$ for
+every $V$, and, with $\delta_{V,r} := n_{V,r} - n'_{V,r}$,
+\begin{leftdisplay}
+&\sum_{V \mid K}\ \sum_{r \geq 1} \delta_{V,r}\, \beta_r(K/V) = 0
+  \qquad (K \geq 1).
+\end{leftdisplay}
+A closed connected interaction with $V$ instances has at most $dV/2$ links,
+so its rank $r$ satisfies $r - 1 \leq dV/2$; and $\sum_r |\delta_{V,r}|
+\leq 2 A B^V$. By the proof of Proposition~\ref{prop:weights-decide}(3d),
+$\beta_r(N) \geq 0$ for $r \geq 2$, so $N \beta_r(N) \leq a_r(N) \leq N
+(N!)^{r - 1}$ and $\beta_r(N) \leq (N!)^{r-1}$; for a prime $p$, $p
+\beta_r(p) = a_r(p) - 1 \geq (p!)^{r - 1} - 1$; and $\beta_1(N) = 0$ for $N
+\geq 2$.
+
+Suppose that $\delta_{V_1, r_1} \neq 0$ for some $V_1$ and some $r_1 \geq
+2$. Among the pairs $(V, r)$ with $V \mid V_1$, $r \geq 2$ and
+$\delta_{V,r} \neq 0$, finitely many by the bound on ranks, choose
+$(V_0, r_0)$ with the largest ratio $(r - 1)/V$, and with the least $V$
+among those. Every other such pair $(V, r)$ with $V \mid V_0$ has $(r -
+1)/V < (r_0 - 1)/V_0$ if $V < V_0$, and $r < r_0$ if $V = V_0$; in both
+cases, as $V_0/V$ is an integer, $(r - 1)\, V_0/V \leq r_0 - 2$.
+
+Let $p > V_0$ be a prime, and $K := V_0 p$, whose divisors are the $V$ and
+the $Vp$ for $V \mid V_0$. In the display at $K$:
+\begin{itemize}
+\item the term at $(V_0, r_0)$ has the modulus at least $\beta_{r_0}(p)
+  \geq ((p!)^{r_0 - 1} - 1)/p$;
+\item a term at another $(V, r)$ with $V \mid V_0$ and $r \geq 2$ has, with
+  $m := V_0/V$ and as $(mp)! \leq m^{mp} (p!)^m$, the factor
+  \begin{leftdisplay}
+  &\beta_r(mp) \leq ((mp)!)^{r - 1} \leq \bigl(m^{m(r-1)}\bigr)^p\,
+    (p!)^{m(r - 1)} \leq V_0^{r_0 p}\, (p!)^{r_0 - 2},
+  \end{leftdisplay}
+  and these terms are finitely many, each with $|\delta_{V,r}| \leq 2 A
+  B^{V_0}$, so that they total at most $A_1 B_1^p\, (p!)^{r_0 - 2}$ for
+  constants $A_1$ and $B_1$;
+\item the terms at rank $1$ and $V \mid V_0$ vanish, as $\beta_1(mp) = 0$;
+\item the terms at $Vp$, for $V \mid V_0$, have ranks with $r - 1 \leq d
+  V_0 p/2$, so that $\beta_r(V_0/V) \leq (V_0!)^{d V_0 p/2}$; as the
+  $|\delta_{Vp,r}|$ total at most $2 A B^{V_0 p}$ for each $V$, these
+  terms total at most $A_2 B_2^p$ for constants $A_2$ and $B_2$.
+\end{itemize}
+Hence $((p!)^{r_0 - 1} - 1)/p \leq A_1 B_1^p (p!)^{r_0 - 2} + A_2 B_2^p$,
+and, dividing by $(p!)^{r_0 - 2}$, $(p! - 1)/p \leq A_1 B_1^p + A_2 B_2^p$
+for every prime $p > V_0$, which fails for large $p$. So $\delta_{V,r} = 0$
+for every $r \geq 2$. The display at $K$ then reads $\delta_{K,1} = 0$, as
+$\beta_1(N)$ is $1$ for $N = 1$ and $0$ otherwise. So all the numbers
+agree, and Proposition~\ref{prop:closed-classes}(4) concludes.
+
+(3) If each of $X$ and $Y$ had at most $A B^V$ minimal interactions with
+$V$ instances accepted on $H$, for constants $A$ and $B$ that serve for
+both, then~(2), with $d$ the largest number of positions of their clauses,
+would make their closed classes equivalent. So one of them has no such
+bound, and by~(1) its minimal interactions accepted on $H$ have unbounded
+rank.
+\end{proof}
+
+\begin{example}[Rings]\label{one-partner:rings}
+Let $H := \{\sy k\}$, let $\sy a$, $\sy b$ and $\sy c_{N,i,j}$ be distinct
+constants, and
+\begin{leftdisplay}
+&Y := [\sy k^+(\sy a), \sy k^-(\sy a), \sy k^+(\sy b), \sy k^-(\sy b)],\\
+&X := \sum_{N \geq 1}\ \sum_{i = 1}^{\beta_2(N)}\ \sum_{j \in
+  \mathbb{Z}/N} [\sy k^+(\sy c_{N,i,j}), \sy k^-(\sy c_{N,i,j-1})].
+\end{leftdisplay}
+Both are ground and one-partner on $H$, and $X$ has infinitely many
+clauses, a \emph{ring} of $N$ clauses for each $N$ and $i$. Under either
+completion, $X_H$ and $Y_H$ have only closed classes, finitely many in each
+degree, with the same weights in each degree: $1$, $3/2$, $13/3$ and
+$71/4$ in degrees $1$ to $4$. They are not equivalent: in degree $2$,
+$Y_H$ has three classes, each with a group of order $2$, and $X_H$ has one
+with a group of order $2$ and one with a trivial group.
+\end{example}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every expression is a literal on $H$ with exactly one partner, so under
+either completion every accepted interaction links every occurrence. In
+$X$, the literal $\sy k^+(\sy c_{N,i,j})$ of the clause $j$ of a ring is
+complementary only to the $\sy k^-(\sy c_{N,i,j})$ of its clause $j + 1$,
+and $\beta_2(N) \geq 1$ by the proof of
+Proposition~\ref{prop:weights-decide}(3d). A closed connected interaction
+over $X$ uses the clauses of one ring and covers the interaction that has
+one instance of each, linked around the ring; that interaction has $N$
+instances, $N$ links and rank $1$, and it is minimal, as a covering map
+out of it keeps its distinct clauses apart. So $X$ has $\beta_2(N)$
+minimal interactions with $N$ instances, all of rank $1$, and $Y$ has one,
+its clause with its two literals $\sy k^+$ linked to its two literals $\sy
+k^-$, with one instance and rank $2$. By
+Proposition~\ref{prop:closed-classes}(3) the weights are $\sum_N
+\beta_2(N)\, S_1(z^N)$ and $S_2(z)$, which agree by the definition of
+$\beta_2$; in degree $m$, $X_H$ has $\sum_{N \mid m} \beta_2(N)$ classes.
+The weights in degrees $1$ to $4$ are $u_2(n) = a_2(n)/n$ with $a_2 = 1, 3,
+13, 71$. In degree $2$, the transitive $2$-sets of size $2$ are the three
+pairs of permutations of two elements other than two identities, each
+with a group of order $2$; on the side of $X$, the ring of one clause gives
+its cycle of two instances, with a group of order $2$, and the ring of two
+clauses its minimal interaction, with a trivial group.
+\end{proof}
+
+Are there plain programmes $X$ and $Y$ and a set of symbols $H$ such that
+$X_H$ and $Y_H$ have requirements that agree off $H$ and at their labels,
+and equivalent parts over the labelled lists other than $\emptyconf$,
+while their parts over $\emptyconf$ have the same weights and are not
+equivalent as groupoids over $\Rc$ with weights and degrees? Such
+programmes satisfy $X \simeq^H_\mu Y$, by \compI, Theorem ``Weights'',
+\emph{Presentations}, and contextual staging (\compI, Corollary ``The
+laws''). With infinitely many clauses they exist.
+
+\begin{proposition}[Rings]\label{conclusion:rings}
+Under either completion, the ground plain programmes $X$ and $Y$ of
+Example~\ref{one-partner:rings}, with $H := \{\sy k\}$, are such that
+$X_H$ and $Y_H$ have requirements that agree off $H$ and at their labels,
+and equivalent parts over the labelled lists other than $\emptyconf$,
+while their parts over $\emptyconf$ have the same weights and are not
+equivalent as groupoids over $\Rc$ with weights and degrees. The programme
+$X$ has infinitely many clauses.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Every class of $X_H$ and of $Y_H$ is closed, so their parts over the lists
+other than $\emptyconf$ are empty. As they have no label, their
+requirements agree at their labels; and they agree off $H$, where they are
+empty under structural maximality, as every literal of $X$ and of $Y$ is
+on $H$, and hold every literal under completeness. Their
+parts over $\emptyconf$ have the same weights and are not equivalent
+(Example~\ref{one-partner:rings}).
+\end{proof}
+
+The common weights of $X_H$ and $Y_H$ are the coefficients of $S_2(z) =
+\log E(z)$, with $E(z) := \sum_{n \geq 0} n!\, z^n$, a series that
+converges only at $z = 0$. Summing it gives numbers, and they cannot tell
+$X$ and $Y$ apart either.
+
+\begin{remark}[Summed weights]\label{one-partner:summed}
+Write $S_2(z) = \sum_{n \geq 1} u_2(n)\, z^n$, and let $\hat S(\zeta) :=
+\sum_{n \geq 1} u_2(n)\, \zeta^{n-1}/(n-1)!$ be its \emph{Borel transform}.
+It continues analytically along the negative real half-line, with
+$\hat S(-s) \geq 0$ for $s \geq 0$, and for every $x > 0$
+\begin{leftdisplay}
+&-\int_0^\infty e^{-s/x}\, \hat S(-s)\, ds = \log \int_0^\infty
+  \frac{e^{-t}}{1 + xt}\, dt.
+\end{leftdisplay}
+The left side is the \emph{Borel sum} of $S_2$ at $-x$: for a single term
+$z^n$, with the transform $\zeta^{n-1}/(n-1)!$, it gives $(-x)^n$. At $x
+= 1$ the sum is the logarithm of $\int_0^\infty e^{-t}/(1 + t)\, dt$. As
+$X_H$ and $Y_H$ have the same weights, they have the same Borel sums, and
+so does every summation of the series: a number computed from the weights
+alone cannot separate the two programmes.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $F := E - 1 = \sum_{n \geq 1} n!\, z^n$, whose Borel transform, by the
+same rule, is $\sum_{n \geq 1} n\, \zeta^{n-1} = (1 - \zeta)^{-2}$ for
+$|\zeta| < 1$. The Borel transform of a product of two series without
+constant term is the convolution $(\varphi * \psi)(\zeta) := \int_0^\zeta
+\varphi(\sigma)\, \psi(\zeta - \sigma)\, d\sigma$ of their transforms, as
+$\zeta^a/a! * \zeta^b/b! = \zeta^{a+b+1}/(a+b+1)!$. As $S_2 = \log(1 + F)
+= \sum_{k \geq 1} (-1)^{k+1} F^k/k$, the series $\sum_{k \geq 1} (-1)^{k+1}
+\varphi^{*k}/k$, with $\varphi(\zeta) := (1 - \zeta)^{-2}$ and $\varphi^{*k}$
+the convolution of $k$ copies of $\varphi$, is $\hat S$ near $0$. Where
+$\operatorname{Re} \zeta < 1/2$, $|\varphi(\zeta)| \leq 4$, so convolving
+along the segment from $0$ to $\zeta$ gives $|\varphi^{*k}(\zeta)| \leq
+4^k |\zeta|^{k-1}/(k-1)!$; so the series converges locally uniformly on
+that half-plane, which continues $\hat S$ there. With $\tilde\psi(s) :=
+\psi(-s)$, the substitution $\sigma \mapsto -\sigma$ gives $(\psi_1 *
+\psi_2)(-s) = -(\tilde\psi_1 * \tilde\psi_2)(s)$, so
+\begin{leftdisplay}
+&\hat S(-s) = \sum_{k \geq 1} \frac{f^{*k}(s)}{k}, \qquad f(s) := (1 +
+  s)^{-2}.
+\end{leftdisplay}
+On $[0, \infty)$, $0 \leq f \leq 1$, so $0 \leq f^{*k}(s) \leq
+s^{k-1}/(k-1)!$, and $\hat S(-s) \geq 0$. The Laplace integral of a
+convolution is the product of the Laplace integrals, and all the terms are
+nonnegative, so
+\begin{leftdisplay}
+&\int_0^\infty e^{-s/x}\, \hat S(-s)\, ds = \sum_{k \geq 1} \frac{a^k}{k},
+  \qquad a := \int_0^\infty e^{-s/x}\, f(s)\, ds.
+\end{leftdisplay}
+Integrating by parts, and then with $s = xt$,
+\begin{leftdisplay}
+&a = 1 - \frac{1}{x} \int_0^\infty \frac{e^{-s/x}}{1 + s}\, ds = 1 -
+  \int_0^\infty \frac{e^{-t}}{1 + xt}\, dt,
+\end{leftdisplay}
+which lies in $(0, 1)$. So the series converges, and $-\sum_k a^k/k =
+\log(1 - a)$ is the right side of the display. For the term $z^n$, $-\int_0^\infty
+e^{-s/x} (-s)^{n-1}/(n-1)!\, ds = (-1)^n x^n$.
+\end{proof}
+
+\begin{example}[Infinite weights]\label{one-partner:infinite-weights}
+Proposition~\ref{prop:weights-decide}(2) and~(3a)--(3c) need finitely many
+classes in each degree. Let $H := \{\sy k, \sy a\}$, $t_i := \sy s^i(\nil)$
+for $i \geq 1$, and
+\begin{leftdisplay}
+&X := \sum_{i \geq 1} [\sy k^+(t_i), \sy k^-(t_i)], \qquad
+  Y := X + [\sy a^+] + [\sy a^-].
+\end{leftdisplay}
+Under either completion, every class of $X_H$ and of $Y_H$ is closed, and
+both have infinite weights in every degree. They differ only in degree
+$2$, where $Y_H$ has a class with a trivial group and $X_H$ has none. Their
+minimal interactions differ in one entry, have rank at most $1$, and have
+a rank that is one function of their size on both sides.
+\end{example}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Both programmes are ground and one-partner on $H$, as $\sy k^+(t_i)$ and
+$\sy k^-(t_j)$ are complementary exactly when $i = j$, and every
+expression is a literal on $H$ with a partner, so every accepted
+interaction is closed. The clause $i$ gives, in each degree $n \geq 1$,
+one class, its cycle of $n$ instances, with the group $\mathbb{Z}/n$ and
+the weight $1/n$; there are infinitely many $i$, so the weight is
+infinite in every degree, on both sides. The pair $[\sy a^+] \lk{\sy a}
+[\sy a^-]$ is one more class of $Y_H$, of degree $2$, with a trivial group.
+The minimal interactions are the loops of the clauses $i$, with one
+instance and rank $1$, and, for $Y$, the pair, with two instances and rank
+$0$; so the rank is $1$ at size $1$ and $0$ at size $2$ on both sides.
+\end{proof}
+
+Corollary~\ref{conclusion:finitely-many-degrees} constrains the parts over
+$\emptyconf$ when they differ in finitely many degrees, but it does not
+prevent them from differing: the programmes of
+Example~\ref{one-partner:infinite-weights} differ in degree $2$ alone,
+where the nontrivial $p$-subgroups of their groups agree.
+
+\begin{remark}[Finite programmes]\label{one-partner:finite-programmes}
+A programme with finitely many clauses has finitely many closed classes in
+each degree, but it can have infinitely many minimal interactions, so that
+Proposition~\ref{prop:weights-decide}(3a) does not settle it. For $X :=
+[\sy k^+(\sy f(x)), \sy k^-(x)] + [\sy k^+(x), \sy k^-(\sy f(x))]$ and $H
+:= \{\sy k\}$, call the two clauses $A$ and $B$, and link each instance's
+$\sy k^+$ to the next instance's $\sy k^-$ around a cycle that reads $A^n
+B^n$. A link from an $A$ to an $A$ adds one $\sy f$ to the argument, one
+from a $B$ to a $B$ removes one, and the other links keep it, so the cycle
+is solvable; its word is not a proper power, so it covers no smaller
+cycle, and it is minimal, with $2n$ instances. For two copies of the
+ground clause $[\sy k^+(\sy a), \sy k^-(\sy a)]$, every cyclic word in the
+two copies that is not a proper power gives a minimal interaction. A
+ground programme with finitely many clauses that is one-partner on $H$ has
+finitely many minimal interactions, one for each component of its partner
+graph whose positions are all private (Proposition~\ref{prop:covers}).
+The weights still decide two classes of programmes with finitely many
+clauses, in which a programme can have infinitely many minimal
+interactions (Proposition~\ref{one-partner:two-classes}), and every pair
+of programmes with finitely many clauses whose minimal interactions have
+bounded rank (Proposition~\ref{one-partner:exponential}). For instance, let
+$\sy a$, $\sy b$ and $\sy c$ be symbols that do not occur in $X$, added to
+$H$, and
+\begin{leftdisplay}
+&X' := X + [\sy a^+, \sy a^-, \sy b^+, \sy b^-] + [\sy c^+, \sy c^-].
+\end{leftdisplay}
+No literal of one of the three parts is complementary to a literal of
+another, so the minimal interactions of $X'$ are the cycles of $X$, of
+rank $1$, infinitely many, and two with one instance, of ranks $2$ and $1$.
+So Proposition~\ref{prop:weights-decide}(3b)--(3d) and
+Proposition~\ref{one-partner:two-classes} do not apply to $X'$, which is
+not ground and has two ranks at one size, while
+Proposition~\ref{one-partner:exponential}(1) and~(2) decide it against
+every programme with finitely many clauses whose minimal interactions have
+bounded rank.
+\end{remark}
+% status: by hand, proof in the paper
+
+\paragraph{Growth alone does not decide.}
+By Proposition~\ref{one-partner:exponential}(3), two programmes with
+finitely many clauses whose closed classes have the same weights without
+being equivalent need, on one side, more than exponentially many minimal
+interactions. Programmes with finitely many clauses can have that many.
+Let $\sy a$ and $\sy b$ be distinct symbols of $H$, and
+\begin{leftdisplay}
+&Q := [\sy a^+, \sy a^-, \sy b^+, \sy b^-], \qquad W := [\sy a^+, \sy
+  a^-].
+\end{leftdisplay}
+A connected closed interaction in which some clause has exactly one
+instance is minimal: a covering map from it to a connected closed
+interaction keeps clauses and has fibres of one size, as in the proof of
+Proposition~\ref{prop:closed-classes}(2), so it is bijective on instances,
+hence an isomorphism.
+
+\begin{lemma}[Minimal interactions of the largest rank]%
+\label{one-partner:largest-rank}
+For $V \geq 2$, the minimal interactions over $Q + W$ accepted on $H$ with $V$ instances have rank at most $V$, and exactly
+$a_2(V - 1)$ of them have rank $V$, each with a trivial group. Over the
+programme $Q + W + W$, with two indices that carry $W$, exactly $2 a_2(V -
+1)$ have $V$ instances and rank $V$; with one instance, two have rank $1$
+and one has rank $2$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\delta$ be a closed connected interaction over $Q + W$ with $q$
+instances of $Q$ and $w$ of $W$. It has $2q + w$ links and $V := q + w$
+instances, so its rank is $q + 1$. If $w = 0$, then $\delta$ covers the
+interaction of one instance of $Q$ whose literal $\sy a^+$ is linked to its
+$\sy a^-$ and $\sy b^+$ to $\sy b^-$, by the map that sends every instance
+to that one, so $\delta$ is minimal only if $V = 1$. So for $V \geq 2$ a
+minimal $\delta$ has $w \geq 1$ and rank at most $V$, with equality
+exactly when $w = 1$. Then $\delta$ is minimal, as $W$ has one instance,
+and its group is trivial, as an automorphism fixes that instance
+(Lemma~\ref{one-partner:free}); and it is accepted on $H$, being ground,
+closed and admissible.
+
+To count these $\delta$, call the instance of $W$ $0$ and those of $Q$ $1,
+\ldots, q$, with $q = V - 1 \geq 1$. Then $\delta$ is given by a
+permutation $\sigma$ of $\{0, \ldots, q\}$, which links the $\sy a^+$ of
+each instance $v$ to the $\sy a^-$ of $\sigma(v)$, and a permutation
+$\tau$ of $\{1, \ldots, q\}$, which does the same on $\sy b$. It is
+connected exactly when $\sigma$ and $\tau$, with $\tau(0) := 0$, generate a
+transitive group, and then $\sigma(0) \neq 0$. Taking $0$ out of its cycle
+of $\sigma$, that is, setting $\sigma'(v_0) := \sigma(0)$ for $v_0 :=
+\sigma^{-1}(0)$ and $\sigma'(v) := \sigma(v)$ for the other $v \neq 0$, is
+a bijection from the pairs $(\sigma, \tau)$ with $\sigma(0) \neq 0$ onto
+the triples $(\sigma', \tau, v_0)$ of two permutations of $\{1, \ldots,
+q\}$ and an element $v_0$ of that set; and $\sigma$ and $\tau$ act
+transitively on $\{0, \ldots, q\}$ exactly when $\sigma'$ and $\tau$ act
+transitively on $\{1, \ldots, q\}$, as the cycles of $\sigma$ are those of
+$\sigma'$ with $0$ put back after $v_0$. So there are $q\,
+\mathrm{tr}_2(q)$ such pairs. The $q!$ renumberings of the instances of
+$Q$ act on them freely, as the groups are trivial, and their orbits are
+the isomorphism classes; so there are $q\, \mathrm{tr}_2(q)/q! = q\,
+u_2(q) = a_2(q)$ classes. Over $Q + W + W$ the instance of $W$ has one of
+two indices, which doubles the count. With one instance, the minimal
+interactions are the loops of the two indices that carry $W$, of rank $1$,
+and the instance of $Q$ with its two links, of rank $2$.
+\end{proof}
+
+These counts leave room for a nonzero solution of the equations of
+Proposition~\ref{prop:weights-decide}(1).
+
+\begin{proposition}[Room for cancellation]\label{one-partner:room}
+Let $\delta_{1,1} := -1$, $\delta_{1,2} := 1$,
+\begin{leftdisplay}
+&\delta_{K,K} := -\sum_{V \mid K,\ V < K}\ \sum_{r \geq 2} \delta_{V,r}\,
+  \beta_r(K/V) \qquad (K \geq 2),
+\end{leftdisplay}
+and $\delta_{V,r} := 0$ for every other pair of $V \geq 1$ and $r \geq 0$.
+Then
+\begin{leftdisplay}
+&\sum_{V \mid K}\ \sum_{r \geq 1} \delta_{V,r}\, \beta_r(K/V) = 0 \qquad
+  (K \geq 1),
+\end{leftdisplay}
+and $|\delta_{V,r}| \leq n_{V,r}$ for all $V$ and $r$, where $n_{V,r}$
+counts the minimal interactions over $Q + W + W$ accepted on $H$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+At $K = 1$ the display reads $\delta_{1,1} + \delta_{1,2} = 0$, as
+$\beta_r(1) = 1$. At $K \geq 2$, its terms with $V = K$ reduce to
+$\delta_{K,K}\, \beta_K(1) = \delta_{K,K}$, those of rank $1$ with $V < K$
+vanish, as $\beta_1(N) = 0$ for $N \geq 2$, and the others make up the sum
+that defines $\delta_{K,K}$; so the display holds.
+
+By Lemma~\ref{one-partner:largest-rank}, $n_{1,1} = 2$, $n_{1,2} = 1$ and
+$n_{K,K} = 2a_2(K - 1)$ for $K \geq 2$; as $\delta$ vanishes elsewhere,
+it suffices that $|\delta_{K,K}| \leq 2a_2(K - 1)$ for $K \geq 2$. The
+proof of Proposition~\ref{prop:closed-classes}(3), for $r = 2$ and with
+$\mathrm{tr}_2(k) = (k - 1)!\, a_2(k)$, gives $(n!)^2 = \sum_{k = 1}^n
+\binom{n-1}{k-1} (k-1)!\, a_2(k)\, ((n - k)!)^2$, that is,
+\begin{leftdisplay}
+&a_2(n) = n \cdot n! - \sum_{k = 1}^{n - 1} (n - k)!\, a_2(k) \qquad (n
+  \geq 1).
+\end{leftdisplay}
+This recursion, then $N \beta_2(N) = a_2(N) - \sum_{d \mid N,\, d < N} d\,
+\beta_2(d)$, give
+\begin{leftdisplay}
+&a_2(1), \ldots, a_2(8) = 1, 3, 13, 71, 461, 3447, 29093, 273343,\\
+&\beta_2(1), \ldots, \beta_2(8) = 1, 1, 4, 17, 92, 572, 4156, 34159;
+\end{leftdisplay}
+and the coefficient of $z^2$ in the definition of the Witt exponents gives
+$\beta_r(2) = 2^{r-1} - 1$. So $\delta_{K,K} =
+-\beta_2(K)$ at the primes $K = 2, 3, 5, 7$, and
+\begin{leftdisplay}
+\delta_{4,4} &= -\bigl(\beta_2(4) + \delta_{2,2}\, \beta_2(2)\bigr) =
+  -16,\\
+\delta_{6,6} &= -\bigl(\beta_2(6) + \delta_{2,2}\, \beta_2(3) +
+  \delta_{3,3}\, \beta_3(2)\bigr) = -556,\\
+\delta_{8,8} &= -\bigl(\beta_2(8) + \delta_{2,2}\, \beta_2(4) +
+  \delta_{4,4}\, \beta_4(2)\bigr) = -34030.
+\end{leftdisplay}
+For $K = 2, \ldots, 8$, the values $|\delta_{K,K}| = 1, 4, 16, 92, 556,
+4156, 34030$ are at most $2a_2(K - 1) = 2, 6, 26, 142, 922, 6894, 58186$.
+
+Let $K \geq 9$, and suppose the bound for $2 \leq V < K$. As $\beta_r(N)
+\geq 0$ for $r \geq 2$, by the proof of
+Proposition~\ref{prop:weights-decide}(3d),
+\begin{leftdisplay}
+&|\delta_{K,K}| \leq \beta_2(K) + \sum_{V \mid K,\ 2 \leq V \leq K/2}
+  |\delta_{V,V}|\, \beta_V(K/V),
+\end{leftdisplay}
+and $\beta_2(K) \leq a_2(K)/K \leq K!$. In a term of the sum, let $m :=
+K/V \geq 2$, and let $N$ be the number of partitions of $K$ points into $V$
+blocks of $m$ points, so that $V!\, (m!)^{V - 1} = K!/(m!\, N)$. Then
+$|\delta_{V,V}| \leq 2a_2(V - 1) < 2V!$ and $\beta_V(m) \leq (m!)^{V-1}$,
+so the term is less than $2K!/(m!\, N)$. Choosing the blocks one at a
+time, each with the least point left,
+\begin{leftdisplay}
+&N = \prod_{i = 1}^V \binom{im - 1}{m - 1} \geq \prod_{i = 2}^V (im - 1)
+  \geq V!\, (m - 1)^{V - 1}.
+\end{leftdisplay}
+So $m!\, N \geq K^2/2$: if $m = 2$, then $V \geq 5$ and $m!\, N \geq 2V!
+\geq 2V^2$; if $V = 2$, then $m \geq 5$ and $m!\, N \geq 2(m - 1)\, m!
+\geq 2m^2$; otherwise $V, m \geq 3$, $V!\, 2^{V-1} \geq V^2$ and $m! \geq
+m^2/2$. Each term is therefore less than $4K!/K^2 = 4(K - 1)!/K$, and, as
+the sum has fewer than $K/2$ terms, it is less than $2(K - 1)!$. On the
+other side, the recursion, with $a_2(k) \leq k \cdot k!$ and $(n - k)!\,
+k! \leq 2(n - 2)!$ for $2 \leq k \leq n - 2$, gives at $n = K - 1$, the
+terms $k = 1$ and $k = K - 2$ totalling at most $(K - 2)! + (K - 2)\, (K -
+2)! = (K - 1)!$,
+\begin{leftdisplay}
+a_2(K - 1) &\geq (K - 1)\, (K - 1)! - (K - 1)! - 2(K - 3)! \sum_{k =
+  2}^{K - 3} k\\
+  &\geq K! - 2(K - 1)! - K^2\, (K - 3)!.
+\end{leftdisplay}
+So $|\delta_{K,K}| < K! + 2(K - 1)! \leq 2a_2(K - 1)$, as $6(K - 1)! + 2K^2
+(K - 3)! \leq K!$, that is, $6/K + 2K/((K - 1)(K - 2)) \leq 1$, which holds
+for $K \geq 9$.
+\end{proof}
+
+By Proposition~\ref{prop:weights-decide}(1), the counts of two programmes
+whose closed classes have the same weights differ by an array $n_{V,r} -
+n'_{V,r}$ that vanishes at rank $0$ and solves the display of
+Proposition~\ref{one-partner:room}; when both programmes have finitely
+many clauses, so has their sum $Z$, and the array is bounded in modulus by
+the counts of $Z$, since a minimal interaction of either programme is a
+minimal interaction over $Z$. Proposition~\ref{one-partner:room} gives a
+nonzero array with both properties. So the equations, together with a
+bound by the counts of a programme with finitely many clauses, cannot show
+that two such programmes with the same weights are equivalent: that needs
+to know which arrays are differences of the counts of two programmes with
+finitely many clauses.
+
+\begin{question}\label{q:closed-finite}
+Are there plain programmes $X$ and $Y$ with finitely many clauses, and a
+set of symbols $H$, such that $X_H$ and $Y_H$ have requirements that agree
+off $H$ and at their labels, and equivalent parts over the labelled lists
+other than $\emptyconf$, while their parts over $\emptyconf$ have the same
+weights and are not equivalent as groupoids over $\Rc$ with weights and
+degrees?
+\end{question}
+% status: open
+
+The classes over $\emptyconf$ of such programmes are finitely many in each
+degree. By Proposition~\ref{prop:weights-decide}, their minimal
+interactions would differ in infinitely many entries, their parts over
+$\emptyconf$ in infinitely many degrees, and both programmes would need a
+minimal interaction of rank at least $2$; by
+Proposition~\ref{one-partner:exponential}, one of them would need more
+than exponentially many minimal interactions, of unbounded ranks, and a
+programme with finitely many clauses can have infinitely many minimal
+interactions (Remark~\ref{one-partner:finite-programmes}). Growth alone
+cannot rule such a pair out: the equations that equal weights impose on
+the differences of the numbers of minimal interactions have a nonzero
+solution that stays, in every size and rank, within the numbers of one
+programme with finitely many clauses
+(Proposition~\ref{one-partner:room}), so a negative answer must say which
+arrays of numbers such programmes realise. Adding a spine to every clause
+keeps both the equal weights and the equivalence, in both directions
+(Remark~\ref{one-partner:spines}), so a pair may be sought among
+programmes whose clauses all carry a spine. By
+Theorem~\ref{thm:one-partner}, with finitely many clauses, they cannot both
+be ground and one-partner on $H$, given enough symbols outside $H$.
+Searches by computer over hundreds of thousands of small ground programmes
+with finitely many clauses found no such pair; this is an observation, not
+a theorem.
+
+On the parts over $\emptyconf$, Question~\ref{q:closed-finite} asks only
+about weights. Count each class over $\emptyconf$ with a second variable
+$t$, raised to the number of its links minus the number of its instances.
+These \emph{weights refined by rank} decide the part over $\emptyconf$
+(Remark~\ref{one-partner:rank-weights}). At $t = c$, for an integer $c
+\geq 1$, and with $cz$ for $z$, the refined weights of a programme $X$ are
+the weights of the part over $\emptyconf$ of its \emph{tag split}
+$X^{[c]}$, which tags each literal on $H$ with one of $c$ constants and
+has finitely many clauses when $X$ has
+(Corollary~\ref{one-partner:tag-splits}). So the parts over $\emptyconf$
+of two programmes with finitely many clauses have the same weights and are
+not equivalent exactly when their weights agree and, for some $c \geq 2$,
+those of their tag splits with $c$ tags do not.
+
+\subsection{Two classes of finite programmes}\label{one-partner:finite}
+
+Which programmes with finitely many clauses do the weights decide beyond
+these cases? They decide two classes of ground programmes
+(Proposition~\ref{one-partner:two-classes}). In the first, for one symbol
+$f \in H$ and one ground term $t$, each clause lists $f^+(t)$ and
+$f^-(t)$, each as many times as the other. In the second, each clause is
+empty, or lists one positive and one negative ground literal on $H$, or
+lists four fixed ground literals on $H$, two positive and two negative,
+not necessarily distinct; the programme must not be
+\emph{near-diagonal}, a condition on its clauses with two literals and on
+the four fixed literals, defined below, and two programmes of the class
+may differ in their clauses with four literals. In both classes a
+programme can have minimal interactions of unbounded rank, and of two
+ranks with one number of instances, so that
+Proposition~\ref{prop:weights-decide}(3b)--(3d) and
+Proposition~\ref{one-partner:exponential} do not apply; the proofs are
+analytic.
+
+The two classes are ground. Two ground literals are complementary when
+they have the same symbol, opposite signs and equal arguments
+(Definition~\ref{def:one-partner}). An \emph{atom} on $H$ is a pair $a =
+(f, t)$ of a symbol $f \in H$ and a ground term $t$, with the two literals
+$a^+ := f^+(t)$ and $a^- := f^-(t)$; so the complementary pairs of ground
+literals on $H$ are the pairs $a^+$, $a^-$. For a ground programme $X$
+with finitely many clauses, let $\Lambda_{uv}$ be the number of its
+clauses that list exactly two literals, $u^-$ and $v^+$, for atoms $u$ and
+$v$ on $H$, so that $\Lambda$ is a square matrix indexed by the atoms of
+$X$, and
+\begin{leftdisplay}
+&\Xi := (I - z\Lambda)^{-1} = \sum_{m \geq 0} z^m \Lambda^m,
+\end{leftdisplay}
+whose entries are rational functions of $z$ and power series with
+nonnegative integer coefficients. For atoms $u_1$, $u_2$, $v_1$ and $v_2$
+of $X$, not necessarily distinct, let
+\begin{leftdisplay}
+&g := \Xi_{u_1 v_1}\, \Xi_{u_2 v_2}, \qquad h := \Xi_{u_1 v_2}\, \Xi_{u_2
+  v_1}.
+\end{leftdisplay}
+If $X$ has a clause that lists the four literals $u_1^+$, $u_2^+$,
+$v_1^-$ and $v_2^-$, it is \emph{near-diagonal} when $g \neq h$ and $g$
+and $h$ are nonzero with the same lowest term: the same least exponent of
+$z$ with a nonzero coefficient, and the same coefficient there. Exchanging
+$u_1$ and $u_2$ exchanges $g$ and $h$, so this depends only on the clause.
+
+The closed interactions of the second class are counted along the chains
+of instances with two literals.
+
+\begin{lemma}[Chains]\label{one-partner:chains}
+Let $H$ be a set of symbols and $X$ a ground plain programme with finitely
+many clauses, each empty, or listing two literals $u^-$ and $v^+$ of atoms
+on $H$, or listing the four literals $u_1^+$, $u_2^+$, $v_1^-$ and $v_2^-$,
+for fixed atoms $u_1$, $u_2$, $v_1$ and $v_2$ on $H$; let $k_0$ and $k$ be
+the numbers of its clauses with no and with four literals, $\Lambda$, $g$
+and $h$ as above, and
+\begin{leftdisplay}
+&\chi := \det(I - z\Lambda)^{-1}, \qquad a := kzg, \qquad b := kzh,
+  \qquad P := a + b, \qquad R := ab,\\
+&T_q := \sum_{j = 0}^q \binom{q}{j}^2 a^{q - j} b^j \qquad (q \geq 0).
+\end{leftdisplay}
+Then $T_q = \sum_{i} \binom{q}{2i} \binom{2i}{i} R^i P^{q - 2i}$, $P^q
+\leq T_q \leq 2^q P^q$ coefficient by coefficient, and
+\begin{leftdisplay}
+&\exp\Psi(z, t) = e^{k_0 z/t}\, \chi \sum_{q \geq 0} q!\, t^q\, T_q.
+\end{leftdisplay}
+So $k_0$, $\chi$, $P$ and $R$ determine $\Psi$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Use the $b_n(t)$ of the paragraph before
+Remark~\ref{one-partner:spines}. In an interaction counted by $b_n(t)$,
+follow the link from a literal $u^+$ to a literal $u^-$, and, if that
+belongs to a clause with the two literals $u^-$ and $v^+$, go on from
+$v^+$. So the instances with two literals form cycles, and chains from a
+positive literal of an instance with four literals to a negative literal
+of one. A chain from $u^+$ to $v^-$ through $m$ instances passes the atoms
+$u = w_0, w_1, \ldots, w_m = v$, so it has $(\Lambda^m)_{uv}$ choices of
+clauses. Sorting the instances $1, \ldots, n$ into the empty ones, those
+on cycles and the others, and multiplying exponential generating
+functions gives the display. Indeed, an empty instance has $k_0$ choices
+of clause, no link, and the factor $t^{-1}$. A cycle through $m$ instances
+has $m$ links, $(m - 1)!$ cyclic orders and $\operatorname{tr}(\Lambda^m)$
+choices of clauses, so the sets of cycles give $\exp\sum_{m \geq 1}
+\operatorname{tr}(\Lambda^m)\, z^m/m = \chi$, as triangularising $\Lambda$
+shows. An ordered chain of $m$ instances from $u^+$ to $v^-$ gives $z^m
+(\Lambda^m)_{uv}$, so the chains from $u^+$ to $v^-$ give $\Xi_{uv}$.
+Finally, $q$ instances with four literals, with $k$ choices of clause
+each, have $q$ occurrences at each of the four positions of the clause,
+whether or not its atoms coincide. A bijection from the $2q$ positive
+occurrences to the $2q$ negative ones that sends $j$ occurrences at the
+first position to the fourth position sends the other $q - j$ to the
+third, and so $j$ occurrences at the second position to the third and $q
+- j$ to the fourth; there are $\binom{q}{j}^4 (j!)^2 ((q - j)!)^2 =
+(q!)^2 \binom{q}{j}^2$ of them, and the chains along one of them give
+$\Xi_{u_1 v_1}^{q - j}\, \Xi_{u_1 v_2}^j\, \Xi_{u_2 v_1}^j\, \Xi_{u_2
+v_2}^{q - j} = g^{q - j} h^j$. These parts have $q$ more links than
+instances, and $(kz)^q/q! \cdot (q!)^2\, t^q \sum_j \binom{q}{j}^2 g^{q -
+j} h^j = q!\, t^q\, T_q$.
+
+For indeterminates $\alpha$ and $\beta$, the constant term in $\omega$ of
+\begin{leftdisplay}
+&(\alpha + \beta\omega)^q (\alpha + \beta/\omega)^q = \bigl(\alpha^2 +
+  \beta^2 + \alpha\beta(\omega + 1/\omega)\bigr)^q
+\end{leftdisplay}
+is $\sum_j \binom{q}{j}^2 \alpha^{2(q-j)} \beta^{2j}$, and also $\sum_i
+\binom{q}{2i} \binom{2i}{i} (\alpha\beta)^{2i} (\alpha^2 + \beta^2)^{q -
+2i}$; with $\alpha^2 = a$ and $\beta^2 = b$ this is the first identity, of
+polynomials in $a$ and $b$.
+As $a$ and $b$ have nonnegative coefficients and $1 \leq \binom{q}{j}
+\leq 2^q$, comparing $T_q$ with $P^q = \sum_j \binom{q}{j} a^{q-j} b^j$
+gives the bounds.
+\end{proof}
+
+The proof of the next proposition also uses two lemmas from analysis. The
+first says that a function cannot be too small on a half-plane without
+vanishing.
+
+\begin{lemma}[Exponentially small functions]\label{one-partner:exp-small}
+Let $\zeta_0$, $c$ and $C$ be positive reals, and $\Phi$ an analytic
+function on an open set of complex numbers that contains the closed
+half-plane $\operatorname{Re} \zeta \geq \zeta_0$, with $|\Phi(\zeta)| \leq
+C\, e^{-c|\zeta|}$ there. Then $\Phi = 0$ on the half-plane.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $b > c$, $\theta_0 := \arccos(c/b)$, so that $0 < \theta_0 < \pi/2$,
+and $\Phi_b(\zeta) := \Phi(\zeta)\, e^{b(\zeta - \zeta_0)}$. On the
+half-plane,
+\begin{leftdisplay}
+&|\Phi_b(\zeta)| \leq C \exp\bigl(|\zeta|\, (b \cos\arg\zeta - c)\bigr),
+\end{leftdisplay}
+which is at most $C$ where $|\arg\zeta| \geq \theta_0$, and at most $C
+e^{(b - c)|\zeta|}$ everywhere; and $|\Phi_b| = |\Phi| \leq C$ on the line
+$\operatorname{Re}\zeta = \zeta_0$. Let $W$ be the set of the points of the
+half-plane with $|\arg\zeta| \leq \theta_0$, so that $|\Phi_b| \leq C$ on
+its boundary. Fix $\beta$ with $1 < \beta < \pi/(2\theta_0)$ and $\eta >
+0$. On $W$, $|\exp(-\eta\zeta^\beta)| = \exp(-\eta|\zeta|^\beta
+\cos(\beta\arg\zeta))$ is at most $1$, and at most $\exp(-\eta|\zeta|^\beta
+\cos(\beta\theta_0))$, with $\cos(\beta\theta_0) > 0$. So
+$\Phi_b(\zeta)\exp(-\eta\zeta^\beta)$ is at most $C$ in modulus on the
+boundary of $W$ and tends to $0$ as $|\zeta| \to \infty$ in $W$; by the
+maximum modulus principle on the bounded parts of $W$, it is at most $C$ on
+$W$. Letting $\eta \to 0$, $|\Phi_b| \leq C$ on $W$, hence on the whole
+half-plane. So $|\Phi(\zeta)| \leq C e^{-b(\operatorname{Re}\zeta -
+\zeta_0)}$ for every $b > c$, and $\Phi(\zeta) = 0$ when
+$\operatorname{Re}\zeta > \zeta_0$, hence on the half-plane.
+\end{proof}
+
+The second says that one entire function cannot be traded for another
+along rational functions.
+
+\begin{lemma}[A rigid function]\label{one-partner:rigid}
+Let $f(w) := \sum_{j \geq 0} w^j/(j!)^2$, an entire function. Let $w_1$,
+$w_2$, $\varphi$ and $\rho \neq 0$ be rational functions of one complex
+variable such that $\rho\, e^{-\varphi} f(w_1) = f(w_2)$ on an open
+interval of real numbers where none of them has a pole.
+\begin{enumerate}
+\item $w_1$ is constant exactly when $w_2$ is.
+\item If $w_1$ and $w_2$ are constant and $f(w_1) \neq 0$, then $\varphi$
+  and $\rho$ are constant.
+\item If $w_1$ and $w_2$ are not constant, then $w_1 = w_2$, $\varphi$ is
+  constant and $\rho = e^\varphi$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{The function $f$.} Termwise, $w f'' + f' = f$. For every $w$ and
+either square root $\sqrt w$,
+\begin{leftdisplay}
+&f(w) = \frac{1}{\pi} \int_0^\pi e^{2\sqrt w \cos\theta}\, d\theta,
+\end{leftdisplay}
+as $\frac1\pi \int_0^\pi \cos^m\theta\, d\theta$ is $0$ for odd $m$ and
+$\binom{2j}{j}/4^j$ for $m = 2j$, by $\cos\theta = (e^{i\theta} +
+e^{-i\theta})/2$. Hence, with the principal square root, $|f(w)| \leq
+e^{2 \operatorname{Re}\sqrt w} = e^{2\sqrt{|w|}\, \cos(\arg(w)/2)}$, and
+$f(v) \geq \frac{\theta_1}{\pi}\, e^{2\sqrt v \cos\theta_1}$ for $v > 0$
+and $0 < \theta_1 < \pi/2$. Also, $f$ has infinitely many zeros. Indeed,
+for real $x > 0$, $G(x) := f(-x^2/4)$ is real and $G'' + G'/x + G = 0$, so
+$G_1(x) := \sqrt x\, G(x)$ satisfies $G_1'' = -(1 + 1/(4x^2))\, G_1$. If
+$G$ had no zero on some $(x_0, \infty)$, say $G_1 > 0$ there, then $G_1''
+< 0$ there; $G_1'$ would be nonnegative, or $G_1$ would tend to $-\infty$;
+so $G_1 \geq G_1(x_0 + 1) > 0$ on $[x_0 + 1, \infty)$, then $G_1'' \leq
+-G_1(x_0 + 1)$ there, and $G_1'$ would tend to $-\infty$, a contradiction.
+Finally, the series $\hat f(w) := -2\sum_{j \geq 1} (1 + 1/2 + \cdots +
+1/j)\, w^j/(j!)^2$ is entire, and $\tilde f := f \log w + \hat f$,
+for any branch of $\log w$, also satisfies $w \tilde f'' + \tilde f' =
+\tilde f$: the terms in $\log w$ cancel, and the others give $2f' + w \hat
+f'' + \hat f' - \hat f = 0$, as the coefficients $\hat f_j$ of $\hat f$
+satisfy $\hat f_0 = 0$ and $(j + 1)^2 \hat f_{j+1} - \hat f_j = -2(j +
+1)/((j + 1)!)^2$.
+
+\emph{Compositions.} Let $w$ be a nonconstant rational function and $F :=
+f \circ w$. A nonconstant rational function takes every value at some
+point of $\mathbb{C}$, except perhaps its value at infinity; so $F$ has
+infinitely many zeros, and $F'/F$, which has a pole at each of them, is not
+rational. Where $w$ has no zero and no pole and $w' \neq 0$, the chain
+rule turns $w f'' + f' = f$ into
+\begin{leftdisplay}
+&F'' + a_w F' + b_w F = 0, \qquad a_w := \frac{w'}{w} - \frac{w''}{w'},
+  \qquad b_w := -\frac{w'^2}{w},
+\end{leftdisplay}
+and $\tilde F := \tilde f \circ w$, continued along any path, satisfies the
+same equation. If $w$ has the order $m \in \mathbb{Z}$ at a point $z_1$,
+positive at a zero and negative at a pole, then $\log w$ grows by $2\pi i
+m$ along a small loop around $z_1$, while $f \circ w$ and $\hat f \circ w$
+return; so $\tilde F$ becomes $\tilde F + 2\pi i m F$. Lastly, if $e^\psi$
+is rational for a rational function $\psi$, then $\psi$ is constant: $\psi'$
+is then the logarithmic derivative of a rational function, which has only
+simple poles and tends to $0$ at infinity, while a pole of $\psi$ in
+$\mathbb{C}$ would be a pole of order at least $2$ of $\psi'$, and a
+nonconstant polynomial $\psi$ has a derivative that does not tend to $0$.
+
+\emph{(1) and (2).} Let $F_i := f \circ w_i$ and $\sigma := \rho\,
+e^{-\varphi}$; by analytic continuation, $F_2 = \sigma F_1$ wherever none
+of the four functions has a pole. If $w_1$ is a constant $c_1$ and $w_2$ is
+not, then $f(c_1) \neq 0$, as $F_2$ is not $0$, and $F_2 = f(c_1)\, \sigma$
+vanishes only at the zeros of $\rho$, finitely many, against the above. If
+$w_2$ is a constant $c_2$ and $w_1$ is not, then likewise $f(c_2) \neq 0$,
+and $\sigma F_1 = f(c_2)$ shows that $F_1$ has no zero outside the poles of
+the four functions, finitely many, against the above. This proves~(1).
+In~(2), $f(c_2) = \sigma f(c_1) \neq 0$, so $e^{-\varphi} =
+f(c_2)/(f(c_1)\rho)$ is rational, $\varphi$ is constant, and then so is
+$\rho$.
+
+\emph{(3).} Replacing the variable $z$ by $1/z$ if needed, which keeps the
+relation $F_2 = \sigma F_1$, off finitely many points, and the conclusions,
+we may assume that $w_1$ has a pole in $\mathbb{C}$. Now $\tau :=
+\sigma'/\sigma = \rho'/\rho - \varphi'$ is rational, and $F_2$ satisfies
+the equation of $w_2$ and, multiplying the equation of $w_1$ for $F_1 =
+F_2/\sigma$ by $\sigma$,
+\begin{leftdisplay}
+&F_2'' + (a_{w_1} - 2\tau)\, F_2' + (b_{w_1} - a_{w_1}\tau - \tau' +
+  \tau^2)\, F_2 = 0.
+\end{leftdisplay}
+The difference of the two equations has order at most $1$ and rational
+coefficients; if it were not trivial, $F_2'/F_2$ would be rational, or
+$F_2$ would vanish on an open set. So the two equations are equal. Their
+first coefficients agree, $a_{w_2} = a_{w_1} - 2\tau$, which says that
+$\sigma^2\, w_2 w_1'/(w_2' w_1)$ has the derivative $0$; so $\sigma^2$ and
+$e^{-2\varphi} = \sigma^2/\rho^2$ are rational, $\varphi$ is constant, and
+$\sigma$ is rational. As the equations are equal, $\sigma\tilde F_1$
+satisfies the equation of $w_2$. Fix a point $z_*$ at which the
+coefficients of the equations are analytic and $w_1$, $w_2$ and $\sigma$
+have no zero or pole, and branches of $\tilde F_1$ and $\tilde F_2$ near
+$z_*$. Continuing along a loop from $z_*$ around one point $z_2$, which
+encloses no other zero or pole of $w_1$, $w_2$ or $\sigma$, adds $2\pi i
+m_i F_i$ to $\tilde F_i$, where $m_i$ is the order of $w_i$ at $z_2$, and
+returns $\sigma$, $F_1$ and $F_2$. The solutions $F_2 = \sigma F_1$ and
+$\sigma\tilde F_1$ are independent: if $\sigma\tilde F_1 = c\, \sigma F_1$
+near $z_*$, such a loop around a pole of $w_1$ would also give $\sigma\tilde
+F_1 + 2\pi i m_1\, \sigma F_1 = c\, \sigma F_1$, with $m_1 \neq 0$. So
+$\tilde F_2 = \alpha F_2 + \beta\, \sigma\tilde F_1$ near $z_*$, for
+constants $\alpha$ and $\beta$, and the loop around any $z_2$ gives $m_2 =
+\beta m_1$. If $\beta$ were $0$, $w_2$ would have no zero and no pole in
+$\mathbb{C}$, and would be constant; so $\beta \neq 0$.
+
+Let $z_1 \in \mathbb{C}$ be a pole of $w_1$, at which $w_1$ has the order
+$-m$, with $m \geq 1$. As $1/w_1$ is the $m$-th power of a function with a
+simple zero at $z_1$, every large $v > 0$ is $w_1(z(v))$ for a point $z(v)$ with
+$|z(v) - z_1|$ of the order of $v^{-1/m}$. Then $|\sigma(z(v))|$ lies
+between two powers of $v$, and $|w_2(z(v))|$ is of the order of
+$v^\beta$. If $\beta < 1$, then
+\begin{leftdisplay}
+&\tfrac{\theta_1}{\pi}\, |\sigma(z(v))|\, e^{2\sqrt v \cos\theta_1} \leq
+  |\sigma(z(v))\, f(v)| = |F_2(z(v))| \leq e^{2\sqrt{|w_2(z(v))|}}
+\end{leftdisplay}
+fails for large $v$, as the right side is $e^{O(v^{\beta/2})}$, or bounded
+if $\beta \leq 0$. So $\beta \geq 1$. Then $z_1$ is a pole of $w_2$, and
+the same argument, with $w_1$ and $w_2$ exchanged and $1/\sigma$ for
+$\sigma$, gives $1/\beta \geq 1$. So $\beta = 1$: $w_2/w_1$ has no zero and
+no pole in $\mathbb{C}$, and $w_2 = K w_1$ for a constant $K \neq 0$, with
+$K = |K| e^{i\theta_K}$ and $-\pi < \theta_K \leq \pi$. For large $|w|$
+there is a point $z$ near $z_1$ with $w_1(z) = w$, and then $f(Kw) =
+\sigma(z) f(w)$, where $|\sigma(z)|$ and $1/|\sigma(z)|$ are at most
+$A|w|^{a'}$ for constants $A$ and $a'$. At $w = v > 0$ and at $w = v/K$
+this gives, for large $v$,
+\begin{leftdisplay}
+\tfrac{\theta_1}{\pi}\, e^{2\sqrt v \cos\theta_1} &\leq f(v) \leq A
+  v^{a'}\, e^{2\sqrt{|K| v}\, \cos(\theta_K/2)},\\
+\tfrac{\theta_1}{\pi}\, e^{2\sqrt v \cos\theta_1} &\leq f(v) \leq A
+  |v/K|^{a'}\, e^{2\sqrt{v/|K|}\, \cos(\theta_K/2)},
+\end{leftdisplay}
+so $\cos\theta_1 \leq |K|^{1/2}\cos(\theta_K/2)$ and $\cos\theta_1 \leq
+|K|^{-1/2}\cos(\theta_K/2)$ for every $\theta_1 \in (0, \pi/2)$. Letting
+$\theta_1$ tend to $0$ and multiplying, $\cos^2(\theta_K/2) \geq 1$; so
+$\theta_K = 0$, and then $|K| = 1$. Hence $w_2 = w_1$, $F_2 = F_1$,
+$\sigma = 1$ and $\rho = e^\varphi$.
+\end{proof}
+
+\begin{proposition}[Two classes where the weights decide]%
+\label{one-partner:two-classes}
+Let $\gamma$ be a completion, $H$ a set of symbols, and $X$ and $Y$ ground
+plain programmes with finitely many clauses, both in one of the following
+classes.
+\begin{enumerate}
+\item For an atom $a$ on $H$, each clause of the programme lists $a^+$ and
+  $a^-$, each $j$ times for some $j \geq 0$.
+\item For atoms $u_1$, $u_2$, $v_1$ and $v_2$ on $H$, not necessarily
+  distinct, each clause of the programme is empty, or lists two literals
+  $u^-$ and $v^+$ of atoms $u$ and $v$ on $H$, or lists the four literals
+  $u_1^+$, $u_2^+$, $v_1^-$ and $v_2^-$; and the programme is not
+  near-diagonal.
+\end{enumerate}
+If the closed classes of $X^\gamma_H$ and $Y^\gamma_H$ have the same
+weights in each degree, they are equivalent as groupoids over $\Rc$ with
+weights and degrees. In the first class, $X$ and $Y$ then have, for each
+$j$, the same number of clauses with $2j$ literals. In the second, the
+clauses with four literals of $X$ and of $Y$ may differ.
+\end{proposition}
+% status: by hand, proof in the paper
+
+Let $C$ be the clause $[a^+, a^+, a^-, a^-]$ in the first class and $[a^+,
+a^-, b^+, b^-]$, with $a \neq b$, in the second, and $C' := [a^+, a^-]$.
+Link the second positive literal of each instance of $C$ to its second
+negative literal, and the other literals, one $a^+$ and one $a^-$ at each
+instance, around a cycle through all the instances: this gives a closed
+connected interaction accepted on $H$, which, with $q$ instances of $C$
+among its $V$ instances, has $V + q$ links and the rank $q + 1$. With one
+instance of $C$, or with one of $C'$, it is minimal; so $C + C'$ has, in
+each size $V \geq 3$, minimal interactions of rank $2$ and of rank $V$, in
+the second class exactly $a_2(V - 1)$ of the latter, by the proof of
+Lemma~\ref{one-partner:largest-rank}, which holds for any two distinct
+atoms; and neither
+Proposition~\ref{prop:weights-decide}(3b)--(3d) nor
+Proposition~\ref{one-partner:exponential} settles it. The second class
+contains the programme $Y$ of Example~\ref{one-partner:rings}, with $u_1 =
+v_1 = a$ and $u_2 = v_2 = b$, where $g(0) = 1$ and $h(0) = 0$; and every
+programme whose clause with four literals repeats a literal, where $g =
+h$, among them the programmes of the first class whose clauses have at
+most four literals. It leaves out the near-diagonal programmes, such as,
+for distinct atoms $a$, $b$, $c$, $d$ and $e$ on $H$,
+\begin{leftdisplay}
+&[a^+, b^+, a^-, c^-] + [b^-, a^+] + [a^-, c^+] + [b^-, d^+] + [d^-, e^+]
+  + [e^-, c^+],
+\end{leftdisplay}
+with $u_1 = v_1 = a$, $u_2 = b$ and $v_2 = c$: the clauses with two
+literals lead from $a$ to $c$, and from $b$ to $a$, and from $b$ to $c$
+through $a$ or through $d$ and $e$, so $g = 1 \cdot (z^2 + z^3)$ and $h = z
+\cdot z$.
+
+\begin{proof}
+The programmes have finitely many clauses, so their closed classes are
+finitely many in each degree, and we use the $b_n(t)$ of the paragraph
+before Remark~\ref{one-partner:spines}: the weights of the closed classes
+determine $b_n(1)$ for every $n$, and the $b_n(t)$ determine $\Psi$.
+Primes mark the quantities of $Y$.
+
+\emph{The first class: counting.} Let $a$ be the atom of the clauses of
+$X$, $k_j$ the number of its clauses with $j$ literals $a^+$, and $P(x) :=
+\sum_j k_j x^j$. An interaction counted by $b_n(t)$ is a choice of a
+clause at each instance and a bijection from its occurrences of $a^+$ to
+its occurrences of $a^-$; with $L$ of each, it has $L$ links. As $L! =
+\int_0^\infty x^L e^{-x}\, dx$,
+\begin{leftdisplay}
+&b_n(t) = \sum_{j_1, \ldots, j_n} k_{j_1} \cdots k_{j_n}\, L!\, t^{L - n}
+  = \int_0^\infty \bigl(P(tx)/t\bigr)^n e^{-x}\, dx, \qquad L := j_1 +
+  \cdots + j_n.
+\end{leftdisplay}
+So $P$ determines $\Psi$, and by Remark~\ref{one-partner:rank-weights} it
+suffices to show that $P = P'$, from $b_n(1) = b'_n(1)$ for every $n$. If
+$P = 0$, then $b'_1(1) = b_1(1) = 0$, while $b'_1(1) = \sum_j j!\, k'_j$;
+so $P' = 0$, and likewise if $P' = 0$. Otherwise let $D$ and $k_D$ be the
+degree and the leading coefficient of $P$, and write $P(x) = k_D x^D \hat
+P(x)$, with $\hat P(x) = 1 + \sum_{s = 1}^D p_s x^{-s}$ and $p_s :=
+k_{D-s}/k_D \geq 0$. For a function $F$ on $(0, \infty)$, a set $R
+\subseteq (0, \infty)$ and an integer $m \geq 0$, let
+\begin{leftdisplay}
+&\langle F; R \rangle_m := \frac{1}{m!} \int_R F(x)\, x^m e^{-x}\, dx,
+\end{leftdisplay}
+and $\langle F \rangle_m := \langle F; (0, \infty) \rangle_m$. As
+$\langle 1 \rangle_m = 1$, $\langle x \rangle_m = m + 1$ and $\langle (x -
+m - 1)^2 \rangle_m = m + 1$, the set $R$ of the $x$ with $|x - m - 1| \geq
+\nu$, for $\nu > 0$, has $\langle 1; R \rangle_m \leq (m + 1)/\nu^2$. Now
+$b_n(1) = k_D^n\, (Dn)!\, \vartheta_n$, with $\vartheta_n := \langle \hat
+P^n \rangle_{Dn}$; if $D = 0$, $\vartheta_n = 1$.
+
+\emph{The first class: three estimates.} Let $D \geq 1$, choose $\varepsilon
+\in (0, D)$ with $(1 + \sum_s p_s)(\varepsilon e/D)^D \leq 1/2$, and let $n
+\geq 1/\varepsilon$.
+\begin{itemize}
+\item \emph{Small $x$.} As $x^D \hat P(x) \leq (1 + \sum_s p_s) \max(1,
+  x)^D$ and $(Dn)! \geq (Dn/e)^{Dn}$, $\langle \hat P^n; (0, \varepsilon
+  n) \rangle_{Dn} \leq \varepsilon n\, 2^{-n}$.
+\item \emph{Large $x$.} For $x \geq \varepsilon n$, $0 \leq \hat P(x) - 1 -
+  p_1/x \leq C_0/x^2$ for a constant $C_0$, and $u - u^2/2 \leq \log(1 + u)
+  \leq u$ for $u \geq 0$; so $|n \log\hat P(x) - p_1 n/x| \leq C_1/n$ for a
+  constant $C_1$, and $\hat P(x)^n = e^{p_1 n/x}\, (1 + O(1/n))$,
+  uniformly in $x \geq \varepsilon n$.
+\item \emph{Concentration.} If $F$ is bounded on $[\varepsilon, \infty)$
+  and continuous at $D$, then $\langle F(x/n); [\varepsilon n, \infty)
+  \rangle_{Dn} \to F(D)$. Indeed, given $\mu > 0$ and $\nu \in (0, D -
+  \varepsilon]$ with $|F(u) - F(D)| \leq \mu$ for $|u - D| \leq \nu$, the
+  difference is at most $\mu$ plus a bounded multiple of $\langle 1; R
+  \rangle_{Dn}$, for the set $R$ of the $x$ with $|x - Dn - 1| \geq \nu n -
+  1$, which contains $(0, \varepsilon n)$; and $\langle 1; R \rangle_{Dn}
+  \leq (Dn + 1)/(\nu n - 1)^2$ once $\nu n > 1$.
+\end{itemize}
+With $F(u) := e^{p_1/u}$, these give $\vartheta_n \to e^{p_1/D}$.
+
+\emph{The first class: comparison.} If $D > D'$, then $(Dn)!/(D'n)! \geq
+n!$, and $b_n(1)/b'_n(1) \geq n!\, \vartheta_n/((k'_{D'})^n\, \vartheta'_n)$
+tends to infinity, as $\vartheta_n$ and $\vartheta'_n$ tend to positive
+limits; so $D = D'$. Then $(k_D/k'_D)^n = \vartheta'_n/\vartheta_n$ has a
+positive limit, so $k_D = k'_D$ and $\vartheta_n = \vartheta'_n$ for every
+$n$. If $D = 0$, then $P = k_0 = P'$. Otherwise the limits give $p_1 =
+p'_1$. Suppose that $p_s \neq p'_s$ for some $s$, let $s_0 \geq 2$ be the
+least, and $\eta := p_{s_0} - p'_{s_0}$; choose $\varepsilon$ for $\hat P$
+and for $\hat P'$. For $x \geq
+\varepsilon n$, $\hat P(x)/\hat P'(x) = 1 + \eta x^{-s_0} + O(x^{-s_0-1})$
+and $n x^{-s_0} \leq \varepsilon^{-s_0} n^{1-s_0}$, so, as $s_0 \geq 2$,
+\begin{leftdisplay}
+&\hat P(x)^n - \hat P'(x)^n = \hat P'(x)^n\, \bigl(\eta\, n x^{-s_0} +
+  O(n^{-s_0})\bigr)
+\end{leftdisplay}
+uniformly in $x \geq \varepsilon n$. The three estimates, for $\hat P$ and
+$\hat P'$ and with $F(u) := e^{p_1/u} u^{-s_0}$, give
+\begin{leftdisplay}
+&n^{s_0 - 1}\, (\vartheta_n - \vartheta'_n) \to \eta\, D^{-s_0}\,
+  e^{p_1/D} \neq 0,
+\end{leftdisplay}
+against $\vartheta_n = \vartheta'_n$. So $P = P'$: for each $j$, $X$ and
+$Y$ have the same number $k_j$ of clauses with $2j$ literals.
+
+\emph{The second class: counting.} Let $k_0$, $k$, $\Lambda$, $\chi$, $g$,
+$h$, $a$, $b$, $P$, $R$ and $T_q$ be as in Lemma~\ref{one-partner:chains},
+for the atoms $u_1$, $u_2$, $v_1$ and $v_2$ of the class; they are rational
+functions of $z$, analytic at $0$, and $\chi - 1$, $a$, $b$, $P$, $R$ and
+the $T_q$ have nonnegative coefficients. A closed connected interaction of
+rank $0$ is a tree whose instances have $0$, $2$ or $4$ literals, so it has
+no leaf and is one empty instance; by
+Proposition~\ref{prop:weights-decide}(1), $k_0 = k'_0$. So, by
+Lemma~\ref{one-partner:chains}, the series
+\begin{leftdisplay}
+&\mathcal{B}(z) := e^{-k_0 z} \exp\Psi(z, 1) = \chi \sum_{q \geq 0} q!\,
+  T_q,
+\end{leftdisplay}
+with the coefficients $\mathcal{B}_n$, is the same for $X$ and $Y$; and it
+suffices to show that $\chi = \chi'$, $P = P'$ and $R = R'$, as
+Lemma~\ref{one-partner:chains} then gives $\Psi = \Psi'$, and
+Remark~\ref{one-partner:rank-weights} concludes.
+
+\emph{The second class: orders.} If $P = 0$, then $a = b = 0$, $T_q = 0$
+for $q \geq 1$, and $\mathcal{B} = \chi$, whose coefficients are at most
+$C c^n$ for constants $C$ and $c$, as $\chi$ is analytic at $0$. Otherwise
+let $m \geq 1$ be the order of $P$, the least exponent of $z$ with a
+nonzero coefficient, and $\gamma \geq 1$ that coefficient. As $T_q \geq
+P^q$ and $\chi \geq 1$ coefficient by coefficient, $\mathcal{B}_{mq} \geq
+q!\, \gamma^q \geq q!$. As $T_q \leq 2^q P^q$, $T_q$ has no term below
+$z^{mq}$; choosing $r > 0$ with $\chi$ and $P$ analytic on $|z| \leq r$
+and $2P(r) \leq 1$, and bounding each coefficient of a series with
+nonnegative coefficients by its value at $r$ divided by the power of $r$,
+\begin{leftdisplay}
+&\mathcal{B}_n \leq \sum_{q \leq n/m} q!\, \chi(r)\, \bigl(2P(r)\bigr)^q\,
+  r^{-n} \leq \bigl(\lfloor n/m \rfloor + 1\bigr)!\, \chi(r)\, r^{-n}.
+\end{leftdisplay}
+So $P = 0$ exactly when $P' = 0$, and then $\chi = \mathcal{B} = \chi'$ and
+$R = 0 = R'$. Otherwise $m = m'$: if, say, $m < m'$, then $\mathcal{B}_{mq} \geq
+q!$, while $\mathcal{B}'_{mq} \leq (\lfloor mq/m' \rfloor + 1)!\,
+\chi'(r')\, r'^{-mq}$, and $q!/(\lfloor mq/m' \rfloor + 1)! \geq (\lceil
+q/(m + 1) \rceil - 1)!$ grows faster than every exponential in $q$.
+
+\emph{The second class: a kernel.} Let $P \neq 0$, so that $P' \neq 0$
+and $m = m'$. As $a$ and $b$ have
+nonnegative coefficients, neither has a term below $z^m$, so $P = z^m p$
+and $R = z^{2m} \rho$ for rational functions $p$ and $\rho$, analytic at
+$0$, with $p(0) = \gamma$. Let $\alpha_0$ and $\beta_0$ be the coefficients
+of $z^m$ in $a$ and $b$, so that $\alpha_0 + \beta_0 = \gamma$ and
+$\rho(0) = \alpha_0 \beta_0$, and let $D := (a - b)^2$. By
+Lemma~\ref{one-partner:chains} and the binomial series $\sum_j \binom{2i +
+j}{j} x^j = (1 - x)^{-2i-1}$ and $\sum_i \binom{2i}{i} x^i = (1 -
+4x)^{-1/2}$, as series in $y$,
+\begin{leftdisplay}
+&\sum_{q \geq 0} T_q\, y^q = \sum_{i \geq 0} \binom{2i}{i} (R y^2)^i (1 -
+  P y)^{-2i-1} = \bigl((1 - P y)^2 - 4R y^2\bigr)^{-1/2}.
+\end{leftdisplay}
+With $y = \tau/z^m$, this says that $\kappa_q := T_q/z^{mq}$, a rational
+function analytic at $0$, is the coefficient of $\tau^q$ in $Q_z(\tau)^{-1/2}$,
+where
+\begin{leftdisplay}
+&Q_z(\tau) := (1 - p\tau)^2 - 4\rho\tau^2 = 1 - 2p\tau + (D/z^{2m})\,
+  \tau^2.
+\end{leftdisplay}
+At $z = 0$, $Q_0(\tau) = (1 - (\sqrt{\alpha_0} + \sqrt{\beta_0})^2 \tau)
+(1 - (\sqrt{\alpha_0} - \sqrt{\beta_0})^2 \tau)$. If $g = h$, then $a = b$,
+$D = 0$, and $Q_z$ has the one zero $1/(2p(z))$, which tends to
+$1/(2\gamma)$ as $z \to 0$. If $g \neq h$, then, as the programme is not
+near-diagonal, $a$ and $b$ are not both nonzero with the same lowest term,
+so $\alpha_0 \neq \beta_0$; then $D$ has the order $2m$, the
+coefficient $D/z^{2m}$ of $\tau^2$ is $(\alpha_0 - \beta_0)^2 \neq 0$ at
+$z = 0$, and the two zeros of $Q_z$ tend to the positive numbers
+$(\sqrt{\alpha_0} \pm \sqrt{\beta_0})^{-2}$. Choose $c_1 > 0$ and $r_0 \in
+(0, 1)$, for $X$ and for $Y$, such that on the disc $|z| \leq r_0$ the
+functions $\chi$, $a$ and $b$ have no pole, $|p| \geq \gamma/2$, and, if
+$g \neq h$, $a - b$ vanishes only at $0$ and $|D/z^{2m}| \geq (\alpha_0 -
+\beta_0)^2/2$; and such that the zeros of $Q_z$ lie in the closed region
+$\Omega_c$ of the $\tau$ with $|\arg\tau| \leq \pi/16$ and $|\tau| \geq
+c_1$. Its complement $\Omega$ contains the segment from $0$ to each of its
+points, so $\kappa(z,
+\tau) := Q_z(\tau)^{-1/2}$, with $\kappa(z, 0) = 1$, is analytic on
+$\Omega$, and equals $\sum_q \kappa_q(z)\, \tau^q$ for $|\tau| < c_1$. Let
+$\varepsilon := \frac12 c_1 \sin(\pi/16)$; every point of a half-line
+$e^{i\psi}[0, \infty)$ with $\pi/8 \leq |\psi| \leq \pi$ lies at distance
+at least $\varepsilon$ from $\Omega_c$. As $Q_z$ is a coefficient of
+modulus at least $\gamma$ or $(\alpha_0 - \beta_0)^2/2$ times one or two
+factors $\tau - \tau_i$ with $\tau_i \in \Omega_c$, there is a constant $M$
+with $|\kappa(z, \tau)| \leq M$ whenever $|z| \leq r_0$ and $\tau$ lies at
+distance at least $\varepsilon/2$ from $\Omega_c$. By Cauchy's estimates on
+the circle $|\tau| = c_1/2$, $|\kappa_q(z)| \leq M (2/c_1)^q$; shrinking
+$r_0$ so that $2r_0^m \leq c_1$, $|T_q(z)| = |\kappa_q(z)\, z^{mq}| \leq
+M$ on $|z| \leq r_0$.
+
+\emph{The second class: a Laplace integral.} Let $S$ be the sector of the
+$z$ with $0 < |z| < r_0/4$ and $\pi/(8m) \leq \arg z \leq 15\pi/(8m)$, and
+$\bar S$ its mirror image under complex conjugation. For $z \in S \cup \bar
+S$, the half-line $z^m [0, \infty)$ has an argument $\psi$ with $\pi/8 \leq
+|\psi| \leq \pi$, and
+\begin{leftdisplay}
+&\mathcal{A}(z) := \chi(z) \int_0^\infty e^{-s}\, \kappa(z, z^m s)\, ds
+\end{leftdisplay}
+is analytic inside $S \cup \bar S$. For $\tau$ on that half-line, the
+circles of radius $\varepsilon/2$ about the points of the segment $[0,
+\tau]$ lie where $|\kappa| \leq M$, so Cauchy's estimates give
+$|\partial_\tau^N \kappa| \leq N!\, M\, (2/\varepsilon)^N$ on the segment,
+and Taylor's formula gives $|\kappa(z, \tau) - \sum_{q < N} \kappa_q(z)\,
+\tau^q| \leq M (2|\tau|/\varepsilon)^N$. As $\int_0^\infty s^N e^{-s}\, ds
+= N!$, $\mathcal{A}(z)$ differs from $\mathcal{T}_N := \chi \sum_{q < N}
+q!\, T_q$ by at most $\chi_{\max} M\, N!\, (2|z|^m/\varepsilon)^N$, where
+$\chi_{\max}$ bounds $|\chi|$ on $|z| \leq r_0$. And $\mathcal{T}_N$ is
+analytic on $|z| \leq r_0$, of modulus at most $\chi_{\max} M\, N!$ there,
+and its coefficients of $z^n$ for $n < mN$ are the $\mathcal{B}_n$; by
+Cauchy's estimates on the circle $|z| = r_0/2$, it differs from $\sum_{n <
+mN} \mathcal{B}_n z^n$ by at most $2\chi_{\max} M\, N!\, (2|z|/r_0)^{mN}$
+when $|z| \leq r_0/4$. So, for constants $C$ and $c$ that serve for $X$ and
+$Y$,
+\begin{leftdisplay}
+&\Bigl|\mathcal{A}(z) - \sum_{n < mN} \mathcal{B}_n z^n\Bigr| \leq C\, c^N
+  N!\, |z|^{mN} \qquad (N \geq 0,\ z \in S \cup \bar S).
+\end{leftdisplay}
+With $N := \lfloor 1/(e c|z|^m) \rfloor$ and $N! \leq N^N$,
+$|\mathcal{A}(z) - \mathcal{A}'(z)| \leq 2C (N c|z|^m)^N \leq 2Ce\,
+e^{-1/(e c|z|^m)}$. For $\operatorname{Re}\zeta > 0$, let $z(\zeta)$ be the
+point with $z(\zeta)^m = -1/\zeta$ and $\pi/(2m) < \arg z(\zeta) <
+3\pi/(2m)$, an analytic function of $\zeta$, which lies inside $S$ when
+$\operatorname{Re}\zeta \geq (4/r_0)^m + 1$. So
+Lemma~\ref{one-partner:exp-small}, applied to $\Phi(\zeta) :=
+\mathcal{A}(z(\zeta)) - \mathcal{A}'(z(\zeta))$ on that half-plane, where
+$|\Phi(\zeta)| \leq 2Ce\, e^{-|\zeta|/(e c)}$, gives $\mathcal{A} =
+\mathcal{A}'$ near the half-line $\arg z = \pi/m$, and hence inside $S$, by
+analytic continuation. The series involved have real coefficients, so
+$\mathcal{A}(\bar z)$ is the conjugate of $\mathcal{A}(z)$, and
+$\mathcal{A} = \mathcal{A}'$ inside $\bar S$ as well.
+
+\emph{The second class: the jump.} With $\tau = z^m s$, $\mathcal{A}(z)$ is
+$\chi(z)\, z^{-m}$ times the integral of $e^{-\tau/z^m} \kappa(z, \tau)$
+along the half-line $z^m [0, \infty)$. For $\psi = \pm\pi/4$, let
+$\mathcal{A}_\psi(z)$ be the same expression with the integral along
+$e^{i\psi}[0, \infty)$, an analytic function where $0 < |z| < r_0/4$ and
+$|m \arg z - \psi| < \pi/2$. By Cauchy's theorem, $\mathcal{A}_{\pi/4}(z)
+= \mathcal{A}(z)$ for the $z \in S$ with $m \arg z < 3\pi/4$: no point of
+$\Omega_c$ lies between the two half-lines, where $\kappa$ is bounded and
+the exponential decays. So $\mathcal{A}_{\pi/4}$ continues $\mathcal{A}$
+from $S$ across the positive real half-line, and likewise
+$\mathcal{A}_{-\pi/4}$ from $\bar S$, and both agree for $X$ and $Y$, by
+analytic continuation. For $0 < x < r_0/4$, the difference
+\begin{leftdisplay}
+&J(x) := \mathcal{A}_{\pi/4}(x) - \mathcal{A}_{-\pi/4}(x)
+\end{leftdisplay}
+is $\chi(x)$ times the integral of $e^{-s} G(s)$, where $G(s) := \kappa(x,
+x^m s)$, out along the half-line of argument $\pi/4$ and back along that of
+argument $-\pi/4$, a path that goes clockwise around the $s$ with $x^m s \in
+\Omega_c$. Here $P$, $R$, $D$ and $\chi$, at $x$, are real, with $P > 0$ and
+$R \geq 0$, and $G(s)^{-2} = 1 - 2Ps + Ds^2$.
+
+If $g \neq h$, then $D > 0$, and, with $\varphi := P/D$ and $\omega :=
+R/D^2 \geq 0$, $1 - 2Ps + Ds^2 = D\, ((s - \varphi)^2 - 4\omega)$, whose
+zeros $s_\pm := \varphi \pm 2\sqrt\omega$ are real; they lie in
+$x^{-m}\Omega_c$, with the segment between them. Off that segment $G$
+continues analytically, as a loop around the segment changes the signs of
+both $(s - s_-)^{1/2}$ and $(s - s_+)^{1/2}$; and the path can be replaced
+by a clockwise circle $|s - \varphi| = r$ with $r > 2\sqrt\omega$, as the
+exponential decays between the two half-lines. Outside the disc $|s - \varphi| \leq
+2\sqrt\omega$,
+\begin{leftdisplay}
+&G(s) = -D^{-1/2} F(s), \qquad F(s) := \sum_{j \geq 0} \binom{2j}{j}\,
+  \omega^j (s - \varphi)^{-2j-1},
+\end{leftdisplay}
+with $D^{1/2} > 0$, as the two sides have equal squares and are positive
+for large negative $s$, where $G$ continues $G(0) = 1$ through positive
+values. The clockwise integral of $e^{-s} (s - \varphi)^{-2j-1}$ is $-2\pi
+i\, e^{-\varphi}/(2j)!$, by residues; as $\binom{2j}{j}/(2j)! = 1/(j!)^2$,
+\begin{leftdisplay}
+&J(x) = 2\pi i\, \chi(x)\, D(x)^{-1/2}\, e^{-\varphi(x)}\, f(\omega(x)),
+\end{leftdisplay}
+with $f$ as in Lemma~\ref{one-partner:rigid}. If $g = h$, then $G(s) = (1 -
+2Ps)^{-1/2}$, analytic off the half-line $[s_0, \infty)$ with $s_0 :=
+1/(2P)$, where its values from above and from below are $\pm i\, (2Ps -
+1)^{-1/2}$; flattening the path onto that half-line,
+\begin{leftdisplay}
+&J(x) = 2i\, \chi(x) \int_{s_0}^\infty \frac{e^{-s}\, ds}{\sqrt{2Ps - 1}}
+  = 2i\sqrt\pi\, \chi(x)\, \bigl(2P(x)\bigr)^{-1/2}\, e^{-1/(2P(x))}.
+\end{leftdisplay}
+
+\emph{The second class: rigidity.} Primes mark the quantities of $Y$, and
+$J = J'$ on $(0, r_0/4)$. When $g \neq h$, $a - b$ has no zero on $(0,
+r_0/4)$; let $\sqrt D$ be the one of $a - b$ and $b - a$ that is positive
+there. Then $\chi/\sqrt D$, $\varphi = P/D$ and $\omega = R/D^2$ are
+rational functions without poles on $(0, r_0/4)$, $\varphi$ has a pole of
+order $m$ at $0$, and $\varphi^2 - 4\omega = 1/D$.
+
+\emph{Case $g \neq h$ and $g' \neq h'$.} Then $J = J'$ reads $\sigma\,
+e^{-(\varphi - \varphi')} f(\omega) = f(\omega')$, with the rational
+function $\sigma := (\chi/\sqrt D)/(\chi'/\sqrt{D'})$. By
+Lemma~\ref{one-partner:rigid}(1), $\omega$ and $\omega'$ are both constant
+or both not. If they are not, Lemma~\ref{one-partner:rigid}(3) gives
+$\omega = \omega'$, a real constant $c := \varphi - \varphi'$, and
+$\chi'/\sqrt{D'} = e^{-c} \chi/\sqrt D$. Then the series $F$ of $Y$ at $s$
+is that of $X$ at $s + c$, so $\chi'(x)\, G'(s) = e^{-c} \chi(x)\, G(s +
+c)$, and $\mathcal{A}'_{\pi/4}(x)$ is $\chi(x)$ times the integral of
+$e^{-u} G(u)$ along the half-line $c + e^{i\pi/4}[0, \infty)$; once $x$ is
+so small that $s_- > |c|$, Cauchy's theorem moves that half-line to
+$e^{i\pi/4}[0, \infty)$, and
+\begin{leftdisplay}
+&\mathcal{A}_{\pi/4}(x) - \mathcal{A}'_{\pi/4}(x) = \chi(x) \int_0^c
+  e^{-u}\, G(u)\, du.
+\end{leftdisplay}
+The left side is $0$, while the right side tends to $1 - e^{-c}$ as $x \to
+0$, since $\chi(x) \to 1$, and $G \to 1$ uniformly between $0$ and $c$ as
+$P(x)$ and $D(x)$ tend to $0$; so $c = 0$. If $\omega$ and $\omega'$ are
+constant, then $\omega \geq 0$, $f(\omega) \geq 1$, and
+Lemma~\ref{one-partner:rigid}(2) gives constants $c := \varphi - \varphi'$
+and $\lambda > 0$ with $\chi'/\sqrt{D'} = \lambda\, \chi/\sqrt D$. On the
+half-line $\arg z = \pi/m$, where $z^m < 0$, $z^m \varphi(z)$ tends to
+$\gamma/(\alpha_0 - \beta_0)^2 > 0$ as $z \to 0$, so $\varphi(z)$ tends to
+infinity within the left half-plane. For such $z$, $\kappa(z, z^m s) =
+-D^{-1/2} F(s)$ for $s \geq 0$, with $D^{-1/2} := 1/\sqrt D$ and $F$ as
+above at $z$: the two sides are analytic near $[0, \infty)$, have equal
+squares, and agree at $s = 0$, where $F(0) = -\varphi^{-1} (1 -
+4\omega/\varphi^2)^{-1/2} = -\varphi^{-1} P/\sqrt D = -\sqrt D$, as $1 -
+4\omega/\varphi^2 = (a - b)^2/P^2$ and $\sqrt D/P$ is close to $|\alpha_0 -
+\beta_0|/\gamma > 0$. So $\mathcal{A} = -(\chi/\sqrt D)\, L_\omega(\varphi)$
+there, with
+\begin{leftdisplay}
+L_\omega(\varphi) &:= \int_0^\infty e^{-s} \sum_{j \geq 0}
+  \binom{2j}{j}\, \omega^j (s - \varphi)^{-2j-1}\, ds\\
+  &= -\frac{1}{\varphi} - \frac{1}{\varphi^2} - \frac{2 +
+  2\omega}{\varphi^3} + O\bigl(|\varphi|^{-4}\bigr)
+\end{leftdisplay}
+as $\varphi$ tends to infinity in the left half-plane, where $|s - \varphi|
+\geq |\varphi|$: the term $j = 0$ gives $-\sum_{n < 3} n!/\varphi^{n+1} +
+O(|\varphi|^{-4})$, the term $j = 1$ gives $-2\omega/\varphi^3 +
+O(|\varphi|^{-4})$, and the others $O(|\varphi|^{-5})$. Now $\mathcal{A} =
+\mathcal{A}'$ gives $L_\omega(\varphi) = \lambda\, L_{\omega'}(\varphi -
+c)$, whose right side is $-\lambda/\varphi - \lambda (1 + c)/\varphi^2 -
+\lambda (2 + 2c + c^2 + 2\omega')/\varphi^3 + O(|\varphi|^{-4})$; comparing
+the coefficients of $1/\varphi$, $1/\varphi^2$ and $1/\varphi^3$ in turn,
+$\lambda = 1$, $c = 0$ and $\omega = \omega'$. In both cases, $\varphi =
+\varphi'$, $\omega = \omega'$ and $\chi/\sqrt D = \chi'/\sqrt{D'}$. Then $D
+= 1/(\varphi^2 - 4\omega) = D'$, so $\sqrt D = \sqrt{D'}$ and $\chi =
+\chi'$, and $P = \varphi D = P'$ and $R = \omega D^2 = R'$.
+
+\emph{Case $g = h$ and $g' = h'$.} Squaring $J = J'$ and dividing by $-2\pi$
+gives $\sigma\, e^{-\phi} f(0) = f(0)$ on $(0, r_0/4)$, with the rational
+functions $\sigma := \chi^2 P'/(\chi'^2 P)$ and $\phi := 1/P - 1/P'$; by
+Lemma~\ref{one-partner:rigid}(2), $\phi$ and $\sigma = e^{\phi}$ are
+constant. As $1/P - 1/P'$ is constant and $m \geq 1$, the coefficients of
+$z^{-m}$ agree, $1/\gamma = 1/\gamma'$; so $\sigma$, which tends to
+$\gamma'/\gamma$ as $z \to 0$, is $1$, and $\phi = 0$. Hence $P = P'$,
+$\chi^2 = \chi'^2$, so $\chi = \chi'$, as both are $1$ at $0$, and $R =
+P^2/4 = R'$, as $a = b$ and $a' = b'$.
+
+\emph{Case $g = h$ and $g' \neq h'$, or the other way round.} Exchanging
+$X$ and $Y$ if needed, let it be the first. Squaring $J = J'$ gives
+\begin{leftdisplay}
+&f(\omega')^2 = \frac{\chi^2 D'}{2\pi P\, \chi'^2}\, e^{2\varphi' - 1/P}
+\end{leftdisplay}
+on $(0, r_0/4)$, and, by analytic continuation, off the finitely many poles
+of the rational functions involved. If $\omega'$ were not constant, $f
+\circ \omega'$ would have infinitely many zeros, as in the proof of
+Lemma~\ref{one-partner:rigid}, while the right side has finitely many. So
+$\omega'$ is a constant, $\omega' \geq 0$ and $f(\omega') \geq 1$, and
+Lemma~\ref{one-partner:rigid}(2), applied to $\sigma\, e^{-\phi} f(0) =
+f(0)$ with $\sigma := \chi^2 D'/(2\pi P \chi'^2 f(\omega')^2)$ and $\phi :=
+1/P - 2\varphi'$, shows that $\phi$ is a constant $c$ and $\sigma$ a
+nonzero constant. But then
+\begin{leftdisplay}
+&\sigma = \frac{\chi^2\, (2\varphi' + c)}{2\pi \chi'^2 f(\omega')^2\,
+  (\varphi'^2 - 4\omega')}
+\end{leftdisplay}
+tends to $0$ as $z \to 0$, as $\varphi'$ has a pole at $0$: a
+contradiction. So this case does not occur.
+
+In each case $\chi = \chi'$, $P = P'$ and $R = R'$, which concludes the
+proof.
+\end{proof}
+
+The near-diagonal programmes are open, and so, beyond these classes and
+the cases of Propositions~\ref{prop:weights-decide}(3)
+and~\ref{one-partner:exponential} and Theorem~\ref{thm:one-partner}, is
+Question~\ref{q:closed-finite} in general.
