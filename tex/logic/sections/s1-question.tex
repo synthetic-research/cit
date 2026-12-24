@@ -521,6 +521,24 @@ that keeps the focus acts on uniform points, or, where only $\emptyconf$
 keeps it, the copy counts of the proofs of ${!!\alpha} \vdash \alpha$
 can be mixed (Theorem~\ref{cfg:thm-closure-kinds}).
 
+Two lifts suffice for every positive sequent with units, built from atoms
+and the unit by the tensor and the exponential, with exponentials nested
+to any depth on both sides. At every focus that accepts
+$\lambda\emptyconf$ with $0 < \lambda < \infty$, the series that are
+uniform in \slack\ types over $\Kar(\Cfg)$ for the forest lift and for
+the repetition lift are exactly the series of the proofs in
+intuitionistic MELL with the rules of the unit
+(Theorem~\ref{cfg:thm-two-lifts}). The forest lift reads one expansion of
+the hypotheses for each expansion of the conclusion into copies; the
+repetition lift, whose count laws have square roots of primes in their
+probabilities, makes these expansions follow templates, from which a
+combinatorial lemma rebuilds a proof (Lemma~\ref{cfg:lem-reconstruction}).
+Neither lift can be dropped (Remark~\ref{cfg:rem-both-lifts}). A lift
+generated from count laws as the repetition lift is fails together with
+the forest lift as soon as one of its count laws is not a point mass and
+has a rational mean (Proposition~\ref{cfg:prop-rational-means}); whether
+some other second lift with rational parameters suffices is open.
+
 \paragraph{The additives.}
 The additives come last. Over $\Kar(\Cfg)$ they are a product and a
 coproduct of types in each kind, and at every focus that rejects the

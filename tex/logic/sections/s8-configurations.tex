@@ -939,6 +939,62 @@ $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$
 kinds wherever $\foc(\mu \cdot s \cdot t)$ for some $\mu$ and all
 accepted $s$ and $t$.
 
+The intuitionistic fragment with the unit needs its own reading. A
+\emph{positive formula with units} is built from atoms and the unit
+$\unitp$ by $\tp$ and ${!}$, and a \emph{positive sequent with units}
+$\Gamma \vdash C$ has a list $\Gamma$ of such formulas and one more, $C$;
+as in Section~\ref{copying:positive}, it stands for ${\vdash} \Gamma^*,
+C$, and in \slack\ types $\unitp$ is read as $\cunitp$
+(Definition~\ref{cfg:def-lifts}). Its proofs are those of intuitionistic
+MELL with the rules of the unit: axioms $X \vdash X$, cut, exchange, the
+left and right rules of $\tp$, the right rule of the unit, which proves
+${\vdash} \unitp$, and its left rule, from $\Gamma \vdash C$ to $\Gamma,
+\unitp \vdash C$, and dereliction, weakening, contraction and promotion.
+Write $\lb X \rb$ for the object on which a formula $X$ lies, built from
+the objects $(\{\sy a\}, e^{w_{\sy a}})$ of its atoms, $(I, \emptyconf)$,
+$\otimes$ and ${!}$, and $\lb \Gamma \rb$ for the tensor of the objects
+of the formulas of $\Gamma$, which is $(I, \emptyconf)$ for the empty
+list; a series of ${\vdash} \Gamma^*, C$ is a morphism $\lb \Gamma \rb
+\to \lb C \rb$, and we write $\lb \pi \rb$ for the series of a proof
+$\pi$. Promotion extends a morphism cofreely from a tensor of cofree
+comonoids.
+
+\begin{lemma}[Proofs with units]\label{cfg:lem-unit-proofs}
+Consider \slack\ types over $\Kar(\Cfg)$.
+\begin{enumerate}
+\item For objects $\Psi_1, \dots, \Psi_n$, the tensor ${!\Psi_1} \otimes
+  \dots \otimes {!\Psi_n}$, with the counit $\weak \otimes \dots \otimes
+  \weak$ and the comultiplication that applies $\dup$ to each factor and
+  then reorders the copies so that the first copies precede the second
+  ones, is a commutative comonoid, the \emph{comonoid of the context};
+  its $k$-fold comultiplication $\delta^{(k)}$ applies $\dup^{(k)}$ to each
+  factor and reorders the copies in the same way. For every $f \colon
+  {!\Psi_1} \otimes \dots \otimes {!\Psi_n} \to \Psi$,
+  \begin{leftdisplay}
+  &f^\sharp = {!f} \circ m^{(n)} \circ (\dig \otimes \dots \otimes \dig),
+  \end{leftdisplay}
+  where $m^{(0)} := m_I$, $m^{(1)} := \mathrm{id}$ and $m^{(n)} := m
+  \circ (m^{(n - 1)} \otimes \mathrm{id})$ for $n \ge 2$.
+\item Fix a focus and a lift. The series of every proof of a positive
+  sequent with units $\Gamma \vdash C$, with or without cut, is a uniform
+  point of it, that is, a series that is a map $\Gamma \to C$ in every
+  interpretation; it depends neither on the interpretation, nor on the
+  focus, nor on the lift. Rule by rule, an axiom gives the identity,
+  exchange a symmetry, and cut the composite; the left rules of $\tp$ and
+  of the unit keep the series; the right rule of the unit gives
+  $\emptyconf$, and that of $\tp$ the tensor $f \otimes g$ of the series
+  of the premises;
+  dereliction, weakening and contraction of a hypothesis ${!X}$ compose
+  the series with $\der$, $\weak$ and $\dup$ at this hypothesis; and
+  promotion turns the series $f$ of its premise into $f^\sharp$, for the
+  comonoid of the context.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{cfg:app-unit-proofs}; item~(2) extends
+Theorem~\ref{cfg:thm-sound}(1) to the unit.
+
 In \slack\ types the points of ${!B}$ are fixed by
 Proposition~\ref{cfg:prop-rigid}(2), and a lift is its choice of tests.
 The lifts used below are all built in one way: a commutative comonoid
@@ -1497,10 +1553,302 @@ $\Kar(\Cfg)$, for $d \ge 3$, neither the four lifts nor all single-grade
 lifts on countable commutative monoids together with the tangent and
 six-grade lifts characterise ${!^d\alpha} \vdash {!\alpha}$. The proofs
 are in Appendix~\ref{cfg:app-four-lifts}.
-% reserved, intended label cfg:thm-two-lifts: the two-lift theorem for
-% positive IMELL, with square-root parameters for its second lift, pending
-% its reconstruction lemmas; with it, a further statement: the count lift
-% together with that second lift characterises every !^d alpha |- !alpha.
+
+Two lifts suffice instead, for every positive sequent with units
+(Subsection~\ref{cfg:lifts}), with exponentials nested to any depth on
+both sides. One reads, for each way of expanding the conclusion into
+copies, a single way of expanding the hypotheses; the other compares
+these expansions across numbers of copies. Expansions are trees, which now
+carry the unit and the tensor. For a positive formula with units $X$, a
+\emph{tree} of $X$ is a leaf $\bullet$ if $X$ is an atom, the \emph{unit
+node} $\diamond$ if $X = \unitp$, a pair $\langle T_1, T_2 \rangle$ of
+trees of $X_1$ and $X_2$ if $X = X_1 \tp X_2$, and a list $(T_1, \dots,
+T_k)$, $k \ge 0$, of trees of $X'$ if $X = {!X'}$; for $X = {!^j\alpha}$
+these are the trees of depth~$j$ of Subsection~\ref{cfg:counts}. A tree
+of a list $\Gamma$ of formulas is a family of trees of its formulas, one
+for each. Write $|T|$ for the number of leaves of $T$, and let $J_T :=
+Q_T := \mathrm{id}$ for a leaf and for $\diamond$, $J_T := J_{T_1}
+\otimes J_{T_2}$ and $Q_T := Q_{T_1} \otimes Q_{T_2}$ for a pair, the
+tensors of those of the members for a family, and, for a list, $J_T$ and
+$Q_T$ as in Subsection~\ref{cfg:counts}, with $J^{\lb X' \rb}_k$ and
+$Q^{\lb X' \rb}_k$; so, with $A$ the object of an atom,
+\begin{leftdisplay}
+&J_T \colon A^{\otimes |T|} \to \lb X \rb, \qquad Q_T \colon \lb X \rb
+  \to A^{\otimes |T|}.
+\end{leftdisplay}
+Reordering the lists of $T$ gives the trees of the same \emph{shape},
+each with a permutation of the leaves. For a point $u_o$ of the object of
+each leaf $o$ of $X$, $X[u]$ is the point of $\lb X \rb$ built from them
+by products and promotions, with $\emptyconf$ at each $\unitp$.
+
+\begin{lemma}[Trees of a formula]\label{cfg:lem-formula-trees}
+Let $X$ be a positive formula with units, or a list of them.
+\begin{enumerate}
+\item $\sum_T J_T \circ Q_T = \mathrm{id}_{\lb X \rb}$, summed over the
+  trees of $X$; $Q_T \circ X[u] = \bigotimes_l u_{o(l)}$, the tensor over
+  the leaves $l$ of $T$ of the point at the leaf $o(l)$ of $X$ of which
+  $l$ is a copy; and a reordering $T'$ of $T$, with the permutation $\pi$
+  of the leaves, has $J_{T'} = J_T \circ \pi$ and $Q_{T'} = \pi^{-1}
+  \circ Q_T$.
+\item $Q_T \circ J_{T'} = \zs$ unless $T$ and $T'$ have the same shape.
+\item For every object $B$ and all $k_1, \dots, k_p \ge 0$, $(Q^B_{k_1}
+  \otimes \dots \otimes Q^B_{k_p}) \circ \dup^{(p)} = Q^B_{k_1 + \dots +
+  k_p}$; and for every commutative comonoid $(D, \omega, \delta)$ and
+  every $f \colon D \to B$, $Q^B_k \circ f^\sharp = f^{\otimes k} \circ
+  \delta^{(k)}$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+With Lemma~\ref{cfg:lem-merging}, these are the identities of $J$ and $Q$
+that we use: $Q_k \circ J_n$ is $P_n$ for $k = n$ and $\zs$ otherwise,
+$\sum_n J_n \circ Q_n = \mathrm{id}$, $J_n$ absorbs the symmetries, and
+$Q_k \circ f^\sharp = f^{\otimes k} \circ \delta^{(k)}$.
+
+Labels name the atoms of a conclusion. Fix a countably infinite set of
+labels. A \emph{labelled tree} of $X$ is a tree of $X$ with a label at
+each leaf; reorderings carry the labels along, and a \emph{labelled
+shape} is a labelled tree up to reorderings. It is \emph{fully labelled}
+when its labels are pairwise distinct, and a map $\kappa$ of labels acts
+on it by relabelling, $t \mapsto \kappa \cdot t$. For a positive sequent
+with units $\Gamma \vdash C$, a \emph{response function} $H$ assigns to
+each fully labelled shape $t$ of $C$ a fully labelled shape $H(t)$ of
+$\Gamma$ that carries exactly the labels of $t$, each at a copy of an
+occurrence of the same atom in $t$ and in $H(t)$, such that $H(\kappa
+\cdot t) = \kappa \cdot H(t)$ for every injective $\kappa$. It extends to
+all labelled shapes: for $t = \kappa \cdot \tilde t$ with $\tilde t$
+fully labelled, $H(t) := \kappa \cdot H(\tilde t)$, which does not
+depend on the choice, as $\kappa \cdot \tilde t = \kappa' \cdot \tilde
+t'$ gives $\tilde t' = \rho \cdot \tilde t$ for an injective $\rho$ with
+$\kappa' \circ \rho = \kappa$ on the labels of $\tilde t$; and then
+$H(\kappa \cdot t) = \kappa \cdot H(t)$ for every $\kappa$. The \emph{response} $H_\pi$ of a cut-free proof $\pi$
+of $\Gamma \vdash C$ with atomic axioms answers a labelled shape $t$ of
+$C$ along $\pi$:
+\begin{itemize}
+\item an axiom $\alpha \vdash \alpha$ answers the leaf $t$ with $t$, and
+  the right rule of the unit answers $\diamond$ with the empty family;
+\item the right rule of $\tp$ answers $\langle t_1, t_2 \rangle$ with the
+  answers of its premises to $t_1$ and to $t_2$, side by side;
+\item the left rules of $\tp$ and of the unit join the parts of the answer
+  at $X_1$ and at $X_2$ into a pair, and insert $\diamond$; exchange
+  permutes the parts;
+\item dereliction turns the part $e$ at $X$ into the list $(e)$, weakening
+  inserts the empty list $()$, and contraction merges two lists into one,
+  with the children of both;
+\item promotion of a premise ${!X_1}, \dots, {!X_n} \vdash C'$ answers
+  $(t_1, \dots, t_m)$ with the family whose part at ${!X_s}$ is the list of
+  the children of the parts at ${!X_s}$ of the answers of the premise to
+  $t_1, \dots, t_m$, all together.
+\end{itemize}
+A response is compared across numbers of copies through patterns.
+
+\begin{definition}[Patterns and templates]\label{cfg:def-templates}
+Let $X$ be a positive formula with units, or a list of them, and $r \ge
+0$.
+\begin{enumerate}
+\item A \emph{pattern} in $X$ with the variables $n = (n_1, \dots, n_r)$
+  is a labelled leaf at an atom, $\diamond$ at $\unitp$, a pair of
+  patterns at $X_1 \tp X_2$, a family of patterns at a list, and at
+  ${!X'}$ a finite list of patterns in $X'$, the \emph{individual
+  children}, together with finitely many \emph{blocks} $(l, E)$, each
+  standing for $n_l$ copies of a labelled shape $E$ of $X'$; at $n \in
+  \mathbb{N}^r$ it gives a labelled shape $t(n)$ of $X$. Variables and
+  labels may repeat.
+\item A \emph{template} $\mathcal T = (S, C)$ in $r$ variables is a
+  labelled shape $S$ of $X$, the \emph{skeleton}, with, for each list
+  node $v$ of $S$, a node of a formula ${!X_v}$, and each $l \le r$, a
+  finite multiset $C_{v, l}$ of labelled shapes of $X_v$, a
+  \emph{decoration}. Its value $\mathcal T(n)$ is $S$ with $\sum_l n_l
+  \cdot C_{v, l}$ added to the children of each list node $v$. A function
+  from $\mathbb{N}^r$ to labelled shapes \emph{is a template} when it is
+  $n \mapsto \mathcal T(n)$ for a template $\mathcal T$.
+\item A response function $H$ of $\Gamma \vdash C$ has \emph{property
+  (P)} when $n \mapsto H(t(n))$ is a template for every pattern $t(n)$ in
+  $C$.
+\end{enumerate}
+\end{definition}
+
+The templates of depth $d$ above are, up to the order of lists, the
+templates of ${!^d\alpha}$ in one variable whose skeleton has no leaf and
+whose decorations hold one leaf in all, with its label omitted.
+
+\begin{lemma}[Proofs act through their responses]\label{cfg:lem-responses}
+Let $\pi$ be a cut-free proof of a positive sequent with units $\Gamma
+\vdash C$ with atomic axioms, of series $\lb \pi \rb$.
+\begin{enumerate}
+\item $H_\pi$ is a response function with property (P).
+\item For every tree $t$ of $C$, with its leaves as labels, $Q_t \circ \lb
+  \pi \rb = \sigma \circ Q_T$ for a tree $T$ of the shape $H_\pi(t)$ and
+  the bijection $\sigma$ from the leaves of $T$ to those of $t$ that the
+  labels give.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Items~(1) and~(2) contain one half of
+Lemmas~\ref{cfg:lem-tensor-proofs} and~\ref{cfg:lem-promotion-proofs}.
+Conversely, property (P) is all that a proof needs.
+
+\begin{lemma}[Responses with templates come from proofs]\label{cfg:lem-reconstruction}
+For every positive sequent with units $\Gamma \vdash C$, every response
+function with property (P) is the response $H_\pi$ of a cut-free proof
+$\pi$ of $\Gamma \vdash C$ with atomic axioms.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The lemma is combinatorial, and its proof in
+Appendix~\ref{cfg:app-reconstruction} rebuilds the outer promotions: the
+answer $S$ to the conclusion with no copies at its outer exponentials is
+the skeleton; each copy at an outer exponential adds a decoration to $S$,
+chosen consistently up to the automorphisms of $S$; and the decorations
+form the response of a sequent whose conclusion has fewer nested
+exponentials, to which induction applies.
+
+The two lifts compare a uniform point with random forests. A
+\emph{forest} is a finite multiset of finite rooted trees whose nodes
+carry tags from a fixed countably infinite set; forests form a countable
+commutative monoid $\mathcal F$ under union, with the empty forest $0$.
+For a forest $f$ and a tag $a$, $[f]_a$ is the tree with a root tagged
+$a$ above the trees of $f$, and $|f|$ is the number of nodes of $f$. A
+\emph{law} is a probability distribution on $\mathcal F$ with finite
+support, and a \emph{count law} one on $\mathbb{N}$. For a set $\mathcal
+S$ of count laws, the laws \emph{generated} from $\mathcal S$ form the
+least set that contains the point masses and is closed under
+\emph{wrapping}, the law of $[F]_a$ for a random forest $F$ with a
+generated law, under \emph{coupled sums}, the law of $F_1 + F_2$ for
+every joint law of two random forests with generated laws, and under
+\emph{random repetition}, the law of $F_1 + \dots + F_N$ for independent
+random forests $F_i$ with one generated law and an independent $N$ with a
+law in $\mathcal S$.
+
+The count laws of the second lift are chosen once and for all. A
+\emph{chain} in $\mathbb{N}^r$, $r \ge 1$, is a sequence $0 = n^0 < n^1 <
+\dots < n^q$ for the coordinatewise order whose members span
+$\mathbb{Q}^r$. Order the pairs of a chain and an index $1 \le j \le q$ by
+the weight $r + q + \sum_{i, j'} n^{j'}_i$, and pairs of equal weight
+lexicographically by $r$, $q$, the coordinates of $n^1, \dots, n^q$, and
+$j$; each weight has finitely many pairs. Assign to the pairs, in this
+order, the odd primes in increasing order, write $\ell_j$ for the prime
+of the pair of the index $j$, and give the chain the \emph{row law}
+\begin{leftdisplay}
+&p_j := \frac{1 + \sqrt 2 + \sqrt{\ell_j}}{8 q \ell_j} \quad (1 \le j \le
+  q), \qquad p_0 := 1 - \textstyle\sum_{j = 1}^q p_j.
+\end{leftdisplay}
+So $0 < p_j < 1/(2q)$ for $j \ge 1$, as $1 + \sqrt 2 + \sqrt{\ell} < 4\ell$,
+and $p_0 > 1/2$. The \emph{chosen count laws} are the laws of the
+coordinates $N_1, \dots, N_r$ of $N := n^J$, for every chain, with $J$ of
+law $(p_j)_j$; the chain $0 < 1$ in $\mathbb{N}$ gets the prime $3$ and
+$N = 1$ with probability $(1 + \sqrt 2 + \sqrt 3)/24$.
+
+\begin{definition}[The forest and repetition lifts]\label{cfg:def-forest-lifts}
+Fix a focus $\foc$ and an accepted scalar $c = \lambda\emptyconf$, $0 <
+\lambda < \infty$. Let $(D_{\mathcal F}, \omega, \delta)$, with $H =
+\{\eta\}$, be the comonoid of Example~\ref{cfg:ex-lifts}(1) for the
+monoid $\mathcal F$. For a set $\mathcal G$ of laws, let
+$\Sigma_{\mathcal G}$ hold of a test $\varphi$ of $D_{\mathcal F}$ when
+$\foc(\varphi \circ \eta)$ and, if $\varphi \circ \eta = c$, there is a
+law $\nu$ in $\mathcal G$, which $\varphi$ \emph{reads}, with $\varphi
+\circ e_f = \nu(f) \, c$ for every forest $f$. The \emph{forest lift}
+$L_{\mathrm F}$ and the \emph{repetition lift} $L_{\mathrm R}$ are the
+comparison lifts of $(D_{\mathcal F}, \omega, \delta, H,
+\Sigma_{\mathcal G})$ for $\mathcal G$ the point masses and for $\mathcal
+G$ the laws generated from the chosen count laws.
+\end{definition}
+
+So only the tests of total $c$ are constrained, and the other accepted
+totals are free.
+
+\begin{proposition}[The forest and repetition lifts are lifts]\label{cfg:prop-forest-lifts}
+At every focus that accepts $c = \lambda\emptyconf$, $0 < \lambda <
+\infty$, and for every set $\mathcal G$ of laws that contains the point
+mass at $0$ and is closed under coupled sums, the comparison lift of
+$\Sigma_{\mathcal G}$ is a lift to \slack\ types. In particular
+$L_{\mathrm F}$ and $L_{\mathrm R}$ are lifts.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{theorem}[Two lifts for positive sequents]\label{cfg:thm-two-lifts}
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts $c =
+\lambda\emptyconf$ for some $0 < \lambda < \infty$, a positive sequent
+with units $\Gamma \vdash C$, and a morphism $h \colon \lb \Gamma \rb \to
+\lb C \rb$ of $\Kar(\Cfg)$. The following are equivalent:
+\begin{enumerate}
+\item $h$ is a uniform point of $\Gamma \vdash C$ for every lift;
+\item $h$ is a uniform point of $\Gamma \vdash C$ for the forest lift and
+  for the repetition lift;
+\item $h$ is the series of a cut-free proof of $\Gamma \vdash C$ with
+  atomic axioms in intuitionistic MELL with the rules of the unit;
+\item $h$ is the series of a proof of $\Gamma \vdash C$ in this calculus,
+  with cut.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{cfg:app-two-lifts}. The forest lift gives
+each tree $t$ of $C$ one labelled shape $H(t)$ of $\Gamma$ with $Q_t \circ
+h = \sigma \circ Q_T$, as the count lift does for ${!^d\alpha} \vdash
+\alpha^{\otimes m}$; this is a response function. The repetition lift
+gives it property (P): for a pattern and a chain, a test of $C$ built
+from the row law of the chain reads the answers to the pattern at the
+members of the chain, and the square roots in the row law force the
+sizes of these answers to be affine in the copy numbers, and the answers
+to follow a template. Lemma~\ref{cfg:lem-reconstruction} then gives a
+proof whose series has the same projections $Q_t$, and so is $h$. The
+theorem covers ${!!\alpha} \vdash {!\alpha}$, where the four lifts of
+Theorem~\ref{cfg:thm-four-lifts} suffice as well, and every ${!^d\alpha}
+\vdash {!^k\alpha}$, among them those with $d \ge 3$ and $k = 1$, where
+the four lifts do not (Theorem~\ref{cfg:thm-deeper}); and conclusions
+such as ${!(\alpha \tp {!\alpha})}$. Formulas with implication or the
+additives, and classical sequents, are outside its scope. Neither lift
+can be dropped.
+
+\begin{remark}[Both lifts are needed]\label{cfg:rem-both-lifts}
+At every focus that accepts $c$, let $s := {!\der_A} \colon {!!A} \to
+{!A}$ and $p := (1 + \sqrt 2 + \sqrt 3)/24$, with $w = \weak_A \circ
+\der_{!A}$ and the product of morphisms out of ${!!A}$ as before
+Remark~\ref{cfg:rem-count-sharp}. The series
+\begin{leftdisplay}
+&K := s \cdot \bigl((1 - p) \, \weak_{!A} + p \, w\bigr) = (1 - p) \,
+  P_{0,0} + p \, P_{0,1},\\
+&L := J_0 \circ w + \textstyle\sum_{n \ge 1} J_n \circ Q_n \circ s =
+  f_{1;0,0},
+\end{leftdisplay}
+with $P_{i,j}$ and $f_{j;k,l}$ as in Theorems~\ref{cfg:thm-four-lifts}
+and~\ref{cfg:thm-single-lifts}, are uniform points of ${!!\alpha} \vdash
+{!\alpha}$, $K$ for the repetition lift and $L$ for the forest lift. $K$
+is not one for the forest lift, nor $L$ for the repetition lift; so
+neither is the series of a proof.
+\end{remark}
+% status: by hand, proof in the paper
+
+Within the lifts generated as the repetition lift is, irrational means
+are needed.
+
+\begin{proposition}[Rational means do not suffice]\label{cfg:prop-rational-means}
+Let $\mathcal S$ be a set of count laws, and $L_{\mathcal S}$ the
+comparison lift of $\Sigma_{\mathcal G}$ for the laws $\mathcal G$
+generated from $\mathcal S$, at a focus that accepts $c =
+\lambda\emptyconf$, $0 < \lambda < \infty$. If some law in $\mathcal S$
+is not a point mass and has a rational mean, then the uniform points of
+${!!!\alpha} \vdash {!\alpha}$ for both $L_{\mathrm F}$ and $L_{\mathcal
+S}$ include continuum many that are the series of no proof.
+\end{proposition}
+% status: by hand, proof in the paper
+
+So together with the forest lift, a lift generated from a set of count
+laws can characterise every positive sequent with units only if each of
+these count laws that is not a point mass has an irrational mean; the
+chosen count laws have irrational means. The uniform points of the
+proposition choose, at each number of copies of the conclusion, between
+two proofs that discard two blocks of empty copies, of equal sizes in
+one and of unequal sizes with the same sum in the other; a rational mean
+lets two blocks of counts trade their sums without changing the law of
+any count
+(Appendix~\ref{cfg:app-rational-means}). Whether some other second lift
+with rational parameters suffices together with the forest lift is open.
+% reserved: single named lifts accepting N (check VCX pending)
+% reserved: the count lift with the repetition lift on every
+% !^d alpha |- !alpha, pending.
 
 % ---------------------------------------------------------------------------
 \subsection{The \intv\ and \tgt\ kinds}\label{cfg:closure-kinds}
@@ -1767,6 +2115,7 @@ each kind, every focus & MELL & the series of every proof is a uniform point, fo
 \slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & uniform for all lifts, or for four of them, exactly when the series of a proof (Theorem~\ref{cfg:thm-four-lifts})\\
 \slack; every focus of Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ & ${!!\alpha} \vdash {!\alpha}$, ${!^d\alpha} \vdash \alpha$ & one lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-one-lift})\\
 \slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!^d\alpha} \vdash {!\alpha}$, $d \ge 3$ & uniform points that are no proof for the four lifts, and for single grades with the tangent and six-grade lifts (Theorem~\ref{cfg:thm-deeper})\\
+\slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & positive sequents with units & uniform for all lifts, or for the forest and repetition lifts, exactly when the series of a proof (Theorem~\ref{cfg:thm-two-lifts})\\
 each kind; a focus with a scalar & ${\vdash} {?\alpha}$ & a uniform point and no proof, for every lift (Proposition~\ref{cfg:prop-no-points}(3))\\
 \intv, \tgt; every focus & ${!!\alpha} \vdash \alpha$ or $\alpha \vdash \alpha$ & for every lift, a uniform point that is no proof (Theorem~\ref{cfg:thm-closure-kinds})\\
 \intv, \tgt; the five convex foci & $\alpha \tp \alpha \vdash \alpha \tp \alpha$ & a convex combination of two proofs is uniform (Proposition~\ref{cfg:prop-convex})\\

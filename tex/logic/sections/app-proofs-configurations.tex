@@ -1346,6 +1346,70 @@ Finally, with both rules, the induction needs both maps, which proves
 Theorem~\ref{cfg:thm-sound-closure}(4). \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-unit-proofs}}\label{cfg:app-unit-proofs}
+% ---------------------------------------------------------------------------
+
+(1) In a symmetric monoidal category the tensor of two commutative
+comonoids, with the tensor of the counits and the tensor of the
+comultiplications followed by the symmetry that exchanges the two middle
+factors, is a commutative comonoid; by induction, so is the tensor of
+${!\Psi_1}, \dots, {!\Psi_n}$, with the counit $\weak \otimes \dots
+\otimes \weak$ and the comultiplication of the statement. Its $k$-fold
+comultiplication, defined as before Theorem~\ref{copying:thm-lafont} by
+$\delta^{(0)} := \omega$ and $\delta^{(k + 1)} := (\delta^{(k)} \otimes
+\mathrm{id}) \circ \delta$, is $\weak^{\otimes n} = \bigotimes_s
+\dup^{(0)}$ for $k = 0$, and by induction, as the symmetries are natural,
+$(\delta^{(k)} \otimes \mathrm{id}) \circ \delta$ applies $(\dup^{(k)}
+\otimes \mathrm{id}) \circ \dup = \dup^{(k + 1)}$ to each factor and then
+reorders the copies.
+
+Let $g := {!f} \circ m^{(n)} \circ (\dig \otimes \dots \otimes \dig)$. By
+Corollary~\ref{cfg:cor-free-exponential}, $\dig = \mathrm{id}^\sharp$, $m
+= (\der \otimes \der)^\sharp$, $m_I = \mathrm{id}_I^\sharp$ and ${!f} =
+(f \circ \der)^\sharp$ are morphisms of comonoids, from $({!\Psi},
+\weak, \dup)$, from the tensor of two such comonoids, from the unit
+comonoid and from $({!\Psi'}, \weak, \dup)$; tensors and composites of
+morphisms of comonoids are morphisms of comonoids between the tensor
+comonoids, so $m^{(n)}$ is one by induction, and so is $g$, from the
+comonoid of the context. Moreover $\der \circ {!f} = f \circ \der$, $\der
+\circ \dig = \mathrm{id}$, $\der \circ m = \der \otimes \der$ and $\der
+\circ m_I = \mathrm{id}_I$, so $\der \circ m^{(n)} = \der^{\otimes n}$
+by induction, and
+\begin{leftdisplay}
+&\der \circ g = f \circ \der \circ m^{(n)} \circ \dig^{\otimes n} = f
+  \circ (\der \circ \dig)^{\otimes n} = f.
+\end{leftdisplay}
+By the uniqueness of the morphism of comonoids over $f$, $g = f^\sharp$.
+
+(2) \Slack\ types form a $*$-autonomous category with $\ctp$ and
+$\cunitp$, the forgetful functor to $\Kar(\Cfg)$ is faithful and strict
+symmetric monoidal (Proposition~\ref{cfg:prop-slack}(1)), and the lift
+is a linear exponential comonad that this functor carries to the free
+exponential (Proposition~\ref{cfg:prop-rigid}(1)); so $\der$, $\weak$,
+$\dup$, $\dig$, $m$ and $m_I$ are maps, ${!}$ sends maps to maps, and
+the unitors and symmetries are maps whose series are identities and
+symmetries. By induction on a proof of $\Gamma \vdash C$, its series,
+read rule by rule as in the statement, is a map $\lb \Gamma \rb \to \lb
+C \rb$ in every interpretation, with the renamings of packed symbols of
+Definition~\ref{cfg:def-lifts} left implicit. An axiom gives an
+identity, exchange a symmetry, and cut $g \circ (\mathrm{id} \otimes f)$
+for the series $f$ of $\Gamma \vdash X$ and $g$ of $\Delta, X \vdash C$,
+a composite of maps. The objects of $\Gamma, X_1 \tp X_2$ and of
+$\Gamma, X_1, X_2$ are the same tensor, and so are the types, as the
+forgetful functor is strict; and $\lb \Gamma, \unitp \rb = \lb \Gamma
+\rb \otimes (I, \emptyconf)$ is $\lb \Gamma \rb$, with the unitor, a
+map, between the types: so the left rules keep the series. The right
+rule of the unit gives the point $\emptyconf$ of $\cunitp$, which is
+$\mathrm{id}_{\cunitp}$; that of $\tp$ gives the tensor of two maps.
+Dereliction, weakening and contraction compose with the maps $\der$,
+$\weak$ and $\dup$, tensored with identities; and promotion gives
+$f^\sharp = {!f} \circ m^{(n)} \circ \dig^{\otimes n}$, a composite of
+maps by~(1). Each clause is a formula in $\Kar(\Cfg)$ that names no
+type, so the series is the same in every interpretation, at every focus
+and for every lift. These are the clauses of the interpretation of
+Appendix~\ref{cfg:app-sound}, with the unit added. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{cfg:prop-comparison}}\label{cfg:app-comparison}
 % ---------------------------------------------------------------------------
 
@@ -2358,6 +2422,1229 @@ By~($\ast\ast$), $L_2 \circ f_3 \circ R^\sharp$ and $L_3 \circ f_3 \circ
 R^\sharp$, for the trees $(\ell^2, E_1, E_1)$ and $(\ell^3, E_1, E_2)$,
 are $p_0$ and $p_1$, and the test $c \cdot \frac12 (L_2 + L_3)$ of
 ${!A_c}$ rejects $f_3$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-formula-trees}}
+% ---------------------------------------------------------------------------
+
+(1) By induction on $X$, with countable sums distributing over
+composition and tensor (Theorem~\ref{copying:thm-cfg}), as for the trees
+of depth $j$ (Appendix~\ref{cfg:app-merging}). An atom and $\unitp$ have
+one tree each, with $J_T = Q_T = \mathrm{id}$; at $X_1 \tp X_2$ the sum is
+the tensor of the sums for $X_1$ and $X_2$; at ${!X'}$, by
+Lemma~\ref{cfg:lem-merging},
+\begin{leftdisplay}
+&\textstyle\sum_T J_T \circ Q_T = \sum_k J_k \circ \bigl(\bigotimes_{i \le
+  k} \sum_{T_i} J_{T_i} \circ Q_{T_i}\bigr) \circ Q_k = \sum_k J_k \circ
+  Q_k = \mathrm{id};
+\end{leftdisplay}
+and a list of formulas is their tensor. Likewise $Q_\diamond \circ
+\emptyconf = \emptyconf$, and at a list $(\bigotimes_i Q_{T_i}) \circ Q_k
+\circ v^! = \bigotimes_i (Q_{T_i} \circ v)$ for the point $v := X'[u]$, as
+$Q_k \circ v^! = v^{\otimes k}$ (Appendix~\ref{cfg:app-merging}).
+Reorderings act as for the trees of depth $j$, as $J_k$ and $Q_k$ are
+invariant under the symmetries.
+
+(2) By induction on $X$; at a pair, $Q_T \circ J_{T'}$ is the tensor of
+$Q_{T_1} \circ J_{T'_1}$ and $Q_{T_2} \circ J_{T'_2}$. At ${!X'}$, let $T
+= (T_1, \dots, T_k)$ and $T' = (T'_1, \dots, T'_{k'})$. Then $Q_T \circ
+J_{T'} = (\bigotimes_i Q_{T_i}) \circ Q_k \circ J_{k'} \circ
+(\bigotimes_j J_{T'_j})$ is $\zs$ for $k \ne k'$, and for $k = k'$ it is
+$\frac{1}{k!} \sum_\tau (\bigotimes_i Q_{T_i}) \circ \tau \circ
+(\bigotimes_j J_{T'_j})$, over the symmetries $\tau$ of the $k$ factors;
+the term of $\tau$ is, up to a symmetry, the tensor of the $Q_{T_i}
+\circ J_{T'_j}$ over the pairs $(i, j)$ that $\tau$ matches, which is
+$\zs$ unless each such pair has one shape. If $T$ and $T'$ have
+different shapes, no bijection matches their children by shapes, and
+every term is $\zs$. The same computation, keeping the term of the
+identity, gives $Q_T \circ J_T \ge \frac1a \, \mathrm{id}$ for some
+integer $a \ge 1$, so $Q_T \circ J_T \ne \zs$.
+
+(3) As the comultiplication is coassociative and counital,
+$(\dup^{(k_1)} \otimes \dots \otimes \dup^{(k_p)}) \circ \dup^{(p)} =
+\dup^{(k_1 + \dots + k_p)}$, with $\dup^{(0)} = \weak$; compose with
+$\der^{\otimes (k_1 + \dots + k_p)}$. As $f^\sharp$ is a morphism of
+comonoids with $\der \circ f^\sharp = f$, $Q_k \circ f^\sharp =
+\der^{\otimes k} \circ (f^\sharp)^{\otimes k} \circ \delta^{(k)} =
+f^{\otimes k} \circ \delta^{(k)}$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-responses}}
+% ---------------------------------------------------------------------------
+
+(2) By induction on $\pi$, with the series of
+Lemma~\ref{cfg:lem-unit-proofs}(2) and Lemma~\ref{cfg:lem-formula-trees},
+as in the proof of Lemma~\ref{cfg:lem-tensor-proofs}. An axiom and the
+right rule of the unit are immediate, $Q_\diamond$ and $Q$ of the empty
+family being identities. The right rule of $\tp$ gives $Q_{\langle t_1,
+t_2 \rangle} \circ (f \otimes g) = (Q_{t_1} \circ f) \otimes (Q_{t_2}
+\circ g)$. The left rules keep the series, $Q$ of a pair is the tensor
+and $Q_\diamond$ the identity; exchange permutes the factors. For
+dereliction, weakening and contraction, $Q_{(e)} = Q_e \circ \der$,
+$Q_{()} = \weak$, and $(Q_a \otimes Q_b) \circ \dup = Q_{a + b}$ merges
+two lists (Lemma~\ref{cfg:lem-formula-trees}(3)). For promotion, with
+$t = (t_1, \dots, t_m)$ and the series $f$ of the premise,
+\begin{leftdisplay}
+&Q_t \circ f^\sharp = \textstyle(\bigotimes_c Q_{t_c}) \circ f^{\otimes
+  m} \circ \delta^{(m)} = (\bigotimes_c \sigma_c \circ Q_{T_c}) \circ
+  \delta^{(m)},
+\end{leftdisplay}
+where $T_c$ has the shape of the answer of the premise to $t_c$; the part
+of $T_c$ at ${!X_s}$ is a list $(T_{c,s,1}, \dots, T_{c,s,k_{c,s}})$, and
+as $\delta^{(m)}$ applies $\dup^{(m)}$ to each ${!X_s}$ and reorders the
+copies (Lemma~\ref{cfg:lem-unit-proofs}(1)),
+Lemma~\ref{cfg:lem-formula-trees}(3) turns $(\bigotimes_c
+Q_{k_{c,s}}) \circ \dup^{(m)}$ into $Q_{\sum_c k_{c,s}}$: up to a
+symmetry, $Q_t \circ f^\sharp$ is $Q_T$ for the family $T$ whose part at
+${!X_s}$ lists all the $T_{c,s,i}$, of the shape $H_\pi(t)$. In each case
+the labels give $\sigma$.
+
+(1) By induction on $\pi$, $H_\pi$ commutes with every relabelling, and an
+axiom joins leaves of one atom; so $H_\pi$ is a response function, and
+its values at labelled shapes with repeated labels are those of the
+extension. For (P), let $t(n)$ be a pattern in the conclusion. An axiom
+and the right rule of the unit answer a constant; the right rule of $\tp$
+puts two templates side by side; the left rules, exchange, dereliction
+and weakening rearrange the skeleton, or add a list with one child or an
+empty list, and keep the decorations; contraction merges two list nodes
+and adds their decorations. For promotion, let $t(n)$ have the individual
+children $s_1(n), \dots, s_a(n)$ and the blocks $(l_1, E_1), \dots, (l_b,
+E_b)$. By induction, $n \mapsto H'(s_c(n))$, for the response $H'$ of the
+premise, is a template $(S_c, C^c)$; let $v_{c,s}$ be the list node of
+$S_c$ at ${!X_s}$, and $F_{i,s}$ the children of the part of $H'(E_i)$
+at ${!X_s}$. Then $H_\pi(t(n))$ has at ${!X_s}$ the list whose children
+are those of the $v_{c,s}$ in the values $S_c$ takes, and $n_{l_i}$ copies
+of $F_{i,s}$ for each $i$: the value of the template whose skeleton has
+at ${!X_s}$ a list node with the children of all the $v_{c,s}$, with their
+subtrees and decorations, and the decoration $\sum_c C^c_{v_{c,s}, l} +
+\sum_{l_i = l} F_{i,s}$ for the variable $l$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Codes and forest templates}\label{cfg:app-forest-templates}
+% ---------------------------------------------------------------------------
+
+Labelled shapes are coded by forests. Fix an injection of the labels and
+of five further symbols $\diamond$, $\otimes$, $\mathrm L$, $\mathrm R$ and
+${!}$ into the tags. The \emph{code} $\ulcorner C \urcorner$ of a labelled
+shape $C$ of a formula is the tree $[0]_i$ for a leaf with the label $i$,
+$[0]_\diamond$ for $\diamond$, $[[\ulcorner C_1 \urcorner]_{\mathrm L} +
+[\ulcorner C_2 \urcorner]_{\mathrm R}]_\otimes$ for $\langle C_1, C_2
+\rangle$, and $[\ulcorner C_1 \urcorner + \dots + \ulcorner C_k
+\urcorner]_!$ for a list with the children $C_1, \dots, C_k$. A list of
+formulas $X_1, \dots, X_m$ is read as the formula $X_1 \tp (X_2 \tp
+(\dots \tp X_m))$, or $\unitp$, whose labelled shapes are those of the
+list up to the pairs at the top. Codes are forests with one tree, and
+distinct labelled shapes of a formula have distinct codes.
+
+A \emph{forest template} in the variables $z = (z_1, \dots, z_L)$ is an
+expression
+\begin{leftdisplay}
+&\textstyle\Phi(z) = \sum_{j \le k} [\Phi_j(z)]_{a_j} + \sum_l z_l \cdot
+  D_l,
+\end{leftdisplay}
+with $k \ge 0$, forest templates $\Phi_j$, tags $a_j$ and forests $D_l$;
+at $z \in \mathbb{N}^L$ it gives a forest. Its size is affine, $|\Phi(z)| =
+a_\Phi + \sum_l b_{\Phi, l} \, z_l$, with $a_\Phi = |\Phi(0)| \ge k$ and
+$b_{\Phi, l}$ the sum of $|D|$ over the forests $D$ attached to $z_l$ in
+$\Phi$ and in its subtemplates. Two forest templates are
+\emph{isomorphic} when they have the same forests $D_l$ and a bijection
+of their terms $[\Phi_j]_{a_j}$ keeps the tags and matches isomorphic
+subtemplates; isomorphic forest templates have the same values.
+Replacing each variable by one of $n_1, \dots, n_r$ gives a forest
+template in these, and so does an offset $\Phi_\rho(n) := \Phi(n +
+\rho)$, whose terms $\rho_l \cdot D_l$ become fixed trees. A template
+$(S, C)$ of a formula gives the forest template that codes its values:
+the code of $S$, with $\sum_l n_l \cdot \ulcorner C_{v, l} \urcorner$
+added below the root of the code of each list node $v$. Isomorphic
+templates, those related by a reordering $\varphi$ of their skeletons
+with $C'_{\varphi(v), l} = C_{v, l}$, give isomorphic forest templates,
+and conversely.
+
+\begin{lemma}[Forest templates]\label{cfg:lem-forest-templates}
+Let $\Phi$ and $\Phi'$ be forest templates in $r$ variables.
+\begin{enumerate}
+\item \emph{Decoding.} Let $|\Phi(0)|, |\Phi'(0)| \le a$ and $b_{\Phi,
+  l}, b_{\Phi', l} \le b_l$, let $B > \max(a, b_1, \dots, b_r)$, and let
+  $L_B := (B, B^2, \dots, B^r)$. If $\Phi(L_B) = \Phi'(L_B)$, then $\Phi$
+  and $\Phi'$ are isomorphic.
+\item If $\Phi(n) = \Phi'(n)$ for every $n \ge \rho$, coordinatewise,
+  then $\Phi$ and $\Phi'$ are isomorphic; so are forest templates with
+  the same values, and templates with the same values.
+\item For pairwise non-isomorphic $\Phi_1, \dots, \Phi_s$ and $\rho \in
+  \mathbb{N}^r$ there is $L_0$ such that the $\Phi_i(L^\bullet + \rho)$,
+  where $L^\bullet := (L, L^2, \dots, L^r)$, are pairwise distinct for
+  every integer $L \ge L_0$; and if some forest $D_l$ of $\Phi$ or of its
+  subtemplates is not $0$, then $\Phi(L^\bullet + \rho)$ has at least
+  $L$ nodes.
+\item \emph{Typing.} If $\Phi(n)$ is the code of a labelled shape $e(n)$
+  of a formula $X$ for every $n \in \mathbb{N}^r$, then $n \mapsto e(n)$
+  is a template.
+\item \emph{Residues.} Let $M \ge 2$ and $q(n) = a + \sum_l b_l n_l$ with
+  integers $a$ and $b_l$. If the remainder of $q(\rho)$ modulo $M$ lies
+  in $[0, M/2)$ for every $\rho \in \{0, \dots, M - 1\}^r$, then $M$
+  divides every $b_l$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By induction on $|\Phi(0)| + |\Phi'(0)|$. Write $\Phi = \sum_{j \le k}
+[\Phi_j]_{a_j} + \sum_l n_l \cdot D_l$, and $\Phi'$ likewise with primes.
+A tree $\tau$ occurs in $\Phi(L_B)$ with the multiplicity $f_\tau + \sum_l
+B^l m_{\tau, l}$, where $f_\tau \le k \le a < B$ counts the $j$ with
+$[\Phi_j(L_B)]_{a_j} = \tau$ and $m_{\tau, l} \le |D_l| \le b_l < B$ is
+the multiplicity of $\tau$ in $D_l$. These are the digits of the
+multiplicity in base $B$, and the same holds for $\Phi'$. So $D_l = D'_l$
+for every $l$, and a bijection $\beta$ of the terms keeps the tags and has
+$\Phi_j(L_B) = \Phi'_{\beta(j)}(L_B)$; the subtemplates satisfy the same
+bounds, with a smaller sum of sizes at $0$, so $\Phi_j$ and
+$\Phi'_{\beta(j)}$ are isomorphic by induction.
+
+(2) Two affine functions that agree at $\rho$ and at the $\rho + e_l$
+agree everywhere, so the sizes have the same coefficients; take $B$
+above them and above every $\rho_l$, so that $L_B \ge \rho$, and
+apply~(1). Templates go through their forest templates.
+
+(3) The offsets $(\Phi_i)_\rho$ are pairwise non-isomorphic by~(2),
+and~(1), with $B = L$ above their bounds, separates their values at
+$L^\bullet$. If $D_l \ne 0$, the value at $L^\bullet + \rho$ has at least
+$L^l \ge L$ copies of the trees of $D_l$.
+
+(4) As $\Phi(n)$ has one tree for every $n$, $\Phi$ has one term
+$[\Phi_1]_a$ and no forest $D_l \ne 0$, and $a$ is the tag of the roots of
+the codes. If the root is a leaf or $\diamond$, $\Phi_1$ has only the
+value $0$, so no terms and no forests but $0$. At $\otimes$ the values of
+$\Phi_1$ have two trees, tagged $\mathrm L$ and $\mathrm R$, so $\Phi_1$
+has two terms and no forests, and below $\mathrm L$ and $\mathrm R$ one
+term each. At ${!}$ the terms of $\Phi_1$ have codes of labelled shapes
+of the body $X'$ as values, and so have the trees of its forests $D_l$,
+which are children at $n = e_l$. By induction on $X$, the terms below a
+${!}$ give templates of $X'$, the forests $D_l$ decorations, and these
+assemble into a template of $X$ whose values are the $e(n)$.
+
+(5) Fix $l$, and let $\rho_{l'} := 0$ for $l' \ne l$. The remainders of $a
++ b_l x$, $x \in \mathbb{Z}/M$, form a coset of the subgroup generated by
+$b_l$, which is $g\mathbb{Z}/M\mathbb{Z}$ with $g := \gcd(b_l, M)$. If $M
+\nmid b_l$, then $g \le M/2$; the least element $a'$ of the coset has $0
+\le a' < g$, and the coset also contains $a' + M - g \in [M/2, M)$, a
+contradiction.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-reconstruction}}\label{cfg:app-reconstruction}
+% ---------------------------------------------------------------------------
+
+Fix $\Gamma \vdash C$ and a response function $H$ with property (P). The
+proof is by induction on the largest number $d(C)$ of nested
+exponentials in $C$, for all $\Gamma$ at once. Templates are taken up to
+isomorphism, which keeps their values
+(Appendix~\ref{cfg:app-forest-templates}).
+
+\emph{Slots and experiments.} Write $C$ as a tensor, in its bracketing,
+of its \emph{slots}: atoms, units and exponentials ${!C_1}, \dots,
+{!C_p}$ that lie in no exponential. A labelled shape $t$ of $C$ is given
+by the labels at its atom slots and, for each exponential slot $i$, the
+multiset $t_i$ of the labelled shapes of $C_i$ at its children. Fix
+pairwise distinct \emph{fixed labels}, one for each atom slot, and let
+$t_\emptyset$ have them and no children at the exponential slots. An
+\emph{experiment} is a pair $a = (i, E)$ of an exponential slot $i$ and a
+labelled shape $E$ of $C_i$; for experiments $a_1, \dots, a_k$ and $n \in
+\mathbb{N}^k$, $t_\emptyset + \sum_j n_j a_j$ adds $n_j$ copies of $E_j$
+at the slot $i_j$. It is the value of a pattern with the blocks $(j,
+E_j)$, so $n \mapsto H(t_\emptyset + \sum_j n_j a_j)$ is a template, by
+(P).
+
+\emph{The skeleton.} Let $S$ be a labelled tree of the shape
+$H(t_\emptyset)$, $V$ its set of list nodes, $X_v$ the formula with
+${!X_v}$ at $v \in V$, and $G$ the finite group of the reorderings of $S$
+onto itself. $G$ acts on the families $C = (C_v)_{v \in V}$ of finite
+multisets $C_v$ of labelled shapes of $X_v$ by $(\varphi \cdot
+C)_{\varphi(v)} := C_v$. A tuple $(C(a_1), \dots, C(a_k))$ of such families
+\emph{represents} $(a_1, \dots, a_k)$ when $(S, (C_v(a_j))_{v, j})$ is a
+template of $n \mapsto H(t_\emptyset + \sum_j n_j a_j)$.
+
+(a) \emph{Every finite list of experiments is represented, and the tuples
+that represent it form one orbit of $G$.} By (P) there is a template,
+whose skeleton has the value $H(t_\emptyset)$ at $0$, so it may be taken
+to be $S$; $\varphi \cdot C$ represents the list when $C$ does; and two
+representing tuples give templates with the same values, which are
+isomorphic (Lemma~\ref{cfg:lem-forest-templates}(2)), by an element of
+$G$.
+
+(b) \emph{If $a = (i, E)$, with $E$ fully labelled by labels that are not
+fixed, is represented by $C(a)$, then the multisets $C_v(a)$ carry
+exactly the labels of $E$, each once, at copies of occurrences of the
+same atoms as in $E$.} By the value at $1$, $H(t_\emptyset + a)$ is $S$
+with $C(a)$ added, and $S$ carries the fixed labels.
+
+\emph{A consistent choice.} Let $U$ be a countable set of experiments
+whose members with leaves are fully labelled, pairwise without common
+labels and without fixed labels, with infinitely many relabellings of
+every experiment with leaves, and that contains every experiment without
+leaves exactly once.
+
+(c) \emph{There is a map $a \mapsto C(a)$ on $U$ such that every finite
+list of distinct members of $U$ is represented by their families.}
+Enumerate $U = \{u_1, u_2, \dots\}$, and let $\mathcal D_k$ be the set of
+the tuples that represent $(u_1, \dots, u_k)$, a nonempty finite orbit of
+$G$ by~(a). Setting the last variable to $0$ shows that dropping the last
+member maps $\mathcal D_{k + 1}$ into $\mathcal D_k$, compatibly with
+$G$, hence onto $\mathcal D_k$. Choose $d_1 \in \mathcal D_1$ and $d_{k +
+1} \in \mathcal D_{k + 1}$ above $d_k$, and let $C(u_k)$ be the last
+member of $d_k$. A finite list of distinct members of $U$ lies in some
+$(u_1, \dots, u_k)$, up to order, and setting the other variables to $0$
+shows that the members of $d_k$ represent it.
+
+\emph{Witnesses.} Let $K$ be the subgroup of the $\varphi \in G$ with
+$\varphi \cdot C(a) = C(a)$ for all $a \in U$. For each $\varphi \in G
+\setminus K$ choose $w_\varphi \in U$ with $\varphi \cdot C(w_\varphi)
+\ne C(w_\varphi)$, and let $w_1, \dots, w_k$ be these witnesses; then
+$K$ is the set of the $\varphi \in G$ that fix $C(w_1), \dots, C(w_k)$.
+
+(d) \emph{If $a, a' \in U$ have leaves, are not witnesses, and $a' =
+\kappa \cdot a$ for a bijection $\kappa$ of the labels, then $C(a') =
+\kappa \cdot C(a)$.} Suppose first $a \ne a'$, and let $\sigma$ exchange
+each label $\lambda$ of $a$ with $\kappa(\lambda)$ and fix the other
+labels. With $t(x, y, y') := t_\emptyset + \sum_j x_j w_j + y \cdot a +
+y' \cdot a'$, $\sigma$ fixes the fixed labels and those of the witnesses,
+and $\sigma \cdot t(x, y, y') = t(x, y', y)$; so $H(t(x, y', y)) = \sigma
+\cdot H(t(x, y, y'))$. By~(c) and~(b), the left side is the value at $(x,
+y, y')$ of the template on $S$ with the families $C(w_j)$, then $C(a')$
+for $y$ and $C(a)$ for $y'$, and the right side that of the template with
+the $C(w_j)$, $\kappa \cdot C(a)$ for $y$ and $\kappa^{-1} \cdot C(a')$
+for $y'$. These templates are isomorphic: some $\varphi \in G$ fixes
+every $C(w_j)$, so lies in $K$, and has $\varphi \cdot C(a') = \kappa
+\cdot C(a)$; so $C(a') = \kappa \cdot C(a)$. If $a' = a$, choose $a'' \in
+U$, neither $a$ nor a witness, with $a'' = \mu \cdot a$; then $C(a'') =
+\mu \cdot C(a)$, and $C(a) = \kappa\mu^{-1} \cdot C(a'') = \kappa \cdot
+C(a)$.
+
+For an experiment $b$ that has leaves and is fully labelled, let $C^*(b)
+:= \kappa \cdot C(a)$ for any $a \in U$ that is not a witness and any
+$\kappa$ injective on the labels of $a$ with $b = \kappa \cdot a$, and
+for $b$ without leaves let $C^*(b) := C(b)$. By~(d) this does not depend
+on the choices, as $C(a)$ carries only labels of $a$ by~(b); so $C^*(\kappa
+\cdot b) = \kappa \cdot C^*(b)$ for every $\kappa$ injective on the
+labels of $b$, and every element of $K$ fixes every $C^*(b)$, as
+reorderings commute with relabellings.
+
+(e) \emph{If $t$ is fully labelled, with the fixed labels at its atom
+slots and the children $T_{i, c}$ at the slot $i$, then $H(t)$ is $S$ with
+$\sum_{i, c} C^*_v(i, T_{i, c})$ added at each $v \in V$.} Replace each
+child with leaves by its own member $a_{i, c}$ of $U$ of the same shape,
+not a witness, and keep the children without leaves, $m_e$ copies of each
+$e \in U$. By~(c), at the counts $1$ and $m_e$, $H(t')$ is $S$ with $\sum
+C(a_{i, c}) + \sum m_e \, C(e)$ added, for $t' := t_\emptyset + \sum
+a_{i, c} + \sum m_e \, e$. The map $\kappa$ that sends the labels of
+$a_{i, c}$ to those of $T_{i, c}$ and fixes the others is injective, and
+$\kappa \cdot t' = t$; so $H(t) = \kappa \cdot H(t')$, and $\kappa \cdot
+C(a_{i, c}) = C^*(i, T_{i, c})$.
+
+\emph{The induced responses.} For an exponential slot $i$, let $Z$ be the
+list of the ${!X_v}$, $v \in V$, in a fixed order, and, for a fully
+labelled shape $T$ of $C_i$, let $H_i(T)$ be the family whose part at
+${!X_v}$ is the list with the children $C^*_v(i, T)$. By~(b) and
+$C^*(\kappa \cdot b) = \kappa \cdot C^*(b)$, $H_i$ is a response function
+of $Z \vdash C_i$; its extension sends $T = \kappa \cdot \tilde T$, with
+$\tilde T$ fully labelled, to the family of the lists with the children
+$\kappa \cdot C^*_v(i, \tilde T)$.
+
+(f) \emph{$H_i$ has property (P).} Let $T(n)$ be a pattern in $C_i$, and
+$L(n)$ the family of the multisets $L_v(n) := \kappa \cdot C^*_v(i,
+\tilde T(n))$, for $T(n) = \kappa \cdot \tilde T(n)$ with $\tilde T(n)$
+fully labelled. Let $D \ge 1$ bound the numbers of children of the nodes
+of $S$ and of trees of the $C_v(w_j)$, $B \ge 2D + 2$ and $M := B^{k +
+1}$. Let $t_M(n)$ be the pattern in $C$ with the fixed labels, $B^j$
+individual copies of $w_j$ at its slot for each $j$, and $M$ individual
+copies of $T(n)$ at the slot $i$; by (P), $n \mapsto X(n) := H(t_M(n))$ is
+a template $\mathcal T$. Then
+\begin{leftdisplay}
+&\text{(1)} \quad X(n) \text{ is } S \text{ with } \textstyle\sum_j B^j
+  \, C_v(w_j) + M \, L_v(n) \text{ added at each } v \in V.
+\end{leftdisplay}
+Indeed, if $T(n)$ has leaves, choose $a \in U$, not a witness, with $a =
+\mu \cdot (i, \tilde T(n))$; by~(c), at the counts $B, \dots, B^k$ and
+$M$, $H(t_\emptyset + \sum_j B^j w_j + M a)$ is $S$ with $\sum_j B^j
+C(w_j) + M \, C(a)$ added; the map $\kappa\mu^{-1}$ on the labels of $a$,
+the identity elsewhere, sends this argument to $t_M(n)$, fixes the labels
+of $S$ and of the $C(w_j)$, and sends $C(a)$ to $L(n)$. If $T(n)$ has no
+leaves, $(i, T(n))$ is in $U$, and the same holds with the list of the
+witnesses and $(i, T(n))$, or with the count $B^j + M$ if $(i, T(n)) =
+w_j$. At a list node $u$ of $S$, a labelled shape $\sigma$ thus occurs
+among the children in $X(n)$ with the multiplicity $M \ell_\sigma +
+r_\sigma$, where $\ell_\sigma$ is its multiplicity in $L_u(n)$, $r_\sigma
+:= f_\sigma + \sum_j B^j m_{\sigma, j}$, $f_\sigma \le D$ counts the
+children of $u$ in $S$ whose subtree, with the added decorations, has the
+shape $\sigma$, and $m_{\sigma, j} \le D$ is the multiplicity of $\sigma$
+in $C_u(w_j)$. As $B - 1 > 2D$,
+\begin{leftdisplay}
+&\text{(2)} \quad \textstyle\sum_\sigma r_\sigma \le D (1 + B + \dots +
+  B^k) < D M / (B - 1) < M/2.
+\end{leftdisplay}
+
+\emph{Claim A.} There are a tree $\mathcal P$ of positions, with the tags
+of $S$, and, at each list position $p$, multisets $\mathcal W_{p, j}$ of
+labelled shapes and a template $\mathcal L_p$ of multisets (fixed
+templates, and $n_l$ copies of fixed labelled shapes) such that, for
+every $n$, a reordering $\psi_n \colon \mathcal P \to S$ carries the
+$\mathcal W_{\cdot, j}$ to $C(w_j)$ and $\mathcal L(n)$ to $L(n)$. Each
+position $p$ carries a template $\mathcal T_p$, a subtemplate of
+$\mathcal T$ or a constant one, such that, for every $n$, $\mathcal
+T_p(n)$ is the subtree of $X(n)$, with its decorations, at some node of
+$S$ (Inv); the root carries $\mathcal T$, by~(1). At pairs follow the
+two members; atoms and units end. At a list position $p$:
+\begin{itemize}
+\item group the children of the root of $\mathcal T_p$ into
+  \emph{classes} $\tau$: its fixed subtemplates up to isomorphism, and
+  the labelled shapes of its decorations, each identified with its
+  constant template; a class has the multiplicity $q_\tau(n) = a_\tau +
+  \sum_l b_{\tau, l} \, n_l$, with $b_{\tau, l} = 0$ unless $\tau$ is
+  constant;
+\item take $L_0$ as in Lemma~\ref{cfg:lem-forest-templates}(3) for these
+  classes and every $\rho \in \{0, \dots, M - 1\}^r$, and above the sizes
+  of the trees of the $C_v(w_j)$. For every multiple $L \ge L_0$ of $M$,
+  $n := L^\bullet + \rho$ is $\rho$ modulo $M$, the classes have pairwise
+  distinct values at $n$, and by (Inv) and~(2) the multiplicity
+  $q_\tau(n)$ of $\tau(n)$ at a node $u$ of $S$ has a remainder below
+  $M/2$ modulo $M$; by Lemma~\ref{cfg:lem-forest-templates}(5), $M$
+  divides every $b_{\tau, l}$;
+\item let $\rho^*_\tau$ be the remainder of $a_\tau$ modulo $M$ and
+  $\ell_\tau(n) := \lfloor a_\tau / M \rfloor + \sum_l (b_{\tau, l} / M)
+  \, n_l$, so that $q_\tau(n) = M \ell_\tau(n) + \rho^*_\tau$ for all
+  $n$; at a separated $n$, $\rho^*_\tau$ is the remainder $r_{\tau(n)}$ at
+  $u$, with digits $f_\tau, m_{\tau, 1}, \dots, m_{\tau, k}$ in base $B$;
+  summing over the classes, $\sum_\tau f_\tau \le D$, $\sum_\tau m_{\tau,
+  j} \le D$ and $\sum_\tau \rho^*_\tau < M/2$, and $m_{\tau, j} = 0$ for
+  a class that is not constant, whose values at separated $n$ are larger
+  than the trees of $C_u(w_j)$;
+\item for every $n$, at the node $u$ of (Inv), $\sigma$ occurs among the
+  children with the multiplicity $\sum_{\tau(n) = \sigma} q_\tau(n) = M
+  \sum \ell_\tau(n) + \sum \rho^*_\tau$; as this and $M \ell_\sigma +
+  r_\sigma$ have remainders below $M/2$, $\ell_\sigma = \sum_{\tau(n) =
+  \sigma} \ell_\tau(n)$ and $r_\sigma = \sum \rho^*_\tau$, and, the digit
+  sums being below $B$, $f_\sigma = \sum f_\tau$ and $m_{\sigma, j} = \sum
+  m_{\tau, j}$. So $L_u(n) = \sum_\tau \ell_\tau(n) \cdot \tau(n)$,
+  $C_u(w_j) = \sum_\tau m_{\tau, j} \cdot \tau$, and the children of $u$
+  in $S$, with their decorations, are $\sum_\tau f_\tau \cdot \tau(n)$;
+\item let $\mathcal L_p := \sum_\tau \lfloor a_\tau / M \rfloor \cdot
+  \tau + \sum_l n_l \sum_\tau (b_{\tau, l} / M) \cdot \tau$ and $\mathcal
+  W_{p, j} := \sum_\tau m_{\tau, j} \cdot \tau$, and give $p$ the classes
+  $\tau$ as children, each $f_\tau$ times; they satisfy (Inv), by the
+  previous item, and the recursion ends, as their values at $0$ are
+  proper subtrees;
+\item build $\psi_n$ from the root, matching the children of each
+  position $p$ with those of $\psi_n(p)$ by their values, as the item
+  before the previous one allows.
+\end{itemize}
+
+\emph{Claim B.} $L(n) = \psi_0 \cdot \mathcal L(n)$ for every $n$. Indeed
+$\varphi := \psi_0 \psi_n^{-1} \in G$ has $(\varphi \cdot
+C(w_j))_{\psi_0(p)} = C_{\psi_n(p)}(w_j) = \mathcal W_{p, j} =
+C_{\psi_0(p)}(w_j)$, so $\varphi \in K$; and $K$ fixes $L(n)$, a
+relabelling of some $C^*(b)$; so $L_{\psi_0(p)}(n) = L_{\psi_n(p)}(n) =
+\mathcal L_p(n)$.
+
+So $H_i(T(n))$ is the family of the lists with the children $\mathcal
+L_{\psi_0^{-1}(v)}(n)$, the value of a template, which proves~(f). The
+labels of $T(n)$ may meet fixed labels or labels of witnesses: (1) uses
+the extension of $H$ to repeated labels, and the decoding uses only
+multiplicities.
+
+(g) \emph{The derivation.} Let $\pi_i$, for each exponential slot $i$, be
+a cut-free proof of $Z \vdash C_i$ with atomic axioms whose response
+sends $T$ to the family of the lists with the children $C^i_v(T)$, for
+some families $C^i(T)$. Build $\pi$ as follows. Above, join by right rules
+of $\tp$, along the bracketing of $C$, an axiom $\alpha \vdash \alpha$ at
+each atom slot, the right rule of the unit at each unit slot, and at each
+exponential slot $i$ the promotion of $\pi_i$, on a copy $Z^{(i)}$ of
+$Z$, whose formulas are exponentials. Below, rebuild $\Gamma$ along $S$,
+from the leaves to the roots: the hypothesis of an atom slot is the leaf
+of $S$ with its fixed label; a pair node is a left rule of $\tp$, and
+$\diamond$ one of the unit; and at a list node $v$ with the children
+$u_1, \dots, u_e$ in $S$, derelict the hypotheses built for the $u_c$ and
+contract them with the hypotheses ${!X_v}$ of $Z^{(1)}, \dots, Z^{(p)}$,
+or weaken ${!X_v}$ in if $e + p = 0$; exchanges finish. Computing $H_\pi$
+by its rules, the axiom of an atom slot answers its leaf, the promotion
+of $\pi_i$ answers $t_i$ with the family whose part at ${!X_v}$ is the
+list with the children $\sum_c C^i_v(T_{i, c})$, and the rules below
+rebuild $S$, the contraction at each $v$ merging the subtrees at the
+$u_c$, one child each, with these children. So for every fully labelled
+$t$ with the fixed labels at its atom slots and the children $T_{i, c}$,
+$H_\pi(t)$ is $S$ with $\sum_{i, c} C^i_v(T_{i, c})$ added at each $v \in
+V$.
+
+\emph{Induction.} If $d(C) = 0$, $C$ has no exponential slot, every
+fully labelled $t$ is a relabelling of $t_\emptyset$, and
+$H(t_\emptyset) = S$; (g), with $p = 0$, gives $\pi$ with
+$H_\pi(t_\emptyset) = S$, and as $H$ and $H_\pi$ commute with
+relabellings, $H_\pi = H$. If $d(C) \ge 1$, each $H_i$ is a response
+function of $Z \vdash C_i$ with property (P), by~(f), and $d(C_i) <
+d(C)$; by induction $H_i = H_{\pi_i}$ for cut-free proofs $\pi_i$ with
+atomic axioms, and~(g), with $C^i_v(T) := C^*_v(i, T)$, and~(e) give
+$H_\pi(t) = H(t)$ whenever the fixed labels sit at the atom slots, hence
+for all $t$, by relabelling. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-forest-lifts}}
+% ---------------------------------------------------------------------------
+
+By Proposition~\ref{cfg:prop-comparison} it suffices that $(D_{\mathcal
+F}, \omega, \delta, H, \Sigma_{\mathcal G})$ is a test comonoid. The
+comonoid and its group-like point are those of
+Example~\ref{cfg:ex-lifts}(1) for the countable commutative monoid
+$\mathcal F$ (Appendix~\ref{cfg:app-ex-lifts}). Write $z_{ab} := z \circ
+(e_a \otimes e_b)$. (T1): for an accepted $s$, the total $(s \cdot
+\omega) \circ \eta = s$ is accepted, and $(s \cdot \omega) \circ e_f$ is
+$s$ for $f = 0$ and $\zs$ otherwise; so for $s = c$ it reads the point
+mass at $0$, which lies in $\mathcal G$. (T2): let the
+sections $z \circ (\eta \otimes \mathrm{id})$ and $z \circ (\mathrm{id}
+\otimes \eta)$ satisfy $\Sigma_{\mathcal G}$. Then $(z \circ \delta) \circ
+\eta = z \circ (\eta \otimes \eta)$ is the total of the first section, so
+it is accepted. Let it be $c$. Then both sections have the total $c$, so
+they read laws $\nu_2$ and $\nu_1$ in $\mathcal G$: $\sum_a z_{ab} =
+\nu_2(b) \, c$ and $\sum_b z_{ab} = \nu_1(a) \, c$. As weights are
+nonnegative, $z_{ab} \le \nu_2(b) \, c$, so $z_{ab} = \pi(a, b) \, c$ for a
+real $\pi(a, b) \ge 0$, and $\pi$ is a joint law of random forests $F_1$
+and $F_2$ of the laws $\nu_1$ and $\nu_2$. So $(z \circ \delta) \circ e_g
+= \sum_{a + b = g} z_{ab} = P(F_1 + F_2 = g) \, c$: $z \circ \delta$ reads
+the law of $F_1 + F_2$, which lies in $\mathcal G$. Finally, the point
+masses contain the point mass at $0$ and are closed under coupled sums, as
+a joint law of two point masses is a point mass; and the generated laws
+contain the point masses and are closed under coupled sums by
+definition. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Readings of the two lifts}\label{cfg:app-readings}
+% ---------------------------------------------------------------------------
+
+In this subsection and the next three, the focus accepts $c =
+\lambda\emptyconf$, $0 < \lambda < \infty$, and $\mathcal G$ is a set of
+laws that contains the point masses and is closed under wrapping and
+coupled sums, such as the point masses, or the laws generated from a set
+of count laws; $L_{\mathcal G}$ is the comparison lift of
+$\Sigma_{\mathcal G}$, a lift by Proposition~\ref{cfg:prop-forest-lifts}.
+
+\emph{Probes.} Let $\Lambda$ be a finite set of labels, one of which may
+be written $0$, and choose pairwise distinct ground terms $g_\lambda$,
+$\lambda \in \Lambda$. For an atom on the symbol $\sy a$ let
+\begin{leftdisplay}
+&\varpi_\lambda := \textstyle\sum_{r \ge 1} 2^{-r} [\sy
+  a^+(g_\lambda)^r], \qquad \xi_\lambda := \sum_{r \ge 1} \frac{1}{r!}
+  [\sy a^-(g_\lambda)^r] \qquad (\lambda \ne 0),\\
+&\varpi_0 := \textstyle\sum_{r \ge 0} 2^{-r-1} [\sy a^+(g_0)^r], \qquad
+  \xi_0 := \sum_{r \ge 0} \frac{1}{r!} [\sy a^-(g_0)^r].
+\end{leftdisplay}
+As in the proof of Theorem~\ref{cfg:thm-count-depth}(2), $\xi_\lambda
+\circ \varpi_\mu$ is $\emptyconf$ for $\lambda = \mu$ and $\zs$ otherwise,
+and the \emph{probe} $(A, \eqto{\varpi}, X)$, with $\varpi := \sum_\lambda
+\varpi_\lambda$ and the tests $c \cdot \xi_\lambda$, is \slack. In the
+\emph{probe interpretation} each atom is its probe, and for every lift a
+positive formula with units $X$, or a list of them, has the single point
+$\varpi_X := X[\varpi]$ (Proposition~\ref{cfg:prop-rigid}(2)). For a
+labelled shape $C$ of $X$ with labels in $\Lambda$, the \emph{piece} $z_C
+\colon I \to \lb X \rb$ is $\varpi_\lambda$ for a leaf with the label
+$\lambda$, $\emptyconf$ for $\diamond$, $z_{C_1} \otimes z_{C_2}$ for
+$\langle C_1, C_2 \rangle$, and, for a list, $\sum J_k \circ (z_{C_1}
+\otimes \dots \otimes z_{C_k})$, over the distinct lists $(C_1, \dots,
+C_k)$ of its children. For a tree $T$ of $X$ with labels $\kappa(l) \in
+\Lambda$ at its leaves $l$, let $\xi_{T, \kappa} := (\bigotimes_l
+\xi_{\kappa(l)}) \circ Q_T$; and let $D_T$ be the formula with the atom
+of $l$ at each leaf $l$, $\unitp$ at each $\diamond$ and each empty list,
+and the tensor at each pair and each nonempty list.
+
+\begin{lemma}[Readings]\label{cfg:lem-reading}
+In the probe interpretation, let $X$ be a positive formula with units, or
+a list of them.
+\begin{enumerate}
+\item $\varpi_X = \sum_C z_C$, over the labelled shapes $C$ of $X$ with
+  labels in $\Lambda$, and $z_C = \sum J_T \circ (\bigotimes_l
+  \varpi_{\kappa(l)})$, over the labelled trees $(T, \kappa)$ of the shape
+  $C$.
+\item For every tree $T$ of $X$, $Q_T$ is the series of a cut-free proof of
+  $X \vdash D_T$. For every labelled tree $(T, \kappa)$, $c \cdot \xi_{T,
+  \kappa}$ is a test of $X$ for every lift, and $\xi_{T, \kappa} \circ z_C$
+  is $\emptyconf$ if $C$ is the shape of $(T, \kappa)$ and $\zs$
+  otherwise.
+\item For the lift $L_{\mathcal G}$, every test $t$ of $X$ with $t \circ
+  \varpi_X = c$ reads a law $\nu$ in $\mathcal G$ concentrated on codes:
+  $t \circ z_C = \nu(\ulcorner C \urcorner) \, c$ for every $C$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+All three items go by induction on $X$; a list of formulas is read as a
+formula (Appendix~\ref{cfg:app-forest-templates}).
+
+(1) At a leaf, at $\unitp$ and at a pair this is immediate. At ${!X'}$,
+by Lemma~\ref{cfg:lem-merging}, $\varpi_{!X'} = \varpi_{X'}^! = \sum_k J_k
+\circ \varpi_{X'}^{\otimes k} = \sum_k \sum J_k \circ (z_{C_1} \otimes
+\dots \otimes z_{C_k})$, over all lists of labelled shapes of $X'$, and
+each list is one of the distinct lists of the children of exactly one
+labelled shape of ${!X'}$. Expanding each $z_{C_i}$ by induction, a
+labelled tree $(T, \kappa)$ with $T = (T_1, \dots, T_k)$ occurs once, in
+the list of the shapes of its children.
+
+(2) Derelicting the children of each list node and contracting them, or
+weakening for an empty list, as in the proof of
+Lemma~\ref{cfg:lem-tensor-proofs}, with the rules of $\tp$ and of the unit
+at pairs and at $\diamond$, gives a cut-free proof of $X \vdash D_T$, of
+series $Q_T$ by Lemma~\ref{cfg:lem-unit-proofs}(2); so $Q_T$ is a map in
+every interpretation. As in the proof of
+Theorem~\ref{cfg:thm-count-depth}(2), $c \cdot \bigotimes_l
+\xi_{\kappa(l)}$ is a test of the interpretation of $D_T$: a section at
+the point of a factor multiplies by $\xi_\lambda \circ \varpi =
+\emptyconf$, or by the point $\emptyconf$ of $\cunitp$, whose tests are
+the accepted scalars. So $c \cdot \xi_{T, \kappa}$ is a test of $X$. Next,
+$Q_T \circ z_C = \sum_{\kappa'} \bigotimes_l \varpi_{\kappa'(l)}$, over the
+labellings $\kappa'$ for which $(T, \kappa')$ has the shape $C$. At a
+list $T = (T_1, \dots, T_k)$ and a shape $C$ with $k'$ children, $Q_k
+\circ J_{k'}$ is $\zs$ for $k' \ne k$ and $P_k$ for $k' = k$, so $Q_T \circ
+z_C = \frac{1}{k!} \sum (\bigotimes_i Q_{T_i}) \circ \tau \circ (z_{D_1}
+\otimes \dots \otimes z_{D_k})$, over the distinct lists $(D_1, \dots,
+D_k)$ of the children of $C$ and the permutations $\tau$ of the $k$
+factors. Each distinct list arises $k!$ times as $(D_{\tau^{-1}(1)},
+\dots, D_{\tau^{-1}(k)})$, so this is $\sum \bigotimes_i (Q_{T_i} \circ
+z_{D_i})$ over the distinct lists, and induction applies, as a labelling
+of $T$ of the shape $C$ determines the list of the shapes of the children.
+So $\xi_{T, \kappa} \circ z_C = \sum_{\kappa'} \prod_l \xi_{\kappa(l)}
+\circ \varpi_{\kappa'(l)}$, which is $\emptyconf$ if $\kappa$ is one of
+the $\kappa'$ and $\zs$ otherwise.
+
+(3) The tests of an atom are the $c \cdot \xi_\lambda$, which read the
+point mass at $[0]_\lambda$, the code of the leaf with the label
+$\lambda$; the test of
+$\cunitp$ of total $c$ is $c$, which reads the point mass at
+$[0]_\diamond$. At $X_1 \tp X_2$, the sections $t \circ (\varpi_{X_1}
+\otimes \mathrm{id})$ and $t \circ (\mathrm{id} \otimes \varpi_{X_2})$
+are tests of total $c$, which read laws $\nu_2$ and $\nu_1$ in
+$\mathcal G$; as in the proof of Proposition~\ref{cfg:prop-forest-lifts},
+$t \circ (z_{C_1} \otimes z_{C_2}) = \pi(C_1, C_2) \, c$ for a joint law
+$\pi$ with these marginals, and $t$ reads the law of
+$[[\ulcorner C_1 \urcorner]_{\mathrm L} + [\ulcorner C_2
+\urcorner]_{\mathrm R}]_\otimes$ for $(C_1, C_2)$ of law $\pi$, obtained
+by wrappings and a coupled sum. At ${!X'}$, let $r := \sum_C z_C \circ
+p_{\ulcorner C \urcorner}
+\colon D_{\mathcal F} \to \lb X' \rb$, over the labelled shapes $C$ of
+$X'$. Then $r \circ \eta = \varpi_{X'}$, the point, and every test $y$ of
+$X'$ of total $c$ reads in $y \circ r$ the law that it reads, by
+induction: $r$ is admissible. So $t \circ r^\sharp$ reads a law $\nu$ in
+$\mathcal G$, as its total is $t \circ \varpi_{X'}^! = c$ by~(C2)
+(Appendix~\ref{cfg:app-extensions}). By
+Lemma~\ref{cfg:lem-formula-trees}, $r^\sharp = \sum_k J_k \circ Q_k \circ
+r^\sharp = \sum_k J_k \circ r^{\otimes k} \circ \delta^{(k)}$, and
+$\delta^{(k)} \circ e_f = \sum e_{f_1} \otimes \dots \otimes e_{f_k}$ over
+the lists of forests with $f_1 + \dots + f_k = f$. As $r \circ e_{f'}$ is
+$z_C$ for $f' = \ulcorner C \urcorner$ and $\zs$ if $f'$ is no code,
+$r^\sharp \circ e_f$ is $z_C$ if $f$ is the forest $f_C$ of the codes of
+the children of a labelled shape $C$ of ${!X'}$, and $\zs$ if $f$ is no
+such forest. So $t \circ z_C = \nu(f_C) \, c$, and $t$ reads the law of
+$[F]_!$ for $F$ of law $\nu$, as $\ulcorner C \urcorner = [f_C]_!$; this
+law lies in $\mathcal G$, and it is concentrated on codes, as $\sum_C
+\nu(f_C) = 1$ by the total.
+\end{proof}
+
+\begin{lemma}[The forest lift gives a response function]\label{cfg:lem-uniform-responses}
+At a focus that accepts $c$, let $h \colon \lb \Gamma \rb \to \lb C \rb$
+be a uniform point of a positive sequent with units $\Gamma \vdash C$ for
+the forest lift. For every tree $t$ of $C$ there are a tree $T$ of
+$\Gamma$ and a bijection $\sigma$ from the leaves of $T$ to those of $t$,
+keeping the atoms, with $Q_t \circ h = \sigma \circ Q_T$. The labelled
+shape $H(t)$ of $T$ with the label $\sigma(l)$ at each leaf $l$ depends
+only on $t$, and $H(\kappa \cdot t) := \kappa \cdot H(t)$, for $t$
+labelled by its leaves and $\kappa$ injective, is a response function of
+$\Gamma \vdash C$, the \emph{response} of $h$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{cfg:lem-reading}(2), $g := Q_t \circ h$ is a uniform point
+of $\Gamma \vdash D_t$ for the forest lift, and $\lb D_t \rb$ is the tensor
+of the objects of the atoms at the leaves of $t$, up to factors $(I,
+\emptyconf)$.
+
+\emph{Wires.} For a series $u_\alpha$ on the symbol of each atom $\alpha$,
+the types $(A, \eqto{u_\alpha}, \false)$ give $\Gamma$ and $D_t$ the
+single points $\Gamma[u]$ and $\bigotimes_s u_{\alpha(s)}$, over the
+leaves $s$ of $t$, so $g \circ \Gamma[u] = \bigotimes_s u_{\alpha(s)}$;
+and $\Gamma[u] = \sum_T J_T \circ (\bigotimes_l u_{\alpha(l)})$ by
+Lemma~\ref{cfg:lem-formula-trees}(1). The proof of
+Lemma~\ref{cfg:lem-wires} applies, with one scaling and one polarisation
+for each atom: $g \circ J_T = \zs$ unless $T$ has as many leaves at each
+atom as $t$; identifying the leaves of each such $T$ with those of $t$ by
+a bijection that keeps the atoms, $S := \sum_T g \circ J_T$ satisfies $S
+\circ P = P$, for the average $P$ of the permutations of the leaves of
+$t$ that keep the atoms; and each configuration of $g \circ J_T$ is a
+product of wires, each joining a leaf of $T$ to the leaf of $t$ that one
+bijection keeping the atoms assigns to it.
+
+\emph{Reading and coefficients.} Take the probe interpretation for
+$\Lambda := \{0\} \cup \{$the leaves of $t\}$, with the forest lift. For a
+word $w$, which gives each leaf $s$ of $t$ a label $w_s \in \Lambda$, $x_w
+:= c \cdot \bigotimes_s \xi_{w_s}$ is a test of $D_t$, and $x_w \circ g =
+c \cdot \xi_{t, w} \circ h$ is a test of $\Gamma$ of total $c$
+(Lemma~\ref{cfg:lem-reading}(2)). The paragraphs \emph{Reading} and
+\emph{Coefficients} of the proof of Theorem~\ref{cfg:thm-count-depth}(2)
+then apply to $g$, with the leaves of $t$ as the outputs, the permutations
+that keep the atoms in place of all permutations, $P$ in place of $P_m$
+and their number in place of $m!$, the group $G_T$ of the leaf
+permutations of the reorderings of $T$ onto itself, and
+Lemma~\ref{cfg:lem-reading} in place of the claim of the paragraph
+\emph{Pieces}: by its item~(3), $x_w \circ g$ reads the point mass at the
+code of one labelled shape $C(w)$, so that $x_w \circ g \circ z_C \ne \zs$
+exactly for $C = C(w)$; and by its item~(1) a configuration of $g \circ
+J_T$ read in $(T, \kappa)$ by $w$ makes $C(w)$ the shape of $(T,
+\kappa)$. They give $g = \sigma \circ Q_T$ for a tree $T$ and a bijection
+$\sigma$ that keeps the atoms.
+
+\emph{The response.} If $\sigma \circ Q_T = \sigma' \circ Q_{T'}$, then
+composing with $J_T$ and Lemma~\ref{cfg:lem-formula-trees}(2) show that
+$T'$ has the shape of $T$; reordering $T'$, with $Q_{T'}$ and $\sigma'$
+changed by the same permutation, we may take $T' = T$, and then $\sigma'
+\in \sigma \circ G_T$, as $Q_T \circ J_T$ is a positive combination of the
+permutations in $G_T$ that contains the identity, and distinct
+permutations have distinct wires. So $H(t)$ depends only on $t$. If $t'$
+is $t$ reordered, with the permutation $\pi$ of the leaves, then $Q_{t'} =
+\pi^{-1} \circ Q_t$, so $H(t') = \pi^{-1} \cdot H(t)$, and $\kappa \cdot
+H(t)$ depends only on the labelled shape $\kappa \cdot t$. By
+construction $H(t)$ carries each leaf of $t$ once, at a leaf of the same
+atom, and $H$ commutes with injective relabellings.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Square roots and chains}\label{cfg:app-chains}
+% ---------------------------------------------------------------------------
+
+\begin{lemma}[Square roots]\label{cfg:lem-square-roots}
+The square roots of the squarefree positive integers are linearly
+independent over $\mathbb{Q}$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For distinct primes $q_1, \dots, q_k$ let $K_k := \mathbb{Q}(\sqrt{q_1},
+\dots, \sqrt{q_k})$. We show by induction on $k$ that $[K_k : \mathbb{Q}]
+= 2^k$ and that $\sqrt m \notin K_k$ for every squarefree integer $m > 1$
+prime to $q_1 \cdots q_k$. For $k = 0$ this is the irrationality of
+$\sqrt m$. Let it hold for $k$. Then $\sqrt{q_{k+1}} \notin K_k$, so
+$[K_{k+1} : \mathbb{Q}] = 2^{k+1}$. If $\sqrt m = a + b \sqrt{q_{k+1}}$
+with $a, b \in K_k$, for $m$ squarefree and prime to $q_1 \cdots
+q_{k+1}$, then $m = a^2 + b^2 q_{k+1} + 2ab \sqrt{q_{k+1}}$, so $ab = 0$:
+either $\sqrt m = a \in K_k$, or $\sqrt{m q_{k+1}} = b q_{k+1} \in K_k$,
+against the hypothesis for $m$ or for $m q_{k+1}$. So $K_k$ is spanned by
+the $2^k$ numbers $\sqrt n$, for the products $n$ of the subsets of
+$\{q_1, \dots, q_k\}$, and they form a basis. Finitely many squarefree
+integers involve finitely many primes.
+\end{proof}
+
+For a chain $\mathcal C = (n^0 < \dots < n^q)$ in $\mathbb{N}^r$, with its
+primes $\ell_1, \dots, \ell_q$ and its row law $(p_j)$, let $N = n^J$
+with $J$ of law $(p_j)$, $\mu_{\mathcal C, i}$ the law of $N_i$, a chosen
+count law, and
+\begin{leftdisplay}
+&m_{\mathcal C, i} := \mathbb{E} N_i = \textstyle\sum_{j = 1}^q n^j_i \,
+  \frac{1 + \sqrt 2 + \sqrt{\ell_j}}{8 q \ell_j}
+\end{leftdisplay}
+its mean. By Lemma~\ref{cfg:lem-square-roots}, real numbers in the
+$\mathbb{Q}$-span of the square roots of squarefree integers have
+\emph{coordinates} at these square roots. The coordinates of $m_{\mathcal
+C, i}$ are nonnegative, and positive at $1$, at $\sqrt 2$ and at
+$\sqrt{\ell_q}$, as $n^q_i \ge 1$: the members of the chain span
+$\mathbb{Q}^r$, and $n^q$ is the largest.
+
+\begin{lemma}[Sizes of generated laws]\label{cfg:lem-generated}
+Let $F$ be a random forest whose law is generated from the chosen count
+laws, and let $\mathbb{E}|F|$ lie in the $\mathbb{Q}$-span of $1$,
+$\sqrt 2$ and $\sqrt{\ell_1}, \dots, \sqrt{\ell_q}$, for the primes of a
+chain $\mathcal C$ in $\mathbb{N}^r$. Then $F$ has the law of $\Phi(Z)$
+for a forest template $\Phi$ in variables $z_1, \dots, z_L$, each of
+which occurs once, in a term $z_l \cdot D_l$ with $D_l \ne 0$, a map $i
+\colon \{1, \dots, L\} \to \{1, \dots, r\}$, and a random vector $Z$ with
+$Z_l$ of law $\mu_{\mathcal C, i(l)}$; so $\mathbb{E}|F| = a + \sum_i b_i
+\, m_{\mathcal C, i}$ with $a := |\Phi(0)|$ and $b_i := \sum_{i(l) = i}
+|D_l|$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+A generated law is the law of the random forest of an expression built
+from point masses by wrapping, coupled sums, each with a joint law, and
+random repetitions, each with a chosen count law. Give each chosen count
+law $\mu$ a formal variable $T_\mu$, and each node $o$ of the expression
+the product $W_o$ of the variables of the repetitions above it. Let $P :=
+\sum_o W_o + \sum_{\delta_f} |f| \, W_{\delta_f}$, over the wrapping
+nodes $o$ and the point masses $\delta_f$. As the expected size
+of a wrapping is one more than that of its argument, that of a coupled sum
+is the sum of the expected sizes for every joint law, and that of a
+random repetition is $\mathbb{E}N$ times that of its body (Wald's
+identity), $\mathbb{E}|F|$ is $P$ at the means of the count laws.
+
+The coordinates of the means are nonnegative, and products of square roots
+of squarefree integers are nonnegative rational multiples of such square
+roots; so the coordinates of $P$ at the means are nonnegative sums of the
+contributions of its monomials. A monomial of degree at least two has a
+positive coordinate at $\sqrt{2\ell}$ for an odd prime $\ell$: the
+coordinate of one factor at $\sqrt 2$, times that of another at the top
+prime $\ell$ of its chain, times the rational coordinates of the others.
+As $2\ell$ is squarefree and differs from $1$, $2$ and the $\ell_j$, $P$
+has degree at most one. A variable $T_\mu$ with $\mu = \mu_{\mathcal C',
+i}$ gives a positive coordinate at the top prime of $\mathcal C'$, which
+is a prime of $\mathcal C$ only for $\mathcal C' = \mathcal C$, as each
+pair of a chain and an index has its own prime. So every wrapping and every
+point mass $\delta_f$ with $f \ne 0$ lies below at most one repetition,
+and below none whose count law is not some $\mu_{\mathcal C, i}$.
+
+Replace each repetition whose body has no wrapping and no point mass
+other than $\delta_0$, which produces $0$, by $\delta_0$. Every remaining
+repetition then lies below no repetition, and its body, built from point
+masses by wrappings and coupled sums, has the law of a point mass
+$\delta_D$, $D \ne 0$. Let these repetitions be $R_1, \dots, R_L$, with
+the count laws $\mu_{\mathcal C, i(l)}$ and the bodies $\delta_{D_l}$;
+$R_l$ produces $Z_l$ copies of $D_l$, with $Z_l$ of law $\mu_{\mathcal C,
+i(l)}$. By induction on the expression, its forest has the law of
+$\Phi(Z)$, for the
+forest template $\Phi$ that has $z_l \cdot D_l$ in place of $R_l$, and a
+random vector $Z$ with these marginals: at a coupled sum with the joint
+law $\pi$, draw its two forests from $\pi$, and then the vectors of the
+two parts independently, each from its conditional law given its forest;
+the marginals stay. Then $\mathbb{E}|F| = |\Phi(0)| + \sum_l |D_l| \,
+\mathbb{E} Z_l$.
+\end{proof}
+
+\begin{lemma}[Chains]\label{cfg:lem-chain}
+Let $\mathcal C = (n^0 < \dots < n^q)$ be a chain in $\mathbb{N}^r$, $N
+= n^J$ as above, and $f \colon \{n^0, \dots, n^q\} \to \mathcal F$. If the
+law of $f(N)$ is generated from the chosen count laws, then $f(n^j) =
+\Psi(n^j)$ for every $j$, for a forest template $\Psi$ in $r$ variables.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+The expected size
+\begin{leftdisplay}
+&\mathbb{E}|f(N)| = |f(0)| + \textstyle\sum_{j \ge 1} \bigl(|f(n^j)| -
+  |f(0)|\bigr) \frac{1 + \sqrt 2 + \sqrt{\ell_j}}{8 q \ell_j}
+\end{leftdisplay}
+lies in the span of $1$, $\sqrt 2$ and the $\sqrt{\ell_j}$, so
+Lemma~\ref{cfg:lem-generated} applies, with $\Phi$, $Z$, $a$ and $b_i$.
+Comparing the coordinates at $\sqrt{\ell_j}$ gives $|f(n^j)| - |f(0)| =
+\sum_i b_i n^j_i$, and then those at $1$ give $a = |f(0)|$. So $X :=
+\sum_l d_l Z_l$ and $Y := \sum_l d_l N_{i(l)}$, with $d_l := |D_l| \ge 1$,
+have the same law, that of $|f(N)| - a$. For counts $U$ and $V$,
+$\mathbb{E}[UV] = \sum_{u, v \ge 1} P(U \ge u, V \ge v) \le \sum_{u, v \ge
+1} \min(P(U \ge u), P(V \ge v))$, with equality exactly when all the
+events $\{U \ge u\}$ and $\{V \ge v\}$ are nested up to null sets. As the
+chain increases, the events $\{N_i \ge u\}$ have the form $\{J \ge j\}$,
+so they are nested, and $\mathbb{E}[N_{i(l)} N_{i(l')}]$ attains the bound;
+as $Z_l$ has the law of $N_{i(l)}$, $\mathbb{E}[Z_l Z_{l'}] \le
+\mathbb{E}[N_{i(l)} N_{i(l')}]$. The second moments of $X$ and $Y$ agree
+and the $d_l$ are positive, so equality holds for all $l$ and $l'$: the
+events $\{Z_l \ge u\}$ are nested up to null sets. Then $P(Z_{l_1} \ge
+u_1, \dots, Z_{l_k} \ge u_k) = \min_j P(Z_{l_j} \ge u_j)$, and likewise
+for the $N_{i(l)}$; these tails determine the joint laws, by
+inclusion--exclusion, so $Z$ has the law of $(N_{i(l)})_l$, and $f(N)$ has
+the law of $\Psi(N)$ for the forest template $\Psi$ that has $n_{i(l)}$ in
+place of $z_l$. Finally, distinct sets $S \subseteq \{0, \dots, q\}$ have
+distinct sums $\sum_{j \in S} p_j$: without $0$, the sum has the
+coordinate $[j \in S]/(8 q \ell_j) \ge 0$ at $\sqrt{\ell_j}$; with $0$, it
+is $1 - \sum_{j \notin S} p_j$, with the coordinate $-[j \notin S]/(8 q
+\ell_j) \le 0$. So two sets of the same kind with equal sums are equal,
+and sets of the two kinds have the same coordinates only if they are
+$\emptyset$ and $\{0, \dots, q\}$, whose sums $0$ and $1$ differ. As
+$P(f(N) = \phi) =
+P(\Psi(N) = \phi)$ for every forest $\phi$, the sets $\{j : f(n^j) =
+\phi\}$ and $\{j : \Psi(n^j) = \phi\}$ agree, so $f(n^j) = \Psi(n^j)$.
+\end{proof}
+
+\begin{lemma}[From chains to templates]\label{cfg:lem-global}
+Let $r \ge 1$ and $f \colon \mathbb{N}^r \to \mathcal F$ agree on the
+members of every chain in $\mathbb{N}^r$ with some forest template. Then
+$f = \Psi$ for a forest template $\Psi$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Call a forest template that agrees with $f$ on the members of a chain a
+template of the chain. Its size is affine in $n$, and the members of the
+chain, among them $0$, span $\mathbb{Q}^r$, so they determine its size.
+Write $\mathbf 1 := (1, \dots, 1)$, $e_i$ for the unit vectors, and, for
+$m \in \mathbb{N}^r$, $m + \mathbf 1_{\le i} := m + e_1 + \dots + e_i$.
+On the chain $0 < \mathbf 1_{\le 1} < \dots < \mathbf 1_{\le r} = \mathbf
+1$, $|f(n)| = a + \sum_i b_i n_i$ with integers $a, b_i \ge 0$. For $n >
+\mathbf 1$, appending $n$ to this chain shows the same formula at $n$, as
+the first $r + 1$ members span affinely; for any $n \ne 0$, the chain $0
+< n < n + \mathbf 1 < n + \mathbf 1 + \mathbf 1_{\le 1} < \dots < n + 2
+\cdot \mathbf 1$, whose members from $n + \mathbf 1$ on exceed $\mathbf
+1$, then shows it at $n$. So every template of a chain has $|\Psi(0)| =
+a$ and $b_{\Psi, i} = b_i$. Fix $B > \max(a, b_1, \dots, b_r)$, $L_B :=
+(B, B^2, \dots, B^r)$, and a template $\Psi$ of the chain $0 < L_B < L_B
++ \mathbf 1_{\le 1} < \dots < L_B + \mathbf 1$. For $n \ne 0$, choose $B'
+> B$ with $K := (B', B'^2, \dots, B'^r) \ge n + \mathbf 1$. A template of
+the chain $0 < L_B < K < K + \mathbf 1_{\le 1} < \dots < K + \mathbf 1$
+agrees with $\Psi$ at $L_B$, so it is isomorphic to $\Psi$
+(Lemma~\ref{cfg:lem-forest-templates}(1)), and $\Psi$ agrees with $f$ at
+$K$ and the $K + \mathbf 1_{\le i}$. A template of the chain $0 < n < K
+< K + \mathbf 1_{\le 1} < \dots < K + \mathbf 1$ agrees with $\Psi$ at $K
+= L_{B'}$, so it is isomorphic to $\Psi$, and $f(n) = \Psi(n)$. And $f(0)
+= \Psi(0)$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-two-lifts}}\label{cfg:app-two-lifts}
+% ---------------------------------------------------------------------------
+
+(3) implies (4); (4) implies (1) by Lemma~\ref{cfg:lem-unit-proofs}(2);
+and (1) implies (2) by Proposition~\ref{cfg:prop-forest-lifts}. Let $h$
+satisfy (2), and let $H$ be its response
+(Lemma~\ref{cfg:lem-uniform-responses}).
+
+\emph{Property (P).} Let $t(n)$ be a pattern in $C$ with the variables $n
+= (n_1, \dots, n_r)$; for $r = 0$ there is nothing to show. Take the probe
+interpretation for the finite set $\Lambda$ of the labels of $t(n)$, with
+the repetition lift. Let $Z_t$ be the formula obtained from $C$ along
+$t$: at a node ${!X'}$ where $t$ has the individual children $s_1, \dots,
+s_a$ and the blocks $(l_1, E_1), \dots, (l_b, E_b)$, the tensor of $Z_{s_1},
+\dots, Z_{s_a}$ and of $b$ \emph{block copies} of ${!X'}$, or $\unitp$
+if $a + b = 0$; at a pair the tensor of the two; atoms and units stay.
+By induction on $t$, proofs of the $X' \vdash Z_{s_i}$ and axioms on the
+block copies, joined by the right rule of $\tp$, with the $a$ hypotheses
+$X'$ derelicted and all $a + b$ copies of ${!X'}$ contracted, or ${!X'}$
+weakened if $a + b = 0$, give a cut-free proof of $C \vdash Z_t$; let
+$\zeta_t$ be its series, a map in every interpretation
+(Lemma~\ref{cfg:lem-unit-proofs}(2)). For each block $(l, E)$ fix a
+labelled tree $(T_E, \kappa_E)$ of the shape $E$ and write $\xi_E :=
+\xi_{T_E, \kappa_E}$. Let $\mathcal C = (n^0 < \dots < n^q)$ be a chain
+in $\mathbb{N}^r$ with the row law $(p_j)$. Let $X_j$ be the tensor over
+the factors of $Z_t$ of $\xi_\lambda$ at an atom with the label
+$\lambda$, $\emptyconf$ at a unit, and $\xi_E^{\otimes k} \circ Q_k$, $k =
+n^j_l$, at a block copy of $(l, E)$; and let $x := c \cdot \sum_j p_j X_j$.
+
+The sections of $x$ at the points of all its factors but one are $c \cdot
+\xi_\lambda$, $c$, or $\Theta_{l, E} := c \cdot \sum_k \mu_l(k) \,
+\xi_E^{\otimes k} \circ Q_k$, where $\mu_l := \mu_{\mathcal C, l}$, as
+$\xi_E^{\otimes k} \circ Q_k \circ \varpi_{X'}^! = (\xi_E \circ
+\varpi_{X'})^{\otimes k} = \emptyconf$ by Lemma~\ref{cfg:lem-reading}(1)
+and~(2). The first two are tests. $\Theta_{l, E}$ is a test of ${!X'}$:
+it accepts the point $\varpi_{X'}^!$, with the total $c$, and for $r$
+admissible for $X'$, Lemma~\ref{cfg:lem-formula-trees}(3) gives
+$\Theta_{l, E} \circ r^\sharp = c \cdot \sum_k \mu_l(k) \, (\xi_E \circ
+r)^{\otimes k} \circ \delta^{(k)}$, where $c \cdot \xi_E \circ r$ reads a
+law $\nu$ in $\mathcal G$, as $c \cdot \xi_E$ is a test of $X'$; so
+$\Theta_{l, E} \circ r^\sharp$ reads the law of a random repetition of
+$\nu$ with the chosen count law $\mu_l$, which is generated. So $x$ is a
+test of $Z_t$, as in the proof of Lemma~\ref{cfg:lem-reading}(2), and $x
+\circ \zeta_t \circ h$ is a test of $\Gamma$ of total $c$.
+By Lemma~\ref{cfg:lem-formula-trees}(3) and $Q_{(e)} = Q_e \circ \der$,
+$X_j \circ \zeta_t = \xi_{\hat t_j, \kappa_j}$ for a labelled tree $(\hat
+t_j, \kappa_j)$ of the shape $t(n^j)$: at each node ${!X'}$ the individual
+children and the $n^j_l$ copies of $E$ for each block $(l, E)$ become the
+children of one list. By Lemma~\ref{cfg:lem-uniform-responses},
+$Q_{\hat t_j} \circ h = \sigma_j \circ Q_{T_j}$ with $(T_j, \kappa_j \circ
+\sigma_j)$ of the labelled shape $\kappa_j \cdot H(\hat t_j) =
+H(t(n^j))$. So, by Lemma~\ref{cfg:lem-reading}(2),
+\begin{leftdisplay}
+&x \circ \zeta_t \circ h \circ z_{C'} = c \cdot \textstyle\sum_j p_j \,
+  [C' = H(t(n^j))]
+\end{leftdisplay}
+for every labelled shape $C'$ of $\Gamma$, and by
+Lemma~\ref{cfg:lem-reading}(3) the law of $f(N)$, where $f(n) :=
+\ulcorner H(t(n)) \urcorner$ and $N = n^J$, is generated from the chosen
+count laws. As the chain was arbitrary, Lemma~\ref{cfg:lem-chain} shows
+that $f$ agrees on every chain with a forest template; by
+Lemma~\ref{cfg:lem-global}, $f$ is a forest template; and by
+Lemma~\ref{cfg:lem-forest-templates}(4), $n \mapsto H(t(n))$ is a
+template. So $H$ has property (P).
+
+\emph{Reconstruction.} By Lemma~\ref{cfg:lem-reconstruction}, $H = H_\pi$
+for a cut-free proof $\pi$ of $\Gamma \vdash C$ with atomic axioms. For
+every tree $t$ of $C$, Lemma~\ref{cfg:lem-responses}(2) gives $Q_t \circ
+\lb \pi \rb = \sigma' \circ Q_{T'}$ with $(T', \sigma')$ of the labelled
+shape $H(t)$; as $\sigma \circ Q_T$ depends only on the labelled shape of
+$(T, \sigma)$, this is $Q_t \circ h$. So $h = \sum_t J_t \circ Q_t \circ h
+= \lb \pi \rb$ by Lemma~\ref{cfg:lem-formula-trees}(1). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Remark~\ref{cfg:rem-both-lifts}}
+% ---------------------------------------------------------------------------
+
+Write $b := (1 - p) \, \weak_{!A} + p \, w$, so that $K = s \cdot b$. As
+$s = (\der_A \circ \der_{!A})^\sharp$, Lemma~\ref{cfg:lem-formula-trees}(3)
+gives $Q_n \circ s = \der_A^{\otimes n} \circ Q_n = Q_{((\bullet)^n)}$ and
+$Q_n \circ (s \cdot w) = (\der_A^{\otimes n} \otimes \weak_A) \circ Q_{n
++ 1} = Q_{((\bullet)^n, ())}$; so $s = P_{0,0}$ and $s \cdot w =
+P_{0,1}$, and $s \cdot \weak_{!A} = s$ gives the formula for $K$; and
+$Q_{(())} = w$ gives $L = f_{1;0,0}$.
+
+Below, $A$ is a \slack\ type and $g$ a forest with one node. For $R$
+admissible for a lift of $A$, $R \circ \eta = v^!$ for a point $v$ of $A$
+(Proposition~\ref{cfg:prop-rigid}(2)), and $\weak \circ R^\sharp =
+\omega$ and $\der \circ R^\sharp = R$ by~(C1)
+(Appendix~\ref{cfg:app-extensions}). For a point $v$ of $A$, $v \circ
+p_g$ is admissible for $A$, for either lift, as every test of $A$ of
+total $c$ reads in it the point mass at $g$; and, as in the proof of
+Lemma~\ref{cfg:lem-reading}(3), $(v \circ p_g)^\sharp \circ e_{kg} = J_k
+\circ v^{\otimes k}$ for $k \ge 0$, and $(v \circ p_g)^\sharp \circ e_f =
+\zs$ for the other forests $f$. As $\weak_A$ is a map to $\cunitp$, $c
+\cdot \weak_A$ is a test of the lift of $A$.
+
+\emph{$K$ for the repetition lift.} $b$ sends each point $(v^!)^!$ to
+$\emptyconf$. Let $R$ be admissible for $L_{\mathrm R}(A)$. Then $b \circ
+R^\sharp = (1 - p) \, \omega + p \, \weak_A \circ R$, and $c \cdot \weak_A
+\circ R$ reads a law $\nu$ in $\mathcal G$; so $c \cdot b \circ
+R^\sharp$ reads $(1 - p) \delta_0 + p \, \nu$, the law of a random
+repetition of $\nu$ with the chosen count law of the chain $0 < 1$,
+which has the prime $3$ and gives $1$ the probability $p$. So $s' \cdot
+b$ is a test of $L_{\mathrm R}(L_{\mathrm R}(A))$ for every accepted
+$s'$, and $b$ is a map to $\cunitp$; and $K = (s \otimes b) \circ \dup$
+is a map, as $s$ and $\dup$ are series of proofs
+(Lemma~\ref{cfg:lem-unit-proofs}(2)) and tensors of maps are maps
+(Proposition~\ref{cfg:prop-slack}(1)).
+
+\emph{$L$ for the forest lift.} $L$ sends $(v^!)^!$ to $J_0 + \sum_{n \ge
+1} J_n \circ v^{\otimes n} = v^!$. Let $x$ be a test of $L_{\mathrm
+F}(A)$ and $R$ admissible for $L_{\mathrm F}(A)$, with $R \circ \eta =
+v^!$; then $\rho := \der_A \circ R$ is admissible for $A$, as $\der_A$ is
+a map. Let the total $x \circ v^!$ of $x \circ L \circ R^\sharp$ be $c$.
+As $x \circ (v \circ p_g)^\sharp$ reads a point mass, $x \circ J_k \circ
+v^{\otimes k}$ is $c$ for one $k = k_0$ and $\zs$ for the others. Now $x
+\circ L \circ R^\sharp = (x \circ J_0) \, \weak_A \circ R + \sum_{n \ge 1}
+x \circ J_n \circ Q_n \circ \rho^\sharp$, as $s \circ R^\sharp =
+\rho^\sharp$ by~(C3), and the term of $n$ has the total $x \circ J_n \circ
+v^{\otimes n}$. If $k_0 = 0$, the terms with $n \ge 1$ vanish, as weights
+are nonnegative, and $x \circ L \circ R^\sharp = c \cdot \weak_A \circ R$;
+otherwise $x \circ J_0 = \zs$, and $x \circ L \circ R^\sharp = x \circ
+\rho^\sharp$. Both read a point mass, so $x \circ L$ is a test of
+$L_{\mathrm F}(L_{\mathrm F}(A))$, and $L$ is a map.
+
+\emph{$K$ not for the forest lift.} Let $A$ have a point $u$, as the
+probes of Appendix~\ref{cfg:app-readings} do. Then $c \cdot \weak_A \circ
+K = c \cdot b$, as $\weak_A \circ s = \weak_{!A}$, $s$ being a morphism
+of comonoids. For $R := u^! \circ p_g$, admissible for $L_{\mathrm
+F}(A)$, $c \cdot b \circ R^\sharp = c(1 - p) \, \omega + c p \, p_g$
+reads $(1 - p) \delta_0 + p \delta_g$, which is no point mass; so $c \cdot
+\weak_A \circ K$ is no test of $L_{\mathrm F}(L_{\mathrm F}(A))$.
+
+\emph{$L$ not for the repetition lift.} The pairs of weight at most $6$
+are, in order, those of the chains $0 < 1$, $0 < 2$, $0 < 3$, $0 < 4$, and
+the two of $0 < 1 < 2$, so this chain has the primes $13$ and $17$, and its
+chosen count law $\mu$ has $\mu(1) = p_1 = (1 + \sqrt 2 + \sqrt{13})/208$
+and $\mu(2) = p_2 = (1 + \sqrt 2 + \sqrt{17})/272$. Take $A$ to be the
+probe with one label $1$, and $\Theta := c \cdot \sum_k \mu(k) \,
+\xi_1^{\otimes k} \circ Q_k$, a test of $L_{\mathrm R}(A)$, as in the
+proof of Theorem~\ref{cfg:thm-two-lifts}. For $R := \varpi_1^! \circ p_g$,
+admissible, $L \circ R^\sharp \circ e_f$ is $J_0 + J_1 \circ \varpi_1$
+for $f = g$, $J_n \circ \varpi_1^{\otimes n}$ for $f = ng$, $n \ge 2$, and
+$\zs$ otherwise; so $\Theta \circ L \circ R^\sharp$ reads $(\mu(0) +
+\mu(1)) \, \delta_g + \mu(2) \, \delta_{2g}$, of expected size $1 + p_2$.
+If this law were generated, Lemma~\ref{cfg:lem-generated} would give $1 +
+p_2 = a + b \, (p_1 + 2 p_2)$ with $a, b \in \mathbb{N}$; the coordinates at
+$\sqrt{13}$ give $b = 0$, and then the coordinate $1/272$ at $\sqrt 2$
+contradicts $1 + p_2 = a$. So $\Theta \circ L$ is no test of $L_{\mathrm
+R}(L_{\mathrm R}(A))$.
+
+Finally, series of proofs are uniform points for every lift
+(Lemma~\ref{cfg:lem-unit-proofs}(2)). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Compounds and balanced blocks}\label{cfg:app-blocks}
+% ---------------------------------------------------------------------------
+
+Let $\mathcal S$ be a set of count laws, $\mathcal G$ the laws generated
+from it, and $L_{\mathcal S}$ the comparison lift of $\Sigma_{\mathcal G}$.
+For a count law $\mu$ and a law $\nu$, the \emph{$\mu$-compound} of $\nu$
+is the law of $F_1 + \dots + F_N$ for independent random forests $F_i$ of
+law $\nu$ and an independent $N$ of law $\mu$. Let $\mathcal K$ be the
+set of the laws of the sums $N_1 + \dots + N_n$, $n \ge 0$, of counts with
+laws in $\mathcal S$, under any joint law. For a \slack\ type $A$ we use
+$w = \weak_A \circ \der_{!A}$ and its powers $w^k$, for the product of
+morphisms out of ${!!A}$, as before Remark~\ref{cfg:rem-count-sharp},
+with $w^0 = \weak_{!A}$; $w^k$ is the series of a proof of ${!!\alpha}
+\vdash \unitp$, so it is a map to $\cunitp$ for every lift.
+
+\begin{lemma}[Compounds]\label{cfg:lem-compounds}
+Let $\mu \in \mathcal K$ and $\nu \in \mathcal G$, at a focus that
+accepts $c$.
+\begin{enumerate}
+\item The $\mu$-compound of $\nu$ lies in $\mathcal G$.
+\item For every \slack\ type $A$, $t_\mu := c \cdot \sum_k \mu(k) \, w^k$
+  is a test of $L_{\mathcal S}(L_{\mathcal S}(A))$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Let $\mu$ be the law of $N_1 + \dots + N_n$, and let the $F_{i, j}$
+be independent random forests of law $\nu$, independent of the $N_i$.
+Each segment $Y_i := F_{i,1} + \dots + F_{i, N_i}$ has the law of a random
+repetition, in $\mathcal G$, so $Y_1 + \dots + Y_n$ has a law in $\mathcal
+G$, by coupled sums; it is the sum of $N_1 + \dots + N_n$ independent
+forests of law $\nu$, so its law is the $\mu$-compound of $\nu$.
+
+(2) At a point $(v^!)^!$, $w^k \circ (v^!)^! = (\weak_A \circ
+v^!)^{\otimes k} = \emptyconf$, so $t_\mu$ accepts the points, with the
+total $c$. For $r$ admissible for $L_{\mathcal S}(A)$, $w^k \circ
+r^\sharp = (\weak_A \circ r)^{\otimes k} \circ \delta^{(k)}$ by~(C1); and
+$c \cdot \weak_A \circ r$ reads a law $\nu'$ in $\mathcal G$, as $c \cdot
+\weak_A$ is a test of $L_{\mathcal S}(A)$. As $\delta^{(k)} \circ e_f$ is
+the sum of the $e_{f_1} \otimes \dots \otimes e_{f_k}$ over the lists
+with $f_1 + \dots + f_k = f$, $t_\mu \circ r^\sharp$ reads the
+$\mu$-compound of $\nu'$, which lies in $\mathcal G$ by~(1).
+\end{proof}
+
+\begin{lemma}[Balanced blocks]\label{cfg:lem-balanced-blocks}
+Let $\nu$ be a count law that is not a point mass and has a rational mean.
+There are integers $q \ge 1$, $k \ge 2$, $d \ge 1$ and $S \ge \max(d, 2)$
+and two joint laws $P_0$ and $P_1$ of counts $X_1, \dots, X_k, Y_1,
+\dots, Y_k$, each of which has under both the law $\nu'$ of a sum of $q$
+independent counts of law $\nu$, such that $\sum_i X_i = \sum_i Y_i = S$
+under $P_0$, and $\{\sum_i X_i, \sum_i Y_i\} = \{S - d, S + d\}$ under
+$P_1$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let the mean be $a/q$ with integers $a \ge 1$ and $q \ge 1$; it is not
+$0$, as $\nu$ is not the point mass at $0$. Then $\nu'$, a law with
+finite support $V$, is not a point mass, and has the integer mean $e :=
+a$. Let $d$ be the least common multiple of the positive differences of
+elements of $V$, fix $v_1 < v_2$ in $V$, let $k \ge 2$ be a multiple of
+$d$ so large that
+\begin{leftdisplay}
+&\textstyle\nu'_\pm := \nu' \pm \frac{d}{k} \, \frac{\delta_{v_2} -
+  \delta_{v_1}}{v_2 - v_1}
+\end{leftdisplay}
+are laws, of the means $e \pm d/k$, and let $S := ke$. For $e' \in \{e -
+d/k, e, e + d/k\}$, the laws on $V$ of mean $e'$ form a polytope, cut out
+of the nonnegative functions on $V$ by two linear equations, so its
+vertices have at most two points in their support. At a vertex on $u_1 <
+u_2$, the weight of $u_2$ times $k$ is $(ke' - ku_1)/(u_2 - u_1)$, an
+integer, as $u_2 - u_1$ divides $d$, which divides $k$; so each vertex is
+the law of a uniformly chosen member of a list of $k$ elements of $V$
+with the sum $ke'$, and so is a vertex on one point. Under $P_0$, each
+block $(X_i)$ and $(Y_i)$ independently chooses a vertex of mean $e$,
+with the weights of a convex combination of vertices that gives $\nu'$,
+and lists its list in a uniformly random order: each count has the law
+$\nu'$, and each block sum is $S$. Under $P_1$, a fair coin chooses the
+block that realises $\nu'_+$ in the same way, with the sum $S + d$, the
+other block realising $\nu'_-$, with the sum $S - d$: each count has the
+law $\frac12 (\nu'_+ + \nu'_-) = \nu'$. Finally $S \ge k \ge d$ and $S
+\ge k \ge 2$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-rational-means}}\label{cfg:app-rational-means}
+% ---------------------------------------------------------------------------
+
+Take $q$, $k$, $d$, $S$, $\nu'$, $P_0$ and $P_1$ as in
+Lemma~\ref{cfg:lem-balanced-blocks}, for a law $\nu \in \mathcal S$ that
+is not a point mass and has a rational mean, with $w$ and $\der^{(2)} = \der_A
+\circ \der_{!A}$ as before Remark~\ref{cfg:rem-count-sharp}. For $a, b
+\ge 0$ let
+\begin{leftdisplay}
+&\pi_{a,b} := s' \cdot (w^a \circ \der_{!!A}) \cdot (w^b \circ
+  \der_{!!A}) \colon {!!!A} \to {!A}, \qquad s' := {!\der^{(2)}},
+\end{leftdisplay}
+with the product of morphisms out of ${!!!A}$ given, as for ${!!A}$, by
+their tensor after $\dup$. It is the series of the cut-free proof that
+promotes three derelictions and then, on the left, weakens $a$ copies of
+${!\alpha}$, derelicts them and contracts them into one ${!!\alpha}$, or
+weakens ${!!\alpha}$ if $a = 0$, derelicts this into ${!!!\alpha}$ and
+contracts it with the hypothesis, and does the same with $b$ copies. Its
+response answers $m$ leaves with $(\ell^m, E_a, E_b)$, so $Q_m \circ
+\pi_{a,b} = \sigma \circ Q_{(\ell^m, E_a, E_b)}$, with $\ell$ and $E_q$ as
+before Theorem~\ref{cfg:thm-deeper}
+(Lemma~\ref{cfg:lem-responses}(2)). For a set $\mathcal M \subseteq
+\mathbb{N}$ let $(a_m, b_m)$ be $(S + d, S - d)$ for $m \in \mathcal M$
+and $(S, S)$ otherwise, and
+\begin{leftdisplay}
+&h_{\mathcal M} := \textstyle\sum_m J_m \circ Q_m \circ \pi_{a_m, b_m}.
+\end{leftdisplay}
+For $\mathcal M \ne \mathcal M'$, some $m$ has $\{a_m, b_m\} \ne \{a'_m,
+b'_m\}$, so $Q_m \circ h_{\mathcal M} \ne Q_m \circ h_{\mathcal M'}$ by
+Lemma~\ref{cfg:lem-formula-trees}(2): the $h_{\mathcal M}$ are continuum
+many.
+
+\emph{Points.} Let $A$ be a \slack\ type, $L$ a lift, and $v$ a point of
+$A$; the points of $L(L(L(A)))$ are the $v_3 := ((v^!)^!)^!$
+(Proposition~\ref{cfg:prop-rigid}(2)). As $s' \circ v_3 = (\der^{(2)}
+\circ (v^!)^!)^! = v^!$ and $w^a \circ \der_{!!A} \circ v_3 = w^a \circ
+(v^!)^! = \emptyconf$, $\pi_{a,b} \circ v_3 = v^!$; so $Q_m \circ
+\pi_{a,b} \circ v_3 = v^{\otimes m}$ does not depend on $(a, b)$, and
+$h_{\mathcal M} \circ v_3 = v^!$ by Lemma~\ref{cfg:lem-merging}.
+
+\emph{Readings.} Let $L$ be $L_{\mathrm F}$ or $L_{\mathcal S}$, $x$ a
+test of $L(A)$, and $R$ admissible for $L(L(A))$, with $R \circ \eta =
+(v^!)^!$. Then $\rho := \der^{(2)} \circ R$ is admissible for $A$, as
+derelictions are maps, with $\rho \circ \eta = v$. By~(C3) and~(C1),
+$s' \circ R^\sharp = \rho^\sharp$ and $w^a \circ \der_{!!A} \circ R^\sharp
+= w^a \circ R$, and $R^\sharp$ is a morphism of comonoids, so
+\begin{leftdisplay}
+&\text{($\ast$)} \quad x \circ J_m \circ Q_m \circ \pi_{a,b} \circ
+  R^\sharp\\
+&\qquad\quad = \bigl((x \circ J_m \circ Q_m \circ \rho^\sharp) \otimes
+  (w^a \circ R) \otimes (w^b \circ R)\bigr) \circ \delta^{(3)},
+\end{leftdisplay}
+of total $x \circ J_m \circ v^{\otimes m}$. As $x \circ h_{\mathcal M}$
+accepts the points, it remains to show that $x \circ h_{\mathcal M} \circ
+R^\sharp$ reads a law of the lift when its total $x \circ v^!$ is $c$; let
+it be $c$.
+
+\emph{The forest lift.} Let $L = L_{\mathrm F}$, and $g$ a forest with
+one node. As $v \circ p_g$ is admissible for $A$ and $(v \circ
+p_g)^\sharp \circ e_{jg} = J_j \circ v^{\otimes j}$, as in the proof of
+Remark~\ref{cfg:rem-both-lifts}, $x \circ J_j \circ v^{\otimes j}$ is $c$
+for one $j = m_0$ and $\zs$ for the others. By ($\ast$), the terms of
+$h_{\mathcal M}$ and of $\pi := \pi_{a_{m_0}, b_{m_0}} = \sum_m J_m \circ
+Q_m \circ \pi$ with $m \ne m_0$ have the total $\zs$, so they vanish, as
+weights are nonnegative; so $x \circ h_{\mathcal M} \circ R^\sharp = x
+\circ J_{m_0} \circ Q_{m_0} \circ \pi \circ R^\sharp = x \circ \pi \circ
+R^\sharp$, which reads a point mass, as $\pi$ is the series of a proof
+and so a map.
+
+\emph{The lift $L_{\mathcal S}$.} Let $L = L_{\mathcal S}$. The test $x
+\circ \rho^\sharp$ reads a law in $\mathcal G$; as $\sum_m J_m \circ Q_m
+= \mathrm{id}$ and weights are nonnegative, $x \circ J_m \circ Q_m \circ
+\rho^\sharp \circ e_f = \gamma(m, f) \, c$ for a joint law $\gamma$ of a
+count $M$ and a random forest $G$, with the law of $G$ in $\mathcal G$.
+And $c \cdot w^k \circ R$ reads a law $\lambda_k$ in $\mathcal G$, as $c
+\cdot w^k$ is a test of $L(L(A))$. By
+($\ast$), $x \circ h_{\mathcal M} \circ R^\sharp$ reads the law of $G +
+B_1 + B_2$, where, given $M = m$, $B_1$ and $B_2$ are independent of each
+other and of $G$, of the laws $\lambda_{a_m}$ and $\lambda_{b_m}$. Draw
+instead, given $M = m$, counts $(X, Y)$ of the law $P_1$ if $m \in
+\mathcal M$ and $P_0$ otherwise, independent of $G$ given $M$, let $K_1 :=
+\sum_i X_i$ and $K_2 := \sum_i Y_i$, and draw $B'_1$ and $B'_2$
+independently given $(M, G, X, Y)$, of the laws $\lambda_{K_1}$ and
+$\lambda_{K_2}$. Given $M = m$, $\{K_1, K_2\} = \{a_m, b_m\}$, so $B'_1 +
+B'_2$ has the law $\lambda_{a_m} \ast \lambda_{b_m}$ of $B_1 + B_2$, and $G
++ B'_1 + B'_2$ has the law of $G + B_1 + B_2$. Whatever the law of $M$,
+each $X_i$ has the law $\nu'$ of a sum of $q$ independent counts of law
+$\nu \in \mathcal S$; writing each $X_i$ as such a sum, drawn from the
+conditional law of the $q$ counts given their sum, shows that the law
+$\mu_1$ of $K_1$ lies in $\mathcal K$. The law of $B'_1$ is $\sum_j \mu_1(j) \, \lambda_j$, which
+$t_{\mu_1} \circ R$ reads; as $t_{\mu_1}$ is a test of $L(L(A))$
+(Lemma~\ref{cfg:lem-compounds}(2)), it lies in $\mathcal G$, and so does
+the law of $B'_2$. So the law of $G + B'_1 + B'_2$, a coupled sum of
+random forests with laws in $\mathcal G$, lies in $\mathcal G$.
+
+So $h_{\mathcal M}$ is a uniform point for both lifts. \emph{No proof.}
+Let $\mathcal M$ be neither $\emptyset$ nor $\mathbb{N}$, and $m_1$ with
+$m_1 \in \mathcal M$ exactly when $0 \notin \mathcal M$. If $h_{\mathcal
+M}$ were the series of a proof, it would be the series of a cut-free proof
+$\pi$ with atomic axioms (Theorem~\ref{cfg:thm-two-lifts}). For the
+pattern $t(n)$ of $n$ copies of one labelled leaf, $n \mapsto H_\pi(t(n))$
+would be a template (Lemma~\ref{cfg:lem-responses}(1)), and $H_\pi(t(m))$
+would have the shape $(\ell^m, E_{a_m}, E_{b_m})$, as $Q_m \circ
+h_{\mathcal M} = Q_m \circ \pi_{a_m, b_m}$
+(Lemmas~\ref{cfg:lem-responses}(2) and~\ref{cfg:lem-formula-trees}(2)). In
+the values of a template the children of a node of the skeleton keep at
+least the children that they have at $n = 0$. At $n = 0$ the root has two
+children, with $a_0$ and $b_0$ children. If $0 \notin \mathcal M$, at
+$m_1$ the root would need two children with at least $S$ children each,
+among the copies of $\ell$, with one child, and $E_{S + d}$ and $E_{S -
+d}$: only $E_{S + d}$ qualifies, as $S \ge 2$ and $d \ge 1$. If $0 \in
+\mathcal M$, it would need a child with at least $S + d$ children, among
+the copies of $\ell$ and two copies of $E_S$: none qualifies. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{cfg:thm-closure-kinds}}\label{cfg:app-thm-closure-kinds}

@@ -12610,7 +12610,8 @@
     "copying:rem-foci",
     "cfg:lem-closure-kinds",
     "cfg:thm-mll",
-    "cfg:prop-convex"
+    "cfg:prop-convex",
+    "cfg:lem-formula-trees"
    ],
    "fingerprint": "b9fa1c1556a111e0",
    "proof_fingerprint": "665cda05d509a27a",
@@ -12759,7 +12760,8 @@
    ],
    "cited_by": [
     "cfg:cor-free-exponential",
-    "copying:prop-cfg-lafont"
+    "copying:prop-cfg-lafont",
+    "cfg:lem-unit-proofs"
    ],
    "fingerprint": "02909f78ddb5fed4",
    "proof_fingerprint": "45c569681e78b2c0",
@@ -12796,6 +12798,7 @@
     "cfg:lem-exp-unit",
     "cfg:def-lifts",
     "cfg:prop-rigid",
+    "cfg:lem-unit-proofs",
     "cfg:thm-every-lift"
    ],
    "fingerprint": "e843d8f6e6d7a4a9",
@@ -13020,9 +13023,11 @@
    "cites_sections": [],
    "cited_by": [
     "cfg:prop-rigid",
+    "cfg:lem-unit-proofs",
     "cfg:thm-mll",
     "cfg:lem-tensor-proofs",
-    "cfg:thm-count-depth"
+    "cfg:thm-count-depth",
+    "cfg:rem-both-lifts"
    ],
    "fingerprint": "33d0ab17fa904133",
    "proof_fingerprint": "32a638fc7da2efc1",
@@ -13101,6 +13106,7 @@
     "copying:positive"
    ],
    "cited_by": [
+    "cfg:lem-unit-proofs",
     "cfg:thm-closure-kinds"
    ],
    "fingerprint": "ea1fecf9a7342f50",
@@ -13145,11 +13151,14 @@
    ],
    "cited_by": [
     "cfg:prop-closure-lifts",
+    "cfg:lem-unit-proofs",
     "cfg:prop-comparison",
     "cfg:prop-meets",
     "cfg:thm-every-lift",
     "cfg:lem-tensor-proofs",
     "cfg:thm-count-depth",
+    "cfg:rem-both-lifts",
+    "cfg:prop-rational-means",
     "cfg:thm-closure-kinds"
    ],
    "fingerprint": "bc33db5592467175",
@@ -13258,15 +13267,58 @@
    "checks": []
   },
   {
+   "id": "LOG-530",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.22",
+   "title": "Proofs with units",
+   "label": "cfg:lem-unit-proofs",
+   "file": "sections/s8-configurations.tex",
+   "line": 962,
+   "end_line": 992,
+   "section": "8.4",
+   "section_title": "Lifts and soundness",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 1349,
+     "end_line": 1410
+    }
+   ],
+   "cites": [
+    "copying:thm-lafont",
+    "cfg:cor-free-exponential",
+    "cfg:prop-slack",
+    "cfg:prop-rigid",
+    "cfg:def-lifts"
+   ],
+   "cites_sections": [
+    "cfg:app-sound"
+   ],
+   "cited_by": [
+    "cfg:lem-responses",
+    "cfg:thm-two-lifts",
+    "cfg:rem-both-lifts",
+    "cfg:lem-reading"
+   ],
+   "fingerprint": "05074e6c252a4ccd",
+   "proof_fingerprint": "c1f7558ccfd15c2c",
+   "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$.\n\\begin{enumerate}\n\\item For objects $\\Psi_1, \\dots, \\Psi_n$, the tensor ${!\\Psi_1} \\otimes\n  \\dots \\otimes {!\\Psi_n}$, with the counit $\\weak \\otimes \\dots \\otimes\n  \\weak$ and the comultiplication that applies $\\dup$ to each factor and\n  then reorders the copies so that the first copies precede the second\n  ones, is a commutative comonoid, the \\emph{comonoid of the context};\n  its $k$-fold comultiplication $\\delta^{(k)}$ applies $\\dup^{(k)}$ to each\n  factor and reorders the copies in the same way. For every $f \\colon\n  {!\\Psi_1} \\otimes \\dots \\otimes {!\\Psi_n} \\to \\Psi$,\n  \\begin{leftdisplay}\n  &f^\\sharp = {!f} \\circ m^{(n)} \\circ (\\dig \\otimes \\dots \\otimes \\dig),\n  \\end{leftdisplay}\n  where $m^{(0)} := m_I$, $m^{(1)} := \\mathrm{id}$ and $m^{(n)} := m\n  \\circ (m^{(n - 1)} \\otimes \\mathrm{id})$ for $n \\ge 2$.\n\\item Fix a focus and a lift. The series of every proof of a positive\n  sequent with units $\\Gamma \\vdash C$, with or without cut, is a uniform\n  point of it, that is, a series that is a map $\\Gamma \\to C$ in every\n  interpretation; it depends neither on the interpretation, nor on the\n  focus, nor on the lift. Rule by rule, an axiom gives the identity,\n  exchange a symmetry, and cut the composite; the left rules of $\\tp$ and\n  of the unit keep the series; the right rule of the unit gives\n  $\\emptyconf$, and that of $\\tp$ the tensor $f \\otimes g$ of the series\n  of the premises;\n  dereliction, weakening and contraction of a hypothesis ${!X}$ compose\n  the series with $\\der$, $\\weak$ and $\\dup$ at this hypothesis; and\n  promotion turns the series $f$ of its premise into $f^\\sharp$, for the\n  comonoid of the context.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "LOG-462",
    "kind": "definition",
    "name": "Definition",
-   "number": "8.22",
+   "number": "8.23",
    "title": "Test comonoids and comparison lifts",
    "label": "cfg:def-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 948,
-   "end_line": 972,
+   "line": 1004,
+   "end_line": 1028,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -13287,12 +13339,12 @@
    "id": "LOG-463",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.23",
+   "number": "8.24",
    "title": "Comparison lifts are lifts",
    "label": "cfg:prop-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 974,
-   "end_line": 979,
+   "line": 1030,
+   "end_line": 1035,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13301,8 +13353,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 1349,
-     "end_line": 1398
+     "line": 1413,
+     "end_line": 1462
     }
    ],
    "cites": [
@@ -13313,7 +13365,8 @@
    ],
    "cited_by": [
     "cfg:prop-meets",
-    "cfg:thm-every-lift"
+    "cfg:thm-every-lift",
+    "cfg:prop-forest-lifts"
    ],
    "fingerprint": "45e3d18d338c4c4e",
    "proof_fingerprint": "903e8f92db224fbe",
@@ -13324,12 +13377,12 @@
    "id": "LOG-464",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.24",
+   "number": "8.25",
    "title": "Meets of lifts",
    "label": "cfg:prop-meets",
    "file": "sections/s8-configurations.tex",
-   "line": 982,
-   "end_line": 1000,
+   "line": 1038,
+   "end_line": 1056,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13338,8 +13391,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 1401,
-     "end_line": 1452
+     "line": 1465,
+     "end_line": 1516
     }
    ],
    "cites": [
@@ -13360,12 +13413,12 @@
    "id": "LOG-465",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.25",
+   "number": "8.26",
    "title": "Every lift is a meet of comparison lifts",
    "label": "cfg:thm-every-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1007,
-   "end_line": 1016,
+   "line": 1063,
+   "end_line": 1072,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13374,8 +13427,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 1455,
-     "end_line": 1474
+     "line": 1519,
+     "end_line": 1538
     }
    ],
    "cites": [
@@ -13396,12 +13449,12 @@
    "id": "LOG-466",
    "kind": "remark",
    "name": "Remark",
-   "number": "8.26",
+   "number": "8.27",
    "title": "Liftings of monads",
    "label": "cfg:rem-ksu",
    "file": "sections/s8-configurations.tex",
-   "line": 1019,
-   "end_line": 1033,
+   "line": 1075,
+   "end_line": 1089,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -13425,12 +13478,12 @@
    "id": "LOG-467",
    "kind": "example",
    "name": "Example",
-   "number": "8.27",
+   "number": "8.28",
    "title": "The lifts of this section",
    "label": "cfg:ex-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1035,
-   "end_line": 1077,
+   "line": 1091,
+   "end_line": 1133,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13439,8 +13492,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 1477,
-     "end_line": 1523
+     "line": 1541,
+     "end_line": 1587
     }
    ],
    "cites": [
@@ -13450,7 +13503,10 @@
     "cfg:prop-meets"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "cfg:def-forest-lifts",
+    "cfg:prop-forest-lifts"
+   ],
    "fingerprint": "5e03e2ac96fe1609",
    "proof_fingerprint": "018a13b5d06cfb45",
    "statement": "Each lift used below is a comparison lift or a meet of comparison lifts,\nat every focus.\n\\begin{enumerate}\n\\item \\emph{Graded lifts}. For a countable commutative monoid $G$, let\n  $D_G := \\bigoplus_{g \\in G} (I, \\emptyconf)$\n  (Theorem~\\ref{copying:thm-biproducts} and\n  Remark~\\ref{cfg:rem-countable-biproduct}), with injections $e_g$,\n  projections $p_g$, $\\delta := \\sum_k \\sum_{i + j = k} (e_i \\otimes\n  e_j) \\circ p_k$, $\\omega := p_0$ and $H := \\{\\eta\\}$, $\\eta := \\sum_g\n  e_g$. The \\emph{single-grade} predicate holds of a test $x$ when\n  $\\foc(x \\circ e_g)$ for one $g$ and $x \\circ e_g = \\zs$ for the others.\n  It gives with $G = \\mathbb{N}$, where $D_{\\mathbb{N}}$ is the free\n  exponential of the unit (Lemma~\\ref{cfg:lem-exp-unit}) and $\\eta =\n  \\emptyconf^!$, the \\emph{count lift} $L_{\\mathbb{N}}$, and with $\\{0, 1,\n  2\\}$ and addition capped at $2$ the \\emph{capped lift}; the\n  \\emph{six-grade lift} takes $G = \\{0, 1\\} \\times \\{0, 1, 2\\}$, the\n  maximum on the first coordinate and capped addition on the second, and\n  the tests $x$ with $\\foc(x \\circ \\eta)$ such that, if $x \\circ e_{(0,0)}\n  \\ne \\zs$ and $x \\circ e_g \\ne \\zs$ for some $g$ with a positive second\n  coordinate, then $x \\circ e_g \\ne \\zs$ for some $g$ with second\n  coordinate $2$. Every such $G$ gives a lift, of \\emph{single grades on\n  $G$}; $\\{0, 1\\}$ with the maximum gives the \\emph{max lift}, and\n  $\\mathbb{Z}/2$ the \\emph{parity lift}.\n\\item The \\emph{tangent lift}: $D := (I, \\emptyconf) \\oplus (I,\n  \\emptyconf)$ with injections $\\eta$ and $\\xi$, $\\omega := p_\\eta$,\n  $\\delta := (\\eta \\otimes \\eta) \\circ p_\\eta + (\\xi \\otimes \\eta + \\eta\n  \\otimes \\xi) \\circ p_\\xi$, $H := \\{\\eta\\}$, and the tests $x$ with\n  $\\foc(x \\circ \\eta)$ and $x \\circ \\xi \\in \\mathbb{N} \\cdot (x \\circ\n  \\eta)$.\n\\item \\emph{Shape lifts}: $D_{\\mathbb{N}}$ as in~(1), and, for a family\n  $\\mathcal S$ of subsets of $\\mathbb{N} \\times \\mathrm{Conf}$, where\n  $\\mathrm{Conf}$ is the set of configurations without literals, closed\n  under subsets and under fibrewise sums $S \\oplus S' := \\{(n + n', K) :\n  (n, K) \\in S, (n', K) \\in S'\\}$ and containing $\\{0\\} \\times\n  \\operatorname{supp}(s)$ for every accepted $s$, the tests $x$ whose\n  \\emph{support} $\\{(n, K) : (x \\circ e_n)(K) \\ne 0\\}$ is in $\\mathcal\n  S$. All subsets give the polar lift; the sets with one first coordinate\n  give the count lift of~(1).\n\\item \\emph{Meets}: the least lift, and the meet of the count, capped,\n  tangent and six-grade lifts.\n\\end{enumerate}",
@@ -13460,12 +13516,12 @@
    "id": "LOG-468",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.28",
+   "number": "8.29",
    "title": "Multiplicative linear logic over configurations",
    "label": "cfg:thm-mll",
    "file": "sections/s8-configurations.tex",
-   "line": 1093,
-   "end_line": 1116,
+   "line": 1149,
+   "end_line": 1172,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -13474,8 +13530,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 1526,
-     "end_line": 1754
+     "line": 1590,
+     "end_line": 1818
     }
    ],
    "cites": [
@@ -13498,12 +13554,12 @@
    "id": "LOG-469",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.29",
+   "number": "8.30",
    "title": "Convex foci",
    "label": "cfg:prop-convex",
    "file": "sections/s8-configurations.tex",
-   "line": 1136,
-   "end_line": 1146,
+   "line": 1192,
+   "end_line": 1202,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -13512,8 +13568,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 1149,
-     "end_line": 1166
+     "line": 1205,
+     "end_line": 1222
     }
    ],
    "cites": [
@@ -13534,12 +13590,12 @@
    "id": "LOG-470",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.30",
+   "number": "8.31",
    "title": "Merging copies",
    "label": "cfg:lem-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 1202,
-   "end_line": 1214,
+   "line": 1258,
+   "end_line": 1270,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13550,7 +13606,10 @@
    "cites_sections": [],
    "cited_by": [
     "cfg:lem-tensor-proofs",
-    "cfg:thm-count-depth"
+    "cfg:thm-count-depth",
+    "cfg:lem-formula-trees",
+    "cfg:prop-rational-means",
+    "cfg:lem-reading"
    ],
    "fingerprint": "5edb2c4edbaf91f4",
    "proof_fingerprint": null,
@@ -13561,12 +13620,12 @@
    "id": "LOG-471",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.31",
+   "number": "8.32",
    "title": "Proofs with tensor conclusions",
    "label": "cfg:lem-tensor-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1241,
-   "end_line": 1249,
+   "line": 1297,
+   "end_line": 1305,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13575,8 +13634,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 1858,
-     "end_line": 2014
+     "line": 1922,
+     "end_line": 2078
     }
    ],
    "cites": [
@@ -13595,7 +13654,9 @@
     "cfg:app-extensions"
    ],
    "cited_by": [
-    "cfg:thm-count-depth"
+    "cfg:thm-count-depth",
+    "cfg:lem-responses",
+    "cfg:lem-reading"
    ],
    "fingerprint": "ea02d6743e9ff066",
    "proof_fingerprint": "78bbcbdce8baeba9",
@@ -13606,12 +13667,12 @@
    "id": "LOG-472",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.32",
+   "number": "8.33",
    "title": "The count lift",
    "label": "cfg:thm-count-depth",
    "file": "sections/s8-configurations.tex",
-   "line": 1252,
-   "end_line": 1263,
+   "line": 1308,
+   "end_line": 1319,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13620,8 +13681,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 1858,
-     "end_line": 2014
+     "line": 1922,
+     "end_line": 2078
     }
    ],
    "cites": [
@@ -13641,7 +13702,9 @@
    ],
    "cited_by": [
     "cfg:lem-tensor-proofs",
-    "cfg:thm-closure-kinds"
+    "cfg:thm-closure-kinds",
+    "cfg:lem-reading",
+    "cfg:lem-uniform-responses"
    ],
    "fingerprint": "ce385feed2d051d5",
    "proof_fingerprint": "78bbcbdce8baeba9",
@@ -13652,12 +13715,12 @@
    "id": "LOG-473",
    "kind": "remark",
    "name": "Remark",
-   "number": "8.33",
+   "number": "8.34",
    "title": "Sharpness",
    "label": "cfg:rem-count-sharp",
    "file": "sections/s8-configurations.tex",
-   "line": 1287,
-   "end_line": 1297,
+   "line": 1343,
+   "end_line": 1353,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13666,7 +13729,10 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "cfg:rem-both-lifts",
+    "cfg:prop-rational-means"
+   ],
    "fingerprint": "89f5a6e7170716a0",
    "proof_fingerprint": null,
    "statement": "At the focus $\\eqto{\\zs}$ and at the empty focus, $\\frac12 (\\der^{(2)}\n+ \\der^{(2)} \\cdot w)$ is a uniform point of ${!!\\alpha} \\vdash \\alpha$\nfor the count lift that is the series of no proof, as the $\\der^{(2)}\n\\cdot w^k$ have pairwise disjoint supports. It sends each $u_2$ to $u$. At $\\eqto{\\zs}$, for a test\n$x$ of $A$ and an admissible $r$, the reading $x \\circ \\frac12 (\\der^{(2)} +\n\\der^{(2)} \\cdot w) \\circ r^\\sharp$ has the total $x \\circ u = \\zs$ for a point $u$,\nso all its grades are $\\zs$. At the empty focus a \\slack\\ type has no\npoint or no test; if $A$ has no point, no family into ${!A}$ is\nadmissible, and every test of ${!!A}$ is allowed.",
@@ -13676,12 +13742,12 @@
    "id": "LOG-474",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.34",
+   "number": "8.35",
    "title": "Sequents without uniform points, and classical MELL",
    "label": "cfg:prop-no-points",
    "file": "sections/s8-configurations.tex",
-   "line": 1305,
-   "end_line": 1319,
+   "line": 1361,
+   "end_line": 1375,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13703,12 +13769,12 @@
    "id": "LOG-475",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.35",
+   "number": "8.36",
    "title": "Proofs with an exponential conclusion",
    "label": "cfg:lem-promotion-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1346,
-   "end_line": 1351,
+   "line": 1402,
+   "end_line": 1407,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -13727,12 +13793,12 @@
    "id": "LOG-476",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.36",
+   "number": "8.37",
    "title": "Four lifts suffice",
    "label": "cfg:thm-four-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1369,
-   "end_line": 1389,
+   "line": 1425,
+   "end_line": 1445,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -13743,7 +13809,9 @@
     "cfg:thm-sound"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "cfg:rem-both-lifts"
+   ],
    "fingerprint": "a9de8e6dfebc61e7",
    "proof_fingerprint": null,
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$, at a focus that accepts\n$\\lambda\\emptyconf$ for some $0 < \\lambda < \\infty$, as every focus of\nTable~\\ref{copying:table-foci} does, and a morphism $f \\colon {!!A} \\to\n{!A}$ of $\\Kar(\\Cfg)$. The following are equivalent:\n\\begin{enumerate}\n\\item $f$ is a uniform point of ${!!\\alpha} \\vdash {!\\alpha}$ for every\n  lift;\n\\item $f$ is a uniform point of ${!!\\alpha} \\vdash {!\\alpha}$ for each of\n  the count, the capped, the tangent and the six-grade lifts;\n\\item $f$ is one of the $P_{i,j}$ and $Q_{i,j}$;\n\\item $f$ is the series of a cut-free proof of ${!!\\alpha} \\vdash\n  {!\\alpha}$ in intuitionistic MELL;\n\\item $f$ is the series of a proof of ${!!\\alpha} \\vdash {!\\alpha}$ in\n  MELL.\n\\end{enumerate}\nAt a focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, they are also\nequivalent to: $f$ is\nthe series of a proof in MELL with both mix rules, read as in\nTheorem~\\ref{cfg:thm-sound}(3).",
@@ -13753,12 +13821,12 @@
    "id": "LOG-477",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.37",
+   "number": "8.38",
    "title": "One lift for each focus with four scalars",
    "label": "cfg:thm-one-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1409,
-   "end_line": 1421,
+   "line": 1465,
+   "end_line": 1477,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -13777,12 +13845,12 @@
    "id": "LOG-478",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.38",
+   "number": "8.39",
    "title": "Single lifts",
    "label": "cfg:thm-single-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1438,
-   "end_line": 1459,
+   "line": 1494,
+   "end_line": 1515,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -13791,7 +13859,9 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "cfg:rem-both-lifts"
+   ],
    "fingerprint": "f3df022e46b4af38",
    "proof_fingerprint": null,
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$ and the sequent ${!!\\alpha}\n\\vdash {!\\alpha}$. Say that a lift has \\emph{zero-copy tests} when every\ntest $t$ of every ${!A}$ with $c := t \\circ J_0 \\ne \\zs$ has $(t - c\n\\cdot \\weak) \\circ u^! = \\zs$ for every point $u$ of $A$; $c \\cdot\n\\weak$ is the part of $t$ without literals.\n\\begin{enumerate}\n\\item At every focus, for every lift with zero-copy tests, among them the\n  count, the capped and the least lift, and for all $j, k, l \\ge 0$, the\n  series\n  \\begin{leftdisplay}\n  f_{j;k,l} := \\textstyle\\sum_n J_n \\circ Q_{T_n}, \\qquad T_0 :=\n    (()^j), \\quad T_n := ((\\bullet)^n, ()^{kn + l}) \\ (n \\ge 1),\n  \\end{leftdisplay}\n  is a uniform point; for $j \\ne l$ it is the series of no proof.\n\\item At a focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, every\n  lift has a uniform point that is the series of no proof.\n\\item At every focus that accepts a finite scalar other than $\\zs$,\n  $\\frac12 (P_{0,0} + P_{0,2})$ is a uniform point for the tangent lift\n  and the series of no proof.\n\\end{enumerate}",
@@ -13801,12 +13871,12 @@
    "id": "LOG-479",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.39",
+   "number": "8.40",
    "title": "Deeper exponentials",
    "label": "cfg:thm-deeper",
    "file": "sections/s8-configurations.tex",
-   "line": 1468,
-   "end_line": 1490,
+   "line": 1524,
+   "end_line": 1546,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -13815,22 +13885,358 @@
    "proofs": [],
    "cites": [],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "cfg:prop-rational-means"
+   ],
    "fingerprint": "dfae19ca73d63adb",
    "proof_fingerprint": null,
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$, at a focus that accepts\n$\\lambda\\emptyconf$ for some $0 < \\lambda < \\infty$, and let $d \\ge 3$.\n\\begin{enumerate}\n\\item The series $H_0 := \\sum_m J_m \\circ Q_{T_m}$ with $T_m := (\\ell^m,\n  E_4, E_4)$ for even $m$ and $T_m := (\\ell^m, E_3, E_5)$ for odd $m$ is a\n  uniform point of ${!!!\\alpha} \\vdash {!\\alpha}$ for each of the count,\n  capped, tangent and six-grade lifts, and the series of no proof.\n\\item The series $D'' := \\sum_m J_m \\circ Q_{D_m}$ with\n  \\begin{leftdisplay}\n  &D_0 := (E_7), \\qquad D_m := (\\ell^m, E_7, E_{3 + m}, E_3^{2m - 1})\n    \\quad (m \\ge 1),\n  \\end{leftdisplay}\n  is a uniform point of ${!!!\\alpha} \\vdash {!\\alpha}$ for the tangent lift,\n  the six-grade lift and every lift of single grades on a countable\n  commutative monoid, and the series of no proof.\n\\item The series $f_3 := \\sum_m J_m \\circ Q_{(\\ell^m, E_{\\lfloor m/2\n  \\rfloor}, E_{\\lceil m/2 \\rceil})}$, a uniform point of ${!!!\\alpha}\n  \\vdash {!\\alpha}$ for the count lift, is not one for the capped lift.\n\\end{enumerate}\nComposed with $d - 3$ derelictions, $H_0$ and $D''$ are such points of\n${!^d\\alpha} \\vdash {!\\alpha}$.",
    "checks": []
   },
   {
+   "id": "LOG-531",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.41",
+   "title": "Trees of a formula",
+   "label": "cfg:lem-formula-trees",
+   "file": "sections/s8-configurations.tex",
+   "line": 1584,
+   "end_line": 1600,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 2427,
+     "end_line": 2469
+    }
+   ],
+   "cites": [
+    "copying:thm-cfg",
+    "cfg:lem-merging"
+   ],
+   "cites_sections": [
+    "cfg:app-merging"
+   ],
+   "cited_by": [
+    "cfg:lem-responses",
+    "cfg:thm-two-lifts",
+    "cfg:rem-both-lifts",
+    "cfg:prop-rational-means",
+    "cfg:lem-reading",
+    "cfg:lem-uniform-responses"
+   ],
+   "fingerprint": "6fe8caa04b7b0431",
+   "proof_fingerprint": "a0d3d71fd1cfcbc6",
+   "statement": "Let $X$ be a positive formula with units, or a list of them.\n\\begin{enumerate}\n\\item $\\sum_T J_T \\circ Q_T = \\mathrm{id}_{\\lb X \\rb}$, summed over the\n  trees of $X$; $Q_T \\circ X[u] = \\bigotimes_l u_{o(l)}$, the tensor over\n  the leaves $l$ of $T$ of the point at the leaf $o(l)$ of $X$ of which\n  $l$ is a copy; and a reordering $T'$ of $T$, with the permutation $\\pi$\n  of the leaves, has $J_{T'} = J_T \\circ \\pi$ and $Q_{T'} = \\pi^{-1}\n  \\circ Q_T$.\n\\item $Q_T \\circ J_{T'} = \\zs$ unless $T$ and $T'$ have the same shape.\n\\item For every object $B$ and all $k_1, \\dots, k_p \\ge 0$, $(Q^B_{k_1}\n  \\otimes \\dots \\otimes Q^B_{k_p}) \\circ \\dup^{(p)} = Q^B_{k_1 + \\dots +\n  k_p}$; and for every commutative comonoid $(D, \\omega, \\delta)$ and\n  every $f \\colon D \\to B$, $Q^B_k \\circ f^\\sharp = f^{\\otimes k} \\circ\n  \\delta^{(k)}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-532",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "8.42",
+   "title": "Patterns and templates",
+   "label": "cfg:def-templates",
+   "file": "sections/s8-configurations.tex",
+   "line": 1645,
+   "end_line": 1669,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "bd4ce2b0501cebc9",
+   "proof_fingerprint": null,
+   "statement": "Let $X$ be a positive formula with units, or a list of them, and $r \\ge\n0$.\n\\begin{enumerate}\n\\item A \\emph{pattern} in $X$ with the variables $n = (n_1, \\dots, n_r)$\n  is a labelled leaf at an atom, $\\diamond$ at $\\unitp$, a pair of\n  patterns at $X_1 \\tp X_2$, a family of patterns at a list, and at\n  ${!X'}$ a finite list of patterns in $X'$, the \\emph{individual\n  children}, together with finitely many \\emph{blocks} $(l, E)$, each\n  standing for $n_l$ copies of a labelled shape $E$ of $X'$; at $n \\in\n  \\mathbb{N}^r$ it gives a labelled shape $t(n)$ of $X$. Variables and\n  labels may repeat.\n\\item A \\emph{template} $\\mathcal T = (S, C)$ in $r$ variables is a\n  labelled shape $S$ of $X$, the \\emph{skeleton}, with, for each list\n  node $v$ of $S$, a node of a formula ${!X_v}$, and each $l \\le r$, a\n  finite multiset $C_{v, l}$ of labelled shapes of $X_v$, a\n  \\emph{decoration}. Its value $\\mathcal T(n)$ is $S$ with $\\sum_l n_l\n  \\cdot C_{v, l}$ added to the children of each list node $v$. A function\n  from $\\mathbb{N}^r$ to labelled shapes \\emph{is a template} when it is\n  $n \\mapsto \\mathcal T(n)$ for a template $\\mathcal T$.\n\\item A response function $H$ of $\\Gamma \\vdash C$ has \\emph{property\n  (P)} when $n \\mapsto H(t(n))$ is a template for every pattern $t(n)$ in\n  $C$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-533",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.43",
+   "title": "Proofs act through their responses",
+   "label": "cfg:lem-responses",
+   "file": "sections/s8-configurations.tex",
+   "line": 1675,
+   "end_line": 1685,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 2472,
+     "end_line": 2520
+    }
+   ],
+   "cites": [
+    "cfg:lem-unit-proofs",
+    "cfg:lem-formula-trees",
+    "cfg:lem-tensor-proofs"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-two-lifts",
+    "cfg:prop-rational-means"
+   ],
+   "fingerprint": "e5e9501fe4b70b00",
+   "proof_fingerprint": "ed088c18bc4e346c",
+   "statement": "Let $\\pi$ be a cut-free proof of a positive sequent with units $\\Gamma\n\\vdash C$ with atomic axioms, of series $\\lb \\pi \\rb$.\n\\begin{enumerate}\n\\item $H_\\pi$ is a response function with property (P).\n\\item For every tree $t$ of $C$, with its leaves as labels, $Q_t \\circ \\lb\n  \\pi \\rb = \\sigma \\circ Q_T$ for a tree $T$ of the shape $H_\\pi(t)$ and\n  the bijection $\\sigma$ from the leaves of $T$ to those of $t$ that the\n  labels give.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-534",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.44",
+   "title": "Responses with templates come from proofs",
+   "label": "cfg:lem-reconstruction",
+   "file": "sections/s8-configurations.tex",
+   "line": 1692,
+   "end_line": 1696,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 2634,
+     "end_line": 2885
+    }
+   ],
+   "cites": [
+    "cfg:lem-forest-templates"
+   ],
+   "cites_sections": [
+    "cfg:app-forest-templates"
+   ],
+   "cited_by": [
+    "cfg:thm-two-lifts"
+   ],
+   "fingerprint": "590213130d287edb",
+   "proof_fingerprint": "8a6b8ab3a5aa4301",
+   "statement": "For every positive sequent with units $\\Gamma \\vdash C$, every response\nfunction with property (P) is the response $H_\\pi$ of a cut-free proof\n$\\pi$ of $\\Gamma \\vdash C$ with atomic axioms.",
+   "checks": []
+  },
+  {
+   "id": "LOG-535",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "8.45",
+   "title": "The forest and repetition lifts",
+   "label": "cfg:def-forest-lifts",
+   "file": "sections/s8-configurations.tex",
+   "line": 1743,
+   "end_line": 1756,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "cfg:ex-lifts"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "9d4ea342a530d98f",
+   "proof_fingerprint": null,
+   "statement": "Fix a focus $\\foc$ and an accepted scalar $c = \\lambda\\emptyconf$, $0 <\n\\lambda < \\infty$. Let $(D_{\\mathcal F}, \\omega, \\delta)$, with $H =\n\\{\\eta\\}$, be the comonoid of Example~\\ref{cfg:ex-lifts}(1) for the\nmonoid $\\mathcal F$. For a set $\\mathcal G$ of laws, let\n$\\Sigma_{\\mathcal G}$ hold of a test $\\varphi$ of $D_{\\mathcal F}$ when\n$\\foc(\\varphi \\circ \\eta)$ and, if $\\varphi \\circ \\eta = c$, there is a\nlaw $\\nu$ in $\\mathcal G$, which $\\varphi$ \\emph{reads}, with $\\varphi\n\\circ e_f = \\nu(f) \\, c$ for every forest $f$. The \\emph{forest lift}\n$L_{\\mathrm F}$ and the \\emph{repetition lift} $L_{\\mathrm R}$ are the\ncomparison lifts of $(D_{\\mathcal F}, \\omega, \\delta, H,\n\\Sigma_{\\mathcal G})$ for $\\mathcal G$ the point masses and for $\\mathcal\nG$ the laws generated from the chosen count laws.",
+   "checks": []
+  },
+  {
+   "id": "LOG-536",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.46",
+   "title": "The forest and repetition lifts are lifts",
+   "label": "cfg:prop-forest-lifts",
+   "file": "sections/s8-configurations.tex",
+   "line": 1761,
+   "end_line": 1767,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 2888,
+     "end_line": 2914
+    }
+   ],
+   "cites": [
+    "cfg:prop-comparison",
+    "cfg:ex-lifts"
+   ],
+   "cites_sections": [
+    "cfg:app-ex-lifts"
+   ],
+   "cited_by": [
+    "cfg:thm-two-lifts",
+    "cfg:lem-reading"
+   ],
+   "fingerprint": "09641e739bf73a33",
+   "proof_fingerprint": "f79095e2fbd72a19",
+   "statement": "At every focus that accepts $c = \\lambda\\emptyconf$, $0 < \\lambda <\n\\infty$, and for every set $\\mathcal G$ of laws that contains the point\nmass at $0$ and is closed under coupled sums, the comparison lift of\n$\\Sigma_{\\mathcal G}$ is a lift to \\slack\\ types. In particular\n$L_{\\mathrm F}$ and $L_{\\mathrm R}$ are lifts.",
+   "checks": []
+  },
+  {
+   "id": "LOG-537",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.47",
+   "title": "Two lifts for positive sequents",
+   "label": "cfg:thm-two-lifts",
+   "file": "sections/s8-configurations.tex",
+   "line": 1770,
+   "end_line": 1784,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3293,
+     "end_line": 3364
+    }
+   ],
+   "cites": [
+    "cfg:lem-unit-proofs",
+    "cfg:prop-forest-lifts",
+    "cfg:lem-uniform-responses",
+    "cfg:lem-reading",
+    "cfg:lem-formula-trees",
+    "cfg:lem-chain",
+    "cfg:lem-global",
+    "cfg:lem-forest-templates",
+    "cfg:lem-reconstruction",
+    "cfg:lem-responses"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:rem-both-lifts",
+    "cfg:prop-rational-means"
+   ],
+   "fingerprint": "b725ce274baa1239",
+   "proof_fingerprint": "13fa62ed39b621d2",
+   "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$, at a focus that accepts $c =\n\\lambda\\emptyconf$ for some $0 < \\lambda < \\infty$, a positive sequent\nwith units $\\Gamma \\vdash C$, and a morphism $h \\colon \\lb \\Gamma \\rb \\to\n\\lb C \\rb$ of $\\Kar(\\Cfg)$. The following are equivalent:\n\\begin{enumerate}\n\\item $h$ is a uniform point of $\\Gamma \\vdash C$ for every lift;\n\\item $h$ is a uniform point of $\\Gamma \\vdash C$ for the forest lift and\n  for the repetition lift;\n\\item $h$ is the series of a cut-free proof of $\\Gamma \\vdash C$ with\n  atomic axioms in intuitionistic MELL with the rules of the unit;\n\\item $h$ is the series of a proof of $\\Gamma \\vdash C$ in this calculus,\n  with cut.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-538",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "8.48",
+   "title": "Both lifts are needed",
+   "label": "cfg:rem-both-lifts",
+   "file": "sections/s8-configurations.tex",
+   "line": 1805,
+   "end_line": 1821,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3367,
+     "end_line": 3446
+    }
+   ],
+   "cites": [
+    "cfg:rem-count-sharp",
+    "cfg:thm-four-lifts",
+    "cfg:thm-single-lifts",
+    "cfg:lem-formula-trees",
+    "cfg:prop-rigid",
+    "cfg:lem-reading",
+    "cfg:lem-unit-proofs",
+    "cfg:prop-slack",
+    "cfg:thm-two-lifts",
+    "cfg:lem-generated"
+   ],
+   "cites_sections": [
+    "cfg:app-extensions",
+    "cfg:app-readings"
+   ],
+   "cited_by": [
+    "cfg:prop-rational-means"
+   ],
+   "fingerprint": "64ee1e4752acf47b",
+   "proof_fingerprint": "7f8c4ac49fbc1b91",
+   "statement": "At every focus that accepts $c$, let $s := {!\\der_A} \\colon {!!A} \\to\n{!A}$ and $p := (1 + \\sqrt 2 + \\sqrt 3)/24$, with $w = \\weak_A \\circ\n\\der_{!A}$ and the product of morphisms out of ${!!A}$ as before\nRemark~\\ref{cfg:rem-count-sharp}. The series\n\\begin{leftdisplay}\n&K := s \\cdot \\bigl((1 - p) \\, \\weak_{!A} + p \\, w\\bigr) = (1 - p) \\,\n  P_{0,0} + p \\, P_{0,1},\\\\\n&L := J_0 \\circ w + \\textstyle\\sum_{n \\ge 1} J_n \\circ Q_n \\circ s =\n  f_{1;0,0},\n\\end{leftdisplay}\nwith $P_{i,j}$ and $f_{j;k,l}$ as in Theorems~\\ref{cfg:thm-four-lifts}\nand~\\ref{cfg:thm-single-lifts}, are uniform points of ${!!\\alpha} \\vdash\n{!\\alpha}$, $K$ for the repetition lift and $L$ for the forest lift. $K$\nis not one for the forest lift, nor $L$ for the repetition lift; so\nneither is the series of a proof.",
+   "checks": []
+  },
+  {
+   "id": "LOG-539",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.49",
+   "title": "Rational means do not suffice",
+   "label": "cfg:prop-rational-means",
+   "file": "sections/s8-configurations.tex",
+   "line": 1827,
+   "end_line": 1835,
+   "section": "8.7",
+   "section_title": "Every lift at once",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3535,
+     "end_line": 3647
+    }
+   ],
+   "cites": [
+    "cfg:lem-balanced-blocks",
+    "cfg:rem-count-sharp",
+    "cfg:thm-deeper",
+    "cfg:lem-responses",
+    "cfg:lem-formula-trees",
+    "cfg:prop-rigid",
+    "cfg:lem-merging",
+    "cfg:rem-both-lifts",
+    "cfg:lem-compounds",
+    "cfg:thm-two-lifts"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "a0a85c4590f5344b",
+   "proof_fingerprint": "da0dd04cd7bac471",
+   "statement": "Let $\\mathcal S$ be a set of count laws, and $L_{\\mathcal S}$ the\ncomparison lift of $\\Sigma_{\\mathcal G}$ for the laws $\\mathcal G$\ngenerated from $\\mathcal S$, at a focus that accepts $c =\n\\lambda\\emptyconf$, $0 < \\lambda < \\infty$. If some law in $\\mathcal S$\nis not a point mass and has a rational mean, then the uniform points of\n${!!!\\alpha} \\vdash {!\\alpha}$ for both $L_{\\mathrm F}$ and $L_{\\mathcal\nS}$ include continuum many that are the series of no proof.",
+   "checks": []
+  },
+  {
    "id": "LOG-480",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.40",
+   "number": "8.50",
    "title": "The exponential in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 1517,
-   "end_line": 1536,
+   "line": 1865,
+   "end_line": 1884,
    "section": "8.8",
    "section_title": "The \\intv\\ and \\tgt\\ kinds",
    "status_class": "by hand",
@@ -13839,8 +14245,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2363,
-     "end_line": 2402
+     "line": 3650,
+     "end_line": 3689
     }
    ],
    "cites": [
@@ -13863,12 +14269,12 @@
    "id": "LOG-130",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "8.41",
+   "number": "8.51",
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s8-configurations.tex",
-   "line": 1567,
-   "end_line": 1598,
+   "line": 1915,
+   "end_line": 1946,
    "section": "8.9",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -13877,8 +14283,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2405,
-     "end_line": 2513
+     "line": 3692,
+     "end_line": 3800
     }
    ],
    "cites": [
@@ -13902,12 +14308,12 @@
    "id": "LOG-481",
    "kind": "definition",
    "name": "Definition",
-   "number": "8.42",
+   "number": "8.52",
    "title": "Series of proofs with additives",
    "label": "cfg:def-mall-series",
    "file": "sections/s8-configurations.tex",
-   "line": 1630,
-   "end_line": 1645,
+   "line": 1978,
+   "end_line": 1993,
    "section": "8.9",
    "section_title": "The additives",
    "status_class": "none",
@@ -13929,12 +14335,12 @@
    "id": "LOG-482",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.43",
+   "number": "8.53",
    "title": "Cut elimination with additives",
    "label": "cfg:lem-mall-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 1647,
-   "end_line": 1652,
+   "line": 1995,
+   "end_line": 2000,
    "section": "8.9",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -13953,12 +14359,12 @@
    "id": "LOG-483",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.44",
+   "number": "8.54",
    "title": "Gustave's function",
    "label": "cfg:thm-gustave",
    "file": "sections/s8-configurations.tex",
-   "line": 1664,
-   "end_line": 1684,
+   "line": 2012,
+   "end_line": 2032,
    "section": "8.9",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -14274,8 +14680,8 @@
    "title": "Points force wires",
    "label": "cfg:lem-wires",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 1808,
-   "end_line": 1816,
+   "line": 1872,
+   "end_line": 1880,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -14284,19 +14690,330 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 1819,
-     "end_line": 1855
+     "line": 1883,
+     "end_line": 1919
     }
    ],
    "cites": [],
    "cites_sections": [],
    "cited_by": [
     "cfg:lem-tensor-proofs",
-    "cfg:thm-count-depth"
+    "cfg:thm-count-depth",
+    "cfg:lem-uniform-responses"
    ],
    "fingerprint": "7f41c2e417cd4516",
    "proof_fingerprint": "ef52ebfe00510297",
    "statement": "Let $d, m \\ge 0$, and let $g \\colon B_d \\to A^{\\otimes m}$ be a morphism\nof $\\Kar(\\Cfg)$ with $g \\circ u_d = u^{\\otimes m}$ for every series $u$\non $\\{\\sy a\\}$. Then $g \\circ J_T = \\zs$ for every tree $T$ of depth $d$\nwith $|T| \\ne m$, and $S := \\sum_{|T| = m} g \\circ J_T$ satisfies $S \\circ\nP_m = P_m$. So $g \\circ J_T \\le m! \\, P_m$: each configuration of $g \\circ\nJ_T$ is a product of wires, each joining a leaf of $T$ to the output\nthat one bijection assigns to it.",
+   "checks": []
+  },
+  {
+   "id": "LOG-540",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.11",
+   "title": "Forest templates",
+   "label": "cfg:lem-forest-templates",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 2563,
+   "end_line": 2587,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 2590,
+     "end_line": 2631
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:lem-reconstruction",
+    "cfg:thm-two-lifts",
+    "cfg:lem-global"
+   ],
+   "fingerprint": "04e898b485913cdc",
+   "proof_fingerprint": "8a600650ff0f882d",
+   "statement": "Let $\\Phi$ and $\\Phi'$ be forest templates in $r$ variables.\n\\begin{enumerate}\n\\item \\emph{Decoding.} Let $|\\Phi(0)|, |\\Phi'(0)| \\le a$ and $b_{\\Phi,\n  l}, b_{\\Phi', l} \\le b_l$, let $B > \\max(a, b_1, \\dots, b_r)$, and let\n  $L_B := (B, B^2, \\dots, B^r)$. If $\\Phi(L_B) = \\Phi'(L_B)$, then $\\Phi$\n  and $\\Phi'$ are isomorphic.\n\\item If $\\Phi(n) = \\Phi'(n)$ for every $n \\ge \\rho$, coordinatewise,\n  then $\\Phi$ and $\\Phi'$ are isomorphic; so are forest templates with\n  the same values, and templates with the same values.\n\\item For pairwise non-isomorphic $\\Phi_1, \\dots, \\Phi_s$ and $\\rho \\in\n  \\mathbb{N}^r$ there is $L_0$ such that the $\\Phi_i(L^\\bullet + \\rho)$,\n  where $L^\\bullet := (L, L^2, \\dots, L^r)$, are pairwise distinct for\n  every integer $L \\ge L_0$; and if some forest $D_l$ of $\\Phi$ or of its\n  subtemplates is not $0$, then $\\Phi(L^\\bullet + \\rho)$ has at least\n  $L$ nodes.\n\\item \\emph{Typing.} If $\\Phi(n)$ is the code of a labelled shape $e(n)$\n  of a formula $X$ for every $n \\in \\mathbb{N}^r$, then $n \\mapsto e(n)$\n  is a template.\n\\item \\emph{Residues.} Let $M \\ge 2$ and $q(n) = a + \\sum_l b_l n_l$ with\n  integers $a$ and $b_l$. If the remainder of $q(\\rho)$ modulo $M$ lies\n  in $[0, M/2)$ for every $\\rho \\in \\{0, \\dots, M - 1\\}^r$, then $M$\n  divides every $b_l$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-541",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.12",
+   "title": "Readings",
+   "label": "cfg:lem-reading",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 2955,
+   "end_line": 2972,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 2975,
+     "end_line": 3045
+    }
+   ],
+   "cites": [
+    "cfg:lem-merging",
+    "cfg:lem-tensor-proofs",
+    "cfg:lem-unit-proofs",
+    "cfg:thm-count-depth",
+    "cfg:prop-forest-lifts",
+    "cfg:lem-formula-trees"
+   ],
+   "cites_sections": [
+    "cfg:app-forest-templates",
+    "cfg:app-extensions"
+   ],
+   "cited_by": [
+    "cfg:thm-two-lifts",
+    "cfg:rem-both-lifts",
+    "cfg:lem-uniform-responses"
+   ],
+   "fingerprint": "6f3c6bf4bec26eaf",
+   "proof_fingerprint": "a662bbf96298d733",
+   "statement": "In the probe interpretation, let $X$ be a positive formula with units, or\na list of them.\n\\begin{enumerate}\n\\item $\\varpi_X = \\sum_C z_C$, over the labelled shapes $C$ of $X$ with\n  labels in $\\Lambda$, and $z_C = \\sum J_T \\circ (\\bigotimes_l\n  \\varpi_{\\kappa(l)})$, over the labelled trees $(T, \\kappa)$ of the shape\n  $C$.\n\\item For every tree $T$ of $X$, $Q_T$ is the series of a cut-free proof of\n  $X \\vdash D_T$. For every labelled tree $(T, \\kappa)$, $c \\cdot \\xi_{T,\n  \\kappa}$ is a test of $X$ for every lift, and $\\xi_{T, \\kappa} \\circ z_C$\n  is $\\emptyconf$ if $C$ is the shape of $(T, \\kappa)$ and $\\zs$\n  otherwise.\n\\item For the lift $L_{\\mathcal G}$, every test $t$ of $X$ with $t \\circ\n  \\varpi_X = c$ reads a law $\\nu$ in $\\mathcal G$ concentrated on codes:\n  $t \\circ z_C = \\nu(\\ulcorner C \\urcorner) \\, c$ for every $C$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-542",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.13",
+   "title": "The forest lift gives a response function",
+   "label": "cfg:lem-uniform-responses",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 3047,
+   "end_line": 3057,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3060,
+     "end_line": 3112
+    }
+   ],
+   "cites": [
+    "cfg:lem-reading",
+    "cfg:lem-formula-trees",
+    "cfg:lem-wires",
+    "cfg:thm-count-depth"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-two-lifts"
+   ],
+   "fingerprint": "39e07f520317f752",
+   "proof_fingerprint": "6f1d48dd5e5fac38",
+   "statement": "At a focus that accepts $c$, let $h \\colon \\lb \\Gamma \\rb \\to \\lb C \\rb$\nbe a uniform point of a positive sequent with units $\\Gamma \\vdash C$ for\nthe forest lift. For every tree $t$ of $C$ there are a tree $T$ of\n$\\Gamma$ and a bijection $\\sigma$ from the leaves of $T$ to those of $t$,\nkeeping the atoms, with $Q_t \\circ h = \\sigma \\circ Q_T$. The labelled\nshape $H(t)$ of $T$ with the label $\\sigma(l)$ at each leaf $l$ depends\nonly on $t$, and $H(\\kappa \\cdot t) := \\kappa \\cdot H(t)$, for $t$\nlabelled by its leaves and $\\kappa$ injective, is a response function of\n$\\Gamma \\vdash C$, the \\emph{response} of $h$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-543",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.14",
+   "title": "Square roots",
+   "label": "cfg:lem-square-roots",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 3118,
+   "end_line": 3121,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3124,
+     "end_line": 3138
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "6f97ee9f4f9bfd51",
+   "proof_fingerprint": "8658cdb8d5c5e229",
+   "statement": "The square roots of the squarefree positive integers are linearly\nindependent over $\\mathbb{Q}$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-544",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.15",
+   "title": "Sizes of generated laws",
+   "label": "cfg:lem-generated",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 3155,
+   "end_line": 3166,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3169,
+     "end_line": 3212
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:rem-both-lifts",
+    "cfg:lem-chain"
+   ],
+   "fingerprint": "f651f79f010c211c",
+   "proof_fingerprint": "fed728b406d8e020",
+   "statement": "Let $F$ be a random forest whose law is generated from the chosen count\nlaws, and let $\\mathbb{E}|F|$ lie in the $\\mathbb{Q}$-span of $1$,\n$\\sqrt 2$ and $\\sqrt{\\ell_1}, \\dots, \\sqrt{\\ell_q}$, for the primes of a\nchain $\\mathcal C$ in $\\mathbb{N}^r$. Then $F$ has the law of $\\Phi(Z)$\nfor a forest template $\\Phi$ in variables $z_1, \\dots, z_L$, each of\nwhich occurs once, in a term $z_l \\cdot D_l$ with $D_l \\ne 0$, a map $i\n\\colon \\{1, \\dots, L\\} \\to \\{1, \\dots, r\\}$, and a random vector $Z$ with\n$Z_l$ of law $\\mu_{\\mathcal C, i(l)}$; so $\\mathbb{E}|F| = a + \\sum_i b_i\n\\, m_{\\mathcal C, i}$ with $a := |\\Phi(0)|$ and $b_i := \\sum_{i(l) = i}\n|D_l|$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-545",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.16",
+   "title": "Chains",
+   "label": "cfg:lem-chain",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 3214,
+   "end_line": 3219,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3222,
+     "end_line": 3257
+    }
+   ],
+   "cites": [
+    "cfg:lem-generated"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-two-lifts"
+   ],
+   "fingerprint": "a93eb54fbf716cda",
+   "proof_fingerprint": "6255197bbac67263",
+   "statement": "Let $\\mathcal C = (n^0 < \\dots < n^q)$ be a chain in $\\mathbb{N}^r$, $N\n= n^J$ as above, and $f \\colon \\{n^0, \\dots, n^q\\} \\to \\mathcal F$. If the\nlaw of $f(N)$ is generated from the chosen count laws, then $f(n^j) =\n\\Psi(n^j)$ for every $j$, for a forest template $\\Psi$ in $r$ variables.",
+   "checks": []
+  },
+  {
+   "id": "LOG-546",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.17",
+   "title": "From chains to templates",
+   "label": "cfg:lem-global",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 3259,
+   "end_line": 3263,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3266,
+     "end_line": 3290
+    }
+   ],
+   "cites": [
+    "cfg:lem-forest-templates"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-two-lifts"
+   ],
+   "fingerprint": "48a30b817291beec",
+   "proof_fingerprint": "f33c73d6168e2799",
+   "statement": "Let $r \\ge 1$ and $f \\colon \\mathbb{N}^r \\to \\mathcal F$ agree on the\nmembers of every chain in $\\mathbb{N}^r$ with some forest template. Then\n$f = \\Psi$ for a forest template $\\Psi$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-547",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.18",
+   "title": "Compounds",
+   "label": "cfg:lem-compounds",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 3464,
+   "end_line": 3472,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3475,
+     "end_line": 3492
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:prop-rational-means"
+   ],
+   "fingerprint": "59ae68e40aebbba0",
+   "proof_fingerprint": "827a265c90d6e5b3",
+   "statement": "Let $\\mu \\in \\mathcal K$ and $\\nu \\in \\mathcal G$, at a focus that\naccepts $c$.\n\\begin{enumerate}\n\\item The $\\mu$-compound of $\\nu$ lies in $\\mathcal G$.\n\\item For every \\slack\\ type $A$, $t_\\mu := c \\cdot \\sum_k \\mu(k) \\, w^k$\n  is a test of $L_{\\mathcal S}(L_{\\mathcal S}(A))$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-548",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.19",
+   "title": "Balanced blocks",
+   "label": "cfg:lem-balanced-blocks",
+   "file": "sections/app-proofs-configurations.tex",
+   "line": 3494,
+   "end_line": 3502,
+   "section": "A.7",
+   "section_title": "Proofs for Section~\\ref{sec:configurations}",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3505,
+     "end_line": 3532
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:prop-rational-means"
+   ],
+   "fingerprint": "3cb1e655bf4c316d",
+   "proof_fingerprint": "55767c04aabb1b6b",
+   "statement": "Let $\\nu$ be a count law that is not a point mass and has a rational mean.\nThere are integers $q \\ge 1$, $k \\ge 2$, $d \\ge 1$ and $S \\ge \\max(d, 2)$\nand two joint laws $P_0$ and $P_1$ of counts $X_1, \\dots, X_k, Y_1,\n\\dots, Y_k$, each of which has under both the law $\\nu'$ of a sum of $q$\nindependent counts of law $\\nu$, such that $\\sum_i X_i = \\sum_i Y_i = S$\nunder $P_0$, and $\\{\\sum_i X_i, \\sum_i Y_i\\} = \\{S - d, S + d\\}$ under\n$P_1$.",
    "checks": []
   }
  ],

@@ -983,3 +983,60 @@ label = "cfg:thm-gustave"
 
 [LOG-484]
 label = "cfg:lem-wires"
+
+[LOG-530]
+label = "cfg:lem-unit-proofs"
+
+[LOG-531]
+label = "cfg:lem-formula-trees"
+
+[LOG-532]
+label = "cfg:def-templates"
+
+[LOG-533]
+label = "cfg:lem-responses"
+
+[LOG-534]
+label = "cfg:lem-reconstruction"
+
+[LOG-535]
+label = "cfg:def-forest-lifts"
+
+[LOG-536]
+label = "cfg:prop-forest-lifts"
+
+[LOG-537]
+label = "cfg:thm-two-lifts"
+
+[LOG-538]
+label = "cfg:rem-both-lifts"
+
+[LOG-539]
+label = "cfg:prop-rational-means"
+
+[LOG-540]
+label = "cfg:lem-forest-templates"
+
+[LOG-541]
+label = "cfg:lem-reading"
+
+[LOG-542]
+label = "cfg:lem-uniform-responses"
+
+[LOG-543]
+label = "cfg:lem-square-roots"
+
+[LOG-544]
+label = "cfg:lem-generated"
+
+[LOG-545]
+label = "cfg:lem-chain"
+
+[LOG-546]
+label = "cfg:lem-global"
+
+[LOG-547]
+label = "cfg:lem-compounds"
+
+[LOG-548]
+label = "cfg:lem-balanced-blocks"
