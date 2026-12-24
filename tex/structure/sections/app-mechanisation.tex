@@ -12,9 +12,10 @@ programmes whose groups are trivial and whose requirements are presented,
 without weights or degrees; the second package adds the groups of the
 classes of one execution, and weights. Table~\ref{tab:computed} lists the
 computed checks. The repository, at the tag \papertag{} of this paper,
-holds in the folder \texttt{tex/structure/record} the declarations and what
-they prove, item by item, and the inventory of the computed checks, and in
-the folder \texttt{tex/structure/checks} the scripts of the first two
+holds in the folder \texttt{tex/structure/record} the declaration list,
+which says what the declarations prove, item by item, names those that no
+item covers and says what is by hand, and the inventory of the computed
+checks; and in the folder \texttt{tex/structure/checks} the scripts of the first two
 checks and of one check for the record \cite{StructureRecord}, the logs of
 their runs and how to run them. The declaration list also covers the
 results that moved to the record, to the maximality supplement
@@ -88,10 +89,8 @@ The statements of ES2022 and of Eng's thesis that fail \cite{SourcesNote} &
   premises \\
 \bottomrule
 \end{tabularx}
-\caption{The results that the Lean library proves. The items are those of
-the declaration list in the repository, which also names the declarations
-that no item covers and says what is by hand; ``package'' refers to its
-section on the second package.}
+\caption{The results that the Lean library proves, with their items in the
+declaration list; ``package'' refers to its section on the second package.}
 \label{tab:lean}
 \end{table}
 
