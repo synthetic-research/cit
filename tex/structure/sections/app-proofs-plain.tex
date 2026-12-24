@@ -66,84 +66,43 @@ the copy that position $p$ of $r_\kappa$ comes from.
 \end{definition}
 
 \paragraph{Proof of Theorem~\ref{thm:closure}.}
-Expansion carries the staged classes to direct classes (Step~1), collapse
-carries the direct classes back when no literal of $P$ on $A$ has a
-partner in $Q$ (Step~2), part~(1) is the case $Q = \zs$ (Step~3), the
-counts reduce to Theorem~\ref{thm:forgetting} (Step~4), and the weights
-of~(4) compare groups (Step~5). Every execution is under completeness. No
-clause $r_\kappa$ has a literal on $A$: the interaction $\delta_\kappa$ is
-complete on $A$, so each of its occurrences whose expression is a literal
-on $A$ is linked, and at an unlinked occurrence $o$ the value
-$e_o[\theta_\kappa]$ is a literal on $A$ exactly when $e_o$ is.
+Steps~1 and~2 read both sides of a staging by parts through the staging
+theorem, Step~3 reduces part~(1) to part~(2), Step~4 reduces the counts to
+Theorem~\ref{thm:forgetting}, and Step~5 compares the groups for the
+weights of~(4). Every execution is under completeness. Let $Y$ be a
+skeletal presentation of $P^{\cp}_A$ with the representatives
+$\delta_\kappa$. Its requirement is that of $P^{\cp}$, the set of all
+literals (Proposition~\ref{prop:execution-programme}), and
+$r(Y^\flat) = r(P^{\cp}_A)$. No clause $r_\kappa$ has a literal on $A$:
+the interaction $\delta_\kappa$ is complete on $A$, so each of its
+occurrences whose expression is a literal on $A$ is linked, and at an
+unlinked occurrence $o$ the value $e_o[\theta_\kappa]$ is a literal on $A$
+exactly when $e_o$ is.
 
-\emph{Step 1 (expansion keeps acceptance).} Let $A \subseteq B$, let
-$\varepsilon$ be an interaction over $Q + r(P^{\cp}_A)$ accepted on $B$,
-and $\Delta := \Expand(\varepsilon)$. The links of $\Delta$ are those of
-the copies, on $A$, and those of $\varepsilon$, moved; they are disjoint,
-since each unlinked occurrence of a copy receives at most the link at its
-position. $\Delta$ is connected, as $\varepsilon$ and the copies are. A
-link of $\varepsilon$ joins two literals $\ell[\sigma]$ and $m[\tau]$,
-complementary with one symbol in $B$, where $\ell$ and $m$ are the
-expressions at the two occurrences of $\Delta$ that it is moved to, and
-each of $\sigma$ and $\tau$ is $\theta_\kappa$ at a position of an
-instance of $r_\kappa$ and the identity at an occurrence of $Q$; so the
-moved link joins complementary literals with that symbol
-(Fact~\ref{fact:descent}), and $\Delta$ is admissible on $B$.
+\emph{Step 1 (the staged interactions).} Let $A \subseteq B$. By
+Lemma~\ref{plain:values-decide}(4a), with $Z := Y^\flat$ and $W := Q$, the
+staged interactions are the interactions over $Y^\flat + Q$ accepted on
+$B$, with the same isomorphisms and plain residuals. The programmes
+$Y^\flat + Q$ and $Y + Q$ have the same objects and labelled lists, so
+these are also the interactions over $Y + Q$ accepted on $B$; and an
+isomorphism over $Y^\flat + Q$ is one over $Y + Q$, so each staged class
+lies in one class over $Y + Q$, and each class over $Y + Q$ contains a
+staged class.
 
-The equations of $\Delta$ are $E_{\mathrm{in}} \cup F$, with $E_{\mathrm{in}}$ those of the copies
-and $F$ those of the moved links. The copies have disjoint variables, so
-$E_{\mathrm{in}}$ has the principal unifier $\theta$ that acts on each copy
-as $\theta_\kappa$ renamed for it, and $F[\theta]$ is, up to renaming, the
-set of equations of $\varepsilon$, which has a principal unifier
-$\theta_\varepsilon$. By Fact~\ref{fact:staged-unification}(2),
-$\theta\theta_\varepsilon$ is a principal unifier of the equations of
-$\Delta$. So $\Delta$ is solvable, and its unlinked occurrences, which are
-those of $\varepsilon$, have the values that they have in $\varepsilon$:
-$r(\Delta) \var r(\varepsilon)$. Finally $\Delta$ is complete on $B$: an
-unlinked occurrence of an instance of $Q$ has the label that it has in
-$\varepsilon$, and one of a copy, at an occurrence $o$ of $\delta_\kappa$,
-has the label $e_o$, which is a literal on $B$ exactly when its label
-$e_o[\theta_\kappa]$ in $\varepsilon$ is; and $\varepsilon$ is complete on
-$B$. Isomorphic interactions have isomorphic expansions, since an
-isomorphism over the plain programme $Q + r(P^{\cp}_A)$ carries each
-instance to an instance of the same clause, with the identity on
-positions, and extends to the copies by the identity of each
-$\delta_\kappa$. So expansion induces a map $\pz\Expand$ from the staged
-classes to the direct classes that keeps plain residuals up to variants,
-and $\Res(\St) \subseteq \Res(\Dir)$.
-
-\emph{Step 2 (collapse).} Let $A \subseteq B$, assume that no literal of
-$P$ on $A$ has a partner in $Q$, and let $\Gamma$ be an interaction over
-$Q + P$ accepted on $B$. A \emph{block} of $\Gamma$ is a connected
-component of its instances of clauses of $P$ under its links on $A$. With
-these links, a block $b$ is connected and admissible on $A$, and solvable,
-since a unifier of the equations of $\Gamma$ unifies those of $b$. It is
-complete on $A$: an occurrence of $b$ that holds a literal on $A$ is
-linked in $\Gamma$, which is complete on $B \supseteq A$, to a partner of
-that literal, which lies on $A$ and, by the hypothesis, in an instance of a
-clause of $P$, hence in $b$. So $b$ is accepted on $A$, and isomorphic to
-the representative $\delta_\kappa$ of one class $\kappa$; choose such an
-isomorphism.
-
-The links of $\Gamma$ that meet a block $b$ and are not links of $b$
-meet it at occurrences unlinked in $b$, which the isomorphism carries to
-unlinked occurrences of $\delta_\kappa$, that is, to positions of
-$r_\kappa$. Replacing each block $b$ by an instance of $r_\kappa$, and
-attaching these links at these positions, gives an interaction
-$\varepsilon$ over $Q + r(P^{\cp}_A)$, a \emph{collapse} of $\Gamma$, whose
-expansion is isomorphic to $\Gamma$. It is connected, as $\Gamma$ is. With
-$\theta$ the union of principal unifiers of the blocks, renamed apart, the
-equations of $\Gamma$ are $E_{\mathrm{in}} \cup F$, those of the blocks and
-the others, and those of $\varepsilon$ are $F[\theta]$ up to renaming; as
-$\Gamma$ is solvable, so is $\varepsilon$
-(Fact~\ref{fact:staged-unification}(2)), with $r(\varepsilon) \var
-r(\Gamma)$ as in Step~1. Each link of $\varepsilon$ joins values with the
-symbols and signs of the expressions that it joins in $\Gamma$, so
-$\varepsilon$ is admissible on $B$ (Lemma~\ref{plain:values-decide}(1));
-and its unlinked occurrences have values with the symbols and signs of
-their expressions in $\Gamma$, none of which is a literal on $B$, so
-$\varepsilon$ is complete on $B$. Hence $\pz\Expand$ is onto, and with
-Step~1, $\Res(\St) = \Res(\Dir)$.
+\emph{Step 2 (expansion).} Theorem~\ref{thm:staging}, with $X := P^{\cp}$
+and $W := Q$, which is private on $A \setminus B = \emptyset$, together
+with Lemma~\ref{staging:lem:maps}(4), as $Y \simeq P^{\cp}_A$, makes
+expansion (Definition~\ref{def:expansion}) a fully faithful map over $\Rc$
+from $\Int_B(Y + Q)$ to $\Int_B(P^{\cp} + Q)$, which is
+$\Int^{\cp}_B(Q + P)$, both requirements being the set of all literals;
+it carries each residual to a variant. With Step~1, it induces a map
+$\pz\Expand$ from the staged classes to the direct classes that keeps
+plain residuals, so $\Res(\St) \subseteq \Res(\Dir)$. By the same theorem,
+expansion is an equivalence when no direct interaction has a link between
+an instance of $Q$ and an occurrence of an instance of $P$ whose label is
+a literal on $A$; such a link would join that literal to a partner in $Q$.
+So if no literal of $P$ on $A$ has a partner in $Q$, expansion is an
+equivalence, $\pz\Expand$ is onto by Step~1, and $\Res(\St) = \Res(\Dir)$.
 
 \emph{Step 3 (part~(1)).} For any $A$ and $B$, apply~(2) with $Q := \zs$
 and the second stage on $A \cup B \supseteq A$; its hypothesis holds. As
@@ -158,16 +117,11 @@ condition stated there.
 
 \emph{Step 4 (part~(3)).} Let $A \subseteq B$ and assume \cond{private};
 then $Q$, a plain programme with no literal on $A$, is free of $A$, and the
-hypothesis of~(2) holds. Let $Y$ be a skeletal presentation of $P^{\cp}_A$ with the
-representatives $\delta_\kappa$. Its requirement is that of $P^{\cp}$, the
-set of all literals (Proposition~\ref{prop:execution-programme}), and
-$r(Y^\flat) = r(P^{\cp}_A)$. By Lemma~\ref{plain:values-decide}(4a), with
-$Z := Y^\flat$ and $W := Q$, the staged interactions are the interactions
-over $Y^\flat + Q$ accepted on $B$, with the same isomorphisms and plain
-residuals. So the staged classes are the classes over $Y^\flat + Q$, and
-$\pz\Expand$ is the comparison $q$ of Theorem~\ref{thm:forgetting}, with
-$X := P^{\cp}$ and $W := Q$, since $(P^{\cp} + Q)_{A \cup B}$ is $(Q +
-P)^{\cp}_B$. By Theorem~\ref{thm:forgetting}(2), the fibre of $\pz\Expand$
+hypothesis of~(2) holds. By Step~1 the staged classes are the classes
+over $Y^\flat + Q$, and $\pz\Expand$ is the comparison $q$ of
+Theorem~\ref{thm:forgetting}, with $X := P^{\cp}$ and $W := Q$, since
+$(P^{\cp} + Q)_{A \cup B}$ is $(Q + P)^{\cp}_B$. By
+Theorem~\ref{thm:forgetting}(2), the fibre of $\pz\Expand$
 through the class of $\varepsilon$ is the finite set of the classes of the
 reattachments $\varepsilon^\alpha$ (Definition~\ref{def:rigidity}); with
 Step~2, $\pz\Expand$ is onto with finite fibres, and $\St$ has finitely
@@ -182,7 +136,7 @@ If $P^{\cp}_A$ has finitely many classes, every $\delta_\kappa$ is a tree
 finitely many classes, both have, and every interaction in
 $\Int^{\cp}_B(Q + P)$ is a tree, by the same fact. If $r_\kappa$ has an
 instance in a staged interaction $\varepsilon$, the copy of $\delta_\kappa$
-in $\Expand(\varepsilon)$, which is accepted by Step~1, is a connected part
+in $\Expand(\varepsilon)$, which is accepted by Step~2, is a connected part
 of a tree, hence a tree, and Lemma~\ref{lem:rigidity} gives \cond{rigid}
 again. Finally, if $\Dir$ has exactly one class, it has finitely many, so
 $\pz\Expand$ is a bijection and $\St$ has exactly one; if $\St$ has
@@ -208,15 +162,13 @@ occurrence at that position, hence its instance: $\Aut(\delta_\kappa)$ is
 trivial.
 
 Let $\varepsilon$ be a staged interaction whose residual instances $v$ all
-have trivial groups $\Aut(\delta_{\kappa(v)})$. By
-Lemma~\ref{plain:values-decide}(4a), as in Step~4, its automorphisms are
-those over $Y^\flat + T$, and these are its automorphisms over $Y + T$,
-since an isomorphism over $Y + T$ differs from one over $Y^\flat + T$ only
-by its components at the residual instances, which lie in the groups
-$\Aut(\delta_{\kappa(v)})$. Expansion is an equivalence from the
-interactions over $Y + T$ accepted on $\Sym$ onto those over $T + P$: it is
-the equivalence $\mathcal{E}$ that Theorem~\ref{thm:staging} gives in the
-setting of Theorem~\ref{thm:forgetting}. So $\Aut(\varepsilon) \cong
+have trivial groups $\Aut(\delta_{\kappa(v)})$. By Step~1, its
+automorphisms are those over $Y^\flat + T$, and these are its
+automorphisms over $Y + T$, since an isomorphism over $Y + T$ differs from
+one over $Y^\flat + T$ only by its components at the residual instances,
+which lie in the groups $\Aut(\delta_{\kappa(v)})$. By Step~2, expansion
+is an equivalence from the interactions over $Y + T$ accepted on $\Sym$
+onto those over $T + P$. So $\Aut(\varepsilon) \cong
 \Aut(\Expand(\varepsilon))$, and the classes of $\varepsilon$ and of its
 expansion have the same weight.
 
@@ -230,28 +182,18 @@ contributes $1$ on the staged side, as the lone instance of $r_\kappa =
 \emptyconf$, and $1/|\Aut(\delta_\kappa)|$ on the direct side. If every
 closed class has a trivial group, the weights agree.
 
-Otherwise let $\delta_\kappa$ be closed, with $V$ instances and an automorphism other
-than the identity. By Lemma~\ref{lem:rigidity} it is not a tree, so it has
-a link $\lambda$ whose removal leaves it connected. For $n \ge 1$, its
-\emph{$n$-fold cover} along $\lambda$ has the instances $(v, i)$, for $v$
-an instance of $\delta_\kappa$ and $i \in \mathbb{Z}/n$, each carrying the
-clause of $v$. A link of $\delta_\kappa$ between the occurrences $(v, s)$
-and $(w, t)$ gives, for each $i$, the link between $((v, i), s)$ and $((w,
-i), t)$ if it is not $\lambda$, and the link between $((v, i), s)$ and
-$((w, i + 1), t)$ if it is $\lambda$. The cover is an interaction over $P$,
-its links being disjoint as those of $\delta_\kappa$ are. It is admissible
-on $H$, as its links join the expressions that the links of $\delta_\kappa$
-join; closed, hence complete; connected, as each sheet, the instances
-$(v, i)$ for one $i$, is connected without the lifts of $\lambda$, which
-join sheet $i$ to sheet $i + 1$; and solvable, as the substitution that
-sends each variable of $(v, i)$ to the image under $\theta_\kappa$ of the
-corresponding variable of $v$ unifies its equations. So it is a closed
-class of $P^{\cp}_H$ with $nV$ instances; its automorphisms act freely on
-them, by the fact above, so it has at most $nV$ of them, and covers with
-different $n$ have different numbers of instances. So $P^{\cp}_H$ has
-infinitely many closed classes, the staged weight over $\emptyconf$ is
-infinite, and the direct weight over $\emptyconf$ is at least
-$\sum_{n \ge 1} 1/(nV) = \infty$. \qed
+Otherwise let $\delta_\kappa$ be closed, with $V$ instances and an
+automorphism other than the identity. By Lemma~\ref{lem:rigidity} it is
+not a tree, so it has a link on a cycle, and its covers $\Gamma_k$ along
+that link, for $k \ge 1$, are accepted on $H$, pairwise not isomorphic,
+and have $kV$ instances (the proof of Fact~\ref{fact:covers}). They are
+closed, since an occurrence of $\Gamma_k$ is linked exactly when the
+occurrence under it is; so they are closed classes of $P^{\cp}_H$. The
+automorphisms of $\Gamma_k$ act freely on its $kV$ instances, by the fact
+above, so there are at most $kV$ of them. So $P^{\cp}_H$ has infinitely
+many closed classes, the staged weight over $\emptyconf$ is infinite, and
+the direct weight over $\emptyconf$ is at least
+$\sum_{k \ge 1} 1/(kV) = \infty$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Under structural maximality}\label{plain:app-maximality}
@@ -319,11 +261,11 @@ bijection.
 
 The maximality supplement proves it, in its Sections ``Expansion and
 collapse'' and ``The surjection'' \cite{MaximalitySupplement}. Its Lemma
-``Plain expansion'' shows, as Step~1 above does under completeness, that
-expansion keeps admissibility, solvability and plain residuals with no
-condition, and completeness under \cond{keeps partners} and \cond{finds
-partners}; its Lemma ``Plain collapse'' gives, under \cond{separated}, a
-staged interaction whose expansion is a given direct one, as Step~2 does.
+``Plain expansion'' shows that expansion keeps admissibility, solvability
+and plain residuals with no condition, and completeness under \cond{keeps
+partners} and \cond{finds partners}; its Lemma ``Plain collapse'' gives,
+under \cond{separated}, a staged interaction whose expansion is a given
+direct one.
 Under \cond{rigid}, an isomorphism between two expansions carries copies
 onto copies, since they are the blocks, and restricts on each copy to an
 automorphism of a representative, which fixes the positions where the rest

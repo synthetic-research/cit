@@ -322,18 +322,18 @@ No finiteness is assumed in~(1), (2) and~(4).
 % Staging.sameCounts_closed_of_finiteClasses; by hand: (2) when no literal
 % of P on A has a partner in Q, and (4), proof in the paper
 
-The proof (Appendix~\ref{plain:app-completeness}) moves plain residuals
-both ways. Expansion keeps acceptance with no hypothesis: the links still
-join complementary expressions, since complementarity descends from
-instances; the copies are solved first (Fact~\ref{fact:staged-unification}),
-so the expansion is solvable, with the plain residual of the staged
-interaction; and completeness reads only symbols. Collapse needs each block
-to be accepted by the first stage, that is, its literals on $A$ to be
-linked inside it, which holds when they have no partner in $Q$. Part~(1)
-is the case $Q = \zs$, as no plain residual of the first stage has a
-literal on $A$. For~(3), Lemma~\ref{plain:values-decide}(4) makes the
-staged interactions the interactions over the residual programme with its
-groups forgotten, and Theorem~\ref{thm:forgetting}(2) says that the staged
+The proof (Appendix~\ref{plain:app-completeness}) reads both sides
+through the staging theorem. By Lemma~\ref{plain:values-decide}(4), the
+staged interactions are the interactions over the residual programme with
+its groups forgotten, and expansion carries them to direct interactions
+with the same plain residuals: the links still join complementary
+expressions, since complementarity descends from instances; the copies are
+solved first (Fact~\ref{fact:staged-unification}); and completeness reads
+only symbols. Collapse goes back when each block is accepted by the first
+stage, that is, when its literals on $A$ are linked inside it, which holds
+when they have no partner in $Q$ (Theorem~\ref{thm:staging}). Part~(1) is
+the case $Q = \zs$, as no plain residual of the first stage has a literal
+on $A$. For~(3), Theorem~\ref{thm:forgetting}(2) says that the staged
 classes over one direct class are the classes of the reattachments of one
 of them, which \cond{rigid} makes trivial. Finiteness makes every accepted
 interaction a tree (Fact~\ref{fact:covers}), and a tree over a plain
