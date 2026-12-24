@@ -5,8 +5,84 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ContractionFlow
 # The selection law
 
 Paper II (Algebra) at main 0e8f3800, Section 5.2, in a linear contraction system (Definition 3.1,
-ALG-013): Theorem 5.6, *The selection law* (ALG-340), and Corollary 5.10, *Two requirement sets*
-(ALG-341).
+ALG-013): Lemma 5.5(2), *Contractions selected by labels* (ALG-046), for every set of types;
+Theorem 5.6, *The selection law* (ALG-340); and Corollary 5.10, *Two requirement sets* (ALG-341).
+The operators are read on formal combinations of configurations, on the formal combinations of
+their classes, on the configuration algebra `Λ(𝕂)` and, with infinitely many positions, on its
+series; the exponentials need a field of characteristic `0`.
+
+A selection `σ = (m, q)` (`Selection`, Definition 4.1, ALG-027) has marks `m` on every set of at
+most two types, which the operators read only on the complementary pairs (`IsComplementaryPair`;
+`MarksOnPairs` says that the marks lie there), and a set `q` of required types. Its operator is
+`E_σ = cp_q e^{D_m}` (`selectionExpectation`, `classSelectionExpectation`,
+`algebraSelectionExpectation`), with `cp_q` the requirement projection of `q` (`projectTypes`)
+and `D_m` the contraction operator with the marks `m` (`weighted`, `classWeighted`). The
+composite `σ · σ' = (m + [no type in q] m', q ∪ q')` makes the selections a monoid
+(`Selection.instMonoid`).
+
+* Lemma 5.5(2) for every set of types `q`: under (C1), `cp_q D_m = D_m cp_q` if no complementary
+  pair with a nonzero mark has a type in `q` (`projectTypes_weighted_comm`), and on `Λ(𝕂)` under
+  (C1) and (C2) (`commute_algebraProjectTypes_classWeighted`).
+* Theorem 5.6(1): under (C1), (C2) and (C4), `E_{σ'} E_σ = E_{σ·σ'}` and `E_{(0,∅)} = id`
+  (`selectionExpectation_mul`, `classSelectionExpectation_mul`, `algebraSelectionExpectation_mul`,
+  `coefficientwise_algebraSelectionExpectation_comp`, and the forms ending in `_one`).
+* Theorem 5.6(2): under (C2), the law holds for all selections with marks on the complementary
+  pairs exactly when the operators `D_e` of the marks `1` on one complementary pair `e` commute
+  with each other and `cp_q D_e = D_e cp_q` whenever no type of `e` lies in `q`
+  (`classSelectionExpectation_mul_iff`, `algebraSelectionExpectation_mul_iff`,
+  `coefficientwise_algebraSelectionExpectation_comp_iff`), and the same with marks in `ℕ` (the
+  forms with `castMarks`). Sufficiency writes `D_m` on the classes as a locally finite sum of the
+  `D_e` (`isLocallyFiniteSum_descend_weighted`). Necessity reads the parts of the identities that
+  lower the number of positions by `2` and by `4`, since `D_e` removes two positions and `cp_q`
+  none (`lowersBy_descend_weighted`, `commute_of_locExp_mul`, `commute_of_locExp_mul_locExp`).
+* Theorem 5.6(3): under (C1), `E_σ` maps `Λ_L` into itself and depends there only on the
+  restriction `σ|_L` (`restriction`, `algebraSelectionExpectation_mem_typedAlgebra`,
+  `algebraSelectionExpectation_eq_of_restriction_eq`); under (C2) and (R), `E_σ = E_{σ'}` on
+  `Λ_L` only if `σ|_L = σ'|_L` (`restriction_eq_of_algebraSelectionExpectation_eq`); and the same
+  on the series (`coefficientwise_algebraSelectionExpectation_mem`,
+  `coefficientwise_algebraSelectionExpectation_eq_of_restriction_eq`,
+  `restriction_eq_of_coefficientwise_eq`).
+* Corollary 5.10: under (C1), (C2) and (C4), `E_{B,R₂} E_{A,R₁} = E_σ` for
+  `σ = (A, R₁) · (B, R₂)` (`selectionOn`, `algebraExpectation_mul_algebraExpectation`,
+  `coefficientwise_algebraExpectation_comp_eq_selection`), which marks twice the complementary
+  pairs on `A ∩ B` with no type in `R₁` (`marks_selectionOn_mul_selectionOn_of_isFree`); and
+  `E_{B,R₂} E_{A,R₁} = E_{A ∪ B,R₂}` on `Λ_L[[z]]` if (a) and (b) hold
+  (`coefficientwise_algebraExpectation_comp_eq_of`), under (R) only then
+  (`coefficientwise_algebraExpectation_comp_eq_iff`).
+
+The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locExp_apply`,
+`locExp_apply_congr` and `locExp_apply_of_apply_eq_zero`
+(`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`); `LinearContractionSystem` with
+`positions`, `typ`, `Compl`, `sym`, `contract`, `positions_smul`, `typ_smul`, `TypesKept`,
+`Natural`, `Staged`, `Realised`, `IsPair`, `isMatching_singleton` and `linearMap_apply_eq_sum`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `IsFree`, `EdgeOn`,
+`Kept`, `edge`, `edge_mem_iff`, `edgeSymbol`, `pairs`, `mem_pairs`, `positions_of_mem_support`,
+`project`, `project_single_of_kept`, `project_single_of_not_kept`, `typesOn`, `typesOn_union`,
+`expectation`, `weighted`, `weighted_single`, `weighted_add`, `weighted_zero`, `weighted_comm`,
+`locallyNilpotent_weighted` and `linearMap_ext_single`
+(`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`,
+`toOrbits`, `toOrbits_single`, `transport_single`, `Equivariant`, `descend`, `descend_toOrbits`,
+`descend_add`, `descend_zero`, `descend_one`, `descend_mul`, `commute_descend`,
+`locallyNilpotent_descend`, `descend_locExp`, `equivariant_locExp`, `mem_positions_smul`,
+`weighted_equivariant` and `classExpectation`
+(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `ClassAlgebra`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `Covering`, `IsEdge`,
+`TypesIn`, `typesIn_smul_iff`, `edgeOn_iff`, `mem_typesOn_iff`, `expectation_indicator`,
+`out_mk_iff`, `pairs_eq_singleton`, `positions_eq_empty_of_two_positions`,
+`toOrbits_mem_supported`, `toOrbits_ne_zero`, `locExp_weighted_mem_supported`,
+`weighted_pow_eq_of_mem_supported` and `weighted_single_eq_zero`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `coefficientwise`,
+`coefficientwise_mul`, `coefficientwise_one`, `locExp_zero` and `mul_locExp_mul_mul_locExp`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
+`coefficientwise_C` (`TranscendentalSyntaxMathlib/ContractionSystems/OrderTwoOperators.lean`);
+`algebraExpectation` (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
+`toAlgebraEnd`, `toAlgebraEnd_mul`, `toAlgebraEnd_one`, `coeff_toAlgebraEnd`,
+`toAlgebraEnd_eq_iff`, `toAlgebraEnd_mem_supportedAlgebra`, `typedAlgebra`, `seriesIn`,
+`coefficientwise_eq_iff`, `coefficientwise_mem_seriesIn`, `algebraExpectationAt` and
+`algebraExpectationAt_indicator`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`);
+and `classWeighted` and `descend_single`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`).
 -/
 
 namespace Contraction
@@ -562,11 +638,25 @@ theorem not_typesOutside_of_mem_support (h1 : K.TypesKept) {q : Set Ty} {C D : C
   rw [h1 (K.isMatching_singleton hP) D hD p hpD]
   exact hq
 
+/-- A *complementary pair* (Definition 3.7, ALG-015): a set `{a, b}` of complementary types,
+possibly equal. -/
+def IsComplementaryPair (e : Sym2 Ty) : Prop := ∃ a b, K.Compl a b ∧ e = s(a, b)
+
+/-- The pairs of a configuration are complementary pairs of types. -/
+theorem isComplementaryPair_edge {C : Conf} {P : Sym2 Pos} (hP : K.IsPair C P) :
+    K.IsComplementaryPair (K.edge C P) := by
+  induction P using Sym2.ind with
+  | mk p q =>
+    have hpq : p ≠ q := fun h => hP.1 (Sym2.mk_isDiag_iff.2 h)
+    exact ⟨K.typ C p, K.typ C q, hP.2.2 p (Sym2.mem_mk_left p q) q (Sym2.mem_mk_right p q) hpq,
+      rfl⟩
+
 /-- **Lemma 5.5(2)** (ALG-046) for every set of types `q`: in a linear contraction system that
 satisfies (C1), `cp_q D_m = D_m cp_q` if no complementary pair with a nonzero mark has a type in
 `q`. -/
 theorem projectTypes_weighted_comm (h1 : K.TypesKept) {q : Set Ty} {c : Sym2 Ty → k}
-    (hc : ∀ e, c e ≠ 0 → IsFree q e) : Commute (K.projectTypes q) (K.weighted c) := by
+    (hc : ∀ e, K.IsComplementaryPair e → c e ≠ 0 → IsFree q e) :
+    Commute (K.projectTypes q) (K.weighted c) := by
   refine linearMap_ext_single fun C => ?_
   rw [mul_apply_eq_comp, mul_apply_eq_comp]
   by_cases hC : K.TypesOutside q C
@@ -582,7 +672,7 @@ theorem projectTypes_weighted_comm (h1 : K.TypesKept) {q : Set Ty} {c : Sym2 Ty 
     · simp only [TypesOutside, not_forall, not_not] at hC
       obtain ⟨p, hp, hq⟩ := hC
       have hpP : p ∉ P := fun hpP =>
-        hc _ hcP (K.typ C p) ((K.edge_mem_iff).2 ⟨p, hpP, rfl⟩) hq
+        hc _ (K.isComplementaryPair_edge hP') hcP (K.typ C p) ((K.edge_mem_iff).2 ⟨p, hpP, rfl⟩) hq
       rw [map_smul, K.projectTypes_eq_zero fun D hD =>
         K.not_typesOutside_of_mem_support h1 hP' hD hp hpP hq, smul_zero]
 
@@ -628,7 +718,7 @@ theorem selectionExpectation_mul [CharZero k] (h1 : K.TypesKept) (h4 : K.Staged)
     (σ σ' : Selection k Ty) :
     K.selectionExpectation σ' * K.selectionExpectation σ = K.selectionExpectation (σ * σ') :=
   K.selectionExpectation_mul_of (K.weighted_comm h1 h4 _ _)
-    (K.projectTypes_weighted_comm h1 fun _ he => Selection.isFree_of_freeMarks_ne_zero he).symm
+    (K.projectTypes_weighted_comm h1 fun _ _ he => Selection.isFree_of_freeMarks_ne_zero he).symm
 
 /-- `E_{(0,∅)} = id`, with no axiom. -/
 theorem selectionExpectation_one : K.selectionExpectation (1 : Selection k Ty) = 1 := by
@@ -691,10 +781,6 @@ theorem algebraSelectionExpectation_one :
   rw [algebraSelectionExpectation, classSelectionExpectation_one, toAlgebraEnd_one]
 
 /-! ## Restriction to a set of types -/
-
-/-- A *complementary pair* (Definition 3.7, ALG-015): a set `{a, b}` of complementary types,
-possibly equal. -/
-def IsComplementaryPair (e : Sym2 Ty) : Prop := ∃ a b, K.Compl a b ∧ e = s(a, b)
 
 open Classical in
 /-- The restriction `σ|_L` of a selection to a set of types `L` (Definition 5.4, ALG-045): it keeps
@@ -948,7 +1034,7 @@ theorem restriction_eq_of_classSelectionExpectation_eq (h2 : K.Natural) (hR : K.
   · exact absurd heq
       (K.toOrbits_ne_zero hne fun D hD => K.positions_eq_empty_of_two_positions hpq hC hab hD)
 
-/-! ## The selections of sets of symbols, and Theorem 5.7 as an instance -/
+/-! ## The selections of sets of symbols -/
 
 /-- The selection `(B, R)` of a set of symbols `B` relative to a requirement set `R`
 (Definition 4.1, ALG-027): the mark `1` on the complementary pairs on `B` and `0` on the others,
@@ -1182,15 +1268,6 @@ theorem locallyNilpotent_descend_weighted (h2 : K.Natural) (c : Sym2 Ty → k) :
     LocallyNilpotent (descend (Equiv.Perm Pos) (K.weighted c)) :=
   locallyNilpotent_descend (K.weighted_equivariant h2 c) (K.locallyNilpotent_weighted c)
 
-/-- The pairs of a configuration are complementary pairs of types. -/
-theorem isComplementaryPair_edge {C : Conf} {P : Sym2 Pos} (hP : K.IsPair C P) :
-    K.IsComplementaryPair (K.edge C P) := by
-  induction P using Sym2.ind with
-  | mk p q =>
-    have hpq : p ≠ q := fun h => hP.1 (Sym2.mk_isDiag_iff.2 h)
-    exact ⟨K.typ C p, K.typ C q, hP.2.2 p (Sym2.mem_mk_left p q) q (Sym2.mem_mk_right p q) hpq,
-      rfl⟩
-
 theorem weighted_indicator_single_eq_zero {C : Conf} {e : Sym2 Ty}
     (he : ∀ P ∈ K.pairs C, K.edge C P ≠ e) :
     K.weighted (Set.indicator {e} (1 : Sym2 Ty → k)) (Finsupp.single C 1) = 0 := by
@@ -1405,6 +1482,15 @@ theorem commute_toAlgebraEnd_iff {T T' : Module.End k (Orbits (Equiv.Perm Pos) C
   show K.toAlgebraEnd T * K.toAlgebraEnd T' = K.toAlgebraEnd T' * K.toAlgebraEnd T ↔
     T * T' = T' * T
   rw [← toAlgebraEnd_mul, ← toAlgebraEnd_mul, K.toAlgebraEnd_injective.eq_iff]
+
+/-- **Lemma 5.5(2)** (ALG-046) on `Λ(𝕂)`, for every set of types `q`: in a linear contraction
+system that satisfies (C1) and (C2), `cp_q D_m = D_m cp_q` if no complementary pair with a nonzero
+mark has a type in `q`. -/
+theorem commute_algebraProjectTypes_classWeighted (h1 : K.TypesKept) (h2 : K.Natural)
+    {q : Set Ty} {c : Sym2 Ty → k} (hc : ∀ e, K.IsComplementaryPair e → c e ≠ 0 → IsFree q e) :
+    Commute (K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes q))) (K.classWeighted c) :=
+  K.commute_toAlgebraEnd_iff.2 (commute_descend (K.projectTypes_equivariant q)
+    (K.weighted_equivariant h2 c) (K.projectTypes_weighted_comm h1 hc))
 
 theorem algebraSelectionExpectation_mul_eq_iff (σ σ' σ'' : Selection k Ty) :
     K.algebraSelectionExpectation σ' * K.algebraSelectionExpectation σ =
