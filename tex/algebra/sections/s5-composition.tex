@@ -903,8 +903,23 @@ $S, T \in z\series{\Lam_L}$.
 Stellar resolution satisfies these axioms and conditions, with the labels
 for the types and the occurrences for the positions.
 \end{corollary}
-% status: by hand, proof in the paper; computed, the exact-conditions check
-% of Appendix app:checks
+% status: partly Lean: on the class algebra with infinitely many positions
+% over a characteristic-zero field, for the executions
+% Contraction.LinearContractionSystem.algebraExecution, (1)
+% Contraction.LinearContractionSystem.algebraExecution_add_of_noPositionOn and
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_noPositionOn,
+% with the covering regime for the empty set,
+% Contraction.LinearContractionSystem.covering_empty; (2)
+% Contraction.LinearContractionSystem.algebraExecution_add_of_full and
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_full;
+% (3) Contraction.LinearContractionSystem.algebraExecution_algebraExecution_iff
+% and Contraction.LinearContractionSystem.algebraExecution_add_iff; and, for
+% stellar resolution without labels (Proposition prop:contraction-stellar(2)),
+% (3) Contraction.listSystem_algebraExecution_algebraExecution_iff and
+% Contraction.listSystem_algebraExecution_add_iff, at main 1ba1e9f2; by hand:
+% the closing sentence for labelled configurations (Proposition
+% prop:contraction-stellar(1)), proof in the paper; computed, the
+% exact-conditions check of Appendix app:checks
 
 The proof is the algebraic route, in one line:
 $e^{(S + T)_B} = \E_B[e^S e^T] = \E_B[e^S] \, e^T$ by the module law of
@@ -937,7 +952,14 @@ In stellar resolution, fix $R$, and let $S, T \in z\series{\Lam}$.
 \end{corollary}
 % status: partly Lean: (3), Contraction.hide_empty,
 % Contraction.hide_add_of_isFreeSeries and Contraction.hide_union_add, at
-% main 5614c167; by hand: (1) and (2), proof in the paper
+% main 5614c167; (1) and (2) for linear contraction systems, with "no
+% position on" in place of "no occurrence on", on the class algebra with
+% infinitely many positions over a characteristic-zero field,
+% Contraction.LinearContractionSystem.algebraExecution_empty,
+% Contraction.LinearContractionSystem.algebraExecution_add_of_noPositionOn and
+% Contraction.LinearContractionSystem.algebraExecution_union_add, at main
+% 1ba1e9f2; by hand: (1) and (2) for labelled configurations, proof in the
+% paper
 
 In~(2) the sets $A$ and $B$ need not be disjoint: no label of $S$ or of $T$
 is a literal on $A \cap B$, so the graph on $A \cap B$ has no edge, and
