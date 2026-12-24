@@ -1,2 +1,299 @@
 % Part C writes this file.
 \subsection{Proofs for Section~\ref{sec:plain}}\label{app:proofs-plain}\label{app:proofs-sources}
+
+Throughout, $P$ and $Q$ are plain programmes, $P$ executed first and $Q$
+the rest, and $\delta_\kappa$, $\theta_\kappa$ and $r_\kappa$ are the
+representative, the principal unifier and the clause of a class $\kappa$
+of the first stage, as in Section~\ref{plain:staging}. For an execution
+$Y$, $\pz Y$ is its set of classes.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Under completeness}\label{plain:app-completeness}
+% ---------------------------------------------------------------------------
+
+\paragraph{Proof of Lemma~\ref{plain:values-decide}.}
+A value is an instance of its label (\textup{(W1)} of
+Definition~\ref{def:labelled}), so the two have the same sign and symbol,
+and one is a literal exactly when the other is, as variables stand for
+terms. (1) If $\Gamma$ is admissible on $B$, its links join labels, hence
+values, with one symbol in $B$ and opposite signs. Conversely, if $\Gamma$
+is solvable and its links join such values, a unifier of its equations
+makes the two arguments of each link equal, so the two values are
+complementary, and so are their labels, since complementarity descends
+from instances (Fact~\ref{fact:descent}). Of the rest of acceptance,
+connectedness and solvability do not read labels, and completeness reads
+them through $\selr$.
+
+(2) The interactions over $Z$ and over $Z'$ are the same data, with the
+same equations, which read values, and the same isomorphisms, which read
+the groupoid and its action on positions; by~(1), completeness is all that
+can differ. Let an unlinked occurrence of $\Gamma$ be required on $B$ over
+$Z'$ relative to $\selr'$. By the hypothesis, its label in $Z$ lies in
+$\selr$, and it has the symbol of the value, as does its label in $Z'$,
+which is on $B$; so the occurrence would be required on $B$ over $Z$, yet
+it is unlinked. So over $Z'$ completeness asks for no link that $\Gamma$
+lacks. (3) is Fact~\ref{fact:descent}.
+
+(4) Under completeness the requirement is the set of all literals
+(Definition~\ref{def:completion}), so an occurrence is required on $B$
+exactly when its label is a literal on $B$, that is, when its value is.
+The programmes $Z + W$ and $Z' + W$ have the same groupoid, the same values
+and the same action on positions, and the same occurrences are required on
+$B$ over both, as the values are the same; so~(2), applied both ways,
+gives the same objects, isomorphisms and plain residuals. Weights are
+products and degrees sums over the instances
+(Proposition~\ref{prop:execution-programme}), so they agree when those of
+$Z$ and $Z'$ do. The residual of an accepted interaction records the values
+and the labels at its unlinked occurrences; these are not required, so
+their values are not literals on $B$, and where the labels of $Z$ and $Z'$
+agree at such positions the two residuals agree, up to the choice of a
+principal unifier. For~(a), $Z$ and $r(Z)$ have the same indices, the same
+values and only identities as morphisms (Definition~\ref{def:forget}).
+For~(b), a morphism $K \to K'$ of $\Rc$ is also one from $K^{\mathrm{v}}$
+to $K'^{\mathrm{v}}$, since the renaming that carries the values renames
+each value on its own; so $Z$ and $Z^{\mathrm{v}}$ have the same groupoid,
+values, action on positions, weights and degrees, and as every value is a
+literal on $\Sym$, the condition on labels holds with nothing to check.
+\qed
+
+\begin{definition}[Plain expansion]\label{def:expansion}
+Fix a completion $\gamma$ and a set of symbols $A$, and let $\varepsilon$
+be an interaction over $Q + r(P^\gamma_A)$. Its \emph{expansion}
+$\Expand(\varepsilon)$ replaces each instance of a clause $r_\kappa$ by a
+copy of $\delta_\kappa$, with its variables renamed apart, and attaches
+each link at position $p$ of that instance to the unlinked occurrence of
+the copy that position $p$ of $r_\kappa$ comes from.
+\end{definition}
+
+\paragraph{Proof of Theorem~\ref{thm:closure}.}
+Steps~1 and~2 read both sides of a staging by parts through the staging
+theorem, Step~3 reduces part~(1) to part~(2), Step~4 reduces the counts to
+Theorem~\ref{thm:forgetting}, and Step~5 compares the groups for the
+weights of~(4). Every execution is under completeness. Let $Y$ be a
+skeletal presentation of $P^{\cp}_A$ with the representatives
+$\delta_\kappa$. Its requirement is that of $P^{\cp}$, the set of all
+literals (Proposition~\ref{prop:execution-programme}), and
+$r(Y^\flat) = r(P^{\cp}_A)$. No clause $r_\kappa$ has a literal on $A$:
+the interaction $\delta_\kappa$ is complete on $A$, so each of its
+occurrences whose expression is a literal on $A$ is linked, and at an
+unlinked occurrence $o$ the value $e_o[\theta_\kappa]$ is a literal on $A$
+exactly when $e_o$ is.
+
+\emph{Step 1 (the staged interactions).} Let $A \subseteq B$. By
+Lemma~\ref{plain:values-decide}(4a), with $Z := Y^\flat$ and $W := Q$, the
+staged interactions are the interactions over $Y^\flat + Q$ accepted on
+$B$, with the same isomorphisms and plain residuals. The programmes
+$Y^\flat + Q$ and $Y + Q$ have the same objects and labelled lists, so
+these are also the interactions over $Y + Q$ accepted on $B$; and an
+isomorphism over $Y^\flat + Q$ is one over $Y + Q$, so each staged class
+lies in one class over $Y + Q$, and each class over $Y + Q$ contains a
+staged class.
+
+\emph{Step 2 (expansion).} Theorem~\ref{thm:staging}, with $X := P^{\cp}$
+and $W := Q$, which is private on $A \setminus B = \emptyset$, together
+with Lemma~\ref{staging:lem:maps}(4), as $Y \simeq P^{\cp}_A$, makes
+expansion (Definition~\ref{def:expansion}) a fully faithful map over $\Rc$
+from $\Int_B(Y + Q)$ to $\Int_B(P^{\cp} + Q)$, which is
+$\Int^{\cp}_B(Q + P)$, both requirements being the set of all literals;
+it carries each residual to a variant. With Step~1, it induces a map
+$\pz\Expand$ from the staged classes to the direct classes that keeps
+plain residuals, so $\Res(\St) \subseteq \Res(\Dir)$. By the same theorem,
+expansion is an equivalence when no direct interaction has a link between
+an instance of $Q$ and an occurrence of an instance of $P$ whose label is
+a literal on $A$; such a link would join that literal to a partner in $Q$.
+So if no literal of $P$ on $A$ has a partner in $Q$, expansion is an
+equivalence, $\pz\Expand$ is onto by Step~1, and $\Res(\St) = \Res(\Dir)$.
+
+\emph{Step 3 (part~(1)).} For any $A$ and $B$, apply~(2) with $Q := \zs$
+and the second stage on $A \cup B \supseteq A$; its hypothesis holds. As
+$r(P^{\cp}_A)$ has no literal on $A$, its interactions admissible on $A
+\cup B$ are those admissible on $B$, and the same occurrences are required
+on $A \cup B$ and on $B$; so the executions of $r(P^{\cp}_A)$ on $A \cup B$
+and on $B$ are the same, and~(2) gives
+$\Res(r(r(P^{\cp}_A)^{\cp}_B)) = \Res(r(P^{\cp}_{A \cup B}))$. The same
+reduction turns the count by symbols in~(3) into the count by parts with
+$Q = \zs$, for which \cond{private} holds and \cond{rigid} is the
+condition stated there.
+
+\emph{Step 4 (part~(3)).} Let $A \subseteq B$ and assume \cond{private};
+then $Q$, a plain programme with no literal on $A$, is free of $A$, and the
+hypothesis of~(2) holds. By Step~1 the staged classes are the classes
+over $Y^\flat + Q$, and $\pz\Expand$ is the comparison $q$ of
+Theorem~\ref{thm:forgetting}, with $X := P^{\cp}$ and $W := Q$, since
+$(P^{\cp} + Q)_{A \cup B}$ is $(Q + P)^{\cp}_B$. By
+Theorem~\ref{thm:forgetting}(2), the fibre of $\pz\Expand$
+through the class of $\varepsilon$ is the finite set of the classes of the
+reattachments $\varepsilon^\alpha$ (Definition~\ref{def:rigidity}); with
+Step~2, $\pz\Expand$ is onto with finite fibres, and $\St$ has finitely
+many classes exactly when $\Dir$ has. Under \cond{rigid}, each
+automorphism $\alpha_v$ fixes every position of $r_{\kappa(v)}$, so
+$\varepsilon^\alpha = \varepsilon$, and $\pz\Expand$ is a bijection that
+keeps plain residuals: $\#(\St) = \#(\Dir)$.
+
+If $P^{\cp}_A$ has finitely many classes, every $\delta_\kappa$ is a tree
+(Fact~\ref{fact:covers}), and its only automorphism is the identity
+(Lemma~\ref{lem:rigidity}): \cond{rigid} holds. If $\St$ or $\Dir$ has
+finitely many classes, both have, and every interaction in
+$\Int^{\cp}_B(Q + P)$ is a tree, by the same fact. If $r_\kappa$ has an
+instance in a staged interaction $\varepsilon$, the copy of $\delta_\kappa$
+in $\Expand(\varepsilon)$, which is accepted by Step~2, is a connected part
+of a tree, hence a tree, and Lemma~\ref{lem:rigidity} gives \cond{rigid}
+again. Finally, if $\Dir$ has exactly one class, it has finitely many, so
+$\pz\Expand$ is a bijection and $\St$ has exactly one; if $\St$ has
+exactly one, so has $\Dir$, as $\pz\Expand$ is onto.
+
+\emph{Step 5 (part~(4)).} No literal of $R$ is on $H$, since no clause
+$r_\kappa$ has a literal on $A = H$; and a plain context $T$ has no
+literal on $H$, so no interaction over $R + T$ has a link on $H$, and
+\cond{private} holds with $Q := T$, $A := H$ and $B := \Sym$, so that~(2)
+and~(3) apply. Assume \cond{rigid}. By~(3), $\pz\Expand$ is a bijection
+from the classes of $(T + R)^{\cp}_{\Sym}$ onto those of $(T +
+P)^{\cp}_{\Sym}$ that keeps plain residuals, and on both sides a class
+weighs the inverse of the order of the group of its interactions, as every
+clause weighs $1$.
+
+In a connected interaction over a plain programme, an automorphism
+$(\phi, g)$ that fixes an instance $v$ is the identity: $g_v$ is an
+identity, so each occurrence of $v$ is fixed, and with it the other end of
+the link there, and by connectedness every instance is fixed. So if
+$r_\kappa$ has a position and an instance in a staged interaction,
+\cond{rigid} makes every automorphism of $\delta_\kappa$ fix the unlinked
+occurrence at that position, hence its instance: $\Aut(\delta_\kappa)$ is
+trivial.
+
+Let $\varepsilon$ be a staged interaction whose residual instances $v$ all
+have trivial groups $\Aut(\delta_{\kappa(v)})$. By Step~1, its
+automorphisms are those over $Y^\flat + T$, and these are its
+automorphisms over $Y + T$, since an isomorphism over $Y + T$ differs from
+one over $Y^\flat + T$ only by its components at the residual instances,
+which lie in the groups $\Aut(\delta_{\kappa(v)})$. By Step~2, expansion
+is an equivalence from the interactions over $Y + T$ accepted on $\Sym$
+onto those over $T + P$. So $\Aut(\varepsilon) \cong
+\Aut(\Expand(\varepsilon))$, and the classes of $\varepsilon$ and of its
+expansion have the same weight.
+
+A staged interaction with an instance of a clause $\emptyconf$ of $R$ is
+that instance alone, since an instance with no occurrence has no link.
+Every other staged interaction uses only clauses of $R$ with a position,
+whose groups are trivial. So the two weights agree over every plain
+residual $C \ne \emptyconf$, and over $\emptyconf$ up to the \emph{closed}
+classes $\kappa$ of $P^{\cp}_H$, those with no unlinked occurrence: each
+contributes $1$ on the staged side, as the lone instance of $r_\kappa =
+\emptyconf$, and $1/|\Aut(\delta_\kappa)|$ on the direct side. If every
+closed class has a trivial group, the weights agree.
+
+Otherwise let $\delta_\kappa$ be closed, with $V$ instances and an
+automorphism other than the identity. By Lemma~\ref{lem:rigidity} it is
+not a tree, so it has a link on a cycle, and its covers $\Gamma_k$ along
+that link, for $k \ge 1$, are accepted on $H$, pairwise not isomorphic,
+and have $kV$ instances (the proof of Fact~\ref{fact:covers}). They are
+closed, since an occurrence of $\Gamma_k$ is linked exactly when the
+occurrence under it is; so they are closed classes of $P^{\cp}_H$. The
+automorphisms of $\Gamma_k$ act freely on its $kV$ instances, by the fact
+above, so there are at most $kV$ of them. So $P^{\cp}_H$ has infinitely
+many closed classes, the staged weight over $\emptyconf$ is infinite, and
+the direct weight over $\emptyconf$ is at least
+$\sum_{k \ge 1} 1/(kV) = \infty$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Under structural maximality}\label{plain:app-maximality}
+% ---------------------------------------------------------------------------
+
+As in Section~\ref{plain:maximality}, both stages of a staging by parts are
+under structural maximality on one set of symbols $A$.
+
+\paragraph{Proof of Fact~\ref{fact:maximality}.}
+Identify $\delta$ with the part of an extension that the removal leaves.
+Suppose that $\delta'$ is connected, admissible on $A$, and extends
+$\delta$ strictly, so that it has an instance or a link that $\delta$ has
+not. If a link of $\delta'$ that is not a link of $\delta$ joins two
+instances of $\delta$, call it $L$. Otherwise $\delta'$ has an instance $v$
+that is not an instance of $\delta$. As $\delta$, like every interaction,
+has an instance, and $\delta'$ is connected, a path of links of $\delta'$
+joins an instance of $\delta$ to $v$; the links of $\delta$ join instances
+of $\delta$, so the first link on that path that is not a link of $\delta$
+meets an instance of $\delta$; call it $L$. In both cases $L$ meets an
+occurrence $o$ of an instance of $\delta$, and $o$ is unlinked in $\delta$,
+since a link of $\delta$ at $o$ would be a second link of $\delta'$ at $o$,
+and distinct links are disjoint. As $\delta'$ is admissible on $A$, the
+literal at $o$ has its symbol in $A$ and is complementary to the
+expression of $P$ at the other end of $L$. So it is required on $A$
+relative to $\Req(P)$, and $\delta$ is not complete.
+
+Conversely, suppose that $\delta$ is not complete: an unlinked occurrence
+$o$ of $\delta$ holds a literal with its symbol in $A$ that is
+complementary to a literal of $P$, at a position $q$ of a clause $C$ of
+$P$. Add to $\delta$ a new instance $w$ of $C$ and the link between $o$ and
+the occurrence $(w, q)$. The result is an interaction over $P$, since $o$
+was unlinked and $(w, q)$ is new; it is admissible on $A$, since its new
+link joins complementary literals with a symbol in $A$; it is connected,
+since $\delta$ is and $w$ is linked to it; and it extends $\delta$
+strictly. \qed
+
+Both directions need connectedness. Without it on the extensions, adding
+an instance with no link would extend every interaction strictly: in
+$[\sy c^+] + [\sy c^-]$ on $\{\sy c\}$, the complete interaction
+$[\sy c^+] \lk{\sy c} [\sy c^-]$ is extended strictly by an instance of
+$[\sy c^+]$ with no link. Without it on $\delta$, the converse fails: in
+$[\sy a^+] + [\sy c^+] + [\sy c^-]$ on $\{\sy a, \sy c\}$, one instance of
+$[\sy a^+]$ and one of $[\sy c^+]$, with no link, are not complete, since
+$\sy c^+$ has a partner, and no connected interaction extends them, since
+$\sy a^+$ has none.
+% status: by hand: the two examples, proof in the paper
+
+\begin{theorem}[Expansion is a surjection]\label{thm:surjection}
+Let $P$ and $Q$ be plain programmes and $A$ a set of symbols, with both
+stages under structural maximality on $A$, and assume \cond{separated},
+\cond{keeps partners} and \cond{finds partners}. Expansion induces a
+surjection $\pz \Expand$ from the staged classes onto the direct classes,
+which keeps plain residuals up to variants:
+\begin{leftdisplay}
+\pz \Expand \colon \pz \Int_A\bigl(Q + r(P_A)\bigr) \to
+\pz \Int_A(Q + P), \qquad r \circ \pz \Expand = r,
+\end{leftdisplay}
+where $r$ maps a class to the plain residual of its members, taken as a
+configuration. If moreover \cond{rigid} holds, $\pz \Expand$ is a
+bijection.
+\end{theorem}
+% status: Lean Staging.expandMaximal, Staging.resolvent_expandMaximal,
+% Staging.expandMaximal_surjective, Staging.expandMaximal_bijective,
+% Staging.expandMaximal_injective, at main 8438f77d
+
+The maximality supplement proves it, in its Sections ``Expansion and
+collapse'' and ``The surjection'' \cite{MaximalitySupplement}. Its Lemma
+``Plain expansion'' shows that expansion keeps admissibility, solvability
+and plain residuals with no condition, and completeness under \cond{keeps
+partners} and \cond{finds partners}; its Lemma ``Plain collapse'' gives,
+under \cond{separated}, a staged interaction whose expansion is a given
+direct one.
+Under \cond{rigid}, an isomorphism between two expansions carries copies
+onto copies, since they are the blocks, and restricts on each copy to an
+automorphism of a representative, which fixes the positions where the rest
+is attached; so it descends to an isomorphism of the staged interactions.
+
+\begin{proposition}[Rigidity from finiteness]\label{prop:rig-finite}
+Let both stages be under structural maximality on $A$. Then \cond{rigid}
+holds in each of the following cases:
+\begin{enumerate}
+\item $P_A$ has finitely many classes;
+\item $(Q + P)_A$ has finitely many classes, and \cond{keeps partners} and
+  \cond{finds partners} hold.
+\end{enumerate}
+\end{proposition}
+% status: Lean Staging.Rigid.of_finiteClasses,
+% Staging.Rigid.of_finiteClasses_direct_maximal, Staging.Rigid.of_isTree,
+% Staging.isTree_of_isTree_expand, at main 8438f77d
+
+\begin{proof}
+(1) By Fact~\ref{fact:covers}, every interaction in $\Int_A(P)$ is a tree,
+and Lemma~\ref{lem:rigidity} applies to each $\delta_\kappa$: an
+automorphism of an admissible tree over a plain programme is the
+identity. (2) If $r_\kappa$ is the clause of an instance of an accepted
+interaction $\varepsilon$ over $Q + r(P_A)$, then $\Expand(\varepsilon)$ is
+accepted (the maximality supplement \cite{MaximalitySupplement}, Lemma
+``Plain expansion''), hence a tree by Fact~\ref{fact:covers}; the copy of
+$\delta_\kappa$ in it is a connected part of a tree, hence a tree, and
+Lemma~\ref{lem:rigidity} applies.
+\end{proof}
+
+Lean proves both cases, the first for any completion of either stage.

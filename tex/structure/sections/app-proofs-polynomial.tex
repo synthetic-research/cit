@@ -1,2 +1,510 @@
 % Part C writes this file.
 \subsection{Proofs for Section~\ref{sec:polynomial}}\label{app:proofs-polynomial}
+
+\subsubsection{Polynomials over groupoids}\label{polynomial:app:polynomials}
+
+The proofs of this subsection are verifications, made leaf by leaf.
+Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian} are the groupoid
+forms of Gambino and Kock's substitution
+\cite[\S\S1.11 and~1.13]{GambinoKock2013} and of their cartesian
+morphisms \cite[\S2.1]{GambinoKock2013}, which are stated with equalities
+where we have the isomorphisms $\psi_v$ and $a^{\mathrm{out}}$. A
+published statement over groupoids with these isomorphisms would replace
+their proofs; over groupoids, Kock states the cartesian case for
+polynomial functors in one variable, without proof
+\cite[\S2.6]{Kock2012}.
+
+\begin{lemma}[Extensions]\label{lem:extension}
+Let $F$ be a polynomial from $I$ to $J$.
+\begin{enumerate}
+\item For every groupoid $X$ over $I$, $\Ext_F(X)$ is a groupoid over
+  $J$, and for every map $(G, a)$ over $I$, $\Ext_F(G, a)$ is a map over
+  $J$. $\Ext_F$ preserves composites and identities, and carries
+  equivalences over $I$ to equivalences over $J$.
+\item Read $I$ as a groupoid over itself by the identity. The functor
+  \begin{leftdisplay}
+  \eta_F &\colon \Sh \to \Ext_F(I),\\
+  b &\mapsto \bigl(b, (\polin(u), \mathrm{id})_{u \in \Lf_b}\bigr),\\
+  \beta &\mapsto \bigl(\beta, (\polin(\beta_u))_u\bigr),
+  \end{leftdisplay}
+  is an equivalence over $J$, with the identity natural isomorphism.
+\item Let $\Sh$ be the disjoint union of two full subgroupoids $\Sh_1$ and
+  $\Sh_2$ with no morphism between them, and $F_k$ the polynomial with the
+  shapes $\Sh_k$, their leaves, and the restrictions of $\polin$,
+  $\polsh$ and $\polout$. Then $\Ext_F(X)$ is the disjoint union of
+  $\Ext_{F_1}(X)$ and $\Ext_{F_2}(X)$, with no morphism between them, and
+  the extensions of maps respect it.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) \emph{Composites.} Let $(\beta, \xi) \colon (b, x) \to (b', x')$ and
+$(\beta', \xi') \colon (b', x') \to (b'', x'')$ be morphisms of
+$\Ext_F(X)$, and $u \in \Lf_b$. By $(\dagger)$ for $(\beta, \xi)$ at $u$,
+then for $(\beta', \xi')$ at $\beta_* u$, and by the composition of lifts,
+\begin{leftdisplay}
+p(\xi'_{\beta_* u})\, p(\xi_u)\, \omega_u
+  &= p(\xi'_{\beta_* u})\, \omega'_{\beta_* u}\, \polin(\beta_u)\\
+  &= \omega''_{\beta'_*\beta_* u}\, \polin(\beta'_{\beta_* u})\,
+     \polin(\beta_u)
+   = \omega''_{(\beta'\beta)_* u}\, \polin\bigl((\beta'\beta)_u\bigr),
+\end{leftdisplay}
+so the composite satisfies $(\dagger)$. Composition is associative
+componentwise, $(\mathrm{id}_b, (\mathrm{id}_{x_u})_u)$ is an identity, and
+$(\beta^{-1}, (\xi^{-1}_{(\beta^{-1})_* u})_{u \in \Lf_{b'}})$ is an
+inverse: since $(\beta^{-1})_{\beta_* t} = (\beta_t)^{-1}$, its condition
+$(\dagger)$ at $\beta_* t$ is that of $(\beta, \xi)$ at $t$, multiplied by
+$p(\xi_t)^{-1}$ on the left and $\polin(\beta_t)^{-1}$ on the right. As
+$\polout$ is a functor, $\Ext_F(X)$ is a groupoid over $J$.
+
+\emph{Maps.} Let $(G, a) \colon X \to Y$ be a map over $I$ and
+$(\beta, \xi)$ a morphism as above. By the naturality of $a$ and
+$(\dagger)$,
+\begin{leftdisplay}
+p(G \xi_u)\, a_{x_u}\, \omega_u
+  = a_{x'_{\beta_* u}}\, p(\xi_u)\, \omega_u
+  = a_{x'_{\beta_* u}}\, \omega'_{\beta_* u}\, \polin(\beta_u),
+\end{leftdisplay}
+which is $(\dagger)$ for $\Ext_F(G, a)(\beta, \xi)$. Everything is computed
+componentwise, so $\Ext_F(G, a)$ is a functor over $\polout$, and
+$\Ext_F$ preserves composites and identities: both sides of
+$\Ext_F((G', a') \circ (G, a)) = \Ext_F(G', a') \circ \Ext_F(G, a)$ send
+$(b, x)$ to $(b, (G' G x_u, a'_{G x_u}\, a_{x_u}\, \omega_u)_u)$.
+
+\emph{Equivalences.} Let $(G, a)$ be an equivalence over $I$. A morphism
+$(\beta, \xi')$ from the image of $(b, x)$ to the image of
+$(\tilde b, \tilde x)$ has $\xi'_u = G(\xi_u)$ for exactly one
+$\xi_u \colon x_u \to \tilde x_{\beta_* u}$, as $G$ is fully faithful, and
+$(\beta, \xi)$ satisfies $(\dagger)$, because its image does and
+$a_{\tilde x_{\beta_* u}}$ is invertible. So $\Ext_F(G, a)$ is fully
+faithful. Given an object $(b, (y_u, \omega_u)_u)$ of $\Ext_F(Y)$, choose
+objects $x_u$ of $X$ with isomorphisms $\xi'_u \colon G x_u \to y_u$, and
+put $\omega'_u := a_{x_u}^{-1}\, p(\xi'_u)^{-1}\, \omega_u$. Then
+$(\mathrm{id}_b, \xi')$ is an isomorphism from
+$\Ext_F(G, a)(b, (x_u, \omega'_u)_u)$ to $(b, (y_u, \omega_u)_u)$, since
+$p(\xi'_u)\, a_{x_u}\, \omega'_u = \omega_u$. So $\Ext_F(G, a)$ is
+essentially surjective, and an equivalence.
+
+(2) Let $(\beta, \xi) \colon \eta_F(b) \to \eta_F(b')$ be a morphism. The
+frames of both objects are identities, so condition $(\dagger)$ reads
+$\xi_u = \polin(\beta_u)$. Hence $\eta_F(\beta)$ is a morphism, $\eta_F$ is
+a functor because $(\beta'\beta)_u = \beta'_{\beta_* u}\, \beta_u$, and it
+is fully faithful. An object $(b, (i_u, \omega_u)_u)$ of $\Ext_F(I)$
+receives the isomorphism $(\mathrm{id}_b, (\omega_u)_u)$ from $\eta_F(b)$,
+so $\eta_F$ is essentially surjective. Both lie over $\polout(b)$, and
+$\eta_F(\beta)$ over $\polout(\beta)$.
+
+(3) A morphism $(\beta, \xi)$ of $\Ext_F(X)$ lies over the morphism $\beta$
+of $\Sh$, which stays in $\Sh_1$ or in $\Sh_2$, and the leaves of a shape
+of $\Sh_k$, with their inputs, are those of $F_k$. The extensions of maps
+keep shapes.
+\end{proof}
+
+\begin{lemma}[Substitution of polynomials is composition]%
+\label{lem:substitution}
+Let $F$ be a polynomial from $I$ to $J$, $F'$ one from $J$ to $J'$, and
+$X$ a groupoid over $I$.
+\begin{enumerate}
+\item $F' \circ F$ is a polynomial from $I$ to $J'$.
+\item The functor $\Ext_{F' \circ F}(X) \to \Ext_{F'}(\Ext_F(X))$ given on
+  objects by
+  \begin{leftdisplay}
+  \bigl((b', b, \psi), (x_{(v,u)}, \omega_{(v,u)})_{(v,u)}\bigr) &\mapsto
+    \Bigl(b', \bigl(\bigl(b_v, (x_{(v,u)}, \omega_{(v,u)})_u\bigr),\
+    \psi_v\bigr)_v\Bigr),
+  \end{leftdisplay}
+  and on morphisms by
+  \begin{leftdisplay}
+  \bigl((\beta', \beta), \xi\bigr) &\mapsto
+    \bigl(\beta', ((\beta_v, (\xi_{(v, u)})_u))_v\bigr),
+  \end{leftdisplay}
+  is an isomorphism of groupoids over $J'$, with the identity natural
+  isomorphism. It commutes with the extensions of every map over $I$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) $M$ is a groupoid over $J'$, by Lemma~\ref{lem:extension}(1). For
+morphisms $\zeta_1 = (\beta'_1, \beta_1)$ and
+$\zeta_2 = (\beta'_2, \beta_2)$ of $M$ that compose,
+$\zeta_2\zeta_1 = (\beta'_2\beta'_1,
+(\beta_{2, \beta'_{1*} v}\, \beta_{1, v})_v)$, so by the composition of
+lifts the composite $\zeta_{2, (\beta'_{1*} v, (\beta_{1,v})_* u)} \circ
+\zeta_{1, (v, u)}$ of $\Lf''$ has the target over the target of
+$\zeta_2\zeta_1$ with the leaves $(\beta'_2\beta'_1)_* v$ and
+$(\beta_{2, \beta'_{1*} v}\, \beta_{1,v})_* u$, which is the target of
+$(\zeta_2\zeta_1)_{(v,u)}$. Composition in $\Lf''$ is therefore
+associative and unital, as in $M$, and $\zeta_{(v,u)}$ has the inverse
+$(\zeta^{-1})_{(\beta'_* v, (\beta_v)_* u)}$: $\Lf''$ is a groupoid, and
+$\polsh''$ a functor. It is a finite covering: its fibre over
+$(b', b, \psi)$ is the finite set of the pairs $(v, u)$, and the morphisms
+of $\Lf''$ with source $((b', b, \psi), v, u)$ are the $\zeta_{(v,u)}$,
+one over each morphism $\zeta$ of $M$ with source $(b', b, \psi)$. The
+functor $\polin''$ preserves composites because the lifts of $\Lf$
+compose, $(\beta_{2, \beta'_{1*} v}\, \beta_{1, v})_u =
+(\beta_{2, \beta'_{1*} v})_{(\beta_{1,v})_* u}\, (\beta_{1,v})_u$, and
+$\polout''$ is $\polout'$ after the functor $(b', b, \psi) \mapsto b'$.
+
+(2) An object of $\Ext_{F'}(\Ext_F(X))$ is a shape $b'$ of $F'$ with, at
+each of its leaves $v$, an object $(b_v, (x_{(v,u)}, \omega_{(v,u)})_u)$ of
+$\Ext_F(X)$ and a frame $\psi_v \colon \polin'(v) \to \polout(b_v)$, since
+$\polout(b_v)$ is the image of that object in $J$. These are the data of an
+object of $\Ext_{F' \circ F}(X)$: the shape $(b', b, \psi)$ of $M$, and at
+each of its leaves $(v, u)$ an object $x_{(v,u)}$ with a frame
+$\omega_{(v,u)} \colon \polin''((b', b, \psi), v, u) = \polin(u) \to
+p(x_{(v,u)})$. A morphism of $\Ext_{F'}(\Ext_F(X))$ is a morphism
+$\beta' \colon b' \to \tilde b'$ of $\Sh'$ with morphisms
+$(\beta_v, (\xi_{(v,u)})_u)$ of $\Ext_F(X)$ from the object at $v$ to the
+object at $\beta'_* v$. Its condition $(\dagger)$ for $F'$ reads
+\begin{leftdisplay}
+\polout(\beta_v)\, \psi_v = \tilde\psi_{\beta'_* v}\, \polin'(\beta'_v),
+\end{leftdisplay}
+which says that $\zeta := (\beta', \beta)$ is a morphism of $M$; and
+$(\dagger)$ for each $(\beta_v, (\xi_{(v,u)})_u)$ is $(\dagger)$ for
+$(\zeta, \xi)$ at the leaf $(v, u)$, since $\zeta_{(v,u)}$ has the target
+leaves $(\beta'_* v, (\beta_v)_* u)$ and $\polin''(\zeta_{(v,u)}) =
+\polin((\beta_v)_u)$. So the functor is bijective on objects and on
+morphisms. Composition is componentwise on both sides, and both lie over
+$\polout'(b')$, with morphisms over $\polout'(\beta')$. A map $(G, a)$ over
+$I$ acts on both sides by $x \mapsto G x$ and $\omega \mapsto a_x\,
+\omega$, and leaves the $\psi_v$ unchanged, since $\Ext_F(G, a)$ has the
+identity natural isomorphism.
+\end{proof}
+
+\begin{lemma}[Cartesian morphisms induce maps]\label{lem:cartesian}
+Let $(\alpha, \hat\alpha, a^{\mathrm{out}}) \colon F' \to F$ be a
+cartesian morphism of polynomials from $I$ to $J$.
+\begin{enumerate}
+\item $\hat\alpha$ carries lifts to lifts: $\hat\alpha(\beta'_{u'}) =
+  (\alpha\beta')_{\hat\alpha u'}$ for every morphism $\beta'$ of $\Sh'$
+  and every leaf $u'$ of its source. The functor
+  $u' \mapsto (\polsh'(u'), \hat\alpha(u'))$ from $\Lf'$ to the pullback
+  of $\alpha$ and $\polsh$, whose objects are the pairs $(b', u)$ with
+  $\alpha b' = \polsh(u)$ and whose morphisms are the pairs
+  $(\beta', \mu)$ with $\alpha\beta' = \polsh(\mu)$, is an isomorphism.
+\item For every groupoid $X$ over $I$, $\alpha_X$ is a map over $J$, and
+  \begin{leftdisplay}
+  \alpha_Y \circ \Ext_{F'}(G, a) = \Ext_F(G, a) \circ \alpha_X
+  \end{leftdisplay}
+  as maps over $J$, for every map $(G, a) \colon X \to Y$ over $I$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) $\hat\alpha(\beta'_{u'})$ has the source $\hat\alpha u'$ and lies over
+$\polsh(\hat\alpha(\beta'_{u'})) = \alpha(\polsh'(\beta'_{u'})) =
+\alpha\beta'$, so it is $(\alpha\beta')_{\hat\alpha u'}$ by the uniqueness
+of lifts; in particular $\hat\alpha(\beta'_* u') = (\alpha\beta')_*
+\hat\alpha u'$. The functor to the pullback is bijective on objects, as
+$\hat\alpha$ maps each fibre $\Lf'_{b'}$ bijectively onto
+$\Lf_{\alpha b'}$. A morphism of $\Lf'$ with source $u'$ is the lift
+$\beta'_{u'}$ of its image $\beta'$, and goes to
+$(\beta', (\alpha\beta')_{\hat\alpha u'})$; a morphism $(\beta', \mu)$ of
+the pullback with source $(\polsh'(u'), \hat\alpha u')$ has
+$\mu = (\alpha\beta')_{\hat\alpha u'}$, by the uniqueness of lifts. So the
+functor is bijective on the morphisms with a given source, hence on all
+morphisms.
+
+(2) Let $(\beta', \xi) \colon (b', x) \to (\tilde b', \tilde x)$ be a
+morphism of $\Ext_{F'}(X)$, $u'$ a leaf of $b'$ and $u := \hat\alpha u'$.
+By~(1), the family of $\alpha_X(\tilde b', \tilde x)$ has at
+$(\alpha\beta')_* u = \hat\alpha(\beta'_* u')$ the object
+$\tilde x_{\beta'_* u'}$, the target of $\xi_{u'}$, with the frame
+$\tilde\omega_{\beta'_* u'}$; and by $(\dagger)$, $\polin \circ \hat\alpha
+= \polin'$ and~(1),
+\begin{leftdisplay}
+p(\xi_{u'})\, \omega_{u'}
+  = \tilde\omega_{\beta'_* u'}\, \polin'(\beta'_{u'})
+  = \tilde\omega_{\beta'_* u'}\, \polin\bigl((\alpha\beta')_u\bigr),
+\end{leftdisplay}
+which is $(\dagger)$ for $\alpha_X(\beta', \xi)$ at $u$. The functor
+$\alpha_X$ preserves composites and identities, componentwise, since
+$\hat\alpha^{-1}((\alpha\beta')_* u) = \beta'_* \hat\alpha^{-1} u$; and
+$a^{\mathrm{out}}$ is natural, so $\alpha_X$ is a map over $J$. Both
+composites of the display send $(b', x)$ to
+\begin{leftdisplay}
+\bigl(\alpha b',\ (G x_{\hat\alpha^{-1} u},\
+  a_{x_{\hat\alpha^{-1} u}}\, \omega_{\hat\alpha^{-1} u})_u\bigr)
+\end{leftdisplay}
+and $(\beta', \xi)$ to $(\alpha\beta', (G \xi_{\hat\alpha^{-1} u})_u)$,
+with the natural isomorphism $a^{\mathrm{out}}$.
+\end{proof}
+
+\subsubsection{The polynomial of execution}%
+\label{polynomial:app:representation}
+
+Lemma~\ref{lem:transport} reads two interactions only through the
+labelled lists of their instances and their links, so it applies to
+interactions over any groupoids over $\Rc$, the generic programme
+included.
+
+\begin{proof}[Proof of Theorem~\ref{thm:representation}]
+Everything is read through the frames.
+
+(1) \emph{The functor.} By Lemma~\ref{lem:transport}, with the identity of
+the instances and the morphisms $\omega_v$ of $\Rc$, the interaction
+$\omega_*\Gamma$ is accepted on $|m|$ relative to $\selr$, as $\Gamma$ is,
+and the map of occurrences restricts to a morphism of $\Rc$ from
+$\res(\Gamma)$ to $\res(\omega_*\Gamma)$. The label of $p(x_v)$ at
+$\omega_v(r)$ is a renaming of the label of $K_v$ at $r$, since $\omega_v$
+is a morphism of $\Rc$, and $\selr$ is closed under renaming; so a link of
+$\omega_*\Gamma$ is free exactly when the link of $\Gamma$ that it is moved
+from is, on the same symbol, and the marks of $\Gamma$ are stage marks on
+$\omega_*\Gamma$. Let $((\phi, g), \xi) \colon (\Gamma, x) \to (\Gamma',
+x')$, so that $\xi_v \colon x_v \to x'_{\phi(v)}$ and, by $(\dagger)$,
+$p(\xi_v)\, \omega_v = \omega'_{\phi(v)}\, g_v$. The occurrence map of
+$(\phi, \xi)$ sends $(v, \omega_v(r))$ to
+$(\phi(v), \omega'_{\phi(v)}(g_v(r)))$: it is the occurrence map of
+$(\phi, g)$, read through the frames. So it carries the links of
+$\omega_*\Gamma$ onto those of $\omega'_*\Gamma'$, with their marks;
+$(\phi, \xi)$ is a morphism of $\Int_{m,\selr}(X)$; and the same identity
+makes the morphisms of residuals natural. $\Phi^m_X$ preserves composites
+and identities, componentwise.
+
+\emph{Fully faithful.} A morphism $(\phi, h) \colon \omega_*\Gamma \to
+\omega'_*\Gamma'$ of $\Int_{m,\selr}(X)$ determines
+$g_v := \omega'^{-1}_{\phi(v)}\, p(h_v)\, \omega_v$, the only choice that
+satisfies $(\dagger)$. The occurrence map of $(\phi, g)$ is that of
+$(\phi, h)$ read through the frames, so $(\phi, g)$ is an isomorphism of
+shapes that keeps the marks, and $((\phi, g), h)$ is the one morphism with
+the image $(\phi, h)$.
+
+\emph{Surjective on objects.} An object of $\Int_{m,\selr}(X)$, an
+interaction $\Delta$ with the objects $x_v$ and its marks, is
+$\Phi^m_X(\Gamma, (x_v, \mathrm{id})_v)$, where $\Gamma$ has the
+instances, the links and the marks of $\Delta$ and the labelled lists
+$K_v := p(x_v)$; it is accepted by Lemma~\ref{lem:transport}, with
+identities. $\Phi^m_X$ keeps the instances and their objects, hence
+weights and degrees.
+
+(2) $\Phi^m_Y(\Pol_{m,\selr}(G, a)(\Gamma, x))$ and
+$G_*(\omega_*\Gamma)$ both have the instances of $\Gamma$, the objects
+$G(x_v)$, and the links of $\Gamma$ moved by
+$(v, r) \mapsto (v, a_{x_v}(\omega_v(r)))$, with their marks; both
+functors send a morphism $((\phi, g), \xi)$ to $(\phi, (G \xi_v)_v)$; and
+both natural isomorphisms are restrictions of this map of occurrences.
+Finally $\Phi^m_{\Rc}(\eta(\Gamma)) = \Phi^m_{\Rc}(\Gamma, (K_v,
+\mathrm{id})_v) = \Gamma$, and $\Phi^m_{\Rc}(\eta(\phi, g)) =
+\Phi^m_{\Rc}((\phi, g), (g_v)_v) = (\phi, g)$.
+
+(3) As a groupoid over $\Rc$ with weights and degrees,
+$X_A = \Int_{A, \Req(X)}(X)$ (Definition~\ref{def:execution}), and
+$\Int_{A,\selr}(X) = \Int_{1_A,\selr}(X)$; so~(1), with $m := 1_A$ and
+$\selr := \Req(X)$, gives $X_A \simeq \Pol_{A, \Req(X)}(X)$. The programme
+$X^{\cp}$ has the groupoid, the weights and the degrees of $X$ and the
+requirement $\selr_{\cp}$ (Definition~\ref{def:completion}), so
+$X^{\cp}_A = \Int_{A, \selr_{\cp}}(X)$, and~(1) gives
+$X^{\cp}_A \simeq \Pol^{\cp}_A(X)$.
+\end{proof}
+
+\subsubsection{Staging is substitution}\label{polynomial:app:substitution}
+
+\begin{proof}[Proof of Theorem~\ref{thm:substitution}]
+After the explicit form of the expansion of shapes, Steps 1 and~2 prove
+(1) and Steps 3 to~5 prove (2). Explicitly, by
+Theorem~\ref{thm:representation} and expansion as in
+Theorem~\ref{thm:multiplicities}, $\varepsilon(\Gamma, \delta, \psi)$ has
+as instances the leaves $(v, u)$, with the labelled lists of the
+$\delta_v$; as inner links those of the $\delta_v$, with their stage
+marks; and as outer links those of $\Gamma$, a link at the position $r$ of
+$K_v$ being attached at $((v, u), q)$ for $(u, q) := \psi_v(r)$, and a
+free one, $\lambda$ on a symbol $f$, having the mark $m_f + c'(\lambda)$,
+where $c'(\lambda)$ is its mark in $\Gamma$. Write a morphism of
+$M := M_{m,m'}$ as $\zeta = ((\phi, g), h)$, with $(\phi, g)$ the
+isomorphism of the outer shapes and $h_v = (\phi_v, g^v)$ the isomorphisms
+of the shapes at the instances; $\varepsilon(\zeta)$ is the isomorphism
+with the bijection $(v, u) \mapsto (\phi(v), \phi_v(u))$ and the morphisms
+$g^v_u$.
+
+\emph{Step 1 ($\varepsilon$ is an equivalence).} $\Phi^{m'}_{\Sh_m}$ is
+an equivalence by Theorem~\ref{thm:representation}(1) at the groupoid
+$\Sh_m$, over $\Rc$ by $\res$, and expansion at the generic programme,
+from $\Int_{m',\selr}(\Sh_m)$ to $\Sh_{m+m'}$, is one by
+Theorem~\ref{thm:multiplicities}. So their composite $\varepsilon$ is an
+equivalence.
+
+\emph{Step 2 (the expansion morphism is cartesian).} The morphisms of the
+leaves of $\Pol_{m+m'}$ over $\varepsilon(\zeta)$ compose as those of the
+leaves of $\Pol_{m'} \circ \Pol_m$ over $\zeta$, since $\varepsilon$ is a
+functor; so $\hat\varepsilon$ is a functor, and
+$\polsh \circ \hat\varepsilon = \varepsilon \circ \polsh''$. It maps the
+leaves of $(\Gamma, \delta, \psi)$, the pairs $(v, u)$, bijectively onto
+the instances of $\varepsilon(\Gamma, \delta, \psi)$, which are the same
+pairs. The labelled list at the instance $(v, u)$ of
+$\varepsilon(\Gamma, \delta, \psi)$ is the labelled list of $\delta_v$ at
+$u$, which is $\polin''((\Gamma, \delta, \psi), v, u)$; and
+$\varepsilon(\zeta)$ acts at $(v, u)$ by the morphism $g^v_u$, which is
+$\polin''(\zeta_{(v,u)})$. So $\polin \circ \hat\varepsilon = \polin''$,
+with $\polin$ the input of $\Pol_{m+m'}$; and $a^{\mathrm{out}}$ is
+natural, as the natural isomorphism of a map over $\Rc$. So
+$\varepsilon_{m,m'}$ is a cartesian morphism.
+
+\emph{Step 3 ($\Theta^{m,m'}_X$ is a map, natural in $X$).} By
+Lemma~\ref{lem:cartesian}(2), $(\varepsilon_{m,m'})_X$ is a map over
+$\Rc$, natural in every map over $\Rc$, and by
+Lemma~\ref{lem:substitution}(2) so is the isomorphism composed with it. It
+keeps the objects of $X$ at the leaves, hence weights and degrees.
+
+\emph{Step 4 (the formula).} Take an object of
+$\Ext_{\Pol_{m'} \circ \Pol_m}(X)$: a shape $(\Gamma, \delta, \psi)$ with
+the objects $x_{(v,u)}$ and the frames $\omega_{(v,u)}$ at its leaves; let
+$c'$ be the marks of $\Gamma$. Both sides of the formula send its image
+under the isomorphism of Lemma~\ref{lem:substitution} to the interaction
+over $X$ with the instances $(v, u)$, the objects $x_{(v,u)}$, the links of
+each $\delta_v$ moved by the $\omega_{(v,u)}$, with their marks, and the
+links of $\Gamma$, a link at the position $r$ of $K_v$ being attached at
+$((v, u), \omega_{(v,u)}(q))$ for $(u, q) := \psi_v(r)$, and a free one,
+$\lambda$ on $f$, marked $m_f + c'(\lambda)$. On the left,
+$\Theta^{m,m'}_X$ keeps the frames (Definition~\ref{def:cartesian}), and
+$\Phi^{m+m'}_X$ moves the links of $\varepsilon(\Gamma, \delta, \psi)$
+along them. On the right, $\Pol_{m'}(\Phi^m_X)$ moves the links of each
+$\delta_v$ along the frames and composes each $\psi_v$ with the natural
+isomorphism of $\Phi^m_X$, $(u, q) \mapsto (u, \omega_{(v,u)}(q))$;
+$\Phi^{m'}_{\Int_{m,\selr}(X)}$ attaches the links of $\Gamma$ accordingly;
+and $\Expand$ glues, with the marks of Theorem~\ref{thm:multiplicities}.
+Both sides send the image of a morphism $(\zeta, \xi)$, with $\zeta$ as
+above, to the isomorphism with the bijection
+$(v, u) \mapsto (\phi(v), \phi_v(u))$ and the morphisms $\xi_{(v,u)}$; and
+both natural isomorphisms send an unlinked occurrence $(v, r)$ of $\Gamma$
+to $((v, u), \omega_{(v,u)}(q))$, with $(u, q) := \psi_v(r)$.
+
+\emph{Step 5 ($\Theta^{m,m'}_X$ is an equivalence).} On the right-hand side
+of the formula, $\Pol_{m'}(\Phi^m_X)$ is an equivalence over $\Rc$ by
+Theorem~\ref{thm:representation}(1) and Lemma~\ref{lem:extension}(1),
+$\Phi^{m'}_{\Int_{m,\selr}(X)}$ is one by
+Theorem~\ref{thm:representation}(1), and $\Expand$ is one by
+Theorem~\ref{thm:multiplicities}; and $\Phi^{m+m'}_X$ is an equivalence.
+A functor whose composite with an equivalence is an equivalence is itself
+one, so $\Theta^{m,m'}_X$ is an equivalence.
+\end{proof}
+
+\subsubsection{Fibred cardinality}\label{polynomial:app:cardinality}
+
+\begin{lemma}[Fibred cardinality]\label{lem:fibred-cardinality}
+Let $\pi \colon \mathcal{A} \to \mathcal{C}$ be a functor of groupoids that
+lifts every morphism to every object over its source: for every object $a$
+of $\mathcal{A}$ and every morphism $\gamma \colon \pi(a) \to c$ of
+$\mathcal{C}$ there is a morphism $\alpha \colon a \to a'$ of $\mathcal{A}$
+with $\pi(\alpha) = \gamma$. Suppose that $\mathcal{A}$ has degrees and is
+finite in each degree, and that every object of $\mathcal{C}$ has finitely
+many automorphisms. For an object $c$ of $\mathcal{C}$, let the
+\emph{fibre} $\pi^{-1}(c)$ have the objects $a$ with $\pi(a) = c$, the
+morphisms $\alpha$ with $\pi(\alpha) = \mathrm{id}_c$, and the degrees of
+$\mathcal{A}$. Then every fibre is finite in each degree, and
+\begin{leftdisplay}
+|\mathcal{A}| = \sum_c \frac{|\pi^{-1}(c)|}{|\Aut(c)|},
+\end{leftdisplay}
+the sum running over one object $c$ in each class of $\mathcal{C}$, with
+finitely many nonzero terms in each degree. If $\mathcal{A}$ has weights,
+the same holds for the weighted cardinalities, the fibres having the
+weights of $\mathcal{A}$; and the weighted formula holds without the
+finiteness of classes, with its coefficients read in $[0, \infty]$, as
+long as every object of $\mathcal{A}$ has finitely many automorphisms.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Fix an object $c$ of $\mathcal{C}$, write $\mathcal{F} := \pi^{-1}(c)$,
+and write $[a]$ for the class in $\mathcal{F}$ of an object $a$ of
+$\mathcal{F}$. The plan is to let $\Aut(c)$ act on the classes of
+$\mathcal{F}$ and to apply the orbit--stabiliser theorem orbit by orbit.
+
+\emph{Step 1 (every class of $\mathcal{A}$ over the class of $c$ meets
+$\mathcal{F}$).} If $\gamma \colon \pi(a) \to c$ is a morphism of
+$\mathcal{C}$, a lift $\alpha \colon a \to a'$ of $\gamma$ has
+$\pi(a') = c$, so $a'$ lies in $\mathcal{F}$ and is isomorphic to $a$ in
+$\mathcal{A}$.
+
+\emph{Step 2 (lifting is an action).} For $\gamma \in \Aut(c)$ and $a$ in
+$\mathcal{F}$, choose a lift $\alpha \colon a \to a'$ of $\gamma$, and put
+$\gamma \cdot [a] := [a']$. This does not depend on the choices: two lifts
+$\alpha_1 \colon a \to a_1$ and $\alpha_2 \colon a \to a_2$ of $\gamma$
+give the morphism $\alpha_2\, \alpha_1^{-1} \colon a_1 \to a_2$ over
+$\mathrm{id}_c$, so $[a_1] = [a_2]$; and if $\phi \colon b \to a$ is a
+morphism of $\mathcal{F}$, then $\alpha\phi$ lifts $\gamma$ at $b$. The
+identity of $a$ lifts $\mathrm{id}_c$, and if $\alpha$ lifts $\gamma$ at
+$a$ and $\alpha'$ lifts $\gamma'$ at the target of $\alpha$, then
+$\alpha'\alpha$ lifts $\gamma'\gamma$ at $a$. So $\Aut(c)$ acts on the set
+of the classes of $\mathcal{F}$, keeping degrees, as lifts are
+isomorphisms of $\mathcal{A}$.
+
+\emph{Step 3 (orbits are classes of $\mathcal{A}$).} Let $a$ and $b$ lie
+in $\mathcal{F}$. An isomorphism $\alpha \colon a \to b$ of $\mathcal{A}$
+lifts $\pi(\alpha) \in \Aut(c)$, so $\pi(\alpha) \cdot [a] = [b]$.
+Conversely, if $\gamma \cdot [a] = [b]$, a lift of $\gamma$ at $a$
+followed by an isomorphism of $\mathcal{F}$ joins $a$ to $b$. So the
+classes of $\mathcal{A}$ that meet $\mathcal{F}$ correspond bijectively to
+the orbits of $\Aut(c)$ on the classes of $\mathcal{F}$.
+
+\emph{Step 4 (stabilisers).} For $a$ in $\mathcal{F}$, $\pi$ restricts to a
+homomorphism from $\Aut_{\mathcal{A}}(a)$ to $\Aut(c)$ with the kernel
+$\Aut_{\mathcal{F}}(a)$. Its image is the stabiliser $\Aut(c)_{[a]}$ of
+$[a]$: an automorphism of $a$ lifts its image, which therefore fixes
+$[a]$; and if $\gamma \cdot [a] = [a]$, a lift $\alpha \colon a \to a'$ of
+$\gamma$ and a morphism $\phi \colon a' \to a$ of $\mathcal{F}$ give the
+automorphism $\phi\alpha$ of $a$ over $\gamma$. All these groups are
+finite, as the objects of $\mathcal{A}$ and of $\mathcal{C}$ have finitely
+many automorphisms, and
+\begin{leftdisplay}
+|\Aut_{\mathcal{A}}(a)| = |\Aut_{\mathcal{F}}(a)|\, |\Aut(c)_{[a]}|.
+\end{leftdisplay}
+If $\alpha \colon a \to a'$ lifts $\gamma \in \Aut(c)$, then
+$h \mapsto \alpha h \alpha^{-1}$ is a bijection from
+$\Aut_{\mathcal{F}}(a)$ onto $\Aut_{\mathcal{F}}(a')$, since
+$\pi(\alpha h \alpha^{-1}) = \gamma\gamma^{-1}$; so the objects of one
+orbit have automorphism groups in $\mathcal{F}$ of one order.
+
+\emph{Step 5 (counting).} The orbit of $[a]$ has
+$|\Aut(c)|/|\Aut(c)_{[a]}|$ elements, all of the degree $n(a)$, so its
+contribution to $|\mathcal{F}|/|\Aut(c)|$ is
+\begin{leftdisplay}
+\frac{|\Aut(c)|}{|\Aut(c)_{[a]}|} \cdot
+  \frac{z^{n(a)}}{|\Aut_{\mathcal{F}}(a)|\, |\Aut(c)|}
+  = \frac{z^{n(a)}}{|\Aut_{\mathcal{A}}(a)|},
+\end{leftdisplay}
+the contribution of the class of $a$ to $|\mathcal{A}|$. Each class of
+$\mathcal{A}$ lies over exactly one class of $\mathcal{C}$, and meets the
+fibre over the chosen object of that class in exactly one orbit; summing
+over the orbits and then over the chosen objects gives the formula. In
+degree $n$, $\mathcal{A}$ has finitely many classes; so only finitely many
+fibres have objects of degree $n$, and in each fibre the classes of degree
+$n$ lie in finitely many orbits, each finite. With the finiteness of the
+automorphism groups, every fibre is finite in each degree, and the sum has
+finitely many nonzero terms in each degree. With weights, $w$ is constant
+on each class of $\mathcal{A}$, hence on each orbit, and the same
+computation applies with the factor $w(a)$. Without finitely many classes
+in each degree, Steps 1 to 4 use only that the objects of $\mathcal{A}$
+and of $\mathcal{C}$ have finitely many automorphisms; the coefficients of
+both sides are then sums of elements of $[0, \infty]$, which may be
+regrouped in any way, so the weighted formula holds in $[0, \infty]$.
+\end{proof}
+
+\paragraph{Fibres of extensions.}
+The lemma applies to every extension. Let $F$ be a polynomial from $I$ to
+$J$ and $X$ a groupoid over $I$. The functor
+$\pi \colon \Ext_F(X) \to \Sh$ that forgets the objects at the leaves,
+$(b, x) \mapsto b$ and $(\beta, \xi) \mapsto \beta$, lifts every morphism:
+for an object $(b, (x_u, \omega_u)_u)$ and a morphism
+$\beta \colon b \to b'$, the morphism $(\beta, (\mathrm{id}_{x_u})_u)$ goes
+to the object $(b', x')$ with
+\begin{leftdisplay}
+x'_{\beta_* u} := x_u, \qquad
+\omega'_{\beta_* u} := \omega_u\, \polin(\beta_u)^{-1},
+\end{leftdisplay}
+and it satisfies $(\dagger)$. The fibre over a shape $b$ has the families
+$(x_u, \omega_u)_u$ and the morphisms $(\mathrm{id}_b, \xi)$ with
+$p(\xi_u)\, \omega_u = \omega'_u$; so it is the product, over the leaves
+$u$ of $b$, of the groupoids of the objects $x$ of $X$ with a frame
+$\omega \colon \polin(u) \to p(x)$. When $X$ has degrees and weights, give
+$(b, x)$ the degree $\sum_u n(x_u)$ and the weight $\prod_u w(x_u)$, as in
+Definition~\ref{def:polynomial-execution}. When moreover every shape has a
+leaf and finitely many automorphisms, and $\Ext_F(X)$ is finite in each
+degree, the lemma computes the weighted cardinality of $\Ext_F(X)$ shape
+by shape, from these products. The weighted cardinality of a finite
+product of groupoids that are finite in each degree, with degrees added
+and weights multiplied, is the product of their weighted cardinalities,
+since its classes are the families of classes and its automorphism groups
+are the products of theirs.
