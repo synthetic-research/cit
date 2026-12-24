@@ -2491,7 +2491,7 @@
    "section": "4.2",
    "section_title": "Interval types",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category in (3), (1) Contraction.Logic.SlackType.isInterval_ival, Contraction.Logic.SlackType.testPolar_tests_ival, Contraction.Logic.SlackType.IsInterval.ival_eq and Contraction.Logic.IntervalType.equivPairs, (2) Contraction.Logic.SlackType.isMap_ival_iff, (3) Contraction.Logic.SlackType.dual_ival, and (4) Contraction.Logic.SlackType.isTight_ival_self, Contraction.Logic.SlackType.IsTight.ival_eq, Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests and Contraction.Logic.SlackType.isMap_iff_of_isTight; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4) Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of symbols, the tight type of the points and tests of (4), Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, with the dual type on R* in (3), Theorem thm:prog",
+   "status": "partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category in (3), (1) Contraction.Logic.SlackType.isInterval_ival, Contraction.Logic.SlackType.testPolar_tests_ival, Contraction.Logic.SlackType.IsInterval.ival_eq and Contraction.Logic.IntervalType.equivPairs, (2) Contraction.Logic.SlackType.isMap_ival_iff, (3) Contraction.Logic.SlackType.dual_ival, and (4) Contraction.Logic.SlackType.isTight_ival_self, Contraction.Logic.SlackType.IsTight.ival_eq, Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests and Contraction.Logic.SlackType.isMap_iff_of_isTight; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4) Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of symbols, the tight type of the points and tests of (4), Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2, and the theorems of the first list with the paper's own Prog as an instance, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalCategory, at main b9262f90; by hand: the dual type on R* in (3), which Lean takes over the opposite category",
    "lean": [
     {
      "name": "Contraction.Logic.SlackType.isInterval_ival",
@@ -2582,13 +2582,23 @@
      "name": "Contraction.AtOne.SortedSeries.executionRules",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean",
      "line": 728
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.monoidalCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 511
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 279,
-     "end_line": 292
+     "line": 281,
+     "end_line": 294
     }
    ],
    "cites": [
@@ -2632,8 +2642,8 @@
    "title": "An interval on one symbol",
    "label": "ex:interval",
    "file": "sections/s4-types.tex",
-   "line": 300,
-   "end_line": 310,
+   "line": 302,
+   "end_line": 312,
    "section": "4.2",
    "section_title": "Interval types",
    "status_class": "none",
@@ -2659,8 +2669,8 @@
    "title": "The arrow picture",
    "label": "prop:arrows",
    "file": "sections/s4-types.tex",
-   "line": 341,
-   "end_line": 348,
+   "line": 343,
+   "end_line": 350,
    "section": "4.2",
    "section_title": "Interval types",
    "status_class": "partly Lean",
@@ -2700,8 +2710,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 358,
-     "end_line": 366
+     "line": 360,
+     "end_line": 368
     }
    ],
    "cites": [
@@ -2724,8 +2734,8 @@
    "title": "Closing one side",
    "label": "prop:closing",
    "file": "sections/s4-types.tex",
-   "line": 390,
-   "end_line": 404,
+   "line": 392,
+   "end_line": 406,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "partly Lean",
@@ -2805,8 +2815,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 422,
-     "end_line": 433
+     "line": 424,
+     "end_line": 435
     }
    ],
    "cites": [
@@ -2829,8 +2839,8 @@
    "title": "No best closing",
    "label": "thm:no-closing",
    "file": "sections/s4-types.tex",
-   "line": 439,
-   "end_line": 470,
+   "line": 441,
+   "end_line": 472,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "by hand",
@@ -2910,8 +2920,8 @@
    "title": "The ends are adjoints",
    "label": "thm:ends",
    "file": "sections/s4-types.tex",
-   "line": 529,
-   "end_line": 533,
+   "line": 531,
+   "end_line": 535,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "partly Lean",
@@ -2961,8 +2971,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 546,
-     "end_line": 564
+     "line": 548,
+     "end_line": 566
     }
    ],
    "cites": [
@@ -2984,8 +2994,8 @@
    "title": "Tensors",
    "label": "def:tensors",
    "file": "sections/s4-types.tex",
-   "line": 588,
-   "end_line": 608,
+   "line": 590,
+   "end_line": 610,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -3029,8 +3039,8 @@
    "title": "The \\slack\\ tensor",
    "label": "prop:slack-maps",
    "file": "sections/s4-types.tex",
-   "line": 619,
-   "end_line": 645,
+   "line": 621,
+   "end_line": 647,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3145,8 +3155,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 678,
-     "end_line": 694
+     "line": 680,
+     "end_line": 696
     },
     {
      "file": "sections/app-proofs-types.tex",
@@ -3196,8 +3206,8 @@
    "title": "Interval formulas",
    "label": "thm:interval-formulas",
    "file": "sections/s4-types.tex",
-   "line": 706,
-   "end_line": 733,
+   "line": 708,
+   "end_line": 735,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3439,8 +3449,8 @@
    "title": "The adjoints and the tensor",
    "label": "cor:adjoints-tensor",
    "file": "sections/s4-types.tex",
-   "line": 816,
-   "end_line": 842,
+   "line": 818,
+   "end_line": 844,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3515,8 +3525,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 870,
-     "end_line": 917
+     "line": 872,
+     "end_line": 919
     }
    ],
    "cites": [
@@ -3546,8 +3556,8 @@
    "title": "The ends of a tensor",
    "label": "prop:ends-tensor",
    "file": "sections/s4-types.tex",
-   "line": 927,
-   "end_line": 948,
+   "line": 929,
+   "end_line": 950,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3638,8 +3648,8 @@
    "title": "The comparisons need not be invertible",
    "label": "ex:comparisons",
    "file": "sections/s4-types.tex",
-   "line": 979,
-   "end_line": 1006,
+   "line": 981,
+   "end_line": 1008,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -3662,8 +3672,8 @@
    "title": "The slack tensor does not descend",
    "label": "ex:no-descent",
    "file": "sections/s4-types.tex",
-   "line": 1011,
-   "end_line": 1026,
+   "line": 1013,
+   "end_line": 1028,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -3688,8 +3698,8 @@
    "title": "Units",
    "label": "prop:units",
    "file": "sections/s4-types.tex",
-   "line": 1051,
-   "end_line": 1101,
+   "line": 1053,
+   "end_line": 1103,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "partly Lean",
@@ -3780,8 +3790,8 @@
    "title": "Not compact closed",
    "label": "prop:not-compact",
    "file": "sections/s4-types.tex",
-   "line": 1135,
-   "end_line": 1151,
+   "line": 1137,
+   "end_line": 1153,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -3819,8 +3829,8 @@
    "title": "Partitions",
    "label": "prop:partitions",
    "file": "sections/s4-types.tex",
-   "line": 1178,
-   "end_line": 1195,
+   "line": 1180,
+   "end_line": 1197,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
