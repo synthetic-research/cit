@@ -27,13 +27,28 @@ item, and the inventory of the computed checks, and in the folder
 \texttt{tex/structure/checks} the scripts of the first three checks, the logs
 of their runs and how to run them.
 
-\begin{table}[tbp]
-\centering
+\begingroup
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}X@{}}
+\begin{longtable}{@{}L{0.33\textwidth}L{0.1\textwidth}%
+  L{\dimexpr 0.57\textwidth-4\tabcolsep\relax}@{}}
 \toprule
 Result & Items & What Lean proves \\
 \midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:lean}, continued}} \\
+\toprule
+Result & Items & What Lean proves \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{The results that the Lean library proves. The items are those of
+the declaration list in the repository, which also names the declarations
+that no item covers and says what is by hand; ``package'' refers to its
+section on the second package.}
+\label{tab:lean}
+\endlastfoot
 Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
   as stated, with lists of equations for sets \\
 Definitions~\ref{def:completion}, \ref{def:execution}
@@ -106,14 +121,8 @@ The statements of ES2022 and of Eng's thesis that fail \cite{SourcesNote} &
   the readings of their definitions; each failure on its
   witnesses, for the selections closed under $\operatorname{op}$; the
   premises \\
-\bottomrule
-\end{tabularx}
-\caption{The results that the Lean library proves. The items are those of
-the declaration list in the repository, which also names the declarations
-that no item covers and says what is by hand; ``package'' refers to its
-section on the second package.}
-\label{tab:lean}
-\end{table}
+\end{longtable}
+\endgroup
 
 \begin{table}[tbp]
 \centering
