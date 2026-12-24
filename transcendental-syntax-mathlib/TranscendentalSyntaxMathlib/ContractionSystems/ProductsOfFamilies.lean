@@ -68,7 +68,8 @@ theorem ListPos.tag_fst_mem : ∀ {l : List V} (p : ListPos S l), (ListPos.tag S
   | _ :: _, .inl _ => List.mem_cons_self
   | _ :: _, .inr p => List.mem_cons_of_mem _ (ListPos.tag_fst_mem p)
 
-theorem ListPos.tag_injective {l : List V} (hl : l.Nodup) : Function.Injective (ListPos.tag S l) := by
+theorem ListPos.tag_injective {l : List V} (hl : l.Nodup) :
+    Function.Injective (ListPos.tag S l) := by
   induction l with
   | nil => intro p; exact PEmpty.elim p
   | cons v l ih =>
@@ -282,9 +283,11 @@ theorem isMatching_stagedUnion {S : Type u} {C : Conf S} {N : Finset (Sym2 S)}
 variable (K) in
 /-- (C4) for `N ⊔ N'`. -/
 theorem contract_stagedUnion (h4 : K.Staged) {S : Type u} [Finite S] {C : Conf S}
-    {N : Finset (Sym2 S)} {N' : Finset (Sym2 (Unmatched N))} (h : K.IsMatching C (stagedUnion N N')) :
+    {N : Finset (Sym2 S)} {N' : Finset (Sym2 (Unmatched N))}
+    (h : K.IsMatching C (stagedUnion N N')) :
     K.contract C (stagedUnion N N') =
-      (K.contract C N).bind fun D => (K.contract D N').map (K.transport (Unmatched.unionEquiv N N')) :=
+      (K.contract C N).bind fun D =>
+        (K.contract D N').map (K.transport (Unmatched.unionEquiv N N')) :=
   h4.2 h
 
 /-- `S ⊔ (T \ ⋃ M) = (S ⊔ T) \ ⋃ M`, with `M` read through the second tag. -/
@@ -436,6 +439,150 @@ theorem exists_contract_listProd (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged)
     · exact he₁ q
 
 end ListContraction
+
+/-! ## Lemma 4.3 -/
+
+section Contraction
+
+variable {K} {V : Type u} {S : V → Type u}
+
+theorem ListPos.map_tag_inl {v : V} {l : List V} (t : Sym2 (S v)) :
+    Sym2.map (ListPos.tag S (v :: l)) (Sym2.map (Sum.inl : S v → S v ⊕ ListPos S l) t) =
+      Sym2.map (Sigma.mk v) t :=
+  Sym2.map_map t
+
+theorem ListPos.map_tag_inr {v : V} {l : List V} (t : Sym2 (ListPos S l)) :
+    Sym2.map (ListPos.tag S (v :: l)) (Sym2.map (Sum.inr : ListPos S l → S v ⊕ ListPos S l) t) =
+      Sym2.map (ListPos.tag S l) t :=
+  Sym2.map_map t
+
+/-- `⊔_v N_v`: the pairs of the matchings `N_v`, read in `Σ v, S v` through `r ↦ (v, r)`. -/
+noncomputable def sigmaPairs [Fintype V] (N : ∀ v, Finset (Sym2 (S v))) :
+    Finset (Sym2 (Σ v, S v)) :=
+  Finset.univ.biUnion fun v =>
+    (N v).map ⟨Sym2.map (Sigma.mk v), Sym2.map.injective sigma_mk_injective⟩
+
+theorem mem_sigmaPairs [Fintype V] {N : ∀ v, Finset (Sym2 (S v))} {t : Sym2 (Σ v, S v)} :
+    t ∈ sigmaPairs N ↔ ∃ v, ∃ t₀ ∈ N v, Sym2.map (Sigma.mk v) t₀ = t := by
+  simp only [sigmaPairs, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_map,
+    Function.Embedding.coeFn_mk]
+
+/-- `(Σ v, S v) \ ⋃ ⊔_v N_v = Σ v, (S v \ ⋃ N_v)`. -/
+def sigmaUnmatchedEquiv [Fintype V] (N : ∀ v, Finset (Sym2 (S v))) :
+    Unmatched (sigmaPairs N) ≃ Σ v, Unmatched (N v) where
+  toFun r := ⟨r.1.1, r.1.2, fun t ht hr =>
+    r.2 _ (mem_sigmaPairs.2 ⟨r.1.1, t, ht, rfl⟩) (Sym2.mem_map.2 ⟨r.1.2, hr, rfl⟩)⟩
+  invFun x := ⟨⟨x.1, x.2.1⟩, by
+    obtain ⟨v, r⟩ := x
+    intro t ht hx
+    obtain ⟨w, t₀, ht₀, rfl⟩ := mem_sigmaPairs.1 ht
+    obtain ⟨a, ha, hax⟩ := Sym2.mem_map.1 hx
+    obtain ⟨rfl, h⟩ := Sigma.mk.inj_iff.1 hax
+    rw [eq_of_heq h] at ha
+    exact r.2 t₀ ht₀ ha⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem map_tag_mem_sigmaPairs [Fintype V] {N : ∀ v, Finset (Sym2 (S v))} :
+    ∀ {l : List V} {t : Sym2 (ListPos S l)}, t ∈ listPairs N l →
+      Sym2.map (ListPos.tag S l) t ∈ sigmaPairs N
+  | [], _, ht => absurd ht (Finset.notMem_empty _)
+  | v :: l, t, ht => by
+    rcases mem_listPairs_cons.1 ht with ⟨t₀, ht₀, rfl⟩ | ⟨t₁, ht₁, rfl⟩
+    · exact mem_sigmaPairs.2 ⟨v, t₀, ht₀, (ListPos.map_tag_inl t₀).symm⟩
+    · exact (congrArg (· ∈ sigmaPairs N) (ListPos.map_tag_inr t₁)).mpr
+        (map_tag_mem_sigmaPairs ht₁)
+
+theorem exists_listPairs_tag {N : ∀ v, Finset (Sym2 (S v))} {w : V} {t₀ : Sym2 (S w)}
+    (ht₀ : t₀ ∈ N w) :
+    ∀ {l : List V}, w ∈ l →
+      ∃ t ∈ listPairs N l, Sym2.map (ListPos.tag S l) t = Sym2.map (Sigma.mk w) t₀
+  | [], hw => absurd hw List.not_mem_nil
+  | v :: l, hw => by
+    by_cases h : w = v
+    · subst h
+      exact ⟨Sym2.map Sum.inl t₀, mem_listPairs_cons.2 (Or.inl ⟨t₀, ht₀, rfl⟩),
+        ListPos.map_tag_inl t₀⟩
+    · obtain ⟨t₁, ht₁, e⟩ := exists_listPairs_tag ht₀ ((List.mem_cons.1 hw).resolve_left h)
+      exact ⟨Sym2.map Sum.inr t₁, mem_listPairs_cons.2 (Or.inr ⟨t₁, ht₁, rfl⟩),
+        (ListPos.map_tag_inr t₁).trans e⟩
+
+variable (K) in
+/-- The product of a finite family of configurations that may be undefined: defined when each
+is, as Paper I reads an expression with an undefined part. -/
+noncomputable def prodOpt [Finite V] {T : V → Type u} (D : ∀ v, Option (Conf (T v))) :
+    Option (Conf (Σ v, T v)) :=
+  if h : ∀ v, (D v).isSome then some (K.prod T fun v => (D v).get (h v)) else none
+
+theorem listProdOpt_of_isSome {T : V → Type u} {D : ∀ v, Option (Conf (T v))}
+    (h : ∀ v, (D v).isSome) :
+    ∀ l : List V, K.listProdOpt D l = some (K.listProd T (fun v => (D v).get (h v)) l)
+  | [] => rfl
+  | v :: l => by
+    obtain ⟨a, ha⟩ := Option.isSome_iff_exists.1 (h v)
+    have hga : (D v).get (h v) = a := Option.some_injective _ ((Option.some_get (h v)).trans ha)
+    change (D v).bind (fun a => (K.listProdOpt D l).map fun b => K.mul a b) =
+      some (K.mul ((D v).get (h v)) (K.listProd T (fun v => (D v).get (h v)) l))
+    rw [listProdOpt_of_isSome h l, hga, ha]
+    rfl
+
+theorem listProdOpt_eq_none {T : V → Type u} {D : ∀ v, Option (Conf (T v))} {v : V}
+    (hD : D v = none) : ∀ {l : List V}, v ∈ l → K.listProdOpt D l = none
+  | [], hv => absurd hv List.not_mem_nil
+  | w :: l, hv => by
+    change (D w).bind (fun a => (K.listProdOpt D l).map fun b => K.mul a b) = none
+    by_cases hw : v = w
+    · subst hw
+      rw [hD]
+      rfl
+    · rw [listProdOpt_eq_none hD ((List.mem_cons.1 hv).resolve_left hw)]
+      cases D w <;> rfl
+
+theorem prodOpt_eq_listProdOpt [Finite V] {T : V → Type u} [∀ v, Finite (T v)]
+    (D : ∀ v, Option (Conf (T v))) (l : List V) (h₁ : l.Nodup) (h₂ : ∀ v, v ∈ l) :
+    K.prodOpt D = (K.listProdOpt D l).map (K.transport (ListPos.tagEquiv T l h₁ h₂)) := by
+  by_cases h : ∀ v, (D v).isSome
+  · rw [prodOpt, dite_eq_left h, listProdOpt_of_isSome h l, K.prod_eq_listProd T _ l h₁ h₂]
+    rfl
+  · rw [prodOpt, dite_eq_right h]
+    obtain ⟨v, hv⟩ := not_forall.1 h
+    rw [listProdOpt_eq_none (Option.not_isSome_iff_eq_none.1 hv) (h₂ v)]
+    rfl
+
+variable (K) in
+/-- **Lemma 4.3, Contraction of products** (Paper I, `staging:lem:products`): in a contraction
+system with (C2), (C3) and (C4), for a finite family of configurations `C_v` with a matching
+`N_v` of each, `(∏_v C_v) / ⊔_v N_v = ∏_v (C_v / N_v)`, an equality of partial maps, read
+through the canonical bijection `(Σ v, S v) \ ⋃ ⊔_v N_v = Σ v, (S v \ ⋃ N_v)`. -/
+theorem contract_prod (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged) [Fintype V]
+    [∀ v, Finite (S v)] (C : ∀ v, Conf (S v)) (N : ∀ v, Finset (Sym2 (S v)))
+    (hN : ∀ v, K.IsMatching (C v) (N v)) :
+    K.contract (K.prod S C) (sigmaPairs N) =
+      (K.prodOpt fun v => K.contract (C v) (N v)).map
+        (K.transport (sigmaUnmatchedEquiv N).symm) := by
+  obtain ⟨e, he, hc⟩ := K.exists_contract_listProd h2 h3 h4 C N hN (enum V)
+  have hpairs : (listPairs N (enum V)).map
+      (sym2Equiv (ListPos.tagEquiv S (enum V) (enum_nodup V) mem_enum)).toEmbedding =
+        sigmaPairs N := by
+    ext t
+    rw [Finset.mem_map]
+    constructor
+    · rintro ⟨t₀, ht₀, rfl⟩
+      exact map_tag_mem_sigmaPairs ht₀
+    · intro ht
+      obtain ⟨w, t₀, ht₀, rfl⟩ := mem_sigmaPairs.1 ht
+      exact exists_listPairs_tag ht₀ (mem_enum w)
+  rw [prod, K.contract_congr _ hpairs, h2 _ (isMatching_listPairs hN (enum V)), hc,
+    prodOpt_eq_listProdOpt _ (enum V) (enum_nodup V) mem_enum]
+  cases K.listProdOpt (fun v => K.contract (C v) (N v)) (enum V) with
+  | none => rfl
+  | some b =>
+    simp only [Option.map_some]
+    rw [← K.transport_trans, ← K.transport_trans, ← K.transport_trans]
+    congr 1
+    exact K.transport_congr (Equiv.ext fun p => Subtype.ext (he p)) _
+
+end Contraction
 
 end ContractionSystem
 
