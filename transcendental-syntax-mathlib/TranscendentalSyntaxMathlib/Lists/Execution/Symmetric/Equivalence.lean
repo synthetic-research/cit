@@ -42,7 +42,8 @@ skeletal presentation: the core's `X.hide A`, one labelled clause for each class
   instance has the weight and the degree of its representative (`classWeight`, `classDegree`,
   in `TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Degrees`), those of the object `δ_c`
   of `X_A`. Expansion keeps both, as it replaces each residual instance by the instances of `δ_c`
-  (`interactionWeight_expand`, `interactionDegree_expand`), and so does collapse. Expansion keeps residuals up to variants (`residual_expansionFunctor`).
+  (`interactionWeight_expand`, `interactionDegree_expand`), and so does collapse. Expansion
+  keeps residuals up to variants (`residual_expansionFunctor`).
 
 **Deviations from the paper.** The paper's `X_A` is the whole groupoid `Int_A(X)`, and its
 collapse needs no choice: a block is itself an object of `X_A`. On the skeletal presentation a
