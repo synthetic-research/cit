@@ -10533,7 +10533,7 @@ For every cut-free proof $\pi$ with atomic axioms, $\lb \pi \rb = \lb
 - Label `cfg:rem-equal-series-cuts`; [sections/s8-configurations.tex:2957–2969](../sections/s8-configurations.tex#L2957); Section 8.11 (Which proofs have equal series).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.78](#log-654), [Lemma 8.56](#log-575).
-- Fingerprint `9f957fd552f8d939`.
+- Fingerprint `d4331732ed5cc670`.
 
 ```latex
 For proofs with cuts, (a) still gives equal relations with $\mathbb N$,
@@ -10544,8 +10544,8 @@ Lemma~\ref{cfg:lem-series-relation}(3) again, with the same relation
 with $\mathbb N$; the theorem applies to these cut-free proofs, once
 their axioms are expanded. So two proofs, with or without cuts, have
 equal series exactly when they have equal relations with $\mathbb N$,
-and the series of a proof determines its cut-free forms up to
-equivalence of structures. De Carvalho's Corollary~4.37 is the matching
+and the cut-free proofs with atomic axioms that have the series of a
+given proof all have equivalent structures. De Carvalho's Corollary~4.37 is the matching
 statement for typed structures with cuts \cite{DeCarvalho2018}.
 ```
 
@@ -10662,7 +10662,7 @@ series both $c_1$ and $c_2$ have positive weight has $\lb \pi' \rb = \lb
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.36](#log-475), [Corollary 8.8](#log-451), [Lemma 8.82](#log-658), [Lemma 8.41](#log-531), [Lemma 8.31](#log-470), [Theorem 8.75](#log-651), [Lemma 8.56](#log-575), [Corollary 8.83](#log-659), [Lemma 8.54](#log-573).
 - Cites sections: `cfg:counts`.
-- Fingerprint `2815ba16078a1060`, proofs `00cdbe72b4cb7235`.
+- Fingerprint `7ebc80e5696be3d2`, proofs `ae501975c8ed1941`.
 
 ```latex
 The corollary needs two configurations, even with their weights. At
@@ -10681,13 +10681,13 @@ proof series of such a sequent is identified by any one of its
 configurations. If $\mathcal N(\pi)$ has no box, one configuration
 suffices. In general the two configurations must give different boxes
 different numbers of copies: at ${!\unitp} \vdash {!\unitp} \tp
-{!\unitp}$, the series $\pi_{m,a,b}$ of the proof that derelicts the
+{!\unitp}$, the series of the proof $\pi_{m,a,b}$ that derelicts the
 hypothesis $m$ times outside the two promotions, $a$ times inside the
 first and $b$ times inside the second contains the configuration with $n$
 input and $(n_1, n_2)$ output literals exactly when $n = m + a n_1 + b
 n_2$, so configurations with $n_1 = n_2$ determine only $m$ and $a + b$,
 while one copy of each box together with $k$ and $k^2$ copies, for $k$
-large enough, determine $\pi_{m,a,b}$.
+large enough, determine $\lb \pi_{m,a,b} \rb$.
 ```
 
 ### LOG-116: Lemma A.1 (Requirement rules and completeness)

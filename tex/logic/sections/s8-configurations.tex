@@ -2963,8 +2963,8 @@ Lemma~\ref{cfg:lem-series-relation}(3) again, with the same relation
 with $\mathbb N$; the theorem applies to these cut-free proofs, once
 their axioms are expanded. So two proofs, with or without cuts, have
 equal series exactly when they have equal relations with $\mathbb N$,
-and the series of a proof determines its cut-free forms up to
-equivalence of structures. De Carvalho's Corollary~4.37 is the matching
+and the cut-free proofs with atomic axioms that have the series of a
+given proof all have equivalent structures. De Carvalho's Corollary~4.37 is the matching
 statement for typed structures with cuts \cite{DeCarvalho2018}.
 \end{remark}
 % status: by hand, proof in the paper
@@ -3108,13 +3108,13 @@ proof series of such a sequent is identified by any one of its
 configurations. If $\mathcal N(\pi)$ has no box, one configuration
 suffices. In general the two configurations must give different boxes
 different numbers of copies: at ${!\unitp} \vdash {!\unitp} \tp
-{!\unitp}$, the series $\pi_{m,a,b}$ of the proof that derelicts the
+{!\unitp}$, the series of the proof $\pi_{m,a,b}$ that derelicts the
 hypothesis $m$ times outside the two promotions, $a$ times inside the
 first and $b$ times inside the second contains the configuration with $n$
 input and $(n_1, n_2)$ output literals exactly when $n = m + a n_1 + b
 n_2$, so configurations with $n_1 = n_2$ determine only $m$ and $a + b$,
 while one copy of each box together with $k$ and $k^2$ copies, for $k$
-large enough, determine $\pi_{m,a,b}$.
+large enough, determine $\lb \pi_{m,a,b} \rb$.
 \end{remark}
 % status: by hand, proof in the paper
 
