@@ -65,8 +65,8 @@ the labelled configurations on positions
 `labelledSystem`, `labelledSystem_contract` and `labelledSystem_natural`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean`); and
 `Item.head` and `Item.arg` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`).
-The core declarations used are `Item`, `Literal`, `Literal.Complementary`, `Sign` and
-`FiniteUnification.Solves`.
+The core declarations used are `Item`, `Literal`, `Literal.Complementary`, `Sign`,
+`Sign.ne_iff_eq_flip` and `FiniteUnification.Solves`.
 -/
 
 namespace Contraction
@@ -79,16 +79,13 @@ variable {k : Type*} [Field k] {Symbol : Type u} {Pos : Type v} [DecidableEq Pos
 
 /-! ## Labels and values -/
 
-theorem Sign.eq_flip_of_ne {s s' : Sign} (h : s ≠ s') : s' = s.flip := by
-  cases s <;> cases s' <;> first | exact absurd rfl h | rfl
-
 /-- Complementary literals have complementary heads. -/
 theorem Item.Complementary.head {e e' : Item Symbol} (h : Item.Complementary e e') :
     Contraction.Complementary (Item.head e) (Item.head e') := by
   obtain ⟨a, b, rfl, rfl, hs, hf, -⟩ := h
   refine ⟨a.sign, a.symbol, rfl, ?_⟩
   show some (b.sign, b.symbol) = some (a.sign.flip, a.symbol)
-  rw [← Sign.eq_flip_of_ne hs, hf]
+  rw [← Sign.ne_iff_eq_flip.1 hs, hf]
 
 /-- Complementary labels have complementary heads. -/
 theorem Label.Complementary.head {a b : Label Symbol} (h : Label.Complementary a b) :

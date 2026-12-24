@@ -2,14 +2,16 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ContractionFlow
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetLabels
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetPositions
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.LabelledConfiguration
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.OrderTwo
 
 /-!
 # The algebras of stellar resolution are `Λ` and `Alg`
 
 Paper II (Algebra) at main 0e8f3800, Proposition 3.17 (ALG-023): "Its algebra is `Λ`, and `D_B`
-and `cp_{B,R}` are the operators on `Λ` given by Definition 3.7" in (1), and "Its algebra is
-`Alg`" in (2), as algebra isomorphisms, when there are infinitely many positions; and Proposition
-3.18 (ALG-024), *Forgetting the labels*, on `Λ`.
+and `cp_{B,R}` are the operators on `Λ` given by Definition 3.7" in (1), as an algebra
+isomorphism, when there are infinitely many positions; and Proposition 3.18 (ALG-024),
+*Forgetting the labels*, on `Λ`. "Its algebra is `Alg`" in (2) is `classAlgEquiv`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/OrderTwo.lean`).
 
 * `PlacedLabelledConfiguration.forget`: a labelled configuration on positions forgets to a labelled
   configuration (`LabelledConfiguration`), its labelled expressions with the positions forgotten.
@@ -27,25 +29,21 @@ and `cp_{B,R}` are the operators on `Λ` given by Definition 3.7" in (1), and "I
   operators on `Λ`, `labelledContraction` and `labelledProjection`; and `cp_{B,R}` on `Λ` is the
   requirement projection of Definition 2.10 (ALG-011), as the paragraph after Definition 3.7 says
   (`labelledProjection_single`, from `kept_forget_iff`).
-* `listClassMulEquiv` and `listAlgEquiv`: **Proposition 3.17(2), its algebra is `Alg`**, as an
-  algebra isomorphism from the algebra of `listSystem k Symbol Pos` to `ConfigurationAlgebra k
-  Symbol`, built on `PlacedConfiguration.classEquiv`; through it `D_B` is the contraction operator
-  of the list model (`listAlgEquiv_classContraction`).
 * **Proposition 3.18 on `Λ`**: `Forget : Λ → Alg` of Definition 2.7 (`forgetLabelsAlg`) commutes
   with `D_B`, read on `Λ` through Proposition 3.17(1) and on `Alg` as the contraction operator of
   the list model, on the algebra (`forgetLabelsAlg_labelledContraction`) and coefficientwise on the
   series (`coefficientwise_forgetLabelsAlg_labelledContraction`), and it takes the bracket to the
   bracket on all series (`forgetLabelsAlg_fusionBracket`). The proof carries Proposition 3.18 on
-  the algebras of the two systems (`forgetLabels_classContraction`) through the two isomorphisms,
-  which `Forget` relates (`forgetLabelsAlg_labelledAlgEquiv`).
+  the algebras of the two systems (`forgetLabels_classContraction`) through `labelledAlgEquiv` and
+  the isomorphism `classAlgEquiv` of Proposition 3.17(2), under which `D_B` is the contraction
+  operator of the list model (`classAlgEquiv_classContraction`); `Forget` relates the two
+  isomorphisms (`forgetLabelsAlg_labelledAlgEquiv`).
 
 The package declarations used are `LinearContractionSystem.Classes`, `classOf`, `rep`,
-`classOf_rep`, `classOf_eq_classOf_iff`, `exists_classOf_eq`, `classOf_mul_classOf`, `ClassAlgebra`,
-`toClassAlgebra` and `toClassAlgebra_single`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `classContraction` and
-`classContraction_single`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`); `Kept`,
-`classProject` and `classProject_single`
+`classOf_rep`, `classOf_eq_classOf_iff`, `exists_classOf_eq`, `classOf_mul_classOf` and
+`ClassAlgebra` (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
+`classContraction` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`);
+`Kept`, `classProject` and `classProject_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean` and
 `TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `coefficientwise`
 and `coeff_coefficientwise`
@@ -55,11 +53,10 @@ and `coeff_coefficientwise`
 `PlacedList.Apart`, `PlacedConfiguration.mk`, `mk_eq_mk`, `exists_apart`, `smul_mk` and
 `mk_mul_mk_of_apart`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
-`listSystem`, `listSystem_mul` and `listSystem_natural`
-(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean`);
-`PlacedConfiguration.forget`, `forget_mul`, `classEquiv`, `forgetLinear`, `forgetLinear_single`
-and `forgetLinear_contraction`
-(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean`); `contraction`
+`PlacedConfiguration.forget`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean`); `classAlgEquiv`,
+`classAlgEquiv_single` and `classAlgEquiv_classContraction`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/OrderTwo.lean`); `contraction`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean`);
 `PlacedLabelledConfiguration`, `smul_values`, `smul_label`, `mul_values`,
 `label_mul_of_mem_left` and `label_mul_of_mem_right`
@@ -349,26 +346,6 @@ noncomputable def labelledAlgEquiv :
     (labelledSystem k Symbol Pos).ClassAlgebra ≃ₐ[k] LabelledConfigurationAlgebra k Symbol :=
   MonoidAlgebra.domCongr k k (labelledClassMulEquiv k Symbol Pos)
 
-/-- **Proposition 3.17(2), its algebra is `Alg`** (Paper II at main 0e8f3800, ALG-023): the classes
-of configurations on positions of the list model, with their product, are the configurations of
-the list model, when there are infinitely many positions. -/
-noncomputable def listClassMulEquiv :
-    (listSystem k Symbol Pos).Classes ≃* Configuration Symbol where
-  toEquiv := PlacedConfiguration.classEquiv Symbol Pos
-  map_mul' x y := by
-    obtain ⟨C, rfl⟩ : ∃ C, (listSystem k Symbol Pos).classOf C = x :=
-      ⟨_, (listSystem k Symbol Pos).classOf_rep x⟩
-    obtain ⟨D, hCD, rfl⟩ := (listSystem k Symbol Pos).exists_classOf_eq C y
-    rw [(listSystem k Symbol Pos).classOf_mul_classOf hCD, listSystem_mul]
-    exact PlacedConfiguration.forget_mul hCD
-
-/-- **Proposition 3.17(2), its algebra is `Alg`, as an algebra isomorphism** (Paper II at main
-0e8f3800, ALG-023): the algebra of the list model as a linear contraction system, with infinitely
-many positions, is the configuration algebra `Alg`. -/
-noncomputable def listAlgEquiv :
-    (listSystem k Symbol Pos).ClassAlgebra ≃ₐ[k] ConfigurationAlgebra k Symbol :=
-  MonoidAlgebra.domCongr k k (listClassMulEquiv k Symbol Pos)
-
 variable {k Symbol Pos}
 
 theorem labelledAlgEquiv_single (C : PlacedLabelledConfiguration Symbol Pos) (a : k) :
@@ -378,50 +355,20 @@ theorem labelledAlgEquiv_single (C : PlacedLabelledConfiguration Symbol Pos) (a 
   rw [labelledAlgEquiv, MonoidAlgebra.domCongr_single]
   exact congrArg (MonoidAlgebra.single · a) (forgetClass_classOf k C)
 
-theorem listAlgEquiv_single (C : PlacedConfiguration Symbol Pos) (a : k) :
-    listAlgEquiv k Symbol Pos (MonoidAlgebra.single ((listSystem k Symbol Pos).classOf C) a) =
-      MonoidAlgebra.single C.forget a := by
-  rw [listAlgEquiv, MonoidAlgebra.domCongr_single]
-  rfl
-
-theorem listAlgEquiv_toClassAlgebra (w : PlacedConfiguration Symbol Pos →₀ k) :
-    listAlgEquiv k Symbol Pos ((listSystem k Symbol Pos).toClassAlgebra w) = forgetLinear k w := by
-  induction w using Finsupp.induction_linear with
-  | zero => simp only [map_zero]
-  | add v w hv hw => simp only [map_add, hv, hw]
-  | single C a =>
-    rw [(listSystem k Symbol Pos).toClassAlgebra_single, listAlgEquiv_single, forgetLinear_single]
-
-/-- Through `listAlgEquiv`, `D_B` of the list model as a linear contraction system is the
-contraction operator of the list model. -/
-theorem listAlgEquiv_classContraction (B : Set Symbol)
-    (x : (listSystem k Symbol Pos).ClassAlgebra) :
-    listAlgEquiv k Symbol Pos ((listSystem k Symbol Pos).classContraction B x) =
-      contraction k B (listAlgEquiv k Symbol Pos x) := by
-  induction x using MonoidAlgebra.induction_linear with
-  | zero => simp only [map_zero]
-  | add x y hx hy => simp only [map_add, hx, hy]
-  | single c a =>
-    obtain ⟨C, rfl⟩ : ∃ C, (listSystem k Symbol Pos).classOf C = c :=
-      ⟨_, (listSystem k Symbol Pos).classOf_rep c⟩
-    have h1 : MonoidAlgebra.single C.forget a = a • MonoidAlgebra.single C.forget (1 : k) := by
-      rw [MonoidAlgebra.smul_single, smul_eq_mul, mul_one]
-    rw [(listSystem k Symbol Pos).classContraction_single listSystem_natural, map_smul,
-      listAlgEquiv_toClassAlgebra, forgetLinear_contraction, listAlgEquiv_single, h1, map_smul]
-
 /-- `Forget` relates the two isomorphisms of Proposition 3.17: forgetting the labels on the algebra
 of stellar resolution and then the positions is forgetting the positions and then the labels. -/
 theorem forgetLabelsAlg_labelledAlgEquiv (x : (labelledSystem k Symbol Pos).ClassAlgebra) :
     forgetLabelsAlg k Symbol (labelledAlgEquiv k Symbol Pos x) =
-      listAlgEquiv k Symbol Pos (forgetLabels k Symbol Pos x) := by
+      classAlgEquiv k Symbol Pos (forgetLabels k Symbol Pos x) := by
   induction x using MonoidAlgebra.induction_linear with
   | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | single c a =>
     obtain ⟨C, rfl⟩ : ∃ C, (labelledSystem k Symbol Pos).classOf C = c :=
       ⟨_, (labelledSystem k Symbol Pos).classOf_rep c⟩
-    rw [labelledAlgEquiv_single, forgetLabelsAlg_single, forgetLabels_single, listAlgEquiv_single,
+    rw [labelledAlgEquiv_single, forgetLabelsAlg_single, forgetLabels_single, classAlgEquiv_single,
       forget_forget]
+    rfl
 
 end Classes
 
@@ -486,7 +433,8 @@ theorem forgetLabelsAlg_labelledContraction (B : Set Symbol)
       contraction k B (forgetLabelsAlg k Symbol x) := by
   obtain ⟨y, rfl⟩ := (labelledAlgEquiv k Symbol Pos).surjective x
   rw [labelledContraction_labelledAlgEquiv, forgetLabelsAlg_labelledAlgEquiv,
-    forgetLabelsAlg_labelledAlgEquiv, forgetLabels_classContraction, listAlgEquiv_classContraction]
+    forgetLabelsAlg_labelledAlgEquiv, forgetLabels_classContraction,
+    classAlgEquiv_classContraction]
 
 /-- **Proposition 3.18, `Forget ∘ D_B = D_B ∘ Forget` on the series over `Λ`** (Paper II at main
 0e8f3800, ALG-024): coefficientwise, with infinitely many positions. -/
