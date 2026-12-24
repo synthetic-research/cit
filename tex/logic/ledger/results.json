@@ -14205,7 +14205,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 3535,
-     "end_line": 3647
+     "end_line": 3648
     }
    ],
    "cites": [
@@ -14223,7 +14223,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "a0a85c4590f5344b",
-   "proof_fingerprint": "da0dd04cd7bac471",
+   "proof_fingerprint": "30d31592024f0fc5",
    "statement": "Let $\\mathcal S$ be a set of count laws, and $L_{\\mathcal S}$ the\ncomparison lift of $\\Sigma_{\\mathcal G}$ for the laws $\\mathcal G$\ngenerated from $\\mathcal S$, at a focus that accepts $c =\n\\lambda\\emptyconf$, $0 < \\lambda < \\infty$. If some law in $\\mathcal S$\nis not a point mass and has a rational mean, then the uniform points of\n${!!!\\alpha} \\vdash {!\\alpha}$ for both $L_{\\mathrm F}$ and $L_{\\mathcal\nS}$ include continuum many that are the series of no proof.",
    "checks": []
   },
@@ -14245,8 +14245,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3650,
-     "end_line": 3689
+     "line": 3651,
+     "end_line": 3690
     }
    ],
    "cites": [
@@ -14283,8 +14283,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3692,
-     "end_line": 3800
+     "line": 3693,
+     "end_line": 3801
     }
    ],
    "cites": [
@@ -14980,7 +14980,7 @@
     "cfg:prop-rational-means"
    ],
    "fingerprint": "59ae68e40aebbba0",
-   "proof_fingerprint": "827a265c90d6e5b3",
+   "proof_fingerprint": "96543327da737ad2",
    "statement": "Let $\\mu \\in \\mathcal K$ and $\\nu \\in \\mathcal G$, at a focus that\naccepts $c$.\n\\begin{enumerate}\n\\item The $\\mu$-compound of $\\nu$ lies in $\\mathcal G$.\n\\item For every \\slack\\ type $A$, $t_\\mu := c \\cdot \\sum_k \\mu(k) \\, w^k$\n  is a test of $L_{\\mathcal S}(L_{\\mathcal S}(A))$.\n\\end{enumerate}",
    "checks": []
   },

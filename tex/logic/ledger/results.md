@@ -9625,10 +9625,10 @@ neither is the series of a proof.
 <a id="log-539"></a>
 
 - Label `cfg:prop-rational-means`; [sections/s8-configurations.tex:1827–1835](../sections/s8-configurations.tex#L1827); Section 8.7 (Every lift at once).
-- Proofs: [sections/app-proofs-configurations.tex:3535–3647](../sections/app-proofs-configurations.tex#L3535).
+- Proofs: [sections/app-proofs-configurations.tex:3535–3648](../sections/app-proofs-configurations.tex#L3535).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.19](#log-548), [Remark 8.34](#log-473), [Theorem 8.40](#log-479), [Lemma 8.43](#log-533), [Lemma 8.41](#log-531), [Proposition 8.18](#log-458), [Lemma 8.31](#log-470), [Remark 8.48](#log-538), [Lemma A.18](#log-547), [Theorem 8.47](#log-537).
-- Fingerprint `a0a85c4590f5344b`, proofs `da0dd04cd7bac471`.
+- Fingerprint `a0a85c4590f5344b`, proofs `30d31592024f0fc5`.
 
 ```latex
 Let $\mathcal S$ be a set of count laws, and $L_{\mathcal S}$ the
@@ -9645,7 +9645,7 @@ S}$ include continuum many that are the series of no proof.
 <a id="log-480"></a>
 
 - Label `cfg:thm-closure-kinds`; [sections/s8-configurations.tex:1865–1884](../sections/s8-configurations.tex#L1865); Section 8.8 (The \intv\ and \tgt\ kinds).
-- Proofs: [sections/app-proofs-configurations.tex:3650–3689](../sections/app-proofs-configurations.tex#L3650).
+- Proofs: [sections/app-proofs-configurations.tex:3651–3690](../sections/app-proofs-configurations.tex#L3651).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.17](#log-457), [Proposition 8.18](#log-458), [Proposition 8.19](#log-459), [Theorem 8.21](#log-461), [Lemma 8.16](#log-456), [Theorem 8.20](#log-460), [Theorem 8.33](#log-472).
 - Fingerprint `bd965b45c4fc0480`, proofs `7c96c238ef222e0f`.
@@ -9676,7 +9676,7 @@ and MELL is sound for each, Theorem~\ref{cfg:thm-sound-closure}).
 <a id="log-130"></a>
 
 - Label `copying:prop-additives`; [sections/s8-configurations.tex:1915–1946](../sections/s8-configurations.tex#L1915); Section 8.9 (The additives).
-- Proofs: [sections/app-proofs-configurations.tex:3692–3800](../sections/app-proofs-configurations.tex#L3692).
+- Proofs: [sections/app-proofs-configurations.tex:3693–3801](../sections/app-proofs-configurations.tex#L3693).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.9](#log-036), [Theorem 8.5](#log-129), [Lemma 3.9](#log-017), [Lemma 3.10](#log-018).
 - Cited by: [Remark 8.12](#log-131), [Definition 8.52](#log-481), [Theorem 8.54](#log-483).
@@ -10204,7 +10204,7 @@ $f = \Psi$ for a forest template $\Psi$.
 - Proofs: [sections/app-proofs-configurations.tex:3475–3492](../sections/app-proofs-configurations.tex#L3475).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition 8.49](#log-539).
-- Fingerprint `59ae68e40aebbba0`, proofs `827a265c90d6e5b3`.
+- Fingerprint `59ae68e40aebbba0`, proofs `96543327da737ad2`.
 
 ```latex
 Let $\mu \in \mathcal K$ and $\nu \in \mathcal G$, at a focus that
