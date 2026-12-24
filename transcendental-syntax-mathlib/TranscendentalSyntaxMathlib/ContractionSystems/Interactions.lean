@@ -28,13 +28,15 @@ with the property: the isomorphisms of the paper are exactly its morphisms. For 
 The package declarations used are `Selection` with `marks` and `required`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean`), `GroupoidOver` with
 `toValued` (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`),
-`ValuedGroupoid` with `FiniteInEachDegree` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`),
-`finiteInEachDegree_elements` (`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`),
-`IndexedFamily`, `ValuedGroupoid.indexedFamilies` and `ValuedGroupoid.FiniteInEachDegree.indexedFamilies`
+`ValuedGroupoid` with `FiniteInEachDegree`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), `finiteInEachDegree_elements`
+(`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`), `IndexedFamily`,
+`ValuedGroupoid.indexedFamilies` and `ValuedGroupoid.FiniteInEachDegree.indexedFamilies`
 (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`), and `GroupoidOver.FamPos`, `posMap`,
 `image_posMap_id`, `image_posMap_comp`, `IsFamMatching`, `isFamMatching_image`, `famMarks`,
 `famMarks_image`, `FamComplete`, `famComplete_image`, `FamConnected`, `famConnected_image`,
-`famValue` and `famValue_image` (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`).
+`famValue` and `famValue_image`
+(`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`).
 No core declaration is used.
 -/
 

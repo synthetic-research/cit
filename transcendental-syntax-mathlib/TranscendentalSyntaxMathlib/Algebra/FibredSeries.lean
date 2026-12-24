@@ -65,7 +65,8 @@ theorem coeff_algebraSeries (d : ℕ) :
   PowerSeries.coeff_mk _ _
 
 variable (k A) in
-/-- The monoid algebra `k[A]` of the multiplicative monoid of `A` read in `A`: `single a c ↦ c a`. -/
+/-- The monoid algebra `k[A]` of the multiplicative monoid of `A` read in `A`:
+`single a c ↦ c a`. -/
 noncomputable abbrev evalHom : MonoidAlgebra k A →ₐ[k] A :=
   MonoidAlgebra.lift k A A (MonoidHom.id A)
 

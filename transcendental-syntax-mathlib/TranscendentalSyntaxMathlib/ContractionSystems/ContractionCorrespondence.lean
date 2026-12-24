@@ -50,8 +50,9 @@ The package declarations used are `seriesExp`, `seriesLog` and `seriesLog_series
 `mem_matchings`, `markProd`, `CompleteFor`, `selectionExpectation_single` and
 `averagedValue_of_staged` (`TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean`),
 `GroupoidOver` with `toValued`, `series` and `FiniteInEachDegree`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`), `GroupoidOver.FamPos`,
-`famTyp`, `placedPos`, `IsPlacement`, `placedConf`, `mem_positions_placedConf`, `classOf_placedConf`,
+(`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`),
+`GroupoidOver.FamPos`, `famTyp`, `placedPos`, `IsPlacement`, `placedConf`,
+`mem_positions_placedConf`, `classOf_placedConf`,
 `IsFamMatching`, `isFamMatching_iff`, `famMarks`, `famMarks_eq`, `FamComplete`, `famComplete_iff`,
 `placement`, `isPlacement_placement` and `famValue`
 (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`), `GroupoidOver.pairSets`,
@@ -150,7 +151,8 @@ theorem algebraSelectionExpectation_term (h1 : K.TypesKept) (h2 : K.Natural) (σ
     (F : IndexedFamily Y) :
     K.algebraSelectionExpectation σ (X.toValued.indexedFamilies.term F) =
       (Nat.card (F ⟶ F) : k)⁻¹ • ∑ N : (pairSets (X.interactionProperty σ)).obj F,
-        (X.interactionsValued h1 h2 σ).weight ((pairSets (X.interactionProperty σ)).elementsMk F N) •
+        (X.interactionsValued h1 h2 σ).weight
+            ((pairSets (X.interactionProperty σ)).elementsMk F N) •
           (X.interactionsValued h1 h2 σ).value
             ((pairSets (X.interactionProperty σ)).elementsMk F N) := by
   classical

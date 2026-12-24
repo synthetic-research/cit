@@ -19,8 +19,9 @@ of a configuration `C` (the paragraph before Proposition 3.14, ALG-021), and Pro
 * **Proposition 3.14** (`inv_factorial_smul_weighted_pow`, `locExp_weighted_single`): under (C1),
   `(D_m^k / k!) [C] = ∑_{|N| = k} m(N) val(C, N)` and `e^{D_m} [C] = ∑_N m(N) val(C, N)`, over the
   matchings `N` of `C` (`matchings`), with `m(N)` the product of the marks of the pairs of `N`
-  (`markProd`). The proof is the paper's induction on `k`, through the recursion; it holds over every
-  field. Under (C4), `val(C, N) = [C/N]` (`averagedContraction_single_of_staged`, by Lemma 3.2).
+  (`markProd`). The proof is the paper's induction on `k`, through the recursion; it holds over
+  every field. Under (C4), `val(C, N) = [C/N]` (`averagedContraction_single_of_staged`, by
+  Lemma 3.2).
 * Under (C1) and (C2), the averaged value does not depend on the positions
   (`averagedValue_smul`); under (C1), `cp_q val(C, N)` is `val(C, N)` when `N` is complete for `q`
   and `0` otherwise (`projectTypes_averagedContraction`), so that `E_σ [C]` sums `m(N) val(C, N)`
@@ -34,17 +35,17 @@ of a configuration `C` (the paragraph before Proposition 3.14, ALG-021), and Pro
 The package declarations used are `LinearContractionSystem` with `positions_contract`,
 `mul_comm_of_disjoint`, `IsPair`, `IsMatching`, `TypesKept`, `Natural`, `Local`, `Staged`,
 `isMatching_singleton`, `IsMatching.subset`, `isMatching_of_mem_support`, `contractLinear`,
-`contractLinear_single`, `contractList`, `contractList_cons`, `linearMap_apply_eq_sum`, `pairSupport`,
-`mem_pairSupport` and `staged_iff` (`ContractionSystems/ContractionSystem.lean`); `pairs`,
-`mem_pairs`, `edge`, `weighted`, `weighted_single`, `pairs_of_mem_support`, `edge_of_mem_support`,
-`positions_of_mem_support`, `pairSupport_singleton`, `weighted_pow_single_eq_zero` and
-`locallyNilpotent_weighted` (`ContractionSystems/SelectedContractions.lean`); `classOf`,
-`ClassAlgebra`, `toClassAlgebra`, `toClassAlgebra_single` and `toClassAlgebra_single_mul`
-(`ContractionSystems/ClassAlgebra.lean`); `toClassAlgebra_mapDomain_smul`
-(`ContractionSystems/RequiredPositionSeries.lean`); `Selection`, `TypesOutside`, `projectTypes`,
-`projectTypes_eq_self`, `projectTypes_eq_zero` and `selectionExpectation`
-(`ContractionSystems/SelectionLaw.lean`); and `locExp`, `locExp_apply` and `expSum`
-(`Algebra/Exponential.lean`). No core declaration is used.
+`contractLinear_single`, `contractList`, `contractList_cons`, `linearMap_apply_eq_sum`,
+`pairSupport`, `mem_pairSupport` and `staged_iff` (`ContractionSystems/ContractionSystem.lean`);
+`pairs`, `mem_pairs`, `edge`, `weighted`, `weighted_single`, `pairs_of_mem_support`,
+`edge_of_mem_support`, `positions_of_mem_support`, `pairSupport_singleton`,
+`weighted_pow_single_eq_zero` and `locallyNilpotent_weighted`
+(`ContractionSystems/SelectedContractions.lean`); `classOf`, `ClassAlgebra`, `toClassAlgebra`,
+`toClassAlgebra_single` and `toClassAlgebra_single_mul` (`ContractionSystems/ClassAlgebra.lean`);
+`toClassAlgebra_mapDomain_smul` (`ContractionSystems/RequiredPositionSeries.lean`); `Selection`,
+`TypesOutside`, `projectTypes`, `projectTypes_eq_self`, `projectTypes_eq_zero` and
+`selectionExpectation` (`ContractionSystems/SelectionLaw.lean`); and `locExp`, `locExp_apply` and
+`expSum` (`Algebra/Exponential.lean`). No core declaration is used.
 -/
 
 namespace Contraction

@@ -7,9 +7,9 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ConfigurationGroupoid
 
 Paper II (Algebra) at main 0e8f3800, Section 3.4, the paragraph before Theorem 3.15 (ALG-022):
 for a groupoid `X` over `R_k`, a family `F = (x_v)_{v ∈ V}` of objects lies over the product
-`C_F = ∏_v C_{x_v}` on the positions `(v, r)`; a morphism `(φ, g)` of `Fam(X)` acts on positions by
-`(v, r) ↦ (φ(v), p(g_v)(r))`; an interaction `(F, N)` has a matching `N` of `C_F`, a weight, a degree
-and the value `val(F, N) = val(C_F, N)`.
+`C_F = ∏_v C_{x_v}` on the positions `(v, r)`; a morphism `(φ, g)` of `Fam(X)` acts on positions
+by `(v, r) ↦ (φ(v), p(g_v)(r))`; an interaction `(F, N)` has a matching `N` of `C_F`, a weight, a
+degree and the value `val(F, N) = val(C_F, N)`.
 
 Here the positions of a configuration lie in the one type `Pos`. The positions `(v, r)` of a family
 are the type `FamPos` (a member `v` and a position `r` of its configuration), with the types of the
@@ -41,7 +41,8 @@ The package declarations used are `pairSupport`, `mem_pairSupport`, `IsPairOf`, 
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`), `mem_positions_smul`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`), `exists_perm_eqOn`,
 `smul_eq_smul_of_eqOn`, `Classes`, `classOf`, `classOf_smul`, `classOf_mul_classOf`,
-`classOf_one` and `ClassAlgebra` (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`),
+`classOf_one` and `ClassAlgebra`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`),
 `Configurations`, `ConfigurationHom` and `GroupoidOver` with `config`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`), `markProd`,
 `CompleteFor`, `averagedValue` and `averagedValue_smul`

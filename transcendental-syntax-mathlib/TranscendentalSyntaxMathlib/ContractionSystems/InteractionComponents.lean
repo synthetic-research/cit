@@ -22,9 +22,9 @@ weights, degrees and values.
 * `algebraSeries_interactionsValued`: the series of the interactions of a selection is the
   exponential of the series of its connected interactions.
 
-The package declarations used are `listProd`, `PairwiseApart` and their lemmas, `GroupoidOver.FamPos`,
-`posMap`, `placedPos`, `IsPlacement`, `placedConf`, `IsFamMatching`, `famMarks`, `FamComplete`,
-`Meets`, `FamConnected`, `famValue` and their lemmas
+The package declarations used are `listProd`, `PairwiseApart` and their lemmas,
+`GroupoidOver.FamPos`, `posMap`, `placedPos`, `IsPlacement`, `placedConf`, `IsFamMatching`,
+`famMarks`, `FamComplete`, `Meets`, `FamConnected`, `famValue` and their lemmas
 (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`), `pairSets`, `Interactions`,
 `ConnectedInteractions`, `pairsValued`, `interactionsValued`, `connectedValued` and their lemmas
 (`TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean`), `averagedValue`,
@@ -115,7 +115,8 @@ theorem averagedValue_listProd [CharZero k] [Infinite Pos] (h1 : K.TypesKept) (h
     have ha := hM a List.mem_cons_self
     rw [List.map_cons, listProd_cons, List.toFinset_cons, Finset.biUnion_insert, List.map_cons,
       List.prod_cons]
-    exact ⟨K.isMatching_mul_union hd ha ih.1, by rw [K.averagedValue_mul h1 h3 _ rfl hd ha ih.1, ih.2]⟩
+    exact ⟨K.isMatching_mul_union hd ha ih.1,
+      by rw [K.averagedValue_mul h1 h3 _ rfl hd ha ih.1, ih.2]⟩
 
 namespace GroupoidOver
 
@@ -150,7 +151,8 @@ theorem fst_fst_of_mem_map_blockPos {j : Fin n} {Q : Sym2 (X.FamPos (G j))}
   rfl
 
 theorem eq_of_map_blockPos_eq {j j' : Fin n} {Q : Sym2 (X.FamPos (G j))}
-    {Q' : Sym2 (X.FamPos (G j'))} (h : Sym2.map (X.blockPos G j) Q = Sym2.map (X.blockPos G j') Q') :
+    {Q' : Sym2 (X.FamPos (G j'))}
+    (h : Sym2.map (X.blockPos G j) Q = Sym2.map (X.blockPos G j') Q') :
     j = j' := by
   have hz : X.blockPos G j Q.out.1 ∈ Sym2.map (X.blockPos G j) Q :=
     Sym2.mem_map.2 ⟨_, Sym2.out_fst_mem Q, rfl⟩
@@ -592,7 +594,8 @@ theorem compPos_injective (j : Fin (numComponents Γ)) : Function.Injective (com
   rw [h2]
 
 /-- The pairs of an interaction in its `j`-th component. -/
-noncomputable def compPairs (j : Fin (numComponents Γ)) : Finset (Sym2 (X.FamPos (compFamily Γ j))) :=
+noncomputable def compPairs (j : Fin (numComponents Γ)) :
+    Finset (Sym2 (X.FamPos (compFamily Γ j))) :=
   Γ.val.1.preimage (Sym2.map (compPos Γ j)) (Sym2.map.injective (compPos_injective Γ j)).injOn
 
 theorem mem_compPairs {j : Fin (numComponents Γ)} {Q : Sym2 (X.FamPos (compFamily Γ j))} :
