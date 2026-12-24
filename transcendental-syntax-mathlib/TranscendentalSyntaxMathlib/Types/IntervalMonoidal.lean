@@ -26,7 +26,9 @@ properties.
   `IntervalMonoidal.symmetricCategory` and `IntervalMonoidal.monoidalClosed`, by
   `Monoidal.induced` along the forgetful functor, which is strict monoidal and braided; the
   internal hom is `intervalHom`, by currying (`isMap_curry_iff_intervalTensor`). Tight types are
-  closed under it (`isTight_intervalHom`).
+  closed under it (`isTight_intervalHom`). Currying, evaluation and Lean's dual of a map are those
+  of `C` (`IntervalMonoidal.curry_hom_hom`, `IntervalMonoidal.uncurry_hom_hom`,
+  `IntervalMonoidal.ihom_ev_app_hom_hom`, `IntervalMonoidal.pre_app_hom_hom`).
 * The maps to `⊥` are the tests (`isMap_parUnit_iff`); the internal hom from `A` to `⊥` is
   `(R ⊸ I, X, U)`, Paper III's `A* = (R*, X, U)` with `R*` read as `R ⊸ I`
   (`intervalHom_parUnit_points`, `intervalHom_parUnit_tests`); `⊥` is dualising when the unit
@@ -416,10 +418,27 @@ instance monoidalClosed : MonoidalClosed P.FullSubcategory where
   rw [homAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   rfl
 
+@[simp] theorem uncurry_hom_hom {A B D : P.FullSubcategory} (g : B ⟶ (ihom A).obj D) :
+    (uncurry g).hom.hom = uncurry g.hom.hom := by
+  change ((((homAdjunction P A).homEquiv B D).symm) g).hom.hom = _
+  rw [homAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
+  rfl
+
 @[simp] theorem ihom_ev_app_hom_hom (A B : P.FullSubcategory) :
     ((ihom.ev A).app B).hom.hom = (ihom.ev A.obj.interface).app B.obj.interface := by
   change uncurry (𝟙 ((ihom A.obj.interface).obj B.obj.interface)) = _
   exact uncurry_id_eq_ev _ _
+
+/-- Lean's dual of a map of interval or tight types, `clt(B ⊸ D) ⟶ clt(A ⊸ D)`, is that of
+`C`. -/
+@[simp] theorem pre_app_hom_hom {A B : P.FullSubcategory} (f : A ⟶ B) (D : P.FullSubcategory) :
+    ((pre f).app D).hom.hom = (pre f.hom.hom).app D.obj.interface := by
+  apply uncurry_injective
+  refine ((uncurry_hom_hom P ((pre f).app D)).symm.trans ?_).trans
+    (uncurry_pre f.hom.hom D.obj.interface).symm
+  rw [uncurry_pre]
+  exact congrArg (fun e => f.hom.hom ▷ ((ihom B).obj D).obj.interface ≫ e)
+    (ihom_ev_app_hom_hom P B D)
 
 end Closed
 

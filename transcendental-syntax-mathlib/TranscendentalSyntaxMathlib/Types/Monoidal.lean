@@ -24,7 +24,8 @@ Paper III's `A* = (R*, X, U)` with `R*` read as the internal hom `R ⊸ I`
   monoidal (`forget_μ`, `forget_ε`); `SlackType.braidedCategory` and
   `SlackType.symmetricCategory`, with the braiding of `C`, and the forgetful functor is braided.
 * `SlackType.monoidalClosed`: the internal hom `A ⊸ B` is `linearHom A B`, Paper III's
-  `A* ⅋s B`, by currying (`isMap_curry_iff`); `curry_hom`, `ihom_ev_app_hom`.
+  `A* ⅋s B`, by currying (`isMap_curry_iff`); `curry_hom`, `ihom_ev_app_hom`, and `pre_app_hom`:
+  Lean's dual of a map is that of `C`.
 * `SlackType.slackParUnit q`, the unit `⊥s` of the slack par; `isDualising_slackParUnit`: when
   the unit of `C` is dualising, `⊥s` is dualising, as the inverse of the canonical map of `C` is
   a map (`homPoint_evalTest`, `toDoubleDual_comp_evalTest`); `SlackType.starAutonomous`.
@@ -448,6 +449,15 @@ instance monoidalClosed : MonoidalClosed (SlackType q) where
     ((ihom.ev A).app B).hom = (ihom.ev A.interface).app B.interface := by
   change uncurry (𝟙 ((ihom A.interface).obj B.interface)) = _
   exact uncurry_id_eq_ev _ _
+
+/-- Lean's dual of a map of slack types, `B ⊸ D ⟶ A ⊸ D`, is that of `C`. -/
+@[simp] theorem pre_app_hom {A B : SlackType q} (f : A ⟶ B) (D : SlackType q) :
+    ((pre f).app D).hom = (pre f.hom).app D.interface := by
+  apply uncurry_injective
+  refine ((uncurry_hom ((pre f).app D)).symm.trans ?_).trans
+    (uncurry_pre f.hom D.interface).symm
+  rw [uncurry_pre]
+  exact congrArg (fun e => f.hom ▷ ((ihom B).obj D).interface ≫ e) (ihom_ev_app_hom B D)
 
 end Closed
 

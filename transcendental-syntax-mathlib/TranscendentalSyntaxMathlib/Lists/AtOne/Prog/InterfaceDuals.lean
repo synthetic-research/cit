@@ -7,9 +7,9 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
 Paper III (Logic) at main 0e8f3800, the paragraph after Definition 4.1 (LOG-028): a morphism
 `f : R → S` is also a morphism `S* → R*`, the same series. For the unit `I = ∅` this says that a
 test `x : R → I` of `R` is a point `I → R*` of `R*`, and that a point `u : I → R` of `R` is a test
-`R* → I` of `R*`, with the same series. This module gives the two bijections for the paper's own
-`Prog` (`InterfaceProg`, `Lists/AtOne/Prog/Interfaces.lean`) and shows that they are those of its
-compact closed structure, through the cap `R ⊗ R* → I`.
+`R* → I` of `R*`, with the same series. This module gives the morphism `S* → R*` and the two
+bijections for the paper's own `Prog` (`InterfaceProg`, `Lists/AtOne/Prog/Interfaces.lean`) and
+shows that they are those of its compact closed structure, through the cap `R ⊗ R* → I`.
 
 * `Prog.rightUnitor_inv_whiskerLeft_evaluation_series`, for `Prog` over any model of the rules:
   for a pairing of `X` with `Y` and a point `v` of `X`, the composite `Y ≅ Y ⊗ I → Y ⊗ X → I` of
@@ -17,6 +17,11 @@ compact closed structure, through the cap `R ⊗ R* → I`.
   wires of the identity of `Y` and of the cap compose to wires, and the identity law relabels
   (`ExecutionRules.execute_bend`). `Prog.braiding_evaluation_ofDual`: the cap of `R ⊗ R*` read
   through the symmetry is the cap of the pairing of `R` with `R*`.
+* `Prog.whiskerLeft_evaluation_series` and `Prog.whiskerRight_evaluation_series`, in the same way:
+  the cap of a pairing after a morphism moves each port of its codomain, or of its domain, to its
+  partner. `Prog.transpose f : S* → R*`, the series of `f : R → S` with its two sides exchanged;
+  `Prog.whiskerLeft_transpose_evaluation`: `R ⊗ S* → R ⊗ R* → I`, the cap of `R` after the
+  transpose, is `R ⊗ S* → S ⊗ S* → I`, the cap of `S` after `f`.
 * `InterfaceProg.testPoint R : (R ⟶ I) ≃ (I ⟶ R*)` and
   `InterfaceProg.pointTest R : (I ⟶ R) ≃ (R* ⟶ I)`: the same series, as both sides lie on `R*`,
   and on `R = R**` (`InterfaceProg.toSym_testPoint`, `InterfaceProg.toSym_pointTest`). The
@@ -26,9 +31,16 @@ compact closed structure, through the cap `R ⊗ R* → I`.
   test `x` of `R` names, is `x`; `InterfaceProg.cap_point`: `R* ≅ I ⊗ R* → R ⊗ R* → I`, the cap
   after a point `u` of `R`, is the test `pointTest R u` of `R*`. Read in `Sym`:
   `InterfaceProg.toSym_capPoint` and `InterfaceProg.toSym_capTest`.
+* `InterfaceProg.transpose`: a morphism `f : R → S` of the paper's `Prog` as the morphism
+  `f : S* → R*`, the same series read in `Sym` (`InterfaceProg.toSym_transpose`, and
+  `InterfaceProg.homEquiv_transpose` for interfaces with no common symbol); `f** = f` on
+  `R** = R` (`InterfaceProg.transpose_transpose`, `InterfaceProg.dual_dual`). It is the dual of
+  the compact closed structure: `InterfaceProg.whiskerLeft_transpose_cap`, and Mathlib's left
+  adjoint mate (`InterfaceProg.transpose_eq_leftAdjointMate`).
 
 It uses, of this package, `Prog`, `Prog.Pairing`, `Prog.evaluation`, `Prog.wires`,
-`Prog.compSeries`, `ExecutionRules.execute_bend`, and of `Lists/AtOne/Prog/`, `InterfaceProg`,
+`Prog.compSeries`, `ExecutionRules.execute_bend`, of Mathlib, `CategoryTheory.leftAdjointMate`
+and `CategoryTheory.tensorLeftHomEquiv`, and of `Lists/AtOne/Prog/`, `InterfaceProg`,
 `InterfaceProg.homEquiv`, `InterfaceProg.toSym_comp`, `InterfaceProg.scalarEquiv`, the monoidal
 structure of `InterfaceProg` and `Interface.signed_eq_empty`.
 -/
@@ -164,6 +176,228 @@ theorem braiding_evaluation_ofDual (R : Prog Series) :
   refine Finset.sum_congr rfl fun a _ => ?_
   exact signedWire_flip wire (R.sign a) _ _
 
+/-- The ports of `Z ⊕ X` sent into `(Y ⊗ Z) ⊕ I`: those of `Z` to the factor `Z`, each port of
+`X` to its partner in `Y`. -/
+def bendTarget (p : Pairing X Y) (Z : Prog Series) :
+    Z.ports ⊕ X.ports ↪ (Y ⊗ Z).ports ⊕ (unit : Prog Series).ports where
+  toFun
+    | Sum.inl z => Sum.inl (Sum.inr z)
+    | Sum.inr x => Sum.inl (Sum.inl (p.toEquiv x))
+  inj' := by
+    rintro (z | x) (z' | x') h
+    · exact congrArg Sum.inl (Sum.inr_injective (Sum.inl_injective h))
+    · exact absurd (Sum.inl_injective h) Sum.inr_ne_inl
+    · exact absurd (Sum.inl_injective h) Sum.inl_ne_inr
+    · exact congrArg Sum.inr (p.toEquiv.injective (Sum.inl_injective (Sum.inl_injective h)))
+
+/-- The ports of `Z ⊕ Y` sent into `(Z ⊗ X) ⊕ I`: those of `Z` to the factor `Z`, each port of
+`Y` to its partner in `X`. -/
+def bendSource (p : Pairing X Y) (Z : Prog Series) :
+    Z.ports ⊕ Y.ports ↪ (Z ⊗ X).ports ⊕ (unit : Prog Series).ports where
+  toFun
+    | Sum.inl z => Sum.inl (Sum.inl z)
+    | Sum.inr y => Sum.inl (Sum.inr (p.toEquiv.symm y))
+  inj' := by
+    rintro (z | y) (z' | y') h
+    · exact congrArg Sum.inl (Sum.inl_injective (Sum.inl_injective h))
+    · exact absurd (Sum.inl_injective h) Sum.inl_ne_inr
+    · exact absurd (Sum.inl_injective h) Sum.inr_ne_inl
+    · exact congrArg Sum.inr
+        (p.toEquiv.symm.injective (Sum.inr_injective (Sum.inl_injective h)))
+
+/-- **The cap of a pairing bends the codomain**: for a pairing of `X` with `Y` and a morphism
+`g : Z → X`, the composite `Y ⊗ Z → Y ⊗ X → I` of `g` and the cap of the pairing is `g` with
+each port of `X` moved to its partner in `Y`. -/
+theorem whiskerLeft_evaluation_series (p : Pairing X Y) {Z : Prog Series} (g : Z ⟶ X) :
+    (Y ◁ g ≫ evaluation p).series = relabel (bendTarget p Z) g.series := by
+  let k : Z.ports ⊕ X.ports ↪ ((Y ⊗ Z).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports :=
+    (Embedding.sumMap Embedding.inr Embedding.inr).trans (leftIn (Y ⊗ Z) (Y ⊗ X) unit)
+  let a : X.ports ↪ ((Y ⊗ Z).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports :=
+    ⟨fun x => Sum.inl (Sum.inl (Sum.inl (p.toEquiv x))), fun _ _ h =>
+      p.toEquiv.injective (Sum.inl_injective (Sum.inl_injective (Sum.inl_injective h)))⟩
+  let b : X.ports ↪ ((Y ⊗ Z).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports :=
+    ⟨fun x => Sum.inr (Sum.inl (p.toEquiv x)), fun _ _ h =>
+      p.toEquiv.injective (Sum.inl_injective (Sum.inr_injective h))⟩
+  let j : PEmpty ⊕ X.ports ↪ Z.ports ⊕ X.ports :=
+    Embedding.sumMap Embedding.ofIsEmpty (Embedding.refl _)
+  have hs : ∀ t s', HasLiteral g.series (j t) s' →
+      s' = (Sum.elim (fun e : PEmpty => e.elim) (fun x => (X.sign x).flip) t).flip := by
+    rintro (e | x) s' h
+    · exact e.elim
+    · rw [Sum.elim_inr, Sign.flip_flip]
+      exact g.liesOn _ _ h
+  have hbend := execute_bend g.series (fun e : PEmpty => e.elim) (fun x => (X.sign x).flip) j hs
+    k Embedding.ofIsEmpty a b
+    (fun _ t => t.elim)
+    (by
+      rintro (z | x) t h
+      · exact Sum.inr_ne_inl (Sum.inl_injective (Sum.inl_injective h))
+      · exact Sum.inr_ne_inl h)
+    (by
+      rintro (z | x) t h
+      · exact Sum.inl_ne_inr h
+      · exact Sum.inr_ne_inl (Sum.inr_injective h))
+    (fun e => e.elim) (fun e => e.elim) (fun _ _ h => by cases h)
+    ((bendTarget p Z).trans Embedding.inl) (fun e => e.elim) (fun _ => rfl)
+    (by
+      rintro (z | x) hy
+      · rfl
+      · exact absurd ⟨Sum.inr x, rfl⟩ hy)
+  simp only [Fintype.sum_empty, zero_add] at hbend
+  apply relabel_injective (Embedding.inl : (Y ⊗ Z).ports ⊕ (unit : Prog Series).ports ↪
+    ((Y ⊗ Z).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports)
+  rw [comp_def, relabel_inl_comp, compSeries, whiskerLeft_def, tensorHom_series, id_eq_wires,
+    evaluation_series, relabel_relabel]
+  simp only [wires, wireSeries, map_add, map_sum, relabel_signedWire, relabel_relabel]
+  have hrange : (Set.range Sum.inr : Set (((Y ⊗ Z).ports ⊕ (unit : Prog Series).ports) ⊕
+      (Y ⊗ X).ports)) = Set.range b ∪ Set.range fun t => k (j t) := by
+    ext w
+    constructor
+    · rintro ⟨y | x, rfl⟩
+      · refine .inl ⟨p.toEquiv.symm y, ?_⟩
+        show Sum.inr (Sum.inl (p.toEquiv (p.toEquiv.symm y))) = _
+        rw [Equiv.apply_symm_apply]
+      · exact .inr ⟨Sum.inr x, rfl⟩
+    · rintro (⟨x, rfl⟩ | ⟨e | x, rfl⟩)
+      · exact ⟨_, rfl⟩
+      · exact e.elim
+      · exact ⟨_, rfl⟩
+  have hA : (∑ y, signedWire wire (Y.sign y)
+        (leftIn (Y ⊗ Z) (Y ⊗ X) unit ((Embedding.inl.sumMap Embedding.inl) (Sum.inl y)))
+        (leftIn (Y ⊗ Z) (Y ⊗ X) unit
+          ((Embedding.inl.sumMap Embedding.inl) (Sum.inr ((Relabelling.refl Y).toEquiv y)))) :
+          Series (((Y ⊗ Z).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports)) =
+      ∑ x, signedWire wire (X.sign x).flip.flip (b x) (a x) := by
+    rw [← p.toEquiv.sum_comp]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [p.sign_apply, Sign.flip_flip, ← signedWire_flip wire (X.sign x)]
+    rfl
+  have hC : (∑ x, signedWire wire (X.sign x) (rightIn (Y ⊗ Z) (Y ⊗ X) unit (Sum.inl (Sum.inr x)))
+        (rightIn (Y ⊗ Z) (Y ⊗ X) unit (Sum.inl (Sum.inl (p.toEquiv x)))) :
+          Series (((Y ⊗ Z).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports)) =
+      ∑ x, signedWire wire (X.sign x).flip (b x) (k (j (Sum.inr x))) := by
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [signedWire_flip]
+    rfl
+  rw [hrange, hA, hC]
+  rw [show ∀ A B C : Series (((Y ⊗ Z).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports),
+    (A + B) + C = C + (B + A) from fun A B C => by abel]
+  exact hbend
+
+/-- **The cap of a pairing bends the domain**: for a pairing of `X` with `Y` and a morphism
+`f : Z → Y`, the composite `Z ⊗ X → Y ⊗ X → I` of `f` and the cap of the pairing is `f` with
+each port of `Y` moved to its partner in `X`. -/
+theorem whiskerRight_evaluation_series (p : Pairing X Y) {Z : Prog Series} (f : Z ⟶ Y) :
+    (f ▷ X ≫ evaluation p).series = relabel (bendSource p Z) f.series := by
+  let k : Z.ports ⊕ Y.ports ↪ ((Z ⊗ X).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports :=
+    (Embedding.sumMap Embedding.inl Embedding.inl).trans (leftIn (Z ⊗ X) (Y ⊗ X) unit)
+  let a : Y.ports ↪ ((Z ⊗ X).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports :=
+    ⟨fun y => Sum.inl (Sum.inl (Sum.inr (p.toEquiv.symm y))), fun _ _ h =>
+      p.toEquiv.symm.injective (Sum.inr_injective (Sum.inl_injective (Sum.inl_injective h)))⟩
+  let b : Y.ports ↪ ((Z ⊗ X).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports :=
+    ⟨fun y => Sum.inr (Sum.inr (p.toEquiv.symm y)), fun _ _ h =>
+      p.toEquiv.symm.injective (Sum.inr_injective (Sum.inr_injective h))⟩
+  let j : PEmpty ⊕ Y.ports ↪ Z.ports ⊕ Y.ports :=
+    Embedding.sumMap Embedding.ofIsEmpty (Embedding.refl _)
+  have hs : ∀ t s', HasLiteral f.series (j t) s' →
+      s' = (Sum.elim (fun e : PEmpty => e.elim) (fun y => (Y.sign y).flip) t).flip := by
+    rintro (e | y) s' h
+    · exact e.elim
+    · rw [Sum.elim_inr, Sign.flip_flip]
+      exact f.liesOn _ _ h
+  have hbend := execute_bend f.series (fun e : PEmpty => e.elim) (fun y => (Y.sign y).flip) j hs
+    k Embedding.ofIsEmpty a b
+    (fun _ t => t.elim)
+    (by
+      rintro (z | y) t h
+      · exact Sum.inl_ne_inr (Sum.inl_injective (Sum.inl_injective h))
+      · exact Sum.inr_ne_inl h)
+    (by
+      rintro (z | y) t h
+      · exact Sum.inl_ne_inr h
+      · exact Sum.inl_ne_inr (Sum.inr_injective h))
+    (fun e => e.elim) (fun e => e.elim) (fun _ _ h => by cases h)
+    ((bendSource p Z).trans Embedding.inl) (fun e => e.elim) (fun _ => rfl)
+    (by
+      rintro (z | y) hy
+      · rfl
+      · exact absurd ⟨Sum.inr y, rfl⟩ hy)
+  simp only [Fintype.sum_empty, zero_add] at hbend
+  apply relabel_injective (Embedding.inl : (Z ⊗ X).ports ⊕ (unit : Prog Series).ports ↪
+    ((Z ⊗ X).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports)
+  rw [comp_def, relabel_inl_comp, compSeries, whiskerRight_def, tensorHom_series, id_eq_wires,
+    evaluation_series, relabel_relabel]
+  simp only [wires, wireSeries, map_add, map_sum, relabel_signedWire, relabel_relabel]
+  have hrange : (Set.range Sum.inr : Set (((Z ⊗ X).ports ⊕ (unit : Prog Series).ports) ⊕
+      (Y ⊗ X).ports)) = Set.range b ∪ Set.range fun t => k (j t) := by
+    ext w
+    constructor
+    · rintro ⟨y | x, rfl⟩
+      · exact .inr ⟨Sum.inr y, rfl⟩
+      · refine .inl ⟨p.toEquiv x, ?_⟩
+        show Sum.inr (Sum.inr (p.toEquiv.symm (p.toEquiv x))) = _
+        rw [Equiv.symm_apply_apply]
+    · rintro (⟨y, rfl⟩ | ⟨e | y, rfl⟩)
+      · exact ⟨_, rfl⟩
+      · exact e.elim
+      · exact ⟨_, rfl⟩
+  have hA : (∑ x, signedWire wire (X.sign x)
+        (leftIn (Z ⊗ X) (Y ⊗ X) unit ((Embedding.inr.sumMap Embedding.inr) (Sum.inl x)))
+        (leftIn (Z ⊗ X) (Y ⊗ X) unit
+          ((Embedding.inr.sumMap Embedding.inr) (Sum.inr ((Relabelling.refl X).toEquiv x)))) :
+          Series (((Z ⊗ X).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports)) =
+      ∑ y, signedWire wire (Y.sign y).flip.flip (b y) (a y) := by
+    rw [← p.toEquiv.symm.sum_comp]
+    refine Finset.sum_congr rfl fun y _ => ?_
+    rw [Sign.flip_flip, p.sign_eq_flip, signedWire_flip]
+    rfl
+  have hC : (∑ x, signedWire wire (X.sign x) (rightIn (Z ⊗ X) (Y ⊗ X) unit (Sum.inl (Sum.inr x)))
+        (rightIn (Z ⊗ X) (Y ⊗ X) unit (Sum.inl (Sum.inl (p.toEquiv x)))) :
+          Series (((Z ⊗ X).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports)) =
+      ∑ y, signedWire wire (Y.sign y).flip (b y) (k (j (Sum.inr y))) := by
+    rw [← p.toEquiv.sum_comp]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [p.sign_apply, Sign.flip_flip]
+    show _ = signedWire wire (X.sign x) (Sum.inr (Sum.inr (p.toEquiv.symm (p.toEquiv x))))
+      (Sum.inr (Sum.inl (p.toEquiv x)))
+    rw [Equiv.symm_apply_apply]
+    rfl
+  rw [hrange, hA, hC]
+  rw [show ∀ A B C : Series (((Z ⊗ X).ports ⊕ (unit : Prog Series).ports) ⊕ (Y ⊗ X).ports),
+    (A + B) + C = C + (A + B) from fun A B C => add_comm _ _]
+  exact hbend
+
+variable {R S : Prog Series}
+
+/-- The ports of `R ⊕ S` as those of `S* ⊕ R*`: the two sides exchanged. -/
+def transposePorts (R S : Prog Series) : R.ports ⊕ S.ports ↪ (dual S).ports ⊕ (dual R).ports :=
+  (Equiv.sumComm R.ports S.ports).toEmbedding
+
+/-- **A morphism `f : R → S` is a morphism `S* → R*`, the same series** (Paper III at main
+0e8f3800, the paragraph after Definition 4.1), with its two sides exchanged. -/
+def transpose (f : R ⟶ S) : dual S ⟶ dual R where
+  series := relabel (transposePorts R S) f.series
+  liesOn := f.liesOn.relabel fun z => by
+    rcases z with a | b
+    · rfl
+    · exact Sign.flip_flip (S.sign b)
+
+theorem transpose_series (f : R ⟶ S) :
+    (transpose f).series = relabel (transposePorts R S) f.series :=
+  rfl
+
+/-- **The transpose is the dual of the compact closed structure**: `R ⊗ S* → R ⊗ R* → I`, the cap
+of `R` after the transpose of `f`, is `R ⊗ S* → S ⊗ S* → I`, the cap of `S` after `f`. -/
+@[reassoc]
+theorem whiskerLeft_transpose_evaluation (f : R ⟶ S) :
+    R ◁ transpose f ≫ evaluation (Pairing.ofDual R) =
+      f ▷ dual S ≫ evaluation (Pairing.ofDual S) := by
+  ext1
+  rw [whiskerLeft_evaluation_series, whiskerRight_evaluation_series, transpose_series,
+    relabel_relabel]
+  refine relabel_congr (fun z => ?_) _
+  rcases z with r | s <;> rfl
+
 end Prog
 
 end Contraction.Logic
@@ -171,6 +405,7 @@ end Contraction.Logic
 namespace Contraction.AtOne
 
 open CategoryTheory MonoidalCategory Function Contraction.Logic
+open TranscendentalSyntax (Sign)
 
 universe u
 
@@ -182,6 +417,14 @@ theorem Interface.signed_dual_dual (R : Interface Sym) : R.dual.dual.signed = R.
   exact exists_congr fun h => by
     show s = (R.sign ⟨a, h⟩).flip.flip ↔ s = R.sign ⟨a, h⟩
     rw [TranscendentalSyntax.Sign.flip_flip]
+
+/-- `R** = R`. -/
+theorem Interface.dual_dual (R : Interface Sym) : R.dual.dual = R := by
+  rcases R with ⟨symbols, sign⟩
+  show Interface.mk symbols (fun a => (sign a).flip.flip) = Interface.mk symbols sign
+  congr 1
+  funext a
+  exact TranscendentalSyntax.Sign.flip_flip _
 
 namespace InterfaceProg
 
@@ -244,6 +487,70 @@ theorem testPoint_comp_pointTest (R : InterfaceProg Sym) (x : R ⟶ empty)
       (Interface.disjoint_empty_right _),
     toSym_testPoint, toSym_pointTest, add_comm]
   rfl
+
+/-! ## A morphism `R → S` is a morphism `S* → R*` -/
+
+/-- **A morphism `f : R → S` of Paper III's `Prog` is a morphism `S* → R*`, the same series**
+(Paper III at main 0e8f3800, the paragraph after Definition 4.1). -/
+noncomputable def transpose {R S : InterfaceProg Sym} (f : R ⟶ S) : S.dual ⟶ R.dual :=
+  InducedCategory.homMk (Prog.transpose f.hom)
+
+theorem transpose_hom {R S : InterfaceProg Sym} (f : R ⟶ S) :
+    (transpose f).hom = Prog.transpose f.hom :=
+  rfl
+
+/-- The transpose of `f`, read in `Sym` with its sides exchanged, is `f`. -/
+theorem toSym_transpose {R S : InterfaceProg Sym} (i : R.symbols ⊕ S.symbols ↪ Sym)
+    (f : R ⟶ S) :
+    toSym (R := S.dual) (S := R.dual) ((Equiv.sumComm S.symbols R.symbols).toEmbedding.trans i)
+      (transpose f) = toSym i f := by
+  unfold toSym CalculusProg.toSym
+  congr 1
+  exact (ExecutionRules.relabel_relabel _ _ _).trans
+    (ExecutionRules.relabel_congr (by rintro (a | b) <;> rfl) _)
+
+/-- **For interfaces with no common symbol, `f : R → S` and `f : S* → R*` are the same series**
+(Paper III at main 0e8f3800, the paragraph after Definition 4.1), read in `Sym`. -/
+theorem homEquiv_transpose {R S : InterfaceProg Sym} (h : Disjoint R.symbols S.symbols)
+    (f : R ⟶ S) :
+    (homEquiv S.dual R.dual h.symm (transpose f)).1 = (homEquiv R S h f).1 :=
+  (CalculusProg.toSym_congr (by rintro (a | b) <;> rfl) (transpose f).hom).trans
+    (toSym_transpose (R.place S h) f)
+
+/-- `R** = R`, in Paper III's `Prog`. -/
+theorem dual_dual (R : InterfaceProg Sym) : (R.dual.dual : InterfaceProg Sym) = R :=
+  Interface.dual_dual R
+
+private theorem eqToHom_comp_hom_series {T : Finset Sym} {s s' : T → Sign} (hs : s = s')
+    (h : @Eq (InterfaceProg Sym) (⟨T, s⟩ : Interface Sym) (⟨T, s'⟩ : Interface Sym))
+    {S : InterfaceProg Sym}
+    (g : @Quiver.Hom (InterfaceProg Sym) _ (⟨T, s'⟩ : Interface Sym) S) :
+    (eqToHom h ≫ g).hom.series = g.hom.series := by
+  subst hs
+  rw [eqToHom_refl, Category.id_comp]
+
+private theorem comp_eqToHom_hom_series {T : Finset Sym} {s s' : T → Sign} (hs : s = s')
+    (h : @Eq (InterfaceProg Sym) (⟨T, s⟩ : Interface Sym) (⟨T, s'⟩ : Interface Sym))
+    {R : InterfaceProg Sym}
+    (g : @Quiver.Hom (InterfaceProg Sym) _ R (⟨T, s⟩ : Interface Sym)) :
+    (g ≫ eqToHom h).hom.series = g.hom.series := by
+  subst hs
+  rw [eqToHom_refl, Category.comp_id]
+
+/-- **`f** = f`** (Paper III at main 0e8f3800, the paragraph after Definition 4.1): the transpose
+of the transpose of `f` is `f`, on `R** = R` and `S** = S`. -/
+theorem transpose_transpose {R S : InterfaceProg Sym} (f : R ⟶ S) :
+    eqToHom (dual_dual R).symm ≫ transpose (transpose f) = f ≫ eqToHom (dual_dual S).symm := by
+  apply InducedCategory.hom_ext
+  apply Prog.hom_ext
+  refine (eqToHom_comp_hom_series (T := R.symbols) (s := R.sign)
+    (s' := fun a => (R.sign a).flip.flip) (funext fun a => (Sign.flip_flip _).symm)
+    (dual_dual R).symm _).trans (Eq.trans ?_ (comp_eqToHom_hom_series (T := S.symbols)
+      (s := S.sign) (s' := fun a => (S.sign a).flip.flip)
+      (funext fun a => (Sign.flip_flip _).symm) (dual_dual S).symm f).symm)
+  exact (ExecutionRules.relabel_relabel _ _ _).trans
+    ((ExecutionRules.relabel_congr (by rintro (a | b) <;> rfl) _).trans
+      (ExecutionRules.relabel_refl _))
 
 variable [Infinite Sym]
 
@@ -346,6 +653,33 @@ theorem cap_point (R : InterfaceProg Sym) (u : (empty : InterfaceProg Sym) ⟶ R
     (λ_ R.dual).inv ≫ u ▷ R.dual ≫ ε_ R.dual R = pointTest R u :=
   (homEquiv R.dual empty (Interface.disjoint_empty_right _)).injective (Subtype.ext
     ((toSym_capTest R u).trans (toSym_pointTest R u).symm))
+
+/-- **The cap after the transpose**: `R ⊗ S* → R ⊗ R* → I` is `R ⊗ S* → S ⊗ S* → I`. -/
+theorem whiskerLeft_transpose_cap {R S : InterfaceProg Sym} (f : R ⟶ S) :
+    R ◁ transpose f ≫ ε_ R.dual R = f ▷ S.dual ≫ ε_ S.dual S := by
+  have hR : (ε_ R.dual R).hom = (μIso R R.dual).inv ≫
+      Prog.evaluation (Prog.Pairing.ofDual (Interface.toProg R)) ≫ εIso.hom :=
+    toCalculus.map_preimage _
+  have hS : (ε_ S.dual S).hom = (μIso S S.dual).inv ≫
+      Prog.evaluation (Prog.Pairing.ofDual (Interface.toProg S)) ≫ εIso.hom :=
+    toCalculus.map_preimage _
+  apply InducedCategory.hom_ext
+  rw [InducedCategory.comp_hom, InducedCategory.comp_hom, hR, hS]
+  change ((μIso R S.dual).inv ≫ (toCalculus.obj R ◁ (transpose f).hom) ≫
+      (μIso R R.dual).hom) ≫ _ =
+    ((μIso R S.dual).inv ≫ (f.hom ▷ toCalculus.obj S.dual) ≫ (μIso S S.dual).hom) ≫ _
+  simp only [Category.assoc, Iso.hom_inv_id_assoc]
+  congr 1
+  exact Prog.whiskerLeft_transpose_evaluation_assoc f.hom εIso.hom
+
+/-- **The transpose is the dual of compact closure**: Paper III's `f : S* → R*` is Mathlib's left
+adjoint mate of `f` for the duals of `Prog`. -/
+theorem transpose_eq_leftAdjointMate {R S : InterfaceProg Sym} (f : R ⟶ S) :
+    transpose f = (ᘁf) := by
+  apply (cancel_mono (ρ_ (ᘁR)).inv).1
+  rw [← tensorLeftHomEquiv_whiskerLeft_comp_evaluation,
+    ← tensorLeftHomEquiv_whiskerRight_comp_evaluation]
+  exact congrArg _ (whiskerLeft_transpose_cap f)
 
 end InterfaceProg
 

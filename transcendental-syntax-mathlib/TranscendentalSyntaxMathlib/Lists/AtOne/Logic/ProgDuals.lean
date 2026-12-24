@@ -8,17 +8,21 @@ Paper III (Logic) at main 0e8f3800, for the paper's own `Prog` (`InterfaceProg S
 interfaces in an infinite set `Sym` of symbols), at every focus on its scalars: the dual of a type
 on the dual interface `R*`, Definition 4.1(4) (LOG-028), `A* := (R*, X, U)`, a test of `R` read
 as a point of `R*` and a point of `R` as a test of `R*`, the same series
-(`InterfaceProg.testPoint`, `InterfaceProg.pointTest`).
+(`InterfaceProg.testPoint`, `InterfaceProg.pointTest`), and a morphism `f : R → S` read as the
+morphism `f : S* → R*`, the same series (`InterfaceProg.transpose`).
 
 The theorems of `Types/` take the dual of `A` to be the internal hom `A ⊸ ⊥`, whose interface is
 `R ⊸ I = R* ⊗ I` in `Prog` (`InterfaceProg.ihom_obj`). This module identifies it with the dual
-on `R*`, through the unitor `R* ⊗ I ≅ R*`:
+on `R*`, through the unitor `R* ⊗ I ≅ R*` (`InterfaceProg.ihomUnitIso`):
 
-* `InterfaceProg.homPoint_comp_rightUnitor`: the point of `R ⊸ I` that names a test `x` of `R`
+* `InterfaceProg.homPoint_comp_ihomUnitIso`: the point of `R ⊸ I` that names a test `x` of `R`
   is, through the unitor, the point of `R*` with the series of `x`;
-  `InterfaceProg.rightUnitor_hom_comp_pointTest`: the evaluation `u + ζ` at a point `u` of `R`
+  `InterfaceProg.ihomUnitIso_hom_comp_pointTest`: the evaluation `u + ζ` at a point `u` of `R`
   is, through the unitor, the test of `R*` with the series of `u`. Both come from the cap of `R`
   (`InterfaceProg.cap_testPoint`, `InterfaceProg.cap_point`).
+  `InterfaceProg.pre_app_unit`: Lean's dual `S ⊸ I ⟶ R ⊸ I` of a morphism `f : R ⟶ S` is,
+  through the unitors, `f : S* ⟶ R*`; it comes from the cap after the transpose
+  (`InterfaceProg.whiskerLeft_transpose_cap`).
 * `InterfaceProg.dualType q A`: the dual `(R*, X, U)` of a slack type; the unitor is an
   isomorphism of slack types from `A ⊸ ⊥s` to it (`InterfaceProg.linearHomDualIso`), and from the
   interval internal hom `clt(A ⊸ ⊥)` to it when `A` is an interval type
@@ -31,13 +35,16 @@ on `R*`, through the unitor `R* ⊗ I ≅ R*`:
   4.3(3) (LOG-030) holds on `R*`: `⟨U, U'⟩* = ⟨pol(U'), pol(U)⟩`
   (`InterfaceProg.dualType_ival`).
 * `A** = A`: with `R** = R` (`Interface.dual_dual`), the identity of `R` is an isomorphism of slack
-  types `A ≅ A**` (`InterfaceProg.dualTypeDualIso`).
+  types `A ≅ A**` (`InterfaceProg.dualTypeDualIso`), natural in `A` as `f** = f`
+  (`InterfaceProg.transpose_transpose`, `InterfaceProg.dualTypeInvolution`).
 * Paper III's formulation of star-autonomy (`Contraction.Logic.InvolutiveDuality`) for the slack,
-  interval and tight types of `Prog`, with the dual on `R*` (`InterfaceProg.slackInvolutiveDuality`,
-  `InterfaceProg.intervalInvolutiveDuality`, `InterfaceProg.tightInvolutiveDuality`): Barr's
-  formulation gives it (`Contraction.Logic.involutiveDuality`), and it moves along the unitor
-  isomorphisms (`Contraction.Logic.InvolutiveDuality.ofIso`). The dual acts on maps as Lean's dual
-  does, read through the unitors.
+  interval and tight types of `Prog` (`InterfaceProg.slackInvolutiveDuality`,
+  `InterfaceProg.intervalInvolutiveDuality`, `InterfaceProg.tightInvolutiveDuality`), with the
+  involution `A ↦ A*` of Definition 4.1: the dual on `R*`, acting on maps as the same series
+  (`InterfaceProg.dualTypeFunctor_map_hom`), and `A** = A`. The natural bijections come from
+  Barr's formulation (`Contraction.Logic.involutiveDuality`), moved along the unitor isomorphisms
+  (`Contraction.Logic.InvolutiveDuality.ofIso`); the formulation asks for no condition that links
+  them to the involution.
 
 `InterfaceProg.dualType_comparison` collects the comparison.
 -/
@@ -48,14 +55,6 @@ open CategoryTheory MonoidalCategory MonoidalClosed Opposite Set
 open Contraction.Logic Contraction.Logic.SlackType
 
 universe u
-
-/-- `R** = R`. -/
-theorem Interface.dual_dual {Sym : Type u} (R : Interface Sym) : R.dual.dual = R := by
-  rcases R with ⟨symbols, sign⟩
-  show Interface.mk symbols (fun a => (sign a).flip.flip) = Interface.mk symbols sign
-  congr 1
-  funext a
-  exact TranscendentalSyntax.Sign.flip_flip _
 
 namespace InterfaceProg
 
@@ -128,6 +127,24 @@ theorem ihomUnitIso_inv_comp_evalTest (R : InterfaceProg Sym)
     (u : 𝟙_ (InterfaceProg Sym) ⟶ R) :
     (ihomUnitIso R).inv ≫ evalTest u (𝟙 (𝟙_ (InterfaceProg Sym))) = pointTest R u := by
   rw [← ihomUnitIso_hom_comp_pointTest, Iso.inv_hom_id_assoc]
+
+/-- **Lean's dual of a morphism is the morphism itself, read on the duals**: for `f : R ⟶ S`, the
+morphism `S ⊸ I ⟶ R ⊸ I` of the closed structure is, through the unitors `R* ⊗ I ≅ R*`, the
+morphism `S* ⟶ R*` with the series of `f` (`transpose`). -/
+theorem pre_app_unit {R S : InterfaceProg Sym} (f : R ⟶ S) :
+    (pre f).app (𝟙_ (InterfaceProg Sym)) =
+      (ihomUnitIso S).hom ≫ transpose f ≫ (ihomUnitIso R).inv := by
+  apply uncurry_injective
+  rw [uncurry_pre, uncurry_eq]
+  change f ▷ (S.dual ⊗ 𝟙_ _) ≫
+      (tensorLeftHomEquiv (S.dual ⊗ 𝟙_ _) S.dual S (𝟙_ _)).symm (𝟙 _) =
+    R ◁ ((ρ_ S.dual).hom ≫ transpose f ≫ (ρ_ R.dual).inv) ≫
+      (tensorLeftHomEquiv (R.dual ⊗ 𝟙_ _) R.dual R (𝟙_ _)).symm (𝟙 _)
+  simp only [tensorLeftHomEquiv, Equiv.coe_fn_symm_mk]
+  calc _ = R ◁ (ρ_ S.dual).hom ≫ f ▷ S.dual ≫ ε_ S.dual S := by monoidal
+    _ = R ◁ (ρ_ S.dual).hom ≫ R ◁ transpose f ≫ ε_ R.dual R := by
+      rw [whiskerLeft_transpose_cap]
+    _ = _ := by monoidal
 
 /-! ## The dual of a type on `R*` -/
 
@@ -291,11 +308,6 @@ theorem dualType_ival {R : InterfaceProg Sym} {U U' : Set (𝟙_ (InterfaceProg 
 /-! ## `A** = A` -/
 
 omit [Infinite Sym] in
-/-- `R** = R`, in Paper III's `Prog`. -/
-theorem dual_dual (R : InterfaceProg Sym) : (R.dual.dual : InterfaceProg Sym) = R :=
-  Interface.dual_dual R
-
-omit [Infinite Sym] in
 theorem toSym_comp_eqToHom {R R' : InterfaceProg Sym} (h : R = R')
     (u : (empty : InterfaceProg Sym) ⟶ R) :
     toSym (Interface.place empty R' (Interface.disjoint_empty_left _)) (u ≫ eqToHom h) =
@@ -363,11 +375,41 @@ noncomputable def dualTypeFunctorIso : dualTypeFunctor q ≅ dualFunctor (slackP
   ((dualFunctor (slackParUnit q)).isoCopyObj (fun A => dualType q A.unop)
     fun A => linearHomDualIso A.unop).symm
 
+variable {q} in
+/-- **The dual on `R*` acts on maps as Paper III's dual** (Paper III at main 0e8f3800, the
+paragraph after Definition 4.1): a map `f : A ⟶ B` goes to `f : B* ⟶ A*`, the same series
+(`transpose`). -/
+theorem dualTypeFunctor_map_hom {A B : SlackType q} (f : A ⟶ B) :
+    ((dualTypeFunctor q).map f.op).hom = transpose f.hom := by
+  refine (congrArg (fun g => (ihomUnitIso B.interface).inv ≫ g ≫ (ihomUnitIso A.interface).hom)
+    (pre_app_hom f (slackParUnit q))).trans ?_
+  show (ihomUnitIso B.interface).inv ≫ (pre f.hom).app (𝟙_ (InterfaceProg Sym)) ≫
+    (ihomUnitIso A.interface).hom = transpose f.hom
+  rw [pre_app_unit]
+  simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
+
+/-- **`A** = A`, naturally** (Paper III at main 0e8f3800, the paragraph after Definition 4.1):
+the isomorphisms `A ≅ A**` on `R** = R` are natural, as `f** = f` (`transpose_transpose`). -/
+noncomputable def dualTypeInvolution :
+    𝟭 (SlackType q) ≅ (dualTypeFunctor q).rightOp ⋙ dualTypeFunctor q :=
+  NatIso.ofComponents dualTypeDualIso fun {A B} f => hom_ext (by
+    have h : ((dualTypeFunctor q).map ((dualTypeFunctor q).map f.op).op).hom =
+        transpose (transpose f.hom) :=
+      (dualTypeFunctor_map_hom _).trans (congrArg transpose (dualTypeFunctor_map_hom f))
+    change f.hom ≫ eqToHom (dual_dual B.interface).symm =
+      eqToHom (dual_dual A.interface).symm ≫
+        ((dualTypeFunctor q).map ((dualTypeFunctor q).map f.op).op).hom
+    rw [h]
+    exact (transpose_transpose f.hom).symm)
+
 /-- **Proposition 4.10(4) in Paper III's formulation** (Paper III at main 0e8f3800, LOG-037):
-slack types over the paper's `Prog` carry an involution `A ↦ A*`, with `A*` the dual on `R*`,
-and natural bijections between the maps `A ⊗ B ⟶ C*` and the maps `A ⟶ (B ⊗ C)*`. -/
+slack types over the paper's `Prog` carry the involution `A ↦ A*` of Definition 4.1, the dual on
+`R*` acting on maps as the same series, with `A** = A`, and natural bijections between the maps
+`A ⊗ B ⟶ C*` and the maps `A ⟶ (B ⊗ C)*`, moved from Barr's formulation along the unitor
+isomorphisms. -/
 noncomputable def slackInvolutiveDuality : InvolutiveDuality (SlackType q) :=
-  (involutiveDuality (isDualising_slackParUnit isDualising_unit)).ofIso (dualTypeFunctorIso q)
+  { (involutiveDuality (isDualising_slackParUnit isDualising_unit)).ofIso (dualTypeFunctorIso q)
+    with involution := dualTypeInvolution q }
 
 /-- The dual on `R*` of an interval type, as an interval type. -/
 noncomputable def dualIntervalType (A : IntervalType q) : IntervalType q :=
@@ -388,10 +430,39 @@ noncomputable def dualIntervalTypeFunctorIso : dualIntervalTypeFunctor q ≅
     (fun A => dualIntervalType q A.unop)
     fun A => ObjectProperty.isoMk _ (intervalHomDualIso A.unop.obj A.unop.property)).symm
 
+variable {q} in
+/-- The dual on `R*` of interval types acts on maps as the same series. -/
+theorem dualIntervalTypeFunctor_map_hom {A B : IntervalType q} (f : A ⟶ B) :
+    ((dualIntervalTypeFunctor q).map f.op).hom.hom = transpose f.hom.hom := by
+  refine (congrArg
+    (fun g => (ihomUnitIso B.obj.interface).inv ≫ g ≫ (ihomUnitIso A.obj.interface).hom)
+    (IntervalMonoidal.pre_app_hom_hom _ f
+      (⟨parUnit q, isTight_le_isInterval _ isTight_parUnit⟩ : IntervalType q))).trans ?_
+  show (ihomUnitIso B.obj.interface).inv ≫ (pre f.hom.hom).app (𝟙_ (InterfaceProg Sym)) ≫
+    (ihomUnitIso A.obj.interface).hom = transpose f.hom.hom
+  rw [pre_app_unit]
+  simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
+
+/-- `A** = A`, naturally, for interval types. -/
+noncomputable def dualIntervalTypeInvolution :
+    𝟭 (IntervalType q) ≅ (dualIntervalTypeFunctor q).rightOp ⋙ dualIntervalTypeFunctor q :=
+  NatIso.ofComponents (fun A => ObjectProperty.isoMk _ (dualTypeDualIso A.obj))
+    fun {A B} f => ObjectProperty.hom_ext _ (hom_ext (by
+      have h : ((dualIntervalTypeFunctor q).map
+          ((dualIntervalTypeFunctor q).map f.op).op).hom.hom = transpose (transpose f.hom.hom) :=
+        (dualIntervalTypeFunctor_map_hom _).trans
+          (congrArg transpose (dualIntervalTypeFunctor_map_hom f))
+      change f.hom.hom ≫ eqToHom (dual_dual B.obj.interface).symm =
+        eqToHom (dual_dual A.obj.interface).symm ≫
+          ((dualIntervalTypeFunctor q).map ((dualIntervalTypeFunctor q).map f.op).op).hom.hom
+      rw [h]
+      exact (transpose_transpose f.hom.hom).symm))
+
 /-- **Theorem 4.11(3) in Paper III's formulation, interval types** (Paper III at main 0e8f3800,
-LOG-038), with the dual on `R*`. -/
+LOG-038), with the involution `A ↦ A*` of Definition 4.1 and the dual on `R*`. -/
 noncomputable def intervalInvolutiveDuality : InvolutiveDuality (IntervalType q) :=
-  (involutiveDuality (starAutonomy q).2.1).ofIso (dualIntervalTypeFunctorIso q)
+  { (involutiveDuality (starAutonomy q).2.1).ofIso (dualIntervalTypeFunctorIso q)
+    with involution := dualIntervalTypeInvolution q }
 
 /-- The dual on `R*` of a tight type, as a tight type. -/
 noncomputable def dualTightType (A : TightType q) : TightType q :=
@@ -412,26 +483,60 @@ noncomputable def dualTightTypeFunctorIso : dualTightTypeFunctor q ≅
     fun A => ObjectProperty.isoMk _
       (intervalHomDualIso A.unop.obj (isTight_le_isInterval _ A.unop.property))).symm
 
-/-- **Theorem 4.11(3) in Paper III's formulation, tight types** (Paper III at main 0e8f3800,
-LOG-038), with the dual on `R*`. -/
-noncomputable def tightInvolutiveDuality : InvolutiveDuality (TightType q) :=
-  (involutiveDuality (starAutonomy q).2.2).ofIso (dualTightTypeFunctorIso q)
+variable {q} in
+/-- The dual on `R*` of tight types acts on maps as the same series. -/
+theorem dualTightTypeFunctor_map_hom {A B : TightType q} (f : A ⟶ B) :
+    ((dualTightTypeFunctor q).map f.op).hom.hom = transpose f.hom.hom := by
+  refine (congrArg
+    (fun g => (ihomUnitIso B.obj.interface).inv ≫ g ≫ (ihomUnitIso A.obj.interface).hom)
+    (IntervalMonoidal.pre_app_hom_hom _ f (⟨parUnit q, isTight_parUnit⟩ : TightType q))).trans ?_
+  show (ihomUnitIso B.obj.interface).inv ≫ (pre f.hom.hom).app (𝟙_ (InterfaceProg Sym)) ≫
+    (ihomUnitIso A.obj.interface).hom = transpose f.hom.hom
+  rw [pre_app_unit]
+  simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- **The dual on `R*`** (Paper III at main 0e8f3800, Definition 4.1(4), Theorem 4.3(3),
-Proposition 4.10(4), Theorem 4.11(3) and Corollary 4.12(1); LOG-028, LOG-030, LOG-037, LOG-038
-and LOG-039), for the paper's own `Prog` at every focus on its scalars: the dual
+/-- `A** = A`, naturally, for tight types. -/
+noncomputable def dualTightTypeInvolution :
+    𝟭 (TightType q) ≅ (dualTightTypeFunctor q).rightOp ⋙ dualTightTypeFunctor q :=
+  NatIso.ofComponents (fun A => ObjectProperty.isoMk _ (dualTypeDualIso A.obj))
+    fun {A B} f => ObjectProperty.hom_ext _ (hom_ext (by
+      have h : ((dualTightTypeFunctor q).map
+          ((dualTightTypeFunctor q).map f.op).op).hom.hom = transpose (transpose f.hom.hom) :=
+        (dualTightTypeFunctor_map_hom _).trans
+          (congrArg transpose (dualTightTypeFunctor_map_hom f))
+      change f.hom.hom ≫ eqToHom (dual_dual B.obj.interface).symm =
+        eqToHom (dual_dual A.obj.interface).symm ≫
+          ((dualTightTypeFunctor q).map ((dualTightTypeFunctor q).map f.op).op).hom.hom
+      rw [h]
+      exact (transpose_transpose f.hom.hom).symm))
+
+/-- **Theorem 4.11(3) in Paper III's formulation, tight types** (Paper III at main 0e8f3800,
+LOG-038), with the involution `A ↦ A*` of Definition 4.1 and the dual on `R*`. -/
+noncomputable def tightInvolutiveDuality : InvolutiveDuality (TightType q) :=
+  { (involutiveDuality (starAutonomy q).2.2).ofIso (dualTightTypeFunctorIso q)
+    with involution := dualTightTypeInvolution q }
+
+/-- **The dual on `R*`** (Paper III at main 0e8f3800, Definition 4.1(4) and the paragraph after
+it, Theorem 4.3(3), Proposition 4.10(4), Theorem 4.11(3) and Corollary 4.12(1); LOG-028, LOG-030,
+LOG-037, LOG-038 and LOG-039), for the paper's own `Prog` at every focus on its scalars: the dual
 `A* = (R*, X, U)` (`dualType`) has the interface `R*`, so the forgetful functor sends it to the
-dual interface; the unitor `R* ⊗ I ≅ R*` is an isomorphism of slack types from Lean's dual
-`A ⊸ ⊥s` to it, and from `clt(A ⊸ ⊥)` to it for an interval type `A`, whose points and tests are
-those of `Contraction.Logic.SlackType.starAutonomy` and
+dual interface; a morphism `f : R → S` is the morphism `f : S* → R*` with the same series; the
+unitor `R* ⊗ I ≅ R*` carries Lean's dual of a morphism to it, and is an isomorphism of slack types
+from Lean's dual `A ⊸ ⊥s` to `A*`, and from `clt(A ⊸ ⊥)` to `A*` for an interval type `A`, whose
+points and tests are those of `Contraction.Logic.SlackType.starAutonomy` and
 `Contraction.Logic.SlackType.intervalStarAutonomy`; the dual of an interval or tight type is one;
-`⟨U, U'⟩* = ⟨pol(U'), pol(U)⟩`; `A** = A` on `R** = R`; and Paper III's formulation of
-star-autonomy holds for the three kinds with the dual on `R*`. -/
+`⟨U, U'⟩* = ⟨pol(U'), pol(U)⟩`; `A** = A` on `R** = R`, with `f** = f`; and Paper III's
+formulation of star-autonomy holds for the three kinds with the involution `A ↦ A*`: the dual on
+`R*`, acting on maps as the same series, and `A** = A`. -/
 theorem dualType_comparison :
     (∀ A : SlackType q, (forget q).obj (dualType q A) = ((forget q).obj A).dual ∧
       (dualType q A).points = testPoint A.interface '' A.tests ∧
       (dualType q A).tests = pointTest A.interface '' A.points) ∧
+    (∀ (R S : InterfaceProg Sym) (h : Disjoint R.symbols S.symbols) (f : R ⟶ S),
+      (homEquiv S.dual R.dual h.symm (transpose f)).1 = (homEquiv R S h f).1) ∧
     (∀ R : InterfaceProg Sym, (ihomUnitIso R).hom = (ρ_ R.dual).hom) ∧
+    (∀ (R S : InterfaceProg Sym) (f : R ⟶ S), (pre f).app (𝟙_ (InterfaceProg Sym)) =
+      (ihomUnitIso S).hom ≫ transpose f ≫ (ihomUnitIso R).inv) ∧
     (∀ A : SlackType q, (linearHomDualIso A).hom.hom = (ihomUnitIso A.interface).hom ∧
       (∀ g : 𝟙_ (InterfaceProg Sym) ⟶ (ihom A.interface).obj (𝟙_ (InterfaceProg Sym)),
         g ≫ (ihomUnitIso A.interface).hom = testPoint A.interface (pointHom g)) ∧
@@ -448,13 +553,31 @@ theorem dualType_comparison :
           (image_mono (q.polar_anti h))) ∧
     (∀ A : SlackType q,
       (dualTypeDualIso A).hom.hom = eqToHom (dual_dual A.interface).symm) ∧
-    (slackInvolutiveDuality q).dual = dualTypeFunctor q ∧
-    (intervalInvolutiveDuality q).dual = dualIntervalTypeFunctor q ∧
-    (tightInvolutiveDuality q).dual = dualTightTypeFunctor q :=
-  ⟨fun _ => ⟨rfl, rfl, rfl⟩, ihomUnitIso_hom,
+    (∀ {R S : InterfaceProg Sym} (f : R ⟶ S),
+      eqToHom (dual_dual R).symm ≫ transpose (transpose f) = f ≫ eqToHom (dual_dual S).symm) ∧
+    ((slackInvolutiveDuality q).dual = dualTypeFunctor q ∧
+      (∀ {A B : SlackType q} (f : A ⟶ B),
+        ((dualTypeFunctor q).map f.op).hom = transpose f.hom) ∧
+      ∀ A : SlackType q, ((slackInvolutiveDuality q).involution.hom.app A).hom =
+        eqToHom (dual_dual A.interface).symm) ∧
+    ((intervalInvolutiveDuality q).dual = dualIntervalTypeFunctor q ∧
+      (∀ {A B : IntervalType q} (f : A ⟶ B),
+        ((dualIntervalTypeFunctor q).map f.op).hom.hom = transpose f.hom.hom) ∧
+      ∀ A : IntervalType q, ((intervalInvolutiveDuality q).involution.hom.app A).hom.hom =
+        eqToHom (dual_dual A.obj.interface).symm) ∧
+    ((tightInvolutiveDuality q).dual = dualTightTypeFunctor q ∧
+      (∀ {A B : TightType q} (f : A ⟶ B),
+        ((dualTightTypeFunctor q).map f.op).hom.hom = transpose f.hom.hom) ∧
+      ∀ A : TightType q, ((tightInvolutiveDuality q).involution.hom.app A).hom.hom =
+        eqToHom (dual_dual A.obj.interface).symm) :=
+  ⟨fun _ => ⟨rfl, rfl, rfl⟩, fun _ _ h f => homEquiv_transpose h f, ihomUnitIso_hom,
+    fun _ _ f => pre_app_unit f,
     fun A => ⟨rfl, comp_ihomUnitIso_hom A.interface, ihomUnitIso_hom_comp_pointTest A.interface⟩,
     fun _ _ => rfl, fun _ => isInterval_dualType_iff, fun _ => isTight_dualType_iff,
-    fun _ _ _ h hU => dualType_ival h hU, fun _ => rfl, rfl, rfl, rfl⟩
+    fun _ _ _ h hU => dualType_ival h hU, fun _ => rfl, fun f => transpose_transpose f,
+    ⟨rfl, fun f => dualTypeFunctor_map_hom f, fun _ => rfl⟩,
+    ⟨rfl, fun f => dualIntervalTypeFunctor_map_hom f, fun _ => rfl⟩,
+    ⟨rfl, fun f => dualTightTypeFunctor_map_hom f, fun _ => rfl⟩⟩
 
 end InterfaceProg
 
