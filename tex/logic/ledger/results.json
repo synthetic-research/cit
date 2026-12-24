@@ -16626,8 +16626,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s8-scope.tex",
-   "line": 273,
-   "end_line": 315,
+   "line": 274,
+   "end_line": 316,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",
