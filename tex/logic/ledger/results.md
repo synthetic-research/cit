@@ -2072,7 +2072,7 @@ of these series is the series of a linking.
 <a id="log-052"></a>
 
 - Label `thm:later`; [sections/s5-proofs.tex:306–328](../sections/s5-proofs.tex#L306); Section 5.1 (Uniform points).
-- Proofs: [sections/s5-proofs.tex:471–476](../sections/s5-proofs.tex#L471), [sections/s5-proofs.tex:2019–2039](../sections/s5-proofs.tex#L2019), [sections/s5-proofs.tex:2241–2294](../sections/s5-proofs.tex#L2241), [sections/s5-proofs.tex:2881–2885](../sections/s5-proofs.tex#L2881), [sections/app-proofs-proofs.tex:2160–2281](../sections/app-proofs-proofs.tex#L2160), [sections/app-proofs-proofs.tex:2349–2484](../sections/app-proofs-proofs.tex#L2349), [sections/app-proofs-proofs.tex:7541–7677](../sections/app-proofs-proofs.tex#L7541), [sections/app-proofs-proofs.tex:7703–7721](../sections/app-proofs-proofs.tex#L7703).
+- Proofs: [sections/s5-proofs.tex:471–476](../sections/s5-proofs.tex#L471), [sections/s5-proofs.tex:2019–2039](../sections/s5-proofs.tex#L2019), [sections/s5-proofs.tex:2241–2294](../sections/s5-proofs.tex#L2241), [sections/s5-proofs.tex:2881–2885](../sections/s5-proofs.tex#L2881), [sections/app-proofs-proofs.tex:2160–2281](../sections/app-proofs-proofs.tex#L2160), [sections/app-proofs-proofs.tex:2350–2485](../sections/app-proofs-proofs.tex#L2350), [sections/app-proofs-proofs.tex:7542–7678](../sections/app-proofs-proofs.tex#L7542), [sections/app-proofs-proofs.tex:7704–7722](../sections/app-proofs-proofs.tex#L7704).
 - Status: by hand, proof in the paper; also Lean, for the direction of (1) from mix nets only: for tight types, on the series at 1 in one set of symbols, for formulas with distinct leaves, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts and TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts; the converse of (1), and (2) to (6), are not in Lean, at main c907da17; and Lean, combinatorially, the facts (i) to (iii) on blocks and cycles of the proof of (1), which the trap of Lemma proofs:lem:shape (LOG-196) also uses, TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles, TranscendentalSyntax.ProofNets.CycleData.not_splits_par, TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits, TranscendentalSyntax.ProofNets.CycleData.eq_of_splits, TranscendentalSyntax.ProofNets.CycleData.straddles_union_left and TranscendentalSyntax.ProofNets.CycleData.straddles_union_right
 - Lean: [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L95), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L104), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L113), [`ProofNets.CycleData.eq_of_straddles`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L355), [`ProofNets.CycleData.not_splits_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L370), [`ProofNets.CycleData.not_straddles_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L448), [`ProofNets.CycleData.eq_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L471), [`ProofNets.CycleData.straddles_union_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L420), [`ProofNets.CycleData.straddles_union_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L433).
 - Cites: [Proposition 5.9](#log-053), [Theorem 5.10](#log-054), [Lemma 5.3](#log-048), [Lemma 2.3](#log-003), [Proposition 4.10](#log-037), [Theorem 4.11](#log-038), [Lemma 5.40](#log-059), [Proposition 5.43](#log-062), [Theorem 5.52](#log-066), [Lemma 2.14](#log-013), [Lemma 5.38](#log-057), [Proposition 3.11](#log-019), [Lemma 5.112](#log-071), [Fact 2.1](#log-001), [Corollary 5.115](#log-074).
@@ -2982,12 +2982,12 @@ is not the series of a linking.
 <a id="log-059"></a>
 
 - Label `lem:block-tests`; [sections/s5-proofs.tex:2215–2225](../sections/s5-proofs.tex#L2215); Section 5.7 (Slack types).
-- Proofs: [sections/app-proofs-proofs.tex:2331–2347](../sections/app-proofs-proofs.tex#L2331).
+- Proofs: [sections/app-proofs-proofs.tex:2331–2348](../sections/app-proofs-proofs.tex#L2331).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.38](#log-057), [Lemma 5.50](#log-610).
 - Cites sections: `proofs:app-closed-wire`, `sec:slack-proofs`.
 - Cited by: [Theorem 5.7](#log-052), [Remark 5.42](#log-061), [Lemma 5.51](#log-065), [Theorem 5.52](#log-066), [Proposition 5.54](#log-176), [Theorem 5.56](#log-067), [Theorem 5.111](#log-070).
-- Fingerprint `b928469d2a96fbfa`, proofs `4bcce709abad0aaf`.
+- Fingerprint `b928469d2a96fbfa`, proofs `f0ecf57e9066575b`.
 
 ```latex
 Let $u$ be a point of a formula $F$ in a unary interpretation, and $\tau^b$
@@ -3146,7 +3146,7 @@ restricted.
 <a id="log-062"></a>
 
 - Label `proofs:prop:wire`; [sections/s5-proofs.tex:2458–2481](../sections/s5-proofs.tex#L2458); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:2494–2547](../sections/app-proofs-proofs.tex#L2494).
+- Proofs: [sections/app-proofs-proofs.tex:2495–2548](../sections/app-proofs-proofs.tex#L2495).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.38](#log-057), [Lemma 2.14](#log-013), [Theorem 5.5](#log-050), [Proposition 5.4](#log-049).
 - Cited by: [Theorem 5.7](#log-052), [Corollary 5.44](#log-199), [Theorem 5.45](#log-173), [Proposition 5.54](#log-176), [Theorem 5.56](#log-067), [Corollary 5.59](#log-178), [Proposition 5.69](#log-200), [Theorem 5.116](#log-145).
@@ -3182,7 +3182,7 @@ For $0 < l, m \le 1$ and a ground term $c$, let
 <a id="log-199"></a>
 
 - Label `proofs:cor:pow-closure`; [sections/s5-proofs.tex:2499–2504](../sections/s5-proofs.tex#L2499); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:2549–2595](../sections/app-proofs-proofs.tex#L2549).
+- Proofs: [sections/app-proofs-proofs.tex:2550–2596](../sections/app-proofs-proofs.tex#L2550).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.43](#log-062), [Lemma 5.38](#log-057).
 - Fingerprint `12287adef59488d6`, proofs `a793c77b07562e9a`.
@@ -3199,7 +3199,7 @@ of the proof net of $D^* \tm D$.
 <a id="log-173"></a>
 
 - Label `proofs:thm:weight-foci`; [sections/s5-proofs.tex:2542–2555](../sections/s5-proofs.tex#L2542); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:2597–2719](../sections/app-proofs-proofs.tex#L2597).
+- Proofs: [sections/app-proofs-proofs.tex:2598–2720](../sections/app-proofs-proofs.tex#L2598).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.14](#log-013), [Proposition 5.43](#log-062), [Lemma 5.38](#log-057).
 - Fingerprint `d044205b5e4774a5`, proofs `4a170e8e05ec7b5f`.
@@ -3224,7 +3224,7 @@ $\theta \in (0, 1)$.
 <a id="log-189"></a>
 
 - Label `proofs:thm:wire-gapped`; [sections/s5-proofs.tex:2583–2592](../sections/s5-proofs.tex#L2583); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3405–3470](../sections/app-proofs-proofs.tex#L3405).
+- Proofs: [sections/app-proofs-proofs.tex:3406–3471](../sections/app-proofs-proofs.tex#L3406).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.52](#log-066), [Proposition 5.58](#log-069), [Lemma 5.38](#log-057), [Lemma 5.3](#log-048), [Proposition 5.4](#log-049).
 - Cited by: [Proposition 5.64](#log-191).
@@ -3246,7 +3246,7 @@ and the wire is closed (Theorem~\ref{thm:closed-wire}).
 <a id="log-174"></a>
 
 - Label `proofs:prop:open-wire`; [sections/s5-proofs.tex:2618–2634](../sections/s5-proofs.tex#L2618); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:2721–2785](../sections/app-proofs-proofs.tex#L2721).
+- Proofs: [sections/app-proofs-proofs.tex:2722–2786](../sections/app-proofs-proofs.tex#L2722).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Lemma 5.38](#log-057), [Theorem 5.52](#log-066).
 - Cited by: [Corollary 5.59](#log-178).
@@ -3302,7 +3302,7 @@ of caps is solvable and marks no cap.
 <a id="log-064"></a>
 
 - Label `proofs:lem:cut-out`; [sections/s5-proofs.tex:2704–2719](../sections/s5-proofs.tex#L2704); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:2787–2900](../sections/app-proofs-proofs.tex#L2787).
+- Proofs: [sections/app-proofs-proofs.tex:2788–2901](../sections/app-proofs-proofs.tex#L2788).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.38](#log-057), [Lemma 5.48](#log-063), [Lemma 2.3](#log-003).
 - Cited by: [Lemma 5.51](#log-065), [Theorem 5.52](#log-066), [Proposition 5.53](#log-175), [Theorem 5.56](#log-067).
@@ -3330,8 +3330,8 @@ $\{\sy a_i\}$.
 <a id="log-610"></a>
 
 - Label `lem:leaf-part-blocks`; [sections/s5-proofs.tex:2770–2789](../sections/s5-proofs.tex#L2770); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:2902–2964](../sections/app-proofs-proofs.tex#L2902).
-- Status: by hand, proof in the paper; also Lean, (1) and (2), only in the scope recorded for Lemma proofs:lem:rec-blocks: on the series at 1 in one set of symbols, not for the types of Prog, for formulas with distinct leaves, at any focus, for any record map and any leaf parts with (L1) and (L2), Contraction.AtOne.blockTests_mem_tests, Contraction.AtOne.execution_mem_block and Contraction.AtOne.execution_mem_tensor; no instance for slack or interval types (Lemmas lem:block-tests and lem:closed-block-tests) is stated, at main 01d262a2
+- Proofs: [sections/app-proofs-proofs.tex:2903–2965](../sections/app-proofs-proofs.tex#L2903).
+- Status: by hand, proof in the paper; also Lean, (1) and (2), for tight types only, in the scope recorded for Lemma proofs:lem:rec-blocks: on the series at 1 in one set of symbols, not for the types of Prog, for formulas with distinct leaves, at any focus, for any record map and any leaf parts with (L1) and (L2), Contraction.AtOne.blockTests_mem_tests, Contraction.AtOne.execution_mem_block and Contraction.AtOne.execution_mem_tensor; no instance for slack or interval types (Lemmas lem:block-tests and lem:closed-block-tests) is stated, at main 01d262a2
 - Lean: [`Contraction.AtOne.blockTests_mem_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1086), [`Contraction.AtOne.execution_mem_block`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1094), [`Contraction.AtOne.execution_mem_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1104).
 - Cites: [Proposition 3.11](#log-019), [Lemma 3.10](#log-018), [Lemma 2.6](#log-006), [Definition 4.9](#log-036).
 - Cited by: [Lemma 5.40](#log-059), [Lemma 5.51](#log-065), [Lemma 5.123](#log-153).
@@ -3363,7 +3363,7 @@ Then, for any shifts of the blocks:
 <a id="log-065"></a>
 
 - Label `lem:closed-block-tests`; [sections/s5-proofs.tex:2806–2825](../sections/s5-proofs.tex#L2806); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:2966–2982](../sections/app-proofs-proofs.tex#L2966).
+- Proofs: [sections/app-proofs-proofs.tex:2967–2983](../sections/app-proofs-proofs.tex#L2967).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.7](#log-052), [Lemma 5.40](#log-059), [Lemma 5.50](#log-610), [Lemma 5.49](#log-064).
 - Cites sections: `proofs:app-slack`.
@@ -3396,7 +3396,7 @@ interpretation with the connectives of \intv\ types.
 <a id="log-066"></a>
 
 - Label `thm:closed-wire`; [sections/s5-proofs.tex:2837–2856](../sections/s5-proofs.tex#L2837); Section 5.8 (The closed wire).
-- Proofs: [sections/s5-proofs.tex:2859–2866](../sections/s5-proofs.tex#L2859), [sections/app-proofs-proofs.tex:2984–3009](../sections/app-proofs-proofs.tex#L2984).
+- Proofs: [sections/s5-proofs.tex:2859–2866](../sections/s5-proofs.tex#L2859), [sections/app-proofs-proofs.tex:2985–3010](../sections/app-proofs-proofs.tex#L2985).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.41](#log-060), [Proposition 5.2](#log-047), [Lemma 5.49](#log-064), [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Lemma 5.40](#log-059), [Lemma 5.51](#log-065), [Definition 4.9](#log-036), [Theorem 4.11](#log-038).
 - Cites sections: `proofs:app-slack`.
@@ -3429,7 +3429,7 @@ implies~(iii), and (ii) and~(v) are equivalent.
 <a id="log-175"></a>
 
 - Label `proofs:prop:one-symbol`; [sections/s5-proofs.tex:2908–2934](../sections/s5-proofs.tex#L2908); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3011–3117](../sections/app-proofs-proofs.tex#L3011).
+- Proofs: [sections/app-proofs-proofs.tex:3012–3118](../sections/app-proofs-proofs.tex#L3012).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.49](#log-064), [Lemma 5.38](#log-057), [Lemma 2.14](#log-013), [Theorem 6.9](#log-083).
 - Cited by: [Proposition 5.54](#log-176).
@@ -3468,7 +3468,7 @@ At $\Fe$, on the points of $\{\sy a\}$ with the sign $+$:
 <a id="log-176"></a>
 
 - Label `proofs:prop:free-bases`; [sections/s5-proofs.tex:2978–3002](../sections/s5-proofs.tex#L2978); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3119–3347](../sections/app-proofs-proofs.tex#L3119).
+- Proofs: [sections/app-proofs-proofs.tex:3120–3348](../sections/app-proofs-proofs.tex#L3120).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.53](#log-175), [Lemma 2.3](#log-003), [Proposition 5.43](#log-062), [Theorem 5.7](#log-052), [Lemma 5.51](#log-065), [Lemma 5.40](#log-059), [Definition 4.9](#log-036).
 - Cites sections: `proofs:app-slack`.
@@ -3536,7 +3536,7 @@ $\emptyconf + s$.
 <a id="log-067"></a>
 
 - Label `proofs:thm:plain-free`; [sections/s5-proofs.tex:3054–3062](../sections/s5-proofs.tex#L3054); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3349–3403](../sections/app-proofs-proofs.tex#L3349).
+- Proofs: [sections/app-proofs-proofs.tex:3350–3404](../sections/app-proofs-proofs.tex#L3350).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.43](#log-062), [Lemma 5.49](#log-064), [Theorem 5.7](#log-052), [Lemma 5.51](#log-065), [Lemma 5.40](#log-059), [Theorem 4.11](#log-038), [Proposition 5.2](#log-047), [Lemma 5.3](#log-048).
 - Cited by: [Corollary 5.57](#log-068).
@@ -3575,7 +3575,7 @@ $\Fe$ (Corollary~\ref{cor:compare}(2)), $\zs$ is a uniform point of $D^*
 <a id="log-069"></a>
 
 - Label `proofs:prop:q-plus`; [sections/s5-proofs.tex:3113–3118](../sections/s5-proofs.tex#L3113); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3472–3547](../sections/app-proofs-proofs.tex#L3472).
+- Proofs: [sections/app-proofs-proofs.tex:3473–3548](../sections/app-proofs-proofs.tex#L3473).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Lemma 5.38](#log-057), [Lemma 2.14](#log-013), [Lemma 5.3](#log-048), [Theorem 5.52](#log-066).
 - Cited by: [Theorem 5.46](#log-189), [Corollary 5.59](#log-178), [Proposition 5.64](#log-191).
@@ -3622,7 +3622,7 @@ its proof nets.
 <a id="log-185"></a>
 
 - Label `proofs:thm:d-uniform`; [sections/s5-proofs.tex:3220–3232](../sections/s5-proofs.tex#L3220); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3549–3572](../sections/app-proofs-proofs.tex#L3549).
+- Proofs: [sections/app-proofs-proofs.tex:3550–3573](../sections/app-proofs-proofs.tex#L3550).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Lemma 5.95](#log-196), [Lemma 5.17](#log-183).
 - Cited by: [Corollary 5.61](#log-180), [Remark 5.62](#log-186), [Theorem 5.66](#log-193), [Corollary 5.97](#log-195).
@@ -3674,7 +3674,7 @@ Consider \tgt\ types.
 <a id="log-186"></a>
 
 - Label `proofs:rem:family-foci`; [sections/s5-proofs.tex:3297–3326](../sections/s5-proofs.tex#L3297); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3574–3641](../sections/app-proofs-proofs.tex#L3574).
+- Proofs: [sections/app-proofs-proofs.tex:3575–3642](../sections/app-proofs-proofs.tex#L3575).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.60](#log-185).
 - Fingerprint `a8a5c7b03c8b6eb1`, proofs `cdd42c360fe6cdec`.
@@ -3715,7 +3715,7 @@ Let $\foc$ isolate $\emptyconf$, unless stated otherwise.
 <a id="log-190"></a>
 
 - Label `proofs:thm:scalar-points`; [sections/s5-proofs.tex:3344–3379](../sections/s5-proofs.tex#L3344); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3643–3747](../sections/app-proofs-proofs.tex#L3643).
+- Proofs: [sections/app-proofs-proofs.tex:3644–3748](../sections/app-proofs-proofs.tex#L3644).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.12](#log-055), [Lemma 2.14](#log-013), [Remark 5.11](#log-187), [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Proposition 5.14](#log-182), [Lemma 5.38](#log-057).
 - Cites sections: `sec:every-formula`.
@@ -3764,7 +3764,7 @@ Consider \tgt\ types.
 <a id="log-191"></a>
 
 - Label `proofs:prop:ge-sw`; [sections/s5-proofs.tex:3405–3419](../sections/s5-proofs.tex#L3405); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3749–3800](../sections/app-proofs-proofs.tex#L3749).
+- Proofs: [sections/app-proofs-proofs.tex:3750–3801](../sections/app-proofs-proofs.tex#L3750).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.59](#log-178), [Remark 5.11](#log-187), [Theorem 5.63](#log-190), [Proposition 5.58](#log-069), [Theorem 5.46](#log-189), [Proposition 5.22](#log-172).
 - Cited by: [Theorem 5.66](#log-193), [Proposition 5.69](#log-200).
@@ -3791,7 +3791,7 @@ Consider \tgt\ types.
 <a id="log-192"></a>
 
 - Label `proofs:prop:register-design`; [sections/s5-proofs.tex:3450–3457](../sections/s5-proofs.tex#L3450); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3802–3975](../sections/app-proofs-proofs.tex#L3802).
+- Proofs: [sections/app-proofs-proofs.tex:3803–3976](../sections/app-proofs-proofs.tex#L3803).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.38](#log-057), [Lemma 2.14](#log-013), [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Proposition 5.14](#log-182), [Lemma 5.12](#log-055), [Lemma 5.17](#log-183), [Lemma 5.93](#log-197).
 - Cites sections: `sec:every-formula`, `proofs:app-every-formula`.
@@ -3812,7 +3812,7 @@ a gain from some level (Section~\ref{sec:every-formula}).
 <a id="log-193"></a>
 
 - Label `proofs:thm:gain`; [sections/s5-proofs.tex:3535–3576](../sections/s5-proofs.tex#L3535); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:3977–4313](../sections/app-proofs-proofs.tex#L3977).
+- Proofs: [sections/app-proofs-proofs.tex:3978–4314](../sections/app-proofs-proofs.tex#L3978).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.95](#log-196), [Theorem 5.60](#log-185), [Proposition 5.65](#log-192), [Remark 5.11](#log-187), [Theorem 5.63](#log-190), [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Proposition 5.14](#log-182), [Lemma 5.38](#log-057), [Lemma 5.3](#log-048), [Proposition 5.64](#log-191).
 - Cites sections: `sec:every-formula`.
@@ -3867,7 +3867,7 @@ by~(4), at $\foc_{[1, \infty)}$, at $\foc^T_{\sy e}$ for $T = (\frac12,
 <a id="log-256"></a>
 
 - Label `proofs:lem:composites`; [sections/s5-proofs.tex:3625–3645](../sections/s5-proofs.tex#L3625); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:4315–4368](../sections/app-proofs-proofs.tex#L4315).
+- Proofs: [sections/app-proofs-proofs.tex:4316–4369](../sections/app-proofs-proofs.tex#L4316).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.12](#log-055).
 - Cited by: [Corollary 5.68](#log-257).
@@ -3919,7 +3919,7 @@ point has $\lambda_j(c) \ge 1$.
 <a id="log-200"></a>
 
 - Label `proofs:prop:five-conditions`; [sections/s5-proofs.tex:3700–3721](../sections/s5-proofs.tex#L3700); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:4370–4585](../sections/app-proofs-proofs.tex#L4370).
+- Proofs: [sections/app-proofs-proofs.tex:4371–4586](../sections/app-proofs-proofs.tex#L4371).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.43](#log-062), [Lemma 5.38](#log-057), [Lemma 2.14](#log-013), [Proposition 5.64](#log-191), [Proposition 3.17](#log-025), [Proposition 5.22](#log-172), [Theorem 5.63](#log-190), [Remark 5.11](#log-187), [Theorem 5.10](#log-054), [Lemma 3.10](#log-018), [Lemma 5.12](#log-055), [Theorem 5.66](#log-193), [Lemma 5.87](#log-259).
 - Cited by: [Proposition 5.85](#log-241), [Remark 5.89](#log-326).
@@ -3953,7 +3953,7 @@ Consider \tgt\ types.
 <a id="log-233"></a>
 
 - Label `proofs:thm:diagonal-classes`; [sections/s5-proofs.tex:3804–3809](../sections/s5-proofs.tex#L3804); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:4587–4773](../sections/app-proofs-proofs.tex#L4587).
+- Proofs: [sections/app-proofs-proofs.tex:4588–4774](../sections/app-proofs-proofs.tex#L4588).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.18](#log-230), [Theorem 5.10](#log-054), [Lemma 2.14](#log-013), [Lemma 5.19](#log-231), [Lemma 5.38](#log-057), [Lemma 2.3](#log-003).
 - Cited by: [Lemma 5.72](#log-611), [Theorem 5.73](#log-258).
@@ -3971,7 +3971,7 @@ is not $E_1$ is $(c, d)$-diagonal.
 <a id="log-234"></a>
 
 - Label `proofs:lem:wires`; [sections/s5-proofs.tex:3829–3850](../sections/s5-proofs.tex#L3829); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:4775–4820](../sections/app-proofs-proofs.tex#L4775).
+- Proofs: [sections/app-proofs-proofs.tex:4776–4821](../sections/app-proofs-proofs.tex#L4776).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 5.72](#log-611), [Theorem 5.73](#log-258), [Proposition 5.80](#log-329), [Proposition 5.85](#log-241).
 - Fingerprint `89975df4522f0a80`, proofs `2be5a5f69465f8c0`.
@@ -4004,7 +4004,7 @@ d)$-diagonal, and $0$ otherwise.
 <a id="log-611"></a>
 
 - Label `proofs:lem:one-term-registers`; [sections/s5-proofs.tex:3871–3918](../sections/s5-proofs.tex#L3871); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:4822–4973](../sections/app-proofs-proofs.tex#L4822).
+- Proofs: [sections/app-proofs-proofs.tex:4823–4974](../sections/app-proofs-proofs.tex#L4823).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Proposition 5.65](#log-192), [Lemma 2.14](#log-013), [Lemma 5.38](#log-057), [Theorem 5.10](#log-054), [Theorem 5.70](#log-233), [Lemma 5.71](#log-234), [Lemma 5.12](#log-055).
 - Cited by: [Theorem 5.73](#log-258), [Theorem 5.75](#log-323), [Remark 5.77](#log-236), [Proposition 5.78](#log-327), [Proposition 5.79](#log-328), [Proposition 5.80](#log-329).
@@ -4064,7 +4064,7 @@ empty, and consider \tgt\ types.
 <a id="log-258"></a>
 
 - Label `proofs:thm:one-term-gap`; [sections/s5-proofs.tex:3933–3947](../sections/s5-proofs.tex#L3933); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:4975–5038](../sections/app-proofs-proofs.tex#L4975).
+- Proofs: [sections/app-proofs-proofs.tex:4976–5039](../sections/app-proofs-proofs.tex#L4976).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.72](#log-611), [Theorem 5.66](#log-193), [Lemma 5.81](#log-237), [Lemma 5.3](#log-048), [Theorem 5.70](#log-233), [Lemma 5.71](#log-234).
 - Cited by: [Corollary 5.74](#log-235), [Theorem 5.75](#log-323), [Corollary 5.76](#log-324), [Proposition 5.80](#log-329).
@@ -4091,7 +4091,7 @@ S_\foc(E_1)$.
 <a id="log-235"></a>
 
 - Label `proofs:cor:one-term`; [sections/s5-proofs.tex:3950–3964](../sections/s5-proofs.tex#L3950); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5040–5050](../sections/app-proofs-proofs.tex#L5040).
+- Proofs: [sections/app-proofs-proofs.tex:5041–5051](../sections/app-proofs-proofs.tex#L5041).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.73](#log-258).
 - Fingerprint `23f003137ba33e91`, proofs `602a482318ae1754`.
@@ -4117,7 +4117,7 @@ $h = 1$, and at $\foc_{T, h}$.
 <a id="log-323"></a>
 
 - Label `proofs:thm:one-term-anchor`; [sections/s5-proofs.tex:3997–4003](../sections/s5-proofs.tex#L3997); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5052–5129](../sections/app-proofs-proofs.tex#L5052).
+- Proofs: [sections/app-proofs-proofs.tex:5053–5130](../sections/app-proofs-proofs.tex#L5053).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.73](#log-258), [Lemma 5.72](#log-611), [Theorem 5.66](#log-193), [Lemma 5.81](#log-237).
 - Cited by: [Corollary 5.76](#log-324), [Proposition 5.80](#log-329).
@@ -4136,7 +4136,7 @@ $\foc$ accepts $\zs$, these series for $\rho = 0$ as well.
 <a id="log-324"></a>
 
 - Label `proofs:cor:gap-or-anchor`; [sections/s5-proofs.tex:4006–4013](../sections/s5-proofs.tex#L4006); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5131–5137](../sections/app-proofs-proofs.tex#L5131).
+- Proofs: [sections/app-proofs-proofs.tex:5132–5138](../sections/app-proofs-proofs.tex#L5132).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.73](#log-258), [Theorem 5.75](#log-323).
 - Fingerprint `94976a7d21afed92`, proofs `0ddafc9bb0283a95`.
@@ -4155,7 +4155,7 @@ and has no gap, these series for $\rho = 0$ as well.
 <a id="log-236"></a>
 
 - Label `proofs:rem:one-term-foci`; [sections/s5-proofs.tex:4035–4062](../sections/s5-proofs.tex#L4035); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5139–5202](../sections/app-proofs-proofs.tex#L5139).
+- Proofs: [sections/app-proofs-proofs.tex:5140–5203](../sections/app-proofs-proofs.tex#L5140).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.20](#log-232), [Remark 5.11](#log-187), [Theorem 5.63](#log-190), [Lemma 5.72](#log-611).
 - Fingerprint `9591f56c9ed56e23`, proofs `0429430b2ea63465`.
@@ -4194,7 +4194,7 @@ and has no gap, these series for $\rho = 0$ as well.
 <a id="log-327"></a>
 
 - Label `proofs:prop:one-term-products`; [sections/s5-proofs.tex:4087–4105](../sections/s5-proofs.tex#L4087); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5204–5230](../sections/app-proofs-proofs.tex#L5204).
+- Proofs: [sections/app-proofs-proofs.tex:5205–5231](../sections/app-proofs-proofs.tex#L5205).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.72](#log-611), [Lemma 5.87](#log-259), [Lemma 5.81](#log-237).
 - Cited by: [Proposition 5.80](#log-329).
@@ -4225,7 +4225,7 @@ that is a sum of clauses $w_j(s)$, and let $b_1 \ne b_2$ be ground terms.
 <a id="log-328"></a>
 
 - Label `proofs:prop:one-term-sufficient`; [sections/s5-proofs.tex:4116–4128](../sections/s5-proofs.tex#L4116); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5232–5246](../sections/app-proofs-proofs.tex#L5232).
+- Proofs: [sections/app-proofs-proofs.tex:5233–5247](../sections/app-proofs-proofs.tex#L5233).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.72](#log-611).
 - Cited by: [Proposition 5.80](#log-329).
@@ -4250,7 +4250,7 @@ types.
 <a id="log-329"></a>
 
 - Label `proofs:prop:focus-hb`; [sections/s5-proofs.tex:4145–4169](../sections/s5-proofs.tex#L4145); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5248–5397](../sections/app-proofs-proofs.tex#L5248).
+- Proofs: [sections/app-proofs-proofs.tex:5249–5398](../sections/app-proofs-proofs.tex#L5249).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.73](#log-258), [Lemma 5.72](#log-611), [Proposition 5.78](#log-327), [Theorem 5.66](#log-193), [Proposition 5.79](#log-328), [Theorem 5.75](#log-323), [Lemma 5.81](#log-237), [Lemma 2.14](#log-013), [Lemma 5.38](#log-057), [Lemma 5.71](#log-234).
 - Fingerprint `c01abc369d4cd25f`, proofs `8118ca2dfb11900b`.
@@ -4286,7 +4286,7 @@ neither a gap nor an anchor, and it rejects $\zs$. Consider \tgt\ types.
 <a id="log-237"></a>
 
 - Label `proofs:lem:symmetries`; [sections/s5-proofs.tex:4205–4211](../sections/s5-proofs.tex#L4205); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5399–5449](../sections/app-proofs-proofs.tex#L5399).
+- Proofs: [sections/app-proofs-proofs.tex:5400–5450](../sections/app-proofs-proofs.tex#L5400).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Lemma 5.12](#log-055).
 - Cited by: [Theorem 5.73](#log-258), [Theorem 5.75](#log-323), [Proposition 5.78](#log-327), [Proposition 5.80](#log-329), [Lemma 5.82](#log-238), [Proposition 5.90](#log-321).
@@ -4305,7 +4305,7 @@ with $\lambda_j = 0$.
 <a id="log-238"></a>
 
 - Label `proofs:lem:leaves-without-wires`; [sections/s5-proofs.tex:4221–4235](../sections/s5-proofs.tex#L4221); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5451–5489](../sections/app-proofs-proofs.tex#L5451).
+- Proofs: [sections/app-proofs-proofs.tex:5452–5490](../sections/app-proofs-proofs.tex#L5452).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Lemma 5.81](#log-237), [Lemma 2.14](#log-013), [Theorem 5.63](#log-190).
 - Cited by: [Corollary 5.83](#log-239), [Corollary 5.84](#log-240), [Corollary 5.88](#log-320).
@@ -4332,7 +4332,7 @@ point of $D^* \tm D$ and $j$ a leaf of $D$.
 <a id="log-239"></a>
 
 - Label `proofs:cor:wires-every-leaf`; [sections/s5-proofs.tex:4238–4242](../sections/s5-proofs.tex#L4238); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5491–5506](../sections/app-proofs-proofs.tex#L5491).
+- Proofs: [sections/app-proofs-proofs.tex:5492–5507](../sections/app-proofs-proofs.tex#L5492).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Lemma 5.82](#log-238).
 - Fingerprint `ca6d5d7aee3842cc`, proofs `ae0651ebcdeb2384`.
@@ -4348,7 +4348,7 @@ at every leaf $j$.
 <a id="log-240"></a>
 
 - Label `proofs:cor:ground-designs`; [sections/s5-proofs.tex:4252–4260](../sections/s5-proofs.tex#L4252); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5491–5506](../sections/app-proofs-proofs.tex#L5491).
+- Proofs: [sections/app-proofs-proofs.tex:5492–5507](../sections/app-proofs-proofs.tex#L5492).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Lemma 5.82](#log-238).
 - Cited by: [Remark 5.86](#log-242), [Corollary 5.88](#log-320), [Remark 5.89](#log-326), [Theorem 5.91](#log-322).
@@ -4369,7 +4369,7 @@ $D^* \tm D$ for \tgt\ types.
 <a id="log-241"></a>
 
 - Label `proofs:prop:scale-points`; [sections/s5-proofs.tex:4275–4285](../sections/s5-proofs.tex#L4275); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5508–5568](../sections/app-proofs-proofs.tex#L5508).
+- Proofs: [sections/app-proofs-proofs.tex:5509–5569](../sections/app-proofs-proofs.tex#L5509).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Theorem 5.10](#log-054), [Lemma 5.71](#log-234), [Lemma 5.12](#log-055), [Proposition 5.69](#log-200), [Remark 5.11](#log-187).
 - Fingerprint `5a09fb1294c5a841`, proofs `4836c86aa146fedf`.
@@ -4391,7 +4391,7 @@ number $\theta$.
 <a id="log-242"></a>
 
 - Label `proofs:rem:counting-focus`; [sections/s5-proofs.tex:4307–4319](../sections/s5-proofs.tex#L4307); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5570–5610](../sections/app-proofs-proofs.tex#L5570).
+- Proofs: [sections/app-proofs-proofs.tex:5571–5611](../sections/app-proofs-proofs.tex#L5571).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Corollary 5.84](#log-240), [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Theorem 5.63](#log-190).
 - Fingerprint `b71143aa524b93e8`, proofs `0f26815badd3c7cd`.
@@ -4415,7 +4415,7 @@ Corollary~\ref{proofs:cor:ground-designs}.
 <a id="log-259"></a>
 
 - Label `proofs:lem:levelled-register`; [sections/s5-proofs.tex:4336–4346](../sections/s5-proofs.tex#L4336); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5612–5682](../sections/app-proofs-proofs.tex#L5612).
+- Proofs: [sections/app-proofs-proofs.tex:5613–5683](../sections/app-proofs-proofs.tex#L5613).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Proposition 5.65](#log-192), [Lemma 5.38](#log-057).
 - Cited by: [Proposition 5.69](#log-200), [Proposition 5.78](#log-327), [Corollary 5.88](#log-320), [Theorem 5.91](#log-322), [Proposition 5.92](#log-325).
@@ -4457,7 +4457,7 @@ point of $D^* \tm D$ for \tgt\ types.
 <a id="log-326"></a>
 
 - Label `proofs:rem:levelled-zs`; [sections/s5-proofs.tex:4381–4389](../sections/s5-proofs.tex#L4381); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5684–5707](../sections/app-proofs-proofs.tex#L5684).
+- Proofs: [sections/app-proofs-proofs.tex:5685–5708](../sections/app-proofs-proofs.tex#L5685).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.88](#log-320), [Theorem 5.66](#log-193), [Proposition 5.69](#log-200), [Corollary 5.84](#log-240).
 - Fingerprint `5962f9d17bce4c7e`, proofs `a50ec14e252c34df`.
@@ -4477,7 +4477,7 @@ there, by Proposition~\ref{proofs:prop:five-conditions}(1).
 <a id="log-321"></a>
 
 - Label `proofs:prop:levelled-gap`; [sections/s5-proofs.tex:4394–4400](../sections/s5-proofs.tex#L4394); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5709–5744](../sections/app-proofs-proofs.tex#L5709).
+- Proofs: [sections/app-proofs-proofs.tex:5710–5745](../sections/app-proofs-proofs.tex#L5710).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Theorem 5.63](#log-190), [Lemma 5.81](#log-237), [Corollary 5.68](#log-257).
 - Cited by: [Theorem 5.91](#log-322).
@@ -4496,7 +4496,7 @@ types.
 <a id="log-322"></a>
 
 - Label `proofs:thm:focus-lv`; [sections/s5-proofs.tex:4421–4434](../sections/s5-proofs.tex#L4421); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5746–5821](../sections/app-proofs-proofs.tex#L5746).
+- Proofs: [sections/app-proofs-proofs.tex:5747–5822](../sections/app-proofs-proofs.tex#L5747).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Corollary 5.88](#log-320), [Corollary 5.84](#log-240), [Proposition 5.90](#log-321), [Theorem 5.63](#log-190), [Lemma 5.87](#log-259).
 - Cited by: [Proposition 5.92](#log-325).
@@ -4522,7 +4522,7 @@ Proposition~\ref{proofs:prop:levelled-gap}, applies.
 <a id="log-325"></a>
 
 - Label `proofs:prop:levelled-undecided`; [sections/s5-proofs.tex:4450–4458](../sections/s5-proofs.tex#L4450); Section 5.8 (The closed wire).
-- Proofs: [sections/app-proofs-proofs.tex:5823–5887](../sections/app-proofs-proofs.tex#L5823).
+- Proofs: [sections/app-proofs-proofs.tex:5824–5888](../sections/app-proofs-proofs.tex#L5824).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Theorem 5.91](#log-322), [Lemma 5.87](#log-259), [Lemma 5.38](#log-057).
 - Fingerprint `eaf64a59db84dc3c`, proofs `dfb76a5e8fb2b560`.
@@ -4542,7 +4542,7 @@ $D^* \tm D$ for \tgt\ types.
 <a id="log-197"></a>
 
 - Label `proofs:lem:registers`; [sections/s5-proofs.tex:4648–4664](../sections/s5-proofs.tex#L4648); Section 5.9 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:5901–6302](../sections/app-proofs-proofs.tex#L5901).
+- Proofs: [sections/app-proofs-proofs.tex:5902–6303](../sections/app-proofs-proofs.tex#L5902).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.38](#log-057).
 - Cites sections: `sec:every-formula`.
@@ -4572,7 +4572,7 @@ a proof of $G$ that uses the mix rule $m$ times.
 <a id="log-252"></a>
 
 - Label `proofs:rem:fixed-locks`; [sections/s5-proofs.tex:4701–4724](../sections/s5-proofs.tex#L4701); Section 5.9 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:6304–6365](../sections/app-proofs-proofs.tex#L6304).
+- Proofs: [sections/app-proofs-proofs.tex:6305–6366](../sections/app-proofs-proofs.tex#L6305).
 - Status: by hand, proof in the paper
 - Fingerprint `e72242cf892edb54`, proofs `dc14bb9cf3932051`.
 
@@ -4606,7 +4606,7 @@ sets $Y_b$.
 <a id="log-196"></a>
 
 - Label `proofs:lem:shape`; [sections/s5-proofs.tex:4733–4749](../sections/s5-proofs.tex#L4733); Section 5.9 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:6367–6675](../sections/app-proofs-proofs.tex#L6367).
+- Proofs: [sections/app-proofs-proofs.tex:6368–6676](../sections/app-proofs-proofs.tex#L6368).
 - Status: by hand, proof in the paper; the trap of the proof of case (1), for any shift system, read in one set of symbols over every model of the rules Contraction.UniformPoints.OneSetExecution, with the step at each n_i taken as a hypothesis on the tests delta^i (Contraction.UniformPoints.Trap.MeetsSafePoints), is Lean: Contraction.UniformPoints.Trap.shiftable_test; so is Step 0 at a par and at a tensor, Contraction.UniformPoints.Shiftable.par and Contraction.UniformPoints.Shiftable.tensor, and so are the facts on K_Theta that its three cases use: over every model of the rules, for a shift set read on its scalars, Contraction.UniformPoints.IsShiftSet.acceptedWith_subset and Contraction.UniformPoints.ShiftSystem.ofStacksOn, and on the series at 1 in one set of symbols Contraction.AtOne.exists_shiftSystem_of_stacksOn, in cases (1) and (3), and Contraction.AtOne.acceptedWith_addsAlong and Contraction.AtOne.shiftSystemOfAddsAlong, in case (2)
 - Lean: [`Contraction.UniformPoints.OneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean#L56), [`Contraction.UniformPoints.Trap.MeetsSafePoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean#L221), [`Contraction.UniformPoints.Trap.shiftable_test`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean#L353), [`Contraction.UniformPoints.Shiftable.par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L165), [`Contraction.UniformPoints.Shiftable.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L180), [`Contraction.UniformPoints.IsShiftSet.acceptedWith_subset`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L232), [`Contraction.UniformPoints.ShiftSystem.ofStacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L240), [`Contraction.AtOne.exists_shiftSystem_of_stacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L118), [`Contraction.AtOne.acceptedWith_addsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L152), [`Contraction.AtOne.shiftSystemOfAddsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L179).
 - Cites: [Lemma 5.38](#log-057), [Theorem 5.7](#log-052).
@@ -4637,7 +4637,7 @@ cases~(2) and~(3), $\lfree(u)$ is a multiple of $E_0$.
 <a id="log-194"></a>
 
 - Label `proofs:thm:every-formula`; [sections/s5-proofs.tex:4796–4819](../sections/s5-proofs.tex#L4796); Section 5.9 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:6677–6720](../sections/app-proofs-proofs.tex#L6677).
+- Proofs: [sections/app-proofs-proofs.tex:6678–6721](../sections/app-proofs-proofs.tex#L6678).
 - Status: partly Lean: the abstract theorem behind it, for tight types read in one set of symbols over every model of the rules Contraction.UniformPoints.OneSetExecution, in place of Prog, at every focus, for formulas with distinct leaves and a class of interpretations in which the tests of a leaf alpha* are points of alpha (Contraction.UniformPoints.Interpretation.Snake), with the properties of the foci replaced by hypotheses: a shift system (Contraction.UniformPoints.ShiftSystem), the shape, trap and register hypotheses (Contraction.UniformPoints.HasShapes, Contraction.UniformPoints.HasTraps and Contraction.UniformPoints.HasRegisters) and, in place of the third class, no absorbed scalar but zero: (1) Contraction.UniformPoints.linkSeries_add_mem_uniformPoints_iff, (2), with absorbing read as absorbing a scalar other than zero, Contraction.UniformPoints.exists_absorbs_ne_zero, and (3) Contraction.UniformPoints.exists_isMixNet_of_mem_uniformPoints and Contraction.UniformPoints.uniformPoints_eq; the trap of the proof of Lemma proofs:lem:shape (LOG-196), for any shift system, Contraction.UniformPoints.Trap.shiftable_test, on the facts (i) to (iii) of the proof of Theorem thm:later (LOG-052), TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles, TranscendentalSyntax.ProofNets.CycleData.not_splits_par, TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits, TranscendentalSyntax.ProofNets.CycleData.eq_of_splits, TranscendentalSyntax.ProofNets.CycleData.straddles_union_left and TranscendentalSyntax.ProofNets.CycleData.straddles_union_right; the count of mix rules, TranscendentalSyntax.ProofNets.CountedProofLinking.card_eq, and that every proof of a mix net that is not a proof net uses the mix rule, TranscendentalSyntax.ProofNets.IsMixNet.pos_of_countedProofLinking. The series at 1 in one set of symbols are a model of the rules, Contraction.AtOne.instOneSetExecution, and on them, at the foci of part (3), (H1) holds, Contraction.AtOne.exists_shiftSystem_of_stacksOn in cases (1) and (3) of Lemma proofs:lem:shape (LOG-196) and Contraction.AtOne.shiftSystemOfAddsAlong in case (2), and the third class is (H5), Contraction.AtOne.thirdClass_iff, with Contraction.AtOne.exists_le_of_shiftSet and Contraction.AtOne.AddsAlong.exists_le; so the second clause of (3) follows there from the shape, trap and register hypotheses, Contraction.AtOne.uniformPoints_eq_of_stacksOn and Contraction.AtOne.uniformPoints_eq_of_addsAlong. The interpretations of the model are not yet related to the tight types of Prog, the shape, trap and register hypotheses are not proved at the foci of the theorem (Lemmas proofs:lem:registers (LOG-197) and proofs:lem:shape (LOG-196) are by hand), and part (4) is not covered
 - Lean: [`Contraction.UniformPoints.OneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean#L56), [`Contraction.UniformPoints.Interpretation.Snake`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L150), [`Contraction.UniformPoints.ShiftSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L72), [`Contraction.UniformPoints.HasShapes`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L94), [`Contraction.UniformPoints.HasTraps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L102), [`Contraction.UniformPoints.HasRegisters`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L111), [`Contraction.UniformPoints.linkSeries_add_mem_uniformPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L124), [`Contraction.UniformPoints.exists_absorbs_ne_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L142), [`Contraction.UniformPoints.exists_isMixNet_of_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L167), [`Contraction.UniformPoints.uniformPoints_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L184), [`Contraction.UniformPoints.Trap.shiftable_test`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean#L353), [`ProofNets.CycleData.eq_of_straddles`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L355), [`ProofNets.CycleData.not_splits_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L370), [`ProofNets.CycleData.not_straddles_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L448), [`ProofNets.CycleData.eq_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L471), [`ProofNets.CycleData.straddles_union_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L420), [`ProofNets.CycleData.straddles_union_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L433), [`ProofNets.CountedProofLinking.card_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/MixCounts.lean#L161), [`ProofNets.IsMixNet.pos_of_countedProofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/MixCounts.lean#L433), [`Contraction.AtOne.instOneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/OneSetModel.lean#L69), [`Contraction.AtOne.exists_shiftSystem_of_stacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L118), [`Contraction.AtOne.shiftSystemOfAddsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L179), [`Contraction.AtOne.thirdClass_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L300), [`Contraction.AtOne.exists_le_of_shiftSet`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L315), [`Contraction.AtOne.AddsAlong.exists_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L337), [`Contraction.AtOne.uniformPoints_eq_of_stacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L366), [`Contraction.AtOne.uniformPoints_eq_of_addsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L387).
 - Cites: [Lemma 5.93](#log-197), [Lemma 5.95](#log-196), [Lemma 5.3](#log-048), [Proposition 5.4](#log-049).
@@ -4675,7 +4675,7 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 <a id="log-195"></a>
 
 - Label `proofs:cor:every-formula`; [sections/s5-proofs.tex:4870–4902](../sections/s5-proofs.tex#L4870); Section 5.9 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:6722–6810](../sections/app-proofs-proofs.tex#L6722).
+- Proofs: [sections/app-proofs-proofs.tex:6723–6811](../sections/app-proofs-proofs.tex#L6723).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.66](#log-193), [Theorem 5.96](#log-194), [Theorem 5.60](#log-185), [Proposition 5.4](#log-049), [Corollary 5.61](#log-180), [Lemma 5.95](#log-196).
 - Fingerprint `284bd746f1d4a07b`, proofs `8f8f94ffb7ddbdc0`.
@@ -4719,7 +4719,7 @@ Consider \tgt\ types.
 <a id="log-198"></a>
 
 - Label `proofs:rem:tame-foci`; [sections/s5-proofs.tex:4928–4948](../sections/s5-proofs.tex#L4928); Section 5.9 (Every formula in the third class).
-- Proofs: [sections/app-proofs-proofs.tex:6812–6844](../sections/app-proofs-proofs.tex#L6812).
+- Proofs: [sections/app-proofs-proofs.tex:6813–6845](../sections/app-proofs-proofs.tex#L6813).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.96](#log-194).
 - Fingerprint `7f3dadf95592fd10`, proofs `51969d27f1c5e9dd`.
@@ -4751,7 +4751,7 @@ Consider \tgt\ types.
 <a id="log-243"></a>
 
 - Label `proofs:lem:half-line-shape`; [sections/s5-proofs.tex:4985–4994](../sections/s5-proofs.tex#L4985); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:6869–6942](../sections/app-proofs-proofs.tex#L6869).
+- Proofs: [sections/app-proofs-proofs.tex:6870–6943](../sections/app-proofs-proofs.tex#L6870).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.95](#log-196), [Lemma 5.38](#log-057).
 - Cited by: [Theorem 5.100](#log-244), [Lemma 5.101](#log-245), [Remark 5.102](#log-246), [Theorem 5.103](#log-247), [Corollary 5.105](#log-249).
@@ -4773,7 +4773,7 @@ point of a unit-free formula.
 <a id="log-244"></a>
 
 - Label `proofs:thm:half-line`; [sections/s5-proofs.tex:5013–5020](../sections/s5-proofs.tex#L5013); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:6944–7011](../sections/app-proofs-proofs.tex#L6944).
+- Proofs: [sections/app-proofs-proofs.tex:6945–7012](../sections/app-proofs-proofs.tex#L6945).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.99](#log-243), [Lemma 5.95](#log-196), [Lemma 5.38](#log-057), [Theorem 5.96](#log-194).
 - Cited by: [Theorem 5.103](#log-247), [Remark 5.107](#log-251).
@@ -4793,7 +4793,7 @@ inequalities.
 <a id="log-245"></a>
 
 - Label `proofs:lem:walk-bound`; [sections/s5-proofs.tex:5054–5064](../sections/s5-proofs.tex#L5054); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:7013–7050](../sections/app-proofs-proofs.tex#L7013).
+- Proofs: [sections/app-proofs-proofs.tex:7014–7051](../sections/app-proofs-proofs.tex#L7014).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.99](#log-243).
 - Cited by: [Remark 5.102](#log-246), [Theorem 5.103](#log-247).
@@ -4816,7 +4816,7 @@ of $\emptyconf$.
 <a id="log-246"></a>
 
 - Label `proofs:rem:walk-witness`; [sections/s5-proofs.tex:5076–5088](../sections/s5-proofs.tex#L5076); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:7052–7098](../sections/app-proofs-proofs.tex#L7052).
+- Proofs: [sections/app-proofs-proofs.tex:7053–7099](../sections/app-proofs-proofs.tex#L7053).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.99](#log-243), [Lemma 5.101](#log-245), [Lemma 5.38](#log-057), [Theorem 4.11](#log-038).
 - Fingerprint `519fe6d81cd2c503`, proofs `259c2ee328526303`.
@@ -4840,7 +4840,7 @@ Lemma~\ref{proofs:lem:walk-bound} is strict here, as $\lambda_1(c) = 1$.
 <a id="log-247"></a>
 
 - Label `proofs:thm:linkable`; [sections/s5-proofs.tex:5103–5113](../sections/s5-proofs.tex#L5103); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:7108–7139](../sections/app-proofs-proofs.tex#L7108).
+- Proofs: [sections/app-proofs-proofs.tex:7109–7140](../sections/app-proofs-proofs.tex#L7109).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.96](#log-194), [Lemma 5.38](#log-057), [Lemma 5.99](#log-243), [Lemma 5.101](#log-245), [Theorem 5.100](#log-244).
 - Cited by: [Remark 5.110](#log-255).
@@ -4863,7 +4863,7 @@ formula.
 <a id="log-248"></a>
 
 - Label `proofs:lem:budgets`; [sections/s5-proofs.tex:5135–5147](../sections/s5-proofs.tex#L5135); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:7141–7172](../sections/app-proofs-proofs.tex#L7141).
+- Proofs: [sections/app-proofs-proofs.tex:7142–7173](../sections/app-proofs-proofs.tex#L7142).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.14](#log-013), [Theorem 4.11](#log-038).
 - Cited by: [Corollary 5.105](#log-249).
@@ -4888,7 +4888,7 @@ by $H$.
 <a id="log-249"></a>
 
 - Label `proofs:cor:true-sets`; [sections/s5-proofs.tex:5150–5156](../sections/s5-proofs.tex#L5150); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:7174–7188](../sections/app-proofs-proofs.tex#L7174).
+- Proofs: [sections/app-proofs-proofs.tex:7175–7189](../sections/app-proofs-proofs.tex#L7175).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.104](#log-248), [Lemma 5.99](#log-243), [Lemma 5.38](#log-057).
 - Cited by: [Remark 5.107](#log-251).
@@ -4907,7 +4907,7 @@ uniform point of $G$ has $\sum \omega_{ij}(c) \ge 1$, over the leaves $i
 <a id="log-250"></a>
 
 - Label `proofs:lem:kill`; [sections/s5-proofs.tex:5174–5188](../sections/s5-proofs.tex#L5174); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:7190–7237](../sections/app-proofs-proofs.tex#L7190).
+- Proofs: [sections/app-proofs-proofs.tex:7191–7238](../sections/app-proofs-proofs.tex#L7191).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.38](#log-057).
 - Cited by: [Remark 5.107](#log-251), [Remark 5.110](#log-255).
@@ -4960,7 +4960,7 @@ proof net of $D^* \tm D$, which is $\pi$.
 <a id="log-253"></a>
 
 - Label `proofs:thm:frontier`; [sections/s5-proofs.tex:5235–5249](../sections/s5-proofs.tex#L5235); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:7250–7304](../sections/app-proofs-proofs.tex#L7250).
+- Proofs: [sections/app-proofs-proofs.tex:7251–7305](../sections/app-proofs-proofs.tex#L7251).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 2.8](#log-008).
 - Fingerprint `48772672868b8534`, proofs `100c1a994a046399`.
@@ -4986,7 +4986,7 @@ $1$ to $8$ from the left, and let $u := w_{37} + w_{54} + w_{68}$.
 <a id="log-254"></a>
 
 - Label `proofs:lem:positive-answers`; [sections/s5-proofs.tex:5262–5275](../sections/s5-proofs.tex#L5262); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:7306–7340](../sections/app-proofs-proofs.tex#L7306).
+- Proofs: [sections/app-proofs-proofs.tex:7307–7341](../sections/app-proofs-proofs.tex#L7307).
 - Status: by hand, proof in the paper
 - Fingerprint `63519e645ec5fba7`, proofs `df0a373725f7ab45`.
 
@@ -5010,7 +5010,7 @@ $f$, $p$ and $x$ be as in~(Z2).
 <a id="log-255"></a>
 
 - Label `proofs:rem:answer-no`; [sections/s5-proofs.tex:5281–5290](../sections/s5-proofs.tex#L5281); Section 5.10 (A focus with a half-line of weights).
-- Proofs: [sections/app-proofs-proofs.tex:7342–7396](../sections/app-proofs-proofs.tex#L7342).
+- Proofs: [sections/app-proofs-proofs.tex:7343–7397](../sections/app-proofs-proofs.tex#L7343).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.106](#log-250), [Theorem 5.103](#log-247), [Lemma 5.38](#log-057).
 - Fingerprint `1e7601e46e57f083`, proofs `6565a370eecb710f`.
@@ -5031,7 +5031,7 @@ from these types removes it.
 <a id="log-070"></a>
 
 - Label `proofs:thm:factorisation`; [sections/s5-proofs.tex:5357–5367](../sections/s5-proofs.tex#L5357); Section 5.11 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:7400–7442](../sections/app-proofs-proofs.tex#L7400).
+- Proofs: [sections/app-proofs-proofs.tex:7401–7443](../sections/app-proofs-proofs.tex#L7401).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 2.8](#log-008), [Theorem 5.7](#log-052), [Lemma 5.40](#log-059), [Corollary 5.41](#log-060).
 - Cites sections: `proofs:app-slack`.
@@ -5054,7 +5054,7 @@ Let $F$ be a formula.
 <a id="log-071"></a>
 
 - Label `lem:caps`; [sections/s5-proofs.tex:5402–5416](../sections/s5-proofs.tex#L5402); Section 5.11 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:7444–7465](../sections/app-proofs-proofs.tex#L7444).
+- Proofs: [sections/app-proofs-proofs.tex:7445–7466](../sections/app-proofs-proofs.tex#L7445).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.38](#log-057).
 - Cited by: [Theorem 5.7](#log-052), [Proposition 5.114](#log-073).
@@ -5081,7 +5081,7 @@ Let $u$ be a point of $R$, and $s$ a scalar.
 <a id="log-072"></a>
 
 - Label `lem:switching-tests`; [sections/s5-proofs.tex:5437–5444](../sections/s5-proofs.tex#L5437); Section 5.11 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:7467–7485](../sections/app-proofs-proofs.tex#L7467).
+- Proofs: [sections/app-proofs-proofs.tex:7468–7486](../sections/app-proofs-proofs.tex#L7468).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.18](#log-045).
 - Cites sections: `sec:linkings`.
@@ -5102,7 +5102,7 @@ when the linking is a proof net.
 <a id="log-073"></a>
 
 - Label `prop:finite-tests`; [sections/s5-proofs.tex:5452–5459](../sections/s5-proofs.tex#L5452); Section 5.11 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:7487–7539](../sections/app-proofs-proofs.tex#L7487).
+- Proofs: [sections/app-proofs-proofs.tex:7488–7540](../sections/app-proofs-proofs.tex#L7488).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.112](#log-071), [Lemma 5.113](#log-072), [Lemma 2.3](#log-003).
 - Cited by: [Corollary 5.115](#log-074).
@@ -5122,7 +5122,7 @@ $\Gamma$ exactly when $u$ is the series of a proof net of $\Gamma$.
 <a id="log-074"></a>
 
 - Label `cor:exact-focus`; [sections/s5-proofs.tex:5546–5558](../sections/s5-proofs.tex#L5546); Section 5.11 (Finitely many tests).
-- Proofs: [sections/app-proofs-proofs.tex:7679–7701](../sections/app-proofs-proofs.tex#L7679).
+- Proofs: [sections/app-proofs-proofs.tex:7680–7702](../sections/app-proofs-proofs.tex#L7680).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.114](#log-073), [Lemma 5.38](#log-057).
 - Cited by: [Theorem 5.7](#log-052).
@@ -5147,7 +5147,7 @@ Proposition~\ref{prop:finite-tests}.
 <a id="log-145"></a>
 
 - Label `proofs:thm:rec-wire`; [sections/s5-proofs.tex:5621–5624](../sections/s5-proofs.tex#L5621); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:7748–7768](../sections/app-proofs-proofs.tex#L7748).
+- Proofs: [sections/app-proofs-proofs.tex:7749–7769](../sections/app-proofs-proofs.tex#L7749).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.43](#log-062).
 - Cited by: [Corollary 5.120](#log-147), [Proposition 5.122](#log-148).
@@ -5163,7 +5163,7 @@ $w$ passes is $w$.
 <a id="log-159"></a>
 
 - Label `proofs:cor:rec-wires`; [sections/s5-proofs.tex:5640–5644](../sections/s5-proofs.tex#L5640); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:7770–7779](../sections/app-proofs-proofs.tex#L7770).
+- Proofs: [sections/app-proofs-proofs.tex:7771–7780](../sections/app-proofs-proofs.tex#L7771).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.132](#log-163), [Proposition 3.11](#log-019), [Proposition 5.133](#log-164).
 - Fingerprint `034874dbd1126feb`, proofs `08bf324daedbc23c`.
@@ -5179,7 +5179,7 @@ w_k$ is closed: its closure is $\eqto{w_1 + \dots + w_k}$.
 <a id="log-167"></a>
 
 - Label `proofs:lem:rec-reweight`; [sections/s5-proofs.tex:5670–5681](../sections/s5-proofs.tex#L5670); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:7781–7822](../sections/app-proofs-proofs.tex#L7781).
+- Proofs: [sections/app-proofs-proofs.tex:7782–7823](../sections/app-proofs-proofs.tex#L7782).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Proposition 3.11](#log-019), [Lemma 3.10](#log-018), [Lemma 5.129](#log-161).
 - Cited by: [Corollary 5.130](#log-162), [Remark 5.140](#log-158).
@@ -5203,7 +5203,7 @@ w_k$ is closed: its closure is $\eqto{w_1 + \dots + w_k}$.
 <a id="log-146"></a>
 
 - Label `proofs:prop:genuine-wire`; [sections/s5-proofs.tex:5695–5709](../sections/s5-proofs.tex#L5695); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:7824–7869](../sections/app-proofs-proofs.tex#L7824).
+- Proofs: [sections/app-proofs-proofs.tex:7825–7870](../sections/app-proofs-proofs.tex#L7825).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.4](#log-140), [Lemma 2.14](#log-013), [Lemma 5.38](#log-057).
 - Fingerprint `aa85c561301355f5`, proofs `a7733c41cc96097c`.
@@ -5251,7 +5251,7 @@ At $\Frec$:
 <a id="log-152"></a>
 
 - Label `proofs:lem:rec-count`; [sections/s5-proofs.tex:5821–5849](../sections/s5-proofs.tex#L5821); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:7948–8001](../sections/app-proofs-proofs.tex#L7948).
+- Proofs: [sections/app-proofs-proofs.tex:7949–8002](../sections/app-proofs-proofs.tex#L7949).
 - Status: by hand, proof in the paper; also Lean, at the record focus on the series at 1, (1) and (2), Contraction.AtOne.recordsCount, and (3) for shapes with any number of literals, Contraction.AtOne.atomTest_of_shape, with each accepted interaction a tree, Contraction.AtOne.isTree_of_shapeCount, in which each clause of the test has one literal, Contraction.AtOne.length_literalsOn_eq_one; that it is a capping is not stated, at main 01d262a2
 - Lean: [`Contraction.AtOne.recordsCount`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/RecordsCount.lean#L401), [`Contraction.AtOne.atomTest_of_shape`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShapeTests.lean#L491), [`Contraction.AtOne.isTree_of_shapeCount`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShapeTests.lean#L219), [`Contraction.AtOne.length_literalsOn_eq_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShapeTests.lean#L296).
 - Cited by: [Lemma 5.123](#log-153), [Theorem 5.124](#log-154), [Remark 5.127](#log-150), [Corollary 5.130](#log-162), [Remark 5.140](#log-158).
@@ -5292,7 +5292,7 @@ interactions of $\rho + \sum_j \tau_j$ on $R$.
 <a id="log-148"></a>
 
 - Label `proofs:prop:rec-atom`; [sections/s5-proofs.tex:5866–5882](../sections/s5-proofs.tex#L5866); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:7871–7946](../sections/app-proofs-proofs.tex#L7871).
+- Proofs: [sections/app-proofs-proofs.tex:7872–7947](../sections/app-proofs-proofs.tex#L7872).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.10](#log-054), [Lemma 2.14](#log-013), [Lemma 5.38](#log-057), [Theorem 3.8](#log-144), [Theorem 4.3](#log-030), [Proposition 3.11](#log-019), [Lemma 5.12](#log-055), [Theorem 5.116](#log-145), [Theorem 4.11](#log-038).
 - Cited by: [Remark 5.127](#log-150), [Corollary 5.130](#log-162).
@@ -5321,7 +5321,7 @@ At $\Frec$:
 <a id="log-153"></a>
 
 - Label `proofs:lem:rec-blocks`; [sections/s5-proofs.tex:5931–5943](../sections/s5-proofs.tex#L5931); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8003–8069](../sections/app-proofs-proofs.tex#L8003).
+- Proofs: [sections/app-proofs-proofs.tex:8004–8070](../sections/app-proofs-proofs.tex#L8004).
 - Status: by hand, proof in the paper; also Lean, (1) and (2), on the series at 1 in one set of symbols, for formulas with distinct leaves, at any focus and for any leaf parts with (L1) and (L2) for the record map rec, Contraction.AtOne.blockTests_mem_tests, Contraction.AtOne.execution_mem_block and Contraction.AtOne.execution_mem_tensor, and at the record focus with the leaf parts of the paper, Contraction.AtOne.recordedBlockTests_mem_tests and Contraction.AtOne.recordedBlockTests_execution_mem; the last paragraph, for any tests of the tensors, is not stated, at main 01d262a2
 - Lean: [`Contraction.AtOne.blockTests_mem_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1086), [`Contraction.AtOne.execution_mem_block`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1094), [`Contraction.AtOne.execution_mem_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1104), [`Contraction.AtOne.recordedBlockTests_mem_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/RecordedBlockTests.lean#L374), [`Contraction.AtOne.recordedBlockTests_execution_mem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/RecordedBlockTests.lean#L386).
 - Cites: [Lemma 5.50](#log-610), [Theorem 3.8](#log-144), [Lemma 5.121](#log-152), [Lemma 5.38](#log-057), [Theorem 4.11](#log-038), [Lemma 5.3](#log-048), [Lemma 3.10](#log-018).
@@ -5347,7 +5347,7 @@ the tensors $T_b$, one for each block of a switching, is a test of $F$; so
 <a id="log-154"></a>
 
 - Label `proofs:thm:rec-tight`; [sections/s5-proofs.tex:5964–5967](../sections/s5-proofs.tex#L5964); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8071–8278](../sections/app-proofs-proofs.tex#L8071).
+- Proofs: [sections/app-proofs-proofs.tex:8072–8279](../sections/app-proofs-proofs.tex#L8072).
 - Status: by hand, proof in the paper; also Lean, both directions, at the record focus on the series at 1: for formulas with distinct leaves, Contraction.AtOne.uniformPoints_tight_eq; for sequents with distinct leaves, each read as the par of its formulas in any order, Contraction.AtOne.uniformPoints_tight_eq_sequent and Contraction.AtOne.uniformPoints_tight_sequentPar_perm; sequentialization, which the proof takes from the literature, is TranscendentalSyntax.ProofNets.IsProofNet.proofLinking, at main f3ba9872
 - Lean: [`Contraction.AtOne.uniformPoints_tight_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L78), [`Contraction.AtOne.uniformPoints_tight_eq_sequent`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L105), [`Contraction.AtOne.uniformPoints_tight_sequentPar_perm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L119), [`ProofNets.IsProofNet.proofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Sequentialization.lean#L314).
 - Cites: [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Corollary 5.125](#log-155), [Lemma 5.123](#log-153), [Lemma 5.121](#log-152), [Lemma 2.3](#log-003).
@@ -5403,7 +5403,7 @@ are exactly $w$, and those of $D^* \tm D$ are exactly $\pi$.
 <a id="log-150"></a>
 
 - Label `proofs:rem:gauge`; [sections/s5-proofs.tex:6057–6074](../sections/s5-proofs.tex#L6057); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8280–8300](../sections/app-proofs-proofs.tex#L8280).
+- Proofs: [sections/app-proofs-proofs.tex:8281–8301](../sections/app-proofs-proofs.tex#L8281).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.122](#log-148), [Theorem 5.124](#log-154), [Lemma 5.121](#log-152), [Lemma 5.38](#log-057), [Proposition 3.11](#log-019), [Lemma 3.10](#log-018), [Theorem 4.3](#log-030), [Theorem 4.11](#log-038).
 - Fingerprint `6238cbf6820cf5a0`, proofs `5afdc8b939268091`.
@@ -5432,7 +5432,7 @@ $\alpha^*$ of $D^*$, the outcome has the weight $\lambda^2 \lambda^{-1} =
 <a id="log-160"></a>
 
 - Label `proofs:prop:rec-one`; [sections/s5-proofs.tex:6100–6112](../sections/s5-proofs.tex#L6100); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8302–8331](../sections/app-proofs-proofs.tex#L8302).
+- Proofs: [sections/app-proofs-proofs.tex:8303–8332](../sections/app-proofs-proofs.tex#L8303).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Theorem 4.3](#log-030), [Lemma 3.10](#log-018).
 - Cited by: [Theorem 5.131](#log-168), [Proposition 5.132](#log-163), [Proposition 5.134](#log-169).
@@ -5457,7 +5457,7 @@ Interpret the atoms by \tgt\ types.
 <a id="log-161"></a>
 
 - Label `proofs:lem:rec-maps`; [sections/s5-proofs.tex:6121–6146](../sections/s5-proofs.tex#L6121); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8333–8363](../sections/app-proofs-proofs.tex#L8333).
+- Proofs: [sections/app-proofs-proofs.tex:8334–8364](../sections/app-proofs-proofs.tex#L8334).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.10](#log-018), [Theorem 4.3](#log-030).
 - Cited by: [Lemma 5.118](#log-167), [Corollary 5.130](#log-162).
@@ -5495,7 +5495,7 @@ follows it, other than $w$.
 <a id="log-162"></a>
 
 - Label `proofs:cor:rec-not-rigid`; [sections/s5-proofs.tex:6149–6159](../sections/s5-proofs.tex#L6149); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8365–8439](../sections/app-proofs-proofs.tex#L8365).
+- Proofs: [sections/app-proofs-proofs.tex:8366–8440](../sections/app-proofs-proofs.tex#L8366).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.122](#log-148), [Lemma 5.129](#log-161), [Lemma 5.121](#log-152), [Lemma 5.118](#log-167).
 - Cited by: [Proposition 5.133](#log-164), [Proposition 5.134](#log-169).
@@ -5518,7 +5518,7 @@ it as its only point, and its maps to itself are the series $\lambda w +
 <a id="log-168"></a>
 
 - Label `proofs:thm:rec-misses`; [sections/s5-proofs.tex:6179–6206](../sections/s5-proofs.tex#L6179); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8441–8549](../sections/app-proofs-proofs.tex#L8441).
+- Proofs: [sections/app-proofs-proofs.tex:8442–8550](../sections/app-proofs-proofs.tex#L8442).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Proposition 5.128](#log-160), [Lemma 5.3](#log-048).
 - Cited by: [Proposition 5.134](#log-169), [Remark 5.140](#log-158).
@@ -5558,7 +5558,7 @@ Interpret the atoms by \tgt\ types.
 <a id="log-163"></a>
 
 - Label `proofs:prop:rec-rigid`; [sections/s5-proofs.tex:6262–6268](../sections/s5-proofs.tex#L6262); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8551–8593](../sections/app-proofs-proofs.tex#L8551).
+- Proofs: [sections/app-proofs-proofs.tex:8552–8594](../sections/app-proofs-proofs.tex#L8552).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.128](#log-160).
 - Cited by: [Corollary 5.117](#log-159), [Proposition 5.133](#log-164), [Proposition 5.139](#log-166).
@@ -5577,7 +5577,7 @@ $\Fconv$, the tensor $\Alab \tp \Alab$ has no test.
 <a id="log-164"></a>
 
 - Label `proofs:prop:rec-tensors`; [sections/s5-proofs.tex:6287–6304](../sections/s5-proofs.tex#L6287); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8595–8739](../sections/app-proofs-proofs.tex#L8595).
+- Proofs: [sections/app-proofs-proofs.tex:8596–8740](../sections/app-proofs-proofs.tex#L8596).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.132](#log-163), [Corollary 5.130](#log-162), [Lemma 3.10](#log-018), [Proposition 3.11](#log-019).
 - Cited by: [Corollary 5.117](#log-159), [Proposition 5.134](#log-169), [Proposition 5.139](#log-166).
@@ -5607,7 +5607,7 @@ and $\lambda_0 N_g$ in place of $M_g$ and $N_g$ in the generating tests:
 <a id="log-169"></a>
 
 - Label `proofs:prop:rec-small`; [sections/s5-proofs.tex:6318–6340](../sections/s5-proofs.tex#L6318); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8741–8821](../sections/app-proofs-proofs.tex#L8741).
+- Proofs: [sections/app-proofs-proofs.tex:8742–8822](../sections/app-proofs-proofs.tex#L8742).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.133](#log-164), [Theorem 4.11](#log-038), [Proposition 5.128](#log-160), [Lemma 5.123](#log-153), [Theorem 5.131](#log-168), [Corollary 5.130](#log-162).
 - Cited by: [Remark 5.140](#log-158).
@@ -5642,7 +5642,7 @@ atoms of Proposition~\ref{proofs:prop:rec-tensors}:
 <a id="log-156"></a>
 
 - Label `proofs:prop:rec-constants`; [sections/s5-proofs.tex:6357–6376](../sections/s5-proofs.tex#L6357); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8823–8858](../sections/app-proofs-proofs.tex#L8823).
+- Proofs: [sections/app-proofs-proofs.tex:8824–8859](../sections/app-proofs-proofs.tex#L8824).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Proposition 4.16](#log-043), [Proposition 3.15](#log-023).
 - Cited by: [Corollary 5.136](#log-157), [Proposition 5.137](#log-165), [Corollary 5.138](#log-151).
@@ -5674,7 +5674,7 @@ At $\Frec$, with \intv\ and with \tgt\ types:
 <a id="log-157"></a>
 
 - Label `proofs:cor:rec-unit-laws`; [sections/s5-proofs.tex:6379–6386](../sections/s5-proofs.tex#L6379); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8860–8875](../sections/app-proofs-proofs.tex#L8860).
+- Proofs: [sections/app-proofs-proofs.tex:8861–8876](../sections/app-proofs-proofs.tex#L8861).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.135](#log-156), [Theorem 5.124](#log-154), [Theorem 7.33](#log-110).
 - Fingerprint `20836837b57654e0`, proofs `596fe195c7e6aa8b`.
@@ -5693,7 +5693,7 @@ units.
 <a id="log-165"></a>
 
 - Label `proofs:prop:rec-unit-sequents`; [sections/s5-proofs.tex:6402–6412](../sections/s5-proofs.tex#L6402); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8877–8938](../sections/app-proofs-proofs.tex#L8877).
+- Proofs: [sections/app-proofs-proofs.tex:8878–8939](../sections/app-proofs-proofs.tex#L8878).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.135](#log-156), [Theorem 5.124](#log-154), [Proposition 5.2](#log-047).
 - Fingerprint `1a49b5002743fedd`, proofs `dcdc7d4a586b5f8c`.
@@ -5748,7 +5748,7 @@ At $\Frec$:
 <a id="log-166"></a>
 
 - Label `proofs:prop:rec-foci`; [sections/s5-proofs.tex:6464–6477](../sections/s5-proofs.tex#L6464); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8940–8957](../sections/app-proofs-proofs.tex#L8940).
+- Proofs: [sections/app-proofs-proofs.tex:8941–8958](../sections/app-proofs-proofs.tex#L8941).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.3](#log-048), [Proposition 5.132](#log-163), [Proposition 5.2](#log-047), [Proposition 5.133](#log-164).
 - Cited by: [Remark 5.140](#log-158).
@@ -5774,7 +5774,7 @@ nets:
 <a id="log-158"></a>
 
 - Label `proofs:rem:record-foci`; [sections/s5-proofs.tex:6484–6565](../sections/s5-proofs.tex#L6484); Section 5.12 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/app-proofs-proofs.tex:8959–9072](../sections/app-proofs-proofs.tex#L8959).
+- Proofs: [sections/app-proofs-proofs.tex:8960–9073](../sections/app-proofs-proofs.tex#L8960).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.124](#log-154), [Corollary 5.125](#log-155), [Lemma 5.121](#log-152), [Proposition 5.139](#log-166), [Lemma 5.123](#log-153), [Theorem 5.131](#log-168), [Lemma 5.118](#log-167), [Proposition 5.134](#log-169).
 - Fingerprint `c83368a1a7f4969e`, proofs `56dc126dfe312a93`.
