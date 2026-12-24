@@ -1741,17 +1741,16 @@ premises; over $\Kar(\Prog)$, $\mu = \zs$ gives their sum.
   cut-free proof of it in the intuitionistic sequent calculus with the
   same series. Over $\Kar(\Cfg)$ this is Lemma~\ref{cfg:lem-cut}, which
   also allows parameter rules.
-\item In every compact closed category with finite biproducts, in
-  particular in $\Kar(\Cfg)$ with the additives of
-  Definition~\ref{cfg:def-mall-series}, the series of a proof of
-  multiplicative additive linear logic without units does not change under
-  the steps of cut elimination, and every proof of a sequent has a
-  cut-free proof of it with the same series.
+\item Read the proofs of multiplicative additive linear logic without
+  units as in Definition~\ref{cfg:def-mall-series}, in any compact closed
+  category with finite biproducts, such as $\Kar(\Cfg)$. This reading does
+  not change under the steps of cut elimination, and every proof of a
+  sequent has a cut-free proof of it with the same reading.
 \end{enumerate}
-In~(1) and~(2) the cut-free proof is reached by steps of Bierman's cut
-elimination in which a cut moves into a promotion through its context
-only when its other premise ends with a promotion, and each of these
-steps keeps the series wherever it is applied. So a sequent without a
+In~(1) and~(2) the cut-free proof is reached by steps of cut
+elimination, among which a cut moves into a promotion through its context
+only when its other premise ends with a promotion; each of these steps
+keeps the series wherever it is applied. So a sequent without a
 cut-free proof has no proof, and the series of the proofs of a sequent
 are those of its cut-free proofs.
 \end{lemma}
@@ -1766,7 +1765,8 @@ restriction on promotions cannot be dropped.
 
 \begin{remark}[The order of the steps]\label{copying:rem-cut-order}
 Bierman's case~2(q) moves a cut into a promotion through its context
-whatever the other premise of the cut \cite[p.~21]{Bierman1994}. Without
+whenever the other premise of the cut proves a sequent ${!\Gamma} \vdash
+{!B}$, whatever its last rule \cite[p.~21]{Bierman1994}. Without
 the restriction of Lemma~\ref{copying:lem-cut-series}, such a step can
 change the series, and a proof can have cut-free forms with different
 series. Let $A$ be the object of $\alpha$, and write $f^\sharp$ for the
@@ -1796,16 +1796,18 @@ proof that derelicts inside, of series $(\der_A \circ \der_{!A})^\sharp =
   \bullet))}$, and trees of different shapes give different $Q_T$, by
   Lemma~\ref{cfg:lem-formula-trees}(2).
 \end{itemize}
-More precisely, over $\Kar(\Cfg)$, whose comonoids are cofree, the cut of
-a proof $\pi_1$ of ${!\Gamma} \vdash {!B}$ with every promotion whose
-context holds ${!B}$ can be moved into the promotion without changing the
-series exactly when $\lb \pi_1 \rb$ is a morphism of comonoids from the
-comonoid of ${!\Gamma}$, the tensor of the comonoids of its formulas. If
-it is, both sides are morphisms of comonoids with the same dereliction,
-as in case~(c) of Appendix~\ref{cfg:app-cut}; and for the promotion of
-the dereliction of the axiom of $B$, the two series are $\lb \pi_1 \rb$
-and $(\der \circ \lb \pi_1 \rb)^\sharp$, which is a morphism of
-comonoids. Among Bierman's reductions on terms, the only one that moves a
+More precisely, in both categories, the cut of a proof $\pi_1$ of
+${!\Gamma} \vdash {!B}$ with every promotion whose context holds ${!B}$
+can be moved into the promotion without changing the series exactly when
+$\lb \pi_1 \rb = (\der \circ \lb \pi_1 \rb)^\sharp$: if so, by the
+property~(P3) of promotion (Appendix~\ref{copying:app-cut-series}); and
+for the promotion of the dereliction of the axiom of $B$, of series
+$\mathrm{id}$, the two series are $\lb \pi_1 \rb$ and $(\der \circ \lb
+\pi_1 \rb)^\sharp$. Over $\Kar(\Cfg)$, where ${!C}$ is the cofree
+commutative comonoid on $C$, this holds exactly when $\lb \pi_1 \rb$ is a
+morphism of comonoids from the comonoid of ${!\Gamma}$, the tensor of the
+comonoids of its formulas, as in case~(c) of Appendix~\ref{cfg:app-cut}.
+Among Bierman's reductions on terms, the only one that moves a
 cut into a promotion on its right has a promotion on the left
 \cite[Chapter~3, Figure~3.10 and \S4.3, pp.~81--82
 and~85--87]{Bierman1994}, and so it is for Benton, Bierman, de Paiva and
