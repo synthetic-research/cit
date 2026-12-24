@@ -207,6 +207,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.WireSums
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
