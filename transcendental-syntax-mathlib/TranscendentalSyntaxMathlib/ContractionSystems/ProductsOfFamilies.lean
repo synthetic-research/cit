@@ -6,8 +6,8 @@ import TranscendentalSyntaxMathlib.ContractionSystems.PartialSystems
 # Products of finite families of configurations
 
 Paper I (Structure) at main 0e8f3800, Section 4.1: the product `∏_v C_v` of a finite family of
-configurations (the paragraph after Definition 4.1, `def:contraction-system`, STR-045), and
-Lemma 4.3, *Contraction of products* (`staging:lem:products`).
+configurations (the paragraph before Lemma 4.3, after Definition 4.2, `def:contraction-system`,
+STR-045), and Lemma 4.3, *Contraction of products* (`staging:lem:products`, STR-046).
 
 Paper I forms `∏_v C_v` by multiplying the `C_v` in some order and bracketing, and transporting
 the result to the positions `(v, r)`, `r ∈ S_v`, along the bijection that keeps each tag `v` and
@@ -20,7 +20,19 @@ each position `r`; it does not depend on the order and the bracketing.
   each once, transported along the tags.
 * `prod_eq_listProd`: the order does not matter: the product along any list of the indices, each
   once, transported along the tags, is `prod`. Two orders are related by the bijections that move
-  the tags (`exists_tagEquiv_perm`), as Paper I argues. The bracketing is fixed to the right.
+  the tags (`exists_tagEquiv_perm`), as Paper I argues. The bracketing is fixed to the right,
+  which Paper I allows; its independence of the bracketing is not needed here.
+* **Lemma 4.3** (`contract_prod`): in a contraction system with (C2), (C3) and (C4), for a finite
+  family of configurations `C_v` with a matching `N_v` of each, `(∏_v C_v) / ⊔_v N_v` is
+  `∏_v (C_v / N_v)`, an equality of partial maps. `⊔_v N_v` is `sigmaPairs N`, the pairs of the
+  `N_v` read through `r ↦ (v, r)`; the product of contractions that may be undefined, `prodOpt`,
+  is undefined when one of them is; and the positions outside `⊔_v N_v` form a subtype, which
+  the bijection that keeps tags and positions, `sigmaUnmatchedEquiv`, identifies with
+  `Σ v, (S_v \ ⋃ N_v)`.
+* The proof is Paper I's induction on the number of factors, along a list of the indices
+  (`exists_contract_listProd`): each step is `contract_cons`, which is (C4)
+  (`contract_stagedUnion`), then (C3), then (C3) in the second factor (`contract_mul_inr`),
+  which follows from (C2), (C3) and commutativity, as Paper I says after the axioms.
 
 No package or core declaration is used beyond
 `TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`.
