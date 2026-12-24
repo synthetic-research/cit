@@ -674,6 +674,249 @@ theorem algebraExpectation_eq_algebraSelectionExpectation (R : Set Ty) (B : Set 
     expectation_indicator_eq_selectionExpectation]
   rfl
 
+/-- **Theorem 5.6(3), necessity** (ALG-340), on `Λ(𝕂)`: in a linear contraction system that
+satisfies (C2) and (R), if `E_σ = E_{σ'}` on `Λ_L`, then `σ|_L = σ'|_L`. -/
+theorem restriction_eq_of_algebraSelectionExpectation_eq (h2 : K.Natural) (hR : K.Realised)
+    {L : Set Ty} {σ σ' : Selection k Ty}
+    (h : ∀ x ∈ K.typedAlgebra L,
+      K.algebraSelectionExpectation σ x = K.algebraSelectionExpectation σ' x) :
+    K.restriction L σ = K.restriction L σ' :=
+  K.restriction_eq_of_classSelectionExpectation_eq h2 hR (K.toAlgebraEnd_eq_iff.1 h)
+
+/-- **Theorem 5.6(3)** (ALG-340) on `Λ(𝕂)`: under (C1), (C2) and (R), `E_σ = E_{σ'}` on `Λ_L`
+exactly when `σ|_L = σ'|_L`. -/
+theorem algebraSelectionExpectation_eq_iff (h1 : K.TypesKept) (h2 : K.Natural) (hR : K.Realised)
+    {L : Set Ty} {σ σ' : Selection k Ty} :
+    (∀ x ∈ K.typedAlgebra L,
+      K.algebraSelectionExpectation σ x = K.algebraSelectionExpectation σ' x) ↔
+      K.restriction L σ = K.restriction L σ' :=
+  ⟨K.restriction_eq_of_algebraSelectionExpectation_eq h2 hR,
+    fun h _ hx => K.algebraSelectionExpectation_eq_of_restriction_eq h1 h hx⟩
+
+/-! ## Corollary 5.10: two requirement sets -/
+
+/-- The symbol of a complementary pair is that of either of its types. -/
+theorem edgeSymbol_mk {a b : Ty} (hab : K.Compl a b) : K.edgeSymbol s(a, b) = K.sym a := by
+  classical
+  simp [edgeSymbol, Sym2.lift_mk, K.sym_eq hab]
+
+open Classical in
+theorem indicator_edgeOn_eq {e : Sym2 Ty} {f : Sym} (h : K.edgeSymbol e = some f) (X : Set Sym) :
+    {e | K.EdgeOn X e}.indicator (1 : Sym2 Ty → k) e = if f ∈ X then 1 else 0 := by
+  by_cases hX : f ∈ X
+  · rw [Set.indicator_of_mem ((K.edgeOn_iff h X).2 hX), ite_eq_left hX, Pi.one_apply]
+  · rw [Set.indicator_of_notMem (fun h' => hX ((K.edgeOn_iff h X).1 h')), ite_eq_right hX]
+
+theorem mem_typesOn_diff_iff {A B : Set Sym} {a : Ty} :
+    a ∈ K.typesOn (A \ B) ↔ a ∈ K.typesOn A ∧ a ∉ K.typesOn B := by
+  constructor
+  · rintro ⟨f, ⟨hA, hB⟩, hf⟩
+    refine ⟨⟨f, hA, hf⟩, fun ⟨g, hg, hg'⟩ => hB ?_⟩
+    rwa [Option.some_injective _ (hf.symm.trans hg')]
+  · rintro ⟨⟨f, hA, hf⟩, hB⟩
+    exact ⟨f, ⟨hA, fun hfB => hB ⟨f, hfB, hf⟩⟩, hf⟩
+
+/-- On a complementary pair `{a, b}`, the composite `(A, R₁) · (B, R₂)` and the selection
+`(A ∪ B, R₂)` have one mark exactly when the pair has a type in `R₁` if it lies on `A ∩ B`. -/
+theorem marks_mul_selectionOn_eq_iff {A B : Set Sym} {R₁ R₂ : Set Ty} {a b : Ty}
+    (hab : K.Compl a b) :
+    (K.selectionOn A R₁ * K.selectionOn B R₂).marks s(a, b) =
+        (K.selectionOn (A ∪ B) R₂).marks s(a, b) ↔
+      (K.IsEdge (A ∩ B) a b → a ∈ R₁ ∨ b ∈ R₁) := by
+  obtain ⟨f, hf⟩ := Option.isSome_iff_exists.1 (K.isSome_sym hab)
+  have hfb : K.sym b = some f := (K.sym_eq hab).symm.trans hf
+  have hsym : K.edgeSymbol s(a, b) = some f := (K.edgeSymbol_mk hab).trans hf
+  have hedge : K.IsEdge (A ∩ B) a b ↔ f ∈ A ∧ f ∈ B := by
+    constructor
+    · rintro ⟨-, g, hg, hga⟩
+      rw [hf, Option.some_inj] at hga
+      rw [hga]
+      exact hg
+    · intro h
+      exact ⟨hab, f, h, hf⟩
+  have hfree : IsFree (R₁ ∩ K.typesOn A) s(a, b) ↔ ¬ (f ∈ A ∧ (a ∈ R₁ ∨ b ∈ R₁)) := by
+    constructor
+    · rintro h ⟨hA, hR | hR⟩
+      · exact h a (Sym2.mem_mk_left a b) ⟨hR, (K.mem_typesOn_iff hf A).2 hA⟩
+      · exact h b (Sym2.mem_mk_right a b) ⟨hR, (K.mem_typesOn_iff hfb A).2 hA⟩
+    · intro h x hx hxq
+      rcases Sym2.mem_iff.1 hx with rfl | rfl
+      · exact h ⟨(K.mem_typesOn_iff hf A).1 hxq.2, Or.inl hxq.1⟩
+      · exact h ⟨(K.mem_typesOn_iff hfb A).1 hxq.2, Or.inr hxq.1⟩
+  rw [Selection.mul_marks, Pi.add_apply, selectionOn_required, selectionOn_marks,
+    selectionOn_marks, selectionOn_marks, K.indicator_edgeOn_eq hsym, K.indicator_edgeOn_eq hsym,
+    hedge]
+  by_cases hF : IsFree (R₁ ∩ K.typesOn A) s(a, b)
+  · rw [Selection.freeMarks_of_isFree hF, K.indicator_edgeOn_eq hsym]
+    by_cases hA : f ∈ A
+    · have hR : ¬ (a ∈ R₁ ∨ b ∈ R₁) := fun hR => hfree.1 hF ⟨hA, hR⟩
+      by_cases hB : f ∈ B
+      · simp [hA, hB, hR]
+      · simp [hA, hB]
+    · by_cases hB : f ∈ B <;> simp [hA, hB]
+  · rw [Selection.freeMarks_of_not_isFree hF]
+    have hR : f ∈ A ∧ (a ∈ R₁ ∨ b ∈ R₁) := not_not.1 (mt hfree.2 hF)
+    simp [hR.1, hR.2]
+
+/-- The composite `(A, R₁) · (B, R₂)` and the selection `(A ∪ B, R₂)` require the same types in
+`L` exactly when `R₁ ∩ 𝕋_A ∩ L ⊆ R₂` and `R₂ ∩ 𝕋_{A∖B} ∩ L ⊆ R₁`. -/
+theorem required_mul_selectionOn_iff {A B : Set Sym} {R₁ R₂ L : Set Ty} :
+    (∀ a ∈ L, (a ∈ (K.selectionOn A R₁ * K.selectionOn B R₂).required ↔
+        a ∈ (K.selectionOn (A ∪ B) R₂).required)) ↔
+      R₁ ∩ K.typesOn A ∩ L ⊆ R₂ ∧ R₂ ∩ K.typesOn (A \ B) ∩ L ⊆ R₁ := by
+  simp only [Selection.mul_required, selectionOn_required, K.typesOn_union, Set.mem_union,
+    Set.mem_inter_iff]
+  constructor
+  · intro h
+    refine ⟨fun a ha => ((h a ha.2).1 (Or.inl ha.1)).1, fun a ha => ?_⟩
+    obtain ⟨⟨haR, haAB⟩, haL⟩ := ha
+    obtain ⟨haA, haB⟩ := K.mem_typesOn_diff_iff.1 haAB
+    rcases (h a haL).2 ⟨haR, Or.inl haA⟩ with h' | h'
+    · exact h'.1
+    · exact absurd h'.2 haB
+  · rintro ⟨h₁, h₂⟩ a haL
+    constructor
+    · rintro (⟨haR, haA⟩ | ⟨haR, haB⟩)
+      · exact ⟨h₁ ⟨⟨haR, haA⟩, haL⟩, Or.inl haA⟩
+      · exact ⟨haR, Or.inr haB⟩
+    · rintro ⟨haR, haA | haB⟩
+      · by_cases haB : a ∈ K.typesOn B
+        · exact Or.inr ⟨haR, haB⟩
+        · exact Or.inl ⟨h₂ ⟨⟨haR, K.mem_typesOn_diff_iff.2 ⟨haA, haB⟩⟩, haL⟩, haA⟩
+      · exact Or.inr ⟨haR, haB⟩
+
+/-- **Corollary 5.10, the comparison of selections** (ALG-341): the composite `(A, R₁) · (B, R₂)`
+and `(A ∪ B, R₂)` restrict to `L` alike exactly when (a) `R₁ ∩ 𝕋_A ∩ L ⊆ R₂` and
+`R₂ ∩ 𝕋_{A∖B} ∩ L ⊆ R₁`, and (b) `L` is in the covering regime for `A ∩ B` and `R₁`. -/
+theorem restriction_selectionOn_mul_eq_iff {A B : Set Sym} {R₁ R₂ L : Set Ty} :
+    K.restriction L (K.selectionOn A R₁ * K.selectionOn B R₂) =
+        K.restriction L (K.selectionOn (A ∪ B) R₂) ↔
+      (R₁ ∩ K.typesOn A ∩ L ⊆ R₂ ∧ R₂ ∩ K.typesOn (A \ B) ∩ L ⊆ R₁) ∧
+        K.Covering L (A ∩ B) R₁ :=
+  K.restriction_eq_restriction_iff.trans (and_comm.trans (and_congr K.required_mul_selectionOn_iff
+    ⟨fun h _ _ ha hb hedge => (K.marks_mul_selectionOn_eq_iff hedge.1).1 (h ha hb hedge.1) hedge,
+      fun h _ _ ha hb hab => (K.marks_mul_selectionOn_eq_iff hab).2 (h ha hb)⟩))
+
+/-- **Corollary 5.10** (ALG-341): the composite `(A, R₁) · (B, R₂)` marks twice the pairs on
+`A ∩ B` with no type in `R₁`. -/
+theorem marks_selectionOn_mul_selectionOn_of_isFree {A B : Set Sym} {R₁ R₂ : Set Ty}
+    {e : Sym2 Ty} (hA : K.EdgeOn A e) (hB : K.EdgeOn B e) (he : IsFree R₁ e) :
+    (K.selectionOn A R₁ * K.selectionOn B R₂).marks e = 2 := by
+  rw [Selection.mul_marks, Pi.add_apply, selectionOn_required,
+    Selection.freeMarks_of_isFree (q := R₁ ∩ K.typesOn A) fun a ha haq => he a ha haq.1,
+    selectionOn_marks, selectionOn_marks,
+    Set.indicator_of_mem (show e ∈ {e | K.EdgeOn A e} from hA),
+    Set.indicator_of_mem (show e ∈ {e | K.EdgeOn B e} from hB), Pi.one_apply, one_add_one_eq_two]
+
+/-- **Corollary 5.10, the composite** (ALG-341) on `Λ(𝕂)`: under (C1), (C2) and (C4),
+`E_{B,R₂} E_{A,R₁} = E_σ` for `σ := (A, R₁) · (B, R₂)`. -/
+theorem algebraExpectation_mul_algebraExpectation [CharZero k] (h1 : K.TypesKept)
+    (h2 : K.Natural) (h4 : K.Staged) (A B : Set Sym) (R₁ R₂ : Set Ty) :
+    K.algebraExpectation R₂ B * K.algebraExpectation R₁ A =
+      K.algebraSelectionExpectation (K.selectionOn A R₁ * K.selectionOn B R₂) := by
+  rw [algebraExpectation_eq_algebraSelectionExpectation,
+    algebraExpectation_eq_algebraSelectionExpectation, K.algebraSelectionExpectation_mul h1 h2 h4]
+
+/-! ## On the series -/
+
+section Series
+
+variable [Infinite Pos]
+
+/-- **Theorem 5.6(1)** (ALG-340) on the series `Λ(𝕂)[[z]]`: under (C1), (C2) and (C4),
+`E_{σ'} E_σ = E_{σ·σ'}`, the operators applied coefficientwise. -/
+theorem coefficientwise_algebraSelectionExpectation_comp [CharZero k] (h1 : K.TypesKept)
+    (h2 : K.Natural) (h4 : K.Staged) (σ σ' : Selection k Ty) (F : PowerSeries K.ClassAlgebra) :
+    coefficientwise (K.algebraSelectionExpectation σ')
+        (coefficientwise (K.algebraSelectionExpectation σ) F) =
+      coefficientwise (K.algebraSelectionExpectation (σ * σ')) F := by
+  rw [← coefficientwise_mul, K.algebraSelectionExpectation_mul h1 h2 h4]
+
+/-- **Theorem 5.6(1)** (ALG-340) on the series `Λ(𝕂)[[z]]`: `E_{(0,∅)}` is the identity. -/
+theorem coefficientwise_algebraSelectionExpectation_one (F : PowerSeries K.ClassAlgebra) :
+    coefficientwise (K.algebraSelectionExpectation (1 : Selection k Ty)) F = F := by
+  rw [algebraSelectionExpectation_one, coefficientwise_one]
+
+/-- **Theorem 5.6(3)** (ALG-340) on the series: under (C1), `E_σ` maps `Λ_L[[z]]` into itself. -/
+theorem coefficientwise_algebraSelectionExpectation_mem (h1 : K.TypesKept) (σ : Selection k Ty)
+    {L : Set Ty} {F : PowerSeries K.ClassAlgebra} (hF : F ∈ seriesIn (K.typedAlgebra L)) :
+    coefficientwise (K.algebraSelectionExpectation σ) F ∈ seriesIn (K.typedAlgebra L) :=
+  coefficientwise_mem_seriesIn
+    (fun _ hx => K.algebraSelectionExpectation_mem_typedAlgebra h1 σ hx) hF
+
+/-- **Theorem 5.6(3)** (ALG-340) on the series: under (C1), `E_σ` depends on `Λ_L[[z]]` only on
+`σ|_L`. -/
+theorem coefficientwise_algebraSelectionExpectation_eq_of_restriction_eq (h1 : K.TypesKept)
+    {L : Set Ty} {σ σ' : Selection k Ty} (h : K.restriction L σ = K.restriction L σ')
+    {F : PowerSeries K.ClassAlgebra} (hF : F ∈ seriesIn (K.typedAlgebra L)) :
+    coefficientwise (K.algebraSelectionExpectation σ) F =
+      coefficientwise (K.algebraSelectionExpectation σ') F :=
+  coefficientwise_eq_iff.2 (fun _ hx => K.algebraSelectionExpectation_eq_of_restriction_eq h1 h hx)
+    F hF
+
+/-- **Theorem 5.6(3), necessity** (ALG-340) on the series: under (C2) and (R), `E_σ = E_{σ'}` on
+`Λ_L[[z]]` only if `σ|_L = σ'|_L`. -/
+theorem restriction_eq_of_coefficientwise_eq (h2 : K.Natural) (hR : K.Realised) {L : Set Ty}
+    {σ σ' : Selection k Ty}
+    (h : ∀ F ∈ seriesIn (K.typedAlgebra L), coefficientwise (K.algebraSelectionExpectation σ) F =
+      coefficientwise (K.algebraSelectionExpectation σ') F) :
+    K.restriction L σ = K.restriction L σ' :=
+  K.restriction_eq_of_algebraSelectionExpectation_eq h2 hR (coefficientwise_eq_iff.1 h)
+
+/-- **Theorem 5.6(3)** (ALG-340) on the series: under (C1), (C2) and (R), `E_σ = E_{σ'}` on
+`Λ_L[[z]]` exactly when `σ|_L = σ'|_L`. -/
+theorem coefficientwise_algebraSelectionExpectation_eq_iff (h1 : K.TypesKept) (h2 : K.Natural)
+    (hR : K.Realised) {L : Set Ty} {σ σ' : Selection k Ty} :
+    (∀ F ∈ seriesIn (K.typedAlgebra L), coefficientwise (K.algebraSelectionExpectation σ) F =
+        coefficientwise (K.algebraSelectionExpectation σ') F) ↔
+      K.restriction L σ = K.restriction L σ' :=
+  ⟨K.restriction_eq_of_coefficientwise_eq h2 hR,
+    fun h _ hF => K.coefficientwise_algebraSelectionExpectation_eq_of_restriction_eq h1 h hF⟩
+
+/-- **Corollary 5.10, the composite** (ALG-341) on the series: under (C1), (C2) and (C4),
+`E_{B,R₂} E_{A,R₁} = E_σ` for `σ := (A, R₁) · (B, R₂)`, coefficientwise. -/
+theorem coefficientwise_algebraExpectation_comp_eq_selection [CharZero k] (h1 : K.TypesKept)
+    (h2 : K.Natural) (h4 : K.Staged) (A B : Set Sym) (R₁ R₂ : Set Ty)
+    (F : PowerSeries K.ClassAlgebra) :
+    coefficientwise (K.algebraExpectation R₂ B) (coefficientwise (K.algebraExpectation R₁ A) F) =
+      coefficientwise (K.algebraSelectionExpectation (K.selectionOn A R₁ * K.selectionOn B R₂))
+        F := by
+  rw [← coefficientwise_mul, K.algebraExpectation_mul_algebraExpectation h1 h2 h4]
+
+/-- **Corollary 5.10** (ALG-341) on the series: under (C1), (C2) and (C4),
+`E_{B,R₂} E_{A,R₁} = E_{A ∪ B,R₂}` on `Λ_L[[z]]` if (a) `R₁ ∩ 𝕋_A ∩ L ⊆ R₂` and
+`R₂ ∩ 𝕋_{A∖B} ∩ L ⊆ R₁`, and (b) `L` is in the covering regime for `A ∩ B` and `R₁`. -/
+theorem coefficientwise_algebraExpectation_comp_eq_of [CharZero k] (h1 : K.TypesKept)
+    (h2 : K.Natural) (h4 : K.Staged) {A B : Set Sym} {R₁ R₂ L : Set Ty}
+    (ha : R₁ ∩ K.typesOn A ∩ L ⊆ R₂ ∧ R₂ ∩ K.typesOn (A \ B) ∩ L ⊆ R₁)
+    (hb : K.Covering L (A ∩ B) R₁) {F : PowerSeries K.ClassAlgebra}
+    (hF : F ∈ seriesIn (K.typedAlgebra L)) :
+    coefficientwise (K.algebraExpectation R₂ B) (coefficientwise (K.algebraExpectation R₁ A) F) =
+      coefficientwise (K.algebraExpectation R₂ (A ∪ B)) F := by
+  rw [K.coefficientwise_algebraExpectation_comp_eq_selection h1 h2 h4,
+    algebraExpectation_eq_algebraSelectionExpectation]
+  exact K.coefficientwise_algebraSelectionExpectation_eq_of_restriction_eq h1
+    (K.restriction_selectionOn_mul_eq_iff.2 ⟨ha, hb⟩) hF
+
+/-- **Corollary 5.10** (ALG-341) on the series, both directions: in a linear contraction system
+that satisfies (C1), (C2), (C4) and (R), `E_{B,R₂} E_{A,R₁} = E_{A ∪ B,R₂}` on `Λ_L[[z]]` exactly
+when (a) and (b) hold. -/
+theorem coefficientwise_algebraExpectation_comp_eq_iff [CharZero k] (h1 : K.TypesKept)
+    (h2 : K.Natural) (h4 : K.Staged) (hR : K.Realised) {A B : Set Sym} {R₁ R₂ L : Set Ty} :
+    (∀ F ∈ seriesIn (K.typedAlgebra L),
+      coefficientwise (K.algebraExpectation R₂ B) (coefficientwise (K.algebraExpectation R₁ A) F) =
+        coefficientwise (K.algebraExpectation R₂ (A ∪ B)) F) ↔
+      (R₁ ∩ K.typesOn A ∩ L ⊆ R₂ ∧ R₂ ∩ K.typesOn (A \ B) ∩ L ⊆ R₁) ∧
+        K.Covering L (A ∩ B) R₁ := by
+  refine ⟨fun h => K.restriction_selectionOn_mul_eq_iff.1
+    (K.restriction_eq_of_coefficientwise_eq h2 hR fun F hF => ?_),
+    fun h _ hF => K.coefficientwise_algebraExpectation_comp_eq_of h1 h2 h4 h.1 h.2 hF⟩
+  rw [← K.coefficientwise_algebraExpectation_comp_eq_selection h1 h2 h4,
+    ← algebraExpectation_eq_algebraSelectionExpectation]
+  exact h F hF
+
+end Series
+
 end LinearContractionSystem
 
 end Contraction
