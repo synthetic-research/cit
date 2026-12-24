@@ -588,8 +588,12 @@ Definition~\ref{def:selection} is therefore forced: in a contraction system
 that satisfies \textup{(C1)}--\textup{(C4)} and \textup{(R)}, as stellar
 resolution does, $\Int_{\sel''}(X) \simeq \Int_{\sel'}(\Int_\sel(X))$ over
 $\Rk$, keeping degrees, for every groupoid $X$ over $\Rk$ exactly when
-$\sel'' = \sel \cdot \sel'$, and $\Int_{\sel''}(X) \simeq X$ in the same
-sense for every $X$ exactly when $\sel'' = (0, \emptyset)$.
+$\sel'' = \sel \cdot \sel'$, by Theorem~\ref{thm:marked-stage} and
+Proposition~\ref{staging:prop:compare}(4) for $L := \Types$, as every
+groupoid over $\Rk$ lies over $\Rk^{\Types}$; and
+$\Int_{\sel''}(X) \simeq X$ in the same sense for every $X$ exactly when
+$\sel'' = (0, \emptyset)$, by Lemma~\ref{staging:lem:lone} and
+Proposition~\ref{staging:prop:compare}(4).
 
 % ---------------------------------------------------------------------------
 \subsection{Programmes}\label{staging:sec:programmes}
@@ -644,22 +648,26 @@ is.
 
 \paragraph{Survivors.} A link of an admissible interaction joins two
 literals with one symbol, the \emph{symbol} of the link, and the link is
-\emph{on} $A$ when its symbol is in $A$. A position that an execution
-leaves unlinked keeps its type, and the execution does not require that
-type (Lemma~\ref{lem:inert}(1)). In stellar resolution, relative to a requirement
-that contains $\Req(X)$, no label of $X$ is then complementary to a label
-on $A$ that an interaction accepted on $A$ leaves unlinked, and no two
-values that two such interactions leave unlinked on $A$ are complementary:
-residuals never link on $A$ (Lemma~\ref{lem:inert}(2)). So a context free
-of $A$ can neither link the residuals of $X_A$ on $A$ nor require them, and
-a second execution is blind to $A$: $\Int_B(X_A + W) = \Int_{A \cup B}(X_A
-+ W)$ for $W$ free of $A$ and every set of symbols $B$
-(Lemma~\ref{lem:inert}(3)). The literals on $A$ that the first stage
-leaves unlinked, its \emph{survivors}, stay in the residuals; execution
-does not eliminate $A$. In the first stage, a programme with no
-label on $A$ stays aside: executing $X + W$ on $A$, relative to any
-requirement, executes $X$ and leaves each object of $W$ alone
-(Corollary~\ref{cor:sums}).
+\emph{on} $A$ when its symbol is in $A$. The literals on $A$ that an
+execution on $A$ leaves unlinked, its \emph{survivors}, stay in the
+residuals: execution does not eliminate $A$. Lemma~\ref{lem:inert} says
+what becomes of them.
+\begin{enumerate}
+\item A position that an execution leaves unlinked keeps its type, and
+  the execution does not require that type.
+\item In stellar resolution, relative to a requirement that contains
+  $\Req(X)$, no label of $X$ is complementary to a survivor of an
+  interaction accepted on $A$, and no two values that two such
+  interactions leave unlinked on $A$ are complementary: residuals never
+  link on $A$.
+\item So a context free of $A$ can neither link the residuals of $X_A$ on
+  $A$ nor require them, and a second execution is blind to $A$:
+  $\Int_B(X_A + W) = \Int_{A \cup B}(X_A + W)$ for $W$ free of $A$ and
+  every set of symbols $B$.
+\end{enumerate}
+In the first stage, a programme with no label on $A$ stays aside:
+executing $X + W$ on $A$, relative to any requirement, executes $X$ and
+leaves each object of $W$ alone (Corollary~\ref{cor:sums}).
 
 \paragraph{The staging theorem.}\label{sec:staging-theorem} When is the
 two-stage execution the execution of $A \cup B$? By
@@ -687,8 +695,9 @@ equivalence over $\Rc$,
 \begin{leftdisplay}
 \Expand &\colon \Int_B(X_A + W) \to \Int_{A \cup B}(X + W),
 \end{leftdisplay}
-that keeps weights and degrees. Its quasi-inverse is collapse, which cuts
-along the links on $A$ between instances that carry objects of $X$, and
+that keeps weights and degrees. Its quasi-inverse is collapse, which groups
+the instances that carry objects of $X$ into the components of the links
+on $A$ between them, and
 $\Collapse \circ \Expand$ and $\Expand \circ \Collapse$ are isomorphic, as
 maps over $\Rc$, to the identities by the canonical renamings of instances.
 In particular,
@@ -699,13 +708,15 @@ In particular,
 
 \emph{Separation.} If $W$ is only private on $A \setminus B$, as every
 programme is when $A \subseteq B$, expansion is still a fully faithful map
-over $\Rc$ that keeps weights and degrees, and it is an equivalence exactly
-when no object of $\Int_{A \cup B}(X + W)$ has a link between an instance
+over $\Rc$ that keeps weights and degrees, and it is an equivalence, with
+the quasi-inverse collapse, exactly when no object of
+$\Int_{A \cup B}(X + W)$ has a link between an instance
 that carries an object of $W$ and an occurrence, at an instance that
 carries an object of $X$, whose label lies in $\Req(X)$ and has its symbol
 in $A$.
 
-\emph{Exactness.} More generally, let $A$ and $B$ be sets of symbols and
+\emph{Exactness, in any contraction system.} More generally, let $A$ and
+$B$ be sets of symbols and
 $\selr_1$, $\selr_2$ and $L$ sets of types of a contraction system that
 satisfies \textup{(C1)}--\textup{(C4)}, let $X$ be a groupoid over
 $\Rk^L$, and let $\sel := (A, \selr_1) \cdot (B, \selr_2)$. Forgetting the
@@ -752,12 +763,14 @@ Consider the conditions
 % Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids,
 % Contraction.SymmetricClass.expansionEquivOr, at main 8438f77d (programmes
 % whose clauses carry no groups and whose requirements are presented, with W
-% free of A; acceptedExpansion_bijective, residual_variant and
-% exists_accepted_iso_expand for A in B); by hand: that expansion keeps
-% weights and degrees, collapse as its quasi-inverse, the general case,
-% including clauses with groups and requirements that are not presented,
-% contexts that are private on A minus B and separated on the intersection,
-% the separation part, and exactness, proof in the paper
+% free of A for the equivalence; acceptedExpansion_bijective, residual_variant
+% and exists_accepted_iso_expand for A in B; acceptedExpansion_bijective and
+% residual_variant, for A in B and any W, give the fully faithful half of the
+% separation part); by hand: that expansion keeps weights and degrees,
+% collapse as its quasi-inverse, the general case, including clauses with
+% groups and requirements that are not presented, contexts that are private
+% on A minus B and separated on the intersection, the rest of the separation
+% part, and exactness, proof in the paper
 
 By Theorem~\ref{thm:marked-stage} the two stages are one execution of the
 composite selection, and by Proposition~\ref{staging:prop:compare} the
@@ -768,17 +781,19 @@ lie in what the other requires, hence both lie in $\Req(X)$, so every link
 between labels of $X$ is forced, and a link on $A \cap B$ between them is
 formed in the first stage or not at all. For the programme form, the proof
 tags each position with the programme it comes from, so that the first
-stage sees $X$ alone and leaves $W$ aside, by (P1) on $A \setminus B$ and
-Corollary~\ref{cor:sums}; (P2) makes the requirements agree on
-$A \setminus B$. A link on $A \cap B$ between $W$ and an occurrence that
+stage sees $X$ alone and leaves $W$ aside (Corollary~\ref{cor:sums});
+(P1) on $A \setminus B$ keeps $W$ from offering the direct execution a
+link or a required type on $A \setminus B$, and (P2) makes the
+requirements agree there. A link on $A \cap B$ between $W$ and an occurrence that
 $X$ requires gets no mark from the composite selection, since the first
 stage had to form it and could not; such links are the ones of the
 separation part, and (S) excludes them. The proof is in
 Appendix~\ref{staging:app:programmes}.
 
 The theorem never inspects $X$: expansion substitutes the recorded
-interactions for the residual instances, and collapse cuts along the links
-of the first stage, in the same way for every programme. Lean proves the
+interactions for the residual instances, and collapse groups the instances
+into the components of the links of the first stage, in the same way for
+every programme. Lean proves the
 programme form for programmes whose clauses carry no groups and contexts
 free of $A$, on a skeletal presentation of $X_A$, in the form of a functor
 with a bijection on isomorphisms and on classes
@@ -813,7 +828,10 @@ in particular beside every $W$ of the theorem,
 \begin{leftdisplay}
 \Res\bigl((Y^\flat + W)_B\bigr) &= \Res\bigl((X + W)_{A \cup B}\bigr),
 \end{leftdisplay}
-and Theorem~\ref{thm:forgetting} counts the classes in each fibre.
+and Theorem~\ref{thm:forgetting}(1) and~(2), which use only that expansion
+is an equivalence, count the classes in each fibre; its rigidity criterion
+(3) needs $W$ free of $A$, as beside a separated context a survivor on
+$A \cap B$ can be linked to $W$ (Example~\ref{ex:symmetry}).
 % status: partly Lean: for W free of A, Contraction.SymmetricClass.expansionEquiv,
 % Contraction.SymmetricClass.expansionEquivOr,
 % Contraction.SymmetricClass.residual_expansionClass,
@@ -821,10 +839,15 @@ and Theorem~\ref{thm:forgetting} counts the classes in each fibre.
 % Contraction.autMulEquiv,
 % Contraction.expansionClass_eq_iff_toSymmetricClass_eq, at main 8438f77d,
 % for programmes whose groups are trivial and whose requirements are
-% presented, the groups and the forgotten groups for A in B; by hand:
-% programmes with groups, programmes whose requirements are not presented,
-% the groups and the forgotten groups for other A and B, contexts that are
-% only private and separated, and the sets of residuals, proof in the paper
+% presented, the groups and the forgotten groups for A in B; the sets of
+% residuals for W free of A and requirements that are presented, for A in B
+% and X with trivial groups, Programme.expansionClass_surjective,
+% Programme.hiding_resolventsAgree, Programme.hiding_sameClauses, and for
+% all A and B, Programme.hide_union_hide_sameClauses, at main 8438f77d; by
+% hand: programmes with groups, programmes whose requirements are not
+% presented, the groups and the forgotten groups for other A and B, contexts
+% that are only private and separated, and the sets of residuals beside
+% them, proof in the paper
 
 \emph{Executing part of a plain programme.} Let $P$ and $Q$ be plain
 programmes and $A \subseteq B$ sets of symbols. Under the condition
@@ -833,7 +856,9 @@ of $A$, and the theorem gives $(P_A + Q)_B \simeq (P + Q)_B$, with no
 hypothesis on $P$; with the groups of $P_A$ forgotten, it gives
 $\Res(((P_A)^\flat + Q)_B) = \Res((P + Q)_B)$, and
 Theorem~\ref{thm:forgetting} gives the same counts when
-$\rigpub{A}{B}$ holds for $P$. By the separation part, the equivalence
+$\rigpub{A}{B}$ holds for $P$ (Definition~\ref{def:rigidity}: every
+automorphism of a class of $P$ on $A$ fixes the positions of its residual
+whose labels are literals on $B \setminus A$). By the separation part, the equivalence
 holds as soon as $Q$ is separated from $P$ on $A$, that is, when no
 literal of $P$ on $A$ that has a partner in $P$ has one in $Q$: the
 condition \cond{separated} of Section~\ref{sec:plain}.
@@ -843,11 +868,14 @@ condition \cond{separated} of Section~\ref{sec:plain}.
 % Programme.hide_embed_bijective_withResolvent, at main 8438f77d; by hand:
 % the equivalence with the groups kept, and the condition separated, proof
 % in the paper
+
 Programmes with the requirements of $X$ and of $W$ at which staging fails
 as soon as (P2) on $A \setminus B$ or separation fails, and a context
 satisfying (P1) alone at which it fails when $A \not\subseteq B$, are in
 the record \cite{StructureRecord}, Chapter ``Refinements and witnesses''.
-With one requirement, $\selr_1 = \selr_2 = \selr$, condition (a) holds and
+
+\emph{One requirement.} With one requirement, $\selr_1 = \selr_2 = \selr$,
+condition (a) holds and
 only covering can fail: $\Theta$ is an equivalence at every groupoid over
 $\Rk^L$ when $L$ is covering on $A \cap B$, in particular when $\selr$
 contains every type on $A \cap B$, as under completeness; and, in stellar
@@ -966,7 +994,8 @@ clause, and they are two classes. Right: the expansion of either, accepted
 on $\{\sy b, \sy e\}$; the dashed box holds the two instances of the copy
 of $\delta_2$, which are linked to each other on $\sy b$, and exchanging
 them relates the two ways of attaching $[\sy e^-, \sy a]$ and
-$[\sy e^-, \sy d]$. Collapse cuts along the links on $\sy b$. All have the
+$[\sy e^-, \sy d]$. Collapse groups the two instances linked on $\sy b$
+into one. All have the
 plain residual $[\sy a, \sy d]$.}
 \label{fig:twice}
 \end{figure}
@@ -1073,7 +1102,7 @@ No rigidity and no finiteness is assumed.
 \end{corollary}
 % status: partly Lean: for programmes whose requirements are presented, with
 % the groups forgotten, on sets, and on counts under rigidity, of (L1), (5), (6)
-% and the sums, Programme.union_comm,
+% and the laws of sums stated before the corollary, Programme.union_comm,
 % Programme.hide_hide_sameClauses,
 % Programme.hide_or_sameClauses_hide_hide,
 % Programme.hide_hide_sameCounts, Programme.compose_assoc_sameClauses,
@@ -1081,7 +1110,9 @@ No rigidity and no finiteness is assumed.
 % the contextual equivalences read on plain residuals, which forget the labels
 % and are coarser than those of (6) and (8),
 % Programme.ContextEquivE.union, Programme.ContextEquivE.hide_symbol,
-% Programme.compose_assoc_contextEquivE; at main 8438f77d; by hand: the
+% Programme.compose_assoc_contextEquivE; (4) for plain modules P and Q with
+% no literal of P on H' and none of Q on H, for the pruned programmes,
+% Programme.ofModule_union; at main 8438f77d; by hand: the
 % equivalences of the corollary, with labels and groups kept, also for
 % requirements that are not presented, proof in the paper
 
