@@ -924,13 +924,12 @@ labels, and so does a system with no terms at all.
   $\cp_{B,\Types}$ is the completeness projection $\cp_B$.
 \end{enumerate}
 \end{proposition}
-% status: Lean: (2), the system and its axioms with two positions,
-% Contraction.listSystem_axioms, its algebra with infinitely many
-% positions, Contraction.classLinearEquiv with
-% Contraction.PlacedConfiguration.forget_mul and
-% Contraction.PlacedConfiguration.forget_one, and cp_{B,Types} = cp_B,
-% Contraction.forgetLinear_project_univ, at main d7d539f7; (1), the system,
-% Contraction.labelledSystem, and its axioms with two positions,
+% status: Lean: (2), the system and its axioms with at least two positions,
+% Contraction.listSystem_axioms, and cp_{B,Types} = cp_B,
+% Contraction.forgetLinear_project_univ, at main d7d539f7, and its algebra
+% with infinitely many positions, as an algebra isomorphism,
+% Contraction.classAlgEquiv, at main 30e8bfc0; (1), the system,
+% Contraction.labelledSystem, and its axioms with at least two positions,
 % Contraction.labelledSystem_axioms, at main c613a79b, and its algebra with
 % infinitely many positions, the labelled configuration algebra of
 % Definition def:algebra, Contraction.labelledAlgEquiv, with D_B and
@@ -958,7 +957,8 @@ For every set of symbols $B$, and with no condition on any requirement,
 % def:algebra, with D_B on it from Proposition prop:contraction-stellar(1)
 % and on the configuration algebra that of Proposition
 % prop:contraction-stellar(2), the contraction operator of the list model by
-% Contraction.listAlgEquiv_classContraction, with infinitely many positions:
+% Contraction.classAlgEquiv_classContraction, at main 30e8bfc0, with
+% infinitely many positions:
 % Forget, Contraction.forgetLabelsAlg, commutes with D_B,
 % Contraction.forgetLabelsAlg_labelledContraction, coefficientwise on the
 % series, Contraction.coefficientwise_forgetLabelsAlg_labelledContraction,
