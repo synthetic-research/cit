@@ -14115,7 +14115,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 2673,
-     "end_line": 2924
+     "end_line": 2928
     }
    ],
    "cites": [
@@ -14128,7 +14128,7 @@
     "cfg:thm-two-lifts"
    ],
    "fingerprint": "590213130d287edb",
-   "proof_fingerprint": "8a6b8ab3a5aa4301",
+   "proof_fingerprint": "f4e86dac2110b02e",
    "statement": "For every positive sequent with units $\\Gamma \\vdash C$, every response\nfunction with property (P) is the response $H_\\pi$ of a cut-free proof\n$\\pi$ of $\\Gamma \\vdash C$ with atomic axioms.",
    "checks": []
   },
@@ -14176,8 +14176,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2927,
-     "end_line": 2953
+     "line": 2931,
+     "end_line": 2957
     }
    ],
    "cites": [
@@ -14214,8 +14214,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3333,
-     "end_line": 3404
+     "line": 3337,
+     "end_line": 3408
     }
    ],
    "cites": [
@@ -14258,8 +14258,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3407,
-     "end_line": 3486
+     "line": 3411,
+     "end_line": 3490
     }
    ],
    "cites": [
@@ -14304,8 +14304,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3575,
-     "end_line": 3688
+     "line": 3579,
+     "end_line": 3692
     }
    ],
    "cites": [
@@ -14345,8 +14345,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3691,
-     "end_line": 3732
+     "line": 3695,
+     "end_line": 3736
     }
    ],
    "cites": [
@@ -14384,8 +14384,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3735,
-     "end_line": 3843
+     "line": 3739,
+     "end_line": 3847
     }
    ],
    "cites": [
@@ -14453,8 +14453,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3846,
-     "end_line": 3897
+     "line": 3850,
+     "end_line": 3901
     }
    ],
    "cites": [
@@ -14487,8 +14487,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3900,
-     "end_line": 3973
+     "line": 3904,
+     "end_line": 3977
     }
    ],
    "cites": [
@@ -14871,8 +14871,8 @@
    "title": "Readings",
    "label": "cfg:lem-reading",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 2994,
-   "end_line": 3011,
+   "line": 2998,
+   "end_line": 3015,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -14881,8 +14881,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3014,
-     "end_line": 3084
+     "line": 3018,
+     "end_line": 3088
     }
    ],
    "cites": [
@@ -14915,8 +14915,8 @@
    "title": "The forest lift gives a response function",
    "label": "cfg:lem-uniform-responses",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3086,
-   "end_line": 3096,
+   "line": 3090,
+   "end_line": 3100,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -14925,8 +14925,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3099,
-     "end_line": 3152
+     "line": 3103,
+     "end_line": 3156
     }
    ],
    "cites": [
@@ -14952,8 +14952,8 @@
    "title": "Square roots",
    "label": "cfg:lem-square-roots",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3158,
-   "end_line": 3161,
+   "line": 3162,
+   "end_line": 3165,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -14962,8 +14962,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3164,
-     "end_line": 3178
+     "line": 3168,
+     "end_line": 3182
     }
    ],
    "cites": [],
@@ -14982,8 +14982,8 @@
    "title": "Sizes of generated laws",
    "label": "cfg:lem-generated",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3195,
-   "end_line": 3206,
+   "line": 3199,
+   "end_line": 3210,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -14992,8 +14992,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3209,
-     "end_line": 3252
+     "line": 3213,
+     "end_line": 3256
     }
    ],
    "cites": [],
@@ -15015,8 +15015,8 @@
    "title": "Chains",
    "label": "cfg:lem-chain",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3254,
-   "end_line": 3259,
+   "line": 3258,
+   "end_line": 3263,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -15025,8 +15025,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3262,
-     "end_line": 3297
+     "line": 3266,
+     "end_line": 3301
     }
    ],
    "cites": [
@@ -15049,8 +15049,8 @@
    "title": "From chains to templates",
    "label": "cfg:lem-global",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3299,
-   "end_line": 3303,
+   "line": 3303,
+   "end_line": 3307,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -15059,8 +15059,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3306,
-     "end_line": 3330
+     "line": 3310,
+     "end_line": 3334
     }
    ],
    "cites": [
@@ -15083,8 +15083,8 @@
    "title": "Compounds",
    "label": "cfg:lem-compounds",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3504,
-   "end_line": 3512,
+   "line": 3508,
+   "end_line": 3516,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -15093,8 +15093,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3515,
-     "end_line": 3532
+     "line": 3519,
+     "end_line": 3536
     }
    ],
    "cites": [],
@@ -15115,8 +15115,8 @@
    "title": "Balanced blocks",
    "label": "cfg:lem-balanced-blocks",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3534,
-   "end_line": 3542,
+   "line": 3538,
+   "end_line": 3546,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -15125,8 +15125,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3545,
-     "end_line": 3572
+     "line": 3549,
+     "end_line": 3576
     }
    ],
    "cites": [],

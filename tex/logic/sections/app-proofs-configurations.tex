@@ -2724,7 +2724,9 @@ leaves exactly once.
 
 (c) \emph{There is a map $a \mapsto C(a)$ on $U$ such that every finite
 list of distinct members of $U$ is represented by their families.}
-Enumerate $U = \{u_1, u_2, \dots\}$, and let $\mathcal D_k$ be the set of
+Enumerate $U$ as a sequence $u_1, u_2, \dots$, finite or infinite; if
+$U$ has $K$ members, the choices below stop at $d_K$. Let $\mathcal D_k$
+be the set of
 the tuples that represent $(u_1, \dots, u_k)$, a nonempty finite orbit of
 $G$ by~(a). Setting the last variable to $0$ shows that dropping the last
 member maps $\mathcal D_{k + 1}$ into $\mathcal D_k$, compatibly with
@@ -2775,9 +2777,11 @@ not a witness, and keep the children without leaves, $m_e$ copies of each
 $e \in U$. By~(c), at the counts $1$ and $m_e$, $H(t')$ is $S$ with $\sum
 C(a_{i, c}) + \sum m_e \, C(e)$ added, for $t' := t_\emptyset + \sum
 a_{i, c} + \sum m_e \, e$. The map $\kappa$ that sends the labels of
-$a_{i, c}$ to those of $T_{i, c}$ and fixes the others is injective, and
-$\kappa \cdot t' = t$; so $H(t) = \kappa \cdot H(t')$, and $\kappa \cdot
-C(a_{i, c}) = C^*(i, T_{i, c})$.
+$a_{i, c}$ to those of $T_{i, c}$ and fixes the others is injective on
+the labels of $t'$, which is fully labelled, and $\kappa \cdot t' = t$; so
+$H(t) = \kappa \cdot H(t')$, as the extension of $H$ commutes with every
+relabelling, and $\kappa \cdot C(a_{i, c}) = C^*(i, T_{i, c})$, as
+$\kappa$ is injective on the labels of $a_{i, c}$.
 
 \emph{The induced responses.} For an exponential slot $i$, let $Z$ be the
 list of the ${!X_v}$, $v \in V$, in a fixed order, and, for a fully
