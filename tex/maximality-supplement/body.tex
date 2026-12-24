@@ -676,12 +676,12 @@ holds in each of the following cases:
 
 \begin{proof}
 (1) By \compI, Fact~``Covers'', every interaction in $\Int_A(P)$ is a tree,
-and the rigidity lemma of \compI applies to each $\delta_\kappa$. (2) If
+and \compI, Lemma~``Rigidity'', applies to each $\delta_\kappa$. (2) If
 $r_\kappa$ is the clause of an instance of an accepted interaction
 $\varepsilon$, then $\Expand(\varepsilon)$ lies in $\Int_A(Q + P)$ by
 Lemma~\ref{lem:expansion}, hence is a tree by \compI, Fact~``Covers''; the
 copy of $\delta_\kappa$ in it is a connected part of a tree, hence a tree,
-and the rigidity lemma of \compI applies.
+and \compI, Lemma~``Rigidity'', applies.
 \end{proof}
 
 Lean proves both cases, the first for any completion of either stage
@@ -902,7 +902,7 @@ occurrence is unlinked in every admissible interaction over $P$, so the
 three cases are exhaustive, and in case~(c) $\ell[\theta_\kappa] \ndual m$
 because \cond{finds partners} fails at $m$. For the last claim,
 \cond{rigid} fails by \compI, Corollary~``Plain staging under structural maximality''(3). The class $\kappa$
-at fault is not a tree, by the rigidity lemma of \compI, so $P_A$ has
+at fault is not a tree, by \compI, Lemma~``Rigidity'', so $P_A$ has
 infinitely many classes by \compI, Fact~``Covers''; and $\delta_\kappa$ is a
 block of the expansion of a staged class, which is an accepted interaction
 over $Q + P$ by Lemma~\ref{lem:expansion} and is not a tree either, so
@@ -1134,7 +1134,7 @@ positions are forgotten, for residual programmes with finite weights and
 finitely many classes in each degree, given infinitely many fresh symbols;
 Proposition~\ref{context:prop-sm-limits} shows that no invariant of this
 kind works without either finiteness hypothesis. We use the weights, the
-full abstraction theorem for weights and the merging lemma of~\compI.
+full abstraction theorem for weights of~\compI, and its Lemma~``Merging''.
 
 Without completeness the labels no longer drop out, since a label is
 required only when it lies in the requirement; what the weights see is then
