@@ -2344,8 +2344,6 @@ with $0 \in E$.
   progression of $|E|$ terms.
 \item If $E$ is a progression of four terms or more, some factorisation
   of $E$ is not tight.
-\item If $|E_1| = 2$ or $|E_2| = 2$, and the factorisation is not tight,
-  then $E$ contains a progression of four terms.
 \end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
@@ -2366,24 +2364,6 @@ progression of $|E|$ terms.
 = 0$, or that $m \ge 2$ and $M \ge 1$. Then $E_1 := \{0, d\}$ and $E_2 :=
 \{-md\} \cup \{jd : -m + 2 \le j \le M - 1\}$ contain $0$, $E_1 + E_2 =
 E$, and $q := (-m + 1)d$ has $q + E_1 \subseteq E$ and $q \notin E_2$.
-
-(4) By symmetry let $E_1 = \{0, a\}$, $a \ne 0$, so that $E = E_2 \cup (a
-+ E_2)$. If some $q \in \pol(E_1)$ is not in $E_2$, then $q = a + b$ with
-$b \in E_2$, and $q + a = 2a + b \in E$ is not in $a + E_2$, as $a + b
-\notin E_2$; so $2a + b \in E_2$, and $E$ contains $b$, $a + b$, $2a + b$
-and $3a + b$. If some $p \in \pol(E_2)$ is not in $E_1$, replace $E$,
-$E_1$, $E_2$ and $p$ by their negatives if needed, which keeps all these
-notions, so that $a > 0$; then $\min E = \min E_2$, and $p > 0$, as $p \ne
-0$ and $p + \min E_2 \in E$ is not below $\min E$; and $\max E_2 + p \in
-E$ is not in $E_2$, so $\max E_2 + p - a \in E_2$, and $p < a$, as $p \ne
-a$. Translating $E$ and $E_2$ by $-\min E_2$, which keeps $p + E_2
-\subseteq E = E_2 \cup (a + E_2)$ and the progressions, let $\min E_2 =
-0$; then $p \in E_2$, as $p - a < 0$. If $2p \in E_2$, then $E$ contains
-$0$, $p$, $2p$ and $3p \in p + E_2$. Otherwise $2p \in p + E_2$ lies in $a
-+ E_2$, so $c := 2p - a \in E_2$, and $c + p = 3p - a \in E_2 \cup (a +
-E_2)$: if $3p - a \in E_2$, $E$ contains $0$, $p$, $2p = c + a$ and $3p$;
-if $3p - 2a \in E_2$, it contains $3p - 2a$, $c$, $p$ and $a$, a
-progression with difference $a - p$.
 \end{proof}
 
 \begin{lemma}[Jumps]\label{cfg:lem-jumps}
@@ -2405,6 +2385,8 @@ $\delta \in J$, and $r$ has a cycle $\xi_0 \mapsto \xi_1 \mapsto \dots
   9$.
 \item If $k = 4$ and the $\delta_i$ take at most three values, $E$
   contains a progression of four terms.
+\item If $|E_1| = 2$ or $|E_2| = 2$, $E$ contains a progression of four
+  terms.
 \end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
@@ -2451,6 +2433,13 @@ are, (1) applies. Otherwise two opposite ones are; rotating the cycle,
 let $\delta_0 = \delta_2 =: \delta$. Then $E$ contains $\xi_0 + q -
 \delta$, $\xi_1 + q - \delta = \xi_0 + q$, $\xi_2 + q - \delta_1 = \xi_0
 + q + \delta$ and $\xi_3 + q - \delta_1 = \xi_0 + q + 2\delta$.
+
+(5) If $|E_1| = 2$, then $k = 2$, and (2) applies. If $|E_2| = 2$, the
+jumps take at most two values, as $J$ has two elements. If two
+cyclically adjacent ones are equal, (1) applies; otherwise they alternate
+between two values $\delta$ and $\delta'$, so $k$ is even, $\tfrac{k}{2}
+(\delta + \delta') = 0$ and $\xi_2 = \xi_0 + \delta + \delta' = \xi_0$,
+which forces $k = 2$, where (2) applies.
 \end{proof}
 
 \emph{Proof of~(3).} By~(2), for $t \in F$, $e^{\rho_{\mathrm{sw}}}$ is a
@@ -2468,8 +2457,8 @@ and~(2), $|E_1|, |E_2| \ge 2$ and $|E| \ge |E_1| + |E_2|$. If $|E| \le
 = |E_2| = 2$, and $|E_1| + |E_2| \ge 5$ otherwise; so $E$ is a
 progression of four or five terms, by
 Lemma~\ref{cfg:lem-factorisations}(2). If $E$ contains no progression of
-four terms, then $|E_1|, |E_2| \ge 3$, by
-Lemma~\ref{cfg:lem-factorisations}(4), and $|E| \ge |E_1| + |E_2| + 1
+four terms, then $|E_1|, |E_2| \ge 3$, by Lemma~\ref{cfg:lem-jumps}(5),
+and $|E| \ge |E_1| + |E_2| + 1
 \ge 7$, as equality in Lemma~\ref{cfg:lem-factorisations}(2) would make
 $E$ a progression of at least six terms. If moreover $|E| \le 8$, then
 $|E_1| + |E_2| \le 7$, so $|E_1| \le 4$, and the map $r$ of

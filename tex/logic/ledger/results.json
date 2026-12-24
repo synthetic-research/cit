@@ -13818,7 +13818,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 1970,
-     "end_line": 2505
+     "end_line": 2494
     }
    ],
    "cites": [
@@ -13844,7 +13844,7 @@
     "cfg:thm-crossed"
    ],
    "fingerprint": "bfe643f5e4daf8ae",
-   "proof_fingerprint": "bd3b0022d25857cc",
+   "proof_fingerprint": "a3363538b27d6040",
    "statement": "Theorem~\\ref{cfg:thm-mll}(2) does not extend to the unit. For a finite\nnonempty set $F$ of positive numbers, let $\\foc_F$ be the focus that\naccepts exactly the $t\\emptyconf$ with $t \\in F$; we write $\\foc_{1,\\mu}$\nfor $\\foc_{\\{1, \\mu\\}}$, and so on. Let $0 < \\mu < \\infty$ and $\\mu \\ne\n1$. Both scalars that $\\foc_{1,\\mu}$ accepts are maps $\\cunitp \\to\n\\cunitm$ (Proposition~\\ref{cfg:prop-slack}(2)), so the sequent ${\\vdash}\n\\unitm$, whose cut-free proofs all use the nullary mix rule, has two\nuniform points, as $\\unitm$ has two points in Chu spaces over $\\{0, 1\\}$\n\\cite[Rem.~6.2]{DevarajanHughesPlotkinPratt2026}; and no scalar is a map\n$\\cunitm \\to \\cunitp$, the direction that the binary mix rule needs. The\nfailure persists in the intuitionistic fragment, which has no sequent\n${\\vdash} \\unitm$. Let $N := \\alpha \\multimap \\alpha$ and $H := N\n\\multimap \\unitp$. In the sequent\n\\begin{leftdisplay}\n&H, H \\vdash \\unitp, \\quad\\text{that is,}\\quad (\\alpha \\multimap \\alpha)\n  \\multimap \\unitp,\\ (\\alpha \\multimap \\alpha) \\multimap \\unitp \\vdash\n  \\unitp,\n\\end{leftdisplay}\nlet $\\rho_{\\mathrm{id}}$ be the linking that joins, in each hypothesis,\nthe argument of $\\alpha \\multimap \\alpha$ to its result, and\n$\\rho_{\\mathrm{sw}}$, the \\emph{crossed linking}, the one that joins the\nargument in each hypothesis to the result in the other. The cut-free\nproofs of the sequent with atomic axioms all have the linking\n$\\rho_{\\mathrm{id}}$, and $e^{\\rho_{\\mathrm{sw}}}$ is the series of no\nproof: the series of every proof is a uniform point at every focus\n(Proposition~\\ref{cfg:prop-imll-units}(1)), and $e^{\\rho_{\\mathrm{sw}}}$\nis not one at the empty focus. Yet $e^{\\rho_{\\mathrm{sw}}}$ is a uniform\npoint at $\\foc_{1,\\mu}$, and at many other foci $\\foc_F$\n(Theorem~\\ref{cfg:thm-crossed}). Read as the one-sided sequent it stands\nfor, the sequent has a cut-free proof with the linking\n$\\rho_{\\mathrm{sw}}$ in multiplicative linear logic with units and both\nmix rules, with one nullary and one binary mix, and every such proof uses\nboth mix rules, equally often; once the units are erased,\n$\\rho_{\\mathrm{sw}}$ is a mix net and no proof net\n(Lemma~\\ref{cfg:lem-mix-units}). So $e^{\\rho_{\\mathrm{sw}}}$ is uniform at\n$\\foc_{1,\\mu}$, although no reading of the binary mix rule is sound there\n(Theorem~\\ref{cfg:thm-sound}(4)); the nullary rule is sound there, read\nas $\\emptyconf$ or as $\\mu\\emptyconf$ (Theorem~\\ref{cfg:thm-sound}(2)).\nNot every linking of a cut-free proof with both mix rules gives a uniform\npoint there: the sequent\n\\begin{leftdisplay}\n&(((\\alpha \\multimap \\unitp) \\multimap \\unitp) \\multimap \\alpha)\n  \\multimap \\unitp \\vdash \\unitp\n\\end{leftdisplay}\nhas one linking, that of a cut-free proof with one binary and one nullary\nmix, and every cut-free proof of it uses both mix rules; but at every\nnonempty focus other than the $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda <\n\\infty$, it has no uniform point.\n\nAt $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, the maps\n$\\lambda\\emptyconf \\colon \\cunitp \\to \\cunitm$ and\n$\\lambda^{-1}\\emptyconf \\colon \\cunitm \\to \\cunitp$ are inverse\n(Proposition~\\ref{cfg:prop-slack}(2) and~(3)); so the units are\nisomorphic, and \\slack\\ types form an isoMIX category\n\\cite[Def.~6.5 and Lemma~6.6]{CockettSeely1997}. Murawski and Ong note\nthat such models have a map from $(\\alpha \\multimap \\unitp) \\multimap\n\\unitp$ to $\\alpha$, while the sequent $(\\alpha \\multimap \\unitp)\n\\multimap \\unitp \\vdash \\alpha$ has no proof\n\\cite[p.~271]{MurawskiOng2003}. So it is here. At\n$\\eqto{\\lambda\\emptyconf}$, $(B \\multimap \\cunitp) \\multimap \\cunitp$ has\nthe points and the tests of $B$, and the series $e^w$ of the only linking\nof this sequent is a uniform point; it is the series of a cut-free proof\nwith one binary and one nullary mix, with the mix rules read as in\nTheorem~\\ref{cfg:thm-sound}(3) and the rules of the units as in\nLemma~\\ref{cfg:lem-unit-proofs}(2). At $\\foc_{1,\\mu}$ the sequent has no\nuniform point, so by Proposition~\\ref{cfg:prop-imll-units}(1) it has no\nproof, and $e^w$ is the series of none. The proofs are in\nAppendix~\\ref{cfg:app-mll-unit}.",
    "checks": []
   },
@@ -13867,7 +13867,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 1970,
-     "end_line": 2505
+     "end_line": 2494
     }
    ],
    "cites": [
@@ -13891,7 +13891,7 @@
     "cfg:rem-mll-unit"
    ],
    "fingerprint": "9475e6f11f1b5eb4",
-   "proof_fingerprint": "bd3b0022d25857cc",
+   "proof_fingerprint": "a3363538b27d6040",
    "statement": "Let $F$ be a finite nonempty set of positive numbers, and consider\n\\slack\\ types at $\\foc_F$ and the sequent $H, H \\vdash \\unitp$ of\nRemark~\\ref{cfg:rem-mll-unit}.\n\\begin{enumerate}\n\\item For every reading of $\\alpha$ as a \\slack\\ type on any object of\n  $\\Kar(\\Cfg)$, with the identity of that object in place of $e^{w_{\\sy\n  a}}$, $e^{\\rho_{\\mathrm{sw}}}$ meets every point of $H \\ctp H$ in\n  $\\emptyconf$.\n\\item If $1 \\in F$, the following are equivalent:\n  $e^{\\rho_{\\mathrm{sw}}}$ is a uniform point; it is a map $H \\ctp H \\to\n  \\cunitp$ for every reading of $\\alpha$ as in~(1); every factorisation\n  of $F$ is tight. For every $t \\in F$, $e^{\\rho_{\\mathrm{sw}}}$ is a\n  uniform point at $\\foc_F$ exactly when it is one at $\\foc_{F/t}$.\n\\item It is not a uniform point when $F$ is a geometric progression of\n  four terms or more. It is one when $F$ has at most five elements and is\n  not such a progression, and when $F$ has at most eight elements and\n  contains no geometric progression of four terms. It is one at\n  $\\foc_{1,2,3,4,8}$, and not at $\\foc_{1,2,3,4,6,8}$, nor at $\\foc_F$\n  for $F = \\{1, \\frac43, 2, \\frac83, 3, 4, 6, 12, 18\\}$, which contains\n  no geometric progression of four terms; so nine is the least number of\n  elements of a set $F$ without such a progression at whose focus\n  $e^{\\rho_{\\mathrm{sw}}}$ is not a uniform point.\n\\end{enumerate}",
    "checks": []
   },
@@ -13913,8 +13913,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2508,
-     "end_line": 2545
+     "line": 2497,
+     "end_line": 2534
     }
    ],
    "cites": [
@@ -13958,8 +13958,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2612,
-     "end_line": 2632
+     "line": 2601,
+     "end_line": 2621
     }
    ],
    "cites": [
@@ -13996,8 +13996,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2635,
-     "end_line": 2741
+     "line": 2624,
+     "end_line": 2730
     }
    ],
    "cites": [
@@ -14071,8 +14071,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2744,
-     "end_line": 2776
+     "line": 2733,
+     "end_line": 2765
     }
    ],
    "cites": [
@@ -14108,8 +14108,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2806,
-     "end_line": 2835
+     "line": 2795,
+     "end_line": 2824
     }
    ],
    "cites": [
@@ -14145,8 +14145,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2838,
-     "end_line": 2912
+     "line": 2827,
+     "end_line": 2901
     }
    ],
    "cites": [
@@ -14186,8 +14186,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2915,
-     "end_line": 2948
+     "line": 2904,
+     "end_line": 2937
     }
    ],
    "cites": [
@@ -14224,8 +14224,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2951,
-     "end_line": 3011
+     "line": 2940,
+     "end_line": 3000
     }
    ],
    "cites": [
@@ -14261,8 +14261,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3014,
-     "end_line": 3143
+     "line": 3003,
+     "end_line": 3132
     }
    ],
    "cites": [
@@ -14296,8 +14296,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3146,
-     "end_line": 3193
+     "line": 3135,
+     "end_line": 3182
     }
    ],
    "cites": [
@@ -14368,8 +14368,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3196,
-     "end_line": 3244
+     "line": 3185,
+     "end_line": 3233
     }
    ],
    "cites": [
@@ -14405,8 +14405,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3358,
-     "end_line": 3609
+     "line": 3347,
+     "end_line": 3598
     }
    ],
    "cites": [
@@ -14468,8 +14468,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3612,
-     "end_line": 3638
+     "line": 3601,
+     "end_line": 3627
     }
    ],
    "cites": [
@@ -14506,8 +14506,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4018,
-     "end_line": 4089
+     "line": 4007,
+     "end_line": 4078
     }
    ],
    "cites": [
@@ -14551,8 +14551,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4092,
-     "end_line": 4171
+     "line": 4081,
+     "end_line": 4160
     }
    ],
    "cites": [
@@ -14597,8 +14597,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4260,
-     "end_line": 4373
+     "line": 4249,
+     "end_line": 4362
     }
    ],
    "cites": [
@@ -14638,8 +14638,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4376,
-     "end_line": 4417
+     "line": 4365,
+     "end_line": 4406
     }
    ],
    "cites": [
@@ -14714,8 +14714,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4420,
-     "end_line": 4440
+     "line": 4409,
+     "end_line": 4429
     }
    ],
    "cites": [
@@ -14788,8 +14788,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4443,
-     "end_line": 4475
+     "line": 4432,
+     "end_line": 4464
     }
    ],
    "cites": [
@@ -14829,8 +14829,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4478,
-     "end_line": 4498
+     "line": 4467,
+     "end_line": 4487
     }
    ],
    "cites": [],
@@ -14861,8 +14861,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4501,
-     "end_line": 4698
+     "line": 4490,
+     "end_line": 4687
     }
    ],
    "cites": [
@@ -14909,8 +14909,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4701,
-     "end_line": 4713
+     "line": 4690,
+     "end_line": 4702
     }
    ],
    "cites": [
@@ -14946,8 +14946,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4716,
-     "end_line": 4742
+     "line": 4705,
+     "end_line": 4731
     }
    ],
    "cites": [
@@ -15023,8 +15023,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4745,
-     "end_line": 4766
+     "line": 4734,
+     "end_line": 4755
     }
    ],
    "cites": [
@@ -15062,8 +15062,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4769,
-     "end_line": 4789
+     "line": 4758,
+     "end_line": 4778
     }
    ],
    "cites": [
@@ -15099,8 +15099,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4792,
-     "end_line": 4807
+     "line": 4781,
+     "end_line": 4796
     }
    ],
    "cites": [
@@ -15176,8 +15176,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4810,
-     "end_line": 4833
+     "line": 4799,
+     "end_line": 4822
     }
    ],
    "cites": [],
@@ -15209,8 +15209,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4836,
-     "end_line": 4880
+     "line": 4825,
+     "end_line": 4869
     }
    ],
    "cites": [
@@ -15248,8 +15248,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4883,
-     "end_line": 4910
+     "line": 4872,
+     "end_line": 4899
     }
    ],
    "cites": [
@@ -15288,8 +15288,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4913,
-     "end_line": 4936
+     "line": 4902,
+     "end_line": 4925
     }
    ],
    "cites": [
@@ -15383,8 +15383,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4939,
-     "end_line": 5047
+     "line": 4928,
+     "end_line": 5036
     }
    ],
    "cites": [
@@ -15452,8 +15452,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5050,
-     "end_line": 5101
+     "line": 5039,
+     "end_line": 5090
     }
    ],
    "cites": [
@@ -15486,8 +15486,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5104,
-     "end_line": 5177
+     "line": 5093,
+     "end_line": 5166
     }
    ],
    "cites": [
@@ -15548,8 +15548,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5180,
-     "end_line": 5226
+     "line": 5169,
+     "end_line": 5215
     }
    ],
    "cites": [
@@ -15585,8 +15585,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5229,
-     "end_line": 5251
+     "line": 5218,
+     "end_line": 5240
     }
    ],
    "cites": [],
@@ -15618,8 +15618,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5254,
-     "end_line": 5316
+     "line": 5243,
+     "end_line": 5305
     }
    ],
    "cites": [
@@ -15659,8 +15659,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5319,
-     "end_line": 5412
+     "line": 5308,
+     "end_line": 5401
     }
    ],
    "cites": [
@@ -15752,8 +15752,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5415,
-     "end_line": 5543
+     "line": 5404,
+     "end_line": 5532
     }
    ],
    "cites": [
@@ -15786,8 +15786,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5546,
-     "end_line": 5660
+     "line": 5535,
+     "end_line": 5649
     }
    ],
    "cites": [
@@ -15826,8 +15826,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5663,
-     "end_line": 5699
+     "line": 5652,
+     "end_line": 5688
     }
    ],
    "cites": [
@@ -15863,8 +15863,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5702,
-     "end_line": 5827
+     "line": 5691,
+     "end_line": 5816
     }
    ],
    "cites": [
@@ -16221,7 +16221,7 @@
    "label": "cfg:lem-factorisations",
    "file": "sections/app-proofs-configurations.tex",
    "line": 2337,
-   "end_line": 2350,
+   "end_line": 2348,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16230,8 +16230,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2353,
-     "end_line": 2387
+     "line": 2351,
+     "end_line": 2367
     }
    ],
    "cites": [],
@@ -16240,9 +16240,9 @@
     "cfg:rem-mll-unit",
     "cfg:thm-crossed"
    ],
-   "fingerprint": "1ee6b0f362d65b47",
-   "proof_fingerprint": "535655a3f237d7ed",
-   "statement": "Let $(E_1, E_2)$ be a factorisation of a finite set $E$ of real numbers\nwith $0 \\in E$.\n\\begin{enumerate}\n\\item If $E_1 = \\{0\\}$ or $E_2 = \\{0\\}$, the factorisation is tight.\n\\item If $q \\in \\pol(E_1)$ and $q \\notin E_2$, then $|E_1| \\ge 2$ and\n  $|E| \\ge |E_1| + |E_2|$, and if $|E| = |E_1| + |E_2|$, $E$ is a\n  progression of $|E|$ terms.\n\\item If $E$ is a progression of four terms or more, some factorisation\n  of $E$ is not tight.\n\\item If $|E_1| = 2$ or $|E_2| = 2$, and the factorisation is not tight,\n  then $E$ contains a progression of four terms.\n\\end{enumerate}",
+   "fingerprint": "ca8c524e5d491301",
+   "proof_fingerprint": "9fe6186fa065b73c",
+   "statement": "Let $(E_1, E_2)$ be a factorisation of a finite set $E$ of real numbers\nwith $0 \\in E$.\n\\begin{enumerate}\n\\item If $E_1 = \\{0\\}$ or $E_2 = \\{0\\}$, the factorisation is tight.\n\\item If $q \\in \\pol(E_1)$ and $q \\notin E_2$, then $|E_1| \\ge 2$ and\n  $|E| \\ge |E_1| + |E_2|$, and if $|E| = |E_1| + |E_2|$, $E$ is a\n  progression of $|E|$ terms.\n\\item If $E$ is a progression of four terms or more, some factorisation\n  of $E$ is not tight.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -16253,8 +16253,8 @@
    "title": "Jumps",
    "label": "cfg:lem-jumps",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 2389,
-   "end_line": 2409,
+   "line": 2369,
+   "end_line": 2391,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16263,8 +16263,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2412,
-     "end_line": 2454
+     "line": 2394,
+     "end_line": 2443
     }
    ],
    "cites": [],
@@ -16273,9 +16273,9 @@
     "cfg:rem-mll-unit",
     "cfg:thm-crossed"
    ],
-   "fingerprint": "83c963aee3d9dee4",
-   "proof_fingerprint": "5ebb1c0754e9643f",
-   "statement": "Let $(E_1, E_2)$ be a factorisation of a finite set $E$ of real numbers\nwith $0 \\in E$, and let $q \\in \\pol(E_1)$, $q \\notin E_2$. For each $\\xi\n\\in E_1$ choose $r(\\xi) \\in E_1$ with $q + \\xi - r(\\xi) \\in E_2$, and let\n$J := q - E_2$. Then $\\xi + q - \\delta \\in E$ for all $\\xi \\in E_1$ and\n$\\delta \\in J$, and $r$ has a cycle $\\xi_0 \\mapsto \\xi_1 \\mapsto \\dots\n\\mapsto \\xi_{k-1} \\mapsto \\xi_0$ of distinct elements, with $2 \\le k \\le\n|E_1|$, whose jumps $\\delta_i := \\xi_{i+1} - \\xi_i$, with $\\xi_k :=\n\\xi_0$, lie in $J$, are not $0$ and sum to $0$.\n\\begin{enumerate}\n\\item If $\\xi$, $\\xi + \\delta$ and $\\xi + 2\\delta$ lie in $E_1$ for some\n  $\\delta \\in J$, then $E$ contains the progression $\\xi + q + \\{-\\delta,\n  0, \\delta, 2\\delta\\}$.\n\\item If $k = 2$, $E$ contains the progression $\\xi_0 + q + \\{-\\delta_0,\n  0, \\delta_0, 2\\delta_0\\}$.\n\\item If $k = 3$, $E$ contains a progression of four terms, or $|E| \\ge\n  9$.\n\\item If $k = 4$ and the $\\delta_i$ take at most three values, $E$\n  contains a progression of four terms.\n\\end{enumerate}",
+   "fingerprint": "f1897f151fb3e799",
+   "proof_fingerprint": "15c6190d2c8b736e",
+   "statement": "Let $(E_1, E_2)$ be a factorisation of a finite set $E$ of real numbers\nwith $0 \\in E$, and let $q \\in \\pol(E_1)$, $q \\notin E_2$. For each $\\xi\n\\in E_1$ choose $r(\\xi) \\in E_1$ with $q + \\xi - r(\\xi) \\in E_2$, and let\n$J := q - E_2$. Then $\\xi + q - \\delta \\in E$ for all $\\xi \\in E_1$ and\n$\\delta \\in J$, and $r$ has a cycle $\\xi_0 \\mapsto \\xi_1 \\mapsto \\dots\n\\mapsto \\xi_{k-1} \\mapsto \\xi_0$ of distinct elements, with $2 \\le k \\le\n|E_1|$, whose jumps $\\delta_i := \\xi_{i+1} - \\xi_i$, with $\\xi_k :=\n\\xi_0$, lie in $J$, are not $0$ and sum to $0$.\n\\begin{enumerate}\n\\item If $\\xi$, $\\xi + \\delta$ and $\\xi + 2\\delta$ lie in $E_1$ for some\n  $\\delta \\in J$, then $E$ contains the progression $\\xi + q + \\{-\\delta,\n  0, \\delta, 2\\delta\\}$.\n\\item If $k = 2$, $E$ contains the progression $\\xi_0 + q + \\{-\\delta_0,\n  0, \\delta_0, 2\\delta_0\\}$.\n\\item If $k = 3$, $E$ contains a progression of four terms, or $|E| \\ge\n  9$.\n\\item If $k = 4$ and the $\\delta_i$ take at most three values, $E$\n  contains a progression of four terms.\n\\item If $|E_1| = 2$ or $|E_2| = 2$, $E$ contains a progression of four\n  terms.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -16286,8 +16286,8 @@
    "title": "Points force wires",
    "label": "cfg:lem-wires",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 2562,
-   "end_line": 2570,
+   "line": 2551,
+   "end_line": 2559,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16296,8 +16296,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2573,
-     "end_line": 2609
+     "line": 2562,
+     "end_line": 2598
     }
    ],
    "cites": [],
@@ -16320,8 +16320,8 @@
    "title": "Forest templates",
    "label": "cfg:lem-forest-templates",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3287,
-   "end_line": 3311,
+   "line": 3276,
+   "end_line": 3300,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16330,8 +16330,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3314,
-     "end_line": 3355
+     "line": 3303,
+     "end_line": 3344
     }
    ],
    "cites": [],
@@ -16354,8 +16354,8 @@
    "title": "Readings",
    "label": "cfg:lem-reading",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3679,
-   "end_line": 3696,
+   "line": 3668,
+   "end_line": 3685,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16364,8 +16364,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3699,
-     "end_line": 3769
+     "line": 3688,
+     "end_line": 3758
     }
    ],
    "cites": [
@@ -16398,8 +16398,8 @@
    "title": "The forest lift gives a response function",
    "label": "cfg:lem-uniform-responses",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3771,
-   "end_line": 3781,
+   "line": 3760,
+   "end_line": 3770,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16408,8 +16408,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3784,
-     "end_line": 3837
+     "line": 3773,
+     "end_line": 3826
     }
    ],
    "cites": [
@@ -16435,8 +16435,8 @@
    "title": "Square roots",
    "label": "cfg:lem-square-roots",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3843,
-   "end_line": 3846,
+   "line": 3832,
+   "end_line": 3835,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16445,8 +16445,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3849,
-     "end_line": 3863
+     "line": 3838,
+     "end_line": 3852
     }
    ],
    "cites": [],
@@ -16465,8 +16465,8 @@
    "title": "Sizes of generated laws",
    "label": "cfg:lem-generated",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3880,
-   "end_line": 3891,
+   "line": 3869,
+   "end_line": 3880,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16475,8 +16475,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3894,
-     "end_line": 3937
+     "line": 3883,
+     "end_line": 3926
     }
    ],
    "cites": [],
@@ -16498,8 +16498,8 @@
    "title": "Chains",
    "label": "cfg:lem-chain",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3939,
-   "end_line": 3944,
+   "line": 3928,
+   "end_line": 3933,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16508,8 +16508,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3947,
-     "end_line": 3982
+     "line": 3936,
+     "end_line": 3971
     }
    ],
    "cites": [
@@ -16532,8 +16532,8 @@
    "title": "From chains to templates",
    "label": "cfg:lem-global",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3984,
-   "end_line": 3988,
+   "line": 3973,
+   "end_line": 3977,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16542,8 +16542,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3991,
-     "end_line": 4015
+     "line": 3980,
+     "end_line": 4004
     }
    ],
    "cites": [
@@ -16566,8 +16566,8 @@
    "title": "Compounds",
    "label": "cfg:lem-compounds",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4189,
-   "end_line": 4197,
+   "line": 4178,
+   "end_line": 4186,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16576,8 +16576,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4200,
-     "end_line": 4217
+     "line": 4189,
+     "end_line": 4206
     }
    ],
    "cites": [],
@@ -16598,8 +16598,8 @@
    "title": "Balanced blocks",
    "label": "cfg:lem-balanced-blocks",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4219,
-   "end_line": 4227,
+   "line": 4208,
+   "end_line": 4216,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -16608,8 +16608,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4230,
-     "end_line": 4257
+     "line": 4219,
+     "end_line": 4246
     }
    ],
    "cites": [],
