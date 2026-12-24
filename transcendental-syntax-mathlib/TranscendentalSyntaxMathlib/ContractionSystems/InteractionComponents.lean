@@ -15,8 +15,10 @@ weights, degrees and values.
   the union of sets of pairs, one for each family; `famValue_unionPairs`: under (C1)–(C3) the value
   of a union of matchings is the product of their values, through `averagedValue_listProd`.
 * `unionFunctor X σ`: from the families of connected interactions to the interactions, fully
-  faithful (`unionFunctorFullyFaithful`) and essentially surjective, keeping weights, degrees and
-  values (`keeps_unionFunctor`).
+  faithful (`unionFunctorFullyFaithful`: a morphism of unions carries the members of one
+  interaction to the members of one interaction, `blockEquiv`), essentially surjective
+  (`components Γ`: the connected interactions on the components of `Γ`, numbered by `component`),
+  and keeping weights, degrees and values (`keeps_unionFunctor`).
 * `algebraSeries_interactionsValued`: the series of the interactions of a selection is the
   exponential of the series of its connected interactions.
 
@@ -44,6 +46,8 @@ open Finset CategoryTheory
 
 universe u v
 
+/-- A point of `Sym2 β` whose two points lie in the image of `f` is the image of a point of
+`Sym2 α`. -/
 theorem Sym2.exists_map_eq {α β : Type*} {f : α → β} {P : Sym2 β} (h : ∀ b ∈ P, ∃ a, f a = b) :
     ∃ P' : Sym2 α, Sym2.map f P' = P := by
   revert h
@@ -62,6 +66,8 @@ theorem sigma_mk_sigmaSnd {ι : Type*} {β : ι → Type*} (s : Σ i, β i) {a :
   subst e
   rfl
 
+/-- Equal morphisms of indexed families have equal components, up to the transport along the equal
+values of their bijections. -/
 theorem IndexedFamily.Hom.map_eq_of_eq {Y : Type u} [Groupoid.{v} Y] {F F' : IndexedFamily Y}
     {f g : F ⟶ F'} (h : f = g) (i : F.Index) :
     f.map i = g.map i ≫

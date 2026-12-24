@@ -10,6 +10,7 @@ correspondence*, its steps *Copies* and *Orbits*, in an abstract form.
   `A`, the series `∑_{[y]} w(y)/|Aut y| z^{n(y)} v(y)` in `A[[z]]`, the values added in `A`, where
   `ValuedGroupoid.series` keeps them apart in the monoid algebra `k[A]`. `algebraSeries_eq_map`:
   for a groupoid finite in each degree it is `series` read in `A` through `k[A] → A`;
+  `constantCoeff_algebraSeries`: with degrees at least `1` it has no constant term;
   `seriesExp_algebraSeries`: so `e^{μ(X)} = μ(Fam(X))` holds in `A` too;
   `algebraSeries_eq_of_fullyFaithful`: a fully faithful, essentially surjective functor that keeps
   weights, degrees and values keeps it.

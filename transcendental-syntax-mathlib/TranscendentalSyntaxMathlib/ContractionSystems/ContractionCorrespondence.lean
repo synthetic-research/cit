@@ -70,7 +70,7 @@ open Finset CategoryTheory PowerSeries MultiplicityOperators
 universe u v
 
 /-- A set of pairs of points of the image of an injective map is the image of a set of pairs. -/
-theorem exists_image_sym2Map_eq {α β : Type*} [DecidableEq α] [DecidableEq β] {f : α → β}
+theorem exists_image_sym2Map_eq {α β : Type*} [DecidableEq β] {f : α → β}
     (hf : Function.Injective f) {N' : Finset (Sym2 β)} (h : ∀ P ∈ N', ∀ b ∈ P, ∃ a, f a = b) :
     ∃ N : Finset (Sym2 α), N.image (Sym2.map f) = N' := by
   classical

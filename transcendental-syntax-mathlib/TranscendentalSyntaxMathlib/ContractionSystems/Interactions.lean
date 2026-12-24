@@ -16,7 +16,7 @@ with the property: the isomorphisms of the paper are exactly its morphisms. For 
 `σ = (m, q)`:
 
 * `IsInteraction σ F N`: `N` is a matching of `F`, complete for `q`, with `m(N) ≠ 0`;
-  `interactions σ` is the groupoid of these interactions, and `connectedInteractions σ` that of
+  `Interactions σ` is the groupoid of these interactions, and `ConnectedInteractions σ` that of
   the connected ones, the groupoids of Theorem 3.15.
 * `pairsValued`: the valued groupoid of interactions, with the weight `m(N) w(F)`, the degree `n(F)`
   and the value `val(F, N)` in `Λ(𝕂)`, under (C1) and (C2), which make the value constant on
