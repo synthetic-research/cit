@@ -773,13 +773,6 @@ end FullyFaithful
 
 namespace Marked
 
-/-- Morphisms of `E_σ(Y)` between equal objects with the same base are the same. -/
-theorem hom_hext {σ : Selection Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
-    {z₁ z₁' z₂ z₂' : K.Marked σ Y} (h₁ : z₁ = z₁') (h₂ : z₂ = z₂') {f : z₁ ⟶ z₂}
-    {g : z₁' ⟶ z₂'} (hb : HEq f.base g.base) : HEq f g := by
-  subst h₁ h₂
-  exact heq_of_eq (hom_ext (eq_of_heq hb))
-
 /-- Objects of `E_σ(Y)` and of `E_σ'(Y)`, for equal selections `σ = σ'`, are the same when they
 have the same `y`, `N` and `c`. -/
 theorem heq_of_sel {σ σ' : Selection Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}

@@ -166,6 +166,12 @@ theorem comp_base {z z' z'' : K.Marked σ Y} (f : z ⟶ z') (g : z' ⟶ z'') :
 theorem hom_ext {z z' : K.Marked σ Y} {f g : z ⟶ z'} (h : f.base = g.base) : f = g :=
   Hom.ext h
 
+/-- Morphisms of `E_σ(Y)` between equal objects with the same base are the same. -/
+theorem hom_hext {z₁ z₁' z₂ z₂' : K.Marked σ Y} (h₁ : z₁ = z₁') (h₂ : z₂ = z₂') {f : z₁ ⟶ z₂}
+    {g : z₁' ⟶ z₂'} (hb : HEq f.base g.base) : HEq f g := by
+  subst h₁ h₂
+  exact heq_of_eq (hom_ext (eq_of_heq hb))
+
 instance (z z' : K.Marked σ Y) : Finite (z ⟶ z') :=
   Finite.of_injective (fun f : z ⟶ z' => f.base) fun _ _ h => Hom.ext h
 

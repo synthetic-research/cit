@@ -10,7 +10,10 @@ import Mathlib.Data.Sym.Sym2
 
 Paper I (Structure) at main 0e8f3800, Section 4.1: contraction systems (Definition 4.2,
 `def:contraction-system`, STR-045), the groupoid `R_k` of configurations, and the groupoids and
-maps over it (the paragraph "The groupoid of configurations" after Definition 4.4).
+maps over it (the paragraph "The groupoid of configurations" after Definition 4.4). The
+identities, composites and isomorphisms of maps over `R_k` that the paragraph defines are in
+`FamiliesOfExecutions.lean` (`MapOver.id`, `MapOver.comp`, `MapOver.IsoOverBy`, `MapOver.IsoOver`),
+with the quasi-inverse map of an equivalence (`MapOver.quasiInverse`).
 
 A set of positions is a type, and a set of positions `S \ ⋃ N` outside the pairs of a set `N` of
 pairs is the subtype `Unmatched N`. Where Paper I writes an equality between configurations on two
