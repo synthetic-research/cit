@@ -12683,6 +12683,7 @@
    "cited_by": [
     "cfg:prop-meets",
     "cfg:ex-lifts",
+    "cfg:lem-cut",
     "copying:prop-additives",
     "cfg:thm-gustave"
    ],
@@ -12762,7 +12763,9 @@
     "cfg:cor-free-exponential",
     "copying:prop-cfg-lafont",
     "cfg:lem-unit-proofs",
-    "cfg:lem-merging"
+    "cfg:lem-merging",
+    "cfg:lem-cut",
+    "cfg:lem-expose"
    ],
    "fingerprint": "02909f78ddb5fed4",
    "proof_fingerprint": "af72b037d42e005b",
@@ -12801,7 +12804,9 @@
     "cfg:prop-rigid",
     "cfg:lem-unit-proofs",
     "cfg:thm-every-lift",
-    "cfg:lem-merging"
+    "cfg:lem-merging",
+    "cfg:lem-cut",
+    "cfg:lem-expose"
    ],
    "fingerprint": "e843d8f6e6d7a4a9",
    "proof_fingerprint": "a13dcafd7482e7c6",
@@ -12964,6 +12969,7 @@
    "cited_by": [
     "cfg:def-closure-types",
     "cfg:def-lifts",
+    "cfg:lem-term-points",
     "cfg:thm-gustave"
    ],
    "fingerprint": "532f9828e1e08b7a",
@@ -13032,7 +13038,8 @@
     "cfg:thm-mll",
     "cfg:thm-count-depth",
     "cfg:prop-no-points",
-    "cfg:rem-both-lifts"
+    "cfg:rem-both-lifts",
+    "cfg:lem-term-points"
    ],
    "fingerprint": "33d0ab17fa904133",
    "proof_fingerprint": "32a638fc7da2efc1",
@@ -13074,7 +13081,9 @@
     "cfg:thm-sound-closure",
     "cfg:prop-convex",
     "cfg:prop-no-points",
-    "cfg:thm-closure-kinds"
+    "cfg:thm-closure-kinds",
+    "cfg:lem-foci",
+    "cfg:thm-monoid-foci"
    ],
    "fingerprint": "42d24c806f3cd260",
    "proof_fingerprint": "1f34c4f75a88f65e",
@@ -13167,7 +13176,8 @@
     "cfg:prop-no-points",
     "cfg:rem-both-lifts",
     "cfg:prop-rational-means",
-    "cfg:thm-closure-kinds"
+    "cfg:thm-closure-kinds",
+    "cfg:lem-term-points"
    ],
    "fingerprint": "bc33db5592467175",
    "proof_fingerprint": "8eeaebfe31231aa0",
@@ -13250,6 +13260,8 @@
     "cfg:thm-four-lifts",
     "cfg:thm-single-lifts",
     "cfg:thm-closure-kinds",
+    "cfg:thm-atomic",
+    "cfg:cor-term-define",
     "cfg:def-mall-series"
    ],
    "fingerprint": "505745baac08b784",
@@ -13289,7 +13301,8 @@
    "cited_by": [
     "cfg:thm-sound",
     "cfg:prop-convex",
-    "cfg:thm-closure-kinds"
+    "cfg:thm-closure-kinds",
+    "cfg:thm-monoid-foci"
    ],
    "fingerprint": "84d89c6bb6795ac0",
    "proof_fingerprint": "25b407ae42f92a4a",
@@ -13332,6 +13345,7 @@
     "cfg:lem-responses",
     "cfg:thm-two-lifts",
     "cfg:rem-both-lifts",
+    "cfg:lem-cut",
     "cfg:lem-reading"
    ],
    "fingerprint": "05074e6c252a4ccd",
@@ -13650,6 +13664,9 @@
     "cfg:thm-single-lifts",
     "cfg:lem-formula-trees",
     "cfg:prop-rational-means",
+    "cfg:cor-merging",
+    "cfg:lem-survive",
+    "cfg:lem-runs",
     "cfg:lem-reading"
    ],
    "fingerprint": "5edb2c4edbaf91f4",
@@ -13762,7 +13779,8 @@
    "cites_sections": [],
    "cited_by": [
     "cfg:rem-both-lifts",
-    "cfg:prop-rational-means"
+    "cfg:prop-rational-means",
+    "cfg:rem-supply"
    ],
    "fingerprint": "89f5a6e7170716a0",
    "proof_fingerprint": null,
@@ -14027,6 +14045,9 @@
     "cfg:thm-two-lifts",
     "cfg:rem-both-lifts",
     "cfg:prop-rational-means",
+    "cfg:cor-merging",
+    "cfg:lem-runs",
+    "cfg:lem-cut",
     "cfg:lem-reading",
     "cfg:lem-uniform-responses"
    ],
@@ -14125,7 +14146,8 @@
     "cfg:app-forest-templates"
    ],
    "cited_by": [
-    "cfg:thm-two-lifts"
+    "cfg:thm-two-lifts",
+    "cfg:rem-intrinsic"
    ],
    "fingerprint": "590213130d287edb",
    "proof_fingerprint": "8a6b8ab3a5aa4301",
@@ -14233,7 +14255,8 @@
    "cites_sections": [],
    "cited_by": [
     "cfg:rem-both-lifts",
-    "cfg:prop-rational-means"
+    "cfg:prop-rational-means",
+    "cfg:rem-intrinsic"
    ],
    "fingerprint": "b725ce274baa1239",
    "proof_fingerprint": "13fa62ed39b621d2",
@@ -14360,24 +14383,61 @@
     "cfg:thm-count-depth"
    ],
    "cites_sections": [],
-   "cited_by": [],
+   "cited_by": [
+    "cfg:rem-supply"
+   ],
    "fingerprint": "bd965b45c4fc0480",
    "proof_fingerprint": "02efe3862bf4f61d",
    "statement": "Consider \\intv\\ or \\tgt\\ types over $\\Kar(\\Cfg)$, a focus $\\foc$, and a\nlift (Definition~\\ref{cfg:def-lifts}; lifts exist at every focus,\nPropositions~\\ref{cfg:prop-rigid}(3) and~\\ref{cfg:prop-closure-lifts},\nand MELL is sound for each, Theorem~\\ref{cfg:thm-sound-closure}).\n\\begin{enumerate}\n\\item If $\\operatorname{Stab}(\\foc)$ accepts a scalar $c \\ne\n  \\emptyconf$, then $c \\cdot \\mathrm{id}$ is a uniform point of $\\alpha\n  \\vdash \\alpha$ that is not the series of a proof; this happens at every\n  focus of Table~\\ref{cfg:tab-stab} other than $\\widetilde{\\Fe}$,\n  $\\widetilde{\\foc_+}$, $\\widetilde{\\Fpow}$ and $\\widetilde{\\Frec}$, and\n  at the empty focus.\n\\item If $\\operatorname{Stab}(\\foc) = \\eqto{\\emptyconf}$, then, for\n  weights $\\lambda_k$, $\\der^{(2)} \\cdot \\sum_k \\lambda_k w^k$ is a\n  uniform point of ${!!\\alpha} \\vdash \\alpha$ exactly when $\\sum_k\n  \\lambda_k = 1$; and then $\\sum_k \\lambda_k P_{0,k}$ is a uniform point\n  of ${!!\\alpha} \\vdash {!\\alpha}$.\n\\item So no lift characterises intuitionistic MELL at any focus.\n\\end{enumerate}",
    "checks": []
   },
   {
-   "id": "LOG-130",
-   "kind": "proposition",
-   "name": "Proposition",
+   "id": "LOG-570",
+   "kind": "corollary",
+   "name": "Corollary",
    "number": "8.51",
-   "title": "Distinct additives",
-   "label": "copying:prop-additives",
+   "title": "Copies under the comonoid maps",
+   "label": "cfg:cor-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 1934,
-   "end_line": 1965,
+   "line": 1973,
+   "end_line": 1983,
    "section": "8.9",
-   "section_title": "The additives",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s8-configurations.tex",
+     "line": 1986,
+     "end_line": 1995
+    }
+   ],
+   "cites": [
+    "cfg:lem-merging",
+    "cfg:lem-formula-trees"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:lem-runs"
+   ],
+   "fingerprint": "009e2f4e12b50c3b",
+   "proof_fingerprint": "f1285723ff244ff7",
+   "statement": "For every object $A$ of $\\Kar(\\Cfg)$ and all $n \\ge 0$, $\\weak \\circ J_n$\nis $\\mathrm{id}_I$ for $n = 0$ and $\\zs$ otherwise, and $\\der \\circ J_n$\nis $\\mathrm{id}_A$ for $n = 1$ and $\\zs$ otherwise; and for all $k \\ge\n1$,\n\\begin{leftdisplay}\n&\\dup^{(k)} \\circ J_n = \\textstyle\\sum_{a_1 + \\dots + a_k = n} (J_{a_1}\n  \\otimes \\dots \\otimes J_{a_k}) \\circ P_n,\n\\end{leftdisplay}\nso that $\\dup \\circ J_n = \\sum_{a + b = n} (J_a \\otimes J_b) \\circ P_n$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-571",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.52",
+   "title": "Plain terms survive",
+   "label": "cfg:lem-survive",
+   "file": "sections/s8-configurations.tex",
+   "line": 2061,
+   "end_line": 2073,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -14385,7 +14445,672 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 3735,
-     "end_line": 3843
+     "end_line": 3755
+    }
+   ],
+   "cites": [
+    "cfg:lem-merging"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:cor-clean",
+    "cfg:cor-fresh",
+    "cfg:lem-term-points",
+    "cfg:thm-atomic",
+    "cfg:thm-unit-monoids"
+   ],
+   "fingerprint": "09ea7d2d3fe724d4",
+   "proof_fingerprint": "43fe153edd68f176",
+   "statement": "Let $h$ be a series from $\\Gamma$ to $B$ and $\\mathcal T$ a set of terms\nclosed under substituting terms for variables. Let $x = \\sum_T i_T \\circ\n\\tilde x_T$, a series on $\\Gamma$, be such that each $\\tilde x_T$ has, for\nevery family $m$ of numbers on the ports of $L_T$, a configuration of\npositive weight with $m_{\\sy b}$ literals on each port $\\sy b$, whose\narguments are variables, each in no other literal. Let either $t$ range\nover the $p_S$, for all expansions $S$ of $B$, or $t = \\sum_S \\tilde t_S\n\\circ p_S$ be one series to $I$ with each $\\tilde t_S$ of the same form on\nthe dual of $L_S$. If every plain term of a configuration of positive\nweight of $t \\circ h \\circ x$ lies in $\\mathcal T$, then so does every\nplain term of $h$. Every generic input has the form of $x$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-572",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "8.53",
+   "title": "Two ways to remove plain terms",
+   "label": "cfg:cor-clean",
+   "file": "sections/s8-configurations.tex",
+   "line": 2081,
+   "end_line": 2093,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s8-configurations.tex",
+     "line": 2096,
+     "end_line": 2099
+    }
+   ],
+   "cites": [
+    "cfg:lem-survive"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-atomic",
+    "cfg:thm-unit-monoids",
+    "cfg:rem-supply"
+   ],
+   "fingerprint": "6c3b0443f6906398",
+   "proof_fingerprint": "a0867a3377d31611",
+   "statement": "Let $h$ be a series from $\\Gamma$ to $B$.\n\\begin{enumerate}\n\\item If the hypothesis of Lemma~\\ref{cfg:lem-survive} holds for $x$, $t$\n  and $\\mathcal T$, and also for $x'$, $t'$ of the same form and $\\mathcal\n  T'$, where $\\mathcal T$ and $\\mathcal T'$ have no common term, then $h$\n  is clean.\n\\item If $x$ is as in Lemma~\\ref{cfg:lem-survive}, $t$ is a single series\n  to $I$ of the form there, and no configuration of positive weight of $t\n  \\circ h \\circ x$ has a plain term, for instance when $t \\circ h \\circ x$\n  is a multiple of $\\emptyconf$, then $h$ is clean.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-573",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.54",
+   "title": "Support and runs",
+   "label": "cfg:lem-runs",
+   "file": "sections/s8-configurations.tex",
+   "line": 2101,
+   "end_line": 2114,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3758,
+     "end_line": 3790
+    }
+   ],
+   "cites": [
+    "cfg:lem-merging",
+    "cfg:lem-formula-trees",
+    "cfg:cor-merging"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-generic",
+    "cfg:lem-term-define",
+    "cfg:lem-foci",
+    "cfg:thm-monoid-foci",
+    "cfg:thm-unit-monoids"
+   ],
+   "fingerprint": "5effeb4b5010a4d8",
+   "proof_fingerprint": "1e14c52fca32b7a9",
+   "statement": "Let $d$ be a cut-free derivation with parameters.\n\\begin{enumerate}\n\\item Every plain term of $\\mathrm{ser}(d)$ is owned by the name of a\n  parameter rule of $d$. So the series of a cut-free proof is clean.\n\\item Some component of $\\mathrm{ser}(d)$ has a configuration of positive\n  weight, without literals, whose plain terms are one marker for each\n  parameter rule of $d$.\n\\item For each promotion $\\rho$ of $d$, some component of\n  $\\mathrm{ser}(d)$ has a configuration of positive weight, without\n  literals, whose plain terms are one marker for each parameter rule of\n  $d$ outside the premise of $\\rho$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-574",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.55",
+   "title": "Decoding at a generic input",
+   "label": "cfg:lem-decode",
+   "file": "sections/s8-configurations.tex",
+   "line": 2123,
+   "end_line": 2128,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3793,
+     "end_line": 3813
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-generic"
+   ],
+   "fingerprint": "0a9f1cbb3a1f6686",
+   "proof_fingerprint": "74b2a654fc691db6",
+   "statement": "Let $G$ be a generic input of $\\Gamma$ with names $j_1, \\dots, j_n$, and\nlet $h$ and $h'$ be series from $\\Gamma$ to $B$ none of whose plain terms\nis owned by some $j_k$. If $p_S \\circ h \\circ G = p_S \\circ h' \\circ G$\nfor every expansion $S$ of $B$, then $h = h'$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-575",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.56",
+   "title": "Cut elimination with parameters",
+   "label": "cfg:lem-cut",
+   "file": "sections/s8-configurations.tex",
+   "line": 2135,
+   "end_line": 2139,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 3816,
+     "end_line": 4011
+    }
+   ],
+   "cites": [
+    "cfg:lem-unit-proofs",
+    "copying:thm-lafont",
+    "copying:thm-biproducts",
+    "cfg:cor-free-exponential",
+    "cfg:lem-formula-trees"
+   ],
+   "cites_sections": [
+    "cfg:generic",
+    "cfg:biproducts"
+   ],
+   "cited_by": [
+    "cfg:thm-generic",
+    "cfg:cor-term-define",
+    "cfg:lem-foci",
+    "cfg:thm-monoid-foci",
+    "cfg:thm-unit-monoids"
+   ],
+   "fingerprint": "38e4739562ac8af5",
+   "proof_fingerprint": "f59005de07399b36",
+   "statement": "Every derivation with parameters of $\\Delta \\vdash C$ has a cut-free one\nwith the same series, whose names are among those of the first;\nparameter rules may be copied or erased.",
+   "checks": []
+  },
+  {
+   "id": "LOG-576",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.57",
+   "title": "Exposing a name",
+   "label": "cfg:lem-expose",
+   "file": "sections/s8-configurations.tex",
+   "line": 2156,
+   "end_line": 2171,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4014,
+     "end_line": 4026
+    }
+   ],
+   "cites": [
+    "copying:thm-lafont",
+    "cfg:cor-free-exponential"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-generic",
+    "cfg:cor-term-define",
+    "cfg:thm-monoid-foci"
+   ],
+   "fingerprint": "aa8ad5d55577b431",
+   "proof_fingerprint": "f2993256b80698df",
+   "statement": "Let $d$ be a cut-free derivation of $\\Delta \\vdash C$ with parameters,\nand $j$ a name.\n\\begin{enumerate}\n\\item If $d$ has exactly one parameter rule of name $j$, outside the\n  premise of every promotion, then omitting it, and keeping $A_j$ as a\n  hypothesis of every sequent below it, gives a cut-free derivation $d'$\n  of $\\Delta, A_j \\vdash C$ with $\\mathrm{ser}(d') \\circ (\\mathrm{id}\n  \\otimes s_j) = \\mathrm{ser}(d)$.\n\\item Replacing each parameter rule of name $j$ by a dereliction of a new\n  hypothesis ${!A_j}$, contracting these hypotheses, or weakening one if\n  there is none, gives a cut-free derivation $d'$ of $\\Delta, {!A_j}\n  \\vdash C$ with $\\mathrm{ser}(d') \\circ (\\mathrm{id} \\otimes\n  s_j^\\sharp) = \\mathrm{ser}(d)$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-577",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.58",
+   "title": "Recognition at a generic point",
+   "label": "cfg:thm-generic",
+   "file": "sections/s8-configurations.tex",
+   "line": 2178,
+   "end_line": 2189,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4029,
+     "end_line": 4055
+    }
+   ],
+   "cites": [
+    "cfg:lem-cut",
+    "cfg:lem-runs",
+    "cfg:lem-expose",
+    "cfg:lem-decode"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:cor-fresh",
+    "cfg:lem-term-define",
+    "cfg:thm-atomic",
+    "cfg:thm-unit-monoids",
+    "cfg:rem-supply",
+    "cfg:rem-intrinsic"
+   ],
+   "fingerprint": "49200a5bca7d5f95",
+   "proof_fingerprint": "9af36d25be01125d",
+   "statement": "Let $h$ be a series from $\\Gamma = A_1, \\dots, A_n$ to $B$, $N_0$ a set of\nnames, and $G$ a generic input of $\\Gamma$ whose names are not in $N_0$.\nSuppose that every plain term of $h$ is owned by a name in $N_0$, and that\n$h \\circ G = \\mathrm{ser}(d)$ for a derivation $d$ of ${} \\vdash B$ with\nparameters. Then $h = \\mathrm{ser}(w)$ for a cut-free derivation $w$ of\n$\\Gamma \\vdash B$ whose names are in $N_0$. In particular, if $h$ is\nclean and $h \\circ G$ is the series of a derivation of ${} \\vdash B$\nwith parameters, then $h$ is the series of a cut-free proof of $\\Gamma\n\\vdash B$. Conversely, the series $h$ of a proof is clean, and $h \\circ\nG$ is the series of a derivation with parameters.",
+   "checks": []
+  },
+  {
+   "id": "LOG-578",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "8.59",
+   "title": "Reading at fresh names",
+   "label": "cfg:cor-fresh",
+   "file": "sections/s8-configurations.tex",
+   "line": 2202,
+   "end_line": 2210,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s8-configurations.tex",
+     "line": 2213,
+     "end_line": 2218
+    }
+   ],
+   "cites": [
+    "cfg:lem-survive",
+    "cfg:thm-generic"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:lem-foci"
+   ],
+   "fingerprint": "656d2227f2874913",
+   "proof_fingerprint": "1f40bfa709044f18",
+   "statement": "Let $h$ be a series from $\\Gamma$ to $B$, and $N$ a finite set of names\nsuch that, for some generic input $G_1$ of $\\Gamma$, every plain term of\nevery $p_S \\circ h \\circ G_1$ is owned by a name in $N$. If $h \\circ G =\n\\mathrm{ser}(d)$ for a derivation $d$ of ${} \\vdash B$ with parameters\nand a generic input $G$ of $\\Gamma$ whose names are not in $N$, then $h =\n\\mathrm{ser}(w)$ for a cut-free derivation $w$ of $\\Gamma \\vdash B$ whose\nnames are in $N$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-579",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.60",
+   "title": "Points of a term interpretation",
+   "label": "cfg:lem-term-points",
+   "file": "sections/s8-configurations.tex",
+   "line": 2241,
+   "end_line": 2252,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4058,
+     "end_line": 4079
+    }
+   ],
+   "cites": [
+    "cfg:def-types",
+    "cfg:prop-slack",
+    "cfg:prop-rigid",
+    "cfg:lem-survive"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:lem-term-define",
+    "cfg:thm-atomic",
+    "cfg:cor-term-define"
+   ],
+   "fingerprint": "b9d1a4ecd18f8867",
+   "proof_fingerprint": "f636b0a8feb56c66",
+   "statement": "In the term interpretation of $a$:\n\\begin{enumerate}\n\\item the points of a formula $P$ are the values of its expressions;\n\\item for every name $j$ in $a$, $s_j$ is a point of $A_j$ and\n  $s_j^\\sharp$ one of ${!A_j}$; so every generic input of a list of\n  formulas $H$ with names in $a$ is a point;\n\\item no point of a formula $Y$ is $\\zs$;\n\\item every point of a formula $Y$ is owned by finitely many names in\n  $a$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-580",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.61",
+   "title": "Points are derivations",
+   "label": "cfg:lem-term-define",
+   "file": "sections/s8-configurations.tex",
+   "line": 2258,
+   "end_line": 2263,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4082,
+     "end_line": 4102
+    }
+   ],
+   "cites": [
+    "cfg:lem-runs",
+    "cfg:lem-term-points",
+    "cfg:thm-generic"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-atomic",
+    "cfg:cor-term-define"
+   ],
+   "fingerprint": "15ca0338f7877abb",
+   "proof_fingerprint": "fa3a94bd6f83ea21",
+   "statement": "In the term interpretation of $a$, let $N$ be a finite set of names and\n$u$ a point of a formula $Y$ owned by names in $N$. Then $u =\n\\mathrm{ser}(d)$ for a cut-free derivation $d$ of ${} \\vdash Y$ with\nnames in $N$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-581",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.62",
+   "title": "Operations with atomic results",
+   "label": "cfg:thm-atomic",
+   "file": "sections/s8-configurations.tex",
+   "line": 2270,
+   "end_line": 2275,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4105,
+     "end_line": 4120
+    }
+   ],
+   "cites": [
+    "cfg:thm-sound",
+    "cfg:lem-term-points",
+    "cfg:lem-survive",
+    "cfg:cor-clean",
+    "cfg:lem-term-define",
+    "cfg:thm-generic"
+   ],
+   "cites_sections": [
+    "cfg:generic"
+   ],
+   "cited_by": [
+    "cfg:rem-supply"
+   ],
+   "fingerprint": "df4ed8ce59ac0c4c",
+   "proof_fingerprint": "2d5e9c558b26991b",
+   "statement": "At every focus, the empty focus and $\\eqto{\\zs}$ included, and for every\nlift to \\slack\\ types, a series from a list $\\Gamma$ of formulas $H$ to a\nformula $Y$ is uniform exactly when it is the series of a proof of\n$\\Gamma \\vdash Y$. The term interpretations of two alphabets suffice.",
+   "checks": []
+  },
+  {
+   "id": "LOG-582",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "8.63",
+   "title": "Definability",
+   "label": "cfg:cor-term-define",
+   "file": "sections/s8-configurations.tex",
+   "line": 2285,
+   "end_line": 2289,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/s8-configurations.tex",
+     "line": 2292,
+     "end_line": 2301
+    }
+   ],
+   "cites": [
+    "cfg:lem-term-points",
+    "cfg:lem-term-define",
+    "cfg:lem-cut",
+    "cfg:lem-expose",
+    "cfg:thm-sound"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4dcef41957a5d92f",
+   "proof_fingerprint": "0464fe64ce75a885",
+   "statement": "In the term interpretation of $a$, the points of a formula $Y$ are the\nseries of derivations of ${} \\vdash Y$ with names in $a$, and cut-free\nderivations suffice.",
+   "checks": []
+  },
+  {
+   "id": "LOG-583",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.64",
+   "title": "Removing a continuation",
+   "label": "cfg:lem-continuation",
+   "file": "sections/s8-configurations.tex",
+   "line": 2321,
+   "end_line": 2330,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4123,
+     "end_line": 4146
+    }
+   ],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:lem-foci",
+    "cfg:thm-monoid-foci"
+   ],
+   "fingerprint": "8ccb976efbafa48c",
+   "proof_fingerprint": "e802155245517cf9",
+   "statement": "Let $w$ be a cut-free derivation with parameters of $\\Delta, B \\multimap\n\\unitp \\vdash C$, where $\\Delta$ is a list of formulas $H$ and $B$ and $C$\nare formulas $B$. Then there is a derivation $w'$ of $\\Delta \\vdash B \\tp\nC$ with the names of $w$ such that, up to symmetries,\n\\begin{leftdisplay}\n\\mathrm{ser}(w) = (\\mathrm{ev}_B \\otimes \\mathrm{id}_C) \\circ\n(\\mathrm{ser}(w') \\otimes \\mathrm{id}_{B \\multimap \\unitp}).\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "LOG-584",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "8.65",
+   "title": "Readings at the foci",
+   "label": "cfg:lem-foci",
+   "file": "sections/s8-configurations.tex",
+   "line": 2337,
+   "end_line": 2352,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4149,
+     "end_line": 4193
+    }
+   ],
+   "cites": [
+    "cfg:lem-closure-kinds",
+    "cfg:lem-cut",
+    "cfg:lem-runs",
+    "cfg:cor-fresh",
+    "cfg:lem-continuation"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "cfg:thm-monoid-foci",
+    "cfg:thm-unit-monoids"
+   ],
+   "fingerprint": "ed27263cad4c4389",
+   "proof_fingerprint": "62c641fce3035243",
+   "statement": "In the interpretation $c$:\n\\begin{enumerate}\n\\item $M_c$ is closed under products and contains $\\emptyconf$, so it is\n  the set of points and the set of tests of $\\unitp$; and each member of\n  $S^c_A$ is owned by finitely many names in $c$;\n\\item if a series $t$ from a list $\\Gamma$ to $I$ sends every generic\n  input of $\\Gamma$ with names in $c$ and given slots into $M_c$, then $t\n  = \\mathrm{ser}(w)$ for a cut-free derivation $w$ of $\\Gamma \\vdash\n  \\unitp$ with names in $c$;\n\\item every point of a formula $B$ is in $S^c_B$;\n\\item for every name $j$ in $c$, $s_j$ is a point of $A_j$; and every\n  test of a formula $B$ is the series of a derivation of $B \\vdash\n  \\unitp$ with names in $c$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-585",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.66",
+   "title": "Two monoid foci",
+   "label": "cfg:thm-monoid-foci",
+   "file": "sections/s8-configurations.tex",
+   "line": 2359,
+   "end_line": 2369,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4196,
+     "end_line": 4223
+    }
+   ],
+   "cites": [
+    "cfg:lem-foci",
+    "cfg:lem-continuation",
+    "cfg:lem-cut",
+    "cfg:lem-expose",
+    "cfg:thm-sound-closure",
+    "cfg:lem-runs",
+    "cfg:lem-closure-kinds"
+   ],
+   "cites_sections": [
+    "cfg:generic"
+   ],
+   "cited_by": [],
+   "fingerprint": "4e896f144ec62672",
+   "proof_fingerprint": "630107077d39106a",
+   "statement": "Let $\\Gamma$ be a list of formulas $H$ and $B$ a formula $B$.\n\\begin{enumerate}\n\\item The maps from $\\Gamma$ to $B$ in the interpretation $c$ are the\n  series of derivations of $\\Gamma \\vdash B$ with names in $c$.\n\\item The maps in both interpretations $0$ and $1$ are the series of\n  proofs of $\\Gamma \\vdash B$; so are the maps to $H'_1 \\multimap \\dots\n  \\multimap H'_l \\multimap B$, for formulas $H'_1, \\dots, H'_l$ of the\n  form $H$, by currying, which does not change series.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-586",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "8.67",
+   "title": "Two unit monoids",
+   "label": "cfg:thm-unit-monoids",
+   "file": "sections/s8-configurations.tex",
+   "line": 2399,
+   "end_line": 2411,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4226,
+     "end_line": 4249
+    }
+   ],
+   "cites": [
+    "cfg:lem-foci",
+    "cfg:lem-cut",
+    "cfg:lem-runs",
+    "cfg:lem-survive",
+    "cfg:cor-clean",
+    "cfg:thm-generic"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "4ec9fd09f9a3ec2d",
+   "proof_fingerprint": "7f69d6dbaf7d1327",
+   "statement": "Consider the formulas\n\\begin{leftdisplay}\nB ::= \\unitp \\mid B \\tp B \\mid {!B}, \\qquad\nH ::= B \\multimap \\unitp \\mid {!(B \\multimap \\unitp)},\n\\end{leftdisplay}\nlet names have formulas $B \\multimap \\unitp$, and let $M_c$ be the set of\nseries of derivations of ${} \\vdash \\unitp$ with names in the alphabet\n$c$. A series from a list $\\Gamma$ of formulas $H$ to a formula $B$ is the\nseries of a proof exactly when it preserves $G_{M_0}$ and $G_{M_1}$; so\nis one to $H'_1 \\multimap \\dots \\multimap H'_l \\multimap B$, for formulas\n$H'_1, \\dots, H'_l$ of the form $H$.",
+   "checks": []
+  },
+  {
+   "id": "LOG-587",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "8.68",
+   "title": "What the observations supply",
+   "label": "cfg:rem-supply",
+   "file": "sections/s8-configurations.tex",
+   "line": 2420,
+   "end_line": 2454,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "cfg:thm-generic",
+    "cfg:cor-clean",
+    "cfg:thm-closure-kinds",
+    "cfg:rem-count-sharp",
+    "cfg:thm-atomic"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "448307e92fee601d",
+   "proof_fingerprint": null,
+   "statement": "To apply Theorem~\\ref{cfg:thm-generic} to a series $h$ that is typed in\nsome interpretations, these must supply two things, as in the three\ntheorems above (Table~\\ref{cfg:tab-generic}).\n\\begin{enumerate}\n\\item \\emph{Cleanliness}, by Corollary~\\ref{cfg:cor-clean}: either two\n  interpretations whose points and accepted scalars have only plain terms\n  owned by names of two disjoint alphabets, or one interpretation with a\n  point and a test without plain terms, of every expansion and every\n  number of literals, at a focus all of whose members are multiples of\n  $\\emptyconf$.\n\\item \\emph{Definability}: the generic input must be a point, and the\n  points, or the accepted scalars read by a test, must be series of\n  derivations with parameters. This asks the points to contain the\n  generic points and to be closed under the rules that the derivations\n  use.\n\\end{enumerate}\nIn the \\intv\\ and \\tgt\\ kinds no single focus suffices\n(Theorem~\\ref{cfg:thm-closure-kinds}): if $\\operatorname{Stab}(\\foc)$\naccepts a scalar $c \\ne \\emptyconf$, then $c \\cdot \\mathrm{id}$ is a\nuniform point that is no proof, which another observation must remove, by\ncleanliness when $c$ has plain terms and by its own stabiliser when $c$\nis a multiple of $\\emptyconf$; if $\\operatorname{Stab}(\\foc) =\n\\eqto{\\emptyconf}$, some convex mixture of proofs is uniform for every\nlift, such as $\\frac12 \\der^{(2)} \\cdot (\\weak + w)$ on ${!!\\alpha}\n\\vdash \\alpha$, with $\\der^{(2)}$ and $w$ as before\nRemark~\\ref{cfg:rem-count-sharp} (Theorem~\\ref{cfg:thm-closure-kinds}(2)\nand the proof of its part~(3)), or, with the units, $\\frac12(\\weak +\n\\der)$ on ${!\\unitp} \\vdash \\unitp$, as $\\weak$ and $\\der$ are maps into\n$\\unitp$, whose only point is then $\\emptyconf$, and as it is clean it\nmust be removed by an observation that is not convex. In the \\slack\\\nkind, on the operations with atomic results\n(Theorem~\\ref{cfg:thm-atomic}), interpretations without tests supply\nboth; their points are not closed under convex combinations.",
+   "checks": []
+  },
+  {
+   "id": "LOG-588",
+   "kind": "remark",
+   "name": "Remark",
+   "number": "8.69",
+   "title": "Intrinsic observations",
+   "label": "cfg:rem-intrinsic",
+   "file": "sections/s8-configurations.tex",
+   "line": 2486,
+   "end_line": 2491,
+   "section": "8.9",
+   "section_title": "Recognition at a generic point",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [],
+   "cites": [
+    "cfg:thm-two-lifts",
+    "cfg:thm-generic",
+    "cfg:lem-reconstruction"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "9bba4e683e022bcd",
+   "proof_fingerprint": null,
+   "statement": "The two-lift theorem (Theorem~\\ref{cfg:thm-two-lifts}) is not an\ninstance of Theorem~\\ref{cfg:thm-generic}: neither of its lifts refers to\na derivation, and its proof rebuilds a cut-free proof from a response\nfunction with property~(P) (Lemma~\\ref{cfg:lem-reconstruction}).",
+   "checks": []
+  },
+  {
+   "id": "LOG-130",
+   "kind": "proposition",
+   "name": "Proposition",
+   "number": "8.70",
+   "title": "Distinct additives",
+   "label": "copying:prop-additives",
+   "file": "sections/s8-configurations.tex",
+   "line": 2514,
+   "end_line": 2545,
+   "section": "8.10",
+   "section_title": "The additives",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-configurations.tex",
+     "line": 4252,
+     "end_line": 4360
     }
    ],
    "cites": [
@@ -14409,13 +15134,13 @@
    "id": "LOG-481",
    "kind": "definition",
    "name": "Definition",
-   "number": "8.52",
+   "number": "8.71",
    "title": "Series of proofs with additives",
    "label": "cfg:def-mall-series",
    "file": "sections/s8-configurations.tex",
-   "line": 1997,
-   "end_line": 2018,
-   "section": "8.9",
+   "line": 2577,
+   "end_line": 2598,
+   "section": "8.10",
    "section_title": "The additives",
    "status_class": "none",
    "status": null,
@@ -14439,13 +15164,13 @@
    "id": "LOG-482",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "8.53",
+   "number": "8.72",
    "title": "Cut elimination with additives",
    "label": "cfg:lem-mall-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2020,
-   "end_line": 2025,
-   "section": "8.9",
+   "line": 2600,
+   "end_line": 2605,
+   "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -14453,8 +15178,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3846,
-     "end_line": 3897
+     "line": 4363,
+     "end_line": 4414
     }
    ],
    "cites": [
@@ -14473,13 +15198,13 @@
    "id": "LOG-483",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "8.54",
+   "number": "8.73",
    "title": "Gustave's function",
    "label": "cfg:thm-gustave",
    "file": "sections/s8-configurations.tex",
-   "line": 2037,
-   "end_line": 2059,
-   "section": "8.9",
+   "line": 2617,
+   "end_line": 2639,
+   "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -14487,8 +15212,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3900,
-     "end_line": 3973
+     "line": 4417,
+     "end_line": 4490
     }
    ],
    "cites": [
@@ -15143,8 +15868,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s8-scope.tex",
-   "line": 249,
-   "end_line": 291,
+   "line": 255,
+   "end_line": 297,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",

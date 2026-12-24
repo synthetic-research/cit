@@ -1040,3 +1040,60 @@ label = "cfg:lem-compounds"
 
 [LOG-548]
 label = "cfg:lem-balanced-blocks"
+
+[LOG-570]
+label = "cfg:cor-merging"
+
+[LOG-571]
+label = "cfg:lem-survive"
+
+[LOG-572]
+label = "cfg:cor-clean"
+
+[LOG-573]
+label = "cfg:lem-runs"
+
+[LOG-574]
+label = "cfg:lem-decode"
+
+[LOG-575]
+label = "cfg:lem-cut"
+
+[LOG-576]
+label = "cfg:lem-expose"
+
+[LOG-577]
+label = "cfg:thm-generic"
+
+[LOG-578]
+label = "cfg:cor-fresh"
+
+[LOG-579]
+label = "cfg:lem-term-points"
+
+[LOG-580]
+label = "cfg:lem-term-define"
+
+[LOG-581]
+label = "cfg:thm-atomic"
+
+[LOG-582]
+label = "cfg:cor-term-define"
+
+[LOG-583]
+label = "cfg:lem-continuation"
+
+[LOG-584]
+label = "cfg:lem-foci"
+
+[LOG-585]
+label = "cfg:thm-monoid-foci"
+
+[LOG-586]
+label = "cfg:thm-unit-monoids"
+
+[LOG-587]
+label = "cfg:rem-supply"
+
+[LOG-588]
+label = "cfg:rem-intrinsic"

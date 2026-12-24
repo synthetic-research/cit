@@ -3732,6 +3732,523 @@ this sequent are the $\der^{(2)} \cdot w^k$
 $\widetilde{\Fe}$). \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-survive}}\label{cfg:app-survive}
+% ---------------------------------------------------------------------------
+
+As $h = \sum_{S, T} i_S \circ h_{S;T} \circ \bigotimes_k p_{T_k}$ and the
+$i_S$ and $p_{T_k}$ have no plain terms, every plain term of a
+configuration of positive weight of $h$ is the image under a unifier of a
+plain term $e$ of a configuration $E$ of positive weight of some
+component $h_{S;T}$; as $\mathcal T$ is closed under substitution, it
+suffices to show $e \in \mathcal T$. Compose $E$ with configurations of
+the $\tilde x_T$, and of $\tilde t_S$ for a test, with the numbers of
+literals of $E$ on each port. Each complete matching pairs every literal
+of $E$ with a literal whose argument is a variable of its own, so it is
+solvable, and a principal unifier binds only these variables: the
+residual keeps $e$, up to renaming, with positive weight. As all weights
+lie in $[0, \infty]$, $e$ is a plain term of a configuration of positive
+weight of $t \circ h \circ x$, so $e \in \mathcal T$.
+
+A generic input has the form of $x$: at a linear slot, $s_j = \sum_T i_T
+\circ \sum_{m, r} a_{j, T, m, r}$, and at a reusable slot, $s_j^\sharp =
+\sum_n J_n \circ s_j^{\otimes n}$ (Lemma~\ref{cfg:lem-merging})
+contains, at each list of expansions, the products of probes. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-runs}}\label{cfg:app-runs}
+% ---------------------------------------------------------------------------
+
+(1) The components of the series of a rule are composites of the
+components of its premises with maps without plain terms: permutations of
+ports, cups and caps, and the maps of Lemmas~\ref{cfg:lem-merging}
+and~\ref{cfg:lem-formula-trees}(3) and Corollary~\ref{cfg:cor-merging}. A
+parameter rule adds the plain terms of its probes, and a composite adds
+none.
+
+(2) and (3). Choose an expansion at every formula of every sequent of
+$d$, from the leaves to the conclusion, and follow one configuration
+without literals. At an axiom take one expansion on both sides, as $p_T
+\circ i_T$ contains the identity permutation, and so $\emptyconf$, with
+positive weight; at the rules of the unit and of $\tp$, group the
+expansions; at a right implication, pair the expansion chosen for the
+discharged hypothesis with that of the result; at a left implication,
+pair the expansion of the conclusion of the first premise with that
+chosen for the hypothesis of the second. At a dereliction take a list of
+one expansion, as $\der \circ J_1 = \mathrm{id}$; at a weakening the
+empty list, as $\weak \circ J_0 = \mathrm{id}_I$; at a contraction the
+concatenation of the two lists, which has weight at least $1/n!$ in $\dup
+\circ J_n$ (Corollary~\ref{cfg:cor-merging}); at a promotion a list of
+one expansion, as $\der \circ f^\sharp = f$, except at $\rho$ in~(3),
+where the list is empty at the conclusion and at every formula of the
+context, as $\weak \circ f^\sharp = \weak$; and at a parameter rule of
+name $j$, the probe $a_{j, T, 0, r}$ at the expansion $T$ chosen for
+$A_j$, with a new index $r$. The premises of the right rule of $\tp$ and
+of a left implication have disjoint hypotheses, so no two choices have to
+agree, and an empty list concatenates with any list. At each rule the
+configuration followed is composed with configurations of positive
+weight, and nothing cancels; each parameter rule that is reached adds one
+marker, and no other plain term occurs, by~(1). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-decode}}\label{cfg:app-decode}
+% ---------------------------------------------------------------------------
+
+Fix $S$, expansions of the slots (for a reusable slot, a list of $n_k$
+expansions of $A_{j_k}$), numbers of literals and indices, pairwise
+distinct within each reusable slot. As $s^\sharp = \sum_n J_n \circ
+s^{\otimes n}$, the configurations of $p_S \circ h \circ G$ whose markers
+owned by the $j_k$ are exactly those of the chosen probes arise only from
+configurations $E$ of the component $h_{S;T}$ composed with these probes,
+in one order at a linear slot and in $n_k!$ orders at a reusable slot,
+which give the same series as $J_n \circ \sigma = J_n$. Delete the chosen
+markers, and replace each tag pair $(c_{j, T, m, r, \sy b, \ell}, u)$ by
+the literal on $\sy b$ with argument $u$ and the sign opposite to that of
+the probe. A complete matching pairs the literals of $E$ on each port
+bijectively with those of the probe, and a principal unifier binds only
+the variables of the probes; so every such residual returns $E$, up to
+variants, and the weights of the residuals that return $E$ sum to $N
+\cdot h_{S;T}(E)$, where $N$ is the product of the $n_k!$ and of the
+factorials of the numbers of literals on the ports. As $N$ is a positive
+integer, $p_S \circ h \circ G$ determines every component of $h$, also at
+infinite weights, and the components determine $h$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-cut}}\label{cfg:app-cut}
+% ---------------------------------------------------------------------------
+
+We prove a stronger statement. Let $\mathcal L$ be a symmetric monoidal
+closed category with a cofree commutative comonoid on every object, a
+Lafont category \cite[\S7.2, pp.~143--144]{Mellies2009}. Interpret the
+atoms by any objects and each name $j$ by any morphism $s_j \colon I \to
+\lb A_j \rb$, and read a derivation with parameters $\pi$ rule by rule as
+in Subsection~\ref{cfg:generic}, writing $\lb \pi \rb$ for the result: an
+axiom is an identity, exchange a symmetry, a cut $g \circ (\mathrm{id}
+\otimes f)$; the right rules of $\unitp$, $\tp$ and $\multimap$ give
+$\mathrm{id}_I$, the tensor and the curried morphism; the left rules of
+$\unitp$ and $\tp$ compose with unit and associativity isomorphisms, and
+that of $\multimap$, from $f$ of $\Gamma_1 \vdash D$ and $g$ of
+$\Gamma_2, E \vdash C$, gives $g \circ (\mathrm{id} \otimes \mathrm{ev}
+\circ (f \otimes \mathrm{id}))$, with $\mathrm{ev} \colon D \otimes (D
+\multimap E) \to E$; dereliction, weakening and contraction compose with
+$\der$, $\weak$ and $\dup$; promotion gives $f^\sharp$ for the comonoid
+of the context, the tensor of the comonoids of its formulas, as in
+Lemma~\ref{cfg:lem-unit-proofs}(1); and the parameter rule of $j$
+composes with $\mathrm{id} \otimes s_j$. $\Kar(\Cfg)$ is such a category,
+compact closed (Subsection~\ref{cfg:biproducts}) with cofree commutative
+comonoids (Theorem~\ref{copying:thm-lafont}(3)), and with the generic
+points this reading is the series.
+
+\emph{Claim.} A procedure that does not depend on $\mathcal L$, on the
+objects or on the $s_j$ turns every derivation with parameters $\pi$ of
+$\Delta \vdash C$ into a cut-free derivation $\pi'$ of $\Delta \vdash C$
+with $\lb \pi' \rb = \lb \pi \rb$ in every such interpretation; every
+rule of $\pi'$ is a copy of a rule of $\pi$, or a weakening, contraction
+or exchange. So the names of $\pi'$ are among those of $\pi$, and
+Lemma~\ref{cfg:lem-cut} is the case of $\Kar(\Cfg)$.
+
+That a Lafont category interprets proofs invariantly under cut
+elimination is standard: Melli\`es derives it from the soundness of
+linear--non-linear adjunctions \cite[p.~163]{Mellies2009}, and Bierman
+states it for his linear categories, of which $\Kar(\Cfg)$ is one
+(Theorem~\ref{copying:thm-biproducts} and
+Corollary~\ref{cfg:cor-free-exponential}), and checks three of the
+equations \cite[Definition~35, p.~140; Theorem~24 and p.~150]{Bierman1994}.
+Neither prints all the steps, and the parameter rule is new, so we list
+them, each with the equation that makes it sound.
+
+\emph{Multiple cuts.} For a derivation $\pi_1$ of $\Gamma \vdash A$ and a
+derivation $\pi_2$ of $\Delta, A^n \vdash B$ with $n \ge 1$ designated
+copies of $A$, the multiple cut $\mathrm{Cut}_n(\pi_1, \pi_2)$, of
+$\Gamma^n, \Delta \vdash B$, stands for $n$ cuts, one at each designated
+copy \cite[pp.~10--11]{Bierman1994}; with $f := \lb \pi_1 \rb$ and $g :=
+\lb \pi_2 \rb$ it reads $g \circ (\mathrm{id} \otimes f^{\otimes n})$, up
+to symmetries. It is \emph{topmost} when $\pi_1$ and $\pi_2$ are
+cut-free. We reduce every topmost multiple cut to a cut-free derivation
+of its sequent with the same reading, by induction on the size of $A$
+and then on the sum of the depths of $\pi_1$ and $\pi_2$, through the
+cases of Bierman's Lemma~1 \cite[pp.~11--22]{Bierman1994}, restricted to
+the atoms, $\unitp$, $\tp$, $\multimap$ and ${!}$, and taken in the order
+(a) to (d) below. Each case replaces the cut by subderivations of $\pi_1$
+and $\pi_2$, copies of them, the rules, and multiple cuts that are on a
+smaller formula or on $A$ with a smaller sum of depths; these are reduced
+first, innermost first, so each has cut-free premises. Replacing topmost
+cuts one at a time then removes every cut, by induction on the number of
+cuts, in place of Bierman's Lemma~2 and Theorem~1
+\cite[p.~22]{Bierman1994}. All equations below hold in every
+symmetric monoidal closed category with cofree commutative comonoids,
+for all morphisms $s_j$.
+
+\emph{(a) An axiom.} If $\pi_1$ is the axiom of $A$, the cut becomes
+$\pi_2$; if $\pi_2$ is the axiom of $A$ ($n = 1$), it becomes $\pi_1$:
+$g \circ (\mathrm{id} \otimes \mathrm{id}^{\otimes n}) = g$ and
+$\mathrm{id} \circ f = f$.
+
+\emph{(b) The last rule of $\pi_1$ does not introduce $A$.} It is then an
+exchange, a left rule of $\unitp$, $\tp$ or $\multimap$, a dereliction,
+weakening or contraction, or a parameter rule, and $f = f' \circ r$,
+where $f'$ reads the premise $\pi'_1$ that holds $A$ and $r$ is a
+symmetry, a unit or associativity isomorphism, $\der$, $\weak$ or $\dup$,
+$\mathrm{id} \otimes s_j$, or, for the left rule of $\multimap$ with
+first premise $\pi_a$, $\mathrm{id} \otimes \mathrm{ev} \circ (\lb \pi_a
+\rb \otimes \mathrm{id})$, each tensored with identities. The cut becomes
+$\mathrm{Cut}_n(\pi'_1, \pi_2)$ followed by the same rule at each of the
+$n$ copies of the context, with its own copy of $\pi_a$ for $\multimap$:
+\begin{leftdisplay}
+&g \circ (\mathrm{id} \otimes (f' \circ r)^{\otimes n}) = \bigl(g \circ
+  (\mathrm{id} \otimes f'^{\otimes n})\bigr) \circ (\mathrm{id} \otimes
+  r^{\otimes n}).
+\end{leftdisplay}
+Here a parameter rule of $\pi_1$ appears once for each designated copy.
+
+\emph{(c) The last rule of $\pi_2$ does not act on a designated copy.} By
+(a) and (b), $\pi_1$ now ends with the right rule of the main connective
+of $A$. If the rule of $\pi_2$ has one premise $\pi'_2$ and acts on
+$\Delta$, as exchange, a left rule of $\unitp$ or $\tp$, a dereliction,
+weakening, contraction or parameter rule there, or if it is the right
+rule of $\multimap$, the cut
+becomes the same rule after $\mathrm{Cut}_n(\pi_1, \pi'_2)$, by the
+interchange law, or for $\multimap$ by naturality of currying,
+$\Lambda(g') \circ (\mathrm{id} \otimes f^{\otimes n}) = \Lambda(g' \circ
+(\mathrm{id} \otimes f^{\otimes n} \otimes \mathrm{id}))$. If it has two
+premises, the right rule of $\tp$ or a left rule of $\multimap$ on a
+formula of $\Delta$, with $k$ designated copies in the first premise and
+$n - k$ in the second, it is applied to $\mathrm{Cut}_k(\pi_1, \cdot)$ and
+$\mathrm{Cut}_{n - k}(\pi_1, \cdot)$, omitting a cut of no copy; the
+readings agree by the interchange law, for instance $(g_1 \otimes g_2)
+\circ (\mathrm{id} \otimes f^{\otimes n}) = (g_1 \circ (\mathrm{id}
+\otimes f^{\otimes k})) \otimes (g_2 \circ (\mathrm{id} \otimes
+f^{\otimes (n - k)}))$ up to symmetries. If it is a promotion, of
+$\pi'_2$ with $\lb \pi'_2 \rb = g'$, then $A = {!A'}$ and $\pi_1$ is the
+promotion of some $\pi'_1$ of ${!\Gamma} \vdash A'$, so $f = f_1^\sharp$
+with $f_1 := \lb \pi'_1 \rb$; the cut becomes the promotion of
+$\mathrm{Cut}_n(\pi_1, \pi'_2)$, whose context ${!\Gamma}^n, {!\Delta}$
+is banged \cite[case~2(q), p.~21]{Bierman1994}, and
+\begin{leftdisplay}
+&g'^\sharp \circ (\mathrm{id} \otimes (f_1^\sharp)^{\otimes n}) =
+  \bigl(g' \circ (\mathrm{id} \otimes (f_1^\sharp)^{\otimes n})\bigr)^\sharp,
+\end{leftdisplay}
+as both sides are morphisms of comonoids from the comonoid of the context
+${!\Delta}, {!\Gamma}^n$, which is the tensor of the comonoids of its
+formulas, with the same dereliction: tensors and composites of morphisms
+of comonoids are morphisms of comonoids, and cofreeness gives uniqueness.
+
+\emph{(d) Both rules introduce $A$.} The rule of $\pi_2$ acts on one
+designated copy. Except in (d6), the other $n - 1$ copies are first
+removed by multiple cuts with $\pi_1$ applied to the premises of that
+rule, with a smaller sum of depths, and we write each step for the one
+copy.
+\begin{enumerate}
+\item[(d1)] $\unitp$: the right rule of $\unitp$ against its left rule,
+  from $\pi'_2$ of $\Delta \vdash B$, becomes $\pi'_2$, as the left rule
+  reads as the unit isomorphism and the right rule as $\mathrm{id}_I$.
+\item[(d2)] $\tp$: the right rule, from $\pi_a$ and $\pi_b$, against
+  the left rule, from $\pi'_2$ of $\Delta, A_1, A_2 \vdash B$, becomes
+  $\mathrm{Cut}(\pi_b, \mathrm{Cut}(\pi_a, \pi'_2))$: $g' \circ
+  (\mathrm{id} \otimes (\lb \pi_a \rb \otimes \lb \pi_b \rb))$ read both
+  ways, by naturality of the associativity isomorphism.
+\item[(d3)] $\multimap$: the right rule, from $\pi'_1$ of $\Gamma, D
+  \vdash E$, against the left rule, from $\pi_a$ of $\Delta_1 \vdash D$
+  and $\pi_b$ of $\Delta_2, E \vdash B$, becomes
+  $\mathrm{Cut}(\mathrm{Cut}(\pi_a, \pi'_1), \pi_b)$: $\mathrm{ev} \circ
+  (\mathrm{id}_D \otimes \Lambda(f')) = f'$, for $f' := \lb \pi'_1 \rb$.
+\item[(d4)] ${!}$ against dereliction, from $\pi'_2$ of $\Delta, A'
+  \vdash B$: becomes $\mathrm{Cut}(\pi'_1, \pi'_2)$, as $\der \circ
+  f_1^\sharp = f_1$.
+\item[(d5)] ${!}$ against weakening, from $\pi'_2$ of $\Delta \vdash B$:
+  becomes $\pi'_2$ followed by a weakening of each formula of
+  ${!\Gamma}$, as $\weak \circ f_1^\sharp = \weak \otimes \dots \otimes
+  \weak$, the counit of the comonoid of the context ($\mathrm{id}_I$ for
+  $\Gamma$ empty). The copy of $\pi_1$ is erased, with its parameter
+  rules.
+\item[(d6)] ${!}$ against contraction, from $\pi'_2$ of $\Delta, {!A'},
+  {!A'} \vdash B$: the cut becomes $\mathrm{Cut}_{n + 1}(\pi_1,
+  \pi'_2)$, a smaller sum of depths, followed by the contraction of the two copies of
+  each formula of ${!\Gamma}$, as $\dup \circ f_1^\sharp = (f_1^\sharp
+  \otimes f_1^\sharp) \circ \delta$ for the comultiplication $\delta$ of
+  the comonoid of the context. Here $\pi_1$ is copied.
+\end{enumerate}
+Steps (d1) to (d6) are Bierman's principal cases 1(a), 1(c), 1(b), 1(h),
+1(i) and 1(j) \cite[pp.~12--15]{Bierman1994}; step (a) is his case~3,
+(c) his case~2, and (b) the case he omits as symmetric to case~2
+\cite[pp.~15--22]{Bierman1994}.
+
+\emph{Parameters and names.} The parameter rule removes a hypothesis
+$A_j$ of its premise, which is not in its conclusion; the designated
+copies are in the conclusion of $\pi_2$, and $A$ is the conclusion of
+$\pi_1$. So a parameter rule is never acted on by a cut: it occurs only
+in (b), where it is copied with the context, and in (c), where it moves
+below the cut; both lower the sum of depths and keep the cut formula, so
+the induction goes through. No step creates a parameter rule: each step
+moves, copies or erases rules of $\pi_1$ and $\pi_2$, and, counting
+$\mathrm{Cut}_n(\pi_1, \pi_2)$ as $n$ copies of $\pi_1$, only (d6) adds
+a copy of $\pi_1$ and only (d5) removes one; so the names of the result
+are among those of $\pi$, while the number of parameter rules of a name
+may grow or shrink. The steps use only the structure of a symmetric
+monoidal closed category and cofreeness, never a property of the $s_j$.
+\qed
+
+\emph{The order matters.} Case~2(q) of Bierman's Lemma~1 moves the cut
+into the promotion for every $\pi_1$ of ${!\Gamma} \vdash {!A'}$; we do
+so only when $\pi_1$ ends with a promotion, as (b) comes first. Otherwise
+the reading can change: for $\pi_1$ the dereliction of the axiom of
+${!\alpha}$, of ${!!\alpha} \vdash {!\alpha}$, and $\pi_2$ the promotion
+of the dereliction of the axiom of $\alpha$, the cut reads
+$\der_{!A}$, and the cut moved into the promotion reads $(\der_A \circ
+\der_{!A})^\sharp = {!\der_A}$. In $\Kar(\Cfg)$ these differ:
+Lemma~\ref{cfg:lem-formula-trees}(3) gives $Q_2 \circ {!\der_A} =
+(\der_A \otimes \der_A) \circ Q^{!A}_2 = Q_{((\bullet), (\bullet))}$,
+while $Q_2 \circ \der_{!A} = Q_{((\bullet, \bullet))}$, and trees of
+different shapes give different $Q_T$, by
+Lemma~\ref{cfg:lem-formula-trees}(2). More precisely, the cut can be
+moved into the promotion for every $\pi_2$ without changing the reading
+exactly when $\lb \pi_1 \rb$ is a morphism of comonoids from the
+comonoid of its context; for $\pi_2$ the promotion of the dereliction of
+an axiom, the two readings are $\lb \pi_1 \rb$ and $(\der \circ \lb
+\pi_1 \rb)^\sharp$. Among Bierman's reductions on
+terms, the only one that moves a cut into a promotion on its right has a
+promotion on the left \cite[Chapter~3, \S4.3, pp.~81--82]{Bierman1994},
+and so it is for Benton, Bierman, de Paiva and Hyland
+\cite[\S5.2]{BentonBiermanDePaivaHyland1993}.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-expose}}\label{cfg:app-expose}
+% ---------------------------------------------------------------------------
+
+(1) No promotion lies below the rule, and every other rule accepts one
+more hypothesis in the premise that contains it; the series agree, as
+each rule acts on its side hypotheses by tensoring with the identity.
+(2) $s_j^\sharp$ is a morphism of comonoids from $I$ with $\der \circ
+s_j^\sharp = s_j$, so it commutes with $\dup$ and $\weak$; and for a
+promotion whose context gains ${!A_j}$, $(f \circ (\mathrm{id} \otimes
+s_j^\sharp))^\sharp = f^\sharp \circ (\mathrm{id} \otimes s_j^\sharp)$,
+as both sides are morphisms of comonoids with the same dereliction
+(Theorem~\ref{copying:thm-lafont}(3) and~(5),
+Corollary~\ref{cfg:cor-free-exponential}). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-generic}}\label{cfg:app-generic}
+% ---------------------------------------------------------------------------
+
+By Lemma~\ref{cfg:lem-cut}, take $d$ cut-free; its names are among those
+of the given one. A configuration of a component of $h \circ G$ is a
+residual of a configuration of $h$ and of probes: one for each linear
+slot, and finitely many for each reusable slot, as $s^\sharp = \sum_n J_n
+\circ s^{\otimes n}$. As no plain term of $h$ is owned by some $j_k$ and
+no instance of a tag pair is a marker, it has exactly one marker of each
+linear name $j_k$, and each of its plain terms is owned by a name in
+$N_0$ or by some $j_k$. By Lemma~\ref{cfg:lem-runs}(2), applied to
+$\mathrm{ser}(d) = h \circ G$, every name of $d$ is in $N_0$ or is some
+$j_k$, and $d$ has exactly one parameter rule of each linear name; by
+Lemma~\ref{cfg:lem-runs}(3), that rule lies outside the premise of every
+promotion. Expose the linear names by Lemma~\ref{cfg:lem-expose}(1) and
+the reusable ones by~(2). This gives a cut-free derivation $w$ of $\Gamma
+\vdash B$, whose names are in $N_0$, with $\mathrm{ser}(w) \circ G =
+\mathrm{ser}(d) = h \circ G$. No plain term of $\mathrm{ser}(w)$ is owned
+by some $j_k$, by Lemma~\ref{cfg:lem-runs}(1), and none of $h$ is; so $h
+= \mathrm{ser}(w)$ by Lemma~\ref{cfg:lem-decode}. When $h$ is clean, take
+$N_0 = \emptyset$: then $w$ has no parameter rule, so it is a proof.
+
+Conversely, let $h$ be the series of a proof. By
+Lemma~\ref{cfg:lem-cut} it is the series of a cut-free proof, so it is
+clean, by Lemma~\ref{cfg:lem-runs}(1); and $h \circ G$ is the series of
+the proof cut against the derivations of ${} \vdash A_{j_k}$ by an axiom
+and the parameter rule, promoted at the reusable slots. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-term-points}}\label{cfg:app-term-points}
+% ---------------------------------------------------------------------------
+
+The points of $\unitp$ are $\emptyconf$, those of $A \tp B$ the $u
+\otimes v$ for points $u$ and $v$, those of $A \multimap B$ the maps $A
+\to B$, and those of ${!A}$ the $u^\sharp$ for points $u$ of $A$
+(Definition~\ref{cfg:def-types}, Proposition~\ref{cfg:prop-slack}(4) and
+Proposition~\ref{cfg:prop-rigid}(2)). (1) follows by induction on $P$.
+(2) $s_j$ is the value of $j$ when $A_j = \alpha$; when $A_f = P
+\multimap \alpha$, $s_f$ sends the point $\mathrm{val}(e)$ of $P$ to the
+point $\mathrm{val}(f(e))$, by~(1), and $\alpha$ has no tests, so $s_f$
+is a map. (3) By induction on $Y$: $s_f$ has a probe of every expansion
+and every number of literals, with fresh variables, so $s_f \circ v \ne
+\zs$ when $v \ne \zs$; products of series other than $\zs$ are not $\zs$;
+$\weak \circ u^\sharp = \emptyconf$; and a point of $H \multimap Y$ sends
+a point of $H$ given by~(2) to a point of $Y$. (4) By induction on $Y$:
+at $\alpha$ take the names of the expression; at $\unitp$, none; at $Y_1
+\tp Y_2$ and ${!Y}$, those of the factors, or of $u$ in $u^\sharp$. At
+$H \multimap Y'$, let $p$ be a point and $x$ a generic input of $H$ with
+names in $a$; then $p \circ x$ is a point of $Y'$, owned by a finite set
+$N$, and by Lemma~\ref{cfg:lem-survive}, with $t$ ranging over the $p_S$,
+so is $p$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-term-define}}\label{cfg:app-term-define}
+% ---------------------------------------------------------------------------
+
+By induction on $Y$, for all $N$ at once. At $\alpha$, $u$ is the value
+of an expression, read as a derivation: a name $j$ gives the parameter
+rule of $j$ under the axiom; $f(e)$ gives the left implication rule with
+the derivation of $e$ and the axiom as premises, then the parameter rule
+of $f$; and $()$, $(e, e')$ and ${!e}$ give the right rules of the unit
+and of $\tp$ and a promotion with empty context. Each name of the
+expression owns a marker of $u$, by Lemma~\ref{cfg:lem-runs}(2), so it
+is in $N$. At $\unitp$, $u = \emptyconf$ is the series of the right rule
+of the unit. At $Y_1 \tp Y_2$, $u = u_1 \otimes u_2$ for points $u_i$,
+which are not $\zs$ (Lemma~\ref{cfg:lem-term-points}(3)), so they are
+owned by names in $N$; use the right rule of $\tp$. At ${!Y'}$, $u =
+v^\sharp$ with $v = \der \circ u$, a point owned by names in $N$;
+promote. At $H \multimap Y'$, $u$ is a map $p$ from $H$ to $Y'$. Choose a
+generic input $x$ of $H$ whose name $j$ is in $a$ and not in $N$; then
+$p \circ x$ is a point of $Y'$ owned by $N \cup \{j\}$, so the series of
+a derivation, by induction, and Theorem~\ref{cfg:thm-generic}, with $N_0
+= N$, gives a cut-free $w$ of $H \vdash Y'$ with names in $N$ and $p =
+\mathrm{ser}(w)$; apply the right implication rule. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-atomic}}\label{cfg:app-atomic}
+% ---------------------------------------------------------------------------
+
+Proofs are uniform, by soundness (Theorem~\ref{cfg:thm-sound}(1), with
+the unit and implication read as in Subsection~\ref{cfg:generic}).
+Conversely, let $h$ be a map in the term interpretations of two alphabets
+$a$ and $b$, and $G_a$ a generic input of $\Gamma$ with names in $a$. By
+Lemma~\ref{cfg:lem-term-points}, $h \circ G_a$ is a point of $Y$, owned
+by names in $a$; so $h$ is owned by names in $a$
+(Lemma~\ref{cfg:lem-survive}, with $t$ ranging over the $p_S$), and
+likewise by names in $b$, and it is clean
+(Corollary~\ref{cfg:cor-clean}(1)). So $h \circ G_a$ is owned by the
+names of $G_a$, and is the series of a derivation, by
+Lemma~\ref{cfg:lem-term-define}. Theorem~\ref{cfg:thm-generic}, with $N_0
+= \emptyset$, gives a cut-free proof $w$ with $h = \mathrm{ser}(w)$.
+\qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-continuation}}\label{cfg:app-continuation}
+% ---------------------------------------------------------------------------
+
+Going up from the conclusion, every sequent of $w$ has formulas $H$ as
+hypotheses and a formula $B$ as conclusion: each rule with such a
+conclusion has such premises, a right implication cannot occur, and
+parameter rules have formulas $H$. The hypothesis $B \multimap \unitp$ is
+neither banged, nor a tensor, nor a formula $B$, so it is introduced by a
+left implication rule, no other rule acts on it, and no promotion lies
+below. By induction on $w$. If the last rule introduces $B \multimap
+\unitp$, from $w_1$ of $\Delta_1 \vdash B$ and $w_2$ of $\Delta_2, \unitp
+\vdash C$, let $w'$ be the right rule of $\tp$ applied to $w_1$ and to
+$w_2$ cut against the right rule of the unit. If it introduces $B'
+\multimap C'$ with $B \multimap \unitp$ in its first premise, the
+induction hypothesis gives a derivation of $\Delta_1 \vdash B \tp B'$;
+cut it against the derivation of $B \tp B', \Delta_2, B' \multimap C'
+\vdash B \tp C$ by the rules of $\tp$, the axioms of $B$ and $B'$, a left
+implication and the second premise. If $B \multimap \unitp$ is in the
+second premise, or the last rule is another left rule or the right rule
+of $\tp$, apply the induction hypothesis to the premise that holds $B
+\multimap \unitp$, then the same rule, regrouping tensors by a cut. The
+series agree in each case, by the interchange law of the tensor and the
+unit isomorphisms of $I$: a morphism into $I$ may be moved past any
+morphism on the other factors. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-foci}}\label{cfg:app-foci}
+% ---------------------------------------------------------------------------
+
+(1) $\mathrm{ser}(d) \cdot \mathrm{ser}(d')$ is the series of $d$ cut
+against the left rule of the unit applied to $d'$, and $\emptyconf$ is
+that of the right rule of the unit; so $\operatorname{Stab}(M_c) = M_c$,
+which is the set of points and the set of tests of $\unitp$
+(Lemma~\ref{cfg:lem-closure-kinds}(3)). A member of $S^c_A$ is the
+series of a cut-free derivation with names in $c$
+(Lemma~\ref{cfg:lem-cut}), so Lemma~\ref{cfg:lem-runs}(1) applies.
+
+(2) By~(1), $t \circ G_1$ is owned by a finite set $N$ of names for one
+such generic input $G_1$; choose another, $G$, with names outside $N$,
+and apply Corollary~\ref{cfg:cor-fresh}.
+
+(3) By induction on $B$, the points of $B$ are the closure of a set $P_B
+\subseteq S^c_B$: $M_c$, $S^c_\alpha$, the $u \otimes v$, or the
+$u^\sharp$, for points $u$, $v$ of the parts, which are series of
+derivations by induction, the right rule of $\tp$ and promotion with an
+empty context. For $k$ in $c$ with $A_k = B \multimap \unitp$ and $v \in
+P_B$, $s_k(v)$ is the series of the left implication rule, with premises
+a derivation of $v$ and the rules of the unit, followed by the parameter
+rule of $k$; so $s_k(v) \in M_c$, and as closure does not change polars,
+$s_k(u) \in M_c$ for every point $u$ of $B$. For such $u$, $t :=
+\mathrm{ev}_B \circ (u \otimes \mathrm{id})$, from $B \multimap \unitp$
+to $I$, has $t \circ s_k = s_k(u)$; by~(2) and
+Lemma~\ref{cfg:lem-continuation}, $t = \mathrm{ev}_B \circ
+(\mathrm{ser}(w') \otimes \mathrm{id})$ for a derivation $w'$ of ${}
+\vdash B \tp \unitp$, and as transposition is injective, $u$ is the
+series of $w'$ followed by the unitor.
+
+(4) By induction on $A_j$, first $s_j$, then, when $A_j$ is a formula
+$B$, its tests: a test of $B$ sends each $s_k$ with $A_k = B$ into $M_c$,
+so it is the series of a derivation, by~(2). At $\unitp$ and $\alpha$,
+$s_j$ is the series of the parameter rule of $j$ applied to the rules of
+the unit or to the axiom. At $H \tp H'$, a test $t$ of the products of
+points sends each $s_k \otimes s_{k'}$ into $M_c$, so $t =
+\mathrm{ser}(w)$ for some $w$ of $H, H' \vdash \unitp$, by~(2), and $t
+\circ s_j$ is the series of $w$ followed by the left rule of $\tp$ and
+the parameter rule of $j$; so $s_j$ is in the closure. At ${!H}$
+likewise, with $s_k^\sharp$ and a reusable slot. At $B \multimap C$, for
+a point $u$ of $B$ and a test $t$ of $C$, $u \in S^c_B$ by~(3) and $t$ is
+the series of a derivation, so $t \circ s_j(u)$ is the series of the left
+implication rule with these premises followed by the parameter rule of
+$j$; so $s_j(u)$ is a point of $C$, and $s_j$ is a map. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-monoid-foci}}\label{cfg:app-monoid-foci}
+% ---------------------------------------------------------------------------
+
+(1) Let $h$ be a map and $F := \mathrm{ev}_B \circ (h \otimes
+\mathrm{id})$, from $\Gamma, B \multimap \unitp$ to $I$. Each generic
+input of this list with names in $c$ and linear slots is $G \otimes s_k$,
+a point by Lemma~\ref{cfg:lem-foci}(4), and $F \circ (G \otimes s_k) =
+s_k(h \circ G)$ lies in $M_c$, as $h \circ G$ is a point of $B$ and $s_k$
+a map from $B$ to $\unitp$ (Lemma~\ref{cfg:lem-foci}(1) and~(4)). By
+Lemmas~\ref{cfg:lem-foci}(2) and~\ref{cfg:lem-continuation}, $F =
+\mathrm{ev}_B \circ (\mathrm{ser}(w') \otimes \mathrm{id})$ for a
+derivation $w'$ of $\Gamma \vdash B \tp \unitp$ with names in $c$, and
+as transposition is injective, $h$ is the series of $w'$ followed by the
+unitor. Conversely, take a cut-free derivation with names in $c$
+(Lemma~\ref{cfg:lem-cut}) and expose its names by
+Lemma~\ref{cfg:lem-expose}(2): its series is $\mathrm{ser}(\pi) \circ
+(\mathrm{id} \otimes \bigotimes_j s_j^\sharp)$ for a proof $\pi$, a map
+by soundness (Theorem~\ref{cfg:thm-sound-closure}(1), with the unit and
+implication read as in Subsection~\ref{cfg:generic}), and the
+$s_j^\sharp$ are points of the ${!A_j}$, by Lemma~\ref{cfg:lem-foci}(4).
+
+(2) By~(1) and Lemmas~\ref{cfg:lem-cut} and~\ref{cfg:lem-runs}(1), a map
+in both interpretations is owned by names of both alphabets, so it is
+clean; a cut-free derivation with names in $0$ of which it is the series
+has no parameter rule, by Lemma~\ref{cfg:lem-runs}(2). Proofs are maps
+in both interpretations by soundness, as in~(1). The last clause follows
+by currying, which does not change series
+(Lemma~\ref{cfg:lem-closure-kinds}(6)). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-unit-monoids}}\label{cfg:app-unit-monoids}
+% ---------------------------------------------------------------------------
+
+Proofs preserve both predicates. $M_c$ contains $\emptyconf$ and is
+closed under products, as in Lemma~\ref{cfg:lem-foci}(1). By induction
+on $B$, with the right rule of $\tp$, promotion with an empty context,
+and, for the factor $m \in M_c$ at ${!B}$, the left rule of the unit and
+a cut, every member of $G_{M_c}(B)$ is the series of a derivation of ${}
+\vdash B$ with names in $c$. So for $j$ in $c$, with $A_j = B_j
+\multimap \unitp$, and $u \in G_{M_c}(B_j)$, $s_j(u)$ is the series of
+the left implication rule followed by the parameter rule of $j$; thus
+$s_j \in G_{M_c}(A_j)$ and $s_j^\sharp = \emptyconf \cdot s_j^\sharp \in
+G_{M_c}({!A_j})$. Let $h$ preserve both predicates, and $G_c$ be a
+generic input of $\Gamma$ with names in $c$, linear at $B \multimap
+\unitp$ and reusable at ${!(B \multimap \unitp)}$. Then $h \circ G_c \in
+G_{M_c}(B)$ is the series of a derivation with names in $c$, so it is
+owned by names in $c$ (Lemmas~\ref{cfg:lem-cut}
+and~\ref{cfg:lem-runs}(1)). By Lemma~\ref{cfg:lem-survive}, with $t$
+ranging over the $p_S$, $h$ is owned by names of both alphabets, so it
+is clean (Corollary~\ref{cfg:cor-clean}(1)), and
+Theorem~\ref{cfg:thm-generic}, with $N_0 = \emptyset$, gives a cut-free
+proof. The last clause follows by currying, which changes neither the
+series nor, by the clause of $G_M$ at $\multimap$, whether a series
+preserves $G_{M_c}$. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{copying:prop-additives}}\label{copying:app-additives}
 % ---------------------------------------------------------------------------
 
