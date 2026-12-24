@@ -4,7 +4,7 @@
 \section{Introduction}\label{sup:introduction}
 
 This supplement proves the results of
-\compI, Section~``Stellar resolution and structural maximality'', on
+\compI, Section~``Plain staging under the two completions'', on
 composition under structural maximality, and states those that the section
 only summarises. Its conventions are those of that section, structural
 maximality with one set of symbols $A$ for both stages; here $A$ is the set
@@ -70,7 +70,7 @@ $\delta$ at $o$ would be a second link of $\delta'$ at $o$, and distinct
 links are disjoint. As $\delta'$ is admissible on $A$, the label at $o$ has
 its symbol in $A$ and is complementary to the label at the other end of
 $L$, an expression of $P$. So it is required on $A$ relative to $\ob(P)$
-(\compI, Section~``The calculus''), and $\delta$ is not
+(\compI, Section~``Calculus and programmes''), and $\delta$ is not
 complete.
 
 Conversely, suppose that $\delta$ is not complete: an unlinked occurrence
@@ -103,7 +103,7 @@ interaction, and its form in ES2022's words (\leanref{F32}).
 % ---------------------------------------------------------------------------
 
 The following two propositions are those that \compI,
-Section~``Stellar resolution and structural maximality'', cites on
+Section~``Plain staging under the two completions'', cites on
 structural maximality and functoriality; $\Progsub$ is the category of
 programmes and inclusions defined there.
 
@@ -204,9 +204,8 @@ occurrences; in~(2), connectedness; and~(3), with the plain residuals in
 place of the residuals. The labels at corresponding occurrences, and with
 them admissibility and completeness, need not correspond;
 Lemma~\ref{lem:expansion} gives what remains of them, and this is where
-eligibility is lost. In \compI, Example~``A faithful staging'', the staged class
-expands
-to the direct class (Figure~\ref{fig:expansion}):
+eligibility is lost. In Example~``A faithful staging'' of the
+record~\cite{StructureRecord}, the staged class expands to the direct class (Figure~\ref{fig:expansion}):
 \[
   [\sy e^-, \sy d] \lk{\sy e} [\sy e^+]
   \quad\overset{\Expand}{\longmapsto}\quad
@@ -240,7 +239,8 @@ to the direct class (Figure~\ref{fig:expansion}):
 \draw[ts arrow] ($(mid)+(9mm,-1.4mm)$) --
   node[ts colour, below] {$\Collapse$} ($(mid)+(-9mm,-1.4mm)$);
 \end{tikzpicture}
-\caption{Expansion and collapse (\compI, Example~``A faithful staging''), for
+\caption{Expansion and collapse (Example~``A faithful staging'' of the
+record~\cite{StructureRecord}), for
 $P = [\sy b^+, \sy e^+] + [\sy b^-]$ and $Q = [\sy e^-, \sy d]$. Expansion
 replaces the instance of $[\sy e^+] = r_\kappa$ by a copy of
 $\delta_\kappa = [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-]$ and attaches the
@@ -699,7 +699,8 @@ Proposition~\ref{prop:rig-finite} gives \cond{rigid}, and
 \compI, Corollary~``Plain staging under structural maximality''(3) applies.
 \end{proof}
 
-Finite means finitely many classes (\compI, Section~``What a context can see''), and the
+Finite means finitely many classes (\compI, Section~``What contexts
+see''), and the
 finiteness may be that of $P_A$, of the direct execution or of the staged
 one: under \cond{separated}, \cond{keeps partners} and \cond{finds
 partners} the staged execution is finite exactly when the direct one is,
@@ -767,8 +768,8 @@ the conclusion: with
 the first clause drops out, by Lemma~\ref{lem:stuck} read on $\sy g$, and
 \cond{in pieces} fails, but the second clause is a class of $P$ by itself,
 with the plain residual $[\sy c^+]$, and $\Dir$ and $\St$ have the same set
-of plain residuals, $\{\emptyconf\}$. In the drop-out row of the table that proves
-\compI, Proposition~``Irredundance'', \cond{separated} holds and
+of plain residuals, $\{\emptyconf\}$. In the drop-out row of the table that
+proves Proposition~\ref{prop:irredundance}, \cond{separated} holds and
 \cond{finds partners} fails, so by Proposition~\ref{prop:instantiation}
 \cond{in pieces} or \cond{keeps each partner} fails; it is \cond{in pieces},
 since $K$ lies in no accepted interaction over $P$ while its $\sy e^+$ is
@@ -1097,7 +1098,8 @@ in Remark~\ref{rem:library-confluence}. Then
   \Res\bigl(r((Q + P)_{A \cup B})\bigr),
 \]
 also with the second stage on $B$ alone. The library derives this from the
-conditions of \compI, Section~``Plain residuals and their limits'', for a second stage on more symbols:
+conditions of \compI, Section~``Plain staging under the two
+completions'', for a second stage on more symbols:
 \cond{private} gives \cond{separated} on $A$, and the other two hypotheses
 give \cond{finds partners}, and \cond{keeps partners} with partners taken
 in $Q + P$ for the literal and in $Q + r(P_A)$ for its value. When every
