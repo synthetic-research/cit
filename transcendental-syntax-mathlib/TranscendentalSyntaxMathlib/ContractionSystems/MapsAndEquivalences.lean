@@ -1,5 +1,4 @@
 import TranscendentalSyntaxMathlib.ContractionSystems.FamiliesOfExecutions
-import TranscendentalSyntaxMathlib.ContractionSystems.StagingOneConfiguration
 
 /-!
 # Maps and equivalences
