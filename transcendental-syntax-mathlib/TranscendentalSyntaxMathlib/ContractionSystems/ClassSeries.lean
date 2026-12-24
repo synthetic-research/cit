@@ -127,22 +127,31 @@ variable {k : Type*} [Field k] {Sym Ty Pos Conf : Type*} [DecidableEq Pos]
 /-! ## `Λ_L` and `Img_{B,R}` in the configuration algebra -/
 
 /-- The elements of `Λ(𝕂)` supported in a set of classes. -/
-noncomputable def supportedAlgebra (s : Set (Orbits (Equiv.Perm Pos) Conf)) :
-    Submodule k K.ClassAlgebra :=
+noncomputable def supportedAlgebra (s : Set K.Classes) : Submodule k K.ClassAlgebra :=
   MonoidAlgebra.supported k k s
 
-theorem mem_supportedAlgebra {s : Set (Orbits (Equiv.Perm Pos) Conf)} {x : K.ClassAlgebra} :
+theorem mem_supportedAlgebra {s : Set K.Classes} {x : K.ClassAlgebra} :
     x ∈ K.supportedAlgebra s ↔ x.coeff ∈ Finsupp.supported k k s :=
   Iff.rfl
 
+theorem single_mem_supportedAlgebra {s : Set K.Classes} {c : K.Classes} (hc : c ∈ s) (a : k) :
+    MonoidAlgebra.single c a ∈ K.supportedAlgebra s :=
+  Finsupp.single_mem_supported k a hc
+
+/-- A property invariant under transport holds of the configuration chosen in the class of `C`
+exactly when it holds of `C`. -/
+theorem rep_classOf_iff {P : Conf → Prop} (hP : ∀ (π : Equiv.Perm Pos) C, P (π • C) ↔ P C)
+    (C : Conf) : P (K.rep (K.classOf C)) ↔ P C :=
+  out_mk_iff hP C
+
 /-- `Λ_L`: the combinations of the classes of configurations with their types in `L`. -/
 noncomputable def typedAlgebra (L : Set Ty) : Submodule k K.ClassAlgebra :=
-  K.supportedAlgebra {c | K.TypesIn L c.out}
+  K.supportedAlgebra {c | K.TypesIn L (K.rep c)}
 
 /-- `Img_{B,R}`: the combinations of the classes of configurations with no position required on
 `B` relative to `R`, the image of `cp_{B,R}` (Definition 3.3, ALG-015). -/
 noncomputable def imageAlgebra (R : Set Ty) (B : Set Sym) : Submodule k K.ClassAlgebra :=
-  K.supportedAlgebra {c | K.Kept R B c.out}
+  K.supportedAlgebra {c | K.Kept R B (K.rep c)}
 
 /-- An operator on the formal combinations of classes, read on `Λ(𝕂)` through its coefficients. -/
 noncomputable def toAlgebraEnd (T : Module.End k (Orbits (Equiv.Perm Pos) Conf →₀ k)) :
@@ -167,7 +176,7 @@ theorem toAlgebraEnd_one : K.toAlgebraEnd (1 : Module.End k (Orbits (Equiv.Perm 
 /-- An identity of operators on the formal combinations of classes, on those supported in a set of
 classes, is the same identity on `Λ(𝕂)`, on the elements supported there. -/
 theorem toAlgebraEnd_eq_iff {T T' : Module.End k (Orbits (Equiv.Perm Pos) Conf →₀ k)}
-    {s : Set (Orbits (Equiv.Perm Pos) Conf)} :
+    {s : Set K.Classes} :
     (∀ x ∈ K.supportedAlgebra s, K.toAlgebraEnd T x = K.toAlgebraEnd T' x) ↔
       ∀ g ∈ Finsupp.supported k k s, T g = T' g := by
   constructor
@@ -181,7 +190,7 @@ theorem toAlgebraEnd_eq_iff {T T' : Module.End k (Orbits (Equiv.Perm Pos) Conf �
 /-- An operator on the formal combinations of classes that maps those supported in `s` to those
 supported in `t` maps the elements of `Λ(𝕂)` supported in `s` to those supported in `t`. -/
 theorem toAlgebraEnd_mem_supportedAlgebra {T : Module.End k (Orbits (Equiv.Perm Pos) Conf →₀ k)}
-    {s t : Set (Orbits (Equiv.Perm Pos) Conf)}
+    {s t : Set K.Classes}
     (h : ∀ g ∈ Finsupp.supported k k s, T g ∈ Finsupp.supported k k t) {x : K.ClassAlgebra}
     (hx : x ∈ K.supportedAlgebra s) : K.toAlgebraEnd T x ∈ K.supportedAlgebra t :=
   h _ hx
@@ -189,7 +198,7 @@ theorem toAlgebraEnd_mem_supportedAlgebra {T : Module.End k (Orbits (Equiv.Perm 
 /-- An operator on the formal combinations of classes with values supported in `t` has its values on
 `Λ(𝕂)` supported in `t`. -/
 theorem toAlgebraEnd_mem_supportedAlgebra_of_forall
-    {T : Module.End k (Orbits (Equiv.Perm Pos) Conf →₀ k)} {t : Set (Orbits (Equiv.Perm Pos) Conf)}
+    {T : Module.End k (Orbits (Equiv.Perm Pos) Conf →₀ k)} {t : Set K.Classes}
     (h : ∀ g, T g ∈ Finsupp.supported k k t) (x : K.ClassAlgebra) :
     K.toAlgebraEnd T x ∈ K.supportedAlgebra t :=
   h _
@@ -223,9 +232,10 @@ theorem algebraMultiplicityExpectation_indicator (R : Set Ty) (B : Set Sym) :
   rw [algebraMultiplicityExpectation, classMultiplicityExpectation_indicator]
   rfl
 
-theorem project_mem_supported_typesIn (R : Set Ty) (B : Set Sym) {L : Set Ty} {w : Conf →₀ k}
-    (hw : w ∈ Finsupp.supported k k {D | K.TypesIn L D}) :
-    K.project R B w ∈ Finsupp.supported k k {D | K.TypesIn L D} := by
+/-- `cp_{B,R}` keeps the combinations of configurations with any property. -/
+theorem project_mem_supported_of {S : Conf → Prop} (R : Set Ty) (B : Set Sym) {w : Conf →₀ k}
+    (hw : w ∈ Finsupp.supported k k {D | S D}) :
+    K.project R B w ∈ Finsupp.supported k k {D | S D} := by
   rw [linearMap_apply_eq_sum, Finsupp.sum]
   refine Submodule.sum_mem _ fun D hD => Submodule.smul_mem _ _ ?_
   by_cases h : K.Kept R B D
@@ -241,7 +251,7 @@ theorem expectation_mem_supported_typesIn (h1 : K.TypesKept) (R : Set Ty) (τ : 
     (hw : w ∈ Finsupp.supported k k {D | K.TypesIn L D}) :
     K.expectation R τ B w ∈ Finsupp.supported k k {D | K.TypesIn L D} := by
   rw [expectation, mul_apply_eq_comp, forced, free, ← weighted_add]
-  exact K.project_mem_supported_typesIn R B (K.locExp_weighted_mem_supported h1 _ hw)
+  exact K.project_mem_supported_of R B (K.locExp_weighted_mem_supported h1 _ hw)
 
 /-- Under (C1), `E_{(τ,B),R}` maps `Λ_L` into itself on the classes. -/
 theorem classExpectation_mem_supported_typesIn (h1 : K.TypesKept) (R : Set Ty) (τ : Sym → k)
