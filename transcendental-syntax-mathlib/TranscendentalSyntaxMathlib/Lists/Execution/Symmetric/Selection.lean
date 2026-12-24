@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Adequacy
+import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Selection
 import TranscendentalSyntax.Staging.Labelled.Coherence
 
 /-!
@@ -27,6 +28,12 @@ accepted interactions over `X + W` taken on `A ∪ B`: it is Theorem 6.33 with `
   clause `η`, the symmetric classes whose resolvent is a variant of `η` are in bijection with
   the classes of `X + W` on `A ∪ B` whose resolvent is a variant of `η`
   (`SymmetricClass.withResolventEquivOr`).
+* **The first identity of Paper I's Theorem 6.9(3) without `A ⊆ B`** (Paper I (Structure) at
+  main 0e8f3800, STR-109; `finsum_inv_autCard_symmetricClass_or`): the classes on `B` contained in
+  a symmetric class on `B`, each counted as `1/|Aut|`, add up to `∏_v |Aut(δ_{κ(v)})| / |Aut_sym|`.
+  The classes on `B` are those on `A ∪ B`, with isomorphic representatives
+  (`TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Selection`), and the symmetric classes
+  they lie in correspond, so this is `finsum_inv_autCard_symmetricClass` on `A ∪ B`.
 
 With `A ⊆ B`, the selections `A ∪ B` and `B` have the same symbols, and these are the
 statements of `TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Adequacy`.
@@ -155,6 +162,32 @@ noncomputable def withResolventEquivOr (hW : W.Avoids A) (η : Clause Symbol) :
     exact ⟨fun h' => h.trans h', fun h' => h.symm.trans h'⟩
 
 end SymmetricClass
+
+open scoped NNRat in
+/-- **The first identity of Theorem 6.9(3) without `A ⊆ B`** (Paper I (Structure) at main
+0e8f3800, STR-109): when `W` is free of `A`, for an accepted `δ'` over `X ∖ A + W` on `B`,
+`∑_{[δ''] ⊆ [δ']_sym} 1/|Aut(δ'')| = ∏_v |Aut(δ_{κ(v)})| / |Aut_sym(δ')|`, the sum over the classes
+on `B` contained in the symmetric class of `δ'` and the product over its instances. -/
+theorem finsum_inv_autCard_symmetricClass_or (hW : W.Avoids A)
+    (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
+    ∑ᶠ c : {c : ProgrammeExecution (W.union (X.hide A)) B //
+        toSymmetricClass c = SymmetricClass.mk δ₁ h₁},
+      ((InstanceIso.autCard (ProgrammeExecution.rep (W.union (X.hide A)) B c.1) : ℚ≥0))⁻¹ =
+        (pieceAutProduct (ProgrammeExecution.rep X A) δ₁ : ℚ≥0) /
+          Nat.card (SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₁) := by
+  have h₁' := (accepted_union_hide_or_iff hW).2 h₁
+  have hiff : ∀ c : ProgrammeExecution (W.union (X.hide A)) B,
+      toSymmetricClass c = SymmetricClass.mk δ₁ h₁ ↔
+        toSymmetricClass (orClassEquiv hW c) = SymmetricClass.mk δ₁ h₁' := by
+    intro c
+    obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk _ B c
+    rw [orClassEquiv, classEquivOfAccepted_mk, toSymmetricClass_mk, toSymmetricClass_mk,
+      SymmetricClass.mk_eq_mk, SymmetricClass.mk_eq_mk]
+  rw [← finsum_inv_autCard_symmetricClass (fun _ => Or.inl) h₁',
+    ← finsum_comp_equiv (Equiv.subtypeEquiv (orClassEquiv hW) hiff)]
+  refine finsum_congr fun c => ?_
+  obtain ⟨e⟩ := isomorphic_rep_classEquivOfAccepted (accepted_union_hide_iff_or hW) c.1
+  exact congrArg (fun n : ℕ => ((n : ℚ≥0))⁻¹) (InstanceIso.ofIso e).autCard_eq.symm
 
 end Selection
 

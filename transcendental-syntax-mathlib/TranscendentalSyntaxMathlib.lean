@@ -153,6 +153,7 @@ import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Counts
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Degrees
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Frames
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Graded
+import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Selection
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Weights
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Adequacy
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Decomposition
