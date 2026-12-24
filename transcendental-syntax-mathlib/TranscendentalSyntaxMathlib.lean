@@ -258,6 +258,7 @@ import TranscendentalSyntaxMathlib.Width.OneSymbolData
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PathReversal
 import TranscendentalSyntaxMathlib.Width.PathValues
+import TranscendentalSyntaxMathlib.Width.PolynomialResiduals
 import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
 import TranscendentalSyntaxMathlib.Width.ProgrammeWords
