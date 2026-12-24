@@ -29,7 +29,9 @@ and both are copied into a tree covering of the matching, which is a tree matchi
   symmetry swaps.
 * **Clashes and walks are copied** (`Clash.exists_treeCovering`, `WalkFrom.exists_treeCovering`):
   a clash of a matching gives a clash of a tree covering, and a walk of `n` edges from the cell of
-  an argument gives one from the cell of a copy of that argument.
+  an argument gives one from the cell of a copy of that argument. So if a matching has a clash,
+  some tree matching has a clash (`Clash.exists_treeMatching`, Proposition 7.4, RES-074, its
+  sentence on clashes).
 * **Proposition 7.5(1)** (`satisfiesHeight_iff_treeMatchings`), with a symbol for the paper's `nil`;
   and the form that the decision of `H_d` uses (`exists_treeCovering_of_not_satisfiesHeight`): when
   `H_d` fails, some tree covering, a well-formed address tree whose links join partners, has no
@@ -454,13 +456,15 @@ theorem lifts_dart (hΓ : IsMatching P R Γ) (hγ₀ : γ₀ < Γ.instances.leng
     have ht := (treeCovering_wellFormed hΓ.disjoint N).tail hw
     obtain ⟨⟨-, ⟨hti, -⟩, -⟩, -⟩ := mem_treeCovering.mp hw
     have hte : walkEnd γ₀ t = e.2.inst := hti.symm
-    refine ⟨t, ht, hte, by simp only [List.length_cons]; omega, .symm (.base (.link (AddressTree.linkOf_mem hw) ?_ ?_))⟩
+    refine ⟨t, ht, hte, by simp only [List.length_cons]; omega,
+      .symm (.base (.link (AddressTree.linkOf_mem hw) ?_ ?_))⟩
     · exact (onR_copy hΓ hγ₀ ht hte).mpr h₂
     · exact (onR_copy hΓ hγ₀ hw he).mpr h₁
   · have hw' : e :: w ∈ (treeCovering Γ γ₀ i₀ N).addresses := by
       obtain ⟨hr, -⟩ := mem_treeCovering.mp hw
       exact mem_treeCovering.mpr ⟨⟨hd, ⟨he.symm, hh⟩, hr⟩, by simp only [List.length_cons]; omega⟩
-    refine ⟨e :: w, hw', rfl, by simp only [List.length_cons]; omega, .base (.link (AddressTree.linkOf_mem hw') ?_ ?_)⟩
+    refine ⟨e :: w, hw', rfl, by simp only [List.length_cons]; omega,
+      .base (.link (AddressTree.linkOf_mem hw') ?_ ?_)⟩
     · exact (onR_copy hΓ hγ₀ hw he).mpr h₁
     · exact (onR_copy hΓ hγ₀ hw' rfl).mpr h₂
 
@@ -543,6 +547,14 @@ theorem Clash.exists_treeCovering (hΓ : IsMatching P R Γ) (h : Clash P R Γ) :
   · exact Or.inl ⟨b, hb, termAt_copy_symbol hΓ hγ₀ hw' he' hq⟩
   · exact Or.inr (termAt_copy_pair hΓ hγ₀ hw' he' hq)
 
+/-- **A clash lifts to a tree matching** (Proposition 7.4, RES-074, of Paper IV, its sentence on
+clashes): if a matching has a clash, some tree matching has a clash, a tree covering of it. -/
+theorem Clash.exists_treeMatching (hΓ : IsMatching P R Γ) (h : Clash P R Γ) :
+    ∃ Γ' : TranscendentalSyntax.Interaction ι, IsTreeMatching P R Γ' ∧ Clash P R Γ' := by
+  obtain ⟨γ₀, i₀, N, hγ₀, hc⟩ := h.exists_treeCovering hΓ
+  exact ⟨_, (treeCovering_wellFormed hΓ.disjoint N).isTreeMatching
+    (treeCovering_partners (i₀ := i₀) hΓ hγ₀ N), hc⟩
+
 /-- **A walk from the cell of an argument is copied into a tree covering** (the proof of
 Proposition 7.5(1), RES-075): a walk of `n` edges from the cell of an argument on `R` gives one, in
 a tree covering, from the cell of a copy of that argument. -/
@@ -596,7 +608,8 @@ at most `d`. A symbol is needed, as it is in the paper, whose set of symbols is 
 symbol, no substitution is ground, and with no index there is no tree matching. -/
 theorem satisfiesHeight_iff_treeMatchings [Nonempty Symbol] {d : Nat} :
     SatisfiesHeight P R d ↔
-      ∀ Γ : TranscendentalSyntax.Interaction ι, IsTreeMatching P R Γ → HasGroundUnifier P R Γ d := by
+      ∀ Γ : TranscendentalSyntax.Interaction ι, IsTreeMatching P R Γ →
+        HasGroundUnifier P R Γ d := by
   constructor
   · exact fun h Γ hΓ => h Γ hΓ.1
   · intro h Γ hΓ

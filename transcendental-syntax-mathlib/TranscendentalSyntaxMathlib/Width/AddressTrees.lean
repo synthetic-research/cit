@@ -137,11 +137,11 @@ theorem WellFormed.index_root (hT : T.WellFormed) : T.index [] = 0 := by
   rw [index, hys]
   exact List.idxOf_cons_self
 
+omit [DecidableEq α] in
 theorem WellFormed.getElem_zero (hT : T.WellFormed) (h : 0 < T.addresses.length) :
     T.addresses[0] = [] := by
-  have e := getElem_index hT.root_mem
-  simp only [hT.index_root] at e
-  exact e
+  obtain ⟨ys, hys⟩ := List.head?_eq_some_iff.mp hT.head
+  simp only [hys, List.getElem_cons_zero]
 
 /-! ## Literals and links of the interaction -/
 

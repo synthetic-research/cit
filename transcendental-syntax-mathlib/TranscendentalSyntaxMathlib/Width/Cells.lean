@@ -353,7 +353,8 @@ theorem subst_cellSubst (hc : ¬ Clash P R Γ) (z : Symbol) {K : Nat} :
     have hex : ∃ p, TermAt P R Γ p (.var x) := ⟨p, hs⟩
     have hsame : SameNode P R Γ (Classical.choose hex) p :=
       Or.inr ⟨x, Classical.choose_spec hex, hs⟩
-    rw [Term.subst_var, cellSubst, dite_eq_left hex, cellValue_congr hc z K (sameNode_related hsame)]
+    rw [Term.subst_var, cellSubst, dite_eq_left hex,
+      cellValue_congr hc z K (sameNode_related hsame)]
     obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hk
     exact cellValue_add z hw j
   | .symbol a, p, k, hs, _, hw => by
