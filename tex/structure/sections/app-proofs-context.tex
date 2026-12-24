@@ -340,7 +340,7 @@ For $x$ one of $u'$ and $v'$, write $y$ for the other; a derivation is
 \emph{positive on one side} when it is $u'$-positive or $v'$-positive.
 \begin{enumerate}
 \item[(F1)] \emph{Each $p \in D$ has a derivation, positive on one side,
-  with a source in $D$.} Otherwise $u'$ and $v'$ agree at the sources of
+  with a source in $D$.} Otherwise $u'$ and $v'$ agree at each source of
   every derivation of $p$ that is positive on one side, so
   $w_{u'}(d) = w_{v'}(d)$ for every derivation $d$ of $p$, both weights
   being $0$ at the others. So $p$ is masked in $u'$ exactly when it is in
@@ -354,7 +354,7 @@ For $x$ one of $u'$ and $v'$, write $y$ for the other; a derivation is
 \end{enumerate}
 By (F1) and dependent choice there are patterns $r_0, r_1, \ldots$ in $D$
 and derivations $d_i$ of $r_i$, each positive on one side, with $r_{i+1}$
-among the sources of $d_i$. Then $r_{i+1} \pord r_i$, so the $r_i$ are
+a source of $d_i$. Then $r_{i+1} \pord r_i$, so the $r_i$ are
 pairwise distinct. For $k \ge 1$, let $e_{k-1} := d_{k-1}$ and
 $e_i := d_i \circ_{r_{i+1}} e_{i+1}$ for $i < k - 1$: a derivation $e_0$ of
 $r_0$ with $r_k$ among its sources, each of which is a source of some
@@ -759,7 +759,7 @@ $(x, \psi, g)$ the degree of $x$. Its cardinality is that of
 Section~\ref{sec:polynomial}. For $K = \emptyconf$ and $y = 1$ it is the
 inertia groupoid $\Lambda X$ of Section~\ref{sec:observations}.
 
-\begin{lemma}\label{lem:inertia}
+\begin{lemma}[Twisted inertia]\label{lem:inertia}
 Let $X$ be as in Definition~\ref{def:character}, and
 $y \in \Aut_{\Rc}(K)$. For an object $x$, let $\Theta_y(x)$ be the set of
 the pairs $(\psi, g)$ of a frame $\psi$ of $x$ by $K$ and an automorphism
@@ -798,7 +798,7 @@ action groupoid, whose cardinality is $z^{n(x)}\, |\Theta_y(x)| /
 over $n$ gives the finiteness and the second identity.
 \end{proof}
 
-\begin{lemma}\label{lem:character-invariance}
+\begin{lemma}[Invariance and sums]\label{lem:character-invariance}
 Let $X$ and $W$ be groupoids over $\Rc$ with degrees, finite in each
 degree.
 \begin{enumerate}

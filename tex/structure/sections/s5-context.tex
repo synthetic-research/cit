@@ -522,7 +522,7 @@ In a derivation system, let $u$ and $v$ be locally finite.
 
 The order $\pord$ need not be well founded, and in
 Section~\ref{sec:full-weights} it is not. It serves only to keep a pattern
-out of the sources of its derivations, and of the derivations below them.
+out of the multisets of sources of its derivations and of those below them.
 The proofs (Appendix~\ref{context:app-masking}) use no induction along
 $\pord$. \emph{Rerouting} (Lemma~\ref{lem:rerouting}) substitutes, at each
 masked source of a derivation of weight $\infty$, a derivation of weight
@@ -532,7 +532,7 @@ finiteness therefore stops the process, at a derivation of weight $\infty$
 through unmasked patterns, which gives (1). For (2), if $N(u)$ and $N(v)$
 differ, the patterns where they differ contain a descending chain, each
 with a derivation through the next that is positive on one side;
-substituting along the chain, and then at the sources where the other side
+substituting along the chain, and then at each source where the other side
 vanishes, gives infinitely many derivations of its first pattern that are
 positive on one side, against local finiteness. So masking cannot be
 circular: every masked pattern has a derivation of weight $\infty$ through
@@ -593,7 +593,7 @@ labelled by itself. We call $Z$ \emph{locally finite} when $u_Z$ is.
 \end{definition}
 
 So $w_u(d) = w(\Delta)/|\Aut(\Delta)|$ is the groupoid weight of $\Delta$
-over $\Pat_u$. The sources of a derivation lie strictly below it: with two
+over $\Pat_u$. Every source of a derivation lies strictly below it: with two
 or more instances, each has a smaller degree, every degree being at least
 $1$; a single instance has a link inside it, so its pattern has the same
 degree and two more positions for each link. Substitution is gluing
