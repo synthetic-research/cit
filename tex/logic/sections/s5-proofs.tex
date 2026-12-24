@@ -2030,9 +2030,10 @@ that, at every level, every switching graph with these jumps is a tree.
 
 The highest vertex of an erased part that is not a root is the dual
 $B^*$ in an input $A \tp B^*$, the dual of $A \multimap B$: the result of a
-call, an application of a hypothesis of type $A \multimap B$, whose result
-is erased; or it is a copy, one use of a hypothesis of type ${!A}$, whose
-result is erased. So jumps are needed at the erased results only, and
+call, an application of a function of type $A \multimap B$ (a hypothesis,
+a variable bound by an abstraction, or the result of another call or of a
+copy), whose result is erased; or it is a copy, one use of a negative
+occurrence of ${!A}$, which is erased. So jumps are needed at the erased results only, and
 they go to outputs of the same level, boxes included. The order of the quantifiers matters: for
 $\vdash (\alpha^* \tm \unitp) \tp \unitm, \alpha$, each of the
 two switching graphs becomes a tree with a suitable jump, the jump to the
