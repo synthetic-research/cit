@@ -179,7 +179,17 @@ formulas (Theorem~\ref{cfg:thm-monoid-foci}); both are instances of one
 recognition theorem (Theorem~\ref{cfg:thm-generic}). With the additives, \slack\
 types have, at every focus, a uniform point that no proof of
 multiplicative additive linear logic without units has, given by
-Gustave's function (Theorem~\ref{cfg:thm-gustave}).
+Gustave's function (Theorem~\ref{cfg:thm-gustave}). Without types, two
+cut-free proofs of intuitionistic MELL with units have equal series
+exactly when they have the same proof structure, and exactly when they
+have equal relations with infinite sets for the atoms
+(Theorem~\ref{cfg:thm-equal-series}); with sets of one or two elements
+the relational model identifies more (Remark~\ref{cfg:rem-finite-sets}
+and Proposition~\ref{cfg:prop-two-elements}). Two configurations of
+positive weight determine the series of a proof among those of the
+proofs of its sequent, and one does not suffice
+(Corollary~\ref{cfg:cor-two-configurations} and
+Remark~\ref{cfg:rem-one-configuration}).
 
 The values of the measurement are computed under (H) only
 (Section~\ref{sec:values}), while its growth is described for all finite
@@ -468,7 +478,19 @@ propositional linear logic \cite{Mellies2005}, and ludics with
 repetitions for a polarised MELL \cite{BasaldellaFaggian2011}. The line of
 stellar resolution has no result on MELL to compare with: Eng and Seiller
 treat multiplicative linear logic with and without the mix rule
-\cite{EngSeiller2022}.
+\cite{EngSeiller2022}. De Carvalho proves that the relational model, with
+infinite sets for the atoms, and Taylor expansion are injective on
+cut-free typed proof structures \cite[Thm.~4.36 and
+Cor.~3.51]{DeCarvalho2018}; his structures have no jumps, and, as he
+notes, they identify too many proofs of the sequent calculus, but not
+more than the relational model \cite[note~1]{DeCarvalho2018}.
+Theorem~\ref{cfg:thm-equal-series} places the series between his
+structures and the relational model, and uses his results for the
+relational step. He also observes that two well-chosen points rebuild
+the relational semantics of a proof net, and that one does not suffice
+\cite[Prop.~3.52 and p.~68]{DeCarvalho2018};
+Corollary~\ref{cfg:cor-two-configurations} carries this to series, whose
+weights the two configurations determine as well.
 
 Characterisations of provability, proofs or definable terms by
 invariance usually quantify over the interpretations of the atoms, each
