@@ -290,6 +290,21 @@ noncomputable def posEquiv (f : F ⟶ F') : X.FamPos F ≃ X.FamPos F' where
 theorem posMap_injective (f : F ⟶ F') : Function.Injective (X.posMap f) :=
   (X.posEquiv f).injective
 
+theorem image_posMap_id (N : Finset (Sym2 (X.FamPos F))) :
+    N.image (Sym2.map (X.posMap (𝟙 F))) = N := by
+  have h : X.posMap (𝟙 F) = id := funext X.posMap_id
+  rw [h, Sym2.map_id, Finset.image_id]
+
+theorem image_posMap_comp (f : F ⟶ F') (g : F' ⟶ F'') (N : Finset (Sym2 (X.FamPos F))) :
+    N.image (Sym2.map (X.posMap (f ≫ g))) =
+      (N.image (Sym2.map (X.posMap f))).image (Sym2.map (X.posMap g)) := by
+  rw [Finset.image_image]
+  refine Finset.image_congr fun P _ => ?_
+  rw [Function.comp_apply, Sym2.map_map]
+  congr 1
+  funext x
+  exact X.posMap_comp f g x
+
 /-! ## Placements -/
 
 /-- The position in `Pos` of a position `(v, r)` of a family under permutations `π`, one for each
@@ -471,7 +486,7 @@ variable (X) in
 /-- A set of pairs of positions of a family is *connected* when the family is nonempty and every
 two members are joined by a path of pairs. -/
 def FamConnected (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) : Prop :=
-  Nonempty F.Index ∧ ∀ v w, Relation.ReflTransGen (X.Meets F N) v w
+  Nonempty F.Index ∧ ∀ v w, Relation.EqvGen (X.Meets F N) v w
 
 theorem isFamMatching_iff {π : F.Index → Equiv.Perm Pos} (hπ : X.IsPlacement F π)
     {N : Finset (Sym2 (X.FamPos F))} :
@@ -537,6 +552,49 @@ theorem famComplete_image (q : Set Ty) (f : F ⟶ F') (N : Finset (Sym2 (X.FamPo
       exact hx'
     obtain ⟨P, hP, hxP⟩ := h x hx
     exact ⟨_, mem_image_of_mem _ hP, Sym2.mem_map.2 ⟨x, hxP, rfl⟩⟩
+
+theorem meets_image_iff (f : F ⟶ F') (N : Finset (Sym2 (X.FamPos F))) (v w : F.Index) :
+    X.Meets F' (N.image (Sym2.map (X.posMap f))) (f.perm v) (f.perm w) ↔ X.Meets F N v w := by
+  constructor
+  · rintro ⟨_, hP', _, hx', _, hy', hxv, hyw⟩
+    obtain ⟨P, hP, rfl⟩ := mem_image.1 hP'
+    obtain ⟨x, hx, rfl⟩ := Sym2.mem_map.1 hx'
+    obtain ⟨y, hy, rfl⟩ := Sym2.mem_map.1 hy'
+    exact ⟨P, hP, x, hx, y, hy, f.perm.injective hxv, f.perm.injective hyw⟩
+  · rintro ⟨P, hP, x, hx, y, hy, rfl, rfl⟩
+    exact ⟨_, mem_image_of_mem _ hP, _, Sym2.mem_map.2 ⟨x, hx, rfl⟩, _,
+      Sym2.mem_map.2 ⟨y, hy, rfl⟩, rfl, rfl⟩
+
+/-- Morphisms of families keep connectedness. -/
+theorem famConnected_image (f : F ⟶ F') (N : Finset (Sym2 (X.FamPos F))) :
+    X.FamConnected F' (N.image (Sym2.map (X.posMap f))) ↔ X.FamConnected F N := by
+  have hfwd : ∀ v w, Relation.EqvGen (X.Meets F N) v w →
+      Relation.EqvGen (X.Meets F' (N.image (Sym2.map (X.posMap f)))) (f.perm v) (f.perm w) :=
+    fun v w h => by
+      induction h with
+      | rel a b hab => exact Relation.EqvGen.rel _ _ ((meets_image_iff f N a b).2 hab)
+      | refl a => exact Relation.EqvGen.refl _
+      | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih
+      | trans a b c _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
+  have hbwd : ∀ v' w', Relation.EqvGen (X.Meets F' (N.image (Sym2.map (X.posMap f)))) v' w' →
+      Relation.EqvGen (X.Meets F N) (f.perm.symm v') (f.perm.symm w') := fun v' w' h => by
+    induction h with
+    | rel a b hab =>
+      refine Relation.EqvGen.rel _ _ ((meets_image_iff f N _ _).1 ?_)
+      rw [f.perm.apply_symm_apply, f.perm.apply_symm_apply]
+      exact hab
+    | refl a => exact Relation.EqvGen.refl _
+    | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih
+    | trans a b c _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
+  constructor
+  · rintro ⟨⟨v'⟩, h⟩
+    refine ⟨⟨f.perm.symm v'⟩, fun v w => ?_⟩
+    have := hbwd _ _ (h (f.perm v) (f.perm w))
+    rwa [f.perm.symm_apply_apply, f.perm.symm_apply_apply] at this
+  · rintro ⟨⟨v⟩, h⟩
+    refine ⟨⟨f.perm v⟩, fun v' w' => ?_⟩
+    have := hfwd _ _ (h (f.perm.symm v') (f.perm.symm w'))
+    rwa [f.perm.apply_symm_apply, f.perm.apply_symm_apply] at this
 
 /-! ## The value of a matching of a family -/
 

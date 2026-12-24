@@ -113,6 +113,17 @@ theorem comp_perm {F F' F'' : IndexedFamily Y} (f : F ⟶ F') (g : F' ⟶ F'') :
 theorem comp_map {F F' F'' : IndexedFamily Y} (f : F ⟶ F') (g : F' ⟶ F'') (i : F.Index) :
     Hom.map (f ≫ g) i = f.map i ≫ g.map (f.perm i) := rfl
 
+/-- A morphism of families is a bijection of the indices with a morphism at each member. -/
+def homEquiv (F F' : IndexedFamily Y) :
+    (F ⟶ F') ≃ Σ σ : F.Index ≃ F'.Index, ∀ i, F.member i ⟶ F'.member (σ i) where
+  toFun f := ⟨f.perm, f.map⟩
+  invFun p := ⟨p.1, p.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+instance [∀ y y' : Y, Finite (y ⟶ y')] (F F' : IndexedFamily Y) : Finite (F ⟶ F') :=
+  Finite.of_equiv _ (homEquiv F F').symm
+
 /-- The families indexed by `Fin m` among the families indexed by finite types. -/
 def ofFinite : FiniteFamily Y ⥤ IndexedFamily Y where
   obj F := ⟨Fin F.size, F.member⟩
