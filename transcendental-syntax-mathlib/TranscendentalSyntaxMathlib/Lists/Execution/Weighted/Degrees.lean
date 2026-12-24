@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Weights
-import TranscendentalSyntax.Staging.Labelled.Adequacy
+import TranscendentalSyntax.Staging.Staging
 
 /-!
 # Degrees, and expansion keeps weights and degrees
