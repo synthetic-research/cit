@@ -496,7 +496,7 @@ Suppose a focus accepts precisely the scalars $2^n[\,]$ for integers $n\ge0$. Th
 
 Here the execution model stays fixed. The issue is whether requiring each side of a type to be the full polar of the other still leaves enough interpretations to detect every nonproof.
 
-[III, Proposition 5.17](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s5-proofs.tex#L1064-L1101) · [III, §8, tight types](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s8-scope.tex#L293-L315)
+[III, Proposition 5.17](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s5-proofs.tex#L1064-L1101) · [III, §9, tight types](https://github.com/synthetic-research/transcendental-syntax/blob/2fd72477da21f934b09355c7b155b30f43776ab4/tex/logic/sections/s8-scope.tex#L293-L315)
 
 ### Finite tests and the logical units
 

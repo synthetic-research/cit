@@ -21,7 +21,8 @@ weight, and evaluate execution at $z = 1$, with coefficients in $[0,
 series may carry both signs on one symbol (Proposition~\ref{prop:trace}).
 Points and tests lie on interfaces, so a series with literals on other
 symbols must be executed on them first. Within this setting, the paper
-treats the multiplicatives, with their units, and one exponential. The
+treats the multiplicatives, with their units, and an exponential over
+$\Kar(\Prog)$. The
 additives need another composition of the same series and new objects:
 they appear over the Karoubi envelope of the category $\Cfg$ of
 Section~\ref{sec:configurations}, which composes the configurations of
@@ -149,8 +150,8 @@ Over $\Kar(\Cfg)$, with its free exponential, MELL is sound in all three
 kinds for every lift (Theorems~\ref{cfg:thm-sound}
 and~\ref{cfg:thm-sound-closure}), and the answers differ. In \slack\
 types, the count lift characterises every ${!^d\alpha} \vdash
-\alpha^{\otimes m}$ at every focus that accepts a scalar other than
-$\zs$ (Theorem~\ref{cfg:thm-count-depth}). On ${!!\alpha} \vdash
+\alpha^{\otimes m}$ with $d, m \ge 1$ at every focus that accepts a
+scalar other than $\zs$ (Theorem~\ref{cfg:thm-count-depth}). On ${!!\alpha} \vdash
 {!\alpha}$, no lift alone characterises the proofs at a focus
 $\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-single-lifts}); at
 every focus that accepts an invertible multiple of $\emptyconf$, the
@@ -159,13 +160,14 @@ the series of its proofs (Theorem~\ref{cfg:thm-four-lifts}); and at every
 focus of Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ one lift
 characterises this sequent and every ${!^d\alpha} \vdash \alpha$
 (Theorem~\ref{cfg:thm-one-lift}). For $d \ge 3$ the four lifts do not
-suffice on ${!^d\alpha} \vdash {!\alpha}$
+suffice on ${!^d\alpha} \vdash {!\alpha}$ at these foci
 (Theorem~\ref{cfg:thm-deeper}). In each kind no lift characterises
 classical MELL at a focus that accepts a scalar
 (Proposition~\ref{cfg:prop-no-points}(3)), and in \intv\ and \tgt\
 types none characterises intuitionistic MELL at any focus
 (Theorem~\ref{cfg:thm-closure-kinds}). With the additives, \slack\
-types have, at every focus, a uniform point that no proof has, given by
+types have, at every focus, a uniform point that no proof of
+multiplicative additive linear logic without units has, given by
 Gustave's function (Theorem~\ref{cfg:thm-gustave}).
 
 The values of the measurement are computed under (H) only
@@ -1153,7 +1155,8 @@ in \intv\ or \tgt\ types at any focus
 (Theorem~\ref{cfg:thm-closure-kinds}); at the five convex foci these two
 kinds do not characterise the proofs of multiplicative linear logic
 either (Proposition~\ref{cfg:prop-convex}); and in \slack\ types
-Gustave's function gives a uniform point that no proof has
+Gustave's function gives a uniform point that no proof of
+multiplicative additive linear logic without units has
 (Theorem~\ref{cfg:thm-gustave}). Several questions remain. Do all lifts
 together characterise intuitionistic MELL in \slack\ types at a focus
 that accepts an invertible multiple of $\emptyconf$? They do on

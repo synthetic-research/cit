@@ -1036,6 +1036,11 @@ $\{\sy d\}$; $\pk^\flat_R$, $\dec^\flat(R)$; $N^\flat$, ${!^\flat}$,
   $\der^\flat$; $\iota$ & the interface, the packing and the decoder of
   another packing; its right adjoint, comonad and counit; the isomorphism
   $N^\flat \Rightarrow N$ & Thm.~\ref{copying:thm-other-packings} \\
+% ---------------------------------------------------------------------------
+\midrule
+\multicolumn{3}{@{}l}{\emph{Composing configurations whole}
+  (Section~\ref{sec:configurations})} \\*
+\addlinespace[2pt]
 $\Cfg$; $\E_S[Z]$ & the category of series composed whole; the sum of the
   contractions along the complete solvable matchings on $S$ &
   Def.~\ref{copying:def-cfg}, Sec.~\ref{sec:configurations} \\
@@ -1047,15 +1052,81 @@ $\nu(X)$ & the supremum of the numbers of orthogonal unit summands of
 $\Psi \oplus \Phi$; $\iota_j$, $\pi_j$; $\sy t$ & the biproduct; its
   injections and projections; the tag symbol &
   Thm.~\ref{copying:thm-biproducts} \\
-$A \with B$; $A \oplus B$ & the product and the coproduct of types over
-  $\Kar(\Cfg)$ & Prop.~\ref{copying:prop-additives} \\
-$\tilde\foc$ & the focus that accepts $e^s$ exactly when $\foc$ accepts
-  $s$ & Rem.~\ref{copying:rem-foci} \\
+$D_{\mathbb{N}}$; $e_i$, $p_i$ & the countable biproduct $(\{\sy t\},
+  \sum_i e_i \circ p_i)$ of copies of $(I, \emptyconf)$; its injections
+  and projections & Rem.~\ref{cfg:rem-countable-biproduct} \\
 $\Delta_R^{(n)}$; $\mu_R^{(n)}$; $\chi_n$ & the wires of $R$ to $n$
   copies; merging $n$ copies; $w_R^n / n!$ &
   Sec.~\ref{sec:configurations} \\
 $f^\sharp$; $\enc(R)$, $\adec(R)$ & the morphism of comonoids over $f$;
   the encoder and the averaged decoder & Thm.~\ref{copying:thm-lafont} \\
+$\tilde\foc$ & the focus that accepts $e^s$ exactly when $\foc$ accepts
+  $s$ & Rem.~\ref{copying:rem-foci} \\
+$A \ctp B$; $\cunitp$ over $\Kar(\Cfg)$ & $(\Psi \otimes \Phi, U \cdot V,
+  \CatS(A, B^*))$, with $U \cdot V$ the products of points; $((I,
+  \emptyconf), \eqto{\emptyconf}, \foc)$ & Def.~\ref{cfg:def-types} \\
+$\operatorname{Stab}(\foc)$ over $\Kar(\Cfg)$ & the scalars $c$ with
+  $\foc(c \cdot s)$ whenever $\foc(s)$, a product where the
+  $\operatorname{Stab}(\foc)$ of Def.~\ref{def:absorbed} adds $c$ &
+  Def.~\ref{cfg:def-closure-types} \\
+$U^!$; $Q_A$ & the promotions $u^!$ with $U(u)$; in the \intv\ and \tgt\
+  kinds, the upper end of ${!A} = \ival{P_A}{Q_A}$ &
+  Def.~\ref{cfg:def-lifts} \\
+$L_A$, $M_A$; $S^{\mathbb{N}}$ & the ends of the least lift of the \intv\
+  and \tgt\ kinds; the $x$ with $S(x_k)$ for every $k$ &
+  Prop.~\ref{cfg:prop-closure-lifts} \\
+$\mathbf D$; $\eta$ & a \emph{test comonoid} $(D, \omega, \delta, H,
+  \Sigma)$; a group-like point in $H$ & Def.~\ref{cfg:def-comparison} \\
+admissible; reading & a morphism $r$ into a type with $V(r \circ \eta)$
+  for every $\eta \in H$ and $\Sigma(y \circ r)$ for its tests $y$; the
+  test $y \circ r$ of $D$ & Def.~\ref{cfg:def-comparison} \\
+$L_{\mathbf D}$, $\Sigma^\sharp_B$; $\mathbf L(C)$ & the comparison lift of
+  $\mathbf D$ and the tests that it keeps; the test comonoid of a lift at
+  $C$ & Def.~\ref{cfg:def-comparison}, Thm.~\ref{cfg:thm-every-lift} \\
+$D_G$, $e_g$, $p_g$; grades, total; $L_{\mathbb{N}}$ & the biproduct of
+  copies of $(I, \emptyconf)$ over a countable commutative monoid $G$;
+  for a test $x$ of it, the $x \circ e_g$ and $x \circ \eta$; the count
+  lift & Ex.~\ref{cfg:ex-lifts} \\
+$e^\pi$; $\chi$ & the series of a linking over $\Kar(\Cfg)$; axiom links
+  minus tensors & Thm.~\ref{cfg:thm-mll} \\
+convex $\foc$ & one that accepts $\lambda s + (1 - \lambda) t$ whenever it
+  accepts $s$ and $t$, for $0 \le \lambda \le 1$ & Sec.~\ref{cfg:mll} \\
+$Q^B_n$, $J^B_n$; $P_n$; $J_n$, $Q_n$ & splitting ${!B}$ into $n$ copies,
+  and merging them; the average of the symmetries of $B^{\otimes n}$;
+  $J^A_n$ and $Q^A_n$ for the object $A$ of an atom &
+  Lem.~\ref{cfg:lem-merging}, Sec.~\ref{cfg:counts} \\
+$u_j$; $B_j$; $T$, $|T|$; $J_T$, $Q_T$; $G_T$ & $(u_{j - 1})^!$; ${!^j
+  A}$; a tree and its number of leaves; merging and splitting along it;
+  the leaf permutations of the reorderings that fix it &
+  Sec.~\ref{cfg:counts} \\
+$w$; $\varphi \cdot \psi$, $\varphi^k$ & $\weak_A \circ \der_{!A}$; the
+  tensor of two morphisms out of a comonoid after its comultiplication,
+  and its powers & Sec.~\ref{cfg:counts} \\
+$(S, C)$, $S[n \cdot C]$; $P_{i,j}$, $Q_{i,j}$ & a template and its
+  $n$-fold filling; the series of the cut-free proofs of ${!!\alpha}
+  \vdash {!\alpha}$ & Sec.~\ref{cfg:all-lifts} \\
+$\mathbf D^{[c]}$; finite; $c_X$, $L_M$ & a test comonoid with $H =
+  \{\eta\}$ read at an accepted scalar $c$; a scalar with finite weights;
+  the scalar for the rule $X$, and the meet of the comparison lifts of
+  the four $\mathbf D_X^{[c_X]}$ & Thm.~\ref{cfg:thm-one-lift} \\
+$f_{j;k,l}$; zero-copy tests & the series of
+  Thm.~\ref{cfg:thm-single-lifts}(1); tests $t$ of ${!A}$ with $(t - c
+  \cdot \weak) \circ u^! = \zs$ for $c = t \circ J_0 \ne \zs$ &
+  Thm.~\ref{cfg:thm-single-lifts} \\
+$\ell$, $E_q$; $H_0$, $D_m$, $D''$, $f_3$ & a node of height $2$ with one
+  leaf below it, and one with $q$ empty lists; the trees and series of
+  Thm.~\ref{cfg:thm-deeper} & Thm.~\ref{cfg:thm-deeper} \\
+$A \with B$; $A \oplus B$ & the product and the coproduct of types over
+  $\Kar(\Cfg)$ & Prop.~\ref{copying:prop-additives} \\
+$U \times V$, $X \times Y$; $\iota_k \circ U$, $X \circ \pi_k$ & the
+  points $w$ with $U(\pi_1 \circ w)$ and $V(\pi_2 \circ w)$, and likewise
+  for tests; the $\iota_k \circ u$ with $U(u)$, and the $x \circ \pi_k$
+  with $X(x)$ & Sec.~\ref{cfg:additives} \\
+$\theta_C$ & the isomorphism from the object of $C^*$ to the dual of the
+  object of $C$ & Def.~\ref{cfg:def-mall-series} \\
+$F_1$, $F_2$, $F_3$, $\gamma$; $\ell_1, \dots, \ell_5$, $e^\ell$ & the
+  formulas of Gustave's function, with $\gamma = \alpha^* \tp \beta^*$;
+  its five linkings, and their series & Thm.~\ref{cfg:thm-gustave} \\
 $\lb X \rb$, $\lb \Gamma \rb$; $\lb \pi \rb$ & in
   Section~\ref{sec:configurations}, the object on which a positive formula
   with units, or a list of them, lies; the series of a proof &
