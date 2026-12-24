@@ -79,9 +79,11 @@ import TranscendentalSyntaxMathlib.Types.Closing
 import TranscendentalSyntaxMathlib.Types.Currying
 import TranscendentalSyntaxMathlib.Types.Duals
 import TranscendentalSyntaxMathlib.Types.Intervals
+import TranscendentalSyntaxMathlib.Types.Monoidal
 import TranscendentalSyntaxMathlib.Types.Par
 import TranscendentalSyntaxMathlib.Types.Polars
 import TranscendentalSyntaxMathlib.Types.Scalars
+import TranscendentalSyntaxMathlib.Types.StarAutonomous
 import TranscendentalSyntaxMathlib.Types.Tensor
 import TranscendentalSyntaxMathlib.Types.Types
 import TranscendentalSyntaxMathlib.Connections.FiveFoci
