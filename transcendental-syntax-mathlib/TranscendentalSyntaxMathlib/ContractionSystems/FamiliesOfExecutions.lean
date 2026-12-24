@@ -229,6 +229,105 @@ noncomputable def unionMarked : K.Marked σ (fam X) where
 
 end Union
 
+/-! ## The union of a family of morphisms -/
+
+section UnionHom
+
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
+  {J J' : Type u} [Fintype J] [Fintype J'] {Γ : J → K.Marked σ (fam X)}
+  {Γ' : J' → K.Marked σ (fam X)}
+
+/-- The morphism of families of the union of a family of morphisms `h_j = (φ_j, g^j)` over a
+bijection `ψ`: `(j, v) ↦ (ψ j, φ_j v)`, with the morphisms `g^j_v`. -/
+def unionFamilyHom (ψ : J ≃ J') (h : ∀ j, Γ j ⟶ Γ' (ψ j)) : unionFamily Γ ⟶ unionFamily Γ' where
+  φ := Equiv.sigmaCongr ψ fun j => (h j).base.φ
+  g jv := (h jv.1).base.g jv.2
+
+theorem map_posEquiv_unionInj (ψ : J ≃ J') (h : ∀ j, Γ j ⟶ Γ' (ψ j)) (j : J)
+    (t₀ : Sym2 (Γ j).y.Pos) :
+    Sym2.map (Family.posEquiv (unionFamilyHom ψ h)) (Sym2.map (unionInj Γ j) t₀) =
+      Sym2.map (unionInj Γ' (ψ j)) (Sym2.map (Family.posEquiv (h j).base) t₀) := by
+  rw [Sym2.map_map, Sym2.map_map]
+  rfl
+
+theorem map_unionN (ψ : J ≃ J') (h : ∀ j, Γ j ⟶ Γ' (ψ j)) :
+    (unionN Γ).map (sym2Equiv (Family.posEquiv (unionFamilyHom ψ h))).toEmbedding =
+      unionN Γ' := by
+  ext t'
+  rw [Finset.mem_map, mem_unionN]
+  constructor
+  · rintro ⟨t, ht, rfl⟩
+    obtain ⟨j, t₀, ht₀, rfl⟩ := (mem_unionN Γ).1 ht
+    refine ⟨ψ j, Sym2.map (Family.posEquiv (h j).base) t₀, ?_,
+      (map_posEquiv_unionInj ψ h j t₀).symm⟩
+    rw [← (h j).map_N]
+    exact Finset.mem_map_of_mem _ ht₀
+  · rintro ⟨j', t₁, ht₁, rfl⟩
+    obtain ⟨j, rfl⟩ := ψ.surjective j'
+    rw [← (h j).map_N, Finset.mem_map] at ht₁
+    obtain ⟨t₀, ht₀, rfl⟩ := ht₁
+    exact ⟨Sym2.map (unionInj Γ j) t₀, (mem_unionN Γ).2 ⟨j, t₀, ht₀, rfl⟩,
+      map_posEquiv_unionInj ψ h j t₀⟩
+
+theorem unionC_map_posEquiv (ψ : J ≃ J') (h : ∀ j, Γ j ⟶ Γ' (ψ j))
+    (t : Sym2 (unionFamily Γ).Pos) :
+    unionC Γ' (Sym2.map (Family.posEquiv (unionFamilyHom ψ h)) t) = unionC Γ t := by
+  by_cases ht : t ∈ unionN Γ
+  · obtain ⟨j, t₀, _, rfl⟩ := (mem_unionN Γ).1 ht
+    rw [map_posEquiv_unionInj, unionC_map, unionC_map]
+    exact (h j).map_c t₀
+  · rw [unionC_eq_zero Γ ht, unionC_eq_zero Γ']
+    rw [← map_unionN ψ h]
+    exact fun hm => ht ((Finset.mem_map' (sym2Equiv _).toEmbedding).1 hm)
+
+variable (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged)
+
+/-- **The union of a family of morphisms** `(ψ, h)` of `E_σ(Fam(X))`, `h_j = (φ_j, g^j)`: the
+bijection `(j, v) ↦ (ψ j, φ_j v)` with the morphisms `g^j_v`. -/
+noncomputable def unionHom (ψ : J ≃ J') (h : ∀ j, Γ j ⟶ Γ' (ψ j)) :
+    unionMarked Γ h2 h3 h4 ⟶ unionMarked Γ' h2 h3 h4 where
+  base := unionFamilyHom ψ h
+  map_N := map_unionN ψ h
+  map_c := unionC_map_posEquiv ψ h
+
+end UnionHom
+
+/-! ## The union as a map over `R_k` -/
+
+section Map
+
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
+  (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged)
+
+/-- **The union** as a functor from `Fam(Int_σ(X))` to `E_σ(Fam(X))`. -/
+noncomputable def unionFunctor : (fam (int h2 σ X)).Obj ⥤ (marked h2 σ (fam X)).Obj where
+  obj F := unionMarked (fun j => (F.x j).toMarked) h2 h3 h4
+  map f := unionHom h2 h3 h4 f.φ fun j => f.g j
+  map_id _ := Marked.hom_ext (Family.Hom.hext (Equiv.ext fun _ => rfl) fun _ => HEq.rfl)
+  map_comp _ _ := Marked.hom_ext (Family.Hom.hext (Equiv.ext fun _ => rfl) fun _ => HEq.rfl)
+
+/-- The bijections `(j, (v, r)) ↦ ((j, v), r)` on residuals, natural in families of executions. -/
+noncomputable def unionIso :
+    (fam (int h2 σ X)).p ≅ unionFunctor h2 h3 h4 ⋙ (marked h2 σ (fam X)).p :=
+  NatIso.ofComponents (fun F => isoMk (unionResEquiv fun j => (F.x j).toMarked).symm rfl)
+    fun _ => ContractionSystem.hom_ext (Equiv.ext fun _ => Subtype.ext rfl)
+
+/-- **The union as a map over `R_k`** (Paper I, Theorem 4.14): `Fam(Int_σ(X)) → E_σ(Fam(X))`, with
+the bijections `(j, (v, r)) ↦ ((j, v), r)` on residuals. -/
+noncomputable def unionMap : MapOver (fam (int h2 σ X)) (marked h2 σ (fam X)) where
+  G := unionFunctor h2 h3 h4
+  a := unionIso h2 h3 h4
+
+/-- **The union keeps weights and degrees**: they multiply and add over the same objects. -/
+theorem unionMap_keeps : (unionMap (X := X) (σ := σ) h2 h3 h4).Keeps := fun F => by
+  constructor
+  · exact Fintype.prod_sigma fun jv : Σ j, (F.x j).toMarked.y.V =>
+      X.weight ((F.x jv.1).toMarked.y.x jv.2)
+  · exact Fintype.sum_sigma fun jv : Σ j, (F.x j).toMarked.y.V =>
+      X.degree ((F.x jv.1).toMarked.y.x jv.2)
+
+end Map
+
 end ContractionSystem
 
 end Contraction
