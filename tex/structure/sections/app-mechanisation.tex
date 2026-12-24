@@ -5,16 +5,19 @@ Which results of this paper has a machine checked? A Lean~4 library
 \cite{TSRepo}, at commit \texttt{8438f77d}, and at commit
 \texttt{e8beedce} for Theorems~\ref{thm:staging}, \ref{thm:forgetting}
 and~\ref{thm:weights}, and at commit \texttt{5a68ddc7} for
-Theorem~\ref{thm:one-configuration}, formalises the calculus of
+Theorem~\ref{thm:one-configuration} and Lemmas~\ref{lem:selection-monoid}
+and~\ref{staging:lem:maps}, formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
 the others are proved by hand. Its core depends on Lean alone, and a second
 package on Mathlib and the core; its continuous integration treats every
 warning as an error and admits no axiom beyond Lean's three standard ones.
-Its general objects are programmes whose groups are trivial, with any
-requirement, and without weights or degrees; the second package adds the
-groups of the classes of one execution, weights and degrees, and the
-contraction systems of Definition~\ref{def:contraction-system}.
+Its general objects are programmes whose groups are trivial, with
+presented requirements at commit \texttt{8438f77d} and any requirement from
+commit \texttt{ade8d9eb} on, and without weights or degrees; the second
+package adds the groups of the classes of one execution, weights and
+degrees, and the contraction systems of Section~\ref{staging:sec:systems},
+with selections and marked matchings.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -41,11 +44,16 @@ Proposition~\ref{prop:embedding}; Fact~\ref{fact:covers};
   the two executions of plain programmes agree; covers, for plain
   programmes; the example \\
 \midrule
-Theorem~\ref{thm:one-configuration} & package &
-  as stated, for every contraction system with \textup{(C1)},
-  \textup{(C2)} and \textup{(C4)}: the positions outside a matching form a
-  subtype, an isomorphism of groupoids is a functor bijective on objects,
-  full and faithful, and the equations of (3) are heterogeneous \\
+Theorem~\ref{thm:one-configuration}; Lemma~\ref{lem:selection-monoid}(1);
+  Lemma~\ref{staging:lem:maps}(1) and part of~(2), for $\Econf_\sel$ & package &
+  the theorem as stated, for every contraction system with \textup{(C1)},
+  \textup{(C2)} and \textup{(C4)} and every groupoid over $\Rk$; the monoid
+  of selections; the groupoids $\Econf_\sel(Y)$ over $\Rk$, and the map that a
+  map over $\Rk$ induces on them, which keeps weights and degrees when the
+  map does; with the positions outside a matching a subtype, an isomorphism
+  of groupoids a functor bijective on objects, full and faithful, selections
+  that give marks to every pair of types, and the equations of (3)
+  heterogeneous \\
 Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
   equivalence of groupoids from $\Int_B(X_A + W)$ onto
