@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 mkdir -p "$tmp/repo/tex" "$tmp/bin"
 cp "$here/build-papers.sh" "$tmp/repo/tex/"
-for paper in structure algebra logic resources maximality-supplement summed-counts-supplement sources-note; do
+for paper in structure structure-record algebra logic resources maximality-supplement summed-counts-supplement sources-note; do
     mkdir -p "$tmp/repo/tex/$paper"
     touch "$tmp/repo/tex/$paper/main.tex"
 done
@@ -41,8 +41,8 @@ out="$tmp/out"
 
 # Normally the initial pass and two post-BibTeX passes suffice.
 bash "$build" "$out" >/dev/null
-test "$(find "$out/pdf" -name '*.pdf' | wc -l)" -eq 7
-test "$(wc -l < "$out/pdf/SHA256SUMS")" -eq 7
+test "$(find "$out/pdf" -name '*.pdf' | wc -l)" -eq 8
+test "$(wc -l < "$out/pdf/SHA256SUMS")" -eq 8
 
 # A document with moving references gets additional passes.
 TEST_RERUN=resources bash "$build" "$out" >/dev/null
