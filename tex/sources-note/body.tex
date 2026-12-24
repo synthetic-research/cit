@@ -914,7 +914,7 @@ counterpart of the residual programme, of the staging theorem
 (\compI, Theorem~``The staging theorem''), of the rigidity lemma
 (\compI, Lemma~``Rigidity''), of Proposition~``Rigidity from finiteness'' and Corollary~``The finite
 case'' of the maximality supplement~\cite{MaximalitySupplement}, or of the
-results on the limits of plain representations (Section~``Plain representations and their
+results on the limits of plain representations (Chapter~``Plain representations and their
 limits'' of the record~\cite{StructureRecord}),
 nor the observations listed as not found in the paragraph \emph{What Eng
 and Seiller diagnose}; its Chapter~5 concerns interaction graphs, like the work
@@ -1003,20 +1003,26 @@ $X_A$, with representatives $\delta_\kappa$ of the classes $\kappa$ of
 $\Int_A(X)$; the results hold for either completion $\gamma$, reading
 $X^\gamma$ for $X$. An instance of an interaction over $Y + W$ that carries
 an index of $Y$ is a \emph{residual instance}. The programme $Y^\flat$ is
-$Y$ with its groups forgotten (\compI, Definition~``Forgetting''), and
-$Y'$ is $Y$ with trivial groups and the weight of each index divided by the
-order of its group, as in~\compI, Theorem~``Weights''. \emph{Expansion}
+$Y$ with its groups forgotten (\compI, Definition~``Forgetting''), so that
+$Y + W$ and $Y^\flat + W$ have the same interactions, accepted under the
+same conditions, and an isomorphism over $Y^\flat + W$ is one over
+$Y + W$; and $Y'$ is $Y$ with trivial groups and the weight of each index
+divided by the order of its group, as in~\compI, Theorem~``Weights''.
+\emph{Expansion}
 \begin{leftdisplay}
   \mathcal{E} \colon \Int_B(Y + W) \to \Int_{A \cup B}(X + W)
 \end{leftdisplay}
 replaces each residual instance $v$ by a copy of $\delta_{\kappa(v)}$ and
 attaches the links at $v$ to the unlinked occurrences of the copy; it is an
 equivalence over $\Rc$ that keeps weights and degrees and carries each
-residual to a variant. The \emph{comparison}
+residual to a variant, by \compI, Theorem~``The staging theorem'', as $W$
+is free of $A$. Both facts are in the paragraph ``One execution, with the
+groups of its classes'' after that theorem. The \emph{comparison}
 \begin{leftdisplay}
   q \colon \pz \Int_B(Y^\flat + W) \to \pz \Int_{A \cup B}(X + W)
 \end{leftdisplay}
-sends the class of $\Gamma$ to the class of $\mathcal{E}(\Gamma)$.
+sends the class of $\Gamma$ to the class of $\mathcal{E}(\Gamma)$; it is
+well defined, since an isomorphism over $Y^\flat + W$ is one over $Y + W$.
 
 \begin{corollary}[Tests under execution]\label{cor:tests}
 In this setting, let the groups of $X$ and $W$ be trivial.
@@ -1054,7 +1060,7 @@ finite, or equal to $1$. On sets the two tests do not change either
 Two facts hold for every programme $Z$ with trivial groups. First, if
 $\Int_B(Z)$ has finitely many classes, every accepted interaction is a tree,
 and a tree has no automorphism but the identity (the proof of
-\compI, Theorem~``Forgetting the groups''(3)). Second, an automorphism of an interaction
+\compI, Theorem~``Forgetting the groups'', \emph{Rigidity}). Second, an automorphism of an interaction
 over $Z$ that fixes an instance is the identity, by Step~1 of the proof of
 \compI, Lemma~``Rigidity'', which does not use trees; so the automorphisms
 act freely on the instances, and an interaction with $n$ instances has at
@@ -1068,10 +1074,10 @@ first fact, and each $\delta_{\kappa(v)}$ is a tree: each residual instance $v$ 
 $\mathcal{E}(\Gamma)$, by a copy of $\delta_{\kappa(v)}$, a connected part
 of that tree. So each $\delta_{\kappa(v)}$ has no automorphism but the
 identity, every reattachment of $\Gamma$ is $\Gamma$, and $q$ is
-injective at the class of $\Gamma$ (\compI, Theorem~``Forgetting the groups''(2)). So
+injective at the class of $\Gamma$ (\compI, Theorem~``Forgetting the groups'', \emph{Counts}). So
 $q$ is a bijection.
 
-(2) By \compI, Theorem~``Weights''(3), the total weight is
+(2) By \compI, Theorem~``Weights'', \emph{Contextual staging in weight}, the total weight is
 $\sum 1/|\Aut(\Delta)|$ over the classes of $\Int_{A \cup B}(X + W)$. If
 there are finitely many, every term is $1$, by the first fact, and the sum
 is their number. If there are infinitely many and every class is a tree,
@@ -1110,11 +1116,11 @@ on counts and on sets.
 
 \begin{proof}
 The tests on the left observe the staged execution with $T$ as the rest,
-and those on the right the direct execution. On counts this is the counting part of
-\compI, Theorem~``Plain staging under completeness'', by which, under
-\cond{private}, the staged execution has finitely many classes, or exactly
-one, exactly when the direct one has; on sets it follows from part~(2) of
-that theorem.
+and those on the right the direct execution. On counts this is
+\compI, Theorem~``Plain staging under completeness'', \emph{Counting under
+completeness}, by which, under \cond{private}, the staged execution has
+finitely many classes, or exactly one, exactly when the direct one has; on
+sets it follows from its part \emph{By parts}.
 \end{proof}
 
 The third test does not survive staging, even with \cond{private}: a first
@@ -1408,8 +1414,9 @@ and $A$ and $B$ sets of symbols.
     \Res\bigl(\mathrm{ef}_B(\mathrm{ef}_A(P))\bigr)
     = \Res\bigl(\mathrm{ef}_{A \cup B}(P)\bigr),
   \end{leftdisplay}
-  and the counts agree under the condition of \compI, Theorem~``Plain staging under completeness''(3)
-  for staging by symbols.
+  and the counts agree under the condition of \compI, Theorem~``Plain
+  staging under completeness'', \emph{Counting under completeness}, for
+  staging by symbols.
 \item \emph{Staging by parts.} If no literal of $P$ has partners both in
   $P$ and in $Q$, that is, under \cond{separated} on all symbols, then
   \begin{leftdisplay}
@@ -1454,8 +1461,8 @@ programmes related so have the same executions, up to variants of the
 plain residuals (\compI, Lemma~``Maps and equivalences'' and \compI, Definition~``Equivalence over $\Rc$'').
 Applying~(1) to $X := r(P^{\cp}_A)$ on $B$, and to $X := P$ on $A \cup B$,
 the two sides have the counts of $r((r(P^{\cp}_A))^{\cp}_B)$ and of
-$r(P^{\cp}_{A \cup B})$, which \compI, Theorem~``Plain staging under completeness''(1) compares on
-sets, and \compI, Theorem~``Plain staging under completeness''(3) on counts under its condition.
+$r(P^{\cp}_{A \cup B})$, which \compI, Theorem~``Plain staging under completeness'', \emph{By symbols}, compares on
+sets, and \compI, Theorem~``Plain staging under completeness'', \emph{Counting under completeness}, on counts under its condition.
 
 (3) The constant $\sy k$ does not occur in $r(P^{\sm}_{\Sym})$, so by~(1)
 the two sides have the counts of $r((Q + r(P^{\sm}_{\Sym}))^{\cp}_{\Sym})$
