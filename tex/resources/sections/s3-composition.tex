@@ -751,7 +751,7 @@ one more symbol $\sy c$ in their arguments, reaches it in the left
 argument of its residual, and the reversed path reaches it in the right
 argument.
 \end{theorem}
-% status: partly Lean: Contraction.Residuals.largest_residuals (for
+% status: Lean: Contraction.Residuals.largest_residuals (for
 % h >= 1 and m >= 2h + 1, both arguments of the residual of every such
 % path, renamed apart, have at most M(m, h) nodes, for every principal
 % unifier, and some path reaches M(m, h) in its left argument),
@@ -760,7 +760,11 @@ argument.
 % residual has a left argument of M(m, h) nodes for every principal
 % unifier) and Contraction.Residuals.residual_witness_reversed (the
 % reversed path reaches M(m, h) in the right argument), at main 1bf154c4;
-% by hand: that the flows of the witness are distinct
+% Contraction.Residuals.witness_flows_distinct (the flows of the witness
+% are distinct: no one of them is a renaming of another, even for a
+% substitution that sends variables to variables without being
+% one-to-one, Contraction.Residuals.IsRenaming, and the same for the
+% reversed path), at main d28d7177
 % checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
 
 The \emph{reversed} path takes the flows $[\sy a^-(t'), \sy a^+(t)]$ in

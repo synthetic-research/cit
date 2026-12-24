@@ -1136,8 +1136,8 @@
    "end_line": 753,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
-   "status_class": "partly Lean",
-   "status": "partly Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument), Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, whose residual has a left argument of M(m, h) nodes for every principal unifier) and Contraction.Residuals.residual_witness_reversed (the reversed path reaches M(m, h) in the right argument), at main 1bf154c4; by hand: that the flows of the witness are distinct checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)",
+   "status_class": "Lean",
+   "status": "Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument), Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, whose residual has a left argument of M(m, h) nodes for every principal unifier) and Contraction.Residuals.residual_witness_reversed (the reversed path reaches M(m, h) in the right argument), at main 1bf154c4; Contraction.Residuals.witness_flows_distinct (the flows of the witness are distinct: no one of them is a renaming of another, even for a substitution that sends variables to variables without being one-to-one, Contraction.Residuals.IsRenaming, and the same for the reversed path), at main d28d7177 checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)",
    "lean": [
     {
      "name": "Contraction.Residuals.largest_residuals",
@@ -1153,6 +1153,16 @@
      "name": "Contraction.Residuals.residual_witness_reversed",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean",
      "line": 614
+    },
+    {
+     "name": "Contraction.Residuals.witness_flows_distinct",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WitnessFlows.lean",
+     "line": 193
+    },
+    {
+     "name": "Contraction.Residuals.IsRenaming",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 595
     }
    ],
    "proofs": [
@@ -1184,8 +1194,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 807,
-   "end_line": 814,
+   "line": 811,
+   "end_line": 818,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1230,8 +1240,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 833,
-   "end_line": 845,
+   "line": 837,
+   "end_line": 849,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",

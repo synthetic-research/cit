@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 271 numbered environments: 17 Corollary, 14 Definition, 18 Example, 2 Fact, 89 Lemma, 69 Proposition, 5 Remark, 57 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 9 Lean, 202 by hand, 1 cited, 22 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 10 Lean, 202 by hand, 1 cited, 21 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Proposition 5.7](#res-050), [Proposition 7.62](#res-150), [Lemma 8.2](#res-087), [Lemma 8.3](#res-088), [Proposition 8.5](#res-090), [Lemma 8.6](#res-302), [Theorem 8.18](#res-183), [Proposition 8.19](#res-184), [Proposition 8.20](#res-185), [Lemma 8.21](#res-186), [Theorem 8.22](#res-187), [Theorem 8.23](#res-196), [Corollary 8.24](#res-197), [Proposition 8.25](#res-198), [Proposition 8.26](#res-199), [Theorem 8.27](#res-260), [Proposition 8.28](#res-261), [Theorem 8.29](#res-207), [Lemma 8.30](#res-266), [Proposition 8.31](#res-200), [Proposition 8.32](#res-201), [Theorem 8.33](#res-188), [Proposition 8.35](#res-190).
 
@@ -35,9 +35,9 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-016](#res-016) | Lemma 3.9 | Pruning | partly Lean |  | [sections/s3-composition.tex:592](../sections/s3-composition.tex#L592) |
 | [RES-017](#res-017) | Lemma 3.10 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:656](../sections/s3-composition.tex#L656) |
 | [RES-018](#res-018) | Theorem 3.11 | Polynomial residuals | Lean | 4 | [sections/s3-composition.tex:690](../sections/s3-composition.tex#L690) |
-| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | partly Lean | 3 | [sections/s3-composition.tex:741](../sections/s3-composition.tex#L741) |
-| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | Lean | 3 | [sections/s3-composition.tex:807](../sections/s3-composition.tex#L807) |
-| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:833](../sections/s3-composition.tex#L833) |
+| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | Lean | 5 | [sections/s3-composition.tex:741](../sections/s3-composition.tex#L741) |
+| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | Lean | 3 | [sections/s3-composition.tex:811](../sections/s3-composition.tex#L811) |
+| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:837](../sections/s3-composition.tex#L837) |
 | [RES-019](#res-019) | Lemma 4.1 | Erasure | by hand |  | [sections/s4-focus.tex:72](../sections/s4-focus.tex#L72) |
 | [RES-020](#res-020) | Definition 4.2 | Finite flat points |  |  | [sections/s4-focus.tex:153](../sections/s4-focus.tex#L153) |
 | [RES-021](#res-021) | Lemma 4.3 | New symbols | partly Lean |  | [sections/s4-focus.tex:199](../sections/s4-focus.tex#L199) |
@@ -965,8 +965,8 @@ a_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and
 
 - Label `comp:residual-size`; [sections/s3-composition.tex:741–753](../sections/s3-composition.tex#L741); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:748–841](../sections/app-proofs-composition.tex#L748).
-- Status: partly Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument), Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, whose residual has a left argument of M(m, h) nodes for every principal unifier) and Contraction.Residuals.residual_witness_reversed (the reversed path reaches M(m, h) in the right argument), at main 1bf154c4; by hand: that the flows of the witness are distinct checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
-- Lean: [`Contraction.Residuals.largest_residuals`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L630), [`Contraction.Residuals.residual_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L597), [`Contraction.Residuals.residual_witness_reversed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L614).
+- Status: Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument), Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, whose residual has a left argument of M(m, h) nodes for every principal unifier) and Contraction.Residuals.residual_witness_reversed (the reversed path reaches M(m, h) in the right argument), at main 1bf154c4; Contraction.Residuals.witness_flows_distinct (the flows of the witness are distinct: no one of them is a renaming of another, even for a substitution that sends variables to variables without being one-to-one, Contraction.Residuals.IsRenaming, and the same for the reversed path), at main d28d7177 checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
+- Lean: [`Contraction.Residuals.largest_residuals`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L630), [`Contraction.Residuals.residual_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L597), [`Contraction.Residuals.residual_witness_reversed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L614), [`Contraction.Residuals.witness_flows_distinct`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WitnessFlows.lean#L193), [`Contraction.Residuals.IsRenaming`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L595).
 - Cites: [Lemma A.1](#res-216), [Lemma A.2](#res-217), [Lemma A.6](#res-221), [Lemma A.5](#res-220), [Lemma 2.6](#res-007).
 - Fingerprint `3682888781a41251`, proofs `78b282c1bbbec20c`.
 
@@ -988,7 +988,7 @@ argument.
 
 <a id="res-214"></a>
 
-- Label `comp:closed-forms`; [sections/s3-composition.tex:807–814](../sections/s3-composition.tex#L807); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:closed-forms`; [sections/s3-composition.tex:811–818](../sections/s3-composition.tex#L811); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:843–858](../sections/app-proofs-composition.tex#L843).
 - Status: Lean: Contraction.Residuals.largestResidual_two_mul_add_one (3 M(2h + 1, h) = h^3 + 5h + 3, for every h) and Contraction.Residuals.largestResidual_eq_pow_iff (for h >= 2 and m >= 2h + 1, M(m, h) = 2^(h+1) - 1 exactly when m >= 2^(h-1) + 3), with M(m, h) as in Theorem "Largest residuals" (Contraction.Residuals.largestResidual), at main 1bf154c4
 - Lean: [`Contraction.Residuals.largestResidual_two_mul_add_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean#L65), [`Contraction.Residuals.largestResidual_eq_pow_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean#L137), [`Contraction.Residuals.largestResidual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualCounts.lean#L66).
@@ -1007,7 +1007,7 @@ argument.
 
 <a id="res-215"></a>
 
-- Label `comp:tightness`; [sections/s3-composition.tex:833–845](../sections/s3-composition.tex#L833); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:tightness`; [sections/s3-composition.tex:837–849](../sections/s3-composition.tex#L837); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:860–897](../sections/app-proofs-composition.tex#L860).
 - Status: by hand, proof in the paper
 - Fingerprint `551f7b4d762c4eeb`, proofs `ccb5da04bd9d5039`.
