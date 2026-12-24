@@ -146,7 +146,18 @@ $N_v$ of each $C_v$. Then
 \Bigl(\prod_v C_v\Bigr) \Big/ \bigsqcup_v N_v = \prod_v \bigl(C_v/N_v\bigr).
 \end{leftdisplay}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.ContractionSystem.contract_prod, with
+% Contraction.ContractionSystem.prod, Contraction.ContractionSystem.prodOpt,
+% Contraction.ContractionSystem.sigmaPairs and
+% Contraction.ContractionSystem.sigmaUnmatchedEquiv, at main b3147621. There
+% the product is formed along a list of the indices, each once, bracketed to
+% the right, as the paragraph above allows, and every order of the indices
+% gives it (Contraction.ContractionSystem.prod_eq_listProd); a product of
+% contractions is undefined when one of them is; and the positions outside
+% the union of the N_v form a subtype, which the bijection that keeps tags
+% and positions identifies with the tagged positions outside the N_v. The
+% proof does not use the paragraph's claims that the product does not depend
+% on the bracketing, is natural in bijections, and nests
 
 \begin{proof}
 By induction on $|V|$. For $V$ empty both sides are $\emptyconf$, by
