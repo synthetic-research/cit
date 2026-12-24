@@ -742,8 +742,83 @@
    "section": "2.6",
    "section_title": "Scalars",
    "status_class": "partly Lean",
-   "status": "partly Lean: at 1, (1) Contraction.AtOne.Series.isScalar_zero, Contraction.AtOne.Series.IsScalar.add, Contraction.AtOne.Series.add_eq_zero_iff and Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2) Contraction.AtOne.Series.add_infinity, (3) Contraction.AtOne.Series.execution_add_scalar, Contraction.AtOne.Series.compose_add_scalar_left and Contraction.AtOne.Series.compose_add_scalar_right, and (4) Contraction.AtOne.Series.execution_eq_literalFree and Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn; for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, the monoid of scalars in (1), Contraction.Logic.Prog.scalarsMulEquiv, (3) Contraction.Logic.Prog.Hom.addScalar, Contraction.Logic.Prog.addScalar_comp and Contraction.Logic.Prog.comp_addScalar, and the value of dim I in (5), Contraction.Logic.Prog.dim_unit_series; at 1, the value of dim R in (5), Contraction.AtOne.CalculusProg.dim_series_of_nonempty and Contraction.AtOne.CalculusProg.dim_series_of_isEmpty; and (3) on points and tests, for Prog over any model of the rules, Contraction.Logic.Prog.scalar_comp, Contraction.Logic.Prog.comp_scalar and Contraction.Logic.Prog.addScalar_comp_test, at main 01d262a2",
+   "status": "partly Lean: for the paper's own Prog, Contraction.AtOne.InterfaceProg, with its scalars and morphisms read in Sym as series, (1) Contraction.AtOne.InterfaceProg.comp_comm, Contraction.AtOne.InterfaceProg.comp_eq_id_iff and Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id, (2) Contraction.AtOne.InterfaceProg.comp_scalarInfinity, (3) for interfaces with no common symbol, Contraction.AtOne.InterfaceProg.addScalar, Contraction.AtOne.InterfaceProg.addScalar_comp and Contraction.AtOne.InterfaceProg.comp_addScalar, (4) Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp, Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest and Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp, and (5), with R other than I read as R having a symbol, Contraction.AtOne.InterfaceProg.dim, Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_nonempty and Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty, collected in Contraction.AtOne.InterfaceProg.scalars, at main 2d488287; and at 1, (1) Contraction.AtOne.Series.isScalar_zero, Contraction.AtOne.Series.IsScalar.add, Contraction.AtOne.Series.add_eq_zero_iff and Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2) Contraction.AtOne.Series.add_infinity, (3) Contraction.AtOne.Series.execution_add_scalar, Contraction.AtOne.Series.compose_add_scalar_left and Contraction.AtOne.Series.compose_add_scalar_right, and (4) Contraction.AtOne.Series.execution_eq_literalFree and Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn; for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, the monoid of scalars in (1), Contraction.Logic.Prog.scalarsMulEquiv, (3) Contraction.Logic.Prog.Hom.addScalar, Contraction.Logic.Prog.addScalar_comp and Contraction.Logic.Prog.comp_addScalar, and the value of dim I in (5), Contraction.Logic.Prog.dim_unit_series; at 1, the value of dim R in (5), Contraction.AtOne.CalculusProg.dim_series_of_nonempty and Contraction.AtOne.CalculusProg.dim_series_of_isEmpty; and (3) on points and tests, for Prog over any model of the rules, Contraction.Logic.Prog.scalar_comp, Contraction.Logic.Prog.comp_scalar and Contraction.Logic.Prog.addScalar_comp_test, at main 01d262a2; by hand: (3) for interfaces with a common symbol, whose morphisms are read in Sym through copies",
    "lean": [
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.comp_comm",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 58
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.comp_eq_id_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 63
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 76
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.comp_scalarInfinity",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 91
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.addScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 112
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.addScalar_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 126
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.comp_addScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 138
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 192
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 208
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 225
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dim",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 240
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_nonempty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 284
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 302
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalars",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 321
+    },
     {
      "name": "Contraction.AtOne.Series.isScalar_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
@@ -853,8 +928,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 933,
-     "end_line": 947
+     "line": 952,
+     "end_line": 966
     }
    ],
    "cites": [

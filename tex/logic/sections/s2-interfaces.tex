@@ -909,7 +909,24 @@ Let $R$, $S$ and $Q$ be interfaces.
   \emptyconf$ for $R \ne I$, and $\dim I = \zs$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: at 1, (1) Contraction.AtOne.Series.isScalar_zero,
+% status: partly Lean: for the paper's own Prog, Contraction.AtOne.InterfaceProg,
+% with its scalars and morphisms read in Sym as series, (1)
+% Contraction.AtOne.InterfaceProg.comp_comm,
+% Contraction.AtOne.InterfaceProg.comp_eq_id_iff and
+% Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id, (2)
+% Contraction.AtOne.InterfaceProg.comp_scalarInfinity, (3) for interfaces
+% with no common symbol, Contraction.AtOne.InterfaceProg.addScalar,
+% Contraction.AtOne.InterfaceProg.addScalar_comp and
+% Contraction.AtOne.InterfaceProg.comp_addScalar, (4)
+% Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp,
+% Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest and
+% Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp, and (5),
+% with R other than I read as R having a symbol,
+% Contraction.AtOne.InterfaceProg.dim,
+% Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_nonempty and
+% Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty, collected in
+% Contraction.AtOne.InterfaceProg.scalars, at main 2d488287; and at 1, (1)
+% Contraction.AtOne.Series.isScalar_zero,
 % Contraction.AtOne.Series.IsScalar.add,
 % Contraction.AtOne.Series.add_eq_zero_iff and
 % Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2)
@@ -928,7 +945,9 @@ Let $R$, $S$ and $Q$ be interfaces.
 % Contraction.AtOne.CalculusProg.dim_series_of_isEmpty; and (3) on points and
 % tests, for Prog over any model of the rules,
 % Contraction.Logic.Prog.scalar_comp, Contraction.Logic.Prog.comp_scalar and
-% Contraction.Logic.Prog.addScalar_comp_test, at main 01d262a2
+% Contraction.Logic.Prog.addScalar_comp_test, at main 01d262a2; by hand: (3)
+% for interfaces with a common symbol, whose morphisms are read in Sym through
+% copies
 
 \begin{proof}
 (1) The monoid is that of Theorem~\ref{thm:prog}. Weights are
