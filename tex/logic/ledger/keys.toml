@@ -1106,3 +1106,9 @@ label = "proofs:lem:one-term-registers"
 
 [LOG-612]
 label = "copying:lem-pinning"
+
+[LOG-700]
+label = "copying:lem-cut-series"
+
+[LOG-701]
+label = "copying:rem-cut-order"
