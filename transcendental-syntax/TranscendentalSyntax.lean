@@ -83,6 +83,7 @@ import TranscendentalSyntax.Width.Scanner.Observational
 import TranscendentalSyntax.Width.Scanner.Potential
 import TranscendentalSyntax.Width.Scanner.Representation
 import TranscendentalSyntax.Width.Scanner.Sizes
+import TranscendentalSyntax.Width.SplitScanner.Composite
 import TranscendentalSyntax.Width.SplitScanner.Full
 import TranscendentalSyntax.Width.SplitScanner.Intrinsic
 import TranscendentalSyntax.Cycles.Cycle
