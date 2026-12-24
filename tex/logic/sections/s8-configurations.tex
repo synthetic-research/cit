@@ -1,0 +1,1797 @@
+% ===========================================================================
+\section{Composing configurations whole}\label{sec:configurations}
+% ===========================================================================
+
+Execution keeps the connected interactions only, so a clause without
+literals on the executed interface survives every composition
+(Lemma~\ref{lem:surviving}): the empty series is the identity of $I$, not
+a zero morphism, and the obstructions of Section~\ref{sec:copying} rest
+on this. Composing the configurations of two series whole, connected or
+not, turns execution into its exponential. After splitting idempotents
+this composition has finite biproducts and a free exponential, and the
+types of Sections~\ref{sec:observation} and~\ref{sec:types} carry over
+to it with a tensor that multiplies points and a unit whose point is the
+empty configuration. All three kinds of type then form $*$-autonomous
+categories, and multiplicative exponential linear logic is sound for
+every lift (Theorems~\ref{cfg:thm-sound}
+and~\ref{cfg:thm-sound-closure}).
+
+The question of this paper then has new answers, all over $\Kar(\Cfg)$.
+For multiplicative linear logic without units, \slack\ types
+characterise the proof nets at every focus that accepts an invertible
+scalar $\lambda\emptyconf$ and some other scalar, and the mix nets, each
+with the factor $\lambda^{1-\chi}$ fixed by the net, at the foci
+$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). For the
+exponential, a lift is no longer one choice among unrelated ones: every
+lift to \slack\ types is a meet of comparison lifts, read off test
+comonoids (Theorem~\ref{cfg:thm-every-lift}). In \slack\ types, the lift that
+counts copies characterises ${!^d\alpha} \vdash \alpha^{\otimes m}$ for
+all $d, m \ge 1$ at every focus that accepts a scalar other than $\zs$
+(Theorem~\ref{cfg:thm-count-depth}). No lift alone characterises
+${!!\alpha} \vdash {!\alpha}$ at a focus $\eqto{\lambda\emptyconf}$
+(Theorem~\ref{cfg:thm-single-lifts}); but at every focus that accepts an
+invertible multiple of $\emptyconf$, the series that are uniform for
+every lift are exactly the series of its proofs, and four lifts suffice
+(Theorem~\ref{cfg:thm-four-lifts}), and at every focus of
+Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ a single lift
+characterises this sequent and every ${!^d\alpha} \vdash \alpha$
+(Theorem~\ref{cfg:thm-one-lift}). For $d \ge 3$ the four lifts no longer
+suffice on ${!^d\alpha} \vdash {!\alpha}$ at these foci
+(Theorem~\ref{cfg:thm-deeper}). In the \intv\ and \tgt\ types no lift
+characterises intuitionistic MELL at any focus
+(Theorem~\ref{cfg:thm-closure-kinds}). Lastly
+the additives: they are a product and a coproduct, and in \slack\ types
+Gustave's function, which no proof of multiplicative additive linear
+logic without units has, is a uniform point at every focus
+(Theorem~\ref{cfg:thm-gustave}). Subsections~\ref{cfg:category}
+to~\ref{cfg:types} build the category and its types,
+Subsection~\ref{cfg:lifts} the lifts, and the later subsections take the
+fragments in turn; the longer proofs are in
+Appendix~\ref{app:proofs-configurations}.
+
+% ---------------------------------------------------------------------------
+\subsection{The category}\label{cfg:category}
+% ---------------------------------------------------------------------------
+
+For a configuration $K$ and a set of symbols $S$, a \emph{matching} on
+$S$ of a fixed list of $K$ is a set of pairwise disjoint pairs on $S$ of
+its positions (Definition~\ref{def:execution}). It is \emph{complete}
+when every position of a literal on $S$ lies in one of its pairs, and
+\emph{solvable} when the equations of its pairs have a unifier; then
+$\ctr{K}{M}$ is the contraction of $K$ along $M$, the configuration of the
+other positions under a principal unifier (\compII, Definition ``Pairs,
+matchings and contraction''). For a series $Z$, let
+\begin{leftdisplay}
+\E_S[Z] := \textstyle\sum_K Z(K) \sum_M \ctr{K}{M},
+\end{leftdisplay}
+summed over the configurations $K$ and the complete solvable matchings $M$
+on $S$ of a fixed list of each. Another list permutes the matchings, and
+another principal unifier gives a variant, so $\E_S[Z]$ is a well-defined
+series. On a single configuration it is the expectation of
+Definition~\ref{def:execution}: by \compII's Proposition ``Matching
+identity'', $e^{\D_S} K$ is the sum of the $\ctr{K}{M}$ over the solvable
+matchings, and $\cp_S$ keeps the complete ones. With the product of
+series of Section~\ref{copying:lifts}, the \emph{exponential} of a series
+$\sigma$ is
+\begin{leftdisplay}
+e^{\sigma} := \textstyle\sum_{k \ge 0} \frac{1}{k!} \, \sigma^k, \qquad
+  \sigma^0 := \emptyconf.
+\end{leftdisplay}
+For an interface $R$, let $w_R := \sum_{\sy a \in R} [\sy a^{\mp}(y), \sy
+a'^{\pm}(y)]$, where $\pm$ is the sign of $\sy a$, be the sum of its
+wires, its identity in $\Prog$ (Theorem~\ref{thm:prog}).
+
+\begin{definition}[Composing configurations whole]\label{copying:def-cfg}
+The category $\Cfg$ has the interfaces as objects and the morphisms of
+$\Prog$, $\Cfg(R, S) := \Prog(R, S)$, with
+\begin{leftdisplay}
+&Z' \circ Z := \E_S[Z \cdot Z'] \qquad (Z \colon R \to S,\ Z' \colon S
+  \to Q),\\
+&\mathrm{id}_R := e^{w_R}, \qquad Z \otimes Z' := Z \cdot Z'.
+\end{leftdisplay}
+The \emph{exponential} sends a morphism $f$ of $\Prog$ to the morphism
+$e^f$ of $\Cfg$.
+\end{definition}
+
+A configuration of $Z \cdot Z'$ is a product $K K'$ of a configuration of
+$Z$ and one of $Z'$, and each complete solvable matching on $S$ of $K K'$
+contributes its residual with the weight $Z(K) \, Z'(K')$. Execution takes
+any number of instances of the clauses and keeps the accepted
+interactions, which are connected; composition in $\Cfg$ takes one
+configuration of each side and keeps every complete solvable matching,
+connected or not. For a family $m = (m_{\sy a})_{\sy a \in R}$ of natural
+numbers, let $W^m$ be the product of $m_{\sy a}$ wires of each symbol $\sy
+a$ of $R$, and $m! := \prod_{\sy a} m_{\sy a}!$; then $\mathrm{id}_R =
+\sum_m W^m / m!$ by the multinomial theorem. Execution and composition in
+$\Cfg$ are related by the exponential.
+
+\begin{lemma}[The exponential formula at $1$]\label{copying:lem-exp-formula}
+For every series $\sigma$ and every set of symbols $S$,
+\begin{leftdisplay}
+\E_S\bigl[e^{\sigma}\bigr] = e^{\sigma_S}.
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+For graded series, Definition~\ref{def:execution} defines execution by
+this identity; at $1$ it is a lemma, for series with any clauses and
+weights. A term of $e^\sigma$ is a list of $k$ clauses of $\sigma$, with
+the weight $1/k!$ times the product of their weights, and a complete
+solvable matching on $S$ of the product of the list is an interaction of
+the programme of the clauses of $\sigma$, complete and solvable but not
+necessarily connected. The permutations of the list act on these pairs,
+with the automorphisms of the interaction as the stabiliser, so each class
+$[\Gamma]$ receives $w(\Gamma) / |\Aut\Gamma|$, as in execution. Its
+connected components are accepted interactions, and its automorphisms
+permute the isomorphic components and act inside each, so summing over
+the finite families of classes of accepted interactions gives the
+exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
+
+\begin{theorem}[Configurations form a compact closed category]\label{copying:thm-cfg}
+\leavevmode
+\begin{enumerate}
+\item $\Cfg$ is a compact closed category, with the tensor product $R
+  \otimes S$ on objects, the unit $I$ and the duals $R^*$, and with the
+  exponentials of the structure maps of $\Prog$ as its structure maps.
+\item Its hom-sets are closed under all sums, also infinite ones, and
+  under multiplication by numbers in $[0, \infty]$, and composition and
+  the tensor product preserve them in each argument. So $\zs$ is a zero
+  morphism, $Z \circ \zs = \zs = \zs \circ Z$. The scalars of $\Cfg$ are
+  those of $\Prog$, and they compose by the product: $s' \circ s = s \cdot
+  s'$, with $\mathrm{id}_I = \emptyconf$.
+\item The exponential is a strict symmetric monoidal functor from $\Prog$
+  to $\Cfg$, the identity on objects: for morphisms $f \colon R \to S$, $g
+  \colon S \to Q$ and $h$ of $\Prog$,
+  \begin{leftdisplay}
+  e^{(f + g)_S} = e^g \circ e^f, \qquad e^{w_R} = \mathrm{id}_R, \qquad
+    e^{f + h} = e^f \otimes e^h.
+  \end{leftdisplay}
+\item The exponential is injective on the morphisms with finite weights,
+  and on the morphisms with one output. It is not faithful: for the points
+  $f := \infty \, [\sy a^+]$ and $f' := f + [\sy a^+, \sy a^+]$ of $\{\sy
+  a\}$, with the sign $+$, $e^f = e^{f'}$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The identity law is proved as in $\Prog$. A configuration
+with $k_{\sy a}$ literals on each symbol $\sy a$ of $S$ meets $W^m$ in a
+complete matching only for $m = k$, in the $k!$ bijections between its
+literals and the wires, each of weight $1/k!$, and each leaves the
+configuration relabelled; one sign per symbol forbids every other link.
+Associativity holds because a complete matching on $S \cup Q$ splits into
+its parts on $S$ and on $Q$, and contraction can be staged (\compII, Fact
+``What contraction does''(3) and~(4)). Part~(3) is
+Lemma~\ref{copying:lem-exp-formula} for $\sigma = f + g$, as $e^{f + g} =
+e^f \cdot e^g$. So composition in $\Prog$ is the logarithm of composition
+in $\Cfg$ on the exponentials, as execution is the logarithm of the
+expectation in Definition~\ref{def:execution}: when $(f + g)_S$ has finite
+weights, which by the proof of~(4) holds exactly when $e^g \circ e^f$ has,
+it is the only series with finite weights whose exponential is $e^g \circ
+e^f$, as the exponential is injective on finite weights by~(4). Finite
+weights of $f$ and $g$ do not suffice: the dimension of $\{\sy a\}$ is
+composed of wires of weight $1$ and is $\infty \cdot \emptyconf$
+(Example~\ref{rem:dimension}). The structure maps of $\Cfg$ satisfy the
+coherence and zigzag equations because those of $\Prog$ do, and they
+relabel, as wires do. The exponential sends the weight $\infty$ at $[\sy a^+]$ to the weight
+$\infty$ at every $[\sy a^+]^n$ with $n \ge 1$, which absorbs the clause
+$[\sy a^+, \sy a^+]$; on finite weights, $e^f$ determines $f$ by induction
+on the number of expressions, and on morphisms with one output, composing
+with the wires keeps the configurations with exactly one literal on the
+target, which are those of $f$ (Appendix~\ref{copying:app-cfg}).
+
+Which objects could carry a product? In a category whose hom-sets are
+commutative monoids, with composition additive in each argument, a
+product of two objects is also a coproduct: with the injections $\iota_1
+:= (\mathrm{id}, 0)$ and $\iota_2 := (0, \mathrm{id})$, paired into the
+product, it satisfies $\iota_1 \circ \pi_1 + \iota_2 \circ \pi_2 =
+\mathrm{id}$, and it is a \emph{biproduct}. Biproducts can be counted. A
+\emph{unit summand} of an object $X$ of $\Cfg$, or of its Karoubi envelope
+$\Kar(\Cfg)$ (Section~\ref{copying:products}), is an idempotent $e = u
+\circ x$ for a point $u$ and a test $x$ of $X$ with $x \circ u =
+\mathrm{id}_I$. Let $\nu(X)$ be the supremum of the numbers $k$ for which
+\begin{leftdisplay}
+\mathrm{id}_X = e_1 + \dots + e_k + e'
+\end{leftdisplay}
+with unit summands $e_1, \dots, e_k$ and an idempotent $e'$, any two of
+these $k + 1$ idempotents composing to $\zs$. Isomorphic objects have the
+same $\nu$, and a biproduct of $X$ and $Y$ has at least $\nu(X) + \nu(Y)$
+(Appendix~\ref{copying:app-cfg-products}).
+
+\begin{proposition}[No products of interfaces]\label{copying:prop-cfg-products}
+\leavevmode
+\begin{enumerate}
+\item $\nu(R) = 1$ for every interface $R$. So $\Cfg$ has no terminal and
+  no initial object, and no two interfaces have a product or a coproduct
+  in $\Cfg$.
+\item The exponentials form a subcategory of $\Cfg$, isomorphic to the
+  quotient of $\Prog$ by the congruence $f \sim f'$ when $e^f = e^{f'}$.
+  This congruence keeps the verdicts of $\Fe$ and $\FGoI$ on scalars, so
+  Proposition~\ref{prop:no-quotient-products} applies to it.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Every hom-set contains $\zs$ and $\emptyconf$, so no object is terminal
+or initial. Composing two sums of the configurations $W^m/m!$ multiplies
+their coefficients, so a unit summand $e$ below $\mathrm{id}_R$ is such a
+sum with coefficients $0$ or $1$; and $e = u \circ x = x \cdot u$ has no
+wire, as its two factors share no variable. So $e = \emptyconf$, and two
+unit summands below $\mathrm{id}_R$ do not compose to $\zs$. For~(2),
+$e^s(\emptyconf) = e^{s(\emptyconf)}$ for a scalar $s$, and $e^s =
+e^{\emptyconf}$ only for $s = \emptyconf$, by Theorem~\ref{copying:thm-cfg}(4)
+(Appendix~\ref{copying:app-cfg-products}). So $\Cfg$ could have products
+only through morphisms that are no exponentials, such as $\zs$, which is
+none, as every exponential has the weight at least $1$ at $\emptyconf$;
+by~(1), these morphisms do not suffice.
+
+Splitting idempotents adds the missing objects.
+
+% ---------------------------------------------------------------------------
+\subsection{Biproducts and the free exponential}\label{cfg:biproducts}
+% ---------------------------------------------------------------------------
+
+The Karoubi envelope $\Kar(\Cfg)$ is built as in
+Section~\ref{copying:products}. Its unit is
+$(I, \emptyconf)$, as $\mathrm{id}_I = \emptyconf$, so a point of $(R,
+\varphi)$ is a point $u$ of $R$ with $\varphi \circ u = u$, and a test a
+test $x$ with $x \circ \varphi = x$. It is compact closed, with $(R,
+\varphi) \otimes (S, \psi) := (R \otimes S, \varphi \cdot \psi)$ and $(R,
+\varphi)^* := (R^*, \varphi)$, as $\Kar(\Prog)$ is in
+Lemma~\ref{lem:karoubi}(1): the Karoubi envelope of a compact closed
+category is compact closed. Its hom-sets are closed under the sums and
+multiples of Theorem~\ref{copying:thm-cfg}(2). Let $\sy t$ be a symbol
+outside the interfaces at hand, with the sign $+$, and $c_0 = \nil$ and
+$c_1 = (\nil, \nil)$ the terms of Section~\ref{sec:observation}, which
+have no variables and do not unify.
+
+\begin{theorem}[Biproducts after splitting]\label{copying:thm-biproducts}
+\leavevmode
+\begin{enumerate}
+\item $(I, \zs)$ is a zero object of $\Kar(\Cfg)$: every object has
+  exactly one morphism to it and one from it, $\zs$.
+\item For objects $\Psi = (R, \varphi)$ and $\Phi = (S, \psi)$, let
+  \begin{leftdisplay}
+  &\iota_1 := \varphi \cdot [\sy t^+(c_0)], \qquad \iota_2 := \psi \cdot
+    [\sy t^+(c_1)],\\
+  &\pi_1 := \varphi \cdot [\sy t^-(c_0)], \qquad \pi_2 := \psi \cdot [\sy
+    t^-(c_1)],\\
+  &\Psi \oplus \Phi := \bigl(R \otimes S \otimes \{\sy t\},\ \iota_1
+    \circ \pi_1 + \iota_2 \circ \pi_2\bigr),
+  \end{leftdisplay}
+  where $\iota_1 \colon \Psi \to \Psi \oplus \Phi$ and $\pi_1 \colon \Psi
+  \oplus \Phi \to \Psi$ pass through the copy of $R$ in $R \otimes S
+  \otimes \{\sy t\}$, and likewise $\iota_2$ and $\pi_2$. Then $\pi_j \circ
+  \iota_k$ is the identity for $j = k$ and $\zs$ for $j \ne k$, and $\Psi
+  \oplus \Phi$, with these injections and projections, is a biproduct of
+  $\Psi$ and $\Phi$.
+\end{enumerate}
+So $\Kar(\Cfg)$ has finite biproducts.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Only $\sy t$ distinguishes the two sides: a complete matching of $\iota_k
+\cdot \pi_j$ links $\sy t^+(c_{k - 1})$ to $\sy t^-(c_{j - 1})$, whose
+equation has a unifier only for $j = k$, and then what remains is
+$\varphi \circ \varphi = \varphi$ or $\psi \circ \psi = \psi$
+(Appendix~\ref{copying:app-biproducts}). Both changes are needed:
+$\Kar(\Prog)$ has no products, as $\mathrm{id}_I = \zs$ is no zero
+morphism there (Proposition~\ref{prop:no-products}), and $\Cfg$ has none
+of interfaces (Proposition~\ref{copying:prop-cfg-products}). In
+$\Kar(\Cfg)$ itself, products and coproducts coincide, as in every
+category with biproducts, and so do the tensor and the par, as in every
+compact closed category. The two additive connectives separate on types.
+
+Countable biproducts of the unit exist as well; the lifts of
+Section~\ref{cfg:lifts} are built on them.
+
+\begin{remark}[Countable biproducts of the unit]\label{cfg:rem-countable-biproduct}
+For a symbol $\sy t$ and pairwise distinct ground terms $\tau_0, \tau_1,
+\dots$, let $e_i := [\sy t^+(\tau_i)] \colon I \to \{\sy t\}$, $p_i :=
+[\sy t^-(\tau_i)] \colon \{\sy t\} \to I$ and $\varphi := \sum_i [\sy
+t^-(\tau_i), \sy t'^{\,+}(\tau_i)]$. Then $p_i \circ e_j$ is $\emptyconf$
+for $i = j$ and $\zs$ otherwise, $\varphi = \sum_i e_i \circ p_i$ is an
+idempotent, and $D_{\mathbb{N}} := (\{\sy t\}, \varphi)$, with the $e_i$
+and the $p_i$, is a biproduct of countably many copies of $(I,
+\emptyconf)$: for every object $X$, every family of morphisms $f_i \colon
+(I, \emptyconf) \to X$ is $(f \circ e_i)_i$ for exactly one $f \colon
+D_{\mathbb{N}} \to X$, namely $\sum_i f_i \circ p_i$, and every family
+$g_i \colon X \to (I, \emptyconf)$ is $(p_i \circ g)_i$ for exactly one
+$g \colon X \to D_{\mathbb{N}}$, namely $\sum_i e_i \circ g_i$. With
+finitely many terms $\tau_i$ the same holds for finite biproducts.
+\end{remark}
+% status: by hand, proof in the paper
+
+Cofree comonoids appear too. The diagonal $\Delta_R := w_R' + w_R''$ of
+an interface $R$ in $\Kc$, the sum of its wires to two relabelled copies,
+which is $\Delta$ for $R = \{\sy a\}$, makes $(R, \zs, \Delta_R)$ a
+commutative comonoid (Lemma~\ref{lem:cartesian}), and the exponential
+carries it to the commutative comonoid $(R, \emptyconf, e^{\Delta_R})$ of
+$\Cfg$, as it is strict symmetric monoidal. Composing with its counit
+$\emptyconf = e^{\zs}$ keeps the configurations without literals on $R$.
+For $n \ge 0$ and relabelled copies $R^{(1)}, \dots, R^{(n)}$ of $R$, let
+$\Delta_R^{(n)}$ be the sum of the wires of $R$ to the $n$ copies, and
+$\mu_R^{(n)} \colon R^{(1)} \otimes \dots \otimes R^{(n)} \to R$ the
+product of the identities of the copies, each read as a morphism to $R$;
+for $n = 0$, $e^{\Delta_R^{(0)}} = e^{\zs}$ and $\mu_R^{(0)}$ are
+$\emptyconf$. Composing with $e^{\Delta_R^{(n)}}$
+sends a configuration to the sum of its relabellings that send each
+literal on $R$ to one of the copies, in all ways, and composing with
+$\mu_R^{(n)}$ relabels the copies back to $R$. Let $\chi_n := w_R^n / n!$,
+the part of $\mathrm{id}_R$ with $n$ wires; composing with $\chi_n$ keeps
+the configurations with exactly $n$ literals on $R$, so $\chi_1$ is an
+idempotent, and the morphisms into $(R, \chi_1)$ are those with exactly
+one literal on $R$ in each configuration. For a commutative comonoid
+$(\Phi, \omega, \delta)$ let $\delta^{(0)} := \omega$ and $\delta^{(n +
+1)} := (\delta^{(n)} \otimes \mathrm{id}_\Phi) \circ \delta$. With the
+codes of Definition~\ref{def:bundles}, for $R = \{\sy a_1, \dots, \sy
+a_k\}$ with the signs $\pm_1, \dots, \pm_k$, let
+\begin{leftdisplay}
+&\enc(R) := \textstyle\sum_n \bigl[\sy a_i^{\mp_i}(y_{ij}) : i \le k,\ j
+  \le n_i,\ \sy b^+(c_n(y))\bigr] \colon R \to \{\sy b\},\\
+&\adec(R) := \textstyle\sum_n \frac{1}{|G_n|} \bigl[\sy b^-(c_n(y)),\
+  \sy a_i^{\pm_i}(y_{ij}) : i \le k,\ j \le n_i\bigr] \colon \{\sy b\}
+  \to R,
+\end{leftdisplay}
+summed over all size lists: the \emph{encoder} and the \emph{averaged
+decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
+
+\begin{theorem}[A Lafont category]\label{copying:thm-lafont}
+\leavevmode
+\begin{enumerate}
+\item For every interface $R$, the comonoid $(R, \emptyconf,
+  e^{\Delta_R})$, with the morphism $\chi_1 \colon R \to (R, \chi_1)$, is
+  a cofree commutative comonoid on $(R, \chi_1)$ in $\Kar(\Cfg)$: for
+  every commutative comonoid $(\Phi, \omega, \delta)$ of $\Kar(\Cfg)$ and
+  every morphism $f \colon \Phi \to (R, \chi_1)$, the only morphism of
+  comonoids $g \colon (\Phi, \omega, \delta) \to (R, \emptyconf,
+  e^{\Delta_R})$ with $\chi_1 \circ g = f$ is
+  \begin{leftdisplay}
+  f^\sharp := \textstyle\sum_{n \ge 0} \frac{1}{n!} \, \mu_R^{(n)} \circ
+    f^{\otimes n} \circ \delta^{(n)}.
+  \end{leftdisplay}
+  For $(\Phi, \omega, \delta) = (Q, \emptyconf, e^{\Delta_Q})$,
+  $f^\sharp = e^f$; so the morphisms of comonoids from $(Q, \emptyconf,
+  e^{\Delta_Q})$ to $(R, \emptyconf, e^{\Delta_R})$ are the exponentials
+  of the morphisms $Q \to R$ of $\Prog$ with one output.
+\item For every interface $R$, $\adec(R) \circ \enc(R) = \mathrm{id}_R$
+  and $\enc(R) \circ \adec(R) = \symm(R)$. So every object $(R, \varphi)$
+  of $\Kar(\Cfg)$ is a retract of $(\{\sy b\}, \chi_1)$.
+\item In a symmetric monoidal category in which idempotents split, a
+  retract of an object with a cofree commutative comonoid has one. So
+  every object of $\Kar(\Cfg)$ has a cofree commutative comonoid, and
+  $\Kar(\Cfg)$ is a Lafont category.
+\item The cofree commutative comonoid on an interface $R$, with the
+  morphism $\adec(R)$ to $R$, is
+  \begin{leftdisplay}
+  \bigl((\{\sy b\}, e^{\symm(R)}),\ \emptyconf,\ e^{\dup}\bigr),
+  \end{leftdisplay}
+  the image under the exponential of the comonoid $({!R}, \weak, \dup)$
+  of Theorem~\ref{thm:exponential}, with $\adec(R)$ in place of $\der =
+  \dec(R)$.
+\item On every object $(R, \varphi)$ of $\Kar(\Cfg)$, with $\theta :=
+  \enc(R) \circ \varphi \circ \adec(R)$, the cofree commutative comonoid,
+  with the morphism $\varphi \circ \adec(R)$ to $(R, \varphi)$, is
+  \begin{leftdisplay}
+  \bigl((\{\sy b\}, e^{\theta}),\ \emptyconf,\ e^{\theta'} \cdot
+    e^{\theta''}\bigr),
+  \end{leftdisplay}
+  where $\theta'$ and $\theta''$ are $\theta$ with its output relabelled
+  to the two copies $\sy b'$ and $\sy b''$ of $\sy b$. For $\varphi =
+  \mathrm{id}_R$ this is~(4).
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof of~(1) computes with copies (Appendix~\ref{copying:app-lafont}).
+The configurations of the term $n$ of $f^\sharp$ have exactly $n$
+literals on $R$, so only the term $n = 1$ survives $\chi_1$, which gives
+$\chi_1 \circ f^\sharp = f$, and only the term $n = 0$ survives the
+counit, which gives the counit law. Merging $n$ copies and splitting again
+distributes the $n$ literals on $R$ among the two new copies in all $2^n$
+ways, which makes $f^\sharp$ respect the comultiplications, as
+$\binom{n}{j} / n! = 1 / \bigl(j! \, (n - j)!\bigr)$. For uniqueness, a
+morphism of comonoids
+$g$ satisfies $e^{\Delta_R^{(n)}} \circ g = g^{\otimes n} \circ
+\delta^{(n)}$, and merging the copies after keeping one literal on each
+gives $n!$ times the part of $g$ with $n$ literals on $R$. In~(2), a
+clause of $\enc(R)$ meets in $\adec(R)$ only the clause of its size list
+$n$, in one way, and leaves the product of its wires with the weight
+$1/|G_n| = 1/n!$, as in $\mathrm{id}_R$; composed the other way round,
+the two clauses meet in the $|G_n|$ bijections between their literals on
+$R$, and these give the symmetriser. For~(3),
+the retract is split out of the cofree comonoid by the idempotent that
+the universal property gives, and~(4) is that construction for the
+retract of~(2), with the idempotent $\symm(R)^\sharp = e^{\symm(R)}$.
+
+Every object of $\Kar(\Cfg)$ thus has a cofree commutative comonoid, and
+cofree comonoids alone give the whole structure of a linear exponential
+comonad (Section~\ref{copying:exponential}). The statement holds in every
+symmetric monoidal category, closed or not.
+
+\begin{corollary}[The free exponential]\label{cfg:cor-free-exponential}
+Let a symmetric monoidal category have, on every object $\Psi$, a cofree
+commutative comonoid $({!\Psi}, w, \Delta)$ with $d \colon {!\Psi} \to
+\Psi$; for a morphism $f$ into $\Psi$ out of a commutative comonoid, let
+$f^\sharp$ be the morphism of comonoids with $d \circ f^\sharp = f$. Put
+${!f} := (f \circ d)^\sharp$, $\dig := \mathrm{id}^\sharp$, $m_I :=
+\mathrm{id}_I^\sharp$ and $m := (d \otimes d)^\sharp$. Then $(!, d, \dig,
+m)$, with $w$ and $\Delta$, is a linear exponential comonad. In
+$\Kar(\Cfg)$ we use the comonoids of
+Theorem~\ref{copying:thm-lafont}(5), and write $\der$, $\weak$ and $\dup$
+for $d$, $w$ and $\Delta$. The \emph{promotion} of a point $u$ of $(R,
+\varphi)$ is
+\begin{leftdisplay}
+u^! := {!u} \circ m_I = u^\sharp = e^{\enc(R) \circ u},
+\end{leftdisplay}
+and $\der \circ u^! = u$, $\weak \circ u^! = \emptyconf$ and $\dup \circ
+u^! = u^! \otimes u^!$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+On the unit, the free exponential is a countable biproduct, and its
+points are the sequences of scalars.
+
+\begin{lemma}[The exponential of the unit]\label{cfg:lem-exp-unit}
+With $D_{\mathbb{N}}$, the $e_k$ and the $p_k$ of
+Remark~\ref{cfg:rem-countable-biproduct}, let
+\begin{leftdisplay}
+\omega_{\mathbb{N}} := p_0, \qquad \delta_{\mathbb{N}} := \textstyle\sum_{k, l \ge 0}
+  (e_k \otimes e_l) \circ p_{k + l}, \qquad d_{\mathbb{N}} := p_1.
+\end{leftdisplay}
+Then $(D_{\mathbb{N}}, \omega_{\mathbb{N}}, \delta_{\mathbb{N}})$, with $d_{\mathbb{N}}$, is a cofree
+commutative comonoid on $(I, \emptyconf)$. So, up to the unique
+isomorphism of comonoids that keeps the derelictions, a point $x$ of
+${!(I, \emptyconf)}$ is a sequence $(x_k)_{k \ge 0}$ of scalars, $x =
+\sum_k e_k \circ x_k$; a test $y$ meets it in $y \circ x = \sum_k y_k
+\cdot x_k$, where $y_k := y \circ e_k$; and
+\begin{leftdisplay}
+&\weak \circ x = x_0, \qquad \der \circ x = x_1,\\
+&(p_k \otimes p_l) \circ \dup \circ x = x_{k + l}, \qquad s^! = (s^k)_{k
+  \ge 0},
+\end{leftdisplay}
+for every scalar $s$, with $s^0 = \emptyconf$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+So the obstruction of Section~\ref{copying:cofree} is gone after
+exponentiation. In $\Prog$ and $\Kar(\Prog)$ no commutative comonoid is
+cofree (Proposition~\ref{prop:no-cofree}), as a composite keeps every
+clause without literals on the executed interface
+(Lemma~\ref{lem:surviving}(1)), and neither is a Lafont category; the
+exponential of Theorem~\ref{thm:exponential} is cofree only relative to
+the comonoids of $\Kar(\Kc)$ (Proposition~\ref{prop:relative-cofree}). In
+$\Cfg$, a configuration $E$ of $Z$ without literals on $S$ contributes $E
+\cdot Z'_0$ to $Z' \circ Z$, where $Z'_0$ is the part of $Z'$ without
+literals on $S$; so composing with $\chi_1$, which has no such part,
+removes it. In $\Kar(\Cfg)$ the image of the exponential of
+Theorem~\ref{thm:exponential}, with the averaged decoder, is cofree among
+all commutative comonoids. $\Cfg$ itself is not a Lafont category, again
+for lack of objects.
+
+\begin{proposition}[Not Lafont before splitting]\label{copying:prop-cfg-lafont}
+Let $R$ be an interface. Then $\nu$ is infinite on the object $(\{\sy
+b\}, e^{\symm(R)})$ of $\Kar(\Cfg)$. So no interface has a cofree
+commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The idempotent $e^{\symm(R)}$ is the sum of the pairwise orthogonal
+idempotents $\symm(R)^n/n!$, its parts with $n$ literals on each side, and
+each of them contains a unit summand, given by the ground code $\bar c$ of
+the size list $(0, \dots, 0)$: the point $[\sy b^+(\bar c)]^n / n!$ and
+the test $[\sy b^-(\bar c)]^n$. A cofree commutative comonoid on $R$
+within $\Cfg$ would be isomorphic, in $\Kar(\Cfg)$, to that of
+Theorem~\ref{copying:thm-lafont}(4): each universal property gives a
+morphism of comonoids to the other, through $(\{\sy b\}, \emptyconf,
+e^{\Delta_{\{\sy b\}}})$ for the first, a comonoid of $\Cfg$ of which the
+second is a retract, and uniqueness makes the two composites identities.
+But its carrier is an interface, and $\nu = 1$ there
+(Proposition~\ref{copying:prop-cfg-products} and
+Appendix~\ref{copying:app-cfg-lafont}).
+
+Are infinite weights needed? Composing wires of weight $1$ gives the
+scalar $\infty \cdot \emptyconf$ in $\Prog$
+(Example~\ref{rem:dimension}), and it does in $\Cfg$. Tasson and Walch
+build web models of linear logic with partial sums, in which a family of
+weights need not have a sum. In their sense \cite[Def.~2]{TassonWalch2026}, a \emph{partial
+commutative monoid} is a nonempty set $M$ with a partial sum on the
+countable families of its elements that satisfies two axioms: (Unary) every family
+$(x)$ of one element is summable, with the sum $x$; and (WPA) if a family
+$(x_a)_{a \in A}$ is summable and $\{A_i\}_{i \in I}$ is a partition of
+$A$, with $I$ countable, then each family $(x_a)_{a \in A_i}$ is summable,
+and the family of their sums is summable, with the same sum. Reindexing a
+family along a bijection keeps its sum \cite[Prop.~9]{TassonWalch2026}.
+
+\begin{proposition}[Infinite weights are forced]\label{copying:prop-infinite}
+\leavevmode
+\begin{enumerate}
+\item In $\Cfg$, $\dim R := \mathrm{cap}_R \circ \swap \circ
+  \mathrm{cup}_R = \infty \cdot \emptyconf$ for $R \ne I$. For $R = \{\sy
+  a\}$, the weight of $\emptyconf$ in it is the sum, over $n \ge 0$ and
+  the $(n!)^2$ complete matchings on $\{\sy a, \sy a'\}$ of $W^n W'^n$, of
+  the weights $1/(n!)^2$, where $W$ and $W'$ are the two wires of
+  Example~\ref{rem:dimension}.
+\item Let the weights lie instead in a partial commutative monoid $M$
+  that contains $[0, \infty)$, with the usual sums of its finite
+  families. If the family of these weights is summable in $M$, its sum
+  $s$ satisfies $s = 1 + s$, the sum in $M$ of the family $(1, s)$; so $s
+  \notin [0, \infty)$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The structure maps of $\Cfg$ are the exponentials of those of
+$\Prog$, so $\dim R$ is the exponential of the dimension of $R$ in
+$\Prog$ (Theorem~\ref{copying:thm-cfg}(3)), which is $\infty \cdot
+\emptyconf$ (Lemma~\ref{interfaces:lem-scalars}(5)); and $e^{\infty \cdot
+\emptyconf} = \infty \cdot \emptyconf$, as $\emptyconf^k = \emptyconf$.
+For $R = \{\sy a\}$, the dimension in $\Prog$ is $(W + W')_{\{\sy a, \sy
+a'\}}$ (Example~\ref{rem:dimension}), so $\dim R = \E_{\{\sy a, \sy
+a'\}}[e^W \cdot e^{W'}]$ by Lemma~\ref{copying:lem-exp-formula}. A
+configuration $W^n W'^m$ of $e^W \cdot e^{W'}$, of weight $1/(n! \, m!)$,
+has $n$ literals $\sy a^+$ and $m$ literals $\sy a^-$, and as many on $\sy
+a'$, so it has a complete matching only for $m = n$; then a complete
+matching is a bijection on each of the two symbols, $(n!)^2$ in all, and
+each is solvable, as its equations only identify variables, and leaves
+$\emptyconf$, with the weight $1/(n!)^2$. (2) Group the family by $n$.
+By (WPA), each group, of $(n!)^2$ terms $1/(n!)^2$, is summable, with the
+usual sum $1$, and the family $(1)_{n \ge 0}$ of these sums is summable,
+with the sum $s$. By (WPA) again, for the partition of $\{n \ge 0\}$ into
+$\{0\}$ and $\{n \ge 1\}$, and by (Unary), $s = 1 + s'$, where $s'$ is
+the sum of $(1)_{n \ge 1}$; reindexing along $n \mapsto n + 1$ gives $s'
+= s$. If $s$ were in $[0, \infty)$, the sum $1 + s$ would be the usual
+one, and $s = 1 + s$ would fail.
+\end{proof}
+
+So once the identities are exponentials of wires, and composition adds
+the weights of complete matchings, some weight must satisfy $s = 1 + s$,
+as $\infty$ does; partial sums of finite weights cannot replace it.
+
+% ---------------------------------------------------------------------------
+\subsection{Types}\label{cfg:types}
+% ---------------------------------------------------------------------------
+
+As for $\Kar(\Prog)$ in Lemma~\ref{lem:karoubi}(2), the definitions of
+foci, polars and closure (Section~\ref{sec:observation}), and of types and
+their maps (Definition~\ref{def:types}), apply to the objects of
+$\Kar(\Cfg)$, with these points and tests, and with a focus a predicate on
+the scalars of $\Cfg$; they use only composition, and
+Lemmas~\ref{lem:polars} and~\ref{lem:transfer} hold with the same
+proofs.
+
+Which foci of this paper does this concern? Those of
+Table~\ref{observation:table} carry over along the exponential.
+
+\begin{remark}[The foci along the exponential]\label{copying:rem-foci}
+For each of the eight foci $\foc$ of Table~\ref{observation:table}, the
+focus $\tilde\foc$ of Table~\ref{copying:table-foci} accepts $e^s$ exactly
+when $\foc$ accepts $s$. The augmentation is multiplicative,
+$\aug(\sigma \cdot \sigma') = \aug(\sigma) \, \aug(\sigma')$, so
+$\aug(e^s) = e^{\aug(s)}$; the weight of $\emptyconf$ in $s^k$ is
+$s(\emptyconf)^k$, so $e^s(\emptyconf) = e^{s(\emptyconf)}$; and $e^s(E)
+\ge s(E)$ for every configuration $E$, so $e^s$ is a multiple of
+$\emptyconf$ only if $s$ is. These facts give the rows of $\Fone$,
+$\Ffin$, $\FGoI$ and $\Fset$, and the other rows follow from
+Theorem~\ref{copying:thm-cfg}(4), as an exponential with finite weights
+determines its exponent, and $e^s$ has finite weights only if $s$ has.
+So, for a point $u$ and a test $x$ of an
+interface $R$, $\foc((u + x)_R)$ holds exactly when $\tilde\foc(e^x \circ
+e^u)$ does, as $e^x \circ e^u = e^{(u + x)_R}$; and the exponential
+carries a \slack\ type $(R, U, X)$ at $\foc$ to the \slack\ type $(R,
+e^U, e^X)$ at $\tilde\foc$, where $e^U$ is satisfied by the $e^u$ with
+$U(u)$, and the maps of the one to maps of the other. Every $\tilde\foc$
+but $\widetilde{\Ffin}$ rejects $\zs$, so there the additives of \tgt\ types
+need not coincide: $A \with B \ne A \oplus B$ whenever $A$ has a point and
+$B$ a test (Proposition~\ref{copying:prop-additives}(2)); $\widetilde{\Ffin}$
+accepts $\zs$ and the sums of accepted scalars, and there $A \with B = A
+\oplus B$. The exponential does not keep tightness: at $\Fe$, $\mathrm{G}(R) =
+(R, \true, \false)$ is \tgt\ over $\Prog$ (Theorem~\ref{thm:adjoints}(1)),
+while its image, with the points $e^u$ and no test, is not \tgt\ at
+$\widetilde{\Fe}$, as the polar of its tests is satisfied by every point of $R$
+in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+focus $\foc$ & $\tilde\foc$ accepts $Z$ when\\
+\midrule
+$\Fe$ & $Z = e^{\emptyconf}$\\
+$\Fone$ & $\aug(Z) = \sum_{k \ge 0} 1/k!$\\
+$\Ffin$ & $\aug(Z) < \infty$\\
+$\FGoI$ & $1 < Z(\emptyconf) < \infty$\\
+$\Fset$ & $Z = \lambda \emptyconf$, $\lambda \in (1, \infty]$\\
+$\foc_+$ & $Z = e^{n \emptyconf}$, $n \ge 1$, or $Z = e^{[\nil]}$\\
+$\Fpow$ & $Z = e^{2^n \emptyconf}$, $n \ge 0$\\
+$\Frec$ & $Z = e^{K + \rec(K)}$, $K$ record-free\\
+\bottomrule
+\end{tabular}
+\caption{Foci on the scalars of $\Cfg$: $\tilde\foc$ accepts the
+exponential $e^s$ of a scalar $s$ exactly when the focus $\foc$ of
+Table~\ref{observation:table} accepts $s$
+(Remark~\ref{copying:rem-foci}); $n$ is an integer, and $K$ a
+configuration without literals. Some of these foci
+also accept scalars that are not exponentials, $\zs$ for
+$\widetilde{\Ffin}$ among them.}
+\label{copying:table-foci}
+\end{table}
+
+In $\Cfg$ the tensor of two morphisms is the product of their series and
+the identity of $I$ is $\emptyconf$, so the points of a tensor are
+products, where Definition~\ref{def:tensors} has sums, and the unit has
+the point $\emptyconf$, where it has $\zs$. Read literally,
+Definition~\ref{def:tensors} gives the unit the point $\zs$, which meets
+every test in $\zs$; at a nonempty focus that rejects $\zs$ that unit is
+no type, so the tensor and the unit are defined anew.
+
+\begin{definition}[\Slack\ types over $\Kar(\Cfg)$]\label{cfg:def-types}
+Fix a focus $\foc$ on the scalars of $\Cfg$. For \slack\ types $A =
+(\Psi, U, X)$ and $B = (\Phi, V, Y)$ on objects of $\Kar(\Cfg)$, let
+\begin{leftdisplay}
+&A \ctp B := (\Psi \otimes \Phi,\ U \cdot V,\ \CatS(A, B^*)),\\
+&A \ctm B := (A^* \ctp B^*)^*, \qquad \cunitp := ((I, \emptyconf),
+  \eqto{\emptyconf}, \foc), \qquad \cunitm := (\cunitp)^*.
+\end{leftdisplay}
+Here $U \cdot V$ is satisfied by the products $u \cdot v$ with $U(u)$ and
+$V(v)$, and $\CatS(A, B^*)$ by the morphisms $z \colon \Psi \otimes \Phi
+\to I$ that are maps $A \to B^*$, as in Definition~\ref{def:tensors}: $z
+\circ (u \otimes \mathrm{id})$ is a test of $B$ for every point $u$ of
+$A$, and $z \circ (\mathrm{id} \otimes v)$ a test of $A$ for every point
+$v$ of $B$.
+\end{definition}
+
+\begin{definition}[\Intv\ and \tgt\ types over $\Kar(\Cfg)$]\label{cfg:def-closure-types}
+Fix a focus $\foc$, and let $\operatorname{Stab}(\foc)$ be satisfied by
+the scalars $c$ with $\foc(c \cdot s)$ whenever $\foc(s)$. The clauses of
+Definition~\ref{def:tensors} for \intv\ types apply over $\Kar(\Cfg)$,
+with $\ctp$ of Definition~\ref{cfg:def-types} and the object $(I,
+\emptyconf)$:
+\begin{leftdisplay}
+A \tp B := \clp(A \ctp B), \qquad \unitp := ((I, \emptyconf),
+  \pol(\foc), \foc);
+\end{leftdisplay}
+\tgt\ types use the same tensor and unit.
+\end{definition}
+
+In $\Prog$ a scalar $c$ acts on a scalar $s$ by $s + c$, and the scalars
+that keep a focus are those it absorbs (Definition~\ref{def:absorbed});
+in $\Cfg$ it acts by $c \cdot s$, and they are those of
+$\operatorname{Stab}(\foc)$. Table~\ref{cfg:tab-stab} lists them at the
+foci of Table~\ref{copying:table-foci}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+focus & $\operatorname{Stab}$ accepts $c$ when\\
+\midrule
+$\widetilde{\Fe}$, $\widetilde{\foc_+}$, $\widetilde{\Fpow}$, $\widetilde{\Frec}$ & $c = \emptyconf$\\
+$\widetilde{\Fone}$ & $\aug(c) = 1$\\
+$\widetilde{\Ffin}$ & $\aug(c) < \infty$\\
+$\widetilde{\FGoI}$ & $1 \le c(\emptyconf) < \infty$\\
+$\widetilde{\Fset}$ & $c = \kappa \emptyconf$, $\kappa \in [1, \infty]$\\
+\bottomrule
+\end{tabular}
+\caption{The scalars that keep each focus of
+Table~\ref{copying:table-foci} under multiplication.}
+\label{cfg:tab-stab}
+\end{table}
+
+\begin{proposition}[\Slack\ types over $\Kar(\Cfg)$]\label{cfg:prop-slack}
+\leavevmode
+\begin{enumerate}
+\item At every focus, the \slack\ types over $\Kar(\Cfg)$ and their maps
+  form a $*$-autonomous category with $\ctp$, $\cunitp$ and $A \mapsto
+  A^*$, and the forgetful functor to $\Kar(\Cfg)$ is faithful and strict
+  symmetric monoidal.
+\item A scalar $s$ is a map $\cunitp \to \cunitm$ exactly when $\foc(s)$.
+\item At the focus $\eqto{c}$, $c = \lambda\emptyconf$ with $0 < \lambda <
+  \infty$, $c^{-1} := \lambda^{-1}\emptyconf$ is the only map $\cunitm \to
+  \cunitp$, and $c^{-1} \cdot \mathrm{id}$ is a map $A \ctp B \to A \ctm B$
+  for all $A$ and $B$.
+\item The maps $\cunitp \to C$ are the points of $C$, and the maps $C \to
+  \cunitm$ are its tests; so the points of $A \ctm B$ are the maps $A^*
+  \to B$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The \intv\ and \tgt\ kinds carry over as well, with the scalars of
+$\operatorname{Stab}(\foc)$ in the part that the absorbed scalars play
+over $\Kar(\Prog)$ (Lemma~\ref{lem:karoubi}(2)).
+
+\begin{lemma}[The \intv\ and \tgt\ types over $\Kar(\Cfg)$]\label{cfg:lem-closure-kinds}
+Fix a focus $\foc$, and \intv\ types $A = \ival{U}{U'}$ on $\Psi$ and $B
+= \ival{V}{V'}$ on $\Phi$ over $\Kar(\Cfg)$.
+\begin{enumerate}
+\item Transfer holds: a morphism $f$ is a map $A \to B$ exactly when it
+  sends $U$ into $V$ and $U'$ into $V'$; and $\cl(\cl U \cdot \cl V) =
+  \cl(U \cdot V)$.
+\item $A \tp B = \ival{\cl(U \cdot V)}{\cl(U \cdot V' \orp U' \cdot
+  V)}$, whose tests are $\pol(U \cdot V') \wedge \pol(U' \cdot V)$; the
+  tensor of two maps is a map.
+\item $\pol(\foc) = \operatorname{Stab}(\foc)$ and $\pol(\operatorname{Stab}(\foc)) = \foc$, so $\unitp =
+  \ival{\operatorname{Stab}(\foc)}{\operatorname{Stab}(\foc)}$ is \tgt,
+  and a map into $\unitp$ sends both ends into
+  $\operatorname{Stab}(\foc)$.
+\item For every $c$ with $\operatorname{Stab}(\foc)(c)$, $c \cdot
+  \mathrm{id}$ is a map $A \to A$.
+\item Every test meets the point $\zs$ in $\zs$, so $\zs$ passes every
+  test exactly when $\foc(\zs)$; $\zs$ takes the place of the scalar
+  $s_\infty$ of Theorem~\ref{thm:adjoints}(1).
+\item The \intv\ types over $\Kar(\Cfg)$ and their maps form a
+  $*$-autonomous category, with $\tp$, $\unitp$ and $A \mapsto A^* =
+  \ival{\pol U'}{\pol U}$, and the \tgt\ types a full $*$-autonomous
+  subcategory; the functor that forgets the predicates preserves tensors,
+  unit, duals and structure isomorphisms. For an \intv\ type $C =
+  \ival{W}{W'}$ on $\Theta$, a morphism $f \colon \Psi \otimes \Phi \to
+  \Theta^*$ is a map $A \tp B \to C^*$ exactly when the test of $\Psi
+  \otimes \Phi \otimes \Theta$ that it curries to passes $U \cdot V \cdot
+  W'$, $U \cdot V' \cdot W$ and $U' \cdot V \cdot W$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+So the maps $\unitp \to C$ are the guaranteed points of $C$, the points of
+$A^* \tm B$ are the maps $A \to B$, and $\unitm = \ival{\foc}{\foc}$. By
+Lemma~\ref{cfg:lem-closure-kinds}(3) and~(4), a scalar of
+$\operatorname{Stab}(\foc)$ other than $\emptyconf$, as at
+$\widetilde{\Fone}$, $\widetilde{\Ffin}$, $\widetilde{\FGoI}$ and
+$\widetilde{\Fset}$, multiplies every map of these kinds into a map;
+at the other four foci of the table, $\operatorname{Stab}(\foc)$ is
+$\eqto{\emptyconf}$.
+
+% ---------------------------------------------------------------------------
+\subsection{Lifts and soundness}\label{cfg:lifts}
+% ---------------------------------------------------------------------------
+
+Section~\ref{copying:lifts} asked which types the exponential may give
+over $\Kar(\Prog)$. The same question over $\Kar(\Cfg)$ has the free
+exponential in place of the exponential of
+Theorem~\ref{thm:exponential}.
+
+\begin{definition}[Interpretations and lifts over $\Kar(\Cfg)$]\label{cfg:def-lifts}
+Definitions~\ref{def:uniform} and~\ref{copying:def-lift} and the
+conventions of Section~\ref{copying:mell} apply over $\Kar(\Cfg)$, in
+\slack\ types. They use $\ctp$ and $\cunitp$ of
+Definition~\ref{cfg:def-types}, the exponential of
+Corollary~\ref{cfg:cor-free-exponential} in place of that of
+Theorem~\ref{thm:exponential}, and each atom on $(\{\sy a\}, e^{w_{\sy
+a}})$. At an occurrence with packed symbol $\sy b'$, the type is the
+image of ${!A}$ under the renaming $\sy b \mapsto \sy b'$. A cut first
+renames the packed symbols of the cut formula in one premise to those in
+the other. These renamings fix all other symbols, so they carry types,
+maps and structure maps to types, maps and structure maps. An
+intuitionistic sequent $\Gamma \vdash C$ stands for $\vdash \Gamma^*, C$,
+as in Section~\ref{copying:positive}. For \slack\ types we write ${!A} =
+({!\Psi}, P_A, T_A)$: a lift chooses the predicates $P_A$ and $T_A$, with
+$P_A \le \pol(T_A)$; and ${?A} := ({!(A^*)})^*$. For a predicate $U$ on
+the points of $\Psi$, $U^!$ is satisfied by the promotions $u^!$ with
+$U(u)$. Definition~\ref{copying:def-lift} applies verbatim to \intv\ and
+\tgt\ types over $\Kar(\Cfg)$, with the tensor and unit of
+Definition~\ref{cfg:def-closure-types}, which make these kinds
+$*$-autonomous (Lemma~\ref{cfg:lem-closure-kinds}(6)); we write ${!A} =
+\ival{P_A}{Q_A}$. As in Theorem~\ref{copying:thm-lift-bounds}, a lift
+with fewer tests is smaller; in these kinds, a lift is smaller when its
+ends are larger.
+\end{definition}
+
+\begin{proposition}[Lifts are comonads, and points of \slack\ types are rigid]\label{cfg:prop-rigid}
+Fix a focus and a lift to a kind.
+\begin{enumerate}
+\item The lift is a linear exponential comonad on the kind, which the
+  functor that forgets the predicates carries to that of
+  Corollary~\ref{cfg:cor-free-exponential}.
+\item For \slack\ types, the points of ${!A}$ are exactly the promotions
+  of the points of $A$: $P_A = U^!$.
+\item At every focus each kind has a lift: the \emph{polar lift}, with
+  $T_A := \pol(U^!)$, to \slack\ types; $A \mapsto ({!\Psi},
+  \cl(U^!), \pol(U^!))$ to \tgt\ types; and $\ival{U}{U'} \mapsto
+  \ival{\cl(U^!)}{\cl(U^!)}$ to \intv\ types.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The equations of a linear exponential comonad hold in $\Kar(\Cfg)$
+(Corollary~\ref{cfg:cor-free-exponential}), and the forgetful functor is
+faithful and keeps the tensor and the unit
+(Proposition~\ref{cfg:prop-slack}(1),
+Lemma~\ref{cfg:lem-closure-kinds}(6)); the requirement that a morphism of
+coalgebras between free coalgebras be one of comonoids is an equation
+too. (2) The unit $\cunitp$ has the single point $\emptyconf$. A point
+$v$ of ${!A}$ is a map $\cunitp \to {!A}$
+(Proposition~\ref{cfg:prop-slack}(4)); as $\weak$ and $\dup$ are
+maps, $\weak \circ v = \emptyconf$ and $\dup \circ v = v_1 \cdot v_2$
+for points $v_1$ and $v_2$ of ${!A}$, and the counit laws give $v_1 = v
+= v_2$. So $v$ is a morphism of comonoids from $(I, \emptyconf,
+\emptyconf)$, and $v = (\der \circ v)^!$, where $\der \circ v$ is a point
+of $A$ as $\der$ is a map. Conversely, a point $u$ of $A$ is a map
+$\cunitp \to A$, so $u^! = {!u} \circ m_I$ is a map $\cunitp \to {!A}$.
+(3) The proof is in Appendix~\ref{cfg:app-polar-lift}.
+\end{proof}
+
+Item~(2) is the counterpart of Theorem~\ref{thm:point-rigidity}, with a
+shorter proof. It has no counterpart in the \intv\ and \tgt\ kinds,
+where the ends of ${!A}$ may depend on the lift.
+
+\begin{proposition}[Least and greatest lifts of the \intv\ and \tgt\ kinds]\label{cfg:prop-closure-lifts}
+Fix a focus $\foc$, let $S := \operatorname{Stab}(\foc)$, and let $A =
+\ival{U}{U'}$ be an \intv\ type on $\Psi$. Read the points of ${!I}$ in
+the coordinates of Lemma~\ref{cfg:lem-exp-unit}, and let $S^{\mathbb{N}}$
+be satisfied by the $x$ with $S(x_k)$ for every $k$.
+\begin{enumerate}
+\item For every lift to \intv\ types, $\cl(U^!) \le P_A \le Q_A$; $\weak
+  \circ P_A \le S$, $\der \circ P_A \le U$ and $\dup \circ P_A \le
+  \cl(P_A \cdot P_A)$; and $\weak \circ Q_A \le S$, $\der \circ Q_A \le
+  U'$ and $\dup \circ Q_A \le \cl(P_A \cdot Q_A \orp Q_A \cdot P_A)$.
+\item Every lift is monotone in the ends: if $A_1 = \ival{U_1}{U'_1}$ and
+  $A_2 = \ival{U_2}{U'_2}$ are on $\Psi$, with $U_1 \le U_2$ and $U'_1 \le
+  U'_2$, then $P_{A_1} \le P_{A_2}$ and $Q_{A_1} \le Q_{A_2}$.
+\item Let $L_A$ be the greatest closed predicate $P$ on the points of
+  ${!\Psi}$ with $\weak \circ P \le S$, $\der \circ P \le U$ and $\dup
+  \circ P \le \cl(P \cdot P)$, and $M_A$ the greatest closed $Q$ with
+  $\weak \circ Q \le S$, $\der \circ Q \le U'$ and $\dup \circ Q \le
+  \cl(L_A \cdot Q \orp Q \cdot L_A)$. Then $A \mapsto \ival{L_A}{M_A}$ is
+  a lift, the \emph{least lift}: every lift has $P_A \le L_A$ and $Q_A
+  \le M_A$. Each $\ival{L_A}{M_A}$ is the cofree commutative comonoid on
+  $A$ in \intv\ types; for \tgt\ $A$, $M_A = L_A$, and the least lift
+  restricts to the cofree comonoids of \tgt\ types.
+\item The polar lift of Proposition~\ref{cfg:prop-rigid}(3) is the
+  greatest lift, in both kinds.
+\item At every focus, every lift has $\cl(S^!) \le P_{\unitp} \le
+  L_{\unitp} \le S^{\mathbb{N}}$. At $\widetilde{\Fe}$,
+  $\widetilde{\Fone}$, $\widetilde{\Fset}$, $\widetilde{\foc_+}$,
+  $\widetilde{\Fpow}$, $\widetilde{\Frec}$, every
+  $\eqto{\lambda\emptyconf}$ with $0 < \lambda < \infty$, and the empty
+  focus, $\cl(S^!) = S^{\mathbb{N}}$, so every lift gives ${!\unitp} =
+  \ival{\cl(S^!)}{\cl(S^!)}$. At $\widetilde{\Ffin}$ and
+  $\widetilde{\FGoI}$, $L_{\unitp} = S^{\mathbb{N}}$ differs from
+  $\cl(S^!)$.
+\item The least and the polar lift differ in \intv\ types at every focus
+  of Table~\ref{copying:table-foci} and at every
+  $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$. Except at
+  $\widetilde{\Ffin}$ and $\widetilde{\FGoI}$, for $A = \ival{S}{\true}$
+  on $(I, \emptyconf)$, $M_A$ is satisfied by the points $x$ of ${!I}$
+  with $S(\weak \circ x)$, among them $e_0$, which $\cl(S^!)$ rejects. At
+  $\widetilde{\Ffin}$ and $\widetilde{\FGoI}$ they differ in both kinds
+  already for ${!\unitp}$, by~(5).
+\item At the empty focus, the polar lift is the only lift, in both kinds.
+\item At every focus of Table~\ref{copying:table-foci} and at the empty
+  focus, the points $\true^!$ that every lift to \slack\ types gives
+  ${!A}$ for $A = ((I, \emptyconf), \true, \pol(\true))$
+  (Proposition~\ref{cfg:prop-rigid}(2)) do not form a closed predicate;
+  so no lift to \slack\ types is a lift to \intv\ or \tgt\ types.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+So in the \intv\ kind the allowed end of ${!A}$ is not determined by $A$,
+at any focus of Table~\ref{copying:table-foci}, and at
+$\widetilde{\Ffin}$ and $\widetilde{\FGoI}$ neither is the guaranteed
+end; the closed form $P_A = \cl(U^!)$ holds for the polar lift but not for
+the least one.
+
+\begin{theorem}[MELL is sound over $\Kar(\Cfg)$]\label{cfg:thm-sound}
+Fix a focus and a lift, in \slack\ types over $\Kar(\Cfg)$.
+\begin{enumerate}
+\item The series of every proof of a sequent of MELL is a uniform point
+  of the sequent. It depends neither on the interpretation, nor on the
+  focus, nor on the lift.
+\item With the nullary mix rule read as a scalar $m_0$, (1) holds at
+  every focus that accepts $m_0$.
+\item At the focus $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$,
+  read the nullary mix rule as $\lambda\emptyconf$ and the binary rule as
+  $\lambda^{-1}$ times the product of the series of its premises. Then
+  the series of every proof with both rules is a uniform point, the same
+  in every interpretation and for every lift. No other multiple of the
+  product reads the binary rule soundly.
+\item At a focus that accepts two scalars, or a single scalar other than
+  the $\lambda\emptyconf$ with $0 < \lambda < \infty$, no reading of the
+  binary mix rule is sound: interpreting $\alpha$ by $((\{\sy a\},
+  e^{w_{\sy a}}), \eqto{u}, X)$, with $u = [\sy a^+(\nil)]$ and $X$
+  satisfied by the $f \cdot [\sy a^-(\nil)]$ with $\foc(f)$, and $\beta$
+  by $((\{\sy b\}, e^{w_{\sy b}}), \eqto{[\sy b^+(\nil)]}, \false)$, the
+  sequent ${\vdash} \alpha^*, \alpha, \beta^*, \beta$ has no point. At
+  the empty focus every multiple of the product reads it soundly.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+No cut elimination is used. The proof is in
+Appendix~\ref{cfg:app-sound}.
+
+\begin{theorem}[MELL is sound in the \intv\ and \tgt\ types]\label{cfg:thm-sound-closure}
+Fix a focus $\foc$ and a lift, in \intv\ or \tgt\ types over $\Kar(\Cfg)$.
+\begin{enumerate}
+\item The series of every proof of MELL, that of
+  Theorem~\ref{cfg:thm-sound}, is a uniform point of its sequent.
+\item With the nullary mix rule read as $m_0$, (1) holds exactly when
+  $\foc(m_0)$.
+\item With the binary mix rule read as $\mu$ times the product, (1) holds
+  exactly when $\foc(\mu \cdot s \cdot t)$ whenever $\foc(s)$ and
+  $\foc(t)$, that is, when $\mu$ is a map $\unitm \to \unitp$: at
+  $\eqto{\lambda\emptyconf}$ for $\mu = \lambda^{-1}\emptyconf$ only; at
+  $\widetilde{\Fone}$ when $\aug(\mu) = e^{-1}$; at $\widetilde{\Ffin}$
+  when $\aug(\mu) < \infty$; at $\widetilde{\FGoI}$ when $1 \le
+  \mu(\emptyconf) < \infty$; at $\widetilde{\Fset}$ when $\mu =
+  \kappa\emptyconf$, $\kappa \in [1, \infty]$; at $\widetilde{\foc_+}$,
+  $\widetilde{\Fpow}$ and $\widetilde{\Frec}$ never. Where no $\mu$ is
+  such a map, as at these three foci, no reading of the binary mix rule
+  is sound: with $\alpha$ interpreted by $\ival{\cl(\eqto{u})}{\cl(\eqto{u})}$
+  on $(\{\sy a\}, e^{w_{\sy a}})$, $u = [\sy a^+(\nil)]$, and $\beta$ by
+  its copy on $\sy b$, the sequent ${\vdash} \alpha^*, \alpha, \beta^*,
+  \beta$ has no point.
+\item With both mix rules, read as in~(2) and~(3), (1) holds exactly when
+  $\foc(m_0)$ and $\mu$ is a map $\unitm \to \unitp$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+No cut elimination is used here either; the proof is in
+Appendix~\ref{cfg:app-sound}. In each of the three kinds, then, the
+binary mix rule has a sound reading exactly when there is a map from the
+unit of the par to the unit of the tensor, and then that map times the
+product is one: in \slack\ types only at the empty focus and at the
+$\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$
+(Proposition~\ref{cfg:prop-slack}(3)); in the \intv\ and \tgt\
+kinds wherever $\foc(\mu \cdot s \cdot t)$ for some $\mu$ and all
+accepted $s$ and $t$.
+
+In \slack\ types the points of ${!B}$ are fixed by
+Proposition~\ref{cfg:prop-rigid}(2), and a lift is its choice of tests.
+The lifts used below are all built in one way: a commutative comonoid
+$D$ stands in for ${!B}$, and the tests of ${!B}$ are those that every
+morphism of comonoids from $D$ reads into a chosen predicate.
+
+\begin{definition}[Test comonoids and comparison lifts]\label{cfg:def-comparison}
+Fix a focus $\foc$. A \emph{test comonoid} $\mathbf D = (D, \omega,
+\delta, H, \Sigma)$ is a commutative comonoid $(D, \omega, \delta)$ of
+$\Kar(\Cfg)$, a set $H$ of group-like points of $D$, that is, points
+$\eta$ with $\delta \circ \eta = \eta \otimes \eta$ and $\omega \circ
+\eta = \emptyconf$, and a predicate $\Sigma$ on the tests of $D$ such
+that
+\begin{enumerate}
+\item[(T1)] $\Sigma(s \cdot \omega)$ for every scalar $s$ with
+  $\foc(s)$;
+\item[(T2)] for every test $z$ of $D \otimes D$, if $\Sigma(z \circ (\eta
+  \otimes \mathrm{id}))$ and $\Sigma(z \circ (\mathrm{id} \otimes \eta))$
+  for every $\eta \in H$, then $\Sigma(z \circ \delta)$.
+\end{enumerate}
+For a \slack\ type $B = (\Phi, V, Y)$, a morphism $r \colon D \to \Phi$
+is \emph{admissible} when $V(r \circ \eta)$ for every $\eta \in H$ and
+$\Sigma(y \circ r)$ for every $y$ with $Y(y)$; for a test $y$ of $\Phi$,
+$y \circ r$ is the \emph{reading} of $r$ by $y$. The \emph{comparison lift}
+of $\mathbf D$ is
+\begin{leftdisplay}
+&L_{\mathbf D}(B) := \bigl({!\Phi},\ V^!,\ \pol(V^!) \wedge
+  \Sigma^\sharp_B\bigr),
+\end{leftdisplay}
+where $\Sigma^\sharp_B$ is satisfied by the tests $t$ of ${!\Phi}$ with
+$\Sigma(t \circ r^\sharp)$ for every admissible $r$.
+\end{definition}
+
+\begin{proposition}[Comparison lifts are lifts]\label{cfg:prop-comparison}
+For every test comonoid $\mathbf D$, $L_{\mathbf D}$ is a lift to
+\slack\ types. If $H$ is empty, it is the polar lift. If $H$ is not
+empty and $\foc(\varphi \circ \eta)$ for every $\eta \in H$ and every
+$\varphi$ with $\Sigma(\varphi)$, then $\Sigma^\sharp_B \le \pol(V^!)$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proposition}[Meets of lifts]\label{cfg:prop-meets}
+Fix a focus and consider the lifts to \slack\ types over $\Kar(\Cfg)$.
+\begin{enumerate}
+\item For every nonempty family of lifts, giving each ${!A}$ the tests
+  that satisfy $T_A$ for every lift of the family gives a lift, their
+  \emph{meet}. The meet of all lifts is the \emph{least lift}.
+\item The polar lift is the greatest lift: every lift has $T_A \le
+  \pol(U^!)$.
+\item At the empty focus, the polar lift is the only lift.
+\item For test comonoids $\mathbf D_1$ and $\mathbf D_2$, let $D := D_1
+  \oplus D_2$ (Theorem~\ref{copying:thm-biproducts}), with injections
+  $i_k$ and projections $p_k$, counit $\omega_1 \circ p_1 + \omega_2
+  \circ p_2$, comultiplication $\sum_k (i_k \otimes i_k) \circ \delta_k
+  \circ p_k$, the group-like points $i_k \circ \eta$ with $\eta \in H_k$,
+  and the tests $x$ with $\Sigma_1(x \circ i_1)$ and $\Sigma_2(x \circ
+  i_2)$. This is a test comonoid, and its comparison lift is the meet of
+  $L_{\mathbf D_1}$ and $L_{\mathbf D_2}$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Items~(1)--(3) are the counterparts of
+Theorem~\ref{copying:thm-lift-bounds}(2)--(4). Comparison lifts are not a
+special case: every lift is one, up to meets.
+
+\begin{theorem}[Every lift is a meet of comparison lifts]\label{cfg:thm-every-lift}
+Fix a focus and a lift $L$ to \slack\ types over $\Kar(\Cfg)$. For each
+\slack\ type $C = (\Phi_C, U_C, X_C)$, with $L(C) = ({!\Phi_C}, U_C^!,
+T_C)$ (Proposition~\ref{cfg:prop-rigid}(2)), the comonoid $({!\Phi_C},
+\weak, \dup)$, with $H := U_C^!$, the points of $L(C)$, and $\Sigma :=
+T_C$, is a test comonoid, written $\mathbf L(C)$, and $L$ is the meet of
+the comparison lifts $L_{\mathbf L(C)}$: for every type $B$, a test of
+${!\Phi_B}$ satisfies $T_B$ exactly when it satisfies the tests of
+$L_{\mathbf L(C)}(B)$ for every $C$, and already for $C = B$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{remark}[Liftings of monads]\label{cfg:rem-ksu}
+Theorem~\ref{cfg:thm-every-lift} is the counterpart, for lifts of the
+exponential, of a theorem of Katsumata, Sato and Uustalu: a lifting of a
+monad along a posetal fibration is the meet of the liftings whose single
+parameter is its own value at one object, and at that object this lifting
+gives the value back \cite[Thms.~8.5 and~8.6; see also
+Thm.~3.7]{KatsumataSatoUustalu2018}. The proof in
+Appendix~\ref{cfg:app-every-lift} is theirs, read for the comonad ${!}$,
+with the extension $r^\sharp = {!r} \circ \dig$ in place of the Kleisli
+extension; they treat comonads only through duality
+\cite[\S5]{KatsumataSatoUustalu2018}. A lifting of a comonad need not
+make $\weak$, $\dup$, $m_I$ and $m$ maps; conditions (T1) and (T2) of
+Definition~\ref{cfg:def-comparison} make a comparison lift do so, and
+$\mathbf L(C)$ satisfies them because $L$ makes $\weak$ and $\dup$ maps.
+\end{remark}
+
+\begin{example}[The lifts of this section]\label{cfg:ex-lifts}
+Each lift used below is a comparison lift or a meet of comparison lifts,
+at every focus.
+\begin{enumerate}
+\item \emph{Graded lifts}. For a countable commutative monoid $G$, let
+  $D_G := \bigoplus_{g \in G} (I, \emptyconf)$
+  (Theorem~\ref{copying:thm-biproducts} and
+  Remark~\ref{cfg:rem-countable-biproduct}), with injections $e_g$,
+  projections $p_g$, $\delta := \sum_k \sum_{i + j = k} (e_i \otimes
+  e_j) \circ p_k$, $\omega := p_0$ and $H := \{\eta\}$, $\eta := \sum_g
+  e_g$. For a test $x$ of $D_G$, the $x \circ e_g$ are its \emph{grades}
+  and $x \circ \eta$ its \emph{total}. The \emph{single-grade} predicate holds of a test $x$ when
+  $\foc(x \circ e_g)$ for one $g$ and $x \circ e_g = \zs$ for the others.
+  It gives with $G = \mathbb{N}$, where $D_{\mathbb{N}}$ is the free
+  exponential of the unit (Lemma~\ref{cfg:lem-exp-unit}) and $\eta =
+  \emptyconf^!$, the \emph{count lift} $L_{\mathbb{N}}$, and with $\{0, 1,
+  2\}$ and addition capped at $2$ the \emph{capped lift}; the
+  \emph{six-grade lift} takes $G = \{0, 1\} \times \{0, 1, 2\}$, the
+  maximum on the first coordinate and capped addition on the second, and
+  the tests $x$ with $\foc(x \circ \eta)$ such that, if $x \circ e_{(0,0)}
+  \ne \zs$ and $x \circ e_g \ne \zs$ for some $g$ with a positive second
+  coordinate, then $x \circ e_g \ne \zs$ for some $g$ with second
+  coordinate $2$. Every such $G$ gives a lift, of \emph{single grades on
+  $G$}; $\{0, 1\}$ with the maximum gives the \emph{max lift}, and
+  $\mathbb{Z}/2$ the \emph{parity lift}.
+\item The \emph{tangent lift}: $D := (I, \emptyconf) \oplus (I,
+  \emptyconf)$ with injections $\eta$ and $\xi$, $\omega := p_\eta$,
+  $\delta := (\eta \otimes \eta) \circ p_\eta + (\xi \otimes \eta + \eta
+  \otimes \xi) \circ p_\xi$, $H := \{\eta\}$, and the tests $x$ with
+  $\foc(x \circ \eta)$ and $x \circ \xi \in \mathbb{N} \cdot (x \circ
+  \eta)$.
+\item \emph{Shape lifts}: $D_{\mathbb{N}}$ as in~(1), and, for a family
+  $\mathcal S$ of subsets of $\mathbb{N} \times \mathrm{Conf}$, where
+  $\mathrm{Conf}$ is the set of configurations without literals, closed
+  under subsets and under fibrewise sums $S \oplus S' := \{(n + n', K) :
+  (n, K) \in S, (n', K) \in S'\}$ and containing $\{0\} \times
+  \operatorname{supp}(s)$ for every accepted $s$, the tests $x$ whose
+  \emph{support} $\{(n, K) : (x \circ e_n)(K) \ne 0\}$ is in $\mathcal
+  S$. All subsets give the polar lift; the sets with one first coordinate
+  give the count lift of~(1).
+\item \emph{Meets}: the least lift, and the meet of the count, capped,
+  tangent and six-grade lifts.
+\end{enumerate}
+\end{example}
+% status: by hand, proof in the paper
+
+% ---------------------------------------------------------------------------
+\subsection{Multiplicative linear logic}\label{cfg:mll}
+% ---------------------------------------------------------------------------
+
+Which uniform points do the multiplicatives have over $\Kar(\Cfg)$?
+Unit-free multiplicative linear logic, its linkings, switching graphs,
+proof nets and mix nets are those of Definition~\ref{def:nets}, read with
+the conventions of Definition~\ref{cfg:def-lifts}. The series of a
+linking $\pi$ is now $e^\pi$, the exponential of its series in $\Prog$:
+the product of the identities $e^{w_l}$ of its pairs $l$, which is also
+the series of each proof with the linking $\pi$
+(Theorem~\ref{cfg:thm-sound}).
+
+\begin{theorem}[Multiplicative linear logic over configurations]\label{cfg:thm-mll}
+Consider \slack\ types over $\Kar(\Cfg)$ and unit-free multiplicative
+linear logic.
+\begin{enumerate}
+\item At every focus, the empty one included, let $\Gamma = {\vdash}
+  \ell_1, \dots, \ell_n, G$, where the $\ell_i$ are literals, $G$ is a
+  tensor of literals $m_1, \dots, m_n$, and the occurrences of each atom
+  among the $\ell_i$ have one sign and those among the $m_j$ the other.
+  The uniform points of $\Gamma$ are exactly the series of its proof
+  nets. In particular $e^w$ is the only uniform point of ${\vdash}
+  \alpha^*, \alpha$.
+\item At a focus that accepts an invertible scalar $\lambda\emptyconf$,
+  $0 < \lambda < \infty$, and some other scalar, the uniform points of
+  every sequent are exactly the series of its proof nets.
+\item At the focus $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, the
+  uniform points of a sequent are exactly the series $\lambda^{1 - \chi}
+  e^\pi$, for $\pi$ a mix net, where $\chi$ is the number of axiom links
+  of $\pi$ minus the number of tensors of the sequent.
+\item At the focus $\eqto{\zs}$ and at the empty focus, the uniform
+  points of ${\vdash} \alpha^*, \alpha, \alpha^* \tp \alpha^*, \alpha \tp
+  \alpha$ include series that are no multiple of the series of a proof
+  net.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Items~(2) and~(3) are the counterparts of
+Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
+now a map (Proposition~\ref{cfg:prop-slack}(3)), and the scale
+$\lambda^{1 - \chi}$ is the one of Theorem~\ref{cfg:thm-sound}(3): two
+axioms and one binary mix give $\lambda^{-1} e^\pi$, with $\chi = 2$.
+The proof, in Appendix~\ref{cfg:app-mll}, reads every atom as a type
+whose points carry codes that a test can compare, so that a cycle of a
+switching graph, or a link that is not one of the proof, shows in the
+weight of the outcome.
+
+In the \intv\ and \tgt\ kinds the picture is different, and the reason is
+linear algebra. Call a focus \emph{convex} when it accepts $\lambda s +
+(1 - \lambda) t$ whenever it accepts $s$ and $t$, for $0 \le \lambda \le
+1$; $\widetilde{\Fe}$, $\widetilde{\Fone}$, $\widetilde{\Ffin}$,
+$\widetilde{\FGoI}$ and $\widetilde{\Fset}$ are convex, and
+$\widetilde{\foc_+}$, $\widetilde{\Fpow}$ and $\widetilde{\Frec}$ are not.
+
+\begin{proposition}[Convex foci]\label{cfg:prop-convex}
+At a convex focus, every closed predicate over $\Kar(\Cfg)$ is convex.
+So, in the \intv\ and \tgt\ kinds, the maps between two types, and the
+uniform points of each sequent of MELL for each lift, form convex sets.
+At $\widetilde{\Fe}$, $\widetilde{\Fone}$, $\widetilde{\Ffin}$,
+$\widetilde{\FGoI}$ and $\widetilde{\Fset}$, the series $\tfrac12
+e^{\pi_{\mathrm{id}}} + \tfrac12 e^{\pi_{\mathrm{sw}}}$ of the two proof
+nets $\pi_{\mathrm{id}}$ and $\pi_{\mathrm{sw}}$ of $\alpha \tp \alpha
+\vdash \alpha \tp \alpha$ is a uniform point in both kinds, and is the
+series of no proof of MELL.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For a closed predicate $\pol(Y)$ and points $x$ and $x'$ that satisfy
+it, $y \circ (\lambda x + (1 - \lambda) x') = \lambda (y \circ x) + (1 -
+\lambda) (y \circ x')$ for every $y$, by
+Theorem~\ref{copying:thm-cfg}(2), and this is accepted when $y$ passes
+both. The ends of a type are closed, a map is a point of a type by
+Lemma~\ref{cfg:lem-closure-kinds}(6), and the uniform points of a
+sequent are the points that satisfy one closed predicate for each
+interpretation. The series $e^{\pi_{\mathrm{id}}}$ and
+$e^{\pi_{\mathrm{sw}}}$ are uniform by
+Theorem~\ref{cfg:thm-sound-closure}(1). The series of every proof of
+MELL of the sequent is a uniform point in \slack\ types
+(Theorem~\ref{cfg:thm-sound}(1)), hence one of the two by
+Theorem~\ref{cfg:thm-mll}(1), and their mean is neither. The five foci
+are convex, by Table~\ref{copying:table-foci}: $\widetilde{\Fe}$ accepts
+one scalar; the other four are given by linear conditions on $\aug$, on
+the weight at $\emptyconf$, or on the multiple of $\emptyconf$.
+\end{proof}
+
+Over $\Prog$ the opposite holds at the convex focus $\Fconv$: no
+convex combination of two or more series of proof nets of $(\alpha^{\tp
+n})^* \tm \alpha^{\tp n}$ is uniform in \tgt\ types
+(Proposition~\ref{proofs:prop:rec-foci}(2)). There a test meets two
+copies of a map, and its outcome is quadratic in the weights of the map
+(Remark~\ref{proofs:rem:record-foci}); over $\Kar(\Cfg)$ it is linear. So
+at the five convex foci neither the \intv\ nor the \tgt\ kind
+characterises the proofs of MLL, and whether either does at $\widetilde{\foc_+}$,
+$\widetilde{\Fpow}$ or $\widetilde{\Frec}$ is open.
+
+% ---------------------------------------------------------------------------
+\subsection{Copies and the count lift}\label{cfg:counts}
+% ---------------------------------------------------------------------------
+
+Over $\Kar(\Prog)$ the sequent ${!!\alpha} \vdash \alpha$ has a uniform
+point that no proof has, one series for every lift
+(Theorem~\ref{copying:thm-one-sequent}). Over $\Kar(\Cfg)$ the points of
+${!B}$ are the promotions (Proposition~\ref{cfg:prop-rigid}(2)), and a
+promotion is a sum over numbers of copies. Merging $n$ copies of $B$ and
+splitting them again are inverse up to the symmetries; we make this
+exact, and then show that one lift, the count lift of
+Example~\ref{cfg:ex-lifts}(1), characterises every sequent ${!^d\alpha}
+\vdash \alpha^{\otimes m}$ with $d, m \ge 1$.
+
+For an object $B$ of $\Kar(\Cfg)$ and $n \ge 0$, let $\dup^{(n)}$ be the
+$n$-fold comultiplication of ${!B}$, defined as $\delta^{(n)}$ before
+Theorem~\ref{copying:thm-lafont}, and
+\begin{leftdisplay}
+&Q^B_n := \der^{\otimes n} \circ \dup^{(n)} \colon {!B} \to B^{\otimes
+  n},
+\end{leftdisplay}
+so that $Q^B_0 = \weak$ and $Q^B_1 = \der$; let $P_n$ be the average of
+the $n!$ symmetries of $B^{\otimes n}$, with $P_0 = \mathrm{id}_I$.
+
+\begin{lemma}[Merging copies]\label{cfg:lem-merging}
+For every object $B$ of $\Kar(\Cfg)$ there are morphisms $J^B_n \colon
+B^{\otimes n} \to {!B}$, $n \ge 0$, invariant under the symmetries of
+$B^{\otimes n}$, with
+\begin{leftdisplay}
+&\textstyle\sum_{n \ge 0} J^B_n \circ Q^B_n = \mathrm{id}_{!B}, \qquad
+  Q^B_n \circ J^B_n = P_n, \qquad Q^B_n \circ J^B_j = \zs \quad (n \ne
+  j).
+\end{leftdisplay}
+So $u^! = \sum_n J^B_n \circ u^{\otimes n}$ for every point $u$ of $B$,
+and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
+\colon B \to C$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+For $B = (R, \chi_1)$, $J^B_n$ merges $n$ one-literal copies into one
+configuration and divides by $n!$
+(Appendix~\ref{cfg:app-merging}). Iterating gives trees. Let $A :=
+(\{\sy a\}, e^{w_{\sy a}})$ be the object of an atom, $B_j := {!^j A}$,
+and, for a point $u$ of $A$, $u_0 := u$ and $u_j := (u_{j - 1})^!$. We
+write $J_n$ and $Q_n$ for $J^A_n$ and $Q^A_n$. A \emph{tree of depth}~$0$ is a leaf, and a tree of depth $j \ge 1$ is a
+list $T = (T_1, \dots, T_k)$, $k \ge 0$, of trees of depth $j - 1$; the
+empty list is allowed. Write $|T|$ for the number of leaves, and let
+$J_T := Q_T := \mathrm{id}_A$ for a leaf and
+\begin{leftdisplay}
+&J_T := J^{B_{j - 1}}_k \circ (J_{T_1} \otimes \dots \otimes J_{T_k})
+  \colon A^{\otimes |T|} \to B_j,\\
+&Q_T := (Q_{T_1} \otimes \dots \otimes Q_{T_k}) \circ Q^{B_{j - 1}}_k
+  \colon B_j \to A^{\otimes |T|}.
+\end{leftdisplay}
+Reordering the lists of $T$ at its nodes gives a tree $T'$ of the same
+\emph{shape}, and a permutation $\pi$ of the leaves, with $J_{T'} = J_T
+\circ \pi$ and $Q_{T'} = \pi^{-1} \circ Q_T$; the permutations of the
+reorderings with $T' = T$ form a group $G_T$. By
+Lemma~\ref{cfg:lem-merging}, $\sum_T J_T \circ Q_T = \mathrm{id}_{B_j}$,
+summed over the trees of depth $j$, and $Q_T \circ u_j = u^{\otimes
+|T|}$ (Appendix~\ref{cfg:app-trees}). The trees are the cut-free
+proofs.
+
+\begin{lemma}[Proofs with tensor conclusions]\label{cfg:lem-tensor-proofs}
+Let $j_1, \dots, j_n \ge 0$ and $k \ge 1$, and let $\alpha^{\otimes k}$
+be a tensor of $k$ occurrences of $\alpha$, in any bracketing. The series
+of the cut-free proofs of ${!^{j_1}\alpha}, \dots, {!^{j_n}\alpha} \vdash
+\alpha^{\otimes k}$ in intuitionistic MELL are exactly the morphisms
+$\sigma \circ (Q_{T_1} \otimes \dots \otimes Q_{T_n})$, for trees $T_i$
+of depth $j_i$ with $k$ leaves in all and a bijection $\sigma$ from their
+leaves to the atoms of the conclusion.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{theorem}[The count lift]\label{cfg:thm-count-depth}
+Consider \slack\ types over $\Kar(\Cfg)$, and $d, m \ge 1$.
+\begin{enumerate}
+\item At every focus and for every lift, $Q_m$ is the only uniform point
+  of ${!\alpha} \vdash \alpha^{\otimes m}$, and the series of each of its
+  proofs.
+\item At every focus that accepts a scalar other than $\zs$, the uniform
+  points of ${!^d\alpha} \vdash \alpha^{\otimes m}$ for the count lift
+  are exactly the series $\sigma \circ Q_T$ of its cut-free proofs, for
+  the trees $T$ of depth $d$ with $m$ leaves and the bijections $\sigma$
+  of Lemma~\ref{cfg:lem-tensor-proofs}.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proofs of Lemma~\ref{cfg:lem-tensor-proofs} and of the theorem are in
+Appendices~\ref{cfg:app-tensor-proofs} and~\ref{cfg:app-count-depth}. By
+Theorem~\ref{cfg:thm-sound}(1), the series of every proof of ${!^d\alpha}
+\vdash \alpha^{\otimes m}$ in MELL, with cut, is a uniform point for the
+count lift at $\widetilde{\Fe}$; so it is the series of a cut-free proof,
+with no appeal to cut elimination. For $d = 2$ and $m = 1$ the trees are
+$((\bullet), (), \dots, ())$, with $\bullet$ the leaf, and $k \ge 0$ empty
+lists, in any order; with
+\begin{leftdisplay}
+&\der^{(2)} := \der_A \circ \der_{!A}, \qquad w := \weak_A \circ
+  \der_{!A},
+\end{leftdisplay}
+as in Lemma~\ref{copying:lem-depth-two}, and the product of two morphisms
+out of ${!!A}$ given by their tensor after $\dup$, with powers $w^k$, the
+proofs of ${!!\alpha} \vdash \alpha$ have the series $\der^{(2)} \cdot
+w^k$, $k \ge 0$, and $\der^{(2)} \cdot w^k$ has $k + 1$ literals on the
+symbol of ${!!A}$.
+Over $\Kar(\Prog)$ no lift characterises this sequent
+(Theorem~\ref{copying:thm-one-sequent}); over $\Kar(\Cfg)$ the count lift
+does, at every focus that accepts a scalar other than $\zs$, and that
+hypothesis cannot be dropped.
+
+\begin{remark}[Sharpness]\label{cfg:rem-count-sharp}
+At the focus $\eqto{\zs}$ and at the empty focus, $\frac12 (\der^{(2)}
++ \der^{(2)} \cdot w)$ is a uniform point of ${!!\alpha} \vdash \alpha$
+for the count lift that is the series of no proof, as the $\der^{(2)}
+\cdot w^k$ have pairwise disjoint supports. It sends each $u_2$ to $u$. At $\eqto{\zs}$, for a test
+$x$ of $A$ and an admissible $r$, the reading $x \circ \frac12 (\der^{(2)} +
+\der^{(2)} \cdot w) \circ r^\sharp$ has the total $x \circ u = \zs$ for a point $u$,
+so all its grades are $\zs$. At the empty focus a \slack\ type has no
+point or no test; if $A$ has no point, no family into ${!A}$ is
+admissible, and every test of ${!!A}$ is allowed.
+\end{remark}
+% status: by hand, proof in the paper
+
+Without an exponential on the right, or with one on both sides, small
+sequents behave as in multiplicative linear logic: they have no uniform
+point when they have no proof, and the uniform point is forced when the
+proof is. Classical sequents differ.
+
+\begin{proposition}[Sequents without uniform points, and classical MELL]\label{cfg:prop-no-points}
+Consider \slack\ types over $\Kar(\Cfg)$.
+\begin{enumerate}
+\item At every focus and for every lift, ${!(\alpha \tp \beta)} \vdash
+  {!\alpha} \tp {!\beta}$, $\alpha \vdash {!\alpha}$, $\alpha \vdash
+  {!!\alpha}$, $\alpha \vdash \unitp$, ${\vdash} \alpha$, ${\vdash}
+  {!\alpha}$ and ${\vdash} {!!\alpha}$ have no uniform point, and no
+  proof.
+\item At every focus and for every lift, $\dig$ is the only uniform point
+  of ${!\alpha} \vdash {!!\alpha}$.
+\item In each of the three kinds, at every focus that accepts some
+  scalar, and for every lift, ${\vdash} {?\alpha}$ has a uniform point,
+  and no proof.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+So no lift characterises classical MELL in any kind at any focus that
+accepts a scalar, as over $\Kar(\Prog)$
+(Theorem~\ref{thm:no-lift}(1)). The proof is in
+Appendix~\ref{cfg:app-no-points}.
+
+% ---------------------------------------------------------------------------
+\subsection{Every lift at once}\label{cfg:all-lifts}
+% ---------------------------------------------------------------------------
+
+With the exponential on the right, at a focus that accepts a scalar
+other than $\zs$, a uniform point $h$ of ${!^d\alpha} \vdash {!\alpha}$
+for the count lift has a tree at each degree. For $m \ge
+1$, $Q_m \circ h$ is a uniform point of ${!^d\alpha} \vdash
+\alpha^{\otimes m}$, so $Q_m \circ h = \sigma_m \circ Q_{T_m}$ for a tree
+$T_m$ of depth $d$ with $m$ leaves (Theorem~\ref{cfg:thm-count-depth}), and
+$\weak \circ h = Q_{T_0}$ for a tree $T_0$ without leaves
+(Appendix~\ref{cfg:app-four-lifts}). As $J_m$ absorbs $\sigma_m$, $h =
+\sum_m J_m \circ Q_{T_m}$: the shapes of the $T_m$ determine $h$. The
+count lift does not see whether these trees come from one promotion.
+
+A \emph{template} of depth $d$ is a tree $S$ of depth $d$ without leaves,
+with a list $C_v$ of trees of depth $i - 1$ at each node $v$ of $S$ at
+height $i \ge 1$, the lists holding one leaf in all; $S[n \cdot C]$ adds
+$n$ copies of the trees of $C_v$ to the children of each $v$.
+
+\begin{lemma}[Proofs with an exponential conclusion]\label{cfg:lem-promotion-proofs}
+Let $d \ge 1$. The series of the cut-free proofs of ${!^d\alpha} \vdash
+{!\alpha}$ in intuitionistic MELL with atomic axioms are exactly the
+morphisms $\sum_n J_n \circ Q_{S[n \cdot C]}$, for the templates $(S, C)$
+of depth $d$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+For $d = 2$, $S$ is a root with $j$ empty lists, and the leaf is either
+in $C_{\mathrm{root}}$ or in the list of one of these. So the cut-free
+proofs of ${!!\alpha} \vdash {!\alpha}$ with atomic axioms have the
+series, for $i, j \ge 0$,
+\begin{leftdisplay}
+&P_{i,j} := \textstyle\sum_n J_n \circ Q_{((\bullet)^n, ()^{in + j})},
+  \qquad Q_{i,j} := \sum_n J_n \circ Q_{((\bullet^n), ()^{in + j})},
+\end{leftdisplay}
+where $(\bullet)^n$ stands for $n$ lists with one leaf, $(\bullet^n)$ for
+one list with $n$ leaves, and $()^k$ for $k$ empty lists. $P_{i,j}$ is the
+promotion of $\der^{(2)} \cdot w^i$, with $j$ more copies derelicted and discarded;
+$Q_{i,j}$ promotes a dereliction of one copy, with the others discarded.
+Four comparison lifts of Example~\ref{cfg:ex-lifts} together recover
+these series.
+
+\begin{theorem}[Four lifts suffice]\label{cfg:thm-four-lifts}
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts
+$\lambda\emptyconf$ for some $0 < \lambda < \infty$, as every focus of
+Table~\ref{copying:table-foci} does, and a morphism $f \colon {!!A} \to
+{!A}$ of $\Kar(\Cfg)$. The following are equivalent:
+\begin{enumerate}
+\item $f$ is a uniform point of ${!!\alpha} \vdash {!\alpha}$ for every
+  lift;
+\item $f$ is a uniform point of ${!!\alpha} \vdash {!\alpha}$ for each of
+  the count, the capped, the tangent and the six-grade lifts;
+\item $f$ is one of the $P_{i,j}$ and $Q_{i,j}$;
+\item $f$ is the series of a cut-free proof of ${!!\alpha} \vdash
+  {!\alpha}$ in intuitionistic MELL;
+\item $f$ is the series of a proof of ${!!\alpha} \vdash {!\alpha}$ in
+  MELL.
+\end{enumerate}
+At a focus $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, they are also
+equivalent to: $f$ is
+the series of a proof in MELL with both mix rules, read as in
+Theorem~\ref{cfg:thm-sound}(3).
+\end{theorem}
+% status: by hand, proof in the paper
+
+By (4)$\Leftrightarrow$(5), cut elimination keeps the series of these
+proofs; no appeal to it is needed. Over $\Kar(\Prog)$ the counterpart
+fails already one degree down: there one series is a uniform point of
+${!!\alpha} \vdash \alpha$ for every lift and the series of no proof
+(Theorem~\ref{copying:thm-one-sequent}). The theorem is about the four
+lifts together. At $\widetilde{\Fe}$ every lift alone has a uniform point
+of ${!!\alpha} \vdash {!\alpha}$ that is the series of no proof, although
+the count lift characterises ${!!\alpha} \vdash \alpha$
+(Theorem~\ref{cfg:thm-single-lifts}). At the other foci of the table one
+lift, built from the same four rules at four different accepted scalars,
+suffices. For a test comonoid $\mathbf D$ with $H = \{\eta\}$, as in
+Example~\ref{cfg:ex-lifts}, and an accepted scalar $c$, let $\mathbf
+D^{[c]}$ keep $D$, $\omega$, $\delta$ and $H$, with the predicate
+satisfied by the $\varphi$ such that $\foc(\varphi \circ \eta)$, and
+$\Sigma(\varphi)$ when $\varphi \circ \eta = c$. A
+scalar is \emph{finite} when its weights are.
+
+\begin{theorem}[One lift for each focus with four scalars]\label{cfg:thm-one-lift}
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts
+pairwise distinct scalars $c_{\mathbb{N}}$, $c_{\mathrm{cap}}$,
+$c_{\mathrm{tan}}$ and $c_{\mathrm{six}}$ other than $\zs$, with
+$c_{\mathrm{tan}}$ finite. Let $L_M$ be the meet of the comparison lifts
+of $\mathbf D_X^{[c_X]}$, for the test comonoids $\mathbf D_X$ of the
+count, capped, tangent and six-grade lifts. Then $L_M$ is a lift; the
+uniform points of ${!!\alpha} \vdash {!\alpha}$ for $L_M$ are exactly the
+$P_{i,j}$ and $Q_{i,j}$; and for every $d \ge 1$, those of ${!^d\alpha}
+\vdash \alpha$ are exactly the series of its proofs. Every focus of
+Table~\ref{copying:table-foci} other than $\widetilde{\Fe}$ accepts such
+scalars.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The scalars can be taken as $2\emptyconf$, $3\emptyconf$, $4\emptyconf$
+and $5\emptyconf$ at $\widetilde{\Fset}$ and $\widetilde{\FGoI}$; $e^{n
+\emptyconf}$, $n = 1, \dots, 4$, at $\widetilde{\foc_+}$; $e^{2^n
+\emptyconf}$, $n = 0, \dots, 3$, at $\widetilde{\Fpow}$; $\emptyconf$ to
+$4\emptyconf$ at $\widetilde{\Ffin}$; $e\emptyconf$ and $e \cdot K$ for
+$K = [\nil]$, $[\nil, \nil]$ and $[\nil, \nil, \nil]$ at
+$\widetilde{\Fone}$; and $e^{K + \rec(K)}$ for $K = \emptyconf$, $[\nil]$,
+$[\nil, \nil]$ and $[\nil, \nil, \nil]$ at $\widetilde{\Frec}$, which are
+pairwise distinct as $\rec(K)$ has the weight $0$, $1$, $2$ or $3$ at
+$[\ksym(\nil)]$ (Section~\ref{sec:observation}). In each case the
+tangent rule can take a finite multiple of $\emptyconf$. At $\widetilde{\Fe}$, the only focus of the table that
+accepts a single scalar, no lift characterises ${!!\alpha} \vdash
+{!\alpha}$.
+
+\begin{theorem}[Single lifts]\label{cfg:thm-single-lifts}
+Consider \slack\ types over $\Kar(\Cfg)$ and the sequent ${!!\alpha}
+\vdash {!\alpha}$. Say that a lift has \emph{zero-copy tests} when every
+test $t$ of every ${!A}$ with $c := t \circ J_0 \ne \zs$ has $(t - c
+\cdot \weak) \circ u^! = \zs$ for every point $u$ of $A$; $c \cdot
+\weak$ is the part of $t$ without literals.
+\begin{enumerate}
+\item At every focus, for every lift with zero-copy tests, among them the
+  count, the capped and the least lift, and for all $j, k, l \ge 0$, the
+  series
+  \begin{leftdisplay}
+  f_{j;k,l} := \textstyle\sum_n J_n \circ Q_{T_n}, \qquad T_0 :=
+    (()^j), \quad T_n := ((\bullet)^n, ()^{kn + l}) \ (n \ge 1),
+  \end{leftdisplay}
+  is a uniform point; for $j \ne l$ it is the series of no proof.
+\item At a focus $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, every
+  lift has a uniform point that is the series of no proof.
+\item At every focus that accepts a finite scalar other than $\zs$,
+  $\frac12 (P_{0,0} + P_{0,2})$ is a uniform point for the tangent lift
+  and the series of no proof.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+So the count lift, which characterises every ${!^d\alpha} \vdash
+\alpha^{\otimes m}$ with $d, m \ge 1$ at every focus that accepts a scalar other than
+$\zs$, fails on ${!!\alpha} \vdash {!\alpha}$ at every focus. At depth three the four lifts fail too. Write $\ell := ((\bullet))$
+for a node of height $2$ with one leaf below it, and $E_q := (()^q)$ for
+a node of height~$2$ with $q$ empty lists.
+
+\begin{theorem}[Deeper exponentials]\label{cfg:thm-deeper}
+Consider \slack\ types over $\Kar(\Cfg)$, at a focus that accepts
+$\lambda\emptyconf$ for some $0 < \lambda < \infty$, and let $d \ge 3$.
+\begin{enumerate}
+\item The series $H_0 := \sum_m J_m \circ Q_{T_m}$ with $T_m := (\ell^m,
+  E_4, E_4)$ for even $m$ and $T_m := (\ell^m, E_3, E_5)$ for odd $m$ is a
+  uniform point of ${!!!\alpha} \vdash {!\alpha}$ for each of the count,
+  capped, tangent and six-grade lifts, and the series of no proof.
+\item The series $D'' := \sum_m J_m \circ Q_{D_m}$ with
+  \begin{leftdisplay}
+  &D_0 := (E_7), \qquad D_m := (\ell^m, E_7, E_{3 + m}, E_3^{2m - 1})
+    \quad (m \ge 1),
+  \end{leftdisplay}
+  is a uniform point of ${!!!\alpha} \vdash {!\alpha}$ for the tangent lift,
+  the six-grade lift and every lift of single grades on a countable
+  commutative monoid, and the series of no proof.
+\item The series $f_3 := \sum_m J_m \circ Q_{(\ell^m, E_{\lfloor m/2
+  \rfloor}, E_{\lceil m/2 \rceil})}$, a uniform point of ${!!!\alpha}
+  \vdash {!\alpha}$ for the count lift, is not one for the capped lift.
+\end{enumerate}
+Composed with $d - 3$ derelictions, $H_0$ and $D''$ are such points of
+${!^d\alpha} \vdash {!\alpha}$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Here a lift of single grades on a countable commutative monoid $G$ is that of
+Example~\ref{cfg:ex-lifts}(1); for $\mathbb{N}$ it is the count lift and
+for $\{0, 1, 2\}$ with capped addition the capped lift. So over
+$\Kar(\Cfg)$, for $d \ge 3$, neither the four lifts nor all single-grade
+lifts on countable commutative monoids together with the tangent and
+six-grade lifts characterise ${!^d\alpha} \vdash {!\alpha}$. The proofs
+are in Appendix~\ref{cfg:app-four-lifts}.
+% reserved, intended label cfg:thm-two-lifts: the two-lift theorem for
+% positive IMELL, with square-root parameters for its second lift, pending
+% its reconstruction lemmas; with it, a further statement: the count lift
+% together with that second lift characterises every !^d alpha |- !alpha.
+
+% ---------------------------------------------------------------------------
+\subsection{The \intv\ and \tgt\ kinds}\label{cfg:closure-kinds}
+% ---------------------------------------------------------------------------
+
+Do the other two kinds do better? Over $\Kar(\Prog)$ they fail already on
+${!!\alpha} \vdash \alpha$ (Theorem~\ref{copying:thm-one-sequent} and
+Corollary~\ref{copying:cor-intuitionistic}). Over $\Kar(\Cfg)$ they are
+$*$-autonomous (Lemma~\ref{cfg:lem-closure-kinds}(6)), and MELL is sound
+in them for every lift (Theorem~\ref{cfg:thm-sound-closure}); but a scalar
+that keeps the focus multiplies every map into a map, and where no
+scalar but $\emptyconf$ keeps it, the copy counts can be mixed.
+
+\begin{theorem}[The exponential in the \intv\ and \tgt\ types]\label{cfg:thm-closure-kinds}
+Consider \intv\ or \tgt\ types over $\Kar(\Cfg)$, a focus $\foc$, and a
+lift (Definition~\ref{cfg:def-lifts}; lifts exist at every focus,
+Propositions~\ref{cfg:prop-rigid}(3) and~\ref{cfg:prop-closure-lifts},
+and MELL is sound for each, Theorem~\ref{cfg:thm-sound-closure}).
+\begin{enumerate}
+\item If $\operatorname{Stab}(\foc)$ accepts a scalar $c \ne
+  \emptyconf$, then $c \cdot \mathrm{id}$ is a uniform point of $\alpha
+  \vdash \alpha$ that is not the series of a proof; this happens at every
+  focus of Table~\ref{cfg:tab-stab} other than $\widetilde{\Fe}$,
+  $\widetilde{\foc_+}$, $\widetilde{\Fpow}$ and $\widetilde{\Frec}$, and
+  at the empty focus.
+\item If $\operatorname{Stab}(\foc) = \eqto{\emptyconf}$, then, for
+  weights $\lambda_k$, $\der^{(2)} \cdot \sum_k \lambda_k w^k$ is a
+  uniform point of ${!!\alpha} \vdash \alpha$ exactly when $\sum_k
+  \lambda_k = 1$; and then $\sum_k \lambda_k P_{0,k}$ is a uniform point
+  of ${!!\alpha} \vdash {!\alpha}$.
+\item So no lift characterises intuitionistic MELL at any focus.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{cfg:app-thm-closure-kinds}. Over $\Kar(\Prog)$
+the \intv\ and \tgt\ kinds fail through the clause $h_0$ of
+$\der^{(2)}$ or through an absorbed scalar
+(Theorem~\ref{copying:thm-one-sequent}(2) and~(3)); over $\Kar(\Cfg)$
+they fail through the scalars that keep the focus, or through the copy
+counts, which the count lift reads in \slack\ types and these kinds
+average.
+
+% ---------------------------------------------------------------------------
+\subsection{The additives}\label{cfg:additives}
+% ---------------------------------------------------------------------------
+
+The additives come last. They use the biproducts of
+Theorem~\ref{copying:thm-biproducts}, they separate the three kinds of
+type, and in \slack\ types they meet an obstruction that involves no
+exponential, and so no lift.
+
+For the biproduct of Theorem~\ref{copying:thm-biproducts}, a point $w$
+of $\Psi \oplus \Phi$ is $\iota_1 \circ \pi_1 \circ w + \iota_2 \circ \pi_2 \circ
+w$, so the points of $\Psi \oplus \Phi$ are the pairs of points of $\Psi$
+and of $\Phi$, and likewise for tests. For predicates $U$ on the points of
+$\Psi$, $V$ on those of $\Phi$, and $X$ and $Y$ on their tests, let $U
+\times V$ be satisfied by the points $w$ with $U(\pi_1 \circ w)$ and
+$V(\pi_2 \circ w)$, and $X \times Y$ by the tests $z$ with $X(z \circ
+\iota_1)$ and $Y(z \circ \iota_2)$; let $\iota_1 \circ U$ be satisfied by
+the points $\iota_1 \circ u$ with $U(u)$, and $X \circ \pi_1$ by the
+tests $x \circ \pi_1$ with $X(x)$.
+
+\begin{proposition}[Distinct additives]\label{copying:prop-additives}
+Fix a focus $\foc$ on the scalars of $\Cfg$. For types $A = (\Psi, U, X)$
+and $B = (\Phi, V, Y)$ on objects of $\Kar(\Cfg)$, let
+\begin{leftdisplay}
+&A \with B := \bigl(\Psi \oplus \Phi,\ U \times V,\ (X \circ \pi_1) \orp
+  (Y \circ \pi_2)\bigr),\\
+&A \oplus B := \bigl(\Psi \oplus \Phi,\ (\iota_1 \circ U) \orp (\iota_2
+  \circ V),\ X \times Y\bigr)
+\end{leftdisplay}
+for \slack\ types, and replace the predicate built with ``or'' by its
+closure for \intv\ and \tgt\ types.
+\begin{enumerate}
+\item In each of the three kinds, $A \with B$ is a product of $A$ and $B$,
+  with the projections $\pi_1$ and $\pi_2$, and $A \oplus B$ is a
+  coproduct, with the injections $\iota_1$ and $\iota_2$.
+\item For \tgt\ types, the points of $A \oplus B$ are the points $w$ of
+  $\Psi \oplus \Phi$ with $\foc(x \circ \pi_1 \circ w + y \circ \pi_2
+  \circ w)$ for every test $x$ of $A$ and $y$ of $B$. So $A \with B = A
+  \oplus B$ for all \tgt\ types $A$ and $B$ exactly when $\foc$ accepts
+  $\zs$, and accepts $s + s'$ whenever it accepts $s$ and $s'$. If $\foc$
+  rejects $\zs$, then $A \with B \ne A \oplus B$ whenever $A$ has a point
+  and $B$ a test.
+\item At the focus $\eqto{\emptyconf}$, the type $\unitp := ((I,
+  \emptyconf), \pol(\foc), \foc)$, read as in
+  Definition~\ref{def:tensors}, is $((I, \emptyconf), \eqto{\emptyconf},
+  \eqto{\emptyconf})$, and it is \tgt.
+  The only point of $\unitp \with \unitp$ is $[\sy t^+(c_0)] + [\sy
+  t^+(c_1)]$, and the points of $\unitp \oplus \unitp$ are the series
+  $\lambda \, [\sy t^+(c_0)] + (1 - \lambda) \, [\sy t^+(c_1)]$ with
+  $\lambda \in [0, 1]$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The pairing of maps $f \colon C \to A$ and $g \colon C \to B$ is $\iota_1
+\circ f + \iota_2 \circ g$, and the copairing of $f \colon A \to C$ and $g
+\colon B \to C$ is $f \circ \pi_1 + g \circ \pi_2$; transfer extends their
+conditions from the predicates built with ``or'' to their closures. A test
+$z = x \circ \pi_1 + y \circ \pi_2$ meets a point $w$ in $x \circ \pi_1
+\circ w + y \circ \pi_2 \circ w$. When $\foc$ accepts $\zs$, the test
+$\zs$ belongs to every \tgt\ type, and with $y = \zs$ the condition
+of~(2) gives back the points of $A$; when $\foc$ is also closed under
+sums, the pairs of points pass every such sum. When $\foc$ rejects $\zs$,
+the point $\iota_1 \circ u$ of $A \oplus B$ has the component $\zs$ in
+$B$, which no point of a type with a test has. At $\eqto{\emptyconf}$ the
+only test of $\unitp$ is $\emptyconf$, and two scalars $s_1$ and $s_2$
+with $s_1 + s_2 = \emptyconf$ are $\lambda \emptyconf$ and $(1 - \lambda)
+\emptyconf$ (Appendix~\ref{copying:app-additives}).
+
+Which series are uniform for the additives? In Hughes and van Glabbeek's
+proof nets for multiplicative additive linear logic, a cut-free proof
+structure is a set of linkings such that each $\with$-resolution of the
+sequent carries exactly one of them; it is a proof net when, moreover,
+each linking is a proof net of multiplicative linear logic and every set
+of two or more of its linkings toggles a $\with$ that lies in no
+switching cycle \cite[pp.~12--13]{HughesVanGlabbeek2005}. Gustave's
+function, a stable but not sequential function studied by Berry, gives a
+proof structure of five linkings that satisfies the resolution and
+multiplicative conditions but not the toggling condition, and so is not
+the translation of any cut-free proof \cite[\S4.6.1,
+pp.~22--24]{HughesVanGlabbeek2005}. To compare series with proofs that
+use cuts, the series of these proofs are read categorically.
+
+\begin{definition}[Series of proofs with additives]\label{cfg:def-mall-series}
+Over $\Kar(\Cfg)$, with the additives of
+Proposition~\ref{copying:prop-additives}, the series of a proof of
+multiplicative additive linear logic without units is read
+as in Theorem~\ref{cfg:thm-sound} for its multiplicative rules and cuts;
+the rule for $A \with B$ sends the series $f$ and $g$ of its premises to
+$(\mathrm{id} \otimes \iota_1) \circ f + (\mathrm{id} \otimes \iota_2)
+\circ g$, and the rule for the $k$-th summand of $A_1 \oplus A_2$ sends
+$f$ to $(\mathrm{id} \otimes \iota_k) \circ f$. A formula $C_1 \with
+C_2$ or $C_1 \oplus C_2$ lies on the biproduct of the objects of $C_1$
+and $C_2$, and a cut on a formula $C$ composes through the isomorphism
+$\theta_C$ from the object of $C^*$ to the dual of the object of $C$
+given by $\theta_C \circ \iota_k = \pi_k^* \circ \theta_{C_k}$ for
+these two connectives, $\theta_{C_1 \tp C_2} = \theta_{C_1 \tm C_2} =
+\theta_{C_1} \otimes \theta_{C_2}$, and the identity on atoms. An axiom
+on $C$ has the series $(\theta_C^{-1} \otimes \mathrm{id}) \circ
+\mathrm{cup}_X$, for the unit $\mathrm{cup}_X \colon I \to X^* \otimes X$
+of the duality on the object $X$ of $C$; without additives, $\theta_C$ is
+an identity, and this is the idempotent of $X$, as in
+Theorem~\ref{cfg:thm-sound}. By induction $\theta_{C^*} = \theta_C^*$, so
+a cut reads the same from either side.
+\end{definition}
+
+\begin{lemma}[Cut elimination with additives]\label{cfg:lem-mall-cut}
+In every compact closed category with finite biproducts, this reading
+does not change under the steps of cut elimination for multiplicative
+additive linear logic without units; so the series of every
+proof of a sequent is the series of a cut-free proof of it.
+\end{lemma}
+% status: by hand, proof in the paper
+
+In Melli\`es's terms the reading is sound, an invariant modulo cut
+elimination \cite[p.~163]{Mellies2009}. The steps are those of Girard's
+cut elimination, which terminates \cite{Girard1987}; for the additive
+steps, Cockett and Seely list the reductions and permuting conversions
+and note that they hold in every category with finite products and
+coproducts, leaving the check to the reader \cite[pp.~72--73,
+Table~2]{CockettSeely2001}. The proof is in
+Appendix~\ref{cfg:app-mall-cut}.
+
+\begin{theorem}[Gustave's function]\label{cfg:thm-gustave}
+Fix any focus, the empty one included, and consider \slack\ types over
+$\Kar(\Cfg)$, with the additives of
+Proposition~\ref{copying:prop-additives}. For atoms $\alpha$ and $\beta$,
+let $\gamma := \alpha^* \tp \beta^*$ and
+\begin{leftdisplay}
+&F_1 := (\alpha \with \beta) \oplus \gamma, \qquad F_2 := (\beta \with
+  \gamma) \oplus \alpha, \qquad F_3 := (\gamma \with \alpha) \oplus \beta.
+\end{leftdisplay}
+For each of the five linkings $\ell$ of ${\vdash} F_1, F_2, F_3$ that
+Hughes and van Glabbeek associate with Gustave's function (listed after
+the theorem), let $e^\ell$
+be the tensor of the identities of its two axiom links, followed by the
+injections of Theorem~\ref{copying:thm-biproducts} into the summands and
+arguments that contain its leaves, and let $f := \sum_\ell e^\ell$.
+\begin{enumerate}
+\item $f$ is a uniform point of ${\vdash} F_1, F_2, F_3$.
+\item For every choice of weights $\mu_\ell > 0$, $\sum_\ell \mu_\ell
+  e^\ell$ is not the series of a proof of the sequent in multiplicative
+  additive linear logic without units
+  (Definition~\ref{cfg:def-mall-series}).
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Name the leaves after their formulas: $\alpha_1$, $\beta_1$ and $\gamma_1$
+in $F_1$, $\beta_2$, $\gamma_2$ and $\alpha_2$ in $F_2$, and $\gamma_3$,
+$\alpha_3$ and $\beta_3$ in $F_3$, where $\gamma_i$ has the leaves
+$\alpha^*_i$ and $\beta^*_i$. The five linkings are
+\begin{leftdisplay}
+&\ell_1 \colon \alpha_1 \text{--} \alpha^*_2,\ \beta^*_2 \text{--}
+  \beta_3; \qquad \ell_2 \colon \beta_1 \text{--} \beta^*_3,\ \alpha_2
+  \text{--} \alpha^*_3; \qquad \ell_3 \colon \alpha^*_1 \text{--}
+  \alpha_3,\ \beta^*_1 \text{--} \beta_2;\\
+&\ell_4 \colon \alpha_1 \text{--} \alpha^*_3,\ \beta_2 \text{--}
+  \beta^*_3; \qquad \ell_5 \colon \beta_1 \text{--} \beta^*_2,\ \alpha_3
+  \text{--} \alpha^*_2.
+\end{leftdisplay}
+The proof is in Appendix~\ref{cfg:app-gustave}; item~(1) uses no
+property of the focus, and item~(2) covers proofs with cuts by
+Lemma~\ref{cfg:lem-mall-cut}. Girard attributes the function to Berry,
+and observes that in coherent spaces with totality its clique corresponds
+to no proof, as a proof ends with one of six $\oplus$-rules and the
+clique needs all six \cite[\S5.5.4, p.~16]{Girard1999Meaning};
+Theorem~\ref{cfg:thm-gustave} is the counterpart of this observation in
+\slack\ types over $\Kar(\Cfg)$, and its item~(2) has the same proof.
+Ehrhard's hypercoherences exclude the function \cite[p.~17]{Girard1999Meaning}.
+Compare also Schalk and Steele's remark that the construction of Hyland
+and Tan alone cannot produce fully complete models of multiplicative
+additive linear logic without units, as none of the resulting categories
+is soft on the dinatural level \cite[p.~71]{SchalkSteele2015}. Whether
+\tgt\ types exclude Gustave's function at some focus is open
+(Section~\ref{sec:open}).
+
+% ---------------------------------------------------------------------------
+\subsection{What was learned}\label{cfg:learned}
+% ---------------------------------------------------------------------------
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+kind and focus & sequents & what is proved\\
+\midrule
+\multicolumn{3}{@{}l}{over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}}\\
+\addlinespace
+each kind, every focus & ${!!\alpha} \vdash \alpha$ & for every lift, a uniform point that is the series of no proof, the same for all lifts (Theorem~\ref{copying:thm-one-sequent})\\
+\midrule
+\multicolumn{3}{@{}l}{over $\Kar(\Cfg)$, with the free exponential}\\
+\addlinespace
+each kind, every focus & MELL & the series of every proof is a uniform point, for every lift (Theorems~\ref{cfg:thm-sound} and~\ref{cfg:thm-sound-closure})\\
+\slack; a focus with an invertible scalar and another & unit-free MLL & uniform points are the series of proof nets (Theorem~\ref{cfg:thm-mll}(2))\\
+\slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & unit-free MLL & uniform points are the series $\lambda^{1 - \chi} e^\pi$ of mix nets (Theorem~\ref{cfg:thm-mll}(3))\\
+\slack; a focus with a scalar other than $\zs$ & ${!^d\alpha} \vdash \alpha^{\otimes m}$, $d, m \ge 1$ & the count lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-count-depth}(2))\\
+\slack; $\eqto{\zs}$, empty focus & ${!!\alpha} \vdash \alpha$ & the count lift has a uniform point that is no proof (Remark~\ref{cfg:rem-count-sharp})\\
+\slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & every lift has a uniform point that is no proof (Theorem~\ref{cfg:thm-single-lifts}(2))\\
+\slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & uniform for all lifts, or for four of them, exactly when the series of a proof (Theorem~\ref{cfg:thm-four-lifts})\\
+\slack; every focus of Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ & ${!!\alpha} \vdash {!\alpha}$, ${!^d\alpha} \vdash \alpha$ & one lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-one-lift})\\
+\slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!^d\alpha} \vdash {!\alpha}$, $d \ge 3$ & uniform points that are no proof for the four lifts, and for single grades with the tangent and six-grade lifts (Theorem~\ref{cfg:thm-deeper})\\
+each kind; a focus with a scalar & ${\vdash} {?\alpha}$ & a uniform point and no proof, for every lift (Proposition~\ref{cfg:prop-no-points}(3))\\
+\intv, \tgt; every focus & ${!!\alpha} \vdash \alpha$ or $\alpha \vdash \alpha$ & for every lift, a uniform point that is no proof (Theorem~\ref{cfg:thm-closure-kinds})\\
+\intv, \tgt; the five convex foci & $\alpha \tp \alpha \vdash \alpha \tp \alpha$ & a convex combination of two proofs is uniform (Proposition~\ref{cfg:prop-convex})\\
+\slack; every focus & ${\vdash} F_1, F_2, F_3$ & a uniform point that no proof in multiplicative additive linear logic without units has (Theorem~\ref{cfg:thm-gustave})\\
+\bottomrule
+\end{tabularx}
+\caption{What is proved about uniform points and proofs, by base
+category, kind, focus and sequent.}
+\label{cfg:tab-settings}
+\end{table}
+
+Composing the configurations of two series whole, connected or not,
+gives a compact closed category $\Cfg$ on the same series, into which the
+exponential of series carries $\Prog$; there the empty series is a zero
+morphism. After splitting idempotents it has finite biproducts and a free
+exponential, and its types are those of the earlier sections with a
+tensor that multiplies points. Over it, \slack\ types form a
+$*$-autonomous category, the cofree comonoids form a linear exponential
+comonad, and MELL is sound for every lift, in all three kinds; at a focus
+$\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, so are both mix rules
+in \slack\ types, the binary one read as $\lambda^{-1}$ times the
+product, and no other multiple of the product. Scalars now act on a focus
+by multiplication, and the scalars that keep a focus decide what the
+\intv\ and \tgt\ types can see. Every lift to \slack\ types is a meet of
+comparison lifts, read off test comonoids, and different lifts see different
+sequents: one counts copies and characterises every ${!^d\alpha} \vdash
+\alpha^{\otimes m}$ with $d, m \ge 1$ at every focus that accepts a scalar other than
+$\zs$, but at a focus $\eqto{\lambda\emptyconf}$ no lift alone
+characterises ${!!\alpha} \vdash {!\alpha}$; four lifts together do,
+wherever the focus accepts an invertible multiple of $\emptyconf$, and
+one lift built from the same four does at every focus of
+Table~\ref{copying:table-foci} but $\widetilde{\Fe}$; one exponential
+deeper, the four lifts no longer suffice at these foci. In the \intv\
+and \tgt\ types no lift characterises intuitionistic MELL at any focus:
+the scalars that keep the focus, or the copy counts, give uniform points
+that are no proofs. The additives are
+a product and a coproduct, and in \slack\ types the five linkings of
+Gustave's function sum to a uniform point that no proof of
+multiplicative additive linear logic without units has, at every focus. Infinite weights remain forced. Table~\ref{cfg:tab-settings}
+collects what is proved, setting by setting.

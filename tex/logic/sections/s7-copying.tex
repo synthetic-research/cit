@@ -558,10 +558,11 @@ that decodes the packings of size one, as each clause of $\varphi$ has
 one output; and in a category in which idempotents split, retracts
 inherit exponents (Appendix~\ref{copying:app-lnl}). So
 Theorem~\ref{thm:exponential}(2) is also an instance of the standard
-passage from a linear--non-linear adjunction to a linear exponential
-comonad \cite[p.~140]{Mellies2009}, for which Melli\`es notes that ``the
-weaker hypothesis that the category $\mathbf{M}$ is cartesian is
-sufficient'' \cite[p.~163]{Mellies2009}.
+passage from a linear--non-linear adjunction, between a category
+$\mathbf M$ and a symmetric monoidal closed category, to a linear
+exponential comonad \cite[Def.~21, p.~140]{Mellies2009}; as Melli\`es
+notes, a cartesian $\mathbf M$, not necessarily cartesian closed,
+suffices for soundness \cite[p.~163]{Mellies2009}.
 
 At an interface $R$, ${!R} = (\{\sy b\}, \symm(R))$, as
 $\widehat{\mathrm{id}_R} = \pk_R(\dec(R)) = \symm(R)$. On the codes of size
@@ -915,14 +916,14 @@ the comonads $JQN$ with $Q$ preserving finite products.
 \end{theorem}
 % status: by hand, proof in the paper; (1) uses the passage from a
 % linear--non-linear adjunction to a linear exponential comonad (cited:
-% Benton 1994, Mellies 2009 pp. 140 and 163)
+% Benton 1994, Mellies 2009 Def. 21, p. 140)
 
 In~(1), the co-Kleisli category of $Q$ is cartesian, $J$ composed with the
 left adjoint $X \mapsto QX$ of its co-Kleisli adjunction is strong
 monoidal, and composing that adjunction with $J \dashv N$ gives a
 linear--non-linear adjunction whose comonad is $JQN$, as for
-Theorem~\ref{thm:exponential}(2) \cite{Benton1994}, \cite[pp.~140
-and~163]{Mellies2009}. For~(2), the coalgebras of $L$ that are retracts of
+Theorem~\ref{thm:exponential}(2) \cite{Benton1994}, \cite[Def.~21,
+p.~140]{Mellies2009}. For~(2), the coalgebras of $L$ that are retracts of
 cofree ones and whose comonoids lie in $\mathbf{M}$ form a category whose
 morphisms have one output, by Proposition~\ref{prop:relative-cofree}(1);
 it maps to $\Kar(\Kc)$, and this functor has a right adjoint, as every
@@ -1650,7 +1651,10 @@ Morgan laws, with $({!C})^* = {?(C^*)}$, and a sequent is the par of its
 formulas. Fix a kind and a lift. An interpretation assigns a type to each
 atom, as in Definition~\ref{def:uniform}; each occurrence of $!$ or $?$
 gets its own packed symbol, a formula ${!C}$ stands for ${!A}$ and ${?C}$
-for ${?A}$, where $A$ is the type of $C$, over $\Kar(\Prog)$. The object
+for ${?A}$, where $A$ is the type of $C$, over $\Kar(\Prog)$; the type at
+an occurrence is the image of ${!A}$ under the renaming of packed
+symbols, and a cut first renames those of the cut formula in one premise
+to those in the other. The object
 of a formula does not depend on the interpretation, and a \emph{uniform
 point} of a sequent is a series on its object that is a point of its type
 in every interpretation.
@@ -1753,7 +1757,7 @@ Is every uniform point the series of a proof? No. Except where the
 theorem names one lift, each of its parts holds for every lift.
 
 \begin{theorem}[No slack lift characterises MELL or its intuitionistic fragment]\label{thm:no-lift}
-\leavevmode
+Over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}:
 \begin{enumerate}
 \item Fix a kind, a lift, and a focus that accepts some scalar. Every
   accepted scalar is a uniform point of $\vdash {?\alpha}$, which has no
@@ -3591,560 +3595,6 @@ the point quotient. A repair would need a packing outside this class, such
 as one that binds the clauses of a point together, or a new tensor of
 points.
 
-% ---------------------------------------------------------------------------
-\subsection{Products and cofree comonoids after exponentiation}\label{copying:configurations}
-% ---------------------------------------------------------------------------
-
-Both obstructions of this section come from one feature of execution. It
-keeps the connected interactions only, so a clause without literals on
-the executed interface survives every composition
-(Lemma~\ref{lem:surviving}): the empty series is the identity of $I$, not
-a zero morphism, and the proofs of Propositions~\ref{prop:no-products},
-\ref{prop:not-cofree} and~\ref{prop:no-cofree} rest on this.
-Proposition~\ref{prop:no-quotient-products} rules out the quotients of
-$\Prog$. It says nothing about another composition of the same series,
-nor about new objects, and both are needed: composing the configurations
-of two series whole, connected or not, turns execution into its
-exponential, and after splitting idempotents the products and the cofree
-comonoids appear. In this subsection $\circ$ is the composition of the
-category $\Cfg$ below, or of its Karoubi envelope, and a composite in
-$\Prog$ is written as the execution $(f + g)_S$ that defines it.
-
-For a configuration $K$ and a set of symbols $S$, a \emph{matching} on
-$S$ of a fixed list of $K$ is a set of pairwise disjoint pairs on $S$ of
-its positions (Definition~\ref{def:execution}). It is \emph{complete}
-when every position of a literal on $S$ lies in one of its pairs, and
-\emph{solvable} when the equations of its pairs have a unifier; then
-$\ctr{K}{M}$ is the contraction of $K$ along $M$, the configuration of the
-other positions under a principal unifier (\compII, Definition ``Pairs,
-matchings and contraction''). For a series $Z$, let
-\begin{leftdisplay}
-\E_S[Z] := \textstyle\sum_K Z(K) \sum_M \ctr{K}{M},
-\end{leftdisplay}
-summed over the configurations $K$ and the complete solvable matchings $M$
-on $S$ of a fixed list of each. Another list permutes the matchings, and
-another principal unifier gives a variant, so $\E_S[Z]$ is a well-defined
-series. On a single configuration it is the expectation of
-Definition~\ref{def:execution}: by \compII's Proposition ``Matching
-identity'', $e^{\D_S} K$ is the sum of the $\ctr{K}{M}$ over the solvable
-matchings, and $\cp_S$ keeps the complete ones. With the product of
-series of Section~\ref{copying:lifts}, the \emph{exponential} of a series
-$\sigma$ is
-\begin{leftdisplay}
-e^{\sigma} := \textstyle\sum_{k \ge 0} \frac{1}{k!} \, \sigma^k, \qquad
-  \sigma^0 := \emptyconf.
-\end{leftdisplay}
-For an interface $R$, let $w_R := \sum_{\sy a \in R} [\sy a^{\mp}(y), \sy
-a'^{\pm}(y)]$, where $\pm$ is the sign of $\sy a$, be the sum of its
-wires, its identity in $\Prog$ (Theorem~\ref{thm:prog}).
-
-\begin{definition}[Composing configurations whole]\label{copying:def-cfg}
-The category $\Cfg$ has the interfaces as objects and the morphisms of
-$\Prog$, $\Cfg(R, S) := \Prog(R, S)$, with
-\begin{leftdisplay}
-&Z' \circ Z := \E_S[Z \cdot Z'] \qquad (Z \colon R \to S,\ Z' \colon S
-  \to Q),\\
-&\mathrm{id}_R := e^{w_R}, \qquad Z \otimes Z' := Z \cdot Z'.
-\end{leftdisplay}
-The \emph{exponential} sends a morphism $f$ of $\Prog$ to the morphism
-$e^f$ of $\Cfg$.
-\end{definition}
-
-A configuration of $Z \cdot Z'$ is a product $K K'$ of a configuration of
-$Z$ and one of $Z'$, and each complete solvable matching on $S$ of $K K'$
-contributes its residual with the weight $Z(K) \, Z'(K')$. Execution takes
-any number of instances of the clauses and keeps the accepted
-interactions, which are connected; composition in $\Cfg$ takes one
-configuration of each side and keeps every complete solvable matching,
-connected or not. For a family $m = (m_{\sy a})_{\sy a \in R}$ of natural
-numbers, let $W^m$ be the product of $m_{\sy a}$ wires of each symbol $\sy
-a$ of $R$, and $m! := \prod_{\sy a} m_{\sy a}!$; then $\mathrm{id}_R =
-\sum_m W^m / m!$ by the multinomial theorem. Execution and composition in
-$\Cfg$ are related by the exponential.
-
-\begin{lemma}[The exponential formula at $1$]\label{copying:lem-exp-formula}
-For every series $\sigma$ and every set of symbols $S$,
-\begin{leftdisplay}
-\E_S\bigl[e^{\sigma}\bigr] = e^{\sigma_S}.
-\end{leftdisplay}
-\end{lemma}
-% status: by hand, proof in the paper
-
-For graded series, Definition~\ref{def:execution} defines execution by
-this identity; at $1$ it is a lemma, for series with any clauses and
-weights. A term of $e^\sigma$ is a list of $k$ clauses of $\sigma$, with
-the weight $1/k!$ times the product of their weights, and a complete
-solvable matching on $S$ of the product of the list is an interaction of
-the programme of the clauses of $\sigma$, complete and solvable but not
-necessarily connected. The permutations of the list act on these pairs,
-with the automorphisms of the interaction as the stabiliser, so each class
-$[\Gamma]$ receives $w(\Gamma) / |\Aut\Gamma|$, as in execution. Its
-connected components are accepted interactions, and its automorphisms
-permute the isomorphic components and act inside each, so summing over
-the finite families of classes of accepted interactions gives the
-exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
-
-\begin{theorem}[Configurations form a compact closed category]\label{copying:thm-cfg}
-\leavevmode
-\begin{enumerate}
-\item $\Cfg$ is a compact closed category, with the tensor product $R
-  \otimes S$ on objects, the unit $I$ and the duals $R^*$, and with the
-  exponentials of the structure maps of $\Prog$ as its structure maps.
-\item Its hom-sets are closed under all sums, also infinite ones, and
-  under multiplication by numbers in $[0, \infty]$, and composition and
-  the tensor product preserve them in each argument. So $\zs$ is a zero
-  morphism, $Z \circ \zs = \zs = \zs \circ Z$. The scalars of $\Cfg$ are
-  those of $\Prog$, and they compose by the product: $s' \circ s = s \cdot
-  s'$, with $\mathrm{id}_I = \emptyconf$.
-\item The exponential is a strict symmetric monoidal functor from $\Prog$
-  to $\Cfg$, the identity on objects: for morphisms $f \colon R \to S$, $g
-  \colon S \to Q$ and $h$ of $\Prog$,
-  \begin{leftdisplay}
-  e^{(f + g)_S} = e^g \circ e^f, \qquad e^{w_R} = \mathrm{id}_R, \qquad
-    e^{f + h} = e^f \otimes e^h.
-  \end{leftdisplay}
-\item The exponential is injective on the morphisms with finite weights,
-  and on the morphisms with one output. It is not faithful: for the points
-  $f := \infty \, [\sy a^+]$ and $f' := f + [\sy a^+, \sy a^+]$ of $\{\sy
-  a\}$, with the sign $+$, $e^f = e^{f'}$.
-\end{enumerate}
-\end{theorem}
-% status: by hand, proof in the paper
-
-The identity law is proved as in $\Prog$. A configuration
-with $k_{\sy a}$ literals on each symbol $\sy a$ of $S$ meets $W^m$ in a
-complete matching only for $m = k$, in the $k!$ bijections between its
-literals and the wires, each of weight $1/k!$, and each leaves the
-configuration relabelled; one sign per symbol forbids every other link.
-Associativity holds because a complete matching on $S \cup Q$ splits into
-its parts on $S$ and on $Q$, and contraction can be staged (\compII, Fact
-``What contraction does''(3) and~(4)). Part~(3) is
-Lemma~\ref{copying:lem-exp-formula} for $\sigma = f + g$, as $e^{f + g} =
-e^f \cdot e^g$. So composition in $\Prog$ is the logarithm of composition
-in $\Cfg$ on the exponentials, as execution is the logarithm of the
-expectation in Definition~\ref{def:execution}: when $(f + g)_S$ has finite
-weights, which by the proof of~(4) holds exactly when $e^g \circ e^f$ has,
-it is the only series with finite weights whose exponential is $e^g \circ
-e^f$, as the exponential is injective on finite weights by~(4). Finite
-weights of $f$ and $g$ do not suffice: the dimension of $\{\sy a\}$ is
-composed of wires of weight $1$ and is $\infty \cdot \emptyconf$
-(Example~\ref{rem:dimension}). The structure maps of $\Cfg$ satisfy the
-coherence and zigzag equations because those of $\Prog$ do, and they
-relabel, as wires do. The exponential sends the weight $\infty$ at $[\sy a^+]$ to the weight
-$\infty$ at every $[\sy a^+]^n$ with $n \ge 1$, which absorbs the clause
-$[\sy a^+, \sy a^+]$; on finite weights, $e^f$ determines $f$ by induction
-on the number of expressions, and on morphisms with one output, composing
-with the wires keeps the configurations with exactly one literal on the
-target, which are those of $f$ (Appendix~\ref{copying:app-cfg}).
-
-Which objects could carry a product? In a category whose hom-sets are
-commutative monoids, with composition additive in each argument, a
-product of two objects is also a coproduct: with the injections $\iota_1
-:= (\mathrm{id}, 0)$ and $\iota_2 := (0, \mathrm{id})$, paired into the
-product, it satisfies $\iota_1 \circ \pi_1 + \iota_2 \circ \pi_2 =
-\mathrm{id}$, and it is a \emph{biproduct}. Biproducts can be counted. A
-\emph{unit summand} of an object $X$ of $\Cfg$, or of its Karoubi envelope
-$\Kar(\Cfg)$ (Section~\ref{copying:products}), is an idempotent $e = u
-\circ x$ for a point $u$ and a test $x$ of $X$ with $x \circ u =
-\mathrm{id}_I$. Let $\nu(X)$ be the supremum of the numbers $k$ for which
-\begin{leftdisplay}
-\mathrm{id}_X = e_1 + \dots + e_k + e'
-\end{leftdisplay}
-with unit summands $e_1, \dots, e_k$ and an idempotent $e'$, any two of
-these $k + 1$ idempotents composing to $\zs$. Isomorphic objects have the
-same $\nu$, and a biproduct of $X$ and $Y$ has at least $\nu(X) + \nu(Y)$
-(Appendix~\ref{copying:app-cfg-products}).
-
-\begin{proposition}[No products of interfaces]\label{copying:prop-cfg-products}
-\leavevmode
-\begin{enumerate}
-\item $\nu(R) = 1$ for every interface $R$. So $\Cfg$ has no terminal and
-  no initial object, and no two interfaces have a product or a coproduct
-  in $\Cfg$.
-\item The exponentials form a subcategory of $\Cfg$, isomorphic to the
-  quotient of $\Prog$ by the congruence $f \sim f'$ when $e^f = e^{f'}$.
-  This congruence keeps the verdicts of $\Fe$ and $\FGoI$ on scalars, so
-  Proposition~\ref{prop:no-quotient-products} applies to it.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-Every hom-set contains $\zs$ and $\emptyconf$, so no object is terminal
-or initial. Composing two sums of the configurations $W^m/m!$ multiplies
-their coefficients, so a unit summand $e$ below $\mathrm{id}_R$ is such a
-sum with coefficients $0$ or $1$; and $e = u \circ x = x \cdot u$ has no
-wire, as its two factors share no variable. So $e = \emptyconf$, and two
-unit summands below $\mathrm{id}_R$ do not compose to $\zs$. For~(2),
-$e^s(\emptyconf) = e^{s(\emptyconf)}$ for a scalar $s$, and $e^s =
-e^{\emptyconf}$ only for $s = \emptyconf$, by Theorem~\ref{copying:thm-cfg}(4)
-(Appendix~\ref{copying:app-cfg-products}). So $\Cfg$ could have products
-only through morphisms that are no exponentials, such as $\zs$, which is
-none, as every exponential has the weight at least $1$ at $\emptyconf$;
-by~(1), these morphisms do not suffice.
-
-Splitting idempotents adds the missing objects. The Karoubi envelope
-$\Kar(\Cfg)$ is built as in Section~\ref{copying:products}. Its unit is
-$(I, \emptyconf)$, as $\mathrm{id}_I = \emptyconf$, so a point of $(R,
-\varphi)$ is a point $u$ of $R$ with $\varphi \circ u = u$, and a test a
-test $x$ with $x \circ \varphi = x$. It is compact closed, with $(R,
-\varphi) \otimes (S, \psi) := (R \otimes S, \varphi \cdot \psi)$ and $(R,
-\varphi)^* := (R^*, \varphi)$, as $\Kar(\Prog)$ is in
-Lemma~\ref{lem:karoubi}(1): the Karoubi envelope of a compact closed
-category is compact closed. Its hom-sets are closed under the sums and
-multiples of Theorem~\ref{copying:thm-cfg}(2). Let $\sy t$ be a symbol
-outside the interfaces at hand, with the sign $+$, and $c_0 = \nil$ and
-$c_1 = (\nil, \nil)$ the terms of Section~\ref{sec:observation}, which
-have no variables and do not unify.
-
-\begin{theorem}[Biproducts after splitting]\label{copying:thm-biproducts}
-\leavevmode
-\begin{enumerate}
-\item $(I, \zs)$ is a zero object of $\Kar(\Cfg)$: every object has
-  exactly one morphism to it and one from it, $\zs$.
-\item For objects $\Psi = (R, \varphi)$ and $\Phi = (S, \psi)$, let
-  \begin{leftdisplay}
-  &\iota_1 := \varphi \cdot [\sy t^+(c_0)], \qquad \iota_2 := \psi \cdot
-    [\sy t^+(c_1)],\\
-  &\pi_1 := \varphi \cdot [\sy t^-(c_0)], \qquad \pi_2 := \psi \cdot [\sy
-    t^-(c_1)],\\
-  &\Psi \oplus \Phi := \bigl(R \otimes S \otimes \{\sy t\},\ \iota_1
-    \circ \pi_1 + \iota_2 \circ \pi_2\bigr),
-  \end{leftdisplay}
-  where $\iota_1 \colon \Psi \to \Psi \oplus \Phi$ and $\pi_1 \colon \Psi
-  \oplus \Phi \to \Psi$ pass through the copy of $R$ in $R \otimes S
-  \otimes \{\sy t\}$, and likewise $\iota_2$ and $\pi_2$. Then $\pi_j \circ
-  \iota_k$ is the identity for $j = k$ and $\zs$ for $j \ne k$, and $\Psi
-  \oplus \Phi$, with these injections and projections, is a biproduct of
-  $\Psi$ and $\Phi$.
-\end{enumerate}
-So $\Kar(\Cfg)$ has finite biproducts.
-\end{theorem}
-% status: by hand, proof in the paper
-
-Only $\sy t$ distinguishes the two sides: a complete matching of $\iota_k
-\cdot \pi_j$ links $\sy t^+(c_{k - 1})$ to $\sy t^-(c_{j - 1})$, whose
-equation has a unifier only for $j = k$, and then what remains is
-$\varphi \circ \varphi = \varphi$ or $\psi \circ \psi = \psi$
-(Appendix~\ref{copying:app-biproducts}). Both changes are needed:
-$\Kar(\Prog)$ has no products, as $\mathrm{id}_I = \zs$ is no zero
-morphism there (Proposition~\ref{prop:no-products}), and $\Cfg$ has none
-of interfaces (Proposition~\ref{copying:prop-cfg-products}). In
-$\Kar(\Cfg)$ itself, products and coproducts coincide, as in every
-category with biproducts, and so do the tensor and the par, as in every
-compact closed category. The two additive connectives separate on types.
-
-As for $\Kar(\Prog)$ in Lemma~\ref{lem:karoubi}(2), the definitions of
-foci, polars and closure (Section~\ref{sec:observation}), and of types and
-their maps (Definition~\ref{def:types}), apply to the objects of
-$\Kar(\Cfg)$, with these points and tests, and with a focus a predicate on
-the scalars of $\Cfg$; they use only composition, and
-Lemmas~\ref{lem:polars} and~\ref{lem:transfer} hold with the same
-proofs. A point $w$ of $\Psi
-\oplus \Phi$ is $\iota_1 \circ \pi_1 \circ w + \iota_2 \circ \pi_2 \circ
-w$, so the points of $\Psi \oplus \Phi$ are the pairs of points of $\Psi$
-and of $\Phi$, and likewise for tests. For predicates $U$ on the points of
-$\Psi$, $V$ on those of $\Phi$, and $X$ and $Y$ on their tests, let $U
-\times V$ be satisfied by the points $w$ with $U(\pi_1 \circ w)$ and
-$V(\pi_2 \circ w)$, and $X \times Y$ by the tests $z$ with $X(z \circ
-\iota_1)$ and $Y(z \circ \iota_2)$; let $\iota_1 \circ U$ be satisfied by
-the points $\iota_1 \circ u$ with $U(u)$, and $X \circ \pi_1$ by the
-tests $x \circ \pi_1$ with $X(x)$.
-
-\begin{proposition}[Distinct additives]\label{copying:prop-additives}
-Fix a focus $\foc$ on the scalars of $\Cfg$. For types $A = (\Psi, U, X)$
-and $B = (\Phi, V, Y)$ on objects of $\Kar(\Cfg)$, let
-\begin{leftdisplay}
-&A \with B := \bigl(\Psi \oplus \Phi,\ U \times V,\ (X \circ \pi_1) \orp
-  (Y \circ \pi_2)\bigr),\\
-&A \oplus B := \bigl(\Psi \oplus \Phi,\ (\iota_1 \circ U) \orp (\iota_2
-  \circ V),\ X \times Y\bigr)
-\end{leftdisplay}
-for \slack\ types, and replace the predicate built with ``or'' by its
-closure for \intv\ and \tgt\ types.
-\begin{enumerate}
-\item In each of the three kinds, $A \with B$ is a product of $A$ and $B$,
-  with the projections $\pi_1$ and $\pi_2$, and $A \oplus B$ is a
-  coproduct, with the injections $\iota_1$ and $\iota_2$.
-\item For \tgt\ types, the points of $A \oplus B$ are the points $w$ of
-  $\Psi \oplus \Phi$ with $\foc(x \circ \pi_1 \circ w + y \circ \pi_2
-  \circ w)$ for every test $x$ of $A$ and $y$ of $B$. So $A \with B = A
-  \oplus B$ for all \tgt\ types $A$ and $B$ exactly when $\foc$ accepts
-  $\zs$, and accepts $s + s'$ whenever it accepts $s$ and $s'$. If $\foc$
-  rejects $\zs$, then $A \with B \ne A \oplus B$ whenever $A$ has a point
-  and $B$ a test.
-\item At the focus $\eqto{\emptyconf}$, the type $\unitp := ((I,
-  \emptyconf), \pol(\foc), \foc)$, read as in
-  Definition~\ref{def:tensors}, is $((I, \emptyconf), \eqto{\emptyconf},
-  \eqto{\emptyconf})$, and it is \tgt.
-  The only point of $\unitp \with \unitp$ is $[\sy t^+(c_0)] + [\sy
-  t^+(c_1)]$, and the points of $\unitp \oplus \unitp$ are the series
-  $\lambda \, [\sy t^+(c_0)] + (1 - \lambda) \, [\sy t^+(c_1)]$ with
-  $\lambda \in [0, 1]$.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-The pairing of maps $f \colon C \to A$ and $g \colon C \to B$ is $\iota_1
-\circ f + \iota_2 \circ g$, and the copairing of $f \colon A \to C$ and $g
-\colon B \to C$ is $f \circ \pi_1 + g \circ \pi_2$; transfer extends their
-conditions from the predicates built with ``or'' to their closures. A test
-$z = x \circ \pi_1 + y \circ \pi_2$ meets a point $w$ in $x \circ \pi_1
-\circ w + y \circ \pi_2 \circ w$. When $\foc$ accepts $\zs$, the test
-$\zs$ belongs to every \tgt\ type, and with $y = \zs$ the condition
-of~(2) gives back the points of $A$; when $\foc$ is also closed under
-sums, the pairs of points pass every such sum. When $\foc$ rejects $\zs$,
-the point $\iota_1 \circ u$ of $A \oplus B$ has the component $\zs$ in
-$B$, which no point of a type with a test has. At $\eqto{\emptyconf}$ the
-only test of $\unitp$ is $\emptyconf$, and two scalars $s_1$ and $s_2$
-with $s_1 + s_2 = \emptyconf$ are $\lambda \emptyconf$ and $(1 - \lambda)
-\emptyconf$ (Appendix~\ref{copying:app-additives}).
-
-Which foci of this paper does this concern? Those of
-Table~\ref{observation:table} carry over along the exponential.
-
-\begin{remark}[The foci along the exponential]\label{copying:rem-foci}
-For each of the eight foci $\foc$ of Table~\ref{observation:table}, the
-focus $\tilde\foc$ of Table~\ref{copying:table-foci} accepts $e^s$ exactly
-when $\foc$ accepts $s$. The augmentation is multiplicative,
-$\aug(\sigma \cdot \sigma') = \aug(\sigma) \, \aug(\sigma')$, so
-$\aug(e^s) = e^{\aug(s)}$; the weight of $\emptyconf$ in $s^k$ is
-$s(\emptyconf)^k$, so $e^s(\emptyconf) = e^{s(\emptyconf)}$; and $e^s(E)
-\ge s(E)$ for every configuration $E$, so $e^s$ is a multiple of
-$\emptyconf$ only if $s$ is. These facts give the rows of $\Fone$,
-$\Ffin$, $\FGoI$ and $\Fset$, and the other rows follow from
-Theorem~\ref{copying:thm-cfg}(4), as an exponential with finite weights
-determines its exponent, and $e^s$ has finite weights only if $s$ has.
-So, for a point $u$ and a test $x$ of an
-interface $R$, $\foc((u + x)_R)$ holds exactly when $\tilde\foc(e^x \circ
-e^u)$ does, as $e^x \circ e^u = e^{(u + x)_R}$; and the exponential
-carries a \slack\ type $(R, U, X)$ at $\foc$ to the \slack\ type $(R,
-e^U, e^X)$ at $\tilde\foc$, where $e^U$ is satisfied by the $e^u$ with
-$U(u)$, and the maps of the one to maps of the other. Every $\tilde\foc$
-but $\widetilde{\Ffin}$ rejects $\zs$, so there the additives of \tgt\ types
-need not coincide: $A \with B \ne A \oplus B$ whenever $A$ has a point and
-$B$ a test (Proposition~\ref{copying:prop-additives}(2)); $\widetilde{\Ffin}$
-accepts $\zs$ and the sums of accepted scalars, and there $A \with B = A
-\oplus B$. The exponential does not keep tightness: at $\Fe$, $\mathrm{G}(R) =
-(R, \true, \false)$ is \tgt\ over $\Prog$ (Theorem~\ref{thm:adjoints}(1)),
-while its image, with the points $e^u$ and no test, is not \tgt\ at
-$\widetilde{\Fe}$, as the polar of its tests is satisfied by every point of $R$
-in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
-\end{remark}
-% status: by hand, proof in the paper
-
-\begin{table}[ht]
-\centering
-\begin{tabular}{@{}ll@{}}
-\toprule
-focus $\foc$ & $\tilde\foc$ accepts $Z$ when\\
-\midrule
-$\Fe$ & $Z = e^{\emptyconf}$\\
-$\Fone$ & $\aug(Z) = \sum_{k \ge 0} 1/k!$\\
-$\Ffin$ & $\aug(Z) < \infty$\\
-$\FGoI$ & $1 < Z(\emptyconf) < \infty$\\
-$\Fset$ & $Z = \lambda \emptyconf$, $\lambda \in (1, \infty]$\\
-$\foc_+$ & $Z = e^{n \emptyconf}$, $n \ge 1$, or $Z = e^{[\nil]}$\\
-$\Fpow$ & $Z = e^{2^n \emptyconf}$, $n \ge 0$\\
-$\Frec$ & $Z = e^{K + \rec(K)}$, $K$ record-free\\
-\bottomrule
-\end{tabular}
-\caption{Foci on the scalars of $\Cfg$: $\tilde\foc$ accepts the
-exponential $e^s$ of a scalar $s$ exactly when the focus $\foc$ of
-Table~\ref{observation:table} accepts $s$
-(Remark~\ref{copying:rem-foci}); $n$ is an integer, and $K$ a
-configuration without literals. Some of these foci
-also accept scalars that are not exponentials, $\zs$ for
-$\widetilde{\Ffin}$ among them.}
-\label{copying:table-foci}
-\end{table}
-
-Cofree comonoids appear too. The diagonal $\Delta_R := w_R' + w_R''$ of
-an interface $R$ in $\Kc$, the sum of its wires to two relabelled copies,
-which is $\Delta$ for $R = \{\sy a\}$, makes $(R, \zs, \Delta_R)$ a
-commutative comonoid (Lemma~\ref{lem:cartesian}), and the exponential
-carries it to the commutative comonoid $(R, \emptyconf, e^{\Delta_R})$ of
-$\Cfg$, as it is strict symmetric monoidal. Composing with its counit
-$\emptyconf = e^{\zs}$ keeps the configurations without literals on $R$.
-For $n \ge 0$ and relabelled copies $R^{(1)}, \dots, R^{(n)}$ of $R$, let
-$\Delta_R^{(n)}$ be the sum of the wires of $R$ to the $n$ copies, and
-$\mu_R^{(n)} \colon R^{(1)} \otimes \dots \otimes R^{(n)} \to R$ the
-product of the identities of the copies, each read as a morphism to $R$;
-for $n = 0$, $e^{\Delta_R^{(0)}} = e^{\zs}$ and $\mu_R^{(0)}$ are
-$\emptyconf$. Composing with $e^{\Delta_R^{(n)}}$
-sends a configuration to the sum of its relabellings that send each
-literal on $R$ to one of the copies, in all ways, and composing with
-$\mu_R^{(n)}$ relabels the copies back to $R$. Let $\chi_n := w_R^n / n!$,
-the part of $\mathrm{id}_R$ with $n$ wires; composing with $\chi_n$ keeps
-the configurations with exactly $n$ literals on $R$, so $\chi_1$ is an
-idempotent, and the morphisms into $(R, \chi_1)$ are those with exactly
-one literal on $R$ in each configuration. For a commutative comonoid
-$(\Phi, \omega, \delta)$ let $\delta^{(0)} := \omega$ and $\delta^{(n +
-1)} := (\delta^{(n)} \otimes \mathrm{id}_\Phi) \circ \delta$. With the
-codes of Definition~\ref{def:bundles}, for $R = \{\sy a_1, \dots, \sy
-a_k\}$ with the signs $\pm_1, \dots, \pm_k$, let
-\begin{leftdisplay}
-&\enc(R) := \textstyle\sum_n \bigl[\sy a_i^{\mp_i}(y_{ij}) : i \le k,\ j
-  \le n_i,\ \sy b^+(c_n(y))\bigr] \colon R \to \{\sy b\},\\
-&\adec(R) := \textstyle\sum_n \frac{1}{|G_n|} \bigl[\sy b^-(c_n(y)),\
-  \sy a_i^{\pm_i}(y_{ij}) : i \le k,\ j \le n_i\bigr] \colon \{\sy b\}
-  \to R,
-\end{leftdisplay}
-summed over all size lists: the \emph{encoder} and the \emph{averaged
-decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
-
-\begin{theorem}[A Lafont category]\label{copying:thm-lafont}
-\leavevmode
-\begin{enumerate}
-\item For every interface $R$, the comonoid $(R, \emptyconf,
-  e^{\Delta_R})$, with the morphism $\chi_1 \colon R \to (R, \chi_1)$, is
-  a cofree commutative comonoid on $(R, \chi_1)$ in $\Kar(\Cfg)$: for
-  every commutative comonoid $(\Phi, \omega, \delta)$ of $\Kar(\Cfg)$ and
-  every morphism $f \colon \Phi \to (R, \chi_1)$, the only morphism of
-  comonoids $g \colon (\Phi, \omega, \delta) \to (R, \emptyconf,
-  e^{\Delta_R})$ with $\chi_1 \circ g = f$ is
-  \begin{leftdisplay}
-  f^\sharp := \textstyle\sum_{n \ge 0} \frac{1}{n!} \, \mu_R^{(n)} \circ
-    f^{\otimes n} \circ \delta^{(n)}.
-  \end{leftdisplay}
-  For $(\Phi, \omega, \delta) = (Q, \emptyconf, e^{\Delta_Q})$,
-  $f^\sharp = e^f$; so the morphisms of comonoids from $(Q, \emptyconf,
-  e^{\Delta_Q})$ to $(R, \emptyconf, e^{\Delta_R})$ are the exponentials
-  of the morphisms $Q \to R$ of $\Prog$ with one output.
-\item For every interface $R$, $\adec(R) \circ \enc(R) = \mathrm{id}_R$
-  and $\enc(R) \circ \adec(R) = \symm(R)$. So every object $(R, \varphi)$
-  of $\Kar(\Cfg)$ is a retract of $(\{\sy b\}, \chi_1)$.
-\item In a symmetric monoidal category in which idempotents split, a
-  retract of an object with a cofree commutative comonoid has one. So
-  every object of $\Kar(\Cfg)$ has a cofree commutative comonoid, and
-  $\Kar(\Cfg)$ is a Lafont category.
-\item The cofree commutative comonoid on an interface $R$, with the
-  morphism $\adec(R)$ to $R$, is
-  \begin{leftdisplay}
-  \bigl((\{\sy b\}, e^{\symm(R)}),\ \emptyconf,\ e^{\dup}\bigr),
-  \end{leftdisplay}
-  the image under the exponential of the comonoid $({!R}, \weak, \dup)$
-  of Theorem~\ref{thm:exponential}, with $\adec(R)$ in place of $\der =
-  \dec(R)$.
-\end{enumerate}
-\end{theorem}
-% status: by hand, proof in the paper
-
-The proof of~(1) computes with copies (Appendix~\ref{copying:app-lafont}).
-The configurations of the term $n$ of $f^\sharp$ have exactly $n$
-literals on $R$, so only the term $n = 1$ survives $\chi_1$, which gives
-$\chi_1 \circ f^\sharp = f$, and only the term $n = 0$ survives the
-counit, which gives the counit law. Merging $n$ copies and splitting again
-distributes the $n$ literals on $R$ among the two new copies in all $2^n$
-ways, which makes $f^\sharp$ respect the comultiplications, as
-$\binom{n}{j} / n! = 1 / \bigl(j! \, (n - j)!\bigr)$. For uniqueness, a
-morphism of comonoids
-$g$ satisfies $e^{\Delta_R^{(n)}} \circ g = g^{\otimes n} \circ
-\delta^{(n)}$, and merging the copies after keeping one literal on each
-gives $n!$ times the part of $g$ with $n$ literals on $R$. In~(2), a
-clause of $\enc(R)$ meets in $\adec(R)$ only the clause of its size list
-$n$, in one way, and leaves the product of its wires with the weight
-$1/|G_n| = 1/n!$, as in $\mathrm{id}_R$; composed the other way round,
-the two clauses meet in the $|G_n|$ bijections between their literals on
-$R$, and these give the symmetriser. For~(3),
-the retract is split out of the cofree comonoid by the idempotent that
-the universal property gives, and~(4) is that construction for the
-retract of~(2), with the idempotent $\symm(R)^\sharp = e^{\symm(R)}$.
-
-So the obstruction of Section~\ref{copying:cofree} is gone after
-exponentiation. In $\Prog$ and $\Kar(\Prog)$ no commutative comonoid is
-cofree (Proposition~\ref{prop:no-cofree}), as a composite keeps every
-clause without literals on the executed interface
-(Lemma~\ref{lem:surviving}(1)), and neither is a Lafont category; the
-exponential of Theorem~\ref{thm:exponential} is cofree only relative to
-the comonoids of $\Kar(\Kc)$ (Proposition~\ref{prop:relative-cofree}). In
-$\Cfg$, a configuration $E$ of $Z$ without literals on $S$ contributes $E
-\cdot Z'_0$ to $Z' \circ Z$, where $Z'_0$ is the part of $Z'$ without
-literals on $S$; so composing with $\chi_1$, which has no such part,
-removes it. In $\Kar(\Cfg)$ the image of the exponential of
-Theorem~\ref{thm:exponential}, with the averaged decoder, is cofree among
-all commutative comonoids. $\Cfg$ itself is not a Lafont category, again
-for lack of objects.
-
-\begin{proposition}[Not Lafont before splitting]\label{copying:prop-cfg-lafont}
-Let $R$ be an interface. Then $\nu$ is infinite on the object $(\{\sy
-b\}, e^{\symm(R)})$ of $\Kar(\Cfg)$. So no interface has a cofree
-commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
-\end{proposition}
-% status: by hand, proof in the paper
-
-The idempotent $e^{\symm(R)}$ is the sum of the pairwise orthogonal
-idempotents $\symm(R)^n/n!$, its parts with $n$ literals on each side, and
-each of them contains a unit summand, given by the ground code $\bar c$ of
-the size list $(0, \dots, 0)$: the point $[\sy b^+(\bar c)]^n / n!$ and
-the test $[\sy b^-(\bar c)]^n$. A cofree commutative comonoid on $R$
-within $\Cfg$ would be isomorphic, in $\Kar(\Cfg)$, to that of
-Theorem~\ref{copying:thm-lafont}(4): each universal property gives a
-morphism of comonoids to the other, through $(\{\sy b\}, \emptyconf,
-e^{\Delta_{\{\sy b\}}})$ for the first, a comonoid of $\Cfg$ of which the
-second is a retract, and uniqueness makes the two composites identities.
-But its carrier is an interface, and $\nu = 1$ there
-(Proposition~\ref{copying:prop-cfg-products} and
-Appendix~\ref{copying:app-cfg-lafont}).
-
-Are infinite weights needed? Composing wires of weight $1$ gives the
-scalar $\infty \cdot \emptyconf$ in $\Prog$
-(Example~\ref{rem:dimension}), and it does in $\Cfg$. Tasson and Walch
-build web models of linear logic with partial sums, in which a family of
-weights need not have a sum. In their sense \cite[Def.~2]{TassonWalch2026}, a \emph{partial
-commutative monoid} is a nonempty set $M$ with a partial sum on the
-countable families of its elements that satisfies two axioms: (Unary) every family
-$(x)$ of one element is summable, with the sum $x$; and (WPA) if a family
-$(x_a)_{a \in A}$ is summable and $\{A_i\}_{i \in I}$ is a partition of
-$A$, with $I$ countable, then each family $(x_a)_{a \in A_i}$ is summable,
-and the family of their sums is summable, with the same sum. Reindexing a
-family along a bijection keeps its sum \cite[Prop.~9]{TassonWalch2026}.
-
-\begin{proposition}[Infinite weights are forced]\label{copying:prop-infinite}
-\leavevmode
-\begin{enumerate}
-\item In $\Cfg$, $\dim R := \mathrm{cap}_R \circ \swap \circ
-  \mathrm{cup}_R = \infty \cdot \emptyconf$ for $R \ne I$. For $R = \{\sy
-  a\}$, the weight of $\emptyconf$ in it is the sum, over $n \ge 0$ and
-  the $(n!)^2$ complete matchings on $\{\sy a, \sy a'\}$ of $W^n W'^n$, of
-  the weights $1/(n!)^2$, where $W$ and $W'$ are the two wires of
-  Example~\ref{rem:dimension}.
-\item Let the weights lie instead in a partial commutative monoid $M$
-  that contains $[0, \infty)$, with the usual sums of its finite
-  families. If the family of these weights is summable in $M$, its sum
-  $s$ satisfies $s = 1 + s$, the sum in $M$ of the family $(1, s)$; so $s
-  \notin [0, \infty)$.
-\end{enumerate}
-\end{proposition}
-% status: by hand, proof in the paper
-
-\begin{proof}
-(1) The structure maps of $\Cfg$ are the exponentials of those of
-$\Prog$, so $\dim R$ is the exponential of the dimension of $R$ in
-$\Prog$ (Theorem~\ref{copying:thm-cfg}(3)), which is $\infty \cdot
-\emptyconf$ (Lemma~\ref{interfaces:lem-scalars}(5)); and $e^{\infty \cdot
-\emptyconf} = \infty \cdot \emptyconf$, as $\emptyconf^k = \emptyconf$.
-For $R = \{\sy a\}$, the dimension in $\Prog$ is $(W + W')_{\{\sy a, \sy
-a'\}}$ (Example~\ref{rem:dimension}), so $\dim R = \E_{\{\sy a, \sy
-a'\}}[e^W \cdot e^{W'}]$ by Lemma~\ref{copying:lem-exp-formula}. A
-configuration $W^n W'^m$ of $e^W \cdot e^{W'}$, of weight $1/(n! \, m!)$,
-has $n$ literals $\sy a^+$ and $m$ literals $\sy a^-$, and as many on $\sy
-a'$, so it has a complete matching only for $m = n$; then a complete
-matching is a bijection on each of the two symbols, $(n!)^2$ in all, and
-each is solvable, as its equations only identify variables, and leaves
-$\emptyconf$, with the weight $1/(n!)^2$. (2) Group the family by $n$.
-By (WPA), each group, of $(n!)^2$ terms $1/(n!)^2$, is summable, with the
-usual sum $1$, and the family $(1)_{n \ge 0}$ of these sums is summable,
-with the sum $s$. By (WPA) again, for the partition of $\{n \ge 0\}$ into
-$\{0\}$ and $\{n \ge 1\}$, and by (Unary), $s = 1 + s'$, where $s'$ is
-the sum of $(1)_{n \ge 1}$; reindexing along $n \mapsto n + 1$ gives $s'
-= s$. If $s$ were in $[0, \infty)$, the sum $1 + s$ would be the usual
-one, and $s = 1 + s$ would fail.
-\end{proof}
-
-So once the identities are exponentials of wires, and composition adds
-the weights of complete matchings, some weight must satisfy $s = 1 + s$,
-as $\infty$ does; partial sums of finite weights cannot replace it.
-
 \paragraph{What was learned.} A series with one output is copied by the
 sum of two wires and discarded by $\zs$; a clause without output survives
 discarding, and the outputs of a clause with several are distributed
@@ -4167,8 +3617,8 @@ sequents are characterised in \slack\ types. But at a focus that
 accepts some scalar, no lift of this exponential characterises
 MELL, in any kind, as every accepted scalar is a uniform point of $\vdash
 {?\alpha}$, and at the five foci none characterises MELL with the
-nullary mix rule. In \slack\ types none characterises MELL at $\Fe$
-even on a provable sequent, nor its intuitionistic fragment at any
+nullary mix rule. In \slack\ types over $\Kar(\Prog)$ none
+characterises MELL at $\Fe$ even on a provable sequent, nor its intuitionistic fragment at any
 focus: the points of ${!A}$
 are rigid, outcomes along packings are multiplicative, and tests must
 absorb what weakening and duplication pull back. In every kind and at
@@ -4190,16 +3640,5 @@ on points in every interpretation with a proof exactly when its selection
 has access, reaching its atoms through the boxes. For every lift, the
 point quotient characterises the sequents without mixed boxes, whose
 boxes never mix atoms with boxes. Every packing that keeps the two
-equations used gives an isomorphic exponential with the same lifts. Composing the
-configurations of two series whole, connected or not, gives a compact
-closed category $\Cfg$ on the same series, into which the exponential
-of series carries $\Prog$; there the empty series is a zero morphism.
-$\Cfg$ has no products of interfaces and is not a Lafont category, but
-its Karoubi envelope has finite biproducts, at every focus that rejects
-the empty series the additives of its \tgt\ types need not coincide, as
-$A \with B \ne A \oplus B$ whenever $A$ has a point and $B$ a test, and it is a
-Lafont category, in which the cofree commutative comonoid on an interface
-is the exponential of that of Theorem~\ref{thm:exponential}, with an
-averaged decoder. Infinite weights remain forced.
-Section~\ref{sec:limitations} places these results among related work
-and open problems.
+equations used gives an isomorphic exponential with the same lifts.
+Section~\ref{sec:configurations} changes the composition.

@@ -1,0 +1,2679 @@
+\subsection{Proofs for Section~\ref{sec:configurations}}\label{app:proofs-configurations}
+
+This subsection proves the results of Section~\ref{sec:configurations}
+whose proofs are not given there.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{copying:lem-exp-formula}}\label{copying:app-exp-formula}
+% ---------------------------------------------------------------------------
+
+Fix a list of each clause of $\sigma$. The term $\sigma^k / k!$ of
+$e^\sigma$ is the sum, over the lists $(E_1, \dots, E_k)$ of clauses of
+$\sigma$, of $\frac{1}{k!} \sigma(E_1) \cdots \sigma(E_k) \, E_1 \cdots
+E_k$, where the product concatenates the fixed lists, renamed apart. So
+\begin{leftdisplay}
+\E_S\bigl[e^\sigma\bigr] = \textstyle\sum_{k \ge 0} \frac{1}{k!}
+  \sum_{(E_1, \dots, E_k)} \sigma(E_1) \cdots \sigma(E_k) \sum_M
+  \ctr{(E_1 \cdots E_k)}{M},
+\end{leftdisplay}
+over the complete solvable matchings $M$ on $S$ of $E_1 \cdots E_k$.
+
+\emph{Pairs as interactions.} A pair $((E_1, \dots, E_k), M)$ is an
+interaction $\Gamma$ of the programme of the clauses of $\sigma$, in the
+sense of Definition~\ref{def:interaction} except that it need not be
+connected and may be empty: its instances are $1, \dots, k$, with the
+indices $E_1, \dots, E_k$; its occurrences are the positions of $E_1
+\cdots E_k$, whose variables are apart between instances; and its links
+are the pairs of $M$, which are on $S$. It is complete on $S$ and
+solvable, its weight is $w(\Gamma) = \sigma(E_1) \cdots \sigma(E_k)$, and
+its residual is $\ctr{(E_1 \cdots E_k)}{M}$. For $k = 0$ it is the empty
+interaction, with the weight $1$ and the residual $\emptyconf$.
+
+\emph{Orbits.} The permutations of $\{1, \dots, k\}$ act on the pairs
+with $k$ instances, permuting the list and carrying the matching along.
+An isomorphism of interactions is a bijection of their instances that
+keeps the indices and carries the links onto the links, positions
+included; so two pairs lie in one orbit exactly when their interactions
+are isomorphic, and the stabiliser of a pair is the automorphism group of
+its interaction. So the orbit of $\Gamma$ has $k! / |\Aut\Gamma|$
+elements, all with the same weight and, up to variants, the same
+residual, and
+\begin{leftdisplay}
+\E_S\bigl[e^\sigma\bigr] = \textstyle\sum_{[\Gamma]}
+  \frac{w(\Gamma)}{|\Aut\Gamma|} \, \res(\Gamma),
+\end{leftdisplay}
+over the classes of the complete solvable interactions on $S$, connected
+or not, the empty one included.
+
+\emph{Components.} The connected components of such an interaction are
+accepted interactions on $S$: each is connected, complete on $S$, and
+solvable, as its equations are among those of the whole. Conversely, a
+finite family of accepted interactions on $S$, side by side, is a
+complete solvable interaction on $S$, whose components they are. Their
+equations have disjoint sets of variables $V_c$, and the substitution
+$\theta$ that is a tidy principal unifier $\theta_c$ of the equations of
+the component $c$ on $V_c$ (Fact~\ref{fact:tidy}), for each $c$, and the
+identity elsewhere, is a principal unifier of the whole: a unifier
+$\theta'$ of all the equations is $\theta_c \theta'_c$ for each $c$, and
+with $\theta''$ equal to $\theta'_c$ on each $V_c$ and to $\theta'$
+elsewhere, $\theta' = \theta \theta''$, as $\theta_c$ maps $V_c$ to terms
+with variables in $V_c$. So the residual of the whole is the product of
+the residuals of its components. A class $[\Gamma]$ is thus given by the
+numbers $m_c$ of its components in each class $c$ of accepted
+interactions, finitely many of them nonzero, and
+\begin{leftdisplay}
+&w(\Gamma) = \textstyle\prod_c w(c)^{m_c}, \qquad \res(\Gamma) =
+  \prod_c \res(c)^{m_c},\\
+&|\Aut\Gamma| = \textstyle\prod_c |\Aut c|^{m_c} \, m_c!,
+\end{leftdisplay}
+as an automorphism permutes the components of each class among
+themselves, and carries each onto its image by one of $|\Aut c|$
+isomorphisms. With $x_c := (w(c)/|\Aut c|) \, \res(c)$ and $\tau :=
+\sum_c x_c$, which is $\sigma_S$ (Definition~\ref{def:at-one}),
+\begin{leftdisplay}
+\E_S\bigl[e^\sigma\bigr] = \textstyle\sum_{(m_c)} \prod_c
+  \frac{x_c^{m_c}}{m_c!} = \sum_{k \ge 0} \frac{\tau^k}{k!} =
+  e^{\sigma_S},
+\end{leftdisplay}
+since $\tau^k$ is the sum of the products $x_{c_1} \cdots x_{c_k}$ over
+the lists of $k$ classes, and a family $(m_c)$ with $\sum_c m_c = k$
+comes from $k! / \prod_c m_c!$ of them, the product of series being
+commutative. All terms lie in $[0, \infty]$, so the sums may be
+rearranged. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-cfg}}\label{copying:app-cfg}
+% ---------------------------------------------------------------------------
+
+Three facts on $\E_S$ are used throughout. For disjoint sets of symbols
+$S$ and $Q$ and series $F$ and $G$:
+\begin{leftdisplay}
+&\text{(E1)} && \E_S[F \cdot G] = F \cdot \E_S[G] \text{ when } F \text{
+  has no literal on } S,\\
+&\text{(E2)} && \E_S\bigl[\E_Q[F]\bigr] = \E_{S \cup Q}[F].
+\end{leftdisplay}
+Both sides of each keep all sums and multiples, so it suffices to prove
+them on configurations. For (E1), let $K$ have no literal on $S$. No pair
+on $S$ of $K L$ has a position in $K$, and completeness asks nothing of
+$K$, so the complete solvable matchings on $S$ of $K L$ are those of $L$,
+and $\ctr{(K L)}{M} = K \, (\ctr{L}{M})$ (\compII, Fact ``What
+contraction does''(2) and~(4)). For (E2), a matching $M$ on $S \cup Q$ of
+$K$ is the union of its pairs $M_Q$ on $Q$ and $M_S$ on $S$. By Fact
+``What contraction does''(3) of \compII, if $M_Q$ is solvable, then $M$
+is solvable exactly when $M_S$ is solvable in $\ctr{K}{M_Q}$, and then
+$\ctr{K}{M} = \ctr{(\ctr{K}{M_Q})}{M_S}$; and $M$ is complete exactly
+when $M_Q$ is complete on $Q$ and $M_S$ is complete on $S$ in
+$\ctr{K}{M_Q}$, whose positions are those of $K$ outside $M_Q$.
+Conversely, a pair on $S$ of $\ctr{K}{M_Q}$ is a pair on $S$ of $K$, as
+arguments that unify after a substitution unify. So $M \mapsto (M_Q,
+M_S)$ is a bijection from the complete solvable matchings on $S \cup Q$
+of $K$ onto the pairs of a complete solvable matching on $Q$ of $K$ and
+one on $S$ of its contraction, and both sides of (E2) sum the same
+residuals.
+
+The third fact computes composites with the identities. For an interface
+$S$, call a series $D = \sum_m d_m W^m / m!$ on $S^* \otimes S$, with
+$d_m \in [0, \infty]$, \emph{diagonal}; $\mathrm{id}_S$ is diagonal, with
+every $d_m = 1$. For a morphism $Z$ into $S$, let $Z_k$ be the part of
+$Z$ whose configurations have $k_{\sy a}$ literals on each symbol $\sy a$
+of $S$. Then
+\begin{leftdisplay}
+&\text{(E3)} && D \circ Z = \textstyle\sum_k d_k Z_k, \text{ relabelled to
+  the copy of } S,
+\end{leftdisplay}
+and likewise $Z \circ D = \sum_k d_k Z_k$ for a morphism $Z$ out of $S$,
+with $Z_k$ counting the literals on the source. Indeed, let $K$ be a
+configuration of $Z_k$. The literals of $K$ on $S$ have the signs of $S$,
+and those of a configuration $W^m$ on $S$ the opposite signs, so a pair on
+$S$ of $K W^m$ joins a literal of $K$ to a literal of a wire, and a
+complete matching is, for each symbol $\sy a$ of $S$, a bijection between
+the $k_{\sy a}$ literals of $K$ on $\sy a$ and the $m_{\sy a}$ wires of
+$\sy a$. It exists only for $m = k$, and then there are $k!$ of them. Each
+is solvable, as each equation $t \eqd y$ binds the variable $y$ of its
+own wire, which does not occur in $K$, and leaves $K$ with each literal
+$\sy a^\pm(t)$ on $S$ replaced by $\sy a'^{\pm}(t)$. So $K$ contributes
+$Z(K) \, d_k \, k!/k!$ times $K$ relabelled, infinite weights included.
+The same computation applies to the literals on the source. In
+particular, $\mathrm{id}_S \circ Z = Z$ and $Z \circ \mathrm{id}_S = Z$,
+and for diagonal $D$ and $D'$,
+\begin{leftdisplay}
+D' \circ D = \textstyle\sum_m d_m d'_m \, W^m / m!.
+\end{leftdisplay}
+
+\emph{Composition.} The residuals in $Z' \circ Z$ have no literal on $S$,
+by completeness, and their other literals are literals of $Z$ or of $Z'$
+under a substitution, with their symbols and signs; so $Z' \circ Z$ lies
+on $R^* \otimes Q$. With (E3), $\Cfg$ has identities.
+
+\emph{Associativity.} For $Z \colon R \to S$, $Z' \colon S \to Q$ and $Z''
+\colon Q \to Q'$, the series $Z$ has no literal on $Q$, and $Z''$ none on
+$S$. By (E1) and (E2),
+\begin{leftdisplay}
+(Z'' \circ Z') \circ Z &= \E_S\bigl[Z \cdot \E_Q[Z' Z'']\bigr] =
+  \E_{S \cup Q}[Z Z' Z'']\\
+&= \E_Q\bigl[\E_S[Z Z'] \cdot Z''\bigr] = Z'' \circ (Z' \circ Z).
+\end{leftdisplay}
+
+\emph{Sums.} $\E_S$ keeps all sums and multiples, and so does the product
+of series in each argument; hence so do composition and $\otimes$, and
+$\zs$ is a zero morphism. The scalars of $\Cfg$ are the series without
+literals; $s' \circ s = \E_\emptyset[s \cdot s'] = s \cdot s'$, as the
+only matching on $\emptyset$ is empty, and $\mathrm{id}_I = e^{\zs} =
+\emptyconf$.
+
+\emph{The exponential.} The product of series is commutative, so the
+binomial theorem gives $e^{f + g} = e^f \cdot e^g$. By
+Lemma~\ref{copying:lem-exp-formula} for $\sigma = f + g$,
+\begin{leftdisplay}
+e^{(f + g)_S} = \E_S\bigl[e^{f + g}\bigr] = \E_S\bigl[e^f \cdot e^g\bigr]
+  = e^g \circ e^f,
+\end{leftdisplay}
+and $e^{f + h} = e^f \cdot e^h = e^f \otimes e^h$. With $e^{w_R} =
+\mathrm{id}_R$, the exponential is a functor, the identity on objects,
+that keeps the tensor product of morphisms.
+
+\emph{Compact closure.} The tensor product is a functor: for $Z_1 \colon
+R \to S$, $Z_2 \colon S \to Q$, $Z'_1 \colon R' \to S'$ and $Z'_2 \colon
+S' \to Q'$, no pair joins a literal on $S$ to one on $S'$, so by Fact
+``What contraction does''(4) of \compII\ the complete solvable matchings
+on $S \cup S'$ of $K_1 K_2 K'_1 K'_2$ are the unions of those on $S$ of
+$K_1 K_2$ and on $S'$ of $K'_1 K'_2$, with the product of their residuals
+as residual, and
+\begin{leftdisplay}
+(Z_2 \otimes Z'_2) \circ (Z_1 \otimes Z'_1) = \E_S[Z_1 Z_2] \cdot
+  \E_{S'}[Z'_1 Z'_2] = (Z_2 \circ Z_1) \otimes (Z'_2 \circ Z'_1);
+\end{leftdisplay}
+and $\mathrm{id}_R \otimes \mathrm{id}_S = e^{w_R + w_S} =
+\mathrm{id}_{R \otimes S}$. The structure maps of $\Prog$ are sums of
+wires between relabelled copies (Theorem~\ref{thm:prog} and its proof),
+so their exponentials are sums of products of such wires, and by the
+computation of (E3), composing with them relabels. So they are natural
+isomorphisms, and they satisfy the coherence equations of a symmetric
+monoidal category and the zigzag equations of duals, as those of $\Prog$
+do and the exponential keeps composition and $\otimes$. So $\Cfg$ is
+compact closed, and the exponential is strict symmetric monoidal.
+
+\emph{Injectivity.} First, $e^f$ has finite weights exactly when $f$
+has. As $e^f(E) \ge f(E)$ for every configuration $E$, by the term $k =
+1$, finite weights of $e^f$ give finite weights of $f$. Conversely, write
+$f = \lambda \emptyconf + f_+$ with $\lambda := f(\emptyconf)$; as
+$\emptyconf$ is the unit of the product, $e^f = e^\lambda \cdot e^{f_+}$,
+and $e^{f_+}(E)$ is a finite sum of finite terms, as $E$ is a product of
+at most $|E|$ configurations with at least one expression, in finitely
+many ways, where $|E|$ is its number of expressions. Now let $f$ and $f'$
+have finite weights, with $e^f = e^{f'}$. At $\emptyconf$,
+$e^{f(\emptyconf)} = e^{f'(\emptyconf)}$, so $f(\emptyconf) =
+f'(\emptyconf) = \lambda$, and dividing by $e^\lambda < \infty$ gives
+$e^{f_+} = e^{f'_+}$. By induction on $|E| \ge 1$: $e^{f_+}(E) = f_+(E) +
+r(E)$, where $r(E)$ collects the products of at least two clauses of
+$f_+$, each with fewer expressions than $E$; by induction $r(E)$ is the
+same, and finite, for $f'_+$, so $f_+(E) = f'_+(E)$.
+
+For a morphism $Z$ into $S$, $w_S \circ Z$ is the part of $Z$ whose
+configurations have exactly one literal on $S$, relabelled, by (E3), as
+$w_S = \sum_{|m| = 1} W^m$. If $f$ has one output, the configurations of
+$e^f = \sum_k f^k / k!$ with exactly one literal on $S$ are those of $f$,
+as those of $f^k$ have $k$; so $w_S \circ e^f = f$, and $e^f$ determines
+$f$.
+
+\emph{The witness.} $e^f = \sum_k \frac{\infty^k}{k!} [\sy a^+]^k =
+\emptyconf + \sum_{k \ge 1} \infty \, [\sy a^+]^k$, and $[\sy a^+, \sy
+a^+] = [\sy a^+]^2$. The weight of $[\sy a^+]^N$ in $e^{f'} = e^f \cdot
+e^{[\sy a^+]^2}$ is $\sum_{k + 2j = N} e^f([\sy a^+]^k) / j!$, which is
+$1$ for $N = 0$ and $\infty$ for $N \ge 1$, by the term $k = N$; and
+$e^{f'}$ has no other configuration. So $e^{f'} = e^f$, and $f' \ne f$.
+\qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{copying:prop-cfg-products}}\label{copying:app-cfg-products}
+% ---------------------------------------------------------------------------
+
+\emph{Facts on $\nu$.} (a) An isomorphism $h \colon X \to Y$ carries a
+decomposition of $\mathrm{id}_X$ to one of $\mathrm{id}_Y$ by $e \mapsto h
+\circ e \circ h^{-1}$, keeping idempotents, orthogonality and unit
+summands, with $u \mapsto h \circ u$ and $x \mapsto x \circ h^{-1}$; so
+$\nu(X) = \nu(Y)$. (b) Let $X \oplus Y$ be a biproduct, with injections
+$\iota_1, \iota_2$ and projections $\pi_1, \pi_2$, so that $\pi_j \circ
+\iota_k$ is the identity for $j = k$ and $\zs$ otherwise, and $\iota_1
+\circ \pi_1 + \iota_2 \circ \pi_2 = \mathrm{id}$. From decompositions
+$\mathrm{id}_X = e_1 + \dots + e_k + e'$ and $\mathrm{id}_Y = f_1 + \dots
++ f_l + f'$,
+\begin{leftdisplay}
+\mathrm{id}_{X \oplus Y} = \textstyle\sum_i \iota_1 \circ e_i \circ \pi_1
+  + \sum_j \iota_2 \circ f_j \circ \pi_2 + (\iota_1 \circ e' \circ \pi_1 +
+  \iota_2 \circ f' \circ \pi_2).
+\end{leftdisplay}
+For $e_i = u_i \circ x_i$, the term $\iota_1 \circ e_i \circ \pi_1 =
+(\iota_1 \circ u_i) \circ (x_i \circ \pi_1)$ is a unit summand, as $(x_i
+\circ \pi_1) \circ (\iota_1 \circ u_i) = x_i \circ u_i$; and by the
+equations of the biproduct all the terms are idempotents, any two
+composing to $\zs$. So $\nu(X \oplus Y) \ge \nu(X) + \nu(Y)$. (c) Let the
+hom-sets be commutative monoids, with composition additive in each
+argument, so that $\zs \circ f = \zs = f \circ \zs$, and let $P$, with
+projections $p_1$ and $p_2$, be a product of $X$ and $Y$. Let $\iota_1$
+and $\iota_2$ be the morphisms with $p_1 \circ \iota_1 = \mathrm{id}$,
+$p_2 \circ \iota_1 = \zs$, $p_1 \circ \iota_2 = \zs$ and $p_2 \circ
+\iota_2 = \mathrm{id}$. Then $p_j \circ (\iota_1 \circ p_1 + \iota_2
+\circ p_2) = p_j$ for $j = 1, 2$, so $\iota_1 \circ p_1 + \iota_2 \circ
+p_2 = \mathrm{id}_P$ by uniqueness, and $P$ is a biproduct. Dually for a
+coproduct.
+
+(1) Every hom-set contains $\zs$ and $\emptyconf$, as $\emptyconf$ lies on
+every interface; so no object is terminal or initial. The decomposition
+$\mathrm{id}_R = \emptyconf + \sum_{m \ne 0} W^m / m!$ has the unit summand
+$\emptyconf = \emptyconf \circ \emptyconf$, for the point and the test
+$\emptyconf$, which meet in $\emptyconf = \mathrm{id}_I$, and a second
+term that is an idempotent orthogonal to it, by the rule (E3) for diagonal
+series in the proof of Theorem~\ref{copying:thm-cfg}; so $\nu(R) \ge 1$.
+Suppose that $\mathrm{id}_R = e_1 + e_2 + e'$, with unit summands $e_1$
+and $e_2$, any two of the three terms composing to $\zs$. Each $e_i$ is
+at most $\mathrm{id}_R$ at every configuration, so it is diagonal, with
+coefficients $d_m \in [0, 1]$. And $e_i = u \circ x$ for a point $u$ and
+a test $x$, which is $\E_\emptyset[x \cdot u] = x \cdot u$. Every
+configuration of $x \cdot u$ is a product of a configuration of $x$, with
+its literals on the source, and one of $u$, with its literals on the
+target, renamed apart, so no variable occurs on both sides; a
+configuration $W^m$ with $m \ne 0$ has a wire, whose two literals, one on
+each side, share their variable. So $e_i = d_0 \emptyconf$, with $d_0^2
+= d_0$ as $e_i$ is idempotent, and $d_0 \ne 0$, as $x \circ e_i \circ u
+= (x \circ u) \circ (x \circ u) = \emptyconf$. So $e_1 = e_2 =
+\emptyconf$, and $e_1 \circ e_2 = \emptyconf \ne \zs$, a contradiction.
+So $\nu(R) = 1$. If an interface $P$ were a product, or a coproduct, of
+interfaces $R$ and $S$, it would be a biproduct, by~(c), and $\nu(P) \ge
+\nu(R) + \nu(S) = 2$ by~(b), against $\nu(P) = 1$.
+
+(2) By Theorem~\ref{copying:thm-cfg}(3) the exponentials contain the
+identities and are closed under composition, and the relation $\sim$ is a
+congruence; $[f] \mapsto e^f$ is an isomorphism from $\Prog/{\sim}$ onto
+this subcategory. For scalars $s \sim s'$: the weight of $\emptyconf$ in
+$s^k$ is $s(\emptyconf)^k$, so $e^s(\emptyconf) = e^{s(\emptyconf)}$, and
+as $t \mapsto e^t$ is injective on $[0, \infty]$, $s(\emptyconf) =
+s'(\emptyconf)$; so $\FGoI(s)$ exactly when $\FGoI(s')$. If $s =
+\emptyconf$, then $e^{s'} = e^{\emptyconf}$ has finite weights, so $s'$
+has, and $s' = \emptyconf$ by the injectivity of
+Theorem~\ref{copying:thm-cfg}(4); so $\Fe(s)$ exactly when $\Fe(s')$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-biproducts}}\label{copying:app-biproducts}
+% ---------------------------------------------------------------------------
+
+(1) A morphism $x \colon \Psi \to (I, \zs)$ has $x = \zs \circ x = \zs$,
+by Theorem~\ref{copying:thm-cfg}(2), and $\zs$ is one; likewise for the
+morphisms from $(I, \zs)$.
+
+(2) By (E1) and (E3) in the proof of Theorem~\ref{copying:thm-cfg},
+\begin{leftdisplay}
+\iota_1 = \bigl(\mathrm{id}_R \cdot [\sy t^+(c_0)]\bigr) \circ \varphi,
+  \qquad \pi_1 = \varphi \circ \bigl(\mathrm{id}_R \cdot [\sy
+  t^-(c_0)]\bigr),
+\end{leftdisplay}
+and likewise for $\iota_2$ and $\pi_2$; so $\iota_1 \circ \varphi =
+\iota_1$ and $\varphi \circ \pi_1 = \pi_1$, and likewise with $\psi$. The
+only literals on $\sy t$ of a configuration of $\iota_k \cdot \pi_j$, with
+$\pi_j$ read on a relabelled copy, are $\sy t^+(c_{k - 1})$ and $\sy
+t^-(c_{j - 1})$, so a complete matching on $R \otimes S \otimes \{\sy t\}$
+links them, with the equation $c_{k - 1} \eqd c_{j - 1}$. For $j \ne k$ it
+has no unifier, as $c_0$ and $c_1$ do not unify, and $\pi_j \circ \iota_k
+= \zs$. For $j = k = 1$, the configurations of $\iota_1
+\cdot \pi_1$ have no literal on $S$, and by Fact ``What contraction
+does''(4) of \compII\ the complete solvable matchings are this pair,
+which leaves $\emptyconf$, together with a complete solvable matching on
+$R$ of a configuration of $\varphi \cdot \varphi$; so $\pi_1 \circ
+\iota_1 = \varphi \circ \varphi = \varphi$, the identity of $\Psi$, and
+likewise $\pi_2 \circ \iota_2 = \psi$.
+
+Let $\varphi \oplus \psi := \iota_1 \circ \pi_1 + \iota_2 \circ \pi_2$.
+As composition is additive, $(\varphi \oplus \psi) \circ (\varphi \oplus
+\psi) = \sum_{j, k} \iota_j \circ \pi_j \circ \iota_k \circ \pi_k =
+\iota_1 \circ \varphi \circ \pi_1 + \iota_2 \circ \psi \circ \pi_2 =
+\varphi \oplus \psi$, so $\Psi \oplus \Phi$ is an object. As $(\varphi
+\oplus \psi) \circ \iota_1 = \iota_1 \circ \varphi = \iota_1$ and $\pi_1
+\circ (\varphi \oplus \psi) = \varphi \circ \pi_1 = \pi_1$, the morphisms
+$\iota_1 \colon \Psi \to \Psi \oplus \Phi$ and $\pi_1 \colon \Psi \oplus
+\Phi \to \Psi$ are morphisms of $\Kar(\Cfg)$, and likewise $\iota_2$ and
+$\pi_2$. With $\iota_1 \circ \pi_1 + \iota_2 \circ \pi_2 =
+\mathrm{id}_{\Psi \oplus \Phi}$, these are the equations of a biproduct.
+For $f \colon \Theta \to \Psi$ and $g \colon \Theta \to \Phi$, the
+morphism $\iota_1 \circ f + \iota_2 \circ g$ has the projections $f$ and
+$g$, and it is the only one, as every morphism $h$ into $\Psi \oplus \Phi$
+is $(\varphi \oplus \psi) \circ h = \iota_1 \circ \pi_1 \circ h + \iota_2
+\circ \pi_2 \circ h$; dually, $f \circ \pi_1 + g \circ \pi_2$ is the only
+morphism from $\Psi \oplus \Phi$ with the restrictions $f$ and $g$, for
+$f \colon \Psi \to \Theta$ and $g \colon \Phi \to \Theta$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Remark~\ref{cfg:rem-countable-biproduct}}\label{cfg:app-countable-biproduct}
+% ---------------------------------------------------------------------------
+
+The configuration $[\sy t^+(\tau_j), \sy t^-(\tau_i)]$ of $e_j \cdot p_i$
+has one complete matching on $\{\sy t\}$, which is solvable exactly when
+$\tau_i$ and $\tau_j$ unify, that is, for $i = j$, as the terms are ground
+and pairwise distinct; it leaves $\emptyconf$ with the weight $1$. So $p_i
+\circ e_j$ is $\emptyconf$ for $i = j$ and $\zs$ otherwise. Composing over
+$I$ is the product of series, so $e_i \circ p_i = [\sy t^-(\tau_i), \sy
+t'^{\,+}(\tau_i)]$, read as a morphism of $\{\sy t\}$, and $\varphi = \sum_i
+e_i \circ p_i$. Composition preserves sums in each argument
+(Theorem~\ref{copying:thm-cfg}(2)), so $\varphi \circ \varphi = \sum_{i,j}
+e_i \circ (p_i \circ e_j) \circ p_j = \sum_i e_i \circ p_i = \varphi$,
+and likewise $\varphi \circ e_j = e_j$ and $p_i \circ \varphi = p_i$; so
+the $e_i$ and the $p_i$ are morphisms of $\Kar(\Cfg)$ between $(I,
+\emptyconf)$ and $D_{\mathbb{N}}$. For a family $f_i \colon (I, \emptyconf)
+\to X$, the morphism $f := \sum_i f_i \circ p_i$ has $f \circ \varphi = f$
+and $f \circ e_j = \sum_i f_i \circ (p_i \circ e_j) = f_j$. If $f'
+\colon D_{\mathbb{N}} \to X$ also has $f' \circ e_j = f_j$ for all $j$,
+then $f' = f' \circ \varphi = \sum_i f' \circ e_i \circ p_i = f$. The
+statement for the $g_i$ is the same argument composed on the other side.
+\qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{copying:thm-lafont}}\label{copying:app-lafont}
+% ---------------------------------------------------------------------------
+
+Let $R$ be an interface and $R^{(1)}, R^{(2)}, \dots$ relabelled copies,
+and write $w^{(i)}$ for the sum of the wires of $R$ to $R^{(i)}$. We use
+the rule (E3) for diagonal series of the proof of
+Theorem~\ref{copying:thm-cfg}.
+
+\emph{Step 1: the parts $\chi_n$.} By the multinomial theorem $\chi_n =
+w_R^n / n! = \sum_{|m| = n} W^m / m!$, where $|m| := \sum_{\sy a} m_{\sy
+a}$, so $\chi_n$ is diagonal, and $\sum_n \chi_n = \mathrm{id}_R$. By
+(E3), composing with $\chi_n$, on either side, keeps the part of a
+morphism with exactly $n$ literals on $R$, and $\chi_n \circ \chi_m$ is
+$\chi_n$ for $m = n$ and $\zs$ otherwise. For copies $R^{(1)}, \dots,
+R^{(n)}$, the product $\chi_1^{\otimes n}$ of the $\chi_1$ of the copies
+is diagonal on their union, with the coefficient $1$ at the families $m$
+with exactly one wire to each copy and $0$ elsewhere; so it keeps the
+configurations with exactly one literal on each copy.
+
+\emph{Step 2: splitting and merging.} (F1) For a configuration $E$,
+\begin{leftdisplay}
+e^{\Delta_R^{(n)}} \circ E = \textstyle\sum_\kappa E^\kappa,
+\end{leftdisplay}
+over the maps $\kappa$ from the positions of $E$ that hold literals on $R$
+to $\{1, \dots, n\}$, where $E^\kappa$ relabels the literal at each such
+position $j$ to the copy $R^{(\kappa(j))}$. Indeed $e^{\Delta_R^{(n)}} =
+\prod_i e^{w^{(i)}}$ is the sum of the products of wires $\prod_i
+W^{(i) m^{(i)}}$, with the weights $\prod_i 1/m^{(i)}!$. A complete
+matching on $R$ with $E$ links the literals of $E$ on each symbol $\sy a$
+bijectively to the wires of $\sy a$, of all copies; it is solvable, and
+leaves $E^\kappa$, where $\kappa$ sends each literal to the copy of its
+wire. For a given $\kappa$, sending $m^{(i)}_{\sy a}$ literals on $\sy a$
+to $R^{(i)}$, the matchings that give it are the $\prod_{i, \sy a}
+m^{(i)}_{\sy a}!$ bijections between these literals and the wires of
+each copy and symbol, so $\kappa$ receives the weight $1$. (F2)
+$\mu_R^{(n)} \circ E$ is $E$ with each literal on a copy relabelled to
+$R$, by (E3), as $\mu_R^{(n)}$ is the identity of the union of the copies,
+with its target relabelled to $R$. (F3) The iterated comultiplications of
+$(R, \emptyconf, e^{\Delta_R})$ are the $e^{\Delta_R^{(n)}}$: in $\Kc$,
+composing the diagonal $\Delta_R$ with $\Delta_R^{(n)}$ on the first copy
+and the wires on the second gives the wires to $n + 1$ copies, and the
+exponential is a strict symmetric monoidal functor.
+
+\emph{Step 3: two identities.} (F4) $\mu_R^{(n)} \circ \chi_1^{\otimes
+n} \circ e^{\Delta_R^{(n)}} = n! \, \chi_n$: the configurations of
+$e^{\Delta_R^{(n)}}$ with exactly one literal on each copy are the
+products $\prod_i W^{(i)}_{\sy a_i}$ of one wire to each copy, of weight
+$1$, and merging the copies gives $\sum_{\sy a_1, \dots, \sy a_n} \prod_i
+W_{\sy a_i} = w_R^n = n! \, \chi_n$; for $n = 0$ both sides are
+$\emptyconf$. (F5) For a set $A \subseteq \{1, \dots, n\}$, let
+$\mu_R^{(A)}$ merge the copies in $A$ into $R'$ and $\mu_R^{(A^c)}$ the
+others into $R''$. Then
+\begin{leftdisplay}
+e^{\Delta_R} \circ \mu_R^{(n)} \circ \chi_1^{\otimes n} = \textstyle
+  \sum_A \bigl(\mu_R^{(A)} \otimes \mu_R^{(A^c)}\bigr) \circ
+  \chi_1^{\otimes n}:
+\end{leftdisplay}
+a configuration kept by $\chi_1^{\otimes n}$ has one literal on each
+copy; merging gives $n$ literals on $R$, and by (F1) $e^{\Delta_R}$ sends
+the result to its $2^n$ relabellings to $R'$ and $R''$, which are its
+images under the $\mu_R^{(A)} \otimes \mu_R^{(A^c)}$, for the sets $A$
+of copies sent to $R'$.
+
+\emph{Step 4: $f^\sharp$ is a morphism of comonoids over $f$.} Let
+$(\Phi, \omega, \delta)$ be a commutative comonoid of $\Kar(\Cfg)$, with
+$\Phi = (S, \varphi)$, and $f \colon \Phi \to (R, \chi_1)$, so that $f =
+\chi_1 \circ f = f \circ \varphi$. Let $F_n := \mu_R^{(n)} \circ
+f^{\otimes n} \circ \delta^{(n)}$, a morphism $\Phi \to R$, as
+$\delta^{(n)} \circ \varphi = \delta^{(n)}$; so $f^\sharp = \sum_n F_n /
+n!$. The configurations of $f^{\otimes n} = f^{(1)} \cdots f^{(n)}$ have
+exactly one literal on each copy $R^{(i)}$, and composing on the copies
+of $S$ keeps these literals, as $\delta^{(n)}$ has none on them; so by
+(F2) the configurations of $F_n$ have exactly $n$ literals on $R$.
+\begin{itemize}
+\item \emph{Counit.} Composing with $\emptyconf \colon R \to I$ keeps the
+  configurations without literals on $R$, so $\emptyconf \circ F_n = \zs$
+  for $n \ge 1$, and $\emptyconf \circ F_0 = \emptyconf \circ \mu_R^{(0)}
+  \circ \omega = \omega$. So $\emptyconf \circ f^\sharp = \omega$.
+\item \emph{Projection.} By Step~1, $\chi_1 \circ F_n = \zs$ for $n \ne
+  1$, and $F_1 = \mathrm{id}_R \circ f \circ \delta^{(1)} = f$, as
+  $\delta^{(1)} = (\omega \otimes \mathrm{id}_\Phi) \circ \delta =
+  \mathrm{id}_\Phi$. So $\chi_1 \circ f^\sharp = f$.
+\item \emph{Comultiplication.} As $f^{\otimes n} = \chi_1^{\otimes n}
+  \circ f^{\otimes n}$, (F5) gives $e^{\Delta_R} \circ F_n = \sum_A
+  (\mu_R^{(A)} \otimes \mu_R^{(A^c)}) \circ f^{\otimes n} \circ
+  \delta^{(n)}$. For $|A| = j$, let $\rho$ be a permutation of the $n$
+  factors that brings $A$ first; then $\mu_R^{(A)} \otimes \mu_R^{(A^c)} =
+  (\mu_R^{(j)} \otimes \mu_R^{(n - j)}) \circ \rho$, $\rho \circ
+  f^{\otimes n} = f^{\otimes n} \circ \rho$ by naturality of the symmetry,
+  and $\rho \circ \delta^{(n)} = \delta^{(n)} = (\delta^{(j)} \otimes
+  \delta^{(n - j)}) \circ \delta$ by the laws of a commutative comonoid.
+  So each term is $(F_j \otimes F_{n - j}) \circ \delta$, and
+  \begin{leftdisplay}
+  e^{\Delta_R} \circ f^\sharp = \textstyle\sum_n \frac{1}{n!} \sum_{j =
+    0}^n \binom{n}{j} (F_j \otimes F_{n - j}) \circ \delta = (f^\sharp
+    \otimes f^\sharp) \circ \delta,
+  \end{leftdisplay}
+  as composition and $\otimes$ keep sums
+  (Theorem~\ref{copying:thm-cfg}(2)).
+\end{itemize}
+
+\emph{Step 5: uniqueness.} Let $g \colon (\Phi, \omega, \delta) \to (R,
+\emptyconf, e^{\Delta_R})$ be a morphism of comonoids with $\chi_1 \circ
+g = f$. By induction on $n$, with (F3), $e^{\Delta_R^{(n)}} \circ g =
+g^{\otimes n} \circ \delta^{(n)}$: for $n = 0$ this is $\emptyconf \circ
+g = \omega$, and
+\begin{leftdisplay}
+e^{\Delta_R^{(n + 1)}} \circ g &= (e^{\Delta_R^{(n)}} \otimes
+  \mathrm{id}_R) \circ (g \otimes g) \circ \delta\\
+&= (g^{\otimes n} \circ \delta^{(n)} \otimes g) \circ \delta =
+  g^{\otimes (n + 1)} \circ \delta^{(n + 1)}.
+\end{leftdisplay}
+By (F4), $n! \, \chi_n \circ g = \mu_R^{(n)} \circ \chi_1^{\otimes n}
+\circ g^{\otimes n} \circ \delta^{(n)} = \mu_R^{(n)} \circ f^{\otimes n}
+\circ \delta^{(n)} = F_n$, so $g = \sum_n \chi_n \circ g = f^\sharp$.
+This proves the first sentence of~(1).
+
+\emph{Step 6: exponentials.} For $(\Phi, \omega, \delta) = (Q,
+\emptyconf, e^{\Delta_Q})$, $\delta^{(n)} = e^{\Delta_Q^{(n)}}$ is the
+product of the identities of $Q$ to its copies $Q^{(i)}$, and
+$f^{\otimes n}$ the product of the $f^{(i)} \colon Q^{(i)} \to R^{(i)}$.
+The matchings on $Q^{(1)} \cup \dots \cup Q^{(n)}$ split by copies (Fact
+``What contraction does''(4) of \compII), so $f^{\otimes n} \circ
+\delta^{(n)}$ is the product of $n$ copies of $f$, from $Q$ to the
+$R^{(i)}$, by (E3), and merging gives $F_n = f^n$; so $f^\sharp = e^f$. A
+morphism of comonoids $g$ from $(Q, \emptyconf, e^{\Delta_Q})$ to $(R,
+\emptyconf, e^{\Delta_R})$ is therefore $e^f$ for $f := \chi_1 \circ g$,
+which has one output; conversely, for $f$ with one output, $e^f =
+f^\sharp$ is one. This proves~(1).
+
+\emph{Step 7: codes.} (a) A configuration of $\enc(R) \cdot \adec(R)$ is
+\begin{leftdisplay}
+[\sy a_i^{\mp_i}(y_{ij}), \sy b^+(c_n(y))] \, [\sy b^-(c_{n'}(y')), \sy
+  a_i'^{\pm_i}(y'_{ij})],
+\end{leftdisplay}
+of weight $1/|G_{n'}|$. A complete matching on
+$\{\sy b\}$ links its two literals on $\sy b$; the codes unify only for
+$n = n'$ (Section~\ref{copying:packing}), with the unifier $y'_{ij}
+\mapsto y_{ij}$, and the residual is the product $W^n$ of $n_i$ wires of
+each $\sy a_i$, with the weight $1/|G_n| = 1/n!$. So $\adec(R) \circ
+\enc(R) = \sum_n W^n / n! = \mathrm{id}_R$. (b) A configuration of
+$\adec(R) \cdot \enc(R)$ is
+\begin{leftdisplay}
+[\sy b^-(c_n(y)), \sy a_i^{\pm_i}(y_{ij})] \, [\sy a_i^{\mp_i}(y'_{ij}),
+  \sy b'^{\,+}(c_{n'}(y'))],
+\end{leftdisplay}
+of weight $1/|G_n|$. A complete matching on $R$ links the literals on each $\sy a_i$
+bijectively, so $n = n'$, and it is a family $\xi \in G_n$, linking $\sy
+a_i^{\pm_i}(y_{ij})$ to $\sy a_i^{\mp_i}(y'_{i \xi_i(j)})$; it is
+solvable, with the unifier $y'_{i \xi_i(j)} \mapsto y_{ij}$, and leaves
+$[\sy b^-(c_n(y)), \sy b'^{\,+}(c_n(y \xi^{-1}))]$. As $\xi^{-1}$ runs
+over $G_n$, these give the clauses of size list $n$ of $\symm(R)$, with
+the weight $1/|G_n|$ each; so $\enc(R) \circ \adec(R) = \symm(R)$. (c) An
+object $(R, \varphi)$ is a retract of $R$, through $\varphi \colon (R,
+\varphi) \to R$ and $\varphi \colon R \to (R, \varphi)$, as $\varphi
+\circ \varphi = \varphi$; and $R$ is a retract of $(\{\sy b\}, \chi_1)$,
+through $\enc(R)$ and $\adec(R)$, which are morphisms of $\Kar(\Cfg)$, as
+each of their configurations has exactly one literal on $\sy b$, so that
+$\chi_1 \circ \enc(R) = \enc(R)$ and $\adec(R) \circ \chi_1 = \adec(R)$
+(Step~1). Retracts compose. This proves~(2).
+
+\emph{Step 8: retracts.} Let $\mathbf{C}$ be a symmetric monoidal
+category in which idempotents split, $s \colon X \to Y$ and $r \colon Y
+\to X$ with $r \circ s = \mathrm{id}_X$, and $(D, \omega_D, \delta_D)$,
+with $d \colon D \to Y$, a cofree commutative comonoid on $Y$; write
+$h^\sharp$ for the morphism of comonoids into $D$ over a morphism $h$
+into $Y$. Let $q := (s \circ r \circ d)^\sharp \colon D \to D$. As $q
+\circ q$ is a morphism of comonoids with $d \circ q \circ q = s \circ r
+\circ s \circ r \circ d = s \circ r \circ d$, uniqueness gives $q \circ q
+= q$. Split it, $q = i \circ p$ with $p \circ i = \mathrm{id}_{D_X}$, and
+let
+\begin{leftdisplay}
+\omega_X := \omega_D \circ i, \qquad \delta_X := (p \otimes p) \circ
+  \delta_D \circ i, \qquad d_X := r \circ d \circ i.
+\end{leftdisplay}
+As $q$ is a morphism of comonoids, $\omega_D \circ q = \omega_D$ and
+$\delta_D \circ q = (q \otimes q) \circ \delta_D$; also $p \circ q = p$
+and $q \circ i = i$. Then $(\omega_X \otimes \mathrm{id}) \circ \delta_X =
+(\omega_D \circ q \otimes p) \circ \delta_D \circ i = p \circ i =
+\mathrm{id}_{D_X}$, and likewise on the other side;
+\begin{leftdisplay}
+(\delta_X \otimes \mathrm{id}) \circ \delta_X = (p \otimes p \otimes p)
+  \circ (\delta_D \otimes \mathrm{id}) \circ \delta_D \circ i,
+\end{leftdisplay}
+by $\delta_D \circ q = (q \otimes q) \circ \delta_D$ and $p \circ q = p$,
+and likewise $(\mathrm{id} \otimes \delta_X) \circ \delta_X = (p \otimes
+p \otimes p) \circ (\mathrm{id} \otimes \delta_D) \circ \delta_D \circ i$,
+so coassociativity and cocommutativity pass from $D$ to $D_X$. The
+morphisms $i$ and $p$ are morphisms of comonoids: $\delta_D \circ i =
+\delta_D \circ q \circ i = (q \otimes q) \circ \delta_D \circ i = (i
+\otimes i) \circ \delta_X$, and $\delta_X \circ p = (p \circ q \otimes p
+\circ q) \circ \delta_D = (p \otimes p) \circ \delta_D$, and the counits
+agree. For a commutative comonoid $\Phi'$ and $h \colon \Phi' \to X$, the
+morphism of comonoids $g := p \circ (s \circ h)^\sharp$ has $d_X \circ g
+= r \circ d \circ q \circ (s \circ h)^\sharp = r \circ s \circ r \circ d
+\circ (s \circ h)^\sharp = h$. If $g'$ is another, $i \circ g'$ is a
+morphism of comonoids into $D$ with $d \circ i \circ g' = d \circ q \circ
+i \circ g' = s \circ r \circ d \circ i \circ g' = s \circ h$, so $i \circ
+g' = (s \circ h)^\sharp$ and $g' = p \circ i \circ g' = g$. So $(D_X,
+\omega_X, \delta_X)$, with $d_X$, is cofree on $X$. With Steps~4, 5
+and~7, every object of $\Kar(\Cfg)$ has a cofree commutative comonoid,
+and $\Kar(\Cfg)$, compact closed and hence symmetric monoidal closed, is
+a Lafont category. This proves~(3).
+
+\emph{Step 9: the comonoid on $R$.} Apply Step~8 to $X = R$, $Y = (\{\sy
+b\}, \chi_1)$, $s = \enc(R)$, $r = \adec(R)$, $D = (\{\sy b\},
+\emptyconf, e^{\Delta_{\{\sy b\}}})$ and $d = \chi_1$. Then $s \circ r
+\circ d = \symm(R) \circ \chi_1 = \symm(R)$, whose clauses have one
+literal on each side, so $q = \symm(R)^\sharp = e^{\symm(R)}$ by Step~6,
+and $q$ splits as itself, with $D_R = (\{\sy b\}, e^{\symm(R)})$ and $i
+= p = e^{\symm(R)}$. The counit $\emptyconf \circ e^{\symm(R)}$ keeps the
+configurations of $e^{\symm(R)} = \sum_k \symm(R)^k / k!$ without
+literals on the target, which is $\emptyconf$ alone. By
+Theorem~\ref{copying:thm-cfg}(3), $\delta_R$ is the exponential of the
+composite in $\Prog$ of $\symm(R)$, the diagonal of $\{\sy b\}$ and
+$\symm(R)' \otimes \symm(R)''$; in $\Kc$, this is the pairing of
+$\symm(R) \circ \symm(R) = \symm(R)$ with itself
+(Lemmas~\ref{lem:cartesian} and~\ref{lem:packing}(3)), that is, $\dup =
+\symm(R)' + \symm(R)''$ (Theorem~\ref{thm:exponential}(2)). And $d_R =
+\adec(R) \circ \chi_1 \circ e^{\symm(R)} = \adec(R) \circ \symm(R) =
+\adec(R) \circ \enc(R) \circ \adec(R) = \adec(R)$, by Step~1 and~(2). The
+exponential carries $({!R}, \weak, \dup)$, with ${!R} = (\{\sy b\},
+\symm(R))$ and $\weak = \zs$, to $((\{\sy b\}, e^{\symm(R)}),
+\emptyconf, e^{\dup})$. This proves~(4).
+
+\emph{Step 10: the comonoid on $(R, \varphi)$.} By~(2), $\theta \circ
+\theta = \theta$ and $\symm(R) \circ \theta = \theta = \theta \circ
+\symm(R)$. Each clause of $\theta$ has one literal on each side, so
+$e^{\theta}$ is a morphism of comonoids of $(\{\sy b\}, \emptyconf,
+e^{\Delta_{\{\sy b\}}})$ (Step~6) with $e^{\symm(R)} \circ e^{\theta} =
+e^{\theta} = e^{\theta} \circ e^{\symm(R)}$
+(Theorem~\ref{copying:thm-cfg}(3)); hence it is one of $D_R$. Also
+$\adec(R) \circ e^{\theta} = \adec(R) \circ \chi_1 \circ e^{\theta} =
+\adec(R) \circ \theta = \varphi \circ \adec(R)$. By Steps~5 and~8, $e^{\theta}$
+is the idempotent $q$ of Step~8 for $X = (R, \varphi)$, $s = r = \varphi$,
+$D = D_R$ and $d = \adec(R)$, and it splits as itself. The counit is
+$\emptyconf \circ e^{\theta} = \emptyconf$. The comultiplication is
+$e^{\dup} \circ e^{\theta} = e^{\theta' + \theta''} = e^{\theta'} \cdot
+e^{\theta''}$, as $\dup \circ \theta = \theta' + \theta''$ in $\Kc$. The
+dereliction is $\varphi \circ \adec(R) \circ e^{\theta} = \varphi \circ
+\adec(R)$. This proves~(5). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{copying:prop-cfg-lafont}}\label{copying:app-cfg-lafont}
+% ---------------------------------------------------------------------------
+
+Let $Q := e^{\symm(R)}$, the identity of $D_R = (\{\sy b\}, Q)$, and $T_n
+:= \symm(R)^n / n!$, its part with $n$ literals on each side, so that
+$T_n = \chi_n \circ Q = Q \circ \chi_n$ by Step~1 of the proof of
+Theorem~\ref{copying:thm-lafont}. So $T_n$ is a morphism of $D_R$, $T_n
+\circ T_m = \chi_n \circ \chi_m \circ Q$ is $T_n$ for $m = n$ and $\zs$
+otherwise, and $\sum_n T_n = Q$.
+
+\emph{Unit summands.} Let $\bar c$ be the ground code of the size list
+$(0, \dots, 0)$, and $K := [\sy b^-(\bar c), \sy b'^{\,+}(\bar c)]$, the
+clause of $\symm(R)$ of this size list, of weight $1$. It is the only
+clause of $\symm(R)$ with a literal whose argument unifies with $\bar c$,
+as codes of different size lists do not unify; so $T_n$ has the weight
+$1/n!$ at $K^n$. Let $u_n := [\sy b^+(\bar c)]^n / n!$ and $x_n := [\sy
+b^-(\bar c)]^n$. A complete matching of $u_n$ with a configuration of
+$Q$ links its $n$ literals to the $n$ literals on the source, whose
+arguments must unify with $\bar c$; so the configuration is $K^n$, met in
+$n!$ ways, each leaving $[\sy b'^{\,+}(\bar c)]^n$, and $Q \circ u_n = n!
+\cdot \frac{1}{n!} \cdot \frac{1}{n!} [\sy b'^{\,+}(\bar c)]^n = u_n$.
+Likewise $x_n \circ Q = x_n$, and $x_n \circ u_n = n! \cdot \frac{1}{n!}
+\emptyconf = \mathrm{id}_I$. So $e_n := u_n \circ x_n = K^n / n!$ is a
+unit summand of $D_R$, and $e_n \circ e_m = \zs$ for $m \ne n$, as $x_n
+\circ u_m = \zs$: no complete matching joins $n$ literals to $m$.
+
+\emph{Complements.} As $T_n \circ u_n = u_n$ and $x_n \circ T_n = x_n$,
+$T_n \circ e_n = e_n = e_n \circ T_n$, and likewise $Q \circ e_n = e_n =
+e_n \circ Q$. Removing $K^n$ from $T_n$ gives a series $e'_n$ with $T_n
+= e_n + e'_n$, as the two weights at $K^n$ agree. Each weight of $e_n$ is
+finite, so equal sums with the summand $e_n$ have equal other summands.
+From $e_n = T_n \circ e_n = e_n + e'_n \circ e_n$ we get $e'_n \circ e_n
+= \zs$, and likewise $e_n \circ e'_n = \zs$; from $T_n = T_n \circ T_n =
+e_n + e'_n \circ e'_n$ we get $e'_n \circ e'_n = e'_n$; and from $T_n =
+Q \circ T_n$ we get $Q \circ e'_n = e'_n$, and likewise $e'_n \circ Q =
+e'_n$, so $e'_n$ is a morphism of $D_R$. Then $e'_n \circ T_n = e'_n$ and
+$T_n \circ e'_n = e'_n$, so $e'_n \circ T_m = \zs = T_m \circ e'_n$ for
+$m \ne n$, and likewise for $e_n$. For every $k$,
+\begin{leftdisplay}
+Q = e_0 + \dots + e_{k - 1} + \Bigl(\textstyle\sum_{n < k} e'_n +
+  \sum_{n \ge k} T_n\Bigr),
+\end{leftdisplay}
+where the $e_n$ and $e'_n$ with $n < k$ and the $T_n$ with $n \ge k$ are
+idempotents, any two composing to $\zs$; so the term in brackets is an
+idempotent orthogonal to each $e_n$, and $\nu(D_R) \ge k$. So $\nu(D_R)
+= \infty$.
+
+\emph{Not Lafont.} Suppose that an interface $C$, with a commutative
+comonoid structure and a morphism $d \colon C \to R$, is cofree on $R$
+among the commutative comonoids of $\Cfg$. Let $D_R$, with $\adec(R)$,
+be the cofree comonoid of Theorem~\ref{copying:thm-lafont}(4), and $i =
+p = Q$ the morphisms of comonoids between $D_R$ and $D = (\{\sy b\},
+\emptyconf, e^{\Delta_{\{\sy b\}}})$, a comonoid of $\Cfg$, with $p \circ
+i = \mathrm{id}_{D_R}$ (Step~9 of that proof). Let $h \colon D \to C$ be
+the morphism of comonoids of $\Cfg$ with $d \circ h = \adec(R) \circ p$,
+and $h' \colon C \to D_R$ the morphism of comonoids of $\Kar(\Cfg)$ with
+$\adec(R) \circ h' = d$. Then $h' \circ h \circ i$ is a morphism of
+comonoids $D_R \to D_R$ with $\adec(R) \circ h' \circ h \circ i = d \circ
+h \circ i = \adec(R) \circ p \circ i = \adec(R)$, so $h' \circ h \circ i
+= \mathrm{id}_{D_R}$ by uniqueness for $D_R$; and $h \circ i \circ h'$ is
+a morphism of comonoids $C \to C$, of $\Cfg$, a full subcategory of
+$\Kar(\Cfg)$, with $d \circ h \circ i \circ h' = \adec(R) \circ p \circ i
+\circ h' = d$, so $h \circ i \circ h' = \mathrm{id}_C$ by uniqueness for
+$C$. So $C$ and $D_R$ are isomorphic in $\Kar(\Cfg)$, and $\nu(C) =
+\nu(D_R) = \infty$; but $\nu(C) = 1$
+(Proposition~\ref{copying:prop-cfg-products}(1)), and $\nu$ of an
+interface is the same in $\Cfg$ and in $\Kar(\Cfg)$, which have the same
+unit. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Corollary~\ref{cfg:cor-free-exponential}}\label{cfg:app-free-exponential}
+% ---------------------------------------------------------------------------
+
+Write $\mathrm{(UP)}$ for the uniqueness in the universal property: two
+morphisms of comonoids from a commutative comonoid into a cofree one
+$({!\Theta}, w, \Delta)$ are equal when they agree after $d$. Three facts
+on comonoids come first.
+\begin{itemize}
+\item[(F1)] For commutative comonoids $(C, w_C, \Delta_C)$ and $(C',
+  w_{C'}, \Delta_{C'})$, their tensor is $(C \otimes C', w_C \otimes w_{C'},
+  (\mathrm{id} \otimes \sigma \otimes \mathrm{id}) \circ (\Delta_C \otimes
+  \Delta_{C'}))$, with $\sigma$ the symmetry, a commutative comonoid:
+  coassociativity and commutativity follow from those of the factors and
+  the coherence of the symmetry. The unit $I$, with the identities, is a
+  commutative comonoid; composites and tensors of morphisms of comonoids,
+  and the symmetry, are morphisms of comonoids.
+\item[(F2)] For a commutative comonoid $C$, $w_C \colon C \to I$ and
+  $\Delta_C \colon C \to C \otimes C$ are morphisms of comonoids: for $w_C$
+  this is the counit law, and for $\Delta_C$ coassociativity and
+  commutativity give $(\Delta_C \otimes \Delta_C) \circ \Delta_C =
+  (\mathrm{id} \otimes \sigma \otimes \mathrm{id}) \circ (\Delta_C \otimes
+  \Delta_C) \circ \Delta_C$.
+\item[(F3)] Among commutative comonoids, $C \otimes C'$, with the
+  projections $\mathrm{id} \otimes w_{C'}$ and $w_C \otimes \mathrm{id}$,
+  is a product: the pairing of morphisms of comonoids $f \colon B \to C$
+  and $g \colon B \to C'$ is $(f \otimes g) \circ \Delta_B$, a morphism of
+  comonoids by (F1) and (F2), which the projections send to $f$ and $g$ by
+  the counit law and $w_C \circ f = w_B$; and every morphism of comonoids
+  $h \colon B \to C \otimes C'$ is the pairing of its projections, as
+  $h = ((\mathrm{id} \otimes w_{C'}) \otimes (w_C \otimes \mathrm{id}))
+  \circ \Delta_{C \otimes C'} \circ h$ and $\Delta_{C \otimes C'} \circ h
+  = (h \otimes h) \circ \Delta_B$ \cite[Cor.~18, p.~124]{Mellies2009}.
+\end{itemize}
+By construction ${!f}$, $\dig$, $m_I$ and $m$ are morphisms of comonoids,
+and $d \circ {!f} = f \circ d$, $d \circ \dig = \mathrm{id}$, $d \circ m_I =
+\mathrm{id}_I$ and $d \circ m = d \otimes d$. Each law below equates two
+morphisms of comonoids out of a tensor of cofree comonoids, which is
+commutative by (F1), into a cofree comonoid, so by $\mathrm{(UP)}$ it
+suffices that the two sides agree after $d$.
+\begin{itemize}
+\item Functor: $d \circ {!g} \circ {!f} = g \circ d \circ {!f} = g \circ f
+  \circ d$ and $d \circ \mathrm{id} = d$.
+\item Comonad: $\dig \circ {!f}$ and ${!!f} \circ \dig$ both give ${!f}$;
+  ${!d} \circ \dig$ gives $d \circ d \circ \dig = d$; $\dig \circ \dig$ and
+  ${!\dig} \circ \dig$ both give $\dig$. With $d \circ \dig = \mathrm{id}$
+  these are the naturality of $\dig$ and the three comonad laws; $d$ is
+  natural by definition.
+\item Monoidal structure: $m \circ ({!f} \otimes {!g})$ and ${!(f \otimes
+  g)} \circ m$ both give $(f \otimes g) \circ (d \otimes d)$; $m \circ (m
+  \otimes \mathrm{id})$ and $m \circ (\mathrm{id} \otimes m)$, up to the
+  associator, both give $d \otimes d \otimes d$; $m \circ (m_I \otimes
+  \mathrm{id})$ gives $\mathrm{id}_I \otimes d$, as the unitor does; $m
+  \circ \sigma$ and ${!\sigma} \circ m$ both give $\sigma \circ (d \otimes
+  d)$. So $(!, m_I, m)$ is a symmetric monoidal functor and $d$ a monoidal
+  transformation.
+\item $\dig$ is monoidal: $\dig \circ m$ and ${!m} \circ m \circ (\dig
+  \otimes \dig)$ both give $m$, and $\dig \circ m_I$ and ${!m_I} \circ m_I$
+  both give $m_I$.
+\item $w$ and $\Delta$ are monoidal natural transformations: their
+  naturality and monoidality say that ${!f}$, $m$ and $m_I$ are morphisms
+  of comonoids.
+\item $w$ and $\Delta$ are morphisms of coalgebras: $m_I \circ w$ and
+  ${!w} \circ \dig$ are morphisms of comonoids by (F2), and both give $w$;
+  $m \circ (\dig \otimes \dig) \circ \Delta$ and ${!\Delta} \circ \dig$
+  both give $\Delta$. Here $({!\Psi} \otimes {!\Psi}, m \circ (\dig
+  \otimes \dig))$ is a coalgebra by the comonad laws and the monoidality of
+  $d$ and $\dig$.
+\item A morphism of coalgebras $h \colon ({!\Psi}, \dig) \to ({!\Phi},
+  \dig)$ is a morphism of comonoids: $h = {!d} \circ \dig \circ h = {!d}
+  \circ {!h} \circ \dig = {!(d \circ h)} \circ \dig$, a composite of
+  morphisms of comonoids.
+\end{itemize}
+So $(!, d, \dig, m)$, with $w$ and $\Delta$, is a linear exponential
+comonad. For a point $u$ of $(R, \varphi)$, ${!u} \circ m_I$ is a morphism
+of comonoids from $(I, \mathrm{id}_I, \mathrm{id}_I)$ with $d \circ {!u}
+\circ m_I = u \circ d \circ m_I = u$, so it is $u^\sharp$; and $w \circ
+u^\sharp = \mathrm{id}_I = \emptyconf$, $\Delta \circ u^\sharp = u^\sharp
+\otimes u^\sharp$, as $u^\sharp$ is a morphism of comonoids. In
+$\Kar(\Cfg)$, let $f := \enc(R) \circ u \colon I \to (\{\sy b\},
+\chi_1)$; each configuration of $f$ has exactly one literal on $\sy b$, so
+$f^\sharp = e^f$ for the comonoid $(\{\sy b\}, \emptyconf, e^{\Delta_{\{\sy
+b\}}})$, by Theorem~\ref{copying:thm-lafont}(1) with $(\Phi, \omega,
+\delta) = (I, \emptyconf, \emptyconf)$. With $\theta$ as in
+Theorem~\ref{copying:thm-lafont}(5), $\theta \circ f = \enc(R) \circ
+\varphi \circ \adec(R) \circ \enc(R) \circ u = \enc(R) \circ \varphi \circ
+u = f$, by Theorem~\ref{copying:thm-lafont}(2) and $\varphi \circ u = u$;
+so $e^\theta \circ e^f$, a morphism of comonoids by Step~10 of the proof
+of Theorem~\ref{copying:thm-lafont}, satisfies $\chi_1 \circ e^\theta
+\circ e^f = \theta \circ f = f$, and $e^\theta \circ e^f = e^f$ by
+uniqueness. Its dereliction is $\varphi \circ \adec(R) \circ e^f =
+\varphi \circ \adec(R) \circ f = \varphi \circ u = u$. So $u^\sharp =
+e^{\enc(R) \circ u}$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-exp-unit}}\label{cfg:app-exp-unit}
+% ---------------------------------------------------------------------------
+
+Composition and the tensor preserve sums in each argument
+(Theorem~\ref{copying:thm-cfg}(2)), $p_k \circ e_l$ is $\emptyconf$ for $k
+= l$ and $\zs$ otherwise, and $\sum_k e_k \circ p_k = \mathrm{id}$
+(Remark~\ref{cfg:rem-countable-biproduct}); so a morphism into
+$D_{\mathbb{N}}$ is determined by its components $p_k \circ {-}$, and one
+into $D_{\mathbb{N}} \otimes D_{\mathbb{N}}$ by its components $(p_k
+\otimes p_l) \circ {-}$, as $\sum_{k,l} (e_k \otimes e_l) \circ (p_k
+\otimes p_l) = \mathrm{id}$. Then $(\omega_{\mathbb{N}} \otimes \mathrm{id}) \circ
+\delta_{\mathbb{N}} = \sum_{k,l} (p_0 \circ e_k) \otimes e_l \circ p_{k+l} = \sum_l e_l
+\circ p_l = \mathrm{id}$, and likewise on the other side; $(\delta_{\mathbb{N}} \otimes
+\mathrm{id}) \circ \delta_{\mathbb{N}}$ and $(\mathrm{id} \otimes \delta_{\mathbb{N}}) \circ \delta_{\mathbb{N}}$
+are both $\sum_{k,l,n} (e_k \otimes e_l \otimes e_n) \circ p_{k+l+n}$; and
+$\sigma \circ \delta_{\mathbb{N}} = \delta_{\mathbb{N}}$, as $k + l = l + k$. So $(D_{\mathbb{N}},
+\omega_{\mathbb{N}}, \delta_{\mathbb{N}})$ is a commutative comonoid.
+
+Let $(C, \omega, \Delta_C)$ be a commutative comonoid and $f \colon C \to
+I$. Let $\Delta_C^{(0)} := \omega$, $\Delta_C^{(1)} := \mathrm{id}$ and
+$\Delta_C^{(k+1)} := (\Delta_C^{(k)} \otimes \mathrm{id}) \circ \Delta_C$,
+and $f_k := f^{\otimes k} \circ \Delta_C^{(k)} \colon C \to I$, read
+through $I^{\otimes k} = I$. By coassociativity and the counit law,
+$\Delta_C^{(k+l)} = (\Delta_C^{(k)} \otimes \Delta_C^{(l)}) \circ
+\Delta_C$, so $f_{k+l} = (f_k \otimes f_l) \circ \Delta_C$ for all $k, l
+\ge 0$. Put $f^\sharp := \sum_k e_k \circ f_k$. Its components are $p_k
+\circ f^\sharp = f_k$, so $\omega_{\mathbb{N}} \circ f^\sharp = f_0 = \omega$, $d_{\mathbb{N}}
+\circ f^\sharp = f_1 = f$, and the components of $\delta_{\mathbb{N}} \circ f^\sharp$
+and of $(f^\sharp \otimes f^\sharp) \circ \Delta_C$ are $f_{k+l}$ and $(f_k
+\otimes f_l) \circ \Delta_C$, which agree. So $f^\sharp$ is a morphism of
+comonoids over $f$. Conversely, let $g$ be one, with components $g_k :=
+p_k \circ g$. The counit gives $g_0 = \omega$, the dereliction $g_1 = f$,
+and the components $(p_k \otimes p_1)$ of $\delta_{\mathbb{N}} \circ g = (g \otimes g)
+\circ \Delta_C$ give $g_{k+1} = (g_k \otimes f) \circ \Delta_C$; so $g_k =
+f_k$ by induction, and $g = f^\sharp$. So the comonoid is cofree, and
+cofree comonoids on one object are isomorphic by a unique isomorphism of
+comonoids that keeps the derelictions.
+
+For a point $x$, $x = \sum_k e_k \circ (p_k \circ x)$; for a test $y$, $y
+\circ x = \sum_k (y \circ e_k) \circ (p_k \circ x)$, and scalars compose
+by the product (Theorem~\ref{copying:thm-cfg}(2)). The formulas for
+$\weak = \omega_{\mathbb{N}}$, $\der = d_{\mathbb{N}}$ and $\dup = \delta_{\mathbb{N}}$ are the definitions.
+For a scalar $s$, a point of $(I, \emptyconf)$, the promotion $s^!$ is
+$s^\sharp$ for the comonoid $(I, \emptyconf, \emptyconf)$
+(Corollary~\ref{cfg:cor-free-exponential}), whose $\Delta^{(k)}$ is
+$\emptyconf$; so its components are $s^{\otimes k} = s^k$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-slack}}\label{cfg:app-slack}
+% ---------------------------------------------------------------------------
+
+Composition in $\Cfg$, $\E_S[Z \cdot Z']$, is symmetric in its two
+arguments, so for a morphism $f$ and a test $x$ the series $x \circ f$ and
+$f^* \circ x$ coincide, and the name of a morphism is its series. For
+points $u$, $v$ and a morphism $z \colon \Psi \otimes \Phi \to I$, $z \circ
+(u \cdot v) = (z \circ (u \otimes \mathrm{id})) \circ v = (z \circ
+(\mathrm{id} \otimes v)) \circ u$, by functoriality of the tensor.
+
+(1) \emph{Types.} $A \ctp B$ is a \slack\ type: a point $u \cdot v$ and a
+test $z$ meet in $(z \circ (u \otimes \mathrm{id})) \circ v$, a test of
+$B$ applied to a point of $B$. $\cunitp$ is one, as its point
+$\emptyconf$ meets a test $s$ in $s$. \emph{Maps.} For maps $f \colon A
+\to A'$ and $g \colon B \to B'$, $(f \otimes g) \circ (u \cdot v) = (f
+\circ u) \cdot (g \circ v)$ is a point of $A' \ctp B'$, and a test $z'$ of
+$A' \ctp B'$ pulls back to $z' \circ (f \otimes g)$, whose section at
+$u$ is $(z' \circ ((f \circ u) \otimes \mathrm{id})) \circ g$, a test of
+$B'$ pulled back along $g$, hence a test of $B$, and likewise at $v$; so
+$f \otimes g$ is a map. \emph{Structure maps.} The associator, the
+unitors and the symmetry of $\Kar(\Cfg)$ relabel copies of symbols, and
+they are maps: the points of $(A \ctp B) \ctp C$ and of $A \ctp (B \ctp
+C)$ are the products $u \cdot v \cdot w$, as the points of a tensor are
+exactly the products; and the tests of either are the $z$ whose sections
+at two points, of two of the factors, are tests of the third, a
+condition symmetric in the three factors. The points of $A \ctp \cunitp$
+are the $u \cdot \emptyconf = u$, and its tests the tests $z$ of $A$ with
+$z \circ u$ accepted for every point $u$ of $A$, that is, all tests of
+$A$. \emph{Duality.} $A^* = (\Psi^*, X, U)$ for $A = (\Psi, U, X)$, and
+$A^{**} = A$. For a third type $C = (\Theta, W, Z)$ and $f \colon \Psi
+\otimes \Phi \to \Theta^*$, let $\hat z \colon \Psi \otimes \Phi \otimes
+\Theta \to I$ be the morphism it curries to. Then $f$ is a map $A \ctp B
+\to C^*$ exactly when $\hat z \circ (u \otimes v \otimes \mathrm{id})$ is
+a test of $C$, $\hat z \circ (u \otimes \mathrm{id} \otimes w)$ one of
+$B$, and $\hat z \circ (\mathrm{id} \otimes v \otimes w)$ one of $A$, for
+all points $u$, $v$, $w$: the first condition sends points to points, and
+the other two pull the points $w$ of $C$, the tests of $C^*$, back to
+tests of $A \ctp B$. The curried $f' \colon \Psi \to (\Phi \otimes
+\Theta)^*$ is a map $A \to (B \ctp C)^*$ under the same three conditions,
+as the points of $B \ctp C$ are the products $v \cdot w$. So the
+currying bijection of $\Kar(\Cfg)$ restricts to the maps, naturally, and
+the category is $*$-autonomous. The forgetful functor is faithful, as
+maps are morphisms with a property, and it keeps tensors, units and
+structure maps.
+
+(2) $\cunitm = ((I, \emptyconf), \foc, \eqto{\emptyconf})$. A scalar $s$
+sends the point $\emptyconf$ of $\cunitp$ to $s$, a point of $\cunitm$
+exactly when $\foc(s)$, and pulls the test $\emptyconf$ of $\cunitm$ back
+to $s$, a test of $\cunitp$ exactly when $\foc(s)$.
+
+(3) At $\eqto{c}$, a scalar $s$ is a map $\cunitm \to \cunitp$ exactly
+when it sends the point $c$ to $\emptyconf$ and pulls the test $c$ back to
+$\emptyconf$, that is, when $c \cdot s = \lambda s = \emptyconf$. Scalars
+have weights in $[0, \infty]$, so this holds exactly for $s =
+\lambda^{-1}\emptyconf$. The points of $A \ctm B = (A^* \ctp B^*)^*$ are
+the tests of $A^* \ctp B^*$: the morphisms $p$ whose section at each test
+$x$ of $A$ is a point of $B$, and whose section at each test $y$ of $B$
+is a point of $A$. For $p = c^{-1} \cdot u \cdot v$ these sections are
+$c^{-1} (x \circ u) \cdot v = v$ and $u$, as $x \circ u = c$. The tests of
+$A \ctm B$ are the products $x \cdot y$, and $c^{-1} \cdot \mathrm{id}$
+pulls one back to $c^{-1} \cdot x \cdot y$, whose sections at $u$ and $v$
+are $y$ and $x$; so it is a test of $A \ctp B$, and $c^{-1} \cdot
+\mathrm{id}$ is a map.
+
+(4) A morphism $f \colon (I, \emptyconf) \to \Psi$ is a map $\cunitp \to C$
+exactly when $f = f \circ \emptyconf$ is a point of $C$ and every test $x$
+of $C$ pulls back to an accepted scalar $x \circ f$; the second condition
+follows from the first, as points and tests of $C$ pass each other.
+Dually for the tests. With~(1), the points of $A \ctm B$, the maps
+$\cunitp \to (A^* \ctp B^*)^*$, are the maps $A^* \to B$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-closure-kinds}}\label{cfg:app-closure-kinds}
+% ---------------------------------------------------------------------------
+
+Each part uses only composition, the compact closed structure of
+$\Kar(\Cfg)$ and its sums. An \intv\ type $\ival{U}{U'}$ on $\Psi$ is the
+type $(\Psi, U, \pol U')$ with $U \le U'$, both closed. We use three
+facts. (B2) $f \circ \cl X \le \cl(f \circ X)$: if a test $z$ passes $f
+\circ X$, then $z \circ f$ passes $X$, hence $\cl X$. (B3) A closed
+predicate holds of $c \cdot x$ when it holds of $x$, for $c$ in
+$\operatorname{Stab}(\foc)$: $z \circ (c \cdot x) = c \cdot (z \circ x)$.
+(B5) $\cl(\cl X \cdot \cl Y) = \cl(X \cdot Y)$: if $z$ passes $X \cdot Y$,
+then for each $y$ in $Y$ the test $z \circ (\mathrm{id} \otimes y)$ passes
+$X$, hence $\cl X$; and then for each $\bar x$ in $\cl X$ the test $z
+\circ (\bar x \otimes \mathrm{id})$ passes $Y$, hence $\cl Y$. So $\pol(X
+\cdot Y) = \pol(\cl X \cdot \cl Y)$, and also $\pol(\cl X \cdot Y \orp \cl
+X' \cdot Y') = \pol(X \cdot Y \orp X' \cdot Y')$.
+
+(1) A morphism $f$ is a map $(\Psi, U, \pol U') \to (\Phi, V, \pol V')$
+when $f \circ U \le V$ and $y \circ f$ passes $U'$ for every $y$ that
+passes $V'$; the second condition says $f \circ U' \le \pol\pol V' = V'$.
+The rest is (B5).
+
+(2) With $A = (\Psi, U, \pol U')$ and $B = (\Phi, V, \pol V')$, a test of
+$A \ctp B$ is a $z$ with $z \circ (u \otimes \mathrm{id})$ in $\pol V'$ for
+$u$ in $U$ and $z \circ (\mathrm{id} \otimes v)$ in $\pol U'$ for $v$ in
+$V$, that is, $z$ in $\pol(U \cdot V') \wedge \pol(U' \cdot V) = \pol(U
+\cdot V' \orp U' \cdot V)$; $\clp$ closes the points. As $U \cdot V \le U
+\cdot V'$, this is the \intv\ type $\ival{\cl(U \cdot V)}{\cl(U \cdot V'
+\orp U' \cdot V)}$. For maps $f$ and $g$, $f \otimes g$ sends $U \cdot V$
+into $(f \circ U) \cdot (g \circ V)$ and $U \cdot V' \orp U' \cdot V$
+likewise, so by (B2) and~(1) it is a map.
+
+(3) The points of $(I, \emptyconf)$ are the scalars, and $c$ is in
+$\pol(\foc)$ exactly when $\foc(s \circ c)$, that is $\foc(c \cdot s)$,
+for every accepted $s$: so $\pol(\foc) = \operatorname{Stab}(\foc)$. As
+$\emptyconf$ is in $\operatorname{Stab}(\foc)$, $\pol(\operatorname{Stab}(\foc))
+\le \foc$, and $\foc \le \pol(\operatorname{Stab}(\foc))$ by definition.
+So $\unitp = ((I, \emptyconf), \operatorname{Stab}(\foc), \foc) =
+\ival{\operatorname{Stab}(\foc)}{\operatorname{Stab}(\foc)}$, and~(1)
+gives the last claim.
+
+(4) By (B3), $c \cdot \mathrm{id}$ sends $U$ into $U$ and $U'$ into $U'$.
+
+(5) $\zs$ is a zero morphism (Theorem~\ref{copying:thm-cfg}(2)), so $z
+\circ \zs = \zs$ for every test $z$.
+
+(6) Identities and composites of maps are maps, and by~(2) the tensor is
+a functor. By (B5), $(A \tp B) \tp C$ and $A \tp (B \tp C)$ are both
+$\ival{\cl(U \cdot V \cdot W)}{\cl(U \cdot V \cdot W' \orp U \cdot V' \cdot
+W \orp U' \cdot V \cdot W)}$, for $C = \ival{W}{W'}$, so the associator is
+a map both ways; by~(3) and (B3), $A \tp \unitp =
+\ival{\cl(U \cdot S)}{\cl(U \cdot S \orp U' \cdot S)} = \ival{U}{U'}$, with
+$S := \operatorname{Stab}(\foc)$, as $\emptyconf$ is in $S$ and $U \cdot S
+\le U$; the symmetry is a map in the same way, and coherence holds as it
+holds in $\Kar(\Cfg)$, the forgetful functor being faithful. The dual is
+$C^* = (\Theta^*, \pol W', W) = \ival{\pol W'}{\pol W}$. By~(1), $f \colon
+\Psi \otimes \Phi \to \Theta^*$ is a map $A \tp B \to C^*$ exactly when it
+sends $U \cdot V$ into $\pol W'$ and $U \cdot V' \orp U' \cdot V$ into
+$\pol W$; with $\hat z$ the test it curries to, $f \circ (u \cdot v)$ meets
+$w$ in $\hat z \circ (u \otimes v \otimes w)$, so this says that $\hat z$
+passes $U \cdot V \cdot W'$, $U \cdot V' \cdot W$ and $U' \cdot V \cdot W$.
+This condition is symmetric in $A$, $B$ and $C$; the same computation with
+$(B \tp C)^* = \ival{\pol(V \cdot W' \orp V' \cdot W)}{\pol(V \cdot W)}$
+shows that the curried $g \colon \Psi \to (\Phi \otimes \Theta)^*$ is a
+map $A \to (B \tp C)^*$ under the same condition. So the currying
+bijection of $\Kar(\Cfg)$ restricts to the maps, and the kind is
+$*$-autonomous. If $f$ is a map $A \to B$, then $f^*$ is a map $B^* \to
+A^*$: a test $y$ that passes $V'$ pulls back to one that passes $U'$, and
+one that passes $V$ to one that passes $U$. \Tgt\ types are closed under
+$\tp$, as $A \tp B = \ival{\cl(U \cdot V)}{\cl(U \cdot V' \orp U' \cdot
+V)}$ has equal ends when $U = U'$ and $V = V'$, under duals and under
+$\unitp$.
+
+Finally, a map $f \colon \unitp \to C$ sends $\emptyconf$ to $f$, so $f$
+is a guaranteed point; conversely a guaranteed point $u$ sends $S$ into
+$W$ by (B3), and into $W'$. With the currying of~(6), the points of $A^*
+\tm B = (A \tp B^*)^*$, the maps $\unitp \to (A \tp B^*)^*$, are the maps
+$A \to B$, and $\unitm = (\unitp)^* = \ival{\foc}{\foc}$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Facts on cofree extensions}\label{cfg:app-extensions}
+% ---------------------------------------------------------------------------
+
+The proofs below use these consequences of
+Corollary~\ref{cfg:cor-free-exponential}, each by the uniqueness of
+cofree extensions. For a commutative comonoid $(D, \omega, \delta)$ and
+$r \colon D \to \Phi$:
+\begin{itemize}
+\item[(C1)] $r^\sharp$ is a morphism of comonoids: $\weak \circ r^\sharp
+  = \omega$, $\dup \circ r^\sharp = (r^\sharp \otimes r^\sharp) \circ
+  \delta$, and $\der \circ r^\sharp = r$;
+\item[(C2)] for a group-like point $\eta$ of $D$, $r^\sharp \circ \eta =
+  (r \circ \eta)^!$, as $\eta$ is a morphism of comonoids from $(I,
+  \emptyconf, \emptyconf)$;
+\item[(C3)] ${!g} \circ r^\sharp = (g \circ r)^\sharp$, as ${!g}$ is a
+  morphism of comonoids and $\der \circ {!g} = g \circ \der$;
+\item[(C4)] $\dig \circ r^\sharp = (r^\sharp)^\sharp$, as $\der \circ
+  \dig = \mathrm{id}$;
+\item[(C5)] $m \circ (u^! \otimes r^\sharp) = (u \otimes r)^\sharp$ for a
+  point $u$, as $u^! \otimes r^\sharp$ is a morphism of comonoids from $I
+  \otimes D = D$ and $\der \circ m = \der \otimes \der$;
+\item[(C6)] $\der^\sharp = \mathrm{id}$; and the promotion of the
+  dereliction of a morphism of comonoids $h$ into ${!\Phi}$ is $h$.
+\end{itemize}
+In particular the structure maps send promotions of points to
+promotions of points or to their products: ${!g} \circ u^! = (g \circ
+u)^!$, $\der \circ u^! = u$, $\weak \circ u^! = \emptyconf$, $\dup \circ
+u^! = u^! \otimes u^!$, $\dig \circ u^! = (u^!)^!$, $m_I = \emptyconf^!$
+and $m \circ (u^! \otimes v^!) = (u \otimes v)^!$.
+
+For \intv\ and \tgt\ types we use, besides
+Lemma~\ref{cfg:lem-closure-kinds}, the facts (B2), (B3) and (B5) of its
+proof, and the \emph{closure lemma}:
+\begin{itemize}
+\item[(CL)] Fix closed $U$, $U'$ on $\Psi$ and a closed predicate $P$ on
+  the points of ${!\Psi}$. Say that a predicate $X$ on these points
+  satisfies (C) when $\weak \circ X \le S$, $\der \circ X \le U$ and
+  $\dup \circ X \le \cl(X \cdot X)$, and satisfies (D) when $\weak \circ X
+  \le S$, $\der \circ X \le U'$ and $\dup \circ X \le \cl(P \cdot X \orp X
+  \cdot P)$. Each condition passes from $X$ to $\cl X$, by (B2) and
+  (B5): $\dup \circ \cl X \le \cl(\dup \circ X) \le \cl(X \cdot X) =
+  \cl(\cl X \cdot \cl X)$. Each passes to the predicate ``$X_i$ for some
+  $i$'' of any family, and hence to its closure. So there are greatest
+  closed predicates satisfying (C), and (D). If $h$ is a morphism of
+  comonoids and $X$ satisfies (C) for some $U_0$, then so does $\cl(h
+  \circ X)$ for every $U$ with $\der \circ h \circ X \le U$, as $\dup
+  \circ h \circ X = (h \otimes h) \circ \dup \circ X \le \cl(h X \cdot h
+  X)$; and likewise for (D), when also $h \circ P_0 \le P$ for the
+  predicate $P_0$ of the source.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-rigid}(3)}\label{cfg:app-polar-lift}
+% ---------------------------------------------------------------------------
+
+\emph{\Slack\ types.} The points of ${!A}$ are $U^!$ and its tests are
+$\pol(U^!)$, so ${!A}$ is a \slack\ type. By the facts above, each
+structure map and each ${!g}$ sends the points of its source to points of
+its target: for instance $\dup \circ u^! = u^! \cdot u^!$, a point of
+${!A} \ctp {!A}$, and $\dig \circ u^! = (u^!)^!$, a point of ${!!A}$. For
+the tests: a test $x$ of $A$ gives $(x \circ \der) \circ u^! = x \circ u$,
+accepted; an accepted scalar $s$, a test of $\cunitp$, gives $s \circ
+\weak \circ u^! = s$; a test $z$ of ${!A} \ctp {!A}$ gives $z \circ \dup
+\circ u^! = (z \circ (u^! \otimes \mathrm{id})) \circ u^!$, accepted, as
+the section is a test of ${!A}$; a test $t$ of ${!A'}$ gives $t \circ {!g}
+\circ u^! = t \circ (g \circ u)^!$, accepted, as $g \circ u$ is a point
+of $A'$; a test $t$ of ${!!A}$ gives $t \circ \dig \circ u^! = t \circ
+(u^!)^!$; a test $t$ of ${!\cunitp}$ gives the scalar $t \circ m_I = t
+\circ \emptyconf^!$, accepted; and for a test $t$ of ${!(A \ctp B)}$, the
+section of $t \circ m$ at $u^!$ meets $v^!$ in $t \circ (u \cdot v)^!$,
+accepted. In each case the composite passes the points of the source, so
+it is a test of the source, whose tests are a full polar, or of $A$,
+$\cunitp$, by the computation.
+
+\emph{\Intv\ and \tgt\ types.} By Lemma~\ref{cfg:lem-closure-kinds}(1),
+a morphism is a map when it sends each end into the corresponding end, and
+by (B2) it suffices to check the generators $U^!$ of the ends of ${!A} =
+\ival{\cl(U^!)}{\cl(U^!)}$, which is \tgt. For a map $g \colon A \to A'$,
+${!g} \circ u^! = (g \circ u)^!$ with $g \circ u$ in the guaranteed end
+$V$ of $A'$; $\der \circ u^! = u \in U \le U'$; $\weak \circ u^! =
+\emptyconf \in S$; $\dup \circ u^! = u^! \cdot u^!$, in $\cl(\cl(U^!)
+\cdot \cl(U^!))$, both ends of ${!A} \tp {!A}$; $\dig \circ u^! =
+(u^!)^!$, with $u^!$ in $\cl(U^!)$; for $c$ in $S$, $m_I \circ c = c \cdot
+\emptyconf^!$, which lies in $\cl(S^!)$ by (B3); and $m \circ (u^! \cdot
+v^!) = (u \cdot v)^!$ with $u \cdot v$ in $\cl(U \cdot V)$, while the ends
+of ${!A} \tp {!B}$ are $\cl(U^! \cdot V^!)$ by (B5). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-closure-lifts}}\label{cfg:app-closure-lifts}
+% ---------------------------------------------------------------------------
+
+(1) A point $u$ in $U$ is a map $\unitp \to A$
+(Lemma~\ref{cfg:lem-closure-kinds}), so $u^! = {!u} \circ m_I$ is a map
+$\unitp \to {!A}$, and $u^!$ lies in $P_A$, which is closed; so $\cl(U^!)
+\le P_A$. The rest says that $\weak$, $\der$ and $\dup$ are maps into
+$\unitp = \ival{S}{S}$, $A$ and ${!A} \tp {!A} = \ival{\cl(P_A \cdot
+P_A)}{\cl(P_A \cdot Q_A \orp Q_A \cdot P_A)}$
+(Lemma~\ref{cfg:lem-closure-kinds}(1)--(3)).
+
+(2) $\mathrm{id}_\Psi$ is a map $A_1 \to A_2$, so ${!\mathrm{id}_\Psi} =
+\mathrm{id}_{!\Psi}$ is a map ${!A_1} \to {!A_2}$.
+
+(3) By (CL), $L_A$ and $M_A$ exist. $U^!$ satisfies (C), so $\cl(U^!) \le
+L_A$; and $L_A$ satisfies (D) for $P := L_A$, as $U \le U'$, so $L_A \le
+M_A$, and $\ival{L_A}{M_A}$ is an \intv\ type. $\der$, $\weak$ and $\dup$
+are maps by construction. For a map $g \colon A \to A'$, $A' =
+\ival{V}{V'}$: by (CL) with $h = {!g}$, $\cl({!g} \circ L_A)$ satisfies
+(C) for $V$, as $\der \circ {!g} \circ L_A = g \circ \der \circ L_A \le g
+\circ U \le V$, so ${!g} \circ L_A \le L_{A'}$; then $\cl({!g} \circ M_A)$
+satisfies (D) for $L_{A'}$ and $V'$, so ${!g} \circ M_A \le M_{A'}$. For
+$\dig$, $h = \dig$ and $\der \circ \dig = \mathrm{id}$ give in the same
+way $\dig \circ L_A \le L_{!A}$ and $\dig \circ M_A \le M_{!A}$, where
+${!!A} = \ival{L_{!A}}{M_{!A}}$ is the least lift of ${!A} =
+\ival{L_A}{M_A}$. For $c$ in $S$, $m_I \circ c = c \cdot \emptyconf^!$
+lies in $\cl(S^!) \le L_{\unitp} \le M_{\unitp}$, by (B3). For $m$, let
+$B = \ival{V}{V'}$; then $X := m \circ (L_A \cdot L_B)$ satisfies (C) for
+$\cl(U \cdot V)$: $\weak \circ m = \weak \cdot \weak$ sends it into $S
+\cdot S \le S$, $\der \circ m = \der \otimes \der$ into $U \cdot V$, and
+$\dup \circ m = (m \otimes m) \circ \sigma_{23} \circ (\dup \otimes \dup)$,
+with $\sigma_{23}$ the middle symmetry, into $\cl(X \cdot X)$ by (B2) and
+(B5). So $m$ sends $\cl(L_A \cdot L_B)$, the guaranteed end of
+$\ival{L_A}{M_A} \tp \ival{L_B}{M_B}$, into $L_{A \tp B}$. Likewise $Y :=
+m \circ (L_A \cdot M_B \orp M_A \cdot L_B)$ satisfies (D) for $L_{A \tp
+B}$ and $\cl(U \cdot V' \orp U' \cdot V)$, so $m$ sends the allowed end
+into $M_{A \tp B}$. So $\ival{L}{M}$ is a lift.
+
+If $A$ is \tgt\ and $Q$ satisfies (D) for $P := L_A$ and $U' = U$, then
+``$L_A$ or $Q$'' satisfies (C), so $Q \le L_A$; hence $M_A = L_A$, and the
+least lift keeps \tgt\ types. By~(1), $P_A$ satisfies (C), so $P_A \le
+L_A$; then $Q_A$ satisfies (D) for $P := L_A$, as $\cl(P_A \cdot Q_A \orp
+Q_A \cdot P_A) \le \cl(L_A \cdot Q_A \orp Q_A \cdot L_A)$, so $Q_A \le
+M_A$. Finally, let $(C, \omega, \delta)$ be a commutative comonoid of the
+\intv\ kind, $C = \ival{P_C}{Q_C}$ on $\Theta$, and $f \colon C \to A$ a
+map. As $\weak \circ f^\sharp = \omega$, $\der \circ f^\sharp = f$ and
+$\dup \circ f^\sharp = (f^\sharp \otimes f^\sharp) \circ \delta$, and
+$\omega$, $f$ and $\delta$ are maps, ``$L_A$ or $f^\sharp \circ P_C$''
+satisfies (C), and then ``$M_A$ or $f^\sharp \circ Q_C$'' satisfies (D)
+for $L_A$; so $f^\sharp$ is a map $C \to \ival{L_A}{M_A}$, and it is the
+only morphism of comonoids over $f$, by faithfulness.
+
+(4) By~(1) and Proposition~\ref{cfg:prop-rigid}(3): the polar lift has
+the least ends.
+
+(5) Let $x$ satisfy $L_{\unitp}$. By (C), $x_0 = \weak \circ x$ and $x_1
+= \der \circ x$ lie in $S$. Let $n \ge 2$ and suppose $x_{n-1}$ in $S$ for
+every such $x$. For $f$ with $\foc(f)$, the test $f \cdot (p_{n-1}
+\otimes p_1)$ meets $x \otimes y$ in $f \cdot x_{n-1} \cdot y_1$, accepted
+as $S$ is $\operatorname{Stab}(\foc)$; so it passes $L_{\unitp} \cdot
+L_{\unitp}$, hence $\dup \circ x$, which it meets in $f \cdot x_n$. So
+$x_n$ lies in $\pol(\foc) = S$, and $L_{\unitp} \le S^{\mathbb{N}}$; with
+(1) and (3), $\cl(S^!) \le P_{\unitp} \le L_{\unitp} \le S^{\mathbb{N}}$.
+Where $S = \eqto{\emptyconf}$, as at $\widetilde{\Fe}$,
+$\widetilde{\foc_+}$, $\widetilde{\Fpow}$, $\widetilde{\Frec}$ and every
+$\eqto{\lambda\emptyconf}$ (Table~\ref{cfg:tab-stab}), $S^{\mathbb{N}}$
+has the single point $\emptyconf^! = (\emptyconf)_k$. At
+$\widetilde{\Fone}$, a test $y$ passes $S^!$ exactly when $\sum_k
+\aug(y_k) = e$, as $\aug(y \circ s^!) = \sum_k \aug(y_k) \aug(s)^k$; then
+$\aug(y \circ x) = e$ for every $x$ in $S^{\mathbb{N}}$. At
+$\widetilde{\Fset}$, a test $y$ that passes $\emptyconf^!$ has $\sum_k
+y_k = \lambda\emptyconf$ with $\lambda > 1$, so $y_k = \eta_k \emptyconf$
+with $\eta_k \ge 0$, and for $x$ in $S^{\mathbb{N}}$, $x_k = \xi_k
+\emptyconf$ with $\xi_k \ge 1$, $y \circ x = \sum_k \eta_k \xi_k
+\emptyconf$ is accepted. At the empty focus $S$ is $\true$ and so is
+$\cl(S^!)$. In each case $S^{\mathbb{N}} \le \cl(S^!)$.
+
+At $\widetilde{\Ffin}$, $S$ is $\aug < \infty$; let $z$ pass
+$S^{\mathbb{N}} \cdot S^{\mathbb{N}}$ and $z_{kl} := z \circ (e_k \otimes
+e_l)$. Each $\aug(z_{kl})$ is finite, as $e_k \otimes e_l$ is in
+$S^{\mathbb{N}} \cdot S^{\mathbb{N}}$; so is $b_k := \sum_l \aug(z_{kl})
+= \aug(z \circ (e_k \otimes \emptyconf^!))$; and only finitely many $b_k$
+are nonzero, or else $x_k := b_k^{-1}\emptyconf$ on those $k$ gives
+$\aug(z \circ (x \otimes \emptyconf^!)) = \infty$. The same holds for
+$l$, so $z \circ \dup \circ x = \sum_{k, l} z_{kl} \cdot x_{k+l}$ is a
+finite sum with finite augmentation, accepted. So $S^{\mathbb{N}}$
+satisfies (C), and $L_{\unitp} = S^{\mathbb{N}}$, as (CL) gives
+$\cl(S^{\mathbb{N}}) \le L_{\unitp}$. At $\widetilde{\FGoI}$ only the
+weights at $\emptyconf$ matter, and $(z \circ (x \otimes y))(\emptyconf) =
+\sum_{k, l} a_{kl} \, x_k(\emptyconf) \, y_l(\emptyconf)$ with $a_{kl} :=
+z_{kl}(\emptyconf)$. With $x = y = \emptyconf^!$, $\sum_{k, l} a_{kl}$
+lies in $(1, \infty)$. If $b_k := \sum_l a_{kl}$ were positive for
+infinitely many $k$, the point $x$ with $x_k := \max(1,
+b_k^{-1})\emptyconf$ for those $k$ and $x_k := \emptyconf$ otherwise, in
+$S^{\mathbb{N}}$, would give $z \circ (x \otimes \emptyconf^!)$ the
+weight $\infty$ at $\emptyconf$; likewise for $l$. So finitely many
+$a_{kl}$ are nonzero, and for $x$ in $S^{\mathbb{N}}$ the weight $\sum_{k,
+l} a_{kl} \, x_{k+l}(\emptyconf)$ of $z \circ \dup \circ x$ at
+$\emptyconf$ is finite and at least $\sum_{k, l} a_{kl} > 1$. In both cases
+$x^* := ((k!)^2 \emptyconf)_k$ lies in $S^{\mathbb{N}}$, while the test
+$\zeta := (\emptyconf / k!)_k$ passes $S^!$, as $\zeta \circ s^! = e^s$,
+and meets $x^*$ in $\infty\emptyconf$, rejected.
+
+(6) Suppose that $\foc$ accepts some scalar, rejects $\zs$, and that
+$\foc(t + c \cdot Z)$ for every scalar $c$ only when $Z = \zs$. Let $A =
+\ival{S}{\true}$; then $L_A = L_{\unitp}$, and let $Q_0$ be satisfied by
+the $x$ with $S(x_0)$. $Q_0$ satisfies (D) for $P := L_{\unitp}$: the
+first two conditions hold by definition, and for the third let $z$ pass
+$L_{\unitp} \cdot Q_0 \orp Q_0 \cdot L_{\unitp}$. For $l \ge 1$, $\ell$
+in $L_{\unitp}$ and every scalar $c$, $e_0 + c \cdot e_l$ is in $Q_0$, so
+$z \circ (\ell \otimes (e_0 + c \cdot e_l)) = \sum_k z_{k0} \ell_k + c
+\cdot \sum_k z_{kl} \ell_k$ is accepted for every $c$, and $\sum_k z_{kl}
+\ell_k = \zs$. With $\ell = \emptyconf^!$, which is in $\cl(S^!) \le
+L_{\unitp}$, and nonnegative weights, $z_{kl} = \zs$ for $l \ge 1$, and
+symmetrically for $k \ge 1$. So $z \circ \dup \circ x = z_{00} \cdot x_0
+= z \circ (\emptyconf^! \otimes x)$, accepted. Hence $\cl(Q_0) \le M_A$,
+and $M_A \le Q_0$ by the first condition: $M_A = Q_0$, which holds of
+$e_0$. For $f$ with $\foc(f)$, the test $f \cdot p_1$ passes $S^!$, as
+$f \cdot s$ is accepted, and meets $e_0$ in $\zs$; so $e_0$ is not in
+$\cl(S^!)$, the allowed end of the polar lift. The hypothesis holds at
+every $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, which includes
+$\widetilde{\Fe}$: $c = \zs$ gives $t = \lambda\emptyconf$, and then $c
+= \emptyconf$ gives $Z = \zs$. At $\widetilde{\Fone}$, $c = \zs$ gives
+$\aug(t) = e$ and $c = \emptyconf$ gives $\aug(Z) = 0$. At
+$\widetilde{\foc_+}$, $\widetilde{\Fpow}$ and $\widetilde{\Frec}$ every
+accepted scalar has finite weights: for $\widetilde{\Frec}$, $a_K := K +
+\rec(K)$ has no clause $\emptyconf$ when $K \ne \emptyconf$, so the
+$n$-th power of $a_K$ vanishes on configurations with fewer than $n$
+terms; and $a_{\emptyconf} = \emptyconf$, with $e^{a_{\emptyconf}} =
+e\,\emptyconf$; so $c = \infty\emptyconf$ gives $Z = \zs$. At $\widetilde{\Fset}$,
+$c = [\nil]$ does, as $[\nil] \cdot Z$ has no clause $\emptyconf$. Each
+of these foci accepts some scalar and rejects $\zs$. At
+$\widetilde{\Ffin}$ and $\widetilde{\FGoI}$, ${!\unitp}$ is \tgt\ in both
+lifts, with the ends $L_{\unitp}$ and $\cl(S^!)$, which differ by~(5).
+
+(7) At the empty focus the polar of a predicate that holds of some point
+is $\false$, and $\pol(\false) = \true$; so the closed predicates are
+$\false$ and $\true$, and $\cl(X) = \true$ when $X$ holds of some point.
+If $U$ holds of some point, $\cl(U^!) =
+\true$, and~(1) gives $P_A = Q_A = \true$. If not, $\der \circ P_A \le U$
+gives $P_A = \false$, and then $\dup \circ Q_A \le \cl(\false) = \false$
+gives $Q_A = \false$. In both cases ${!A}$ is the polar lift's.
+
+(8) Let $S$ hold of some $c \ne \emptyconf$, as at $\widetilde{\Fone}$,
+$\widetilde{\Ffin}$, $\widetilde{\FGoI}$, $\widetilde{\Fset}$ and the
+empty focus. Then $c \cdot \emptyconf^!$ lies in $\cl(\true^!)$ by (B3),
+but it is no promotion, as $\weak \circ (c \cdot \emptyconf^!) = c$. At
+the other foci of Table~\ref{copying:table-foci} every accepted scalar has
+finite weights, as in~(6); a test $y$ that passes $(\infty\emptyconf)^! =
+(\emptyconf, \infty\emptyconf, \infty\emptyconf, \dots)$ has $y_k = \zs$
+for $k \ge 1$, so $e_0 + e_1$ meets it in $y_0 = y \circ
+(\infty\emptyconf)^!$, and lies in $\cl(\true^!)$. It is no promotion: its
+dereliction $\emptyconf$ would make it $\emptyconf^!$, whose coordinate
+$2$ is $\emptyconf$, not $\zs$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-sound} and Theorem~\ref{cfg:thm-sound-closure}}\label{cfg:app-sound}
+% ---------------------------------------------------------------------------
+
+\emph{The series of a proof.} Each kind is $*$-autonomous
+(Proposition~\ref{cfg:prop-slack}(1),
+Lemma~\ref{cfg:lem-closure-kinds}(6)), and a lift is a linear exponential
+comonad on it (Proposition~\ref{cfg:prop-rigid}(1)). Such a category
+interprets each proof of a sequent by a map from the unit to the type of
+the sequent \cite[p.~36 and \S7.4]{Mellies2009}, and a map from the unit
+is a point (Proposition~\ref{cfg:prop-slack}(4)), a guaranteed point
+in the \intv\ and \tgt\ kinds (Lemma~\ref{cfg:lem-closure-kinds}). The
+forgetful functor carries the structure of the kind and the lift to those
+of $\Kar(\Cfg)$ and its free exponential, and the renamings of packed
+symbols to renamings; so the series of the map is the interpretation of
+the proof in $\Kar(\Cfg)$, the same in every interpretation, at every
+focus, for every lift and in every kind. Rule by rule: an axiom is the
+idempotent of the object of its formula; exchange and par relabel; a cut
+composes in $\Cfg$; the tensor rule takes the product; dereliction,
+weakening and contraction compose with the transposes of $\der$, $\weak$
+and $\dup$; and promotion of $f \colon {!\Psi_1} \otimes \dots \otimes
+{!\Psi_n} \to \Psi$ gives ${!f} \circ m^{(n)} \circ (\dig \otimes \dots
+\otimes \dig)$, with $m_I$ for $n = 0$, which is $f^\sharp$: it is a
+morphism of comonoids, from a tensor of commutative comonoids, and $\der$
+sends it to $f$. This proves Theorem~\ref{cfg:thm-sound}(1) and
+Theorem~\ref{cfg:thm-sound-closure}(1). No step uses cut elimination.
+
+\emph{Nullary mix.} The empty sequent has the type $\cunitm$, or
+$\unitm = \ival{\foc}{\foc}$, whose points are the accepted scalars. So
+the series $m_0$ of the proof by the rule is a point exactly when
+$\foc(m_0)$, and then $m_0$ is a map from the unit, as $c \cdot m_0$ is
+accepted for $c$ in $\operatorname{Stab}(\foc)$. This proves
+Theorem~\ref{cfg:thm-sound}(2) and Theorem~\ref{cfg:thm-sound-closure}(2).
+
+\emph{Binary mix, sufficiency.} Read the rule as the composite of the
+tensor of the two maps with $\mu \cdot \mathrm{id} \colon P \otimes Q \to
+P \parr Q$, where $\otimes$ and $\parr$ are the tensor and par of the
+kind; the induction goes through whenever $\mu \cdot \mathrm{id}$ is a
+map for all types $P$ and $Q$. At $\eqto{\lambda\emptyconf}$, in
+\slack\ types, this is Proposition~\ref{cfg:prop-slack}(3) with
+$\mu = \lambda^{-1}\emptyconf$, and with the nullary rule read as
+$\lambda\emptyconf$ both rules are sound. At the empty focus, a \slack\
+type has no point or no test, as no scalar is accepted; if $u \cdot v$ is
+a point of $P \ctp Q$, then $P$ and $Q$ have no test, and $\mu \cdot u
+\cdot v$ is a map $P^* \to Q$, a point of $P \ctm Q$; if $x \cdot y$ is a
+test of $P \ctm Q$, then $P$ and $Q$ have no point, and $\mu \cdot x \cdot
+y$ is a test of $P \ctp Q$; so every $\mu$ reads the rule soundly. In the
+\intv\ and \tgt\ kinds, with $P = \ival{U}{U'}$ and $Q = \ival{V}{V'}$,
+\begin{leftdisplay}
+P \tm Q = \ival{\pol(\pol U' \cdot \pol V \orp \pol U \cdot \pol V')}{\pol(\pol U'
+  \cdot \pol V')},
+\end{leftdisplay}
+and on the generators $(x \otimes y) \circ (\mu \cdot u \cdot v) = \mu
+\cdot (x \circ u) \cdot (y \circ v)$; if $\foc(\mu \cdot s \cdot t)$
+whenever $\foc(s)$ and $\foc(t)$, then $\mu \cdot \mathrm{id}$ sends $U
+\cdot V$ and $U \cdot V' \orp U' \cdot V$ into the ends of $P \tm Q$, and
+by transfer it is a map. This condition says that $\mu$ is a map $\unitm
+= \ival{\foc}{\foc} \to \unitp = \ival{S}{S}$, as $S = \pol(\foc)$.
+
+\emph{Binary mix, necessity.} Let $u := [\sy a^+(\nil)]$ and $t_{\sy a} :=
+[\sy a^-(\nil)]$, so $t_{\sy a} \circ u = \emptyconf$, and $v$,
+$t_{\sy b}$ their copies on $\sy b$. The proof of ${\vdash} \alpha^*,
+\alpha, \beta^*, \beta$ by two axioms and the binary rule has a series
+whose type, for types $A$ and $B$ of $\alpha$ and $\beta$, has as points
+the maps $A \otimes B \to A \parr B$. Each such map sends the point $u
+\cdot v$ of $A \otimes B$ to a point of $A \parr B$.
+
+In \slack\ types, with $A = ((\{\sy a\}, e^{w_{\sy a}}), \eqto{u}, X)$,
+$X$ satisfied by the $f \cdot t_{\sy a}$ with $\foc(f)$, a \slack\ type,
+and $B = ((\{\sy b\}, e^{w_{\sy b}}), \eqto{v}, \false)$, a point of $A
+\ctm B$ is a map $g \colon A^* \to B$
+(Proposition~\ref{cfg:prop-slack}(4)), and $g \circ (f \cdot
+t_{\sy a}) = f \cdot w$, with $w := g \circ t_{\sy a}$, must be $v$ for
+every accepted $f$. If $s \cdot w = v$ for a scalar $s$ and a series $w$
+on $\{\sy b\}$, then $s = \sigma\emptyconf$ and $w = \sigma^{-1} v$ for
+some $\sigma$ in $(0, \infty)$: the only way to write the configuration of
+$v$ as a product with a configuration without literals is with
+$\emptyconf$, so $s(\emptyconf) \, w(v) = 1$, and $s(K) \, w(v) \le (s
+\cdot w)(K \cdot v) = 0$ for $K \ne \emptyconf$, $s(\emptyconf) \, w(E)
+\le (s \cdot w)(E) = 0$ for $E \ne v$. So at a focus that accepts two
+scalars, or a single one that is no $\lambda\emptyconf$ with $0 < \lambda
+< \infty$, $A \ctm B$ has no point, no map $A \ctp B \to A \ctm B$
+exists, and the sequent has no point: no reading of the rule is sound,
+whether or not it is a multiple of the product. At
+$\eqto{\lambda\emptyconf}$ the same types with $X$ satisfied by $\lambda
+t_{\sy a}$ alone show that $\mu \cdot \lambda \cdot v = v$, so $\mu =
+\lambda^{-1}\emptyconf$. This proves Theorem~\ref{cfg:thm-sound}(3)
+and~(4).
+
+In the \intv\ and \tgt\ kinds, with $A := \ival{\cl(\eqto{u})}{\cl(\eqto{u})}$
+and $B$ its copy on $\sy b$, the guaranteed end of $A \tm B$ is
+$\pol(\pol(\eqto{u}) \cdot \pol(\eqto{v}))$. The tests $f \cdot t_{\sy a}$
+and $g \cdot t_{\sy b}$, for accepted $f$ and $g$, are in $\pol(\eqto{u})$
+and $\pol(\eqto{v})$, so a point $p$ of that end has $\foc(f \cdot g \cdot
+\pi_p)$ for all accepted $f$ and $g$, where $\pi_p := (t_{\sy a} \otimes
+t_{\sy b}) \circ p$ is a scalar. If no scalar $\mu$ has $\foc(\mu \cdot s
+\cdot t)$ for all accepted $s$ and $t$, the end has no point, and the
+sequent none. For the multiple $\mu$ of the product, the series $\mu \cdot
+u \cdot v$ needs $\foc(\mu \cdot s \cdot t)$ for all accepted $s$ and $t$,
+which gives the necessity in Theorem~\ref{cfg:thm-sound-closure}(3).
+
+\emph{The values in Theorem~\ref{cfg:thm-sound-closure}(3).} Write
+$\mathcal{M}$ for the condition $\foc(\mu \cdot s \cdot t)$ for all
+accepted $s$, $t$, and note $(\mu \cdot s \cdot t)(\emptyconf) =
+\mu(\emptyconf) \, s(\emptyconf) \, t(\emptyconf)$ and $\aug(\mu \cdot s
+\cdot t) = \aug(\mu) \aug(s) \aug(t)$. At $\eqto{\lambda\emptyconf}$,
+$\mathcal{M}$ says $\lambda^2 \mu = \lambda\emptyconf$. At
+$\widetilde{\Fone}$ it says $\aug(\mu) e^2 = e$; at $\widetilde{\Ffin}$,
+$\aug(\mu) < \infty$, using $s = t = \emptyconf$; at $\widetilde{\FGoI}$,
+$\mu(\emptyconf) \, a \, b \in (1, \infty)$ for all $a, b \in (1,
+\infty)$, that is, $1 \le \mu(\emptyconf) < \infty$; at
+$\widetilde{\Fset}$, $\mu \cdot \lambda_1 \lambda_2 \emptyconf$ must be a
+multiple of $\emptyconf$ above $1$ for all $\lambda_1, \lambda_2 \in (1,
+\infty]$, so $\mu = \kappa\emptyconf$ with $\kappa \ge 1$. At
+$\widetilde{\foc_+}$, $s = t = e\emptyconf$ forces $\mu(\emptyconf) > 0$;
+then for $s = t = e^{[\nil]}$ the product $\mu \cdot e^{2[\nil]}$ has the
+positive weight $\mu([\nil]) + 2\mu(\emptyconf)$ at $[\nil]$, so it must
+be $e^{[\nil]}$, which forces $\mu(\emptyconf) = 1$ and $\mu([\nil]) =
+-1$, impossible. At $\widetilde{\Fpow}$, $s = t = e\emptyconf$ makes $\mu
+= \mu_0 \emptyconf$ with $\mu_0 e^2 = e^{2^k}$, and $s = e\emptyconf$, $t
+= e^2\emptyconf$ give $\mu_0 e^3 = e^{2^j}$; so $2^j - 2^k = 1$, $\mu_0 =
+e^{-1}$, and $s = t = e^2\emptyconf$ give $e^3\emptyconf$, rejected. At
+$\widetilde{\Frec}$, the accepted $e^{a_K}$ have the weight $e$ at
+$\emptyconf$ for $K = \emptyconf$ and $1$ otherwise, as $\rec(K)$ has no
+clause $\emptyconf$; $s = t = e^{a_{\emptyconf}}$ gives $\mu(\emptyconf)
+\in \{e^{-2}, e^{-1}\}$ and $s = t = e^{a_{[\nil]}}$ gives
+$\mu(\emptyconf) \in \{1, e\}$, a contradiction.
+
+Finally, with both rules, the induction needs both maps, which proves
+Theorem~\ref{cfg:thm-sound-closure}(4). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-comparison}}\label{cfg:app-comparison}
+% ---------------------------------------------------------------------------
+
+Write $L := L_{\mathbf D}$. Each ${!B}$ is a \slack\ type by its polar
+conjunct. The structure maps and the ${!g}$ send promotions of points to
+promotions of points, or to their products (\S\ref{cfg:app-extensions});
+this gives the point conditions, and the polar conjunct of each test
+condition, as in the proof of Proposition~\ref{cfg:prop-rigid}(3). It
+remains to show the conjunct $\Sigma^\sharp$ of each test condition; let
+$r$ be admissible for the type in question.
+\begin{itemize}
+\item $\der$: for a test $x$ of $A$, $x \circ \der \circ r^\sharp = x
+  \circ r$, which satisfies $\Sigma$ as $r$ is admissible.
+\item $\weak$: for an accepted $s$, $s \circ \weak \circ r^\sharp = s
+  \cdot \omega$, which satisfies $\Sigma$ by (T1).
+\item $\dup$: for a test $z$ of ${L(A)} \ctp {L(A)}$, $z \circ \dup \circ
+  r^\sharp = w \circ \delta$ with $w := z \circ (r^\sharp \otimes
+  r^\sharp)$, by (C1). For $\eta$ in $H$, $w \circ (\eta \otimes
+  \mathrm{id}) = (z \circ ((r \circ \eta)^! \otimes \mathrm{id})) \circ
+  r^\sharp$ by (C2); as $r \circ \eta$ is a point of $A$, the section $z
+  \circ ((r \circ \eta)^! \otimes \mathrm{id})$ is a test of $L(A)$, and
+  it satisfies $\Sigma$ after $r^\sharp$. The other side is the same, and
+  (T2) gives $\Sigma(w \circ \delta)$.
+\item ${!g}$, for a map $g \colon A \to A'$: $t \circ {!g} \circ r^\sharp
+  = t \circ (g \circ r)^\sharp$ by (C3), and $g \circ r$ is admissible for
+  $A'$, as $g$ sends points to points and pulls tests back to tests.
+\item $\dig$: $t \circ \dig \circ r^\sharp = t \circ (r^\sharp)^\sharp$ by
+  (C4), and $r^\sharp$ is admissible for $L(A)$: $r^\sharp \circ \eta =
+  (r \circ \eta)^!$ is a point of $L(A)$, and $\Sigma(t' \circ r^\sharp)$
+  for every test $t'$ of $L(A)$, by the definition of
+  $\Sigma^\sharp_A$.
+\item $m_I$: a test $t$ of $L(\cunitp)$ gives $t \circ m_I = t \circ
+  \emptyconf^!$, accepted by the polar conjunct.
+\item $m$: for a test $t$ of $L(A \ctp B)$ and a point $u$ of $A$, the
+  section $t \circ m \circ (u^! \otimes \mathrm{id})$ must be a test of
+  $L(B)$, and $t \circ m \circ (u^! \otimes r^\sharp) = t \circ (u \otimes
+  r)^\sharp$ by (C5); $u \otimes r$ is admissible for $A \ctp B$, as $(u
+  \otimes r) \circ \eta = u \cdot (r \circ \eta)$ and, for a test $z$ of
+  $A \ctp B$, $z \circ (u \otimes r) = (z \circ (u \otimes \mathrm{id}))
+  \circ r$ with $z \circ (u \otimes \mathrm{id})$ a test of $B$. The other
+  side is the same.
+\end{itemize}
+If $H$ is empty, then for every test $x$ of $D$, (T2) applies to $z := x
+\otimes \omega$ with no hypothesis, and $z \circ \delta = x$ by the
+counit law; so $\Sigma$ holds of every test, and so does
+$\Sigma^\sharp_B$. Under the last hypothesis, for a point $v$ of $B$, $r
+:= v \circ \omega$ is admissible: $r \circ \eta = v$, and $y \circ r = (y
+\circ v) \cdot \omega$ satisfies $\Sigma$ by (T1). So a test $t$ in
+$\Sigma^\sharp_B$ has $\Sigma(t \circ r^\sharp)$, hence $\foc(t \circ
+r^\sharp \circ \eta)$, and $r^\sharp \circ \eta = v^!$ by (C2). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-meets}}\label{cfg:app-meets}
+% ---------------------------------------------------------------------------
+
+(1) All lifts give ${!A}$ the points $U^!$
+(Proposition~\ref{cfg:prop-rigid}(2)), and the meet $M$ of a family
+$(L_i)$ gives it the tests satisfying every $T^i_A$; as $U^! \le
+\pol(T^i_A)$, ${M(A)}$ is a \slack\ type. The point conditions do not
+depend on the lift. For the test conditions: a test of $A$ or of
+$\cunitp$ composed with $\der$ or $\weak$ satisfies each $T^i_A$; a test
+of $M(A')$ composed with ${!g}$ satisfies each $T^i_A$; a test of $M(A)
+\ctp M(A)$ is one of $L_i(A) \ctp L_i(A)$ for each $i$, as the points
+agree and the tests of $M(A)$ are fewer, so its composite with $\dup$
+satisfies each $T^i_A$; a test $t$ of $M(M(A))$ satisfies $T^i$ for the
+type $M(A)$, and as $\mathrm{id} \colon L_i(A) \to M(A)$ is a map, so is
+$L_i(\mathrm{id}) = \mathrm{id} \colon L_i(L_i(A)) \to L_i(M(A))$, so $t$
+is a test of $L_i(L_i(A))$ and $t \circ \dig$ satisfies $T^i_A$; for
+$m_I$ and $m$, a test of the target for $M$ is one for each $L_i$, and the
+tests of a tensor $M(A) \ctp M(B)$ are those whose sections satisfy every
+$T^i$. The polar lift belongs to every family of all lifts, so the meet of
+all lifts exists.
+
+(2) $T_A \le \pol(P_A) = \pol(U^!)$, as ${!A}$ is a \slack\ type.
+
+(3) Let $C = (\Phi, U, X)$. If $U$ holds of some point, $T_C \le
+\pol(U^!)$, which is $\false$ at the empty focus. If not, $L(C)$ has no
+point, so every morphism $z \colon {!\Phi} \otimes {!\Phi} \to I$ is a
+test of $L(C) \ctp L(C)$, and $z \circ \dup$ satisfies $T_C$; with $z :=
+t \otimes \weak$ this gives $T_C(t)$ for every $t$, and $\pol(U^!) =
+\pol(\false) = \true$. In both cases $T_C = \pol(U^!)$.
+
+(4) $(D, \omega, \delta)$ is a commutative comonoid, as the laws hold
+summand by summand, and $\omega \circ i_k = \omega_k$, $\delta \circ i_k =
+(i_k \otimes i_k) \circ \delta_k$, so each $i_k$ is a morphism of
+comonoids and each $i_k \circ \eta$, $\eta \in H_k$, is group-like.
+(T1): $s \cdot \omega \circ i_k = s \cdot \omega_k$. (T2): for a test $z$
+of $D \otimes D$ satisfying the hypothesis, let $z_k := z \circ (i_k
+\otimes i_k)$; then $(z \circ \delta) \circ i_k = z_k \circ \delta_k$,
+and for $\eta \in H_k$, $z_k \circ (\eta \otimes \mathrm{id}) = (z \circ
+(i_k \circ \eta \otimes \mathrm{id})) \circ i_k$ satisfies $\Sigma_k$; so
+(T2) for $\mathbf D_k$ gives $\Sigma_k(z_k \circ \delta_k)$. A morphism $r
+\colon D \to \Phi$ is admissible exactly when each $r \circ i_k$ is
+admissible for $\mathbf D_k$, every pair of morphisms $r_k \colon D_k \to
+\Phi$ is $(r \circ i_k)_k$ for $r := \sum_k r_k \circ p_k$, and $r^\sharp
+\circ i_k = (r \circ i_k)^\sharp$, as $i_k$ is a morphism of comonoids.
+If $V$ holds of some point $v$, each $\mathbf D_k$ has the admissible
+morphism $v \circ \omega_k$ (proof of
+Proposition~\ref{cfg:prop-comparison}), so $\Sigma^\sharp_B$ for
+$\mathbf D$ is the conjunction of those for $\mathbf D_1$ and $\mathbf
+D_2$. If not, a test comonoid with an admissible morphism has $H$ empty,
+and then $\Sigma$ holds of every test (proof of
+Proposition~\ref{cfg:prop-comparison}); so $\Sigma^\sharp_B$ is $\true$
+for $\mathbf D$, $\mathbf D_1$ and $\mathbf D_2$ alike. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-every-lift}}\label{cfg:app-every-lift}
+% ---------------------------------------------------------------------------
+
+The points $u^!$ are group-like (Corollary~\ref{cfg:cor-free-exponential}).
+(T1): $\weak$ is a map $L(C) \to \cunitp$, and the tests of $\cunitp$ are
+the accepted scalars. (T2): the tests of $L(C) \ctp L(C)$ are exactly the
+$z$ whose sections at the points of $L(C)$, the elements of $H$, satisfy
+$T_C$, and $\dup$ is a map. So $\mathbf L(C)$ is a test comonoid.
+
+Let $B$ and $C$ be types and $T_B(t)$. First, $t$ passes $V_B^! = P_B$.
+Second, an admissible $r \colon {!\Phi_C} \to \Phi_B$ is a map $L(C) \to
+B$: it sends the points $u^!$ of $L(C)$ to points of $B$, and pulls the
+tests of $B$ back into $T_C$. So ${!r} \circ \dig$ is a map $L(C) \to
+L(B)$, and it is $r^\sharp$, as both are morphisms of comonoids that
+$\der$ sends to $r$; hence $T_C(t \circ r^\sharp)$. So $t$ is a test of
+$L_{\mathbf L(C)}(B)$. Conversely, take $C = B$: $\der \colon L(B) \to
+B$ is a map, hence admissible, and $\der^\sharp = \mathrm{id}$; so a test
+$t$ of $L_{\mathbf L(B)}(B)$ has $T_B(t \circ \mathrm{id})$. As
+$L_{\mathbf L(C)}(B)$ has the points $V_B^!$, $L$ is the meet of the
+lifts $L_{\mathbf L(C)}$ (Proposition~\ref{cfg:prop-comparison}). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Example~\ref{cfg:ex-lifts}}\label{cfg:app-ex-lifts}
+% ---------------------------------------------------------------------------
+
+Write $x_g := x \circ e_g$ and $z_{gh} := z \circ (e_g \otimes e_h)$; all
+weights are nonnegative, so a sum of series is $\zs$ only if each term is.
+
+(1) $D_G$ is a commutative comonoid: $(\omega \otimes \mathrm{id}) \circ
+\delta = \sum_k e_k \circ p_k = \mathrm{id}$, as $0 + j = k$ only for $j
+= k$; coassociativity and commutativity come from those of $G$. $\eta$ is
+group-like, as $\delta \circ \eta = \sum_{i, j} e_i \otimes e_j$. (T1):
+$s \cdot \omega$ has the single grade $0$, of value $s$. (T2) for the
+single-grade predicate: if the sections $z \circ (\eta \otimes
+\mathrm{id})$ and $z \circ (\mathrm{id} \otimes \eta)$, of components
+$\sum_g z_{gh}$ and $\sum_h z_{gh}$, have single grades $h_0$ and $g_0$,
+then $z_{gh} = \zs$ unless $(g, h) = (g_0, h_0)$, so $z \circ \delta$,
+of components $\sum_{i + j = k} z_{ij}$, has the single grade $g_0 + h_0$,
+of the accepted value $z_{g_0 h_0}$. For the six grades: $(z \circ
+\delta) \circ \eta = z \circ (\eta \otimes \eta)$ is accepted; if $(z
+\circ \delta)_{(0,0)} = z_{(0,0)(0,0)} \ne \zs$ and $z_{gh} \ne \zs$ for
+some $g$, $h$ one of which has a positive second coordinate, say $g$, then
+the section $z \circ (\mathrm{id} \otimes \eta)$ is nonzero at $(0,0)$
+and at $g$, so it is nonzero at some $g'$ with second coordinate $2$, and
+$z_{g' h'} \ne \zs$ for some $h'$; then $g' + h'$ has second coordinate
+$2$ and $(z \circ \delta)_{g' + h'} \ne \zs$.
+
+(2) The counit law and coassociativity are checked on $\eta$ and $\xi$:
+$\delta$ sends $\xi$ to $\xi \otimes \eta + \eta \otimes \xi$ and $\eta$
+to $\eta \otimes \eta$. (T1): $(s \cdot \omega) \circ \xi = \zs$. (T2):
+with $z_{ab} := z \circ (a \otimes b)$ for $a, b \in \{\eta, \xi\}$, the
+hypothesis gives $\foc(z_{\eta\eta})$, $z_{\eta\xi} = n z_{\eta\eta}$ and
+$z_{\xi\eta} = n' z_{\eta\eta}$; and $(z \circ \delta) \circ \eta =
+z_{\eta\eta}$, $(z \circ \delta) \circ \xi = (n + n') z_{\eta\eta}$.
+
+(3) (T1): the support of $s \cdot \omega$ is $\{0\} \times
+\operatorname{supp}(s)$. (T2): if $(n, K)$ is in the support of $z \circ
+\delta$, then $z_{kl}(K) \ne 0$ for some $k + l = n$, so $(k, K)$ and $(l,
+K)$ are in the supports of the two sections, and the support of $z \circ
+\delta$ lies in their fibrewise sum. With all subsets, $\Sigma$ holds of
+every test and the lift is the polar lift. With the sets of one first
+coordinate, an admissible $r$ has $\foc(y \circ r \circ \eta)$ for the
+tests $y$ of $B$, as $r \circ \eta$ is a point of $B$, so $y \circ r$ has
+a single grade of accepted value; and the polar conjunct makes the single
+grade of $t \circ r^\sharp$ accepted, as $t \circ r^\sharp \circ \eta = t
+\circ (r \circ \eta)^!$. So the admissible morphisms and the tests agree
+with those of the count lift.
+
+(4) Proposition~\ref{cfg:prop-meets}(1). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-mll}}\label{cfg:app-mll}
+% ---------------------------------------------------------------------------
+
+Each leaf $l$ of a sequent carries its own symbol $\sy a_l$; a leaf is
+\emph{positive} or \emph{negative} as it is an atom $\alpha$ or a dual
+atom $\alpha^*$. A \emph{leaf test} is a test of the atom's type at a positive leaf
+and a point of it at a negative leaf. By
+Proposition~\ref{cfg:prop-slack}(1) and~(4), the tests of a par are
+the products of tests, the points of a tensor are the products of points,
+its tests are the maps from one factor to the dual of the other, and a
+series is a point of a sequent exactly when, for each component and all
+tests of the other components, the composite is a point of that
+component. All weights are nonnegative, so a configuration of positive
+weight in a sum of composites survives in the result. The series of a
+proof net is uniform at every focus and those of a mix net $\pi$,
+multiplied by $\lambda^{1 - \chi}$, at $\eqto{\lambda\emptyconf}$, by
+Theorem~\ref{cfg:thm-sound}: a proof with the linking $\pi$ exists by the
+theorems of Danos and Regnier and of Fleury and Retor\'e
+(Definition~\ref{def:nets}), and a proof of a mix net uses $\chi - 1$
+binary mixes, as each axiom adds a piece and each tensor or mix joins two.
+
+\emph{(1).} Let $f$ be uniform. For an atom whose occurrences among the
+$\ell_i$ are negative, interpret it by $A_U := ((\{\sy a\}, e^{w_{\sy
+a}}), U, \false)$, and otherwise by $A_U^*$; then every $\ell_i$ is the
+dual of a type without tests, every $m_j$ is a type without tests, and
+so is $G$, whose points are the products and whose tests are none, as a
+map into a type without points from a type with a point fails. So $f$
+must satisfy $f \circ (u_1 \cdots u_n) = v_1 \cdots v_n$, with $v_j$
+satisfying the predicate of $m_j$, whenever $u_i$ satisfies that of
+$\ell_i$; nothing else is asked. Fix a finite set $Q$ of symbols, and for
+each $i$ distinct unary symbols $\sy D_{i,k}$, $k \ge 1$, outside $Q$; let
+$u^{(i)} := \sum_{m \ge 0} [\sy a^+(y_1), \sy D_{i,1}(y_1), \dots, \sy
+a^+(y_m), \sy D_{i,m}(y_m)]$, and let the predicate of each atom be
+satisfied by the $u^{(i)}$ at its occurrences. Then $f \circ (u^{(1)}
+\cdots u^{(n)})$ is a product with one factor at each output leaf; as
+each factor has the weight $1$ at $\emptyconf$, the factors are
+determined, and $f \circ (u^{(1)} \cdots u^{(n)}) = u^{(\tau(1))} \cdots
+u^{(\tau(n))}$, read at the output leaves, for a function $\tau$ that
+respects atoms. A configuration $K$ of $f$ with $m_i$ literals at the
+input leaf $i$ meets the configuration of size $m_i$ of $u^{(i)}$ through
+every bijection, and each is solvable, as each probe variable occurs
+once in a literal and once in a recorder $\sy D_{i,k}$; the residual is
+$K$ without its input literals, with one recorder $\sy D_{i,k}(t)$ for
+each input literal $\sy a_i^-(t)$. So every residual is a configuration
+$Q_{m'} := \prod_j [\sy a_{n+j}^+(y_{jk}), \sy D_{\tau(j),k}(y_{jk}) : k
+\le m'_j]$ of the right side. If $K$ had a plain term, taking $Q$ to
+contain its symbols, its residual would keep a plain term without a
+recorder symbol, which no $Q_{m'}$ has; so $f$ has no plain term. If
+$\tau(j) = \tau(j') = i$ for $j \ne j'$, the right side has, with the
+weight $1$, the $Q_{m'}$ with $m'_j = m'_{j'} = 1$ and all other $m'$
+zero, which carries $\sy D_{i,1}$ twice, and no residual does; so $\tau$
+is a bijection, and let $\sigma := \tau^{-1}$. A residual equal to some
+$Q_{m'}$ forces $m_i = m'_{\sigma(i)}$, recorder arguments that are
+distinct variables, and output literals at the leaf $n + j$ whose
+variables are each the argument of exactly one input literal at the leaf
+$\tau(j)$ and of nothing else, as the variables of $K$ are not
+instantiated. So $K$ is $W^m_\sigma := \prod_i w_{i, n+\sigma(i)}^{m_i}$.
+The $m! := \prod_i m_i!$ leafwise bijections send $W^m_\sigma$ to
+$Q_{m'}$, and no other configuration does, so $m! \, f(W^m_\sigma) = 1$,
+and $f = e^{\pi_\sigma}$. Each $\pi_\sigma$ is a proof net.
+
+\emph{(3), at $\eqto{\emptyconf}$.} Let $c_0 \ne c_1$ be constants, $P :=
+e^{[\sy a^+(y)]}$ and $T := e^{-1} e^{[\sy a^-(y)]}$. A test
+$e^{[\sy a^-(t')]}$ meets $e^{[\sy a^+(t)]}$, when $t$ and $t'$ unify,
+through $n!$ bijections at size $n$, so in $\sum_n n! / (n!)^2 \,
+\emptyconf = e\emptyconf$; and $[\sy a^-(c_0)]^k$ meets $e^{[\sy
+a^+(c_0)]}$ in $\emptyconf$. So these are \slack\ types at
+$\eqto{\emptyconf}$:
+\begin{leftdisplay}
+&P_{\mathrm f} := (\{P\}, \{T\}), \quad P_0 := (\{e^{[\sy a^+(c_0)]}\},
+  \{T\}), \quad P_1 := (\{P\}, \{e^{-1} e^{[\sy a^-(c_0)]}\}),\\
+&P_2 := (\{e^{[\sy a^+(c_0)]}, e^{[\sy a^+(c_1)]}\}, \{T\}), \quad
+  P_2' := (\{P\}, \{e^{-1} e^{[\sy a^-(c_0)]}, e^{-1} e^{[\sy
+  a^-(c_1)]}\}),\\
+&P_3 := (\{e^{[\sy a^+(c_0)]}\}, \{e^{-1} e^{[\sy a^-(c_0)]}\} \cup
+  \{[\sy a^-(c_0)]^k : k \ge 0\}).
+\end{leftdisplay}
+\emph{Lemma BT.} In every interpretation at $\eqto{\emptyconf}$, choose a
+leaf test $\tau^l$ at each leaf. Then for every formula $F$ and switching
+$S$: (B1) $\tau(F) := \prod_l \tau^l$ is a test of $F$; (B2) every point
+$p$ of $F$, composed with $\tau^l$ at all leaves outside a block $b$ of
+$S$, is a product $\prod_{l \in b} v^l$ of leaf points, points of the
+atom at positive leaves and tests at negative ones; (B3) $\tau(F) \circ p
+= \emptyconf$. By induction on $F$: at a leaf, (B3) is compatibility. For
+$G \tm H$, the tests are products of tests, and for a block $b$ of $G$,
+$p$ is a map $G^* \to H$, so $\tau(H) \circ p$ is a point of $G$, and (B2)
+for $G$ applies. For $G \tp H$, a point $q$ of $G$ gives $\tau(G \tp H)
+\circ_G q = (\tau(G) \circ q) \cdot \tau(H) = \tau(H)$ by (B3), as a
+factor without literals on the composed symbols passes through, and
+likewise for $H$; so $\tau(G) \cdot \tau(H)$ is a map $G \to H^*$. For $p
+= q \cdot r$ and the root block, (B2) for $G$ and $H$ apply; for a block
+of $G$, first $\tau(H) \circ r = \emptyconf$. (B3) follows from (B2).
+
+Let $f$ be uniform at $\eqto{\emptyconf}$, and $K$ range over its
+configurations. (S1) Read every atom as $P_{\mathrm f}$, fix a switching
+and a block $b$, and test the leaves outside $b$ by $T$ and $P$. A test
+$e^{[\sy a^\mp(y)]}$ at a leaf with $k$ literals of $K$ meets them through
+$k!$ bijections, each binding only its own fresh variables, so the
+composite is a constant times $\sum_K f(K) \, K|_b$, where $K|_b$ keeps
+the literals of $K$ at the leaves of $b$ and its plain terms. By (B2) it
+is a constant times $\prod_{l \in b} e^{[\sy a_l^\pm(y)]}$. So no $K$ has
+a plain term, the literals of $K$ at the leaves of one block have bare and
+pairwise distinct variables, and each leaf has literals in some $K$.
+(S2) Read one atom $\gamma$ as $P_0$ and the others as $P_{\mathrm f}$.
+The tests $e^{[\sy a^+(c_0)]}$ at the negative leaves of $\gamma$ outside
+$b$ bind their variables to $c_0$, all matchings stay solvable, and the
+target of (B2) has $c_0$ exactly at the positive leaves of $\gamma$ in
+$b$; so (a) every positive literal of $\gamma$ in $b$ shares its variable
+with a negative literal of $\gamma$ outside $b$, and (b) no other literal
+in $b$ does. $P_1$ gives the duals (a$'$) and (b$'$). Let $y$ occur in a
+literal of $\gamma$; by (a$'$) it occurs in a positive literal $\ell$ at a
+leaf in a block $b$; by (a) in a negative literal $\ell'$ outside $b$; by
+(b$'$) at $b$, (b) at the block of $\ell'$, and (S1), in no other literal of
+$\gamma$; and a literal of another atom containing $y$ would lie in a
+block that $\ell'$ is outside of, against (b) there. So each variable
+occurs in exactly two literals, at dual leaves of one atom in different
+blocks of every switching: $K$ is a product of wires. (S3) Read $\gamma$
+as $P_2$ and test each negative leaf $q$ outside $b$ by $e^{[\sy
+a^+(c_{\kappa(q)})]}$, $\kappa(q) \in \{0, 1\}$. By (B2) all literals at
+a positive leaf $i \in b$, in all $K$, get one label; if they were wired
+to two leaves $q_1 \ne q_2$, the choice $\kappa(q_1) \ne \kappa(q_2)$
+would contradict this. So all literals at $i$ go to one leaf $\pi(i)$;
+$P_2'$ gives the dual, and with (S1) $\pi$ is a linking and $K =
+\prod_{l \in \pi} w_l^{m_l}$. (S4) Read every atom as $P_3$, fix a block
+$b$, test each positive leaf $q$ outside $b$ by $[\sy a^-(c_0)]^{k_q}$
+and each negative one by $e^{[\sy a^+(c_0)]}$. The first needs exactly
+$k_q$ literals at $q$ and gives $k_q!$ bijections. By (B2) the result is a
+product of leaf points; at a negative leaf $j \in b$ it has a fixed
+number $k_{\pi^{-1}(j)}$ of literals, so the leaf point there is
+$[\sy a^-(c_0)]^{k_{\pi^{-1}(j)}}$, and comparing weights gives $f(\prod_l
+w_l^{m_l}) = \prod_l 1/m_l!$ for every $m$, as no link has both ends in
+$b$, by (S2), and every $m$ arises.
+So $f = e^\pi$. (S5) \emph{Lemma J.} Read every atom as $P_{\mathrm f}$.
+For a block $b$ with $n_*(b)$ negative leaves, let $J_b := e^{n_*(b) - 1}
+e^{\sigma_b}$, where $\sigma_b$ is the one clause with a literal of the
+opposite sign at each leaf of $b$, all with one variable, and $J_S :=
+\prod_b J_b$. As in Lemma BT, $J_S$ is a test of each formula, every
+point composed with $J_{b'}$ for all $b' \ne b$ is $\prod_{l \in b}$ of
+$P$ and $T$, and $J_S \circ p = \emptyconf$; the new step is at the root
+block of a tensor, where $e^{\sigma_b}$ composed along $b_G$ with
+$\prod_{l \in b_G} e^{[\sy a_l(z)]}$ is $e^{\sigma_{b_H}}$, through
+$(n!)^{|b_G|}$ solvable bijections of weight $(1/n!)^{1 + |b_G|}$ at size
+$n$, and $e^{n_*(b) - 1} e^{-n_*(b_G)} = e^{n_*(b_H) - 1}$. For a linking
+$\pi$, $J_S \circ e^\pi = \prod_C e^{-\chi_C} \sum_n (n!)^{-\chi_C}$ over
+the components $C$ of the switching graph, where $\chi_C$ is the number
+of blocks minus the number of links of $C$: on $C$ all copy numbers
+agree, there are $(n!)^{2 \cdot \#\mathrm{links}}$ solvable bijections,
+and each link has one negative end. A tree gives $e^{-1} e = 1$, and a
+component with a cycle gives $\infty$. So $J_S \circ e^\pi =
+\emptyconf$ forces $\pi$ to be a mix net.
+
+\emph{(3), at $\eqto{\lambda\emptyconf}$.} Send an interpretation $I$ at
+$\eqto{\lambda\emptyconf}$ to the interpretation $I'$ at
+$\eqto{\emptyconf}$ with the same points and the tests divided by
+$\lambda$. By induction, the points of a formula $F$ in $I$ are
+$\lambda^{c(F)}$ times those in $I'$, and its tests $\lambda^{1 - c(F)}$
+times, with $c(\alpha) = 0$, $c(\alpha^*) = 1$, $c(G \tp H) = c(G) +
+c(H)$, $c(G \tm H) = c(G) + c(H) - 1$: the exponents of the tests of a
+tensor match, as $(1 - c(G \tp H)) + c(G) = 1 - c(H)$. For a sequent
+$c = 1 - \chi$, by counting leaves, tensors and pars. So the uniform
+points at $\eqto{\lambda\emptyconf}$ are $\lambda^{1 - \chi}$ times those
+at $\eqto{\emptyconf}$.
+
+\emph{(2).} A type \slack\ at a focus is \slack\ at every larger one,
+and maps do not depend on the focus, so the uniform points at a focus
+$\foc$ are among those at each $\eqto{s}$ with $\foc(s)$. Let $\foc$
+accept $\lambda\emptyconf$ and another scalar $s$; by~(3) a uniform $f$ is
+$\lambda^{1 - \chi} e^\pi$ for a mix net $\pi$. If $s = \mu\emptyconf$
+with $0 < \mu < \infty$, then also $f = \mu^{1 - \chi} e^{\pi'}$; the
+linking is read off the support, so $\pi' = \pi$, and $\lambda \ne \mu$
+gives $\chi = 1$. Otherwise $s$ is not invertible: if $a \cdot b =
+\emptyconf$ for scalars $a$ and $b$, then $a$ and $b$ are positive finite
+multiples of $\emptyconf$, as in the proof of
+Theorem~\ref{cfg:thm-sound}(4). Interpret every atom by the \emph{ladder}
+$\mathrm{Lad}_s := ((\{\sy a\}, e^{w_{\sy a}}), \{p_i\}, \{q_j\})$, with
+pairwise distinct ground terms $c_{ij}$, $i, j \in \mathbb{Z}$, $p_i :=
+\sum_j s^{[i > j]} [\sy a^+(c_{ij})]$ and $q_j := \sum_i s^{[i \le j]}
+[\sy a^-(c_{ij})]$; as $q_j \circ p_i = s$, it is \slack\ at $\eqto{s}$.
+Read the code $c_{ij}$ as the pair $(P, T) := (i, j)$ at a positive leaf
+and $(j + 1, i)$ at a negative one: a leaf point fixes $P$ and has the
+weight $s^{[P > T]}$ at each $T$, a leaf test fixes $T$ and has the weight
+$s^{[P \le T]}$, and a link from a positive leaf $l$ to a negative leaf
+$l'$ reads $P_l = T_{l'}$ and $P_{l'} = T_l + 1$, so exactly one of its
+ends has $P > T$. For a block $b$ and a floor $K_b$, let $\tau^b$ have the
+weight $s^{1 - \#\{l \in b : P_l > T_l\}}$ at the tuples with $T_l =
+\max(K_b, \max_{l' \in b \setminus l} P_{l'})$ for all $l \in b$, and
+$\zs$ elsewhere; there at most one leaf has $P > T$. As in Lemma BT,
+$\tau_S := \prod_b \tau^b$ is a test of each formula, and every point
+composed with $\tau^{b'}$ for $b' \ne b$ fixes the $P_l$ of the leaves of
+$b$: at the root block of $G \tp H$, composing $\tau^b$ with fixed
+$P_l = k_l$ on $b_G$ gives the test of $b_H$ with the floor $\max(K_b,
+\max_l k_l)$, and the exponents add up. If $\Gamma$ has an atom component
+$o$, test the others by $\tau_S$ for a switching $S$; the composite with
+$e^\pi$ sums over the solutions of the link equations and of the
+equations of the tested blocks. As $\pi$ is a mix net, $o$ is a pendant
+vertex of the forest, the equations determine every $P$ from the
+$T$ of $o$ by a walk that never returns along a link, $P_o$ does not
+depend on $T_o$, and each link has one end with $P > T$. So the composite
+is $s^{\chi - 1} p_{P_o}$, and $\lambda^{1 - \chi} s^{\chi - 1} p_{P_o}$
+must be a point $p_j$: the codes give $j = P_o$, and the weight at a $T
+\ge j$ gives $\lambda^{1 - \chi} s^{\chi - 1} = \emptyconf$, so $\chi =
+1$. If $\Gamma$ has no atom component, replace a leaf $l$ of a component
+$A$ by $l \tp g$, for a new atom $g$: ${\vdash} A^*, A', g^*$ has a proof
+net $\rho$, cutting a uniform point with $e^\rho$ gives a uniform point,
+$\lambda^{1 - \chi} e^\pi$ becomes $\lambda^{1 - \chi} e^{\pi'}$ with
+$\pi'$ the linking $\pi$ with the pair $g, g^*$ (Theorem~\ref{copying:thm-cfg}(3)),
+and the switchings gain only the pendant block $\{g^*\}$, so $\chi$ and
+acyclicity do not change; $g^*$ is an atom component. In all cases
+$\chi = 1$ and $\pi$ is a proof net.
+
+\emph{(4).} At $\eqto{\zs}$, write a series on one symbol as $x = x_0 +
+x_+$, with $x_0$ its part without literals; then $x \circ u = x_0 \cdot
+u_0 + x_+ \circ u_+$, so $x_0 \cdot u_0 = \zs$ for every point and test,
+and if some point has $u_0 \ne \zs$ every test has $x_0 = \zs$, and
+conversely. Let $\pi$ be a proof net of the sequent, with leaves $1, \dots,
+6$ in order, and $\sigma$ a nonzero scalar. Composed with tests at the
+other components, $\sigma$ gives $c \cdot \sigma$, with $c$ the product
+of the parts without literals of those tests, and $c = \zs$ at every
+output: at the output $\alpha$, $c = u_0 \cdot (t_{34})_{00} \cdot
+(t_{56})_{00}$ with $u$ the point at the leaf $1$; if $u_0 \ne \zs$, then
+$t_{56} \circ_5 u$ is a test of $\alpha$ whose part without literals
+contains $(t_{56})_{00} \cdot u_0$, so $(t_{56})_{00} = \zs$; the output
+$\alpha^*$ is dual, and at the outputs $\alpha^* \tp \alpha^*$ and
+$\alpha \tp \alpha$, $c$ contains a factor $u_0 \cdot x_0 = \zs$. So
+$e^\pi + \sigma$ is uniform, and for $\sigma = \emptyconf$ it is no
+multiple of $e^\pi$, by its weights at $\emptyconf$ and at a wire.
+At the empty focus a \slack\ type has no point or no test, and each
+output of the sequent leaves a component with no tests among the tested
+ones; so every series is uniform. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-merging}}\label{cfg:app-merging}
+% ---------------------------------------------------------------------------
+
+Let $R$ be an interface and $C_R := (R, \chi_1)$. By Theorem~\ref{copying:thm-lafont}(1), $K :=
+(R, \emptyconf, e^{\Delta_R})$, with $\chi_1$, is a cofree commutative
+comonoid on $C_R$; its $n$-fold comultiplication sends each literal on $R$
+to one of $n$ copies, in all ways. Let $J_n := \frac{1}{n!} \,
+\mu^{(n)}_R \circ \chi_1^{\otimes n} \colon C_R^{\otimes n} \to (R,
+\mathrm{id}_R)$, which merges $n$ configurations with one literal each.
+In $Q_n = \chi_1^{\otimes n} \circ e^{\Delta^{(n)}_R}$, a configuration
+with $j$ literals on $R$ keeps the distributions with one literal on each
+copy: none if $j \ne n$, and the $n!$ bijections if $j = n$. So $Q_n
+\circ J_j = \zs$ for $j \ne n$, $Q_n \circ J_n = \frac{1}{n!} \sum_\sigma
+\sigma = P_n$, and $J_n \circ Q_n = \chi_n$, as each of the $n!$
+splittings merges back; $\sum_n \chi_n = \mathrm{id}_R$, and $J_n$ is
+invariant under the symmetries, as $\mu^{(n)}_R$ is. The cofree comonoid
+${!C_R}$ of Theorem~\ref{copying:thm-lafont}(5) is isomorphic to $K$ by the
+unique morphism of comonoids $\iota \colon K \to {!C_R}$ with $\der \circ
+\iota = \chi_1$; as $Q_n$ is built from $\der$ and $\dup$, $Q^{!C_R}_n
+\circ \iota = Q^K_n$, and $J^{C_R}_n := \iota \circ J_n$ satisfies the
+identities. For an object $B = (R, \varphi)$,
+Theorem~\ref{copying:thm-lafont}(2) gives $s := \enc(R) \circ \varphi
+\colon B \to C_{\sy b} := (\{\sy b\}, \chi_1)$ and $p := \varphi \circ
+\adec(R) \colon C_{\sy b} \to B$ with $p \circ s = \mathrm{id}_B$, as each
+clause of $\enc(R)$ and of $\adec(R)$ has one literal on $\sy b$. Let
+$J^B_n := {!p} \circ J^{C_{\sy b}}_n \circ s^{\otimes n}$. As $\der$ and
+$\dup$ are natural, so is $Q_n$: $Q^B_n \circ {!p} = p^{\otimes n} \circ
+Q^{C_{\sy b}}_n$ and $Q^{C_{\sy b}}_n \circ {!s} = s^{\otimes n} \circ
+Q^B_n$. So $Q^B_n \circ J^B_j = p^{\otimes n} \circ Q_n \circ J_j \circ
+s^{\otimes j}$, which is $\zs$ for $j \ne n$ and $p^{\otimes n} \circ P_n
+\circ s^{\otimes n} = P_n$ for $j = n$, and $\sum_n J^B_n \circ Q^B_n =
+{!p} \circ (\sum_n J_n \circ Q_n) \circ {!s} = {!(p \circ s)} =
+\mathrm{id}$. A point $u$ has $Q_n \circ u^! = (\der \circ u^!)^{\otimes
+n} = u^{\otimes n}$, as $u^!$ is a morphism of comonoids
+(Corollary~\ref{cfg:cor-free-exponential}), so $u^! = \sum_n J_n \circ
+u^{\otimes n}$. Finally $Q^C_j \circ {!f} = f^{\otimes j} \circ Q^B_j$
+gives ${!f} \circ J^B_n = \sum_j J^C_j \circ Q^C_j \circ {!f} \circ J^B_n
+= J^C_n \circ f^{\otimes n} \circ P_n = J^C_n \circ f^{\otimes n}$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Trees, and points that force wires}\label{cfg:app-trees}
+% ---------------------------------------------------------------------------
+
+\emph{The trees.} By induction on the depth, with countable sums
+distributing over composition and tensor
+(Theorem~\ref{copying:thm-cfg}), $\sum_T J_T \circ Q_T = \sum_k J_k \circ
+(\bigotimes_{i \le k} \sum_{T_i} J_{T_i} \circ Q_{T_i}) \circ Q_k =
+\sum_k J_k \circ Q_k = \mathrm{id}$, and $Q_T \circ u_j =
+(\bigotimes_i Q_{T_i}) \circ u_{j - 1}^{\otimes k} = u^{\otimes |T|}$.
+As $J_k$ is invariant under the symmetries and so is $Q_k$, the
+comultiplication being cocommutative, reordering a list permutes the
+factors $J_{T_i}$ and $Q_{T_i}$ together, which gives $J_{T'} = J_T \circ
+\pi$ and $Q_{T'} = \pi^{-1} \circ Q_T$.
+
+\begin{lemma}[Points force wires]\label{cfg:lem-wires}
+Let $d, m \ge 0$, and let $g \colon B_d \to A^{\otimes m}$ be a morphism
+of $\Kar(\Cfg)$ with $g \circ u_d = u^{\otimes m}$ for every series $u$
+on $\{\sy a\}$. Then $g \circ J_T = \zs$ for every tree $T$ of depth $d$
+with $|T| \ne m$, and $S := \sum_{|T| = m} g \circ J_T$ satisfies $S \circ
+P_m = P_m$. So $g \circ J_T \le m! \, P_m$: each configuration of $g \circ
+J_T$ is a product of wires, each joining a leaf of $T$ to the output
+that one bijection assigns to it.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{Scaling.} Let $u$ be a series with finitely many configurations, all
+of finite weight, and let $t > 0$. By the tree identities, $(t u)_d = \sum_T t^{|T|}
+J_T \circ u^{\otimes |T|}$, so $\sum_N t^N X_N = t^m u^{\otimes m}$ with
+$X_N := \sum_{|T| = N} g \circ J_T \circ u^{\otimes N}$. At each
+configuration $K$, $t^{N - m} X_N(K) \le u^{\otimes m}(K) < \infty$ for
+all $t > 0$, so $X_N(K) = 0$ for $N \ne m$, letting $t \to \infty$ or $t
+\to 0$, and $X_m = u^{\otimes m}$. \emph{Polarisation.} Put $u :=
+\sum_{i \le N} z_i u_i$, with configurations $u_i$ of weight~$1$ and reals
+$z_i > 0$. Both sides are polynomials in the $z_i$ with nonnegative
+coefficients, finite at $z = (1, \dots, 1)$, so their coefficients agree:
+for $N \ne m$, $g \circ J_T \circ (u_1 \otimes \dots \otimes u_N) = \zs$
+when $|T| = N$, and for $N = m$ the coefficient of $z_1 \cdots z_m$ gives
+$m! \, S \circ P_m \circ (u_1 \otimes \dots \otimes u_m) = m! \, P_m
+\circ (u_1 \otimes \dots \otimes u_m)$. \emph{Tagged probes.} These
+identities between morphisms $X, Y \colon A^{\otimes N} \to A^{\otimes m}$
+on all such products give $X = Y$. Let $K$ be a configuration with $n_i$
+literals at the input $i$, and choose a binary symbol $\sy t$ that does
+not occur in $K$ and pairwise distinct ground terms $c_{ij}$. Let $u_i :=
+[\sy a^+(x_{i1}), \dots, \sy a^+(x_{in_i}), \sy t(c_{i1}, x_{i1}), \dots,
+\sy t(c_{in_i}, x_{in_i})]$, with pairwise distinct variables. A
+configuration $K'$ of $X$ meets $u_1 \otimes \dots \otimes u_N$ only if
+it has $n_i$ literals at each input $i$, and then through $\prod_i n_i!$
+solvable matchings, as each variable of the $u_i$ occurs once in a
+literal; the residual is $K'$ without its input literals, with $\sy
+t(c_{ij}, s)$ for the argument $s$ of the literal matched to $x_{ij}$.
+Among the residuals with exactly $\sum_i n_i$ terms headed by $\sy t$,
+which come from the $K'$ in which $\sy t$ does not occur, each gives back
+its $K'$: replace each $\sy t(c_{ij}, s)$ by the literal of $\sy a$ with
+argument $s$ at the input $i$. So $\prod_i n_i! \, X(K)$ is the sum of the
+weights of $X \circ (u_1 \otimes \dots \otimes u_N)$ at the residuals that
+give back $K$, and $X(K) = Y(K)$. Hence $g \circ J_T = \zs$ for $|T| \ne
+m$ and $S \circ P_m = P_m$; and $g \circ J_T \le S = S \circ \mathrm{id}
+\le \sum_\sigma S \circ \sigma = m! \, S \circ P_m = m! \, P_m$, whose
+configurations are the products $\prod_l w_{l, \beta(l)}^{n_l}$ for
+bijections $\beta$.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-tensor-proofs}}\label{cfg:app-tensor-proofs}
+% ---------------------------------------------------------------------------
+
+The conclusion is a tensor of
+atoms and the hypotheses are exponentials of an atom, so a cut-free proof
+uses only axioms on $\alpha$, the right rule of the tensor, exchange, and
+dereliction, weakening and contraction on the left: no rule introduces a
+connective on the left other than ${!}$, and no rule promotes, as no
+right formula is an exponential. By induction on the proof, with the
+series of the rules of Theorem~\ref{cfg:thm-sound}: an axiom is a leaf; the
+right rule of the tensor joins the trees of its premises; a dereliction
+turns the tree $T$ of the hypothesis into $(T)$, as $Q_{(T)} = Q_T
+\circ \der$; a weakening adds $()$, as $Q_{()} = \weak$; and a
+contraction of hypotheses with the trees $(T_1, \dots, T_a)$ and $(T'_1,
+\dots, T'_b)$ gives $(T_1, \dots, T_a, T'_1, \dots, T'_b)$, as $(Q_a
+\otimes Q_b) \circ \dup = Q_{a + b}$ by coassociativity and the counit
+law. Conversely, every family of trees with a bijection $\sigma$ is the
+series of a proof: join $k$ axioms by the right rule of the tensor, in
+the order $\sigma$ gives, and, from the leaves to the roots, replace the
+hypotheses of the children of each node by one: derelict each and
+contract them, or weaken one in for a node without children.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-count-depth}}\label{cfg:app-count-depth}
+% ---------------------------------------------------------------------------
+
+\emph{(1).} For every series $u$ on
+$\{\sy a\}$, the type $(A, \eqto{u}, \false)$ is \slack\ at every focus,
+and its image under $d$ applications of a lift has the single point
+$u_d$ (Proposition~\ref{cfg:prop-rigid}(2)). So a uniform point $h$
+satisfies $h \circ u_d = u^{\otimes m}$, and Lemma~\ref{cfg:lem-wires}
+applies. For $d = 1$, the only trees with $m$ leaves are the lists of $m$
+leaves; so $h \circ J_m = h \circ J_m \circ P_m = P_m$, and $h = \sum_n h
+\circ J_n \circ Q_n = P_m \circ Q_m = Q_m$, as $Q_m$ is invariant under
+the symmetries. Conversely $Q_m$ is the series of a proof, hence uniform
+(Theorem~\ref{cfg:thm-sound}(1)), and so is every proof.
+
+\emph{(2).} Let $\foc(c)$ with $c \ne \zs$, and let $g_0, \dots, g_m$ be
+pairwise distinct ground terms. Write $[\ell^r]$ for the configuration of
+$r$ copies of a literal $\ell$, and let
+\begin{leftdisplay}
+&\varpi^{(0)} := \textstyle\sum_{r \ge 0} 2^{-r-1} [\sy a^+(g_0)^r], \qquad \varpi^{(i)}
+  := \sum_{r \ge 1} 2^{-r} [\sy a^+(g_i)^r] \quad (1 \le i \le m),\\
+&\nu^{(0)} := \textstyle\sum_{r \ge 0} \frac{1}{r!} [\sy a^-(g_0)^r], \qquad
+  \nu^{(i)} := \sum_{r \ge 1} \frac{1}{r!} [\sy a^-(g_i)^r].
+\end{leftdisplay}
+A complete matching needs equal sizes, and is solvable only between equal
+ground terms, through $r!$ bijections; so $\nu^{(i)} \circ \varpi^{(j)}$ is
+$\emptyconf$ if $i = j$ and $\zs$ otherwise. With $\varpi := \sum_i \varpi^{(i)}$,
+the \emph{probe} $A_{\mathrm{pr}} := (A, \eqto{\varpi}, X)$, with $X$
+satisfied by the $c \cdot \nu^{(i)}$, is \slack. For a word $w \in \{0, \dots,
+m\}^m$, $x_w := c \cdot (\nu^{(w_1)} \otimes \dots \otimes \nu^{(w_m)})$ is a test
+of $A_{\mathrm{pr}}^{\otimes m}$, in any bracketing, by induction: a
+section at the point $\varpi^{\otimes k}$ of a factor multiplies by the
+$\nu^{(w_i)} \circ \varpi = \emptyconf$ (Proposition~\ref{cfg:prop-slack}(1)).
+
+\emph{Pieces.} A labelled tree is a tree with a label in $\{0, \dots,
+m\}$ on each leaf; its shape forgets the order of the lists. For the
+shape $C$ of a labelled tree of depth $j$, let $z_C := \varpi^{(i)}$ at depth $0$
+for a leaf with the label $i$, and $z_C := \sum J_k \circ (z_{C_1} \otimes
+\dots \otimes z_{C_k})$, summed over the distinct lists $(C_1, \dots,
+C_k)$ that list the children of $C$. By Lemma~\ref{cfg:lem-merging}, $\varpi_j
+= \sum_k J_k \circ \varpi_{j - 1}^{\otimes k} = \sum_C z_C$. \emph{Claim:} every
+test $t$ of the image $L^j(A_{\mathrm{pr}})$ under $j$ applications of
+the count lift $L$ has $t \circ z_C \ne \zs$ for at most one $C$. At
+depth~$0$ the tests $c \cdot \nu^{(i)}$ read only $\varpi^{(i)}$. At depth $j \ge 1$, let
+$t \circ z_C \ne \zs \ne t \circ z_{C'}$ with $C \ne C'$, and let $C_0$
+have the multiplicities $\mu \ne \mu'$ among the children of $C$ and of
+$C'$. Let $r \colon D_{\mathbb{N}} \to B_{j - 1}$ have $r \circ e_1 :=
+z_{C_0}$, $r \circ e_0 := \sum_{C'' \ne C_0} z_{C''}$ and $r \circ e_l :=
+\zs$ for $l \ge 2$ (Remark~\ref{cfg:rem-countable-biproduct}). Then $r
+\circ \eta = \varpi_{j - 1}$, and for a test $y$ of $L^{j - 1}(A_{\mathrm{pr}})$,
+$y \circ r$ has at most one grade other than $\zs$, by the claim at $j -
+1$, and the accepted total $y \circ \varpi_{j - 1}$: $r$ is admissible. By
+Lemma~\ref{cfg:lem-merging} and the facts~(C1) of
+Appendix~\ref{cfg:app-extensions}, $r^\sharp = \sum_k J_k \circ Q_k \circ
+r^\sharp = \sum_k J_k \circ r^{\otimes k} \circ \delta_{\mathbb{N}}^{(k)}$,
+and $\delta_{\mathbb{N}}^{(k)} \circ e_l = \sum e_{l_1} \otimes \dots
+\otimes e_{l_k}$ over $l_1 + \dots + l_k = l$; so $r^\sharp \circ e_l$ is
+the sum of the $z_{C''}$ in which $C_0$ has the multiplicity $l$. Then $t
+\circ r^\sharp$ has the grades $\mu$ and $\mu'$ other than $\zs$, against
+the tests of the count lift.
+
+\emph{Reading.} Let $h$ be uniform for the count lift. By~(1) and
+Lemma~\ref{cfg:lem-wires}, each configuration $K$ of $h \circ J_T$, $|T| =
+m$, is $\prod_l w_{l, \beta(l)}^{n_l}$ for a bijection $\beta$ from the
+leaves to the outputs; write $r_s$ for the number of wires at the output
+$s$. As $h$ is a map, $x_w \circ h$ is a test of
+$L^d(A_{\mathrm{pr}})$, with the total $x_w \circ \varpi^{\otimes m} = c \ne
+\zs$; as $\varpi_d = \sum_C z_C$ and weights are nonnegative, it reads exactly
+one shape $C(w)$. Now $\varpi_d = \sum_T J_T \circ \varpi^{\otimes |T|}$, and
+$J_T \circ \bigotimes_l \varpi^{(\kappa(l))}$ is a part of $z_C$ for the shape $C$
+of $(T, \kappa)$. A configuration $K$ of $h \circ J_T$ is \emph{read in
+$(T, \kappa)$ by $w$}, that is, gives $x_w \circ h \circ J_T \circ
+\bigotimes_l \varpi^{(\kappa(l))}$ a positive weight, exactly when $\kappa(l) =
+w_{\beta(l)}$ for every leaf with $n_l \ge 1$, and $\kappa(l) =
+w_{\beta(l)} = 0$ for every leaf with $n_l = 0$. With $w = (1, \dots, m)$,
+every $K$ with all $r_s \ge 1$ is read in $(T, \beta)$; such $K$ occur, as
+$S \circ P_m = P_m$; so all these $(T, \beta)$ have one shape $H$, whose
+leaves carry the labels $1, \dots, m$, once each. For $Z \subseteq \{1,
+\dots, m\}$, let $w^Z_s := 0$ for $s \in Z$ and $w^Z_s := s$ otherwise.
+As $\varpi^{(0)}$ and $\nu^{(0)}$ have every size, an $H$-configuration with all $r_s \ge
+1$ is read by $w^Z$ in the labelling with $0$ on $\beta^{-1}(Z)$, so
+$C(w^Z) = H[Z]$, the shape $H$ with the labels in $Z$ replaced by $0$;
+and every configuration $K$ of every $h \circ J_{T'}$ whose empty outputs
+are exactly $Z$ is read by $w^Z$ in $(T', \kappa)$ with $\kappa(l) = 0$
+where $n_l = 0$ and $\kappa(l) = \beta(l)$ elsewhere. So every $T'$ with
+$h \circ J_{T'} \ne \zs$ has the shape of $H$, and for each such $K$
+there is an isomorphism of shapes from $T'$ to $H$ that carries $\beta(l)$
+to the label of the image of $l$ wherever $n_l \ge 1$.
+
+\emph{Coefficients.} Fix a tree $T$ of the shape of $H$, the bijection
+$\sigma$ from its leaves to the outputs that the labels of $H$ give, $G
+:= G_T$, $P_G := \frac{1}{|G|} \sum_{g \in G} g$, and the number $o$ of
+trees of this shape. Each of them is $T$ reordered, with $h \circ J_{T'} =
+h \circ J_T \circ \pi$; and $h \circ J_T \circ g = h \circ J_T$ for $g
+\in G$. So $B := o \, h \circ J_T$ satisfies $B \circ P_m = S \circ P_m =
+P_m$ and $B \circ g = B$. For $T' = T$, the isomorphisms above are
+elements of $G$: every configuration of $B$ with the output sizes $(r_s)$
+is $K_g := \prod_l w_{l, \sigma g(l)}^{r_{\sigma g(l)}}$ for some $g \in
+G$. Both $B$ and $\sigma \circ P_G$ are invariant under $G$ and, at the
+output sizes $(r_s)$, supported on the orbit $\{K_g : g \in G\}$, so
+they are $\beta' \, Y$ and $\gamma' \, Y$ for the sum $Y$ of the orbit. As
+$B \circ P_m = P_m = \sigma \circ P_G \circ P_m$, composition with $P_m$
+keeps the output sizes, $Y \circ P_m$ is nonzero with finite weights, and
+$B \le o \, m! \, P_m$ has finite weights, $\beta' = \gamma'$. So $B =
+\sigma \circ P_G$, and $h = \sum_{T'} h \circ J_{T'} \circ Q_{T'} = o \, h
+\circ J_T \circ Q_T = \sigma \circ P_G \circ Q_T = \sigma \circ Q_T$, the
+series of a cut-free proof (Lemma~\ref{cfg:lem-tensor-proofs}). The
+converse is Theorem~\ref{cfg:thm-sound}(1). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-no-points}}\label{cfg:app-no-points}
+% ---------------------------------------------------------------------------
+
+For a series $u$
+on $\{\sy a\}$, let $A_u := (A, \eqto{u}, \false)$; its images under
+lifts have the single points $u_d$ (Proposition~\ref{cfg:prop-rigid}(2)),
+and the points of a tensor are the products of points. (1) A uniform
+point $f$ of $\alpha \vdash {!\alpha}$ has $f \circ u = u^!$ for every
+$u$, so $f \circ 2u = 2u^!$ and $f \circ 2u = (2u)^!$; but $\weak \circ
+2u^! = 2\emptyconf$ and $\weak \circ (2u)^! = \emptyconf$. The same
+argument applies to $\alpha \vdash {!!\alpha}$, and to $\alpha \vdash
+\unitp$, whose unit has the single point $\emptyconf$. A uniform point
+$f$ of ${!(\alpha \tp \beta)} \vdash {!\alpha} \tp {!\beta}$ has $f \circ
+(u \otimes v)^! = u^! \otimes v^!$, and $2u \otimes v = u \otimes 2v$
+would give $(2u)^! \otimes v^! = u^! \otimes (2v)^!$, which $\der \otimes
+\weak$ sends to $2u$ and to $u$, distinct for $u = [\sy a^+(\nil)]$. The types $(A, \false, \false)$ and
+their images have no point, which disposes of ${\vdash} \alpha$, ${\vdash}
+{!\alpha}$ and ${\vdash} {!!\alpha}$. The series of a proof would be a
+uniform point (Theorem~\ref{cfg:thm-sound}(1)). (2) $\dig = \mathrm{id}^\sharp$
+is the series of a proof. A uniform point $h$ has $h \circ u^! = u_2$, so
+for each tree $T$ of depth $2$, $g := Q_T \circ h$ has $g \circ u^! =
+u^{\otimes |T|}$ for every $u$; by Lemma~\ref{cfg:lem-wires}, as in the
+proof of Theorem~\ref{cfg:thm-count-depth}(1), which holds for $m = 0$
+as well, $g = Q_{|T|}$. The same holds for $\dig$, as $\dig \circ u^! =
+u_2$ by~(C4); so $h = \sum_T J_T \circ Q_T \circ h = \sum_T J_T \circ Q_T
+\circ \dig = \dig$. (3) For an accepted $s$, $s \cdot \weak$ is a test of
+${!(A^*)}$, as $\weak$ is a map to the unit
+(Theorems~\ref{cfg:thm-sound}(1) and~\ref{cfg:thm-sound-closure}(1)) and
+$s$ is a test of the unit (Proposition~\ref{cfg:prop-slack}(2) and
+Lemma~\ref{cfg:lem-closure-kinds}(3)); so it is a point of ${?A}$. A
+cut-free proof of ${\vdash} {?\alpha}$ would hold no formula but ${?\alpha}$
+and $\alpha$, so no axiom; and cut elimination \cite{Girard1987} leaves
+no other proof. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Trees of a uniform point}\label{cfg:app-four-lifts}
+% ---------------------------------------------------------------------------
+
+By induction on the depth, $Q_T \circ
+J_{T'} = \zs$ unless $T$ and $T'$ have the same shape, and $Q_T \circ J_T
+\ne \zs$: $Q_k \circ J_{k'} = \zs$ for $k \ne k'$, $Q_k \circ J_k = P_k$,
+and a tensor of nonzero morphisms with nonnegative weights is not $\zs$.
+So the shapes of the trees $T_m$ in $h = \sum_m J_m \circ Q_{T_m}$ are
+determined by $h$, as $Q_m \circ h = P_m \circ Q_{T_m}$. Let $h$ be a
+uniform point of ${!^d\alpha} \vdash {!\alpha}$ for the count lift at a
+focus that accepts $c \ne \zs$. For $m \ge 1$, $Q_m$ is a uniform point
+of ${!\alpha} \vdash \alpha^{\otimes m}$ for every lift, so $Q_m \circ
+h$ is one of ${!^d\alpha} \vdash \alpha^{\otimes m}$ for the count lift,
+and Theorem~\ref{cfg:thm-count-depth}(2) applies. At degree~$0$, $g :=
+\weak \circ h$ has $g \circ u_d = \emptyconf$; by
+Lemma~\ref{cfg:lem-wires} with $m = 0$, $g \circ J_T = \zs$ for every tree
+$T$ with leaves, and $g \circ J_T = \beta_T \emptyconf$ for the trees $T$
+without leaves, with $\sum_T \beta_T = 1$. As
+$c \cdot \weak$ is a test of the image $L(A_{\mathrm{pr}})$ of the probe
+of Appendix~\ref{cfg:app-count-depth} under the count lift $L$, and $h$
+is a map, $c \cdot g$ is a test of $L^d(A_{\mathrm{pr}})$, with the total
+$c$; by the claim there, it reads one shape $C_0$, and $c \cdot g \circ z_{C_0} = c
+\sum_{T} \beta_T$ over the trees of shape $C_0$. So $g = \sum_T \beta_T
+Q_T = Q_{T_0}$ for a tree $T_0$ of shape $C_0$, as the reorderings of a
+tree without leaves leave $Q_T$ unchanged.
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-promotion-proofs}}\label{cfg:app-promotion-proofs}
+% ---------------------------------------------------------------------------
+
+In a cut-free proof
+of ${!^d\alpha} \vdash {!\alpha}$ with atomic axioms, the right ${!\alpha}$
+comes from a promotion, of a premise ${!^{j_1}\alpha}, \dots,
+{!^{j_k}\alpha} \vdash \alpha$ with all $j_i \ge 1$; below it, the
+contexts hold exponentials only, so only weakening, contraction and
+dereliction on ${!^j\alpha}$, $j \ge 1$, occur. The premise has the
+series $\varphi := Q_{U_1} \otimes \dots \otimes Q_{U_k}$ for trees $U_i$
+of depth $j_i$ with one leaf in all (Lemma~\ref{cfg:lem-tensor-proofs}),
+and the promotion has the series $\varphi^\sharp$, the extension from the
+comonoid of the context (Theorem~\ref{cfg:thm-sound}). By~(C1), $Q_n
+\circ \varphi^\sharp = \varphi^{\otimes n} \circ \delta^{(n)}$, and
+$(Q_{U_i})^{\otimes n} \circ \dup^{(n)}$ is $Q$ of the tree whose
+children are $n$ copies of those of $U_i$, by coassociativity. So at
+degree $n$ the hypothesis $i$ is a node $v_i$ with $n$ copies of the
+children $C_{v_i}$ of $U_i$. The rules below act alike at every degree, as in the proof of
+Lemma~\ref{cfg:lem-tensor-proofs}: a dereliction turns the tree $T$ of a
+hypothesis into $(T)$, a weakening adds a node $()$, and a contraction
+merges two nodes, with their children and their lists $C$.
+So $Q_n \circ \pi = \sigma_n \circ Q_{S[n \cdot C]}$, where $S$ is the
+tree at $n = 0$, and $\pi = \sum_n J_n \circ Q_n \circ \pi = \sum_n J_n
+\circ Q_{S[n \cdot C]}$. Conversely, given $(S, C)$, prove the premise
+with one hypothesis ${!^{i}\alpha}$ for each node $v$ of height $i$ with
+$C_v$ not empty, of tree $(C_v)$ (Lemma~\ref{cfg:lem-tensor-proofs}),
+promote it, and rebuild $S$ from the nodes without children up to the
+root: at each node $v$, derelict the hypotheses built for its children in
+$S$ and contract them and the promoted hypothesis of $v$, if there is
+one; weaken one in if there is none. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-four-lifts}}\label{cfg:app-thm-four-lifts}
+% ---------------------------------------------------------------------------
+
+(4) implies (5), (5)
+implies (1) by Theorem~\ref{cfg:thm-sound}(1), and (1) implies (2). (3)
+and (4) are equivalent by Lemma~\ref{cfg:lem-promotion-proofs}, as in the
+text, since a cut-free proof has the series of one with atomic axioms:
+the only other axiom, on ${!\alpha}$, has the series $\mathrm{id} =
+\der^\sharp$ of a dereliction and a promotion, by~(C6). With mix, (5) implies the last condition, which implies (1) by
+Theorem~\ref{cfg:thm-sound}(3). It remains to show that (2) implies (3).
+Let $c := \lambda\emptyconf$, and let $\varpi^{(0)}$ and $\nu^{(0)}$ be as in
+Appendix~\ref{cfg:app-count-depth}, with $\nu^{(0)} \circ \varpi^{(0)} = \emptyconf$,
+and $A_c := (A, \eqto{\varpi^{(0)}}, X)$ with $X$ satisfied by $c \cdot \nu^{(0)}$ only;
+let $L_n := (\nu^{(0)})^{\otimes n} \circ Q_n \colon {!A} \to I$, and, for
+morphisms $\varphi, \psi$ out of a comonoid $D$, $\varphi \cdot \psi :=
+(\varphi \otimes \psi) \circ \delta$, with powers $\varphi^n$, as in
+Subsection~\ref{cfg:counts}. By the count lift, $Q_m \circ h =
+\sigma_m \circ Q_{T_m}$ with $T_m = ((\bullet^{n_1}), \dots,
+(\bullet^{n_k}))$, $k = k_m$, $\sum_i n_i = m$, for every $m \ge 0$. For a
+family $r \colon D \to {!A}$, by~(C1),
+\begin{leftdisplay}
+&\text{($\ast$)} \quad L_m \circ h \circ r^\sharp = (L_{n_1} \circ r)
+  \cdots (L_{n_k} \circ r).
+\end{leftdisplay}
+For an admissible family $a$ into $A_c$ of a comparison lift of grades,
+$c \cdot \nu^{(0)} \circ a$ is accepted with the total $c$, and $\nu^{(0)} \circ a$
+has the total $\emptyconf$ and the same support, as nonzero scalars have
+no zero divisors. The scalar $c$ is finite, so $c \cdot x = c \cdot y$
+for reals $x, y$ only if $x = y$, and $c \cdot \sigma \in \mathbb{N} c$
+only if $\sigma \in \mathbb{N}\emptyconf$.
+
+\emph{Capped.} Let $a := \varpi^{(0)} \circ p_1$, with $p_1$ the projection on the
+grade $1$; it is admissible into $A_c$, and $a^\sharp \circ e_g = \sum_n
+J_n \circ (\varpi^{(0)})^{\otimes n}$ over the $n$ with $\min(2, n) = g$. Each test
+of ${!A_c}$ reads $a^\sharp$ in one grade, hence reads one of these three
+groups at most; so for every $\sigma \colon \{0, 1, 2\} \to \{0, 1, 2\}$
+the family $r_\sigma$ that puts the group $g$ in the grade $\sigma(g)$ is
+admissible into ${!A_c}$, and $L_n \circ r_\sigma = p_{\sigma(\min(2,
+n))}$. By~($\ast$), $L_m \circ h \circ r_\sigma^\sharp = p_{g_\sigma(m)}$
+with $g_\sigma(m) := \min(2, \sum_i \sigma(\min(2, n_i)))$. For $m \ge
+2$, $c \cdot \frac12 (L_2 + L_m)$ is a test of ${!A_c}$: an admissible
+$a'$ has $\nu^{(0)} \circ a' = p_g$ for one $g$, and $L_n \circ a'^\sharp =
+p_{\min(2, ng)}$, the same grade for $n = 2$ and $n = m$. So $g_\sigma(2) =
+g_\sigma(m)$. With $\sigma$ counting the lists with one leaf, and then
+those with at least two, $T_2$ has either two lists with one leaf or one
+with two, and accordingly, for every $m \ge 1$, $T_m = ((\bullet)^m,
+()^{k_m - m})$ (\emph{separate}) for all $m$, or $T_m = ((\bullet^m),
+()^{k_m - 1})$ (\emph{common}) for all $m$; and $T_0 = (()^{k_0})$.
+
+\emph{Tangent.} Let $q$ send $\eta$ and $\xi$ to $(\varpi^{(0)})^!$; every test
+reads it as $(s, s)$, so it is admissible into ${!A_c}$, and $L_n \circ q
+= (\emptyconf, \emptyconf)$; by~($\ast$), as $\delta \circ \xi = \xi
+\otimes \eta + \eta \otimes \xi$, $L_m \circ h \circ q^\sharp =
+(\emptyconf, k_m \emptyconf)$. An admissible $a'$ into $A_c$ has $\nu^{(0)}
+\circ a' = (\emptyconf, j\emptyconf)$, $j \in \mathbb{N}$, and $L_n \circ
+a'^\sharp = (\emptyconf, nj\emptyconf)$, so $c \cdot (t L_{m - 1} + (1 -
+2t) L_m + t L_{m + 1})$ is a test for $m \ge 1$ and $0 \le t \le \frac12$.
+Hence $k_m + t (k_{m - 1} - 2k_m + k_{m + 1}) \in \mathbb{N}$ for all such
+$t$, and $k_m = a + bm$ with $a, b \in \mathbb{N}$; $b \ge 1$ in the
+separate case.
+
+\emph{Six grades.} Let $r$ put $J_0$ in the grade $(1, 0)$ and $\sum_{n \ge
+1} J_n \circ (\varpi^{(0)})^{\otimes n}$ in the grade $(0, 1)$; the origin is
+missing from every reading, so it is admissible into ${!A_c}$, with $L_0
+\circ r = p_{(1, 0)}$ and $L_n \circ r = p_{(0, 1)}$ for $n \ge 1$. For an
+admissible $a'$ with support $S'$ of $\nu^{(0)} \circ a'$, $c \cdot \frac12 (L_0
++ L_2) \circ a'^\sharp$ has the support $\{(0, 0)\} \cup (S' + S')$,
+which has a second coordinate $2$ as soon as $S'$ has a positive one; so
+$c \cdot \frac12 (L_0 + L_2)$ is a test. In the common case with $a = 0$,
+$k_2 = 2b \ge 2$, and by~($\ast$) the reading of $h$ is $\frac{c}{2}
+(p_{(0, 0)} + p_{(1, 1)})$, which the rule rejects. So $a \ge 1$ in the
+common case.
+
+So $h = \sum_m J_m \circ Q_{T_m}$ is $P_{b - 1, a}$ in the separate case
+and $Q_{b, a - 1}$ in the common case. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-one-lift}}\label{cfg:app-one-lift}
+% ---------------------------------------------------------------------------
+
+For a test comonoid
+$\mathbf D$ with $H = \{\eta\}$ and an accepted $c$, $\mathbf D^{[c]}$ is
+a test comonoid:
+(T1) holds as $(s \cdot \omega) \circ \eta = s$; in (T2), the
+sections of $z$ at $\eta$ and $z \circ \delta$ have the one total $z
+\circ (\eta \otimes \eta)$, which is accepted, and when it is $c$ the
+predicate of $\mathbf D$ holds of both sections, hence of $z \circ
+\delta$. So $L_M$ is a lift
+(Propositions~\ref{cfg:prop-comparison} and~\ref{cfg:prop-meets}). Lifts
+are monotone: if $B'$ has the points of $B$ and more tests, $\mathrm{id}
+\colon B' \to B$ is a map, and so is ${!\mathrm{id}}$; so, by induction on
+the number of applications, the tests of the images of a type under $L_M$
+are among those under the comparison lift of $\mathbf D_X^{[c_X]}$, for
+each rule $X$, and a uniform point of a
+sequent ${!^d\alpha} \vdash \alpha^{\otimes m}$ for $L_M$ is one for each
+of these. The proof of Theorem~\ref{cfg:thm-count-depth}(2), and that of the
+degree~$0$ in Appendix~\ref{cfg:app-four-lifts}, use only tests of the total $c$, and only that these
+read a family in one grade; so, with $c := c_{\mathbb{N}}$, they apply to
+$\mathbf D_{\mathbb{N}}^{[c_{\mathbb{N}}]}$, which gives the statement on
+${!^d\alpha} \vdash \alpha$ with Lemma~\ref{cfg:lem-tensor-proofs}, and
+the trees $T_m$ above, at every degree. For ${!!\alpha} \vdash
+{!\alpha}$, run the proof of Theorem~\ref{cfg:thm-four-lifts} with the
+probe $A_{c_X}$ for the rule $X$. A test $t$ of $L_M(A_{c_X})$ with $t
+\circ (\varpi^{(0)})^! = c_X$ passes every rule $Y \ne X$ at once, as its readings
+have the total $c_X \ne c_Y$, and passes the rule $X$ at $c_X$ exactly
+when it is a test of the comparison lift of $\mathbf D_X$; so the tests
+used above are tests of $L_M(A_{c_X})$, the families used are admissible
+for the rule $X$ into $L_M(A_{c_X})$, and $\tau \circ h \circ r^\sharp$,
+with the total $c_X$, satisfies the rule $X$. The tangent step uses only
+that $c_{\mathrm{tan}}$ is finite. The scalars listed in the text are
+accepted and pairwise distinct (Table~\ref{copying:table-foci}). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-single-lifts}}\label{cfg:app-single-lifts}
+% ---------------------------------------------------------------------------
+
+The series of a proof
+does not depend on the focus (Theorem~\ref{cfg:thm-sound}(1)); so by
+Theorem~\ref{cfg:thm-four-lifts} at $\widetilde{\Fe}$ it is a $P_{i,j}$ or
+a $Q_{i,j}$, and by Theorem~\ref{cfg:thm-count-depth}, that of a proof of
+${!!\alpha} \vdash \alpha$ is a $\der^{(2)} \cdot w^k$. If $A$ has no point, neither have its
+images under a lift; every morphism from the tensor of two copies of
+${!!A}$ to the unit is then a test, so every morphism $\varphi = (\varphi
+\otimes \weak) \circ \dup$ out of ${!!A}$ is a test, as $\dup$ is a
+map. So only types with a point matter below.
+
+(1) The count lift has zero-copy tests: for a point $u$, the family $u
+\circ p_1$ is admissible and $(u \circ p_1)^\sharp \circ e_n = J_n \circ
+u^{\otimes n}$, so a test $t$ with $t \circ J_0 = c \ne \zs$ has $t \circ
+J_n \circ u^{\otimes n} = \zs$ for $n \ge 1$. The same family shows it
+for the capped lift, with $(u \circ p_1)^\sharp \circ e_g = \sum J_n
+\circ u^{\otimes n}$ over the $n$ with $\min(2, n) = g$; and the least
+lift has fewer tests. Let $f := f_{j;k,l}$; then $f \circ u_2 = \sum_n J_n \circ
+u^{\otimes n} = u^!$, $\weak \circ f = w^j$, and $f$ agrees with
+$P_{k,l} = P_{k,0} \cdot w^l$ at every degree $n \ge 1$. Let $t$ be a test
+of ${!A}$, $c := t \circ J_0$ and $t' := t - c$. If $c = \zs$, $t \circ f =
+t \circ P_{k,l}$, a test. Otherwise $t' \circ u^! = \zs$ for every point,
+so $c = t \circ u^!$ is accepted and $c \cdot \weak$ is a test, as
+weakening is sound (Theorem~\ref{cfg:thm-sound}(1)); and $t \circ f = c \cdot w^j + (t' \circ P_{k,0}) \cdot w^l = z \circ \dup$
+for $z := c \cdot w^j \otimes \weak + w^l \otimes t' \circ P_{k,0}$. At a
+point $u_2$ on the first factor, the section of $z$ is $c \cdot \weak + t'
+\circ P_{k,0} = t \circ P_{k,0}$; on the second, $c \cdot w^j = (c \cdot
+\weak) \circ P_{0,j}$; both are tests, as $P_{k,0}$ and $P_{0,j}$ are maps. So $z$ is a test of the tensor, and $t \circ
+f$ one of ${!!A}$. For $j \ne l$, $f$ is no $P_{i,j'}$, as $T_0$ and $T_1$
+would give $j' = j$ and $i + j = k + l$, and $T_2$ then $l = j$; nor a
+$Q_{i,j'}$, by $T_2$.
+
+(2) If the lift has zero-copy tests, (1) applies. Otherwise let $t$ be a
+test of ${!B}$, $v$ a point of $B$, and $\eta_n := t \circ J_n \circ
+v^{\otimes n}$, with $\eta_0 \ne \zs$ and $\eta_n \ne \zs$ for some $n
+\ge 1$. As $\sum_n \eta_n = t \circ v^! = \lambda\emptyconf$, $\eta_n =
+\lambda_n \emptyconf$ with $\sum_n \lambda_n = \lambda$; let $\mu_n :=
+\lambda_n / \lambda$ and $f_\mu := \der^{(2)} \cdot \sum_n \mu_n w^n$. For every
+interpretation $A$, $g := v \circ \weak \colon {!A} \to B$ is a map, so $t
+\circ {!g} = \sum_n \eta_n \, w^n$ is a test of ${!!A}$, by
+Lemma~\ref{cfg:lem-merging}. If $y_1$ and $y_2$ are tests of ${!!A}$,
+then $\lambda^{-1} y_1 \otimes y_2$ has the sections $y_2$ and $y_1$ at
+points, so $\lambda^{-1} y_1 \cdot y_2$ is a test. For a test $x$ of $A$,
+$x \circ \der^{(2)}$ is a test, so $\lambda^{-1} (x \circ \der^{(2)}) \cdot
+(t \circ
+{!g}) = x \circ f_\mu$ is one; and $f_\mu \circ u_2 = u$. So $f_\mu$ is a
+uniform point of ${!!\alpha} \vdash \alpha$, and its promotion
+${!f_\mu} \circ \dig$ one of ${!!\alpha} \vdash {!\alpha}$. If the latter
+were the series of a proof, so would be $\der \circ {!f_\mu} \circ \dig =
+f_\mu$, which is no $\der^{(2)} \cdot w^k$.
+
+(3) Let $b := \frac12 (\weak + w^2) \colon {!!A} \to I$. For a family $R$
+admissible into ${!A}$ of the tangent lift, $c \cdot \weak$ is a test, so
+$\weak \circ R = (\emptyconf, j_0 \emptyconf)$ with $j_0 \in \mathbb{N}$,
+and $b \circ R^\sharp = \frac12 ((\emptyconf, 0) + (\emptyconf, 2j_0
+\emptyconf)) = (\emptyconf, j_0 \emptyconf)$; so $s \cdot b$ is a test for
+every accepted $s$, and $b$ is a map to the unit. So $\frac12 (P_{0,0} +
+P_{0,2}) = (P_{0,0} \otimes b) \circ \dup$ is a map, and $\weak \circ
+\frac12 (P_{0,0} + P_{0,2}) = \frac12 (\weak + w^2)$ is no $w^a$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-deeper}}\label{cfg:app-deeper}
+% ---------------------------------------------------------------------------
+
+Let $c := \lambda\emptyconf$,
+and write $W_q := w^q = Q_{E_q}$ and $\rho := Q_\ell = \der^{(2)}$. For a family
+$R \colon D \to {!!A}$ and $\theta_q := W_q \circ R$, by~(C1),
+\begin{leftdisplay}
+&\text{($\ast\ast$)} \quad Q_{(\ell^m, E_{q_1}, \dots, E_{q_k})} \circ
+  R^\sharp = (\rho \circ R)^m \cdot \theta_{q_1} \cdots \theta_{q_k}.
+\end{leftdisplay}
+Below, $t$ is a test of ${!A}$, $u$ a point of $A$, and $R$ is admissible
+into ${!!A}$, with $R \circ \eta = u_2$, for the lift at hand.
+
+\emph{(S) Splices of proofs are uniform for the count lift.} Let $h =
+\sum_m J_m \circ Q_{T_m}$, with each $T_m$ the tree at degree $m$ of a
+proof $\pi^{(m)}$; then $h \circ u_3 = u^!$. The family $u \circ p_1$ is
+admissible, and $t \circ (u \circ p_1)^\sharp = \sum_k (t \circ J_k \circ
+u^{\otimes k}) \, p_k$, so at most one $k_0$ has $t \circ J_{k_0} \circ
+u^{\otimes k_0} \ne \zs$. For every proof $\pi$, the grades of $t \circ
+J_k \circ Q_k \circ \pi \circ R^\sharp$ add up to $t \circ J_k \circ
+u^{\otimes k}$, by~(C2); so they vanish for $k \ne k_0$, and $t \circ h
+\circ R^\sharp = t \circ \pi^{(k_0)} \circ R^\sharp$, which is accepted.
+
+\emph{(K) Single grades on a countable commutative monoid $G$.} For a
+family $r$ admissible into ${!A}$, $\weak \circ r = p_\gamma$ for one
+$\gamma$, as $c \cdot \weak$ is a test; so $W_q \circ r^\sharp =
+p_{q\gamma}$, and $c \cdot W_q$, and $c \cdot \frac12 (W_x + W_y)$ for $x
+\equiv y$, that is, $xg = yg$ for all $g \in G$, are tests of ${!!A}$.
+Hence $\theta_q = p_{\gamma(q)}$, with $\gamma(x) = \gamma(y)$ for $x
+\equiv y$; and $\equiv$ is a congruence of $\mathbb{N}$.
+
+\emph{(T) Tangent.} For $r$ admissible into ${!A}$, $\weak \circ r =
+(\emptyconf, j\emptyconf)$ with $j \in \mathbb{N}$, as $c \cdot \weak$ is a
+test; so $W_q \circ r^\sharp = (\emptyconf, qj\emptyconf)$, and, as in the
+proof of Theorem~\ref{cfg:thm-four-lifts}, the tests $c \cdot (t W_{q-1}
++ (1 - 2t) W_q + t W_{q+1})$ give $\theta_q = (\emptyconf, (a + bq)
+\emptyconf)$ with $a, b \in \mathbb{N}$. By~($\ast\ast$), the tangent
+reading of a tree depends only on $m$, on the number of its nodes $E_q$,
+and on the sum of their $q$.
+
+\emph{(X) Six grades.} Let $M(S)$ be the largest second coordinate in a
+support $S$; $S$ is rejected exactly when $(0, 0) \in S$ and $M(S) = 1$.
+A sum of supports contains the origin exactly when each does, and $M$ of
+it is $\min(2, \sum M)$. For $r$ admissible into ${!A}$, $S :=
+\operatorname{supp}(\weak \circ r)$ is accepted, and if the origin lies
+in a union of the $\operatorname{supp}(W_q \circ r^\sharp)$, $q \ge 1$, it
+lies in $S$, so $M(S) \in \{0, 2\}$ and all $M(\operatorname{supp}(W_q
+\circ r^\sharp)) \in \{0, 2\}$. So the averages of finitely many $c \cdot
+W_q$, $q \ge 1$, are tests, and the unions of finitely many $\Theta_q :=
+\operatorname{supp}\theta_q$, $q \ge 1$, are accepted. Now let $h :=
+\sum_m J_m \circ Q_{T_m}$ with $T_m = (\ell^m, E_{q_1(m)}, \dots,
+E_{q_{k(m)}(m)})$, $k(m) \ge 1$ and all $q_i(m) \ge 1$. By~($\ast\ast$),
+$t \circ h \circ R^\sharp$ has the support $U = \bigcup_m (\Phi_m +
+\sum_i \Theta_{q_i(m)})$, where $\Phi := \bigcup_m \Phi_m$ is the support
+of $t \circ G_\emptyset \circ R^\sharp$ for the proof $G_\emptyset :=
+\sum_m J_m \circ Q_{(\ell^m)}$, so accepted. If the origin lies in $U$,
+it lies in some $\Phi_m$ and in some $\Theta_q$, $q \ge 1$; then $M(\Phi)
+\in \{0, 2\}$, and $M(\Theta_q) = 2$, or else $M(\Theta_{q'}) \in \{0,
+2\}$ for all $q' \ge 1$; in each case $M(U) \ne 1$. So $h$ is uniform for
+the six-grade lift.
+
+\emph{Proofs.} A proof with cuts has the series of its cut-free form, as
+cut elimination \cite{Girard1987} does not change the series
+\cite[pp.~21 and~36, and \S7.4]{Mellies2009}. By the subformula property,
+every sequent of a cut-free proof of ${!^d\alpha} \vdash {!\alpha}$ is
+${\vdash} \Gamma^*, C$ with $C = \alpha$ or $C = {!\alpha}$, as no rule with
+two premises occurs; so it is a proof of intuitionistic MELL, with the
+series of one with atomic axioms, as in the proof of
+Theorem~\ref{cfg:thm-four-lifts}. So, by
+Lemma~\ref{cfg:lem-promotion-proofs} and the uniqueness of shapes, the
+trees $T_m$ of the series of a proof have the shapes $S[m \cdot C]$ for a
+template $(S, C)$.
+
+(1) $H_0$ is a splice of the proofs with the templates $S = (E_4, E_4)$
+and $S = (E_3, E_5)$, $C_{\mathrm{root}} = (\ell)$, so (S) applies. In the
+capped lift $3 \equiv 4 \equiv 5$, so $\theta_3 \cdot \theta_5 = \theta_4
+\cdot \theta_4$ by (K); in the tangent lift both are $(\emptyconf, (2a +
+8b)\emptyconf)$ by (T); so in both lifts $H_0 \circ R^\sharp = F \circ
+R^\sharp$, by~($\ast\ast$), for the proof $F$ with $S = (E_4, E_4)$. (X)
+applies with $q \in \{3, 4, 5\}$. A template for the trees of $H_0$ has
+$S = T_0 = (E_4, E_4)$, whose root has two children with at least four
+children each; $S[1 \cdot C]$ keeps them, while the root of $T_1 = (\ell,
+E_3, E_5)$ has only one such child, $E_5$.
+
+(2) Let $K := \{m : t \circ J_m \circ u^{\otimes m} \ne \zs\}$. For a
+lift of single grades on $G$, the families $u \circ p_g$, $g \in G$, are
+admissible, and $t \circ (u \circ p_g)^\sharp = \sum_m (t \circ J_m \circ
+u^{\otimes m}) \, p_{mg}$; so $K$ lies in one class of $\equiv$. By (K)
+and~($\ast\ast$), $t \circ D'' \circ R^\sharp = \sum_{m \in K} \varphi_m
+\cdot p_{g(m)}$, with $\varphi_m := t \circ J_m \circ (\rho \circ R)^m$,
+$g(0) := \gamma(7)$ and $g(m) := \gamma(7) + \gamma(3 + m) + (2m -
+1)\gamma(3)$ for $m \ge 1$; the $\varphi_m$ add up to $t \circ G_\emptyset
+\circ R^\sharp$, so they share one grade. Let $x := \gamma(3)$. If $m
+\equiv m'$ with $m, m' \ge 1$, then $3 + m \equiv 3 + m'$, and $mx = m'x$
+gives $(2m - 1)x = (m + m' - 1)x = (2m' - 1)x$; if $0 \equiv m'$, then $3
++ m' \equiv 3$ and $m'x = 0$, so $g(m') = \gamma(7) + 2m'x = g(0)$. So the
+reading has one grade, and its total $t \circ u^!$ is accepted. Each
+$D_m$ has $2m + 1$ nodes $E_q$, with $\sum q = 7m + 7$, like the trees
+$(\ell^m, E_{7 + m}, E_3^{2m})$ of the proof with $S = (E_7)$,
+$C_{\mathrm{root}} = (\ell, E_3, E_3)$ and the list $(())$ at the node
+$E_7$; so by (T) the tangent readings agree with those of that proof.
+(X) applies. A template for the trees of $D''$ has $S = D_0 = (E_7)$; in
+$D_1 = (\ell, E_7, E_4, E_3)$ only one node has seven children, so
+$C_{\mathrm{root}} = (\ell, E_4, E_3)$ and the other lists are empty; the
+template then gives $(\ell^2, E_7, E_4^2, E_3^2)$ at degree $2$, not $D_2
+= (\ell^2, E_7, E_5, E_3^3)$.
+
+Composed with $d - 3$ derelictions, which are proofs, $H_0$ and $D''$
+stay uniform, and their trees become chains of $d - 3$ nodes with one
+child each above the trees $T_m$ and $D_m$. A template for these trees
+has empty lists at the nodes of the chain, whose numbers of children do
+not grow with the degree, and so restricts to a template of depth $3$
+for the $T_m$ or the $D_m$; so neither composite is the series of a
+proof.
+
+(3) Each tree of $f_3$ is that of a proof, so (S) applies. For the capped
+lift, take the family $r_\sigma$ of the proof of
+Theorem~\ref{cfg:thm-four-lifts} with $\sigma(0) = 1$ and $\sigma(1) =
+\sigma(2) = 0$, so that $r_\sigma \circ e_1 = J_0$ and $r_\sigma \circ
+e_0 = \sum_{n \ge 1} J_n \circ (\varpi^{(0)})^{\otimes n}$, and let $R$ put the
+grades $0$ and $1$ of $r_\sigma^\sharp$ in the grade $0$ and its grade
+$2$ in the grade $1$; $R$ is admissible into ${!!A_c}$, as every test
+reads $r_\sigma^\sharp$ in one grade. As $\rho \circ r_\sigma^\sharp =
+\der \circ r_\sigma = \varpi^{(0)} \circ p_0$ and $w \circ r_\sigma^\sharp =
+\weak \circ r_\sigma = p_1$, by~(C1), $\nu^{(0)} \circ \rho \circ R = p_0$,
+and $\theta_q$ lies in the grade $1$ exactly when $q \ge 2$.
+By~($\ast\ast$), $L_2 \circ f_3 \circ R^\sharp$ and $L_3 \circ f_3 \circ
+R^\sharp$, for the trees $(\ell^2, E_1, E_1)$ and $(\ell^3, E_1, E_2)$,
+are $p_0$ and $p_1$, and the test $c \cdot \frac12 (L_2 + L_3)$ of
+${!A_c}$ rejects $f_3$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-closure-kinds}}\label{cfg:app-thm-closure-kinds}
+% ---------------------------------------------------------------------------
+
+(1) By Lemma~\ref{cfg:lem-closure-kinds}(4), $c \cdot \mathrm{id}$ is a map
+$A \to A$ for every type $A$, so a uniform point of $\alpha \vdash \alpha$,
+whatever the lift. A proof of $\alpha \vdash \alpha$ has the series
+$\mathrm{id}$: its cut-free form is the axiom, and cut elimination
+\cite{Girard1987} does not change the series \cite[pp.~21 and~36, and
+\S7.4]{Mellies2009}; and $c \cdot \mathrm{id} \ne \mathrm{id}$. The foci
+are read off Table~\ref{cfg:tab-stab}; at the empty focus every scalar
+keeps the focus.
+
+(2) Let $A$ be a type and $x$ a point of ${!!A}$, at either end. The
+morphisms $\weak$ and $w = \weak \circ \der$ are maps from ${!!A}$ to the
+unit (Theorem~\ref{cfg:thm-sound-closure}(1)), and so is $w^k = (w
+\otimes \dots \otimes w) \circ \dup^{(k)}$, as the tensor of maps is a map
+(Lemma~\ref{cfg:lem-closure-kinds}(2)). So $w^k \circ x$ lies in
+$\operatorname{Stab}(\foc)$, by Lemma~\ref{cfg:lem-closure-kinds}(3), and
+$w^k \circ x = \emptyconf$. If $\sum_k \lambda_k = 1$, then $g := \sum_k
+\lambda_k w^k$ sends both ends of ${!!A}$ to $\emptyconf$, so it is a map
+to the unit, by transfer (Lemma~\ref{cfg:lem-closure-kinds}(1)); and
+$\der^{(2)} \cdot g = (\der^{(2)} \otimes g) \circ \dup$ and $\sum_k
+\lambda_k P_{0,k} = (P_{0,0} \otimes g) \circ \dup$ are maps, as
+$\der^{(2)}$ and $P_{0,0}$ are the series of proofs. Conversely, let $u :=
+[\sy a^+(\nil)]$ and $A := \ival{\cl(\eqto{u})}{\cl(\eqto{u})}$, a \tgt\
+type with the point $u$. Its tests, those of $\pol(\eqto{u})$
+(Lemma~\ref{lem:polars}(2)), include $s \cdot [\sy a^-(\nil)]$ for every
+accepted $s$, and
+$u_2$ is a point of ${!!A}$, as lifts make promotions of points points.
+A uniform point $\der^{(2)} \cdot g$ sends $u_2$ to $(\sum_k \lambda_k)
+u$, which passes these tests only if $(\sum_k \lambda_k) \cdot s$ is
+accepted for every accepted $s$, that is, only if $(\sum_k \lambda_k)
+\emptyconf$ is in $\operatorname{Stab}(\foc) = \eqto{\emptyconf}$.
+
+(3) The scalar $\emptyconf$ keeps every focus. So either
+$\operatorname{Stab}(\foc)$ accepts another scalar and~(1) applies, or
+$\operatorname{Stab}(\foc) = \eqto{\emptyconf}$ and~(2) applies, and
+then $\frac12 \der^{(2)} \cdot (\weak + w)$ is a uniform
+point of ${!!\alpha} \vdash \alpha$, while the series of the proofs of
+this sequent are the $\der^{(2)} \cdot w^k$
+(Theorems~\ref{cfg:thm-sound}(1) and~\ref{cfg:thm-count-depth}(2) at
+$\widetilde{\Fe}$). \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{copying:prop-additives}}\label{copying:app-additives}
+% ---------------------------------------------------------------------------
+
+A point $w$ of $\Psi \oplus \Phi$ is $(\varphi \oplus \psi) \circ w =
+\iota_1 \circ (\pi_1 \circ w) + \iota_2 \circ (\pi_2 \circ w)$, and for
+points $u$ of $\Psi$ and $v$ of $\Phi$, $\iota_1 \circ u + \iota_2 \circ
+v$ is a point with the components $u$ and $v$; likewise a test $z$ is $(z
+\circ \iota_1) \circ \pi_1 + (z \circ \iota_2) \circ \pi_2$, and every
+pair of tests of $\Psi$ and $\Phi$ arises. As $\pi_j \circ \iota_k$ is the
+identity or $\zs$,
+\begin{leftdisplay}
+z \circ w = (z \circ \iota_1) \circ (\pi_1 \circ w) + (z \circ \iota_2)
+  \circ (\pi_2 \circ w).
+\end{leftdisplay}
+So a point $w$ passes every test $x \circ \pi_1$ with $X'(x)$ and $y \circ
+\pi_2$ with $Y'(y)$ exactly when $\pi_1 \circ w$ satisfies $\pol(X')$ and
+$\pi_2 \circ w$ satisfies $\pol(Y')$:
+\begin{leftdisplay}
+\pol\bigl((X' \circ \pi_1) \orp (Y' \circ \pi_2)\bigr) = \pol(X') \times
+  \pol(Y'),
+\end{leftdisplay}
+and likewise $\pol((\iota_1 \circ U') \orp (\iota_2 \circ V')) = \pol(U')
+\times \pol(V')$, for all predicates $X'$, $Y'$ on tests and $U'$, $V'$
+on points.
+
+(1) \emph{\Slack\ types.} By the display, the tests $x \circ \pi_1$ and
+$y \circ \pi_2$ of $A \with B$ pass its points, as $U \le \pol(X)$ and $V
+\le \pol(Y)$; so $A \with B$ is \slack, and likewise $A \oplus B$. The
+projection $\pi_1$ is a map $A \with B \to A$, as it sends $U \times V$
+into $U$, and $X \circ \pi_1$ consists of tests of $A \with B$. For maps
+$f \colon C \to A$ and $g \colon C \to B$, with $C = (\Theta, W, Z)$, the
+morphism $h := \iota_1 \circ f + \iota_2 \circ g$ is the only one with
+$\pi_1 \circ h = f$ and $\pi_2 \circ h = g$
+(Theorem~\ref{copying:thm-biproducts}), and it is a map: for $W(c)$, $\pi_1
+\circ h \circ c = f \circ c$ satisfies $U$ and $\pi_2 \circ h \circ c = g
+\circ c$ satisfies $V$; and $x \circ \pi_1 \circ h = x \circ f$ satisfies
+$Z$ for $X(x)$, as $f$ is a map, and likewise for $y \circ \pi_2$. So $A
+\with B$ is a product. Dually, $\iota_1$ and $\iota_2$ are maps into $A
+\oplus B$, and the copairing $f \circ \pi_1 + g \circ \pi_2$ of maps $f
+\colon A \to C$ and $g \colon B \to C$ sends $\iota_1 \circ u$ to $f \circ
+u$, and a test $c$ of $C$ to the test $c \circ f \circ \pi_1 + c \circ g
+\circ \pi_2$, whose components $c \circ f$ and $c \circ g$ satisfy $X$
+and $Y$. So $A \oplus B$ is a coproduct.
+
+\emph{\Intv\ types.} Let $A$ and $B$ be \intv. The closed predicates are
+the polars (Lemma~\ref{lem:polars}(3)), so $U = \pol(X')$ and $V =
+\pol(Y')$ for some $X'$ and $Y'$, and $U \times V = \pol((X' \circ \pi_1)
+\orp (Y' \circ \pi_2))$ is closed by the display; the closure of $T :=
+(X \circ \pi_1) \orp (Y \circ \pi_2)$ is closed, and it has the same
+polar as $T$, $\pol(X) \times \pol(Y) \ge U \times V$
+(Lemma~\ref{lem:polars}(2)). So $A \with B$ is \intv, and likewise $A
+\oplus B$. The projections are maps as before. The pairing $h$ meets the
+point condition as before, and the test condition for $T$, hence, by
+transfer, for its closure, as the predicate $Z$ on the tests of $C$ is
+closed (Lemma~\ref{lem:transfer}). Dually for the coproduct, with
+transfer for the points.
+
+\emph{\Tgt\ types.} If $U = \pol(X)$ and $V = \pol(Y)$, the display gives
+$\pol(T) = U \times V$, and the closure of $T$ is $\pol(U \times V)$; so
+$A \with B$ is \tgt. Likewise, as $X = \pol(U)$ and $Y = \pol(V)$,
+$\pol((\iota_1 \circ U) \orp (\iota_2 \circ V)) = X \times Y$, and $A
+\oplus B$ is \tgt. The \tgt\ types form a full subcategory of the \intv\
+types, so $A \with B$ and $A \oplus B$ are a product and a coproduct
+there too.
+
+(2) The points of the \tgt\ type $A \oplus B$ satisfy $\pol(X \times Y)$.
+A test $z$ satisfies $X \times Y$ exactly when $x := z \circ \iota_1$ and
+$y := z \circ \iota_2$ are tests of $A$ and of $B$, and then $z \circ w =
+x \circ \pi_1 \circ w + y \circ \pi_2 \circ w$; this gives the
+description of the points. Two \tgt\ types on one object are equal when
+they have the same points, their tests being the polar. If $\foc$ accepts
+$\zs$ and the sums of accepted scalars, a point $w$ of $A \with B$ has $x
+\circ \pi_1 \circ w$ and $y \circ \pi_2 \circ w$ accepted, and so their
+sum: $w$ is a point of $A \oplus B$. Conversely, the test $\zs$ of $\Phi$
+satisfies $Y = \pol(V)$, as $\zs \circ v = \zs$; so a point $w$ of $A
+\oplus B$ has $\foc(x \circ \pi_1 \circ w)$ for every test $x$ of $A$,
+that is, $\pi_1 \circ w$ satisfies $\pol(X) = U$; likewise $\pi_2 \circ
+w$ satisfies $V$. So $A \with B = A \oplus B$.
+
+If $\foc$ rejects $\zs$, let $u$ be a point of $A$ and $y$ a test of $B$.
+The point $\iota_1 \circ u$ of $A \oplus B$ has the component $\pi_2
+\circ \iota_1 \circ u = \zs$, which $y$ meets in $\zs$; so $\zs$ is not a
+point of $B$, and $\iota_1 \circ u$ is not a point of $A \with B$. Such
+types exist on all objects $\Psi$ and $\Phi$: $(\Psi, \true, \false)$ is
+\tgt, as every test meets the point $\zs$ in $\zs$, so that $\pol(\true)
+= \false$, while $\pol(\false) = \true$; it has points, and likewise
+$(\Phi, \false, \true)$ is \tgt\ and has tests.
+
+If $\foc$ accepts $\zs$, $s$ and $s'$ but not $s + s'$, let $T' :=
+\eqto{s} \orp \eqto{s'}$, a predicate on the points of $(I, \emptyconf)$,
+which are the scalars, and $A := ((I, \emptyconf), \cl(T'),
+\pol(T'))$, a \tgt\ type, as $\pol(\cl(T')) = \pol(T')$. A test $x$ of
+$(I, \emptyconf)$ meets a point $u$ in $u \cdot x$, so the test
+$\emptyconf$ of $A$ meets $s$ and $s'$ in $s$ and $s'$, and is a test of
+$A$. The point $\iota_1 \circ s + \iota_2 \circ s'$ of $A \with A$ meets
+the test $\emptyconf \circ \pi_1 + \emptyconf \circ \pi_2$ of $A \oplus
+A$ in $s + s'$, which is rejected; so it is not a point of $A \oplus A$.
+
+(3) At $\foc = \eqto{\emptyconf}$, a point $u$ of $(I, \emptyconf)$ passes
+the test $\emptyconf$ exactly when $u = \emptyconf$, so $\pol(\foc) =
+\eqto{\emptyconf}$, and likewise on the tests: $\unitp = ((I, \emptyconf),
+\eqto{\emptyconf}, \eqto{\emptyconf})$ is \tgt. For $\Psi = \Phi = (I,
+\emptyconf)$, $\iota_1 = [\sy t^+(c_0)]$ and $\iota_2 = [\sy t^+(c_1)]$,
+and the point with the components $s_1$ and $s_2$ is $\iota_1 \circ s_1
++ \iota_2 \circ s_2 = s_1 \cdot [\sy t^+(c_0)] + s_2 \cdot [\sy
+t^+(c_1)]$. The only point of $\unitp \with \unitp$ has $s_1 = s_2 =
+\emptyconf$. By~(2), the points of $\unitp \oplus \unitp$ are those with
+$s_1 + s_2 = \emptyconf$; as weights are nonnegative, $s_1$ and $s_2$ are
+then multiples of $\emptyconf$, whose coefficients add up to $1$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-mall-cut}}\label{cfg:app-mall-cut}
+% ---------------------------------------------------------------------------
+
+In a compact closed category
+$X \otimes -$ has a right adjoint, $X^* \otimes -$, so it preserves the
+zero object and binary coproducts, hence biproducts; so composition and
+the tensor are additive in each argument, and $\zs$ absorbs both. The
+dual $(-)^*$ is additive too, so the dual of a biproduct $\Psi \oplus
+\Phi$ is a biproduct of $\Psi^*$ and $\Phi^*$ with the injections
+$\pi_k^*$ and the projections $\iota_k^*$, as $\iota_k^* \circ \pi_j^* =
+(\pi_j \circ \iota_k)^*$ and $\sum_k \pi_k^* \circ \iota_k^* = (\sum_k
+\iota_k \circ \pi_k)^* = \mathrm{id}$. So $\theta_C$ is well defined, and
+an isomorphism, with inverse $\sum_k \iota_k \circ \theta_{C_k}^{-1}
+\circ \iota_k^*$ at the additive formulas. Write $\varepsilon_X \colon X
+\otimes X^* \to I$ for the counit; a cut on $C$ composes the two series
+with $\varepsilon$ on the object of $C$, after $\theta_C$.
+
+\emph{Additive key step.} Let $C = C_1 \with C_2$, let $f_1$ and $f_2$ be
+the series of the premises of the rule for $C$, and $h$ that of the
+premise of the rule for the $j$-th summand of $C^* = C_1^* \oplus C_2^*$.
+The cut meets $(\mathrm{id} \otimes \iota_k) \circ f_k$ with $(\mathrm{id}
+\otimes \theta_C \circ \iota_j) \circ h = (\mathrm{id} \otimes \pi_j^*
+\circ \theta_{C_j}) \circ h$, and by dinaturality of the counit
+\begin{leftdisplay}
+&\varepsilon \circ (\iota_k \otimes \pi_j^*) = \varepsilon \circ
+  (\mathrm{id} \otimes \iota_k^* \circ \pi_j^*) = \varepsilon \circ
+  (\mathrm{id} \otimes (\pi_j \circ \iota_k)^*),
+\end{leftdisplay}
+which is $\varepsilon$ on the object of $C_j$ for $k = j$ and $\zs$
+otherwise. By additivity, the cut is the cut of $f_j$ with $h$ on $C_j$,
+which is the series of the reduced proof. The case $C = C_1 \oplus C_2$
+is symmetric.
+
+\emph{Commutations.} A cut on a formula of the context of a rule for
+$\with$ meets the sum $(\mathrm{id} \otimes \iota_1) \circ f_1 +
+(\mathrm{id} \otimes \iota_2) \circ f_2$; by additivity it is the sum of
+the two cuts, and the injections commute with it, as they act on another
+factor; this is the series of the reduced proof, in which the other
+premise is used once in each branch. Past a rule for a summand, the
+injection commutes with the cut in the same way.
+
+\emph{Multiplicative steps.} An axiom on $C$ has the series of
+Definition~\ref{cfg:def-mall-series}, the unit of the duality read
+through $\theta_C^{-1}$, and a cut with it gives the other premise by the
+zig-zag equations. A cut of a
+tensor against a par is two cuts, by the coherence of the counit with the
+tensor, as $\theta$ respects it; commutations past the multiplicative rules and the exchange
+are functoriality and interchange, and a cut past a cut is associativity.
+
+So every step of cut elimination keeps the series, and cut elimination
+terminates \cite{Girard1987}, with a cut-free proof of the same sequent.
+\qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-gustave}}\label{cfg:app-gustave}
+% ---------------------------------------------------------------------------
+
+(1) Unfolding
+Definition~\ref{cfg:def-types} twice, a series on the object of the
+sequent is a point of it exactly when, for any two of $F_1$, $F_2$ and
+$F_3$, its contraction with a test of each is a point of the third. By
+Proposition~\ref{copying:prop-additives}, a test of $F_i$ is $z \circ
+\pi_1 + t \circ \pi_2$, with $z$ a test of its $\with$ and $t$ a test of
+its other summand, and a test of a $\with$ is one-sided, $x \circ \pi_1$
+or $y \circ \pi_2$ with $x$ and $y$ tests of its arguments; and a point of
+$F_i$ is $\iota_1 \circ w$, with $w$ a pair of points $p$ and $q$ of the
+arguments of its $\with$, written $\iota_1(p, q)$, or $\iota_2 \circ v$,
+with $v$ a point of its other summand.
+As $\pi_j \circ \iota_k = \zs$ for $j \ne k$, a one-sided test of a
+$\with$ removes every linking with a leaf in the other argument. A test of
+$\gamma = \alpha^* \tp \beta^*$ is a map $\alpha^* \to \beta$: its
+contraction with a test of $\alpha$ is a point of $\beta$, and with a test
+of $\beta$ a point of $\alpha$; and the products $x \cdot y$ of a test of
+$\alpha$ and a test of $\beta$ are the points of $\gamma$. A wire carries
+a test or a point from one leaf to the other.
+
+The following table lists, for each output formula and each pair of
+sides of the $\with$ tests of the other two formulas, taken in the order
+of their indices, the linkings that remain and the contraction. The tests of $F_1$ are $z_1 \circ \pi_1 + t_1 \circ \pi_2$, of
+$F_2$ are $z_2 \circ \pi_1 + x_2 \circ \pi_2$, and of $F_3$ are $z_3 \circ
+\pi_1 + y_3 \circ \pi_2$, with $t_1$ a test of $\gamma$, $x_2$ of
+$\alpha$ and $y_3$ of $\beta$; a side names the argument that the
+one-sided test reads, with a test $x_i$ of $\alpha$, $y_i$ of $\beta$, or
+$t_i$ of $\gamma$; and $t(x)$ and $t(y)$ are the contractions of a test
+$t$ of $\gamma$.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+output & sides & linkings & contraction\\
+\midrule
+$F_3$ & $\alpha$, $\beta$ & $\ell_3$, $\ell_4$ & $\iota_1(x_1 \cdot y_2,\ t_1(y_2))$\\
+& $\alpha$, $\gamma$ & $\ell_1$ & $\iota_2\, t_2(x_1)$\\
+& $\beta$, $\beta$ & $\ell_2$, $\ell_3$ & $\iota_1(x_2 \cdot y_1,\ t_1(y_2))$\\
+& $\beta$, $\gamma$ & $\ell_2$, $\ell_5$ & $\iota_1(x_2 \cdot y_1,\ t_2(y_1))$\\
+$F_2$ & $\alpha$, $\gamma$ & $\ell_1$, $\ell_4$ & $\iota_1(t_3(x_1),\ x_1 \cdot y_3)$\\
+& $\alpha$, $\alpha$ & $\ell_1$, $\ell_3$ & $\iota_1(t_1(x_3),\ x_1 \cdot y_3)$\\
+& $\beta$, $\gamma$ & $\ell_2$ & $\iota_2\, t_3(y_1)$\\
+& $\beta$, $\alpha$ & $\ell_3$, $\ell_5$ & $\iota_1(t_1(x_3),\ x_3 \cdot y_1)$\\
+$F_1$ & $\beta$, $\gamma$ & $\ell_2$, $\ell_4$ & $\iota_1(t_3(y_2),\ t_3(x_2))$\\
+& $\gamma$, $\gamma$ & $\ell_1$, $\ell_2$ & $\iota_1(t_2(y_3),\ t_3(x_2))$\\
+& $\beta$, $\alpha$ & $\ell_3$ & $\iota_2(x_3 \cdot y_2)$\\
+& $\gamma$, $\alpha$ & $\ell_1$, $\ell_5$ & $\iota_1(t_2(y_3),\ t_2(x_3))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, for the output $F_3$ with the sides $\alpha$ and $\beta$,
+the linking $\ell_4$ carries $x_1$ and $y_2$ to $\alpha^*_3$ and
+$\beta^*_3$, giving the point $x_1 \cdot y_2$ of $\gamma$, and $\ell_3$
+carries $y_2$ to $\beta^*_1$, where $t_1$ turns it into the point
+$t_1(y_2)$ of $\alpha$ at $\alpha^*_1$, which the other wire of $\ell_3$
+carries to $\alpha_3$; the linkings $\ell_1$, $\ell_2$ and $\ell_5$ have
+a leaf in $\gamma_2$ or in $\beta_1$, which the tests remove. The other
+rows are read in the same way. In each row, every component is a single
+contraction of the right kind, no output mixes $\iota_1$ and $\iota_2$,
+and no $\iota_1$ output has an empty component; so each is a point of
+the output formula. No property of the focus is used, and a type with no
+test makes the conditions that involve it empty.
+
+(2) By Lemma~\ref{cfg:lem-mall-cut} it suffices to consider cut-free
+proofs. The last rule of a cut-free proof of ${\vdash} F_1, F_2, F_3$,
+after exchanges, is the rule for a summand of some $F_i$, so its series is
+$(\mathrm{id} \otimes \iota_k) \circ g$, which the projection
+$\pi_{3-k}$ of $F_i$ sends to $\zs$. Each $F_i$ has linkings in both
+summands: $\ell_3$ is in the right summand of $F_1$, $\ell_2$ in that of
+$F_2$ and $\ell_1$ in that of $F_3$, and $\ell_4$ is in the left summand
+of all three. Each $e^\ell$ is nonzero, as the injections are split, and
+series with positive weights do not cancel; so both projections of each
+$F_i$ send $\sum_\ell \mu_\ell e^\ell$ to nonzero series. \qed
