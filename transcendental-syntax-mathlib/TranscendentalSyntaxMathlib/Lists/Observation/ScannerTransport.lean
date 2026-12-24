@@ -2,7 +2,7 @@ import TranscendentalSyntaxMathlib.Lists.Observation.Zeta
 import TranscendentalSyntaxMathlib.Lists.Observation.Focus
 import TranscendentalSyntax.Ground.PairBasis
 import TranscendentalSyntax.Width.Scanner.Cycles
-import TranscendentalSyntax.Width.SplitScanner.Scalar
+import TranscendentalSyntax.Width.SplitScanner.Composite
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy
 
 /-!
@@ -19,7 +19,7 @@ open scoped BigOperators ENNReal NNReal
 universe v w
 variable {Symbol : Type v} {M : Type w}
 
-/-! ## Ranks of `w E_broad + w' E_fine` (Theorem 4.25, RES-043)
+/-! ## Ranks of `w E_broad + w' E_fine` (Theorem 4.55, RES-043)
 
 This is a statement about the two public patterns as a finite
 weighted presentation. The coefficients that weighted execution of the
@@ -32,33 +32,19 @@ def scannerBroadPair (D : Nat) : GroundProbe.Pair Sym :=
   (record D 0 .enter (.var 0) (.symbol .stop),
    record D 0 .done (.var 0) (.symbol .stop))
 
+/-- The arguments of `E_fine`, the flow `ResourceScanner.fineFlow`. -/
 def scannerFinePair (D : Nat) : GroundProbe.Pair Sym :=
-  (template D .enter,template D .done)
+  ((fineFlow D).left,(fineFlow D).right)
 
 def scannerResidualPairs (D : Nat) : Bool → GroundProbe.Pair Sym
   | false => scannerBroadPair D
   | true => scannerFinePair D
 
-private theorem scanner_pad_subst (n : Nat) (t : T) (ρ : Nat → T) :
-    (padN n t).subst ρ = padN n (t.subst ρ) := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [padN,Term.subst_pair,Term.subst_symbol,ih]
-
-private theorem scanner_ballast_subst (D i : Nat) (ρ : Nat → T) :
-    (ballast D i).subst ρ = ballast D i := by
-  unfold ballast
-  rw [scanner_pad_subst,Term.subst_symbol]
-
-private theorem scanner_record_subst (D i : Nat) (q : Phase) (F C : T) (ρ : Nat → T) :
-    (record D i q F C).subst ρ = record D i q (F.subst ρ) (C.subst ρ) := by
-  simp only [record,Term.subst_pair,Term.subst_symbol,scanner_ballast_subst,scanner_pad_subst]
-
 theorem scanner_fine_instance_broad (D : Nat) :
     Instance (pack (scannerFinePair D)) (pack (scannerBroadPair D)) := by
   apply (pack_instance _ _).mpr
   refine ⟨fun _ => fullTree D 0,?_,?_⟩ <;>
-    simp only [scannerFinePair,scannerBroadPair,template,scanner_record_subst,
+    simp only [scannerFinePair,fineFlow,scannerBroadPair,template,subst_record,
       Term.subst_var,Term.subst_symbol]
 
 theorem scanner_broad_measure (D : Nat) :
@@ -122,7 +108,7 @@ theorem scanner_residual_focus_ranks (D : Nat) (w : Bool → ℝ≥0∞)
 end ScannerResidual
 
 
-/-! ## Accepted interactions of the split scanner: one automorphism each, all isomorphic (Proposition 3.5, RES-015) -/
+/-! ## Accepted interactions of the split scanner: one automorphism each, all isomorphic (Proposition 3.8, RES-015) -/
 
 section ScannerAutomorphisms
 open ResourceInteraction ResourceScanner
@@ -421,7 +407,7 @@ theorem split_scanner_programme_subsingleton (D : Nat)
     ((ProgrammeExecution.mk_eq_mk X A).mpr hi |>.trans (ProgrammeExecution.mk_rep X A c'))
 
 
-/-! ## Exactly one class under completeness, and its weight (Proposition 3.5, RES-015) -/
+/-! ## Exactly one class under completeness, and its weight (Proposition 3.8, RES-015) -/
 
 open ResourceScanner.Split in
 private theorem split_partner_var (s : ResourceScanner.Sym) (t : ResourceScanner.T)
@@ -461,7 +447,7 @@ private theorem split_exit_partner (D : Nat) :
       fun n => if n = 0 then .var 0 else .symbol .stop,?_⟩
     change (record 0 0 .done (.var 0) (.symbol .stop)).subst Term.var =
       (record 0 0 .done (.var 0) (.var 1)).subst _
-    rw [Term.subst_id,scanner_record_subst]
+    rw [Term.subst_id,subst_record]
     rfl
   | succ D =>
     have hm : upR (D+1) 0 ∈ source (D+1) := by
@@ -475,7 +461,7 @@ private theorem split_exit_partner (D : Nat) :
       fun n => if n = 2 then .symbol .stop else .var n,?_⟩
     change (record (D+1) 0 .done (.var 0) (.symbol .stop)).subst _ =
       (record (D+1) 0 .done (.pair (.var 0) (.var 1)) (.var 2)).subst _
-    rw [scanner_record_subst,scanner_record_subst]
+    rw [subst_record,subst_record]
     rfl
 
 open ResourceScanner.Split in
@@ -605,65 +591,24 @@ theorem split_scanner_hiddenWeight_product (D : Nat)
   exact split_scanner_groupoidWeight D δ ha w
 
 
-/-! ## The residual of that class is `E_fine` (Proposition 3.5, RES-015) -/
+/-! ## The residual of that class is `E_fine` (Proposition 3.8, RES-015) -/
 
 open ResourceScanner.Split in
-/-- The public symbolic witness and principal factorization identify
-the actual ordinary resolvent up to mutual substitution. Labels
-of the labelled residual are not identified with its values. -/
+/-- The resolvent of every accepted interaction of the split scanner is
+`E_fine`, up to variants: the core theorem
+`ResourceScanner.Split.split_resolvent_variant`. Labels of the labelled
+residual are not identified with its values. -/
 theorem split_scanner_principal_values (D : Nat)
     (δ : Interaction (SplitSource D))
     (ha : δ.Accepted (ResourceInteraction.programme Subtype.val)
       ResourceScanner.Split.selected .closed) :
     Clause.Variant (δ.resolvent (ResourceInteraction.programme Subtype.val))
-      (GroundProbe.flowClause .a .b (template D .enter) (template D .done)) := by
-  let P := ResourceInteraction.programme
-    (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
-  obtain ⟨d,x,ho⟩ := order_exists ha.admissible
-  have hc := no_closed_cycle ho ha
-  obtain ⟨μ,hμ⟩ := Interaction.solvable_iff_unifier.mp ha.solvable
-  have hm := Interaction.unifier_principal hμ
-  have hr := split_open_run ho ha hc μ hm.1
-  obtain ⟨F,hF,hx,hy⟩ := (public_exact D _ _).mp hr
-  obtain ⟨σ,hσ⟩ := fullTree_instance D 0 F hF
-  have hp := split_resolventWith_pair ho ha hc μ
-  have hforward : Clause.InstanceOf
-      (GroundProbe.flowClause .a .b (template D .enter) (template D .done))
-      (δ.resolvent P) := by
-    refine ⟨σ,?_⟩
-    change δ.unifier P = some μ at hμ
-    rw [Interaction.resolvent,hμ,Option.getD_some]
-    have hleft : (template D .enter).subst σ =
-        (leftArg Subtype.val δ (x 0)).subst μ := by
-      rw [template,scanner_record_subst,hσ,Term.subst_symbol]
-      exact hx.symm
-    have hright : (template D .done).subst σ =
-        (rightArg Subtype.val δ (x d)).subst μ := by
-      rw [template,scanner_record_subst,hσ,Term.subst_symbol]
-      exact hy.symm
-    simpa only [GroundProbe.flowClause,Clause.subst,List.map_cons,List.map_nil,
-      Item.subst,Literal.subst,hleft,hright] using hp.symm
-  obtain ⟨γ,e,y,ν,hg,hb,hd,hn,hleft,hright⟩ :=
-    split_word_witness D _ _ (public_symbolic D)
-  obtain ⟨τ,hτ⟩ := Interaction.solvable_iff_unifier.mp hb.solvable
-  have ht := Interaction.unifier_principal hτ
-  have hfactor := Interaction.resolventWith_instanceOf ht hn
-  have hpair := split_resolventWith_pair hg hb hd ν
-  rw [hleft,hright] at hpair
-  have hγ : Clause.InstanceOf (γ.resolvent P)
-      (GroundProbe.flowClause .a .b (template D .enter) (template D .done)) := by
-    change γ.unifier P = some τ at hτ
-    rw [Interaction.resolvent,hτ,Option.getD_some]
-    exact hfactor.trans (Clause.InstanceOf.of_perm hpair)
-  obtain ⟨iso⟩ := (isomorphic_iff_nonempty_instanceIso
-    (linksAtInstances_of_admissible ha.admissible)
-    (linksAtInstances_of_admissible hb.admissible)).mpr
-      (split_scanner_unique_iso D δ γ ha hb)
-  exact ⟨(iso.resolvent_variant P).1.trans hγ,hforward⟩
+      (fineFlow D).clause :=
+  split_resolvent_variant D δ ha
 
 open ResourceScanner.Split in
-/-- The values of the labelled residual are the specialized scanner
-pattern, up to clause variants. This is a value projection only. -/
+/-- The values of the labelled residual are `E_fine`, up to clause
+variants. This is a value projection only. -/
 theorem split_scanner_programme_principal_values (D : Nat)
     (c : ProgrammeExecution
       (Programme.embed (ResourceInteraction.programme
@@ -673,7 +618,7 @@ theorem split_scanner_programme_principal_values (D : Nat)
       (Programme.embed (ResourceInteraction.programme
         (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)))
       ResourceScanner.Split.selected c).values
-      (GroundProbe.flowClause .a .b (template D .enter) (template D .done)) := by
+      (fineFlow D).clause := by
   let P := ResourceInteraction.programme
     (Subtype.val : SplitSource D → Flow ResourceScanner.Sym)
   let X := Programme.embed P
@@ -691,7 +636,7 @@ end ScannerAutomorphisms
 
 /-! ## Labels and the requirement do not change the coefficient of `[ ]`
 
-Library infrastructure, used for Theorem 4.25 (RES-043). It is not
+Library infrastructure, used for Theorem 4.55 (RES-043). It is not
 Lemma 4.1, *Erasure*, of Paper IV, which erases plain terms.
 
 This deliberately does not assert equivalence of nonempty labelled
@@ -798,7 +743,7 @@ theorem scalar_weightedExecution_erase (w : H → ℝ≥0∞) :
 end ScalarErasure
 
 
-/-! ## Weighted execution of the scanner gives `w E_broad + w' E_fine` (Theorem 4.25, RES-043; Proposition 3.5, RES-015) -/
+/-! ## Weighted execution of the scanner gives `w E_broad + w' E_fine` (Theorem 4.55, RES-043; Proposition 3.8, RES-015) -/
 
 section ScannerPublic
 open ResourceInteraction ResourceScanner ResourceScanner.Split
@@ -839,6 +784,42 @@ theorem scannerWeight_positive_finite (D : Nat) (w : SplitSource D → ℝ≥0�
   unfold interactionWeight
   exact ⟨(list_weight_ne_zero _ _).mpr (fun i _ => hp i),
     scanner_list_weight_finite w hf _⟩
+
+/-- **Proposition 3.8 of Paper IV** (*The scanner as a composite*, RES-015),
+the coefficient. Let the flows of `f_D` and `g_D` carry weights `w` in
+`(0, ∞)`. The weighted execution of `f_D + g_D` on `S` has exactly one
+class. Its representative is accepted under completeness, so it is the path
+of `ResourceScanner.Split.split_accepted_path`, which goes through every
+instance once. The coefficient of the class is the product of the weights of
+the instances of that path, in `(0, ∞)`, and it is `1` when every weight is
+`1`; the values of the residual are `E_fine`, up to variants. -/
+theorem split_scanner_coefficient (D : Nat) (w : SplitSource D → ℝ≥0∞)
+    (hp : ∀ i, w i ≠ 0) (hf : ∀ i, w i < ∞) :
+    (∀ c : ScannerClass D, c = scannerClass D) ∧
+    (ProgrammeExecution.rep (scannerObject D) ResourceScanner.Split.selected
+      (scannerClass D)).Accepted (ResourceInteraction.programme Subtype.val)
+      ResourceScanner.Split.selected .closed ∧
+    scannerWeight D w = ((ProgrammeExecution.rep (scannerObject D)
+      ResourceScanner.Split.selected (scannerClass D)).instances.map w).prod ∧
+    scannerWeight D w ≠ 0 ∧ scannerWeight D w < ∞ ∧
+    scannerWeight D (fun _ => 1) = 1 ∧
+    Clause.Variant (ProgrammeExecution.residual (scannerObject D)
+      ResourceScanner.Split.selected (scannerClass D)).values (fineFlow D).clause := by
+  have ha : (ProgrammeExecution.rep (scannerObject D) ResourceScanner.Split.selected
+      (scannerClass D)).Accepted (ResourceInteraction.programme Subtype.val)
+      ResourceScanner.Split.selected .closed :=
+    (split_scanner_maximal_iff_closed D _).mp
+      (Programme.accepted_embed.mp (ProgrammeExecution.rep_accepted _ _ (scannerClass D)))
+  obtain ⟨hpos,hfin⟩ := scannerWeight_positive_finite D w hp hf
+  have h1 : scannerWeight D (fun _ => 1) = interactionWeight (fun _ => 1)
+      (ProgrammeExecution.rep (scannerObject D) ResourceScanner.Split.selected
+        (scannerClass D)) :=
+    split_scanner_hiddenWeight_product D _ (scannerClass D)
+  refine ⟨scannerClass_eq D,ha,split_scanner_hiddenWeight_product D w (scannerClass D),hpos,
+    hfin,?_,split_scanner_programme_principal_values D (scannerClass D)⟩
+  rw [h1]
+  unfold interactionWeight
+  simp
 
 def scannerBroadClause (D : Nat) : Clause ResourceScanner.Sym :=
   GroundProbe.flowClause .a .b (scannerBroadPair D).1 (scannerBroadPair D).2
@@ -986,7 +967,7 @@ end ScannerPublic
 
 /-! ## Weighted execution along variants of clauses
 
-Used for Theorem 4.25 (RES-043).
+Used for Theorem 4.55 (RES-043).
 
 Use the core's certified clause-renaming correspondence, which
 moves literal positions and variables together. The additional

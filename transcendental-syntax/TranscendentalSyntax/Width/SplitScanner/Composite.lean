@@ -231,6 +231,12 @@ theorem splitInteraction_accepted (D : Nat) :
     (fun i _ => (combined_ports D i.val i.property).1)
     (fun i _ => (combined_ports D i.val i.property).2)
 
+/-- The instances of the chain of the split public word are, in order, the
+flows of the split public word. -/
+theorem splitInteraction_instances (D : Nat) :
+    (splitInteraction D).instances.map Subtype.val = expand (publicWord D) :=
+  splitIndices_map D (expand (publicWord D)) (split_word_mem D)
+
 /-- Every accepted interaction of the split scanner has an open order of its
 instances, along which it reads the split public word. -/
 theorem split_accepted_word (D : Nat) (δ : Interaction (SplitSource D))
