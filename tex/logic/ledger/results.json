@@ -3851,8 +3851,8 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2616,
-     "end_line": 2635
+     "line": 2620,
+     "end_line": 2639
     }
    ],
    "cites": [
@@ -4074,38 +4074,38 @@
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2277,
-     "end_line": 2297
+     "line": 2283,
+     "end_line": 2303
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2499,
-     "end_line": 2552
+     "line": 2505,
+     "end_line": 2558
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3139,
-     "end_line": 3143
+     "line": 3145,
+     "end_line": 3149
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2466,
-     "end_line": 2587
+     "line": 2470,
+     "end_line": 2591
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2656,
-     "end_line": 2791
+     "line": 2660,
+     "end_line": 2795
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7849,
-     "end_line": 7985
+     "line": 7853,
+     "end_line": 7989
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8011,
-     "end_line": 8029
+     "line": 8015,
+     "end_line": 8033
     }
    ],
    "cites": [
@@ -5281,7 +5281,7 @@
    "label": "def:structures",
    "file": "sections/s5-proofs.tex",
    "line": 1883,
-   "end_line": 1925,
+   "end_line": 1926,
    "section": "5.5",
    "section_title": "Units, boxes and jumps",
    "status_class": "none",
@@ -5291,9 +5291,9 @@
    "cites": [],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "6a331b222c998f6c",
+   "fingerprint": "b172fca1591664ef",
    "proof_fingerprint": null,
-   "statement": "Let $\\vdash \\Theta$ be a sequent of MELL with units.\n\\begin{enumerate}\n\\item A \\emph{copy tree} of a formula $G$ is a tree of vertices labelled by\n  subformulas of $G$, whose root is labelled $G$: a vertex labelled $H \\tp\n  H'$ or $H \\tm H'$ has two children, copy trees of $H$ and of $H'$; a\n  vertex labelled ${!H}$, a \\emph{box}, has one child, a copy tree of $H$;\n  a vertex labelled ${?H}$, a \\emph{$?$-vertex}, has any number of\n  children, its \\emph{copies}, each a copy tree of $H$; and atoms, duals\n  and units label vertices without children. The \\emph{leaves} are the\n  vertices labelled by atoms and duals. A $?$-vertex without copies and a\n  vertex labelled $\\unitm$ are \\emph{erasing}.\n\\item A \\emph{structure} of $\\vdash \\Theta$ is a copy tree of each formula\n  of $\\Theta$, a linking of their leaves, which pairs each leaf $\\alpha$\n  with a leaf $\\alpha^*$, and a \\emph{box map}, which gives each vertex $v$\n  a \\emph{level} $\\mathrm{level}(v)$, either $\\mathrm{top}$ or a box, such\n  that:\n  \\begin{enumerate}\n  \\item every root has the level $\\mathrm{top}$;\n  \\item for every box $s$, the sequence $s$, $\\mathrm{level}(s)$,\n    $\\mathrm{level}(\\mathrm{level}(s))$, \\dots\\ reaches $\\mathrm{top}$; $s$\n    \\emph{lies in} each later term, and $\\ell \\le \\ell'$ when the level\n    $\\ell'$ lies in $\\ell$ or equals it;\n  \\item the child of a box $s$ has the level $s$;\n  \\item the children of a vertex labelled $H \\tp H'$ or $H \\tm H'$ have\n    its level, and the two leaves of each pair have one level;\n  \\item $\\mathrm{level}(v) \\le \\mathrm{level}(u)$ for every copy $u$ of a\n    $?$-vertex $v$.\n  \\end{enumerate}\n  A box $s$ \\emph{contains} a vertex $u$ when $s \\le \\mathrm{level}(u)$.\n\\item The structure of a proof is defined rule by rule. An axiom gives two\n  leaves and their pair, the one rule a vertex $\\unitp$, the bottom rule a\n  vertex $\\unitm$ and weakening a $?$-vertex without copies, all of level\n  $\\mathrm{top}$; tensor and par add a vertex of level\n  $\\mathrm{top}$ whose children are the roots of their two formulas;\n  dereliction adds a $?$-vertex of level $\\mathrm{top}$ whose one copy is\n  the root of its formula; contraction merges the $?$-vertices of its two\n  formulas ${?G}$ into one, with the copies of both; and the promotion of\n  $\\vdash {?\\Gamma}, G$ adds a box $s$ of level $\\mathrm{top}$, whose child\n  is the root of $G$, and gives the level $s$ to every vertex of level\n  $\\mathrm{top}$ other than the roots of ${?\\Gamma}$.\n\\end{enumerate}",
+   "statement": "Let $\\vdash \\Theta$ be a sequent of MELL with units.\n\\begin{enumerate}\n\\item A \\emph{copy tree} of a formula $G$ is a tree of vertices labelled by\n  subformulas of $G$, whose root is labelled $G$: a vertex labelled $H \\tp\n  H'$ or $H \\tm H'$ has two children, copy trees of $H$ and of $H'$; a\n  vertex labelled ${!H}$, a \\emph{box}, has one child, a copy tree of $H$;\n  a vertex labelled ${?H}$, a \\emph{$?$-vertex}, has any number of\n  children, its \\emph{copies}, each a copy tree of $H$; and atoms, duals\n  and units label vertices without children. The \\emph{leaves} are the\n  vertices labelled by atoms and duals. A $?$-vertex without copies and a\n  vertex labelled $\\unitm$ are \\emph{erasing}.\n\\item A \\emph{structure} of $\\vdash \\Theta$ is a copy tree of each formula\n  of $\\Theta$, a linking of their leaves, which pairs each leaf $\\alpha$\n  with a leaf $\\alpha^*$, and a \\emph{box map}, which gives each vertex $v$\n  a \\emph{level} $\\mathrm{level}(v)$, either $\\mathrm{top}$ or a box, such\n  that:\n  \\begin{enumerate}\n  \\item every root has the level $\\mathrm{top}$;\n  \\item for every box $s$, the sequence $s$, $\\mathrm{level}(s)$,\n    $\\mathrm{level}(\\mathrm{level}(s))$, \\dots\\ reaches $\\mathrm{top}$; $s$\n    \\emph{lies in} each later term, and $\\ell \\le \\ell'$ when the level\n    $\\ell'$ lies in $\\ell$ or equals it, so that $\\mathrm{top}$ is the\n    least level;\n  \\item the child of a box $s$ has the level $s$;\n  \\item the children of a vertex labelled $H \\tp H'$ or $H \\tm H'$ have\n    its level, and the two leaves of each pair have one level;\n  \\item $\\mathrm{level}(v) \\le \\mathrm{level}(u)$ for every copy $u$ of a\n    $?$-vertex $v$.\n  \\end{enumerate}\n  A box $s$ \\emph{contains} a vertex $u$ when $s \\le \\mathrm{level}(u)$.\n\\item The structure of a proof is defined rule by rule. An axiom gives two\n  leaves and their pair, the one rule a vertex $\\unitp$, the bottom rule a\n  vertex $\\unitm$ and weakening a $?$-vertex without copies, all of level\n  $\\mathrm{top}$; tensor and par add a vertex of level\n  $\\mathrm{top}$ whose children are the roots of their two formulas;\n  dereliction adds a $?$-vertex of level $\\mathrm{top}$ whose one copy is\n  the root of its formula; contraction merges the $?$-vertices of its two\n  formulas ${?G}$ into one, with the copies of both; and the promotion of\n  $\\vdash {?\\Gamma}, G$ adds a box $s$ of level $\\mathrm{top}$, whose child\n  is the root of $G$, and gives the level $s$ to every vertex of level\n  $\\mathrm{top}$ other than the roots of ${?\\Gamma}$.\n\\end{enumerate}",
    "checks": []
   },
   {
@@ -5304,8 +5304,8 @@
    "title": "Level graphs and jumps",
    "label": "def:level-graphs",
    "file": "sections/s5-proofs.tex",
-   "line": 1935,
-   "end_line": 1959,
+   "line": 1934,
+   "end_line": 1958,
    "section": "5.5",
    "section_title": "Units, boxes and jumps",
    "status_class": "none",
@@ -5328,8 +5328,8 @@
    "title": "Proofs with units and boxes",
    "label": "thm:jumps",
    "file": "sections/s5-proofs.tex",
-   "line": 1973,
-   "end_line": 1996,
+   "line": 1975,
+   "end_line": 1998,
    "section": "5.5",
    "section_title": "Units, boxes and jumps",
    "status_class": "by hand",
@@ -5354,12 +5354,12 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 2286,
-     "end_line": 2376
+     "end_line": 2378
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2378,
-     "end_line": 2411
+     "line": 2380,
+     "end_line": 2413
     }
    ],
    "cites": [
@@ -5372,7 +5372,7 @@
     "cor:erased-results"
    ],
    "fingerprint": "0a88cf3978bf24e8",
-   "proof_fingerprint": "a66311928f0b5853",
+   "proof_fingerprint": "a787833d710674de",
    "statement": "\\leavevmode\n\\begin{enumerate}\n\\item \\emph{MLL with units.} A linking of a sequent of MLL with units is\n  the linking of a proof exactly when it is correct: when some jumps, one\n  from each $\\unitm$, make every switching graph a tree. If the sequent is\n  $\\vdash \\Gamma^*, B$, for types $\\Gamma = A_1, \\dots, A_n$ and $B$ with\n  $\\unitp$, such a proof gives a term $x_1 : A_1, \\dots, x_n : A_n \\vdash t\n  : B$ whose series $\\lb t \\rb$ is the series of the linking.\n\\item \\emph{MELL with units.} A structure of a sequent of MELL with units\n  is the structure of a proof exactly when it is correct. If the sequent is\n  $\\vdash \\Gamma^*, C$, for types with $\\unitp$ and $!$, every sequent of\n  such a proof has exactly one output, so the proof is one of\n  intuitionistic MELL with units, and the jumps can be taken to be\n  outputs: vertices labelled by outputs.\n\\item \\emph{Which jumps.} Let a jump assignment send no vertex to a\n  $?$-vertex or a door. With these jumps, every switching graph at every\n  level is a tree exactly when the structure is that of a proof in which\n  each erasing vertex $x$ is added by one bottom rule or one weakening, is\n  merged with no other $?$-vertex by a contraction, and $\\mathrm{jump}(x)$\n  is a vertex of the premise of that rule, where it then has the level\n  $\\mathrm{top}$.\n\\end{enumerate}",
    "checks": []
   },
@@ -5384,8 +5384,8 @@
    "title": "Jumps at erased results",
    "label": "cor:erased-results",
    "file": "sections/s5-proofs.tex",
-   "line": 2011,
-   "end_line": 2022,
+   "line": 2013,
+   "end_line": 2028,
    "section": "5.5",
    "section_title": "Units, boxes and jumps",
    "status_class": "by hand",
@@ -5394,8 +5394,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2413,
-     "end_line": 2462
+     "line": 2415,
+     "end_line": 2466
     }
    ],
    "cites": [
@@ -5403,9 +5403,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "7313afd009bc0b71",
-   "proof_fingerprint": "0771193d3c839463",
-   "statement": "Let a sequent $\\vdash \\Gamma^*, C$ of types with $\\unitp$ and $!$ have a\nstructure. From each level graph delete each erasing argument of a par\ncluster that has an argument that is not erasing, and each par all of\nwhose arguments below it are so deleted; delete each erased part whose\nhighest vertex is a root; and replace each other erased part by one new\nvertex in the place of its highest vertex.\nA par left with one child keeps its edge to it. The structure is correct\nexactly when\nthere is one jump from each new vertex to an output of its level such\nthat, at every level, every switching graph with these jumps is a tree.",
+   "fingerprint": "d6d70c8559eb98df",
+   "proof_fingerprint": "082e2a00eb51ac16",
+   "statement": "Let a sequent $\\vdash \\Gamma^*, C$ of types with $\\unitp$ and $!$ have a\nstructure. From each level graph:\n\\begin{itemize}\n\\item delete each erasing argument of a par cluster that has an argument\n  that is not erasing, and each par all of whose arguments below it are so\n  deleted;\n\\item delete each erased part whose highest vertex is a root;\n\\item replace each other erased part by one new vertex in the place of its\n  highest vertex.\n\\end{itemize}\nA par left with one child keeps its edge to it. The structure is correct\nexactly when\nthere is one jump from each new vertex to an output of its level such\nthat, at every level, every switching graph with these jumps is a tree.",
    "checks": []
   },
   {
@@ -5416,8 +5416,8 @@
    "title": "Cappings",
    "label": "lem:stars",
    "file": "sections/s5-proofs.tex",
-   "line": 2149,
-   "end_line": 2168,
+   "line": 2155,
+   "end_line": 2174,
    "section": "5.6",
    "section_title": "Linkings",
    "status_class": "by hand",
@@ -5457,8 +5457,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2178,
-     "end_line": 2196
+     "line": 2184,
+     "end_line": 2202
     }
    ],
    "cites": [
@@ -5523,8 +5523,8 @@
    "title": "Lowering",
    "label": "proofs:prop:lowering",
    "file": "sections/s5-proofs.tex",
-   "line": 2385,
-   "end_line": 2390,
+   "line": 2391,
+   "end_line": 2396,
    "section": "5.7",
    "section_title": "Beyond linkings",
    "status_class": "by hand",
@@ -5533,8 +5533,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2393,
-     "end_line": 2401
+     "line": 2399,
+     "end_line": 2407
     }
    ],
    "cites": [
@@ -5559,8 +5559,8 @@
    "title": "Block tests",
    "label": "lem:block-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 2473,
-   "end_line": 2483,
+   "line": 2479,
+   "end_line": 2489,
    "section": "5.8",
    "section_title": "Slack types",
    "status_class": "by hand",
@@ -5569,8 +5569,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2637,
-     "end_line": 2654
+     "line": 2641,
+     "end_line": 2658
     }
    ],
    "cites": [
@@ -5603,8 +5603,8 @@
    "title": "Finitely many interpretations",
    "label": "rem:slack-closed",
    "file": "sections/s5-proofs.tex",
-   "line": 2558,
-   "end_line": 2565,
+   "line": 2564,
+   "end_line": 2571,
    "section": "5.8",
    "section_title": "Slack types",
    "status_class": "by hand",
@@ -5613,8 +5613,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2568,
-     "end_line": 2583
+     "line": 2574,
+     "end_line": 2589
     }
    ],
    "cites": [
@@ -5638,8 +5638,8 @@
    "title": "Kinds and foci",
    "label": "rem:slack",
    "file": "sections/s5-proofs.tex",
-   "line": 2588,
-   "end_line": 2695,
+   "line": 2594,
+   "end_line": 2701,
    "section": "5.8",
    "section_title": "Slack types",
    "status_class": "cited",
@@ -5684,8 +5684,8 @@
    "title": "The wire at the foci",
    "label": "proofs:prop:wire",
    "file": "sections/s5-proofs.tex",
-   "line": 2716,
-   "end_line": 2739,
+   "line": 2722,
+   "end_line": 2745,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5694,8 +5694,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2801,
-     "end_line": 2854
+     "line": 2805,
+     "end_line": 2858
     }
    ],
    "cites": [
@@ -5728,8 +5728,8 @@
    "title": "Sums of wires at $\\Fpow$",
    "label": "proofs:cor:pow-closure",
    "file": "sections/s5-proofs.tex",
-   "line": 2757,
-   "end_line": 2762,
+   "line": 2763,
+   "end_line": 2768,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5738,8 +5738,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2856,
-     "end_line": 2902
+     "line": 2860,
+     "end_line": 2906
     }
    ],
    "cites": [
@@ -5761,8 +5761,8 @@
    "title": "Foci determined by a weight",
    "label": "proofs:thm:weight-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 2800,
-   "end_line": 2813,
+   "line": 2806,
+   "end_line": 2819,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5771,8 +5771,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2904,
-     "end_line": 3026
+     "line": 2908,
+     "end_line": 3030
     }
    ],
    "cites": [
@@ -5795,8 +5795,8 @@
    "title": "The wire at gapped foci",
    "label": "proofs:thm:wire-gapped",
    "file": "sections/s5-proofs.tex",
-   "line": 2841,
-   "end_line": 2850,
+   "line": 2847,
+   "end_line": 2856,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5805,8 +5805,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3713,
-     "end_line": 3778
+     "line": 3717,
+     "end_line": 3782
     }
    ],
    "cites": [
@@ -5833,8 +5833,8 @@
    "title": "An open wire without absorbed scalars",
    "label": "proofs:prop:open-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 2876,
-   "end_line": 2892,
+   "line": 2882,
+   "end_line": 2898,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5843,8 +5843,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3028,
-     "end_line": 3092
+     "line": 3032,
+     "end_line": 3096
     }
    ],
    "cites": [
@@ -5869,8 +5869,8 @@
    "title": "Star probes",
    "label": "proofs:lem:star-probes",
    "file": "sections/s5-proofs.tex",
-   "line": 2932,
-   "end_line": 2946,
+   "line": 2938,
+   "end_line": 2952,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5879,8 +5879,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2949,
-     "end_line": 2960
+     "line": 2955,
+     "end_line": 2966
     }
    ],
    "cites": [
@@ -5903,8 +5903,8 @@
    "title": "Predicates cut out by probes",
    "label": "proofs:lem:cut-out",
    "file": "sections/s5-proofs.tex",
-   "line": 2962,
-   "end_line": 2977,
+   "line": 2968,
+   "end_line": 2983,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5913,8 +5913,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3094,
-     "end_line": 3207
+     "line": 3098,
+     "end_line": 3211
     }
    ],
    "cites": [
@@ -5942,8 +5942,8 @@
    "title": "Block tests from leaf parts",
    "label": "lem:leaf-part-blocks",
    "file": "sections/s5-proofs.tex",
-   "line": 3028,
-   "end_line": 3047,
+   "line": 3034,
+   "end_line": 3053,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -5968,8 +5968,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3209,
-     "end_line": 3271
+     "line": 3213,
+     "end_line": 3275
     }
    ],
    "cites": [
@@ -5997,8 +5997,8 @@
    "title": "Block tests with closures",
    "label": "lem:closed-block-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 3064,
-   "end_line": 3083,
+   "line": 3070,
+   "end_line": 3089,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6007,8 +6007,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3273,
-     "end_line": 3289
+     "line": 3277,
+     "end_line": 3293
     }
    ],
    "cites": [
@@ -6038,8 +6038,8 @@
    "title": "The closed wire",
    "label": "thm:closed-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 3095,
-   "end_line": 3114,
+   "line": 3101,
+   "end_line": 3120,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6048,13 +6048,13 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3117,
-     "end_line": 3124
+     "line": 3123,
+     "end_line": 3130
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3291,
-     "end_line": 3316
+     "line": 3295,
+     "end_line": 3320
     }
    ],
    "cites": [
@@ -6093,8 +6093,8 @@
    "title": "Finite tests on one symbol",
    "label": "proofs:prop:one-symbol",
    "file": "sections/s5-proofs.tex",
-   "line": 3166,
-   "end_line": 3192,
+   "line": 3172,
+   "end_line": 3198,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6103,8 +6103,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3318,
-     "end_line": 3424
+     "line": 3322,
+     "end_line": 3428
     }
    ],
    "cites": [
@@ -6130,8 +6130,8 @@
    "title": "Finite bases in the free interpretation",
    "label": "proofs:prop:free-bases",
    "file": "sections/s5-proofs.tex",
-   "line": 3236,
-   "end_line": 3260,
+   "line": 3242,
+   "end_line": 3266,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6140,8 +6140,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3426,
-     "end_line": 3655
+     "line": 3430,
+     "end_line": 3659
     }
    ],
    "cites": [
@@ -6172,8 +6172,8 @@
    "title": "Finite bases at $\\Fpow$",
    "label": "proofs:rem:pow-bases",
    "file": "sections/s5-proofs.tex",
-   "line": 3280,
-   "end_line": 3299,
+   "line": 3286,
+   "end_line": 3305,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6198,8 +6198,8 @@
    "title": "Series without plain terms",
    "label": "proofs:thm:plain-free",
    "file": "sections/s5-proofs.tex",
-   "line": 3312,
-   "end_line": 3320,
+   "line": 3318,
+   "end_line": 3326,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6208,8 +6208,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3657,
-     "end_line": 3711
+     "line": 3661,
+     "end_line": 3715
     }
    ],
    "cites": [
@@ -6239,8 +6239,8 @@
    "title": "Uniform points up to erasure",
    "label": "proofs:cor:erasure",
    "file": "sections/s5-proofs.tex",
-   "line": 3339,
-   "end_line": 3345,
+   "line": 3345,
+   "end_line": 3351,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6249,8 +6249,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3348,
-     "end_line": 3355
+     "line": 3354,
+     "end_line": 3361
     }
    ],
    "cites": [
@@ -6274,8 +6274,8 @@
    "title": "The wire at $\\foc_+$",
    "label": "proofs:prop:q-plus",
    "file": "sections/s5-proofs.tex",
-   "line": 3371,
-   "end_line": 3376,
+   "line": 3377,
+   "end_line": 3382,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6284,8 +6284,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3780,
-     "end_line": 3855
+     "line": 3784,
+     "end_line": 3859
     }
    ],
    "cites": [
@@ -6314,8 +6314,8 @@
    "title": "Tight types in the third class",
    "label": "proofs:cor:third-class",
    "file": "sections/s5-proofs.tex",
-   "line": 3396,
-   "end_line": 3412,
+   "line": 3402,
+   "end_line": 3418,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6324,8 +6324,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3415,
-     "end_line": 3446
+     "line": 3421,
+     "end_line": 3452
     }
    ],
    "cites": [
@@ -6360,8 +6360,8 @@
    "title": "The uniform points of $D^* \\tm D$",
    "label": "proofs:thm:d-uniform",
    "file": "sections/s5-proofs.tex",
-   "line": 3478,
-   "end_line": 3490,
+   "line": 3484,
+   "end_line": 3496,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6370,8 +6370,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3857,
-     "end_line": 3880
+     "line": 3861,
+     "end_line": 3884
     }
    ],
    "cites": [
@@ -6399,8 +6399,8 @@
    "title": "The identity alone",
    "label": "proofs:cor:identity-alone",
    "file": "sections/s5-proofs.tex",
-   "line": 3504,
-   "end_line": 3518,
+   "line": 3510,
+   "end_line": 3524,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6409,8 +6409,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3521,
-     "end_line": 3548
+     "line": 3527,
+     "end_line": 3554
     }
    ],
    "cites": [
@@ -6434,8 +6434,8 @@
    "title": "Foci of the family",
    "label": "proofs:rem:family-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 3555,
-   "end_line": 3584,
+   "line": 3561,
+   "end_line": 3590,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6444,8 +6444,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3882,
-     "end_line": 3949
+     "line": 3886,
+     "end_line": 3953
     }
    ],
    "cites": [
@@ -6466,8 +6466,8 @@
    "title": "Uniform scalars",
    "label": "proofs:thm:scalar-points",
    "file": "sections/s5-proofs.tex",
-   "line": 3602,
-   "end_line": 3637,
+   "line": 3608,
+   "end_line": 3643,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6476,8 +6476,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3951,
-     "end_line": 4055
+     "line": 3955,
+     "end_line": 4059
     }
    ],
    "cites": [
@@ -6515,8 +6515,8 @@
    "title": "Uniform scalars at two foci",
    "label": "proofs:prop:ge-sw",
    "file": "sections/s5-proofs.tex",
-   "line": 3663,
-   "end_line": 3677,
+   "line": 3669,
+   "end_line": 3683,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6525,8 +6525,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4057,
-     "end_line": 4108
+     "line": 4061,
+     "end_line": 4112
     }
    ],
    "cites": [
@@ -6555,8 +6555,8 @@
    "title": "A register design",
    "label": "proofs:prop:register-design",
    "file": "sections/s5-proofs.tex",
-   "line": 3708,
-   "end_line": 3715,
+   "line": 3714,
+   "end_line": 3721,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6565,8 +6565,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4110,
-     "end_line": 4283
+     "line": 4114,
+     "end_line": 4287
     }
    ],
    "cites": [
@@ -6601,8 +6601,8 @@
    "title": "Foci with a gain",
    "label": "proofs:thm:gain",
    "file": "sections/s5-proofs.tex",
-   "line": 3793,
-   "end_line": 3834,
+   "line": 3799,
+   "end_line": 3840,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6611,8 +6611,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4285,
-     "end_line": 4621
+     "line": 4289,
+     "end_line": 4625
     }
    ],
    "cites": [
@@ -6665,8 +6665,8 @@
    "title": "Composites and renamings",
    "label": "proofs:lem:composites",
    "file": "sections/s5-proofs.tex",
-   "line": 3883,
-   "end_line": 3903,
+   "line": 3889,
+   "end_line": 3909,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6675,8 +6675,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4623,
-     "end_line": 4676
+     "line": 4627,
+     "end_line": 4680
     }
    ],
    "cites": [
@@ -6699,8 +6699,8 @@
    "title": "Powers",
    "label": "proofs:cor:powers",
    "file": "sections/s5-proofs.tex",
-   "line": 3906,
-   "end_line": 3912,
+   "line": 3912,
+   "end_line": 3918,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6709,8 +6709,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3915,
-     "end_line": 3920
+     "line": 3921,
+     "end_line": 3926
     }
    ],
    "cites": [
@@ -6733,8 +6733,8 @@
    "title": "Five conditions",
    "label": "proofs:prop:five-conditions",
    "file": "sections/s5-proofs.tex",
-   "line": 3958,
-   "end_line": 3979,
+   "line": 3964,
+   "end_line": 3985,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6743,8 +6743,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4678,
-     "end_line": 4893
+     "line": 4682,
+     "end_line": 4897
     }
    ],
    "cites": [
@@ -6780,8 +6780,8 @@
    "title": "Diagonal classes",
    "label": "proofs:thm:diagonal-classes",
    "file": "sections/s5-proofs.tex",
-   "line": 4062,
-   "end_line": 4067,
+   "line": 4068,
+   "end_line": 4073,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6790,8 +6790,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4895,
-     "end_line": 5081
+     "line": 4899,
+     "end_line": 5085
     }
    ],
    "cites": [
@@ -6820,8 +6820,8 @@
    "title": "Wires on an outcome",
    "label": "proofs:lem:wires",
    "file": "sections/s5-proofs.tex",
-   "line": 4087,
-   "end_line": 4108,
+   "line": 4093,
+   "end_line": 4114,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6830,8 +6830,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5083,
-     "end_line": 5128
+     "line": 5087,
+     "end_line": 5132
     }
    ],
    "cites": [],
@@ -6855,8 +6855,8 @@
    "title": "Weights and registers at one-term foci",
    "label": "proofs:lem:one-term-registers",
    "file": "sections/s5-proofs.tex",
-   "line": 4129,
-   "end_line": 4176,
+   "line": 4135,
+   "end_line": 4182,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6865,8 +6865,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5130,
-     "end_line": 5281
+     "line": 5134,
+     "end_line": 5285
     }
    ],
    "cites": [
@@ -6901,8 +6901,8 @@
    "title": "One-term foci with a gap",
    "label": "proofs:thm:one-term-gap",
    "file": "sections/s5-proofs.tex",
-   "line": 4191,
-   "end_line": 4205,
+   "line": 4197,
+   "end_line": 4211,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6911,8 +6911,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5283,
-     "end_line": 5346
+     "line": 5287,
+     "end_line": 5350
     }
    ],
    "cites": [
@@ -6943,8 +6943,8 @@
    "title": "The uniform points at $\\foc_{N, h}$",
    "label": "proofs:cor:one-term",
    "file": "sections/s5-proofs.tex",
-   "line": 4208,
-   "end_line": 4222,
+   "line": 4214,
+   "end_line": 4228,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6953,8 +6953,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5348,
-     "end_line": 5358
+     "line": 5352,
+     "end_line": 5362
     }
    ],
    "cites": [
@@ -6975,8 +6975,8 @@
    "title": "Anchored one-term foci",
    "label": "proofs:thm:one-term-anchor",
    "file": "sections/s5-proofs.tex",
-   "line": 4255,
-   "end_line": 4261,
+   "line": 4261,
+   "end_line": 4267,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -6985,8 +6985,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5360,
-     "end_line": 5437
+     "line": 5364,
+     "end_line": 5441
     }
    ],
    "cites": [
@@ -7013,8 +7013,8 @@
    "title": "Foci with a gap or an anchor",
    "label": "proofs:cor:gap-or-anchor",
    "file": "sections/s5-proofs.tex",
-   "line": 4264,
-   "end_line": 4271,
+   "line": 4270,
+   "end_line": 4277,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7023,8 +7023,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5439,
-     "end_line": 5445
+     "line": 5443,
+     "end_line": 5449
     }
    ],
    "cites": [
@@ -7046,8 +7046,8 @@
    "title": "One-term foci",
    "label": "proofs:rem:one-term-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 4293,
-   "end_line": 4320,
+   "line": 4299,
+   "end_line": 4326,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7056,8 +7056,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5447,
-     "end_line": 5510
+     "line": 5451,
+     "end_line": 5514
     }
    ],
    "cites": [
@@ -7081,8 +7081,8 @@
    "title": "Products at one-term foci",
    "label": "proofs:prop:one-term-products",
    "file": "sections/s5-proofs.tex",
-   "line": 4345,
-   "end_line": 4363,
+   "line": 4351,
+   "end_line": 4369,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7091,8 +7091,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5512,
-     "end_line": 5538
+     "line": 5516,
+     "end_line": 5542
     }
    ],
    "cites": [
@@ -7117,8 +7117,8 @@
    "title": "Small products",
    "label": "proofs:prop:one-term-sufficient",
    "file": "sections/s5-proofs.tex",
-   "line": 4374,
-   "end_line": 4386,
+   "line": 4380,
+   "end_line": 4392,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7127,8 +7127,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5540,
-     "end_line": 5554
+     "line": 5544,
+     "end_line": 5558
     }
    ],
    "cites": [
@@ -7151,8 +7151,8 @@
    "title": "The focus $\\foc_{\\mathrm{hb}}$",
    "label": "proofs:prop:focus-hb",
    "file": "sections/s5-proofs.tex",
-   "line": 4403,
-   "end_line": 4427,
+   "line": 4409,
+   "end_line": 4433,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7161,8 +7161,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5556,
-     "end_line": 5705
+     "line": 5560,
+     "end_line": 5709
     }
    ],
    "cites": [
@@ -7192,8 +7192,8 @@
    "title": "Symmetries",
    "label": "proofs:lem:symmetries",
    "file": "sections/s5-proofs.tex",
-   "line": 4463,
-   "end_line": 4469,
+   "line": 4469,
+   "end_line": 4475,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7202,8 +7202,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5707,
-     "end_line": 5757
+     "line": 5711,
+     "end_line": 5761
     }
    ],
    "cites": [
@@ -7233,8 +7233,8 @@
    "title": "Leaves without wires",
    "label": "proofs:lem:leaves-without-wires",
    "file": "sections/s5-proofs.tex",
-   "line": 4479,
-   "end_line": 4493,
+   "line": 4485,
+   "end_line": 4499,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7243,8 +7243,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5759,
-     "end_line": 5797
+     "line": 5763,
+     "end_line": 5801
     }
    ],
    "cites": [
@@ -7272,8 +7272,8 @@
    "title": "Wires at every leaf",
    "label": "proofs:cor:wires-every-leaf",
    "file": "sections/s5-proofs.tex",
-   "line": 4496,
-   "end_line": 4500,
+   "line": 4502,
+   "end_line": 4506,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7282,8 +7282,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5799,
-     "end_line": 5814
+     "line": 5803,
+     "end_line": 5818
     }
    ],
    "cites": [
@@ -7305,8 +7305,8 @@
    "title": "Ground designs",
    "label": "proofs:cor:ground-designs",
    "file": "sections/s5-proofs.tex",
-   "line": 4510,
-   "end_line": 4518,
+   "line": 4516,
+   "end_line": 4524,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7315,8 +7315,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5799,
-     "end_line": 5814
+     "line": 5803,
+     "end_line": 5818
     }
    ],
    "cites": [
@@ -7343,8 +7343,8 @@
    "title": "Scale factors give uniform points",
    "label": "proofs:prop:scale-points",
    "file": "sections/s5-proofs.tex",
-   "line": 4533,
-   "end_line": 4543,
+   "line": 4539,
+   "end_line": 4549,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7353,8 +7353,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5816,
-     "end_line": 5876
+     "line": 5820,
+     "end_line": 5880
     }
    ],
    "cites": [
@@ -7380,8 +7380,8 @@
    "title": "A counting focus",
    "label": "proofs:rem:counting-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 4565,
-   "end_line": 4577,
+   "line": 4571,
+   "end_line": 4583,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7390,8 +7390,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5878,
-     "end_line": 5918
+     "line": 5882,
+     "end_line": 5922
     }
    ],
    "cites": [
@@ -7416,8 +7416,8 @@
    "title": "A levelled register",
    "label": "proofs:lem:levelled-register",
    "file": "sections/s5-proofs.tex",
-   "line": 4594,
-   "end_line": 4604,
+   "line": 4600,
+   "end_line": 4610,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7426,8 +7426,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5920,
-     "end_line": 5990
+     "line": 5924,
+     "end_line": 5994
     }
    ],
    "cites": [
@@ -7456,8 +7456,8 @@
    "title": "No levelled scale factor",
    "label": "proofs:cor:levelled-scale",
    "file": "sections/s5-proofs.tex",
-   "line": 4607,
-   "end_line": 4613,
+   "line": 4613,
+   "end_line": 4619,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7466,8 +7466,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 4616,
-     "end_line": 4628
+     "line": 4622,
+     "end_line": 4634
     }
    ],
    "cites": [
@@ -7494,8 +7494,8 @@
    "title": "The condition on $\\zs$",
    "label": "proofs:rem:levelled-zs",
    "file": "sections/s5-proofs.tex",
-   "line": 4639,
-   "end_line": 4647,
+   "line": 4645,
+   "end_line": 4653,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7504,8 +7504,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5992,
-     "end_line": 6015
+     "line": 5996,
+     "end_line": 6019
     }
    ],
    "cites": [
@@ -7529,8 +7529,8 @@
    "title": "Levelled gaps",
    "label": "proofs:prop:levelled-gap",
    "file": "sections/s5-proofs.tex",
-   "line": 4652,
-   "end_line": 4658,
+   "line": 4658,
+   "end_line": 4664,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7539,8 +7539,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6017,
-     "end_line": 6052
+     "line": 6021,
+     "end_line": 6056
     }
    ],
    "cites": [
@@ -7566,8 +7566,8 @@
    "title": "A focus decided along $\\emptyconf$",
    "label": "proofs:thm:focus-lv",
    "file": "sections/s5-proofs.tex",
-   "line": 4679,
-   "end_line": 4692,
+   "line": 4685,
+   "end_line": 4698,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7576,8 +7576,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6054,
-     "end_line": 6129
+     "line": 6058,
+     "end_line": 6133
     }
    ],
    "cites": [
@@ -7605,8 +7605,8 @@
    "title": "A focus with levelled scale factors",
    "label": "proofs:prop:levelled-undecided",
    "file": "sections/s5-proofs.tex",
-   "line": 4708,
-   "end_line": 4716,
+   "line": 4714,
+   "end_line": 4722,
    "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
@@ -7615,8 +7615,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6131,
-     "end_line": 6195
+     "line": 6135,
+     "end_line": 6199
     }
    ],
    "cites": [
@@ -7640,8 +7640,8 @@
    "title": "Registers",
    "label": "proofs:lem:registers",
    "file": "sections/s5-proofs.tex",
-   "line": 4906,
-   "end_line": 4922,
+   "line": 4912,
+   "end_line": 4928,
    "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -7650,8 +7650,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6209,
-     "end_line": 6610
+     "line": 6213,
+     "end_line": 6614
     }
    ],
    "cites": [
@@ -7677,8 +7677,8 @@
    "title": "Fixed locks",
    "label": "proofs:rem:fixed-locks",
    "file": "sections/s5-proofs.tex",
-   "line": 4959,
-   "end_line": 4982,
+   "line": 4965,
+   "end_line": 4988,
    "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -7687,8 +7687,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6612,
-     "end_line": 6673
+     "line": 6616,
+     "end_line": 6677
     }
    ],
    "cites": [],
@@ -7707,8 +7707,8 @@
    "title": "Shapes",
    "label": "proofs:lem:shape",
    "file": "sections/s5-proofs.tex",
-   "line": 4991,
-   "end_line": 5007,
+   "line": 4997,
+   "end_line": 5013,
    "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -7768,8 +7768,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6675,
-     "end_line": 6983
+     "line": 6679,
+     "end_line": 6987
     }
    ],
    "cites": [
@@ -7804,8 +7804,8 @@
    "title": "Every formula",
    "label": "proofs:thm:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 5054,
-   "end_line": 5077,
+   "line": 5060,
+   "end_line": 5083,
    "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "partly Lean",
@@ -7950,8 +7950,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6985,
-     "end_line": 7028
+     "line": 6989,
+     "end_line": 7032
     }
    ],
    "cites": [
@@ -7984,8 +7984,8 @@
    "title": "Integral foci and other examples",
    "label": "proofs:cor:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 5128,
-   "end_line": 5160,
+   "line": 5134,
+   "end_line": 5166,
    "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -7994,8 +7994,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7030,
-     "end_line": 7118
+     "line": 7034,
+     "end_line": 7122
     }
    ],
    "cites": [
@@ -8021,8 +8021,8 @@
    "title": "Foci that stack on a gapped shift set",
    "label": "proofs:rem:tame-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 5186,
-   "end_line": 5206,
+   "line": 5192,
+   "end_line": 5212,
    "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
@@ -8031,8 +8031,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7120,
-     "end_line": 7152
+     "line": 7124,
+     "end_line": 7156
     }
    ],
    "cites": [
@@ -8053,8 +8053,8 @@
    "title": "Shapes at $\\foc_{[1, \\infty)}$",
    "label": "proofs:lem:half-line-shape",
    "file": "sections/s5-proofs.tex",
-   "line": 5243,
-   "end_line": 5252,
+   "line": 5249,
+   "end_line": 5258,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8063,8 +8063,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7177,
-     "end_line": 7250
+     "line": 7181,
+     "end_line": 7254
     }
    ],
    "cites": [
@@ -8092,8 +8092,8 @@
    "title": "Proof nets at $\\foc_{[1, \\infty)}$",
    "label": "proofs:thm:half-line",
    "file": "sections/s5-proofs.tex",
-   "line": 5271,
-   "end_line": 5278,
+   "line": 5277,
+   "end_line": 5284,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8102,8 +8102,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7252,
-     "end_line": 7319
+     "line": 7256,
+     "end_line": 7323
     }
    ],
    "cites": [
@@ -8130,8 +8130,8 @@
    "title": "Walk bound",
    "label": "proofs:lem:walk-bound",
    "file": "sections/s5-proofs.tex",
-   "line": 5312,
-   "end_line": 5322,
+   "line": 5318,
+   "end_line": 5328,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8140,8 +8140,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7321,
-     "end_line": 7358
+     "line": 7325,
+     "end_line": 7362
     }
    ],
    "cites": [
@@ -8165,8 +8165,8 @@
    "title": "The shape is not enough",
    "label": "proofs:rem:walk-witness",
    "file": "sections/s5-proofs.tex",
-   "line": 5334,
-   "end_line": 5346,
+   "line": 5340,
+   "end_line": 5352,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8175,8 +8175,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7360,
-     "end_line": 7406
+     "line": 7364,
+     "end_line": 7410
     }
    ],
    "cites": [
@@ -8200,8 +8200,8 @@
    "title": "Linkable leaves",
    "label": "proofs:thm:linkable",
    "file": "sections/s5-proofs.tex",
-   "line": 5361,
-   "end_line": 5371,
+   "line": 5367,
+   "end_line": 5377,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8210,8 +8210,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7416,
-     "end_line": 7447
+     "line": 7420,
+     "end_line": 7451
     }
    ],
    "cites": [
@@ -8238,8 +8238,8 @@
    "title": "Budgets",
    "label": "proofs:lem:budgets",
    "file": "sections/s5-proofs.tex",
-   "line": 5393,
-   "end_line": 5405,
+   "line": 5399,
+   "end_line": 5411,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8248,8 +8248,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7449,
-     "end_line": 7480
+     "line": 7453,
+     "end_line": 7484
     }
    ],
    "cites": [
@@ -8273,8 +8273,8 @@
    "title": "True sets of leaves",
    "label": "proofs:cor:true-sets",
    "file": "sections/s5-proofs.tex",
-   "line": 5408,
-   "end_line": 5414,
+   "line": 5414,
+   "end_line": 5420,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8283,8 +8283,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7482,
-     "end_line": 7496
+     "line": 7486,
+     "end_line": 7500
     }
    ],
    "cites": [
@@ -8309,8 +8309,8 @@
    "title": "Kill tests",
    "label": "proofs:lem:kill",
    "file": "sections/s5-proofs.tex",
-   "line": 5432,
-   "end_line": 5446,
+   "line": 5438,
+   "end_line": 5452,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8319,8 +8319,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7498,
-     "end_line": 7545
+     "line": 7502,
+     "end_line": 7549
     }
    ],
    "cites": [
@@ -8344,8 +8344,8 @@
    "title": "$D^* \\tm D$ again",
    "label": "proofs:rem:d-half-line",
    "file": "sections/s5-proofs.tex",
-   "line": 5455,
-   "end_line": 5470,
+   "line": 5461,
+   "end_line": 5476,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8373,8 +8373,8 @@
    "title": "A formula with eight leaves",
    "label": "proofs:thm:frontier",
    "file": "sections/s5-proofs.tex",
-   "line": 5493,
-   "end_line": 5507,
+   "line": 5499,
+   "end_line": 5513,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8383,8 +8383,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7558,
-     "end_line": 7612
+     "line": 7562,
+     "end_line": 7616
     }
    ],
    "cites": [
@@ -8405,8 +8405,8 @@
    "title": "Answers with yes",
    "label": "proofs:lem:positive-answers",
    "file": "sections/s5-proofs.tex",
-   "line": 5520,
-   "end_line": 5533,
+   "line": 5526,
+   "end_line": 5539,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8415,8 +8415,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7614,
-     "end_line": 7648
+     "line": 7618,
+     "end_line": 7652
     }
    ],
    "cites": [],
@@ -8435,8 +8435,8 @@
    "title": "Three types that answer no",
    "label": "proofs:rem:answer-no",
    "file": "sections/s5-proofs.tex",
-   "line": 5539,
-   "end_line": 5548,
+   "line": 5545,
+   "end_line": 5554,
    "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
@@ -8445,8 +8445,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7650,
-     "end_line": 7704
+     "line": 7654,
+     "end_line": 7708
     }
    ],
    "cites": [
@@ -8469,8 +8469,8 @@
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 5615,
-   "end_line": 5625,
+   "line": 5621,
+   "end_line": 5631,
    "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -8479,8 +8479,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7708,
-     "end_line": 7750
+     "line": 7712,
+     "end_line": 7754
     }
    ],
    "cites": [
@@ -8506,8 +8506,8 @@
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 5660,
-   "end_line": 5674,
+   "line": 5666,
+   "end_line": 5680,
    "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -8516,8 +8516,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7752,
-     "end_line": 7773
+     "line": 7756,
+     "end_line": 7777
     }
    ],
    "cites": [
@@ -8541,8 +8541,8 @@
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 5695,
-   "end_line": 5702,
+   "line": 5701,
+   "end_line": 5708,
    "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -8551,8 +8551,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7775,
-     "end_line": 7793
+     "line": 7779,
+     "end_line": 7797
     }
    ],
    "cites": [
@@ -8578,8 +8578,8 @@
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 5710,
-   "end_line": 5717,
+   "line": 5716,
+   "end_line": 5723,
    "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -8588,8 +8588,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7795,
-     "end_line": 7847
+     "line": 7799,
+     "end_line": 7851
     }
    ],
    "cites": [
@@ -8614,8 +8614,8 @@
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 5804,
-   "end_line": 5816,
+   "line": 5810,
+   "end_line": 5822,
    "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
@@ -8624,8 +8624,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7987,
-     "end_line": 8009
+     "line": 7991,
+     "end_line": 8013
     }
    ],
    "cites": [
@@ -8649,8 +8649,8 @@
    "title": "The wire at $\\Frec$",
    "label": "proofs:thm:rec-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 5879,
-   "end_line": 5882,
+   "line": 5885,
+   "end_line": 5888,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8659,8 +8659,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8056,
-     "end_line": 8076
+     "line": 8060,
+     "end_line": 8080
     }
    ],
    "cites": [
@@ -8684,8 +8684,8 @@
    "title": "Several wires",
    "label": "proofs:cor:rec-wires",
    "file": "sections/s5-proofs.tex",
-   "line": 5898,
-   "end_line": 5902,
+   "line": 5904,
+   "end_line": 5908,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8694,8 +8694,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8078,
-     "end_line": 8087
+     "line": 8082,
+     "end_line": 8091
     }
    ],
    "cites": [
@@ -8718,8 +8718,8 @@
    "title": "Reweighted proof nets",
    "label": "proofs:lem:rec-reweight",
    "file": "sections/s5-proofs.tex",
-   "line": 5928,
-   "end_line": 5939,
+   "line": 5934,
+   "end_line": 5945,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8728,8 +8728,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8089,
-     "end_line": 8130
+     "line": 8093,
+     "end_line": 8134
     }
    ],
    "cites": [
@@ -8756,8 +8756,8 @@
    "title": "The wire among genuine series",
    "label": "proofs:prop:genuine-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 5953,
-   "end_line": 5967,
+   "line": 5959,
+   "end_line": 5973,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8766,8 +8766,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8132,
-     "end_line": 8177
+     "line": 8136,
+     "end_line": 8181
     }
    ],
    "cites": [
@@ -8790,8 +8790,8 @@
    "title": "Proofs at $\\Frec$",
    "label": "proofs:cor:rec",
    "file": "sections/s5-proofs.tex",
-   "line": 5987,
-   "end_line": 5997,
+   "line": 5993,
+   "end_line": 6003,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8800,8 +8800,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 6000,
-     "end_line": 6007
+     "line": 6006,
+     "end_line": 6013
     }
    ],
    "cites": [
@@ -8824,8 +8824,8 @@
    "title": "Records count instances",
    "label": "proofs:lem:rec-count",
    "file": "sections/s5-proofs.tex",
-   "line": 6079,
-   "end_line": 6107,
+   "line": 6085,
+   "end_line": 6113,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8855,8 +8855,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8256,
-     "end_line": 8309
+     "line": 8260,
+     "end_line": 8313
     }
    ],
    "cites": [],
@@ -8881,8 +8881,8 @@
    "title": "A lossy atom at $\\Frec$",
    "label": "proofs:prop:rec-atom",
    "file": "sections/s5-proofs.tex",
-   "line": 6124,
-   "end_line": 6140,
+   "line": 6130,
+   "end_line": 6146,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8891,8 +8891,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8179,
-     "end_line": 8254
+     "line": 8183,
+     "end_line": 8258
     }
    ],
    "cites": [
@@ -8924,8 +8924,8 @@
    "title": "Recorded block tests",
    "label": "proofs:lem:rec-blocks",
    "file": "sections/s5-proofs.tex",
-   "line": 6189,
-   "end_line": 6201,
+   "line": 6195,
+   "end_line": 6207,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -8960,8 +8960,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8311,
-     "end_line": 8377
+     "line": 8315,
+     "end_line": 8381
     }
    ],
    "cites": [
@@ -8992,8 +8992,8 @@
    "title": "\\Tgt\\ types at $\\Frec$",
    "label": "proofs:thm:rec-tight",
    "file": "sections/s5-proofs.tex",
-   "line": 6222,
-   "end_line": 6225,
+   "line": 6228,
+   "end_line": 6231,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9023,8 +9023,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8379,
-     "end_line": 8586
+     "line": 8383,
+     "end_line": 8590
     }
    ],
    "cites": [
@@ -9061,8 +9061,8 @@
    "title": "Two interpretations",
    "label": "proofs:cor:rec-count",
    "file": "sections/s5-proofs.tex",
-   "line": 6267,
-   "end_line": 6275,
+   "line": 6273,
+   "end_line": 6281,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9082,8 +9082,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 6284,
-     "end_line": 6291
+     "line": 6290,
+     "end_line": 6297
     }
    ],
    "cites": [
@@ -9110,8 +9110,8 @@
    "title": "Two formulas at $\\Frec$",
    "label": "proofs:thm:rec-d",
    "file": "sections/s5-proofs.tex",
-   "line": 6304,
-   "end_line": 6307,
+   "line": 6310,
+   "end_line": 6313,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9120,8 +9120,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 6310,
-     "end_line": 6313
+     "line": 6316,
+     "end_line": 6319
     }
    ],
    "cites": [
@@ -9142,8 +9142,8 @@
    "title": "Why the counting atom",
    "label": "proofs:rem:gauge",
    "file": "sections/s5-proofs.tex",
-   "line": 6315,
-   "end_line": 6332,
+   "line": 6321,
+   "end_line": 6338,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9152,8 +9152,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8588,
-     "end_line": 8608
+     "line": 8592,
+     "end_line": 8612
     }
    ],
    "cites": [
@@ -9181,8 +9181,8 @@
    "title": "One interpretation",
    "label": "proofs:prop:rec-one",
    "file": "sections/s5-proofs.tex",
-   "line": 6358,
-   "end_line": 6370,
+   "line": 6364,
+   "end_line": 6376,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9191,8 +9191,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8610,
-     "end_line": 8639
+     "line": 8614,
+     "end_line": 8643
     }
    ],
    "cites": [
@@ -9219,8 +9219,8 @@
    "title": "Maps other than the wire",
    "label": "proofs:lem:rec-maps",
    "file": "sections/s5-proofs.tex",
-   "line": 6379,
-   "end_line": 6404,
+   "line": 6385,
+   "end_line": 6410,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9229,8 +9229,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8641,
-     "end_line": 8671
+     "line": 8645,
+     "end_line": 8675
     }
    ],
    "cites": [
@@ -9255,8 +9255,8 @@
    "title": "Atoms that are not rigid",
    "label": "proofs:cor:rec-not-rigid",
    "file": "sections/s5-proofs.tex",
-   "line": 6407,
-   "end_line": 6417,
+   "line": 6413,
+   "end_line": 6423,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9265,8 +9265,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8673,
-     "end_line": 8747
+     "line": 8677,
+     "end_line": 8751
     }
    ],
    "cites": [
@@ -9293,8 +9293,8 @@
    "title": "Formulas that one interpretation misses",
    "label": "proofs:thm:rec-misses",
    "file": "sections/s5-proofs.tex",
-   "line": 6437,
-   "end_line": 6464,
+   "line": 6443,
+   "end_line": 6470,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9303,8 +9303,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8749,
-     "end_line": 8857
+     "line": 8753,
+     "end_line": 8861
     }
    ],
    "cites": [
@@ -9330,8 +9330,8 @@
    "title": "A rigid atom",
    "label": "proofs:prop:rec-rigid",
    "file": "sections/s5-proofs.tex",
-   "line": 6520,
-   "end_line": 6526,
+   "line": 6526,
+   "end_line": 6532,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9340,8 +9340,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8859,
-     "end_line": 8901
+     "line": 8863,
+     "end_line": 8905
     }
    ],
    "cites": [
@@ -9366,8 +9366,8 @@
    "title": "Rigid atoms and tensors",
    "label": "proofs:prop:rec-tensors",
    "file": "sections/s5-proofs.tex",
-   "line": 6545,
-   "end_line": 6562,
+   "line": 6551,
+   "end_line": 6568,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9376,8 +9376,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8903,
-     "end_line": 9047
+     "line": 8907,
+     "end_line": 9051
     }
    ],
    "cites": [
@@ -9405,8 +9405,8 @@
    "title": "Formulas that one interpretation characterises",
    "label": "proofs:prop:rec-small",
    "file": "sections/s5-proofs.tex",
-   "line": 6576,
-   "end_line": 6598,
+   "line": 6582,
+   "end_line": 6604,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9415,8 +9415,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9049,
-     "end_line": 9129
+     "line": 9053,
+     "end_line": 9133
     }
    ],
    "cites": [
@@ -9444,8 +9444,8 @@
    "title": "The constants at $\\Frec$",
    "label": "proofs:prop:rec-constants",
    "file": "sections/s5-proofs.tex",
-   "line": 6615,
-   "end_line": 6634,
+   "line": 6621,
+   "end_line": 6640,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9454,8 +9454,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9131,
-     "end_line": 9166
+     "line": 9135,
+     "end_line": 9170
     }
    ],
    "cites": [
@@ -9482,8 +9482,8 @@
    "title": "Unit laws at $\\Frec$",
    "label": "proofs:cor:rec-unit-laws",
    "file": "sections/s5-proofs.tex",
-   "line": 6637,
-   "end_line": 6644,
+   "line": 6643,
+   "end_line": 6650,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9492,8 +9492,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9168,
-     "end_line": 9183
+     "line": 9172,
+     "end_line": 9187
     }
    ],
    "cites": [
@@ -9516,8 +9516,8 @@
    "title": "Sequents of constants at $\\Frec$",
    "label": "proofs:prop:rec-unit-sequents",
    "file": "sections/s5-proofs.tex",
-   "line": 6660,
-   "end_line": 6670,
+   "line": 6666,
+   "end_line": 6676,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9526,8 +9526,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9185,
-     "end_line": 9246
+     "line": 9189,
+     "end_line": 9250
     }
    ],
    "cites": [
@@ -9550,8 +9550,8 @@
    "title": "Units, mix and exponentials at $\\Frec$",
    "label": "proofs:cor:rec-units",
    "file": "sections/s5-proofs.tex",
-   "line": 6673,
-   "end_line": 6694,
+   "line": 6679,
+   "end_line": 6700,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9560,8 +9560,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 6697,
-     "end_line": 6718
+     "line": 6703,
+     "end_line": 6724
     }
    ],
    "cites": [
@@ -9587,8 +9587,8 @@
    "title": "Some formulas at $\\Fconv$ and $\\Frec^\\Lambda$",
    "label": "proofs:prop:rec-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 6722,
-   "end_line": 6735,
+   "line": 6728,
+   "end_line": 6741,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9597,8 +9597,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9248,
-     "end_line": 9265
+     "line": 9252,
+     "end_line": 9269
     }
    ],
    "cites": [
@@ -9624,8 +9624,8 @@
    "title": "Other record foci",
    "label": "proofs:rem:record-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 6742,
-   "end_line": 6823,
+   "line": 6748,
+   "end_line": 6829,
    "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
@@ -9634,8 +9634,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9267,
-     "end_line": 9380
+     "line": 9271,
+     "end_line": 9384
     }
    ],
    "cites": [
@@ -12009,8 +12009,8 @@
    "title": "Points of positive formulas",
    "label": "copying:lem-positive-points",
    "file": "sections/s7-copying.tex",
-   "line": 2688,
-   "end_line": 2699,
+   "line": 2692,
+   "end_line": 2703,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12019,8 +12019,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2702,
-     "end_line": 2716
+     "line": 2706,
+     "end_line": 2720
     }
    ],
    "cites": [
@@ -12050,8 +12050,8 @@
    "title": "Pinning by weights",
    "label": "copying:lem-pinning",
    "file": "sections/s7-copying.tex",
-   "line": 2720,
-   "end_line": 2730,
+   "line": 2724,
+   "end_line": 2734,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12086,8 +12086,8 @@
    "title": "Uniform maps select",
    "label": "copying:lem-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2733,
-   "end_line": 2743,
+   "line": 2737,
+   "end_line": 2747,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12125,8 +12125,8 @@
    "title": "Balanced selections",
    "label": "copying:prop-balanced",
    "file": "sections/s7-copying.tex",
-   "line": 2756,
-   "end_line": 2760,
+   "line": 2760,
+   "end_line": 2764,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12135,8 +12135,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2763,
-     "end_line": 2790
+     "line": 2767,
+     "end_line": 2794
     }
    ],
    "cites": [
@@ -12164,8 +12164,8 @@
    "title": "Proofs act by their axioms",
    "label": "copying:lem-proof-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2798,
-   "end_line": 2803,
+   "line": 2802,
+   "end_line": 2807,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12174,8 +12174,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2806,
-     "end_line": 2829
+     "line": 2810,
+     "end_line": 2833
     }
    ],
    "cites": [
@@ -12203,8 +12203,8 @@
    "title": "Access",
    "label": "copying:prop-access",
    "file": "sections/s7-copying.tex",
-   "line": 2837,
-   "end_line": 2847,
+   "line": 2841,
+   "end_line": 2851,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12239,8 +12239,8 @@
    "title": "Sequents without mixed boxes",
    "label": "copying:thm-unmixed",
    "file": "sections/s7-copying.tex",
-   "line": 2865,
-   "end_line": 2870,
+   "line": 2869,
+   "end_line": 2874,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12249,8 +12249,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2873,
-     "end_line": 2884
+     "line": 2877,
+     "end_line": 2888
     }
    ],
    "cites": [
@@ -12279,8 +12279,8 @@
    "title": "The uniform classes of a positive sequent",
    "label": "copying:thm-positive-classes",
    "file": "sections/s7-copying.tex",
-   "line": 2895,
-   "end_line": 2907,
+   "line": 2899,
+   "end_line": 2911,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12289,8 +12289,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2910,
-     "end_line": 2955
+     "line": 2914,
+     "end_line": 2959
     }
    ],
    "cites": [
@@ -12322,8 +12322,8 @@
    "title": "Three positive sequents",
    "label": "copying:ex-positive",
    "file": "sections/s7-copying.tex",
-   "line": 2957,
-   "end_line": 2979,
+   "line": 2961,
+   "end_line": 2983,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "none",
@@ -12351,8 +12351,8 @@
    "title": "Positive sequents below the cone lift",
    "label": "copying:thm-positive-below-cone",
    "file": "sections/s7-copying.tex",
-   "line": 2984,
-   "end_line": 2993,
+   "line": 2988,
+   "end_line": 2997,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12396,8 +12396,8 @@
    "title": "The point quotient is not complete",
    "label": "copying:prop-not-complete",
    "file": "sections/s7-copying.tex",
-   "line": 3029,
-   "end_line": 3067,
+   "line": 3033,
+   "end_line": 3071,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12440,8 +12440,8 @@
    "title": "Hypotheses with an atomic conclusion",
    "label": "copying:thm-fresh-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3115,
-   "end_line": 3158,
+   "line": 3119,
+   "end_line": 3162,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12484,8 +12484,8 @@
    "title": "Hypotheses with the unit as conclusion",
    "label": "copying:lem-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3200,
-   "end_line": 3215,
+   "line": 3204,
+   "end_line": 3219,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12494,8 +12494,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3218,
-     "end_line": 3236
+     "line": 3222,
+     "end_line": 3240
     }
    ],
    "cites": [
@@ -12522,8 +12522,8 @@
    "title": "The unit as conclusion",
    "label": "copying:thm-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3238,
-   "end_line": 3267,
+   "line": 3242,
+   "end_line": 3271,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12571,8 +12571,8 @@
    "title": "Iterated hypotheses",
    "label": "copying:thm-iterated",
    "file": "sections/s7-copying.tex",
-   "line": 3367,
-   "end_line": 3397,
+   "line": 3371,
+   "end_line": 3401,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -12613,8 +12613,8 @@
    "title": "The linear hypothesis",
    "label": "copying:thm-linear-hypothesis",
    "file": "sections/s7-copying.tex",
-   "line": 3420,
-   "end_line": 3430,
+   "line": 3424,
+   "end_line": 3434,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -12650,8 +12650,8 @@
    "title": "A shared conclusion atom",
    "label": "copying:prop-shared-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3452,
-   "end_line": 3461,
+   "line": 3456,
+   "end_line": 3465,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -12660,8 +12660,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3464,
-     "end_line": 3484
+     "line": 3468,
+     "end_line": 3488
     }
    ],
    "cites": [
@@ -12685,8 +12685,8 @@
    "title": "Other packings",
    "label": "copying:thm-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3503,
-   "end_line": 3532,
+   "line": 3507,
+   "end_line": 3536,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -12695,8 +12695,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3535,
-     "end_line": 3563
+     "line": 3539,
+     "end_line": 3567
     }
    ],
    "cites": [
@@ -12720,8 +12720,8 @@
    "title": "What a change of packing keeps",
    "label": "copying:cor-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3565,
-   "end_line": 3579,
+   "line": 3569,
+   "end_line": 3583,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -12730,8 +12730,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3582,
-     "end_line": 3592
+     "line": 3586,
+     "end_line": 3596
     }
    ],
    "cites": [

@@ -1872,13 +1872,13 @@ Section~\ref{sec:proofs}, by
 where ${?\Gamma}$ is a list of formulas ${?G_i}$; in this subsection proofs
 have no cut and no mix rule. The formulas without $!$ and $?$ are those of
 \emph{MLL with units}, and those without $\unitp$ and $\unitm$ are those
-of MELL in Section~\ref{copying:mell}. The outputs and inputs extend:
+of MELL, which Section~\ref{copying:mell} studies. The outputs and inputs extend:
 $\unitp$ is an output and $\unitm$ an input, ${!G}$ is an output when $G$
 is one, and
 ${?G}$ an input when $G$ is one. So the outputs are the types built from
 atoms and $\unitp$ by $\tp$, $\multimap$ and $!$, and the inputs are their
 duals; an intuitionistic sequent $\Gamma \vdash C$ stands for $\vdash
-\Gamma^*, C$, as in Section~\ref{copying:positive}.
+\Gamma^*, C$, as it will in Section~\ref{copying:positive}.
 
 \begin{definition}[Structures]\label{def:structures}
 Let $\vdash \Theta$ be a sequent of MELL with units.
@@ -1902,7 +1902,8 @@ Let $\vdash \Theta$ be a sequent of MELL with units.
   \item for every box $s$, the sequence $s$, $\mathrm{level}(s)$,
     $\mathrm{level}(\mathrm{level}(s))$, \dots\ reaches $\mathrm{top}$; $s$
     \emph{lies in} each later term, and $\ell \le \ell'$ when the level
-    $\ell'$ lies in $\ell$ or equals it;
+    $\ell'$ lies in $\ell$ or equals it, so that $\mathrm{top}$ is the
+    least level;
   \item the child of a box $s$ has the level $s$;
   \item the children of a vertex labelled $H \tp H'$ or $H \tm H'$ have
     its level, and the two leaves of each pair have one level;
@@ -1926,11 +1927,9 @@ Let $\vdash \Theta$ be a sequent of MELL with units.
 
 Without $!$ and $?$, a structure is a linking, and every vertex has the
 level $\mathrm{top}$. A box keeps its contents apart: inside it, the copies
-of a $?$-vertex outside it are gathered at a door. On the conclusion $C$ of
-a positive sequent, these boxes and levels are those of
-Definition~\ref{copying:def-positive}; a box of $\Gamma$ there is an
-occurrence of ${!}$ in a hypothesis, which becomes an occurrence of ${?}$
-in $\Gamma^*$.
+of a $?$-vertex outside it are gathered at a door.
+Section~\ref{copying:positive} uses these boxes and levels for positive
+sequents.
 
 \begin{definition}[Level graphs and jumps]\label{def:level-graphs}
 Let a sequent $\vdash \Theta$ of MELL with units have a structure, and let
@@ -1959,16 +1958,19 @@ $\ell$ be a level.
 \end{definition}
 
 So a box is one vertex of the level graph of its level, as its child and
-all it contains have other levels; it is joined to the doors of its level
-whose copies it contains, as a box is collapsed to a generalised axiom in
-\cite[Def.~1.9]{Laurent2002Thesis}; and a $?$-vertex or a door, like a
-par, keeps one premise. Without $!$ and
-$?$ there is one level, and the switching graphs are those of
-Section~\ref{sec:proofs}, with a vertex for each occurrence of a unit;
-reading a sequent as the par of its formulas changes none of the answers
-below, by Theorem~\ref{thm:jumps}(1) for the sequent whose one formula is
-that par, which has a proof with a given linking exactly when the sequent
-has one.
+all it contains have other levels; it is joined to the $?$-vertices and
+doors of its level whose copies it contains, as a box is collapsed to a
+generalised axiom in \cite[Def.~1.9]{Laurent2002Thesis}; and a $?$-vertex
+or a door, like a par, keeps one premise. For instance, in the structure of
+the proof of $\vdash {?\alpha^*}, {!{!\alpha}}$, the copy $\alpha^*$ of
+${?\alpha^*}$ lies in both boxes, and ${?\alpha^*}$ has a door at each.
+Without $!$ and $?$ there is one level, and the switching graphs are those
+of Section~\ref{sec:proofs}, drawn as in Section~\ref{proofs:sec:cut}
+without the pars that join the formulas, with a vertex for each occurrence
+of a unit; reading a sequent as the par of its formulas changes no answer
+about correctness, by Theorem~\ref{thm:jumps}(1) for the sequent whose one
+formula is that par, which has a proof with a given linking exactly when
+the sequent has one.
 
 \begin{theorem}[Proofs with units and boxes]\label{thm:jumps}
 \leavevmode
@@ -2003,18 +2005,22 @@ function returning $\unitp$, needs no definition of the admissible places:
 they are the jumps that pass the criterion. And only some of them carry
 information. A \emph{par cluster} is a maximal part
 of a copy tree made of vertices labelled by pars, and its
-\emph{arguments} are the vertices that it joins, as for the tensor
-clusters of Section~\ref{proofs:sec:rec}. An \emph{erased part} is a par
+\emph{arguments} are the children of its pars that are not pars. An
+\emph{erased part} is a par
 cluster all of whose arguments are erasing, with these arguments, or an
 erasing vertex whose parent is not a par.
 
 \begin{corollary}[Jumps at erased results]\label{cor:erased-results}
 Let a sequent $\vdash \Gamma^*, C$ of types with $\unitp$ and $!$ have a
-structure. From each level graph delete each erasing argument of a par
-cluster that has an argument that is not erasing, and each par all of
-whose arguments below it are so deleted; delete each erased part whose
-highest vertex is a root; and replace each other erased part by one new
-vertex in the place of its highest vertex.
+structure. From each level graph:
+\begin{itemize}
+\item delete each erasing argument of a par cluster that has an argument
+  that is not erasing, and each par all of whose arguments below it are so
+  deleted;
+\item delete each erased part whose highest vertex is a root;
+\item replace each other erased part by one new vertex in the place of its
+  highest vertex.
+\end{itemize}
 A par left with one child keeps its edge to it. The structure is correct
 exactly when
 there is one jump from each new vertex to an output of its level such

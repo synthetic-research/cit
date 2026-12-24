@@ -2289,8 +2289,10 @@ correct, with the jumps $\mathrm{jump}$.
 
 \emph{The boxes of level $\mathrm{top}$.} Let $s$ be such a box, with its
 child labelled $G$, and let $v_1, \dots, v_k$, labelled ${?H_1}, \dots,
-{?H_k}$, be the $?$-vertices of which $s$ is a premise: those of level
-$\mathrm{top}$ with a copy in $s$. The vertices that $s$ contains, with a
+{?H_k}$, be the $?$-vertices of level $\mathrm{top}$ with a copy that $s$
+contains, that is, those with a door at $s$. (A box that is itself a copy
+of a $?$-vertex is a premise of it, but gives it a door only when it
+contains a copy of it.) The vertices that $s$ contains, with a
 new $?$-vertex $v_i'$ for each $i$, whose copies are those of $v_i$ in $s$,
 form a structure of $\vdash {?H_1}, \dots, {?H_k}, G$, with the pairs among
 them, the same levels, and $\mathrm{top}$ in the place of $s$. Its level
@@ -2413,8 +2415,9 @@ its box, and leave $x$ outside. \qed
 \paragraph{Proof of Corollary~\ref{cor:erased-results}.}
 An output labelled $H \tm H'$ is $A^* \tm B$ for an output $A \multimap B$,
 and has the output $B$ as a child; so a par all of whose arguments below
-it are erasing is an input, and so are the erasing vertices and the doors, which
-are labelled $\unitm$ or ${?H}$. Fix a level $\ell$. Two steps change the
+it are erasing is an input, and so are the erasing vertices, which are
+labelled $\unitm$ or ${?H}$; the doors have no label, so no door is an
+output. Fix a level $\ell$. Two steps change the
 structure and the jumps.
 \begin{enumerate}
 \item[(a)] Let $X$ be an erased part whose highest vertex is a root, and
@@ -2440,7 +2443,8 @@ structure and the jumps.
 If the structure is correct, it has jumps to outputs, by
 Theorem~\ref{thm:jumps}(2). Apply (a) to each erased part whose highest
 vertex is a root, and then (b) while some erasing vertex is a child of a
-par: the jumps stay at outputs, so none
+par: after each step the jumps are at outputs (within a step (b), $x$ may
+jump to an erasing child $c$, but $x$ is deleted in that step), so none
 goes to an erasing vertex or to a vertex of an erased part. At the end,
 each other erased part is one erasing vertex in the
 place of its highest vertex, with a jump to an output of level $\ell$, and
