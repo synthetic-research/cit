@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 271 numbered environments: 17 Corollary, 14 Definition, 18 Example, 2 Fact, 89 Lemma, 69 Proposition, 5 Remark, 57 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 2 Lean, 206 by hand, 1 cited, 25 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 3 Lean, 206 by hand, 1 cited, 24 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Proposition 5.7](#res-050), [Proposition 7.62](#res-150), [Lemma 8.2](#res-087), [Lemma 8.3](#res-088), [Proposition 8.5](#res-090), [Lemma 8.6](#res-302), [Theorem 8.18](#res-183), [Proposition 8.19](#res-184), [Proposition 8.20](#res-185), [Lemma 8.21](#res-186), [Theorem 8.22](#res-187), [Theorem 8.23](#res-196), [Corollary 8.24](#res-197), [Proposition 8.25](#res-198), [Proposition 8.26](#res-199), [Theorem 8.27](#res-260), [Proposition 8.28](#res-261), [Theorem 8.29](#res-207), [Lemma 8.30](#res-266), [Proposition 8.31](#res-200), [Proposition 8.32](#res-201), [Theorem 8.33](#res-188), [Proposition 8.35](#res-190).
 
@@ -31,13 +31,13 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-210](#res-210) | Theorem 3.5 | Ground codes | by hand |  | [sections/s3-composition.tex:334](../sections/s3-composition.tex#L334) |
 | [RES-211](#res-211) | Theorem 3.6 | Branching depths | by hand |  | [sections/s3-composition.tex:406](../sections/s3-composition.tex#L406) |
 | [RES-212](#res-212) | Corollary 3.7 | How fast the rank grows | by hand |  | [sections/s3-composition.tex:438](../sections/s3-composition.tex#L438) |
-| [RES-015](#res-015) | Proposition 3.8 | The scanner as a composite | partly Lean |  | [sections/s3-composition.tex:473](../sections/s3-composition.tex#L473) |
-| [RES-016](#res-016) | Lemma 3.9 | Pruning | partly Lean |  | [sections/s3-composition.tex:550](../sections/s3-composition.tex#L550) |
-| [RES-017](#res-017) | Lemma 3.10 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:614](../sections/s3-composition.tex#L614) |
-| [RES-018](#res-018) | Theorem 3.11 | Polynomial residuals | partly Lean |  | [sections/s3-composition.tex:648](../sections/s3-composition.tex#L648) |
-| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | by hand |  | [sections/s3-composition.tex:692](../sections/s3-composition.tex#L692) |
-| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | by hand |  | [sections/s3-composition.tex:749](../sections/s3-composition.tex#L749) |
-| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:770](../sections/s3-composition.tex#L770) |
+| [RES-015](#res-015) | Proposition 3.8 | The scanner as a composite | Lean | 7 | [sections/s3-composition.tex:473](../sections/s3-composition.tex#L473) |
+| [RES-016](#res-016) | Lemma 3.9 | Pruning | partly Lean |  | [sections/s3-composition.tex:557](../sections/s3-composition.tex#L557) |
+| [RES-017](#res-017) | Lemma 3.10 | Maps that commute with the steps | Lean |  | [sections/s3-composition.tex:621](../sections/s3-composition.tex#L621) |
+| [RES-018](#res-018) | Theorem 3.11 | Polynomial residuals | partly Lean |  | [sections/s3-composition.tex:655](../sections/s3-composition.tex#L655) |
+| [RES-213](#res-213) | Theorem 3.12 | Largest residuals | by hand |  | [sections/s3-composition.tex:699](../sections/s3-composition.tex#L699) |
+| [RES-214](#res-214) | Corollary 3.13 | Two closed forms | by hand |  | [sections/s3-composition.tex:756](../sections/s3-composition.tex#L756) |
+| [RES-215](#res-215) | Corollary 3.14 | How tight the polynomial bound is | by hand |  | [sections/s3-composition.tex:777](../sections/s3-composition.tex#L777) |
 | [RES-019](#res-019) | Lemma 4.1 | Erasure | by hand |  | [sections/s4-focus.tex:72](../sections/s4-focus.tex#L72) |
 | [RES-020](#res-020) | Definition 4.2 | Finite flat points |  |  | [sections/s4-focus.tex:153](../sections/s4-focus.tex#L153) |
 | [RES-021](#res-021) | Lemma 4.3 | New symbols | partly Lean |  | [sections/s4-focus.tex:199](../sections/s4-focus.tex#L199) |
@@ -688,7 +688,7 @@ series $\lambda \emptyconf$, for $\lambda \in [0, \infty]$.
 - Label `thm:scanner`; [sections/s3-composition.tex:210–232](../sections/s3-composition.tex#L210); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:103–319](../sections/app-proofs-composition.tex#L103).
 - Status: Lean: (1) ResourceScanner.scanner_flows, the rank being the number of distinct variables (ResourceScanner.flowRank), and ResourceScanner.argument_bound_attained (the bound is reached); (2) ResourceScanner.scanner_execution: one class under completeness, a path through 5 * 2^D - 2 instances from the entry to the exit with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow), of rank 2^D, and Contraction.QuantitativeZeta.scanner_groupoidWeight_one, the weight 1; (3) ResourceScanner.scanner_size, with the exact counts ResourceScanner.scannerNodes_eq and ResourceScanner.bits_eq, and Contraction.ScannerSize.scanner_rank_bounds, with the bits counted as in Definition def:problems and an identifier of the least width that names the 3D + 9 symbols for each symbol and variable of an argument and for the symbol of each literal; the hidden symbol e is written p; at main 1d4e9094 checked by computation: checks/composition/check.py (Appendix app:checks)
-- Lean: [`ResourceScanner.scanner_flows`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L343), [`ResourceScanner.flowRank`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L182), [`ResourceScanner.argument_bound_attained`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L166), [`ResourceScanner.scanner_execution`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean#L335), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean#L44), [`Contraction.QuantitativeZeta.scanner_groupoidWeight_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L214), [`ResourceScanner.scanner_size`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L776), [`ResourceScanner.scannerNodes_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L123), [`ResourceScanner.bits_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L549), [`Contraction.ScannerSize.scanner_rank_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerSize.lean#L125).
+- Lean: [`ResourceScanner.scanner_flows`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L343), [`ResourceScanner.flowRank`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L182), [`ResourceScanner.argument_bound_attained`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L166), [`ResourceScanner.scanner_execution`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean#L350), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L59), [`Contraction.QuantitativeZeta.scanner_groupoidWeight_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L200), [`ResourceScanner.scanner_size`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L778), [`ResourceScanner.scannerNodes_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L123), [`ResourceScanner.bits_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L551), [`Contraction.ScannerSize.scanner_rank_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerSize.lean#L125).
 - Cites: [Proposition 2.8](#res-009).
 - Cites sections: `comp:scanner`.
 - Cited by: [Remark 3.4](#res-014), [Theorem 3.5](#res-210), [Proposition 3.8](#res-015), [Theorem 4.55](#res-043), [Theorem 6.14](#res-070).
@@ -854,8 +854,9 @@ a_{n+1}^+(t')]$ is defined.
 <a id="res-015"></a>
 
 - Label `comp:split`; [sections/s3-composition.tex:473–484](../sections/s3-composition.tex#L473); Section 3.3 (The scanner).
-- Proofs: [sections/s3-composition.tex:492–511](../sections/s3-composition.tex#L492).
-- Status: partly Lean: split_scanner_weighted_unique (one class), split_scanner_programme_principal_values (its residual), split_scanner_hiddenWeight_product (its weight), public_relation (the public relation), F_rank_bound and G_rank_bound (the ranks, as upper bounds), at main 603d9447, where the second hidden symbol is a phase symbol, not a new one; by hand: proof in the paper
+- Proofs: [sections/s3-composition.tex:499–518](../sections/s3-composition.tex#L499).
+- Status: Lean: ResourceScanner.Split.split_composite, where e' is a new symbol (ResourceScanner.Split.q) that occurs in no argument: rk f_D = 3 and rk g_D = 1 (ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks, the rank being the number of distinct variables), exactly one class on S under completeness (ResourceScanner.Split.split_one_class), a path from the entry to the exit through 5 * 2^D - 2 instances other than the wire and 5 * 2^D - 4 instances of the wire, with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow); Contraction.QuantitativeZeta.split_scanner_coefficient: with weights in (0, infinity), the coefficient of the class is the product of the weights of the instances of the path, in (0, infinity), and 1 when every weight is 1; at main fd1576b9
+- Lean: [`ResourceScanner.Split.split_composite`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L390), [`ResourceScanner.Split.q`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Scanner.lean#L21), [`ResourceScanner.Split.F_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L60), [`ResourceScanner.Split.G_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L81), [`ResourceScanner.Split.split_one_class`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L280), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L59), [`Contraction.QuantitativeZeta.split_scanner_coefficient`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L796).
 - Cites: [Theorem 3.3](#res-013).
 - Cited by: [Proposition 4.6](#res-024), [Theorem 4.55](#res-043).
 - Fingerprint `88ddac7f4132cb99`, proofs `f68ce8f978ff2f74`.
@@ -877,7 +878,7 @@ product of the weights of the instances of that path, again in $(0,
 
 <a id="res-016"></a>
 
-- Label `lem:pruning`; [sections/s3-composition.tex:550–573](../sections/s3-composition.tex#L550); Section 3.4 (Pruning and polynomial residuals).
+- Label `lem:pruning`; [sections/s3-composition.tex:557–580](../sections/s3-composition.tex#L557); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:567–628](../sections/app-proofs-composition.tex#L567).
 - Status: partly Lean: prune_step (pruning defined with a flag that records a fork outside the current subtree; the flow may be nonlinear, with at most two occurrences of variables on each side and the same occurrences on both), prune_no_fork, prune_no_incomparable, at main 603d9447; by hand: proof in the paper, and part (3), with the bound (1 + m)h(h + 1)/2 + m
 - Cited by: [Theorem 3.11](#res-018), [Lemma 6.13](#res-069).
@@ -912,8 +913,8 @@ linearity and the equal sets of variables on the two sides.)
 
 <a id="res-017"></a>
 
-- Label `comp:transfer`; [sections/s3-composition.tex:614–626](../sections/s3-composition.tex#L614); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:629–642](../sections/s3-composition.tex#L629).
+- Label `comp:transfer`; [sections/s3-composition.tex:621–633](../sections/s3-composition.tex#L621); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:636–649](../sections/s3-composition.tex#L636).
 - Status: Lean principal_map, at main 603d9447
 - Cited by: [Theorem 3.11](#res-018).
 - Fingerprint `13acebb0ea853b4c`, proofs `255507a1889bf134`.
@@ -936,8 +937,8 @@ substitution $\theta'$,
 
 <a id="res-018"></a>
 
-- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:648–657](../sections/s3-composition.tex#L648); Section 3.4 (Pruning and polynomial residuals).
-- Proofs: [sections/s3-composition.tex:663–677](../sections/s3-composition.tex#L663).
+- Label `thm:polynomial-residuals`; [sections/s3-composition.tex:655–664](../sections/s3-composition.tex#L655); Section 3.4 (Pruning and polynomial residuals).
+- Proofs: [sections/s3-composition.tex:670–684](../sections/s3-composition.tex#L670).
 - Status: partly Lean: principal_height (the height), execution_size, principal_size, endpoint_bound and nodes_le_polynomial (the weaker size bound (1 + 2m)(h + 1)^2 + m), at main 603d9447; by hand: proof in the paper, with the bound (1 + m)h(h + 1)/2 + m
 - Cites: [Theorem 3.1](#res-011), [Lemma 2.7](#res-008), [Lemma 3.10](#res-017), [Lemma 3.9](#res-016).
 - Cited by: [Corollary 4.54](#res-042), [Theorem 6.14](#res-070).
@@ -958,7 +959,7 @@ a_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and
 
 <a id="res-213"></a>
 
-- Label `comp:residual-size`; [sections/s3-composition.tex:692–704](../sections/s3-composition.tex#L692); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:residual-size`; [sections/s3-composition.tex:699–711](../sections/s3-composition.tex#L699); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:748–841](../sections/app-proofs-composition.tex#L748).
 - Status: by hand, proof in the paper checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
 - Cites: [Lemma A.1](#res-216), [Lemma A.2](#res-217), [Lemma A.6](#res-221), [Lemma A.5](#res-220), [Lemma 2.6](#res-007).
@@ -982,7 +983,7 @@ argument.
 
 <a id="res-214"></a>
 
-- Label `comp:closed-forms`; [sections/s3-composition.tex:749–756](../sections/s3-composition.tex#L749); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:closed-forms`; [sections/s3-composition.tex:756–763](../sections/s3-composition.tex#L756); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:843–858](../sections/app-proofs-composition.tex#L843).
 - Status: by hand, proof in the paper
 - Fingerprint `625f200c356461d2`, proofs `131d6a1f8b0cff53`.
@@ -1000,7 +1001,7 @@ argument.
 
 <a id="res-215"></a>
 
-- Label `comp:tightness`; [sections/s3-composition.tex:770–782](../sections/s3-composition.tex#L770); Section 3.4 (Pruning and polynomial residuals).
+- Label `comp:tightness`; [sections/s3-composition.tex:777–789](../sections/s3-composition.tex#L777); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:860–897](../sections/app-proofs-composition.tex#L860).
 - Status: by hand, proof in the paper
 - Fingerprint `551f7b4d762c4eeb`, proofs `ccb5da04bd9d5039`.

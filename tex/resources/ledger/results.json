@@ -536,22 +536,22 @@
     {
      "name": "ResourceScanner.scanner_execution",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean",
-     "line": 335
+     "line": 350
     },
     {
      "name": "ResourceScanner.fineFlow",
-     "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean",
-     "line": 44
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean",
+     "line": 59
     },
     {
      "name": "Contraction.QuantitativeZeta.scanner_groupoidWeight_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean",
-     "line": 214
+     "line": 200
     },
     {
      "name": "ResourceScanner.scanner_size",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean",
-     "line": 776
+     "line": 778
     },
     {
      "name": "ResourceScanner.scannerNodes_eq",
@@ -561,7 +561,7 @@
     {
      "name": "ResourceScanner.bits_eq",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean",
-     "line": 549
+     "line": 551
     },
     {
      "name": "Contraction.ScannerSize.scanner_rank_bounds",
@@ -738,14 +738,50 @@
    "end_line": 484,
    "section": "3.3",
    "section_title": "The scanner",
-   "status_class": "partly Lean",
-   "status": "partly Lean: split_scanner_weighted_unique (one class), split_scanner_programme_principal_values (its residual), split_scanner_hiddenWeight_product (its weight), public_relation (the public relation), F_rank_bound and G_rank_bound (the ranks, as upper bounds), at main 603d9447, where the second hidden symbol is a phase symbol, not a new one; by hand: proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: ResourceScanner.Split.split_composite, where e' is a new symbol (ResourceScanner.Split.q) that occurs in no argument: rk f_D = 3 and rk g_D = 1 (ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks, the rank being the number of distinct variables), exactly one class on S under completeness (ResourceScanner.Split.split_one_class), a path from the entry to the exit through 5 * 2^D - 2 instances other than the wire and 5 * 2^D - 4 instances of the wire, with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow); Contraction.QuantitativeZeta.split_scanner_coefficient: with weights in (0, infinity), the coefficient of the class is the product of the weights of the instances of the path, in (0, infinity), and 1 when every weight is 1; at main fd1576b9",
+   "lean": [
+    {
+     "name": "ResourceScanner.Split.split_composite",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean",
+     "line": 390
+    },
+    {
+     "name": "ResourceScanner.Split.q",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Scanner.lean",
+     "line": 21
+    },
+    {
+     "name": "ResourceScanner.Split.F_ranks",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean",
+     "line": 60
+    },
+    {
+     "name": "ResourceScanner.Split.G_ranks",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean",
+     "line": 81
+    },
+    {
+     "name": "ResourceScanner.Split.split_one_class",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean",
+     "line": 280
+    },
+    {
+     "name": "ResourceScanner.fineFlow",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean",
+     "line": 59
+    },
+    {
+     "name": "Contraction.QuantitativeZeta.split_scanner_coefficient",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean",
+     "line": 796
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 492,
-     "end_line": 511
+     "line": 499,
+     "end_line": 518
     }
    ],
    "cites": [
@@ -769,8 +805,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 550,
-   "end_line": 573,
+   "line": 557,
+   "end_line": 580,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -802,8 +838,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 614,
-   "end_line": 626,
+   "line": 621,
+   "end_line": 633,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -812,8 +848,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 629,
-     "end_line": 642
+     "line": 636,
+     "end_line": 649
     }
    ],
    "cites": [],
@@ -834,8 +870,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 648,
-   "end_line": 657,
+   "line": 655,
+   "end_line": 664,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -844,8 +880,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 663,
-     "end_line": 677
+     "line": 670,
+     "end_line": 684
     }
    ],
    "cites": [
@@ -872,8 +908,8 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 692,
-   "end_line": 704,
+   "line": 699,
+   "end_line": 711,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -908,8 +944,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 749,
-   "end_line": 756,
+   "line": 756,
+   "end_line": 763,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -938,8 +974,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 770,
-   "end_line": 782,
+   "line": 777,
+   "end_line": 789,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
