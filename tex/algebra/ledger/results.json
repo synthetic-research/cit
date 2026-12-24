@@ -1687,7 +1687,7 @@
     {
      "file": "sections/app-proofs-contraction.tex",
      "line": 2207,
-     "end_line": 2480
+     "end_line": 2483
     }
    ],
    "cites": [
@@ -1703,7 +1703,7 @@
     "prop:contraction-independent-relations"
    ],
    "fingerprint": "682fdf37a81808cb",
-   "proof_fingerprint": "4409c1ae64ef79e6",
+   "proof_fingerprint": "f64e92c2f877c463",
    "statement": "Let $H$ be a finitely generated submonoid of $\\mathbb N^V$.\n\\begin{enumerate}\n\\item If $\\lvert B\\rvert \\le 3$, the two weightings agree at every\n  annotation exactly when $H$ is a complete intersection, and exactly\n  when $H$ is an iterated free extension; when they do not, the minimal\n  relations of $H$ are linearly dependent.\n\\item Let $\\lvert B\\rvert = 4$, and let $H$ be a complete intersection.\n  Then the two weightings agree at every annotation exactly when $H$ is\n  an iterated free extension. If they do not, $H$ has rank $1$ and is\n  isomorphic to the sum of\n  $a_1\\langle m_1, m_2\\rangle$ and $a_2\\langle m_3, m_4\\rangle$ over\n  $a_1a_2$, for positive integers with $m_1$ and $m_2$ coprime and $m_3$\n  and $m_4$ coprime, in which neither $m_1$ nor $m_2$ divides $a_2$ and\n  neither $m_3$ nor $m_4$ divides $a_1$; and on every such sum they do\n  not agree, at the annotation that\n  Theorem~\\ref{thm:contraction-gluings}(2) names.\n\\end{enumerate}",
    "checks": []
   },
@@ -1715,8 +1715,8 @@
    "title": "Independent minimal relations",
    "label": "prop:contraction-independent-relations",
    "file": "sections/s3-contraction.tex",
-   "line": 2001,
-   "end_line": 2009,
+   "line": 2009,
+   "end_line": 2017,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1725,8 +1725,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2524,
-     "end_line": 2621
+     "line": 2527,
+     "end_line": 2624
     }
    ],
    "cites": [
@@ -1750,8 +1750,8 @@
    "title": "Substitution rules",
    "label": "def:contraction-substitution",
    "file": "sections/s3-contraction.tex",
-   "line": 2099,
-   "end_line": 2140,
+   "line": 2107,
+   "end_line": 2148,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -1777,8 +1777,8 @@
    "title": "The indicator rule",
    "label": "thm:contraction-indicator",
    "file": "sections/s3-contraction.tex",
-   "line": 2150,
-   "end_line": 2178,
+   "line": 2158,
+   "end_line": 2186,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1787,8 +1787,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2753,
-     "end_line": 2893
+     "line": 2756,
+     "end_line": 2896
     }
    ],
    "cites": [
@@ -1819,8 +1819,8 @@
    "title": "Decomposable theories",
    "label": "thm:contraction-decomposable",
    "file": "sections/s3-contraction.tex",
-   "line": 2233,
-   "end_line": 2239,
+   "line": 2241,
+   "end_line": 2247,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1829,8 +1829,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2895,
-     "end_line": 2937
+     "line": 2898,
+     "end_line": 2940
     }
    ],
    "cites": [],
@@ -1856,8 +1856,8 @@
    "title": "Lists modulo a permutation theory",
    "label": "thm:contraction-permutation-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2252,
-   "end_line": 2271,
+   "line": 2260,
+   "end_line": 2279,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1866,8 +1866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2939,
-     "end_line": 3000
+     "line": 2942,
+     "end_line": 3003
     }
    ],
    "cites": [
@@ -1892,8 +1892,8 @@
    "title": "Idempotency and commutativity with a unit",
    "label": "prop:contraction-idempotent",
    "file": "sections/s3-contraction.tex",
-   "line": 2322,
-   "end_line": 2335,
+   "line": 2330,
+   "end_line": 2343,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1902,8 +1902,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3002,
-     "end_line": 3092
+     "line": 3005,
+     "end_line": 3095
     }
    ],
    "cites": [
@@ -1928,8 +1928,8 @@
    "title": "Idempotency and units",
    "label": "thm:contraction-collapsing",
    "file": "sections/s3-contraction.tex",
-   "line": 2379,
-   "end_line": 2397,
+   "line": 2387,
+   "end_line": 2405,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1938,8 +1938,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3094,
-     "end_line": 3222
+     "line": 3097,
+     "end_line": 3225
     }
    ],
    "cites": [
@@ -1965,8 +1965,8 @@
    "title": "Associativity",
    "label": "prop:contraction-associative",
    "file": "sections/s3-contraction.tex",
-   "line": 2416,
-   "end_line": 2456,
+   "line": 2424,
+   "end_line": 2464,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1975,8 +1975,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3224,
-     "end_line": 3382
+     "line": 3227,
+     "end_line": 3385
     }
    ],
    "cites": [
@@ -2002,8 +2002,8 @@
    "title": "Associativity, with weights that read the list",
    "label": "thm:contraction-associative-list",
    "file": "sections/s3-contraction.tex",
-   "line": 2501,
-   "end_line": 2522,
+   "line": 2509,
+   "end_line": 2530,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2012,8 +2012,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3384,
-     "end_line": 3447
+     "line": 3387,
+     "end_line": 3450
     }
    ],
    "cites": [
@@ -2035,8 +2035,8 @@
    "title": "Associativity and commutativity",
    "label": "prop:contraction-ac",
    "file": "sections/s3-contraction.tex",
-   "line": 2539,
-   "end_line": 2550,
+   "line": 2547,
+   "end_line": 2558,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2045,8 +2045,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3449,
-     "end_line": 3543
+     "line": 3452,
+     "end_line": 3546
     }
    ],
    "cites": [
@@ -2069,8 +2069,8 @@
    "title": "No staged contraction on flat lists",
    "label": "rem:contraction-ac-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2595,
-   "end_line": 2661,
+   "line": 2603,
+   "end_line": 2669,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2096,8 +2096,8 @@
    "title": "A unit, up to mutual instance",
    "label": "prop:contraction-acu",
    "file": "sections/s3-contraction.tex",
-   "line": 2677,
-   "end_line": 2712,
+   "line": 2685,
+   "end_line": 2720,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2106,8 +2106,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3545,
-     "end_line": 3694
+     "line": 3548,
+     "end_line": 3697
     }
    ],
    "cites": [
@@ -2128,8 +2128,8 @@
    "title": "Variable summands",
    "label": "rem:contraction-summands",
    "file": "sections/s3-contraction.tex",
-   "line": 2753,
-   "end_line": 2778,
+   "line": 2761,
+   "end_line": 2786,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2159,8 +2159,8 @@
    "title": "Single and sum variables",
    "label": "prop:contraction-single-sum",
    "file": "sections/s3-contraction.tex",
-   "line": 2818,
-   "end_line": 2858,
+   "line": 2826,
+   "end_line": 2866,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2169,8 +2169,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3720,
-     "end_line": 3859
+     "line": 3723,
+     "end_line": 3862
     }
    ],
    "cites": [
@@ -2192,8 +2192,8 @@
    "title": "Property (F) and the kinds of unification",
    "label": "cor:contraction-property-f",
    "file": "sections/s3-contraction.tex",
-   "line": 2879,
-   "end_line": 2892,
+   "line": 2887,
+   "end_line": 2900,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2202,8 +2202,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3861,
-     "end_line": 3883
+     "line": 3864,
+     "end_line": 3886
     }
    ],
    "cites": [
@@ -2225,8 +2225,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 2923,
-   "end_line": 2938,
+   "line": 2931,
+   "end_line": 2946,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2235,8 +2235,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3885,
-     "end_line": 4000
+     "line": 3888,
+     "end_line": 4003
     }
    ],
    "cites": [
@@ -2258,8 +2258,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 2981,
-   "end_line": 2994,
+   "line": 2989,
+   "end_line": 3002,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2268,8 +2268,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 4002,
-     "end_line": 4033
+     "line": 4005,
+     "end_line": 4036
     }
    ],
    "cites": [],
@@ -2288,8 +2288,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3018,
-   "end_line": 3042,
+   "line": 3026,
+   "end_line": 3050,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2298,8 +2298,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 4035,
-     "end_line": 4126
+     "line": 4038,
+     "end_line": 4129
     }
    ],
    "cites": [
@@ -2322,8 +2322,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3056,
-   "end_line": 3093,
+   "line": 3064,
+   "end_line": 3101,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2346,8 +2346,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3100,
-   "end_line": 3114,
+   "line": 3108,
+   "end_line": 3122,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -7042,8 +7042,8 @@
    "title": "Collisions",
    "label": "lem:contraction-collisions",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 2482,
-   "end_line": 2498,
+   "line": 2485,
+   "end_line": 2501,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -7052,8 +7052,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2501,
-     "end_line": 2522
+     "line": 2504,
+     "end_line": 2525
     }
    ],
    "cites": [
@@ -7076,8 +7076,8 @@
    "title": "Cone counts are independent",
    "label": "lem:contraction-cones",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 2636,
-   "end_line": 2641,
+   "line": 2639,
+   "end_line": 2644,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -7086,8 +7086,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2644,
-     "end_line": 2664
+     "line": 2647,
+     "end_line": 2667
     }
    ],
    "cites": [],
@@ -7114,8 +7114,8 @@
    "title": "Composition",
    "label": "lem:contraction-compose",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 2666,
-   "end_line": 2675,
+   "line": 2669,
+   "end_line": 2678,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -7124,8 +7124,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2678,
-     "end_line": 2689
+     "line": 2681,
+     "end_line": 2692
     }
    ],
    "cites": [],
@@ -7148,8 +7148,8 @@
    "title": "Pinning",
    "label": "lem:contraction-pinning",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 2691,
-   "end_line": 2698,
+   "line": 2694,
+   "end_line": 2701,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -7158,8 +7158,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2701,
-     "end_line": 2711
+     "line": 2704,
+     "end_line": 2714
     }
    ],
    "cites": [],
@@ -7184,8 +7184,8 @@
    "title": "Half-pins",
    "label": "lem:contraction-half-pins",
    "file": "sections/app-proofs-contraction.tex",
-   "line": 2713,
-   "end_line": 2729,
+   "line": 2716,
+   "end_line": 2732,
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "by hand",
@@ -7194,8 +7194,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2732,
-     "end_line": 2751
+     "line": 2735,
+     "end_line": 2754
     }
    ],
    "cites": [
