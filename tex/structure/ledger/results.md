@@ -2124,7 +2124,7 @@ $X$.
 - Cites: [Lemma A.38](#str-189), [Lemma A.28](#str-100).
 - Cites sections: `sec:characters`.
 - Cited by: [Corollary A.40](#str-191).
-- Fingerprint `1a03a50b391e3ad2`, proofs `019f5b11e5cd8807`.
+- Fingerprint `1a03a50b391e3ad2`, proofs `22446bf1a48cc7d9`.
 
 ```latex
 Let $F$ be a locally finite polynomial from $\Rc$ to $\Rc$, and $X$ a

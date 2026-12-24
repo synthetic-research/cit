@@ -2161,7 +2161,7 @@
     "cor:characters-executions"
    ],
    "fingerprint": "1a03a50b391e3ad2",
-   "proof_fingerprint": "019f5b11e5cd8807",
+   "proof_fingerprint": "22446bf1a48cc7d9",
    "statement": "Let $F$ be a locally finite polynomial from $\\Rc$ to $\\Rc$, and $X$ a\ngroupoid over $\\Rc$ with degrees, finite in each degree. Then $\\Ext_F(X)$\nis finite in each degree, and for every labelled list $K$ and every\n$y \\in \\Aut_{\\Rc}(K)$, coefficientwise in $z$,\n\\begin{leftdisplay}\n  \\chi_{\\Ext_F(X)}(K; y) = |C(y)| \\sum_{b} \\frac{1}{|\\Aut(b)|}\n  \\sum_{\\beta} \\prod_{c}\n  \\chi_X\\bigl(\\polin(u_c); \\mathrm{hol}_c(\\beta)\\bigr)(z^{|c|}),\n\\end{leftdisplay}\nwhere $b$ runs over one shape in each class of shapes with\n$\\polout(b) \\var K$, $\\beta$ over the automorphisms of $b$ that lie over the\nclass of $y$, $c$ over the cycles of $\\beta$, and $u_c$ is the leaf of $c$ at\nwhich its holonomy starts.",
    "checks": []
   },
