@@ -45,9 +45,9 @@ literal lies in $\selr$ exactly when one of its ground instances does
 (\compI, Definition ``Requirement''). The requirement of a union is the
 union of the requirements. Finally, an interaction over a programme is
 \emph{accepted} on $A$ relative to a requirement $\selr$ when it is
-admissible on $A$, connected and solvable, and every occurrence whose label
-is a literal of $\selr$ with its symbol in $A$ is linked (\compI,
-Definition ``Interactions over programmes''); a list $[e_1, \dots, e_n]$
+admissible on $A$, connected, solvable, and \emph{complete}: every
+occurrence whose label is a literal of $\selr$ with its symbol in $A$ is
+linked (\compI, Definition ``Interactions over programmes''); a list $[e_1, \dots, e_n]$
 is \emph{labelled by itself} when the label at each position is its value.
 
 \subsection{Equivalent obligations}\label{remember:after}
@@ -80,8 +80,9 @@ an instance, can only add required literals.
 % status: by hand, proof in the paper
 
 \begin{proof}
-(1) implies (2): only completeness depends on the requirement, and by (1)
-the literals on $A$ of $\Req(O) \cup \selr$ are those of
+(1) implies (2): of the conditions of acceptance, only being complete
+depends on the requirement, and by (1) the literals on $A$ of
+$\Req(O) \cup \selr$ are those of
 $\Req(O') \cup \selr$. (2) implies (3), taking $Y = [\ell]$ and
 $\selr = \Req(\{\ell\})$. (3) implies (1): no literal is complementary to
 itself,
@@ -107,10 +108,7 @@ literal $f^s(t)$ with $f \in A$ has the partner $f^{\bar s}(x)$, which lies
 in each of the three sets, so each requires every literal on $A$. So a
 programme carries a requirement, a set of literals that fixes which labels
 are required in every extension, and not a set of required labels; a
-comparison of the labels present does not give this equivalence. The rest
-of this chapter describes the sets of obligations for one requirement by
-normal forms, and decides over a finite set of symbols whether two finite
-sets of obligations present the same requirement.
+comparison of the labels present does not give this equivalence.
 
 \subsection{Normal forms}\label{sec:normal-forms}
 

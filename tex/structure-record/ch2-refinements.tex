@@ -108,8 +108,9 @@ $X'_A + W'$, the lone instance of $[w]$, whose label lies in $\Req(X) \cup
 over $X' + W'$, with no unlinked occurrence.
 \end{proof}
 
-On plain programmes, separation decides which direct classes a first
-stage reaches. Let $P$ and $Q$ be plain programmes, executed by parts
+Which direct classes does the staged execution reach? To see it, cut a
+direct interaction into the parts that the first stage could have
+executed. Let $P$ and $Q$ be plain programmes, executed by parts
 under a completion: $P$ on $A$, and then $Q$ beside the plain residuals on
 $B \supseteq A$, with the staged and direct executions $\St$ and $\Dir$ of
 \compI, Definition ``Plain staging''. For each class $\kappa$ of the first
@@ -120,8 +121,7 @@ a \emph{$Q$-instance} one of a clause of $Q$; a \emph{block} is a
 connected component of the graph whose vertices are the $P$-instances and
 whose edges are the links on $A$ between them, and a \emph{cross link}
 joins a $Q$-instance to a $P$-instance. Expansion replaces each instance
-of a clause $r_\kappa$ by a copy of $\delta_\kappa$; collapse replaces
-each block by an instance of the clause of its class.
+of a clause $r_\kappa$ by a copy of $\delta_\kappa$.
 
 \begin{example}[A faithful staging]\label{ex:blocks}
 Under completeness, first on $\{\sy b\}$ and then on all symbols, let
@@ -143,10 +143,10 @@ first stage on all symbols under completeness would strand $\sy e^+$.
 
 Replacing each block of a direct interaction by an instance of the clause
 of its class \emph{collapses} it to a staged one, once every block is an
-interaction that the first stage accepts. For programmes in general,
-separation is the one condition on labels and the requirement that makes
-every block accepted, and so makes collapse invert expansion (\compI,
-Theorem ``The staging theorem'').
+interaction that the first stage accepts. For programmes in general, one
+condition on labels and the requirement, separation, makes every block
+accepted, and so makes collapse invert expansion (\compI, Theorem ``The
+staging theorem'').
 
 \subsection{Counting stages}\label{sup:counting}
 
@@ -290,13 +290,20 @@ rotations. A cycle of $j$ instances has degree $j$ and $j$ free links. So
 the left-hand side is $\sum_{j \ge 1} k^j z^j/j = -\log(1 - kz)$.
 \end{proof}
 
-With two sets of symbols, the two-stage execution is the groupoid
-$\mathcal{T}(X)$ of the pairs $(\Delta, \Lambda)$ of an object $\Delta$ of
+With two sets of symbols $A$ and $B$, let $\mathcal{T}(X)$ be the
+groupoid of the pairs $(\Delta, \Lambda)$ of an object $\Delta$ of
 $\Int_{(A \cup B, \selr)}(X)$ and a set $\Lambda \subseteq \fr(\Delta)$,
-the links on $A \cap B$ formed in the second stage, whose morphisms
-$(\Delta, \Lambda) \to (\Delta', \Lambda')$ are the morphisms
-$\Delta \to \Delta'$ that carry $\Lambda$ onto $\Lambda'$ (\compI,
-Theorem ``Staging adds multiplicities''). Its classes over one direct
+whose morphisms $(\Delta, \Lambda) \to (\Delta', \Lambda')$ are the
+morphisms $\Delta \to \Delta'$ that carry $\Lambda$ onto $\Lambda'$, over
+$\Rk$ by the residual of $\Delta$ and with its weight and degree. The
+two-stage execution
+\begin{leftdisplay}
+\Int_{(B, \selr)}\bigl(\Int_{(A, \selr)}(X)\bigr)
+\end{leftdisplay}
+is equivalent over $\Rk$ to $\mathcal{T}(X)$, keeping weights and degrees,
+with $\Lambda$ the set of the free links on $A \cap B$ formed in the
+second stage, those with the stage mark $2$ (\compI, Theorem ``Staging
+adds multiplicities''). The classes of $\mathcal{T}(X)$ over one direct
 class are counted as follows.
 
 \begin{corollary}[Two stages, counted]\label{cor:two-stages-counted}
@@ -739,10 +746,11 @@ by their actions. In (8) the two changed selections compose to the
 selection of $A$ alone, as every pair has an end required by the first.
 The conditions of the general form of \compI, Theorem ``The staging
 theorem'' are needed: one requirement fails in
-Proposition~\ref{prop:privacy-witnesses}(1), and covering for the loop
-$[\sy c^+, \sy c^-]$ executed twice on $\sy c$ relative to the empty
-requirement, which has two classes over $[\,]$ with one instance, against
-one for a single execution (Theorem~\ref{thm:idempotence}(4)).
+Proposition~\ref{prop:privacy-witnesses}(1), and covering fails for the
+clause $[\sy c^+, \sy c^-]$ executed twice on $\sy c$ relative to the
+empty requirement: over $[\,]$, the two stages give two classes with one
+instance, the loop formed in either stage, against one for a single
+execution (Theorem~\ref{thm:idempotence}(4)).
 
 \begin{proof}
 \emph{Plan.} In each item we list the classes of the two executions over
@@ -1592,11 +1600,12 @@ $\delta_m$, it is.
 
 \begin{proposition}[The weights are forced]\label{prop:weights-forced}
 Suppose that each class $\delta$ has a weight $\varpi(\delta)$, equal to
-$w(\delta)$ when $\Aut(\delta)$ is trivial. Let $Y_\varpi$ be the
-skeletal presentation of $X_A$ that gives the clause of each class
-$\delta$ the weight $\varpi(\delta)$ and the trivial group, and suppose
-that $\mu((Y_\varpi + W)_B) = \mu((X + W)_{A \cup B})$ for all programmes
-$X$ and $W$ and sets of symbols $A$ and $B$, with $W$ free of $A$, as the
+$w(\delta)$ when $\Aut(\delta)$ is trivial. For a programme $X$ and a set
+of symbols $A$, let $Y_\varpi$ be a skeletal presentation of $X_A$ with
+the weight of the clause of each class $\delta$ replaced by
+$\varpi(\delta)$ and its group by the trivial group, and suppose that
+$\mu((Y_\varpi + W)_B) = \mu((X + W)_{A \cup B})$ for all such $X$ and
+$A$, every set of symbols $B$ and every programme $W$ free of $A$, as the
 identity displayed above says for $Y'$. For $m \ge 1$, let $\delta_m$ be
 the cycle of $m$ instances of the
 clause $[\sy b^+, \sy b^-, \sy e^+]$ with weight $1$, as in
