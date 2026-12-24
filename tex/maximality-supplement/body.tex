@@ -549,7 +549,9 @@ Proposition~\ref{prop:split}.}
 
 \begin{proposition}[Counts, hypothesis by hypothesis]\label{prop:split}
 Let both stages be under structural maximality on $A$, and let $\St(C)$
-and $\Dir(C)$ be as in \compI, Definition~``Plain staging''.
+and $\Dir(C)$ be the staged and the direct classes over a configuration
+$C$: the classes of the two executions of \compI, Definition~``Plain
+staging'', whose plain residual is a variant of $C$.
 \begin{enumerate}
 \item Assume \cond{separated}. Choosing one collapse of each direct class
   gives an injection $\Dir(C) \to \St(C)$ that keeps plain residuals up to
@@ -1126,12 +1128,13 @@ are irredundant (Proposition~\ref{prop:irredundance}).
 What do the weights beside contexts see of a module executed under
 structural maximality? Proposition~\ref{context:prop-sm-weights} gives a
 sufficient invariant and a necessary one, and
-Theorem~\ref{context:thm-sm-weights} the exact invariant, the series with
-the labels at forced positions forgotten, for residual programmes with
-finite weights and finitely many classes in each degree, given infinitely
-many fresh symbols; Proposition~\ref{context:prop-sm-limits} shows that
-no invariant of this kind works without either finiteness hypothesis. We use the weights, the full
-abstraction theorem for weights and the merging lemma of~\compI.
+Theorem~\ref{context:thm-sm-weights} the exact invariant, the public
+literals of the requirement with the series in which the labels at forced
+positions are forgotten, for residual programmes with finite weights and
+finitely many classes in each degree, given infinitely many fresh symbols;
+Proposition~\ref{context:prop-sm-limits} shows that no invariant of this
+kind works without either finiteness hypothesis. We use the weights, the
+full abstraction theorem for weights and the merging lemma of~\compI.
 
 Without completeness the labels no longer drop out, since a label is
 required only when it lies in the requirement; what the weights see is then

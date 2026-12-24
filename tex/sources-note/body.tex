@@ -2,13 +2,15 @@
 % definitions" and "Eng and Seiller's statements that fail as printed" of
 % the previous version of Paper I, and the paragraph of its Section 8 on
 % the premises, with their cross-references fixed; the introduction is
-% new.
+% new. The last three sections carry the tests, the compositional
+% statements with the triple A, and Girard's explicit forms, from the same
+% version of Paper I.
 \section{Introduction}\label{note:introduction}
 
-Paper~I \compI{} studies composition in stellar resolution, which Eng and
-Seiller set out in their articles of 2020 \cite{EngSeiller2020} and 2022
-\cite{EngSeiller2022}, ES2020 and ES2022 below, and Eng's thesis
-\cite{Eng2023}, on which Paper~I builds. This note lists the compositional
+Paper~I \compI{} studies composition in stellar resolution, as Eng and
+Seiller define it in their articles of 2020 \cite{EngSeiller2020} and 2022
+\cite{EngSeiller2022}, ES2020 and ES2022 below, and as Eng defines it in
+his thesis \cite{Eng2023}. This note lists the compositional
 statements of ES2022 and of the thesis that fail as printed, each with a
 witness that meets its premises, with the lemmas on the premises that the
 witnesses need (Section~\ref{app:failing}); and it sets out how ES2022's
@@ -41,14 +43,14 @@ states associativity under a premise on locations
 \cite[Thm.~68]{EngSeiller2020}; we have not checked whether our witnesses
 meet that premise.
 
-Three further sections come from Paper~I. Section~\ref{sec:tests} reads
-Eng and Seiller's tests in our calculus and says when they survive
-execution. Section~\ref{sec:related-stellar} gathers the compositional
-statements that fail, with what ES2022 rests on them, and works through the
-triple $\mathcal{A}$. Section~\ref{sec:explicit-forms} compares Girard's
-explicit forms with residual programmes, and proves that explicit forms,
-transplanted to our calculus, compose the complete part of execution
-(Proposition~\ref{prop:explicit-forms}).
+Three further sections follow. Section~\ref{sec:tests} reads Eng and
+Seiller's tests in our calculus and says when they survive execution.
+Section~\ref{sec:related-stellar} gathers the compositional statements
+that fail, with what ES2022 rests on them, and works through the triple
+$\mathcal{A}$. Section~\ref{sec:explicit-forms} compares Girard's explicit
+forms with residual programmes, and proves that explicit forms,
+transplanted to our calculus, compose the complete part of execution on
+sets (Proposition~\ref{prop:explicit-forms}).
 
 Section~\ref{note-typing:typing} turns to the typing statements of
 ES2022, which Paper~III \compIII\ meets when it asks whether the type of a
@@ -1342,8 +1344,8 @@ finiteness.
 His normal forms are sets, and his strong normalisation excludes our
 solvable cycles, while trees are rigid (\compI, Lemma~``Rigidity''); so
 witness symmetry cannot arise for him. Lost eligibility can: the
-paragraph after Proposition~\ref{prop:explicit-forms} gives a drop-out
-under his restrictions
+paragraph \emph{A drop-out under Girard's restrictions} below gives a
+drop-out under his restrictions
 \cite[pp.~5--6]{Girard2024Wo}, although there staging changes only a plain
 residual with a literal, which his normal forms discard. We compare
 definitions and prove none of his claims.

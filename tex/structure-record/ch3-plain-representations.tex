@@ -2,13 +2,18 @@
 
 How much of a plain module can a programme with trivial groups stand for,
 against every context of a given kind, and what must it leave unexecuted?
-The positive answers hold under structural maximality for a module whose
-requirement is ground: the stub encodings (Theorems~\ref{thm:stubs}
-and~\ref{thm:B2}, Proposition~\ref{prop:plain-residuals}) and the gadget
-(Proposition~\ref{prop:gadget}). The negative answers say that a scheme
-which executes a public link before the context is known does not compose,
-on sets, on counts or on weights, each under the completion it names
-(Section~\ref{plain:limits}). We use the plain calculus, the residual
+Under structural maximality, stubs encode a requirement that the labels
+and a set of expressions present (Theorem~\ref{thm:stubs}); they give
+labelled and ground representations of a plain module
+(Theorem~\ref{thm:B2}, Proposition~\ref{prop:plain-residuals}), and, with
+the gadget, a plain programme that stands for a programme with a ground
+requirement and trivial groups (Proposition~\ref{prop:gadget}). On the
+other side, executing a public link before the context is known breaks
+compositionality, on sets, on counts or on weights, under each completion
+and under the conditions that each result names
+(Section~\ref{plain:limits}); a live public link can be executed, on sets,
+exactly when it is transparent (Theorem~\ref{thm:transparent}). We use the
+plain calculus, the residual
 programme $P_H$ of a module with private symbols $H$, and the two
 completions, all from~\compI.
 
@@ -56,9 +61,9 @@ on $H$ sits at an unlinked occurrence of an interaction complete on $H$
 relative to $\Req(P)$, and so is complementary to no expression of $P$,
 and it gives idempotence,
 $(P_H)_H \simeq P_H$ (\compI, Corollary~``The laws''). Its
-\emph{observational} form is the observational normal form of~\compI: no
-accepted interaction over the representation and a context has a link on a
-private symbol.
+\emph{observational} form, the \emph{observational normal form}, is that
+no accepted interaction over the representation and a context has a link
+on a private symbol.
 
 \paragraph{The observational normal form.}
 Let $W$ be a context for $H$. No label of $W$ is a literal on $H$, so a
@@ -96,7 +101,7 @@ elsewhere, no accepted interaction contains a stub, by the count of
 Lemma~``A stuck list'' of the maximality supplement~\cite{MaximalitySupplement}, and a literal whose symbol is not $g$ is
 complementary to a literal of the stub of $e$ exactly when it is
 complementary to $e$. Stubs are Girard's catch-alls restricted to the
-module's own public literals (Section ``Girard's explicit forms'' of the
+module's own public literals (Section~``Girard's explicit forms'' of the
 note on Eng and Seiller's statements~\cite{SourcesNote}). For a programme
 $X$, $X^\circ$ is $X$ with the requirement that its labels present.
 
