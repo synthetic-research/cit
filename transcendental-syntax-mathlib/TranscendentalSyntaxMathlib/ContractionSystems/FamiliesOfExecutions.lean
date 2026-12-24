@@ -4,15 +4,43 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Families
 /-!
 # Families of executions
 
-Paper I (Structure) at main 0e8f3800, Section 4.3, Theorem 4.14 (Families, `thm:families`): taking
-the union of a family of executions is an equivalence over `R_k` from `Fam(Int_σ(X))` to
-`E_σ(Fam(X))`.
+Paper I (Structure) at main 0e8f3800, Section 4.3, Theorem 4.14 (Families, `thm:families`,
+STR-057): taking the union of a family of executions is an equivalence over `R_k` from
+`Fam(Int_σ(X))` to `E_σ(Fam(X))`, for a contraction system with (C2), (C3) and (C4).
 
 * `unionMarked`: the union `((x_{j,v})_{(j, v)}, ⊔_j N_j, ⊔_j c_j)` of a family of objects
   `Γ_j = ((x_{j,v})_{v ∈ V_j}, N_j, c_j)` of `E_σ(Fam(X))`, with the pairs of `N_j` read through
   `(v, r) ↦ ((j, v), r)` (`unionN`) and the marks extended by zero (`unionC`); it is solvable, by
   Lemma 4.3 and (C2), with the residual `∏_j res(Γ_j)` transported along
   `(j, (v, r)) ↦ ((j, v), r)` (`contract_unionN`).
+* `unionFunctor`, `unionMap`: a morphism `(ψ, h)` goes to the bijection
+  `(j, v) ↦ (ψ j, φ_j v)` with the morphisms `g^j_v` (`unionHom`); with the bijections
+  `(j, (v, r)) ↦ ((j, v), r)` on residuals (`unionIso`) the union is a map over `R_k`, which
+  keeps weights and degrees (`unionMap_keeps`).
+* The union is fully faithful: a morphism of unions carries links onto links (`Marked.adj_map`),
+  so members onto members, as each member is nonempty and connected (`blockEquiv`), and it
+  restricts to a morphism on each member (`blockHom`).
+* `cut`: an object is cut into the executions of the connected components `D` of its link graph
+  (`links`), each with the instances `D` and the pairs inside `D` (`cutMarked`, `cutN`); each is
+  solvable, by Lemma 4.3 read from left to right (`isSome_contract_cut`), and connected
+  (`connected_cut`). Renaming each instance `(D, u)` of the union of the cut to `u`, with identity
+  morphisms, is an isomorphism onto the object (`cutHom`, `cutIso`, `cutHom_base_g`). So the union
+  is essentially surjective, and an equivalence of groupoids (`unionMap_isEquivalence`).
+* `MapOver.id`, `MapOver.comp`, `MapOver.IsoOver`: the identities and composites of maps over
+  `R_k`, and maps isomorphic over `R_k`; `MapOver.quasiInverse`: a functor `H` with
+  `ε : G H ≅ 𝟭` carries the bijections `a_{H y}⁻¹ p'(ε_y)⁻¹`, and its composites with `(G, a)` are
+  isomorphic over `R_k` to the identities (`MapOver.quasiInverse_comp_isoOver`,
+  `MapOver.comp_quasiInverse_isoOver`).
+* `cutFunctor`, `cutMap`: Cut as a functor and a map over `R_k`, a quasi-inverse of the union; its
+  composites with the union are isomorphic over `R_k` to the identities (`cutMap_comp_unionMap`,
+  `unionMap_comp_cutMap`), by the renamings `(D, u) ↦ u` and by morphisms whose morphisms of
+  instances are identities (`unionCutIso_hom_app_g_heq`).
+* `nonempty_iso_union_iff_connected`: an object is isomorphic to the union of a family with one
+  element exactly when its link graph is connected, which includes nonempty.
+* `unionMap_natural`: for a map `(G, a)` over `R_k`, `Union ∘ Fam(Int_σ(G, a))` and
+  `E_σ(Fam(G, a)) ∘ Union` are isomorphic over `R_k` by the identities of instances (`natHom`),
+  with `Fam(G, a)` and `Int_σ(G, a)` from `Families.lean` (`famMap`, `intMap`); Paper I's appendix
+  has them equal.
 -/
 
 open CategoryTheory

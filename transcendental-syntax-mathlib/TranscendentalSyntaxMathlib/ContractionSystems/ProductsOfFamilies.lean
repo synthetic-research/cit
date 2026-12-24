@@ -27,6 +27,11 @@ each position `r`; it does not depend on the order and the bracketing.
   which Paper I allows; its independence of the bracketing is not needed here.
 * `isMatching_prod_sigmaPairs`: `⊔_v N_v` is a matching of `∏_v C_v` when each `N_v` is a
   matching of `C_v`.
+* `transport_prod`: products are natural in bijections: a bijection `φ` of the indices with
+  bijections `s_v : S_v → S'_{φ v}` that carry each `C_v` to `C'_{φ v}` carries `∏_v C_v` to
+  `∏_{v'} C'_{v'}` along `(v, r) ↦ (φ v, s_v r)`.
+* `prod_sigma`: products nest: a product over the pairs `(j, v)` is, along
+  `((j, v), r) ↦ (j, (v, r))`, the product over `j` of the products over `v`.
 * **Lemma 4.3** (`contract_prod`): in a contraction system with (C2), (C3) and (C4), for a finite
   family of configurations `C_v` with a matching `N_v` of each, `(∏_v C_v) / ⊔_v N_v` is
   `∏_v (C_v / N_v)`, an equality of partial maps. `⊔_v N_v` is `sigmaPairs N`, the pairs of the

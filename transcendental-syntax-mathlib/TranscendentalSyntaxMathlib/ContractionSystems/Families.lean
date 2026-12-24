@@ -8,7 +8,9 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ProductsOfFamilies
 
 Paper I (Structure) at main 0e8f3800, Section 4.3: the groupoid `Fam(X)` of finite families of
 objects of a groupoid `X` over `R_k`, and the groupoid `Int_σ(X)` of executions
-(Definition 4.10(2) and (3), `def:two-groupoids`, STR-053).
+(Definition 4.10(2) and (3), `def:two-groupoids`, STR-053), which are groupoids over `R_k` with
+finite hom-sets, and the maps that a map over `R_k` induces on them (Lemma 4.11(1) and (2),
+`staging:lem:maps`, STR-054).
 
 * `typ_prod`: the types of a product are those of its factors.
 * `Family X`: a family `(x_v)_{v ∈ V}` of objects of `X` indexed by a finite type `V`;
@@ -23,6 +25,11 @@ objects of a groupoid `X` over `R_k`, and the groupoid `Int_σ(X)` of executions
 * `Execution σ X`: an object of `E_σ(Fam(X))` whose instances are nonempty and connected by its
   pairs; `int h2 σ X`: `Int_σ(X)`, the full subgroupoid of `E_σ(Fam(X))` on the executions, over
   `R_k` by the residual, with the weight and the degree of the family.
+* `famMap`: the map `Fam(G, a)` that a map `(G, a)` over `R_k` induces, `(x_v)_v ↦ (G x_v)_v` and
+  `(φ, g) ↦ (φ, (G g_v)_v)`, with the bijections `(v, r) ↦ (v, a_{x_v}(r))`; `intMap`: the map
+  `Int_σ(G, a)`, the restriction of `E_σ(Fam(G, a))` to the executions, which keeps the links
+  (`adj_markedMapObj_famMap`). Both keep weights and degrees when `(G, a)` does
+  (`famMap_keeps`, `intMap_keeps`).
 
 The index sets of families are types in the universe of positions, so the objects of `Fam(X)`
 lie one universe up.
