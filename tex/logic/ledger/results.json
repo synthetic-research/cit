@@ -12624,8 +12624,8 @@
    "title": "Composing configurations whole",
    "label": "copying:def-cfg",
    "file": "sections/s8-configurations.tex",
-   "line": 111,
-   "end_line": 121,
+   "line": 112,
+   "end_line": 122,
    "section": "8.1",
    "section_title": "The category",
    "status_class": "none",
@@ -12650,8 +12650,8 @@
    "title": "The exponential formula at $1$",
    "label": "copying:lem-exp-formula",
    "file": "sections/s8-configurations.tex",
-   "line": 135,
-   "end_line": 140,
+   "line": 136,
+   "end_line": 141,
    "section": "8.1",
    "section_title": "The category",
    "status_class": "by hand",
@@ -12687,8 +12687,8 @@
    "title": "Configurations form a compact closed category",
    "label": "copying:thm-cfg",
    "file": "sections/s8-configurations.tex",
-   "line": 157,
-   "end_line": 181,
+   "line": 158,
+   "end_line": 182,
    "section": "8.1",
    "section_title": "The category",
    "status_class": "by hand",
@@ -12736,8 +12736,8 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s8-configurations.tex",
-   "line": 228,
-   "end_line": 239,
+   "line": 229,
+   "end_line": 240,
    "section": "8.1",
    "section_title": "The category",
    "status_class": "by hand",
@@ -12771,8 +12771,8 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s8-configurations.tex",
-   "line": 275,
-   "end_line": 297,
+   "line": 276,
+   "end_line": 298,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12809,8 +12809,8 @@
    "title": "Countable biproducts of the unit",
    "label": "cfg:rem-countable-biproduct",
    "file": "sections/s8-configurations.tex",
-   "line": 315,
-   "end_line": 329,
+   "line": 316,
+   "end_line": 330,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12845,8 +12845,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s8-configurations.tex",
-   "line": 366,
-   "end_line": 410,
+   "line": 367,
+   "end_line": 411,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12891,8 +12891,8 @@
    "title": "The free exponential",
    "label": "cfg:cor-free-exponential",
    "file": "sections/s8-configurations.tex",
-   "line": 439,
-   "end_line": 456,
+   "line": 440,
+   "end_line": 457,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12934,8 +12934,8 @@
    "title": "The exponential of the unit",
    "label": "cfg:lem-exp-unit",
    "file": "sections/s8-configurations.tex",
-   "line": 462,
-   "end_line": 481,
+   "line": 463,
+   "end_line": 482,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -12971,8 +12971,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s8-configurations.tex",
-   "line": 499,
-   "end_line": 503,
+   "line": 500,
+   "end_line": 504,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -13004,8 +13004,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s8-configurations.tex",
-   "line": 533,
-   "end_line": 548,
+   "line": 534,
+   "end_line": 549,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -13014,8 +13014,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 551,
-     "end_line": 573
+     "line": 552,
+     "end_line": 574
     }
    ],
    "cites": [
@@ -13039,8 +13039,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 594,
-   "end_line": 621,
+   "line": 595,
+   "end_line": 622,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -13067,8 +13067,8 @@
    "title": "\\Slack\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:def-types",
    "file": "sections/s8-configurations.tex",
-   "line": 658,
-   "end_line": 672,
+   "line": 659,
+   "end_line": 673,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "none",
@@ -13100,8 +13100,8 @@
    "title": "\\Intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:def-closure-types",
    "file": "sections/s8-configurations.tex",
-   "line": 674,
-   "end_line": 685,
+   "line": 675,
+   "end_line": 686,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "none",
@@ -13129,8 +13129,8 @@
    "title": "\\Slack\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:prop-slack",
    "file": "sections/s8-configurations.tex",
-   "line": 711,
-   "end_line": 727,
+   "line": 712,
+   "end_line": 728,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -13172,8 +13172,8 @@
    "title": "The \\intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:lem-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 763,
-   "end_line": 792,
+   "line": 764,
+   "end_line": 793,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -13216,8 +13216,8 @@
    "title": "Interpretations and lifts over $\\Kar(\\Cfg)$",
    "label": "cfg:def-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 813,
-   "end_line": 837,
+   "line": 814,
+   "end_line": 838,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -13255,8 +13255,8 @@
    "title": "Lifts are comonads, and points of \\slack\\ types are rigid",
    "label": "cfg:prop-rigid",
    "file": "sections/s8-configurations.tex",
-   "line": 839,
-   "end_line": 852,
+   "line": 840,
+   "end_line": 853,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13265,8 +13265,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 855,
-     "end_line": 872
+     "line": 856,
+     "end_line": 873
     },
     {
      "file": "sections/app-proofs-configurations.tex",
@@ -13310,8 +13310,8 @@
    "title": "Least and greatest lifts of the \\intv\\ and \\tgt\\ kinds",
    "label": "cfg:prop-closure-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 878,
-   "end_line": 926,
+   "line": 879,
+   "end_line": 927,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13346,8 +13346,8 @@
    "title": "MELL is sound over $\\Kar(\\Cfg)$",
    "label": "cfg:thm-sound",
    "file": "sections/s8-configurations.tex",
-   "line": 935,
-   "end_line": 958,
+   "line": 936,
+   "end_line": 959,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13398,8 +13398,8 @@
    "title": "MELL is sound in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-sound-closure",
    "file": "sections/s8-configurations.tex",
-   "line": 964,
-   "end_line": 988,
+   "line": 965,
+   "end_line": 989,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13438,8 +13438,8 @@
    "title": "Proofs with units",
    "label": "cfg:lem-unit-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1021,
-   "end_line": 1051,
+   "line": 1022,
+   "end_line": 1052,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13487,8 +13487,8 @@
    "title": "Test comonoids and comparison lifts",
    "label": "cfg:def-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1065,
-   "end_line": 1090,
+   "line": 1066,
+   "end_line": 1091,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -13513,8 +13513,8 @@
    "title": "Comparison lifts are lifts",
    "label": "cfg:prop-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1092,
-   "end_line": 1097,
+   "line": 1093,
+   "end_line": 1098,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13552,8 +13552,8 @@
    "title": "Meets of lifts",
    "label": "cfg:prop-meets",
    "file": "sections/s8-configurations.tex",
-   "line": 1100,
-   "end_line": 1118,
+   "line": 1101,
+   "end_line": 1119,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13589,8 +13589,8 @@
    "title": "Every lift is a meet of comparison lifts",
    "label": "cfg:thm-every-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1125,
-   "end_line": 1134,
+   "line": 1126,
+   "end_line": 1135,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13625,8 +13625,8 @@
    "title": "Liftings of monads",
    "label": "cfg:rem-ksu",
    "file": "sections/s8-configurations.tex",
-   "line": 1137,
-   "end_line": 1151,
+   "line": 1138,
+   "end_line": 1152,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -13654,8 +13654,8 @@
    "title": "The lifts of this section",
    "label": "cfg:ex-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1153,
-   "end_line": 1196,
+   "line": 1154,
+   "end_line": 1197,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -13692,8 +13692,8 @@
    "title": "Multiplicative linear logic over configurations",
    "label": "cfg:thm-mll",
    "file": "sections/s8-configurations.tex",
-   "line": 1212,
-   "end_line": 1235,
+   "line": 1213,
+   "end_line": 1236,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -13731,8 +13731,8 @@
    "title": "Convex foci",
    "label": "cfg:prop-convex",
    "file": "sections/s8-configurations.tex",
-   "line": 1267,
-   "end_line": 1277,
+   "line": 1268,
+   "end_line": 1278,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -13741,8 +13741,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 1280,
-     "end_line": 1297
+     "line": 1281,
+     "end_line": 1298
     }
    ],
    "cites": [
@@ -13767,8 +13767,8 @@
    "title": "Intuitionistic multiplicative linear logic with units",
    "label": "cfg:prop-imll-units",
    "file": "sections/s8-configurations.tex",
-   "line": 1327,
-   "end_line": 1362,
+   "line": 1328,
+   "end_line": 1363,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -13807,8 +13807,8 @@
    "title": "The unit",
    "label": "cfg:rem-mll-unit",
    "file": "sections/s8-configurations.tex",
-   "line": 1378,
-   "end_line": 1447,
+   "line": 1379,
+   "end_line": 1448,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -13856,8 +13856,8 @@
    "title": "The crossed linking at finite foci",
    "label": "cfg:thm-crossed",
    "file": "sections/s8-configurations.tex",
-   "line": 1470,
-   "end_line": 1494,
+   "line": 1471,
+   "end_line": 1495,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -13903,8 +13903,8 @@
    "title": "Merging copies",
    "label": "cfg:lem-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 1538,
-   "end_line": 1550,
+   "line": 1539,
+   "end_line": 1551,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13948,8 +13948,8 @@
    "title": "Proofs with tensor conclusions",
    "label": "cfg:lem-tensor-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1577,
-   "end_line": 1585,
+   "line": 1578,
+   "end_line": 1586,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -13986,8 +13986,8 @@
    "title": "The count lift",
    "label": "cfg:thm-count-depth",
    "file": "sections/s8-configurations.tex",
-   "line": 1588,
-   "end_line": 1600,
+   "line": 1589,
+   "end_line": 1601,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -14033,8 +14033,8 @@
    "title": "Sharpness",
    "label": "cfg:rem-count-sharp",
    "file": "sections/s8-configurations.tex",
-   "line": 1625,
-   "end_line": 1635,
+   "line": 1626,
+   "end_line": 1636,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -14061,8 +14061,8 @@
    "title": "Sequents without uniform points, and classical MELL",
    "label": "cfg:prop-no-points",
    "file": "sections/s8-configurations.tex",
-   "line": 1643,
-   "end_line": 1657,
+   "line": 1644,
+   "end_line": 1658,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -14098,8 +14098,8 @@
    "title": "Proofs with an exponential conclusion",
    "label": "cfg:lem-promotion-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1685,
-   "end_line": 1690,
+   "line": 1686,
+   "end_line": 1691,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14135,8 +14135,8 @@
    "title": "Four lifts suffice",
    "label": "cfg:thm-four-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1708,
-   "end_line": 1728,
+   "line": 1709,
+   "end_line": 1729,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14176,8 +14176,8 @@
    "title": "One lift for each focus with four scalars",
    "label": "cfg:thm-one-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1748,
-   "end_line": 1760,
+   "line": 1749,
+   "end_line": 1761,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14214,8 +14214,8 @@
    "title": "Single lifts",
    "label": "cfg:thm-single-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1777,
-   "end_line": 1798,
+   "line": 1778,
+   "end_line": 1799,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14251,8 +14251,8 @@
    "title": "Deeper exponentials",
    "label": "cfg:thm-deeper",
    "file": "sections/s8-configurations.tex",
-   "line": 1807,
-   "end_line": 1829,
+   "line": 1808,
+   "end_line": 1830,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14286,8 +14286,8 @@
    "title": "Trees of a formula",
    "label": "cfg:lem-formula-trees",
    "file": "sections/s8-configurations.tex",
-   "line": 1869,
-   "end_line": 1888,
+   "line": 1870,
+   "end_line": 1889,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14334,8 +14334,8 @@
    "title": "Patterns and templates",
    "label": "cfg:def-templates",
    "file": "sections/s8-configurations.tex",
-   "line": 1933,
-   "end_line": 1958,
+   "line": 1934,
+   "end_line": 1959,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -14358,8 +14358,8 @@
    "title": "Proofs act through their responses",
    "label": "cfg:lem-responses",
    "file": "sections/s8-configurations.tex",
-   "line": 1964,
-   "end_line": 1974,
+   "line": 1965,
+   "end_line": 1975,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14395,8 +14395,8 @@
    "title": "Responses with templates come from proofs",
    "label": "cfg:lem-reconstruction",
    "file": "sections/s8-configurations.tex",
-   "line": 1981,
-   "end_line": 1985,
+   "line": 1982,
+   "end_line": 1986,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14432,8 +14432,8 @@
    "title": "The forest and repetition lifts",
    "label": "cfg:def-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2033,
-   "end_line": 2046,
+   "line": 2034,
+   "end_line": 2047,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -14458,8 +14458,8 @@
    "title": "The forest and repetition lifts are lifts",
    "label": "cfg:prop-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2051,
-   "end_line": 2057,
+   "line": 2052,
+   "end_line": 2058,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14496,8 +14496,8 @@
    "title": "Two lifts for positive sequents",
    "label": "cfg:thm-two-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2060,
-   "end_line": 2074,
+   "line": 2061,
+   "end_line": 2075,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14541,8 +14541,8 @@
    "title": "Both lifts are needed",
    "label": "cfg:rem-both-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2095,
-   "end_line": 2111,
+   "line": 2096,
+   "end_line": 2112,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14587,8 +14587,8 @@
    "title": "Rational means do not suffice",
    "label": "cfg:prop-rational-means",
    "file": "sections/s8-configurations.tex",
-   "line": 2117,
-   "end_line": 2125,
+   "line": 2118,
+   "end_line": 2126,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -14628,8 +14628,8 @@
    "title": "The exponential in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 2155,
-   "end_line": 2174,
+   "line": 2156,
+   "end_line": 2175,
    "section": "8.8",
    "section_title": "The \\intv\\ and \\tgt\\ kinds",
    "status_class": "by hand",
@@ -14669,8 +14669,8 @@
    "title": "Copies under the comonoid maps",
    "label": "cfg:cor-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 2244,
-   "end_line": 2254,
+   "line": 2245,
+   "end_line": 2255,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14679,8 +14679,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2257,
-     "end_line": 2266
+     "line": 2258,
+     "end_line": 2267
     }
    ],
    "cites": [
@@ -14704,8 +14704,8 @@
    "title": "Plain terms survive",
    "label": "cfg:lem-survive",
    "file": "sections/s8-configurations.tex",
-   "line": 2334,
-   "end_line": 2346,
+   "line": 2335,
+   "end_line": 2347,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14742,8 +14742,8 @@
    "title": "Two ways to remove plain terms",
    "label": "cfg:cor-clean",
    "file": "sections/s8-configurations.tex",
-   "line": 2354,
-   "end_line": 2366,
+   "line": 2355,
+   "end_line": 2367,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14752,8 +14752,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2369,
-     "end_line": 2372
+     "line": 2370,
+     "end_line": 2373
     }
    ],
    "cites": [
@@ -14778,8 +14778,8 @@
    "title": "Support and runs",
    "label": "cfg:lem-runs",
    "file": "sections/s8-configurations.tex",
-   "line": 2374,
-   "end_line": 2387,
+   "line": 2375,
+   "end_line": 2388,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14819,8 +14819,8 @@
    "title": "Decoding at a generic input",
    "label": "cfg:lem-decode",
    "file": "sections/s8-configurations.tex",
-   "line": 2396,
-   "end_line": 2401,
+   "line": 2397,
+   "end_line": 2402,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14851,8 +14851,8 @@
    "title": "Cut elimination with parameters",
    "label": "cfg:lem-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2408,
-   "end_line": 2412,
+   "line": 2409,
+   "end_line": 2413,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14862,7 +14862,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 4490,
-     "end_line": 4687
+     "end_line": 4689
     }
    ],
    "cites": [
@@ -14887,7 +14887,7 @@
     "cfg:rem-one-configuration"
    ],
    "fingerprint": "38e4739562ac8af5",
-   "proof_fingerprint": "2a2b7f2ab1182d8e",
+   "proof_fingerprint": "c7a106bf5af7cdfb",
    "statement": "Every derivation with parameters of $\\Delta \\vdash C$ has a cut-free one\nwith the same series, whose names are among those of the first;\nparameter rules may be copied or erased.",
    "checks": []
   },
@@ -14899,8 +14899,8 @@
    "title": "Exposing a name",
    "label": "cfg:lem-expose",
    "file": "sections/s8-configurations.tex",
-   "line": 2429,
-   "end_line": 2444,
+   "line": 2430,
+   "end_line": 2445,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14909,8 +14909,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4690,
-     "end_line": 4702
+     "line": 4692,
+     "end_line": 4704
     }
    ],
    "cites": [
@@ -14936,8 +14936,8 @@
    "title": "Recognition at a generic point",
    "label": "cfg:thm-generic",
    "file": "sections/s8-configurations.tex",
-   "line": 2451,
-   "end_line": 2462,
+   "line": 2452,
+   "end_line": 2463,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14946,8 +14946,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4705,
-     "end_line": 4731
+     "line": 4707,
+     "end_line": 4733
     }
    ],
    "cites": [
@@ -14978,8 +14978,8 @@
    "title": "Reading at fresh names",
    "label": "cfg:cor-fresh",
    "file": "sections/s8-configurations.tex",
-   "line": 2475,
-   "end_line": 2483,
+   "line": 2476,
+   "end_line": 2484,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -14988,8 +14988,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2486,
-     "end_line": 2491
+     "line": 2487,
+     "end_line": 2492
     }
    ],
    "cites": [
@@ -15013,8 +15013,8 @@
    "title": "Points of a term interpretation",
    "label": "cfg:lem-term-points",
    "file": "sections/s8-configurations.tex",
-   "line": 2514,
-   "end_line": 2525,
+   "line": 2515,
+   "end_line": 2526,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15023,8 +15023,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4734,
-     "end_line": 4755
+     "line": 4736,
+     "end_line": 4757
     }
    ],
    "cites": [
@@ -15052,8 +15052,8 @@
    "title": "Points are derivations",
    "label": "cfg:lem-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2531,
-   "end_line": 2536,
+   "line": 2532,
+   "end_line": 2537,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15062,8 +15062,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4758,
-     "end_line": 4778
+     "line": 4760,
+     "end_line": 4780
     }
    ],
    "cites": [
@@ -15089,8 +15089,8 @@
    "title": "Operations with atomic results",
    "label": "cfg:thm-atomic",
    "file": "sections/s8-configurations.tex",
-   "line": 2543,
-   "end_line": 2548,
+   "line": 2544,
+   "end_line": 2549,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15099,8 +15099,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4781,
-     "end_line": 4796
+     "line": 4783,
+     "end_line": 4798
     }
    ],
    "cites": [
@@ -15130,8 +15130,8 @@
    "title": "Definability",
    "label": "cfg:cor-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2558,
-   "end_line": 2562,
+   "line": 2559,
+   "end_line": 2563,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15140,8 +15140,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2565,
-     "end_line": 2574
+     "line": 2566,
+     "end_line": 2575
     }
    ],
    "cites": [
@@ -15166,8 +15166,8 @@
    "title": "Removing a continuation",
    "label": "cfg:lem-continuation",
    "file": "sections/s8-configurations.tex",
-   "line": 2594,
-   "end_line": 2603,
+   "line": 2595,
+   "end_line": 2604,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15176,8 +15176,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4799,
-     "end_line": 4822
+     "line": 4801,
+     "end_line": 4824
     }
    ],
    "cites": [],
@@ -15199,8 +15199,8 @@
    "title": "Readings at the foci",
    "label": "cfg:lem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2610,
-   "end_line": 2625,
+   "line": 2611,
+   "end_line": 2626,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15209,8 +15209,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4825,
-     "end_line": 4869
+     "line": 4827,
+     "end_line": 4871
     }
    ],
    "cites": [
@@ -15238,8 +15238,8 @@
    "title": "Two monoid foci",
    "label": "cfg:thm-monoid-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2632,
-   "end_line": 2642,
+   "line": 2633,
+   "end_line": 2643,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15248,8 +15248,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4872,
-     "end_line": 4899
+     "line": 4874,
+     "end_line": 4901
     }
    ],
    "cites": [
@@ -15278,8 +15278,8 @@
    "title": "Two unit monoids",
    "label": "cfg:thm-unit-monoids",
    "file": "sections/s8-configurations.tex",
-   "line": 2672,
-   "end_line": 2684,
+   "line": 2673,
+   "end_line": 2685,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15288,8 +15288,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4902,
-     "end_line": 4925
+     "line": 4904,
+     "end_line": 4927
     }
    ],
    "cites": [
@@ -15315,8 +15315,8 @@
    "title": "What the observations supply",
    "label": "cfg:rem-supply",
    "file": "sections/s8-configurations.tex",
-   "line": 2693,
-   "end_line": 2727,
+   "line": 2694,
+   "end_line": 2728,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15345,8 +15345,8 @@
    "title": "Intrinsic observations",
    "label": "cfg:rem-intrinsic",
    "file": "sections/s8-configurations.tex",
-   "line": 2759,
-   "end_line": 2764,
+   "line": 2760,
+   "end_line": 2765,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15373,8 +15373,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s8-configurations.tex",
-   "line": 2787,
-   "end_line": 2818,
+   "line": 2788,
+   "end_line": 2819,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -15383,8 +15383,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4928,
-     "end_line": 5036
+     "line": 4930,
+     "end_line": 5038
     }
    ],
    "cites": [
@@ -15412,8 +15412,8 @@
    "title": "Series of proofs with additives",
    "label": "cfg:def-mall-series",
    "file": "sections/s8-configurations.tex",
-   "line": 2850,
-   "end_line": 2871,
+   "line": 2851,
+   "end_line": 2872,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "none",
@@ -15442,8 +15442,8 @@
    "title": "Cut elimination with additives",
    "label": "cfg:lem-mall-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2873,
-   "end_line": 2878,
+   "line": 2874,
+   "end_line": 2879,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -15452,8 +15452,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5039,
-     "end_line": 5090
+     "line": 5041,
+     "end_line": 5092
     }
    ],
    "cites": [
@@ -15476,8 +15476,8 @@
    "title": "Gustave's function",
    "label": "cfg:thm-gustave",
    "file": "sections/s8-configurations.tex",
-   "line": 2890,
-   "end_line": 2912,
+   "line": 2891,
+   "end_line": 2913,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -15486,8 +15486,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5093,
-     "end_line": 5166
+     "line": 5095,
+     "end_line": 5168
     }
    ],
    "cites": [
@@ -15512,8 +15512,8 @@
    "title": "Proof structures",
    "label": "cfg:def-structures",
    "file": "sections/s8-configurations.tex",
-   "line": 2996,
-   "end_line": 3023,
+   "line": 2997,
+   "end_line": 3026,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "none",
@@ -15525,9 +15525,9 @@
    "cited_by": [
     "cfg:prop-two-elements"
    ],
-   "fingerprint": "b304fc62565fe2b0",
+   "fingerprint": "c1a1735ec013f3a7",
    "proof_fingerprint": null,
-   "statement": "Let $\\pi$ be a cut-free proof with atomic axioms of $x_1 : A_1, \\dots,\nx_k : A_k \\vdash C$. Its \\emph{structure} $\\mathcal N(\\pi)$ is the typed\nproof structure of de Carvalho \\cite[Defs.~1.7 and~1.10]{DeCarvalho2018}\nwith the conclusions $A_1^*, \\dots, A_k^*, C$, named $x_1, \\dots, x_k$\nand $z$, built along $\\pi$:\n\\begin{itemize}\n\\item an axiom is an axiom link; the right rule of the unit is a\n  $\\unitp$-cell, and its left rule a $\\unitm$-cell, with no jump;\n\\item the right rule of $\\tp$ and the left rule of ${\\multimap}$ are\n  $\\tp$-cells, the latter on $A$ from its first premise and $B^*$ from\n  its second; the left rule of $\\tp$ and the right rule of ${\\multimap}$\n  are $\\tm$-cells;\n\\item weakening is a ${?}$-cell without premises, and dereliction a new\n  ${?}$-cell with one premise; contraction merges two ${?}$-cells into\n  one with the premises of both;\n\\item promotion of a proof $\\pi_0$ of ${!B_1}, \\dots, {!B_n} \\vdash D$\n  is a box around $\\mathcal N(\\pi_0)$ without the ${?}$-cells of its\n  hypotheses, with a ${!}$-cell on $D$ as its main door; the premises of\n  each removed ${?}$-cell, at whatever depth, cross the border to one new\n  ${?}$-cell outside.\n\\end{itemize}\nTwo structures are \\emph{equivalent}, $R \\equiv R'$, when they are\nisomorphic with the names of the conclusions fixed\n\\cite[Def.~1.12]{DeCarvalho2018}. The \\emph{Taylor expansion}\n$\\mathrm{Tay}(R)$ of a structure is a set of simple differential nets\n\\cite[Def.~2.7]{DeCarvalho2018}.",
+   "statement": "Let $\\pi$ be a cut-free proof with atomic axioms of $x_1 : A_1, \\dots,\nx_k : A_k \\vdash C$. Its \\emph{structure} $\\mathcal N(\\pi)$ is the typed\nproof structure of de Carvalho \\cite[Defs.~1.7 and~1.10]{DeCarvalho2018}\nwith the conclusions $A_1^*, \\dots, A_k^*, C$, named $x_1, \\dots, x_k$\nand $z$, built along $\\pi$:\n\\begin{itemize}\n\\item an axiom is an axiom link; the right rule of the unit is a\n  $\\unitp$-cell, and its left rule a $\\unitm$-cell, with no jump; and\n  exchange changes nothing, as the conclusions are named;\n\\item the right rule of $\\tp$ and the left rule of ${\\multimap}$ are\n  $\\tp$-cells, the latter on $A$ from its first premise and $B^*$ from\n  its second; the left rule of $\\tp$ and the right rule of ${\\multimap}$\n  are $\\tm$-cells;\n\\item weakening is a ${?}$-cell without premises, and dereliction a new\n  ${?}$-cell with one premise; contraction merges two ${?}$-cells into\n  one with the premises of both;\n\\item promotion of a proof $\\pi_0$ of ${!B_1}, \\dots, {!B_n} \\vdash D$\n  is a box around $\\mathcal N(\\pi_0)$ without the ${?}$-cells of its\n  hypotheses, with a ${!}$-cell on $D$ as its main door; the premises of\n  each removed ${?}$-cell, at whatever depth, cross the border to one new\n  ${?}$-cell outside: in de Carvalho's structures the premises of a\n  ${?}$-cell may lie inside boxes, and boxes have no auxiliary doors.\n\\end{itemize}\nTwo structures are \\emph{equivalent}, $R \\equiv R'$, when they are\nisomorphic with the names of the conclusions fixed\n\\cite[Def.~1.12]{DeCarvalho2018}. The \\emph{Taylor expansion}\n$\\mathrm{Tay}(R)$ of a structure is a set of simple differential nets\n\\cite[Def.~2.7]{DeCarvalho2018}.",
    "checks": []
   },
   {
@@ -15538,8 +15538,8 @@
    "title": "Equal series, equal structures",
    "label": "cfg:thm-equal-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3025,
-   "end_line": 3038,
+   "line": 3028,
+   "end_line": 3042,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15548,8 +15548,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5169,
-     "end_line": 5215
+     "line": 5171,
+     "end_line": 5217
     }
    ],
    "cites": [
@@ -15562,9 +15562,9 @@
     "cfg:cor-two-configurations",
     "cfg:rem-one-configuration"
    ],
-   "fingerprint": "e3d4c2b9c5c80803",
+   "fingerprint": "f8c3bd14adb0319d",
    "proof_fingerprint": "405318e84ad06322",
-   "statement": "Let $\\pi$ and $\\pi'$ be cut-free proofs with atomic axioms of one sequent\nof intuitionistic MELL with units. The following are equivalent:\n\\begin{enumerate}\n\\item[(a)] $\\lb \\pi \\rb = \\lb \\pi' \\rb$;\n\\item[(b)] $\\mathcal N(\\pi) \\equiv \\mathcal N(\\pi')$;\n\\item[(c)] $\\mathrm{Tay}(\\mathcal N(\\pi)) \\equiv \\mathrm{Tay}(\\mathcal\n  N(\\pi'))$, that is, the two Taylor expansions agree up to isomorphism.\n\\end{enumerate}\nThey imply $\\lb \\pi \\rb_{\\mathcal V} = \\lb \\pi' \\rb_{\\mathcal V}$ for\nevery family $\\mathcal V$ of sets, and $\\lb \\pi \\rb_{\\mathcal V} = \\lb\n\\pi' \\rb_{\\mathcal V}$ for one family $\\mathcal V$ of infinite sets\nimplies them.",
+   "statement": "Let $\\pi$ and $\\pi'$ be cut-free proofs with atomic axioms of one sequent\nof intuitionistic MELL with units. The following are equivalent:\n\\begin{enumerate}\n\\item[(a)] $\\lb \\pi \\rb = \\lb \\pi' \\rb$;\n\\item[(b)] $\\mathcal N(\\pi) \\equiv \\mathcal N(\\pi')$;\n\\item[(c)] $\\mathrm{Tay}(\\mathcal N(\\pi)) \\equiv \\mathrm{Tay}(\\mathcal\n  N(\\pi'))$, that is, the two Taylor expansions agree up to isomorphisms\n  that fix the names of the conclusions.\n\\end{enumerate}\nThey imply $\\lb \\pi \\rb_{\\mathcal V} = \\lb \\pi' \\rb_{\\mathcal V}$ for\nevery family $\\mathcal V$ of sets, and $\\lb \\pi \\rb_{\\mathcal V} = \\lb\n\\pi' \\rb_{\\mathcal V}$ for one family $\\mathcal V$ of infinite sets\nimplies them.",
    "checks": []
   },
   {
@@ -15575,8 +15575,8 @@
    "title": "Structures and relations",
    "label": "cfg:lem-structure-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3060,
-   "end_line": 3065,
+   "line": 3065,
+   "end_line": 3070,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15585,8 +15585,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5218,
-     "end_line": 5240
+     "line": 5220,
+     "end_line": 5242
     }
    ],
    "cites": [],
@@ -15608,8 +15608,8 @@
    "title": "A structure fixes the series",
    "label": "cfg:lem-structure-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3106,
-   "end_line": 3109,
+   "line": 3117,
+   "end_line": 3120,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15618,8 +15618,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5243,
-     "end_line": 5305
+     "line": 5245,
+     "end_line": 5307
     }
    ],
    "cites": [
@@ -15649,8 +15649,8 @@
    "title": "The series of a proof fixes its relation",
    "label": "cfg:lem-series-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3169,
-   "end_line": 3184,
+   "line": 3186,
+   "end_line": 3201,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15659,8 +15659,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5308,
-     "end_line": 5401
+     "line": 5310,
+     "end_line": 5403
     }
    ],
    "cites": [
@@ -15689,8 +15689,8 @@
    "title": "Proofs with cuts",
    "label": "cfg:rem-equal-series-cuts",
    "file": "sections/s8-configurations.tex",
-   "line": 3213,
-   "end_line": 3225,
+   "line": 3230,
+   "end_line": 3244,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15703,9 +15703,9 @@
    ],
    "cites_sections": [],
    "cited_by": [],
-   "fingerprint": "d4331732ed5cc670",
+   "fingerprint": "0831015fdd3b0cf8",
    "proof_fingerprint": null,
-   "statement": "For proofs with cuts, (a) still gives equal relations with $\\mathbb N$,\nby Lemma~\\ref{cfg:lem-series-relation}(3). Lemma~\\ref{cfg:lem-cut},\napplied to derivations without parameter rules, turns every proof into a\ncut-free proof of the same sequent with the same series, and so, by\nLemma~\\ref{cfg:lem-series-relation}(3) again, with the same relation\nwith $\\mathbb N$; the theorem applies to these cut-free proofs, once\ntheir axioms are expanded. So two proofs, with or without cuts, have\nequal series exactly when they have equal relations with $\\mathbb N$,\nand the cut-free proofs with atomic axioms that have the series of a\ngiven proof all have equivalent structures. De Carvalho's Corollary~4.37 is the matching\nstatement for typed structures with cuts \\cite{DeCarvalho2018}.",
+   "statement": "For proofs with cuts, (a) still gives equal relations with $\\mathbb N$,\nby Lemma~\\ref{cfg:lem-series-relation}(3). Lemma~\\ref{cfg:lem-cut},\napplied to derivations without parameter rules, gives every proof a\ncut-free proof of the same sequent with the same series, and so, by\nLemma~\\ref{cfg:lem-series-relation}(3) again, with the same relation\nwith $\\mathbb N$; the theorem applies to these cut-free proofs, once\ntheir axioms are expanded. So two proofs, with or without cuts, have\nequal series exactly when they have equal relations with $\\mathbb N$,\nand the cut-free proofs with atomic axioms that have the series of a\ngiven proof all have equivalent structures. De Carvalho's\nCorollary~4.37 is the corresponding statement for his typed structures\nwith cuts, with $\\beta$-equivalence in place of equal series\n\\cite{DeCarvalho2018}.",
    "checks": []
   },
   {
@@ -15716,8 +15716,8 @@
    "title": "Finite sets",
    "label": "cfg:rem-finite-sets",
    "file": "sections/s8-configurations.tex",
-   "line": 3228,
-   "end_line": 3250,
+   "line": 3247,
+   "end_line": 3269,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15742,8 +15742,8 @@
    "title": "Two elements do not separate",
    "label": "cfg:prop-two-elements",
    "file": "sections/s8-configurations.tex",
-   "line": 3253,
-   "end_line": 3268,
+   "line": 3272,
+   "end_line": 3288,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15752,8 +15752,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5404,
-     "end_line": 5532
+     "line": 5406,
+     "end_line": 5534
     }
    ],
    "cites": [
@@ -15763,9 +15763,9 @@
    "cited_by": [
     "cfg:rem-finite-sets"
    ],
-   "fingerprint": "d5378d368bb169dd",
+   "fingerprint": "7a75e954f7ce799a",
    "proof_fingerprint": "078af76f384b8ed4",
-   "statement": "Let $\\pi$ and $\\pi'$ be cut-free proofs with atomic axioms of $x :\n\\alpha, y : {!(\\alpha \\tp \\alpha)}, w : {!(\\alpha \\multimap (\\alpha\n\\multimap \\unitp))} \\vdash \\alpha$ that each join $x$ to the conclusion\nby an axiom; contract $y$ into three copies, derelict each, and split the\n$j$-th, $j = 0, 1, 2$, by the left rule of $\\tp$ into $u_j, v_j :\n\\alpha$; and contract $w$ into three copies $w_0, w_1, w_2$, derelict\neach, and apply each by two left rules of ${\\multimap}$, whose left\npremises are axioms, to two of the atoms $u_j$ and $v_j$, in the order\ngiven, the remaining unit being introduced by its left rule. In $\\pi$,\n$w_0$, $w_1$ and $w_2$ are applied to $(u_0, u_1)$, $(v_0, v_2)$ and\n$(v_1, u_2)$, and in $\\pi'$ to $(u_0, u_1)$, $(v_0, u_2)$ and $(v_2,\nv_1)$. Then $\\mathcal N(\\pi) \\not\\equiv \\mathcal N(\\pi')$, and $\\lb \\pi\n\\rb_{\\mathcal V} = \\lb \\pi' \\rb_{\\mathcal V}$ exactly when $V_\\alpha$ has\nat most two elements.",
+   "statement": "Let $\\pi$ and $\\pi'$ be cut-free proofs with atomic axioms of $x :\n\\alpha, y : {!(\\alpha \\tp \\alpha)}, w : {!(\\alpha \\multimap (\\alpha\n\\multimap \\unitp))} \\vdash \\alpha$ built as follows. Each joins $x$ to\nthe conclusion by an axiom; contracts $y$ into three copies, derelicts\neach, and splits the $j$-th, $j = 0, 1, 2$, by the left rule of $\\tp$\ninto $u_j, v_j : \\alpha$; and contracts $w$ into three copies $w_0, w_1,\nw_2$, derelicts each, and applies each by two left rules of\n${\\multimap}$, whose left premises are axioms, to two of the atoms $u_j$\nand $v_j$, in the order given, the remaining unit being introduced by its\nleft rule. In $\\pi$,\n$w_0$, $w_1$ and $w_2$ are applied to $(u_0, u_1)$, $(v_0, v_2)$ and\n$(v_1, u_2)$, and in $\\pi'$ to $(u_0, u_1)$, $(v_0, u_2)$ and $(v_2,\nv_1)$. Then $\\mathcal N(\\pi) \\not\\equiv \\mathcal N(\\pi')$, and $\\lb \\pi\n\\rb_{\\mathcal V} = \\lb \\pi' \\rb_{\\mathcal V}$ exactly when $V_\\alpha$ has\nat most two elements.",
    "checks": []
   },
   {
@@ -15776,8 +15776,8 @@
    "title": "Configurations are relational points",
    "label": "cfg:lem-relational-points",
    "file": "sections/s8-configurations.tex",
-   "line": 3300,
-   "end_line": 3309,
+   "line": 3321,
+   "end_line": 3330,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15786,8 +15786,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5535,
-     "end_line": 5649
+     "line": 5537,
+     "end_line": 5651
     }
    ],
    "cites": [
@@ -15816,8 +15816,8 @@
    "title": "Two configurations identify a proof",
    "label": "cfg:cor-two-configurations",
    "file": "sections/s8-configurations.tex",
-   "line": 3319,
-   "end_line": 3326,
+   "line": 3340,
+   "end_line": 3347,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15826,8 +15826,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5652,
-     "end_line": 5688
+     "line": 5654,
+     "end_line": 5690
     }
    ],
    "cites": [
@@ -15853,8 +15853,8 @@
    "title": "One configuration does not suffice",
    "label": "cfg:rem-one-configuration",
    "file": "sections/s8-configurations.tex",
-   "line": 3350,
-   "end_line": 3374,
+   "line": 3371,
+   "end_line": 3397,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15863,8 +15863,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5691,
-     "end_line": 5816
+     "line": 5693,
+     "end_line": 5818
     }
    ],
    "cites": [
@@ -15882,9 +15882,9 @@
     "cfg:counts"
    ],
    "cited_by": [],
-   "fingerprint": "7ebc80e5696be3d2",
+   "fingerprint": "9da303b1b7045509",
    "proof_fingerprint": "ae501975c8ed1941",
-   "statement": "The corollary needs two configurations, even with their weights. At\n${!\\unitp} \\vdash {!\\unitp}$, write $K_{n,n'}$ for the configuration with\n$n$ input and $n'$ output literals, all with the argument $\\nil$; every\nconfiguration $K_{n,n}$ of the identity has weight $1/n!$ both in $\\lb\n\\mathrm{id} \\rb$ and in the series of the proof $\\pi_{n,0}$ that\nderelicts the hypothesis $n$ times and promotes ${\\vdash} \\unitp$; $\\lb\n\\pi_{n,0} \\rb \\ne \\lb \\mathrm{id} \\rb$, as it also contains $K_{n,n+1}$\n\\cite[Prop.~3.52]{DeCarvalho2018}. Without units, at ${!!\\alpha} \\vdash\n{!\\alpha}$, every configuration of $P_{1,0}$ with $N$ output literals has\nthe same weight in $P_{0,N} \\ne P_{1,0}$\n(Lemma~\\ref{cfg:lem-promotion-proofs}). No sequent without units with at\nmost four occurrences of atoms and connectives has this property: each\nproof series of such a sequent is identified by any one of its\nconfigurations. If $\\mathcal N(\\pi)$ has no box, one configuration\nsuffices. In general the two configurations must give different boxes\ndifferent numbers of copies: at ${!\\unitp} \\vdash {!\\unitp} \\tp\n{!\\unitp}$, the series of the proof $\\pi_{m,a,b}$ that derelicts the\nhypothesis $m$ times outside the two promotions, $a$ times inside the\nfirst and $b$ times inside the second contains the configuration with $n$\ninput and $(n_1, n_2)$ output literals exactly when $n = m + a n_1 + b\nn_2$, so configurations with $n_1 = n_2$ determine only $m$ and $a + b$,\nwhile one copy of each box together with $k$ and $k^2$ copies, for $k$\nlarge enough, determine $\\lb \\pi_{m,a,b} \\rb$.",
+   "statement": "The corollary needs two configurations, even with their weights. At\n${!\\unitp} \\vdash {!\\unitp}$, write $K_{n,n'}$ for the configuration with\n$n$ input and $n'$ output literals, all with the argument $\\nil$; every\nconfiguration $K_{n,n}$ of the identity has weight $1/n!$ both in $\\lb\n\\mathrm{id} \\rb$ and in the series of the proof $\\pi_{n,0}$ that\npromotes ${\\vdash} \\unitp$ and uses the hypothesis $n$ times outside the\nbox and none inside, by $n$ left rules of the unit, derelictions and\ncontractions; $\\lb\n\\pi_{n,0} \\rb \\ne \\lb \\mathrm{id} \\rb$, as it also contains $K_{n,n+1}$\n\\cite[Prop.~3.52]{DeCarvalho2018}. Without units, at ${!!\\alpha} \\vdash\n{!\\alpha}$, every configuration of $P_{1,0}$ with $N$ output literals has\nthe same weight in $P_{0,N} \\ne P_{1,0}$\n(Lemma~\\ref{cfg:lem-promotion-proofs}). No sequent without units with at\nmost four occurrences of atoms and connectives has this property: each\nproof series of such a sequent is identified by any one of its\nconfigurations. If $\\pi$ is cut-free with atomic axioms and $\\mathcal\nN(\\pi)$ has no box, one configuration suffices. In general the two configurations must give different boxes\ndifferent numbers of copies: at ${!\\unitp} \\vdash {!\\unitp} \\tp\n{!\\unitp}$, the series of the proof $\\pi_{m,a,b}$ that derelicts the\nhypothesis $m$ times outside the two promotions, $a$ times inside the\nfirst and $b$ times inside the second contains the configuration with $n$\ninput and $(n_1, n_2)$ output literals exactly when $n = m + a n_1 + b\nn_2$, so configurations with $n_1 = n_2$ determine only $m$ and $a + b$,\nwhile one copy of each box together with $k$ and $k^2$ copies, for $k$\nlarge enough, determine $\\lb \\pi_{m,a,b} \\rb$.",
    "checks": []
   },
   {
