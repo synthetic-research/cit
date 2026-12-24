@@ -97,9 +97,13 @@ $g$, the
 each clause renamed apart, and a plain module $P$ has $\Stub(P) :=
 \Stub(\lit_{\Sym \setminus H}(P))$, one stub for each public literal, with
 a symbol $g$ fresh for $P$. With $g$ executed, and no literal on $g$
-elsewhere, no accepted interaction contains a stub, by the count of
-Lemma~``A stuck list'' of the maximality supplement~\cite{MaximalitySupplement}, and a literal whose symbol is not $g$ is
-complementary to a literal of the stub of $e$ exactly when it is
+elsewhere, no accepted interaction contains a stub: as $g^+$ and $g^-$ are
+complementary, every occurrence on $g$ is required, hence linked to one of
+the opposite sign in a stub, and disjoint links cannot pair the $2n$
+occurrences of $g^+$ in $n \ge 1$ stubs with their $n$ occurrences of
+$g^-$ (the count of Lemma~``A stuck list'' of the maximality
+supplement~\cite{MaximalitySupplement}). A literal whose symbol is not $g$
+is complementary to a literal of the stub of $e$ exactly when it is
 complementary to $e$. Stubs are Girard's catch-alls restricted to the
 module's own public literals (Section~``Girard's explicit forms'' of the
 note on Eng and Seiller's statements~\cite{SourcesNote}). For a programme
