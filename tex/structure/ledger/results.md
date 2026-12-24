@@ -123,51 +123,51 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-106](#str-106) | Example 6.6 | Executing twice with the groups forgotten |  |  | [sections/s6-context.tex:275](../sections/s6-context.tex#L275) |
 | [STR-107](#str-107) | Definition 6.7 | Reattachment and rigidity |  |  | [sections/s6-context.tex:368](../sections/s6-context.tex#L368) |
 | [STR-108](#str-108) | Theorem 6.8 | Forgetting the groups | partly Lean | 22 | [sections/s6-context.tex:394](../sections/s6-context.tex#L394) |
-| [STR-109](#str-109) | Theorem 6.9 | Weights | partly Lean | 8 | [sections/s6-context.tex:524](../sections/s6-context.tex#L524) |
-| [STR-110](#str-110) | Proposition 6.10 | The weights are forced | by hand |  | [sections/s6-context.tex:598](../sections/s6-context.tex#L598) |
-| [STR-111](#str-111) | Definition 6.11 | Tests |  |  | [sections/s6-context.tex:629](../sections/s6-context.tex#L629) |
-| [STR-112](#str-112) | Corollary 6.12 | Tests under execution | by hand |  | [sections/s6-context.tex:654](../sections/s6-context.tex#L654) |
-| [STR-113](#str-113) | Example 6.13 | A masked clause |  |  | [sections/s6-context.tex:704](../sections/s6-context.tex#L704) |
-| [STR-114](#str-114) | Definition 6.14 | Masked points and the normal form |  |  | [sections/s6-context.tex:758](../sections/s6-context.tex#L758) |
-| [STR-115](#str-115) | Theorem 6.15 | Masking | by hand |  | [sections/s6-context.tex:774](../sections/s6-context.tex#L774) |
-| [STR-116](#str-116) | Definition 6.16 | Derivation systems |  |  | [sections/s6-context.tex:857](../sections/s6-context.tex#L857) |
-| [STR-117](#str-117) | Lemma 6.17 | Rerouting | by hand |  | [sections/s6-context.tex:888](../sections/s6-context.tex#L888) |
-| [STR-118](#str-118) | Theorem 6.18 | Masking over derivation systems | by hand |  | [sections/s6-context.tex:908](../sections/s6-context.tex#L908) |
-| [STR-119](#str-119) | Definition 6.19 | Patterns |  |  | [sections/s6-context.tex:1017](../sections/s6-context.tex#L1017) |
-| [STR-120](#str-120) | Theorem 6.20 | Full abstraction for weights | by hand |  | [sections/s6-context.tex:1057](../sections/s6-context.tex#L1057) |
-| [STR-121](#str-121) | Corollary 6.21 | One-sided values | by hand |  | [sections/s6-context.tex:1110](../sections/s6-context.tex#L1110) |
-| [STR-122](#str-122) | Corollary 6.22 | Finite weights | by hand |  | [sections/s6-context.tex:1120](../sections/s6-context.tex#L1120) |
-| [STR-123](#str-123) | Example 6.23 | Infinitely many classes in one degree |  |  | [sections/s6-context.tex:1146](../sections/s6-context.tex#L1146) |
-| [STR-250](#str-250) | Example 6.24 | A chain | by hand |  | [sections/s6-context.tex:1178](../sections/s6-context.tex#L1178) |
-| [STR-124](#str-124) | Proposition 6.25 | Weights under structural maximality | by hand |  | [sections/s6-context.tex:1234](../sections/s6-context.tex#L1234) |
-| [STR-251](#str-251) | Definition 6.26 | Forced positions |  |  | [sections/s6-context.tex:1294](../sections/s6-context.tex#L1294) |
-| [STR-252](#str-252) | Proposition 6.27 | Forced positions are always linked | by hand |  | [sections/s6-context.tex:1321](../sections/s6-context.tex#L1321) |
-| [STR-253](#str-253) | Theorem 6.28 | Weights under structural maximality | by hand |  | [sections/s6-context.tex:1336](../sections/s6-context.tex#L1336) |
-| [STR-254](#str-254) | Proposition 6.29 | Finiteness is needed | by hand |  | [sections/s6-context.tex:1376](../sections/s6-context.tex#L1376) |
-| [STR-125](#str-125) | Definition 6.30 | Framed fibres and characters |  |  | [sections/s6-context.tex:1433](../sections/s6-context.tex#L1433) |
-| [STR-126](#str-126) | Lemma 6.31 |  | by hand |  | [sections/s6-context.tex:1461](../sections/s6-context.tex#L1461) |
-| [STR-127](#str-127) | Theorem 6.32 | Counts compose | by hand |  | [sections/s6-context.tex:1538](../sections/s6-context.tex#L1538) |
-| [STR-128](#str-128) | Corollary 6.33 | Factoring | by hand |  | [sections/s6-context.tex:1602](../sections/s6-context.tex#L1602) |
-| [STR-129](#str-129) | Proposition 6.34 | Cycle types do not suffice | by hand |  | [sections/s6-context.tex:1642](../sections/s6-context.tex#L1642) |
-| [STR-130](#str-130) | Corollary 6.35 | The Gassmann obstruction | by hand |  | [sections/s6-context.tex:1692](../sections/s6-context.tex#L1692) |
-| [STR-131](#str-131) | Example 6.36 | Sixteen positions |  |  | [sections/s6-context.tex:1763](../sections/s6-context.tex#L1763) |
-| [STR-132](#str-132) | Theorem 6.37 | Wheels | by hand |  | [sections/s6-context.tex:1810](../sections/s6-context.tex#L1810) |
-| [STR-133](#str-133) | Theorem 6.38 | Full abstraction for counts | by hand |  | [sections/s6-context.tex:1880](../sections/s6-context.tex#L1880) |
-| [STR-267](#str-267) | Proposition 6.39 | Unit twists | by hand |  | [sections/s6-context.tex:1986](../sections/s6-context.tex#L1986) |
-| [STR-277](#str-277) | Proposition 6.40 | When twists change nothing | by hand |  | [sections/s6-context.tex:2010](../sections/s6-context.tex#L2010) |
-| [STR-268](#str-268) | Theorem 6.41 | Contexts with groups see more | by hand |  | [sections/s6-context.tex:2035](../sections/s6-context.tex#L2035) |
-| [STR-270](#str-270) | Proposition 6.42 | Plain contexts see the semiregular part | by hand |  | [sections/s6-context.tex:2095](../sections/s6-context.tex#L2095) |
-| [STR-271](#str-271) | Example 6.43 | Plain contexts see more than the semiregular part |  |  | [sections/s6-context.tex:2121](../sections/s6-context.tex#L2121) |
-| [STR-293](#str-293) | Theorem 6.44 | Support twists | by hand |  | [sections/s6-context.tex:2256](../sections/s6-context.tex#L2256) |
-| [STR-295](#str-295) | Example 6.45 | Admissibility on the support | by hand |  | [sections/s6-context.tex:2321](../sections/s6-context.tex#L2321) |
-| [STR-294](#str-294) | Theorem 6.46 | Finitely many levels | by hand |  | [sections/s6-context.tex:2415](../sections/s6-context.tex#L2415) |
-| [STR-260](#str-260) | Definition 6.47 | Linked closure |  |  | [sections/s6-context.tex:2504](../sections/s6-context.tex#L2504) |
-| [STR-261](#str-261) | Theorem 6.48 | Counts under structural maximality | by hand |  | [sections/s6-context.tex:2522](../sections/s6-context.tex#L2522) |
-| [STR-262](#str-262) | Example 6.49 | A linked closure |  |  | [sections/s6-context.tex:2577](../sections/s6-context.tex#L2577) |
-| [STR-278](#str-278) | Lemma 6.50 | Labels at required positions | by hand |  | [sections/s6-context.tex:2615](../sections/s6-context.tex#L2615) |
-| [STR-279](#str-279) | Example 6.51 | Labels that do not follow values |  |  | [sections/s6-context.tex:2647](../sections/s6-context.tex#L2647) |
-| [STR-272](#str-272) | Proposition 6.52 | Narrow contexts | by hand |  | [sections/s6-context.tex:2703](../sections/s6-context.tex#L2703) |
-| [STR-134](#str-134) | Corollary 6.53 | Counts and weights together | by hand |  | [sections/s6-context.tex:2739](../sections/s6-context.tex#L2739) |
+| [STR-109](#str-109) | Theorem 6.9 | Weights | partly Lean | 11 | [sections/s6-context.tex:524](../sections/s6-context.tex#L524) |
+| [STR-110](#str-110) | Proposition 6.10 | The weights are forced | by hand |  | [sections/s6-context.tex:606](../sections/s6-context.tex#L606) |
+| [STR-111](#str-111) | Definition 6.11 | Tests |  |  | [sections/s6-context.tex:637](../sections/s6-context.tex#L637) |
+| [STR-112](#str-112) | Corollary 6.12 | Tests under execution | by hand |  | [sections/s6-context.tex:662](../sections/s6-context.tex#L662) |
+| [STR-113](#str-113) | Example 6.13 | A masked clause |  |  | [sections/s6-context.tex:712](../sections/s6-context.tex#L712) |
+| [STR-114](#str-114) | Definition 6.14 | Masked points and the normal form |  |  | [sections/s6-context.tex:766](../sections/s6-context.tex#L766) |
+| [STR-115](#str-115) | Theorem 6.15 | Masking | by hand |  | [sections/s6-context.tex:782](../sections/s6-context.tex#L782) |
+| [STR-116](#str-116) | Definition 6.16 | Derivation systems |  |  | [sections/s6-context.tex:865](../sections/s6-context.tex#L865) |
+| [STR-117](#str-117) | Lemma 6.17 | Rerouting | by hand |  | [sections/s6-context.tex:896](../sections/s6-context.tex#L896) |
+| [STR-118](#str-118) | Theorem 6.18 | Masking over derivation systems | by hand |  | [sections/s6-context.tex:916](../sections/s6-context.tex#L916) |
+| [STR-119](#str-119) | Definition 6.19 | Patterns |  |  | [sections/s6-context.tex:1025](../sections/s6-context.tex#L1025) |
+| [STR-120](#str-120) | Theorem 6.20 | Full abstraction for weights | by hand |  | [sections/s6-context.tex:1065](../sections/s6-context.tex#L1065) |
+| [STR-121](#str-121) | Corollary 6.21 | One-sided values | by hand |  | [sections/s6-context.tex:1118](../sections/s6-context.tex#L1118) |
+| [STR-122](#str-122) | Corollary 6.22 | Finite weights | by hand |  | [sections/s6-context.tex:1128](../sections/s6-context.tex#L1128) |
+| [STR-123](#str-123) | Example 6.23 | Infinitely many classes in one degree |  |  | [sections/s6-context.tex:1154](../sections/s6-context.tex#L1154) |
+| [STR-250](#str-250) | Example 6.24 | A chain | by hand |  | [sections/s6-context.tex:1186](../sections/s6-context.tex#L1186) |
+| [STR-124](#str-124) | Proposition 6.25 | Weights under structural maximality | by hand |  | [sections/s6-context.tex:1242](../sections/s6-context.tex#L1242) |
+| [STR-251](#str-251) | Definition 6.26 | Forced positions |  |  | [sections/s6-context.tex:1302](../sections/s6-context.tex#L1302) |
+| [STR-252](#str-252) | Proposition 6.27 | Forced positions are always linked | by hand |  | [sections/s6-context.tex:1329](../sections/s6-context.tex#L1329) |
+| [STR-253](#str-253) | Theorem 6.28 | Weights under structural maximality | by hand |  | [sections/s6-context.tex:1344](../sections/s6-context.tex#L1344) |
+| [STR-254](#str-254) | Proposition 6.29 | Finiteness is needed | by hand |  | [sections/s6-context.tex:1384](../sections/s6-context.tex#L1384) |
+| [STR-125](#str-125) | Definition 6.30 | Framed fibres and characters |  |  | [sections/s6-context.tex:1441](../sections/s6-context.tex#L1441) |
+| [STR-126](#str-126) | Lemma 6.31 |  | by hand |  | [sections/s6-context.tex:1469](../sections/s6-context.tex#L1469) |
+| [STR-127](#str-127) | Theorem 6.32 | Counts compose | by hand |  | [sections/s6-context.tex:1546](../sections/s6-context.tex#L1546) |
+| [STR-128](#str-128) | Corollary 6.33 | Factoring | by hand |  | [sections/s6-context.tex:1610](../sections/s6-context.tex#L1610) |
+| [STR-129](#str-129) | Proposition 6.34 | Cycle types do not suffice | by hand |  | [sections/s6-context.tex:1650](../sections/s6-context.tex#L1650) |
+| [STR-130](#str-130) | Corollary 6.35 | The Gassmann obstruction | by hand |  | [sections/s6-context.tex:1700](../sections/s6-context.tex#L1700) |
+| [STR-131](#str-131) | Example 6.36 | Sixteen positions |  |  | [sections/s6-context.tex:1771](../sections/s6-context.tex#L1771) |
+| [STR-132](#str-132) | Theorem 6.37 | Wheels | by hand |  | [sections/s6-context.tex:1818](../sections/s6-context.tex#L1818) |
+| [STR-133](#str-133) | Theorem 6.38 | Full abstraction for counts | by hand |  | [sections/s6-context.tex:1888](../sections/s6-context.tex#L1888) |
+| [STR-267](#str-267) | Proposition 6.39 | Unit twists | by hand |  | [sections/s6-context.tex:1994](../sections/s6-context.tex#L1994) |
+| [STR-277](#str-277) | Proposition 6.40 | When twists change nothing | by hand |  | [sections/s6-context.tex:2018](../sections/s6-context.tex#L2018) |
+| [STR-268](#str-268) | Theorem 6.41 | Contexts with groups see more | by hand |  | [sections/s6-context.tex:2043](../sections/s6-context.tex#L2043) |
+| [STR-270](#str-270) | Proposition 6.42 | Plain contexts see the semiregular part | by hand |  | [sections/s6-context.tex:2103](../sections/s6-context.tex#L2103) |
+| [STR-271](#str-271) | Example 6.43 | Plain contexts see more than the semiregular part |  |  | [sections/s6-context.tex:2129](../sections/s6-context.tex#L2129) |
+| [STR-293](#str-293) | Theorem 6.44 | Support twists | by hand |  | [sections/s6-context.tex:2264](../sections/s6-context.tex#L2264) |
+| [STR-295](#str-295) | Example 6.45 | Admissibility on the support | by hand |  | [sections/s6-context.tex:2329](../sections/s6-context.tex#L2329) |
+| [STR-294](#str-294) | Theorem 6.46 | Finitely many levels | by hand |  | [sections/s6-context.tex:2423](../sections/s6-context.tex#L2423) |
+| [STR-260](#str-260) | Definition 6.47 | Linked closure |  |  | [sections/s6-context.tex:2512](../sections/s6-context.tex#L2512) |
+| [STR-261](#str-261) | Theorem 6.48 | Counts under structural maximality | by hand |  | [sections/s6-context.tex:2530](../sections/s6-context.tex#L2530) |
+| [STR-262](#str-262) | Example 6.49 | A linked closure |  |  | [sections/s6-context.tex:2585](../sections/s6-context.tex#L2585) |
+| [STR-278](#str-278) | Lemma 6.50 | Labels at required positions | by hand |  | [sections/s6-context.tex:2623](../sections/s6-context.tex#L2623) |
+| [STR-279](#str-279) | Example 6.51 | Labels that do not follow values |  |  | [sections/s6-context.tex:2655](../sections/s6-context.tex#L2655) |
+| [STR-272](#str-272) | Proposition 6.52 | Narrow contexts | by hand |  | [sections/s6-context.tex:2711](../sections/s6-context.tex#L2711) |
+| [STR-134](#str-134) | Corollary 6.53 | Counts and weights together | by hand |  | [sections/s6-context.tex:2747](../sections/s6-context.tex#L2747) |
 | [STR-135](#str-135) | Example 7.1 | `The triple $\mathcal{A}$` | partly Lean | 3 | [sections/s7-plain.tex:18](../sections/s7-plain.tex#L18) |
 | [STR-136](#str-136) | Definition 7.2 | Plain staging |  |  | [sections/s7-plain.tex:59](../sections/s7-plain.tex#L59) |
 | [STR-137](#str-137) | Lemma 7.3 | A stuck list | Lean | 3 | [sections/s7-plain.tex:127](../sections/s7-plain.tex#L127) |
@@ -225,31 +225,31 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-184](#str-184) | Corollary A.7 |  | partly Lean | 8 | [sections/app-proofs-context.tex:365](../sections/app-proofs-context.tex#L365) |
 | [STR-275](#str-275) | Proposition A.8 | Rigidity on both sides | by hand |  | [sections/app-proofs-context.tex:444](../sections/app-proofs-context.tex#L444) |
 | [STR-276](#str-276) | Proposition A.9 | Forgetting the groups after a stage | by hand |  | [sections/app-proofs-context.tex:531](../sections/app-proofs-context.tex#L531) |
-| [STR-185](#str-185) | Lemma A.10 |  | partly Lean | 3 | [sections/app-proofs-context.tex:629](../sections/app-proofs-context.tex#L629) |
-| [STR-401](#str-401) | Lemma A.11 | Merging | by hand |  | [sections/app-proofs-context.tex:710](../sections/app-proofs-context.tex#L710) |
-| [STR-186](#str-186) | Corollary A.12 |  | by hand |  | [sections/app-proofs-context.tex:792](../sections/app-proofs-context.tex#L792) |
-| [STR-187](#str-187) | Lemma A.13 | Labels under completeness | by hand |  | [sections/app-proofs-context.tex:1003](../sections/app-proofs-context.tex#L1003) |
-| [STR-188](#str-188) | Lemma A.14 | Gluing | by hand |  | [sections/app-proofs-context.tex:1022](../sections/app-proofs-context.tex#L1022) |
-| [STR-255](#str-255) | Lemma A.15 | Sparse decomposition | by hand |  | [sections/app-proofs-context.tex:1086](../sections/app-proofs-context.tex#L1086) |
-| [STR-256](#str-256) | Lemma A.16 | Forced positions | by hand |  | [sections/app-proofs-context.tex:1413](../sections/app-proofs-context.tex#L1413) |
-| [STR-189](#str-189) | Lemma A.17 |  | by hand |  | [sections/app-proofs-context.tex:1766](../sections/app-proofs-context.tex#L1766) |
-| [STR-190](#str-190) | Lemma A.18 |  | by hand |  | [sections/app-proofs-context.tex:1813](../sections/app-proofs-context.tex#L1813) |
-| [STR-191](#str-191) | Corollary A.19 | Characters of executions | by hand |  | [sections/app-proofs-context.tex:1972](../sections/app-proofs-context.tex#L1972) |
-| [STR-257](#str-257) | Lemma A.20 | Linked positions | by hand |  | [sections/app-proofs-context.tex:2013](../sections/app-proofs-context.tex#L2013) |
-| [STR-263](#str-263) | Lemma A.21 | Linked closures | by hand |  | [sections/app-proofs-context.tex:2093](../sections/app-proofs-context.tex#L2093) |
-| [STR-264](#str-264) | Lemma A.22 | Closed sets | by hand |  | [sections/app-proofs-context.tex:2185](../sections/app-proofs-context.tex#L2185) |
-| [STR-265](#str-265) | Lemma A.23 | Averaging | by hand |  | [sections/app-proofs-context.tex:2219](../sections/app-proofs-context.tex#L2219) |
-| [STR-266](#str-266) | Lemma A.24 | Requirements are seen | by hand |  | [sections/app-proofs-context.tex:2241](../sections/app-proofs-context.tex#L2241) |
-| [STR-280](#str-280) | Lemma A.25 | Shapes beside a context | by hand |  | [sections/app-proofs-context.tex:2276](../sections/app-proofs-context.tex#L2276) |
-| [STR-283](#str-283) | Lemma A.26 | Block contexts | by hand |  | [sections/app-proofs-context.tex:2375](../sections/app-proofs-context.tex#L2375) |
-| [STR-258](#str-258) | Lemma A.27 | Contracted fibres | by hand |  | [sections/app-proofs-context.tex:2767](../sections/app-proofs-context.tex#L2767) |
-| [STR-259](#str-259) | Lemma A.28 | Readings | by hand |  | [sections/app-proofs-context.tex:2915](../sections/app-proofs-context.tex#L2915) |
-| [STR-269](#str-269) | Lemma A.29 | Orbit lengths | by hand |  | [sections/app-proofs-context.tex:3163](../sections/app-proofs-context.tex#L3163) |
-| [STR-296](#str-296) | Lemma A.30 | Cover contexts | by hand |  | [sections/app-proofs-context.tex:3597](../sections/app-proofs-context.tex#L3597) |
-| [STR-297](#str-297) | Lemma A.31 | Unit sums | by hand |  | [sections/app-proofs-context.tex:3747](../sections/app-proofs-context.tex#L3747) |
-| [STR-192](#str-192) | Remark A.32 |  | by hand |  | [sections/app-proofs-context.tex:4833](../sections/app-proofs-context.tex#L4833) |
-| [STR-193](#str-193) | Example A.33 | An invisible label |  |  | [sections/app-proofs-context.tex:4854](../sections/app-proofs-context.tex#L4854) |
-| [STR-194](#str-194) | Example A.34 | Redistributed weights |  |  | [sections/app-proofs-context.tex:4919](../sections/app-proofs-context.tex#L4919) |
+| [STR-185](#str-185) | Lemma A.10 |  | partly Lean | 6 | [sections/app-proofs-context.tex:629](../sections/app-proofs-context.tex#L629) |
+| [STR-401](#str-401) | Lemma A.11 | Merging | by hand |  | [sections/app-proofs-context.tex:718](../sections/app-proofs-context.tex#L718) |
+| [STR-186](#str-186) | Corollary A.12 |  | by hand |  | [sections/app-proofs-context.tex:800](../sections/app-proofs-context.tex#L800) |
+| [STR-187](#str-187) | Lemma A.13 | Labels under completeness | by hand |  | [sections/app-proofs-context.tex:1011](../sections/app-proofs-context.tex#L1011) |
+| [STR-188](#str-188) | Lemma A.14 | Gluing | by hand |  | [sections/app-proofs-context.tex:1030](../sections/app-proofs-context.tex#L1030) |
+| [STR-255](#str-255) | Lemma A.15 | Sparse decomposition | by hand |  | [sections/app-proofs-context.tex:1094](../sections/app-proofs-context.tex#L1094) |
+| [STR-256](#str-256) | Lemma A.16 | Forced positions | by hand |  | [sections/app-proofs-context.tex:1421](../sections/app-proofs-context.tex#L1421) |
+| [STR-189](#str-189) | Lemma A.17 |  | by hand |  | [sections/app-proofs-context.tex:1774](../sections/app-proofs-context.tex#L1774) |
+| [STR-190](#str-190) | Lemma A.18 |  | by hand |  | [sections/app-proofs-context.tex:1821](../sections/app-proofs-context.tex#L1821) |
+| [STR-191](#str-191) | Corollary A.19 | Characters of executions | by hand |  | [sections/app-proofs-context.tex:1980](../sections/app-proofs-context.tex#L1980) |
+| [STR-257](#str-257) | Lemma A.20 | Linked positions | by hand |  | [sections/app-proofs-context.tex:2021](../sections/app-proofs-context.tex#L2021) |
+| [STR-263](#str-263) | Lemma A.21 | Linked closures | by hand |  | [sections/app-proofs-context.tex:2101](../sections/app-proofs-context.tex#L2101) |
+| [STR-264](#str-264) | Lemma A.22 | Closed sets | by hand |  | [sections/app-proofs-context.tex:2193](../sections/app-proofs-context.tex#L2193) |
+| [STR-265](#str-265) | Lemma A.23 | Averaging | by hand |  | [sections/app-proofs-context.tex:2227](../sections/app-proofs-context.tex#L2227) |
+| [STR-266](#str-266) | Lemma A.24 | Requirements are seen | by hand |  | [sections/app-proofs-context.tex:2249](../sections/app-proofs-context.tex#L2249) |
+| [STR-280](#str-280) | Lemma A.25 | Shapes beside a context | by hand |  | [sections/app-proofs-context.tex:2284](../sections/app-proofs-context.tex#L2284) |
+| [STR-283](#str-283) | Lemma A.26 | Block contexts | by hand |  | [sections/app-proofs-context.tex:2383](../sections/app-proofs-context.tex#L2383) |
+| [STR-258](#str-258) | Lemma A.27 | Contracted fibres | by hand |  | [sections/app-proofs-context.tex:2775](../sections/app-proofs-context.tex#L2775) |
+| [STR-259](#str-259) | Lemma A.28 | Readings | by hand |  | [sections/app-proofs-context.tex:2923](../sections/app-proofs-context.tex#L2923) |
+| [STR-269](#str-269) | Lemma A.29 | Orbit lengths | by hand |  | [sections/app-proofs-context.tex:3171](../sections/app-proofs-context.tex#L3171) |
+| [STR-296](#str-296) | Lemma A.30 | Cover contexts | by hand |  | [sections/app-proofs-context.tex:3605](../sections/app-proofs-context.tex#L3605) |
+| [STR-297](#str-297) | Lemma A.31 | Unit sums | by hand |  | [sections/app-proofs-context.tex:3755](../sections/app-proofs-context.tex#L3755) |
+| [STR-192](#str-192) | Remark A.32 |  | by hand |  | [sections/app-proofs-context.tex:4841](../sections/app-proofs-context.tex#L4841) |
+| [STR-193](#str-193) | Example A.33 | An invisible label |  |  | [sections/app-proofs-context.tex:4862](../sections/app-proofs-context.tex#L4862) |
+| [STR-194](#str-194) | Example A.34 | Redistributed weights |  |  | [sections/app-proofs-context.tex:4927](../sections/app-proofs-context.tex#L4927) |
 | [STR-195](#str-195) | Example A.35 | `$\perp^{\mathrm{roots}}$ under staging` | Lean | 8 | [sections/app-proofs-plain.tex:94](../sections/app-proofs-plain.tex#L94) |
 | [STR-196](#str-196) | Remark A.36 | Where every literal has a partner | Lean | 9 | [sections/app-proofs-plain.tex:131](../sections/app-proofs-plain.tex#L131) |
 | [STR-197](#str-197) | Remark A.37 | Mechanisms without disagreement | by hand |  | [sections/app-proofs-plain.tex:272](../sections/app-proofs-plain.tex#L272) |
@@ -2140,7 +2140,7 @@ $W$ is a literal on $A$.
 
 - Label `thm:staging`; [sections/s4-staging.tex:1194–1244](../sections/s4-staging.tex#L1194); Section 4.4 (Corollaries for programmes).
 - Proofs: [sections/s4-staging.tex:1266–1332](../sections/s4-staging.tex#L1266).
-- Status: partly Lean: for programmes whose clauses carry no groups, for all A and B and W free of A: expansion is an equivalence of groupoids, Contraction.stagingEquivalence, with Contraction.expansionFunctor, Contraction.expansionFullyFaithful and Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is its quasi-inverse, Contraction.collapse, with Contraction.collapseIso, Contraction.stagingEquivalence_unitIso and Contraction.stagingEquivalence_counitIso; both keep weights and degrees, Contraction.interactionWeight_expansionFunctor, Contraction.interactionDegree_expansionFunctor, Contraction.interactionWeight_collapse, Contraction.interactionDegree_collapse; expansion keeps residuals up to variants, Contraction.residual_expansionFunctor, and is a bijection on classes, Contraction.SymmetricClass.expansionEquivOr; at main 19e8ba59; by hand: the equivalence over Rc on isomorphisms (Lean compares the residuals of objects), the composites isomorphic to the identities by renamings of instances alone (Lean reads X_A on a skeletal presentation, so collapse chooses an isomorphism onto the representative of each block), the consequences (X_A)_B ≃ X_{A ∪ B} and X_∅ ≃ X, the general case, with clauses with groups, and the general form (i) and (ii), proof in the paper
+- Status: partly Lean: for programmes whose clauses carry no groups, for all A and B and W free of A: expansion is an equivalence of groupoids, Contraction.stagingEquivalence, with Contraction.expansionFunctor, Contraction.expansionFullyFaithful and Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is its quasi-inverse, Contraction.collapse, with Contraction.collapseIso, Contraction.stagingEquivalence_unitIso and Contraction.stagingEquivalence_counitIso; both keep weights and degrees, Contraction.interactionWeight_expansionFunctor, Contraction.interactionDegree_expansionFunctor, Contraction.interactionWeight_collapse, Contraction.interactionDegree_collapse; expansion keeps residuals up to variants, Contraction.residual_expansionFunctor, and is a bijection on classes, Contraction.SymmetricClass.expansionEquivOr; at main e8beedce; by hand: the equivalence over Rc on isomorphisms (Lean compares the residuals of objects), the composites isomorphic to the identities by renamings of instances alone (Lean reads X_A on a skeletal presentation, so collapse chooses an isomorphism onto the representative of each block), the consequences (X_A)_B ≃ X_{A ∪ B} and X_∅ ≃ X, the general case, with clauses with groups, and the general form (i) and (ii), proof in the paper
 - Lean: [`Contraction.stagingEquivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L262), [`Contraction.expansionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L156), [`Contraction.expansionFullyFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L173), [`Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L90), [`Contraction.collapse`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L244), [`Contraction.collapseIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L233), [`Contraction.stagingEquivalence_unitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L293), [`Contraction.stagingEquivalence_counitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L286), [`Contraction.interactionWeight_expansionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L317), [`Contraction.interactionDegree_expansionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L324), [`Contraction.interactionWeight_collapse`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L331), [`Contraction.interactionDegree_collapse`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L339), [`Contraction.residual_expansionFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Equivalence.lean#L307), [`Contraction.SymmetricClass.expansionEquivOr`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L124).
 - Cites: [Definition 4.7](#str-050), [Theorem 4.18](#str-061), [Proposition 4.20](#str-402), [Corollary 4.23](#str-065), [Lemma 4.12](#str-055), [Lemma 4.11](#str-054), [Lemma 3.20](#str-037), [Lemma 4.19](#str-062).
 - Cited by: [Remark 4.6](#str-049), [Proposition 4.25](#str-067), [Corollary 4.26](#str-068), [Proposition 4.27](#str-069), [Corollary 4.28](#str-070), [Corollary 4.30](#str-072), [Theorem 4.33](#str-075), [Corollary 4.35](#str-077), [Theorem 4.40](#str-082), [Remark 4.41](#str-083), [Proposition 4.42](#str-084), [Proposition 7.14](#str-147).
@@ -3652,7 +3652,7 @@ $v$ moves to the position $\res(\alpha_v)(r)$.
 
 - Label `thm:forgetting`; [sections/s6-context.tex:394–419](../sections/s6-context.tex#L394); Section 6.1 (Observations).
 - Proofs: [sections/app-proofs-context.tex:170–246](../sections/app-proofs-context.tex#L170).
-- Status: partly Lean: for programmes whose clauses carry no groups, for all A and B: (1) Contraction.comparison_surjective, Contraction.residual_comparison, Programme.hide_union_hide_sameClauses; (2) the fibres, Contraction.comparison_eq_iff, Contraction.finite_fibre_comparison, Contraction.comparison_injectiveAt_iff, and the counts, for every reading of residuals that does not separate variants, Contraction.counts_eq_iff_or, Contraction.mk_direct_lt_staged_or, and refined by degree, Contraction.countsByDegree_eq_iff_or, Contraction.mk_direct_lt_staged_degree_or; (3) Contraction.rigidPub_iff_or, with plain probes Contraction.rigidPub_iff_embed_or, and Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses; for A in B, from which these follow, Programme.expansionClass_surjective, Programme.expansionClass_eq_iff, Programme.expansionClass_injectiveAt_iff, Contraction.counts_eq_iff, Contraction.countsByDegree_eq_iff, on resolvents Contraction.countsAgree_iff_injective, Programme.rigidPub_iff and Programme.rigidPub_iff_embed; at main 19e8ba59; by hand: the general case, with clauses with groups, proof in the paper
+- Status: partly Lean: for programmes whose clauses carry no groups, for all A and B: (1) Contraction.comparison_surjective, Contraction.residual_comparison, Programme.hide_union_hide_sameClauses; (2) the fibres, Contraction.comparison_eq_iff, Contraction.finite_fibre_comparison, Contraction.comparison_injectiveAt_iff, and the counts, for every reading of residuals that does not separate variants, Contraction.counts_eq_iff_or, Contraction.mk_direct_lt_staged_or, and refined by degree, Contraction.countsByDegree_eq_iff_or, Contraction.mk_direct_lt_staged_degree_or; (3) Contraction.rigidPub_iff_or, with plain probes Contraction.rigidPub_iff_embed_or, and Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses; for A in B, from which these follow, Programme.expansionClass_surjective, Programme.expansionClass_eq_iff, Programme.expansionClass_injectiveAt_iff, Contraction.counts_eq_iff, Contraction.countsByDegree_eq_iff, on resolvents Contraction.countsAgree_iff_injective, Programme.rigidPub_iff and Programme.rigidPub_iff_embed; at main e8beedce; by hand: the general case, with clauses with groups, proof in the paper
 - Lean: [`Contraction.comparison_surjective`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L167), [`Contraction.residual_comparison`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L172), [`Programme.hide_union_hide_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L206), [`Contraction.comparison_eq_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L197), [`Contraction.finite_fibre_comparison`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L187), [`Contraction.comparison_injectiveAt_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L212), [`Contraction.counts_eq_iff_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L279), [`Contraction.mk_direct_lt_staged_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L306), [`Contraction.countsByDegree_eq_iff_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L320), [`Contraction.mk_direct_lt_staged_degree_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L352), [`Contraction.rigidPub_iff_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L378), [`Contraction.rigidPub_iff_embed_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L387), [`Programme.rigidPub_of_isTree`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Rigidity.lean#L191), [`Programme.rigidPub_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Rigidity.lean#L274), [`Programme.expansionClass_surjective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Adequacy.lean#L602), [`Programme.expansionClass_eq_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean#L200), [`Programme.expansionClass_injectiveAt_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean#L269), [`Contraction.counts_eq_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Counts.lean#L220), [`Contraction.countsByDegree_eq_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Counts.lean#L319), [`Contraction.countsAgree_iff_injective`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Counts.lean#L250), [`Programme.rigidPub_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Probe.lean#L514), [`Programme.rigidPub_iff_embed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Probe.lean#L524).
 - Cites: [Lemma 3.13](#str-030), [Definition 3.1](#str-018), [Fact 2.6](#str-010), [Lemma A.3](#str-180), [Fact 3.17](#str-034).
 - Cited by: [Example 6.6](#str-106), [Corollary 6.12](#str-112), [Theorem 7.8](#str-400), [Theorem 7.10](#str-143), [Theorem 7.11](#str-144), [Proposition 7.14](#str-147), [Theorem 7.17](#str-150), [Remark A.4](#str-181), [Remark A.5](#str-182), [Corollary A.6](#str-183), [Corollary A.7](#str-184), [Remark A.39](#str-199), [Proposition A.40](#str-200), [Lemma A.55](#str-316).
@@ -3690,9 +3690,9 @@ No finiteness is assumed for (1).
 <a id="str-109"></a>
 
 - Label `thm:weights`; [sections/s6-context.tex:524–553](../sections/s6-context.tex#L524); Section 6.1 (Observations).
-- Proofs: [sections/s6-context.tex:567–580](../sections/s6-context.tex#L567), [sections/app-proofs-context.tex:757–788](../sections/app-proofs-context.tex#L757).
-- Status: partly Lean: for programmes whose clauses carry no groups, for all A and B, (3): the first identity, Contraction.finsum_inv_autCard_symmetricClass_or; the second, coefficient by coefficient at each degree and each labelled list up to variants that keep labels, Contraction.gradedWeightedExecution_union_hide_or, and summed over the degrees, Contraction.weightedExecution_union_hide_or; for A in B, from which these follow, Contraction.finsum_inv_autCard_symmetricClass, Contraction.tsum_inv_autCard_fibre, Contraction.gradedWeightedExecution_union_hide, Contraction.weightedExecution_union_hide and Contraction.tsum_groupoidWeight_fibre; at main 19e8ba59; by hand: (1), (2), and the general case, with clauses with groups, proof in the paper
-- Lean: [`Contraction.finsum_inv_autCard_symmetricClass_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L171), [`Contraction.gradedWeightedExecution_union_hide_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L398), [`Contraction.weightedExecution_union_hide_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L409), [`Contraction.finsum_inv_autCard_symmetricClass`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Adequacy.lean#L510), [`Contraction.tsum_inv_autCard_fibre`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L272), [`Contraction.gradedWeightedExecution_union_hide`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Graded.lean#L117), [`Contraction.weightedExecution_union_hide`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L363), [`Contraction.tsum_groupoidWeight_fibre`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L305).
+- Proofs: [sections/s6-context.tex:575–588](../sections/s6-context.tex#L575), [sections/app-proofs-context.tex:765–796](../sections/app-proofs-context.tex#L765).
+- Status: partly Lean: (1) for Z = Y + W, with Y the skeletal presentation of X_A with its groups, X and W programmes whose clauses carry no groups and W free of A, for every B, coefficient by coefficient at each degree and each labelled list up to variants that keep labels, Contraction.symmetricGradedWeightedExecution_eq_hidden, and summed over the degrees, Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden, through μ((Y + W)_B) = μ((X + W)_{A ∪ B}), Contraction.symmetricGradedWeightedExecution_eq, as in the proof of (3); (3) for programmes whose clauses carry no groups, for all A and B: the first identity, Contraction.finsum_inv_autCard_symmetricClass_or; the second, coefficient by coefficient, Contraction.gradedWeightedExecution_union_hide_or, and summed over the degrees, Contraction.weightedExecution_union_hide_or; for A in B, from which these follow, Contraction.finsum_inv_autCard_symmetricClass, Contraction.tsum_inv_autCard_fibre, Contraction.gradedWeightedExecution_union_hide, Contraction.weightedExecution_union_hide and Contraction.tsum_groupoidWeight_fibre; at main e8beedce; by hand: (1) for other programmes with skeletal presentations, by the orbit-stabiliser theorem, (2), and (3) for programmes with groups, proof in the paper
+- Lean: [`Contraction.symmetricGradedWeightedExecution_eq_hidden`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean#L127), [`Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean#L136), [`Contraction.symmetricGradedWeightedExecution_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean#L78), [`Contraction.finsum_inv_autCard_symmetricClass_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L171), [`Contraction.gradedWeightedExecution_union_hide_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L398), [`Contraction.weightedExecution_union_hide_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean#L409), [`Contraction.finsum_inv_autCard_symmetricClass`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Adequacy.lean#L510), [`Contraction.tsum_inv_autCard_fibre`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L272), [`Contraction.gradedWeightedExecution_union_hide`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Graded.lean#L117), [`Contraction.weightedExecution_union_hide`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L363), [`Contraction.tsum_groupoidWeight_fibre`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L305).
 - Cites: [Lemma A.10](#str-185), [Lemma 3.24](#str-041), [Lemma A.11](#str-401), [Definition 3.23](#str-040), [Lemma 3.20](#str-037), [Lemma 3.13](#str-030).
 - Cites sections: `context:app-weights`.
 - Cited by: [Proposition 6.10](#str-110), [Corollary 6.12](#str-112), [Theorem 6.20](#str-120), [Corollary 6.35](#str-130), [Theorem 6.41](#str-268), [Corollary A.12](#str-186), [Example A.34](#str-194), [Lemma B.3](#str-213).
@@ -3733,8 +3733,8 @@ Neither rigidity nor finiteness is assumed.
 
 <a id="str-110"></a>
 
-- Label `prop:weights-forced`; [sections/s6-context.tex:598–610](../sections/s6-context.tex#L598); Section 6.1 (Observations).
-- Proofs: [sections/app-proofs-context.tex:821–843](../sections/app-proofs-context.tex#L821).
+- Label `prop:weights-forced`; [sections/s6-context.tex:606–618](../sections/s6-context.tex#L606); Section 6.1 (Observations).
+- Proofs: [sections/app-proofs-context.tex:829–851](../sections/app-proofs-context.tex#L829).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.9](#str-109), [Example 1.4](#str-004), [Proposition 6.5](#str-105).
 - Fingerprint `9389634f2c9dd6a6`, proofs `731bfebd5ec8ae24`.
@@ -3757,7 +3757,7 @@ for every $m \ge 1$.
 
 <a id="str-111"></a>
 
-- Label `def:tests`; [sections/s6-context.tex:629–646](../sections/s6-context.tex#L629); Section 6.1 (Observations).
+- Label `def:tests`; [sections/s6-context.tex:637–654](../sections/s6-context.tex#L637); Section 6.1 (Observations).
 - Fingerprint `9b6997208153c2e1`.
 
 ```latex
@@ -3783,8 +3783,8 @@ that the roots be the only plain residual, up to variants.
 
 <a id="str-112"></a>
 
-- Label `cor:tests`; [sections/s6-context.tex:654–668](../sections/s6-context.tex#L654); Section 6.1 (Observations).
-- Proofs: [sections/app-proofs-context.tex:847–878](../sections/app-proofs-context.tex#L847).
+- Label `cor:tests`; [sections/s6-context.tex:662–676](../sections/s6-context.tex#L662); Section 6.1 (Observations).
+- Proofs: [sections/app-proofs-context.tex:855–886](../sections/app-proofs-context.tex#L855).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.8](#str-108), [Lemma A.3](#str-180), [Theorem 6.9](#str-109), [Fact 3.17](#str-034).
 - Fingerprint `d3e9e91f21925c1c`, proofs `8a38c5a133898baa`.
@@ -3809,7 +3809,7 @@ finiteness of $\Int_A(X)$ is assumed.
 
 <a id="str-113"></a>
 
-- Label `context:ex-masked`; [sections/s6-context.tex:704–736](../sections/s6-context.tex#L704); Section 6.2 (Weights up to masking).
+- Label `context:ex-masked`; [sections/s6-context.tex:712–744](../sections/s6-context.tex#L712); Section 6.2 (Weights up to masking).
 - Cites sections: `sec:full-weights`.
 - Cited by: [Example 6.23](#str-123).
 - Fingerprint `d0762f2436817b32`.
@@ -3852,7 +3852,7 @@ context separates $X_3$ from $X_1$ (Section~\ref{sec:full-weights}).
 
 <a id="str-114"></a>
 
-- Label `def:masked`; [sections/s6-context.tex:758–769](../sections/s6-context.tex#L758); Section 6.2 (Weights up to masking).
+- Label `def:masked`; [sections/s6-context.tex:766–777](../sections/s6-context.tex#L766); Section 6.2 (Weights up to masking).
 - Fingerprint `9cb388ade52f6fdf`.
 
 ```latex
@@ -3872,8 +3872,8 @@ $w(p) \in \{0, v(p)\}$ for every $p$: $w$ is $v$ with some values deleted.
 
 <a id="str-115"></a>
 
-- Label `thm:masking-linear`; [sections/s6-context.tex:774–790](../sections/s6-context.tex#L774); Section 6.2 (Weights up to masking).
-- Proofs: [sections/s6-context.tex:793–829](../sections/s6-context.tex#L793).
+- Label `thm:masking-linear`; [sections/s6-context.tex:782–798](../sections/s6-context.tex#L782); Section 6.2 (Weights up to masking).
+- Proofs: [sections/s6-context.tex:801–837](../sections/s6-context.tex#L801).
 - Status: by hand, proof in the paper
 - Fingerprint `27c97b88a23b309f`, proofs `e6e1fe7f8f74af9e`.
 
@@ -3899,7 +3899,7 @@ $u, v \colon \Ord \to \Mon$.
 
 <a id="str-116"></a>
 
-- Label `context:def-derivations`; [sections/s6-context.tex:857–877](../sections/s6-context.tex#L857); Section 6.2 (Weights up to masking).
+- Label `context:def-derivations`; [sections/s6-context.tex:865–885](../sections/s6-context.tex#L865); Section 6.2 (Weights up to masking).
 - Fingerprint `1fdf7f15fdf874f7`.
 
 ```latex
@@ -3928,8 +3928,8 @@ for every pattern $p$.
 
 <a id="str-117"></a>
 
-- Label `lem:rerouting`; [sections/s6-context.tex:888–905](../sections/s6-context.tex#L888); Section 6.2 (Weights up to masking).
-- Proofs: [sections/app-proofs-context.tex:902–923](../sections/app-proofs-context.tex#L902).
+- Label `lem:rerouting`; [sections/s6-context.tex:896–913](../sections/s6-context.tex#L896); Section 6.2 (Weights up to masking).
+- Proofs: [sections/app-proofs-context.tex:910–931](../sections/app-proofs-context.tex#L910).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 6.18](#str-118).
 - Fingerprint `e9ea402b97210d63`, proofs `53e35cb873bc5cd2`.
@@ -3957,8 +3957,8 @@ In a derivation system, let $u$ be locally finite.
 
 <a id="str-118"></a>
 
-- Label `thm:masking`; [sections/s6-context.tex:908–918](../sections/s6-context.tex#L908); Section 6.2 (Weights up to masking).
-- Proofs: [sections/app-proofs-context.tex:925–996](../sections/app-proofs-context.tex#L925).
+- Label `thm:masking`; [sections/s6-context.tex:916–926](../sections/s6-context.tex#L916); Section 6.2 (Weights up to masking).
+- Proofs: [sections/app-proofs-context.tex:933–1004](../sections/app-proofs-context.tex#L933).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.17](#str-117).
 - Cited by: [Theorem 6.20](#str-120), [Example 6.24](#str-250).
@@ -3980,7 +3980,7 @@ In a derivation system, let $u$ and $v$ be locally finite.
 
 <a id="str-119"></a>
 
-- Label `context:def-patterns`; [sections/s6-context.tex:1017–1033](../sections/s6-context.tex#L1017); Section 6.3 (Full abstraction for weights).
+- Label `context:def-patterns`; [sections/s6-context.tex:1025–1041](../sections/s6-context.tex#L1025); Section 6.3 (Full abstraction for weights).
 - Fingerprint `9b714b04de645033`.
 
 ```latex
@@ -4005,8 +4005,8 @@ itself. We call $Z$ \emph{locally finite} when $u_Z$ is.
 
 <a id="str-120"></a>
 
-- Label `thm:full-weights`; [sections/s6-context.tex:1057–1072](../sections/s6-context.tex#L1057); Section 6.3 (Full abstraction for weights).
-- Proofs: [sections/app-proofs-context.tex:1133–1211](../sections/app-proofs-context.tex#L1133).
+- Label `thm:full-weights`; [sections/s6-context.tex:1065–1080](../sections/s6-context.tex#L1065); Section 6.3 (Full abstraction for weights).
+- Proofs: [sections/app-proofs-context.tex:1141–1219](../sections/app-proofs-context.tex#L1141).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.20](#str-037), [Lemma A.13](#str-187), [Theorem 6.9](#str-109), [Lemma A.15](#str-255), [Fact 2.4](#str-008), [Theorem 6.18](#str-118).
 - Cited by: [Example 6.23](#str-123), [Example 6.24](#str-250).
@@ -4033,7 +4033,7 @@ each nonempty configuration $K$ of literals not on $H$.
 
 <a id="str-121"></a>
 
-- Label `cor:weights-one-sided`; [sections/s6-context.tex:1110–1117](../sections/s6-context.tex#L1110); Section 6.3 (Full abstraction for weights).
+- Label `cor:weights-one-sided`; [sections/s6-context.tex:1118–1125](../sections/s6-context.tex#L1118); Section 6.3 (Full abstraction for weights).
 - Status: by hand, proof in the paper
 - Cited by: [Corollary 6.53](#str-134).
 - Fingerprint `32371f0d656037e8`.
@@ -4051,7 +4051,7 @@ is needed.
 
 <a id="str-122"></a>
 
-- Label `cor:weights-finite`; [sections/s6-context.tex:1120–1125](../sections/s6-context.tex#L1120); Section 6.3 (Full abstraction for weights).
+- Label `cor:weights-finite`; [sections/s6-context.tex:1128–1133](../sections/s6-context.tex#L1128); Section 6.3 (Full abstraction for weights).
 - Status: by hand, proof in the paper
 - Fingerprint `26590edfcf695d1f`.
 
@@ -4066,7 +4066,7 @@ if and only if $\mu(Z^{\mathrm{v}}) = \mu(V^{\mathrm{v}})$.
 
 <a id="str-123"></a>
 
-- Label `context:ex-one-degree`; [sections/s6-context.tex:1146–1172](../sections/s6-context.tex#L1146); Section 6.3 (Full abstraction for weights).
+- Label `context:ex-one-degree`; [sections/s6-context.tex:1154–1180](../sections/s6-context.tex#L1154); Section 6.3 (Full abstraction for weights).
 - Cites: [Example 6.13](#str-113), [Theorem 6.20](#str-120).
 - Cited by: [Proposition 6.29](#str-254).
 - Fingerprint `8e34779609f4243c`.
@@ -4102,7 +4102,7 @@ $(2, E)$.
 
 <a id="str-250"></a>
 
-- Label `context:ex-chain`; [sections/s6-context.tex:1178–1212](../sections/s6-context.tex#L1178); Section 6.3 (Full abstraction for weights).
+- Label `context:ex-chain`; [sections/s6-context.tex:1186–1220](../sections/s6-context.tex#L1186); Section 6.3 (Full abstraction for weights).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.20](#str-120), [Theorem 6.18](#str-118).
 - Fingerprint `567800d88f61467e`.
@@ -4147,8 +4147,8 @@ Theorem~\ref{thm:full-weights}(1).
 
 <a id="str-124"></a>
 
-- Label `context:prop-sm-weights`; [sections/s6-context.tex:1234–1248](../sections/s6-context.tex#L1234); Section 6.3 (Full abstraction for weights).
-- Proofs: [sections/app-proofs-context.tex:1259–1358](../sections/app-proofs-context.tex#L1259).
+- Label `context:prop-sm-weights`; [sections/s6-context.tex:1242–1256](../sections/s6-context.tex#L1242); Section 6.3 (Full abstraction for weights).
+- Proofs: [sections/app-proofs-context.tex:1267–1366](../sections/app-proofs-context.tex#L1267).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.11](#str-401).
 - Cited by: [Theorem 6.28](#str-253).
@@ -4173,7 +4173,7 @@ In this setting:
 
 <a id="str-251"></a>
 
-- Label `context:def-forced`; [sections/s6-context.tex:1294–1310](../sections/s6-context.tex#L1294); Section 6.3 (Full abstraction for weights).
+- Label `context:def-forced`; [sections/s6-context.tex:1302–1318](../sections/s6-context.tex#L1302); Section 6.3 (Full abstraction for weights).
 - Cited by: [Example A.33](#str-193).
 - Fingerprint `380f5166f444af07`.
 
@@ -4199,8 +4199,8 @@ positions and forced sets are read with $R_Y$.
 
 <a id="str-252"></a>
 
-- Label `context:prop-forced`; [sections/s6-context.tex:1321–1333](../sections/s6-context.tex#L1321); Section 6.3 (Full abstraction for weights).
-- Proofs: [sections/app-proofs-context.tex:1474–1500](../sections/app-proofs-context.tex#L1474).
+- Label `context:prop-forced`; [sections/s6-context.tex:1329–1341](../sections/s6-context.tex#L1329); Section 6.3 (Full abstraction for weights).
+- Proofs: [sections/app-proofs-context.tex:1482–1508](../sections/app-proofs-context.tex#L1482).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.16](#str-256).
 - Cited by: [Theorem 6.28](#str-253).
@@ -4223,8 +4223,8 @@ In this setting, let $W$ be a context for $H$.
 
 <a id="str-253"></a>
 
-- Label `context:thm-sm-weights`; [sections/s6-context.tex:1336–1348](../sections/s6-context.tex#L1336); Section 6.3 (Full abstraction for weights).
-- Proofs: [sections/app-proofs-context.tex:1506–1682](../sections/app-proofs-context.tex#L1506).
+- Label `context:thm-sm-weights`; [sections/s6-context.tex:1344–1356](../sections/s6-context.tex#L1344); Section 6.3 (Full abstraction for weights).
+- Proofs: [sections/app-proofs-context.tex:1514–1690](../sections/app-proofs-context.tex#L1514).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.25](#str-124), [Lemma A.16](#str-256), [Fact 2.4](#str-008), [Proposition 6.27](#str-252), [Lemma A.11](#str-401).
 - Cited by: [Proposition 6.29](#str-254), [Example A.33](#str-193).
@@ -4247,8 +4247,8 @@ In this setting:
 
 <a id="str-254"></a>
 
-- Label `context:prop-sm-limits`; [sections/s6-context.tex:1376–1388](../sections/s6-context.tex#L1376); Section 6.3 (Full abstraction for weights).
-- Proofs: [sections/app-proofs-context.tex:1684–1731](../sections/app-proofs-context.tex#L1684).
+- Label `context:prop-sm-limits`; [sections/s6-context.tex:1384–1396](../sections/s6-context.tex#L1384); Section 6.3 (Full abstraction for weights).
+- Proofs: [sections/app-proofs-context.tex:1692–1739](../sections/app-proofs-context.tex#L1692).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.28](#str-253), [Fact 2.6](#str-010), [Example 6.23](#str-123).
 - Fingerprint `d9928e0e9a8dea71`, proofs `1e5e25b8728c5baf`.
@@ -4271,7 +4271,7 @@ different pairs.
 
 <a id="str-125"></a>
 
-- Label `def:character`; [sections/s6-context.tex:1433–1450](../sections/s6-context.tex#L1433); Section 6.4 (Counts).
+- Label `def:character`; [sections/s6-context.tex:1441–1458](../sections/s6-context.tex#L1441); Section 6.4 (Counts).
 - Cited by: [Lemma 6.31](#str-126), [Corollary 6.35](#str-130), [Lemma A.17](#str-189), [Lemma A.25](#str-280).
 - Fingerprint `ca50df28b0f4dd91`.
 
@@ -4298,8 +4298,8 @@ $X$.
 
 <a id="str-126"></a>
 
-- Label `lem:cosets`; [sections/s6-context.tex:1461–1479](../sections/s6-context.tex#L1461); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:1735–1752](../sections/app-proofs-context.tex#L1735).
+- Label `lem:cosets`; [sections/s6-context.tex:1469–1487](../sections/s6-context.tex#L1469); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:1743–1760](../sections/app-proofs-context.tex#L1743).
 - Status: by hand, proof in the paper
 - Cites: [Definition 6.30](#str-125).
 - Cited by: [Corollary 6.33](#str-128), [Proposition 6.34](#str-129), [Corollary 6.35](#str-130), [Theorem 6.37](#str-132), [Proposition 6.39](#str-267), [Proposition A.9](#str-276), [Lemma A.17](#str-189), [Lemma A.20](#str-257), [Example A.48](#str-291).
@@ -4329,8 +4329,8 @@ $y^{\Aut_{\Rc}(K)}$ its conjugacy class.
 
 <a id="str-127"></a>
 
-- Label `thm:counts-compose`; [sections/s6-context.tex:1538–1552](../sections/s6-context.tex#L1538); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:1843–1967](../sections/app-proofs-context.tex#L1843).
+- Label `thm:counts-compose`; [sections/s6-context.tex:1546–1560](../sections/s6-context.tex#L1546); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:1851–1975](../sections/app-proofs-context.tex#L1851).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.17](#str-189), [Lemma 5.16](#str-100).
 - Cites sections: `sec:polynomial`.
@@ -4357,8 +4357,8 @@ which its holonomy starts.
 
 <a id="str-128"></a>
 
-- Label `cor:factoring`; [sections/s6-context.tex:1602–1623](../sections/s6-context.tex#L1602); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:2468–2504](../sections/app-proofs-context.tex#L2468).
+- Label `cor:factoring`; [sections/s6-context.tex:1610–1631](../sections/s6-context.tex#L1610); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:2476–2512](../sections/app-proofs-context.tex#L2476).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.9](#str-026), [Proposition 3.16](#str-033), [Corollary 5.12](#str-096), [Lemma A.18](#str-190), [Corollary A.19](#str-191), [Lemma 6.31](#str-126).
 - Cited by: [Corollary 6.35](#str-130), [Theorem 6.38](#str-133), [Proposition 6.39](#str-267), [Theorem 6.44](#str-293), [Proposition A.9](#str-276), [Lemma A.28](#str-259), [Example A.34](#str-194), [Corollary A.49](#str-292).
@@ -4391,8 +4391,8 @@ Let $\gamma$ be a completion.
 
 <a id="str-129"></a>
 
-- Label `prop:cycle-types`; [sections/s6-context.tex:1642–1677](../sections/s6-context.tex#L1642); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:2508–2575](../sections/app-proofs-context.tex#L2508).
+- Label `prop:cycle-types`; [sections/s6-context.tex:1650–1685](../sections/s6-context.tex#L1650); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:2516–2583](../sections/app-proofs-context.tex#L2516).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.31](#str-126), [Lemma A.10](#str-185).
 - Cited by: [Remark A.32](#str-192).
@@ -4439,8 +4439,8 @@ where $H_1 := \{1, (1\,2)(3\,4)\}$ and $H_2 := \{1, (1\,3)(2\,4)\}$.
 
 <a id="str-130"></a>
 
-- Label `thm:gassmann`; [sections/s6-context.tex:1692–1712](../sections/s6-context.tex#L1692); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:2579–2612](../sections/app-proofs-context.tex#L2579).
+- Label `thm:gassmann`; [sections/s6-context.tex:1700–1720](../sections/s6-context.tex#L1700); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:2587–2620](../sections/app-proofs-context.tex#L2587).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.20](#str-037), [Lemma A.10](#str-185), [Lemma 6.31](#str-126), [Definition 6.30](#str-125), [Corollary 6.33](#str-128), [Theorem 6.9](#str-109).
 - Cited by: [Example 6.36](#str-131), [Theorem 6.37](#str-132).
@@ -4472,7 +4472,7 @@ $X \simeq^H_\mu X'$ under that of (3).
 
 <a id="str-131"></a>
 
-- Label `ex:sixteen`; [sections/s6-context.tex:1763–1794](../sections/s6-context.tex#L1763); Section 6.4 (Counts).
+- Label `ex:sixteen`; [sections/s6-context.tex:1771–1802](../sections/s6-context.tex#L1771); Section 6.4 (Counts).
 - Cites: [Corollary 6.35](#str-130).
 - Cited by: [Theorem 6.37](#str-132), [Example A.34](#str-194).
 - Fingerprint `8f62914b3848ab4b`.
@@ -4514,8 +4514,8 @@ condition of Corollary~\ref{thm:gassmann}(3) cannot be dropped.
 
 <a id="str-132"></a>
 
-- Label `thm:wheels`; [sections/s6-context.tex:1810–1827](../sections/s6-context.tex#L1810); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:2616–2705](../sections/app-proofs-context.tex#L2616).
+- Label `thm:wheels`; [sections/s6-context.tex:1818–1835](../sections/s6-context.tex#L1818); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:2624–2713](../sections/app-proofs-context.tex#L2624).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 6.35](#str-130), [Example 6.36](#str-131), [Lemma 6.31](#str-126).
 - Cited by: [Theorem 6.38](#str-133), [Theorem 6.48](#str-261).
@@ -4544,8 +4544,8 @@ $X^\rho \simeq^H_\mu X^{\rho'}$ exactly when $|G| = |G'|$.
 
 <a id="str-133"></a>
 
-- Label `thm:full-counts`; [sections/s6-context.tex:1880–1902](../sections/s6-context.tex#L1880); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:3057–3156](../sections/app-proofs-context.tex#L3057).
+- Label `thm:full-counts`; [sections/s6-context.tex:1888–1910](../sections/s6-context.tex#L1888); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:3065–3164](../sections/app-proofs-context.tex#L3065).
 - Status: by hand, proof in the paper
 - Cites: [Corollary A.19](#str-191), [Corollary 4.26](#str-068), [Proposition 3.16](#str-033), [Lemma A.13](#str-187), [Corollary 6.33](#str-128), [Lemma A.18](#str-190), [Lemma A.20](#str-257), [Lemma A.28](#str-259), [Lemma A.27](#str-258), [Theorem 6.37](#str-132).
 - Cited by: [Theorem 6.41](#str-268), [Proposition 6.42](#str-270), [Theorem 6.48](#str-261), [Proposition 6.52](#str-272), [Corollary 6.53](#str-134), [Proposition A.9](#str-276).
@@ -4579,8 +4579,8 @@ are when $X$ and $Y$ are (Corollary~\ref{cor:characters-executions}).
 
 <a id="str-267"></a>
 
-- Label `context:prop-twists`; [sections/s6-context.tex:1986–2001](../sections/s6-context.tex#L1986); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:3188–3316](../sections/app-proofs-context.tex#L3188).
+- Label `context:prop-twists`; [sections/s6-context.tex:1994–2009](../sections/s6-context.tex#L1994); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:3196–3324](../sections/app-proofs-context.tex#L3196).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 6.33](#str-128), [Lemma 3.13](#str-030), [Lemma 6.31](#str-126), [Lemma A.29](#str-269).
 - Cited by: [Proposition 6.40](#str-277), [Theorem 6.41](#str-268), [Theorem 6.44](#str-293), [Question 9.7](#str-177), [Theorem A.47](#str-290).
@@ -4607,8 +4607,8 @@ refined by degree, for either completion $\gamma$.
 
 <a id="str-277"></a>
 
-- Label `context:prop-twist-condition`; [sections/s6-context.tex:2010–2023](../sections/s6-context.tex#L2010); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:3318–3337](../sections/app-proofs-context.tex#L3318).
+- Label `context:prop-twist-condition`; [sections/s6-context.tex:2018–2031](../sections/s6-context.tex#L2018); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:3326–3345](../sections/app-proofs-context.tex#L3326).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.39](#str-267).
 - Fingerprint `adfd2e9d8e0c6a89`, proofs `ee597085c16d358f`.
@@ -4631,8 +4631,8 @@ unit family $\kappa$.
 
 <a id="str-268"></a>
 
-- Label `context:thm-groups-see-more`; [sections/s6-context.tex:2035–2061](../sections/s6-context.tex#L2035); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:3339–3402](../sections/app-proofs-context.tex#L3339).
+- Label `context:thm-groups-see-more`; [sections/s6-context.tex:2043–2069](../sections/s6-context.tex#L2043); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:3347–3410](../sections/app-proofs-context.tex#L3347).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Proposition 6.39](#str-267), [Theorem 6.9](#str-109), [Lemma A.28](#str-259).
 - Cited by: [Example 6.45](#str-295), [Corollary A.49](#str-292).
@@ -4669,8 +4669,8 @@ Let $B$ be a set of symbols and $\gamma$ a completion.
 
 <a id="str-270"></a>
 
-- Label `context:prop-semiregular-part`; [sections/s6-context.tex:2095–2108](../sections/s6-context.tex#L2095); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:3404–3492](../sections/app-proofs-context.tex#L3404).
+- Label `context:prop-semiregular-part`; [sections/s6-context.tex:2103–2116](../sections/s6-context.tex#L2103); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:3412–3500](../sections/app-proofs-context.tex#L3412).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Lemma A.28](#str-259), [Lemma A.20](#str-257), [Lemma A.27](#str-258).
 - Fingerprint `32c55e1dc69f5dcf`, proofs `1af0cfbb11a04cbb`.
@@ -4693,7 +4693,7 @@ semiregular subgroup.
 
 <a id="str-271"></a>
 
-- Label `context:ex-semiregular-part`; [sections/s6-context.tex:2121–2146](../sections/s6-context.tex#L2121); Section 6.4 (Counts).
+- Label `context:ex-semiregular-part`; [sections/s6-context.tex:2129–2154](../sections/s6-context.tex#L2129); Section 6.4 (Counts).
 - Fingerprint `a9308a0d513138db`.
 
 ```latex
@@ -4726,8 +4726,8 @@ and $(V + T)^{\cp}_{\Sym}$ has $1$.
 
 <a id="str-293"></a>
 
-- Label `context:thm-support-twists`; [sections/s6-context.tex:2256–2278](../sections/s6-context.tex#L2256); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:3838–4049](../sections/app-proofs-context.tex#L3838).
+- Label `context:thm-support-twists`; [sections/s6-context.tex:2264–2286](../sections/s6-context.tex#L2264); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:3846–4057](../sections/app-proofs-context.tex#L3846).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.39](#str-267), [Lemma A.30](#str-296), [Lemma A.31](#str-297), [Lemma A.29](#str-269), [Corollary 6.33](#str-128).
 - Cited by: [Theorem 6.46](#str-294).
@@ -4761,7 +4761,7 @@ programme $W$, every set $B$ of symbols and either completion $\gamma$.
 
 <a id="str-295"></a>
 
-- Label `context:ex-support-twist`; [sections/s6-context.tex:2321–2395](../sections/s6-context.tex#L2321); Section 6.4 (Counts).
+- Label `context:ex-support-twist`; [sections/s6-context.tex:2329–2403](../sections/s6-context.tex#L2329); Section 6.4 (Counts).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.41](#str-268).
 - Cites sections: `context:app-groups`, `context:app-abelian-lists`.
@@ -4846,8 +4846,8 @@ requirement. So $\chi_X(h; z) = 12\, ([h \in 0 \times C] +
 
 <a id="str-294"></a>
 
-- Label `context:prop-levels`; [sections/s6-context.tex:2415–2445](../sections/s6-context.tex#L2415); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4051–4271](../sections/app-proofs-context.tex#L4051).
+- Label `context:prop-levels`; [sections/s6-context.tex:2423–2453](../sections/s6-context.tex#L2423); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:4059–4279](../sections/app-proofs-context.tex#L4059).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.44](#str-293).
 - Fingerprint `bdb9478e35cc2866`, proofs `76be6706e72e53ab`.
@@ -4888,7 +4888,7 @@ are levels named in (2), (4) or (5) suffice.
 
 <a id="str-260"></a>
 
-- Label `context:def-linked-closure`; [sections/s6-context.tex:2504–2511](../sections/s6-context.tex#L2504); Section 6.4 (Counts).
+- Label `context:def-linked-closure`; [sections/s6-context.tex:2512–2519](../sections/s6-context.tex#L2512); Section 6.4 (Counts).
 - Fingerprint `50af0f145afedbe3`.
 
 ```latex
@@ -4904,8 +4904,8 @@ solvable, with their residuals, degrees and isomorphisms.
 
 <a id="str-261"></a>
 
-- Label `context:thm-sm-counts`; [sections/s6-context.tex:2522–2552](../sections/s6-context.tex#L2522); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4505–4750](../sections/app-proofs-context.tex#L4505).
+- Label `context:thm-sm-counts`; [sections/s6-context.tex:2530–2560](../sections/s6-context.tex#L2530); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:4513–4758](../sections/app-proofs-context.tex#L4513).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.26](#str-068), [Lemma A.21](#str-263), [Lemma A.20](#str-257), [Lemma A.24](#str-266), [Theorem 6.37](#str-132), [Lemma A.28](#str-259), [Lemma A.22](#str-264), [Lemma A.23](#str-265), [Theorem 6.38](#str-133).
 - Cites sections: `staging:context-requirement`, `context:app-full-counts`.
@@ -4947,7 +4947,7 @@ Let $X$, $Y$, $Z$ and $V$ be as above.
 
 <a id="str-262"></a>
 
-- Label `context:ex-linked-closure`; [sections/s6-context.tex:2577–2593](../sections/s6-context.tex#L2577); Section 6.4 (Counts).
+- Label `context:ex-linked-closure`; [sections/s6-context.tex:2585–2601](../sections/s6-context.tex#L2585); Section 6.4 (Counts).
 - Fingerprint `d42d842b42a69b69`.
 
 ```latex
@@ -4972,8 +4972,8 @@ none.
 
 <a id="str-278"></a>
 
-- Label `context:lem-required-labels`; [sections/s6-context.tex:2615–2625](../sections/s6-context.tex#L2615); Section 6.4 (Counts).
-- Proofs: [sections/s6-context.tex:2628–2641](../sections/s6-context.tex#L2628).
+- Label `context:lem-required-labels`; [sections/s6-context.tex:2623–2633](../sections/s6-context.tex#L2623); Section 6.4 (Counts).
+- Proofs: [sections/s6-context.tex:2636–2649](../sections/s6-context.tex#L2636).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Cited by: [Example 6.51](#str-279), [Lemma A.13](#str-187), [Example A.33](#str-193).
@@ -4994,7 +4994,7 @@ residual, up to variants.
 
 <a id="str-279"></a>
 
-- Label `context:ex-labels-values`; [sections/s6-context.tex:2647–2684](../sections/s6-context.tex#L2647); Section 6.4 (Counts).
+- Label `context:ex-labels-values`; [sections/s6-context.tex:2655–2692](../sections/s6-context.tex#L2655); Section 6.4 (Counts).
 - Cites: [Lemma 6.50](#str-278).
 - Fingerprint `ec4e8177a018075f`.
 
@@ -5040,8 +5040,8 @@ $Z^*$ and $V^*$ together.
 
 <a id="str-272"></a>
 
-- Label `context:prop-narrow`; [sections/s6-context.tex:2703–2718](../sections/s6-context.tex#L2703); Section 6.4 (Counts).
-- Proofs: [sections/app-proofs-context.tex:4752–4828](../sections/app-proofs-context.tex#L4752).
+- Label `context:prop-narrow`; [sections/s6-context.tex:2711–2726](../sections/s6-context.tex#L2711); Section 6.4 (Counts).
+- Proofs: [sections/app-proofs-context.tex:4760–4836](../sections/app-proofs-context.tex#L4760).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Theorem 6.48](#str-261), [Lemma A.24](#str-266).
 - Fingerprint `9610c85b76242bd4`, proofs `759af75024218263`.
@@ -5067,8 +5067,8 @@ Let $X$ and $Y$ be modules with private symbols $H$.
 
 <a id="str-134"></a>
 
-- Label `cor:counts-weights`; [sections/s6-context.tex:2739–2746](../sections/s6-context.tex#L2739); Section 6.5 (Counts and weights together).
-- Proofs: [sections/s6-context.tex:2749–2757](../sections/s6-context.tex#L2749).
+- Label `cor:counts-weights`; [sections/s6-context.tex:2747–2754](../sections/s6-context.tex#L2747); Section 6.5 (Counts and weights together).
+- Proofs: [sections/s6-context.tex:2757–2765](../sections/s6-context.tex#L2757).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.38](#str-133), [Corollary 6.21](#str-121).
 - Fingerprint `1a9bfc3225c30120`, proofs `abea4ab6ce1a5d81`.
@@ -6549,9 +6549,9 @@ completion.
 <a id="str-185"></a>
 
 - Label `lem:orbit-stabiliser`; [sections/app-proofs-context.tex:629–648](../sections/app-proofs-context.tex#L629); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:658–708](../sections/app-proofs-context.tex#L658).
-- Status: partly Lean: for Z the sum of a residual programme and a programme whose clauses carry no groups, both with presented requirements, with J' the indices of the residual programme and A in B, Contraction.finsum_inv_autCard_symmetricClass, Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre, at main 8438f77d; by hand: the last sentence, μ(Z^{J'}_B) = μ(Z_B), and the general statement, including requirements that are not presented, proof in the paper
-- Lean: [`Contraction.finsum_inv_autCard_symmetricClass`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Adequacy.lean#L510), [`Contraction.tsum_inv_autCard_fibre`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L272), [`Contraction.tsum_groupoidWeight_fibre`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L305).
+- Proofs: [sections/app-proofs-context.tex:666–716](../sections/app-proofs-context.tex#L666).
+- Status: partly Lean: for Z = Y + W, with Y the skeletal presentation of X_A with its groups, X and W programmes whose clauses carry no groups, and J' the indices of Y: the first identity, for A in B, Contraction.finsum_inv_autCard_symmetricClass, with Contraction.tsum_inv_autCard_fibre, and for W free of A, Contraction.finsum_inv_autCard_symmetricClass_or; the second, over a fibre of the comparison for A in B, Contraction.tsum_groupoidWeight_fibre; the last sentence, μ(Z^{J'}_B) = μ(Z_B), for W free of A, coefficient by coefficient at each degree and each labelled list up to variants that keep labels, Contraction.symmetricGradedWeightedExecution_eq_hidden, and summed over the degrees, Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden; at main e8beedce; by hand: the general statement, for other programmes and sets of indices, and for Y + W the first identity when A is not in B and W is not free of A, the second when A is not in B, and the last sentence when W is not free of A, proof in the paper
+- Lean: [`Contraction.finsum_inv_autCard_symmetricClass`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Adequacy.lean#L510), [`Contraction.tsum_inv_autCard_fibre`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L272), [`Contraction.finsum_inv_autCard_symmetricClass_or`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L171), [`Contraction.tsum_groupoidWeight_fibre`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Adequacy.lean#L305), [`Contraction.symmetricGradedWeightedExecution_eq_hidden`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean#L127), [`Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean#L136).
 - Cites: [Lemma 3.13](#str-030).
 - Cited by: [Theorem 6.9](#str-109), [Proposition 6.34](#str-129), [Corollary 6.35](#str-130), [Lemma A.15](#str-255).
 - Fingerprint `750041ded0f90094`, proofs `05d12d0f5e59cf45`.
@@ -6581,8 +6581,8 @@ $\Int_B(Z^{J'})$ contained in the class of $\Gamma$. Hence $\mu(Z^{J'}_B) =
 
 <a id="str-401"></a>
 
-- Label `context:lem-merging`; [sections/app-proofs-context.tex:710–728](../sections/app-proofs-context.tex#L710); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:731–753](../sections/app-proofs-context.tex#L731).
+- Label `context:lem-merging`; [sections/app-proofs-context.tex:718–736](../sections/app-proofs-context.tex#L718); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:739–761](../sections/app-proofs-context.tex#L739).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.16](#str-100).
 - Cited by: [Theorem 6.9](#str-109), [Proposition 6.25](#str-124), [Theorem 6.28](#str-253), [Lemma A.15](#str-255).
@@ -6612,8 +6612,8 @@ degree, in $[0, \infty]$,
 
 <a id="str-186"></a>
 
-- Label `cor:weighted-laws`; [sections/app-proofs-context.tex:792–806](../sections/app-proofs-context.tex#L792); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:809–817](../sections/app-proofs-context.tex#L809).
+- Label `cor:weighted-laws`; [sections/app-proofs-context.tex:800–814](../sections/app-proofs-context.tex#L800); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:817–825](../sections/app-proofs-context.tex#L817).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.9](#str-109), [Corollary 4.26](#str-068), [Lemma 3.20](#str-037).
 - Fingerprint `373c9265ae2649f3`, proofs `c789770a9f57366c`.
@@ -6638,8 +6638,8 @@ Let $X$, $Z$ and $V$ be programmes, and $A$, $B$ and $H$ sets of symbols.
 
 <a id="str-187"></a>
 
-- Label `context:lem-labels`; [sections/app-proofs-context.tex:1003–1008](../sections/app-proofs-context.tex#L1003); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:1011–1020](../sections/app-proofs-context.tex#L1011).
+- Label `context:lem-labels`; [sections/app-proofs-context.tex:1011–1016](../sections/app-proofs-context.tex#L1011); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:1019–1028](../sections/app-proofs-context.tex#L1019).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.9](#str-026), [Lemma 6.50](#str-278).
 - Cited by: [Theorem 6.20](#str-120), [Theorem 6.38](#str-133), [Lemma A.15](#str-255).
@@ -6656,8 +6656,8 @@ and degrees.
 
 <a id="str-188"></a>
 
-- Label `context:lem-gluing`; [sections/app-proofs-context.tex:1022–1037](../sections/app-proofs-context.tex#L1022); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:1040–1072](../sections/app-proofs-context.tex#L1040).
+- Label `context:lem-gluing`; [sections/app-proofs-context.tex:1030–1045](../sections/app-proofs-context.tex#L1030); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:1048–1080](../sections/app-proofs-context.tex#L1048).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010), [Lemma 2.8](#str-012), [Fact 2.4](#str-008).
 - Cites sections: `sec:calculus`.
@@ -6684,8 +6684,8 @@ $\Gamma$ is.
 
 <a id="str-255"></a>
 
-- Label `context:lem-sparse`; [sections/app-proofs-context.tex:1086–1099](../sections/app-proofs-context.tex#L1086); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:1102–1131](../sections/app-proofs-context.tex#L1102).
+- Label `context:lem-sparse`; [sections/app-proofs-context.tex:1094–1107](../sections/app-proofs-context.tex#L1094); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:1110–1139](../sections/app-proofs-context.tex#L1110).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.21](#str-263), [Lemma A.13](#str-187), [Lemma 3.20](#str-037), [Lemma A.10](#str-185), [Lemma 3.13](#str-030), [Lemma A.11](#str-401).
 - Cited by: [Theorem 6.20](#str-120).
@@ -6710,8 +6710,8 @@ $v$ of $\Pat$, at their patterns $q_v$.
 
 <a id="str-256"></a>
 
-- Label `context:lem-forced`; [sections/app-proofs-context.tex:1413–1429](../sections/app-proofs-context.tex#L1413); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:1432–1468](../sections/app-proofs-context.tex#L1432).
+- Label `context:lem-forced`; [sections/app-proofs-context.tex:1421–1437](../sections/app-proofs-context.tex#L1421); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:1440–1476](../sections/app-proofs-context.tex#L1440).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.6](#str-010).
 - Cited by: [Proposition 6.27](#str-252), [Theorem 6.28](#str-253).
@@ -6739,8 +6739,8 @@ Let $W$ be free of $H$, and $K$ a labelled list of $Z$.
 
 <a id="str-189"></a>
 
-- Label `lem:inertia`; [sections/app-proofs-context.tex:1766–1778](../sections/app-proofs-context.tex#L1766); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:1781–1809](../sections/app-proofs-context.tex#L1781).
+- Label `lem:inertia`; [sections/app-proofs-context.tex:1774–1786](../sections/app-proofs-context.tex#L1774); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:1789–1817](../sections/app-proofs-context.tex#L1789).
 - Status: by hand, proof in the paper
 - Cites: [Definition 6.30](#str-125), [Lemma 6.31](#str-126).
 - Cited by: [Theorem 6.32](#str-127).
@@ -6764,8 +6764,8 @@ the sum running over one object $x$ in each class of degree $n$.
 
 <a id="str-190"></a>
 
-- Label `lem:character-invariance`; [sections/app-proofs-context.tex:1813–1822](../sections/app-proofs-context.tex#L1813); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:1825–1839](../sections/app-proofs-context.tex#L1825).
+- Label `lem:character-invariance`; [sections/app-proofs-context.tex:1821–1830](../sections/app-proofs-context.tex#L1821); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:1833–1847](../sections/app-proofs-context.tex#L1833).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.19](#str-036).
 - Cited by: [Corollary 6.33](#str-128), [Theorem 6.38](#str-133), [Corollary A.19](#str-191).
@@ -6786,8 +6786,8 @@ degree.
 
 <a id="str-191"></a>
 
-- Label `cor:characters-executions`; [sections/app-proofs-context.tex:1972–1989](../sections/app-proofs-context.tex#L1972); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:1992–2008](../sections/app-proofs-context.tex#L1992).
+- Label `cor:characters-executions`; [sections/app-proofs-context.tex:1980–1997](../sections/app-proofs-context.tex#L1980); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2000–2016](../sections/app-proofs-context.tex#L2000).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.14](#str-031), [Lemma 3.13](#str-030), [Theorem 6.32](#str-127), [Theorem 5.11](#str-095), [Lemma A.18](#str-190), [Corollary 5.12](#str-096).
 - Cited by: [Corollary 6.33](#str-128), [Theorem 6.38](#str-133), [Proposition A.9](#str-276), [Lemma A.20](#str-257).
@@ -6816,8 +6816,8 @@ $\selr = \selr_{\cp}$.
 
 <a id="str-257"></a>
 
-- Label `context:lem-linked`; [sections/app-proofs-context.tex:2013–2033](../sections/app-proofs-context.tex#L2013); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2036–2061](../sections/app-proofs-context.tex#L2036).
+- Label `context:lem-linked`; [sections/app-proofs-context.tex:2021–2041](../sections/app-proofs-context.tex#L2021); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2044–2069](../sections/app-proofs-context.tex#L2044).
 - Status: by hand, proof in the paper
 - Cites: [Corollary A.19](#str-191), [Lemma 6.31](#str-126).
 - Cited by: [Theorem 6.38](#str-133), [Proposition 6.42](#str-270), [Theorem 6.48](#str-261), [Lemma A.28](#str-259).
@@ -6849,8 +6849,8 @@ $\Sym$ these sets are the sets of literal positions.
 
 <a id="str-263"></a>
 
-- Label `context:lem-closure`; [sections/app-proofs-context.tex:2093–2115](../sections/app-proofs-context.tex#L2093); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2118–2175](../sections/app-proofs-context.tex#L2118).
+- Label `context:lem-closure`; [sections/app-proofs-context.tex:2101–2123](../sections/app-proofs-context.tex#L2101); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2126–2183](../sections/app-proofs-context.tex#L2126).
 - Status: by hand, proof in the paper
 - Cites: [Fact 2.4](#str-008), [Proposition 3.16](#str-033).
 - Cited by: [Theorem 6.48](#str-261), [Lemma A.15](#str-255).
@@ -6884,8 +6884,8 @@ two occurrences of instances of $Z^*$.
 
 <a id="str-264"></a>
 
-- Label `context:lem-closed-sets`; [sections/app-proofs-context.tex:2185–2196](../sections/app-proofs-context.tex#L2185); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2199–2217](../sections/app-proofs-context.tex#L2199).
+- Label `context:lem-closed-sets`; [sections/app-proofs-context.tex:2193–2204](../sections/app-proofs-context.tex#L2193); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2207–2225](../sections/app-proofs-context.tex#L2207).
 - Status: by hand, proof in the paper
 - Cites: [Definition 2.5](#str-009).
 - Cited by: [Theorem 6.48](#str-261).
@@ -6908,8 +6908,8 @@ Let $K$ be a list.
 
 <a id="str-265"></a>
 
-- Label `context:lem-averaging`; [sections/app-proofs-context.tex:2219–2231](../sections/app-proofs-context.tex#L2219); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2234–2239](../sections/app-proofs-context.tex#L2234).
+- Label `context:lem-averaging`; [sections/app-proofs-context.tex:2227–2239](../sections/app-proofs-context.tex#L2227); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2242–2247](../sections/app-proofs-context.tex#L2242).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 6.48](#str-261).
 - Fingerprint `2f8fabe60a9953ec`, proofs `c5048fffa9dff695`.
@@ -6932,8 +6932,8 @@ $S$ are determined by those at $C$.
 
 <a id="str-266"></a>
 
-- Label `context:lem-requirements-seen`; [sections/app-proofs-context.tex:2241–2246](../sections/app-proofs-context.tex#L2241); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2249–2259](../sections/app-proofs-context.tex#L2249).
+- Label `context:lem-requirements-seen`; [sections/app-proofs-context.tex:2249–2254](../sections/app-proofs-context.tex#L2249); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2257–2267](../sections/app-proofs-context.tex#L2257).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 6.48](#str-261), [Proposition 6.52](#str-272).
 - Fingerprint `fa32b842852c6f03`, proofs `a7c554dbcde22a7f`.
@@ -6949,8 +6949,8 @@ $[\lambda]$, and $(Y + [\lambda])_{\Sym}$ has one at least.
 
 <a id="str-280"></a>
 
-- Label `context:lem-shapes`; [sections/app-proofs-context.tex:2276–2301](../sections/app-proofs-context.tex#L2276); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2304–2342](../sections/app-proofs-context.tex#L2304).
+- Label `context:lem-shapes`; [sections/app-proofs-context.tex:2284–2309](../sections/app-proofs-context.tex#L2284); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2312–2350](../sections/app-proofs-context.tex#L2312).
 - Status: by hand, proof in the paper
 - Cites: [Definition 5.10](#str-094), [Theorem 5.11](#str-095), [Lemma 3.13](#str-030), [Definition 5.4](#str-088), [Definition 6.30](#str-125).
 - Cited by: [Lemma A.46](#str-289).
@@ -6987,8 +6987,8 @@ $\phi(v_i) = v_{i+1}$.
 
 <a id="str-283"></a>
 
-- Label `context:lem-block-contexts`; [sections/app-proofs-context.tex:2375–2386](../sections/app-proofs-context.tex#L2375); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2389–2437](../sections/app-proofs-context.tex#L2389).
+- Label `context:lem-block-contexts`; [sections/app-proofs-context.tex:2383–2394](../sections/app-proofs-context.tex#L2383); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2397–2445](../sections/app-proofs-context.tex#L2397).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.11](#str-095).
 - Cited by: [Lemma A.46](#str-289).
@@ -7011,8 +7011,8 @@ finite.
 
 <a id="str-258"></a>
 
-- Label `context:lem-contracted`; [sections/app-proofs-context.tex:2767–2791](../sections/app-proofs-context.tex#L2767); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2794–2850](../sections/app-proofs-context.tex#L2794).
+- Label `context:lem-contracted`; [sections/app-proofs-context.tex:2775–2799](../sections/app-proofs-context.tex#L2775); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2802–2858](../sections/app-proofs-context.tex#L2802).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 6.38](#str-133), [Proposition 6.42](#str-270).
 - Fingerprint `e514560c3c9bfbf5`, proofs `16292a1715661a8b`.
@@ -7047,8 +7047,8 @@ with a representative $\hat y$,
 
 <a id="str-259"></a>
 
-- Label `context:lem-readings`; [sections/app-proofs-context.tex:2915–2942](../sections/app-proofs-context.tex#L2915); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:2945–3055](../sections/app-proofs-context.tex#L2945).
+- Label `context:lem-readings`; [sections/app-proofs-context.tex:2923–2950](../sections/app-proofs-context.tex#L2923); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:2953–3063](../sections/app-proofs-context.tex#L2953).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 6.33](#str-128), [Lemma A.20](#str-257).
 - Cited by: [Theorem 6.38](#str-133), [Theorem 6.41](#str-268), [Proposition 6.42](#str-270), [Theorem 6.48](#str-261), [Corollary A.49](#str-292).
@@ -7087,8 +7087,8 @@ of $U$ at the sets of literal positions in degrees less than $n$.
 
 <a id="str-269"></a>
 
-- Label `context:lem-orbit-lengths`; [sections/app-proofs-context.tex:3163–3173](../sections/app-proofs-context.tex#L3163); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3176–3186](../sections/app-proofs-context.tex#L3176).
+- Label `context:lem-orbit-lengths`; [sections/app-proofs-context.tex:3171–3181](../sections/app-proofs-context.tex#L3171); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3184–3194](../sections/app-proofs-context.tex#L3184).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition 6.39](#str-267), [Theorem 6.44](#str-293), [Lemma A.30](#str-296).
 - Fingerprint `f62fc7ad4846ee20`, proofs `e2c2249d61be67d5`.
@@ -7109,8 +7109,8 @@ $k_e$ prime to $e$.
 
 <a id="str-296"></a>
 
-- Label `context:lem-cover-contexts`; [sections/app-proofs-context.tex:3597–3630](../sections/app-proofs-context.tex#L3597); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3633–3745](../sections/app-proofs-context.tex#L3633).
+- Label `context:lem-cover-contexts`; [sections/app-proofs-context.tex:3605–3638](../sections/app-proofs-context.tex#L3605); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3641–3753](../sections/app-proofs-context.tex#L3641).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.29](#str-269).
 - Cited by: [Theorem 6.44](#str-293), [Lemma A.31](#str-297).
@@ -7155,8 +7155,8 @@ target.
 
 <a id="str-297"></a>
 
-- Label `context:lem-unit-sums`; [sections/app-proofs-context.tex:3747–3788](../sections/app-proofs-context.tex#L3747); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:3791–3836](../sections/app-proofs-context.tex#L3791).
+- Label `context:lem-unit-sums`; [sections/app-proofs-context.tex:3755–3796](../sections/app-proofs-context.tex#L3755); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:3799–3844](../sections/app-proofs-context.tex#L3799).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.30](#str-296).
 - Cited by: [Theorem 6.44](#str-293).
@@ -7209,7 +7209,7 @@ holonomies of the cycles of length $l$ of $y$.
 
 <a id="str-192"></a>
 
-- Label `rem:terms`; [sections/app-proofs-context.tex:4833–4851](../sections/app-proofs-context.tex#L4833); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `rem:terms`; [sections/app-proofs-context.tex:4841–4859](../sections/app-proofs-context.tex#L4841); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 6.34](#str-129).
 - Fingerprint `49c3949abd3bc2b6`.
@@ -7238,8 +7238,8 @@ or not.
 
 <a id="str-193"></a>
 
-- Label `ex:invisible-label`; [sections/app-proofs-context.tex:4854–4885](../sections/app-proofs-context.tex#L4854); Section A.5 (Proofs for Section~\ref{sec:context}).
-- Proofs: [sections/app-proofs-context.tex:4887–4917](../sections/app-proofs-context.tex#L4887).
+- Label `ex:invisible-label`; [sections/app-proofs-context.tex:4862–4893](../sections/app-proofs-context.tex#L4862); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Proofs: [sections/app-proofs-context.tex:4895–4925](../sections/app-proofs-context.tex#L4895).
 - Cites: [Lemma 3.24](#str-041), [Definition 6.26](#str-251), [Theorem 6.28](#str-253), [Corollary 4.26](#str-068), [Lemma 3.20](#str-037), [Lemma 6.50](#str-278).
 - Fingerprint `91d0ef63282dc58c`, proofs `56f1fe655fd6c4f7`.
 
@@ -7280,7 +7280,7 @@ Theorem~\ref{context:thm-sm-weights}(1) gives the conclusion at once.
 
 <a id="str-194"></a>
 
-- Label `ex:redistributed-weights`; [sections/app-proofs-context.tex:4919–4933](../sections/app-proofs-context.tex#L4919); Section A.5 (Proofs for Section~\ref{sec:context}).
+- Label `ex:redistributed-weights`; [sections/app-proofs-context.tex:4927–4941](../sections/app-proofs-context.tex#L4927); Section A.5 (Proofs for Section~\ref{sec:context}).
 - Cites: [Theorem 6.9](#str-109), [Corollary 6.33](#str-128), [Example 6.36](#str-131).
 - Fingerprint `c29978c84f477c41`.
 

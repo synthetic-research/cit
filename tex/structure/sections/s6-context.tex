@@ -434,7 +434,7 @@ No finiteness is assumed for (1).
 % Programme.expansionClass_injectiveAt_iff, Contraction.counts_eq_iff,
 % Contraction.countsByDegree_eq_iff, on resolvents
 % Contraction.countsAgree_iff_injective, Programme.rigidPub_iff and
-% Programme.rigidPub_iff_embed; at main 19e8ba59; by hand: the general case, with
+% Programme.rigidPub_iff_embed; at main e8beedce; by hand: the general case, with
 % clauses with groups, proof in the paper
 
 The proof (Appendix~\ref{context:app-forgetting}) rests on one
@@ -551,18 +551,26 @@ symbols.
 \end{enumerate}
 Neither rigidity nor finiteness is assumed.
 \end{theorem}
-% status: partly Lean: for programmes whose clauses carry no groups, for all
-% A and B, (3): the first identity,
-% Contraction.finsum_inv_autCard_symmetricClass_or; the second, coefficient
-% by coefficient at each degree and each labelled list up to variants that
-% keep labels, Contraction.gradedWeightedExecution_union_hide_or, and summed
-% over the degrees, Contraction.weightedExecution_union_hide_or; for A in B,
-% from which these follow, Contraction.finsum_inv_autCard_symmetricClass,
+% status: partly Lean: (1) for Z = Y + W, with Y the skeletal presentation of
+% X_A with its groups, X and W programmes whose clauses carry no groups and W
+% free of A, for every B, coefficient by coefficient at each degree and each
+% labelled list up to variants that keep labels,
+% Contraction.symmetricGradedWeightedExecution_eq_hidden, and summed over the
+% degrees, Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden,
+% through μ((Y + W)_B) = μ((X + W)_{A ∪ B}),
+% Contraction.symmetricGradedWeightedExecution_eq, as in the proof of (3);
+% (3) for programmes whose clauses carry no groups, for all A and B: the
+% first identity, Contraction.finsum_inv_autCard_symmetricClass_or; the
+% second, coefficient by coefficient,
+% Contraction.gradedWeightedExecution_union_hide_or, and summed over the
+% degrees, Contraction.weightedExecution_union_hide_or; for A in B, from
+% which these follow, Contraction.finsum_inv_autCard_symmetricClass,
 % Contraction.tsum_inv_autCard_fibre,
 % Contraction.gradedWeightedExecution_union_hide,
 % Contraction.weightedExecution_union_hide and
-% Contraction.tsum_groupoidWeight_fibre; at main 19e8ba59; by hand: (1), (2), and
-% the general case, with clauses with groups, proof in the paper
+% Contraction.tsum_groupoidWeight_fibre; at main e8beedce; by hand: (1) for
+% other programmes with skeletal presentations, by the orbit-stabiliser
+% theorem, (2), and (3) for programmes with groups, proof in the paper
 
 \begin{proof}
 (1) is Lemma~\ref{lem:orbit-stabiliser} with $J'$ all indices. In (3), the
