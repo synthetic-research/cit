@@ -674,64 +674,27 @@ $\rigex$ hold, the staged execution never has more. The same reattachments
 decide the counts when the groups of the residual programme are forgotten
 (\compI, Theorem~``Forgetting the groups'', \emph{Counts}).
 
-% ---------------------------------------------------------------------------
-\section{Rigidity and the finite case}\label{sec:rigidity}
-% ---------------------------------------------------------------------------
-
-\begin{proposition}[Rigidity from finiteness]\label{prop:rig-finite}
-Let both stages be under structural maximality on $A$. Then \cond{rigid}
-holds in each of the following cases:
-\begin{enumerate}
-\item $P_A$ has finitely many classes;
-\item $(Q + P)_A$ has finitely many classes, and \cond{keeps partners} and
-  \cond{finds partners} hold.
-\end{enumerate}
-\end{proposition}
-% status: Lean Staging.Rigid.of_finiteClasses,
-% Staging.Rigid.of_finiteClasses_direct_maximal, Staging.Rigid.of_isTree,
-% Staging.isTree_of_isTree_expand, at main 8438f77d
-
-\begin{proof}
-(1) By \compI, Fact~``Covers'', every interaction in $\Int_A(P)$ is a tree,
-and \compI, Lemma~``Rigidity'', applies to each $\delta_\kappa$. (2) If
-$r_\kappa$ is the clause of an instance of an accepted interaction
-$\varepsilon$, then $\Expand(\varepsilon)$ lies in $\Int_A(Q + P)$ by
-Lemma~\ref{lem:expansion}, hence is a tree by \compI, Fact~``Covers''; the
-copy of $\delta_\kappa$ in it is a connected part of a tree, hence a tree,
-and \compI, Lemma~``Rigidity'', applies.
-\end{proof}
-
-Lean proves both cases, the first for any completion of either stage
-(\leanref{F41}).
-
-\begin{corollary}[The finite case]\label{cor:finite}
-Let both stages be under structural maximality on $A$, and assume
-\cond{separated}, \cond{keeps partners} and \cond{finds partners}.
-If $P_A$ or $(Q + P)_A$ has finitely many classes, then
-$\#(\Dir) = \#(\St)$.
-\end{corollary}
-% status: Lean Staging.sameCounts_maximal_of_finiteClasses,
-% Staging.exists_bijective_with_maximal_of_finiteClasses, at main 8438f77d
-
-\begin{proof}
-Proposition~\ref{prop:rig-finite} gives \cond{rigid}, and
-\compI, Corollary~``Plain staging under structural maximality''(3) applies.
-\end{proof}
-
-Finite means finitely many classes (\compI, Section~``What contexts
-see''), and the
-finiteness may be that of $P_A$, of the direct execution or of the staged
-one: under \cond{separated}, \cond{keeps partners} and \cond{finds
-partners} the staged execution is finite exactly when the direct one is,
-since $\pz \Expand$ is onto with finite fibres
-(Proposition~\ref{prop:split}(1) and~(2)), and when either is, expansion is a
-bijection. So witness symmetry needs infinitely many classes on both
-sides. Lean proves the corollary as a
-bijection $\St(C) \to \Dir(C)$ for every configuration $C$, and these two
-facts (\leanref{F42}).
+\paragraph{The finite case.}
+Finiteness gives \cond{rigid}, and with it the counts. By
+\compI, Proposition~``Rigidity from finiteness'', \cond{rigid} holds when
+$P_A$ has finitely many classes, or when $(Q + P)_A$ has and \cond{keeps
+partners} and \cond{finds partners} hold; so, under the three conditions
+on partners, $\#(\Dir) = \#(\St)$ in either case (\compI,
+Corollary~``Plain staging under structural maximality'', \emph{The finite
+case}). Finite means finitely many classes
+(\compI, Section~``What contexts see''), and the finiteness may be that of
+$P_A$, of the direct execution or of the staged one: under
+\cond{separated}, \cond{keeps partners} and \cond{finds partners} the
+staged execution is finite exactly when the direct one is, since
+$\pz \Expand$ is onto with finite fibres
+(Proposition~\ref{prop:split}(1) and~(2)), and when either is, expansion
+is a bijection. So witness symmetry needs infinitely many classes on both
+sides. Lean proves these two facts (\leanref{F42}).
 % status: Lean Staging.finiteClasses_iff_maximal,
 % Staging.bijective_of_finiteClasses_maximal, at main 8438f77d
-The tree property is specific to accepted interactions: the plain programme
+The tree property on which \compI, Proposition~``Rigidity from
+finiteness'', rests (\compI, Fact~``Covers'') is specific to accepted
+interactions: the plain programme
 $[\sy a^+, \sy b^+, \sy c^-, \sy c^+, \sy c^+] + [\sy a^-, \sy b^-]$ has no
 class, since its first clause is stuck as in Lemma~\ref{lem:stuck}, and its
 second clause has required literals whose only partners lie in the first;
@@ -840,8 +803,9 @@ holds up to presentation,
 \begin{proof}
 For $P$ without variables \cond{keeps each partner} holds, so
 Proposition~\ref{prop:instantiation} gives \cond{keeps partners} and
-\cond{finds partners}; \compI, Corollary~``Plain staging under structural maximality''(1) gives the sets,
-and Corollary~\ref{cor:finite} the counts. For the triple, both stagings
+\cond{finds partners}; \compI, Corollary~``Plain staging under structural
+maximality'', gives the sets, by~(1), and the counts, by \emph{The finite
+case}. For the triple, both stagings
 have the direct execution $(P + Q + R)_A$, so both staged executions have
 its counts.
 \end{proof}
@@ -938,12 +902,13 @@ while the direct execution counts their $\Aut(b)$-orbits
 (Proposition~\ref{prop:split}(2)), whose number Burnside's lemma gives; the
 two agree when $\Aut(b)$ acts trivially on the attachments that occur;
 in \compI, Example~``Witness symmetry'', $|\St([\sy a, \sy d])| = 2$ and
-$|\Dir([\sy a, \sy d])| = 1$. By
-Corollary~\ref{cor:finite}, witness symmetry cannot occur when $P_A$ or the
-direct execution has finitely many classes, nor when the staged execution
-has, since under \cond{separated}, \cond{keeps partners} and \cond{finds
-partners} it is finite exactly when the direct one is
-(Section~\ref{sec:rigidity}). Under staging by symbols
+$|\Dir([\sy a, \sy d])| = 1$. By \compI, Corollary~``Plain staging under
+structural maximality'', \emph{The finite case}, witness symmetry cannot
+occur when $P_A$ or the direct execution has finitely many classes, nor
+when the staged execution has, since under \cond{separated}, \cond{keeps
+partners} and \cond{finds partners} it is finite exactly when the direct
+one is (Section~\ref{sec:fibres}, paragraph \emph{The finite case}). Under
+staging by symbols
 (Proposition~\ref{prop:symbols}), competition cannot occur, since each
 literal has one symbol, and a failure on sets is a failure of
 \cond{keeps partners in plain residuals}: a literal $\ell$ on $B$ at an
@@ -1088,7 +1053,8 @@ two; locatedness gives \cond{keeps each partner}, hence
 \cond{keeps partners}; the three properties give normalisation, hence
 \cond{in pieces}, and so \cond{finds partners} by
 Proposition~\ref{prop:instantiation}; and finitely many classes of the
-sum give \cond{rigid} (Proposition~\ref{prop:rig-finite}). The
+sum give \cond{rigid} (\compI, Proposition~``Rigidity from finiteness'').
+The
 instantiation example has at most one partner for each literal and still
 fails, because it is not located.
 \end{remark}
