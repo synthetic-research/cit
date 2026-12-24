@@ -31,8 +31,8 @@ properties.
   `(R ⊸ I, X, U)`, Paper III's `A* = (R*, X, U)` with `R*` read as `R ⊸ I`
   (`intervalHom_parUnit_points`, `intervalHom_parUnit_tests`); `⊥` is dualising when the unit
   of `C` is (`IntervalMonoidal.isDualising_parUnit`), and `IntervalMonoidal.starAutonomous`.
-* The inclusion `ι` is strict monoidal and braided (`IntervalMonoidal.ιOfLEMonoidal`,
-  `IntervalMonoidal.ιOfLEBraided`).
+* The inclusion `ι` is strict monoidal and braided (`IntervalMonoidal.inclusionMonoidal`,
+  `IntervalMonoidal.inclusionBraided`).
 * **Theorem 4.11(3)**: `intervalStarAutonomy`.
 
 It uses the interval tensor and unit of `TranscendentalSyntaxMathlib.Types.Tensor`, the closing
@@ -564,7 +564,7 @@ variable {P P' : ObjectProperty (SlackType q)} [IsIntervalMonoidal P] [IsInterva
   (h : P ≤ P')
 
 /-- The inclusion carries the monoidal structure with identities. -/
-def ιOfLECoreMonoidal : (ObjectProperty.ιOfLE h).CoreMonoidal where
+def inclusionCoreMonoidal : (ObjectProperty.ιOfLE h).CoreMonoidal where
   εIso := Iso.refl _
   μIso _ _ := Iso.refl _
   μIso_hom_natural_left _ _ := Strict.natural _
@@ -575,16 +575,16 @@ def ιOfLECoreMonoidal : (ObjectProperty.ιOfLE h).CoreMonoidal where
 
 /-- **The inclusion is strict monoidal** (Theorem 4.11(3)), such as `ι` from tight types to
 interval types. -/
-instance ιOfLEMonoidal : (ObjectProperty.ιOfLE h).Monoidal :=
-  (ιOfLECoreMonoidal h).toMonoidal
+instance inclusionMonoidal : (ObjectProperty.ιOfLE h).Monoidal :=
+  (inclusionCoreMonoidal h).toMonoidal
 
-@[simp] theorem ιOfLE_μ (A B : P.FullSubcategory) :
+@[simp] theorem inclusion_μ (A B : P.FullSubcategory) :
     Functor.LaxMonoidal.μ (ObjectProperty.ιOfLE h) A B = 𝟙 _ := rfl
 
-@[simp] theorem ιOfLE_ε : Functor.LaxMonoidal.ε (ObjectProperty.ιOfLE h) = 𝟙 _ := rfl
+@[simp] theorem inclusion_ε : Functor.LaxMonoidal.ε (ObjectProperty.ιOfLE h) = 𝟙 _ := rfl
 
 /-- The inclusion is braided. -/
-instance ιOfLEBraided [BraidedCategory C] : (ObjectProperty.ιOfLE h).Braided :=
+instance inclusionBraided [BraidedCategory C] : (ObjectProperty.ιOfLE h).Braided :=
   { (inferInstance : (ObjectProperty.ιOfLE h).Monoidal) with
     braided := fun _ _ => (Category.id_comp _).trans (Category.comp_id _).symm }
 
