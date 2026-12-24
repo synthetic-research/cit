@@ -633,7 +633,7 @@ Throughout, programmes are plain and executed under completeness, and series are
     - ! sends maps of types to maps of types;
     - dereliction, digging, weakening, duplication and the monoidal maps are maps of types.
   - **Conclusion.** For every type A on (R, φ) with the point predicate U, the points of !A are exactly the packings (Section 4.3) of the points of A that satisfy U.
-- **III Thm 7.35 (LOG-111), no lift characterises MELL or its intuitionistic fragment.** [checked]
+- **III Thm 7.37 (LOG-111), no lift characterises MELL or its intuitionistic fragment.** [checked]
   1. **Every condition on types.** Fix a condition on types (none, closed sides, or determined by each side), a lift, and a q that accepts some scalar.
      - Every scalar that q accepts is a point of the type of ⊢ ?α under every interpretation, although ⊢ ?α has no proof in MELL.
      - With the nullary mix rule read as a scalar m_0, every proof of ⊢ ?α has the series m_0.
