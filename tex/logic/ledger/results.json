@@ -195,8 +195,8 @@
    "end_line": 321,
    "section": "2.2",
    "section_title": "Series at one",
-   "status_class": "partly Lean",
-   "status": "partly Lean: at 1, (X1) Contraction.AtOne.Programme.Presents.execution_eq, (X2) Contraction.AtOne.Series.execution_empty and Contraction.AtOne.Series.execution_staging, and (X3) Contraction.AtOne.Series.execution_independent; for the sorted series at 1, (X2) and (X3) as rules of Contraction.Logic.ExecutionRules, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: in (X1), that execution commutes with taking values at 1, proof in the paper; the graded rules are cited from [II]: Correspondence, Presentation invariance, Staging under completeness and Independent parts",
+   "status_class": "Lean",
+   "status": "Lean: at 1, (X1) Contraction.AtOne.Programme.Presents.execution_eq, (X2) Contraction.AtOne.Series.execution_empty and Contraction.AtOne.Series.execution_staging, and (X3) Contraction.AtOne.Series.execution_independent; for the sorted series at 1, (X2) and (X3) as rules of Contraction.Logic.ExecutionRules, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; graded, the rules of [II], (X1) Contraction.Family.hide_programme with Contraction.Family.coeff_hide_programme_eq_finsum and Contraction.Family.weightedExecution_eq_of_programme_eq, (X2) Contraction.hide_empty and Contraction.hide_hide_add, and (X3) Contraction.hide_union_add, at main 0e8f3800; and in (X1), that execution commutes with taking values at 1, Contraction.AtOne.Series.valueAtOne_hide with Contraction.AtOne.coeff_hide_nonneg, at main a8b8a407",
    "lean": [
     {
      "name": "Contraction.AtOne.Programme.Presents.execution_eq",
@@ -227,6 +227,46 @@
      "name": "Contraction.AtOne.SortedSeries.executionRules",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean",
      "line": 728
+    },
+    {
+     "name": "Contraction.Family.hide_programme",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean",
+     "line": 63
+    },
+    {
+     "name": "Contraction.Family.coeff_hide_programme_eq_finsum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Translation/Execution.lean",
+     "line": 222
+    },
+    {
+     "name": "Contraction.Family.weightedExecution_eq_of_programme_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean",
+     "line": 69
+    },
+    {
+     "name": "Contraction.hide_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
+     "line": 130
+    },
+    {
+     "name": "Contraction.hide_hide_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
+     "line": 115
+    },
+    {
+     "name": "Contraction.hide_union_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
+     "line": 148
+    },
+    {
+     "name": "Contraction.AtOne.Series.valueAtOne_hide",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/Values.lean",
+     "line": 234
+    },
+    {
+     "name": "Contraction.AtOne.coeff_hide_nonneg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/Values.lean",
+     "line": 210
     }
    ],
    "proofs": [
@@ -270,8 +310,8 @@
    "title": "Interfaces and the category $\\Prog$",
    "label": "def:prog",
    "file": "sections/s2-interfaces.tex",
-   "line": 369,
-   "end_line": 390,
+   "line": 372,
+   "end_line": 393,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -294,13 +334,53 @@
    "title": "A compact closed category",
    "label": "thm:prog",
    "file": "sections/s2-interfaces.tex",
-   "line": 401,
-   "end_line": 409,
+   "line": 404,
+   "end_line": 412,
    "section": "2.3",
    "section_title": "Interfaces and composition",
-   "status_class": "partly Lean",
-   "status": "partly Lean: for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, in place of the series at 1, the category Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc, Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its symmetric monoidal structure, by Contraction.Logic.Prog.tensorHom_comp_tensorHom, Contraction.Logic.Prog.pentagon_wires, Contraction.Logic.Prog.triangle_wires and Contraction.Logic.Prog.braiding_def; its duals, by Contraction.Logic.Prog.coevaluation_evaluation, Contraction.Logic.Prog.evaluation_coevaluation, Contraction.Logic.Prog.exactPairingDual and Contraction.Logic.Prog.exactPairingOfDual, with cup and cap the wires of the identity, Contraction.Logic.Prog.coevaluation_ofDual_series and Contraction.Logic.Prog.evaluation_ofDual_series; and its scalars, Contraction.Logic.Prog.scalarsMulEquiv, Contraction.Logic.Prog.exists_scalar_relabel, Contraction.Logic.Prog.scalar_comp_series and Contraction.Logic.Prog.id_unit_series; at 1, the steps Composition, Contraction.AtOne.Series.execution_noLiteralOn, Contraction.AtOne.Series.heads_execution and Contraction.AtOne.Series.LiesOn.execution, and Identities, Contraction.AtOne.Series.execution_add_wires and Contraction.AtOne.Series.execution_add_wires_relabel; and that the series at 1 form such a family, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, so that Prog at 1 is compact closed, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2",
+   "status_class": "Lean",
+   "status": "Lean: for the paper's own interfaces, finite sets of symbols of the infinite set Sym with a sign each, the category Contraction.AtOne.InterfaceProg, symmetric monoidal and compact closed, Contraction.AtOne.InterfaceProg.symmetricCategory and Contraction.AtOne.InterfaceProg.rigidCategory, with the tensor product of interfaces, the unit, the duals, the tensor of morphisms as their sum, cup and cap the wires of the identity, and the scalars of Definition def:at-one, which compose by addition, with id_I = 0, Contraction.AtOne.InterfaceProg.compactClosed; its morphisms, the series at 1 that lie on the tensor of R* and S, Contraction.AtOne.InterfaceProg.homEquiv, and its composite, Contraction.AtOne.InterfaceProg.toSym_comp; and its monoidal equivalence with Prog of the sorted series at 1, Contraction.AtOne.InterfaceProg.toCalculusMonoidal and Contraction.AtOne.InterfaceProg.equivalence, at main a8b8a407; built from, for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, in place of the series at 1, the category Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc, Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its symmetric monoidal structure, by Contraction.Logic.Prog.tensorHom_comp_tensorHom, Contraction.Logic.Prog.pentagon_wires, Contraction.Logic.Prog.triangle_wires and Contraction.Logic.Prog.braiding_def; its duals, by Contraction.Logic.Prog.coevaluation_evaluation, Contraction.Logic.Prog.evaluation_coevaluation, Contraction.Logic.Prog.exactPairingDual and Contraction.Logic.Prog.exactPairingOfDual, with cup and cap the wires of the identity, Contraction.Logic.Prog.coevaluation_ofDual_series and Contraction.Logic.Prog.evaluation_ofDual_series; and its scalars, Contraction.Logic.Prog.scalarsMulEquiv, Contraction.Logic.Prog.exists_scalar_relabel, Contraction.Logic.Prog.scalar_comp_series and Contraction.Logic.Prog.id_unit_series; at 1, the steps Composition, Contraction.AtOne.Series.execution_noLiteralOn, Contraction.AtOne.Series.heads_execution and Contraction.AtOne.Series.LiesOn.execution, and Identities, Contraction.AtOne.Series.execution_add_wires and Contraction.AtOne.Series.execution_add_wires_relabel; and that the series at 1 form such a family, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, so that Prog at 1 is compact closed, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2",
    "lean": [
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 215
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.symmetricCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 519
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.rigidCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 546
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.compactClosed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 656
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.homEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 235
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.toSym_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 246
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.toCalculusMonoidal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 514
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.equivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 570
+    },
     {
      "name": "Contraction.Logic.ExecutionRules",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean",
@@ -450,8 +530,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 440,
-     "end_line": 485
+     "line": 458,
+     "end_line": 503
     }
    ],
    "cites": [
@@ -489,8 +569,8 @@
    "title": "Evaluation after coevaluation",
    "label": "rem:dimension",
    "file": "sections/s2-interfaces.tex",
-   "line": 492,
-   "end_line": 527,
+   "line": 510,
+   "end_line": 545,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -520,8 +600,8 @@
    "title": "Executing wires",
    "label": "interfaces:lem-wires",
    "file": "sections/s2-interfaces.tex",
-   "line": 590,
-   "end_line": 603,
+   "line": 608,
+   "end_line": 621,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "by hand",
@@ -555,8 +635,8 @@
    "title": "Why at one, and why signs",
    "label": "rem:why-one",
    "file": "sections/s2-interfaces.tex",
-   "line": 617,
-   "end_line": 628,
+   "line": 635,
+   "end_line": 646,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -579,8 +659,8 @@
    "title": "Execution is a trace",
    "label": "prop:trace",
    "file": "sections/s2-interfaces.tex",
-   "line": 640,
-   "end_line": 663,
+   "line": 658,
+   "end_line": 681,
    "section": "2.4",
    "section_title": "Execution is a trace",
    "status_class": "by hand",
@@ -610,8 +690,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 671,
-     "end_line": 699
+     "line": 689,
+     "end_line": 717
     }
    ],
    "cites": [
@@ -633,8 +713,8 @@
    "title": "Wires under structural maximality",
    "label": "prop:wires",
    "file": "sections/s2-interfaces.tex",
-   "line": 730,
-   "end_line": 759,
+   "line": 748,
+   "end_line": 777,
    "section": "2.5",
    "section_title": "Wires under other requirements",
    "status_class": "none",
@@ -657,8 +737,8 @@
    "title": "Scalars of $\\Prog$",
    "label": "interfaces:lem-scalars",
    "file": "sections/s2-interfaces.tex",
-   "line": 867,
-   "end_line": 893,
+   "line": 885,
+   "end_line": 911,
    "section": "2.6",
    "section_title": "Scalars",
    "status_class": "partly Lean",
@@ -773,8 +853,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 915,
-     "end_line": 929
+     "line": 933,
+     "end_line": 947
     }
    ],
    "cites": [
