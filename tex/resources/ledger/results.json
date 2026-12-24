@@ -831,9 +831,45 @@
    "end_line": 450,
    "section": "3.3",
    "section_title": "The scanner",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: with br as Contraction.Residuals.br, for flows renamed apart along a path and every principal unifier, (1) Contraction.Residuals.branching_depths, for balanced flows of any rank, one flow at a time (Contraction.Residuals.mem_br_step) instead of through the regions; (2) Contraction.Residuals.holes_le_two_pow_card_br; (3) Contraction.Residuals.branching_rank_bound, the rank being the number of distinct variables, with L and L' the nodes of the left and of the right arguments of a list of flows of the path of which every flow of the path is a renaming (one flow for each class, as in the paper), Contraction.Residuals.branching_rank_bound_real (the closed form) and Contraction.Residuals.branching_rank_bound_three (k = 3); at main f3605a4a",
+   "lean": [
+    {
+     "name": "Contraction.Residuals.br",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 141
+    },
+    {
+     "name": "Contraction.Residuals.branching_depths",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 416
+    },
+    {
+     "name": "Contraction.Residuals.mem_br_step",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 309
+    },
+    {
+     "name": "Contraction.Residuals.holes_le_two_pow_card_br",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 471
+    },
+    {
+     "name": "Contraction.Residuals.branching_rank_bound",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 611
+    },
+    {
+     "name": "Contraction.Residuals.branching_rank_bound_real",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 664
+    },
+    {
+     "name": "Contraction.Residuals.branching_rank_bound_three",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 687
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
@@ -862,8 +898,8 @@
    "title": "How fast the rank grows",
    "label": "comp:growth",
    "file": "sections/s3-composition.tex",
-   "line": 461,
-   "end_line": 468,
+   "line": 472,
+   "end_line": 479,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -896,8 +932,8 @@
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 496,
-   "end_line": 507,
+   "line": 507,
+   "end_line": 518,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -947,8 +983,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 523,
-     "end_line": 542
+     "line": 534,
+     "end_line": 553
     }
    ],
    "cites": [
@@ -972,8 +1008,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 581,
-   "end_line": 604,
+   "line": 592,
+   "end_line": 615,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -1005,8 +1041,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 645,
-   "end_line": 657,
+   "line": 656,
+   "end_line": 668,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1015,8 +1051,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 660,
-     "end_line": 673
+     "line": 671,
+     "end_line": 684
     }
    ],
    "cites": [],
@@ -1037,8 +1073,8 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 679,
-   "end_line": 688,
+   "line": 690,
+   "end_line": 699,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1068,8 +1104,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 701,
-     "end_line": 715
+     "line": 712,
+     "end_line": 726
     }
    ],
    "cites": [
@@ -1096,8 +1132,8 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 730,
-   "end_line": 742,
+   "line": 741,
+   "end_line": 753,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -1148,8 +1184,8 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 796,
-   "end_line": 803,
+   "line": 807,
+   "end_line": 814,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -1194,8 +1230,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 822,
-   "end_line": 834,
+   "line": 833,
+   "end_line": 845,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",

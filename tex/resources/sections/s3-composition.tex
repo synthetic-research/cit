@@ -448,7 +448,18 @@ a_{n+1}^+(t')]$ is defined.
   L'$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean: with br as Contraction.Residuals.br, for flows renamed
+% apart along a path and every principal unifier, (1)
+% Contraction.Residuals.branching_depths, for balanced flows of any rank,
+% one flow at a time (Contraction.Residuals.mem_br_step) instead of
+% through the regions; (2) Contraction.Residuals.holes_le_two_pow_card_br;
+% (3) Contraction.Residuals.branching_rank_bound, the rank being the
+% number of distinct variables, with L and L' the nodes of the left and of
+% the right arguments of a list of flows of the path of which every flow
+% of the path is a renaming (one flow for each class, as in the paper),
+% Contraction.Residuals.branching_rank_bound_real (the closed form) and
+% Contraction.Residuals.branching_rank_bound_three (k = 3); at main
+% f3605a4a
 
 The proof is in Appendix~\ref{app:proofs-composition}. Part~(1) follows
 the regions, and the reversed path, which takes the flows $[\sy
