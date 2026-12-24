@@ -3100,15 +3100,39 @@ packing of a point of $B$ is $c_{(1)}(t_4)$, which differs from
 $c_{(1)}(t_3)$ as $t_3 \ne t_4$. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{copying:lem-pinning}}\label{copying:app-pinning}
+% ---------------------------------------------------------------------------
+
+Compute $f \circ x(\lambda) = (x(\lambda) + f)_R$ by
+Lemma~\ref{lem:at-one}(X1), with one index for each clause of $f$ and of
+$x_0$, with its weight, and one for each clause $E$ of each $x_i$, with
+the weight $\lambda_i x_i(E)$. Acceptance, residuals and automorphisms do
+not depend on $\lambda$, and weights multiply; so $f \circ x(\lambda) =
+\sum_k \lambda^k h_k$ for every $\lambda \in [0, \infty)^N$, where
+$\lambda^k := \prod_i \lambda_i^{k_i}$ and $h_k$ collects the classes
+with $k_i$ instances of indices of $x_i$ for each $i$. Fix a
+configuration $E$. As the weight of $E$ in $f \circ x(\lambda)$ is its
+weight in some $y_c(\lambda)$, the power series of $E$ in $f \circ
+x(\lambda)$, like those in the $y_c(\lambda)$, is finite on $(0,
+\infty)^N$, so its coefficients are finite; as they are nonnegative, it
+converges absolutely and uniformly on bounded sets, and is continuous. So
+the sets $Z_c$ of the $\lambda \in (0, \infty)^N$ with $f \circ
+x(\lambda) = y_c(\lambda)$ are closed in $(0, \infty)^N$, and these
+countably many sets cover it. By Baire's theorem some $Z_c$ has an
+interior point. Then, for each $E$, the two power series agree on an open
+set, and both converge absolutely on all of $\mathbb{R}^N$ (bound
+$|\lambda_i|$ by a point of $(0, \infty)^N$); so they have the same
+coefficients, by the identity theorem for power series, and $f \circ x(\lambda) = y_c(\lambda)$ for all $\lambda
+\in [0, \infty)^N$. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-selection}}\label{copying:app-selection}
 % ---------------------------------------------------------------------------
 
 For a family $u$, write $\mathrm{I}_u$ for the interpretation that sends
 each atom $\alpha$ to the \slack\ type on $\{\sy a\}$ without tests whose
 points are the $u_o$ for the leaves $o$ of $\alpha$; it is a \slack\
-type at every focus, as $\pol(\false)$ holds of every point. For a series
-$\sigma$ and a configuration $E$, $\sigma(E)$ is the weight of $E$ in
-$\sigma$.
+type at every focus, as $\pol(\false)$ holds of every point.
 
 \emph{Step 1: a selection for each family.} By
 Lemma~\ref{copying:lem-positive-points}(1), $\Gamma[u]$ is a point in
@@ -3117,81 +3141,33 @@ $C[v]$ for a family $v$ with each $v_j$ equal to $u_o$ for some leaf $o$
 of the atom of $j$. Choosing such an $o$ for each $j$ gives a selection
 $\chi_u$ with $f \circ \Gamma[u] = C[u \circ \chi_u]$.
 
-\emph{Step 2: finite families.} Let $u$ have finitely many clauses, of
-finite weights. Then each $C[u \circ \chi']$, for a selection $\chi'$, has
-finitely many clauses, of finite weights. By
-Lemma~\ref{copying:lem-positive-points}(2), we may choose pairwise
-distinct ground terms $m_o$, one for each leaf $o$ of $\Gamma$, such that
-no clause $C[j{:}m_o]$ is a configuration of any $C[u \circ \chi']$; we
-say that $m$ is \emph{fresh} for $u$. For $\lambda = (\lambda_o) \in (0,
-\infty)^n$, $n$ the number of leaves of $\Gamma$, let $u^\lambda_o := u_o
-+ \lambda_o [\sy a^+(m_o)]$. By linearity, $\Gamma[u^\lambda] = \Gamma[u]
-+ \sum_o \lambda_o \Gamma[o{:}m_o]$. Compute $F_\lambda := f \circ
-\Gamma[u^\lambda]$ by Lemma~\ref{lem:at-one}(X1), with the programme that
-has one index for each clause of $\Gamma[u]$ and of $f$, with its weight,
-and one \emph{marker} index for each leaf $o$, with the configuration
-$\Gamma[o{:}m_o]$ and the weight $\lambda_o$. The weight of an
-interaction is the product of the weights of its instances, and whether
-it is accepted does not depend on the weights; so grouping the classes of
-accepted interactions by the vector $k \in \mathbb{N}^n$ of the numbers of
-instances of the marker indices gives
-\[
-  F_\lambda(E) = \sum_{k} \lambda^k H_k(E), \qquad \lambda^k :=
-  \textstyle\prod_o \lambda_o^{k_o},
-\]
-with $H_k(E) \in [0, \infty]$ independent of $\lambda$, and $H_0 = f \circ
-\Gamma[u]$, as the classes without marker instances are those of the
-programme of $\Gamma[u]$ and $f$. By Step~1 for $u^\lambda$, and by
-linearity,
-\[
-  F_\lambda = C[u \circ \chi'_\lambda] + \textstyle\sum_j
-  \lambda_{\chi'_\lambda(j)} \, C[j{:}m_{\chi'_\lambda(j)}]
-\]
-for a selection $\chi'_\lambda$. At a \emph{marker clause} $E = C[j{:}m_o]$,
-freshness and Lemma~\ref{copying:lem-positive-points}(2) give $F_\lambda(E)
-= \lambda_o$ if $\chi'_\lambda(j) = o$, and $F_\lambda(E) = 0$ otherwise.
-If $H_0(E) > 0$, then $F_\lambda(E) \ge H_0(E) > 0$ for all $\lambda$, so
-$F_\lambda(E) = \lambda_o \ge H_0(E)$ for all $\lambda_o > 0$, which is
-absurd; so $H_0(E) = 0$. If $H_k(E) > 0$ for some $k \ne 0$, then
-$F_\lambda(E) > 0$ and $\chi'_\lambda(j) = o$ for every $\lambda$;
-otherwise $F_\lambda(E) = 0$ and $\chi'_\lambda(j) \ne o$ for every
-$\lambda$. So $\chi'_\lambda =: \chi_{u, m}$ does not depend on $\lambda$.
-At every other configuration $E$, $F_\lambda(E) = C[u \circ
-\chi_{u,m}](E) =: c < \infty$ for every $\lambda$. Take $\lambda_o := t$
-for all $o$: then $g(t) := \sum_{k \ne 0} t^{|k|} H_k(E) = c - H_0(E)$ is
-finite and does not depend on $t$, where $|k| := \sum_o k_o$; as $g(t)
-\le t \, g(1)$ for $t \le 1$, $g = 0$, and $H_0(E) = c$. So $f \circ
-\Gamma[u] = H_0 = C[u \circ \chi_{u,m}]$, both sides being $0$ at the
-marker clauses.
+\emph{Step 2: finite families.} Fix pairwise distinct ground terms $m_o$,
+one for each leaf $o$ of $\Gamma$, and let $e := ([\sy a^+(m_o)])_o$. As
+$C[e \circ \chi'] = \sum_j C[j{:}m_{\chi'(j)}]$ determines the selection
+$\chi'$ (Lemma~\ref{copying:lem-positive-points}(2)), $\chi := \chi_e$ is
+the only selection with $f \circ \Gamma[e] = C[e \circ \chi]$. Let $u$
+have finitely many clauses, of finite weights, and, for $\nu, \lambda \in
+[0, \infty)^n$, $n$ the number of leaves of $\Gamma$, let $u^{\nu,
+\lambda}_o := \nu_o u_o + \lambda_o [\sy a^+(m_o)]$. As $\Gamma[-]$ and
+$C[-]$ are linear, $\Gamma[u^{\nu, \lambda}]$ and each $C[u^{\nu, \lambda}
+\circ \chi']$ are linear in $(\nu, \lambda)$, the latter with coefficients
+that have finitely many clauses and finite weights. So, by Step~1,
+Lemma~\ref{copying:lem-pinning} applies, with the finitely many selections
+as candidates: one selection $\chi'$ has $f \circ \Gamma[u^{\nu, \lambda}]
+= C[u^{\nu, \lambda} \circ \chi']$ for all $\nu$ and $\lambda$. At $\nu =
+0$ and $\lambda = (1, \dots, 1)$ this gives $\chi' = \chi$, and at $\nu =
+(1, \dots, 1)$ and $\lambda = 0$ it reads $f \circ \Gamma[u] = C[u \circ
+\chi]$.
 
-\emph{Step 3: one selection.} For the empty family $u = \zs$, every choice
-of pairwise distinct markers is fresh. If $\chi_{\zs, m}(j) = o$, then
-$H^{\zs}_k(C[j{:}m_o]) > 0$ for some $k \ne 0$, by Step~2. The classes of
-the programme for $\zs$ are classes of the programme for $u$, with the
-same weights, so $H^u_k \ge H^{\zs}_k$, and $\chi_{u, m}(j) = o$. So
-$\chi_{u, m} = \chi_{\zs, m}$ whenever $m$ is fresh for $u$. Now let $m$
-and $m'$ be choices of markers with no term in common, and let $u'$ be
-the family $[\sy a^+(m'_o)]$. Then $m$ is fresh for $u'$, by
-Lemma~\ref{copying:lem-positive-points}(2), so $f \circ \Gamma[u'] = C[u'
-\circ \chi_{\zs, m}]$; and Step~2 for the empty family, with the markers
-$m'$ and $\lambda_o = 1$, gives $f \circ \Gamma[u'] = C[u' \circ
-\chi_{\zs, m'}]$. As $C[u' \circ \chi] = \sum_j C[j{:}m'_{\chi(j)}]$
-determines $\chi$, $\chi_{\zs, m} = \chi_{\zs, m'}$. Any two choices are
-compared through a third with no term in common with either, so $\chi :=
-\chi_{\zs, m}$ does not depend on $m$, and $f \circ \Gamma[u] = C[u \circ
-\chi]$ for every finite family $u$.
-
-\emph{Step 4: all families.} Every family $u$ is the directed supremum of
+\emph{Step 3: all families.} Every family $u$ is the directed supremum of
 its truncations, with finitely many of its clauses and their weights
 capped at some $N \in \mathbb{N}$. Both sides of the equation are
 monotone in $u$ and commute with directed suprema: $\Gamma[-]$ and
 $C[-]$ are linear, and the weight of each class of accepted interactions
 is a finite product of weights of instances, summed with terms in $[0,
-\infty]$. So $f \circ \Gamma[u] = C[u \circ \chi]$ for every family.
-
-\emph{Uniqueness.} Two selections with the property give the same series
-at the family $[\sy a^+(m_o)]$, for pairwise distinct ground terms $m_o$,
-and $C[u \circ \chi]$ determines $\chi$ there. \qed
+\infty]$. So $f \circ \Gamma[u] = C[u \circ \chi]$ for every family $u$,
+and $\chi$ is the only selection with this property, by its value at
+$e$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{copying:prop-access}}\label{copying:app-access}
@@ -3561,20 +3537,9 @@ whose points are the $(\mu \phi + \epsilon \rho) \circ \pk(e)$; then $\mu
 \]
 for some point $e$ of $E$, by Lemma~\ref{lem:cappings-mult}. Here $A_e$
 has finitely many clauses and finite weights, as $\phi$ and $\pk(e)$ have,
-and $B_e$ is $\pk(e)$ renamed. The left side is $\sum_{j, k} \mu^j
-\epsilon^k L_{jk}$, where $L_{jk}$ collects the complete interactions with
-$j$ instances of clauses of $\phi$ and $k$ of $\rho$. So the weight of
-each clause on the left is a power series in $\mu$ and $\epsilon$ with
-nonnegative coefficients, finite at every point of $[0, \infty)^2$ as the
-right side is; it converges on every polydisc and is continuous. So the
-sets $Z_e$ of the $(\mu, \epsilon) \in (0, \infty)^2$ at which the
-identity holds for $e$ are closed in $(0, \infty)^2$, and finitely many of
-them cover it; so one of them has an interior point, as a finite union of
-closed sets without interior points has none. For each clause, the
-difference of its weights on the two sides is then a power series that
-converges on every polydisc and vanishes on an open set, so its
-coefficients vanish: $L_{10} = A_e$, $L_{01} = B_e$, and $L_{jk} = \zs$
-otherwise. At $(\mu, \epsilon) = (0, 1)$, $f \circ (w + \rho) = \rho \circ
+and $B_e$ is $\pk(e)$ renamed. By Lemma~\ref{copying:lem-pinning}, with $x(\mu, \epsilon) := w + \mu
+\phi + \epsilon \rho$ and the finitely many points $e$ as candidates, one
+point $e$ serves for all $(\mu, \epsilon) \in [0, \infty)^2$. At $(\mu, \epsilon) = (0, 1)$, $f \circ (w + \rho) = \rho \circ
 \pk(e)$, so $g_f \circ w = \pk(e)$; at $(1, 0)$, $f \circ (w + \phi) = A_e
 = \phi \circ (g_f \circ w)$. In general, a point of $\Gamma$ is $\Gamma[u]$
 for a family $u$ of points (Lemma~\ref{copying:lem-positive-points}(1)).
@@ -3834,11 +3799,7 @@ is $\phi_i \circ \pk(\mathrm{ap}_{w'}(v_j)) = \mathrm{ap}_w(v_j)$.
 (2) Let $f$ be a uniform map, and fix distinct symbols $\sy r_1, \dots,
 \sy r_p$ and $\sy m_1, \dots, \sy m_r$ used nowhere else; write
 $\mathrm{rec}_i := \mathrm{rec}_{\sy r_i}$ and $e_j := [\sy a^+(\sy
-m_j)]$. In the interpretation by $\mathrm{Orb}(\mathrm{rec}; e)$, the
-series $\sum_i \pk(\mathrm{rec}_i) + \sum_j \pk(e_j)$ is a point of
-$\Gamma_{p, r}$ (Theorem~\ref{thm:point-rigidity}), so $f$ sends it to a
-point $\mathrm{ap}_{w_0}(e_{j_0})$ of the orbit, for one pair $(w_0, j_0)$,
-as distinct pairs give distinct points.
+m_j)]$.
 
 Let first each $\phi_i$ be $\phi'_i \circ \symm$ for a series $\phi'_i$
 with finitely many clauses and finite weights, and each $v_j$ such a
@@ -3848,38 +3809,32 @@ many clauses and finite weights for every such $v$: as each clause of
 $\pk(v)$ has one literal, an accepted interaction of $\phi'_i$ with
 $\pk(v)$ has one instance of a clause of $\phi'_i$, whose literals on $\sy
 b$ are linked to instances of the finitely many clauses of $\pk(v)$; and
-its weights are polynomials in those of $v$. The same holds for the
-recorders. For weights $\lambda := (\mu_i, \epsilon_i, \nu_j,
-\delta_j)_{i, j}$ in $(0, \infty)^{2(p + r)}$, let $\psi_i := \mu_i \phi_i
-+ \epsilon_i \mathrm{rec}_i$, which are actions, $v'_j := \nu_j v_j +
-\delta_j e_j$, and $\mathrm{ap}^\lambda_w$ the composite $\mathrm{ap}_w$
-for the actions $\psi_i$. In the interpretation by $\mathrm{Orb}(\psi;
-v')$, the series $\sum_i \pk(\psi_i) + \sum_j \pk(v'_j)$ is a point of
-$\Gamma_{p, r}$, and as packing is linear and $f$ is a map,
+its weights are polynomials in those of $v$, with nonnegative
+coefficients. The same holds for the recorders. For weights $\lambda :=
+(\mu_i, \epsilon_i, \nu_j, \delta_j)_{i, j}$ in $[0, \infty)^{2(p + r)}$,
+let $\psi_i := \mu_i \phi_i + \epsilon_i \mathrm{rec}_i$, which are
+actions, $v'_j := \nu_j v_j + \delta_j e_j$, and $\mathrm{ap}^\lambda_w$
+the composite $\mathrm{ap}_w$ for the actions $\psi_i$. In the
+interpretation by $\mathrm{Orb}(\psi; v')$, the series $\sum_i
+\pk(\psi_i) + \sum_j \pk(v'_j)$ is a point of $\Gamma_{p, r}$
+(Theorem~\ref{thm:point-rigidity}), and as packing is linear and $f$ is a
+map,
 \[
   f \circ \Bigl(\textstyle\sum_i (\mu_i \pk(\phi_i) + \epsilon_i
   \pk(\mathrm{rec}_i)) + \sum_j (\nu_j \pk(v_j) + \delta_j
   \pk(e_j))\Bigr) = \mathrm{ap}^\lambda_w(v'_j)
 \]
-for some pair $(w, j)$. By Lemma~\ref{lem:at-one}(X1), with one index for
-each of the $2(p + r)$ parts, the weight of each clause on the left is a
-power series in $\lambda$ with nonnegative coefficients, finite at every
-$\lambda$ as the right side is; so it converges on every polydisc and is
-continuous. On the right, $\mathrm{ap}_\psi(v)$ is linear in $\psi$, and
-its weights are polynomials in those of $v$, so the weight of each clause
-is a polynomial in $\lambda$. So the sets $Z_{w, j}$
-of the $\lambda$ at which the identity holds for $(w, j)$ are closed in
-$(0, \infty)^{2(p + r)}$, and countably many of them cover it; by Baire's
-theorem, one of them has an interior point. For each clause, the
-difference of its weights on the two sides is then a power series that
-converges on every polydisc and vanishes on an open set, so its
-coefficients vanish: the identity holds for this pair $(w, j)$ as an
-identity of power series, at every $\lambda \in [0, \infty)^{2(p + r)}$.
-At $\mu_i = \nu_j = 0$ and $\epsilon_i = \delta_j = 1$ it reads $f \circ
-(\sum_i \pk(\mathrm{rec}_i) + \sum_j \pk(e_j)) = \mathrm{ap}_w(e_j)$ for
-the recorders, so $(w, j) = (w_0, j_0)$; at $\mu_i = \nu_j = 1$ and
-$\epsilon_i = \delta_j = 0$ it reads $f \circ (\sum_i \pk(\phi_i) + \sum_j
-\pk(v_j)) = \mathrm{ap}_{w_0}(v_{j_0})$.
+for some pair $(w, j)$. As $\mathrm{ap}_\psi(v)$ is linear in $\psi$, the
+weight of each clause of $\mathrm{ap}^\lambda_w(v'_j)$ is a polynomial in
+$\lambda$ with nonnegative coefficients; so, by
+Lemma~\ref{copying:lem-pinning}, with the countably many pairs as
+candidates, one pair $(w, j)$ serves for all $\lambda$. At $\mu_i = \nu_j
+= 0$ and $\epsilon_i = \delta_j = 1$ it reads $f \circ (\sum_i
+\pk(\mathrm{rec}_i) + \sum_j \pk(e_j)) = \mathrm{ap}_w(e_j)$ for the
+recorders, and distinct pairs give distinct points; so $(w, j) =: (w_0,
+j_0)$ does not depend on the $\phi_i$ and $v_j$. At $\mu_i = \nu_j = 1$
+and $\epsilon_i = \delta_j = 0$ it reads $f \circ (\sum_i \pk(\phi_i) +
+\sum_j \pk(v_j)) = \mathrm{ap}_{w_0}(v_{j_0})$.
 
 In general, as $\phi_i = \phi_i \circ \symm$, each action $\phi_i$ is the
 directed supremum of the actions $\tau \circ \symm$ over the truncations
@@ -3902,8 +3857,7 @@ hypothesis $\phi$ in place of $\pk(\phi)$, gives one $n \in \mathbb{N}$
 with $f \circ (\phi + \pk(v)) = \mathrm{ap}^n_\phi(v)$ for every action
 $\phi$ and every series $v$: in the interpretation by $\mathrm{Orb}(\psi;
 v')$, $\psi$ is a point of ${!\alpha} \multimap \alpha$ and $\pk(v')$ one
-of ${!\alpha}$, and the left side is again a power series in the four
-weights.
+of ${!\alpha}$, both linear in the four weights.
 
 The scalar $\emptyconf$ is an action: $\emptyconf \circ \symm = \zs \circ
 \symm + \emptyconf = \emptyconf$, by
