@@ -34,7 +34,9 @@ on `R*`, through the unitor `R* ⊗ I ≅ R*` (`InterfaceProg.ihomUnitIso`):
   (`InterfaceProg.isInterval_dualType_iff`, `InterfaceProg.isTight_dualType_iff`,
   `InterfaceProg.dualIntervalType`, `InterfaceProg.dualTightType`), and the forgetful functors and
   the inclusion of tight types into interval types keep the dual; Theorem 4.3(3) (LOG-030) holds
-  on `R*`: `⟨U, U'⟩* = ⟨pol(U'), pol(U)⟩` (`InterfaceProg.dualType_ival`).
+  on `R*`: `⟨U, U'⟩* = ⟨pol(U'), pol(U)⟩` (`InterfaceProg.dualType_ival`). With the theorems of
+  `Types/Intervals.lean`, this gives Theorem 4.3 for the paper's own `Prog`
+  (`InterfaceProg.intervalRepresentation`).
 * `A** = A`: with `R** = R` (`Interface.dual_dual`), the identity of `R` is an isomorphism of slack
   types `A ≅ A**` (`InterfaceProg.dualTypeDualIso`), natural in `A` as `f** = f`
   (`InterfaceProg.transpose_transpose`, `InterfaceProg.dualTypeInvolution`).
@@ -305,6 +307,44 @@ theorem dualType_ival {R : InterfaceProg Sym} {U U' : Set (𝟙_ (InterfaceProg 
     ⟨R.dual, testPoint R '' q.polar U', q.polar (testPoint R '' q.polar U), _⟩
   congr 1
   rw [polar_image_testPoint, ← Focus.closure_eq_testPolar, hU]
+
+variable (q) in
+/-- **Theorem 4.3 for the paper's own `Prog`** (Paper III at main 0e8f3800, LOG-030), at every
+focus on its scalars: (1) an interval type `(R, U, X)` gives the pair `U ≤ pol(X)` of closed
+predicates on the points of `R` and is `⟨U, pol(X)⟩`, and a pair `U ≤ U'` of closed predicates
+gives the interval type `⟨U, U'⟩ = (R, U, pol(U'))`, with the guaranteed points `U` and the
+allowed points `U'`; (2) a morphism `f : R → S` is a map `⟨U, U'⟩ → ⟨V, V'⟩` exactly when
+`f ∘ U ≤ V` and `f ∘ U' ≤ V'`; (3) `⟨U, U'⟩* = ⟨pol(U'), pol(U)⟩`, with the dual on `R*`; (4)
+the tight types are the intervals `⟨U, U⟩`, and between tight types a morphism meets the point
+condition exactly when it meets the test condition. -/
+theorem intervalRepresentation :
+    ((∀ A : SlackType q, IsInterval q A →
+        q.IsClosed A.points ∧ q.IsClosed (q.testPolar A.tests) ∧
+          ival q A.points (q.testPolar A.tests) A.compatible = A) ∧
+      ∀ (R : InterfaceProg Sym) (U U' : Set (𝟙_ (InterfaceProg Sym) ⟶ R)) (h : U ⊆ U'),
+        q.IsClosed U → q.IsClosed U' →
+          IsInterval q (ival q U U' h) ∧ (ival q U U' h).points = U ∧
+            q.testPolar (ival q U U' h).tests = U') ∧
+    (∀ (R S : InterfaceProg Sym) (U U' : Set (𝟙_ (InterfaceProg Sym) ⟶ R))
+        (V V' : Set (𝟙_ (InterfaceProg Sym) ⟶ S)) (h : U ⊆ U') (h' : V ⊆ V'),
+        q.IsClosed V' → ∀ f : R ⟶ S,
+          (IsMap (ival q U U' h) (ival q V V' h') f ↔
+            MapsTo (· ≫ f) U V ∧ MapsTo (· ≫ f) U' V')) ∧
+    (∀ (R : InterfaceProg Sym) (U U' : Set (𝟙_ (InterfaceProg Sym) ⟶ R)) (h : U ⊆ U'),
+      q.IsClosed U → dualType q (ival q U U' h) =
+        ival q (testPoint R '' q.polar U') (testPoint R '' q.polar U)
+          (image_mono (q.polar_anti h))) ∧
+    ((∀ A : SlackType q, IsTight q A → ival q A.points A.points subset_rfl = A) ∧
+      (∀ (R : InterfaceProg Sym) (U : Set (𝟙_ (InterfaceProg Sym) ⟶ R)),
+        q.IsClosed U → IsTight q (ival q U U subset_rfl)) ∧
+      ∀ (A B : SlackType q), IsTight q A → IsTight q B → ∀ f : A.interface ⟶ B.interface,
+        (MapsTo (· ≫ f) A.points B.points ↔ MapsTo (f ≫ ·) B.tests A.tests)) :=
+  ⟨⟨fun _ hA => ⟨hA.1, q.isClosed_testPolar _, hA.ival_eq⟩,
+      fun _ _ _ h hU hU' => ⟨isInterval_ival h hU, rfl, testPolar_tests_ival h hU'⟩⟩,
+    fun _ _ _ _ _ _ h h' hV' f => isMap_ival_iff h h' hV' f,
+    fun _ _ _ h hU => dualType_ival h hU,
+    ⟨fun _ hA => hA.ival_eq, fun _ _ hU => isTight_ival_self hU,
+      fun _ _ hA hB f => mapsTo_points_iff_mapsTo_tests hA hB f⟩⟩
 
 /-! ## `A** = A` -/
 
