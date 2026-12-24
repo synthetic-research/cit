@@ -5,10 +5,11 @@
 When do two sets of obligations act alike in every context? Exactly when
 they present requirements with the same literals on the symbols executed
 (Proposition~\ref{prop:obligations-equivalent}). Whether they do can
-depend on the set of symbols: when it contains a symbol $\sy b$,
-$\{\sy a^+(x)\}$ requires $\sy a^-(\sy b)$, and
-$\{\sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z))\}$ does not, while over
-the symbols $\nil$ and $\sy a$ alone the two require the same literals
+depend on the set $\Sym$ of all symbols, and not only on the symbols
+executed: when $\Sym$ contains a symbol $\sy b$ besides $\nil$ and
+$\sy a$, the set $\{\sy a^+(x)\}$ requires $\sy a^-(\sy b)$, and
+$\{\sy a^+(\nil), \sy a^+(\sy a), \sy a^+((y, z))\}$ does not, while for
+$\Sym = \{\nil, \sy a\}$ the two require the same literals
 (Example~\ref{ex:fresh-needed}(2)). This chapter describes the sets of
 obligations for one requirement by normal forms, decides the question over
 a finite set of symbols and says what deciding it costs, and shows that a
@@ -228,8 +229,8 @@ Let $O$ and $O'$ be sets of expressions, and $A$ a set of symbols.
 \begin{proof}
 (1) Let $\ell \in \Req_A(O)$, with a partner $o$ in $O$. Then $o$ has the
 symbol of $\ell$, which lies in $A$, so $o = o'[\theta]$ for a literal $o'$
-of $O'$ and a substitution $\theta$, and \compI, Fact ``Complementarity descends from instances'' gives
-$\ell \dual o'$. So $\ell \in \Req_A(O')$.
+of $O'$ and a substitution $\theta$; as complementarity descends from
+instances, $\ell \dual o'$. So $\ell \in \Req_A(O')$.
 
 (2) Let $x_1, \dots, x_k$ be the variables of $u$, let $\gamma$ be the
 substitution with $x_i[\gamma] := c_i$, and let $g := u[\gamma]$, a ground
@@ -1277,6 +1278,4 @@ not found in this literature the basis over a finite set of symbols, which
 can be infinite
 (Example~\ref{ex:infinite-basis}, Proposition~\ref{prop:whole-basis}) and
 whose membership problem is $\Pi_2^{\mathrm{p}}$-complete
-(Proposition~\ref{prop:basis-cost}), nor the stubs of
-Theorem~\ref{thm:stubs} in Chapter~\ref{rec:plain-representations}, which
-restrict Girard's catch-alls.
+(Proposition~\ref{prop:basis-cost}).
