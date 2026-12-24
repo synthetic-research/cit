@@ -28,7 +28,8 @@ carries through contractions, the left-hand side is
 $(P\, C_k)/(N' \sqcup N_k)$, and
 \begin{leftdisplay}
 (P\, C_k)/(N' \sqcup N_k) &= \bigl((P\, C_k)/N'\bigr)/N_k
-  = \bigl((P/N')\, C_k\bigr)/N_k = (P/N')\,(C_k/N_k),
+  = \bigl((P/N')\, C_k\bigr)/N_k\\
+  &= (P/N')\,(C_k/N_k),
 \end{leftdisplay}
 by (C4), by (C3), and by (C3) in the second factor. By induction
 $P/N' = \prod_{v \in V'} (C_v/N_v)$, and the last product is
@@ -373,15 +374,18 @@ $M$; so the morphisms on both sides are the same morphisms of $Y$.
 Residuals agree by (C4), and weights and degrees are those of $y$. A map
 $(G, a)$ moves pairs and marks along $a_y$ on both sides.
 
-\emph{Unit and associativity.} (2) holds because $C_y/\emptyset = C_y$ and
-the empty matching is complete for $\emptyset$. In (3), both composites
-send $(((y, N_1, c_1), N_2, c_2), N_3, c_3)$ to
+\emph{Unit and associativity.} (2) holds because $(0, \emptyset)$ gives no
+pair a mark, so that every object of $\Econf_{(0, \emptyset)}(Y)$ has the
+form $(y, \emptyset, \emptyset)$, because $C_y/\emptyset = C_y$, and
+because the empty matching is complete for $\emptyset$. In (3), both composites
+act as
 \begin{leftdisplay}
-\bigl(y,\ N_1 \sqcup N_2 \sqcup N_3,\
+&\bigl(((y, N_1, c_1), N_2, c_2), N_3, c_3\bigr)\\
+&\qquad \mapsto \bigl(y,\ N_1 \sqcup N_2 \sqcup N_3,\
   c_1 \cup (\selm_1 + c_2) \cup (\selm_1 + \selm_2 + c_3)\bigr):
 \end{leftdisplay}
-a pair of $N_3$ has no end in $\selq_1$, as its ends are not linked by
-$N_1$, so $(\selm_1 \oplus_{\selq_1} \selm_2)(\lambda) = \selm_1(\lambda) +
+a pair of $N_3$ has no end in $\selq_1$, as $N_1$ is complete for
+$\selq_1$ and does not link its ends, so $(\selm_1 \oplus_{\selq_1} \selm_2)(\lambda) = \selm_1(\lambda) +
 \selm_2(\lambda)$. The units add no pair and no mark. On morphisms every
 functor involved is the identity.
 \end{proof}
@@ -478,7 +482,9 @@ with each instance $v$ renamed $(j, v)$; sending $j$ to $\{j\} \times V_j$,
 with these renamings and identity morphisms, is an isomorphism
 $\omega_{(\Gamma_j)_j}$ from $(\Gamma_j)_j$ to
 $\mathrm{Cut}(\Union((\Gamma_j)_j))$, natural and over $\Rk$ in the same
-way. For $U$ empty both families are empty. Finally, if $\Delta$ is
+way. For $U$ empty both families are empty. So $\Union$ is essentially
+surjective, hence an equivalence, with the quasi-inverse $\mathrm{Cut}$.
+Finally, if $\Delta$ is
 connected, $\mathrm{Cut}(\Delta)$ has one element, and $\varepsilon_\Delta$
 is an isomorphism from its union onto $\Delta$; conversely the union of one
 execution is connected, and so is every object isomorphic to it.
@@ -1000,7 +1006,8 @@ $(X_A + Y)_\emptyset \simeq X_A + Y$ by (L1). For (4), by (L1), (L2),
 Lemma~\ref{staging:lem:maps}(4) and the commutativity of sums,
 \begin{leftdisplay}
 (X + Y)_{A \cup B} &\simeq ((X + Y)_A)_B \simeq (X_A + Y)_B
-  \simeq (Y + X_A)_B \simeq Y_B + X_A \simeq X_A + Y_B,
+  \simeq (Y + X_A)_B\\
+  &\simeq Y_B + X_A \simeq X_A + Y_B,
 \end{leftdisplay}
 since $Y$ is free of $A$, and $X_A$ is free of $B$, as
 $\Req(X_A) = \Req(X)$. (5) follows from (L1), since $A \cup A = A$ and
@@ -1009,13 +1016,14 @@ programme free of $A$, $((X + Y)_A + W)_B \simeq (X + Y + W)_{A \cup B}$;
 with $X$ as the programme free of $B$, and
 Lemma~\ref{staging:lem:maps}(4) for the reordering,
 \begin{leftdisplay}
-\bigl(X + (Y + W)_B\bigr)_A &\simeq \bigl((Y + W)_B + X\bigr)_A \simeq
-(Y + W + X)_{B \cup A} \simeq (X + Y + W)_{A \cup B}.
+\bigl(X + (Y + W)_B\bigr)_A &\simeq \bigl((Y + W)_B + X\bigr)_A\\
+  &\simeq (Y + W + X)_{B \cup A} \simeq (X + Y + W)_{A \cup B}.
 \end{leftdisplay}
 (7) The equivalence is (L1). The requirement of both is $\Req(P)$
 (Propositions~\ref{prop:execution-programme}
-and~\ref{prop:private-execution}), and no label of $P_H$ on $H$ lies in
-$\Req(P)$ (Proposition~\ref{prop:private-execution}). So, by
+and~\ref{prop:private-execution}), and $P_H$ is well formed for $H$: no
+label of $P_H$ on $H$ lies in $\Req(P)$
+(Proposition~\ref{prop:private-execution}). So, by
 Lemma~\ref{lem:requirement-after-execution}, the literals of $\Req(P)$ off
 $H \cup \{f\}$, with what the labels of $(P_H)_f$ require, form a pruning
 of $\Req(P)$ for $H \cup \{f\}$. These literals are
