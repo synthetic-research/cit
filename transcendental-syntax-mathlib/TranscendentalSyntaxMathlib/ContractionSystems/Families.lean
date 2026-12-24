@@ -28,8 +28,8 @@ finite hom-sets, and the maps that a map over `R_k` induces on them (Lemma 4.11(
 * `famMap`: the map `Fam(G, a)` that a map `(G, a)` over `R_k` induces, `(x_v)_v ↦ (G x_v)_v` and
   `(φ, g) ↦ (φ, (G g_v)_v)`, with the bijections `(v, r) ↦ (v, a_{x_v}(r))`; `intMap`: the map
   `Int_σ(G, a)`, the restriction of `E_σ(Fam(G, a))` to the executions, which keeps the links
-  (`adj_markedMapObj_famMap`). Both keep weights and degrees when `(G, a)` does
-  (`famMap_keeps`, `intMap_keeps`).
+  (`adj_markedMapObj_famMap`, `intMap_toMarked`, `intMap_pos`). Both keep weights and degrees when
+  `(G, a)` does (`famMap_keeps`, `intMap_keeps`).
 
 The index sets of families are types in the universe of positions, so the objects of `Fam(X)`
 lie one universe up.
@@ -376,6 +376,18 @@ noncomputable def intMap : MapOver (int h2 σ X) (int h2 σ Y) where
   G := intMapFunctor F h2 σ
   a := NatIso.ofComponents (fun e => (markedMap h2 σ (famMap F)).a.app e.toMarked)
     fun g => (markedMap h2 σ (famMap F)).a.hom.naturality g
+
+/-- `Int_σ(G, a)` is the restriction of `E_σ(Fam(G, a))` to the executions: the two functors agree
+on executions read as objects of `E_σ(Fam(X))`. -/
+theorem intMap_toMarked :
+    (intMap F h2 σ).G ⋙ Execution.toMarkedFunctor =
+      Execution.toMarkedFunctor ⋙ (markedMap h2 σ (famMap F)).G :=
+  rfl
+
+/-- The bijections of `Int_σ(G, a)` on residuals are those of `E_σ(Fam(G, a))`. -/
+theorem intMap_pos (e : Execution σ X) :
+    (intMap F h2 σ).pos e = (markedMap h2 σ (famMap F)).pos e.toMarked :=
+  rfl
 
 /-- `Int_σ(G, a)` keeps weights and degrees when `(G, a)` does (Paper I, Lemma 4.11(2)). -/
 theorem intMap_keeps (hF : F.Keeps) : (intMap F h2 σ).Keeps := fun e =>

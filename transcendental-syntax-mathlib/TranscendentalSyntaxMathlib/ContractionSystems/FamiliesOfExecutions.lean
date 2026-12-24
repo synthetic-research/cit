@@ -15,8 +15,8 @@ STR-057): taking the union of a family of executions is an equivalence over `R_k
   `(j, (v, r)) ↦ ((j, v), r)` (`contract_unionN`).
 * `unionFunctor`, `unionMap`: a morphism `(ψ, h)` goes to the bijection
   `(j, v) ↦ (ψ j, φ_j v)` with the morphisms `g^j_v` (`unionHom`); with the bijections
-  `(j, (v, r)) ↦ ((j, v), r)` on residuals (`unionIso`) the union is a map over `R_k`, which
-  keeps weights and degrees (`unionMap_keeps`).
+  `(j, (v, r)) ↦ ((j, v), r)` on residuals (`unionIso`, `unionMap_pos`) the union is a map over
+  `R_k`, which keeps weights and degrees (`unionMap_keeps`).
 * The union is fully faithful: a morphism of unions carries links onto links (`Marked.adj_map`),
   so members onto members, as each member is nonempty and connected (`blockEquiv`), and it
   restricts to a morphism on each member (`blockHom`).
@@ -24,23 +24,25 @@ STR-057): taking the union of a family of executions is an equivalence over `R_k
   (`links`), each with the instances `D` and the pairs inside `D` (`cutMarked`, `cutN`); each is
   solvable, by Lemma 4.3 read from left to right (`isSome_contract_cut`), and connected
   (`connected_cut`). Renaming each instance `(D, u)` of the union of the cut to `u`, with identity
-  morphisms, is an isomorphism onto the object (`cutHom`, `cutIso`, `cutHom_base_g`). So the union
-  is essentially surjective, and an equivalence of groupoids (`unionMap_isEquivalence`).
-* `MapOver.id`, `MapOver.comp`, `MapOver.IsoOver`: the identities and composites of maps over
-  `R_k`, and maps isomorphic over `R_k`; `MapOver.quasiInverse`: a functor `H` with
-  `ε : G H ≅ 𝟭` carries the bijections `a_{H y}⁻¹ p'(ε_y)⁻¹`, and its composites with `(G, a)` are
-  isomorphic over `R_k` to the identities (`MapOver.quasiInverse_comp_isoOver`,
-  `MapOver.comp_quasiInverse_isoOver`).
+  morphisms, is an isomorphism onto the object (`cutHom`, `cutIso`, `cutHom_base_φ`,
+  `cutHom_base_g`). So the union is essentially surjective, and an equivalence of groupoids
+  (`unionMap_isEquivalence`).
+* `MapOver.id`, `MapOver.comp`, `MapOver.IsoOverBy`, `MapOver.IsoOver`: the identities and
+  composites of maps over `R_k`, and maps isomorphic over `R_k`, by a given natural isomorphism or
+  by some; `MapOver.quasiInverse`: a functor `H` with `ε : G H ≅ 𝟭` carries the bijections
+  `a_{H y}⁻¹ p'(ε_y)⁻¹`, and its composites with `(G, a)` are isomorphic over `R_k` to the
+  identities (`MapOver.quasiInverse_comp_isoOverBy`, `MapOver.comp_quasiInverse_isoOverBy`).
 * `cutFunctor`, `cutMap`: Cut as a functor and a map over `R_k`, a quasi-inverse of the union; its
   composites with the union are isomorphic over `R_k` to the identities (`cutMap_comp_unionMap`,
-  `unionMap_comp_cutMap`), by the renamings `(D, u) ↦ u` and by morphisms whose morphisms of
-  instances are identities (`unionCutIso_hom_app_g_heq`).
+  `unionMap_comp_cutMap`), by the renamings `(D, u) ↦ u` (`cutMap_comp_unionMap_by`,
+  `cutUnionIso_hom_app`) and by morphisms whose morphisms of instances are identities
+  (`unionMap_comp_cutMap_by`, `unionCutIso_hom_app_g_heq`).
 * `nonempty_iso_union_iff_connected`: an object is isomorphic to the union of a family with one
   element exactly when its link graph is connected, which includes nonempty.
 * `unionMap_natural`: for a map `(G, a)` over `R_k`, `Union ∘ Fam(Int_σ(G, a))` and
-  `E_σ(Fam(G, a)) ∘ Union` are isomorphic over `R_k` by the identities of instances (`natHom`),
-  with `Fam(G, a)` and `Int_σ(G, a)` from `Families.lean` (`famMap`, `intMap`); Paper I's appendix
-  has them equal.
+  `E_σ(Fam(G, a)) ∘ Union` are isomorphic over `R_k` by the identities of instances
+  (`unionMap_natural_by`, `unionNatIso_hom_app_base`), with `Fam(G, a)` and `Int_σ(G, a)` from
+  `Families.lean` (`famMap`, `intMap`); Paper I's appendix has them equal.
 -/
 
 open CategoryTheory
@@ -346,6 +348,11 @@ the bijections `(j, (v, r)) ↦ ((j, v), r)` on residuals. -/
 noncomputable def unionMap : MapOver (fam (int h2 σ X)) (marked h2 σ (fam X)) where
   G := unionFunctor h2 h3 h4
   a := unionIso h2 h3 h4
+
+/-- The bijections of the union on residuals send `(j, (v, r))` to `((j, v), r)`. -/
+theorem unionMap_pos (F : (fam (int h2 σ X)).Obj) (j : F.V) (q : Unmatched (F.x j).toMarked.N) :
+    ((unionMap h2 h3 h4).pos F ⟨j, q⟩).1 = ⟨⟨j, q.1.1⟩, q.1.2⟩ :=
+  rfl
 
 /-- **The union keeps weights and degrees**: they multiply and add over the same objects. -/
 theorem unionMap_keeps : (unionMap (X := X) (σ := σ) h2 h3 h4).Keeps := fun F => by
@@ -875,6 +882,11 @@ noncomputable def cutIso : (unionFunctor h2 h3 h4).obj (cut z h2 h3 h4) ≅ z :=
 @[simp]
 theorem cutIso_hom : (cutIso z h2 h3 h4).hom = cutHom z h2 h3 h4 := rfl
 
+/-- The renaming sends the instance `(D, u)` of the union of the cut to `u`. -/
+theorem cutHom_base_φ (D : (links z).ConnectedComponent) (u : D) :
+    (cutHom z h2 h3 h4).base.φ ⟨D, u⟩ = u.1 :=
+  rfl
+
 /-- The renaming `(D, u) ↦ u` has identity morphisms of instances. -/
 theorem cutHom_base_g (u : (unionFamily fun D => cutMarked z h2 h3 h4 D).V) :
     (cutHom z h2 h3 h4).base.g u = 𝟙 ((unionFamily fun D => cutMarked z h2 h3 h4 D).x u) :=
@@ -901,10 +913,15 @@ def MapOver.comp (F : MapOver X Y) (F' : MapOver Y Z) : MapOver X Z where
   G := F.G ⋙ F'.G
   a := F.a ≪≫ Functor.isoWhiskerLeft F.G F'.a ≪≫ (Functor.associator _ _ _).symm
 
+/-- A natural isomorphism `β : G ≅ G'` makes two maps `(G, a)` and `(G', a')` over `R_k`
+isomorphic over `R_k` when `p'(β_y) a_y = a'_y` for every `y`. -/
+def MapOver.IsoOverBy (F F' : MapOver X Y) (β : F.G ≅ F'.G) : Prop :=
+  ∀ y, F.a.hom.app y ≫ Y.p.map (β.hom.app y) = F'.a.hom.app y
+
 /-- Two maps `(G, a)` and `(G', a')` over `R_k` are **isomorphic over `R_k`** when a natural
 isomorphism `β : G ≅ G'` has `p'(β_y) a_y = a'_y` for every `y`. -/
 def MapOver.IsoOver (F F' : MapOver X Y) : Prop :=
-  ∃ β : F.G ≅ F'.G, ∀ y, F.a.hom.app y ≫ Y.p.map (β.hom.app y) = F'.a.hom.app y
+  ∃ β : F.G ≅ F'.G, F.IsoOverBy F' β
 
 variable (F : MapOver X Y) (H : Y.Obj ⥤ X.Obj) (ε : H ⋙ F.G ≅ 𝟭 _)
 
@@ -915,17 +932,22 @@ def MapOver.quasiInverse : MapOver Y X where
   a := (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight ε.symm _ ≪≫
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ F.a.symm
 
+/-- `ε` makes `(G, a) (H, b)` isomorphic over `R_k` to the identity. -/
+theorem MapOver.quasiInverse_comp_isoOverBy :
+    ((F.quasiInverse H ε).comp F).IsoOverBy (MapOver.id _) ε := fun y => by
+  simp [MapOver.quasiInverse, MapOver.comp, MapOver.id, ← Functor.map_comp]
+
 /-- `(G, a) (H, b)` is isomorphic over `R_k` to the identity, by `ε`. -/
 theorem MapOver.quasiInverse_comp_isoOver :
     ((F.quasiInverse H ε).comp F).IsoOver (MapOver.id _) :=
-  ⟨ε, fun y => by simp [MapOver.quasiInverse, MapOver.comp, MapOver.id, ← Functor.map_comp]⟩
+  ⟨ε, F.quasiInverse_comp_isoOverBy H ε⟩
 
-/-- `(H, b) (G, a)` is isomorphic over `R_k` to the identity, by any `η : H G ≅ 𝟭` with
-`G(η_x) = ε_{G x}`. -/
-theorem MapOver.comp_quasiInverse_isoOver (η : F.G ⋙ H ≅ 𝟭 _)
+/-- Every `η : H G ≅ 𝟭` with `G(η_x) = ε_{G x}` makes `(H, b) (G, a)` isomorphic over `R_k` to the
+identity. -/
+theorem MapOver.comp_quasiInverse_isoOverBy (η : F.G ⋙ H ≅ 𝟭 _)
     (hη : ∀ x, F.G.map (η.hom.app x) = ε.hom.app (F.G.obj x)) :
-    (F.comp (F.quasiInverse H ε)).IsoOver (MapOver.id _) := by
-  refine ⟨η, fun x => ?_⟩
+    (F.comp (F.quasiInverse H ε)).IsoOverBy (MapOver.id _) η := by
+  intro x
   have h := F.a.inv.naturality (η.hom.app x)
   simp only [Functor.comp_map, Functor.id_obj, Functor.comp_obj, hη] at h
   simp only [MapOver.quasiInverse, MapOver.comp, MapOver.id, Iso.trans_hom, Iso.symm_hom,
@@ -935,6 +957,13 @@ theorem MapOver.comp_quasiInverse_isoOver (η : F.G ⋙ H ≅ 𝟭 _)
     Category.assoc, Functor.id_obj, Functor.comp_obj]
   rw [← h, ← Functor.map_comp_assoc, Iso.inv_hom_id_app]
   simp
+
+/-- `(H, b) (G, a)` is isomorphic over `R_k` to the identity, by any `η : H G ≅ 𝟭` with
+`G(η_x) = ε_{G x}`. -/
+theorem MapOver.comp_quasiInverse_isoOver (η : F.G ⋙ H ≅ 𝟭 _)
+    (hη : ∀ x, F.G.map (η.hom.app x) = ε.hom.app (F.G.obj x)) :
+    (F.comp (F.quasiInverse H ε)).IsoOver (MapOver.id _) :=
+  ⟨η, F.comp_quasiInverse_isoOverBy H ε η hη⟩
 
 end MapsOver
 
@@ -972,6 +1001,12 @@ noncomputable def cutUnionIso :
     cutFunctor (X := X) (σ := σ) h2 h3 h4 ⋙ unionFunctor h2 h3 h4 ≅ 𝟭 _ :=
   NatIso.ofComponents (fun z => cutIso z h2 h3 h4) fun f => by simp [cutFunctor]
 
+/-- The components of `cutUnionIso` are the renamings `(D, u) ↦ u` (`cutHom_base_φ`), whose
+morphisms of instances are identities (`cutHom_base_g`). -/
+theorem cutUnionIso_hom_app (z : K.Marked σ (fam X)) :
+    (cutUnionIso h2 h3 h4).hom.app z = cutHom z h2 h3 h4 :=
+  rfl
+
 /-- The cut of the union is the identity, by the morphisms whose unions are the renamings. -/
 noncomputable def unionCutIso :
     unionFunctor (X := X) (σ := σ) h2 h3 h4 ⋙ cutFunctor h2 h3 h4 ≅ 𝟭 _ :=
@@ -998,17 +1033,32 @@ make the renamings morphisms over `R_k`. -/
 noncomputable def cutMap : MapOver (marked h2 σ (fam X)) (fam (int h2 σ X)) :=
   (unionMap h2 h3 h4).quasiInverse (cutFunctor h2 h3 h4) (cutUnionIso h2 h3 h4)
 
+/-- The renamings `(D, u) ↦ u`, `cutUnionIso`, make the cut followed by the union isomorphic over
+`R_k` to the identity. -/
+theorem cutMap_comp_unionMap_by :
+    ((cutMap (X := X) (σ := σ) h2 h3 h4).comp (unionMap h2 h3 h4)).IsoOverBy (MapOver.id _)
+      (cutUnionIso h2 h3 h4) :=
+  MapOver.quasiInverse_comp_isoOverBy _ _ _
+
 /-- **The cut followed by the union is isomorphic over `R_k` to the identity**, by the renamings
-`(D, u) ↦ u` (Paper I, Theorem 4.14). -/
+`(D, u) ↦ u` (Paper I, Theorem 4.14; `cutMap_comp_unionMap_by`). -/
 theorem cutMap_comp_unionMap :
     ((cutMap (X := X) (σ := σ) h2 h3 h4).comp (unionMap h2 h3 h4)).IsoOver (MapOver.id _) :=
-  MapOver.quasiInverse_comp_isoOver _ _ _
+  ⟨_, cutMap_comp_unionMap_by h2 h3 h4⟩
+
+/-- The morphisms whose unions are the renamings, `unionCutIso`, make the union followed by the
+cut isomorphic over `R_k` to the identity. -/
+theorem unionMap_comp_cutMap_by :
+    ((unionMap (X := X) (σ := σ) h2 h3 h4).comp (cutMap h2 h3 h4)).IsoOverBy (MapOver.id _)
+      (unionCutIso h2 h3 h4) :=
+  MapOver.comp_quasiInverse_isoOverBy (unionMap h2 h3 h4) (cutFunctor h2 h3 h4)
+    (cutUnionIso h2 h3 h4) (unionCutIso h2 h3 h4) (map_unionCutIso_hom h2 h3 h4)
 
 /-- **The union followed by the cut is isomorphic over `R_k` to the identity**, by the morphisms
-whose unions are the renamings (Paper I, Theorem 4.14). -/
+whose unions are the renamings (Paper I, Theorem 4.14; `unionMap_comp_cutMap_by`). -/
 theorem unionMap_comp_cutMap :
     ((unionMap (X := X) (σ := σ) h2 h3 h4).comp (cutMap h2 h3 h4)).IsoOver (MapOver.id _) :=
-  MapOver.comp_quasiInverse_isoOver _ _ _ (unionCutIso h2 h3 h4) (map_unionCutIso_hom h2 h3 h4)
+  ⟨_, unionMap_comp_cutMap_by h2 h3 h4⟩
 
 /-- **One member** (Paper I, Theorem 4.14): an object of `E_σ(Fam(X))` is isomorphic to the union
 of a family with one element exactly when its link graph is connected, that is, when its index
@@ -1138,16 +1188,33 @@ noncomputable def unionNatIso :
       heq_of_eq ((Category.comp_id _).trans (Category.id_comp _).symm)
 
 omit [Fintype J] in
+/-- The components of `unionNatIso` are identities of the instances: as morphisms of families,
+each is the identity of the union of the images. -/
+theorem unionNatIso_hom_app_base (A : (fam (int h2 σ X)).Obj) :
+    ((unionNatIso h2 h3 h4 F).hom.app A).base =
+      𝟙 (unionFamily fun j => markedMapObj h2 σ (famMap F) (A.x j).toMarked) :=
+  rfl
+
+omit [Fintype J] in
+/-- The identities of instances, `unionNatIso`, make `Union ∘ Fam(Int_σ(G, a))` and
+`E_σ(Fam(G, a)) ∘ Union` isomorphic over `R_k`. -/
+theorem unionMap_natural_by :
+    ((famMap (intMap F h2 σ)).comp (unionMap h2 h3 h4)).IsoOverBy
+      ((unionMap h2 h3 h4).comp (markedMap h2 σ (famMap F))) (unionNatIso h2 h3 h4 F) :=
+  fun A => ContractionSystem.hom_ext <| Equiv.ext fun ⟨j, q⟩ =>
+    Subtype.ext <| Family.posEquiv_id_apply
+      (unionFamily fun j => markedMapObj h2 σ (famMap F) (A.x j).toMarked)
+      ⟨⟨j, q.1.1⟩, F.pos _ q.1.2⟩
+
+omit [Fintype J] in
 /-- **The union is natural in maps over `R_k`** (Paper I, Theorem 4.14): for a map `(G, a)` from
 `X` to `X'` over `R_k`, `Union ∘ Fam(Int_σ(G, a))` and `E_σ(Fam(G, a)) ∘ Union` are isomorphic
-over `R_k`, by the identities of instances, where Paper I has them equal. -/
+over `R_k`, by the identities of instances (`unionMap_natural_by`, `unionNatIso_hom_app_base`),
+where Paper I has them equal. -/
 theorem unionMap_natural :
     ((famMap (intMap F h2 σ)).comp (unionMap h2 h3 h4)).IsoOver
       ((unionMap h2 h3 h4).comp (markedMap h2 σ (famMap F))) :=
-  ⟨unionNatIso h2 h3 h4 F, fun A => ContractionSystem.hom_ext <| Equiv.ext fun ⟨j, q⟩ =>
-    Subtype.ext <| Family.posEquiv_id_apply
-      (unionFamily fun j => markedMapObj h2 σ (famMap F) (A.x j).toMarked)
-      ⟨⟨j, q.1.1⟩, F.pos _ q.1.2⟩⟩
+  ⟨_, unionMap_natural_by h2 h3 h4 F⟩
 
 end Naturality
 
