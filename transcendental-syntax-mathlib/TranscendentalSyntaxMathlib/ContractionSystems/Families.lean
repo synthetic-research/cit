@@ -281,6 +281,101 @@ noncomputable def int (X : GroupoidOver.{u, v, w, w', x, x'} K) :
   weight_eq _ _ f := (fam X).weight_eq (Marked.Hom.base f)
   degree_eq _ _ f := (fam X).degree_eq (Marked.Hom.base f)
 
+/-! ## Maps of families and executions -/
+
+section Maps
+
+universe y y'
+
+variable {Y : GroupoidOver.{u, v, w, w', y, y'} K} (F : MapOver X Y)
+
+/-- The family `(G x_v)_v`. -/
+abbrev famMapObj (A : Family X) : Family Y where
+  V := A.V
+  x v := F.G.obj (A.x v)
+
+/-- The morphism `(φ, (G g_v)_v)` of families. -/
+def famMapHom {A A' : Family X} (f : A ⟶ A') : famMapObj F A ⟶ famMapObj F A' :=
+  (⟨f.φ, fun v => F.G.map (f.g v)⟩ : Family.Hom (famMapObj F A) (famMapObj F A'))
+
+/-- The functor of `Fam(G, a)`. -/
+def famMapFunctor : Family X ⥤ Family Y where
+  obj := famMapObj F
+  map := famMapHom F
+  map_id A := Family.Hom.ext' rfl fun v => by simp [famMapHom]
+  map_comp f g := Family.Hom.ext' rfl fun v => by simp [famMapHom]
+
+/-- The bijection `(v, r) ↦ (v, a_{x_v}(r))` of positions. -/
+def famPosEquiv (A : Family X) : A.Pos ≃ (famMapObj F A).Pos :=
+  Equiv.sigmaCongrRight fun v => F.pos (A.x v)
+
+theorem transport_famPosEquiv (A : Family X) :
+    K.transport (famPosEquiv F A) A.conf = (famMapObj F A).conf := by
+  have h := K.transport_prod (S := fun v => (X.p.obj (A.x v)).S)
+    (S' := fun v => (Y.p.obj (F.G.obj (A.x v))).S) (Equiv.refl A.V)
+    (fun v => F.pos (A.x v)) (fun v => (X.p.obj (A.x v)).C)
+    (fun v => (Y.p.obj (F.G.obj (A.x v))).C) fun v => (F.a.hom.app (A.x v)).transport_eq
+  refine Eq.trans ?_ h
+  refine K.transport_congr (Equiv.ext fun _ => ?_) _
+  rfl
+
+/-- **The map `Fam(G, a)`** (Paper I, Lemma 4.11(2), `staging:lem:maps`, STR-054): it sends
+`(x_v)_v` to `(G x_v)_v` and `(φ, g)` to `(φ, (G g_v)_v)`, with the bijections
+`(v, r) ↦ (v, a_{x_v}(r))`. -/
+noncomputable def famMap : MapOver (fam X) (fam Y) where
+  G := famMapFunctor F
+  a := NatIso.ofComponents
+    (fun A => isoMk (X := (fam X).p.obj A) (Y := (fam Y).p.obj (famMapObj F A))
+      (famPosEquiv F A) (transport_famPosEquiv F A))
+    fun {A A'} f => ContractionSystem.hom_ext <| Equiv.ext fun r => by
+      obtain ⟨v, r⟩ := r
+      show (⟨f.φ v, F.pos (A'.x (f.φ v)) ((X.p.map (f.g v)).toEquiv r)⟩ :
+          (famMapObj F A').Pos) = ⟨f.φ v, (Y.p.map (F.G.map (f.g v))).toEquiv (F.pos (A.x v) r)⟩
+      rw [F.pos_naturality]
+
+theorem famMap_pos (A : Family X) (r : A.Pos) : (famMap F).pos A r = ⟨r.1, F.pos (A.x r.1) r.2⟩ :=
+  rfl
+
+/-- `Fam(G, a)` keeps weights and degrees when `(G, a)` does (Paper I, Lemma 4.11(2)). -/
+theorem famMap_keeps (hF : F.Keeps) : (famMap F).Keeps := fun A =>
+  ⟨Fintype.prod_congr _ _ fun v => (hF (A.x v)).1, Fintype.sum_congr _ _ fun v => (hF (A.x v)).2⟩
+
+variable (h2 : K.Natural) (σ : Selection Ty)
+
+/-- `E_σ(Fam(G, a))` keeps the links: the bijections `(v, r) ↦ (v, a_{x_v}(r))` keep instances. -/
+theorem adj_markedMapObj_famMap {z : K.Marked σ (fam X)} {v v' : z.y.V}
+    (h : (z.y.linkGraph z.N).Adj v v') :
+    ((markedMapObj h2 σ (famMap F) z).y.linkGraph (markedMapObj h2 σ (famMap F) z).N).Adj v v' := by
+  obtain ⟨hne, t, ht, r, r', hr, hr'⟩ := h
+  exact ⟨hne, Sym2.map (famPosEquiv F z.y) t, Finset.mem_map_of_mem _ ht, F.pos (z.y.x v) r,
+    F.pos (z.y.x v') r', Sym2.mem_map.2 ⟨⟨v, r⟩, hr, rfl⟩, Sym2.mem_map.2 ⟨⟨v', r'⟩, hr', rfl⟩⟩
+
+/-- The execution `Int_σ(G, a)(e)`: the image of `e` in `E_σ(Fam(Y))`, connected as `e` is. -/
+noncomputable def intMapObj (e : Execution σ X) : Execution σ Y where
+  toMarked := markedMapObj h2 σ (famMap F) e.toMarked
+  connected :=
+    e.connected.map ⟨fun v => v, fun h => adj_markedMapObj_famMap F h2 σ h⟩ fun v => ⟨v, rfl⟩
+
+/-- The functor of `Int_σ(G, a)`, the restriction of that of `E_σ(Fam(G, a))`. -/
+noncomputable def intMapFunctor : Execution σ X ⥤ Execution σ Y where
+  obj := intMapObj F h2 σ
+  map g := markedMapHom h2 σ (famMap F) g
+  map_id e := (markedMapFunctor h2 σ (famMap F)).map_id e.toMarked
+  map_comp f g := (markedMapFunctor h2 σ (famMap F)).map_comp f g
+
+/-- **The map `Int_σ(G, a)`** (Paper I, Lemma 4.11(2)): the restriction of `E_σ(Fam(G, a))` to
+the executions. -/
+noncomputable def intMap : MapOver (int h2 σ X) (int h2 σ Y) where
+  G := intMapFunctor F h2 σ
+  a := NatIso.ofComponents (fun e => (markedMap h2 σ (famMap F)).a.app e.toMarked)
+    fun g => (markedMap h2 σ (famMap F)).a.hom.naturality g
+
+/-- `Int_σ(G, a)` keeps weights and degrees when `(G, a)` does (Paper I, Lemma 4.11(2)). -/
+theorem intMap_keeps (hF : F.Keeps) : (intMap F h2 σ).Keeps := fun e =>
+  famMap_keeps F hF e.toMarked.y
+
+end Maps
+
 end ContractionSystem
 
 end Contraction

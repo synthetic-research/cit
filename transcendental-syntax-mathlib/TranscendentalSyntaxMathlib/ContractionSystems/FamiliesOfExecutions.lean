@@ -376,6 +376,12 @@ theorem adj_union_of_adj {j : J} {v v' : (Γ j).y.V} (h : ((Γ j).y.linkGraph (�
 
 end Links
 
+/-- Equal morphisms of families have the same morphisms of instances. -/
+theorem Family.Hom.g_heq_of_eq {X : GroupoidOver.{u, v, w, w', x, x'} K} {A B : Family X}
+    {f f' : A ⟶ B} (h : f = f') (v : A.V) : HEq (f.g v) (f'.g v) := by
+  subst h
+  rfl
+
 /-- Renaming an instance along an equality of indices does not move its occurrences. -/
 theorem Family.pos_eqToHom {X : GroupoidOver.{u, v, w, w', x, x'} K} (F : Family X) {u u' : F.V}
     (e : u = u') (r : (X.p.obj (F.x u)).S) :
@@ -592,8 +598,10 @@ variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty} (z : K.Ma
 /-- The graph of the links of an object of `E_σ(Fam(X))`, on its instances. -/
 abbrev links : SimpleGraph z.y.V := z.y.linkGraph z.N
 
-/-- The connected components of the links: finitely many, as the instances are. -/
-noncomputable instance fintypeComponents : Fintype (links z).ConnectedComponent :=
+omit z in
+/-- The connected components of the links of a family: finitely many, as the instances are. -/
+noncomputable instance Family.fintypeComponents (B : Family X) (N : Finset (Sym2 B.Pos)) :
+    Fintype (B.linkGraph N).ConnectedComponent :=
   Fintype.ofFinite _
 
 /-- The instances of a connected component `D` of the links, with their objects. -/
@@ -773,7 +781,7 @@ theorem connected_cut (D : (links z).ConnectedComponent) :
 an object of `E_σ(Fam(X))`. -/
 noncomputable def cut : (fam (int h2 σ X)).Obj where
   V := (links z).ConnectedComponent
-  fintype := fintypeComponents z
+  fintype := Family.fintypeComponents z.y z.N
   x D := ⟨cutMarked z h2 h3 h4 D, connected_cut z D⟩
 
 /-- The renaming `(D, u) ↦ u` of the instances of the union of the cut. -/
@@ -838,6 +846,11 @@ noncomputable def cutIso : (unionFunctor h2 h3 h4).obj (cut z h2 h3 h4) ≅ z :=
 
 @[simp]
 theorem cutIso_hom : (cutIso z h2 h3 h4).hom = cutHom z h2 h3 h4 := rfl
+
+/-- The renaming `(D, u) ↦ u` has identity morphisms of instances. -/
+theorem cutHom_base_g (u : (unionFamily fun D => cutMarked z h2 h3 h4 D).V) :
+    (cutHom z h2 h3 h4).base.g u = 𝟙 ((unionFamily fun D => cutMarked z h2 h3 h4 D).x u) :=
+  rfl
 
 end Cut
 
@@ -944,6 +957,14 @@ theorem map_unionCutIso_hom (F : (fam (int h2 σ X)).Obj) :
       (cutUnionIso h2 h3 h4).hom.app ((unionFunctor h2 h3 h4).obj F) :=
   (unionFunctor h2 h3 h4).map_preimage _
 
+/-- **The components of `unionCutIso` are renamings**: their morphisms of instances are
+identities. -/
+theorem unionCutIso_hom_app_g_heq (F : (fam (int h2 σ X)).Obj)
+    (D : (links (unionMarked (fun j => (F.x j).toMarked) h2 h3 h4)).ConnectedComponent) (u : D) :
+    HEq ((((unionCutIso h2 h3 h4).hom.app F).g D).base.g u)
+      (𝟙 ((unionMarked (fun j => (F.x j).toMarked) h2 h3 h4).y.x u.1)) :=
+  Family.Hom.g_heq_of_eq (congrArg Marked.Hom.base (map_unionCutIso_hom h2 h3 h4 F)) ⟨D, u⟩
+
 /-- **Cut as a map over `R_k`** (Paper I, Theorem 4.14), with the bijections on residuals that
 make the renamings morphisms over `R_k`. -/
 noncomputable def cutMap : MapOver (marked h2 σ (fam X)) (fam (int h2 σ X)) :=
@@ -993,6 +1014,114 @@ theorem nonempty_iso_union_iff_connected (z : K.Marked σ (fam X)) :
         ((links z).connectedComponentMk hc.nonempty.some)⟩, ⟨cutIso z h2 h3 h4⟩⟩
 
 end Equivalence
+
+/-! ## Naturality in maps over `R_k` -/
+
+section Naturality
+
+universe y y'
+
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {X' : GroupoidOver.{u, v, w, w', y, y'} K}
+  {σ : Selection Ty} (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged) (F : MapOver X X')
+
+/-- The identity of a family moves no occurrence. -/
+theorem Family.posEquiv_id_apply {Y : GroupoidOver.{u, v, w, w', y, y'} K} (B : Family Y)
+    (q : B.Pos) : Family.posEquiv (𝟙 B) q = q := by
+  obtain ⟨v, r⟩ := q
+  show (⟨v, (Y.p.map (𝟙 (B.x v))).toEquiv r⟩ : B.Pos) = ⟨v, r⟩
+  rw [Y.p.map_id]
+  rfl
+
+variable {J : Type u} [Fintype J] (Γ : J → K.Marked σ (fam X))
+
+theorem famMap_pos_unionInj (j : J) (q : (Γ j).y.Pos) :
+    (famMap F).pos (unionFamily Γ) (unionInj Γ j q) =
+      unionInj (fun j => markedMapObj h2 σ (famMap F) (Γ j)) j ((famMap F).pos (Γ j).y q) :=
+  rfl
+
+theorem mem_unionN_markedMapObj_iff
+    (t : Sym2 (unionFamily fun j => markedMapObj h2 σ (famMap F) (Γ j)).Pos) :
+    t ∈ (markedMapObj h2 σ (famMap F) (unionMarked Γ h2 h3 h4)).N ↔
+      t ∈ unionN fun j => markedMapObj h2 σ (famMap F) (Γ j) := by
+  constructor
+  · intro ht
+    obtain ⟨t', ht', rfl⟩ := Finset.mem_map.1 ht
+    obtain ⟨j, t₀, ht₀, rfl⟩ := (mem_unionN Γ).1 ht'
+    exact (mem_unionN _).2 ⟨j, Sym2.map ((famMap F).pos (Γ j).y) t₀,
+      Finset.mem_map_of_mem _ ht₀, (Sym2.map_map t₀).trans
+        (Sym2.map_map (g := (famMap F).pos (unionFamily Γ)) (f := unionInj Γ j) t₀).symm⟩
+  · intro ht
+    obtain ⟨j, t₀, ht₀, rfl⟩ := (mem_unionN _).1 ht
+    obtain ⟨t₁, ht₁, rfl⟩ := Finset.mem_map.1 ht₀
+    exact Finset.mem_map.2 ⟨Sym2.map (unionInj Γ j) t₁, (map_unionInj_mem_unionN Γ).2 ht₁,
+      (Sym2.map_map t₁).trans (Sym2.map_map (f := (famMap F).pos (Γ j).y)
+        (g := unionInj (fun j => markedMapObj h2 σ (famMap F) (Γ j)) j) t₁).symm⟩
+
+/-- The marks of the image of the union are those of the union of the images. -/
+theorem c_markedMapObj_union
+    (t : Sym2 (unionFamily fun j => markedMapObj h2 σ (famMap F) (Γ j)).Pos) :
+    (markedMapObj h2 σ (famMap F) (unionMarked Γ h2 h3 h4)).c t =
+      unionC (fun j => markedMapObj h2 σ (famMap F) (Γ j)) t := by
+  by_cases ht : t ∈ unionN fun j => markedMapObj h2 σ (famMap F) (Γ j)
+  · obtain ⟨j, t₀, -, rfl⟩ := (mem_unionN _).1 ht
+    have e : Sym2.map ((famMap F).pos (unionFamily Γ)).symm
+        (Sym2.map (unionInj (fun j => markedMapObj h2 σ (famMap F) (Γ j)) j) t₀) =
+          Sym2.map (unionInj Γ j) (Sym2.map ((famMap F).pos (Γ j).y).symm t₀) :=
+      (Sym2.map_map t₀).trans
+        (Sym2.map_map (g := unionInj Γ j) (f := ((famMap F).pos (Γ j).y).symm) t₀).symm
+    exact (congrArg (unionC Γ) e).trans ((unionC_map Γ j _).trans
+      (unionC_map (fun j => markedMapObj h2 σ (famMap F) (Γ j)) j t₀).symm)
+  · have hn : Sym2.map ((famMap F).pos (unionFamily Γ)).symm t ∉ unionN Γ := fun h' =>
+      ht ((mem_unionN_markedMapObj_iff h2 h3 h4 F Γ t).1 (Finset.mem_map_equiv.2 h'))
+    exact (unionC_eq_zero Γ hn).trans (unionC_eq_zero _ ht).symm
+
+/-- The identity of the instances of the union of the images, as a morphism of families onto the
+family of the image of the union. -/
+noncomputable def natBase :
+    (unionMarked (fun j => markedMapObj h2 σ (famMap F) (Γ j)) h2 h3 h4).y ⟶
+      (markedMapObj h2 σ (famMap F) (unionMarked Γ h2 h3 h4)).y :=
+  𝟙 (unionFamily fun j => markedMapObj h2 σ (famMap F) (Γ j))
+
+theorem map_posEquiv_natBase
+    (t : Sym2 (unionFamily fun j => markedMapObj h2 σ (famMap F) (Γ j)).Pos) :
+    Sym2.map (Family.posEquiv (natBase h2 h3 h4 F Γ)) t = t :=
+  (congrArg (Sym2.map · t) (funext (Family.posEquiv_id_apply _))).trans (congrFun Sym2.map_id' t)
+
+/-- **The union of the images is the image of the union**, by the identity of instances. -/
+noncomputable def natHom :
+    unionMarked (fun j => markedMapObj h2 σ (famMap F) (Γ j)) h2 h3 h4 ⟶
+      markedMapObj h2 σ (famMap F) (unionMarked Γ h2 h3 h4) where
+  base := natBase h2 h3 h4 F Γ
+  map_N := map_equiv_eq_of_mem_iff _ fun t =>
+    (congrArg (· ∈ (markedMapObj h2 σ (famMap F) (unionMarked Γ h2 h3 h4)).N)
+      (map_posEquiv_natBase h2 h3 h4 F Γ t)).to_iff.trans
+      (mem_unionN_markedMapObj_iff h2 h3 h4 F Γ t)
+  map_c t := (congrArg (markedMapObj h2 σ (famMap F) (unionMarked Γ h2 h3 h4)).c
+    (map_posEquiv_natBase h2 h3 h4 F Γ t)).trans (c_markedMapObj_union h2 h3 h4 F Γ t)
+
+omit [Fintype J] in
+/-- The isomorphism between the two composites, by the identity of instances. -/
+noncomputable def unionNatIso :
+    (famMap (intMap F h2 σ)).G ⋙ unionFunctor h2 h3 h4 ≅
+      unionFunctor h2 h3 h4 ⋙ (markedMap h2 σ (famMap F)).G :=
+  NatIso.ofComponents
+    (fun A => (Groupoid.isoEquivHom _ _).symm (natHom h2 h3 h4 F fun j => (A.x j).toMarked))
+    fun _ => Marked.hom_ext <| Family.Hom.hext (Equiv.ext fun _ => rfl) fun _ =>
+      heq_of_eq ((Category.comp_id _).trans (Category.id_comp _).symm)
+
+omit [Fintype J] in
+/-- **The union is natural in maps over `R_k`** (Paper I, Theorem 4.14): for a map `(G, a)` from
+`X` to `X'` over `R_k`, `Union ∘ Fam(Int_σ(G, a))` and `E_σ(Fam(G, a)) ∘ Union` are isomorphic
+over `R_k`, by the identities of instances, where Paper I has them equal. -/
+theorem unionMap_natural :
+    ((famMap (intMap F h2 σ)).comp (unionMap h2 h3 h4)).IsoOver
+      ((unionMap h2 h3 h4).comp (markedMap h2 σ (famMap F))) :=
+  ⟨unionNatIso h2 h3 h4 F, fun A => ContractionSystem.hom_ext <| Equiv.ext fun ⟨j, q⟩ =>
+    Subtype.ext <| Family.posEquiv_id_apply
+      (unionFamily fun j => markedMapObj h2 σ (famMap F) (A.x j).toMarked)
+      ⟨⟨j, q.1.1⟩, F.pos _ q.1.2⟩⟩
+
+end Naturality
 
 end ContractionSystem
 
