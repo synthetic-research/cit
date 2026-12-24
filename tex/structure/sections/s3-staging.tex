@@ -645,8 +645,8 @@ is.
 \paragraph{Survivors.} A link of an admissible interaction joins two
 literals with one symbol, the \emph{symbol} of the link, and the link is
 \emph{on} $A$ when its symbol is in $A$. A position that an execution
-leaves unlinked keeps its type, and that type is not required
-(Lemma~\ref{lem:inert}(1)). In stellar resolution, relative to a requirement
+leaves unlinked keeps its type, and the execution does not require that
+type (Lemma~\ref{lem:inert}(1)). In stellar resolution, relative to a requirement
 that contains $\Req(X)$, no label of $X$ is then complementary to a label
 on $A$ that an interaction accepted on $A$ leaves unlinked, and no two
 values that two such interactions leave unlinked on $A$ are complementary:
@@ -654,8 +654,9 @@ residuals never link on $A$ (Lemma~\ref{lem:inert}(2)). So a context free
 of $A$ can neither link the residuals of $X_A$ on $A$ nor require them, and
 a second execution is blind to $A$: $\Int_B(X_A + W) = \Int_{A \cup B}(X_A
 + W)$ for $W$ free of $A$ and every set of symbols $B$
-(Lemma~\ref{lem:inert}(3)). The survivors stay in the residuals;
-execution does not eliminate $A$. In the first stage, a programme with no
+(Lemma~\ref{lem:inert}(3)). The literals on $A$ that the first stage
+leaves unlinked, its \emph{survivors}, stay in the residuals; execution
+does not eliminate $A$. In the first stage, a programme with no
 label on $A$ stays aside: executing $X + W$ on $A$, relative to any
 requirement, executes $X$ and leaves each object of $W$ alone
 (Corollary~\ref{cor:sums}).
