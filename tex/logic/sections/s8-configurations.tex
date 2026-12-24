@@ -21,7 +21,15 @@ For multiplicative linear logic without units, \slack\ types
 characterise the proof nets at every focus that accepts an invertible
 scalar $\lambda\emptyconf$ and some other scalar, and the mix nets, each
 with the factor $\lambda^{1-\chi}$ fixed by the net, at the foci
-$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). For the
+$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). With the unit and
+implication they do not characterise the proofs: the linking that
+crosses the two hypotheses of $(\alpha \multimap \alpha) \multimap
+\unitp, (\alpha \multimap \alpha) \multimap \unitp \vdash \unitp$ is a
+uniform point and the series of no proof at every focus that accepts
+exactly one, two or three multiples $\lambda\emptyconf$ with $0 < \lambda
+< \infty$, and among the foci that accept finitely many such multiples
+and nothing else, a condition on their products decides where
+(Remark~\ref{cfg:rem-mll-unit} and Theorem~\ref{cfg:thm-crossed}). For the
 exponential, a lift is no longer one choice among unrelated ones: every
 lift to \slack\ types is a meet of comparison lifts, read off test
 comonoids (Theorem~\ref{cfg:thm-every-lift}). In \slack\ types, the lift that
@@ -719,6 +727,35 @@ Table~\ref{copying:table-foci} under multiplication.}
 \end{proposition}
 % status: by hand, proof in the paper
 
+\Slack\ types at a focus $\foc$ are the objects of Schalk and Steele's
+glueing of $\Kar(\Cfg)$ focused on the scalars that $\foc$ accepts, an
+orthogonality that they too call slack: an object is a triple whose
+tests meet its points in accepted scalars, a map sends points to points
+and, by composition, tests back to tests, and the unit is the object $I$
+with the one point $\mathrm{id}_I$ and the accepted scalars as its tests
+\cite[\S2.5.1 and Def.~2.9]{SchalkSteele2015}. Item~(4) is their
+observation that the points and the tests of an object are its maps from
+the unit and to the dual of the unit \cite[Fact~2.10]{SchalkSteele2015},
+which Tan proves for the full double glueing
+\cite[Prop.~1.2.1]{Tan1997}. Items~(2) and~(3) concern the binary mix
+rule, which asks for a map from the unit of the par to that of the tensor
+\cite[\S6 and Lemma~6.1]{CockettSeely1997}: the full double glueing
+supports the rule exactly when the identity is the only scalar
+\cite[p.~29]{Tan1997}, and the glueing of a compact closed category with
+finite biproducts, focused on a set of scalars that contains the
+identity, exactly when that set is $\{\mathrm{id}_I\}$
+\cite[Fact~2.12]{SchalkSteele2015}. Here a map $\cunitm \to \cunitp$ is a
+scalar $s$ with $s \cdot t = \emptyconf$ for every accepted $t$, and $s
+\cdot t = \emptyconf$ only when $s = \lambda\emptyconf$ and $t =
+\lambda^{-1}\emptyconf$ for some $0 < \lambda < \infty$, as in the proof
+of Theorem~\ref{cfg:thm-sound}(4). So at a nonempty focus there is such a
+map exactly when the focus accepts a single scalar, some
+$\lambda\emptyconf$ with $0 < \lambda < \infty$, and then it is the map
+$\lambda^{-1}\emptyconf$ of~(3); at the empty focus every scalar is one.
+A focus that accepts exactly $\emptyconf$ and $2\emptyconf$ thus has two
+maps $\cunitp \to \cunitm$, by~(2), and none $\cunitm \to \cunitp$, the
+direction that the binary mix rule needs.
+
 The \intv\ and \tgt\ kinds carry over as well, with the scalars of
 $\operatorname{Stab}(\foc)$ in the part that the absorbed scalars play
 over $\Kar(\Prog)$ (Lemma~\ref{lem:karoubi}(2)).
@@ -1015,7 +1052,9 @@ Consider \slack\ types over $\Kar(\Cfg)$.
 % status: by hand, proof in the paper
 
 The proof is in Appendix~\ref{cfg:app-unit-proofs}; item~(2) extends
-Theorem~\ref{cfg:thm-sound}(1) to the unit.
+Theorem~\ref{cfg:thm-sound}(1) to the unit. The same argument, with the
+two rules of implication added, covers intuitionistic multiplicative
+linear logic with units (Proposition~\ref{cfg:prop-imll-units}(1)).
 
 In \slack\ types the points of ${!B}$ are fixed by
 Proposition~\ref{cfg:prop-rigid}(2), and a lift is its choice of tests.
@@ -1206,6 +1245,18 @@ whose points carry codes that a test can compare, so that a cycle of a
 switching graph, or a link that is not one of the proof, shows in the
 weight of the outcome.
 
+Schalk and Steele prove results of the same shape for the glueing of a
+compact closed category with finite biproducts focused on a set of
+scalars, when the category satisfies their feeble full completeness:
+multiplicative linear logic without units is fully complete when the set
+contains the zero map and the identity
+\cite[Thm.~4.25]{SchalkSteele2015}, and, for a zero-sum-free category,
+multiplicative linear logic without units and with the mix rule when the
+set is $\{\mathrm{id}_I\}$ \cite[Thm.~5.11]{SchalkSteele2015}.
+$\Kar(\Cfg)$ has finite biproducts
+(Theorem~\ref{copying:thm-biproducts}); Theorem~\ref{cfg:thm-mll} needs
+neither feeble full completeness nor $\zs$ or $\emptyconf$ in the focus.
+
 In the \intv\ and \tgt\ kinds the picture is different, and the reason is
 linear algebra. Call a focus \emph{convex} when it accepts $\lambda s +
 (1 - \lambda) t$ whenever it accepts $s$ and $t$, for $0 \le \lambda \le
@@ -1254,6 +1305,211 @@ copies of a map, and its outcome is quadratic in the weights of the map
 at the five convex foci neither the \intv\ nor the \tgt\ kind
 characterises the proofs of MLL, and whether either does at $\widetilde{\foc_+}$,
 $\widetilde{\Fpow}$ or $\widetilde{\Frec}$ is open.
+
+\paragraph{With units.}
+\emph{Intuitionistic multiplicative linear logic with units} has the
+formulas built from atoms and $\unitp$ by $\tp$ and $\multimap$, where $A
+\multimap B$ is the formula $A^* \tm B$, as in
+Section~\ref{proofs:sec:linear}; in \slack\ types $\unitp$, $\tp$ and
+$\tm$ are read as $\cunitp$, $\ctp$ and $\ctm$, and a sequent $\Gamma
+\vdash C$ stands for ${\vdash} \Gamma^*, C$
+(Definition~\ref{cfg:def-lifts}). Its proofs use the rules listed before
+Lemma~\ref{cfg:lem-unit-proofs} other than dereliction, weakening,
+contraction and promotion, and the two rules of implication: from
+$\Gamma, A \vdash B$ to $\Gamma \vdash A \multimap B$, and from $\Gamma
+\vdash A$ and $\Delta, B \vdash C$ to $\Gamma, \Delta, A \multimap B
+\vdash C$. A linking of $\Gamma \vdash C$ is one of ${\vdash} \Gamma^*,
+C$ (Definition~\ref{def:nets}), where the unit has no leaf; the axioms of
+a cut-free proof with atomic axioms give its linking, and the series of a
+linking $\rho$ is $e^\rho$, the product of the identities of its pairs,
+as without units.
+
+\begin{proposition}[Intuitionistic multiplicative linear logic with units]\label{cfg:prop-imll-units}
+Consider \slack\ types over $\Kar(\Cfg)$ and intuitionistic
+multiplicative linear logic with units.
+\begin{enumerate}
+\item At every focus, the series of every proof of a sequent, with or
+  without cut, is a uniform point of it, and it depends neither on the
+  interpretation nor on the focus. The series of a cut-free proof with
+  atomic axioms is $e^\rho$, for its linking $\rho$.
+\item At every focus, a sequent whose formulas are built from $\unitp$
+  alone has exactly one uniform point, $\emptyconf$, which is the series
+  of each of its proofs.
+\item At the empty focus, the uniform points of a sequent $\Gamma \vdash
+  \unitp$ form a convex set.
+\item At the empty focus, let $s := \sum_\rho \lambda_\rho e^\rho$, over
+  the linkings $\rho$ of a sequent $\Gamma \vdash \unitp$, with
+  $\lambda_\rho \in [0, \infty]$, and let $\nu$ be the sum of the
+  $\lambda_\rho$ over the linkings of no cut-free proof. Then $s$
+  determines the $\lambda_\rho$, and $s$ is a uniform point exactly when
+  $\sum_\rho \lambda_\rho = 1$ and either $\nu = 0$ or $\nu^{-1} \sum
+  \lambda_\rho e^\rho$, over the linkings of no cut-free proof, is a
+  uniform point. In particular $c \, e^\rho$, for $c \in [0, \infty]$, is
+  a uniform point only if $c = 1$.
+\item At the empty focus, the two linkings $\sigma_1$ and $\sigma_2$ of
+  \begin{leftdisplay}
+  &\alpha, \alpha, (\alpha \tp \alpha) \multimap \unitp \vdash \unitp
+  \end{leftdisplay}
+  are those of cut-free proofs, and $\tfrac12 e^{\sigma_1} + \tfrac12
+  e^{\sigma_2}$ is a uniform point and the series of no proof.
+\item At the empty focus, the series of the only linking of
+  \begin{leftdisplay}
+  &((\alpha \multimap (\beta \tp \gamma)) \multimap \beta) \multimap
+    \unitp,\ (\alpha \multimap \gamma) \multimap \unitp \vdash \unitp
+  \end{leftdisplay}
+  is not a uniform point, and the sequent has no cut-free proof.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{cfg:app-imll-units}. Item~(1) is the case
+without exponentials of the soundness of intuitionistic MELL with units
+stated in Subsection~\ref{cfg:generic}. As in
+Proposition~\ref{cfg:prop-convex}, the condition in~(3) is linear: at the
+empty focus $\cunitp$ has no test, so a series is a map to $\cunitp$ when
+it sends every point to $\emptyconf$. By~(5) the empty focus does not
+characterise the proofs, already on a provable sequent, so the question
+is asked of linkings and of mixtures of their series separately
+(Section~\ref{sec:open}); by~(4), on a sequent $\Gamma \vdash \unitp$,
+every uniform convex combination of series of linkings is one of series
+of linkings of cut-free proofs exactly when no convex combination of
+series of linkings of no cut-free proof is uniform.
+
+\begin{remark}[The unit]\label{cfg:rem-mll-unit}
+Theorem~\ref{cfg:thm-mll}(2) does not extend to the unit. For a finite
+nonempty set $F$ of positive numbers, let $\foc_F$ be the focus that
+accepts exactly the $t\emptyconf$ with $t \in F$; we write $\foc_{1,\mu}$
+for $\foc_{\{1, \mu\}}$, and so on. Let $0 < \mu < \infty$ and $\mu \ne
+1$. Both scalars that $\foc_{1,\mu}$ accepts are maps $\cunitp \to
+\cunitm$ (Proposition~\ref{cfg:prop-slack}(2)), so the sequent ${\vdash}
+\unitm$, whose cut-free proofs all use the nullary mix rule, has two
+uniform points, as $\unitm$ has two points in Chu spaces over $\{0, 1\}$
+\cite[Rem.~6.2]{DevarajanHughesPlotkinPratt2026}; and no scalar is a map
+$\cunitm \to \cunitp$, the direction that the binary mix rule needs. The
+failure persists in the intuitionistic fragment, which has no sequent
+${\vdash} \unitm$. Let $N := \alpha \multimap \alpha$ and $H := N
+\multimap \unitp$. In the sequent
+\begin{leftdisplay}
+&H, H \vdash \unitp, \quad\text{that is,}\quad (\alpha \multimap \alpha)
+  \multimap \unitp,\ (\alpha \multimap \alpha) \multimap \unitp \vdash
+  \unitp,
+\end{leftdisplay}
+let $\rho_{\mathrm{id}}$ be the linking that joins, in each hypothesis,
+the argument of $\alpha \multimap \alpha$ to its result, and
+$\rho_{\mathrm{sw}}$, the \emph{crossed linking}, the one that joins the
+argument in each hypothesis to the result in the other. The cut-free
+proofs of the sequent with atomic axioms all have the linking
+$\rho_{\mathrm{id}}$, and $e^{\rho_{\mathrm{sw}}}$ is the series of no
+proof: the series of every proof is a uniform point at every focus
+(Proposition~\ref{cfg:prop-imll-units}(1)), and $e^{\rho_{\mathrm{sw}}}$
+is not one at the empty focus. Yet $e^{\rho_{\mathrm{sw}}}$ is a uniform
+point at $\foc_{1,\mu}$, and at many other foci $\foc_F$
+(Theorem~\ref{cfg:thm-crossed}). Read as the one-sided sequent it stands
+for, the sequent has a cut-free proof with the linking
+$\rho_{\mathrm{sw}}$ in multiplicative linear logic with units and both
+mix rules, with one nullary and one binary mix, and every such proof uses
+both mix rules, equally often; once the units are erased,
+$\rho_{\mathrm{sw}}$ is a mix net and no proof net
+(Lemma~\ref{cfg:lem-mix-units}). So $e^{\rho_{\mathrm{sw}}}$ is uniform at
+$\foc_{1,\mu}$, although no reading of the binary mix rule is sound there
+(Theorem~\ref{cfg:thm-sound}(4)); the nullary rule is sound there, read
+as $\emptyconf$ or as $\mu\emptyconf$ (Theorem~\ref{cfg:thm-sound}(2)).
+Not every linking of a cut-free proof with both mix rules gives a uniform
+point there: the sequent
+\begin{leftdisplay}
+&(((\alpha \multimap \unitp) \multimap \unitp) \multimap \alpha)
+  \multimap \unitp \vdash \unitp
+\end{leftdisplay}
+has one linking, that of a cut-free proof with one binary and one nullary
+mix, and every cut-free proof of it uses both mix rules; but at every
+nonempty focus other than the $\eqto{\lambda\emptyconf}$, $0 < \lambda <
+\infty$, it has no uniform point.
+
+At $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, the maps
+$\lambda\emptyconf \colon \cunitp \to \cunitm$ and
+$\lambda^{-1}\emptyconf \colon \cunitm \to \cunitp$ are inverse
+(Proposition~\ref{cfg:prop-slack}(2) and~(3)); so the units are
+isomorphic, and \slack\ types form an isoMIX category
+\cite[Def.~6.5 and Lemma~6.6]{CockettSeely1997}. Murawski and Ong note
+that such models have a map from $(\alpha \multimap \unitp) \multimap
+\unitp$ to $\alpha$, while the sequent $(\alpha \multimap \unitp)
+\multimap \unitp \vdash \alpha$ has no proof
+\cite[p.~271]{MurawskiOng2003}. So it is here. At
+$\eqto{\lambda\emptyconf}$, $(B \multimap \cunitp) \multimap \cunitp$ has
+the points and the tests of $B$, and the series $e^w$ of the only linking
+of this sequent is a uniform point; it is the series of a cut-free proof
+with one binary and one nullary mix, with the mix rules read as in
+Theorem~\ref{cfg:thm-sound}(3) and the rules of the units as in
+Lemma~\ref{cfg:lem-unit-proofs}(2). At $\foc_{1,\mu}$ the sequent has no
+uniform point, so by Proposition~\ref{cfg:prop-imll-units}(1) it has no
+proof, and $e^w$ is the series of none. The proofs are in
+Appendix~\ref{cfg:app-mll-unit}.
+\end{remark}
+% status: by hand, proof in the paper
+
+Which finite foci make the crossed linking uniform is a question about
+products of numbers. For a set $F$ of positive numbers with $1 \in F$, a
+\emph{factorisation} of $F$ is a pair $(F_1, F_2)$ of subsets of $F$
+with $1 \in F_1 \cap F_2$ and $F_1 F_2 = F$, where $F_1 F_2$ is the set
+of the products $f_1 f_2$. For a subset $F_1$ with $1 \in F_1$, let
+$\pol(F_1)$ be the set of the numbers $q > 0$ with $q F_1 \subseteq F$;
+at $\foc_F$, the polar of the predicate on the points of $(I,
+\emptyconf)$ satisfied by the $f\emptyconf$ with $f \in F_1$ is
+satisfied by the $q\emptyconf$ with $q \in \pol(F_1)$. Always $F_2
+\subseteq \pol(F_1)$ and $F_1 \subseteq \pol(F_2)$, and the
+factorisation is \emph{tight} when $\pol(F_1) = F_2$ and $\pol(F_2) =
+F_1$, that is, when the \slack\ type on $(I, \emptyconf)$ with the points
+$f\emptyconf$, $f \in F_1$, and the tests $f\emptyconf$, $f \in F_2$, is
+a \tgt\ type at $\foc_F$ (Definition~\ref{def:types}). Let $F/t := \{f/t
+: f \in F\}$. For a finite set $F$ of positive numbers with $1 \notin F$,
+we say that the factorisations of $F$ are all tight when those of $F/t$
+are for some $t \in F$; then they are for every $t \in F$
+(Theorem~\ref{cfg:thm-crossed}(2)). A \emph{geometric progression of $k$
+terms} is a set $\{s r^i : 0 \le i < k\}$ with $s, r > 0$ and $r \ne 1$.
+
+\begin{theorem}[The crossed linking at finite foci]\label{cfg:thm-crossed}
+Let $F$ be a finite nonempty set of positive numbers, and consider
+\slack\ types at $\foc_F$ and the sequent $H, H \vdash \unitp$ of
+Remark~\ref{cfg:rem-mll-unit}.
+\begin{enumerate}
+\item For every reading of $\alpha$ as a \slack\ type on any object of
+  $\Kar(\Cfg)$, with the identity of that object in place of $e^{w_{\sy
+  a}}$, $e^{\rho_{\mathrm{sw}}}$ meets every point of $H \ctp H$ in
+  $\emptyconf$.
+\item If $1 \in F$, the following are equivalent:
+  $e^{\rho_{\mathrm{sw}}}$ is a uniform point; it is a map $H \ctp H \to
+  \cunitp$ for every reading of $\alpha$ as in~(1); every factorisation
+  of $F$ is tight. For every $t \in F$, $e^{\rho_{\mathrm{sw}}}$ is a
+  uniform point at $\foc_F$ exactly when it is one at $\foc_{F/t}$.
+\item It is not a uniform point when $F$ is a geometric progression of
+  four terms or more. It is one when $F$ has at most five elements and is
+  not such a progression, and when $F$ has at most eight elements and
+  contains no geometric progression of four terms. It is one at
+  $\foc_{1,2,3,4,8}$, and not at $\foc_{1,2,3,4,6,8}$, nor at $\foc_F$
+  for $F = \{1, \frac43, 2, \frac83, 3, 4, 6, 12, 18\}$, which contains
+  no geometric progression of four terms; so nine is the least number of
+  elements of a set $F$ without such a progression at whose focus
+  $e^{\rho_{\mathrm{sw}}}$ is not a uniform point.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{cfg:app-mll-unit}. When $1 \in F$, every
+point of $H$ is a product $u \cdot y$ of a point and a test of $\alpha$
+that meet in $\emptyconf$, and the multiples of $u$ that are points and
+those of $y$ that are tests form a factorisation of $F$; (1) follows by
+comparing the largest and the smallest products, and (2) asks whether
+the section of $e^{\rho_{\mathrm{sw}}}$ at such a point is an accepted
+multiple of a map. By~(3), $e^{\rho_{\mathrm{sw}}}$ is a uniform point at
+every $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, and at every
+focus $\foc_F$ with at most three elements, $\foc_{1,\mu}$ among them.
+Containing a geometric progression of four terms does not make it fail,
+as $\{1, 2, 3, 4, 8\}$ shows, and from six elements on it can fail at a
+set that is no progression; without such progressions it holds up to
+eight elements, and fails at one set of nine. At the other foci, those
+that accept infinitely many multiples of $\emptyconf$ among them, the
+question is open: the proof uses the largest and the smallest accepted
+multiple.
 
 % ---------------------------------------------------------------------------
 \subsection{Copies and the count lift}\label{cfg:counts}
@@ -3140,6 +3396,7 @@ each kind, every focus & ${!!\alpha} \vdash \alpha$ & for every lift, a uniform 
 each kind, every focus & MELL & the series of every proof is a uniform point, for every lift (Theorems~\ref{cfg:thm-sound} and~\ref{cfg:thm-sound-closure})\\
 \slack; a focus with an invertible scalar and another & unit-free MLL & uniform points are the series of proof nets (Theorem~\ref{cfg:thm-mll}(2))\\
 \slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & unit-free MLL & uniform points are the series $\lambda^{1 - \chi} e^\pi$ of mix nets (Theorem~\ref{cfg:thm-mll}(3))\\
+\slack; $\foc_F$, $F$ finite, all factorisations tight; the empty focus & intuitionistic MLL with units & a uniform point that is no proof (Theorem~\ref{cfg:thm-crossed}, Proposition~\ref{cfg:prop-imll-units}(5))\\
 \slack; a focus with a scalar other than $\zs$ & ${!^d\alpha} \vdash \alpha^{\otimes m}$, $d, m \ge 1$ & the count lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-count-depth}(2))\\
 \slack; $\eqto{\zs}$, empty focus & ${!!\alpha} \vdash \alpha$ & the count lift has a uniform point that is no proof (Remark~\ref{cfg:rem-count-sharp})\\
 \slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & every lift has a uniform point that is no proof (Theorem~\ref{cfg:thm-single-lifts}(2))\\
@@ -3195,7 +3452,16 @@ characterises, at every focus, the sequents built from operations with
 atomic results, and two foci of \tgt\ types together, with the polar
 lift, or two predicates on points, characterise two fragments whose
 hypotheses may contain
-implications between positive formulas (Table~\ref{cfg:tab-generic}). The additives are
+implications between positive formulas (Table~\ref{cfg:tab-generic}).
+With the unit and implication, already without exponentials, \slack\
+types do not characterise the proofs at a focus $\foc_F$ that accepts the
+multiples $t\emptyconf$, $t \in F$, of a finite set $F$ whose
+factorisations are all tight, as at $\eqto{\lambda\emptyconf}$: there a
+linking that crosses two hypotheses is a uniform point and the series of
+no proof; at
+the empty focus the uniform points of a sequent $\Gamma \vdash \unitp$
+form a convex set, which contains the mean of the series of two proofs.
+The additives are
 a product and a coproduct, and in \slack\ types the five linkings of
 Gustave's function sum to a uniform point that no proof of
 multiplicative additive linear logic without units has, at every focus.
