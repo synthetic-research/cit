@@ -2715,6 +2715,21 @@ $t = t'$; so $t$ determines the positions along the path to $x$, hence
 $x$, and $m$.
 \end{proof}
 
+Several proofs below share one step, which we prove once.
+
+\begin{lemma}[Pinning by weights]\label{copying:lem-pinning}
+Let $f \colon R \to S$ be a morphism of $\Prog$, $x_0, \dots, x_N$ series
+on $R$, $x(\lambda) := x_0 + \sum_{i = 1}^N \lambda_i x_i$, and $\mathcal
+C$ a countable set; for $c \in \mathcal C$ and $\lambda \in [0,
+\infty)^N$, let $y_c(\lambda)$ be a series on $S$ whose weight at each
+configuration is a power series in $\lambda$ with nonnegative
+coefficients, finite for $\lambda \in (0, \infty)^N$. If each $\lambda \in
+(0, \infty)^N$ has some $c \in \mathcal C$ with $f \circ x(\lambda) =
+y_c(\lambda)$, then one $c \in \mathcal C$ has $f \circ x(\lambda) =
+y_c(\lambda)$ for all $\lambda \in [0, \infty)^N$.
+\end{lemma}
+% status: by hand, proof in the paper
+
 \begin{lemma}[Uniform maps select]\label{copying:lem-selection}
 Let $\Gamma \vdash C$ be a positive sequent, and $f \colon \Gamma \to C$ a
 morphism of $\Kar(\Prog)$ between their objects that sends points to
@@ -2732,16 +2747,11 @@ The interpretation without tests whose points are the $u_o$ shows, by
 Lemma~\ref{copying:lem-positive-points}(1), that $f \circ \Gamma[u] = C[u
 \circ \chi_u]$ for some selection $\chi_u$; the difficulty is that
 $\chi_u$ might depend on $u$, as distinct leaves may carry equal series.
-Markers remove it. Add $\lambda_o [\sy a^+(m_o)]$ to each $u_o$, with
-pairwise distinct ground terms $m_o$ that occur in no $C[u \circ \chi']$,
-and expand $f \circ \Gamma[\dots]$ in powers of the weights $\lambda_o$ by
-a programme with one index for each marker
-(Lemma~\ref{lem:at-one}(X1)). The coefficient of each marker clause
-$C[j{:}m_o]$ can then only be $\lambda_o$ or $0$, which makes the
-selection the same for all $\lambda$, and the same as for the empty
-family; letting the $\lambda_o$ tend to $0$ gives $f \circ \Gamma[u] = C[u
-\circ \chi]$ (Appendix~\ref{copying:app-selection}). No analytic step is
-needed beyond this limit.
+Markers remove it: weight each $u_o$ by $\nu_o$ and add $\lambda_o [\sy
+a^+(m_o)]$, for pairwise distinct ground terms $m_o$. By
+Lemma~\ref{copying:lem-pinning} one selection serves for all weights, and
+at $\nu = 0$ it is that of the markers alone, whatever $u$ is
+(Appendix~\ref{copying:app-selection}).
 
 \begin{proposition}[Balanced selections]\label{copying:prop-balanced}
 Let $f$ and $\chi$ be as in Lemma~\ref{copying:lem-selection}. Every
@@ -3162,8 +3172,8 @@ the cone lift, and part~(6) shows that the lift matters there. In~(3),
 every point of $H$ is fixed by $\hat\varphi_E$ on its source, as a map
 out of ${!E}$ in $\Kar(\Prog)$; the proof interprets $\gamma$ by the types
 whose points are the $(\mu \phi + \epsilon \rho) \circ \pk(e)$, for the
-finitely many points $e$ of $E$ in a finite interpretation, and the
-identity theorem for power series forces $f$ to be linear in $\phi$ and
+finitely many points $e$ of $E$ in a finite interpretation, and
+Lemma~\ref{copying:lem-pinning} forces $f$ to be linear in $\phi$ and
 $\rho$ (Appendix~\ref{copying:app-fresh-conclusion}). For a lift with
 extraction maps, the separated presheaves over $\CatS_{\mathrm{pt}}$ do not
 characterise intuitionistic MELL, already on ${!(\alpha \tp {!\alpha})}
@@ -3388,24 +3398,18 @@ $\mathrm{ap}^n_\phi$.
 % status: by hand, proof in the paper
 
 Part~(1) is computed rule by rule, as in
-Lemma~\ref{copying:lem-proof-selection}. For~(2), interpret $\alpha$ by the
-orbit type of the recorders of distinct symbols $\sy r_i$ and the markers
-of distinct symbols $\sy m_j$. As $f$ is a map, it sends the point $\sum_i
-\pk(\mathrm{rec}_{\sy r_i}) + \sum_j \pk([\sy a^+(\sy m_j)])$ of
-$\Gamma_{p, r}$ to one point of the orbit, and the clause of this point
-names a pair $(w_0, j_0)$. For given actions $\phi_i$ and series $v_j$,
-interpret $\alpha$ by the orbit type of the actions $\mu_i \phi_i +
-\epsilon_i \mathrm{rec}_{\sy r_i}$ and the series $\nu_j v_j + \delta_j
-[\sy a^+(\sy m_j)]$. For each choice of the $2(p + r)$ weights in $(0,
+Lemma~\ref{copying:lem-proof-selection}. For~(2), given actions $\phi_i$ and series $v_j$, interpret $\alpha$ by
+the orbit type of the actions $\mu_i \phi_i + \epsilon_i \mathrm{rec}_{\sy
+r_i}$ and the series $\nu_j v_j + \delta_j [\sy a^+(\sy m_j)]$, for
+recorders and markers of distinct symbols. For all weights in $(0,
 \infty)$, $f$ takes the point of $\Gamma_{p, r}$ to one of countably many
-points of the orbit. The weights of the clauses of the image are power
-series in the weights with nonnegative coefficients, so by Baire's theorem
-one pair $(w, j)$ serves on an open set of weights, and then everywhere,
-by the identity theorem for power series. Setting $\mu_i = \nu_j = 0$ and
-$\epsilon_i = \delta_j = 1$ identifies $(w, j)$ with $(w_0, j_0)$, and
-$\mu_i = \nu_j = 1$ and $\epsilon_i = \delta_j = 0$ give~(2), first for
-actions and series with finitely many clauses and then, by truncation, for
-all (Appendix~\ref{copying:app-iterated}). For $r = 0$, interpret $\alpha$ by
+points of the orbit, so one pair $(w, j)$ serves for all weights
+(Lemma~\ref{copying:lem-pinning}). At $\mu_i = \nu_j = 0$ and $\epsilon_i
+= \delta_j = 1$ the recorders and markers name the pair, which therefore
+does not depend on the $\phi_i$ and $v_j$, and $\mu_i = \nu_j = 1$ and
+$\epsilon_i = \delta_j = 0$ give~(2), first for actions and series with
+finitely many clauses and then, by truncation, for all
+(Appendix~\ref{copying:app-iterated}). For $r = 0$, interpret $\alpha$ by
 $(\{\sy a\}, \false, \false)$: every action is then a point of ${!\alpha}
 \multimap \alpha$, while $\alpha$ has no point to receive the image. No
 test is used.
