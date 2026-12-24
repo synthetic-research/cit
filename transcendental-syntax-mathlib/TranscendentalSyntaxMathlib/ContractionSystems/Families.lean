@@ -166,7 +166,7 @@ theorem posEquiv_apply {F F' : Family X} (f : F ⟶ F') (r : F.Pos) :
     posEquiv f r = ⟨f.φ r.1, (X.p.map (f.g r.1)).toEquiv r.2⟩ := rfl
 
 /-- The configuration of a family over `R_k`. -/
-noncomputable def toConfigurations (F : Family X) : K.Configurations := ⟨F.Pos, F.conf⟩
+noncomputable abbrev toConfigurations (F : Family X) : K.Configurations := ⟨F.Pos, F.conf⟩
 
 theorem transport_posEquiv {F F' : Family X} (f : F ⟶ F') :
     K.transport (posEquiv f) F.conf = F'.conf :=
@@ -175,7 +175,7 @@ theorem transport_posEquiv {F F' : Family X} (f : F ⟶ F') :
     (fun v' => (X.p.obj (F'.x v')).C) fun v => (X.p.map (f.g v)).transport_eq
 
 /-- **`Fam(X)` lies over `R_k` by the product.** -/
-noncomputable def functor : Family X ⥤ K.Configurations where
+noncomputable abbrev functor : Family X ⥤ K.Configurations where
   obj F := F.toConfigurations
   map f := ⟨posEquiv f, transport_posEquiv f⟩
   map_id F := ContractionSystem.hom_ext <| Equiv.ext fun r => by
@@ -206,8 +206,10 @@ end Family
 
 variable (X) in
 /-- **`Fam(X)` as a groupoid over `R_k`** (Paper I, Definition 4.10(2)): over `R_k` by the product,
-with the weight `∏_v w(x_v)` and the degree `∑_v n(x_v)`. -/
-noncomputable def fam : GroupoidOver.{u, v, w, w', max (u + 1) x, max u x'} K where
+with the weight `∏_v w(x_v)` and the degree `∑_v n(x_v)`. It is reducible, as are
+`Family.functor` and `Family.toConfigurations`, so that an object of `Fam(X)` is a family, and
+its positions are those of the family, up to reducible unfolding, which `rw` needs. -/
+noncomputable abbrev fam : GroupoidOver.{u, v, w, w', max (u + 1) x, max u x'} K where
   Obj := Family X
   p := Family.functor
   weight F := ∏ v, X.weight (F.x v)
