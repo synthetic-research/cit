@@ -32,6 +32,10 @@ no room to carry a scalar (Theorem~\ref{thm:collapse}). The second comes from wh
 cannot see a plain term through the augmentation. Which foci, then, let
 the types single out the proofs, and which kind of type does it?
 
+% ===========================================================================
+\subsection{Uniform points}\label{proofs:sec:uniform}
+% ===========================================================================
+
 \paragraph{Formulas and proofs.}
 A \emph{formula} is built from atoms $\alpha, \beta, \dots$ and their duals
 $\alpha^*, \beta^*, \dots$ with $\tp$ and $\tm$, without units; duals of
@@ -299,7 +303,7 @@ and Table~\ref{tab:recovers} sums it up. Its parts~(1), (3) and~(4), and
 the finite tests of Section~\ref{sec:finite-tests}, use tests built from
 the switchings of formulas.
 
-\begin{theorem}[Proved below]\label{thm:later}
+\begin{theorem}[What the kinds recover]\label{thm:later}
 \leavevmode
 \begin{enumerate}
 \item\proofsitemlabel{thm:linkings} At $\Ffin$, $\FGoI$ and $\Fset$, with
@@ -330,7 +334,7 @@ the switchings of formulas.
 % TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts;
 % the converse of (1), and (2) to (6), are not in Lean, at main c907da17;
 % and Lean, combinatorially, the facts (i) to (iii) on blocks and cycles of
-% the proof of (1), which the trap of Lemma 5.94 (LOG-196) also uses,
+% the proof of (1), which the trap of Lemma proofs:lem:shape (LOG-196) also uses,
 % TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles,
 % TranscendentalSyntax.ProofNets.CycleData.not_splits_par,
 % TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits,
@@ -378,6 +382,10 @@ The proof is in Appendix~\ref{proofs:app-cut}: Theorem~\ref{thm:later}
 makes $f$ and $g$ the series of proof nets, or mix nets, their cut is
 again one, and so is the normal form of the cut, whose series is $g \circ
 f$; and Theorem~\ref{thm:later} again makes it a uniform point.
+
+% ===========================================================================
+\subsection{The collapse}\label{proofs:sec:collapse}
+% ===========================================================================
 
 \paragraph{The empty focus and the collapse.}
 Why is every series a uniform point of $D^* \tm D$ at $\Fe$? The answer
@@ -535,27 +543,35 @@ rest.
 
 \begin{lemma}[Shifted identities]\label{proofs:lem:shifted}
 Fix a focus and an interpretation of $\alpha$ and $\beta$ by \tgt\ types
-$A$ and $B$, and let $\pi$ be the series of the proof net of $D^* \tm D$
-that pairs each leaf of $D^*$ with the leaf of $D$ that it dualises. For
-a scalar $c$, the series $\pi + c$ is a point of $D^* \tm D$ exactly when
-\begin{leftdisplay}
-&\foc\bigl(z \circ (u + x + v + y) + c\bigr)
-\end{leftdisplay}
-for every test $z$ of $D$, all points $u$ of $A$ and $v$ of $B$, and all
-tests $x$ of $A$ and $y$ of $B$, relabelled to the leaves of $D$.
+$A$ and $B$, and consider the sums $g = u + x + v + y$ of points $u$ of
+$A$ and $v$ of $B$ and tests $x$ of $A$ and $y$ of $B$, relabelled to the
+leaves of $D$.
+\begin{enumerate}
+\item The points of $D$ are the closure of the sums $g$, and its tests
+  are their polar. A series on the interface of $D^* \tm D$, read as a
+  morphism of the interface of $D$ to itself, is a point of $D^* \tm D$
+  exactly when it sends the points of $D$ to points of $D$, and exactly
+  when it sends each sum $g$ to a point of $D$.
+\item Let $\pi$ be the series of the proof net of $D^* \tm D$ that pairs
+  each leaf of $D^*$ with the leaf of $D$ that it dualises. For a scalar
+  $c$, the series $\pi + c$ is a point of $D^* \tm D$ exactly when
+  $\foc(z \circ g + c)$ for every test $z$ of $D$ and every sum $g$.
+\end{enumerate}
 \end{lemma}
 % status: by hand, proof in the paper
 
 \begin{proof}
-The series $\pi$ is the identity of the interface of $D$, relabelled, so
-$\pi + c$ is a point of $D^* \tm D$ when it is a map $D \to D$
-(Theorem~\ref{thm:interval-formulas}(2)), that is, as $D$ is \tgt, when it
-sends the points of $D$ to points of $D$ (Theorem~\ref{thm:intervals}(4)).
-By stability (Proposition~\ref{prop:lattice}), the points of $D$ are the
-closure of the sums $g = u + x + v + y$, so by transfer
-(Lemma~\ref{lem:transfer}) it suffices, and it is necessary, that $\pi +
-c$ sends each $g$ to a point. It sends $g$ to $g + c$, and a test $z$ of
-$D$ meets $g + c$ in $z \circ g + c$.
+(1) By stability (Proposition~\ref{prop:lattice}), the points of $D$ are
+the closure of the sums $g$, and, as $D$ is \tgt, its tests are the polar
+of its points, which is the polar of the sums. A series on the interface
+of $D^* \tm D$ is a point of its type when it is a map $D \to D$
+(Theorem~\ref{thm:interval-formulas}(2)), that is, as $D$ is \tgt, when
+it sends the points of $D$ to points of $D$
+(Theorem~\ref{thm:intervals}(4)); by transfer (Lemma~\ref{lem:transfer})
+it suffices, and it is necessary, that it sends each $g$ to a point.
+(2) The series $\pi$ is the identity of the interface of $D$, relabelled,
+so $\pi + c$ sends $g$ to $g + c$, and a test $z$ of $D$ meets $g + c$
+in $z \circ g + c$. Apply~(1).
 \end{proof}
 
 At $\foc_+$, with $c = n \emptyconf$ for an integer $n \ge 1$, the scalar
@@ -603,7 +619,7 @@ carries outcomes of an atom to outcomes of $D$, and a nil is one of them.
 Call the scalars $z \circ (u + x + v + y)$, for a test $z$ of $D$, points
 $u$ of $A$ and $v$ of $B$, and tests $x$ of $A$ and $y$ of $B$, relabelled
 to the leaves of $D$, the \emph{outcomes of $D$} in the interpretation.
-By Lemma~\ref{proofs:lem:shifted}, $\pi + c$ is a uniform point exactly
+By Lemma~\ref{proofs:lem:shifted}(2), $\pi + c$ is a uniform point exactly
 when $\foc$ accepts $s + c$ for every outcome $s$ of $D$ in every \tgt\
 interpretation. Let $\sy a_1, \dots, \sy a_4$ be the symbols of the leaves
 of $D$, in the order $\alpha$, $\alpha^*$, $\beta$, $\beta^*$, and let the
@@ -1514,15 +1530,18 @@ and the functor is faithful.
 In intuitionistic linear logic, proofs are terms of the linear
 $\lambda$-calculus, and a cut is a substitution
 \cite[\S\S2, 3 and~5]{BentonBiermanDePaivaHyland1993}. With linear
-implication alone, do series turn substitution into execution, and
-$\beta\eta$-equality into equality?
+implication and the tensor, do series turn substitution into execution,
+and $\beta\eta$-equality into equality?
 
 \paragraph{Types and terms.}
-The \emph{types} are the atoms $\alpha$ and the implications $A \multimap
-B$ of types, and $A \multimap B$ is the formula $A^* \tm B$. The
-\emph{terms} are the variables $x, y, \dots$, the abstractions $\lambda
-x.\, t$ and the applications $t\,u$. A \emph{context} $\Gamma = x_1 : A_1,
-\dots, x_n : A_n$ gives distinct variables types, up to order, and
+The \emph{types} are the atoms $\alpha$, the implications $A \multimap B$
+and the tensors $A \tp B$ of types, and $A \multimap B$ is the formula
+$A^* \tm B$. The \emph{terms} are the variables $x, y, \dots$, the
+abstractions $\lambda x.\, t$, the applications $t\,u$, the pairs $t
+\otimes u$ and the terms $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\
+\mathrm{in}\ u$ of Benton, Bierman, de Paiva and Hyland
+\cite{BentonBiermanDePaivaHyland1993}. A \emph{context} $\Gamma = x_1 :
+A_1, \dots, x_n : A_n$ gives distinct variables types, up to order, and
 $\Gamma^*$ is the list $A_1^*, \dots, A_n^*$. The typing rules are
 \begin{leftdisplay}
 &\dfrac{}{x : A \vdash x : A}
@@ -1530,90 +1549,18 @@ $\Gamma^*$ is the list $A_1^*, \dots, A_n^*$. The typing rules are
   \multimap B}\\[1ex]
 &\dfrac{\Gamma \vdash t : A \multimap B \qquad \Delta \vdash u :
   A}{\Gamma, \Delta \vdash t\,u : B}
-\end{leftdisplay}
-with $\Gamma$ and $\Delta$ disjoint in the last, so that each variable of
-the context occurs once in the term. \emph{$\beta\eta$-equality},
-$=_{\beta\eta}$, is the congruence on the terms of one typing generated by
-$(\lambda x.\, s)\,u = s[u/x]$ and $\lambda x.\, t\,x = t$.
-
-\paragraph{The net of a term.}
-A term $\Gamma \vdash t : B$ gives a linking with cuts $\nu_t$ of $\vdash
-\Gamma^*, B$, with one cut for each application:
-\begin{itemize}
-\item $\nu_x$ is the identity linking of $\vdash A^*, A$;
-\item $\nu_{\lambda x.\, t}$ is $\nu_t$, a linking with cuts of $\vdash
-  \Gamma^*, A^*, B$, read on $\vdash \Gamma^*, A^* \tm B$, which has the
-  same leaves;
-\item $\nu_{t\,u}$ is made of $\nu_t$, $\nu_u$ and an identity linking of
-  $\vdash B^*, B$, with a cut between the formula $A^* \tm B$ of $\nu_t$
-  and the tensor $A \tp B^*$ of the formula $A$ of $\nu_u$ and the formula
-  $B^*$ of the identity linking, whose formula $B$ is the conclusion.
-\end{itemize}
-The \emph{series} of $t$ is the execution $\lb t \rb :=
-(\sigma_{\nu_t})_{S_{\nu_t}}$, on the interface of $\vdash \Gamma^*, B$:
-in $\Prog$, a morphism from the dual of the interface of $\Gamma^*$ to the
-interface of $B$.
-
-\begin{theorem}[Linear terms]\label{proofs:thm:linear-terms}
-\leavevmode
-\begin{enumerate}
-\item For every term $\Gamma \vdash t : B$, the net $\nu_t$ is a proof net,
-  and $\lb t \rb$ is the series of its normal form, a proof net of $\vdash
-  \Gamma^*, B$.
-\item Substitution is execution: for terms $\Gamma, x : A \vdash t : B$ and
-  $\Delta \vdash u : A$, with $\Gamma$ and $\Delta$ disjoint, if the leaves
-  of the formula $A$ of $u$ share their symbols with those of the formula
-  $A^*$ of $x$, and $R_A$ is the set of these symbols, then
-  \begin{leftdisplay}
-  \lb t[u/x] \rb = (\lb t \rb + \lb u \rb)_{R_A},
-  \end{leftdisplay}
-  which in $\Prog$ is $\lb t \rb$ composed with the tensor of $\lb u \rb$
-  and an identity.
-\item For terms $t$ and $t'$ of one typing, $\lb t \rb = \lb t' \rb$
-  exactly when $t =_{\beta\eta} t'$.
-\end{enumerate}
-\end{theorem}
-% status: by hand, proof in the paper
-
-Three equations compute the series of a term from those of its parts. With
-$\iota_B$ the series of an identity linking of $\vdash B^*, B$,
-\begin{leftdisplay}
-&\lb x \rb = \mathrm{id}, \qquad \lb \lambda x.\, t \rb = \lb t \rb,
-  \qquad \lb t\,u \rb = (\lb t \rb + \lb u \rb + \iota_B)_{R_{A^* \tm B}},
-\end{leftdisplay}
-the first by definition, the second as $\nu_{\lambda x.\, t}$ is $\nu_t$,
-and the third by staging and independent parts. With staging and the
-identity law, they give~(2) and the first half of~(3) by induction, without
-cut elimination; (1) is Theorem~\ref{proofs:thm:cut-execution}(2), as a
-tensor and a cut each join two trees (Appendix~\ref{proofs:app-linear}).
-For the second half of~(3), call a term \emph{$\eta$-long $\beta$-normal}
-when it is $\lambda x_1. \dots \lambda x_k.\, h\,v_1 \dots v_m$ for a
-variable $h$, with $h\,v_1 \dots v_m$ of an atomic type and $\eta$-long
-$\beta$-normal arguments $v_j$. Every term is $\beta\eta$-equal to one, and
-the series of such a term shows its head $h$, whose formula holds the leaf
-paired with the last leaf of $B$, and its arguments, one for each component
-that the pairs make of the other formulas, once the formula of $h$ is cut
-into the types of its arguments. So each $\beta\eta$-class of terms of one
-typing contains exactly one $\eta$-long $\beta$-normal term, and
-$\beta\eta$-equality is decided by computing these terms.
-
-\paragraph{The tensor.}
-With the tensor, the types gain $A \tp B$, and the terms gain the pairs $t
-\otimes u$ and the terms $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\
-\mathrm{in}\ u$ of Benton, Bierman, de Paiva and Hyland
-\cite{BentonBiermanDePaivaHyland1993}, with the typing rules
-\begin{leftdisplay}
-&\dfrac{\Gamma \vdash t : A \qquad \Delta \vdash u : B}{\Gamma, \Delta
+  &&\dfrac{\Gamma \vdash t : A \qquad \Delta \vdash u : B}{\Gamma, \Delta
   \vdash t \otimes u : A \tp B}\\[1ex]
 &\dfrac{\Gamma \vdash t : A \tp B \qquad \Delta, y : A, z : B \vdash u :
   C}{\Gamma, \Delta \vdash \mathrm{let}\ t\ \mathrm{be}\ y \otimes z\
   \mathrm{in}\ u : C}
 \end{leftdisplay}
-for disjoint $\Gamma$ and $\Delta$. The nets of terms extend to them: a
-tensor joins the conclusions of $\nu_t$ and $\nu_u$, and a
-$\mathrm{let}$ cuts the conclusion $A \tp B$ of $\nu_t$ against the par of
-the formulas $A^*$ of $y$ and $B^*$ of $z$ in $\nu_u$. The $\beta$-law of
-the tensor is
+with $\Gamma$ and $\Delta$ disjoint, so that each variable of the context
+occurs once in the term. The \emph{implicational} types are those built
+from atoms by $\multimap$ alone, and the \emph{implicational} terms those
+typed by the first three rules with implicational types only. The laws of
+linear implication are $(\lambda x.\, s)\,u = s[u/x]$ and $\lambda x.\,
+t\,x = t$. The $\beta$-law of the tensor is
 \begin{leftdisplay}
 &\mathrm{let}\ t \otimes u\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w =
   w[t/y, u/z],
@@ -1623,10 +1570,38 @@ and its $\eta$-law takes a general form,
 &\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w[y \otimes z/x]
   = w[t/x],
 \end{leftdisplay}
-for every term $w$ in which $x$ occurs once, and its local case, $w = x$,
-does not suffice. For distinct atoms $\alpha$, $\beta$ and $\gamma$, and
-variables $g_0 : (\alpha \tp \beta) \multimap \gamma$ and $g_1 : \alpha
-\tp \beta$, the terms
+for every term $w$ in which $x$ occurs once. \emph{$\beta\eta$-equality},
+$=_{\beta\eta}$, is the congruence on the terms of one typing generated by
+these four laws.
+
+\paragraph{The net of a term.}
+A term $\Gamma \vdash t : B$ gives a linking with cuts $\nu_t$ of $\vdash
+\Gamma^*, B$, with one cut for each application and each $\mathrm{let}$:
+\begin{itemize}
+\item $\nu_x$ is the identity linking of $\vdash A^*, A$;
+\item $\nu_{\lambda x.\, t}$ is $\nu_t$, a linking with cuts of $\vdash
+  \Gamma^*, A^*, B$, read on $\vdash \Gamma^*, A^* \tm B$, which has the
+  same leaves;
+\item $\nu_{t\,u}$ is made of $\nu_t$, $\nu_u$ and an identity linking of
+  $\vdash B^*, B$, with a cut between the formula $A^* \tm B$ of $\nu_t$
+  and the tensor $A \tp B^*$ of the formula $A$ of $\nu_u$ and the formula
+  $B^*$ of the identity linking, whose formula $B$ is the conclusion;
+\item $\nu_{t \otimes u}$ joins the conclusions of $\nu_t$ and $\nu_u$ by
+  a tensor;
+\item the net of $\mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
+  u$ cuts the conclusion $A \tp B$ of $\nu_t$ against the par of the
+  formulas $A^*$ of $y$ and $B^*$ of $z$ in $\nu_u$.
+\end{itemize}
+The \emph{series} of $t$ is the execution $\lb t \rb :=
+(\sigma_{\nu_t})_{S_{\nu_t}}$, on the interface of $\vdash \Gamma^*, B$:
+in $\Prog$, a morphism from the dual of the interface of $\Gamma^*$ to the
+interface of $B$.
+
+\paragraph{The general $\eta$-law.}
+The local case of the $\eta$-law of the tensor, $w = x$, does not suffice.
+For distinct atoms $\alpha$, $\beta$ and $\gamma$, and variables $g_0 :
+(\alpha \tp \beta) \multimap \gamma$ and $g_1 : \alpha \tp \beta$, the
+terms
 \begin{leftdisplay}
 &g_0\,g_1 \qquad \text{and} \qquad \mathrm{let}\ g_1\ \mathrm{be}\ y
   \otimes z\ \mathrm{in}\ g_0\,(y \otimes z)
@@ -1642,56 +1617,66 @@ of the term that another $\mathrm{let}$ decomposes
 on the types tells them apart (Appendix~\ref{proofs:app-linear}). The
 stronger rules that their cut elimination gives
 \cite[\S5.3]{BentonBiermanDePaivaHyland1993} do equate them, with the
-local $\eta$-law, and without units the general law suffices. From now on
-terms may contain the tensor, and \emph{$\beta\eta$-equality},
-$=_{\beta\eta}$, is the congruence on the terms of one typing generated by
-the two laws of linear implication, the $\beta$-law of the tensor and its
-general $\eta$-law.
+local $\eta$-law, and without units the general law suffices.
 
-\begin{theorem}[Linear terms with the tensor]\label{proofs:thm:tensor-terms}
+\begin{theorem}[Linear terms]\label{proofs:thm:tensor-terms}%
+\label{proofs:thm:linear-terms}
 \leavevmode
 \begin{enumerate}
 \item For every term $\Gamma \vdash t : B$, the net $\nu_t$ is a proof net,
   and $\lb t \rb$ is the series of its normal form $\nu_t^\circ$, a proof
   net of $\vdash \Gamma^*, B$.
 \item Substitution is execution: for terms $\Gamma, x : A \vdash t : B$ and
-  $\Delta \vdash u : A$, with $\Gamma$ and $\Delta$ disjoint, $\lb t[u/x]
-  \rb = (\lb t \rb + \lb u \rb)_{R_A}$, with $R_A$ as in
-  Theorem~\ref{proofs:thm:linear-terms}(2).
+  $\Delta \vdash u : A$, with $\Gamma$ and $\Delta$ disjoint, if the leaves
+  of the formula $A$ of $u$ share their symbols with those of the formula
+  $A^*$ of $x$, and $R_A$ is the set of these symbols, then
+  \begin{leftdisplay}
+  \lb t[u/x] \rb = (\lb t \rb + \lb u \rb)_{R_A},
+  \end{leftdisplay}
+  which in $\Prog$ is $\lb t \rb$ composed with the tensor of $\lb u \rb$
+  and an identity.
 \item For terms $t$ and $t'$ of one typing, $\lb t \rb = \lb t' \rb$
   exactly when $t =_{\beta\eta} t'$, and exactly when $\nu_t^\circ =
   \nu_{t'}^\circ$. So $\beta\eta$-equality is decidable in polynomial
   time.
+\item For implicational terms $t$ and $t'$ of one typing, $\lb t \rb = \lb
+  t' \rb$ exactly when $t$ and $t'$ are equal modulo the two laws of
+  linear implication, through implicational terms.
 \end{enumerate}
 \end{theorem}
 % status: by hand, proof in the paper
 
-On terms without the tensor, (3) and
-Theorem~\ref{proofs:thm:linear-terms}(3) together show that the two
-congruences agree: two such terms that are equal modulo the laws of the
-tensor, through terms that contain it, are equal modulo the two laws of
-linear implication alone. That theorem keeps its shorter proof, through
-$\eta$-long $\beta$-normal forms; with the tensor we argue on proofs.
-Part~(1) follows as there, as the new tensors and cuts join two trees and
-the par of a $\mathrm{let}$ adds a vertex with one edge; part~(2) follows
-from two more equations,
+Five equations compute the series of a term from those of its parts. With
+$\iota_B$ the series of an identity linking of $\vdash B^*, B$,
 \begin{leftdisplay}
-&\lb t \otimes u \rb = \lb t \rb + \lb u \rb,\\
-&\lb \mathrm{let}\ t\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ u \rb =
-  (\lb t \rb + \lb u \rb)_{R_{A \tp B}},
+&\lb x \rb = \mathrm{id}, \qquad \lb \lambda x.\, t \rb = \lb t \rb,
+  \qquad \lb t\,u \rb = (\lb t \rb + \lb u \rb + \iota_B)_{R_{A^* \tm
+  B}},\\
+&\lb t \otimes u \rb = \lb t \rb + \lb u \rb, \qquad \lb \mathrm{let}\ t\
+  \mathrm{be}\ y \otimes z\ \mathrm{in}\ u \rb = (\lb t \rb + \lb u
+  \rb)_{R_{A \tp B}},
 \end{leftdisplay}
-where the leaves of the conclusion $A \tp B$ of $t$ share their symbols
-with those of the formulas $A^*$ of $y$ and $B^*$ of $z$, and $R_{A \tp
-B}$ is the set of these symbols; and each law keeps the series.
-Conversely, every term is $\beta\eta$-equal to a term that
-Lemma~\ref{proofs:lem:polarised} below reads off some proof of its sequent,
-and the $\eta$-laws move the abstractions, and the $\mathrm{let}$s that
-decompose variables, to the outside. Then the last rule of the proof is a
-tensor, which splits the linking into two proof nets, in one way only;
-and the term of another proof with the same linking can be brought to end
-with the same tensor, as the $\mathrm{let}$s in its way float into one
-premise. Induction on the premises concludes. The linking $\nu_t^\circ$
-is computed along the alternating paths of $\nu_t$
+where, in the last, the leaves of the conclusion $A \tp B$ of $t$ share
+their symbols with those of the formulas $A^*$ of $y$ and $B^*$ of $z$,
+and $R_{A \tp B}$ is the set of these symbols. The first two hold by
+definition, and the other three by staging and independent parts. With
+staging and the identity law, they give~(2), and they show that each law
+keeps the series, the first half of~(3), without cut elimination; (1) is
+Theorem~\ref{proofs:thm:cut-execution}(2), as a tensor and a cut each join
+two trees and the par of an abstraction or of a $\mathrm{let}$ adds a
+vertex with one edge (Appendix~\ref{proofs:app-linear}). Conversely, every
+term is $\beta\eta$-equal to a term that Lemma~\ref{proofs:lem:polarised}
+below reads off some proof of its sequent, and the $\eta$-laws move the
+abstractions, and the $\mathrm{let}$s that decompose variables, to the
+outside. Then the last rule of the proof is a tensor, which splits the
+linking into two proof nets, in one way only; and the term of another
+proof with the same linking can be brought to end with the same tensor,
+as the $\mathrm{let}$s in its way float into one premise. Induction on the
+premises concludes. On implicational terms the argument meets no pair and
+no $\mathrm{let}$ and uses only the laws of linear implication, which
+gives~(4): the laws of the tensor add no equation between implicational
+terms. The linking $\nu_t^\circ$ is
+computed along the alternating paths of $\nu_t$
 (Theorem~\ref{proofs:thm:cut-execution}(1)), in polynomial time
 (Appendix~\ref{proofs:app-linear}).
 
@@ -2240,8 +2225,9 @@ the block tests of a switching of $F$.
 \end{lemma}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{proofs:app-slack}) is an induction on $F$
-that rests on one computation. Let $v^i$ be a point of each leaf $i$ of a
+The proof (Appendix~\ref{proofs:app-slack}, through
+Lemma~\ref{lem:leaf-part-blocks}) is an induction on $F$ that rests on one
+computation. Let $v^i$ be a point of each leaf $i$ of a
 set $b$, and $E$ a configuration without literals at these leaves. By
 Lemma~\ref{lem:stars}, executing these leaves in $\sum_{i \in b} v^i +
 \tau^b E$ gives $E$: each literal of $\tau^b$ is capped by the single
@@ -2755,7 +2741,67 @@ symbols, tests the part of the point on $\sy a_i$ alone.
 
 The proof of Theorem~\ref{thm:later}(3) uses these predicates through the
 block tests, and closing the sides of the types weakens the block lemma
-only to closures.
+only to closures. We prove the block lemma once for every kind of type,
+with the more general block tests that Section~\ref{proofs:sec:rec} uses.
+
+\paragraph{Leaf parts and shifts.} Fix a focus, and types of one kind,
+\slack\ or \intv, for the atoms of a formula $F$, with the connectives of
+this kind (Definition~\ref{def:tensors}); \tgt\ types are \intv\ types. A
+leaf $\alpha$ has the type of $\alpha$, and a leaf $\alpha^*$ its dual,
+relabelled to the leaf. A \emph{leaf part} at a leaf $i$ is a clause
+$\mu^i$ of literals at $i$, with the sign of the tests of the leaf,
+together with a series $\aux^i$ of \emph{auxiliary} clauses, each with one
+literal at $i$. A \emph{record map} is a monoid map $r$ from a submonoid
+$\mathcal M$ of $\Lz$, under the product, to the scalars, under the sum;
+the elements of $\mathcal M$ are the \emph{shifts}. The \emph{trivial}
+record map is $r(\emptyconf) = \zs$, on $\mathcal M = \{\emptyconf\}$. Fix
+a switching of $F$. The \emph{main clause} of a block $b$ is the product
+of the $\mu^i$, for $i \in b$, renamed apart, and for a shift $M_b$ the
+\emph{block test} of $b$ is
+\begin{leftdisplay}
+&\theta^b := \Bigl(\prod_{i \in b} \mu^i\Bigr) M_b + \sum_{i \in b}
+  \aux^i + r(M_b).
+\end{leftdisplay}
+With the trivial record map and the leaf parts $(\tau^i, \zs)$, it is the
+block test $\tau^b$ of Section~\ref{sec:slack-proofs}. Let $T_b$ be the
+tensor of the types of the leaves of $b$, on the interface $R_b$ of these
+leaves.
+
+\begin{lemma}[Block tests from leaf parts]\label{lem:leaf-part-blocks}
+Fix a record map $r$ on $\mathcal M$, a leaf part at each leaf, and at
+each leaf $i$ a predicate $V_i$ whose closure is the predicate of the
+points of $i$, or, for \slack\ types, which is that predicate. Suppose
+that, at each leaf $i$:
+\begin{enumerate}
+\item[(L1)] for $M$ in $\mathcal M$, $\mu^i M + \aux^i + r(M)$ is a test
+  of $i$;
+\item[(L2)] for $v$ in $V_i$ and a configuration $E$ without literals at
+  $i$, with variables apart from $\mu^i$, executing $i$ in $v + \mu^i E +
+  \aux^i$ gives $E \, M_v + r(M_v)$, for an $M_v$ in $\mathcal M$ that
+  depends on $v$ alone.
+\end{enumerate}
+Then, for any shifts of the blocks:
+\begin{enumerate}
+\item $\sum_b \theta^b$ is a test of $F$.
+\item For each block $b$ and each point $u$ of $F$, executing the leaves
+  outside $b$ in $u + \sum_{b' \ne b} \theta^{b'}$ gives a point of $T_b$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper; also Lean, (1) and (2), only in the
+% scope recorded for Lemma proofs:lem:rec-blocks: on the series at 1 in one
+% set of symbols, not for the types of Prog, for formulas with distinct
+% leaves, at any focus and for any leaf parts with (L1) and (L2) for the
+% record map rec, Contraction.AtOne.blockTests_mem_tests,
+% Contraction.AtOne.execution_mem_block and
+% Contraction.AtOne.execution_mem_tensor; no instance for slack or interval
+% types (Lemmas lem:block-tests and lem:closed-block-tests) is stated, at
+% main 01d262a2
+
+The proof (Appendix~\ref{proofs:app-closed-wire}) is the induction
+sketched after Lemma~\ref{lem:block-tests}. Along it, (L2) multiplies the
+shifts, as $r$ is a monoid map, so the induction runs over all the shifts;
+for \intv\ types, transfer and stability (Proposition~\ref{prop:lattice}(1))
+pass from the sums of points of the leaves of a block to their closure.
 
 \begin{lemma}[Block tests with closures]\label{lem:closed-block-tests}
 Let $\foc$ accept $\emptyconf$. Interpret each atom $\alpha$ by the \intv\
@@ -2779,15 +2825,11 @@ interpretation with the connectives of \intv\ types.
 \end{lemma}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{proofs:app-closed-wire}) follows that of
-Lemma~\ref{lem:block-tests}. The \intv\ connectives differ from the
-\slack\ ones only in the points of a tensor and the tests of a par, which
-are the closures of the sums. Each step that executes a sum of points of
-the leaves of a block becomes a morphism that sends $\Sigma_b$ into a
-closed predicate, and transfer extends it to $\cl(\Sigma_b)$; at the root
-block of a tensor, stability (Proposition~\ref{prop:lattice}(1)) gives
-$\cl(\Sigma) + \cl(\Sigma') \le \cl(\Sigma + \Sigma')$ for predicates on
-disjoint interfaces. The sides of the unary interpretations of the proof of
+Parts (1) and~(2) are the case of Lemma~\ref{lem:leaf-part-blocks} with
+the trivial record map, the leaf parts $(\tau^i, \zs)$ and the sides
+$U_\alpha$ and $X_\alpha$ as the predicates $V_i$, so that $T_b$ has the
+points $\cl(\Sigma_b)$ (Appendix~\ref{proofs:app-closed-wire}). For the
+last sentence, the sides of the unary interpretations of the proof of
 Theorem~\ref{thm:later}(3) are among the first four predicates of
 Lemma~\ref{proofs:lem:cut-out}, with either sign, and $\Sigma_b$ is a sum
 of them.
@@ -3337,8 +3379,8 @@ Consider \tgt\ types.
 \end{theorem}
 % status: by hand, proof in the paper
 
-Part~(1) is Lemma~\ref{proofs:lem:shifted} for the series $c$ in place of
-$\pi + c$: a scalar sends a point $g$ of $D$ to $c + \lfree(g)$. Part~(2)
+Part~(1) is Lemma~\ref{proofs:lem:shifted}(1) for a scalar $c$, read as a
+series on the interface of $D^* \tm D$: a scalar sends a point $g$ of $D$ to $c + \lfree(g)$. Part~(2)
 adds Remark~\ref{proofs:rem:bounded-configurations}. For~(3)
 (Appendix~\ref{proofs:app-closed-wire}), the atoms generated by the points
 $(s_1 - t) \emptyconf + t [\sy a^+(e)]$, for $s_1 \in S_\foc$ and small $t
@@ -3612,12 +3654,17 @@ point has $\lambda_j(c) \ge 1$.
 \end{corollary}
 % status: by hand, proof in the paper
 
+\begin{proof}
 The composite $\sigma \circ \dots \circ \sigma$ of $n$ copies of a
 uniform point $\sigma$ is a uniform point of this form, with the weight
-$\lambda_j(c)^n \ge \kappa$, by the lemma; so $\lambda_j(c) \ge 1$. Under
-the hypotheses of Theorem~\ref{proofs:thm:gain}(4) every uniform point has
-this form, with $\lambda_j \le 1$, and then $\lambda_j(c) = 1$. In the
-lemma (Appendix~\ref{proofs:app-closed-wire}), part~(1) holds as $(\tau
+$\lambda_j(c)^n \ge \kappa$, by Lemma~\ref{proofs:lem:composites}; so
+$\lambda_j(c) \ge 1$, as otherwise $\lambda_j(c)^n < \kappa$ for large $n$.
+\end{proof}
+
+Under the hypotheses of Theorem~\ref{proofs:thm:gain}(4) every uniform
+point has this form, with $\lambda_j \le 1$, and then $\lambda_j(c) = 1$.
+In Lemma~\ref{proofs:lem:composites}
+(Appendix~\ref{proofs:app-closed-wire}), part~(1) holds as $(\tau
 \circ \sigma) \circ g = \tau \circ (\sigma \circ g)$ for every point $g$
 of $D$; in~(2) an interaction of $\sigma + \tau$ links one clause $w_j(s)$
 of each; and in~(3) the renaming commutes with unification, and so with
@@ -3803,6 +3850,86 @@ d)$-diagonal, and $0$ otherwise.
 \end{lemma}
 % status: by hand, proof in the paper
 
+One argument serves all the one-term foci below. For a series $\sigma$
+and ground terms $a_1$, $a_2$, $b_1$ and $b_2$, let
+\begin{leftdisplay}
+&P_\sigma(a_1, a_2, b_1, b_2) := \lambda_1(a_1) \, \lambda_2(a_2) \,
+  \lambda_3(b_1) \, \lambda_4(b_2),
+\end{leftdisplay}
+the weight that $\sigma$ gives, by Lemma~\ref{proofs:lem:wires}, to a
+class with one link at each leaf of $D$ whose arguments are these terms.
+For distinct ground terms $p_0, \dots, p_3$, let
+\begin{leftdisplay}
+&J := [\sy a_3^-(p_0), \sy a_4^+(p_2)] + [\sy a_3^-(p_2), \sy
+  a_4^+(p_2)]\\
+&\qquad + h [\sy a_3^-(p_2), \sy a_4^+(p_3), q_1] + [\sy a_3^-(p_3), \sy
+  a_4^+(p_3)],\\
+&v_0 := [\sy a^+(p_0)], \qquad y_0 := h [\sy a^-(p_0), q_1] + [\sy
+  a^-(p_1)] + [\sy a^-(p_3)].
+\end{leftdisplay}
+
+\begin{lemma}[Weights and registers at one-term foci]\label{proofs:lem:one-term-registers}
+Let $\foc$ be a one-term focus along $E_1 = [q_1]$ with $N_\foc(E_1)$ not
+empty, and consider \tgt\ types.
+\begin{enumerate}
+\item The focus $\foc$ absorbs only $\zs$, lies in the third class and
+  meets the hypotheses of Theorem~\ref{proofs:thm:gain}(4) with $E_0 =
+  E_1$; so every uniform point $\sigma$ of $D^* \tm D$ is $\rho E_1 +
+  \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$, with $\rho \ge 0$ and $\lambda_j
+  \le 1$ at every leaf $j$.
+\item Let $A$ be the \tgt\ type
+  on $\{\sy a\}$ whose points are the closure of a set $\mathcal G$ of
+  series, and $K$ a sum of clauses $[\sy a_1^-(s), \sy a_2^+(t), \sy
+  a_3^-(p_0), \sy a_4^+(p_1)]$, for terms $s$ and $t$; let $z := K + J$,
+  and $Z_{u, x} := (z + u + x)_{\{\sy a_1, \sy a_2\}}$ for $u$ in
+  $\mathcal G$ and a test $x$ of $A$. Let the literal-free parts of the
+  series of $\mathcal G$ and of the tests of $A$ be multiples of $E_1$
+  with finite weights, and let $\foc$ accept $y_0 \circ (Z_{u, x} \circ
+  v_0)$ for all such $u$ and $x$. Then $y_0$ is a test of the \tgt\ type
+  $B$ whose points are the closure of the series $Z_n \circ \dots \circ
+  Z_1 \circ v_0$, for $n \ge 0$ and maps $Z_k = Z_{u_k, x_k}$, and $z$ is
+  a test of $D$ when $\alpha$ stands for $A$ and $\beta$ for $B$.
+\item Let $\sigma$ be a uniform point, with $\rho$ as in~(1), $s^*$ a
+  scalar of $N_\foc(E_1)$ and $t_0 > 0$ with $\foc(t_0 s^*)$. Let $p_0
+  \ne p_1$ be ground terms, $c_1, \dots, c_n$ distinct ground terms, and
+  $d_1, \dots, d_n$ ground terms with $d_i = c_i$ for every $i$, or with
+  the $2 n$ terms $c_i$ and $d_i$ distinct, and let $\alpha_1, \dots,
+  \alpha_n > 0$ with $\sum_i \alpha_i = 1$. Then $\foc$ accepts $\rho E_1
+  + t_0 \sum_i \alpha_i P_\sigma(c_i, d_i, p_0, p_1) \, s^*$ and $\rho E_1
+  + t_0 \sum_i \alpha_i P_\sigma(p_0, p_1, c_i, d_i) \, s^*$.
+\item Let $\sigma := \rho E_1 + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ with
+  $\rho \ge 0$ and $\lambda_j \le 1$ at every leaf $j$. Then $\sigma$ is a
+  point of $D^* \tm D$ in every interpretation that is not open. In an
+  open one, let $z$ be a test of $D$, $g := u + x + v + y$ a sum of points
+  $u$ and $v$ and tests $x$ and $y$ of the types of $\alpha$ and $\beta$,
+  relabelled to the leaves of $D$, $o := z \circ g$ and $o_\sigma := z
+  \circ (\sigma \circ g)$. If $o(E_1) > 0$, then $o_\sigma$ is a multiple
+  of $E_1$ with a weight between $\rho$ and $\rho + o(E_1)$. If $o(E_1) =
+  0$, then the classes of $o$ of positive weight have a link at every leaf
+  of $D$ and a ground residual, $o_\sigma - \rho E_1$ is the sum of
+  $\frac{w(\Gamma)}{|\Aut\Gamma|} \Lambda(\Gamma) \res(\Gamma)$ over the
+  classes $[\Gamma]$ of $o$ with links, and it lies below $\lambda_1
+  \lambda_2 \lambda_3 \lambda_4 \, o$, coefficient by coefficient. If
+  $\lambda_j(c) > 0$ at every leaf $j$ and
+  every ground term $c$, then $o_\sigma - \rho E_1$ has a positive weight
+  on every configuration on which $o$ has one. If $\foc$ accepts every
+  such $o_\sigma$, then $\sigma$ is a uniform point.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof (Appendix~\ref{proofs:app-closed-wire}) checks in~(1) the
+hypotheses of Theorem~\ref{proofs:thm:gain}(4). In~(2), the clauses of $J$
+make from $v_0$ points that $y_0$ meets in multiples of $E_1$ with weights
+at least $h$, so that only the first step needs a hypothesis. Part~(3)
+reads the weights with \emph{registers}: for $n = 1$, the \emph{twisted
+register} generates the atom of $\alpha$ by the points $\sum_E s^*(E) \,
+[\sy a^+(s), E]$ and $h E_1 + [\sy a^+(s), q_1]$, for $s = c_1, d_1$, and
+a test of $D$ joins the leaf $1$ at $c_1$ to the leaf $2$ at $d_1$; for $n
+\ge 2$, a \emph{split register} mixes the terms $c_i$ in one point, and
+likewise the $d_i$. Part~(4) reads an outcome under $\sigma$ through
+Lemma~\ref{proofs:lem:wires}.
+
 \begin{theorem}[One-term foci with a gap]\label{proofs:thm:one-term-gap}
 Let $\foc$ be a one-term focus along $E_1$ with a gap and with
 $N_\foc(E_1)$ not empty, and consider \tgt\ types. Whether $\foc$ accepts
@@ -3843,29 +3970,26 @@ $r \ge 1$ and $0 < \lambda_1 \le 1$, and $r [\nil] + \pi_{c, d}(\lambda)$.
 The corollary is the theorem at $\foc_{N, h}$, where $[\rho, \infty)
 \subseteq S_\foc([\nil])$ says $\rho \ge h$. The proof of the theorem
 (Appendix~\ref{proofs:app-closed-wire}) takes the shape from
-Theorem~\ref{proofs:thm:gain}(4), with $E_0 = E_1$. For $\rho = 0$, the
-gap gives $\lambda_j(c) \ge 1$ as in part~(4)(a) of that theorem, so
-$\sigma = \pi$. For $\rho > 0$, it reads the weights $\lambda_j(c)$ with
-a \emph{twisted register}: for a scalar $s^*$ of $N_\foc(E_1)$, the atom
-of $\alpha$ is generated by the points $\sum_E s^*(E) \, [\sy a^+(s), E]$
-and $h E_1 + [\sy a^+(s), q_1]$ for $s = c, d$, and a test of $D$ joins
-the leaf $1$ at $c$ to the leaf $2$ at $d$. Its outcome $t_0 s^*$, for
-$t_0 > 0$ with $\foc(t_0 s^*)$, becomes $\rho E_1 + P t_0 s^*$ under
-$\sigma$, with $P := \lambda_1(c) \lambda_2(d) \lambda_3(p_0)
-\lambda_4(p_1)$ for two ground terms $p_0 \ne p_1$. By~(b), $\rho \in
-S_\foc(E_1)$, and $P = 0$ in both orientations, which leaves a leaf without
-wires or a single ground term on each atom. If $\lambda_j(e) = 0$ at a
-leaf $j$, the test of part~(4)(a), at the term $e$ and the leaf $j$, has
-outcomes that fill the intervals $(\rho, \rho + 2 \lambda_0)$ for all
-large $\lambda_0$, so $[\rho, \infty) \subseteq S_\foc(E_1)$.
-Conversely, by Lemma~\ref{proofs:lem:wires}, an outcome on $E_1$ keeps a
-weight between $\rho$ and $\rho$ plus its own, and the other outcomes keep
-only $\rho E_1$, as their classes meet all four leaves and are not
-diagonal (Theorem~\ref{proofs:thm:diagonal-classes}). Neither the anchor
-nor the rejection of $\zs$ is needed. At $\foc_{T, h}$ with $T = (0, 1]$,
-where $N$ has no anchor, the twisted register alone does not exclude
-$\theta \pi$, for $0 < \theta < 1$, as its outcomes $\theta^4 t_0 s^*$
-stay in $N$; the outcomes of the gap do.
+Lemma~\ref{proofs:lem:one-term-registers}(1). For $\rho = 0$, the gap
+gives $\lambda_j(c) \ge 1$ as in part~(4)(a) of
+Theorem~\ref{proofs:thm:gain}, so $\sigma = \pi$. For $\rho > 0$, the
+twisted register makes $\foc$ accept $\rho E_1 + P t_0 s^*$, for $s^* \in
+N_\foc(E_1)$ and $t_0 > 0$ with $\foc(t_0 s^*)$, with $P := P_\sigma(c, d,
+p_0, p_1)$ for ground terms $c$ and $d$ and $p_0 \ne p_1$.
+By~(b), $\rho \in S_\foc(E_1)$, and $P = 0$ in both orientations, which
+leaves a leaf without wires or a single ground term on each atom. If
+$\lambda_j(e) = 0$ at a leaf $j$, the test of part~(4)(a), at the term
+$e$ and the leaf $j$, has outcomes that fill the intervals $(\rho, \rho +
+2 \lambda_0)$ for all large $\lambda_0$, so $[\rho, \infty) \subseteq
+S_\foc(E_1)$. Conversely, by Lemma~\ref{proofs:lem:one-term-registers}(4),
+an outcome on $E_1$ keeps a weight between $\rho$ and $\rho$ plus its own,
+and the other outcomes keep only $\rho E_1$, as their classes meet all
+four leaves and are not diagonal
+(Theorem~\ref{proofs:thm:diagonal-classes}). Neither the anchor nor the
+rejection of $\zs$ is needed. At $\foc_{T, h}$ with $T = (0, 1]$, where
+$N$ has no anchor, the twisted register alone does not exclude $\theta
+\pi$, for $0 < \theta < 1$, as its outcomes $\theta^4 t_0 s^*$ stay in
+$N$; the outcomes of the gap do.
 
 Without a gap, an anchor decides instead. We say that $\foc$ has an
 \emph{anchor} when $N_\foc(E_1)$ has one.
@@ -3895,21 +4019,18 @@ The corollary joins the two theorems, as without a gap $[\rho, \infty)
 Remark~\ref{proofs:rem:one-term-foci}(2), the corollary fails at the two
 one-term foci there, which have neither a gap nor an anchor: $\theta
 \pi$, for $0 < \theta < 1$, is a uniform point at both. The proof of the
-theorem (Appendix~\ref{proofs:app-closed-wire}) takes the shape, the twisted
-register and the case $\rho > 0$ from the proof of
-Theorem~\ref{proofs:thm:one-term-gap}, which use neither the gap nor the
-rejection of $\zs$. For $\rho = 0$ and an anchor $s^*$, the outcome $P
-t_0 s^*$ is accepted for every $t_0 \in T(s^*)$; as $\inf T(s^*) > 0$,
-this forces $P = 1$, or $P = 0$ when $\foc$ accepts $\zs$. In the second
-case two \emph{split registers} compare these products: the twisted
-register with the point $\sum_i \alpha_i \sum_E s^*(E) \, [\sy a^+(c_i),
-E]$, for numbers $\alpha_i > 0$ with the sum $1$, in place of $\sum_E
-s^*(E) \, [\sy a^+(c), E]$, and likewise with terms $d_i$ in place of
-$d$, has the outcome $t_0 (\sum_i \alpha_i P_i) s^*$, where $P_i$ is the
-product $P$ at the pair $(c_i, d_i)$. So the products are equal at all
-the pairs $(c, c)$, and at all the pairs of distinct terms, and the
-exchange $\sigma^{(13)(24)}$ of Lemma~\ref{proofs:lem:symmetries} leaves
-only $\pi$ and the series of~(2) and~(3).
+theorem (Appendix~\ref{proofs:app-closed-wire}) takes the shape and the
+registers from Lemma~\ref{proofs:lem:one-term-registers}, and the case
+$\rho > 0$ from the proof of Theorem~\ref{proofs:thm:one-term-gap}, which
+uses neither the gap nor the rejection of $\zs$. For $\rho = 0$ and an
+anchor $s^*$, the scalar $P t_0 s^*$ is accepted for every $t_0 \in
+T(s^*)$; as $\inf T(s^*) > 0$, this forces $P = 1$, or $P = 0$ when
+$\foc$ accepts $\zs$. In the second case the split registers, with the
+scalars $t_0 (\sum_i \alpha_i P_i) s^*$, where $P_i := P_\sigma(c_i, d_i,
+p_0, p_1)$, make the products equal at all the pairs $(c, c)$, and at all
+the pairs of distinct terms, and the exchange $\sigma^{(13)(24)}$ of
+Lemma~\ref{proofs:lem:symmetries} leaves only $\pi$ and the series of~(2)
+and~(3).
 
 \begin{remark}[One-term foci]\label{proofs:rem:one-term-foci}
 \begin{enumerate}
@@ -3945,27 +4066,20 @@ At $\foc_Z$, Lemma~\ref{proofs:lem:fake}, with $E_0 = \emptyconf$ and
 $s_0 = [\sy e']$, and Remark~\ref{proofs:rem:bounded-configurations} make
 every literal-free sum of $D$ a multiple of $[\nil]$
 (Appendix~\ref{proofs:app-closed-wire}). In~(2), by
-Lemma~\ref{proofs:lem:wires}, an outcome $t E$, with $E = [\nil]$ or $[\sy
-e]$, becomes $\tau E$ with $0 \le \tau \le t$, and $\tau > 0$ when every
-$\lambda_j(c)$ is positive; conversely, the register of the proof of
-Theorem~\ref{proofs:thm:gain}(4)(b) at $\foc_{\mathrm{ot}}$, with the
-scalar $[\sy e]$, has the outcome $P [\sy e]$, so $P > 0$. Part~(3) holds
-as every plain term of an interaction passes to its residual.
+Lemma~\ref{proofs:lem:one-term-registers}(4), an outcome $t E$, with $E =
+[\nil]$ or $[\sy e]$, becomes $\tau E$ with $0 \le \tau \le t$, and $\tau
+> 0$ when every $\lambda_j(c)$ is positive; conversely, the twisted
+register at $\foc_{\mathrm{ot}}$, with the scalar $[\sy e]$, gives the
+accepted scalar $P [\sy e]$, so $P > 0$. Part~(3) holds as every plain
+term of an interaction passes to its residual.
 
 Without a gap and without an anchor, the twisted and the split registers
 still read products of the weights $\lambda_j(c)$, but only through the
 scalars $P s^*$ with $s^* \in N_\foc(E_1)$. Let $\Pi_\foc$ be the set of
 the numbers $0 < P \le 1$ such that $\foc$ accepts $P s^*$ for every $s^*
-\in N_\foc(E_1)$, together with $0$ when $\foc$ accepts $\zs$. For a
-series $\sigma$ and ground terms $a_1$, $a_2$, $b_1$ and $b_2$, let
-\begin{leftdisplay}
-&P_\sigma(a_1, a_2, b_1, b_2) := \lambda_1(a_1) \, \lambda_2(a_2) \,
-  \lambda_3(b_1) \, \lambda_4(b_2),
-\end{leftdisplay}
-the weight that $\sigma$ gives, by Lemma~\ref{proofs:lem:wires}, to a
-class with one link at each leaf of $D$ whose arguments are these terms.
-By Theorem~\ref{proofs:thm:gain}(4), every uniform point is $\rho E_1$
-plus a sum of clauses $w_j(s)$. For $\rho > 0$ the proof of
+\in N_\foc(E_1)$, together with $0$ when $\foc$ accepts $\zs$. By
+Lemma~\ref{proofs:lem:one-term-registers}(1), every uniform point is $\rho
+E_1$ plus a sum of clauses $w_j(s)$. For $\rho > 0$ the proof of
 Theorem~\ref{proofs:thm:one-term-anchor} needs no anchor (see
 Proposition~\ref{proofs:prop:focus-hb}(4) below); for $\rho = 0$ the
 products $P_\sigma$ are constrained as follows.
@@ -3991,11 +4105,8 @@ that is a sum of clauses $w_j(s)$, and let $b_1 \ne b_2$ be ground terms.
 \end{proposition}
 % status: by hand, proof in the paper
 
-Part~(1) reads the twisted register of the proof of
-Theorem~\ref{proofs:thm:one-term-gap}, with $t_0 = 1$ and every $s^* \in
-N_\foc(E_1)$, in both orientations; part~(2) reads the split registers of
-the proof of Theorem~\ref{proofs:thm:one-term-anchor}, which use the
-anchor only as a scalar of $N_\foc(E_1)$; and part~(3) is
+Parts~(1) and~(2) are Lemma~\ref{proofs:lem:one-term-registers}(3), with
+$t_0 = 1$ and every $s^* \in N_\foc(E_1)$; and part~(3) is
 Lemma~\ref{proofs:lem:levelled-register} along the levelled direction
 $(E_1, 0)$, in its form for sums of clauses $w_j(s)$, as one-term foci
 need not meet~(N4) (Corollary~\ref{proofs:cor:one-term}). Small products
@@ -4017,17 +4128,12 @@ types.
 \end{proposition}
 % status: by hand, proof in the paper
 
-The proof (Appendix~\ref{proofs:app-closed-wire}) follows the converse in
-the proof of Theorem~\ref{proofs:thm:one-term-gap}. In an open
-interpretation, an outcome $o$ with $o(E_1) > 0$ becomes a multiple of
-$E_1$ with a weight at most $o(E_1)$. An outcome $o \in N_\foc(E_1)$ has
-the literal-free sum $\zs$, and each of its classes has a link at each
-leaf, by Steps~1 and~2 of the proof of
-Theorem~\ref{proofs:thm:diagonal-classes}, which use only~(a) to~(d) and
-not whether $\foc$ accepts $\zs$; so by Lemma~\ref{proofs:lem:wires} it
-becomes a scalar below $\kappa o$. When every $\lambda_j(c)$ is positive,
-every class keeps a positive weight, as in
-Remark~\ref{proofs:rem:one-term-foci}(2).
+The proof (Appendix~\ref{proofs:app-closed-wire}) applies
+Lemma~\ref{proofs:lem:one-term-registers}(4). In an open interpretation,
+an outcome $o$ with $o(E_1) > 0$ becomes a multiple of $E_1$ with a weight
+at most $o(E_1)$, and an outcome $o \in N_\foc(E_1)$ a scalar below $\kappa
+o$; when every $\lambda_j(c)$ is positive, both keep a positive weight
+wherever $o$ has one.
 
 At the following focus, with neither a gap nor an anchor, the two
 propositions decide the leaf scalings, and leave a family of series open
@@ -4249,8 +4355,10 @@ point of $D^* \tm D$ for \tgt\ types.
 \end{corollary}
 % status: by hand, proof in the paper
 
-By the lemma, each product $P$ is $0$ or $1$. If $\foc$ rejects $\zs$,
-the lemma along $(E_0, 0)$, with $l = 0$, $K = 1$ and a scalar $s_1 \ne
+\begin{proof}
+Let $\sigma$ be a uniform point of $D^* \tm D$. By
+Lemma~\ref{proofs:lem:levelled-register}, each product $P$ is $0$ or $1$.
+If $\foc$ rejects $\zs$, that lemma along $(E_0, 0)$, with $l = 0$, $K = 1$ and a scalar $s_1 \ne
 \zs$ with the weight $0$ on $E_0$ that $\foc$ accepts, which exists as
 $\foc$ lies in the third class, gives $\foc(P s_1)$, so $P > 0$; under
 the hypothesis of Corollary~\ref{proofs:cor:ground-designs},
@@ -4258,7 +4366,10 @@ Lemma~\ref{proofs:lem:leaves-without-wires}(1) makes every $\lambda_j(t)$
 positive. So $P = 1$ for every ground term $t$ and all ground terms $t_0
 \ne t_1$, so $\lambda_j(c) = 1$ at every leaf $j$ and every ground term
 $c$, and $\sigma = \pi$, as at the end of the proof of
-Theorem~\ref{proofs:thm:gain}. The lemma
+Theorem~\ref{proofs:thm:gain}.
+\end{proof}
+
+Lemma~\ref{proofs:lem:levelled-register}
 (Appendix~\ref{proofs:app-closed-wire}) takes the register of part~(4)(b)
 along $E$, with a point $\mu E + \mu [\sy a^+(t), E]$ for a number $\mu$
 above $L$ and in the half-line: it meets every test in a multiple of $E$
@@ -4722,8 +4833,8 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % Contraction.UniformPoints.exists_absorbs_ne_zero, and (3)
 % Contraction.UniformPoints.exists_isMixNet_of_mem_uniformPoints and
 % Contraction.UniformPoints.uniformPoints_eq; the trap of the proof of Lemma
-% 5.94 (LOG-196), for any shift system, Contraction.UniformPoints.Trap.shiftable_test,
-% on the facts (i) to (iii) of the proof of Theorem 5.7,
+% proofs:lem:shape (LOG-196), for any shift system, Contraction.UniformPoints.Trap.shiftable_test,
+% on the facts (i) to (iii) of the proof of Theorem thm:later (LOG-052),
 % TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles,
 % TranscendentalSyntax.ProofNets.CycleData.not_splits_par,
 % TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits,
@@ -4736,7 +4847,7 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % series at 1 in one set of symbols are a model of the rules,
 % Contraction.AtOne.instOneSetExecution, and on them, at the foci of part (3),
 % (H1) holds, Contraction.AtOne.exists_shiftSystem_of_stacksOn in cases (1)
-% and (3) of Lemma 5.94 (LOG-196) and Contraction.AtOne.shiftSystemOfAddsAlong in case
+% and (3) of Lemma proofs:lem:shape (LOG-196) and Contraction.AtOne.shiftSystemOfAddsAlong in case
 % (2), and the third class is (H5), Contraction.AtOne.thirdClass_iff, with
 % Contraction.AtOne.exists_le_of_shiftSet and
 % Contraction.AtOne.AddsAlong.exists_le; so the second clause of (3) follows
@@ -4744,8 +4855,8 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 % Contraction.AtOne.uniformPoints_eq_of_stacksOn and
 % Contraction.AtOne.uniformPoints_eq_of_addsAlong. The interpretations of the
 % model are not yet related to the tight types of Prog, the shape, trap and
-% register hypotheses are not proved at the foci of the theorem (Lemmas 5.92
-% (LOG-197) and 5.94 (LOG-196) are by hand), and part (4) is not covered
+% register hypotheses are not proved at the foci of the theorem (Lemmas
+% proofs:lem:registers (LOG-197) and proofs:lem:shape (LOG-196) are by hand), and part (4) is not covered
 
 Part~(1) uses the register lemma with $m = 0$: every accepted $f$ is $x
 \circ \lambda$ for a test $x$, so $\foc$ accepts $f + r$. Part~(2) uses it
@@ -5780,7 +5891,7 @@ every clause of a point a variable that does not occur in its plain terms. In~(3
 and tests of $A$ in cappings whose weights add up to $1$, with the record
 of their plain terms. It meets $g_0 := [\sy a^+(y)] + [\sy a^-(y)] + [\sy
 a^+(y)] + [\sy a^-(y)]$, read on the leaves of $D$, in $\emptyconf$, which
-excludes $\pi + c$ by Lemma~\ref{proofs:lem:shifted}; and $\lambda \pi$
+excludes $\pi + c$ by Lemma~\ref{proofs:lem:shifted}(2); and $\lambda \pi$
 sends $g_0$ to $\lambda g_0$, which $h$ meets in $\lambda^4 \emptyconf$.
 
 \paragraph{Recorded block tests.} Let each atom of a formula $F$ stand for
@@ -5788,9 +5899,8 @@ one of $A_t$, $A^t$, $A_\#$, $A^\#$ and the $A_\#^d$. A leaf is
 \emph{generated} when its points are generated by recorded series: a leaf
 $\alpha$ when $\alpha$ stands for $A_t$, $A_\#$ or some $A_\#^d$, and a
 leaf $\alpha^*$ when it stands for $A^t$ or $A^\#$. The other leaves are
-\emph{polar}: their points are the polar of generated tests. A \emph{leaf part} at a leaf $i$ is a clause $\mu^i$ of
-literals at $i$, with the sign of the tests of the leaf, together with a
-series $\aux^i$ of \emph{auxiliary} clauses, each with one literal at $i$:
+\emph{polar}: their points are the polar of generated tests. In this
+section the \emph{leaf parts} (Section~\ref{sec:closed-proofs}) are these:
 \begin{itemize}
 \item at a generated leaf of $A_t$ or $A^t$, $\mu^i$ is one literal, whose
   argument is any term if $t$ is a variable, and $t$ or a variable
@@ -5806,10 +5916,10 @@ series $\aux^i$ of \emph{auxiliary} clauses, each with one literal at $i$:
   clause, relabelled to $i$.
 \end{itemize}
 A leaf part is \emph{single} when $\mu^i$ is one literal and $\aux^i =
-\zs$. Fix a switching. The \emph{main clause} of a block $b$ is the product
-of the $\mu^i$, for $i \in b$, renamed apart, and for a record-free
-configuration $M_b$ without literals, the \emph{shift}, the \emph{recorded
-block test} of $b$ is
+\zs$. The shifts are the record-free configurations without literals, with
+the record map $\rec$ (Theorem~\ref{observation:thm-rec}(1)). Fix a
+switching. The \emph{recorded block test} of a block $b$ is its block test
+for this record map,
 \begin{leftdisplay}
 &\theta^b := \Bigl(\prod_{i \in b} \mu^i\Bigr) M_b + \sum_{i \in b}
   \aux^i + \rec(M_b).
@@ -5833,7 +5943,7 @@ the tensors $T_b$, one for each block of a switching, is a test of $F$; so
 \end{lemma}
 % status: by hand, proof in the paper; also Lean, (1) and (2), on the series
 % at 1 in one set of symbols, for formulas with distinct leaves, at any focus
-% and for any leaf parts with the two facts of the proof,
+% and for any leaf parts with (L1) and (L2) for the record map rec,
 % Contraction.AtOne.blockTests_mem_tests,
 % Contraction.AtOne.execution_mem_block and
 % Contraction.AtOne.execution_mem_tensor, and at the record focus with the
@@ -5841,18 +5951,15 @@ the tensors $T_b$, one for each block of a switching, is a test of $F$; so
 % Contraction.AtOne.recordedBlockTests_execution_mem; the last paragraph, for
 % any tests of the tensors, is not stated, at main 01d262a2
 
-The proof (Appendix~\ref{proofs:app-rec}) is that of
-Lemma~\ref{lem:closed-block-tests}, with two facts at one leaf $i$ in place
-of its computation: $\mu^i M + \aux^i + \rec(M)$ is a test of the leaf;
-and for a generator $v$ of the points of the leaf, or any point if the
-leaf is polar, and a configuration $E$ without literals at $i$, executing
-$i$ in $v + \mu^i E + \aux^i$ gives $E \, M_v + \rec(M_v)$ for a
-record-free $M_v$. At a generated leaf this is a capping
-(Lemma~\ref{lem:stars}); at a polar leaf it is
-Lemma~\ref{proofs:lem:rec-count}(3), and the spare clause takes part in
-no accepted interaction. The shifts multiply along the induction, as
-$\rec$ is a monoid map. The proof uses nothing else, so the lemma holds
-for any leaf parts that satisfy these two facts.
+Parts (1) and~(2) are the case of Lemma~\ref{lem:leaf-part-blocks} with
+the record map $\rec$, and with the generators of the points of a
+generated leaf, and all the points of a polar leaf, as the predicates
+$V_i$ (Appendix~\ref{proofs:app-rec}). At a generated leaf, (L2) is a
+capping (Lemma~\ref{lem:stars}); at a polar leaf it is
+Lemma~\ref{proofs:lem:rec-count}(3), and the spare clause takes part in no
+accepted interaction. For the last sentence, the sum of the wires that
+join each leaf of $F$ to its copy is a map from $F$ to the par of the
+$T_b$.
 
 \begin{theorem}[\Tgt\ types at $\Frec$]\label{proofs:thm:rec-tight}
 At $\Frec$, with \tgt\ types, the uniform points of every formula, and so

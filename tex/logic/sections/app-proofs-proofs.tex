@@ -147,9 +147,8 @@ lossless, and in every interpretation by \tgt\ types both atoms are
 degenerate or lossless; (1) applies to each. \qed
 
 \paragraph{Proof of Proposition~\ref{proofs:prop:nil-free}.}
-As in the proof of Lemma~\ref{proofs:lem:shifted}, the points of $D$ are
-the closure of the sums $g = u + x + v + y$, and its tests are their
-polar, as $D$ is \tgt; so a series is a test of $D$ exactly when it meets
+By Lemma~\ref{proofs:lem:shifted}(1), the tests of $D$ are the polar of
+the sums $g = u + x + v + y$; so a series is a test of $D$ exactly when it meets
 every sum in a scalar that $\foc_+$ accepts (Lemma~\ref{lem:polars}(2)).
 
 (1) The sums are points of $D$, so one direction is clear. Let a test $z$
@@ -158,7 +157,7 @@ for an integer $n_g \ge 1$, and $z + \emptyconf$ meets $g$ in $(n_g + 1)
 \emptyconf$, which $\foc_+$ accepts; so $z + \emptyconf$ is a test of
 $D$. For every point $p$ of $D$, $\foc_+$ then accepts $(z + \emptyconf)
 \circ p = z \circ p + \emptyconf$, so $z \circ p \ne [\nil]$. By
-Lemma~\ref{proofs:lem:shifted} and the remark after it, $\pi + n
+Lemma~\ref{proofs:lem:shifted}(2) and the remark after it, $\pi + n
 \emptyconf$ is a point of $D^* \tm D$ in a \tgt\ interpretation exactly
 when no test of $D$ meets a sum in $[\nil]$, that is, by what we have
 shown, when $D$ is nil-free.
@@ -462,7 +461,7 @@ j_0$. The series $[\sy a^-(t)]$ meets $Q_s$ in $s$, as each clause $[\sy
 a^+(t), E]$ is linked to its own instance of it and leaves $E$, and it
 meets $j \emptyconf$ in $j \emptyconf$; so it is a test of $A$, and $s =
 [\sy a^-(t)] \circ Q_s$ is an outcome of $D$. Conversely, every outcome of
-$D$ is accepted. So, by Lemma~\ref{proofs:lem:shifted}, $\pi + r$ is a
+$D$ is accepted. So, by Lemma~\ref{proofs:lem:shifted}(2), $\pi + r$ is a
 uniform point exactly when $\foc$ accepts $s + r$ for every accepted $s$,
 that is, when it absorbs $r$. \qed
 
@@ -711,8 +710,8 @@ $1 + \lambda_1 + \gamma + (\lambda_3 - 1)/k$, which give $\lambda_1 =
 
 \paragraph{Proof of Proposition~\ref{proofs:prop:products}.}
 As $\foc$ rejects $s_\infty$, $\cl(\false) = \false$ on every interface
-(Proposition~\ref{prop:closed-scalars}(1)). As in the proof of
-Lemma~\ref{proofs:lem:shifted}, the points of $D(A, B)$ are the closure of
+(Proposition~\ref{prop:closed-scalars}(1)). By
+Lemma~\ref{proofs:lem:shifted}(1), the points of $D(A, B)$ are the closure of
 the sums $u + x + v + y$ of points and tests of the two atoms, and its
 tests are their polar; so $D(A, B)$ has a point exactly when both atoms
 have a point and a test, and then it is not degenerate exactly when it has
@@ -1530,18 +1529,26 @@ wires, one for each symbol of $S$, each with one literal on $S$, of the
 opposite sign, then $(f + \iota)_S$ is $f$ with each symbol of $S$
 relabelled to the other symbol of its wire.
 
-\paragraph{Three equations.}
-Let $\iota_B$ be the series of an identity linking of $\vdash B^*, B$, and,
-for $\Gamma \vdash t : A \multimap B$ and $\Delta \vdash u : A$, let the
+\paragraph{Five equations.}
+Let $\iota_B$ be the series of an identity linking of $\vdash B^*, B$. For
+$\Gamma \vdash t : A \multimap B$ and $\Delta \vdash u : A$, let the
 leaves of the conclusion $A^* \tm B$ of $t$ share their symbols with those
 of the formula $A \tp B^*$ of the cut in $\nu_{t\,u}$; these form the set
 $R_{A^* \tm B}$, the union of the set $R_A$ of the symbols at $A^*$ and
-the set $R_B$ of those at $B$. Then
+the set $R_B$ of those at $B$. For $\Gamma \vdash t : A \tp B$ and
+$\Delta, y : A, z : B \vdash u : C$, let the leaves of the conclusion $A
+\tp B$ of $t$ share their symbols with those of the formulas $A^*$ of $y$
+and $B^*$ of $z$; as the leaves of $A \tp B$ are those of $A$ followed by
+those of $B$, these form the set $R_{A \tp B}$, the union of the set $R_A$
+of the symbols at $A^*$ and the set $R_B$ of those at $B^*$. Then
 \begin{leftdisplay}
 &\text{(E1)} \ \ \lb x \rb = \mathrm{id}, \qquad \text{(E2)} \ \ \lb
   \lambda x.\, t \rb = \lb t \rb,\\
 &\text{(E3)} \ \ \lb t\,u \rb = (\lb t \rb + \lb u \rb + \iota_B)_{R_{A^*
-  \tm B}},
+  \tm B}},\\
+&\text{(E4)} \ \ \lb t \otimes u \rb = \lb t \rb + \lb u \rb,\\
+&\text{(E5)} \ \ \lb \mathrm{let}\ t\ \mathrm{be}\ y \otimes z\
+  \mathrm{in}\ u \rb = (\lb t \rb + \lb u \rb)_{R_{A \tp B}},
 \end{leftdisplay}
 where $\mathrm{id}$ is the identity of the interface of $A$, for $x : A$.
 (E1) holds as $\nu_x$ has no cut, and its pairs give the wires of this
@@ -1551,9 +1558,13 @@ cut symbols are those of $\nu_t$, those of $\nu_u$ and $R_{A^* \tm B}$; so
 staging~(X2), with $\zs$ added, executes those of $\nu_t$ and $\nu_u$
 first, and independent parts~(X3) executes $\sigma_{\nu_t}$ and
 $\sigma_{\nu_u}$ on their own cut symbols separately, leaving $\iota_B$
-unchanged.
+unchanged. For~(E4), the series of $\nu_{t \otimes u}$ is $\sigma_{\nu_t}
++ \sigma_{\nu_u}$, and its cut symbols are those of $\nu_t$ and those of
+$\nu_u$, which independent parts~(X3) executes separately. For~(E5), the
+cut symbols are these and $R_{A \tp B}$, and staging~(X2), with $\zs$
+added, and independent parts~(X3) give the claim, as for~(E3).
 
-\paragraph{Proof of Theorem~\ref{proofs:thm:linear-terms}.}
+\paragraph{Proof of Theorem~\ref{proofs:thm:tensor-terms}: (1), (2) and the first half of~(3).}
 (1) By induction on $t$, $\nu_t$ is a proof net. An identity linking is the
 linking of a proof, so it is a proof net by Danos and Regnier's theorem
 \cite{DanosRegnier1989}, \cite[Thm.~22]{AcclavioMaieli2020}. Reading
@@ -1562,8 +1573,14 @@ in each switching: a vertex with one edge. In $\nu_{t\,u}$ a switching
 graph is made of switching graphs of $\nu_t$, of $\nu_u$ and of the
 identity linking, which are trees, of the tensor $A \tp B^*$, which joins
 the second and the third, and of the cut, which joins the result to the
-first; so it is a tree. Hence $\lb t \rb$ is the series of the normal form
-of $\nu_t$, a proof net, by Theorem~\ref{proofs:thm:cut-execution}(2).
+first. A switching graph of $\nu_{t \otimes u}$ is made of switching
+graphs of $\nu_t$ and of $\nu_u$, which are trees, and of the tensor,
+which joins them. In the net of a $\mathrm{let}$, the par of the formulas
+$A^*$ and $B^*$ adds to a switching graph of $\nu_u$ a vertex with one
+edge, and the cut joins the result to a switching graph of $\nu_t$. So
+every switching graph is a tree, and $\lb t \rb$ is the series of the
+normal form $\nu_t^\circ$ of $\nu_t$, a proof net, by
+Theorem~\ref{proofs:thm:cut-execution}(2).
 
 (2) By induction on $t$. If $t = x$, then $t[u/x] = u$, and $(\lb x \rb +
 \lb u \rb)_{R_A} = \lb u \rb$ by~(E1) and the identity law. If $t =
@@ -1580,13 +1597,21 @@ and $x$ in $s$, then $t[u/x] = s[u/x]\,v$; with $R := R_{C^* \tm B}$,
 \end{leftdisplay}
 as $\lb v \rb + \iota_B$ has no literal on $R_A$, and $\lb u \rb$ none on
 $R$. If $x$ is in $v$, the same computation applies, with the induction
-hypothesis for $v$. In $\Prog$, $(\lb t \rb + \lb u \rb)_{R_A}$ is $\lb t
-\rb$ composed with the tensor of $\lb u \rb$ and the identity of the
-interface of $\Gamma$, by staging and the identity law.
+hypothesis for $v$. If $t = s \otimes v$ with $x$ in $s$, then (E4), the
+induction hypothesis and staging~(X2) give $\lb s[u/x] \otimes v \rb =
+(\lb s \rb + \lb u \rb)_{R_A} + \lb v \rb = (\lb t \rb + \lb u
+\rb)_{R_A}$, as $\lb v \rb$ has no literal on $R_A$; and likewise if $x$
+is in $v$. If $t = \mathrm{let}\ s\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
+v$, with $s$ of the type $C \tp D$, then (E5), the induction hypothesis
+and staging twice give the claim by the computation for $s\,v$, with $R :=
+R_{C \tp D}$ and without $\iota_B$, whether $x$ is in $s$ or in $v$. In
+$\Prog$, $(\lb t \rb + \lb u \rb)_{R_A}$ is $\lb t \rb$ composed with the
+tensor of $\lb u \rb$ and the identity of the interface of $\Gamma$, by
+staging and the identity law.
 
-(3) First, $\beta\eta$-equal terms have one series. By~(E2) and~(E3) the
+(3) First, $\beta\eta$-equal terms have one series. By~(E2) to~(E5) the
 series of a term is computed from those of its immediate subterms, so it
-suffices to check the two laws. For $(\lambda x.\, s)\,u$, with $\Gamma,
+suffices to check the four laws. For $(\lambda x.\, s)\,u$, with $\Gamma,
 x : A \vdash s : B$, the formula $A^* \tm B$ of $\nu_{\lambda x.\, s}$ has
 the leaves of the formula $A^*$ of $x$ and of the conclusion $B$ of $s$, so
 by~(E3), (E2), staging and~(2),
@@ -1599,71 +1624,28 @@ which is $\lb s[u/x] \rb$ by the identity law. For $\lambda x.\, t\,x$,
 with $t$ of the type $A \multimap B$, (E2), (E3) and~(E1) give $\lb
 \lambda x.\, t\,x \rb = (\lb t \rb + \mathrm{id} + \iota_B)_{R_A \cup
 R_B}$, which is $\lb t \rb$ by the identity law, on $R_A$ and then, by
-staging, on $R_B$.
+staging, on $R_B$. For the $\beta$-law of the tensor, with $t : A$ and $u
+: B$, (E5), (E4), staging and~(2) twice give
+\begin{leftdisplay}
+\lb \mathrm{let}\ t \otimes u\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w
+  \rb &= (\lb t \rb + \lb u \rb + \lb w \rb)_{R_A \cup R_B}\\
+&= \bigl((\lb w \rb + \lb t \rb)_{R_A} + \lb u \rb\bigr)_{R_B}\\
+&= (\lb w[t/y] \rb + \lb u \rb)_{R_B} = \lb w[t/y][u/z] \rb,
+\end{leftdisplay}
+as $\lb u \rb$ has no literal on $R_A$; and $w[t/y][u/z] = w[t/y, u/z]$.
+For the general $\eta$-law, let $\lb t \rb$ and $\lb w \rb$ share the set
+$S$ of symbols between the conclusion of $t$ and the formula $A^* \tm B^*$
+of $x$, so that $\lb w[t/x] \rb = (\lb t \rb + \lb w \rb)_S$, by~(2), and
+let $\rho$ exchange the symbols of $S$ with new ones, for the formulas
+$A^*$ of $y$ and $B^*$ of $z$. As $\lb y \otimes z \rb = \lb y \rb + \lb z
+\rb$ is a sum of identity wires, (2) and the identity law give $\lb w[y
+\otimes z/x] \rb = \rho\lb w \rb$, so by~(E5) the left side of the law has
+the series $(\rho\lb t \rb + \rho\lb w \rb)_{\rho(S)}$. By relabelling,
+$(\rho\sigma)_{\rho(S)} = \rho(\sigma_S)$, this is $\rho\bigl((\lb t \rb +
+\lb w \rb)_S\bigr) = (\lb t \rb + \lb w \rb)_S$, as the execution removes
+the symbols that $\rho$ moves. \qed
 
-Conversely, let $\lb t \rb = \lb t' \rb$.
-
-\emph{Normal forms.} The size of a term, its number of variables,
-abstractions and applications, drops with each $\beta$-step:
-$|(\lambda x.\, s)\,u| = |s| + |u| + 2$, while $|s[u/x]| = |s| + |u| - 1$,
-as $x$ occurs once in $s$. So every term is $\beta$-equal to a
-$\beta$-normal one, without a subterm $(\lambda x.\, s)\,u$, and a
-$\beta$-normal term is $\lambda x_1. \dots \lambda x_k.\, h\,v_1 \dots v_m$
-for a variable $h$ and $\beta$-normal $v_j$, as the head of an application
-in it is not an abstraction. Let $\mathrm{ex}_\alpha(r) := r$ and
-$\mathrm{ex}_{C \multimap D}(r) := \lambda z.\, \mathrm{ex}_D(r\,
-\mathrm{ex}_C(z))$, for a new variable $z$; by induction on the type,
-$\mathrm{ex}_C(r) =_{\beta\eta} r$, as $\lambda z.\, r\,z = r$. Let
-$\mathrm{long}(\lambda x.\, s) := \lambda x.\, \mathrm{long}(s)$ and
-$\mathrm{long}(h\,v_1 \dots v_m) := \mathrm{ex}_D(h\,\mathrm{long}(v_1)
-\dots \mathrm{long}(v_m))$, for the type $D$ of $h\,v_1 \dots v_m$. By
-induction on $D$, $\mathrm{ex}_D(h\,a_1 \dots a_m)$ is $\eta$-long
-$\beta$-normal for every variable $h$ and $\eta$-long $\beta$-normal terms
-$a_j$, as $\mathrm{ex}_C(z)$ is, for the smaller type $C$; so, by induction
-on $s$, $\mathrm{long}(s)$ is $\eta$-long $\beta$-normal and
-$\beta\eta$-equal to $s$, for every $\beta$-normal $s$.
-
-\emph{The spine.} Let $h$ be a variable of the type $C_1 \multimap \dots
-\multimap C_m \multimap D$, whose formula in a sequent is the dual $C_1
-\tp (C_2 \tp \dots (C_m \tp D^*))$, and let $y_j : C_j$ be variables. By
-induction on $m$, with~(E3), (E1) and the identity law, $\lb h\,y_1 \dots
-y_m \rb$ is the series of the linking that pairs the leaves of each $C_j$
-in the formula of $h$ with those of the formula $C_j^*$ of $y_j$, and the
-leaves of $D^*$ in the formula of $h$ with those of the conclusion $D$,
-each by an identity linking. For terms $v_j : C_j$ with disjoint contexts,
-$m$ uses of~(2), staging and the identity law then show that $\lb h\,v_1
-\dots v_m \rb$ is the sum of the identity wires between $D^*$ and $D$ and
-of the series $\lb v_j \rb$, with the conclusion of each $v_j$ moved to the
-formula $C_j$ in the formula of $h$.
-
-\emph{One normal form.} Let $\hat t$ and $\hat t'$ be $\eta$-long
-$\beta$-normal terms of the typing $\Gamma \vdash B$ with one series; we
-show $\hat t = \hat t'$, up to the names of bound variables, by induction
-on size. Both are $\lambda x_1. \dots \lambda x_k.\, r$, with $k$ fixed by
-$B = A_1 \multimap \dots \multimap A_k \multimap \beta$ and a body $r$ of
-the atomic type $\beta$, and by~(E2) each has the series of its body, on
-$\vdash \Gamma^*, A_1^*, \dots, A_k^*, \beta$. Let $r = h\,v_1 \dots v_m$.
-By the spine, the leaf $\beta$ is paired with the last leaf of the formula
-of $h$, so the body of $\hat t'$ has the same head $h$, of the type $C_1
-\multimap \dots \multimap C_m \multimap \beta$, with $m$ arguments $v'_j$.
-Consider the graph whose vertices are the formulas of the variables other
-than $h$ and the formulas $C_1, \dots, C_m$ in the formula of $h$, and
-whose edges are the pairs between their leaves. By the spine, no pair joins
-the leaves of $C_j$ or of the variables of $v_j$ to those of another
-$C_{j'}$ or of its variables. And the vertices $C_j$ and the formulas of
-the variables of $v_j$ are connected: the normal form of $\nu_{v_j}$ is a
-proof net, by~(1), so its switching graphs are trees, and contracting the
-syntax tree of each of its formulas to a vertex leaves a connected graph,
-whose edges are the pairs. So the components of the graph are these sets,
-one for each $j$; they are the same for $\hat t'$, so $v_j$ and $v'_j$
-have one context, and their series, read off the pairs of the component,
-are equal. By induction $v_j = v'_j$ for each $j$, so $\hat t = \hat t'$.
-
-Finally, the $\eta$-long $\beta$-normal terms $\beta\eta$-equal to $t$ and
-to $t'$ have one series, by the first half, so they are equal, and $t
-=_{\beta\eta} t'$. \qed
-
-\paragraph{The tensor.}
+\paragraph{The general $\eta$-law.}
 Let $\alpha$, $\beta$ and $\gamma$ be distinct atoms, let $g_0 : (\alpha
 \tp \beta) \multimap \gamma$ and $g_1 : \alpha \tp \beta$ be variables, and
 consider the terms $g_0\,g_1$ and $\mathrm{let}\ g_1\ \mathrm{be}\ y
@@ -1671,9 +1653,7 @@ consider the terms $g_0\,g_1$ and $\mathrm{let}\ g_1\ \mathrm{be}\ y
 Section~\ref{proofs:sec:linear}, typed by the rules given there.
 
 \emph{One series.} The nets of the two terms are proof nets, by
-Theorem~\ref{proofs:thm:tensor-terms}(1), proved below: a tensor and a cut
-join two trees, and a par of two formulas of a sequent adds a vertex with
-one edge. Their sequent $\vdash (\alpha \tp \beta) \tp \gamma^*,
+Theorem~\ref{proofs:thm:tensor-terms}(1). Their sequent $\vdash (\alpha \tp \beta) \tp \gamma^*,
 \alpha^* \tm \beta^*, \gamma$ has, for each of the atoms $\alpha$, $\beta$
 and $\gamma$, one leaf that is the atom and one that is its dual, so it has
 exactly one linking; by Theorem~\ref{proofs:thm:cut-execution}(2), the
@@ -1723,72 +1703,6 @@ g_0\,(y \otimes z)$ denotes $\mathtt{0} \cdot g_0(\varepsilon, (a, b)) =
 laws do not equate the two terms, and the general $\eta$-law fails in the
 model.
 
-\paragraph{Proof of Theorem~\ref{proofs:thm:tensor-terms}: (1), (2) and the first half of~(3).}
-For $\Gamma \vdash t : A$ and $\Delta \vdash u : B$, and for $\Gamma
-\vdash t : A \tp B$ and $\Delta, y : A, z : B \vdash u : C$, with $\Gamma$
-and $\Delta$ disjoint, let the leaves of the conclusion $A \tp B$ of $t$,
-in the second case, share their symbols with those of the formulas $A^*$
-of $y$ and $B^*$ of $z$, and let $R_{A \tp B}$ be the set of these
-symbols. As the leaves of $A \tp B$ are those of $A$ followed by those of
-$B$, it is the union of the set $R_A$ of the symbols at $A^*$ and the set
-$R_B$ of those at $B^*$. Then
-\begin{leftdisplay}
-&\text{(E4)} \ \ \lb t \otimes u \rb = \lb t \rb + \lb u \rb,\\
-&\text{(E5)} \ \ \lb \mathrm{let}\ t\ \mathrm{be}\ y \otimes z\
-  \mathrm{in}\ u \rb = (\lb t \rb + \lb u \rb)_{R_{A \tp B}}.
-\end{leftdisplay}
-For~(E4), the series of $\nu_{t \otimes u}$ is $\sigma_{\nu_t} +
-\sigma_{\nu_u}$, and its cut symbols are those of $\nu_t$ and those of
-$\nu_u$, which independent parts~(X3) executes separately. For~(E5), the
-cut symbols are these and $R_{A \tp B}$, and staging~(X2), with $\zs$
-added, and independent parts~(X3) give the claim, as for~(E3).
-
-(1) By induction on $t$, as for Theorem~\ref{proofs:thm:linear-terms}(1),
-with two more cases. A switching graph of $\nu_{t \otimes u}$ is made of
-switching graphs of $\nu_t$ and of $\nu_u$, which are trees, and of the
-tensor, which joins them. In the net of a $\mathrm{let}$, the par of the
-formulas $A^*$ and $B^*$ adds to a switching graph of $\nu_u$ a vertex
-with one edge, and the cut joins the result to a switching graph of
-$\nu_t$. So every switching graph is a tree, and $\lb t \rb$ is the series
-of the normal form $\nu_t^\circ$ of $\nu_t$, a proof net, by
-Theorem~\ref{proofs:thm:cut-execution}(2).
-
-(2) By induction on $t$, as for Theorem~\ref{proofs:thm:linear-terms}(2),
-with two more cases. If $t = s \otimes v$ with $x$ in $s$, then (E4), the
-induction hypothesis and staging~(X2) give $\lb s[u/x] \otimes v \rb =
-(\lb s \rb + \lb u \rb)_{R_A} + \lb v \rb = (\lb t \rb + \lb u
-\rb)_{R_A}$, as $\lb v \rb$ has no literal on $R_A$; and likewise if $x$
-is in $v$. If $t = \mathrm{let}\ s\ \mathrm{be}\ y \otimes z\ \mathrm{in}\
-v$, with $s$ of the type $C \tp D$, then (E5), the induction hypothesis
-and staging twice give the claim by the computation for $s\,v$, with $R :=
-R_{C \tp D}$ and without $\iota_B$, whether $x$ is in $s$ or in $v$.
-
-(3) First, $\beta\eta$-equal terms have one series. By~(E2) to~(E5) the
-series of a term is computed from those of its immediate subterms, so it
-suffices to check the four laws. Those of linear implication hold by the
-computations in the proof of Theorem~\ref{proofs:thm:linear-terms}(3),
-which use only~(E1) to~(E3), (2), staging and the identity law. For the
-$\beta$-law of the tensor, with $t : A$ and $u : B$, (E5), (E4),
-staging and~(2) twice give
-\begin{leftdisplay}
-\lb \mathrm{let}\ t \otimes u\ \mathrm{be}\ y \otimes z\ \mathrm{in}\ w
-  \rb &= (\lb t \rb + \lb u \rb + \lb w \rb)_{R_A \cup R_B}\\
-&= \bigl((\lb w \rb + \lb t \rb)_{R_A} + \lb u \rb\bigr)_{R_B}\\
-&= (\lb w[t/y] \rb + \lb u \rb)_{R_B} = \lb w[t/y][u/z] \rb,
-\end{leftdisplay}
-as $\lb u \rb$ has no literal on $R_A$; and $w[t/y][u/z] = w[t/y, u/z]$.
-For the general $\eta$-law, let $\lb t \rb$ and $\lb w \rb$ share the set
-$S$ of symbols between the conclusion of $t$ and the formula $A^* \tm B^*$
-of $x$, so that $\lb w[t/x] \rb = (\lb t \rb + \lb w \rb)_S$, by~(2), and
-let $\rho$ exchange the symbols of $S$ with new ones, for the formulas
-$A^*$ of $y$ and $B^*$ of $z$. As $\lb y \otimes z \rb = \lb y \rb + \lb z
-\rb$ is a sum of identity wires, (2) and the identity law give $\lb w[y
-\otimes z/x] \rb = \rho\lb w \rb$, so by~(E5) the left side of the law has
-the series $(\rho\lb t \rb + \rho\lb w \rb)_{\rho(S)}$. By relabelling,
-$(\rho\sigma)_{\rho(S)} = \rho(\sigma_S)$, this is $\rho\bigl((\lb t \rb +
-\lb w \rb)_S\bigr) = (\lb t \rb + \lb w \rb)_S$, as the execution removes
-the symbols that $\rho$ moves. \qed
-
 \paragraph{Proof of Lemma~\ref{proofs:lem:polarised}.}
 By induction on the proof; the formulas of its premises are again outputs
 and inputs, as the subformulas of outputs and inputs are. An axiom $\vdash
@@ -1823,8 +1737,7 @@ D^*$ has one output $E$, in $\Theta_2$, and a term $\Gamma_2, y : D
 \vdash s : E$. So the conclusion has the one output $E$. With a new
 variable $h : C \multimap D$ for the formula $C \tp D^*$, the term
 $s[h\,u/y]$ has the series $(\lb s \rb + \lb h\,u \rb)_{R_D}$, by
-Theorem~\ref{proofs:thm:tensor-terms}(2), where by the spine, whose proof
-holds for terms with the tensor, $\lb h\,u \rb$ is $\lb u \rb$, moved to
+Theorem~\ref{proofs:thm:tensor-terms}(2), where, by~(E3), (E1) and the identity law, $\lb h\,u \rb$ is $\lb u \rb$, moved to
 the formula $C$ of $h$, plus the identity wires from the formula $D^*$ of
 $h$ to the conclusion $D$. By the identity law, this is $\lb s \rb$, with
 the formula $D^*$ of $y$ moved to that of $h$, plus $\lb u \rb$, moved to
@@ -1936,8 +1849,9 @@ premises as halves. Let $\pi$ be a proof net of $\Theta$.
   its sequent; on the side of $G$ if its sequent contains $G$.
 \end{itemize}
 
-\emph{Expansion and cuts.} Extend the terms $\mathrm{ex}_A(r)$ of the
-proof of Theorem~\ref{proofs:thm:linear-terms}(3) by
+\emph{Expansion and cuts.} Let $\mathrm{ex}_\alpha(r) := r$,
+$\mathrm{ex}_{C \multimap D}(r) := \lambda z.\, \mathrm{ex}_D(r\,
+\mathrm{ex}_C(z))$, for a new variable $z$, and
 $\mathrm{ex}_{C \tp D}(r) := \mathrm{let}\ r\ \mathrm{be}\ y \otimes z\
 \mathrm{in}\ \mathrm{ex}_C(y) \otimes \mathrm{ex}_D(z)$, for new variables
 $y$ and $z$. By induction on $A$, $\mathrm{ex}_A(r) =
@@ -2090,6 +2004,23 @@ its variables, bound ones included. The alternating paths of $\nu_t$, which give
 in its size. So $\nu_t^\circ$, and whether $\nu_t^\circ =
 \nu_{t'}^\circ$, are computed in polynomial time. \qed
 
+\paragraph{Proof of Theorem~\ref{proofs:thm:tensor-terms}(4).}
+Terms that are equal modulo the laws of linear implication are
+$\beta\eta$-equal, so they have one series, by~(3). Conversely, let $t$ and
+$t'$ be implicational terms of one typing with one series, and follow the
+proof of the second half of~(3). No implicational type is a tensor, so no
+typing that it meets has a goal or a variable of the type of a tensor:
+the sequent terms that it meets use only the rules~(a), (b) and~(e);
+floating, the cuts on tensors and Case~1 of the key lemma never occur,
+though Case~2 still uses the argument of Case~1, which needs no tensor;
+inversion only abstracts; and the prefix of Case~2 is empty. So every
+term that the proof builds is implicational, $\mathrm{ex}_A(x)$ included,
+and every law that it uses is a law of linear implication: the
+$\beta$-law in the closure under substitution and in the cuts on
+implications, and the $\eta$-law in $\mathrm{ex}_A(x) =_{\beta\eta} x$,
+in inversion and in the induction. Hence $t$ and $t'$ are equal modulo
+the two laws of linear implication, through implicational terms. \qed
+
 \paragraph{Proof of Corollary~\ref{proofs:cor:linear-terms}.}
 Each $\lb t \rb$ is the series of a proof net, by
 Theorem~\ref{proofs:thm:tensor-terms}(1), so it is a uniform point in~(1),
@@ -2225,6 +2156,8 @@ sequents, which compose to identities either way, by the identity law. In
 pointed sets $d$ is not invertible, as the two terms differ there. \qed
 
 \subsubsection{The claims of Section~\ref{sec:linkings}}\label{proofs:app-linkings}
+
+\paragraph{Proof of Theorem~\ref{thm:later}(1): the claims.}
 
 Fix the interpretation by the predicates $H_\alpha$. The type of each leaf
 is \tgt, so its points are the series that pass all its tests, and its
@@ -2402,37 +2335,19 @@ literals at these leaves. Executing these leaves in $\sum_{i \in b} v^i +
 choice of caps, which caps its literal at each leaf $i$ by $v^i$; the
 equations at different leaves share no variable, and each is solvable, as a
 unary interpretation asks; and a principal unifier binds no variable of
-$E$. We call this~$(*)$. With $E = \emptyconf$, executing the leaves of a
-block $b$ last, it gives~(3) from~(2), by staging.
+$E$. We call this~$(*)$. Parts (1) and~(2) are the case of
+Lemma~\ref{lem:leaf-part-blocks}, whose proof
+(Appendix~\ref{proofs:app-closed-wire}) uses no result of
+Section~\ref{sec:slack-proofs}, with \slack\ types, the trivial record
+map, the leaf parts $(\tau^i, \zs)$ and the points of each leaf $i$ as
+$V_i$: (L1) holds as $\tau^i$ is a test, (L2) is~$(*)$ for one leaf, with
+$M_v = \emptyconf$, and the points of the \slack\ tensor $T_b$ are the
+sums $\sum_{i \in b} v^i$ of points of the leaves. With $E = \emptyconf$,
+executing the leaves of a block $b$ last, $(*)$ gives~(3) from~(2), by
+staging. \qed
 
-We prove (1) and~(2) by induction on $F$. For a leaf they are clear. Let $F
-= G \tm H$. In a switching, its blocks are those of $G$ and those of $H$, so
-by~(1) for $G$ and $H$ the sum of its block tests is the sum of a test of
-$G$ and a test of $H$, a test of $G \ctm H$ (Definition~\ref{def:tensors}).
-For~(2), let $b$ be a block of $G$, say. As $u$ is a point of $G \ctm H$,
-executing the leaves of $H$ in $u$ and the block tests of $H$, a test of
-$H$ by~(1), gives a point of $G$; then (2) for $G$ applies, by staging.
-
-Let $F = G \tp H$, and let the \emph{root blocks} $b_G$ and $b_H$ be the
-sets of leaves of the components of the roots of $G$ and $H$ in the
-switched syntax tree; the root block of $F$ is $b_G \cup b_H$, with the
-test $\tau^{b_G} \tau^{b_H}$, and its other blocks are those of $G$ and
-$H$. Let $u^G$ be a point of $G$, and execute the leaves of $G$ in the sum
-of $u^G$, of the block tests of $G$ other than $\tau^{b_G}$, and of
-$\tau^{b_G} \tau^{b_H}$. By staging and~(2) for $G$, executing the leaves
-outside $b_G$ first leaves $\sum_{i \in b_G} v^i + \tau^{b_G}
-\tau^{b_H}$, and by~$(*)$ executing those of $b_G$ then leaves
-$\tau^{b_H}$. So executing the leaves of $G$ in $u^G + \sum_b \tau^b$
-leaves the sum of the block tests of $H$, a test of $H$ by~(1). The same
-holds with $G$ and $H$ exchanged, so the sum is a map $G \to H^*$, a test of
-$G \ctp H$, which is~(1) for $F$. For~(2), $u = u^G + u^H$ with points
-$u^G$ of $G$ and $u^H$ of $H$. If $b$ is the root block of $F$, (2) for $G$
-and for $H$ give the two parts of the sum, by independent parts. Otherwise
-$b$ is a block of $G$, say. Executing the leaves of $H$ first turns $u^H$,
-the block tests of $H$ other than $\tau^{b_H}$, and $\tau^{b_G}
-\tau^{b_H}$ into $\tau^{b_G}$, as above; then (2) for $G$ applies. \qed
-
-\paragraph{Steps (a) to (e).} Let $u$ be a uniform point of $F$, and fix a
+\paragraph{Proof of Theorem~\ref{thm:later}(3): steps (a) to (e).} Let $u$
+be a uniform point of $F$, and fix a
 unary interpretation, a switching and tests $\tau^i$ of the leaves. The
 links of an interaction of $u + \sum_b \tau^b$ join instances of clauses of
 $u$ to instances of block tests, as the signs of the two at a leaf are
@@ -2984,61 +2899,79 @@ $\rho$ sends $r_i$ to $w$. The same holds for the sums of points of the
 $P_i$. So these probes, finitely many with finitely many clauses each,
 cut out $P_1 + \dots + P_n$. \qed
 
-\paragraph{Proof of Lemma~\ref{lem:closed-block-tests}.} Write $R_b$ for
-the interface of the leaves of a block $b$. The \intv\ tensor and par
-differ from the \slack\ ones only in the points of $G \tp H$, which are
-the closure $\cl(U + V)$ of the sums of points of $G$ and of $H$, and in
-the tests of $G \tm H$, the closure of the sums of tests
-(Definition~\ref{def:tensors}); the tests of $G \tp H$ are the maps $G \to
-H^*$, and the points of $G \tm H$ the maps $G^* \to H$. The computation
-$(*)$ of Appendix~\ref{proofs:app-slack} holds as it stands for points
-$v^i$ that satisfy $U_\alpha$, or $X_\alpha$ at a leaf $\alpha^*$. We prove
-(1) and~(2) by induction on $F$. For a leaf $i$, the only block is $\{i\}$,
-$\tau^i$ is a test, and $u$ satisfies $\cl(U_\alpha)$, or $\cl(X_\alpha)$
-at a leaf $\alpha^*$, which is $\cl(\Sigma_{\{i\}})$.
+\paragraph{Proof of Lemma~\ref{lem:leaf-part-blocks}.} For a block $b$,
+let $V_b$ be the predicate of the sums $\sum_{i \in b} v^i$ with $v^i$ in
+$V_i$. The points of $T_b$ form $V_b$ for \slack\ types, as the points of
+a \slack\ tensor are the sums of points, and $\cl(V_b)$ for \intv\ types,
+by stability (Proposition~\ref{prop:lattice}(1)). Each claim below about
+the points of some $T_b$, or of a tensor, is shown for the sums that
+generate them: for \slack\ types these are all the points, and for \intv\
+types transfer (Lemma~\ref{lem:transfer}) extends the claim to their
+closure, as the tests of a type, and the points of $T_b$, form closed
+predicates. Executing the leaves of a block $b$ one after another, (L2),
+staging and independent parts (Lemma~\ref{interfaces:rules}) give
+$(**)$: for $v^i$ in $V_i$ and a configuration $E$ without literals at the
+leaves of $b$, with variables apart from the main clause, executing these
+leaves in $\sum_{i \in b} v^i + (\prod_{i \in b} \mu^i) E + \sum_{i \in b}
+\aux^i$ gives $E \, M_V + r(M_V)$, where $M_V := \prod_{i \in b}
+M_{v^i}$, as $r$ is a monoid map.
 
-Let $F = G \tm H$. By~(1) for $G$ and $H$, the sum of the block tests is a
-test of $G$ plus a test of $H$, a test of $F$. For~(2), let $b$ be a block
-of $G$, say. As $u$ is a map $H^* \to G$, executing the leaves of $H$ in
-$u$ and the block tests of $H$, a test of $H$ by~(1), gives a point of $G$;
-then (2) for $G$ applies, by staging.
+We prove (1) and~(2), for all shifts, by induction on $F$. By
+Definition~\ref{def:tensors}, the points of $G \tp H$ are the sums $u^G +
+u^H$ of points of $G$ and of $H$, or for \intv\ types their closure, and
+its tests are the maps $G \to H^*$; the tests of $G \tm H$ are the sums of
+tests, or their closure, and its points the maps $G^* \to H$. For a leaf,
+the only block is the leaf, (1) is~(L1), and~(2) is clear.
 
-Let $F = G \tp H$, with the root blocks $b_G$ and $b_H$; the root block of
-$F$ is $b_G \cup b_H$, with the test $\tau^{b_G} \tau^{b_H}$
-(Appendix~\ref{proofs:app-slack}). For~(1), let $u^G$ be a point of
-$G$. By staging, executing the leaves of $G$ in $u^G + \sum_b \tau^b$
-executes first those outside $b_G$, which gives a point $r$ of $R_{b_G}$
-that satisfies $\cl(\Sigma_{b_G})$, by~(2) for $G$, and then those of
-$b_G$, in $r$ and the morphism $\psi$, from $R_{b_G}$ to the dual of the
-interface of $H$, formed by $\tau^{b_G} \tau^{b_H}$ and the block tests of
-$H$ other than $\tau^{b_H}$. By~$(*)$, $\psi$ sends each point satisfying
-$\Sigma_{b_G}$ to the sum of the block tests of $H$, a test of $H$ by~(1)
-for $H$; the tests of $H$ form a closed predicate, so by transfer
-(Lemma~\ref{lem:transfer}) $\psi$ sends $r$ to a test of $H$. With $G$ and
-$H$ exchanged, this shows that $\sum_b \tau^b$ is a map $G \to H^*$, a test
-of $F$.
+Let $F = G \tm H$. Its blocks are those of $G$ and those of $H$, so by~(1)
+for $G$ and $H$ the sum of the $\theta^b$ is a test of $G$ plus a test of
+$H$, a test of $F$. For~(2), let $b$ be a block of $G$, say. As $u$ is a
+map $H^* \to G$, executing the leaves of $H$ in $u$ and the sum of the
+$\theta^{b'}$ of the blocks of $H$, a test of $H$ by~(1), gives a point of
+$G$; then (2) for $G$ applies, by staging.
+
+Let $F = G \tp H$, and let the \emph{root blocks} $b_G$ and $b_H$ be the
+sets of leaves of the components of the roots of $G$ and $H$ in the
+switched syntax tree; the root block of $F$ is $b_G \cup b_H$, with a
+shift $M$, and its other blocks are those of $G$ and of $H$. For~(1), let
+$u^G$ be a point of $G$. By staging, executing the leaves of $G$ in $u^G +
+\sum_b \theta^b$ executes first those outside $b_G$, which gives a point
+of $T_{b_G}$, by~(2) for $G$, and then those of $b_G$, in this point and
+the morphism $\psi$ formed by $\theta^{b_G \cup b_H}$ and the
+$\theta^{b'}$ of the blocks of $H$ other than $b_H$. By~$(**)$, with $E :=
+(\prod_{i \in b_H} \mu^i) M$, $\psi$ sends each sum in $V_{b_G}$ to the
+sum of the $\theta^{b'}$ of the blocks of $H$, with the shift $M M_V$ at
+$b_H$, a test of $H$ by~(1) for $H$; so it sends each point of $T_{b_G}$
+to a test of $H$. With $G$ and $H$ exchanged, this shows that $\sum_b
+\theta^b$ is a map $G \to H^*$, a test of $F$.
 
 For~(2), fix a block $b$, and let $h$ be the morphism from the interface
 of $F$ to $R_b$ that executes the leaves outside $b$ against the other
-block tests. The points of $F$ are the closure of the sums $u^G + u^H$ of a
-point of $G$ and a point of $H$, so by transfer it suffices that $h$ sends
-these sums into the closed predicate $\cl(\Sigma_b)$. If $b$ is the root
-block, independent parts give $h \circ (u^G + u^H) = r^G + r^H$, where
-$r^G$ and $r^H$ satisfy $\cl(\Sigma_{b_G})$ and $\cl(\Sigma_{b_H})$, by~(2)
-for $G$ and $H$; and $\cl(\Sigma_{b_G}) + \cl(\Sigma_{b_H}) \le
-\cl(\Sigma_{b_G} + \Sigma_{b_H}) = \cl(\Sigma_b)$, as stability
-(Proposition~\ref{prop:lattice}(1)) gives $\pol(\Sigma_{b_G} +
-\Sigma_{b_H}) = \pol(\cl(\Sigma_{b_G}) + \cl(\Sigma_{b_H}))$. Otherwise $b$
-is a block of $G$, say. Executing first the leaves of $H$ outside $b_H$
-gives a point $r^H$ of $R_{b_H}$ that satisfies $\cl(\Sigma_{b_H})$,
-by~(2) for $H$. The rest of the execution is a morphism $\Psi \colon
-R_{b_H} \to R_b$, formed by $u^G$, the block tests of $G$ other than
-$\tau^b$ and $\tau^{b_G}$, and $\tau^{b_G} \tau^{b_H}$. A point satisfying
-$\Sigma_{b_H}$ is a sum $\sum_{i \in b_H} v^i$, and by~$(*)$ and staging
-$\Psi$ sends it to the result of executing the leaves of $G$ outside $b$ in
-$u^G$ and the block tests of $G$ other than $\tau^b$, which satisfies
-$\cl(\Sigma_b)$ by~(2) for $G$. By transfer, $\Psi$ sends $r^H$ into
-$\cl(\Sigma_b)$ too.
+$\theta^{b'}$. It suffices that $h$ sends each sum $u^G + u^H$ of points
+of $G$ and of $H$ to a point of $T_b$. If $b$ is the root block,
+independent parts make $h \circ (u^G + u^H)$ the sum of a point of
+$T_{b_G}$ and a point of $T_{b_H}$, by~(2) for $G$ and $H$, which is a
+point of $T_b$; for \intv\ types, stability gives $\cl(V_{b_G}) +
+\cl(V_{b_H}) \le \cl(V_{b_G} + V_{b_H}) = \cl(V_b)$. Otherwise $b$ is a
+block of $G$, say. Executing first the leaves of $H$ outside $b_H$ gives a
+point of $T_{b_H}$, by~(2) for $H$. The rest is a morphism $\Psi$ formed
+by $u^G$, the $\theta^{b'}$ of the blocks of $G$ other than $b$ and $b_G$,
+and $\theta^{b_G \cup b_H}$. By~$(**)$, with $E := (\prod_{i \in b_G}
+\mu^i) M$, and staging, $\Psi$ sends each sum in $V_{b_H}$ to the result
+of executing the leaves of $G$ outside $b$ in $u^G$ and the $\theta^{b'}$
+of the blocks of $G$ other than $b$, with the shift $M M_V$ at $b_G$,
+which is a point of $T_b$ by~(2) for $G$; so $\Psi$ sends each point of
+$T_{b_H}$ to a point of $T_b$. \qed
+
+\paragraph{Proof of Lemma~\ref{lem:closed-block-tests}.} Parts (1)
+and~(2) are the case of Lemma~\ref{lem:leaf-part-blocks} with \intv\
+types, the trivial record map, the leaf parts $(\tau^i, \zs)$, and $V_i :=
+U_\alpha$ at a leaf $\alpha$ and $V_i := X_\alpha$, relabelled, at a leaf
+$\alpha^*$, whose closures are the points of the leaves: (L1) holds as
+$\tau^i$ is a test of the leaf, and~(L2), with $M_v = \emptyconf$, is the
+computation~$(*)$ of Appendix~\ref{proofs:app-slack} for one leaf,
+which holds as it stands for a point $v$ that satisfies $V_i$. Then $V_b =
+\Sigma_b$, and $T_b$ has the points $\cl(\Sigma_b)$.
 
 Finally, let the wire be closed. The sides of the unary interpretations of
 the proof of Theorem~\ref{thm:later}(3) are among the first four predicates
@@ -3708,8 +3641,8 @@ gapped shift set $\{1, 2, \dots\} \subseteq [1, \infty)$, leaves only
 $\pi$. \qed
 
 \paragraph{Proof of Theorem~\ref{proofs:thm:scalar-points}.}
-(1) Fix a \tgt\ interpretation. As in the proof of
-Lemma~\ref{proofs:lem:shifted}, a scalar $c$ is a point of $D^* \tm D$
+(1) Fix a \tgt\ interpretation. By
+Lemma~\ref{proofs:lem:shifted}(1), a scalar $c$ is a point of $D^* \tm D$
 exactly when it sends each sum $g = u + x + v + y$ to a point of $D$. The
 clauses of $g$ with literals find no partner in $c$, and the clauses
 without literals stand alone, so $c \circ g = c + \lfree(g)$; and a test
@@ -4017,7 +3950,7 @@ tests of the atoms in $\lfree(u) + \lfree(x) + \lfree(v) + \lfree(y)$,
 such a scalar $(\lambda + c) \emptyconf$, is a test of $D$, and it meets
 $\infty \emptyconf + \zs + \infty \emptyconf + \zs$ in $\infty
 \emptyconf$. So every accepted scalar is an outcome of $D$, and, by
-Lemma~\ref{proofs:lem:shifted}, $\pi + r$ is a uniform point exactly
+Lemma~\ref{proofs:lem:shifted}(2), $\pi + r$ is a uniform point exactly
 when $\foc$ absorbs $r$, as in the proof of
 Lemma~\ref{proofs:lem:reach}.
 
@@ -4380,11 +4313,9 @@ their sum, but not $\theta [\sy e] + \theta^2 [\sy e']$ for $0 < \theta <
 \qed
 
 \paragraph{Proof of Lemma~\ref{proofs:lem:composites}.}
-(1) Fix a \tgt\ interpretation. As in the proof of
-Lemma~\ref{proofs:lem:shifted}, a series on the interface of $D^* \tm D$
-is a point of its type exactly when, read as a morphism of the interface
-of $D$ to itself, it sends the points of $D$ to points of $D$
-(Theorems~\ref{thm:interval-formulas}(2) and~\ref{thm:intervals}(4)). If
+(1) Fix a \tgt\ interpretation. By Lemma~\ref{proofs:lem:shifted}(1), a
+series on the interface of $D^* \tm D$ is a point of its type exactly when
+it sends the points of $D$ to points of $D$. If
 $\sigma$ and $\tau$ do, then so does $\tau \circ \sigma$, as $(\tau \circ
 \sigma) \circ g = \tau \circ (\sigma \circ g)$ in the category $\Prog$.
 This holds in every interpretation.
@@ -4592,9 +4523,8 @@ or $\lambda [\sy e]$ with $\lambda \le \frac12$, then $\foc$ accepts
 $o_\theta$. If $o = [\sy e]$, its weight $1$ on $[\sy e]$ comes from
 interactions with $k_j(\Gamma) \ge 1$ at every leaf $j$, so $o_\theta =
 \lambda [\sy e]$ with $0 < \lambda \le P \le \frac12$, which $\foc$
-accepts. So $\sigma_\theta$ sends each sum $g$ to a point of $D$, and by
-transfer, as in the proof of Lemma~\ref{proofs:lem:shifted}, it is a map
-$D \to D$, that is, a point of $D^* \tm D$.
+accepts. So $\sigma_\theta$ sends each sum $g$ to a point of $D$, and it is
+a point of $D^* \tm D$, by Lemma~\ref{proofs:lem:shifted}(1).
 
 Conversely, let $\sigma_\theta$ be a uniform point. The focus meets the
 hypotheses of Theorem~\ref{proofs:thm:gain}(4) along $E_0 := [\nil]$: it
@@ -4889,18 +4819,164 @@ equations of $\Gamma_a$ say that both ends of each link have the argument
 $c$, or $d$, so $\Gamma_a$ is solvable exactly when $\Gamma$ is $(c,
 d)$-diagonal. \qed
 
+\paragraph{Proof of Lemma~\ref{proofs:lem:one-term-registers}.}
+(1) Let $s^*$ be a scalar of $N_\foc(E_1)$. If $\foc$ absorbs $r$, it
+accepts $h E_1 + r$, so $r$ is a multiple of $E_1$, by~(b), and $s^* +
+r$, which is a multiple of $E_1$ if $r \ne \zs$; as $s^* \ne \zs$ has the
+weight $0$ on $E_1$, $r = \zs$. As $M_{E_1} = \infty$, $\foc$ lies in the
+third class. It accepts only scalars with finite weights, isolates $E_1
+\ne \emptyconf$, and adds along $E_1$ with every gain from the level $h$,
+as $S_\foc(E_1) \supseteq [h, \infty)$; so
+Theorem~\ref{proofs:thm:gain}(4) applies, with $E_0 = E_1$.
+
+(2) Let $O$ be the set of the series $v_n := Z_n \circ \dots \circ Z_1
+\circ v_0$ of the statement, and let $u \in \mathcal G$ and $x$ be a test
+of $A$. The literals of $u$, relabelled to $\sy a_1$, are positive, and
+those of $x$, relabelled to $\sy a_2$, negative; so in an accepted
+interaction of $z + u + x$ on $\{\sy a_1, \sy a_2\}$ the clauses of $J$
+and the clauses without literals stand alone, and the links of every
+other interaction join clauses of $u$ and $x$ to instances of clauses of
+$K$. So $Z_{u, x}$ is $\lfree(u) + \lfree(x) + J$ plus clauses whose
+literals are $k \ge 1$ literals $\sy a_3^-(p_0)$ and $k$ literals $\sy
+a_4^+(p_1)$, and $v_1 = Z_1 \circ v_0$ is $\lfree(Z_1) + [\sy a^+(p_2)]$
+plus clauses whose only literals are literals $\sy a^+(p_1)$. These die at the next
+step, as no clause of $z$ has a literal $\sy a_3^-(p_1)$, and the clauses
+of $z$ with a literal $\sy a_3^-(p_0)$ die at the later steps, as only
+$v_0$ has a literal with $p_0$. So by induction, for $n \ge 2$,
+\begin{leftdisplay}
+&v_n = \lfree(Z_1) + \dots + \lfree(Z_n) + [\sy a^+(p_2)] + (n - 1) h
+  [\sy a^+(p_3), q_1]:
+\end{leftdisplay}
+$[\sy a^+(p_2)]$ gives itself and $h [\sy a^+(p_3), q_1]$, and each $h
+[\sy a^+(p_3), q_1]$ gives itself. The series $y_0$ meets $v_0$ in $h
+E_1$, and $v_n$, for $n \ge 2$, in a multiple of $E_1$ with a finite
+weight at least $(n - 1) h$, as each $\lfree(Z_k)$ is a multiple of $E_1$
+with a finite weight. The focus accepts these, by~(c), and the scalars
+$y_0 \circ v_1$ by hypothesis; so $y_0$ is a test of $B$. Then $z \circ
+(u + x + v + y) = y \circ (Z_{u, x} \circ v)$ with $Z_{u, x} \circ v \in
+O$ for $u \in \mathcal G$ and $v \in O$, so $z$ is a test of $D$, as in
+Step~5 of the proof of Proposition~\ref{proofs:prop:register-design}.
+
+(3) Choose ground terms $p_2$ and $p_3$ with $p_0, \dots, p_3$ distinct.
+For a ground term $s$, let
+\begin{leftdisplay}
+&g_s := \textstyle\sum_E s^*(E) \, [\sy a^+(s), E], \qquad u_s := h E_1
+  + [\sy a^+(s), q_1],\\
+&g := \textstyle\sum_i \alpha_i \, g_{c_i}, \qquad g' := \sum_i \alpha_i
+  \, g_{d_i},
+\end{leftdisplay}
+call $d_i$ the \emph{partner} of $c_i$, and $c_i$ that of $d_i$, and let
+$A$ be the \tgt\ type whose points are the closure of $g$, $g'$ and the
+series $u_s$ for the terms $s$ among the $c_i$ and $d_i$. Let $x$ be a
+test of $A$. The scalar $x \circ u_s$ has a positive weight on $E_1$
+(Lemma~\ref{interfaces:lem-scalars}), so it is a multiple of $E_1$,
+by~(b); by Lemma~\ref{lem:stars} it is $h E_1 + \lfree(x)$ plus, for
+each $s$-visible clause $C$ of $x$, the weight $x(C)$ times the
+configuration of the plain terms of $C$ with one $q_1$ for each literal of
+$C$. So $\lfree(x) = l E_1$ for a number $l \ge 0$, and the $s$-visible
+clauses of $x$ of positive weight have one literal and no plain term; let
+$W_s$ be their total weight. Then $x \circ u_s = (h + l + W_s) E_1$, with
+$l + W_s < \infty$ by~(a). Let
+\begin{leftdisplay}
+&K_{s t} := [\sy a_1^-(s), \sy a_2^+(t), \sy a_3^-(p_0), \sy
+  a_4^+(p_1)],
+\end{leftdisplay}
+and let $K$ be the sum of the clauses $K_{c_i d_i}$ and, when $d_i \ne
+c_i$, $K_{d_i c_i}$, for $i = 1, \dots, n$; so $z := K + J$ and the maps
+$Z_{u, x}$ are as in~(2).
+
+Let $u$ be a generator and $x$ a test of $A$. In an accepted interaction
+of $z + u + x$ on $\{\sy a_1, \sy a_2\}$, each instance of a clause $K_{s
+t}$ is linked at $\sy a_1$ to its own instance of a clause of $u$, all of
+whose literals have the argument $s$, and at $\sy a_2$ to a literal of a
+clause of $x$ that unifies with $t$, the partner of $s$. If $u = u_s$,
+every literal of that clause of $x$ is linked in this way, so the clause is
+$t$-visible and has one literal. If $u = g$, each literal of a clause $C$
+of $x$ in the interaction is linked to its own instance of a clause $K_{c_i
+d_i}$, and that to its own instance of a clause $\alpha_i s^*(E) \, [\sy
+a_1^+(c_i), E]$ of $g$; the clauses $K_{d_i c_i}$ find no partner in $g$.
+Such an interaction matches the interaction of $C$ with $g'$ that links
+the same literals to instances of the clauses $\alpha_i s^*(E) \, [\sy
+a^+(d_i), E]$ of $g'$, with the same weight and the same residual, plus a
+pair $[\sy a_3^-(p_0), \sy a_4^+(p_1)]$ for each literal of $C$. Likewise
+for $u = g'$, with $g$ in place of $g'$. By staging, $y_0$ meets $Z_{u, x}
+\circ v_0$ in $z \circ (u + x + v_0 + y_0)$, relabelled. In an accepted
+interaction of $z + u + x + v_0 + y_0$, the clauses of $J$ find no partner
+for some literal, as $v_0$ offers only a literal with $p_0$ at the leaf
+$3$, and $y_0$ only literals with $p_0$, $p_1$ and $p_3$ at the leaf $4$;
+so the clauses of $y_0$ other than $[\sy a^-(p_1)]$ find none either, and
+the interaction is one of the above, with, for each instance of a clause
+$K_{s t}$, its own instances of $v_0$ and of $[\sy a^-(p_1)]$, both of the
+weight $1$. Their weights, residuals and automorphisms correspond; so
+$y_0$ meets $Z_{u_s, x} \circ v_0$ in $(h + l + W_t) E_1 = x \circ u_t$,
+for the partner $t$ of $s$, $Z_{g, x} \circ v_0$ in $x \circ g'$, and
+$Z_{g', x} \circ v_0$ in $x \circ g$. The focus accepts these, and the
+literal-free parts $h E_1$, $\zs$ and $l E_1$ of the generators and the
+tests of $A$ are multiples of $E_1$ with finite weights; so, by~(2), $y_0$ is a test of
+$B$ and $z$ a test of $D$.
+
+The series $x_* := t_0 \sum_s [\sy a^-(s)]$, over the distinct terms $s$
+among the $c_i$ and $d_i$, has $l = 0$ and $W_s = t_0$; it meets $u_s$ in
+$(h + t_0) E_1$, and $g$ and $g'$ in $\sum_i \alpha_i t_0 s^* = t_0 s^*$,
+by Lemma~\ref{lem:stars}, as the configurations of $s^*$ are ground,
+by~(e); so it is a test of $A$. Let $g_* := g + x_* + v_0 + y_0$,
+relabelled to the leaves of $D$. The clauses of $J$ and $K_{d_i c_i}$
+find no partner for some literal, and each clause of $g_*$ has one
+literal; so an accepted interaction of $z + g_*$ is an instance of a
+clause $K_{c_i d_i}$ linked to instances of $\alpha_i s^*(E) \, [\sy
+a^+(c_i), E]$, of $t_0 [\sy a^-(d_i)]$, of $v_0$ and of $[\sy a^-(p_1)]$;
+it has the weight $\alpha_i t_0 s^*(E)$, the residual $E$ and no
+automorphism but the identity, and $z \circ g_* = t_0 s^*$. All the
+arguments in $g_*$ are ground, and each clause of $g_*$ has one literal;
+so, as in Step~8 of the proof of Theorem~\ref{proofs:thm:gain}, $\sigma
+\circ g_*$ is $\rho E_1$ plus $g_*$, relabelled, with the weight of each
+clause multiplied by $\lambda_j(e)$ for its literal at the leaf $j$ with
+the argument $e$, and
+\begin{leftdisplay}
+&z \circ (\sigma \circ g_*) = \rho E_1 + t_0 \textstyle\sum_i \alpha_i
+  P_\sigma(c_i, d_i, p_0, p_1) \, s^*,
+\end{leftdisplay}
+which $\foc$ accepts. The same design with the atoms exchanged, the
+leaves $1$ and $2$ with $3$ and~$4$, gives the second scalar.
+
+(4) By~(1), $\foc$ absorbs only $\zs$, and it accepts $h E_1 \ne \zs$;
+so by Theorem~\ref{thm:collapse}(1), $\sigma$ is a point of $D^* \tm D$ in
+every interpretation that is not open. In an open one, Steps~1 and~2 of
+the proof of Theorem~\ref{proofs:thm:diagonal-classes} use only~(a)
+to~(d) and the lossy maps of the open interpretation, and not whether
+$\foc$ accepts $\zs$. By Step~1, the literal-free sum $\ell := \lfree(z)
++ \lfree(g)$ is a multiple of $E_1$, and it lies below $o$, coefficient by
+coefficient, by rule~(X1). By Step~2, every class of $o$ of positive
+weight whose residual is not $E_1$ has instances of clauses with literals
+of $u$, $x$, $v$ and $y$, all of whose literals are linked, so it has a
+link at each leaf of $D$. By~(e), $o$ vanishes off the ground
+configurations, so the residual of every class of positive weight is
+ground. By Lemma~\ref{proofs:lem:wires}, with $r := \rho E_1$, $o_\sigma
+- \rho E_1$ is therefore $\ell$ plus the sum of
+$\frac{w(\Gamma)}{|\Aut\Gamma|} \Lambda(\Gamma) \res(\Gamma)$ over the
+classes $[\Gamma]$ of $o$ with links, with $\Lambda(\Gamma) \le \prod_j
+\lambda_j^{k_j} \le 1$. If $o(E_1) > 0$, then $o$ is a multiple of $E_1$,
+by~(b), and every class of positive weight has the residual $E_1$; so
+$o_\sigma$ is a multiple of $E_1$ with a weight between $\rho$ and $\rho +
+o(E_1)$. If $o(E_1) = 0$, then $\ell$, a multiple of $E_1$ below $o$, is
+$\zs$, and every class of $o$ of positive weight has a link at each leaf,
+so that $\Lambda(\Gamma) \le \lambda_1 \lambda_2 \lambda_3 \lambda_4$. If
+every $\lambda_j(c)$ is positive, every class $\Gamma$ of $o$ with links
+has $\Lambda(\Gamma) > 0$: a principal unifier of the equations of
+$\Gamma$, followed by the substitution that sends every variable to
+$\nil$, gives each link $e$, at a leaf $j_e$, one ground term $c_e$ at
+both ends; a clause $a(e) := w_{j_e}(s_e)$ of positive weight whose term
+$s_e$ unifies with $c_e$ gives a solvable $\Gamma_a$, so $\Lambda(\Gamma)
+\ge \prod_e \sigma(a(e)) > 0$; so $o_\sigma - \rho E_1$ has a positive weight
+wherever $o$ has one. Finally, if $\foc$ accepts every
+$o_\sigma$, then $\sigma$ sends each sum $g$ to a point of $D$, and it is
+a point of $D^* \tm D$, by Lemma~\ref{proofs:lem:shifted}(1). \qed
+
 \paragraph{Proof of Theorem~\ref{proofs:thm:one-term-gap}.}
-Let $h_0 > 0$ be the gap and $s^*$ a scalar of $N_\foc(E_1)$. If $\foc$
-absorbs $r$, it accepts $h E_1 + r$, so $r$ is a multiple of $E_1$,
-by~(b), and $s^* + r$, which is a multiple of $E_1$ if $r \ne \zs$; as
-$s^* \ne \zs$ has the weight $0$ on $E_1$, $r = \zs$. As $M_{E_1} =
-\infty$, $\foc$ lies in the third class. It accepts only scalars with
-finite weights, isolates $E_1 \ne \emptyconf$, and adds along $E_1$ with
-every gain from the level $h$, as $S_\foc(E_1) \supseteq [h, \infty)$; so
-Theorem~\ref{proofs:thm:gain}(4) applies, with $E_0 = E_1$: a uniform
-point $\sigma$ is $\rho E_1 + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$, with
-$\rho \ge 0$ and $\lambda_j \le 1$ at every leaf. Nothing in this proof
-uses whether $\foc$ accepts $\zs$.
+Let $h_0 > 0$ be the gap and $s^*$ a scalar of $N_\foc(E_1)$. By
+Lemma~\ref{proofs:lem:one-term-registers}(1), a uniform point $\sigma$ is
+$\rho E_1 + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$, with $\rho \ge 0$ and
+$\lambda_j \le 1$ at every leaf.
 
 \emph{The case $\rho = 0$.} Step~7 of the proof of
 Theorem~\ref{proofs:thm:gain}, with $E' := E_1$, uses only that $\foc$
@@ -4910,103 +4986,13 @@ positive multiple of $E_1$, not $\zs$. So $\lambda_j(c) \ge 1$ at every
 leaf $j$ and every ground term $c$, and $\sigma = \pi$, as at the end of
 that proof.
 
-\emph{The twisted register.} Let $c$ and $d$ be ground terms, possibly
-equal, $p_0$, $p_1$, $p_2$ and $p_3$ distinct ground terms, and $t_0 > 0$
-with $\foc(t_0 s^*)$. For $s \in \{c, d\}$, let
-\begin{leftdisplay}
-&g_s := \textstyle\sum_E s^*(E) \, [\sy a^+(s), E], \qquad u_s := h E_1
-  + [\sy a^+(s), q_1],
-\end{leftdisplay}
-and let $A$ be the \tgt\ type whose points are the closure of these
-series. Let $x$ be a test of $A$. The scalar $x \circ u_s$ has a positive
-weight on $E_1$ (Lemma~\ref{interfaces:lem-scalars}), so it is a multiple
-of $E_1$, by~(b); by Lemma~\ref{lem:stars} it is $h E_1 + \lfree(x)$
-plus, for each $s$-visible clause $C$ of $x$, the weight $x(C)$ times the
-configuration of the plain terms of $C$ with one $q_1$ for each literal of
-$C$. So $\lfree(x) = l E_1$ for a number $l \ge 0$, and the $s$-visible
-clauses of $x$ of positive weight have one literal and no plain term; let
-$W_s$ be their total weight. Then $x \circ u_s = (h + l + W_s) E_1$, with
-$l + W_s < \infty$ by~(a), and $x \circ g_s = l E_1 + W_s s^*$, by
-Lemma~\ref{lem:stars}, as the configurations of $s^*$ are ground,
-by~(e). Let
-\begin{leftdisplay}
-&K_{s t} := [\sy a_1^-(s), \sy a_2^+(t), \sy a_3^-(p_0), \sy
-  a_4^+(p_1)],\\
-&J := [\sy a_3^-(p_0), \sy a_4^+(p_2)] + [\sy a_3^-(p_2), \sy
-  a_4^+(p_2)]\\
-&\qquad + h [\sy a_3^-(p_2), \sy a_4^+(p_3), q_1] + [\sy a_3^-(p_3), \sy
-  a_4^+(p_3)],
-\end{leftdisplay}
-and $z := K_{c d} + K_{d c} + J$ if $c \ne d$, and $z := K_{c c} + J$ if
-$c = d$. Let $u$ be a generator of $A$, say $g_c$ or $u_c$, and $x$ a test
-of $A$. In an accepted interaction of $z + u + x$ on $\{\sy a_1, \sy
-a_2\}$, the clauses of $J$ stand alone, and an instance of a clause $K_{s
-t}$ is linked at $\sy a_1$ to a clause of $u$, whose literals have the
-argument $c$, so $s = c$, and at $\sy a_2$ to a clause of $x$ all of whose
-literals are linked to literals $\sy a_2^+(d)$, which is therefore
-$d$-visible and has one literal. So the interaction is one instance each
-of $K_{c d}$, of a clause of $u$ and of a $d$-visible clause of $x$, and
-\begin{leftdisplay}
-&Z_{g_c, x} = \lfree(x) + J + W_d \textstyle\sum_E s^*(E) \, [\sy
-  a_3^-(p_0), \sy a_4^+(p_1), E],\\
-&Z_{u_c, x} = h E_1 + \lfree(x) + J + W_d \, [\sy a_3^-(p_0), \sy
-  a_4^+(p_1), q_1],
-\end{leftdisplay}
-for the maps $Z_{u, x} := (z + u + x)_{\{\sy a_1, \sy a_2\}}$; for $g_d$
-and $u_d$, exchange $c$ and $d$. Let $v_0 := [\sy a^+(p_0)]$, let $O$ be
-the set of the series $v_n := Z_n \circ \dots \circ Z_1 \circ v_0$, for $n
-\ge 0$ and maps $Z_k = Z_{u_k, x_k}$ with generators $u_k$ and tests $x_k$
-of $A$, and let $B$ be the \tgt\ type whose points are the closure of $O$.
-Then $z \circ (u + x + v + y) = y \circ (Z_{u, x} \circ v)$ with $Z_{u, x}
-\circ v \in O$ for the generators $u$ of $A$ and $v \in O$, so $z$ is a
-test of $D$, as in Step~5 of the proof of
-Proposition~\ref{proofs:prop:register-design}.
-
-Each clause of $Z_{u, x}$ with a literal on $\sy a_3$ has one, so the
-points $v_n$ follow from Lemma~\ref{lem:stars}. If $u_1 = g_c$, then $v_1
-= \lfree(x_1) + [\sy a^+(p_2)] + W_d(x_1) \sum_E s^*(E) \, [\sy
-a^+(p_1), E]$, and if $u_1 = u_c$, then $v_1 = h E_1 + \lfree(x_1) + [\sy
-a^+(p_2)] + W_d(x_1) [\sy a^+(p_1), q_1]$; likewise for $g_d$ and $u_d$.
-No clause of $z$ has a literal $\sy a_3^-(p_1)$, and only $v_0$ has a
-literal with $p_0$, so by induction, for $n \ge 2$,
-\begin{leftdisplay}
-&v_n = \lfree(Z_1) + \dots + \lfree(Z_n) + [\sy a^+(p_2)] + (n - 1) h
-  [\sy a^+(p_3), q_1]:
-\end{leftdisplay}
-$[\sy a^+(p_2)]$ gives itself and $h [\sy a^+(p_3), q_1]$, and each $h
-[\sy a^+(p_3), q_1]$ gives itself. The series $y_0 := h [\sy a^-(p_0),
-q_1] + [\sy a^-(p_1)] + [\sy a^-(p_3)]$ meets $v_0$ in $h E_1$; it meets
-$v_1$ in $x_1 \circ g_d$ if $u_1 = g_c$, and in $x_1 \circ u_d$ if $u_1 =
-u_c$, and likewise for $g_d$ and $u_d$; and it meets $v_n$, for $n \ge 2$,
-in a multiple of $E_1$ with a finite weight at least $(n - 1) h$, as each
-$\lfree(Z_k)$ is $\lfree(x_k)$, or $h E_1 + \lfree(x_k)$. The focus
-accepts all of these, so $y_0$ is a test of $B$.
-
-Let $x_* := t_0 [\sy a^-(c)] + t_0 [\sy a^-(d)]$ if $c \ne d$, and $x_*
-:= t_0 [\sy a^-(c)]$ if $c = d$; it has $l = 0$ and $W_c = W_d = t_0$, and
-$\foc$ accepts $(h + t_0) E_1$ and $t_0 s^*$, so it is a test of $A$. Let
-$g := g_c + x_* + v_0 + y_0$, relabelled to the leaves of $D$. The clauses
-of $J$ and $K_{d c}$ find no partner for some literal, and each clause of
-$g$ has one literal; so an accepted interaction of $z + g$ is an instance
-of $K_{c d}$, or $K_{c c}$, linked to instances of $[\sy a^+(c), E]$, of
-$t_0 [\sy a^-(d)]$, of $v_0$ and of $[\sy a^-(p_1)]$; it has the weight
-$t_0 s^*(E)$, the residual $E$ and no automorphism but the identity, and
-$z \circ g = t_0 s^*$. All the arguments in $g$ are ground, and each
-clause of $g$ has one literal; so, as in Step~8 of the proof of
-Theorem~\ref{proofs:thm:gain}, $\sigma \circ g$ is $\rho E_1$ plus $g$,
-relabelled, with the weight of each clause multiplied by $\lambda_j(e)$
-for its literal at the leaf $j$ with the argument $e$, and
-\begin{leftdisplay}
-&z \circ (\sigma \circ g) = \rho E_1 + P t_0 s^*, \qquad P :=
-  \lambda_1(c) \, \lambda_2(d) \, \lambda_3(p_0) \, \lambda_4(p_1) \le 1,
-\end{leftdisplay}
-which $\foc$ accepts. The same design with the atoms exchanged, the leaves
-$1$ and $2$ with $3$ and~$4$, gives the same with $\lambda_3(c) \,
-\lambda_4(d) \, \lambda_1(p_0) \, \lambda_2(p_1)$ in place of $P$.
-
-\emph{The case $\rho > 0$.} As $s^*$ has a positive weight off $E_1$, the
-accepted scalar $\rho E_1 + P t_0 s^*$ is a multiple of $E_1$, by~(b), so
-$P = 0$, and $\foc$ accepts $\rho E_1$; likewise in the other orientation.
+\emph{The case $\rho > 0$.} Let $c$ and $d$ be ground terms, $p_0 \ne
+p_1$ ground terms, and $t_0 > 0$ with $\foc(t_0 s^*)$. By
+Lemma~\ref{proofs:lem:one-term-registers}(3), with $n = 1$, $\foc$
+accepts $\rho E_1 + P t_0 s^*$, for $P := P_\sigma(c, d, p_0, p_1)$. As
+$s^*$ has a positive weight off $E_1$, this scalar is a multiple of
+$E_1$, by~(b), so $P = 0$, and $\foc$ accepts $\rho E_1$; likewise with
+$P_\sigma(p_0, p_1, c, d)$.
 Let $G_j$ be the set of the ground terms $e$ with $\lambda_j(e) > 0$. If
 none of $G_1, \dots, G_4$ is empty, then for $c \in G_1$ and $d \in G_2$,
 $P = 0$ forces $p_0 = p_1$ whenever $p_0 \in G_3$ and $p_1 \in G_4$, so
@@ -5038,29 +5024,18 @@ S_\foc(E_1)$, $[\rho, \infty) \subseteq S_\foc(E_1)$.
 \emph{The converse.} The series $\pi$ is a uniform point, as the series of
 a proof net (Lemma~\ref{lem:nets-uniform}). Let $\sigma$ be a series
 of~(2) or~(3), with $\rho > 0$ and $[\rho, \infty) \subseteq
-S_\foc(E_1)$. As $\foc$ absorbs only $\zs$ and accepts a scalar other than
-$\zs$, Theorem~\ref{thm:collapse}(1) makes $\sigma$ a point of $D^* \tm
-D$ in every interpretation that is not open. In an open one, let $z$ be a
-test of $D$ and $g := u + x + v + y$, and let $o := z \circ g$, which
-$\foc$ accepts. If $o$ has a positive weight on $E_1$, it is a multiple
-of $E_1$, by~(b), and the residual of every class of positive weight is
-the ground configuration $E_1$; by Lemma~\ref{proofs:lem:wires}, with
-$\Lambda(\Gamma) \le 1$, $z \circ (\sigma \circ g)$ is a multiple of $E_1$
-with a weight between $\rho$ and $\rho + o(E_1) < \infty$, which $\foc$
-accepts. If $o(E_1) = 0$, then $\lfree(z) + \lfree(g)$, a multiple of
-$E_1$ below $o$ (Step~1 of the proof of
-Theorem~\ref{proofs:thm:diagonal-classes}), is $\zs$, and every class of
-$o$ of positive weight has a residual other than $E_1$. By Step~2 of that
-proof such a class has links at the four leaves, and by
-Theorem~\ref{proofs:thm:diagonal-classes} it is not $(c, d)$-diagonal; so
-$\Lambda(\Gamma) = 0$ for $\sigma$ of~(2) and of~(3), and $z \circ (\sigma
-\circ g) = \rho E_1$, which $\foc$ accepts. So $\sigma$ sends each sum
-$g$ to a point of $D$, and by transfer, as in the proof of
-Lemma~\ref{proofs:lem:shifted}, it is a point of $D^* \tm D$.
+S_\foc(E_1)$. By Lemma~\ref{proofs:lem:one-term-registers}(4), in an
+open interpretation, an outcome $o$ with $o(E_1) > 0$ gives a multiple
+$o_\sigma$ of $E_1$ with a weight between $\rho$ and $\rho + o(E_1) <
+\infty$, which $\foc$ accepts. If $o(E_1) = 0$, every class of $o$ of
+positive weight has a residual other than $E_1$ and a link at each leaf,
+and by Theorem~\ref{proofs:thm:diagonal-classes} it is not $(c,
+d)$-diagonal; so $\Lambda(\Gamma) = 0$ for $\sigma$ of~(2) and of~(3)
+(Lemma~\ref{proofs:lem:wires}), and $o_\sigma = \rho E_1$, which $\foc$
+accepts. So $\sigma$ is a uniform point.
 Theorem~\ref{proofs:thm:diagonal-classes} and its proof use only~(a)
-to~(e), and Theorem~\ref{thm:collapse}(1) only that $\foc$ absorbs no
-scalar other than $\zs$ and accepts one; so whether $\foc$ accepts $\zs$
-plays no part. \qed
+to~(e), and Lemma~\ref{proofs:lem:one-term-registers} does not use whether
+$\foc$ accepts $\zs$; so whether $\foc$ accepts $\zs$ plays no part. \qed
 
 \paragraph{Proof of Corollary~\ref{proofs:cor:one-term}.}
 Write $\foc := \foc_{N, h}$. It is a one-term focus along $[\nil]$: it
@@ -5075,19 +5050,18 @@ $\{\emptyconf\}$, for $\foc_{\mathrm{sw}}$, and $\{t \emptyconf : t \in
 T\}$, for $\foc_{T, h}$, meet the conditions on $N$. \qed
 
 \paragraph{Proof of Theorem~\ref{proofs:thm:one-term-anchor}.}
-Let $s^*$ be an anchor, and $\tau_0 := \inf T(s^*) > 0$. In the proof of
-Theorem~\ref{proofs:thm:one-term-gap}, the first paragraph, the twisted
-register and the first paragraph of the case $\rho > 0$ use neither the
-gap nor the rejection of $\zs$. So a uniform point $\sigma$ is $\rho E_1
-+ \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$, with $\rho \ge 0$ and $\lambda_j
-\le 1$ at every leaf; $\foc$ accepts $\rho E_1 + P t_0 s^*$ for every
-$t_0 \in T(s^*)$, where $P := \lambda_1(c) \, \lambda_2(d) \,
-\lambda_3(p_0) \, \lambda_4(p_1)$, for all ground terms $c$ and $d$ and
-all distinct ground terms $p_0$ and $p_1$, and likewise with $\lambda_3(c)
-\, \lambda_4(d) \, \lambda_1(p_0) \, \lambda_2(p_1)$ in place of $P$; and
-if $\rho > 0$, then $\sigma$ is a series of~(2) or~(3) of that theorem,
-with $[\rho, \infty) \subseteq S_\foc(E_1)$, as $\foc$ has no gap. We use
-the anchor through this fact:
+Let $s^*$ be an anchor, and $\tau_0 := \inf T(s^*) > 0$. By
+Lemma~\ref{proofs:lem:one-term-registers}(1), a uniform point $\sigma$ is
+$\rho E_1 + \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$, with $\rho \ge 0$ and
+$\lambda_j \le 1$ at every leaf; by part~(3) of that lemma, $\foc$ accepts
+the scalars $\rho E_1 + t_0 \sum_i \alpha_i P_\sigma(c_i,
+d_i, p_0, p_1) \, s^*$, for every $t_0 \in T(s^*)$ and all the terms and
+numbers there, and likewise with $P_\sigma(p_0, p_1, c_i, d_i)$. The
+first paragraph of the case $\rho > 0$ of the proof of
+Theorem~\ref{proofs:thm:one-term-gap} uses neither the
+gap nor the rejection of $\zs$; so if $\rho > 0$, then $\sigma$ is a
+series of~(2) or~(3) of that theorem, with $[\rho, \infty) \subseteq
+S_\foc(E_1)$, as $\foc$ has no gap. We use the anchor through this fact:
 \begin{enumerate}
 \item[$(*)$] if $0 \le \beta \le 1$ and $\foc$ accepts $\beta t_0 s^*$
   for every $t_0 \in T(s^*)$, then $\beta = 1$, or $\beta = 0$ and $\foc$
@@ -5098,100 +5072,27 @@ Indeed, if $0 < \beta < 1$, there is $t_0 \in T(s^*)$ with $t_0 < \tau_0
 the weight $0$ on $E_1$, and $\beta t_0 < \tau_0$ is not in $T(s^*)$, so
 $\foc$ rejects it.
 
-\emph{The case $\rho = 0$, with $\foc$ rejecting $\zs$.} By~$(*)$, $P =
-1$ for all ground terms $c$ and $d$ and all distinct ground terms $p_0$
-and $p_1$; as each factor is at most $1$, $\lambda_j(c) = 1$ at every
-leaf $j$ and every ground term $c$, and $\sigma = \pi$, as at the end of
-the proof of Theorem~\ref{proofs:thm:gain}.
-
-\emph{The split registers.} Let $n \ge 1$, let $c_1, \dots, c_n$ be
-distinct ground terms and $d_1, \dots, d_n$ ground terms, with $d_i =
-c_i$ for every $i$, or with the $2 n$ terms $c_i$ and $d_i$ distinct; let
-$\alpha_1, \dots, \alpha_n > 0$ with $\sum_i \alpha_i = 1$; and call
-$d_i$ the \emph{partner} of $c_i$, and $c_i$ that of $d_i$. With $g_s$,
-$u_s$, $K_{s t}$, $J$, $v_0$ and $y_0$ as in the twisted register, let
-\begin{leftdisplay}
-&g := \textstyle\sum_i \alpha_i \, g_{c_i}, \qquad g' := \sum_i
-  \alpha_i \, g_{d_i},
-\end{leftdisplay}
-let $A$ be the \tgt\ type whose points are the closure of $g$, $g'$ and
-the series $u_s$ for the terms $s$ among the $c_i$ and $d_i$, and let $z$
-be $J$ plus the clauses $K_{c_i d_i}$ and, when $d_i \ne c_i$, $K_{d_i
-c_i}$, for $i = 1, \dots, n$. For $n = 1$ this is the twisted register.
-The tests $x$ of $A$ are as there: $\lfree(x) = l E_1$, the $s$-visible
-clauses of $x$ of positive weight have one literal and no plain term, and
-$x \circ u_s = (h + l + W_s) E_1$.
-
-Let $u$ be a generator and $x$ a test of $A$. In an accepted interaction
-of $z + u + x$ on $\{\sy a_1, \sy a_2\}$, the clauses of $J$ stand alone,
-and each instance of a clause $K_{s t}$ is linked at $\sy a_1$ to its own
-instance of a clause of $u$, all of whose literals have the argument $s$,
-and at $\sy a_2$ to a literal of a clause of $x$ that unifies with $t$,
-the partner of $s$. If $u = u_s$, every literal of that clause of $x$ is
-linked in this way, so the clause is $t$-visible and has one literal, and
-$Z_{u_s, x} = (h + l) E_1 + J + W_t \, [\sy a_3^-(p_0), \sy a_4^+(p_1),
-q_1]$. If $u = g$, each literal of a clause $C$ of $x$ in the interaction
-is linked to its own instance of a clause $K_{c_i d_i}$, and that to its
-own instance of a clause $\alpha_i s^*(E) \, [\sy a_1^+(c_i), E]$ of $g$;
-the clauses $K_{d_i c_i}$ find no partner in $g$. Such an interaction
-matches the interaction of $C$ with $g'$ that links the same literals to
-instances of the clauses $\alpha_i s^*(E) \, [\sy a^+(d_i), E]$ of $g'$;
-it has the same weight, and it leaves the same residual with a pair $[\sy
-a_3^-(p_0), \sy a_4^+(p_1)]$ added for each literal of $C$. Likewise
-for $u = g'$, with $g$ in place of $g'$.
-
-Let $O$ and $B$ be as in the twisted register, and $v_1 := Z_{u_1, x_1}
-\circ v_0$. Its clauses other than $\lfree(Z_{u_1, x_1})$ and $[\sy
-a^+(p_2)]$ have only literals $\sy a^+(p_1)$, and die at the next step,
-as no clause of $z$ has a literal $\sy a_3^-(p_1)$; and the clauses of
-$z$ with a literal $\sy a_3^-(p_0)$ die at the later steps, as only $v_0$
-has a literal with $p_0$. So the points $v_n$, for $n \ge 2$, are those
-of the twisted register, and $y_0$ meets $v_0$ in $h E_1$, and $v_n$, for
-$n \ge 2$, in a multiple of $E_1$ with a finite weight at least $(n - 1)
-h$. It meets $v_1$ in $x_1 \circ u_t$ if $u_1 = u_s$, for the partner $t$
-of $s$. If $u_1 = g$, it meets $v_1$, by staging, in $z \circ (g + x_1 +
-v_0 + y_0)$, relabelled. In an accepted interaction of $z + g + x_1 + v_0
-+ y_0$, the clauses of $J$ find no partner for some literal, as $v_0$
-offers only a literal with $p_0$ at the leaf $3$, and $y_0$ only literals
-with $p_0$, $p_1$ and $p_3$ at the leaf $4$; so the clauses of $y_0$
-other than $[\sy a^-(p_1)]$ find none either, and each such interaction
-is an interaction of a clause of $x_1$ with $g'$, as above, with, at each
-of its links, its own instances of $K_{c_i d_i}$, of a clause of $g$, of
-$v_0$ and of $[\sy a^-(p_1)]$, all but the clause of $g$ of the weight
-$1$. Their weights, residuals and automorphisms correspond, so $y_0$
-meets $v_1$ in $x_1 \circ g'$; likewise in $x_1 \circ g$ if $u_1 = g'$.
-The focus accepts all of these, so $y_0$ is a test of $B$, and $z$ is a
-test of $D$, as in the twisted register.
-
-For $t_0 \in T(s^*)$, the series $x_* := t_0 \sum_s [\sy a^-(s)]$, over
-the distinct terms $s$ among the $c_i$ and $d_i$, has $l = 0$ and $W_s =
-t_0$; it meets $u_s$ in $(h + t_0) E_1$, and $g$ and $g'$ in $\sum_i
-\alpha_i t_0 s^* = t_0 s^*$, so it is a test of $A$. Let $g_* := g + x_*
-+ v_0 + y_0$, relabelled to the leaves of $D$. As for the twisted
-register, an accepted interaction of $z + g_*$ is an instance of a clause
-$K_{c_i d_i}$ linked to instances of $\alpha_i s^*(E) \, [\sy a^+(c_i),
-E]$, of $t_0 [\sy a^-(d_i)]$, of $v_0$ and of $[\sy a^-(p_1)]$; all the
-arguments in $g_*$ are ground, and each clause of $g_*$ has one literal;
-so
-\begin{leftdisplay}
-&z \circ (\sigma \circ g_*) = \rho E_1 + t_0 \textstyle\sum_i \alpha_i P_i
-  \, s^*, \qquad P_i := \lambda_1(c_i) \, \lambda_2(d_i) \,
-  \lambda_3(p_0) \, \lambda_4(p_1),
-\end{leftdisplay}
-which $\foc$ accepts.
+\emph{The case $\rho = 0$, with $\foc$ rejecting $\zs$.} By~$(*)$, applied to
+these scalars with $n = 1$, $P_\sigma(c, d, p_0, p_1) = 1$ for all
+ground terms $c$ and $d$
+and all distinct ground terms $p_0$ and $p_1$; as each factor is at most
+$1$, $\lambda_j(c) = 1$ at every leaf $j$ and every ground term $c$, and
+$\sigma = \pi$, as at the end of the proof of
+Theorem~\ref{proofs:thm:gain}.
 
 \emph{The case $\rho = 0$, with $\foc$ accepting $\zs$.} By~$(*)$, each
-product $P$ is $0$ or $1$. Fix distinct ground terms $p_0$ and $p_1$. The
-split register with $n = 2$, $d_i = c_i$ and $\alpha_1 = \alpha_2 =
-\frac12$ has the outcome $\frac12 (P_1 + P_2) t_0 s^*$ for every $t_0 \in
-T(s^*)$, so $P_1 = P_2$, by~$(*)$: $P$ takes one value $\kappa_{=}$ at
-all the pairs $(c, c)$. Likewise, with four distinct terms $c_1$, $d_1$,
-$c_2$ and $d_2$, $P$ takes the same value at the pairs $(c_1, d_1)$ and
-$(c_2, d_2)$; two pairs of distinct terms that share a term are compared
-through a third pair of distinct terms that avoids both; so $P$ takes one
-value $\kappa_{\ne}$ at all the pairs $(c, d)$ with $c \ne d$. Both
-values depend on $p_0$ and $p_1$. Let $G_j$ be the set of the ground
-terms $e$ with $\lambda_j(e) > 0$.
+product $P_\sigma(c, d, p_0, p_1)$ with $p_0 \ne p_1$ is $0$ or $1$. Fix
+distinct ground terms $p_0$ and $p_1$, and write $P(c, d) := P_\sigma(c,
+d, p_0, p_1)$. With $n = 2$, $d_i = c_i$ and $\alpha_1 = \alpha_2 =
+\frac12$, $\foc$ accepts $\frac12 (P(c_1, c_1) + P(c_2, c_2)) t_0 s^*$ for
+every $t_0 \in T(s^*)$, so $P(c_1, c_1) = P(c_2, c_2)$, by~$(*)$: $P$
+takes one value $\kappa_{=}$ at all the pairs $(c, c)$. Likewise, with
+four distinct terms $c_1$, $d_1$, $c_2$ and $d_2$, $P$ takes the same
+value at the pairs $(c_1, d_1)$ and $(c_2, d_2)$; two pairs of distinct
+terms that share a term are compared through a third pair of distinct
+terms that avoids both; so $P$ takes one value $\kappa_{\ne}$ at all the
+pairs $(c, d)$ with $c \ne d$. Both values depend on $p_0$ and $p_1$. Let
+$G_j$ be the set of the ground terms $e$ with $\lambda_j(e) > 0$.
 \begin{enumerate}
 \item[(i)] If some $G_j$ is empty, $\sigma$ has no clause $w_j(s)$ of
   positive weight, as every term has a ground instance, and it is a
@@ -5257,42 +5158,28 @@ every other configuration $E \ne [\nil]$ has $M_E = 0$, and their scalars
 vanish off the ground configurations $[\nil]$ and $[\sy e]$. So they are
 one-term foci along $[\nil]$, without a gap; and at both $N_\foc([\nil])
 = \{t [\sy e] : 0 < t \le 1\}$, where $T(t [\sy e]) = (0, 1/t]$ has the
-infimum $0$, so there is no anchor. An absorbed $r$ keeps $[\nil] + r$
-and $[\sy e] + r$ accepted, so $r = \zs$: both foci absorb only $\zs$, and they accept
-scalars other than $\zs$.
+infimum $0$, so there is no anchor.
 
 Let $\sigma = \sum_{j, s} \sigma(w_j(s)) \, w_j(s)$ with $\lambda_j \le 1$
-at every leaf. By Theorem~\ref{thm:collapse}(1), $\sigma$ is a point of
-$D^* \tm D$ in every interpretation that is not open. In an open one, let
-$o := z \circ g$ for a test $z$ of $D$ and a sum $g := u + x + v + y$; it
-is $\zs$, or $t E$ with $E = [\nil]$ or $E = [\sy e]$, and then every
-class of $o$ of positive weight has the ground residual $E$. By
-Lemma~\ref{proofs:lem:wires}, with $\Lambda(\Gamma) \le \prod_j
-\lambda_j^{k_j} \le 1$, $z \circ (\sigma \circ g)$ is $\zs$ if $o = \zs$,
-and $\tau E$ with $0 \le \tau \le t$ otherwise, which
-$\foc^0_{\mathrm{ot}}$ accepts. Let moreover $\lambda_j(c) > 0$ at every
-leaf $j$ and every ground term $c$. For a class $\Gamma$ of $o$ with links,
-a principal unifier of its equations, followed by the substitution that
-sends every variable to $\nil$, gives each link $e$, at a leaf $j_e$, one
-ground term $c_e$ at both ends; let $a(e)$ be a clause $w_{j_e}(s_e)$ of
-positive weight whose term $s_e$ unifies with $c_e$. Then $\Gamma_a$ is
-solvable, so $\Lambda(\Gamma) \ge \prod_e \sigma(a(e)) > 0$. As
-$\foc_{\mathrm{ot}}$ rejects $\zs$, $o \ne \zs$ has a class of positive
-weight, so $\tau > 0$, and $\foc_{\mathrm{ot}}$ accepts $\tau E$. So
-$\sigma$ sends each sum $g$ to a point of $D$, and by transfer, as in the
-proof of Lemma~\ref{proofs:lem:shifted}, it is a point of $D^* \tm D$.
+at every leaf. We apply Lemma~\ref{proofs:lem:one-term-registers}(4),
+with $\rho = 0$. In an open interpretation, an outcome $o$ is $\zs$, or $t
+E$ with $E = [\nil]$ or $E = [\sy e]$; so $o_\sigma$ is $\zs$ if $o =
+\zs$, and $\tau E$ with $0 \le \tau \le t$ otherwise, which
+$\foc^0_{\mathrm{ot}}$ accepts. If moreover $\lambda_j(c) > 0$ at every
+leaf $j$ and every ground term $c$, then $\tau > 0$, as
+$\foc_{\mathrm{ot}}$ rejects $\zs$, so that $o \ne \zs$; and
+$\foc_{\mathrm{ot}}$ accepts $\tau E$. So $\sigma$ is a uniform point at
+$\foc^0_{\mathrm{ot}}$, and at $\foc_{\mathrm{ot}}$ when every
+$\lambda_j(c)$ is positive.
 
-Conversely, $\foc_{\mathrm{ot}}$ meets the hypotheses of
-Theorem~\ref{proofs:thm:gain}(4), with $E_0 = [\nil]$, a register
-direction, and every $h > 0$. The design of Step~8 of its proof, along
-$[\nil]$ with $K = 1$ and $s_1 := [\sy e]$, uses~(b) only after its
-outcome; it gives a test of $D$ and a point $g$ of $D$ on which the test
-meets $\sigma \circ g$ in $P [\sy e]$, for $P := \lambda_1(t) \,
-\lambda_2(t) \, \lambda_3(t_0) \, \lambda_4(t_1)$, every ground term $t$
-and all ground terms $t_0 \ne t_1$. If $\sigma$ is a uniform point at
-$\foc_{\mathrm{ot}}$, which rejects $\zs$, then $P > 0$, so $\lambda_j(c)
-> 0$ at every leaf $j$ and every ground term $c$. Finally $\theta \pi$
-has $\lambda_j(c) = \lambda_j = \theta$, and $\zs$ has $\lambda_j = 0$.
+Conversely, let $\sigma$ be a uniform point at $\foc_{\mathrm{ot}}$. By
+Lemma~\ref{proofs:lem:one-term-registers}(3), with $\rho = 0$, $n = 1$,
+$c_1 = d_1 = t$, $s^* = [\sy e]$ and $t_0 = 1$, $\foc_{\mathrm{ot}}$
+accepts $P [\sy e]$, for $P := P_\sigma(t, t, p_0, p_1)$, every ground
+term $t$ and all ground terms $p_0 \ne p_1$. As $\foc_{\mathrm{ot}}$
+rejects $\zs$, $P > 0$, so $\lambda_j(c) > 0$ at every leaf $j$ and every
+ground term $c$. Finally $\theta \pi$ has $\lambda_j(c) = \lambda_j =
+\theta$, and $\zs$ has $\lambda_j = 0$.
 
 (3) In an interaction, links join literals, so every plain term of its
 instances passes to its residual: if the instances carry $p_1, \dots, p_n$
@@ -5315,93 +5202,48 @@ and $T_\beta(s^*)$ is an anchor of $T_\beta(N)$ when $s^*$ is one of $N$.
 \qed
 
 \paragraph{Proof of Proposition~\ref{proofs:prop:one-term-products}.}
-The first paragraph of the proof of Theorem~\ref{proofs:thm:one-term-gap}
-uses neither the gap nor whether $\foc$ accepts $\zs$: $\foc$ absorbs only
-$\zs$, lies in the third class and meets the hypotheses of
-Theorem~\ref{proofs:thm:gain}(4) with $E_0 = E_1$. So $\lambda_j \le 1$ at
+By Lemma~\ref{proofs:lem:one-term-registers}(1), $\lambda_j \le 1$ at
 every leaf, and every product $P_\sigma$ lies in $[0, 1]$. A number $0 \le
 P \le 1$ such that $\foc$ accepts $P s^*$ for every $s^* \in N_\foc(E_1)$
 lies in $\Pi_\foc$: for $P > 0$ by definition, and for $P = 0$ as $\foc$
-then accepts $\zs$, $N_\foc(E_1)$ being nonempty. For $s^* \in
-N_\foc(E_1)$, the number $t_0 := 1$ has $\foc(t_0 s^*)$.
+then accepts $\zs$, $N_\foc(E_1)$ being nonempty.
 
-(1) Take the twisted register of that proof with $c := a_1$, $d := a_2$,
-$p_0 := b_1$, $p_1 := b_2$, two more ground terms $p_2$ and $p_3$ with
-$p_0, \dots, p_3$ distinct, a scalar $s^* \in N_\foc(E_1)$ and $t_0 :=
-1$; it uses neither the gap nor whether $\foc$ accepts $\zs$. As $\sigma$
-is a uniform point and a sum of clauses $w_j(s)$, $\foc$ accepts its
-outcome $P_\sigma(a_1, a_2, b_1, b_2) \, s^*$, for every $s^* \in
-N_\foc(E_1)$. The same design with the atoms exchanged gives
-$P_\sigma(b_1, b_2, a_1, a_2) \, s^*$.
-
-(2) The split registers of the proof of
-Theorem~\ref{proofs:thm:one-term-anchor} use the anchor there only as a
-scalar $s^*$ of $N_\foc(E_1)$, and $t_0$ only through $\foc(t_0 s^*)$.
-With $p_0, \dots, p_3$ as in~(1), any $s^* \in N_\foc(E_1)$ and $t_0 :=
-1$, $\foc$ accepts their outcome $\sum_i \alpha_i P_\sigma(c_i, d_i, b_1,
-b_2) \, s^*$. The series $\sigma^{(13)(24)}$ is a uniform point
-(Lemma~\ref{proofs:lem:symmetries}) and a sum of clauses $w_j(s)$, with
-the weights $\lambda_3$, $\lambda_4$, $\lambda_1$ and $\lambda_2$ of
-$\sigma$ at the leaves $1$ to~$4$, so that $P_{\sigma^{(13)(24)}}(a_1,
-a_2, b_1, b_2) = P_\sigma(b_1, b_2, a_1, a_2)$ for all ground terms; the
-split registers for it give the second sum.
+(1) and~(2) As $\sigma$ is a sum of clauses $w_j(s)$, its number $\rho$
+is $0$. Part~(3) of that lemma, with $p_0 := b_1$, $p_1 := b_2$, $t_0 :=
+1$ and every $s^* \in N_\foc(E_1)$, makes $\foc$ accept $Q s^*$ for $Q :=
+\sum_i \alpha_i P_\sigma(c_i, d_i, b_1, b_2)$ and for $Q := \sum_i
+\alpha_i P_\sigma(b_1, b_2, c_i, d_i)$; as $0 \le Q \le 1$, $Q$ lies in
+$\Pi_\foc$. With $n = 1$, $c_1 := a_1$ and $d_1 := a_2$, these are the
+numbers of~(1).
 
 (3) By~(b) and~(c), $(E_1, 0)$ is a levelled direction: every scalar that
 $\foc$ accepts with a positive weight on $E_1$ is a multiple of $E_1$, and
 $S_\foc(E_1) \supseteq [h, \infty)$. So
 Lemma~\ref{proofs:lem:levelled-register}, in its last form, applies to
 $\sigma$, with $t := c$, $t_0 := b_1$ and $t_1 := b_2$, along $(E_1, 0)$
-and with $l = 0$; its number $P$ is $P_\sigma(c, c, b_1, b_2)$. Applied to
-$\sigma^{(13)(24)}$, it gives the same for $P_\sigma(b_1, b_2, c, c)$.
-\qed
+and with $l = 0$; its number $P$ is $P_\sigma(c, c, b_1, b_2)$. The
+series $\sigma^{(13)(24)}$ is a uniform point
+(Lemma~\ref{proofs:lem:symmetries}) and a sum of clauses $w_j(s)$, with
+the weights $\lambda_3$, $\lambda_4$, $\lambda_1$ and $\lambda_2$ of
+$\sigma$ at the leaves $1$ to~$4$; applied to it,
+Lemma~\ref{proofs:lem:levelled-register} gives the same for
+$P_\sigma(b_1, b_2, c, c)$. \qed
 
 \paragraph{Proof of Proposition~\ref{proofs:prop:one-term-sufficient}.}
-As in the first paragraph of the proof of
-Theorem~\ref{proofs:thm:one-term-gap}, $\foc$ absorbs only $\zs$, and it
-accepts $h E_1$; so by Theorem~\ref{thm:collapse}(1), $\sigma$ is a point
-of $D^* \tm D$ in every interpretation that is not open. In an open one,
-let $z$ be a test of $D$, $g := u + x + v + y$ a sum of points $u$ and $v$
-of $A$ and $B$ and tests $x$ and $y$ of $A$ and $B$, relabelled to the
-leaves of $D$, $o := z \circ g$, which $\foc$ accepts, and $o_\sigma := z
-\circ (\sigma \circ g)$. Steps~1 and~2 of the proof of
-Theorem~\ref{proofs:thm:diagonal-classes} use only~(a) to~(d) and the
-lossy maps of the open interpretation, and not whether $\foc$ accepts
-$\zs$. By Step~1, the literal-free sum $\ell := \lfree(z) + \lfree(g)$ is a
-multiple of $E_1$, and it lies below $o$, coefficient by coefficient, by
-rule~(X1). By Step~2, every class of $o$ of positive weight whose residual
-is not $E_1$ has instances of clauses with literals of $u$, $x$, $v$ and
-$y$, all of whose literals are linked, so it has a link at each leaf of
-$D$. By~(e), $o$ vanishes off the ground configurations, so the residual
-of every class of positive weight is ground. By
-Lemma~\ref{proofs:lem:wires}, with $r := \zs$, $o_\sigma$ is therefore
-$\ell$ plus the sum of $\frac{w(\Gamma)}{|\Aut\Gamma|} \Lambda(\Gamma)
-\res(\Gamma)$ over the classes $[\Gamma]$ of $o$ with links, with
-$\Lambda(\Gamma) \le \prod_j \lambda_j^{k_j} \le 1$, as every $\lambda_j
-\le 1$. When $\foc$ rejects $\zs$, every $\lambda_j(c)$ is positive, so
-every class $\Gamma$ of $o$ with links has $\Lambda(\Gamma) > 0$, by the
-argument of the proof of Remark~\ref{proofs:rem:one-term-foci}(2): a
-principal unifier of the equations of $\Gamma$, followed by the
-substitution that sends every variable to $\nil$, gives each link one
-ground term at both ends, and a clause $w_j(s)$ of positive weight whose
-term unifies with it gives a solvable $\Gamma_a$. Then $o_\sigma$ has a
-positive weight on every configuration on which $o$ has one.
-
-If $o(E_1) > 0$, then $o$ is a multiple of $E_1$, by~(b), and every class
-of positive weight has the residual $E_1$; so $o_\sigma$ is a multiple of
-$E_1$ with a weight at most $o(E_1) < \infty$. When $\foc$ rejects $\zs$
-this weight is positive, so $o_\sigma$ is $\zs$ only when $\foc$ accepts
-$\zs$; as $\foc$ has no gap, it accepts $o_\sigma$. If $o(E_1) = 0$, then
-$\ell$, a multiple of $E_1$ below $o$, is $\zs$, and every class of $o$ of
-positive weight has a link at each leaf, so that $\Lambda(\Gamma) \le
-\lambda_1 \lambda_2 \lambda_3 \lambda_4 \le \kappa$, as every $\lambda_j
-\le 1$; so $o_\sigma$ lies below $\kappa o$, coefficient by coefficient.
-If $o = \zs$, then $o_\sigma = \zs$, which $\foc$ accepts as it accepts
-$o$. Otherwise $o \in N_\foc(E_1)$, and $\foc$ accepts $o_\sigma$: by the
-hypothesis on the scalars below $\kappa o$ when it accepts $\zs$, and when
-it rejects $\zs$ because $o_\sigma \ne \zs$ has a positive weight on every
-configuration on which $o$ has one. So $\sigma$ sends each sum $g$ to a
-point of $D$, and by transfer, as in the proof of
-Lemma~\ref{proofs:lem:shifted}, it is a point of $D^* \tm D$. \qed
+We apply Lemma~\ref{proofs:lem:one-term-registers}(4), with $\rho = 0$, in an open interpretation;
+when $\foc$ rejects $\zs$, every $\lambda_j(c)$ is positive, so $o_\sigma$
+has a positive weight on every configuration on which $o$ has one. If
+$o(E_1) > 0$, then $o_\sigma$ is a multiple of $E_1$ with a weight at most
+$o(E_1) < \infty$; when $\foc$ rejects $\zs$ this weight is positive, so
+$o_\sigma$ is $\zs$ only when $\foc$ accepts $\zs$; as $\foc$ has no gap,
+it accepts $o_\sigma$. If $o(E_1) = 0$, then $o_\sigma$ lies below
+$\lambda_1 \lambda_2 \lambda_3 \lambda_4 \, o$, so below $\kappa o$,
+coefficient by coefficient. If $o = \zs$, then $o_\sigma = \zs$, which
+$\foc$ accepts as it accepts $o$. Otherwise $o \in N_\foc(E_1)$, and
+$\foc$ accepts $o_\sigma$: by the hypothesis on the scalars below $\kappa
+o$ when it accepts $\zs$, and when it rejects $\zs$ because $o_\sigma \ne
+\zs$ has a positive weight on every configuration on which $o$ has one.
+So $\sigma$ is a uniform point. \qed
 
 \paragraph{Proof of Proposition~\ref{proofs:prop:focus-hb}.}
 Write $\foc := \foc_{\mathrm{hb}}$ and $H := (0, \frac12] \cup \{1\}$. The
@@ -5417,10 +5259,8 @@ has the infimum $0$, so there is no anchor; and $\foc$ rejects $\zs$. A
 number $0 < P \le 1$ lies in $\Pi_\foc$ exactly when $\foc$ accepts $P t
 [\sy e]$ for every $t \in H$: with $t = 1$ this needs $P \in H$, and for
 $P \in H$ it holds, as $P t \le \frac12$ when $P \le \frac12$. So
-$\Pi_\foc = H$. By the first paragraph of the proof of
-Theorem~\ref{proofs:thm:one-term-gap}, $\foc$ meets the hypotheses of
-Theorem~\ref{proofs:thm:gain}(4) along $[\nil]$, so every uniform point
-has $\lambda_j \le 1$ at every leaf.
+$\Pi_\foc = H$. By Lemma~\ref{proofs:lem:one-term-registers}(1), every
+uniform point has $\lambda_j \le 1$ at every leaf.
 
 (1) Let $\sigma$ be a uniform point that is a sum of clauses $w_j(s)$. By
 Proposition~\ref{proofs:prop:one-term-products}(1), its products
@@ -5469,25 +5309,26 @@ $\theta_j$ is positive. Conversely, $\pi$ is a uniform point, and if $0 <
 
 (4) The anchor enters the proof of
 Theorem~\ref{proofs:thm:one-term-anchor} only through~$(*)$, in its two
-cases with $\rho = 0$. Its first paragraph, which takes the first
-paragraph, the twisted register and the first paragraph of the case $\rho
-> 0$ from the proof of Theorem~\ref{proofs:thm:one-term-gap}, and its
-converse for $\rho > 0$, which is the converse in that proof, do not use
-the anchor; they use the absence of a gap only for $[\rho, \infty)
-\subseteq S_\foc(E_1)$, which holds for every $\rho > 0$. So, at every
-one-term focus without a gap and with $N_\foc(E_1)$ not empty, and in
-particular at $\foc$, the uniform points with $\rho > 0$ are exactly the
-series of~(2) and~(3) of Theorem~\ref{proofs:thm:one-term-gap} with $\rho
-> 0$. By Theorem~\ref{proofs:thm:gain}(4), these are the uniform points
-that are not sums of clauses $w_j(s)$.
+cases with $\rho = 0$. Its first paragraph, which rests on
+Lemma~\ref{proofs:lem:one-term-registers} and on the first paragraph of
+the case $\rho > 0$ of the proof of
+Theorem~\ref{proofs:thm:one-term-gap}, and its converse for $\rho > 0$,
+which is the converse in that proof, do not use the anchor; they use the
+absence of a gap only for $[\rho, \infty) \subseteq S_\foc(E_1)$, which
+holds for every $\rho > 0$. So, at every one-term focus without a gap and
+with $N_\foc(E_1)$ not empty, and in particular at $\foc$, the uniform
+points with $\rho > 0$ are exactly the series of~(2) and~(3) of
+Theorem~\ref{proofs:thm:one-term-gap} with $\rho > 0$. By
+Theorem~\ref{proofs:thm:gain}(4), these are the uniform points that are
+not sums of clauses $w_j(s)$.
 
 (5) Let $\sigma$ be this series. By Lemma~\ref{proofs:lem:symmetries}, it
 suffices to show that $\sigma' := \sigma^{(13)(24)} = \sum_d \lambda_d \,
 w_1(d) + w_2 + w_3 + w_4$ is not a uniform point. Fix $h > 0$, a ground
 term $c$ with $\lambda_c > 0$, which exists as $\sum_d \lambda_d = 1$,
 distinct ground terms $p_0$, $p_1$, $p_2$ and $p_3$, and variables $y$ and
-$y'$. With $J$, $v_0$ and $y_0$ as in the twisted register of the proof of
-Theorem~\ref{proofs:thm:one-term-gap}, along $E_1 = [\nil]$, let
+$y'$. With $J$, $v_0$ and $y_0$ as before
+Lemma~\ref{proofs:lem:one-term-registers}, along $E_1 = [\nil]$, let
 \begin{leftdisplay}
 &g := \tfrac12 [\sy a^+(y), \sy e] + \tfrac12 [\sy a^+(c), \sy e], \qquad
   u_t := h [\nil] + [\sy a^+(t), \nil] \quad (t \in \{y, c\}),\\
@@ -5504,8 +5345,8 @@ $\nil$ for each literal of $C$. So $\lfree(x) = l [\nil]$ for a number $l
 \ge 0$, and each clause of $x$ of positive weight with literals is $[\sy
 a^-(t)]$ for a term $t$; let $W$ be their total weight, and $W_c$ that of
 those whose term unifies with $c$. Then $x \circ u_y = (h + l + W)
-[\nil]$, so $W < \infty$, $x \circ u_c = (h + l + W_c) [\nil]$, and, by
-Lemma~\ref{lem:stars}, $x \circ g = l [\nil] + \frac12 (W + W_c) [\sy
+[\nil]$, so $l + W < \infty$, $x \circ u_c = (h + l + W_c) [\nil]$, and,
+by Lemma~\ref{lem:stars}, $x \circ g = l [\nil] + \frac12 (W + W_c) [\sy
 e]$.
 
 For a generator $u$ and a test $x$ of $A$, let $Z_{u, x} := (z + u +
@@ -5515,26 +5356,15 @@ by Lemma~\ref{lem:stars}, with the clauses of $u$ and $x$ with literals as
 caps, an instance of the first clause of $z$ is capped at $\sy a_1$ by a
 clause of $u$ and at $\sy a_2$ by a clause $[\sy a^-(t)]$ of $x$, and the
 capping is solvable when the argument of the clause of $u$ unifies with
-$t$. So
-\begin{leftdisplay}
-&Z_{g, x} = l [\nil] + J + \tfrac12 (W + W_c) \, [\sy a_3^-(p_0), \sy
-  a_4^+(p_1), \sy e],\\
-&Z_{u_t, x} = (h + l) [\nil] + J + W_t \, [\sy a_3^-(p_0), \sy a_4^+(p_1),
-  \nil] \qquad (t \in \{y, c\}),
-\end{leftdisplay}
-with $W_y := W$. Let $O$ be the set of the series $v_n := Z_n \circ \dots
-\circ Z_1 \circ v_0$, for $n \ge 0$ and maps $Z_k = Z_{u_k, x_k}$ with
-generators $u_k$ and tests $x_k$ of $A$, and let $B$ be the \tgt\ type
-whose points are the closure of $O$. As in the twisted register, each
-clause of $Z_{u, x}$ with a literal on $\sy a_3$ has one; $v_1$ is
-$\lfree(Z_1) + [\sy a^+(p_2)] + \frac12 (W + W_c) [\sy a^+(p_1), \sy e]$ if
-$u_1 = g$, and $\lfree(Z_1) + [\sy a^+(p_2)] + W_t [\sy a^+(p_1), \nil]$ if
-$u_1 = u_t$, with the numbers $W$, $W_c$ and $W_t$ of $x_1$; and $v_n$,
-for $n \ge 2$, is as there. So $y_0$ meets $v_0$ in $h [\nil]$, $v_1$ in
-$x_1 \circ g$ or in $x_1 \circ u_t$, and $v_n$, for $n \ge 2$, in a
-multiple of $[\nil]$ with a finite weight at least $(n - 1) h$. The focus
-accepts all of these, so $y_0$ is a test of $B$, and $z$ is a test of
-$D$, as in the twisted register.
+$t$. So $Z_{g, x} = l [\nil] + J + \frac12 (W + W_c) \, [\sy a_3^-(p_0),
+\sy a_4^+(p_1), \sy e]$ and $Z_{u_t, x} = (h + l) [\nil] + J + W_t \,
+[\sy a_3^-(p_0), \sy a_4^+(p_1), \nil]$, with $W_y := W$; and $y_0$ meets
+$Z_{g, x} \circ v_0$ in $x \circ g$, and $Z_{u_t, x} \circ v_0$ in $x
+\circ u_t$, which $\foc$ accepts. The literal-free parts $\zs$, $h
+[\nil]$ and $l [\nil]$ of the generators and the tests of $A$ are
+multiples of $[\nil]$ with finite weights; so, by
+Lemma~\ref{proofs:lem:one-term-registers}(2), $y_0$ is a test of the
+\tgt\ type $B$ of that lemma, and $z$ is a test of $D$.
 
 The series $x_1 := [\sy a^-(y)]$ has $l = 0$ and $W = W_c = 1$; it meets
 $g$ in $[\sy e]$ and $u_t$ in $(h + 1) [\nil]$, which $\foc$ accepts, so
@@ -5563,8 +5393,8 @@ $\Lambda(\Gamma_c) = \lambda_c$. By Lemma~\ref{proofs:lem:wires},
   \qquad \tfrac12 < \tfrac12 (1 + \lambda_c) \le \tfrac34,
 \end{leftdisplay}
 which $\foc$ rejects. If $\sigma'$ were a uniform point, $\foc$ would
-accept this scalar, as in the twisted register. So $\sigma'$ is not one,
-and neither is $\sigma$. \qed
+accept this scalar, as $z$ is a test of $D$ and $g_*$ a point of $D$. So
+$\sigma'$ is not one, and neither is $\sigma$. \qed
 
 \paragraph{Proof of Lemma~\ref{proofs:lem:symmetries}.}
 Write $\bar s$ for the mirror image of a series $s$, with the signs of its
@@ -5598,9 +5428,7 @@ outcome of a test and a point, it sends polars to polars, so it maps the
 points and the tests of $D$ in the first interpretation onto those in the
 second (Lemma~\ref{lem:polars}). A series $\sigma$ on the interface of
 $D^* \tm D$ is a point of its type exactly when it sends the points of $D$
-to points of $D$ (Theorem~\ref{thm:interval-formulas}(2) and
-Theorem~\ref{thm:intervals}(4), as in the proof of
-Lemma~\ref{proofs:lem:shifted}); as $\tau(\sigma \circ g) = \tau(\sigma)
+to points of $D$ (Lemma~\ref{proofs:lem:shifted}(1)); as $\tau(\sigma \circ g) = \tau(\sigma)
 \circ \tau(g)$, $\sigma$ is one in the first interpretation exactly when
 $\sigma^{(12)}$ is one in the second. Every interpretation is of the
 second kind, for $A$ the type $(A')^\sharp$ of the type $A'$ of $\alpha$
@@ -5704,9 +5532,8 @@ a multiple of a full configuration $E'$ that lies below $o$, has the
 weight $\ell(E') \le o(E') = 0$ on it, so $\ell = \zs$; and $o$ has the
 weight $0$ on the full configuration $E_0$, so the $s_k$ have the weight
 $0$ on $E_0$, and $\foc$ accepts $\sum_k \theta^k s_k$, by the choice of
-$\theta$. So $\theta \pi$ sends each sum $g$ to a point of $D$, and by
-transfer, as in the proof of Lemma~\ref{proofs:lem:shifted}, it is a point
-of $D^* \tm D$.
+$\theta$. So $\theta \pi$ sends each sum $g$ to a point of $D$, and it is a
+point of $D^* \tm D$, by Lemma~\ref{proofs:lem:shifted}(1).
 
 For the last claim, let $\theta$ be a scale factor, and $s_1, s_2, \dots$
 scalars with the weight $0$ on $E_0$ such that $\foc$ accepts $s :=
@@ -8110,7 +7937,7 @@ M K M' K'$ and the weights $x(F) \, y(G)$, which add up to $1$. So $h$
 meets the sum in $M K M' K' + \rec(M) + \rec(K) + \rec(M') + \rec(K') =
 a_{M K M' K'}$, and it is a test of $D$. With $M = M' = K = K' =
 \emptyconf$, the sum $g_0$ meets $h$ in $\emptyconf$, so, by
-Lemma~\ref{proofs:lem:shifted}, $\pi + c$ is a point only if $\Frec$
+Lemma~\ref{proofs:lem:shifted}(2), $\pi + c$ is a point only if $\Frec$
 accepts $\emptyconf + c$, which forces $c = \zs$, as in the proof of
 Theorem~\ref{proofs:thm:rec-wire}. By Lemma~\ref{lem:stars}, $\lambda \pi$
 sends $g_0$ to $\lambda g_0$, read on $\sy o_1, \dots, \sy o_4$, which $h$
@@ -8173,22 +8000,13 @@ have an instance of $Q$; by~(1), $(x + Q E)_{\{\sy a\}} = E \, L_x +
 \rec(L_x)$. With the signs exchanged, the same holds for a point of
 $A^{[\mathcal Q]}$ and $Q^- E$. \qed
 
-\paragraph{Proof of Lemma~\ref{proofs:lem:rec-blocks}.} For a leaf $i$,
-let $V_i$ be the generators of its points if $i$ is generated, and all its
-points if it is polar, so that its points form $\cl(V_i)$. For a set $b$
-of leaves, let $V_b$ be the predicate of the sums $\sum_{i \in b} v^i$
-with $v^i$ in $V_i$; by stability (Proposition~\ref{prop:lattice}(1)), the
-points of $T_b$ form $\cl(V_b)$, on the interface $R_b$ of the leaves of
-$b$. Two facts at one leaf $i$ replace the computation $(*)$ of
-Appendix~\ref{proofs:app-slack}:
-\begin{enumerate}
-\item[(L1)] for a record-free $M$ without literals, $\mu^i M + \aux^i +
-  \rec(M)$ is a test of $i$;
-\item[(L2)] for $v$ in $V_i$ and a configuration $E$ without literals at
-  $i$, with variables apart from $\mu^i$, executing $i$ in $v + \mu^i E +
-  \aux^i$ gives $E \, M_v + \rec(M_v)$, for a record-free $M_v$ that
-  depends on $v$ alone.
-\end{enumerate}
+\paragraph{Proof of Lemma~\ref{proofs:lem:rec-blocks}.} Parts (1) and~(2)
+are the case of Lemma~\ref{lem:leaf-part-blocks} with \tgt\ types, which
+are \intv\ types, the record map $\rec$ on the record-free configurations
+without literals (Theorem~\ref{observation:thm-rec}(1)), and, as $V_i$,
+the generators of the points of $i$ if $i$ is generated and all its points
+if it is polar, so that the points of $i$ form $\cl(V_i)$. It remains to
+check (L1) and~(L2) at each leaf $i$, where $M$ and $M_v$ are record-free.
 At a polar leaf, $\mu^i$ is a shape $Q$ of the atom, relabelled to $i$
 with the sign of the tests of $i$, and $v$ is a test of $A[\mathcal Q]$ or
 a point of $A^{[\mathcal Q]}$, as the atom is the one or the other; for
@@ -8224,62 +8042,7 @@ for a configuration $M'$, meets each generator $v$ of the points of $i$ in
 $M' M + \rec(M) + \rec(M') = a_{M' M}$, so it lies in the polar of the
 generators, the predicate of the tests of $i$.
 
-Executing the leaves of a block $b$ one after another, (L2), staging and
-independent parts (Lemma~\ref{interfaces:rules}) give $(**)$: for $v^i$
-in $V_i$ and a configuration $E$ without literals at the leaves of $b$,
-executing these leaves in $\sum_{i \in b} v^i + (\prod_{i \in b} \mu^i)
-E + \sum_{i \in b} \aux^i$ gives $E \, M_V + \rec(M_V)$, where $M_V :=
-\prod_{i \in b} M_{v^i}$, as $\rec$ is a monoid map.
 
-We prove (1) and~(2) by induction on $F$, as in the proof of
-Lemma~\ref{lem:closed-block-tests}, with $(**)$ in place of $(*)$. For
-\tgt\ types $G = (R, U_G, X_G)$ and $H = (S, U_H, X_H)$, $G \tp H$ has the
-points $\cl(U_G + U_H)$ and as tests the maps $G \to H^*$
-(Definition~\ref{def:tensors}), which, by staging, form $\pol(U_G + U_H)$,
-as $X_H = \pol(U_H)$ and $X_G = \pol(U_G)$; dually, $G \tm H$ has the
-points $\pol(X_G + X_H)$ and the tests $\cl(X_G + X_H)$. For a leaf, (1)
-is~(L1), and~(2) is clear.
-
-Let $F = G \tm H$. Its blocks are those of $G$ and those of $H$, so by~(1)
-for $G$ and $H$ the sum of the $\theta^b$ is a test of $G$ plus a test of
-$H$, a test of $F$. For~(2), let $b$ be a block of $G$, say. As $u$
-satisfies $\pol(X_G + X_H)$ and $\pol(X_G) = U_G$, executing the leaves of
-$H$ in $u$ and a test of $H$ gives a point of $G$, by staging. With the
-sum of the $\theta^{b'}$ of the blocks of $H$, a test of $H$ by~(1), this
-and~(2) for $G$ give~(2) for $F$.
-
-Let $F = G \tp H$, with the root blocks $b_G$ and $b_H$; the root block of
-$F$ is $b_G \cup b_H$, with a shift $M$, and its other blocks are those of
-$G$ and of $H$. For~(1), let $u^G$ be a point of $G$. By staging,
-executing the leaves of $G$ in $u^G + \sum_b \theta^b$ executes first
-those outside $b_G$, which gives a point $r$ of $T_{b_G}$, by~(2) for $G$,
-and then those of $b_G$, in $r$ and the morphism $\psi$ formed by
-$\theta^{b_G \cup b_H}$ and the $\theta^{b'}$ of the blocks of $H$ other
-than $b_H$. By~$(**)$, with $E := (\prod_{i \in b_H} \mu^i) M$, $\psi$
-sends each sum in $V_{b_G}$ to the sum of the $\theta^{b'}$ of the blocks
-of $H$, with the shift $M M_V$ at $b_H$, a test of $H$ by~(1) for $H$. The
-tests of $H$ form a closed predicate, so by transfer
-(Lemma~\ref{lem:transfer}) $\psi$ sends $r$ to a test of $H$. So $\sum_b
-\theta^b$ meets each $u^G + u^H$ in an accepted scalar, and lies in
-$\pol(U_G + U_H)$, the tests of $F$.
-
-For~(2), fix a block $b$, and let $h$ be the morphism from the interface
-of $F$ to $R_b$ that executes the leaves outside $b$ against the other
-$\theta^{b'}$. The points of $F$ form $\cl(U_G + U_H)$, so by transfer it
-suffices that $h$ sends each $u^G + u^H$ into the closed predicate
-$\cl(V_b)$. If $b$ is the root block, independent parts give $h \circ (u^G
-+ u^H) = r^G + r^H$, where $r^G$ and $r^H$ satisfy $\cl(V_{b_G})$ and
-$\cl(V_{b_H})$, by~(2) for $G$ and $H$; and $\cl(V_{b_G}) + \cl(V_{b_H})
-\le \cl(V_{b_G} + V_{b_H}) = \cl(V_b)$, by stability. Otherwise $b$ is a
-block of $G$, say. Executing first the leaves of $H$ outside $b_H$ gives a
-point $r^H$ that satisfies $\cl(V_{b_H})$, by~(2) for $H$. The rest is a
-morphism $\Psi$ formed by $u^G$, the $\theta^{b'}$ of the blocks of $G$
-other than $b$ and $b_G$, and $\theta^{b_G \cup b_H}$. By~$(**)$, with $E
-:= (\prod_{i \in b_G} \mu^i) M$, and staging, $\Psi$ sends each sum in
-$V_{b_H}$ to the result of executing the leaves of $G$ outside $b$ in
-$u^G$ and the $\theta^{b'}$ of the blocks of $G$ other than $b$, with the
-shift $M M_V$ at $b_G$, which satisfies $\cl(V_b)$ by~(2) for $G$. By
-transfer, $\Psi$ sends $r^H$ into $\cl(V_b)$ too.
 
 For the last sentence, fix a focus, \tgt\ types of the atoms and a
 switching $s$ of $F$, with the blocks $b_1, \dots, b_k$, and let $T_s :=
@@ -9063,10 +8826,10 @@ $\operatorname{Stab}(\Frec) = \eqto{\zs}$, and
 Propositions~\ref{prop:units} and~\ref{observation:units}(1) give $\unitp =
 (I, \eqto{\zs}, \Frec)$, which is $\cunitp$, and $\unitm = (I, \Frec,
 \eqto{\zs})$. On $I$, a test $t$ passes a point $s$ when $\Frec$ accepts
-$s + t$. The units are \tgt\ types, and, for \tgt\ types, the tensor and
-the par of \intv\ types are those of the proof of
-Lemma~\ref{proofs:lem:rec-blocks}: $G \tp H$ has the points $\cl(U_G +
-U_H)$ and the tests $\pol(U_G + U_H)$, and $G \tm H = (G^* \tp H^*)^*$. As
+$s + t$. The units are \tgt\ types, and, for \tgt\ types $G$ and $H$, the
+\intv\ tensor $G \tp H$ has the points $\cl(U_G + U_H)$ and as tests the
+maps $G \to H^*$, which form $\pol(U_G + U_H)$ by staging, as $X_G =
+\pol(U_G)$ and $X_H = \pol(U_H)$; and $G \tm H = (G^* \tp H^*)^*$. As
 $\Frec$ absorbs only $\zs$ and accepts $\emptyconf \ne \zs$, no scalar
 satisfies $\pol(\Frec + \Frec)$ (Proposition~\ref{observation:units}(4)).
 So $\unitm \tp \unitm$ has no test and all scalars as points, and $\unitp
