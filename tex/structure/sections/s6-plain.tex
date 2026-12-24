@@ -1,2 +1,613 @@
 % Part C writes this file.
+% ===========================================================================
 \section{Plain staging under the two completions}\label{sec:plain}\label{sec:loss}
+% ===========================================================================
+
+What does a first stage lose when it hands on only its plain residuals?
+The residual programme $X_A$ keeps labels, the requirement and groups
+(Section~\ref{sec:calculus}), and with them staging is exact beside every
+context free of $A$ (Theorem~\ref{thm:staging}). Eng and Seiller keep less.
+They execute a plain programme $P$ on $A$ and feed back the plain programme
+$r(P^\gamma_A)$, with one clause for each class, carrying the plain
+residual of the class (Definition~\ref{def:forget}).
+
+The smallest example is one literal beside its partner, $P = [\sy c^+]$
+and the rest $[\sy c^-]$, executed on $\{\sy c\}$. Under completeness the
+first stage has no class, since $\sy c^+$ must be linked and has no partner
+in $P$, and the class $[\sy c^-] \lk{\sy c} [\sy c^+]$ of the execution at
+once is lost (Example~\ref{ex:stranding}). Under structural maximality
+nothing in $P$ requires $\sy c^+$: the first stage keeps the class
+$[\sy c^+]$, and the staged execution and the execution at once both have
+the single class $[\sy c^-] \lk{\sy c} [\sy c^+]$. Yet the execution of $P$
+alone, whose plain residual is $[\sy c^+]$, is not part of the execution of
+$P$ beside its rest, which has only the empty plain residual: whether a
+literal is required depends on the programme around it. Which of the four
+mechanisms of Section~\ref{sec:problem} survive under each completion,
+under which conditions, and what must be remembered to exclude each?
+
+In this section an execution with no superscript is under structural
+maximality; a literal written without argument, such as $\sy c^+$, has the
+argument $\nil$; and $r(X_A) = C_1 + \cdots + C_n$ lists the plain
+residuals of the classes of $X_A$, with $r(X_A) = \zs$ when there is no
+class.
+
+% ---------------------------------------------------------------------------
+\subsection{Plain staging}\label{plain:staging}
+% ---------------------------------------------------------------------------
+
+\begin{definition}[Plain staging]\label{def:staging}
+Fix a completion $\gamma$ (Definition~\ref{def:completion}) and plain
+programmes $P$ and $Q$. \emph{Staging by parts} executes $P$ on a set of
+symbols $A$, and then $Q$ beside the plain residuals on a set $B
+\supseteq A$. Its \emph{staged} and \emph{direct executions} are the plain
+programmes
+\begin{leftdisplay}
+&\St := r\bigl((Q + r(P^\gamma_A))^\gamma_B\bigr), \qquad
+  \Dir := r\bigl((Q + P)^\gamma_B\bigr),
+\end{leftdisplay}
+indexed by the classes of $(Q + r(P^\gamma_A))^\gamma_B$ and of $(Q +
+P)^\gamma_B$, the \emph{staged} and the \emph{direct classes}.
+\emph{Staging by symbols} executes $P$ on $A$ and then $r(P^\gamma_A)$ on
+any set $B$, and compares $r\bigl(r(P^\gamma_A)^\gamma_B\bigr)$ with
+$r(P^\gamma_{A \cup B})$. A staging is \emph{faithful on sets} when its two
+sides have the same plain residuals, $\Res(\St) = \Res(\Dir)$, and
+\emph{faithful on counts} when $\#(\St) = \#(\Dir)$
+(Definition~\ref{def:readings}).
+\end{definition}
+
+Staging by parts is the shape of ES2022's partial pre-execution lemma
+\cite[Lemma~3.17, p.~28]{EngSeiller2022}, and staging by symbols, for
+disjoint sets, that of its confluence theorem \cite[Thm.~3.18,
+p.~29]{EngSeiller2022}. The two bracketings of a triple are the staged
+executions of two stagings by parts with the same direct execution, so
+associativity holds when both stagings are faithful, and fails when exactly
+one is. The note on Eng and Seiller's statements gives a ground triple
+that meets the premise of ES2022's associativity theorem
+\cite[Thm.~5.20, p.~50]{EngSeiller2022} and whose two bracketings have
+different plain residuals \cite{SourcesNote}.
+
+\paragraph{Mechanisms.}
+Section~\ref{sec:problem} showed four ways in which the two sides of a
+staging differ (Table~\ref{tab:mechanisms}). In \emph{competition}, a
+literal of $P$ on $A$ has partners in $P$ and in $Q$, and the first stage
+commits it to those in $P$. In \emph{stranding}, under completeness, its
+only partners lie in $Q$, and the first stage, which requires it, discards
+its list. In \emph{lost eligibility}, under structural maximality, the
+second stage recomputes the requirement from the values of $r(P_A)$, and a
+literal loses its partners on the way: by \emph{consumption}, when they are
+linked inside the first stage; by \emph{drop-out}, when they lie in lists
+that no class of $P_A$ contains; by \emph{instantiation}, when a value is
+no longer complementary to a literal that its expression was complementary
+to. In \emph{witness symmetry}, a class of $P$ has automorphisms that move
+its unlinked occurrences, which its plain residual, with fixed positions,
+forgets.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Mechanism & Structural maximality & Completeness & Example \\
+\midrule
+Competition & loses & loses & \ref{ex:competition} \\
+Lost eligibility & adds & cannot occur & \ref{ex:eligibility} \\
+Stranding & cannot occur & loses & \ref{ex:stranding} \\
+Witness symmetry & counts only & counts only & \ref{ex:symmetry} \\
+\bottomrule
+\end{tabular}
+\caption{The mechanisms under each completion. A mechanism \emph{loses}
+when the direct execution can have a plain residual that the staged one
+lacks, and \emph{adds} in the converse case; \emph{counts only} means that
+the two executions keep the same plain residuals.}
+\label{tab:mechanisms}
+\end{table}
+
+Drop-out needs a list that no accepted interaction contains, such as
+$K := [\sy c^-, \sy c^+, \sy c^+, \sy e^+]$ when $\sy c \in A$ and $K$ is
+the only clause of $P$ with a literal on $\sy c$. Each occurrence on
+$\sy c$ is then required, under either completion, and so linked to one of
+the opposite sign, inside the instances of $K$; but $n \ge 1$ instances
+hold $2n$ occurrences of $\sy c^+$ and $n$ of $\sy c^-$, and disjoint
+links cannot pair them (the maximality supplement
+\cite{MaximalitySupplement}, Lemma ``A stuck list'').
+
+\paragraph{Conditions.}
+Each mechanism is excluded by a condition. The conditions read the first
+stage through representatives: for each class $\kappa$ of
+$\Int^\gamma_A(P)$, a representative $\delta_\kappa$ in a skeletal
+presentation of $P^\gamma_A$ (Definition~\ref{def:execution}), a principal
+unifier $\theta_\kappa$ of its equations, and the clause $r_\kappa :=
+r(\delta_\kappa)$ of $r(P^\gamma_A)$. The positions of $r_\kappa$ are the
+unlinked occurrences of $\delta_\kappa$; at such an occurrence $o$, with
+expression $e_o$, $r_\kappa$ keeps the value $e_o[\theta_\kappa]$ and
+forgets $e_o$. We write $\ell \dual P$ when the literal $\ell$ has a
+partner in $P$, and $\lit_A(P)$ for the literals of $P$ whose symbol lies
+in $A$.
+
+\begin{definition}[Conditions on a staging]\label{def:conditions}
+Let $A \subseteq B$, and fix a completion $\gamma$.
+\begin{description}
+\item[\cond{separated}] For every $\ell \in \lit_A(P)$, not both $\ell
+  \dual P$ and $\ell \dual Q$.
+\item[\cond{keeps partners}] For every class $\kappa$ of
+  $\Int^\gamma_A(P)$ and every unlinked occurrence $o$ of $\delta_\kappa$
+  that holds a literal on $B$: if $e_o \dual Q$, then $e_o[\theta_\kappa]
+  \dual Q$.
+\item[\cond{finds partners}] For every $\ell \in \lit_B(Q)$: if $\ell
+  \dual P$ and not $\ell \dual Q$, then $\ell \dual r(P^\gamma_A)$.
+\item[\cond{rigid}] For every class $\kappa$ whose clause $r_\kappa$ has an
+  instance in some interaction of $\Int^\gamma_B(Q + r(P^\gamma_A))$, every
+  automorphism of $\delta_\kappa$ fixes each unlinked occurrence of
+  $\delta_\kappa$.
+\item[\cond{private}] $\lit_A(Q)$ is empty: the symbols $A$ are
+  \emph{private} to $P$.
+\end{description}
+\end{definition}
+
+\cond{separated} excludes competition, and \cond{rigid} witness symmetry.
+\cond{keeps partners} excludes a value that loses, by instantiation, a
+partner that its expression had in $Q$, and \cond{finds partners} a
+literal of $Q$ that loses all its partners in the first stage, by
+consumption, drop-out or instantiation. \cond{private} excludes competition
+and stranding, which both need a literal of $P$ on $A$ with a partner in
+$Q$, and it implies \cond{separated}, since a partner of a literal on $A$ is
+a literal on $A$. Privacy is a condition on how the programme is split, not
+information that the first stage keeps. No condition assumes that an
+execution is finite.
+
+% ---------------------------------------------------------------------------
+\subsection{Under completeness}\label{plain:completeness}\label{sec:closure}
+% ---------------------------------------------------------------------------
+
+Which mechanisms survive under completeness? Its requirement
+(Definition~\ref{def:completion}) depends only on symbols, and execution
+does not change the symbol of a literal. So a value is required in the
+second stage exactly when the expression it comes from is required at
+once, and lost eligibility cannot occur. Of a programme, acceptance reads
+the labels only through the requirement, and under completeness they
+decide nothing.
+
+\begin{lemma}[What acceptance reads]\label{plain:values-decide}
+Let $\Gamma$ be an interaction over a programme $Z$, $B$ a set of symbols
+and $\selr$ a requirement.
+\begin{enumerate}
+\item If $\Gamma$ is solvable, it is admissible on $B$ exactly when every
+  link joins two occurrences whose values are literals with one symbol in
+  $B$ and opposite signs. So $\Gamma$ is accepted on $B$ relative to
+  $\selr$ exactly when it is connected and solvable, its links join such
+  values, and every occurrence whose label is a literal of $\selr$ with
+  its symbol in $B$ is linked: labels act only through the requirement.
+\item Let $Z'$ be a programme with the same groupoid, the same values and
+  the same action on positions as $Z$, and $\selr'$ a requirement. Then
+  $\Gamma$ is an interaction over $Z'$, with the same isomorphisms and the
+  same plain residual. If every unlinked occurrence of $\Gamma$ whose label
+  in $Z'$ is a literal of $\selr'$ on $B$ has its label in $Z$ in $\selr$,
+  and $\Gamma$ is accepted on $B$ over $Z$ relative to $\selr$, then it is
+  accepted on $B$ over $Z'$ relative to $\selr'$.
+\item A literal complementary to a value is complementary to its label; so
+  the values of labelled expressions require only literals that their
+  labels require.
+\item \emph{Values decide under completeness:} an occurrence is required
+  on $B$ exactly when its value is a literal on $B$. So let $Z'$ be as
+  in~(2), and $W$ a programme. Then $\Int^{\cp}_B(Z + W)$ and
+  $\Int^{\cp}_B(Z' + W)$ have the same objects and the same isomorphisms,
+  and each object has in both the same plain residual; the same weight and
+  degree, if $Z$ and $Z'$ have the same weights and degrees; and the same
+  residual, up to variants, if the labels of $Z$ and $Z'$ agree at each
+  position whose value is not a literal on $B$. In particular:
+  \begin{enumerate}
+  \item if $Z$ is given by a skeletal presentation with trivial groups,
+    then $\Int^{\cp}_B(Z + W)$ and $\Int^{\cp}_B(r(Z) + W)$ have the same
+    objects, isomorphisms and plain residuals;
+  \item if the values of $Z$ are literals, and $Z^{\mathrm{v}}$ is $Z$
+    with each labelled list replaced by the list of its values, labelled
+    by itself, and what these values require added to its requirement,
+    then $(Z + W)^{\cp}_{\Sym}$ and $(Z^{\mathrm{v}} + W)^{\cp}_{\Sym}$
+    have the same accepted interactions, with the same isomorphisms,
+    residuals, weights and degrees.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+A value is an instance of its label, so the two have one sign and one
+symbol, and complementarity descends from instances
+(Fact~\ref{fact:descent}); so admissibility, for solvable interactions,
+reads only the values, and the labels act only through the requirement.
+Under completeness the requirement reads only symbols, which values and
+labels share. The proof is in Appendix~\ref{plain:app-completeness}.
+
+Two operations carry plain residuals between the two sides of a staging by
+parts. \emph{Expansion} (Definition~\ref{def:expansion}) replaces each
+instance of a clause $r_\kappa$ by a copy of $\delta_\kappa$ and attaches
+each link at a position of $r_\kappa$ to the unlinked occurrence of the
+copy that the position comes from. \emph{Collapse} goes back: it replaces
+each \emph{block} of a direct interaction, a connected component of its
+instances of clauses of $P$ under its links on $A$, by one instance of the
+plain residual of its class (Figure~\ref{fig:expansion}).
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+\node[ts star=2, anchor=west] (p) at (0,0) {$\sy e^-$\nodepart{two}$\sy d$};
+\node[ts star, right=of p] (x) {$\sy e^+$};
+\draw[ts link] (p.one north) to[bend left=45]
+  node[ts colour, above] {$\sy e$} (x.north);
+\node[ts note, anchor=north] at ($(p.south)!0.5!(x.south)+(0,-3mm)$)
+  {staged};
+\coordinate (mid) at ($(x.east)+(15mm,0)$);
+\node[ts star=2, anchor=west] (q) at ($(mid)+(15mm,0)$)
+  {$\sy e^-$\nodepart{two}$\sy d$};
+\node[ts star=2, right=of q] (k1) {$\sy b^+$\nodepart{two}$\sy e^+$};
+\node[ts star, right=of k1] (k2) {$\sy b^-$};
+\draw[ts link] (q.one north) to[bend left=35]
+  node[ts colour, above] {$\sy e$} (k1.two north);
+\draw[ts link] (k1.one south) to[bend right=45]
+  node[ts colour, below] {$\sy b$} (k2.south);
+\node[ts block, fit=(k1)(k2)] (blk) {};
+\node[ts note, anchor=north] at ($(q.south)+(0,-3mm)$)
+  {direct};
+\node[ts note, anchor=south west] at (blk.north east) {block};
+\draw[ts arrow] ($(mid)+(-9mm,1.4mm)$) --
+  node[ts colour, above] {$\Expand$} ($(mid)+(9mm,1.4mm)$);
+\draw[ts arrow] ($(mid)+(9mm,-1.4mm)$) --
+  node[ts colour, below] {$\Collapse$} ($(mid)+(-9mm,-1.4mm)$);
+\end{tikzpicture}
+\caption{Expansion and collapse for $P = [\sy b^+, \sy e^+] + [\sy b^-]$
+and $Q = [\sy e^-, \sy d]$, under completeness first on $\{\sy b\}$ and
+then on all symbols; structural maximality on all symbols gives the same
+classes. The first stage has one class,
+$\delta_\kappa = [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-]$, with
+$r_\kappa = [\sy e^+]$. Expansion replaces the instance of $[\sy e^+]$ by a
+copy of $\delta_\kappa$ and attaches the $\sy e$-link at the unlinked
+occurrence $\sy e^+$ of the copy; collapse replaces the block by the plain
+residual of its class. Both interactions have the plain residual
+$[\sy d]$, and $\St = \Dir = [\sy d]$.}
+\label{fig:expansion}
+\end{figure}
+
+\paragraph{Plain modules.}\label{plain:representations}
+A plain module $P$ with private symbols $H$ is executed against plain
+contexts, which have no literal on $H$ (Definition~\ref{def:contexts}).
+Can the plain programme $r(P^{\cp}_H)$ stand in for it? A clause of a plain
+programme weighs $1$, so a class weighs the inverse of the order of its
+group, and the \emph{weight} of an execution over a plain residual $C$ is
+the sum, in $[0, \infty]$, of the weights of its classes with plain
+residual $C$, whatever their degrees.
+
+Which stagings are faithful under completeness, on sets and on counts?
+
+\begin{theorem}[Plain staging under completeness]\label{thm:closure}
+Let $P$ and $Q$ be plain programmes and $A$ and $B$ sets of symbols, every
+execution being under completeness.
+\begin{enumerate}
+\item \emph{By symbols, for every $P$, $A$ and $B$:}
+  $\Res\bigl(r(r(P^{\cp}_A)^{\cp}_B)\bigr) =
+  \Res\bigl(r(P^{\cp}_{A \cup B})\bigr)$.
+\item \emph{By parts, if $A \subseteq B$:} every staged class has a direct
+  class with the same plain residual, so $\Res(\St) \subseteq \Res(\Dir)$.
+  If no literal of $P$ on $A$ has a partner in $Q$, in particular under
+  \cond{private}, then $\Res(\St) = \Res(\Dir)$.
+\item \emph{Counting under completeness.} Let $A \subseteq B$, and assume
+  \cond{private}. Expansion maps the staged classes onto the direct
+  classes, keeping plain residuals, and each direct class is the image of
+  finitely many staged classes; so $\St$ has finitely many classes exactly
+  when $\Dir$ has, and exactly one exactly when $\Dir$ has. If
+  \cond{rigid} holds, expansion is a bijection on classes and
+  $\#(\St) = \#(\Dir)$. \cond{rigid} holds when $P^{\cp}_A$ has finitely
+  many classes, and when $\St$ or $\Dir$ has, every interaction in
+  $\Int^{\cp}_B(Q + P)$ being then a tree. By symbols,
+  $\#\bigl(r(r(P^{\cp}_A)^{\cp}_B)\bigr) =
+  \#\bigl(r(P^{\cp}_{A \cup B})\bigr)$ if, for every class $\kappa$ of
+  $P^{\cp}_A$ whose clause $r_\kappa$ has an instance in some interaction
+  of $\Int^{\cp}_B(r(P^{\cp}_A))$, every automorphism of $\delta_\kappa$
+  fixes each unlinked occurrence of $\delta_\kappa$.
+\item \emph{Execution on the private symbols composes.} Let $P$ be a plain
+  module with private symbols $H$, and $R := r(P^{\cp}_H)$. No literal of
+  $R$ has its symbol in $H$, and for every plain context $T$, (2) and~(3)
+  hold with $Q := T$, $A := H$ and $B := \Sym$. If \cond{rigid} holds for
+  this staging, then $(R + T)^{\cp}_{\Sym}$ and $(P + T)^{\cp}_{\Sym}$
+  have the same weight over each plain residual.
+\end{enumerate}
+No finiteness is assumed in~(1), (2) and~(4).
+\end{theorem}
+% status: partly Lean: (1); (2) under private, and its inclusion; (3); at
+% main 8438f77d: Staging.sameResolvents_twoStages_closed,
+% Staging.sameResolvents_closed, Staging.exists_variant_direct_closed,
+% Staging.sameCounts_closed, Staging.sameCounts_twoStages_closed,
+% Staging.RigidSecondStage, Staging.expandClosed_surjective,
+% Staging.exists_list_of_expandClosed_eq, Staging.finiteClasses_iff_closed,
+% Staging.oneClass_iff_closed, Staging.isTree_of_finiteClasses_closed,
+% Staging.bijective_of_finiteClasses_closed,
+% Staging.sameCounts_closed_of_finiteClasses; by hand: (2) when no literal
+% of P on A has a partner in Q, and (4), proof in the paper
+
+The proof (Appendix~\ref{plain:app-completeness}) moves plain residuals
+both ways. Expansion keeps acceptance with no hypothesis: the links still
+join complementary expressions, since complementarity descends from
+instances; the copies are solved first (Fact~\ref{fact:staged-unification}),
+so the expansion is solvable, with the plain residual of the staged
+interaction; and completeness reads only symbols. Collapse needs each block
+to be accepted by the first stage, that is, its literals on $A$ to be
+linked inside it, which holds when they have no partner in $Q$. Part~(1)
+is the case $Q = \zs$, as no plain residual of the first stage has a
+literal on $A$. For~(3), Lemma~\ref{plain:values-decide}(4) makes the
+staged interactions the interactions over the residual programme with its
+groups forgotten, and Theorem~\ref{thm:forgetting}(2) says that the staged
+classes over one direct class are the classes of the reattachments of one
+of them, which \cond{rigid} makes trivial. Finiteness makes every accepted
+interaction a tree (Fact~\ref{fact:covers}), and a tree over a plain
+programme has no automorphism but the identity (Lemma~\ref{lem:rigidity}).
+
+For the weights in~(4), \cond{rigid} makes trivial the group of every class
+used beside $T$ that has an unlinked occurrence: an automorphism that fixes
+an occurrence fixes its instance, and then, by connectedness, every
+instance. There remain the \emph{closed} classes of $P^{\cp}_H$, with no
+unlinked occurrence, which weigh $1$ as clauses $\emptyconf$ of $R$ and the
+inverse of the order of their groups as direct classes. When one of these
+groups is not trivial, the class has a cycle, its covers give infinitely
+many closed classes, and both weights over $\emptyconf$ are infinite. For
+$P := [\sy h^+, \sy h^-]$ with $H = \{\sy h\}$, the cycles of $k$ instances
+weigh $1/k$ and their clauses $\emptyconf$ weigh $1$ each, and both sums
+are infinite.
+
+No hypothesis can be dropped. Without the hypothesis of~(2), competition
+and stranding make its two sides differ on sets
+(Examples~\ref{ex:competition} and~\ref{ex:stranding}): under
+completeness, a plain residual that staging by parts loses needs a literal
+of $P$ on $A$ with a partner in $Q$, which is competition when that literal
+also has a partner in $P$, and stranding otherwise. That hypothesis is the
+premise of the staging law by parts of Maestracci's thesis
+\cite[p.~143]{Maestracci2025}, whose saturation is our completeness
+\cite[p.~126 and Def.~431, p.~128]{Maestracci2025}. Without the rigidity
+of~(3), witness symmetry makes the counts differ, by parts
+(Example~\ref{ex:symmetry}) and by symbols \cite{SourcesNote}; Lean proves
+these failures under completeness.
+% status: by hand, proof in the paper
+
+Under completeness, then, the requirement is never lost, and plain
+residuals need no labels: staging by symbols gives the right plain
+residuals for every programme, staging by parts needs only that the rest
+offer no partner to the literals executed first, and counts need a
+condition on automorphisms, which the groups of the residual programme make
+unnecessary. By~(4), no interaction over $R$ and a plain context has a
+link on a private symbol, and the plain residuals of the execution on the
+private symbols stand in for the module, on sets, and on counts and weights
+under rigidity. Which plain programmes can stand in for a module, and what
+they must contain under structural maximality, is the subject of the
+record \cite{StructureRecord}, Chapter ``Plain representations and their
+limits''. Under structural maximality the requirement itself changes with
+the first stage.
+
+% ---------------------------------------------------------------------------
+\subsection{Under structural maximality}\label{plain:maximality}%
+\label{sec:the-conditions}\label{sec:sources}\label{sec:maximality}%
+\label{sec:not-functor}
+% ---------------------------------------------------------------------------
+
+Under structural maximality a literal is required when it lies in the
+requirement, for a plain programme the one that its own expressions
+present, and the second stage recomputes this from the values of $r(P_A)$.
+Privacy no longer suffices. Take the instantiation of
+Example~\ref{ex:eligibility}, $P = [\sy c^-(x), \sy e^+(x)] + [\sy
+c^+(\sy a)]$ and $Q = [\sy e^-(\sy b)] + [\sy d]$, with the first stage on
+$\{\sy c\}$, which is private to $P$, and the second on $\{\sy c, \sy
+e\}$: then $r(P_{\sy c}) = [\sy e^+(\sy a)]$, and
+$\St = [\sy e^+(\sy a)] + [\sy e^-(\sy b)] + [\sy d]$ while
+$\Dir = [\sy d]$, since at once the first list of $P$ would need
+$x = \sy a$ and $x = \sy b$. Is structural maximality the semantics of Eng
+and Seiller, what does it compose, and what must a plain first stage
+satisfy?
+% status: by hand, proof in the paper
+
+\par\medskip\noindent\textit{Background: saturation.}\enspace%
+\label{sources:saturation}
+Eng and Seiller's stellar resolution, which our calculus reformulates,
+keeps the interactions that cannot be enlarged. In comparisons, a
+constellation is a plain programme, a star a clause, a ray an expression, a
+coloured ray a literal and an uncoloured one a term, a colour a signed
+symbol, a diagram an interaction, correctness solvability, and an
+actualisation a plain residual; quotations keep their own notation. Eng's
+thesis builds ray-injectivity, our disjoint links, into its diagrams
+\cite[\S49.16, p.~236]{Eng2023}, and counts classes
+\cite[\S\S69.3--69.4]{Eng2023}. ES2022 orders its diagrams:
+``$\delta \sqsubseteq \delta'$ if there exists an isomorphism $\varphi$
+from a graph $H \subseteq G_{\delta'}$ to $G_\delta$ such that $\delta =
+\delta' \circ \varphi$. A maximal $A$-diagram w.r.t.\ $\sqsubseteq$ is
+called saturated'' \cite[Def.~2.19, p.~13]{EngSeiller2022}. Its diagrams
+are nonempty, finite and connected \cite[Def.~2.16]{EngSeiller2022}, and
+so are those that the order compares. In our terms, an interaction
+$\delta'$ over $P$ \emph{extends} $\delta$ when removing some of its
+instances, with the links that meet them, and some of its other links
+gives an interaction isomorphic to $\delta$; the extension is
+\emph{strict} when something is removed. In $[\sy c^+] + [\sy c^-]$ on
+$\{\sy c\}$, the lone instance of $[\sy c^+]$ is extended strictly by
+$[\sy c^+] \lk{\sy c} [\sy c^-]$, which no connected interaction extends
+strictly: only the latter is saturated. ES2022 states its laws of
+composition for this semantics, so they can be read in our terms only once
+saturation is.
+
+\begin{fact}[Structural maximality is maximality]\label{fact:maximality}
+Let $P$ be a plain programme, $A$ a set of symbols and $\delta$ a connected
+interaction over $P$, admissible on $A$. Then $\delta$ is complete on $A$
+relative to $\Req(P)$ exactly when no connected interaction over $P$,
+admissible on $A$, extends $\delta$ strictly.
+\end{fact}
+% status: Lean Interaction.complete_maximal_iff,
+% ES2022.Diagram.saturated_iff_complete,
+% ES2022.Diagram.saturated_iff_not_strictlyExtends, at main 8438f77d
+
+By connectedness, a strict extension has a new link at an occurrence of
+$\delta$, unlinked in $\delta$ since links are disjoint, whose literal lies
+on $A$ and has a partner in $P$ at the other end; so $\delta$ is not
+complete. Conversely, a required unlinked occurrence can be linked to a new
+instance of a clause that holds a partner. Both directions need
+connectedness (Appendix~\ref{plain:app-maximality}). So, within the scope
+that our calculus expresses, ES2022's execution on a selection of colours
+closed under the exchange of signs is the execution under structural
+maximality on the underlying symbols, read through its plain residuals;
+the note on Eng and Seiller's statements gives the correspondence with
+ES2022's definitions, class by class \cite{SourcesNote}.
+
+The order ignores solvability, hence \emph{structurally} maximal. In
+\begin{leftdisplay}
+P := [\sy a^+(x), \sy b^+(x)] + [\sy a^-(\sy c)] + [\sy b^-(\sy d)],
+\end{leftdisplay}
+on $\{\sy a, \sy b\}$, no solvable interaction extends
+$[\sy a^+(x), \sy b^+(x)] \lk{\sy a} [\sy a^-(\sy c)]$, since linking
+$\sy b^+(x)$ to $\sy b^-(\sy d)$ needs $x \mapsto \sy c$ and
+$x \mapsto \sy d$; yet it is not structurally maximal, as
+$\sy b^+(x) \dual \sy b^-(\sy d)$. The requirement is decided on the
+clauses of the programme, independently of solvability; this is the
+source of instantiation.
+
+\paragraph{Not a functor.}
+Is execution under structural maximality functorial in the programme? It
+executes each programme relative to its own requirement,
+$X_A \simeq \Pol_{A, \Req(X)}(X)$
+(Theorem~\ref{thm:representation}(3)), and the requirement grows with the
+programme. Let $\Progsub$ be the category whose objects are the programmes
+and whose morphisms $X \to Y$ are the inclusions of $X$ in $Y$ as a full
+subgroupoid with no morphism to the rest of $Y$, with $p$, the weights and
+the degrees restricted, and $\Req(X) \subseteq \Req(Y)$. Up to isomorphism
+these are the inclusions $X \to X + W$.
+
+\begin{theorem}[Structural maximality is not a functor]\label{thm:not-functor}
+Let $A := \{\sy c\}$, $X := [\sy c^+]$ and $W := [\sy c^-]$, executed under
+structural maximality. There is no map over $\Rc$ from $X_A$ to
+$(X + W)_A$. Hence no functor from $\Progsub$ to groupoids over $\Rc$ and
+their maps, and no pseudo-functor, lax functor or oplax functor, has a
+value equivalent over $\Rc$ to $Y_A$ at every programme $Y$. And
+$Y \mapsto \Res(Y_A)$ is not monotone along $\Progsub$:
+\begin{leftdisplay}
+\Res(X_A) = \{[\sy c^+]\}, \qquad \Res\bigl((X + W)_A\bigr) =
+\{\emptyconf\}.
+\end{leftdisplay}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+\emph{A partner arrives.} Alone, $\sy c^+$ has no partner in $X$, so it is
+not required, and the lone instance of $[\sy c^+]$ is accepted: $X_A$ has
+one class, whose residual has one position. Next to $W$ it is required,
+and the only accepted interaction is $[\sy c^+] \lk{\sy c} [\sy c^-]$:
+$(X + W)_A$ has one class, whose residual is empty. Maps and equivalences
+over $\Rc$ keep, up to isomorphism, the labelled lists over which objects
+lie, so no map over $\Rc$ goes from a groupoid equivalent to $X_A$ to one
+equivalent to $(X + W)_A$; and a functor of any of the four kinds would
+assign one to the inclusion $X \to X + W$.
+\end{proof}
+
+The requirement acts contravariantly: a larger requirement accepts fewer
+interactions, and structural maximality takes the requirement of the
+programme, which grows along $\Progsub$. What remains is a functor into
+partial maps. For $X \to Y$ in $\Progsub$, the interactions over $X$
+accepted on $A$ relative to $\Req(Y)$ form a full subgroupoid
+$D(X, Y) := \Pol_{A, \Req(Y)}(X)$ of $\Pol_{A, \Req(X)}(X)$, as
+$\Req(X) \subseteq \Req(Y)$, and of $\Pol_{A, \Req(Y)}(Y)$; it is the
+domain of a partial map from the first to the second that is the identity
+on it. For $X \to Y \to Z$, an interaction accepted relative to $\Req(Z)$
+is accepted relative to $\Req(Y)$, so $D(X, Y) \cap D(Y, Z) = D(X, Z)$,
+and the partial maps compose (the maximality supplement
+\cite{MaximalitySupplement}, Proposition ``Structural maximality into
+partial maps''). Functoriality returns along the inclusions $X \to X + W$
+with $W$ free of $A$, by the module law (Corollary~\ref{cor:laws}), and for
+a fixed requirement (Lemma~\ref{lem:extension}), which is how
+Section~\ref{sec:polynomial} makes execution polynomial.
+
+\paragraph{Staging by parts.}
+With labels and the requirement, privacy suffices again. For $A \subseteq
+B$ and a plain programme $Q$ with no literal on $A$, which is free of $A$,
+the staging theorem gives $(P_A + Q)_B \simeq (P + Q)_B$, with no other
+hypothesis on $P$ (Theorem~\ref{thm:staging}); the residual programme with
+its groups forgotten has the plain residuals of the direct execution, and
+its counts if $\rigpub{A}{B}$ holds for $P$
+(Theorem~\ref{thm:forgetting}). The law is recovered by changing what
+execution keeps, not by strengthening its hypotheses; ES2022's partial
+pre-execution lemma, which feeds back plain residuals, fails as printed
+\cite{SourcesNote}. Labels and the requirement do not undo competition: for
+$P := [\sy b^+] + [\sy b^-]$ and $Q := [\sy b^-, \sy d]$, both stages on
+$\{\sy b\}$, the direct execution has the class
+$[\sy b^+] \lk{\sy b} [\sy b^-, \sy d]$, with plain residual $[\sy d]$,
+while the first stage has the single class $[\sy b^+] \lk{\sy b} [\sy
+b^-]$, with an empty residual, beside which the $\sy b^-$ of $Q$, still
+required, finds no partner.
+
+When does feeding back plain residuals still work under structural
+maximality? In the rest of this subsection both stages are under
+structural maximality on one set of symbols $A$. With more symbols in the
+second stage, \cond{separated}, \cond{keeps partners} and \cond{finds
+partners} can hold while the plain residuals differ: a literal of $P$ whose
+symbol only the second stage executes may have a partner in $P$ itself,
+which the first stage leaves unlinked (the maximality supplement
+\cite{MaximalitySupplement}, Introduction). The conditions rule out
+competition and consumption, the instantiation of a value, the loss of
+every partner of a literal of the rest, and witness symmetry, and each of
+them can fail while the other three hold and change the result (the
+maximality supplement \cite{MaximalitySupplement}, Proposition
+``Irredundance''). Together they suffice.
+
+\begin{corollary}[Plain staging under structural maximality]%
+\label{cor:surjection}
+Let both stages be under structural maximality on $A$, assume
+\cond{separated}, \cond{keeps partners} and \cond{finds partners}, and let
+$\St(C)$ and $\Dir(C)$ be the staged and the direct classes over a
+configuration $C$. Then:
+\begin{enumerate}
+\item $\Res(\Dir) = \Res(\St)$: the two executions have the same plain
+  residuals;
+\item $|\St(C)| \ge |\Dir(C)|$ for every configuration $C$, as cardinals;
+\item $\#(\Dir) = \#(\St)$ if \cond{rigid} holds. \emph{The finite case:}
+  in particular if $P_A$ or $(Q + P)_A$ has finitely many classes.
+\end{enumerate}
+\end{corollary}
+% status: Lean Staging.sameResolvents_maximal,
+% Staging.exists_surjective_with_maximal,
+% Staging.exists_injective_with_maximal, Staging.exactlyWith_le_maximal,
+% Staging.sameCounts_maximal, Staging.exists_bijective_with_maximal,
+% Staging.sameCounts_maximal_of_finiteClasses,
+% Staging.exists_bijective_with_maximal_of_finiteClasses, at main 8438f77d
+
+\begin{proof}
+Expansion induces a surjection from the staged classes onto the direct
+classes that keeps plain residuals up to variants, and a bijection under
+\cond{rigid} (Theorem~\ref{thm:surjection}, in
+Appendix~\ref{plain:app-maximality}). It restricts to surjections
+$\St(C) \to \Dir(C)$, so $\St(C)$ is nonempty exactly when $\Dir(C)$ is,
+which gives~(1). A surjection $\St(C) \to \Dir(C)$ has a section, chosen
+with the axiom of choice since programmes may be indexed by any set, and
+this gives~(2). The first claim of~(3) is the bijective case, and in the
+finite case \cond{rigid} holds (Proposition~\ref{prop:rig-finite}).
+\end{proof}
+
+Expansion is defined as under completeness. It keeps completeness by
+\cond{keeps partners} at the unlinked occurrences of the copies and by
+\cond{finds partners} at those of the instances of $Q$; onto is collapse
+read backwards, and needs \cond{separated} to make each block an accepted
+interaction over $P$. A collapse depends on a choice of isomorphisms from
+the blocks to the representatives, and two choices that differ by an
+automorphism moving unlinked occurrences can give staged classes that are
+not isomorphic; \cond{rigid} rules this out. The residual programme needs
+no such choice: each block is then an object of the residual programme,
+which keeps its group, and the staging theorem needs no rigidity
+(Theorem~\ref{thm:staging}). Under the three conditions on partners the
+staged execution has finitely many classes exactly when the direct one
+has, since expansion is onto with finite fibres, and when either has,
+expansion is a bijection (the maximality supplement
+\cite{MaximalitySupplement}, Proposition ``Counts, hypothesis by
+hypothesis''); so witness symmetry needs infinitely many classes on both
+sides.
+% status: Lean Staging.finiteClasses_iff_maximal,
+% Staging.bijective_of_finiteClasses_maximal, at main 8438f77d
+
+The maximality supplement \cite{MaximalitySupplement} splits these results
+hypothesis by hypothesis, gives the direction in which plain staging fails
+when a condition does, and treats the ground case, the classification of
+failures by mechanism, and staging by symbols. Under structural
+maximality, then, the requirement must be remembered: plainly, through
+conditions that read the whole of $P$, or through the labels and the
+requirement of the residual programme, which make every condition on $P$
+unnecessary. Plain residuals compose under completeness, beside rests
+that offer no partner to what was executed first; under structural
+maximality, the semantics of Eng and Seiller, they compose only under
+conditions on partners, and on counts under rigidity as well.
