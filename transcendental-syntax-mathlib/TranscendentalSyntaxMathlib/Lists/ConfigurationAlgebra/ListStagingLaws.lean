@@ -9,7 +9,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ListContractionSys
 Paper II (Algebra) at main 0e8f3800: the closing sentences of Corollary 5.9, *The laws of
 staging* (ALG-049), of Theorem 5.14, *Exact conditions* (ALG-053), and of Corollary 5.16,
 *Staging and the module law* (ALG-055), for stellar resolution without labels, the list model
-`listSystem k Symbol Pos` of Proposition 3.11(2) (ALG-023), over a field of characteristic `0`,
+`listSystem k Symbol Pos` of Proposition 3.17(2) (ALG-023), over a field of characteristic `0`,
 with infinitely many positions.
 
 The list model satisfies (C1)–(C4) and (R), and its products are realised (`listSystem_axioms`),

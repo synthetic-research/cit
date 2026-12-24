@@ -171,9 +171,25 @@
    "end_line": 269,
    "section": "2.2",
    "section_title": "Labels and contraction",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: for a labelled configuration given on positions, a pair, Contraction.labelledSystem_pair_iff, the solvable matchings, Contraction.labelledSystem_matching_iff, and Forget(K/M) = Forget(K)/M, Contraction.LabelledConfiguration.map_values_contract, at main 54af3cce",
+   "lean": [
+    {
+     "name": "Contraction.labelledSystem_pair_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabels.lean",
+     "line": 222
+    },
+    {
+     "name": "Contraction.labelledSystem_matching_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabels.lean",
+     "line": 241
+    },
+    {
+     "name": "Contraction.LabelledConfiguration.map_values_contract",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledConfiguration.lean",
+     "line": 521
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
@@ -199,8 +215,8 @@
    "title": "Configuration algebras",
    "label": "def:algebra",
    "file": "sections/s2-configurations.tex",
-   "line": 292,
-   "end_line": 303,
+   "line": 295,
+   "end_line": 306,
    "section": "2.3",
    "section_title": "The algebras",
    "status_class": "none",
@@ -223,8 +239,8 @@
    "title": "Polynomial algebras",
    "label": "prop:polynomial",
    "file": "sections/s2-configurations.tex",
-   "line": 308,
-   "end_line": 316,
+   "line": 311,
+   "end_line": 319,
    "section": "2.3",
    "section_title": "The algebras",
    "status_class": "by hand",
@@ -257,8 +273,8 @@
    "title": "Series and augmentation",
    "label": "def:series",
    "file": "sections/s2-configurations.tex",
-   "line": 328,
-   "end_line": 350,
+   "line": 331,
+   "end_line": 353,
    "section": "2.3",
    "section_title": "The algebras",
    "status_class": "none",
@@ -281,8 +297,8 @@
    "title": "Requirement projections",
    "label": "def:requirement",
    "file": "sections/s2-configurations.tex",
-   "line": 371,
-   "end_line": 387,
+   "line": 374,
+   "end_line": 390,
    "section": "2.4",
    "section_title": "Requirement and projections",
    "status_class": "none",
@@ -305,8 +321,8 @@
    "title": "Projections are homomorphisms",
    "label": "prop:closure",
    "file": "sections/s2-configurations.tex",
-   "line": 406,
-   "end_line": 425,
+   "line": 409,
+   "end_line": 428,
    "section": "2.4",
    "section_title": "Requirement and projections",
    "status_class": "partly Lean",
@@ -921,9 +937,45 @@
    "end_line": 926,
    "section": "3.5",
    "section_title": "Instances",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper; (1) cites [I] Lemma \"Stellar resolution is a contraction system\"",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (2), the system and its axioms with two positions, Contraction.listSystem_axioms, its algebra with infinitely many positions, Contraction.classLinearEquiv with Contraction.PlacedConfiguration.forget_mul and Contraction.PlacedConfiguration.forget_one, and cp_{B,Types} = cp_B, Contraction.forgetLinear_project_univ, at main d7d539f7; (1), the system, Contraction.labelledSystem, and its axioms with two positions, Contraction.labelledSystem_axioms, at main c613a79b; by hand: in (1), that its algebra is the labelled configuration algebra of Definition def:algebra, with D_B and cp_{B,R} on it given by Definition def:contraction, proof in the paper, which cites [I] Lemma \"Stellar resolution is a contraction system\"",
+   "lean": [
+    {
+     "name": "Contraction.listSystem_axioms",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean",
+     "line": 297
+    },
+    {
+     "name": "Contraction.classLinearEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean",
+     "line": 271
+    },
+    {
+     "name": "Contraction.PlacedConfiguration.forget_mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean",
+     "line": 239
+    },
+    {
+     "name": "Contraction.PlacedConfiguration.forget_one",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.forgetLinear_project_univ",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean",
+     "line": 350
+    },
+    {
+     "name": "Contraction.labelledSystem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
+     "line": 70
+    },
+    {
+     "name": "Contraction.labelledSystem_axioms",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
+     "line": 304
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
@@ -954,18 +1006,44 @@
    "title": "Forgetting the labels",
    "label": "prop:forget",
    "file": "sections/s3-contraction.tex",
-   "line": 937,
-   "end_line": 944,
+   "line": 947,
+   "end_line": 954,
    "section": "3.5",
    "section_title": "Instances",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, check L6 of the checks appendix (with freezing)",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: on the algebras of the two systems of Proposition prop:contraction-stellar, with infinitely many positions, Forget is an algebra homomorphism, Contraction.forgetLabels, that commutes with D_B, Contraction.forgetLabels_classContraction, coefficientwise on the series, Contraction.coefficientwise_forgetLabels_classContraction, and the bracket, Contraction.forgetLabels_fusionBracket, from the same on formal combinations, Contraction.mapDomain_values_contraction, at main 54af3cce; by hand: the reading on the labelled configuration algebra of Definition def:algebra, through Proposition prop:contraction-stellar(1), proof in the paper; computed, check L6 of the checks appendix (with freezing)",
+   "lean": [
+    {
+     "name": "Contraction.forgetLabels",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabels.lean",
+     "line": 337
+    },
+    {
+     "name": "Contraction.forgetLabels_classContraction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabels.lean",
+     "line": 359
+    },
+    {
+     "name": "Contraction.coefficientwise_forgetLabels_classContraction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabels.lean",
+     "line": 376
+    },
+    {
+     "name": "Contraction.forgetLabels_fusionBracket",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabels.lean",
+     "line": 389
+    },
+    {
+     "name": "Contraction.mapDomain_values_contraction",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabels.lean",
+     "line": 264
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 948,
-     "end_line": 954
+     "line": 966,
+     "end_line": 972
     }
    ],
    "cites": [
@@ -990,8 +1068,8 @@
    "title": "Relational contraction",
    "label": "ex:contraction-relational",
    "file": "sections/s3-contraction.tex",
-   "line": 986,
-   "end_line": 1043,
+   "line": 1004,
+   "end_line": 1061,
    "section": "3.5",
    "section_title": "Instances",
    "status_class": "none",
@@ -1016,8 +1094,8 @@
    "title": "Commutative unification fails staging",
    "label": "prop:contraction-commutative",
    "file": "sections/s3-contraction.tex",
-   "line": 1101,
-   "end_line": 1120,
+   "line": 1119,
+   "end_line": 1138,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -1064,8 +1142,8 @@
    "title": "No staged contraction on lists under the two-unifier rule (H1--H3)",
    "label": "rem:contraction-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 1152,
-   "end_line": 1205,
+   "line": 1170,
+   "end_line": 1223,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -1113,8 +1191,8 @@
    "title": "Witnessed contraction",
    "label": "def:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 1271,
-   "end_line": 1308,
+   "line": 1289,
+   "end_line": 1326,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -1139,8 +1217,8 @@
    "title": "Witnessed contraction is staged",
    "label": "prop:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 1327,
-   "end_line": 1335,
+   "line": 1345,
+   "end_line": 1353,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1177,8 +1255,8 @@
    "title": "Witnessed contraction averages orientations",
    "label": "prop:contraction-averages",
    "file": "sections/s3-contraction.tex",
-   "line": 1369,
-   "end_line": 1394,
+   "line": 1387,
+   "end_line": 1412,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1214,8 +1292,8 @@
    "title": "Ranked lists and pairs",
    "label": "rem:contraction-ranked",
    "file": "sections/s3-contraction.tex",
-   "line": 1412,
-   "end_line": 1442,
+   "line": 1430,
+   "end_line": 1460,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1242,8 +1320,8 @@
    "title": "Factorisations",
    "label": "def:contraction-factorisations",
    "file": "sections/s3-contraction.tex",
-   "line": 1471,
-   "end_line": 1500,
+   "line": 1489,
+   "end_line": 1518,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -1266,8 +1344,8 @@
    "title": "Factorisation contraction is staged",
    "label": "thm:contraction-factorisations",
    "file": "sections/s3-contraction.tex",
-   "line": 1531,
-   "end_line": 1538,
+   "line": 1549,
+   "end_line": 1556,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1296,8 +1374,8 @@
    "title": "Weights",
    "label": "prop:contraction-factorisation-weights",
    "file": "sections/s3-contraction.tex",
-   "line": 1552,
-   "end_line": 1567,
+   "line": 1570,
+   "end_line": 1585,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1330,8 +1408,8 @@
    "title": "The order alone",
    "label": "prop:contraction-order-only",
    "file": "sections/s3-contraction.tex",
-   "line": 1595,
-   "end_line": 1600,
+   "line": 1613,
+   "end_line": 1618,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1362,8 +1440,8 @@
    "title": "The order alone is not staged",
    "label": "obs:contraction-order-only",
    "file": "sections/s3-contraction.tex",
-   "line": 1611,
-   "end_line": 1619,
+   "line": 1629,
+   "end_line": 1637,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -1386,8 +1464,8 @@
    "title": "Iterated free extensions",
    "label": "prop:contraction-iterated-free",
    "file": "sections/s3-contraction.tex",
-   "line": 1649,
-   "end_line": 1657,
+   "line": 1667,
+   "end_line": 1675,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1422,8 +1500,8 @@
    "title": "One atom",
    "label": "prop:contraction-one-atom",
    "file": "sections/s3-contraction.tex",
-   "line": 1677,
-   "end_line": 1695,
+   "line": 1695,
+   "end_line": 1713,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1452,8 +1530,8 @@
    "title": "Agreement",
    "label": "thm:contraction-agreement",
    "file": "sections/s3-contraction.tex",
-   "line": 1709,
-   "end_line": 1729,
+   "line": 1727,
+   "end_line": 1747,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1496,8 +1574,8 @@
    "title": "Normal complete intersections",
    "label": "cor:contraction-normal-ci",
    "file": "sections/s3-contraction.tex",
-   "line": 1732,
-   "end_line": 1738,
+   "line": 1750,
+   "end_line": 1756,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1533,8 +1611,8 @@
    "title": "Sums of two one-relation monoids over one element",
    "label": "thm:contraction-gluings",
    "file": "sections/s3-contraction.tex",
-   "line": 1773,
-   "end_line": 1805,
+   "line": 1791,
+   "end_line": 1823,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1571,8 +1649,8 @@
    "title": "A complete intersection that is not normal",
    "label": "cor:contraction-not-normal",
    "file": "sections/s3-contraction.tex",
-   "line": 1843,
-   "end_line": 1849,
+   "line": 1861,
+   "end_line": 1867,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1581,8 +1659,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 1852,
-     "end_line": 1862
+     "line": 1870,
+     "end_line": 1880
     }
    ],
    "cites": [
@@ -1604,8 +1682,8 @@
    "title": "Rank two",
    "label": "thm:contraction-rank-two",
    "file": "sections/s3-contraction.tex",
-   "line": 1876,
-   "end_line": 1888,
+   "line": 1894,
+   "end_line": 1906,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1642,8 +1720,8 @@
    "title": "Faces of rank two",
    "label": "cor:contraction-rank-two-faces",
    "file": "sections/s3-contraction.tex",
-   "line": 1903,
-   "end_line": 1909,
+   "line": 1921,
+   "end_line": 1927,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1676,8 +1754,8 @@
    "title": "Few generators",
    "label": "cor:contraction-few-generators",
    "file": "sections/s3-contraction.tex",
-   "line": 1945,
-   "end_line": 1963,
+   "line": 1963,
+   "end_line": 1981,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1715,8 +1793,8 @@
    "title": "Independent minimal relations",
    "label": "prop:contraction-independent-relations",
    "file": "sections/s3-contraction.tex",
-   "line": 2009,
-   "end_line": 2017,
+   "line": 2027,
+   "end_line": 2035,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1750,8 +1828,8 @@
    "title": "Substitution rules",
    "label": "def:contraction-substitution",
    "file": "sections/s3-contraction.tex",
-   "line": 2107,
-   "end_line": 2148,
+   "line": 2125,
+   "end_line": 2166,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -1777,8 +1855,8 @@
    "title": "The indicator rule",
    "label": "thm:contraction-indicator",
    "file": "sections/s3-contraction.tex",
-   "line": 2158,
-   "end_line": 2186,
+   "line": 2176,
+   "end_line": 2204,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1819,8 +1897,8 @@
    "title": "Decomposable theories",
    "label": "thm:contraction-decomposable",
    "file": "sections/s3-contraction.tex",
-   "line": 2241,
-   "end_line": 2247,
+   "line": 2259,
+   "end_line": 2265,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1856,8 +1934,8 @@
    "title": "Lists modulo a permutation theory",
    "label": "thm:contraction-permutation-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2260,
-   "end_line": 2279,
+   "line": 2278,
+   "end_line": 2297,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1892,8 +1970,8 @@
    "title": "Idempotency and commutativity with a unit",
    "label": "prop:contraction-idempotent",
    "file": "sections/s3-contraction.tex",
-   "line": 2330,
-   "end_line": 2343,
+   "line": 2348,
+   "end_line": 2361,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1928,8 +2006,8 @@
    "title": "Idempotency and units",
    "label": "thm:contraction-collapsing",
    "file": "sections/s3-contraction.tex",
-   "line": 2387,
-   "end_line": 2405,
+   "line": 2405,
+   "end_line": 2423,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1965,8 +2043,8 @@
    "title": "Associativity",
    "label": "prop:contraction-associative",
    "file": "sections/s3-contraction.tex",
-   "line": 2424,
-   "end_line": 2464,
+   "line": 2442,
+   "end_line": 2482,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2002,8 +2080,8 @@
    "title": "Associativity, with weights that read the list",
    "label": "thm:contraction-associative-list",
    "file": "sections/s3-contraction.tex",
-   "line": 2509,
-   "end_line": 2530,
+   "line": 2527,
+   "end_line": 2548,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2035,8 +2113,8 @@
    "title": "Associativity and commutativity",
    "label": "prop:contraction-ac",
    "file": "sections/s3-contraction.tex",
-   "line": 2547,
-   "end_line": 2558,
+   "line": 2565,
+   "end_line": 2576,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2069,8 +2147,8 @@
    "title": "No staged contraction on flat lists",
    "label": "rem:contraction-ac-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2603,
-   "end_line": 2669,
+   "line": 2621,
+   "end_line": 2687,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2096,8 +2174,8 @@
    "title": "A unit, up to mutual instance",
    "label": "prop:contraction-acu",
    "file": "sections/s3-contraction.tex",
-   "line": 2685,
-   "end_line": 2720,
+   "line": 2703,
+   "end_line": 2738,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2128,8 +2206,8 @@
    "title": "Variable summands",
    "label": "rem:contraction-summands",
    "file": "sections/s3-contraction.tex",
-   "line": 2761,
-   "end_line": 2786,
+   "line": 2779,
+   "end_line": 2804,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2159,8 +2237,8 @@
    "title": "Single and sum variables",
    "label": "prop:contraction-single-sum",
    "file": "sections/s3-contraction.tex",
-   "line": 2826,
-   "end_line": 2866,
+   "line": 2844,
+   "end_line": 2884,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2192,8 +2270,8 @@
    "title": "Property (F) and the kinds of unification",
    "label": "cor:contraction-property-f",
    "file": "sections/s3-contraction.tex",
-   "line": 2887,
-   "end_line": 2900,
+   "line": 2905,
+   "end_line": 2918,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2225,8 +2303,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 2931,
-   "end_line": 2946,
+   "line": 2949,
+   "end_line": 2964,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2258,8 +2336,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 2989,
-   "end_line": 3002,
+   "line": 3007,
+   "end_line": 3020,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2288,8 +2366,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3026,
-   "end_line": 3050,
+   "line": 3044,
+   "end_line": 3068,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2322,8 +2400,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3064,
-   "end_line": 3101,
+   "line": 3082,
+   "end_line": 3119,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2346,8 +2424,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3108,
-   "end_line": 3122,
+   "line": 3126,
+   "end_line": 3140,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -3613,8 +3691,8 @@
    "end_line": 535,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
-   "status_class": "partly Lean",
-   "status": "partly Lean: on the class algebra with infinitely many positions over a characteristic-zero field, on the series, (1) Contraction.LinearContractionSystem.coefficientwise_algebraMultiplicityExpectation_eq_of and, under (R), Contraction.LinearContractionSystem.coefficientwise_algebraMultiplicityExpectation_eq_iff; the monoid of the operators, Contraction.LinearContractionSystem.stagingHom, commutative, Contraction.LinearContractionSystem.mrange_stagingHom_mul_comm, and, under (R), its isomorphism with the product, Contraction.LinearContractionSystem.StagingMonoid, Contraction.LinearContractionSystem.stagingEquiv and Contraction.LinearContractionSystem.stagingEquiv_apply; (2) the composites, Contraction.LinearContractionSystem.range_stagingComposite, the laws, Contraction.LinearContractionSystem.StagingLaw, the identities that follow from them, Contraction.LinearContractionSystem.stagingComposite_eq_of_conGen, and, under (R), only those, Contraction.LinearContractionSystem.stagingComposite_eq_iff; (3) Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_tower and, under (R), Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_tower_iff; and, for stellar resolution without labels (Proposition prop:contraction-stellar(2)), every \"only then\", Contraction.listSystem_coefficientwise_algebraMultiplicityExpectation_eq_iff, Contraction.listSystem_exists_stagingEquiv, Contraction.listSystem_stagingComposite_eq_iff and Contraction.listSystem_coefficientwise_algebraExpectation_tower_iff, at main e1ebc594, since it satisfies (R), Contraction.listSystem_realised, at main d7d539f7; on the configuration algebra, (1) without the monoid isomorphism, Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_of and, under (R), Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_iff, and (3) Contraction.LinearContractionSystem.classExpectation_tower and, under (R), Contraction.LinearContractionSystem.classExpectation_tower_iff, at main d26d58cd; by hand: the closing sentence for labelled configurations (Proposition prop:contraction-stellar(1)), which cites [I] Lemma \"Stellar resolution is a contraction system\"; computed, (3) in check L3 and in the exact-conditions check of Appendix app:checks",
+   "status_class": "Lean",
+   "status": "Lean: on the class algebra with infinitely many positions over a characteristic-zero field, on the series, (1) Contraction.LinearContractionSystem.coefficientwise_algebraMultiplicityExpectation_eq_of and, under (R), Contraction.LinearContractionSystem.coefficientwise_algebraMultiplicityExpectation_eq_iff; the monoid of the operators, Contraction.LinearContractionSystem.stagingHom, commutative, Contraction.LinearContractionSystem.mrange_stagingHom_mul_comm, and, under (R), its isomorphism with the product, Contraction.LinearContractionSystem.StagingMonoid, Contraction.LinearContractionSystem.stagingEquiv and Contraction.LinearContractionSystem.stagingEquiv_apply; (2) the composites, Contraction.LinearContractionSystem.range_stagingComposite, the laws, Contraction.LinearContractionSystem.StagingLaw, the identities that follow from them, Contraction.LinearContractionSystem.stagingComposite_eq_of_conGen, and, under (R), only those, Contraction.LinearContractionSystem.stagingComposite_eq_iff; (3) Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_tower and, under (R), Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_tower_iff; and, for stellar resolution without labels (Proposition prop:contraction-stellar(2)), every \"only then\", Contraction.listSystem_coefficientwise_algebraMultiplicityExpectation_eq_iff, Contraction.listSystem_exists_stagingEquiv, Contraction.listSystem_stagingComposite_eq_iff and Contraction.listSystem_coefficientwise_algebraExpectation_tower_iff, at main e1ebc594, since it satisfies (R), Contraction.listSystem_realised, at main d7d539f7; the closing sentence: stellar resolution, the system of Proposition prop:contraction-stellar(1), satisfies (R), Contraction.labelledSystem_realised, at main c613a79b, and every \"only then\" holds there, Contraction.labelledSystem_coefficientwise_algebraMultiplicityExpectation_eq_iff, Contraction.labelledSystem_exists_stagingEquiv, Contraction.labelledSystem_stagingComposite_eq_iff and Contraction.labelledSystem_coefficientwise_algebraExpectation_tower_iff, at main f7d49768; on the configuration algebra, (1) without the monoid isomorphism, Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_of and, under (R), Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_iff, and (3) Contraction.LinearContractionSystem.classExpectation_tower and, under (R), Contraction.LinearContractionSystem.classExpectation_tower_iff, at main d26d58cd; computed, (3) in check L3 and in the exact-conditions check of Appendix app:checks",
    "lean": [
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraMultiplicityExpectation_eq_of",
@@ -3707,6 +3785,31 @@
      "line": 251
     },
     {
+     "name": "Contraction.labelledSystem_realised",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
+     "line": 276
+    },
+    {
+     "name": "Contraction.labelledSystem_coefficientwise_algebraMultiplicityExpectation_eq_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 83
+    },
+    {
+     "name": "Contraction.labelledSystem_exists_stagingEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 97
+    },
+    {
+     "name": "Contraction.labelledSystem_stagingComposite_eq_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 112
+    },
+    {
+     "name": "Contraction.labelledSystem_coefficientwise_algebraExpectation_tower_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 123
+    },
+    {
      "name": "Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_of",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean",
      "line": 608
@@ -3758,8 +3861,8 @@
    "title": "Two requirement sets",
    "label": "cor:two-requirements",
    "file": "sections/s5-composition.tex",
-   "line": 593,
-   "end_line": 607,
+   "line": 600,
+   "end_line": 614,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "by hand",
@@ -3794,8 +3897,8 @@
    "title": "Matching identity with multiplicities",
    "label": "prop:matching-multiplicities",
    "file": "sections/s5-composition.tex",
-   "line": 632,
-   "end_line": 645,
+   "line": 639,
+   "end_line": 652,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "by hand",
@@ -3827,8 +3930,8 @@
    "title": "Staging counts free links",
    "label": "cor:free-links",
    "file": "sections/s5-composition.tex",
-   "line": 657,
-   "end_line": 672,
+   "line": 664,
+   "end_line": 679,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "by hand",
@@ -3837,8 +3940,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 676,
-     "end_line": 688
+     "line": 683,
+     "end_line": 695
     }
    ],
    "cites": [
@@ -3863,8 +3966,8 @@
    "title": "The wire",
    "label": "ex:wire",
    "file": "sections/s5-composition.tex",
-   "line": 696,
-   "end_line": 716,
+   "line": 703,
+   "end_line": 723,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "none",
@@ -3890,12 +3993,12 @@
    "title": "Exact conditions",
    "label": "thm:classification",
    "file": "sections/s5-composition.tex",
-   "line": 727,
-   "end_line": 748,
+   "line": 734,
+   "end_line": 755,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
-   "status_class": "partly Lean",
-   "status": "partly Lean: on the class algebra with infinitely many positions over a characteristic-zero field, on the series, (1) Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mem_image, Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_eq_self_of_covering and, under (R), Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_eq_self_iff; (2) Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mul_of_noPositionOn, Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mul_of_full and, when products are realised, both directions, Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_module_law_iff; and, for stellar resolution without labels (Proposition prop:contraction-stellar(2)), both \"only then\", Contraction.listSystem_coefficientwise_algebraExpectation_eq_self_iff and Contraction.listSystem_coefficientwise_algebraExpectation_module_law_iff, at main e1ebc594, and the closing sentence, Contraction.listSystem_axioms, at main d7d539f7; on the configuration algebra, (1) Contraction.LinearContractionSystem.classExpectation_mem_image, Contraction.LinearContractionSystem.classExpectation_eq_self_of_covering and, under (R), Contraction.LinearContractionSystem.classExpectation_eq_self_iff; (2) on representatives, for a combination F and a configuration G, Contraction.LinearContractionSystem.expectation_mulRight_of_noPositionOn and Contraction.LinearContractionSystem.expectation_mulRight_of_full, and, for configurations F and G read in classes, both directions, Contraction.LinearContractionSystem.toOrbits_module_law_iff, at main d26d58cd; by hand: the closing sentence for labelled configurations (Proposition prop:contraction-stellar(1)), proof in the paper; computed, check L2 and the exact-conditions check of Appendix app:checks",
+   "status_class": "Lean",
+   "status": "Lean: on the class algebra with infinitely many positions over a characteristic-zero field, on the series, (1) Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mem_image, Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_eq_self_of_covering and, under (R), Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_eq_self_iff; (2) Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mul_of_noPositionOn, Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mul_of_full and, when products are realised, both directions, Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_module_law_iff; and, for stellar resolution without labels (Proposition prop:contraction-stellar(2)), both \"only then\", Contraction.listSystem_coefficientwise_algebraExpectation_eq_self_iff and Contraction.listSystem_coefficientwise_algebraExpectation_module_law_iff, at main e1ebc594, and the closing sentence, Contraction.listSystem_axioms, at main d7d539f7; the closing sentence for stellar resolution, the system of Proposition prop:contraction-stellar(1), Contraction.labelledSystem_axioms, at main c613a79b, with both \"only then\", Contraction.labelledSystem_coefficientwise_algebraExpectation_eq_self_iff and Contraction.labelledSystem_coefficientwise_algebraExpectation_module_law_iff, at main f7d49768; on the configuration algebra, (1) Contraction.LinearContractionSystem.classExpectation_mem_image, Contraction.LinearContractionSystem.classExpectation_eq_self_of_covering and, under (R), Contraction.LinearContractionSystem.classExpectation_eq_self_iff; (2) on representatives, for a combination F and a configuration G, Contraction.LinearContractionSystem.expectation_mulRight_of_noPositionOn and Contraction.LinearContractionSystem.expectation_mulRight_of_full, and, for configurations F and G read in classes, both directions, Contraction.LinearContractionSystem.toOrbits_module_law_iff, at main d26d58cd; computed, check L2 and the exact-conditions check of Appendix app:checks",
    "lean": [
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mem_image",
@@ -3941,6 +4044,21 @@
      "name": "Contraction.listSystem_axioms",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean",
      "line": 297
+    },
+    {
+     "name": "Contraction.labelledSystem_axioms",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
+     "line": 304
+    },
+    {
+     "name": "Contraction.labelledSystem_coefficientwise_algebraExpectation_eq_self_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 137
+    },
+    {
+     "name": "Contraction.labelledSystem_coefficientwise_algebraExpectation_module_law_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 150
     },
     {
      "name": "Contraction.LinearContractionSystem.classExpectation_mem_image",
@@ -4002,8 +4120,8 @@
    "title": "Completeness is a conditional expectation",
    "label": "thm:tower",
    "file": "sections/s5-composition.tex",
-   "line": 838,
-   "end_line": 851,
+   "line": 851,
+   "end_line": 864,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
    "status_class": "partly Lean",
@@ -4033,8 +4151,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 860,
-     "end_line": 868
+     "line": 873,
+     "end_line": 881
     }
    ],
    "cites": [
@@ -4057,12 +4175,12 @@
    "title": "Staging and the module law",
    "label": "cor:series-laws",
    "file": "sections/s5-composition.tex",
-   "line": 883,
-   "end_line": 905,
+   "line": 896,
+   "end_line": 918,
    "section": "5.4",
    "section_title": "The module law",
-   "status_class": "partly Lean",
-   "status": "partly Lean: on the class algebra with infinitely many positions over a characteristic-zero field, for the executions Contraction.LinearContractionSystem.algebraExecution, (1) Contraction.LinearContractionSystem.algebraExecution_add_of_noPositionOn and Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_noPositionOn, with the covering regime for the empty set, Contraction.LinearContractionSystem.covering_empty; (2) Contraction.LinearContractionSystem.algebraExecution_add_of_full and Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_full; (3) Contraction.LinearContractionSystem.algebraExecution_algebraExecution_iff and Contraction.LinearContractionSystem.algebraExecution_add_iff; and, for stellar resolution without labels (Proposition prop:contraction-stellar(2)), (3) Contraction.listSystem_algebraExecution_algebraExecution_iff and Contraction.listSystem_algebraExecution_add_iff, at main 1ba1e9f2; by hand: the closing sentence for labelled configurations (Proposition prop:contraction-stellar(1)), proof in the paper; computed, the exact-conditions check of Appendix app:checks",
+   "status_class": "Lean",
+   "status": "Lean: on the class algebra with infinitely many positions over a characteristic-zero field, for the executions Contraction.LinearContractionSystem.algebraExecution, (1) Contraction.LinearContractionSystem.algebraExecution_add_of_noPositionOn and Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_noPositionOn, with the covering regime for the empty set, Contraction.LinearContractionSystem.covering_empty; (2) Contraction.LinearContractionSystem.algebraExecution_add_of_full and Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_full; (3) Contraction.LinearContractionSystem.algebraExecution_algebraExecution_iff and Contraction.LinearContractionSystem.algebraExecution_add_iff; and, for stellar resolution without labels (Proposition prop:contraction-stellar(2)), (3) Contraction.listSystem_algebraExecution_algebraExecution_iff and Contraction.listSystem_algebraExecution_add_iff, at main 1ba1e9f2; the closing sentence: stellar resolution, the system of Proposition prop:contraction-stellar(1), satisfies the axioms and conditions, Contraction.labelledSystem_axioms, at main c613a79b, with the labels for the types and the occurrences for the positions, no position on B being no occurrence on B, Contraction.labelledSystem_noPositionOn_iff, and (3) holds there, Contraction.labelledSystem_algebraExecution_algebraExecution_iff and Contraction.labelledSystem_algebraExecution_add_iff, at main f7d49768; computed, the exact-conditions check of Appendix app:checks",
    "lean": [
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution",
@@ -4113,6 +4231,26 @@
      "name": "Contraction.listSystem_algebraExecution_add_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListStagingLaws.lean",
      "line": 156
+    },
+    {
+     "name": "Contraction.labelledSystem_axioms",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
+     "line": 304
+    },
+    {
+     "name": "Contraction.labelledSystem_noPositionOn_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 73
+    },
+    {
+     "name": "Contraction.labelledSystem_algebraExecution_algebraExecution_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 165
+    },
+    {
+     "name": "Contraction.labelledSystem_algebraExecution_add_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 178
     }
    ],
    "proofs": [
@@ -4146,12 +4284,12 @@
    "title": "Independent parts",
    "label": "cor:independent",
    "file": "sections/s5-composition.tex",
-   "line": 940,
-   "end_line": 952,
+   "line": 958,
+   "end_line": 970,
    "section": "5.4",
    "section_title": "The module law",
-   "status_class": "partly Lean",
-   "status": "partly Lean: (3), Contraction.hide_empty, Contraction.hide_add_of_isFreeSeries and Contraction.hide_union_add, at main 5614c167; (1) and (2) for linear contraction systems, with \"no position on\" in place of \"no occurrence on\", on the class algebra with infinitely many positions over a characteristic-zero field, Contraction.LinearContractionSystem.algebraExecution_empty, Contraction.LinearContractionSystem.algebraExecution_add_of_noPositionOn and Contraction.LinearContractionSystem.algebraExecution_union_add, at main 1ba1e9f2; by hand: (1) and (2) for labelled configurations, proof in the paper",
+   "status_class": "Lean",
+   "status": "Lean: (3), Contraction.hide_empty, Contraction.hide_add_of_isFreeSeries and Contraction.hide_union_add, at main 5614c167; (1) and (2) for linear contraction systems, with \"no position on\" in place of \"no occurrence on\", on the class algebra with infinitely many positions over a characteristic-zero field, Contraction.LinearContractionSystem.algebraExecution_empty, Contraction.LinearContractionSystem.algebraExecution_add_of_noPositionOn and Contraction.LinearContractionSystem.algebraExecution_union_add, at main 1ba1e9f2; and so (1) and (2) in stellar resolution, the system of Proposition prop:contraction-stellar(1), where no position on A is no occurrence on A, Contraction.labelledSystem_noPositionOn_iff, Contraction.labelledSystem_algebraExecution_empty, Contraction.labelledSystem_algebraExecution_add_of_noOccurrenceOn and Contraction.labelledSystem_algebraExecution_union_add, at main f7d49768",
    "lean": [
     {
      "name": "Contraction.hide_empty",
@@ -4182,6 +4320,26 @@
      "name": "Contraction.LinearContractionSystem.algebraExecution_union_add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean",
      "line": 473
+    },
+    {
+     "name": "Contraction.labelledSystem_noPositionOn_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 73
+    },
+    {
+     "name": "Contraction.labelledSystem_algebraExecution_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 190
+    },
+    {
+     "name": "Contraction.labelledSystem_algebraExecution_add_of_noOccurrenceOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 199
+    },
+    {
+     "name": "Contraction.labelledSystem_algebraExecution_union_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingLaws.lean",
+     "line": 211
     }
    ],
    "proofs": [
@@ -4214,8 +4372,8 @@
    "title": "Staging under completeness",
    "label": "cor:staging",
    "file": "sections/s5-composition.tex",
-   "line": 971,
-   "end_line": 979,
+   "line": 993,
+   "end_line": 1001,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "Lean",
@@ -4235,8 +4393,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 983,
-     "end_line": 988
+     "line": 1005,
+     "end_line": 1010
     }
    ],
    "cites": [
@@ -4261,8 +4419,8 @@
    "title": "The semilattice action",
    "label": "prop:action",
    "file": "sections/s5-composition.tex",
-   "line": 1005,
-   "end_line": 1017,
+   "line": 1027,
+   "end_line": 1039,
    "section": "5.5",
    "section_title": "The semilattice action",
    "status_class": "partly Lean",
@@ -4282,8 +4440,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1022,
-     "end_line": 1034
+     "line": 1044,
+     "end_line": 1056
     }
    ],
    "cites": [
@@ -4306,8 +4464,8 @@
    "title": "Freezing",
    "label": "def:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 1061,
-   "end_line": 1072,
+   "line": 1083,
+   "end_line": 1094,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "none",
@@ -4330,8 +4488,8 @@
    "title": "When freezing commutes with execution",
    "label": "prop:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 1078,
-   "end_line": 1090,
+   "line": 1100,
+   "end_line": 1112,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -4364,8 +4522,8 @@
    "title": "Structural maximality is completeness after freezing",
    "label": "cor:structural-closure",
    "file": "sections/s5-composition.tex",
-   "line": 1110,
-   "end_line": 1118,
+   "line": 1132,
+   "end_line": 1140,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -4374,8 +4532,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1121,
-     "end_line": 1128
+     "line": 1143,
+     "end_line": 1150
     }
    ],
    "cites": [
@@ -4398,8 +4556,8 @@
    "title": "Privacy",
    "label": "def:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1147,
-   "end_line": 1162,
+   "line": 1169,
+   "end_line": 1184,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -4424,8 +4582,8 @@
    "title": "Weighted staging",
    "label": "thm:weighted-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1172,
-   "end_line": 1179,
+   "line": 1194,
+   "end_line": 1201,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -4445,8 +4603,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1187,
-     "end_line": 1206
+     "line": 1209,
+     "end_line": 1228
     }
    ],
    "cites": [
@@ -4475,8 +4633,8 @@
    "title": "A filter replaces (P2)",
    "label": "cor:filter",
    "file": "sections/s5-composition.tex",
-   "line": 1229,
-   "end_line": 1241,
+   "line": 1251,
+   "end_line": 1263,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -4510,8 +4668,8 @@
    "title": "Privacy with (P2) on $A \\setminus B$",
    "label": "cor:privacy-sharp",
    "file": "sections/s5-composition.tex",
-   "line": 1262,
-   "end_line": 1274,
+   "line": 1284,
+   "end_line": 1296,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -4543,8 +4701,8 @@
    "title": "Privacy is needed",
    "label": "ex:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1300,
-   "end_line": 1324,
+   "line": 1322,
+   "end_line": 1346,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -4567,8 +4725,8 @@
    "title": "At one",
    "label": "cor:at-one",
    "file": "sections/s5-composition.tex",
-   "line": 1350,
-   "end_line": 1358,
+   "line": 1372,
+   "end_line": 1380,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -4583,8 +4741,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1365,
-     "end_line": 1371
+     "line": 1387,
+     "end_line": 1393
     }
    ],
    "cites": [],
@@ -4606,8 +4764,8 @@
    "title": "At one, with complex weights",
    "label": "cor:at-one-complex",
    "file": "sections/s5-composition.tex",
-   "line": 1379,
-   "end_line": 1395,
+   "line": 1401,
+   "end_line": 1417,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -4616,8 +4774,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1398,
-     "end_line": 1425
+     "line": 1420,
+     "end_line": 1447
     }
    ],
    "cites": [
@@ -4641,8 +4799,8 @@
    "title": "Collapsing a stage",
    "label": "ex:collapse-stage",
    "file": "sections/s5-composition.tex",
-   "line": 1430,
-   "end_line": 1447,
+   "line": 1452,
+   "end_line": 1469,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -4668,8 +4826,8 @@
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1455,
-   "end_line": 1465,
+   "line": 1477,
+   "end_line": 1487,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -4689,8 +4847,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1472,
-     "end_line": 1476
+     "line": 1494,
+     "end_line": 1498
     }
    ],
    "cites": [
@@ -4713,8 +4871,8 @@
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1498,
-   "end_line": 1509,
+   "line": 1520,
+   "end_line": 1531,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
@@ -4744,8 +4902,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1518,
-     "end_line": 1529
+     "line": 1540,
+     "end_line": 1551
     }
    ],
    "cites": [
@@ -4766,8 +4924,8 @@
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1552,
-   "end_line": 1579,
+   "line": 1574,
+   "end_line": 1601,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -4793,8 +4951,8 @@
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1613,
-   "end_line": 1624,
+   "line": 1635,
+   "end_line": 1646,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",
@@ -7641,8 +7799,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s3-contraction.tex",
-   "line": 1864,
-   "end_line": 1868,
+   "line": 1882,
+   "end_line": 1886,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",
@@ -7653,8 +7811,8 @@
   },
   {
    "file": "sections/s5-composition.tex",
-   "line": 1208,
-   "end_line": 1215,
+   "line": 1230,
+   "end_line": 1237,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",

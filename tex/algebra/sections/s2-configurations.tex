@@ -267,7 +267,10 @@ values form a solvable pair on $B$ of $\Forget(K)$. The solvable matchings
 on $B$ of $K$ and of $\Forget(K)$ are the same sets of pairs of positions,
 and for each of them $\Forget(\ctr{K}{M}) = \ctr{\Forget(K)}{M}$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: for a labelled configuration given on positions, a pair,
+% Contraction.labelledSystem_pair_iff, the solvable matchings,
+% Contraction.labelledSystem_matching_iff, and Forget(K/M) = Forget(K)/M,
+% Contraction.LabelledConfiguration.map_values_contract, at main 54af3cce
 
 One direction is (W1): complementary labels on $B$ have values that are
 literals on $B$ with opposite signs. The other is Fact~\ref{lem:descent}(1):
