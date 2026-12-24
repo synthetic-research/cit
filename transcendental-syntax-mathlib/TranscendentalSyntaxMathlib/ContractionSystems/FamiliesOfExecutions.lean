@@ -24,7 +24,7 @@ STR-057): taking the union of a family of executions is an equivalence over `R_k
   (`links`), each with the instances `D` and the pairs inside `D` (`cutMarked`, `cutN`); each is
   solvable, by Lemma 4.3 read from left to right (`isSome_contract_cut`), and connected
   (`connected_cut`). Renaming each instance `(D, u)` of the union of the cut to `u`, with identity
-  morphisms, is an isomorphism onto the object (`cutHom`, `cutIso`, `cutHom_base_φ`,
+  morphisms, is an isomorphism onto the object (`cutHom`, `cutIso`, `cutHom_renames`,
   `cutHom_base_g`). So the union is essentially surjective, and an equivalence of groupoids
   (`unionMap_isEquivalence`).
 * `MapOver.id`, `MapOver.comp`, `MapOver.IsoOverBy`, `MapOver.IsoOver`: the identities and
@@ -883,7 +883,7 @@ noncomputable def cutIso : (unionFunctor h2 h3 h4).obj (cut z h2 h3 h4) ≅ z :=
 theorem cutIso_hom : (cutIso z h2 h3 h4).hom = cutHom z h2 h3 h4 := rfl
 
 /-- The renaming sends the instance `(D, u)` of the union of the cut to `u`. -/
-theorem cutHom_base_φ (D : (links z).ConnectedComponent) (u : D) :
+theorem cutHom_renames (D : (links z).ConnectedComponent) (u : D) :
     (cutHom z h2 h3 h4).base.φ ⟨D, u⟩ = u.1 :=
   rfl
 
@@ -1001,7 +1001,7 @@ noncomputable def cutUnionIso :
     cutFunctor (X := X) (σ := σ) h2 h3 h4 ⋙ unionFunctor h2 h3 h4 ≅ 𝟭 _ :=
   NatIso.ofComponents (fun z => cutIso z h2 h3 h4) fun f => by simp [cutFunctor]
 
-/-- The components of `cutUnionIso` are the renamings `(D, u) ↦ u` (`cutHom_base_φ`), whose
+/-- The components of `cutUnionIso` are the renamings `(D, u) ↦ u` (`cutHom_renames`), whose
 morphisms of instances are identities (`cutHom_base_g`). -/
 theorem cutUnionIso_hom_app (z : K.Marked σ (fam X)) :
     (cutUnionIso h2 h3 h4).hom.app z = cutHom z h2 h3 h4 :=
