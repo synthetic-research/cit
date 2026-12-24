@@ -863,6 +863,7 @@ label = "proofs:thm:cut-execution"
 
 [LOG-406]
 label = "proofs:thm:linear-terms"
+retired = "removed: merged into proofs:thm:tensor-terms (LOG-430), whose parts (1) and (2) contain its parts (1) and (2) and whose part (4) is its part (3)"
 
 [LOG-407]
 label = "proofs:lem:polarised"
@@ -1040,6 +1041,15 @@ label = "cfg:lem-compounds"
 
 [LOG-548]
 label = "cfg:lem-balanced-blocks"
+
+[LOG-610]
+label = "lem:leaf-part-blocks"
+
+[LOG-611]
+label = "proofs:lem:one-term-registers"
+
+[LOG-612]
+label = "copying:lem-pinning"
 
 [LOG-630]
 label = "def:structures"
