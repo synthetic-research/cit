@@ -1777,7 +1777,7 @@ intersection contains at most three elements of $B$.
 - Status: by hand, proof in the paper; cites Proposition 9 of Delorme (1976)
 - Cites: [Theorem 3.35](#alg-300), [Proposition 3.31](#alg-221), [Theorem 3.33](#alg-214), [Corollary 3.34](#alg-222), [Lemma A.8](#alg-227), [Lemma A.4](#alg-301).
 - Cited by: [Proposition 3.40](#alg-306).
-- Fingerprint `682fdf37a81808cb`, proofs `6f808b075606f50a`.
+- Fingerprint `682fdf37a81808cb`, proofs `4409c1ae64ef79e6`.
 
 ```latex
 Let $H$ be a finitely generated submonoid of $\mathbb N^V$.
