@@ -8851,7 +8851,7 @@ Fix a focus and a lift, in \slack\ types over $\Kar(\Cfg)$.
 - Proofs: [sections/app-proofs-configurations.tex:1220–1348](../sections/app-proofs-configurations.tex#L1220).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460), [Proposition 8.15](#log-455), [Lemma 8.16](#log-456), [Proposition 8.18](#log-458).
-- Cited by: [Theorem 8.20](#log-460), [Proposition 8.30](#log-469), [Proposition 8.35](#log-474), [Theorem 8.50](#log-480).
+- Cited by: [Theorem 8.20](#log-460), [Proposition 8.30](#log-469), [Theorem 8.50](#log-480).
 - Fingerprint `84d89c6bb6795ac0`, proofs `25b407ae42f92a4a`.
 
 ```latex
@@ -9271,8 +9271,8 @@ admissible, and every test of ${!!A}$ is allowed.
 - Label `cfg:prop-no-points`; [sections/s8-configurations.tex:1368–1382](../sections/s8-configurations.tex#L1368); Section 8.6 (Copies and the count lift).
 - Proofs: [sections/app-proofs-configurations.tex:2059–2091](../sections/app-proofs-configurations.tex#L2059).
 - Status: by hand, proof in the paper
-- Cites: [Proposition 8.18](#log-458), [Theorem 8.20](#log-460), [Lemma A.10](#log-484), [Theorem 8.33](#log-472), [Theorem 8.21](#log-461), [Proposition 8.15](#log-455), [Lemma 8.16](#log-456).
-- Fingerprint `bce518034af4519b`, proofs `439c08bd24a5ad3f`.
+- Cites: [Proposition 8.18](#log-458), [Theorem 8.20](#log-460), [Lemma A.10](#log-484), [Theorem 8.33](#log-472), [Proposition 8.15](#log-455), [Lemma 8.16](#log-456).
+- Fingerprint `bce518034af4519b`, proofs `697af39d415dfeab`.
 
 ```latex
 Consider \slack\ types over $\Kar(\Cfg)$.
@@ -9668,7 +9668,7 @@ S}$ include continuum many that are the series of no proof.
 - Proofs: [sections/app-proofs-configurations.tex:3685–3726](../sections/app-proofs-configurations.tex#L3685).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.17](#log-457), [Proposition 8.18](#log-458), [Proposition 8.19](#log-459), [Theorem 8.21](#log-461), [Lemma 8.16](#log-456), [Lemma 3.9](#log-017), [Theorem 8.20](#log-460), [Theorem 8.33](#log-472).
-- Fingerprint `bd965b45c4fc0480`, proofs `e830b2af86fe360a`.
+- Fingerprint `bd965b45c4fc0480`, proofs `02efe3862bf4f61d`.
 
 ```latex
 Consider \intv\ or \tgt\ types over $\Kar(\Cfg)$, a focus $\foc$, and a

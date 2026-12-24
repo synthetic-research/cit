@@ -13289,7 +13289,6 @@
    "cited_by": [
     "cfg:thm-sound",
     "cfg:prop-convex",
-    "cfg:prop-no-points",
     "cfg:thm-closure-kinds"
    ],
    "fingerprint": "84d89c6bb6795ac0",
@@ -13797,14 +13796,13 @@
     "cfg:thm-sound",
     "cfg:lem-wires",
     "cfg:thm-count-depth",
-    "cfg:thm-sound-closure",
     "cfg:prop-slack",
     "cfg:lem-closure-kinds"
    ],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "bce518034af4519b",
-   "proof_fingerprint": "439c08bd24a5ad3f",
+   "proof_fingerprint": "697af39d415dfeab",
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$.\n\\begin{enumerate}\n\\item At every focus and for every lift, ${!(\\alpha \\tp \\beta)} \\vdash\n  {!\\alpha} \\tp {!\\beta}$, $\\alpha \\vdash {!\\alpha}$, $\\alpha \\vdash\n  {!!\\alpha}$, $\\alpha \\vdash \\unitp$, ${\\vdash} \\alpha$, ${\\vdash}\n  {!\\alpha}$ and ${\\vdash} {!!\\alpha}$ have no uniform point, and no\n  proof.\n\\item At every focus and for every lift, $\\dig$ is the only uniform point\n  of ${!\\alpha} \\vdash {!!\\alpha}$.\n\\item In each of the three kinds, at every focus that accepts some\n  scalar, and for every lift, ${\\vdash} {?\\alpha}$ has a uniform point,\n  and no proof.\n\\end{enumerate}",
    "checks": []
   },
@@ -14364,7 +14362,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "bd965b45c4fc0480",
-   "proof_fingerprint": "e830b2af86fe360a",
+   "proof_fingerprint": "02efe3862bf4f61d",
    "statement": "Consider \\intv\\ or \\tgt\\ types over $\\Kar(\\Cfg)$, a focus $\\foc$, and a\nlift (Definition~\\ref{cfg:def-lifts}; lifts exist at every focus,\nPropositions~\\ref{cfg:prop-rigid}(3) and~\\ref{cfg:prop-closure-lifts},\nand MELL is sound for each, Theorem~\\ref{cfg:thm-sound-closure}).\n\\begin{enumerate}\n\\item If $\\operatorname{Stab}(\\foc)$ accepts a scalar $c \\ne\n  \\emptyconf$, then $c \\cdot \\mathrm{id}$ is a uniform point of $\\alpha\n  \\vdash \\alpha$ that is not the series of a proof; this happens at every\n  focus of Table~\\ref{cfg:tab-stab} other than $\\widetilde{\\Fe}$,\n  $\\widetilde{\\foc_+}$, $\\widetilde{\\Fpow}$ and $\\widetilde{\\Frec}$, and\n  at the empty focus.\n\\item If $\\operatorname{Stab}(\\foc) = \\eqto{\\emptyconf}$, then, for\n  weights $\\lambda_k$, $\\der^{(2)} \\cdot \\sum_k \\lambda_k w^k$ is a\n  uniform point of ${!!\\alpha} \\vdash \\alpha$ exactly when $\\sum_k\n  \\lambda_k = 1$; and then $\\sum_k \\lambda_k P_{0,k}$ is a uniform point\n  of ${!!\\alpha} \\vdash {!\\alpha}$.\n\\item So no lift characterises intuitionistic MELL at any focus.\n\\end{enumerate}",
    "checks": []
   },
