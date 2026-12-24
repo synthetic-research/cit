@@ -103,8 +103,8 @@ the two executions keep the same plain residuals.}
 \end{table}
 
 Drop-out needs a list that no accepted interaction contains, such as
-$K := [\sy c^-, \sy c^+, \sy c^+, \sy e^+]$ when $\sy c \in A$ and $K$ is
-the only clause of $P$ with a literal on $\sy c$. Each occurrence on
+$K := [\sy c^-, \sy c^+, \sy c^+, \sy e^+]$ when $\sy c \in A$ and every
+clause of $P$ with a literal on $\sy c$ is $K$. Each occurrence on
 $\sy c$ is then required, under either completion, and so linked to one of
 the opposite sign, inside the instances of $K$; but $n \ge 1$ instances
 hold $2n$ occurrences of $\sy c^+$ and $n$ of $\sy c^-$, and disjoint
@@ -215,7 +215,8 @@ symbol, and complementarity descends from instances
 (Fact~\ref{fact:descent}); so admissibility, for solvable interactions,
 reads only the values, and the labels act only through the requirement.
 Under completeness the requirement reads only symbols, which values and
-labels share. The proof is in Appendix~\ref{plain:app-completeness}.
+labels share. Part~(4b) is used in Section~\ref{sec:context}. The proof is
+in Appendix~\ref{plain:app-completeness}.
 
 Two operations carry plain residuals between the two sides of a staging by
 parts. \emph{Expansion} (Definition~\ref{def:expansion}) replaces each
@@ -296,16 +297,16 @@ execution being under completeness.
   \cond{rigid} holds, expansion is a bijection on classes and
   $\#(\St) = \#(\Dir)$. \cond{rigid} holds when $P^{\cp}_A$ has finitely
   many classes, and when $\St$ or $\Dir$ has, every interaction in
-  $\Int^{\cp}_B(Q + P)$ being then a tree. By symbols,
-  $\#\bigl(r(r(P^{\cp}_A)^{\cp}_B)\bigr) =
+  $\Int^{\cp}_B(Q + P)$ being then a tree. By symbols, for every $A$ and
+  $B$, $\#\bigl(r(r(P^{\cp}_A)^{\cp}_B)\bigr) =
   \#\bigl(r(P^{\cp}_{A \cup B})\bigr)$ if, for every class $\kappa$ of
   $P^{\cp}_A$ whose clause $r_\kappa$ has an instance in some interaction
   of $\Int^{\cp}_B(r(P^{\cp}_A))$, every automorphism of $\delta_\kappa$
   fixes each unlinked occurrence of $\delta_\kappa$.
 \item \emph{Execution on the private symbols composes.} Let $P$ be a plain
   module with private symbols $H$, and $R := r(P^{\cp}_H)$. No literal of
-  $R$ has its symbol in $H$, so no interaction over $R$ and a plain context
-  has a link on $H$; and for every plain context $T$, (2) and~(3) hold
+  $R$ has its symbol in $H$, so no interaction over $R$ and a context for
+  $H$ has a link on $H$; and for every plain context $T$, (2) and~(3) hold
   with $Q := T$, $A := H$ and $B := \Sym$. If \cond{rigid} holds for
   this staging, then $(R + T)^{\cp}_{\Sym}$ and $(P + T)^{\cp}_{\Sym}$
   have the same weight over each plain residual.
@@ -363,7 +364,10 @@ premise of the staging law by parts of Maestracci's thesis
 \cite[p.~126 and Def.~431, p.~128]{Maestracci2025}. Without the rigidity
 of~(3), witness symmetry makes the counts differ, by parts
 (Example~\ref{ex:symmetry}) and by symbols \cite{SourcesNote}; Lean proves
-these failures under completeness.
+these failures under completeness. Without \cond{private}, competition
+makes the counts of~(3) differ even under \cond{rigid}: in
+Example~\ref{ex:competition}(1) the first stage has one class, with no
+unlinked occurrence, and the counts over $\emptyconf$ are $2$ and $4$.
 % status: by hand, proof in the paper
 
 Under completeness, then, the requirement is never lost, and plain
@@ -453,13 +457,14 @@ ES2022's definitions, class by class \cite{SourcesNote}.
 
 The order ignores solvability, hence \emph{structurally} maximal. In
 \begin{leftdisplay}
-P := [\sy a^+(x), \sy b^+(x)] + [\sy a^-(\sy c)] + [\sy b^-(\sy d)],
+P := [\sy a^+(x), \sy b^+(x)] + [\sy a^-(\sy 0)] + [\sy b^-(\sy 1)],
 \end{leftdisplay}
-on $\{\sy a, \sy b\}$, no solvable interaction extends
-$[\sy a^+(x), \sy b^+(x)] \lk{\sy a} [\sy a^-(\sy c)]$, since linking
-$\sy b^+(x)$ to $\sy b^-(\sy d)$ needs $x \mapsto \sy c$ and
-$x \mapsto \sy d$; yet it is not structurally maximal, as
-$\sy b^+(x) \dual \sy b^-(\sy d)$. The requirement is decided on the
+with the constants $\sy 0$ and $\sy 1$, on $\{\sy a, \sy b\}$, no
+solvable interaction extends
+$[\sy a^+(x), \sy b^+(x)] \lk{\sy a} [\sy a^-(\sy 0)]$, since linking
+$\sy b^+(x)$ to $\sy b^-(\sy 1)$ needs $x \mapsto \sy 0$ and
+$x \mapsto \sy 1$; yet it is not structurally maximal, as
+$\sy b^+(x) \dual \sy b^-(\sy 1)$. The requirement is decided on the
 clauses of the programme, independently of solvability; this is the
 source of instantiation.
 
@@ -505,15 +510,17 @@ interactions, and structural maximality takes the requirement of the
 programme, which grows along $\Progsub$. What remains is a functor into
 partial maps. For $X \to Y$ in $\Progsub$, the interactions over $X$
 accepted on $A$ relative to $\Req(Y)$ form a full subgroupoid
-$D(X, Y) := \Pol_{A, \Req(Y)}(X)$ of $\Pol_{A, \Req(X)}(X)$, as
-$\Req(X) \subseteq \Req(Y)$, and of $\Pol_{A, \Req(Y)}(Y)$; it is the
-domain of a partial map from the first to the second that is the identity
-on it. For $X \to Y \to Z$, an interaction accepted relative to $\Req(Z)$
+$D(X, Y) := \Int_{A, \Req(Y)}(X)$ of $\Int_{A, \Req(X)}(X)$, as
+$\Req(X) \subseteq \Req(Y)$, and of $\Int_{A, \Req(Y)}(Y)$, with the
+polynomial form $\Pol_{A, \Req(Y)}(X)$ (Theorem~\ref{thm:representation});
+it is the domain of a partial map from the first to the second that is the
+identity on it. For $X \to Y \to Z$, an interaction accepted relative to $\Req(Z)$
 is accepted relative to $\Req(Y)$, so $D(X, Y) \cap D(Y, Z) = D(X, Z)$,
 and the partial maps compose (the maximality supplement
 \cite{MaximalitySupplement}, Proposition ``Structural maximality into
 partial maps''). Functoriality returns along the inclusions $X \to X + W$
-with $W$ free of $A$, by the module law (Corollary~\ref{cor:laws}), and for
+with $W$ free of $A$, or private on $A$ relative to $X$, by the module law
+(Corollary~\ref{cor:laws}), and for
 a fixed requirement (Lemma~\ref{lem:extension}), which is how
 Section~\ref{sec:polynomial} makes execution polynomial.
 
@@ -523,8 +530,9 @@ B$ and a plain programme $Q$ with no literal on $A$, which is free of $A$,
 the staging theorem gives $(P_A + Q)_B \simeq (P + Q)_B$, with no other
 hypothesis on $P$ (Theorem~\ref{thm:staging}); the residual programme with
 its groups forgotten has the plain residuals of the direct execution, and
-its counts if $\rigpub{A}{B}$ holds for $P$
-(Theorem~\ref{thm:forgetting}). The law is recovered by changing what
+its counts if $\rigpub{A}{B}$ holds for $P$, that is, if every
+automorphism of a class of $P_A$ fixes its unlinked occurrences whose
+labels are literals on $B \setminus A$ (Theorem~\ref{thm:forgetting}). The law is recovered by changing what
 execution keeps, not by strengthening its hypotheses; ES2022's partial
 pre-execution lemma, which feeds back plain residuals, fails as printed
 \cite{SourcesNote}. Labels and the requirement do not undo competition: for
@@ -596,9 +604,9 @@ which keeps its group, and the staging theorem needs no rigidity
 (Theorem~\ref{thm:staging}). Under the three conditions on partners the
 staged execution has finitely many classes exactly when the direct one
 has, since expansion is onto with finite fibres, and when either has,
-expansion is a bijection (the maximality supplement
-\cite{MaximalitySupplement}, Proposition ``Counts, hypothesis by
-hypothesis''); so witness symmetry needs infinitely many classes on both
+expansion is a bijection (Proposition~\ref{prop:rig-finite}(2), and the
+maximality supplement \cite{MaximalitySupplement}, Proposition ``Counts,
+hypothesis by hypothesis''); so witness symmetry needs infinitely many classes on both
 sides.
 % status: Lean Staging.finiteClasses_iff_maximal,
 % Staging.bijective_of_finiteClasses_maximal, at main 8438f77d

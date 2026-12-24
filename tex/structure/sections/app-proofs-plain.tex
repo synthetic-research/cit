@@ -184,13 +184,18 @@ closed class has a trivial group, the weights agree.
 
 Otherwise let $\delta_\kappa$ be closed, with $V$ instances and an
 automorphism other than the identity. By Lemma~\ref{lem:rigidity} it is
-not a tree, so it has a link on a cycle, and its covers $\Gamma_k$ along
-that link, for $k \ge 1$, are accepted on $H$, pairwise not isomorphic,
-and have $kV$ instances (the proof of Fact~\ref{fact:covers}). They are
-closed, since an occurrence of $\Gamma_k$ is linked exactly when the
-occurrence under it is; so they are closed classes of $P^{\cp}_H$. The
-automorphisms of $\Gamma_k$ act freely on its $kV$ instances, by the fact
-above, so there are at most $kV$ of them. So $P^{\cp}_H$ has infinitely
+not a tree, so it has a link $\lambda$ on a cycle. For $k \ge 1$, its
+cover $\Gamma_k$ along $\lambda$ has $k$ copies of the instances of
+$\delta_\kappa$, indexed by $\mathbb{Z}/k$; each link other than $\lambda$
+is copied inside each copy, and $\lambda$ gives the links from the copy
+$i$ to the copy $i + 1$. So $\Gamma_k$ has $kV$ instances, the covers are
+pairwise not isomorphic, an occurrence of $\Gamma_k$ is linked exactly
+when the occurrence of $\delta_\kappa$ under it is, and, as the proof of
+Fact~\ref{fact:covers} shows, $\Gamma_k$ is accepted on $H$; so the
+covers are closed classes of $P^{\cp}_H$. The automorphisms of $\Gamma_k$
+act freely on its $kV$ instances, since an automorphism that fixes an
+instance is the identity, as shown above; so there are at most $kV$ of
+them. So $P^{\cp}_H$ has infinitely
 many closed classes, the staged weight over $\emptyconf$ is infinite, and
 the direct weight over $\emptyconf$ is at least
 $\sum_{k \ge 1} 1/(kV) = \infty$. \qed
@@ -267,7 +272,10 @@ partners} and \cond{finds partners}; its Lemma ``Plain collapse'' gives,
 under \cond{separated}, a staged interaction whose expansion is a given
 direct one.
 Under \cond{rigid}, an isomorphism between two expansions carries copies
-onto copies, since they are the blocks, and restricts on each copy to an
+onto copies, since they are the blocks (no link of $\varepsilon$ joins two
+residual positions: Lemma~\ref{lem:inert}(2); directly, the two
+expressions would be partners in $P$, hence linked in $\delta_\kappa$),
+and restricts on each copy to an
 automorphism of a representative, which fixes the positions where the rest
 is attached; so it descends to an isomorphism of the staged interactions.
 
