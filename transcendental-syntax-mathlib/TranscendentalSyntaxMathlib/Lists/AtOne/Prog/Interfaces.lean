@@ -102,6 +102,109 @@ theorem homHeads_place (R S : Interface Sym) (h : Disjoint R.symbols S.symbols) 
 
 end Interface
 
+/-! ## Morphisms of Prog of the calculus read in `Sym` -/
+
+namespace CalculusProg
+
+variable {Sym : Type u}
+
+/-- **The wire** `[a^∓(y), b^±(y)]` of the sign `±` from `a` to `b`, with the weight `1`, a
+series at 1 over `Sym` (Paper III at main 0e8f3800, Definition 2.7, LOG-007). -/
+noncomputable def wireSeries (s : Sign) (a b : Sym) : Series Sym :=
+  Series.single (Configuration.mk [.literal ⟨s.flip, a, .var 0⟩, .literal ⟨s, b, .var 0⟩]) 1
+
+/-- The wire of the sorted series, read in `Sym`, is Paper III's wire. -/
+theorem sortSeries_symm_signedWire (s : Sign) (a b : Sym) :
+    sortSeries.symm (signedWire (SortedSeries.wire (Γ := Sym)) s a b) = wireSeries s a b := by
+  have key : ∀ a b : Sym, sortSeries.symm (SortedSeries.wire (Γ := Sym) a b) =
+      Series.single (Configuration.mk [.literal ⟨.neg, a, .var 0⟩, .literal ⟨.pos, b, .var 0⟩])
+        1 := by
+    intro a b
+    have hw : SortedSeries.wireConfiguration (Γ := Sym) a b =
+        (Configuration.mk [.literal ⟨.neg, a, .var 0⟩, .literal ⟨.pos, b, .var 0⟩]).sort := by
+      rw [Configuration.sort, Configuration.mapSymbols_mk]
+      rfl
+    funext E
+    rw [sortSeries_symm_apply, SortedSeries.wire_val, hw]
+    unfold Series.single
+    split_ifs with h1 h2 h2
+    · rfl
+    · exact absurd (Configuration.sort_injective h1) h2
+    · exact absurd (congrArg Configuration.sort h2) h1
+    · rfl
+  cases s with
+  | pos => exact key a b
+  | neg =>
+    show sortSeries.symm (SortedSeries.wire (Γ := Sym) b a) = _
+    rw [key, wireSeries]
+    congr 1
+    exact mk_eq_mk_of_perm (List.Perm.swap _ _ _)
+
+/-- **The wires of a relabelling, read in `Sym`**: for each port `a`, the wire of its sign from
+the place of `a` to the place of its image. -/
+theorem toSym_wires {R S : CalculusProg Sym} (i : R.ports ⊕ S.ports ↪ Sym)
+    (e : Prog.Relabelling R S) :
+    CalculusProg.toSym i (Prog.wires e) =
+      ∑ a, wireSeries (R.sign a) (i (Sum.inl a)) (i (Sum.inr (e.toEquiv a))) := by
+  unfold CalculusProg.toSym
+  rw [show (Prog.wires e).series = Prog.wireSeries e from rfl, Prog.wireSeries, map_sum,
+    map_sum]
+  refine Finset.sum_congr rfl fun a _ => ?_
+  rw [ExecutionRules.relabel_signedWire]
+  exact sortSeries_symm_signedWire _ _ _
+
+/-- **The tensor of morphisms is their sum** (Paper III at main 0e8f3800, Theorem 2.8, LOG-008,
+`f ⊗ g := f + g`), read in `Sym` along a placement of `R ⊗ R'` and `S ⊗ S'`. -/
+theorem toSym_tensorHom {R S R' S' : CalculusProg Sym}
+    (i : (R.ports ⊕ R'.ports) ⊕ (S.ports ⊕ S'.ports) ↪ Sym) (f : R ⟶ S) (g : R' ⟶ S') :
+    CalculusProg.toSym (R := R ⊗ R') (S := S ⊗ S') i (f ⊗ₘ g) =
+      CalculusProg.toSym ((Embedding.sumMap Embedding.inl Embedding.inl).trans i) f +
+        CalculusProg.toSym ((Embedding.sumMap Embedding.inr Embedding.inr).trans i) g := by
+  unfold CalculusProg.toSym
+  rw [Prog.tensorHom_def', Prog.tensorHom_series, map_add, ← ExecutionRules.relabel_trans,
+    ← ExecutionRules.relabel_trans, map_add]
+
+/-- Composing with wires first moves the placement of the domain along them. -/
+theorem toSym_wires_comp {R S Q : CalculusProg Sym} (i : R.ports ⊕ Q.ports ↪ Sym)
+    (e : Prog.Relabelling R S) (f : S ⟶ Q) :
+    toSym i (Prog.wires e ≫ f) =
+      toSym ((Embedding.sumMap e.toEquiv.symm.toEmbedding (Embedding.refl _)).trans i) f := by
+  unfold toSym
+  rw [Prog.wires_comp_series, ← ExecutionRules.relabel_trans]
+
+/-- Composing with wires last moves the placement of the codomain along them. -/
+theorem toSym_comp_wires {Q R S : CalculusProg Sym} (i : Q.ports ⊕ S.ports ↪ Sym)
+    (f : Q ⟶ R) (e : Prog.Relabelling R S) :
+    toSym i (f ≫ Prog.wires e) =
+      toSym ((Embedding.sumMap (Embedding.refl _) e.toEquiv.toEmbedding).trans i) f := by
+  unfold toSym
+  rw [Prog.comp_wires_series, ← ExecutionRules.relabel_trans]
+
+/-- A morphism read along two placements that agree. -/
+theorem toSym_congr {R S : CalculusProg Sym} {i j : R.ports ⊕ S.ports ↪ Sym}
+    (h : ∀ x, i x = j x) (f : R ⟶ S) : toSym i f = toSym j f := by
+  rw [show i = j from DFunLike.ext _ _ h]
+
+/-- The unit `I → R* ⊗ R` of Prog of the calculus, read in `Sym`, is the identity of `R`. -/
+theorem toSym_coevaluation_ofDual (R : CalculusProg Sym)
+    (j : (Prog.unit : CalculusProg Sym).ports ⊕ (Prog.tensorObj (Prog.dual R) R).ports ↪ Sym) :
+    toSym j (Prog.coevaluation (Prog.Pairing.ofDual R)) =
+      toSym (R := R) (S := R) (Embedding.inr.trans j) (𝟙 R) := by
+  unfold toSym
+  rw [Prog.coevaluation_ofDual_series]
+  exact congrArg sortSeries.symm (ExecutionRules.relabel_trans _ j _).symm
+
+/-- The counit `R ⊗ R* → I` of Prog of the calculus, read in `Sym`, is the identity of `R`. -/
+theorem toSym_evaluation_ofDual (R : CalculusProg Sym)
+    (j : (Prog.tensorObj R (Prog.dual R)).ports ⊕ (Prog.unit : CalculusProg Sym).ports ↪ Sym) :
+    toSym j (Prog.evaluation (Prog.Pairing.ofDual R)) =
+      toSym (R := R) (S := R) (Embedding.inl.trans j) (𝟙 R) := by
+  unfold toSym
+  rw [Prog.evaluation_ofDual_series]
+  exact congrArg sortSeries.symm (ExecutionRules.relabel_trans _ j _).symm
+
+end CalculusProg
+
 /-! ## The category -/
 
 /-- **Paper III's `Prog`** (Paper III at main 0e8f3800, Definition 2.7, LOG-007): its objects
@@ -153,52 +256,7 @@ theorem toSym_comp [DecidableEq Sym] {R S Q : InterfaceProg Sym}
   rw [← Interface.range_subtype S]
   exact h
 
-/-! ## Wires and identities -/
-
-/-- **The wire** `[a^∓(y), b^±(y)]` of the sign `±` from `a` to `b`, with the weight `1`, a
-series at 1 over `Sym` (Paper III at main 0e8f3800, Definition 2.7, LOG-007). -/
-noncomputable def wireSeries (s : Sign) (a b : Sym) : Series Sym :=
-  Series.single (Configuration.mk [.literal ⟨s.flip, a, .var 0⟩, .literal ⟨s, b, .var 0⟩]) 1
-
-/-- The wire of the sorted series, read in `Sym`, is Paper III's wire. -/
-theorem sortSeries_symm_signedWire (s : Sign) (a b : Sym) :
-    sortSeries.symm (signedWire (SortedSeries.wire (Γ := Sym)) s a b) = wireSeries s a b := by
-  have key : ∀ a b : Sym, sortSeries.symm (SortedSeries.wire (Γ := Sym) a b) =
-      Series.single (Configuration.mk [.literal ⟨.neg, a, .var 0⟩, .literal ⟨.pos, b, .var 0⟩])
-        1 := by
-    intro a b
-    have hw : SortedSeries.wireConfiguration (Γ := Sym) a b =
-        (Configuration.mk [.literal ⟨.neg, a, .var 0⟩, .literal ⟨.pos, b, .var 0⟩]).sort := by
-      rw [Configuration.sort, Configuration.mapSymbols_mk]
-      rfl
-    funext E
-    rw [sortSeries_symm_apply, SortedSeries.wire_val, hw]
-    unfold Series.single
-    split_ifs with h1 h2 h2
-    · rfl
-    · exact absurd (Configuration.sort_injective h1) h2
-    · exact absurd (congrArg Configuration.sort h2) h1
-    · rfl
-  cases s with
-  | pos => exact key a b
-  | neg =>
-    show sortSeries.symm (SortedSeries.wire (Γ := Sym) b a) = _
-    rw [key, wireSeries]
-    congr 1
-    exact mk_eq_mk_of_perm (List.Perm.swap _ _ _)
-
-/-- **The wires of a relabelling, read in `Sym`**: for each port `a`, the wire of its sign from
-the place of `a` to the place of its image. -/
-theorem toSym_wires {R S : CalculusProg Sym} (i : R.ports ⊕ S.ports ↪ Sym)
-    (e : Prog.Relabelling R S) :
-    CalculusProg.toSym i (Prog.wires e) =
-      ∑ a, wireSeries (R.sign a) (i (Sum.inl a)) (i (Sum.inr (e.toEquiv a))) := by
-  unfold CalculusProg.toSym
-  rw [show (Prog.wires e).series = Prog.wireSeries e from rfl, Prog.wireSeries, map_sum,
-    map_sum]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [ExecutionRules.relabel_signedWire]
-  exact sortSeries_symm_signedWire _ _ _
+/-! ## Identities -/
 
 /-- **The identity is made of wires** (Paper III at main 0e8f3800, Definition 2.7, LOG-007):
 `id_R = ∑_{a ∈ R} [a^∓(y), a'^±(y)]`, read in `Sym` with the codomain placed on a relabelled
@@ -206,21 +264,8 @@ copy `a ↦ a'` of `R` with no symbol of `R`. -/
 theorem toSym_id (R : InterfaceProg Sym) (c : R.symbols ↪ Sym)
     (hc : ∀ a b, Embedding.subtype (· ∈ R.symbols) a ≠ c b) :
     toSym (sumElimEmbedding (Embedding.subtype _) c hc) (𝟙 R) =
-      ∑ a : R.symbols, wireSeries (R.sign a) (a : Sym) (c a) :=
-  toSym_wires (R := R.toProg) _ (Prog.Relabelling.refl _)
-
-/-! ## Tensor products of morphisms -/
-
-/-- **The tensor of morphisms is their sum** (Paper III at main 0e8f3800, Theorem 2.8, LOG-008,
-`f ⊗ g := f + g`), read in `Sym` along a placement of `R ⊗ R'` and `S ⊗ S'`. -/
-theorem toSym_tensorHom {R S R' S' : CalculusProg Sym}
-    (i : (R.ports ⊕ R'.ports) ⊕ (S.ports ⊕ S'.ports) ↪ Sym) (f : R ⟶ S) (g : R' ⟶ S') :
-    CalculusProg.toSym (R := R ⊗ R') (S := S ⊗ S') i (f ⊗ₘ g) =
-      CalculusProg.toSym ((Embedding.sumMap Embedding.inl Embedding.inl).trans i) f +
-        CalculusProg.toSym ((Embedding.sumMap Embedding.inr Embedding.inr).trans i) g := by
-  unfold CalculusProg.toSym
-  rw [Prog.tensorHom_def', Prog.tensorHom_series, map_add, ← ExecutionRules.relabel_trans,
-    ← ExecutionRules.relabel_trans, map_add]
+      ∑ a : R.symbols, CalculusProg.wireSeries (R.sign a) (a : Sym) (c a) :=
+  CalculusProg.toSym_wires (R := R.toProg) _ (Prog.Relabelling.refl _)
 
 /-! ## Scalars -/
 
@@ -525,60 +570,7 @@ relabelled copies. -/
 noncomputable def equivalence : InterfaceProg Sym ≌ CalculusProg Sym :=
   (toCalculus (Sym := Sym)).asEquivalence
 
-end InterfaceProg
-
-/-! ## Wires read in `Sym` -/
-
-namespace CalculusProg
-
-variable {Sym : Type u}
-
-/-- Composing with wires first moves the placement of the domain along them. -/
-theorem toSym_wires_comp {R S Q : CalculusProg Sym} (i : R.ports ⊕ Q.ports ↪ Sym)
-    (e : Prog.Relabelling R S) (f : S ⟶ Q) :
-    toSym i (Prog.wires e ≫ f) =
-      toSym ((Embedding.sumMap e.toEquiv.symm.toEmbedding (Embedding.refl _)).trans i) f := by
-  unfold toSym
-  rw [Prog.wires_comp_series, ← ExecutionRules.relabel_trans]
-
-/-- Composing with wires last moves the placement of the codomain along them. -/
-theorem toSym_comp_wires {Q R S : CalculusProg Sym} (i : Q.ports ⊕ S.ports ↪ Sym)
-    (f : Q ⟶ R) (e : Prog.Relabelling R S) :
-    toSym i (f ≫ Prog.wires e) =
-      toSym ((Embedding.sumMap (Embedding.refl _) e.toEquiv.toEmbedding).trans i) f := by
-  unfold toSym
-  rw [Prog.comp_wires_series, ← ExecutionRules.relabel_trans]
-
-/-- A morphism read along two placements that agree. -/
-theorem toSym_congr {R S : CalculusProg Sym} {i j : R.ports ⊕ S.ports ↪ Sym}
-    (h : ∀ x, i x = j x) (f : R ⟶ S) : toSym i f = toSym j f := by
-  rw [show i = j from DFunLike.ext _ _ h]
-
-/-- The unit `I → R* ⊗ R` of Prog of the calculus, read in `Sym`, is the identity of `R`. -/
-theorem toSym_coevaluation_ofDual (R : CalculusProg Sym)
-    (j : (Prog.unit : CalculusProg Sym).ports ⊕ (Prog.tensorObj (Prog.dual R) R).ports ↪ Sym) :
-    toSym j (Prog.coevaluation (Prog.Pairing.ofDual R)) =
-      toSym (R := R) (S := R) (Embedding.inr.trans j) (𝟙 R) := by
-  unfold toSym
-  rw [Prog.coevaluation_ofDual_series]
-  exact congrArg sortSeries.symm (ExecutionRules.relabel_trans _ j _).symm
-
-/-- The counit `R ⊗ R* → I` of Prog of the calculus, read in `Sym`, is the identity of `R`. -/
-theorem toSym_evaluation_ofDual (R : CalculusProg Sym)
-    (j : (Prog.tensorObj R (Prog.dual R)).ports ⊕ (Prog.unit : CalculusProg Sym).ports ↪ Sym) :
-    toSym j (Prog.evaluation (Prog.Pairing.ofDual R)) =
-      toSym (R := R) (S := R) (Embedding.inl.trans j) (𝟙 R) := by
-  unfold toSym
-  rw [Prog.evaluation_ofDual_series]
-  exact congrArg sortSeries.symm (ExecutionRules.relabel_trans _ j _).symm
-
-end CalculusProg
-
 /-! ## Theorem 2.8 for the paper's own interfaces -/
-
-namespace InterfaceProg
-
-variable {Sym : Type u} [Infinite Sym]
 
 theorem tensorObj_eq (R S : InterfaceProg Sym) : R ⊗ S = Interface.tensor R S :=
   rfl
@@ -604,7 +596,7 @@ theorem toSym_tensorHom_of_disjoint {R S R' S' : InterfaceProg Sym}
   refine (congrArg (CalculusProg.toSym _) hfg).trans ?_
   refine (CalculusProg.toSym_wires_comp _ _ _).trans ?_
   refine (CalculusProg.toSym_comp_wires _ _ _).trans ?_
-  refine (toSym_tensorHom _ f.hom g.hom).trans ?_
+  refine (CalculusProg.toSym_tensorHom _ f.hom g.hom).trans ?_
   congr 1
   · refine CalculusProg.toSym_congr (fun x => ?_) _
     rcases x with a | a <;> rfl
@@ -678,10 +670,10 @@ theorem compactClosed :
     (∀ R : InterfaceProg Sym,
       toSym (Interface.place Interface.empty (Interface.tensor R.dual R)
           (Interface.disjoint_empty_left _)) (η_ R.dual R) =
-        ∑ a : R.symbols, wireSeries (R.sign a) (a : Sym) (Interface.copy R.dual R a) ∧
+        ∑ a : R.symbols, CalculusProg.wireSeries (R.sign a) (a : Sym) (Interface.copy R.dual R a) ∧
       toSym (Interface.place (Interface.tensor R R.dual) Interface.empty
           (Interface.disjoint_empty_right _)) (ε_ R.dual R) =
-        ∑ a : R.symbols, wireSeries (R.sign a) (a : Sym) (Interface.copy R R.dual a)) ∧
+        ∑ a : R.symbols, CalculusProg.wireSeries (R.sign a) (a : Sym) (Interface.copy R R.dual a)) ∧
     (∀ s t : (empty : InterfaceProg Sym) ⟶ empty,
       (scalarEquiv (s ≫ t)).1 = (scalarEquiv s).1 + (scalarEquiv t).1) ∧
     (scalarEquiv (𝟙 (empty : InterfaceProg Sym))).1 = 0 :=
