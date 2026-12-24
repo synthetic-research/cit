@@ -670,10 +670,17 @@ a_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and
 \size{t}, \size{t'} &\le (1 + m)\, \frac{h(h + 1)}{2} + m.
 \end{leftdisplay}
 \end{theorem}
-% status: partly Lean: principal_height (the height), execution_size,
-% principal_size, endpoint_bound and nodes_le_polynomial (the weaker size
-% bound (1 + 2m)(h + 1)^2 + m), at main 603d9447; by hand: proof in the
-% paper, with the bound (1 + m)h(h + 1)/2 + m
+% status: Lean: Contraction.Residuals.polynomial_residuals, for flows
+% renamed apart along a path and every principal unifier: the residual is
+% balanced, of rank at most 2 as the number of distinct variables
+% (ResourceClosure.principal_path_rank_cap), with heights at most h
+% (Contraction.GradedFlows.balanced_products) and sizes at most
+% (1 + m)h(h + 1)/2 + m (Contraction.Residuals.residual_nodes_le_polynomial,
+% through the largest residual M(m, h) of Theorem "Largest residuals", not
+% through pruning), at main d57724d5; also, by pruning, the weaker size
+% bound (1 + 2m)(h + 1)^2 + m for flows that need not be linear:
+% principal_height, execution_size, principal_size, endpoint_bound and
+% nodes_le_polynomial, at main 603d9447
 
 \begin{proof}
 Balance, rank and height come from Theorem~\ref{thm:composition-bound}(3)
@@ -717,7 +724,16 @@ one more symbol $\sy c$ in their arguments, reaches it in the left
 argument of its residual, and the reversed path reaches it in the right
 argument.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: Contraction.Residuals.largest_residuals (for
+% h >= 1 and m >= 2h + 1, both arguments of the residual of every such
+% path, renamed apart, have at most M(m, h) nodes, for every principal
+% unifier, and some path reaches M(m, h) in its left argument),
+% Contraction.Residuals.residual_witness (the path of the paper, of
+% h(h + 1)/2 flows with the one symbol c besides their variables, whose
+% residual has a left argument of M(m, h) nodes for every principal
+% unifier) and Contraction.Residuals.residual_witness_reversed (the
+% reversed path reaches M(m, h) in the right argument), at main 1bf154c4;
+% by hand: that the flows of the witness are distinct
 % checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
 
 The \emph{reversed} path takes the flows $[\sy a^-(t'), \sy a^+(t)]$ in
@@ -769,7 +785,12 @@ holes, and at most $f(d)$ otherwise.
   2^{h - 1} + 3$.
 \end{enumerate}
 \end{corollary}
-% status: by hand, proof in the paper
+% status: Lean: Contraction.Residuals.largestResidual_two_mul_add_one
+% (3 M(2h + 1, h) = h^3 + 5h + 3, for every h) and
+% Contraction.Residuals.largestResidual_eq_pow_iff (for h >= 2 and
+% m >= 2h + 1, M(m, h) = 2^(h+1) - 1 exactly when m >= 2^(h-1) + 3), with
+% M(m, h) as in Theorem "Largest residuals"
+% (Contraction.Residuals.largestResidual), at main 1bf154c4
 
 So $M(2h + 1, h) = 3, 7, 15, 29, 51, 83, 127, 185$ for $h = 1, \dots, 8$.
 At $m = 15$ and $h = 4$ the largest residual is the complete tree of $31$

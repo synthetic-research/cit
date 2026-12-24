@@ -971,14 +971,35 @@
    "end_line": 672,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
-   "status_class": "partly Lean",
-   "status": "partly Lean: principal_height (the height), execution_size, principal_size, endpoint_bound and nodes_le_polynomial (the weaker size bound (1 + 2m)(h + 1)^2 + m), at main 603d9447; by hand: proof in the paper, with the bound (1 + m)h(h + 1)/2 + m",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: Contraction.Residuals.polynomial_residuals, for flows renamed apart along a path and every principal unifier: the residual is balanced, of rank at most 2 as the number of distinct variables (ResourceClosure.principal_path_rank_cap), with heights at most h (Contraction.GradedFlows.balanced_products) and sizes at most (1 + m)h(h + 1)/2 + m (Contraction.Residuals.residual_nodes_le_polynomial, through the largest residual M(m, h) of Theorem \"Largest residuals\", not through pruning), at main d57724d5; also, by pruning, the weaker size bound (1 + 2m)(h + 1)^2 + m for flows that need not be linear: principal_height, execution_size, principal_size, endpoint_bound and nodes_le_polynomial, at main 603d9447",
+   "lean": [
+    {
+     "name": "Contraction.Residuals.polynomial_residuals",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PolynomialResiduals.lean",
+     "line": 52
+    },
+    {
+     "name": "ResourceClosure.principal_path_rank_cap",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 353
+    },
+    {
+     "name": "Contraction.GradedFlows.balanced_products",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean",
+     "line": 125
+    },
+    {
+     "name": "Contraction.Residuals.residual_nodes_le_polynomial",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/LargestResiduals.lean",
+     "line": 162
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 678,
-     "end_line": 692
+     "line": 685,
+     "end_line": 699
     }
    ],
    "cites": [
@@ -1005,13 +1026,29 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 707,
-   "end_line": 719,
+   "line": 714,
+   "end_line": 726,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument), Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, whose residual has a left argument of M(m, h) nodes for every principal unifier) and Contraction.Residuals.residual_witness_reversed (the reversed path reaches M(m, h) in the right argument), at main 1bf154c4; by hand: that the flows of the witness are distinct checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)",
+   "lean": [
+    {
+     "name": "Contraction.Residuals.largest_residuals",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean",
+     "line": 630
+    },
+    {
+     "name": "Contraction.Residuals.residual_witness",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean",
+     "line": 597
+    },
+    {
+     "name": "Contraction.Residuals.residual_witness_reversed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean",
+     "line": 614
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
@@ -1041,13 +1078,29 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 764,
-   "end_line": 771,
+   "line": 780,
+   "end_line": 787,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: Contraction.Residuals.largestResidual_two_mul_add_one (3 M(2h + 1, h) = h^3 + 5h + 3, for every h) and Contraction.Residuals.largestResidual_eq_pow_iff (for h >= 2 and m >= 2h + 1, M(m, h) = 2^(h+1) - 1 exactly when m >= 2^(h-1) + 3), with M(m, h) as in Theorem \"Largest residuals\" (Contraction.Residuals.largestResidual), at main 1bf154c4",
+   "lean": [
+    {
+     "name": "Contraction.Residuals.largestResidual_two_mul_add_one",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean",
+     "line": 65
+    },
+    {
+     "name": "Contraction.Residuals.largestResidual_eq_pow_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean",
+     "line": 137
+    },
+    {
+     "name": "Contraction.Residuals.largestResidual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualCounts.lean",
+     "line": 66
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
@@ -1071,8 +1124,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 785,
-   "end_line": 797,
+   "line": 806,
+   "end_line": 818,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
