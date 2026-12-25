@@ -17,7 +17,8 @@ first, so that the subtree at the address `g` holds the addresses that end with 
   `Width/TreeGluing.lean`): the subtree at `g`, rooted at `g`, whose address `c` is the address
   `c ++ g` of the tree (`mem_below`, `below_label`), obtained by taking the subtree below a child
   of the root once for each step of `g`; and the tree without the addresses that end with `c`.
-  Both keep trees well formed and links between partners.
+  `below` keeps trees well formed, and `prune` does when `c` is not empty; both keep links
+  between partners.
 * **Closings** (`AddressTree.closeWith`): the interaction of a well-formed tree with one more link
   is connected and of cycle rank `1` (`WellFormed.connected_closeWith`,
   `WellFormed.cycleRank_closeWith`, from `WellFormed.length_links`: a tree has one link fewer than

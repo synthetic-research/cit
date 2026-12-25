@@ -43,7 +43,7 @@ Uses, from the core: `Interaction` with `literal`, `links`, `equations`, `Solvab
 `Interaction.inst_lt_of_literal_eq_some`, `Interaction.Iso` with `Iso.solves_rename` and
 `Iso.literal_relabel`; `FiniteUnification.Solves`, `compose`, `Solves.compose`; `Term.Absent`,
 `Term.subst_pair`, `Term.subst_rename`; `ProtectedFork.height`; `slot`, `renameSlots`,
-`renameSlots_slot`, `Occurrence.relabel_inst`. From this package:
+`renameSlots_slot`, `Occurrence.relabel`, `Occurrence.relabel_inst`. From this package:
 `Width/Rounds.lean` (`Place`, `Place.child`, `TermAt`, `TermAt.unique`, `TermAt.child`,
 `IsPlace`, `OnR`, `SameNode`, `Base`, `Related`, `related_places`, `sameNode_related`,
 `IsMatching.base_link`, `subtermAt`, `subtermAt_cons_eq_some`), `Width/Matchings.lean`

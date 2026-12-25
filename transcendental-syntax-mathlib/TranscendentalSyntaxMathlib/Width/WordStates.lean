@@ -44,7 +44,8 @@ Uses, from the core: `ResourcePath.Path`, `realizes`, `allRules`, `Path.allRules
 From this package: `Width/DisjointFlows.lean` (`Rectangle`, `Rectangle.congr`,
 `disjoint_iff_rectangle`), `Width/SharedValues.lean` (`FlowOf`, `realizes_of_flowOf`,
 `agree_of_subst`), `Width/RouteRelations.lean` (`relComp`), `Width/BalancedProducts.lean`
-(`mem_occurrences_iff`) and `Unification/UnifierHeight.lean` (`nodes_add_one_le_pow`).
+(`mem_occurrences_iff`) and `Unification/UnifierHeight.lean` (`nodes_add_one_le_pow`). From
+Mathlib: `List.sublists`, `List.mem_sublists`.
 -/
 
 namespace Contraction

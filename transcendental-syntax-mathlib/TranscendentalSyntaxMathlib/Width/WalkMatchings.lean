@@ -57,7 +57,7 @@ Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `lite
 `endpoints_nodup_iff`, `exists_linked_of_mem_endpoints`, `Linked.eq_of_linked`,
 `Linked.left_mem_endpoints`, `Linked.right_mem_endpoints`, `argument_eq_some`,
 `inst_lt_of_literal_eq_some`, `solves_equations_iff`; `Occurrence.eq_mk`, `Occurrence.relabel`;
-`Literal.Complementary.symm`; `slot`, `Term.subst_rename`. From Mathlib: `Cycle`, `Cycle.Chain`,
+`slot`, `Term.subst_rename`. From Mathlib: `Cycle`, `Cycle.Chain`,
 `Cycle.chain_coe_cons`, `List.isChain_iff_getElem`, `Equiv.Perm`, `Function.Involutive.toPerm`,
 `Equiv.Perm.SameCycle` with `exists_nat_pow_eq`, `sameCycle_apply_right` and
 `sameCycle_pow_right`, `conj_zpow`, `Function.minimalPeriod` with `iterate_mod_minimalPeriod_eq`,
