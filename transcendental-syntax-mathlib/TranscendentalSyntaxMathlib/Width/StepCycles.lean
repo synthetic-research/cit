@@ -21,10 +21,12 @@ main 556a49f3, Section 7.7, with the proof of Appendix A.6 ("Cycle rank one", pr
   with the least period `m` of that step under the map (Mathlib's `Function.minimalPeriod`), whose
   `m` steps are different, and it is `n / m` copies of the cycle they form.
 * **The height `D_P`** (`cycleHeight`): the least `D` within which the matching of each cycle has
-  a ground unifier, when it is solvable. The cycles are finitely many (`mem_cycleList`), and each
-  solvable matching has a ground unifier within some height (`exists_hasGroundUnifier_of_solvable`),
-  so these matchings have ground unifiers within `D_P` (`cycleHeight_spec`); `D_P` is the largest
-  of their least heights, or `0` if none is solvable (`cycleHeight_le`, `exists_cycleHeight_eq`).
+  a ground unifier, when it is solvable. The cycles are finitely many: the lists that stand for
+  them are among the permutations of the sublists of the steps (`cycleList`, `mem_cycleList`).
+  Each solvable matching has a ground unifier within some height
+  (`exists_hasGroundUnifier_of_solvable`), so these matchings have ground unifiers within `D_P`
+  (`cycleHeight_spec`); `D_P` is the largest of their least heights, or `0` if none is solvable
+  (`cycleHeight_le`, `exists_cycleHeight_eq`).
   The matchings of the rotations of a list are isomorphic (`isomorphic_walkMatching_rotate`), so
   these heights belong to the cycles.
 * **Row 10 of Theorem 7.12** (`DisjointStepCycles.satisfiesH_iff`): under row 10, (H) holds
@@ -289,20 +291,28 @@ noncomputable def stepList [Fintype ι] : List (Step ι) :=
   (Finset.univ : Finset ι).toList.flatMap fun j =>
     (positionsOnR P R j).toList.flatMap fun p => (positionsOnR P R j).toList.map fun q => ⟨j, p, q⟩
 
+/-- Every step of `P` on `R` is in `stepList P R`. -/
 theorem mem_stepList [Fintype ι] {s : Step ι} (hs : IsStep P R s) : s ∈ stepList P R := by
   simp only [stepList, List.mem_flatMap, List.mem_map, Finset.mem_toList, Finset.mem_univ,
     true_and]
   exact ⟨s.index, s.entry, mem_positionsOnR.mpr hs.1, s.exit, mem_positionsOnR.mpr hs.2.1, rfl⟩
 
+variable (P R) in
+/-- The permutations of the sublists of the list of steps: among them are the lists that stand
+for the cycles of the step graph (`mem_cycleList`). -/
+noncomputable def cycleList [Fintype ι] : List (List (Step ι)) :=
+  (stepList P R).sublists.flatMap List.permutations
+
 /-- **The cycles of the step graph are finitely many** (Appendix A.6, proof of row 10): the lists
-that stand for them are permutations of sublists of the list of steps. -/
+that stand for them are in `cycleList P R`, the permutations of sublists of the list of steps. -/
 theorem mem_cycleList [Fintype ι] {W : List (Step ι)} (hW : IsStepCycle P R (W : Cycle (Step ι))) :
-    W ∈ (stepList P R).sublists.flatMap List.permutations := by
+    W ∈ cycleList P R := by
   obtain ⟨hnd, hW⟩ := isStepCycle_coe_iff.mp hW
   have hsub : W ⊆ stepList P R := fun s hs => by
     obtain ⟨i, hi⟩ := List.mem_iff_getElem?.mp hs
     exact mem_stepList (hW.isStep hi)
   obtain ⟨l, hperm, hl⟩ := List.subperm_of_subset hnd hsub
+  unfold cycleList
   exact List.mem_flatMap.mpr ⟨l, List.mem_sublists.mpr hl, List.mem_permutations.mpr hperm.symm⟩
 
 variable (P R) in
@@ -339,7 +349,7 @@ theorem exists_cycleHeight_bound [Fintype ι] (z : Symbol) :
         rcases List.mem_cons.mp hW' with rfl | hW'
         · exact absurd hs' hs
         · exact hD W' hW' hs'
-  obtain ⟨D, hD⟩ := key ((stepList P R).sublists.flatMap List.permutations)
+  obtain ⟨D, hD⟩ := key (cycleList P R)
   exact ⟨D, fun W hW hs => hD W (mem_cycleList hW) hs⟩
 
 /-- **The matching of every cycle, when solvable, has a ground unifier within `D_P`.** The symbol

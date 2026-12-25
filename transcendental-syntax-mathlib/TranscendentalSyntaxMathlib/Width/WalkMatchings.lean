@@ -243,20 +243,25 @@ section WalkMatchings
 
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} {W : List (Step ι)}
 
+/-- At a place `i` of `W` that holds the step `s`, `exitAt` is the exit of `s`. -/
 theorem exitAt_eq {i : Nat} {s : Step ι} (h : W[i]? = some s) : exitAt W i = s.exit := by
   simp [exitAt, h]
 
+/-- At a place `i` of `W` that holds the step `s`, `entryAt` is the entry of `s`. -/
 theorem entryAt_eq {i : Nat} {s : Step ι} (h : W[i]? = some s) : entryAt W i = s.entry := by
   simp [entryAt, h]
 
+/-- The links of the matching of `W` are the links `walkLink W i` for `i < W.length`. -/
 theorem mem_walkMatching_links {l : Link} :
     l ∈ (walkMatching W).links ↔ ∃ i < W.length, walkLink W i = l := by
   simp [walkMatching]
 
+/-- The matching of `W` has one instance for each step of `W`. -/
 @[simp] theorem length_walkMatching_instances (W : List (Step ι)) :
     (walkMatching W).instances.length = W.length := by
   simp [walkMatching]
 
+/-- Instance `i` of the matching of `W` is an instance of the index of the step at `i` of `W`. -/
 theorem getElem?_walkMatching_instances (W : List (Step ι)) (i : Nat) :
     (walkMatching W).instances[i]? = W[i]?.map Step.index := by
   simp [walkMatching]
@@ -266,11 +271,13 @@ theorem literal_walkMatching (P : ι → Clause Symbol) {i : Nat} {s : Step ι} 
     (p : Nat) : (walkMatching W).literal P ⟨i, p⟩ = literalAt P s.index p :=
   literal_eq_literalAt (by simp [walkMatching, h])
 
+/-- In a closed walk, the step graph has an edge from the step at `i` to the next one around. -/
 theorem IsClosedWalk.edge (hW : IsClosedWalk P R W) {i : Nat} (hi : i < W.length)
     {s s' : Step ι} (hs : W[i]? = some s) (hs' : W[(i + 1) % W.length]? = some s') :
     StepEdge P R s s' :=
   (cycle_chain_iff hW.1).mp hW.2 i hi s s' hs hs'
 
+/-- Each element of a closed walk is a step of `P` on `R`. -/
 theorem IsClosedWalk.isStep (hW : IsClosedWalk P R W) {i : Nat} {s : Step ι}
     (hs : W[i]? = some s) : IsStep P R s := by
   have hi := (List.getElem?_eq_some_iff.mp hs).1
@@ -385,8 +392,16 @@ end WalkMatchings
 
 /-! ## Rotations -/
 
-/-- A rotation by `r` read back: `((i + r) % n + (n - r % n)) % n = i` for `i < n`, and every
-`j < n` is `(i + r) % n` for `i = (j + (n - r % n)) % n`. -/
+/-- A rotation by `r` read back: `((i + r) % n + (n - r % n)) % n = i` for `i < n`. -/
+theorem add_mod_add_sub_mod {n r i : Nat} (hn : 0 < n) (hi : i < n) :
+    ((i + r) % n + (n - r % n)) % n = i := by
+  have hr := Nat.mod_add_div r n
+  have hr' := Nat.mod_lt r hn
+  rw [Nat.mod_add_mod, show i + r + (n - r % n) = i + n + n * (r / n) by omega,
+    Nat.add_mul_mod_self_left, Nat.add_mod_right, Nat.mod_eq_of_lt hi]
+
+/-- A rotation by `r` reaches every place: every `j < n` is `(i + r) % n` for
+`i = (j + (n - r % n)) % n`. -/
 theorem add_sub_mod_add_mod {n r j : Nat} (hn : 0 < n) (hj : j < n) :
     ((j + (n - r % n)) % n + r) % n = j := by
   have hr := Nat.mod_add_div r n
@@ -405,13 +420,8 @@ theorem isomorphic_walkMatching_rotate (W : List (Step ι)) (r : Nat) :
     exact Interaction.Isomorphic.refl _
   have hrot : ∀ i < W.length, (W.rotate r)[i]? = W[(i + r) % W.length]? := fun i hi =>
     List.getElem?_rotate hi
-  have hinv : ∀ i < W.length, ((i + r) % W.length + (W.length - r % W.length)) % W.length = i := by
-    intro i hi
-    have hr := Nat.mod_add_div r W.length
-    have hr' := Nat.mod_lt r hn
-    rw [Nat.mod_add_mod, show i + r + (W.length - r % W.length) =
-        i + W.length + W.length * (r / W.length) by omega,
-      Nat.add_mul_mod_self_left, Nat.add_mod_right, Nat.mod_eq_of_lt hi]
+  have hinv : ∀ i < W.length, ((i + r) % W.length + (W.length - r % W.length)) % W.length = i :=
+    fun _ hi => add_mod_add_sub_mod hn hi
   let xs : List Nat := (List.range W.length).map fun i => (i + r) % W.length
   have hxslen : xs.length = W.length := by simp [xs]
   have hxs : ∀ i < W.length, Interaction.listMap xs i = (i + r) % W.length := fun i hi => by
