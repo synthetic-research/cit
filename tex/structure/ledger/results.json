@@ -1948,7 +1948,7 @@
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "Lean",
-   "status": "Lean: (1) for the groupoids of marked matchings, Contraction.ContractionSystem.marked, with Contraction.ContractionSystem.Marked.instGroupoid and Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map over R_k induces on them, Contraction.ContractionSystem.markedMap, which keeps weights and degrees when the map does, Contraction.ContractionSystem.markedMap_keeps, at main 5a68ddc7; (1) for families and executions, Contraction.ContractionSystem.fam and Contraction.ContractionSystem.int, and in (2) the maps induced on them, Contraction.ContractionSystem.famMap and Contraction.ContractionSystem.intMap, which keep weights and degrees when the map does, Contraction.ContractionSystem.famMap_keeps and Contraction.ContractionSystem.intMap_keeps, at main 09bdbe6c; in (2), that the induced maps keep identities and composites, Contraction.ContractionSystem.markedMap_id, Contraction.ContractionSystem.markedMap_comp, Contraction.ContractionSystem.famMap_id, Contraction.ContractionSystem.famMap_comp, Contraction.ContractionSystem.intMap_id and Contraction.ContractionSystem.intMap_comp, and that an isomorphism over R_k between two maps induces one between the induced maps, with the components of the text, Contraction.ContractionSystem.markedMap_isoOverBy with Contraction.ContractionSystem.markedMapIso_hom_app_base, Contraction.ContractionSystem.famMap_isoOverBy with Contraction.ContractionSystem.famMapIso_hom_app, and Contraction.ContractionSystem.intMap_isoOverBy with Contraction.ContractionSystem.intMapIso_hom_app_base; and (3), Contraction.ContractionSystem.markedMap_isEquivalence, Contraction.ContractionSystem.famMap_isEquivalence and Contraction.ContractionSystem.intMap_isEquivalence, at main cf7aa4c8. There identities and composites are kept as equalities of maps over R_k, two maps being equal when their functors are equal and their bijections agree at every object, Contraction.ContractionSystem.MapOver.ext; an equivalence of groupoids is a functor that is full, faithful and essentially surjective; the positions outside a matching form a subtype, so the bijections on residuals are those of the positions they restrict; and selections give marks to every pair of types, read only on the complementary pairs",
+   "status": "Lean: (1) for the groupoids of marked matchings, Contraction.ContractionSystem.marked, with Contraction.ContractionSystem.Marked.instGroupoid and Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map over R_k induces on them, Contraction.ContractionSystem.markedMap, which keeps weights and degrees when the map does, Contraction.ContractionSystem.markedMap_keeps, at main 5a68ddc7; (1) for families and executions, Contraction.ContractionSystem.fam and Contraction.ContractionSystem.int, and in (2) the maps induced on them, Contraction.ContractionSystem.famMap and Contraction.ContractionSystem.intMap, which keep weights and degrees when the map does, Contraction.ContractionSystem.famMap_keeps and Contraction.ContractionSystem.intMap_keeps, at main 09bdbe6c; in (2), that the induced maps keep identities and composites, Contraction.ContractionSystem.markedMap_id, Contraction.ContractionSystem.markedMap_comp, Contraction.ContractionSystem.famMap_id, Contraction.ContractionSystem.famMap_comp, Contraction.ContractionSystem.intMap_id and Contraction.ContractionSystem.intMap_comp, and that an isomorphism over R_k between two maps induces one between the induced maps, with the components of the text, Contraction.ContractionSystem.markedMap_isoOverBy with Contraction.ContractionSystem.markedMapIso_hom_app_base, Contraction.ContractionSystem.famMap_isoOverBy with Contraction.ContractionSystem.famMapIso_hom_app, and Contraction.ContractionSystem.intMap_isoOverBy with Contraction.ContractionSystem.intMapIso_hom_app_base; and (3), Contraction.ContractionSystem.markedMap_isEquivalence, Contraction.ContractionSystem.famMap_isEquivalence and Contraction.ContractionSystem.intMap_isEquivalence, at main cf7aa4c8. There identities and composites are kept as equalities of maps over R_k, two maps being equal when their functors are equal and their bijections agree at every object, Contraction.ContractionSystem.MapOver.ext_pos; an equivalence of groupoids is a functor that is full, faithful and essentially surjective; the positions outside a matching form a subtype, so the bijections on residuals are those of the positions they restrict; and selections give marks to every pair of types, read only on the complementary pairs",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.marked",
@@ -2008,82 +2008,82 @@
     {
      "name": "Contraction.ContractionSystem.markedMap_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 127
+     "line": 108
     },
     {
      "name": "Contraction.ContractionSystem.markedMap_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 133
+     "line": 114
     },
     {
      "name": "Contraction.ContractionSystem.famMap_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 203
+     "line": 184
     },
     {
      "name": "Contraction.ContractionSystem.famMap_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 207
+     "line": 188
     },
     {
      "name": "Contraction.ContractionSystem.intMap_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 290
+     "line": 271
     },
     {
      "name": "Contraction.ContractionSystem.intMap_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 296
+     "line": 277
     },
     {
      "name": "Contraction.ContractionSystem.markedMap_isoOverBy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 169
+     "line": 150
     },
     {
      "name": "Contraction.ContractionSystem.markedMapIso_hom_app_base",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 164
+     "line": 145
     },
     {
      "name": "Contraction.ContractionSystem.famMap_isoOverBy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 231
+     "line": 212
     },
     {
      "name": "Contraction.ContractionSystem.famMapIso_hom_app",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 227
+     "line": 208
     },
     {
      "name": "Contraction.ContractionSystem.intMap_isoOverBy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 319
+     "line": 300
     },
     {
      "name": "Contraction.ContractionSystem.intMapIso_hom_app_base",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 314
+     "line": 295
     },
     {
      "name": "Contraction.ContractionSystem.markedMap_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 175
+     "line": 156
     },
     {
      "name": "Contraction.ContractionSystem.famMap_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 238
+     "line": 219
     },
     {
      "name": "Contraction.ContractionSystem.intMap_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 325
+     "line": 306
     },
     {
-     "name": "Contraction.ContractionSystem.MapOver.ext",
+     "name": "Contraction.ContractionSystem.MapOver.ext_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MapsAndEquivalences.lean",
-     "line": 53
+     "line": 55
     }
    ],
    "proofs": [

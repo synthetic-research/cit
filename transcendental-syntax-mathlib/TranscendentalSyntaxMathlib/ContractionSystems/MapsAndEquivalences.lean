@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.ContractionSystems.FamiliesOfExecutions
+import TranscendentalSyntaxMathlib.ContractionSystems.Families
 
 /-!
 # Maps and equivalences
@@ -11,11 +11,13 @@ over `R_k` between two maps induces one between the induced maps, and they carry
 `R_k` to equivalences over `R_k`. Part (1), the maps themselves and the weights and degrees of
 part (2) are in `MarkedMatchings.lean` and `Families.lean`.
 
-* `MapOver.ext`: two maps over `R_k` are equal when their functors are equal and their bijections
-  agree at every object.
-* `MapOver.exists_quasiInverse`: an equivalence over `R_k` has a map over `R_k` back whose
-  composites with it are isomorphic over `R_k` to the identities (from `MapOver.quasiInverse`);
-  `MapOver.isEquivalence_of_comp`: such a map back makes a map over `R_k` an equivalence.
+* `MapOver.ext_pos`: two maps over `R_k` are equal when their functors are equal and their
+  bijections agree at every object, the shared core's `Contraction.MapOver.ext` read on positions.
+* The map back of an equivalence over `R_k` is the shared core's
+  (`Contraction.MapOver.exists_quasiInverse`, `Contraction.MapOver.isEquivalence_of_comp`, in
+  `TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`): an equivalence over `R_k` has a map
+  over `R_k` back whose composites with it are isomorphic over `R_k` to the identities, and such a
+  map back makes a map over `R_k` an equivalence.
 * Identities and composites: `markedMap_id`, `markedMap_comp`, `famMap_id`, `famMap_comp`,
   `intMap_id`, `intMap_comp`, equalities of maps over `R_k`.
 * Isomorphisms: an isomorphism `β` over `R_k` between `(G, a)` and `(G', a')` induces the
@@ -49,15 +51,14 @@ variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w
   {Z : GroupoidOver.{u, v, w, w', t, t'} K}
 
 /-- **Two maps over `R_k` are equal** when their functors are equal and their bijections agree at
-every object. -/
-theorem MapOver.ext {F F' : MapOver X Y} (hG : F.functor = F'.functor)
+every object: the shared core's `Contraction.MapOver.ext`, read on positions. -/
+theorem MapOver.ext_pos {F F' : MapOver X Y} (hG : F.functor = F'.functor)
     (ha : ∀ z r, HEq (F.pos z r) (F'.pos z r)) : F = F' := by
   obtain ⟨G, a⟩ := F
   obtain ⟨G', a'⟩ := F'
-  subst hG
-  congr
-  exact Iso.ext (NatTrans.ext (funext fun z =>
-    ContractionSystem.hom_ext (Equiv.ext fun r => eq_of_heq (ha z r))))
+  obtain rfl : G = G' := hG
+  refine Contraction.MapOver.ext rfl fun z => ?_
+  simpa using ContractionSystem.hom_ext (Equiv.ext fun r => eq_of_heq (ha z r))
 
 /-- Equal maps over `R_k` have the same bijections. -/
 theorem MapOver.pos_heq {F F' : MapOver X Y} (h : F = F') (z : X.Obj) (r : (X.over.proj.obj z).S) :
@@ -70,26 +71,6 @@ theorem MapOver.IsoOverBy.pos {F F' : MapOver X Y} {β : F.functor ≅ F'.functo
     (hβ : F.IsoOverBy F' β) (z : X.Obj) (r : (X.over.proj.obj z).S) :
     (Y.over.proj.map (β.hom.app z)).toEquiv (F.pos z r) = F'.pos z r :=
   congrFun (congrArg DFunLike.coe (congrArg ConfigurationHom.toEquiv (hβ z))) r
-
-/-- **An equivalence over `R_k` has a quasi-inverse map over `R_k`**: a map `(H, b)` whose
-composites with `(G, a)` are isomorphic over `R_k` to the identities. -/
-theorem MapOver.exists_quasiInverse (F : MapOver X Y) [F.functor.IsEquivalence] :
-    ∃ (F' : MapOver Y X) (β : (F.comp F').functor ≅ (MapOver.id X.over).functor)
-      (γ : (F'.comp F).functor ≅ (MapOver.id Y.over).functor),
-      (F.comp F').IsoOverBy (MapOver.id X.over) β ∧
-        (F'.comp F).IsoOverBy (MapOver.id Y.over) γ := by
-  let e := F.functor.asEquivalence
-  exact ⟨F.quasiInverse e.inverse e.counitIso, e.unitIso.symm, e.counitIso,
-    F.comp_quasiInverse_isoOverBy _ _ e.unitIso.symm fun x => (e.counit_app_functor x).symm,
-    F.quasiInverse_comp_isoOverBy _ _⟩
-
-/-- A map over `R_k` is an equivalence over `R_k` when a map back has both composites isomorphic
-to the identities. -/
-theorem MapOver.isEquivalence_of_comp {F : MapOver X Y} {F' : MapOver Y X}
-    (β : (F.comp F').functor ≅ (MapOver.id X.over).functor)
-    (γ : (F'.comp F).functor ≅ (MapOver.id Y.over).functor) :
-    F.functor.IsEquivalence :=
-  (CategoryTheory.Equivalence.mk F.functor F'.functor β.symm γ).isEquivalence_functor
 
 end MapsOver
 
@@ -125,14 +106,14 @@ theorem markedMapFunctor_comp (F : MapOver X Y) (F' : MapOver Y Z) :
 
 /-- **`E_σ` keeps identities** (Paper I, Lemma 4.11(2)). -/
 theorem markedMap_id : markedMap h2 σ (MapOver.id X.over) = MapOver.id (marked h2 σ X).over :=
-  MapOver.ext (markedMapFunctor_id h2 σ) fun z _ =>
+  MapOver.ext_pos (markedMapFunctor_id h2 σ) fun z _ =>
     (Subtype.heq_iff_coe_eq fun s =>
       Iff.of_eq (congrArg (fun N => ∀ t ∈ N, s ∉ t) (map_sym2Equiv_refl z.N))).2 rfl
 
 /-- **`E_σ` keeps composites** (Paper I, Lemma 4.11(2)). -/
 theorem markedMap_comp (F : MapOver X Y) (F' : MapOver Y Z) :
     markedMap h2 σ (F.comp F') = (markedMap h2 σ F).comp (markedMap h2 σ F') :=
-  MapOver.ext (markedMapFunctor_comp h2 σ F F') fun z _ =>
+  MapOver.ext_pos (markedMapFunctor_comp h2 σ F F') fun z _ =>
     (Subtype.heq_iff_coe_eq fun s => Iff.of_eq (congrArg (fun N => ∀ t ∈ N, s ∉ t)
       (map_sym2Equiv_trans (F.pos z.y) (F'.pos (F.functor.obj z.y)) z.N))).2 rfl
 
@@ -201,12 +182,12 @@ theorem famMapFunctor_comp (F : MapOver X Y) (F' : MapOver Y Z) :
 
 /-- **`Fam` keeps identities** (Paper I, Lemma 4.11(2)). -/
 theorem famMap_id : famMap (MapOver.id X.over) = MapOver.id (fam X).over :=
-  MapOver.ext famMapFunctor_id fun _ _ => HEq.rfl
+  MapOver.ext_pos famMapFunctor_id fun _ _ => HEq.rfl
 
 /-- **`Fam` keeps composites** (Paper I, Lemma 4.11(2)). -/
 theorem famMap_comp (F : MapOver X Y) (F' : MapOver Y Z) :
     famMap (F.comp F') = (famMap F).comp (famMap F') :=
-  MapOver.ext (famMapFunctor_comp F F') fun _ _ => HEq.rfl
+  MapOver.ext_pos (famMapFunctor_comp F F') fun _ _ => HEq.rfl
 
 variable {F F' : MapOver X Y} (β : F.functor ≅ F'.functor)
 
@@ -288,14 +269,14 @@ theorem intMapFunctor_comp (F : MapOver X Y) (F' : MapOver Y Z) :
 
 /-- **`Int_σ` keeps identities** (Paper I, Lemma 4.11(2)). -/
 theorem intMap_id : intMap (MapOver.id X.over) h2 σ = MapOver.id (int h2 σ X).over :=
-  MapOver.ext (intMapFunctor_id h2 σ) fun e r =>
+  MapOver.ext_pos (intMapFunctor_id h2 σ) fun e r =>
     (MapOver.pos_heq (congrArg (markedMap h2 σ) famMap_id) e.toMarked r).trans
       (MapOver.pos_heq (markedMap_id h2 σ) e.toMarked r)
 
 /-- **`Int_σ` keeps composites** (Paper I, Lemma 4.11(2)). -/
 theorem intMap_comp (F : MapOver X Y) (F' : MapOver Y Z) :
     intMap (F.comp F') h2 σ = (intMap F h2 σ).comp (intMap F' h2 σ) :=
-  MapOver.ext (intMapFunctor_comp h2 σ F F') fun e r =>
+  MapOver.ext_pos (intMapFunctor_comp h2 σ F F') fun e r =>
     (MapOver.pos_heq (congrArg (markedMap h2 σ) (famMap_comp F F')) e.toMarked r).trans
       (MapOver.pos_heq (markedMap_comp h2 σ (famMap F) (famMap F')) e.toMarked r)
 
