@@ -239,6 +239,7 @@ This is a graph, not an order of folders. An order would let every folder import
 | Lists/Execution/Symmetric | Lists/Execution/Weighted |
 | Lists/AtOne | Lists/ConfigurationAlgebra, Lists/Execution/Weighted; core Ground |
 | Lists/AtOne/Prog | Lists/AtOne, ExecutionRules (I2) |
+| Lists/AtOne/Cfg | Lists/AtOne/Prog |
 | Lists/AtOne/Logic | Lists/AtOne/Prog, Connections, ProofNets |
 | Lists/AtOne/Graded | Lists/AtOne, Lists/Translation |
 | Lists/Observation | Lists/Cycles/ReverseProbes; core Width/SplitScanner |
@@ -249,7 +250,7 @@ This is a graph, not an order of folders. An order would let every folder import
 | Unification | core Terms/Unification |
 | Width | core Width/Chains, core Width/Patterns, Unification |
 
-The connection I1 added the edge Lists/ConfigurationAlgebra → ContractionSystems, through which the folder also reaches Algebra, so its row no longer lists Algebra. The connection I2 added the folder Lists/AtOne/Prog, with the edges Lists/AtOne/Prog → Lists/AtOne and Lists/AtOne/Prog → ExecutionRules, in place of the planned edge Lists/AtOne → ExecutionRules: the instance and its Prog need more than two modules, and Lists/AtOne itself keeps not reaching the abstract rules. The folder Lists/AtOne/Logic, with the edges Lists/AtOne/Logic → Lists/AtOne/Prog and Lists/AtOne/Logic → Connections, holds Paper III's logic on the series at 1: it takes the general results on Prog with a focus (Connections), such as the records and the focus F_rec, on the scalars of the series at 1. Neither Lists/AtOne/Prog nor Connections reaches it.
+The connection I1 added the edge Lists/ConfigurationAlgebra → ContractionSystems, through which the folder also reaches Algebra, so its row no longer lists Algebra. The connection I2 added the folder Lists/AtOne/Prog, with the edges Lists/AtOne/Prog → Lists/AtOne and Lists/AtOne/Prog → ExecutionRules, in place of the planned edge Lists/AtOne → ExecutionRules: the instance and its Prog need more than two modules, and Lists/AtOne itself keeps not reaching the abstract rules. The folder Lists/AtOne/Logic, with the edges Lists/AtOne/Logic → Lists/AtOne/Prog and Lists/AtOne/Logic → Connections, holds Paper III's logic on the series at 1: it takes the general results on Prog with a focus (Connections), such as the records and the focus F_rec, on the scalars of the series at 1. Neither Lists/AtOne/Prog nor Connections reaches it. The folder Lists/AtOne/Cfg, with the edge Lists/AtOne/Cfg → Lists/AtOne/Prog, holds a second model of the rules: the series at 1 under the product of series, with the expectation as execution, whose Prog is the category Cfg of Paper III's Section 8 (Theorem 8.3).
 
 The folder Lists/AtOne/Graded was added by #817, with the edges Lists/AtOne/Graded → Lists/AtOne and Lists/AtOne/Graded → Lists/Translation. Its one module, Values, holds Paper III's comparison of the execution of graded series with the execution at 1 (Lemma 2.6, rule (X1)): it computes the coefficients of an execution with Paper II's Theorem "Correspondence", through `Family.coeff_weightedExecution_eq_sum` of Lists/Translation/Execution. It is the bridge's one dependent outside cyclic words and counters (Section 9), and only the root file imports it.
 
