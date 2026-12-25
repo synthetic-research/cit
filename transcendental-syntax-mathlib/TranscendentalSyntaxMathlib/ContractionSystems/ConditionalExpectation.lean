@@ -1,4 +1,6 @@
-import TranscendentalSyntaxMathlib.ContractionSystems.SeriesLaws
+import TranscendentalSyntaxMathlib.ContractionSystems.ContractionFlow
+import TranscendentalSyntaxMathlib.ContractionSystems.ModuleLawSeries
+import TranscendentalSyntaxMathlib.ContractionSystems.StagingLaws
 
 /-!
 # Completeness is a conditional expectation
