@@ -313,7 +313,11 @@ Let $P$ be a finite programme over the infinite set of symbols of
   cycle is not solvable.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: (1), for any interaction and any unifier,
+% Contraction.Matchings.AddressAutomaton.Realises.denote_eq, and (2),
+% Contraction.Matchings.AddressAutomaton.IsRun.exists_pathMatching and
+% Contraction.Matchings.AddressAutomaton.IsRun.exists_closedWalk, at main
+% 70105bb1; by hand: (3)
 
 \begin{proof}
 (1) A descent or an ascent moves a letter between the place and the stack,
