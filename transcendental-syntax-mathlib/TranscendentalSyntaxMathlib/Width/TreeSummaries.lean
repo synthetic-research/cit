@@ -32,7 +32,7 @@ matchings are computed from the leaves up, and by Proposition 7.5(1) (`Width/Tre
   Every summary is realised by a tree whose root tuples it contains (`realised_of_mem`, through
   `AddressTree.attach`); and every well-formed tree whose links join partners has a summary whose
   tuples are root tuples of the tree (`exists_mem_treeSummaries`, by induction on the number of
-  addresses, through `AddressTree.remove` and `AddressTree.sub`).
+  addresses, through `AddressTree.remove` and `AddressTree.subtree`).
 
 Uses, from the core: `Term.subst`, `Term.subst_comp`, `Term.Absent`, `Term.rename`;
 `ResourceAlphabet.Over`, `ResourceAlphabet.project`, `ResourceAlphabet.project_subst`,
@@ -46,7 +46,7 @@ Uses, from the core: `Term.subst`, `Term.subst_comp`, `Term.Absent`, `Term.renam
 `Width/AddressTrees.lean` (`AddressTree.WellFormed.isMatching`,
 `AddressTree.WellFormed.hasGroundUnifier_iff`, `AddressTree.FamilyWithin`),
 `Width/Matchings.lean` (`complementary_iff_solvable`, `SatisfiesHeight`, `le_foldr_max`) and
-`Width/RouteFlows.lean` (`literalAt`).
+`Width/RouteFlows.lean` (`literalAt`, `lt_length_of_literalAt`).
 -/
 
 namespace Contraction
@@ -63,14 +63,7 @@ abbrev Summary (κ : Type u) (Sym : Type v) : Type (max u v) :=
 
 variable {ι : Type u} {Symbol : Type v}
 
-/-! ## Positions and symbols -/
-
-/-- A position that holds a literal is a position of the clause. -/
-theorem lt_length_of_literalAt {P : ι → Clause Symbol} {j : ι} {p : Nat} {a : Literal Symbol}
-    (h : literalAt P j p = some a) : p < (P j).length := by
-  by_contra hp
-  rw [literalAt, List.getElem?_eq_none (Nat.le_of_not_lt hp)] at h
-  cases h
+/-! ## Symbols -/
 
 /-- A term over `S` is unchanged when the symbols outside `S` are replaced. -/
 theorem project_of_over [DecidableEq Symbol] {S : List Symbol} {c : Symbol} :
@@ -502,8 +495,8 @@ theorem exists_mem_treeSummaries (hidx : ∀ j, j ∈ idx) (hz : z ∈ S)
     · obtain ⟨y, hy⟩ := hy
       obtain ⟨x₀, hx₀, hl₀, hU₀, hV₀⟩ := exists_mem_treeSummaries hidx hz hS n (T.remove y)
         (by have := AddressTree.length_remove_lt hy; omega) (hT.remove y) (hp.remove y)
-      obtain ⟨x₁, hx₁, hl₁, hU₁, hV₁⟩ := exists_mem_treeSummaries hidx hz hS n (T.sub y)
-        (by have := AddressTree.length_sub_lt hT hy; omega) (hT.sub y) (hp.sub y)
+      obtain ⟨x₁, hx₁, hl₁, hU₁, hV₁⟩ := exists_mem_treeSummaries hidx hz hS n (T.subtree y)
+        (by have := AddressTree.length_subtree_lt hT hy; omega) (hT.subtree y) (hp.subtree y)
       obtain ⟨b, b', hb, hb', hR, hc⟩ := hp hy
       have hR' : R b'.symbol := hc.2.1 ▸ hR
       have hb₀ : literalAt P x₀.1 (T.down [y]) = some b := by rw [hl₀]; exact hb
@@ -521,7 +514,7 @@ theorem exists_mem_treeSummaries (hidx : ∀ j, j ∈ idx) (hz : z ∈ S)
         exact hne rfl
       have h₂ : T.up [y] ∉ x₁.2.1 := fun h => by
         obtain ⟨w, hw, e⟩ := hU₁ _ h
-        obtain ⟨-, hw⟩ := (AddressTree.mem_sub.mp hw).resolve_left (List.cons_ne_nil w [])
+        obtain ⟨-, hw⟩ := (AddressTree.mem_subtree.mp hw).resolve_left (List.cons_ne_nil w [])
         exact hT.apart (t := []) hw e
       have hk₀ := of_decide_eq_true (summaryIn_treeSummaries x₀ hx₀)
       refine ⟨attachSummary x₀ x₁ (T.down [y], T.up [y]), ?_, hl₀, ?_, ?_⟩

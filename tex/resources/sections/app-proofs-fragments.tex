@@ -94,10 +94,10 @@ of $\xi'$ in $\tilde\gamma'$ are related by $\sim$ in every matching of the
 covering that contains the copies and links of the lift.
 \end{lemma}
 % status: partly Lean: for tree coverings, cut at a finite depth, with the
-% walk replaced by a bound on its length,
-% Contraction.Matchings.Related.lifts at main cc816b72; by hand: the walk
-% itself, the other coverings, and every matching of the covering that
-% contains the lift
+% end of the lift of the walk replaced by a copy at most W darts deeper in
+% the covering, Contraction.Matchings.Related.lifts at main cc816b72; by
+% hand: the walk itself, the other coverings, and every matching of the
+% covering that contains the lift
 
 \begin{proof}
 By induction on a derivation of $\xi \sim \xi'$ from the rules that define
@@ -1862,32 +1862,37 @@ a unique word $\varphi_1 \cdots \varphi_n$ and base $g_0$, and $n$ is the
 \emph{level} of $g$.
 
 \emph{Pumping.} The \emph{letter automaton} has the states $(r, 0)$ and
-$(r, 1)$, for the positions $r$ whose argument has a variable, and one
-further state for each letter of each term $t$ of a free link between
-two positions. A crossing from $(r, 0)$ to $(r', 1)$ passes through the
-states of the free link of $r$ and $r'$, adding or removing the letters of
-its term $t$ one at a time, at the front of a word of letters; a switch
-goes from $(r, 1)$ to $(r', 0)$ for different positions $r \ne r'$ of one
-index with one variable. Let $n_6$ be the number of states. If a closed
-run of this automaton never removes a letter of the word it starts with,
-and ends with a longer word, then (H) fails: one fresh instance for each
-switch, linked along the crossings and closed, gives a matching whose
-graph is a cycle, in which removed letters cancel added ones by
-injectivity, so that a value $g$ would equal $\varphi_1 \cdots
-\varphi_n[g]$ with $n \ge 1$, which is larger.
+$(r, 1)$, for the positions $r$ whose argument has a variable, and $k - 1$
+further states for each ordered pair $(r, r')$ of positions joined by a
+free link whose term $t$ has $k \ge 1$ letters. A crossing from $(r, 0)$ to
+$(r', 1)$ passes through the states of the pair $(r, r')$, removing the
+letters of $t$ one at a time, at the front of a word of letters, if the
+principal unifier binds the variable of $t_r$ to $t$, and adding them
+otherwise; if $k = 0$ it keeps the word. A switch goes from $(r, 1)$ to
+$(r', 0)$ for different positions $r \ne r'$ of one index whose arguments
+have the same variable. Let $n_6$ be the number of states. If a closed run
+of this automaton never removes a letter of the word it starts with, and
+ends with a longer word, then (H) fails: the states of a pair lie on its
+crossing alone, so the run, read cyclically, consists of whole crossings
+and switches, and one fresh instance for each switch, linked along the
+crossings and closed, gives a matching whose graph is a cycle, in which
+removed letters cancel added ones by injectivity, so that a value $g$ would
+equal $\varphi_1 \cdots \varphi_n[g]$ with $n \ge 1$, which is larger.
 
 Let $\Gamma$ be solvable, with a ground unifier, and assume (H). In the
 graph whose vertices are the variables of the instances of $\Gamma$ and
 whose edges are its free links, a path without repeated vertices meets
-each variable through two links at different occurrences, of different
+each inner variable through two links at different occurrences, of different
 positions, so it projects to a run of the letter automaton, each free link
-subdivided into one transition per letter. Along a stretch of such a path
-whose values are all high, each transition changes the level by one,
-keeping the base, and the level never rises by more than $n_6$ above its
-start: by the argument of Lemma~\ref{frag:lem-pumping}(3), a larger rise
-gives two moments with one state between which the run adds a nonempty
-word without removing any letter below it, which the previous paragraph
-excludes.
+subdivided into one transition per letter; the situations inside the
+crossing of a link whose values satisfy $g = \varphi_1 \cdots
+\varphi_k[g']$ get the values $\varphi_i \cdots \varphi_k[g']$ between.
+Along a stretch of such a path whose values are all high, each transition
+changes the level by at most one, keeping the base, and the level never
+rises by more than $n_6$ above its start: by the argument of
+Lemma~\ref{frag:lem-pumping}(3), a larger rise gives two moments with one
+state between which the run adds a nonempty word without removing any
+letter below it, which the previous paragraph excludes.
 
 \emph{Shortening.} In a component of this graph with a low value, every
 high value is reached from a low one by a path whose last stretch is high

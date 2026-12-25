@@ -20,8 +20,9 @@ one of the terms has height at most `h` as soon as they have a unifier at all
 (`graded_ground_unifier`; with no symbol at hand, a unifier with the same heights:
 `graded_unifier`). So (H) implies `H_h` on graded programmes, and `H_h` implies (H) by
 definition: row 14's bound. `Width/GradedMatchings.lean` reads the equations of a matching
-as such a system (`graded_satisfiesH_iff`), and `Width/GradedDecision.lean` decides `H_h`
-(Proposition 7.5, RES-075) on graded programmes.
+as such a system (`graded_satisfiesH_iff`), and `H_h` (Proposition 7.5, RES-075) is decided by
+`summaryCheck_iff` and `decideSatisfiesHeight` of `Width/TreeSummaries.lean`, which
+`Width/GradedDecision.lean` applies to graded programmes.
 
 The proof cuts any unifier at the height `h`, as the core's `principal_height` cuts the
 endpoints of a path (`clip`, `clip_subst`). It needs no principal unifier, and neither the cells
