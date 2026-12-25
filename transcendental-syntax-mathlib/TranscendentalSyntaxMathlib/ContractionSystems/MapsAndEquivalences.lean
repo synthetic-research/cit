@@ -207,7 +207,8 @@ variable {F F' : MapOver X Y} (β : F.G ≅ F'.G)
 
 /-- The component `(id, (β_{x_v})_v)` of the isomorphism that `β` induces. -/
 def famMapIsoHom (A : Family X) : famMapObj F A ⟶ famMapObj F' A :=
-  (⟨Equiv.refl _, fun v => β.hom.app (A.x v)⟩ : Family.Hom (famMapObj F A) (famMapObj F' A))
+  (⟨Equiv.refl _, fun v => β.hom.app (A.member v)⟩ :
+    IndexedFamily.Hom (famMapObj F A) (famMapObj F' A))
 
 /-- **A natural isomorphism `β` induces one between the maps that `Fam` induces**, with the
 components `(id, (β_{x_v})_v)` (Paper I, Lemma 4.11(2)); it is over `R_k` when `β` is
@@ -215,7 +216,7 @@ components `(id, (β_{x_v})_v)` (Paper I, Lemma 4.11(2)); it is over `R_k` when 
 noncomputable def famMapIso : (famMap F).G ≅ (famMap F').G :=
   NatIso.ofComponents (fun A => (Groupoid.isoEquivHom _ _).symm (famMapIsoHom β A))
     fun f => Family.Hom.hext ((Equiv.trans_refl _).trans (Equiv.refl_trans _).symm) fun v =>
-      heq_of_eq (β.hom.naturality (f.g v))
+      heq_of_eq (β.hom.naturality (f.map v))
 
 /-- The components of `famMapIso` are the `(id, (β_{x_v})_v)`. -/
 theorem famMapIso_hom_app (A : Family X) : (famMapIso β).hom.app A = famMapIsoHom β A :=
@@ -224,7 +225,8 @@ theorem famMapIso_hom_app (A : Family X) : (famMapIso β).hom.app A = famMapIsoH
 /-- `famMapIso` is an isomorphism over `R_k` when `β` is. -/
 theorem famMap_isoOverBy (hβ : F.IsoOverBy F' β) :
     (famMap F).IsoOverBy (famMap F') (famMapIso β) := fun A =>
-  ContractionSystem.hom_ext <| Equiv.ext fun r => congrArg (Sigma.mk r.1) (hβ.pos (A.x r.1) r.2)
+  ContractionSystem.hom_ext <| Equiv.ext fun r =>
+    congrArg (Sigma.mk r.1) (hβ.pos (A.member r.1) r.2)
 
 /-- **`Fam` carries equivalences over `R_k` to equivalences over `R_k`** (Paper I,
 Lemma 4.11(3)). -/
