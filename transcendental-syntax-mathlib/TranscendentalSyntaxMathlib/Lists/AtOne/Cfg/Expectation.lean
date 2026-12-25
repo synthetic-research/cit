@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Expectation
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Staging
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 
@@ -30,7 +31,8 @@ Package declarations used: Paper II's `IsPair`, `IsMatching`, `Solvable`, `IsClo
 `residual`, `residual_eq`, `free_residual_iff_isClosed`, `solvableMatchings`,
 `expectationMap`, `expectationMap_ofFamily`, `expectationMap_mul_of_mem_free`,
 `expectationMap_comp`, `expectationMap_of_mem_free`, `single_mem_freeSubmodule`,
-`Configuration.family`, `Configuration.ofFamily`; `principal_mapSymbols`, `solves_pull`,
+`Configuration.family`, `Configuration.ofFamily`, `Configuration.free_empty`;
+`principal_mapSymbols`, `solves_pull`,
 `solves_mapSymbols`, `within_of_principal` (from `AtOne.Prog.Symbols`); `Item.Sorted`,
 `Configuration.Sorted` (from `AtOne.Prog.Rules`).
 -/
@@ -158,9 +160,6 @@ theorem residual_mapSymbols [Fintype ι] (hψ : Function.Injective ψ) {e : ι �
   congr 1
   funext r
   exact (Item.mapSymbols_subst φ ψ _ _).symm
-
-theorem Configuration.free_empty (C : Configuration S) : C.Free ∅ :=
-  Configuration.free_iff_heads.2 fun _ _ h => h
 
 end Residuals
 

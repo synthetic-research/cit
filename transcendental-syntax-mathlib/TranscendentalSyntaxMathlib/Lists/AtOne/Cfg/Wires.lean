@@ -41,12 +41,6 @@ variable {S : Type u}
 
 /-! ## Families of items -/
 
-theorem Configuration.ofFamily_of_isEmpty {ι : Type*} [Fintype ι] [IsEmpty ι] (f : ι → Item S) :
-    Configuration.ofFamily f = 1 := by
-  rw [Configuration.ofFamily, Finset.univ_eq_empty, Finset.empty_val, Multiset.map_zero,
-    ← Multiset.coe_nil, Configuration.ofMultiset_coe]
-  rfl
-
 theorem Configuration.ofFamily_sum_elim_eq {ι κ : Type*} [Fintype ι] [Fintype κ]
     (e : ι → Item S) (e' : κ → Item S) :
     Configuration.ofFamily (Sum.elim e e') =
@@ -472,7 +466,10 @@ theorem ofFamily_wires_one (s : Sign) (a b : S) (V : ℕ) :
 /-- **Powers of a wire**: `n` wires with distinct variables are the `n`-th power of the wire. -/
 theorem ofFamily_wires (s : Sign) (a b : S) (V : ℕ) :
     ∀ n, Configuration.ofFamily (wires s a b V n) = wireConfiguration s a b ^ n
-  | 0 => by rw [pow_zero]; exact Configuration.ofFamily_of_isEmpty _
+  | 0 => by
+    rw [pow_zero, Configuration.ofFamily, Finset.univ_eq_empty, Finset.empty_val,
+      Multiset.map_zero, ← Multiset.coe_nil, Configuration.ofMultiset_coe]
+    rfl
   | n + 1 => by
     have hap : ∀ x, Configuration.FVarOf x (wires s a b V n) →
         ¬Configuration.FVarOf x (wires s a b (V + n) 1) := by
