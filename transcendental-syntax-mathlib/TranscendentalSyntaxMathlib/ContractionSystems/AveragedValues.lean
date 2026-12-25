@@ -26,10 +26,12 @@ of a configuration `C` (the paragraph before Proposition 3.14, ALG-021), and Pro
   induction on `k`, through the recursion, and holds over every field. Under (C4),
   `val(C, N) = [C/N]` (`averagedValue_of_staged`, by Lemma 3.2).
 * Under (C1) and (C2), the averaged value does not depend on the positions
-  (`averagedValue_smul`); under (C1), `cp_q val(C, N)` is `val(C, N)` when `N` is complete for `q`
-  and `0` otherwise (`projectTypes_averagedContraction`), so that `E_σ [C]` sums `m(N) val(C, N)`
-  over the matchings complete for the required types (`selectionExpectation_single`, the first
-  display of Proposition 4.2, ALG-028, on formal combinations).
+  (`averagedValue_smul`). Under (C1), on formal combinations of configurations, `cp_q` keeps the
+  averaged contraction of a matching `N` that is complete for `q` and sends it to `0` otherwise
+  (`projectTypes_averagedContraction`), so that `E_σ C` is the sum of `m(N)` times the averaged
+  contraction of `N` over the matchings complete for the required types
+  (`selectionExpectation_single`): the identity for `E_σ [C]` of Proposition 4.2 (ALG-028), with
+  the averaged contraction in place of `val(C, N)`.
 * Under (C1) and (C3), with infinitely many positions and characteristic `0`, the averaged value of
   a product along the union of matchings of the factors is the product of the averaged values
   (`averagedValue_mul`): the identity `val(Γ) = ∏_j val(Γ_j)` of the proof of Theorem 3.15
@@ -600,7 +602,8 @@ theorem positions_typ_of_mem_support_contractList (h1 : K.TypesKept) :
         exact (mem_sdiff.1 hp).1
       rw [htyp p hp, htypE p hpE]
 
-/-- Under (C1), `cp_q val(C, N)` is `val(C, N)` when `N` is complete for `q`, and `0` otherwise. -/
+/-- Under (C1), on formal combinations of configurations, `cp_q` keeps the averaged contraction of
+a matching `N` that is complete for `q`, and sends it to `0` otherwise. -/
 theorem projectTypes_averagedContraction (h1 : K.TypesKept) (q : Set Ty) {C : Conf}
     {N : Finset (Sym2 Pos)} (hN : K.IsMatching C N) [Decidable (K.CompleteFor q C N)] :
     K.projectTypes q (K.averagedContraction N (Finsupp.single C 1)) =
@@ -627,9 +630,10 @@ theorem projectTypes_averagedContraction (h1 : K.TypesKept) (q : Set Ty) {C : Co
       exact mem_sdiff.2 ⟨hp, hpN⟩
     exact hout p hpD (by rw [htyp p hpD]; exact hpq)
 
-/-- Under (C1), `E_σ [C] = ∑_N m(N) val(C, N)` over the matchings `N` of `C` complete for the
-required types (Proposition 4.2, ALG-028, its first display), on formal combinations of
-configurations. -/
+/-- Under (C1), on formal combinations of configurations, `E_σ C` is the sum of `m(N)` times the
+averaged contraction of `N` over the matchings `N` of `C` complete for the required types: the
+identity for `E_σ [C]` of Proposition 4.2 (ALG-028), with the averaged contraction in place of
+`val(C, N)`. -/
 theorem selectionExpectation_single (h1 : K.TypesKept) (σ : Selection k Ty) (C : Conf)
     [DecidablePred (K.CompleteFor σ.required C)] :
     K.selectionExpectation σ (Finsupp.single C 1) =
