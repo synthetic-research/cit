@@ -920,47 +920,47 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 242
+     "line": 244
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean",
-     "line": 133
+     "line": 101
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean",
-     "line": 187
+     "line": 163
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_pairsValued",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean",
-     "line": 172
+     "line": 147
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 263
+     "line": 266
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.isInteraction_selectionOn_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 210
+     "line": 212
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued_selectionOn_weight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 253
+     "line": 255
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 280
+     "line": 283
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 288
+     "line": 291
     }
    ],
    "proofs": [

@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Algebra.FamilyComponents
 import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
 import TranscendentalSyntaxMathlib.ContractionSystems.AveragedValues
 import TranscendentalSyntaxMathlib.ContractionSystems.ConfigurationGroupoid
@@ -11,9 +12,11 @@ for a groupoid `X` over `R_k`, a family `F = (x_v)_{v ∈ V}` of objects lies ov
 by `(v, r) ↦ (φ(v), p(g_v)(r))`; an interaction `(F, N)` has a matching `N` of `C_F`, a weight, a
 degree and the value `val(F, N) = val(C_F, N)`.
 
-Here the positions of a configuration lie in the one type `Pos`. The positions `(v, r)` of a family
-are the type `FamPos` (a member `v` and a position `r` of its configuration), with the types of the
-members, and matchings, marks, completeness and connectedness are read on them. The product `C_F`
+Here the positions of a configuration lie in the one type `Pos`. The positions of the
+configurations make a functor `positionsFunctor` from `Y` to types, and the positions `(v, r)` of a
+family are its positions `IndexedFamily.Pos` for that functor (a member `v` and a position `r` of
+its configuration), with the types of the members; matchings, marks and completeness are read on
+them, and connectedness is `IndexedFamily.FamConnected` for that functor. The product `C_F`
 needs copies of the `C_{x_v}` on disjoint positions of `Pos`: a *placement* is a permutation of
 `Pos` for each member that moves the positions of the members apart, and `placedConf` is the
 product of the moved copies. Every family has a placement when `Pos` is infinite, two placements
@@ -24,15 +27,16 @@ on the placement (`famValue_eq`) and is kept by morphisms (`famValue_image`).
 
 * `listProd`, `PairwiseApart`: products of finitely many configurations with pairwise disjoint
   positions, their positions, types and classes, independent of the order (`listProd_perm`).
-* `GroupoidOver.FamPos`, `famTyp`, `posMap`, `posEquiv`: the positions of a family, their types, and
-  the bijections of positions of the morphisms of `Fam(X)`, which keep types.
+* `GroupoidOver.positionsFunctor`, `FamPos`, `famTyp`, `posMap`: the positions functor, the
+  positions of a family, their types, and the bijections of positions of the morphisms of
+  `Fam(X)`, which keep types; `FamPos` and `posMap` are `IndexedFamily.Pos` and
+  `IndexedFamily.posMap` for the positions functor.
 * `GroupoidOver.IsPlacement`, `placedConf`, `exists_placement`, `classOf_placedConf`: placements
   and `C_F`, with `[C_F] = ∏_v [C_{x_v}]`.
-* `GroupoidOver.IsFamMatching`, `famMarks`, `FamComplete`, `FamConnected`: matchings of a family,
-  the product `m(N)` of the marks of their pairs, completeness for a set of types, and
-  connectedness (every two members joined by a path of pairs); each of the first three is read
-  equally on a placed configuration (`isFamMatching_iff`, `famMarks_eq`, `famComplete_iff`) and is
-  kept by morphisms.
+* `GroupoidOver.IsFamMatching`, `famMarks`, `FamComplete`: matchings of a family, the product
+  `m(N)` of the marks of their pairs, and completeness for a set of types; each is read equally on
+  a placed configuration (`isFamMatching_iff`, `famMarks_eq`, `famComplete_iff`) and is kept by
+  morphisms.
 * `GroupoidOver.famValue`: `val(F, N)`.
 
 The package declarations used are `pairSupport`, `mem_pairSupport`, `IsPairOf`, `IsMatchingOf`,
@@ -46,9 +50,10 @@ The package declarations used are `pairSupport`, `mem_pairSupport`, `IsPairOf`, 
 `Configurations`, `ConfigurationHom` and `GroupoidOver` with `config`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`), `markProd`,
 `CompleteFor`, `averagedValue` and `averagedValue_smul`
-(`TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean`), and `IndexedFamily` with
-its groupoid (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`). No core declaration is
-used.
+(`TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean`), `IndexedFamily` with
+its groupoid (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`), and `IndexedFamily.Pos`,
+`IndexedFamily.posMap`, `IndexedFamily.posEquiv` and `IndexedFamily.posMap_injective`
+(`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`). No core declaration is used.
 -/
 
 namespace Contraction
@@ -247,64 +252,38 @@ namespace GroupoidOver
 
 variable {K} {Y : Type u} [Groupoid.{v} Y] (X : K.GroupoidOver Y)
 
-/-- The positions `(v, r)` of a family: a member `v` and a position `r` of its configuration. -/
-abbrev FamPos (F : IndexedFamily Y) : Type _ :=
-  Σ v : F.Index, ↥(K.positions (X.config (F.member v)))
+/-- **The positions functor** of `X`: an object `y` goes to the positions of its configuration
+`C_y`, and a morphism `g` to the bijection of positions of `p(g)`. -/
+abbrev positionsFunctor : Y ⥤ Type _ where
+  obj y := ↥(K.positions (X.config y))
+  map g := ↾(ConfigurationHom.toEquiv (X.proj.map g))
+  map_id y := ConcreteCategory.hom_ext _ _ fun r => by
+    show ConfigurationHom.toEquiv (X.proj.map (𝟙 y)) r = r
+    rw [X.proj.map_id]
+    rfl
+  map_comp f g := ConcreteCategory.hom_ext _ _ fun r => by
+    show ConfigurationHom.toEquiv (X.proj.map (f ≫ g)) r =
+      ConfigurationHom.toEquiv (X.proj.map g) (ConfigurationHom.toEquiv (X.proj.map f) r)
+    rw [X.proj.map_comp]
+    rfl
+
+/-- The positions `(v, r)` of a family: a member `v` and a position `r` of its configuration, the
+positions of the family for the positions functor. -/
+abbrev FamPos (F : IndexedFamily Y) : Type _ := F.Pos X.positionsFunctor
 
 /-- The type of a family at a position: the type of its member there. -/
 def famTyp (F : IndexedFamily Y) (x : X.FamPos F) : Ty := K.typ (X.config (F.member x.1)) x.2
 
-/-- The bijection of positions of a morphism `(φ, g)` of families: `(v, r) ↦ (φ(v), p(g_v)(r))`. -/
-def posMap {F F' : IndexedFamily Y} (f : F ⟶ F') (x : X.FamPos F) : X.FamPos F' :=
-  ⟨f.perm x.1, ConfigurationHom.toEquiv (X.proj.map (f.map x.1)) x.2⟩
+/-- The bijection of positions of a morphism `(φ, g)` of families: `(v, r) ↦ (φ(v), p(g_v)(r))`,
+for the positions functor. -/
+abbrev posMap {F F' : IndexedFamily Y} (f : F ⟶ F') (x : X.FamPos F) : X.FamPos F' :=
+  IndexedFamily.posMap X.positionsFunctor f x
 
 variable {F F' F'' : IndexedFamily Y}
-
-theorem posMap_fst (f : F ⟶ F') (x : X.FamPos F) : (X.posMap f x).1 = f.perm x.1 := rfl
 
 /-- Morphisms of families keep the types of positions. -/
 theorem famTyp_posMap (f : F ⟶ F') (x : X.FamPos F) : X.famTyp F' (X.posMap f x) = X.famTyp F x :=
   K.typ_toEquiv (X.proj.map (f.map x.1)) x.2
-
-theorem posMap_id (x : X.FamPos F) : X.posMap (𝟙 F) x = x := by
-  obtain ⟨v, r⟩ := x
-  have h : X.proj.map (IndexedFamily.Hom.map (𝟙 F) v) = 𝟙 _ := X.proj.map_id _
-  show (⟨v, ConfigurationHom.toEquiv (X.proj.map (IndexedFamily.Hom.map (𝟙 F) v)) r⟩ :
-    X.FamPos F) = ⟨v, r⟩
-  rw [h]
-  rfl
-
-theorem posMap_comp (f : F ⟶ F') (g : F' ⟶ F'') (x : X.FamPos F) :
-    X.posMap (f ≫ g) x = X.posMap g (X.posMap f x) := by
-  obtain ⟨v, r⟩ := x
-  simp only [posMap, IndexedFamily.comp_map, IndexedFamily.comp_perm, Equiv.trans_apply,
-    Functor.map_comp]
-  rfl
-
-/-- The bijection of positions of a morphism of families. -/
-noncomputable def posEquiv (f : F ⟶ F') : X.FamPos F ≃ X.FamPos F' where
-  toFun := X.posMap f
-  invFun := X.posMap (Groupoid.inv f)
-  left_inv x := by rw [← posMap_comp, Groupoid.comp_inv, posMap_id]
-  right_inv x := by rw [← posMap_comp, Groupoid.inv_comp, posMap_id]
-
-theorem posMap_injective (f : F ⟶ F') : Function.Injective (X.posMap f) :=
-  (X.posEquiv f).injective
-
-theorem image_posMap_id (N : Finset (Sym2 (X.FamPos F))) :
-    N.image (Sym2.map (X.posMap (𝟙 F))) = N := by
-  have h : X.posMap (𝟙 F) = id := funext X.posMap_id
-  rw [h, Sym2.map_id, Finset.image_id]
-
-theorem image_posMap_comp (f : F ⟶ F') (g : F' ⟶ F'') (N : Finset (Sym2 (X.FamPos F))) :
-    N.image (Sym2.map (X.posMap (f ≫ g))) =
-      (N.image (Sym2.map (X.posMap f))).image (Sym2.map (X.posMap g)) := by
-  rw [Finset.image_image]
-  refine Finset.image_congr fun P _ => ?_
-  rw [Function.comp_apply, Sym2.map_map]
-  congr 1
-  funext x
-  exact X.posMap_comp f g x
 
 /-! ## Placements -/
 
@@ -433,7 +412,7 @@ theorem isPlacement_pullPlacement (f : F ⟶ F') {π' : F'.Index → Equiv.Perm 
     (hπ' : X.IsPlacement F' π') : X.IsPlacement F (X.pullPlacement f π') := by
   intro x y hxy
   rw [placedPos_pullPlacement, placedPos_pullPlacement] at hxy
-  exact X.posMap_injective f (hπ' hxy)
+  exact IndexedFamily.posMap_injective (S := X.positionsFunctor) f (hπ' hxy)
 
 /-- A morphism `F → F'` pulls a placement of `F'` back to a placement of `F` with the same
 configuration. -/
@@ -458,7 +437,7 @@ theorem placedConf_pullPlacement (f : F ⟶ F') {π' : F'.Index → Equiv.Perm P
   rw [placedConf, placedConf, placedList, placedList, List.map_congr_left fun v _ => h v, hmap]
   exact (K.listProd_perm (hperm.map _).symm (pairwiseApart_placedList hπ')).symm
 
-/-! ## Matchings, marks, completeness and connectedness of a family -/
+/-! ## Matchings, marks and completeness of a family -/
 
 variable (X) in
 /-- A *matching* of a family: a set of pairwise disjoint pairs of its positions, each of two
@@ -477,18 +456,6 @@ position whose type lies in `q` is in one of its pairs. -/
 def FamComplete (q : Set Ty) (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) : Prop :=
   ∀ x, X.famTyp F x ∈ q → ∃ P ∈ N, x ∈ P
 
-variable (X) in
-/-- Two members of a family *meet* in a set of pairs when one of its pairs has a position on
-each. -/
-def Meets (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) (v w : F.Index) : Prop :=
-  ∃ P ∈ N, ∃ x ∈ P, ∃ y ∈ P, x.1 = v ∧ y.1 = w
-
-variable (X) in
-/-- A set of pairs of positions of a family is *connected* when the family is nonempty and every
-two members are joined by a path of pairs. -/
-def FamConnected (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) : Prop :=
-  Nonempty F.Index ∧ ∀ v w, Relation.EqvGen (X.Meets F N) v w
-
 theorem isFamMatching_iff {π : F.Index → Equiv.Perm Pos} (hπ : X.IsPlacement F π)
     {N : Finset (Sym2 (X.FamPos F))} :
     X.IsFamMatching F N ↔ K.IsMatching (X.placedConf F π) (N.image (Sym2.map (X.placedPos F π))) :=
@@ -497,8 +464,8 @@ theorem isFamMatching_iff {π : F.Index → Equiv.Perm Pos} (hπ : X.IsPlacement
 
 theorem isFamMatching_image (f : F ⟶ F') {N : Finset (Sym2 (X.FamPos F))} :
     X.IsFamMatching F' (N.image (Sym2.map (X.posMap f))) ↔ X.IsFamMatching F N :=
-  isMatchingOf_image_iff (X.posMap_injective f) (fun x => ⟨fun _ => mem_univ x,
-    fun _ => mem_univ _⟩) (X.famTyp_posMap f) N
+  isMatchingOf_image_iff (IndexedFamily.posMap_injective (S := X.positionsFunctor) f)
+    (fun x => ⟨fun _ => mem_univ x, fun _ => mem_univ _⟩) (X.famTyp_posMap f) N
 
 theorem famMarks_eq (m : Sym2 Ty → k) {π : F.Index → Equiv.Perm Pos} (hπ : X.IsPlacement F π)
     (N : Finset (Sym2 (X.FamPos F))) :
@@ -513,7 +480,8 @@ theorem famMarks_eq (m : Sym2 Ty → k) {π : F.Index → Equiv.Perm Pos} (hπ :
 
 theorem famMarks_image (m : Sym2 Ty → k) (f : F ⟶ F') (N : Finset (Sym2 (X.FamPos F))) :
     X.famMarks m F' (N.image (Sym2.map (X.posMap f))) = X.famMarks m F N := by
-  rw [famMarks, Finset.prod_image fun P _ Q _ h => Sym2.map.injective (X.posMap_injective f) h]
+  rw [famMarks, Finset.prod_image fun P _ Q _ h =>
+    Sym2.map.injective (IndexedFamily.posMap_injective (S := X.positionsFunctor) f) h]
   refine Finset.prod_congr rfl fun P _ => ?_
   rw [Sym2.map_map]
   congr 2
@@ -545,57 +513,14 @@ theorem famComplete_image (q : Set Ty) (f : F ⟶ F') (N : Finset (Sym2 (X.FamPo
     obtain ⟨_, hP', hxP'⟩ := h _ hx
     obtain ⟨P, hP, rfl⟩ := mem_image.1 hP'
     obtain ⟨y, hy, hyx⟩ := Sym2.mem_map.1 hxP'
-    exact ⟨P, hP, X.posMap_injective f hyx ▸ hy⟩
+    exact ⟨P, hP, IndexedFamily.posMap_injective (S := X.positionsFunctor) f hyx ▸ hy⟩
   · intro h x' hx'
-    obtain ⟨x, rfl⟩ := (X.posEquiv f).surjective x'
+    obtain ⟨x, rfl⟩ := (IndexedFamily.posEquiv X.positionsFunctor f).surjective x'
     have hx : X.famTyp F x ∈ q := by
       rw [← X.famTyp_posMap f]
       exact hx'
     obtain ⟨P, hP, hxP⟩ := h x hx
     exact ⟨_, mem_image_of_mem _ hP, Sym2.mem_map.2 ⟨x, hxP, rfl⟩⟩
-
-theorem meets_image_iff (f : F ⟶ F') (N : Finset (Sym2 (X.FamPos F))) (v w : F.Index) :
-    X.Meets F' (N.image (Sym2.map (X.posMap f))) (f.perm v) (f.perm w) ↔ X.Meets F N v w := by
-  constructor
-  · rintro ⟨_, hP', _, hx', _, hy', hxv, hyw⟩
-    obtain ⟨P, hP, rfl⟩ := mem_image.1 hP'
-    obtain ⟨x, hx, rfl⟩ := Sym2.mem_map.1 hx'
-    obtain ⟨y, hy, rfl⟩ := Sym2.mem_map.1 hy'
-    exact ⟨P, hP, x, hx, y, hy, f.perm.injective hxv, f.perm.injective hyw⟩
-  · rintro ⟨P, hP, x, hx, y, hy, rfl, rfl⟩
-    exact ⟨_, mem_image_of_mem _ hP, _, Sym2.mem_map.2 ⟨x, hx, rfl⟩, _,
-      Sym2.mem_map.2 ⟨y, hy, rfl⟩, rfl, rfl⟩
-
-/-- Morphisms of families keep connectedness. -/
-theorem famConnected_image (f : F ⟶ F') (N : Finset (Sym2 (X.FamPos F))) :
-    X.FamConnected F' (N.image (Sym2.map (X.posMap f))) ↔ X.FamConnected F N := by
-  have hfwd : ∀ v w, Relation.EqvGen (X.Meets F N) v w →
-      Relation.EqvGen (X.Meets F' (N.image (Sym2.map (X.posMap f)))) (f.perm v) (f.perm w) :=
-    fun v w h => by
-      induction h with
-      | rel a b hab => exact Relation.EqvGen.rel _ _ ((meets_image_iff f N a b).2 hab)
-      | refl a => exact Relation.EqvGen.refl _
-      | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih
-      | trans a b c _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
-  have hbwd : ∀ v' w', Relation.EqvGen (X.Meets F' (N.image (Sym2.map (X.posMap f)))) v' w' →
-      Relation.EqvGen (X.Meets F N) (f.perm.symm v') (f.perm.symm w') := fun v' w' h => by
-    induction h with
-    | rel a b hab =>
-      refine Relation.EqvGen.rel _ _ ((meets_image_iff f N _ _).1 ?_)
-      rw [f.perm.apply_symm_apply, f.perm.apply_symm_apply]
-      exact hab
-    | refl a => exact Relation.EqvGen.refl _
-    | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih
-    | trans a b c _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
-  constructor
-  · rintro ⟨⟨v'⟩, h⟩
-    refine ⟨⟨f.perm.symm v'⟩, fun v w => ?_⟩
-    have := hbwd _ _ (h (f.perm v) (f.perm w))
-    rwa [f.perm.symm_apply_apply, f.perm.symm_apply_apply] at this
-  · rintro ⟨⟨v⟩, h⟩
-    refine ⟨⟨f.perm v⟩, fun v' w' => ?_⟩
-    have := hfwd _ _ (h (f.perm.symm v') (f.perm.symm w'))
-    rwa [f.perm.apply_symm_apply, f.perm.apply_symm_apply] at this
 
 /-! ## The value of a matching of a family -/
 
