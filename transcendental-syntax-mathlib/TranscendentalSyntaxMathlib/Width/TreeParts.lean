@@ -384,7 +384,8 @@ theorem equationsAt_append (as bs : List (List α)) :
 /-- The equations of a list of addresses depend only on which addresses other than the root it
 holds. -/
 theorem mem_equationsAt_congr {as bs : List (List α)}
-    (h : ∀ x t, x :: t ∈ as ↔ x :: t ∈ bs) (q : Equation Symbol) : q ∈ T.equationsAt P as ↔ q ∈ T.equationsAt P bs := by
+    (h : ∀ x t, x :: t ∈ as ↔ x :: t ∈ bs) (q : Equation Symbol) :
+    q ∈ T.equationsAt P as ↔ q ∈ T.equationsAt P bs := by
   simp only [equationsAt, List.mem_filterMap]
   constructor
   · rintro ⟨a, ha, hq⟩
@@ -723,7 +724,8 @@ theorem isMatching_closing (hT : T.WellFormed) (hp : T.Partners P R) {g c₀ : L
     obtain ⟨x, t, hxt, ho⟩ := mem_endpoints.mp h
     rcases ho with ho | ho
     · have e₁ : 0 = (T.context (y :: s) c₀ x').index t := congrArg Occurrence.inst ho
-      have e₂ : T.up (y :: s) = (T.context (y :: s) c₀ x').down (x :: t) := congrArg Occurrence.pos ho
+      have e₂ : T.up (y :: s) = (T.context (y :: s) c₀ x').down (x :: t) :=
+        congrArg Occurrence.pos ho
       have ht₀ : t = [] := index_inj (hU.tail hxt) hnil (e₁.symm.trans hidx.symm)
       subst ht₀
       rw [context_down] at e₂

@@ -26,9 +26,8 @@ matching part by part with three facts on heights, which hold for any finite sys
   tidy principal unifiers of the parts, which leave the variables of the other parts alone; here
   the parts are glued first and solved by one principal unifier, so no tidy unifier is needed.
 
-With them, the number of pairs of a term is less than `2 ^ hgt(t)` (`length_pairNodes_lt_two_pow`),
-a substitution that sends the variables of a term to variables keeps its number of pairs
-(`length_pairNodes_subst_of_vars`), and the pairs of a system add up over its equations
+With them, a substitution that sends the variables of a term to variables keeps its number of
+pairs (`length_pairNodes_subst_of_vars`), and the pairs of a system add up over its equations
 (`length_systemPairs`). A solvable system has a principal unifier, the one that the core's total
 unifier finds (`exists_principal_of_solvable`).
 
@@ -150,21 +149,6 @@ theorem Principal.exists_cut {A L : List (Equation Symbol)}
   exact Principal.height_subst_le_pairs hσ _
 
 /-! ## Counting pairs -/
-
-/-- A term has fewer than `2 ^ hgt(t)` pairs. -/
-theorem length_pairNodes_lt_two_pow : ∀ t : Term Symbol, (pairNodes t).length < 2 ^ height t
-  | .var _ => Nat.one_pos
-  | .symbol _ => Nat.one_pos
-  | .pair a b => by
-    have ha := length_pairNodes_lt_two_pow a
-    have hb := length_pairNodes_lt_two_pow b
-    have hpa : 2 ^ height a ≤ 2 ^ max (height a) (height b) :=
-      Nat.pow_le_pow_right (by omega) (Nat.le_max_left _ _)
-    have hpb : 2 ^ height b ≤ 2 ^ max (height a) (height b) :=
-      Nat.pow_le_pow_right (by omega) (Nat.le_max_right _ _)
-    simp only [pairNodes, List.length_cons, List.length_append, height_pair]
-    rw [show 1 + max (height a) (height b) = max (height a) (height b) + 1 by omega, Nat.pow_succ]
-    omega
 
 /-- A substitution that sends each variable of a term to a variable keeps its number of pairs. -/
 theorem length_pairNodes_subst_of_vars {κ : Nat → Term Symbol} :
