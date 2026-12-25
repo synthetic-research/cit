@@ -93,11 +93,11 @@ attribute [local simp] IndexedFamily.id_perm IndexedFamily.id_map IndexedFamily.
 namespace Family
 
 /-- The positions of a family, `(v, r)` with `r ∈ S_{x_v}`. -/
-abbrev Pos (F : Family X) : Type u := Σ v, (X.p.obj (F.member v)).S
+abbrev Pos (F : Family X) : Type u := Σ v, (X.over.proj.obj (F.member v)).S
 
 /-- The configuration of a family, `∏_v C_{x_v}`. -/
 noncomputable abbrev conf (F : Family X) : Conf F.Pos :=
-  K.prod (fun v => (X.p.obj (F.member v)).S) fun v => (X.p.obj (F.member v)).C
+  K.prod (fun v => (X.over.proj.obj (F.member v)).S) fun v => (X.over.proj.obj (F.member v)).C
 
 /-- Morphisms of families are equal when their bijections are and their morphisms are
 heterogeneously equal. -/
@@ -112,21 +112,22 @@ theorem Hom.hext {F F' : Family X} {f f' : F ⟶ F'} (hφ : f.perm = f'.perm)
 
 /-- The bijection of positions of a morphism of families, `(v, r) ↦ (φ v, p(g_v) r)`. -/
 def posEquiv {F F' : Family X} (f : F ⟶ F') : F.Pos ≃ F'.Pos :=
-  Equiv.sigmaCongr f.perm fun v => (X.p.map (f.map v)).toEquiv
+  Equiv.sigmaCongr f.perm fun v => (X.over.proj.map (f.map v)).toEquiv
 
 @[simp]
 theorem posEquiv_apply {F F' : Family X} (f : F ⟶ F') (r : F.Pos) :
-    posEquiv f r = ⟨f.perm r.1, (X.p.map (f.map r.1)).toEquiv r.2⟩ := rfl
+    posEquiv f r = ⟨f.perm r.1, (X.over.proj.map (f.map r.1)).toEquiv r.2⟩ := rfl
 
 /-- The configuration of a family over `R_k`. -/
 noncomputable abbrev toConfigurations (F : Family X) : K.Configurations := ⟨F.Pos, F.conf⟩
 
 theorem transport_posEquiv {F F' : Family X} (f : F ⟶ F') :
     K.transport (posEquiv f) F.conf = F'.conf :=
-  K.transport_prod (S := fun v => (X.p.obj (F.member v)).S)
-    (S' := fun v' => (X.p.obj (F'.member v')).S) f.perm (fun v => (X.p.map (f.map v)).toEquiv)
-    (fun v => (X.p.obj (F.member v)).C)
-    (fun v' => (X.p.obj (F'.member v')).C) fun v => (X.p.map (f.map v)).transport_eq
+  K.transport_prod (S := fun v => (X.over.proj.obj (F.member v)).S)
+    (S' := fun v' => (X.over.proj.obj (F'.member v')).S) f.perm
+    (fun v => (X.over.proj.map (f.map v)).toEquiv)
+    (fun v => (X.over.proj.obj (F.member v)).C)
+    (fun v' => (X.over.proj.obj (F'.member v')).C) fun v => (X.over.proj.map (f.map v)).transport_eq
 
 /-- **`Fam(X)` lies over `R_k` by the product.** -/
 noncomputable abbrev functor : Family X ⥤ K.Configurations where
@@ -134,13 +135,14 @@ noncomputable abbrev functor : Family X ⥤ K.Configurations where
   map f := ⟨posEquiv f, transport_posEquiv f⟩
   map_id F := ContractionSystem.hom_ext <| Equiv.ext fun r => by
     obtain ⟨v, r⟩ := r
-    show (⟨v, (X.p.map (𝟙 (F.member v))).toEquiv r⟩ : F.Pos) = ⟨v, r⟩
-    rw [X.p.map_id]
+    show (⟨v, (X.over.proj.map (𝟙 (F.member v))).toEquiv r⟩ : F.Pos) = ⟨v, r⟩
+    rw [X.over.proj.map_id]
     rfl
   map_comp {_ _ F''} f g := ContractionSystem.hom_ext <| Equiv.ext fun r => by
     obtain ⟨v, r⟩ := r
-    show (⟨g.perm (f.perm v), (X.p.map (f.map v ≫ g.map (f.perm v))).toEquiv r⟩ : F''.Pos) = _
-    rw [X.p.map_comp]
+    show (⟨g.perm (f.perm v), (X.over.proj.map (f.map v ≫ g.map (f.perm v))).toEquiv r⟩ :
+      F''.Pos) = _
+    rw [X.over.proj.map_comp]
     rfl
 
 @[simp]
@@ -156,11 +158,15 @@ with the weight `∏_v w(x_v)` and the degree `∑_v n(x_v)`. It is reducible, a
 its positions are those of the family, up to reducible unfolding, which `rw` needs. -/
 noncomputable abbrev fam : GroupoidOver.{u, v, w, w', max (u + 1) x, max u x'} K where
   Obj := Family X
-  p := Family.functor
-  weight F := ∏ v, X.weight (F.member v)
-  degree F := ∑ v, X.degree (F.member v)
-  weight_eq _ _ f := Fintype.prod_equiv f.perm _ _ fun v => X.weight_eq (f.map v)
-  degree_eq _ _ f := Fintype.sum_equiv f.perm _ _ fun v => X.degree_eq (f.map v)
+  -- `over` is a keyword where Mathlib's command `name_poly_vars _ over _` is imported.
+  «over» :=
+    { proj := Family.functor
+      weight := fun F => ∏ v, X.over.weight (F.member v)
+      degree := fun F => ∑ v, X.over.degree (F.member v)
+      weight_eq_of_hom := fun f =>
+        (Fintype.prod_equiv f.perm _ _ fun v => (X.over.weight_eq_of_hom (f.map v)).symm).symm
+      degree_eq_of_hom := fun f =>
+        (Fintype.sum_equiv f.perm _ _ fun v => (X.over.degree_eq_of_hom (f.map v)).symm).symm }
 
 /-! ## Executions -/
 
@@ -220,11 +226,12 @@ noncomputable def int (X : GroupoidOver.{u, v, w, w', x, x'} K) :
     GroupoidOver.{u, v, w, w', max (u + 1) v x, max u x'} K where
   Obj := Execution σ X
   finiteHom e e' := inferInstanceAs (Finite (e.toMarked ⟶ e'.toMarked))
-  p := Execution.toMarkedFunctor ⋙ (marked h2 σ (fam X)).p
-  weight e := (fam X).weight e.toMarked.y
-  degree e := (fam X).degree e.toMarked.y
-  weight_eq _ _ f := (fam X).weight_eq (Marked.Hom.base f)
-  degree_eq _ _ f := (fam X).degree_eq (Marked.Hom.base f)
+  «over» :=
+    { proj := Execution.toMarkedFunctor ⋙ (marked h2 σ (fam X)).over.proj
+      weight := fun e => (fam X).over.weight e.toMarked.y
+      degree := fun e => (fam X).over.degree e.toMarked.y
+      weight_eq_of_hom := fun f => (fam X).over.weight_eq_of_hom (Marked.Hom.base f)
+      degree_eq_of_hom := fun f => (fam X).over.degree_eq_of_hom (Marked.Hom.base f) }
 
 /-! ## Maps of families and executions -/
 
@@ -237,11 +244,11 @@ variable {Y : GroupoidOver.{u, v, w, w', y, y'} K} (F : MapOver X Y)
 /-- The family `(G x_v)_v`. -/
 abbrev famMapObj (A : Family X) : Family Y where
   Index := A.Index
-  member v := F.G.obj (A.member v)
+  member v := F.functor.obj (A.member v)
 
 /-- The morphism `(φ, (G g_v)_v)` of families. -/
 def famMapHom {A A' : Family X} (f : A ⟶ A') : famMapObj F A ⟶ famMapObj F A' :=
-  (⟨f.perm, fun v => F.G.map (f.map v)⟩ : IndexedFamily.Hom (famMapObj F A) (famMapObj F A'))
+  (⟨f.perm, fun v => F.functor.map (f.map v)⟩ : IndexedFamily.Hom (famMapObj F A) (famMapObj F A'))
 
 /-- The functor of `Fam(G, a)`. -/
 def famMapFunctor : Family X ⥤ Family Y where
@@ -256,10 +263,11 @@ def famPosEquiv (A : Family X) : A.Pos ≃ (famMapObj F A).Pos :=
 
 theorem transport_famPosEquiv (A : Family X) :
     K.transport (famPosEquiv F A) A.conf = (famMapObj F A).conf := by
-  have h := K.transport_prod (S := fun v => (X.p.obj (A.member v)).S)
-    (S' := fun v => (Y.p.obj (F.G.obj (A.member v))).S) (Equiv.refl A.Index)
-    (fun v => F.pos (A.member v)) (fun v => (X.p.obj (A.member v)).C)
-    (fun v => (Y.p.obj (F.G.obj (A.member v))).C) fun v => (F.a.hom.app (A.member v)).transport_eq
+  have h := K.transport_prod (S := fun v => (X.over.proj.obj (A.member v)).S)
+    (S' := fun v => (Y.over.proj.obj (F.functor.obj (A.member v))).S) (Equiv.refl A.Index)
+    (fun v => F.pos (A.member v)) (fun v => (X.over.proj.obj (A.member v)).C)
+    (fun v => (Y.over.proj.obj (F.functor.obj (A.member v))).C)
+    fun v => (F.iso.hom.app (A.member v)).transport_eq
   refine Eq.trans ?_ h
   refine K.transport_congr (Equiv.ext fun _ => ?_) _
   rfl
@@ -268,15 +276,16 @@ theorem transport_famPosEquiv (A : Family X) :
 `(x_v)_v` to `(G x_v)_v` and `(φ, g)` to `(φ, (G g_v)_v)`, with the bijections
 `(v, r) ↦ (v, a_{x_v}(r))`. -/
 noncomputable def famMap : MapOver (fam X) (fam Y) where
-  G := famMapFunctor F
-  a := NatIso.ofComponents
-    (fun A => isoMk (X := (fam X).p.obj A) (Y := (fam Y).p.obj (famMapObj F A))
+  functor := famMapFunctor F
+  iso := NatIso.ofComponents
+    (fun A => isoMk (X := (fam X).over.proj.obj A)
+      (Y := (fam Y).over.proj.obj (famMapObj F A))
       (famPosEquiv F A) (transport_famPosEquiv F A))
     fun {A A'} f => ContractionSystem.hom_ext <| Equiv.ext fun r => by
       obtain ⟨v, r⟩ := r
-      show (⟨f.perm v, F.pos (A'.member (f.perm v)) ((X.p.map (f.map v)).toEquiv r)⟩ :
+      show (⟨f.perm v, F.pos (A'.member (f.perm v)) ((X.over.proj.map (f.map v)).toEquiv r)⟩ :
           (famMapObj F A').Pos) =
-        ⟨f.perm v, (Y.p.map (F.G.map (f.map v))).toEquiv (F.pos (A.member v) r)⟩
+        ⟨f.perm v, (Y.over.proj.map (F.functor.map (f.map v))).toEquiv (F.pos (A.member v) r)⟩
       rw [F.pos_naturality]
 
 /-- The bijections of `Fam(G, a)` send `(v, r)` to `(v, a_{x_v}(r))`. -/
@@ -285,9 +294,9 @@ theorem famMap_pos (A : Family X) (r : A.Pos) :
   rfl
 
 /-- `Fam(G, a)` keeps weights and degrees when `(G, a)` does (Paper I, Lemma 4.11(2)). -/
-theorem famMap_keeps (hF : F.Keeps) : (famMap F).Keeps := fun A =>
-  ⟨Fintype.prod_congr _ _ fun v => (hF (A.member v)).1,
-    Fintype.sum_congr _ _ fun v => (hF (A.member v)).2⟩
+theorem famMap_keeps (hF : F.Keeps) : (famMap F).Keeps :=
+  ⟨fun A => Fintype.prod_congr _ _ fun v => hF.weight (A.member v),
+    fun A => Fintype.sum_congr _ _ fun v => hF.degree (A.member v)⟩
 
 variable (h2 : K.Natural) (σ : Selection ℕ Ty)
 
@@ -315,15 +324,15 @@ noncomputable def intMapFunctor : Execution σ X ⥤ Execution σ Y where
 /-- **The map `Int_σ(G, a)`** (Paper I, Lemma 4.11(2)): the restriction of `E_σ(Fam(G, a))` to
 the executions. -/
 noncomputable def intMap : MapOver (int h2 σ X) (int h2 σ Y) where
-  G := intMapFunctor F h2 σ
-  a := NatIso.ofComponents (fun e => (markedMap h2 σ (famMap F)).a.app e.toMarked)
-    fun g => (markedMap h2 σ (famMap F)).a.hom.naturality g
+  functor := intMapFunctor F h2 σ
+  iso := NatIso.ofComponents (fun e => (markedMap h2 σ (famMap F)).iso.app e.toMarked)
+    fun g => (markedMap h2 σ (famMap F)).iso.hom.naturality g
 
 /-- `Int_σ(G, a)` is the restriction of `E_σ(Fam(G, a))` to the executions: the two functors agree
 on executions read as objects of `E_σ(Fam(X))`. -/
 theorem intMap_toMarked :
-    (intMap F h2 σ).G ⋙ Execution.toMarkedFunctor =
-      Execution.toMarkedFunctor ⋙ (markedMap h2 σ (famMap F)).G :=
+    (intMap F h2 σ).functor ⋙ Execution.toMarkedFunctor =
+      Execution.toMarkedFunctor ⋙ (markedMap h2 σ (famMap F)).functor :=
   rfl
 
 /-- The bijections of `Int_σ(G, a)` on residuals are those of `E_σ(Fam(G, a))`. -/
@@ -332,8 +341,9 @@ theorem intMap_pos (e : Execution σ X) :
   rfl
 
 /-- `Int_σ(G, a)` keeps weights and degrees when `(G, a)` does (Paper I, Lemma 4.11(2)). -/
-theorem intMap_keeps (hF : F.Keeps) : (intMap F h2 σ).Keeps := fun e =>
-  famMap_keeps F hF e.toMarked.y
+theorem intMap_keeps (hF : F.Keeps) : (intMap F h2 σ).Keeps :=
+  ⟨fun e => (famMap_keeps F hF).weight e.toMarked.y,
+    fun e => (famMap_keeps F hF).degree e.toMarked.y⟩
 
 end Maps
 
