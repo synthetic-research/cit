@@ -22,7 +22,8 @@ each with the mark `1`.
   `{F, G}_B = 0`. An element of `Λ(𝕂)` is off `B` when it lies in the span of the classes with no
   position on `B` (`noPositionAlgebra`), and a series when each coefficient does. On two
   configurations on disjoint positions, the second with no position on `B`, every pair on `B` of
-  the product lies in the first factor, so (C3) gives the law
+  the product lies in the first factor (`mem_positions_left_of_edgeOn`, which the module law also
+  uses), so (C3) gives the law
   (`contraction_mulRight_single_of_noPositionOn`); it passes to classes
   (`classContraction_single_mul_single_of_noPositionOn`), to `Λ(𝕂)`
   (`classContraction_mul_of_noPositionOn`) and to the series
@@ -37,11 +38,11 @@ each with the mark `1`.
   `D_B` gives a matching the product `1` when all its pairs are on `B` and `0` otherwise
   (`markProd_indicator_smul`).
 
-The package declarations used are `LinearContractionSystem` with `positions_mul` and
-`typ_mul_right` (`ContractionSystems/ContractionSystem.lean`); `pairs`, `mem_pairs`, `edge`,
-`EdgeOn`, `edge_mem_iff`, `sym_eq_of_edgeSymbol_eq_some`, `weighted`, `selected` and
-`contraction` (`ContractionSystems/SelectedContractions.lean`); `NoPositionOn` and
-`weighted_mulRight_single` (`ContractionSystems/ModuleLaw.lean`); `classOf`, `classOf_mul_classOf`,
+The package declarations used are `LinearContractionSystem`
+(`ContractionSystems/ContractionSystem.lean`); `edge`, `EdgeOn`, `weighted`, `selected` and
+`contraction` (`ContractionSystems/SelectedContractions.lean`); `NoPositionOn`,
+`weighted_mulRight_single` and `mem_positions_left_of_edgeOn`
+(`ContractionSystems/ModuleLaw.lean`); `classOf`, `classOf_mul_classOf`,
 `exists_classOf_eq`, `classOf_rep`, `ClassAlgebra` and `toClassAlgebra`
 (`ContractionSystems/ClassAlgebra.lean`); `classContraction`, `classContraction_single` and
 `toClassAlgebra_mulRight_contraction` (`ContractionSystems/ContractionOrderTwo.lean`);
@@ -122,15 +123,7 @@ theorem contraction_mulRight_single_of_noPositionOn (h3 : K.Local) {B : Set Sym}
   have hon : K.EdgeOn B (K.edge (K.mul D G) P) := by
     by_contra h
     exact hw (Set.indicator_of_notMem h _)
-  obtain ⟨f, hfB, hf⟩ := hon
-  have hpM := ((K.mem_pairs).1 hP).2.1 p hp
-  rw [K.positions_mul hd, mem_union] at hpM
-  rcases hpM with hpM | hpM
-  · exact hpM
-  · exfalso
-    apply hG p hpM
-    rw [← K.typ_mul_right hd hpM]
-    exact ⟨f, hfB, K.sym_eq_of_edgeSymbol_eq_some hf ((K.edge_mem_iff).2 ⟨p, hp, rfl⟩)⟩
+  exact K.mem_positions_left_of_edgeOn hd hG hP hon hp
 
 variable [Infinite Pos]
 
