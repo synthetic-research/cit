@@ -266,8 +266,8 @@ theorem prune_ground_fixed (M : Nat) (c d : Symbol) (e : Bool) (t : Term Symbol)
       simp only [Term.pair.injEq] at h ⊢
       exact ⟨ih₁ _ h.1, ih₂ _ h.2⟩
 
-/-- The endpoint step of the proof of **Theorem 3.8** (RES-018): once
-principal factorization (Lemma 3.7, RES-017) provides
+/-- The endpoint step of the proof of **Theorem "Polynomial residuals"** (RES-018): once
+principal factorization (Lemma "Maps that commute with the steps", RES-017) provides
 a substitution witnessing the pruned endpoint, the polynomial bound
 follows without reasoning about individual tree addresses. -/
 theorem endpoint_bound (M H : Nat) (c d : Symbol) (t : Term Symbol)
