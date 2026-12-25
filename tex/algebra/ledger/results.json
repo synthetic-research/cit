@@ -274,42 +274,42 @@
     {
      "name": "Contraction.Configuration.factorEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Components.lean",
-     "line": 517
+     "line": 526
     },
     {
      "name": "Contraction.LabelledConfiguration.components",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledComponents.lean",
-     "line": 331
+     "line": 315
     },
     {
      "name": "Contraction.LabelledConfiguration.Connected",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledComponents.lean",
-     "line": 404
+     "line": 379
     },
     {
      "name": "Contraction.LabelledConfiguration.factorEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledComponents.lean",
-     "line": 486
+     "line": 461
     },
     {
      "name": "Contraction.configurationAlgebraEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean",
-     "line": 88
+     "line": 106
     },
     {
      "name": "Contraction.labelledConfigurationAlgebraEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean",
-     "line": 109
+     "line": 127
     },
     {
      "name": "Contraction.labelledSpan",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean",
-     "line": 158
+     "line": 176
     },
     {
      "name": "Contraction.adjoin_connected_eq_labelledSpan",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean",
-     "line": 166
+     "line": 184
     }
    ],
    "proofs": [
@@ -843,37 +843,37 @@
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_classContraction_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 201
+     "line": 194
     },
     {
      "name": "Contraction.LinearContractionSystem.commute_classProject_classContraction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 185
+     "line": 178
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_classProject_classContraction_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 210
+     "line": 203
     },
     {
      "name": "Contraction.LinearContractionSystem.classContraction_mul_of_noPositionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 156
+     "line": 149
     },
     {
      "name": "Contraction.LinearContractionSystem.fusionBracket_classContraction_eq_zero_of_noPositionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 176
+     "line": 169
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_classContraction_mul_of_noPositionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 221
+     "line": 214
     },
     {
      "name": "Contraction.LinearContractionSystem.fusionBracket_coefficientwise_classContraction_eq_zero_of_noPositionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 240
+     "line": 233
     },
     {
      "name": "Contraction.LinearContractionSystem.noPositionAlgebra",
@@ -971,17 +971,17 @@
     {
      "name": "Contraction.LinearContractionSystem.markProd_indicator_smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 75
+     "line": 76
     },
     {
      "name": "Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 91
+     "line": 92
     },
     {
      "name": "Contraction.LinearContractionSystem.locExp_classContraction_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean",
-     "line": 105
+     "line": 106
     },
     {
      "name": "Contraction.labelledAlgEquiv",
@@ -4615,17 +4615,17 @@
     {
      "name": "Contraction.LinearContractionSystem.expectation_mulRight_of_noPositionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean",
-     "line": 252
+     "line": 268
     },
     {
      "name": "Contraction.LinearContractionSystem.expectation_mulRight_of_full",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean",
-     "line": 275
+     "line": 283
     },
     {
      "name": "Contraction.LinearContractionSystem.toOrbits_module_law_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ModuleLaw.lean",
-     "line": 443
+     "line": 451
     }
    ],
    "proofs": [
