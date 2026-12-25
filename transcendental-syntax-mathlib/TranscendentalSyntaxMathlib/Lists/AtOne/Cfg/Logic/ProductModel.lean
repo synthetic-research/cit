@@ -10,7 +10,8 @@ satisfy the rules of execution in one set of symbols of `UniformPoints/Execution
 (`CfgSeries.instOneSetExecution`, on `Additive (CfgSeries Sym)`), as the series at 1 with their
 sum and execution do (`Lists/AtOne/Logic/OneSetModel.lean`). So the uniform points of
 `UniformPoints/`, and what is proved there over every model, apply to Paper III's `Cfg` on its
-own interfaces, whose composite is the execution of this model (`InterfaceCfg.toSym_comp_execute`).
+own interfaces, whose composite is the execution of this model (`InterfaceCfg.toSym_comp_execute`):
+to types on interfaces, not to types on the other objects of `Kar(Cfg)`.
 
 * **Literals** (`CfgSeries.HasLiteral`): a series has a literal with the symbol `a` and the sign
   `s` when one of its configurations of nonzero weight has the head `(s, a)`. `[ ]` has none
@@ -30,9 +31,10 @@ own interfaces, whose composite is the execution of this model (`InterfaceCfg.to
   III's wire, as the identity of `Cfg` is `e^{w_R}` (`InterfaceCfg.toSym_id`). Its literals are
   `a⁺` and `b⁻` (`CfgSeries.hasLiteral_wire`).
 
-Package declarations used: `Configuration.heads`, `Configuration.heads_mk`,
-`Configuration.heads_mul`, `Configuration.heads_one`, `Configuration.free_iff_heads`,
-`listHeads` (from `Lists/AtOne/Series.lean`); `CfgSeries.exists_of_mul_ne_zero`,
+Package declarations used: `Configuration.heads`, `Configuration.heads_mul`,
+`Configuration.heads_one`, `Configuration.free_iff_heads` (from `Lists/AtOne/Series.lean`);
+`CfgWires.heads_wireConfiguration` (from `Lists/AtOne/Cfg/Wires.lean`);
+`CfgSeries.exists_of_mul_ne_zero`,
 `CfgSeries.one_apply_of_ne`, `CfgSeries.supportedOn_single`, `CfgSeries.SupportedOn.exp`
 (from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect`, `CfgSeries.expect_expect`,
 `CfgSeries.expect_empty`, `CfgSeries.expect_mul_of_supportedOn`,
@@ -121,19 +123,6 @@ theorem expect_union_mul (R S : Set Sym) (σ τ : CfgSeries Sym)
 
 /-! ## The wire -/
 
-/-- The heads of Paper III's wire `[a^∓(y), b^±(y)]` of the sign `±`. -/
-theorem heads_wireConfiguration (s : Sign) (a b : Sym) :
-    (Configuration.mk [.literal ⟨s.flip, a, .var 0⟩, .literal ⟨s, b, .var 0⟩] :
-      Configuration Sym).heads = {(s.flip, a), (s, b)} := by
-  ext x
-  simp only [Configuration.heads_mk, listHeads, List.mem_cons, List.not_mem_nil, or_false,
-    Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · rintro ⟨y, rfl | rfl, hx⟩ <;> simp only [Item.head, Option.some.injEq] at hx <;> simp [← hx]
-  · rintro (rfl | rfl)
-    · exact ⟨_, Or.inl rfl, rfl⟩
-    · exact ⟨_, Or.inr rfl, rfl⟩
-
 /-- **The wire of the model**: `e^{[a⁺(y), b⁻(y)]}`, the exponential of Paper III's wire from
 `a` to `b`. -/
 noncomputable def wire (a b : Sym) : CfgSeries Sym :=
@@ -148,7 +137,10 @@ theorem hasLiteral_wire {a b c : Sym} {s : Sign} (h : HasLiteral (wire a b) c s)
         rw [Configuration.heads_mul]
         exact Set.union_subset hK hK')
       (by rw [Configuration.heads_one]; exact Set.empty_subset _)
-      (supportedOn_single (heads_wireConfiguration .neg a b).le 1)
+      (supportedOn_single (fun p hp => by
+        rcases (CfgWires.heads_wireConfiguration (s := .neg) (a := a) (b := b)).1 hp with
+          rfl | rfl
+        exacts [Or.inl rfl, Or.inr rfl]) 1)
   have hx := hsupp E hE hp
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hx
   rcases hx with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩

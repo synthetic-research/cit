@@ -205,8 +205,11 @@ structure AtomType (q : CfgSeries Sym → Prop) (o : Sym) where
   points : Set (CfgSeries Sym)
   /-- The tests. -/
   tests : Set (CfgSeries Sym)
+  /-- The literals of the points are `o⁺`. -/
   hasLiteral_points : ∀ u ∈ points, ∀ a s, HasLiteral u a s → a = o ∧ s = .pos
+  /-- The literals of the tests are `o⁻`. -/
   hasLiteral_tests : ∀ x ∈ tests, ∀ a s, HasLiteral x a s → a = o ∧ s = .neg
+  /-- Each point meets each test in an outcome `E_o[u · x]` that the focus accepts. -/
   meet : ∀ u ∈ points, ∀ x ∈ tests, q (expect {o} (u * x))
 
 namespace AtomType
@@ -320,6 +323,8 @@ theorem snake_slackInterpretation (A : Atom → AtomType q o) :
       fun _ _ h => (A (atom i)).hasLiteral_side hu h]
     exact ⟨u, by rw [hj, ← hij]; exact hu, rfl⟩
 
+/-- **Every interpretation of Definition 8.17 has the snake property**, by the identity law
+(`snake_slackInterpretation`). -/
 theorem snake_of_mem_slackInterpretations {T : SlackInterpretation
     (fun σ : Additive (CfgSeries Sym) => q (Additive.toMul σ)) s}
     (hT : T ∈ slackInterpretations q s o atom) : T.Snake atom := by

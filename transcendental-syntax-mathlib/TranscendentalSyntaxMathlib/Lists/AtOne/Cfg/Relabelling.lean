@@ -16,16 +16,20 @@ Theorem 8.3 (LOG-127), for series.
   (`CfgSeries.relabel_congr`), fixes the series without literals
   (`CfgSeries.relabel_of_supportedOn_free`), commutes with the expectation along an injective
   map (`CfgSeries.relabel_expect`), and each configuration of the image is a relabelled one
-  (`CfgSeries.exists_of_relabel_ne_zero`).
+  (`CfgSeries.exists_of_relabel_ne_zero`). Along a bijection it is `Series.relabel` of
+  `Lists/AtOne/Relabelling.lean` (`CfgSeries.relabel_of_equiv`); it is needed along maps that are
+  not injective, such as the map `a ↦ b` of the identity law.
 * **The identity law** (`CfgSeries.expect_mul_exp_wire`): `E_a[σ · e^{[a^∓(y), b^±(y)]}]` is `σ`
   with `a` relabelled to `b`, when the literals of `σ` on `a` have the sign `±`; from the law for
   one configuration (`CfgSeries.expect_single_mul_exp_wire`), term by term.
 
 Package declarations used: `Configuration.relabel`, `Configuration.relabel_mul`,
 `Configuration.relabel_relabel`, `Configuration.relabel_congr`, `Configuration.relabel_id`,
+`Configuration.relabel_symm_relabel`, `Configuration.relabel_relabel_symm`, `Series.relabel`,
 `Configuration.free_iff_heads` (from `Lists/AtOne/Relabelling.lean` and `Lists/AtOne/Series.lean`);
 `Configuration.relabel_eq_mapSymbols`, `Series.pushforward_pushforward`, `Series.pushforward_congr`,
-`Series.pushforward_id`, `Series.exists_of_pushforward_ne_zero` (from
+`Series.pushforward_id`, `Series.pushforward_apply_of_injective`,
+`Series.exists_of_pushforward_ne_zero` (from
 `Lists/AtOne/Prog/Symbols.lean`); `CfgSeries.pushforward`, `CfgSeries.pushforward_mul`,
 `CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`,
 `CfgSeries.tsum_single`, `CfgSeries.tsum_mul`, `CfgSeries.smul_mul'` (from
@@ -72,11 +76,22 @@ theorem relabel_congr {ρ ρ' : Sym → Sym} {σ : CfgSeries Sym}
     (h : ∀ E, σ E ≠ 0 → ∀ p ∈ E.heads, ρ p.2 = ρ' p.2) : relabel ρ σ = relabel ρ' σ :=
   congrArg ofSeries (Series.pushforward_congr fun E hE => Configuration.relabel_congr (h E hE))
 
+/-- Relabelling along the identity changes nothing. -/
 theorem relabel_id (σ : CfgSeries Sym) : relabel id σ = σ := by
   have h : (Configuration.relabel (id : Sym → Sym)) = id := funext Configuration.relabel_id
   show ofSeries (Series.pushforward _ (toSeries σ)) = σ
   rw [h, Series.pushforward_id]
   rfl
+
+/-- **Along a bijection `e`, the relabelling is `Series.relabel e`**: the weight of the image
+at `D` is that of `σ` at `e⁻¹ D`. -/
+theorem relabel_of_equiv (e : Sym ≃ Sym) (σ : CfgSeries Sym) :
+    relabel e σ = ofSeries (Series.relabel e (toSeries σ)) := by
+  funext D
+  have hinj : Function.Injective (Configuration.relabel (e : Sym → Sym)) := fun E E' h => by
+    rw [← Configuration.relabel_symm_relabel e E, h, Configuration.relabel_symm_relabel]
+  conv_lhs => rw [← Configuration.relabel_relabel_symm e D]
+  exact Series.pushforward_apply_of_injective hinj (toSeries σ) (D.relabel e.symm)
 
 /-- **Relabelling fixes the series without literals.** -/
 theorem relabel_of_supportedOn_free {σ : CfgSeries Sym}

@@ -101,7 +101,7 @@ Let $\Gamma$ be a matching.
 \end{enumerate}
 \end{lemma}
 % status: partly Lean: (2), Contraction.Matchings.hasGroundUnifier_iff at
-% main cc816b72; by hand: (1) and (3)
+% main 492728c1; by hand: (1) and (3)
 
 The proof (Appendix~\ref{frag:app-cells}) gives each cell a value along
 the cell graph, from its children up, and $\nil$ to a cell of variables;
@@ -170,7 +170,7 @@ graph of a matching has a cycle, so does that of some connected matching
 of cycle rank at most $1$.
 \end{proposition}
 % status: partly Lean: the sentence on clashes,
-% Contraction.Matchings.Clash.exists_treeMatching at main cc816b72; by
+% Contraction.Matchings.Clash.exists_treeMatching at main 492728c1; by
 % hand: the equivalence with (H) and the sentence on cycles; computed,
 % Appendix \ref{app:checks}: check_H_cover.py
 
@@ -207,10 +207,10 @@ Let $P$ be a finite programme over the infinite set of symbols of
 \end{proposition}
 % status: partly Lean: (1),
 % Contraction.Matchings.satisfiesHeight_iff_treeMatchings at main
-% cc816b72, and (2), Contraction.Matchings.summaryCheck_iff (a check of
+% 492728c1, and (2), Contraction.Matchings.summaryCheck_iff (a check of
 % H_d from the summaries of the tree matchings, given a list of the
 % indices of P, made a decision by
-% Contraction.Matchings.decideSatisfiesHeight) at main cc816b72; by hand:
+% Contraction.Matchings.decideSatisfiesHeight) at main 492728c1; by hand:
 % (3); computed, Appendix \ref{app:checks}: check_uniform_height_H.py
 
 A walk of $d + 1$ edges in a cell graph is derived along a walk in the
@@ -828,17 +828,27 @@ rounds, for each given $k$.
 \end{theorem}
 % status: partly Lean: in row 1, (H) exactly when H_h,
 % Contraction.Matchings.variablesOrGround_satisfiesH_iff_hgt at main
-% 4c231da1, and a decision, from the clauses and a list of the indices of
+% 50b79a7f, and a decision, from the clauses and a list of the indices of
 % P, of whether P lies in row 1 and, if it does, whether it satisfies (H),
 % Contraction.Matchings.variablesOrGroundDecisionOn_eq_some_iff and
 % Contraction.Matchings.variablesOrGroundDecisionOn_eq_none_iff at main
-% 4c231da1, both through row 14, in which row 1 lies; in row 14, (H)
-% exactly when H_h,
+% 50b79a7f, both through row 14, in which row 1 lies; in row 10, (H)
+% exactly when H_d for d = d_10(P),
+% Contraction.Matchings.DisjointStepCycles.satisfiesH_iff, with
+% Contraction.Matchings.disjointCyclesBound and
+% Contraction.Matchings.cycleHeight, at main 30b9fdea, and a decision, from
+% the clauses and a list of the indices of P, of whether P lies in row 10
+% and, if it does, whether it satisfies (H), with D_P and d_10(P) computed,
+% Contraction.Matchings.disjointCyclesDecisionOn_eq_some_iff,
+% Contraction.Matchings.disjointCyclesDecisionOn_eq_none_iff,
+% Contraction.Matchings.cycleHeightOf_eq and
+% Contraction.Matchings.disjointCyclesBoundOf_eq at main 39626963; in
+% row 14, (H) exactly when H_h,
 % Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a
 % decision, from the clauses and a list of the indices of P, of whether P
 % lies in row 14 and, if it does, whether it satisfies (H),
 % Contraction.Matchings.gradedDecisionOn_eq_some_iff and
-% Contraction.Matchings.gradedDecisionOn_eq_none_iff at main cc816b72; in
+% Contraction.Matchings.gradedDecisionOn_eq_none_iff at main 492728c1; in
 % row 15, (H) exactly when H_d for d = h + c nu,
 % Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main
 % 792fbd4f, and, with no position on R, in particular for R empty,
@@ -1096,7 +1106,7 @@ graded, and let $h := \hgt(P)$.
 \end{theorem}
 % status: partly Lean: (1),
 % Contraction.Matchings.graded_satisfiesH_iff_treeMatchings at main
-% cc816b72; by hand: (2) and (3)
+% 492728c1; by hand: (2) and (3)
 
 Part (1) holds because the cell graphs of graded programmes have no cycle,
 and a clash lifts to a tree matching
@@ -1231,9 +1241,14 @@ Let $P$ be a finite programme over the infinite set of symbols of
 \end{proposition}
 % status: partly Lean: (1), for d the e'_{|pos|+1} of the proof,
 % Contraction.Matchings.cycleRankBound,
-% Contraction.Matchings.satisfiesHeight_of_cycleRankOne at main bf90b219, and
+% Contraction.Matchings.satisfiesHeight_of_cycleRankOne at main 8453c2ea,
 % (2), Contraction.Matchings.uniformHeight_iff_cycleRankOne at main
-% bf90b219; by hand: (3)
+% 8453c2ea, and (3), Contraction.Matchings.connected_cycleRank_one_iff,
+% Contraction.Matchings.HasGroundUnifier.walkMatching_replicate,
+% Contraction.Matchings.satisfiesHeight_of_closedWalks and
+% Contraction.Matchings.uniformHeight_iff_closedWalks at main 30b9fdea; by
+% hand: in (3), the reading of the matchings whose graphs are cycles as
+% those isomorphic to the matchings of closed walks of steps
 
 The proof (Appendix~\ref{frag:app-cycle-rank}) roots a tree matching and
 calls the \emph{key} of an instance other than the root the position at
