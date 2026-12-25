@@ -1554,7 +1554,7 @@ theorem coefficientwise_projectTypes_classWeighted_comm (h1 : K.TypesKept) (h2 :
   K.coefficientwise_comm_of_commute (K.commute_algebraProjectTypes_classWeighted h1 h2 hc) F
 
 /-- `cp_{B,R} = cp_{R ∩ 𝕋_B}` on `Λ(𝕂)` (Definition 3.7, ALG-015): `classProject R B` is the
-projection of the set of types `R ∩ 𝕋_B`, read in classes. No axiom is used. -/
+projection of the set of types `R ∩ 𝕋_B`, read in classes. -/
 theorem classProject_eq_toAlgebraEnd (R : Set Ty) (B : Set Sym) :
     (K.classProject R B).toLinearMap =
       K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes (R ∩ K.typesOn B))) := by
