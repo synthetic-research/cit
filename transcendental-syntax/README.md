@@ -33,7 +33,7 @@ TranscendentalSyntax/
   Execution/             completion, execution, observations, rigidity
     Labelled/            clauses with labelled items, and their execution
   Staging/               expansion, contraction, staging, and their counts
-    Labelled/            staging labelled execution: adequacy, coherence, fibres, rigidity
+    Labelled/            staging labelled execution: adequacy, coherence, fibres, rigidity, probes
   Ground/                ground probes, fresh constants and ground witnesses
   Width/
     Chains/              paths of clause copies, their closure, height and pruning

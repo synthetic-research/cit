@@ -28,6 +28,10 @@ accepted interactions over `X + W` taken on `A ∪ B`: it is Theorem 6.33 with `
   the classes of `X + W` on `A ∪ B` whose resolvent is a variant of `η`
   (`SymmetricClass.withResolventEquivOr`).
 
+The first identity of Paper I's Theorem 6.9(3) without `A ⊆ B`, which counts classes, is in
+`TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Weights`, so that this module, and the
+staging equivalence that imports it, do not depend on the counting modules.
+
 With `A ⊆ B`, the selections `A ∪ B` and `B` have the same symbols, and these are the
 statements of `TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Adequacy`.
 
