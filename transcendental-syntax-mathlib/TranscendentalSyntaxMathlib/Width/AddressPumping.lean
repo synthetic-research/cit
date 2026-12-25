@@ -17,9 +17,9 @@ are in `Width/AddressAutomaton.lean` and `Width/RunMatchings.lean`.
   the lengths of the stacks pass through every length between two of them
   (`IsRun.exists_length_eq`).
 * For each length `ℓ` between those of the two situations, take the last situation of the segment
-  between them whose stack has `ℓ` letters (`lastAt`). After it, every stack is longer
-  (`IsRun.length_lt_of_lastAt_lt`): a shorter one would have to pass through `ℓ` letters again. So
-  these situations come in the order of their lengths (`IsRun.lastAt_lt_lastAt`).
+  between them whose stack has `ℓ` letters (`lastAt`, `IsRun.lastAt_spec`). After it, every stack
+  is longer (`IsRun.length_lt_of_lastAt_lt`): a shorter one would have to pass through `ℓ` letters
+  again. So these situations come in the order of their lengths (`IsRun.lastAt_lt_lastAt`).
 * Of the `2|P| + 1` lengths from the first one, two, `ℓ < ℓ'`, have the same state at their last
   situations, as there are at most `2|P|` states (`card_states_le`).
 * Between these two situations no stack has fewer than `ℓ` letters
@@ -142,12 +142,14 @@ theorem IsRun.exists_length_eq (hs : IsRun P R s n) {a b ℓ : Nat} (hab : a ≤
   exact key d hb hb'
 
 /-- **The last situation with `ℓ` letters** on its stack in the segment from `i` to `i'`: the last
-`k` with `i ≤ k ≤ i'` whose stack has `ℓ` letters (Mathlib's `Nat.findGreatest`). -/
+`k` with `i ≤ k ≤ i'` whose stack has `ℓ` letters (Mathlib's `Nat.findGreatest`; `0` when there
+is none, and the lemmas below assume one). -/
 def lastAt (s : Nat → Situation ι) (i i' ℓ : Nat) : Nat :=
   Nat.findGreatest (fun k => i ≤ k ∧ (s k).stack.length = ℓ) i'
 
-/-- For `ℓ` between the lengths of the stacks at the two ends of the segment, there is a last
-situation with `ℓ` letters, in the segment. -/
+/-- **The last situation with `ℓ` letters lies in the segment**: for `ℓ` between the lengths of
+the stacks at the two ends of the segment, there is a last situation with `ℓ` letters, in the
+segment. -/
 theorem IsRun.lastAt_spec (hs : IsRun P R s n) {i i' ℓ : Nat} (hii : i ≤ i') (hi' : i' ≤ n)
     (h₁ : (s i).stack.length ≤ ℓ) (h₂ : ℓ ≤ (s i').stack.length) :
     i ≤ lastAt s i i' ℓ ∧ lastAt s i i' ℓ ≤ i' ∧ (s (lastAt s i i' ℓ)).stack.length = ℓ := by
@@ -201,8 +203,9 @@ section Pumping
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} {s : Nat → Situation ι} {n : Nat}
 
 /-- **Pumping on a segment**: let two situations `a < b` of a run without internal switches have
-one state, the stack `L` letters at `a` and more at `b`, and no stack fewer in between. Then the
-matching of some closed walk of steps, whose graph is a cycle, is not solvable. -/
+one state, the stack `L` letters at `a` and more at `b`, and no stack with fewer than `L` letters
+in between. Then the matching of some closed walk of steps, whose graph is a cycle, is not
+solvable. -/
 theorem IsRun.not_solvable_of_segment (hs : IsRun P R s n) (hsw : NoInternalSwitch s n)
     {a b L : Nat} (hab : a < b) (hb : b ≤ n) (hst : (s b).state = (s a).state)
     (hL : ∀ k, a ≤ k → k ≤ b → L ≤ (s k).stack.length) (ha : (s a).stack.length = L)
