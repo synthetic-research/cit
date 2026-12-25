@@ -49,7 +49,7 @@ Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.T
 `Formula.DistinctLeaves` (from `Switchings`); `IsProofNet`, `ProofLinking`,
 `Sequent.DistinctLeaves`, `Sequent.DistinctLeaves.perm`, `IsLinking` (from `Linkings`);
 `Sequent.par`, `Sequent.distinctLeaves_par`, `ProofLinking.sequentPar_iff`,
-`ProofLinking.exchange_iff` (from `ParInversion`); `linkingSeries` (from `UniformProofs`);
+`ProofLinking.exchange_iff` (from `ParInversion`); `linkingSeries` (from `OneSetModel`);
 `IsProofNet.linkingSeries_mem_uniformPoints` (from `NetPoints`); `isProofNet_iff_proofLinking`
 (from `NetsOfProofs`); `isProofNet_tight`, `isProofNet_twoInterpretations` (from `UniformNets`);
 `Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints`, `points_leaf_pos`,
