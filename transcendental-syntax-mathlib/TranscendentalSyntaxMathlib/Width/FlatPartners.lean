@@ -44,9 +44,10 @@ formalised.
 Uses, from the core: `Term` with `subst`, `subst_var`, `subst_pair`, `subst_comp`, `rename`,
 `vars`, `Absent`; `Item`, `Item.literal?`, `Literal`, `Literal.Complementary`;
 `Interaction.literal`, `Interaction.equations`, `Interaction.argument`, `Interaction.Solvable`;
-`slot`; `FiniteUnification.Equation`, `Solves`, `solves_append_iff`; `ProtectedFork.height`. From this package: `Width/ShallowArguments.lean`
-(`ShallowSide`, `ShallowSide.subst`, `exists_principal_shallowSide`), `Width/GroundRoutes.lean`
-(`GroundWithin`), `Width/HeightDecision.lean` (`subst_of_ground`), `Unification/CutHeights.lean`
+`slot`; `FiniteUnification.Equation`, `Solves`, `solves_append_iff`; `ProtectedFork.height`.
+From this package: `Width/ShallowArguments.lean` (`ShallowSide`, `ShallowSide.subst`,
+`exists_principal_shallowSide`), `Width/GroundRoutes.lean` (`GroundWithin`),
+`Width/HeightDecision.lean` (`subst_of_ground`), `Unification/CutHeights.lean`
 (`Unifiers.height_subst_le_add`), `Width/Rounds.lean` (`height_rename`),
 `Width/GradedMatchings.lean` (`mem_equations`), `Width/GradedRounds.lean`
 (`exists_mem_of_literal`), `Width/Matchings.lean` (`IsMatching`, `IsTreeMatching`,
