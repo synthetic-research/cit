@@ -8,14 +8,15 @@ element of Paper II's configuration algebra over `ℝ` with nonnegative coeffici
 series at 1 (`CfgSeries.ofReal`), gives each configuration its coefficient in `[0, ∞]`. On such
 elements the reading keeps
 
-* sums and multiples by nonnegative numbers (`CfgSeries.ofReal_add`, `CfgSeries.ofReal_sum`,
-  `CfgSeries.ofReal_smul`, `CfgSeries.ofReal_algebraMap_mul`), and `0` and `1`;
+* finite sums and multiples by nonnegative rationals (`CfgSeries.ofReal_sum`,
+  `CfgSeries.ofReal_algebraMap_mul`), and `0` and `1`;
 * products: the product of the configuration algebra is the product of series at 1
   (`CfgSeries.ofReal_mul`), as both sum over the finitely many factorisations of a
   configuration (`coeff_mul_eq_sum`, `Configuration.finite_factorisations`);
 * the expectation: Paper II's `E_A` is the expectation at 1 (`CfgSeries.ofReal_expectationMap`),
   as both count the closed solvable matchings of each configuration (`coeff_expectationMap`, from
-  Paper II's Proposition 5.2, `expectationMap_ofFamily`).
+  Paper II (Algebra) at main 556a49f3, Proposition 4.2 (Expectation of a configuration), ALG-028,
+  `expectationMap_ofFamily`).
 
 Each of these operations keeps nonnegative coefficients (`coeff_mul_nonneg`,
 `coeff_expectationMap_nonneg`).
@@ -49,9 +50,10 @@ theorem coeff_mul_nonneg {x y : ConfigurationAlgebra ℝ S} (hx : ∀ E, 0 ≤ x
   exact Finset.sum_nonneg fun p _ => mul_nonneg (hx _) (hy _)
 
 open Classical in
-/-- **Paper II's expectation of a configuration counts its matchings** (Paper II's
-Proposition 5.2): over `ℝ`, the coefficients of `E_A[C]` are the numbers of closed solvable
-matchings on `A` of `C` with each residual. -/
+/-- **Paper II's expectation of a configuration counts its matchings** (Paper II (Algebra) at
+main 556a49f3, Proposition 4.2 (Expectation of a configuration), ALG-028): over `ℝ`, the
+coefficients of `E_A[C]` are the numbers of closed solvable matchings on `A` of `C` with each
+residual. -/
 theorem coeff_expectationMap_single (A : Set S) (C D : Configuration S) :
     (expectationMap ℝ A (single C 1)).coeff D = (expectCount A C D : ℝ) := by
   conv_lhs => rw [← Configuration.ofFamily_family C]
@@ -112,25 +114,11 @@ theorem ofReal_one : ofReal (1 : ConfigurationAlgebra ℝ S) = 1 := by
   · rw [one_apply_of_ne h]
     simp [h]
 
-theorem ofReal_add {x y : ConfigurationAlgebra ℝ S} (hx : ∀ E, 0 ≤ x.coeff E)
-    (hy : ∀ E, 0 ≤ y.coeff E) : ofReal (x + y) = ofReal x + ofReal y := by
-  ext E
-  rw [ofReal_apply, MonoidAlgebra.coeff_add, _root_.add_apply, ENNReal.ofReal_add (hx E) (hy E),
-    add_apply]
-  rfl
-
 theorem ofReal_sum {ι : Type*} (s : Finset ι) {f : ι → ConfigurationAlgebra ℝ S}
     (hf : ∀ i ∈ s, ∀ E, 0 ≤ (f i).coeff E) : ofReal (∑ i ∈ s, f i) = ∑ i ∈ s, ofReal (f i) := by
   ext E
   rw [ofReal_apply, MonoidAlgebra.coeff_sum, _root_.sum_apply,
     ENNReal.ofReal_sum_of_nonneg fun i hi => hf i hi E, sum_apply]
-  rfl
-
-theorem ofReal_smul {c : ℝ} (hc : 0 ≤ c) (x : ConfigurationAlgebra ℝ S) :
-    ofReal (c • x) = ENNReal.ofReal c • ofReal x := by
-  ext E
-  rw [ofReal_apply, MonoidAlgebra.coeff_smul_apply, smul_eq_mul, ENNReal.ofReal_mul hc,
-    smul_apply]
   rfl
 
 theorem ofReal_algebraMap_mul {q : ℚ} (hq : 0 ≤ q) (y : ConfigurationAlgebra ℝ S) :

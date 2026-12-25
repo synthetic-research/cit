@@ -58,6 +58,11 @@ def Configuration.fold (E : Configuration (Sym ⊕ Sym)) : Configuration Sym :=
 theorem Configuration.sort_injective : Function.Injective (Configuration.sort (Sym := Sym)) :=
   Configuration.mapSymbols_injective Sum.inl_injective Sum.inr_injective
 
+/-- Sorting keeps the empty configuration. -/
+theorem Configuration.sort_one : (1 : Configuration Sym).sort = 1 := by
+  rw [Configuration.sort, Configuration.one_def, Configuration.mapSymbols_mk]
+  rfl
+
 theorem Configuration.fold_sort (E : Configuration Sym) : E.sort.fold = E := by
   rw [Configuration.sort, Configuration.fold, Configuration.mapSymbols_mapSymbols]
   exact Configuration.mapSymbols_id E
