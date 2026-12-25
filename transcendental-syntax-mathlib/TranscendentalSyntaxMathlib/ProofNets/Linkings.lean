@@ -8,8 +8,10 @@ Paper III (Logic) at main 1bc4e5e9, Section 5, the paragraph "Formulas and proof
 Section 5.1): the linkings of the leaves of a formula, the correctness criterion of proof nets and
 mix nets, and the linkings given by proofs, on the switchings and blocks of `Switchings.lean`.
 These are the combinatorial parts of the proof of Lemma 5.3 (LOG-048, proof nets are uniform):
-they mention no interpretation and no series. `Lists/AtOne/Logic/UniformProofs.lean` gives the
-series of a linking and proves the lemma.
+they mention no interpretation and no series. `UniformPoints/Soundness.lean` proves the lemma
+over every model of the rules of execution in one set of symbols;
+`Lists/AtOne/Logic/OneSetModel.lean` gives the series of a linking at 1, and
+`Lists/AtOne/Logic/UniformProofs.lean` reads the lemma there.
 
 * **Linkings** (`IsLinking`): a linking pairs each leaf `α`, of the sign `+`, with a leaf `α*`, of
   the sign `-`, of the same atom.

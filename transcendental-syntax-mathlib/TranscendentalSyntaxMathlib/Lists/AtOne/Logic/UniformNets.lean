@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformProofs
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.WireSums
 
 /-!
@@ -72,7 +73,7 @@ Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.T
 `Execution.Trees`); `Interaction.Accepted`, `Interaction.Accepted.admissible`,
 `Completion.closed` (from `Execution.Completion`).
 Package declarations used: `linkingSeries_uniform`, `linkingSeries_tight`, `pairWire_injective`
-(from `WireSums`); `pairWire`, `heads_pairWire`, `linkingSeries`,
+(from `WireSums`); `pairWire`, `heads_pairWire`, `linkingSeries` (from `OneSetModel`);
 `linkingSeries_mem_uniformPoints` (from `UniformProofs`); `IsLinking`, `Switching.Joined`,
 `Switching.LinksConnect`, `Switching.LinksAcyclic`, `IsProofNet`, `ProofLinking`,
 `ProofLinking.mem_leaves` (from `Linkings`); `Formula`,

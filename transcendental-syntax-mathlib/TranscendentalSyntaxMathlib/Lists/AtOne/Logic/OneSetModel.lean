@@ -1,5 +1,5 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Parts
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformProofs
+import TranscendentalSyntaxMathlib.Lists.AtOne.Identity
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
 import TranscendentalSyntaxMathlib.UniformPoints.Formulas
 
 /-!
@@ -7,8 +7,13 @@ import TranscendentalSyntaxMathlib.UniformPoints.Formulas
 
 Paper III (Logic) at main c907da17: the series at 1 over one set of symbols, with the execution of
 Definition 2.5 (LOG-005), satisfy the rules of `UniformPoints/Execution.lean`. So the uniform
-points of `UniformPoints/`, and the abstract theorem behind Theorem 5.84 (LOG-194), apply to them.
+points of `UniformPoints/`, Lemma 5.3 (LOG-048) for tight types (read at 1 in
+`Lists/AtOne/Logic/UniformProofs.lean`) and the abstract theorem behind Theorem 5.84 (LOG-194)
+apply to them.
 
+* **Linkings and their series** (`pairWire`, `linkingSeries`, `heads_pairWire`), from Paper III at
+  main 1bc4e5e9, Section 5, the paragraph "Formulas and proofs": the wire `[i^+(y), j^-(y)]` of a
+  pair `(i, j)` of a leaf `α` and a leaf `α*`, and the sum of the wires of the pairs of a linking.
 * **Literals** (`Series.HasLiteral`, `Series.noLiteralOn_iff`): a series has a literal with the
   symbol `a` and the sign `s` when one of its clauses, the configurations of nonzero weight, has
   the head `(s, a)`. It has no literal on `R`, in the sense of `Series.NoLiteralOn`, exactly when
@@ -19,22 +24,34 @@ points of `UniformPoints/`, and the abstract theorem behind Theorem 5.84 (LOG-19
   (`Series.execution_noLiteralOn`, `Series.heads_execution`), staging (X2)
   (`Series.execution_empty`, `Series.execution_staging`) and independent parts (X3)
   (`Series.execution_independent`) of Lemma 2.6 (LOG-006), all proved at 1.
-* **Words of the model** (`isScalar_iff`, `linkSeries_eq_linkingSeries`): its scalars are the
-  series without literals, and the series of a linking is `linkingSeries`, the sum of its wires.
+* **Words of the model** (`isScalar_iff`, `linkSeries_eq_linkingSeries`, `liesOn_iff`,
+  `polarOn_eq`, `closureOn_eq`): its scalars are the series without literals, the series of a
+  linking is `linkingSeries`, the sum of its wires, and its series on an interface, its polars
+  and its closures are those of `InterfacePolars`.
+* **Generators on their leaves** (`leafInterpretation`, `type_leafInterpretation`,
+  `points_leafInterpretation`, `tests_leafInterpretation`): generators `V a` at each leaf `a`, on
+  the interface `{a}` with its sign, give an interpretation by tight types of
+  `UniformPoints/Formulas.lean`, with the points `cl(V a)` and the tests `pol(V a)` at the leaf
+  `a`; its types are those that `Formula.type` (in `BlockTests`) builds from the generators.
 
-Package declarations used: `Configuration.free_iff_heads` (from `Lists/AtOne/Series.lean`);
-`Series.single_apply_ne_zero_iff` (from `Lists/AtOne/Identity.lean`);
-`Series.execution_noLiteralOn`, `Series.heads_execution` (from `Lists/AtOne/Support.lean`);
-`Series.execution_empty`, `Series.execution_staging` (from `Lists/AtOne/Staging.lean`);
-`Series.execution_independent` (from `Lists/AtOne/Parts.lean`); `pairWire`, `heads_pairWire`,
-`linkingSeries` (from `Lists/AtOne/Logic/UniformProofs.lean`); `UniformPoints.OneSetExecution`,
-`UniformPoints.IsScalar` (from `UniformPoints/Execution.lean`); `UniformPoints.linkSeries` (from
+Package declarations used: `Configuration.free_iff_heads`, `Configuration.heads_mk`, `listHeads`
+(from `Lists/AtOne/Series.lean`); `Series.single_apply_ne_zero_iff` (from
+`Lists/AtOne/Identity.lean`); `Series.execution_noLiteralOn`, `Series.heads_execution` (from
+`Lists/AtOne/Support.lean`); `Series.execution_empty`, `Series.execution_staging` (from
+`Lists/AtOne/Staging.lean`); `Series.execution_independent` (from `Lists/AtOne/Parts.lean`);
+`signedOn`, `flipSigns`, `polarOn`, `closureOn`, `polarOn_closureOn` (from `InterfacePolars`);
+`Formula.type`, `Formula.points`, `Formula.tests` (from `BlockTests`);
+`UniformPoints.OneSetExecution`, `UniformPoints.IsScalar`, `UniformPoints.LiesOn`,
+`UniformPoints.flipSigns` (from `UniformPoints/Execution.lean`); `UniformPoints.polarOn`,
+`UniformPoints.closureOn`, `UniformPoints.IsTight` (from `UniformPoints/Polars.lean`);
+`UniformPoints.linkSeries`, `UniformPoints.Interpretation`, `UniformPoints.Interpretation.type`,
+`UniformPoints.Interpretation.points`, `UniformPoints.Interpretation.tests` (from
 `UniformPoints/Formulas.lean`).
 -/
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax (Sign)
+open TranscendentalSyntax TranscendentalSyntax.ProofNets
 
 universe u
 
@@ -61,6 +78,30 @@ theorem noLiteralOn_iff {σ : Series Sym} {R : Set Sym} :
 end Series
 
 variable [DecidableEq Sym]
+
+/-! ## Linkings and their series -/
+
+/-- The wire of a pair `(i, j)` of a leaf `α` and a leaf `α*`: the clause `[i^+(y), j^-(y)]`. -/
+def pairWire (p : Sym × Sym) : Configuration Sym :=
+  Configuration.mk [.literal ⟨.pos, p.1, .var 0⟩, .literal ⟨.neg, p.2, .var 0⟩]
+
+/-- **The series of a linking**: the sum of the wires of its pairs. -/
+noncomputable def linkingSeries (L : Finset (Sym × Sym)) : Series Sym :=
+  ∑ p ∈ L, Series.single (pairWire p) 1
+
+omit [DecidableEq Sym] in
+theorem heads_pairWire (p : Sym × Sym) :
+    (pairWire p).heads = {(.pos, p.1), (.neg, p.2)} := by
+  ext x
+  simp only [pairWire, Configuration.heads_mk, listHeads, List.mem_cons, List.not_mem_nil,
+    or_false, Set.mem_insert_iff, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨y, rfl | rfl, hx⟩ <;> simp only [Item.head, Option.some.injEq] at hx <;> simp [← hx]
+  · rintro (rfl | rfl)
+    · exact ⟨_, Or.inl rfl, rfl⟩
+    · exact ⟨_, Or.inr rfl, rfl⟩
+
+/-! ## The model -/
 
 /-- **The series at 1 in one set of symbols are a model of the rules of execution** of
 `UniformPoints/Execution.lean`: the literals are those of the clauses, the wire `[a^+(y), b^-(y)]`
@@ -102,5 +143,69 @@ theorem isScalar_iff {σ : Series Sym} : UniformPoints.IsScalar σ ↔ σ.IsScal
 theorem linkSeries_eq_linkingSeries (L : Finset (Sym × Sym)) :
     (UniformPoints.linkSeries L : Series Sym) = linkingSeries L :=
   rfl
+
+/-! ## Interfaces, polars and closures of the model -/
+
+/-- A series of the model lies on the interface `R` with the signs `t` exactly when its heads are
+among the signed symbols of the interface. -/
+theorem liesOn_iff {σ : Series Sym} {t : Sym → Sign} {R : Set Sym} :
+    UniformPoints.LiesOn σ t R ↔ σ.LiesOn (signedOn t R) :=
+  ⟨fun h E hE p hp => h p.2 p.1 ⟨E, hE, hp⟩, fun h _ _ ⟨E, hE, hp⟩ => h E hE hp⟩
+
+/-- The polars of the model are those of `InterfacePolars`. -/
+theorem polarOn_eq (q : Series Sym → Prop) (t : Sym → Sign) (R : Set Sym)
+    (U : Set (Series Sym)) : UniformPoints.polarOn q t R U = polarOn q t R U := by
+  ext x
+  exact and_congr liesOn_iff Iff.rfl
+
+/-- The closures of the model are those of `InterfacePolars`. -/
+theorem closureOn_eq (q : Series Sym → Prop) (t : Sym → Sign) (R : Set Sym)
+    (U : Set (Series Sym)) : UniformPoints.closureOn q t R U = closureOn q t R U := by
+  rw [UniformPoints.closureOn, polarOn_eq, polarOn_eq]
+  rfl
+
+/-! ## Generators on their leaves -/
+
+/-- **The interpretation of generators on their leaves**: generators `V a` at each leaf `a`, on
+the interface `{a}` with the sign `s a`, give an interpretation by tight types of
+`UniformPoints/Formulas.lean`, with the points `cl(V a)` and the tests `pol(V a)` at the leaf
+`a`, the types that `Formula.type` gives the leaves. -/
+def leafInterpretation (q : Series Sym → Prop) (s : Sym → Sign) (V : Sym → Set (Series Sym))
+    (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) : UniformPoints.Interpretation q s where
+  leafPoints a := closureOn q s {a} (V a)
+  leafTests a := polarOn q (flipSigns s) {a} (V a)
+  isTight_leaf a := by
+    refine ⟨?_, ?_⟩
+    · show polarOn q (flipSigns s) {a} (V a) =
+        UniformPoints.polarOn q (UniformPoints.flipSigns s) {a} (closureOn q s {a} (V a))
+      rw [polarOn_eq]
+      exact (polarOn_closureOn (hV a)).symm
+    · show closureOn q s {a} (V a) =
+        UniformPoints.polarOn q s {a} (polarOn q (flipSigns s) {a} (V a))
+      rw [polarOn_eq]
+      rfl
+
+variable {q : Series Sym → Prop} {s : Sym → Sign} {V : Sym → Set (Series Sym)}
+
+/-- The types of the interpretation of generators on their leaves are those of `Formula.type`. -/
+theorem type_leafInterpretation (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a})) :
+    ∀ F : Formula Sym, (leafInterpretation q s V hV).type F = F.type q s V
+  | .leaf _ => rfl
+  | .tensor G H => by
+    rw [UniformPoints.Interpretation.type, Formula.type, type_leafInterpretation hV G,
+      type_leafInterpretation hV H, closureOn_eq, polarOn_eq]
+    rfl
+  | .par G H => by
+    rw [UniformPoints.Interpretation.type, Formula.type, type_leafInterpretation hV G,
+      type_leafInterpretation hV H, closureOn_eq, polarOn_eq]
+    rfl
+
+theorem points_leafInterpretation (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a}))
+    (F : Formula Sym) : (leafInterpretation q s V hV).points F = F.points q s V := by
+  rw [UniformPoints.Interpretation.points, Formula.points, type_leafInterpretation]
+
+theorem tests_leafInterpretation (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a}))
+    (F : Formula Sym) : (leafInterpretation q s V hV).tests F = F.tests q s V := by
+  rw [UniformPoints.Interpretation.tests, Formula.tests, type_leafInterpretation]
 
 end Contraction.AtOne
