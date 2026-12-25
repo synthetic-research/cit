@@ -2202,37 +2202,37 @@
     {
      "name": "Contraction.ContractionSystem.unionMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 354
+     "line": 356
     },
     {
      "name": "Contraction.ContractionSystem.unionFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 340
+     "line": 342
     },
     {
      "name": "Contraction.ContractionSystem.unionIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 347
+     "line": 349
     },
     {
      "name": "Contraction.ContractionSystem.unionMap_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 359
+     "line": 361
     },
     {
      "name": "Contraction.ContractionSystem.unionMap_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1011
+     "line": 940
     },
     {
      "name": "Contraction.ContractionSystem.unionMap_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 365
+     "line": 367
     },
     {
      "name": "Contraction.ContractionSystem.unionMap_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1279
+     "line": 1208
     },
     {
      "name": "Contraction.ContractionSystem.famMap",
@@ -2247,72 +2247,72 @@
     {
      "name": "Contraction.ContractionSystem.unionMap_naturality_obj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1266
+     "line": 1195
     },
     {
      "name": "Contraction.ContractionSystem.unionMap_naturality_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1289
+     "line": 1218
     },
     {
      "name": "Contraction.ContractionSystem.cutMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1057
+     "line": 986
     },
     {
      "name": "Contraction.ContractionSystem.cut",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 838
+     "line": 840
     },
     {
      "name": "Contraction.ContractionSystem.cutFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1016
+     "line": 945
     },
     {
      "name": "Contraction.ContractionSystem.cutMap_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1090
+     "line": 1019
     },
     {
      "name": "Contraction.ContractionSystem.cutMap_comp_unionMap_by",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1062
+     "line": 991
     },
     {
      "name": "Contraction.ContractionSystem.unionMap_comp_cutMap_by",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1075
+     "line": 1004
     },
     {
      "name": "Contraction.ContractionSystem.cutUnionIso_hom_app",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1030
+     "line": 959
     },
     {
      "name": "Contraction.ContractionSystem.cutHom_renames",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 908
+     "line": 910
     },
     {
      "name": "Contraction.ContractionSystem.cutHom_base_g",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 913
+     "line": 915
     },
     {
      "name": "Contraction.ContractionSystem.map_unionCutIso_hom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1042
+     "line": 971
     },
     {
      "name": "Contraction.ContractionSystem.unionCutIso_hom_app_g_heq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1049
+     "line": 978
     },
     {
      "name": "Contraction.ContractionSystem.nonempty_iso_union_iff_connected",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FamiliesOfExecutions.lean",
-     "line": 1106
+     "line": 1035
     }
    ],
    "proofs": [

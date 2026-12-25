@@ -27,11 +27,13 @@ STR-057): taking the union of a family of executions is an equivalence over `R_k
   morphisms, is an isomorphism onto the object (`cutHom`, `cutIso`, `cutHom_renames`,
   `cutHom_base_g`). So the union is essentially surjective, and an equivalence of groupoids
   (`unionMap_isEquivalence`).
-* `MapOver.id`, `MapOver.comp`, `MapOver.IsoOverBy`, `MapOver.IsoOver`: the identities and
-  composites of maps over `R_k`, and maps isomorphic over `R_k`, by a given natural isomorphism or
-  by some; `MapOver.quasiInverse`: a functor `H` with `ε : G H ≅ 𝟭` carries the bijections
-  `a_{H y}⁻¹ p'(ε_y)⁻¹`, and its composites with `(G, a)` are isomorphic over `R_k` to the
-  identities (`MapOver.quasiInverse_comp_isoOverBy`, `MapOver.comp_quasiInverse_isoOverBy`).
+* The identities and composites of maps over `R_k`, maps isomorphic over `R_k`, by a given
+  natural isomorphism or by some, and the quasi-inverse map are the shared core's
+  (`Contraction.MapOver.id`, `Contraction.MapOver.comp`, `Contraction.MapOver.IsoOverBy`,
+  `Contraction.MapOver.IsoOver`, `Contraction.MapOver.quasiInverse`, in
+  `TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`): a functor `H` with `ε : G H ≅ 𝟭`
+  carries the bijections `a_{H y}⁻¹ p'(ε_y)⁻¹`, and its composites with `(G, a)` are isomorphic
+  over `R_k` to the identities.
 * `cutFunctor`, `cutMap`: Cut as a functor and a map over `R_k`, a quasi-inverse of the union,
   with the bijections `(u, q) ↦ (D, (u, q))` on residuals (`cutMap_pos`); its composites with the
   union are isomorphic over `R_k` to the identities (`cutMap_comp_unionMap`,
@@ -918,79 +920,6 @@ end Cut
 
 attribute [local instance] Family.fintypeComponents Family.decEqComponents
 
-/-! ## Maps over `R_k`: identities, composites and isomorphisms -/
-
-section MapsOver
-
-universe y y' t t'
-
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w', y, y'} K}
-  {Z : GroupoidOver.{u, v, w, w', t, t'} K}
-
-/-- The identity map `(𝟭, id)` over `R_k`. -/
-def MapOver.id (X : GroupoidOver.{u, v, w, w', x, x'} K) : MapOver X X where
-  functor := 𝟭 _
-  iso := (Functor.leftUnitor X.over.proj).symm
-
-/-- **Maps over `R_k` compose** by `(G', a')(G, a) := (G'G, (a'_{Gy} a_y)_y)`. -/
-def MapOver.comp (F : MapOver X Y) (F' : MapOver Y Z) : MapOver X Z where
-  functor := F.functor ⋙ F'.functor
-  iso := F.iso ≪≫ Functor.isoWhiskerLeft F.functor F'.iso ≪≫ (Functor.associator _ _ _).symm
-
-/-- A natural isomorphism `β : G ≅ G'` makes two maps `(G, a)` and `(G', a')` over `R_k`
-isomorphic over `R_k` when `p'(β_y) a_y = a'_y` for every `y`. -/
-def MapOver.IsoOverBy (F F' : MapOver X Y) (β : F.functor ≅ F'.functor) : Prop :=
-  ∀ y, F.iso.hom.app y ≫ Y.over.proj.map (β.hom.app y) = F'.iso.hom.app y
-
-/-- Two maps `(G, a)` and `(G', a')` over `R_k` are **isomorphic over `R_k`** when a natural
-isomorphism `β : G ≅ G'` has `p'(β_y) a_y = a'_y` for every `y`. -/
-def MapOver.IsoOver (F F' : MapOver X Y) : Prop :=
-  ∃ β : F.functor ≅ F'.functor, F.IsoOverBy F' β
-
-variable (F : MapOver X Y) (H : Y.Obj ⥤ X.Obj) (ε : H ⋙ F.functor ≅ 𝟭 _)
-
-/-- The map `(H, b)` over `R_k` of a functor `H` with `ε : G H ≅ 𝟭`, where `(G, a)` is a map over
-`R_k`: its bijections are `b_y := a_{H y}⁻¹ p'(ε_y)⁻¹`. -/
-def MapOver.quasiInverse : MapOver Y X where
-  functor := H
-  iso := (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight ε.symm _ ≪≫
-    Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ F.iso.symm
-
-/-- `ε` makes `(G, a) (H, b)` isomorphic over `R_k` to the identity. -/
-theorem MapOver.quasiInverse_comp_isoOverBy :
-    ((F.quasiInverse H ε).comp F).IsoOverBy (MapOver.id _) ε := fun y => by
-  simp [MapOver.quasiInverse, MapOver.comp, MapOver.id, ← Functor.map_comp]
-
-/-- `(G, a) (H, b)` is isomorphic over `R_k` to the identity, by `ε`. -/
-theorem MapOver.quasiInverse_comp_isoOver :
-    ((F.quasiInverse H ε).comp F).IsoOver (MapOver.id _) :=
-  ⟨ε, F.quasiInverse_comp_isoOverBy H ε⟩
-
-/-- Every `η : H G ≅ 𝟭` with `G(η_x) = ε_{G x}` makes `(H, b) (G, a)` isomorphic over `R_k` to the
-identity. -/
-theorem MapOver.comp_quasiInverse_isoOverBy (η : F.functor ⋙ H ≅ 𝟭 _)
-    (hη : ∀ x, F.functor.map (η.hom.app x) = ε.hom.app (F.functor.obj x)) :
-    (F.comp (F.quasiInverse H ε)).IsoOverBy (MapOver.id _) η := by
-  intro x
-  have h := F.iso.inv.naturality (η.hom.app x)
-  simp only [Functor.comp_map, Functor.id_obj, Functor.comp_obj, hη] at h
-  simp only [MapOver.quasiInverse, MapOver.comp, MapOver.id, Iso.trans_hom, Iso.symm_hom,
-    NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom,
-    Functor.whiskerLeft_app, Functor.whiskerRight_app, Functor.leftUnitor_inv_app,
-    Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp, Category.comp_id,
-    Category.assoc, Functor.id_obj, Functor.comp_obj]
-  rw [← h, ← Functor.map_comp_assoc, Iso.inv_hom_id_app]
-  simp
-
-/-- `(H, b) (G, a)` is isomorphic over `R_k` to the identity, by any `η : H G ≅ 𝟭` with
-`G(η_x) = ε_{G x}`. -/
-theorem MapOver.comp_quasiInverse_isoOver (η : F.functor ⋙ H ≅ 𝟭 _)
-    (hη : ∀ x, F.functor.map (η.hom.app x) = ε.hom.app (F.functor.obj x)) :
-    (F.comp (F.quasiInverse H ε)).IsoOver (MapOver.id _) :=
-  ⟨η, F.comp_quasiInverse_isoOverBy H ε η hη⟩
-
-end MapsOver
-
 /-! ## The union is an equivalence over `R_k` -/
 
 section Equivalence
@@ -1288,8 +1217,8 @@ omit [Fintype J] in
 to `((j, v), a_{x_{j,v}}(r))`. -/
 theorem unionMap_naturality_pos (A : (fam (int h2 σ X)).Obj)
     (r : ((fam (int h2 σ X)).over.proj.obj A).S) :
-    (((famMap (intMap F h2 σ)).comp (unionMap h2 h3 h4)).pos A r).1 =
-      (((unionMap h2 h3 h4).comp (markedMap h2 σ (famMap F))).pos A r).1 :=
+    (MapOver.pos ((famMap (intMap F h2 σ)).comp (unionMap h2 h3 h4)) A r).1 =
+      (MapOver.pos ((unionMap h2 h3 h4).comp (markedMap h2 σ (famMap F))) A r).1 :=
   rfl
 
 end Naturality
