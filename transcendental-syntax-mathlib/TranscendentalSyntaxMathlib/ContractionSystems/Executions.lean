@@ -4,8 +4,103 @@ import TranscendentalSyntaxMathlib.ContractionSystems.WeightedStaging
 /-!
 # Executions of programmes
 
-Paper II (Algebra) at main 556a49f3, Definition 4.7 (ALG-031), Theorem 4.9 (ALG-033) and
-Theorem 5.24 (ALG-063), for a linear contraction system.
+Paper II (Algebra) at main 556a49f3: Definition 4.7 (ALG-031), *Interactions and execution*;
+Theorem 4.9 (ALG-033), *Correspondence*; Corollary 4.10 (ALG-034), *Presentation invariance*; and
+Theorem 5.24 (ALG-063), *Weighted staging*, with its two cases after its proof. All of these are
+for groupoids and programmes over `R_k` of a linear contraction system that satisfies (C1)–(C4)
+and (U), with infinitely many positions, over a field of characteristic `0`. Paper II's
+Lemma 4.8 is stated for unitary systems, so (U) is not a new condition. The executions are built
+as programmes, so Theorem 5.24 holds for the three executions it names, and not only for the
+executions of their series (`Programme.algebraExecution_algebraExecution_sum`).
+
+* `residual`: the residual `C/N` of a matching whose contraction is one configuration `D`, which
+  is `D` (`residual_eq`).
+* For a family `F` of objects of a groupoid `X` over `R_k`, placed in the configuration `C_F`:
+  * the contraction `C_F/N` of a set of pairs of its positions (`GroupoidOver.famContract`), and
+    its residual (`GroupoidOver.famResidual`);
+  * the permutation of `Pos` of a morphism of families (`GroupoidOver.placementPerm`), which
+    carries `C_F` and its placed positions to those of the target;
+  * under (C2), this permutation carries the contraction along `N` to the contraction along the
+    image of `N` (`GroupoidOver.famContract_image`);
+  * under (U), when that contraction is not `0`, it carries the residual to the residual
+    (`GroupoidOver.famResidual_eq_smul`), whose positions are placed positions of `F`
+    (`GroupoidOver.exists_placedPos_of_mem_famResidual`).
+* `GroupoidOver.Accepted B R`: the interaction groupoid `Int_{B,R}(X)` of Definition 4.7(5).
+  * It is the full subgroupoid (`FullSubgroupoid`) of the connected interactions of the selection
+    `(B, R)` on the *solvable* ones, those whose contraction is not `0`. The connected interactions
+    of `(B, R)` are those on `B` that are complete for `R ∩ 𝕋_B` (`isInteraction_selectionOn_iff`).
+  * Under (C1) and (C4), every connected interaction of nonzero value is solvable
+    (`GroupoidOver.famContract_ne_zero`).
+  * Under (C1), (C4) and (U), the value of each solvable interaction is the class of its residual
+    (`GroupoidOver.famValue_eq_single`).
+* The interaction groupoid over `R_k`, under (C2) and (U):
+  * `GroupoidOver.residualFunctor`: the residual functor `res : Int_{B,R}(X) → R_k`. It sends a
+    morphism to the bijection of the positions of the residuals (`GroupoidOver.residualHom`).
+  * `GroupoidOver.interactionGroupoid`: `Int_{B,R}(X)` as a groupoid over `R_k`, with the weights
+    `w(Γ) = ∏_v w(x_v)` and the degrees `n(Γ) = ∑_v n(x_v)`.
+  * It is finite in each degree when `X` is (`GroupoidOver.finiteInEachDegree_interactionGroupoid`).
+  * Under (C1), its labels are labels of `X` (`GroupoidOver.labels_interactionGroupoid_subset`).
+* `GroupoidOver.series_interactionGroupoid`: **Theorem 4.9 for groupoids over `R_k`**, for every
+  requirement set `R`: `μ(Int_{B,R}(X)) = log E_{B,R}[e^{μ(X)}]`. It follows from Theorem 3.15
+  (`GroupoidOver.seriesLog_coefficientwise_algebraExpectation`), since the classes of value `0` add
+  nothing to the series (`ValuedGroupoid.algebraSeries_restrict`).
+* Programmes:
+  * `Programme.interactions` and `Programme.execution`: `Int_{B,R}(X)` and the execution `X_B` of
+    a programme, as programmes with the requirement `Req(X)` (`Programme.requirement_interactions`),
+    finite in each degree when `X` is (`Programme.finiteInEachDegree_interactions`).
+  * `Programme.series_interactions`: **Theorem 4.9** for programmes, and `Programme.series_execution`
+    its square, `μ(X_B) = log E_{B,Req(X)}[e^{μ(X)}]`.
+  * `Programme.series_execution_eq_of_series_eq`: **Corollary 4.10**, the first statement.
+  * `Programme.series_execution_sum_execution`: **Theorem 5.24 for programmes**,
+    `μ((X_A + Y)_B) = μ((X + Y)_{A ∪ B})`. Both sides have the requirement `Req(X) ∪ Req(Y)`
+    (`Programme.requirement_execution_sum_execution`).
+  * Its two cases after its proof: staging, `μ((X_A)_B) = μ(X_{A ∪ B})`
+    (`Programme.series_execution_execution`), with `μ(X_∅) = μ(X)`
+    (`Programme.series_execution_empty`); and the module law, `μ((X + Y)_A) = μ(X_A + Y)` under
+    (P1) and (P2) (`Programme.series_execution_sum`).
+
+The package declarations used are:
+* `LinearContractionSystem` with its fields `contract`, `positions`, `typ` and `positions_contract`,
+  and `IsMatching`, `TypesKept`, `Natural`, `Local`, `Staged` and `Unitary`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
+* `mem_positions_smul` (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`);
+* `classOf`, `ClassAlgebra`, `toClassAlgebra` and `toClassAlgebra_single`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
+* `Configurations`, `ConfigurationHom` with `ext`, and `GroupoidOver` with `config`, `toValued`,
+  `series` and `FiniteInEachDegree`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`);
+* `IndexedFamily` and `ValuedGroupoid.indexedFamilies`
+  (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`);
+* `IndexedFamily.posMap_id`, `IndexedFamily.posMap_comp`, `IndexedFamily.MarkedPairs` and
+  `IndexedFamily.PairProperty.val_eq_map_of_hom`
+  (`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`);
+* `GroupoidOver.FamPos`, `posMap`, `placedPos`, `placedConf`, `placement`,
+  `isPlacement_placement`, `exists_perm_placedConf`, `isPlacement_pullPlacement`,
+  `placedConf_pullPlacement`, `placedPos_pullPlacement`, `mem_positions_placedConf`,
+  `typ_placedConf`, `IsFamMatching`, `isFamMatching_iff` and `famValue`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`);
+* `GroupoidOver.ConnectedInteractions`, `interactionProperty`, `connectedValued`,
+  `finiteInEachDegree_pairsValued` and `one_le_connectedValued_degree`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean`);
+* `GroupoidOver.seriesLog_coefficientwise_algebraExpectation`, `connectedValued_selectionOn_weight`
+  and `famValue_of_staged`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean`);
+* `Selection` (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`) and `selectionOn`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean`);
+* `Full.covering` (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`);
+* `algebraExecution`, `algebraExecution_algebraExecution` and `algebraExecution_empty`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`);
+* `GroupoidOver.constantCoeff_series`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean`);
+* `presented_mono`, `full_of_presented_subset`, `GroupoidOver.labels`, `typesIn_labels`,
+  `GroupoidOver.FiniteInEachDegree.sum`, `series_sum` and `series_mem_seriesIn_typedAlgebra`, and
+  `Programme` with `sum`, `Private` and `algebraExecution_algebraExecution_sum`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/WeightedStaging.lean`);
+* `FullSubgroupoid`, `ValuedGroupoid.restrict`, `ValuedGroupoid.FiniteInEachDegree.restrict`,
+  `ValuedGroupoid.algebraSeries_restrict` and `ValuedGroupoid.algebraSeries_eq_series`
+  (`TranscendentalSyntaxMathlib/Algebra/FullSubgroupoids.lean`).
+
+No core declaration is used.
 -/
 
 namespace Contraction
