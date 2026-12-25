@@ -1151,3 +1151,21 @@ label = "cfg:cor-two-configurations"
 
 [LOG-660]
 label = "cfg:rem-one-configuration"
+
+[LOG-661]
+label = "cfg:prop-imll-units"
+
+[LOG-662]
+label = "cfg:rem-mll-unit"
+
+[LOG-663]
+label = "cfg:thm-crossed"
+
+[LOG-664]
+label = "cfg:lem-mix-units"
+
+[LOG-665]
+label = "cfg:lem-factorisations"
+
+[LOG-666]
+label = "cfg:lem-jumps"
