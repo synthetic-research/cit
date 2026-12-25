@@ -1835,6 +1835,271 @@ Acclavio, Heijltjes and Hughes note that proof nets without jumps identify
 them, as the series do \cite[\S6]{AcclavioHeijltjesHughes2026}.
 
 % ===========================================================================
+\subsection{Units, boxes and jumps}\label{sec:jumps}
+% ===========================================================================
+
+Danos and Regnier's theorem says which linkings are given by proofs, for
+formulas without units. With the units, the switching graphs alone no
+longer decide it: $\unitp$ and $\unitm$ have no leaf, and the sequent
+\begin{leftdisplay}
+&\vdash (\alpha^* \tm \unitp) \tp \unitm,\ \alpha,
+\end{leftdisplay}
+the sequent of $(\alpha \multimap \unitp) \multimap \unitp \vdash \alpha$,
+has a linking all of whose switching graphs are forests, with one more
+component than there are occurrences of $\unitm$, and no proof
+\cite[Fig.~3(b)]{DiDonnaTortoraDeFalco2026}.
+The remedy is to attach each $\unitm$ by one more edge, a
+\emph{jump}, and to ask whether some jumps make every switching graph a
+tree \cite[App.~A.2]{Girard2017ProofNets}. We state this criterion for
+linear logic with the units and the exponentials, with the boxes given,
+and prove it
+from Danos and Regnier's theorem (Appendix~\ref{proofs:app-jumps}).
+
+\paragraph{MELL with units.}
+A formula of \emph{MELL with units} is built from atoms, their duals,
+$\unitp$ and $\unitm$ with $\tp$, $\tm$, $!$ and $?$; duals are given by the
+De Morgan laws, with $(\unitp)^* = \unitm$ and $({!G})^* = {?(G^*)}$. Its
+proofs are built by the axiom, tensor and par rules of
+Section~\ref{sec:proofs}, by
+\begin{leftdisplay}
+&\dfrac{}{\vdash \unitp}\ \text{(one)}
+  &&\dfrac{\vdash \Gamma}{\vdash \Gamma, \unitm}\ \text{(bottom)}\\[1ex]
+&\dfrac{\vdash {?\Gamma}, G}{\vdash {?\Gamma}, {!G}}\ \text{(promotion)}
+  &&\dfrac{\vdash \Gamma, G}{\vdash \Gamma, {?G}}\ \text{(dereliction)}\\[1ex]
+&\dfrac{\vdash \Gamma, {?G}, {?G}}{\vdash \Gamma, {?G}}\ \text{(contraction)}
+  &&\dfrac{\vdash \Gamma}{\vdash \Gamma, {?G}}\ \text{(weakening)}
+\end{leftdisplay}
+where ${?\Gamma}$ is a list of formulas ${?G_i}$; in this subsection proofs
+have no cut and no mix rule. The formulas without $!$ and $?$ are those of
+\emph{MLL with units}, and those without $\unitp$ and $\unitm$ are those
+of MELL, which Section~\ref{copying:mell} studies. The outputs and inputs extend:
+$\unitp$ is an output and $\unitm$ an input, ${!G}$ is an output when $G$
+is one, and
+${?G}$ an input when $G$ is one. So the outputs are the types built from
+atoms and $\unitp$ by $\tp$, $\multimap$ and $!$, and the inputs are their
+duals; an intuitionistic sequent $\Gamma \vdash C$ stands for $\vdash
+\Gamma^*, C$, as it will in Section~\ref{copying:positive}.
+
+\begin{definition}[Structures]\label{def:structures}
+Let $\vdash \Theta$ be a sequent of MELL with units.
+\begin{enumerate}
+\item A \emph{copy tree} of a formula $G$ is a tree of vertices labelled by
+  subformulas of $G$, whose root is labelled $G$: a vertex labelled $H \tp
+  H'$ or $H \tm H'$ has two children, copy trees of $H$ and of $H'$; a
+  vertex labelled ${!H}$, a \emph{box}, has one child, a copy tree of $H$;
+  a vertex labelled ${?H}$, a \emph{$?$-vertex}, has any number of
+  children, its \emph{copies}, each a copy tree of $H$; and atoms, duals
+  and units label vertices without children. The \emph{leaves} are the
+  vertices labelled by atoms and duals. A $?$-vertex without copies and a
+  vertex labelled $\unitm$ are \emph{erasing}.
+\item A \emph{structure} of $\vdash \Theta$ is a copy tree of each formula
+  of $\Theta$, a linking of their leaves, which pairs each leaf $\alpha$
+  with a leaf $\alpha^*$, and a \emph{box map}, which gives each vertex $v$
+  a \emph{level} $\mathrm{level}(v)$, either $\mathrm{top}$ or a box, such
+  that:
+  \begin{enumerate}
+  \item every root has the level $\mathrm{top}$;
+  \item for every box $s$, the sequence $s$, $\mathrm{level}(s)$,
+    $\mathrm{level}(\mathrm{level}(s))$, \dots\ reaches $\mathrm{top}$; $s$
+    \emph{lies in} each later term, and $\ell \le \ell'$ when the level
+    $\ell'$ lies in $\ell$ or equals it, so that $\mathrm{top}$ is the
+    least level;
+  \item the child of a box $s$ has the level $s$;
+  \item the children of a vertex labelled $H \tp H'$ or $H \tm H'$ have
+    its level, and the two leaves of each pair have one level;
+  \item $\mathrm{level}(v) \le \mathrm{level}(u)$ for every copy $u$ of a
+    $?$-vertex $v$.
+  \end{enumerate}
+  A box $s$ \emph{contains} a vertex $u$ when $s \le \mathrm{level}(u)$.
+\item The structure of a proof is defined rule by rule. An axiom gives two
+  leaves and their pair, the one rule a vertex $\unitp$, the bottom rule a
+  vertex $\unitm$ and weakening a $?$-vertex without copies, all of level
+  $\mathrm{top}$; tensor and par add a vertex of level
+  $\mathrm{top}$ whose children are the roots of their two formulas;
+  dereliction adds a $?$-vertex of level $\mathrm{top}$ whose one copy is
+  the root of its formula; contraction merges the $?$-vertices of its two
+  formulas ${?G}$ into one, with the copies of both; and the promotion of
+  $\vdash {?\Gamma}, G$ adds a box $s$ of level $\mathrm{top}$, whose child
+  is the root of $G$, and gives the level $s$ to every vertex of level
+  $\mathrm{top}$ other than the roots of ${?\Gamma}$.
+\end{enumerate}
+\end{definition}
+
+Without $!$ and $?$, a structure is a linking, and every vertex has the
+level $\mathrm{top}$. A box keeps its contents apart: inside it, the copies
+of a $?$-vertex outside it are gathered at a door.
+Section~\ref{copying:positive} uses these boxes and levels for positive
+sequents.
+
+\begin{definition}[Level graphs and jumps]\label{def:level-graphs}
+Let a sequent $\vdash \Theta$ of MELL with units have a structure, and let
+$\ell$ be a level.
+\begin{enumerate}
+\item The \emph{level graph} $G_\ell$ has as vertices the vertices of level
+  $\ell$ and, for each $?$-vertex $v$ such that $\ell$ lies in
+  $\mathrm{level}(v)$ and $v$ has a copy $u$ with $\ell \le
+  \mathrm{level}(u)$, one more vertex $v_\ell$, the \emph{door} of $v$ at
+  $\ell$; we let $v_{\mathrm{level}(v)} := v$. The \emph{premises} of
+  $v_\ell$ are the copies of $v$ of level $\ell$ and the boxes of level
+  $\ell$ that contain a copy of $v$. The edges of $G_\ell$ join each vertex
+  labelled $H \tp H'$ or $H \tm H'$ of level $\ell$ to its two children,
+  each $v_\ell$ to each of its premises, and the two leaves of each pair of
+  level $\ell$.
+\item A \emph{switching} keeps one of the edges from each vertex
+  labelled $H \tm H'$ to its children, one of the edges from each $v_\ell$
+  to its premises, if it has any, and every other edge. What it keeps is a
+  \emph{switching graph} of $G_\ell$.
+\item A \emph{jump assignment} gives each erasing vertex $x$ a vertex
+  $\mathrm{jump}(x) \ne x$ of the level graph of its level. The structure
+  is \emph{correct} when it has a jump assignment such that, at every level
+  $\ell$, every switching graph of $G_\ell$, with an edge from each erasing
+  vertex $x$ of level $\ell$ to $\mathrm{jump}(x)$, is a tree.
+\end{enumerate}
+\end{definition}
+
+So a box is one vertex of the level graph of its level, as its child and
+all it contains have other levels; it is joined to the $?$-vertices and
+doors of its level whose copies it contains, as a box is collapsed to a
+generalised axiom in \cite[Def.~1.9]{Laurent2002Thesis}; and a $?$-vertex
+or a door, like a par, keeps one premise. For instance, in the structure of
+the proof of $\vdash {?\alpha^*}, {!{!\alpha}}$, the copy $\alpha^*$ of
+${?\alpha^*}$ lies in both boxes, and ${?\alpha^*}$ has a door at each.
+Without $!$ and $?$ there is one level, and the switching graphs are those
+of Section~\ref{sec:proofs}, drawn as in Section~\ref{proofs:sec:cut}
+without the pars that join the formulas, with a vertex for each occurrence
+of a unit; reading a sequent as the par of its formulas changes no answer
+about correctness, by Theorem~\ref{thm:jumps}(1) for the sequent whose one
+formula is that par, which has a proof with a given linking exactly when
+the sequent has one.
+
+\begin{theorem}[Proofs with units and boxes]\label{thm:jumps}
+\leavevmode
+\begin{enumerate}
+\item \emph{MLL with units.} A linking of a sequent of MLL with units is
+  the linking of a proof exactly when it is correct: when some jumps, one
+  from each $\unitm$, make every switching graph a tree. If the sequent is
+  $\vdash \Gamma^*, B$, for types $\Gamma = A_1, \dots, A_n$ and $B$ with
+  $\unitp$, such a proof gives a term $x_1 : A_1, \dots, x_n : A_n \vdash t
+  : B$ whose series $\lb t \rb$ is the series of the linking.
+\item \emph{MELL with units.} A structure of a sequent of MELL with units
+  is the structure of a proof exactly when it is correct. If the sequent is
+  $\vdash \Gamma^*, C$, for types with $\unitp$ and $!$, every sequent of
+  such a proof has exactly one output, so the proof is one of
+  intuitionistic MELL with units, and the jumps can be taken to be
+  outputs: vertices labelled by outputs.
+\item \emph{Which jumps.} Let a jump assignment send no vertex to a
+  $?$-vertex or a door. With these jumps, every switching graph at every
+  level is a tree exactly when the structure is that of a proof in which
+  each erasing vertex $x$ is added by one bottom rule or one weakening, is
+  merged with no other $?$-vertex by a contraction, and $\mathrm{jump}(x)$
+  is a vertex of the premise of that rule, where it then has the level
+  $\mathrm{top}$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part~(3) says what a jump is: a vertex next to which a proof may discard a
+unit, or weaken. A description of proofs that keeps the place of each
+discarded unit as data, for instance of the result of each call of a
+function returning $\unitp$, needs no definition of the admissible places:
+they are the jumps that pass the criterion. And only some of them carry
+information. A \emph{par cluster} is a maximal part
+of a copy tree made of vertices labelled by pars, and its
+\emph{arguments} are the children of its pars that are not pars. An
+\emph{erased part} is a par
+cluster all of whose arguments are erasing, with these arguments, or an
+erasing vertex whose parent is not a par.
+
+\begin{corollary}[Jumps at erased results]\label{cor:erased-results}
+Let a sequent $\vdash \Gamma^*, C$ of types with $\unitp$ and $!$ have a
+structure. From each level graph:
+\begin{itemize}
+\item delete each erasing argument of a par cluster that has an argument
+  that is not erasing, and each par all of whose arguments below it are so
+  deleted;
+\item delete each erased part whose highest vertex is a root;
+\item replace each other erased part by one new vertex in the place of its
+  highest vertex.
+\end{itemize}
+A par left with one child keeps its edge to it. The structure is correct
+exactly when
+there is one jump from each new vertex to an output of its level such
+that, at every level, every switching graph with these jumps is a tree.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The highest vertex of an erased part that is not a root is the dual
+$B^*$ in an input $A \tp B^*$, the dual of $A \multimap B$: the result of a
+call, an application of a function of type $A \multimap B$ (a hypothesis,
+a variable bound by an abstraction, or the result of another call or of a
+copy), whose result is erased; or it is a copy, one use of a negative
+occurrence of ${!A}$, which is erased. So jumps are needed at the erased results only, and
+they go to outputs of the same level, boxes included. The order of the quantifiers matters: for
+$\vdash (\alpha^* \tm \unitp) \tp \unitm, \alpha$, each of the
+two switching graphs becomes a tree with a suitable jump, the jump to the
+$\unitp$ for one and to the $\alpha$ for the other, but no jump serves
+both, and the sequent has no proof.
+
+Girard gives each $\unitm$, like each weakening, a default jump, which a
+switching adds as an edge, and leaves sequentialisation to the reader
+\cite[\S3 and App.~A.2]{Girard2017ProofNets}. Laurent states, for full
+linear logic with the boxes taken as generalised axioms, that a structure
+with one jump for each $\unitm$ and each weakening is the structure of a
+proof that introduces each $\unitm$ and each weakening next to its jump,
+as in Theorem~\ref{thm:jumps}(3), exactly when all its switching graphs
+are trees, and credits this to Girard
+\cite[Defs~8, 9, 12 and~13, Thm.~1]{Laurent1999TLCA}; he allows a nonempty
+set of jumps for each, of which a switching graph takes one. Without
+weakening and units, the criterion is Danos and Regnier's at every level,
+box by box \cite[Defs~1.9 and~1.10, Thm.~1.11]{Laurent2002Thesis}. For
+intuitionistic MELL without units, Laurent restates the criterion of
+Lamarche's essential nets, a condition on directed paths, with explicit
+boxes and one jump into each weakening
+\cite[\S4.6 and Def.~2]{Laurent2011IDN}. For multiplicative linear logic
+with units, Hughes defines a proof net as a function from the duals of
+atoms and the occurrences of $\unitm$ to the atoms and the occurrences of
+$\unitp$, which pairs the leaves and gives each $\unitm$ a jump, such that
+every switching graph with these edges is a tree
+\cite[\S3]{Hughes2005Units}. Acclavio, Heijltjes and Hughes, in the first
+arXiv version of their preprint \cite{AcclavioHeijltjesHughes2026}, give
+each negative unit of intuitionistic multiplicative linear logic a jump: a
+\emph{link} is a pair $\langle v, w\rangle$ ``such that $v$ is a negative
+leaf'', and a \emph{jump} when $v$ is an occurrence of $\unitp$
+\cite[Def.~3.1]{AcclavioHeijltjesHughes2026}. A \emph{pre-net}, a sequent
+with a linking, is \emph{correct} when its \emph{test}, a directed graph on
+the vertices of the sequent with an edge for each link and edges given by
+the subformula relation \cite[Def.~3.6]{AcclavioHeijltjesHughes2026}, has
+no cycle, has a path from every subformula to the conclusion, and
+satisfies ``if $L \multimap R$ is a (positive) sub-formula in $\Gamma
+\vdash A$, then any maximal path in the test starting from $L$ contains
+$R$'' \cite[Def.~3.8]{AcclavioHeijltjesHughes2026}; their Theorem~3.11
+states that ``a pre-net $\Lambda :: \Gamma \vdash A$ is a proof net if and
+only if it is correct'', with a sketch of proof. A proof net carries the
+linking of a proof, whose rule from $\Gamma \vdash A$ to $\Gamma, \unitp
+\vdash A$ gives the new $\unitp$ the jump to $A$
+\cite[Def.~3.4 and Fig.~5]{AcclavioHeijltjesHughes2026}, a positive vertex
+in their sense \cite[Def.~2.1]{AcclavioHeijltjesHughes2026}, while their
+Definition~3.1 lets a jump go to any vertex, and their Remark~4.4 treats
+jumps to negative vertices. So the theorem fails as printed: on $\unitp,
+\alpha \vdash \alpha$, the linking that pairs the two occurrences of
+$\alpha$ and gives $\unitp$ the jump to the hypothesis $\alpha$ has a test
+with two edges, from $\unitp$ to the hypothesis $\alpha$ and from there to
+the conclusion $\alpha$, which meets the three conditions, but the only
+cut-free proof of the sequent applies the rule for $\unitp$ to $\alpha
+\vdash \alpha$, and its jump goes to the conclusion. In
+multiplicative linear logic with units, our vertices $\unitm$, and the
+pars of erased parts, are erasing in the sense of Di Donna and Tortora de
+Falco \cite[Def.~30]{DiDonnaTortoraDeFalco2026}, and when no premise of a
+tensor is erasing in their sense, a structure is the structure of a proof
+exactly when every switching graph is acyclic with one more component
+than there are occurrences of $\unitm$
+\cite[Rem.~15, Prop.~20, Def.~44 and Thm.~47]{DiDonnaTortoraDeFalco2026}.
+Our proof of Theorem~\ref{thm:jumps} uses only Danos and Regnier's theorem
+and Lemma~\ref{proofs:lem:polarised}: each $\unitm$ becomes a new atom
+paired with its jump, and each box of a level becomes a tensor of new atoms
+paired with its doors.
+
+% ===========================================================================
 \subsection{Linkings}\label{sec:linkings}
 % ===========================================================================
 
