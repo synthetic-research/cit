@@ -26,7 +26,7 @@ with the property: the isomorphisms of the paper are exactly its morphisms. For 
   degree at least `1`.
 
 The package declarations used are `Selection` with `marks` and `required`
-(`TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean`), `GroupoidOver` with
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`), `GroupoidOver` with
 `toValued` (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`),
 `ValuedGroupoid` with `FiniteInEachDegree`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), `finiteInEachDegree_elements`

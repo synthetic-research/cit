@@ -49,10 +49,10 @@ The package declarations used are `LinearContractionSystem` with `positions_cont
 `toClassAlgebra_single` and `toClassAlgebra_single_mul` (`ContractionSystems/ClassAlgebra.lean`);
 `classWeighted`, `classWeighted_toClassAlgebra` and `locExp_classWeighted_toClassAlgebra`
 (`ContractionSystems/ContractionFlow.lean`);
-`toClassAlgebra_mapDomain_smul` (`ContractionSystems/RequiredPositionSeries.lean`); `Selection`,
-`TypesOutside`, `projectTypes`, `projectTypes_eq_self`, `projectTypes_eq_zero` and
-`selectionExpectation` (`ContractionSystems/SelectionLaw.lean`); and `locExp`, `locExp_apply` and
-`expSum` (`Algebra/Exponential.lean`). No core declaration is used.
+`toClassAlgebra_mapDomain_smul` (`ContractionSystems/RequiredPositionSeries.lean`); `Selection`
+(`Algebra/Selections.lean`); `TypesOutside`, `projectTypes`, `projectTypes_eq_self`,
+`projectTypes_eq_zero` and `selectionExpectation` (`ContractionSystems/SelectionLaw.lean`); and
+`locExp`, `locExp_apply` and `expSum` (`Algebra/Exponential.lean`). No core declaration is used.
 -/
 
 namespace Contraction

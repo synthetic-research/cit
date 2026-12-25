@@ -43,7 +43,8 @@ The package declarations used are `seriesExp`, `seriesLog` and `seriesLog_series
 `MultiplicityOperators.coefficientwise` and `MultiplicityOperators.coeff_coefficientwise`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`), `algebraExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`), `typesOn` and
-`EdgeOn` (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`), `Selection`,
+`EdgeOn` (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`), `Selection`
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`),
 `selectionExpectation`, `selectionExpectation_equivariant`, `classSelectionExpectation`,
 `algebraSelectionExpectation`, `selectionOn` and `algebraExpectation_eq_algebraSelectionExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean`), `averagedValue`, `matchings`,
