@@ -967,13 +967,25 @@ and $F \in \series{\Lam}$,
 The same holds on $\series{\Alg}$, with $G \in \series{\Free{A}}$ and
 $\E_A[F] \in \series{\Free{A}}$.
 \end{corollary}
-% status: partly Lean: on the unlabelled algebra,
+% status: Lean: on the unlabelled algebra,
 % Contraction.expectation_of_isFreeSeries and
 % Contraction.isFreeSeries_expectation (1),
 % Contraction.expectation_mul_of_isFreeSeries (2) and
-% Contraction.expectation_expectation (3), at main 5614c167; by hand: the
-% labelled form, proof in the paper; computed, checks L2 and L3 of Appendix
-% app:checks
+% Contraction.expectation_expectation (3), at main 5614c167; the labelled
+% form, in stellar resolution, the system of Proposition
+% prop:contraction-stellar(1), with infinitely many positions over a
+% characteristic-zero field, under completeness, any requirement set that
+% contains every literal, no occurrence on A being no position on A,
+% Contraction.labelledSystem_noPositionOn_iff, at main 3564332f: (1)
+% Contraction.labelledSystem_coefficientwise_algebraExpectation_eq_self_of_noOccurrenceOn,
+% for every requirement set, and
+% Contraction.labelledSystem_coefficientwise_algebraExpectation_mem_noPositionAlgebra,
+% with Img_A spanned by the configurations with no occurrence on A,
+% Contraction.labelledSystem_imageAlgebra_eq_noPositionAlgebra, (2)
+% Contraction.labelledSystem_coefficientwise_algebraExpectation_mul_of_noOccurrenceOn,
+% for every requirement set, and (3)
+% Contraction.labelledSystem_coefficientwise_algebraExpectation_tower_of_complete,
+% at main 76a91237; computed, checks L2 and L3 of Appendix app:checks
 
 \begin{proof}
 Under completeness $\Img_A$ is spanned by the configurations with no
@@ -1142,9 +1154,25 @@ commutative, $((S, R)_A)_B = ((S, R)_B)_A$. The module law
 $(S + T, R)_A = (S_A + T, R)$ holds for every $T$ with no occurrence on
 $A$ such that $(T, R)$ is invariant.
 \end{proposition}
-% status: partly Lean: under completeness on the unlabelled algebra,
-% Contraction.hide_empty and Contraction.hide_hide, at main 5614c167; by
-% hand: the rest, proof in the paper
+% status: Lean: in stellar resolution, the system of Proposition
+% prop:contraction-stellar(1), with infinitely many positions over a
+% characteristic-zero field, on the series with R fixed: invariant pairs, with
+% the labels of a series, Contraction.LinearContractionSystem.InvariantPair
+% and Contraction.LinearContractionSystem.seriesLabels, closed under sums,
+% Contraction.LinearContractionSystem.InvariantPair.add, and under execution,
+% Contraction.labelledSystem_invariantPair_algebraExecution; the action,
+% Contraction.labelledSystem_invariantPair_algebraExecution_algebraExecution,
+% idempotence, Contraction.labelledSystem_invariantPair_algebraExecution_self,
+% and commutation,
+% Contraction.labelledSystem_invariantPair_algebraExecution_comm, at main
+% 76a91237; (S, R)_emptyset = (S, R),
+% Contraction.labelledSystem_algebraExecution_empty, and the module law for
+% every T with no occurrence on A, invariant or not,
+% Contraction.labelledSystem_algebraExecution_add_of_noOccurrenceOn, at main
+% 3564332f; for programmes over R_k, (mu(X), Req(X)) is invariant,
+% Contraction.LinearContractionSystem.Programme.invariantPair_series, at main
+% 76a91237; under completeness on the unlabelled algebra, Contraction.hide_empty
+% and Contraction.hide_hide, at main 5614c167
 
 \begin{proof}
 The labels of $S + T$ are labels of $S$ or of $T$, and those of $S_A$ are
