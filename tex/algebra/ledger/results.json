@@ -2892,7 +2892,7 @@
     {
      "name": "Contraction.LabelledProgramme.AcceptedOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 230
+     "line": 234
     },
     {
      "name": "Contraction.LabelledProgramme.InteractionGroupoid",
@@ -2907,7 +2907,7 @@
     {
      "name": "Contraction.LabelledProgramme.residual",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 379
+     "line": 383
     },
     {
      "name": "Contraction.LabelledProgramme.finiteInEachDegree_interactions",
@@ -2937,12 +2937,12 @@
     {
      "name": "Contraction.LabelledProgramme.acceptedOn_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 515
+     "line": 531
     },
     {
      "name": "Contraction.LabelledProgramme.famResidual_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 495
+     "line": 511
     },
     {
      "name": "Contraction.LabelledProgramme.toAccepted",

@@ -28,15 +28,17 @@ on `Λ`.
   `LabelledProgramme.toProgramme`: the same programme over `R_k`.
 
 The paper's programmes also have finite hom-sets; the results that need them ask
-`[∀ x x', Finite (x ⟶ x')]`.
+`[∀ x x', Finite (x ⟶ x')]`. The sum `X + Y` and the empty programme of Definition 4.6 are not
+defined over `Rcat`.
 
 The package declarations used are `seriesExp`, `seriesLog`, `map_seriesExp` and `map_seriesLog`
 (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`); the structure `GroupoidOver` with its
 fields `proj`, `weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `IsoClasses`, `ValuedGroupoid` with
 `FiniteInEachDegree`, `series` and `coeff_series`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `coefficientwise`,
-`coeff_coefficientwise` (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `coefficientwise` and
+`coeff_coefficientwise`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
 `locExp_conj` (`TranscendentalSyntaxMathlib/ContractionSystems/FlowOperators.lean`);
 `locallyNilpotent_classContraction` and `algebraExpectation_eq`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `algebraExpectation`
@@ -56,7 +58,7 @@ fields `proj`, `weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean`);
 `PlacedLabelledList` with `toConfiguration` and `Label.mk`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedLabelledConfiguration.lean`); and
-`LabelledLists`, `exists_perm_extends`, `PlacedLabelledList.smul_toConfiguration_of_hom` and
+`LabelledLists`, `exists_perm_extends_equiv`, `PlacedLabelledList.smul_toConfiguration_of_hom` and
 `toConfigurations` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean`).
 No core declaration is used.
 -/
@@ -178,7 +180,7 @@ are forgotten. -/
 theorem forget_toConfiguration_eq_of_hom {x x' : I} (f : x ⟶ x') :
     (PlacedLabelledList.toConfiguration (Y.proj.obj x')).forget =
       (PlacedLabelledList.toConfiguration (Y.proj.obj x)).forget := by
-  obtain ⟨π, hπ⟩ := exists_perm_extends (PlacedLabelledList.Hom.toEquiv (Y.proj.map f))
+  obtain ⟨π, hπ⟩ := exists_perm_extends_equiv (PlacedLabelledList.Hom.toEquiv (Y.proj.map f))
   rw [← PlacedLabelledList.smul_toConfiguration_of_hom (Y.proj.map f) hπ,
     PlacedLabelledConfiguration.forget_smul]
 

@@ -21,8 +21,9 @@ interaction lies on the positions that the placement of the family gives its unl
 
 * `value`, `label`, `equations`, `IsInteraction`, `Admissible`, `Connected`, `Solvable`,
   `CompleteOn` and `AcceptedOn`: **Definition 4.7(1) and (2)**.
-* `unifier` and `residual`: **Definition 4.7(3)**, the residual `res(Γ)`, with the values
-  `e_o[θ_Γ]` under a principal unifier `θ_Γ` of `E(Γ)` and the labels `ℓ_o`.
+* `unifier`, `residual`, `interactionWeight` and `interactionDegree`: **Definition 4.7(3)**, the
+  residual `res(Γ)`, with the values `e_o[θ_Γ]` under a principal unifier `θ_Γ` of `E(Γ)` and the
+  labels `ℓ_o`, and the weight `w(Γ) = ∏_v w(x_v)` and the degree `n(Γ) = ∑_v n(x_v)`.
 * `values_placedConf`, `contract_placedConf`, `famContract_ne_zero_iff`, `famResidual_eq` and
   `acceptedOn_iff`: the stellar reading of one interaction (Paper I, Lemma 4.12). The values of the
   product of a placed family are those of its members, renamed apart; a solvable interaction
@@ -188,7 +189,8 @@ noncomputable def occurrenceList (F : IndexedFamily.{u', 0} I) :
   ⟨Finset.univ, X.value F⟩
 
 /-- **The equations** `E(Γ)` of a set of links (Definition 4.7(1)): a link between the values
-`f^s(t)` and `f^{s̄}(u)` gives the equation `t ≐ u`. -/
+`f^s(t)` and `f^{s̄}(u)` gives the equation `t ≐ u`. Every link gives the equation of the arguments
+of its two values; on admissible interactions these are the paper's equations. -/
 noncomputable def equations (F : IndexedFamily.{u', 0} I)
     (N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))) : List (Equation Symbol) :=
   (X.occurrenceList F).equations N
@@ -214,7 +216,9 @@ def Connected (F : IndexedFamily.{u', 0} I)
     (N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))) : Prop :=
   IndexedFamily.FamConnected X.toProgramme.toGroupoidOver.positionsFunctor F N
 
-/-- An interaction is *solvable* (Definition 4.7(2)) when `E(Γ)` has a unifier. -/
+/-- An interaction is *solvable* (Definition 4.7(2)) when `E(Γ)` has a unifier. Every link gives
+the equation of the arguments of its two values (`equations`); on admissible interactions these
+are the paper's equations. -/
 def Solvable (F : IndexedFamily.{u', 0} I)
     (N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))) : Prop :=
   ∃ ρ, Solves (X.equations F N) ρ
@@ -390,6 +394,18 @@ noncomputable def residual (F : IndexedFamily.{u', 0} I)
     simp only [(X.place_injective F).extend_apply]
     exact (Item.isInstance_subst _ _).trans ((Item.isInstance_rename _ _).trans
       ((X.list (F.member o.1)).isInstance o.2 o.2.2))
+
+omit [Infinite Pos] in
+/-- **The weight** `w(Γ) := ∏_v w(x_v)` of an interaction `Γ` with the family `F`
+(Definition 4.7(3)): the product of the weights of its instances. -/
+def interactionWeight (F : IndexedFamily.{u', 0} I) : k :=
+  ∏ v, X.toGroupoidOver.weight (F.member v)
+
+omit [Infinite Pos] in
+/-- **The degree** `n(Γ) := ∑_v n(x_v)` of an interaction `Γ` with the family `F`
+(Definition 4.7(3)): the sum of the degrees of its instances. -/
+def interactionDegree (F : IndexedFamily.{u', 0} I) : ℕ :=
+  ∑ v, X.toGroupoidOver.degree (F.member v)
 
 section Residual
 
