@@ -446,17 +446,33 @@ multiplicities, and let $A$, $B$ and $A_1, \dots, A_n$ be sets of symbols.
   e^{\D_{A \cup B} + \Dfree_{A \cap B}} e^S$.
 \end{enumerate}
 \end{corollary}
-% status: partly Lean: for operators of multiplicities on a commutative
-% algebra whose expectations fix 1, in place of the configuration algebra, (1)
-% Contraction.MultiplicityOperators.execution_zero and
-% Contraction.MultiplicityOperators.execution_execution, (2)
+% status: Lean: on the class algebra with infinitely many positions over a
+% characteristic-zero field, on the series, (1)
+% Contraction.LinearContractionSystem.algebraMultiplicityExecution_zero and
+% Contraction.LinearContractionSystem.algebraMultiplicityExecution_comp, and
+% in stellar resolution, on the first component, (S, R)_m being (S_m, R) by
+% Definition def:multiplicity(4),
+% Contraction.labelledSystem_algebraMultiplicityExecution_comp, (2)
+% Contraction.LinearContractionSystem.foldl_algebraExecution and
+% Contraction.LinearContractionSystem.algebraExecution_comm, and (3)
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq,
+% for the operators of multiplicities
+% Contraction.LinearContractionSystem.algebraOperators,
+% at main ebffd393, by the laws for operators of multiplicities on a
+% commutative algebra whose expectations fix 1,
+% Contraction.MultiplicityOperators.execution_zero,
+% Contraction.MultiplicityOperators.execution_execution,
 % Contraction.MultiplicityOperators.execution_stages,
-% Contraction.MultiplicityOperators.foldl_execution and
-% Contraction.MultiplicityOperators.execution_comm, and (3)
-% Contraction.MultiplicityOperators.execution_execution_indicator, at main
-% d26d58cd; by hand: the configuration algebra as such an algebra, and stellar
-% resolution in (1), proof in the paper; computed, (2) for two and three
-% stages on the series of programmes, checks M3 and M4 of Appendix app:checks
+% Contraction.MultiplicityOperators.foldl_execution,
+% Contraction.MultiplicityOperators.execution_comm and
+% Contraction.MultiplicityOperators.execution_execution_indicator,
+% at main d26d58cd; (3) also with the contraction operator of the class
+% algebra in the exponent,
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq_classContraction,
+% since D_B = D^forced_B + D^free_{1_B} there,
+% Contraction.LinearContractionSystem.algebraOperators_operator_indicator,
+% at main e8d7fe45; computed, (2) for two and three stages on the series of
+% programmes, checks M3 and M4 of Appendix app:checks
 
 Taking logarithms turns the theorem into~(1), induction on the number of
 stages gives~(2), and~(3) reads off the multiplicity $1_A + 1_B$, which is
@@ -680,7 +696,15 @@ over the matchings $M$ of $C$ whose pairs lie on $|m|$, and over those
 $M'$ among them that contain every position of $C$ required on $|m|$. In
 stellar resolution $\ctr{C}{M}$ is $\zs$ unless $M$ is solvable.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: Lean: on the class algebra over a characteristic-zero field, with
+% the selection Contraction.LinearContractionSystem.multiplicitySelection, its
+% marks Contraction.LinearContractionSystem.multiplicitySelection_marks and
+% c_m(M), Contraction.LinearContractionSystem.matchingFactor, the exponential
+% Contraction.LinearContractionSystem.locExp_classWeighted_multiplicitySelection_single
+% and the expectation
+% Contraction.LinearContractionSystem.algebraMultiplicityExpectation_single;
+% in stellar resolution, Contraction.labelledSystem_contract_eq_zero;
+% at main 3eb4e7d8
 
 By Definition~\ref{def:multiplicity}(4), $\E_{m,R}$ is the expectation of
 the selection $\sel_R(m, |m|)$, whose marks are $m_f$ on a free
@@ -707,8 +731,28 @@ set of symbols contains $f$. With two stages, on $A$ and then on $B$, the factor
 $c_m(\Gamma)$ is $2^{k(\Gamma)}$, where $k(\Gamma)$ is the number of free
 links of $\Gamma$ on $A \cap B$.
 \end{corollary}
-% status: by hand, proof in the paper; computed, checks M1 to M4 of
-% Appendix app:checks, for programmes with trivial groups
+% status: partly Lean: on the class algebra with infinitely many positions
+% over a characteristic-zero field, for a groupoid over R_k with finite
+% hom-sets, through Theorem thm:contraction-correspondence for the selection
+% Contraction.LinearContractionSystem.multiplicitySelection in place of
+% Lemma lem:valuation(3) and (5),
+% Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraMultiplicityExpectation,
+% over the connected interactions on |m| complete for R,
+% Contraction.LinearContractionSystem.GroupoidOver.isInteraction_multiplicitySelection_iff,
+% with the weights c_m(Gamma) w(Gamma),
+% Contraction.LinearContractionSystem.GroupoidOver.connectedValued_multiplicitySelection_weight;
+% the stages,
+% Contraction.LinearContractionSystem.GroupoidOver.foldl_algebraExecution_series;
+% with two stages, c_m(Gamma) = 2^{k(Gamma)},
+% Contraction.LinearContractionSystem.GroupoidOver.connectedValued_indicator_add_weight;
+% in stellar resolution,
+% Contraction.labelledSystem_seriesLog_coefficientwise_algebraMultiplicityExpectation
+% and Contraction.labelledSystem_foldl_algebraExecution_series;
+% at main 3eb4e7d8; by hand: a programme as a groupoid over R_k of stellar
+% resolution, and that the classes with nonzero value are those of
+% Int_{|m|,R}(X), with val(Gamma) the class of the residual, as in Theorem
+% thm:contraction-correspondence, proof in the paper; computed, checks M1 to
+% M4 of Appendix app:checks, for programmes with trivial groups
 
 \begin{proof}
 By Definition~\ref{def:multiplicity}(4), $\E_{m,R} = \E_{(m,R)}$ for the
@@ -1232,9 +1276,17 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 % status: partly Lean: for weighted plain programmes under completeness with
 % the labels forgotten and no literal of Y on A,
 % Contraction.Family.weightedExecution_staged_sum and
-% Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the
-% rest, proof in the paper; computed, checks C2 and L5 of Appendix
-% app:checks
+% Contraction.Family.weightedExecution_staged, at main 5614c167; on the
+% series of the class algebra with infinitely many positions over a
+% characteristic-zero field, the identity of the proof, for S and T in
+% z Lambda_L[[z]], T with no position on A, and two requirement sets under
+% (a) and (b) of Corollary cor:two-requirements,
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements,
+% at main 03078634; by hand: programmes with labels, groups and their
+% requirements, their sums with mu(X + Y) = mu(X) + mu(Y), and the
+% requirement clause, through Theorem thm:correspondence, and (a), (b) and
+% no position on A from (P1), (P2) and the representation invariant, proof
+% in the paper; computed, checks C2 and L5 of Appendix app:checks
 
 \begin{proof}
 Let $R := \Req(X) \cup \Req(Y)$, the requirement of $X + Y$ and of
