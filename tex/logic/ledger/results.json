@@ -195,8 +195,8 @@
    "end_line": 321,
    "section": "2.2",
    "section_title": "Series at one",
-   "status_class": "partly Lean",
-   "status": "partly Lean: at 1, (X1) Contraction.AtOne.Programme.Presents.execution_eq, (X2) Contraction.AtOne.Series.execution_empty and Contraction.AtOne.Series.execution_staging, and (X3) Contraction.AtOne.Series.execution_independent; for the sorted series at 1, (X2) and (X3) as rules of Contraction.Logic.ExecutionRules, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: in (X1), that execution commutes with taking values at 1, proof in the paper; the graded rules are cited from [II]: Correspondence, Presentation invariance, Staging under completeness and Independent parts",
+   "status_class": "Lean",
+   "status": "Lean: at 1, (X1) Contraction.AtOne.Programme.Presents.execution_eq, (X2) Contraction.AtOne.Series.execution_empty and Contraction.AtOne.Series.execution_staging, and (X3) Contraction.AtOne.Series.execution_independent; for the sorted series at 1, (X2) and (X3) as rules of Contraction.Logic.ExecutionRules, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; graded, the rules of [II], (X1) Contraction.Family.hide_programme with Contraction.Family.coeff_hide_programme_eq_finsum and Contraction.Family.weightedExecution_eq_of_programme_eq, (X2) Contraction.hide_empty and Contraction.hide_hide_add, and (X3) Contraction.hide_union_add, at main 0e8f3800; and in (X1), that execution commutes with taking values at 1, Contraction.AtOne.Series.valueAtOne_hide with Contraction.AtOne.coeff_hide_nonneg, at main b9262f90",
    "lean": [
     {
      "name": "Contraction.AtOne.Programme.Presents.execution_eq",
@@ -227,6 +227,46 @@
      "name": "Contraction.AtOne.SortedSeries.executionRules",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean",
      "line": 728
+    },
+    {
+     "name": "Contraction.Family.hide_programme",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean",
+     "line": 63
+    },
+    {
+     "name": "Contraction.Family.coeff_hide_programme_eq_finsum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Translation/Execution.lean",
+     "line": 222
+    },
+    {
+     "name": "Contraction.Family.weightedExecution_eq_of_programme_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean",
+     "line": 69
+    },
+    {
+     "name": "Contraction.hide_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
+     "line": 130
+    },
+    {
+     "name": "Contraction.hide_hide_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
+     "line": 115
+    },
+    {
+     "name": "Contraction.hide_union_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Staging.lean",
+     "line": 148
+    },
+    {
+     "name": "Contraction.AtOne.Series.valueAtOne_hide",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/Values.lean",
+     "line": 234
+    },
+    {
+     "name": "Contraction.AtOne.coeff_hide_nonneg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/Values.lean",
+     "line": 210
     }
    ],
    "proofs": [
@@ -270,8 +310,8 @@
    "title": "Interfaces and the category $\\Prog$",
    "label": "def:prog",
    "file": "sections/s2-interfaces.tex",
-   "line": 369,
-   "end_line": 390,
+   "line": 372,
+   "end_line": 393,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -294,13 +334,53 @@
    "title": "A compact closed category",
    "label": "thm:prog",
    "file": "sections/s2-interfaces.tex",
-   "line": 401,
-   "end_line": 409,
+   "line": 404,
+   "end_line": 412,
    "section": "2.3",
    "section_title": "Interfaces and composition",
-   "status_class": "partly Lean",
-   "status": "partly Lean: for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, in place of the series at 1, the category Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc, Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its symmetric monoidal structure, by Contraction.Logic.Prog.tensorHom_comp_tensorHom, Contraction.Logic.Prog.pentagon_wires, Contraction.Logic.Prog.triangle_wires and Contraction.Logic.Prog.braiding_def; its duals, by Contraction.Logic.Prog.coevaluation_evaluation, Contraction.Logic.Prog.evaluation_coevaluation, Contraction.Logic.Prog.exactPairingDual and Contraction.Logic.Prog.exactPairingOfDual, with cup and cap the wires of the identity, Contraction.Logic.Prog.coevaluation_ofDual_series and Contraction.Logic.Prog.evaluation_ofDual_series; and its scalars, Contraction.Logic.Prog.scalarsMulEquiv, Contraction.Logic.Prog.exists_scalar_relabel, Contraction.Logic.Prog.scalar_comp_series and Contraction.Logic.Prog.id_unit_series; at 1, the steps Composition, Contraction.AtOne.Series.execution_noLiteralOn, Contraction.AtOne.Series.heads_execution and Contraction.AtOne.Series.LiesOn.execution, and Identities, Contraction.AtOne.Series.execution_add_wires and Contraction.AtOne.Series.execution_add_wires_relabel; and that the series at 1 form such a family, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, so that Prog at 1 is compact closed, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2",
+   "status_class": "Lean",
+   "status": "Lean: for the paper's own interfaces, finite sets of symbols of the infinite set Sym with a sign each, the category Contraction.AtOne.InterfaceProg, symmetric monoidal and compact closed, Contraction.AtOne.InterfaceProg.symmetricCategory and Contraction.AtOne.InterfaceProg.rigidCategory, with the tensor product of interfaces, the unit, the duals, the tensor of morphisms as their sum, cup and cap the wires of the identity, and the scalars of Definition def:at-one, which compose by addition, with id_I = 0, Contraction.AtOne.InterfaceProg.compactClosed; its morphisms, the series at 1 that lie on the tensor of R* and S, Contraction.AtOne.InterfaceProg.homEquiv, and its composite, Contraction.AtOne.InterfaceProg.toSym_comp; and its monoidal equivalence with Prog of the sorted series at 1, Contraction.AtOne.InterfaceProg.toCalculusMonoidal and Contraction.AtOne.InterfaceProg.equivalence, at main b9262f90; built from, for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, in place of the series at 1, the category Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc, Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its symmetric monoidal structure, by Contraction.Logic.Prog.tensorHom_comp_tensorHom, Contraction.Logic.Prog.pentagon_wires, Contraction.Logic.Prog.triangle_wires and Contraction.Logic.Prog.braiding_def; its duals, by Contraction.Logic.Prog.coevaluation_evaluation, Contraction.Logic.Prog.evaluation_coevaluation, Contraction.Logic.Prog.exactPairingDual and Contraction.Logic.Prog.exactPairingOfDual, with cup and cap the wires of the identity, Contraction.Logic.Prog.coevaluation_ofDual_series and Contraction.Logic.Prog.evaluation_ofDual_series; and its scalars, Contraction.Logic.Prog.scalarsMulEquiv, Contraction.Logic.Prog.exists_scalar_relabel, Contraction.Logic.Prog.scalar_comp_series and Contraction.Logic.Prog.id_unit_series; at 1, the steps Composition, Contraction.AtOne.Series.execution_noLiteralOn, Contraction.AtOne.Series.heads_execution and Contraction.AtOne.Series.LiesOn.execution, and Identities, Contraction.AtOne.Series.execution_add_wires and Contraction.AtOne.Series.execution_add_wires_relabel; and that the series at 1 form such a family, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, so that Prog at 1 is compact closed, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2",
    "lean": [
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.symmetricCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 520
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.rigidCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 547
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.compactClosed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 668
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.homEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 236
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.toSym_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 247
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.toCalculusMonoidal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 515
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.equivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 582
+    },
     {
      "name": "Contraction.Logic.ExecutionRules",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean",
@@ -450,8 +530,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 440,
-     "end_line": 485
+     "line": 458,
+     "end_line": 503
     }
    ],
    "cites": [
@@ -489,8 +569,8 @@
    "title": "Evaluation after coevaluation",
    "label": "rem:dimension",
    "file": "sections/s2-interfaces.tex",
-   "line": 492,
-   "end_line": 527,
+   "line": 510,
+   "end_line": 545,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -520,8 +600,8 @@
    "title": "Executing wires",
    "label": "interfaces:lem-wires",
    "file": "sections/s2-interfaces.tex",
-   "line": 590,
-   "end_line": 603,
+   "line": 608,
+   "end_line": 621,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "by hand",
@@ -555,8 +635,8 @@
    "title": "Why at one, and why signs",
    "label": "rem:why-one",
    "file": "sections/s2-interfaces.tex",
-   "line": 617,
-   "end_line": 628,
+   "line": 635,
+   "end_line": 646,
    "section": "2.3",
    "section_title": "Interfaces and composition",
    "status_class": "none",
@@ -579,8 +659,8 @@
    "title": "Execution is a trace",
    "label": "prop:trace",
    "file": "sections/s2-interfaces.tex",
-   "line": 640,
-   "end_line": 663,
+   "line": 658,
+   "end_line": 681,
    "section": "2.4",
    "section_title": "Execution is a trace",
    "status_class": "by hand",
@@ -610,8 +690,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 671,
-     "end_line": 699
+     "line": 689,
+     "end_line": 717
     }
    ],
    "cites": [
@@ -633,8 +713,8 @@
    "title": "Wires under structural maximality",
    "label": "prop:wires",
    "file": "sections/s2-interfaces.tex",
-   "line": 730,
-   "end_line": 759,
+   "line": 748,
+   "end_line": 777,
    "section": "2.5",
    "section_title": "Wires under other requirements",
    "status_class": "none",
@@ -657,13 +737,103 @@
    "title": "Scalars of $\\Prog$",
    "label": "interfaces:lem-scalars",
    "file": "sections/s2-interfaces.tex",
-   "line": 867,
-   "end_line": 893,
+   "line": 885,
+   "end_line": 911,
    "section": "2.6",
    "section_title": "Scalars",
-   "status_class": "partly Lean",
-   "status": "partly Lean: at 1, (1) Contraction.AtOne.Series.isScalar_zero, Contraction.AtOne.Series.IsScalar.add, Contraction.AtOne.Series.add_eq_zero_iff and Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2) Contraction.AtOne.Series.add_infinity, (3) Contraction.AtOne.Series.execution_add_scalar, Contraction.AtOne.Series.compose_add_scalar_left and Contraction.AtOne.Series.compose_add_scalar_right, and (4) Contraction.AtOne.Series.execution_eq_literalFree and Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn; for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, the monoid of scalars in (1), Contraction.Logic.Prog.scalarsMulEquiv, (3) Contraction.Logic.Prog.Hom.addScalar, Contraction.Logic.Prog.addScalar_comp and Contraction.Logic.Prog.comp_addScalar, and the value of dim I in (5), Contraction.Logic.Prog.dim_unit_series; at 1, the value of dim R in (5), Contraction.AtOne.CalculusProg.dim_series_of_nonempty and Contraction.AtOne.CalculusProg.dim_series_of_isEmpty; and (3) on points and tests, for Prog over any model of the rules, Contraction.Logic.Prog.scalar_comp, Contraction.Logic.Prog.comp_scalar and Contraction.Logic.Prog.addScalar_comp_test, at main 01d262a2",
+   "status_class": "Lean",
+   "status": "Lean: for the paper's own Prog, Contraction.AtOne.InterfaceProg, with its scalars and morphisms read in Sym as series, (1) Contraction.AtOne.InterfaceProg.comp_comm, Contraction.AtOne.InterfaceProg.comp_eq_id_iff and Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id, (2) Contraction.AtOne.InterfaceProg.comp_scalarInfinity, (3) on every hom-set, the action, f + 0 = f and (f + s) + t = f + (s + t), Contraction.AtOne.InterfaceProg.addScalar, Contraction.AtOne.InterfaceProg.addScalar_id and Contraction.AtOne.InterfaceProg.addScalar_addScalar, read in Sym along any placement of the two interfaces, on copies when they have a common symbol, Contraction.AtOne.InterfaceProg.toSym_addScalar, Contraction.AtOne.InterfaceProg.addScalar_comp and Contraction.AtOne.InterfaceProg.comp_addScalar, (4) Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp, Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest and Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp, and (5) Contraction.AtOne.InterfaceProg.dim, Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_ne_empty and Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty, collected in Contraction.AtOne.InterfaceProg.scalars, at main 5c6dde32; and at 1, (1) Contraction.AtOne.Series.isScalar_zero, Contraction.AtOne.Series.IsScalar.add, Contraction.AtOne.Series.add_eq_zero_iff and Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2) Contraction.AtOne.Series.add_infinity, (3) Contraction.AtOne.Series.execution_add_scalar, Contraction.AtOne.Series.compose_add_scalar_left and Contraction.AtOne.Series.compose_add_scalar_right, and (4) Contraction.AtOne.Series.execution_eq_literalFree and Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn; for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, the monoid of scalars in (1), Contraction.Logic.Prog.scalarsMulEquiv, (3) Contraction.Logic.Prog.Hom.addScalar, Contraction.Logic.Prog.addScalar_comp and Contraction.Logic.Prog.comp_addScalar, and the value of dim I in (5), Contraction.Logic.Prog.dim_unit_series; at 1, the value of dim R in (5), Contraction.AtOne.CalculusProg.dim_series_of_nonempty and Contraction.AtOne.CalculusProg.dim_series_of_isEmpty; and (3) on points and tests, for Prog over any model of the rules, Contraction.Logic.Prog.scalar_comp, Contraction.Logic.Prog.comp_scalar and Contraction.Logic.Prog.addScalar_comp_test, at main 01d262a2",
    "lean": [
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.comp_comm",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 64
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.comp_eq_id_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 69
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 82
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.comp_scalarInfinity",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 97
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.addScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 127
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.addScalar_id",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 152
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.addScalar_addScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 160
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.toSym_addScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 134
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.addScalar_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 168
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.comp_addScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 175
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 224
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 240
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 257
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dim",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 282
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_ne_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 344
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 350
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.scalars",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
+     "line": 371
+    },
     {
      "name": "Contraction.AtOne.Series.isScalar_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean",
@@ -773,8 +943,8 @@
    "proofs": [
     {
      "file": "sections/s2-interfaces.tex",
-     "line": 915,
-     "end_line": 929
+     "line": 954,
+     "end_line": 968
     }
    ],
    "cites": [
@@ -1192,12 +1362,12 @@
     {
      "name": "Contraction.AtOne.polarOn_closureOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean",
-     "line": 235
+     "line": 232
     },
     {
      "name": "Contraction.AtOne.closureOn_closureOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean",
-     "line": 248
+     "line": 245
     },
     {
      "name": "Contraction.AtOne.image_polar",
@@ -1320,12 +1490,12 @@
     {
      "name": "Contraction.AtOne.execution_transpose",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean",
-     "line": 260
+     "line": 257
     },
     {
      "name": "Contraction.AtOne.polarOn_transfer",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean",
-     "line": 273
+     "line": 270
     },
     {
      "name": "Contraction.AtOne.CalculusProg",
@@ -1460,7 +1630,7 @@
     {
      "name": "Contraction.AtOne.add_mem_closureOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean",
-     "line": 298
+     "line": 295
     },
     {
      "name": "Contraction.AtOne.image_tensor",
@@ -2410,9 +2580,39 @@
    "end_line": 255,
    "section": "4.2",
    "section_title": "Interval types",
-   "status_class": "partly Lean",
-   "status": "partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category in (3), (1) Contraction.Logic.SlackType.isInterval_ival, Contraction.Logic.SlackType.testPolar_tests_ival, Contraction.Logic.SlackType.IsInterval.ival_eq and Contraction.Logic.IntervalType.equivPairs, (2) Contraction.Logic.SlackType.isMap_ival_iff, (3) Contraction.Logic.SlackType.dual_ival, and (4) Contraction.Logic.SlackType.isTight_ival_self, Contraction.Logic.SlackType.IsTight.ival_eq, Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests and Contraction.Logic.SlackType.isMap_iff_of_isTight; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4) Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of symbols, the tight type of the points and tests of (4), Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, with the dual type on R* in (3), Theorem thm:prog",
+   "status_class": "Lean",
+   "status": "Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, with the dual type on R*, Contraction.AtOne.InterfaceProg.dualType, collected in Contraction.AtOne.InterfaceProg.intervalRepresentation, with (3) by Contraction.AtOne.InterfaceProg.polar_image_testPoint, Contraction.AtOne.InterfaceProg.testPolar_image_pointTest and Contraction.AtOne.InterfaceProg.dualType_ival, at main 5c6dde32, and (1), (2) and (4) by the theorems for a category with a focus in place of Prog, which also give (3) with the dual type over the opposite category, (1) Contraction.Logic.SlackType.isInterval_ival, Contraction.Logic.SlackType.testPolar_tests_ival, Contraction.Logic.SlackType.IsInterval.ival_eq and Contraction.Logic.IntervalType.equivPairs, (2) Contraction.Logic.SlackType.isMap_ival_iff, (3) Contraction.Logic.SlackType.dual_ival, and (4) Contraction.Logic.SlackType.isTight_ival_self, Contraction.Logic.SlackType.IsTight.ival_eq, Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests and Contraction.Logic.SlackType.isMap_iff_of_isTight, at main 01d262a2, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory, at main b9262f90; also, for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4) Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of symbols, the tight type of the points and tests of (4), Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2",
    "lean": [
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualType",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.intervalRepresentation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 320
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.polar_image_testPoint",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 247
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.testPolar_image_pointTest",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 259
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualType_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 302
+    },
     {
      "name": "Contraction.Logic.SlackType.isInterval_ival",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
@@ -2464,6 +2664,11 @@
      "line": 164
     },
     {
+     "name": "Contraction.AtOne.InterfaceProg.monoidalCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 511
+    },
+    {
      "name": "Contraction.Logic.Prog.intervalTypeEquivPairs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean",
      "line": 208
@@ -2507,8 +2712,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 279,
-     "end_line": 292
+     "line": 287,
+     "end_line": 300
     }
    ],
    "cites": [
@@ -2552,8 +2757,8 @@
    "title": "An interval on one symbol",
    "label": "ex:interval",
    "file": "sections/s4-types.tex",
-   "line": 300,
-   "end_line": 310,
+   "line": 308,
+   "end_line": 318,
    "section": "4.2",
    "section_title": "Interval types",
    "status_class": "none",
@@ -2579,8 +2784,8 @@
    "title": "The arrow picture",
    "label": "prop:arrows",
    "file": "sections/s4-types.tex",
-   "line": 341,
-   "end_line": 348,
+   "line": 349,
+   "end_line": 356,
    "section": "4.2",
    "section_title": "Interval types",
    "status_class": "partly Lean",
@@ -2620,8 +2825,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 358,
-     "end_line": 366
+     "line": 366,
+     "end_line": 374
     }
    ],
    "cites": [
@@ -2644,8 +2849,8 @@
    "title": "Closing one side",
    "label": "prop:closing",
    "file": "sections/s4-types.tex",
-   "line": 390,
-   "end_line": 404,
+   "line": 398,
+   "end_line": 412,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "partly Lean",
@@ -2725,8 +2930,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 422,
-     "end_line": 433
+     "line": 430,
+     "end_line": 441
     }
    ],
    "cites": [
@@ -2749,8 +2954,8 @@
    "title": "No best closing",
    "label": "thm:no-closing",
    "file": "sections/s4-types.tex",
-   "line": 439,
-   "end_line": 470,
+   "line": 447,
+   "end_line": 478,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "by hand",
@@ -2830,8 +3035,8 @@
    "title": "The ends are adjoints",
    "label": "thm:ends",
    "file": "sections/s4-types.tex",
-   "line": 529,
-   "end_line": 533,
+   "line": 537,
+   "end_line": 541,
    "section": "4.3",
    "section_title": "Universal approximations",
    "status_class": "partly Lean",
@@ -2881,8 +3086,8 @@
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 546,
-     "end_line": 564
+     "line": 554,
+     "end_line": 572
     }
    ],
    "cites": [
@@ -2904,8 +3109,8 @@
    "title": "Tensors",
    "label": "def:tensors",
    "file": "sections/s4-types.tex",
-   "line": 588,
-   "end_line": 608,
+   "line": 596,
+   "end_line": 616,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -2949,12 +3154,12 @@
    "title": "The \\slack\\ tensor",
    "label": "prop:slack-maps",
    "file": "sections/s4-types.tex",
-   "line": 619,
-   "end_line": 645,
+   "line": 627,
+   "end_line": 653,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.SlackType.linearHom, (1) Contraction.Logic.SlackType.tensor and Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.SlackType.isMap_tensor_iff and Contraction.Logic.SlackType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.SlackType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.tensor and Contraction.Logic.SlackType.IsMap.par, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of (4), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog",
+   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.SlackType.linearHom, (1) Contraction.Logic.SlackType.tensor and Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.SlackType.isMap_tensor_iff and Contraction.Logic.SlackType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.SlackType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.tensor and Contraction.Logic.SlackType.IsMap.par, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and with the paper's own Prog as an instance, the monoidal closed category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalClosed, at main b9262f90; and, for a symmetric monoidal closed category whose unit is dualising, the rest of (4), with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous: the symmetric monoidal closed structure with the slack tensor and unit and the structure maps of Prog, Contraction.Logic.SlackType.monoidalCategory, Contraction.Logic.SlackType.symmetricCategory and Contraction.Logic.SlackType.monoidalClosed, kept by the forgetful functor, the unit (I, q, (=0)) of the slack par as the dualising object, and the internal hom to it, the dual of A, with the points and tests of A*, collected in Contraction.Logic.SlackType.starAutonomy, with the paper's own Prog as an instance, whose unit is dualising, Contraction.AtOne.InterfaceProg.isDualising_unit and Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the paper's, an involution with natural bijections between the maps A tensor B to C* and the maps A to (B tensor C)*, Contraction.Logic.InvolutiveDuality and Contraction.Logic.involutiveDuality; and for the paper's own Prog, the dual A* = (R*, X, U) on R*, Contraction.AtOne.InterfaceProg.dualType, with the unitor from the internal hom from R to I, which is R* tensor I, to R*, Contraction.AtOne.InterfaceProg.ihomUnitIso, as an isomorphism of slack types from the internal hom from A to the unit of the slack par to A*, Contraction.AtOne.InterfaceProg.linearHomDualIso, a map f : A -> B acting on the duals as f : B* -> A*, the same series, Contraction.AtOne.InterfaceProg.transpose, Contraction.AtOne.InterfaceProg.toSym_transpose, Contraction.AtOne.InterfaceProg.pre_app_unit and Contraction.AtOne.InterfaceProg.dualTypeFunctor_map_hom, A** = A, Contraction.AtOne.InterfaceProg.dualTypeInvolution, and the paper's formulation with this involution, Contraction.AtOne.InterfaceProg.slackInvolutiveDuality, by Contraction.Logic.InvolutiveDuality.ofIso, collected in Contraction.AtOne.InterfaceProg.dualType_comparison, at main 5c6dde32; by hand: the par as (A* tensor B*)* and its unit as (1s)*, which Lean defines without duals and reads, for A* and B, as the internal hom, (1) and (2) on the same series, (2) in the paper's factor, (3) as an equality, and the last sentence of (4) as an equality, R* tensor I being R* in Prog, where Lean has the unitor",
    "lean": [
     {
      "name": "Contraction.Logic.SlackType.linearHom",
@@ -3015,13 +3220,123 @@
      "name": "Contraction.Logic.Prog.monoidalClosed",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean",
      "line": 262
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.monoidalClosed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 560
+    },
+    {
+     "name": "Contraction.Logic.StarAutonomous",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean",
+     "line": 74
+    },
+    {
+     "name": "Contraction.Logic.SlackType.monoidalCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
+     "line": 325
+    },
+    {
+     "name": "Contraction.Logic.SlackType.symmetricCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
+     "line": 373
+    },
+    {
+     "name": "Contraction.Logic.SlackType.monoidalClosed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
+     "line": 429
+    },
+    {
+     "name": "Contraction.Logic.SlackType.starAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
+     "line": 601
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.isDualising_unit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean",
+     "line": 33
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.starAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean",
+     "line": 58
+    },
+    {
+     "name": "Contraction.Logic.InvolutiveDuality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean",
+     "line": 135
+    },
+    {
+     "name": "Contraction.Logic.involutiveDuality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean",
+     "line": 257
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualType",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.ihomUnitIso",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 70
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.linearHomDualIso",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 208
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.transpose",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean",
+     "line": 495
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.toSym_transpose",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean",
+     "line": 503
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.pre_app_unit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 137
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualTypeFunctor_map_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 423
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualTypeInvolution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 434
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.slackInvolutiveDuality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 451
+    },
+    {
+     "name": "Contraction.Logic.InvolutiveDuality.ofIso",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean",
+     "line": 162
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualType_comparison",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 573
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 663,
-     "end_line": 679
+     "line": 706,
+     "end_line": 722
     },
     {
      "file": "sections/app-proofs-types.tex",
@@ -3071,12 +3386,12 @@
    "title": "Interval formulas",
    "label": "thm:interval-formulas",
    "file": "sections/s4-types.tex",
-   "line": 691,
-   "end_line": 718,
+   "line": 734,
+   "end_line": 761,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as an internal hom, (1) Contraction.Logic.SlackType.tensorTests_eq, Contraction.Logic.SlackType.isTestClosed_tensorTests, Contraction.Logic.SlackType.intervalTensor_eq_ival, Contraction.Logic.SlackType.intervalPar_eq_ival, Contraction.Logic.SlackType.intervalUnit_eq_ival and Contraction.Logic.SlackType.parUnit_eq_ival, (2) Contraction.Logic.SlackType.setOf_isMap_eq, Contraction.Logic.SlackType.linearHom_points_eq and Contraction.Logic.SlackType.isInterval_intervalHom, and in (3) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.intervalTensor and Contraction.Logic.SlackType.IsMap.intervalPar, of tight types, Contraction.Logic.SlackType.isTight_intervalTensor and Contraction.Logic.SlackType.isTight_intervalPar, currying, Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor, and its last sentence, Contraction.Logic.SlackType.isMap_intervalUnit_iff; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTensor_eq_ival and Contraction.Logic.Prog.intervalPar_eq_ival, (2) Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of (3), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog",
+   "status": "partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as an internal hom, (1) Contraction.Logic.SlackType.tensorTests_eq, Contraction.Logic.SlackType.isTestClosed_tensorTests, Contraction.Logic.SlackType.intervalTensor_eq_ival, Contraction.Logic.SlackType.intervalPar_eq_ival, Contraction.Logic.SlackType.intervalUnit_eq_ival and Contraction.Logic.SlackType.parUnit_eq_ival, (2) Contraction.Logic.SlackType.setOf_isMap_eq, Contraction.Logic.SlackType.linearHom_points_eq and Contraction.Logic.SlackType.isInterval_intervalHom, and in (3) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.intervalTensor and Contraction.Logic.SlackType.IsMap.intervalPar, of tight types, Contraction.Logic.SlackType.isTight_intervalTensor and Contraction.Logic.SlackType.isTight_intervalPar, currying, Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor, and its last sentence, Contraction.Logic.SlackType.isMap_intervalUnit_iff; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTensor_eq_ival and Contraction.Logic.Prog.intervalPar_eq_ival, (2) Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and the theorems of the first list with the paper's own Prog as an instance, the monoidal closed category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalClosed, at main b9262f90; and, for a symmetric monoidal closed category whose unit is dualising, the rest of (3), with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous, for interval and tight types at once: the symmetric monoidal closed structures with the interval tensor, its unit, the internal hom clt(A -o B) and the structure maps of Prog, Contraction.Logic.SlackType.IntervalMonoidal.monoidalCategory, Contraction.Logic.SlackType.IntervalMonoidal.symmetricCategory and Contraction.Logic.SlackType.IntervalMonoidal.monoidalClosed, with tight types closed under the internal hom, Contraction.Logic.SlackType.isTight_intervalHom, kept by the forgetful functors and by iota, Contraction.Logic.SlackType.IntervalMonoidal.inclusionMonoidal, the unit (I, q, pol(q)) of the par as the dualising object, and the internal hom to it, the dual of A, with the points and tests of A*, collected in Contraction.Logic.SlackType.intervalStarAutonomy, with the paper's own Prog as an instance, whose unit is dualising, Contraction.AtOne.InterfaceProg.isDualising_unit and Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the paper's, Contraction.Logic.involutiveDuality; and for the paper's own Prog, the dual A* = (R*, X, U) on R* of an interval or a tight type, Contraction.AtOne.InterfaceProg.dualIntervalType and Contraction.AtOne.InterfaceProg.dualTightType, kept by iota and the forgetful functors, with the unitor from R* tensor I to R* as an isomorphism of interval types from the internal hom clt(A -o bot) to A*, Contraction.AtOne.InterfaceProg.intervalHomDualIso, a map acting on the duals as the same series, Contraction.AtOne.InterfaceProg.dualIntervalTypeFunctor_map_hom and Contraction.AtOne.InterfaceProg.dualTightTypeFunctor_map_hom, A** = A, Contraction.AtOne.InterfaceProg.dualIntervalTypeInvolution and Contraction.AtOne.InterfaceProg.dualTightTypeInvolution, and the paper's formulation with this involution, Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality and Contraction.AtOne.InterfaceProg.tightInvolutiveDuality, collected in Contraction.AtOne.InterfaceProg.dualType_comparison, at main 5c6dde32; by hand: the par as (A* tensor B*)* and its unit as 1*, which Lean defines without duals and reads, for A* and B, as an internal hom",
    "lean": [
     {
      "name": "Contraction.Logic.SlackType.tensorTests_eq",
@@ -3192,6 +3507,116 @@
      "name": "Contraction.AtOne.CalculusProg.rigidCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
      "line": 188
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.monoidalClosed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean",
+     "line": 560
+    },
+    {
+     "name": "Contraction.Logic.StarAutonomous",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean",
+     "line": 74
+    },
+    {
+     "name": "Contraction.Logic.SlackType.IntervalMonoidal.monoidalCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean",
+     "line": 333
+    },
+    {
+     "name": "Contraction.Logic.SlackType.IntervalMonoidal.symmetricCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean",
+     "line": 375
+    },
+    {
+     "name": "Contraction.Logic.SlackType.IntervalMonoidal.monoidalClosed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean",
+     "line": 409
+    },
+    {
+     "name": "Contraction.Logic.SlackType.isTight_intervalHom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean",
+     "line": 228
+    },
+    {
+     "name": "Contraction.Logic.SlackType.IntervalMonoidal.inclusionMonoidal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean",
+     "line": 597
+    },
+    {
+     "name": "Contraction.Logic.SlackType.intervalStarAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean",
+     "line": 626
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.isDualising_unit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean",
+     "line": 33
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.starAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean",
+     "line": 58
+    },
+    {
+     "name": "Contraction.Logic.involutiveDuality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean",
+     "line": 257
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualIntervalType",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 456
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualTightType",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 509
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.intervalHomDualIso",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 226
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualIntervalTypeFunctor_map_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 476
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualTightTypeFunctor_map_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 529
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualIntervalTypeInvolution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 488
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualTightTypeInvolution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 540
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 504
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.tightInvolutiveDuality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 556
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualType_comparison",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 573
     }
    ],
    "proofs": [
@@ -3259,12 +3684,12 @@
    "title": "The adjoints and the tensor",
    "label": "cor:adjoints-tensor",
    "file": "sections/s4-types.tex",
-   "line": 781,
-   "end_line": 807,
+   "line": 860,
+   "end_line": 886,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals and with the condition that false is closed in place of the rejection of s_infinity, (2) for slack types and, except G(R) par B, for interval types, Contraction.Logic.SlackType.allTests_tensor, Contraction.Logic.SlackType.allTests_intervalTensor, Contraction.Logic.SlackType.closedAllTests_intervalTensor, Contraction.Logic.SlackType.par_allPoints and Contraction.Logic.SlackType.intervalPar_closedAllPoints, and in (3) that there is no map from the unit to L(I), Contraction.Logic.SlackType.not_isMap_intervalUnit_allTests and Contraction.Logic.SlackType.not_isMap_tensorUnit_allTests, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: (1), in (2) G(R) par B for interval types and the equations for tight types, the rest of (3) and the closing sentence, proof in the paper, and reading this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars",
+   "status": "partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals and with the condition that false is closed in place of the rejection of s_infinity, (2) for slack types and, except G(R) par B, for interval types, Contraction.Logic.SlackType.allTests_tensor, Contraction.Logic.SlackType.allTests_intervalTensor, Contraction.Logic.SlackType.closedAllTests_intervalTensor, Contraction.Logic.SlackType.par_allPoints and Contraction.Logic.SlackType.intervalPar_closedAllPoints, and in (3) that there is no map from the unit to L(I), Contraction.Logic.SlackType.not_isMap_intervalUnit_allTests and Contraction.Logic.SlackType.not_isMap_tensorUnit_allTests, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; and (1) for a symmetric monoidal closed category whose unit is dualising, with the dual of A read as the internal hom from A to the dualising object: U is strict monoidal and braided and keeps the internal hom, Contraction.Logic.SlackType.starAutonomy and Contraction.Logic.SlackType.intervalStarAutonomy, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.starAutonomy, and with the paper's duals on R* for its own Prog, U(A*) = (UA)* for the three kinds, Contraction.AtOne.InterfaceProg.dualType, Contraction.AtOne.InterfaceProg.dualIntervalType, Contraction.AtOne.InterfaceProg.dualTightType and Contraction.AtOne.InterfaceProg.dualType_comparison, at main 5c6dde32; by hand: in (2) G(R) par B for interval types and the equations for tight types, the rest of (3) and the closing sentence, proof in the paper, and (2) and (3) for the paper's own Prog, with the rejection of s_infinity in place of false being closed (Theorem thm:prog, Lemma interfaces:lem-scalars)",
    "lean": [
     {
      "name": "Contraction.Logic.SlackType.allTests_tensor",
@@ -3315,13 +3740,48 @@
      "name": "Contraction.AtOne.CalculusProg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
      "line": 181
+    },
+    {
+     "name": "Contraction.Logic.SlackType.starAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
+     "line": 601
+    },
+    {
+     "name": "Contraction.Logic.SlackType.intervalStarAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean",
+     "line": 626
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.starAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean",
+     "line": 58
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualType",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualIntervalType",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 456
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualTightType",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 509
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceProg.dualType_comparison",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean",
+     "line": 573
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-types.tex",
-     "line": 827,
-     "end_line": 874
+     "line": 918,
+     "end_line": 965
     }
    ],
    "cites": [
@@ -3351,8 +3811,8 @@
    "title": "The ends of a tensor",
    "label": "prop:ends-tensor",
    "file": "sections/s4-types.tex",
-   "line": 884,
-   "end_line": 905,
+   "line": 975,
+   "end_line": 996,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "partly Lean",
@@ -3443,8 +3903,8 @@
    "title": "The comparisons need not be invertible",
    "label": "ex:comparisons",
    "file": "sections/s4-types.tex",
-   "line": 936,
-   "end_line": 963,
+   "line": 1027,
+   "end_line": 1054,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -3467,8 +3927,8 @@
    "title": "The slack tensor does not descend",
    "label": "ex:no-descent",
    "file": "sections/s4-types.tex",
-   "line": 968,
-   "end_line": 983,
+   "line": 1059,
+   "end_line": 1074,
    "section": "4.4",
    "section_title": "Tensor and par",
    "status_class": "none",
@@ -3493,8 +3953,8 @@
    "title": "Units",
    "label": "prop:units",
    "file": "sections/s4-types.tex",
-   "line": 1008,
-   "end_line": 1058,
+   "line": 1099,
+   "end_line": 1149,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "partly Lean",
@@ -3585,8 +4045,8 @@
    "title": "Not compact closed",
    "label": "prop:not-compact",
    "file": "sections/s4-types.tex",
-   "line": 1092,
-   "end_line": 1108,
+   "line": 1183,
+   "end_line": 1199,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -3624,8 +4084,8 @@
    "title": "Partitions",
    "label": "prop:partitions",
    "file": "sections/s4-types.tex",
-   "line": 1135,
-   "end_line": 1152,
+   "line": 1226,
+   "end_line": 1243,
    "section": "4.5",
    "section_title": "Units, mix and partitions",
    "status_class": "by hand",
@@ -3851,8 +4311,8 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2310,
-     "end_line": 2329
+     "line": 2620,
+     "end_line": 2639
     }
    ],
    "cites": [
@@ -4074,38 +4534,38 @@
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2019,
-     "end_line": 2039
+     "line": 2284,
+     "end_line": 2304
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2241,
-     "end_line": 2294
+     "line": 2506,
+     "end_line": 2559
     },
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2881,
-     "end_line": 2885
+     "line": 3146,
+     "end_line": 3150
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2160,
-     "end_line": 2281
+     "line": 2470,
+     "end_line": 2591
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2350,
-     "end_line": 2485
+     "line": 2660,
+     "end_line": 2795
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7542,
-     "end_line": 7678
+     "line": 7853,
+     "end_line": 7989
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7704,
-     "end_line": 7722
+     "line": 8015,
+     "end_line": 8033
     }
    ],
    "cites": [
@@ -5164,7 +5624,8 @@
    "cites_sections": [],
    "cited_by": [
     "proofs:thm:tensor-terms",
-    "proofs:cor:linear-terms"
+    "proofs:cor:linear-terms",
+    "thm:jumps"
    ],
    "fingerprint": "160c90ed7bb34670",
    "proof_fingerprint": "4363af1b5fd67d36",
@@ -5272,16 +5733,152 @@
    "checks": []
   },
   {
+   "id": "LOG-630",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "5.38",
+   "title": "Structures",
+   "label": "def:structures",
+   "file": "sections/s5-proofs.tex",
+   "line": 1883,
+   "end_line": 1926,
+   "section": "5.5",
+   "section_title": "Units, boxes and jumps",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "b172fca1591664ef",
+   "proof_fingerprint": null,
+   "statement": "Let $\\vdash \\Theta$ be a sequent of MELL with units.\n\\begin{enumerate}\n\\item A \\emph{copy tree} of a formula $G$ is a tree of vertices labelled by\n  subformulas of $G$, whose root is labelled $G$: a vertex labelled $H \\tp\n  H'$ or $H \\tm H'$ has two children, copy trees of $H$ and of $H'$; a\n  vertex labelled ${!H}$, a \\emph{box}, has one child, a copy tree of $H$;\n  a vertex labelled ${?H}$, a \\emph{$?$-vertex}, has any number of\n  children, its \\emph{copies}, each a copy tree of $H$; and atoms, duals\n  and units label vertices without children. The \\emph{leaves} are the\n  vertices labelled by atoms and duals. A $?$-vertex without copies and a\n  vertex labelled $\\unitm$ are \\emph{erasing}.\n\\item A \\emph{structure} of $\\vdash \\Theta$ is a copy tree of each formula\n  of $\\Theta$, a linking of their leaves, which pairs each leaf $\\alpha$\n  with a leaf $\\alpha^*$, and a \\emph{box map}, which gives each vertex $v$\n  a \\emph{level} $\\mathrm{level}(v)$, either $\\mathrm{top}$ or a box, such\n  that:\n  \\begin{enumerate}\n  \\item every root has the level $\\mathrm{top}$;\n  \\item for every box $s$, the sequence $s$, $\\mathrm{level}(s)$,\n    $\\mathrm{level}(\\mathrm{level}(s))$, \\dots\\ reaches $\\mathrm{top}$; $s$\n    \\emph{lies in} each later term, and $\\ell \\le \\ell'$ when the level\n    $\\ell'$ lies in $\\ell$ or equals it, so that $\\mathrm{top}$ is the\n    least level;\n  \\item the child of a box $s$ has the level $s$;\n  \\item the children of a vertex labelled $H \\tp H'$ or $H \\tm H'$ have\n    its level, and the two leaves of each pair have one level;\n  \\item $\\mathrm{level}(v) \\le \\mathrm{level}(u)$ for every copy $u$ of a\n    $?$-vertex $v$.\n  \\end{enumerate}\n  A box $s$ \\emph{contains} a vertex $u$ when $s \\le \\mathrm{level}(u)$.\n\\item The structure of a proof is defined rule by rule. An axiom gives two\n  leaves and their pair, the one rule a vertex $\\unitp$, the bottom rule a\n  vertex $\\unitm$ and weakening a $?$-vertex without copies, all of level\n  $\\mathrm{top}$; tensor and par add a vertex of level\n  $\\mathrm{top}$ whose children are the roots of their two formulas;\n  dereliction adds a $?$-vertex of level $\\mathrm{top}$ whose one copy is\n  the root of its formula; contraction merges the $?$-vertices of its two\n  formulas ${?G}$ into one, with the copies of both; and the promotion of\n  $\\vdash {?\\Gamma}, G$ adds a box $s$ of level $\\mathrm{top}$, whose child\n  is the root of $G$, and gives the level $s$ to every vertex of level\n  $\\mathrm{top}$ other than the roots of ${?\\Gamma}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-631",
+   "kind": "definition",
+   "name": "Definition",
+   "number": "5.39",
+   "title": "Level graphs and jumps",
+   "label": "def:level-graphs",
+   "file": "sections/s5-proofs.tex",
+   "line": 1934,
+   "end_line": 1958,
+   "section": "5.5",
+   "section_title": "Units, boxes and jumps",
+   "status_class": "none",
+   "status": null,
+   "lean": [],
+   "proofs": [],
+   "cites": [],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "590aabcf0670c485",
+   "proof_fingerprint": null,
+   "statement": "Let a sequent $\\vdash \\Theta$ of MELL with units have a structure, and let\n$\\ell$ be a level.\n\\begin{enumerate}\n\\item The \\emph{level graph} $G_\\ell$ has as vertices the vertices of level\n  $\\ell$ and, for each $?$-vertex $v$ such that $\\ell$ lies in\n  $\\mathrm{level}(v)$ and $v$ has a copy $u$ with $\\ell \\le\n  \\mathrm{level}(u)$, one more vertex $v_\\ell$, the \\emph{door} of $v$ at\n  $\\ell$; we let $v_{\\mathrm{level}(v)} := v$. The \\emph{premises} of\n  $v_\\ell$ are the copies of $v$ of level $\\ell$ and the boxes of level\n  $\\ell$ that contain a copy of $v$. The edges of $G_\\ell$ join each vertex\n  labelled $H \\tp H'$ or $H \\tm H'$ of level $\\ell$ to its two children,\n  each $v_\\ell$ to each of its premises, and the two leaves of each pair of\n  level $\\ell$.\n\\item A \\emph{switching} keeps one of the edges from each vertex\n  labelled $H \\tm H'$ to its children, one of the edges from each $v_\\ell$\n  to its premises, if it has any, and every other edge. What it keeps is a\n  \\emph{switching graph} of $G_\\ell$.\n\\item A \\emph{jump assignment} gives each erasing vertex $x$ a vertex\n  $\\mathrm{jump}(x) \\ne x$ of the level graph of its level. The structure\n  is \\emph{correct} when it has a jump assignment such that, at every level\n  $\\ell$, every switching graph of $G_\\ell$, with an edge from each erasing\n  vertex $x$ of level $\\ell$ to $\\mathrm{jump}(x)$, is a tree.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-632",
+   "kind": "theorem",
+   "name": "Theorem",
+   "number": "5.40",
+   "title": "Proofs with units and boxes",
+   "label": "thm:jumps",
+   "file": "sections/s5-proofs.tex",
+   "line": 1975,
+   "end_line": 1998,
+   "section": "5.5",
+   "section_title": "Units, boxes and jumps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2167,
+     "end_line": 2182
+    },
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2184,
+     "end_line": 2237
+    },
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2239,
+     "end_line": 2284
+    },
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2286,
+     "end_line": 2378
+    },
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2380,
+     "end_line": 2413
+    }
+   ],
+   "cites": [
+    "proofs:lem:polarised"
+   ],
+   "cites_sections": [
+    "sec:proofs"
+   ],
+   "cited_by": [
+    "cor:erased-results"
+   ],
+   "fingerprint": "0a88cf3978bf24e8",
+   "proof_fingerprint": "a787833d710674de",
+   "statement": "\\leavevmode\n\\begin{enumerate}\n\\item \\emph{MLL with units.} A linking of a sequent of MLL with units is\n  the linking of a proof exactly when it is correct: when some jumps, one\n  from each $\\unitm$, make every switching graph a tree. If the sequent is\n  $\\vdash \\Gamma^*, B$, for types $\\Gamma = A_1, \\dots, A_n$ and $B$ with\n  $\\unitp$, such a proof gives a term $x_1 : A_1, \\dots, x_n : A_n \\vdash t\n  : B$ whose series $\\lb t \\rb$ is the series of the linking.\n\\item \\emph{MELL with units.} A structure of a sequent of MELL with units\n  is the structure of a proof exactly when it is correct. If the sequent is\n  $\\vdash \\Gamma^*, C$, for types with $\\unitp$ and $!$, every sequent of\n  such a proof has exactly one output, so the proof is one of\n  intuitionistic MELL with units, and the jumps can be taken to be\n  outputs: vertices labelled by outputs.\n\\item \\emph{Which jumps.} Let a jump assignment send no vertex to a\n  $?$-vertex or a door. With these jumps, every switching graph at every\n  level is a tree exactly when the structure is that of a proof in which\n  each erasing vertex $x$ is added by one bottom rule or one weakening, is\n  merged with no other $?$-vertex by a contraction, and $\\mathrm{jump}(x)$\n  is a vertex of the premise of that rule, where it then has the level\n  $\\mathrm{top}$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
+   "id": "LOG-633",
+   "kind": "corollary",
+   "name": "Corollary",
+   "number": "5.41",
+   "title": "Jumps at erased results",
+   "label": "cor:erased-results",
+   "file": "sections/s5-proofs.tex",
+   "line": 2013,
+   "end_line": 2028,
+   "section": "5.5",
+   "section_title": "Units, boxes and jumps",
+   "status_class": "by hand",
+   "status": "by hand, proof in the paper",
+   "lean": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-proofs.tex",
+     "line": 2415,
+     "end_line": 2466
+    }
+   ],
+   "cites": [
+    "thm:jumps"
+   ],
+   "cites_sections": [],
+   "cited_by": [],
+   "fingerprint": "d6d70c8559eb98df",
+   "proof_fingerprint": "082e2a00eb51ac16",
+   "statement": "Let a sequent $\\vdash \\Gamma^*, C$ of types with $\\unitp$ and $!$ have a\nstructure. From each level graph:\n\\begin{itemize}\n\\item delete each erasing argument of a par cluster that has an argument\n  that is not erasing, and each par all of whose arguments below it are so\n  deleted;\n\\item delete each erased part whose highest vertex is a root;\n\\item replace each other erased part by one new vertex in the place of its\n  highest vertex.\n\\end{itemize}\nA par left with one child keeps its edge to it. The structure is correct\nexactly when\nthere is one jump from each new vertex to an output of its level such\nthat, at every level, every switching graph with these jumps is a tree.",
+   "checks": []
+  },
+  {
    "id": "LOG-057",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.38",
+   "number": "5.42",
    "title": "Cappings",
    "label": "lem:stars",
    "file": "sections/s5-proofs.tex",
-   "line": 1891,
-   "end_line": 1910,
-   "section": "5.5",
+   "line": 2156,
+   "end_line": 2175,
+   "section": "5.6",
    "section_title": "Linkings",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; also Lean, on the series at 1, Contraction.AtOne.Series.execution_add_caps, with every accepted interaction isomorphic to a capping, which has one automorphism, Contraction.AtOne.exists_instanceIso_capping and Contraction.AtOne.autCard_capping, and the last sentence, Contraction.AtOne.solvable_capping_of_var, Contraction.AtOne.mk_resolvent_capping_of_var and Contraction.AtOne.Series.execution_add_caps_of_var, at main 01d262a2",
@@ -5320,8 +5917,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 1920,
-     "end_line": 1938
+     "line": 2185,
+     "end_line": 2203
     }
    ],
    "cites": [
@@ -5382,13 +5979,13 @@
    "id": "LOG-058",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.39",
+   "number": "5.43",
    "title": "Lowering",
    "label": "proofs:prop:lowering",
    "file": "sections/s5-proofs.tex",
-   "line": 2127,
-   "end_line": 2132,
-   "section": "5.6",
+   "line": 2392,
+   "end_line": 2397,
+   "section": "5.7",
    "section_title": "Beyond linkings",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5396,8 +5993,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2135,
-     "end_line": 2143
+     "line": 2400,
+     "end_line": 2408
     }
    ],
    "cites": [
@@ -5418,13 +6015,13 @@
    "id": "LOG-059",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.40",
+   "number": "5.44",
    "title": "Block tests",
    "label": "lem:block-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 2215,
-   "end_line": 2225,
-   "section": "5.7",
+   "line": 2480,
+   "end_line": 2490,
+   "section": "5.8",
    "section_title": "Slack types",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5432,8 +6029,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2331,
-     "end_line": 2348
+     "line": 2641,
+     "end_line": 2658
     }
    ],
    "cites": [
@@ -5462,13 +6059,13 @@
    "id": "LOG-060",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.41",
+   "number": "5.45",
    "title": "Finitely many interpretations",
    "label": "rem:slack-closed",
    "file": "sections/s5-proofs.tex",
-   "line": 2300,
-   "end_line": 2307,
-   "section": "5.7",
+   "line": 2565,
+   "end_line": 2572,
+   "section": "5.8",
    "section_title": "Slack types",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5476,8 +6073,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2310,
-     "end_line": 2325
+     "line": 2575,
+     "end_line": 2590
     }
    ],
    "cites": [
@@ -5497,13 +6094,13 @@
    "id": "LOG-061",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.42",
+   "number": "5.46",
    "title": "Kinds and foci",
    "label": "rem:slack",
    "file": "sections/s5-proofs.tex",
-   "line": 2330,
-   "end_line": 2437,
-   "section": "5.7",
+   "line": 2595,
+   "end_line": 2702,
+   "section": "5.8",
    "section_title": "Slack types",
    "status_class": "cited",
    "status": "cited, Tan Thm 2.2.14; Schalk and Steele Thms 4.24 and 5.11; Haghverdi Thm 10.6.11; Loader Thm 10; Abramsky and Jagadeesan Thm 1; Blute and Scott Thm 10.3; Devarajan, Hughes, Plotkin and Pratt Thms 9.25, 10.8 and 10.9; Ragot, Seiller and Tortora de Falco Thm 88",
@@ -5543,13 +6140,13 @@
    "id": "LOG-062",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.43",
+   "number": "5.47",
    "title": "The wire at the foci",
    "label": "proofs:prop:wire",
    "file": "sections/s5-proofs.tex",
-   "line": 2458,
-   "end_line": 2481,
-   "section": "5.8",
+   "line": 2723,
+   "end_line": 2746,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5557,8 +6154,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2495,
-     "end_line": 2548
+     "line": 2805,
+     "end_line": 2858
     }
    ],
    "cites": [
@@ -5587,13 +6184,13 @@
    "id": "LOG-199",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.44",
+   "number": "5.48",
    "title": "Sums of wires at $\\Fpow$",
    "label": "proofs:cor:pow-closure",
    "file": "sections/s5-proofs.tex",
-   "line": 2499,
-   "end_line": 2504,
-   "section": "5.8",
+   "line": 2764,
+   "end_line": 2769,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5601,8 +6198,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2550,
-     "end_line": 2596
+     "line": 2860,
+     "end_line": 2906
     }
    ],
    "cites": [
@@ -5620,13 +6217,13 @@
    "id": "LOG-173",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.45",
+   "number": "5.49",
    "title": "Foci determined by a weight",
    "label": "proofs:thm:weight-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 2542,
-   "end_line": 2555,
-   "section": "5.8",
+   "line": 2807,
+   "end_line": 2820,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5634,8 +6231,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2598,
-     "end_line": 2720
+     "line": 2908,
+     "end_line": 3030
     }
    ],
    "cites": [
@@ -5654,13 +6251,13 @@
    "id": "LOG-189",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.46",
+   "number": "5.50",
    "title": "The wire at gapped foci",
    "label": "proofs:thm:wire-gapped",
    "file": "sections/s5-proofs.tex",
-   "line": 2583,
-   "end_line": 2592,
-   "section": "5.8",
+   "line": 2848,
+   "end_line": 2857,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5668,8 +6265,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3406,
-     "end_line": 3471
+     "line": 3717,
+     "end_line": 3782
     }
    ],
    "cites": [
@@ -5692,13 +6289,13 @@
    "id": "LOG-174",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.47",
+   "number": "5.51",
    "title": "An open wire without absorbed scalars",
    "label": "proofs:prop:open-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 2618,
-   "end_line": 2634,
-   "section": "5.8",
+   "line": 2883,
+   "end_line": 2899,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5706,8 +6303,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2722,
-     "end_line": 2786
+     "line": 3032,
+     "end_line": 3096
     }
    ],
    "cites": [
@@ -5728,13 +6325,13 @@
    "id": "LOG-063",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.48",
+   "number": "5.52",
    "title": "Star probes",
    "label": "proofs:lem:star-probes",
    "file": "sections/s5-proofs.tex",
-   "line": 2674,
-   "end_line": 2688,
-   "section": "5.8",
+   "line": 2939,
+   "end_line": 2953,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5742,8 +6339,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2691,
-     "end_line": 2702
+     "line": 2956,
+     "end_line": 2967
     }
    ],
    "cites": [
@@ -5762,13 +6359,13 @@
    "id": "LOG-064",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.49",
+   "number": "5.53",
    "title": "Predicates cut out by probes",
    "label": "proofs:lem:cut-out",
    "file": "sections/s5-proofs.tex",
-   "line": 2704,
-   "end_line": 2719,
-   "section": "5.8",
+   "line": 2969,
+   "end_line": 2984,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5776,8 +6373,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2788,
-     "end_line": 2901
+     "line": 3098,
+     "end_line": 3211
     }
    ],
    "cites": [
@@ -5801,13 +6398,13 @@
    "id": "LOG-610",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.50",
+   "number": "5.54",
    "title": "Block tests from leaf parts",
    "label": "lem:leaf-part-blocks",
    "file": "sections/s5-proofs.tex",
-   "line": 2770,
-   "end_line": 2789,
-   "section": "5.8",
+   "line": 3035,
+   "end_line": 3054,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; also Lean, (1) and (2), for tight types only, in the scope recorded for Lemma proofs:lem:rec-blocks: on the series at 1 in one set of symbols, not for the types of Prog, for formulas with distinct leaves, at any focus, for any record map and any leaf parts with (L1) and (L2), Contraction.AtOne.blockTests_mem_tests, Contraction.AtOne.execution_mem_block and Contraction.AtOne.execution_mem_tensor; no instance for slack or interval types (Lemmas lem:block-tests and lem:closed-block-tests) is stated, at main 01d262a2",
@@ -5831,8 +6428,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2903,
-     "end_line": 2965
+     "line": 3213,
+     "end_line": 3275
     }
    ],
    "cites": [
@@ -5856,13 +6453,13 @@
    "id": "LOG-065",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.51",
+   "number": "5.55",
    "title": "Block tests with closures",
    "label": "lem:closed-block-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 2806,
-   "end_line": 2825,
-   "section": "5.8",
+   "line": 3071,
+   "end_line": 3090,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5870,8 +6467,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2967,
-     "end_line": 2983
+     "line": 3277,
+     "end_line": 3293
     }
    ],
    "cites": [
@@ -5897,13 +6494,13 @@
    "id": "LOG-066",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.52",
+   "number": "5.56",
    "title": "The closed wire",
    "label": "thm:closed-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 2837,
-   "end_line": 2856,
-   "section": "5.8",
+   "line": 3102,
+   "end_line": 3121,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5911,13 +6508,13 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 2859,
-     "end_line": 2866
+     "line": 3124,
+     "end_line": 3131
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 2985,
-     "end_line": 3010
+     "line": 3295,
+     "end_line": 3320
     }
    ],
    "cites": [
@@ -5952,13 +6549,13 @@
    "id": "LOG-175",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.53",
+   "number": "5.57",
    "title": "Finite tests on one symbol",
    "label": "proofs:prop:one-symbol",
    "file": "sections/s5-proofs.tex",
-   "line": 2908,
-   "end_line": 2934,
-   "section": "5.8",
+   "line": 3173,
+   "end_line": 3199,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -5966,8 +6563,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3012,
-     "end_line": 3118
+     "line": 3322,
+     "end_line": 3428
     }
    ],
    "cites": [
@@ -5989,13 +6586,13 @@
    "id": "LOG-176",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.54",
+   "number": "5.58",
    "title": "Finite bases in the free interpretation",
    "label": "proofs:prop:free-bases",
    "file": "sections/s5-proofs.tex",
-   "line": 2978,
-   "end_line": 3002,
-   "section": "5.8",
+   "line": 3243,
+   "end_line": 3267,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6003,8 +6600,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3120,
-     "end_line": 3348
+     "line": 3430,
+     "end_line": 3659
     }
    ],
    "cites": [
@@ -6023,7 +6620,7 @@
     "proofs:rem:pow-bases"
    ],
    "fingerprint": "b480e0ab8762d909",
-   "proof_fingerprint": "b8fd7d90d94f7316",
+   "proof_fingerprint": "e31a33b53710ba37",
    "statement": "At $\\Fe$, interpret each atom $\\alpha$ by the \\intv\\ type $(\\{\\sy a\\},\n\\eqto{[\\sy a^+(y)]}, \\eqto{[\\sy a^-(y)]})$, and let a formula $F$ stand\nfor the type $(R_F, U_F, X_F)$.\n\\begin{enumerate}\n\\item $U_F$ is satisfied exactly by the mixtures over the net partitions\n  of $F$.\n\\item $U_F = \\cl(P_F)$, where $P_F$ is the finite set of the points\n  $p^=_\\pi$ and $p^{\\ne}_\\pi$ for the net partitions $\\pi$ of $F$. And $U_F\n  = \\pol(T_F)$ for the finite sets of tests given by $T_\\alpha :=\n  \\{x_1, x_2\\}$ of Proposition~\\ref{proofs:prop:one-symbol}, relabelled\n  (with the signs exchanged at a leaf $\\alpha^*$), and\n  \\begin{leftdisplay}\n  &T_{A \\tp C} := T_A \\cup T_C \\cup \\{y_S\\}, \\qquad T_{A \\tm C} := (T_A +\n    P_{C^*}) \\cup (P_{A^*} + T_C),\n  \\end{leftdisplay}\n  where $y_S$ is the sum of the block tests of one switching $S$ of $A\n  \\tp C$ in the free interpretation, the points of $A^*$ and of $C^*$ are\n  read as tests of $A$ and of $C$, and $T + P$ is the set of the sums $t +\n  p$.\n\\item Read as points of $F^*$, the tests that satisfy $X_F$ are those\n  that satisfy $U_{F^*}$. So $U_F$, $X_F$, $\\pol(X_F)$ and $\\pol(U_F)$\n  are finitely based and finitely generated.\n\\end{enumerate}",
    "checks": []
   },
@@ -6031,13 +6628,13 @@
    "id": "LOG-177",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.55",
+   "number": "5.59",
    "title": "Finite bases at $\\Fpow$",
    "label": "proofs:rem:pow-bases",
    "file": "sections/s5-proofs.tex",
-   "line": 3022,
-   "end_line": 3041,
-   "section": "5.8",
+   "line": 3287,
+   "end_line": 3306,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6057,13 +6654,13 @@
    "id": "LOG-067",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.56",
+   "number": "5.60",
    "title": "Series without plain terms",
    "label": "proofs:thm:plain-free",
    "file": "sections/s5-proofs.tex",
-   "line": 3054,
-   "end_line": 3062,
-   "section": "5.8",
+   "line": 3319,
+   "end_line": 3327,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6071,8 +6668,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3350,
-     "end_line": 3404
+     "line": 3661,
+     "end_line": 3715
     }
    ],
    "cites": [
@@ -6098,13 +6695,13 @@
    "id": "LOG-068",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.57",
+   "number": "5.61",
    "title": "Uniform points up to erasure",
    "label": "proofs:cor:erasure",
    "file": "sections/s5-proofs.tex",
-   "line": 3081,
-   "end_line": 3087,
-   "section": "5.8",
+   "line": 3346,
+   "end_line": 3352,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6112,8 +6709,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3090,
-     "end_line": 3097
+     "line": 3355,
+     "end_line": 3362
     }
    ],
    "cites": [
@@ -6133,13 +6730,13 @@
    "id": "LOG-069",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.58",
+   "number": "5.62",
    "title": "The wire at $\\foc_+$",
    "label": "proofs:prop:q-plus",
    "file": "sections/s5-proofs.tex",
-   "line": 3113,
-   "end_line": 3118,
-   "section": "5.8",
+   "line": 3378,
+   "end_line": 3383,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6147,8 +6744,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3473,
-     "end_line": 3548
+     "line": 3784,
+     "end_line": 3859
     }
    ],
    "cites": [
@@ -6173,13 +6770,13 @@
    "id": "LOG-178",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.59",
+   "number": "5.63",
    "title": "Tight types in the third class",
    "label": "proofs:cor:third-class",
    "file": "sections/s5-proofs.tex",
-   "line": 3138,
-   "end_line": 3154,
-   "section": "5.8",
+   "line": 3403,
+   "end_line": 3419,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6187,8 +6784,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3157,
-     "end_line": 3188
+     "line": 3422,
+     "end_line": 3453
     }
    ],
    "cites": [
@@ -6219,13 +6816,13 @@
    "id": "LOG-185",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.60",
+   "number": "5.64",
    "title": "The uniform points of $D^* \\tm D$",
    "label": "proofs:thm:d-uniform",
    "file": "sections/s5-proofs.tex",
-   "line": 3220,
-   "end_line": 3232,
-   "section": "5.8",
+   "line": 3485,
+   "end_line": 3497,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6233,8 +6830,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3550,
-     "end_line": 3573
+     "line": 3861,
+     "end_line": 3884
     }
    ],
    "cites": [
@@ -6258,13 +6855,13 @@
    "id": "LOG-180",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.61",
+   "number": "5.65",
    "title": "The identity alone",
    "label": "proofs:cor:identity-alone",
    "file": "sections/s5-proofs.tex",
-   "line": 3246,
-   "end_line": 3260,
-   "section": "5.8",
+   "line": 3511,
+   "end_line": 3525,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6272,8 +6869,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3263,
-     "end_line": 3290
+     "line": 3528,
+     "end_line": 3555
     }
    ],
    "cites": [
@@ -6293,13 +6890,13 @@
    "id": "LOG-186",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.62",
+   "number": "5.66",
    "title": "Foci of the family",
    "label": "proofs:rem:family-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 3297,
-   "end_line": 3326,
-   "section": "5.8",
+   "line": 3562,
+   "end_line": 3591,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6307,8 +6904,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3575,
-     "end_line": 3642
+     "line": 3886,
+     "end_line": 3953
     }
    ],
    "cites": [
@@ -6325,13 +6922,13 @@
    "id": "LOG-190",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.63",
+   "number": "5.67",
    "title": "Uniform scalars",
    "label": "proofs:thm:scalar-points",
    "file": "sections/s5-proofs.tex",
-   "line": 3344,
-   "end_line": 3379,
-   "section": "5.8",
+   "line": 3609,
+   "end_line": 3644,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6339,8 +6936,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3644,
-     "end_line": 3748
+     "line": 3955,
+     "end_line": 4059
     }
    ],
    "cites": [
@@ -6374,13 +6971,13 @@
    "id": "LOG-191",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.64",
+   "number": "5.68",
    "title": "Uniform scalars at two foci",
    "label": "proofs:prop:ge-sw",
    "file": "sections/s5-proofs.tex",
-   "line": 3405,
-   "end_line": 3419,
-   "section": "5.8",
+   "line": 3670,
+   "end_line": 3684,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6388,8 +6985,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3750,
-     "end_line": 3801
+     "line": 4061,
+     "end_line": 4112
     }
    ],
    "cites": [
@@ -6414,13 +7011,13 @@
    "id": "LOG-192",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.65",
+   "number": "5.69",
    "title": "A register design",
    "label": "proofs:prop:register-design",
    "file": "sections/s5-proofs.tex",
-   "line": 3450,
-   "end_line": 3457,
-   "section": "5.8",
+   "line": 3715,
+   "end_line": 3722,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6428,8 +7025,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3803,
-     "end_line": 3976
+     "line": 4114,
+     "end_line": 4287
     }
    ],
    "cites": [
@@ -6460,13 +7057,13 @@
    "id": "LOG-193",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.66",
+   "number": "5.70",
    "title": "Foci with a gain",
    "label": "proofs:thm:gain",
    "file": "sections/s5-proofs.tex",
-   "line": 3535,
-   "end_line": 3576,
-   "section": "5.8",
+   "line": 3800,
+   "end_line": 3841,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6474,8 +7071,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 3978,
-     "end_line": 4314
+     "line": 4289,
+     "end_line": 4625
     }
    ],
    "cites": [
@@ -6524,13 +7121,13 @@
    "id": "LOG-256",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.67",
+   "number": "5.71",
    "title": "Composites and renamings",
    "label": "proofs:lem:composites",
    "file": "sections/s5-proofs.tex",
-   "line": 3625,
-   "end_line": 3645,
-   "section": "5.8",
+   "line": 3890,
+   "end_line": 3910,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6538,8 +7135,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4316,
-     "end_line": 4369
+     "line": 4627,
+     "end_line": 4680
     }
    ],
    "cites": [
@@ -6558,13 +7155,13 @@
    "id": "LOG-257",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.68",
+   "number": "5.72",
    "title": "Powers",
    "label": "proofs:cor:powers",
    "file": "sections/s5-proofs.tex",
-   "line": 3648,
-   "end_line": 3654,
-   "section": "5.8",
+   "line": 3913,
+   "end_line": 3919,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6572,8 +7169,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 3657,
-     "end_line": 3662
+     "line": 3922,
+     "end_line": 3927
     }
    ],
    "cites": [
@@ -6592,13 +7189,13 @@
    "id": "LOG-200",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.69",
+   "number": "5.73",
    "title": "Five conditions",
    "label": "proofs:prop:five-conditions",
    "file": "sections/s5-proofs.tex",
-   "line": 3700,
-   "end_line": 3721,
-   "section": "5.8",
+   "line": 3965,
+   "end_line": 3986,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6606,8 +7203,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4371,
-     "end_line": 4586
+     "line": 4682,
+     "end_line": 4897
     }
    ],
    "cites": [
@@ -6639,13 +7236,13 @@
    "id": "LOG-233",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.70",
+   "number": "5.74",
    "title": "Diagonal classes",
    "label": "proofs:thm:diagonal-classes",
    "file": "sections/s5-proofs.tex",
-   "line": 3804,
-   "end_line": 3809,
-   "section": "5.8",
+   "line": 4069,
+   "end_line": 4074,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6653,8 +7250,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4588,
-     "end_line": 4774
+     "line": 4899,
+     "end_line": 5085
     }
    ],
    "cites": [
@@ -6679,13 +7276,13 @@
    "id": "LOG-234",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.71",
+   "number": "5.75",
    "title": "Wires on an outcome",
    "label": "proofs:lem:wires",
    "file": "sections/s5-proofs.tex",
-   "line": 3829,
-   "end_line": 3850,
-   "section": "5.8",
+   "line": 4094,
+   "end_line": 4115,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6693,8 +7290,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4776,
-     "end_line": 4821
+     "line": 5087,
+     "end_line": 5132
     }
    ],
    "cites": [],
@@ -6714,13 +7311,13 @@
    "id": "LOG-611",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.72",
+   "number": "5.76",
    "title": "Weights and registers at one-term foci",
    "label": "proofs:lem:one-term-registers",
    "file": "sections/s5-proofs.tex",
-   "line": 3871,
-   "end_line": 3918,
-   "section": "5.8",
+   "line": 4136,
+   "end_line": 4183,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6728,8 +7325,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4823,
-     "end_line": 4974
+     "line": 5134,
+     "end_line": 5285
     }
    ],
    "cites": [
@@ -6760,13 +7357,13 @@
    "id": "LOG-258",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.73",
+   "number": "5.77",
    "title": "One-term foci with a gap",
    "label": "proofs:thm:one-term-gap",
    "file": "sections/s5-proofs.tex",
-   "line": 3933,
-   "end_line": 3947,
-   "section": "5.8",
+   "line": 4198,
+   "end_line": 4212,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6774,8 +7371,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 4976,
-     "end_line": 5039
+     "line": 5287,
+     "end_line": 5350
     }
    ],
    "cites": [
@@ -6802,13 +7399,13 @@
    "id": "LOG-235",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.74",
+   "number": "5.78",
    "title": "The uniform points at $\\foc_{N, h}$",
    "label": "proofs:cor:one-term",
    "file": "sections/s5-proofs.tex",
-   "line": 3950,
-   "end_line": 3964,
-   "section": "5.8",
+   "line": 4215,
+   "end_line": 4229,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6816,8 +7413,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5041,
-     "end_line": 5051
+     "line": 5352,
+     "end_line": 5362
     }
    ],
    "cites": [
@@ -6834,13 +7431,13 @@
    "id": "LOG-323",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.75",
+   "number": "5.79",
    "title": "Anchored one-term foci",
    "label": "proofs:thm:one-term-anchor",
    "file": "sections/s5-proofs.tex",
-   "line": 3997,
-   "end_line": 4003,
-   "section": "5.8",
+   "line": 4262,
+   "end_line": 4268,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6848,8 +7445,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5053,
-     "end_line": 5130
+     "line": 5364,
+     "end_line": 5441
     }
    ],
    "cites": [
@@ -6872,13 +7469,13 @@
    "id": "LOG-324",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.76",
+   "number": "5.80",
    "title": "Foci with a gap or an anchor",
    "label": "proofs:cor:gap-or-anchor",
    "file": "sections/s5-proofs.tex",
-   "line": 4006,
-   "end_line": 4013,
-   "section": "5.8",
+   "line": 4271,
+   "end_line": 4278,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6886,8 +7483,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5132,
-     "end_line": 5138
+     "line": 5443,
+     "end_line": 5449
     }
    ],
    "cites": [
@@ -6905,13 +7502,13 @@
    "id": "LOG-236",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.77",
+   "number": "5.81",
    "title": "One-term foci",
    "label": "proofs:rem:one-term-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 4035,
-   "end_line": 4062,
-   "section": "5.8",
+   "line": 4300,
+   "end_line": 4327,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6919,8 +7516,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5140,
-     "end_line": 5203
+     "line": 5451,
+     "end_line": 5514
     }
    ],
    "cites": [
@@ -6940,13 +7537,13 @@
    "id": "LOG-327",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.78",
+   "number": "5.82",
    "title": "Products at one-term foci",
    "label": "proofs:prop:one-term-products",
    "file": "sections/s5-proofs.tex",
-   "line": 4087,
-   "end_line": 4105,
-   "section": "5.8",
+   "line": 4352,
+   "end_line": 4370,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6954,8 +7551,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5205,
-     "end_line": 5231
+     "line": 5516,
+     "end_line": 5542
     }
    ],
    "cites": [
@@ -6976,13 +7573,13 @@
    "id": "LOG-328",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.79",
+   "number": "5.83",
    "title": "Small products",
    "label": "proofs:prop:one-term-sufficient",
    "file": "sections/s5-proofs.tex",
-   "line": 4116,
-   "end_line": 4128,
-   "section": "5.8",
+   "line": 4381,
+   "end_line": 4393,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -6990,8 +7587,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5233,
-     "end_line": 5247
+     "line": 5544,
+     "end_line": 5558
     }
    ],
    "cites": [
@@ -7010,13 +7607,13 @@
    "id": "LOG-329",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.80",
+   "number": "5.84",
    "title": "The focus $\\foc_{\\mathrm{hb}}$",
    "label": "proofs:prop:focus-hb",
    "file": "sections/s5-proofs.tex",
-   "line": 4145,
-   "end_line": 4169,
-   "section": "5.8",
+   "line": 4410,
+   "end_line": 4434,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7024,8 +7621,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5249,
-     "end_line": 5398
+     "line": 5560,
+     "end_line": 5709
     }
    ],
    "cites": [
@@ -7051,13 +7648,13 @@
    "id": "LOG-237",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.81",
+   "number": "5.85",
    "title": "Symmetries",
    "label": "proofs:lem:symmetries",
    "file": "sections/s5-proofs.tex",
-   "line": 4205,
-   "end_line": 4211,
-   "section": "5.8",
+   "line": 4470,
+   "end_line": 4476,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7065,8 +7662,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5400,
-     "end_line": 5450
+     "line": 5711,
+     "end_line": 5761
     }
    ],
    "cites": [
@@ -7092,13 +7689,13 @@
    "id": "LOG-238",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.82",
+   "number": "5.86",
    "title": "Leaves without wires",
    "label": "proofs:lem:leaves-without-wires",
    "file": "sections/s5-proofs.tex",
-   "line": 4221,
-   "end_line": 4235,
-   "section": "5.8",
+   "line": 4486,
+   "end_line": 4500,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7106,8 +7703,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5452,
-     "end_line": 5490
+     "line": 5763,
+     "end_line": 5801
     }
    ],
    "cites": [
@@ -7131,13 +7728,13 @@
    "id": "LOG-239",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.83",
+   "number": "5.87",
    "title": "Wires at every leaf",
    "label": "proofs:cor:wires-every-leaf",
    "file": "sections/s5-proofs.tex",
-   "line": 4238,
-   "end_line": 4242,
-   "section": "5.8",
+   "line": 4503,
+   "end_line": 4507,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7145,8 +7742,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5492,
-     "end_line": 5507
+     "line": 5803,
+     "end_line": 5818
     }
    ],
    "cites": [
@@ -7164,13 +7761,13 @@
    "id": "LOG-240",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.84",
+   "number": "5.88",
    "title": "Ground designs",
    "label": "proofs:cor:ground-designs",
    "file": "sections/s5-proofs.tex",
-   "line": 4252,
-   "end_line": 4260,
-   "section": "5.8",
+   "line": 4517,
+   "end_line": 4525,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7178,8 +7775,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5492,
-     "end_line": 5507
+     "line": 5803,
+     "end_line": 5818
     }
    ],
    "cites": [
@@ -7202,13 +7799,13 @@
    "id": "LOG-241",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.85",
+   "number": "5.89",
    "title": "Scale factors give uniform points",
    "label": "proofs:prop:scale-points",
    "file": "sections/s5-proofs.tex",
-   "line": 4275,
-   "end_line": 4285,
-   "section": "5.8",
+   "line": 4540,
+   "end_line": 4550,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7216,8 +7813,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5509,
-     "end_line": 5569
+     "line": 5820,
+     "end_line": 5880
     }
    ],
    "cites": [
@@ -7239,13 +7836,13 @@
    "id": "LOG-242",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.86",
+   "number": "5.90",
    "title": "A counting focus",
    "label": "proofs:rem:counting-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 4307,
-   "end_line": 4319,
-   "section": "5.8",
+   "line": 4572,
+   "end_line": 4584,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7253,8 +7850,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5571,
-     "end_line": 5611
+     "line": 5882,
+     "end_line": 5922
     }
    ],
    "cites": [
@@ -7275,13 +7872,13 @@
    "id": "LOG-259",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.87",
+   "number": "5.91",
    "title": "A levelled register",
    "label": "proofs:lem:levelled-register",
    "file": "sections/s5-proofs.tex",
-   "line": 4336,
-   "end_line": 4346,
-   "section": "5.8",
+   "line": 4601,
+   "end_line": 4611,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7289,8 +7886,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5613,
-     "end_line": 5683
+     "line": 5924,
+     "end_line": 5994
     }
    ],
    "cites": [
@@ -7315,13 +7912,13 @@
    "id": "LOG-320",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.88",
+   "number": "5.92",
    "title": "No levelled scale factor",
    "label": "proofs:cor:levelled-scale",
    "file": "sections/s5-proofs.tex",
-   "line": 4349,
-   "end_line": 4355,
-   "section": "5.8",
+   "line": 4614,
+   "end_line": 4620,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7329,8 +7926,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 4358,
-     "end_line": 4370
+     "line": 4623,
+     "end_line": 4635
     }
    ],
    "cites": [
@@ -7353,13 +7950,13 @@
    "id": "LOG-326",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.89",
+   "number": "5.93",
    "title": "The condition on $\\zs$",
    "label": "proofs:rem:levelled-zs",
    "file": "sections/s5-proofs.tex",
-   "line": 4381,
-   "end_line": 4389,
-   "section": "5.8",
+   "line": 4646,
+   "end_line": 4654,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7367,8 +7964,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5685,
-     "end_line": 5708
+     "line": 5996,
+     "end_line": 6019
     }
    ],
    "cites": [
@@ -7388,13 +7985,13 @@
    "id": "LOG-321",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.90",
+   "number": "5.94",
    "title": "Levelled gaps",
    "label": "proofs:prop:levelled-gap",
    "file": "sections/s5-proofs.tex",
-   "line": 4394,
-   "end_line": 4400,
-   "section": "5.8",
+   "line": 4659,
+   "end_line": 4665,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7402,8 +7999,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5710,
-     "end_line": 5745
+     "line": 6021,
+     "end_line": 6056
     }
    ],
    "cites": [
@@ -7425,13 +8022,13 @@
    "id": "LOG-322",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.91",
+   "number": "5.95",
    "title": "A focus decided along $\\emptyconf$",
    "label": "proofs:thm:focus-lv",
    "file": "sections/s5-proofs.tex",
-   "line": 4421,
-   "end_line": 4434,
-   "section": "5.8",
+   "line": 4686,
+   "end_line": 4699,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7439,8 +8036,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5747,
-     "end_line": 5822
+     "line": 6058,
+     "end_line": 6133
     }
    ],
    "cites": [
@@ -7464,13 +8061,13 @@
    "id": "LOG-325",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.92",
+   "number": "5.96",
    "title": "A focus with levelled scale factors",
    "label": "proofs:prop:levelled-undecided",
    "file": "sections/s5-proofs.tex",
-   "line": 4450,
-   "end_line": 4458,
-   "section": "5.8",
+   "line": 4715,
+   "end_line": 4723,
+   "section": "5.9",
    "section_title": "The closed wire",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7478,8 +8075,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5824,
-     "end_line": 5888
+     "line": 6135,
+     "end_line": 6199
     }
    ],
    "cites": [
@@ -7499,13 +8096,13 @@
    "id": "LOG-197",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.93",
+   "number": "5.97",
    "title": "Registers",
    "label": "proofs:lem:registers",
    "file": "sections/s5-proofs.tex",
-   "line": 4648,
-   "end_line": 4664,
-   "section": "5.9",
+   "line": 4913,
+   "end_line": 4929,
+   "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7513,8 +8110,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 5902,
-     "end_line": 6303
+     "line": 6213,
+     "end_line": 6614
     }
    ],
    "cites": [
@@ -7536,13 +8133,13 @@
    "id": "LOG-252",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.94",
+   "number": "5.98",
    "title": "Fixed locks",
    "label": "proofs:rem:fixed-locks",
    "file": "sections/s5-proofs.tex",
-   "line": 4701,
-   "end_line": 4724,
-   "section": "5.9",
+   "line": 4966,
+   "end_line": 4989,
+   "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7550,8 +8147,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6305,
-     "end_line": 6366
+     "line": 6616,
+     "end_line": 6677
     }
    ],
    "cites": [],
@@ -7566,13 +8163,13 @@
    "id": "LOG-196",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.95",
+   "number": "5.99",
    "title": "Shapes",
    "label": "proofs:lem:shape",
    "file": "sections/s5-proofs.tex",
-   "line": 4733,
-   "end_line": 4749,
-   "section": "5.9",
+   "line": 4998,
+   "end_line": 5014,
+   "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; the trap of the proof of case (1), for any shift system, read in one set of symbols over every model of the rules Contraction.UniformPoints.OneSetExecution, with the step at each n_i taken as a hypothesis on the tests delta^i (Contraction.UniformPoints.Trap.MeetsSafePoints), is Lean: Contraction.UniformPoints.Trap.shiftable_test; so is Step 0 at a par and at a tensor, Contraction.UniformPoints.Shiftable.par and Contraction.UniformPoints.Shiftable.tensor, and so are the facts on K_Theta that its three cases use: over every model of the rules, for a shift set read on its scalars, Contraction.UniformPoints.IsShiftSet.acceptedWith_subset and Contraction.UniformPoints.ShiftSystem.ofStacksOn, and on the series at 1 in one set of symbols Contraction.AtOne.exists_shiftSystem_of_stacksOn, in cases (1) and (3), and Contraction.AtOne.acceptedWith_addsAlong and Contraction.AtOne.shiftSystemOfAddsAlong, in case (2)",
@@ -7631,8 +8228,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6368,
-     "end_line": 6676
+     "line": 6679,
+     "end_line": 6987
     }
    ],
    "cites": [
@@ -7663,13 +8260,13 @@
    "id": "LOG-194",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.96",
+   "number": "5.100",
    "title": "Every formula",
    "label": "proofs:thm:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 4796,
-   "end_line": 4819,
-   "section": "5.9",
+   "line": 5061,
+   "end_line": 5084,
+   "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "partly Lean",
    "status": "partly Lean: the abstract theorem behind it, for tight types read in one set of symbols over every model of the rules Contraction.UniformPoints.OneSetExecution, in place of Prog, at every focus, for formulas with distinct leaves and a class of interpretations in which the tests of a leaf alpha* are points of alpha (Contraction.UniformPoints.Interpretation.Snake), with the properties of the foci replaced by hypotheses: a shift system (Contraction.UniformPoints.ShiftSystem), the shape, trap and register hypotheses (Contraction.UniformPoints.HasShapes, Contraction.UniformPoints.HasTraps and Contraction.UniformPoints.HasRegisters) and, in place of the third class, no absorbed scalar but zero: (1) Contraction.UniformPoints.linkSeries_add_mem_uniformPoints_iff, (2), with absorbing read as absorbing a scalar other than zero, Contraction.UniformPoints.exists_absorbs_ne_zero, and (3) Contraction.UniformPoints.exists_isMixNet_of_mem_uniformPoints and Contraction.UniformPoints.uniformPoints_eq; the trap of the proof of Lemma proofs:lem:shape (LOG-196), for any shift system, Contraction.UniformPoints.Trap.shiftable_test, on the facts (i) to (iii) of the proof of Theorem thm:later (LOG-052), TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles, TranscendentalSyntax.ProofNets.CycleData.not_splits_par, TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits, TranscendentalSyntax.ProofNets.CycleData.eq_of_splits, TranscendentalSyntax.ProofNets.CycleData.straddles_union_left and TranscendentalSyntax.ProofNets.CycleData.straddles_union_right; the count of mix rules, TranscendentalSyntax.ProofNets.CountedProofLinking.card_eq, and that every proof of a mix net that is not a proof net uses the mix rule, TranscendentalSyntax.ProofNets.IsMixNet.pos_of_countedProofLinking. The series at 1 in one set of symbols are a model of the rules, Contraction.AtOne.instOneSetExecution, and on them, at the foci of part (3), (H1) holds, Contraction.AtOne.exists_shiftSystem_of_stacksOn in cases (1) and (3) of Lemma proofs:lem:shape (LOG-196) and Contraction.AtOne.shiftSystemOfAddsAlong in case (2), and the third class is (H5), Contraction.AtOne.thirdClass_iff, with Contraction.AtOne.exists_le_of_shiftSet and Contraction.AtOne.AddsAlong.exists_le; so the second clause of (3) follows there from the shape, trap and register hypotheses, Contraction.AtOne.uniformPoints_eq_of_stacksOn and Contraction.AtOne.uniformPoints_eq_of_addsAlong. The interpretations of the model are not yet related to the tight types of Prog, the shape, trap and register hypotheses are not proved at the foci of the theorem (Lemmas proofs:lem:registers (LOG-197) and proofs:lem:shape (LOG-196) are by hand), and part (4) is not covered",
@@ -7813,8 +8410,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6678,
-     "end_line": 6721
+     "line": 6989,
+     "end_line": 7032
     }
    ],
    "cites": [
@@ -7843,13 +8440,13 @@
    "id": "LOG-195",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.97",
+   "number": "5.101",
    "title": "Integral foci and other examples",
    "label": "proofs:cor:every-formula",
    "file": "sections/s5-proofs.tex",
-   "line": 4870,
-   "end_line": 4902,
-   "section": "5.9",
+   "line": 5135,
+   "end_line": 5167,
+   "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7857,8 +8454,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6723,
-     "end_line": 6811
+     "line": 7034,
+     "end_line": 7122
     }
    ],
    "cites": [
@@ -7880,13 +8477,13 @@
    "id": "LOG-198",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.98",
+   "number": "5.102",
    "title": "Foci that stack on a gapped shift set",
    "label": "proofs:rem:tame-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 4928,
-   "end_line": 4948,
-   "section": "5.9",
+   "line": 5193,
+   "end_line": 5213,
+   "section": "5.10",
    "section_title": "Every formula in the third class",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7894,8 +8491,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6813,
-     "end_line": 6845
+     "line": 7124,
+     "end_line": 7156
     }
    ],
    "cites": [
@@ -7912,13 +8509,13 @@
    "id": "LOG-243",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.99",
+   "number": "5.103",
    "title": "Shapes at $\\foc_{[1, \\infty)}$",
    "label": "proofs:lem:half-line-shape",
    "file": "sections/s5-proofs.tex",
-   "line": 4985,
-   "end_line": 4994,
-   "section": "5.10",
+   "line": 5250,
+   "end_line": 5259,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7926,8 +8523,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6870,
-     "end_line": 6943
+     "line": 7181,
+     "end_line": 7254
     }
    ],
    "cites": [
@@ -7951,13 +8548,13 @@
    "id": "LOG-244",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.100",
+   "number": "5.104",
    "title": "Proof nets at $\\foc_{[1, \\infty)}$",
    "label": "proofs:thm:half-line",
    "file": "sections/s5-proofs.tex",
-   "line": 5013,
-   "end_line": 5020,
-   "section": "5.10",
+   "line": 5278,
+   "end_line": 5285,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -7965,8 +8562,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6945,
-     "end_line": 7012
+     "line": 7256,
+     "end_line": 7323
     }
    ],
    "cites": [
@@ -7989,13 +8586,13 @@
    "id": "LOG-245",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.101",
+   "number": "5.105",
    "title": "Walk bound",
    "label": "proofs:lem:walk-bound",
    "file": "sections/s5-proofs.tex",
-   "line": 5054,
-   "end_line": 5064,
-   "section": "5.10",
+   "line": 5319,
+   "end_line": 5329,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8003,8 +8600,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7014,
-     "end_line": 7051
+     "line": 7325,
+     "end_line": 7362
     }
    ],
    "cites": [
@@ -8024,13 +8621,13 @@
    "id": "LOG-246",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.102",
+   "number": "5.106",
    "title": "The shape is not enough",
    "label": "proofs:rem:walk-witness",
    "file": "sections/s5-proofs.tex",
-   "line": 5076,
-   "end_line": 5088,
-   "section": "5.10",
+   "line": 5341,
+   "end_line": 5353,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8038,8 +8635,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7053,
-     "end_line": 7099
+     "line": 7364,
+     "end_line": 7410
     }
    ],
    "cites": [
@@ -8059,13 +8656,13 @@
    "id": "LOG-247",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.103",
+   "number": "5.107",
    "title": "Linkable leaves",
    "label": "proofs:thm:linkable",
    "file": "sections/s5-proofs.tex",
-   "line": 5103,
-   "end_line": 5113,
-   "section": "5.10",
+   "line": 5368,
+   "end_line": 5378,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8073,8 +8670,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7109,
-     "end_line": 7140
+     "line": 7420,
+     "end_line": 7451
     }
    ],
    "cites": [
@@ -8097,13 +8694,13 @@
    "id": "LOG-248",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.104",
+   "number": "5.108",
    "title": "Budgets",
    "label": "proofs:lem:budgets",
    "file": "sections/s5-proofs.tex",
-   "line": 5135,
-   "end_line": 5147,
-   "section": "5.10",
+   "line": 5400,
+   "end_line": 5412,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8111,8 +8708,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7142,
-     "end_line": 7173
+     "line": 7453,
+     "end_line": 7484
     }
    ],
    "cites": [
@@ -8132,13 +8729,13 @@
    "id": "LOG-249",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.105",
+   "number": "5.109",
    "title": "True sets of leaves",
    "label": "proofs:cor:true-sets",
    "file": "sections/s5-proofs.tex",
-   "line": 5150,
-   "end_line": 5156,
-   "section": "5.10",
+   "line": 5415,
+   "end_line": 5421,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8146,8 +8743,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7175,
-     "end_line": 7189
+     "line": 7486,
+     "end_line": 7500
     }
    ],
    "cites": [
@@ -8168,13 +8765,13 @@
    "id": "LOG-250",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.106",
+   "number": "5.110",
    "title": "Kill tests",
    "label": "proofs:lem:kill",
    "file": "sections/s5-proofs.tex",
-   "line": 5174,
-   "end_line": 5188,
-   "section": "5.10",
+   "line": 5439,
+   "end_line": 5453,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8182,8 +8779,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7191,
-     "end_line": 7238
+     "line": 7502,
+     "end_line": 7549
     }
    ],
    "cites": [
@@ -8203,13 +8800,13 @@
    "id": "LOG-251",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.107",
+   "number": "5.111",
    "title": "$D^* \\tm D$ again",
    "label": "proofs:rem:d-half-line",
    "file": "sections/s5-proofs.tex",
-   "line": 5197,
-   "end_line": 5212,
-   "section": "5.10",
+   "line": 5462,
+   "end_line": 5477,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8232,13 +8829,13 @@
    "id": "LOG-253",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.108",
+   "number": "5.112",
    "title": "A formula with eight leaves",
    "label": "proofs:thm:frontier",
    "file": "sections/s5-proofs.tex",
-   "line": 5235,
-   "end_line": 5249,
-   "section": "5.10",
+   "line": 5500,
+   "end_line": 5514,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8246,8 +8843,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7251,
-     "end_line": 7305
+     "line": 7562,
+     "end_line": 7616
     }
    ],
    "cites": [
@@ -8264,13 +8861,13 @@
    "id": "LOG-254",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.109",
+   "number": "5.113",
    "title": "Answers with yes",
    "label": "proofs:lem:positive-answers",
    "file": "sections/s5-proofs.tex",
-   "line": 5262,
-   "end_line": 5275,
-   "section": "5.10",
+   "line": 5527,
+   "end_line": 5540,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8278,8 +8875,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7307,
-     "end_line": 7341
+     "line": 7618,
+     "end_line": 7652
     }
    ],
    "cites": [],
@@ -8294,13 +8891,13 @@
    "id": "LOG-255",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.110",
+   "number": "5.114",
    "title": "Three types that answer no",
    "label": "proofs:rem:answer-no",
    "file": "sections/s5-proofs.tex",
-   "line": 5281,
-   "end_line": 5290,
-   "section": "5.10",
+   "line": 5546,
+   "end_line": 5555,
+   "section": "5.11",
    "section_title": "A focus with a half-line of weights",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8308,8 +8905,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7343,
-     "end_line": 7397
+     "line": 7654,
+     "end_line": 7708
     }
    ],
    "cites": [
@@ -8328,13 +8925,13 @@
    "id": "LOG-070",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.111",
+   "number": "5.115",
    "title": "Factorisation of proof tests",
    "label": "proofs:thm:factorisation",
    "file": "sections/s5-proofs.tex",
-   "line": 5357,
-   "end_line": 5367,
-   "section": "5.11",
+   "line": 5622,
+   "end_line": 5632,
+   "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8342,8 +8939,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7401,
-     "end_line": 7443
+     "line": 7712,
+     "end_line": 7754
     }
    ],
    "cites": [
@@ -8365,13 +8962,13 @@
    "id": "LOG-071",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.112",
+   "number": "5.116",
    "title": null,
    "label": "lem:caps",
    "file": "sections/s5-proofs.tex",
-   "line": 5402,
-   "end_line": 5416,
-   "section": "5.11",
+   "line": 5667,
+   "end_line": 5681,
+   "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8379,8 +8976,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7445,
-     "end_line": 7466
+     "line": 7756,
+     "end_line": 7777
     }
    ],
    "cites": [
@@ -8400,13 +8997,13 @@
    "id": "LOG-072",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.113",
+   "number": "5.117",
    "title": null,
    "label": "lem:switching-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 5437,
-   "end_line": 5444,
-   "section": "5.11",
+   "line": 5702,
+   "end_line": 5709,
+   "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8414,8 +9011,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7468,
-     "end_line": 7486
+     "line": 7779,
+     "end_line": 7797
     }
    ],
    "cites": [
@@ -8437,13 +9034,13 @@
    "id": "LOG-073",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.114",
+   "number": "5.118",
    "title": "Finite tests for proof nets",
    "label": "prop:finite-tests",
    "file": "sections/s5-proofs.tex",
-   "line": 5452,
-   "end_line": 5459,
-   "section": "5.11",
+   "line": 5717,
+   "end_line": 5724,
+   "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8451,8 +9048,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7488,
-     "end_line": 7540
+     "line": 7799,
+     "end_line": 7851
     }
    ],
    "cites": [
@@ -8473,13 +9070,13 @@
    "id": "LOG-074",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.115",
+   "number": "5.119",
    "title": "Finite tests at $\\Fe$",
    "label": "cor:exact-focus",
    "file": "sections/s5-proofs.tex",
-   "line": 5546,
-   "end_line": 5558,
-   "section": "5.11",
+   "line": 5811,
+   "end_line": 5823,
+   "section": "5.12",
    "section_title": "Finitely many tests",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8487,8 +9084,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7680,
-     "end_line": 7702
+     "line": 7991,
+     "end_line": 8013
     }
    ],
    "cites": [
@@ -8508,13 +9105,13 @@
    "id": "LOG-145",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.116",
+   "number": "5.120",
    "title": "The wire at $\\Frec$",
    "label": "proofs:thm:rec-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 5621,
-   "end_line": 5624,
-   "section": "5.12",
+   "line": 5886,
+   "end_line": 5889,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8522,8 +9119,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7749,
-     "end_line": 7769
+     "line": 8060,
+     "end_line": 8080
     }
    ],
    "cites": [
@@ -8543,13 +9140,13 @@
    "id": "LOG-159",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.117",
+   "number": "5.121",
    "title": "Several wires",
    "label": "proofs:cor:rec-wires",
    "file": "sections/s5-proofs.tex",
-   "line": 5640,
-   "end_line": 5644,
-   "section": "5.12",
+   "line": 5905,
+   "end_line": 5909,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8557,8 +9154,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7771,
-     "end_line": 7780
+     "line": 8082,
+     "end_line": 8091
     }
    ],
    "cites": [
@@ -8577,13 +9174,13 @@
    "id": "LOG-167",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.118",
+   "number": "5.122",
    "title": "Reweighted proof nets",
    "label": "proofs:lem:rec-reweight",
    "file": "sections/s5-proofs.tex",
-   "line": 5670,
-   "end_line": 5681,
-   "section": "5.12",
+   "line": 5935,
+   "end_line": 5946,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8591,8 +9188,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7782,
-     "end_line": 7823
+     "line": 8093,
+     "end_line": 8134
     }
    ],
    "cites": [
@@ -8615,13 +9212,13 @@
    "id": "LOG-146",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.119",
+   "number": "5.123",
    "title": "The wire among genuine series",
    "label": "proofs:prop:genuine-wire",
    "file": "sections/s5-proofs.tex",
-   "line": 5695,
-   "end_line": 5709,
-   "section": "5.12",
+   "line": 5960,
+   "end_line": 5974,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8629,8 +9226,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7825,
-     "end_line": 7870
+     "line": 8136,
+     "end_line": 8181
     }
    ],
    "cites": [
@@ -8649,13 +9246,13 @@
    "id": "LOG-147",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.120",
+   "number": "5.124",
    "title": "Proofs at $\\Frec$",
    "label": "proofs:cor:rec",
    "file": "sections/s5-proofs.tex",
-   "line": 5729,
-   "end_line": 5739,
-   "section": "5.12",
+   "line": 5994,
+   "end_line": 6004,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8663,8 +9260,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 5742,
-     "end_line": 5749
+     "line": 6007,
+     "end_line": 6014
     }
    ],
    "cites": [
@@ -8683,13 +9280,13 @@
    "id": "LOG-152",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.121",
+   "number": "5.125",
    "title": "Records count instances",
    "label": "proofs:lem:rec-count",
    "file": "sections/s5-proofs.tex",
-   "line": 5821,
-   "end_line": 5849,
-   "section": "5.12",
+   "line": 6086,
+   "end_line": 6114,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; also Lean, at the record focus on the series at 1, (1) and (2), Contraction.AtOne.recordsCount, and (3) for shapes with any number of literals, Contraction.AtOne.atomTest_of_shape, with each accepted interaction a tree, Contraction.AtOne.isTree_of_shapeCount, in which each clause of the test has one literal, Contraction.AtOne.length_literalsOn_eq_one; that it is a capping is not stated, at main 01d262a2",
@@ -8718,8 +9315,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7949,
-     "end_line": 8002
+     "line": 8260,
+     "end_line": 8313
     }
    ],
    "cites": [],
@@ -8740,13 +9337,13 @@
    "id": "LOG-148",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.122",
+   "number": "5.126",
    "title": "A lossy atom at $\\Frec$",
    "label": "proofs:prop:rec-atom",
    "file": "sections/s5-proofs.tex",
-   "line": 5866,
-   "end_line": 5882,
-   "section": "5.12",
+   "line": 6131,
+   "end_line": 6147,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8754,8 +9351,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7872,
-     "end_line": 7947
+     "line": 8183,
+     "end_line": 8258
     }
    ],
    "cites": [
@@ -8783,13 +9380,13 @@
    "id": "LOG-153",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.123",
+   "number": "5.127",
    "title": "Recorded block tests",
    "label": "proofs:lem:rec-blocks",
    "file": "sections/s5-proofs.tex",
-   "line": 5931,
-   "end_line": 5943,
-   "section": "5.12",
+   "line": 6196,
+   "end_line": 6208,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; also Lean, (1) and (2), on the series at 1 in one set of symbols, for formulas with distinct leaves, at any focus and for any leaf parts with (L1) and (L2) for the record map rec, Contraction.AtOne.blockTests_mem_tests, Contraction.AtOne.execution_mem_block and Contraction.AtOne.execution_mem_tensor, and at the record focus with the leaf parts of the paper, Contraction.AtOne.recordedBlockTests_mem_tests and Contraction.AtOne.recordedBlockTests_execution_mem; the last paragraph, for any tests of the tensors, is not stated, at main 01d262a2",
@@ -8823,8 +9420,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8004,
-     "end_line": 8070
+     "line": 8315,
+     "end_line": 8381
     }
    ],
    "cites": [
@@ -8851,13 +9448,13 @@
    "id": "LOG-154",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.124",
+   "number": "5.128",
    "title": "\\Tgt\\ types at $\\Frec$",
    "label": "proofs:thm:rec-tight",
    "file": "sections/s5-proofs.tex",
-   "line": 5964,
-   "end_line": 5967,
-   "section": "5.12",
+   "line": 6229,
+   "end_line": 6232,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; also Lean, both directions, at the record focus on the series at 1: for formulas with distinct leaves, Contraction.AtOne.uniformPoints_tight_eq; for sequents with distinct leaves, each read as the par of its formulas in any order, Contraction.AtOne.uniformPoints_tight_eq_sequent and Contraction.AtOne.uniformPoints_tight_sequentPar_perm; sequentialization, which the proof takes from the literature, is TranscendentalSyntax.ProofNets.IsProofNet.proofLinking, at main f3ba9872",
@@ -8886,8 +9483,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8072,
-     "end_line": 8279
+     "line": 8383,
+     "end_line": 8590
     }
    ],
    "cites": [
@@ -8920,13 +9517,13 @@
    "id": "LOG-155",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.125",
+   "number": "5.129",
    "title": "Two interpretations",
    "label": "proofs:cor:rec-count",
    "file": "sections/s5-proofs.tex",
-   "line": 6009,
-   "end_line": 6017,
-   "section": "5.12",
+   "line": 6274,
+   "end_line": 6282,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper; also Lean, on the series at 1: the first sentence, both directions, at the record focus, for formulas with distinct leaves, and for any ground marks other than c_0 that tell the atoms apart and any ground b other than c_0 and the marks, as the paper's d_m and b are, Contraction.AtOne.mem_points_twoInterpretations_iff; the last sentence, at every focus, Contraction.AtOne.not_forall_characterisesProofs, at main f3ba9872",
@@ -8945,8 +9542,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 6026,
-     "end_line": 6033
+     "line": 6291,
+     "end_line": 6298
     }
    ],
    "cites": [
@@ -8969,13 +9566,13 @@
    "id": "LOG-149",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.126",
+   "number": "5.130",
    "title": "Two formulas at $\\Frec$",
    "label": "proofs:thm:rec-d",
    "file": "sections/s5-proofs.tex",
-   "line": 6046,
-   "end_line": 6049,
-   "section": "5.12",
+   "line": 6311,
+   "end_line": 6314,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -8983,8 +9580,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 6052,
-     "end_line": 6055
+     "line": 6317,
+     "end_line": 6320
     }
    ],
    "cites": [
@@ -9001,13 +9598,13 @@
    "id": "LOG-150",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.127",
+   "number": "5.131",
    "title": "Why the counting atom",
    "label": "proofs:rem:gauge",
    "file": "sections/s5-proofs.tex",
-   "line": 6057,
-   "end_line": 6074,
-   "section": "5.12",
+   "line": 6322,
+   "end_line": 6339,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9015,8 +9612,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8281,
-     "end_line": 8301
+     "line": 8592,
+     "end_line": 8612
     }
    ],
    "cites": [
@@ -9040,13 +9637,13 @@
    "id": "LOG-160",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.128",
+   "number": "5.132",
    "title": "One interpretation",
    "label": "proofs:prop:rec-one",
    "file": "sections/s5-proofs.tex",
-   "line": 6100,
-   "end_line": 6112,
-   "section": "5.12",
+   "line": 6365,
+   "end_line": 6377,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9054,8 +9651,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8303,
-     "end_line": 8332
+     "line": 8614,
+     "end_line": 8643
     }
    ],
    "cites": [
@@ -9078,13 +9675,13 @@
    "id": "LOG-161",
    "kind": "lemma",
    "name": "Lemma",
-   "number": "5.129",
+   "number": "5.133",
    "title": "Maps other than the wire",
    "label": "proofs:lem:rec-maps",
    "file": "sections/s5-proofs.tex",
-   "line": 6121,
-   "end_line": 6146,
-   "section": "5.12",
+   "line": 6386,
+   "end_line": 6411,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9092,8 +9689,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8334,
-     "end_line": 8364
+     "line": 8645,
+     "end_line": 8675
     }
    ],
    "cites": [
@@ -9114,13 +9711,13 @@
    "id": "LOG-162",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.130",
+   "number": "5.134",
    "title": "Atoms that are not rigid",
    "label": "proofs:cor:rec-not-rigid",
    "file": "sections/s5-proofs.tex",
-   "line": 6149,
-   "end_line": 6159,
-   "section": "5.12",
+   "line": 6414,
+   "end_line": 6424,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9128,8 +9725,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8366,
-     "end_line": 8440
+     "line": 8677,
+     "end_line": 8751
     }
    ],
    "cites": [
@@ -9152,13 +9749,13 @@
    "id": "LOG-168",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "5.131",
+   "number": "5.135",
    "title": "Formulas that one interpretation misses",
    "label": "proofs:thm:rec-misses",
    "file": "sections/s5-proofs.tex",
-   "line": 6179,
-   "end_line": 6206,
-   "section": "5.12",
+   "line": 6444,
+   "end_line": 6471,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9166,8 +9763,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8442,
-     "end_line": 8550
+     "line": 8753,
+     "end_line": 8861
     }
    ],
    "cites": [
@@ -9189,13 +9786,13 @@
    "id": "LOG-163",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.132",
+   "number": "5.136",
    "title": "A rigid atom",
    "label": "proofs:prop:rec-rigid",
    "file": "sections/s5-proofs.tex",
-   "line": 6262,
-   "end_line": 6268,
-   "section": "5.12",
+   "line": 6527,
+   "end_line": 6533,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9203,8 +9800,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8552,
-     "end_line": 8594
+     "line": 8863,
+     "end_line": 8905
     }
    ],
    "cites": [
@@ -9225,13 +9822,13 @@
    "id": "LOG-164",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.133",
+   "number": "5.137",
    "title": "Rigid atoms and tensors",
    "label": "proofs:prop:rec-tensors",
    "file": "sections/s5-proofs.tex",
-   "line": 6287,
-   "end_line": 6304,
-   "section": "5.12",
+   "line": 6552,
+   "end_line": 6569,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9239,8 +9836,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8596,
-     "end_line": 8740
+     "line": 8907,
+     "end_line": 9051
     }
    ],
    "cites": [
@@ -9264,13 +9861,13 @@
    "id": "LOG-169",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.134",
+   "number": "5.138",
    "title": "Formulas that one interpretation characterises",
    "label": "proofs:prop:rec-small",
    "file": "sections/s5-proofs.tex",
-   "line": 6318,
-   "end_line": 6340,
-   "section": "5.12",
+   "line": 6583,
+   "end_line": 6605,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9278,8 +9875,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8742,
-     "end_line": 8822
+     "line": 9053,
+     "end_line": 9133
     }
    ],
    "cites": [
@@ -9303,13 +9900,13 @@
    "id": "LOG-156",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.135",
+   "number": "5.139",
    "title": "The constants at $\\Frec$",
    "label": "proofs:prop:rec-constants",
    "file": "sections/s5-proofs.tex",
-   "line": 6357,
-   "end_line": 6376,
-   "section": "5.12",
+   "line": 6622,
+   "end_line": 6641,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9317,8 +9914,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8824,
-     "end_line": 8859
+     "line": 9135,
+     "end_line": 9170
     }
    ],
    "cites": [
@@ -9341,13 +9938,13 @@
    "id": "LOG-157",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.136",
+   "number": "5.140",
    "title": "Unit laws at $\\Frec$",
    "label": "proofs:cor:rec-unit-laws",
    "file": "sections/s5-proofs.tex",
-   "line": 6379,
-   "end_line": 6386,
-   "section": "5.12",
+   "line": 6644,
+   "end_line": 6651,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9355,8 +9952,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8861,
-     "end_line": 8876
+     "line": 9172,
+     "end_line": 9187
     }
    ],
    "cites": [
@@ -9375,13 +9972,13 @@
    "id": "LOG-165",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.137",
+   "number": "5.141",
    "title": "Sequents of constants at $\\Frec$",
    "label": "proofs:prop:rec-unit-sequents",
    "file": "sections/s5-proofs.tex",
-   "line": 6402,
-   "end_line": 6412,
-   "section": "5.12",
+   "line": 6667,
+   "end_line": 6677,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9389,8 +9986,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8878,
-     "end_line": 8939
+     "line": 9189,
+     "end_line": 9250
     }
    ],
    "cites": [
@@ -9409,13 +10006,13 @@
    "id": "LOG-151",
    "kind": "corollary",
    "name": "Corollary",
-   "number": "5.138",
+   "number": "5.142",
    "title": "Units, mix and exponentials at $\\Frec$",
    "label": "proofs:cor:rec-units",
    "file": "sections/s5-proofs.tex",
-   "line": 6415,
-   "end_line": 6436,
-   "section": "5.12",
+   "line": 6680,
+   "end_line": 6701,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9423,8 +10020,8 @@
    "proofs": [
     {
      "file": "sections/s5-proofs.tex",
-     "line": 6439,
-     "end_line": 6460
+     "line": 6704,
+     "end_line": 6725
     }
    ],
    "cites": [
@@ -9446,13 +10043,13 @@
    "id": "LOG-166",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "5.139",
+   "number": "5.143",
    "title": "Some formulas at $\\Fconv$ and $\\Frec^\\Lambda$",
    "label": "proofs:prop:rec-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 6464,
-   "end_line": 6477,
-   "section": "5.12",
+   "line": 6729,
+   "end_line": 6742,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9460,8 +10057,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8941,
-     "end_line": 8958
+     "line": 9252,
+     "end_line": 9269
     }
    ],
    "cites": [
@@ -9483,13 +10080,13 @@
    "id": "LOG-158",
    "kind": "remark",
    "name": "Remark",
-   "number": "5.140",
+   "number": "5.144",
    "title": "Other record foci",
    "label": "proofs:rem:record-foci",
    "file": "sections/s5-proofs.tex",
-   "line": 6484,
-   "end_line": 6565,
-   "section": "5.12",
+   "line": 6749,
+   "end_line": 6830,
+   "section": "5.13",
    "section_title": "The focus \\texorpdfstring{$\\Frec$}{F-rec}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
@@ -9497,8 +10094,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8960,
-     "end_line": 9073
+     "line": 9271,
+     "end_line": 9384
     }
    ],
    "cites": [
@@ -11872,8 +12469,8 @@
    "title": "Points of positive formulas",
    "label": "copying:lem-positive-points",
    "file": "sections/s7-copying.tex",
-   "line": 2688,
-   "end_line": 2699,
+   "line": 2692,
+   "end_line": 2703,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11882,8 +12479,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2702,
-     "end_line": 2716
+     "line": 2706,
+     "end_line": 2720
     }
    ],
    "cites": [
@@ -11913,8 +12510,8 @@
    "title": "Pinning by weights",
    "label": "copying:lem-pinning",
    "file": "sections/s7-copying.tex",
-   "line": 2720,
-   "end_line": 2730,
+   "line": 2724,
+   "end_line": 2734,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11949,8 +12546,8 @@
    "title": "Uniform maps select",
    "label": "copying:lem-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2733,
-   "end_line": 2743,
+   "line": 2737,
+   "end_line": 2747,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11988,8 +12585,8 @@
    "title": "Balanced selections",
    "label": "copying:prop-balanced",
    "file": "sections/s7-copying.tex",
-   "line": 2756,
-   "end_line": 2760,
+   "line": 2760,
+   "end_line": 2764,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -11998,8 +12595,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2763,
-     "end_line": 2790
+     "line": 2767,
+     "end_line": 2794
     }
    ],
    "cites": [
@@ -12027,8 +12624,8 @@
    "title": "Proofs act by their axioms",
    "label": "copying:lem-proof-selection",
    "file": "sections/s7-copying.tex",
-   "line": 2798,
-   "end_line": 2803,
+   "line": 2802,
+   "end_line": 2807,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12037,8 +12634,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2806,
-     "end_line": 2829
+     "line": 2810,
+     "end_line": 2833
     }
    ],
    "cites": [
@@ -12066,8 +12663,8 @@
    "title": "Access",
    "label": "copying:prop-access",
    "file": "sections/s7-copying.tex",
-   "line": 2837,
-   "end_line": 2847,
+   "line": 2841,
+   "end_line": 2851,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12102,8 +12699,8 @@
    "title": "Sequents without mixed boxes",
    "label": "copying:thm-unmixed",
    "file": "sections/s7-copying.tex",
-   "line": 2865,
-   "end_line": 2870,
+   "line": 2869,
+   "end_line": 2874,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12112,8 +12709,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2873,
-     "end_line": 2884
+     "line": 2877,
+     "end_line": 2888
     }
    ],
    "cites": [
@@ -12142,8 +12739,8 @@
    "title": "The uniform classes of a positive sequent",
    "label": "copying:thm-positive-classes",
    "file": "sections/s7-copying.tex",
-   "line": 2895,
-   "end_line": 2907,
+   "line": 2899,
+   "end_line": 2911,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12152,8 +12749,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 2910,
-     "end_line": 2955
+     "line": 2914,
+     "end_line": 2959
     }
    ],
    "cites": [
@@ -12185,8 +12782,8 @@
    "title": "Three positive sequents",
    "label": "copying:ex-positive",
    "file": "sections/s7-copying.tex",
-   "line": 2957,
-   "end_line": 2979,
+   "line": 2961,
+   "end_line": 2983,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "none",
@@ -12214,8 +12811,8 @@
    "title": "Positive sequents below the cone lift",
    "label": "copying:thm-positive-below-cone",
    "file": "sections/s7-copying.tex",
-   "line": 2984,
-   "end_line": 2993,
+   "line": 2988,
+   "end_line": 2997,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12259,8 +12856,8 @@
    "title": "The point quotient is not complete",
    "label": "copying:prop-not-complete",
    "file": "sections/s7-copying.tex",
-   "line": 3029,
-   "end_line": 3067,
+   "line": 3033,
+   "end_line": 3071,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12303,8 +12900,8 @@
    "title": "Hypotheses with an atomic conclusion",
    "label": "copying:thm-fresh-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3115,
-   "end_line": 3158,
+   "line": 3119,
+   "end_line": 3162,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12347,8 +12944,8 @@
    "title": "Hypotheses with the unit as conclusion",
    "label": "copying:lem-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3200,
-   "end_line": 3215,
+   "line": 3204,
+   "end_line": 3219,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12357,8 +12954,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3218,
-     "end_line": 3236
+     "line": 3222,
+     "end_line": 3240
     }
    ],
    "cites": [
@@ -12385,8 +12982,8 @@
    "title": "The unit as conclusion",
    "label": "copying:thm-unit-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3238,
-   "end_line": 3267,
+   "line": 3242,
+   "end_line": 3271,
    "section": "7.9",
    "section_title": "Positive sequents",
    "status_class": "by hand",
@@ -12434,8 +13031,8 @@
    "title": "Iterated hypotheses",
    "label": "copying:thm-iterated",
    "file": "sections/s7-copying.tex",
-   "line": 3367,
-   "end_line": 3397,
+   "line": 3371,
+   "end_line": 3401,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -12476,8 +13073,8 @@
    "title": "The linear hypothesis",
    "label": "copying:thm-linear-hypothesis",
    "file": "sections/s7-copying.tex",
-   "line": 3420,
-   "end_line": 3430,
+   "line": 3424,
+   "end_line": 3434,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -12513,8 +13110,8 @@
    "title": "A shared conclusion atom",
    "label": "copying:prop-shared-conclusion",
    "file": "sections/s7-copying.tex",
-   "line": 3452,
-   "end_line": 3461,
+   "line": 3456,
+   "end_line": 3465,
    "section": "7.10",
    "section_title": "Conclusions that share atoms",
    "status_class": "by hand",
@@ -12523,8 +13120,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3464,
-     "end_line": 3484
+     "line": 3468,
+     "end_line": 3488
     }
    ],
    "cites": [
@@ -12548,8 +13145,8 @@
    "title": "Other packings",
    "label": "copying:thm-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3503,
-   "end_line": 3532,
+   "line": 3507,
+   "end_line": 3536,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -12558,8 +13155,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3535,
-     "end_line": 3563
+     "line": 3539,
+     "end_line": 3567
     }
    ],
    "cites": [
@@ -12583,8 +13180,8 @@
    "title": "What a change of packing keeps",
    "label": "copying:cor-other-packings",
    "file": "sections/s7-copying.tex",
-   "line": 3565,
-   "end_line": 3579,
+   "line": 3569,
+   "end_line": 3583,
    "section": "7.11",
    "section_title": "Other packings",
    "status_class": "by hand",
@@ -12593,8 +13190,8 @@
    "proofs": [
     {
      "file": "sections/s7-copying.tex",
-     "line": 3582,
-     "end_line": 3592
+     "line": 3586,
+     "end_line": 3596
     }
    ],
    "cites": [

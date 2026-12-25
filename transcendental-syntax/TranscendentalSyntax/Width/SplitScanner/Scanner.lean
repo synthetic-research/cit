@@ -3,10 +3,13 @@ import TranscendentalSyntax.Width.Scanner.Observational
 /-!
 # Split scanner: return wires and exact public behaviour
 
-Use a spare literal-head symbol q (the term alphabet already has
-indexed tags). Only heads are changed. F has public entry and q-to-p
-navigation; G has the p-to-q identity and public exit. The common
-interface is p positive, q negative on F, dual on G.
+Paper IV, Section 3.3, the paragraph before Proposition 3.8 (RES-015). The
+literal symbol `q` is the relabelled copy `e'` of the hidden symbol `e`
+(written `p` here): the symbol `Sym.p'`, which occurs in no argument. Only
+literal symbols change. `F` is `f_D`: the entry and the flows down, up and
+leaf, with their negative literal moved from `p` to `q`. `G` is `g_D`: the
+wire `[p⁻(y), q⁺(y)]` and the exit. The common interface is `p` positive
+and `q` negative on `F`, and dual on `G`.
 -/
 namespace TranscendentalSyntax
 namespace ResourceScanner
@@ -14,7 +17,8 @@ namespace Split
 
 open ResourceInteraction
 
-def q : Sym := .tag .enter 0
+/-- The relabelled copy `e'` of the hidden symbol. -/
+def q : Sym := .p'
 
 def wire : Flow Sym := ⟨.p,q,.var 0,.var 0⟩
 
