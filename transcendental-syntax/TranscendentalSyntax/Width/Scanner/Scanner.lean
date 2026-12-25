@@ -20,9 +20,14 @@ inductive Phase where
   | enter | turn | done
   deriving DecidableEq, Repr
 
+/-- The symbols of the scanner: the phase symbols `enter_i`, `turn_i` and
+`done_i` (`tag`), the symbols `pad`, `left`, `right` and `stop` of the
+arguments, the public symbols `a` and `b`, and the hidden symbol `p`, which
+Paper IV writes `e`. The symbol `p'` is the relabelled copy `e'` of `e` that
+the split scanner of Proposition 3.8 uses; it occurs in no argument. -/
 inductive Sym where
   | tag : Phase → Nat → Sym
-  | pad | left | right | stop | a | p | b
+  | pad | left | right | stop | a | p | p' | b
   deriving DecidableEq, Repr
 
 abbrev T := Term Sym

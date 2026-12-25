@@ -319,16 +319,19 @@ sets of symbols.
   on $S$ and $\tau$ none on $R$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: at 1, (X1)
-% Contraction.AtOne.Programme.Presents.execution_eq, (X2)
-% Contraction.AtOne.Series.execution_empty and
+% status: Lean: at 1, (X1) Contraction.AtOne.Programme.Presents.execution_eq,
+% (X2) Contraction.AtOne.Series.execution_empty and
 % Contraction.AtOne.Series.execution_staging, and (X3)
 % Contraction.AtOne.Series.execution_independent; for the sorted series at 1,
 % (X2) and (X3) as rules of Contraction.Logic.ExecutionRules,
-% Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: in
-% (X1), that execution commutes with taking values at 1, proof in the paper;
-% the graded rules are cited from [II]: Correspondence, Presentation
-% invariance, Staging under completeness and Independent parts
+% Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; graded, the
+% rules of [II], (X1) Contraction.Family.hide_programme with
+% Contraction.Family.coeff_hide_programme_eq_finsum and
+% Contraction.Family.weightedExecution_eq_of_programme_eq, (X2)
+% Contraction.hide_empty and Contraction.hide_hide_add, and (X3)
+% Contraction.hide_union_add, at main 0e8f3800; and in (X1), that execution
+% commutes with taking values at 1, Contraction.AtOne.Series.valueAtOne_hide
+% with Contraction.AtOne.coeff_hide_nonneg, at main b9262f90
 
 For graded series the rules are theorems of \compII: (X1) is its Theorem
 ``Correspondence'' with its Corollary ``Presentation invariance'', (X2) is
@@ -407,7 +410,22 @@ wires of $\mathrm{id}_R$, which lie on $R^* \otimes R$, the interface of
 both. The scalars $\Sc$ are the scalars of Definition~\ref{def:at-one};
 they compose by addition, and $\mathrm{id}_I = \zs$.
 \end{theorem}
-% status: partly Lean: for every family of series that satisfies the rules
+% status: Lean: for the paper's own interfaces, finite sets of symbols of the
+% infinite set Sym with a sign each, the category
+% Contraction.AtOne.InterfaceProg, symmetric monoidal and compact closed,
+% Contraction.AtOne.InterfaceProg.symmetricCategory and
+% Contraction.AtOne.InterfaceProg.rigidCategory, with the tensor product of
+% interfaces, the unit, the duals, the tensor of morphisms as their sum, cup
+% and cap the wires of the identity, and the scalars of Definition
+% def:at-one, which compose by addition, with id_I = 0,
+% Contraction.AtOne.InterfaceProg.compactClosed; its morphisms, the series at 1
+% that lie on the tensor of R* and S, Contraction.AtOne.InterfaceProg.homEquiv,
+% and its
+% composite, Contraction.AtOne.InterfaceProg.toSym_comp; and its monoidal
+% equivalence with Prog of the sorted series at 1,
+% Contraction.AtOne.InterfaceProg.toCalculusMonoidal and
+% Contraction.AtOne.InterfaceProg.equivalence, at main b9262f90; built from,
+% for every family of series that satisfies the rules
 % Contraction.Logic.ExecutionRules, in place of the series at 1, the category
 % Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc,
 % Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its
@@ -891,7 +909,28 @@ Let $R$, $S$ and $Q$ be interfaces.
   \emptyconf$ for $R \ne I$, and $\dim I = \zs$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: at 1, (1) Contraction.AtOne.Series.isScalar_zero,
+% status: Lean: for the paper's own Prog, Contraction.AtOne.InterfaceProg, with
+% its scalars and morphisms read in Sym as series, (1)
+% Contraction.AtOne.InterfaceProg.comp_comm,
+% Contraction.AtOne.InterfaceProg.comp_eq_id_iff and
+% Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id, (2)
+% Contraction.AtOne.InterfaceProg.comp_scalarInfinity, (3) on every hom-set,
+% the action, f + 0 = f and (f + s) + t = f + (s + t),
+% Contraction.AtOne.InterfaceProg.addScalar,
+% Contraction.AtOne.InterfaceProg.addScalar_id and
+% Contraction.AtOne.InterfaceProg.addScalar_addScalar, read in Sym along any
+% placement of the two interfaces, on copies when they have a common symbol,
+% Contraction.AtOne.InterfaceProg.toSym_addScalar,
+% Contraction.AtOne.InterfaceProg.addScalar_comp and
+% Contraction.AtOne.InterfaceProg.comp_addScalar, (4)
+% Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp,
+% Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest and
+% Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp, and (5)
+% Contraction.AtOne.InterfaceProg.dim,
+% Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_ne_empty and
+% Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty, collected in
+% Contraction.AtOne.InterfaceProg.scalars, at main 5c6dde32; and at 1, (1)
+% Contraction.AtOne.Series.isScalar_zero,
 % Contraction.AtOne.Series.IsScalar.add,
 % Contraction.AtOne.Series.add_eq_zero_iff and
 % Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2)
