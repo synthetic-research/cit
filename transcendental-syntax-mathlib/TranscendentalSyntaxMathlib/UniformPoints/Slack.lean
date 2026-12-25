@@ -1,4 +1,5 @@
 import Mathlib.Tactic.Abel
+import TranscendentalSyntaxMathlib.ProofNets.FormulaSteps
 import TranscendentalSyntaxMathlib.ProofNets.Linkings
 import TranscendentalSyntaxMathlib.UniformPoints.Polars
 import TranscendentalSyntaxMathlib.UniformPoints.Sequents
@@ -39,11 +40,15 @@ model in place of the product (in the model of the series at 1 under the product
   points of the formula (`seqPoints_singleton`), and its points meet its tests in accepted
   outcomes (`meet_seqTests`). For distinct leaves these are the points of the par of the
   formulas (`seqPoints_eq_points_par`, in `SlackSoundness.lean`, by the par rule).
+* **Tensors of leaves** (`SlackInterpretation.exists_eq_sum_of_mem_points`,
+  `SlackInterpretation.sum_mem_seqTests_map_leaf`): a point of a formula without pars with
+  distinct leaves is a sum of points of its leaves, and a sum of tests of leaves is a test of the
+  sequent of those leaves.
 * **Uniform points** (`slackUniformPoints`): the points of the type of a sequent in every
   interpretation of a given class.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
-`Formula.DistinctLeaves`, `Sequent.leaves`, `Sequent.leaves_cons`, `Sequent.leaves_nil`,
+`Formula.DistinctLeaves`, `Formula.pars`, `Sequent.leaves`, `Sequent.leaves_cons`, `Sequent.leaves_nil`,
 `Sequent.leaves_perm`, `Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons` (from
 `ProofNets/`); `OneSetExecution`, `LiesOn`, `NoLiteralOn`, `flipSigns`, `LiesOn.mono`,
 `LiesOn.mem`, `LiesOn.noLiteralOn`, `liesOn_execute_add`, `execute_add_execute`, `execute_empty`
@@ -385,6 +390,52 @@ theorem meet_seqTests : ∀ {Γ : List (Formula Sym)}, Sequent.DistinctLeaves Γ
     rw [execute_add_execute _ _ _ _ hxΓ, show y + z + x = x + y + z by abel,
       Set.union_comm, ← Finset.coe_union, ← Sequent.leaves_cons] at h
     exact h
+
+/-! ### Tensors of leaves and sequents of leaves -/
+
+/-- **A point of a formula without pars** with distinct leaves is a sum of points of its leaves,
+one at each leaf. -/
+theorem exists_eq_sum_of_mem_points : ∀ {G : Formula Sym}, G.pars = 0 → G.DistinctLeaves →
+    ∀ {u : Ser}, u ∈ T.points G →
+      ∃ f : Sym → Ser, (∀ b ∈ G.leaves, f b ∈ T.leafPoints b) ∧ u = ∑ b ∈ G.leaves, f b
+  | .leaf b, _, _, u, hu =>
+    ⟨fun _ => u, fun b' hb' => by rw [Finset.mem_singleton.1 hb']; exact hu,
+      (Finset.sum_singleton (fun _ => u) b).symm⟩
+  | .tensor G H, hp, hd, _, hu => by
+    obtain ⟨hG, hH⟩ : G.pars = 0 ∧ H.pars = 0 := by
+      simp only [Formula.pars] at hp
+      omega
+    obtain ⟨hdG, hdH, hGH⟩ := hd
+    rw [points_tensor] at hu
+    obtain ⟨v, hv, w, hw, rfl⟩ := hu
+    obtain ⟨f, hf, rfl⟩ := exists_eq_sum_of_mem_points hG hdG hv
+    obtain ⟨f', hf', rfl⟩ := exists_eq_sum_of_mem_points hH hdH hw
+    refine ⟨fun b => if b ∈ G.leaves then f b else f' b, fun b hb => ?_, ?_⟩
+    · rcases Finset.mem_union.1 hb with hb | hb
+      · simp only [ite_eq_left hb]
+        exact hf b hb
+      · simp only [ite_eq_right (Finset.disjoint_right.1 hGH hb)]
+        exact hf' b hb
+    · rw [Formula.leaves, Finset.sum_union hGH]
+      congr 1
+      · exact Finset.sum_congr rfl fun b hb => (ite_eq_left hb).symm
+      · exact Finset.sum_congr rfl fun b hb =>
+          (ite_eq_right (Finset.disjoint_right.1 hGH hb)).symm
+  | .par G H, hp, _, _, _ => by
+    simp only [Formula.pars] at hp
+    omega
+
+/-- **A test of a sequent of leaves**: a sum of tests of its leaves, one at each. -/
+theorem sum_mem_seqTests_map_leaf (f : Sym → Ser) :
+    ∀ {l : List Sym}, (∀ a ∈ l, f a ∈ T.leafTests a) →
+      (l.map f).sum ∈ T.seqTests (l.map Formula.leaf)
+  | [], _ => by
+    rw [List.map_nil, List.map_nil, List.sum_nil, seqTests_nil]
+    exact Set.zero_mem_zero
+  | a :: l, h => by
+    rw [List.map_cons, List.map_cons, List.sum_cons, seqTests_cons]
+    exact Set.add_mem_add (h a (List.mem_cons.2 (Or.inl rfl)))
+      (sum_mem_seqTests_map_leaf f fun b hb => h b (List.mem_cons.2 (Or.inr hb)))
 
 end SlackInterpretation
 

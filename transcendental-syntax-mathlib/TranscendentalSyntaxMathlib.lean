@@ -127,6 +127,7 @@ import TranscendentalSyntaxMathlib.Graphs.SplittingVertices
 import TranscendentalSyntaxMathlib.Graphs.Walks
 import TranscendentalSyntaxMathlib.ProofNets.Cycles
 import TranscendentalSyntaxMathlib.ProofNets.FormulaSteps
+import TranscendentalSyntaxMathlib.ProofNets.LeafTensors
 import TranscendentalSyntaxMathlib.ProofNets.Linkings
 import TranscendentalSyntaxMathlib.ProofNets.MixCounts
 import TranscendentalSyntaxMathlib.ProofNets.MixNets
