@@ -1717,6 +1717,119 @@ of~(1) extends to the proofs with the rule. No
 cut elimination is used.
 \end{proof}
 
+The computations below list the cut-free proofs of a sequent, which have
+the subformula property. The following lemma shows that their series are
+the series of all its proofs, over $\Kar(\Prog)$ and over the category
+$\Kar(\Cfg)$ of Section~\ref{sec:configurations}. In its parts~(1)
+and~(2), the cut-free proof is reached by Bierman's steps of cut
+elimination, except that a cut enters a promotion through its context
+only when its other premise ends with a promotion; each step keeps the
+series also inside a larger proof. Part~(2) over $\Kar(\Cfg)$ and
+part~(3) restate lemmas of Section~\ref{sec:configurations} and can be
+skipped on a first reading.
+
+\begin{lemma}[Cut-free proofs with the same series]\label{copying:lem-cut-series}
+Let $\mathcal C$ be $\Kar(\Prog)$, with the exponential of
+Theorem~\ref{thm:exponential}, or $\Kar(\Cfg)$, with that of
+Corollary~\ref{cfg:cor-free-exponential}. Read the proofs in $\mathcal C$
+as in this subsection and in Theorem~\ref{cfg:thm-sound}, the units on the
+unit object, with the rule of $\unitp$ read as its identity and the rule
+of $\unitm$ as a unitor, the nullary mix rule as a fixed scalar $m_0$, and
+the binary
+mix rule as the tensor of a fixed scalar $\mu$ with the series of its
+premises; over $\Kar(\Prog)$, $\mu = \zs$ gives their sum.
+\begin{enumerate}
+\item Every proof of a sequent of MELL, with or without the units and each
+  of the two mix rules, has a cut-free proof of the same sequent with the
+  same series. Each rule of the cut-free proof is a copy of a rule of the
+  first, or a weakening, a contraction or an exchange; so it uses the
+  units, or a mix rule, only if the first proof does.
+\item Every proof of a sequent $\Gamma \vdash C$ of intuitionistic MELL
+  with units, built with $\tp$, $\multimap$, ${!}$ and $\unitp$, has a
+  cut-free proof of it in the intuitionistic sequent calculus with the
+  same series. Over $\Kar(\Cfg)$ this is Lemma~\ref{cfg:lem-cut}, which
+  also allows parameter rules.
+\item Read the proofs of multiplicative additive linear logic without
+  units as in Definition~\ref{cfg:def-mall-series}, in any compact closed
+  category with finite biproducts, such as $\Kar(\Cfg)$. This reading does
+  not change under the steps of cut elimination, and every proof of a
+  sequent has a cut-free proof of it with the same reading. This is
+  Lemma~\ref{cfg:lem-mall-cut}.
+\end{enumerate}
+In~(1) and~(2) the cut-free proof is reached by steps of cut
+elimination, among which a cut moves into a promotion through its context
+only when its other premise ends with a promotion; each of these steps
+keeps the series wherever it is applied. By~(1) to~(3), a sequent without
+a cut-free proof has no proof, and the series of the proofs of a sequent
+are those of its cut-free proofs (in~(3), the readings).
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof of~(1) and~(2) takes its cases from Bierman's cut elimination
+for intuitionistic linear logic \cite[Lemma~1, pp.~11--22]{Bierman1994},
+read in the one-sided calculus for~(1), and eliminates topmost cuts first;
+each case is an equation between series that uses the exponential only
+through three properties of promotion
+(Appendix~\ref{copying:app-cut-series}). The restriction on promotions
+cannot be dropped (Remark~\ref{copying:rem-cut-order}).
+
+\begin{remark}[The order of the steps]\label{copying:rem-cut-order}
+Bierman's case~2(q) moves a cut into a promotion through its context
+whenever the other premise of the cut proves a sequent ${!\Gamma} \vdash
+{!B}$, whatever its last rule \cite[p.~21]{Bierman1994}. Without
+the restriction of Lemma~\ref{copying:lem-cut-series}, such a step can
+change the series, and a proof can have cut-free forms with different
+series. Let $A$ be the object of $\alpha$, write $\lb \pi \rb$ for the
+series of a proof $\pi$, and $f^\sharp$ for the promotion of $f$, which is
+$\pk(f)$ over $\Kar(\Prog)$. Let $\pi_1$ be the
+dereliction of the axiom of ${!\alpha}$, a proof of ${!!\alpha} \vdash
+{!\alpha}$, that is $\vdash {??\alpha^*}, {!\alpha}$, of series
+$\der_{!A}$, and $\pi_2$ the promotion of the dereliction of the axiom of
+$\alpha$, a proof of ${!\alpha} \vdash {!\alpha}$ of series
+$\mathrm{id}$. Their cut has the series $\der_{!A}$. Moving the cut above
+the dereliction of $\pi_1$, as the lemma does, gives the cut-free proof
+that derelicts outside the promotion, of series $\der_{!A}$; moving it
+into the promotion of $\pi_2$, as case~2(q) allows, gives the cut-free
+proof that derelicts inside, of series $(\der_A \circ \der_{!A})^\sharp =
+{!\der_A}$. These series differ in both categories.
+\begin{itemize}
+\item Over $\Kar(\Prog)$, with $A = \{\sy a\}$, $\sy b$ the packed symbol
+  of ${??\alpha^*}$ and the code $c_1$ of
+  Example~\ref{copying:ex-generated}, the clause $[\sy b^-(c_1)]$ has the
+  weight $1$ in $\der_{!A}$, from the decoder clause of the size list
+  $(0)$, and the weight $0$ in ${!\der_A}$, a packing, each clause of
+  which has a literal on its target
+  (Appendix~\ref{copying:app-closed-lift}).
+\item Over $\Kar(\Cfg)$, with the maps $Q$ of
+  Subsection~\ref{cfg:counts}, Lemma~\ref{cfg:lem-formula-trees}(3) gives
+  $Q_2 \circ {!\der_A} = (\der_A \otimes \der_A) \circ Q^{!A}_2 =
+  Q_{((\bullet), (\bullet))}$, while $Q_2 \circ \der_{!A} = Q_{((\bullet,
+  \bullet))}$, and trees of different shapes give different $Q_T$, by
+  Lemma~\ref{cfg:lem-formula-trees}(2).
+\end{itemize}
+More precisely, in both categories, the cut of a proof $\pi_1$ of
+${!\Gamma} \vdash {!B}$ with every promotion whose context holds ${!B}$
+can be moved into the promotion without changing the series exactly when
+$\lb \pi_1 \rb = (\der \circ \lb \pi_1 \rb)^\sharp$: if so, by the
+property~(P3) of promotion, that it commutes with precomposition by
+promotions (Appendix~\ref{copying:app-cut-series}); and
+for the promotion of the dereliction of the axiom of $B$, of series
+$\mathrm{id}$, the two series are $\lb \pi_1 \rb$ and $(\der \circ \lb
+\pi_1 \rb)^\sharp$. Over $\Kar(\Cfg)$, where ${!C}$ is the cofree
+commutative comonoid on $C$, this holds exactly when $\lb \pi_1 \rb$ is a
+morphism of comonoids from the comonoid of ${!\Gamma}$, the tensor of the
+comonoids of its formulas, as in case~(c) of Appendix~\ref{cfg:app-cut}.
+Among Bierman's reductions on terms, the only one that moves a
+cut into a promotion on its right has a promotion on the left
+\cite[Chapter~3, Figure~3.10 and \S4.3, pp.~81--82
+and~85--87]{Bierman1994}, and so it is for Benton, Bierman, de Paiva and
+Hyland \cite[\S5 and~\S5.2]{BentonBiermanDePaivaHyland1993}. So every proof has a
+cut-free proof with its series, and the steps of the lemma keep the
+series; but the series is not invariant under arbitrary reductions, such
+as case~2(q) read literally.
+\end{remark}
+% status: by hand, proof in the paper
+
 Distinct proofs often have one series: by naturality and the laws of the
 comonoids $({!\Psi}, \weak, \dup)$, a copy of a formula ${?C}$ that is
 weakened and then contracted into another adds nothing. Under two
@@ -1844,10 +1957,8 @@ point $u + v$, with $u$ on $\sy a_1$ and $v$ on $\sy a_2$, has codes of
 the size lists $(n, 0)$ and $(0, n)$ only. By point rigidity, $h$ meets
 every point of ${!(\alpha \tp \beta)}$ in $\zs$, so adding $\lambda h^2$
 changes no outcome against points, and forced additions keep the tests.
-The proof series come from cut elimination \cite{Girard1987}, which does
-not change the series \cite[pp.~21 and~36, and \S\S7.4 and~7.6]{Mellies2009},
-as Theorem~\ref{proofs:thm:cut-execution} shows directly for the linkings
-of multiplicative linear logic, and from the laws of
+The proof series are those of cut-free proofs, by
+Lemma~\ref{copying:lem-cut-series}(1) and~(2), computed with the laws of
 the comonoids $({!\Psi}, \weak, \dup)$
 (Appendix~\ref{copying:app-no-lift}).
 
@@ -2827,9 +2938,8 @@ composes with $\dup$, and $\dup \circ \pk(D'[u]) = \pk(D'[u])' +
 \pk(D'[u])''$ gives the two copies the same family. A promotion packs,
 and $\pk(g) \circ \Delta[u] = \pk(g \circ \Delta[u])$ by
 Lemma~\ref{lem:packing}(4), as each clause of $\Delta[u]$ has one literal.
-A proof with cuts has the series of its cut-free form, as cut elimination
-\cite{Girard1987} does not change the series \cite[pp.~21 and~36, and
-\S7.4]{Mellies2009}.
+A proof with cuts has the series of a cut-free proof of its sequent
+(Lemma~\ref{copying:lem-cut-series}(1)).
 \end{proof}
 
 Which selections are axiom selections? A dereliction of a box releases
@@ -2972,7 +3082,7 @@ Take a lift with extraction maps.
   \circ \mathrm{ex}$ and of $\mathrm{ex}$. Their only selection lacks
   access, so they have no cut-free proof in MELL, nor with the binary and
   the nullary mix rules (Proposition~\ref{copying:prop-access}(2)), and by
-  cut elimination no proof in MELL.
+  cut elimination (Lemma~\ref{copying:lem-cut-series}(1)) no proof in MELL.
 \item ${!(\alpha \tp {!(\beta \tp {!\gamma})})} \vdash \gamma$ has one
   uniform class, whose selection lacks access at the two outer boxes. The
   proof of Theorem~\ref{copying:thm-positive-classes} splits the middle
@@ -3478,7 +3588,8 @@ $q_\lambda$ renamed, as $q_\lambda$, a point of ${!E}$
 (Proposition~\ref{copying:prop-not-complete}(1)), is fixed by
 $\hat\varphi_E$. The $q_\lambda$ are pairwise distinct, so the
 $f_{q_\lambda}$ are pairwise not point-equal. A proof with cuts has the
-series of its cut-free form. A cut-free proof of $\vdash {!E} \tp
+series of a cut-free proof of its sequent
+(Lemma~\ref{copying:lem-cut-series}(1)). A cut-free proof of $\vdash {!E} \tp
 \alpha^*, \alpha$ ends with a tensor rule, as the sequent is not an axiom
 and neither formula is a par or a formula ${?C}$; as $\vdash \alpha^*$
 has no proof, its premises are $\vdash {!E}$ and $\vdash \alpha^*,

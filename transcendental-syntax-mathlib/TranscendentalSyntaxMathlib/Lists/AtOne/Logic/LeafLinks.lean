@@ -34,7 +34,8 @@ Package declarations used: `countProgramme`, `countLabel`, `CountIndex`, `labell
 `Switching.blocks`, `Switching.biUnion_blocks`, `Switching.wellFormed`, `Formula.leaves`
 (from `Switchings`);
 `Formula.liesOn_of_mem_points` (from `BlockTests`); `signedOn`, `flipSigns`,
-`Configuration.heads_mul`, `Configuration.heads_prod_subset` (from `InterfacePolars`);
+`Configuration.heads_prod_subset` (from `InterfacePolars`); `Configuration.heads_mul` (from
+`AtOne.Series`);
 `Configuration`, `Variant`, `mulRep`, `Configuration.mk_mul_mk`, `Configuration.out`,
 `Configuration.heads`, `Series.single`, `Series.single_apply_ne_zero_iff`. Core declarations
 used: `Interaction.Accepted`, `Interaction.literal_eq_some`, `Interaction.item_eq_some`,

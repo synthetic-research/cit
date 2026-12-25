@@ -7,7 +7,7 @@ import TranscendentalSyntax.Width.Chains.PathClosure
 # The largest residuals at rank two: the upper bound
 
 The first half of Theorem "Largest residuals", being placed in Paper IV (Resources) Section 3.4
-after Theorem 3.8 (RES-018) at main 1bc4e5e9: if the flows of a path are balanced, of rank at
+after Theorem "Polynomial residuals" (RES-018): if the flows of a path are balanced, of rank at
 most `2`, with arguments of at most `m` nodes and height at most `h` (`rankTwoFlow m h`), no two
 of them share a variable, and their principal product (Definition 2.4, RES-005) is defined, then
 both arguments of the residual have at most
@@ -29,7 +29,7 @@ follows by reversing the path (`Width/PathReversal.lean`). The proof uses neithe
 `M(m, min(h, ⌊(m - 1)/2⌋))` nodes (`residual_nodes_le_cap`).
 
 With `M(m, h) ≤ (1 + m) h(h + 1)/2 + m` (`largestResidual_le_polynomial`), the size bound of
-Theorem 3.8 "Polynomial residuals" (RES-018) follows as printed, for balanced flows of rank at
+Theorem "Polynomial residuals" (RES-018) follows as printed, for balanced flows of rank at
 most `2` (`residual_nodes_le_polynomial`); the core proves the weaker `(1 + 2m)(h + 1)² + m`, by
 pruning, for flows that need not be linear.
 
@@ -139,7 +139,7 @@ theorem residual_last_room (p : Path Symbol) (hs : p.freshScopes)
     omega
 
 /-- **Theorem "Largest residuals"**, the upper bound (being placed in Paper IV (Resources)
-Section 3.4 after Theorem 3.8 (RES-018) at main 1bc4e5e9): for a path of balanced flows of rank
+Section 3.4 after Theorem "Polynomial residuals" (RES-018)): for a path of balanced flows of rank
 at most `2` whose arguments have at most `m` nodes and height at most `h`, no two of which share
 a variable, and a principal unifier `μ` of its equations (Definition 2.4, RES-005), both
 arguments of the residual have at most `M(m, h)` nodes, whatever the length of the path. It
@@ -155,7 +155,7 @@ theorem residual_nodes_le (p : Path Symbol) (hs : p.freshScopes)
   rw [last_reverse] at hfirst
   omega
 
-/-- **Theorem 3.8** "Polynomial residuals" (Paper IV (Resources) at main 1bc4e5e9, RES-018), the
+/-- **Theorem "Polynomial residuals"** (Paper IV (Resources), RES-018), the
 size bound as printed, for balanced flows of rank at most `2`: both arguments of the residual
 have at most `(1 + m) h(h + 1)/2 + m` nodes. It follows from Theorem "Largest residuals" (being
 placed in Paper IV Section 3.4) and `M(m, h) ≤ (1 + m) h(h + 1)/2 + m`. -/
@@ -190,7 +190,7 @@ theorem rankTwoFlow_cap {a b : Term Symbol} (hr : rankTwoFlow m h a b) :
   refine ⟨hc, hna, hnb, ?_, ?_⟩ <;> omega
 
 /-- The remark after Theorem "Largest residuals" (being placed in Paper IV (Resources) Section 3.4
-after Theorem 3.8 (RES-018) at main 1bc4e5e9), the upper bound: as an argument of height `k` has
+after Theorem "Polynomial residuals" (RES-018)), the upper bound: as an argument of height `k` has
 at least `2k + 1` nodes, both arguments of the residual have at most `M(m, min(h, ⌊(m - 1)/2⌋))`
 nodes, for all `m` and `h`. -/
 theorem residual_nodes_le_cap (p : Path Symbol) (hs : p.freshScopes)

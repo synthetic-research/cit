@@ -95,7 +95,7 @@ end MapsOver
 section Marked
 
 variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w', y, y'} K}
-  {Z : GroupoidOver.{u, v, w, w', t, t'} K} (h2 : K.Natural) (σ : Selection Ty)
+  {Z : GroupoidOver.{u, v, w, w', t, t'} K} (h2 : K.Natural) (σ : Selection ℕ Ty)
 
 /-- `E_σ(𝟭, id)` fixes every object. -/
 theorem markedMapObj_id (z : K.Marked σ X) : markedMapObj h2 σ (MapOver.id X) z = z :=
@@ -244,7 +244,7 @@ end Families
 section Executions
 
 /-- Executions are equal when they are equal as objects of `E_σ(Fam(X))`. -/
-theorem Execution.ext {σ : Selection Ty} {X : GroupoidOver.{u, v, w, w', x, x'} K}
+theorem Execution.ext {σ : Selection ℕ Ty} {X : GroupoidOver.{u, v, w, w', x, x'} K}
     {e e' : Execution σ X} (h : e.toMarked = e'.toMarked) : e = e' := by
   obtain ⟨z, _⟩ := e
   obtain ⟨z', _⟩ := e'
@@ -252,7 +252,7 @@ theorem Execution.ext {σ : Selection Ty} {X : GroupoidOver.{u, v, w, w', x, x'}
   rfl
 
 variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w', y, y'} K}
-  {Z : GroupoidOver.{u, v, w, w', t, t'} K} (h2 : K.Natural) (σ : Selection Ty)
+  {Z : GroupoidOver.{u, v, w, w', t, t'} K} (h2 : K.Natural) (σ : Selection ℕ Ty)
 
 /-- `Int_σ(𝟭, id)` fixes every execution. -/
 theorem intMapObj_id (e : Execution σ X) : intMapObj (MapOver.id X) h2 σ e = e :=
