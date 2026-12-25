@@ -2244,7 +2244,12 @@ different slots of $t'$ lie in different components, a variable of $t'$
 that is not in $t$ forming a component of its own. A slot of $t'$ is
 \emph{halving} when it is a variable that occurs in a pair slot of $t$. A
 \emph{doubling machine} of depth $r$ is a programme $f_1 + \dots + f_p + S$
-on $\{\sy b\}$ of machine flows of depth $r$ and the swap. In a doubling
+on $\{\sy b\}$, with $p \ge 1$, of machine flows of depth $r$ and the swap.
+The swap alone is left out: its matchings only identify variables, so it
+satisfies $\Hd{1}$, and the least heights of
+Theorem~\ref{frag:thm-doubling}(2) and
+Corollary~\ref{frag:cor-check-double}, which are at least $r$, would not
+hold for it at a depth $r \ge 2$. In a doubling
 machine every negative position is a partner of every positive one
 (Appendix~\ref{frag:app-doubling}).
 

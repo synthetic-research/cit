@@ -3562,12 +3562,11 @@ of its checks. When $k_{c_i} \ge 1$, the piece of both at $k$ is $\{c_i,
 e_i\}$, so $a_k(y_i) = a_k(y'_i) = \max(k_{c_i} - 1, k_{e_i})$; when
 $k_{c_i} = 0$, the pair slot $c_i$ is taken out, the piece of $y_i$ is
 $\{e_i\}$ and that of $y'_i$ is empty, so $a_k(y_i) = k_{e_i}$ and
-$a_k(y'_i) = 0$. If $P$ has a flow other than $S$, a check gives its output
+$a_k(y'_i) = 0$. As $P$ has a flow other than $S$, a check gives its output
 the level $1$ after that flow alone, so $L \ge 1$; and $k_{c_i} \le L$. So
 $a_k(u) = L$ for a variable $u$ of a pair slot of $f$ exactly when
 $k_{e_i} = L$ for a check of $f$, and Theorem~\ref{frag:thm-doubling}(2)
-gives the least $d$ stated; without a flow other than $S$ there is neither
-a pair slot nor a check, and both give $r + L$. As $L \le 1 + q 2^{n-1}$,
+gives the least $d$ stated. As $L \le 1 + q 2^{n-1}$,
 $P$ satisfies $\Hd{r + q 2^{n-1} + 2}$.
 \end{proof}
 
@@ -5544,8 +5543,7 @@ with its positive position linked to the negative position of the next.
 The path of a word with a letter other than $S$ is the matching of the word
 closed into a cycle, less one link, so a solution of the latter solves it,
 with the same arguments; the path of $S^m$ is part of that of $S^m f$ for a
-flow $f$ of $P$, and if $P$ has no flow other than $S$ it is solved by
-$\nil$ in every variable, within height $r$. So let $y$ have a letter other
+flow $f$ of $P$ other than $S$. So let $y$ have a letter other
 than $S$, and take the solution of the proof of
 Theorem~\ref{frag:thm-ring-criterion}, which applies by (c) $\Rightarrow$
 (d), for the matching of $y$ closed into a cycle, with $\nil$ for the
