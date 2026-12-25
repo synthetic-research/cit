@@ -104,6 +104,7 @@ PACKAGE_FOLDERS = {
     "Lists/AtOne/Cfg": ["Lists/AtOne/Prog"],
     "Lists/AtOne/Graded": ["Lists/AtOne", "Lists/Translation"],
     "Lists/AtOne/Prog": ["Lists/AtOne", "ExecutionRules"],
+    "Lists/AtOne/Prog/Ranks": ["Lists/AtOne/Prog", "core:Width/BinaryClauses"],
     "Lists/AtOne/Logic": ["Lists/AtOne/Prog", "Connections", "ProofNets", "UniformPoints"],
     "Lists/Observation": ["Lists/Cycles/ReverseProbes", "core:Width/SplitScanner"],
     "Lists/Cycles": ["Lists/Translation", "Algebra/Matrix", "core:Cycles"],

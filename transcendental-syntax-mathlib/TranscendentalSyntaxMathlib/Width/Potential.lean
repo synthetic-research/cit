@@ -5,7 +5,7 @@ import TranscendentalSyntax.Width.Chains.PathClosure
 # The room of a term, and one step of a product
 
 The upper bound of Theorem "Largest residuals", being placed in Paper IV (Resources) Section 3.4
-after Theorem 3.8 (RES-018) at main 1bc4e5e9, is proved by a potential instead of the paper's
+after Theorem "Polynomial residuals" (RES-018), is proved by a potential instead of the paper's
 tree of regions. The *room* of a term at the depth `d` is the sum of `c(e)` over its variable
 occurrences, at the depths `e` they have when the term sits at the depth `d` (`holeRoom`), plus
 the largest `f(e) - c(e)` over them (`extraRoom`). This module proves:

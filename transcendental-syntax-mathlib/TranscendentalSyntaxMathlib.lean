@@ -83,6 +83,7 @@ import TranscendentalSyntaxMathlib.ExecutionRules.Duality
 import TranscendentalSyntaxMathlib.ExecutionRules.Monoidal
 import TranscendentalSyntaxMathlib.ExecutionRules.Rules
 import TranscendentalSyntaxMathlib.ExecutionRules.Scalars
+import TranscendentalSyntaxMathlib.ExecutionRules.Subcategories
 import TranscendentalSyntaxMathlib.Types.Closing
 import TranscendentalSyntaxMathlib.Types.Currying
 import TranscendentalSyntaxMathlib.Types.Duals
@@ -245,6 +246,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceScalars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Interfaces
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Ranks.Subcategories
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
@@ -273,6 +275,7 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
+import TranscendentalSyntaxMathlib.Width.BranchingDepths
 import TranscendentalSyntaxMathlib.Width.CertificateEquivalence
 import TranscendentalSyntaxMathlib.Width.ClosedForms
 import TranscendentalSyntaxMathlib.Width.ClosingRotation
@@ -297,6 +300,7 @@ import TranscendentalSyntaxMathlib.Width.OneSymbolData
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PathReversal
 import TranscendentalSyntaxMathlib.Width.PathValues
+import TranscendentalSyntaxMathlib.Width.PolynomialResiduals
 import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
 import TranscendentalSyntaxMathlib.Width.ProgrammeWords
@@ -316,8 +320,10 @@ import TranscendentalSyntaxMathlib.Width.SharedValues
 import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
 import TranscendentalSyntaxMathlib.Width.ShiftGradedDecision
 import TranscendentalSyntaxMathlib.Width.ShiftGradedFlows
+import TranscendentalSyntaxMathlib.Width.ShiftGradedHeights
 import TranscendentalSyntaxMathlib.Width.ShiftGradedHypothesis
 import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
 import TranscendentalSyntaxMathlib.Width.StateListLength
+import TranscendentalSyntaxMathlib.Width.WitnessFlows
 import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.WordStates
