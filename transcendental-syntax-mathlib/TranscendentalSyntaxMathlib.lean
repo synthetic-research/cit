@@ -283,8 +283,10 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight
+import TranscendentalSyntaxMathlib.Width.AddressTrees
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.BranchingDepths
+import TranscendentalSyntaxMathlib.Width.Cells
 import TranscendentalSyntaxMathlib.Width.CertificateEquivalence
 import TranscendentalSyntaxMathlib.Width.ClosedForms
 import TranscendentalSyntaxMathlib.Width.ClosingRotation
@@ -295,6 +297,7 @@ import TranscendentalSyntaxMathlib.Width.DisjointFlows
 import TranscendentalSyntaxMathlib.Width.DisjointProducts
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
+import TranscendentalSyntaxMathlib.Width.GradedDecision
 import TranscendentalSyntaxMathlib.Width.GradedFiniteness
 import TranscendentalSyntaxMathlib.Width.GradedFlows
 import TranscendentalSyntaxMathlib.Width.GradedMatchings
@@ -333,6 +336,9 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedHeights
 import TranscendentalSyntaxMathlib.Width.ShiftGradedHypothesis
 import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
 import TranscendentalSyntaxMathlib.Width.StateListLength
+import TranscendentalSyntaxMathlib.Width.TreeCoverings
+import TranscendentalSyntaxMathlib.Width.TreeGluing
+import TranscendentalSyntaxMathlib.Width.TreeSummaries
 import TranscendentalSyntaxMathlib.Width.WitnessFlows
 import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.WordStates

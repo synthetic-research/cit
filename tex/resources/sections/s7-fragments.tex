@@ -100,7 +100,8 @@ Let $\Gamma$ be a matching.
   $\Gamma$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: (2), Contraction.Matchings.hasGroundUnifier_iff at
+% main cc816b72; by hand: (1) and (3)
 
 The proof (Appendix~\ref{frag:app-cells}) gives each cell a value along
 the cell graph, from its children up, and $\nil$ to a cell of variables;
@@ -168,7 +169,10 @@ matching has a clash, some tree matching has a clash; and if the cell
 graph of a matching has a cycle, so does that of some connected matching
 of cycle rank at most $1$.
 \end{proposition}
-% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_cover.py
+% status: partly Lean: the sentence on clashes,
+% Contraction.Matchings.Clash.exists_treeMatching at main cc816b72; by
+% hand: the equivalence with (H) and the sentence on cycles; computed,
+% Appendix \ref{app:checks}: check_H_cover.py
 
 Trees alone do not suffice. In $[\sy a^-(y), \sy a^+((y, y'))]$ on $\{\sy
 a\}$, a tree matching is a path of instances, each linked from its second
@@ -201,16 +205,13 @@ Let $P$ be a finite programme over the infinite set of symbols of
   \textup{(H)} implies $\UH$ for all of them.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: (1) and (2) for one-symbol programmes, whose tree
-% matchings with a link are the paths of words:
-% Contraction.Matchings.OneSymbol.satisfiesHeight_iff_routeValues (H_d
-% exactly when the path of every word has ground values within height d)
-% at main abb1554a, and Contraction.Matchings.OneSymbol.heightCheck_iff (a
-% check of H_d, made a decision by
-% Contraction.Matchings.OneSymbol.decideSatisfiesHeight) at main 3e222cec;
-% by hand: the reading of the tree matchings with a link as the paths of
-% words, (1) and (2) for the other programmes, and (3); computed,
-% Appendix \ref{app:checks}: check_uniform_height_H.py
+% status: partly Lean: (1),
+% Contraction.Matchings.satisfiesHeight_iff_treeMatchings at main
+% cc816b72, and (2), Contraction.Matchings.summaryCheck_iff (a check of
+% H_d from the summaries of the tree matchings, given a list of the
+% indices of P, made a decision by
+% Contraction.Matchings.decideSatisfiesHeight) at main cc816b72; by hand:
+% (3); computed, Appendix \ref{app:checks}: check_uniform_height_H.py
 
 A walk of $d + 1$ edges in a cell graph is derived along a walk in the
 graph of the matching, and copying along that walk keeps it, as no closed
@@ -826,17 +827,21 @@ measured in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and 
 rounds, for each given $k$.
 \end{theorem}
 % status: partly Lean: in row 14, (H) exactly when H_h,
-% Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31; in row
-% 15, (H) exactly when H_d for d = h + c nu,
+% Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a
+% decision, from the clauses and a list of the indices of P, of whether P
+% lies in row 14 and, if it does, whether it satisfies (H),
+% Contraction.Matchings.gradedDecisionOn_eq_some_iff and
+% Contraction.Matchings.gradedDecisionOn_eq_none_iff at main cc816b72; in
+% row 15, (H) exactly when H_d for d = h + c nu,
 % Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main
-% b1f9737b, and, with no position on R, in particular for R empty,
+% 792fbd4f, and, with no position on R, in particular for R empty,
 % Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and
 % Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main
-% 25dba150, and a decision, from the clauses, of whether P lies in row 15
-% and, if it does, whether it satisfies (H),
+% 25dba150, and a decision, from the clauses and a list of the indices of
+% P, of whether P lies in row 15 and, if it does, whether it satisfies (H),
 % Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand:
-% the decision in row 14, the other rows, the costs, and the decisions of
-% whether P lies in the other rows or is stable after k rounds; computed,
+% the other rows, their costs, and the decisions of whether P lies in the
+% other rows or is stable after k rounds; computed,
 % Appendix \ref{app:checks}:
 % check_flat_H.py, check_unary_H.py, check_multi_unary_H.py,
 % check_flat_branching_H.py, check_linear_address_H.py,
@@ -1082,7 +1087,9 @@ graded, and let $h := \hgt(P)$.
   \size{P}$ it is PSPACE-complete.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: (1),
+% Contraction.Matchings.graded_satisfiesH_iff_treeMatchings at main
+% cc816b72; by hand: (2) and (3)
 
 Part (1) holds because the cell graphs of graded programmes have no cycle,
 and a clash lifts to a tree matching
@@ -1736,7 +1743,7 @@ $j$ with a position on $R$, counted up to renamings of the variables.
 % Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound (the
 % equivalence), and the decision of (H),
 % Contraction.Matchings.OneSymbol.decideSatisfiesH, from the data of the
-% programme and a list of its indices, at main b1f9737b, or from the
+% programme and a list of its indices, at main 792fbd4f, or from the
 % clauses, Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150;
 % these take a symbol b in R, and with no position on R, in particular for
 % R empty, (H) and every H_d hold,
