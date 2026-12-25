@@ -14,9 +14,12 @@ is `G :: inputs.map Formula.leaf`, `⊢ G, ℓ_1, …, ℓ_n`, with `G` first: `
 pars, a tensor of its leaves `m_1, …, m_n`; the `ℓ_i` are the leaves of the list `inputs`; all
 leaves are distinct; and the inputs on each atom `α` have the sign `ε α`, the leaves of `G` on
 `α` the other. The points of a sequent do not depend on its order
-(`UniformPoints.SlackInterpretation.seqPoints_perm`). The inclusion from proof nets is
-`CfgSeries.prod_wire_mem_seqPoints`; the converse is new here, with the types of atoms of
-`LeafTensorProbes.lean`.
+(`UniformPoints.SlackInterpretation.seqPoints_perm`); its proof nets are those of the par of the
+sequent in this order, by Danos and Regnier's theorem, and the linkings of proofs do not depend
+on the order (exchange). The inclusion from proofs, at each interpretation, is
+`CfgSeries.prod_wire_mem_seqPoints`; from proof nets it is
+`CfgSeries.prod_wire_mem_slackUniformPoints`. The converse is new here, with the types of atoms
+of `LeafTensorProbes.lean`.
 
 * **Executing beside the probes** (`exists_pushforward_recordOn_eq_prod_probe`): in the
   interpretation of the probes with the codes `code` (`probeType`), each input meets only its
@@ -44,10 +47,11 @@ leaves are distinct; and the inputs on each atom `α` have the sign `ε α`, the
 The proof departs from the paper's in four places. The paper's probes are the sums
 `u^{(i)} = ∑_m [a^+(y_1), D_{i,1}(y_1), …, a^+(y_m), D_{i,m}(y_m)]` with distinct recorder symbols
 outside a finite set `Q`; here they are exponentials with one code per input, and the recorders
-are terms. The paper reads `τ` off the weights at `[ ]`; here it is read off the membership of
-the composite in the type of `G`. The paper excludes plain terms by choosing `Q` and proves `τ`
-one-to-one by the recorder `D_{i,1}` occurring twice; here a second code excludes the terms, and
-the interpretation by lone literals with the count of the leaves gives the bijection. The paper
+are terms in the sequent's own symbols. The paper reads `τ` off the weights at `[ ]`; here it is
+read off the membership of the composite in the type of `G`. The paper excludes plain terms by
+choosing `Q` and proves `τ` one-to-one by the recorder `D_{i,1}` occurring twice; here a second
+code excludes only the terms `(a, u)` with `a` an input, and the interpretation by lone literals
+with the count of the leaves gives the bijection. The paper
 counts `m! · f(W^m_σ) = 1`; here `z` is rebuilt as the image of its recording, with no count of
 weights.
 
@@ -64,7 +68,8 @@ Package declarations used: `probe`, `literalSeries`, `probeType`, `side_probeTyp
 `expectCount_of_oneSign` (from `Lists/AtOne/Cfg/LiteralFree.lean`); `CfgSeries.single`,
 `CfgSeries.single_apply_self`, `CfgSeries.zero_apply`, `CfgSeries.SupportedOn`,
 `CfgSeries.SupportedOn.mul`, `CfgSeries.SupportedOn.prod`, `CfgSeries.SupportedOn.exp`,
-`CfgSeries.supportedOn_single`, `CfgSeries.pushforward` (from `Lists/AtOne/Cfg/Product.lean`);
+`CfgSeries.supportedOn_single`, `CfgSeries.pushforward`, `CfgSeries.toSeries`,
+`CfgSeries.ofSeries` (from `Lists/AtOne/Cfg/Product.lean`);
 `CfgSeries.expect`, `CfgSeries.expect_single`, `CfgSeries.expect_zero`, `CfgSeries.expect_expect`,
 `CfgSeries.expect_mul_of_supportedOn` (from `Lists/AtOne/Cfg/Expectation.lean`);
 `Series.pushforward_pushforward`, `Series.pushforward_congr`, `Series.pushforward_id` (from
@@ -84,8 +89,9 @@ Package declarations used: `probe`, `literalSeries`, `probeType`, `side_probeTyp
 `Sequent.leaves_map_leaf`, `Sequent.distinctLeaves_map_leaf`, `Formula.leaves_nonempty`,
 `orientedPair`, `injOn_orientedPair`, `ProofLinking.of_leafTensor`,
 `isProofNet_sequentPar_iff` (from `ProofNets/LeafTensors.lean`); `ProofLinking`,
-`ProofLinking.axiomRule`, `Sequent.distinctLeaves_cons`, `IsProofNet`, `Sequent.par` (from
-`ProofNets/`). Core declarations used: `Sign.flip_flip`.
+`ProofLinking.axiomRule`, `Sequent.distinctLeaves_cons`, `IsProofNet`, `Sequent.par`,
+`Formula.leaf`, `Formula.leaves`, `Formula.pars`, `Sequent.leaves`, `Sequent.DistinctLeaves`
+(from `ProofNets/`). Core declarations used: `Sign.flip`, `Sign.flip_flip`, `Item.term`.
 -/
 
 namespace Contraction.AtOne
