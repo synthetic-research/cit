@@ -1346,10 +1346,15 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 % Contraction.LinearContractionSystem.Programme.requirement_execution_sum_execution;
 % in stellar resolution, both,
 % Contraction.labelledSystem_execution_sum_execution, at main 7b1d4bce; by hand:
-% the programmes X and Y as groupoids over R_k of stellar resolution, and the
-% interactions of Definition def:interaction in stellar resolution read as those
-% of Contraction.LinearContractionSystem.GroupoidOver.Accepted, both as for
-% Theorem thm:correspondence; computed, checks C2 and L5 of Appendix app:checks
+% the programmes X and Y over Rcat and their sums read as programmes over R_k
+% of stellar resolution, and their executions as those of
+% Contraction.LinearContractionSystem.GroupoidOver.Accepted, by the readings
+% proved in Lean for Theorem thm:correspondence
+% (Contraction.LabelledProgramme.toProgramme and
+% Contraction.LabelledProgramme.series_eq_map, at main 69dc8359, and
+% Contraction.LabelledProgramme.toAccepted, at main 57458135), not yet
+% composed with these statements; computed, checks C2 and L5 of
+% Appendix app:checks
 
 \begin{proof}
 Let $R := \Req(X) \cup \Req(Y)$, the requirement of $X + Y$ and of
@@ -1393,11 +1398,15 @@ particular when $Y$ is free of $A$.\label{cor:laws-programmes}
 % Contraction.LinearContractionSystem.Programme.series_execution_sum; in
 % stellar resolution, Contraction.labelledSystem_series_execution_execution and
 % Contraction.labelledSystem_series_execution_sum, at main 7b1d4bce; by hand:
-% the programmes X and Y as groupoids over R_k of stellar resolution, and the
-% interactions of Definition def:interaction in stellar resolution read as those
-% of Contraction.LinearContractionSystem.GroupoidOver.Accepted, both as for
-% Theorem thm:correspondence, and the case of a Y free of A, which satisfies (P1)
-% and (P2)
+% the programmes X and Y over Rcat and their sums read as programmes over R_k
+% of stellar resolution, and their executions as those of
+% Contraction.LinearContractionSystem.GroupoidOver.Accepted, by the readings
+% proved in Lean for Theorem thm:correspondence
+% (Contraction.LabelledProgramme.toProgramme and
+% Contraction.LabelledProgramme.series_eq_map, at main 69dc8359, and
+% Contraction.LabelledProgramme.toAccepted, at main 57458135), not yet
+% composed with these statements, and the case of a Y free of A,
+% which satisfies (P1) and (P2)
 
 What if $Y$ satisfies (P1) only? Then $\Req(Y)$ may require occurrences
 of $X$ on $A$ that the first stage, relative to $\Req(X)$ alone, was

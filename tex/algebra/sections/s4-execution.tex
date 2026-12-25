@@ -655,16 +655,22 @@ commutes: the series of the execution is the execution of the series.
 % programme Contraction.LabelledProgramme.interactions, whose objects are the
 % interactions accepted on B relative to R,
 % Contraction.LabelledProgramme.AcceptedOn, and whose morphisms are their
-% isomorphisms, Contraction.LabelledProgramme.InteractionGroupoid, over Rcat
-% by the residual functor Contraction.LabelledProgramme.residualFunctor, with
-% the residuals Contraction.LabelledProgramme.residual, finite in each
-% degree, Contraction.LabelledProgramme.finiteInEachDegree_interactions, and
+% isomorphisms, Contraction.LabelledProgramme.InteractionGroupoid, with
+% finite hom-sets, Contraction.LabelledProgramme.finite_hom_interactionGroupoid,
+% over Rcat by the residual functor
+% Contraction.LabelledProgramme.residualFunctor, with the residuals
+% Contraction.LabelledProgramme.residual, finite in each degree,
+% Contraction.LabelledProgramme.finiteInEachDegree_interactions, and
 % Contraction.LabelledProgramme.series_interactions; and the square, with X_B
 % the programme Contraction.LabelledProgramme.execution of requirement Req(X),
 % Contraction.LabelledProgramme.requirement_interactions, and
 % Contraction.LabelledProgramme.series_execution; at main 57458135, with
-% AcceptedOn and residual at main 69dc8359; through Lemma The stellar reading
-% of Paper I, Contraction.LabelledProgramme.acceptedOn_iff and
+% AcceptedOn and residual at main 69dc8359; with X read over R_k of stellar
+% resolution, Contraction.LabelledProgramme.toProgramme, and Lambda(K) as
+% Lambda, Contraction.LabelledProgramme.series_eq_map and
+% Contraction.map_algebraExecution, at main 69dc8359; through the part of
+% Lemma The stellar reading of Paper I that these programmes need,
+% Contraction.LabelledProgramme.acceptedOn_iff and
 % Contraction.LabelledProgramme.famResidual_eq, at main 69dc8359, and
 % Contraction.LabelledProgramme.toAccepted, at main 57458135, from the
 % theorem for programmes over R_k of a linear contraction system that
@@ -711,7 +717,7 @@ $w / \lvert G \rvert$.
 % hom-sets are finite, finite in each degree, with infinitely many positions
 % over a characteristic-zero field,
 % Contraction.LabelledProgramme.series_execution_eq_of_series_eq, at main
-% 57458135, by Theorem thm:correspondence for them; for programmes over R_k
+% 3bbb762f, by Theorem thm:correspondence for them; for programmes over R_k
 % of a linear contraction system that satisfies (C1) to (C4) and (U),
 % Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq,
 % and in stellar resolution,
