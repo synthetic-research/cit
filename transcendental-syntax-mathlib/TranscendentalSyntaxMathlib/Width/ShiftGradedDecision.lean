@@ -1,16 +1,18 @@
 import TranscendentalSyntaxMathlib.Width.HeightDecision
 import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
+import TranscendentalSyntaxMathlib.Width.ShiftGradedHeights
 import TranscendentalSyntaxMathlib.Width.StateListLength
 
 /-!
 # Deciding (H) for shift-graded programmes
 
-Theorem "Shift-graded clauses"(1) (RES-139, being placed in Paper IV (Resources) Section 7.9),
-the clause "(H) is decidable", for the shift-graded one-symbol programmes with finitely many
-indices, listed in `idx`. The proof of the theorem gives a `d` with (H) ⟺ `H_d`
-(`OneSymbol.shiftGraded_satisfiesH_iff`); the decision computes such a `d` from the programme and
-checks `H_d` by `heightCheck` (`Width/HeightDecision.lean`, Proposition 7.5(2), RES-075, of Paper IV
-at main 1bc4e5e9).
+Theorem "Shift-graded clauses"(2) (RES-139, Paper IV (Resources) Section 7.9), the clause "whether
+it does is decidable", for the shift-graded one-symbol programmes with finitely many indices,
+listed in `idx`. Under (H), `H_d` holds for every `d` that bounds the heights of the arguments of
+the flows of the routes (`OneSymbol.satisfiesHeight_of_word_heights`,
+`Width/ShiftGradedHeights.lean`); the decision computes such a `d` from the programme and checks
+`H_d` by `heightCheck` (`Width/HeightDecision.lean`, Proposition 7.5(2), RES-075, of Paper IV at
+main 1bc4e5e9).
 
 * **A computable bound** (`flowHeightOf`, `natAbs_shiftOf_le_flowHeight`, `wordHeightBound`): the
   largest height `h'` of a flow bounds `h = hgt(P)`, and also `c`, since the shift of a
@@ -20,44 +22,41 @@ at main 1bc4e5e9).
   it is the length of `stateList` (`wordHeightBound_eq_length`). Under (H) the flows of the words
   have arguments of height at most `h' + h' ν'` (`OneSymbol.word_heights_le_bound`, by
   `flow_heights_le_of_cover`).
-* **(H) gives `H_d`** for `d = decisionHeight = 2^(h' + h' ν' + 2)`
-  (`OneSymbol.satisfiesHeight_decisionHeight`, through
-  `OneSymbol.satisfiesHeight_of_route_heights`). Its value is that of `ν'` read off the cover
-  itself (`decisionHeight_eq_length`).
+* **(H) gives `H_d`** for `d = h' + h' ν'` (`OneSymbol.satisfiesHeight_wordHeightBound`).
 * **The check and the decision** (`shiftGradedCheck`, `OneSymbol.shiftGradedCheck_iff`,
-  `OneSymbol.decideSatisfiesH`): (H) holds exactly when `heightCheck` passes at `decisionHeight`;
+  `OneSymbol.decideSatisfiesH`): (H) holds exactly when `heightCheck` passes at `wordHeightBound`;
   the decision of (H) is `decidable_of_iff` of the check, with no classical instance. The number
-  `decisionHeight` is very large, so the check decides in principle; it runs on small heights.
-  It depends on the symbols of the flows as well as on their heights. For `idx = [j]` and the one
-  flow `(x, x) → (x, x)`, of height `1` and with no symbol, `stateList` has `30 · 16 = 480`
-  entries (`5` leaves, `30` terms of height at most `1`, `16` lists of variables), and
-  `decisionHeight = 2^483`. For the identity flow `(x, a) → (x, a)`, also of height `1`,
-  `flowSymbols` is `[b, a, a]`, as it keeps repeated occurrences: `7` leaves, `56` terms,
-  `896` entries, and `decisionHeight = 2^899`. Both values are proved in
-  `Width/DecisionExamples.lean`.
-* **Not the sharper bound.** `decisionHeight` is a computable overestimate of a `d` with
-  (H) ⟺ `H_d`. It does not give `H_(h + c ν)` of the statement of the theorem as revised since
-  it was first placed, which is not formalised (`Width/ShiftGradedClauses.lean`).
+  `wordHeightBound` is large, and the ground values within it are many, so the check decides in
+  principle; it runs on small heights. It depends on the symbols of the flows as well as on their
+  heights. For `idx = [j]` and the one flow `(x, x) → (x, x)`, of height `1` and with no symbol,
+  `stateList` has `30 · 16 = 480` entries (`5` leaves, `30` terms of height at most `1`, `16`
+  lists of variables), and `wordHeightBound = 1 + 480 = 481`. For the identity flow
+  `(x, a) → (x, a)`, also of height `1`, `flowSymbols` is `[b, a, a]`, as it keeps repeated
+  occurrences: `7` leaves, `56` terms, `896` entries, and `wordHeightBound = 897`. Both values are
+  proved in `Width/DecisionExamples.lean`.
+* **A bound on `h + c ν`.** `wordHeightBound` is a computable overestimate of `h + c ν`;
+  (H) ⟺ `H_(h + c ν)` itself is `OneSymbol.shiftGraded_satisfiesH_iff_bound`
+  (`Width/ShiftGradedHeights.lean`). The check uses the larger height because `c` and `ν` are not
+  computed.
 
 The number `ν = stateCount` itself, the least length of a cover, is not computed here. The checks
 take the one-symbol data with `P`; `Width/OneSymbolData.lean` reads them off the clauses, so that
 the decision takes the programme alone (`IsShiftGradedOneSymbol.decideSatisfiesH`).
 
-Uses, from the core: `ResourceOverlay.Disjoint`; `ProtectedFork.height`;
-`ResourceInteraction.Item.literal?`. From Mathlib: `Fintype.ofList`. From this package:
+Uses, from the core: `ResourceOverlay.Disjoint`; `ProtectedFork.height`. From this package:
 `Width/HeightDecision.lean` (`heightCheck`, `OneSymbol.heightCheck_iff`, `positionIndices`,
 `OneSymbol.mem_positionIndices`, `flowSymbols`, `over_flowSymbols`), `Width/ShiftGradedClauses.lean`
-(`ShiftGradedOn`, `closes_of_routes`), `Width/RecordLows.lean` (`GradedLetters`,
+(`ShiftGradedOn`, `closes_of_routes`), `Width/ShiftGradedHeights.lean`
+(`OneSymbol.satisfiesHeight_of_word_heights`), `Width/RecordLows.lean` (`GradedLetters`,
 `flow_heights_le_of_cover`), `Width/WordStates.lean` (`stateList`, `stateCover_stateList`),
 `Width/StateListLength.lean` (`stateListLength`, `length_stateList`),
 `Width/ShiftGradedFlows.lean` (`shiftOf`, `shiftOf_of_disjoint`,
 `IsShiftGraded.shiftGraded_shiftOf`, `exists_common_of_not_disjoint`, `exists_placeAt`,
 `placeAt_le`), `Width/GradedFlows.lean` (`flowHeight`), `Width/RouteFlows.lean`
-(`OneSymbol.satisfiesH_iff_routes`, `literalAt`, `PositionOn`, `HasPosition`),
-`Width/ProgrammeWords.lean` (`IsRoute`, `pathOfWord`), `Width/SharedValues.lean` (`FlowOf`),
-`Width/RouteRelations.lean` (`isRoute_iff_isChain`), `Width/RouteHeights.lean`
-(`OneSymbol.satisfiesHeight_of_route_heights`) and `Width/Matchings.lean` (`SatisfiesH`,
-`SatisfiesHeight.mono`, `SatisfiesHeight.satisfiesH`, `hgt`, `hgt_le`, `le_foldr_max`).
+(`OneSymbol.satisfiesH_iff_routes`, `HasPosition`), `Width/ProgrammeWords.lean` (`IsRoute`,
+`pathOfWord`), `Width/SharedValues.lean` (`FlowOf`), `Width/RouteRelations.lean`
+(`isRoute_iff_isChain`) and `Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight.satisfiesH`,
+`le_foldr_max`).
 -/
 
 namespace Contraction
@@ -126,22 +125,6 @@ theorem wordHeightBound_eq_length (P : ι → Clause Symbol) (b : Symbol)
             (flowSymbols b E (positionIndices P b E negAt idx)) idx).length := by
   rw [wordHeightBound, length_stateList]
 
-/-- The height `2^(h' + h' ν' + 2)` at which `H_d` decides (H). -/
-def decisionHeight (P : ι → Clause Symbol) (b : Symbol) (E : ι → Term Symbol × Term Symbol)
-    (negAt : ι → Nat) (idx : List ι) : Nat :=
-  2 ^ (wordHeightBound P b E negAt idx + 2)
-
-/-- **The decision height is unchanged** by reading the length of the cover off the recurrence:
-it is `2^(h' + h' |stateList| + 2)`. -/
-theorem decisionHeight_eq_length (P : ι → Clause Symbol) (b : Symbol)
-    (E : ι → Term Symbol × Term Symbol) (negAt : ι → Nat) (idx : List ι) :
-    decisionHeight P b E negAt idx =
-      2 ^ (flowHeightOf E (positionIndices P b E negAt idx) +
-        flowHeightOf E (positionIndices P b E negAt idx) *
-          (stateList (flowHeightOf E (positionIndices P b E negAt idx))
-            (flowSymbols b E (positionIndices P b E negAt idx)) idx).length + 2) := by
-  rw [decisionHeight, wordHeightBound_eq_length]
-
 /-- **The computable bound on the flows of the words**: in a shift-graded one-symbol programme
 with finitely many indices that satisfies (H) on `R`, the arguments of the flow of every route
 have height at most `h' + h' ν'` (Theorem "Shift-graded clauses"(1), RES-139, being placed in
@@ -172,57 +155,36 @@ theorem OneSymbol.word_heights_le_bound (hP : OneSymbol P R b E negAt posAt)
     (fun i hi => (List.mem_cons.mp hi).elim (fun e => e ▸ hj) (hjs i))
     ((isRoute_iff_isChain E j js).mp hr) hf
 
-/-- **(H) gives `H_d` at the computed height** (Theorem "Shift-graded clauses"(1), RES-139, being
-placed in Paper IV Section 7.9): a shift-graded one-symbol programme with finitely many indices
-that satisfies (H) on `R` satisfies `H_d` for `d = decisionHeight`. -/
-theorem OneSymbol.satisfiesHeight_decisionHeight (hP : OneSymbol P R b E negAt posAt)
+/-- **(H) gives `H_d` at the computed bound** (Theorem "Shift-graded clauses"(2), RES-139, Paper IV
+Section 7.9, with computable numbers in place of `h`, `c` and `ν`): a shift-graded one-symbol
+programme with finitely many indices that satisfies (H) on `R` satisfies `H_d` for
+`d = h' + h' ν'`, which bounds the flows of its routes (`OneSymbol.word_heights_le_bound`). -/
+theorem OneSymbol.satisfiesHeight_wordHeightBound (hP : OneSymbol P R b E negAt posAt)
     (hsg : ShiftGradedOn P R E) {idx : List ι} (hidx : ∀ j, j ∈ idx) (hH : SatisfiesH P R) :
-    SatisfiesHeight P R (decisionHeight P b E negAt idx) := by
-  classical
-  let _ : Fintype ι := Fintype.ofList idx fun j => hidx j
-  have hh : hgt P R ≤ wordHeightBound P b E negAt idx := by
-    refine (hgt_le fun i a ha hR => ?_).trans (Nat.le_add_right _ _)
-    obtain ⟨k, hk⟩ := List.mem_iff_getElem?.mp ha
-    have hlit : literalAt P i k = some a := by simp [literalAt, hk, Item.literal?]
-    have hpos : PositionOn P R i k := ⟨a, hlit, hR⟩
-    have hi : HasPosition P R i := ⟨k, hpos⟩
-    have hle := le_flowHeightOf (E := E) ((hP.mem_positionIndices hidx).mpr hi)
-    rcases hP.only i k hpos with rfl | rfl
-    · rw [hP.neg i hi] at hlit
-      cases hlit
-      exact le_trans (Nat.le_max_left _ _) hle
-    · rw [hP.pos i hi] at hlit
-      cases hlit
-      exact le_trans (Nat.le_max_right _ _) hle
-  refine (hP.satisfiesHeight_of_route_heights hH (hP.word_heights_le_bound hsg hidx hH)).mono
-    (Nat.max_le.mpr ⟨?_, ?_⟩)
-  · have := Nat.lt_two_pow_self (n := wordHeightBound P b E negAt idx + 2)
-    unfold decisionHeight
-    omega
-  · unfold decisionHeight
-    exact Nat.le_trans (Nat.sub_le _ _) (Nat.pow_le_pow_right (by omega) (by omega))
+    SatisfiesHeight P R (wordHeightBound P b E negAt idx) :=
+  hP.satisfiesHeight_of_word_heights hsg hH (hP.word_heights_le_bound hsg hidx hH)
 
 variable [DecidableEq ι]
 
 /-- **The check of (H)** for a shift-graded one-symbol programme: `heightCheck` at the height
-`decisionHeight`. -/
+`wordHeightBound`. -/
 def shiftGradedCheck (P : ι → Clause Symbol) (b : Symbol) (E : ι → Term Symbol × Term Symbol)
     (negAt : ι → Nat) (idx : List ι) : Bool :=
-  heightCheck P b E negAt idx (decisionHeight P b E negAt idx)
+  heightCheck P b E negAt idx (wordHeightBound P b E negAt idx)
 
-/-- **The check of (H) is correct** (Theorem "Shift-graded clauses"(1), RES-139, being placed in
-Paper IV Section 7.9, the clause "(H) is decidable"): a shift-graded one-symbol programme with
+/-- **The check of (H) is correct** (Theorem "Shift-graded clauses"(2), RES-139, Paper IV
+Section 7.9, the clause "whether it does is decidable"): a shift-graded one-symbol programme with
 finitely many indices, listed in `idx`, satisfies (H) on `R` exactly when `shiftGradedCheck`
 passes. -/
 theorem OneSymbol.shiftGradedCheck_iff (hP : OneSymbol P R b E negAt posAt)
     (hsg : ShiftGradedOn P R E) {idx : List ι} (hidx : ∀ j, j ∈ idx) :
     shiftGradedCheck P b E negAt idx = true ↔ SatisfiesH P R := by
   rw [shiftGradedCheck, hP.heightCheck_iff hidx]
-  exact ⟨SatisfiesHeight.satisfiesH, hP.satisfiesHeight_decisionHeight hsg hidx⟩
+  exact ⟨SatisfiesHeight.satisfiesH, hP.satisfiesHeight_wordHeightBound hsg hidx⟩
 
-/-- **(H) is decidable** (Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV
-Section 7.9) for a shift-graded one-symbol programme with finitely many indices, listed in `idx`:
-by `shiftGradedCheck`, through `decidable_of_iff`. -/
+/-- **(H) is decidable** (Theorem "Shift-graded clauses"(2), RES-139, Paper IV Section 7.9) for a
+shift-graded one-symbol programme with finitely many indices, listed in `idx`: by
+`shiftGradedCheck`, through `decidable_of_iff`. -/
 def OneSymbol.decideSatisfiesH (hP : OneSymbol P R b E negAt posAt) (hsg : ShiftGradedOn P R E)
     {idx : List ι} (hidx : ∀ j, j ∈ idx) : Decidable (SatisfiesH P R) :=
   decidable_of_iff _ (hP.shiftGradedCheck_iff hsg hidx)
