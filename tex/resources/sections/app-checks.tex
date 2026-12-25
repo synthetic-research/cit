@@ -9,10 +9,10 @@ section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
 \texttt{record} lists the Lean declarations that the status lines name,
 at commit \texttt{603d9447} of the main branch of the Lean library of
-this series, and those of Theorem~\ref{thm:scanner} at commit
-\texttt{1d4e9094}: $57$ of them with what each states in the terms of this
-paper and where its scope differs from the statement of the paper, and
-the $37$ others with their places; it also describes each computed
+this series or at the later commit that the status line gives: $85$ of
+them with what each states in the terms of this paper and where its
+scope differs from the statement of the paper, and the $57$ others with
+their places; it also describes each computed
 check, with its counts and the time of one run. The folder
 \texttt{checks} holds the $51$ scripts of the checks and their recorded
 outputs, and its file \texttt{README.md} gives the commands.
@@ -45,9 +45,9 @@ proofs of this paper and replace none of them.
   >{\raggedright\arraybackslash}p{0.29\textwidth}
   >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
 \caption{Checks and mechanisation, section by section. \emph{Lean}: the
-  declarations at commit \texttt{603d9447}, and those of
-  Theorem~\ref{thm:scanner} at commit \texttt{1d4e9094}, with their
-  number, listed in the folder \texttt{record}. \emph{Computed}: the scripts of the folder
+  declarations at commit \texttt{603d9447}, or at the later commit that
+  the status line gives, with their number, listed in the folder
+  \texttt{record}. \emph{Computed}: the scripts of the folder
   \texttt{checks}. \emph{By hand}: what the proofs of the paper do
   without either.}
 \label{checks:tab}\\
@@ -67,19 +67,25 @@ Lean & Computed & By hand\\
   & The two values of the opening example.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:flows}, \nameref{sec:flows}}}\\*[2pt]
   Balanced flows of rank at most $1$, and at most $2$, are closed
-  under paths and execution; depths along paths ($4$).
+  under paths and execution; depths along paths; products in stages;
+  products of balanced flows of any rank are balanced, with their height
+  and, for two flows, their rank ($9$).
   & Products in stages against the unification of all the links of a
   word, with a negative control for closing ($1$ script).
-  & The identities and the compact structure of
-  Theorem~\ref{thm:caps}; paths and cycles
-  (Proposition~\ref{prop:paths-cycles}); balance at every rank.\\[4pt]
+  & Paths and cycles
+  (Proposition~\ref{prop:paths-cycles}).\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:composition}, \nameref{sec:composition}}}\\*[2pt]
-  The composition bound and its attainment; the flows, sizes and
-  residual of the scanner, its one class and its weight; the size of the
-  scanner in bits, with an identifier of the least width that names its
-  $3D + 9$ symbols for each symbol and variable of an argument and for
-  the symbol of each literal; the size of residuals and of pruned terms;
-  pruning commutes with steps ($14$).
+  The composition bound, along paths too, and its attainment; the two
+  compact closed subcategories, for $\Prog$ at $1$ of the calculus; the
+  flows, sizes and residual of the scanner, its one class and its weight;
+  the size of the scanner in bits, with an identifier of the least width
+  that names its $3D + 9$ symbols for each symbol and variable of an
+  argument and for the symbol of each literal; branching depths and the
+  bound on rank that they give; the scanner as a composite, with its one
+  class and its coefficient; the size of residuals and of pruned terms;
+  pruning commutes with steps; the polynomial bound on residuals, the
+  largest residuals at rank at most $2$, with a witness of distinct flows,
+  and their two closed forms ($37$).
   & Pruning and the size bound $(1 + 2m)(h + 1)^2 + m$, with a negative
   control at three variables ($2$ scripts); the composition bound on
   small patterns, and the scanner for $D \le 6$ ($1$ more script), which
@@ -88,9 +94,10 @@ Lean & Computed & By hand\\
   largest residuals at rank at most $2$, along the witnesses for $h \le 8$
   and over all small flows for $m \le 9$ ($1$ more script).
   & The count $(1 + m)h(h + 1)/2 + m$ of
-  Lemma~\ref{lem:pruning}(3); ground codes and the growth of rank
-  (Theorems~\ref{comp:codes} and~\ref{comp:branching}); the upper bound
-  of Theorem~\ref{comp:residual-size}, and
+  Lemma~\ref{lem:pruning}(3); the reading of $\Prog$ at $1$ of the
+  calculus as the $\Prog$ of \compIII{} in Theorem~\ref{thm:caps}, with
+  the condition on the clauses across it; ground codes and the growth of
+  rank (Theorem~\ref{comp:codes} and Corollary~\ref{comp:growth});
   Corollary~\ref{comp:tightness}.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:focus}, \nameref{sec:focus}}}\\*[2pt]
   Ground relations and their congruences; canonical bases and least

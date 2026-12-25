@@ -42,8 +42,9 @@ The part of (X1) on graded series and values at `z = 1` is not formalised here.
 
 Core declarations used: `Interaction.movePositions`, `Interaction.Iso.movePositions`,
 `Interaction.movePositions_movePositions`, `Execution.Correspondence.ofVariant`,
-`Interaction.reindex`, `Interaction.literal_reindex`, `Interaction.admissible_reindex_iff`,
-`Interaction.solvable_reindex_iff`, `Interaction.resolvent_reindex`,
+`Interaction.reindex`, `Interaction.complete_reindex_closed_iff`,
+`Interaction.admissible_reindex_iff`, `Interaction.solvable_reindex_iff`,
+`Interaction.resolvent_reindex`,
 `Interaction.Isomorphic.reindex`, `Execution.mk_eq_mk_iff`. Package declarations used:
 `InstanceIso`, `InstanceIso.autCard`, `InstanceIso.toIso`, `InstanceIso.ofIso`,
 `isomorphic_iff_nonempty_instanceIso`, `interactionWeight`, `groupoidWeight`, and from
@@ -187,12 +188,11 @@ variable {Symbol : Type v} {I : Type u} {J : Type u'}
   {P : Programme Symbol I} {Q : Programme Symbol J} {e : I → J}
 
 /-- Under closure, relabelling the instances along a map that carries lists to lists keeps
-completeness. -/
+completeness: the core's `Interaction.complete_reindex_closed_iff`, for programmes. -/
 theorem complete_reindex_closed_iff (he : ∀ i, Q.clause (e i) = P.clause i) (A : Symbol → Prop)
     (δ : Interaction I) :
-    (δ.reindex e).Complete Q.clause A .closed ↔ δ.Complete P.clause A .closed := by
-  simp only [Interaction.Complete, Interaction.literal_reindex he]
-  rfl
+    (δ.reindex e).Complete Q.clause A .closed ↔ δ.Complete P.clause A .closed :=
+  Interaction.complete_reindex_closed_iff he A δ
 
 /-- Under closure, relabelling the instances along a map that carries lists to lists keeps
 acceptance. No surjectivity is needed, unlike structural maximality. -/
