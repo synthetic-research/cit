@@ -30,7 +30,8 @@ composite `σ · σ' = (m + [no type in q] m', q ∪ q')` makes the selections a
   (C2) and (C4) (`coefficientwise_classWeighted_comm`, from `commute_classWeighted`), which covers
   `D_B`, `D^forced_B` and `D^free_τ` with the marks `1` on the pairs on `B`, `forcedWeight` and
   `freeWeight`; (2) under (C1) and (C2) (`coefficientwise_projectTypes_classWeighted_comm`); and
-  the closing sentence, on `Λ(𝕂)` and on the series, with `cp_{B,R} = cp_{R ∩ 𝕋_B}`
+  the half of the closing sentence on `cp_{B,R}`, under (C1) and (C2), on `Λ(𝕂)` with infinitely
+  many positions and on the series, with `cp_{B,R} = cp_{R ∩ 𝕋_B}`
   (`classProject_eq_toAlgebraEnd`): `cp_{B,R}` commutes with `D_Φ` when every complementary pair
   in `Φ` is free or has its symbol outside `B` (`commute_classProject_selected`,
   `coefficientwise_classProject_selected_comm`) and with `D^free_τ`
@@ -86,7 +87,8 @@ The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locEx
 `toOrbits_mem_supported`, `toOrbits_ne_zero`, `locExp_weighted_mem_supported`,
 `weighted_pow_eq_of_mem_supported` and `weighted_single_eq_zero`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `coefficientwise`,
-`coefficientwise_mul`, `coefficientwise_one`, `locExp_zero` and `mul_locExp_mul_mul_locExp`
+`coefficientwise_mul`, `coefficientwise_one`, `coefficientwise_comm_of_commute`, `locExp_zero`
+and `mul_locExp_mul_mul_locExp`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
 `algebraExpectation` (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
 `toAlgebraEnd`, `toAlgebraEnd_mul`, `toAlgebraEnd_one`, `toAlgebraEnd_eq_iff`,
@@ -1523,12 +1525,6 @@ theorem coefficientwise_algebraSelectionExpectation_castMarks_comp_iff [CharZero
 
 /-! ### Lemma 5.5 on the configuration algebra and on its series -/
 
-/-- Two operators that commute on `Λ(𝕂)` commute coefficientwise on its series. -/
-theorem coefficientwise_comm_of_commute {T T' : Module.End k K.ClassAlgebra} (h : Commute T T')
-    (F : PowerSeries K.ClassAlgebra) :
-    coefficientwise T (coefficientwise T' F) = coefficientwise T' (coefficientwise T F) := by
-  rw [← coefficientwise_mul, ← coefficientwise_mul, h.eq]
-
 /-- **Lemma 5.5(1)** (ALG-046) on the series `Λ(𝕂)[[z]]`: in a linear contraction system that
 satisfies (C1), (C2) and (C4), `D_m D_{m'} = D_{m'} D_m` for marks `m` and `m'` in the field, the
 operators applied coefficientwise. `D_B`, `D^forced_B` and `D^free_τ` are such operators, with
@@ -1539,7 +1535,7 @@ theorem coefficientwise_classWeighted_comm (h1 : K.TypesKept) (h2 : K.Natural) (
     (c c' : Sym2 Ty → k) (F : PowerSeries K.ClassAlgebra) :
     coefficientwise (K.classWeighted c) (coefficientwise (K.classWeighted c') F) =
       coefficientwise (K.classWeighted c') (coefficientwise (K.classWeighted c) F) :=
-  K.coefficientwise_comm_of_commute (K.commute_classWeighted h1 h2 h4 c c') F
+  coefficientwise_comm_of_commute (K.commute_classWeighted h1 h2 h4 c c') F
 
 /-- **Lemma 5.5(2)** (ALG-046) on the series `Λ(𝕂)[[z]]`: in a linear contraction system that
 satisfies (C1) and (C2), `cp_q D_m = D_m cp_q` for a set of types `q` if no complementary pair with
@@ -1551,7 +1547,7 @@ theorem coefficientwise_projectTypes_classWeighted_comm (h1 : K.TypesKept) (h2 :
         (coefficientwise (K.classWeighted c) F) =
       coefficientwise (K.classWeighted c)
         (coefficientwise (K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes q))) F) :=
-  K.coefficientwise_comm_of_commute (K.commute_algebraProjectTypes_classWeighted h1 h2 hc) F
+  coefficientwise_comm_of_commute (K.commute_algebraProjectTypes_classWeighted h1 h2 hc) F
 
 /-- `cp_{B,R} = cp_{R ∩ 𝕋_B}` on `Λ(𝕂)` (Definition 3.7, ALG-015): `classProject R B` is the
 projection of the set of types `R ∩ 𝕋_B`, read in classes. -/
@@ -1580,9 +1576,9 @@ theorem isFree_inter_typesOn_of_not_edgeOn {e : Sym2 Ty} (he : K.IsComplementary
   · rw [K.sym_eq hab]
     exact hxf
 
-/-- **Lemma 5.5, the closing sentence** (ALG-046) on `Λ(𝕂)`, for `D_Φ`: in a linear contraction
-system that satisfies (C1) and (C2), `cp_{B,R}` commutes with `D_Φ` if every complementary pair in
-`Φ` is free or has its symbol outside `B`. -/
+/-- **Lemma 5.5, the closing sentence** (ALG-046) on `Λ(𝕂)` with infinitely many positions, for
+`D_Φ`: in a linear contraction system that satisfies (C1) and (C2), `cp_{B,R}` commutes with `D_Φ`
+if every complementary pair in `Φ` is free or has its symbol outside `B`. -/
 theorem commute_classProject_selected (h1 : K.TypesKept) (h2 : K.Natural) {R : Set Ty}
     {B : Set Sym} {Φ : Set (Sym2 Ty)}
     (hΦ : ∀ e ∈ Φ, K.IsComplementaryPair e → IsFree R e ∨ ¬ K.EdgeOn B e) :
@@ -1596,9 +1592,9 @@ theorem commute_classProject_selected (h1 : K.TypesKept) (h2 : K.Natural) {R : S
   · exact fun a ha haq => hfree a ha haq.1
   · exact K.isFree_inter_typesOn_of_not_edgeOn he hB R
 
-/-- **Lemma 5.5, the closing sentence** (ALG-046) on `Λ(𝕂)`, for `D^free_τ`: in a linear
-contraction system that satisfies (C1) and (C2), `cp_{B,R}` commutes with `D^free_τ`, also on the
-symbols of `B`, since a free pair has no type in `R`. -/
+/-- **Lemma 5.5, the closing sentence** (ALG-046) on `Λ(𝕂)` with infinitely many positions, for
+`D^free_τ`: in a linear contraction system that satisfies (C1) and (C2), `cp_{B,R}` commutes with
+`D^free_τ`, also on the symbols of `B`, since a free pair has no type in `R`. -/
 theorem commute_classProject_freeWeight (h1 : K.TypesKept) (h2 : K.Natural) (R : Set Ty)
     (B : Set Sym) (τ : Sym → k) :
     Commute (K.classProject R B).toLinearMap (K.classWeighted (K.freeWeight R τ)) := by
@@ -1621,7 +1617,7 @@ theorem coefficientwise_classProject_selected_comm (h1 : K.TypesKept) (h2 : K.Na
         (coefficientwise (K.classWeighted (Φ.indicator 1)) F) =
       coefficientwise (K.classWeighted (Φ.indicator 1))
         (coefficientwise (K.classProject R B).toLinearMap F) :=
-  K.coefficientwise_comm_of_commute (K.commute_classProject_selected h1 h2 hΦ) F
+  coefficientwise_comm_of_commute (K.commute_classProject_selected h1 h2 hΦ) F
 
 /-- **Lemma 5.5, the closing sentence** (ALG-046) on the series `Λ(𝕂)[[z]]`, for `D^free_τ`: under
 (C1) and (C2), `cp_{B,R}` commutes coefficientwise with `D^free_τ`, also on the symbols of `B`. -/
@@ -1631,7 +1627,7 @@ theorem coefficientwise_classProject_freeWeight_comm (h1 : K.TypesKept) (h2 : K.
         (coefficientwise (K.classWeighted (K.freeWeight R τ)) F) =
       coefficientwise (K.classWeighted (K.freeWeight R τ))
         (coefficientwise (K.classProject R B).toLinearMap F) :=
-  K.coefficientwise_comm_of_commute (K.commute_classProject_freeWeight h1 h2 R B τ) F
+  coefficientwise_comm_of_commute (K.commute_classProject_freeWeight h1 h2 R B τ) F
 
 end Series
 
