@@ -18,8 +18,7 @@ and any set `R` of symbols:
 * (2) `uniformHeight_iff_cycleRankOne`: `P` satisfies `UH` on `R` exactly when it satisfies (H) on
   `R` and the least heights of its connected matchings of cycle rank `1` are bounded.
 
-Part (3), on indices with at most two positions on `R` and the matchings of closed walks, stays
-by hand.
+Part (3) is in `Width/WalkMatchings.lean`.
 
 The measures are the paper's: `sizeOnR P R` is `|P|`, the sum of the sizes (numbers of nodes) of
 the arguments on `R`; `maxPositionsOnR P R` is `δ`, the largest number of positions on `R` of an
@@ -36,14 +35,16 @@ from a descendant with its key, through the closing of the context between them
 (`AddressTree.exists_familyWithin_of_cycleRankOne`). Where the paper takes tidy principal unifiers
 of the parts, the families of the parts are glued into one family, a principal unifier of the
 glued system is taken, and the links are cut with the facts of `Unification/CutHeights.lean`.
-Every bound on the way is at most the paper's, so `d` is the paper's.
+The cut systems are counted in pairs, at most the paper's sizes, and steps (a) and (b) end at
+the paper's e'_k and e_k, so `d` is the paper's.
 
 Uses, from the core: `Interaction`, `Literal`, `nodes`, `slot`, `slot_inj`, `Term.rename`,
 `Term.Absent`, `Term.absent_subst_var`, `FiniteUnification.Solves`, `Solves.of_subset`,
-`solves_append_iff`, `Principal.var_of_unused`, `transform`, `Unused`; `ProtectedFork.height`.
+`solves_append_iff`, `Principal.var_of_unused`, `transform`, `Unused`,
+`ResourceClosure.principal_exists`; `ProtectedFork.height`.
 From this package: `Unification/UnifierHeight.lean` (`pairNodes`, `systemPairs`,
 `nodes_eq_pairs`, `height_le_pairs`, `length_pairNodes_subst_var`), `Unification/CutHeights.lean`
-(`exists_principal_of_solvable`, `Principal.height_subst_le`, `Principal.exists_cut`,
+(`Principal.height_subst_le`, `Principal.exists_cut`,
 `length_pairNodes_subst_of_vars`, `length_systemPairs`),
 `Width/TreeParts.lean` (`SolvedOn`, `equationsAt`, `linkEquation_eq_some`, `inside`, `children`,
 `solvedOn_below_of_children`, `solvedOn_familyOf`, `mem_inside_subtree_iff`,
@@ -327,7 +328,7 @@ theorem exists_solvedOn_of_children (hT : T.WellFormed) (hp : T.Partners P R)
       (instanceBound (sizeOnR P R) (maxPositionsOnR P R) e) F := by
   have hB := solvedOn_below_of_children hT G hG
   have hθ' := hB.solves hT
-  obtain ⟨κ, hκ⟩ := Unifiers.exists_principal_of_solvable ⟨_, hθ'⟩
+  obtain ⟨κ, hκ⟩ := ResourceClosure.principal_exists ⟨_, hθ'⟩
   have hsolv : ∃ ρ, Solves (T.equationsAt P (T.inside fun a => g <:+ a ∧ a ≠ g) ++
       T.equationsAt P (T.children g)) ρ := by
     rw [← equationsAt_append]
@@ -463,7 +464,7 @@ theorem exists_solvedOn_of_context (hT : T.WellFormed) (hp : T.Partners P R)
         T.inside (fun a => x' :: (c₀ ++ g) <:+ a))) (T.globalOf F) := by
     rw [equationsAt_append, solves_append_iff]
     exact ⟨hFC.solves hT, hF2.solves hT⟩
-  obtain ⟨κ, hκ⟩ := Unifiers.exists_principal_of_solvable ⟨_, hθ'⟩
+  obtain ⟨κ, hκ⟩ := ResourceClosure.principal_exists ⟨_, hθ'⟩
   have hsolv : ∃ ρ, Solves (T.equationsAt P
       (T.inside (fun a => g <:+ a ∧ ¬ x' :: (c₀ ++ g) <:+ a) ++
         T.inside (fun a => x' :: (c₀ ++ g) <:+ a)) ++
