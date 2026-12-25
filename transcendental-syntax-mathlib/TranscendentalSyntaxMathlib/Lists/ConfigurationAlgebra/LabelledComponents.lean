@@ -8,8 +8,9 @@ Paper II (Algebra) at main 67ceca11, Definition 2.2 (ALG-003), the components of
 configuration, "those of its values", its connectedness and its labels `labels(K)`, and the part
 of Proposition 2.8 (ALG-009) that is about labelled configurations: the monomials in distinct
 connected labelled configurations are exactly the labelled configurations, each once. The proofs
-follow those for configurations (`Lists/ConfigurationAlgebra/Components.lean`), whose relation of
-joined positions they reuse on the values.
+follow those for configurations (`Lists/ConfigurationAlgebra/Components.lean`): the relation of
+joined positions, its classes and the classes of two families side by side are those of the
+values, so their lemmas are the lemmas for configurations, applied to the values.
 
 **Components.** In a family of labelled expressions, two positions are *joined* when their values
 have a variable in common (`LabelledConfiguration.Joined`, the relation `Configuration.Joined` of
@@ -44,11 +45,13 @@ The package declarations used are `LabelledExpression`, `LabelledExpression.rena
 `LabelledConfiguration.ofFamily_comp_equiv`, `LabelledConfiguration.ofFamily_eq_ofFamily_iff`,
 `LabelledConfiguration.FVarOf` and `LabelledConfiguration.ofFamily_sum_elim`
 (`Lists/ConfigurationAlgebra/LabelledConfiguration.lean`); `VarOf` and `Apart`
-(`Lists/ConfigurationAlgebra/Configuration.lean`); and `Configuration.Joined`,
-`Configuration.componentSetoid`, `Configuration.componentEquiv`,
-`Configuration.componentEquiv_mk`, `Configuration.componentSetoid_rename_iff` and
-`Configuration.eqvGen_restrict` (`Lists/ConfigurationAlgebra/Components.lean`). The core
-declarations used are `Item` and `Item.vars`.
+(`Lists/ConfigurationAlgebra/Configuration.lean`); and `multiset_prod_iff_of_mul_iff`,
+`Configuration.Joined`, `Configuration.componentSetoid`, `Configuration.componentEquiv`,
+`Configuration.componentEquiv_mk`, `Configuration.componentSetoid_rename_iff`,
+`Configuration.eqvGen_restrict`, `Configuration.eqvGen_joined_inl`,
+`Configuration.eqvGen_joined_inr`, `Configuration.SameSide`, `Configuration.sameSide_of_eqvGen`
+and `Configuration.componentSetoid_sum_iff` (`Lists/ConfigurationAlgebra/Components.lean`). The
+core declarations used are `Item` and `Item.vars`.
 -/
 
 namespace Contraction
@@ -197,59 +200,40 @@ section Sum
 
 variable {ι κ : Type*} {e : ι → LabelledExpression Symbol} {e' : κ → LabelledExpression Symbol}
 
+/-- The values of two families side by side are the families of their values side by side. -/
+theorem value_sum_elim :
+    (fun a => (Sum.elim e e' a).value) = Sum.elim (fun i => (e i).value) fun k => (e' k).value :=
+  Sum.comp_elim LabelledExpression.value e e'
+
 theorem eqvGen_joined_inl {i j : ι} (h : Relation.EqvGen (Joined e) i j) :
     Relation.EqvGen (Joined (Sum.elim e e')) (.inl i) (.inl j) := by
-  induction h with
-  | rel x y hxy => exact Relation.EqvGen.rel _ _ hxy
-  | refl x => exact Relation.EqvGen.refl _
-  | symm x y _ ih => exact Relation.EqvGen.symm _ _ ih
-  | trans x y z _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
+  change Relation.EqvGen (Configuration.Joined fun a => (Sum.elim e e' a).value) _ _
+  rw [value_sum_elim]
+  exact Configuration.eqvGen_joined_inl h
 
 theorem eqvGen_joined_inr {k l : κ} (h : Relation.EqvGen (Joined e') k l) :
     Relation.EqvGen (Joined (Sum.elim e e')) (.inr k) (.inr l) := by
-  induction h with
-  | rel x y hxy => exact Relation.EqvGen.rel _ _ hxy
-  | refl x => exact Relation.EqvGen.refl _
-  | symm x y _ ih => exact Relation.EqvGen.symm _ _ ih
-  | trans x y z _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
+  change Relation.EqvGen (Configuration.Joined fun a => (Sum.elim e e' a).value) _ _
+  rw [value_sum_elim]
+  exact Configuration.eqvGen_joined_inr h
 
-/-- Being in one class of one of two families. -/
-def SameSide (e : ι → LabelledExpression Symbol) (e' : κ → LabelledExpression Symbol) :
-    ι ⊕ κ → ι ⊕ κ → Prop
-  | .inl i, .inl j => Relation.EqvGen (Joined e) i j
-  | .inr k, .inr l => Relation.EqvGen (Joined e') k l
-  | _, _ => False
+/-- Being in one class of one of two families: `Configuration.SameSide` of their values. -/
+abbrev SameSide (e : ι → LabelledExpression Symbol) (e' : κ → LabelledExpression Symbol) :
+    ι ⊕ κ → ι ⊕ κ → Prop :=
+  Configuration.SameSide (fun i => (e i).value) fun k => (e' k).value
 
 theorem sameSide_of_eqvGen (hap : ∀ x, FVarOf x e → ¬ FVarOf x e')
     {a b : ι ⊕ κ} (h : Relation.EqvGen (Joined (Sum.elim e e')) a b) : SameSide e e' a b := by
-  induction h with
-  | rel x y hxy =>
-    obtain ⟨v, hx, hy⟩ := hxy
-    rcases x with x | x <;> rcases y with y | y
-    · exact Relation.EqvGen.rel _ _ ⟨v, hx, hy⟩
-    · exact hap v ⟨x, hx⟩ ⟨y, hy⟩
-    · exact hap v ⟨y, hy⟩ ⟨x, hx⟩
-    · exact Relation.EqvGen.rel _ _ ⟨v, hx, hy⟩
-  | refl x => rcases x with x | x <;> exact Relation.EqvGen.refl _
-  | symm x y _ ih =>
-    rcases x with x | x <;> rcases y with y | y <;> simp only [SameSide] at ih ⊢
-    · exact Relation.EqvGen.symm _ _ ih
-    · exact Relation.EqvGen.symm _ _ ih
-  | trans x y z _ _ ih₁ ih₂ =>
-    rcases x with x | x <;> rcases y with y | y <;> rcases z with z | z <;>
-      simp only [SameSide] at ih₁ ih₂ ⊢
-    · exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
-    · exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
+  change Relation.EqvGen (Configuration.Joined fun a => (Sum.elim e e' a).value) _ _ at h
+  rw [value_sum_elim] at h
+  exact Configuration.sameSide_of_eqvGen hap h
 
 theorem componentSetoid_sum_iff
     (hap : ∀ x, FVarOf x e → ¬ FVarOf x e') {a b : ι ⊕ κ} :
     componentSetoid (Sum.elim e e') a b ↔ SameSide e e' a b := by
-  refine ⟨sameSide_of_eqvGen hap, fun h => ?_⟩
-  rcases a with a | a <;> rcases b with b | b
-  · exact eqvGen_joined_inl h
-  · exact h.elim
-  · exact h.elim
-  · exact eqvGen_joined_inr h
+  change Configuration.componentSetoid (fun a => (Sum.elim e e' a).value) a b ↔ _
+  rw [value_sum_elim]
+  exact Configuration.componentSetoid_sum_iff hap
 
 /-- The classes of two families whose values have no variable in common, side by side: the
 classes of each. -/
@@ -389,15 +373,6 @@ theorem components_prod (M : Multiset (LabelledConfiguration Symbol)) :
   | empty => simp
   | cons D M ih => simp [components_mul, ih]
 
-/-- A property that holds of a product exactly when it holds of both factors, and holds of `[ ]`,
-holds of a product of a multiset exactly when it holds of each factor. -/
-theorem prod_iff_of_mul_iff {P : LabelledConfiguration Symbol → Prop} (h₁ : P 1)
-    (hmul : ∀ C D, P (C * D) ↔ P C ∧ P D) (M : Multiset (LabelledConfiguration Symbol)) :
-    P M.prod ↔ ∀ D ∈ M, P D := by
-  induction M using Multiset.induction_on with
-  | empty => simpa using h₁
-  | cons D M ih => simp [hmul, ih]
-
 /-- A labelled configuration is *connected* when it has exactly one component, itself (Paper II
 (Algebra) at main 67ceca11, Definition 2.2, ALG-003). The empty labelled configuration has no
 component, so it is not connected. -/
@@ -478,7 +453,7 @@ holds of a labelled configuration exactly when it holds of each of its component
 theorem forall_mem_components_iff {P : LabelledConfiguration Symbol → Prop} (h₁ : P 1)
     (hmul : ∀ C D, P (C * D) ↔ P C ∧ P D) (K : LabelledConfiguration Symbol) :
     (∀ D ∈ components K, P D) ↔ P K := by
-  rw [← prod_iff_of_mul_iff h₁ hmul, prod_components]
+  rw [← multiset_prod_iff_of_mul_iff h₁ hmul, prod_components]
 
 /-- **Unique factorisation** (Paper II (Algebra) at main 67ceca11, Proposition 2.8, ALG-009, for
 the labelled configurations): the products of the multisets of connected labelled configurations
@@ -526,6 +501,19 @@ def labels (K : LabelledConfiguration Symbol) : Set (Label Symbol) :=
 theorem labels_mk (L : List (LabelledExpression Symbol)) :
     (mk L).labels = {a | ∃ x ∈ L, x.label = a} :=
   rfl
+
+theorem labels_ofMultiset (m : Multiset (LabelledExpression Symbol)) :
+    (ofMultiset m).labels = {a | ∃ x ∈ m, x.label = a} :=
+  Quotient.inductionOn m fun L => labels_mk L
+
+/-- The labels of the labelled configuration of a finite family are those of its members. -/
+theorem labels_ofFamily {ι : Type*} [Fintype ι] (e : ι → LabelledExpression Symbol) :
+    (ofFamily e).labels = Set.range fun i => (e i).label := by
+  rw [ofFamily, labels_ofMultiset]
+  ext a
+  simp only [Multiset.mem_map, Finset.mem_val, Finset.mem_univ, true_and, Set.mem_ofPred_eq,
+    Set.mem_range]
+  exact ⟨fun ⟨_, ⟨i, rfl⟩, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨e i, ⟨i, rfl⟩, h⟩⟩
 
 @[simp] theorem labels_one : (1 : LabelledConfiguration Symbol).labels = ∅ :=
   Set.eq_empty_of_forall_notMem fun _ ⟨_, hx, _⟩ => List.not_mem_nil hx
