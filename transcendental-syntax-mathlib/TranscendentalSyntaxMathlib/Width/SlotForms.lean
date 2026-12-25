@@ -138,12 +138,17 @@ def subtermAt : Term Symbol → List Bool → Term Symbol
     | .var x, _ => .var x
     | .symbol s, _ => .symbol s
 
+/-- The subterm at the empty address is the term itself. -/
 @[simp] theorem subtermAt_nil (t : Term Symbol) : subtermAt t [] = t := by
   cases t <;> rfl
 
+/-- The subterm of a pair at an address that starts with `false`, the paper's `1`, is that of
+its left term. -/
 @[simp] theorem subtermAt_pair_false (a b : Term Symbol) (q : List Bool) :
     subtermAt (.pair a b) (false :: q) = subtermAt a q := rfl
 
+/-- The subterm of a pair at an address that starts with `true`, the paper's `2`, is that of
+its right term. -/
 @[simp] theorem subtermAt_pair_true (a b : Term Symbol) (q : List Bool) :
     subtermAt (.pair a b) (true :: q) = subtermAt b q := rfl
 

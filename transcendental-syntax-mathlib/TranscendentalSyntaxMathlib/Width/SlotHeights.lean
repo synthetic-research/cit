@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.BigOperators.Group.List
 import TranscendentalSyntax.Interactions.Slots
 import TranscendentalSyntax.Width.Chains.PathClosure
 import TranscendentalSyntax.Width.Patterns.FinitePatterns
@@ -52,7 +53,8 @@ Uses, from the core: `ResourceClosure.principal_exists`, `ResourceAlphabet.finit
 (`over_of_flowOf_rules`), `Width/ProgrammeWords.lean` (`pathOfWord`, `coversWords_iff`),
 `Width/DisjointCertificate.lean` (`CoversProducts`), `Width/SharedValues.lean` (`FlowOf`,
 `realizes_of_flowOf`), `Width/DisjointProducts.lean` (`realizes_one_iff`) and
-`Width/Matchings.lean` (`le_foldr_max`).
+`Width/Matchings.lean` (`le_foldr_max`). From Mathlib: `List.le_sum_of_mem`,
+`List.sum_le_length_nsmul` and `List.Sublist.sum_le_sum`.
 -/
 
 namespace Contraction
@@ -103,38 +105,6 @@ theorem height_subst_le_of {σ : Nat → Term Symbol} {B : Nat} :
       omega
 
 /-! ## Low common instances -/
-
-/-- A member of a list is at most the sum of the list, through a map. -/
-theorem le_sum_map_of_mem {α : Type*} {f : α → Nat} : ∀ {l : List α} {a : α}, a ∈ l →
-    f a ≤ (l.map f).sum
-  | _ :: _, _, .head _ => by simp only [List.map_cons, List.sum_cons]; omega
-  | b :: l, a, .tail _ h => by
-      have := le_sum_map_of_mem (f := f) h
-      simp only [List.map_cons, List.sum_cons]
-      omega
-
-/-- A sum of at most `n` each is at most the length times `n`. -/
-theorem sum_map_le_mul {α : Type*} (f : α → Nat) (n : Nat) : ∀ (l : List α),
-    (∀ a ∈ l, f a ≤ n) → (l.map f).sum ≤ l.length * n
-  | [], _ => by simp
-  | a :: l, h => by
-      have h₁ := h a List.mem_cons_self
-      have h₂ := sum_map_le_mul f n l fun b hb => h b (List.mem_cons_of_mem _ hb)
-      simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
-      omega
-
-/-- Filtering a list does not increase a sum over it. -/
-theorem sum_map_filter_le {α : Type*} (p : α → Bool) (f : α → Nat) : ∀ (l : List α),
-    ((l.filter p).map f).sum ≤ (l.map f).sum
-  | [] => by simp
-  | a :: l => by
-      have := sum_map_filter_le p f l
-      by_cases ha : p a = true
-      · simp only [List.filter_cons, ha, ↓reduceIte, List.map_cons, List.sum_cons]
-        omega
-      · simp only [List.filter_cons, ha, Bool.false_eq_true, ↓reduceIte, List.map_cons,
-          List.sum_cons]
-        omega
 
 /-- **The bound on common instances** of the terms of `M`: twice the number of the terms times
 their total number of pairs. -/
@@ -194,22 +164,23 @@ theorem exists_common_instance (L : List (Term Symbol)) (v : Term Symbol)
         intro k
         by_cases hk : k < (r₀ :: rs).length
         · rw [hrk k hk]
-          exact le_sum_map_of_mem (f := fun r => (Unifiers.pairNodes r).length)
-            (List.getElem_mem hk)
+          exact List.le_sum_of_mem (List.mem_map_of_mem
+            (f := fun r => (Unifiers.pairNodes r).length) (List.getElem_mem hk))
         · rw [hr0 k hk]
           exact Nat.zero_le _
       have hlen : (Unifiers.systemPairs eqs).length = (eqs.map fun e =>
           (Unifiers.pairNodes e.1).length + (Unifiers.pairNodes e.2).length).sum := by
         simp only [Unifiers.systemPairs, List.length_flatMap, List.length_append]
       rw [hlen]
-      refine (sum_map_le_mul _ (2 * ((r₀ :: rs).map fun r => (Unifiers.pairNodes r).length).sum)
-        eqs fun e he => ?_).trans ?_
-      · obtain ⟨k, -, rfl⟩ := List.mem_map.mp he
+      refine (List.sum_le_length_nsmul _
+        (2 * ((r₀ :: rs).map fun r => (Unifiers.pairNodes r).length).sum) fun n hn => ?_).trans ?_
+      · obtain ⟨e, he, rfl⟩ := List.mem_map.mp hn
+        obtain ⟨k, -, rfl⟩ := List.mem_map.mp he
         simp only [Term.rename, Unifiers.length_pairNodes_subst_var]
         have h₁ := hS 0
         have h₂ := hS k
         omega
-      · simp only [eqs, List.length_map, List.length_range, commonBound]
+      · simp only [eqs, List.length_map, List.length_range, commonBound, Nat.nsmul_eq_mul]
         rw [Nat.mul_left_comm, Nat.mul_assoc]
     · intro r' hr'
       obtain ⟨k, hk, rfl⟩ := List.getElem_of_mem hr'
@@ -220,7 +191,7 @@ theorem exists_common_instance (L : List (Term Symbol)) (v : Term Symbol)
       rw [h, Term.subst_rename, hrk k hk]
 
 /-- **The low common instance** of the terms of `M` of which `v` is an instance: a common
-instance of them of height at most `commonBound M` (`exists_low_instance`). -/
+instance of them of height at most `commonBound M`, by `exists_common_instance` for those terms. -/
 theorem exists_low_instance (M : List (Term Symbol)) (v : Term Symbol) :
     ∃ w : Term Symbol, height w ≤ commonBound M ∧ ∀ r ∈ M, Instance v r → Instance w r := by
   classical
@@ -229,7 +200,7 @@ theorem exists_low_instance (M : List (Term Symbol)) (v : Term Symbol) :
   refine ⟨w, hw.trans ?_, fun r hr hv => hwL r (List.mem_filter.mpr ⟨hr, by simpa using hv⟩)⟩
   unfold commonBound
   exact Nat.mul_le_mul (Nat.mul_le_mul_left 2 (List.length_filter_le _ M))
-    (sum_map_filter_le _ _ M)
+    (((List.filter_sublist (l := M)).map _).sum_le_sum fun _ _ => Nat.zero_le _)
 
 /-- The low common instance of the terms of `M` of which `v` is an instance. -/
 noncomputable def lowInstance (M : List (Term Symbol)) (v : Term Symbol) : Term Symbol :=
@@ -628,10 +599,12 @@ def workingSlotList (c : Cut) (t : Term Symbol) : List (Term Symbol) :=
 def sinkSlotList (c : Cut) (t : Term Symbol) : List (Term Symbol) :=
   (c.slots t).filterMap fun p => if p.1 then some p.2 else none
 
+/-- A working slot of a term is listed by `workingSlotList`. -/
 theorem mem_workingSlotList {c : Cut} {t w : Term Symbol} (h : (false, w) ∈ c.slots t) :
     w ∈ c.workingSlotList t :=
   List.mem_filterMap.mpr ⟨(false, w), h, rfl⟩
 
+/-- A slot of a term at a sink is listed by `sinkSlotList`. -/
 theorem mem_sinkSlotList {c : Cut} {t w : Term Symbol} (h : (true, w) ∈ c.slots t) :
     w ∈ c.sinkSlotList t :=
   List.mem_filterMap.mpr ⟨(true, w), h, rfl⟩
