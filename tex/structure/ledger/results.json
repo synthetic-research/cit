@@ -673,7 +673,8 @@
    "cited_by": [
     "def:two-groupoids",
     "staging:lem:stellar-reading",
-    "context:lem-closure"
+    "context:lem-closure",
+    "lem:expansion"
    ],
    "fingerprint": "ff1acde70d4c7c8f",
    "proof_fingerprint": null,
@@ -2851,7 +2852,9 @@
    "cites_sections": [],
    "cited_by": [
     "lem:stellar-system",
-    "context:lem-gluing"
+    "context:lem-gluing",
+    "lem:expansion",
+    "lem:plain-collapse"
    ],
    "fingerprint": "f59393e81228f830",
    "proof_fingerprint": "c6c8c093379f55f1",
@@ -2887,7 +2890,9 @@
     "plain:values-decide",
     "lem:inert",
     "context:lem-required-labels",
-    "context:lem-gluing"
+    "context:lem-gluing",
+    "lem:expansion",
+    "lem:plain-collapse"
    ],
    "fingerprint": "6f6ba10fc68d1a73",
    "proof_fingerprint": null,
@@ -3552,6 +3557,8 @@
    "cites_sections": [],
    "cited_by": [
     "thm:forgetting",
+    "lem:expansion",
+    "lem:plain-collapse",
     "thm:surjection"
    ],
    "fingerprint": "c1d024da149f5c33",
@@ -4518,15 +4525,178 @@
    "checks": []
   },
   {
+   "id": "STR-404",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.47",
+   "title": "Plain expansion",
+   "label": "lem:expansion",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 277,
+   "end_line": 295,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "Lean",
+   "status": "Lean Staging.admissible_expand, Staging.solvable_expand_iff, Staging.variant_resolvent_expand, Staging.expand_spec, Staging.Isomorphic.expand, Staging.complete_expand_maximal, Staging.accepted_expand_maximal, at main 8438f77d",
+   "lean": [
+    {
+     "name": "Staging.admissible_expand",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
+     "line": 716
+    },
+    {
+     "name": "Staging.solvable_expand_iff",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
+     "line": 400
+    },
+    {
+     "name": "Staging.variant_resolvent_expand",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
+     "line": 523
+    },
+    {
+     "name": "Staging.expand_spec",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
+     "line": 750
+    },
+    {
+     "name": "Staging.Isomorphic.expand",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Expansion.lean",
+     "line": 876
+    },
+    {
+     "name": "Staging.complete_expand_maximal",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Completeness.lean",
+     "line": 175
+    },
+    {
+     "name": "Staging.accepted_expand_maximal",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean",
+     "line": 179
+    }
+   ],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 301,
+     "end_line": 358
+    }
+   ],
+   "cites": [
+    "fact:staged-unification",
+    "lem:inert",
+    "fact:descent",
+    "def:iso"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "lem:plain-collapse",
+    "thm:surjection",
+    "prop:rig-finite"
+   ],
+   "fingerprint": "d027bf0a9b65f6bf",
+   "proof_fingerprint": "91bcc5ccca894d59",
+   "statement": "Let $\\varepsilon$ be a solvable interaction over $Q + r(P_A)$, admissible\non $A$.\n\\begin{enumerate}\n\\item $\\Expand(\\varepsilon)$ is a solvable interaction over $Q + P$,\n  admissible on $A$, and its plain residual is a variant of that of\n  $\\varepsilon$: $r(\\Expand(\\varepsilon)) \\var r(\\varepsilon)$.\n\\item Isomorphic interactions have isomorphic expansions.\n\\item If $\\varepsilon$ is complete, and \\cond{keeps partners} and\n  \\cond{finds partners} hold, then $\\Expand(\\varepsilon)$ is complete.\n\\end{enumerate}\nHence, under \\cond{keeps partners} and \\cond{finds partners}, expansion\ninduces a map of classes that keeps plain residuals up to variants:\n\\begin{leftdisplay}\n\\pz \\Expand &\\colon \\pz \\Int_A\\bigl(Q + r(P_A)\\bigr) \\to\n\\pz \\Int_A(Q + P),\\\\\n\\pz \\Expand[\\varepsilon] &:= [\\Expand(\\varepsilon)].\n\\end{leftdisplay}",
+   "checks": []
+  },
+  {
+   "id": "STR-405",
+   "kind": "lemma",
+   "name": "Lemma",
+   "number": "A.48",
+   "title": "Plain collapse",
+   "label": "lem:plain-collapse",
+   "file": "sections/app-proofs-plain.tex",
+   "line": 366,
+   "end_line": 380,
+   "section": "A.5",
+   "section_title": "Proofs for Section~\\ref{sec:plain}",
+   "status_class": "Lean",
+   "status": "Lean Staging.admissible_blockOf, Staging.solvable_blockOf, Staging.complete_blockOf_maximal, Staging.Contraction.admissible, Staging.Contraction.solvable, Staging.Contraction.resolvent_variant, Staging.Contraction.complete, Staging.Contraction.iso, Staging.Contraction.nonempty, Staging.exists_class_of_blocks, at main 8438f77d",
+   "lean": [
+    {
+     "name": "Staging.admissible_blockOf",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Blocks.lean",
+     "line": 580
+    },
+    {
+     "name": "Staging.solvable_blockOf",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Blocks.lean",
+     "line": 647
+    },
+    {
+     "name": "Staging.complete_blockOf_maximal",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Blocks.lean",
+     "line": 693
+    },
+    {
+     "name": "Staging.Contraction.admissible",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Contraction.lean",
+     "line": 659
+    },
+    {
+     "name": "Staging.Contraction.solvable",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Contraction.lean",
+     "line": 676
+    },
+    {
+     "name": "Staging.Contraction.resolvent_variant",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Contraction.lean",
+     "line": 685
+    },
+    {
+     "name": "Staging.Contraction.complete",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Completeness.lean",
+     "line": 114
+    },
+    {
+     "name": "Staging.Contraction.iso",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Contraction.lean",
+     "line": 409
+    },
+    {
+     "name": "Staging.Contraction.nonempty",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean",
+     "line": 53
+    },
+    {
+     "name": "Staging.exists_class_of_blocks",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean",
+     "line": 204
+    }
+   ],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 388,
+     "end_line": 453
+    }
+   ],
+   "cites": [
+    "fact:staged-unification",
+    "fact:descent",
+    "lem:inert",
+    "lem:expansion"
+   ],
+   "cites_sections": [],
+   "cited_by": [
+    "thm:surjection"
+   ],
+   "fingerprint": "fda867db6e507eb8",
+   "proof_fingerprint": "9ffd2ab895df85af",
+   "statement": "Assume \\cond{separated}, and let $\\delta \\in \\Int_A(Q + P)$.\n\\begin{enumerate}\n\\item Each block $b$ of $\\delta$, as an interaction over $P$, lies in\n  $\\Int_A(P)$; let $\\kappa(b) \\in \\pz \\Int_A(P)$ be its class.\n\\item Choose isomorphisms $\\phi_b \\colon b \\to \\delta_{\\kappa(b)}$.\n  Replacing each block $b$ by one instance of $r_{\\kappa(b)}$, and\n  attaching each cross link at the position $\\phi_b(o)$ of\n  $r_{\\kappa(b)}$, for the occurrence $o$ of $b$ that it meets, gives an\n  interaction $\\Collapse(\\delta) \\in \\Int_A(Q + r(P_A))$, the\n  \\emph{collapse} of $\\delta$, whose plain residual is a variant of that of\n  $\\delta$: $r(\\Collapse(\\delta)) \\var r(\\delta)$.\n\\item $\\Expand(\\Collapse(\\delta)) \\cong \\delta$.\n\\end{enumerate}",
+   "checks": []
+  },
+  {
    "id": "STR-162",
    "kind": "theorem",
    "name": "Theorem",
-   "number": "A.47",
+   "number": "A.49",
    "title": "Expansion is a surjection",
    "label": "thm:surjection",
    "file": "sections/app-proofs-plain.tex",
-   "line": 250,
-   "end_line": 263,
+   "line": 466,
+   "end_line": 479,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "Lean",
@@ -4561,11 +4731,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 268,
-     "end_line": 283
+     "line": 484,
+     "end_line": 522
     }
    ],
    "cites": [
+    "lem:expansion",
+    "lem:plain-collapse",
     "lem:inert"
    ],
    "cites_sections": [],
@@ -4573,7 +4745,7 @@
     "cor:surjection"
    ],
    "fingerprint": "779fe501da903b5e",
-   "proof_fingerprint": "c4bd124ed0cd3171",
+   "proof_fingerprint": "32f18d32b497cf89",
    "statement": "Let $P$ and $Q$ be plain programmes and $A$ a set of symbols, with both\nstages under structural maximality on $A$, and assume \\cond{separated},\n\\cond{keeps partners} and \\cond{finds partners}. Expansion induces a\nsurjection $\\pz \\Expand$ from the staged classes onto the direct classes,\nwhich keeps plain residuals up to variants:\n\\begin{leftdisplay}\n\\pz \\Expand \\colon \\pz \\Int_A\\bigl(Q + r(P_A)\\bigr) \\to\n\\pz \\Int_A(Q + P), \\qquad r \\circ \\pz \\Expand = r,\n\\end{leftdisplay}\nwhere $r$ maps a class to the plain residual of its members, taken as a\nconfiguration. If moreover \\cond{rigid} holds, $\\pz \\Expand$ is a\nbijection.",
    "checks": []
   },
@@ -4581,12 +4753,12 @@
    "id": "STR-166",
    "kind": "proposition",
    "name": "Proposition",
-   "number": "A.48",
+   "number": "A.50",
    "title": "Rigidity from finiteness",
    "label": "prop:rig-finite",
    "file": "sections/app-proofs-plain.tex",
-   "line": 285,
-   "end_line": 293,
+   "line": 524,
+   "end_line": 532,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "Lean",
@@ -4616,20 +4788,21 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 298,
-     "end_line": 308
+     "line": 537,
+     "end_line": 547
     }
    ],
    "cites": [
     "fact:covers",
-    "lem:rigidity"
+    "lem:rigidity",
+    "lem:expansion"
    ],
    "cites_sections": [],
    "cited_by": [
     "cor:surjection"
    ],
    "fingerprint": "244f6dbb1925ea56",
-   "proof_fingerprint": "55e696253d313712",
+   "proof_fingerprint": "78cccc40d9b059ec",
    "statement": "Let both stages be under structural maximality on $A$. Then \\cond{rigid}\nholds in each of the following cases:\n\\begin{enumerate}\n\\item $P_A$ has finitely many classes;\n\\item $(Q + P)_A$ has finitely many classes, and \\cond{keeps partners} and\n  \\cond{finds partners} hold.\n\\end{enumerate}",
    "checks": []
   }
@@ -4866,7 +5039,7 @@
   {
    "file": "sections/s6-plain.tex",
    "line": 594,
-   "end_line": 610,
+   "end_line": 612,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",
@@ -4883,8 +5056,8 @@
      "line": 401
     }
    ],
-   "fingerprint": "6e6da87c02c1ff13",
-   "statement": "Expansion is defined as under completeness. It keeps completeness by\n\\cond{keeps partners} at the unlinked occurrences of the copies and by\n\\cond{finds partners} at those of the instances of $Q$; onto is collapse\nread backwards, and needs \\cond{separated} to make each block an accepted\ninteraction over $P$. A collapse depends on a choice of isomorphisms from\nthe blocks to the representatives, and two choices that differ by an\nautomorphism moving unlinked occurrences can give staged classes that are\nnot isomorphic; \\cond{rigid} rules this out. The residual programme needs\nno such choice: each block is then an object of the residual programme,\nwhich keeps its group, and the staging theorem needs no rigidity\n(Theorem~\\ref{thm:staging}). Under the three conditions on partners the\nstaged execution has finitely many classes exactly when the direct one\nhas, since expansion is onto with finite fibres, and when either has,\nexpansion is a bijection (Proposition~\\ref{prop:rig-finite}(2), and the\nmaximality supplement \\cite{MaximalitySupplement}, Proposition ``Counts,\nhypothesis by hypothesis''); so witness symmetry needs infinitely many classes on both\nsides."
+   "fingerprint": "886855be62a8749d",
+   "statement": "Expansion is defined as under completeness. It keeps completeness by\n\\cond{keeps partners} at the unlinked occurrences of the copies and by\n\\cond{finds partners} at those of the instances of $Q$; onto is collapse\nread backwards, and needs \\cond{separated} to make each block an accepted\ninteraction over $P$ (Lemmas~\\ref{lem:expansion}\nand~\\ref{lem:plain-collapse}, in Appendix~\\ref{plain:app-maximality}). A\ncollapse depends on a choice of isomorphisms from\nthe blocks to the representatives, and two choices that differ by an\nautomorphism moving unlinked occurrences can give staged classes that are\nnot isomorphic; \\cond{rigid} rules this out. The residual programme needs\nno such choice: each block is then an object of the residual programme,\nwhich keeps its group, and the staging theorem needs no rigidity\n(Theorem~\\ref{thm:staging}). Under the three conditions on partners the\nstaged execution has finitely many classes exactly when the direct one\nhas, since expansion is onto with finite fibres, and when either has,\nexpansion is a bijection (Proposition~\\ref{prop:rig-finite}(2), and the\nmaximality supplement \\cite{MaximalitySupplement}, Proposition ``Counts,\nhypothesis by hypothesis''); so witness symmetry needs infinitely many classes on both\nsides."
   },
   {
    "file": "sections/app-proofs-calculus.tex",
