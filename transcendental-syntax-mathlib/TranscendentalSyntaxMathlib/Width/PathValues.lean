@@ -22,10 +22,12 @@ others), as the paths read off matchings are:
   `u` and `u'`", whose height `Unification/UnifierHeight.lean` bounds.
 * **The value at a link** (`height_link_le`): under a principal unifier of the equations of a path
   `q` followed by a path `r`, the first term of `r` takes a value of height at most the number of
-  pairs of the right argument of a flow of `q` and of the left argument of a flow of `r`. That
-  value is the common value of these two arguments, renamed apart (`flowOf_rename_slot`): a
-  solution with a given value at the link (`solves_of_realizes_append`) merges solutions of the
-  two parts, as the core's `solves_of_realizes` does.
+  pairs of the right argument of a flow of `q` and of the left argument of a flow of `r`. These
+  two arguments, renamed apart (`flowOf_rename_slot`), have a common value (`closes_link`), and
+  the value at the link is no higher than any of their common values
+  (`height_link_le_of_value`): a solution with a given value at the link
+  (`solves_of_realizes_append`) merges solutions of the two parts, as the core's
+  `solves_of_realizes` does. The least common value bounds it by the number of pairs.
 
 Uses, from the core: `ResourcePath.Path` with `first`, `last`, `equations`, `realizes`,
 `allRules`, `allAbsent`, `freshScopes`, `congr_on`, `realizes_of_solves`, `solves_of_realizes`,
@@ -184,21 +186,15 @@ theorem length_pairNodes_rename (f : Nat → Nat) (t : Term Symbol) :
     (Unifiers.pairNodes (t.rename f)).length = (Unifiers.pairNodes t).length :=
   Unifiers.length_pairNodes_subst_var f t
 
-/-- **The value at a link** (being placed in Paper IV Section 7.9, proof of Proposition "Route
-flows"(1), RES-130). Under a principal unifier of the equations of a path `q` followed by a path
-`r`, with fresh scopes, the first term of `r` takes a value of height at most the number of pairs
-of the right argument `b` of a flow `[a, b]` of `q` and of the left argument `c` of a flow
-`[c, e]` of `r`: that of the common value of `b` and `c`, renamed apart. -/
-theorem height_link_le {q r : Path Symbol} (hs : (appendPath q r).freshScopes)
-    {θ : Nat → Term Symbol} (hθ : Principal (appendPath q r).equations θ)
-    {a b c e : Term Symbol} (hq : FlowOf q a b) (hr : FlowOf r c e) :
-    height (r.first.subst θ) ≤
-      (Unifiers.pairNodes b).length + (Unifiers.pairNodes c).length := by
-  have hq' := flowOf_rename_slot hq 0
-  have hr' := flowOf_rename_slot hr 1
-  obtain ⟨w, hqw, hrw⟩ := (realizes_appendPath q r _ _).mp (Path.realizes_of_solves _ θ hθ.1)
-  obtain ⟨τ₁, hτ₁⟩ := (hq' _ _).mpr hqw
-  obtain ⟨τ₂, hτ₂⟩ := (hr' _ _).mpr hrw
+/-- **The two arguments at a link close**: under a solution of the equations of a path `q`
+followed by a path `r`, the right argument `b` of a flow `[a, b]` of `q` and the left argument
+`c` of a flow `[c, e]` of `r`, renamed apart, have a common value. -/
+theorem closes_link {q r : Path Symbol} {θ : Nat → Term Symbol}
+    (hθ : Solves (appendPath q r).equations θ) {a b c e : Term Symbol} (hq : FlowOf q a b)
+    (hr : FlowOf r c e) : Closes (b.rename (slot 0)) (c.rename (slot 1)) := by
+  obtain ⟨w, hqw, hrw⟩ := (realizes_appendPath q r _ _).mp (Path.realizes_of_solves _ θ hθ)
+  obtain ⟨τ₁, hτ₁⟩ := (flowOf_rename_slot hq 0 _ _).mpr hqw
+  obtain ⟨τ₂, hτ₂⟩ := (flowOf_rename_slot hr 1 _ _).mpr hrw
   rw [Term.subst_pair] at hτ₁ hτ₂
   classical
   let τ : Nat → Term Symbol := fun z =>
@@ -213,21 +209,43 @@ theorem height_link_le {q r : Path Symbol} (hs : (appendPath q r).freshScopes)
     congr 1
     funext y
     simp [τ, unslot_slot]
-  have hcl : Closes (b.rename (slot 0)) (c.rename (slot 1)) :=
-    ⟨τ, by rw [hb, hc, (Term.pair.inj hτ₁).2, (Term.pair.inj hτ₂).1]⟩
-  obtain ⟨v, ⟨μ, hμ⟩, hK, -⟩ := exists_closing_value hcl
+  exact ⟨τ, by rw [hb, hc, (Term.pair.inj hτ₁).2, (Term.pair.inj hτ₂).1]⟩
+
+/-- **The value at a link, from a common value**: under a principal unifier of the equations of
+a path `q` followed by a path `r`, with fresh scopes, the first term of `r` takes a value no
+higher than any common value `v` of the right argument `b` of a flow `[a, b]` of `q` and of the
+left argument `c` of a flow `[c, e]` of `r`, renamed apart: `v` is the value at the link of a
+solution (`solves_of_realizes_append`), an instance of the principal one. -/
+theorem height_link_le_of_value {q r : Path Symbol} (hs : (appendPath q r).freshScopes)
+    {θ : Nat → Term Symbol} (hθ : Principal (appendPath q r).equations θ)
+    {a b c e : Term Symbol} (hq : FlowOf q a b) (hr : FlowOf r c e) {v : Term Symbol}
+    (hv : Instance (.pair v v) (.pair (b.rename (slot 0)) (c.rename (slot 1)))) :
+    height (r.first.subst θ) ≤ height v := by
+  obtain ⟨μ, hμ⟩ := hv
   rw [Term.subst_pair] at hμ
   obtain ⟨hμb, hμc⟩ := Term.pair.inj hμ
   have hqv : q.realizes ((a.rename (slot 0)).subst μ) v :=
-    (hq' _ _).mp ⟨μ, by rw [Term.subst_pair, hμb]⟩
+    (flowOf_rename_slot hq 0 _ _).mp ⟨μ, by rw [Term.subst_pair, hμb]⟩
   have hrv : r.realizes v ((e.rename (slot 1)).subst μ) :=
-    (hr' _ _).mp ⟨μ, by rw [Term.subst_pair, hμc]⟩
+    (flowOf_rename_slot hr 1 _ _).mp ⟨μ, by rw [Term.subst_pair, hμc]⟩
   obtain ⟨ρ, hρ, -, hρm, -⟩ := solves_of_realizes_append hs hqv hrv
   obtain ⟨σ, hσ⟩ := hθ.2 ρ hρ
   have h := height_le_subst σ (r.first.subst θ)
-  rw [← FactorsThrough.subst_eq hσ, hρm] at h
+  rwa [← FactorsThrough.subst_eq hσ, hρm] at h
+
+/-- **The value at a link** (being placed in Paper IV Section 7.9, proof of Proposition "Route
+flows"(1), RES-130). Under a principal unifier of the equations of a path `q` followed by a path
+`r`, with fresh scopes, the first term of `r` takes a value of height at most the number of pairs
+of the right argument `b` of a flow `[a, b]` of `q` and of the left argument `c` of a flow
+`[c, e]` of `r`: that of the common value of `b` and `c`, renamed apart. -/
+theorem height_link_le {q r : Path Symbol} (hs : (appendPath q r).freshScopes)
+    {θ : Nat → Term Symbol} (hθ : Principal (appendPath q r).equations θ)
+    {a b c e : Term Symbol} (hq : FlowOf q a b) (hr : FlowOf r c e) :
+    height (r.first.subst θ) ≤
+      (Unifiers.pairNodes b).length + (Unifiers.pairNodes c).length := by
+  obtain ⟨v, hv, hK, -⟩ := exists_closing_value (closes_link hθ.1 hq hr)
   rw [length_pairNodes_rename, length_pairNodes_rename] at hK
-  exact h.trans hK
+  exact (height_link_le_of_value hs hθ hq hr hv).trans hK
 
 end GradedFlows
 end Contraction
