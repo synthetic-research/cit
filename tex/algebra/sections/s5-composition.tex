@@ -282,20 +282,42 @@ $\cp_{B,R}$ commutes with $\Dfree_\tau$, also on the symbols of $B$, and
 with $\D_\Phi$ if every complementary pair in $\Phi$ is free or has its
 symbol outside $B$.
 \end{lemma}
-% status: partly Lean: on formal combinations of configurations, with D_n the
+% status: Lean: on formal combinations of configurations, with D_n the
 % operator Contraction.LinearContractionSystem.weighted and D_Phi its case
 % Contraction.LinearContractionSystem.selected, (1)
 % Contraction.LinearContractionSystem.weighted_comm and (2), for Q the set
 % R cap T_B, Contraction.LinearContractionSystem.project_weighted_comm; on the
 % configuration algebra through Contraction.commute_descend,
 % Contraction.LinearContractionSystem.weighted_equivariant and
-% Contraction.LinearContractionSystem.project_equivariant; and the closing
-% sentence through the fields of the operators
-% Contraction.LinearContractionSystem.classOperators, at main d26d58cd; (2) for
-% every set Q, Contraction.LinearContractionSystem.projectTypes_weighted_comm,
-% and on the configuration algebra,
+% Contraction.LinearContractionSystem.project_equivariant; and, through the
+% fields of the operators Contraction.LinearContractionSystem.classOperators,
+% the closing sentence for D^forced_B and D^free_tau with each other and for
+% cp_{B,R} with D^free_tau and with D^forced_{B'} for B' disjoint from B, at
+% main d26d58cd; (2) for every set Q,
+% Contraction.LinearContractionSystem.projectTypes_weighted_comm, and on the
+% configuration algebra,
 % Contraction.LinearContractionSystem.commute_algebraProjectTypes_classWeighted,
-% at main d4dcb75d; by hand: the series, coefficientwise, proof in the paper
+% at main d4dcb75d; (1) on the configuration algebra, and with it the first
+% half of the closing sentence, with D_B, D^forced_B and D^free_tau the
+% operators Contraction.LinearContractionSystem.classWeighted of the marks 1 on
+% the pairs on B, Contraction.LinearContractionSystem.forcedWeight and
+% Contraction.LinearContractionSystem.freeWeight,
+% Contraction.LinearContractionSystem.commute_classWeighted, at main 30e8bfc0;
+% on the series of the configuration algebra with infinitely many positions,
+% coefficientwise, (1)
+% Contraction.LinearContractionSystem.coefficientwise_classWeighted_comm, for
+% the same operators, and (2)
+% Contraction.LinearContractionSystem.coefficientwise_projectTypes_classWeighted_comm;
+% and the half of the closing sentence on cp_{B,R}, on the configuration
+% algebra with infinitely many positions and on its series, with cp_{B,R} =
+% cp_{R cap T_B} by
+% Contraction.LinearContractionSystem.classProject_eq_toAlgebraEnd,
+% Contraction.LinearContractionSystem.commute_classProject_selected,
+% Contraction.LinearContractionSystem.commute_classProject_freeWeight,
+% Contraction.LinearContractionSystem.coefficientwise_classProject_selected_comm
+% and
+% Contraction.LinearContractionSystem.coefficientwise_classProject_freeWeight_comm;
+% at main 5b2e3fa1
 
 Both parts are read pair by pair. By (C1), contracting a pair keeps the
 types of the other positions, so it does not change the marks of the

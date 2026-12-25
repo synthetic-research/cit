@@ -6,8 +6,9 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ContractionFlow
 # The selection law
 
 Paper II (Algebra) at main 0e8f3800, Section 5.2, in a linear contraction system (Definition 3.1,
-ALG-013): Lemma 5.5(2), *Contractions selected by labels* (ALG-046), for every set of types;
-Theorem 5.6, *The selection law* (ALG-340); and Corollary 5.10, *Two requirement sets* (ALG-341).
+ALG-013): Lemma 5.5, *Contractions selected by labels* (ALG-046), on the configuration algebra and
+on its series, with (2) for every set of types; Theorem 5.6, *The selection law* (ALG-340); and
+Corollary 5.10, *Two requirement sets* (ALG-341).
 The operators are read on formal combinations of configurations, on the formal combinations of
 their classes, on the configuration algebra `Λ(𝕂)` and, with infinitely many positions, on its
 series; the exponentials need a field of characteristic `0`.
@@ -25,6 +26,16 @@ composite `σ · σ' = (m + [no type in q] m', q ∪ q')` makes the selections a
 * Lemma 5.5(2) for every set of types `q`: under (C1), `cp_q D_m = D_m cp_q` if no complementary
   pair with a nonzero mark has a type in `q` (`projectTypes_weighted_comm`), and on `Λ(𝕂)` under
   (C1) and (C2) (`commute_algebraProjectTypes_classWeighted`).
+* Lemma 5.5 on the series `Λ(𝕂)[[z]]`, the operators applied coefficientwise: (1) under (C1),
+  (C2) and (C4) (`coefficientwise_classWeighted_comm`, from `commute_classWeighted`), which covers
+  `D_B`, `D^forced_B` and `D^free_τ` with the marks `1` on the pairs on `B`, `forcedWeight` and
+  `freeWeight`; (2) under (C1) and (C2) (`coefficientwise_projectTypes_classWeighted_comm`); and
+  the half of the closing sentence on `cp_{B,R}`, under (C1) and (C2), on `Λ(𝕂)` with infinitely
+  many positions and on the series, with `cp_{B,R} = cp_{R ∩ 𝕋_B}`
+  (`classProject_eq_toAlgebraEnd`): `cp_{B,R}` commutes with `D_Φ` when every complementary pair
+  in `Φ` is free or has its symbol outside `B` (`commute_classProject_selected`,
+  `coefficientwise_classProject_selected_comm`) and with `D^free_τ`
+  (`commute_classProject_freeWeight`, `coefficientwise_classProject_freeWeight_comm`).
 * Theorem 5.6(1): under (C1), (C2) and (C4), `E_{σ'} E_σ = E_{σ·σ'}` and `E_{(0,∅)} = id`
   (`selectionExpectation_mul`, `classSelectionExpectation_mul`, `algebraSelectionExpectation_mul`,
   `coefficientwise_algebraSelectionExpectation_comp`, and the forms ending in `_one`).
@@ -55,7 +66,7 @@ composite `σ · σ' = (m + [no type in q] m', q ∪ q')` makes the selections a
 The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locExp_apply`,
 `locExp_apply_congr` and `locExp_apply_of_apply_eq_zero`
 (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`); `LinearContractionSystem` with
-`positions`, `typ`, `Compl`, `sym`, `contract`, `positions_smul`, `typ_smul`, `TypesKept`,
+`positions`, `typ`, `Compl`, `sym`, `sym_eq`, `contract`, `positions_smul`, `typ_smul`, `TypesKept`,
 `Natural`, `Staged`, `Realised`, `IsPair`, `isMatching_singleton` and `linearMap_apply_eq_sum`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `IsFree`, `Selection`,
 `Selection.freeMarks`, `Selection.instMonoid`, `Selection.castMarks` and their lemmas
@@ -63,7 +74,7 @@ The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locEx
 `edgeSymbol`, `pairs`, `mem_pairs`, `positions_of_mem_support`, `card_positions_of_mem_support`,
 `project`, `project_single_of_kept`, `project_single_of_not_kept`, `typesOn`, `typesOn_union`,
 `expectation`, `weighted`, `weighted_single`, `weighted_add`, `weighted_zero`, `weighted_comm`,
-`locallyNilpotent_weighted` and `linearMap_ext_single`
+`locallyNilpotent_weighted`, `freeWeight` and `linearMap_ext_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`,
 `toOrbits`, `toOrbits_single`, `transport_single`, `Equivariant`, `descend`, `descend_toOrbits`,
 `descend_add`, `descend_zero`, `descend_one`, `descend_mul`, `commute_descend`,
@@ -76,14 +87,16 @@ The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locEx
 `toOrbits_mem_supported`, `toOrbits_ne_zero`, `locExp_weighted_mem_supported`,
 `weighted_pow_eq_of_mem_supported` and `weighted_single_eq_zero`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `coefficientwise`,
-`coefficientwise_mul`, `coefficientwise_one`, `locExp_zero` and `mul_locExp_mul_mul_locExp`
+`coefficientwise_mul`, `coefficientwise_one`, `coefficientwise_comm_of_commute`, `locExp_zero`
+and `mul_locExp_mul_mul_locExp`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
 `algebraExpectation` (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
 `toAlgebraEnd`, `toAlgebraEnd_mul`, `toAlgebraEnd_one`, `toAlgebraEnd_eq_iff`,
 `toAlgebraEnd_mem_supportedAlgebra`, `typedAlgebra`, `seriesIn`, `coefficientwise_eq_iff`,
 `coefficientwise_mem_seriesIn`, `algebraExpectationAt` and `algebraExpectationAt_indicator`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`);
-and `classWeighted` and `descend_single`
+and `classWeighted`, `commute_classWeighted`, `descend_single`, `toClassAlgebra_surjective`,
+`classProject` and `classProject_toClassAlgebra`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`).
 -/
 
@@ -1509,6 +1522,112 @@ theorem coefficientwise_algebraSelectionExpectation_castMarks_comp_iff [CharZero
       rw [coefficientwise_mul]
       exact h σ σ' hσ hσ' F,
     fun h σ σ' hσ hσ' F => by rw [← coefficientwise_mul, h σ σ' hσ hσ']⟩
+
+/-! ### Lemma 5.5 on the configuration algebra and on its series -/
+
+/-- **Lemma 5.5(1)** (ALG-046) on the series `Λ(𝕂)[[z]]`: in a linear contraction system that
+satisfies (C1), (C2) and (C4), `D_m D_{m'} = D_{m'} D_m` for marks `m` and `m'` in the field, the
+operators applied coefficientwise. `D_B`, `D^forced_B` and `D^free_τ` are such operators, with
+the marks `1` on the pairs on `B` (`classContraction_eq_classWeighted`), the marks
+`forcedWeight R B` and the marks `freeWeight R τ` (`forced`, `free`), so any two of them
+commute. -/
+theorem coefficientwise_classWeighted_comm (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
+    (c c' : Sym2 Ty → k) (F : PowerSeries K.ClassAlgebra) :
+    coefficientwise (K.classWeighted c) (coefficientwise (K.classWeighted c') F) =
+      coefficientwise (K.classWeighted c') (coefficientwise (K.classWeighted c) F) :=
+  coefficientwise_comm_of_commute (K.commute_classWeighted h1 h2 h4 c c') F
+
+/-- **Lemma 5.5(2)** (ALG-046) on the series `Λ(𝕂)[[z]]`: in a linear contraction system that
+satisfies (C1) and (C2), `cp_q D_m = D_m cp_q` for a set of types `q` if no complementary pair with
+a nonzero mark has a type in `q`, the operators applied coefficientwise. -/
+theorem coefficientwise_projectTypes_classWeighted_comm (h1 : K.TypesKept) (h2 : K.Natural)
+    {q : Set Ty} {c : Sym2 Ty → k} (hc : ∀ e, K.IsComplementaryPair e → c e ≠ 0 → IsFree q e)
+    (F : PowerSeries K.ClassAlgebra) :
+    coefficientwise (K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes q)))
+        (coefficientwise (K.classWeighted c) F) =
+      coefficientwise (K.classWeighted c)
+        (coefficientwise (K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes q))) F) :=
+  coefficientwise_comm_of_commute (K.commute_algebraProjectTypes_classWeighted h1 h2 hc) F
+
+/-- `cp_{B,R} = cp_{R ∩ 𝕋_B}` on `Λ(𝕂)` (Definition 3.7, ALG-015): `classProject R B` is the
+projection of the set of types `R ∩ 𝕋_B`, read in classes. -/
+theorem classProject_eq_toAlgebraEnd (R : Set Ty) (B : Set Sym) :
+    (K.classProject R B).toLinearMap =
+      K.toAlgebraEnd (descend (Equiv.Perm Pos) (K.projectTypes (R ∩ K.typesOn B))) := by
+  refine LinearMap.ext fun x => ?_
+  obtain ⟨w, rfl⟩ := K.toClassAlgebra_surjective x
+  rw [AlgHom.toLinearMap_apply, classProject_toClassAlgebra, project_eq_projectTypes]
+  change MonoidAlgebra.ofCoeff (M := K.Classes)
+      (toOrbits (G := Equiv.Perm Pos) (K.projectTypes (R ∩ K.typesOn B) w)) =
+    MonoidAlgebra.ofCoeff (M := K.Classes)
+      (descend (Equiv.Perm Pos) (K.projectTypes (R ∩ K.typesOn B)) (toOrbits w))
+  rw [descend_toOrbits (K.projectTypes_equivariant _)]
+
+omit [Infinite Pos] in
+/-- A complementary pair whose symbol lies outside `B` has no type in `R ∩ 𝕋_B`. -/
+theorem isFree_inter_typesOn_of_not_edgeOn {e : Sym2 Ty} (he : K.IsComplementaryPair e)
+    {B : Set Sym} (hB : ¬ K.EdgeOn B e) (R : Set Ty) : IsFree (R ∩ K.typesOn B) e := by
+  obtain ⟨a, b, hab, rfl⟩ := he
+  rintro x hx ⟨-, f, hf, hxf⟩
+  refine hB ⟨f, hf, ?_⟩
+  rw [K.edgeSymbol_mk hab]
+  rcases Sym2.mem_iff.1 hx with rfl | rfl
+  · exact hxf
+  · rw [K.sym_eq hab]
+    exact hxf
+
+/-- **Lemma 5.5, the closing sentence** (ALG-046) on `Λ(𝕂)` with infinitely many positions, for
+`D_Φ`: in a linear contraction system that satisfies (C1) and (C2), `cp_{B,R}` commutes with `D_Φ`
+if every complementary pair in `Φ` is free or has its symbol outside `B`. -/
+theorem commute_classProject_selected (h1 : K.TypesKept) (h2 : K.Natural) {R : Set Ty}
+    {B : Set Sym} {Φ : Set (Sym2 Ty)}
+    (hΦ : ∀ e ∈ Φ, K.IsComplementaryPair e → IsFree R e ∨ ¬ K.EdgeOn B e) :
+    Commute (K.classProject R B).toLinearMap (K.classWeighted (Φ.indicator 1)) := by
+  rw [classProject_eq_toAlgebraEnd]
+  refine K.commute_algebraProjectTypes_classWeighted h1 h2 fun e he hc => ?_
+  have heΦ : e ∈ Φ := by
+    by_contra h
+    exact hc (Set.indicator_of_notMem h _)
+  rcases hΦ e heΦ he with hfree | hB
+  · exact fun a ha haq => hfree a ha haq.1
+  · exact K.isFree_inter_typesOn_of_not_edgeOn he hB R
+
+/-- **Lemma 5.5, the closing sentence** (ALG-046) on `Λ(𝕂)` with infinitely many positions, for
+`D^free_τ`: in a linear contraction system that satisfies (C1) and (C2), `cp_{B,R}` commutes with
+`D^free_τ`, also on the symbols of `B`, since a free pair has no type in `R`. -/
+theorem commute_classProject_freeWeight (h1 : K.TypesKept) (h2 : K.Natural) (R : Set Ty)
+    (B : Set Sym) (τ : Sym → k) :
+    Commute (K.classProject R B).toLinearMap (K.classWeighted (K.freeWeight R τ)) := by
+  classical
+  rw [classProject_eq_toAlgebraEnd]
+  refine K.commute_algebraProjectTypes_classWeighted h1 h2 fun e _ hc => ?_
+  have hfree : IsFree R e := by
+    by_contra h
+    exact hc (by rw [freeWeight, ite_eq_right h])
+  exact fun a ha haq => hfree a ha haq.1
+
+/-- **Lemma 5.5, the closing sentence** (ALG-046) on the series `Λ(𝕂)[[z]]`, for `D_Φ`: under
+(C1) and (C2), `cp_{B,R}` commutes coefficientwise with `D_Φ` if every complementary pair in `Φ` is
+free or has its symbol outside `B`. -/
+theorem coefficientwise_classProject_selected_comm (h1 : K.TypesKept) (h2 : K.Natural)
+    {R : Set Ty} {B : Set Sym} {Φ : Set (Sym2 Ty)}
+    (hΦ : ∀ e ∈ Φ, K.IsComplementaryPair e → IsFree R e ∨ ¬ K.EdgeOn B e)
+    (F : PowerSeries K.ClassAlgebra) :
+    coefficientwise (K.classProject R B).toLinearMap
+        (coefficientwise (K.classWeighted (Φ.indicator 1)) F) =
+      coefficientwise (K.classWeighted (Φ.indicator 1))
+        (coefficientwise (K.classProject R B).toLinearMap F) :=
+  coefficientwise_comm_of_commute (K.commute_classProject_selected h1 h2 hΦ) F
+
+/-- **Lemma 5.5, the closing sentence** (ALG-046) on the series `Λ(𝕂)[[z]]`, for `D^free_τ`: under
+(C1) and (C2), `cp_{B,R}` commutes coefficientwise with `D^free_τ`, also on the symbols of `B`. -/
+theorem coefficientwise_classProject_freeWeight_comm (h1 : K.TypesKept) (h2 : K.Natural)
+    (R : Set Ty) (B : Set Sym) (τ : Sym → k) (F : PowerSeries K.ClassAlgebra) :
+    coefficientwise (K.classProject R B).toLinearMap
+        (coefficientwise (K.classWeighted (K.freeWeight R τ)) F) =
+      coefficientwise (K.classWeighted (K.freeWeight R τ))
+        (coefficientwise (K.classProject R B).toLinearMap F) :=
+  coefficientwise_comm_of_commute (K.commute_classProject_freeWeight h1 h2 R B τ) F
 
 end Series
 
