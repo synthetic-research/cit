@@ -14832,16 +14832,18 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 4467,
-     "end_line": 4487
+     "end_line": 4504
     }
    ],
    "cites": [],
-   "cites_sections": [],
+   "cites_sections": [
+    "cfg:generic"
+   ],
    "cited_by": [
     "cfg:thm-generic"
    ],
    "fingerprint": "0a9f1cbb3a1f6686",
-   "proof_fingerprint": "74b2a654fc691db6",
+   "proof_fingerprint": "007ddce66826df11",
    "statement": "Let $G$ be a generic input of $\\Gamma$ with names $j_1, \\dots, j_n$, and\nlet $h$ and $h'$ be series from $\\Gamma$ to $B$ none of whose plain terms\nis owned by some $j_k$. If $p_S \\circ h \\circ G = p_S \\circ h' \\circ G$\nfor every expansion $S$ of $B$, then $h = h'$.",
    "checks": []
   },
@@ -14863,8 +14865,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4490,
-     "end_line": 4689
+     "line": 4507,
+     "end_line": 4706
     }
    ],
    "cites": [
@@ -14911,8 +14913,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4692,
-     "end_line": 4704
+     "line": 4709,
+     "end_line": 4721
     }
    ],
    "cites": [
@@ -14948,8 +14950,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4707,
-     "end_line": 4733
+     "line": 4724,
+     "end_line": 4750
     }
    ],
    "cites": [
@@ -15025,8 +15027,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4736,
-     "end_line": 4757
+     "line": 4753,
+     "end_line": 4774
     }
    ],
    "cites": [
@@ -15064,8 +15066,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4760,
-     "end_line": 4780
+     "line": 4777,
+     "end_line": 4797
     }
    ],
    "cites": [
@@ -15101,8 +15103,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4783,
-     "end_line": 4798
+     "line": 4800,
+     "end_line": 4815
     }
    ],
    "cites": [
@@ -15178,8 +15180,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4801,
-     "end_line": 4824
+     "line": 4818,
+     "end_line": 4841
     }
    ],
    "cites": [],
@@ -15211,8 +15213,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4827,
-     "end_line": 4871
+     "line": 4844,
+     "end_line": 4888
     }
    ],
    "cites": [
@@ -15250,8 +15252,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4874,
-     "end_line": 4901
+     "line": 4891,
+     "end_line": 4918
     }
    ],
    "cites": [
@@ -15290,8 +15292,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4904,
-     "end_line": 4927
+     "line": 4921,
+     "end_line": 4944
     }
    ],
    "cites": [
@@ -15385,8 +15387,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4930,
-     "end_line": 5038
+     "line": 4947,
+     "end_line": 5055
     }
    ],
    "cites": [
@@ -15454,8 +15456,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5041,
-     "end_line": 5092
+     "line": 5058,
+     "end_line": 5109
     }
    ],
    "cites": [
@@ -15488,8 +15490,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5095,
-     "end_line": 5168
+     "line": 5112,
+     "end_line": 5185
     }
    ],
    "cites": [
@@ -15550,8 +15552,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5171,
-     "end_line": 5217
+     "line": 5188,
+     "end_line": 5234
     }
    ],
    "cites": [
@@ -15587,8 +15589,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5220,
-     "end_line": 5242
+     "line": 5237,
+     "end_line": 5259
     }
    ],
    "cites": [],
@@ -15610,8 +15612,8 @@
    "title": "A structure fixes the series",
    "label": "cfg:lem-structure-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3129,
-   "end_line": 3132,
+   "line": 3132,
+   "end_line": 3135,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15620,8 +15622,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5245,
-     "end_line": 5307
+     "line": 5262,
+     "end_line": 5324
     }
    ],
    "cites": [
@@ -15651,8 +15653,8 @@
    "title": "The series of a proof fixes its relation",
    "label": "cfg:lem-series-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3198,
-   "end_line": 3213,
+   "line": 3201,
+   "end_line": 3216,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15661,8 +15663,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5310,
-     "end_line": 5403
+     "line": 5327,
+     "end_line": 5420
     }
    ],
    "cites": [
@@ -15691,8 +15693,8 @@
    "title": "Proofs with cuts",
    "label": "cfg:rem-equal-series-cuts",
    "file": "sections/s8-configurations.tex",
-   "line": 3242,
-   "end_line": 3256,
+   "line": 3245,
+   "end_line": 3259,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15718,8 +15720,8 @@
    "title": "Finite sets",
    "label": "cfg:rem-finite-sets",
    "file": "sections/s8-configurations.tex",
-   "line": 3259,
-   "end_line": 3281,
+   "line": 3262,
+   "end_line": 3284,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15744,8 +15746,8 @@
    "title": "Two elements do not separate",
    "label": "cfg:prop-two-elements",
    "file": "sections/s8-configurations.tex",
-   "line": 3284,
-   "end_line": 3300,
+   "line": 3287,
+   "end_line": 3303,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15754,8 +15756,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5406,
-     "end_line": 5534
+     "line": 5423,
+     "end_line": 5551
     }
    ],
    "cites": [
@@ -15778,8 +15780,8 @@
    "title": "Configurations are relational points",
    "label": "cfg:lem-relational-points",
    "file": "sections/s8-configurations.tex",
-   "line": 3333,
-   "end_line": 3342,
+   "line": 3336,
+   "end_line": 3345,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15788,8 +15790,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5537,
-     "end_line": 5651
+     "line": 5554,
+     "end_line": 5671
     }
    ],
    "cites": [
@@ -15806,7 +15808,7 @@
     "cfg:rem-one-configuration"
    ],
    "fingerprint": "5edf8147b72be758",
-   "proof_fingerprint": "68c39a8a8534275f",
+   "proof_fingerprint": "43d52de629ebb452",
    "statement": "Let $\\Gamma$ be a list of formulas and $C$ a formula of intuitionistic\nMELL with units, and $h \\colon \\lb \\Gamma \\rb \\to \\lb C \\rb$ a morphism\nof $\\Kar(\\Cfg)$. Every configuration of positive weight of $h$ has\ncomplete arguments on the symbols of exponentials, and the points of\nthese configurations form the set $\\mathrm{rel}(h)$. In particular, for\nevery proof $\\pi$ of $\\Gamma \\vdash C$, with or without cuts, the points\nof the configurations of positive weight of $\\lb \\pi \\rb$ form $\\lb \\pi\n\\rb_{\\mathbb N}$.",
    "checks": []
   },
@@ -15818,8 +15820,8 @@
    "title": "Two configurations identify a proof",
    "label": "cfg:cor-two-configurations",
    "file": "sections/s8-configurations.tex",
-   "line": 3352,
-   "end_line": 3359,
+   "line": 3355,
+   "end_line": 3362,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15828,8 +15830,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5654,
-     "end_line": 5690
+     "line": 5674,
+     "end_line": 5710
     }
    ],
    "cites": [
@@ -15855,8 +15857,8 @@
    "title": "One configuration does not suffice",
    "label": "cfg:rem-one-configuration",
    "file": "sections/s8-configurations.tex",
-   "line": 3383,
-   "end_line": 3409,
+   "line": 3386,
+   "end_line": 3412,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15865,8 +15867,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5693,
-     "end_line": 5818
+     "line": 5713,
+     "end_line": 5838
     }
    ],
    "cites": [
