@@ -627,17 +627,18 @@ e^{\D_B} K = \sum_{M \text{ solvable matching on } B} \ctr{K}{M},
 \end{leftdisplay}
 and the same holds in $\Alg$.
 \end{proposition}
-% status: partly Lean: in every linear contraction system under (C1), on
-% formal combinations of configurations, with the averaged value
-% Contraction.LinearContractionSystem.averagedValue, the two displays,
-% Contraction.LinearContractionSystem.inv_factorial_smul_weighted_pow and
-% Contraction.LinearContractionSystem.locExp_weighted_single, and under (C4)
-% Contraction.LinearContractionSystem.averagedValue_of_staged, at main
-% afd291e4; stellar resolution without labels,
+% status: partly Lean: in every linear contraction system under (C1) and
+% the standing axiom (C2), for marks in the field, the two displays in
+% Lambda(K), with the averaged value
+% Contraction.LinearContractionSystem.averagedValue,
+% Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow
+% and Contraction.LinearContractionSystem.locExp_classWeighted_single, and
+% under (C4) Contraction.LinearContractionSystem.averagedValue_of_staged, at
+% main 78eaa22b; stellar resolution without labels,
 % Contraction.contraction_pow_ofFamily and
-% Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: the
-% rest, proof in the paper; computed indirectly, through checks C1 to C3 and
-% L1 of the checks appendix
+% Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: marks
+% in k[tau], and the rest, proof in the paper; computed indirectly, through
+% checks C1 to C3 and L1 of the checks appendix
 
 \begin{proof}
 By induction on $k$, $\D_\selm^k [C]$ is the sum of $\selm(P_1) \cdots
