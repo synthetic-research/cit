@@ -56,7 +56,7 @@ universe u v
 variable {Symbol : Type u} {Pos : Type v}
 
 /-- A bijection between two finite sets of positions is the restriction of a permutation. -/
-theorem exists_perm_extends {S T : Finset Pos} (s : S ≃ T) :
+theorem exists_perm_extends_equiv {S T : Finset Pos} (s : S ≃ T) :
     ∃ π : Equiv.Perm Pos, ∀ r : S, π r = s r := by
   classical
   obtain ⟨π, hπ⟩ := exists_perm_eqOn S
@@ -264,7 +264,7 @@ noncomputable def toConfigurations :
     LabelledLists Symbol Pos ⥤ (labelledSystem k Symbol Pos).Configurations where
   obj K := ⟨PlacedLabelledList.toConfiguration K⟩
   map {K K'} f := ⟨PlacedLabelledList.Hom.toEquiv f, by
-    obtain ⟨π, hπ⟩ := exists_perm_extends (PlacedLabelledList.Hom.toEquiv f)
+    obtain ⟨π, hπ⟩ := exists_perm_extends_equiv (PlacedLabelledList.Hom.toEquiv f)
     exact ⟨π, hπ, PlacedLabelledList.smul_toConfiguration_of_hom f hπ⟩⟩
   map_id _ := LinearContractionSystem.ConfigurationHom.ext rfl
   map_comp _ _ := LinearContractionSystem.ConfigurationHom.ext rfl
