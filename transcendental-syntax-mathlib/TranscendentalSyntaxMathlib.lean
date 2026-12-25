@@ -222,6 +222,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Injectivity
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralFree
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensorProbes
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensors
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ProductModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackInterpretations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackTypes
