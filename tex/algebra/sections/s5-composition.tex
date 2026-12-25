@@ -446,17 +446,23 @@ multiplicities, and let $A$, $B$ and $A_1, \dots, A_n$ be sets of symbols.
   e^{\D_{A \cup B} + \Dfree_{A \cap B}} e^S$.
 \end{enumerate}
 \end{corollary}
-% status: partly Lean: for operators of multiplicities on a commutative
-% algebra whose expectations fix 1, in place of the configuration algebra, (1)
+% status: partly Lean: on the class algebra with infinitely many positions
+% over a characteristic-zero field, on the series, (1)
+% Contraction.LinearContractionSystem.algebraMultiplicityExecution_zero and
+% Contraction.LinearContractionSystem.algebraMultiplicityExecution_comp, and
+% the stages in (2), Contraction.LinearContractionSystem.foldl_algebraExecution,
+% at main 3eb4e7d8; for operators of multiplicities on a commutative algebra
+% whose expectations fix 1, in place of the configuration algebra, (1)
 % Contraction.MultiplicityOperators.execution_zero and
 % Contraction.MultiplicityOperators.execution_execution, (2)
 % Contraction.MultiplicityOperators.execution_stages,
 % Contraction.MultiplicityOperators.foldl_execution and
 % Contraction.MultiplicityOperators.execution_comm, and (3)
-% Contraction.MultiplicityOperators.execution_execution_indicator, at main
-% d26d58cd; by hand: the configuration algebra as such an algebra, and stellar
-% resolution in (1), proof in the paper; computed, (2) for two and three
-% stages on the series of programmes, checks M3 and M4 of Appendix app:checks
+% Contraction.MultiplicityOperators.execution_execution_indicator,
+% at main d26d58cd; by hand: on the configuration algebra, the commutation
+% in (2) and (3), and stellar resolution in (1), proof in the paper;
+% computed, (2) for two and three stages on the series of programmes, checks
+% M3 and M4 of Appendix app:checks
 
 Taking logarithms turns the theorem into~(1), induction on the number of
 stages gives~(2), and~(3) reads off the multiplicity $1_A + 1_B$, which is
