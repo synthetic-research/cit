@@ -1118,3 +1118,36 @@ label = "thm:jumps"
 
 [LOG-633]
 label = "cor:erased-results"
+
+[LOG-650]
+label = "cfg:def-structures"
+
+[LOG-651]
+label = "cfg:thm-equal-series"
+
+[LOG-652]
+label = "cfg:lem-structure-relation"
+
+[LOG-653]
+label = "cfg:lem-structure-series"
+
+[LOG-654]
+label = "cfg:lem-series-relation"
+
+[LOG-655]
+label = "cfg:rem-equal-series-cuts"
+
+[LOG-656]
+label = "cfg:rem-finite-sets"
+
+[LOG-657]
+label = "cfg:prop-two-elements"
+
+[LOG-658]
+label = "cfg:lem-relational-points"
+
+[LOG-659]
+label = "cfg:cor-two-configurations"
+
+[LOG-660]
+label = "cfg:rem-one-configuration"

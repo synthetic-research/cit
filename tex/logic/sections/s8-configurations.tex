@@ -52,14 +52,21 @@ types with the polar lift, or two predicates on points, characterise two
 fragments whose
 hypotheses may contain implications between positive formulas
 (Theorems~\ref{cfg:thm-monoid-foci} and~\ref{cfg:thm-unit-monoids}).
-Lastly
+Then
 the additives: they are a product and a coproduct, and in \slack\ types
 Gustave's function, which no proof of multiplicative additive linear
 logic without units has, is a uniform point at every focus
-(Theorem~\ref{cfg:thm-gustave}). Subsections~\ref{cfg:category}
-to~\ref{cfg:types} build the category and its types,
-Subsection~\ref{cfg:lifts} the lifts, and the later subsections take the
-fragments in turn; the longer proofs are in
+(Theorem~\ref{cfg:thm-gustave}). Lastly, without the types of the
+earlier subsections, two cut-free proofs of intuitionistic MELL with
+units have equal series exactly when they have the same proof structure
+in de Carvalho's sense, and, equivalently, when the relational model
+with infinite sets identifies them
+(Theorem~\ref{cfg:thm-equal-series}); so two configurations of positive
+weight determine the whole series of a proof among the series of the
+proofs of its sequent (Corollary~\ref{cfg:cor-two-configurations}).
+Subsections~\ref{cfg:category} to~\ref{cfg:types} build the category and
+its types, Subsection~\ref{cfg:lifts} the lifts, and the later
+subsections take the fragments in turn; the longer proofs are in
 Appendix~\ref{app:proofs-configurations}.
 
 % ---------------------------------------------------------------------------
@@ -2705,6 +2712,466 @@ is soft on the dinatural level \cite[p.~71]{SchalkSteele2015}. Whether
 (Section~\ref{sec:open}).
 
 % ---------------------------------------------------------------------------
+\subsection{Which proofs have equal series}\label{cfg:equal-series}
+% ---------------------------------------------------------------------------
+
+Two cut-free proofs of intuitionistic MELL with units have equal series
+exactly when they have the same proof structure in the sense of de
+Carvalho \cite{DeCarvalho2018}, and, equivalently, when the relational
+model identifies them, with infinite sets for the atoms
+(Theorem~\ref{cfg:thm-equal-series}). Two observations then determine
+infinitely many weights: two configurations of positive weight, suitably
+chosen, determine the series of a proof, with all its weights, among the
+series of the proofs of its sequent
+(Corollary~\ref{cfg:cor-two-configurations}), and one configuration does
+not suffice (Remark~\ref{cfg:rem-one-configuration}). The relational half
+of the theorem is de Carvalho's: on cut-free structures without jumps,
+the relational model with infinite sets and Taylor expansion are
+injective \cite[Thm.~4.36 and Cor.~3.51]{DeCarvalho2018}. The series lie
+between the two: a structure fixes the series of its proofs
+(Lemma~\ref{cfg:lem-structure-series}), and the series of a proof fixes
+its relation (Lemma~\ref{cfg:lem-series-relation}), configuration by
+configuration (Lemma~\ref{cfg:lem-relational-points}). The first two
+steps are instances of known facts: the interpretation of a proof depends
+only on its proof net \cite{Girard1987,Ehrhard2018}, and the supports of
+interpretations with nonnegative weights are relational interpretations
+\cite{Ehrhard2023}. What is new is their form for $\Kar(\Cfg)$, and the
+reading of a single configuration as a point.
+
+\paragraph{Proofs and relations.}
+The formulas, rules and series of intuitionistic MELL with units are
+those of Subsection~\ref{cfg:generic} (\emph{Units and implication}),
+now with named hypotheses: a sequent $x_1 : A_1, \dots, x_k : A_k \vdash
+C$ stands for ${\vdash} A_1^*, \dots, A_k^*, C$, with the names $x_1,
+\dots, x_k$ and $z$ on these formulas, and the series $\lb \pi \rb$ of a
+proof $\pi$ is a morphism $\lb A_1 \rb \otimes \dots \otimes \lb A_k \rb
+\to \lb C \rb$ of $\Kar(\Cfg)$. In the relational model, for a family
+$\mathcal V$ of sets $V_\alpha$, one for each atom, $\alpha$ denotes
+$V_\alpha$, $\unitp$ a set with one point $\ast$, $\tp$ and ${\multimap}$
+the product of sets, and ${!}$ the finite multisets. A proof $\pi$ of the
+sequent above has a \emph{relation} $\lb \pi \rb_{\mathcal V}$, a set of
+tuples $(a_1, \dots, a_k, c)$ of points of the interpretations of $A_1,
+\dots, A_k$ and $C$, defined rule by rule: an axiom gives the pairs $(a,
+a)$; the right rule of $\tp$ and the left rule of ${\multimap}$ pair
+points of their premises, and the left rule of $\tp$ and the right rule
+of ${\multimap}$ regroup them; the right rule of the unit gives $\ast$,
+and its left rule inserts $\ast$; dereliction, weakening and contraction
+turn the point $a$ of a hypothesis into $[a]$, add the empty multiset,
+and add two multisets; cut composes relations; and promotion of a
+relation $f$ gives the tuples $(m^1_1 + \dots + m^n_1, \dots, m^1_k +
+\dots + m^n_k, [b_1, \dots, b_n])$, $n \ge 0$, for tuples $(m^j_1, \dots,
+m^j_k, b_j)$ of $f$. We write $\lb \pi \rb_{\mathbb N}$ when every
+$V_\alpha$ is $\mathbb N$.
+
+\begin{definition}[Proof structures]\label{cfg:def-structures}
+Let $\pi$ be a cut-free proof with atomic axioms of $x_1 : A_1, \dots,
+x_k : A_k \vdash C$. Its \emph{structure} $\mathcal N(\pi)$ is the typed
+proof structure of de Carvalho \cite[Defs.~1.7 and~1.10]{DeCarvalho2018}
+with the conclusions $A_1^*, \dots, A_k^*, C$, named $x_1, \dots, x_k$
+and $z$, built along $\pi$:
+\begin{itemize}
+\item an axiom is an axiom link; the right rule of the unit is a
+  $\unitp$-cell, and its left rule a $\unitm$-cell, with no jump; and
+  exchange changes nothing, as the conclusions are named;
+\item the right rule of $\tp$ and the left rule of ${\multimap}$ are
+  $\tp$-cells, the latter on $A$ from its first premise and $B^*$ from
+  its second; the left rule of $\tp$ and the right rule of ${\multimap}$
+  are $\tm$-cells;
+\item weakening is a ${?}$-cell without premises, and dereliction a new
+  ${?}$-cell with one premise; contraction merges two ${?}$-cells into
+  one with the premises of both;
+\item promotion of a proof $\pi_0$ of ${!B_1}, \dots, {!B_n} \vdash D$
+  is a box around $\mathcal N(\pi_0)$ without the ${?}$-cells of its
+  hypotheses, with a ${!}$-cell on $D$ as its main door; the premises of
+  each removed ${?}$-cell, at whatever depth, cross the border to one new
+  ${?}$-cell outside: in de Carvalho's structures the premises of a
+  ${?}$-cell may lie inside boxes, and boxes have no auxiliary doors.
+\end{itemize}
+Two structures are \emph{equivalent}, $R \equiv R'$, when they are
+isomorphic with the names of the conclusions fixed
+\cite[Def.~1.12]{DeCarvalho2018}. The \emph{Taylor expansion}
+$\mathrm{Tay}(R)$ of a structure is a set of simple differential nets
+\cite[Def.~2.7]{DeCarvalho2018}.
+\end{definition}
+
+\begin{theorem}[Equal series, equal structures]\label{cfg:thm-equal-series}
+Let $\pi$ and $\pi'$ be cut-free proofs with atomic axioms of one sequent
+of intuitionistic MELL with units. The following are equivalent:
+\begin{enumerate}
+\item[(a)] $\lb \pi \rb = \lb \pi' \rb$;
+\item[(b)] $\mathcal N(\pi) \equiv \mathcal N(\pi')$;
+\item[(c)] $\mathrm{Tay}(\mathcal N(\pi)) \equiv \mathrm{Tay}(\mathcal
+  N(\pi'))$, that is, the two Taylor expansions agree up to isomorphisms
+  that fix the names of the conclusions.
+\end{enumerate}
+They imply $\lb \pi \rb_{\mathcal V} = \lb \pi' \rb_{\mathcal V}$ for
+every family $\mathcal V$ of sets, and $\lb \pi \rb_{\mathcal V} = \lb
+\pi' \rb_{\mathcal V}$ for one family $\mathcal V$ of infinite sets
+implies them.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Expanding the axioms of a cut-free proof into atomic ones keeps its
+series and its relations: the identity of $\lb A \tp B \rb$ is the
+tensor of two identities, that of $\lb A \multimap B \rb$ their product
+renamed, that of $(I, \emptyconf)$ is $\emptyconf$, and $\der^\sharp =
+\mathrm{id}$ by the uniqueness of lifts, and likewise for relations; so
+the theorem compares all cut-free proofs through their forms with atomic
+axioms.
+Lemma~\ref{cfg:lem-structure-series} gives (b)$\Rightarrow$(a), and
+Lemma~\ref{cfg:lem-series-relation} gives equal relations with $\mathbb
+N$ from~(a). By Lemma~\ref{cfg:lem-structure-relation}, the relation of
+a proof is computed on its structure by de Carvalho's experiments; so (b)
+gives equal relations for every $\mathcal V$, and equal relations for
+infinite sets give~(b), by his Theorem~4.36. His Corollary~3.51, with
+his Fact~1.13, gives (c)$\Rightarrow$(b), and (b)$\Rightarrow$(c) is
+immediate (Appendix~\ref{cfg:app-equal-series}). As de
+Carvalho observes, ``the injectivity of the relational model trivially
+entails the injectivity of other denotational semantics''
+\cite[p.~2]{DeCarvalho2018}; by Lemma~\ref{cfg:lem-series-relation}, the
+series are among them for cut-free proofs.
+
+\begin{lemma}[Structures and relations]\label{cfg:lem-structure-relation}
+For every cut-free proof $\pi$ with atomic axioms and every family
+$\mathcal V$ of sets, $\lb \pi \rb_{\mathcal V}$ is the set of results of
+de Carvalho's experiments on $\mathcal N(\pi)$
+\cite[Def.~4.22]{DeCarvalho2018}, with the conclusions matched by name.
+\end{lemma}
+% status: by hand, proof in the paper
+
+That the relational interpretation of a cut-free proof is the set of
+results of the experiments on its structure is how de Carvalho
+\cite[p.~15 and Def.~4.22]{DeCarvalho2018} and de Carvalho and Tortora de
+Falco \cite[Sec.~3]{DeCarvalhoTortoraDeFalco2012} use experiments, after
+Girard's experiments for coherence spaces \cite[3.17]{Girard1987}; we
+include a proof for structures without jumps
+(Appendix~\ref{cfg:app-structure-relation}).
+
+A structure also has a series of its own. Let $R$ be a cut-free typed
+structure. A premise of a ${?}$-cell that lies inside boxes crosses their
+borders, from the outside in; call each passage a \emph{crossing}. Give
+each edge and each crossing its own copy of an interface: an edge of type
+$F$ gets that of $\lb F \rb$, read with $\lb F^* \rb := \lb F \rb^*$, so
+that $\tm$ is read as $\otimes$, $\unitm$ as $(I, \emptyconf)$ and
+${?F}$ as $\lb {!F^*} \rb^*$; a crossing by a premise of type $F$ gets
+that of $\lb {?F} \rb$. A $\tp$-, $\tm$-, $\unitp$- or $\unitm$-cell
+identifies the copy of its conclusion with the copies of its premises.
+The other cells and the boxes carry series:
+\begin{itemize}
+\item an axiom link on $\alpha$ carries the identity of $\lb \alpha \rb$;
+\item a ${?}$-cell on ${?B^*}$ with premises $p_1, \dots, p_k$ carries
+  $(c_1 \otimes \dots \otimes c_k) \circ \dup^{(k)}$, where $c_i = \der$
+  if $p_i$ lies at the depth of the cell, and otherwise $c_i$ is the
+  identity of $\lb {!B} \rb$ onto the first crossing of $p_i$;
+\item a box carries $f^\sharp$, for the comonoid of the context formed by
+  the crossings of its border, where $f$ is $\E$ of the product of the
+  series of the axiom links, ${?}$-cells and boxes immediately inside it,
+  of $\der$ from each crossing of its border whose premise lies
+  immediately inside it, and of the identity from each other crossing
+  of its border to the next crossing of the same premise, over all the
+  symbols inside the box but those of the premise of the main door and
+  of the crossings of its border.
+\end{itemize}
+The \emph{series} $\lb R \rb$ of $R$ is $\E_S$ of the product of the
+series of the axiom links, ${?}$-cells and boxes at depth~$0$, where $S$
+holds the symbols of the copies of the edges and crossings other than the
+symbols of the copies of the conclusions. After the identifications made
+by the $\tp$-, $\tm$-, $\unitp$- and $\unitm$-cells, the copy of a
+conclusion carries the symbols of the premises identified with it, and
+these stay outside $S$. Equivalent structures have the same series. For instance,
+the proof of ${!\alpha} \vdash {!\alpha}$ that promotes the dereliction
+of an axiom has as structure a box holding an axiom link, whose
+conclusion $\alpha^*$ crosses the border once, to the one ${?}$-cell
+outside; that cell carries the identity of $\lb {!\alpha} \rb$, the box
+carries $\der^\sharp = \mathrm{id}$, and the structure has the series
+$\mathrm{id}$, as the proof has.
+
+\begin{lemma}[A structure fixes the series]\label{cfg:lem-structure-series}
+For every cut-free proof $\pi$ with atomic axioms, $\lb \pi \rb = \lb
+\mathcal N(\pi) \rb$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Composing morphisms along their shared symbols, in any order, gives
+$\E$ over these symbols of their product, as contraction can be staged
+(Definition~\ref{copying:def-cfg} and the proof of
+Theorem~\ref{copying:thm-cfg}). So the rules that keep the series add
+cells that add nothing; contraction is the coassociativity of $\dup$; and
+promotion is the uniqueness of lifts, $(f \circ c)^\sharp = f^\sharp
+\circ c$ for every morphism of comonoids $c$, here the comultiplications
+of the hypotheses (Appendix~\ref{cfg:app-structure-series}). The left
+rule of the unit, whose position a structure without jumps forgets, adds
+nothing to the series.
+
+That the interpretation of a proof depends only on its proof net goes
+back to Girard, who leaves for coherence spaces ``the boring
+verification'' that two proofs with one proof net have the same
+interpretation, and computes the interpretation on the net by experiments
+\cite[3.16--3.17]{Girard1987}. In the multiplicative fragment with
+units, proof nets with thinning links, taken modulo rewiring, present the
+free weakly distributive and $*$-autonomous categories
+\cite[Thms~3.5 and~5.1]{BluteCockettSeelyTrimble1996}; without thinning
+links, nets with units do not determine morphisms in general
+\cite[\S2.3]{BluteCockettSeelyTrimble1996}. Blute, Cockett and
+Seely show that the rewrites of nets with storage boxes, among them moving
+a contraction or a weakening out of a box, hold in every weakly
+distributive category with storage \cite[\S3.2]{BluteCockettSeely1996},
+and Ehrhard proves that in every categorical model of differential linear
+logic two derivations of one net have the same interpretation
+\cite[Thms~3 and~7]{Ehrhard2018}.
+Lemma~\ref{cfg:lem-structure-series} is the analogue of these facts for
+$\Kar(\Cfg)$ and de Carvalho's structures, which have no jumps. What it
+adds is an evaluation of the structure itself, without choosing a
+sequentialisation, which Ehrhard finds ``not very clear yet'' in general,
+though available in many concrete models \cite[remark after
+Thm.~3]{Ehrhard2018}. Here every structure can be evaluated, and the
+units cause no difficulty without jumps, because $\Kar(\Cfg)$ is compact
+closed, as the relational model is: a $\unitm$-cell is read, like a
+$\unitp$-cell, as $(I, \emptyconf)$, and the symmetry of $I \otimes I$
+is the identity.
+
+Expansions read series as relations. The expansions of
+Subsection~\ref{cfg:generic} extend the trees of
+Subsection~\ref{cfg:all-lifts} to every formula; the leaves of an
+expansion $(T, S)$ of $A \multimap B$ are those of $T$, each with the
+dual of its object, and those of $S$. Reorderings, shapes and the groups
+$G_T$ are defined as for trees, a pair being reordered in each member
+apart, and Lemma~\ref{cfg:lem-formula-trees}, but for the formula for
+$X[u]$ in~(1), holds for every formula of intuitionistic MELL with units,
+with $i_T$ and $p_T$ in place of $J_T$ and $Q_T$, by the same proof with
+one more case. Take the natural numbers as labels: a labelled shape of $C$ is
+then a point of the relational interpretation of $C$ with every atom read
+as $\mathbb N$, a leaf labelled $n$ being the point $n$, $\diamond$ the
+point $\ast$, a pair the pair of its members, and a list the finite
+multiset of its children; $T[m]$ is the labelled shape of an expansion
+$T$ with the label $m_o$ at each leaf $o$. Every morphism $h \colon \lb
+\Gamma \rb \to \lb C \rb$ has a \emph{relation} $\mathrm{rel}(h)$, the
+set of the pairs $(T[m], t[m'])$ for which the component $h_{t;T}$
+(Subsection~\ref{cfg:generic}) has a
+configuration of positive weight with $m_o$ literals on the port of each
+leaf $o$ of $T$ and $m'_o$ on that of each leaf $o$ of $t$. A
+configuration is \emph{wired} when all its expressions are literals, each
+with one argument, a variable, and each variable occurs in exactly two of
+them; and $h$ is \emph{wired} when the configurations of positive weight
+of all its components are wired.
+
+\begin{lemma}[The series of a proof fixes its relation]\label{cfg:lem-series-relation}
+\leavevmode
+\begin{enumerate}
+\item Identities, symmetries, evaluation maps, $\emptyconf$, $\der$,
+  $\weak$ and $\dup$ are wired, and their relations are those of the
+  relational model.
+\item Composites, tensors and curried forms of wired morphisms, and
+  promotions $f^\sharp$ of a wired $f$ for the comonoid of a context,
+  are wired, and $\mathrm{rel}$ preserves these operations: for
+  instance, $\mathrm{rel}(g \circ f) = \mathrm{rel}(g) \circ
+  \mathrm{rel}(f)$.
+\item For every proof $\pi$ of intuitionistic MELL with units, with or
+  without cuts, $\lb \pi \rb$ is wired, and $\mathrm{rel}(\lb \pi \rb) =
+  \lb \pi \rb_{\mathbb N}$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Weights are nonnegative, so nothing cancels. Two wired configurations
+meet in a complete matching exactly when they have the same number of
+literals on each shared symbol; every such matching is solvable, as its
+equations join variables, and its contraction is wired: along variables
+and matched pairs the literals form paths, which leave a wire, and
+cycles, which leave nothing. Inserting $\sum_U i_U \circ p_U =
+\mathrm{id}$ between $g$ and $f$ reads a composite through the expansions
+$U$ of the middle formula, and $Q_k \circ f^\sharp = f^{\otimes k} \circ
+\delta^{(k)}$ gives the promotion of the relational model
+(Appendix~\ref{cfg:app-series-relation}).
+
+Lemma~\ref{cfg:lem-series-relation} is an instance of a known principle:
+taking supports commutes with the constructions of a model whose weights
+are nonnegative, since such weights cannot cancel. Ehrhard proves that the
+support map from probabilistic coherence spaces to relations is a functor
+which ``preserves all the structure of model of LL'', because ``all
+coefficients are non-negative'', and that it sends the interpretation of
+every term to its relational interpretation
+\cite[Thms~7.1 and~7.2]{Ehrhard2023}; see also
+\cite[p.~2:23]{Ehrhard2022}. The same mechanism underlies the supports of
+Taylor expansions \cite{PaganiTassonVaux2016} and Vaux's zerosumfree
+coefficients \cite[p.~9:27]{Vaux2019}. What is new here is the class of
+wired morphisms of $\Kar(\Cfg)$, whose series are read as relations
+through expansions, with the atom set $\mathbb N$ read off the numbers of
+literals on the leaves.
+
+\begin{remark}[Proofs with cuts]\label{cfg:rem-equal-series-cuts}
+For proofs with cuts, (a) still gives equal relations with $\mathbb N$,
+by Lemma~\ref{cfg:lem-series-relation}(3). Lemma~\ref{cfg:lem-cut},
+applied to derivations without parameter rules, gives every proof a
+cut-free proof of the same sequent with the same series, and so, by
+Lemma~\ref{cfg:lem-series-relation}(3) again, with the same relation
+with $\mathbb N$; the theorem applies to these cut-free proofs, once
+their axioms are expanded. So two proofs, with or without cuts, have
+equal series exactly when they have equal relations with $\mathbb N$,
+and the cut-free proofs with atomic axioms that have the series of a
+given proof all have equivalent structures. De Carvalho's
+Corollary~4.37 is the corresponding statement for his typed structures
+with cuts, with $\beta$-equivalence in place of equal series
+\cite{DeCarvalho2018}.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{remark}[Finite sets]\label{cfg:rem-finite-sets}
+Infinite sets cannot simply be dropped. If $V_\alpha$ has one element
+$\bullet$, the two proofs of $x : \alpha, y : \alpha \vdash \alpha \tp
+\alpha$, whose axiom links differ, have the same relation, $\{(\bullet,
+\bullet, (\bullet, \bullet))\}$; their structures are not equivalent, and
+their series differ, as their relations with $\mathbb N$ do. With two
+elements $a \ne b$, the point $(a, b, (a, b))$ lies in one relation only.
+Equal relations for every family of finite sets do imply that two
+cut-free proofs have equivalent structures: if they have not, their
+relations with $\mathbb N$ differ, by the theorem, at a point that uses
+finitely many numbers; and the relation of a cut-free proof with a subset
+$F$ of $\mathbb N$ for every atom is the part of its relation with
+$\mathbb N$ whose points use only numbers in $F$, as each rule keeps in
+its conclusion all the numbers of its premises. Sets of two elements do
+not suffice either: the two cut-free proofs of $x : \alpha, y : {!(\alpha
+\tp \alpha)}, w : {!(\alpha \multimap (\alpha \multimap \unitp))} \vdash
+\alpha$ of Proposition~\ref{cfg:prop-two-elements} have structures that
+are not equivalent and the same relation whenever $V_\alpha$ has at most
+two elements, and different relations whenever it has three or more. We
+do not know whether sets of three elements for the atoms separate every
+two cut-free proofs of one sequent whose structures are not equivalent,
+nor whether sets of any one finite size do.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proposition}[Two elements do not separate]\label{cfg:prop-two-elements}
+Let $\pi$ and $\pi'$ be cut-free proofs with atomic axioms of $x :
+\alpha, y : {!(\alpha \tp \alpha)}, w : {!(\alpha \multimap (\alpha
+\multimap \unitp))} \vdash \alpha$ built as follows. Each joins $x$ to
+the conclusion by an axiom; contracts $y$ into three copies, derelicts
+each, and splits the $j$-th, $j = 0, 1, 2$, by the left rule of $\tp$
+into $u_j, v_j : \alpha$; and contracts $w$ into three copies $w_0, w_1,
+w_2$, derelicts each, and applies each by two left rules of
+${\multimap}$, whose left premises are axioms, to two of the atoms $u_j$
+and $v_j$, in the order given, the remaining unit being introduced by its
+left rule. In $\pi$,
+$w_0$, $w_1$ and $w_2$ are applied to $(u_0, u_1)$, $(v_0, v_2)$ and
+$(v_1, u_2)$, and in $\pi'$ to $(u_0, u_1)$, $(v_0, u_2)$ and $(v_2,
+v_1)$. Then $\mathcal N(\pi) \not\equiv \mathcal N(\pi')$, and $\lb \pi
+\rb_{\mathcal V} = \lb \pi' \rb_{\mathcal V}$ exactly when $V_\alpha$ has
+at most two elements.
+\end{proposition}
+% status: by hand, proof in the paper
+
+An equivalence of such structures only renames the copies of $y$ and of
+$w$; the relations are read off labellings of the six atoms $u_j$ and
+$v_j$; and a symmetry that reverses every pair reduces two elements to
+one inclusion, checked case by case
+(Appendix~\ref{cfg:app-two-elements}).
+
+\paragraph{Two configurations.}
+The object of a formula has a symbol for each occurrence of an atom
+outside the scope of every ${!}$, and one for each occurrence of a
+subformula ${!Y}$ outside the scope of every other ${!}$, whose literals
+carry codes (Definition~\ref{def:bundles},
+Theorem~\ref{copying:thm-lafont}(5)). An argument on the symbol of ${!Y}$
+is \emph{complete} when it is a code $c_n(t)$ whose terms on the symbols
+of exponentials of $\lb Y \rb$ are again complete; its terms on the
+symbols of atoms are arbitrary. A code decodes in one way, following the
+second members of its pairs to $\nil$. For a finite multiset $L$ of
+literals on the symbols of $\lb X \rb$, with complete arguments on the
+symbols of exponentials, the \emph{point} $\rho_X(L)$ of the relational
+interpretation of $X$, with $\mathbb N$ for every atom, is the number of
+literals of $L$ on its symbol at an atom, $\ast$ at $\unitp$, the pair of
+the points of the literals on the symbols of $A$ and of $B$ at $A \tp B$
+and at $A \multimap B$, and at ${!Y}$ the multiset of the points
+$\rho_Y([\sy a_i(t_{ij}) : i, j])$ over the literals $\sy b(c_n(t))$ of
+$L$, with $\sy a_1, \dots, \sy a_k$ the symbols of $\lb Y \rb$, $i \le k$
+and $j \le n_i$ (Definition~\ref{def:bundles}). The \emph{point}
+$\rho(K)$ of a configuration $K$ of a morphism $\lb \Gamma \rb \to \lb C
+\rb$ is the pair of the points of its literals on the symbols of $\lb
+\Gamma \rb$ and of $\lb C \rb$. It ignores the plain terms, the signs and
+the terms on the symbols of atoms, so substitutions keep it.
+
+\begin{lemma}[Configurations are relational points]\label{cfg:lem-relational-points}
+Let $\Gamma$ be a list of formulas and $C$ a formula of intuitionistic
+MELL with units, and $h \colon \lb \Gamma \rb \to \lb C \rb$ a morphism
+of $\Kar(\Cfg)$. Every configuration of positive weight of $h$ has
+complete arguments on the symbols of exponentials, and the points of
+these configurations form the set $\mathrm{rel}(h)$. In particular, for
+every proof $\pi$ of $\Gamma \vdash C$, with or without cuts, the points
+of the configurations of positive weight of $\lb \pi \rb$ form $\lb \pi
+\rb_{\mathbb N}$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The idempotent of every object gives each of its configurations a point
+$(x, x)$; matched literals have arguments with the same point, as codes
+unify only along their whole structure; and merging $k$ copies reads the
+multiset of their points. Inserting $\sum i_T \circ p_T = \mathrm{id}$
+on both sides then reads $h$ through its components
+(Appendix~\ref{cfg:app-relational-points}).
+
+\begin{corollary}[Two configurations identify a proof]\label{cfg:cor-two-configurations}
+Let $\pi$ be a proof, with or without cuts, of a sequent $\Gamma \vdash
+C$ of intuitionistic MELL with units. There are configurations $c_1$ and
+$c_2$, possibly equal, of positive weight in $\lb \pi \rb$ such that
+every proof $\pi'$ of $\Gamma \vdash C$, with or without cuts, in whose
+series both $c_1$ and $c_2$ have positive weight has $\lb \pi' \rb = \lb
+\pi \rb$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+A series has a weight at each of its infinitely many configurations, and
+among the series of the proofs of one sequent two of them fix all the
+others. By Lemma~\ref{cfg:lem-cut} it suffices to take cut-free proofs
+with atomic axioms. De Carvalho's proof of his Theorem~4.36 gives at most
+two points of the relation of $\pi$ with infinite sets such that every
+cut-free structure with the same conclusions whose relation contains them
+is equivalent to $\mathcal N(\pi)$: the first takes every box once, the
+second takes every box, in each copy of the boxes around it, $k^j$ times
+for some $j \ge 1$, with a different $j$ each time, for a large $k$, and
+both give the copies of the axioms pairwise distinct labels.
+Lemma~\ref{cfg:lem-relational-points} turns these points into
+configurations $c_1$ and $c_2$ of $\lb \pi \rb$, and a proof whose series
+contains both has the two points in its relation, hence the structure of
+$\pi$ and, by Theorem~\ref{cfg:thm-equal-series}, its series
+(Appendix~\ref{cfg:app-two-configurations}). De Carvalho observes that
+``the entire relational semantics of any normalizable proof-net can be
+rebuilt from two well-chosen points'', and that one point does not
+suffice \cite[Prop.~3.52 and p.~68]{DeCarvalho2018}; the corollary is the
+same phenomenon for series, where the points become configurations and
+what they determine includes the weights.
+
+\begin{remark}[One configuration does not suffice]\label{cfg:rem-one-configuration}
+The corollary needs two configurations, even with their weights. At
+${!\unitp} \vdash {!\unitp}$, write $K_{n,n'}$ for the configuration with
+$n$ input and $n'$ output literals, all with the argument $\nil$; every
+configuration $K_{n,n}$ of the identity has weight $1/n!$ both in $\lb
+\mathrm{id} \rb$ and in the series of the proof $\pi_{n,0}$ that
+promotes ${\vdash} \unitp$ and uses the hypothesis $n$ times outside the
+box and none inside, by $n$ left rules of the unit, derelictions and
+contractions; $\lb
+\pi_{n,0} \rb \ne \lb \mathrm{id} \rb$, as it also contains $K_{n,n+1}$
+\cite[Prop.~3.52]{DeCarvalho2018}. Without units, at ${!!\alpha} \vdash
+{!\alpha}$, every configuration of $P_{1,0}$ with $N$ output literals has
+the same weight in $P_{0,N} \ne P_{1,0}$
+(Lemma~\ref{cfg:lem-promotion-proofs}). No sequent without units with at
+most four occurrences of atoms and connectives has this property: each
+proof series of such a sequent is identified by any one of its
+configurations. If $\pi$ is cut-free with atomic axioms and $\mathcal
+N(\pi)$ has no box, one configuration suffices. In general the two configurations must give different boxes
+different numbers of copies: at ${!\unitp} \vdash {!\unitp} \tp
+{!\unitp}$, the series of the proof $\pi_{m,a,b}$ that derelicts the
+hypothesis $m$ times outside the two promotions, $a$ times inside the
+first and $b$ times inside the second contains the configuration with $n$
+input and $(n_1, n_2)$ output literals exactly when $n = m + a n_1 + b
+n_2$, so configurations with $n_1 = n_2$ determine only $m$ and $a + b$,
+while one copy of each box together with $k$ and $k^2$ copies, for $k$
+large enough, determine $\lb \pi_{m,a,b} \rb$.
+\end{remark}
+% status: by hand, proof in the paper
+
+The proofs are in Appendix~\ref{cfg:app-one-configuration}.
+
+% ---------------------------------------------------------------------------
 \subsection{What was learned}\label{cfg:learned}
 % ---------------------------------------------------------------------------
 
@@ -2782,5 +3249,11 @@ hypotheses may contain
 implications between positive formulas (Table~\ref{cfg:tab-generic}). The additives are
 a product and a coproduct, and in \slack\ types the five linkings of
 Gustave's function sum to a uniform point that no proof of
-multiplicative additive linear logic without units has, at every focus. Infinite weights remain forced. Table~\ref{cfg:tab-settings}
-collects what is proved, setting by setting.
+multiplicative additive linear logic without units has, at every focus.
+Without types, the series of a cut-free proof of intuitionistic MELL
+with units is fixed by its proof structure and fixes its relation, so the
+series, de Carvalho's structures and the relational model with infinite
+sets identify the same proofs, and two configurations of positive weight
+determine the series of a proof among those of the proofs of its sequent.
+Infinite weights remain forced. Table~\ref{cfg:tab-settings} collects
+what is proved, setting by setting.

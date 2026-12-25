@@ -540,7 +540,7 @@ has a rational mean (Proposition~\ref{cfg:prop-rational-means}); whether
 some other second lift with rational parameters suffices is open.
 
 \paragraph{The additives.}
-The additives come last. Over $\Kar(\Cfg)$ they are a product and a
+The additives come next. Over $\Kar(\Cfg)$ they are a product and a
 coproduct of types in each kind, and at every focus that rejects the
 empty series, $A \with B \ne A \oplus B$ for \tgt\ types $A$ and $B$
 whenever $A$ has a point and $B$ a test
@@ -558,6 +558,21 @@ characterise the proofs of multiplicative additive linear logic without
 units. Whether
 \tgt\ types exclude this point at some focus is open
 (Section~\ref{sec:open}).
+
+\paragraph{Equal series.}
+Last, without types, the series see a cut-free proof of intuitionistic
+MELL with units exactly up to its proof structure in de Carvalho's
+sense: two such proofs have equal series exactly when their structures
+are equivalent, that is, isomorphic with the names of the conclusions
+fixed, and, equivalently, when the relational model identifies them, with infinite sets for the atoms; the relational half is de
+Carvalho's \cite{DeCarvalho2018} (Theorem~\ref{cfg:thm-equal-series}).
+So two observations determine infinitely many weights: two
+configurations of positive weight determine the series of a proof among
+the series of the proofs of its sequent
+(Corollary~\ref{cfg:cor-two-configurations}), and one configuration does
+not suffice (Remark~\ref{cfg:rem-one-configuration}). With sets of one
+or two elements for the atoms the relational model identifies more
+proofs (Proposition~\ref{cfg:prop-two-elements}).
 
 % ---------------------------------------------------------------------------
 \subsection{Classical, adapted and new}\label{question:classical}
@@ -587,7 +602,13 @@ cartesian closed category \cite{Benton1994}, \cite[Def.~21,
 p.~140]{Mellies2009}. The cut elimination with parameters
 (Lemma~\ref{cfg:lem-cut}) takes its cases from Bierman's cut elimination
 for intuitionistic linear logic \cite[Lemma~1, pp.~11--22]{Bierman1994},
-but eliminates topmost cuts first. Reading orthogonality as a condition on one
+but eliminates topmost cuts first. The relational step of
+Theorem~\ref{cfg:thm-equal-series} is de Carvalho's injectivity theorem
+for the relational model \cite[Thm.~4.36]{DeCarvalho2018}, whose proof
+leaves three steps implicit, which we supply; that the series of a proof
+depends only on its structure, and that its series determines its
+relation, are instances of known facts
+\cite{Girard1987,Ehrhard2018,Ehrhard2023}. Reading orthogonality as a condition on one
 measurement of an interaction is the approach of Seiller's interaction
 graphs, where orthogonality asks the measurement to be neither $0$ nor
 $\infty$ \cite{Seiller2012IGM}; here the measurement is the total weight
@@ -628,8 +649,13 @@ that counts copies; the characterisations with implication at a generic
 input (Theorems~\ref{cfg:thm-atomic}, \ref{cfg:thm-monoid-foci}
 and~\ref{cfg:thm-unit-monoids}); the obstructions of each single lift on ${!!\alpha}
 \vdash {!\alpha}$ at a focus $\eqto{\lambda\emptyconf}$ and of the four
-lifts one exponential deeper; and the uniform point given by Gustave's
-function in \slack\ types. Several of Eng
+lifts one exponential deeper; the uniform point given by Gustave's
+function in \slack\ types; and, without types, the reading of a
+configuration of a proof series as a point of the relational model
+(Lemma~\ref{cfg:lem-relational-points}), with its consequence that two
+configurations of positive weight determine the series of a proof among
+those of the proofs of its sequent
+(Corollary~\ref{cfg:cor-two-configurations}). Several of Eng
 and Seiller's
 typing statements \cite[\S6]{EngSeiller2022} fail as printed; the
 counterexamples are in a companion note \cite{SourcesNote}.
@@ -710,6 +736,8 @@ Section~\ref{sec:interfaces} restates, from results of \compI\ and
 unification algorithm \cite{Robinson1965,BaaderSnyder2001}, Hyland and
 Schalk's
 constructions, Danos and Regnier's and Fleury and Retor\'e's theorems,
+de Carvalho's injectivity theorems for the relational model and Taylor
+expansion \cite{DeCarvalho2018},
 Kelly's doctrinal adjunction \cite{Kelly1974}, a lemma of Benton
 \cite{Benton1994}, Tarski's decision method \cite{Tarski1948}, the
 Hermite--Lindemann theorem \cite{Lindemann1882} and Turing's

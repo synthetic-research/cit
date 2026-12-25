@@ -4509,3 +4509,656 @@ $F_2$ and $\ell_1$ in that of $F_3$, and $\ell_4$ is in the left summand
 of all three. Each $e^\ell$ is nonzero, as the injections are split, and
 series with positive weights do not cancel; so both projections of each
 $F_i$ send $\sum_\ell \mu_\ell e^\ell$ to nonzero series. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-equal-series}}\label{cfg:app-equal-series}
+% ---------------------------------------------------------------------------
+
+(b)$\Rightarrow$(a) is Lemma~\ref{cfg:lem-structure-series}, as
+equivalent structures have the same series. If (a) holds, then $\lb \pi
+\rb_{\mathbb N} = \mathrm{rel}(\lb \pi \rb) = \mathrm{rel}(\lb \pi' \rb) =
+\lb \pi' \rb_{\mathbb N}$ by Lemma~\ref{cfg:lem-series-relation}(3).
+Let $\lb \pi \rb_{\mathcal V} = \lb \pi' \rb_{\mathcal V}$ for a family
+$\mathcal V$ of infinite sets, for instance $\mathbb N$. Rename the
+elements of each $V_\alpha$ by a bijection so that no $V_\alpha$ contains
+a pair, a triple or the point $\ast$, and interpret the atoms that do not
+occur in the sequent by infinite sets as well; this keeps the equality of
+the relations, as the relational interpretation commutes with bijections
+of the sets, and it does not touch the structures. These are de
+Carvalho's assumptions after his Definition~4.22, and they make the union
+of the sets infinite, as the proof of his Theorem~4.36, through his
+Theorem~4.20, requires \cite{DeCarvalho2018}. By
+Lemma~\ref{cfg:lem-structure-relation}, the experiments on $\mathcal
+N(\pi)$ and on $\mathcal N(\pi')$ have the same results. Both are
+cut-free typed structures with the same conclusions, names and types, so
+his Theorem~4.36 gives $\mathcal N(\pi) \equiv
+\mathcal N(\pi')$.\footnote{De Carvalho's proof of his Theorem~4.36
+leaves three steps implicit, which hold here. In the proof of his
+Theorem~4.20, the injective experiments can be taken atomic, with the
+label of each axiom in the set of its atom, as these sets are infinite;
+his Lemma~4.29 then lets the points $x_1$ and $x$ of that proof be the
+results of these experiments, which are injective, and their images under
+his map $U$ are results of typed experiments, so that they lie in $\lb
+(R, T) \rb$. In the proof of his Theorem~4.36, the point $y'$ is
+injective, as his Fact~4.34 requires, because it is balanced (his
+Fact~4.33) and has the image $U \circ y' = U \circ y$ of an injective
+balanced point; and $y$ lies in $\lb R' \rb$, as his Lemma~4.35
+requires, because $y = \tau \cdot y'$ for a renaming $\tau$, by his
+Fact~4.34 again, and his relations are closed under renamings (his
+Definition~4.8). His two points can coincide, for instance when the
+structure has no box: at most two points is what the proof gives and
+uses.} Conversely (b) gives equal relations for every $\mathcal V$ by
+Lemma~\ref{cfg:lem-structure-relation}, as an isomorphism of structures
+carries experiments to experiments with the same results. So (a), (b) and
+the equality of the relations with $\mathbb N$ are equivalent, and the
+statements about relations hold. Finally, Taylor expansion is defined on
+the structure \cite[Def.~2.7]{DeCarvalho2018}, and an isomorphism of
+structures carries it to an isomorphic expansion, so (b) gives~(c); and
+(c) gives that the structures without their types are equivalent
+\cite[Cor.~3.51]{DeCarvalho2018}, hence, as their conclusions have the
+same types, that they are equivalent as typed structures
+\cite[Fact~1.13]{DeCarvalho2018}. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-structure-relation}}\label{cfg:app-structure-relation}
+% ---------------------------------------------------------------------------
+
+By induction on $\pi$, comparing de Carvalho's experiments
+\cite[Def.~4.22]{DeCarvalho2018}, with $V_\alpha$ for $\alpha$ and for
+$\alpha^*$, with the relational interpretation, rule by rule. An axiom
+link takes a value $(v, v)$, $v \in V_\alpha$: the identity relation.
+The $\unitp$- and $\unitm$-cells take the value $\ast$. The $\tp$- and
+$\tm$-cells pair the values of their premises, as the relations of the
+rules of $\tp$ and of ${\multimap}$ do. The ${?}$-cell of weakening takes
+the empty multiset, the new ${?}$-cell of dereliction takes $[a]$ for the
+value $a$ of its premise, and the ${?}$-cell of contraction, whose
+premises are those of the two merged cells, takes the sum of their
+multisets. For promotion, an experiment chooses a finite multiset of
+experiments on the content, one for each copy of the box; the main door
+takes the multiset $[b_1, \dots, b_n]$ of the values of the copies at its
+premise, and each new ${?}$-cell takes the sum over the copies of the
+multisets that the removed ${?}$-cell would take in them, a premise at the
+depth of the content contributing $[a]$ for its value $a$ and a deeper one
+its multiset. For the points $(m^i_1, \dots, m^i_n, b_i)$ of the
+relation of $\pi_0$ chosen by the copies, this is the point $(\sum_i
+m^i_1, \dots, \sum_i m^i_n, [b_1, \dots, b_n])$ of the promotion in the
+relational model. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-structure-series}}\label{cfg:app-structure-series}
+% ---------------------------------------------------------------------------
+
+\emph{Networks.} Let $f_1, \dots, f_n$ be morphisms on copies of
+interfaces, each symbol in at most two of them, as an output of one and an
+input of the other, and let $S$ be the set of the symbols in two.
+Composing them along $S$, in any order and with any symmetries, gives
+$\E_S[f_1 \cdots f_n]$. Indeed, $g \circ f = \E_Q[f \cdot g]$ and $f
+\otimes g = f \cdot g$ (Definition~\ref{copying:def-cfg}); $\E_Q[Z \cdot
+Z'] = \E_Q[Z] \cdot Z'$ when $Z'$ has no literal on $Q$, as a complete
+matching on $Q$ of $K K'$ is one of $K$ and leaves $K'$ as it is; $\E_Q
+\E_{Q'} = \E_{Q \cup Q'}$ for disjoint $Q$ and $Q'$, as a complete
+matching on $Q \cup Q'$ splits into its parts and contraction can be
+staged (proof of Theorem~\ref{copying:thm-cfg}); and symmetries relabel.
+So the series of a structure is the composite of the morphisms its cells
+and boxes carry, along its edges and crossings. It does not depend on the
+order of the premises of a ${?}$-cell, as $\dup^{(k)}$ absorbs the
+symmetries of its $k$ outputs, nor on the order of the crossings of a
+border, as $(f \circ \sigma)^\sharp = f^\sharp \circ \sigma$ for a
+symmetry $\sigma$ by the uniqueness of lifts; so equivalent structures
+have the same series.
+
+\emph{Induction on $\pi$}, with the series of the rules
+(Lemma~\ref{cfg:lem-unit-proofs}(2), and the rules of ${\multimap}$ in
+Subsection~\ref{cfg:generic}). An axiom gives the identity of $\lb
+\alpha \rb$ on both sides, and the right rule of the unit gives
+$\emptyconf$, the empty product. Exchange composes the series with a
+symmetry, which renames its symbols, and adds no cell. The left rules of
+the unit and of $\tp$ and the right rule of ${\multimap}$ rename the
+symbols of the series of the premise and add a cell that identifies
+copies; the $\unitm$-cell of the left rule of the unit has no symbols.
+The right rule of $\tp$ and the left rule of ${\multimap}$ give the
+product of the series of the premises, renamed, and the structure is the
+union of the two structures with a $\tp$-cell, whose series is that
+product. Weakening gives the product with $\weak = \dup^{(0)}$, the
+series of a ${?}$-cell without premises. Dereliction composes with $\der
+= \der \circ \dup^{(1)}$ at the hypothesis, the series of a ${?}$-cell
+with one premise at its depth. Contraction composes with $\dup$ at two
+hypotheses, the conclusions of ${?}$-cells with $k_1$ and $k_2$
+premises; by coassociativity and the counit, $(\dup^{(k_1)} \otimes
+\dup^{(k_2)}) \circ \dup = \dup^{(k_1 + k_2)}$ (proof of
+Lemma~\ref{cfg:lem-formula-trees}(3)), the series of the merged cell.
+
+For promotion, let $\pi_0$ prove ${!B_1}, \dots, {!B_n} \vdash D$, and let
+$o_i$ be the ${?}$-cell of ${!B_i}$ in $\mathcal N(\pi_0)$, with $k_i$
+premises. By the networks and induction, $\lb \pi_0 \rb = \lb \mathcal
+N(\pi_0) \rb = f \circ c$, where $c := (\dup^{(k_1)} \otimes \dots
+\otimes \dup^{(k_n)})$, followed by a symmetry that orders the copies,
+and $f$ is the composite of the rest of $\mathcal N(\pi_0)$ with $\der$
+at each premise of an $o_i$ at depth $0$ and the identity at each premise
+that enters a box. This $f$ is the series that the definition gives the
+content of the new box, whose crossings are the premises of the $o_i$.
+For a commutative comonoid, $\dup$ and $\weak$ are morphisms of comonoids
+into the tensor comonoids, and so are their tensors and composites with
+symmetries; so $c$ is a morphism of comonoids from the comonoid of the
+context ${!B_1} \otimes \dots \otimes {!B_n}$ to that of the crossings,
+and $f^\sharp \circ c$ is a morphism of comonoids with $\der \circ
+f^\sharp \circ c = f \circ c$. By the uniqueness of lifts
+(Theorem~\ref{copying:thm-lafont} and
+Corollary~\ref{cfg:cor-free-exponential}), $\lb \pi \rb = (f \circ
+c)^\sharp = f^\sharp \circ c$. This is the series of $\mathcal N(\pi)$:
+the box carries $f^\sharp$, and each new ${?}$-cell carries
+$\dup^{(k_i)}$ with identities, as all its premises enter the box. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-series-relation}}\label{cfg:app-series-relation}
+% ---------------------------------------------------------------------------
+
+\emph{Expansions with implication.} At $A \multimap B$,
+\begin{leftdisplay}
+&p_{(T, S)} \circ i_{(T', S')} = (p_{T'} \circ i_T)^* \otimes (p_S \circ
+  i_{S'}),
+\end{leftdisplay}
+and reorderings act on $T$ and $S$ apart; with $\sum_T i_T \circ p_T =
+\mathrm{id}$ (Subsection~\ref{cfg:generic}), this is the case of
+${\multimap}$ in Lemma~\ref{cfg:lem-formula-trees}(1) and~(2), and~(3)
+is stated for every object. A permutation of leaves is the sum $\sum_m
+W^m / m!$ of the products of wires between the leaves it matches, so by
+Lemma~\ref{cfg:lem-formula-trees}(2) every $p_t \circ i_T$ is wired, and
+its configurations of positive weight have the counts $(m, m')$ with
+$T[m] = t[m']$, every labelling $m$ of $T$ occurring, through the term
+of the identity in $p_T \circ i_T$, composed with $\pi^{-1}$ when $t$ is
+the reordering of $T$ with the permutation $\pi$. For a reordering $T'$
+of $T$, $i_{T'} = i_T \circ \pi$ and $p_{T'} = \pi^{-1} \circ p_T$, so
+the counts read through $T'$ are those read through $T$, permuted; in
+particular, for every expansion $U$ of a shape and every labelling $n$
+with $U[n] = y$, a pair $(x, y)$ of $\mathrm{rel}(h)$ has a witness
+through $U$ with the counts $n$, as two labellings of $U$ with one
+labelled shape differ by an element of $G_U$.
+
+(1) Identities and symmetries: by the above, their relations are the
+diagonals, and symmetries reorder. The evaluation map of $A \multimap B$
+and $\emptyconf = \mathrm{id}_I$ are identities, renamed. By
+Lemma~\ref{cfg:lem-merging}, $\der \circ J_k = Q_1 \circ J_k$ is $\zs$
+for $k \ne 1$ and the identity for $k = 1$, so $p_t \circ \der \circ
+i_{(T_1, \dots, T_k)}$ is $\zs$ unless $k = 1$, and then $p_t \circ
+i_{T_1}$: the relation $\{([x], x)\}$. Likewise $\weak \circ J_k = Q_0
+\circ J_k$ gives $\{([\,], \ast)\}$. By
+Lemma~\ref{cfg:lem-formula-trees}(3), $(p_{t_1} \otimes p_{t_2}) \circ
+\dup = p_{t_1 t_2}$, where the list $t_1 t_2$ has the children of both,
+so $\dup$ has the relation $\{(x_1 + x_2, (x_1, x_2))\}$.
+
+(2) \emph{Composites.} For wired $f \colon X \to Y$ and $g \colon Y \to
+Z$,
+\begin{leftdisplay}
+&p_t \circ g \circ f \circ i_T = \textstyle\sum_U (p_t \circ g \circ
+  i_U) \circ (p_U \circ f \circ i_T),
+\end{leftdisplay}
+over the expansions $U$ of $Y$. A term composes along the ports of the
+leaves of $U$. Configurations $K$ of positive weight of $p_U \circ f
+\circ i_T$ and $K'$ of $p_t \circ g \circ i_U$ have complete matchings
+on these ports exactly when they have the same number of literals on
+each, as each side has one sign per port. Every such matching is
+solvable, its equations joining variables. Following the variables and
+the matched pairs, each literal has at most two neighbours, so the
+literals form paths and cycles; a path leaves its two end literals,
+which now share one variable that no other literal has, and a cycle
+leaves nothing. As $K$ and $K'$ have no plain terms, neither has the
+contraction; so it is wired, with the counts of $K$ on $T$ and of $K'$
+on $t$. All weights are nonnegative, so a configuration has positive
+weight in the composite exactly when it arises in this way. So $g \circ
+f$ is wired, and with the witnesses through every expansion of a shape,
+$\mathrm{rel}(g \circ f) = \mathrm{rel}(g) \circ \mathrm{rel}(f)$.
+\emph{Tensors:} $p_{(t, t')} \circ (f \otimes g) \circ i_{(T, T')}$ is
+the product of $p_t \circ f \circ i_T$ and $p_{t'} \circ g \circ i_{T'}$,
+and products of wired configurations are wired. \emph{Curried forms:} by
+compact closure, $(i_{T_A}^* \otimes p_{T_B}) \circ \Lambda h \circ i_T =
+\Lambda(p_{T_B} \circ h \circ (i_T \otimes i_{T_A}))$, and $\Lambda$
+renames symbols, so $\mathrm{rel}(\Lambda h)$ is $\mathrm{rel}(h)$ with
+$((x, a), b)$ read as $(x, (a, b))$. \emph{Promotion:} let $f \colon D
+\to C$ be wired, $D$ the comonoid of the context ${!A_1} \otimes \dots
+\otimes {!A_p}$, and $t = (t_1, \dots, t_n)$ an expansion of ${!C}$. By
+Lemma~\ref{cfg:lem-formula-trees}(3) and~(1),
+\begin{leftdisplay}
+&p_t \circ f^\sharp \circ i_T = \textstyle\sum_{U_1, \dots, U_n}
+  \bigl(\bigotimes_j p_{t_j} \circ f \circ i_{U_j}\bigr) \circ
+  \bigl(\bigotimes_j p_{U_j}\bigr) \circ \delta^{(n)} \circ i_T,
+\end{leftdisplay}
+over expansions $U_j$ of $D$. As $\delta^{(n)}$ applies $\dup^{(n)}$ to
+each ${!A_i}$ and reorders the copies (Lemma~\ref{cfg:lem-unit-proofs}(1)),
+Lemma~\ref{cfg:lem-formula-trees}(3) gives $(\bigotimes_j p_{U_j}) \circ
+\delta^{(n)} = \sigma \circ p_V$, for a symmetry $\sigma$ and the
+expansion $V$ of $D$ whose list at ${!A_i}$ has the children of the lists
+of all the $U_j$ at ${!A_i}$. By the above, $p_V \circ i_T$ is $\zs$
+unless $V$ and $T$ have one shape, and then a combination, with
+nonnegative coefficients, of permutations of reorderings of $T$ onto $V$,
+every labelling of $T$ occurring. So the configurations of positive
+weight are the products of configurations of positive weight of the
+$p_{t_j} \circ f \circ i_{U_j}$, relabelled along these permutations;
+they are wired, and $\mathrm{rel}(f^\sharp) = \{(x_1 + \dots + x_n, [y_1,
+\dots, y_n]) : (x_j, y_j) \in \mathrm{rel}(f)\}$, the promotion of the
+relational model, where the sum adds the multisets at each ${!A_i}$.
+
+(3) By induction on the proof: each rule builds its series from those of
+its premises by the operations of~(2) and the morphisms of~(1)
+(Lemma~\ref{cfg:lem-unit-proofs}(2), and the rules of ${\multimap}$ in
+Subsection~\ref{cfg:generic}), with an identity at an axiom, of relation
+$\{(n, n)\}$ on an atom, and cut by composition; the relational model
+interprets each rule by the same construction on relations. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-two-elements}}\label{cfg:app-two-elements}
+% ---------------------------------------------------------------------------
+
+For a bijection $\beta$ from the six atoms $u_j$ and $v_j$, $j = 0, 1,
+2$, to the six \emph{slots} $(k, 0)$ and $(k, 1)$, $k = 0, 1, 2$, let
+$\pi_\beta$ be the proof built as in the proposition in which the copy
+$w_k$ of $w$ is applied first to $\beta^{-1}(k, 0)$ and then to
+$\beta^{-1}(k, 1)$; so $\pi$ and $\pi'$ are two of them. Each $\pi_\beta$
+has seven axioms, three left rules of the unit, six left rules of
+${\multimap}$, six derelictions, three left rules of $\tp$ and four
+contractions: $29$ rules besides exchange.
+
+(1) By Definition~\ref{cfg:def-structures}, $\mathcal N(\pi_\beta)$ has
+no box; it has an axiom link from $x$ to $z$, a ${?}$-cell on $y$ whose
+premises are three $\tm$-cells, the $j$-th with the left premise $u_j$
+and the right premise $v_j$, a ${?}$-cell on $w$ whose premises are three
+$\tp$-cells, the $k$-th with the left premise $(k, 0)$ and as right
+premise a $\tp$-cell with the left premise $(k, 1)$ and a $\unitm$-cell
+on the right, and an axiom link from each of the six atoms to its slot
+under $\beta$. An isomorphism that fixes the names of the conclusions maps
+each ${?}$-cell to itself and preserves left premises and the targets of
+the cells \cite[Def.~1.11]{DeCarvalho2018}; so it permutes the copies of
+$y$ by some $\sigma$, mapping $u_j$ to $u_{\sigma(j)}$ and $v_j$ to
+$v_{\sigma(j)}$, and the copies of $w$ by some $\tau$, mapping $(k, i)$
+to $(\tau(k), i)$; and as it maps axiom links to axiom links, its image
+is $\mathcal N(\pi_{\beta'})$ for the bijection $\beta' = (\sigma, \tau)
+\cdot \beta$ that sends $u_{\sigma(j)}$ to $(\tau(k), i)$ when $\beta$
+sends $u_j$ to $(k, i)$, and likewise for the $v_j$. Conversely, every
+such renaming is an isomorphism. So $\mathcal N(\pi_\beta) \equiv
+\mathcal N(\pi_{\beta'})$ exactly when $\beta' = (\sigma, \tau) \cdot
+\beta$ for some permutations $\sigma$ and $\tau$.
+
+(2) Call a copy of $w$ a $uu$-copy when both its slots receive atoms
+$u_j$, and a $vv$-copy when both receive atoms $v_j$. In $\pi$, $w_0$ is
+the only $uu$-copy and $w_1$ the only $vv$-copy, and they share exactly
+one copy of $y$, the $0$-th, whose atoms both lie in slots of the form
+$(k, 0)$. In $\pi'$, $w_0$ and $w_2$ are the only $uu$- and $vv$-copies,
+and they share exactly the $1$-st copy of $y$, whose atoms both lie in
+slots of the form $(k, 1)$. Renamings keep these features, so $\mathcal
+N(\pi) \not\equiv \mathcal N(\pi')$ by~(1).
+
+(3) Let $V := V_\alpha$. Rule by rule, as each axiom carries one point
+of $V$ to both its ends, $\lb \pi_\beta \rb_{\mathcal V}$ is the set of
+the tuples $(v, P(f), C_\beta(f), v)$, for $v \in V$ and maps $f$ from
+the six atoms to $V$, where
+\begin{leftdisplay}
+&P(f) = [(f(u_j), f(v_j)) : j = 0, 1, 2],\\
+&C_\beta(f) = [(f(\beta^{-1}(k, 0)), (f(\beta^{-1}(k, 1)), \ast)) : k =
+  0, 1, 2].
+\end{leftdisplay}
+Write $st$ for the pair $(s, t)$ in $P$, and for the point $(s, (t,
+\ast))$ in $C$, and write $w_k = st$ when the copy $w_k$ has this point.
+In $\pi$, $w_0 = ab$, $w_1 = cd$ and $w_2 = eg$ fix $f$, with the pairs
+$ac$, $be$ and $gd$ of the copies of $y$; so the tuples of $\lb \pi
+\rb_{\mathcal V}$ are those with $P = [ac, be, gd]$ and $C = [ab, cd,
+eg]$, for all $a, b, c, d, e, g \in V$. In $\pi'$, $w_0 = p_0p_1$, $w_1 =
+q_0q_1$ and $w_2 = r_0r_1$ give the pairs $p_0q_0$, $p_1r_1$ and
+$q_1r_0$; so a tuple with $C = [ab, cd, eg]$ lies in $\lb \pi'
+\rb_{\mathcal V}$ exactly when $P$ is $[p_0q_0, p_1r_1, q_1r_0]$ for one
+of the six orders $(p_0p_1, q_0q_1, r_0r_1)$ of $ab$, $cd$ and $eg$:
+\begin{leftdisplay}
+&(\mathrm{o}1)\ (ab, cd, eg) \mapsto [ac, bg, de], \qquad
+  &&(\mathrm{o}2)\ (ab, eg, cd) \mapsto [ae, bd, gc],\\
+&(\mathrm{o}3)\ (cd, ab, eg) \mapsto [ca, dg, be], \qquad
+  &&(\mathrm{o}4)\ (cd, eg, ab) \mapsto [ce, db, ga],\\
+&(\mathrm{o}5)\ (eg, ab, cd) \mapsto [ea, gd, bc], \qquad
+  &&(\mathrm{o}6)\ (eg, cd, ab) \mapsto [ec, gb, da].
+\end{leftdisplay}
+The map $\Phi$ that reverses every pair of $P$ and exchanges the two
+points of every element of $C$ carries $\lb \pi \rb_{\mathcal V}$ onto
+$\lb \pi' \rb_{\mathcal V}$, for every $V$. It carries the tuple of $\pi$
+with $w_0 = ab$, $w_1 = cd$ and $w_2 = eg$ to the tuple with $P = [ca,
+eb, dg]$ and $C = [ba, dc, ge]$, which is the tuple of $\pi'$ with $w_0 =
+dc$, $w_1 = ge$ and $w_2 = ba$; and it carries the tuple of $\pi'$ with
+$w_0 = p_0p_1$, $w_1 = q_0q_1$ and $w_2 = r_0r_1$ to the tuple of $\pi$
+with $w_0 = r_1r_0$, $w_1 = p_1p_0$ and $w_2 = q_1q_0$. As $\Phi$ is an
+involution, the two inclusions give $\Phi \lb \pi \rb_{\mathcal V} = \lb
+\pi' \rb_{\mathcal V}$; so $\lb \pi \rb_{\mathcal V} \subseteq \lb \pi'
+\rb_{\mathcal V}$ implies $\lb \pi' \rb_{\mathcal V} = \Phi \lb \pi
+\rb_{\mathcal V} \subseteq \Phi \lb \pi' \rb_{\mathcal V} = \lb \pi
+\rb_{\mathcal V}$.
+
+(4) If $V$ has one element, each relation has one tuple, the same.
+
+(5) Let $V = \{0, 1\}$. By~(3) it suffices to show that $[ac, be, gd]$
+is one of the six multisets (o1)--(o6) for all $a, b, c, d, e, g \in V$.
+Exchanging $0$ and $1$ everywhere commutes with the display, so we may
+take $e = 0$ when $e \ne g$; write $\bar s := 1 - s$.
+\begin{itemize}
+\item $e = g = s$ and $d = s$: the multiset is $[ac, bs, ss]$, which is
+  (o1).
+\item $e = g = s$, $d = \bar s$ and $a = s$: it is $[sc, bs, s\bar s]$,
+  which is (o5), $[ss, s\bar s, bc]$, when $c = s$ or $b = s$, and (o6),
+  $[s\bar s, s\bar s, \bar s s]$, when $b = c = \bar s$.
+\item $e = g = s$, $d = \bar s$ and $a = \bar s$: it is $[\bar s c, bs,
+  s\bar s]$, which is (o3), $[s\bar s, \bar s s, bs]$, when $c = s$; when
+  $c = \bar s$ it is (o2), $[\bar s s, \bar s\bar s, s\bar s]$, if $b =
+  \bar s$, and (o6), $[s\bar s, ss, \bar s\bar s]$, if $b = s$.
+\item $e = 0$, $g = 1$ and $a = 0$: it is $[0c, b0, 1d]$, which is (o5),
+  $[00, 1d, bc]$, when $c = 0$ or $b = 0$; when $b = c = 1$ it is (o3),
+  $[10, 01, 10]$, if $d = 0$, and (o1), $[01, 11, 10]$, if $d = 1$.
+\item $e = 0$, $g = 1$ and $a = 1$: it is $[1c, b0, 1d]$, which is (o2),
+  $[10, 1d, 1c]$, when $b = 1$; when $b = 0$ it is (o2), $[10, 00, 10]$,
+  if $c = d = 0$, (o3), $[11, 11, 00]$, if $c = d = 1$, and (o4), $[c0,
+  d0, 11]$, if $c \ne d$.
+\end{itemize}
+
+(6) Let $V = \{0, 1, 2\}$. The tuple with $v = 0$, $P = [00, 01, 12]$
+and $C = [00, 01, 21]$ lies in $\lb \pi' \rb_{\mathcal V}$: the pairs
+$00$, $01$ and $12$ of the copies $0$, $1$ and $2$ of $y$ give $w_0 =
+u_0u_1 = 00$, $w_1 = v_0u_2 = 01$ and $w_2 = v_2v_1 = 21$. It does not
+lie in $\lb \pi \rb_{\mathcal V}$. The point $2$ occurs once in $P$, as
+the second member of $12$, so once among the atoms, as an atom $v_j$; in
+$C$ it is the first point of $21$, and in $\pi$ the copies of $w$ that
+receive an atom $v_j$ first are $w_1 = v_0v_2$ and $w_2 = v_1u_2$. If
+$w_1 = 21$, then the $0$-th copy of $y$ is $12$, so $u_0 = 1$, and $w_0
+= u_0u_1$ begins with $1$, but no element of $C$ does. If $w_2 = 21$,
+then the $1$-st copy of $y$ is $12$ and $u_2 = 1$; but the $2$-nd copy
+of $y$, $u_2v_2$, is $00$ or $01$, so $u_2 = 0$.
+
+(7) A bijection between two sets carries the relations of a proof with
+the one onto its relations with the other, so (4), (5) and (6) hold for
+all sets of one, two and three elements, and both relations are empty
+when $V$ is. If $V$ has three or more elements, the relation of each
+$\pi_\beta$ with a subset $F$ of $V$ is, by the formula of~(3), the part
+of its relation with $V$ whose tuples use only points of $F$, as every
+value of $f$ occurs in $P(f)$; so the tuple of~(6), read in a subset of
+three elements, lies in the relation of $\pi'$ with $V$ and not in that
+of $\pi$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-relational-points}}\label{cfg:app-relational-points}
+% ---------------------------------------------------------------------------
+
+Write $(R_X, \varphi_X)$ for the object $\lb X \rb$ of a formula, or of
+a list of formulas; so $\lb {!Y} \rb = (\{\sy b\}, e^{\theta_Y})$ with
+$\theta_Y = \enc(R_Y) \circ \varphi_Y \circ \adec(R_Y)$, $\der =
+\varphi_Y \circ \adec(R_Y)$, $\weak = \emptyconf$ and $\dup =
+e^{\theta'_Y} \cdot e^{\theta''_Y}$ (Theorem~\ref{copying:thm-lafont}(5)).
+All weights are nonnegative, so a configuration has positive weight in a
+composite $g \circ f$ exactly when it is the contraction, along a
+complete solvable matching, of the product of a configuration of positive
+weight of $f$ and one of $g$, and positive weight in a sum exactly when
+it has positive weight in a summand. Each symbol has one sign, so such a
+matching pairs the outputs of the configuration of $f$ with the inputs of
+that of $g$ one to one on each symbol. The \emph{point} of a complete
+argument $c_n(t)$ on the symbol of ${!Y}$ is $\rho_Y([\sy a_i(t_{ij}) :
+i, j])$; the point of a multiset of literals depends only on their
+symbols and on the points of their arguments on symbols of exponentials.
+The points of the inputs and of the outputs of a configuration are those
+of its literals on the domain and on the codomain.
+
+\emph{Complete arguments.} By induction on $X$, the configurations of
+positive weight of $\varphi_X$ have complete arguments: at an atom they
+are products of wires, at $\unitp$ there is $\emptyconf$ alone, at $\tp$
+and ${\multimap}$ they are products, and at ${!Y}$ they are products of
+configurations of $\theta_Y$, each of the form $[\sy b^-(c_n(s)), \sy
+b'^{\,+}(c_{n'}(s'))]$ for a configuration $K_Y$ of positive weight of
+$\varphi_Y$ whose inputs have the arguments $s$ and the size list $n$,
+and whose outputs have the arguments $s'$ and the size list $n'$: the
+clauses of $\adec(R_Y)$ and of $\enc(R_Y)$ carry distinct variables in
+their codes, which the matchings bind to the arguments of $K_Y$. A
+morphism $h \colon \lb \Gamma \rb \to \lb C \rb$ satisfies $h =
+\varphi_C \circ h \circ \varphi_\Gamma$, and the matchings take all the
+literals of $h$; so the inputs of a configuration of positive weight of
+$h$ are instances of inputs of configurations of $\varphi_\Gamma$, and
+its outputs instances of outputs of configurations of $\varphi_C$. A
+substitution maps $c_n(t)$ to $c_n(t\sigma)$, so instances of complete
+arguments are complete and have the same points.
+
+\emph{Idempotents.} By the same induction, every configuration of
+positive weight of $\varphi_X$ has a point $(x, x)$: at ${!Y}$, the
+configuration of $\theta_Y$ above has the point $([y], [y'])$, where $(y,
+y')$ is the point of $K_Y$, and $y = y'$ by induction.
+
+\emph{Composites.} Two complete arguments on one symbol that unify have
+the same point: codes $c_n(t)$ and $c_{n'}(t')$ unify only if $n = n'$,
+and then their terms unify one by one (Subsection~\ref{copying:packing}),
+so this follows by induction on the nesting of exponentials. So if a
+configuration $K$ of positive weight of $g \circ f$ comes from
+configurations $K_f$ and $K_g$, the outputs of $K_f$ and the inputs of
+$K_g$ have the same point, and $\rho(K)$ pairs the point of the inputs of
+$K_f$ with that of the outputs of $K_g$. The configurations of a tensor
+have the pairs of the points of the factors.
+
+\emph{Basic maps.} The configurations of positive weight of $\der$ have
+the points $([y], y)$, that of $\weak$ the point $([\,], \ast)$, and
+those of $\dup$ the points $(a + b, (a, b))$: a configuration of $\der$
+is a clause of $\adec(R_Y)$ matched with a configuration $K_Y$ of
+positive weight of $\varphi_Y$, which gives $\sy b^-(c_n(s))$ with the
+outputs of $K_Y$, and a configuration of $\dup$ is a product of
+configurations of $\theta_Y$ with outputs on $\sy b'$ and on $\sy b''$.
+By induction on $n$ and the composites, $\dup^{(n)}$ has the points $(a_1
++ \dots + a_n, (a_1, \dots, a_n))$, and $Q_n = \der^{\otimes n} \circ
+\dup^{(n)}$ the points $([y_1, \dots, y_n], (y_1, \dots, y_n))$.
+
+\emph{Generic configurations.} Call a configuration \emph{generic} when
+its arguments are complete, its terms on the symbols of atoms are
+variables, and each of these variables occurs once among its inputs and
+once among its outputs. By induction on $X$, for every finite multiset of
+literals on the symbols of $\lb X \rb$ with complete arguments whose
+terms on the symbols of atoms are pairwise distinct variables,
+$\varphi_X$ has a generic configuration of positive weight with these
+literals as inputs, and one with them as outputs; at ${\multimap}$ the
+dual exchanges the two, and at ${!Y}$ it is the product of the
+configurations of $\theta_Y$ built, as above, from generic configurations
+of $\varphi_Y$ and from the clauses of $\adec(R_Y)$ and $\enc(R_Y)$ of
+the right size lists. Composing generic configurations along literals
+whose codes agree up to these variables solves equations between
+variables only, each joining a variable of an output of the first to the
+variable of an input of the second, and leaves a generic configuration;
+so $\theta_Y$ and $\der$ have generic configurations of positive weight
+with any single input of this kind, $\dup$ and, by induction on $n$,
+$\dup^{(n)}$ with any finite multiset of inputs of this kind, and $Q_n$
+with any $n$ inputs of this kind. These are the numbers of inputs that
+their points allow; $\der$, for instance, has no configuration of positive
+weight with two inputs.
+
+\emph{Merging.} Let $K$ be a configuration of positive weight of $J_k$
+with $n$ output literals. Their arguments are complete, so $Q_n$ has a
+generic configuration of positive weight whose inputs have the same codes
+up to the terms on the symbols of atoms; renamed apart, the two unify, so
+$Q_n \circ J_k \ne \zs$, and $n = k$ by Lemma~\ref{cfg:lem-merging},
+which also gives $Q_k \circ J_k = P_k$. The configurations of $P_k$, an
+average of symmetries, have the points $((y_1, \dots, y_k), (y_{\tau(1)},
+\dots, y_{\tau(k)}))$ for permutations $\tau$; with the points of $Q_k$
+and the composites, if the inputs of $K$ have the point $(y_1, \dots,
+y_k)$, its outputs have the point $[y_1, \dots, y_k]$.
+
+\emph{Expansions.} By induction on an expansion $T$, the configurations
+of positive weight of $p_T$ have the points $(T[m], m)$, and those of
+$i_T$ the points $(m, T[m])$, where $m$ gives each leaf of $T$ the
+number of literals on its port: leaves and $\diamond$ give identities,
+pairs tensors, the dual at $A \multimap B$ exchanges inputs and outputs,
+and at a list $i_T = J_k \circ \bigotimes_l i_{T_l}$ and $p_T =
+\bigotimes_l p_{T_l} \circ Q_k$.
+
+\emph{Conclusion.} As $\sum_T i_T \circ p_T = \mathrm{id}$
+(Subsection~\ref{cfg:generic}), $h = \sum_{t, T} i_t \circ h_{t;T} \circ
+p_T$. So a configuration of positive weight of $h$ comes from
+configurations of positive weight of $p_T$, of $h_{t;T}$, with $m_o$ and
+$m'_o$ literals on the ports of the leaves $o$ of $T$ and of $t$, and of
+$i_t$, and its point is $(T[m], t[m']) \in \mathrm{rel}(h)$. Conversely,
+a configuration of positive weight of $h_{t;T} = p_t \circ h \circ i_T$
+with these numbers comes from configurations of positive weight of
+$i_T$, of $h$ and of $p_t$, and the point of the configuration of $h$ is
+$(T[m], t[m'])$. With Lemma~\ref{cfg:lem-series-relation}(3), the points
+of the configurations of positive weight of $\lb \pi \rb$ form
+$\mathrm{rel}(\lb \pi \rb) = \lb \pi \rb_{\mathbb N}$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Corollary~\ref{cfg:cor-two-configurations}}\label{cfg:app-two-configurations}
+% ---------------------------------------------------------------------------
+
+By Lemma~\ref{cfg:lem-cut}, applied to derivations without parameter
+rules, $\pi$ has a cut-free proof of $\Gamma \vdash C$ with the same
+series, and expanding its axioms into atomic ones keeps the series (the
+paragraph after Theorem~\ref{cfg:thm-equal-series}); the same holds for
+every proof $\pi'$ of $\Gamma \vdash C$. So we may take $\pi$ and the
+proofs $\pi'$ cut-free with atomic axioms.
+
+Let $A'$ be a countably infinite set that contains no pair, no triple and
+not $\ast$, $\beta \colon \mathbb N \to A'$ a bijection, and $\mathcal
+V'$ the family that gives every atom, in the sequent or not, the set
+$A'$. De Carvalho's Theorem~4.36, with the steps added in the footnote to
+the proof of Theorem~\ref{cfg:thm-equal-series}, gives a set $D_0$ of at
+most two results of experiments on $\mathcal N(\pi)$ such that every
+cut-free typed structure with the conclusions, names and types of
+$\mathcal N(\pi)$ that has all the points of $D_0$ among the results of
+its experiments is equivalent to $\mathcal N(\pi)$ \cite{DeCarvalho2018}.
+By Lemma~\ref{cfg:lem-structure-relation}, $D_0 \subseteq \lb \pi
+\rb_{\mathcal V'}$, and as the relational interpretation commutes with
+bijections of the sets, $\beta^{-1}$ carries $D_0$ to points $p_1$ and
+$p_2$ of $\lb \pi \rb_{\mathbb N}$, possibly equal. By
+Lemma~\ref{cfg:lem-relational-points}, $p_1 = \rho(c_1)$ and $p_2 =
+\rho(c_2)$ for configurations $c_1$ and $c_2$ of positive weight in $\lb
+\pi \rb$, equal if $p_1 = p_2$.
+
+Let $\pi'$ be a cut-free proof of $\Gamma \vdash C$ with atomic axioms in
+whose series $c_1$ and $c_2$ have positive weight. By
+Lemma~\ref{cfg:lem-relational-points}, $p_1, p_2 \in \lb \pi'
+\rb_{\mathbb N}$, so $\beta$ carries them into $\lb \pi' \rb_{\mathcal
+V'}$, which by Lemma~\ref{cfg:lem-structure-relation} is the set of
+results of the experiments on $\mathcal N(\pi')$. This structure is
+cut-free and typed, with the conclusions, names and types of $\mathcal
+N(\pi)$, as both come from proofs of one sequent; so $\mathcal N(\pi')
+\equiv \mathcal N(\pi)$, and $\lb \pi' \rb = \lb \pi \rb$ by
+Theorem~\ref{cfg:thm-equal-series}. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Remark~\ref{cfg:rem-one-configuration}}\label{cfg:app-one-configuration}
+% ---------------------------------------------------------------------------
+
+\emph{At ${!\unitp} \vdash {!\unitp}$.} The interface of $\lb \unitp \rb
+= (I, \emptyconf)$ has no symbol, so the only size list is empty, with the
+code $\nil$; so $\enc(I) = [\sy b^+(\nil)]$, $\adec(I) = [\sy
+b^-(\nil)]$, $\theta = [\sy b^-(\nil), \sy b'^{\,+}(\nil)]$, $\der = [\sy
+b^-(\nil)]$, and the identity of $\lb {!\unitp} \rb$ is $e^\theta =
+\sum_n K_{n,n} / n!$, with $K_{n,n'} = [\sy b^-(\nil)^n, \sy
+b'^{\,+}(\nil)^{n'}]$. The point $u := \emptyconf$ of $\unitp$, the
+series of its right rule, has the promotion $u^! = e^{[\sy b^+(\nil)]} =
+\sum_{n'} [\sy b^+(\nil)^{n'}] / n'!$
+(Corollary~\ref{cfg:cor-free-exponential}). By
+Lemma~\ref{cfg:lem-relational-points}, the configurations of positive
+weight of $Q_n$ have $n$ input literals $\sy b^-(\nil)$, and no plain
+terms, as none of the morphisms that build $Q_n$ has any; so $Q_n = q_n
+[\sy b^-(\nil)^n]$ for some $q_n$, which is positive as $Q_n \ne \zs$
+(Lemma~\ref{cfg:lem-formula-trees}(2)). By
+Lemma~\ref{cfg:lem-formula-trees}(3), $Q_n \circ u^! = u^{\otimes n} =
+\emptyconf$, and $Q_n \circ u^! = q_n \emptyconf$, as the $n!$ complete
+matchings of $[\sy b^-(\nil)^n]$ with $[\sy b^+(\nil)^n]$ each leave the
+empty configuration; so $q_n = 1$. The proof $\pi_{n,0}$ promotes ${}
+\vdash \unitp$, introduces $n$ hypotheses $\unitp$ by the left rule of
+the unit, derelicts and contracts them, or weakens the hypothesis if $n
+= 0$; its series is $Q_n \otimes u^!$, relabelled, that is, $\sum_{n'}
+K_{n,n'} / n'!$, and its structure is the structure $R'_n$ of de
+Carvalho's Proposition~3.52 \cite{DeCarvalho2018}. So $K_{n,n}$ has the
+weight $1/n!$ in both series, $K_{n,n+1}$ has positive weight in $\lb
+\pi_{n,0} \rb$ only, and as every configuration of positive weight of
+the identity is some $K_{n,n}$, none of them identifies it.
+
+\emph{At ${!!\alpha} \vdash {!\alpha}$.} For a tree $T$ of ${!!\alpha}$,
+every configuration of positive weight of $J_n \circ Q_T$ has $n$ output
+literals: by Lemma~\ref{cfg:lem-merging}, $p_t \circ J_n = \zs$ for
+every list $t$ with other than $n$ children, so the points of $J_n \circ
+Q_T$ have multisets of $n$ elements at ${!\alpha}$, and
+Lemma~\ref{cfg:lem-relational-points} applies. So the summands of
+$P_{i,j} = \sum_n J_n \circ Q_{((\bullet)^n, ()^{in + j})}$ have
+disjoint supports, and a configuration with $N$ output literals has in
+$P_{1,0}$ and in $P_{0,N}$ the weight that it has in their common summand
+$J_N \circ Q_{((\bullet)^N, ()^N)}$. And $P_{0,N} \ne P_{1,0}$: as $Q_k
+\circ J_n$ is $P_n$ for $k = n$ and $\zs$ otherwise, $Q_0 \circ P_{i,j} =
+Q_{(()^j)}$ and $Q_1 \circ P_{i,j} = Q_{((\bullet), ()^{i + j})}$; for
+$N \ge 1$ the trees $()$ and $(()^N)$ have different shapes, and for $N
+= 0$ so have $((\bullet), ())$ and $((\bullet))$; and $Q_S \ne Q_{S'}$
+for trees of different shapes, as $Q_S \circ J_S \ne \zs = Q_{S'} \circ
+J_S$ (Lemma~\ref{cfg:lem-formula-trees}(2)).
+
+\emph{Four occurrences.} Let $\Gamma \vdash C$ be a provable sequent
+without units with at most four occurrences of atoms and connectives, and
+take a cut-free proof with atomic axioms. Its axioms take every
+occurrence of an atom, except those inside hypotheses ${!B}$ that it
+weakens, and a formula with $b$ binary connectives has $b + 1$
+occurrences of atoms. If the sequent has no ${!}$, its occurrences of
+atoms pair off in axioms: either there are two, and the sequent is
+$\alpha \vdash \alpha$ or ${} \vdash \alpha \multimap \alpha$, as ${}
+\vdash \alpha \tp \alpha$ has no proof, or there are four atoms and no
+connective, and there is no proof, as a cut-free proof of a sequent of
+atoms is an axiom. Otherwise there are at most three occurrences of atoms
+and binary connectives. One atom gives ${} \vdash {!^e\alpha}$, which has
+no proof. Two atoms in two formulas $X \vdash Y$ are one atom $\alpha$,
+as weakening $X$ would leave ${} \vdash Y$, and $X$ is not $\alpha$ when
+$Y$ begins with ${!}$, as a promotion needs hypotheses that begin with
+${!}$; this leaves ${!\alpha} \vdash \alpha$, ${!!\alpha} \vdash \alpha$
+and ${!\alpha} \vdash {!\alpha}$. Two atoms in one formula $C$ give a
+proof of ${} \vdash C$ that ends with the right rule of the main
+connective of $C$; by the case of two formulas they are one atom
+$\alpha$, and $C$ is ${!(\alpha \multimap \alpha)}$ or ${!\alpha}
+\multimap \alpha$, as ${} \vdash \alpha$, ${} \vdash {!\alpha}$ and
+$\alpha \vdash {!\alpha}$ have no proof. Three atoms and one ${!}$, on a
+hypothesis since a promotion needs hypotheses that begin with ${!}$, give
+${!\beta}, X \vdash Y$ with atoms $X$ and $Y$: $X$ meets $Y$ in an
+axiom, and ${!\beta}$ is weakened, which leaves ${!\beta}, \alpha \vdash
+\alpha$, for any atom $\beta$, in either order. In each of these
+sequents but ${!!\alpha} \vdash \alpha$, the formulas fix the cells and
+the boxes of a cut-free structure with atomic axioms, and the axiom links
+are forced, as each occurrence of an atom has one possible partner; so
+all its cut-free proofs with atomic axioms have one series, by
+Theorem~\ref{cfg:thm-equal-series}, and so have its proofs with cuts, by
+Lemma~\ref{cfg:lem-cut}. The proofs of ${!!\alpha} \vdash \alpha$ have
+the series $\der^{(2)} \cdot w^k$, $k \ge 0$, and $\der^{(2)} \cdot w^k$
+has $k + 1$ literals on the symbol of ${!!A}$
+(Subsection~\ref{cfg:counts}), so these series have disjoint supports.
+In both cases a configuration of positive weight of a proof series has
+positive weight in no other proof series.
+
+\emph{No box.} Positive multisets come only from boxes, so if $\mathcal
+N(\pi)$ has no box, de Carvalho's Definitions~3.3 and~4.17 ask nothing of
+an experiment on it or of the results of one: all are $k$-heterogeneous
+for every $k > 1$. In the proof of his Theorem~4.20 the experiment $e$
+may then be the experiment $f$, and the point $x$ the point $x_1$; the
+rest of that proof, and of the proof of his Theorem~4.36, holds with
+the single point $x_1$, as the number of boxes $k_2$ is then $0$ for
+both structures. So the proof of
+Corollary~\ref{cfg:cor-two-configurations} gives $c_1 = c_2$.
+
+\emph{At ${!\unitp} \vdash {!\unitp} \tp {!\unitp}$.} The conclusions of
+a cut-free structure of this sequent are ${?\unitm}$, named $x$, and
+${!\unitp} \tp {!\unitp}$; the second is the conclusion of a $\tp$-cell
+whose premises are the main doors of two boxes; each box holds a
+$\unitp$-cell on its main door and some $\unitm$-cells, whose conclusions
+cross its border to the ${?}$-cell of $x$, as the formulas leave room for
+nothing else; and the ${?}$-cell has $m$ more premises, the conclusions
+of $\unitm$-cells at depth~$0$. So the structure is fixed by the numbers
+$m$, $a$ and $b$ of $\unitm$-cells at depth~$0$ and in the two boxes, and
+by Theorem~\ref{cfg:thm-equal-series} and Lemma~\ref{cfg:lem-cut} every
+proof of the sequent has the series of the proof $\pi_{m,a,b}$ with that
+structure. Its relation with $\mathbb N$ is the set of the points
+$([\ast^n], ([\ast^{n_1}], [\ast^{n_2}]))$ with $n_1, n_2 \ge 0$ and $n
+= m + a n_1 + b n_2$, where $\ast^n$ lists $n$ copies of $\ast$: the
+promotions of the relations $\{([\ast^a], \ast)\}$ and $\{([\ast^b],
+\ast)\}$ have the points $([\ast^{a n_1}], [\ast^{n_1}])$ and
+$([\ast^{b n_2}], [\ast^{n_2}])$. The arguments of the configurations of
+morphisms from $\lb {!\unitp} \rb$ to $\lb {!\unitp} \tp {!\unitp} \rb$
+are all $\nil$ (Lemma~\ref{cfg:lem-relational-points}), and series of
+cut-free proofs have no plain terms (Lemma~\ref{cfg:lem-runs}(1)); so a
+configuration of a proof series is fixed by its numbers $n$, $n_1$ and
+$n_2$ of literals on the three symbols, which its point records. By
+Lemma~\ref{cfg:lem-relational-points}, $\lb \pi_{m,a,b} \rb$ contains the
+configuration with these numbers exactly when $n = m + a n_1 + b n_2$.
+Configurations with $n_1 = n_2 = s$ have $n = m + (a + b)s$, which
+depends only on $m$ and $a + b$. If $\lb \pi_{m',a',b'} \rb$ contains the
+configurations with the numbers $(m + a + b; 1, 1)$ and $(m + ak + bk^2;
+k, k^2)$ for some $k > m + a + b$, then $m' + a' + b' = m + a + b < k$,
+so $m' + a'k + b'k^2 = m + ak + bk^2$ compares digits in base $k$, and
+$(m', a', b') = (m, a, b)$. \qed
