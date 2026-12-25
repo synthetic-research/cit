@@ -7,11 +7,12 @@ Paper I (Structure) at main 0e8f3800, Definition 4.10(2) (STR-053), the groupoid
 `Fam(Y)`, with families `(x_v)_{v ∈ V}` indexed by any finite type `V`, as the papers take them.
 `Algebra/FamilySeries.lean` indexes them by `Fin m`; both give the same series.
 
-* `IndexedFamily Y`: an index type `V` with a `Fintype` and a `DecidableEq` instance, and members
-  `x_v`; a morphism `(φ, g)` is a bijection `φ` of the index types with morphisms
-  `g_v : x_v → x'_{φ v}`; `IndexedFamily.groupoid`.
-* `IndexedFamily.ofFinite`: the families indexed by `Fin m` among them, a fully faithful
-  (`ofFiniteFullyFaithful`), essentially surjective functor.
+* `IndexedFamily Y`: an index type `V`, in any universe, with a `Fintype` and a `DecidableEq`
+  instance, and members `x_v`; a morphism `(φ, g)` is a bijection `φ` of the index types with
+  morphisms `g_v : x_v → x'_{φ v}`; `IndexedFamily.groupoid`. The index types of one groupoid of
+  families lie in one universe, which may be that of the positions of the members.
+* `IndexedFamily.ofFinite`: the families indexed by `Fin m`, lifted to that universe, among them, a
+  fully faithful (`ofFiniteFullyFaithful`), essentially surjective functor.
 * `ValuedGroupoid.indexedFamilies`: weights and values multiplied, degrees added;
   `FiniteInEachDegree.indexedFamilies` and `seriesExp_series_indexedFamilies` (Lemma 4.8(1)): if `X`
   has degrees at least `1` and is finite in each degree, so is the groupoid of its indexed
@@ -29,12 +30,12 @@ namespace Contraction
 
 open CategoryTheory
 
-universe u v
+universe u v w
 
-/-- A finite family of objects of `Y`, indexed by a finite type. -/
+/-- A finite family of objects of `Y`, indexed by a finite type in the universe `w`. -/
 structure IndexedFamily (Y : Type u) where
   /-- The index type. -/
-  Index : Type
+  Index : Type w
   [fintype : Fintype Index]
   [decEq : DecidableEq Index]
   /-- The members. -/
@@ -47,7 +48,7 @@ namespace IndexedFamily
 variable {Y : Type u} [Groupoid.{v} Y]
 
 /-- A morphism of families: a bijection of the index types and a morphism of `Y` at each member. -/
-structure Hom (F F' : IndexedFamily Y) where
+structure Hom (F F' : IndexedFamily.{u, w} Y) where
   /-- The bijection of the indices. -/
   perm : F.Index ≃ F'.Index
   /-- The morphism at each member. -/
@@ -55,7 +56,7 @@ structure Hom (F F' : IndexedFamily Y) where
 
 namespace Hom
 
-variable {F F' F'' : IndexedFamily Y}
+variable {F F' F'' : IndexedFamily.{u, w} Y}
 
 theorem ext' {f g : Hom F F'} (hp : f.perm = g.perm)
     (hm : ∀ i, f.map i = g.map i ≫ eqToHom (by rw [hp])) : f = g := by
@@ -89,7 +90,7 @@ end Hom
 
 /-- **The groupoid of families** `Fam(Y)` (Paper I, Definition 4.10(2)), with the families indexed
 by finite types. -/
-noncomputable instance groupoid : Groupoid (IndexedFamily Y) where
+noncomputable instance groupoid : Groupoid (IndexedFamily.{u, w} Y) where
   Hom := Hom
   id := Hom.id
   comp := Hom.comp
@@ -124,25 +125,26 @@ def homEquiv (F F' : IndexedFamily Y) :
 instance [∀ y y' : Y, Finite (y ⟶ y')] (F F' : IndexedFamily Y) : Finite (F ⟶ F') :=
   Finite.of_equiv _ (homEquiv F F').symm
 
-/-- The families indexed by `Fin m` among the families indexed by finite types. -/
-def ofFinite : FiniteFamily Y ⥤ IndexedFamily Y where
-  obj F := ⟨Fin F.size, F.member⟩
-  map f := ⟨f.perm, f.map⟩
+/-- The families indexed by `Fin m`, lifted to the universe `w`, among the families indexed by
+finite types. -/
+def ofFinite : FiniteFamily Y ⥤ IndexedFamily.{u, w} Y where
+  obj F := ⟨ULift.{w} (Fin F.size), fun i => F.member i.down⟩
+  map f := ⟨Equiv.ulift.trans (f.perm.trans Equiv.ulift.symm), fun i => f.map i.down⟩
   map_id _ := rfl
   map_comp _ _ := rfl
 
 /-- The families indexed by `Fin m` are a full subgroupoid. -/
-def ofFiniteFullyFaithful : (ofFinite (Y := Y)).FullyFaithful where
-  preimage g := ⟨g.perm, g.map⟩
+def ofFiniteFullyFaithful : (ofFinite.{u, v, w} (Y := Y)).FullyFaithful where
+  preimage g := ⟨Equiv.ulift.symm.trans (g.perm.trans Equiv.ulift), fun i => g.map ⟨i⟩⟩
   map_preimage _ := rfl
   preimage_map _ := rfl
 
 /-- Every family is isomorphic to one indexed by `Fin m`. -/
-instance : (ofFinite (Y := Y)).EssSurj where
+instance : (ofFinite.{u, v, w} (Y := Y)).EssSurj where
   mem_essImage F :=
     ⟨⟨Fintype.card F.Index, fun i => F.member ((Fintype.equivFin F.Index).symm i)⟩,
       ⟨(Groupoid.isoEquivHom _ _).symm
-        (⟨(Fintype.equivFin F.Index).symm, fun _ => 𝟙 _⟩ : Hom _ F)⟩⟩
+        (⟨Equiv.ulift.trans (Fintype.equivFin F.Index).symm, fun _ => 𝟙 _⟩ : Hom _ F)⟩⟩
 
 end IndexedFamily
 
@@ -177,8 +179,13 @@ theorem indexedFamilies_value (F : IndexedFamily Y) :
     X.indexedFamilies.value F = ∏ i, X.value (F.member i) := rfl
 
 /-- The families indexed by `Fin m` keep weights, degrees and values. -/
-theorem keeps_ofFinite : Keeps X.families X.indexedFamilies IndexedFamily.ofFinite :=
-  ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+theorem keeps_ofFinite : Keeps X.families X.indexedFamilies IndexedFamily.ofFinite.{u, v, w} :=
+  ⟨fun F => Fintype.prod_equiv Equiv.ulift (fun i => X.weight (F.member i.down))
+      (fun i => X.weight (F.member i)) fun _ => rfl,
+    fun F => Fintype.sum_equiv Equiv.ulift (fun i => X.degree (F.member i.down))
+      (fun i => X.degree (F.member i)) fun _ => rfl,
+    fun F => Fintype.prod_equiv Equiv.ulift (fun i => X.value (F.member i.down))
+      (fun i => X.value (F.member i)) fun _ => rfl⟩
 
 end Families
 
