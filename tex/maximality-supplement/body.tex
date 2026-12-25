@@ -5,10 +5,14 @@
 
 This supplement proves the results of
 \compI, Section~``Plain staging under the two completions'', on
-composition under structural maximality, and states those that the section
-only summarises. Its conventions are those of that section, structural
-maximality with one set of symbols $A$ for both stages; here $A$ is the set
-of all symbols unless stated otherwise. The second stage must select every
+composition under structural maximality that Paper~I does not prove
+itself, and states those that the section only summarises. Its conventions
+are those of that section, structural maximality with one set of symbols
+$A$ for both stages; here $A$ is the set of all symbols unless stated
+otherwise. Paper~I proves that structural maximality is maximality
+(\compI, Fact~``Structural maximality is maximality'') and that expansion
+is a surjection (\compI, Theorem~``Expansion is a surjection''). The
+second stage must select every
 symbol of the first, since expansion (\compI, Definition~``Plain expansion'')
 keeps
 the links of the first stage; with one set for both stages, \cond{keeps
@@ -54,58 +58,6 @@ Theorem~``Expansion is a surjection''. Where the text says that Lean proves
 a result, the items in parentheses, such as~(F36), are those of the
 declaration list of the Lean library that \compI, Appendix~``Mechanisation
 and computed checks'', describes.
-
-% ---------------------------------------------------------------------------
-\section{Structural maximality is maximality}\label{maximality:fact}
-% ---------------------------------------------------------------------------
-
-\paragraph{Proof of \compI, Fact~``Structural maximality is maximality''.}
-An interaction $\delta'$ over $P$ \emph{extends} $\delta$ when removing some
-of its instances, with the links that meet them, and some of its other
-links gives an interaction isomorphic to $\delta$; the extension is strict
-when something is removed. Identify $\delta$ with that part of $\delta'$.
-
-Suppose that $\delta'$ is connected, admissible on $A$, and extends
-$\delta$ strictly. If some link of $\delta'$ that is not a link of
-$\delta$ joins two occurrences of instances of $\delta$, call it $L$.
-Otherwise $\delta'$ has an instance $v$ that is not an instance of
-$\delta$. As $\delta$, like every interaction, has an instance, and
-$\delta'$ is connected, a path of links of $\delta'$ joins an instance of
-$\delta$ to $v$; the links of $\delta$ join instances of $\delta$, so the
-first link on that path that is not a link of $\delta$ meets an instance
-of $\delta$; call it $L$. In both cases $L$ meets an occurrence $o$ of an
-instance of $\delta$, and $o$ is unlinked in $\delta$, since a link of
-$\delta$ at $o$ would be a second link of $\delta'$ at $o$, and distinct
-links are disjoint. As $\delta'$ is admissible on $A$, the label at $o$ has
-its symbol in $A$ and is complementary to the label at the other end of
-$L$, an expression of $P$. So it is required on $A$ relative to $\Req(P)$
-(\compI, Definition~``The two completions''), and $\delta$ is not
-complete.
-
-Conversely, suppose that $\delta$ is not complete: an unlinked occurrence
-$o$ of $\delta$ holds a literal with its symbol in $A$ that is
-complementary to a literal of $P$, at a position $q$ of a clause $C$ of
-$P$. Add to $\delta$ a new instance $w$ of $C$ and the link between $o$ and
-the occurrence $(w, q)$. The result is an interaction over $P$, since $o$
-was unlinked and $(w, q)$ is new, admissible on $A$, since its new link
-joins complementary literals with a symbol in $A$, and connected, since
-$\delta$ is and $w$ is linked to it; and it extends $\delta$ strictly.
-
-Both directions need connectedness. Without it on the extensions, adding
-an instance with no link would extend every interaction strictly: in
-$P = [\sy c^+] + [\sy c^-]$ on $\{\sy c\}$, the complete interaction
-$[\sy c^+] \lk{\sy c} [\sy c^-]$ is extended strictly by adding an instance
-of $[\sy c^+]$ with no link. Without it on $\delta$, the converse fails: in
-$P = [\sy a^+] + [\sy c^+] + [\sy c^-]$ on $\{\sy a, \sy c\}$, the
-interaction made of one instance of $[\sy a^+]$ and one of $[\sy c^+]$, with
-no link, is not complete, since $\sy c^+$ has a partner, and no connected
-interaction extends it, since $\sy a^+$ has none. Lean proves the fact, with
-connectedness and nonemptiness in its definition of an admissible
-interaction, and its form in ES2022's words (\leanref{F32}).
-% status: Lean Interaction.complete_maximal_iff (Interaction.Admissible
-% includes nonempty and connected), ES2022.Diagram.saturated_iff_complete,
-% ES2022.Diagram.saturated_iff_not_strictlyExtends, at main 8438f77d; by
-% hand: the two examples, proof in the supplement
 
 % ---------------------------------------------------------------------------
 \section{Inclusions and partial maps}\label{maximality:inclusions}
