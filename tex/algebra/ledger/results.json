@@ -4868,7 +4868,7 @@
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: for weighted plain programmes under completeness with the labels forgotten and no literal of Y on A, Contraction.Family.weightedExecution_staged_sum and Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the rest, proof in the paper; computed, checks C2 and L5 of Appendix app:checks",
+   "status": "partly Lean: for weighted plain programmes under completeness with the labels forgotten and no literal of Y on A, Contraction.Family.weightedExecution_staged_sum and Contraction.Family.weightedExecution_staged, at main 5614c167; on the series of the class algebra with infinitely many positions over a characteristic-zero field, the identity of the proof, for S and T in z Lambda_L[[z]], T with no position on A, and two requirement sets under (a) and (b) of Corollary cor:two-requirements, Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements, at main 03078634; by hand: programmes with labels, groups and their requirements, through Theorem thm:correspondence, and (a), (b) and no position on A from (P1), (P2) and the representation invariant, proof in the paper; computed, checks C2 and L5 of Appendix app:checks",
    "lean": [
     {
      "name": "Contraction.Family.weightedExecution_staged_sum",
@@ -4879,13 +4879,18 @@
      "name": "Contraction.Family.weightedExecution_staged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagedFamily.lean",
      "line": 130
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/WeightedStaging.lean",
+     "line": 55
     }
    ],
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1267,
-     "end_line": 1286
+     "line": 1274,
+     "end_line": 1293
     }
    ],
    "cites": [
@@ -4914,8 +4919,8 @@
    "title": "A filter replaces (P2)",
    "label": "cor:filter",
    "file": "sections/s5-composition.tex",
-   "line": 1309,
-   "end_line": 1321,
+   "line": 1316,
+   "end_line": 1328,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -4949,8 +4954,8 @@
    "title": "Privacy with (P2) on $A \\setminus B$",
    "label": "cor:privacy-sharp",
    "file": "sections/s5-composition.tex",
-   "line": 1342,
-   "end_line": 1354,
+   "line": 1349,
+   "end_line": 1361,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -4982,8 +4987,8 @@
    "title": "Privacy is needed",
    "label": "ex:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1380,
-   "end_line": 1404,
+   "line": 1387,
+   "end_line": 1411,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -5006,8 +5011,8 @@
    "title": "At one",
    "label": "cor:at-one",
    "file": "sections/s5-composition.tex",
-   "line": 1430,
-   "end_line": 1438,
+   "line": 1437,
+   "end_line": 1445,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -5022,8 +5027,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1445,
-     "end_line": 1451
+     "line": 1452,
+     "end_line": 1458
     }
    ],
    "cites": [],
@@ -5045,8 +5050,8 @@
    "title": "At one, with complex weights",
    "label": "cor:at-one-complex",
    "file": "sections/s5-composition.tex",
-   "line": 1459,
-   "end_line": 1475,
+   "line": 1466,
+   "end_line": 1482,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -5055,8 +5060,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1478,
-     "end_line": 1505
+     "line": 1485,
+     "end_line": 1512
     }
    ],
    "cites": [
@@ -5080,8 +5085,8 @@
    "title": "Collapsing a stage",
    "label": "ex:collapse-stage",
    "file": "sections/s5-composition.tex",
-   "line": 1510,
-   "end_line": 1527,
+   "line": 1517,
+   "end_line": 1534,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -5107,8 +5112,8 @@
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1535,
-   "end_line": 1545,
+   "line": 1542,
+   "end_line": 1552,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -5128,8 +5133,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1552,
-     "end_line": 1556
+     "line": 1559,
+     "end_line": 1563
     }
    ],
    "cites": [
@@ -5152,8 +5157,8 @@
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1578,
-   "end_line": 1589,
+   "line": 1585,
+   "end_line": 1596,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
@@ -5183,8 +5188,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1598,
-     "end_line": 1609
+     "line": 1605,
+     "end_line": 1616
     }
    ],
    "cites": [
@@ -5205,8 +5210,8 @@
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1632,
-   "end_line": 1659,
+   "line": 1639,
+   "end_line": 1666,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -5232,8 +5237,8 @@
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1693,
-   "end_line": 1704,
+   "line": 1700,
+   "end_line": 1711,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",
@@ -8092,8 +8097,8 @@
   },
   {
    "file": "sections/s5-composition.tex",
-   "line": 1288,
-   "end_line": 1295,
+   "line": 1295,
+   "end_line": 1302,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
