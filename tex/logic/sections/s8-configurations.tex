@@ -801,8 +801,8 @@ Table~\ref{copying:table-foci} under multiplication.}
   \to B$.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: in one set of symbols for slack types on interfaces,
-% at 16e0b024: of (1), that the type of a unit-free multiplicative formula
+% status: partly Lean: for slack types on interfaces; at 16e0b024, in one set
+% of symbols: of (1), that the type of a unit-free multiplicative formula
 % with distinct leaves, and of a sequent, is a slack type, over every model of
 % the rules (Contraction.UniformPoints.OneSetExecution):
 % Contraction.UniformPoints.SlackInterpretation.meet and
@@ -820,9 +820,31 @@ Table~\ref{copying:table-foci} under multiplication.}
 % so for the types of formulas it is a map from the tensor to the par,
 % Contraction.UniformPoints.SlackInterpretation.add_mem_points_par_of_tensor
 % and Contraction.UniformPoints.SlackInterpretation.add_mem_tests_tensor_of_par;
-% the rest of (1), (2) and (4), and (3) on the objects of Kar(Cfg) that are
-% not interfaces and on interfaces with a common symbol, whose tensor the
-% paper takes on relabelled copies, by hand, proof in the paper
+% at e6aa2de4: (1) on interfaces, at every focus: the slack types over the
+% paper's own Cfg on its interfaces form a star-autonomous category in Barr's
+% formulation, Contraction.AtOne.InterfaceCfg.slackStarAutonomous, and so do
+% those over Cfg on finite types of signed ports,
+% Contraction.AtOne.CalculusCfg.slackStarAutonomous, with the slack tensor and
+% unit, the unit of the slack par as the dualising object, A* read as the
+% internal hom from A to it, whose points and tests are, up to currying, the
+% tests and the points of A, and the forgetful functor strict monoidal and
+% braided, Contraction.Logic.SlackType.starAutonomy, and faithful,
+% Contraction.Logic.SlackType.hom_ext; the slack types of formulas in one set
+% of symbols above are, in the model of the series under the product, slack
+% types over Cfg on finite types of signed ports, read in Sym, the type of a
+% tensor the tensor of that category and that of a par the slack par,
+% Contraction.AtOne.CalculusCfg.formulaType,
+% Contraction.AtOne.CalculusCfg.formulaType_tensor and
+% Contraction.AtOne.CalculusCfg.mem_formulaType_iff; (2), and the first
+% sentence of (4) on interfaces, over every monoidal category with a focus on
+% its scalars, Cfg among them,
+% Contraction.Logic.SlackType.isMap_tensorUnit_slackParUnit_iff,
+% Contraction.Logic.SlackType.isMap_tensorUnit_iff and
+% Contraction.Logic.SlackType.isMap_slackParUnit_iff; (1) and the first
+% sentence of (4) on the objects of Kar(Cfg) that are not interfaces, the
+% second sentence of (4), and (3) on those objects and on interfaces with a
+% common symbol, whose tensor the paper takes on relabelled copies, by hand,
+% proof in the paper
 
 \Slack\ types at a focus $\foc$ are the objects of Schalk and Steele's
 glueing of $\Kar(\Cfg)$ focused on the scalars that $\foc$ accepts, an
@@ -888,7 +910,22 @@ Fix a focus $\foc$, and \intv\ types $A = \ival{U}{U'}$ on $\Psi$ and $B
   W'$, $U \cdot V' \cdot W$ and $U' \cdot V \cdot W$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: at e6aa2de4, (6) on the paper's own interfaces but its
+% last sentence, at every focus: the interval types over the paper's Cfg on
+% its interfaces, and the tight types, form star-autonomous categories in
+% Barr's formulation, Contraction.AtOne.InterfaceCfg.intervalStarAutonomous
+% and Contraction.AtOne.InterfaceCfg.tightStarAutonomous, with the tensor
+% clp(A tensor_s B) and the unit of cfg:def-closure-types, whose tests are the
+% accepted scalars and whose points their polar, the tight types a full
+% subcategory whose inclusion keeps the tensor, the unit, the braiding and the
+% internal hom, the forgetful functors strict monoidal and braided, and the
+% dual of A the internal hom from A to the dualising object, whose points and
+% tests are, up to currying, the tests and the points of A,
+% Contraction.Logic.SlackType.intervalStarAutonomy at
+% Contraction.AtOne.InterfaceCfg.isDualising_unit, collected in
+% Contraction.AtOne.InterfaceCfg.starAutonomy; the last sentence of (6), (1)
+% to (5), and the objects of Kar(Cfg) that are not interfaces, by hand, proof
+% in the paper
 
 So the maps $\unitp \to C$ are the guaranteed points of $C$, the points of
 $A^* \tm B$ are the maps $A \to B$, and $\unitm = \ival{\foc}{\foc}$. By
