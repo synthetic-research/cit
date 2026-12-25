@@ -14192,12 +14192,12 @@
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.meet",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
-     "line": 226
+     "line": 232
     },
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.meet_seqTests",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
-     "line": 374
+     "line": 380
     },
     {
      "name": "Contraction.UniformPoints.IsMixScalar",
@@ -14616,7 +14616,7 @@
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.seqPoints_nil",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
-     "line": 357
+     "line": 363
     },
     {
      "name": "Contraction.AtOne.CfgSeries.smul_prod_wire_mem_seqPoints",
