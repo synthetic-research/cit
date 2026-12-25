@@ -533,7 +533,7 @@ write $\E_f := \E_{\{f\},R}$.
 Stellar resolution satisfies (R) (\compI, Lemma ``Stellar resolution is a
 contraction system''), so there every ``only then'' holds.
 \end{corollary}
-% status: partly Lean: on the class algebra with infinitely many positions
+% status: Lean: on the class algebra with infinitely many positions
 % over a characteristic-zero field, on the series, (1)
 % Contraction.LinearContractionSystem.coefficientwise_algebraMultiplicityExpectation_eq_of
 % and, under (R),
@@ -560,16 +560,23 @@ contraction system''), so there every ``only then'' holds.
 % Contraction.listSystem_stagingComposite_eq_iff and
 % Contraction.listSystem_coefficientwise_algebraExpectation_tower_iff, at main
 % e1ebc594, since it satisfies (R), Contraction.listSystem_realised, at main
-% d7d539f7; on the configuration algebra, (1) without the monoid isomorphism,
+% d7d539f7; the closing sentence: stellar resolution, the system of
+% Proposition prop:contraction-stellar(1), satisfies (R),
+% Contraction.labelledSystem_realised, at main c613a79b, and every "only
+% then" holds there,
+% Contraction.labelledSystem_coefficientwise_algebraMultiplicityExpectation_eq_iff,
+% Contraction.labelledSystem_exists_stagingEquiv,
+% Contraction.labelledSystem_stagingComposite_eq_iff and
+% Contraction.labelledSystem_coefficientwise_algebraExpectation_tower_iff, at
+% main f7d49768; on the configuration algebra, (1) without the monoid
+% isomorphism,
 % Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_of and,
 % under (R),
 % Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_iff, and
 % (3) Contraction.LinearContractionSystem.classExpectation_tower and, under
 % (R), Contraction.LinearContractionSystem.classExpectation_tower_iff, at main
-% d26d58cd; by hand: the closing sentence for labelled configurations
-% (Proposition prop:contraction-stellar(1)), which cites [I] Lemma "Stellar
-% resolution is a contraction system"; computed, (3) in check L3 and in the
-% exact-conditions check of Appendix app:checks
+% d26d58cd; computed, (3) in check L3 and in the exact-conditions check of
+% Appendix app:checks
 
 Item~(1) is the selection law restricted to $L$
 (Theorem~\ref{thm:selection-law}(3)): there the selection
@@ -746,7 +753,7 @@ $\E_B := \E_{B,R}$ and $\Img := \Img_{B,R}$.
 Stellar resolution satisfies (C1)--(C4) and (R), and its products are
 realised.
 \end{theorem}
-% status: partly Lean: on the class algebra with infinitely many positions
+% status: Lean: on the class algebra with infinitely many positions
 % over a characteristic-zero field, on the series, (1)
 % Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_mem_image,
 % Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_eq_self_of_covering
@@ -761,7 +768,14 @@ realised.
 % Contraction.listSystem_coefficientwise_algebraExpectation_eq_self_iff and
 % Contraction.listSystem_coefficientwise_algebraExpectation_module_law_iff,
 % at main e1ebc594, and the closing sentence, Contraction.listSystem_axioms,
-% at main d7d539f7; on the configuration algebra, (1)
+% at main d7d539f7; the closing sentence for stellar resolution, the system
+% of Proposition prop:contraction-stellar(1),
+% Contraction.labelledSystem_axioms, at main c613a79b, with both "only
+% then",
+% Contraction.labelledSystem_coefficientwise_algebraExpectation_eq_self_iff
+% and
+% Contraction.labelledSystem_coefficientwise_algebraExpectation_module_law_iff,
+% at main f7d49768; on the configuration algebra, (1)
 % Contraction.LinearContractionSystem.classExpectation_mem_image,
 % Contraction.LinearContractionSystem.classExpectation_eq_self_of_covering
 % and, under (R),
@@ -771,9 +785,8 @@ realised.
 % Contraction.LinearContractionSystem.expectation_mulRight_of_full, and, for
 % configurations F and G read in classes, both directions,
 % Contraction.LinearContractionSystem.toOrbits_module_law_iff, at main
-% d26d58cd; by hand: the closing sentence for labelled configurations
-% (Proposition prop:contraction-stellar(1)), proof in the paper; computed,
-% check L2 and the exact-conditions check of Appendix app:checks
+% d26d58cd; computed, check L2 and the exact-conditions check of Appendix
+% app:checks
 
 Sufficiency is read on configurations. In the covering regime a
 configuration in $\Img \cap \Lam_L$ has no pair on $B$, since one end of
@@ -903,7 +916,7 @@ $S, T \in z\series{\Lam_L}$.
 Stellar resolution satisfies these axioms and conditions, with the labels
 for the types and the occurrences for the positions.
 \end{corollary}
-% status: partly Lean: on the class algebra with infinitely many positions
+% status: Lean: on the class algebra with infinitely many positions
 % over a characteristic-zero field, for the executions
 % Contraction.LinearContractionSystem.algebraExecution, (1)
 % Contraction.LinearContractionSystem.algebraExecution_add_of_noPositionOn and
@@ -916,10 +929,15 @@ for the types and the occurrences for the positions.
 % and Contraction.LinearContractionSystem.algebraExecution_add_iff; and, for
 % stellar resolution without labels (Proposition prop:contraction-stellar(2)),
 % (3) Contraction.listSystem_algebraExecution_algebraExecution_iff and
-% Contraction.listSystem_algebraExecution_add_iff, at main 1ba1e9f2; by hand:
-% the closing sentence for labelled configurations (Proposition
-% prop:contraction-stellar(1)), proof in the paper; computed, the
-% exact-conditions check of Appendix app:checks
+% Contraction.listSystem_algebraExecution_add_iff, at main 1ba1e9f2; the
+% closing sentence: stellar resolution, the system of Proposition
+% prop:contraction-stellar(1), satisfies the axioms and conditions,
+% Contraction.labelledSystem_axioms, at main c613a79b, with the labels for
+% the types and the occurrences for the positions, no position on B being no
+% occurrence on B, Contraction.labelledSystem_noPositionOn_iff, and (3) holds
+% there, Contraction.labelledSystem_algebraExecution_algebraExecution_iff and
+% Contraction.labelledSystem_algebraExecution_add_iff, at main f7d49768;
+% computed, the exact-conditions check of Appendix app:checks
 
 The proof is the algebraic route, in one line:
 $e^{(S + T)_B} = \E_B[e^S e^T] = \E_B[e^S] \, e^T$ by the module law of
@@ -950,7 +968,7 @@ In stellar resolution, fix $R$, and let $S, T \in z\series{\Lam}$.
   with ``no literal on'' in place of ``no occurrence on''.
 \end{enumerate}
 \end{corollary}
-% status: partly Lean: (3), Contraction.hide_empty,
+% status: Lean: (3), Contraction.hide_empty,
 % Contraction.hide_add_of_isFreeSeries and Contraction.hide_union_add, at
 % main 5614c167; (1) and (2) for linear contraction systems, with "no
 % position on" in place of "no occurrence on", on the class algebra with
@@ -958,8 +976,12 @@ In stellar resolution, fix $R$, and let $S, T \in z\series{\Lam}$.
 % Contraction.LinearContractionSystem.algebraExecution_empty,
 % Contraction.LinearContractionSystem.algebraExecution_add_of_noPositionOn and
 % Contraction.LinearContractionSystem.algebraExecution_union_add, at main
-% 1ba1e9f2; by hand: (1) and (2) for labelled configurations, proof in the
-% paper
+% 1ba1e9f2; and so (1) and (2) in stellar resolution, the system of
+% Proposition prop:contraction-stellar(1), where no position on A is no
+% occurrence on A, Contraction.labelledSystem_noPositionOn_iff,
+% Contraction.labelledSystem_algebraExecution_empty,
+% Contraction.labelledSystem_algebraExecution_add_of_noOccurrenceOn and
+% Contraction.labelledSystem_algebraExecution_union_add, at main f7d49768
 
 In~(2) the sets $A$ and $B$ need not be disjoint: no label of $S$ or of $T$
 is a literal on $A \cap B$, so the graph on $A \cap B$ has no edge, and
