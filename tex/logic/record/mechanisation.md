@@ -176,8 +176,8 @@ along bijections, the vacuum of Lemma 2.14(4) read with the expectation, the
 absence of zero divisors and the weights of e^π at [ ] and at the wires; and
 `Lists/AtOne/Cfg/Logic/ZeroFocus.lean` proves (4) for the interpretations of
 Definition 8.17 over Kar(Cfg) with one atom, at every focus that accepts no
-scalar but 0. The status comment of Theorem 8.29 names these declarations at
-`4a0d601a`.
+scalar but 0. The status comment of Theorem 8.29 names some of these
+declarations at `4a0d601a`.
 
 Seven rows also give declarations at the commit `a5799d73` of the branch that
 adds them to `main`, and say so: those of Definition 2.5, Lemma 2.6,
