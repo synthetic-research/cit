@@ -13,6 +13,8 @@ is full, faithful and surjective on objects. The labelled lists are those on pos
 configurations of stellar resolution as a linear contraction system, `labelledSystem k Symbol Pos`
 (Paper II's Proposition 3.17(1), ALG-023).
 
+* `PlacedLabelledList.label_toConfiguration_of_mem`: at a position of a labelled list, its
+  labelled configuration has the class of its label.
 * `PlacedLabelledList.transport`: a permutation of `Pos` moves the values and the labels together,
   and the labelled configuration moves with them (`toConfiguration_transport`).
 * `PlacedLabelledList.Hom`: a morphism `s : K → K'`, a bijection from the positions of `K` to those
@@ -66,6 +68,11 @@ theorem exists_perm_extends {S T : Finset Pos} (s : S ≃ T) :
   exact ⟨π, fun r => (hπ r r.2).trans (by simp only [r.2, ↓reduceDIte, Subtype.coe_eta])⟩
 
 namespace PlacedLabelledList
+
+/-- At a position of a labelled list, its labelled configuration has the class of its label. -/
+theorem label_toConfiguration_of_mem (L : PlacedLabelledList Symbol Pos) {p : Pos}
+    (hp : p ∈ L.values.positions) : L.toConfiguration.label p = Label.mk (L.label p) := by
+  simp only [toConfiguration, hp, ↓reduceIte]
 
 /-- Transport along a permutation of `Pos`: the value and the label at `p` move to `π p`. -/
 def transport (π : Equiv.Perm Pos) (L : PlacedLabelledList Symbol Pos) :
