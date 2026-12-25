@@ -109,18 +109,18 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-056](#res-056) | Theorem 5.14 | Outside the fragment | by hand |  | [sections/s5-automaton.tex:736](../sections/s5-automaton.tex#L736) |
 | [RES-057](#res-057) | Example 6.1 | `A cycle of $2^d$ instances` |  |  | [sections/s6-deciding.tex:19](../sections/s6-deciding.tex#L19) |
 | [RES-058](#res-058) | Definition 6.2 | The problems |  |  | [sections/s6-deciding.tex:125](../sections/s6-deciding.tex#L125) |
-| [RES-059](#res-059) | Lemma 6.3 | Supports | partly Lean | 2 | [sections/s6-deciding.tex:225](../sections/s6-deciding.tex#L225) |
-| [RES-060](#res-060) | Lemma 6.4 | A sign test | by hand |  | [sections/s6-deciding.tex:268](../sections/s6-deciding.tex#L268) |
-| [RES-061](#res-061) | Lemma 6.5 | A succinct sign test | by hand |  | [sections/s6-deciding.tex:292](../sections/s6-deciding.tex#L292) |
-| [RES-062](#res-062) | Theorem 6.6 | The cost of deciding | partly Lean | 4 | [sections/s6-deciding.tex:319](../sections/s6-deciding.tex#L319) |
-| [RES-063](#res-063) | Remark 6.7 | Comparing and deciding |  |  | [sections/s6-deciding.tex:376](../sections/s6-deciding.tex#L376) |
-| [RES-064](#res-064) | Lemma 6.8 | Frames | by hand |  | [sections/s6-deciding.tex:502](../sections/s6-deciding.tex#L502) |
-| [RES-065](#res-065) | Theorem 6.9 | Finiteness at one variable | by hand |  | [sections/s6-deciding.tex:575](../sections/s6-deciding.tex#L575) |
-| [RES-066](#res-066) | Lemma 6.10 | Pivots | by hand |  | [sections/s6-deciding.tex:591](../sections/s6-deciding.tex#L591) |
-| [RES-067](#res-067) | Lemma 6.11 | A sign filter | by hand |  | [sections/s6-deciding.tex:616](../sections/s6-deciding.tex#L616) |
-| [RES-068](#res-068) | Proposition 6.12 | One weight | by hand |  | [sections/s6-deciding.tex:665](../sections/s6-deciding.tex#L665) |
-| [RES-069](#res-069) | Lemma 6.13 | A polynomial support | partly Lean | 4 | [sections/s6-deciding.tex:723](../sections/s6-deciding.tex#L723) |
-| [RES-070](#res-070) | Theorem 6.14 | Deciding the rank | by hand |  | [sections/s6-deciding.tex:835](../sections/s6-deciding.tex#L835) |
+| [RES-059](#res-059) | Lemma 6.3 | Supports | partly Lean | 2 | [sections/s6-deciding.tex:226](../sections/s6-deciding.tex#L226) |
+| [RES-060](#res-060) | Lemma 6.4 | A sign test | by hand |  | [sections/s6-deciding.tex:269](../sections/s6-deciding.tex#L269) |
+| [RES-061](#res-061) | Lemma 6.5 | A succinct sign test | by hand |  | [sections/s6-deciding.tex:293](../sections/s6-deciding.tex#L293) |
+| [RES-062](#res-062) | Theorem 6.6 | The cost of deciding | partly Lean | 4 | [sections/s6-deciding.tex:320](../sections/s6-deciding.tex#L320) |
+| [RES-063](#res-063) | Remark 6.7 | Comparing and deciding |  |  | [sections/s6-deciding.tex:377](../sections/s6-deciding.tex#L377) |
+| [RES-064](#res-064) | Lemma 6.8 | Frames | by hand |  | [sections/s6-deciding.tex:503](../sections/s6-deciding.tex#L503) |
+| [RES-065](#res-065) | Theorem 6.9 | Finiteness at one variable | by hand |  | [sections/s6-deciding.tex:576](../sections/s6-deciding.tex#L576) |
+| [RES-066](#res-066) | Lemma 6.10 | Pivots | by hand |  | [sections/s6-deciding.tex:592](../sections/s6-deciding.tex#L592) |
+| [RES-067](#res-067) | Lemma 6.11 | A sign filter | by hand |  | [sections/s6-deciding.tex:617](../sections/s6-deciding.tex#L617) |
+| [RES-068](#res-068) | Proposition 6.12 | One weight | by hand |  | [sections/s6-deciding.tex:666](../sections/s6-deciding.tex#L666) |
+| [RES-069](#res-069) | Lemma 6.13 | A polynomial support | partly Lean | 4 | [sections/s6-deciding.tex:727](../sections/s6-deciding.tex#L727) |
+| [RES-070](#res-070) | Theorem 6.14 | Deciding the rank | by hand |  | [sections/s6-deciding.tex:839](../sections/s6-deciding.tex#L839) |
 | [RES-071](#res-071) | Lemma 7.1 | Clashes and cycles | partly Lean | 1 | [sections/s7-fragments.tex:90](../sections/s7-fragments.tex#L90) |
 | [RES-072](#res-072) | Definition 7.2 | Height bounds |  |  | [sections/s7-fragments.tex:128](../sections/s7-fragments.tex#L128) |
 | [RES-073](#res-073) | Example 7.3 | Growth that stops |  |  | [sections/s7-fragments.tex:140](../sections/s7-fragments.tex#L140) |
@@ -253,10 +253,10 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-106](#res-106) | Lemma A.21 |  | by hand |  | [sections/app-proofs-deciding.tex:582](../sections/app-proofs-deciding.tex#L582) |
 | [RES-107](#res-107) | Proposition A.22 |  | by hand |  | [sections/app-proofs-deciding.tex:651](../sections/app-proofs-deciding.tex#L651) |
 | [RES-108](#res-108) | Proposition A.23 |  | by hand |  | [sections/app-proofs-deciding.tex:680](../sections/app-proofs-deciding.tex#L680) |
-| [RES-109](#res-109) | Lemma A.24 | Clocked simulation | by hand |  | [sections/app-proofs-deciding.tex:810](../sections/app-proofs-deciding.tex#L810) |
-| [RES-110](#res-110) | Proposition A.25 |  | by hand |  | [sections/app-proofs-deciding.tex:875](../sections/app-proofs-deciding.tex#L875) |
-| [RES-111](#res-111) | Proposition A.26 |  | by hand |  | [sections/app-proofs-deciding.tex:1014](../sections/app-proofs-deciding.tex#L1014) |
-| [RES-112](#res-112) | Lemma A.27 |  | by hand |  | [sections/app-proofs-deciding.tex:1222](../sections/app-proofs-deciding.tex#L1222) |
+| [RES-109](#res-109) | Lemma A.24 | Clocked simulation | by hand |  | [sections/app-proofs-deciding.tex:818](../sections/app-proofs-deciding.tex#L818) |
+| [RES-110](#res-110) | Proposition A.25 |  | by hand |  | [sections/app-proofs-deciding.tex:883](../sections/app-proofs-deciding.tex#L883) |
+| [RES-111](#res-111) | Proposition A.26 |  | by hand |  | [sections/app-proofs-deciding.tex:1022](../sections/app-proofs-deciding.tex#L1022) |
+| [RES-112](#res-112) | Lemma A.27 |  | by hand |  | [sections/app-proofs-deciding.tex:1230](../sections/app-proofs-deciding.tex#L1230) |
 | [RES-113](#res-113) | Lemma A.28 | Copies along walks | partly Lean | 1 | [sections/app-proofs-fragments.tex:87](../sections/app-proofs-fragments.tex#L87) |
 | [RES-114](#res-114) | Lemma A.29 | Forced labels | by hand |  | [sections/app-proofs-fragments.tex:226](../sections/app-proofs-fragments.tex#L226) |
 | [RES-115](#res-115) | Lemma A.30 | Paths and runs | by hand |  | [sections/app-proofs-fragments.tex:275](../sections/app-proofs-fragments.tex#L275) |
@@ -620,7 +620,7 @@ $(\gamma'_1, s_{\gamma_1}(r_1))$ and $(\gamma'_2, s_{\gamma_2}(r_2))$.
 
 - Label `thm:composition-bound`; [sections/s3-composition.tex:31–65](../sections/s3-composition.tex#L31); Section 3.1 (The composition bound).
 - Proofs: [sections/app-proofs-composition.tex:4–62](../sections/app-proofs-composition.tex#L4).
-- Status: Lean: (1) ResourceClosure.product_bound, the rank being the number of distinct variables (ResourceClosure.distinctVars), which on a balanced flow is the number of occurrences that ResourceOverlay.resourceBound bounds (ResourceClosure.distinctVars_balanced); (2) ResourceClosure.product_bound_attained, over any alphabet with a symbol and for every principal unifier; (3) ResourceClosure.product_excess, and ResourceClosure.principal_path_excess for n flows renamed apart, by an induction along the path that unifies the links in stages; the closure at ranks 1 and 2, ResourceClosure.principal_path_rank_cap for principal products and ResourceInteraction.accepted_capped for the residuals of paths; 3 and 3 give 4, ResourceClosure.rank_three_gives_four; at main b99e0b8e checked by computation: checks/composition/check.py (Appendix app:checks)
+- Status: Lean: (1) ResourceClosure.product_bound, the rank being the number of distinct variables (ResourceClosure.distinctVars), which on a balanced flow is the number of occurrences that ResourceOverlay.resourceBound bounds (ResourceClosure.distinctVars_balanced); (2) ResourceClosure.product_bound_attained, over any alphabet with a symbol and for every principal unifier; (3) ResourceClosure.product_excess, and ResourceClosure.principal_path_excess for n flows renamed apart, by an induction along the path that unifies the links in stages; the closure at ranks 1 and 2, ResourceClosure.principal_path_rank_cap for principal products and ResourceInteraction.accepted_capped for the residuals of paths; 3 and 3 give 4, ResourceClosure.rank_three_gives_four; at main 27c46de4 checked by computation: checks/composition/check.py (Appendix app:checks)
 - Lean: [`ResourceClosure.product_bound`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L138), [`ResourceClosure.distinctVars`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L40), [`ResourceOverlay.resourceBound`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Overlay.lean#L111), [`ResourceClosure.distinctVars_balanced`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L111), [`ResourceClosure.product_bound_attained`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L229), [`ResourceClosure.product_excess`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L158), [`ResourceClosure.principal_path_excess`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L344), [`ResourceClosure.principal_path_rank_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L353), [`ResourceInteraction.accepted_capped`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L154), [`ResourceClosure.rank_three_gives_four`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L250).
 - Cites: [Lemma 2.7](#res-008), [Lemma 2.5](#res-006), [Example 2.1](#res-002), [Lemma 2.6](#res-007), [Proposition 2.8](#res-009).
 - Cited by: [Theorem 3.2](#res-012), [Theorem 3.11](#res-018), [Corollary 4.54](#res-042), [Theorem 6.14](#res-070).
@@ -668,7 +668,7 @@ of $t_1' \eqd t_2$. Their principal product is $E := [\sy a^-(t_1[\theta]),
 
 - Label `thm:caps`; [sections/s3-composition.tex:108–116](../sections/s3-composition.tex#L108); Section 3.2 (Two compact closed subcategories).
 - Proofs: [sections/app-proofs-composition.tex:64–101](../sections/app-proofs-composition.tex#L64).
-- Status: partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 0704d7c9; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images), and with it the condition on the clauses across that identification: that a morphism has each clause [ ] or a balanced flow of rank at most k exactly when its image under Contraction.AtOne.CalculusProg.homEquiv has
+- Status: partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 27c46de4; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images), and with it the condition on the clauses across that identification: that a morphism has each clause [ ] or a balanced flow of rank at most k exactly when its image under Contraction.AtOne.CalculusProg.homEquiv has
 - Lean: [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.Configuration.Capped`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L165), [`ResourceInteraction.CappedClause`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean#L62), [`ResourceClosure.cappedRule_iff`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L122), [`Contraction.AtOne.CappedProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L282), [`Contraction.AtOne.Series.Capped.execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L204), [`ResourceInteraction.accepted_cappedClause`](../../../transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/CappedProgrammes.lean#L164), [`Contraction.AtOne.cappedSeries`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L264), [`Contraction.Logic.ClosedSeries.homs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean#L122), [`Contraction.AtOne.CappedProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L291), [`Contraction.AtOne.CappedProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L298), [`Contraction.Logic.ClosedSeries.coevaluation_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean#L185), [`Contraction.Logic.ClosedSeries.evaluation_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean#L189), [`Contraction.AtOne.CappedProg.scalarEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean#L359), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L267), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L278).
 - Cites: [Proposition 2.8](#res-009), [Theorem 3.1](#res-011).
 - Fingerprint `492f9957f169f37e`, proofs `40cbd18a2cf5af2c`.
@@ -689,7 +689,7 @@ series $\lambda \emptyconf$, for $\lambda \in [0, \infty]$.
 
 - Label `thm:scanner`; [sections/s3-composition.tex:236–258](../sections/s3-composition.tex#L236); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:103–319](../sections/app-proofs-composition.tex#L103).
-- Status: Lean: (1) ResourceScanner.scanner_flows, the rank being the number of distinct variables (ResourceScanner.flowRank), and ResourceScanner.argument_bound_attained (the bound is reached); (2) ResourceScanner.scanner_execution: one class under completeness, a path through 5 * 2^D - 2 instances from the entry to the exit with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow), of rank 2^D, and Contraction.QuantitativeZeta.scanner_groupoidWeight_one, the weight 1; (3) ResourceScanner.scanner_size, with the exact counts ResourceScanner.scannerNodes_eq and ResourceScanner.bits_eq, and Contraction.ScannerSize.scanner_rank_bounds, with the bits counted as in Definition def:problems and an identifier of the least width that names the 3D + 9 symbols for each symbol and variable of an argument and for the symbol of each literal; the hidden symbol e is written p; at main 1d4e9094 checked by computation: checks/composition/check.py (Appendix app:checks)
+- Status: Lean: (1) ResourceScanner.scanner_flows, the rank being the number of distinct variables (ResourceScanner.flowRank), and ResourceScanner.argument_bound_attained (the bound is reached); (2) ResourceScanner.scanner_execution: one class under completeness, a path through 5 * 2^D - 2 instances from the entry to the exit with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow), of rank 2^D, and Contraction.QuantitativeZeta.scanner_groupoidWeight_one, the weight 1; (3) ResourceScanner.scanner_size, with the exact counts ResourceScanner.scannerNodes_eq and ResourceScanner.bits_eq, and Contraction.ScannerSize.scanner_rank_bounds, with the bits counted as in Definition def:problems and an identifier of the least width that names the 3D + 9 symbols for each symbol and variable of an argument and for the symbol of each literal; the hidden symbol e is written p; at main 27c46de4 checked by computation: checks/composition/check.py (Appendix app:checks)
 - Lean: [`ResourceScanner.scanner_flows`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L343), [`ResourceScanner.flowRank`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L182), [`ResourceScanner.argument_bound_attained`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Sizes.lean#L166), [`ResourceScanner.scanner_execution`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean#L350), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L59), [`Contraction.QuantitativeZeta.scanner_groupoidWeight_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L200), [`ResourceScanner.scanner_size`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L778), [`ResourceScanner.scannerNodes_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L123), [`ResourceScanner.bits_eq`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L551), [`Contraction.ScannerSize.scanner_rank_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerSize.lean#L125).
 - Cites: [Proposition 2.8](#res-009).
 - Cites sections: `comp:scanner`.
@@ -804,7 +804,7 @@ where either
 
 - Label `comp:branching`; [sections/s3-composition.tex:432–453](../sections/s3-composition.tex#L432); Section 3.3 (The scanner).
 - Proofs: [sections/app-proofs-composition.tex:495–539](../sections/app-proofs-composition.tex#L495).
-- Status: Lean: with br as Contraction.Residuals.br, for flows renamed apart along a path and every principal unifier, (1) Contraction.Residuals.branching_depths, for balanced flows of any rank, one flow at a time (Contraction.Residuals.mem_br_step) instead of through the regions; (2) Contraction.Residuals.holes_le_two_pow_card_br; (3) Contraction.Residuals.branching_rank_bound, the rank being the number of distinct variables, with L and L' the nodes of the left and of the right arguments of a list of flows of the path of which every flow of the path is a renaming (one flow for each class, as in the paper), Contraction.Residuals.branching_rank_bound_real (the closed form) and Contraction.Residuals.branching_rank_bound_three (k = 3); at main f3605a4a
+- Status: Lean: with br as Contraction.Residuals.br, for flows renamed apart along a path and every principal unifier, (1) Contraction.Residuals.branching_depths, for balanced flows of any rank, one flow at a time (Contraction.Residuals.mem_br_step) instead of through the regions; (2) Contraction.Residuals.holes_le_two_pow_card_br; (3) Contraction.Residuals.branching_rank_bound, the rank being the number of distinct variables, with L and L' the nodes of the left and of the right arguments of a list of flows of the path of which every flow of the path is a renaming (one flow for each class, as in the paper), Contraction.Residuals.branching_rank_bound_real (the closed form) and Contraction.Residuals.branching_rank_bound_three (k = 3); at main 27c46de4
 - Lean: [`Contraction.Residuals.br`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L142), [`Contraction.Residuals.branching_depths`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L396), [`Contraction.Residuals.mem_br_step`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L289), [`Contraction.Residuals.holes_le_two_pow_card_br`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L451), [`Contraction.Residuals.branching_rank_bound`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L591), [`Contraction.Residuals.branching_rank_bound_real`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L644), [`Contraction.Residuals.branching_rank_bound_three`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L667).
 - Cites: [Definition 2.4](#res-005), [Lemma A.1](#res-216).
 - Cited by: [Corollary 3.7](#res-212).
@@ -858,7 +858,7 @@ a_{n+1}^+(t')]$ is defined.
 
 - Label `comp:split`; [sections/s3-composition.tex:510–521](../sections/s3-composition.tex#L510); Section 3.3 (The scanner).
 - Proofs: [sections/s3-composition.tex:537–556](../sections/s3-composition.tex#L537).
-- Status: Lean: ResourceScanner.Split.split_composite, where e' is a new symbol (ResourceScanner.Split.q), none of the symbols of the scanner (ResourceScanner.source_symbols): rk f_D = 3 and rk g_D = 1 (ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks, the rank being the number of distinct variables), exactly one class on S under completeness (ResourceScanner.Split.split_one_class), a path from the entry to the exit through 5 * 2^D - 2 instances other than the wire and 5 * 2^D - 4 instances of the wire, with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow); Contraction.QuantitativeZeta.split_scanner_coefficient: with weights in (0, infinity), the coefficient of the class is the product of the weights of the instances of the path, in (0, infinity), and 1 when every weight is 1; at main fd1576b9
+- Status: Lean: ResourceScanner.Split.split_composite, where e' is a new symbol (ResourceScanner.Split.q), none of the symbols of the scanner (ResourceScanner.source_symbols): rk f_D = 3 and rk g_D = 1 (ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks, the rank being the number of distinct variables), exactly one class on S under completeness (ResourceScanner.Split.split_one_class), a path from the entry to the exit through 5 * 2^D - 2 instances other than the wire and 5 * 2^D - 4 instances of the wire, with no automorphism but the identity, whose residual is a variant of E_fine (ResourceScanner.fineFlow); Contraction.QuantitativeZeta.split_scanner_coefficient: with weights in (0, infinity), the coefficient of the class is the product of the weights of the instances of the path, in (0, infinity), and 1 when every weight is 1; at main 27c46de4
 - Lean: [`ResourceScanner.Split.split_composite`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L390), [`ResourceScanner.Split.q`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Scanner.lean#L21), [`ResourceScanner.source_symbols`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Bits.lean#L437), [`ResourceScanner.Split.F_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L60), [`ResourceScanner.Split.G_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L81), [`ResourceScanner.Split.split_one_class`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L280), [`ResourceScanner.fineFlow`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L59), [`Contraction.QuantitativeZeta.split_scanner_coefficient`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L796).
 - Cites: [Theorem 3.3](#res-013).
 - Cited by: [Proposition 4.6](#res-024), [Theorem 4.55](#res-043).
@@ -942,7 +942,7 @@ substitution $\theta'$,
 
 - Label `thm:polynomial-residuals`; [sections/s3-composition.tex:693–702](../sections/s3-composition.tex#L693); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/s3-composition.tex:715–729](../sections/s3-composition.tex#L715).
-- Status: Lean: Contraction.Residuals.polynomial_residuals, for flows renamed apart along a path and every principal unifier: the residual is balanced, of rank at most 2 as the number of distinct variables (ResourceClosure.principal_path_rank_cap), with heights at most h (Contraction.GradedFlows.balanced_products) and sizes at most (1 + m)h(h + 1)/2 + m (Contraction.Residuals.residual_nodes_le_polynomial, through the largest residual M(m, h) of Theorem "Largest residuals", not through pruning), at main d57724d5; also, by pruning, the weaker size bound (1 + 2m)(h + 1)^2 + m for flows that need not be linear: principal_height, execution_size, principal_size, endpoint_bound and nodes_le_polynomial, at main 603d9447
+- Status: Lean: Contraction.Residuals.polynomial_residuals, for flows renamed apart along a path and every principal unifier: the residual is balanced, of rank at most 2 as the number of distinct variables (ResourceClosure.principal_path_rank_cap), with heights at most h (Contraction.GradedFlows.balanced_products) and sizes at most (1 + m)h(h + 1)/2 + m (Contraction.Residuals.residual_nodes_le_polynomial, through the largest residual M(m, h) of Theorem "Largest residuals", not through pruning), at main 27c46de4; also, by pruning, the weaker size bound (1 + 2m)(h + 1)^2 + m for flows that need not be linear: principal_height, execution_size, principal_size, endpoint_bound and nodes_le_polynomial, at main 603d9447
 - Lean: [`Contraction.Residuals.polynomial_residuals`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PolynomialResiduals.lean#L52), [`ResourceClosure.principal_path_rank_cap`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean#L353), [`Contraction.GradedFlows.balanced_products`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean#L128), [`Contraction.Residuals.residual_nodes_le_polynomial`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/LargestResiduals.lean#L162).
 - Cites: [Theorem 3.1](#res-011), [Lemma 2.7](#res-008), [Lemma 3.10](#res-017), [Lemma 3.9](#res-016).
 - Cited by: [Corollary 4.54](#res-042), [Theorem 6.14](#res-070).
@@ -965,7 +965,7 @@ a_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and
 
 - Label `comp:residual-size`; [sections/s3-composition.tex:744–756](../sections/s3-composition.tex#L744); Section 3.4 (Pruning and polynomial residuals).
 - Proofs: [sections/app-proofs-composition.tex:748–841](../sections/app-proofs-composition.tex#L748).
-- Status: Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument) and Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, has a principal unifier, and every principal unifier gives it a residual whose left argument has M(m, h) nodes), at main 1bf154c4; Contraction.Residuals.residual_witness_reversed (the reversed path has a principal unifier too, and every principal unifier gives it a residual whose right argument has M(m, h) nodes), at main ec8bed8d; Contraction.Residuals.witness_flows_distinct (the flows of the witness are distinct: no one of them is a renaming of another, even for a substitution that sends variables to variables without being one-to-one, Contraction.Residuals.IsRenaming, and the same for the reversed path), at main d28d7177 checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
+- Status: Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument) and Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, has a principal unifier, and every principal unifier gives it a residual whose left argument has M(m, h) nodes), at main 1bf154c4; Contraction.Residuals.residual_witness_reversed (the reversed path has a principal unifier too, and every principal unifier gives it a residual whose right argument has M(m, h) nodes), at main 27c46de4; Contraction.Residuals.witness_flows_distinct (the flows of the witness are distinct: no one of them is a renaming of another, even for a substitution that sends variables to variables without being one-to-one, Contraction.Residuals.IsRenaming, and the same for the reversed path), at main 27c46de4 checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
 - Lean: [`Contraction.Residuals.largest_residuals`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L634), [`Contraction.Residuals.residual_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L597), [`Contraction.Residuals.residual_witness_reversed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean#L616), [`Contraction.Residuals.witness_flows_distinct`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WitnessFlows.lean#L193), [`Contraction.Residuals.IsRenaming`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean#L575).
 - Cites: [Lemma A.1](#res-216), [Lemma A.2](#res-217), [Lemma A.6](#res-221), [Lemma A.5](#res-220), [Lemma 2.6](#res-007).
 - Fingerprint `3682888781a41251`, proofs `78b282c1bbbec20c`.
@@ -1212,7 +1212,7 @@ Let the weights lie in $[0, \infty]$.
 
 - Label `focus:amplification`; [sections/s4-focus.tex:489–498](../sections/s4-focus.tex#L489); Section 4.4 (The ground relation).
 - Proofs: [sections/s4-focus.tex:511–516](../sections/s4-focus.tex#L511).
-- Status: partly Lean: ResourceScanner.Split.split_composite, ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks (the composite of the operands of ranks 3 and 1 is E_fine, with e' a new symbol), ResourceScanner.fineFlow_rank (E_fine has rank 2^D), ResourceScanner.Split.composition_amplification and ResourceScanner.Split.output_rank_minimal (the ground relation of the composite is that of E_fine, and every finite flat point with that ground relation has rank at least 2^D, with occurrences of variables counted and with no supply of new symbols), at main fd1576b9; by hand: E_fine among the flows of every such point, and the lower bound with distinct variables counted, proof in the paper
+- Status: partly Lean: ResourceScanner.Split.split_composite, ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks (the composite of the operands of ranks 3 and 1 is E_fine, with e' a new symbol), ResourceScanner.fineFlow_rank (E_fine has rank 2^D), ResourceScanner.Split.composition_amplification and ResourceScanner.Split.output_rank_minimal (the ground relation of the composite is that of E_fine, and every finite flat point with that ground relation has rank at least 2^D, with occurrences of variables counted and with no supply of new symbols), at main 27c46de4; by hand: E_fine among the flows of every such point, and the lower bound with distinct variables counted, proof in the paper
 - Lean: [`ResourceScanner.Split.split_composite`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L390), [`ResourceScanner.Split.F_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L60), [`ResourceScanner.Split.G_ranks`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean#L81), [`ResourceScanner.fineFlow_rank`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean#L55), [`ResourceScanner.Split.composition_amplification`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composition.lean#L46), [`ResourceScanner.Split.output_rank_minimal`](../../../transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Rank.lean#L70).
 - Cites: [Proposition 3.8](#res-015), [Proposition 4.5](#res-023).
 - Fingerprint `33d5b8448e98dfdf`, proofs `c669c1a51159e0a4`.
@@ -2809,7 +2809,7 @@ foci.
 
 - Label `thm:scanner-closures`; [sections/s4-focus.tex:3267–3289](../sections/s4-focus.tex#L3267); Section 4.10 (Rank at a focus).
 - Proofs: [sections/s4-focus.tex:3305–3316](../sections/s4-focus.tex#L3305).
-- Status: partly Lean: Contraction.QuantitativeZeta.scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), Contraction.QuantitativeZeta.scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), Contraction.QuantitativeZeta.split_scanner_weighted_unique, Contraction.QuantitativeZeta.split_scanner_programme_principal_values and Contraction.QuantitativeZeta.split_scanner_coefficient (the hidden split scanner, with e' a new symbol, has one class, whose residual is E_fine up to renaming and whose coefficient is the product of the weights along its path, in (0, infinity)), ResourceScanner.template_linear and ResourceScanner.template_holes (E_fine has 2^D distinct variables), at main fd1576b9; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables
+- Status: partly Lean: Contraction.QuantitativeZeta.scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), Contraction.QuantitativeZeta.scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), Contraction.QuantitativeZeta.split_scanner_weighted_unique, Contraction.QuantitativeZeta.split_scanner_programme_principal_values and Contraction.QuantitativeZeta.split_scanner_coefficient (the hidden split scanner, with e' a new symbol, has one class, whose residual is E_fine up to renaming and whose coefficient is the product of the weights along its path, in (0, infinity)), ResourceScanner.template_linear and ResourceScanner.template_holes (E_fine has 2^D distinct variables), at main 27c46de4; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables
 - Lean: [`Contraction.QuantitativeZeta.scanner_hidden_rank_gap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerObservation.lean#L69), [`Contraction.QuantitativeZeta.scanner_hidden_presentation_rank_lower_bound`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerObservation.lean#L85), [`Contraction.QuantitativeZeta.split_scanner_weighted_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L559), [`Contraction.QuantitativeZeta.split_scanner_programme_principal_values`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L612), [`Contraction.QuantitativeZeta.split_scanner_coefficient`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean#L796), [`ResourceScanner.template_linear`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L67), [`ResourceScanner.template_holes`](../../../transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean#L62).
 - Cites: [Proposition 3.8](#res-015), [Theorem 3.3](#res-013), [Theorem 4.53](#res-041).
 - Fingerprint `98e7f4c011c092ca`, proofs `9b1348b13bb2fa3b`.
@@ -3340,15 +3340,16 @@ followed by the reset. It has $2^d$ letters and the weight $\Xi(1) =
 
 <a id="res-058"></a>
 
-- Label `def:problems`; [sections/s6-deciding.tex:125–152](../sections/s6-deciding.tex#L125); Section 6.1 (The problems).
+- Label `def:problems`; [sections/s6-deciding.tex:125–153](../sections/s6-deciding.tex#L125); Section 6.1 (The problems).
 - Cites: [Definition 2.2](#res-003), [Definition 2.3](#res-004), [Definition 5.1](#res-044), [Proposition 5.2](#res-045).
 - Cited by: [Theorem 3.5](#res-210), [Theorem 6.14](#res-070), [Lemma A.27](#res-112).
-- Fingerprint `0c2ebef72ab7ea81`.
+- Fingerprint `ff0576bea6c9b445`.
 
 ```latex
 Let $k \ge 0$. An \emph{instance of rank $k$} is a finite programme $P$
 of balanced rules $E_i = [\sy a^-(t_i), \sy a^+(t'_i)]$, for $i$ in a
-finite set $J$, of rank at most $k$ (Definitions~\ref{def:terms},
+finite set $J$, each of rank at most $k$ whatever its weight
+(Definitions~\ref{def:terms},
 \ref{def:flows} and~\ref{def:rules}), with weights $w_i$ that are
 nonnegative rational numbers written in binary; two indices may carry the
 same rule. Its \emph{size} counts every node of the arguments $t_i$ and
@@ -3378,8 +3379,8 @@ Without the bound on the rank, the problems are written with $k =
 
 <a id="res-059"></a>
 
-- Label `dec:transfer`; [sections/s6-deciding.tex:225–241](../sections/s6-deciding.tex#L225); Section 6.2 (Walks and finite supports).
-- Proofs: [sections/s6-deciding.tex:244–261](../sections/s6-deciding.tex#L244).
+- Label `dec:transfer`; [sections/s6-deciding.tex:226–242](../sections/s6-deciding.tex#L226); Section 6.2 (Walks and finite supports).
+- Proofs: [sections/s6-deciding.tex:245–262](../sections/s6-deciding.tex#L245).
 - Status: partly Lean: Contraction.CyclicWord.tupleMass_trace_bounds and Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius, at main 603d9447, for the set K of Lemma lem:truncation; by hand: any finite set K with partial maps, proof in the paper
 - Lean: [`Contraction.CyclicWord.tupleMass_trace_bounds`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L102), [`Contraction.CyclicWord.valueAtOne_hide_finite_iff_spectralRadius`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Cycles/Trace.lean#L264).
 - Cites: [Definition 5.1](#res-044), [Proposition 5.2](#res-045).
@@ -3408,8 +3409,8 @@ and $\mval < \infty$ exactly when $\specrad(\Omega_K) < 1$.
 
 <a id="res-060"></a>
 
-- Label `dec:det-test`; [sections/s6-deciding.tex:268–272](../sections/s6-deciding.tex#L268); Section 6.2 (Walks and finite supports).
-- Proofs: [sections/s6-deciding.tex:275–283](../sections/s6-deciding.tex#L275).
+- Label `dec:det-test`; [sections/s6-deciding.tex:269–273](../sections/s6-deciding.tex#L269); Section 6.2 (Walks and finite supports).
+- Proofs: [sections/s6-deciding.tex:276–284](../sections/s6-deciding.tex#L276).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.10](#res-066).
 - Cited by: [Lemma 6.5](#res-061), [Proposition A.17](#res-102).
@@ -3425,7 +3426,7 @@ when the leading principal minors of $1 - \Omega$ are positive.
 
 <a id="res-061"></a>
 
-- Label `dec:succinct`; [sections/s6-deciding.tex:292–299](../sections/s6-deciding.tex#L292); Section 6.2 (Walks and finite supports).
+- Label `dec:succinct`; [sections/s6-deciding.tex:293–300](../sections/s6-deciding.tex#L293); Section 6.2 (Walks and finite supports).
 - Proofs: [sections/app-proofs-deciding.tex:89–142](../sections/app-proofs-deciding.tex#L89).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 6.4](#res-060).
@@ -3445,8 +3446,8 @@ is decided in space polynomial in $n$.
 
 <a id="res-062"></a>
 
-- Label `thm:table`; [sections/s6-deciding.tex:319–341](../sections/s6-deciding.tex#L319); Section 6.3 (The table).
-- Proofs: [sections/app-proofs-deciding.tex:1198–1220](../sections/app-proofs-deciding.tex#L1198).
+- Label `thm:table`; [sections/s6-deciding.tex:320–342](../sections/s6-deciding.tex#L320); Section 6.3 (The table).
+- Proofs: [sections/app-proofs-deciding.tex:1206–1228](../sections/app-proofs-deciding.tex#L1206).
 - Status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded, TranscendentalSyntax.ProtectedFork.prune_step, TranscendentalSyntax.ProtectedFork.prune_no_incomparable and TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, at main 603d9447, for the supports; by hand: the rest, proof in the paper checked by computation: the scripts of checks/deciding listed for this theorem in Appendix app:checks
 - Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L69), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L228).
 - Cites: [Proposition A.17](#res-102), [Proposition A.20](#res-105), [Proposition A.22](#res-107), [Theorem 6.9](#res-065), [Lemma 6.13](#res-069), [Lemma 6.3](#res-059), [Lemma 6.5](#res-061), [Fact A.16](#res-101), [Lemma 5.4](#res-047), [Proposition A.25](#res-110), [Proposition A.26](#res-111).
@@ -3481,7 +3482,7 @@ keep the size of a term.
 
 <a id="res-063"></a>
 
-- Label `dec:rem-order`; [sections/s6-deciding.tex:376–428](../sections/s6-deciding.tex#L376); Section 6.3 (The table).
+- Label `dec:rem-order`; [sections/s6-deciding.tex:377–429](../sections/s6-deciding.tex#L377); Section 6.3 (The table).
 - Cites: [Theorem 4.17](#res-035), [Proposition 4.5](#res-023), [Theorem 4.8](#res-026), [Definition 4.7](#res-025), [Proposition 5.2](#res-045), [Fact A.16](#res-101), [Theorem 6.6](#res-062).
 - Fingerprint `8ed82ca4d7f54ac2`.
 
@@ -3543,7 +3544,7 @@ $\cc{PSPACE}$-hard.
 
 <a id="res-064"></a>
 
-- Label `dec:compiler`; [sections/s6-deciding.tex:502–517](../sections/s6-deciding.tex#L502); Section 6.5 (One variable).
+- Label `dec:compiler`; [sections/s6-deciding.tex:503–518](../sections/s6-deciding.tex#L503); Section 6.5 (One variable).
 - Proofs: [sections/app-proofs-deciding.tex:212–321](../sections/app-proofs-deciding.tex#L212).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/check_cr48_compiler.py and ts660_s23.py (Appendix app:checks)
 - Cites: [Lemma 6.3](#res-059), [Proposition 5.2](#res-045), [Lemma 5.4](#res-047).
@@ -3572,7 +3573,7 @@ So Lemma~\ref{dec:transfer} applies to $K_1$.
 
 <a id="res-065"></a>
 
-- Label `thm:posslp`; [sections/s6-deciding.tex:575–581](../sections/s6-deciding.tex#L575); Section 6.5 (One variable).
+- Label `thm:posslp`; [sections/s6-deciding.tex:576–582](../sections/s6-deciding.tex#L576); Section 6.5 (One variable).
 - Proofs: [sections/app-proofs-deciding.tex:462–520](../sections/app-proofs-deciding.tex#L462).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/check_cr48_compiler.py and checks/deciding/check_cr48_bounds.py (Appendix app:checks)
 - Cites: [Proposition A.23](#res-108), [Lemma 6.10](#res-066), [Lemma A.19](#res-104), [Lemma 6.11](#res-067), [Fact A.16](#res-101), [Proposition A.20](#res-105).
@@ -3592,7 +3593,7 @@ lower bound holds already for weights in $\{1/2, 1\}$.
 
 <a id="res-066"></a>
 
-- Label `dec:pivots`; [sections/s6-deciding.tex:591–595](../sections/s6-deciding.tex#L591); Section 6.5 (One variable).
+- Label `dec:pivots`; [sections/s6-deciding.tex:592–596](../sections/s6-deciding.tex#L592); Section 6.5 (One variable).
 - Proofs: [sections/app-proofs-deciding.tex:449–460](../sections/app-proofs-deciding.tex#L449).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.18](#res-103).
@@ -3609,7 +3610,7 @@ rows, meets only positive pivots exactly when $\specrad(\Omega) < 1$.
 
 <a id="res-067"></a>
 
-- Label `dec:sign-filter`; [sections/s6-deciding.tex:616–620](../sections/s6-deciding.tex#L616); Section 6.5 (One variable).
+- Label `dec:sign-filter`; [sections/s6-deciding.tex:617–621](../sections/s6-deciding.tex#L617); Section 6.5 (One variable).
 - Proofs: [sections/app-proofs-deciding.tex:522–567](../sections/app-proofs-deciding.tex#L522).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/check_cr48_bounds.py (Appendix app:checks)
 - Cites sections: `dec:sec-problems`.
@@ -3626,11 +3627,11 @@ integer $\eta$ with $\eta > 0$ exactly when every $\eta_j > 0$.
 
 <a id="res-068"></a>
 
-- Label `dec:one-weight`; [sections/s6-deciding.tex:665–692](../sections/s6-deciding.tex#L665); Section 6.5 (One variable).
-- Proofs: [sections/app-proofs-deciding.tex:748–798](../sections/app-proofs-deciding.tex#L748).
+- Label `dec:one-weight`; [sections/s6-deciding.tex:666–696](../sections/s6-deciding.tex#L666); Section 6.5 (One variable).
+- Proofs: [sections/app-proofs-deciding.tex:748–806](../sections/app-proofs-deciding.tex#L748).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045), [Proposition A.17](#res-102), [Proposition A.23](#res-108), [Fact A.16](#res-101).
-- Fingerprint `2bd43afd1912f7ea`, proofs `a0b1ee4738bc5f18`.
+- Fingerprint `78164f9a702a900a`, proofs `d46cc4ecd6e23720`.
 
 ```latex
 Let $P$ be a finite programme of rules $E_i = [\sy a^-(t_i), \sy
@@ -3650,8 +3651,11 @@ $w_i \in [0, \infty)$.
     [\sy a^-(\sy m_{i,k}(t_i)),\ \sy a^+(\sy e(t'_i))],
   \end{leftdisplay}
   each of weight $1/2$. Then no rule of $P''$ is repeated, its rules are
-  balanced when those of $P$ are, $P''$ has the rank of $P$, and its
-  scalar is $\mval(z^2)$.
+  balanced when those of $P$ are, the largest rank of its rules, or $0$ if
+  it has none, is $\max(\{0\} \cup \{\rk(E_i) : w_i > 0\})$, at most the
+  same maximum over all $i \in J$, with equality when every $w_i$ is
+  positive, and
+  its scalar is $\mval(z^2)$.
 
 \item $\prob{Fin}_0$ and $\prob{GoI}_0$ are $\cc{PL}$-hard under logspace
   reductions, and $\prob{Fin}_1$ and $\prob{GoI}_1$ are $\cc{PosSLP}$-hard
@@ -3665,8 +3669,8 @@ $w_i \in [0, \infty)$.
 
 <a id="res-069"></a>
 
-- Label `lem:support`; [sections/s6-deciding.tex:723–736](../sections/s6-deciding.tex#L723); Section 6.6 (Two variables).
-- Proofs: [sections/app-proofs-deciding.tex:857–873](../sections/app-proofs-deciding.tex#L857).
+- Label `lem:support`; [sections/s6-deciding.tex:727–740](../sections/s6-deciding.tex#L727); Section 6.6 (Two variables).
+- Proofs: [sections/app-proofs-deciding.tex:865–881](../sections/app-proofs-deciding.tex#L865).
 - Status: partly Lean: TranscendentalSyntax.CyclicWord.Truncation.localSolves_iff_bounded (closed walks in K), TranscendentalSyntax.ProtectedFork.prune_step and TranscendentalSyntax.ProtectedFork.prune_no_incomparable (the pruning steps), at main 603d9447; by hand: the bound (1 + m)h(h + 1)/2 + m of Lemma Pruning(3), sharper than the (1 + 2m)(h + 1)^2 + m of TranscendentalSyntax.ProtectedFork.nodes_le_polynomial, and the assembly for ground walks, proof in the paper checked by computation: checks/deciding/check_h4_pruning.py and ts660_s24.py (Appendix app:checks)
 - Lean: [`CyclicWord.Truncation.localSolves_iff_bounded`](../../../transcendental-syntax/TranscendentalSyntax/Cycles/Truncation.lean#L87), [`ProtectedFork.prune_step`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedPruning.lean#L221), [`ProtectedFork.prune_no_incomparable`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L69), [`ProtectedFork.nodes_le_polynomial`](../../../transcendental-syntax/TranscendentalSyntax/Width/Chains/ProtectedSize.lean#L228).
 - Cites: [Lemma 5.4](#res-047), [Proposition 5.2](#res-045), [Lemma 3.9](#res-016).
@@ -3692,8 +3696,8 @@ time.
 
 <a id="res-070"></a>
 
-- Label `thm:rank-complexity`; [sections/s6-deciding.tex:835–857](../sections/s6-deciding.tex#L835); Section 6.8 (Deciding the rank).
-- Proofs: [sections/app-proofs-deciding.tex:1260–1414](../sections/app-proofs-deciding.tex#L1260).
+- Label `thm:rank-complexity`; [sections/s6-deciding.tex:839–861](../sections/s6-deciding.tex#L839); Section 6.8 (Deciding the rank).
+- Proofs: [sections/app-proofs-deciding.tex:1268–1422](../sections/app-proofs-deciding.tex#L1268).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/cr5_public_compiler.py (Appendix app:checks)
 - Cites: [Definition 6.2](#res-058), [Lemma A.27](#res-112), [Proposition 2.8](#res-009), [Lemma 2.7](#res-008), [Theorem 3.1](#res-011), [Theorem 3.11](#res-018), [Proposition A.22](#res-107), [Lemma A.21](#res-106), [Proposition A.25](#res-110), [Proposition A.26](#res-111), [Theorem 3.3](#res-013), [Theorem 4.53](#res-041).
 - Cites sections: `dec:sec-one`.
@@ -4024,7 +4028,7 @@ the fresh variables of the contexts.
 
 - Label `thm:fragments`; [sections/s7-fragments.tex:820–828](../sections/s7-fragments.tex#L820); Section 7.7 (The decidable fragments).
 - Proofs: [sections/app-proofs-fragments.tex:438–474](../sections/app-proofs-fragments.tex#L438), [sections/app-proofs-fragments.tex:482–515](../sections/app-proofs-fragments.tex#L482), [sections/app-proofs-fragments.tex:522–546](../sections/app-proofs-fragments.tex#L522), [sections/app-proofs-fragments.tex:548–575](../sections/app-proofs-fragments.tex#L548), [sections/app-proofs-fragments.tex:595–675](../sections/app-proofs-fragments.tex#L595), [sections/app-proofs-fragments.tex:681–712](../sections/app-proofs-fragments.tex#L681), [sections/app-proofs-fragments.tex:1109–1210](../sections/app-proofs-fragments.tex#L1109), [sections/app-proofs-fragments.tex:1785–1824](../sections/app-proofs-fragments.tex#L1785), [sections/app-proofs-fragments.tex:1830–1912](../sections/app-proofs-fragments.tex#L1830), [sections/app-proofs-fragments.tex:1918–1999](../sections/app-proofs-fragments.tex#L1918), [sections/app-proofs-fragments.tex:2044–2092](../sections/app-proofs-fragments.tex#L2044), [sections/app-proofs-fragments.tex:2098–2179](../sections/app-proofs-fragments.tex#L2098), [sections/app-proofs-fragments.tex:2207–2248](../sections/app-proofs-fragments.tex#L2207), [sections/app-proofs-fragments.tex:2250–2266](../sections/app-proofs-fragments.tex#L2250), [sections/app-proofs-fragments.tex:2598–2636](../sections/app-proofs-fragments.tex#L2598), [sections/app-proofs-fragments.tex:5747–5781](../sections/app-proofs-fragments.tex#L5747).
-- Status: partly Lean: in row 1, (H) exactly when H_h, Contraction.Matchings.variablesOrGround_satisfiesH_iff_hgt at main 4c231da1, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 1 and, if it does, whether it satisfies (H), Contraction.Matchings.variablesOrGroundDecisionOn_eq_some_iff and Contraction.Matchings.variablesOrGroundDecisionOn_eq_none_iff at main 4c231da1, both through row 14, in which row 1 lies; in row 14, (H) exactly when H_h, Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 14 and, if it does, whether it satisfies (H), Contraction.Matchings.gradedDecisionOn_eq_some_iff and Contraction.Matchings.gradedDecisionOn_eq_none_iff at main cc816b72; in row 15, (H) exactly when H_d for d = h + c nu, Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main b1f9737b, and, with no position on R, in particular for R empty, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 15 and, if it does, whether it satisfies (H), Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand: the costs of all the rows, the other rows, and the decisions of whether P lies in the other rows or is stable after k rounds; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
+- Status: partly Lean: in row 1, (H) exactly when H_h, Contraction.Matchings.variablesOrGround_satisfiesH_iff_hgt at main 4c231da1, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 1 and, if it does, whether it satisfies (H), Contraction.Matchings.variablesOrGroundDecisionOn_eq_some_iff and Contraction.Matchings.variablesOrGroundDecisionOn_eq_none_iff at main 4c231da1, both through row 14, in which row 1 lies; in row 14, (H) exactly when H_h, Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 14 and, if it does, whether it satisfies (H), Contraction.Matchings.gradedDecisionOn_eq_some_iff and Contraction.Matchings.gradedDecisionOn_eq_none_iff at main cc816b72; in row 15, (H) exactly when H_d for d = h + c nu, Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main 792fbd4f, and, with no position on R, in particular for R empty, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 15 and, if it does, whether it satisfies (H), Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand: the costs of all the rows, the other rows, and the decisions of whether P lies in the other rows or is stable after k rounds; computed, Appendix \ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py
 - Lean: [`Contraction.Matchings.variablesOrGround_satisfiesH_iff_hgt`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/VariablesOrGround.lean#L67), [`Contraction.Matchings.variablesOrGroundDecisionOn_eq_some_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/VariablesOrGround.lean#L193), [`Contraction.Matchings.variablesOrGroundDecisionOn_eq_none_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/VariablesOrGround.lean#L186), [`Contraction.Matchings.graded_satisfiesH_iff_hgt`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedMatchings.lean#L153), [`Contraction.Matchings.gradedDecisionOn_eq_some_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedDecision.lean#L218), [`Contraction.Matchings.gradedDecisionOn_eq_none_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedDecision.lean#L211), [`Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHeights.lean#L280), [`Contraction.Matchings.satisfiesH_of_forall_not_hasPosition`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean#L456), [`Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean#L463), [`Contraction.Matchings.hDecisionOn_eq_some_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean#L595).
 - Cites: [Lemma A.30](#res-115), [Lemma 7.7](#res-077), [Lemma A.29](#res-114), [Proposition 7.9](#res-079), [Proposition 7.5](#res-075), [Proposition 7.4](#res-074), [Lemma A.34](#res-303), [Lemma A.31](#res-134), [Lemma 7.1](#res-071), [Lemma 2.6](#res-007), [Proposition 7.23](#res-142), [Lemma 7.25](#res-138), [Proposition 7.19](#res-130), [Lemma A.32](#res-116), [Lemma 7.10](#res-080), [Lemma A.33](#res-117), [Proposition 7.17](#res-120), [Theorem 7.33](#res-144), [Corollary 7.36](#res-147), [Theorem 7.45](#res-243), [Proposition 7.40](#res-237), [Corollary 7.41](#res-238), [Theorem 7.35](#res-146), [Theorem 7.67](#res-231), [Corollary 7.69](#res-234), [Theorem 7.70](#res-235).
 - Cites sections: `frag:sec-two-positions`, `frag:app-factor`, `frag:app-doubling`.
@@ -4416,7 +4420,7 @@ $F_{\ge i}$ be the principal products of $E_1, \dots, E_i$ and of $E_i,
 
 - Label `frag:thm-shift-graded`; [sections/s7-fragments.tex:1720–1740](../sections/s7-fragments.tex#L1720); Section 7.9 (Two positions per index).
 - Proofs: [sections/app-proofs-fragments.tex:1109–1210](../sections/app-proofs-fragments.tex#L1109), [sections/app-proofs-fragments.tex:1212–1228](../sections/app-proofs-fragments.tex#L1212).
-- Status: Lean: (1), with h, c and nu as Contraction.Matchings.hgt, Contraction.Matchings.shiftBound and Contraction.Matchings.stateCount: Contraction.Matchings.OneSymbol.shiftGraded_flow_heights (the bound) and Contraction.Matchings.OneSymbol.shiftGraded_flows_cover (finitely many flows), at main b4bfaee2; (2), Contraction.Matchings.OneSymbol.shiftGraded_satisfiesHeight_bound (H_d for d = h + c nu), Contraction.Matchings.OneSymbol.shiftGraded_isLeast_wordHeights (the least such d) and Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound (the equivalence), and the decision of (H), Contraction.Matchings.OneSymbol.decideSatisfiesH, from the data of the programme and a list of its indices, at main b1f9737b, or from the clauses, Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; these take a symbol b in R, and with no position on R, in particular for R empty, (H) and every H_d hold, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150
+- Status: Lean: (1), with h, c and nu as Contraction.Matchings.hgt, Contraction.Matchings.shiftBound and Contraction.Matchings.stateCount: Contraction.Matchings.OneSymbol.shiftGraded_flow_heights (the bound) and Contraction.Matchings.OneSymbol.shiftGraded_flows_cover (finitely many flows), at main b4bfaee2; (2), Contraction.Matchings.OneSymbol.shiftGraded_satisfiesHeight_bound (H_d for d = h + c nu), Contraction.Matchings.OneSymbol.shiftGraded_isLeast_wordHeights (the least such d) and Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound (the equivalence), and the decision of (H), Contraction.Matchings.OneSymbol.decideSatisfiesH, from the data of the programme and a list of its indices, at main 792fbd4f, or from the clauses, Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; these take a symbol b in R, and with no position on R, in particular for R empty, (H) and every H_d hold, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150
 - Lean: [`Contraction.Matchings.hgt`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/Matchings.lean#L216), [`Contraction.Matchings.shiftBound`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedClauses.lean#L121), [`Contraction.Matchings.stateCount`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedClauses.lean#L76), [`Contraction.Matchings.OneSymbol.shiftGraded_flow_heights`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedClauses.lean#L217), [`Contraction.Matchings.OneSymbol.shiftGraded_flows_cover`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedClauses.lean#L250), [`Contraction.Matchings.OneSymbol.shiftGraded_satisfiesHeight_bound`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHeights.lean#L271), [`Contraction.Matchings.OneSymbol.shiftGraded_isLeast_wordHeights`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHeights.lean#L252), [`Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHeights.lean#L280), [`Contraction.Matchings.OneSymbol.decideSatisfiesH`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedDecision.lean#L188), [`Contraction.Matchings.hDecisionOn_eq_some_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean#L595), [`Contraction.Matchings.satisfiesH_of_forall_not_hasPosition`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean#L456), [`Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean#L463).
 - Cites: [Lemma 2.6](#res-007), [Proposition 7.23](#res-142), [Lemma 7.25](#res-138), [Proposition 7.19](#res-130), [Lemma A.34](#res-303), [Proposition 7.5](#res-075), [Theorem 7.12](#res-082).
 - Cited by: [Theorem 7.27](#res-300), [Example 7.29](#res-143), [Proposition 7.30](#res-256).
@@ -7148,8 +7152,8 @@ polynomial-time many-one reductions, already for weights in $\{1/2, 1\}$.
 
 <a id="res-109"></a>
 
-- Label `dec:clocked`; [sections/app-proofs-deciding.tex:810–835](../sections/app-proofs-deciding.tex#L810); Section A.5 (Proofs for Section~\ref{sec:deciding}).
-- Proofs: [sections/app-proofs-deciding.tex:838–853](../sections/app-proofs-deciding.tex#L838).
+- Label `dec:clocked`; [sections/app-proofs-deciding.tex:818–843](../sections/app-proofs-deciding.tex#L818); Section A.5 (Proofs for Section~\ref{sec:deciding}).
+- Proofs: [sections/app-proofs-deciding.tex:846–861](../sections/app-proofs-deciding.tex#L846).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#res-045).
 - Cited by: [Proposition A.25](#res-110), [Proposition A.26](#res-111).
@@ -7186,8 +7190,8 @@ Then $P$ has a solvable word exactly when $M$ accepts its input.
 
 <a id="res-110"></a>
 
-- Label `dec:two-stack`; [sections/app-proofs-deciding.tex:875–878](../sections/app-proofs-deciding.tex#L875); Section A.5 (Proofs for Section~\ref{sec:deciding}).
-- Proofs: [sections/app-proofs-deciding.tex:882–1010](../sections/app-proofs-deciding.tex#L882).
+- Label `dec:two-stack`; [sections/app-proofs-deciding.tex:883–886](../sections/app-proofs-deciding.tex#L883); Section A.5 (Proofs for Section~\ref{sec:deciding}).
+- Proofs: [sections/app-proofs-deciding.tex:890–1018](../sections/app-proofs-deciding.tex#L890).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/ts660_s23.py (Appendix app:checks)
 - Cites: [Lemma A.24](#res-109).
 - Cited by: [Theorem 6.6](#res-062), [Theorem 6.14](#res-070), [Theorem 7.14](#res-140), [Proposition A.26](#res-111).
@@ -7202,8 +7206,8 @@ already for deterministic programmes whose rules keep the size of a term.
 
 <a id="res-111"></a>
 
-- Label `dec:zipper`; [sections/app-proofs-deciding.tex:1014–1018](../sections/app-proofs-deciding.tex#L1014); Section A.5 (Proofs for Section~\ref{sec:deciding}).
-- Proofs: [sections/app-proofs-deciding.tex:1022–1194](../sections/app-proofs-deciding.tex#L1022).
+- Label `dec:zipper`; [sections/app-proofs-deciding.tex:1022–1026](../sections/app-proofs-deciding.tex#L1022); Section A.5 (Proofs for Section~\ref{sec:deciding}).
+- Proofs: [sections/app-proofs-deciding.tex:1030–1202](../sections/app-proofs-deciding.tex#L1030).
 - Status: by hand, proof in the paper checked by computation: checks/deciding/ts660_s25.py, ts660_s25_navigation.py, ts660_phase_audit.py, ts660_fixed_signature.py and check_invariants.py (Appendix app:checks)
 - Cites: [Lemma A.24](#res-109), [Proposition A.25](#res-110).
 - Cites sections: `comp:scanner`, `dec:sec-one`.
@@ -7220,8 +7224,8 @@ of a term.
 
 <a id="res-112"></a>
 
-- Label `dec:rank-points`; [sections/app-proofs-deciding.tex:1222–1230](../sections/app-proofs-deciding.tex#L1222); Section A.5 (Proofs for Section~\ref{sec:deciding}).
-- Proofs: [sections/app-proofs-deciding.tex:1233–1258](../sections/app-proofs-deciding.tex#L1233).
+- Label `dec:rank-points`; [sections/app-proofs-deciding.tex:1230–1238](../sections/app-proofs-deciding.tex#L1230); Section A.5 (Proofs for Section~\ref{sec:deciding}).
+- Proofs: [sections/app-proofs-deciding.tex:1241–1266](../sections/app-proofs-deciding.tex#L1241).
 - Status: by hand, proof in the paper
 - Cites: [Definition 6.2](#res-058), [Proposition 2.8](#res-009), [Lemma 2.7](#res-008), [Definition 4.2](#res-020), [Theorem 4.12](#res-030), [Theorem 4.53](#res-041).
 - Cited by: [Theorem 6.14](#res-070).
