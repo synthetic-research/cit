@@ -26,11 +26,14 @@ applies to any model of the rules. Its structure maps are the exponentials of th
 the tensor product keep both in each argument; the zero series is a zero morphism; the scalars
 compose by the product, and `id_I = [ ]` (`CalculusCfg.comp_val_of_unit`,
 `CalculusCfg.id_unit_val`). The parts are collected in `CalculusCfg.compactClosed`
-(`TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CompactClosed.lean`).
+(`TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean`), with the composition
+law of (3), which rests on Lemma 8.2.
 
 **The exponential** (`CalculusCfg.exponential`) sends a morphism `f` of `Prog` to `e^f`, on the
 interfaces read in `Cfg` (`CalculusProg.toCfg`). It keeps identities and tensor products
-(`CalculusCfg.exponential_id`, `CalculusCfg.exponential_tensorHom`).
+(`CalculusCfg.exponential_id`, `CalculusCfg.exponential_tensorHom`), and, by Lemma 8.2,
+composites (`CalculusCfg.exponential_comp`, in
+`TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean`).
 
 Package declarations used: `Contraction.Logic.Prog`, `Contraction.Logic.Prog.wires`,
 `Contraction.Logic.Prog.coevaluation`, `Contraction.Logic.Prog.evaluation`,

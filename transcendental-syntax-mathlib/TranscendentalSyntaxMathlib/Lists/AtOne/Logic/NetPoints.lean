@@ -30,8 +30,9 @@ proof nets to uniform points uses this lemma (`uniformPoints_tight_eq` in `Unifo
   sentence of Lemma 5.3 notes.
 
 Core declarations used: `Sign` (from `Interactions.Sign`). Package declarations used: `Formula`
-(from `Switchings`); `IsProofNet`, `IsMixNet` (from `Linkings`); `AcceptsSums`, `linkingSeries`,
-`linkingSeries_mem_uniformPoints` (from `UniformProofs`); `IsProofNet.proofLinking` (from
+(from `Switchings`); `IsProofNet`, `IsMixNet` (from `Linkings`); `linkingSeries` (from
+`OneSetModel`); `linkingSeries_mem_uniformPoints` (from `UniformProofs`);
+`UniformPoints.AcceptsSums` (from `UniformPoints/Soundness.lean`); `IsProofNet.proofLinking` (from
 `Sequentialization`); `IsMixNet.proofLinking` (from `MixNets`); `Interpretation`,
 `tightInterpretations`, `uniformPoints` (from `Interpretations`); `FinAccepts`, `GoIAccepts`,
 `SetAccepts`, `finAccepts_acceptsSums`, `goiAccepts_acceptsSums`, `setAccepts_acceptsSums` (from
@@ -73,8 +74,9 @@ types. That `F_fin`, `F_GoI` and `F_set` accept sums, as the paper notes, is pro
 at each of them below. -/
 theorem _root_.TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints
     {q : Series Sym → Prop} {o : Sym} {atom : Sym → Atom} {s : Sym → Sign}
-    {C : Set (Interpretation Atom Sym)} (hq : AcceptsSums q) (hC : C ⊆ tightInterpretations o)
-    {F : Formula Sym} {L : Finset (Sym × Sym)} (h : IsMixNet atom s F L) :
+    {C : Set (Interpretation Atom Sym)} (hq : UniformPoints.AcceptsSums q)
+    (hC : C ⊆ tightInterpretations o) {F : Formula Sym} {L : Finset (Sym × Sym)}
+    (h : IsMixNet atom s F L) :
     linkingSeries L ∈ uniformPoints q o atom s C F :=
   Contraction.AtOne.linkingSeries_mem_uniformPoints (mix := true) (fun _ => hq) hC h.1
     h.proofLinking

@@ -372,8 +372,8 @@ theorem exists_embedding_avoid [Infinite Sym] (α : Type u) [Fintype α] (T : Fi
     (Set.infinite_coe_iff.2 (Set.Finite.infinite_compl T.finite_toSet) :
       Infinite ((T : Set Sym)ᶜ : Set Sym))
   exact ⟨((Fintype.equivFin α).toEmbedding.trans (Fin.valEmbedding.trans
-    (Infinite.natEmbedding {x // x ∉ T}))).trans (Embedding.subtype _), fun a => (Infinite.natEmbedding
-      {x // x ∉ T} (Fintype.equivFin α a)).2⟩
+    (Infinite.natEmbedding {x // x ∉ T}))).trans (Embedding.subtype _),
+    fun a => (Infinite.natEmbedding {x // x ∉ T} (Fintype.equivFin α a)).2⟩
 
 open Classical in
 /-- **A relabelled copy of `S` with no symbol of `R`** (Paper III at main 0e8f3800,

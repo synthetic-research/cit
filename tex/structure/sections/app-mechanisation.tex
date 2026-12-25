@@ -2,15 +2,23 @@
 \section{Mechanisation and computed checks}\label{app:mechanisation}
 
 Which results of this paper has a machine checked? A Lean~4 library
-\cite{TSRepo}, at commit \texttt{8438f77d}, formalises the calculus of
+\cite{TSRepo}, at commit \texttt{8438f77d}, and at commit
+\texttt{e8beedce} for Theorems~\ref{thm:staging}, \ref{thm:forgetting}
+and~\ref{thm:weights}, and at commit \texttt{5a68ddc7} for
+Theorem~\ref{thm:one-configuration} and Lemma~\ref{staging:lem:maps}, and at
+commit \texttt{c5167492} for Lemma~\ref{lem:selection-monoid}, and at commit \texttt{14a91df5} for
+Lemma~\ref{staging:lem:products}, formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
 the others are proved by hand. Its core depends on Lean alone, and a second
 package on Mathlib and the core; its continuous integration treats every
 warning as an error and admits no axiom beyond Lean's three standard ones.
-Its general objects are programmes whose groups are trivial and whose
-requirements are presented, without weights or degrees; the second
-package adds the groups of the classes of one execution, and weights.
+Its general objects are programmes whose groups are trivial, with
+presented requirements at commit \texttt{8438f77d} and any requirement from
+commit \texttt{ade8d9eb} on, and without weights or degrees; the second
+package adds the groups of the classes of one execution, weights and
+degrees, and the contraction systems of Section~\ref{staging:sec:systems},
+with the products of finite families, selections and marked matchings.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -19,13 +27,28 @@ item, and the inventory of the computed checks, and in the folder
 \texttt{tex/structure/checks} the scripts of the first three checks, the logs
 of their runs and how to run them.
 
-\begin{table}[tbp]
-\centering
+\begingroup
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}X@{}}
+\begin{longtable}{@{}L{0.33\textwidth}L{0.1\textwidth}%
+  L{\dimexpr 0.57\textwidth-4\tabcolsep\relax}@{}}
 \toprule
 Result & Items & What Lean proves \\
 \midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:lean}, continued}} \\
+\toprule
+Result & Items & What Lean proves \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{The results that the Lean library proves. The items are those of
+the declaration list in the repository, which also names the declarations
+that no item covers and says what is by hand; ``package'' refers to its
+section on the second package.}
+\label{tab:lean}
+\endlastfoot
 Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
   as stated, with lists of equations for sets \\
 Definitions~\ref{def:completion}, \ref{def:execution}
@@ -37,11 +60,25 @@ Proposition~\ref{prop:embedding}; Fact~\ref{fact:covers};
   the two executions of plain programmes agree; covers, for plain
   programmes; the example \\
 \midrule
+Lemma~\ref{staging:lem:products} & package &
+  as stated; with the product formed along a list of the indices and closed
+  by the unit, a product of contractions undefined when one of them is, and
+  the positions outside the matchings a subtype \\
+Theorem~\ref{thm:one-configuration}; Lemma~\ref{lem:selection-monoid}(1);
+  Lemma~\ref{staging:lem:maps}(1) and part of~(2), for $\Econf_\sel$ & package &
+  the theorem as stated, for every contraction system with \textup{(C1)},
+  \textup{(C2)} and \textup{(C4)} and every groupoid over $\Rk$; the monoid
+  of selections; the groupoids $\Econf_\sel(Y)$ over $\Rk$, and the map that a
+  map over $\Rk$ induces on them, which keeps weights and degrees when the
+  map does; with the positions outside a matching a subtype, an isomorphism
+  of groupoids a functor bijective on objects, full and faithful, selections
+  that give marks to every pair of types, and the equations of (3)
+  heterogeneous \\
 Theorem~\ref{thm:staging} & package &
-  for $X$ whose groups are trivial and $W$ free of $A$: expansion is a
-  bijection from the classes of $(X_A + W)_B$ onto those of
-  $(X + W)_{A \cup B}$ that keeps residuals up to variants, and a
-  bijection on automorphisms \\
+  for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
+  equivalence of groupoids from $\Int_B(X_A + W)$ onto
+  $\Int_{A \cup B}(X + W)$, with collapse as its quasi-inverse, that keeps
+  weights and degrees, and residuals up to variants \\
 Theorem~\ref{thm:algebra}, for trivial groups & F47, F49 &
   with the groups of the classes forgotten: sums, congruence, executing
   twice, associativity and idempotence \\
@@ -49,12 +86,14 @@ Theorem~\ref{thm:algebra}, for trivial groups & F47, F49 &
 Definition~\ref{def:readings}; Remark~\ref{rem:finite} & F8, F9, F13 &
   the comparisons of executions on sets and on counts; the covers of the
   loop, pairwise not isomorphic, and their automorphisms, the rotations \\
-Theorem~\ref{thm:forgetting} & F46 &
-  in part, for trivial groups and $A \subseteq B$: the comparison is onto
-  and keeps residuals; its fibres; the tree and finite cases \\
+Theorem~\ref{thm:forgetting} & F46, package &
+  for trivial groups and every $A$ and $B$: (1); (2), the fibres and the
+  counts, also refined by degree; (3), with plain programmes as probes,
+  and the tree and finite cases \\
 Theorem~\ref{thm:weights} & package &
-  the weights of one execution, for $A \subseteq B$, with weights on the
-  indices and no degrees \\
+  for trivial groups, with weights and degrees on the indices: (3), for
+  every $A$ and $B$; (1) for $Z = Y + W$, with $Y$ a skeletal presentation
+  of $X_A$ and $W$ free of $A$ \\
 Lemma~\ref{lem:rigidity} & F40 & as stated \\
 \midrule
 Examples~\ref{ex:competition}, \ref{ex:eligibility}, \ref{ex:symmetry}
@@ -82,14 +121,8 @@ The statements of ES2022 and of Eng's thesis that fail \cite{SourcesNote} &
   the readings of their definitions; each failure on its
   witnesses, for the selections closed under $\operatorname{op}$; the
   premises \\
-\bottomrule
-\end{tabularx}
-\caption{The results that the Lean library proves. The items are those of
-the declaration list in the repository, which also names the declarations
-that no item covers and says what is by hand; ``package'' refers to its
-section on the second package.}
-\label{tab:lean}
-\end{table}
+\end{longtable}
+\endgroup
 
 \begin{table}[tbp]
 \centering
