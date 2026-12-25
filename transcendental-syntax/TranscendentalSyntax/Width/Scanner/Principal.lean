@@ -52,6 +52,13 @@ theorem fullTree_instance (h s : Nat) (F : T) (hf : Full h F) :
 def template (D : Nat) (q : Phase) : T :=
   record D 0 q (fullTree D 0) (.symbol .stop)
 
+/-- The flow `E_fine` of Paper IV, Section 3.3: the entry record of a full
+tree of depth `D` with distinct variables at its leaves, to the exit record
+of the same tree. It is the residual of the scanner (Theorem 3.3) and of
+the split scanner (Proposition 3.8). -/
+def fineFlow (D : Nat) : ResourceInteraction.Flow Sym :=
+  ⟨.a,.b,template D .enter,template D .done⟩
+
 theorem template_holes (D : Nat) (q : Phase) : holes (template D q) = 2^D := by
   rw [← measure_ones 0]
   simp only [template,measure_record,ResourceClosure.measure,Nat.add_zero]

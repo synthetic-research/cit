@@ -63,12 +63,19 @@ of $t_1' \eqd t_2$. Their principal product is $E := [\sy a^-(t_1[\theta]),
   \proofsitemlabel{comp:bound-3}
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: principal_flow_holes, principal_middle_holes and
-% holes_le_bound (the bound, with occurrences of variables counted),
-% sharp_principal and sharp_overlay (sharpness), overlay_count_le,
-% excess_subadditive, principal_path_cap (ranks 1 and 2 along paths),
-% path_profile (balance along paths), cap_three_counterexample (3 and 3
-% give 4), at main 603d9447; by hand: proof in the paper
+% status: Lean: (1) ResourceClosure.product_bound, the rank being the
+% number of distinct variables (ResourceClosure.distinctVars), which on a
+% balanced flow is the number of occurrences that
+% ResourceOverlay.resourceBound bounds
+% (ResourceClosure.distinctVars_balanced); (2)
+% ResourceClosure.product_bound_attained, over any alphabet with a symbol
+% and for every principal unifier; (3) ResourceClosure.product_excess, and
+% ResourceClosure.principal_path_excess for n flows renamed apart, by an
+% induction along the path that unifies the links in stages; the closure
+% at ranks 1 and 2, ResourceClosure.principal_path_rank_cap for principal
+% products and ResourceInteraction.accepted_capped for the residuals of
+% paths; 3 and 3 give 4, ResourceClosure.rank_three_gives_four; at main
+% b99e0b8e
 % checked by computation: checks/composition/check.py (Appendix app:checks)
 
 The proof (Appendix~\ref{app:proofs-composition}) counts comparable
@@ -482,12 +489,20 @@ $(0, \infty)$ instead, the coefficient of $E_{\mathrm{fine}}$ is the
 product of the weights of the instances of that path, again in $(0,
 \infty)$.
 \end{proposition}
-% status: partly Lean: split_scanner_weighted_unique (one class),
-% split_scanner_programme_principal_values (its residual),
-% split_scanner_hiddenWeight_product (its weight), public_relation (the
-% public relation), F_rank_bound and G_rank_bound (the ranks, as upper
-% bounds), at main 603d9447, where the second hidden symbol is a phase
-% symbol, not a new one; by hand: proof in the paper
+% status: Lean: ResourceScanner.Split.split_composite, where e' is a new
+% symbol (ResourceScanner.Split.q), none of the symbols of the scanner
+% (ResourceScanner.source_symbols): rk f_D = 3
+% and rk g_D = 1 (ResourceScanner.Split.F_ranks and
+% ResourceScanner.Split.G_ranks, the rank being the number of distinct
+% variables), exactly one class on S under completeness
+% (ResourceScanner.Split.split_one_class), a path from the entry to the
+% exit through 5 * 2^D - 2 instances other than the wire and 5 * 2^D - 4
+% instances of the wire, with no automorphism but the identity, whose
+% residual is a variant of E_fine (ResourceScanner.fineFlow);
+% Contraction.QuantitativeZeta.split_scanner_coefficient: with weights in
+% (0, infinity), the coefficient of the class is the product of the
+% weights of the instances of the path, in (0, infinity), and 1 when every
+% weight is 1; at main fd1576b9
 
 \begin{proof}
 The flows of $f_D$ have the ranks of Theorem~\ref{thm:scanner}(1), and

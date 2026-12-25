@@ -38,11 +38,6 @@ namespace ResourceScanner
 
 open ResourceInteraction ResourcePath ResourceOverlay ResourceClosure FiniteUnification
 
-/-- The flow `E_fine` of Paper IV, Section 3.3: the entry record of a full
-tree of depth `D` with distinct variables at its leaves, to the exit record
-of the same tree. -/
-def fineFlow (D : Nat) : Flow Sym := ⟨.a,.b,template D .enter,template D .done⟩
-
 /-- `E_fine` is a balanced flow of rank `2^D`: its two arguments are linear,
 have the same variables at the same depths, and have `2^D` occurrences of
 variables each. -/
@@ -102,27 +97,26 @@ theorem edge_invFun {ι : Type} {δ δ' : Interaction ι} (e : Interaction.Iso �
 
 /-! ## One class -/
 
-/-- **Every accepted interaction of the scanner is isomorphic to the chain of
-the public word**: the `j`-th instance of the chain goes to the `j`-th
-instance of an open order of the interaction. -/
-theorem public_isomorphic (D : Nat) (δ : Interaction (Source D))
-    (ha : δ.Accepted (programme Subtype.val) selected .closed) :
-    Interaction.Isomorphic (publicInteraction D) δ := by
-  obtain ⟨d,x,ho,hc,hw⟩ := accepted_word D δ ha
+/-- **An admissible interaction with an open order is isomorphic to the
+chain of the instances that it reads along that order**: the `j`-th instance
+of the chain goes to the `j`-th instance of the order. -/
+theorem chain_isomorphic {ι : Type} {F₀ : ι → Flow Sym} {A : Sym → Prop}
+    {δ : Interaction ι} {d : Nat} {x : Nat → Nat} (ho : Order δ d x)
+    (had : δ.Admissible (programme F₀) A) (hc : ¬ Edge δ (x d) (x 0))
+    (is : List ι) (hilen : is.length = d+1)
+    (hinst : ∀ i, i ≤ d → δ.instances[x i]? = is[i]?) :
+    Interaction.Isomorphic (chain is) δ := by
   let xs := (List.range (d+1)).map x
   have hxlen : xs.length = d+1 := by simp [xs]
   have hxs : ∀ i, i < d+1 → Interaction.listMap xs i = x i := by
     intro i hi
     rw [Interaction.listMap_of_lt (by omega)]
     simp [xs]
-  have hlen : (publicWord D).length = d+1 := by
-    rw [← hw,wordFrom_length]
-  have hilen : (publicIndices D).length = d+1 := (indices_length D).trans hlen
-  have hinst : (publicInteraction D).instances = publicIndices D := rfl
-  have hlinks : ∀ l, l ∈ (publicInteraction D).links ↔
-      ∃ j < (publicIndices D).length-1, l = (pos j,neg (j+1)) := fun _ => chain_link
+  have hci : (chain is).instances = is := rfl
+  have hlinks : ∀ l, l ∈ (chain is).links ↔
+      ∃ j < is.length-1, l = (pos j,neg (j+1)) := fun _ => chain_link
   apply Interaction.isomorphic_of_instances xs
-  · rw [hxlen,hinst,hilen]
+  · rw [hxlen,hci,hilen]
   · change List.Pairwise _ _
     rw [List.pairwise_map]
     exact List.nodup_range.imp_of_mem fun ha' hb' hne he =>
@@ -133,16 +127,8 @@ theorem public_isomorphic (D : Nat) (δ : Interaction (Source D))
     exact List.mem_map.mpr ⟨i,List.mem_range.mpr (by omega),rfl⟩
   · intro i hi
     rw [hxlen] at hi
-    rw [hxs i hi,hinst]
-    have hb := ho.1.1 i (by omega)
-    have hpi : i < (publicIndices D).length := by omega
-    rw [List.getElem?_eq_getElem hb,List.getElem?_eq_getElem hpi]
-    congr 1
-    apply Subtype.ext
-    have hm := congrArg (fun L : List (Flow Sym) => L[i]?) (indices_map D)
-    rw [List.getElem?_map,List.getElem?_eq_getElem hpi,← hw,
-      wordFrom_getElem _ 0 d i (by omega),Nat.zero_add,Option.map_some] at hm
-    rw [Option.some.inj hm,readFlow_eq hb]
+    rw [hxs i hi,hci]
+    exact hinst i (by omega)
   · intro l hl
     obtain ⟨j,hj,rfl⟩ := (hlinks l).mp hl
     rw [hxlen]
@@ -154,9 +140,9 @@ theorem public_isomorphic (D : Nat) (δ : Interaction (Source D))
     rw [hxs j (by omega),hxs (j+1) (by omega)]
     exact ho.1.2.2 j (by omega)
   · intro l hl
-    rcases link_shape ha.admissible hl with ⟨h₁,h₂⟩ | ⟨h₁,h₂⟩
+    rcases link_shape had hl with ⟨h₁,h₂⟩ | ⟨h₁,h₂⟩
     · have he : Edge δ l.1.inst l.2.inst := Or.inl (by rw [← h₁,← h₂]; exact hl)
-      have hb := edge_bound ha.admissible he
+      have hb := edge_bound had he
       obtain ⟨i,hi,hxi⟩ := ho.2.1 _ hb.1
       obtain ⟨j,hj,hxj⟩ := ho.2.1 _ hb.2
       rw [← hxi,← hxj] at he
@@ -170,7 +156,7 @@ theorem public_isomorphic (D : Nat) (δ : Interaction (Source D))
           exact h₂
       · exact False.elim (hc he)
     · have he : Edge δ l.2.inst l.1.inst := Or.inr (by rw [← h₁,← h₂]; exact hl)
-      have hb := edge_bound ha.admissible he
+      have hb := edge_bound had he
       obtain ⟨i,hi,hxi⟩ := ho.2.1 _ hb.1
       obtain ⟨j,hj,hxj⟩ := ho.2.1 _ hb.2
       rw [← hxi,← hxj] at he
@@ -183,6 +169,28 @@ theorem public_isomorphic (D : Nat) (δ : Interaction (Source D))
           rw [hxs i (by omega),hxi]
           exact h₂
       · exact False.elim (hc he)
+
+/-- **Every accepted interaction of the scanner is isomorphic to the chain of
+the public word**: the `j`-th instance of the chain goes to the `j`-th
+instance of an open order of the interaction. -/
+theorem public_isomorphic (D : Nat) (δ : Interaction (Source D))
+    (ha : δ.Accepted (programme Subtype.val) selected .closed) :
+    Interaction.Isomorphic (publicInteraction D) δ := by
+  obtain ⟨d,x,ho,hc,hw⟩ := accepted_word D δ ha
+  have hlen : (publicWord D).length = d+1 := by
+    rw [← hw,wordFrom_length]
+  have hilen : (publicIndices D).length = d+1 := (indices_length D).trans hlen
+  apply chain_isomorphic ho ha.admissible hc (publicIndices D) hilen
+  intro i hi
+  have hb := ho.1.1 i hi
+  have hpi : i < (publicIndices D).length := by omega
+  rw [List.getElem?_eq_getElem hb,List.getElem?_eq_getElem hpi]
+  congr 1
+  apply Subtype.ext
+  have hm := congrArg (fun L : List (Flow Sym) => L[i]?) (indices_map D)
+  rw [List.getElem?_map,List.getElem?_eq_getElem hpi,← hw,
+    wordFrom_getElem _ 0 d i hi,Nat.zero_add,Option.map_some] at hm
+  rw [Option.some.inj hm,readFlow_eq hb]
 
 /-- **Exactly one class** (Paper IV, Theorem 3.3(2)): executed on `{p}`,
 under completeness, the scanner has exactly one class of accepted
@@ -301,19 +309,16 @@ theorem class_resolvent_variant (D : Nat)
 
 /-! ## The weight -/
 
-/-- **No automorphism but the identity**: every isomorphism of an accepted
-interaction of the scanner with itself fixes every instance. It fixes the
-first instance of an open order, the only instance into which no link
-enters, and so every instance (`Interaction.Iso.toFun_eq_self_of_fixes`). As
-every flow of the scanner has the weight `1`, the weight `w(Γ)/|Aut Γ|` of
-the class is `1`. -/
-theorem accepted_rigid (D : Nat) (δ : Interaction (Source D))
-    (ha : δ.Accepted (programme Subtype.val) selected .closed)
+/-- **An interaction with an open order has no automorphism but the
+identity**: an isomorphism of the interaction with itself fixes the first
+instance of the order, the only instance into which no link enters, and so
+every instance (`Interaction.Iso.toFun_eq_self_of_fixes`). -/
+theorem ordered_rigid {ι : Type} {F₀ : ι → Flow Sym} {A : Sym → Prop}
+    {δ : Interaction ι} {d : Nat} {x : Nat → Nat} (ho : Order δ d x)
+    (had : δ.Admissible (programme F₀) A) (hc : ¬ Edge δ (x d) (x 0))
     (e : Interaction.Iso δ δ) : ∀ n < δ.instances.length, e.toFun n = n := by
-  obtain ⟨d,x,ho⟩ := order_exists ha.admissible
-  have hc := no_hidden_cycle ho ha.admissible ha.solvable
   have h₀ := ho.1.1 0 (Nat.zero_le _)
-  apply Interaction.Iso.toFun_eq_self_of_fixes ha.admissible e h₀
+  apply Interaction.Iso.toFun_eq_self_of_fixes had e h₀
   obtain ⟨k,hk,hxk⟩ := ho.2.1 (e.toFun (x 0)) (e.toFun_lt _ h₀)
   cases k with
   | zero => exact hxk.symm
@@ -321,9 +326,19 @@ theorem accepted_rigid (D : Nat) (δ : Interaction (Source D))
     exfalso
     have hE := edge_invFun e (ho.1.2.2 k (by omega))
     rw [hxk,e.left_inv _ h₀] at hE
-    have hv := start_incoming ho ha.admissible hE
+    have hv := start_incoming ho had hE
     rw [hv] at hE
     exact hc hE
+
+/-- **No automorphism but the identity**: every isomorphism of an accepted
+interaction of the scanner with itself fixes every instance, as the
+interaction has an open order (`ordered_rigid`). As every flow of the
+scanner has the weight `1`, the weight `w(Γ)/|Aut Γ|` of the class is `1`. -/
+theorem accepted_rigid (D : Nat) (δ : Interaction (Source D))
+    (ha : δ.Accepted (programme Subtype.val) selected .closed)
+    (e : Interaction.Iso δ δ) : ∀ n < δ.instances.length, e.toFun n = n := by
+  obtain ⟨d,x,ho⟩ := order_exists ha.admissible
+  exact ordered_rigid ho ha.admissible (no_hidden_cycle ho ha.admissible ha.solvable) e
 
 /-- **Theorem 3.3(2) of Paper IV** (*The scanner*, RES-013). Executed on
 `{p}`, the hidden symbol `e` of the paper, under completeness, the scanner

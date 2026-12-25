@@ -284,6 +284,7 @@ def ScannerSymbol (D : Nat) : Sym → Prop
   | .tag .enter i => i ≤ D
   | .tag .done i => i ≤ D
   | .tag .turn i => i < D
+  | .p' => False
   | _ => True
 
 theorem mem_scannerSymbols (D : Nat) (s : Sym) : s ∈ scannerSymbols D ↔ ScannerSymbol D s := by
@@ -535,6 +536,7 @@ theorem scannerSymbols_occur (D : Nat) (hD : 1 ≤ D) (s : Sym) (hs : s ∈ scan
   | stop => exact ⟨entry D,hentry,by simp [flowSymbols,entry,symbolList_record,symbolList]⟩
   | a => exact ⟨entry D,hentry,by simp [flowSymbols,entry]⟩
   | p => exact ⟨leaf D,hleaf,by simp [flowSymbols,leaf]⟩
+  | p' => simp [ScannerSymbol] at hs
   | b => exact ⟨exit D,hexit,by simp [flowSymbols,exit]⟩
 
 /-! ## Bits -/
