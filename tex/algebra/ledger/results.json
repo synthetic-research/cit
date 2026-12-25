@@ -945,8 +945,8 @@
    "end_line": 651,
    "section": "3.3",
    "section_title": "Contraction and fusion",
-   "status_class": "Lean",
-   "status": "Lean: in every linear contraction system under (C1) and the standing axiom (C2), for marks in the field, the two displays in Lambda(K), with the averaged value Contraction.LinearContractionSystem.averagedValue, Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow and Contraction.LinearContractionSystem.locExp_classWeighted_single, and under (C4) Contraction.LinearContractionSystem.averagedValue_of_staged, at main 40bb0418; for marks in k[tau], read in its field of fractions k(tau), on the base change of the system to a field L that contains k, Contraction.LinearContractionSystem.baseChange, which keeps (C1) and (C2), Contraction.LinearContractionSystem.TypesKept.baseChange and Contraction.LinearContractionSystem.Natural.baseChange, and whose algebra is Lambda(K) with its coefficients read in L, Contraction.LinearContractionSystem.classMap, with the same classes and averaged values, Contraction.LinearContractionSystem.toClassAlgebra_baseChange_single and Contraction.LinearContractionSystem.averagedValue_baseChange, the two displays for marks in L, Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow_baseChange and Contraction.LinearContractionSystem.locExp_classWeighted_single_baseChange, and for marks in k[tau], with L = k(tau), Contraction.LinearContractionSystem.locExp_classWeighted_single_polynomial, at main dddf8951; for D_B, the sums over the matchings on B, each with m(N) = 1, Contraction.LinearContractionSystem.markProd_indicator_smul, Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow and Contraction.LinearContractionSystem.locExp_classContraction_single, at main d06b6e19; in stellar resolution, the system of Proposition prop:contraction-stellar(1), whose algebra is Lambda, Contraction.labelledAlgEquiv, with infinitely many positions over a characteristic-zero field, every labelled configuration being given on positions, Contraction.PlacedLabelledConfiguration.exists_forget_eq, at main 3564332f, e^{D_B} K is the sum of K/M over the solvable matchings M on B, Contraction.locExp_labelledContraction_single, at main d06b6e19; the same in Alg, stellar resolution without labels, Contraction.contraction_pow_ofFamily and Contraction.locExp_contraction_ofFamily, at main 5614c167; computed indirectly, through checks C1 to C3 and L1 of the checks appendix",
+   "status_class": "partly Lean",
+   "status": "partly Lean: in every linear contraction system under (C1) and the standing axiom (C2), for marks in the field, the two displays in Lambda(K), with the averaged value Contraction.LinearContractionSystem.averagedValue, Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow and Contraction.LinearContractionSystem.locExp_classWeighted_single, and under (C4) Contraction.LinearContractionSystem.averagedValue_of_staged, at main 40bb0418; for marks in k[tau], read in its field of fractions k(tau), on the base change of the system to a field L that contains k, Contraction.LinearContractionSystem.baseChange, which keeps (C1) and (C2), Contraction.LinearContractionSystem.TypesKept.baseChange and Contraction.LinearContractionSystem.Natural.baseChange, and whose algebra is Lambda(K) with its coefficients read in L, Contraction.LinearContractionSystem.classAlgebraMap, with the same classes and averaged values, Contraction.LinearContractionSystem.toClassAlgebra_baseChange_single and Contraction.LinearContractionSystem.averagedValue_baseChange, the two displays for marks in L, Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow_baseChange and Contraction.LinearContractionSystem.locExp_classWeighted_single_baseChange, and for marks in k[tau], with L = k(tau), Contraction.LinearContractionSystem.locExp_classWeighted_single_polynomial, at main 4ce604ed; for D_B, the sums over the matchings on B, each with m(N) = 1, Contraction.LinearContractionSystem.markProd_indicator_smul, Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow and Contraction.LinearContractionSystem.locExp_classContraction_single, at main d06b6e19; in stellar resolution, the system of Proposition prop:contraction-stellar(1), whose algebra is Lambda, Contraction.labelledAlgEquiv, with infinitely many positions over a characteristic-zero field, every labelled configuration being given on positions, Contraction.PlacedLabelledConfiguration.exists_forget_eq, at main 3564332f, e^{D_B} K is the sum of K/M over the solvable matchings M on B, Contraction.locExp_labelledContraction_single, at main d06b6e19; the same in Alg, stellar resolution without labels, Contraction.contraction_pow_ofFamily and Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: for marks in k[tau], the displays in Lambda(K)[tau], from those read in k(tau): the coefficient map is injective and commutes with D_m; computed indirectly, through checks C1 to C3 and L1 of the checks appendix",
    "lean": [
     {
      "name": "Contraction.LinearContractionSystem.averagedValue",
@@ -971,47 +971,47 @@
     {
      "name": "Contraction.LinearContractionSystem.baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 59
+     "line": 63
     },
     {
      "name": "Contraction.LinearContractionSystem.TypesKept.baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 79
+     "line": 77
     },
     {
      "name": "Contraction.LinearContractionSystem.Natural.baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 83
+     "line": 81
     },
     {
-     "name": "Contraction.LinearContractionSystem.classMap",
+     "name": "Contraction.LinearContractionSystem.classAlgebraMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 115
+     "line": 113
     },
     {
      "name": "Contraction.LinearContractionSystem.toClassAlgebra_baseChange_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 145
+     "line": 148
     },
     {
      "name": "Contraction.LinearContractionSystem.averagedValue_baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 193
+     "line": 198
     },
     {
      "name": "Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow_baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 205
+     "line": 210
     },
     {
      "name": "Contraction.LinearContractionSystem.locExp_classWeighted_single_baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 219
+     "line": 224
     },
     {
      "name": "Contraction.LinearContractionSystem.locExp_classWeighted_single_polynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 232
+     "line": 237
     },
     {
      "name": "Contraction.LinearContractionSystem.markProd_indicator_smul",
@@ -1057,8 +1057,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 691,
-     "end_line": 700
+     "line": 693,
+     "end_line": 702
     }
    ],
    "cites": [
@@ -1085,12 +1085,12 @@
    "title": "Contraction correspondence",
    "label": "thm:contraction-correspondence",
    "file": "sections/s3-contraction.tex",
-   "line": 743,
-   "end_line": 766,
+   "line": 745,
+   "end_line": 768,
    "section": "3.4",
    "section_title": "The correspondence and the axioms",
    "status_class": "partly Lean",
-   "status": "partly Lean: for marks in the field, on the class algebra with infinitely many positions over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp, over the connected interactions Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions with the weights, degrees and values of Contraction.LinearContractionSystem.GroupoidOver.connectedValued, finite in each degree, Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_pairsValued; for cp_{B,R} e^{D_B}, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation, with Contraction.LinearContractionSystem.GroupoidOver.isInteraction_selectionOn_iff and Contraction.LinearContractionSystem.GroupoidOver.connectedValued_selectionOn_weight; under (C4), Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged; under (C4) and (U), that val(Gamma) is 0 or the class of one configuration, the residual, Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary; at main 40bb0418; for marks in k[tau], read in its field of fractions k(tau), and in every characteristic-zero field L that contains k, on the base change of the system, Contraction.LinearContractionSystem.baseChange, which keeps (C1) to (C3), Contraction.LinearContractionSystem.TypesKept.baseChange, Contraction.LinearContractionSystem.Natural.baseChange and Contraction.LinearContractionSystem.Local.baseChange, with X over its configurations and its weights read in L, Contraction.LinearContractionSystem.GroupoidOver.baseChange, whose series is mu(X) read in L, Contraction.LinearContractionSystem.GroupoidOver.series_baseChange, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_baseChange, over the connected interactions of X with the weights m(N) w(Gamma), Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_weight, and the values val(Gamma) of the system, Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_value, to which the statements under (C4) and under (C4) and (U) apply, at main dddf8951; by hand: under (C4) and (U), that the classes with nonzero value are those of Paper I's execution Int_{bar sigma}(X), proof in the paper",
+   "status": "partly Lean: for marks in the field, on the class algebra with infinitely many positions over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp, over the connected interactions Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions with the weights, degrees and values of Contraction.LinearContractionSystem.GroupoidOver.connectedValued, finite in each degree, Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_pairsValued; for cp_{B,R} e^{D_B}, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation, with Contraction.LinearContractionSystem.GroupoidOver.isInteraction_selectionOn_iff and Contraction.LinearContractionSystem.GroupoidOver.connectedValued_selectionOn_weight; under (C4), Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged; under (C4) and (U), that val(Gamma) is 0 or the class of one configuration, the residual, Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary; at main 40bb0418; for marks in every characteristic-zero field L that contains k, with infinitely many positions, on the base change of the system, Contraction.LinearContractionSystem.baseChange, which keeps (C1) to (C3), Contraction.LinearContractionSystem.TypesKept.baseChange, Contraction.LinearContractionSystem.Natural.baseChange and Contraction.LinearContractionSystem.Local.baseChange, with X over its configurations and its weights read in L, Contraction.LinearContractionSystem.GroupoidOver.baseChange, whose series is mu(X) read in L, Contraction.LinearContractionSystem.GroupoidOver.series_baseChange, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_baseChange, over the connected interactions of X with the weights m(N) w(Gamma), Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_weight, and the values val(Gamma) of the system, Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_value, to which the statements under (C4) and under (C4) and (U) apply; for marks in k[tau], read in its field of fractions k(tau), a characteristic-zero field that contains k, with infinitely many positions, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_polynomial, at main 4ce604ed; by hand: for marks in k[tau], the passage from Lambda(K_{k(tau)})[[z]] to the paper's Lambda(K)[tau][[z]]: the coefficient map along k[tau] -> k(tau) is injective and commutes with D_m, cp_q and products, and with exp and log applied coefficientwise; under (C4) and (U), that the classes with nonzero value are those of Paper I's execution Int_{bar sigma}(X), proof in the paper",
    "lean": [
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp",
@@ -1140,54 +1140,59 @@
     {
      "name": "Contraction.LinearContractionSystem.baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 59
+     "line": 63
     },
     {
      "name": "Contraction.LinearContractionSystem.TypesKept.baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 79
+     "line": 77
     },
     {
      "name": "Contraction.LinearContractionSystem.Natural.baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 83
+     "line": 81
     },
     {
      "name": "Contraction.LinearContractionSystem.Local.baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean",
-     "line": 88
+     "line": 86
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean",
-     "line": 77
+     "line": 90
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean",
-     "line": 87
+     "line": 100
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean",
-     "line": 136
+     "line": 152
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_weight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean",
-     "line": 110
+     "line": 126
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_value",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean",
-     "line": 120
+     "line": 136
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_polynomial",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean",
+     "line": 170
     }
    ],
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 802,
-     "end_line": 885
+     "line": 811,
+     "end_line": 894
     }
    ],
    "cites": [
@@ -1216,8 +1221,8 @@
    "title": "Coherence does not give locality",
    "label": "prop:coherence-not-locality",
    "file": "sections/s3-contraction.tex",
-   "line": 906,
-   "end_line": 943,
+   "line": 915,
+   "end_line": 952,
    "section": "3.4",
    "section_title": "The correspondence and the axioms",
    "status_class": "by hand",
@@ -1250,8 +1255,8 @@
    "title": "Stellar resolution",
    "label": "prop:contraction-stellar",
    "file": "sections/s3-contraction.tex",
-   "line": 995,
-   "end_line": 1014,
+   "line": 1004,
+   "end_line": 1023,
    "section": "3.5",
    "section_title": "Instances",
    "status_class": "Lean",
@@ -1333,8 +1338,8 @@
    "title": "Forgetting the labels",
    "label": "prop:forget",
    "file": "sections/s3-contraction.tex",
-   "line": 1036,
-   "end_line": 1043,
+   "line": 1045,
+   "end_line": 1052,
    "section": "3.5",
    "section_title": "Instances",
    "status_class": "Lean",
@@ -1379,8 +1384,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 1059,
-     "end_line": 1065
+     "line": 1068,
+     "end_line": 1074
     }
    ],
    "cites": [
@@ -1405,8 +1410,8 @@
    "title": "Relational contraction",
    "label": "ex:contraction-relational",
    "file": "sections/s3-contraction.tex",
-   "line": 1097,
-   "end_line": 1154,
+   "line": 1106,
+   "end_line": 1163,
    "section": "3.5",
    "section_title": "Instances",
    "status_class": "none",
@@ -1431,8 +1436,8 @@
    "title": "Commutative unification fails staging",
    "label": "prop:contraction-commutative",
    "file": "sections/s3-contraction.tex",
-   "line": 1212,
-   "end_line": 1231,
+   "line": 1221,
+   "end_line": 1240,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -1479,8 +1484,8 @@
    "title": "No staged contraction on lists under the two-unifier rule (H1--H3)",
    "label": "rem:contraction-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 1263,
-   "end_line": 1316,
+   "line": 1272,
+   "end_line": 1325,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -1528,8 +1533,8 @@
    "title": "Witnessed contraction",
    "label": "def:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 1382,
-   "end_line": 1419,
+   "line": 1391,
+   "end_line": 1428,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -1554,8 +1559,8 @@
    "title": "Witnessed contraction is staged",
    "label": "prop:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 1438,
-   "end_line": 1446,
+   "line": 1447,
+   "end_line": 1455,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1592,8 +1597,8 @@
    "title": "Witnessed contraction averages orientations",
    "label": "prop:contraction-averages",
    "file": "sections/s3-contraction.tex",
-   "line": 1480,
-   "end_line": 1505,
+   "line": 1489,
+   "end_line": 1514,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1629,8 +1634,8 @@
    "title": "Ranked lists and pairs",
    "label": "rem:contraction-ranked",
    "file": "sections/s3-contraction.tex",
-   "line": 1523,
-   "end_line": 1553,
+   "line": 1532,
+   "end_line": 1562,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1657,8 +1662,8 @@
    "title": "Factorisations",
    "label": "def:contraction-factorisations",
    "file": "sections/s3-contraction.tex",
-   "line": 1582,
-   "end_line": 1611,
+   "line": 1591,
+   "end_line": 1620,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -1681,8 +1686,8 @@
    "title": "Factorisation contraction is staged",
    "label": "thm:contraction-factorisations",
    "file": "sections/s3-contraction.tex",
-   "line": 1642,
-   "end_line": 1649,
+   "line": 1651,
+   "end_line": 1658,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1711,8 +1716,8 @@
    "title": "Weights",
    "label": "prop:contraction-factorisation-weights",
    "file": "sections/s3-contraction.tex",
-   "line": 1663,
-   "end_line": 1678,
+   "line": 1672,
+   "end_line": 1687,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1745,8 +1750,8 @@
    "title": "The order alone",
    "label": "prop:contraction-order-only",
    "file": "sections/s3-contraction.tex",
-   "line": 1706,
-   "end_line": 1711,
+   "line": 1715,
+   "end_line": 1720,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1777,8 +1782,8 @@
    "title": "The order alone is not staged",
    "label": "obs:contraction-order-only",
    "file": "sections/s3-contraction.tex",
-   "line": 1722,
-   "end_line": 1730,
+   "line": 1731,
+   "end_line": 1739,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -1801,8 +1806,8 @@
    "title": "Iterated free extensions",
    "label": "prop:contraction-iterated-free",
    "file": "sections/s3-contraction.tex",
-   "line": 1760,
-   "end_line": 1768,
+   "line": 1769,
+   "end_line": 1777,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1837,8 +1842,8 @@
    "title": "One atom",
    "label": "prop:contraction-one-atom",
    "file": "sections/s3-contraction.tex",
-   "line": 1788,
-   "end_line": 1806,
+   "line": 1797,
+   "end_line": 1815,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1867,8 +1872,8 @@
    "title": "Agreement",
    "label": "thm:contraction-agreement",
    "file": "sections/s3-contraction.tex",
-   "line": 1820,
-   "end_line": 1840,
+   "line": 1829,
+   "end_line": 1849,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1911,8 +1916,8 @@
    "title": "Normal complete intersections",
    "label": "cor:contraction-normal-ci",
    "file": "sections/s3-contraction.tex",
-   "line": 1843,
-   "end_line": 1849,
+   "line": 1852,
+   "end_line": 1858,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1948,8 +1953,8 @@
    "title": "Sums of two one-relation monoids over one element",
    "label": "thm:contraction-gluings",
    "file": "sections/s3-contraction.tex",
-   "line": 1884,
-   "end_line": 1916,
+   "line": 1893,
+   "end_line": 1925,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1986,8 +1991,8 @@
    "title": "A complete intersection that is not normal",
    "label": "cor:contraction-not-normal",
    "file": "sections/s3-contraction.tex",
-   "line": 1954,
-   "end_line": 1960,
+   "line": 1963,
+   "end_line": 1969,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1996,8 +2001,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 1963,
-     "end_line": 1973
+     "line": 1972,
+     "end_line": 1982
     }
    ],
    "cites": [
@@ -2019,8 +2024,8 @@
    "title": "Rank two",
    "label": "thm:contraction-rank-two",
    "file": "sections/s3-contraction.tex",
-   "line": 1987,
-   "end_line": 1999,
+   "line": 1996,
+   "end_line": 2008,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2057,8 +2062,8 @@
    "title": "Faces of rank two",
    "label": "cor:contraction-rank-two-faces",
    "file": "sections/s3-contraction.tex",
-   "line": 2014,
-   "end_line": 2020,
+   "line": 2023,
+   "end_line": 2029,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2091,8 +2096,8 @@
    "title": "Few generators",
    "label": "cor:contraction-few-generators",
    "file": "sections/s3-contraction.tex",
-   "line": 2056,
-   "end_line": 2074,
+   "line": 2065,
+   "end_line": 2083,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2130,8 +2135,8 @@
    "title": "Independent minimal relations",
    "label": "prop:contraction-independent-relations",
    "file": "sections/s3-contraction.tex",
-   "line": 2120,
-   "end_line": 2128,
+   "line": 2129,
+   "end_line": 2137,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2165,8 +2170,8 @@
    "title": "Substitution rules",
    "label": "def:contraction-substitution",
    "file": "sections/s3-contraction.tex",
-   "line": 2218,
-   "end_line": 2259,
+   "line": 2227,
+   "end_line": 2268,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -2192,8 +2197,8 @@
    "title": "The indicator rule",
    "label": "thm:contraction-indicator",
    "file": "sections/s3-contraction.tex",
-   "line": 2269,
-   "end_line": 2297,
+   "line": 2278,
+   "end_line": 2306,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2234,8 +2239,8 @@
    "title": "Decomposable theories",
    "label": "thm:contraction-decomposable",
    "file": "sections/s3-contraction.tex",
-   "line": 2352,
-   "end_line": 2358,
+   "line": 2361,
+   "end_line": 2367,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2271,8 +2276,8 @@
    "title": "Lists modulo a permutation theory",
    "label": "thm:contraction-permutation-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2371,
-   "end_line": 2390,
+   "line": 2380,
+   "end_line": 2399,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2307,8 +2312,8 @@
    "title": "Idempotency and commutativity with a unit",
    "label": "prop:contraction-idempotent",
    "file": "sections/s3-contraction.tex",
-   "line": 2441,
-   "end_line": 2454,
+   "line": 2450,
+   "end_line": 2463,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2343,8 +2348,8 @@
    "title": "Idempotency and units",
    "label": "thm:contraction-collapsing",
    "file": "sections/s3-contraction.tex",
-   "line": 2498,
-   "end_line": 2516,
+   "line": 2507,
+   "end_line": 2525,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2380,8 +2385,8 @@
    "title": "Associativity",
    "label": "prop:contraction-associative",
    "file": "sections/s3-contraction.tex",
-   "line": 2535,
-   "end_line": 2575,
+   "line": 2544,
+   "end_line": 2584,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2417,8 +2422,8 @@
    "title": "Associativity, with weights that read the list",
    "label": "thm:contraction-associative-list",
    "file": "sections/s3-contraction.tex",
-   "line": 2620,
-   "end_line": 2641,
+   "line": 2629,
+   "end_line": 2650,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2450,8 +2455,8 @@
    "title": "Associativity and commutativity",
    "label": "prop:contraction-ac",
    "file": "sections/s3-contraction.tex",
-   "line": 2658,
-   "end_line": 2669,
+   "line": 2667,
+   "end_line": 2678,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2484,8 +2489,8 @@
    "title": "No staged contraction on flat lists",
    "label": "rem:contraction-ac-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2714,
-   "end_line": 2780,
+   "line": 2723,
+   "end_line": 2789,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2511,8 +2516,8 @@
    "title": "A unit, up to mutual instance",
    "label": "prop:contraction-acu",
    "file": "sections/s3-contraction.tex",
-   "line": 2796,
-   "end_line": 2831,
+   "line": 2805,
+   "end_line": 2840,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2543,8 +2548,8 @@
    "title": "Variable summands",
    "label": "rem:contraction-summands",
    "file": "sections/s3-contraction.tex",
-   "line": 2872,
-   "end_line": 2897,
+   "line": 2881,
+   "end_line": 2906,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2574,8 +2579,8 @@
    "title": "Single and sum variables",
    "label": "prop:contraction-single-sum",
    "file": "sections/s3-contraction.tex",
-   "line": 2937,
-   "end_line": 2977,
+   "line": 2946,
+   "end_line": 2986,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2607,8 +2612,8 @@
    "title": "Property (F) and the kinds of unification",
    "label": "cor:contraction-property-f",
    "file": "sections/s3-contraction.tex",
-   "line": 2998,
-   "end_line": 3011,
+   "line": 3007,
+   "end_line": 3020,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2640,8 +2645,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 3042,
-   "end_line": 3057,
+   "line": 3051,
+   "end_line": 3066,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2673,8 +2678,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 3100,
-   "end_line": 3113,
+   "line": 3109,
+   "end_line": 3122,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2703,8 +2708,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3137,
-   "end_line": 3161,
+   "line": 3146,
+   "end_line": 3170,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2737,8 +2742,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3175,
-   "end_line": 3212,
+   "line": 3184,
+   "end_line": 3221,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2761,8 +2766,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3219,
-   "end_line": 3233,
+   "line": 3228,
+   "end_line": 3242,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -8471,8 +8476,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s3-contraction.tex",
-   "line": 1975,
-   "end_line": 1979,
+   "line": 1984,
+   "end_line": 1988,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "other",

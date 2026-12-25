@@ -649,8 +649,8 @@ e^{\D_B} K = \sum_{M \text{ solvable matching on } B} \ctr{K}{M},
 \end{leftdisplay}
 and the same holds in $\Alg$.
 \end{proposition}
-% status: Lean: in every linear contraction system under (C1) and the
-% standing axiom (C2), for marks in the field, the two displays in
+% status: partly Lean: in every linear contraction system under (C1) and
+% the standing axiom (C2), for marks in the field, the two displays in
 % Lambda(K), with the averaged value
 % Contraction.LinearContractionSystem.averagedValue,
 % Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow
@@ -662,8 +662,8 @@ and the same holds in $\Alg$.
 % Contraction.LinearContractionSystem.TypesKept.baseChange and
 % Contraction.LinearContractionSystem.Natural.baseChange, and whose algebra
 % is Lambda(K) with its coefficients read in L,
-% Contraction.LinearContractionSystem.classMap, with the same classes and
-% averaged values,
+% Contraction.LinearContractionSystem.classAlgebraMap, with the same classes
+% and averaged values,
 % Contraction.LinearContractionSystem.toClassAlgebra_baseChange_single and
 % Contraction.LinearContractionSystem.averagedValue_baseChange, the two
 % displays for marks in L,
@@ -672,7 +672,7 @@ and the same holds in $\Alg$.
 % Contraction.LinearContractionSystem.locExp_classWeighted_single_baseChange,
 % and for marks in k[tau], with L = k(tau),
 % Contraction.LinearContractionSystem.locExp_classWeighted_single_polynomial,
-% at main dddf8951; for D_B, the sums over the matchings on B, each with
+% at main 4ce604ed; for D_B, the sums over the matchings on B, each with
 % m(N) = 1, Contraction.LinearContractionSystem.markProd_indicator_smul,
 % Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow
 % and Contraction.LinearContractionSystem.locExp_classContraction_single, at
@@ -685,7 +685,9 @@ and the same holds in $\Alg$.
 % B, Contraction.locExp_labelledContraction_single, at main d06b6e19; the same
 % in Alg, stellar resolution without labels,
 % Contraction.contraction_pow_ofFamily and
-% Contraction.locExp_contraction_ofFamily, at main 5614c167; computed
+% Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: for
+% marks in k[tau], the displays in Lambda(K)[tau], from those read in
+% k(tau): the coefficient map is injective and commutes with D_m; computed
 % indirectly, through checks C1 to C3 and L1 of the checks appendix
 
 \begin{proof}
@@ -780,9 +782,9 @@ the residual.
 % under (C4), Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged;
 % under (C4) and (U), that val(Gamma) is 0 or the class of one configuration,
 % the residual, Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary;
-% at main 40bb0418; for marks in k[tau], read in its field of fractions
-% k(tau), and in every characteristic-zero field L that contains k, on the
-% base change of the system, Contraction.LinearContractionSystem.baseChange,
+% at main 40bb0418; for marks in every characteristic-zero field L that
+% contains k, with infinitely many positions, on the base change of the
+% system, Contraction.LinearContractionSystem.baseChange,
 % which keeps (C1) to (C3), Contraction.LinearContractionSystem.TypesKept.baseChange,
 % Contraction.LinearContractionSystem.Natural.baseChange and
 % Contraction.LinearContractionSystem.Local.baseChange, with X over its
@@ -795,9 +797,16 @@ the residual.
 % Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_weight,
 % and the values val(Gamma) of the system,
 % Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_value,
-% to which the statements under (C4) and under (C4) and (U) apply, at main
-% dddf8951; by hand: under (C4) and (U), that the classes with nonzero value
-% are those of Paper I's execution Int_{bar sigma}(X), proof in the paper
+% to which the statements under (C4) and under (C4) and (U) apply; for marks
+% in k[tau], read in its field of fractions k(tau), a characteristic-zero
+% field that contains k, with infinitely many positions,
+% Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_polynomial,
+% at main 4ce604ed; by hand: for marks in k[tau], the passage from
+% Lambda(K_{k(tau)})[[z]] to the paper's Lambda(K)[tau][[z]]: the
+% coefficient map along k[tau] -> k(tau) is injective and commutes with D_m,
+% cp_q and products, and with exp and log applied coefficientwise; under (C4)
+% and (U), that the classes with nonzero value are those of Paper I's
+% execution Int_{bar sigma}(X), proof in the paper
 
 \begin{proof}
 In degree $n$ an interaction has at most $n$ instances, each of degree at
