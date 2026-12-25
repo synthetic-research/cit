@@ -9,9 +9,9 @@ Paper IV (Resources) at main 67ceca11, Section 7.3 ("Address pumping"). Part (2)
 
 * **Places and states** (`PlaceOn`, `AddressAutomaton.State`): a place `(r, ω)` of `P` on `R` is a
   position `r = (j, p)` on `R` with an address `ω` of its argument `t_r`; a state is a place with a
-  direction, `↓` or `↑`. A finite programme has at most `2|P|` states (`card_states_le`): a term has
-  as many addresses as nodes (`length_addresses`, `mem_addresses`), and `|P|` is the sum of the
-  sizes of the arguments on `R` (`sizeOnR`).
+  direction, `↓` or `↑`. A finite programme has at most `2|P|` states (`states`,
+  `card_states_le`): a term has as many addresses as nodes (`length_addresses`, `mem_addresses`),
+  and `|P|` is the sum of the sizes of the arguments on `R` (`sizeOnR`).
 * **Transitions and runs** (`Situation`, `Transition`, `IsRun`): a situation is a state with an
   address, its stack. The transitions are the descents, ascents, crossings and switches of
   Definition 7.6. A run of length `n` is a sequence `s 0, …, s n` of situations, the first at a
@@ -199,7 +199,7 @@ def State.AtPlace (x : State ι) : Prop :=
 the paper's `ι ∈ {1, 2}`:
 * a descent `((r, ω, ↓), ιω') → ((r, ωι, ↓), ω')`, when `t_r|_ω` is a pair;
 * an ascent `((r, ωι, ↑), ω') → ((r, ω, ↑), ιω')`;
-* a crossing `((r, ε, ↑), ω') → ((r', ε, ↓), ω')`, when `r ⋈ r'`: the literals at `r` and `r'` are
+* a crossing `((r, Λ, ↑), ω') → ((r', Λ, ↓), ω')`, when `r ⋈ r'`: the literals at `r` and `r'` are
   complementary, of a symbol in `R`, as for the links of a matching (`IsMatching`);
 * a switch `((r, ω, ↓), ω') → ((r', ω'', ↑), ω')`, when `j(r) = j(r')`, `(r, ω) ≠ (r', ω'')`, and
   `t_r|_ω` and `t_{r'}|_{ω''}` are one variable.
@@ -267,8 +267,8 @@ def NoInternalSwitch (s : Nat → Situation ι) (n : Nat) : Prop :=
 
 /-- **A matching realises a run** of length `n` (Section 7.3, after Definition 7.6): each situation
 `i ≤ n` is given an instance `γ i` of `Γ`, of the index of its position. The instance is the same
-along each visit, a maximal segment without crossings. Each crossing, from `(r, ε, ↑)` to
-`(r', ε, ↓)`, follows a link of `Γ` between the occurrence of `r` in the instance of the visit
+along each visit, a maximal segment without crossings. Each crossing, from `(r, Λ, ↑)` to
+`(r', Λ, ↓)`, follows a link of `Γ` between the occurrence of `r` in the instance of the visit
 before it and the occurrence of `r'` in the instance of the visit after it. -/
 structure Realises (Γ : TranscendentalSyntax.Interaction ι) (s : Nat → Situation ι) (n : Nat)
     (γ : Nat → Nat) : Prop where
