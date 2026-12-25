@@ -25,13 +25,29 @@ results that moved to the record, to the maximality supplement
 \cite{MaximalitySupplement} and to the note on Eng and Seiller's statements
 \cite{SourcesNote}.
 
-\begin{table}[tbp]
-\centering
+% This table is taller than a page, so it is a longtable. Its third column
+% has the width that tabularx gave its X column, so that every cell breaks
+% as it did in the float.
+\begingroup
 \footnotesize
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}>{\raggedright\arraybackslash}X@{}}
+\begin{longtable}{@{}L{0.33\textwidth}L{0.1\textwidth}%
+  L{\dimexpr 0.57\textwidth - 4\tabcolsep\relax}@{}}
 \toprule
 Result & Items & What Lean proves \\
 \midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{tab:lean}, continued}} \\
+\toprule
+Result & Items & What Lean proves \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{The results that the Lean library proves, with their items in the
+declaration list; ``package'' refers to its section on the second package.}
+\label{tab:lean}
+\endlastfoot
 Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
   as stated, with lists of equations for sets \\
 Definitions~\ref{def:completion}, \ref{def:execution}
@@ -104,12 +120,8 @@ The statements of ES2022 and of Eng's thesis that fail \cite{SourcesNote} &
   the readings of their definitions; each failure on its
   witnesses, for the selections closed under $\operatorname{op}$; the
   premises \\
-\bottomrule
-\end{tabularx}
-\caption{The results that the Lean library proves, with their items in the
-declaration list; ``package'' refers to its section on the second package.}
-\label{tab:lean}
-\end{table}
+\end{longtable}
+\endgroup
 
 \begin{table}[tbp]
 \centering
