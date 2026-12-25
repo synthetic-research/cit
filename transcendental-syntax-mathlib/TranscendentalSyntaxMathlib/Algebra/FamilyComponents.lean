@@ -25,7 +25,8 @@ groupoid `R_k` of configurations, `S y` is the set of positions of the configura
   `PairProperty.Elements`: the groupoid of the families with marked pairs that have it, the
   category of elements of `pairSets P`; `PairProperty.connected`: those whose pairs connect the
   members (`FamConnected`, through the relation `Meets` of two members joined by a pair).
-* `IndexedFamily.union G`: the union of finitely many families, indexed by the pairs `(j, v)`;
+* `IndexedFamily.union G`: the union of finitely many families, indexed by the pairs `(j, v)`; the
+  families and the type of their numbers have their indices in one universe `t`;
   `unionMarkedPairs`: the union of marked pairs, one set for each family, with the mark `0` on the
   pairs that join two families; `unionMap`: the union of morphisms.
 * `PairProperty.IsLocal`: the marks vanish off the pairs, and the property holds of a union exactly
@@ -33,7 +34,8 @@ groupoid `R_k` of configurations, `S y` is the set of positions of the configura
 * `PairProperty.unionFunctor`: for a local property, the union functor from the finite families
   of connected elements to the elements; it is faithful, full (a morphism of unions carries the
   members of one part to the members of one part, `blockEquiv`) and essentially surjective (the
-  components of an element, numbered by `component`, `components`), so an equivalence.
+  components of an element, numbered by `component` in `CompIndex`, `components`), so an
+  equivalence.
 
 No package declaration is used besides `IndexedFamily` with its groupoid
 (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`). No core declaration is used.
@@ -43,7 +45,7 @@ namespace Contraction
 
 open Finset CategoryTheory
 
-universe u v w w'
+universe u v w w' t
 
 /-- A point of `Sym2 β` whose two points lie in the image of `f` is the image of a point of
 `Sym2 α`. -/
@@ -82,7 +84,7 @@ theorem Hom.map_eq_of_eq {F F' : IndexedFamily Y} {f g : F ⟶ F'} (h : f = g) (
 variable (S : Y ⥤ Type w)
 
 /-- The positions `(v, r)` of a family: a member `v` and a position `r ∈ S(x_v)` of it. -/
-abbrev Pos (F : IndexedFamily Y) : Type w := Σ v : F.Index, S.obj (F.member v)
+abbrev Pos (F : IndexedFamily.{u, t} Y) : Type (max t w) := Σ v : F.Index, S.obj (F.member v)
 
 /-- The bijection of positions of a morphism `(φ, g)` of families: `(v, r) ↦ (φ(v), S(g_v)(r))`. -/
 def posMap {F F' : IndexedFamily Y} (f : F ⟶ F') (x : F.Pos S) : F'.Pos S :=
@@ -132,18 +134,18 @@ theorem sigma_mk_map_eqToHom {F' : IndexedFamily Y} {a b : F'.Index} (e : a = b)
 
 /-! ## Unions of families -/
 
-variable {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
+variable {ι ι' : Type t} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 
 /-- **The union** of finitely many families, indexed by the pairs `(j, v)` of a family `j` and one
 of its members `v`. -/
-def union (G : ι → IndexedFamily Y) : IndexedFamily Y :=
+def union (G : ι → IndexedFamily.{u, t} Y) : IndexedFamily.{u, t} Y :=
   ⟨Σ j, (G j).Index, fun x => (G x.1).member x.2⟩
 
-variable {G : ι → IndexedFamily Y} {G' : ι' → IndexedFamily Y}
+variable {G : ι → IndexedFamily.{u, t} Y} {G' : ι' → IndexedFamily.{u, t} Y}
 
 variable (S) in
 /-- The positions of the `j`-th family among the positions of the union. -/
-def blockPos (G : ι → IndexedFamily Y) (j : ι) (y : (G j).Pos S) : (union G).Pos S :=
+def blockPos (G : ι → IndexedFamily.{u, t} Y) (j : ι) (y : (G j).Pos S) : (union G).Pos S :=
   ⟨⟨j, y.1⟩, y.2⟩
 
 theorem blockPos_injective (j : ι) : Function.Injective (blockPos S G j) := by
@@ -202,7 +204,7 @@ variable (S) in
 /-- **Marked pairs** of a family: a finite set of pairs of its positions, with a mark in `M` on
 every pair of positions. -/
 @[ext]
-structure MarkedPairs (M : Type w') (F : IndexedFamily Y) where
+structure MarkedPairs (M : Type w') (F : IndexedFamily.{u, t} Y) where
   /-- The pairs. -/
   pairs : Finset (Sym2 (F.Pos S))
   /-- The marks. -/
@@ -246,14 +248,15 @@ variable (S M) in
 /-- A property of marked pairs of families, kept by the morphisms of families. -/
 structure PairProperty where
   /-- The property. -/
-  holds : ∀ F : IndexedFamily Y, MarkedPairs S M F → Prop
-  holds_map {F F' : IndexedFamily Y} (f : F ⟶ F') (A : MarkedPairs S M F) :
+  holds : ∀ F : IndexedFamily.{u, t} Y, MarkedPairs S M F → Prop
+  holds_map {F F' : IndexedFamily.{u, t} Y} (f : F ⟶ F') (A : MarkedPairs S M F) :
     holds F' (A.map f) ↔ holds F A
 
 namespace PairProperty
 
 /-- The functor from the families to their marked pairs with a property. -/
-noncomputable def pairSets (P : PairProperty S M) : IndexedFamily Y ⥤ Type (max w w') where
+noncomputable def pairSets (P : PairProperty.{u, v, w, w', t} S M) :
+    IndexedFamily.{u, t} Y ⥤ Type (max t w w') where
   obj F := {A : MarkedPairs S M F // P.holds F A}
   map f := ↾fun A => ⟨A.1.map f, (P.holds_map f A.1).2 A.2⟩
   map_id _ := ConcreteCategory.hom_ext _ _ fun A => Subtype.ext (MarkedPairs.map_id A.1)
@@ -340,7 +343,7 @@ def PairProperty.connected (P : PairProperty S M) : PairProperty S M where
 variable (S) in
 /-- The union of sets of pairs of positions, one set for each family, as pairs of positions of
 the union. -/
-def unionPairs (G : ι → IndexedFamily Y) (N : ∀ j, Finset (Sym2 ((G j).Pos S))) :
+def unionPairs (G : ι → IndexedFamily.{u, t} Y) (N : ∀ j, Finset (Sym2 ((G j).Pos S))) :
     Finset (Sym2 ((union G).Pos S)) :=
   univ.biUnion fun j => (N j).image (Sym2.map (blockPos S G j))
 
@@ -373,7 +376,7 @@ variable (S) in
 open Classical in
 /-- The union of marks, one function for each family: the marks of the pairs of each family, and
 `0` on the pairs that join two families. -/
-noncomputable def unionMarks (G : ι → IndexedFamily Y) (c : ∀ j, Sym2 ((G j).Pos S) → M)
+noncomputable def unionMarks (G : ι → IndexedFamily.{u, t} Y) (c : ∀ j, Sym2 ((G j).Pos S) → M)
     (P : Sym2 ((union G).Pos S)) : M :=
   if h : ∃ j, ∃ Q : Sym2 ((G j).Pos S), Sym2.map (blockPos S G j) Q = P then
     c h.choose h.choose_spec.choose
@@ -401,8 +404,8 @@ theorem unionMarks_of_forall_ne (c : ∀ j, Sym2 ((G j).Pos S) → M) {P : Sym2 
 
 variable (S) in
 /-- The union of marked pairs, one for each family. -/
-noncomputable def unionMarkedPairs (G : ι → IndexedFamily Y) (A : ∀ j, MarkedPairs S M (G j)) :
-    MarkedPairs S M (union G) :=
+noncomputable def unionMarkedPairs (G : ι → IndexedFamily.{u, t} Y)
+    (A : ∀ j, MarkedPairs S M (G j)) : MarkedPairs S M (union G) :=
   ⟨unionPairs S G fun j => (A j).pairs, unionMarks S G fun j => (A j).marks⟩
 
 /-- **The union of morphisms** `h_j : G_j → G'_{e j}` along a bijection `e` of the indices. -/
@@ -474,33 +477,37 @@ end Marks
 
 namespace PairProperty
 
-variable {P : PairProperty S M} (Γ : P.Elements)
+variable {P : PairProperty.{u, v, w, w', t} S M} (Γ : P.Elements)
 
 /-- The number of components of an element. -/
 noncomputable abbrev numComponents : ℕ := Nat.card (Quot (Meets S Γ.obj Γ.val.1.pairs))
 
+/-- The numbers of the components of an element, in the universe of its indices. -/
+abbrev CompIndex : Type t := ULift.{t} (Fin (numComponents Γ))
+
 /-- The component of a member of an element, numbered. -/
-noncomputable def component (v : Γ.obj.Index) : Fin (numComponents Γ) :=
-  Finite.equivFin _ (Quot.mk _ v)
+noncomputable def component (v : Γ.obj.Index) : CompIndex Γ :=
+  ⟨Finite.equivFin _ (Quot.mk _ v)⟩
 
 theorem component_eq_iff {v w : Γ.obj.Index} :
     component Γ v = component Γ w ↔ Relation.EqvGen (Meets S Γ.obj Γ.val.1.pairs) v w :=
-  ⟨fun h => Quot.eqvGen_exact ((Finite.equivFin _).injective h),
-    fun h => congrArg (Finite.equivFin (Quot (Meets S Γ.obj Γ.val.1.pairs))) (Quot.eqvGen_sound h)⟩
+  ⟨fun h => Quot.eqvGen_exact ((Finite.equivFin _).injective (congrArg ULift.down h)),
+    fun h => congrArg (fun q => ULift.up (Finite.equivFin (Quot (Meets S Γ.obj Γ.val.1.pairs)) q))
+      (Quot.eqvGen_sound h)⟩
 
 theorem component_eq_of_mem {Q : Sym2 (Γ.obj.Pos S)} (hQ : Q ∈ Γ.val.1.pairs)
     {x y : Γ.obj.Pos S} (hx : x ∈ Q) (hy : y ∈ Q) : component Γ x.1 = component Γ y.1 :=
   (component_eq_iff Γ).2 (Relation.EqvGen.rel _ _ ⟨Q, hQ, x, hx, y, hy, rfl, rfl⟩)
 
 /-- The `j`-th component of an element: its members in the `j`-th class. -/
-noncomputable def compFamily (j : Fin (numComponents Γ)) : IndexedFamily Y :=
+noncomputable def compFamily (j : CompIndex Γ) : IndexedFamily Y :=
   ⟨{v // component Γ v = j}, fun v => Γ.obj.member v.1⟩
 
 /-- The positions of a component among those of the element. -/
-def compPos (j : Fin (numComponents Γ)) (y : (compFamily Γ j).Pos S) : Γ.obj.Pos S :=
+def compPos (j : CompIndex Γ) (y : (compFamily Γ j).Pos S) : Γ.obj.Pos S :=
   ⟨y.1.1, y.2⟩
 
-theorem compPos_injective (j : Fin (numComponents Γ)) : Function.Injective (compPos Γ j) := by
+theorem compPos_injective (j : CompIndex Γ) : Function.Injective (compPos Γ j) := by
   rintro ⟨v, r⟩ ⟨w, s⟩ h
   have h0 : v.1 = w.1 := congrArg Sigma.fst h
   obtain rfl : v = w := Subtype.ext h0
@@ -508,21 +515,21 @@ theorem compPos_injective (j : Fin (numComponents Γ)) : Function.Injective (com
   rw [h2]
 
 /-- The pairs of an element in its `j`-th component. -/
-noncomputable def compPairs (j : Fin (numComponents Γ)) : Finset (Sym2 ((compFamily Γ j).Pos S)) :=
+noncomputable def compPairs (j : CompIndex Γ) : Finset (Sym2 ((compFamily Γ j).Pos S)) :=
   Γ.val.1.pairs.preimage (Sym2.map (compPos Γ j))
     (Sym2.map.injective (compPos_injective Γ j)).injOn
 
 /-- The marked pairs of an element in its `j`-th component. -/
-noncomputable def compMarkedPairs (j : Fin (numComponents Γ)) :
+noncomputable def compMarkedPairs (j : CompIndex Γ) :
     MarkedPairs S M (compFamily Γ j) :=
   ⟨compPairs Γ j, fun Q => Γ.val.1.marks (Sym2.map (compPos Γ j) Q)⟩
 
-theorem mem_compPairs {j : Fin (numComponents Γ)} {Q : Sym2 ((compFamily Γ j).Pos S)} :
+theorem mem_compPairs {j : CompIndex Γ} {Q : Sym2 ((compFamily Γ j).Pos S)} :
     Q ∈ compPairs Γ j ↔ Sym2.map (compPos Γ j) Q ∈ Γ.val.1.pairs :=
   mem_preimage
 
 theorem exists_compPairs {Q : Sym2 (Γ.obj.Pos S)} (hQ : Q ∈ Γ.val.1.pairs)
-    {j : Fin (numComponents Γ)} {x : Γ.obj.Pos S} (hx : x ∈ Q) (hj : component Γ x.1 = j) :
+    {j : CompIndex Γ} {x : Γ.obj.Pos S} (hx : x ∈ Q) (hj : component Γ x.1 = j) :
     ∃ Q' ∈ compPairs Γ j, Sym2.map (compPos Γ j) Q' = Q := by
   obtain ⟨Q', hQ'⟩ := exists_sym2Map_eq (f := compPos Γ j) (P := Q) fun y hy =>
     ⟨⟨⟨y.1, (component_eq_of_mem Γ hQ hy hx).trans hj⟩, y.2⟩, rfl⟩
@@ -530,7 +537,7 @@ theorem exists_compPairs {Q : Sym2 (Γ.obj.Pos S)} (hQ : Q ∈ Γ.val.1.pairs)
   rw [mem_compPairs Γ, hQ']
   exact hQ
 
-theorem eqvGen_compPairs (j : Fin (numComponents Γ)) :
+theorem eqvGen_compPairs (j : CompIndex Γ) :
     ∀ a b, Relation.EqvGen (Meets S Γ.obj Γ.val.1.pairs) a b →
       ∀ (ha : component Γ a = j) (hb : component Γ b = j),
         Relation.EqvGen (Meets S (compFamily Γ j) (compPairs Γ j)) ⟨a, ha⟩ ⟨b, hb⟩ := by
@@ -550,25 +557,25 @@ theorem eqvGen_compPairs (j : Fin (numComponents Γ)) :
     have hb : component Γ b = j := ((component_eq_iff Γ).2 hab).symm.trans ha
     exact Relation.EqvGen.trans _ _ _ (ih₁ ha hb) (ih₂ hb hc)
 
-theorem famConnected_compPairs (j : Fin (numComponents Γ)) :
+theorem famConnected_compPairs (j : CompIndex Γ) :
     FamConnected S (compFamily Γ j) (compPairs Γ j) := by
   refine ⟨?_, fun v w => eqvGen_compPairs Γ j v.1 w.1
     ((component_eq_iff Γ).1 (v.2.trans w.2.symm)) v.2 w.2⟩
   obtain ⟨v, hv⟩ :=
-    Quot.exists_rep ((Finite.equivFin (Quot (Meets S Γ.obj Γ.val.1.pairs))).symm j)
+    Quot.exists_rep ((Finite.equivFin (Quot (Meets S Γ.obj Γ.val.1.pairs))).symm j.down)
   exact ⟨⟨v, by rw [component, hv, Equiv.apply_symm_apply]⟩⟩
 
 /-- The members of the union of the components are those of the element. -/
 noncomputable def componentsHom : union (compFamily Γ) ⟶ Γ.obj :=
   (⟨Equiv.sigmaFiberEquiv (component Γ), fun _ => 𝟙 _⟩ : IndexedFamily.Hom _ _)
 
-theorem posMap_componentsHom (j : Fin (numComponents Γ)) (y : (compFamily Γ j).Pos S) :
+theorem posMap_componentsHom (j : CompIndex Γ) (y : (compFamily Γ j).Pos S) :
     posMap S (componentsHom Γ) (blockPos S _ j y) = compPos Γ j y := by
   refine Sigma.ext rfl (heq_of_eq ?_)
   change S.map (𝟙 (Γ.obj.member y.1.1)) y.2 = y.2
   exact Functor.map_id_apply S _ _
 
-theorem map_posMap_componentsHom (j : Fin (numComponents Γ))
+theorem map_posMap_componentsHom (j : CompIndex Γ)
     (Q : Sym2 ((compFamily Γ j).Pos S)) :
     Sym2.map (posMap S (componentsHom Γ)) (Sym2.map (blockPos S _ j) Q) =
       Sym2.map (compPos Γ j) Q := by
@@ -583,34 +590,34 @@ variable [Zero M]
 
 /-- A property of marked pairs is *local* when its marks vanish off its pairs, and it holds of a
 union exactly when it holds of each part. -/
-structure PairProperty.IsLocal (P : PairProperty S M) : Prop where
-  marks_eq_zero {F : IndexedFamily Y} {A : MarkedPairs S M F} :
+structure PairProperty.IsLocal (P : PairProperty.{u, v, w, w', t} S M) : Prop where
+  marks_eq_zero {F : IndexedFamily.{u, t} Y} {A : MarkedPairs S M F} :
     P.holds F A → ∀ Q ∉ A.pairs, A.marks Q = 0
-  holds_union_iff {ι : Type} [Fintype ι] [DecidableEq ι] (G : ι → IndexedFamily Y)
+  holds_union_iff {ι : Type t} [Fintype ι] [DecidableEq ι] (G : ι → IndexedFamily.{u, t} Y)
     (A : ∀ j, MarkedPairs S M (G j)) :
     P.holds (union G) (unionMarkedPairs S G A) ↔ ∀ j, P.holds (G j) (A j)
 
 namespace PairProperty
 
-variable (P : PairProperty S M) (hP : P.IsLocal)
+variable (P : PairProperty.{u, v, w, w', t} S M) (hP : P.IsLocal)
 
 /-! ## The union functor -/
 
 section Union
 
 /-- The union of a family of connected elements, an element. -/
-noncomputable abbrev unionObj (Φ : IndexedFamily P.connected.Elements) : P.Elements :=
+noncomputable abbrev unionObj (Φ : IndexedFamily.{_, t} P.connected.Elements) : P.Elements :=
   Functor.elementsMk (pairSets P) (union fun j => (Φ.member j).obj)
     ⟨unionMarkedPairs S _ fun j => (Φ.member j).val.1,
       (hP.holds_union_iff _ _).2 fun j => (Φ.member j).val.2.1⟩
 
 /-- The union of a morphism of families of connected elements. -/
-abbrev unionHom {Φ Φ' : IndexedFamily P.connected.Elements} (g : Φ ⟶ Φ') :
+abbrev unionHom {Φ Φ' : IndexedFamily.{_, t} P.connected.Elements} (g : Φ ⟶ Φ') :
     (union fun j => (Φ.member j).obj) ⟶ union fun j => (Φ'.member j).obj :=
   unionMap g.perm fun j => (g.map j).hom
 
 /-- **The union functor** from the finite families of connected elements to the elements. -/
-noncomputable def unionFunctor : IndexedFamily P.connected.Elements ⥤ P.Elements where
+noncomputable def unionFunctor : IndexedFamily.{_, t} P.connected.Elements ⥤ P.Elements where
   obj := unionObj P hP
   map g := Functor.Elements.homMk (unionHom P g)
     (Subtype.ext (unionMarkedPairs_map _ _ fun j => (val_eq_map_of_hom (g.map j)).symm))
@@ -619,7 +626,7 @@ noncomputable def unionFunctor : IndexedFamily P.connected.Elements ⥤ P.Elemen
   map_comp _ _ := Functor.Elements.hom_ext (IndexedFamily.Hom.ext' (Equiv.ext fun _ => rfl)
     fun _ => (Category.comp_id _).symm)
 
-theorem unionFunctor_map_hom {Φ Φ' : IndexedFamily P.connected.Elements} (g : Φ ⟶ Φ') :
+theorem unionFunctor_map_hom {Φ Φ' : IndexedFamily.{_, t} P.connected.Elements} (g : Φ ⟶ Φ') :
     ((unionFunctor P hP).map g).hom = unionHom P g :=
   rfl
 
@@ -628,7 +635,7 @@ variable {P}
 omit [Zero M] in
 /-- Two morphisms into members of a family of connected elements with equal indices agree, up to
 the transport, when they agree as maps into the union. -/
-theorem eq_comp_eqToHom_of_union {Φ' : IndexedFamily P.connected.Elements}
+theorem eq_comp_eqToHom_of_union {Φ' : IndexedFamily.{_, t} P.connected.Elements}
     {Γ : P.connected.Elements} {j₁ j₂ : Φ'.Index} (e : j₁ = j₂) (a : Γ ⟶ Φ'.member j₁)
     (b : Γ ⟶ Φ'.member j₂)
     (hperm : ∀ v, (Sigma.mk j₁ (a.hom.perm v) : (union fun j => (Φ'.member j).obj).Index) =
@@ -657,7 +664,7 @@ instance faithful_unionFunctor : (unionFunctor P hP).Faithful where
 
 section Full
 
-variable {Φ Φ' : IndexedFamily P.connected.Elements}
+variable {Φ Φ' : IndexedFamily.{_, t} P.connected.Elements}
   (h : unionObj P hP Φ ⟶ unionObj P hP Φ')
 
 /-- The part of `Φ'` met by the `j`-th part of `Φ` under a morphism of unions. -/
@@ -878,7 +885,7 @@ theorem unionMarkedPairs_components_map :
         (Sym2.mem_map.2 ⟨z, hz, rfl⟩) (Sym2.mem_map.2 ⟨z₀, hz₀, rfl⟩))⟩
 
 include hP in
-theorem holds_compMarkedPairs (j : Fin (numComponents Γ)) :
+theorem holds_compMarkedPairs (j : CompIndex Γ) :
     P.holds (compFamily Γ j) (compMarkedPairs Γ j) := by
   have h1 : P.holds (union (compFamily Γ)) (unionMarkedPairs S _ (compMarkedPairs Γ)) := by
     rw [← P.holds_map (componentsHom Γ), unionMarkedPairs_components_map hP Γ]
@@ -886,8 +893,8 @@ theorem holds_compMarkedPairs (j : Fin (numComponents Γ)) :
   exact (hP.holds_union_iff _ _).1 h1 j
 
 /-- **The components of an element**: the family of the connected elements on its components. -/
-noncomputable abbrev components : IndexedFamily P.connected.Elements :=
-  ⟨Fin (numComponents Γ), fun j => Functor.elementsMk (pairSets P.connected) (compFamily Γ j)
+noncomputable abbrev components : IndexedFamily.{_, t} P.connected.Elements :=
+  ⟨CompIndex Γ, fun j => Functor.elementsMk (pairSets P.connected) (compFamily Γ j)
     ⟨compMarkedPairs Γ j, holds_compMarkedPairs hP Γ j, famConnected_compPairs Γ j⟩⟩
 
 end Components
