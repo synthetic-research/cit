@@ -276,6 +276,12 @@ theorem coefficientwise_one (F : PowerSeries A) : coefficientwise (1 : Module.En
   ext n
   simp
 
+/-- Two operators that commute commute coefficientwise on series. -/
+theorem coefficientwise_comm_of_commute {T T' : Module.End k A} (h : Commute T T')
+    (F : PowerSeries A) :
+    coefficientwise T (coefficientwise T' F) = coefficientwise T' (coefficientwise T F) := by
+  rw [← coefficientwise_mul, ← coefficientwise_mul, h.eq]
+
 variable (O : MultiplicityOperators k A Sym (Sym → k))
 
 /-- The expectations fix `1` when the contraction operators kill it and the projections keep it,

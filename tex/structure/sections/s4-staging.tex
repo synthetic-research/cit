@@ -149,7 +149,7 @@ $N_v$ of each $C_v$. Then
 % status: Lean Contraction.ContractionSystem.contract_prod, with
 % Contraction.ContractionSystem.prod, Contraction.ContractionSystem.prodOpt,
 % Contraction.ContractionSystem.sigmaPairs and
-% Contraction.ContractionSystem.sigmaUnmatchedEquiv, at main 14a91df5. There
+% Contraction.ContractionSystem.sigmaUnmatchedEquiv, at main 4310187b. There
 % the product is formed along a list of the indices, each once, bracketed to
 % the right, as the paragraph above allows, and closed by the unit, which the
 % right unit law removes (Contraction.ContractionSystem.transport_mul_one), so
@@ -552,13 +552,13 @@ Let $\sel$ be a selection of a contraction system that satisfies
 % Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map
 % over R_k induces on them, Contraction.ContractionSystem.markedMap, which
 % keeps weights and degrees when the map does,
-% Contraction.ContractionSystem.markedMap_keeps, at main 5a68ddc7; (1) for
+% Contraction.ContractionSystem.markedMap_keeps, at main 0f77330f; (1) for
 % families and executions, Contraction.ContractionSystem.fam and
 % Contraction.ContractionSystem.int, and in (2) the maps induced on them,
 % Contraction.ContractionSystem.famMap and
 % Contraction.ContractionSystem.intMap, which keep weights and degrees when
 % the map does, Contraction.ContractionSystem.famMap_keeps and
-% Contraction.ContractionSystem.intMap_keeps, at main 09bdbe6c; in (2), that
+% Contraction.ContractionSystem.intMap_keeps, at main 5a3218c1; in (2), that
 % the induced maps keep identities and composites,
 % Contraction.ContractionSystem.markedMap_id,
 % Contraction.ContractionSystem.markedMap_comp,
@@ -575,7 +575,7 @@ Let $\sel$ be a selection of a contraction system that satisfies
 % Contraction.ContractionSystem.intMapIso_hom_app_base; and (3),
 % Contraction.ContractionSystem.markedMap_isEquivalence,
 % Contraction.ContractionSystem.famMap_isEquivalence and
-% Contraction.ContractionSystem.intMap_isEquivalence, at main cf7aa4c8. There
+% Contraction.ContractionSystem.intMap_isEquivalence, at main 29fe0bae. There
 % identities and composites are kept as equalities of maps over R_k, two maps
 % being equal when their functors are equal and their bijections agree at
 % every object, Contraction.ContractionSystem.MapOver.ext_pos; an equivalence
@@ -690,7 +690,7 @@ a contraction system that satisfies \textup{(C1)}, \textup{(C2)} and
 % Contraction.ContractionSystem.unit_pos; (3)
 % Contraction.ContractionSystem.merge_assoc,
 % Contraction.ContractionSystem.merge_unit_left,
-% Contraction.ContractionSystem.merge_unit_right, at main 5a68ddc7. There the
+% Contraction.ContractionSystem.merge_unit_right, at main 0f77330f. There the
 % positions outside a matching form a subtype, so the equalities of residual
 % positions are the canonical bijections that fix every position; an
 % isomorphism of groupoids is a functor bijective on objects, full and
@@ -795,15 +795,16 @@ matching.
 % Contraction.ContractionSystem.map_unionCutIso_hom and
 % Contraction.ContractionSystem.unionCutIso_hom_app_g_heq; and
 % Contraction.ContractionSystem.nonempty_iso_union_iff_connected, at main
-% 09bdbe6c. There the positions outside a matching form a subtype, so the
+% 5a3218c1. There the positions outside a matching form a subtype, so the
 % bijections on residuals are those of the positions they restrict, and the
 % two composites of the naturality are equal as functors and give the same
 % positions; selections give marks to every pair of types, read only on the
 % complementary pairs; an equivalence of groupoids is a functor that is full,
 % faithful and essentially surjective; the isomorphism of Cut after Union with
-% the identity runs towards the identity, the inverse of the appendix's; and
-% the connectedness of an index set by a matching, that any two instances are
-% joined by a chain of pairs, includes nonemptiness
+% the identity runs towards the identity, the inverse of the appendix's; Cut's
+% family is indexed by the numbers of the components, from 0, not by the
+% components themselves; and the connectedness of an index set by a matching,
+% that any two instances are joined by a chain of pairs, includes nonemptiness
 
 \begin{proof}
 By Lemma~\ref{staging:lem:products}, the contraction of
@@ -1360,7 +1361,7 @@ that keeps weights and degrees.
 % Contraction.interactionWeight_collapse,
 % Contraction.interactionDegree_collapse; expansion keeps residuals up to
 % variants, Contraction.residual_expansionFunctor, and is a bijection on
-% classes, Contraction.SymmetricClass.expansionEquivOr; at main e8beedce; by
+% classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4; by
 % hand: the equivalence over Rc on isomorphisms (Lean compares the residuals
 % of objects), the composites isomorphic to the identities by renamings of
 % instances alone (Lean reads X_A on a skeletal presentation, so collapse

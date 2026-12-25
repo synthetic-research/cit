@@ -165,8 +165,17 @@ set.
   \end{leftdisplay}
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper; computed, (2) in the exact-conditions
-% check of Appendix app:checks
+% status: Lean: in every linear contraction system, with Req(L) the types with
+% a partner in L, Contraction.LinearContractionSystem.presented, so in stellar
+% resolution, Contraction.labelledSystem, whose partners are complementary
+% literals: (1)
+% Contraction.LinearContractionSystem.full_of_presented_subset, and (2)
+% Contraction.LinearContractionSystem.full_iff_presented_inter_subset, and
+% its first form, adding Req(L) to R changes no requirement on B of a
+% label in L,
+% Contraction.LinearContractionSystem.full_iff_union_presented_inter_eq,
+% at main 0ade002e; computed, (2) in the exact-conditions check of
+% Appendix app:checks
 
 Part~(1) holds because complementarity is symmetric: an edge
 $\{\ell, \ell'\}$ of $\Graph_B[L]$ has $\ell \in \Req(\{\ell'\}) \subseteq
@@ -273,20 +282,42 @@ $\cp_{B,R}$ commutes with $\Dfree_\tau$, also on the symbols of $B$, and
 with $\D_\Phi$ if every complementary pair in $\Phi$ is free or has its
 symbol outside $B$.
 \end{lemma}
-% status: partly Lean: on formal combinations of configurations, with D_n the
+% status: Lean: on formal combinations of configurations, with D_n the
 % operator Contraction.LinearContractionSystem.weighted and D_Phi its case
 % Contraction.LinearContractionSystem.selected, (1)
 % Contraction.LinearContractionSystem.weighted_comm and (2), for Q the set
 % R cap T_B, Contraction.LinearContractionSystem.project_weighted_comm; on the
 % configuration algebra through Contraction.commute_descend,
 % Contraction.LinearContractionSystem.weighted_equivariant and
-% Contraction.LinearContractionSystem.project_equivariant; and the closing
-% sentence through the fields of the operators
-% Contraction.LinearContractionSystem.classOperators, at main d26d58cd; (2) for
-% every set Q, Contraction.LinearContractionSystem.projectTypes_weighted_comm,
-% and on the configuration algebra,
+% Contraction.LinearContractionSystem.project_equivariant; and, through the
+% fields of the operators Contraction.LinearContractionSystem.classOperators,
+% the closing sentence for D^forced_B and D^free_tau with each other and for
+% cp_{B,R} with D^free_tau and with D^forced_{B'} for B' disjoint from B, at
+% main d26d58cd; (2) for every set Q,
+% Contraction.LinearContractionSystem.projectTypes_weighted_comm, and on the
+% configuration algebra,
 % Contraction.LinearContractionSystem.commute_algebraProjectTypes_classWeighted,
-% at main b0620e73; by hand: the series, coefficientwise, proof in the paper
+% at main d4dcb75d; (1) on the configuration algebra, and with it the first
+% half of the closing sentence, with D_B, D^forced_B and D^free_tau the
+% operators Contraction.LinearContractionSystem.classWeighted of the marks 1 on
+% the pairs on B, Contraction.LinearContractionSystem.forcedWeight and
+% Contraction.LinearContractionSystem.freeWeight,
+% Contraction.LinearContractionSystem.commute_classWeighted, at main 30e8bfc0;
+% on the series of the configuration algebra with infinitely many positions,
+% coefficientwise, (1)
+% Contraction.LinearContractionSystem.coefficientwise_classWeighted_comm, for
+% the same operators, and (2)
+% Contraction.LinearContractionSystem.coefficientwise_projectTypes_classWeighted_comm;
+% and the half of the closing sentence on cp_{B,R}, on the configuration
+% algebra with infinitely many positions and on its series, with cp_{B,R} =
+% cp_{R cap T_B} by
+% Contraction.LinearContractionSystem.classProject_eq_toAlgebraEnd,
+% Contraction.LinearContractionSystem.commute_classProject_selected,
+% Contraction.LinearContractionSystem.commute_classProject_freeWeight,
+% Contraction.LinearContractionSystem.coefficientwise_classProject_selected_comm
+% and
+% Contraction.LinearContractionSystem.coefficientwise_classProject_freeWeight_comm;
+% at main 5b2e3fa1
 
 Both parts are read pair by pair. By (C1), contracting a pair keeps the
 types of the other positions, so it does not change the marks of the
@@ -334,7 +365,7 @@ $\sel'$ be selections with marks in $\field$, and $L$ a set of types.
 % Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_eq_of_restriction_eq
 % and, under (R),
 % Contraction.LinearContractionSystem.restriction_eq_of_coefficientwise_eq; at
-% main b0620e73
+% main d4dcb75d
 
 The composite is forced by the operators: under (R), item~(3) for the set
 of all types makes $\sel \mapsto \E_\sel$ injective, so $\sel \cdot \sel'$
@@ -382,7 +413,7 @@ multiplicities $m$ and $m'$, and $\E_{0,R}$ is the identity.
 % Contraction.LinearContractionSystem.coefficientwise_algebraMultiplicityExpectation_comp
 % and
 % Contraction.LinearContractionSystem.coefficientwise_algebraMultiplicityExpectation_zero,
-% at main e1ebc594; on the configuration algebra,
+% at main ff654fc4; on the configuration algebra,
 % Contraction.LinearContractionSystem.classExpectation_mul_classExpectation
 % and Contraction.LinearContractionSystem.classExpectation_zero_empty, and for
 % multiplicities Contraction.MultiplicityOperators.multiplicityExpectation_add
@@ -446,17 +477,33 @@ multiplicities, and let $A$, $B$ and $A_1, \dots, A_n$ be sets of symbols.
   e^{\D_{A \cup B} + \Dfree_{A \cap B}} e^S$.
 \end{enumerate}
 \end{corollary}
-% status: partly Lean: for operators of multiplicities on a commutative
-% algebra whose expectations fix 1, in place of the configuration algebra, (1)
-% Contraction.MultiplicityOperators.execution_zero and
-% Contraction.MultiplicityOperators.execution_execution, (2)
+% status: Lean: on the class algebra with infinitely many positions over a
+% characteristic-zero field, on the series, (1)
+% Contraction.LinearContractionSystem.algebraMultiplicityExecution_zero and
+% Contraction.LinearContractionSystem.algebraMultiplicityExecution_comp, and
+% in stellar resolution, on the first component, (S, R)_m being (S_m, R) by
+% Definition def:multiplicity(4),
+% Contraction.labelledSystem_algebraMultiplicityExecution_comp, (2)
+% Contraction.LinearContractionSystem.foldl_algebraExecution and
+% Contraction.LinearContractionSystem.algebraExecution_comm, and (3)
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq,
+% for the operators of multiplicities
+% Contraction.LinearContractionSystem.algebraOperators,
+% at main ebffd393, by the laws for operators of multiplicities on a
+% commutative algebra whose expectations fix 1,
+% Contraction.MultiplicityOperators.execution_zero,
+% Contraction.MultiplicityOperators.execution_execution,
 % Contraction.MultiplicityOperators.execution_stages,
-% Contraction.MultiplicityOperators.foldl_execution and
-% Contraction.MultiplicityOperators.execution_comm, and (3)
-% Contraction.MultiplicityOperators.execution_execution_indicator, at main
-% d26d58cd; by hand: the configuration algebra as such an algebra, and stellar
-% resolution in (1), proof in the paper; computed, (2) for two and three
-% stages on the series of programmes, checks M3 and M4 of Appendix app:checks
+% Contraction.MultiplicityOperators.foldl_execution,
+% Contraction.MultiplicityOperators.execution_comm and
+% Contraction.MultiplicityOperators.execution_execution_indicator,
+% at main d26d58cd; (3) also with the contraction operator of the class
+% algebra in the exponent,
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq_classContraction,
+% since D_B = D^forced_B + D^free_{1_B} there,
+% Contraction.LinearContractionSystem.algebraOperators_operator_indicator,
+% at main e8d7fe45; computed, (2) for two and three stages on the series of
+% programmes, checks M3 and M4 of Appendix app:checks
 
 Taking logarithms turns the theorem into~(1), induction on the number of
 stages gives~(2), and~(3) reads off the multiplicity $1_A + 1_B$, which is
@@ -579,16 +626,16 @@ contraction system''), so there every ``only then'' holds.
 % Contraction.listSystem_exists_stagingEquiv,
 % Contraction.listSystem_stagingComposite_eq_iff and
 % Contraction.listSystem_coefficientwise_algebraExpectation_tower_iff, at main
-% e1ebc594, since it satisfies (R), Contraction.listSystem_realised, at main
+% ff654fc4, since it satisfies (R), Contraction.listSystem_realised, at main
 % d7d539f7; the closing sentence: stellar resolution, the system of
 % Proposition prop:contraction-stellar(1), satisfies (R),
-% Contraction.labelledSystem_realised, at main c613a79b, and every "only
+% Contraction.labelledSystem_realised, at main 3564332f, and every "only
 % then" holds there,
 % Contraction.labelledSystem_coefficientwise_algebraMultiplicityExpectation_eq_iff,
 % Contraction.labelledSystem_exists_stagingEquiv,
 % Contraction.labelledSystem_stagingComposite_eq_iff and
 % Contraction.labelledSystem_coefficientwise_algebraExpectation_tower_iff, at
-% main f7d49768; on the configuration algebra, (1) without the monoid
+% main 3564332f; on the configuration algebra, (1) without the monoid
 % isomorphism,
 % Contraction.LinearContractionSystem.classMultiplicityExpectation_eq_of and,
 % under (R),
@@ -642,7 +689,7 @@ under (R), only then.
 % Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_of,
 % and, under (R), only then,
 % Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_iff,
-% at main b0620e73
+% at main d4dcb75d
 
 These are the conditions of \compI's Theorem ``The staging theorem'',
 which proves the groupoid form (Appendix~\ref{composition:app-changing}).
@@ -680,7 +727,15 @@ over the matchings $M$ of $C$ whose pairs lie on $|m|$, and over those
 $M'$ among them that contain every position of $C$ required on $|m|$. In
 stellar resolution $\ctr{C}{M}$ is $\zs$ unless $M$ is solvable.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: Lean: on the class algebra over a characteristic-zero field, with
+% the selection Contraction.LinearContractionSystem.multiplicitySelection, its
+% marks Contraction.LinearContractionSystem.multiplicitySelection_marks and
+% c_m(M), Contraction.LinearContractionSystem.matchingFactor, the exponential
+% Contraction.LinearContractionSystem.locExp_classWeighted_multiplicitySelection_single
+% and the expectation
+% Contraction.LinearContractionSystem.algebraMultiplicityExpectation_single;
+% in stellar resolution, Contraction.labelledSystem_contract_eq_zero;
+% at main 3eb4e7d8
 
 By Definition~\ref{def:multiplicity}(4), $\E_{m,R}$ is the expectation of
 the selection $\sel_R(m, |m|)$, whose marks are $m_f$ on a free
@@ -707,8 +762,28 @@ set of symbols contains $f$. With two stages, on $A$ and then on $B$, the factor
 $c_m(\Gamma)$ is $2^{k(\Gamma)}$, where $k(\Gamma)$ is the number of free
 links of $\Gamma$ on $A \cap B$.
 \end{corollary}
-% status: by hand, proof in the paper; computed, checks M1 to M4 of
-% Appendix app:checks, for programmes with trivial groups
+% status: partly Lean: on the class algebra with infinitely many positions
+% over a characteristic-zero field, for a groupoid over R_k with finite
+% hom-sets, through Theorem thm:contraction-correspondence for the selection
+% Contraction.LinearContractionSystem.multiplicitySelection in place of
+% Lemma lem:valuation(3) and (5),
+% Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraMultiplicityExpectation,
+% over the connected interactions on |m| complete for R,
+% Contraction.LinearContractionSystem.GroupoidOver.isInteraction_multiplicitySelection_iff,
+% with the weights c_m(Gamma) w(Gamma),
+% Contraction.LinearContractionSystem.GroupoidOver.connectedValued_multiplicitySelection_weight;
+% the stages,
+% Contraction.LinearContractionSystem.GroupoidOver.foldl_algebraExecution_series;
+% with two stages, c_m(Gamma) = 2^{k(Gamma)},
+% Contraction.LinearContractionSystem.GroupoidOver.connectedValued_indicator_add_weight;
+% in stellar resolution,
+% Contraction.labelledSystem_seriesLog_coefficientwise_algebraMultiplicityExpectation
+% and Contraction.labelledSystem_foldl_algebraExecution_series;
+% at main 3eb4e7d8; by hand: a programme as a groupoid over R_k of stellar
+% resolution, and that the classes with nonzero value are those of
+% Int_{|m|,R}(X), with val(Gamma) the class of the residual, as in Theorem
+% thm:contraction-correspondence, proof in the paper; computed, checks M1 to
+% M4 of Appendix app:checks, for programmes with trivial groups
 
 \begin{proof}
 By Definition~\ref{def:multiplicity}(4), $\E_{m,R} = \E_{(m,R)}$ for the
@@ -797,15 +872,15 @@ realised.
 % prop:contraction-stellar(2)), both "only then",
 % Contraction.listSystem_coefficientwise_algebraExpectation_eq_self_iff and
 % Contraction.listSystem_coefficientwise_algebraExpectation_module_law_iff,
-% at main e1ebc594, and the closing sentence, Contraction.listSystem_axioms,
+% at main ff654fc4, and the closing sentence, Contraction.listSystem_axioms,
 % at main d7d539f7; the closing sentence for stellar resolution, the system
 % of Proposition prop:contraction-stellar(1),
-% Contraction.labelledSystem_axioms, at main c613a79b, with both "only
+% Contraction.labelledSystem_axioms, at main 3564332f, with both "only
 % then",
 % Contraction.labelledSystem_coefficientwise_algebraExpectation_eq_self_iff
 % and
 % Contraction.labelledSystem_coefficientwise_algebraExpectation_module_law_iff,
-% at main f7d49768; on the configuration algebra, (1)
+% at main 3564332f; on the configuration algebra, (1)
 % Contraction.LinearContractionSystem.classExpectation_mem_image,
 % Contraction.LinearContractionSystem.classExpectation_eq_self_of_covering
 % and, under (R),
@@ -959,14 +1034,14 @@ for the types and the occurrences for the positions.
 % and Contraction.LinearContractionSystem.algebraExecution_add_iff; and, for
 % stellar resolution without labels (Proposition prop:contraction-stellar(2)),
 % (3) Contraction.listSystem_algebraExecution_algebraExecution_iff and
-% Contraction.listSystem_algebraExecution_add_iff, at main 1ba1e9f2; the
+% Contraction.listSystem_algebraExecution_add_iff, at main ff654fc4; the
 % closing sentence: stellar resolution, the system of Proposition
 % prop:contraction-stellar(1), satisfies the axioms and conditions,
-% Contraction.labelledSystem_axioms, at main c613a79b, with the labels for
+% Contraction.labelledSystem_axioms, at main 3564332f, with the labels for
 % the types and the occurrences for the positions, no position on B being no
 % occurrence on B, Contraction.labelledSystem_noPositionOn_iff, and (3) holds
 % there, Contraction.labelledSystem_algebraExecution_algebraExecution_iff and
-% Contraction.labelledSystem_algebraExecution_add_iff, at main f7d49768;
+% Contraction.labelledSystem_algebraExecution_add_iff, at main 3564332f;
 % computed, the exact-conditions check of Appendix app:checks
 
 The proof is the algebraic route, in one line:
@@ -1006,12 +1081,12 @@ In stellar resolution, fix $R$, and let $S, T \in z\series{\Lam}$.
 % Contraction.LinearContractionSystem.algebraExecution_empty,
 % Contraction.LinearContractionSystem.algebraExecution_add_of_noPositionOn and
 % Contraction.LinearContractionSystem.algebraExecution_union_add, at main
-% 1ba1e9f2; and so (1) and (2) in stellar resolution, the system of
+% ff654fc4; and so (1) and (2) in stellar resolution, the system of
 % Proposition prop:contraction-stellar(1), where no position on A is no
 % occurrence on A, Contraction.labelledSystem_noPositionOn_iff,
 % Contraction.labelledSystem_algebraExecution_empty,
 % Contraction.labelledSystem_algebraExecution_add_of_noOccurrenceOn and
-% Contraction.labelledSystem_algebraExecution_union_add, at main f7d49768
+% Contraction.labelledSystem_algebraExecution_union_add, at main 3564332f
 
 In~(2) the sets $A$ and $B$ need not be disjoint: no label of $S$ or of $T$
 is a literal on $A \cap B$, so the graph on $A \cap B$ has no edge, and
@@ -1232,9 +1307,38 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 % status: partly Lean: for weighted plain programmes under completeness with
 % the labels forgotten and no literal of Y on A,
 % Contraction.Family.weightedExecution_staged_sum and
-% Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the
-% rest, proof in the paper; computed, checks C2 and L5 of Appendix
-% app:checks
+% Contraction.Family.weightedExecution_staged, at main 5614c167; on the
+% series of the class algebra with infinitely many positions over a
+% characteristic-zero field, the identity of the proof, for S and T in
+% z Lambda_L[[z]], T with no position on A, and two requirement sets under
+% (a) and (b) of Corollary cor:two-requirements,
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements,
+% at main 03078634; for programmes over R_k of a linear contraction system
+% that satisfies (C1) to (C4), on the class algebra with infinitely many
+% positions over a characteristic-zero field, finite in each degree, with
+% their requirements and the representation invariant, under (P1) and (P2),
+% the theorem for the algebraic programmes (mu(X), Req(X)) and
+% (mu(Y), Req(Y)), each execution Z_C read as log E_{C,Req(Z)}[e^{mu(Z)}],
+% Contraction.LinearContractionSystem.Programme.algebraExecution_algebraExecution_sum,
+% with the programmes Contraction.LinearContractionSystem.Programme, (P1) and
+% (P2) Contraction.LinearContractionSystem.Programme.Private, the sum
+% Contraction.LinearContractionSystem.Programme.sum, its requirement and
+% mu(X + Y) = mu(X) + mu(Y),
+% Contraction.LinearContractionSystem.GroupoidOver.series_sum, (a) and (b)
+% from (P1), (P2) and the representation invariant,
+% Contraction.LinearContractionSystem.twoRequirements_union_of_privacy and
+% Contraction.LinearContractionSystem.covering_union_of_disjoint, and no
+% position on A from (P1),
+% Contraction.LinearContractionSystem.GroupoidOver.series_mem_seriesIn_typedAlgebra,
+% at main 0ade002e; by hand: a programme read as a programme over R_k of
+% stellar resolution; the executions X_A, (X_A + Y)_B and (X + Y)_{A cup B} as
+% programmes, X_A finite in each degree, each with the requirement of the
+% programme it executes, which gives the requirement clause; and the series of
+% each as the execution of the series, by Theorem thm:correspondence:
+% mu(X_A) = log E_{A,Req(X)}[e^{mu(X)}], mu((X_A + Y)_B) =
+% log E_{B,R}[e^{mu(X_A + Y)}] and mu((X + Y)_{A cup B}) =
+% log E_{A cup B,R}[e^{mu(X + Y)}], with R = Req(X) cup Req(Y),
+% proof in the paper; computed, checks C2 and L5 of Appendix app:checks
 
 \begin{proof}
 Let $R := \Req(X) \cup \Req(Y)$, the requirement of $X + Y$ and of

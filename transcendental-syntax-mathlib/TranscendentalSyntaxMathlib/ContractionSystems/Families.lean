@@ -234,15 +234,14 @@ universe y y'
 
 variable {Y : GroupoidOver.{u, v, w, w', y, y'} K} (F : MapOver X Y)
 
-/-- The family `(G x_v)_v`. -/
-abbrev famMapObj (A : Family X) : Family Y where
-  Index := A.Index
-  member v := F.functor.obj (A.member v)
-
 /-- The functor of `Fam(G, a)`, `(x_v)_v ↦ (G x_v)_v` and `(φ, g) ↦ (φ, (G g_v)_v)`: the shared
 core's families of images under `G`. -/
 abbrev famMapFunctor : Family X ⥤ Family Y :=
   IndexedFamily.mapFunctor F.functor
+
+/-- The family `(G x_v)_v`, the image of `(x_v)_v` under the functor of `Fam(G, a)`. -/
+abbrev famMapObj (A : Family X) : Family Y :=
+  (famMapFunctor F).obj A
 
 /-- The bijection `(v, r) ↦ (v, a_{x_v}(r))` of positions. -/
 def famPosEquiv (A : Family X) : A.Pos ≃ (famMapObj F A).Pos :=

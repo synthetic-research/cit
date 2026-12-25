@@ -43,8 +43,9 @@ Core declarations used: `Sign`, `Item`, `Literal`, `Term`. Package declarations 
 `Formula.tests`, `Formula.points`, `Interpretation`, `posSigns`, `sideGenerators`,
 `leafGenerators`, `tightInterpretations`, `uniformPoints`, `swap_image_singleton`,
 `tests_leaf_neg`, `points_leaf_pos` (from `InterfacePolars`, `BlockTests` and `Interpretations`);
-`pairWire`, `linkingSeries`, `liesOn_iff`, `polarOn_eq`, `linkSeries_eq_linkingSeries`,
-`leafInterpretation`, `points_leafInterpretation`, `tests_leafInterpretation` (from
+`pairWire`, `linkingSeries`, `uniformPoints_liesOn_iff`, `uniformPoints_polarOn_eq`,
+`linkSeries_eq_linkingSeries`, `leafInterpretation`, `points_leafInterpretation`,
+`tests_leafInterpretation` (from
 `OneSetModel`); `UniformPoints.Interpretation.seqTests`, `UniformPoints.Interpretation.seqPoints`,
 `UniformPoints.liesOn_linkSeries` (from `UniformPoints/Formulas.lean`);
 `UniformPoints.AcceptsSums`, `UniformPoints.Interpretation.Snake`,
@@ -95,7 +96,8 @@ theorem seqTests_leafInterpretation (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signed
 the generators. -/
 theorem seqPoints_leafInterpretation (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a}))
     (Γ : List (Formula Sym)) : (leafInterpretation q s V hV).seqPoints Γ = points q s V Γ := by
-  rw [UniformPoints.Interpretation.seqPoints, seqTests_leafInterpretation, polarOn_eq]
+  rw [UniformPoints.Interpretation.seqPoints, seqTests_leafInterpretation,
+    uniformPoints_polarOn_eq]
   rfl
 
 end Sequent
@@ -217,7 +219,8 @@ theorem linkingSeries_mem_uniformPoints {mix : Bool} (hq : mix = true → Unifor
     (hF : F.DistinctLeaves) {L : Finset (Sym × Sym)} (hL : ProofLinking atom s mix [F] L) :
     linkingSeries L ∈ uniformPoints q o atom s C F := by
   rw [← linkSeries_eq_linkingSeries]
-  refine ⟨liesOn_iff.1 (UniformPoints.liesOn_linkSeries fun p hp => ?_), fun I hI => ?_⟩
+  refine ⟨uniformPoints_liesOn_iff.1 (UniformPoints.liesOn_linkSeries fun p hp => ?_),
+    fun I hI => ?_⟩
   · obtain ⟨h1, h2, h3, h4, -⟩ := hL.mem_leaves p hp
     simp only [Sequent.leaves_cons, Sequent.leaves_nil, Finset.union_empty] at h1 h2
     exact ⟨h1, h2, h3, h4⟩
