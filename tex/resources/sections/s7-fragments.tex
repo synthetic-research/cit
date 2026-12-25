@@ -836,8 +836,14 @@ rounds, for each given $k$.
 % exactly when H_d for d = d_10(P),
 % Contraction.Matchings.DisjointStepCycles.satisfiesH_iff, with
 % Contraction.Matchings.disjointCyclesBound and
-% Contraction.Matchings.cycleHeight, at main 30b9fdea; in row 14, (H)
-% exactly when H_h,
+% Contraction.Matchings.cycleHeight, at main 30b9fdea, and a decision, from
+% the clauses and a list of the indices of P, of whether P lies in row 10
+% and, if it does, whether it satisfies (H), with D_P and d_10(P) computed,
+% Contraction.Matchings.disjointCyclesDecisionOn_eq_some_iff,
+% Contraction.Matchings.disjointCyclesDecisionOn_eq_none_iff,
+% Contraction.Matchings.cycleHeightOf_eq and
+% Contraction.Matchings.disjointCyclesBoundOf_eq at main 39626963; in
+% row 14, (H) exactly when H_h,
 % Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a
 % decision, from the clauses and a list of the indices of P, of whether P
 % lies in row 14 and, if it does, whether it satisfies (H),
@@ -851,9 +857,8 @@ rounds, for each given $k$.
 % 25dba150, and a decision, from the clauses and a list of the indices of
 % P, of whether P lies in row 15 and, if it does, whether it satisfies (H),
 % Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand:
-% the costs of all the rows, the decisions of whether P lies in row 10 and,
-% if it does, whether it satisfies (H), the other rows, and the decisions
-% of whether P lies in the other rows or is stable after k rounds; computed,
+% the costs of all the rows, the other rows, and the decisions of whether
+% P lies in the other rows or is stable after k rounds; computed,
 % Appendix \ref{app:checks}:
 % check_flat_H.py, check_unary_H.py, check_multi_unary_H.py,
 % check_flat_branching_H.py, check_linear_address_H.py,
