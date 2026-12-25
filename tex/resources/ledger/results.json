@@ -4732,42 +4732,42 @@
     {
      "file": "sections/app-proofs-fragments.tex",
      "line": 1826,
-     "end_line": 1903
+     "end_line": 1908
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 1909,
-     "end_line": 1990
+     "line": 1914,
+     "end_line": 1995
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2035,
-     "end_line": 2083
+     "line": 2040,
+     "end_line": 2088
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2089,
-     "end_line": 2170
+     "line": 2094,
+     "end_line": 2175
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2198,
-     "end_line": 2239
+     "line": 2203,
+     "end_line": 2244
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2241,
-     "end_line": 2257
+     "line": 2246,
+     "end_line": 2262
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2589,
-     "end_line": 2627
+     "line": 2594,
+     "end_line": 2632
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5738,
-     "end_line": 5772
+     "line": 5743,
+     "end_line": 5777
     }
    ],
    "cites": [
@@ -4809,7 +4809,7 @@
     "frag:prop-ring-heights"
    ],
    "fingerprint": "000c7b4ff8c3a5ae",
-   "proof_fingerprint": "e434fe00f48f0482",
+   "proof_fingerprint": "86726dc8f4367c19",
    "statement": "Let $P$ be a finite programme over the infinite set of symbols of\n\\compIII, whatever its weights, and $R$ a set of symbols such that $P$\nlies in one of the fragments of Table~\\ref{frag:tab-fragments}. Then $P$\nsatisfies \\textup{(H)} on $R$ exactly when it satisfies $\\Hd{d}$ for the\n$d$ of its row, and whether it does is decided within the cost of its row,\nmeasured in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$ to $21$ is decidable, and so is whether it is stable after $k$\nrounds, for each given $k$.",
    "checks": []
   },
@@ -4914,8 +4914,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2263,
-     "end_line": 2330
+     "line": 2268,
+     "end_line": 2335
     }
    ],
    "cites": [
@@ -4948,8 +4948,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2332,
-     "end_line": 2347
+     "line": 2337,
+     "end_line": 2352
     }
    ],
    "cites": [
@@ -4980,8 +4980,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2418,
-     "end_line": 2518
+     "line": 2423,
+     "end_line": 2523
     }
    ],
    "cites": [
@@ -5019,8 +5019,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2520,
-     "end_line": 2587
+     "line": 2525,
+     "end_line": 2592
     }
    ],
    "cites": [],
@@ -5049,8 +5049,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2666,
-     "end_line": 2750
+     "line": 2671,
+     "end_line": 2755
     }
    ],
    "cites": [
@@ -5100,8 +5100,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2752,
-     "end_line": 2801
+     "line": 2757,
+     "end_line": 2806
     }
    ],
    "cites": [
@@ -5135,8 +5135,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2803,
-     "end_line": 2821
+     "line": 2808,
+     "end_line": 2826
     }
    ],
    "cites": [
@@ -5171,8 +5171,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2823,
-     "end_line": 2877
+     "line": 2828,
+     "end_line": 2882
     }
    ],
    "cites": [
@@ -5206,8 +5206,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2879,
-     "end_line": 2912
+     "line": 2884,
+     "end_line": 2917
     }
    ],
    "cites": [
@@ -5243,8 +5243,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2914,
-     "end_line": 2968
+     "line": 2919,
+     "end_line": 2973
     }
    ],
    "cites": [
@@ -5503,8 +5503,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2970,
-     "end_line": 3044
+     "line": 2975,
+     "end_line": 3049
     }
    ],
    "cites": [
@@ -5539,8 +5539,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3071,
-     "end_line": 3109
+     "line": 3076,
+     "end_line": 3114
     }
    ],
    "cites": [
@@ -5571,8 +5571,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3114,
-     "end_line": 3227
+     "line": 3119,
+     "end_line": 3232
     }
    ],
    "cites": [
@@ -5608,13 +5608,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3229,
-     "end_line": 3245
+     "line": 3234,
+     "end_line": 3250
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3247,
-     "end_line": 3273
+     "line": 3252,
+     "end_line": 3278
     }
    ],
    "cites": [
@@ -5655,8 +5655,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3275,
-     "end_line": 3534
+     "line": 3280,
+     "end_line": 3539
     }
    ],
    "cites": [
@@ -5709,8 +5709,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3536,
-     "end_line": 3563
+     "line": 3541,
+     "end_line": 3568
     }
    ],
    "cites": [
@@ -5749,8 +5749,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3565,
-     "end_line": 3616
+     "line": 3570,
+     "end_line": 3621
     }
    ],
    "cites": [
@@ -5782,8 +5782,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3618,
-     "end_line": 3787
+     "line": 3623,
+     "end_line": 3792
     }
    ],
    "cites": [
@@ -5815,8 +5815,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3789,
-     "end_line": 3818
+     "line": 3794,
+     "end_line": 3823
     }
    ],
    "cites": [
@@ -5848,8 +5848,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3820,
-     "end_line": 3988
+     "line": 3825,
+     "end_line": 3993
     }
    ],
    "cites": [
@@ -5891,8 +5891,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 3990,
-     "end_line": 4008
+     "line": 3995,
+     "end_line": 4013
     }
    ],
    "cites": [
@@ -5928,8 +5928,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4010,
-     "end_line": 4024
+     "line": 4015,
+     "end_line": 4029
     }
    ],
    "cites": [
@@ -5964,8 +5964,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4026,
-     "end_line": 4050
+     "line": 4031,
+     "end_line": 4055
     }
    ],
    "cites": [
@@ -5997,8 +5997,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4052,
-     "end_line": 4084
+     "line": 4057,
+     "end_line": 4089
     }
    ],
    "cites": [
@@ -6037,8 +6037,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4147,
-     "end_line": 4192
+     "line": 4152,
+     "end_line": 4197
     }
    ],
    "cites": [
@@ -6082,8 +6082,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4194,
-     "end_line": 4211
+     "line": 4199,
+     "end_line": 4216
     }
    ],
    "cites": [
@@ -6121,8 +6121,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4213,
-     "end_line": 4289
+     "line": 4218,
+     "end_line": 4294
     }
    ],
    "cites": [
@@ -6160,8 +6160,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4291,
-     "end_line": 4310
+     "line": 4296,
+     "end_line": 4315
     }
    ],
    "cites": [
@@ -6194,8 +6194,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4312,
-     "end_line": 4331
+     "line": 4317,
+     "end_line": 4336
     }
    ],
    "cites": [
@@ -6232,8 +6232,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4333,
-     "end_line": 4401
+     "line": 4338,
+     "end_line": 4406
     }
    ],
    "cites": [
@@ -6271,8 +6271,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4403,
-     "end_line": 4481
+     "line": 4408,
+     "end_line": 4486
     }
    ],
    "cites": [
@@ -6308,8 +6308,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4483,
-     "end_line": 4527
+     "line": 4488,
+     "end_line": 4532
     }
    ],
    "cites": [
@@ -6343,8 +6343,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4529,
-     "end_line": 4548
+     "line": 4534,
+     "end_line": 4553
     }
    ],
    "cites": [],
@@ -6376,8 +6376,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4550,
-     "end_line": 4754
+     "line": 4555,
+     "end_line": 4759
     }
    ],
    "cites": [
@@ -6413,8 +6413,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4756,
-     "end_line": 4856
+     "line": 4761,
+     "end_line": 4861
     }
    ],
    "cites": [
@@ -6450,8 +6450,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4858,
-     "end_line": 4883
+     "line": 4863,
+     "end_line": 4888
     }
    ],
    "cites": [
@@ -6485,8 +6485,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4885,
-     "end_line": 4945
+     "line": 4890,
+     "end_line": 4950
     }
    ],
    "cites": [
@@ -6521,8 +6521,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4947,
-     "end_line": 4977
+     "line": 4952,
+     "end_line": 4982
     }
    ],
    "cites": [
@@ -6557,8 +6557,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4979,
-     "end_line": 5002
+     "line": 4984,
+     "end_line": 5007
     }
    ],
    "cites": [
@@ -6592,8 +6592,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5004,
-     "end_line": 5030
+     "line": 5009,
+     "end_line": 5035
     }
    ],
    "cites": [
@@ -6680,8 +6680,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5107,
-     "end_line": 5163
+     "line": 5112,
+     "end_line": 5168
     }
    ],
    "cites": [
@@ -6717,8 +6717,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5165,
-     "end_line": 5178
+     "line": 5170,
+     "end_line": 5183
     }
    ],
    "cites": [],
@@ -6751,8 +6751,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5180,
-     "end_line": 5230
+     "line": 5185,
+     "end_line": 5235
     }
    ],
    "cites": [
@@ -6786,8 +6786,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5232,
-     "end_line": 5324
+     "line": 5237,
+     "end_line": 5329
     }
    ],
    "cites": [
@@ -6821,8 +6821,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5501,
-     "end_line": 5565
+     "line": 5506,
+     "end_line": 5570
     }
    ],
    "cites": [
@@ -6863,8 +6863,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5567,
-     "end_line": 5579
+     "line": 5572,
+     "end_line": 5584
     }
    ],
    "cites": [
@@ -6897,8 +6897,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5581,
-     "end_line": 5603
+     "line": 5586,
+     "end_line": 5608
     }
    ],
    "cites": [
@@ -6932,8 +6932,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5605,
-     "end_line": 5663
+     "line": 5610,
+     "end_line": 5668
     }
    ],
    "cites": [
@@ -6970,8 +6970,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5665,
-     "end_line": 5736
+     "line": 5670,
+     "end_line": 5741
     }
    ],
    "cites": [
@@ -7005,23 +7005,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5778,
-     "end_line": 5813
+     "line": 5783,
+     "end_line": 5818
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5815,
-     "end_line": 5834
+     "line": 5820,
+     "end_line": 5839
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5836,
-     "end_line": 5874
+     "line": 5841,
+     "end_line": 5879
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5876,
-     "end_line": 5904
+     "line": 5881,
+     "end_line": 5909
     }
    ],
    "cites": [
@@ -9314,8 +9314,8 @@
    "title": "Rounds as stacks",
    "label": "frag:lem-stack-rounds",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 2003,
-   "end_line": 2006,
+   "line": 2008,
+   "end_line": 2011,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9324,8 +9324,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2009,
-     "end_line": 2025
+     "line": 2014,
+     "end_line": 2030
     }
    ],
    "cites": [],
@@ -9347,8 +9347,8 @@
    "title": "Heights along words",
    "label": "frag:lem-word-heights",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 2637,
-   "end_line": 2645,
+   "line": 2642,
+   "end_line": 2650,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9357,8 +9357,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 2648,
-     "end_line": 2664
+     "line": 2653,
+     "end_line": 2669
     }
    ],
    "cites": [
@@ -9386,8 +9386,8 @@
    "title": "Lineage",
    "label": "frag:lem-lineage",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 4086,
-   "end_line": 4105,
+   "line": 4091,
+   "end_line": 4110,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9396,13 +9396,13 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 4108,
-     "end_line": 4145
+     "line": 4113,
+     "end_line": 4150
     },
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5032,
-     "end_line": 5105
+     "line": 5037,
+     "end_line": 5110
     }
    ],
    "cites": [
@@ -9437,8 +9437,8 @@
    "title": "Greedy records",
    "label": "frag:lem-greedy-records",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 5347,
-   "end_line": 5353,
+   "line": 5352,
+   "end_line": 5358,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9447,8 +9447,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5356,
-     "end_line": 5370
+     "line": 5361,
+     "end_line": 5375
     }
    ],
    "cites": [
@@ -9471,8 +9471,8 @@
    "title": "Monotone runs",
    "label": "frag:lem-monotone-runs",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 5372,
-   "end_line": 5377,
+   "line": 5377,
+   "end_line": 5382,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9481,8 +9481,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5380,
-     "end_line": 5397
+     "line": 5385,
+     "end_line": 5402
     }
    ],
    "cites": [
@@ -9503,8 +9503,8 @@
    "title": "Bounded walks",
    "label": "frag:lem-bounded-walks",
    "file": "sections/app-proofs-fragments.tex",
-   "line": 5399,
-   "end_line": 5403,
+   "line": 5404,
+   "end_line": 5408,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "by hand",
@@ -9513,8 +9513,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
-     "line": 5406,
-     "end_line": 5499
+     "line": 5411,
+     "end_line": 5504
     }
    ],
    "cites": [
