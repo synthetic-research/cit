@@ -496,11 +496,17 @@ $\rk v \ge 2^D$. The least rank of a finite flat point with the ground
 relation of a composite is therefore bounded by no function of the ranks of
 its operands.
 \end{proposition}
-% status: partly Lean: composition_amplification and output_rank_minimal
-% (the ground relation of the composite and the lower bound, with
-% occurrences of variables counted and with no supply of new symbols; the
-% ranks 3 and 1 as upper bounds), at main 603d9447; by hand: proof in the
-% paper
+% status: partly Lean: ResourceScanner.Split.split_composite,
+% ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks (the
+% composite of the operands of ranks 3 and 1 is E_fine, with e' a new
+% symbol), ResourceScanner.fineFlow_rank (E_fine has rank 2^D),
+% ResourceScanner.Split.composition_amplification and
+% ResourceScanner.Split.output_rank_minimal (the ground relation of the
+% composite is that of E_fine, and every finite flat point with that
+% ground relation has rank at least 2^D, with occurrences of variables
+% counted and with no supply of new symbols), at main fd1576b9; by hand:
+% E_fine among the flows of every such point, and the lower bound with
+% distinct variables counted, proof in the paper
 
 \begin{proof}
 By Proposition~\ref{comp:split}, $g_D \circ f_D = E_{\mathrm{fine}}$, a
@@ -3281,14 +3287,20 @@ Proposition~\ref{comp:split} is $w'$. With the infinite set of symbols of
   \proofsitemlabel{focus:scanner-4}
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI
-% and F_1, and at F_1 with [ ] added, with occurrences of variables
-% counted), scanner_hidden_presentation_rank_lower_bound (the lower bound
-% against all contexts), split_scanner_weighted_unique and
-% split_scanner_programme_principal_values (the hidden split scanner is a
-% multiple of E_fine), template_linear and template_holes (E_fine has 2^D
-% distinct variables), at main 603d9447; by hand: proof in the paper,
-% including F_[ ], F_set and the count of distinct variables
+% status: partly Lean: Contraction.QuantitativeZeta.scanner_hidden_rank_gap
+% (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with
+% occurrences of variables counted),
+% Contraction.QuantitativeZeta.scanner_hidden_presentation_rank_lower_bound
+% (the lower bound against all contexts),
+% Contraction.QuantitativeZeta.split_scanner_weighted_unique,
+% Contraction.QuantitativeZeta.split_scanner_programme_principal_values
+% and Contraction.QuantitativeZeta.split_scanner_coefficient (the hidden
+% split scanner, with e' a new symbol, has one class, whose residual is
+% E_fine up to renaming and whose coefficient is the product of the
+% weights along its path, in (0, infinity)),
+% ResourceScanner.template_linear and ResourceScanner.template_holes
+% (E_fine has 2^D distinct variables), at main fd1576b9; by hand: proof in
+% the paper, including F_[ ], F_set and the count of distinct variables
 
 \begin{proof}
 The weights are finite, so no flow is masked, $N(u_D) = u_D$, and $\rk

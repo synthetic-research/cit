@@ -20,13 +20,16 @@ This module bounds the values on such a matching by the flows of the paths read 
   most the number of pairs of the arguments of the flows of the paths read from the instances. As
   placed, "every argument on `R` of an instance of `Γ` is at the first position of its step, or
   is linked to the argument at the first position of the next step, with the same value".
-* **The values on a path** (`path_values_le`): under a principal unifier of a path, the two ends
-  take values no higher than the arguments of the flow of the path, and the value at each link is
-  bounded by the flows of the parts before and after it (`readPath_split`).
+* **The values on a path** (`path_values_le_of_links`, `path_values_le`): under a principal
+  unifier of a path, the two ends take values no higher than the arguments of the flow of the
+  path, and the value at each link is bounded by the flows of the parts before and after it
+  (`readPath_split`): by any bound that a property of their two arguments at the link gives
+  (`path_values_le_of_links`), such as the number of their pairs (`path_values_le`).
 
 Uses, from the core: `ResourceInteraction.programme`, `Edge`, `Order`, `leftArg`, `rightArg`,
 `readPath`, `read_first`, `read_last`, `read_equations`, `read_interaction_fresh`,
-`read_solves_iff`; `Interaction.Admissible`; `FiniteUnification.Solves`, `solves_cons_iff`,
+`read_solves_iff`; `ResourcePath.Path` with `first` and `freshScopes`;
+`Interaction.Admissible`; `FiniteUnification.Solves`, `solves_cons_iff`,
 `Principal`; `ProtectedFork.height`. From this package: `Width/WordMatchings.lean`
 (`read_solves_iff_cycle`), `Width/SharedValues.lean` (`FlowOf`, `exists_flowOf_of_realizes`),
 `Width/DisjointFlows.lean` (`appendPath`, `realizes_appendPath`), `Width/PathValues.lean`
@@ -176,20 +179,27 @@ theorem cycle_values_le {A : Symbol → Prop} {d : Nat} {x : Nat → Nat} (h : O
     rw [hkd', hcl]
     exact hleft 0 (Nat.zero_le _)
 
-/-- **The values on a path** (being placed in Paper IV Section 7.9, proof of Proposition "Route
-flows"(1), RES-130). Let a connected matching of `programme F` have an order without the closing
-edge; let the arguments of the flow of the path read off the order have height at most `K`, and,
-at each link, the right argument of the flow of the part before it and the left argument of the
-flow of the part after it have at most `K` pairs together. Under a principal unifier of the
-matching, every argument of every instance takes a value of height at most `K`. -/
-theorem path_values_le {A : Symbol → Prop} {d : Nat} {x : Nat → Nat} (h : Order δ d x)
+/-- **The values on a path, with a bound at each link** (being placed in Paper IV Section 7.9,
+proofs of Proposition "Route flows"(1), RES-130, and of Theorem "Shift-graded clauses"(2),
+RES-139). Let a connected matching of `programme F` have an order without the closing edge; let
+the arguments of the flow of the path read off the order have height at most `K`; and let a
+property `B` of the right argument `b` of a flow of a path `q` and the left argument `c` of a flow
+of a path `r` bound by `K` the value at the link of `q` followed by `r`, under a principal unifier,
+with fresh scopes (`hlink`). If, at each link of the order, the right argument of the flow of the
+part before it and the left argument of the flow of the part after it have the property `B`, then
+under a principal unifier of the matching every argument of every instance takes a value of
+height at most `K`. -/
+theorem path_values_le_of_links {A : Symbol → Prop} {d : Nat} {x : Nat → Nat} (h : Order δ d x)
     (ha : δ.Admissible (programme F) A) (hnc : ¬ Edge δ (x d) (x 0)) {θ : Nat → Term Symbol}
     (hθ : Principal (δ.equations (programme F)) θ) {K : Nat}
+    (B : Term Symbol → Term Symbol → Prop)
+    (hlink : ∀ (q r : Path Symbol) (ρ : Nat → Term Symbol) (a b c e : Term Symbol),
+      (appendPath q r).freshScopes → Principal (appendPath q r).equations ρ → FlowOf q a b →
+        FlowOf r c e → B b c → height (r.first.subst ρ) ≤ K)
     (hends : ∀ u u', FlowOf (readPath (leftArg F δ) (rightArg F δ) x 0 d) u u' →
       height u ≤ K ∧ height u' ≤ K)
     (hlinks : ∀ k < d, ∀ a b c e, FlowOf (readPath (leftArg F δ) (rightArg F δ) x 0 k) a b →
-      FlowOf (readPath (leftArg F δ) (rightArg F δ) x (k + 1) (d - k - 1)) c e →
-        (Unifiers.pairNodes b).length + (Unifiers.pairNodes c).length ≤ K) :
+      FlowOf (readPath (leftArg F δ) (rightArg F δ) x (k + 1) (d - k - 1)) c e → B b c) :
     ∀ k ≤ d, height ((leftArg F δ (x k)).subst θ) ≤ K ∧
       height ((rightArg F δ (x k)).subst θ) ≤ K := by
   have hsolv := read_solves_iff h ha hnc
@@ -208,9 +218,8 @@ theorem path_values_le {A : Symbol → Prop} {d : Nat} {x : Nat → Nat} (h : Or
     obtain ⟨w, hq, hr⟩ := (realizes_appendPath _ _ _ _).mp (Path.realizes_of_solves _ θ hp.1)
     obtain ⟨a, b, hab⟩ := exists_flowOf_of_realizes hq
     obtain ⟨c, e, hce⟩ := exists_flowOf_of_realizes hr
-    have hl := height_link_le hs hp hab hce
-    rw [read_first] at hl
-    exact hl.trans (hlinks k (by omega) a b c e hab hce)
+    have hl := hlink _ _ θ a b c e hs hp hab hce (hlinks k (by omega) a b c e hab hce)
+    rwa [read_first] at hl
   intro k hk
   constructor
   · cases k with
@@ -227,6 +236,27 @@ theorem path_values_le {A : Symbol → Prop} {d : Nat} {x : Nat → Nat} (h : Or
     · have hkd' : k = d := by omega
       rw [hkd']
       exact he₂.trans hu'
+
+/-- **The values on a path** (being placed in Paper IV Section 7.9, proof of Proposition "Route
+flows"(1), RES-130). Let a connected matching of `programme F` have an order without the closing
+edge; let the arguments of the flow of the path read off the order have height at most `K`, and,
+at each link, the right argument of the flow of the part before it and the left argument of the
+flow of the part after it have at most `K` pairs together. Under a principal unifier of the
+matching, every argument of every instance takes a value of height at most `K`
+(`path_values_le_of_links`, with `height_link_le` at the links). -/
+theorem path_values_le {A : Symbol → Prop} {d : Nat} {x : Nat → Nat} (h : Order δ d x)
+    (ha : δ.Admissible (programme F) A) (hnc : ¬ Edge δ (x d) (x 0)) {θ : Nat → Term Symbol}
+    (hθ : Principal (δ.equations (programme F)) θ) {K : Nat}
+    (hends : ∀ u u', FlowOf (readPath (leftArg F δ) (rightArg F δ) x 0 d) u u' →
+      height u ≤ K ∧ height u' ≤ K)
+    (hlinks : ∀ k < d, ∀ a b c e, FlowOf (readPath (leftArg F δ) (rightArg F δ) x 0 k) a b →
+      FlowOf (readPath (leftArg F δ) (rightArg F δ) x (k + 1) (d - k - 1)) c e →
+        (Unifiers.pairNodes b).length + (Unifiers.pairNodes c).length ≤ K) :
+    ∀ k ≤ d, height ((leftArg F δ (x k)).subst θ) ≤ K ∧
+      height ((rightArg F δ (x k)).subst θ) ≤ K :=
+  path_values_le_of_links h ha hnc hθ
+    (fun b c => (Unifiers.pairNodes b).length + (Unifiers.pairNodes c).length ≤ K)
+    (fun _ _ _ _ _ _ _ hs hp hab hce hB => (height_link_le hs hp hab hce).trans hB) hends hlinks
 
 /-! ## The words read off an order -/
 

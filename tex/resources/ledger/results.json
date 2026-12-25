@@ -213,9 +213,35 @@
    "end_line": 316,
    "section": "2.3",
    "section_title": "Composing flows",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper, from [I] Staged unification and Variables outside the equations checked by computation: checks/composition/audit_check.py (Appendix app:checks)",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: Contraction.GradedFlows.stages_defined_iff (defined exactly when F and the product of F and E_n are defined, E_n being renamed apart from F, as in the proof, by the principal unifier of the first n - 2 equations that gives F: Contraction.GradedFlows.stage_renames and Contraction.GradedFlows.stage_fresh), Contraction.GradedFlows.stages_product and Contraction.GradedFlows.stages_variant (the two products are then equal, up to renaming, for every principal unifier), for flows renamed apart along a path, at main 084f6474 checked by computation: checks/composition/audit_check.py (Appendix app:checks)",
+   "lean": [
+    {
+     "name": "Contraction.GradedFlows.stages_defined_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ProductsInStages.lean",
+     "line": 221
+    },
+    {
+     "name": "Contraction.GradedFlows.stage_renames",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ProductsInStages.lean",
+     "line": 155
+    },
+    {
+     "name": "Contraction.GradedFlows.stage_fresh",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ProductsInStages.lean",
+     "line": 170
+    },
+    {
+     "name": "Contraction.GradedFlows.stages_product",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ProductsInStages.lean",
+     "line": 238
+    },
+    {
+     "name": "Contraction.GradedFlows.stages_variant",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ProductsInStages.lean",
+     "line": 254
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-flows.tex",
@@ -255,13 +281,28 @@
    "title": "Balanced products",
    "label": "flows:balanced",
    "file": "sections/s2-flows.tex",
-   "line": 335,
-   "end_line": 344,
+   "line": 342,
+   "end_line": 351,
    "section": "2.3",
    "section_title": "Composing flows",
-   "status_class": "partly Lean",
-   "status": "partly Lean: ResourceClosure.principal_flow_profile (two flows), ResourceClosure.path_profile (depths of the variables along a path, for every unifier), ResourcePath.Path.principal_height (the height), and ResourceClosure.principal_path_cap (balance, for flows of rank at most 2), at main 603d9447; by hand: balance at every rank and the rank for n = 2, proof in the paper",
+   "status_class": "Lean",
+   "status": "Lean: Contraction.GradedFlows.balanced_products (E is balanced, at every rank and for every principal unifier, and hgt(E) <= max_j hgt(E_j)) and Contraction.GradedFlows.balanced_product_rank (for n = 2, the overlay is linear and the rank of E, its number of distinct variables, Contraction.GradedFlows.rank, is the number of variables of the overlay), for flows renamed apart along a path, at main 084f6474; earlier, in part, ResourceClosure.principal_flow_profile (two flows), ResourceClosure.path_profile (depths of the variables along a path, for every unifier), ResourcePath.Path.principal_height (the height) and ResourceClosure.principal_path_cap (balance, for flows of rank at most 2), at main 603d9447",
    "lean": [
+    {
+     "name": "Contraction.GradedFlows.balanced_products",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean",
+     "line": 128
+    },
+    {
+     "name": "Contraction.GradedFlows.balanced_product_rank",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean",
+     "line": 187
+    },
+    {
+     "name": "Contraction.GradedFlows.rank",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean",
+     "line": 142
+    },
     {
      "name": "ResourceClosure.principal_flow_profile",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Closure.lean",
@@ -317,8 +358,8 @@
    "title": "Paths and cycles",
    "label": "prop:paths-cycles",
    "file": "sections/s2-flows.tex",
-   "line": 395,
-   "end_line": 415,
+   "line": 407,
+   "end_line": 427,
    "section": "2.4",
    "section_title": "Paths and cycles",
    "status_class": "partly Lean",
@@ -358,8 +399,8 @@
    "proofs": [
     {
      "file": "sections/s2-flows.tex",
-     "line": 424,
-     "end_line": 458
+     "line": 436,
+     "end_line": 470
     }
    ],
    "cites": [
@@ -391,8 +432,8 @@
    "title": "Replacing instances",
    "label": "flows:replace",
    "file": "sections/s2-flows.tex",
-   "line": 538,
-   "end_line": 573,
+   "line": 550,
+   "end_line": 585,
    "section": "2.4",
    "section_title": "Paths and cycles",
    "status_class": "by hand",
@@ -523,17 +564,87 @@
    "section": "3.2",
    "section_title": "Two compact closed subcategories",
    "status_class": "partly Lean",
-   "status": "partly Lean: ResourceInteraction.accepted_capped and ResourceInteraction.execution_capped (every class of an execution of balanced flows of rank at most k, for k at most 2, has the residual [ ] or such a flow), at main 603d9447; by hand: the clauses [ ], and the compact closed structure from [III] A compact closed category, proof in the paper",
+   "status": "partly Lean: for Prog at 1 of the calculus, Contraction.AtOne.CalculusProg, with its interfaces as finite types of ports and the symbols inside terms in any type, and for k = 1 or 2: the morphisms whose clauses are each [ ] or a balanced flow of rank at most k (Contraction.Configuration.Capped, through ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff) form a wide subcategory, Contraction.AtOne.CappedProg, closed under composition (Contraction.AtOne.Series.Capped.execution, by ResourceInteraction.accepted_cappedClause, where an instance of [ ] is alone and leaves [ ]), and containing the identities, the tensor products and the structure morphisms (Contraction.AtOne.cappedSeries and Contraction.Logic.ClosedSeries.homs); it is compact closed with the structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and Contraction.AtOne.CappedProg.rigidCategory, the units and counits being those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 0704d7c9; by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A compact closed category, in its one set of symbols, as in the status of that theorem (Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the composites for interfaces placed in that set with disjoint images), and with it the condition on the clauses across that identification: that a morphism has each clause [ ] or a balanced flow of rank at most k exactly when its image under Contraction.AtOne.CalculusProg.homEquiv has",
    "lean": [
     {
-     "name": "ResourceInteraction.accepted_capped",
-     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean",
-     "line": 154
+     "name": "Contraction.AtOne.CalculusProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 175
     },
     {
-     "name": "ResourceInteraction.execution_capped",
+     "name": "Contraction.Configuration.Capped",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 165
+    },
+    {
+     "name": "ResourceInteraction.CappedClause",
      "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/Execution.lean",
-     "line": 168
+     "line": 62
+    },
+    {
+     "name": "ResourceClosure.cappedRule_iff",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 122
+    },
+    {
+     "name": "Contraction.AtOne.CappedProg",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 282
+    },
+    {
+     "name": "Contraction.AtOne.Series.Capped.execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 204
+    },
+    {
+     "name": "ResourceInteraction.accepted_cappedClause",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/BinaryClauses/CappedProgrammes.lean",
+     "line": 164
+    },
+    {
+     "name": "Contraction.AtOne.cappedSeries",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 264
+    },
+    {
+     "name": "Contraction.Logic.ClosedSeries.homs",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean",
+     "line": 122
+    },
+    {
+     "name": "Contraction.AtOne.CappedProg.symmetricCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 291
+    },
+    {
+     "name": "Contraction.AtOne.CappedProg.rigidCategory",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 298
+    },
+    {
+     "name": "Contraction.Logic.ClosedSeries.coevaluation_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean",
+     "line": 185
+    },
+    {
+     "name": "Contraction.Logic.ClosedSeries.evaluation_hom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Subcategories.lean",
+     "line": 189
+    },
+    {
+     "name": "Contraction.AtOne.CappedProg.scalarEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Ranks/Subcategories.lean",
+     "line": 359
+    },
+    {
+     "name": "Contraction.AtOne.CalculusProg.homEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 267
+    },
+    {
+     "name": "Contraction.AtOne.CalculusProg.toSym_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
+     "line": 278
     }
    ],
    "proofs": [
@@ -562,8 +673,8 @@
    "title": "The scanner",
    "label": "thm:scanner",
    "file": "sections/s3-composition.tex",
-   "line": 217,
-   "end_line": 239,
+   "line": 236,
+   "end_line": 258,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -653,8 +764,8 @@
    "title": "The ballast",
    "label": "comp:ballast",
    "file": "sections/s3-composition.tex",
-   "line": 306,
-   "end_line": 324,
+   "line": 325,
+   "end_line": 343,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "none",
@@ -681,8 +792,8 @@
    "title": "Ground codes",
    "label": "comp:codes",
    "file": "sections/s3-composition.tex",
-   "line": 341,
-   "end_line": 377,
+   "line": 360,
+   "end_line": 396,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -716,13 +827,49 @@
    "title": "Branching depths",
    "label": "comp:branching",
    "file": "sections/s3-composition.tex",
-   "line": 413,
-   "end_line": 434,
+   "line": 432,
+   "end_line": 453,
    "section": "3.3",
    "section_title": "The scanner",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: with br as Contraction.Residuals.br, for flows renamed apart along a path and every principal unifier, (1) Contraction.Residuals.branching_depths, for balanced flows of any rank, one flow at a time (Contraction.Residuals.mem_br_step) instead of through the regions; (2) Contraction.Residuals.holes_le_two_pow_card_br; (3) Contraction.Residuals.branching_rank_bound, the rank being the number of distinct variables, with L and L' the nodes of the left and of the right arguments of a list of flows of the path of which every flow of the path is a renaming (one flow for each class, as in the paper), Contraction.Residuals.branching_rank_bound_real (the closed form) and Contraction.Residuals.branching_rank_bound_three (k = 3); at main f3605a4a",
+   "lean": [
+    {
+     "name": "Contraction.Residuals.br",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 142
+    },
+    {
+     "name": "Contraction.Residuals.branching_depths",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 396
+    },
+    {
+     "name": "Contraction.Residuals.mem_br_step",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 289
+    },
+    {
+     "name": "Contraction.Residuals.holes_le_two_pow_card_br",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 451
+    },
+    {
+     "name": "Contraction.Residuals.branching_rank_bound",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 591
+    },
+    {
+     "name": "Contraction.Residuals.branching_rank_bound_real",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 644
+    },
+    {
+     "name": "Contraction.Residuals.branching_rank_bound_three",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 667
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
@@ -751,8 +898,8 @@
    "title": "How fast the rank grows",
    "label": "comp:growth",
    "file": "sections/s3-composition.tex",
-   "line": 445,
-   "end_line": 452,
+   "line": 475,
+   "end_line": 482,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "by hand",
@@ -785,8 +932,8 @@
    "title": "The scanner as a composite",
    "label": "comp:split",
    "file": "sections/s3-composition.tex",
-   "line": 480,
-   "end_line": 491,
+   "line": 510,
+   "end_line": 521,
    "section": "3.3",
    "section_title": "The scanner",
    "status_class": "Lean",
@@ -836,8 +983,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 507,
-     "end_line": 526
+     "line": 537,
+     "end_line": 556
     }
    ],
    "cites": [
@@ -861,8 +1008,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-composition.tex",
-   "line": 565,
-   "end_line": 588,
+   "line": 595,
+   "end_line": 618,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "partly Lean",
@@ -894,8 +1041,8 @@
    "title": "Maps that commute with the steps",
    "label": "comp:transfer",
    "file": "sections/s3-composition.tex",
-   "line": 629,
-   "end_line": 641,
+   "line": 659,
+   "end_line": 671,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "Lean",
@@ -904,8 +1051,8 @@
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 644,
-     "end_line": 657
+     "line": 674,
+     "end_line": 687
     }
    ],
    "cites": [],
@@ -926,18 +1073,39 @@
    "title": "Polynomial residuals",
    "label": "thm:polynomial-residuals",
    "file": "sections/s3-composition.tex",
-   "line": 663,
-   "end_line": 672,
+   "line": 693,
+   "end_line": 702,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
-   "status_class": "partly Lean",
-   "status": "partly Lean: principal_height (the height), execution_size, principal_size, endpoint_bound and nodes_le_polynomial (the weaker size bound (1 + 2m)(h + 1)^2 + m), at main 603d9447; by hand: proof in the paper, with the bound (1 + m)h(h + 1)/2 + m",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: Contraction.Residuals.polynomial_residuals, for flows renamed apart along a path and every principal unifier: the residual is balanced, of rank at most 2 as the number of distinct variables (ResourceClosure.principal_path_rank_cap), with heights at most h (Contraction.GradedFlows.balanced_products) and sizes at most (1 + m)h(h + 1)/2 + m (Contraction.Residuals.residual_nodes_le_polynomial, through the largest residual M(m, h) of Theorem \"Largest residuals\", not through pruning), at main d57724d5; also, by pruning, the weaker size bound (1 + 2m)(h + 1)^2 + m for flows that need not be linear: principal_height, execution_size, principal_size, endpoint_bound and nodes_le_polynomial, at main 603d9447",
+   "lean": [
+    {
+     "name": "Contraction.Residuals.polynomial_residuals",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PolynomialResiduals.lean",
+     "line": 52
+    },
+    {
+     "name": "ResourceClosure.principal_path_rank_cap",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Chains/Composition.lean",
+     "line": 353
+    },
+    {
+     "name": "Contraction.GradedFlows.balanced_products",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BalancedProducts.lean",
+     "line": 128
+    },
+    {
+     "name": "Contraction.Residuals.residual_nodes_le_polynomial",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/LargestResiduals.lean",
+     "line": 162
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s3-composition.tex",
-     "line": 678,
-     "end_line": 692
+     "line": 715,
+     "end_line": 729
     }
    ],
    "cites": [
@@ -964,13 +1132,39 @@
    "title": "Largest residuals",
    "label": "comp:residual-size",
    "file": "sections/s3-composition.tex",
-   "line": 707,
-   "end_line": 719,
+   "line": 744,
+   "end_line": 756,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: Contraction.Residuals.largest_residuals (for h >= 1 and m >= 2h + 1, both arguments of the residual of every such path, renamed apart, have at most M(m, h) nodes, for every principal unifier, and some path reaches M(m, h) in its left argument) and Contraction.Residuals.residual_witness (the path of the paper, of h(h + 1)/2 flows with the one symbol c besides their variables, has a principal unifier, and every principal unifier gives it a residual whose left argument has M(m, h) nodes), at main 1bf154c4; Contraction.Residuals.residual_witness_reversed (the reversed path has a principal unifier too, and every principal unifier gives it a residual whose right argument has M(m, h) nodes), at main ec8bed8d; Contraction.Residuals.witness_flows_distinct (the flows of the witness are distinct: no one of them is a renaming of another, even for a substitution that sends variables to variables without being one-to-one, Contraction.Residuals.IsRenaming, and the same for the reversed path), at main d28d7177 checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)",
+   "lean": [
+    {
+     "name": "Contraction.Residuals.largest_residuals",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean",
+     "line": 634
+    },
+    {
+     "name": "Contraction.Residuals.residual_witness",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean",
+     "line": 597
+    },
+    {
+     "name": "Contraction.Residuals.residual_witness_reversed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualWitness.lean",
+     "line": 616
+    },
+    {
+     "name": "Contraction.Residuals.witness_flows_distinct",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WitnessFlows.lean",
+     "line": 193
+    },
+    {
+     "name": "Contraction.Residuals.IsRenaming",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/BranchingDepths.lean",
+     "line": 575
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
@@ -1000,13 +1194,29 @@
    "title": "Two closed forms",
    "label": "comp:closed-forms",
    "file": "sections/s3-composition.tex",
-   "line": 764,
-   "end_line": 771,
+   "line": 816,
+   "end_line": 823,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: Contraction.Residuals.largestResidual_two_mul_add_one (3 M(2h + 1, h) = h^3 + 5h + 3, for every h) and Contraction.Residuals.largestResidual_eq_pow_iff (for h >= 2 and m >= 2h + 1, M(m, h) = 2^(h+1) - 1 exactly when m >= 2^(h-1) + 3), with M(m, h) as in Theorem \"Largest residuals\" (Contraction.Residuals.largestResidual), at main 1bf154c4",
+   "lean": [
+    {
+     "name": "Contraction.Residuals.largestResidual_two_mul_add_one",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean",
+     "line": 65
+    },
+    {
+     "name": "Contraction.Residuals.largestResidual_eq_pow_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosedForms.lean",
+     "line": 137
+    },
+    {
+     "name": "Contraction.Residuals.largestResidual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ResidualCounts.lean",
+     "line": 66
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-composition.tex",
@@ -1030,8 +1240,8 @@
    "title": "How tight the polynomial bound is",
    "label": "comp:tightness",
    "file": "sections/s3-composition.tex",
-   "line": 785,
-   "end_line": 797,
+   "line": 842,
+   "end_line": 854,
    "section": "3.4",
    "section_title": "Pruning and polynomial residuals",
    "status_class": "by hand",
@@ -1244,13 +1454,44 @@
    "section": "4.4",
    "section_title": "The ground relation",
    "status_class": "partly Lean",
-   "status": "partly Lean: composition_amplification and output_rank_minimal (the ground relation of the composite and the lower bound, with occurrences of variables counted and with no supply of new symbols; the ranks 3 and 1 as upper bounds), at main 603d9447; by hand: proof in the paper",
-   "lean": [],
+   "status": "partly Lean: ResourceScanner.Split.split_composite, ResourceScanner.Split.F_ranks and ResourceScanner.Split.G_ranks (the composite of the operands of ranks 3 and 1 is E_fine, with e' a new symbol), ResourceScanner.fineFlow_rank (E_fine has rank 2^D), ResourceScanner.Split.composition_amplification and ResourceScanner.Split.output_rank_minimal (the ground relation of the composite is that of E_fine, and every finite flat point with that ground relation has rank at least 2^D, with occurrences of variables counted and with no supply of new symbols), at main fd1576b9; by hand: E_fine among the flows of every such point, and the lower bound with distinct variables counted, proof in the paper",
+   "lean": [
+    {
+     "name": "ResourceScanner.Split.split_composite",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean",
+     "line": 390
+    },
+    {
+     "name": "ResourceScanner.Split.F_ranks",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean",
+     "line": 60
+    },
+    {
+     "name": "ResourceScanner.Split.G_ranks",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composite.lean",
+     "line": 81
+    },
+    {
+     "name": "ResourceScanner.fineFlow_rank",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Classes.lean",
+     "line": 55
+    },
+    {
+     "name": "ResourceScanner.Split.composition_amplification",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Composition.lean",
+     "line": 46
+    },
+    {
+     "name": "ResourceScanner.Split.output_rank_minimal",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/SplitScanner/Rank.lean",
+     "line": 70
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 505,
-     "end_line": 510
+     "line": 511,
+     "end_line": 516
     }
    ],
    "cites": [
@@ -1272,8 +1513,8 @@
    "title": "Normal form",
    "label": "def:normal-form",
    "file": "sections/s4-focus.tex",
-   "line": 549,
-   "end_line": 553,
+   "line": 555,
+   "end_line": 559,
    "section": "4.5",
    "section_title": "The normal form",
    "status_class": "none",
@@ -1298,8 +1539,8 @@
    "title": "Normal form",
    "label": "thm:normal-form",
    "file": "sections/s4-focus.tex",
-   "line": 555,
-   "end_line": 573,
+   "line": 561,
+   "end_line": 579,
    "section": "4.5",
    "section_title": "The normal form",
    "status_class": "partly Lean",
@@ -1308,8 +1549,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 579,
-     "end_line": 605
+     "line": 585,
+     "end_line": 611
     }
    ],
    "cites": [],
@@ -1335,8 +1576,8 @@
    "title": "Rerouting for tests",
    "label": "focus:rerouting",
    "file": "sections/s4-focus.tex",
-   "line": 640,
-   "end_line": 646,
+   "line": 646,
+   "end_line": 652,
    "section": "4.5",
    "section_title": "The normal form",
    "status_class": "partly Lean",
@@ -1373,8 +1614,8 @@
    "title": "Marked support",
    "label": "focus:marked-support",
    "file": "sections/s4-focus.tex",
-   "line": 696,
-   "end_line": 712,
+   "line": 702,
+   "end_line": 718,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "by hand",
@@ -1383,8 +1624,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 715,
-     "end_line": 734
+     "line": 721,
+     "end_line": 740
     }
    ],
    "cites": [
@@ -1408,8 +1649,8 @@
    "title": "Normal form at a focus",
    "label": "def:normal-at-focus",
    "file": "sections/s4-focus.tex",
-   "line": 765,
-   "end_line": 780,
+   "line": 771,
+   "end_line": 786,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "none",
@@ -1434,8 +1675,8 @@
    "title": "Transport",
    "label": "thm:transport",
    "file": "sections/s4-focus.tex",
-   "line": 820,
-   "end_line": 835,
+   "line": 826,
+   "end_line": 841,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "partly Lean",
@@ -1444,13 +1685,13 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 843,
-     "end_line": 860
+     "line": 849,
+     "end_line": 866
     },
     {
      "file": "sections/s4-focus.tex",
-     "line": 1062,
-     "end_line": 1087
+     "line": 1068,
+     "end_line": 1093
     }
    ],
    "cites": [
@@ -1479,8 +1720,8 @@
    "title": "Supports",
    "label": "focus:support",
    "file": "sections/s4-focus.tex",
-   "line": 880,
-   "end_line": 898,
+   "line": 886,
+   "end_line": 904,
    "section": "4.6",
    "section_title": "The transport theorem",
    "status_class": "by hand",
@@ -1489,8 +1730,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 901,
-     "end_line": 918
+     "line": 907,
+     "end_line": 924
     }
    ],
    "cites": [
@@ -1511,8 +1752,8 @@
    "title": "The flow order",
    "label": "focus:def-flow-order",
    "file": "sections/s4-focus.tex",
-   "line": 969,
-   "end_line": 973,
+   "line": 975,
+   "end_line": 979,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "none",
@@ -1535,8 +1776,8 @@
    "title": "Replacement",
    "label": "focus:replacement",
    "file": "sections/s4-focus.tex",
-   "line": 980,
-   "end_line": 986,
+   "line": 986,
+   "end_line": 992,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "by hand",
@@ -1545,8 +1786,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 989,
-     "end_line": 999
+     "line": 995,
+     "end_line": 1005
     }
    ],
    "cites": [
@@ -1570,8 +1811,8 @@
    "title": "Padding",
    "label": "focus:padding",
    "file": "sections/s4-focus.tex",
-   "line": 1001,
-   "end_line": 1008,
+   "line": 1007,
+   "end_line": 1014,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "by hand",
@@ -1580,8 +1821,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1011,
-     "end_line": 1016
+     "line": 1017,
+     "end_line": 1022
     }
    ],
    "cites": [],
@@ -1602,8 +1843,8 @@
    "title": "Order at a focus",
    "label": "thm:order",
    "file": "sections/s4-focus.tex",
-   "line": 1018,
-   "end_line": 1044,
+   "line": 1024,
+   "end_line": 1050,
    "section": "4.7",
    "section_title": "The order at a focus",
    "status_class": "by hand",
@@ -1644,8 +1885,8 @@
    "title": "Rectangle probes",
    "label": "focus:rectangle-probe",
    "file": "sections/s4-focus.tex",
-   "line": 1143,
-   "end_line": 1153,
+   "line": 1149,
+   "end_line": 1159,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1654,8 +1895,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1156,
-     "end_line": 1166
+     "line": 1162,
+     "end_line": 1172
     }
    ],
    "cites": [
@@ -1679,8 +1920,8 @@
    "title": "Pattern probes",
    "label": "focus:pattern-probe",
    "file": "sections/s4-focus.tex",
-   "line": 1168,
-   "end_line": 1176,
+   "line": 1174,
+   "end_line": 1182,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1689,8 +1930,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1179,
-     "end_line": 1193
+     "line": 1185,
+     "end_line": 1199
     }
    ],
    "cites": [
@@ -1716,8 +1957,8 @@
    "title": "The flow order",
    "label": "focus:flow-chain",
    "file": "sections/s4-focus.tex",
-   "line": 1195,
-   "end_line": 1213,
+   "line": 1201,
+   "end_line": 1219,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1774,8 +2015,8 @@
    "title": "Patterns",
    "label": "focus:patterns",
    "file": "sections/s4-focus.tex",
-   "line": 1261,
-   "end_line": 1274,
+   "line": 1267,
+   "end_line": 1280,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1817,8 +2058,8 @@
    "title": "A constant factor",
    "label": "focus:constant-factor",
    "file": "sections/s4-focus.tex",
-   "line": 1297,
-   "end_line": 1309,
+   "line": 1303,
+   "end_line": 1315,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1853,8 +2094,8 @@
    "title": "Rectangular anchors",
    "label": "focus:anchors",
    "file": "sections/s4-focus.tex",
-   "line": 1349,
-   "end_line": 1377,
+   "line": 1355,
+   "end_line": 1383,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1895,8 +2136,8 @@
    "title": "Rectangular cases",
    "label": "focus:rectangular-cases",
    "file": "sections/s4-focus.tex",
-   "line": 1407,
-   "end_line": 1413,
+   "line": 1413,
+   "end_line": 1419,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1905,8 +2146,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 1416,
-     "end_line": 1425
+     "line": 1422,
+     "end_line": 1431
     }
    ],
    "cites": [
@@ -1933,8 +2174,8 @@
    "title": "Two flows above",
    "label": "focus:two-flows",
    "file": "sections/s4-focus.tex",
-   "line": 1431,
-   "end_line": 1440,
+   "line": 1437,
+   "end_line": 1446,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -1966,8 +2207,8 @@
    "title": "One unanchored flow",
    "label": "focus:one-unanchored",
    "file": "sections/s4-focus.tex",
-   "line": 1482,
-   "end_line": 1491,
+   "line": 1488,
+   "end_line": 1497,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2003,8 +2244,8 @@
    "title": "A half-ground pair",
    "label": "focus:half-ground",
    "file": "sections/s4-focus.tex",
-   "line": 1501,
-   "end_line": 1519,
+   "line": 1507,
+   "end_line": 1525,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2041,8 +2282,8 @@
    "title": "A linear bound",
    "label": "focus:linear-bound",
    "file": "sections/s4-focus.tex",
-   "line": 1530,
-   "end_line": 1552,
+   "line": 1536,
+   "end_line": 1558,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2082,8 +2323,8 @@
    "title": "The least constant",
    "label": "focus:least-constant",
    "file": "sections/s4-focus.tex",
-   "line": 1574,
-   "end_line": 1592,
+   "line": 1580,
+   "end_line": 1598,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2121,8 +2362,8 @@
    "title": "Overloaded pairs",
    "label": "focus:overloaded",
    "file": "sections/s4-focus.tex",
-   "line": 1632,
-   "end_line": 1681,
+   "line": 1638,
+   "end_line": 1687,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2194,8 +2435,8 @@
    "title": "Scaled tests",
    "label": "focus:scaled",
    "file": "sections/s4-focus.tex",
-   "line": 1735,
-   "end_line": 1749,
+   "line": 1741,
+   "end_line": 1755,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2229,8 +2470,8 @@
    "title": "Rational tests",
    "label": "focus:rational-tests",
    "file": "sections/s4-focus.tex",
-   "line": 1771,
-   "end_line": 1785,
+   "line": 1777,
+   "end_line": 1791,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2259,8 +2500,8 @@
    "title": "Special cases",
    "label": "focus:flow-special",
    "file": "sections/s4-focus.tex",
-   "line": 1810,
-   "end_line": 1830,
+   "line": 1816,
+   "end_line": 1836,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2296,8 +2537,8 @@
    "title": "A tape test",
    "label": "focus:tape",
    "file": "sections/s4-focus.tex",
-   "line": 1859,
-   "end_line": 1883,
+   "line": 1865,
+   "end_line": 1889,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2335,8 +2576,8 @@
    "title": "Segments",
    "label": "focus:segments",
    "file": "sections/s4-focus.tex",
-   "line": 1979,
-   "end_line": 2008,
+   "line": 1985,
+   "end_line": 2014,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2371,8 +2612,8 @@
    "title": "Two sides",
    "label": "focus:two-sided",
    "file": "sections/s4-focus.tex",
-   "line": 2041,
-   "end_line": 2053,
+   "line": 2047,
+   "end_line": 2059,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2403,8 +2644,8 @@
    "title": "Transport on both sides",
    "label": "focus:sandwich",
    "file": "sections/s4-focus.tex",
-   "line": 2066,
-   "end_line": 2071,
+   "line": 2072,
+   "end_line": 2077,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2413,8 +2654,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2074,
-     "end_line": 2082
+     "line": 2080,
+     "end_line": 2088
     },
     {
      "file": "sections/app-proofs-focus.tex",
@@ -2445,8 +2686,8 @@
    "title": "Pairs through other flows",
    "label": "focus:other-flows",
    "file": "sections/s4-focus.tex",
-   "line": 2084,
-   "end_line": 2140,
+   "line": 2090,
+   "end_line": 2146,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2480,8 +2721,8 @@
    "title": "Bulk tests",
    "label": "focus:bulk",
    "file": "sections/s4-focus.tex",
-   "line": 2181,
-   "end_line": 2217,
+   "line": 2187,
+   "end_line": 2223,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2518,8 +2759,8 @@
    "title": "Few slots",
    "label": "focus:few-slots",
    "file": "sections/s4-focus.tex",
-   "line": 2249,
-   "end_line": 2273,
+   "line": 2255,
+   "end_line": 2279,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2528,8 +2769,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 2276,
-     "end_line": 2312
+     "line": 2282,
+     "end_line": 2318
     }
    ],
    "cites": [
@@ -2556,8 +2797,8 @@
    "title": "One clause",
    "label": "focus:one-clause",
    "file": "sections/s4-focus.tex",
-   "line": 2344,
-   "end_line": 2360,
+   "line": 2350,
+   "end_line": 2366,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2592,8 +2833,8 @@
    "title": "Two diagonal flows",
    "label": "focus:diagonal",
    "file": "sections/s4-focus.tex",
-   "line": 2403,
-   "end_line": 2519,
+   "line": 2409,
+   "end_line": 2525,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2702,8 +2943,8 @@
    "title": "Counting the clashes",
    "label": "focus:clash-count",
    "file": "sections/s4-focus.tex",
-   "line": 2646,
-   "end_line": 2655,
+   "line": 2652,
+   "end_line": 2661,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2737,8 +2978,8 @@
    "title": "Reaching $K_<$",
    "label": "focus:reach-below",
    "file": "sections/s4-focus.tex",
-   "line": 2771,
-   "end_line": 2796,
+   "line": 2777,
+   "end_line": 2802,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2775,8 +3016,8 @@
    "title": "The least constant below $g$",
    "label": "focus:least-below",
    "file": "sections/s4-focus.tex",
-   "line": 2799,
-   "end_line": 2810,
+   "line": 2805,
+   "end_line": 2816,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2810,8 +3051,8 @@
    "title": "Permuted symbols",
    "label": "focus:permuted",
    "file": "sections/s4-focus.tex",
-   "line": 2827,
-   "end_line": 2857,
+   "line": 2833,
+   "end_line": 2863,
    "section": "4.8",
    "section_title": "The flow order",
    "status_class": "by hand",
@@ -2846,8 +3087,8 @@
    "title": "Separation problems",
    "label": "focus:separation",
    "file": "sections/s4-focus.tex",
-   "line": 2892,
-   "end_line": 2914,
+   "line": 2898,
+   "end_line": 2920,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2882,8 +3123,8 @@
    "title": "Deciding the flow order",
    "label": "focus:deciding",
    "file": "sections/s4-focus.tex",
-   "line": 2917,
-   "end_line": 2956,
+   "line": 2923,
+   "end_line": 2962,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2917,8 +3158,8 @@
    "title": "Linear terms to meet",
    "label": "focus:linear-positives",
    "file": "sections/s4-focus.tex",
-   "line": 2989,
-   "end_line": 3040,
+   "line": 2995,
+   "end_line": 3046,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2952,8 +3193,8 @@
    "title": "Heights with fixed variables",
    "label": "focus:sep-heights",
    "file": "sections/s4-focus.tex",
-   "line": 3067,
-   "end_line": 3089,
+   "line": 3073,
+   "end_line": 3095,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -2985,8 +3226,8 @@
    "title": "Avoiding together",
    "label": "focus:avoid-together",
    "file": "sections/s4-focus.tex",
-   "line": 3128,
-   "end_line": 3138,
+   "line": 3134,
+   "end_line": 3144,
    "section": "4.9",
    "section_title": "Deciding the flow order",
    "status_class": "by hand",
@@ -3017,8 +3258,8 @@
    "title": "Rank at a focus",
    "label": "def:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3157,
-   "end_line": 3166,
+   "line": 3163,
+   "end_line": 3172,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "none",
@@ -3041,8 +3282,8 @@
    "title": "Rank at a focus",
    "label": "thm:rank-focus",
    "file": "sections/s4-focus.tex",
-   "line": 3173,
-   "end_line": 3195,
+   "line": 3179,
+   "end_line": 3201,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -3051,8 +3292,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3204,
-     "end_line": 3217
+     "line": 3210,
+     "end_line": 3223
     }
    ],
    "cites": [
@@ -3078,8 +3319,8 @@
    "title": "Hidden rank two",
    "label": "focus:rank-two",
    "file": "sections/s4-focus.tex",
-   "line": 3221,
-   "end_line": 3229,
+   "line": 3227,
+   "end_line": 3235,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
@@ -3088,8 +3329,8 @@
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3235,
-     "end_line": 3248
+     "line": 3241,
+     "end_line": 3254
     }
    ],
    "cites": [
@@ -3112,18 +3353,54 @@
    "title": "The scanner at the five foci",
    "label": "thm:scanner-closures",
    "file": "sections/s4-focus.tex",
-   "line": 3261,
-   "end_line": 3283,
+   "line": 3267,
+   "end_line": 3289,
    "section": "4.10",
    "section_title": "Rank at a focus",
    "status_class": "partly Lean",
-   "status": "partly Lean: scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), split_scanner_weighted_unique and split_scanner_programme_principal_values (the hidden split scanner is a multiple of E_fine), template_linear and template_holes (E_fine has 2^D distinct variables), at main 603d9447; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables",
-   "lean": [],
+   "status": "partly Lean: Contraction.QuantitativeZeta.scanner_hidden_rank_gap (the ranks at F_fin, F_GoI and F_1, and at F_1 with [ ] added, with occurrences of variables counted), Contraction.QuantitativeZeta.scanner_hidden_presentation_rank_lower_bound (the lower bound against all contexts), Contraction.QuantitativeZeta.split_scanner_weighted_unique, Contraction.QuantitativeZeta.split_scanner_programme_principal_values and Contraction.QuantitativeZeta.split_scanner_coefficient (the hidden split scanner, with e' a new symbol, has one class, whose residual is E_fine up to renaming and whose coefficient is the product of the weights along its path, in (0, infinity)), ResourceScanner.template_linear and ResourceScanner.template_holes (E_fine has 2^D distinct variables), at main fd1576b9; by hand: proof in the paper, including F_[ ], F_set and the count of distinct variables",
+   "lean": [
+    {
+     "name": "Contraction.QuantitativeZeta.scanner_hidden_rank_gap",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerObservation.lean",
+     "line": 69
+    },
+    {
+     "name": "Contraction.QuantitativeZeta.scanner_hidden_presentation_rank_lower_bound",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerObservation.lean",
+     "line": 85
+    },
+    {
+     "name": "Contraction.QuantitativeZeta.split_scanner_weighted_unique",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean",
+     "line": 559
+    },
+    {
+     "name": "Contraction.QuantitativeZeta.split_scanner_programme_principal_values",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean",
+     "line": 612
+    },
+    {
+     "name": "Contraction.QuantitativeZeta.split_scanner_coefficient",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Observation/ScannerTransport.lean",
+     "line": 796
+    },
+    {
+     "name": "ResourceScanner.template_linear",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean",
+     "line": 67
+    },
+    {
+     "name": "ResourceScanner.template_holes",
+     "path": "transcendental-syntax/TranscendentalSyntax/Width/Scanner/Principal.lean",
+     "line": 62
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-focus.tex",
-     "line": 3293,
-     "end_line": 3304
+     "line": 3305,
+     "end_line": 3316
     }
    ],
    "cites": [
@@ -4447,9 +4724,25 @@
    "end_line": 203,
    "section": "7.2",
    "section_title": "Small witnesses",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_uniform_height_H.py",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (1) and (2) for one-symbol programmes, whose tree matchings with a link are the paths of words: Contraction.Matchings.OneSymbol.satisfiesHeight_iff_routeValues (H_d exactly when the path of every word has ground values within height d) at main abb1554a, and Contraction.Matchings.OneSymbol.heightCheck_iff (a check of H_d, made a decision by Contraction.Matchings.OneSymbol.decideSatisfiesHeight) at main 3e222cec; by hand: the reading of the tree matchings with a link as the paths of words, (1) and (2) for the other programmes, and (3); computed, Appendix \\ref{app:checks}: check_uniform_height_H.py",
+   "lean": [
+    {
+     "name": "Contraction.Matchings.OneSymbol.satisfiesHeight_iff_routeValues",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosingValues.lean",
+     "line": 554
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.heightCheck_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/HeightDecision.lean",
+     "line": 570
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.decideSatisfiesHeight",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/HeightDecision.lean",
+     "line": 631
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
@@ -4490,8 +4783,8 @@
    "title": "Address automaton",
    "label": "frag:def-automaton",
    "file": "sections/s7-fragments.tex",
-   "line": 245,
-   "end_line": 267,
+   "line": 254,
+   "end_line": 276,
    "section": "7.3",
    "section_title": "Address pumping",
    "status_class": "none",
@@ -4514,8 +4807,8 @@
    "title": "Address pumping",
    "label": "frag:lem-pumping",
    "file": "sections/s7-fragments.tex",
-   "line": 289,
-   "end_line": 305,
+   "line": 298,
+   "end_line": 314,
    "section": "7.3",
    "section_title": "Address pumping",
    "status_class": "by hand",
@@ -4524,8 +4817,8 @@
    "proofs": [
     {
      "file": "sections/s7-fragments.tex",
-     "line": 308,
-     "end_line": 354
+     "line": 317,
+     "end_line": 363
     }
    ],
    "cites": [],
@@ -4547,8 +4840,8 @@
    "title": "Folding",
    "label": "frag:lem-folding",
    "file": "sections/s7-fragments.tex",
-   "line": 420,
-   "end_line": 427,
+   "line": 429,
+   "end_line": 436,
    "section": "7.4",
    "section_title": "Folding",
    "status_class": "by hand",
@@ -4557,8 +4850,8 @@
    "proofs": [
     {
      "file": "sections/s7-fragments.tex",
-     "line": 430,
-     "end_line": 443
+     "line": 439,
+     "end_line": 452
     }
    ],
    "cites": [],
@@ -4580,8 +4873,8 @@
    "title": "Folding certificates",
    "label": "frag:prop-certificates",
    "file": "sections/s7-fragments.tex",
-   "line": 448,
-   "end_line": 462,
+   "line": 457,
+   "end_line": 471,
    "section": "7.4",
    "section_title": "Folding",
    "status_class": "by hand",
@@ -4617,8 +4910,8 @@
    "title": "Marked contexts",
    "label": "frag:lem-marked",
    "file": "sections/s7-fragments.tex",
-   "line": 513,
-   "end_line": 541,
+   "line": 522,
+   "end_line": 550,
    "section": "7.5",
    "section_title": "Marked contexts",
    "status_class": "by hand",
@@ -4649,8 +4942,8 @@
    "title": "Codings",
    "label": "frag:lem-codings",
    "file": "sections/s7-fragments.tex",
-   "line": 623,
-   "end_line": 648,
+   "line": 632,
+   "end_line": 657,
    "section": "7.6",
    "section_title": "Comparing words",
    "status_class": "by hand",
@@ -4681,13 +4974,39 @@
    "title": "Decidable fragments",
    "label": "thm:fragments",
    "file": "sections/s7-fragments.tex",
-   "line": 810,
-   "end_line": 818,
+   "line": 819,
+   "end_line": 827,
    "section": "7.7",
    "section_title": "The decidable fragments",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper; computed, Appendix \\ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: in row 14, (H) exactly when H_h, Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31; in row 15, (H) exactly when H_d for d = h + c nu, Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main b1f9737b, and, with no position on R, in particular for R empty, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150, and a decision, from the clauses, of whether P lies in row 15 and, if it does, whether it satisfies (H), Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand: the decision in row 14, the other rows, the costs, and the decisions of whether P lies in the other rows or is stable after k rounds; computed, Appendix \\ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py",
+   "lean": [
+    {
+     "name": "Contraction.Matchings.graded_satisfiesH_iff_hgt",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedMatchings.lean",
+     "line": 151
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHeights.lean",
+     "line": 280
+    },
+    {
+     "name": "Contraction.Matchings.satisfiesH_of_forall_not_hasPosition",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
+     "line": 456
+    },
+    {
+     "name": "Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
+     "line": 463
+    },
+    {
+     "name": "Contraction.Matchings.hDecisionOn_eq_some_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
+     "line": 595
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
@@ -4821,13 +5140,29 @@
    "title": "Graded clauses",
    "label": "frag:prop-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1006,
-   "end_line": 1020,
+   "line": 1032,
+   "end_line": 1046,
    "section": "7.7",
    "section_title": "The decidable fragments",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: (1) Contraction.Matchings.graded_clauses_rounds, whose first two claims hold in every interaction of P, at main fce5ba31; (2) Contraction.GradedFlows.graded_product and Contraction.GradedFlows.finite_graded_products, for flows renamed apart, at main 084f6474",
+   "lean": [
+    {
+     "name": "Contraction.Matchings.graded_clauses_rounds",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedRounds.lean",
+     "line": 263
+    },
+    {
+     "name": "Contraction.GradedFlows.graded_product",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedFlows.lean",
+     "line": 388
+    },
+    {
+     "name": "Contraction.GradedFlows.finite_graded_products",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedFiniteness.lean",
+     "line": 197
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
@@ -4863,8 +5198,8 @@
    "title": "Deciding (H) on graded clauses",
    "label": "frag:thm-graded-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 1039,
-   "end_line": 1054,
+   "line": 1069,
+   "end_line": 1084,
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "by hand",
@@ -4904,8 +5239,8 @@
    "title": "Contraction",
    "label": "frag:prop-contraction",
    "file": "sections/s7-fragments.tex",
-   "line": 1105,
-   "end_line": 1126,
+   "line": 1135,
+   "end_line": 1156,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -4938,8 +5273,8 @@
    "title": "Rounds",
    "label": "frag:prop-rounds",
    "file": "sections/s7-fragments.tex",
-   "line": 1140,
-   "end_line": 1147,
+   "line": 1170,
+   "end_line": 1177,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -4970,8 +5305,8 @@
    "title": "Cycle rank one",
    "label": "frag:prop-cycle-rank",
    "file": "sections/s7-fragments.tex",
-   "line": 1169,
-   "end_line": 1187,
+   "line": 1199,
+   "end_line": 1217,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -5009,8 +5344,8 @@
    "title": "Repeating one context",
    "label": "frag:prop-repeat",
    "file": "sections/s7-fragments.tex",
-   "line": 1226,
-   "end_line": 1233,
+   "line": 1256,
+   "end_line": 1263,
    "section": "7.8",
    "section_title": "Reductions",
    "status_class": "by hand",
@@ -5039,13 +5374,39 @@
    "title": "Route flows",
    "label": "frag:prop-route-flows",
    "file": "sections/s7-fragments.tex",
-   "line": 1309,
-   "end_line": 1332,
+   "line": 1339,
+   "end_line": 1362,
    "section": "7.9",
    "section_title": "Two positions per index",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (1) for one-symbol programmes, Contraction.Matchings.OneSymbol.uniformHeight_iff, and Contraction.Matchings.OneSymbol.cycle_height_le, with the bound m - 1 in place of 2m - 1, at main 3735c5e8; (2) Contraction.GradedFlows.powers_cover, for the flows of the steps of the route, at main b0f6ae37; (3) Contraction.Matchings.OneSymbol.satisfiesH_iff_routes and Contraction.Matchings.OneSymbol.satisfiesH_iff_words at main 5078aa28; by hand: the readings of the closed routes as words read from the negative to the positive position (a reversed route has the same matching and the swapped flow) and of the matchings whose graph is a cycle as the connected matchings that link every position on R, (1) for the other programmes, and (4)",
+   "lean": [
+    {
+     "name": "Contraction.Matchings.OneSymbol.uniformHeight_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RouteHeights.lean",
+     "line": 435
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.cycle_height_le",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RouteHeights.lean",
+     "line": 315
+    },
+    {
+     "name": "Contraction.GradedFlows.powers_cover",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RoutePowers.lean",
+     "line": 150
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.satisfiesH_iff_routes",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RouteFlows.lean",
+     "line": 454
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.satisfiesH_iff_words",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RouteFlows.lean",
+     "line": 497
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
@@ -5090,8 +5451,8 @@
    "title": "Two clauses suffice",
    "label": "frag:thm-two-clauses",
    "file": "sections/s7-fragments.tex",
-   "line": 1410,
-   "end_line": 1420,
+   "line": 1452,
+   "end_line": 1462,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5125,8 +5486,8 @@
    "title": "One flow and the swap",
    "label": "frag:cor-swap",
    "file": "sections/s7-fragments.tex",
-   "line": 1437,
-   "end_line": 1446,
+   "line": 1479,
+   "end_line": 1488,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5161,13 +5522,49 @@
    "title": "Shared values",
    "label": "frag:lem-shared-values",
    "file": "sections/s7-fragments.tex",
-   "line": 1479,
-   "end_line": 1503,
+   "line": 1521,
+   "end_line": 1545,
    "section": "7.9",
    "section_title": "Two positions per index",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean, for k-tuples that end in a symbol nil, (u_1, (u_2, ..., (u_k, nil))), in g and in the rotation: (1) Contraction.GradedFlows.shared_values_defined, Contraction.GradedFlows.shared_values_flow and Contraction.GradedFlows.shared_values_injective at main 3ecec2f2; (2) Contraction.GradedFlows.shared_values_closes and Contraction.GradedFlows.shared_values_closes_one at main 7131d00d; (3) Contraction.Matchings.shared_values_three and Contraction.Matchings.shared_values_count at main 5078aa28; none of them needs the bounds e_i, a, b < k; by hand: the reading of these tuples as the k-tuples of the lemma, which end in u_k",
+   "lean": [
+    {
+     "name": "Contraction.GradedFlows.shared_values_defined",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SharedValues.lean",
+     "line": 630
+    },
+    {
+     "name": "Contraction.GradedFlows.shared_values_flow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SharedValues.lean",
+     "line": 653
+    },
+    {
+     "name": "Contraction.GradedFlows.shared_values_injective",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SharedValues.lean",
+     "line": 670
+    },
+    {
+     "name": "Contraction.GradedFlows.shared_values_closes",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosingRotation.lean",
+     "line": 250
+    },
+    {
+     "name": "Contraction.GradedFlows.shared_values_closes_one",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ClosingRotation.lean",
+     "line": 299
+    },
+    {
+     "name": "Contraction.Matchings.shared_values_three",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/FlowAndRotation.lean",
+     "line": 325
+    },
+    {
+     "name": "Contraction.Matchings.shared_values_count",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/FlowAndRotationCount.lean",
+     "line": 469
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
@@ -5196,13 +5593,34 @@
    "title": "Disjoint flows",
    "label": "frag:prop-disjoint",
    "file": "sections/s7-fragments.tex",
-   "line": 1524,
-   "end_line": 1541,
+   "line": 1576,
+   "end_line": 1593,
    "section": "7.9",
    "section_title": "Two positions per index",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: (1) Contraction.GradedFlows.disjoint_flows and (2) Contraction.GradedFlows.disjoint_products_cover, for flows renamed apart along a path and every principal unifier, at main b79434d1; (3) Contraction.GradedFlows.disjoint_certificate at main 3ecec2f2; and an equivalence with a weaker hypothesis than that of (3), Contraction.GradedFlows.certificate_iff, at main 7131d00d",
+   "lean": [
+    {
+     "name": "Contraction.GradedFlows.disjoint_flows",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/DisjointFlows.lean",
+     "line": 381
+    },
+    {
+     "name": "Contraction.GradedFlows.disjoint_products_cover",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/DisjointProducts.lean",
+     "line": 292
+    },
+    {
+     "name": "Contraction.GradedFlows.disjoint_certificate",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/DisjointCertificate.lean",
+     "line": 567
+    },
+    {
+     "name": "Contraction.GradedFlows.certificate_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/CertificateEquivalence.lean",
+     "line": 689
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
@@ -5233,8 +5651,8 @@
    "title": "One orbit",
    "label": "frag:prop-one-orbit",
    "file": "sections/s7-fragments.tex",
-   "line": 1565,
-   "end_line": 1581,
+   "line": 1622,
+   "end_line": 1638,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5269,13 +5687,29 @@
    "title": "Shift-graded products",
    "label": "frag:lem-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1617,
-   "end_line": 1631,
+   "line": 1674,
+   "end_line": 1688,
    "section": "7.9",
    "section_title": "Two positions per index",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: (1) Contraction.GradedFlows.shiftGraded_products, (2) Contraction.GradedFlows.shiftGraded_products_left and (3) Contraction.GradedFlows.shiftGraded_products_right, for flows renamed apart along a path and every principal unifier, at main b79434d1",
+   "lean": [
+    {
+     "name": "Contraction.GradedFlows.shiftGraded_products",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean",
+     "line": 552
+    },
+    {
+     "name": "Contraction.GradedFlows.shiftGraded_products_left",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean",
+     "line": 746
+    },
+    {
+     "name": "Contraction.GradedFlows.shiftGraded_products_right",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedFlows.lean",
+     "line": 775
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
@@ -5310,13 +5744,74 @@
    "title": "Shift-graded clauses",
    "label": "frag:thm-shift-graded",
    "file": "sections/s7-fragments.tex",
-   "line": 1646,
-   "end_line": 1666,
+   "line": 1706,
+   "end_line": 1726,
    "section": "7.9",
    "section_title": "Two positions per index",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: (1), with h, c and nu as Contraction.Matchings.hgt, Contraction.Matchings.shiftBound and Contraction.Matchings.stateCount: Contraction.Matchings.OneSymbol.shiftGraded_flow_heights (the bound) and Contraction.Matchings.OneSymbol.shiftGraded_flows_cover (finitely many flows), at main b4bfaee2; (2), Contraction.Matchings.OneSymbol.shiftGraded_satisfiesHeight_bound (H_d for d = h + c nu), Contraction.Matchings.OneSymbol.shiftGraded_isLeast_wordHeights (the least such d) and Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound (the equivalence), and the decision of (H), Contraction.Matchings.OneSymbol.decideSatisfiesH, from the data of the programme and a list of its indices, at main b1f9737b, or from the clauses, Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; these take a symbol b in R, and with no position on R, in particular for R empty, (H) and every H_d hold, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150",
+   "lean": [
+    {
+     "name": "Contraction.Matchings.hgt",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/Matchings.lean",
+     "line": 216
+    },
+    {
+     "name": "Contraction.Matchings.shiftBound",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedClauses.lean",
+     "line": 121
+    },
+    {
+     "name": "Contraction.Matchings.stateCount",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedClauses.lean",
+     "line": 76
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.shiftGraded_flow_heights",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedClauses.lean",
+     "line": 217
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.shiftGraded_flows_cover",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedClauses.lean",
+     "line": 250
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.shiftGraded_satisfiesHeight_bound",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHeights.lean",
+     "line": 271
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.shiftGraded_isLeast_wordHeights",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHeights.lean",
+     "line": 252
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHeights.lean",
+     "line": 280
+    },
+    {
+     "name": "Contraction.Matchings.OneSymbol.decideSatisfiesH",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedDecision.lean",
+     "line": 188
+    },
+    {
+     "name": "Contraction.Matchings.hDecisionOn_eq_some_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
+     "line": 595
+    },
+    {
+     "name": "Contraction.Matchings.satisfiesH_of_forall_not_hasPosition",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
+     "line": 456
+    },
+    {
+     "name": "Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
+     "line": 463
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-fragments.tex",
@@ -5357,8 +5852,8 @@
    "title": "Shift-graded steps",
    "label": "frag:thm-shift-graded-steps",
    "file": "sections/s7-fragments.tex",
-   "line": 1714,
-   "end_line": 1742,
+   "line": 1792,
+   "end_line": 1820,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5399,8 +5894,8 @@
    "title": "An endpoint of exponential height",
    "label": "frag:prop-endpoint-height",
    "file": "sections/s7-fragments.tex",
-   "line": 1825,
-   "end_line": 1832,
+   "line": 1903,
+   "end_line": 1910,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5432,8 +5927,8 @@
    "title": "Chains",
    "label": "frag:ex-chains",
    "file": "sections/s7-fragments.tex",
-   "line": 1876,
-   "end_line": 1891,
+   "line": 1954,
+   "end_line": 1969,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5458,8 +5953,8 @@
    "title": "Counters",
    "label": "frag:prop-counters",
    "file": "sections/s7-fragments.tex",
-   "line": 1897,
-   "end_line": 1903,
+   "line": 1975,
+   "end_line": 1981,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5493,8 +5988,8 @@
    "title": "Ring heights of two clauses",
    "label": "frag:prop-ring-heights",
    "file": "sections/s7-fragments.tex",
-   "line": 1938,
-   "end_line": 1953,
+   "line": 2016,
+   "end_line": 2031,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5529,8 +6024,8 @@
    "title": "Heights above the programme",
    "label": "frag:ex-tall-rings",
    "file": "sections/s7-fragments.tex",
-   "line": 1998,
-   "end_line": 2017,
+   "line": 2076,
+   "end_line": 2095,
    "section": "7.9",
    "section_title": "Two positions per index",
    "status_class": "by hand",
@@ -5561,8 +6056,8 @@
    "title": "Slots",
    "label": "frag:thm-slots",
    "file": "sections/s7-fragments.tex",
-   "line": 2076,
-   "end_line": 2096,
+   "line": 2154,
+   "end_line": 2174,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5598,8 +6093,8 @@
    "title": "Levels",
    "label": "frag:lem-levels",
    "file": "sections/s7-fragments.tex",
-   "line": 2157,
-   "end_line": 2164,
+   "line": 2235,
+   "end_line": 2242,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5645,8 +6140,8 @@
    "title": "Doubling machines",
    "label": "frag:thm-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 2196,
-   "end_line": 2214,
+   "line": 2274,
+   "end_line": 2292,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5699,8 +6194,8 @@
    "title": "Check-and-double flows",
    "label": "frag:cor-check-double",
    "file": "sections/s7-fragments.tex",
-   "line": 2277,
-   "end_line": 2287,
+   "line": 2355,
+   "end_line": 2365,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5739,8 +6234,8 @@
    "title": "Pumping from $0$",
    "label": "frag:prop-pumping-zero",
    "file": "sections/s7-fragments.tex",
-   "line": 2323,
-   "end_line": 2327,
+   "line": 2401,
+   "end_line": 2405,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5772,8 +6267,8 @@
    "title": "Deciding (H) with checks",
    "label": "frag:thm-check-double-cost",
    "file": "sections/s7-fragments.tex",
-   "line": 2348,
-   "end_line": 2359,
+   "line": 2426,
+   "end_line": 2437,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5805,8 +6300,8 @@
    "title": "The conveyor",
    "label": "frag:prop-conveyor",
    "file": "sections/s7-fragments.tex",
-   "line": 2398,
-   "end_line": 2403,
+   "line": 2476,
+   "end_line": 2481,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5838,8 +6333,8 @@
    "title": "One check commuting with the swap",
    "label": "frag:prop-one-check",
    "file": "sections/s7-fragments.tex",
-   "line": 2439,
-   "end_line": 2449,
+   "line": 2517,
+   "end_line": 2527,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5881,8 +6376,8 @@
    "title": "Least uniform height of one check",
    "label": "frag:cor-one-check-height",
    "file": "sections/s7-fragments.tex",
-   "line": 2470,
-   "end_line": 2474,
+   "line": 2548,
+   "end_line": 2552,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5918,8 +6413,8 @@
    "title": "Twisted registers",
    "label": "frag:cor-twisted",
    "file": "sections/s7-fragments.tex",
-   "line": 2490,
-   "end_line": 2495,
+   "line": 2568,
+   "end_line": 2573,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5954,8 +6449,8 @@
    "title": "Who reaches $m + 1$",
    "label": "frag:cor-reaching-top",
    "file": "sections/s7-fragments.tex",
-   "line": 2507,
-   "end_line": 2512,
+   "line": 2585,
+   "end_line": 2590,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -5987,8 +6482,8 @@
    "title": "Live set",
    "label": "frag:lem-live-set",
    "file": "sections/s7-fragments.tex",
-   "line": 2571,
-   "end_line": 2585,
+   "line": 2649,
+   "end_line": 2663,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6027,8 +6522,8 @@
    "title": "One check, decided",
    "label": "frag:thm-one-check-decided",
    "file": "sections/s7-fragments.tex",
-   "line": 2597,
-   "end_line": 2610,
+   "line": 2675,
+   "end_line": 2688,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6072,8 +6567,8 @@
    "title": "Ready pairs",
    "label": "frag:cor-one-check-pairs",
    "file": "sections/s7-fragments.tex",
-   "line": 2632,
-   "end_line": 2638,
+   "line": 2710,
+   "end_line": 2716,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6111,8 +6606,8 @@
    "title": "Functional flows",
    "label": "frag:cor-functional",
    "file": "sections/s7-fragments.tex",
-   "line": 2655,
-   "end_line": 2674,
+   "line": 2733,
+   "end_line": 2752,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6150,8 +6645,8 @@
    "title": "A dead lane",
    "label": "frag:ex-dead-lane",
    "file": "sections/s7-fragments.tex",
-   "line": 2691,
-   "end_line": 2707,
+   "line": 2769,
+   "end_line": 2785,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6184,8 +6679,8 @@
    "title": "Block systems through the check",
    "label": "frag:prop-check-blocks",
    "file": "sections/s7-fragments.tex",
-   "line": 2726,
-   "end_line": 2735,
+   "line": 2804,
+   "end_line": 2813,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6222,8 +6717,8 @@
    "title": "Ready pairs that form a partial injection",
    "label": "frag:prop-ready-injective",
    "file": "sections/s7-fragments.tex",
-   "line": 2749,
-   "end_line": 2760,
+   "line": 2827,
+   "end_line": 2838,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6261,8 +6756,8 @@
    "title": "Lineage starts",
    "label": "frag:prop-lineage-starts",
    "file": "sections/s7-fragments.tex",
-   "line": 2784,
-   "end_line": 2805,
+   "line": 2862,
+   "end_line": 2883,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6298,8 +6793,8 @@
    "title": "Ready pairs that do not form a partial injection",
    "label": "frag:ex-pairs-not-injective",
    "file": "sections/s7-fragments.tex",
-   "line": 2827,
-   "end_line": 2851,
+   "line": 2905,
+   "end_line": 2929,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6333,8 +6828,8 @@
    "title": "Prescribed live sets",
    "label": "frag:lem-prescribed-live-set",
    "file": "sections/s7-fragments.tex",
-   "line": 2860,
-   "end_line": 2870,
+   "line": 2938,
+   "end_line": 2948,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6366,8 +6861,8 @@
    "title": "Levels that grow",
    "label": "frag:ex-levels-grow",
    "file": "sections/s7-fragments.tex",
-   "line": 2873,
-   "end_line": 2900,
+   "line": 2951,
+   "end_line": 2978,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6403,8 +6898,8 @@
    "title": "Outside both cases",
    "label": "frag:ex-outside-cases",
    "file": "sections/s7-fragments.tex",
-   "line": 2903,
-   "end_line": 2921,
+   "line": 2981,
+   "end_line": 2999,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6440,8 +6935,8 @@
    "title": "Relays of sums",
    "label": "frag:prop-relay-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2960,
-   "end_line": 2963,
+   "line": 3038,
+   "end_line": 3041,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6475,8 +6970,8 @@
    "title": "Relays do not decide sums",
    "label": "frag:ex-relay-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 2971,
-   "end_line": 2994,
+   "line": 3049,
+   "end_line": 3072,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6511,8 +7006,8 @@
    "title": "Sums of check-and-double flows",
    "label": "frag:ex-check-double-sums",
    "file": "sections/s7-fragments.tex",
-   "line": 3000,
-   "end_line": 3032,
+   "line": 3078,
+   "end_line": 3110,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6547,8 +7042,8 @@
    "title": "A level $7$ at depth $2$",
    "label": "frag:ex-level-seven",
    "file": "sections/s7-fragments.tex",
-   "line": 3037,
-   "end_line": 3061,
+   "line": 3115,
+   "end_line": 3139,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6582,8 +7077,8 @@
    "title": "A level $9$ at depth $2$",
    "label": "frag:ex-level-nine",
    "file": "sections/s7-fragments.tex",
-   "line": 3066,
-   "end_line": 3101,
+   "line": 3144,
+   "end_line": 3179,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6617,8 +7112,8 @@
    "title": "Halving",
    "label": "frag:ex-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 3106,
-   "end_line": 3111,
+   "line": 3184,
+   "end_line": 3189,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6643,8 +7138,8 @@
    "title": "Halving slots",
    "label": "frag:prop-halving",
    "file": "sections/s7-fragments.tex",
-   "line": 3140,
-   "end_line": 3159,
+   "line": 3218,
+   "end_line": 3237,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6670,8 +7165,8 @@
    "title": "Gated laps",
    "label": "frag:lem-gated-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 3208,
-   "end_line": 3224,
+   "line": 3286,
+   "end_line": 3302,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6707,8 +7202,8 @@
    "title": "Surplus",
    "label": "frag:lem-surplus",
    "file": "sections/s7-fragments.tex",
-   "line": 3250,
-   "end_line": 3260,
+   "line": 3328,
+   "end_line": 3338,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6741,8 +7236,8 @@
    "title": "Laps at fixed points",
    "label": "frag:lem-fixed-laps",
    "file": "sections/s7-fragments.tex",
-   "line": 3270,
-   "end_line": 3282,
+   "line": 3348,
+   "end_line": 3360,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6776,8 +7271,8 @@
    "title": "Ring criterion",
    "label": "frag:thm-ring-criterion",
    "file": "sections/s7-fragments.tex",
-   "line": 3302,
-   "end_line": 3312,
+   "line": 3380,
+   "end_line": 3390,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6811,8 +7306,8 @@
    "title": "Doubling machines with halving",
    "label": "frag:thm-halving-machines",
    "file": "sections/s7-fragments.tex",
-   "line": 3352,
-   "end_line": 3360,
+   "line": 3430,
+   "end_line": 3438,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6853,8 +7348,8 @@
    "title": "Levels under (H)",
    "label": "frag:thm-level-bound",
    "file": "sections/s7-fragments.tex",
-   "line": 3403,
-   "end_line": 3407,
+   "line": 3481,
+   "end_line": 3485,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6887,8 +7382,8 @@
    "title": "Deciding (H) on doubling machines",
    "label": "frag:cor-deciding-doubling",
    "file": "sections/s7-fragments.tex",
-   "line": 3420,
-   "end_line": 3433,
+   "line": 3498,
+   "end_line": 3511,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6922,8 +7417,8 @@
    "title": "Doubling machines without negative cycles",
    "label": "frag:thm-no-negative-cycle",
    "file": "sections/s7-fragments.tex",
-   "line": 3450,
-   "end_line": 3464,
+   "line": 3528,
+   "end_line": 3542,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6960,8 +7455,8 @@
    "title": "A pop at exponential level",
    "label": "frag:ex-pop",
    "file": "sections/s7-fragments.tex",
-   "line": 3489,
-   "end_line": 3527,
+   "line": 3567,
+   "end_line": 3605,
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "by hand",
@@ -6995,8 +7490,8 @@
    "title": "Limits of recognition",
    "label": "frag:thm-limits",
    "file": "sections/s7-fragments.tex",
-   "line": 3565,
-   "end_line": 3592,
+   "line": 3643,
+   "end_line": 3670,
    "section": "7.11",
    "section_title": "Limits",
    "status_class": "by hand",
@@ -10112,8 +10607,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1376,
-   "end_line": 1385,
+   "line": 1418,
+   "end_line": 1427,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -10124,8 +10619,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1694,
-   "end_line": 1701,
+   "line": 1772,
+   "end_line": 1779,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -10136,8 +10631,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1767,
-   "end_line": 1775,
+   "line": 1845,
+   "end_line": 1853,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -10148,8 +10643,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1848,
-   "end_line": 1869,
+   "line": 1926,
+   "end_line": 1947,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
@@ -10160,8 +10655,8 @@
   },
   {
    "file": "sections/s7-fragments.tex",
-   "line": 1987,
-   "end_line": 1995,
+   "line": 2065,
+   "end_line": 2073,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
