@@ -15084,17 +15084,17 @@
     {
      "name": "Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/LeafTensors.lean",
-     "line": 425
+     "line": 428
     },
     {
      "name": "Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff_isProofNet",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/LeafTensors.lean",
-     "line": 453
+     "line": 460
     },
     {
      "name": "Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/LeafTensors.lean",
-     "line": 470
+     "line": 477
     }
    ],
    "proofs": [

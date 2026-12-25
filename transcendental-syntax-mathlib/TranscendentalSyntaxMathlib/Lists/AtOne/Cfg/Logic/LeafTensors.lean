@@ -399,19 +399,22 @@ theorem exists_bijOn_toMul_eq_prod_wire (hG : G.pars = 0)
     {z : Additive (CfgSeries Sym)}
     (hz : z ∈ slackUniformPoints (CfgSeries.slackInterpretations q s o atom)
       (G :: inputs.map Formula.leaf)) :
-    ∃ τ : Sym → Sym, (∀ b ∈ G.leaves, τ b ∈ inputs ∧ atom (τ b) = atom b) ∧
-      Set.InjOn τ ↑G.leaves ∧ (∀ a ∈ inputs, ∃ b ∈ G.leaves, τ b = a) ∧
+    ∃ τ : Sym → Sym, Set.BijOn τ ↑G.leaves {a | a ∈ inputs} ∧
+      (∀ b ∈ G.leaves, atom (τ b) = atom b) ∧
       Additive.toMul z = ∏ b ∈ G.leaves,
         CfgSeries.wire (orientedPair s b (τ b)).1 (orientedPair s b (τ b)).2 := by
   obtain ⟨τ, hτ, hzτ⟩ := exists_toMul_eq_prod_wire hG hd hin hout hz
   have hsurj := surjOn_of_toMul_eq_prod_wire hG hd hin hout hz hzτ
   have hnodup : inputs.Nodup :=
     Sequent.distinctLeaves_map_leaf.1 (Sequent.distinctLeaves_cons.1 hd).2.2
-  refine ⟨τ, hτ, Finset.injOn_of_surjOn_of_card_le τ
+  refine ⟨τ, ⟨fun b hb => (hτ b hb).1, Finset.injOn_of_surjOn_of_card_le τ
     (fun b hb => List.mem_toFinset.2 (hτ b hb).1) (fun a ha => ?_)
-    (le_of_eq (by rw [List.toFinset_card_of_nodup hnodup, hcard])), hsurj, hzτ⟩
-  obtain ⟨b, hb, rfl⟩ := hsurj a (List.mem_toFinset.1 ha)
-  exact ⟨b, hb, rfl⟩
+    (le_of_eq (by rw [List.toFinset_card_of_nodup hnodup, hcard])), fun a ha => ?_⟩,
+    fun b hb => (hτ b hb).2, hzτ⟩
+  · obtain ⟨b, hb, rfl⟩ := hsurj a (List.mem_toFinset.1 ha)
+    exact ⟨b, hb, rfl⟩
+  · obtain ⟨b, hb, rfl⟩ := hsurj a ha
+    exact ⟨b, hb, rfl⟩
 
 /-- **The uniform points of leaves beside a tensor of leaves are the series of its proofs**
 (Paper III at main 67ceca11, Theorem 8.29 (LOG-468), item (1), for the interpretations of
@@ -435,13 +438,17 @@ theorem mem_slackUniformPoints_iff (hG : G.pars = 0)
   · intro hz
     obtain ⟨hdG, hdisj, hdl⟩ := Sequent.distinctLeaves_cons.1 hd
     rw [Sequent.leaves_map_leaf] at hdisj
-    obtain ⟨τ, hτ, hinj, hsurj, hzτ⟩ := exists_bijOn_toMul_eq_prod_wire hG hd hcard hin hout hz
+    obtain ⟨τ, ⟨hmaps, hinj, hsurj⟩, hatom, hzτ⟩ :=
+      exists_bijOn_toMul_eq_prod_wire hG hd hcard hin hout hz
+    have hτ : ∀ b ∈ G.leaves, τ b ∈ inputs := fun b hb => hmaps hb
     refine ⟨G.leaves.image fun b => orientedPair s b (τ b),
       ProofLinking.of_leafTensor τ hG hdG (Sequent.distinctLeaves_map_leaf.1 hdl)
-        (fun b hb => ⟨(hτ b hb).1, (hτ b hb).2, ?_⟩) hinj hsurj, ?_⟩
-    · rw [hin _ (hτ b hb).1, (hτ b hb).2, hout b hb, Sign.flip_flip]
+        (fun b hb => ⟨hτ b hb, hatom b hb, ?_⟩) hinj fun a ha => ?_, ?_⟩
+    · rw [hin _ (hτ b hb), hatom b hb, hout b hb, Sign.flip_flip]
+    · obtain ⟨b, hb, rfl⟩ := hsurj ha
+      exact ⟨b, hb, rfl⟩
     · rw [Finset.prod_image (injOn_orientedPair (s := s) hdisj fun b hb =>
-        List.mem_toFinset.2 (hτ b hb).1), ← hzτ, ofMul_toMul]
+        List.mem_toFinset.2 (hτ b hb)), ← hzτ, ofMul_toMul]
   · rintro ⟨L, hL, rfl⟩ T ⟨A, rfl⟩
     exact CfgSeries.prod_wire_mem_seqPoints A hL hd
 
@@ -481,11 +488,12 @@ theorem slackUniformPoints_axiom {i j : Sym} (hij : i ≠ j) (hi : s i = .pos) (
   rw [Set.mem_singleton_iff]
   constructor
   · intro hz
-    obtain ⟨τ, hτ, -, -, hzτ⟩ := exists_bijOn_toMul_eq_prod_wire (G := .leaf j) (inputs := [i])
+    obtain ⟨τ, hτ, -, hzτ⟩ := exists_bijOn_toMul_eq_prod_wire (G := .leaf j) (inputs := [i])
       (ε := fun _ => .pos) rfl hd (Finset.card_singleton j)
       (fun a ha => by rw [List.mem_singleton.1 ha]; exact hi)
       (fun b hb => by rw [Finset.mem_singleton.1 hb]; exact hj) hz
-    have hτj : τ j = i := List.mem_singleton.1 (hτ j (Finset.mem_singleton_self j)).1
+    have hτj : τ j = i :=
+      List.mem_singleton.1 (hτ.mapsTo (Finset.mem_singleton_self j) : τ j ∈ [i])
     rw [← ofMul_toMul z, hzτ, Formula.leaves, Finset.prod_singleton, hτj, orientedPair, hj,
       ite_eq_right (by decide)]
   · rintro rfl T ⟨A, rfl⟩
