@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Abel
 import TranscendentalSyntaxMathlib.ProofNets.MixCounts
+import TranscendentalSyntaxMathlib.ProofNets.ParInversion
 import TranscendentalSyntaxMathlib.UniformPoints.Slack
 import TranscendentalSyntaxMathlib.UniformPoints.Soundness
 
@@ -21,15 +22,19 @@ scalar of the focus (`0` when `m = 0`).
   of `j` to points of `i`, and the tests of `i` to points of `j`. Then, and only then, it is a
   point of `α* ⅋ α`.
 * **The par rule** (`SlackInterpretation.mem_seqPoints_par`): the same series, by staging.
+  Conversely a point of `Γ, G ⅋ H` is a point of `Γ, G, H`
+  (`SlackInterpretation.mem_seqPoints_of_mem_par`), so that the points of a sequent with
+  distinct leaves are the points of the par of its formulas, `Sequent.par`
+  (`SlackInterpretation.seqPoints_eq_points_par`).
 * **The tensor rule** (`SlackInterpretation.add_mem_seqPoints_tensor`): the sum, by
   independent parts at the tensor; at another formula, a test of `G ⊗ H`, a map, carries the
   point of `H` that the second premise gives to a test of `G`, by staging.
 * **The binary mix rule** (`IsMixScalar`, `add_mem_mapsOn_of_isMixScalar`,
-  `SlackInterpretation.mix_mem_seqPoints`): Proposition 8.15(3). A *mix scalar* `d` of the focus
-  is a scalar with `d + c = 0` for every accepted scalar `c`; in Paper III a map `⊥ → 1`, which
-  over `Kar(Cfg)` at the focus `=λ[ ]` is `λ⁻¹[ ]`. Adding it carries the points of `A ⊗ B` to
-  points of `A ⅋ B` and the tests of `A ⅋ B` to tests of `A ⊗ B`, and the series `d + λ₁ + λ₂`
-  of the premises to a point of the conclusion.
+  `add_mem_mapsOn_tests_of_isMixScalar`, `SlackInterpretation.mix_mem_seqPoints`): Proposition
+  8.15(3). A *mix scalar* `d` of the focus is a scalar with `d + c = 0` for every accepted scalar
+  `c`; in Paper III a map `⊥ → 1`, which over `Kar(Cfg)` at the focus `=λ[ ]` is `λ⁻¹[ ]`.
+  Adding it carries the points of `A ⊗ B` to points of `A ⅋ B` and the tests of `A ⅋ B` to tests
+  of `A ⊗ B`, and the series `d + λ₁ + λ₂` of the premises to a point of the conclusion.
 * **Proofs** (`SlackInterpretation.mixSeries_mem_seqPoints`,
   `SlackInterpretation.linkSeries_mem_seqPoints`, `IsProofNet.linkSeries_mem_slackUniformPoints`,
   `IsMixNet.mixSeries_mem_slackUniformPoints`): by induction on the proof with its mix rules
@@ -49,8 +54,10 @@ Core declarations used: `Sign`, `Sign.flip`, `Sign.flip_flip`. Package declarati
 `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Formula.dual`, `Formula.leaves_dual`,
 `Formula.tensors`, `Sequent.leaves`,
 `Sequent.leaves_cons`, `Sequent.leaves_nil`, `Sequent.leaves_append`, `Sequent.leaves_perm`,
-`Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons`, `Sequent.distinctLeaves_append`,
-`Sequent.distinctLeaves_cons_cons_of_par`, `Sequent.distinctLeaves_of_tensor`,
+`Sequent.DistinctLeaves`, `Sequent.DistinctLeaves.perm`, `Sequent.distinctLeaves_cons`,
+`Sequent.distinctLeaves_append`, `Sequent.par`, `Sequent.par_cons`,
+`Sequent.distinctLeaves_par_cons`, `Sequent.distinctLeaves_cons_cons_of_par`,
+`Sequent.distinctLeaves_of_tensor`,
 `Sequent.tensors`, `ProofLinking`, `ProofLinking.exists_counted`,
 `ProofLinking.disjoint_of_disjoint_leaves`, `CountedProofLinking`,
 `CountedProofLinking.proofLinking`, `CountedProofLinking.card_eq`, `IsProofNet`, `IsMixNet`,
@@ -108,6 +115,27 @@ theorem add_mem_mapsOn_of_isMixScalar {q : Ser → Prop} {d : Ser} (hd : IsMixSc
       hd.2 _ hc (hVY v hv y hy), add_zero]
     exact hu
 
+/-- **The binary mix rule on slack types, the tests** (Paper III at main 556a49f3, Proposition
+8.15 (LOG-455), item (3), the tests of "`c⁻¹ · id` is a map `A ⊗ B → A ⅋ B`"), read in one set of
+symbols: for slack types `(U, X)` on `P` and `(V, Y)` on `Q`, with `P` and `Q` disjoint, and a
+mix scalar `d`, the series `d + (x + y)` is a map from `(U, X)` to `(Y, V)`, a test of `A ⊗ B`,
+for every test `x` of the first and `y` of the second. This is `add_mem_mapsOn_of_isMixScalar`
+for the duals `(X, U)` and `(Y, V)`, with the signs flipped. -/
+theorem add_mem_mapsOn_tests_of_isMixScalar {q : Ser → Prop} {d : Ser} (hd : IsMixScalar q d)
+    {t : Sym → Sign} {P Q : Set Sym} (hPQ : Disjoint P Q) {U X V Y : Set Ser}
+    (hU : ∀ u ∈ U, LiesOn u t P) (hX : ∀ x ∈ X, LiesOn x (flipSigns t) P)
+    (hUX : ∀ u ∈ U, ∀ x ∈ X, q (execute P (u + x)))
+    (hV : ∀ v ∈ V, LiesOn v t Q) (hY : ∀ y ∈ Y, LiesOn y (flipSigns t) Q)
+    (hVY : ∀ v ∈ V, ∀ y ∈ Y, q (execute Q (v + y))) {x y : Ser} (hx : x ∈ X) (hy : y ∈ Y) :
+    d + (x + y) ∈ mapsOn (flipSigns t) P Q U Y V X := by
+  refine add_mem_mapsOn_of_isMixScalar hd hPQ hX (fun u hu => ?_)
+    (fun x hx u hu => by rw [add_comm]; exact hUX u hu x hx) hY (fun v hv => ?_)
+    (fun y hy v hv => by rw [add_comm]; exact hVY v hv y hy) hx hy
+  · rw [flipSigns_flipSigns]
+    exact hU u hu
+  · rw [flipSigns_flipSigns]
+    exact hV v hv
+
 variable [DecidableEq Sym] {q : Ser → Prop} {s : Sym → Sign} {Atom : Type w}
   {atom : Sym → Atom}
 
@@ -132,15 +160,9 @@ theorem add_mem_tests_tensor_of_par {d : Ser} (hd : IsMixScalar q d) {G H : Form
     (hG : G.DistinctLeaves) (hH : H.DistinctLeaves) (hGH : Disjoint G.leaves H.leaves) {x : Ser}
     (hx : x ∈ T.tests (.par G H)) : d + x ∈ T.tests (.tensor G H) := by
   obtain ⟨x, hx, y, hy, rfl⟩ := hx
-  refine add_mem_mapsOn_of_isMixScalar hd (Finset.disjoint_coe.2 hGH)
-    (fun _ h => T.liesOn_of_mem_tests h) (fun _ h => ?_)
-    (fun x hx u hu => by rw [add_comm]; exact T.meet hG u hu x hx)
-    (fun _ h => T.liesOn_of_mem_tests h) (fun _ h => ?_)
-    (fun y hy v hv => by rw [add_comm]; exact T.meet hH v hv y hy) hx hy
-  · rw [flipSigns_flipSigns]
-    exact T.liesOn_of_mem_points h
-  · rw [flipSigns_flipSigns]
-    exact T.liesOn_of_mem_points h
+  exact add_mem_mapsOn_tests_of_isMixScalar hd (Finset.disjoint_coe.2 hGH)
+    (fun _ h => T.liesOn_of_mem_points h) (fun _ h => T.liesOn_of_mem_tests h) (T.meet hG)
+    (fun _ h => T.liesOn_of_mem_points h) (fun _ h => T.liesOn_of_mem_tests h) (T.meet hH) hx hy
 
 /-- The leaves of a formula taken out of a sequent, and of the rest, are inside the leaves of
 the sequent. -/
@@ -249,6 +271,74 @@ theorem mem_seqPoints_par {G H : Formula Sym} {Γ : List (Formula Sym)}
     rw [hl]
     exact hz.2.2 F (G :: H :: k) (((hk.cons H).cons G).trans (List.perm_middle (l₁ := [G, H])))
       x hx'
+
+/-- **The par rule, inverted**: a point of `Γ, G ⅋ H` is a point of `Γ, G, H`. Executing the
+other formulas and then `H` (or `G`) is executing all the formulas but `G` (or `H`), by
+staging. -/
+theorem mem_seqPoints_of_mem_par {G H : Formula Sym} {Γ : List (Formula Sym)}
+    (hd : Sequent.DistinctLeaves (.par G H :: Γ)) {z : Ser}
+    (hz : z ∈ T.seqPoints (.par G H :: Γ)) : z ∈ T.seqPoints (G :: H :: Γ) := by
+  obtain ⟨-, hdisj, -⟩ := Sequent.distinctLeaves_cons.1 hd
+  rw [Formula.leaves, Finset.disjoint_union_left] at hdisj
+  have hleaves : Sequent.leaves (.par G H :: Γ) = Sequent.leaves (G :: H :: Γ) := by
+    simp only [Sequent.leaves_cons, Formula.leaves, Finset.union_assoc]
+  have hpar := hz.2.2 (.par G H) Γ (List.Perm.refl _)
+  refine ⟨by rw [← hleaves]; exact hz.1, fun h => absurd h (List.cons_ne_nil _ _),
+    fun F Δ hp x hx => ?_⟩
+  rcases perm_cons_cases hp with ⟨rfl, hp'⟩ | ⟨k, hk, hΔ⟩
+  · rw [← T.seqTests_perm hp', seqTests_cons] at hx
+    rw [← Sequent.leaves_perm hp']
+    obtain ⟨y, hy, w, hw, rfl⟩ := hx
+    have hy' : NoLiteralOn y ↑(Sequent.leaves Γ) := T.noLiteralOn_of_mem_tests hy hdisj.2
+    have h := (hpar w hw).2.2 y hy
+    rwa [add_comm y, execute_add_execute _ _ _ _ hy', show w + z + y = y + w + z by abel,
+      Set.union_comm, ← Finset.coe_union, ← Sequent.leaves_cons] at h
+  · rcases perm_cons_cases hk with ⟨rfl, hk'⟩ | ⟨k', hk', hk''⟩
+    · have hΔ' : Δ.Perm (G :: Γ) := hΔ.trans (hk'.symm.cons G)
+      rw [T.seqTests_perm hΔ', seqTests_cons] at hx
+      rw [Sequent.leaves_perm hΔ']
+      obtain ⟨y, hy, w, hw, rfl⟩ := hx
+      have hy' : NoLiteralOn y ↑(Sequent.leaves Γ) := T.noLiteralOn_of_mem_tests hy hdisj.1
+      have h := (hpar w hw).2.1 y hy
+      rwa [add_comm y, execute_add_execute _ _ _ _ hy', show w + z + y = y + w + z by abel,
+        Set.union_comm, ← Finset.coe_union, ← Sequent.leaves_cons] at h
+    · have hΔ' : Δ.Perm (G :: H :: k') := hΔ.trans (hk''.cons G)
+      rw [T.seqTests_perm hΔ'] at hx
+      rw [Sequent.leaves_perm hΔ']
+      have hx' : x ∈ T.seqTests (.par G H :: k') := by
+        rw [seqTests_cons, tests_par, add_assoc]
+        exact hx
+      have hl : Sequent.leaves (.par G H :: k') = Sequent.leaves (G :: H :: k') := by
+        simp only [Sequent.leaves_cons, Formula.leaves, Finset.union_assoc]
+      rw [← hl]
+      exact hz.2.2 F (.par G H :: k') ((hk'.cons _).trans (List.Perm.swap _ _ _)) x hx'
+
+/-- **The par of the first formulas of a sequent**: for a sequent `G, Γ, Ξ` with distinct leaves,
+the points of `G, Γ, Ξ` are those of `Sequent.par G Γ, Ξ`, by the par rule and its inverse. -/
+theorem seqPoints_par_append : ∀ {G : Formula Sym} {Γ Ξ : List (Formula Sym)},
+    Sequent.DistinctLeaves (G :: (Γ ++ Ξ)) →
+      T.seqPoints (G :: (Γ ++ Ξ)) = T.seqPoints (Sequent.par G Γ :: Ξ)
+  | _, [], _, _ => rfl
+  | G, H :: Γ, Ξ, hd => by
+    have hp : (G :: (H :: Γ ++ Ξ)).Perm (H :: (Γ ++ G :: Ξ)) :=
+      (List.Perm.swap H G _).trans ((List.perm_middle (a := G) (l₁ := Γ) (l₂ := Ξ)).symm.cons H)
+    have hd' : Sequent.DistinctLeaves (.par G (Sequent.par H Γ) :: Ξ) :=
+      Sequent.distinctLeaves_par_cons (Γ := H :: Γ) hd
+    rw [T.seqPoints_perm hp, seqPoints_par_append (hd.perm hp),
+      T.seqPoints_perm (List.Perm.swap G (Sequent.par H Γ) Ξ), Sequent.par_cons]
+    exact Set.Subset.antisymm (fun _ hz => T.mem_seqPoints_par hd' hz)
+      fun _ hz => T.mem_seqPoints_of_mem_par hd' hz
+
+/-- **The points of a sequent are those of the par of its formulas** (Paper III at main
+556a49f3, Section 5, the paragraph "Formulas and proofs": a sequent "is the par of its
+formulas"): for a sequent `G, Γ` with distinct leaves, the points that `seqPoints` gives it, as
+in the proof of Theorem 8.29 (LOG-468), are the points of the type of `Sequent.par G Γ`. -/
+theorem seqPoints_eq_points_par {G : Formula Sym} {Γ : List (Formula Sym)}
+    (hd : Sequent.DistinctLeaves (G :: Γ)) :
+    T.seqPoints (G :: Γ) = T.points (Sequent.par G Γ) := by
+  have h := T.seqPoints_par_append (G := G) (Γ := Γ) (Ξ := []) (by rwa [List.append_nil])
+  rw [List.append_nil] at h
+  rw [h, T.seqPoints_singleton]
 
 /-- **The tensor rule** (Paper III at main 556a49f3, Theorem 8.20 (LOG-460), the tensor case of
 its proof): if `z` is a point of `Γ, G` and `w` one of `Δ, H`, then `z + w` is a point of
@@ -618,11 +708,15 @@ theorem type_dual (X : Finset Sym) :
       · exact h.2 (Finset.mem_coe.1 ha)
     simp only [flipSigns, flipSignsOn_of_mem ha', Sign.flip_flip]
 
+/-- The points of the dual of a formula, with the signs of its leaves flipped and their types
+dualised, are the tests of the formula. -/
 theorem points_dual (F : Formula Sym) :
     (T.flipOn F.leaves).points (Formula.dual F) = T.tests F := by
   rw [points, T.type_dual F.leaves F subset_rfl]
   rfl
 
+/-- The tests of the dual of a formula, with the signs of its leaves flipped and their types
+dualised, are the points of the formula. -/
 theorem tests_dual (F : Formula Sym) :
     (T.flipOn F.leaves).tests (Formula.dual F) = T.points F := by
   rw [tests, T.type_dual F.leaves F subset_rfl]
@@ -699,7 +793,7 @@ theorem cut_mem_seqPoints {A : Formula Sym} {Γ Δ : List (Formula Sym)}
     rw [← T.tests_dual A] at ht
     have hT₂ := T.flipOn_seqTests_of_disjoint A.leaves hk₂A
     have hF := hw.2.2 F (Formula.dual A :: k₂) ((hk₂.cons _).trans (List.Perm.swap _ _ _)) _
-      ⟨_, ht, x₂, by rw [hT₂]; exact hx₂, rfl⟩
+      ⟨_, ht, x₂, (by rw [hT₂]; exact hx₂ : x₂ ∈ (T.flipOn A.leaves).seqTests k₂), rfl⟩
     rw [T.flipOn_points_of_disjoint A.leaves hFA] at hF
     have e₁ : NoLiteralOn (x₁ + x₂) ↑A.leaves :=
       (T.noLiteralOn_of_mem_seqTests hx₁ hAΓ.symm).add

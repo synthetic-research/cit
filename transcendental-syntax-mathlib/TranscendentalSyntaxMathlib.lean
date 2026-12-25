@@ -138,6 +138,7 @@ import TranscendentalSyntaxMathlib.UniformPoints.Execution
 import TranscendentalSyntaxMathlib.UniformPoints.Formulas
 import TranscendentalSyntaxMathlib.UniformPoints.Polars
 import TranscendentalSyntaxMathlib.UniformPoints.Readings
+import TranscendentalSyntaxMathlib.UniformPoints.Sequents
 import TranscendentalSyntaxMathlib.UniformPoints.Shifts
 import TranscendentalSyntaxMathlib.UniformPoints.Slack
 import TranscendentalSyntaxMathlib.UniformPoints.SlackSoundness

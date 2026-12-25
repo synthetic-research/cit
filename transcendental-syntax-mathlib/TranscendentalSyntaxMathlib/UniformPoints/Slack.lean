@@ -1,6 +1,7 @@
 import Mathlib.Tactic.Abel
 import TranscendentalSyntaxMathlib.ProofNets.Linkings
 import TranscendentalSyntaxMathlib.UniformPoints.Polars
+import TranscendentalSyntaxMathlib.UniformPoints.Sequents
 
 /-!
 # Formulas interpreted by slack types
@@ -31,22 +32,23 @@ model in place of the product (in the model of the series at 1 under the product
   `G ⅋ H` the tests are the sums of tests, and the points the maps from `G*` to `H`. For a formula
   with distinct leaves, the type is slack (`SlackInterpretation.meet`).
 * **The type of a sequent** (`SlackInterpretation.seqTests`, `SlackInterpretation.seqPoints`):
-  the tests are the sums of a test of each formula; a point is a series on the leaves that, for
-  each formula `F` and all tests of the others, executed on their leaves, gives a point of `F`,
-  and, for the empty sequent, an accepted scalar. It does not depend on the order of the formulas
-  (`seqPoints_perm`), a sequent of one formula has the points of the formula
-  (`seqPoints_singleton`), and its points meet its tests in accepted outcomes
-  (`meet_seqTests`).
+  the tests are the sums of a test of each formula (`seqTestsOf`, in `Sequents.lean`); a point
+  is a series on the leaves that, for each formula `F` and all tests of the others, executed on
+  their leaves, gives a point of `F`, and, for the empty sequent, an accepted scalar. It does
+  not depend on the order of the formulas (`seqPoints_perm`), a sequent of one formula has the
+  points of the formula (`seqPoints_singleton`), and its points meet its tests in accepted
+  outcomes (`meet_seqTests`). For distinct leaves these are the points of the par of the
+  formulas (`seqPoints_eq_points_par`, in `SlackSoundness.lean`, by the par rule).
 * **Uniform points** (`slackUniformPoints`): the points of the type of a sequent in every
   interpretation of a given class.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Sequent.leaves`, `Sequent.leaves_cons`, `Sequent.leaves_nil`,
-`Sequent.leaves_append`, `Sequent.leaves_perm`, `Sequent.DistinctLeaves`,
-`Sequent.distinctLeaves_cons` (from `ProofNets/`); `OneSetExecution`, `LiesOn`, `NoLiteralOn`,
-`flipSigns`, `liesOn_zero`, `LiesOn.add`, `LiesOn.mono`, `LiesOn.mem`, `LiesOn.noLiteralOn`,
-`execute_add_execute`, `execute_empty` (from `Execution.lean`); `liesOn_of_mem_add` (from
-`Polars.lean`).
+`Sequent.leaves_perm`, `Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons` (from
+`ProofNets/`); `OneSetExecution`, `LiesOn`, `NoLiteralOn`, `flipSigns`, `LiesOn.mono`,
+`LiesOn.mem`, `LiesOn.noLiteralOn`, `liesOn_execute_add`, `execute_add_execute`, `execute_empty`
+(from `Execution.lean`); `liesOn_of_mem_add` (from `Polars.lean`); `seqTestsOf`,
+`seqTestsOf_append`, `seqTestsOf_perm`, `liesOn_of_mem_seqTestsOf` (from `Sequents.lean`).
 -/
 
 namespace Contraction.UniformPoints
@@ -116,16 +118,12 @@ theorem liesOn_congr {σ : Ser} {t t' : Sym → Sign} {R : Set Sym} (h : ∀ a �
     fun hσ a s' ha => ⟨(hσ a s' ha).1, (hσ a s' ha).2.trans (h a (hσ a s' ha).1).symm⟩⟩
 
 /-- Executing `Q` beside a series whose literals all lie on `Q` leaves, of a series on `P ∪ Q`,
-a series on `P`. -/
+a series on `P`: `liesOn_execute_add` with `R = P ∪ Q` and `A = Q`. -/
 theorem liesOn_execute_add_union {z x : Ser} {t : Sym → Sign} {P Q : Set Sym}
     (hz : LiesOn z t (P ∪ Q)) (hx : ∀ a s', HasLiteral x a s' → a ∈ Q) :
     LiesOn (execute Q (x + z)) t P := by
-  intro a s' ha
-  obtain ⟨haQ, ha⟩ := hasLiteral_execute ha
-  rcases hasLiteral_add ha with ha | ha
-  · exact absurd (hx a s' ha) haQ
-  · obtain ⟨haPQ, hs⟩ := hz a s' ha
-    exact ⟨haPQ.resolve_right haQ, hs⟩
+  rw [add_comm]
+  exact (liesOn_execute_add hz hx).mono fun a ha => ha.1.resolve_right ha.2
 
 /-! ## Interpretations by slack types -/
 
@@ -245,10 +243,10 @@ theorem meet : ∀ {F : Formula Sym}, F.DistinctLeaves → ∀ u ∈ T.points F,
 
 /-! ### Sequents -/
 
-/-- The tests of a sequent, the par of its formulas: the sums of a test of each formula. -/
-def seqTests : List (Formula Sym) → Set Ser
-  | [] => 0
-  | G :: Γ => T.tests G + seqTests Γ
+/-- The tests of a sequent, the par of its formulas: the sums of a test of each formula
+(`seqTestsOf` of `Sequents.lean`, for the tests of the types of the formulas). -/
+def seqTests (Γ : List (Formula Sym)) : Set Ser :=
+  seqTestsOf T.tests Γ
 
 /-- **The points of a sequent** (Paper III at main 556a49f3, the proof of Theorem 8.29
 (LOG-468), from Proposition 8.15(1) and (4)): the series on its leaves that, for each formula `F`
@@ -265,31 +263,17 @@ def seqPoints (Γ : List (Formula Sym)) : Set Ser :=
 @[simp] theorem seqTests_cons (G : Formula Sym) (Γ : List (Formula Sym)) :
     T.seqTests (G :: Γ) = T.tests G + T.seqTests Γ := rfl
 
-theorem seqTests_append :
-    ∀ (Γ Δ : List (Formula Sym)), T.seqTests (Γ ++ Δ) = T.seqTests Γ + T.seqTests Δ
-  | [], Δ => by simp
-  | G :: Γ, Δ => by simp [seqTests_append Γ Δ, add_assoc]
+theorem seqTests_append (Γ Δ : List (Formula Sym)) :
+    T.seqTests (Γ ++ Δ) = T.seqTests Γ + T.seqTests Δ :=
+  seqTestsOf_append T.tests Γ Δ
 
 theorem seqTests_perm {Γ Δ : List (Formula Sym)} (h : Γ.Perm Δ) :
-    T.seqTests Γ = T.seqTests Δ := by
-  induction h with
-  | nil => rfl
-  | cons G _ ih => simp [ih]
-  | swap G H Γ => simp [add_left_comm]
-  | trans _ _ ih ih' => exact ih.trans ih'
+    T.seqTests Γ = T.seqTests Δ :=
+  seqTestsOf_perm T.tests h
 
-theorem liesOn_of_mem_seqTests :
-    ∀ {Γ : List (Formula Sym)} {x : Ser},
-    x ∈ T.seqTests Γ → LiesOn x (flipSigns s) ↑(Sequent.leaves Γ)
-  | [], x, hx => by
-    rw [seqTests_nil, Set.mem_zero] at hx
-    rw [hx]
-    exact liesOn_zero _ _
-  | G :: Γ, _, hx => by
-    obtain ⟨a, ha, b, hb, rfl⟩ := hx
-    rw [Sequent.leaves_cons, Finset.coe_union]
-    exact ((T.liesOn_of_mem_tests ha).mono Set.subset_union_left).add
-      ((liesOn_of_mem_seqTests hb).mono Set.subset_union_right)
+theorem liesOn_of_mem_seqTests {Γ : List (Formula Sym)} {x : Ser} (hx : x ∈ T.seqTests Γ) :
+    LiesOn x (flipSigns s) ↑(Sequent.leaves Γ) :=
+  liesOn_of_mem_seqTestsOf (fun _ _ h => T.liesOn_of_mem_tests h) hx
 
 /-- A point of a formula has no literal off its leaves. -/
 theorem noLiteralOn_of_mem_points {F : Formula Sym} {u : Ser} (hu : u ∈ T.points F)

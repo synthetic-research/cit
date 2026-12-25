@@ -8204,12 +8204,12 @@
     {
      "name": "Contraction.UniformPoints.Trap.MeetsSafePoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean",
-     "line": 221
+     "line": 211
     },
     {
      "name": "Contraction.UniformPoints.Trap.shiftable_test",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean",
-     "line": 353
+     "line": 343
     },
     {
      "name": "Contraction.UniformPoints.Shiftable.par",
@@ -8346,7 +8346,7 @@
     {
      "name": "Contraction.UniformPoints.Trap.shiftable_test",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean",
-     "line": 353
+     "line": 343
     },
     {
      "name": "ProofNets.CycleData.eq_of_straddles",
@@ -14192,17 +14192,17 @@
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.meet",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
-     "line": 228
+     "line": 226
     },
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.meet_seqTests",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
-     "line": 390
+     "line": 374
     },
     {
      "name": "Contraction.UniformPoints.IsMixScalar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
-     "line": 80
+     "line": 87
     },
     {
      "name": "Contraction.AtOne.CfgSeries.isMixScalar_inv_smul_one",
@@ -14217,17 +14217,17 @@
     {
      "name": "Contraction.UniformPoints.add_mem_mapsOn_of_isMixScalar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
-     "line": 89
+     "line": 96
     },
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.add_mem_points_par_of_tensor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
-     "line": 121
+     "line": 149
     },
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.add_mem_tests_tensor_of_par",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
-     "line": 131
+     "line": 159
     }
    ],
    "proofs": [
@@ -14450,27 +14450,27 @@
     {
      "name": "Contraction.AtOne.CfgSeries.slackInterpretation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
-     "line": 253
+     "line": 256
     },
     {
      "name": "Contraction.AtOne.CfgSeries.prod_wire_mem_seqPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
-     "line": 359
+     "line": 364
     },
     {
      "name": "Contraction.AtOne.CfgSeries.expect_mem_seqPoints_cut",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
-     "line": 418
+     "line": 423
     },
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.seqPoints_nil",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
-     "line": 373
+     "line": 357
     },
     {
      "name": "Contraction.AtOne.CfgSeries.smul_prod_wire_mem_seqPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
-     "line": 374
+     "line": 379
     },
     {
      "name": "Contraction.UniformPoints.OneSetExecution",
@@ -14480,22 +14480,22 @@
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.mixSeries_mem_seqPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
-     "line": 408
+     "line": 498
     },
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.linkSeries_mem_seqPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
-     "line": 442
+     "line": 532
     },
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.cut_mem_seqPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
-     "line": 637
+     "line": 731
     },
     {
      "name": "Contraction.AtOne.CfgSeries.snake_slackInterpretation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
-     "line": 304
+     "line": 307
     }
    ],
    "proofs": [
@@ -14848,22 +14848,22 @@
     {
      "name": "ProofNets.Sequent.par",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/ParInversion.lean",
-     "line": 46
+     "line": 47
     },
     {
      "name": "Contraction.AtOne.CfgSeries.slackInterpretations",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
-     "line": 278
+     "line": 281
     },
     {
      "name": "Contraction.AtOne.CfgSeries.prod_wire_mem_slackUniformPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
-     "line": 389
+     "line": 394
     },
     {
      "name": "Contraction.AtOne.CfgSeries.smul_prod_wire_mem_slackUniformPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
-     "line": 404
+     "line": 409
     },
     {
      "name": "Contraction.UniformPoints.OneSetExecution",
@@ -14873,12 +14873,12 @@
     {
      "name": "Contraction.UniformPoints.IsProofNet.linkSeries_mem_slackUniformPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
-     "line": 456
+     "line": 546
     },
     {
      "name": "Contraction.UniformPoints.IsMixNet.mixSeries_mem_slackUniformPoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
-     "line": 470
+     "line": 560
     },
     {
      "name": "Contraction.AtOne.CfgSeries.linkSeries_eq",
