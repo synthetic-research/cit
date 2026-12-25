@@ -2378,7 +2378,7 @@
     {
      "name": "Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean",
-     "line": 90
+     "line": 87
     },
     {
      "name": "Contraction.collapse",
@@ -2428,7 +2428,7 @@
     {
      "name": "Contraction.SymmetricClass.expansionEquivOr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean",
-     "line": 124
+     "line": 121
     }
    ],
    "proofs": [
@@ -2608,7 +2608,7 @@
     {
      "name": "Contraction.SymmetricClass.expansionEquivOr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean",
-     "line": 124
+     "line": 121
     },
     {
      "name": "Contraction.SymmetricClass.residual_expansionClass",
@@ -2618,7 +2618,7 @@
     {
      "name": "Contraction.SymmetricClass.residual_expansionEquivOr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean",
-     "line": 144
+     "line": 141
     },
     {
      "name": "Contraction.autMulEquiv",
@@ -4159,22 +4159,22 @@
     {
      "name": "Contraction.symmetricGradedWeightedExecution_eq_hidden",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean",
-     "line": 127
+     "line": 173
     },
     {
      "name": "Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean",
-     "line": 136
+     "line": 182
     },
     {
      "name": "Contraction.symmetricGradedWeightedExecution_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean",
-     "line": 78
+     "line": 124
     },
     {
      "name": "Contraction.finsum_inv_autCard_symmetricClass_or",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean",
-     "line": 171
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean",
+     "line": 72
     },
     {
      "name": "Contraction.gradedWeightedExecution_union_hide_or",
@@ -8040,8 +8040,8 @@
     },
     {
      "name": "Contraction.finsum_inv_autCard_symmetricClass_or",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean",
-     "line": 171
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean",
+     "line": 72
     },
     {
      "name": "Contraction.tsum_groupoidWeight_fibre",
@@ -8051,12 +8051,12 @@
     {
      "name": "Contraction.symmetricGradedWeightedExecution_eq_hidden",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean",
-     "line": 127
+     "line": 173
     },
     {
      "name": "Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Weights.lean",
-     "line": 136
+     "line": 182
     }
    ],
    "proofs": [
@@ -11751,7 +11751,7 @@
     {
      "name": "Contraction.accepted_union_hide_or_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean",
-     "line": 66
+     "line": 63
     }
    ],
    "fingerprint": "792f6cbbb1654079",

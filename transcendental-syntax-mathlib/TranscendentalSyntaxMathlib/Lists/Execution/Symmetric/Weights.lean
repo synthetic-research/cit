@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.Execution.Symmetric.Selection
+import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Selection
 
 /-!
 # The groups as weights, for the residual programme of one execution
@@ -8,7 +9,8 @@ Paper I (Structure) at main 0e8f3800, Theorem 6.9(1) (STR-109), *the groups as w
 `Aut(δ_κ)`, the one programme with groups that the library has, and `W` is a programme whose
 clauses carry no groups and that is free of `A`, for all `A` and `B`. Then `Z'` is `Y' + W`: the
 groups made trivial and the weights `w(δ_κ)` divided by `|Aut(δ_κ)|` (`hiddenWeight`), while `W`
-keeps its weights, as its groups are trivial.
+keeps its weights, as its groups are trivial. The module also counts the classes inside a
+symmetric class, the first identity of Theorem 6.9(3), without `A ⊆ B`.
 
 * **The series of `(Y + W)_B`** (`symmetricGradedWeightedExecution`, Definition 6.2(3)): at a
   degree `n` and a labelled clause `R`, the sum, over the classes of `Int_B(Y + W)` (the symmetric
@@ -25,14 +27,24 @@ keeps its weights, as its groups are trivial.
   `(Y' + W)_B`, by contextual staging in weight (`gradedWeightedExecution_union_hide_or`), at
   every degree and labelled clause; and summed over the degrees
   (`tsum_symmetricGradedWeightedExecution_eq_hidden`).
+* **The first identity of Paper I's Theorem 6.9(3) without `A ⊆ B`** (Paper I (Structure) at
+  main 0e8f3800, STR-109; `finsum_inv_autCard_symmetricClass_or`): the classes on `B` contained in
+  a symmetric class on `B`, each counted as `1/|Aut|`, add up to `∏_v |Aut(δ_{κ(v)})| / |Aut_sym|`.
+  The classes on `B` are those on `A ∪ B`, with isomorphic representatives
+  (`TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Selection`), and the symmetric classes
+  they lie in correspond, so this is `finsum_inv_autCard_symmetricClass` on `A ∪ B`.
 
-Core declarations used: `ProgrammeExecution.isomorphic_rep`. Package declarations used:
-`SymmetricClass`, `SymmetricClass.residual`, `SymmetricClass.expansionEquivOr`,
+Core declarations used: `ProgrammeExecution.isomorphic_rep`, `ProgrammeExecution.exists_mk`.
+Package declarations used: `SymmetricClass`, `SymmetricClass.residual`,
+`SymmetricClass.expansionEquivOr`,
 `SymmetricClass.expansionEquivOr_mk`, `SymmetricClass.residual_expansionEquivOr`,
 `accepted_expand_or`, `accepted_union_hide_or_iff`, `card_symmetricIso_self`,
 `InstanceIso.ofIso`, `interactionWeight_expand`, `interactionDegree_expand`, `groupoidWeight_eq`,
 `interactionDegree_eq`, `gradedWeightedExecution`, `gradedWeightedExecution_union_hide_or`,
-`tsum_gradedWeightedExecution`.
+`tsum_gradedWeightedExecution`; for the count, `toSymmetricClass`, `toSymmetricClass_mk`,
+`SymmetricClass.mk_eq_mk`, `finsum_inv_autCard_symmetricClass`, `pieceAutProduct`,
+`InstanceIso.autCard`, `orClassEquiv`, `classEquivOfAccepted_mk`, `accepted_union_hide_iff_or` and
+`isomorphic_rep_classEquivOfAccepted`.
 
 The paper states the groups as weights for every programme with a skeletal presentation, and
 proves it by the orbit–stabiliser theorem (Lemma `lem:orbit-stabiliser`); here it is proved for
@@ -45,6 +57,40 @@ open TranscendentalSyntax Staging
 open scoped ENNReal
 
 universe u v
+
+section Counts
+
+variable {Symbol : Type v} [DecidableEq Symbol] {ι κ : Type u} {X : Programme ι Symbol}
+  {A : Symbol → Prop} {W : Programme κ Symbol} {B : Symbol → Prop}
+  {δ₁ : TranscendentalSyntax.Interaction (κ ⊕ ProgrammeExecution X A)}
+
+open scoped NNRat in
+/-- **The first identity of Theorem 6.9(3) without `A ⊆ B`** (Paper I (Structure) at main
+0e8f3800, STR-109): when `W` is free of `A`, for an accepted `δ'` over `X ∖ A + W` on `B`,
+`∑_{[δ''] ⊆ [δ']_sym} 1/|Aut(δ'')| = ∏_v |Aut(δ_{κ(v)})| / |Aut_sym(δ')|`, the sum over the classes
+on `B` contained in the symmetric class of `δ'` and the product over its instances. -/
+theorem finsum_inv_autCard_symmetricClass_or (hW : W.Avoids A)
+    (h₁ : (W.union (X.hide A)).Accepted B δ₁) :
+    ∑ᶠ c : {c : ProgrammeExecution (W.union (X.hide A)) B //
+        toSymmetricClass c = SymmetricClass.mk δ₁ h₁},
+      ((InstanceIso.autCard (ProgrammeExecution.rep (W.union (X.hide A)) B c.1) : ℚ≥0))⁻¹ =
+        (pieceAutProduct (ProgrammeExecution.rep X A) δ₁ : ℚ≥0) /
+          Nat.card (SymmetricIso X.values (ProgrammeExecution.rep X A) δ₁ δ₁) := by
+  have h₁' := (accepted_union_hide_or_iff hW).2 h₁
+  have hiff : ∀ c : ProgrammeExecution (W.union (X.hide A)) B,
+      toSymmetricClass c = SymmetricClass.mk δ₁ h₁ ↔
+        toSymmetricClass (orClassEquiv hW c) = SymmetricClass.mk δ₁ h₁' := by
+    intro c
+    obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk _ B c
+    rw [orClassEquiv, classEquivOfAccepted_mk, toSymmetricClass_mk, toSymmetricClass_mk,
+      SymmetricClass.mk_eq_mk, SymmetricClass.mk_eq_mk]
+  rw [← finsum_inv_autCard_symmetricClass (fun _ => Or.inl) h₁',
+    ← finsum_comp_equiv (Equiv.subtypeEquiv (orClassEquiv hW) hiff)]
+  refine finsum_congr fun c => ?_
+  obtain ⟨e⟩ := isomorphic_rep_classEquivOfAccepted (accepted_union_hide_iff_or hW) c.1
+  exact congrArg (fun n : ℕ => ((n : ℚ≥0))⁻¹) (InstanceIso.ofIso e).autCard_eq.symm
+
+end Counts
 
 section Weights
 
