@@ -70,11 +70,12 @@ the reattachments are counted by the positions they move link ends to, as in
 `Staging.exists_list_of_expandClass_eq`. The paper writes `Hide_A(X) ⊎ W` and `X ⊎ W`; the
 context comes first here.
 
-Not proved here: the direction of item 2 from injectivity over only the clauses with finitely
-many classes of `W ⊎ X` to the same counts, which for the other clauses needs a surjection with
-finite fibres onto an infinite set to have a domain of the same size; the necessity of
-`Rig_pub(A, B)` in item 3, which uses a probe context; and the paper's Remark
-`rem:rig-not-necessary`.
+The direction of item 2 from injectivity over only the clauses with finitely many classes of
+`W ⊎ X` to the same counts needs, for the other clauses, a surjection with finite fibres onto an
+infinite set to have a domain of the same size; it is in the Mathlib package
+(`Contraction.countsAgree_iff_injective`, in `Lists/Execution/Weighted/Counts.lean` there). The
+necessity of `Rig_pub(A, B)` in item 3, which uses a probe context, is `Programme.rigidPub_iff`
+(`Staging/Labelled/Probe.lean`). Not proved here: the paper's Remark `rem:rig-not-necessary`.
 -/
 
 namespace TranscendentalSyntax
