@@ -4,7 +4,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 /-!
 # The category Cfg
 
-Paper III (Logic) at main 0e8f3800, Definition 8.1 (LOG-126), the category `Cfg`, and parts (1)
+Paper III (Logic) at main 0e8f3800, Definition 8.1 (LOG-125), the category `Cfg`, and parts (1)
 and (2) of Theorem 8.3 (LOG-127), with the parts of (3) on identities and tensor products.
 
 **The category.** With the instance `SortedCfgSeries.executionRules`
@@ -24,7 +24,9 @@ applies to any model of the rules. Its structure maps are the exponentials of th
 **Theorem 8.3 (2).** The hom-sets are closed under all sums, also infinite ones
 (`CalculusCfg.sum`), and multiples by numbers in `[0, ∞]` (`CalculusCfg.smul`); composition and
 the tensor product keep both in each argument; the zero series is a zero morphism; the scalars
-compose by the product, and `id_I = [ ]` (`CalculusCfg.sums`).
+compose by the product, and `id_I = [ ]` (`CalculusCfg.comp_val_of_unit`,
+`CalculusCfg.id_unit_val`). The parts are collected in `CalculusCfg.compactClosed`
+(`TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/CompactClosed.lean`).
 
 **The exponential** (`CalculusCfg.exponential`) sends a morphism `f` of `Prog` to `e^f`, on the
 interfaces read in `Cfg` (`CalculusProg.toCfg`). It keeps identities and tensor products
@@ -105,7 +107,7 @@ end SortedCfgSeries
 /-! ## The category -/
 
 /-- **The category `Cfg`** of the calculus (Paper III at main 0e8f3800, Definition 8.1,
-LOG-126): interfaces, finite types of ports with a sign each, and as morphisms `R → S` the sorted
+LOG-125): interfaces, finite types of ports with a sign each, and as morphisms `R → S` the sorted
 series at 1 over the ports of `R` and `S`, with term symbols in `Γ`, that lie on `R* ⊗ S`; the
 composite is `E_S[Z · Z']`, the identity `e^{w_R}` and the tensor product `Z · Z'`. -/
 abbrev CalculusCfg (Γ : Type u) := Prog (SortedCfgSeries Γ)
@@ -173,7 +175,7 @@ open CalculusProg
 
 variable {Γ : Type u}
 
-/-- **`Cfg(R, S) := Prog(R, S)`** (Definition 8.1, LOG-126): the morphisms of `Cfg` are those of
+/-- **`Cfg(R, S) := Prog(R, S)`** (Definition 8.1, LOG-125): the morphisms of `Cfg` are those of
 `Prog`, the same sorted series lying on `R* ⊗ S`. -/
 def homEquiv (R S : CalculusProg Γ) : (R.toCfg ⟶ S.toCfg) ≃ (R ⟶ S) where
   toFun f := ⟨SortedCfgSeries.toSorted f.series, f.liesOn⟩
@@ -190,7 +192,7 @@ theorem homEquiv_series_val {R S : CalculusProg Γ} (f : R.toCfg ⟶ S.toCfg) :
 variable {R S Q R' S' : CalculusProg Γ}
 
 /-- **The exponential** of a morphism `f` of `Prog`: the morphism `e^f` of `Cfg` (Paper III at
-main 0e8f3800, Definition 8.1, LOG-126). It lies on `R* ⊗ S`, as its literals are literals of
+main 0e8f3800, Definition 8.1, LOG-125). It lies on `R* ⊗ S`, as its literals are literals of
 `f`. -/
 noncomputable def exponential (f : R ⟶ S) : R.toCfg ⟶ S.toCfg where
   series := SortedCfgSeries.exp f.series

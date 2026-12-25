@@ -19,15 +19,20 @@ it is not faithful.
   expressions do, and are `0` only on `[ ]`.
 * **One output** (`CalculusCfg.exponential_injective_of_oneOutput`): if every configuration of `f`
   has exactly one literal on the target, those of `f^k` have `k`, so `e^f` and `f` agree on the
-  configurations with one literal on the target (`CfgSeries.exp_apply_of_countOn_eq_one`). Paper
+  configurations with one literal on the target (`CfgSeries.exp_apply_of_literalsOn_eq_one`). Paper
   III reads this off `w_S ∘ e^f` by (E3); the count gives it directly.
 * **The witness** (`CalculusCfg.exponential_witness`): for the points `f := ∞ [a⁺]` and
   `f' := f + [a⁺, a⁺]` of `{a}`, with `a⁺ := a⁺(nil)` as in Paper III, `e^f = e^{f'}` and
   `f ≠ f'`.
 
+One output is counted as in Paper III's Lemma 5.38 (LOG-057, `Cappings.lean`): a configuration `E`
+has exactly one literal on `A` when `(literalsOn A E.out).length = 1`; the count adds up under
+the product (`length_literalsOn_out_mul`).
+
 Package declarations used: `Configuration.components`, `Configuration.components_mul`,
-`Configuration.prod_components`, `Configuration.mk_mul_mk_of_apart`, `IsLiteralOn`,
-`isLiteralOn_rename`, `CalculusCfg.exponential`, `CfgSeries.exp`.
+`Configuration.prod_components`, `Configuration.mk_mul_mk_of_apart`, `Configuration.mk_eq_mk`,
+`Configuration.mk_out`, `literalsOn`, `IsLiteralOn`, `isLiteralOn_rename`,
+`CalculusCfg.exponential`, `CfgSeries.exp`.
 -/
 
 namespace Contraction
@@ -86,33 +91,44 @@ theorem Configuration.finite_factorisations (E : Configuration S) :
   exact Multiset.le_add_right _ _
 
 open Classical in
-/-- **The number of literals** of a configuration on a set `A` of symbols. -/
-noncomputable def Configuration.countOn (A : Set S) (E : Configuration S) : ℕ :=
-  Quotient.liftOn E (fun L => L.countP fun x => decide (IsLiteralOn A x)) fun L L' h => by
-    obtain ⟨σ, hσ⟩ := h
-    rw [← hσ.countP_eq, List.countP_map]
-    congr 1
-    funext x
-    simp only [Function.comp_apply, isLiteralOn_rename]
+/-- The literals on `A` of a list are its items that are literals on `A`. -/
+theorem AtOne.length_literalsOn (A : Set S) (L : List (Item S)) :
+    (AtOne.literalsOn A L).length = L.countP fun x => decide (IsLiteralOn A x) := by
+  rw [AtOne.literalsOn, List.length_filterMap_eq_countP]
+  congr 1
+  funext x
+  cases x with
+  | term t => exact (decide_eq_false (p := IsLiteralOn A (Item.term t)) not_false).symm
+  | literal a => by_cases h : a.symbol ∈ A <;> simp [h, IsLiteralOn]
 
 open Classical in
-theorem Configuration.countOn_mk (A : Set S) (L : List (Item S)) :
-    (Configuration.mk L).countOn A = L.countP fun x => decide (IsLiteralOn A x) :=
-  rfl
+/-- **The literals on `A` of a configuration**, as in Paper III's Lemma 5.38
+(`literalsOn A E.out`), are those of any of its lists. -/
+theorem AtOne.length_literalsOn_out_mk (A : Set S) (L : List (Item S)) :
+    (AtOne.literalsOn A (Configuration.mk L).out).length =
+      L.countP fun x => decide (IsLiteralOn A x) := by
+  obtain ⟨σ, hσ⟩ := Configuration.mk_eq_mk.1 (Configuration.mk_out (Configuration.mk L))
+  rw [AtOne.length_literalsOn, ← hσ.countP_eq, List.countP_map]
+  congr 1
+  funext x
+  simp only [Function.comp_apply, isLiteralOn_rename]
 
-theorem Configuration.countOn_mul (A : Set S) (E E' : Configuration S) :
-    (E * E').countOn A = E.countOn A + E'.countOn A := by
+/-- The literals on `A` of a product are those of its factors. -/
+theorem AtOne.length_literalsOn_out_mul (A : Set S) (E E' : Configuration S) :
+    (AtOne.literalsOn A (E * E').out).length =
+      (AtOne.literalsOn A E.out).length + (AtOne.literalsOn A E'.out).length := by
   classical
   obtain ⟨L, rfl⟩ := Configuration.mk_surjective E
   obtain ⟨L', rfl⟩ := Configuration.mk_surjective E'
-  rw [Configuration.mk_mul_mk, Configuration.mulRep, Configuration.countOn_mk,
-    Configuration.countOn_mk, Configuration.countOn_mk, List.countP_append, List.countP_map]
+  rw [Configuration.mk_mul_mk, AtOne.length_literalsOn_out_mk, AtOne.length_literalsOn_out_mk,
+    AtOne.length_literalsOn_out_mk, Configuration.mulRep, List.countP_append, List.countP_map]
   congr 2
   funext x
   simp only [Function.comp_apply, isLiteralOn_rename]
 
-theorem Configuration.countOn_one (A : Set S) : (1 : Configuration S).countOn A = 0 :=
-  rfl
+theorem AtOne.length_literalsOn_out_one (A : Set S) :
+    (AtOne.literalsOn A (1 : Configuration S).out).length = 0 := by
+  rw [Configuration.one_def, AtOne.length_literalsOn_out_mk, List.countP_nil]
 
 end Counts
 
@@ -144,21 +160,22 @@ theorem supportedOn_one_le_rank {σ : CfgSeries S} (h1 : σ 1 = 0) :
     σ.SupportedOn fun E => 1 ≤ E.rank :=
   fun E hE => Configuration.one_le_rank fun h => hE (by rw [h]; exact h1)
 
-theorem SupportedOn.mul_countOn {A : Set S} {σ τ : CfgSeries S} {a b : ℕ}
-    (hσ : σ.SupportedOn fun E => E.countOn A = a) (hτ : τ.SupportedOn fun E => E.countOn A = b) :
-    (σ * τ).SupportedOn fun E => E.countOn A = a + b := fun E hE => by
+theorem SupportedOn.mul_literalsOn {A : Set S} {σ τ : CfgSeries S} {a b : ℕ}
+    (hσ : σ.SupportedOn fun E => (literalsOn A E.out).length = a)
+    (hτ : τ.SupportedOn fun E => (literalsOn A E.out).length = b) :
+    (σ * τ).SupportedOn fun E => (literalsOn A E.out).length = a + b := fun E hE => by
   obtain ⟨K, K', rfl, hK, hK'⟩ := exists_of_mul_ne_zero hE
-  rw [Configuration.countOn_mul, hσ K hK, hτ K' hK']
+  rw [length_literalsOn_out_mul, hσ K hK, hτ K' hK']
 
-theorem SupportedOn.pow_countOn {A : Set S} {σ : CfgSeries S}
-    (hσ : σ.SupportedOn fun E => E.countOn A = 1) :
-    ∀ n : ℕ, (σ ^ n).SupportedOn fun E => E.countOn A = n
+theorem SupportedOn.pow_literalsOn {A : Set S} {σ : CfgSeries S}
+    (hσ : σ.SupportedOn fun E => (literalsOn A E.out).length = 1) :
+    ∀ n : ℕ, (σ ^ n).SupportedOn fun E => (literalsOn A E.out).length = n
   | 0 => by
     rw [pow_zero]
-    exact supportedOn_one (Configuration.countOn_one A)
+    exact supportedOn_one (length_literalsOn_out_one A)
   | n + 1 => by
     rw [pow_succ]
-    exact (SupportedOn.pow_countOn hσ n).mul_countOn hσ
+    exact (SupportedOn.pow_literalsOn hσ n).mul_literalsOn hσ
 
 /-! ### Finite weights -/
 
@@ -415,24 +432,25 @@ theorem exp_injective_of_ne_top {σ τ : CfgSeries S} (hτ : ∀ E, τ E ≠ ∞
 
 /-- On the configurations with one literal on `A`, the exponential of a series whose
 configurations all have one literal on `A` is the series: those of `σ^n` have `n`. -/
-theorem exp_apply_of_countOn_eq_one {A : Set S} {σ : CfgSeries S}
-    (hσ : σ.SupportedOn fun E => E.countOn A = 1) {E : Configuration S} (hE : E.countOn A = 1) :
-    exp σ E = σ E := by
+theorem exp_apply_of_literalsOn_eq_one {A : Set S} {σ : CfgSeries S}
+    (hσ : σ.SupportedOn fun E => (literalsOn A E.out).length = 1) {E : Configuration S}
+    (hE : (literalsOn A E.out).length = 1) : exp σ E = σ E := by
   rw [exp_apply, tsum_eq_single 1 fun n hn => ?_]
   · simp
   · have hz : (σ ^ n) E = 0 := by
       by_contra hne
-      exact hn ((SupportedOn.pow_countOn hσ n E hne).symm.trans hE)
+      exact hn ((SupportedOn.pow_literalsOn hσ n E hne).symm.trans hE)
     rw [hz, mul_zero]
 
 /-- **The exponential is injective on one literal** (Paper III at main 0e8f3800, Theorem 8.3 (4),
 LOG-127): on the series whose configurations all have exactly one literal on `A`. -/
-theorem exp_injective_of_countOn {A : Set S} {σ τ : CfgSeries S}
-    (hσ : σ.SupportedOn fun E => E.countOn A = 1) (hτ : τ.SupportedOn fun E => E.countOn A = 1)
-    (h : exp σ = exp τ) : σ = τ := by
+theorem exp_injective_of_literalsOn {A : Set S} {σ τ : CfgSeries S}
+    (hσ : σ.SupportedOn fun E => (literalsOn A E.out).length = 1)
+    (hτ : τ.SupportedOn fun E => (literalsOn A E.out).length = 1) (h : exp σ = exp τ) :
+    σ = τ := by
   ext E
-  by_cases hE : E.countOn A = 1
-  · rw [← exp_apply_of_countOn_eq_one hσ hE, ← exp_apply_of_countOn_eq_one hτ hE, h]
+  by_cases hE : (literalsOn A E.out).length = 1
+  · rw [← exp_apply_of_literalsOn_eq_one hσ hE, ← exp_apply_of_literalsOn_eq_one hτ hE, h]
   · have hσE : σ E = 0 := by
       by_contra hne
       exact hE (hσ E hne)
@@ -516,7 +534,7 @@ theorem exponential_injective_of_ne_top {f f' : R ⟶ S} (hf' : ∀ E, f'.series
 /-- A morphism of `Prog` **has one output** when each of its configurations has exactly one
 literal on its target. -/
 def OneOutput (f : R ⟶ S) : Prop :=
-  ∀ E, f.series.1 E ≠ 0 → E.countOn (Sum.inl '' Set.range Sum.inr) = 1
+  ∀ E, f.series.1 E ≠ 0 → (literalsOn (Sum.inl '' Set.range Sum.inr) E.out).length = 1
 
 /-- **The exponential is injective on the morphisms with one output** (Paper III at main
 0e8f3800, Theorem 8.3 (4), LOG-127). -/
@@ -525,7 +543,7 @@ theorem exponential_injective_of_oneOutput {f f' : R ⟶ S} (hf : OneOutput f)
   have hs : CfgSeries.exp (CfgSeries.ofSeries f.series.1) =
       CfgSeries.exp (CfgSeries.ofSeries f'.series.1) := by
     rw [← exponential_series_val, ← exponential_series_val, h]
-  exact Prog.hom_ext (Subtype.ext (CfgSeries.exp_injective_of_countOn hf hf' hs))
+  exact Prog.hom_ext (Subtype.ext (CfgSeries.exp_injective_of_literalsOn hf hf' hs))
 
 /-! ### The witness -/
 
@@ -617,8 +635,9 @@ theorem exponential_witness (nil : Γ) :
       f.series.1 (Configuration.mk [plusLiteral nil, plusLiteral nil])) h
     have hne : Configuration.mk [plusLiteral nil, plusLiteral nil] ≠ plusConfiguration nil := by
       intro h'
-      have := congrArg (Configuration.countOn (Set.univ)) h'
-      simp [Configuration.countOn_mk, plusLiteral, IsLiteralOn] at this
+      have := congrArg (fun E => (literalsOn Set.univ E.out).length) h'
+      simp only [length_literalsOn_out_mk] at this
+      simp [plusLiteral, IsLiteralOn] at this
     have h3 : CfgSeries.single (plusConfiguration nil) ∞
           (Configuration.mk [plusLiteral nil, plusLiteral nil]) =
         CfgSeries.single (plusConfiguration nil) ∞
