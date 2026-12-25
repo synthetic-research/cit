@@ -2882,19 +2882,69 @@
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
-   "status": "partly Lean: under completeness, for unlabelled programmes with trivial groups and their own clauses as labels, Contraction.Family.hide_programme, at main 5614c167, by the labelled exponential formula in place of the count of components; by hand: labelled programmes with groups and every requirement set, proof in the paper; computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks",
+   "status": "partly Lean: under completeness, for unlabelled programmes with trivial groups and their own clauses as labels, Contraction.Family.hide_programme, at main 5614c167, by the labelled exponential formula in place of the count of components; for programmes over R_k of a linear contraction system that satisfies (C1) to (C4) and (U), with infinitely many positions over a characteristic-zero field, with finite hom-sets and finite in each degree, and for every requirement set R, the formula, with Int_{B,R}(X) the full subgroupoid Contraction.LinearContractionSystem.GroupoidOver.Accepted of the connected interactions on B complete for R cap T_B whose contraction is not 0, over R_k by the residual functor Contraction.LinearContractionSystem.GroupoidOver.residualFunctor, with the weights and degrees of Definition def:interaction, Contraction.LinearContractionSystem.GroupoidOver.interactionGroupoid, Contraction.LinearContractionSystem.GroupoidOver.series_interactionGroupoid and Contraction.LinearContractionSystem.Programme.series_interactions, and the square, with X_B the programme Contraction.LinearContractionSystem.Programme.execution of requirement Req(X), Contraction.LinearContractionSystem.Programme.requirement_interactions, Contraction.LinearContractionSystem.Programme.series_execution; in stellar resolution, Contraction.labelledSystem_series_interactions and Contraction.labelledSystem_series_execution, at main 7b1d4bce; by hand: the interactions of Definition def:interaction in stellar resolution read as those of Contraction.LinearContractionSystem.GroupoidOver.Accepted, solvable as a contraction other than 0 and the residual under a principal unifier as the configuration of the contraction, by Lemma The stellar reading of Paper I; computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks",
    "lean": [
     {
      "name": "Contraction.Family.hide_programme",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean",
      "line": 63
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.Accepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 268
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.residualFunctor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 281
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.interactionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 303
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.series_interactionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 361
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.series_interactions",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 432
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 401
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.requirement_interactions",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 406
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.series_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 441
+    },
+    {
+     "name": "Contraction.labelledSystem_series_interactions",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledExecutions.lean",
+     "line": 60
+    },
+    {
+     "name": "Contraction.labelledSystem_series_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledExecutions.lean",
+     "line": 71
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 659,
-     "end_line": 670
+     "line": 680,
+     "end_line": 691
     }
    ],
    "cites": [
@@ -2929,24 +2979,39 @@
    "title": "Presentation invariance",
    "label": "cor:presentation",
    "file": "sections/s4-execution.tex",
-   "line": 680,
-   "end_line": 688,
+   "line": 701,
+   "end_line": 709,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
-   "status": "partly Lean: under completeness, for unlabelled programmes with trivial groups, Contraction.Family.weightedExecution_eq_of_programme_eq, at main 5614c167; by hand: the rest, from Theorem thm:correspondence",
+   "status": "partly Lean: under completeness, for unlabelled programmes with trivial groups, Contraction.Family.weightedExecution_eq_of_programme_eq, at main 5614c167; the first statement, for programmes over R_k of a linear contraction system that satisfies (C1) to (C4) and (U), with infinitely many positions over a characteristic-zero field, with finite hom-sets, Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq, and in stellar resolution, Contraction.labelledSystem_series_execution_eq_of_series_eq, at main 7b1d4bce; by hand: the interactions of Definition def:interaction in stellar resolution read as those of Contraction.LinearContractionSystem.GroupoidOver.Accepted, as for Theorem thm:correspondence, and the three changes of the second statement, which keep the series and the requirement",
    "lean": [
     {
      "name": "Contraction.Family.weightedExecution_eq_of_programme_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean",
      "line": 69
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 473
+    },
+    {
+     "name": "Contraction.labelledSystem_series_execution_eq_of_series_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledExecutions.lean",
+     "line": 81
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.Accepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 268
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 693,
-     "end_line": 697
+     "line": 723,
+     "end_line": 727
     }
    ],
    "cites": [
@@ -2970,8 +3035,8 @@
    "title": "Kernels count",
    "label": "rem:kernels",
    "file": "sections/s4-execution.tex",
-   "line": 707,
-   "end_line": 717,
+   "line": 737,
+   "end_line": 747,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -2996,8 +3061,8 @@
    "title": "Flattening",
    "label": "rem:flattening",
    "file": "sections/s4-execution.tex",
-   "line": 719,
-   "end_line": 729,
+   "line": 749,
+   "end_line": 759,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3020,8 +3085,8 @@
    "title": "Infinitely many clauses of one degree",
    "label": "rem:infinite",
    "file": "sections/s4-execution.tex",
-   "line": 731,
-   "end_line": 740,
+   "line": 761,
+   "end_line": 770,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3048,8 +3113,8 @@
    "title": "Absolute class sums and numbers",
    "label": "def:numbers",
    "file": "sections/s4-execution.tex",
-   "line": 746,
-   "end_line": 765,
+   "line": 776,
+   "end_line": 795,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3074,8 +3139,8 @@
    "title": "Absolute convergence",
    "label": "thm:absolute",
    "file": "sections/s4-execution.tex",
-   "line": 786,
-   "end_line": 806,
+   "line": 816,
+   "end_line": 836,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -3084,8 +3149,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 809,
-     "end_line": 835
+     "line": 839,
+     "end_line": 865
     }
    ],
    "cites": [
@@ -3109,8 +3174,8 @@
    "title": "Merging clauses",
    "label": "prop:merging-numbers",
    "file": "sections/s4-execution.tex",
-   "line": 850,
-   "end_line": 866,
+   "line": 880,
+   "end_line": 896,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -3119,8 +3184,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 869,
-     "end_line": 900
+     "line": 899,
+     "end_line": 930
     }
    ],
    "cites": [
@@ -3144,8 +3209,8 @@
    "title": "Numbers depend on the grouping",
    "label": "ex:grouping",
    "file": "sections/s4-execution.tex",
-   "line": 905,
-   "end_line": 942,
+   "line": 935,
+   "end_line": 972,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3175,8 +3240,8 @@
    "title": "Contraction flow",
    "label": "thm:flow",
    "file": "sections/s4-execution.tex",
-   "line": 974,
-   "end_line": 994,
+   "line": 1004,
+   "end_line": 1024,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -3253,8 +3318,8 @@
    "title": "One pair at a time",
    "label": "cor:recursion",
    "file": "sections/s4-execution.tex",
-   "line": 1053,
-   "end_line": 1062,
+   "line": 1083,
+   "end_line": 1092,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -3304,8 +3369,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1073,
-     "end_line": 1079
+     "line": 1103,
+     "end_line": 1109
     }
    ],
    "cites": [
@@ -3326,8 +3391,8 @@
    "title": "One required position at a time",
    "label": "prop:required-position",
    "file": "sections/s4-execution.tex",
-   "line": 1107,
-   "end_line": 1136,
+   "line": 1137,
+   "end_line": 1166,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -3336,8 +3401,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1139,
-     "end_line": 1161
+     "line": 1169,
+     "end_line": 1191
     }
    ],
    "cites": [
@@ -3362,8 +3427,8 @@
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 1179,
-   "end_line": 1205,
+   "line": 1209,
+   "end_line": 1235,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -3388,8 +3453,8 @@
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 1212,
-   "end_line": 1225,
+   "line": 1242,
+   "end_line": 1255,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -3398,8 +3463,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1229,
-     "end_line": 1243
+     "line": 1259,
+     "end_line": 1273
     }
    ],
    "cites": [
@@ -4939,7 +5004,7 @@
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: for weighted plain programmes under completeness with the labels forgotten and no literal of Y on A, Contraction.Family.weightedExecution_staged_sum and Contraction.Family.weightedExecution_staged, at main 5614c167; on the series of the class algebra with infinitely many positions over a characteristic-zero field, the identity of the proof, for S and T in z Lambda_L[[z]], T with no position on A, and two requirement sets under (a) and (b) of Corollary cor:two-requirements, Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements, at main 03078634; for programmes over R_k of a linear contraction system that satisfies (C1) to (C4), on the class algebra with infinitely many positions over a characteristic-zero field, finite in each degree, with their requirements and the representation invariant, under (P1) and (P2), the theorem for the algebraic programmes (mu(X), Req(X)) and (mu(Y), Req(Y)), each execution Z_C read as log E_{C,Req(Z)}[e^{mu(Z)}], Contraction.LinearContractionSystem.Programme.algebraExecution_algebraExecution_sum, with the programmes Contraction.LinearContractionSystem.Programme, (P1) and (P2) Contraction.LinearContractionSystem.Programme.Private, the sum Contraction.LinearContractionSystem.Programme.sum, its requirement and mu(X + Y) = mu(X) + mu(Y), Contraction.LinearContractionSystem.GroupoidOver.series_sum, (a) and (b) from (P1), (P2) and the representation invariant, Contraction.LinearContractionSystem.twoRequirements_union_of_privacy and Contraction.LinearContractionSystem.covering_union_of_disjoint, and no position on A from (P1), Contraction.LinearContractionSystem.GroupoidOver.series_mem_seriesIn_typedAlgebra, at main 0ade002e; by hand: a programme read as a programme over R_k of stellar resolution; the executions X_A, (X_A + Y)_B and (X + Y)_{A cup B} as programmes, X_A finite in each degree, each with the requirement of the programme it executes, which gives the requirement clause; and the series of each as the execution of the series, by Theorem thm:correspondence: mu(X_A) = log E_{A,Req(X)}[e^{mu(X)}], mu((X_A + Y)_B) = log E_{B,R}[e^{mu(X_A + Y)}] and mu((X + Y)_{A cup B}) = log E_{A cup B,R}[e^{mu(X + Y)}], with R = Req(X) cup Req(Y), proof in the paper; computed, checks C2 and L5 of Appendix app:checks",
+   "status": "partly Lean: for weighted plain programmes under completeness with the labels forgotten and no literal of Y on A, Contraction.Family.weightedExecution_staged_sum and Contraction.Family.weightedExecution_staged, at main 5614c167; on the series of the class algebra with infinitely many positions over a characteristic-zero field, the identity of the proof, for S and T in z Lambda_L[[z]], T with no position on A, and two requirement sets under (a) and (b) of Corollary cor:two-requirements, Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements, at main 03078634; for programmes over R_k of a linear contraction system that satisfies (C1) to (C4), on the class algebra with infinitely many positions over a characteristic-zero field, finite in each degree, with their requirements and the representation invariant, under (P1) and (P2), the theorem for the algebraic programmes (mu(X), Req(X)) and (mu(Y), Req(Y)), each execution Z_C read as log E_{C,Req(Z)}[e^{mu(Z)}], Contraction.LinearContractionSystem.Programme.algebraExecution_algebraExecution_sum, with the programmes Contraction.LinearContractionSystem.Programme, (P1) and (P2) Contraction.LinearContractionSystem.Programme.Private, the sum Contraction.LinearContractionSystem.Programme.sum, its requirement and mu(X + Y) = mu(X) + mu(Y), Contraction.LinearContractionSystem.GroupoidOver.series_sum, (a) and (b) from (P1), (P2) and the representation invariant, Contraction.LinearContractionSystem.twoRequirements_union_of_privacy and Contraction.LinearContractionSystem.covering_union_of_disjoint, and no position on A from (P1), Contraction.LinearContractionSystem.GroupoidOver.series_mem_seriesIn_typedAlgebra, at main 0ade002e; for these programmes, when the system also satisfies (U) and the programmes have finite hom-sets, the theorem, with the executions X_A, (X_A + Y)_B and (X + Y)_{A cup B} the programmes Contraction.LinearContractionSystem.Programme.execution, each with the requirement of the programme it executes, Contraction.LinearContractionSystem.Programme.requirement_interactions, X_A finite in each degree, Contraction.LinearContractionSystem.Programme.finiteInEachDegree_interactions, and the series of each the execution of its series, by Theorem thm:correspondence, Contraction.LinearContractionSystem.Programme.series_execution, Contraction.LinearContractionSystem.Programme.series_execution_sum_execution, and the requirement clause, Contraction.LinearContractionSystem.Programme.requirement_execution_sum_execution; in stellar resolution, both, Contraction.labelledSystem_execution_sum_execution, at main 7b1d4bce; by hand: the interactions of Definition def:interaction in stellar resolution read as those of Contraction.LinearContractionSystem.GroupoidOver.Accepted, as for Theorem thm:correspondence; computed, checks C2 and L5 of Appendix app:checks",
    "lean": [
     {
      "name": "Contraction.Family.weightedExecution_staged_sum",
@@ -4995,13 +5060,53 @@
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_mem_seriesIn_typedAlgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/WeightedStaging.lean",
      "line": 306
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 401
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.requirement_interactions",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 406
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.finiteInEachDegree_interactions",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 421
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.series_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 441
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.series_execution_sum_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 453
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.requirement_execution_sum_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 412
+    },
+    {
+     "name": "Contraction.labelledSystem_execution_sum_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledExecutions.lean",
+     "line": 99
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.Accepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 268
     }
    ],
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1321,
-     "end_line": 1340
+     "line": 1331,
+     "end_line": 1350
     }
    ],
    "cites": [
@@ -5030,8 +5135,8 @@
    "title": "A filter replaces (P2)",
    "label": "cor:filter",
    "file": "sections/s5-composition.tex",
-   "line": 1363,
-   "end_line": 1375,
+   "line": 1386,
+   "end_line": 1398,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -5065,8 +5170,8 @@
    "title": "Privacy with (P2) on $A \\setminus B$",
    "label": "cor:privacy-sharp",
    "file": "sections/s5-composition.tex",
-   "line": 1396,
-   "end_line": 1408,
+   "line": 1419,
+   "end_line": 1431,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -5098,8 +5203,8 @@
    "title": "Privacy is needed",
    "label": "ex:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1434,
-   "end_line": 1458,
+   "line": 1457,
+   "end_line": 1481,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -5122,8 +5227,8 @@
    "title": "At one",
    "label": "cor:at-one",
    "file": "sections/s5-composition.tex",
-   "line": 1484,
-   "end_line": 1492,
+   "line": 1507,
+   "end_line": 1515,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -5138,8 +5243,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1499,
-     "end_line": 1505
+     "line": 1522,
+     "end_line": 1528
     }
    ],
    "cites": [],
@@ -5161,8 +5266,8 @@
    "title": "At one, with complex weights",
    "label": "cor:at-one-complex",
    "file": "sections/s5-composition.tex",
-   "line": 1513,
-   "end_line": 1529,
+   "line": 1536,
+   "end_line": 1552,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -5171,8 +5276,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1532,
-     "end_line": 1559
+     "line": 1555,
+     "end_line": 1582
     }
    ],
    "cites": [
@@ -5196,8 +5301,8 @@
    "title": "Collapsing a stage",
    "label": "ex:collapse-stage",
    "file": "sections/s5-composition.tex",
-   "line": 1564,
-   "end_line": 1581,
+   "line": 1587,
+   "end_line": 1604,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -5223,8 +5328,8 @@
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1589,
-   "end_line": 1599,
+   "line": 1612,
+   "end_line": 1622,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -5244,8 +5349,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1606,
-     "end_line": 1610
+     "line": 1629,
+     "end_line": 1633
     }
    ],
    "cites": [
@@ -5268,8 +5373,8 @@
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1632,
-   "end_line": 1643,
+   "line": 1655,
+   "end_line": 1666,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
@@ -5299,8 +5404,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1652,
-     "end_line": 1663
+     "line": 1675,
+     "end_line": 1686
     }
    ],
    "cites": [
@@ -5321,8 +5426,8 @@
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1686,
-   "end_line": 1713,
+   "line": 1709,
+   "end_line": 1736,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -5348,8 +5453,8 @@
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1747,
-   "end_line": 1758,
+   "line": 1770,
+   "end_line": 1781,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",
@@ -8208,17 +8313,47 @@
   },
   {
    "file": "sections/s5-composition.tex",
-   "line": 1342,
-   "end_line": 1349,
+   "line": 1352,
+   "end_line": 1359,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
-   "status": "partly Lean: staging for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the rest, from Theorem thm:weighted-staging",
+   "status": "partly Lean: staging for weighted plain programmes under completeness with the labels forgotten, Contraction.Family.weightedExecution_staged, at main 5614c167; for programmes over R_k of a linear contraction system that satisfies (C1) to (C4) and (U), with infinitely many positions over a characteristic-zero field, with finite hom-sets and finite in each degree, staging, Contraction.LinearContractionSystem.Programme.series_execution_execution, with mu(X_emptyset) = mu(X), Contraction.LinearContractionSystem.Programme.series_execution_empty, and the module law under (P1) and (P2), Contraction.LinearContractionSystem.Programme.series_execution_sum; in stellar resolution, Contraction.labelledSystem_series_execution_execution and Contraction.labelledSystem_series_execution_sum, at main 7b1d4bce; by hand: the interactions of Definition def:interaction in stellar resolution read as those of Contraction.LinearContractionSystem.GroupoidOver.Accepted, as for Theorem thm:correspondence, and the case of a Y free of A, which satisfies (P1) and (P2)",
    "lean": [
     {
      "name": "Contraction.Family.weightedExecution_staged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/StagedFamily.lean",
      "line": 130
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.series_execution_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 495
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.series_execution_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 485
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.Programme.series_execution_sum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 510
+    },
+    {
+     "name": "Contraction.labelledSystem_series_execution_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledExecutions.lean",
+     "line": 123
+    },
+    {
+     "name": "Contraction.labelledSystem_series_execution_sum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledExecutions.lean",
+     "line": 141
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.Accepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
+     "line": 268
     }
    ],
    "fingerprint": "b73be9c1a65bb08b",

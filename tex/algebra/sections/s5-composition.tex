@@ -1308,15 +1308,25 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 % Contraction.LinearContractionSystem.covering_union_of_disjoint, and no
 % position on A from (P1),
 % Contraction.LinearContractionSystem.GroupoidOver.series_mem_seriesIn_typedAlgebra,
-% at main 0ade002e; by hand: a programme read as a programme over R_k of
-% stellar resolution; the executions X_A, (X_A + Y)_B and (X + Y)_{A cup B} as
-% programmes, X_A finite in each degree, each with the requirement of the
-% programme it executes, which gives the requirement clause; and the series of
-% each as the execution of the series, by Theorem thm:correspondence:
-% mu(X_A) = log E_{A,Req(X)}[e^{mu(X)}], mu((X_A + Y)_B) =
-% log E_{B,R}[e^{mu(X_A + Y)}] and mu((X + Y)_{A cup B}) =
-% log E_{A cup B,R}[e^{mu(X + Y)}], with R = Req(X) cup Req(Y),
-% proof in the paper; computed, checks C2 and L5 of Appendix app:checks
+% at main 0ade002e; for these programmes, when the system also satisfies (U)
+% and the programmes have finite hom-sets, the theorem, with the executions
+% X_A, (X_A + Y)_B and (X + Y)_{A cup B} the programmes
+% Contraction.LinearContractionSystem.Programme.execution, each with the
+% requirement of the programme it executes,
+% Contraction.LinearContractionSystem.Programme.requirement_interactions, X_A
+% finite in each degree,
+% Contraction.LinearContractionSystem.Programme.finiteInEachDegree_interactions,
+% and the series of each the execution of its series, by Theorem
+% thm:correspondence,
+% Contraction.LinearContractionSystem.Programme.series_execution,
+% Contraction.LinearContractionSystem.Programme.series_execution_sum_execution,
+% and the requirement clause,
+% Contraction.LinearContractionSystem.Programme.requirement_execution_sum_execution;
+% in stellar resolution, both,
+% Contraction.labelledSystem_execution_sum_execution, at main 7b1d4bce; by hand:
+% the interactions of Definition def:interaction in stellar resolution read as
+% those of Contraction.LinearContractionSystem.GroupoidOver.Accepted, as for
+% Theorem thm:correspondence; computed, checks C2 and L5 of Appendix app:checks
 
 \begin{proof}
 Let $R := \Req(X) \cup \Req(Y)$, the requirement of $X + Y$ and of
@@ -1349,8 +1359,21 @@ $\mu((X + Y)_A) = \mu(X_A + Y)$ when $Y$ satisfies (P1) and (P2), in
 particular when $Y$ is free of $A$.\label{cor:laws-programmes}
 % status: partly Lean: staging for weighted plain programmes under
 % completeness with the labels forgotten,
-% Contraction.Family.weightedExecution_staged, at main 5614c167; by hand: the
-% rest, from Theorem thm:weighted-staging
+% Contraction.Family.weightedExecution_staged, at main 5614c167; for programmes
+% over R_k of a linear contraction system that satisfies (C1) to (C4) and (U),
+% with infinitely many positions over a characteristic-zero field, with finite
+% hom-sets and finite in each degree, staging,
+% Contraction.LinearContractionSystem.Programme.series_execution_execution,
+% with mu(X_emptyset) = mu(X),
+% Contraction.LinearContractionSystem.Programme.series_execution_empty, and the
+% module law under (P1) and (P2),
+% Contraction.LinearContractionSystem.Programme.series_execution_sum; in
+% stellar resolution, Contraction.labelledSystem_series_execution_execution and
+% Contraction.labelledSystem_series_execution_sum, at main 7b1d4bce; by hand:
+% the interactions of Definition def:interaction in stellar resolution read as
+% those of Contraction.LinearContractionSystem.GroupoidOver.Accepted, as for
+% Theorem thm:correspondence, and the case of a Y free of A, which satisfies
+% (P1) and (P2)
 
 What if $Y$ satisfies (P1) only? Then $\Req(Y)$ may require occurrences
 of $X$ on $A$ that the first stage, relative to $\Req(X)$ alone, was
