@@ -282,8 +282,11 @@ symbol outside $B$.
 % Contraction.LinearContractionSystem.weighted_equivariant and
 % Contraction.LinearContractionSystem.project_equivariant; and the closing
 % sentence through the fields of the operators
-% Contraction.LinearContractionSystem.classOperators, at main d26d58cd; by
-% hand: (2) for other sets Q, the series, coefficientwise, proof in the paper
+% Contraction.LinearContractionSystem.classOperators, at main d26d58cd; (2) for
+% every set Q, Contraction.LinearContractionSystem.projectTypes_weighted_comm,
+% and on the configuration algebra,
+% Contraction.LinearContractionSystem.commute_algebraProjectTypes_classWeighted,
+% at main b0620e73; by hand: the series, coefficientwise, proof in the paper
 
 Both parts are read pair by pair. By (C1), contracting a pair keeps the
 types of the other positions, so it does not change the marks of the
@@ -314,7 +317,24 @@ $\sel'$ be selections with marks in $\field$, and $L$ a set of types.
   $\sel|_L = \sel'|_L$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean: on the class algebra with infinitely many positions over a
+% characteristic-zero field, for the selections Contraction.Selection, whose
+% marks the operators read on the complementary pairs, on the series, (1)
+% Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_comp
+% and
+% Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_one,
+% with the monoid Contraction.Selection.instMonoid; (2), for the selections
+% with marks on the complementary pairs,
+% Contraction.LinearContractionSystem.MarksOnPairs,
+% Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_comp_iff
+% and, with marks in N,
+% Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_castMarks_comp_iff;
+% (3), with the restriction Contraction.LinearContractionSystem.restriction,
+% Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_mem,
+% Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_eq_of_restriction_eq
+% and, under (R),
+% Contraction.LinearContractionSystem.restriction_eq_of_coefficientwise_eq; at
+% main b0620e73
 
 The composite is forced by the operators: under (R), item~(3) for the set
 of all types makes $\sel \mapsto \E_\sel$ injective, so $\sel \cdot \sel'$
@@ -612,7 +632,17 @@ $\E_{B,R_2} \, \E_{A,R_1} = \E_{A \cup B,R_2}$ on $\series{\Lam_L}$ if
 \end{description}
 under (R), only then.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: Lean: on the class algebra with infinitely many positions over a
+% characteristic-zero field, on the series, with the selections
+% Contraction.LinearContractionSystem.selectionOn, the composite
+% Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_selection,
+% its marks 2 on the complementary pairs on A cap B with no type in R_1,
+% Contraction.LinearContractionSystem.marks_selectionOn_mul_selectionOn_of_isFree,
+% the equality under (a) and (b),
+% Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_of,
+% and, under (R), only then,
+% Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_iff,
+% at main b0620e73
 
 These are the conditions of \compI's Theorem ``The staging theorem'',
 which proves the groupoid form (Appendix~\ref{composition:app-changing}).

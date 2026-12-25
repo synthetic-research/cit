@@ -21,6 +21,9 @@ for configurations `C₁` and `C₂` on disjoint positions and matchings `N₁` 
 * `local_iff_contract_mul_union`: under (C4), (C3) holds exactly when contraction of products
   does. (C3) is its case `N₂ = ∅`.
 
+Paper I's Lemma 4.3, for finite families in the contraction systems of its Definition 4.2, is
+`contract_prod` in `TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean`.
+
 The paper's product is commutative up to the bijection that moves the tags, so its proof of the
 identity transports along that bijection and uses naturality (C2). Here positions lie in one type,
 the product of configurations on disjoint positions is commutative on the nose, and neither (C1) nor
