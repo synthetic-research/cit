@@ -546,16 +546,43 @@ Let $\sel$ be a selection of a contraction system that satisfies
   maps.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: (1) for the groupoids of marked matchings,
+% status: Lean: (1) for the groupoids of marked matchings,
 % Contraction.ContractionSystem.marked, with
 % Contraction.ContractionSystem.Marked.instGroupoid and
 % Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map
 % over R_k induces on them, Contraction.ContractionSystem.markedMap, which
 % keeps weights and degrees when the map does,
-% Contraction.ContractionSystem.markedMap_keeps, at main 0f77330f; by hand: (1)
-% and (2) for families and executions, and in (2) that the induced maps keep
-% identities and composites and that an isomorphism over R_k between two maps
-% induces one between the induced maps; and (3), proof in the paper
+% Contraction.ContractionSystem.markedMap_keeps, at main 0f77330f; (1) for
+% families and executions, Contraction.ContractionSystem.fam and
+% Contraction.ContractionSystem.int, and in (2) the maps induced on them,
+% Contraction.ContractionSystem.famMap and
+% Contraction.ContractionSystem.intMap, which keep weights and degrees when
+% the map does, Contraction.ContractionSystem.famMap_keeps and
+% Contraction.ContractionSystem.intMap_keeps, at main 5a3218c1; in (2), that
+% the induced maps keep identities and composites,
+% Contraction.ContractionSystem.markedMap_id,
+% Contraction.ContractionSystem.markedMap_comp,
+% Contraction.ContractionSystem.famMap_id,
+% Contraction.ContractionSystem.famMap_comp,
+% Contraction.ContractionSystem.intMap_id and
+% Contraction.ContractionSystem.intMap_comp, and that an isomorphism over R_k
+% between two maps induces one between the induced maps, with the components
+% of the text, Contraction.ContractionSystem.markedMap_isoOverBy with
+% Contraction.ContractionSystem.markedMapIso_hom_app_base,
+% Contraction.ContractionSystem.famMap_isoOverBy with
+% Contraction.ContractionSystem.famMapIso_hom_app, and
+% Contraction.ContractionSystem.intMap_isoOverBy with
+% Contraction.ContractionSystem.intMapIso_hom_app_base; and (3),
+% Contraction.ContractionSystem.markedMap_isEquivalence,
+% Contraction.ContractionSystem.famMap_isEquivalence and
+% Contraction.ContractionSystem.intMap_isEquivalence, at main 29fe0bae. There
+% identities and composites are kept as equalities of maps over R_k, two maps
+% being equal when their functors are equal and their bijections agree at
+% every object, Contraction.ContractionSystem.MapOver.ext_pos; an equivalence
+% of groupoids is a functor that is full, faithful and essentially surjective;
+% the positions outside a matching form a subtype, so the bijections on
+% residuals are those of the positions they restrict; and selections give
+% marks to every pair of types, read only on the complementary pairs
 
 Morphisms of $\Rk$ keep types, hence marks, completeness and the graph of
 the links, and (C2) carries solvability and residuals along them. For (3),
@@ -747,7 +774,37 @@ $\Econf_\sel(\Fam(X))$ is isomorphic to the union of a family with one
 element exactly when its index set is nonempty and connected by its
 matching.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean Contraction.ContractionSystem.unionMap, with
+% Contraction.ContractionSystem.unionFunctor,
+% Contraction.ContractionSystem.unionIso,
+% Contraction.ContractionSystem.unionMap_pos and
+% Contraction.ContractionSystem.unionMap_isEquivalence;
+% Contraction.ContractionSystem.unionMap_keeps;
+% Contraction.ContractionSystem.unionMap_naturality, with
+% Contraction.ContractionSystem.famMap, Contraction.ContractionSystem.intMap,
+% Contraction.ContractionSystem.unionMap_naturality_obj and
+% Contraction.ContractionSystem.unionMap_naturality_pos;
+% Contraction.ContractionSystem.cutMap, with Contraction.ContractionSystem.cut,
+% Contraction.ContractionSystem.cutFunctor and
+% Contraction.ContractionSystem.cutMap_pos;
+% Contraction.ContractionSystem.cutMap_comp_unionMap_by and
+% Contraction.ContractionSystem.unionMap_comp_cutMap_by, by renamings,
+% Contraction.ContractionSystem.cutUnionIso_hom_app,
+% Contraction.ContractionSystem.cutHom_renames,
+% Contraction.ContractionSystem.cutHom_base_g,
+% Contraction.ContractionSystem.map_unionCutIso_hom and
+% Contraction.ContractionSystem.unionCutIso_hom_app_g_heq; and
+% Contraction.ContractionSystem.nonempty_iso_union_iff_connected, at main
+% 5a3218c1. There the positions outside a matching form a subtype, so the
+% bijections on residuals are those of the positions they restrict, and the
+% two composites of the naturality are equal as functors and give the same
+% positions; selections give marks to every pair of types, read only on the
+% complementary pairs; an equivalence of groupoids is a functor that is full,
+% faithful and essentially surjective; the isomorphism of Cut after Union with
+% the identity runs towards the identity, the inverse of the appendix's; Cut's
+% family is indexed by the numbers of the components, from 0, not by the
+% components themselves; and the connectedness of an index set by a matching,
+% that any two instances are joined by a chain of pairs, includes nonemptiness
 
 \begin{proof}
 By Lemma~\ref{staging:lem:products}, the contraction of

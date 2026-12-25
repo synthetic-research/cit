@@ -64,13 +64,13 @@ section Nonnegative
 
 variable {S : Type u}
 
-theorem powerSeries_coeff_mul_nonneg {F G : PowerSeries (ConfigurationAlgebra ℝ S)}
+private theorem powerSeries_coeff_mul_nonneg {F G : PowerSeries (ConfigurationAlgebra ℝ S)}
     (hF : ∀ n E, 0 ≤ (coeff n F).coeff E) (hG : ∀ n E, 0 ≤ (coeff n G).coeff E) (n : ℕ)
     (E : Configuration S) : 0 ≤ (coeff n (F * G)).coeff E := by
   rw [PowerSeries.coeff_mul, MonoidAlgebra.coeff_sum, _root_.sum_apply]
   exact Finset.sum_nonneg fun p _ => coeff_mul_nonneg (hF p.1) (hG p.2) E
 
-theorem powerSeries_coeff_one_nonneg (n : ℕ) (E : Configuration S) :
+private theorem powerSeries_coeff_one_nonneg (n : ℕ) (E : Configuration S) :
     0 ≤ (coeff n (1 : PowerSeries (ConfigurationAlgebra ℝ S))).coeff E := by
   classical
   rw [PowerSeries.coeff_one]
@@ -79,7 +79,7 @@ theorem powerSeries_coeff_one_nonneg (n : ℕ) (E : Configuration S) :
     split_ifs <;> norm_num
   · rw [MonoidAlgebra.coeff_zero, _root_.zero_apply]
 
-theorem powerSeries_coeff_pow_nonneg {F : PowerSeries (ConfigurationAlgebra ℝ S)}
+private theorem powerSeries_coeff_pow_nonneg {F : PowerSeries (ConfigurationAlgebra ℝ S)}
     (hF : ∀ n E, 0 ≤ (coeff n F).coeff E) (k : ℕ) : ∀ n E, 0 ≤ (coeff n (F ^ k)).coeff E := by
   induction k with
   | zero =>
@@ -89,21 +89,21 @@ theorem powerSeries_coeff_pow_nonneg {F : PowerSeries (ConfigurationAlgebra ℝ 
     rw [pow_succ]
     exact powerSeries_coeff_mul_nonneg ih hF
 
-theorem coeff_seriesExp_nonneg {F : PowerSeries (ConfigurationAlgebra ℝ S)} (hF0 : IsProgramme F)
-    (hF : ∀ n E, 0 ≤ (coeff n F).coeff E) (n : ℕ) (E : Configuration S) :
+private theorem coeff_seriesExp_nonneg {F : PowerSeries (ConfigurationAlgebra ℝ S)}
+    (hF0 : IsProgramme F) (hF : ∀ n E, 0 ≤ (coeff n F).coeff E) (n : ℕ) (E : Configuration S) :
     0 ≤ (coeff n (seriesExp F)).coeff E := by
   rw [coeff_seriesExp hF0, MonoidAlgebra.coeff_sum, _root_.sum_apply]
   refine Finset.sum_nonneg fun j _ => ?_
   rw [coeff_algebraMap_mul]
   exact mul_nonneg (Rat.cast_nonneg.2 (by positivity)) (powerSeries_coeff_pow_nonneg hF j n E)
 
-theorem coeff_expectation_nonneg (A : Set S) {F : PowerSeries (ConfigurationAlgebra ℝ S)}
-    (hF : ∀ n E, 0 ≤ (coeff n F).coeff E) (n : ℕ) (E : Configuration S) :
-    0 ≤ (coeff n (expectation ℝ A F)).coeff E := by
-  rw [coeff_expectation]
-  exact coeff_expectationMap_nonneg A (hF n) E
-
 end Nonnegative
+
+/-- The coefficient `1 / j!` of the exponential, a rational number, read in `[0, ∞]`: `(j!)⁻¹`. -/
+private theorem ofReal_one_div_factorial (j : ℕ) :
+    ENNReal.ofReal (((1 / j.factorial : ℚ)) : ℝ) = (j.factorial : ℝ≥0∞)⁻¹ := by
+  rw [Rat.cast_div, Rat.cast_one, Rat.cast_natCast, one_div,
+    ENNReal.ofReal_inv_of_pos (Nat.cast_pos.2 j.factorial_pos), ENNReal.ofReal_natCast]
 
 /-! ## Values at 1 keep the operations -/
 
@@ -153,14 +153,10 @@ theorem valueAtOne_pow {F : PowerSeries (ConfigurationAlgebra ℝ S)}
   | succ k ih =>
     rw [pow_succ, pow_succ, valueAtOne_mul (powerSeries_coeff_pow_nonneg hF k) hF, ih]
 
-theorem ofReal_inv_factorial (j : ℕ) :
-    ENNReal.ofReal (((1 / j.factorial : ℚ)) : ℝ) = (j.factorial : ℝ≥0∞)⁻¹ := by
-  rw [Rat.cast_div, Rat.cast_one, Rat.cast_natCast, one_div,
-    ENNReal.ofReal_inv_of_pos (Nat.cast_pos.2 j.factorial_pos), ENNReal.ofReal_natCast]
-
 /-- **The value at 1 of an exponential is the exponential of the value**, for a graded series
 without constant term and with nonnegative coefficients: `(e^F)(1) = e^{F(1)}`, with the
-exponential of graded series (Definition 3.3 of Paper II) on the left and that of series under
+exponential of graded series (Paper II (Algebra) at main 556a49f3, Definition 2.9 (Series and
+augmentation), ALG-010) on the left and that of series under
 the product on the right. -/
 theorem valueAtOne_seriesExp {F : PowerSeries (ConfigurationAlgebra ℝ S)} (hF0 : IsProgramme F)
     (hF : ∀ n E, 0 ≤ (coeff n F).coeff E) :
@@ -185,7 +181,7 @@ theorem valueAtOne_seriesExp {F : PowerSeries (ConfigurationAlgebra ℝ S)} (hF0
       rw [coeff_pow_eq_zero_of_lt hF0 hnj, CfgSeries.ofReal_zero, smul_zero]
     rw [coeff_seriesExp hF0, CfgSeries.ofReal_sum _ hnn, _root_.tsum_eq_sum hzero]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [CfgSeries.ofReal_algebraMap_mul (by positivity), ofReal_inv_factorial]
+    rw [CfgSeries.ofReal_algebraMap_mul (by positivity), ofReal_one_div_factorial]
   rw [ofSeries_valueAtOne (seriesExp F)]
   simp_rw [h]
   rw [CfgSeries.tsum_comm, CfgSeries.exp]
