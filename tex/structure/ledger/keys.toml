@@ -1221,3 +1221,9 @@ label = "staging:prop:compare"
 
 [STR-403]
 label = "context:lem-rotations"
+
+[STR-404]
+label = "lem:expansion"
+
+[STR-405]
+label = "lem:plain-collapse"
