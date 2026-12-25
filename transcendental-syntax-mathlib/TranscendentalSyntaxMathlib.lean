@@ -308,6 +308,7 @@ import TranscendentalSyntaxMathlib.Width.DecisionExamples
 import TranscendentalSyntaxMathlib.Width.DisjointCertificate
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
 import TranscendentalSyntaxMathlib.Width.DisjointProducts
+import TranscendentalSyntaxMathlib.Width.FlatPartners
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
 import TranscendentalSyntaxMathlib.Width.GradedDecision
