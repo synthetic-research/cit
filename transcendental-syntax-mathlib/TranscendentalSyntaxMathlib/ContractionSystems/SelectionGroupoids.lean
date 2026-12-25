@@ -1,9 +1,90 @@
 import TranscendentalSyntaxMathlib.ContractionSystems.Executions
 
 /-!
-# The two groupoids of a selection
+# The groupoids of a selection over a linear contraction system
 
-Draft.
+Paper II (Algebra) at main 67ceca11, Lemma 4.8 (ALG-032), *Valuation*, for a linear contraction
+system that satisfies (C2) and (U), with infinitely many positions: Paper I's groupoids `Fam(X)`,
+`E_σ(Y)` and `Int_σ(X)` over `R_k` (Definition "The two groupoids of a selection") for a selection
+`σ = (m, q)` with marks in `ℕ`, and the lemma's items (1), (2), (3) and (5). Its item (4) is
+`GroupoidOver.series_eq_of_equivalence` (`ConfigurationGroupoid.lean`). The contraction systems of
+Paper I are the unitary linear ones (the remark after Definition 3.1, ALG-013), so (U) is no new
+condition. The series take `k` of characteristic `0`, Paper II's standing assumption, and
+groupoids over `R_k` with finite hom-sets, which Paper II's definition of them asks.
+
+* `MarkedMatching`, `markedMatchings`, `Matchings`, `matchingResidual`, `matchingGroupoid` and
+  `finite_hom_matchings`: **the groupoid `E_σ(Y)`** of the triples `(y, N, c)` of an object `y`, a
+  solvable matching `N` of `C_y`, complete for `q`, and marks `c(λ) ∈ {1, …, m(λ)}` on its pairs:
+  the category of elements of the functor of marked matchings, under (C2), over `R_k` by the
+  residual `C_y/N` under (U), with the weight and the degree of `y`.
+* `familyGroupoid`, `placedHom` and `finite_hom_familyGroupoid`: **the groupoid `Fam(X)`** of the
+  finite families of objects of `X`, the empty family included, over `R_k` by the product `C_F` of
+  the configurations of the members placed apart, with the weights multiplied and the degrees
+  added.
+* `Execution`, `executionGroupoid` and `finite_hom_execution`: **the execution `Int_σ(X)`**, the
+  full subgroupoid of `E_σ(Fam(X))` on the families that are nonempty and connected by their
+  matchings, over `R_k` by the residual.
+* `FiniteInEachDegree.familyGroupoid` and `series_familyGroupoid`: **Lemma 4.8(1)**, *Copies*: for
+  `X` with degrees at least `1`, finite in each degree, `Fam(X)` is finite in each degree and
+  `μ(Fam(X)) = e^{μ(X)}`; no axiom of contraction is used.
+* `FiniteInEachDegree.matchingGroupoid` and `series_matchingGroupoid`: **Lemma 4.8(2)**,
+  *Matchings*: `E_σ(Y)` is finite in each degree when `Y` is, and under (C1) and (C4)
+  `μ(E_σ(Y)) = E_σ[μ(Y)]`, by the count of the markings (`card_filter_pairs_eq`,
+  `sum_markedMatching`) and the expectation of one configuration
+  (`toClassAlgebra_selectionExpectation`).
+* `FiniteInEachDegree.executionGroupoid` and `series_executionGroupoid`: **Lemma 4.8(3)**,
+  *Execution*: `Int_σ(X)` is finite in each degree, and under (C1), (C3) and (C4)
+  `μ(Int_σ(X)) = log E_σ[e^{μ(X)}]`, from Theorem 3.15 (ALG-022) for marks in `k`
+  (`seriesLog_coefficientwise_seriesExp`) by the count of the markings of the connected
+  interactions (`sum_connectedMatchingValued`).
+* `Selection.truncMarks`, `markedExecution` and `series_executionGroupoid_eq_markedExecution`:
+  **Lemma 4.8(5)**, *Marks*: with `σ̄ = (min(m, 1), q)`,
+  `μ(Int_σ(X)) = ∑_{[Γ]} (∏_{λ ∈ N_Γ} m(λ)) w(Γ)/|Aut Γ| z^{n(Γ)} res(Γ)` over the classes of
+  `Int_σ̄(X)`. The right side is the series of `Int_σ̄(X)` with the weights
+  `(∏_{λ ∈ N_Γ} m(λ)) w(Γ)` (`markedExecution_weight`) and the residuals as values
+  (`markedExecution_value`).
+
+The marks of a marked matching are a function on all pairs of positions, `0` off `N`. A matching
+is *solvable* when its contraction is not `0`; under (U) it then contracts to one configuration,
+its residual (`MarkedMatching.contract_eq_single`). The marks of `σ` are in `ℕ`, read in `k`
+(`Selection.castMarks`) for the expectation `E_σ`. Positions lie in one infinite type `Pos`, as for
+Proposition 3.11 (ALG-019). The families are indexed by finite types in `Type`, which gives a
+groupoid equivalent to that of all finite families, with the same classes and automorphism groups.
+Paper I's own `E_σ(Y)`, `Fam(X)` and `Int_σ(X)` are formalised for its partial contraction
+systems, with weights in `[0, ∞]` and no series (`MarkedMatchings.lean`, `Families.lean`); the
+groupoids here are those of the linear systems, kept separate.
+
+The package declarations used are, from `TranscendentalSyntaxMathlib/ContractionSystems/`:
+`LinearContractionSystem` with `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary`, `IsMatching`
+and `mem_pairSupport`, and `IsMatchingOf` (`ContractionSystem.lean`); `mem_positions_smul`
+(`Classes.lean`); `Classes`, `ClassAlgebra`, `classOf`, `classOf_smul`, `toClassAlgebra` and
+`toClassAlgebra_single` (`ClassAlgebra.lean`); `Configurations`, `ConfigurationHom` and
+`GroupoidOver` with `config`, `toValued`, `FiniteInEachDegree`, `series`, `coeff_series` and
+`classOf_config_eq_of_hom` (`ConfigurationGroupoid.lean`); `GroupoidOver.FamPos`, `FamComplete`,
+`IsFamMatching`, `famMarks`, `famTyp`, `famValue`, `placedConf`, `placedPos`, `placement`,
+`isPlacement_placement`, `mem_positions_placedConf`, `typ_placedConf`, `classOf_placedConf`,
+`posMap` and `positionsFunctor`, with `permOf`, `permOf_apply`, `permOf_smul`, `typ_toEquiv` and
+`isMatchingOf_image_iff` (`PlacedFamilies.lean`); `CompleteFor`, `averagedContraction`,
+`averagedContraction_single_of_staged`, `markProd`, `mem_matchings` and
+`selectionExpectation_single` (`AveragedValues.lean`); `edge` (`SelectedContractions.lean`);
+`selectionExpectation` and `algebraSelectionExpectation` (`SelectionLaw.lean`);
+`algebraSelectionExpectation_toClassAlgebra` and `GroupoidOver.seriesLog_coefficientwise_seriesExp`
+(`ContractionCorrespondence.lean`); `GroupoidOver.interactionProperty` and `connectedValued`
+(`Interactions.lean`); `residual`, `residual_eq`, `GroupoidOver.famContract`, `famContract_ne_zero`,
+`famResidual`, `famValue_eq_single`, `placementPerm`, `placementPerm_apply` and
+`placementPerm_smul` (`Executions.lean`); and `coefficientwise` and `coeff_coefficientwise`
+(`MultiplicityOperators.lean`). From `TranscendentalSyntaxMathlib/Algebra/`: `Selection` and
+`Selection.castMarks` (`Selections.lean`); `seriesExp` and `seriesLog` (`PowerSeries.lean`);
+`IsoClasses` and `ValuedGroupoid` with `series` and `series_eq_of_fullyFaithful`
+(`GroupoidSeries.lean`); `ValuedGroupoid.algebraSeries`, `coeff_algebraSeries_elements` and
+`finiteInEachDegree_elements` (`FibredSeries.lean`); `FullSubgroupoid`, `FullSubgroupoid.incl`,
+`ValuedGroupoid.FiniteInEachDegree.restrict`, `ValuedGroupoid.algebraSeries_eq_series` and
+`ValuedGroupoid.algebraSeries_restrict` (`FullSubgroupoids.lean`); `IndexedFamily`,
+`ValuedGroupoid.indexedFamilies`, `ValuedGroupoid.FiniteInEachDegree.indexedFamilies` and
+`ValuedGroupoid.seriesExp_series_indexedFamilies` (`IndexedFamilies.lean`); and
+`IndexedFamily.FamConnected`, `famConnected_image`, `posMap_id`, `posMap_comp`, `MarkedPairs`,
+`MarkedPairs.ext`, `PairProperty.connected` and `pairSets` (`FamilyComponents.lean`). No core
+declaration is used.
 -/
 
 namespace Contraction
@@ -21,10 +102,12 @@ truncated at `1`. -/
 def truncMarks (σ : Selection ℕ Ty) : Selection ℕ Ty :=
   ⟨fun e => min (σ.marks e) 1, σ.required⟩
 
+/-- The marks of `σ̄` are those of `σ` truncated at `1`. -/
 theorem truncMarks_marks (σ : Selection ℕ Ty) (e : Sym2 Ty) :
     σ.truncMarks.marks e = min (σ.marks e) 1 :=
   rfl
 
+/-- `σ̄` has the required types of `σ`. -/
 theorem truncMarks_required (σ : Selection ℕ Ty) : σ.truncMarks.required = σ.required :=
   rfl
 
@@ -86,12 +169,14 @@ variable {y y' y'' : Y}
 abbrev posEquiv (g : y ⟶ y') : X.positionsFunctor.obj y ≃ X.positionsFunctor.obj y' :=
   ConfigurationHom.toEquiv (X.proj.map g)
 
+/-- The identity has the identity bijection of positions. -/
 theorem posEquiv_id (y : Y) : X.posEquiv (𝟙 y) = Equiv.refl _ := by
   refine Equiv.ext fun r => ?_
   show ConfigurationHom.toEquiv (X.proj.map (𝟙 y)) r = r
   rw [X.proj.map_id]
   rfl
 
+/-- The bijection of positions of a composite is the composite of the bijections. -/
 theorem posEquiv_comp (f : y ⟶ y') (g : y' ⟶ y'') :
     X.posEquiv (f ≫ g) = (X.posEquiv f).trans (X.posEquiv g) := by
   refine Equiv.ext fun r => ?_
@@ -100,10 +185,12 @@ theorem posEquiv_comp (f : y ⟶ y') (g : y' ⟶ y'') :
   rw [X.proj.map_comp]
   rfl
 
+/-- The bijection of positions of a morphism keeps the types. -/
 theorem typ_posEquiv (g : y ⟶ y') (r : X.positionsFunctor.obj y) :
     K.typ (X.config y') (X.posEquiv g r) = K.typ (X.config y) r :=
   K.typ_toEquiv (X.proj.map g) r
 
+/-- A morphism keeps the pair of types of a pair of positions. -/
 theorem posEdge_map (g : y ⟶ y') (P : Sym2 (X.positionsFunctor.obj y)) :
     X.posEdge y' (Sym2.map (X.posEquiv g) P) = X.posEdge y P := by
   rw [posEdge, posEdge, Sym2.map_map]
@@ -111,11 +198,14 @@ theorem posEdge_map (g : y ⟶ y') (P : Sym2 (X.positionsFunctor.obj y)) :
   funext r
   exact X.typ_posEquiv g r
 
+/-- A morphism carries matchings to matchings, and back. -/
 theorem isPosMatching_image (g : y ⟶ y') {N : Finset (Sym2 (X.positionsFunctor.obj y))} :
     X.IsPosMatching y' (N.image (Sym2.map (X.posEquiv g))) ↔ X.IsPosMatching y N :=
   isMatchingOf_image_iff (X.posEquiv g).injective
     (fun _ => ⟨fun _ => mem_univ _, fun _ => mem_univ _⟩) (X.typ_posEquiv g) N
 
+/-- A morphism carries the sets of pairs complete for `q` to sets complete for `q`, and
+back. -/
 theorem posComplete_image (q : Set Ty) (g : y ⟶ y')
     {N : Finset (Sym2 (X.positionsFunctor.obj y))} :
     X.PosComplete q y' (N.image (Sym2.map (X.posEquiv g))) ↔ X.PosComplete q y N := by
@@ -144,6 +234,8 @@ theorem valPairs_image (g : y ⟶ y') (N : Finset (Sym2 (X.positionsFunctor.obj 
   funext r
   exact (K.permOf_apply (X.proj.map g) r).symm
 
+/-- A set of pairs of positions of `y` is a matching of `C_y` exactly when its pairs in `Pos`
+are one. -/
 theorem isMatching_valPairs {y : Y} {N : Finset (Sym2 (X.positionsFunctor.obj y))} :
     K.IsMatching (X.config y) (X.valPairs y N) ↔ X.IsPosMatching y N :=
   isMatchingOf_image_iff Subtype.val_injective (fun r => ⟨fun _ => mem_univ r, fun _ => r.2⟩)
@@ -154,7 +246,8 @@ by a permutation of `Pos` that carries it. -/
 theorem contract_valPairs_image (h2 : K.Natural) (g : y ⟶ y')
     {N : Finset (Sym2 (X.positionsFunctor.obj y))} (hN : X.IsPosMatching y N) :
     K.contract (X.config y') (X.valPairs y' (N.image (Sym2.map (X.posEquiv g)))) =
-      Finsupp.mapDomain (K.permOf (X.proj.map g) • ·) (K.contract (X.config y) (X.valPairs y N)) := by
+      Finsupp.mapDomain (K.permOf (X.proj.map g) • ·)
+        (K.contract (X.config y) (X.valPairs y N)) := by
   rw [X.valPairs_image g N, ← h2 _ (isMatching_valPairs.2 hN)]
   congr 1
   exact (K.permOf_smul (X.proj.map g)).symm
@@ -185,10 +278,12 @@ noncomputable def MarkedMatching.map (h2 : K.Natural) (g : y ⟶ y') (s : X.Mark
   marks_eq_zero P hP := s.marks_eq_zero _ fun h => hP (mem_image.2 ⟨_, h, by
     rw [Sym2.map_map, Equiv.self_comp_symm, Sym2.map_id, id]⟩)
 
+/-- The pairs of a moved marked matching are the moved pairs. -/
 theorem MarkedMatching.map_pairs (h2 : K.Natural) (g : y ⟶ y') (s : X.MarkedMatching σ y) :
     (s.map h2 g).pairs = s.pairs.image (Sym2.map (X.posEquiv g)) :=
   rfl
 
+/-- Moving along the identity changes nothing. -/
 theorem MarkedMatching.map_id (h2 : K.Natural) (s : X.MarkedMatching σ y) :
     s.map h2 (𝟙 y) = s := by
   refine MarkedMatching.ext ?_ (funext fun P => ?_)
@@ -196,6 +291,7 @@ theorem MarkedMatching.map_id (h2 : K.Natural) (s : X.MarkedMatching σ y) :
   · show s.marks (Sym2.map (X.posEquiv (𝟙 y)).symm P) = s.marks P
     rw [posEquiv_id, Equiv.refl_symm, Equiv.coe_refl, Sym2.map_id, id]
 
+/-- Moving along a composite is moving along each morphism in turn. -/
 theorem MarkedMatching.map_comp (h2 : K.Natural) (f : y ⟶ y') (g : y' ⟶ y'')
     (s : X.MarkedMatching σ y) : s.map h2 (f ≫ g) = (s.map h2 f).map h2 g := by
   refine MarkedMatching.ext ?_ (funext fun P => ?_)
@@ -221,6 +317,7 @@ noncomputable abbrev markedMatchings (h2 : K.Natural) (σ : Selection ℕ Ty) : 
     change s.map h2 (f ≫ g) = (s.map h2 f).map h2 g
     exact MarkedMatching.map_comp h2 f g s
 
+/-- The functor of marked matchings moves a marked matching along a morphism. -/
 theorem markedMatchings_map (h2 : K.Natural) (g : y ⟶ y') (s : X.MarkedMatching σ y) :
     (X.markedMatchings h2 σ).map g s = s.map h2 g :=
   rfl
@@ -243,9 +340,11 @@ instance (σ : Selection ℕ Ty) (y : Y) : Finite (X.MarkedMatching σ y) :=
     fun _ _ h => MarkedMatching.ext (congrArg Prod.fst h)
       (funext fun P => congrArg Fin.val (congrFun (congrArg Prod.snd h) P))
 
+/-- The marked matchings of an object, as a finite type. -/
 noncomputable instance (σ : Selection ℕ Ty) (y : Y) : Fintype (X.MarkedMatching σ y) :=
   Fintype.ofFinite _
 
+/-- The values of the functor of marked matchings, as finite types. -/
 noncomputable instance (h2 : K.Natural) (σ : Selection ℕ Ty) (y : Y) :
     Fintype ((X.markedMatchings h2 σ).obj y) :=
   inferInstanceAs (Fintype (X.MarkedMatching σ y))
@@ -258,10 +357,17 @@ morphism `(y, N, c) → (y', N', c')` is a morphism `g` of `Y` with `p(g) N = N'
 abbrev Matchings (h2 : K.Natural) (σ : Selection ℕ Ty) : Type _ :=
   (X.markedMatchings h2 σ).Elements
 
+variable (X) in
+/-- `E_σ(Y)` has finite hom-sets when `Y` has. -/
+theorem finite_hom_matchings [∀ y y' : Y, Finite (y ⟶ y')] (h2 : K.Natural) (σ : Selection ℕ Ty)
+    (e e' : X.Matchings h2 σ) : Finite (e ⟶ e') :=
+  inferInstance
+
 /-- The matching `N` of an element, in `Pos`. -/
 abbrev MarkedMatching.valPairs (s : X.MarkedMatching σ y) : Finset (Sym2 Pos) :=
   X.valPairs y s.pairs
 
+/-- The pairs of a marked matching, in `Pos`, are a matching of `C_y`. -/
 theorem MarkedMatching.isMatching (s : X.MarkedMatching σ y) :
     K.IsMatching (X.config y) s.valPairs :=
   isMatching_valPairs.2 s.isPosMatching
@@ -275,6 +381,7 @@ theorem MarkedMatching.contract_eq_single (hU : K.Unitary) (s : X.MarkedMatching
   · rw [residual_eq hD]
     exact hD
 
+/-- Under (U), the residual of a marked matching is the configuration of its contraction. -/
 theorem MarkedMatching.residual_mem_support (hU : K.Unitary) (s : X.MarkedMatching σ y) :
     K.residual (X.config y) s.valPairs ∈ (K.contract (X.config y) s.valPairs).support := by
   rw [s.contract_eq_single hU, Finsupp.mem_support_single]
@@ -308,6 +415,7 @@ noncomputable def MarkedMatching.residualHom (h2 : K.Natural) (hU : K.Unitary) (
       exact K.mem_positions_smul.symm,
     K.permOf (X.proj.map g), fun _ => rfl, by rw [← hs, s.residual_map h2 hU g]⟩
 
+/-- The residual of a morphism moves a position as the permutation of `Pos` of `p(g)` does. -/
 theorem MarkedMatching.residualHom_apply (h2 : K.Natural) (hU : K.Unitary) (g : y ⟶ y')
     (s : X.MarkedMatching σ y) {s' : X.MarkedMatching σ y'} (hs : s.map h2 g = s')
     (p : K.positions (K.residual (X.config y) s.valPairs)) :
@@ -381,6 +489,8 @@ noncomputable def solvableMatchings (q : Set Ty) (y : Y) :
   Finset.univ.filter fun N =>
     X.IsPosMatching y N ∧ X.PosComplete q y N ∧ K.contract (X.config y) (X.valPairs y N) ≠ 0
 
+/-- The solvable complete matchings for `q` are the matchings of `C_y`, complete for `q`,
+whose contraction is not `0`. -/
 theorem mem_solvableMatchings {q : Set Ty} {N : Finset (Sym2 (X.positionsFunctor.obj y))} :
     N ∈ X.solvableMatchings q y ↔
       X.IsPosMatching y N ∧ X.PosComplete q y N ∧ K.contract (X.config y) (X.valPairs y N) ≠ 0 := by
@@ -388,6 +498,7 @@ theorem mem_solvableMatchings {q : Set Ty} {N : Finset (Sym2 (X.positionsFunctor
   rw [solvableMatchings, Finset.mem_filter]
   exact and_iff_right (Finset.mem_univ N)
 
+/-- The pairs of a marked matching are a solvable complete matching. -/
 theorem MarkedMatching.pairs_mem_solvableMatchings (s : X.MarkedMatching σ y) :
     s.pairs ∈ X.solvableMatchings σ.required y :=
   mem_solvableMatchings.2 ⟨s.isPosMatching, s.posComplete, s.solvable⟩
@@ -459,6 +570,8 @@ theorem exists_valPairs_eq {N : Finset (Sym2 Pos)} (hN : K.IsMatching (X.config 
       exact hP
     · rw [Sym2.map_mk]
 
+/-- A set of pairs of positions of `y` is complete for `q` exactly when its pairs in `Pos`
+are complete for `q` in `C_y`. -/
 theorem posComplete_iff_completeFor {q : Set Ty} {N : Finset (Sym2 (X.positionsFunctor.obj y))} :
     X.PosComplete q y N ↔ K.CompleteFor q (X.config y) (X.valPairs y N) := by
   constructor
@@ -471,6 +584,8 @@ theorem posComplete_iff_completeFor {q : Set Ty} {N : Finset (Sym2 (X.positionsF
     obtain ⟨r', hr', hrr'⟩ := Sym2.mem_map.1 hpP
     exact ⟨P₀, hP₀, (Subtype.ext hrr' : r' = r) ▸ hr'⟩
 
+/-- The pair of types in `C_y` of a pair of positions of `y`, read in `Pos`, is its pair of
+types. -/
 theorem edge_valPairs (P : Sym2 (X.positionsFunctor.obj y)) :
     K.edge (X.config y) (Sym2.map Subtype.val P) = X.posEdge y P := by
   rw [edge, posEdge, Sym2.map_map]
@@ -482,6 +597,7 @@ in the field. -/
 def markCount (m : Sym2 Ty → ℕ) (y : Y) (N : Finset (Sym2 (X.positionsFunctor.obj y))) : k :=
   ∏ P ∈ N, (m (X.posEdge y P) : k)
 
+/-- A morphism keeps the product of the marks of a set of pairs. -/
 theorem markCount_image (m : Sym2 Ty → ℕ) {y y' : Y} (g : y ⟶ y')
     (N : Finset (Sym2 (X.positionsFunctor.obj y))) :
     X.markCount m y' (N.image (Sym2.map (X.posEquiv g))) = X.markCount m y N := by
@@ -489,6 +605,7 @@ theorem markCount_image (m : Sym2 Ty → ℕ) {y y' : Y} (g : y ⟶ y')
     Finset.prod_image fun P _ Q _ h => Sym2.map.injective (X.posEquiv g).injective h]
   exact Finset.prod_congr rfl fun P _ => by rw [posEdge_map]
 
+/-- With every mark `1`, the product of the marks is `1`. -/
 theorem markCount_one (y : Y) (N : Finset (Sym2 (X.positionsFunctor.obj y))) :
     X.markCount (fun _ => 1) y N = 1 := by
   rw [markCount, Nat.cast_one, Finset.prod_const_one]
@@ -508,6 +625,7 @@ noncomputable def algebraValued : ValuedGroupoid k K.ClassAlgebra Y where
   degree_eq_of_hom := X.degree_eq_of_hom
   value_eq_of_hom f := by rw [X.classOf_config_eq_of_hom f]
 
+/-- The series of the algebra-valued groupoid is the series `μ(Y)`. -/
 theorem algebraSeries_algebraValued : X.algebraValued.algebraSeries = X.series :=
   ValuedGroupoid.algebraSeries_eq_series (X := X.toValued) (fun _ => rfl) (fun _ => rfl)
     fun _ => rfl
@@ -616,6 +734,8 @@ noncomputable def placedHom {F F' : IndexedFamily Y} (f : F ⟶ F') :
       exact K.mem_positions_smul.symm,
     X.placementPerm f, fun _ => rfl, X.placementPerm_smul f⟩
 
+/-- The bijection of positions of a morphism of families moves a position by the permutation
+of its placements. -/
 theorem placedHom_apply {F F' : IndexedFamily Y} (f : F ⟶ F')
     (p : K.positions (X.placedConf F (X.placement F))) :
     ((X.placedHom f).toEquiv p : Pos) = X.placementPerm f p :=
@@ -645,14 +765,22 @@ noncomputable def familyGroupoid : K.GroupoidOver (IndexedFamily.{u, 0} Y) where
   weight_eq_of_hom f := X.toValued.indexedFamilies.weight_eq_of_hom f
   degree_eq_of_hom f := X.toValued.indexedFamilies.degree_eq_of_hom f
 
+/-- `Fam(X)` has finite hom-sets when `X` has: its groupoid is that of the families. -/
+theorem finite_hom_familyGroupoid [∀ y y' : Y, Finite (y ⟶ y')] (F F' : IndexedFamily.{u, 0} Y) :
+    Finite (F ⟶ F') :=
+  inferInstance
+
+/-- The configuration of a family in `Fam(X)` is its placed configuration `C_F`. -/
 theorem familyGroupoid_config (F : IndexedFamily.{u, 0} Y) :
     X.familyGroupoid.config F = X.placedConf F (X.placement F) :=
   rfl
 
+/-- The weight of a family is the product `∏_v w(x_v)` of the weights of its members. -/
 theorem familyGroupoid_weight (F : IndexedFamily.{u, 0} Y) :
     X.familyGroupoid.weight F = ∏ v, X.weight (F.member v) :=
   rfl
 
+/-- The degree of a family is the sum `∑_v n(x_v)` of the degrees of its members. -/
 theorem familyGroupoid_degree (F : IndexedFamily.{u, 0} Y) :
     X.familyGroupoid.degree F = ∑ v, X.degree (F.member v) :=
   rfl
@@ -669,6 +797,7 @@ noncomputable def placedEquiv (F : IndexedFamily.{u, 0} Y) :
       obtain ⟨x, hx⟩ := (X.mem_positions_placedConf (X.isPlacement_placement F)).1 p.2
       exact ⟨x, Subtype.ext hx⟩⟩
 
+/-- `placedEquiv` sends a position `(v, r)` of a family to its placed position `π_v(r)`. -/
 theorem placedEquiv_apply (F : IndexedFamily.{u, 0} Y) (x : X.FamPos F) :
     (X.placedEquiv F x : Pos) = X.placedPos F (X.placement F) x :=
   rfl
@@ -704,9 +833,11 @@ section FamPairs
 
 variable {F F' : IndexedFamily.{u, 0} Y}
 
+/-- `famPairs` is injective. -/
 theorem famPairs_injective : Function.Injective (X.famPairs F) :=
   Finset.image_injective (Sym2.map.injective (X.placedEquiv F).symm.injective)
 
+/-- `famPairs` undoes moving the pairs of positions of a family along `placedEquiv`. -/
 theorem famPairs_image_placedEquiv (N : Finset (Sym2 (X.FamPos F))) :
     X.famPairs F (N.image (Sym2.map (X.placedEquiv F))) = N := by
   rw [famPairs, Finset.image_image]
@@ -714,6 +845,7 @@ theorem famPairs_image_placedEquiv (N : Finset (Sym2 (X.FamPos F))) :
   refine Finset.image_congr fun P _ => ?_
   rw [Function.comp_apply, Sym2.map_map, Equiv.symm_comp_self, Sym2.map_id]
 
+/-- The placed pairs of `famPairs F N` are the pairs of `N` in `Pos`. -/
 theorem image_placedPos_famPairs (N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))) :
     (X.famPairs F N).image (Sym2.map (X.placedPos F (X.placement F))) =
       X.familyGroupoid.valPairs F N := by
@@ -724,17 +856,20 @@ theorem image_placedPos_famPairs (N : Finset (Sym2 (X.familyGroupoid.positionsFu
   funext p
   exact congrArg Subtype.val ((X.placedEquiv F).apply_symm_apply p)
 
+/-- `placedEquiv` keeps the types. -/
 theorem famTyp_placedEquiv_symm (p : X.familyGroupoid.positionsFunctor.obj F) :
     X.famTyp F ((X.placedEquiv F).symm p) = K.typ (X.familyGroupoid.config F) p := by
   obtain ⟨x, rfl⟩ := (X.placedEquiv F).surjective p
   rw [Equiv.symm_apply_apply]
   exact (X.typ_placedConf (X.isPlacement_placement F) x).symm
 
+/-- `famPairs` carries the matchings of `C_F` to the matchings of the family, and back. -/
 theorem isFamMatching_famPairs {N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))} :
     X.IsFamMatching F (X.famPairs F N) ↔ X.familyGroupoid.IsPosMatching F N :=
   isMatchingOf_image_iff (X.placedEquiv F).symm.injective
     (fun _ => ⟨fun _ => mem_univ _, fun _ => mem_univ _⟩) X.famTyp_placedEquiv_symm N
 
+/-- `famPairs` carries the sets of pairs complete for `q` to those of the family, and back. -/
 theorem famComplete_famPairs (q : Set Ty)
     {N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))} :
     X.FamComplete q F (X.famPairs F N) ↔ X.familyGroupoid.PosComplete q F N := by
@@ -752,6 +887,7 @@ theorem famComplete_famPairs (q : Set Ty)
     exact ⟨_, Finset.mem_image_of_mem _ hP,
       Sym2.mem_map.2 ⟨_, hxP, Equiv.symm_apply_apply _ x⟩⟩
 
+/-- The product of the marks of `famPairs F N` is that of the pairs of `N`. -/
 theorem famMarks_famPairs (m : Sym2 Ty → k)
     (N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))) :
     X.famMarks m F (X.famPairs F N) = ∏ P ∈ N, m (X.familyGroupoid.posEdge F P) := by
@@ -761,10 +897,14 @@ theorem famMarks_famPairs (m : Sym2 Ty → k)
   rw [Sym2.map_map]
   exact congrArg (fun f => Sym2.map f P) (funext fun p => X.famTyp_placedEquiv_symm p)
 
+/-- Read through `placedEquiv`, the bijection of positions of a morphism of families is its map
+of positions `posMap`. -/
 theorem posEquiv_placedEquiv (f : F ⟶ F') (x : X.FamPos F) :
     X.familyGroupoid.posEquiv f (X.placedEquiv F x) = X.placedEquiv F' (X.posMap f x) :=
   Subtype.ext (X.placementPerm_apply f x)
 
+/-- `famPairs` carries the image of `N` under a morphism of `Fam(X)` to the image under its
+map of positions. -/
 theorem famPairs_image (f : F ⟶ F')
     (N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))) :
     X.famPairs F' (N.image (Sym2.map (X.familyGroupoid.posEquiv f))) =
@@ -779,12 +919,14 @@ theorem famPairs_image (f : F ⟶ F')
     X.posMap f ((X.placedEquiv F).symm (X.placedEquiv F x))
   rw [posEquiv_placedEquiv, Equiv.symm_apply_apply, Equiv.symm_apply_apply]
 
+/-- The contraction of a family along `famPairs F N` is that of `C_F` along `N`. -/
 theorem famContract_famPairs (N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))) :
     X.famContract F (X.famPairs F N) =
       K.contract (X.familyGroupoid.config F) (X.familyGroupoid.valPairs F N) := by
   rw [famContract, image_placedPos_famPairs]
   rfl
 
+/-- The residual of a family along `famPairs F N` is that of `C_F` along `N`. -/
 theorem famResidual_famPairs (N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))) :
     X.famResidual F (X.famPairs F N) =
       K.residual (X.familyGroupoid.config F) (X.familyGroupoid.valPairs F N) := by
@@ -812,6 +954,12 @@ noncomputable def executionGroupoid (h2 : K.Natural) (hU : K.Unitary) (σ : Sele
   weight_eq_of_hom g := X.familyGroupoid.weight_eq_of_hom g.hom.hom
   degree_eq_of_hom g := X.familyGroupoid.degree_eq_of_hom g.hom.hom
 
+variable (X) in
+/-- `Int_σ(X)` has finite hom-sets when `X` has. -/
+theorem finite_hom_execution [∀ y y' : Y, Finite (y ⟶ y')] (h2 : K.Natural) (σ : Selection ℕ Ty)
+    (a b : X.Execution h2 σ) : Finite (a ⟶ b) :=
+  inferInstance
+
 /-- **Lemma 4.8(3)**, *Execution*, finiteness: under (C2) and (U), for `X` with degrees at least
 `1`, finite in each degree, `Int_σ(X)` is finite in each degree. -/
 theorem FiniteInEachDegree.executionGroupoid (hn : ∀ y, 1 ≤ X.degree y)
@@ -833,6 +981,7 @@ noncomputable def connectedValue (F : IndexedFamily.{u, 0} Y)
       (K.classOf (K.residual (X.familyGroupoid.config F) (X.familyGroupoid.valPairs F N))) 1
   else 0
 
+/-- The value of a set of pairs that connects the family is the class of its residual. -/
 theorem connectedValue_of_connected {F : IndexedFamily.{u, 0} Y}
     {N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))}
     (h : IndexedFamily.FamConnected X.positionsFunctor F (X.famPairs F N)) :
@@ -840,6 +989,7 @@ theorem connectedValue_of_connected {F : IndexedFamily.{u, 0} Y}
       (K.classOf (K.residual (X.familyGroupoid.config F) (X.familyGroupoid.valPairs F N))) 1 := by
   rw [connectedValue, ite_eq_left h]
 
+/-- The value of a set of pairs that does not connect the family is `0`. -/
 theorem connectedValue_of_not_connected {F : IndexedFamily.{u, 0} Y}
     {N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))}
     (h : ¬ IndexedFamily.FamConnected X.positionsFunctor F (X.famPairs F N)) :
@@ -911,6 +1061,8 @@ noncomputable def markedExecution (h2 : K.Natural) (hU : K.Unitary) (σ : Select
   degree_eq_of_hom g := (X.executionGroupoid h2 hU σ.truncMarks).degree_eq_of_hom g
   value_eq_of_hom g := (X.executionGroupoid h2 hU σ.truncMarks).toValued.value_eq_of_hom g
 
+/-- The weight of `Γ` in the valued groupoid of Lemma 4.8(5) is
+`(∏_{λ ∈ N_Γ} m(λ)) ∏_v w(x_v)`. -/
 theorem markedExecution_weight (h2 : K.Natural) (hU : K.Unitary) (σ : Selection ℕ Ty)
     (a : X.Execution h2 σ.truncMarks) :
     (X.markedExecution h2 hU σ).weight a =
@@ -918,6 +1070,7 @@ theorem markedExecution_weight (h2 : K.Natural) (hU : K.Unitary) (σ : Selection
         ∏ v, X.weight (a.1.obj.member v) :=
   rfl
 
+/-- The value of `Γ` in the valued groupoid of Lemma 4.8(5) is the class of its residual. -/
 theorem markedExecution_value (h2 : K.Natural) (hU : K.Unitary) (σ : Selection ℕ Ty)
     (a : X.Execution h2 σ.truncMarks) :
     (X.markedExecution h2 hU σ).value a =
@@ -939,6 +1092,7 @@ theorem series_markedExecution (h2 : K.Natural) (hU : K.Unitary) (σ : Selection
   exact (ValuedGroupoid.algebraSeries_eq_series (X := X.markedExecution h2 hU σ)
     (fun _ => rfl) (fun _ => rfl) fun a => connectedValue_of_connected a.2).symm
 
+/-- `min(n, 1) n = n`: a mark truncated at `1`, times the mark, is the mark. -/
 theorem min_one_mul_self (n : ℕ) : min n 1 * n = n := by
   rcases Nat.eq_zero_or_pos n with h | h
   · rw [h, Nat.zero_min, zero_mul]
