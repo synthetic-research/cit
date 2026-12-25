@@ -34,7 +34,8 @@ main 556a49f3, Section 7.7, with the proof of Appendix A.6 ("Cycle rank one", pr
   (`disjointCyclesBound`). By Proposition 7.17(3) it suffices to bound the matchings of the closed
   walks that are not several copies of a shorter one, and these are cycles.
 
-The decisions of membership in row 10 and of (H) on it are not formalised here.
+The decisions of membership in row 10 and of (H) on it, with `D_P` and `d_10(P)` computed from the
+clauses, are in `Width/StepCycleDecision.lean`.
 
 Uses, from the core: `Interaction.Solvable`, `occurrences`, `mem_occurrences_iff`,
 `literal_eq_some`; `compose`, `Solves.compose`. From Mathlib: `Cycle` with `Cycle.Chain`,
