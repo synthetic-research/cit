@@ -1678,7 +1678,36 @@ to $X_{A \cup B \cup B'}$ are isomorphic by the same renaming, and the
 executions of programmes form a pseudo-action of the monoid of sets of
 symbols under union.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: the two composites,
+% Contraction.ContractionSystem.expandAssocLeft and
+% Contraction.ContractionSystem.expandAssocRight, are isomorphic over R_k
+% by the renaming, Contraction.ContractionSystem.expandAssocIso, with
+% Contraction.ContractionSystem.expandAssocIso_renames,
+% Contraction.ContractionSystem.expandAssoc_isoOverBy,
+% Contraction.ContractionSystem.expandAssocLeft_pos and
+% Contraction.ContractionSystem.expandAssocRight_pos; the composites of
+% the units, Contraction.ContractionSystem.expandUnitLeft and
+% Contraction.ContractionSystem.expandUnitRight, are isomorphic over R_k
+% to the identity by the renamings,
+% Contraction.ContractionSystem.expandUnitLeftIso and
+% Contraction.ContractionSystem.expandUnitRightIso, with
+% Contraction.ContractionSystem.expandUnitLeftIso_renames,
+% Contraction.ContractionSystem.expandUnitRightIso_renames,
+% Contraction.ContractionSystem.expandUnitLeft_isoOverBy,
+% Contraction.ContractionSystem.expandUnitRight_isoOverBy,
+% Contraction.ContractionSystem.expandUnitLeft_pos and
+% Contraction.ContractionSystem.expandUnitRight_pos; the three together,
+% Contraction.ContractionSystem.expand_coherence, at main 797da7cd; by
+% hand: that the executions form a pseudo-action, whose coherence
+% conditions are that any two composites of these isomorphisms between the
+% same two functors, for four stages or with the units, are equal, and the
+% statement for programmes, proof in the paper. There the second composite
+% is read into Int_{(σ_1 σ_2) σ_3}(X), and the unit composites into
+% Int_σ(X), through the equations of Lemma lem:selection-monoid(1) by the
+% identity on families, matchings, marks, residuals and morphisms,
+% Contraction.ContractionSystem.intRelabel; ι is that of Lemma
+% staging:lem:lone for (0, ∅); and the readings of Theorem
+% thm:marked-stage and Lemma staging:lem:lone hold
 
 Both composites send an object to the family of the same leaves, with the
 links of the three stages at the same occurrences and the same marks; they
@@ -2152,19 +2181,30 @@ requirement $\selr$ and every groupoid $X$ over $\Rc$.
 % Contraction.ContractionSystem.intIter_symbolSelection and
 % Contraction.ContractionSystem.symbolSelection_no_execution; and R_k over
 % itself, Contraction.ContractionSystem.configurationsOver, at main
-% 44465ebe; by hand: (3) and the stellar form, proof in the paper. There
+% 44465ebe; (3), that the composites of the equivalences of (1) and (2)
+% are isomorphic over R_k, Contraction.ContractionSystem.expandMult_assoc,
+% Contraction.ContractionSystem.expandMult_unitLeft and
+% Contraction.ContractionSystem.expandMult_unitRight, the three together
+% Contraction.ContractionSystem.expandMult_coherence, at main 797da7cd; by
+% hand: in (3), that these isomorphisms are the renamings of instances of
+% Proposition prop:coherence and that m ↦ Int_{(m, R)} is a
+% pseudo-action, and the stellar form, proof in the paper. There
 % (m, R) and (A, R) give no marks to the pairs of types that are not
 % complementary; Expand and Collapse are those of Theorem thm:marked-stage
 % for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for
 % (0, ∅), read through the equations of Lemma lem:selection-monoid(3) by
 % the identity on families, matchings, marks, residuals and morphisms,
 % Contraction.ContractionSystem.intRelabel, so Expand has the objects and
-% morphisms of the expansion of Definition def:expand; ≃ in (4) is an
+% morphisms of the expansion of Definition def:expand; in (3) the
+% composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X)
+% through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the
+% same way; ≃ in (4) is an
 % equivalence over R_k that keeps weights and degrees, each from a
 % two-stage execution to Int_{(1_A + 1_B, R)}(X); n executions on A,
 % for n ≥ 1, are Int_{(A, R)} applied n times,
 % Contraction.ContractionSystem.intIter; and the readings of Theorem
-% thm:marked-stage and Lemma staging:lem:lone hold
+% thm:marked-stage, Lemma staging:lem:lone and Proposition prop:coherence
+% hold
 
 \begin{proof}
 By Lemma~\ref{lem:selection-monoid}(3),
