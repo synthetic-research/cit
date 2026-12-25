@@ -26,7 +26,7 @@ row 14 cites; nor any principal unifier. Of the matching it uses only that each 
 literals on `R`: not that their arguments unify alone, nor that the links are disjoint. The
 decision of `H_h`, through Proposition 7.5(2) (RES-075), is `summaryCheck_iff` and
 `decideSatisfiesHeight` of `Width/TreeSummaries.lean`; `Width/GradedDecision.lean` uses it for the
-decisions of row 14.
+decisions of row 14, and `Width/VariablesOrGround.lean`, through them, for those of row 1.
 
 Uses, from the core: `Interaction.equations`, `Interaction.argument`, `Interaction.Solvable`,
 `Interaction.occurrences`, `Interaction.mem_occurrences_iff`, `Interaction.literal_eq_some`,

@@ -29,7 +29,7 @@ endpoints of a path (`clip`, `clip_subst`). It needs no principal unifier, and n
 of a matching nor Lemma 7.1 (RES-071), which the proof of row 14 being placed in the appendix
 ("Graded clauses: row 14") uses. Row 1 of Table 5
 (arguments on `R` that are variables or ground terms, with the bound `h`) is the case of the
-depth map `0`.
+depth map `0` (`Width/VariablesOrGround.lean`).
 
 Uses, from the core: `ResourcePath.clip`, `clip_subst`, `height_clip`, `depthOK`;
 `ProtectedFork.height`; `FiniteUnification.Solves`, `compose`; `Term.subst_comp`,
