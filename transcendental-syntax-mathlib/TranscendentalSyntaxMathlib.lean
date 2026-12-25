@@ -291,6 +291,7 @@ import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.TreeCoverings
 import TranscendentalSyntaxMathlib.Width.TreeGluing
 import TranscendentalSyntaxMathlib.Width.TreeSummaries
+import TranscendentalSyntaxMathlib.Width.VariablesOrGround
 import TranscendentalSyntaxMathlib.Width.WitnessFlows
 import TranscendentalSyntaxMathlib.Width.WordMatchings
 import TranscendentalSyntaxMathlib.Width.WordStates
