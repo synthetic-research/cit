@@ -545,7 +545,7 @@ Let $\sel$ be a selection of a contraction system that satisfies
   maps.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: (1) for the groupoids of marked matchings,
+% status: Lean: (1) for the groupoids of marked matchings,
 % Contraction.ContractionSystem.marked, with
 % Contraction.ContractionSystem.Marked.instGroupoid and
 % Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map
@@ -557,10 +557,31 @@ Let $\sel$ be a selection of a contraction system that satisfies
 % Contraction.ContractionSystem.famMap and
 % Contraction.ContractionSystem.intMap, which keep weights and degrees when
 % the map does, Contraction.ContractionSystem.famMap_keeps and
-% Contraction.ContractionSystem.intMap_keeps, at main 09bdbe6c; by hand: in (2)
-% that the induced maps keep identities and composites and that an isomorphism
-% over R_k between two maps induces one between the induced maps; and (3),
-% proof in the paper
+% Contraction.ContractionSystem.intMap_keeps, at main 09bdbe6c; in (2), that
+% the induced maps keep identities and composites,
+% Contraction.ContractionSystem.markedMap_id,
+% Contraction.ContractionSystem.markedMap_comp,
+% Contraction.ContractionSystem.famMap_id,
+% Contraction.ContractionSystem.famMap_comp,
+% Contraction.ContractionSystem.intMap_id and
+% Contraction.ContractionSystem.intMap_comp, and that an isomorphism over R_k
+% between two maps induces one between the induced maps, with the components
+% of the text, Contraction.ContractionSystem.markedMap_isoOverBy with
+% Contraction.ContractionSystem.markedMapIso_hom_app_base,
+% Contraction.ContractionSystem.famMap_isoOverBy with
+% Contraction.ContractionSystem.famMapIso_hom_app, and
+% Contraction.ContractionSystem.intMap_isoOverBy with
+% Contraction.ContractionSystem.intMapIso_hom_app_base; and (3),
+% Contraction.ContractionSystem.markedMap_isEquivalence,
+% Contraction.ContractionSystem.famMap_isEquivalence and
+% Contraction.ContractionSystem.intMap_isEquivalence, at main cf7aa4c8. There
+% identities and composites are kept as equalities of maps over R_k, two maps
+% being equal when their functors are equal and their bijections agree at
+% every object, Contraction.ContractionSystem.MapOver.ext; an equivalence of
+% groupoids is a functor that is full, faithful and essentially surjective;
+% the positions outside a matching form a subtype, so the bijections on
+% residuals are those of the positions they restrict; and selections give
+% marks to every pair of types, read only on the complementary pairs
 
 Morphisms of $\Rk$ keep types, hence marks, completeness and the graph of
 the links, and (C2) carries solvability and residuals along them. For (3),
