@@ -171,6 +171,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Injectivity
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Wires
