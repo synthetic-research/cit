@@ -516,16 +516,21 @@ theorem firstN_union_secondN (w : K.Marked (σ * σ') Y) :
       exact Finset.mem_union_right _
         (Finset.mem_map_of_mem _ (mem_secondN.2 ⟨ht, Nat.lt_of_not_le hle⟩))
 
+/-- The pairs of the first stage form a matching, as pairs of the matching `M`. -/
 theorem isMatching_firstN (w : K.Marked (σ * σ') Y) :
     K.IsMatching (Y.over.proj.obj w.y).C (firstN σ w) :=
   w.isMatching.subset fun _ ht => (mem_firstN.1 ht).1
 
+/-- The pairs of the first stage with those of the second stage, read back on the positions of
+`y`, form a matching: together they are `M`. -/
 theorem isMatching_firstN_union_secondN (w : K.Marked (σ * σ') Y) :
     K.IsMatching (Y.over.proj.obj w.y).C
       (firstN σ w ∪ (secondN σ w).map (Unmatched.lift (firstN σ w))) := by
   rw [firstN_union_secondN]
   exact w.isMatching
 
+/-- The pairs of both stages, contracted together, give the residual of `w`, read along their
+equality with `M`. -/
 theorem contract_firstN_union_secondN (w : K.Marked (σ * σ') Y) :
     K.contract (Y.over.proj.obj w.y).C
       (firstN σ w ∪ (secondN σ w).map (Unmatched.lift (firstN σ w))) =
@@ -551,11 +556,14 @@ theorem isSome_contract_firstN (w : K.Marked (σ * σ') Y) :
 noncomputable def firstRes (w : K.Marked (σ * σ') Y) : Conf (Unmatched (firstN σ w)) :=
   (K.contract (Y.over.proj.obj w.y).C (firstN σ w)).get (isSome_contract_firstN h4 w)
 
+/-- The pairs of the first stage, contracted, give the residual `firstRes`. -/
 theorem contract_firstN (w : K.Marked (σ * σ') Y) :
     K.contract (Y.over.proj.obj w.y).C (firstN σ w) = some (firstRes h4 w) :=
   (Option.some_get _).symm
 
 include h1 in
+/-- By (C1), the residual of the first stage keeps the types of the positions outside its
+pairs. -/
 theorem typ_firstRes (w : K.Marked (σ * σ') Y) :
     K.typ (firstRes h4 w) = K.typ (Y.over.proj.obj w.y).C ∘ Subtype.val :=
   h1 (isMatching_firstN w) _ (contract_firstN h4 w)

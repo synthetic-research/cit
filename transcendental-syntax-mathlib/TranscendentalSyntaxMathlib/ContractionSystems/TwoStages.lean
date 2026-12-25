@@ -27,25 +27,32 @@ every contraction system that satisfies (C1)-(C4) and every groupoid `X` over `R
   (`famConnected_expandMarked_iff`).
 * **Collapse** (Definition 4.17(2), Theorem 4.18(3)): `collapseObj` is `E_σ'(Cut)` after the
   inverse of `Merge` on objects (`collapseObj_toMarked`), with the pairs of the second stage
-  marked `d(λ) - m(λ)` (`collapseMarkedObj_c`); it is a functor (`collapseFunctor`)
-  and a map over `R_k` (`collapse`), and `Expand ∘ Collapse` and `Collapse ∘ Expand` are
-  isomorphic over `R_k` to the identities (`collapse_comp_expand`, `expand_comp_collapse`), by
-  the renamings of instances (`collapseMarkedHom_renames`, `collapseMarkedHom_base_map`,
-  `expandCollapseIso_hom_app_renames`, `expandCollapseIso_hom_app_map_heq`).
+  marked `d(λ) - m(λ)` (`collapseMarkedObj_c`); it is a functor (`collapseFunctor`) that
+  restricts a morphism to each first-stage component (`collapseFunctor_map_base_perm`,
+  `collapseFunctor_map_base_map_heq`), and a map over `R_k` (`collapse`) with the bijections
+  `(u, q) ↦ (D, (u, q))` on residuals (`collapse_pos`); `Expand ∘ Collapse` and
+  `Collapse ∘ Expand` are isomorphic over `R_k` to the identities (`collapse_comp_expand`,
+  `expand_comp_collapse`), by the renamings of instances (`collapseMarkedHom_renames`,
+  `collapseMarkedHom_base_map`, `expandCollapseIso_hom_app_renames`,
+  `expandCollapseIso_hom_app_map_heq`).
 * **On marked matchings of families** (the proof of Theorem 4.18): before the
   restriction to the executions, `Merge ∘ E_σ'(Union)` is an equivalence over `R_k`
   from `E_σ'(Fam(Int_σ(X)))` to `E_{σ·σ'}(Fam(X))` (`expandMarked_isEquivalence`),
   with the same bijections on residuals (`expandMarked_pos`), and keeps weights and
   degrees (`expandMarked_keeps`); collapse is a functor and a map over `R_k` there
-  (`collapseMarkedFunctor`, `collapseMarked`), and the two composites are isomorphic
-  over `R_k` to the identities by the same renamings
+  (`collapseMarkedFunctor`, `collapseMarked`), with the same restriction to components and
+  the same bijections (`collapseMarkedFunctor_map_base_perm`,
+  `collapseMarkedFunctor_map_base_map_heq`, `collapseMarked_pos`), and the two composites are
+  isomorphic over `R_k` to the identities by the same renamings
   (`collapseMarked_comp_expandMarked`, `expandMarked_comp_collapseMarked`,
   `expandCollapseMarkedIso_hom_app_renames`, `expandCollapseMarkedIso_hom_app_map_heq`).
 
 Lean reads the text as for Theorems 4.13 and 4.14. The first-stage components are numbered from
 `0`, as Cut's components are. Collapse is defined on morphisms through the full faithfulness of
-`Expand`, as the morphism whose expansion is the given one read through the renamings, and its
-bijections on residuals are those that make the renamings isomorphisms over `R_k`. The
+`Expand`, as the morphism whose expansion is the given one read through the renamings; that
+morphism restricts the given one to each first-stage component, as in the text. Collapse is a
+map over `R_k` by the shared core's quasi-inverse, whose bijections on residuals make the
+renamings isomorphisms over `R_k`; they are the text's `(u, q) ↦ (D, (u, q))`. The
 isomorphisms of (3) run towards the identities: they are the inverses of the renamings.
 -/
 
@@ -62,7 +69,7 @@ variable {Sym : Type w} {Ty : Type w'} {Conf : Type u → Type v}
 
 attribute [local instance] GroupoidOver.decEqPositions
 
-open IndexedFamily.PairProperty (CompIndex component)
+open IndexedFamily.PairProperty (CompIndex component compPos compFamily)
 
 /-- A union of finite sets does not depend on the decidable equality that computes it. -/
 theorem union_decEq_congr {α : Type*} (i₁ i₂ : DecidableEq α) (s t : Finset α) :
@@ -414,6 +421,20 @@ theorem collapseMarkedHom_base_map (Δ : K.Marked (σ * σ') (fam X))
     (collapseMarkedHom h1 h2 h3 h4 Δ).base.map i = 𝟙 _ :=
   Category.comp_id _
 
+/-- The renaming on positions: it sends the position `((D, u), q)` of the expansion of the
+collapse of `Δ` to the position `(u, q)` of `Δ`. -/
+theorem posMap_collapseMarkedHom (Δ : K.Marked (σ * σ') (fam X))
+    (D : CompIndex ((Marked.toElements h2 σ).obj (firstStage h4 Δ)))
+    (q : (compFamily ((Marked.toElements h2 σ).obj (firstStage h4 Δ)) D).Pos
+      X.positionsFunctor) :
+    IndexedFamily.posMap X.positionsFunctor (collapseMarkedHom h1 h2 h3 h4 Δ).base
+        (IndexedFamily.blockPos X.positionsFunctor _ D q) =
+      compPos ((Marked.toElements h2 σ).obj (firstStage h4 Δ)) D q := by
+  refine Sigma.ext rfl (heq_of_eq ?_)
+  exact (congrArg (fun g => X.positionsFunctor.map g q.2)
+    (collapseMarkedHom_base_map h1 h2 h3 h4 Δ ⟨D, q.1⟩)).trans
+    (Functor.map_id_apply X.positionsFunctor _ q.2)
+
 /-- The collapse of an object connected by its pairs is connected by its pairs: by
 Theorem 4.18(2), since its expansion is the object, up to the renaming. -/
 theorem famConnected_collapseMarkedObj (Δ : K.Marked (σ * σ') (fam X))
@@ -468,6 +489,50 @@ noncomputable def collapseFunctor : (int h2 (σ * σ') X).Obj ⥤ (int h2 σ' (i
   map_id Δ := by simp
   map_comp f g := (expand h1 h2 h3 h4).functor.map_injective (by simp)
 
+/-- **Paper I, Definition 4.17(2)**: Collapse restricts a morphism to each first-stage component.
+For `f : Δ → Δ'` and an instance `u` of `Δ` in the first-stage component `D`, `Collapse(f)` sends
+`D` to the component of `f(u)`, and its morphism at `D` sends `u` to `f(u)`. -/
+theorem collapseFunctor_map_base_perm {Δ Δ' : (int h2 (σ * σ') X).Obj} (f : Δ ⟶ Δ')
+    (D : CompIndex ((Marked.toElements h2 σ).obj (firstStage h4 Δ.toMarked)))
+    (u : {v // component ((Marked.toElements h2 σ).obj (firstStage h4 Δ.toMarked)) v = D}) :
+    ((collapseFunctor h1 h2 h3 h4).map f).base.perm D =
+        component ((Marked.toElements h2 σ).obj (firstStage h4 Δ'.toMarked))
+          ((Marked.Hom.base f).perm u.1) ∧
+      ((((collapseFunctor h1 h2 h3 h4).map f).base.map D).base.perm u).1 =
+        (Marked.Hom.base f).perm u.1 := by
+  have h := congrArg (fun g => g.base.perm ⟨D, u⟩)
+    ((expand h1 h2 h3 h4).functor.map_preimage
+      ((collapseIso h1 h2 h3 h4 Δ).hom ≫ f ≫ (collapseIso h1 h2 h3 h4 Δ').inv))
+  exact ⟨congrArg Sigma.fst h, congrArg (fun s => s.2.1) h⟩
+
+/-- **Paper I, Definition 4.17(2)**: the morphism of instances of `Collapse(f)` at an instance `u`
+of a first-stage component `D` is that of `f` at `u`. -/
+theorem collapseFunctor_map_base_map_heq {Δ Δ' : (int h2 (σ * σ') X).Obj} (f : Δ ⟶ Δ')
+    (D : CompIndex ((Marked.toElements h2 σ).obj (firstStage h4 Δ.toMarked)))
+    (u : {v // component ((Marked.toElements h2 σ).obj (firstStage h4 Δ.toMarked)) v = D}) :
+    HEq ((((collapseFunctor h1 h2 h3 h4).map f).base.map D).base.map u)
+      ((Marked.Hom.base f).map u.1) := by
+  have hg : (expand h1 h2 h3 h4).functor.map ((collapseFunctor h1 h2 h3 h4).map f) ≫
+      (collapseIso h1 h2 h3 h4 Δ').hom = (collapseIso h1 h2 h3 h4 Δ).hom ≫ f := by
+    change (expand h1 h2 h3 h4).functor.map ((expand h1 h2 h3 h4).functor.preimage
+      ((collapseIso h1 h2 h3 h4 Δ).hom ≫ f ≫ (collapseIso h1 h2 h3 h4 Δ').inv)) ≫ _ = _
+    rw [Functor.map_preimage]
+    simp
+  have h : (((collapseFunctor h1 h2 h3 h4).map f).base.map D).base.map u ≫
+      (collapseMarkedHom h1 h2 h3 h4 Δ'.toMarked).base.map
+        ⟨((collapseFunctor h1 h2 h3 h4).map f).base.perm D,
+          (((collapseFunctor h1 h2 h3 h4).map f).base.map D).base.perm u⟩ =
+      ((collapseMarkedHom h1 h2 h3 h4 Δ.toMarked).base.map ⟨D, u⟩ ≫
+        (Marked.Hom.base f).map u.1) ≫ eqToHom _ :=
+    IndexedFamily.Hom.map_eq_of_eq (congrArg Marked.Hom.base hg) ⟨D, u⟩
+  have hB := collapseMarkedHom_base_map h1 h2 h3 h4 Δ'.toMarked
+    ⟨((collapseFunctor h1 h2 h3 h4).map f).base.perm D,
+      (((collapseFunctor h1 h2 h3 h4).map f).base.map D).base.perm u⟩
+  have hC := collapseMarkedHom_base_map h1 h2 h3 h4 Δ.toMarked ⟨D, u⟩
+  rw [hB, hC] at h
+  exact (heq_of_eq ((Category.comp_id _).symm.trans h)).trans
+    ((comp_eqToHom_heq _ _).trans (heq_of_eq (Category.id_comp _)))
+
 /-- `Expand ∘ Collapse` is the identity, by the renamings `(D, u) ↦ u`. -/
 noncomputable def collapseExpandIso :
     collapseFunctor h1 h2 h3 h4 ⋙ (expand h1 h2 h3 h4).functor ≅ 𝟭 (int h2 (σ * σ') X).Obj :=
@@ -515,8 +580,9 @@ theorem expandCollapseIso_hom_app_map_heq (Γ : (int h2 σ' (int h2 σ X)).Obj)
     (congrArg Marked.Hom.base (map_expandCollapseIso_hom h1 h2 h3 h4 Γ)) ⟨D, u⟩)).trans
     ((comp_eqToHom_heq _ _).trans (heq_of_eq (Category.comp_id _)))
 
-/-- **Collapse as a map over `R_k`** (Paper I, Theorem 4.18(3)), with the bijections on residuals
-that make the renamings morphisms over `R_k`. -/
+/-- **Collapse as a map over `R_k`** (Paper I, Theorem 4.18(3)), by the shared core's
+quasi-inverse: its bijections on residuals make the renamings morphisms over `R_k`, and they are
+the text's `(u, q) ↦ (D, (u, q))` (`collapse_pos`). -/
 noncomputable def collapse : MapOver (int h2 (σ * σ') X) (int h2 σ' (int h2 σ X)) :=
   (expand h1 h2 h3 h4).quasiInverse (collapseFunctor h1 h2 h3 h4) (collapseExpandIso h1 h2 h3 h4)
 
@@ -533,6 +599,26 @@ theorem collapse_comp_expand :
     ((collapse h1 h2 h3 h4 (σ := σ) (σ' := σ') (X := X)).comp (expand h1 h2 h3 h4)).IsoOver
       (Contraction.MapOver.id _) :=
   ⟨_, collapse_comp_expand_by h1 h2 h3 h4⟩
+
+/-- **Paper I, Definition 4.17(2) and Theorem 4.18(3)**: Collapse's bijections on residuals are
+`(u, q) ↦ (D, (u, q))`. Collapse sends a position `(u, q)` of `Δ` outside its matching to a
+position of the instance `D` of `Collapse(Δ)`, the first-stage component of `u`, and that
+position, read in `Δ`, is `(u, q)`. -/
+theorem collapse_pos (Δ : (int h2 (σ * σ') X).Obj) (r : Unmatched Δ.toMarked.N) :
+    ((collapse h1 h2 h3 h4).pos Δ r).1.1 =
+        component ((Marked.toElements h2 σ).obj (firstStage h4 Δ.toMarked)) r.1.1 ∧
+      compPos ((Marked.toElements h2 σ).obj (firstStage h4 Δ.toMarked))
+        ((collapse h1 h2 h3 h4).pos Δ r).1.1 ((collapse h1 h2 h3 h4).pos Δ r).1.2.1 = r.1 := by
+  have h : compPos ((Marked.toElements h2 σ).obj (firstStage h4 Δ.toMarked))
+      ((collapse h1 h2 h3 h4).pos Δ r).1.1 ((collapse h1 h2 h3 h4).pos Δ r).1.2.1 = r.1 :=
+    (posMap_collapseMarkedHom h1 h2 h3 h4 Δ.toMarked _ _).symm.trans
+      (congrArg
+        (fun f : (int h2 (σ * σ') X).over.proj.obj Δ ⟶ (int h2 (σ * σ') X).over.proj.obj Δ =>
+          (f.toEquiv r).1)
+        (collapse_comp_expand_by h1 h2 h3 h4 Δ))
+  refine ⟨?_, h⟩
+  rw [← congrArg Sigma.fst h]
+  exact ((collapse h1 h2 h3 h4).pos Δ r).1.2.1.1.2.symm
 
 /-- The morphisms whose expansions are the renamings, `expandCollapseIso`, make
 `Collapse ∘ Expand` isomorphic over `R_k` to the identity. -/
@@ -588,6 +674,8 @@ instance expandMarked_essSurj :
   mem_essImage Δ := ⟨(markedMap h2 σ' (cutMap h2 h3 h4)).functor.obj (split h1 h2 h4 Δ),
     ⟨collapseMarkedIso h1 h2 h3 h4 Δ⟩⟩
 
+/-- `Merge ∘ E_σ'(Union)` is an equivalence of groupoids: full, faithful and essentially
+surjective. -/
 instance : (expandMarked h1 h2 h3 h4 (σ := σ) (σ' := σ') (X := X)).functor.IsEquivalence where
 
 /-- **Expansion on marked matchings is an equivalence over `R_k`** (Paper I, proof of
@@ -611,6 +699,52 @@ noncomputable def collapseMarkedFunctor :
 theorem collapseMarkedFunctor_obj (Δ : (marked h2 (σ * σ') (fam X)).Obj) :
     (collapseMarkedFunctor h1 h2 h3 h4).obj Δ = collapseMarkedObj h1 h2 h3 h4 Δ :=
   rfl
+
+/-- **Paper I, Definition 4.17(2)**, on marked matchings: collapse restricts a morphism to each
+first-stage component. For `f : Δ → Δ'` and an instance `u` of `Δ` in the first-stage component
+`D`, the collapse of `f` sends `D` to the component of `f(u)`, and its morphism at `D` sends `u`
+to `f(u)`. -/
+theorem collapseMarkedFunctor_map_base_perm {Δ Δ' : (marked h2 (σ * σ') (fam X)).Obj}
+    (f : Δ ⟶ Δ') (D : CompIndex ((Marked.toElements h2 σ).obj (firstStage h4 Δ)))
+    (u : {v // component ((Marked.toElements h2 σ).obj (firstStage h4 Δ)) v = D}) :
+    ((collapseMarkedFunctor h1 h2 h3 h4).map f).base.perm D =
+        component ((Marked.toElements h2 σ).obj (firstStage h4 Δ'))
+          ((Marked.Hom.base f).perm u.1) ∧
+      ((((collapseMarkedFunctor h1 h2 h3 h4).map f).base.map D).base.perm u).1 =
+        (Marked.Hom.base f).perm u.1 := by
+  have h := congrArg (fun g => g.base.perm ⟨D, u⟩)
+    ((expandMarked h1 h2 h3 h4).functor.map_preimage
+      ((collapseMarkedIso h1 h2 h3 h4 Δ).hom ≫ f ≫ (collapseMarkedIso h1 h2 h3 h4 Δ').inv))
+  exact ⟨congrArg Sigma.fst h, congrArg (fun s => s.2.1) h⟩
+
+/-- **Paper I, Definition 4.17(2)**, on marked matchings: the morphism of instances of the
+collapse of `f` at an instance `u` of a first-stage component `D` is that of `f` at `u`. -/
+theorem collapseMarkedFunctor_map_base_map_heq {Δ Δ' : (marked h2 (σ * σ') (fam X)).Obj}
+    (f : Δ ⟶ Δ') (D : CompIndex ((Marked.toElements h2 σ).obj (firstStage h4 Δ)))
+    (u : {v // component ((Marked.toElements h2 σ).obj (firstStage h4 Δ)) v = D}) :
+    HEq ((((collapseMarkedFunctor h1 h2 h3 h4).map f).base.map D).base.map u)
+      ((Marked.Hom.base f).map u.1) := by
+  have hg : (expandMarked h1 h2 h3 h4).functor.map ((collapseMarkedFunctor h1 h2 h3 h4).map f) ≫
+      (collapseMarkedIso h1 h2 h3 h4 Δ').hom = (collapseMarkedIso h1 h2 h3 h4 Δ).hom ≫ f := by
+    change (expandMarked h1 h2 h3 h4).functor.map ((expandMarked h1 h2 h3 h4).functor.preimage
+      ((collapseMarkedIso h1 h2 h3 h4 Δ).hom ≫ f ≫ (collapseMarkedIso h1 h2 h3 h4 Δ').inv)) ≫
+        _ = _
+    rw [Functor.map_preimage]
+    simp
+  have h : (((collapseMarkedFunctor h1 h2 h3 h4).map f).base.map D).base.map u ≫
+      (collapseMarkedHom h1 h2 h3 h4 Δ').base.map
+        ⟨((collapseMarkedFunctor h1 h2 h3 h4).map f).base.perm D,
+          (((collapseMarkedFunctor h1 h2 h3 h4).map f).base.map D).base.perm u⟩ =
+      ((collapseMarkedHom h1 h2 h3 h4 Δ).base.map ⟨D, u⟩ ≫
+        (Marked.Hom.base f).map u.1) ≫ eqToHom _ :=
+    IndexedFamily.Hom.map_eq_of_eq (congrArg Marked.Hom.base hg) ⟨D, u⟩
+  have hB := collapseMarkedHom_base_map h1 h2 h3 h4 Δ'
+    ⟨((collapseMarkedFunctor h1 h2 h3 h4).map f).base.perm D,
+      (((collapseMarkedFunctor h1 h2 h3 h4).map f).base.map D).base.perm u⟩
+  have hC := collapseMarkedHom_base_map h1 h2 h3 h4 Δ ⟨D, u⟩
+  rw [hB, hC] at h
+  exact (heq_of_eq ((Category.comp_id _).symm.trans h)).trans
+    ((comp_eqToHom_heq _ _).trans (heq_of_eq (Category.id_comp _)))
 
 /-- Expansion after collapse, on marked matchings, is the identity, by the renamings
 `(D, u) ↦ u`. -/
@@ -663,8 +797,9 @@ theorem expandCollapseMarkedIso_hom_app_map_heq (Γ : (marked h2 σ' (fam (int h
     (congrArg Marked.Hom.base (map_expandCollapseMarkedIso_hom h1 h2 h3 h4 Γ)) ⟨D, u⟩)).trans
     ((comp_eqToHom_heq _ _).trans (heq_of_eq (Category.comp_id _)))
 
-/-- **Collapse on marked matchings, as a map over `R_k`**, with the bijections on residuals that
-make the renamings morphisms over `R_k`. -/
+/-- **Collapse on marked matchings, as a map over `R_k`**, by the shared core's quasi-inverse: its
+bijections on residuals make the renamings morphisms over `R_k`, and they are the text's
+`(u, q) ↦ (D, (u, q))` (`collapseMarked_pos`). -/
 noncomputable def collapseMarked :
     MapOver (marked h2 (σ * σ') (fam X)) (marked h2 σ' (fam (int h2 σ X))) :=
   (expandMarked h1 h2 h3 h4).quasiInverse (collapseMarkedFunctor h1 h2 h3 h4)
@@ -683,6 +818,28 @@ theorem collapseMarked_comp_expandMarked :
     ((collapseMarked h1 h2 h3 h4 (σ := σ) (σ' := σ') (X := X)).comp
       (expandMarked h1 h2 h3 h4)).IsoOver (Contraction.MapOver.id _) :=
   ⟨_, collapseMarked_comp_expandMarked_by h1 h2 h3 h4⟩
+
+/-- **Paper I, Definition 4.17(2)**, on marked matchings: collapse's bijections on residuals are
+`(u, q) ↦ (D, (u, q))`. It sends a position `(u, q)` of `Δ` outside its matching to a position of
+the instance `D` of the collapse, the first-stage component of `u`, and that position, read in
+`Δ`, is `(u, q)`. -/
+theorem collapseMarked_pos (Δ : K.Marked (σ * σ') (fam X)) (r : Unmatched Δ.N) :
+    ((collapseMarked h1 h2 h3 h4).pos Δ r).1.1 =
+        component ((Marked.toElements h2 σ).obj (firstStage h4 Δ)) r.1.1 ∧
+      compPos ((Marked.toElements h2 σ).obj (firstStage h4 Δ))
+        ((collapseMarked h1 h2 h3 h4).pos Δ r).1.1
+        ((collapseMarked h1 h2 h3 h4).pos Δ r).1.2.1 = r.1 := by
+  have h : compPos ((Marked.toElements h2 σ).obj (firstStage h4 Δ))
+      ((collapseMarked h1 h2 h3 h4).pos Δ r).1.1 ((collapseMarked h1 h2 h3 h4).pos Δ r).1.2.1 =
+      r.1 :=
+    (posMap_collapseMarkedHom h1 h2 h3 h4 Δ _ _).symm.trans
+      (congrArg
+        (fun f : (marked h2 (σ * σ') (fam X)).over.proj.obj Δ ⟶
+            (marked h2 (σ * σ') (fam X)).over.proj.obj Δ => (f.toEquiv r).1)
+        (collapseMarked_comp_expandMarked_by h1 h2 h3 h4 Δ))
+  refine ⟨?_, h⟩
+  rw [← congrArg Sigma.fst h]
+  exact ((collapseMarked h1 h2 h3 h4).pos Δ r).1.2.1.1.2.symm
 
 /-- The morphisms whose expansions are the renamings make collapse after expansion, on marked
 matchings, isomorphic over `R_k` to the identity. -/
