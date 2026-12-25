@@ -18,8 +18,7 @@ and any set `R` of symbols:
 * (2) `uniformHeight_iff_cycleRankOne`: `P` satisfies `UH` on `R` exactly when it satisfies (H) on
   `R` and the least heights of its connected matchings of cycle rank `1` are bounded.
 
-Part (3), on indices with at most two positions on `R` and the matchings of closed walks, stays
-by hand.
+Part (3) is in `Width/WalkMatchings.lean`.
 
 The measures are the paper's: `sizeOnR P R` is `|P|`, the sum of the sizes (numbers of nodes) of
 the arguments on `R`; `maxPositionsOnR P R` is `δ`, the largest number of positions on `R` of an

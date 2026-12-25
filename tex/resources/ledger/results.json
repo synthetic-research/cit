@@ -5011,17 +5011,17 @@
     {
      "name": "Contraction.Matchings.DisjointStepCycles.satisfiesH_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycles.lean",
-     "line": 386
+     "line": 396
     },
     {
      "name": "Contraction.Matchings.disjointCyclesBound",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycles.lean",
-     "line": 378
+     "line": 388
     },
     {
      "name": "Contraction.Matchings.cycleHeight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycles.lean",
-     "line": 315
+     "line": 325
     },
     {
      "name": "Contraction.Matchings.disjointCyclesDecisionOn_eq_some_iff",
@@ -5393,37 +5393,37 @@
     {
      "name": "Contraction.Matchings.cycleRankBound",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/CycleRankOne.lean",
-     "line": 116
+     "line": 115
     },
     {
      "name": "Contraction.Matchings.satisfiesHeight_of_cycleRankOne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/CycleRankOne.lean",
-     "line": 637
+     "line": 636
     },
     {
      "name": "Contraction.Matchings.uniformHeight_iff_cycleRankOne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/CycleRankOne.lean",
-     "line": 648
+     "line": 647
     },
     {
      "name": "Contraction.Matchings.connected_cycleRank_one_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WalkMatchings.lean",
-     "line": 976
+     "line": 986
     },
     {
      "name": "Contraction.Matchings.HasGroundUnifier.walkMatching_replicate",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WalkMatchings.lean",
-     "line": 497
+     "line": 507
     },
     {
      "name": "Contraction.Matchings.satisfiesHeight_of_closedWalks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WalkMatchings.lean",
-     "line": 991
+     "line": 1001
     },
     {
      "name": "Contraction.Matchings.uniformHeight_iff_closedWalks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WalkMatchings.lean",
-     "line": 1005
+     "line": 1015
     }
    ],
    "proofs": [
