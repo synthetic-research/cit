@@ -19,10 +19,10 @@ The proof of Lemma 8.2 is not the paper's count of interactions
 Definition 2.4 defines execution by the same identity, `σ_A := log E_A[e^σ]`
 (`Contraction.hide`), and through Lemma 2.6 (LOG-006), execution commutes with taking values at
 1 (`Series.valueAtOne_hide`):
-* **values at 1 keep the operations** of graded series with nonnegative coefficients: sums and
-  products (`Series.valueAtOne_mul`), powers, the exponential (`Series.valueAtOne_seriesExp`)
-  and Paper II's expectation (`Series.valueAtOne_expectation`), from the same facts for the
-  coefficients (`Lists/AtOne/Cfg/RealElements.lean`);
+* **values at 1 keep the operations** of graded series with nonnegative coefficients: products
+  (`Series.valueAtOne_mul`), powers, the exponential (`Series.valueAtOne_seriesExp`) and Paper
+  II's expectation (`Series.valueAtOne_expectation`), from the same facts for the coefficients
+  (`Lists/AtOne/Cfg/RealElements.lean`);
 * **a series at 1 with finitely many configurations is a value at 1**
   (`Series.exists_valueAtOne_eq_indicator`), so for it the formula is
   `E_A[e^{G(1)}] = E_A[e^G](1) = (e^{log E_A[e^G]})(1) = e^{G_A(1)} = e^{G(1)_A}`
@@ -33,9 +33,9 @@ Definition 2.4 defines execution by the same identity, `σ_A := log E_A[e^σ]`
 
 The module is the bridge between the two models of the rules of execution, the series at 1
 with execution (`Lists/AtOne/Prog/`) and the series at 1 under the product with the expectation
-(`Lists/AtOne/Cfg/`), and the graded series of `Lists/AtOne/Graded/Values.lean`. It is the one
-module of `Lists/AtOne/Cfg/` or this folder that reaches `Lists/Translation/`, through
-`Series.valueAtOne_hide`.
+(`Lists/AtOne/Cfg/`), and the graded series of `Lists/AtOne/Graded/Values.lean`. No module of
+`Lists/AtOne/Cfg/` reaches `Lists/Translation/`; of this folder `Values.lean` imports it, and this
+module reaches it through `Values.lean` (`Series.valueAtOne_hide`).
 
 Package declarations used: `Series.valueAtOne`, `Series.valueAtOne_hide`, `coeff_hide_nonneg`,
 `Contraction.hide`, `Contraction.expectation`, `Contraction.coeff_expectation`,
