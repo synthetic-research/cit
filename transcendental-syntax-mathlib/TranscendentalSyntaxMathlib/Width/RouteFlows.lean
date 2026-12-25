@@ -69,6 +69,16 @@ variable {ι : Type u} {Symbol : Type v}
 def literalAt (P : ι → Clause Symbol) (i : ι) (k : Nat) : Option (Literal Symbol) :=
   ((P i)[k]?).bind Item.literal?
 
+/-- A position that holds a literal lies within the clause. -/
+theorem lt_length_of_literalAt {P : ι → Clause Symbol} {i : ι} {k : Nat} {a : Literal Symbol}
+    (h : literalAt P i k = some a) : k < (P i).length := by
+  unfold literalAt at h
+  cases hk : (P i)[k]? with
+  | none =>
+    rw [hk] at h
+    cases h
+  | some it => exact (List.getElem?_eq_some_iff.mp hk).1
+
 theorem literal_eq_literalAt {P : ι → Clause Symbol} {δ : TranscendentalSyntax.Interaction ι}
     {o : Occurrence} {i : ι} (h : δ.instances[o.inst]? = some i) :
     δ.literal P o = literalAt P i o.pos := by

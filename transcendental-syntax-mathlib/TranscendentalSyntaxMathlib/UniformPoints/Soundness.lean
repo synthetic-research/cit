@@ -17,7 +17,9 @@ when the focus accepts sums of scalars. The interval clause of Lemma 5.3 is not 
   the wire to a point of `α`: Paper III's "tests of `R*` are points of `R` through the duality".
   An interpretation has the *snake property* for the atoms `atom` when, for a leaf `i` of the sign
   `+` and a leaf `j` of the sign `-` of the same atom, executing `j` in a test of `j` plus the
-  wire `[i^+(y), j^-(y)]` gives a point of `i`. Then the wire is a point of `α* ⅋ α`, by staging.
+  wire `[i^+(y), j^-(y)]` gives a point of `i`. Then the wire is a point of `α* ⅋ α`, by staging;
+  conversely, an interpretation in which every such wire is a point of `α* ⅋ α` has the snake
+  property (`Interpretation.snake_iff`).
 * **The par rule** (`mem_polarOn_closureOn_add`): if `λ` is a point of `Γ, G, H`, then
   `w := (x_Γ + λ)_Γ` is in the polar of the sums of tests of `G` and `H`, by staging, so every
   test of `G ⅋ H`, which lies in the closure of those sums, accepts it.
@@ -178,6 +180,39 @@ theorem wire_mem_seqPoints (T : Interpretation q s) (hT : T.Snake atom) {i j : S
   have h := (T.isTight_leaf i).meet hp hy
   rw [execute_add_execute {j} {i} _ y hyj, show x + wire i j + y = x + y + wire i j by abel] at h
   exact h
+
+/-- **The axioms give points exactly under the snake property**: an interpretation has the snake
+property for `atom` if and only if, for every leaf `i` of the sign `+` and leaf `j` of the sign `-`
+of the same atom, the wire `[i^+(y), j^-(y)]` is a point of `α* ⅋ α`. One direction is
+`wire_mem_seqPoints`; for the other, by staging, a test `y` of `i` meets `(x + w)_j`, for a test
+`x` of `j`, in `(x + y + w)_{j,i}`, which the wire passes. -/
+theorem Interpretation.snake_iff (T : Interpretation q s) :
+    T.Snake atom ↔ ∀ i j, s i = .pos → s j = .neg → atom i = atom j → i ≠ j →
+      (linkSeries {(i, j)} : Ser) ∈ T.seqPoints [.leaf j, .leaf i] := by
+  refine ⟨fun hT i j hi hj hij hne => wire_mem_seqPoints T hT hi hj hij hne,
+    fun h i j hi hj hij hne x hx => ?_⟩
+  have hw := h i j hi hj hij hne
+  have hR : (↑(Sequent.leaves [Formula.leaf j, Formula.leaf i]) : Set Sym) = {j} ∪ {i} := by
+    rw [Sequent.leaves_cons, Sequent.leaves_cons, Sequent.leaves_nil, Finset.union_empty,
+      Finset.coe_union, Formula.leaves, Formula.leaves, Finset.coe_singleton,
+      Finset.coe_singleton]
+  rw [linkSeries_singleton, Interpretation.seqPoints, hR, Interpretation.seqTests_cons,
+    Interpretation.seqTests_cons, Interpretation.seqTests_nil, add_zero,
+    Interpretation.tests_leaf, Interpretation.tests_leaf] at hw
+  rw [(T.isTight_leaf i).2]
+  refine ⟨fun a t ha => ?_, fun y hy => ?_⟩
+  · obtain ⟨haj, ha⟩ := hasLiteral_execute ha
+    rcases hasLiteral_add ha with ha | ha
+    · exact absurd (((T.isTight_leaf j).liesOn_tests x hx).mem ha) haj
+    · rcases hasLiteral_wire ha with ⟨rfl, rfl⟩ | ⟨rfl, -⟩
+      · exact ⟨Set.mem_singleton a, hi.symm⟩
+      · exact absurd (Set.mem_singleton a) haj
+  · have hyj : NoLiteralOn y {j} :=
+      ((T.isTight_leaf i).liesOn_tests y hy).noLiteralOn (Set.disjoint_singleton.2 hne)
+    have h' := hw.2 _ ⟨x, hx, y, hy, rfl⟩
+    rw [add_comm y, execute_add_execute {j} {i} _ y hyj,
+      show x + wire i j + y = x + y + wire i j by abel]
+    exact h'
 
 /-! ## Proofs give points -/
 

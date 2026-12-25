@@ -19,16 +19,17 @@ terms that one depth map serves, of heights at most `h`, have a ground unifier u
 one of the terms has height at most `h` as soon as they have a unifier at all
 (`graded_ground_unifier`; with no symbol at hand, a unifier with the same heights:
 `graded_unifier`). So (H) implies `H_h` on graded programmes, and `H_h` implies (H) by
-definition: row 14's bound. Reading a matching as such a system is the step by hand, as
-matchings are not formalised; the decision of `H_h` (Proposition 7.5, RES-075) is not
-formalised either.
+definition: row 14's bound. `Width/GradedMatchings.lean` reads the equations of a matching
+as such a system (`graded_satisfiesH_iff`), and `H_h` (Proposition 7.5, RES-075) is decided by
+`summaryCheck_iff` and `decideSatisfiesHeight` of `Width/TreeSummaries.lean`, which
+`Width/GradedDecision.lean` applies to graded programmes.
 
 The proof cuts any unifier at the height `h`, as the core's `principal_height` cuts the
 endpoints of a path (`clip`, `clip_subst`). It needs no principal unifier, and neither the cells
 of a matching nor Lemma 7.1 (RES-071), which the proof of row 14 being placed in the appendix
 ("Graded clauses: row 14") uses. Row 1 of Table 5
 (arguments on `R` that are variables or ground terms, with the bound `h`) is the case of the
-depth map `0`.
+depth map `0` (`Width/VariablesOrGround.lean`).
 
 Uses, from the core: `ResourcePath.clip`, `clip_subst`, `height_clip`, `depthOK`;
 `ProtectedFork.height`; `FiniteUnification.Solves`, `compose`; `Term.subst_comp`,

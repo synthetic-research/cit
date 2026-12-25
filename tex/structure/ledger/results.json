@@ -973,8 +973,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 40,
-     "end_line": 75
+     "line": 55,
+     "end_line": 90
     }
    ],
    "cites": [
@@ -1121,8 +1121,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 493,
-     "end_line": 552
+     "line": 543,
+     "end_line": 602
     }
    ],
    "cites": [
@@ -1263,8 +1263,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 835,
-     "end_line": 948
+     "line": 885,
+     "end_line": 998
     }
    ],
    "cites": [
@@ -1417,8 +1417,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1002,
-     "end_line": 1045
+     "line": 1052,
+     "end_line": 1095
     }
    ],
    "cites": [
@@ -3227,14 +3227,55 @@
    "end_line": 19,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean Contraction.ContractionSystem.contract_prod, with Contraction.ContractionSystem.prod, Contraction.ContractionSystem.prodOpt, Contraction.ContractionSystem.sigmaPairs and Contraction.ContractionSystem.sigmaUnmatchedEquiv, at main 4310187b. There the product is formed along a list of the indices, each once, bracketed to the right, as the paragraph on products in Section staging:sec:systems allows, and closed by the unit, which the right unit law removes (Contraction.ContractionSystem.transport_mul_one), so that one index gives C_v (Contraction.ContractionSystem.prod_unique); every order of the indices gives the same product (Contraction.ContractionSystem.prod_eq_listProd); a product of contractions is undefined when one of them is; and the positions outside the union of the N_v form a subtype, which the bijection that keeps tags and positions identifies with the tagged positions outside the N_v. The proof does not use that paragraph's claims that the product does not depend on the bracketing, is natural in bijections, and nests",
+   "lean": [
+    {
+     "name": "Contraction.ContractionSystem.contract_prod",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean",
+     "line": 646
+    },
+    {
+     "name": "Contraction.ContractionSystem.prod",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean",
+     "line": 171
+    },
+    {
+     "name": "Contraction.ContractionSystem.prodOpt",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean",
+     "line": 602
+    },
+    {
+     "name": "Contraction.ContractionSystem.sigmaPairs",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean",
+     "line": 526
+    },
+    {
+     "name": "Contraction.ContractionSystem.sigmaUnmatchedEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean",
+     "line": 537
+    },
+    {
+     "name": "Contraction.ContractionSystem.transport_mul_one",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean",
+     "line": 150
+    },
+    {
+     "name": "Contraction.ContractionSystem.prod_unique",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean",
+     "line": 227
+    },
+    {
+     "name": "Contraction.ContractionSystem.prod_eq_listProd",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ProductsOfFamilies.lean",
+     "line": 215
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 22,
-     "end_line": 38
+     "line": 37,
+     "end_line": 53
     }
    ],
    "cites": [],
@@ -3256,18 +3297,24 @@
    "title": "Selections form a monoid",
    "label": "lem:selection-monoid",
    "file": "sections/app-proofs-staging.tex",
-   "line": 81,
-   "end_line": 98,
+   "line": 96,
+   "end_line": 113,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (1) for selections that give marks to every pair of types, Contraction.Selection.instMonoid with marks in the natural numbers, at main c5167492; by hand: the passage in (1) to the selections above, which give marks to complementary pairs only, and (2) and (3), proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.Selection.instMonoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Selections.lean",
+     "line": 111
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 101,
-     "end_line": 126
+     "line": 120,
+     "end_line": 145
     }
    ],
    "cites": [],
@@ -3289,8 +3336,8 @@
    "title": "The stellar reading",
    "label": "staging:lem:stellar-reading",
    "file": "sections/app-proofs-staging.tex",
-   "line": 132,
-   "end_line": 147,
+   "line": 151,
+   "end_line": 166,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -3299,8 +3346,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 150,
-     "end_line": 167
+     "line": 169,
+     "end_line": 186
     }
    ],
    "cites": [
@@ -3330,18 +3377,44 @@
    "title": "Maps and equivalences",
    "label": "staging:lem:maps",
    "file": "sections/app-proofs-staging.tex",
-   "line": 169,
-   "end_line": 199,
+   "line": 188,
+   "end_line": 218,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (1) for the groupoids of marked matchings, Contraction.ContractionSystem.marked, with Contraction.ContractionSystem.Marked.instGroupoid and Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map over R_k induces on them, Contraction.ContractionSystem.markedMap, which keeps weights and degrees when the map does, Contraction.ContractionSystem.markedMap_keeps, at main 0f77330f; by hand: (1) and (2) for families and executions, and in (2) that the induced maps keep identities and composites and that an isomorphism of maps induces one between the induced maps; and (3) and (4), proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.ContractionSystem.marked",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 219
+    },
+    {
+     "name": "Contraction.ContractionSystem.Marked.instGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 142
+    },
+    {
+     "name": "Contraction.ContractionSystem.Marked.resFunctor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 191
+    },
+    {
+     "name": "Contraction.ContractionSystem.markedMap",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 324
+    },
+    {
+     "name": "Contraction.ContractionSystem.markedMap_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 336
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 202,
-     "end_line": 270
+     "line": 230,
+     "end_line": 298
     }
    ],
    "cites": [
@@ -3377,8 +3450,8 @@
    "title": "Lone instances",
    "label": "staging:lem:lone",
    "file": "sections/app-proofs-staging.tex",
-   "line": 272,
-   "end_line": 289,
+   "line": 300,
+   "end_line": 317,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -3387,8 +3460,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 292,
-     "end_line": 302
+     "line": 320,
+     "end_line": 330
     }
    ],
    "cites": [],
@@ -3411,18 +3484,99 @@
    "title": "Staging one configuration",
    "label": "thm:one-configuration",
    "file": "sections/app-proofs-staging.tex",
-   "line": 312,
-   "end_line": 345,
+   "line": 340,
+   "end_line": 373,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean (1) Contraction.ContractionSystem.merge, Contraction.ContractionSystem.merge_bijective, Contraction.ContractionSystem.merge_full, Contraction.ContractionSystem.merge_faithful, Contraction.ContractionSystem.merge_pos, Contraction.ContractionSystem.merge_keeps, Contraction.ContractionSystem.merge_naturality, Contraction.ContractionSystem.merge_naturality_pos; (2) Contraction.ContractionSystem.unit, Contraction.ContractionSystem.unit_bijective, Contraction.ContractionSystem.unit_full, Contraction.ContractionSystem.unit_faithful, Contraction.ContractionSystem.unit_pos; (3) Contraction.ContractionSystem.merge_assoc, Contraction.ContractionSystem.merge_unit_left, Contraction.ContractionSystem.merge_unit_right, at main 0f77330f. There the positions outside a matching form a subtype, so the equalities of residual positions are the canonical bijections that fix every position; an isomorphism of groupoids is a functor bijective on objects, full and faithful; selections give marks to every pair of types, read only on the complementary pairs; and the equations of (3) are heterogeneous, as their targets are the groupoids E_τ(Y) for selections τ that the monoid laws make equal, such as (σ1σ2)σ3 and σ1(σ2σ3)",
+   "lean": [
+    {
+     "name": "Contraction.ContractionSystem.merge",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 315
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_bijective",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 763
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_full",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 750
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_faithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 756
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_pos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 333
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 337
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_naturality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 859
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_naturality_pos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 868
+    },
+    {
+     "name": "Contraction.ContractionSystem.unit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 373
+    },
+    {
+     "name": "Contraction.ContractionSystem.unit_bijective",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 389
+    },
+    {
+     "name": "Contraction.ContractionSystem.unit_full",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 400
+    },
+    {
+     "name": "Contraction.ContractionSystem.unit_faithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 404
+    },
+    {
+     "name": "Contraction.ContractionSystem.unit_pos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
+     "line": 385
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_assoc",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 1081
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_unit_left",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 1102
+    },
+    {
+     "name": "Contraction.ContractionSystem.merge_unit_right",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
+     "line": 1109
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 348,
-     "end_line": 391
+     "line": 398,
+     "end_line": 441
     }
    ],
    "cites": [],
@@ -3444,8 +3598,8 @@
    "title": "Families",
    "label": "thm:families",
    "file": "sections/app-proofs-staging.tex",
-   "line": 393,
-   "end_line": 418,
+   "line": 443,
+   "end_line": 468,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -3454,8 +3608,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 421,
-     "end_line": 491
+     "line": 471,
+     "end_line": 541
     }
    ],
    "cites": [
@@ -3478,8 +3632,8 @@
    "title": "Comparing selections",
    "label": "staging:prop:compare",
    "file": "sections/app-proofs-staging.tex",
-   "line": 565,
-   "end_line": 605,
+   "line": 615,
+   "end_line": 655,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -3488,8 +3642,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 608,
-     "end_line": 700
+     "line": 658,
+     "end_line": 750
     }
    ],
    "cites": [
@@ -3514,22 +3668,32 @@
    "title": "Inert survivors",
    "label": "lem:inert",
    "file": "sections/app-proofs-staging.tex",
-   "line": 707,
-   "end_line": 735,
+   "line": 757,
+   "end_line": 785,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
-   "status": "partly Lean: (3) for programmes whose clauses carry no groups and whose requirements are presented, Programme.labelsUnlinkable_hide, Programme.LabelsUnlinkable.union, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: (1), (2), and the general case of (3), including clauses with groups and requirements that are not presented, proof in the paper",
+   "status": "partly Lean: (3) for programmes whose clauses carry no groups, with every requirement, Programme.labelsNotRequired_hide, Programme.LabelsNotRequired.union, Programme.required_or_iff, Programme.admissible_or_iff, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: (1), (2), and (3) for clauses with groups, proof in the paper",
    "lean": [
     {
-     "name": "Programme.labelsUnlinkable_hide",
+     "name": "Programme.labelsNotRequired_hide",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 631
+     "line": 105
     },
     {
-     "name": "Programme.LabelsUnlinkable.union",
+     "name": "Programme.LabelsNotRequired.union",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
-     "line": 638
+     "line": 115
+    },
+    {
+     "name": "Programme.required_or_iff",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
+     "line": 130
+    },
+    {
+     "name": "Programme.admissible_or_iff",
+     "path": "transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean",
+     "line": 141
     },
     {
      "name": "Programme.accepted_or_iff",
@@ -3545,8 +3709,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 743,
-     "end_line": 774
+     "line": 793,
+     "end_line": 824
     }
    ],
    "cites": [
@@ -3574,8 +3738,8 @@
    "title": "Sums",
    "label": "cor:sums",
    "file": "sections/app-proofs-staging.tex",
-   "line": 776,
-   "end_line": 791,
+   "line": 826,
+   "end_line": 841,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -3584,8 +3748,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 794,
-     "end_line": 806
+     "line": 844,
+     "end_line": 856
     }
    ],
    "cites": [
@@ -3609,8 +3773,8 @@
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/app-proofs-staging.tex",
-   "line": 950,
-   "end_line": 958,
+   "line": 1000,
+   "end_line": 1008,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -3619,8 +3783,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 961,
-     "end_line": 1000
+     "line": 1011,
+     "end_line": 1050
     }
    ],
    "cites": [
@@ -3647,8 +3811,8 @@
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1055,
-   "end_line": 1083,
+   "line": 1105,
+   "end_line": 1133,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -3657,8 +3821,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1086,
-     "end_line": 1151
+     "line": 1136,
+     "end_line": 1201
     }
    ],
    "cites": [
@@ -3685,8 +3849,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1163,
-   "end_line": 1188,
+   "line": 1213,
+   "end_line": 1238,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -3695,8 +3859,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1191,
-     "end_line": 1202
+     "line": 1241,
+     "end_line": 1252
     }
    ],
    "cites": [

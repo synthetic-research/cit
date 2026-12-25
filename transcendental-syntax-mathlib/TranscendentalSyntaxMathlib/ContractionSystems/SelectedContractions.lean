@@ -605,7 +605,7 @@ noncomputable def expectation (R : Set Ty) (τ : Sym → k) (B : Set Sym) :
     Module.End k (Conf →₀ k) :=
   K.project R B * locExp (K.forced R B + K.free R τ)
 
-/-- **Theorem 5.6** (Paper II at e8453b24, ALG-047), *Staging adds multiplicities*, in a linear
+/-- **Theorem 5.7** (Paper II at 0e8f3800, ALG-047), *Staging adds multiplicities*, in a linear
 contraction system that satisfies (C1) and (C4), on the formal combinations of configurations:
 `E_{(τ',B'),R} E_{(τ,B),R} = E_{(τ + τ', B ∪ B'),R}`. No regime is assumed, and neither locality
 (C3) nor naturality (C2) is used; (C2) is needed only to pass to the classes of configurations. -/
@@ -614,7 +614,7 @@ theorem expectation_mul_expectation [CharZero k] (h1 : K.TypesKept) (h4 : K.Stag
     K.expectation R τ' B' * K.expectation R τ B = K.expectation R (τ + τ') (B ∪ B') :=
   (K.multiplicityOperators h1 h4 R).expectation_mul_expectation τ τ' B B'
 
-/-- **Theorem 5.6** (ALG-047): `E_{(0,∅),R}` is the identity. -/
+/-- **Theorem 5.7** (Paper II at 0e8f3800, ALG-047): `E_{(0,∅),R}` is the identity. -/
 theorem expectation_zero_empty (h1 : K.TypesKept) (h4 : K.Staged) (R : Set Ty) :
     K.expectation R 0 ∅ = 1 :=
   (K.multiplicityOperators h1 h4 R).expectation_zero_empty

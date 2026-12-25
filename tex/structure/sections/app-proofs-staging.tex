@@ -17,7 +17,22 @@ $N_v$ of each $C_v$. Then
 \Bigl(\prod_v C_v\Bigr) \Big/ \bigsqcup_v N_v = \prod_v \bigl(C_v/N_v\bigr).
 \end{leftdisplay}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.ContractionSystem.contract_prod, with
+% Contraction.ContractionSystem.prod, Contraction.ContractionSystem.prodOpt,
+% Contraction.ContractionSystem.sigmaPairs and
+% Contraction.ContractionSystem.sigmaUnmatchedEquiv, at main 4310187b. There
+% the product is formed along a list of the indices, each once, bracketed to
+% the right, as the paragraph on products in Section staging:sec:systems
+% allows, and closed by the unit, which the right unit law removes
+% (Contraction.ContractionSystem.transport_mul_one), so that one index gives
+% C_v (Contraction.ContractionSystem.prod_unique); every order of the
+% indices gives the same product
+% (Contraction.ContractionSystem.prod_eq_listProd); a product of
+% contractions is undefined when one of them is; and the positions outside
+% the union of the N_v form a subtype, which the bijection that keeps tags
+% and positions identifies with the tagged positions outside the N_v. The
+% proof does not use that paragraph's claims that the product does not
+% depend on the bracketing, is natural in bijections, and nests
 
 \begin{proof}
 By induction on $|V|$. For $V$ empty both sides are $\emptyconf$, by
@@ -96,7 +111,11 @@ so $E$ is full and faithful, and every class has a representative.
   (B, \selr) \cdot (A, \selr)$ for sets of symbols $A$ and $B$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: (1) for selections that give marks to every pair of
+% types, Contraction.Selection.instMonoid with marks in the natural numbers,
+% at main c5167492; by hand: the passage in (1) to the selections above,
+% which give marks to complementary pairs only, and (2) and (3), proof in the
+% paper
 
 \begin{proof}
 (1) The required types of a composite are a union, which is associative
@@ -197,7 +216,16 @@ Let $\sel$ be a selection of a contraction system that satisfies
   $X \simeq Y$, then $X_A \simeq Y_A$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: (1) for the groupoids of marked matchings,
+% Contraction.ContractionSystem.marked, with
+% Contraction.ContractionSystem.Marked.instGroupoid and
+% Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map
+% over R_k induces on them, Contraction.ContractionSystem.markedMap, which
+% keeps weights and degrees when the map does,
+% Contraction.ContractionSystem.markedMap_keeps, at main 0f77330f; by hand:
+% (1) and (2) for families and executions, and in (2) that the induced maps
+% keep identities and composites and that an isomorphism of maps induces one
+% between the induced maps; and (3) and (4), proof in the paper
 
 \begin{proof}
 (1) In $\Econf_\sel(Y)$, composites and inverses are those of $Y$: if
@@ -343,7 +371,29 @@ a contraction system that satisfies \textup{(C1)}, \textup{(C2)} and
   \end{leftdisplay}
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean (1) Contraction.ContractionSystem.merge,
+% Contraction.ContractionSystem.merge_bijective,
+% Contraction.ContractionSystem.merge_full,
+% Contraction.ContractionSystem.merge_faithful,
+% Contraction.ContractionSystem.merge_pos,
+% Contraction.ContractionSystem.merge_keeps,
+% Contraction.ContractionSystem.merge_naturality,
+% Contraction.ContractionSystem.merge_naturality_pos; (2)
+% Contraction.ContractionSystem.unit,
+% Contraction.ContractionSystem.unit_bijective,
+% Contraction.ContractionSystem.unit_full,
+% Contraction.ContractionSystem.unit_faithful,
+% Contraction.ContractionSystem.unit_pos; (3)
+% Contraction.ContractionSystem.merge_assoc,
+% Contraction.ContractionSystem.merge_unit_left,
+% Contraction.ContractionSystem.merge_unit_right, at main 0f77330f. There the
+% positions outside a matching form a subtype, so the equalities of residual
+% positions are the canonical bijections that fix every position; an
+% isomorphism of groupoids is a functor bijective on objects, full and
+% faithful; selections give marks to every pair of types, read only on the
+% complementary pairs; and the equations of (3) are heterogeneous, as their
+% targets are the groupoids E_τ(Y) for selections τ that the monoid laws make
+% equal, such as (σ1σ2)σ3 and σ1(σ2σ3)
 
 \begin{proof}
 \emph{Merging lands in the target.} The pairs of $N'$ lie outside
@@ -733,12 +783,12 @@ $E_0$ that keeps automorphism groups up to isomorphism.
   with the same objects and the same isomorphisms.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: (3) for programmes whose clauses carry no groups and
-% whose requirements are presented, Programme.labelsUnlinkable_hide,
-% Programme.LabelsUnlinkable.union, Programme.accepted_or_iff,
-% Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: (1),
-% (2), and the general case of (3), including clauses with groups and
-% requirements that are not presented, proof in the paper
+% status: partly Lean: (3) for programmes whose clauses carry no groups,
+% with every requirement, Programme.labelsNotRequired_hide,
+% Programme.LabelsNotRequired.union, Programme.required_or_iff,
+% Programme.admissible_or_iff, Programme.accepted_or_iff,
+% Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: (1),
+% (2), and (3) for clauses with groups, proof in the paper
 
 \begin{proof}
 (1) The positions of the residual are the positions outside the pairs,
