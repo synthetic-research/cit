@@ -856,9 +856,19 @@ rounds, for each given $k$.
 % Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main
 % 25dba150, and a decision, from the clauses and a list of the indices of
 % P, of whether P lies in row 15 and, if it does, whether it satisfies (H),
-% Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand:
-% the costs of all the rows, the other rows, and the decisions of whether
-% P lies in the other rows or is stable after k rounds; computed,
+% Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; in rows
+% 16 and 17, for one-symbol programmes, with a cut and a set of sinks at
+% which P satisfies the condition of row 17, (H) exactly when H_(2m-1)
+% for m the largest size of an argument of the flow of a word,
+% Contraction.Matchings.OneSymbol.slots_satisfiesH_iff, with row 16 in
+% row 17, Contraction.Matchings.SlotFormOn.slotsOn, and a decision of
+% whether P satisfies (H),
+% Contraction.Matchings.OneSymbol.decideSatisfiesHOfSlots, at main
+% 00762731; by hand: the costs of all the rows, the other rows, the
+% decisions of whether P lies in rows 16 and 17, a search for the cut and
+% the sinks, the computation of m in rows 16 and 17, where the decision
+% checks H_d at a larger computed d, and the decisions of whether P lies
+% in the other rows or is stable after k rounds; computed,
 % Appendix \ref{app:checks}:
 % check_flat_H.py, check_unary_H.py, check_multi_unary_H.py,
 % check_flat_branching_H.py, check_linear_address_H.py,
@@ -2205,7 +2215,18 @@ Let $\sy b$ be a symbol and $S$ the swap.
   finitely many, up to renaming.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: (1), Contraction.GradedFlows.slots_coversProducts
+% at main 00762731; (2) for one-symbol programmes: the finiteness,
+% Contraction.Matchings.SlotsOn.word_flows_cover, the largest size m,
+% Contraction.Matchings.SlotsOn.isGreatest_wordSizes, (H) exactly when
+% H_(2m-1), Contraction.Matchings.OneSymbol.slots_satisfiesH_iff, by way of
+% H_(m-1), and, for a given cut and set of sinks, the decision,
+% Contraction.Matchings.OneSymbol.slotsCheck_iff and
+% Contraction.Matchings.OneSymbol.decideSatisfiesHOfSlots, at main
+% 00762731; by hand: (3), that sink-slot form does not depend on the
+% choice of the new variables of a refinement, which the Lean fixes, the
+% computation of m, where the decision checks H_d at a larger computed d,
+% and the search for the cut and the sinks
 
 The proof (Appendix~\ref{frag:app-doubling}) follows the slots through a
 product. The equation between the right argument of one flow and the left
