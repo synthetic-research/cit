@@ -11,12 +11,12 @@ is computed from the summaries of its parts.
   `AddressTree.subtree`): the tree without the addresses that end with `c`; at `c = [y]`, the
   addresses of a tree that do not lie below the child `[y]` of its root; and the subtree below
   `[y]`, with `[y]` as its root. When the tree is well formed and its links join partners, so are
-  the parts (`AddressTree.WellFormed.prune`, `AddressTree.WellFormed.remove`,
-  `AddressTree.WellFormed.subtree`, `AddressTree.Partners.prune`, `AddressTree.Partners.remove`,
-  `AddressTree.Partners.subtree`), and the two parts at `[y]` have fewer addresses
-  (`AddressTree.length_remove_lt`, `AddressTree.length_subtree_lt`). Families within a height of
-  the two parts that solve the equation of the link of `[y]` glue into a family of the tree
-  (`AddressTree.FamilyWithin.glue`).
+  the parts, for pruning when `c` is not empty (`AddressTree.WellFormed.prune`,
+  `AddressTree.WellFormed.remove`, `AddressTree.WellFormed.subtree`, `AddressTree.Partners.prune`,
+  `AddressTree.Partners.remove`, `AddressTree.Partners.subtree`), and the two parts at `[y]` have
+  fewer addresses (`AddressTree.length_remove_lt`, `AddressTree.length_subtree_lt`). Families
+  within a height of the two parts that solve the equation of the link of `[y]` glue into a family
+  of the tree (`AddressTree.FamilyWithin.glue`).
 * **Step trees and attaching** (`AddressTree.IsStepTree`, `AddressTree.attach`): in a step tree,
   each step is the position, in the parent, of the link of the child it leads to. Attaching a step
   tree `T'` to the root of a step tree `T`, by a link from the position `r` of the root of `T` to
