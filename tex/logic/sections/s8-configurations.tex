@@ -21,7 +21,15 @@ For multiplicative linear logic without units, \slack\ types
 characterise the proof nets at every focus that accepts an invertible
 scalar $\lambda\emptyconf$ and some other scalar, and the mix nets, each
 with the factor $\lambda^{1-\chi}$ fixed by the net, at the foci
-$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). For the
+$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}). With the unit and
+implication they do not characterise the proofs: the series of the
+linking that crosses the two hypotheses of $(\alpha \multimap \alpha) \multimap
+\unitp, (\alpha \multimap \alpha) \multimap \unitp \vdash \unitp$ is a
+uniform point and the series of no proof at every focus that accepts
+one, two or three scalars, all multiples $\lambda\emptyconf$ with $0 <
+\lambda < \infty$, and among the foci that accept finitely many such
+multiples and nothing else, a condition on their products decides where
+(Remark~\ref{cfg:rem-mll-unit} and Theorem~\ref{cfg:thm-crossed}). For the
 exponential, a lift is no longer one choice among unrelated ones: every
 lift to \slack\ types is a meet of comparison lifts, read off test
 comonoids (Theorem~\ref{cfg:thm-every-lift}). In \slack\ types, the lift that
@@ -43,14 +51,30 @@ through square-root parameters, characterise every positive sequent with
 units at every focus that accepts an invertible multiple of $\emptyconf$
 (Theorem~\ref{cfg:thm-two-lifts}). In the \intv\ and \tgt\ types no lift
 characterises intuitionistic MELL at any focus
-(Theorem~\ref{cfg:thm-closure-kinds}). Lastly
+(Theorem~\ref{cfg:thm-closure-kinds}). With implication, one scheme turns
+a series read at a generic input into a proof
+(Theorem~\ref{cfg:thm-generic}): each lift to \slack\ types
+characterises, at every focus, the sequents built from operations with
+atomic results (Theorem~\ref{cfg:thm-atomic}), and two foci of \tgt\
+types with the polar lift, or two predicates on points, characterise two
+fragments whose
+hypotheses may contain implications between positive formulas
+(Theorems~\ref{cfg:thm-monoid-foci} and~\ref{cfg:thm-unit-monoids}).
+Then
 the additives: they are a product and a coproduct, and in \slack\ types
 Gustave's function, which no proof of multiplicative additive linear
 logic without units has, is a uniform point at every focus
-(Theorem~\ref{cfg:thm-gustave}). Subsections~\ref{cfg:category}
-to~\ref{cfg:types} build the category and its types,
-Subsection~\ref{cfg:lifts} the lifts, and the later subsections take the
-fragments in turn; the longer proofs are in
+(Theorem~\ref{cfg:thm-gustave}). Lastly, without the types of the
+earlier subsections, two cut-free proofs of intuitionistic MELL with
+units have equal series exactly when they have the same proof structure
+in de Carvalho's sense, and, equivalently, when the relational model
+with infinite sets identifies them
+(Theorem~\ref{cfg:thm-equal-series}); so two configurations of positive
+weight determine the whole series of a proof among the series of the
+proofs of its sequent (Corollary~\ref{cfg:cor-two-configurations}).
+Subsections~\ref{cfg:category} to~\ref{cfg:types} build the category and
+its types, Subsection~\ref{cfg:lifts} the lifts, and the later
+subsections take the fragments in turn; the longer proofs are in
 Appendix~\ref{app:proofs-configurations}.
 
 % ---------------------------------------------------------------------------
@@ -729,6 +753,36 @@ Table~\ref{copying:table-foci} under multiplication.}
 \end{proposition}
 % status: by hand, proof in the paper
 
+\Slack\ types at a focus $\foc$ are the objects of Schalk and Steele's
+glueing of $\Kar(\Cfg)$ focused on the scalars that $\foc$ accepts, an
+orthogonality that they too call slack: an object is a triple whose
+tests meet its points in accepted scalars, a map sends points to points
+and, by composition, tests back to tests, and the unit is the object $I$
+with the one point $\mathrm{id}_I$ and the accepted scalars as its tests
+\cite[\S2.5.1 and Defs.~2.8 and~2.9]{SchalkSteele2015}. Item~(4) is their
+observation that the points and the tests of an object are its maps from
+the unit and to the dual of the unit \cite[Fact~2.10]{SchalkSteele2015},
+which Tan proves for the full double glueing
+\cite[Prop.~1.2.1]{Tan1997}. Items~(2) and~(3) concern the mix rules:
+the nullary rule reads as a map from the unit of the tensor to that of
+the par, and the binary rule asks for a map in the other direction
+\cite[\S6 and Lemma~6.1]{CockettSeely1997}. The full double glueing
+supports the binary rule exactly when the identity is the only scalar
+\cite[p.~29]{Tan1997}, and the glueing of a compact closed category with
+finite biproducts, focused on a set of scalars that contains the
+identity, exactly when that set is $\{\mathrm{id}_I\}$
+\cite[Fact~2.12]{SchalkSteele2015}. Here a map $\cunitm \to \cunitp$ is a
+scalar $s$ with $s \cdot t = \emptyconf$ for every accepted $t$, and $s
+\cdot t = \emptyconf$ only when $s = \lambda\emptyconf$ and $t =
+\lambda^{-1}\emptyconf$ for some $0 < \lambda < \infty$, as in the proof
+of Theorem~\ref{cfg:thm-sound}(4). So at a nonempty focus there is such a
+map exactly when the focus accepts a single scalar, some
+$\lambda\emptyconf$ with $0 < \lambda < \infty$, and then it is the map
+$\lambda^{-1}\emptyconf$ of~(3); at the empty focus every scalar is one.
+A focus that accepts exactly $\emptyconf$ and $2\emptyconf$ thus has two
+maps $\cunitp \to \cunitm$, by~(2), and none $\cunitm \to \cunitp$, the
+direction that the binary mix rule needs.
+
 The \intv\ and \tgt\ kinds carry over as well, with the scalars of
 $\operatorname{Stab}(\foc)$ in the part that the absorbed scalars play
 over $\Kar(\Prog)$ (Lemma~\ref{lem:karoubi}(2)).
@@ -1025,7 +1079,9 @@ Consider \slack\ types over $\Kar(\Cfg)$.
 % status: by hand, proof in the paper
 
 The proof is in Appendix~\ref{cfg:app-unit-proofs}; item~(2) extends
-Theorem~\ref{cfg:thm-sound}(1) to the unit.
+Theorem~\ref{cfg:thm-sound}(1) to the unit. The same argument, with the
+two rules of implication added, covers intuitionistic multiplicative
+linear logic with units (Proposition~\ref{cfg:prop-imll-units}(1)).
 
 In \slack\ types the points of ${!B}$ are fixed by
 Proposition~\ref{cfg:prop-rigid}(2), and a lift is its choice of tests.
@@ -1216,6 +1272,18 @@ whose points carry codes that a test can compare, so that a cycle of a
 switching graph, or a link that is not one of the proof, shows in the
 weight of the outcome.
 
+Schalk and Steele prove results of the same shape for the glueing of a
+compact closed category with finite biproducts focused on a set of
+scalars, when the category satisfies their feeble full completeness:
+multiplicative linear logic without units is fully complete when the set
+contains the zero map and the identity
+\cite[Thm.~4.25]{SchalkSteele2015}, and, for a zero-sum-free category,
+multiplicative linear logic without units and with the mix rule when the
+set is $\{\mathrm{id}_I\}$ \cite[Thm.~5.11]{SchalkSteele2015}.
+$\Kar(\Cfg)$ has finite biproducts
+(Theorem~\ref{copying:thm-biproducts}); Theorem~\ref{cfg:thm-mll} needs
+neither feeble full completeness nor $\zs$ or $\emptyconf$ in the focus.
+
 In the \intv\ and \tgt\ kinds the picture is different, and the reason is
 linear algebra. Call a focus \emph{convex} when it accepts $\lambda s +
 (1 - \lambda) t$ whenever it accepts $s$ and $t$, for $0 \le \lambda \le
@@ -1264,6 +1332,222 @@ copies of a map, and its outcome is quadratic in the weights of the map
 at the five convex foci neither the \intv\ nor the \tgt\ kind
 characterises the proofs of MLL, and whether either does at $\widetilde{\foc_+}$,
 $\widetilde{\Fpow}$ or $\widetilde{\Frec}$ is open.
+
+\paragraph{With units.}
+\emph{Intuitionistic multiplicative linear logic with units} has the
+formulas built from atoms and $\unitp$ by $\tp$ and $\multimap$, where $A
+\multimap B$ is the formula $A^* \tm B$, as in
+Section~\ref{proofs:sec:linear}; in \slack\ types $\unitp$, $\tp$ and
+$\tm$ are read as $\cunitp$, $\ctp$ and $\ctm$, and a sequent $\Gamma
+\vdash C$ stands for ${\vdash} \Gamma^*, C$
+(Definition~\ref{cfg:def-lifts}). Its proofs use the rules listed before
+Lemma~\ref{cfg:lem-unit-proofs} other than dereliction, weakening,
+contraction and promotion, and the two rules of implication: from
+$\Gamma, A \vdash B$ to $\Gamma \vdash A \multimap B$, and from $\Gamma
+\vdash A$ and $\Delta, B \vdash C$ to $\Gamma, \Delta, A \multimap B
+\vdash C$. A linking of $\Gamma \vdash C$ is one of ${\vdash} \Gamma^*,
+C$ (Definition~\ref{def:nets}), where the unit has no leaf; the axioms of
+a cut-free proof with atomic axioms give its linking, and the series of a
+linking $\rho$ is $e^\rho$, the product of the identities of its pairs,
+as without units.
+
+\begin{proposition}[Intuitionistic multiplicative linear logic with units]\label{cfg:prop-imll-units}
+Consider \slack\ types over $\Kar(\Cfg)$ and intuitionistic
+multiplicative linear logic with units.
+\begin{enumerate}
+\item At every focus, the series of every proof of a sequent, with or
+  without cut, is a uniform point of it, and it depends neither on the
+  interpretation nor on the focus. The series of a cut-free proof with
+  atomic axioms is $e^\rho$, for its linking $\rho$.
+\item At every focus, a sequent whose formulas are built from $\unitp$
+  alone has exactly one uniform point, $\emptyconf$, which is the series
+  of each of its proofs.
+\item At the empty focus, the uniform points of a sequent $\Gamma \vdash
+  \unitp$ form a convex set.
+\item At the empty focus, let $s := \sum_\rho \lambda_\rho e^\rho$, over
+  the linkings $\rho$ of a sequent $\Gamma \vdash \unitp$, with
+  $\lambda_\rho \in [0, \infty]$, and let $\nu$ be the sum of the
+  $\lambda_\rho$ over the linkings of no cut-free proof. Then $s$
+  determines the $\lambda_\rho$, and $s$ is a uniform point exactly when
+  $\sum_\rho \lambda_\rho = 1$ and either $\nu = 0$ or $\nu^{-1} \sum
+  \lambda_\rho e^\rho$, over the linkings of no cut-free proof, is a
+  uniform point. In particular $c \, e^\rho$, for $c \in [0, \infty]$, is
+  a uniform point only if $c = 1$.
+\item At the empty focus, the two linkings $\sigma_1$ and $\sigma_2$ of
+  \begin{leftdisplay}
+  &\alpha, \alpha, (\alpha \tp \alpha) \multimap \unitp \vdash \unitp
+  \end{leftdisplay}
+  are those of cut-free proofs, and $\tfrac12 e^{\sigma_1} + \tfrac12
+  e^{\sigma_2}$ is a uniform point and the series of no proof.
+\item At the empty focus, the series of the only linking of
+  \begin{leftdisplay}
+  &((\alpha \multimap (\beta \tp \gamma)) \multimap \beta) \multimap
+    \unitp,\ (\alpha \multimap \gamma) \multimap \unitp \vdash \unitp
+  \end{leftdisplay}
+  is not a uniform point, and the sequent has no cut-free proof.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{cfg:app-imll-units}. Item~(1) is the case
+without exponentials of the soundness of intuitionistic MELL with units
+stated in Subsection~\ref{cfg:generic}. As in
+Proposition~\ref{cfg:prop-convex}, the condition in~(3) is linear: at the
+empty focus $\cunitp$ has no test, so a series is a map to $\cunitp$ when
+it sends every point to $\emptyconf$. By~(5) the empty focus does not
+characterise the proofs, already on a provable sequent, so the question
+is asked of linkings and of mixtures of their series separately
+(Section~\ref{sec:open}); by~(4), on a sequent $\Gamma \vdash \unitp$,
+every uniform convex combination of series of linkings is one of series
+of linkings of cut-free proofs exactly when no convex combination of
+series of linkings of no cut-free proof is uniform. The first step of
+the proof of~(4), that $s$ determines the $\lambda_\rho$, holds on every
+sequent. Item~(6) gives a linking of no cut-free proof whose series is
+not a uniform point at the empty focus, and the crossed linking below is
+another (Remark~\ref{cfg:rem-mll-unit}); Section~\ref{sec:open} asks
+whether every linking whose series is a uniform point there is the
+linking of a cut-free proof.
+
+\paragraph{Finite foci and the crossed linking.}
+For a finite nonempty set $F$ of positive numbers, let $\foc_F$ be the
+focus that accepts exactly the $t\emptyconf$ with $t \in F$; we write
+$\foc_{1,\mu}$ for $\foc_{\{1, \mu\}}$, and so on. Let $N := \alpha
+\multimap \alpha$ and $H := N \multimap \unitp$. In the sequent
+\begin{leftdisplay}
+&H, H \vdash \unitp, \quad\text{that is,}\quad (\alpha \multimap \alpha)
+  \multimap \unitp,\ (\alpha \multimap \alpha) \multimap \unitp \vdash
+  \unitp,
+\end{leftdisplay}
+let $\rho_{\mathrm{id}}$ be the linking that joins, in each hypothesis,
+the argument of $\alpha \multimap \alpha$ to its result, and
+$\rho_{\mathrm{sw}}$, the \emph{crossed linking}, the one that joins the
+argument in each hypothesis to the result in the other.
+
+\begin{remark}[The unit]\label{cfg:rem-mll-unit}
+Theorem~\ref{cfg:thm-mll}(2) does not extend to the unit. Let $0 < \mu <
+\infty$ and $\mu \ne 1$. Both scalars that $\foc_{1,\mu}$ accepts are maps $\cunitp \to
+\cunitm$ (Proposition~\ref{cfg:prop-slack}(2)), so the sequent ${\vdash}
+\unitm$, whose cut-free proofs all use the nullary mix rule, has two
+uniform points, as $\unitm$ has two points in Chu spaces over $\{0, 1\}$
+\cite[Rem.~6.2]{DevarajanHughesPlotkinPratt2026}; and no scalar is a map
+$\cunitm \to \cunitp$, the direction that the binary mix rule needs. The
+failure persists in the intuitionistic fragment, which has no sequent
+${\vdash} \unitm$. The cut-free proofs of $H, H \vdash \unitp$ with
+atomic axioms all have the linking
+$\rho_{\mathrm{id}}$, and $e^{\rho_{\mathrm{sw}}}$ is the series of no
+proof: the series of every proof is a uniform point at every focus
+(Proposition~\ref{cfg:prop-imll-units}(1)), and $e^{\rho_{\mathrm{sw}}}$
+is not one at the empty focus. Yet $e^{\rho_{\mathrm{sw}}}$ is a uniform
+point at $\foc_{1,\mu}$, and at many other foci $\foc_F$
+(Theorem~\ref{cfg:thm-crossed}). Read as the one-sided sequent it stands
+for, the sequent has a cut-free proof with the linking
+$\rho_{\mathrm{sw}}$ in multiplicative linear logic with units and both
+mix rules, with one nullary and one binary mix, and every such proof uses
+both mix rules, equally often; once the units are erased, both
+linkings are mix nets of ${\vdash} N, N$, and neither is a proof net
+(Lemma~\ref{cfg:lem-mix-units}). So $e^{\rho_{\mathrm{sw}}}$ is uniform at
+$\foc_{1,\mu}$, although no reading of the binary mix rule is sound there
+(Theorem~\ref{cfg:thm-sound}(4)); the nullary rule is sound there, read
+as $\emptyconf$ or as $\mu\emptyconf$ (Theorem~\ref{cfg:thm-sound}(2)).
+Not every linking of a cut-free proof with both mix rules gives a uniform
+point there: the sequent
+\begin{leftdisplay}
+&(((\alpha \multimap \unitp) \multimap \unitp) \multimap \alpha)
+  \multimap \unitp \vdash \unitp
+\end{leftdisplay}
+has one linking, that of a cut-free proof with one binary and one nullary
+mix, and every cut-free proof of it uses both mix rules; but at every
+nonempty focus other than the $\eqto{\lambda\emptyconf}$, $0 < \lambda <
+\infty$, it has no uniform point.
+
+At $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, the maps
+$\lambda\emptyconf \colon \cunitp \to \cunitm$ and
+$\lambda^{-1}\emptyconf \colon \cunitm \to \cunitp$ are inverse
+(Proposition~\ref{cfg:prop-slack}(2) and~(3)); so the units are
+isomorphic, and \slack\ types form an isoMIX category
+\cite[Def.~6.5 and Lemma~6.6]{CockettSeely1997}. Murawski and Ong note
+that such models have a map from $(\alpha \multimap \unitp) \multimap
+\unitp$ to $\alpha$, while the sequent $(\alpha \multimap \unitp)
+\multimap \unitp \vdash \alpha$ has no proof
+\cite[p.~271]{MurawskiOng2003}. So it is here. At
+$\eqto{\lambda\emptyconf}$, $(B \multimap \cunitp) \multimap \cunitp$ has
+the points and the tests of $B$, and the series $e^w$ of the only linking
+of this sequent is a uniform point; it is the series of a cut-free proof
+with one binary and one nullary mix, with the mix rules read as in
+Theorem~\ref{cfg:thm-sound}(3) and the rules of the units as in
+Lemma~\ref{cfg:lem-unit-proofs}(2). At $\foc_{1,\mu}$ the sequent has no
+uniform point, so by Proposition~\ref{cfg:prop-imll-units}(1) it has no
+proof, and $e^w$ is the series of none. The proofs are in
+Appendix~\ref{cfg:app-mll-unit}.
+\end{remark}
+% status: by hand, proof in the paper
+
+Which finite foci make the crossed linking uniform is a question about
+products of numbers. For a finite set $F$ of positive numbers with $1
+\in F$, a
+\emph{factorisation} of $F$ is a pair $(F_1, F_2)$ of subsets of $F$
+with $1 \in F_1 \cap F_2$ and $F_1 F_2 = F$, where $F_1 F_2$ is the set
+of the products $f_1 f_2$. For a subset $F_1$ with $1 \in F_1$, let
+$\pol(F_1)$ be the set of the numbers $q > 0$ with $q F_1 \subseteq F$;
+at $\foc_F$, the polar of the predicate on the points of $(I,
+\emptyconf)$ satisfied by the $f\emptyconf$ with $f \in F_1$ is
+satisfied by the $q\emptyconf$ with $q \in \pol(F_1)$. Always $F_2
+\subseteq \pol(F_1)$ and $F_1 \subseteq \pol(F_2)$, and the
+factorisation is \emph{tight} when $\pol(F_1) = F_2$ and $\pol(F_2) =
+F_1$, that is, when the \slack\ type on $(I, \emptyconf)$ with the points
+$f\emptyconf$, $f \in F_1$, and the tests $f\emptyconf$, $f \in F_2$, is
+a \tgt\ type at $\foc_F$ (Definition~\ref{def:types}). Let $F/t := \{f/t
+: f \in F\}$. For a finite set $F$ of positive numbers with $1 \notin F$,
+we say that the factorisations of $F$ are all tight when those of $F/t$
+are for some $t \in F$; then they are for every $t \in F$
+(Theorem~\ref{cfg:thm-crossed}(2)). A \emph{geometric progression of $k$
+terms} is a set $\{s r^i : 0 \le i < k\}$ with $s, r > 0$ and $r \ne 1$.
+
+\begin{theorem}[The crossed linking at finite foci]\label{cfg:thm-crossed}
+Let $F$ be a finite nonempty set of positive numbers, and consider
+\slack\ types at $\foc_F$ and the sequent $H, H \vdash \unitp$ with its
+crossed linking $\rho_{\mathrm{sw}}$, defined before
+Remark~\ref{cfg:rem-mll-unit}.
+\begin{enumerate}
+\item For every reading of $\alpha$ as a \slack\ type on any object of
+  $\Kar(\Cfg)$, with $e^{\rho_{\mathrm{sw}}}$ formed from the identity of
+  that object at each of its two pairs, $e^{\rho_{\mathrm{sw}}}$ meets
+  every point of $H \ctp H$ in $\emptyconf$.
+\item For every $t \in F$, $e^{\rho_{\mathrm{sw}}}$ is a uniform point
+  at $\foc_F$ exactly when it is one at $\foc_{F/t}$. If $1 \in F$, the
+  following are equivalent: $e^{\rho_{\mathrm{sw}}}$ is a uniform point;
+  it is a map $H \ctp H \to \cunitp$ for every reading of $\alpha$ as
+  in~(1); every factorisation of $F$ is tight.
+\item It is not a uniform point when $F$ is a geometric progression of
+  four terms or more. It is one when $F$ has at most five elements and is
+  not such a progression, and when $F$ has at most eight elements and
+  contains no geometric progression of four terms. It is one at
+  $\foc_{1,2,3,4,8}$, and not at $\foc_{1,2,3,4,6,8}$, nor at $\foc_F$
+  for $F = \{1, \frac43, 2, \frac83, 3, 4, 6, 12, 18\}$, which contains
+  no geometric progression of four terms; so nine is the least number of
+  elements of a set $F$ without such a progression at whose focus
+  $e^{\rho_{\mathrm{sw}}}$ is not a uniform point.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{cfg:app-mll-unit}. When $1 \in F$, every
+point of $H$ is a product $u \cdot y$ of a point and a test of $\alpha$
+that meet in $\emptyconf$, and the multiples of $u$ that are points and
+those of $y$ that are tests form a factorisation of $F$; (1) follows by
+comparing the largest and the smallest products, and (2) asks whether
+the section of $e^{\rho_{\mathrm{sw}}}$ at such a point is an accepted
+multiple of a map. By~(3), $e^{\rho_{\mathrm{sw}}}$ is a uniform point at
+every $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, and at every
+focus $\foc_F$ with at most three elements, $\foc_{1,\mu}$ among them.
+Containing a geometric progression of four terms does not make it fail,
+as $\{1, 2, 3, 4, 8\}$ shows, and from six elements on it can fail at a
+set that is no progression; without such progressions it holds up to
+eight elements, and fails at some sets of nine, such as the one
+in~(3). At the other nonempty foci, among them those that accept
+infinitely many multiples of $\emptyconf$, $\zs$ or an infinite multiple
+of $\emptyconf$, the question is open: the proof divides by the accepted
+multiples and uses the largest and the smallest.
 
 % ---------------------------------------------------------------------------
 \subsection{Copies and the count lift}\label{cfg:counts}
@@ -1482,8 +1766,9 @@ Theorem~\ref{cfg:thm-sound}(3).
 \end{theorem}
 % status: by hand, proof in the paper
 
-By (4)$\Leftrightarrow$(5), cut elimination keeps the series of these
-proofs; no appeal to it is needed. Over $\Kar(\Prog)$ the counterpart
+By (4)$\Leftrightarrow$(5), the series of every proof of ${!!\alpha}
+\vdash {!\alpha}$ in MELL, with cut, is the series of a cut-free proof; no
+appeal to cut elimination is needed. Over $\Kar(\Prog)$ the counterpart
 fails already one degree down: there one series is a uniform point of
 ${!!\alpha} \vdash \alpha$ for every lift and the series of no proof
 (Theorem~\ref{copying:thm-one-sequent}). The theorem is about the four
@@ -1937,6 +2222,588 @@ counts, which the count lift reads in \slack\ types and these kinds
 average.
 
 % ---------------------------------------------------------------------------
+\subsection{Recognition at a generic point}\label{cfg:generic}
+% ---------------------------------------------------------------------------
+
+Three theorems of this subsection say that two observations together
+accept exactly the series of the proofs of a fragment of intuitionistic
+MELL with units and implication: two interpretations without tests, in
+\slack\ types at every focus (Theorem~\ref{cfg:thm-atomic}); two foci,
+in \tgt\ types (Theorem~\ref{cfg:thm-monoid-foci}); and two predicates
+on points (Theorem~\ref{cfg:thm-unit-monoids}). Their proofs share four
+steps: an observation removes the plain terms of the series; the image
+of a generic input determines the series; the observations make the
+generic input a point; and a derivation with parameters, read at that
+point, becomes a proof. We prove the shared steps once
+(Theorem~\ref{cfg:thm-generic}), and then the three theorems.
+
+\paragraph{Units and implication.}
+Formulas are those of intuitionistic MELL with units, built from atoms
+and the unit $\unitp$ by $\tp$, $\multimap$ and ${!}$. As in
+Subsection~\ref{cfg:lifts}, each atom lies on an object $(\{\sy a\},
+e^{w_{\sy a}})$ and the unit on $(I, \emptyconf)$, the exponential is
+that of Corollary~\ref{cfg:cor-free-exponential}, and in \slack\ types
+$\unitp$ and $\tp$ are read as $\cunitp$ and $\ctp$
+(Definitions~\ref{cfg:def-types} and~\ref{cfg:def-lifts}). We write $\lb
+X \rb$ for the object of a formula $X$, with $\lb A \multimap B \rb =
+\lb A \rb^* \otimes \lb B \rb$; a sequent $\Gamma \vdash C$ stands for
+${\vdash} \Gamma^*, C$ (Definition~\ref{cfg:def-lifts}), a series from
+$\Gamma$ to $C$ is a morphism $\lb \Gamma \rb \to \lb C \rb$, and $A
+\multimap B$ stands for $A^* \ctm B$ in \slack\ types and for $A^* \tm
+B$ in the other two kinds. The right rule of the unit has the series
+$\emptyconf$, and its left rule keeps the series of its premise; the
+right rule of $\multimap$ keeps the series, up to the relabelling of the
+par rule, and its left rule takes the product of the series of its
+premises, as the right rule of $\tp$ does (Appendix~\ref{cfg:app-sound}).
+With these readings, Theorems~\ref{cfg:thm-sound}(1)
+and~\ref{cfg:thm-sound-closure}(1) hold for the proofs of intuitionistic
+MELL with units, with or without cut, by the proof of
+Lemma~\ref{cfg:lem-unit-proofs}(2) with the two rules of $\multimap$,
+which applies in each kind: each kind is $*$-autonomous
+(Proposition~\ref{cfg:prop-slack}(1),
+Lemma~\ref{cfg:lem-closure-kinds}(6)), each lift is a linear exponential
+comonad (Proposition~\ref{cfg:prop-rigid}(1)), and $\emptyconf$, the
+identity of $(I, \emptyconf)$, is a map from the unit, so a point of
+$\cunitp$ (Definition~\ref{cfg:def-types}) and a guaranteed point of
+$\unitp$ (Lemma~\ref{cfg:lem-closure-kinds}(3), as
+$\operatorname{Stab}(\foc)$ accepts $\emptyconf$).
+
+\paragraph{Copies.}
+For an object $A$ of $\Kar(\Cfg)$, ${!A}$ carries the cofree commutative
+comonoid of Theorem~\ref{copying:thm-lafont}(5), with $\weak$, $\dup$ and
+$\der$ as in Corollary~\ref{cfg:cor-free-exponential}. For a morphism $f$
+into $A$ out of a commutative comonoid, $f^\sharp$ is the morphism of
+comonoids into ${!A}$ with $\der \circ f^\sharp = f$, and $u^\sharp =
+u^!$ for a point $u$. As in Subsection~\ref{cfg:counts}, $\dup^{(n)}$ is
+the $n$-fold comultiplication of ${!A}$, $Q_n := Q^A_n = \der^{\otimes n}
+\circ \dup^{(n)}$ copies $n$ times and derelicts, $J_n := J^A_n$ merges
+$n$ copies (Lemma~\ref{cfg:lem-merging}), and $P_n$ is the average of the
+symmetries of $A^{\otimes n}$.
+
+\begin{corollary}[Copies under the comonoid maps]\label{cfg:cor-merging}
+For every object $A$ of $\Kar(\Cfg)$ and all $n \ge 0$, $\weak \circ J_n$
+is $\mathrm{id}_I$ for $n = 0$ and $\zs$ otherwise, and $\der \circ J_n$
+is $\mathrm{id}_A$ for $n = 1$ and $\zs$ otherwise; and for all $k \ge
+1$,
+\begin{leftdisplay}
+&\dup^{(k)} \circ J_n = \textstyle\sum_{a_1 + \dots + a_k = n} (J_{a_1}
+  \otimes \dots \otimes J_{a_k}) \circ P_n,
+\end{leftdisplay}
+so that $\dup \circ J_n = \sum_{a + b = n} (J_a \otimes J_b) \circ P_n$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+As $Q_0 = \weak$, $Q_1 = \der$, $P_0 = \mathrm{id}_I$ and $P_1 =
+\mathrm{id}_A$, the first two claims are those of
+Lemma~\ref{cfg:lem-merging} on $Q_0 \circ J_n$ and $Q_1 \circ J_n$. For
+the display, insert $\mathrm{id} = \sum_a J_a \circ Q_a$ on each of the
+$k$ factors: $(Q_{a_1} \otimes \dots \otimes Q_{a_k}) \circ \dup^{(k)} =
+Q_{a_1 + \dots + a_k}$ by Lemma~\ref{cfg:lem-formula-trees}(3), and $Q_m
+\circ J_n$ is $P_n$ for $m = n$ and $\zs$ otherwise. For $k = 2$,
+$\dup^{(2)} = \dup$.
+\end{proof}
+
+\paragraph{Expansions and clean series.}
+An \emph{expansion} $T$ of a formula $A$ is an interface $L_T$ with
+morphisms $i_T \colon L_T \to \lb A \rb$ and $p_T \colon \lb A \rb \to
+L_T$ of $\Kar(\Cfg)$: at an atom or the unit, the identity; at $A \tp B$,
+pairs $(T, S)$, with $i_T \otimes i_S$ and $p_T \otimes p_S$; at $A
+\multimap B$, pairs $(T, S)$, with $p_T^* \otimes i_S$ and $i_T^* \otimes
+p_S$; at ${!A}$, the finite lists $(T_1, \dots, T_n)$, $n \ge 0$, with
+$J_n \circ \bigotimes_\ell i_{T_\ell}$ and $\bigotimes_\ell p_{T_\ell}
+\circ Q_n$. By Lemma~\ref{cfg:lem-merging}, by induction on the formula,
+\begin{leftdisplay}
+&\textstyle\sum_T i_T \circ p_T = \mathrm{id}_{\lb A \rb},
+\end{leftdisplay}
+and for expansions $S$ and $T$ of one formula, $p_S \circ i_T$ is $\zs$
+or a sum of permutations of ports with weights in $(0, \infty)$, among
+them the identity when $S = T$. On formulas without $\multimap$ the
+expansions are the trees of Subsection~\ref{cfg:all-lifts}, with $i_T =
+J_T$ and $p_T = Q_T$, and these two facts follow from
+Lemma~\ref{cfg:lem-formula-trees}(1) and~(2). For a series $h$ from
+$\Gamma = A_1, \dots, A_n$ to $B$, expansions $S$ of $B$ and $T =
+(T_k)_k$ of the $A_k$, the \emph{component} $h_{S;T} := p_S \circ h
+\circ \bigotimes_k i_{T_k}$ is a series between interfaces, and $h =
+\sum_{S, T} i_S \circ h_{S;T} \circ \bigotimes_k p_{T_k}$. A series is
+\emph{clean} when none of its configurations has a plain term. The $i_T$
+and $p_T$ have none, and a composite in $\Cfg$ keeps every plain term of
+the configurations it composes, under the unifier, and adds none; so $h$
+is clean exactly when all its components are.
+
+\paragraph{Generic points.}
+Fix countably many \emph{names} $j$, each with a formula $A_j$, and
+disjoint infinite sets of ground terms, the \emph{alphabets}; each name
+belongs to one alphabet, which has infinitely many names of every formula
+and codes tuples injectively by pairs and $\nil$. For a name $j$, an
+expansion $T$ of $A_j$, a family $m$ of numbers on the ports of $L_T$
+and an index $r \in \mathbb{N}$, the \emph{probe} $a_{j, T, m, r}$ is the
+configuration on $L_T$, of weight $1$, that has the ground plain term
+$c_{j, T, m, r}$, its \emph{marker}, and, for each port $\sy b$ and each
+$\ell$ with $1 \le \ell \le m_{\sy b}$, a literal on $\sy b$, with the
+sign of $\sy b$, whose argument is a variable $y_{\sy b, \ell}$ that
+occurs in no other literal, together with the plain term $(c_{j, T, m, r,
+\sy b, \ell}, y_{\sy b, \ell})$, its \emph{tag pair}. The \emph{generic
+point} of $j$ is $s_j := \sum_{T, m, r} i_T \circ a_{j, T, m, r}$, and
+$s_j^\sharp$ is its promotion, on the object of ${!A_j}$. A plain term is
+\emph{owned} by $j$ if it is a marker $c_{j, \dots}$ or a pair $(c_{j,
+\dots}, t)$ for some term $t$, such as a tag pair or one of its instances,
+and a series is \emph{owned} by a set of names when each of its plain
+terms is owned by a name in the set. The constants $c_{j, T, m, r}$ of
+the markers and $c_{j, T, m, r, \sy b, \ell}$ of the tag pairs are
+pairwise distinct and used for nothing else; so no instance of a tag pair
+is a marker, every plain term is owned by at most one name, and the terms
+owned by the names of a set form a set closed under substituting terms
+for variables. A \emph{generic input} of
+$\Gamma = A_1, \dots, A_n$ chooses pairwise distinct names $j_1, \dots,
+j_n$, its \emph{names}, and is $G := \bigotimes_k g_k$, where either
+$A_{j_k} = A_k$ and $g_k = s_{j_k}$, the slot $k$ being \emph{linear}, or
+$A_k = {!A_{j_k}}$ and $g_k = s_{j_k}^\sharp$, the slot being
+\emph{reusable}.
+
+\paragraph{Derivations with parameters.}
+A \emph{derivation with parameters} is a derivation of intuitionistic
+MELL with units that may also use the \emph{parameter rule}: from
+$\Delta, A_j \vdash C$ infer $\Delta \vdash C$, for a name $j$. Its
+series $\mathrm{ser}(d)$ is defined rule by rule as for proofs, the
+parameter rule composing with $s_j$ at $A_j$. A proof is a derivation
+without parameter rules, and the \emph{names} of a derivation $d$ are the
+names of its parameter rules.
+
+\begin{lemma}[Plain terms survive]\label{cfg:lem-survive}
+Let $h$ be a series from $\Gamma$ to $B$ and $\mathcal T$ a set of terms
+closed under substituting terms for variables. Let $x = \sum_T i_T \circ
+\tilde x_T$, a series on $\Gamma$, be such that each $\tilde x_T$ has, for
+every family $m$ of numbers on the ports of $L_T$, a configuration of
+positive weight with $m_{\sy b}$ literals on each port $\sy b$, whose
+arguments are variables, each in no other literal. Let either $t$ range
+over the $p_S$, for all expansions $S$ of $B$, or $t = \sum_S \tilde t_S
+\circ p_S$ be one series to $I$ with each $\tilde t_S$ of the same form on
+the dual of $L_S$. If every plain term of a configuration of positive
+weight of $t \circ h \circ x$ lies in $\mathcal T$, then so does every
+plain term of $h$. Every generic input has the form of $x$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+A configuration of a component of $h$, composed with configurations of
+$x$, and of $t$ for a test, that have its numbers of literals on each
+port, keeps its plain terms with positive weight; the proof is in
+Appendix~\ref{cfg:app-survive}.
+
+\begin{corollary}[Two ways to remove plain terms]\label{cfg:cor-clean}
+Let $h$ be a series from $\Gamma$ to $B$.
+\begin{enumerate}
+\item If the hypothesis of Lemma~\ref{cfg:lem-survive} holds for $x$, $t$
+  and $\mathcal T$, and also for $x'$, $t'$ of the same form and $\mathcal
+  T'$, where $\mathcal T$ and $\mathcal T'$ have no common term, then $h$
+  is clean.
+\item If $x$ is as in Lemma~\ref{cfg:lem-survive}, $t$ is a single series
+  to $I$ of the form there, and no configuration of positive weight of $t
+  \circ h \circ x$ has a plain term, for instance when $t \circ h \circ x$
+  is a multiple of $\emptyconf$, then $h$ is clean.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) Every plain term of $h$ lies in both sets. (2) Take $\mathcal T =
+\emptyset$.
+\end{proof}
+
+\begin{lemma}[Support and runs]\label{cfg:lem-runs}
+Let $d$ be a cut-free derivation with parameters.
+\begin{enumerate}
+\item Every plain term of $\mathrm{ser}(d)$ is owned by the name of a
+  parameter rule of $d$. So the series of a cut-free proof is clean.
+\item Some component of $\mathrm{ser}(d)$ has a configuration of positive
+  weight, without literals, whose plain terms are one marker for each
+  parameter rule of $d$.
+\item For each promotion $\rho$ of $d$, some component of
+  $\mathrm{ser}(d)$ has a configuration of positive weight, without
+  literals, whose plain terms are one marker for each parameter rule of
+  $d$ outside the premise of $\rho$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Item~(1) holds as every rule composes the components of its premises with
+maps without plain terms. For~(2) and~(3) the proof follows one
+configuration without literals from the axioms to the conclusion,
+choosing an expansion at each formula; each parameter rule takes a probe
+without literals, which adds one marker (Appendix~\ref{cfg:app-runs}).
+
+\begin{lemma}[Decoding at a generic input]\label{cfg:lem-decode}
+Let $G$ be a generic input of $\Gamma$ with names $j_1, \dots, j_n$, and
+let $h$ and $h'$ be series from $\Gamma$ to $B$ none of whose plain terms
+is owned by some $j_k$. If $p_S \circ h \circ G = p_S \circ h' \circ G$
+for every expansion $S$ of $B$, then $h = h'$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Deleting the markers of the probes and turning their tag pairs back into
+literals returns each configuration of each component of $h$, with a
+positive integer factor (Appendix~\ref{cfg:app-decode}).
+
+\begin{lemma}[Cut elimination with parameters]\label{cfg:lem-cut}
+Every derivation with parameters of $\Delta \vdash C$ has a cut-free one
+with the same series, whose names are among those of the first;
+parameter rules may be copied or erased.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof takes its cases from Bierman's cut elimination for
+intuitionistic linear logic \cite[Lemma~1, pp.~11--22]{Bierman1994},
+with cuts of several copies of a formula, but eliminates topmost cuts
+first, by induction on the cut formula and then on the sum of the depths
+of the two premises, in place of his induction on the cut rank
+\cite[Lemma~2 and Theorem~1, p.~22]{Bierman1994}; a cut is moved into a
+promotion on its right only when its left premise ends with a promotion.
+A parameter rule acts on a hypothesis that is never a cut formula, so it
+only moves below cuts: it is copied with the premise that holds it, at a
+contraction or at the other copies of a multiple cut, erased with it at a
+weakening, and never created. Each step is an equation that holds in
+every Lafont category, with any morphisms in place of the $s_j$
+(Appendix~\ref{cfg:app-cut}).
+
+\begin{lemma}[Exposing a name]\label{cfg:lem-expose}
+Let $d$ be a cut-free derivation of $\Delta \vdash C$ with parameters,
+and $j$ a name.
+\begin{enumerate}
+\item If $d$ has exactly one parameter rule of name $j$, outside the
+  premise of every promotion, then omitting it, and keeping $A_j$ as a
+  hypothesis of every sequent below it, gives a cut-free derivation $d'$
+  of $\Delta, A_j \vdash C$ with $\mathrm{ser}(d') \circ (\mathrm{id}
+  \otimes s_j) = \mathrm{ser}(d)$.
+\item Replacing each parameter rule of name $j$ by a dereliction of a new
+  hypothesis ${!A_j}$, contracting these hypotheses, or weakening one if
+  there is none, gives a cut-free derivation $d'$ of $\Delta, {!A_j}
+  \vdash C$ with $\mathrm{ser}(d') \circ (\mathrm{id} \otimes
+  s_j^\sharp) = \mathrm{ser}(d)$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Every rule acts on its side hypotheses by tensoring with the identity,
+and $s_j^\sharp$ is a morphism of comonoids; the proof is in
+Appendix~\ref{cfg:app-expose}.
+
+\begin{theorem}[Recognition at a generic point]\label{cfg:thm-generic}
+Let $h$ be a series from $\Gamma = A_1, \dots, A_n$ to $B$, $N_0$ a set of
+names, and $G$ a generic input of $\Gamma$ whose names are not in $N_0$.
+Suppose that every plain term of $h$ is owned by a name in $N_0$, and that
+$h \circ G = \mathrm{ser}(d)$ for a derivation $d$ of ${} \vdash B$ with
+parameters. Then $h = \mathrm{ser}(w)$ for a cut-free derivation $w$ of
+$\Gamma \vdash B$ whose names are in $N_0$. In particular, if $h$ is
+clean and $h \circ G$ is the series of a derivation of ${} \vdash B$
+with parameters, then $h$ is the series of a cut-free proof of $\Gamma
+\vdash B$. Conversely, the series $h$ of a proof is clean, and $h \circ
+G$ is the series of a derivation with parameters.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The proof is in Appendix~\ref{cfg:app-generic}. It takes $d$ cut-free
+(Lemma~\ref{cfg:lem-cut}). The markers of $h \circ G$ then show that the
+names of $d$ are in $N_0$ or are names of $G$, that $d$ has one parameter
+rule of each linear name of $G$, and that this rule lies outside every
+promotion (Lemma~\ref{cfg:lem-runs}(2) and~(3)). Exposing the names of
+$G$ (Lemma~\ref{cfg:lem-expose}) gives $w$ with $\mathrm{ser}(w) \circ G
+= h \circ G$, and decoding gives $h = \mathrm{ser}(w)$
+(Lemma~\ref{cfg:lem-decode}). Decoding is where the hypothesis on the
+plain terms of $h$ is used: none of them may be owned by a name of $G$.
+
+\begin{corollary}[Reading at fresh names]\label{cfg:cor-fresh}
+Let $h$ be a series from $\Gamma$ to $B$, and $N$ a finite set of names
+such that, for some generic input $G_1$ of $\Gamma$, every plain term of
+every $p_S \circ h \circ G_1$ is owned by a name in $N$. If $h \circ G =
+\mathrm{ser}(d)$ for a derivation $d$ of ${} \vdash B$ with parameters
+and a generic input $G$ of $\Gamma$ whose names are not in $N$, then $h =
+\mathrm{ser}(w)$ for a cut-free derivation $w$ of $\Gamma \vdash B$ whose
+names are in $N$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{cfg:lem-survive}, with $x = G_1$, $t$ ranging over the
+$p_S$ and $\mathcal T$ the terms owned by names in $N$, every plain term
+of $h$ is owned by a name in $N$. Apply
+Theorem~\ref{cfg:thm-generic} with $N_0 = N$.
+\end{proof}
+
+\paragraph{Operations with atomic results.}
+Consider the formulas
+\begin{leftdisplay}
+P &::= \alpha \mid \unitp \mid P \tp P \mid {!P}, \qquad
+O ::= \alpha \mid P \multimap \alpha, \qquad H ::= O \mid {!O},\\
+Y &::= \alpha \mid \unitp \mid Y \tp Y \mid {!Y} \mid H \multimap Y,
+\end{leftdisplay}
+and let names have formulas $O$. The \emph{expressions} of an alphabet
+$a$ are: a name $j$ in $a$ with $A_j = \alpha$, of formula $\alpha$;
+$f(e)$, of formula $\alpha$, for a name $f$ in $a$ with $A_f = P
+\multimap \alpha$ and an expression $e$ of $P$; $()$, of formula
+$\unitp$; $(e, e')$, of formula $P \tp P'$, for expressions $e$ of $P$
+and $e'$ of $P'$; and ${!e}$, of formula ${!P}$, for an expression $e$ of
+$P$. Their values are $s_j$, $s_f \circ \mathrm{val}(e)$, reading $s_f$
+as a morphism $\lb P \rb \to \lb \alpha \rb$, $\emptyconf$,
+$\mathrm{val}(e) \otimes \mathrm{val}(e')$ and $\mathrm{val}(e)^\sharp$.
+Fix a focus and a lift to \slack\ types. The \emph{term interpretation}
+of $a$ interprets each atom $\alpha$ by the \slack\ type on its object
+whose points are the values of the expressions of $\alpha$ and which has
+no tests.
+
+\begin{lemma}[Points of a term interpretation]\label{cfg:lem-term-points}
+In the term interpretation of $a$:
+\begin{enumerate}
+\item the points of a formula $P$ are the values of its expressions;
+\item for every name $j$ in $a$, $s_j$ is a point of $A_j$ and
+  $s_j^\sharp$ one of ${!A_j}$; so every generic input of a list of
+  formulas $H$ with names in $a$ is a point;
+\item no point of a formula $Y$ is $\zs$;
+\item every point of a formula $Y$ is owned by finitely many names in
+  $a$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof, by induction on the formulas, is in
+Appendix~\ref{cfg:app-term-points}.
+
+\begin{lemma}[Points are derivations]\label{cfg:lem-term-define}
+In the term interpretation of $a$, let $N$ be a finite set of names and
+$u$ a point of a formula $Y$ owned by names in $N$. Then $u =
+\mathrm{ser}(d)$ for a cut-free derivation $d$ of ${} \vdash Y$ with
+names in $N$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The proof reads expressions as derivations, and at an implication $H
+\multimap Y'$ applies Theorem~\ref{cfg:thm-generic} at a name of $a$
+outside $N$ (Appendix~\ref{cfg:app-term-define}).
+
+\begin{theorem}[Operations with atomic results]\label{cfg:thm-atomic}
+At every focus, the empty focus and $\eqto{\zs}$ included, and for every
+lift to \slack\ types, a series from a list $\Gamma$ of formulas $H$ to a
+formula $Y$ is uniform exactly when it is the series of a proof of
+$\Gamma \vdash Y$. The term interpretations of two alphabets suffice.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Proofs are uniform by soundness. Conversely, a map in the term
+interpretations of two alphabets is owned by names of each, by
+Lemmas~\ref{cfg:lem-term-points} and~\ref{cfg:lem-survive}, so it is
+clean, and Lemma~\ref{cfg:lem-term-define} and
+Theorem~\ref{cfg:thm-generic} make it the series of a proof
+(Appendix~\ref{cfg:app-atomic}).
+
+\begin{corollary}[Definability]\label{cfg:cor-term-define}
+In the term interpretation of $a$, the points of a formula $Y$ are the
+series of derivations of ${} \vdash Y$ with names in $a$, and cut-free
+derivations suffice.
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Points are such series by Lemmas~\ref{cfg:lem-term-points}(4)
+and~\ref{cfg:lem-term-define}. Conversely, take a cut-free derivation
+(Lemma~\ref{cfg:lem-cut}) and expose its names by
+Lemma~\ref{cfg:lem-expose}(2): its series is $\mathrm{ser}(\pi) \circ
+\bigotimes_j s_j^\sharp$ for a proof $\pi$ of $({!A_j})_j \vdash Y$, which
+is a map by soundness (Theorem~\ref{cfg:thm-sound}(1), with the unit and
+implication read as above), and the $s_j^\sharp$ are points
+(Lemma~\ref{cfg:lem-term-points}(2)).
+\end{proof}
+
+\paragraph{Definable foci.}
+Consider the formulas
+\begin{leftdisplay}
+B ::= \unitp \mid \alpha \mid B \tp B \mid {!B}, \qquad
+H ::= \unitp \mid \alpha \mid H \tp H \mid {!H} \mid B \multimap B,
+\end{leftdisplay}
+so that every $B$ is an $H$, and let names have formulas $H$. For an
+alphabet $c$ and a formula $A$, let $S^c_A$ be the set of series of
+derivations of ${} \vdash A$ with names in $c$, and $M_c :=
+S^c_{\unitp}$. The \emph{interpretation} $c$ takes the \tgt\ types at the
+focus $M_c$, with the polar lift (Proposition~\ref{cfg:prop-rigid}(3)),
+whose points at ${!A}$ are the closure of the $u^\sharp$ for points $u$
+of $A$, and interprets each atom $\alpha$ by the \tgt\ type whose points
+are the closure of $S^c_\alpha$. For a point $v$ of $B$ and a name $k$
+with $A_k = B \multimap C$, write $s_k(v) := \mathrm{ev}_B \circ (v
+\otimes s_k)$, where $\mathrm{ev}_B \colon \lb B \rb \otimes \lb B
+\multimap C \rb \to \lb C \rb$ is the evaluation.
+
+\begin{lemma}[Removing a continuation]\label{cfg:lem-continuation}
+Let $w$ be a cut-free derivation with parameters of $\Delta, B \multimap
+\unitp \vdash C$, where $\Delta$ is a list of formulas $H$, and $B$ and
+$C$ are formulas of the form $B$. Then there is a derivation $w'$ of $\Delta \vdash B \tp
+C$ with the names of $w$ such that, up to symmetries,
+\begin{leftdisplay}
+\mathrm{ser}(w) = (\mathrm{ev}_B \otimes \mathrm{id}_C) \circ
+(\mathrm{ser}(w') \otimes \mathrm{id}_{B \multimap \unitp}).
+\end{leftdisplay}
+\end{lemma}
+% status: by hand, proof in the paper
+
+The hypothesis $B \multimap \unitp$ is introduced by a left implication,
+and no promotion lies below it; moving that rule down to the conclusion
+gives $w'$ (Appendix~\ref{cfg:app-continuation}).
+
+\begin{lemma}[Readings at the foci]\label{cfg:lem-foci}
+In the interpretation $c$:
+\begin{enumerate}
+\item $M_c$ is closed under products and contains $\emptyconf$, so it is
+  the set of points and the set of tests of $\unitp$; and each member of
+  $S^c_A$ is owned by finitely many names in $c$;
+\item if a series $t$ from a list $\Gamma$ of formulas $H$ to $I$, with each slot fixed as linear or reusable, sends every generic
+  input of $\Gamma$ with names in $c$ and these slots into $M_c$, then $t
+  = \mathrm{ser}(w)$ for a cut-free derivation $w$ of $\Gamma \vdash
+  \unitp$ with names in $c$;
+\item every point of a formula $B$ is in $S^c_B$;
+\item for every name $j$ in $c$, $s_j$ is a point of $A_j$; and every
+  test of a formula $B$ is the series of a derivation of $B \vdash
+  \unitp$ with names in $c$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Item~(2) is Corollary~\ref{cfg:cor-fresh} at fresh names of $c$, and
+items~(3) and~(4) follow by induction on the formulas, (3) through
+Lemma~\ref{cfg:lem-continuation} (Appendix~\ref{cfg:app-foci}).
+
+\begin{theorem}[Two monoid foci]\label{cfg:thm-monoid-foci}
+Let $\Gamma$ be a list of formulas $H$, and $B$ a formula of the form $B$.
+\begin{enumerate}
+\item The maps from $\Gamma$ to $B$ in the interpretation $c$ are the
+  series of derivations of $\Gamma \vdash B$ with names in $c$.
+\item The maps in both interpretations $0$ and $1$ are the series of
+  proofs of $\Gamma \vdash B$; so are the maps to $H'_1 \multimap \dots
+  \multimap H'_l \multimap B$, for formulas $H'_1, \dots, H'_l$ of the
+  form $H$, by currying, which does not change series.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+For~(1), a map $h$ is read through a continuation: $\mathrm{ev}_B \circ
+(h \otimes \mathrm{id})$, from $\Gamma, B \multimap \unitp$ to $I$,
+sends the generic inputs with names in $c$ into $M_c$, so
+Lemmas~\ref{cfg:lem-foci}(2) and~\ref{cfg:lem-continuation} give a
+derivation of which $h$ is the series; for~(2), the two alphabets make
+$h$ clean (Appendix~\ref{cfg:app-monoid-foci}).
+
+\paragraph{Unit monoids.}
+For a set $M$ of scalars containing $\emptyconf$ and closed under
+products, the predicate $G_M$ gives each formula a set of points:
+$G_M(\unitp) = M$; $G_M(A \tp B)$, the $u \otimes v$ with $u \in G_M(A)$
+and $v \in G_M(B)$; $G_M(A \multimap B)$, the morphisms $f$ with $f \circ
+G_M(A) \subseteq G_M(B)$; and $G_M({!A})$, the $m \cdot u^\sharp$ with
+$m \in M$ and $u \in G_M(A)$. For each atom $\alpha$, fix any set
+$G_M(\alpha)$ of series from $I$ to the object of $\alpha$ that is
+stable under multiplication by $M$; the formulas of
+Theorem~\ref{cfg:thm-unit-monoids} have no atoms, so nothing there
+depends on this choice, but proofs may cut on formulas with atoms. A
+series from $\Gamma$ to $Y$ \emph{preserves} $G_M$ when it sends the
+products of members of the $G_M(A_k)$ into $G_M(Y)$. The series of every
+proof preserves $G_M$, by induction on the rules: each $G_M(A)$ is stable
+under multiplication by $M$, scalars commute with all morphisms, and
+$\weak \circ u^\sharp = \emptyconf$, $\dup \circ u^\sharp = u^\sharp
+\otimes u^\sharp$, $\der \circ u^\sharp = u$ and $f^\sharp \circ
+\bigotimes_i m_i u_i^\sharp = (\prod_i m_i) \cdot (f \circ \bigotimes_i
+u_i^\sharp)^\sharp$.
+
+\begin{theorem}[Two unit monoids]\label{cfg:thm-unit-monoids}
+Consider the formulas
+\begin{leftdisplay}
+B ::= \unitp \mid B \tp B \mid {!B}, \qquad
+H ::= B \multimap \unitp \mid {!(B \multimap \unitp)},
+\end{leftdisplay}
+let names have formulas $B \multimap \unitp$, and let $M_c$ be the set of
+series of derivations of ${} \vdash \unitp$ with names in the alphabet
+$c$. A series from a list $\Gamma$ of formulas $H$ to a formula $B$ is the
+series of a proof exactly when it preserves $G_{M_0}$ and $G_{M_1}$; so
+is one to $H'_1 \multimap \dots \multimap H'_l \multimap B$, for formulas
+$H'_1, \dots, H'_l$ of the form $H$.
+\end{theorem}
+% status: by hand, proof in the paper
+
+The generic inputs with names in $c$ lie in the predicates $G_{M_c}$,
+and a series that preserves them sends these inputs to series of
+derivations with names in $c$; so a series that preserves both
+predicates is clean, and Theorem~\ref{cfg:thm-generic} applies
+(Appendix~\ref{cfg:app-unit-monoids}).
+
+\begin{remark}[What the observations supply]\label{cfg:rem-supply}
+To apply Theorem~\ref{cfg:thm-generic} to a series $h$ that is typed in
+some interpretations, these must supply two things, as in the three
+theorems above (Table~\ref{cfg:tab-generic}).
+\begin{enumerate}
+\item \emph{Cleanliness}, by Corollary~\ref{cfg:cor-clean}: either two
+  interpretations whose points and accepted scalars have only plain terms
+  owned by names of two disjoint alphabets, or one interpretation with a
+  point and a test without plain terms, of every expansion and every
+  number of literals, at a focus all of whose members are multiples of
+  $\emptyconf$.
+\item \emph{Definability}: the generic input must be a point, and the
+  points, or the accepted scalars read by a test, must be series of
+  derivations with parameters. This asks the points to contain the
+  generic points and to be closed under the rules that the derivations
+  use.
+\end{enumerate}
+In the \intv\ and \tgt\ kinds no single focus suffices
+(Theorem~\ref{cfg:thm-closure-kinds}): if $\operatorname{Stab}(\foc)$
+accepts a scalar $c \ne \emptyconf$, then $c \cdot \mathrm{id}$ is a
+uniform point that is no proof, which another observation must remove, by
+cleanliness when $c$ has plain terms and by its own stabiliser when $c$
+is a multiple of $\emptyconf$; if $\operatorname{Stab}(\foc) =
+\eqto{\emptyconf}$, some convex mixture of proofs is uniform for every
+lift, such as $\frac12 \der^{(2)} \cdot (\weak + w)$ on ${!!\alpha}
+\vdash \alpha$, with $\der^{(2)}$ and $w$ as before
+Remark~\ref{cfg:rem-count-sharp} (Theorem~\ref{cfg:thm-closure-kinds}(2)
+and the proof of its part~(3)), or, with the units, $\frac12(\weak +
+\der)$ on ${!\unitp} \vdash \unitp$, as $\weak$ and $\der$ are maps into
+$\unitp$, whose only point is then $\emptyconf$, and as it is clean it
+must be removed by an observation that is not convex. In the \slack\
+kind, on the operations with atomic results
+(Theorem~\ref{cfg:thm-atomic}), interpretations without tests supply
+both; their points are not closed under convex combinations.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\toprule
+Theorem & Cleanliness & Definability \\
+\midrule
+operations with atomic results (\slack, every focus;
+  Theorem~\ref{cfg:thm-atomic}) & two interpretations without tests, one
+  for each alphabet, Corollary~\ref{cfg:cor-clean}(1) & the points of an
+  atom are the values of expressions; implications of the conclusion by
+  Theorem~\ref{cfg:thm-generic} with $N_0 \ne \emptyset$ \\
+two monoid foci (\tgt, polar lift, positive arguments;
+  Theorem~\ref{cfg:thm-monoid-foci}) & the two alphabets,
+  Lemmas~\ref{cfg:lem-cut} and~\ref{cfg:lem-runs}(1) & each $M_c$ is the set of series of
+  derivations of ${} \vdash \unitp$ with parameters of alphabet $c$; a
+  generic point of $B \multimap \unitp$ reads the conclusion, and a
+  continuation is then removed (Lemma~\ref{cfg:lem-continuation}) \\
+two unit monoids (predicates $G_{M_0}$, $G_{M_1}$ on points; not \slack\
+  types, as the unit has the points $M_c$;
+  Theorem~\ref{cfg:thm-unit-monoids}) & the alphabets of $M_0$ and $M_1$,
+  Corollary~\ref{cfg:cor-clean}(1) & $M_c$ is the set of series of
+  derivations of ${} \vdash \unitp$ with parameters of alphabet $c$, and
+  the points of positive formulas are such series \\
+\bottomrule
+\end{tabular}
+\caption{Theorems that are instances of
+Theorem~\ref{cfg:thm-generic}.}\label{cfg:tab-generic}
+\end{table}
+
+\begin{remark}[Intrinsic observations]\label{cfg:rem-intrinsic}
+The two-lift theorem (Theorem~\ref{cfg:thm-two-lifts}) is not an
+instance of Theorem~\ref{cfg:thm-generic}: neither of its lifts refers to
+a derivation, and its proof rebuilds a cut-free proof from a response
+function with property~(P) (Lemma~\ref{cfg:lem-reconstruction}).
+\end{remark}
+% status: by hand, proof in the paper
+
+% ---------------------------------------------------------------------------
 \subsection{The additives}\label{cfg:additives}
 % ---------------------------------------------------------------------------
 
@@ -2114,6 +2981,466 @@ is soft on the dinatural level \cite[p.~71]{SchalkSteele2015}. Whether
 (Section~\ref{sec:open}).
 
 % ---------------------------------------------------------------------------
+\subsection{Which proofs have equal series}\label{cfg:equal-series}
+% ---------------------------------------------------------------------------
+
+Two cut-free proofs of intuitionistic MELL with units have equal series
+exactly when they have the same proof structure in the sense of de
+Carvalho \cite{DeCarvalho2018}, and, equivalently, when the relational
+model identifies them, with infinite sets for the atoms
+(Theorem~\ref{cfg:thm-equal-series}). Two observations then determine
+infinitely many weights: two configurations of positive weight, suitably
+chosen, determine the series of a proof, with all its weights, among the
+series of the proofs of its sequent
+(Corollary~\ref{cfg:cor-two-configurations}), and one configuration does
+not suffice (Remark~\ref{cfg:rem-one-configuration}). The relational half
+of the theorem is de Carvalho's: on cut-free structures without jumps,
+the relational model with infinite sets and Taylor expansion are
+injective \cite[Thm.~4.36 and Cor.~3.51]{DeCarvalho2018}. The series lie
+between the two: a structure fixes the series of its proofs
+(Lemma~\ref{cfg:lem-structure-series}), and the series of a proof fixes
+its relation (Lemma~\ref{cfg:lem-series-relation}), configuration by
+configuration (Lemma~\ref{cfg:lem-relational-points}). The first two
+steps are instances of known facts: the interpretation of a proof depends
+only on its proof net \cite{Girard1987,Ehrhard2018}, and the supports of
+interpretations with nonnegative weights are relational interpretations
+\cite{Ehrhard2023}. What is new is their form for $\Kar(\Cfg)$, and the
+reading of a single configuration as a point.
+
+\paragraph{Proofs and relations.}
+The formulas, rules and series of intuitionistic MELL with units are
+those of Subsection~\ref{cfg:generic} (\emph{Units and implication}),
+now with named hypotheses: a sequent $x_1 : A_1, \dots, x_k : A_k \vdash
+C$ stands for ${\vdash} A_1^*, \dots, A_k^*, C$, with the names $x_1,
+\dots, x_k$ and $z$ on these formulas, and the series $\lb \pi \rb$ of a
+proof $\pi$ is a morphism $\lb A_1 \rb \otimes \dots \otimes \lb A_k \rb
+\to \lb C \rb$ of $\Kar(\Cfg)$. In the relational model, for a family
+$\mathcal V$ of sets $V_\alpha$, one for each atom, $\alpha$ denotes
+$V_\alpha$, $\unitp$ a set with one point $\ast$, $\tp$ and ${\multimap}$
+the product of sets, and ${!}$ the finite multisets. A proof $\pi$ of the
+sequent above has a \emph{relation} $\lb \pi \rb_{\mathcal V}$, a set of
+tuples $(a_1, \dots, a_k, c)$ of points of the interpretations of $A_1,
+\dots, A_k$ and $C$, defined rule by rule: an axiom gives the pairs $(a,
+a)$; the right rule of $\tp$ and the left rule of ${\multimap}$ pair
+points of their premises, and the left rule of $\tp$ and the right rule
+of ${\multimap}$ regroup them; the right rule of the unit gives $\ast$,
+and its left rule inserts $\ast$; dereliction, weakening and contraction
+turn the point $a$ of a hypothesis into $[a]$, add the empty multiset,
+and add two multisets; cut composes relations; and promotion of a
+relation $f$ gives the tuples $(m^1_1 + \dots + m^n_1, \dots, m^1_k +
+\dots + m^n_k, [b_1, \dots, b_n])$, $n \ge 0$, for tuples $(m^j_1, \dots,
+m^j_k, b_j)$ of $f$. We write $\lb \pi \rb_{\mathbb N}$ when every
+$V_\alpha$ is $\mathbb N$.
+
+\begin{definition}[Proof structures]\label{cfg:def-structures}
+Let $\pi$ be a cut-free proof with atomic axioms of $x_1 : A_1, \dots,
+x_k : A_k \vdash C$. Its \emph{structure} $\mathcal N(\pi)$ is the typed
+proof structure of de Carvalho \cite[Defs.~1.7 and~1.10]{DeCarvalho2018}
+with the conclusions $A_1^*, \dots, A_k^*, C$, named $x_1, \dots, x_k$
+and $z$, built along $\pi$:
+\begin{itemize}
+\item an axiom is an axiom link; the right rule of the unit is a
+  $\unitp$-cell, and its left rule a $\unitm$-cell, with no jump; and
+  exchange changes nothing, as the conclusions are named;
+\item the right rule of $\tp$ and the left rule of ${\multimap}$ are
+  $\tp$-cells, the latter on $A$ from its first premise and $B^*$ from
+  its second; the left rule of $\tp$ and the right rule of ${\multimap}$
+  are $\tm$-cells;
+\item weakening is a ${?}$-cell without premises, and dereliction a new
+  ${?}$-cell with one premise; contraction merges two ${?}$-cells into
+  one with the premises of both;
+\item promotion of a proof $\pi_0$ of ${!B_1}, \dots, {!B_n} \vdash D$
+  is a box around $\mathcal N(\pi_0)$ without the ${?}$-cells of its
+  hypotheses, with a ${!}$-cell on $D$ as its main door; the premises of
+  each removed ${?}$-cell, at whatever depth, cross the border to one new
+  ${?}$-cell outside: in de Carvalho's structures the premises of a
+  ${?}$-cell may lie inside boxes, and boxes have no auxiliary doors.
+\end{itemize}
+Two structures are \emph{equivalent}, $R \equiv R'$, when they are
+isomorphic with the names of the conclusions fixed
+\cite[Def.~1.12]{DeCarvalho2018}. The \emph{Taylor expansion}
+$\mathrm{Tay}(R)$ of a structure is a set of simple differential nets
+\cite[Def.~2.7]{DeCarvalho2018}.
+\end{definition}
+
+\begin{theorem}[Equal series, equal structures]\label{cfg:thm-equal-series}
+Let $\pi$ and $\pi'$ be cut-free proofs with atomic axioms of one sequent
+of intuitionistic MELL with units. The following are equivalent:
+\begin{enumerate}
+\item[(a)] $\lb \pi \rb = \lb \pi' \rb$;
+\item[(b)] $\mathcal N(\pi) \equiv \mathcal N(\pi')$;
+\item[(c)] $\mathrm{Tay}(\mathcal N(\pi)) \equiv \mathrm{Tay}(\mathcal
+  N(\pi'))$, that is, the two Taylor expansions agree up to isomorphisms
+  that fix the names of the conclusions.
+\end{enumerate}
+They imply $\lb \pi \rb_{\mathcal V} = \lb \pi' \rb_{\mathcal V}$ for
+every family $\mathcal V$ of sets, and $\lb \pi \rb_{\mathcal V} = \lb
+\pi' \rb_{\mathcal V}$ for one family $\mathcal V$ of infinite sets
+implies them.
+\end{theorem}
+% status: by hand, proof in the paper
+
+Expanding the axioms of a cut-free proof into atomic ones keeps its
+series and its relations: the identity of $\lb A \tp B \rb$ is the
+tensor of two identities, that of $\lb A \multimap B \rb$ their product
+renamed, that of $(I, \emptyconf)$ is $\emptyconf$, and $\der^\sharp =
+\mathrm{id}$ by the uniqueness of lifts, and likewise for relations; so
+the theorem compares all cut-free proofs through their forms with atomic
+axioms.
+Lemma~\ref{cfg:lem-structure-series} gives (b)$\Rightarrow$(a), and
+Lemma~\ref{cfg:lem-series-relation} gives equal relations with $\mathbb
+N$ from~(a). By Lemma~\ref{cfg:lem-structure-relation}, the relation of
+a proof is computed on its structure by de Carvalho's experiments; so (b)
+gives equal relations for every $\mathcal V$, and equal relations for
+infinite sets give~(b), by his Theorem~4.36. His Corollary~3.51, with
+his Fact~1.13, gives (c)$\Rightarrow$(b), and (b)$\Rightarrow$(c) is
+immediate (Appendix~\ref{cfg:app-equal-series}). As de
+Carvalho observes, ``the injectivity of the relational model trivially
+entails the injectivity of other denotational semantics''
+\cite[p.~2]{DeCarvalho2018}; by Lemma~\ref{cfg:lem-series-relation}, the
+series are among them for cut-free proofs.
+
+\begin{lemma}[Structures and relations]\label{cfg:lem-structure-relation}
+For every cut-free proof $\pi$ with atomic axioms and every family
+$\mathcal V$ of sets, $\lb \pi \rb_{\mathcal V}$ is the set of results of
+de Carvalho's experiments on $\mathcal N(\pi)$
+\cite[Def.~4.22]{DeCarvalho2018}, with the conclusions matched by name.
+\end{lemma}
+% status: by hand, proof in the paper
+
+That the relational interpretation of a cut-free proof is the set of
+results of the experiments on its structure is how de Carvalho
+\cite[p.~15 and Def.~4.22]{DeCarvalho2018} and de Carvalho and Tortora de
+Falco \cite[Sec.~3]{DeCarvalhoTortoraDeFalco2012} use experiments, after
+Girard's experiments for coherence spaces \cite[3.17]{Girard1987}; we
+include a proof for structures without jumps
+(Appendix~\ref{cfg:app-structure-relation}).
+
+A structure also has a series of its own. Let $R$ be a cut-free typed
+structure. A premise of a ${?}$-cell that lies inside boxes crosses their
+borders, from the outside in; call each passage a \emph{crossing}. Give
+each edge and each crossing its own copy of an interface: an edge of type
+$F$ gets that of $\lb F \rb$, read with $\lb F^* \rb := \lb F \rb^*$, so
+that $\tm$ is read as $\otimes$, $\unitm$ as $(I, \emptyconf)$ and
+${?F}$ as $\lb {!F^*} \rb^*$; a crossing by a premise of type $F$ gets
+that of $\lb {?F} \rb$. A $\tp$-, $\tm$-, $\unitp$- or $\unitm$-cell
+identifies the copy of its conclusion with the copies of its premises.
+The other cells and the boxes carry series:
+\begin{itemize}
+\item an axiom link on $\alpha$ carries the identity of $\lb \alpha \rb$;
+\item a ${?}$-cell on ${?B^*}$ with premises $p_1, \dots, p_k$ carries
+  $(c_1 \otimes \dots \otimes c_k) \circ \dup^{(k)}$, where $c_i = \der$
+  if $p_i$ lies at the depth of the cell, and otherwise $c_i$ is the
+  identity of $\lb {!B} \rb$ onto the first crossing of $p_i$;
+\item a box carries $f^\sharp$, for the comonoid of the context formed by
+  the crossings of its border, where $f$ is $\E$ of the product of the
+  series of the axiom links, ${?}$-cells and boxes immediately inside it,
+  of $\der$ from each crossing of its border whose premise lies
+  immediately inside it, and of the identity from each other crossing
+  of its border to the next crossing of the same premise, over all the
+  symbols inside the box but those of the premise of the main door and
+  of the crossings of its border.
+\end{itemize}
+The \emph{series} $\lb R \rb$ of $R$ is $\E_S$ of the product of the
+series of the axiom links, ${?}$-cells and boxes at depth~$0$, where $S$
+holds the symbols of the copies of the edges and crossings other than the
+symbols of the copies of the conclusions. After the identifications made
+by the $\tp$-, $\tm$-, $\unitp$- and $\unitm$-cells, the copy of a
+conclusion carries the symbols of the premises identified with it, and
+these stay outside $S$. Equivalent structures have the same series. For instance,
+the proof of ${!\alpha} \vdash {!\alpha}$ that promotes the dereliction
+of an axiom has as structure a box holding an axiom link, whose
+conclusion $\alpha^*$ crosses the border once, to the one ${?}$-cell
+outside; that cell carries the identity of $\lb {!\alpha} \rb$, the box
+carries $\der^\sharp = \mathrm{id}$, and the structure has the series
+$\mathrm{id}$, as the proof has.
+
+\begin{lemma}[A structure fixes the series]\label{cfg:lem-structure-series}
+For every cut-free proof $\pi$ with atomic axioms, $\lb \pi \rb = \lb
+\mathcal N(\pi) \rb$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+Composing morphisms along their shared symbols, in any order, gives
+$\E$ over these symbols of their product, as contraction can be staged
+(Definition~\ref{copying:def-cfg} and the proof of
+Theorem~\ref{copying:thm-cfg}). So the rules that keep the series add
+cells that add nothing; contraction is the coassociativity of $\dup$; and
+promotion is the uniqueness of lifts, $(f \circ c)^\sharp = f^\sharp
+\circ c$ for every morphism of comonoids $c$, here the comultiplications
+of the hypotheses (Appendix~\ref{cfg:app-structure-series}). The left
+rule of the unit, whose position a structure without jumps forgets, adds
+nothing to the series.
+
+That the interpretation of a proof depends only on its proof net goes
+back to Girard, who leaves for coherence spaces ``the boring
+verification'' that two proofs with one proof net have the same
+interpretation, and computes the interpretation on the net by experiments
+\cite[3.16--3.17]{Girard1987}. In the multiplicative fragment with
+units, proof nets with thinning links, taken modulo rewiring, present the
+free weakly distributive and $*$-autonomous categories
+\cite[Thms~3.5 and~5.1]{BluteCockettSeelyTrimble1996}; without thinning
+links, nets with units do not determine morphisms in general
+\cite[\S2.3]{BluteCockettSeelyTrimble1996}. Blute, Cockett and
+Seely show that the rewrites of nets with storage boxes, among them moving
+a contraction or a weakening out of a box, hold in every weakly
+distributive category with storage \cite[\S3.2]{BluteCockettSeely1996},
+and Ehrhard proves that in every categorical model of differential linear
+logic two derivations of one net have the same interpretation
+\cite[Thms~3 and~7]{Ehrhard2018}.
+Lemma~\ref{cfg:lem-structure-series} is the analogue of these facts for
+$\Kar(\Cfg)$ and de Carvalho's structures, which have no jumps. What it
+adds is an evaluation of the structure itself, without choosing a
+sequentialisation, which Ehrhard finds ``not very clear yet'' in general,
+though available in many concrete models \cite[remark after
+Thm.~3]{Ehrhard2018}. Here every structure can be evaluated, and the
+units cause no difficulty without jumps, because $\Kar(\Cfg)$ is compact
+closed, as the relational model is: a $\unitm$-cell is read, like a
+$\unitp$-cell, as $(I, \emptyconf)$, and the symmetry of $I \otimes I$
+is the identity.
+
+Expansions read series as relations. The expansions of
+Subsection~\ref{cfg:generic} extend the trees of
+Subsection~\ref{cfg:all-lifts} to every formula; the leaves of an
+expansion $(T, S)$ of $A \multimap B$ are those of $T$, each with the
+dual of its object, and those of $S$. Reorderings, shapes and the groups
+$G_T$ are defined as for trees, a pair being reordered in each member
+apart, and Lemma~\ref{cfg:lem-formula-trees}, but for the formula for
+$X[u]$ in~(1), holds for every formula of intuitionistic MELL with units,
+with $i_T$ and $p_T$ in place of $J_T$ and $Q_T$, by the same proof with
+one more case. Take the natural numbers as labels: a labelled shape of $C$ is
+then a point of the relational interpretation of $C$ with every atom read
+as $\mathbb N$, a leaf labelled $n$ being the point $n$, $\diamond$ the
+point $\ast$, a pair the pair of its members, and a list the finite
+multiset of its children; $T[m]$ is the labelled shape of an expansion
+$T$ with the label $m_o$ at each leaf $o$. Every morphism $h \colon \lb
+\Gamma \rb \to \lb C \rb$ has a \emph{relation} $\mathrm{rel}(h)$, the
+set of the pairs $(T[m], t[m'])$ for which the component $h_{t;T}$
+(Subsection~\ref{cfg:generic}) has a
+configuration of positive weight with $m_o$ literals on the port of each
+leaf $o$ of $T$ and $m'_o$ on that of each leaf $o$ of $t$. A
+configuration is \emph{wired} when all its expressions are literals, each
+with one argument, a variable, and each variable occurs in exactly two of
+them; and $h$ is \emph{wired} when the configurations of positive weight
+of all its components are wired.
+
+\begin{lemma}[The series of a proof fixes its relation]\label{cfg:lem-series-relation}
+\leavevmode
+\begin{enumerate}
+\item Identities, symmetries, evaluation maps, $\emptyconf$, $\der$,
+  $\weak$ and $\dup$ are wired, and their relations are those of the
+  relational model.
+\item Composites, tensors and curried forms of wired morphisms, and
+  promotions $f^\sharp$ of a wired $f$ for the comonoid of a context,
+  are wired, and $\mathrm{rel}$ preserves these operations: for
+  instance, $\mathrm{rel}(g \circ f) = \mathrm{rel}(g) \circ
+  \mathrm{rel}(f)$.
+\item For every proof $\pi$ of intuitionistic MELL with units, with or
+  without cuts, $\lb \pi \rb$ is wired, and $\mathrm{rel}(\lb \pi \rb) =
+  \lb \pi \rb_{\mathbb N}$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+Weights are nonnegative, so nothing cancels. Two wired configurations
+meet in a complete matching exactly when they have the same number of
+literals on each shared symbol; every such matching is solvable, as its
+equations join variables, and its contraction is wired: along variables
+and matched pairs the literals form paths, which leave a wire, and
+cycles, which leave nothing. Inserting $\sum_U i_U \circ p_U =
+\mathrm{id}$ between $g$ and $f$ reads a composite through the expansions
+$U$ of the middle formula, and $Q_k \circ f^\sharp = f^{\otimes k} \circ
+\delta^{(k)}$ gives the promotion of the relational model
+(Appendix~\ref{cfg:app-series-relation}).
+
+Lemma~\ref{cfg:lem-series-relation} is an instance of a known principle:
+taking supports commutes with the constructions of a model whose weights
+are nonnegative, since such weights cannot cancel. Ehrhard proves that the
+support map from probabilistic coherence spaces to relations is a functor
+which ``preserves all the structure of model of LL'', because ``all
+coefficients are non-negative'', and that it sends the interpretation of
+every term to its relational interpretation
+\cite[Thms~7.1 and~7.2]{Ehrhard2023}; see also
+\cite[p.~2:23]{Ehrhard2022}. The same mechanism underlies the supports of
+Taylor expansions \cite{PaganiTassonVaux2016} and Vaux's zerosumfree
+coefficients \cite[p.~9:27]{Vaux2019}. What is new here is the class of
+wired morphisms of $\Kar(\Cfg)$, whose series are read as relations
+through expansions, with the atom set $\mathbb N$ read off the numbers of
+literals on the leaves.
+
+\begin{remark}[Proofs with cuts]\label{cfg:rem-equal-series-cuts}
+For proofs with cuts, (a) still gives equal relations with $\mathbb N$,
+by Lemma~\ref{cfg:lem-series-relation}(3). Lemma~\ref{cfg:lem-cut},
+applied to derivations without parameter rules, gives every proof a
+cut-free proof of the same sequent with the same series, and so, by
+Lemma~\ref{cfg:lem-series-relation}(3) again, with the same relation
+with $\mathbb N$; the theorem applies to these cut-free proofs, once
+their axioms are expanded. So two proofs, with or without cuts, have
+equal series exactly when they have equal relations with $\mathbb N$,
+and the cut-free proofs with atomic axioms that have the series of a
+given proof all have equivalent structures. De Carvalho's
+Corollary~4.37 is the corresponding statement for his typed structures
+with cuts, with $\beta$-equivalence in place of equal series
+\cite{DeCarvalho2018}.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{remark}[Finite sets]\label{cfg:rem-finite-sets}
+Infinite sets cannot simply be dropped. If $V_\alpha$ has one element
+$\bullet$, the two proofs of $x : \alpha, y : \alpha \vdash \alpha \tp
+\alpha$, whose axiom links differ, have the same relation, $\{(\bullet,
+\bullet, (\bullet, \bullet))\}$; their structures are not equivalent, and
+their series differ, as their relations with $\mathbb N$ do. With two
+elements $a \ne b$, the point $(a, b, (a, b))$ lies in one relation only.
+Equal relations for every family of finite sets do imply that two
+cut-free proofs have equivalent structures: if they have not, their
+relations with $\mathbb N$ differ, by the theorem, at a point that uses
+finitely many numbers; and the relation of a cut-free proof with a subset
+$F$ of $\mathbb N$ for every atom is the part of its relation with
+$\mathbb N$ whose points use only numbers in $F$, as each rule keeps in
+its conclusion all the numbers of its premises. Sets of two elements do
+not suffice either: the two cut-free proofs of $x : \alpha, y : {!(\alpha
+\tp \alpha)}, w : {!(\alpha \multimap (\alpha \multimap \unitp))} \vdash
+\alpha$ of Proposition~\ref{cfg:prop-two-elements} have structures that
+are not equivalent and the same relation whenever $V_\alpha$ has at most
+two elements, and different relations whenever it has three or more. We
+do not know whether sets of three elements for the atoms separate every
+two cut-free proofs of one sequent whose structures are not equivalent,
+nor whether sets of any one finite size do.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proposition}[Two elements do not separate]\label{cfg:prop-two-elements}
+Let $\pi$ and $\pi'$ be cut-free proofs with atomic axioms of $x :
+\alpha, y : {!(\alpha \tp \alpha)}, w : {!(\alpha \multimap (\alpha
+\multimap \unitp))} \vdash \alpha$ built as follows. Each joins $x$ to
+the conclusion by an axiom; contracts $y$ into three copies, derelicts
+each, and splits the $j$-th, $j = 0, 1, 2$, by the left rule of $\tp$
+into $u_j, v_j : \alpha$; and contracts $w$ into three copies $w_0, w_1,
+w_2$, derelicts each, and applies each by two left rules of
+${\multimap}$, whose left premises are axioms, to two of the atoms $u_j$
+and $v_j$, in the order given, the remaining unit being introduced by its
+left rule. In $\pi$,
+$w_0$, $w_1$ and $w_2$ are applied to $(u_0, u_1)$, $(v_0, v_2)$ and
+$(v_1, u_2)$, and in $\pi'$ to $(u_0, u_1)$, $(v_0, u_2)$ and $(v_2,
+v_1)$. Then $\mathcal N(\pi) \not\equiv \mathcal N(\pi')$, and $\lb \pi
+\rb_{\mathcal V} = \lb \pi' \rb_{\mathcal V}$ exactly when $V_\alpha$ has
+at most two elements.
+\end{proposition}
+% status: by hand, proof in the paper
+
+An equivalence of such structures only renames the copies of $y$ and of
+$w$; the relations are read off labellings of the six atoms $u_j$ and
+$v_j$; and a symmetry that reverses every pair reduces two elements to
+one inclusion, checked case by case
+(Appendix~\ref{cfg:app-two-elements}).
+
+\paragraph{Two configurations.}
+The object of a formula has a symbol for each occurrence of an atom
+outside the scope of every ${!}$, and one for each occurrence of a
+subformula ${!Y}$ outside the scope of every other ${!}$, whose literals
+carry codes (Definition~\ref{def:bundles},
+Theorem~\ref{copying:thm-lafont}(5)). An argument on the symbol of ${!Y}$
+is \emph{complete} when it is a code $c_n(t)$ whose terms on the symbols
+of exponentials of $\lb Y \rb$ are again complete; its terms on the
+symbols of atoms are arbitrary. A code decodes in one way, following the
+second members of its pairs to $\nil$. For a finite multiset $L$ of
+literals on the symbols of $\lb X \rb$, with complete arguments on the
+symbols of exponentials, the \emph{point} $\rho_X(L)$ of the relational
+interpretation of $X$, with $\mathbb N$ for every atom, is the number of
+literals of $L$ on its symbol at an atom, $\ast$ at $\unitp$, the pair of
+the points of the literals on the symbols of $A$ and of $B$ at $A \tp B$
+and at $A \multimap B$, and at ${!Y}$ the multiset of the points
+$\rho_Y([\sy a_i(t_{ij}) : i, j])$ over the literals $\sy b(c_n(t))$ of
+$L$, with $\sy a_1, \dots, \sy a_k$ the symbols of $\lb Y \rb$, $i \le k$
+and $j \le n_i$ (Definition~\ref{def:bundles}). The \emph{point}
+$\rho(K)$ of a configuration $K$ of a morphism $\lb \Gamma \rb \to \lb C
+\rb$ is the pair of the points of its literals on the symbols of $\lb
+\Gamma \rb$ and of $\lb C \rb$. It ignores the plain terms, the signs and
+the terms on the symbols of atoms, so substitutions keep it.
+
+\begin{lemma}[Configurations are relational points]\label{cfg:lem-relational-points}
+Let $\Gamma$ be a list of formulas and $C$ a formula of intuitionistic
+MELL with units, and $h \colon \lb \Gamma \rb \to \lb C \rb$ a morphism
+of $\Kar(\Cfg)$. Every configuration of positive weight of $h$ has
+complete arguments on the symbols of exponentials, and the points of
+these configurations form the set $\mathrm{rel}(h)$. In particular, for
+every proof $\pi$ of $\Gamma \vdash C$, with or without cuts, the points
+of the configurations of positive weight of $\lb \pi \rb$ form $\lb \pi
+\rb_{\mathbb N}$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+The idempotent of every object gives each of its configurations a point
+$(x, x)$; matched literals have arguments with the same point, as codes
+unify only along their whole structure; and merging $k$ copies reads the
+multiset of their points. Inserting $\sum i_T \circ p_T = \mathrm{id}$
+on both sides then reads $h$ through its components
+(Appendix~\ref{cfg:app-relational-points}).
+
+\begin{corollary}[Two configurations identify a proof]\label{cfg:cor-two-configurations}
+Let $\pi$ be a proof, with or without cuts, of a sequent $\Gamma \vdash
+C$ of intuitionistic MELL with units. There are configurations $c_1$ and
+$c_2$, possibly equal, of positive weight in $\lb \pi \rb$ such that
+every proof $\pi'$ of $\Gamma \vdash C$, with or without cuts, in whose
+series both $c_1$ and $c_2$ have positive weight has $\lb \pi' \rb = \lb
+\pi \rb$.
+\end{corollary}
+% status: by hand, proof in the paper
+
+A series has a weight at each of its infinitely many configurations, and
+among the series of the proofs of one sequent two of them fix all the
+others. By Lemma~\ref{cfg:lem-cut} it suffices to take cut-free proofs
+with atomic axioms. De Carvalho's proof of his Theorem~4.36 gives at most
+two points of the relation of $\pi$ with infinite sets such that every
+cut-free structure with the same conclusions whose relation contains them
+is equivalent to $\mathcal N(\pi)$: the first takes every box once, the
+second takes every box, in each copy of the boxes around it, $k^j$ times
+for some $j \ge 1$, with a different $j$ each time, for a large $k$, and
+both give the copies of the axioms pairwise distinct labels.
+Lemma~\ref{cfg:lem-relational-points} turns these points into
+configurations $c_1$ and $c_2$ of $\lb \pi \rb$, and a proof whose series
+contains both has the two points in its relation, hence the structure of
+$\pi$ and, by Theorem~\ref{cfg:thm-equal-series}, its series
+(Appendix~\ref{cfg:app-two-configurations}). De Carvalho observes that
+``the entire relational semantics of any normalizable proof-net can be
+rebuilt from two well-chosen points'', and that one point does not
+suffice \cite[Prop.~3.52 and p.~68]{DeCarvalho2018}; the corollary is the
+same phenomenon for series, where the points become configurations and
+what they determine includes the weights.
+
+\begin{remark}[One configuration does not suffice]\label{cfg:rem-one-configuration}
+The corollary needs two configurations, even with their weights. At
+${!\unitp} \vdash {!\unitp}$, write $K_{n,n'}$ for the configuration with
+$n$ input and $n'$ output literals, all with the argument $\nil$; every
+configuration $K_{n,n}$ of the identity has weight $1/n!$ both in $\lb
+\mathrm{id} \rb$ and in the series of the proof $\pi_{n,0}$ that
+promotes ${\vdash} \unitp$ and uses the hypothesis $n$ times outside the
+box and none inside, by $n$ left rules of the unit, derelictions and
+contractions; $\lb
+\pi_{n,0} \rb \ne \lb \mathrm{id} \rb$, as it also contains $K_{n,n+1}$
+\cite[Prop.~3.52]{DeCarvalho2018}. Without units, at ${!!\alpha} \vdash
+{!\alpha}$, every configuration of $P_{1,0}$ with $N$ output literals has
+the same weight in $P_{0,N} \ne P_{1,0}$
+(Lemma~\ref{cfg:lem-promotion-proofs}). No sequent without units with at
+most four occurrences of atoms and connectives has this property: each
+proof series of such a sequent is identified by any one of its
+configurations. If $\pi$ is cut-free with atomic axioms and $\mathcal
+N(\pi)$ has no box, one configuration suffices. In general the two configurations must give different boxes
+different numbers of copies: at ${!\unitp} \vdash {!\unitp} \tp
+{!\unitp}$, the series of the proof $\pi_{m,a,b}$ that derelicts the
+hypothesis $m$ times outside the two promotions, $a$ times inside the
+first and $b$ times inside the second contains the configuration with $n$
+input and $(n_1, n_2)$ output literals exactly when $n = m + a n_1 + b
+n_2$, so configurations with $n_1 = n_2$ determine only $m$ and $a + b$,
+while one copy of each box together with $k$ and $k^2$ copies, for $k$
+large enough, determine $\lb \pi_{m,a,b} \rb$.
+\end{remark}
+% status: by hand, proof in the paper
+
+The proofs are in Appendix~\ref{cfg:app-one-configuration}.
+
+% ---------------------------------------------------------------------------
 \subsection{What was learned}\label{cfg:learned}
 % ---------------------------------------------------------------------------
 
@@ -2133,6 +3460,7 @@ each kind, every focus & ${!!\alpha} \vdash \alpha$ & for every lift, a uniform 
 each kind, every focus & MELL & the series of every proof is a uniform point, for every lift (Theorems~\ref{cfg:thm-sound} and~\ref{cfg:thm-sound-closure})\\
 \slack; a focus with an invertible scalar and another & unit-free MLL & uniform points are the series of proof nets (Theorem~\ref{cfg:thm-mll}(2))\\
 \slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & unit-free MLL & uniform points are the series $\lambda^{1 - \chi} e^\pi$ of mix nets (Theorem~\ref{cfg:thm-mll}(3))\\
+\slack; $\foc_F$, $F$ finite, all factorisations tight; the empty focus & intuitionistic MLL with units & a uniform point that is no proof (Theorem~\ref{cfg:thm-crossed}, Proposition~\ref{cfg:prop-imll-units}(5))\\
 \slack; a focus with a scalar other than $\zs$ & ${!^d\alpha} \vdash \alpha^{\otimes m}$, $d, m \ge 1$ & the count lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-count-depth}(2))\\
 \slack; $\eqto{\zs}$, empty focus & ${!!\alpha} \vdash \alpha$ & the count lift has a uniform point that is no proof (Remark~\ref{cfg:rem-count-sharp})\\
 \slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & every lift has a uniform point that is no proof (Theorem~\ref{cfg:thm-single-lifts}(2))\\
@@ -2140,6 +3468,9 @@ each kind, every focus & MELL & the series of every proof is a uniform point, fo
 \slack; every focus of Table~\ref{copying:table-foci} but $\widetilde{\Fe}$ & ${!!\alpha} \vdash {!\alpha}$, ${!^d\alpha} \vdash \alpha$ & one lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-one-lift})\\
 \slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & ${!^d\alpha} \vdash {!\alpha}$, $d \ge 3$ & uniform points that are no proof for the four lifts, and for single grades with the tangent and six-grade lifts (Theorem~\ref{cfg:thm-deeper})\\
 \slack; a focus with some $\lambda\emptyconf$, $0 < \lambda < \infty$ & positive sequents with units & uniform for all lifts, or for the forest and repetition lifts, exactly when the series of a proof (Theorem~\ref{cfg:thm-two-lifts})\\
+\slack; every focus, the empty focus and $\eqto{\zs}$ included & $\Gamma \vdash Y$, operations with atomic results & for every lift, uniform exactly when the series of a proof (Theorem~\ref{cfg:thm-atomic})\\
+\tgt, polar lift; the foci $M_0$ and $M_1$ together & $\Gamma \vdash B$, hypotheses with implications between positive formulas & maps in both interpretations exactly when the series of a proof (Theorem~\ref{cfg:thm-monoid-foci})\\
+no types: the predicates $G_{M_0}$ and $G_{M_1}$ & $\Gamma \vdash B$, the unit, tensor and bang, hypotheses $B \multimap \unitp$ & preserves both predicates exactly when the series of a proof (Theorem~\ref{cfg:thm-unit-monoids})\\
 each kind; a focus with a scalar & ${\vdash} {?\alpha}$ & a uniform point and no proof, for every lift (Proposition~\ref{cfg:prop-no-points}(3))\\
 \intv, \tgt; every focus & ${!!\alpha} \vdash \alpha$ or $\alpha \vdash \alpha$ & for every lift, a uniform point that is no proof (Theorem~\ref{cfg:thm-closure-kinds})\\
 \intv, \tgt; the five convex foci & $\alpha \tp \alpha \vdash \alpha \tp \alpha$ & a convex combination of two proofs is uniform (Proposition~\ref{cfg:prop-convex})\\
@@ -2178,8 +3509,30 @@ parameters, characterise every positive sequent with units wherever the
 focus accepts an invertible multiple of $\emptyconf$. In the \intv\
 and \tgt\ types no lift characterises intuitionistic MELL at any focus:
 the scalars that keep the focus, or the copy counts, give uniform points
-that are no proofs. The additives are
+that are no proofs. With implication, one scheme reads a series at a
+generic input and turns the derivation found there into a proof
+(Theorem~\ref{cfg:thm-generic}); through it, each lift to \slack\ types
+characterises, at every focus, the sequents built from operations with
+atomic results, and two foci of \tgt\ types together, with the polar
+lift, or two predicates on points, characterise two fragments whose
+hypotheses may contain
+implications between positive formulas (Table~\ref{cfg:tab-generic}).
+With the unit and implication, already without exponentials, \slack\
+types do not characterise the proofs at a focus $\foc_F$ that accepts the
+multiples $t\emptyconf$, $t \in F$, of a finite set $F$ whose
+factorisations are all tight, as at $\eqto{\lambda\emptyconf}$: there the
+series of a linking that crosses two hypotheses is a uniform point and the series of
+no proof; at the empty focus the uniform points of a sequent $\Gamma
+\vdash \unitp$ form a convex set, and the mean of the series of two
+proofs can be the series of no proof.
+The additives are
 a product and a coproduct, and in \slack\ types the five linkings of
 Gustave's function sum to a uniform point that no proof of
-multiplicative additive linear logic without units has, at every focus. Infinite weights remain forced. Table~\ref{cfg:tab-settings}
-collects what is proved, setting by setting.
+multiplicative additive linear logic without units has, at every focus.
+Without types, the series of a cut-free proof of intuitionistic MELL
+with units is fixed by its proof structure and fixes its relation, so the
+series, de Carvalho's structures and the relational model with infinite
+sets identify the same proofs, and two configurations of positive weight
+determine the series of a proof among those of the proofs of its sequent.
+Infinite weights remain forced. Table~\ref{cfg:tab-settings} collects
+what is proved, setting by setting.

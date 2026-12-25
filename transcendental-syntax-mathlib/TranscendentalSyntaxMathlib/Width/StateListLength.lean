@@ -3,8 +3,8 @@ import TranscendentalSyntaxMathlib.Width.WordStates
 /-!
 # The length of the state cover, by the recurrence of the enumeration
 
-The decision of (H) in Theorem "Shift-graded clauses"(1) (RES-139, being placed in Paper IV
-(Resources) Section 7.9, the clause "(H) is decidable") bounds the number `ν` of the theorem, the
+The decision of (H) in Theorem "Shift-graded clauses"(2) (RES-139, being placed in Paper IV
+(Resources) Section 7.9, the decidability clause) bounds the number `ν` of the theorem, the
 number of the state triples up to renaming, by the length of the explicit cover `stateList`
 (`Width/WordStates.lean`). That length is computed here without building the cover:
 
@@ -15,8 +15,8 @@ number of the state triples up to renaming, by the length of the explicit cover 
   `L_h · 2^(2^(h+1)) · |idx|` entries, with `N = 2^(h+1)` variables, one entry for each term, list
   of variables less than `2^(h+1)` and index.
 
-So the computable bound `decisionHeight` of `Width/ShiftGradedDecision.lean` reads the length off
-the recurrence, with the same value (`wordHeightBound_eq_length`, `decisionHeight_eq_length`).
+So the computable bound `wordHeightBound` of `Width/ShiftGradedDecision.lean` reads the length off
+the recurrence, with the same value (`wordHeightBound_eq_length`).
 
 Uses, from the core: `ResourceAlphabet.leaves`, `ResourceAlphabet.enumerate`. From Lean's library
 and Mathlib: `List.flatMap_cons`, `List.length_cons`, `List.length_append`, `List.length_map`,

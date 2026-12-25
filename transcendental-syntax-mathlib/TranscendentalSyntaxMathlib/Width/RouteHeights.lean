@@ -31,10 +31,10 @@ the bound `m - 1` in place of `2m - 1`:
   the routes from that of the closed ones (`route_flows_cover`, `Width/RouteRelations.lean`).
 * **An explicit `d`** (`OneSymbol.satisfiesHeight_of_route_heights`): when the flows of the
   routes have arguments of height at most `H`, the programme satisfies `H_d` for
-  `d = max hgt(P) (2^(H+1) - 2)`. This is the last step of the proof of Theorem "Shift-graded
-  clauses"(1) (RES-139, being placed in Paper IV Section 7.9), "`d` from the sizes of the
-  unifications that make up a matching"; with `H = h + cν` it gives at most `2^(h+cν+1)`, half
-  the placed `2^(h+cν+2)`.
+  `d = max hgt(P) (2^(H+1) - 2)`, from the numbers of pairs of the two arguments at each link.
+  On a shift-graded programme, where each variable of these arguments has one depth, `d = H`
+  suffices (`OneSymbol.satisfiesHeight_of_word_heights`, `Width/ShiftGradedHeights.lean`, Theorem
+  "Shift-graded clauses"(2), RES-139).
 
 Uses, from the core: `ResourceInteraction.programme`, `Edge`, `Order`, `order_exists`, `leftArg`,
 `rightArg`, `leftArg_eq`, `rightArg_eq`, `neg_item`, `pos_item`, `readPath`, `read_first`,
@@ -462,12 +462,10 @@ theorem length_pairNodes_lt_pow (t : Term Symbol) :
   rw [Unifiers.nodes_eq_pairs, Nat.pow_succ] at h₁
   omega
 
-/-- **`H_d` from the heights of the flows of the routes** (for the last step of the proof of
-Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9: "`d` from the
-sizes of the unifications that make up a matching"). Let a one-symbol programme with finitely
-many indices satisfy (H) on `R`, and let the flows of its routes have arguments of height at most
-`H`. Then it satisfies `H_d` for `d = max hgt(P) (2^(H+1) - 2)`. With `H = h + cν`, this is at
-most `2^(h+cν+1)`, half the placed `2^(h+cν+2)`. -/
+/-- **`H_d` from the heights of the flows of the routes.** Let a one-symbol programme with
+finitely many indices satisfy (H) on `R`, and let the flows of its routes have arguments of height
+at most `H`. Then it satisfies `H_d` for `d = max hgt(P) (2^(H+1) - 2)`. On a shift-graded
+programme `d = H` suffices (`OneSymbol.satisfiesHeight_of_word_heights`). -/
 theorem OneSymbol.satisfiesHeight_of_route_heights [Fintype ι]
     (hP : OneSymbol P R b E negAt posAt) (hH : SatisfiesH P R) {H : Nat}
     (hroutes : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') → IsRoute E j js →
