@@ -740,7 +740,7 @@ The general forms are the groupoid form (I Thm 3.9 with I Prop A.23) and the ope
 | operators, any selection | E_{σ′}E_σ = E_{σ·σ′} | (hand) | — | #677, for a fixed requirement set |
 | one configuration, groupoids | I Thm A.17 | STR-056 | S, the base of Paper I | — |
 | one configuration, operators | II Thm 5.7 | ALG-047 | S; D for unitary systems through s(τ, B) | #677 |
-| execution, selections | I Thm 3.9, Prop A.23 | STR-061, STR-069 | D from Thm A.17 | — |
+| execution, selections | I Thm 3.9, Prop A.23 | STR-061, STR-069 | D: Thm 3.9 from Thms A.17 and A.18 (families, under (C2)–(C4)) and Lemma A.15; Prop A.23 from Thms 3.11 and A.17, Lemma A.15 and Cor A.24(3) | — |
 | multiplicities | I Thm 3.15; II Cor 5.8 | STR-076, ALG-048 | D | #677 for II |
 | polynomials | I Thm 4.9 | STR-099 | D, Thm 3.15 carried along Φ | — |
 | programmes and contexts | I Thm 3.11 and Cor 3.14 | STR-066 to STR-075 | D; the necessity in Thm 3.11(ii) is S | partly, trivial groups: `SymmetricClass.expansionEquiv` |
@@ -1111,10 +1111,12 @@ The core vocabulary (`docs/essential-vocabulary.md`), adopted provisionally for 
 
 A proposal. The order follows the backbone, not the ease of porting.
 
-1. **Connect the abstract theory to the model.**
-   - Give the rules of #678 an instance for series at 1, using #679. This is bookkeeping, and it gives III Thm 2.8 for the real model.
-   - Make the plain unification system a linear contraction system of #677, with positions in ℕ. This needs the `Matching.lean` lemmas with positions, and a statement of (R). Then derive the package's operator laws from #677.
-   - Apply #680 at Prog.
+1. **Connect the abstract theory to the model.** The three instances exist on main:
+   - the series at 1 satisfy the rules of #678 (`SortedSeries.executionRules`, `Lists/AtOne/Prog/Rules.lean`), which gives III Thm 2.8 for the real model (`CalculusProg`, `Lists/AtOne/Prog/Calculus.lean`), and under the product they give `Cfg` (`Lists/AtOne/Cfg/Rules.lean`);
+   - stellar resolution is a linear contraction system of #677 that satisfies (C1)–(C4) (`labelledSystem`, `labelledSystem_axioms`, `Lists/ConfigurationAlgebra/LabelledContractionSystem.lean`), and its algebra is Λ, with D_B and cp_{B,R} as operators on it (`labelledAlgEquiv`, `Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean`);
+   - the types of #680 are read at Prog: polars, closures, tensors, pars and tight types at every focus on the scalars (`Lists/AtOne/Logic/ProgPolars.lean`).
+
+   What remains of this item is to derive the package's own operator laws from #677 through `labelledAlgEquiv`.
 2. **One staging proof per level** (4.1). Derive weighted staging from groupoid staging, and plain staging from the groupoid theorem. Extend groupoid staging to programmes with groups, extracting what #659 has.
 3. **II Thm 7.6 for series of edges.**
    - The closed part follows from #674 at d = 0.
