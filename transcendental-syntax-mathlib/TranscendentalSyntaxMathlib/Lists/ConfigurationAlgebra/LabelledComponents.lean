@@ -502,6 +502,19 @@ theorem labels_mk (L : List (LabelledExpression Symbol)) :
     (mk L).labels = {a | ∃ x ∈ L, x.label = a} :=
   rfl
 
+theorem labels_ofMultiset (m : Multiset (LabelledExpression Symbol)) :
+    (ofMultiset m).labels = {a | ∃ x ∈ m, x.label = a} :=
+  Quotient.inductionOn m fun L => labels_mk L
+
+/-- The labels of the labelled configuration of a finite family are those of its members. -/
+theorem labels_ofFamily {ι : Type*} [Fintype ι] (e : ι → LabelledExpression Symbol) :
+    (ofFamily e).labels = Set.range fun i => (e i).label := by
+  rw [ofFamily, labels_ofMultiset]
+  ext a
+  simp only [Multiset.mem_map, Finset.mem_val, Finset.mem_univ, true_and, Set.mem_ofPred_eq,
+    Set.mem_range]
+  exact ⟨fun ⟨_, ⟨i, rfl⟩, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨e i, ⟨i, rfl⟩, h⟩⟩
+
 @[simp] theorem labels_one : (1 : LabelledConfiguration Symbol).labels = ∅ :=
   Set.eq_empty_of_forall_notMem fun _ ⟨_, hx, _⟩ => List.not_mem_nil hx
 
