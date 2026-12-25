@@ -24,10 +24,11 @@ apply to them.
   (`Series.execution_noLiteralOn`, `Series.heads_execution`), staging (X2)
   (`Series.execution_empty`, `Series.execution_staging`) and independent parts (X3)
   (`Series.execution_independent`) of Lemma 2.6 (LOG-006), all proved at 1.
-* **Words of the model** (`isScalar_iff`, `linkSeries_eq_linkingSeries`, `liesOn_iff`,
-  `polarOn_eq`, `closureOn_eq`): its scalars are the series without literals, the series of a
-  linking is `linkingSeries`, the sum of its wires, and its series on an interface, its polars
-  and its closures are those of `InterfacePolars`.
+* **Words of the model** (`isScalar_iff`, `linkSeries_eq_linkingSeries`,
+  `uniformPoints_liesOn_iff`, `uniformPoints_polarOn_eq`, `uniformPoints_closureOn_eq`): its
+  scalars are the series without literals, the series of a linking is `linkingSeries`, the sum of
+  its wires, and its series on an interface, its polars and its closures are those of
+  `InterfacePolars`.
 * **Generators on their leaves** (`leafInterpretation`, `type_leafInterpretation`,
   `points_leafInterpretation`, `tests_leafInterpretation`): generators `V a` at each leaf `a`, on
   the interface `{a}` with its sign, give an interpretation by tight types of
@@ -148,20 +149,20 @@ theorem linkSeries_eq_linkingSeries (L : Finset (Sym × Sym)) :
 
 /-- A series of the model lies on the interface `R` with the signs `t` exactly when its heads are
 among the signed symbols of the interface. -/
-theorem liesOn_iff {σ : Series Sym} {t : Sym → Sign} {R : Set Sym} :
+theorem uniformPoints_liesOn_iff {σ : Series Sym} {t : Sym → Sign} {R : Set Sym} :
     UniformPoints.LiesOn σ t R ↔ σ.LiesOn (signedOn t R) :=
   ⟨fun h E hE p hp => h p.2 p.1 ⟨E, hE, hp⟩, fun h _ _ ⟨E, hE, hp⟩ => h E hE hp⟩
 
 /-- The polars of the model are those of `InterfacePolars`. -/
-theorem polarOn_eq (q : Series Sym → Prop) (t : Sym → Sign) (R : Set Sym)
+theorem uniformPoints_polarOn_eq (q : Series Sym → Prop) (t : Sym → Sign) (R : Set Sym)
     (U : Set (Series Sym)) : UniformPoints.polarOn q t R U = polarOn q t R U := by
   ext x
-  exact and_congr liesOn_iff Iff.rfl
+  exact and_congr uniformPoints_liesOn_iff Iff.rfl
 
 /-- The closures of the model are those of `InterfacePolars`. -/
-theorem closureOn_eq (q : Series Sym → Prop) (t : Sym → Sign) (R : Set Sym)
+theorem uniformPoints_closureOn_eq (q : Series Sym → Prop) (t : Sym → Sign) (R : Set Sym)
     (U : Set (Series Sym)) : UniformPoints.closureOn q t R U = closureOn q t R U := by
-  rw [UniformPoints.closureOn, polarOn_eq, polarOn_eq]
+  rw [UniformPoints.closureOn, uniformPoints_polarOn_eq, uniformPoints_polarOn_eq]
   rfl
 
 /-! ## Generators on their leaves -/
@@ -178,11 +179,11 @@ def leafInterpretation (q : Series Sym → Prop) (s : Sym → Sign) (V : Sym →
     refine ⟨?_, ?_⟩
     · show polarOn q (flipSigns s) {a} (V a) =
         UniformPoints.polarOn q (UniformPoints.flipSigns s) {a} (closureOn q s {a} (V a))
-      rw [polarOn_eq]
+      rw [uniformPoints_polarOn_eq]
       exact (polarOn_closureOn (hV a)).symm
     · show closureOn q s {a} (V a) =
         UniformPoints.polarOn q s {a} (polarOn q (flipSigns s) {a} (V a))
-      rw [polarOn_eq]
+      rw [uniformPoints_polarOn_eq]
       rfl
 
 variable {q : Series Sym → Prop} {s : Sym → Sign} {V : Sym → Set (Series Sym)}
@@ -193,17 +194,21 @@ theorem type_leafInterpretation (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s
   | .leaf _ => rfl
   | .tensor G H => by
     rw [UniformPoints.Interpretation.type, Formula.type, type_leafInterpretation hV G,
-      type_leafInterpretation hV H, closureOn_eq, polarOn_eq]
+      type_leafInterpretation hV H, uniformPoints_closureOn_eq, uniformPoints_polarOn_eq]
     rfl
   | .par G H => by
     rw [UniformPoints.Interpretation.type, Formula.type, type_leafInterpretation hV G,
-      type_leafInterpretation hV H, closureOn_eq, polarOn_eq]
+      type_leafInterpretation hV H, uniformPoints_closureOn_eq, uniformPoints_polarOn_eq]
     rfl
 
+/-- The points of the interpretation of generators on their leaves are those of
+`Formula.points`. -/
 theorem points_leafInterpretation (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a}))
     (F : Formula Sym) : (leafInterpretation q s V hV).points F = F.points q s V := by
   rw [UniformPoints.Interpretation.points, Formula.points, type_leafInterpretation]
 
+/-- The tests of the interpretation of generators on their leaves are those of
+`Formula.tests`. -/
 theorem tests_leafInterpretation (hV : ∀ a, ∀ v ∈ V a, v.LiesOn (signedOn s {a}))
     (F : Formula Sym) : (leafInterpretation q s V hV).tests F = F.tests q s V := by
   rw [UniformPoints.Interpretation.tests, Formula.tests, type_leafInterpretation]
