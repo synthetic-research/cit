@@ -84,10 +84,6 @@ variable {Sym : Type u}
 theorem Configuration.sort_mul (E E' : Configuration Sym) : (E * E').sort = E.sort * E'.sort :=
   Configuration.mapSymbols_mul _ _ E E'
 
-/-- Sorting keeps the empty configuration. -/
-theorem Configuration.sort_one : (1 : Configuration Sym).sort = 1 :=
-  Configuration.mapSymbols_one _ _
-
 end Sorting
 
 end Contraction
@@ -562,19 +558,23 @@ noncomputable instance symmetricCategory : SymmetricCategory (InterfaceCfg Sym) 
 abbrev dual (R : InterfaceCfg Sym) : InterfaceCfg Sym :=
   Interface.dual R
 
+/-- The cup and cap of `R` and `R*`, those of Cfg of the calculus. -/
 noncomputable instance exactPairingDual (R : InterfaceCfg Sym) : ExactPairing R R.dual :=
   haveI : ExactPairing (toCalculus.obj R) (toCalculus.obj R.dual) :=
     Prog.exactPairingDual (Interface.toCfg R)
   ExactPairing.ofFullyFaithful toCalculus R R.dual
 
+/-- The cup and cap of `R*` and `R`, those of Cfg of the calculus. -/
 noncomputable instance exactPairingOfDual (R : InterfaceCfg Sym) : ExactPairing R.dual R :=
   haveI : ExactPairing (toCalculus.obj R.dual) (toCalculus.obj R) :=
     Prog.exactPairingOfDual (Interface.toCfg R)
   ExactPairing.ofFullyFaithful toCalculus R.dual R
 
+/-- `R*` is a right dual of `R`. -/
 noncomputable instance (R : InterfaceCfg Sym) : HasRightDual R :=
   ⟨R.dual⟩
 
+/-- `R*` is a left dual of `R`. -/
 noncomputable instance (R : InterfaceCfg Sym) : HasLeftDual R :=
   ⟨R.dual⟩
 
@@ -773,6 +773,7 @@ section Structure
 
 variable [Infinite Sym]
 
+/-- The exponential of the associator of `Prog` is the associator of `Cfg`. -/
 theorem exponential_associator_hom (R S Q : InterfaceProg Sym) :
     exponential (α_ R S Q).hom = (α_ (of R) (of S) (of Q)).hom := by
   have hP := (InterfaceProg.inducingData (Sym := Sym)).associator_eq R S Q
@@ -783,6 +784,7 @@ theorem exponential_associator_hom (R S Q : InterfaceProg Sym) :
     Prog.tensorHom_id_wires, Prog.wires_comp_wires] at hP hC
   exact exponential_of_hom_eq_wires hP hC fun _ => rfl
 
+/-- The exponential of the inverse associator of `Prog` is that of `Cfg`. -/
 theorem exponential_associator_inv (R S Q : InterfaceProg Sym) :
     exponential (α_ R S Q).inv = (α_ (of R) (of S) (of Q)).inv := by
   have hP : (α_ R S Q).inv.hom = ((((InterfaceProg.μIso _ _).symm ≪≫
@@ -796,6 +798,7 @@ theorem exponential_associator_inv (R S Q : InterfaceProg Sym) :
     Prog.tensorHom_wires_id, Prog.tensorHom_id_wires, Prog.wires_comp_wires] at hP hC
   exact exponential_of_hom_eq_wires hP hC fun _ => rfl
 
+/-- The exponential of the left unitor of `Prog` is the left unitor of `Cfg`. -/
 theorem exponential_leftUnitor_hom (R : InterfaceProg Sym) :
     exponential (λ_ R).hom = (λ_ (of R)).hom := by
   have hP := (InterfaceProg.inducingData (Sym := Sym)).leftUnitor_eq R
@@ -806,6 +809,7 @@ theorem exponential_leftUnitor_hom (R : InterfaceProg Sym) :
     Prog.tensorHom_wires_id, Prog.wires_comp_wires] at hP hC
   exact exponential_of_hom_eq_wires hP hC fun _ => rfl
 
+/-- The exponential of the inverse left unitor of `Prog` is that of `Cfg`. -/
 theorem exponential_leftUnitor_inv (R : InterfaceProg Sym) :
     exponential (λ_ R).inv = (λ_ (of R)).inv := by
   have hP : (λ_ R).inv.hom = (((InterfaceProg.μIso _ _).symm ≪≫
@@ -817,6 +821,7 @@ theorem exponential_leftUnitor_inv (R : InterfaceProg Sym) :
     Prog.tensorHom_wires_id, Prog.wires_comp_wires] at hP hC
   exact exponential_of_hom_eq_wires hP hC fun _ => rfl
 
+/-- The exponential of the right unitor of `Prog` is the right unitor of `Cfg`. -/
 theorem exponential_rightUnitor_hom (R : InterfaceProg Sym) :
     exponential (ρ_ R).hom = (ρ_ (of R)).hom := by
   have hP := (InterfaceProg.inducingData (Sym := Sym)).rightUnitor_eq R
@@ -827,6 +832,7 @@ theorem exponential_rightUnitor_hom (R : InterfaceProg Sym) :
     Prog.tensorHom_id_wires, Prog.wires_comp_wires] at hP hC
   exact exponential_of_hom_eq_wires hP hC fun _ => rfl
 
+/-- The exponential of the inverse right unitor of `Prog` is that of `Cfg`. -/
 theorem exponential_rightUnitor_inv (R : InterfaceProg Sym) :
     exponential (ρ_ R).inv = (ρ_ (of R)).inv := by
   have hP : (ρ_ R).inv.hom = (((InterfaceProg.μIso _ _).symm ≪≫
@@ -838,6 +844,7 @@ theorem exponential_rightUnitor_inv (R : InterfaceProg Sym) :
     Prog.tensorHom_id_wires, Prog.wires_comp_wires] at hP hC
   exact exponential_of_hom_eq_wires hP hC fun _ => rfl
 
+/-- The exponential of the symmetry of `Prog` is the symmetry of `Cfg`. -/
 theorem exponential_braiding_hom (R S : InterfaceProg Sym) :
     exponential (β_ R S).hom = (β_ (of R) (of S)).hom := by
   have hP : (β_ R S).hom.hom = Prog.wires (Interface.tensorRelabelling R S).symm.symm ≫
@@ -852,6 +859,7 @@ theorem exponential_braiding_hom (R S : InterfaceProg Sym) :
   rw [Prog.wires_comp_wires, Prog.wires_comp_wires] at hP hC
   exact exponential_of_hom_eq_wires hP hC fun _ => rfl
 
+/-- The exponential of the cup `I → R ⊗ R*` of `Prog` is the cup of `Cfg`. -/
 theorem exponential_coevaluation_dual (R : InterfaceProg Sym) :
     exponential (η_ R R.dual) = η_ (of R) (of R).dual :=
   exponential_of_hom_eq Interface.emptyRelabelling.symm
@@ -859,6 +867,7 @@ theorem exponential_coevaluation_dual (R : InterfaceProg Sym) :
     (Interface.tensorRelabelling R R.dual).symm _ (InterfaceProg.toCalculus.map_preimage _)
     (toCalculus.map_preimage _) (CalculusCfg.exponential_coevaluation _)
 
+/-- The exponential of the cap `R* ⊗ R → I` of `Prog` is the cap of `Cfg`. -/
 theorem exponential_evaluation_dual (R : InterfaceProg Sym) :
     exponential (ε_ R R.dual) = ε_ (of R) (of R).dual :=
   exponential_of_hom_eq (Interface.tensorRelabelling R.dual R).symm.symm
@@ -866,6 +875,7 @@ theorem exponential_evaluation_dual (R : InterfaceProg Sym) :
     Interface.emptyRelabelling _ (InterfaceProg.toCalculus.map_preimage _)
     (toCalculus.map_preimage _) (CalculusCfg.exponential_evaluation _)
 
+/-- The exponential of the cup `I → R* ⊗ R` of `Prog` is the cup of `Cfg`. -/
 theorem exponential_coevaluation_ofDual (R : InterfaceProg Sym) :
     exponential (η_ R.dual R) = η_ (of R).dual (of R) :=
   exponential_of_hom_eq Interface.emptyRelabelling.symm
@@ -873,6 +883,7 @@ theorem exponential_coevaluation_ofDual (R : InterfaceProg Sym) :
     (Interface.tensorRelabelling R.dual R).symm _ (InterfaceProg.toCalculus.map_preimage _)
     (toCalculus.map_preimage _) (CalculusCfg.exponential_coevaluation _)
 
+/-- The exponential of the cap `R ⊗ R* → I` of `Prog` is the cap of `Cfg`. -/
 theorem exponential_evaluation_ofDual (R : InterfaceProg Sym) :
     exponential (ε_ R.dual R) = ε_ (of R).dual (of R) :=
   exponential_of_hom_eq (Interface.tensorRelabelling R R.dual).symm.symm
@@ -924,14 +935,17 @@ noncomputable def smul (c : ℝ≥0∞) (f : R ⟶ S) : R ⟶ S :=
 noncomputable def zero (R S : InterfaceCfg Sym) : R ⟶ S :=
   InducedCategory.homMk (CalculusCfg.zero _ _)
 
+/-- A sum of morphisms, read in `Sym`, is the sum of their readings. -/
 theorem toSym_sum {ι : Type*} (i : R.symbols ⊕ S.symbols ↪ Sym) (f : ι → (R ⟶ S)) :
     toSym i (sum f) = ∑' j, toSym i (f j) :=
   CalculusCfg.toSym_sum (R := Interface.toCfg R) (S := Interface.toCfg S) i fun j => (f j).hom
 
+/-- A multiple of a morphism, read in `Sym`, is the multiple of its reading. -/
 theorem toSym_smul (i : R.symbols ⊕ S.symbols ↪ Sym) (c : ℝ≥0∞) (f : R ⟶ S) :
     toSym i (smul c f) = c • toSym i f :=
   CalculusCfg.toSym_smul (R := Interface.toCfg R) (S := Interface.toCfg S) i c f.hom
 
+/-- The zero morphism, read in `Sym`, is the zero series. -/
 theorem toSym_zero (i : R.symbols ⊕ S.symbols ↪ Sym) : toSym i (zero R S) = 0 :=
   CalculusCfg.toSym_zero (R := Interface.toCfg R) (S := Interface.toCfg S) i
 

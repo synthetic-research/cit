@@ -508,22 +508,22 @@
     {
      "name": "Contraction.AtOne.CalculusProg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 181
+     "line": 186
     },
     {
      "name": "Contraction.AtOne.CalculusProg.rigidCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 188
+     "line": 193
     },
     {
      "name": "Contraction.AtOne.CalculusProg.homEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 267
+     "line": 272
     },
     {
      "name": "Contraction.AtOne.CalculusProg.toSym_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 278
+     "line": 283
     }
    ],
    "proofs": [
@@ -821,17 +821,17 @@
     {
      "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_ne_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 344
+     "line": 340
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 350
+     "line": 346
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.scalars",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean",
-     "line": 371
+     "line": 367
     },
     {
      "name": "Contraction.AtOne.Series.isScalar_zero",
@@ -1391,7 +1391,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -1499,7 +1499,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -1654,7 +1654,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -1664,7 +1664,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 181
+     "line": 186
     }
    ],
    "proofs": [
@@ -1815,7 +1815,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -1944,7 +1944,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -2527,7 +2527,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -2700,7 +2700,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -2813,7 +2813,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -2918,7 +2918,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -3074,7 +3074,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -3203,7 +3203,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -3213,7 +3213,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg.rigidCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 188
+     "line": 193
     },
     {
      "name": "Contraction.Logic.Prog.monoidalClosed",
@@ -3495,7 +3495,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -3505,7 +3505,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg.rigidCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 188
+     "line": 193
     },
     {
      "name": "Contraction.AtOne.InterfaceProg",
@@ -3728,7 +3728,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -3738,7 +3738,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 181
+     "line": 186
     },
     {
      "name": "Contraction.Logic.SlackType.starAutonomy",
@@ -3860,7 +3860,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -3870,7 +3870,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 181
+     "line": 186
     }
    ],
    "proofs": [
@@ -3992,7 +3992,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.AtOne.SortedSeries.executionRules",
@@ -4002,7 +4002,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 181
+     "line": 186
     }
    ],
    "proofs": [
@@ -13417,7 +13417,7 @@
    "section": "8.1",
    "section_title": "The category",
    "status_class": "Lean",
-   "status": "Lean: for the paper's own interfaces, finite sets of symbols of the infinite set Sym with a sign each, the theorem in one statement, Contraction.AtOne.InterfaceCfg.compactClosed, at de88273b: the morphisms of Definition 8.1, those of Prog with the same series, Contraction.AtOne.InterfaceCfg.homEquivProg and Contraction.AtOne.InterfaceCfg.homEquiv, and, read in Sym, its composite, identity and tensor product, the last for interfaces with no common symbol, Contraction.AtOne.InterfaceCfg.toSym_comp, Contraction.AtOne.InterfaceCfg.toSym_id and Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint; (1) Contraction.AtOne.InterfaceCfg.symmetricCategory, Contraction.AtOne.InterfaceCfg.rigidCategory, Contraction.AtOne.InterfaceCfg.exponential_structure, Contraction.AtOne.InterfaceCfg.toSym_cup and Contraction.AtOne.InterfaceCfg.toSym_cap; (2) Contraction.AtOne.InterfaceCfg.sum, Contraction.AtOne.InterfaceCfg.smul, Contraction.AtOne.InterfaceCfg.comp_sum, Contraction.AtOne.InterfaceCfg.sum_comp, Contraction.AtOne.InterfaceCfg.comp_smul, Contraction.AtOne.InterfaceCfg.smul_comp, Contraction.AtOne.InterfaceCfg.tensorHom_sum, Contraction.AtOne.InterfaceCfg.sum_tensorHom, Contraction.AtOne.InterfaceCfg.tensorHom_smul, Contraction.AtOne.InterfaceCfg.smul_tensorHom, Contraction.AtOne.InterfaceCfg.comp_zero, Contraction.AtOne.InterfaceCfg.zero_comp, Contraction.AtOne.InterfaceCfg.scalarEquiv_homEquivProg, Contraction.AtOne.InterfaceCfg.scalarEquiv_comp and Contraction.AtOne.InterfaceCfg.scalarEquiv_id; (3) from Lemma 8.2, Contraction.AtOne.InterfaceCfg.exponential_comp, read in Sym by Contraction.AtOne.InterfaceCfg.toSym_exponential_comp, with Contraction.AtOne.InterfaceCfg.exponential_id and Contraction.AtOne.InterfaceCfg.exponential_tensorHom, so that the exponential is a functor, the identity on objects, Contraction.AtOne.InterfaceCfg.exponentialFunctor, and strict symmetric monoidal, Contraction.AtOne.InterfaceCfg.exponentialFunctorBraided; (4) Contraction.AtOne.InterfaceCfg.exponential_injective_of_ne_top, which needs finite weights on one side only, Contraction.AtOne.InterfaceCfg.exponential_injective_of_oneOutput and Contraction.AtOne.InterfaceCfg.exponential_witness; and, in Sym, the series at 1 under the product, with the expectation as execution, are a model of the rules of execution in one set of symbols, Contraction.AtOne.CfgSeries.instOneSetExecution, in which the composite of Cfg is execution, Contraction.AtOne.InterfaceCfg.toSym_comp_execute, at de88273b. Built through the functor to Cfg on interfaces as finite types of signed ports, full, faithful and monoidal, Contraction.AtOne.InterfaceCfg.toCalculusMonoidal, an equivalence, Contraction.AtOne.InterfaceCfg.equivalence, at de88273b, from the theorem there in one statement, Contraction.AtOne.CalculusCfg.compactClosed, at 3616b770. There Cfg is Prog of the series at 1 under the product, which satisfy the rules of execution, Contraction.AtOne.SortedCfgSeries.executionRules, so that (1) and (2) need no Lemma 8.2: (1) Contraction.AtOne.CalculusCfg.symmetricCategory, Contraction.AtOne.CalculusCfg.rigidCategory and Contraction.AtOne.CalculusCfg.exponential_structure; (2) Contraction.AtOne.CalculusCfg.sum, Contraction.AtOne.CalculusCfg.smul, Contraction.AtOne.CalculusCfg.comp_sum, Contraction.AtOne.CalculusCfg.sum_comp, Contraction.AtOne.CalculusCfg.comp_smul, Contraction.AtOne.CalculusCfg.smul_comp, Contraction.AtOne.CalculusCfg.tensorHom_sum, Contraction.AtOne.CalculusCfg.sum_tensorHom, Contraction.AtOne.CalculusCfg.tensorHom_smul, Contraction.AtOne.CalculusCfg.smul_tensorHom, Contraction.AtOne.CalculusCfg.comp_zero, Contraction.AtOne.CalculusCfg.zero_comp, Contraction.AtOne.CalculusCfg.comp_val_of_unit and Contraction.AtOne.CalculusCfg.id_unit_val; of (3), the identities and the tensor products, Contraction.AtOne.CalculusCfg.exponential_id and Contraction.AtOne.CalculusCfg.exponential_tensorHom; (4) Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top, Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput and Contraction.AtOne.CalculusCfg.exponential_witness, at main ab0ad66c; and the composition law of (3), from Lemma 8.2, Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is a functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 3616b770, strict symmetric monoidal, Contraction.AtOne.CalculusCfg.exponentialFunctorBraided, at de88273b",
+   "status": "Lean: for the paper's own interfaces, finite sets of symbols of the infinite set Sym with a sign each, the theorem in one statement, Contraction.AtOne.InterfaceCfg.compactClosed, at de88273b: the morphisms of Definition 8.1, those of Prog with the same series, Contraction.AtOne.InterfaceCfg.homEquivProg, and, read in Sym for interfaces with no common symbol, its morphisms, Contraction.AtOne.InterfaceCfg.homEquiv, its composite, for three interfaces pairwise so, Contraction.AtOne.InterfaceCfg.toSym_comp, and its tensor product, Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint, and its identity, read on a relabelled copy of the interface, Contraction.AtOne.InterfaceCfg.toSym_id; (1) Contraction.AtOne.InterfaceCfg.symmetricCategory, Contraction.AtOne.InterfaceCfg.rigidCategory, Contraction.AtOne.InterfaceCfg.exponential_structure, Contraction.AtOne.InterfaceCfg.toSym_cup and Contraction.AtOne.InterfaceCfg.toSym_cap; (2) Contraction.AtOne.InterfaceCfg.sum, Contraction.AtOne.InterfaceCfg.smul, Contraction.AtOne.InterfaceCfg.comp_sum, Contraction.AtOne.InterfaceCfg.sum_comp, Contraction.AtOne.InterfaceCfg.comp_smul, Contraction.AtOne.InterfaceCfg.smul_comp, Contraction.AtOne.InterfaceCfg.tensorHom_sum, Contraction.AtOne.InterfaceCfg.sum_tensorHom, Contraction.AtOne.InterfaceCfg.tensorHom_smul, Contraction.AtOne.InterfaceCfg.smul_tensorHom, Contraction.AtOne.InterfaceCfg.comp_zero, Contraction.AtOne.InterfaceCfg.zero_comp, Contraction.AtOne.InterfaceCfg.scalarEquiv_homEquivProg, Contraction.AtOne.InterfaceCfg.scalarEquiv_comp and Contraction.AtOne.InterfaceCfg.scalarEquiv_id; (3) from Lemma 8.2, Contraction.AtOne.InterfaceCfg.exponential_comp, read in Sym by Contraction.AtOne.InterfaceCfg.toSym_exponential_comp, with Contraction.AtOne.InterfaceCfg.exponential_id and Contraction.AtOne.InterfaceCfg.exponential_tensorHom, so that the exponential is a functor, the identity on objects, Contraction.AtOne.InterfaceCfg.exponentialFunctor, and strict symmetric monoidal, Contraction.AtOne.InterfaceCfg.exponentialFunctorBraided; (4) Contraction.AtOne.InterfaceCfg.exponential_injective_of_ne_top, which needs finite weights on one side only, Contraction.AtOne.InterfaceCfg.exponential_injective_of_oneOutput and Contraction.AtOne.InterfaceCfg.exponential_witness, at de88273b. Built through the functor to Cfg on interfaces as finite types of signed ports, full, faithful and monoidal, Contraction.AtOne.InterfaceCfg.toCalculusMonoidal, an equivalence, Contraction.AtOne.InterfaceCfg.equivalence, at de88273b, from the facts that the theorem there states in one statement, Contraction.AtOne.CalculusCfg.compactClosed, at 3616b770. There Cfg is Prog of the series at 1 under the product, which satisfy the rules of execution, Contraction.AtOne.SortedCfgSeries.executionRules, so that (1) and (2) need no Lemma 8.2: (1) Contraction.AtOne.CalculusCfg.symmetricCategory, Contraction.AtOne.CalculusCfg.rigidCategory and Contraction.AtOne.CalculusCfg.exponential_structure; (2) Contraction.AtOne.CalculusCfg.sum, Contraction.AtOne.CalculusCfg.smul, Contraction.AtOne.CalculusCfg.comp_sum, Contraction.AtOne.CalculusCfg.sum_comp, Contraction.AtOne.CalculusCfg.comp_smul, Contraction.AtOne.CalculusCfg.smul_comp, Contraction.AtOne.CalculusCfg.tensorHom_sum, Contraction.AtOne.CalculusCfg.sum_tensorHom, Contraction.AtOne.CalculusCfg.tensorHom_smul, Contraction.AtOne.CalculusCfg.smul_tensorHom, Contraction.AtOne.CalculusCfg.comp_zero, Contraction.AtOne.CalculusCfg.zero_comp, Contraction.AtOne.CalculusCfg.comp_val_of_unit and Contraction.AtOne.CalculusCfg.id_unit_val; of (3), the identities and the tensor products, Contraction.AtOne.CalculusCfg.exponential_id and Contraction.AtOne.CalculusCfg.exponential_tensorHom; (4) Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top, Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput and Contraction.AtOne.CalculusCfg.exponential_witness, at main ab0ad66c; and the composition law of (3), from Lemma 8.2, Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is a functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 3616b770, strict symmetric monoidal, Contraction.AtOne.CalculusCfg.exponentialFunctorBraided, at de88273b",
    "lean": [
     {
      "name": "Contraction.AtOne.InterfaceCfg.compactClosed",
@@ -13427,22 +13427,17 @@
     {
      "name": "Contraction.AtOne.InterfaceCfg.homEquivProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 375
+     "line": 371
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.homEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 396
+     "line": 392
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.toSym_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 406
-    },
-    {
-     "name": "Contraction.AtOne.InterfaceCfg.toSym_id",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 426
+     "line": 402
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint",
@@ -13450,9 +13445,14 @@
      "line": 629
     },
     {
+     "name": "Contraction.AtOne.InterfaceCfg.toSym_id",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
+     "line": 422
+    },
+    {
      "name": "Contraction.AtOne.InterfaceCfg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 558
+     "line": 554
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.rigidCategory",
@@ -13462,7 +13462,7 @@
     {
      "name": "Contraction.AtOne.InterfaceCfg.exponential_structure",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 887
+     "line": 898
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.toSym_cup",
@@ -13477,77 +13477,77 @@
     {
      "name": "Contraction.AtOne.InterfaceCfg.sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 916
+     "line": 927
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 920
+     "line": 931
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.comp_sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 939
+     "line": 953
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.sum_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 944
+     "line": 958
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.comp_smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 949
+     "line": 963
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.smul_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 953
+     "line": 967
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.tensorHom_sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 969
+     "line": 983
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.sum_tensorHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 977
+     "line": 991
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.tensorHom_smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 985
+     "line": 999
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.smul_tensorHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 993
+     "line": 1007
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.comp_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 957
+     "line": 971
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.zero_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 961
+     "line": 975
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.scalarEquiv_homEquivProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 460
+     "line": 456
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.scalarEquiv_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 466
+     "line": 462
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.scalarEquiv_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 476
+     "line": 472
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.exponential_comp",
@@ -13582,32 +13582,22 @@
     {
      "name": "Contraction.AtOne.InterfaceCfg.exponential_injective_of_ne_top",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 1013
+     "line": 1027
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.exponential_injective_of_oneOutput",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 1030
+     "line": 1044
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.exponential_witness",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 1115
-    },
-    {
-     "name": "Contraction.AtOne.CfgSeries.instOneSetExecution",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/ProductModel.lean",
-     "line": 164
-    },
-    {
-     "name": "Contraction.AtOne.InterfaceCfg.toSym_comp_execute",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/ProductModel.lean",
-     "line": 201
+     "line": 1129
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.toCalculusMonoidal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
-     "line": 553
+     "line": 549
     },
     {
      "name": "Contraction.AtOne.InterfaceCfg.equivalence",
@@ -13792,8 +13782,8 @@
    "title": "No products of interfaces",
    "label": "copying:prop-cfg-products",
    "file": "sections/s8-configurations.tex",
-   "line": 307,
-   "end_line": 318,
+   "line": 304,
+   "end_line": 315,
    "section": "8.1",
    "section_title": "The category",
    "status_class": "by hand",
@@ -13827,8 +13817,8 @@
    "title": "Biproducts after splitting",
    "label": "copying:thm-biproducts",
    "file": "sections/s8-configurations.tex",
-   "line": 354,
-   "end_line": 376,
+   "line": 351,
+   "end_line": 373,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -13865,8 +13855,8 @@
    "title": "Countable biproducts of the unit",
    "label": "cfg:rem-countable-biproduct",
    "file": "sections/s8-configurations.tex",
-   "line": 394,
-   "end_line": 408,
+   "line": 391,
+   "end_line": 405,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -13901,8 +13891,8 @@
    "title": "A Lafont category",
    "label": "copying:thm-lafont",
    "file": "sections/s8-configurations.tex",
-   "line": 445,
-   "end_line": 489,
+   "line": 442,
+   "end_line": 486,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -13948,8 +13938,8 @@
    "title": "The free exponential",
    "label": "cfg:cor-free-exponential",
    "file": "sections/s8-configurations.tex",
-   "line": 518,
-   "end_line": 535,
+   "line": 515,
+   "end_line": 532,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -13992,8 +13982,8 @@
    "title": "The exponential of the unit",
    "label": "cfg:lem-exp-unit",
    "file": "sections/s8-configurations.tex",
-   "line": 541,
-   "end_line": 560,
+   "line": 538,
+   "end_line": 557,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -14029,8 +14019,8 @@
    "title": "Not Lafont before splitting",
    "label": "copying:prop-cfg-lafont",
    "file": "sections/s8-configurations.tex",
-   "line": 578,
-   "end_line": 582,
+   "line": 575,
+   "end_line": 579,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -14062,8 +14052,8 @@
    "title": "Infinite weights are forced",
    "label": "copying:prop-infinite",
    "file": "sections/s8-configurations.tex",
-   "line": 612,
-   "end_line": 627,
+   "line": 609,
+   "end_line": 624,
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "by hand",
@@ -14072,8 +14062,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 630,
-     "end_line": 652
+     "line": 627,
+     "end_line": 649
     }
    ],
    "cites": [
@@ -14097,8 +14087,8 @@
    "title": "The foci along the exponential",
    "label": "copying:rem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 673,
-   "end_line": 700,
+   "line": 670,
+   "end_line": 697,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -14125,8 +14115,8 @@
    "title": "\\Slack\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:def-types",
    "file": "sections/s8-configurations.tex",
-   "line": 737,
-   "end_line": 751,
+   "line": 734,
+   "end_line": 748,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "none",
@@ -14158,8 +14148,8 @@
    "title": "\\Intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:def-closure-types",
    "file": "sections/s8-configurations.tex",
-   "line": 753,
-   "end_line": 764,
+   "line": 750,
+   "end_line": 761,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "none",
@@ -14187,8 +14177,8 @@
    "title": "\\Slack\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:prop-slack",
    "file": "sections/s8-configurations.tex",
-   "line": 790,
-   "end_line": 806,
+   "line": 787,
+   "end_line": 803,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -14230,8 +14220,8 @@
    "title": "The \\intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:lem-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 843,
-   "end_line": 872,
+   "line": 840,
+   "end_line": 869,
    "section": "8.3",
    "section_title": "Types",
    "status_class": "by hand",
@@ -14274,8 +14264,8 @@
    "title": "Interpretations and lifts over $\\Kar(\\Cfg)$",
    "label": "cfg:def-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 893,
-   "end_line": 917,
+   "line": 890,
+   "end_line": 914,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -14313,8 +14303,8 @@
    "title": "Lifts are comonads, and points of \\slack\\ types are rigid",
    "label": "cfg:prop-rigid",
    "file": "sections/s8-configurations.tex",
-   "line": 919,
-   "end_line": 932,
+   "line": 916,
+   "end_line": 929,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14323,8 +14313,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 935,
-     "end_line": 952
+     "line": 932,
+     "end_line": 949
     },
     {
      "file": "sections/app-proofs-configurations.tex",
@@ -14368,8 +14358,8 @@
    "title": "Least and greatest lifts of the \\intv\\ and \\tgt\\ kinds",
    "label": "cfg:prop-closure-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 958,
-   "end_line": 1006,
+   "line": 955,
+   "end_line": 1003,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14404,8 +14394,8 @@
    "title": "MELL is sound over $\\Kar(\\Cfg)$",
    "label": "cfg:thm-sound",
    "file": "sections/s8-configurations.tex",
-   "line": 1015,
-   "end_line": 1038,
+   "line": 1012,
+   "end_line": 1035,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14457,8 +14447,8 @@
    "title": "MELL is sound in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-sound-closure",
    "file": "sections/s8-configurations.tex",
-   "line": 1044,
-   "end_line": 1068,
+   "line": 1041,
+   "end_line": 1065,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14497,8 +14487,8 @@
    "title": "Proofs with units",
    "label": "cfg:lem-unit-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1101,
-   "end_line": 1131,
+   "line": 1098,
+   "end_line": 1128,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14546,8 +14536,8 @@
    "title": "Test comonoids and comparison lifts",
    "label": "cfg:def-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1145,
-   "end_line": 1170,
+   "line": 1142,
+   "end_line": 1167,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -14572,8 +14562,8 @@
    "title": "Comparison lifts are lifts",
    "label": "cfg:prop-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1172,
-   "end_line": 1177,
+   "line": 1169,
+   "end_line": 1174,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14611,8 +14601,8 @@
    "title": "Meets of lifts",
    "label": "cfg:prop-meets",
    "file": "sections/s8-configurations.tex",
-   "line": 1180,
-   "end_line": 1198,
+   "line": 1177,
+   "end_line": 1195,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14648,8 +14638,8 @@
    "title": "Every lift is a meet of comparison lifts",
    "label": "cfg:thm-every-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1205,
-   "end_line": 1214,
+   "line": 1202,
+   "end_line": 1211,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14684,8 +14674,8 @@
    "title": "Liftings of monads",
    "label": "cfg:rem-ksu",
    "file": "sections/s8-configurations.tex",
-   "line": 1217,
-   "end_line": 1231,
+   "line": 1214,
+   "end_line": 1228,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -14713,8 +14703,8 @@
    "title": "The lifts of this section",
    "label": "cfg:ex-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1233,
-   "end_line": 1276,
+   "line": 1230,
+   "end_line": 1273,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14751,8 +14741,8 @@
    "title": "Multiplicative linear logic over configurations",
    "label": "cfg:thm-mll",
    "file": "sections/s8-configurations.tex",
-   "line": 1292,
-   "end_line": 1315,
+   "line": 1289,
+   "end_line": 1312,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -14791,8 +14781,8 @@
    "title": "Convex foci",
    "label": "cfg:prop-convex",
    "file": "sections/s8-configurations.tex",
-   "line": 1347,
-   "end_line": 1357,
+   "line": 1344,
+   "end_line": 1354,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -14801,8 +14791,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 1360,
-     "end_line": 1377
+     "line": 1357,
+     "end_line": 1374
     }
    ],
    "cites": [
@@ -14827,8 +14817,8 @@
    "title": "Intuitionistic multiplicative linear logic with units",
    "label": "cfg:prop-imll-units",
    "file": "sections/s8-configurations.tex",
-   "line": 1407,
-   "end_line": 1442,
+   "line": 1404,
+   "end_line": 1439,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -14867,8 +14857,8 @@
    "title": "The unit",
    "label": "cfg:rem-mll-unit",
    "file": "sections/s8-configurations.tex",
-   "line": 1479,
-   "end_line": 1535,
+   "line": 1476,
+   "end_line": 1532,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -14916,8 +14906,8 @@
    "title": "The crossed linking at finite foci",
    "label": "cfg:thm-crossed",
    "file": "sections/s8-configurations.tex",
-   "line": 1559,
-   "end_line": 1584,
+   "line": 1556,
+   "end_line": 1581,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -14963,8 +14953,8 @@
    "title": "Merging copies",
    "label": "cfg:lem-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 1629,
-   "end_line": 1641,
+   "line": 1626,
+   "end_line": 1638,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15008,8 +14998,8 @@
    "title": "Proofs with tensor conclusions",
    "label": "cfg:lem-tensor-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1668,
-   "end_line": 1676,
+   "line": 1665,
+   "end_line": 1673,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15046,8 +15036,8 @@
    "title": "The count lift",
    "label": "cfg:thm-count-depth",
    "file": "sections/s8-configurations.tex",
-   "line": 1679,
-   "end_line": 1691,
+   "line": 1676,
+   "end_line": 1688,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15093,8 +15083,8 @@
    "title": "Sharpness",
    "label": "cfg:rem-count-sharp",
    "file": "sections/s8-configurations.tex",
-   "line": 1716,
-   "end_line": 1726,
+   "line": 1713,
+   "end_line": 1723,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15121,8 +15111,8 @@
    "title": "Sequents without uniform points, and classical MELL",
    "label": "cfg:prop-no-points",
    "file": "sections/s8-configurations.tex",
-   "line": 1734,
-   "end_line": 1748,
+   "line": 1731,
+   "end_line": 1745,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15159,8 +15149,8 @@
    "title": "Proofs with an exponential conclusion",
    "label": "cfg:lem-promotion-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1776,
-   "end_line": 1781,
+   "line": 1773,
+   "end_line": 1778,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15196,8 +15186,8 @@
    "title": "Four lifts suffice",
    "label": "cfg:thm-four-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1799,
-   "end_line": 1819,
+   "line": 1796,
+   "end_line": 1816,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15237,8 +15227,8 @@
    "title": "One lift for each focus with four scalars",
    "label": "cfg:thm-one-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1840,
-   "end_line": 1852,
+   "line": 1837,
+   "end_line": 1849,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15275,8 +15265,8 @@
    "title": "Single lifts",
    "label": "cfg:thm-single-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1869,
-   "end_line": 1890,
+   "line": 1866,
+   "end_line": 1887,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15312,8 +15302,8 @@
    "title": "Deeper exponentials",
    "label": "cfg:thm-deeper",
    "file": "sections/s8-configurations.tex",
-   "line": 1899,
-   "end_line": 1921,
+   "line": 1896,
+   "end_line": 1918,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15348,8 +15338,8 @@
    "title": "Trees of a formula",
    "label": "cfg:lem-formula-trees",
    "file": "sections/s8-configurations.tex",
-   "line": 1961,
-   "end_line": 1980,
+   "line": 1958,
+   "end_line": 1977,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15396,8 +15386,8 @@
    "title": "Patterns and templates",
    "label": "cfg:def-templates",
    "file": "sections/s8-configurations.tex",
-   "line": 2025,
-   "end_line": 2050,
+   "line": 2022,
+   "end_line": 2047,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -15420,8 +15410,8 @@
    "title": "Proofs act through their responses",
    "label": "cfg:lem-responses",
    "file": "sections/s8-configurations.tex",
-   "line": 2056,
-   "end_line": 2066,
+   "line": 2053,
+   "end_line": 2063,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15457,8 +15447,8 @@
    "title": "Responses with templates come from proofs",
    "label": "cfg:lem-reconstruction",
    "file": "sections/s8-configurations.tex",
-   "line": 2073,
-   "end_line": 2077,
+   "line": 2070,
+   "end_line": 2074,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15494,8 +15484,8 @@
    "title": "The forest and repetition lifts",
    "label": "cfg:def-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2125,
-   "end_line": 2138,
+   "line": 2122,
+   "end_line": 2135,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -15520,8 +15510,8 @@
    "title": "The forest and repetition lifts are lifts",
    "label": "cfg:prop-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2143,
-   "end_line": 2149,
+   "line": 2140,
+   "end_line": 2146,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15558,8 +15548,8 @@
    "title": "Two lifts for positive sequents",
    "label": "cfg:thm-two-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2152,
-   "end_line": 2166,
+   "line": 2149,
+   "end_line": 2163,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15603,8 +15593,8 @@
    "title": "Both lifts are needed",
    "label": "cfg:rem-both-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2187,
-   "end_line": 2203,
+   "line": 2184,
+   "end_line": 2200,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15649,8 +15639,8 @@
    "title": "Rational means do not suffice",
    "label": "cfg:prop-rational-means",
    "file": "sections/s8-configurations.tex",
-   "line": 2209,
-   "end_line": 2217,
+   "line": 2206,
+   "end_line": 2214,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15690,8 +15680,8 @@
    "title": "The exponential in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 2247,
-   "end_line": 2266,
+   "line": 2244,
+   "end_line": 2263,
    "section": "8.8",
    "section_title": "The \\intv\\ and \\tgt\\ kinds",
    "status_class": "by hand",
@@ -15732,8 +15722,8 @@
    "title": "Copies under the comonoid maps",
    "label": "cfg:cor-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 2336,
-   "end_line": 2346,
+   "line": 2333,
+   "end_line": 2343,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15742,8 +15732,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2349,
-     "end_line": 2358
+     "line": 2346,
+     "end_line": 2355
     }
    ],
    "cites": [
@@ -15767,8 +15757,8 @@
    "title": "Plain terms survive",
    "label": "cfg:lem-survive",
    "file": "sections/s8-configurations.tex",
-   "line": 2426,
-   "end_line": 2438,
+   "line": 2423,
+   "end_line": 2435,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15805,8 +15795,8 @@
    "title": "Two ways to remove plain terms",
    "label": "cfg:cor-clean",
    "file": "sections/s8-configurations.tex",
-   "line": 2446,
-   "end_line": 2458,
+   "line": 2443,
+   "end_line": 2455,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15815,8 +15805,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2461,
-     "end_line": 2464
+     "line": 2458,
+     "end_line": 2461
     }
    ],
    "cites": [
@@ -15841,8 +15831,8 @@
    "title": "Support and runs",
    "label": "cfg:lem-runs",
    "file": "sections/s8-configurations.tex",
-   "line": 2466,
-   "end_line": 2479,
+   "line": 2463,
+   "end_line": 2476,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15882,8 +15872,8 @@
    "title": "Decoding at a generic input",
    "label": "cfg:lem-decode",
    "file": "sections/s8-configurations.tex",
-   "line": 2488,
-   "end_line": 2493,
+   "line": 2485,
+   "end_line": 2490,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15916,8 +15906,8 @@
    "title": "Cut elimination with parameters",
    "label": "cfg:lem-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2500,
-   "end_line": 2504,
+   "line": 2497,
+   "end_line": 2501,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15965,8 +15955,8 @@
    "title": "Exposing a name",
    "label": "cfg:lem-expose",
    "file": "sections/s8-configurations.tex",
-   "line": 2521,
-   "end_line": 2536,
+   "line": 2518,
+   "end_line": 2533,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16002,8 +15992,8 @@
    "title": "Recognition at a generic point",
    "label": "cfg:thm-generic",
    "file": "sections/s8-configurations.tex",
-   "line": 2543,
-   "end_line": 2554,
+   "line": 2540,
+   "end_line": 2551,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16044,8 +16034,8 @@
    "title": "Reading at fresh names",
    "label": "cfg:cor-fresh",
    "file": "sections/s8-configurations.tex",
-   "line": 2567,
-   "end_line": 2575,
+   "line": 2564,
+   "end_line": 2572,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16054,8 +16044,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2578,
-     "end_line": 2583
+     "line": 2575,
+     "end_line": 2580
     }
    ],
    "cites": [
@@ -16079,8 +16069,8 @@
    "title": "Points of a term interpretation",
    "label": "cfg:lem-term-points",
    "file": "sections/s8-configurations.tex",
-   "line": 2606,
-   "end_line": 2617,
+   "line": 2603,
+   "end_line": 2614,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16118,8 +16108,8 @@
    "title": "Points are derivations",
    "label": "cfg:lem-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2623,
-   "end_line": 2628,
+   "line": 2620,
+   "end_line": 2625,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16155,8 +16145,8 @@
    "title": "Operations with atomic results",
    "label": "cfg:thm-atomic",
    "file": "sections/s8-configurations.tex",
-   "line": 2635,
-   "end_line": 2640,
+   "line": 2632,
+   "end_line": 2637,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16196,8 +16186,8 @@
    "title": "Definability",
    "label": "cfg:cor-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2650,
-   "end_line": 2654,
+   "line": 2647,
+   "end_line": 2651,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16206,8 +16196,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2657,
-     "end_line": 2666
+     "line": 2654,
+     "end_line": 2663
     }
    ],
    "cites": [
@@ -16232,8 +16222,8 @@
    "title": "Removing a continuation",
    "label": "cfg:lem-continuation",
    "file": "sections/s8-configurations.tex",
-   "line": 2686,
-   "end_line": 2695,
+   "line": 2683,
+   "end_line": 2692,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16265,8 +16255,8 @@
    "title": "Readings at the foci",
    "label": "cfg:lem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2702,
-   "end_line": 2717,
+   "line": 2699,
+   "end_line": 2714,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16304,8 +16294,8 @@
    "title": "Two monoid foci",
    "label": "cfg:thm-monoid-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2724,
-   "end_line": 2734,
+   "line": 2721,
+   "end_line": 2731,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16344,8 +16334,8 @@
    "title": "Two unit monoids",
    "label": "cfg:thm-unit-monoids",
    "file": "sections/s8-configurations.tex",
-   "line": 2764,
-   "end_line": 2776,
+   "line": 2761,
+   "end_line": 2773,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16381,8 +16371,8 @@
    "title": "What the observations supply",
    "label": "cfg:rem-supply",
    "file": "sections/s8-configurations.tex",
-   "line": 2785,
-   "end_line": 2819,
+   "line": 2782,
+   "end_line": 2816,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16411,8 +16401,8 @@
    "title": "Intrinsic observations",
    "label": "cfg:rem-intrinsic",
    "file": "sections/s8-configurations.tex",
-   "line": 2851,
-   "end_line": 2856,
+   "line": 2848,
+   "end_line": 2853,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16439,8 +16429,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s8-configurations.tex",
-   "line": 2879,
-   "end_line": 2910,
+   "line": 2876,
+   "end_line": 2907,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -16478,8 +16468,8 @@
    "title": "Series of proofs with additives",
    "label": "cfg:def-mall-series",
    "file": "sections/s8-configurations.tex",
-   "line": 2942,
-   "end_line": 2963,
+   "line": 2939,
+   "end_line": 2960,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "none",
@@ -16509,8 +16499,8 @@
    "title": "Cut elimination with additives",
    "label": "cfg:lem-mall-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2965,
-   "end_line": 2970,
+   "line": 2962,
+   "end_line": 2967,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -16544,8 +16534,8 @@
    "title": "Gustave's function",
    "label": "cfg:thm-gustave",
    "file": "sections/s8-configurations.tex",
-   "line": 2982,
-   "end_line": 3004,
+   "line": 2979,
+   "end_line": 3001,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -16580,8 +16570,8 @@
    "title": "Proof structures",
    "label": "cfg:def-structures",
    "file": "sections/s8-configurations.tex",
-   "line": 3088,
-   "end_line": 3117,
+   "line": 3085,
+   "end_line": 3114,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "none",
@@ -16606,8 +16596,8 @@
    "title": "Equal series, equal structures",
    "label": "cfg:thm-equal-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3119,
-   "end_line": 3133,
+   "line": 3116,
+   "end_line": 3130,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16643,8 +16633,8 @@
    "title": "Structures and relations",
    "label": "cfg:lem-structure-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3156,
-   "end_line": 3161,
+   "line": 3153,
+   "end_line": 3158,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16676,8 +16666,8 @@
    "title": "A structure fixes the series",
    "label": "cfg:lem-structure-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3211,
-   "end_line": 3214,
+   "line": 3208,
+   "end_line": 3211,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16717,8 +16707,8 @@
    "title": "The series of a proof fixes its relation",
    "label": "cfg:lem-series-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3280,
-   "end_line": 3295,
+   "line": 3277,
+   "end_line": 3292,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16757,8 +16747,8 @@
    "title": "Proofs with cuts",
    "label": "cfg:rem-equal-series-cuts",
    "file": "sections/s8-configurations.tex",
-   "line": 3324,
-   "end_line": 3338,
+   "line": 3321,
+   "end_line": 3335,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16784,8 +16774,8 @@
    "title": "Finite sets",
    "label": "cfg:rem-finite-sets",
    "file": "sections/s8-configurations.tex",
-   "line": 3341,
-   "end_line": 3363,
+   "line": 3338,
+   "end_line": 3360,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16810,8 +16800,8 @@
    "title": "Two elements do not separate",
    "label": "cfg:prop-two-elements",
    "file": "sections/s8-configurations.tex",
-   "line": 3366,
-   "end_line": 3382,
+   "line": 3363,
+   "end_line": 3379,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16844,8 +16834,8 @@
    "title": "Configurations are relational points",
    "label": "cfg:lem-relational-points",
    "file": "sections/s8-configurations.tex",
-   "line": 3415,
-   "end_line": 3424,
+   "line": 3412,
+   "end_line": 3421,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16884,8 +16874,8 @@
    "title": "Two configurations identify a proof",
    "label": "cfg:cor-two-configurations",
    "file": "sections/s8-configurations.tex",
-   "line": 3434,
-   "end_line": 3441,
+   "line": 3431,
+   "end_line": 3438,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16921,8 +16911,8 @@
    "title": "One configuration does not suffice",
    "label": "cfg:rem-one-configuration",
    "file": "sections/s8-configurations.tex",
-   "line": 3465,
-   "end_line": 3491,
+   "line": 3462,
+   "end_line": 3488,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17729,22 +17719,22 @@
     {
      "name": "Contraction.AtOne.CalculusProg.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 181
+     "line": 186
     },
     {
      "name": "Contraction.AtOne.CalculusProg.rigidCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 188
+     "line": 193
     },
     {
      "name": "Contraction.AtOne.CalculusProg.homEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 267
+     "line": 272
     },
     {
      "name": "Contraction.AtOne.CalculusProg.toSym_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 278
+     "line": 283
     }
    ],
    "fingerprint": "257b5b25e52d21ba",

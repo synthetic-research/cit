@@ -569,7 +569,7 @@
     {
      "name": "Contraction.AtOne.CalculusProg",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 175
+     "line": 180
     },
     {
      "name": "Contraction.Configuration.Capped",
@@ -639,12 +639,12 @@
     {
      "name": "Contraction.AtOne.CalculusProg.homEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 267
+     "line": 272
     },
     {
      "name": "Contraction.AtOne.CalculusProg.toSym_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean",
-     "line": 278
+     "line": 283
     }
    ],
    "proofs": [
