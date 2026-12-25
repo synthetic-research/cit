@@ -15,9 +15,9 @@ field `L` that contains `k`, the configuration algebra `Λ(𝕂)` with its coeff
   products of `𝕂`, and its contractions, with their coefficients read in `L`.
 * `TypesKept.baseChange`, `Natural.baseChange`, `Local.baseChange`, `Staged.baseChange` and
   `Unitary.baseChange`: (C1)–(C4) and (U) carry over from `𝕂` to `𝕂_L`.
-* `classMap L`: the map `Λ(𝕂) → Λ(𝕂_L)` that reads the coefficients in `L`, injective
-  (`classMap_injective`), with `classMap_single` and `toClassAlgebra_mapRange`; when there are
-  infinitely many positions it is a ring homomorphism, `classRingHom L`.
+* `classAlgebraMap L`: the map `Λ(𝕂) → Λ(𝕂_L)` that reads the coefficients in `L`, injective
+  (`classAlgebraMap_injective`), with `classAlgebraMap_single` and `toClassAlgebra_mapRange`; when
+  there are infinitely many positions it is a ring homomorphism, `classAlgebraRingHom L`.
 * `averagedValue_baseChange`: the averaged value `val(C, N)` of `𝕂_L` is that of `𝕂`, read in `L`.
 * `inv_factorial_smul_classWeighted_pow_baseChange` and `locExp_classWeighted_single_baseChange`:
   **Proposition 3.14** for marks in `L`: under (C1) and the standing axiom (C2) of `𝕂`,
@@ -25,6 +25,10 @@ field `L` that contains `k`, the configuration algebra `Λ(𝕂)` with its coeff
   `Λ(𝕂_L)`, with `D_m` the operator of `𝕂_L` and `val(C, N)` that of `𝕂`.
 * `locExp_classWeighted_single_polynomial`: the case of marks in `k[τ] = MvPolynomial ι k`, read in
   `k(τ) = FractionRing (MvPolynomial ι k)`.
+
+The paper's displays for marks in `k[τ]` lie in `Λ(𝕂)[τ]`. Their passage from `Λ(𝕂_{k(τ)})`, by
+the coefficient map along `k[τ] → k(τ)`, which is injective and commutes with `D_m`, is not
+formalised.
 
 The package declarations used are `LinearContractionSystem` with its field `positions_contract`,
 and with `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary`, `contractLinear`, `contractList` and
@@ -67,12 +71,6 @@ theorem baseChange_contract (C : Conf) (N : Finset (Sym2 Pos)) :
       Finsupp.mapRange (algebraMap k L) (map_zero _) (K.contract C N) :=
   rfl
 
-/-- Reading the coefficients in `L` commutes with a map of configurations. -/
-theorem mapDomain_mapRange_algebraMap {f : Conf → Conf} (w : Conf →₀ k) :
-    Finsupp.mapDomain f (Finsupp.mapRange (algebraMap k L) (map_zero _) w) =
-      Finsupp.mapRange (algebraMap k L) (map_zero _) (Finsupp.mapDomain f w) :=
-  Finsupp.mapDomain_mapRange _ _ _ _ (map_add _)
-
 variable {K L}
 
 /-- **(C1)** carries over to the base change. -/
@@ -82,12 +80,12 @@ theorem TypesKept.baseChange (h1 : K.TypesKept) : (K.baseChange L).TypesKept :=
 /-- **(C2)** carries over to the base change. -/
 theorem Natural.baseChange (h2 : K.Natural) : (K.baseChange L).Natural := fun π _ _ hN =>
   (congrArg (Finsupp.mapRange (algebraMap k L) (map_zero _)) (h2 π hN)).trans
-    (mapDomain_mapRange_algebraMap L _).symm
+    (Finsupp.mapDomain_mapRange _ _ _ _ (map_add _)).symm
 
 /-- **(C3)** carries over to the base change. -/
 theorem Local.baseChange (h3 : K.Local) : (K.baseChange L).Local := fun _ _ _ hd hN =>
   (congrArg (Finsupp.mapRange (algebraMap k L) (map_zero _)) (h3 hd hN)).trans
-    (mapDomain_mapRange_algebraMap L _).symm
+    (Finsupp.mapDomain_mapRange _ _ _ _ (map_add _)).symm
 
 /-- **(C4)** carries over to the base change. -/
 theorem Staged.baseChange (h4 : K.Staged) : (K.baseChange L).Staged := by
@@ -112,7 +110,7 @@ variable (K L)
 
 /-- The map `Λ(𝕂) → Λ(𝕂_L)` that reads the coefficients in `L`: the classes of `𝕂_L` are those of
 `𝕂`. -/
-noncomputable def classMap : K.ClassAlgebra →ₗ[k] (K.baseChange L).ClassAlgebra where
+noncomputable def classAlgebraMap : K.ClassAlgebra →ₗ[k] (K.baseChange L).ClassAlgebra where
   toFun x := MonoidAlgebra.map (algebraMap k L).toAddMonoidHom x
   map_add' := MonoidAlgebra.map_add _
   map_smul' c x := by
@@ -121,38 +119,45 @@ noncomputable def classMap : K.ClassAlgebra →ₗ[k] (K.baseChange L).ClassAlge
     ext a
     simp [Algebra.smul_def]
 
-theorem classMap_single (x : K.Classes) (a : k) :
-    K.classMap L (MonoidAlgebra.single x a) = MonoidAlgebra.single x (algebraMap k L a) :=
+/-- The class map reads the coefficient of a class in `L`: `a [x]` goes to `a [x]`, with `a` read
+in `L`. -/
+theorem classAlgebraMap_single (x : K.Classes) (a : k) :
+    K.classAlgebraMap L (MonoidAlgebra.single x a) = MonoidAlgebra.single x (algebraMap k L a) :=
   MonoidAlgebra.map_single _ _ _
 
-theorem classMap_injective : Function.Injective (K.classMap L) :=
+/-- **The class map is injective**: reading the coefficients in `L` loses nothing, since the map
+`k → L` is injective. So `Λ(𝕂)` embeds in `Λ(𝕂_L)`, each class going to the same class. -/
+theorem classAlgebraMap_injective : Function.Injective (K.classAlgebraMap L) :=
   MonoidAlgebra.map_injective _ (algebraMap k L).injective
 
 /-- The class map of `𝕂_L` on a formal combination with its coefficients read in `L` is the class
 map of `𝕂`, read in `L`. -/
 theorem toClassAlgebra_mapRange (w : Conf →₀ k) :
     (K.baseChange L).toClassAlgebra (Finsupp.mapRange (algebraMap k L) (map_zero _) w) =
-      K.classMap L (K.toClassAlgebra w) := by
+      K.classAlgebraMap L (K.toClassAlgebra w) := by
   induction w using Finsupp.induction_linear with
   | zero => simp
   | add v w hv hw =>
     rw [Finsupp.mapRange_add (map_add _), map_add, hv, hw, map_add, map_add]
   | single C a =>
-    rw [Finsupp.mapRange_single, toClassAlgebra_single, toClassAlgebra_single, classMap_single]
+    rw [Finsupp.mapRange_single, toClassAlgebra_single, toClassAlgebra_single,
+      classAlgebraMap_single]
     rfl
 
 /-- The class `[C]` of `𝕂_L` is the class `[C]` of `𝕂`. -/
 theorem toClassAlgebra_baseChange_single (C : Conf) :
     (K.baseChange L).toClassAlgebra (Finsupp.single C 1) =
-      K.classMap L (K.toClassAlgebra (Finsupp.single C 1)) := by
+      K.classAlgebraMap L (K.toClassAlgebra (Finsupp.single C 1)) := by
   rw [← toClassAlgebra_mapRange, Finsupp.mapRange_single, map_one]
 
 /-- With infinitely many positions, `Λ(𝕂) → Λ(𝕂_L)` is a ring homomorphism. -/
-noncomputable def classRingHom [Infinite Pos] : K.ClassAlgebra →+* (K.baseChange L).ClassAlgebra :=
+noncomputable def classAlgebraRingHom [Infinite Pos] :
+    K.ClassAlgebra →+* (K.baseChange L).ClassAlgebra :=
   MonoidAlgebra.mapRingHom K.Classes (algebraMap k L)
 
-theorem classRingHom_apply [Infinite Pos] (x : K.ClassAlgebra) :
-    K.classRingHom L x = K.classMap L x :=
+/-- The ring homomorphism `Λ(𝕂) → Λ(𝕂_L)` is the class map. -/
+theorem classAlgebraRingHom_apply [Infinite Pos] (x : K.ClassAlgebra) :
+    K.classAlgebraRingHom L x = K.classAlgebraMap L x :=
   rfl
 
 /-! ## Averaged values -/
@@ -191,7 +196,7 @@ theorem averagedContraction_mapRange (N : Finset (Sym2 Pos)) (w : Conf →₀ k)
 
 /-- **The averaged value** `val(C, N)` of `𝕂_L` is that of `𝕂`, read in `L`. -/
 theorem averagedValue_baseChange (C : Conf) (N : Finset (Sym2 Pos)) :
-    (K.baseChange L).averagedValue C N = K.classMap L (K.averagedValue C N) := by
+    (K.baseChange L).averagedValue C N = K.classAlgebraMap L (K.averagedValue C N) := by
   rw [averagedValue, averagedValue, ← toClassAlgebra_mapRange, ← averagedContraction_mapRange,
     Finsupp.mapRange_single, map_one]
 
@@ -207,7 +212,7 @@ theorem inv_factorial_smul_classWeighted_pow_baseChange (h1 : K.TypesKept) (h2 :
     ((n.factorial : L)⁻¹) • ((K.baseChange L).classWeighted m ^ n)
         ((K.baseChange L).toClassAlgebra (Finsupp.single C 1)) =
       ∑ N ∈ K.matchings C with N.card = n,
-        (K.baseChange L).markProd m C N • K.classMap L (K.averagedValue C N) := by
+        (K.baseChange L).markProd m C N • K.classAlgebraMap L (K.averagedValue C N) := by
   rw [(K.baseChange L).inv_factorial_smul_classWeighted_pow h1.baseChange h2.baseChange m n C]
   simp only [averagedValue_baseChange]
   rfl
@@ -221,7 +226,7 @@ theorem locExp_classWeighted_single_baseChange (h1 : K.TypesKept) (h2 : K.Natura
     locExp ((K.baseChange L).classWeighted m)
         ((K.baseChange L).toClassAlgebra (Finsupp.single C 1)) =
       ∑ N ∈ K.matchings C,
-        (K.baseChange L).markProd m C N • K.classMap L (K.averagedValue C N) := by
+        (K.baseChange L).markProd m C N • K.classAlgebraMap L (K.averagedValue C N) := by
   rw [(K.baseChange L).locExp_classWeighted_single h1.baseChange h2.baseChange m C]
   simp only [averagedValue_baseChange]
   rfl
@@ -236,7 +241,7 @@ theorem locExp_classWeighted_single_polynomial {ι : Type*} (h1 : K.TypesKept) (
         ((K.baseChange (FractionRing (MvPolynomial ι k))).toClassAlgebra (Finsupp.single C 1)) =
       ∑ N ∈ K.matchings C, algebraMap (MvPolynomial ι k) (FractionRing (MvPolynomial ι k))
           (∏ P ∈ N, m (K.edge C P)) •
-        K.classMap (FractionRing (MvPolynomial ι k)) (K.averagedValue C N) := by
+        K.classAlgebraMap (FractionRing (MvPolynomial ι k)) (K.averagedValue C N) := by
   rw [locExp_classWeighted_single_baseChange h1 h2]
   simp only [markProd, map_prod]
   rfl
