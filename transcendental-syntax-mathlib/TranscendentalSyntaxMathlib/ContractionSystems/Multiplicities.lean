@@ -68,11 +68,13 @@ variable {Sym : Type w} {Ty : Type w'} {Conf : Type u → Type v}
 /-- The types on a set of symbols `A`, `𝕋_A`: those whose symbol is in `A`. -/
 def typesOn (A : Set Sym) : Set Ty := {a | ∃ f ∈ A, K.sym a = some f}
 
+/-- `𝕋_{A ∪ B} = 𝕋_A ∪ 𝕋_B`. -/
 theorem typesOn_union (A B : Set Sym) : K.typesOn (A ∪ B) = K.typesOn A ∪ K.typesOn B :=
   Set.ext fun _ =>
     ⟨fun ⟨f, hf, h⟩ => hf.elim (fun hA => Or.inl ⟨f, hA, h⟩) fun hB => Or.inr ⟨f, hB, h⟩,
       fun h => h.elim (fun ⟨f, hf, h⟩ => ⟨f, Or.inl hf, h⟩) fun ⟨f, hf, h⟩ => ⟨f, Or.inr hf, h⟩⟩
 
+/-- `𝕋_∅ = ∅`. -/
 theorem typesOn_empty : K.typesOn (∅ : Set Sym) = ∅ :=
   Set.eq_empty_of_forall_notMem fun _ ⟨_, hf, _⟩ => hf
 
@@ -86,10 +88,12 @@ noncomputable def pairSym : Sym2 Ty → Option Sym :=
     · have h' : ¬ K.Compl b a := fun h' => h (K.compl_symm h')
       simp [h, h']⟩
 
+/-- The symbol of two complementary types is their common symbol. -/
 theorem pairSym_mk_of_compl {a b : Ty} (h : K.Compl a b) : K.pairSym s(a, b) = K.sym a := by
   classical
   simp [pairSym, h]
 
+/-- Two types that are not complementary have no symbol together. -/
 theorem pairSym_mk_of_not_compl {a b : Ty} (h : ¬ K.Compl a b) : K.pairSym s(a, b) = none := by
   classical
   simp [pairSym, h]
@@ -126,10 +130,12 @@ STR-051): `(m, R) := (m̂, R ∩ 𝕋_{|m|})`, with the marks `multiplicityMarks
 noncomputable def multiplicitySelection (R : Set Ty) (m : Sym → ℕ) : Selection ℕ Ty :=
   ⟨K.multiplicityMarks R m, R ∩ K.typesOn (Function.support m)⟩
 
+/-- The marks of `(m, R)` are `multiplicityMarks R m`. -/
 theorem multiplicitySelection_marks (R : Set Ty) (m : Sym → ℕ) :
     (K.multiplicitySelection R m).marks = K.multiplicityMarks R m :=
   rfl
 
+/-- The required types of `(m, R)` are `R ∩ 𝕋_{|m|}`. -/
 theorem multiplicitySelection_required (R : Set Ty) (m : Sym → ℕ) :
     (K.multiplicitySelection R m).required = R ∩ K.typesOn (Function.support m) :=
   rfl
@@ -270,6 +276,7 @@ noncomputable def intRelabel (h : σ = τ) : MapOver (int h2 σ X) (int h2 τ X)
   iso := NatIso.ofComponents (fun _ => Iso.refl _) fun _ =>
     ContractionSystem.hom_ext <| Equiv.ext fun _ => rfl
 
+/-- Relabelling along `rfl` is the identity map over `R_k`. -/
 theorem intRelabel_rfl : intRelabel h2 (rfl : σ = σ) (X := X) = MapOver.id _ :=
   rfl
 
@@ -278,15 +285,18 @@ theorem intRelabel_pos (h : σ = τ) (e : (int h2 σ X).Obj) (r : ((int h2 σ X)
     (intRelabel h2 h).pos e r = r :=
   rfl
 
+/-- Relabelling keeps weights and degrees. -/
 theorem intRelabel_keeps (h : σ = τ) : (intRelabel h2 h (X := X)).Keeps :=
   ⟨fun _ => rfl, fun _ => rfl⟩
 
+/-- Relabelling is an equivalence of groupoids. -/
 theorem intRelabel_isEquivalence (h : σ = τ) :
     (intRelabel h2 h (X := X)).functor.IsEquivalence := by
   subst h
   rw [intRelabel_rfl]
   exact inferInstanceAs (𝟭 _).IsEquivalence
 
+/-- Relabelling is natural in maps `X → X'` over `R_k`. -/
 theorem intRelabel_naturality (F : MapOver X X') (h : σ = τ) :
     (intMap F h2 σ).comp (intRelabel h2 h) = (intRelabel h2 h).comp (intMap F h2 τ) := by
   subst h
@@ -314,23 +324,28 @@ noncomputable def expandTo (h : σ * σ' = τ) : MapOver (int h2 σ' (int h2 σ 
 noncomputable def collapseTo (h : σ * σ' = τ) : MapOver (int h2 τ X) (int h2 σ' (int h2 σ X)) :=
   (intRelabel h2 h.symm).comp (collapse h1 h2 h3 h4)
 
+/-- Expansion read into `Int_{σ·σ'}(X)` itself is `expand`. -/
 theorem expandTo_rfl : expandTo h1 h2 h3 h4 (rfl : σ * σ' = σ * σ') (X := X) =
     expand h1 h2 h3 h4 := by
   rw [expandTo, intRelabel_rfl, MapOver.comp_id]
 
+/-- Collapse read from `Int_{σ·σ'}(X)` itself is `collapse`. -/
 theorem collapseTo_rfl : collapseTo h1 h2 h3 h4 (rfl : σ * σ' = σ * σ') (X := X) =
     collapse h1 h2 h3 h4 := by
   rw [collapseTo, intRelabel_rfl, MapOver.id_comp]
 
+/-- Expansion read into `Int_τ(X)` is an equivalence of groupoids. -/
 theorem expandTo_isEquivalence (h : σ * σ' = τ) :
     (expandTo h1 h2 h3 h4 h (X := X)).functor.IsEquivalence := by
   subst h
   rw [expandTo_rfl]
   exact expand_isEquivalence h1 h2 h3 h4
 
+/-- Expansion read into `Int_τ(X)` keeps weights and degrees. -/
 theorem expandTo_keeps (h : σ * σ' = τ) : (expandTo h1 h2 h3 h4 h (X := X)).Keeps :=
   (expand_keeps h1 h2 h3 h4).comp (intRelabel_keeps h2 h)
 
+/-- Expansion after collapse, read through `τ`, is isomorphic over `R_k` to the identity. -/
 theorem collapseTo_comp_expandTo (h : σ * σ' = τ) :
     ((collapseTo h1 h2 h3 h4 h (X := X)).comp (expandTo h1 h2 h3 h4 h)).IsoOver
       (MapOver.id _) := by
@@ -338,6 +353,7 @@ theorem collapseTo_comp_expandTo (h : σ * σ' = τ) :
   rw [expandTo_rfl, collapseTo_rfl]
   exact collapse_comp_expand h1 h2 h3 h4
 
+/-- Collapse after expansion, read through `τ`, is isomorphic over `R_k` to the identity. -/
 theorem expandTo_comp_collapseTo (h : σ * σ' = τ) :
     ((expandTo h1 h2 h3 h4 h (X := X)).comp (collapseTo h1 h2 h3 h4 h)).IsoOver
       (MapOver.id _) := by
@@ -345,6 +361,7 @@ theorem expandTo_comp_collapseTo (h : σ * σ' = τ) :
   rw [expandTo_rfl, collapseTo_rfl]
   exact expand_comp_collapse h1 h2 h3 h4
 
+/-- Expansion read into `Int_τ(X)` is natural in maps `X → X'` over `R_k`. -/
 theorem expandTo_naturality (h : σ * σ' = τ) (F : MapOver X X') :
     (intMap (intMap F h2 σ) h2 σ').comp (expandTo h1 h2 h3 h4 h) =
       (expandTo h1 h2 h3 h4 h).comp (intMap F h2 τ) := by
@@ -385,6 +402,7 @@ variable (h2 : K.Natural)
 /-- The family `(y)_{v ∈ {1}}` of one instance, indexed by `PUnit`. -/
 abbrev loneFamily (y : Y.Obj) : Family Y := ⟨PUnit, fun _ => y⟩
 
+/-- The position `(1, r)` of the family of one instance has the type of `r`. -/
 theorem typ_loneFamily (y : Y.Obj) (r : (loneFamily y).Pos) :
     K.typ (loneFamily y).conf r = K.typ (Y.over.proj.obj y).C r.2 :=
   K.typ_prod _ r
@@ -424,6 +442,7 @@ def loneEquiv (y : Y.Obj) :
     (Y.over.proj.obj y).S ≃ Unmatched (∅ : Finset (Sym2 (loneFamily y).Pos)) :=
   (Equiv.uniqueSigma fun _ : PUnit => (Y.over.proj.obj y).S).symm.trans (Unmatched.emptyEquiv _)
 
+/-- Carried along `r ↦ (1, r)`, the configuration `C_y` is the residual of `ι_Y(y)`. -/
 theorem transport_loneEquiv (y : Y.Obj) :
     K.transport (loneEquiv y) (Y.over.proj.obj y).C =
       K.transport (Unmatched.emptyEquiv _) (loneFamily y).conf := by
@@ -448,12 +467,15 @@ theorem lone_keeps (hY : Inert σ Y) : (lone h2 h0 hY).Keeps :=
   ⟨fun y => Fintype.prod_unique fun _ : PUnit => Y.over.weight y,
     fun y => Fintype.sum_unique fun _ : PUnit => Y.over.degree y⟩
 
+/-- `ι_Y` is full: a morphism between executions of one instance is `(id, g)`, for its
+morphism `g` at the instance. -/
 instance lone_full (hY : Inert σ Y) : (lone h2 h0 hY).functor.Full where
   map_surjective {y y'} f := ⟨IndexedFamily.Hom.map (Marked.Hom.base f) PUnit.unit, by
     refine Marked.Hom.ext (IndexedFamily.Hom.ext' (Equiv.ext fun _ => rfl) fun i => ?_)
     cases i
     exact (Category.comp_id _).symm⟩
 
+/-- `ι_Y` is faithful. -/
 instance lone_faithful (hY : Inert σ Y) : (lone h2 h0 hY).functor.Faithful where
   map_injective {y y'} {g g'} h := by
     have hb : (⟨Equiv.refl PUnit, fun _ => g⟩ : IndexedFamily.Hom (loneFamily y) (loneFamily y')) =
@@ -463,8 +485,8 @@ instance lone_faithful (hY : Inert σ Y) : (lone h2 h0 hY).functor.Faithful wher
     exact congrFun (eq_of_heq hm) PUnit.unit
 
 /-- Two instances of a family that a path of pairs of `∅` joins are equal. -/
-theorem eq_of_eqvGen_meets_empty {Y₀ : Type*} [Groupoid Y₀] {S : Y₀ ⥤ Type u}
-    {F : IndexedFamily Y₀} {v v' : F.Index}
+theorem _root_.Contraction.IndexedFamily.eq_of_eqvGen_meets_empty {Y₀ : Type*} [Groupoid Y₀]
+    {S : Y₀ ⥤ Type u} {F : IndexedFamily Y₀} {v v' : F.Index}
     (h : Relation.EqvGen (IndexedFamily.Meets S F ∅) v v') : v = v' := by
   induction h with
   | rel _ _ h => obtain ⟨_, hP, _⟩ := h; exact absurd hP (Finset.notMem_empty _)
@@ -488,11 +510,14 @@ theorem N_eq_empty_of_inert (hY : Inert σ Y) (Δ : (int h2 σ Y).Obj) : Δ.toMa
   rw [h5, h4] at h3
   omega
 
+/-- `ι_Y` is essentially surjective: an execution of `σ` on a groupoid inert for `σ` has no
+pair, hence one instance, and is `ι_Y` of that instance up to isomorphism. -/
 instance lone_essSurj (hY : Inert σ Y) : (lone h2 h0 hY).functor.EssSurj where
   mem_essImage Δ := by
     have hN := N_eq_empty_of_inert h2 hY Δ
     obtain ⟨⟨v₀⟩, hconn⟩ := Δ.connected
-    have hv : ∀ v, v = v₀ := fun v => eq_of_eqvGen_meets_empty (by rw [← hN]; exact hconn v v₀)
+    have hv : ∀ v, v = v₀ := fun v =>
+      IndexedFamily.eq_of_eqvGen_meets_empty (by rw [← hN]; exact hconn v v₀)
     let perm : PUnit.{u + 1} ≃ Δ.toMarked.y.Index :=
       ⟨fun _ => v₀, fun _ => PUnit.unit, fun _ => rfl, fun v => (hv v).symm⟩
     let f : Marked.Hom (loneExecution h2 h0 hY (Δ.toMarked.y.member v₀)).toMarked Δ.toMarked :=
