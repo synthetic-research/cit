@@ -77,11 +77,11 @@ Package declarations used: `probe`, `literalSeries`, `probeType`, `side_probeTyp
 `Lists/AtOne/Cfg/Wires.lean`); `CfgRecorders.recorder`, `CfgRecorders.recordOn`,
 `CfgRecorders.unrecordOn`, `CfgRecorders.unrecordItem`, `CfgRecorders.unrecordItem_recordLiteral`,
 `CfgRecorders.unrecordItem_recorder_of_mem`, `CfgRecorders.mapItems_unrecordOn_gadget`,
-`CfgRecorders.heads_mapItems_recordOn`, `Configuration.mapItems`, `Configuration.mapItems_mk`,
-`Configuration.mapItems_mul`, `Configuration.mapItems_one`, `Configuration.mapItems_mapItems_mk`,
-`CfgSeries.expect_mul_prod_exp_recorder`, `CfgSeries.pushforward_prod`,
-`CfgSeries.pushforward_apply_ne_zero`, `CfgSeries.prod_single_one` (from
-`Lists/AtOne/Cfg/Recorders.lean`); `UniformPoints.OneSetExecution.execute` (from
+`CfgRecorders.heads_mapItems_recordOn`, `CfgSeries.expect_mul_prod_exp_recorder`,
+`CfgSeries.pushforward_prod`, `CfgSeries.pushforward_apply_ne_zero`, `CfgSeries.prod_single_one`
+(from `Lists/AtOne/Cfg/Recorders.lean`); `Configuration.mapItems`, `Configuration.mapItems_mk`,
+`Configuration.mapItems_mul`, `Configuration.mapItems_one`, `Configuration.mapItems_mapItems_mk`
+(from `Lists/ConfigurationAlgebra/ItemMaps.lean`); `UniformPoints.OneSetExecution.execute` (from
 `UniformPoints/Execution.lean`); `UniformPoints.slackUniformPoints`,
 `UniformPoints.SlackInterpretation.seqPoints_cons_cond`,
 `UniformPoints.SlackInterpretation.exists_eq_sum_of_mem_points`,
@@ -437,7 +437,7 @@ theorem mem_slackUniformPoints_iff (hG : G.pars = 0)
     rw [Sequent.leaves_map_leaf] at hdisj
     obtain ⟨τ, hτ, hinj, hsurj, hzτ⟩ := exists_bijOn_toMul_eq_prod_wire hG hd hcard hin hout hz
     refine ⟨G.leaves.image fun b => orientedPair s b (τ b),
-      ProofLinking.of_leafTensor τ hG hdG (Sequent.distinctLeaves_map_leaf.1 hdl) hdisj
+      ProofLinking.of_leafTensor τ hG hdG (Sequent.distinctLeaves_map_leaf.1 hdl)
         (fun b hb => ⟨(hτ b hb).1, (hτ b hb).2, ?_⟩) hinj hsurj, ?_⟩
     · rw [hin _ (hτ b hb).1, (hτ b hb).2, hout b hb, Sign.flip_flip]
     · rw [Finset.prod_image (injOn_orientedPair (s := s) hdisj fun b hb =>

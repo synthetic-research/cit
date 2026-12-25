@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Wires
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ItemMaps
 
 /-!
 # Recording literals in terms at 1
@@ -10,14 +11,11 @@ so that the literals of a uniform point show in the composite. Here a recorder i
 `Cfg/Wires.lean`: executing `a` beside it turns each literal `a^s(t)` into the term `(c, t)`,
 weights kept, so the composite is the image of the series along that map of items.
 
-* **Maps of items** (`ItemMap`, `Configuration.mapItems`): a map of items that commutes with
-  the renamings of variables and adds no variable lifts to configurations; the lift keeps
-  products and `[ ]` (`Configuration.mapItems_mul`, `Configuration.mapItems_one`) and composes
-  (`Configuration.mapItems_mapItems`, `Configuration.mapItems_mapItems_mk`).
-* **Recording and turning back** (`CfgRecorders.recordOn`, `CfgRecorders.unrecordOn`): recording
-  the literals on `A` turns each `a^s(t)`, `a ∈ A`, into `(c a, t)`, and turning back the terms
-  `(a, u)`, `a ∈ A`, into `a^{sg a}(u)` undoes it on each item that is no term `(a, u)` with
-  `a ∈ A` and whose literal on `A`, if any, has the sign `sg` of its symbol
+* **Recording and turning back** (`CfgRecorders.recordOn`, `CfgRecorders.unrecordOn`), maps of
+  items (`ItemMap`, in `Lists/ConfigurationAlgebra/ItemMaps.lean`): recording the literals on `A`
+  turns each `a^s(t)`, `a ∈ A`, into `(c a, t)`, and turning back the terms `(a, u)`, `a ∈ A`,
+  into `a^{sg a}(u)`. With the codes `id`, turning back undoes recording on each item that is no
+  term `(a, u)` with `a ∈ A` and whose literal on `A`, if any, has the sign `sg` of its symbol
   (`CfgRecorders.unrecordItem_recordLiteral`). Turning back keeps the recorders of the codes
   outside `A`, and so their gadgets (`CfgRecorders.unrecordItem_recorder`,
   `CfgRecorders.mapItems_unrecordOn_gadget`), and turns those of the codes in `A` into literals
@@ -35,15 +33,16 @@ weights kept, so the composite is the image of the series along that map of item
   configuration of the weight `1` (`CfgSeries.prod_single_one`).
 
 Core declarations used: `Item`, `Literal`, `Term`, `Item.rename`, `Item.subst`, `Item.vars`,
-`Term.vars`. Package declarations used: `Variant`, `VarOf`, `Apart`, `Configuration.mk`,
-`Configuration.mk_eq_mk`, `Configuration.ind`, `Configuration.exists_apart`,
-`Configuration.mk_mul_mk_of_apart`, `Configuration.one_def`, `Configuration.ofMultiset`,
-`Configuration.ofFamily`, `Configuration.heads`, `Configuration.heads_mk`, `listHeads`,
-`Item.head`, `Configuration.Free`, `Configuration.free_iff_heads`, `Configuration.free_mul`,
-`Configuration.free_one`, `IsLiteralOn` (from `Lists/ConfigurationAlgebra/` and
-`Lists/AtOne/Series.lean`); `CfgSeries.pushforward`, `CfgSeries.pushforward_apply`,
-`CfgSeries.pushforward_mul`, `CfgSeries.pushforward_one`, `CfgSeries.pushforward_single`,
-`CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`, `CfgSeries.tsum_single`,
+`Term.vars`. Package declarations used: `ItemMap`, `Configuration.mapItems`,
+`Configuration.mapItems_mk`, `Configuration.mapItems_ofFamily`, `Configuration.mapItems_eq_self`,
+`Configuration.mapItems_mapItems` (from `Lists/ConfigurationAlgebra/ItemMaps.lean`);
+`Configuration.mk`, `Configuration.ind`, `Configuration.heads`, `Configuration.heads_mk`,
+`listHeads`, `Item.head`, `Configuration.Free`, `Configuration.free_iff_heads`,
+`Configuration.free_mul`, `Configuration.free_one`, `IsLiteralOn` (from
+`Lists/ConfigurationAlgebra/` and `Lists/AtOne/Series.lean`); `CfgSeries.pushforward`,
+`CfgSeries.pushforward_apply`, `CfgSeries.pushforward_mul`, `CfgSeries.pushforward_one`,
+`CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`,
+`CfgSeries.tsum_single`,
 `CfgSeries.tsum_mul`, `CfgSeries.smul_mul'`, `CfgSeries.single_one_one`,
 `CfgSeries.single_mul_single`, `CfgSeries.SupportedOn.prod`, `CfgSeries.SupportedOn.exp`,
 `CfgSeries.supportedOn_single` (from `Lists/AtOne/Cfg/Product.lean`);
@@ -53,107 +52,6 @@ Core declarations used: `Item`, `Literal`, `Term`, `Item.rename`, `Item.subst`, 
 `CfgSeries.exists_literals_first`, `CfgSeries.expect_ofFamily_mul_exp_gadget` (from
 `Lists/AtOne/Cfg/Wires.lean`).
 -/
-
-namespace Contraction
-
-open TranscendentalSyntax
-
-universe u v
-
-/-! ## Maps of items and their lift to configurations -/
-
-/-- **A map of items** that commutes with the renamings of variables and adds no variable, so
-that it lifts to configurations (`Configuration.mapItems`). -/
-structure ItemMap (S : Type u) where
-  /-- The image of an item. -/
-  toFun : Item S → Item S
-  /-- The map commutes with the renamings of variables. -/
-  rename_comm : ∀ (f : ℕ → ℕ) (x : Item S), toFun (x.rename f) = (toFun x).rename f
-  /-- The variables of the image are variables of the item. -/
-  vars_subset : ∀ (x : Item S), ∀ y ∈ (toFun x).vars, y ∈ x.vars
-
-namespace ItemMap
-
-variable {S : Type u} (F : ItemMap S)
-
-/-- The images of variants are variants. -/
-theorem variant_map {L L' : List (Item S)} (h : Variant L L') :
-    Variant (L.map F.toFun) (L'.map F.toFun) := by
-  obtain ⟨σ, hσ⟩ := h
-  refine ⟨σ, ?_⟩
-  have hc : (Item.rename σ ∘ F.toFun) = (F.toFun ∘ Item.rename σ) :=
-    funext fun x => (F.rename_comm σ x).symm
-  rw [List.map_map, hc, ← List.map_map]
-  exact hσ.map _
-
-/-- A variable of the image of a list is a variable of the list. -/
-theorem varOf_map {x : ℕ} {L : List (Item S)} (h : VarOf x (L.map F.toFun)) : VarOf x L := by
-  obtain ⟨e, he, hx⟩ := h
-  obtain ⟨y, hy, rfl⟩ := List.mem_map.1 he
-  exact ⟨y, hy, F.vars_subset y x hx⟩
-
-end ItemMap
-
-namespace Configuration
-
-variable {S : Type u}
-
-/-- **The image of a configuration along a map of items**: the image of each item of a list of
-it. -/
-def mapItems (F : ItemMap S) (E : Configuration S) : Configuration S :=
-  Quotient.liftOn E (fun L => mk (L.map F.toFun)) fun _ _ h => mk_eq_mk.2 (F.variant_map h)
-
-@[simp] theorem mapItems_mk (F : ItemMap S) (L : List (Item S)) :
-    (mk L).mapItems F = mk (L.map F.toFun) :=
-  rfl
-
-theorem mapItems_one (F : ItemMap S) : (1 : Configuration S).mapItems F = 1 :=
-  rfl
-
-/-- **The image keeps products.** -/
-theorem mapItems_mul (F : ItemMap S) (C D : Configuration S) :
-    (C * D).mapItems F = C.mapItems F * D.mapItems F := by
-  induction C using Configuration.ind with | h L => ?_
-  induction D using Configuration.ind with | h L' => ?_
-  obtain ⟨L'', hL'', hap⟩ := exists_apart L' L
-  have hap' : Apart (L.map F.toFun) (L''.map F.toFun) := fun x hx hx' =>
-    hap x (F.varOf_map hx) (F.varOf_map hx')
-  rw [← hL'', mk_mul_mk_of_apart hap, mapItems_mk, mapItems_mk, mapItems_mk,
-    mk_mul_mk_of_apart hap', List.map_append]
-
-/-- The images along two maps compose. -/
-theorem mapItems_mapItems {F G H : ItemMap S} (h : ∀ x, F.toFun (G.toFun x) = H.toFun x)
-    (E : Configuration S) : (E.mapItems G).mapItems F = E.mapItems H := by
-  induction E using Configuration.ind with
-  | h L =>
-    rw [mapItems_mk, mapItems_mk, mapItems_mk, List.map_map]
-    exact congrArg mk (List.map_congr_left fun x _ => h x)
-
-/-- A map that fixes every item fixes every configuration. -/
-theorem mapItems_eq_self {F : ItemMap S} (h : ∀ x, F.toFun x = x) (E : Configuration S) :
-    E.mapItems F = E := by
-  induction E using Configuration.ind with
-  | h L =>
-    rw [mapItems_mk]
-    exact congrArg mk ((List.map_congr_left fun x _ => h x).trans (List.map_id L))
-
-/-- Two maps whose composite fixes each item of a list fix its configuration. -/
-theorem mapItems_mapItems_mk {F G : ItemMap S} {L : List (Item S)}
-    (h : ∀ x ∈ L, F.toFun (G.toFun x) = x) : ((mk L).mapItems G).mapItems F = mk L := by
-  rw [mapItems_mk, mapItems_mk, List.map_map]
-  exact congrArg mk ((List.map_congr_left h).trans (List.map_id L))
-
-theorem mapItems_ofMultiset (F : ItemMap S) (m : Multiset (Item S)) :
-    (ofMultiset m).mapItems F = ofMultiset (m.map F.toFun) :=
-  Quotient.inductionOn m fun _ => rfl
-
-theorem mapItems_ofFamily {ι : Type*} [Fintype ι] (F : ItemMap S) (e : ι → Item S) :
-    (ofFamily e).mapItems F = ofFamily (F.toFun ∘ e) := by
-  rw [ofFamily, ofFamily, mapItems_ofMultiset, Multiset.map_map]
-
-end Configuration
-
-end Contraction
 
 namespace Contraction.AtOne
 
@@ -206,7 +104,7 @@ def recordLiteral (A : Finset S) (c : S → S) : Item S → Item S
   | .term t => .term t
 
 /-- **Recording the literals on `A`**, as a map of items. -/
-def recordOn (A : Finset S) (c : S → S) : ItemMap S where
+def recordOn (A : Finset S) (c : S → S) : ItemMap S S where
   toFun := recordLiteral A c
   rename_comm f x := by
     cases x with
@@ -268,7 +166,7 @@ theorem vars_unrecordTerm (A : Finset S) (sg : S → Sign) :
       rfl
 
 /-- **Turning back the recorders on `A`**, as a map of items. -/
-def unrecordOn (A : Finset S) (sg : S → Sign) : ItemMap S where
+def unrecordOn (A : Finset S) (sg : S → Sign) : ItemMap S S where
   toFun := unrecordItem A sg
   rename_comm f x := by
     cases x with
