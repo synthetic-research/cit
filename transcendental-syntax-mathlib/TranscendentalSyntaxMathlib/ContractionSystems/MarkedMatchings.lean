@@ -28,7 +28,8 @@ an object `y` of `Y`, a solvable matching `N` of `C_y`, complete for `q`, and ma
   (Theorem 4.13(2)).
 
 Paper I's selections are the shared core's `Selection ℕ Ty`, with marks in `ℕ`. The package
-declarations used are those of `TranscendentalSyntaxMathlib/Algebra/Selections.lean` and
+declarations used are those of `TranscendentalSyntaxMathlib/Algebra/Selections.lean`,
+`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean` and
 `TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`. No core declaration is used.
 -/
 
@@ -68,9 +69,9 @@ theorem typ_toEquiv {X Y : K.Configurations} (f : X ⟶ Y) (r : X.S) :
   simp
 
 theorem map_inv_toEquiv (Y : GroupoidOver.{u, v, w, w', x, x'} K) {y y' : Y.Obj} (g : y ⟶ y') :
-    (Y.p.map (Groupoid.inv g)).toEquiv = (Y.p.map g).toEquiv.symm := by
-  have h : Y.p.map (Groupoid.inv g) ≫ Y.p.map g = 𝟙 _ := by
-    rw [← Y.p.map_comp, Groupoid.inv_comp, Y.p.map_id]
+    (Y.over.proj.map (Groupoid.inv g)).toEquiv = (Y.over.proj.map g).toEquiv.symm := by
+  have h : Y.over.proj.map (Groupoid.inv g) ≫ Y.over.proj.map g = 𝟙 _ := by
+    rw [← Y.over.proj.map_comp, Groupoid.inv_comp, Y.over.proj.map_id]
   have h' := congrArg ConfigurationHom.toEquiv h
   rw [comp_toEquiv, id_toEquiv] at h'
   refine Equiv.ext fun r => (Equiv.eq_symm_apply _).2 ?_
@@ -96,16 +97,16 @@ structure Marked (σ : Selection ℕ Ty) (Y : GroupoidOver.{u, v, w, w', x, x'} 
   /-- The object of `Y`. -/
   y : Y.Obj
   /-- The matching. -/
-  N : Finset (Sym2 (Y.p.obj y).S)
+  N : Finset (Sym2 (Y.over.proj.obj y).S)
   /-- The marks, `0` outside `N`. -/
-  c : Sym2 (Y.p.obj y).S → ℕ
+  c : Sym2 (Y.over.proj.obj y).S → ℕ
   /-- The residual configuration `C_y/N`. -/
   res : Conf (Unmatched N)
-  isMatching : K.IsMatching (Y.p.obj y).C N
-  contract_eq : K.contract (Y.p.obj y).C N = some res
-  complete : ∀ r, K.typ (Y.p.obj y).C r ∈ σ.required → ∃ t ∈ N, r ∈ t
+  isMatching : K.IsMatching (Y.over.proj.obj y).C N
+  contract_eq : K.contract (Y.over.proj.obj y).C N = some res
+  complete : ∀ r, K.typ (Y.over.proj.obj y).C r ∈ σ.required → ∃ t ∈ N, r ∈ t
   one_le : ∀ t ∈ N, 1 ≤ c t
-  le_marks : ∀ t ∈ N, c t ≤ σ.marks (K.pairTypes (Y.p.obj y).C t)
+  le_marks : ∀ t ∈ N, c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj y).C t)
   eq_zero : ∀ t ∉ N, c t = 0
 
 namespace Marked
@@ -124,7 +125,7 @@ theorem ext {z z' : K.Marked σ Y} (hy : z.y = z'.y) (hN : HEq z.N z'.N) (hc : H
   cases this
   rfl
 
-theorem mem_N_iff (z : K.Marked σ Y) (t : Sym2 (Y.p.obj z.y).S) : t ∈ z.N ↔ z.c t ≠ 0 :=
+theorem mem_N_iff (z : K.Marked σ Y) (t : Sym2 (Y.over.proj.obj z.y).S) : t ∈ z.N ↔ z.c t ≠ 0 :=
   ⟨fun h => Nat.one_le_iff_ne_zero.1 (z.one_le t h), fun h => by
     by_contra h'
     exact h (z.eq_zero t h')⟩
@@ -135,17 +136,17 @@ theorem mem_N_iff (z : K.Marked σ Y) (t : Sym2 (Y.p.obj z.y).S) : t ∈ z.N ↔
 structure Hom (z z' : K.Marked σ Y) where
   /-- The morphism of `Y`. -/
   base : z.y ⟶ z'.y
-  map_N : z.N.map (sym2Equiv (Y.p.map base).toEquiv).toEmbedding = z'.N
-  map_c : ∀ t, z'.c (Sym2.map (Y.p.map base).toEquiv t) = z.c t
+  map_N : z.N.map (sym2Equiv (Y.over.proj.map base).toEquiv).toEmbedding = z'.N
+  map_c : ∀ t, z'.c (Sym2.map (Y.over.proj.map base).toEquiv t) = z.c t
 
 /-- **The groupoid `E_σ(Y)`**. -/
 instance instGroupoid : Groupoid (K.Marked σ Y) where
   Hom := Hom
-  id z := ⟨𝟙 z.y, by rw [Y.p.map_id, id_toEquiv, map_sym2Equiv_refl], fun t => by
-    rw [Y.p.map_id, id_toEquiv, Equiv.coe_refl, Sym2.map_id, id]⟩
+  id z := ⟨𝟙 z.y, by rw [Y.over.proj.map_id, id_toEquiv, map_sym2Equiv_refl], fun t => by
+    rw [Y.over.proj.map_id, id_toEquiv, Equiv.coe_refl, Sym2.map_id, id]⟩
   comp f g := ⟨f.base ≫ g.base, by
-    rw [Y.p.map_comp, comp_toEquiv, map_sym2Equiv_trans, f.map_N, g.map_N], fun t => by
-    rw [Y.p.map_comp, comp_toEquiv, Equiv.coe_trans, ← Sym2.map_map, g.map_c, f.map_c]⟩
+    rw [Y.over.proj.map_comp, comp_toEquiv, map_sym2Equiv_trans, f.map_N, g.map_N], fun t => by
+    rw [Y.over.proj.map_comp, comp_toEquiv, Equiv.coe_trans, ← Sym2.map_map, g.map_c, f.map_c]⟩
   id_comp f := Hom.ext (Category.id_comp f.base)
   comp_id f := Hom.ext (Category.comp_id f.base)
   assoc f g h := Hom.ext (Category.assoc f.base g.base h.base)
@@ -177,17 +178,17 @@ instance (z z' : K.Marked σ Y) : Finite (z ⟶ z') :=
 
 /-- The bijection of residual positions of a morphism, the restriction `p(g)|`. -/
 def resEquiv {z z' : K.Marked σ Y} (f : z ⟶ z') : Unmatched z.N ≃ Unmatched z'.N :=
-  (Unmatched.mapEquiv (Y.p.map f.base).toEquiv z.N).trans (Unmatched.congrEquiv f.map_N)
+  (Unmatched.mapEquiv (Y.over.proj.map f.base).toEquiv z.N).trans (Unmatched.congrEquiv f.map_N)
 
 @[simp]
 theorem resEquiv_apply_val {z z' : K.Marked σ Y} (f : z ⟶ z') (r : Unmatched z.N) :
-    (resEquiv f r).1 = (Y.p.map f.base).toEquiv r.1 := rfl
+    (resEquiv f r).1 = (Y.over.proj.map f.base).toEquiv r.1 := rfl
 
 theorem transport_resEquiv (h2 : K.Natural) {z z' : K.Marked σ Y} (f : z ⟶ z') :
     K.transport (resEquiv f) z.res = z'.res := by
-  have h := h2 (Y.p.map f.base).toEquiv z.isMatching
-  rw [z.contract_eq, (Y.p.map f.base).transport_eq] at h
-  have h' := K.contract_congr (Y.p.obj z'.y).C f.map_N
+  have h := h2 (Y.over.proj.map f.base).toEquiv z.isMatching
+  rw [z.contract_eq, (Y.over.proj.map f.base).transport_eq] at h
+  have h' := K.contract_congr (Y.over.proj.obj z'.y).C f.map_N
   rw [h, z'.contract_eq] at h'
   rw [resEquiv, K.transport_trans]
   simpa using h'.symm
@@ -198,12 +199,12 @@ def resFunctor (h2 : K.Natural) : K.Marked σ Y ⥤ K.Configurations where
   obj z := ⟨Unmatched z.N, z.res⟩
   map f := ⟨resEquiv f, transport_resEquiv h2 f⟩
   map_id z := ContractionSystem.hom_ext <| Equiv.ext fun r => Subtype.ext <| by
-    show (Y.p.map (𝟙 z.y)).toEquiv r.1 = r.1
-    rw [Y.p.map_id]
+    show (Y.over.proj.map (𝟙 z.y)).toEquiv r.1 = r.1
+    rw [Y.over.proj.map_id]
     rfl
   map_comp f g := ContractionSystem.hom_ext <| Equiv.ext fun r => Subtype.ext <| by
-    show (Y.p.map (f.base ≫ g.base)).toEquiv r.1 = _
-    rw [Y.p.map_comp]
+    show (Y.over.proj.map (f.base ≫ g.base)).toEquiv r.1 = _
+    rw [Y.over.proj.map_comp]
     rfl
 
 @[simp]
@@ -225,11 +226,12 @@ STR-053, STR-054): over `R_k` by its residual, with the weight and the degree of
 def marked (h2 : K.Natural) (σ : Selection ℕ Ty) (Y : GroupoidOver.{u, v, w, w', x, x'} K) :
     GroupoidOver.{u, v, w, w', max u v x, x'} K where
   Obj := K.Marked σ Y
-  p := Marked.resFunctor h2
-  weight z := Y.weight z.y
-  degree z := Y.degree z.y
-  weight_eq _ _ f := Y.weight_eq f.base
-  degree_eq _ _ f := Y.degree_eq f.base
+  over :=
+    { proj := Marked.resFunctor h2
+      weight := fun z => Y.over.weight z.y
+      degree := fun z => Y.over.degree z.y
+      weight_eq_of_hom := fun f => Y.over.weight_eq_of_hom f.base
+      degree_eq_of_hom := fun f => Y.over.degree_eq_of_hom f.base }
 
 theorem map_sym2Equiv_comm {α β γ δ : Type u} (s : α ≃ β) (s' : β ≃ δ) (r : α ≃ γ) (r' : γ ≃ δ)
     (h : ∀ a, s' (s a) = r' (r a)) (N : Finset (Sym2 α)) :
@@ -265,45 +267,47 @@ section Maps
 variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w', y, y'} K}
 
 /-- The bijection `a_x : S_x → S_{G x}` of a map `(G, a)` over `R_k`. -/
-abbrev MapOver.pos (F : MapOver X Y) (z : X.Obj) : (X.p.obj z).S ≃ (Y.p.obj (F.G.obj z)).S :=
-  (F.a.hom.app z).toEquiv
+abbrev MapOver.pos (F : MapOver X Y) (z : X.Obj) :
+    (X.over.proj.obj z).S ≃ (Y.over.proj.obj (F.functor.obj z)).S :=
+  (F.iso.hom.app z).toEquiv
 
 theorem MapOver.pos_naturality (F : MapOver X Y) {z z' : X.Obj} (g : z ⟶ z')
-    (r : (X.p.obj z).S) :
-    (Y.p.map (F.G.map g)).toEquiv (F.pos z r) = F.pos z' ((X.p.map g).toEquiv r) := by
-  have h := congrArg (fun f => ConfigurationHom.toEquiv f r) (F.a.hom.naturality g)
+    (r : (X.over.proj.obj z).S) :
+    (Y.over.proj.map (F.functor.map g)).toEquiv (F.pos z r) =
+      F.pos z' ((X.over.proj.map g).toEquiv r) := by
+  have h := congrArg (fun f => ConfigurationHom.toEquiv f r) (F.iso.hom.naturality g)
   simp only [comp_toEquiv, Equiv.coe_trans, Function.comp] at h
   exact h.symm
 
 theorem MapOver.pos_symm_naturality (F : MapOver X Y) {z z' : X.Obj} (g : z ⟶ z')
-    (r : (Y.p.obj (F.G.obj z)).S) :
-    (F.pos z').symm ((Y.p.map (F.G.map g)).toEquiv r) =
-      (X.p.map g).toEquiv ((F.pos z).symm r) := by
+    (r : (Y.over.proj.obj (F.functor.obj z)).S) :
+    (F.pos z').symm ((Y.over.proj.map (F.functor.map g)).toEquiv r) =
+      (X.over.proj.map g).toEquiv ((F.pos z).symm r) := by
   rw [Equiv.symm_apply_eq, ← F.pos_naturality, Equiv.apply_symm_apply]
 
 variable (h2 : K.Natural) (σ : Selection ℕ Ty) (F : MapOver X Y)
 
 /-- The object `(G y, a_y N, c ∘ a_y⁻¹)` of `E_σ(Y)`. -/
 def markedMapObj (z : K.Marked σ X) : K.Marked σ Y where
-  y := F.G.obj z.y
+  y := F.functor.obj z.y
   N := z.N.map (sym2Equiv (F.pos z.y)).toEmbedding
   c t := z.c (Sym2.map (F.pos z.y).symm t)
   res := K.transport (Unmatched.mapEquiv (F.pos z.y) z.N) z.res
-  isMatching := isMatching_map (F.a.hom.app z.y) z.isMatching
+  isMatching := isMatching_map (F.iso.hom.app z.y) z.isMatching
   contract_eq := by
     have h := h2 (F.pos z.y) z.isMatching
-    rw [z.contract_eq, (F.a.hom.app z.y).transport_eq] at h
+    rw [z.contract_eq, (F.iso.hom.app z.y).transport_eq] at h
     simpa using h
   complete r hr := by
-    have hr' : K.typ (X.p.obj z.y).C ((F.pos z.y).symm r) ∈ σ.required := by
-      rwa [← typ_toEquiv (F.a.hom.app z.y), Equiv.apply_symm_apply]
+    have hr' : K.typ (X.over.proj.obj z.y).C ((F.pos z.y).symm r) ∈ σ.required := by
+      rwa [← typ_toEquiv (F.iso.hom.app z.y), Equiv.apply_symm_apply]
     obtain ⟨t, ht, hrt⟩ := z.complete _ hr'
     exact ⟨Sym2.map (F.pos z.y) t, Finset.mem_map_of_mem _ ht,
       Sym2.mem_map.2 ⟨_, hrt, Equiv.apply_symm_apply _ _⟩⟩
   one_le t ht := z.one_le _ (Unmatched.mem_map_sym2Equiv.1 ht)
   le_marks t ht := by
     have h := z.le_marks _ (Unmatched.mem_map_sym2Equiv.1 ht)
-    have e := pairTypes_toEquiv (F.a.hom.app z.y) (Sym2.map (F.pos z.y).symm t)
+    have e := pairTypes_toEquiv (F.iso.hom.app z.y) (Sym2.map (F.pos z.y).symm t)
     rw [Sym2.map_map, Equiv.self_comp_symm, Sym2.map_id, id] at e
     rwa [← e] at h
   eq_zero t ht := z.eq_zero _ (fun h => ht (Unmatched.mem_map_sym2Equiv.2 h))
@@ -311,7 +315,7 @@ def markedMapObj (z : K.Marked σ X) : K.Marked σ Y where
 /-- The morphism `G g` of `E_σ(Y)`. -/
 def markedMapHom {z z' : K.Marked σ X} (g : z ⟶ z') :
     markedMapObj h2 σ F z ⟶ markedMapObj h2 σ F z' where
-  base := F.G.map g.base
+  base := F.functor.map g.base
   map_N := (map_sym2Equiv_comm _ _ _ _ (fun r => F.pos_naturality g.base r) z.N).trans
     (congrArg (fun N => N.map (sym2Equiv (F.pos z'.y)).toEmbedding) g.map_N)
   map_c t := (congrArg z'.c (sym2_map_comm _ _ _ _
@@ -321,25 +325,27 @@ def markedMapHom {z z' : K.Marked σ X} (g : z ⟶ z') :
 def markedMapFunctor : K.Marked σ X ⥤ K.Marked σ Y where
   obj := markedMapObj h2 σ F
   map := markedMapHom h2 σ F
-  map_id z := Marked.hom_ext (F.G.map_id z.y)
-  map_comp f g := Marked.hom_ext (F.G.map_comp f.base g.base)
+  map_id z := Marked.hom_ext (F.functor.map_id z.y)
+  map_comp f g := Marked.hom_ext (F.functor.map_comp f.base g.base)
 
 /-- **The map `E_σ(G, a)`** (Paper I, Lemma 4.11(2), `staging:lem:maps`, STR-054): it sends
 `(y, N, c)` to `(G y, a_y N, c ∘ a_y⁻¹)` and `g` to `G g`, with the restrictions of the `a_y` on
 residuals. -/
 def markedMap : MapOver (marked h2 σ X) (marked h2 σ Y) where
-  G := markedMapFunctor h2 σ F
-  a := NatIso.ofComponents
-    (fun z => isoMk (X := (marked h2 σ X).p.obj z)
-      (Y := (marked h2 σ Y).p.obj (markedMapObj h2 σ F z)) (Unmatched.mapEquiv (F.pos z.y) z.N)
+  functor := markedMapFunctor h2 σ F
+  iso := NatIso.ofComponents
+    (fun z => isoMk (X := (marked h2 σ X).over.proj.obj z)
+      (Y := (marked h2 σ Y).over.proj.obj (markedMapObj h2 σ F z))
+      (Unmatched.mapEquiv (F.pos z.y) z.N)
       rfl)
     fun {z z'} g => ContractionSystem.hom_ext <| Equiv.ext fun r => Subtype.ext <| by
-      show F.pos z'.y ((X.p.map g.base).toEquiv r.1) =
-        (Y.p.map (F.G.map g.base)).toEquiv (F.pos z.y r.1)
+      show F.pos z'.y ((X.over.proj.map g.base).toEquiv r.1) =
+        (Y.over.proj.map (F.functor.map g.base)).toEquiv (F.pos z.y r.1)
       rw [F.pos_naturality]
 
 /-- `E_σ(G, a)` keeps weights and degrees when `(G, a)` does (Paper I, Lemma 4.11(2)). -/
-theorem markedMap_keeps (hF : F.Keeps) : (markedMap h2 σ F).Keeps := fun z => hF z.y
+theorem markedMap_keeps (hF : F.Keeps) : (markedMap h2 σ F).Keeps :=
+  ⟨fun z => hF.weight z.y, fun z => hF.degree z.y⟩
 
 /-- The natural isomorphism of `E_σ(G, a)` at `(y, N, c)` is the restriction of `a_y` to
 `S_y \ ⋃ N`. -/
@@ -358,7 +364,7 @@ def unitObj (z : Y.Obj) : K.Marked 1 Y where
   y := z
   N := ∅
   c _ := 0
-  res := K.transport (Unmatched.emptyEquiv _) (Y.p.obj z).C
+  res := K.transport (Unmatched.emptyEquiv _) (Y.over.proj.obj z).C
   isMatching := K.isMatching_empty _
   contract_eq := h4.1 _
   complete _ h := absurd h (Set.notMem_empty _)
@@ -377,22 +383,22 @@ def unitFunctor : Y.Obj ⥤ K.Marked 1 Y where
 STR-056): `y ↦ (y, ∅, ∅)` and `g ↦ g`, with the canonical bijections `S_y = S_y \ ⋃ ∅` as its
 natural isomorphism, Paper I's `res ∘ η_Y = p`. -/
 noncomputable def unit : MapOver Y (marked h2 1 Y) where
-  G := unitFunctor h4 Y
-  a := NatIso.ofComponents
-    (fun z => isoMk (X := Y.p.obj z) (Y := (marked h2 1 Y).p.obj (unitObj h4 Y z))
+  functor := unitFunctor h4 Y
+  iso := NatIso.ofComponents
+    (fun z => isoMk (X := Y.over.proj.obj z) (Y := (marked h2 1 Y).over.proj.obj (unitObj h4 Y z))
       (Unmatched.emptyEquiv _) rfl)
     fun _ => ContractionSystem.hom_ext <| Equiv.ext fun _ => rfl
 
 /-- `η_Y` keeps weights and degrees. -/
-theorem unit_keeps : (unit h2 h4 Y).Keeps := fun _ => ⟨rfl, rfl⟩
+theorem unit_keeps : (unit h2 h4 Y).Keeps := ⟨fun _ => rfl, fun _ => rfl⟩
 
 /-- The natural isomorphism of `η_Y` is the canonical bijection `S_y = S_y \ ⋃ ∅`: Paper I's
 `res ∘ η_Y = p`. -/
-theorem unit_pos (z : Y.Obj) (r : (Y.p.obj z).S) : ((unit h2 h4 Y).pos z r).1 = r := rfl
+theorem unit_pos (z : Y.Obj) (r : (Y.over.proj.obj z).S) : ((unit h2 h4 Y).pos z r).1 = r := rfl
 
 /-- `η_Y` is bijective on objects: an object of `E_{(0, ∅)}(Y)` has no pair, since no pair has a
 mark. -/
-theorem unit_bijective : Function.Bijective (unit h2 h4 Y).G.obj := by
+theorem unit_bijective : Function.Bijective (unit h2 h4 Y).functor.obj := by
   refine ⟨fun z z' h => congrArg Marked.y h, fun w => ⟨w.y, ?_⟩⟩
   have hN : w.N = ∅ := Finset.eq_empty_of_forall_notMem fun t ht => by
     have h₁ := w.one_le t ht
@@ -403,11 +409,11 @@ theorem unit_bijective : Function.Bijective (unit h2 h4 Y).G.obj := by
   exact (w.eq_zero t (by rw [hN]; exact Finset.notMem_empty _)).symm
 
 /-- `η_Y` is full. -/
-instance unit_full : (unit h2 h4 Y).G.Full :=
+instance unit_full : (unit h2 h4 Y).functor.Full :=
   ⟨fun {_ _} f => ⟨f.base, Marked.hom_ext rfl⟩⟩
 
 /-- `η_Y` is faithful. -/
-instance unit_faithful : (unit h2 h4 Y).G.Faithful :=
+instance unit_faithful : (unit h2 h4 Y).functor.Faithful :=
   ⟨fun h => congrArg Marked.Hom.base h⟩
 
 end Unit

@@ -50,7 +50,7 @@ variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w
 
 /-- **Two maps over `R_k` are equal** when their functors are equal and their bijections agree at
 every object. -/
-theorem MapOver.ext {F F' : MapOver X Y} (hG : F.G = F'.G)
+theorem MapOver.ext {F F' : MapOver X Y} (hG : F.functor = F'.functor)
     (ha : ∀ z r, HEq (F.pos z r) (F'.pos z r)) : F = F' := by
   obtain ⟨G, a⟩ := F
   obtain ⟨G', a'⟩ := F'
@@ -60,23 +60,25 @@ theorem MapOver.ext {F F' : MapOver X Y} (hG : F.G = F'.G)
     ContractionSystem.hom_ext (Equiv.ext fun r => eq_of_heq (ha z r))))
 
 /-- Equal maps over `R_k` have the same bijections. -/
-theorem MapOver.pos_heq {F F' : MapOver X Y} (h : F = F') (z : X.Obj) (r : (X.p.obj z).S) :
+theorem MapOver.pos_heq {F F' : MapOver X Y} (h : F = F') (z : X.Obj) (r : (X.over.proj.obj z).S) :
     HEq (F.pos z r) (F'.pos z r) := by
   subst h
   rfl
 
 /-- The condition `p'(β_y) a_y = a'_y` of an isomorphism over `R_k`, on positions. -/
-theorem MapOver.IsoOverBy.pos {F F' : MapOver X Y} {β : F.G ≅ F'.G} (hβ : F.IsoOverBy F' β)
-    (z : X.Obj) (r : (X.p.obj z).S) : (Y.p.map (β.hom.app z)).toEquiv (F.pos z r) = F'.pos z r :=
+theorem MapOver.IsoOverBy.pos {F F' : MapOver X Y} {β : F.functor ≅ F'.functor}
+    (hβ : F.IsoOverBy F' β) (z : X.Obj) (r : (X.over.proj.obj z).S) :
+    (Y.over.proj.map (β.hom.app z)).toEquiv (F.pos z r) = F'.pos z r :=
   congrFun (congrArg DFunLike.coe (congrArg ConfigurationHom.toEquiv (hβ z))) r
 
 /-- **An equivalence over `R_k` has a quasi-inverse map over `R_k`**: a map `(H, b)` whose
 composites with `(G, a)` are isomorphic over `R_k` to the identities. -/
-theorem MapOver.exists_quasiInverse (F : MapOver X Y) [F.G.IsEquivalence] :
-    ∃ (F' : MapOver Y X) (β : (F.comp F').G ≅ (MapOver.id X).G)
-      (γ : (F'.comp F).G ≅ (MapOver.id Y).G),
-      (F.comp F').IsoOverBy (MapOver.id X) β ∧ (F'.comp F).IsoOverBy (MapOver.id Y) γ := by
-  let e := F.G.asEquivalence
+theorem MapOver.exists_quasiInverse (F : MapOver X Y) [F.functor.IsEquivalence] :
+    ∃ (F' : MapOver Y X) (β : (F.comp F').functor ≅ (MapOver.id X.over).functor)
+      (γ : (F'.comp F).functor ≅ (MapOver.id Y.over).functor),
+      (F.comp F').IsoOverBy (MapOver.id X.over) β ∧
+        (F'.comp F).IsoOverBy (MapOver.id Y.over) γ := by
+  let e := F.functor.asEquivalence
   exact ⟨F.quasiInverse e.inverse e.counitIso, e.unitIso.symm, e.counitIso,
     F.comp_quasiInverse_isoOverBy _ _ e.unitIso.symm fun x => (e.counit_app_functor x).symm,
     F.quasiInverse_comp_isoOverBy _ _⟩
@@ -84,9 +86,10 @@ theorem MapOver.exists_quasiInverse (F : MapOver X Y) [F.G.IsEquivalence] :
 /-- A map over `R_k` is an equivalence over `R_k` when a map back has both composites isomorphic
 to the identities. -/
 theorem MapOver.isEquivalence_of_comp {F : MapOver X Y} {F' : MapOver Y X}
-    (β : (F.comp F').G ≅ (MapOver.id X).G) (γ : (F'.comp F).G ≅ (MapOver.id Y).G) :
-    F.G.IsEquivalence :=
-  (CategoryTheory.Equivalence.mk F.G F'.G β.symm γ).isEquivalence_functor
+    (β : (F.comp F').functor ≅ (MapOver.id X.over).functor)
+    (γ : (F'.comp F).functor ≅ (MapOver.id Y.over).functor) :
+    F.functor.IsEquivalence :=
+  (CategoryTheory.Equivalence.mk F.functor F'.functor β.symm γ).isEquivalence_functor
 
 end MapsOver
 
@@ -98,19 +101,19 @@ variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w
   {Z : GroupoidOver.{u, v, w, w', t, t'} K} (h2 : K.Natural) (σ : Selection ℕ Ty)
 
 /-- `E_σ(𝟭, id)` fixes every object. -/
-theorem markedMapObj_id (z : K.Marked σ X) : markedMapObj h2 σ (MapOver.id X) z = z :=
+theorem markedMapObj_id (z : K.Marked σ X) : markedMapObj h2 σ (MapOver.id X.over) z = z :=
   Marked.ext rfl (heq_of_eq (map_sym2Equiv_refl z.N))
     (heq_of_eq (funext fun t => congrArg z.c (congrFun Sym2.map_id t)))
 
 /-- `E_σ` of a composite, on objects. -/
 theorem markedMapObj_comp (F : MapOver X Y) (F' : MapOver Y Z) (z : K.Marked σ X) :
     markedMapObj h2 σ (F.comp F') z = markedMapObj h2 σ F' (markedMapObj h2 σ F z) :=
-  Marked.ext rfl (heq_of_eq (map_sym2Equiv_trans (F.pos z.y) (F'.pos (F.G.obj z.y)) z.N))
+  Marked.ext rfl (heq_of_eq (map_sym2Equiv_trans (F.pos z.y) (F'.pos (F.functor.obj z.y)) z.N))
     (heq_of_eq (funext fun t => congrArg z.c
-      (Sym2.map_map (g := (F.pos z.y).symm) (f := (F'.pos (F.G.obj z.y)).symm) t).symm))
+      (Sym2.map_map (g := (F.pos z.y).symm) (f := (F'.pos (F.functor.obj z.y)).symm) t).symm))
 
 /-- The functor of `E_σ(𝟭, id)` is the identity. -/
-theorem markedMapFunctor_id : markedMapFunctor h2 σ (MapOver.id X) = 𝟭 (K.Marked σ X) :=
+theorem markedMapFunctor_id : markedMapFunctor h2 σ (MapOver.id X.over) = 𝟭 (K.Marked σ X) :=
   CategoryTheory.Functor.hext (markedMapObj_id h2 σ) fun z z' _ =>
     Marked.hom_hext (markedMapObj_id h2 σ z) (markedMapObj_id h2 σ z') HEq.rfl
 
@@ -121,7 +124,7 @@ theorem markedMapFunctor_comp (F : MapOver X Y) (F' : MapOver Y Z) :
     Marked.hom_hext (markedMapObj_comp h2 σ F F' z) (markedMapObj_comp h2 σ F F' z') HEq.rfl
 
 /-- **`E_σ` keeps identities** (Paper I, Lemma 4.11(2)). -/
-theorem markedMap_id : markedMap h2 σ (MapOver.id X) = MapOver.id (marked h2 σ X) :=
+theorem markedMap_id : markedMap h2 σ (MapOver.id X.over) = MapOver.id (marked h2 σ X).over :=
   MapOver.ext (markedMapFunctor_id h2 σ) fun z _ =>
     (Subtype.heq_iff_coe_eq fun s =>
       Iff.of_eq (congrArg (fun N => ∀ t ∈ N, s ∉ t) (map_sym2Equiv_refl z.N))).2 rfl
@@ -131,9 +134,9 @@ theorem markedMap_comp (F : MapOver X Y) (F' : MapOver Y Z) :
     markedMap h2 σ (F.comp F') = (markedMap h2 σ F).comp (markedMap h2 σ F') :=
   MapOver.ext (markedMapFunctor_comp h2 σ F F') fun z _ =>
     (Subtype.heq_iff_coe_eq fun s => Iff.of_eq (congrArg (fun N => ∀ t ∈ N, s ∉ t)
-      (map_sym2Equiv_trans (F.pos z.y) (F'.pos (F.G.obj z.y)) z.N))).2 rfl
+      (map_sym2Equiv_trans (F.pos z.y) (F'.pos (F.functor.obj z.y)) z.N))).2 rfl
 
-variable {F F' : MapOver X Y} {β : F.G ≅ F'.G}
+variable {F F' : MapOver X Y} {β : F.functor ≅ F'.functor}
 
 /-- The component `β_y` of an isomorphism over `R_k`, as a morphism between the images of
 `(y, N, c)`. -/
@@ -141,17 +144,19 @@ def markedMapIsoHom (hβ : F.IsoOverBy F' β) (z : K.Marked σ X) :
     markedMapObj h2 σ F z ⟶ markedMapObj h2 σ F' z where
   base := β.hom.app z.y
   map_N := (map_sym2Equiv_trans _ _ z.N).symm.trans
-    (congrArg (fun e => z.N.map (sym2Equiv e).toEmbedding) (Equiv.ext (hβ.pos z.y)))
+    (congrArg (fun e => z.N.map (sym2Equiv e).toEmbedding)
+      (Equiv.ext (MapOver.IsoOverBy.pos hβ z.y)))
   map_c t := congrArg z.c <|
-    (Sym2.map_map (g := (F'.pos z.y).symm) (f := (Y.p.map (β.hom.app z.y)).toEquiv) t).trans
+    (Sym2.map_map (g := (F'.pos z.y).symm) (f := (Y.over.proj.map (β.hom.app z.y)).toEquiv) t).trans
       (congrArg (fun f => Sym2.map f t) (funext fun r => (Equiv.symm_apply_eq _).2 <|
-        (congrArg (Y.p.map (β.hom.app z.y)).toEquiv
+        (congrArg (Y.over.proj.map (β.hom.app z.y)).toEquiv
           (Equiv.apply_symm_apply (F.pos z.y) r)).symm.trans
-          (hβ.pos z.y ((F.pos z.y).symm r))))
+          (MapOver.IsoOverBy.pos hβ z.y ((F.pos z.y).symm r))))
 
 /-- **An isomorphism `β` over `R_k` between two maps induces one between the maps that `E_σ`
 induces**, with the components `β_y` (Paper I, Lemma 4.11(2)). -/
-def markedMapIso (hβ : F.IsoOverBy F' β) : (markedMap h2 σ F).G ≅ (markedMap h2 σ F').G :=
+def markedMapIso (hβ : F.IsoOverBy F' β) :
+    (markedMap h2 σ F).functor ≅ (markedMap h2 σ F').functor :=
   NatIso.ofComponents (fun z => (Groupoid.isoEquivHom _ _).symm (markedMapIsoHom h2 σ hβ z))
     fun g => Marked.hom_ext (β.hom.naturality g.base)
 
@@ -163,18 +168,18 @@ theorem markedMapIso_hom_app_base (hβ : F.IsoOverBy F' β) (z : K.Marked σ X) 
 /-- `markedMapIso` is an isomorphism over `R_k`. -/
 theorem markedMap_isoOverBy (hβ : F.IsoOverBy F' β) :
     (markedMap h2 σ F).IsoOverBy (markedMap h2 σ F') (markedMapIso h2 σ hβ) := fun z =>
-  ContractionSystem.hom_ext <| Equiv.ext fun r => Subtype.ext (hβ.pos z.y r.1)
+  ContractionSystem.hom_ext <| Equiv.ext fun r => Subtype.ext (MapOver.IsoOverBy.pos hβ z.y r.1)
 
 /-- **`E_σ` carries equivalences over `R_k` to equivalences over `R_k`** (Paper I,
 Lemma 4.11(3)). -/
-theorem markedMap_isEquivalence (F : MapOver X Y) [F.G.IsEquivalence] :
-    (markedMap h2 σ F).G.IsEquivalence := by
+theorem markedMap_isEquivalence (F : MapOver X Y) [F.functor.IsEquivalence] :
+    (markedMap h2 σ F).functor.IsEquivalence := by
   obtain ⟨F', β, γ, hβ, hγ⟩ := F.exists_quasiInverse
   exact MapOver.isEquivalence_of_comp (F' := markedMap h2 σ F')
-    (eqToIso (congrArg MapOver.G (markedMap_comp h2 σ F F')).symm ≪≫ markedMapIso h2 σ hβ ≪≫
-      eqToIso (congrArg MapOver.G (markedMap_id h2 σ)))
-    (eqToIso (congrArg MapOver.G (markedMap_comp h2 σ F' F)).symm ≪≫ markedMapIso h2 σ hγ ≪≫
-      eqToIso (congrArg MapOver.G (markedMap_id h2 σ)))
+    (eqToIso (congrArg MapOver.functor (markedMap_comp h2 σ F F')).symm ≪≫ markedMapIso h2 σ hβ ≪≫
+      eqToIso (congrArg MapOver.functor (markedMap_id h2 σ)))
+    (eqToIso (congrArg MapOver.functor (markedMap_comp h2 σ F' F)).symm ≪≫ markedMapIso h2 σ hγ ≪≫
+      eqToIso (congrArg MapOver.functor (markedMap_id h2 σ)))
 
 end Marked
 
@@ -186,7 +191,7 @@ variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w
   {Z : GroupoidOver.{u, v, w, w', t, t'} K}
 
 /-- The functor of `Fam(𝟭, id)` is the identity. -/
-theorem famMapFunctor_id : famMapFunctor (MapOver.id X) = 𝟭 (Family X) :=
+theorem famMapFunctor_id : famMapFunctor (MapOver.id X.over) = 𝟭 (Family X) :=
   rfl
 
 /-- The functor of `Fam` of a composite is the composite of the functors. -/
@@ -195,7 +200,7 @@ theorem famMapFunctor_comp (F : MapOver X Y) (F' : MapOver Y Z) :
   rfl
 
 /-- **`Fam` keeps identities** (Paper I, Lemma 4.11(2)). -/
-theorem famMap_id : famMap (MapOver.id X) = MapOver.id (fam X) :=
+theorem famMap_id : famMap (MapOver.id X.over) = MapOver.id (fam X).over :=
   MapOver.ext famMapFunctor_id fun _ _ => HEq.rfl
 
 /-- **`Fam` keeps composites** (Paper I, Lemma 4.11(2)). -/
@@ -203,7 +208,7 @@ theorem famMap_comp (F : MapOver X Y) (F' : MapOver Y Z) :
     famMap (F.comp F') = (famMap F).comp (famMap F') :=
   MapOver.ext (famMapFunctor_comp F F') fun _ _ => HEq.rfl
 
-variable {F F' : MapOver X Y} (β : F.G ≅ F'.G)
+variable {F F' : MapOver X Y} (β : F.functor ≅ F'.functor)
 
 /-- The component `(id, (β_{x_v})_v)` of the isomorphism that `β` induces. -/
 def famMapIsoHom (A : Family X) : famMapObj F A ⟶ famMapObj F' A :=
@@ -213,10 +218,10 @@ def famMapIsoHom (A : Family X) : famMapObj F A ⟶ famMapObj F' A :=
 /-- **A natural isomorphism `β` induces one between the maps that `Fam` induces**, with the
 components `(id, (β_{x_v})_v)` (Paper I, Lemma 4.11(2)); it is over `R_k` when `β` is
 (`famMap_isoOverBy`). -/
-noncomputable def famMapIso : (famMap F).G ≅ (famMap F').G :=
+noncomputable def famMapIso : (famMap F).functor ≅ (famMap F').functor :=
   NatIso.ofComponents (fun A => (Groupoid.isoEquivHom _ _).symm (famMapIsoHom β A))
-    fun f => Family.Hom.hext ((Equiv.trans_refl _).trans (Equiv.refl_trans _).symm) fun v =>
-      heq_of_eq (β.hom.naturality (f.map v))
+    fun f => IndexedFamily.Hom.ext' (Equiv.ext fun _ => rfl) fun v =>
+      (β.hom.naturality (f.map v)).trans (Category.comp_id _).symm
 
 /-- The components of `famMapIso` are the `(id, (β_{x_v})_v)`. -/
 theorem famMapIso_hom_app (A : Family X) : (famMapIso β).hom.app A = famMapIsoHom β A :=
@@ -226,18 +231,18 @@ theorem famMapIso_hom_app (A : Family X) : (famMapIso β).hom.app A = famMapIsoH
 theorem famMap_isoOverBy (hβ : F.IsoOverBy F' β) :
     (famMap F).IsoOverBy (famMap F') (famMapIso β) := fun A =>
   ContractionSystem.hom_ext <| Equiv.ext fun r =>
-    congrArg (Sigma.mk r.1) (hβ.pos (A.member r.1) r.2)
+    congrArg (Sigma.mk r.1) (MapOver.IsoOverBy.pos hβ (A.member r.1) r.2)
 
 /-- **`Fam` carries equivalences over `R_k` to equivalences over `R_k`** (Paper I,
 Lemma 4.11(3)). -/
-theorem famMap_isEquivalence (F : MapOver X Y) [F.G.IsEquivalence] :
-    (famMap F).G.IsEquivalence := by
+theorem famMap_isEquivalence (F : MapOver X Y) [F.functor.IsEquivalence] :
+    (famMap F).functor.IsEquivalence := by
   obtain ⟨F', β, γ, _, _⟩ := F.exists_quasiInverse
   exact MapOver.isEquivalence_of_comp (F' := famMap F')
-    (eqToIso (congrArg MapOver.G (famMap_comp F F')).symm ≪≫ famMapIso β ≪≫
-      eqToIso (congrArg MapOver.G famMap_id))
-    (eqToIso (congrArg MapOver.G (famMap_comp F' F)).symm ≪≫ famMapIso γ ≪≫
-      eqToIso (congrArg MapOver.G famMap_id))
+    (eqToIso (congrArg MapOver.functor (famMap_comp F F')).symm ≪≫ famMapIso β ≪≫
+      eqToIso (congrArg MapOver.functor famMap_id))
+    (eqToIso (congrArg MapOver.functor (famMap_comp F' F)).symm ≪≫ famMapIso γ ≪≫
+      eqToIso (congrArg MapOver.functor famMap_id))
 
 end Families
 
@@ -257,7 +262,7 @@ variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w
   {Z : GroupoidOver.{u, v, w, w', t, t'} K} (h2 : K.Natural) (σ : Selection ℕ Ty)
 
 /-- `Int_σ(𝟭, id)` fixes every execution. -/
-theorem intMapObj_id (e : Execution σ X) : intMapObj (MapOver.id X) h2 σ e = e :=
+theorem intMapObj_id (e : Execution σ X) : intMapObj (MapOver.id X.over) h2 σ e = e :=
   Execution.ext <| (congrArg (fun F => markedMapObj h2 σ F e.toMarked) famMap_id).trans
     (markedMapObj_id h2 σ e.toMarked)
 
@@ -269,7 +274,7 @@ theorem intMapObj_comp (F : MapOver X Y) (F' : MapOver Y Z) (e : Execution σ X)
       (markedMapObj_comp h2 σ (famMap F) (famMap F') e.toMarked)
 
 /-- The functor of `Int_σ(𝟭, id)` is the identity. -/
-theorem intMapFunctor_id : intMapFunctor (MapOver.id X) h2 σ = 𝟭 (Execution σ X) :=
+theorem intMapFunctor_id : intMapFunctor (MapOver.id X.over) h2 σ = 𝟭 (Execution σ X) :=
   CategoryTheory.Functor.hext (intMapObj_id h2 σ) fun e e' _ =>
     Marked.hom_hext (congrArg Execution.toMarked (intMapObj_id h2 σ e))
       (congrArg Execution.toMarked (intMapObj_id h2 σ e')) HEq.rfl
@@ -282,7 +287,7 @@ theorem intMapFunctor_comp (F : MapOver X Y) (F' : MapOver Y Z) :
       (congrArg Execution.toMarked (intMapObj_comp h2 σ F F' e')) HEq.rfl
 
 /-- **`Int_σ` keeps identities** (Paper I, Lemma 4.11(2)). -/
-theorem intMap_id : intMap (MapOver.id X) h2 σ = MapOver.id (int h2 σ X) :=
+theorem intMap_id : intMap (MapOver.id X.over) h2 σ = MapOver.id (int h2 σ X).over :=
   MapOver.ext (intMapFunctor_id h2 σ) fun e r =>
     (MapOver.pos_heq (congrArg (markedMap h2 σ) famMap_id) e.toMarked r).trans
       (MapOver.pos_heq (markedMap_id h2 σ) e.toMarked r)
@@ -294,12 +299,13 @@ theorem intMap_comp (F : MapOver X Y) (F' : MapOver Y Z) :
     (MapOver.pos_heq (congrArg (markedMap h2 σ) (famMap_comp F F')) e.toMarked r).trans
       (MapOver.pos_heq (markedMap_comp h2 σ (famMap F) (famMap F')) e.toMarked r)
 
-variable {F F' : MapOver X Y} {β : F.G ≅ F'.G}
+variable {F F' : MapOver X Y} {β : F.functor ≅ F'.functor}
 
 /-- **An isomorphism `β` over `R_k` between two maps induces one between the maps that `Int_σ`
 induces**, with the components `(id, (β_{x_v})_v)` (Paper I, Lemma 4.11(2)): the restriction of
 the one that `E_σ(Fam(-))` induces. -/
-noncomputable def intMapIso (hβ : F.IsoOverBy F' β) : (intMap F h2 σ).G ≅ (intMap F' h2 σ).G :=
+noncomputable def intMapIso (hβ : F.IsoOverBy F' β) :
+    (intMap F h2 σ).functor ≅ (intMap F' h2 σ).functor :=
   NatIso.ofComponents (fun e => (Groupoid.isoEquivHom _ _).symm
       ((markedMapIso h2 σ (famMap_isoOverBy β hβ)).hom.app e.toMarked))
     fun g => (markedMapIso h2 σ (famMap_isoOverBy β hβ)).hom.naturality g
@@ -316,14 +322,14 @@ theorem intMap_isoOverBy (hβ : F.IsoOverBy F' β) :
 
 /-- **`Int_σ` carries equivalences over `R_k` to equivalences over `R_k`** (Paper I,
 Lemma 4.11(3)). -/
-theorem intMap_isEquivalence (F : MapOver X Y) [F.G.IsEquivalence] :
-    (intMap F h2 σ).G.IsEquivalence := by
+theorem intMap_isEquivalence (F : MapOver X Y) [F.functor.IsEquivalence] :
+    (intMap F h2 σ).functor.IsEquivalence := by
   obtain ⟨F', β, γ, hβ, hγ⟩ := F.exists_quasiInverse
   exact MapOver.isEquivalence_of_comp (F' := intMap F' h2 σ)
-    (eqToIso (congrArg MapOver.G (intMap_comp h2 σ F F')).symm ≪≫ intMapIso h2 σ hβ ≪≫
-      eqToIso (congrArg MapOver.G (intMap_id h2 σ)))
-    (eqToIso (congrArg MapOver.G (intMap_comp h2 σ F' F)).symm ≪≫ intMapIso h2 σ hγ ≪≫
-      eqToIso (congrArg MapOver.G (intMap_id h2 σ)))
+    (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ F F')).symm ≪≫ intMapIso h2 σ hβ ≪≫
+      eqToIso (congrArg MapOver.functor (intMap_id h2 σ)))
+    (eqToIso (congrArg MapOver.functor (intMap_comp h2 σ F' F)).symm ≪≫ intMapIso h2 σ hγ ≪≫
+      eqToIso (congrArg MapOver.functor (intMap_id h2 σ)))
 
 end Executions
 
