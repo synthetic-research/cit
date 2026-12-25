@@ -165,8 +165,17 @@ set.
   \end{leftdisplay}
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper; computed, (2) in the exact-conditions
-% check of Appendix app:checks
+% status: Lean: in every linear contraction system, with Req(L) the types with
+% a partner in L, Contraction.LinearContractionSystem.presented, so in stellar
+% resolution, Contraction.labelledSystem, whose partners are complementary
+% literals: (1)
+% Contraction.LinearContractionSystem.full_of_presented_subset, and (2)
+% Contraction.LinearContractionSystem.full_iff_presented_inter_subset, and
+% its first form, adding Req(L) to R changes no requirement on B of a
+% label in L,
+% Contraction.LinearContractionSystem.full_iff_union_presented_inter_eq,
+% at main 0ade002e; computed, (2) in the exact-conditions check of
+% Appendix app:checks
 
 Part~(1) holds because complementarity is symmetric: an edge
 $\{\ell, \ell'\}$ of $\Graph_B[L]$ has $\ell \in \Req(\{\ell'\}) \subseteq
@@ -1282,11 +1291,32 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 % z Lambda_L[[z]], T with no position on A, and two requirement sets under
 % (a) and (b) of Corollary cor:two-requirements,
 % Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements,
-% at main 03078634; by hand: programmes with labels, groups and their
-% requirements, their sums with mu(X + Y) = mu(X) + mu(Y), and the
-% requirement clause, through Theorem thm:correspondence, and (a), (b) and
-% no position on A from (P1), (P2) and the representation invariant, proof
-% in the paper; computed, checks C2 and L5 of Appendix app:checks
+% at main 03078634; for programmes over R_k of a linear contraction system
+% that satisfies (C1) to (C4), on the class algebra with infinitely many
+% positions over a characteristic-zero field, finite in each degree, with
+% their requirements and the representation invariant, under (P1) and (P2),
+% the theorem for the algebraic programmes (mu(X), Req(X)) and
+% (mu(Y), Req(Y)), each execution Z_C read as log E_{C,Req(Z)}[e^{mu(Z)}],
+% Contraction.LinearContractionSystem.Programme.algebraExecution_algebraExecution_sum,
+% with the programmes Contraction.LinearContractionSystem.Programme, (P1) and
+% (P2) Contraction.LinearContractionSystem.Programme.Private, the sum
+% Contraction.LinearContractionSystem.Programme.sum, its requirement and
+% mu(X + Y) = mu(X) + mu(Y),
+% Contraction.LinearContractionSystem.GroupoidOver.series_sum, (a) and (b)
+% from (P1), (P2) and the representation invariant,
+% Contraction.LinearContractionSystem.twoRequirements_union_of_privacy and
+% Contraction.LinearContractionSystem.covering_union_of_disjoint, and no
+% position on A from (P1),
+% Contraction.LinearContractionSystem.GroupoidOver.series_mem_seriesIn_typedAlgebra,
+% at main 0ade002e; by hand: a programme read as a programme over R_k of
+% stellar resolution; the executions X_A, (X_A + Y)_B and (X + Y)_{A cup B} as
+% programmes, X_A finite in each degree, each with the requirement of the
+% programme it executes, which gives the requirement clause; and the series of
+% each as the execution of the series, by Theorem thm:correspondence:
+% mu(X_A) = log E_{A,Req(X)}[e^{mu(X)}], mu((X_A + Y)_B) =
+% log E_{B,R}[e^{mu(X_A + Y)}] and mu((X + Y)_{A cup B}) =
+% log E_{A cup B,R}[e^{mu(X + Y)}], with R = Req(X) cup Req(Y),
+% proof in the paper; computed, checks C2 and L5 of Appendix app:checks
 
 \begin{proof}
 Let $R := \Req(X) \cup \Req(Y)$, the requirement of $X + Y$ and of
