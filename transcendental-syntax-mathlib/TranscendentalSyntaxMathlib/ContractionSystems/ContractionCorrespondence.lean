@@ -58,10 +58,11 @@ The package declarations used are `seriesExp`, `seriesLog` and `seriesLog_series
 (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`), `GroupoidOver.pairSets`,
 `IsInteraction`, `interactionProperty`, `ConnectedInteractions`, `pairsValued_weight`,
 `interactionsValued`, `connectedValued` and `one_le_connectedValued_degree`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean`), and `Sym2.exists_map_eq` and
+(`TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean`),
 `GroupoidOver.algebraSeries_interactionsValued`
-(`TranscendentalSyntaxMathlib/ContractionSystems/InteractionComponents.lean`). No core declaration
-is used.
+(`TranscendentalSyntaxMathlib/ContractionSystems/InteractionComponents.lean`), and
+`exists_sym2Map_eq` (`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`). No core
+declaration is used.
 -/
 
 namespace Contraction
@@ -77,7 +78,7 @@ theorem exists_image_sym2Map_eq {α β : Type*} [DecidableEq β] {f : α → β}
   classical
   refine ⟨N'.preimage (Sym2.map f) (Sym2.map.injective hf).injOn, ?_⟩
   rw [Finset.image_preimage]
-  exact Finset.filter_true_of_mem fun P hP => Sym2.exists_map_eq (h P hP)
+  exact Finset.filter_true_of_mem fun P hP => exists_sym2Map_eq (h P hP)
 
 namespace LinearContractionSystem
 

@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Algebra.FamilyComponents
 import TranscendentalSyntaxMathlib.ContractionSystems.ContractionOfProducts
 import TranscendentalSyntaxMathlib.ContractionSystems.Interactions
 
@@ -33,7 +34,9 @@ The package declarations used are `listProd`, `PairwiseApart` and their lemmas,
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOfProducts.lean`), `isMatching_empty`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`), `classOf_one`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`), `IndexedFamily` with its
-groupoid (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`), `FiniteFamily` with its
+groupoid (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`), `exists_sym2Map_eq`,
+`sigmaSnd`, `sigma_mk_sigmaSnd` and `IndexedFamily.Hom.map_eq_of_eq`
+(`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`), `FiniteFamily` with its
 groupoid and `ValuedGroupoid.families` (`TranscendentalSyntaxMathlib/Algebra/FamilySeries.lean`),
 `ValuedGroupoid.Keeps` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and
 `algebraSeries_eq_of_fullyFaithful` and `seriesExp_algebraSeries`
@@ -45,35 +48,6 @@ namespace Contraction
 open Finset CategoryTheory
 
 universe u v
-
-/-- A point of `Sym2 β` whose two points lie in the image of `f` is the image of a point of
-`Sym2 α`. -/
-theorem Sym2.exists_map_eq {α β : Type*} {f : α → β} {P : Sym2 β} (h : ∀ b ∈ P, ∃ a, f a = b) :
-    ∃ P' : Sym2 α, Sym2.map f P' = P := by
-  revert h
-  refine Sym2.ind (motive := fun P => (∀ b ∈ P, ∃ a, f a = b) → ∃ P' : Sym2 α, Sym2.map f P' = P)
-    (fun b₁ b₂ h => ?_) P
-  obtain ⟨a₁, rfl⟩ := h b₁ (Sym2.mem_mk_left b₁ b₂)
-  obtain ⟨a₂, rfl⟩ := h b₂ (Sym2.mem_mk_right _ b₂)
-  exact ⟨s(a₁, a₂), rfl⟩
-
-/-- The second component of an element of a sigma type, moved along an equality of its first
-component. -/
-def sigmaSnd {ι : Type*} {β : ι → Type*} (s : Σ i, β i) {a : ι} (e : s.1 = a) : β a := e ▸ s.2
-
-theorem sigma_mk_sigmaSnd {ι : Type*} {β : ι → Type*} (s : Σ i, β i) {a : ι} (e : s.1 = a) :
-    (⟨a, sigmaSnd s e⟩ : Σ i, β i) = s := by
-  subst e
-  rfl
-
-/-- Equal morphisms of indexed families have equal components, up to the transport along the equal
-values of their bijections. -/
-theorem IndexedFamily.Hom.map_eq_of_eq {Y : Type u} [Groupoid.{v} Y] {F F' : IndexedFamily Y}
-    {f g : F ⟶ F'} (h : f = g) (i : F.Index) :
-    f.map i = g.map i ≫
-      eqToHom (congrArg F'.member (congrArg (fun f : F ⟶ F' => f.perm i) h).symm) := by
-  subst h
-  simp
 
 namespace LinearContractionSystem
 
@@ -605,7 +579,7 @@ theorem mem_compPairs {j : Fin (numComponents Γ)} {Q : Sym2 (X.FamPos (compFami
 theorem exists_compPairs {P : Sym2 (X.FamPos Γ.obj)} (hP : P ∈ Γ.val.1) {j : Fin (numComponents Γ)}
     {x : X.FamPos Γ.obj} (hx : x ∈ P) (hj : component Γ x.1 = j) :
     ∃ Q ∈ compPairs Γ j, Sym2.map (compPos Γ j) Q = P := by
-  obtain ⟨Q, hQ⟩ := Sym2.exists_map_eq (f := compPos Γ j) (P := P) fun y hy =>
+  obtain ⟨Q, hQ⟩ := exists_sym2Map_eq (f := compPos Γ j) (P := P) fun y hy =>
     ⟨⟨⟨y.1, (component_eq_of_mem Γ hP hy hx).trans hj⟩, y.2⟩, rfl⟩
   refine ⟨Q, ?_, hQ⟩
   rw [compPairs, mem_preimage, hQ]
