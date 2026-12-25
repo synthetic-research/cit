@@ -3447,13 +3447,29 @@ The proofs are in Appendix~\ref{cfg:app-one-configuration}.
 \subsection{What was learned}\label{cfg:learned}
 % ---------------------------------------------------------------------------
 
-\begin{table}[!htbp]
-\centering
+% This table is taller than a page, so it is a longtable. Its third column
+% has the width that tabularx gave its X column, so that every cell breaks
+% as it did in the float.
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}X@{}}
+\begin{longtable}{@{}L{0.3\textwidth}L{0.17\textwidth}%
+  L{\dimexpr 0.53\textwidth - 4\tabcolsep\relax}@{}}
 \toprule
 kind and focus & sequents & what is proved\\
 \midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{cfg:tab-settings}, continued}} \\
+\toprule
+kind and focus & sequents & what is proved\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{What is proved about uniform points and proofs, by base
+category, kind, focus and sequent.}
+\label{cfg:tab-settings}
+\endlastfoot
 \multicolumn{3}{@{}l}{over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}}\\
 \addlinespace
 each kind, every focus & ${!!\alpha} \vdash \alpha$ & for every lift, a uniform point that is the series of no proof, the same for all lifts (Theorem~\ref{copying:thm-one-sequent})\\
@@ -3478,12 +3494,8 @@ each kind; a focus with a scalar & ${\vdash} {?\alpha}$ & a uniform point and no
 \intv, \tgt; every focus & ${!!\alpha} \vdash \alpha$ or $\alpha \vdash \alpha$ & for every lift, a uniform point that is no proof (Theorem~\ref{cfg:thm-closure-kinds})\\
 \intv, \tgt; the five convex foci & $\alpha \tp \alpha \vdash \alpha \tp \alpha$ & a convex combination of two proofs is uniform (Proposition~\ref{cfg:prop-convex})\\
 \slack; every focus & ${\vdash} F_1, F_2, F_3$ & a uniform point that no proof in multiplicative additive linear logic without units has (Theorem~\ref{cfg:thm-gustave})\\
-\bottomrule
-\end{tabularx}
-\caption{What is proved about uniform points and proofs, by base
-category, kind, focus and sequent.}
-\label{cfg:tab-settings}
-\end{table}
+\end{longtable}
+\endgroup
 
 Composing the configurations of two series whole, connected or not,
 gives a compact closed category $\Cfg$ on the same series, into which the
