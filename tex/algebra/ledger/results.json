@@ -294,22 +294,22 @@
     {
      "name": "Contraction.configurationAlgebraEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean",
-     "line": 87
+     "line": 88
     },
     {
      "name": "Contraction.labelledConfigurationAlgebraEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean",
-     "line": 108
+     "line": 109
     },
     {
      "name": "Contraction.labelledSpan",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean",
-     "line": 157
+     "line": 158
     },
     {
      "name": "Contraction.adjoin_connected_eq_labelledSpan",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean",
-     "line": 165
+     "line": 166
     }
    ],
    "proofs": [
