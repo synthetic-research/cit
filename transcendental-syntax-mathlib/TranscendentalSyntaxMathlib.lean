@@ -186,6 +186,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Series
 import TranscendentalSyntaxMathlib.Lists.AtOne.Staging
 import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
+import TranscendentalSyntaxMathlib.Lists.AtOne.Graded.Values
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.AtomTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ChoiceInteractions
@@ -223,6 +224,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.WireSums
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
