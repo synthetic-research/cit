@@ -338,6 +338,7 @@ import TranscendentalSyntaxMathlib.Width.RouteHeightCheck
 import TranscendentalSyntaxMathlib.Width.RouteHeights
 import TranscendentalSyntaxMathlib.Width.RoutePowers
 import TranscendentalSyntaxMathlib.Width.RouteRelations
+import TranscendentalSyntaxMathlib.Width.ShallowArguments
 import TranscendentalSyntaxMathlib.Width.SharedValues
 import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
 import TranscendentalSyntaxMathlib.Width.ShiftGradedDecision
