@@ -32,12 +32,12 @@ every groupoid `X` over `R_k`, and the same for multiplicities, Theorem 4.34(3)
   `expandUnitRightIso_renames`), with the bijections `(u, r) ↦ ((u, 1), r)` and
   `(u, r) ↦ ((1, u), r)` on residuals (`expandUnitLeft_pos`, `expandUnitRight_pos`).
   `expand_coherence` collects the three isomorphisms.
-* **Through equations of selections**: the same laws hold for expansions read into any
-  selections equal to the products (`expandTo_assoc`, `expandTo_unitLeft`,
-  `expandTo_unitRight`), as relabellings compose (`intRelabel_comp`,
-  `expandTo_comp_intRelabel`); for the selections `(m, R)` of multiplicities they are
-  Theorem 4.34(3) (`expandMult_assoc`, `expandMult_unitLeft`, `expandMult_unitRight`,
-  `expandMult_coherence`).
+* **Through equations of selections**: the composites are isomorphic over `R_k` also for
+  expansions read into any selections equal to the products (`expandTo_assoc`,
+  `expandTo_unitLeft`, `expandTo_unitRight`), as relabellings compose (`intRelabel_comp`,
+  `expandTo_comp_intRelabel`); for the selections `(m, R)` of multiplicities this is
+  Theorem 4.34(3) up to isomorphism over `R_k` (`expandMult_assoc`, `expandMult_unitLeft`,
+  `expandMult_unitRight`, `expandMult_coherence`).
 
 Lean reads the text as for Theorems 4.18 and 4.34. The index set `{1}` of a lone instance is
 `PUnit`. The products of selections are associative and unital up to equality, not
@@ -46,7 +46,7 @@ definitionally, so the second composite and the units are read through those equ
 the rest of the proposition: that the executions form a pseudo-action, whose coherence
 conditions say that any two composites of these isomorphisms between the same two maps, for four
 stages or with the units, are equal, and the form for programmes, through the maps of
-Theorem 4.24; and likewise the pseudo-action of Theorem 4.34(3).
+Theorem 4.24; and in Theorem 4.34(3) the renamings and the pseudo-action.
 -/
 
 open CategoryTheory

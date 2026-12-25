@@ -49,7 +49,7 @@ groupoid over `R_k`.
 
 Lean reads the text as for Theorem 4.18. Selections give marks to every pair of types, read only
 on the complementary pairs. The index set `{1}` of a lone instance is `PUnit`. Part (3) is in
-`Coherence.lean`, but for the pseudo-action, which is by hand, as is the stellar form.
+`Coherence.lean`, but for the renamings and the pseudo-action, by hand, as is the stellar form.
 -/
 
 open CategoryTheory
