@@ -41,7 +41,9 @@ system, on the class algebra `Λ(𝕂)` over a field of characteristic `0`, with
   stages on `A₁, …, Aₙ` is executing with `m = 1_{A₁} + ⋯ + 1_{Aₙ}` (`foldl_algebraExecution`),
   and staging commutes (`algebraExecution_comm`); and (3)
   `(S_A)_B = log cp_{A ∪ B,R} e^{D_{A ∪ B} + D^free_{A ∩ B}} e^S`
-  (`algebraExecution_algebraExecution_eq`).
+  (`algebraExecution_algebraExecution_eq`), also with the contraction operator `D_{A ∪ B}` of
+  `Λ(𝕂)` (`algebraExecution_algebraExecution_eq_classContraction`), since
+  `D_B = D^forced_B + D^free_{1_B}` on `Λ(𝕂)` (`algebraOperators_operator_indicator`).
 * **Corollary 5.12**, for a groupoid `X` over `R_k`: the interactions of `σ_R(m, |m|)` are those on
   `|m|` complete for `R ∩ 𝕋_{|m|}` (`GroupoidOver.isInteraction_multiplicitySelection_iff`), with
   the weight `c_m(Γ) w(Γ)` (`GroupoidOver.connectedValued_multiplicitySelection_weight`), and
@@ -65,12 +67,15 @@ The package declarations used are `Selection` and `IsFree`
 `Local`, `Staged`, `contract`, `one` and `positions_one`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `edgeSymbol`, `edge`,
 `EdgeOn`, `typesOn`, `weighted`, `weighted_add`, `weighted_pow_single_eq_zero`,
-`locallyNilpotent_weighted`, `forced`, `free`, `forcedWeight`, `freeWeight` and `expectation`
+`locallyNilpotent_weighted`, `forced`, `free`, `forcedWeight`, `freeWeight`,
+`contraction_eq_forced_add_free` and `expectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `ClassAlgebra`,
 `toClassAlgebra`, `toClassAlgebra_single` and `classOf_one`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `Orbits`,
-`classOperators`, `classExpectation` and `classExpectation_eq`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `classMultiplicityExpectation`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `Orbits`, `descend`,
+`descend_add`, `classOperators`, `classExpectation` and `classExpectation_eq`
+(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `classContraction`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`);
+`classMultiplicityExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `MultiplicityOperators`
 with `expectation`, `operator`, `multiplicityExpectation`, `execution`, `execution_zero`,
 `execution_execution`, `foldl_execution`, `execution_stages`, `execution_comm` and
@@ -342,6 +347,19 @@ theorem algebraOperators_multiplicityExpectation (h1 : K.TypesKept) (h2 : K.Natu
     K.classExpectation_eq h1 h2 h4]
   rfl
 
+/-- `D_B = D^forced_B + D^free_{1_B}` on `Λ(𝕂)` (Definition 5.4(2), ALG-045): the operator of
+`algebraOperators` at `(1_B, B)` is the contraction operator `D_B` of `Λ(𝕂)`
+(`classContraction`). -/
+theorem algebraOperators_operator_indicator (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
+    (R : Set Ty) (B : Set Sym) :
+    (K.algebraOperators h1 h2 h4 R).operator (B.indicator 1) B = K.classContraction B := by
+  have h : K.classContraction B = K.ofCoeffEquiv.conj (descend (Equiv.Perm Pos) (K.forced R B) +
+      descend (Equiv.Perm Pos) (K.free R (B.indicator 1))) := by
+    rw [← descend_add, ← K.contraction_eq_forced_add_free R B]
+    rfl
+  rw [h, map_add]
+  rfl
+
 variable [Infinite Pos]
 
 /-- Under (C2), `E_σ` fixes `1` on `Λ(𝕂)`. -/
@@ -467,6 +485,20 @@ theorem algebraExecution_algebraExecution_eq (h1 : K.TypesKept) (h2 : K.Natural)
   simp only [← K.algebraOperators_execution_indicator h1 h2 h4]
   exact (K.algebraOperators h1 h2 h4 R).execution_execution_indicator
     (K.algebraOperators_multiplicityExpectation_apply_one h1 h2 h4 R) A B hS
+
+/-- **Corollary 5.8(3)** (ALG-048) on the series of `Λ(𝕂)`, with the contraction operator
+`D_{A ∪ B}` of `Λ(𝕂)` (`classContraction`): under (C1), (C2) and (C4),
+`(S_A)_B = log cp_{A ∪ B,R} e^{D_{A ∪ B} + D^free_{A ∩ B}} e^S`, with `cp_{A ∪ B,R}` and
+`D^free_{A ∩ B}` of `algebraOperators`, by `algebraOperators_operator_indicator`. -/
+theorem algebraExecution_algebraExecution_eq_classContraction (h1 : K.TypesKept)
+    (h2 : K.Natural) (h4 : K.Staged) (R : Set Ty) (A B : Set Sym)
+    {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) :
+    K.algebraExecution R B (K.algebraExecution R A S) =
+      seriesLog (coefficientwise ((K.algebraOperators h1 h2 h4 R).project (A ∪ B) *
+        locExp (K.classContraction (A ∪ B) +
+          (K.algebraOperators h1 h2 h4 R).free ((A ∩ B).indicator 1))) (seriesExp S)) := by
+  rw [← K.algebraOperators_operator_indicator h1 h2 h4 R]
+  exact K.algebraExecution_algebraExecution_eq h1 h2 h4 R A B hS
 
 /-! ## Two stages -/
 
