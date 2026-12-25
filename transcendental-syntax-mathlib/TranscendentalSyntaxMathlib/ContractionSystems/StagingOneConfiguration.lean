@@ -183,20 +183,21 @@ theorem contract_eq₂ (z : K.Marked σ' (marked h2 σ Y)) : K.contract z.y.res 
   z.contract_eq
 
 theorem typ_res (h1 : K.TypesKept) (z : K.Marked σ Y) :
-    K.typ z.res = K.typ (Y.p.obj z.y).C ∘ Subtype.val :=
+    K.typ z.res = K.typ (Y.over.proj.obj z.y).C ∘ Subtype.val :=
   h1 z.isMatching _ z.contract_eq
 
 theorem pairTypes_res (h1 : K.TypesKept) (z : K.Marked σ Y) (t : Sym2 (Unmatched z.N)) :
-    K.pairTypes z.res t = K.pairTypes (Y.p.obj z.y).C (Sym2.map Subtype.val t) := by
+    K.pairTypes z.res t = K.pairTypes (Y.over.proj.obj z.y).C (Sym2.map Subtype.val t) := by
   simp only [pairTypes, Sym2.map_map, typ_res h1 z]
 
 /-- The merged matching `N ⊔ N'`, read in `S_y`. -/
-noncomputable abbrev mergeN (z : K.Marked σ' (marked h2 σ Y)) : Finset (Sym2 (Y.p.obj z.y.y).S) :=
+noncomputable abbrev mergeN (z : K.Marked σ' (marked h2 σ Y)) :
+    Finset (Sym2 (Y.over.proj.obj z.y.y).S) :=
   z.y.N ∪ z.N₂.map (Unmatched.lift z.y.N)
 
 /-- A pair of the second stage has no end required by the first, by completeness. -/
 theorem isFree_map_val (z : K.Marked σ Y) (t' : Sym2 (Unmatched z.N)) :
-    IsFree σ.required (K.pairTypes (Y.p.obj z.y).C (Sym2.map Subtype.val t')) := by
+    IsFree σ.required (K.pairTypes (Y.over.proj.obj z.y).C (Sym2.map Subtype.val t')) := by
   intro a ha hq
   simp only [pairTypes, Sym2.map_map] at ha
   obtain ⟨r, _, rfl⟩ := Sym2.mem_map.1 ha
@@ -204,7 +205,7 @@ theorem isFree_map_val (z : K.Marked σ Y) (t' : Sym2 (Unmatched z.N)) :
   exact r.2 t ht hrt
 
 theorem mergeN_isMatching (h1 : K.TypesKept) (z : K.Marked σ' (marked h2 σ Y)) :
-    K.IsMatching (Y.p.obj z.y.y).C (mergeN z) := by
+    K.IsMatching (Y.over.proj.obj z.y.y).C (mergeN z) := by
   have hres := typ_res h1 z.y
   refine ⟨fun t ht => ?_, fun t ht t' ht' hne a ha ha' => ?_⟩
   · rcases Finset.mem_union.1 ht with ht | ht
@@ -242,7 +243,7 @@ noncomputable def mergeObj (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
     (z : K.Marked σ' (marked h2 σ Y)) : K.Marked (σ * σ') Y where
   y := z.y.y
   N := mergeN z
-  c := K.mergeMarks σ (Y.p.obj z.y.y).C z.y.N z.y.c z.N₂ z.c₂
+  c := K.mergeMarks σ (Y.over.proj.obj z.y.y).C z.y.N z.y.c z.N₂ z.c₂
   res := K.transport (Unmatched.unionEquiv z.y.N z.N₂) z.res₂
   isMatching := mergeN_isMatching h1 z
   contract_eq := by
@@ -278,8 +279,9 @@ noncomputable def mergeObj (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
         Selection.mul_marks σ σ', Pi.add_apply,
         Selection.freeMarks_of_isFree (isFree_map_val z.y t')]
       have h := z.le_marks t' ht'
-      rw [show K.pairTypes ((marked h2 σ Y).p.obj z.y).C t' =
-        K.pairTypes (Y.p.obj z.y.y).C (Sym2.map Subtype.val t') from pairTypes_res h1 z.y t'] at h
+      rw [show K.pairTypes ((marked h2 σ Y).over.proj.obj z.y).C t' =
+        K.pairTypes (Y.over.proj.obj z.y.y).C (Sym2.map Subtype.val t') from
+          pairTypes_res h1 z.y t'] at h
       exact Nat.add_le_add_left h _
   eq_zero t ht := by
     have h₁ : t ∉ z.y.N := fun h => ht (Finset.mem_union_left _ h)
@@ -295,9 +297,9 @@ variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
 noncomputable def mergeHom {z z' : K.Marked σ' (marked h2 σ Y)} (f : z ⟶ z') :
     mergeObj h1 h2 h4 z ⟶ mergeObj h1 h2 h4 z' where
   base := f.base.base
-  map_N := merge_map_N (Y.p.map f.base.base).toEquiv z.N₂ z'.N₂ (Marked.resEquiv f.base)
+  map_N := merge_map_N (Y.over.proj.map f.base.base).toEquiv z.N₂ z'.N₂ (Marked.resEquiv f.base)
     (fun _ => rfl) f.base.map_N f.map_N
-  map_c t := mergeMarks_map σ _ _ _ _ (Y.p.map f.base.base).toEquiv _ _ _ _
+  map_c t := mergeMarks_map σ _ _ _ _ (Y.over.proj.map f.base.base).toEquiv _ _ _ _
     (Marked.resEquiv f.base) (fun _ => rfl) (fun r => typ_toEquiv _ r) f.base.map_c
     f.map_N.symm f.map_c t
 
@@ -313,20 +315,20 @@ noncomputable def mergeFunctor : K.Marked σ' (marked h2 σ Y) ⥤ K.Marked (σ 
 `R_k` whose natural isomorphism is the canonical bijection `(S_y \ ⋃ N) \ ⋃ N' = S_y \ ⋃ (N ⊔ N')`
 (`merge_pos`). -/
 noncomputable def merge : MapOver (marked h2 σ' (marked h2 σ Y)) (marked h2 (σ * σ') Y) where
-  G := mergeFunctor h1 h2 h4
-  a := NatIso.ofComponents
-    (fun z => isoMk (X := (marked h2 σ' (marked h2 σ Y)).p.obj z)
-      (Y := (marked h2 (σ * σ') Y).p.obj (mergeObj h1 h2 h4 z))
+  functor := mergeFunctor h1 h2 h4
+  iso := NatIso.ofComponents
+    (fun z => isoMk (X := (marked h2 σ' (marked h2 σ Y)).over.proj.obj z)
+      (Y := (marked h2 (σ * σ') Y).over.proj.obj (mergeObj h1 h2 h4 z))
       (Unmatched.unionEquiv z.y.N z.N₂) rfl)
     fun _ => ContractionSystem.hom_ext <| Equiv.ext fun _ => Subtype.ext rfl
 
 @[simp]
 theorem merge_obj (z : K.Marked σ' (marked h2 σ Y)) :
-    (merge h1 h2 h4).G.obj z = mergeObj h1 h2 h4 z := rfl
+    (merge h1 h2 h4).functor.obj z = mergeObj h1 h2 h4 z := rfl
 
 @[simp]
 theorem merge_map_base {z z' : K.Marked σ' (marked h2 σ Y)} (f : z ⟶ z') :
-    ((merge h1 h2 h4).G.map f).base = f.base.base := rfl
+    ((merge h1 h2 h4).functor.map f).base = f.base.base := rfl
 
 /-- The natural isomorphism of `Merge` is the canonical bijection
 `(S_y \ ⋃ N) \ ⋃ N' = S_y \ ⋃ (N ⊔ N')`: Paper I's `res(Merge(z)) = res(z)`. -/
@@ -335,7 +337,7 @@ theorem merge_pos (z : K.Marked σ' (marked h2 σ Y)) (r : Unmatched z.N₂) :
 
 /-- `Merge` keeps weights and degrees. -/
 theorem merge_keeps : (merge h1 h2 h4 (σ := σ) (σ' := σ') (Y := Y)).Keeps :=
-  fun _ => ⟨rfl, rfl⟩
+  ⟨fun _ => rfl, fun _ => rfl⟩
 
 end Merge
 
@@ -470,27 +472,27 @@ variable {σ σ' : Selection ℕ Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
 
 /-- The first stage of an object of `E_{σ·σ'}(Y)`: its pairs `λ` with `d(λ) ≤ m(λ)`. -/
 noncomputable def firstN (σ : Selection ℕ Ty) (w : K.Marked (σ * σ') Y) :
-    Finset (Sym2 (Y.p.obj w.y).S) :=
-  w.N.filter fun t => w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t)
+    Finset (Sym2 (Y.over.proj.obj w.y).S) :=
+  w.N.filter fun t => w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t)
 
 /-- The second stage of an object of `E_{σ·σ'}(Y)`, read on the positions outside the first. -/
 noncomputable def secondN (σ : Selection ℕ Ty) (w : K.Marked (σ * σ') Y) :
     Finset (Sym2 (Unmatched (firstN σ w))) :=
-  (w.N.filter fun t => σ.marks (K.pairTypes (Y.p.obj w.y).C t) < w.c t).preimage
+  (w.N.filter fun t => σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t) < w.c t).preimage
     (Sym2.map Subtype.val) (Unmatched.map_val_injective _).injOn
 
 theorem mem_secondN {w : K.Marked (σ * σ') Y} {t' : Sym2 (Unmatched (firstN σ w))} :
     t' ∈ secondN σ w ↔ Sym2.map Subtype.val t' ∈ w.N ∧
-      σ.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) <
+      σ.marks (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t')) <
         w.c (Sym2.map Subtype.val t') := by
   rw [secondN, Finset.mem_preimage, Finset.mem_filter]
 
-theorem mem_firstN {w : K.Marked (σ * σ') Y} {t : Sym2 (Y.p.obj w.y).S} :
-    t ∈ firstN σ w ↔ t ∈ w.N ∧ w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t) := by
+theorem mem_firstN {w : K.Marked (σ * σ') Y} {t : Sym2 (Y.over.proj.obj w.y).S} :
+    t ∈ firstN σ w ↔ t ∈ w.N ∧ w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t) := by
   rw [firstN, Finset.mem_filter]
 
-theorem disjoint_firstN {w : K.Marked (σ * σ') Y} {t : Sym2 (Y.p.obj w.y).S} (ht : t ∈ w.N)
-    (hle : ¬w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t)) :
+theorem disjoint_firstN {w : K.Marked (σ * σ') Y} {t : Sym2 (Y.over.proj.obj w.y).S} (ht : t ∈ w.N)
+    (hle : ¬w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t)) :
     ∀ a ∈ t, ∀ t₀ ∈ firstN σ w, a ∉ t₀ := fun a ha t₀ ht₀ => by
   have ht₀' := mem_firstN.1 ht₀
   exact w.isMatching.2 t ht t₀ ht₀'.1 (fun h => hle (h ▸ ht₀'.2)) a ha
@@ -505,7 +507,7 @@ theorem firstN_union_secondN (w : K.Marked (σ * σ') Y) :
     · obtain ⟨t', ht', rfl⟩ := Finset.mem_map.1 ht
       exact (mem_secondN.1 ht').1
   · intro ht
-    by_cases hle : w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t)
+    by_cases hle : w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t)
     · exact Finset.mem_union_left _ (mem_firstN.2 ⟨ht, hle⟩)
     · obtain ⟨t', rfl⟩ := Unmatched.exists_map_val (disjoint_firstN ht hle)
       exact Finset.mem_union_right _
@@ -517,35 +519,36 @@ theorem mergeObj_surjective :
     Function.Surjective (mergeObj h1 h2 h4 (σ := σ) (σ' := σ') (Y := Y)) := by
   intro w
   have hM := firstN_union_secondN (σ := σ) w
-  have hM' : K.IsMatching (Y.p.obj w.y).C
+  have hM' : K.IsMatching (Y.over.proj.obj w.y).C
       (firstN σ w ∪ (secondN σ w).map (Unmatched.lift (firstN σ w))) := by
     rw [hM]
     exact w.isMatching
-  have hcw : K.contract (Y.p.obj w.y).C
+  have hcw : K.contract (Y.over.proj.obj w.y).C
       (firstN σ w ∪ (secondN σ w).map (Unmatched.lift (firstN σ w))) =
         some (K.transport (Unmatched.congrEquiv hM).symm w.res) := by
-    have h := K.contract_congr (Y.p.obj w.y).C hM
+    have h := K.contract_congr (Y.over.proj.obj w.y).C hM
     rw [w.contract_eq] at h
     exact eq_some_of_map_transport _ h.symm
   obtain ⟨D₁, hD₁, hf⟩ := Option.bind_eq_some_iff.1 ((h4.2 hM').symm.trans hcw)
   have hD₂ := eq_some_of_map_transport _ hf
-  have hN₁ : K.IsMatching (Y.p.obj w.y).C (firstN σ w) :=
+  have hN₁ : K.IsMatching (Y.over.proj.obj w.y).C (firstN σ w) :=
     w.isMatching.subset fun _ ht => (mem_firstN.1 ht).1
-  have hres : K.typ D₁ = K.typ (Y.p.obj w.y).C ∘ Subtype.val := h1 hN₁ D₁ hD₁
+  have hres : K.typ D₁ = K.typ (Y.over.proj.obj w.y).C ∘ Subtype.val := h1 hN₁ D₁ hD₁
   have hT : ∀ t' : Sym2 (Unmatched (firstN σ w)),
-      K.pairTypes D₁ t' = K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t') := fun t' => by
+      K.pairTypes D₁ t' = K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t') :=
+    fun t' => by
     simp only [pairTypes, Sym2.map_map, hres]
   have hc₁0 : ∀ t ∉ firstN σ w,
-      (if w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t) then w.c t else 0) = 0 := by
+      (if w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t) then w.c t else 0) = 0 := by
     intro t ht
-    by_cases hle : w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t)
+    by_cases hle : w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t)
     · rw [ite_eq_left hle]
       exact w.eq_zero t fun h => ht (mem_firstN.2 ⟨h, hle⟩)
     · exact ite_eq_right hle
-  have hmarks : ∀ t, K.mergeMarks σ (Y.p.obj w.y).C (firstN σ w)
-      (fun t => if w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t) then w.c t else 0)
+  have hmarks : ∀ t, K.mergeMarks σ (Y.over.proj.obj w.y).C (firstN σ w)
+      (fun t => if w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t) then w.c t else 0)
       (secondN σ w) (fun t' => w.c (Sym2.map Subtype.val t') -
-        σ.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t'))) t = w.c t := by
+        σ.marks (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t'))) t = w.c t := by
     intro t
     by_cases ht₁ : t ∈ firstN σ w
     · rw [mergeMarks_of_mem _ _ _ _ _ ht₁, ite_eq_left (mem_firstN.1 ht₁).2]
@@ -564,7 +567,7 @@ theorem mergeObj_surjective :
           · exact (w.eq_zero _ hw).symm
       · rw [mergeMarks_of_notMem_range _ _ _ _ _ fun t' h => hr ⟨t', h⟩]
         have hw : t ∉ w.N := fun hw => by
-          by_cases hle : w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t)
+          by_cases hle : w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t)
           · exact ht₁ (mem_firstN.2 ⟨hw, hle⟩)
           · obtain ⟨t', ht'⟩ := Unmatched.exists_map_val (disjoint_firstN hw hle)
             exact hr ⟨t', ht'⟩
@@ -572,7 +575,7 @@ theorem mergeObj_surjective :
   let z₁ : K.Marked σ Y :=
     { y := w.y
       N := firstN σ w
-      c := fun t => if w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t) then w.c t else 0
+      c := fun t => if w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t) then w.c t else 0
       res := D₁
       isMatching := hN₁
       contract_eq := hD₁
@@ -581,7 +584,7 @@ theorem mergeObj_surjective :
         refine ⟨t, mem_firstN.2 ⟨ht, ?_⟩, hrt⟩
         have h := w.le_marks t ht
         rwa [Selection.mul_marks σ σ', Pi.add_apply,
-          Selection.freeMarks_of_not_isFree (e := K.pairTypes (Y.p.obj w.y).C t)
+          Selection.freeMarks_of_not_isFree (e := K.pairTypes (Y.over.proj.obj w.y).C t)
             (fun h' => h' _ (Sym2.mem_map.2 ⟨r, hrt, rfl⟩) hr), add_zero] at h
       one_le := fun t ht => by
         have h := mem_firstN.1 ht
@@ -596,7 +599,7 @@ theorem mergeObj_surjective :
     { y := z₁
       N := secondN σ w
       c := fun t' => w.c (Sym2.map Subtype.val t') -
-        σ.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t'))
+        σ.marks (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t'))
       res := K.transport (Unmatched.unionEquiv (firstN σ w) (secondN σ w)).symm
         (K.transport (Unmatched.congrEquiv hM).symm w.res)
       isMatching := ⟨fun t' ht' => (isPair_map_val_iff hres t').1
@@ -608,10 +611,10 @@ theorem mergeObj_surjective :
       complete := fun r hr => by
         have hr₀ := congrFun hres r
         simp only [Function.comp] at hr₀
-        have hr' : K.typ (Y.p.obj w.y).C r.1 ∈ (σ * σ').required :=
+        have hr' : K.typ (Y.over.proj.obj w.y).C r.1 ∈ (σ * σ').required :=
           Set.mem_union_right _ (by rw [← hr₀]; exact hr)
         obtain ⟨t, ht, hrt⟩ := w.complete r.1 hr'
-        have hle : ¬w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t) := fun hle =>
+        have hle : ¬w.c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj w.y).C t) := fun hle =>
           r.2 t (mem_firstN.2 ⟨ht, hle⟩) hrt
         obtain ⟨t', rfl⟩ := Unmatched.exists_map_val (disjoint_firstN ht hle)
         refine ⟨t', mem_secondN.2 ⟨ht, Nat.lt_of_not_le hle⟩, ?_⟩
@@ -620,28 +623,29 @@ theorem mergeObj_surjective :
       one_le := fun t' ht' => by
         have h := (mem_secondN.1 ht').2
         show 1 ≤ w.c (Sym2.map Subtype.val t') -
-          σ.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t'))
+          σ.marks (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t'))
         omega
       le_marks := fun t' ht' => by
         have h₁ := w.le_marks _ (mem_secondN.1 ht').1
         rw [Selection.mul_marks σ σ', Pi.add_apply] at h₁
         have h₂ : Selection.freeMarks σ.required σ'.marks
-            (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) ≤
-            σ'.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) := by
-          by_cases hf : IsFree σ.required (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t'))
+            (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t')) ≤
+            σ'.marks (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t')) := by
+          by_cases hf :
+              IsFree σ.required (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t'))
           · rw [Selection.freeMarks_of_isFree hf]
           · rw [Selection.freeMarks_of_not_isFree hf]
             exact Nat.zero_le _
         show w.c (Sym2.map Subtype.val t') -
-          σ.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) ≤
+          σ.marks (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t')) ≤
             σ'.marks (K.pairTypes D₁ t')
         rw [hT t']
         omega
       eq_zero := fun t' ht' => by
         show w.c (Sym2.map Subtype.val t') -
-          σ.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) = 0
+          σ.marks (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t')) = 0
         by_cases hw : Sym2.map Subtype.val t' ∈ w.N
-        · have h : ¬σ.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) <
+        · have h : ¬σ.marks (K.pairTypes (Y.over.proj.obj w.y).C (Sym2.map Subtype.val t')) <
               w.c (Sym2.map Subtype.val t') := fun h => ht' (mem_secondN.2 ⟨hw, h⟩)
           omega
         · rw [w.eq_zero _ hw, Nat.zero_sub] }
@@ -737,37 +741,40 @@ variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) {σ σ' : Selection
 theorem exists_mergeHom {z z' : K.Marked σ' (marked h2 σ Y)}
     (b : mergeObj h1 h2 h4 z ⟶ mergeObj h1 h2 h4 z') :
     ∃ f : z ⟶ z', (mergeHom h1 h2 h4 f).base = b.base := by
-  obtain ⟨hN, hc⟩ := merge_hom_first σ (Y.p.map b.base).toEquiv (Y.p.obj z.y.y).C
-    (Y.p.obj z'.y.y).C z.y.c z'.y.c z.N₂ z'.N₂ z.c₂ z'.c₂ (fun r => typ_toEquiv _ r)
+  obtain ⟨hN, hc⟩ := merge_hom_first σ (Y.over.proj.map b.base).toEquiv (Y.over.proj.obj z.y.y).C
+    (Y.over.proj.obj z'.y.y).C z.y.c z'.y.c z.N₂ z'.N₂ z.c₂ z'.c₂ (fun r => typ_toEquiv _ r)
     z.y.eq_zero z.y.le_marks z.one_le z'.y.eq_zero z'.y.le_marks z'.one_le b.map_N b.map_c
   let fbase : z.y ⟶ z'.y := ⟨b.base, hN, hc⟩
-  obtain ⟨hN₂, hc₂⟩ := merge_hom_second σ (Y.p.map b.base).toEquiv (Y.p.obj z.y.y).C
-    (Y.p.obj z'.y.y).C z.y.c z'.y.c z.N₂ z'.N₂ z.c₂ z'.c₂ (Marked.resEquiv fbase) (fun _ => rfl)
+  obtain ⟨hN₂, hc₂⟩ := merge_hom_second σ (Y.over.proj.map b.base).toEquiv (Y.over.proj.obj z.y.y).C
+    (Y.over.proj.obj z'.y.y).C z.y.c z'.y.c z.N₂ z'.N₂ z.c₂ z'.c₂ (Marked.resEquiv fbase)
+    (fun _ => rfl)
     (fun r => typ_toEquiv _ r) z.y.eq_zero z.eq_zero z'.y.eq_zero z'.eq_zero hN b.map_N b.map_c
   exact ⟨⟨fbase, hN₂, hc₂⟩, rfl⟩
 
 /-- `Merge` is full. -/
-instance merge_full : (merge h1 h2 h4 (σ := σ) (σ' := σ') (Y := Y)).G.Full :=
+instance merge_full : (merge h1 h2 h4 (σ := σ) (σ' := σ') (Y := Y)).functor.Full :=
   ⟨fun b => by
     obtain ⟨f, hf⟩ := exists_mergeHom h1 h2 h4 b
     exact ⟨f, Marked.hom_ext hf⟩⟩
 
 /-- `Merge` is faithful. -/
-instance merge_faithful : (merge h1 h2 h4 (σ := σ) (σ' := σ') (Y := Y)).G.Faithful :=
+instance merge_faithful : (merge h1 h2 h4 (σ := σ) (σ' := σ') (Y := Y)).functor.Faithful :=
   ⟨fun h => by
     have hb := congrArg Marked.Hom.base h
     exact Marked.hom_ext (Marked.hom_ext hb)⟩
 
 /-- **Theorem 4.13(1)** (Paper I, `thm:one-configuration`, STR-056): `Merge` is bijective on
 objects; with `merge_full` and `merge_faithful` it is an isomorphism of groupoids. -/
-theorem merge_bijective : Function.Bijective (merge h1 h2 h4 (σ := σ) (σ' := σ') (Y := Y)).G.obj :=
+theorem merge_bijective :
+    Function.Bijective (merge h1 h2 h4 (σ := σ) (σ' := σ') (Y := Y)).functor.obj :=
   ⟨mergeObj_injective h1 h2 h4, mergeObj_surjective h1 h2 h4⟩
 
 /-- In the merged object, the pairs of the first stage are those with at most `m(λ)` marks. -/
-theorem mem_N_iff_merge (z : K.Marked σ' (marked h2 σ Y)) (t : Sym2 (Y.p.obj z.y.y).S) :
+theorem mem_N_iff_merge (z : K.Marked σ' (marked h2 σ Y)) (t : Sym2 (Y.over.proj.obj z.y.y).S) :
     t ∈ z.y.N ↔ t ∈ (mergeObj h1 h2 h4 z).N ∧
-      (mergeObj h1 h2 h4 z).c t ≤ σ.marks (K.pairTypes (Y.p.obj z.y.y).C t) := by
-  have h := first_eq_filter σ (Y.p.obj z.y.y).C z.y.c z.N₂ z.c₂ z.y.eq_zero z.y.le_marks z.one_le
+      (mergeObj h1 h2 h4 z).c t ≤ σ.marks (K.pairTypes (Y.over.proj.obj z.y.y).C t) := by
+  have h := first_eq_filter σ (Y.over.proj.obj z.y.y).C z.y.c z.N₂ z.c₂ z.y.eq_zero
+    z.y.le_marks z.one_le
   conv_lhs => rw [← h]
   exact Finset.mem_filter
 
@@ -845,20 +852,21 @@ variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) {σ σ' : Selection
 /-- **Theorem 4.13(1)**, naturality on objects:
 `Merge ∘ E_σ'(E_σ(G, a)) = E_{σ·σ'}(G, a) ∘ Merge`. -/
 theorem merge_naturality_obj (z : K.Marked σ' (marked h2 σ X)) :
-    (merge h1 h2 h4).G.obj ((markedMap h2 σ' (markedMap h2 σ F)).G.obj z) =
-      (markedMap h2 (σ * σ') F).G.obj ((merge h1 h2 h4).G.obj z) :=
+    (merge h1 h2 h4).functor.obj ((markedMap h2 σ' (markedMap h2 σ F)).functor.obj z) =
+      (markedMap h2 (σ * σ') F).functor.obj ((merge h1 h2 h4).functor.obj z) :=
   Marked.ext rfl
     (heq_of_eq (merge_map_N (F.pos z.y.y) z.N₂ _ ((markedMap h2 σ F).pos z.y) (fun _ => rfl) rfl
       rfl).symm)
-    (heq_of_eq (funext fun t => mergeMarks_mapEquiv σ (X.p.obj z.y.y).C z.y.c z.N₂ z.c₂
-      (F.pos z.y.y) (Y.p.obj (F.G.obj z.y.y)).C (fun r => typ_toEquiv (F.a.hom.app z.y.y) r) t))
+    (heq_of_eq (funext fun t => mergeMarks_mapEquiv σ (X.over.proj.obj z.y.y).C z.y.c z.N₂ z.c₂
+      (F.pos z.y.y) (Y.over.proj.obj (F.functor.obj z.y.y)).C
+      (fun r => typ_toEquiv (F.iso.hom.app z.y.y) r) t))
 
 /-- **Theorem 4.13(1)**, naturality (Paper I, `thm:one-configuration`, STR-056):
 `Merge ∘ E_σ'(E_σ(G, a)) = E_{σ·σ'}(G, a) ∘ Merge` as functors, for every map `(G, a)` over
 `R_k`. -/
 theorem merge_naturality :
-    (markedMap h2 σ' (markedMap h2 σ F)).G ⋙ (merge h1 h2 h4).G =
-      (merge h1 h2 h4).G ⋙ (markedMap h2 (σ * σ') F).G :=
+    (markedMap h2 σ' (markedMap h2 σ F)).functor ⋙ (merge h1 h2 h4).functor =
+      (merge h1 h2 h4).functor ⋙ (markedMap h2 (σ * σ') F).functor :=
   Functor.hext (merge_naturality_obj h1 h2 h4 F) fun z z' _ =>
     Marked.hom_hext (merge_naturality_obj h1 h2 h4 F z) (merge_naturality_obj h1 h2 h4 F z')
       HEq.rfl
@@ -866,9 +874,10 @@ theorem merge_naturality :
 /-- The natural isomorphisms of the two composites of `merge_naturality` agree: on the positions
 of `S_{G y}`, both act as the component `a_y` of `(G, a)`. -/
 theorem merge_naturality_pos (z : K.Marked σ' (marked h2 σ X)) (r : Unmatched z.N₂) :
-    ((merge h1 h2 h4).pos ((markedMap h2 σ' (markedMap h2 σ F)).G.obj z)
+    ((merge h1 h2 h4).pos ((markedMap h2 σ' (markedMap h2 σ F)).functor.obj z)
         ((markedMap h2 σ' (markedMap h2 σ F)).pos z r)).1 =
-      ((markedMap h2 (σ * σ') F).pos ((merge h1 h2 h4).G.obj z) ((merge h1 h2 h4).pos z r)).1 :=
+      ((markedMap h2 (σ * σ') F).pos ((merge h1 h2 h4).functor.obj z)
+        ((merge h1 h2 h4).pos z r)).1 :=
   rfl
 
 end Naturality
@@ -1064,13 +1073,13 @@ variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
 
 theorem merge_assoc_obj {σ₁ σ₂ σ₃ : Selection ℕ Ty}
     (z : K.Marked σ₃ (marked h2 σ₂ (marked h2 σ₁ Y))) :
-    HEq ((merge h1 h2 h4 (σ := σ₁ * σ₂) (σ' := σ₃) (Y := Y)).G.obj
-        ((markedMap h2 σ₃ (merge h1 h2 h4 (σ := σ₁) (σ' := σ₂) (Y := Y))).G.obj z))
-      ((merge h1 h2 h4 (σ := σ₁) (σ' := σ₂ * σ₃) (Y := Y)).G.obj
-        ((merge h1 h2 h4 (σ := σ₂) (σ' := σ₃) (Y := marked h2 σ₁ Y)).G.obj z)) :=
+    HEq ((merge h1 h2 h4 (σ := σ₁ * σ₂) (σ' := σ₃) (Y := Y)).functor.obj
+        ((markedMap h2 σ₃ (merge h1 h2 h4 (σ := σ₁) (σ' := σ₂) (Y := Y))).functor.obj z))
+      ((merge h1 h2 h4 (σ := σ₁) (σ' := σ₂ * σ₃) (Y := Y)).functor.obj
+        ((merge h1 h2 h4 (σ := σ₂) (σ' := σ₃) (Y := marked h2 σ₁ Y)).functor.obj z)) :=
   Marked.heq_of_sel (_root_.mul_assoc σ₁ σ₂ σ₃) rfl
     (heq_of_eq (mergeN_assoc z.y.N₂ z.N₂ ((merge h1 h2 h4).pos z.y) fun _ => rfl))
-    (heq_of_eq (funext fun t => mergeMarks_assoc σ₁ σ₂ (Y.p.obj z.y.y.y).C z.y.y.c z.y.N₂
+    (heq_of_eq (funext fun t => mergeMarks_assoc σ₁ σ₂ (Y.over.proj.obj z.y.y.y).C z.y.y.c z.y.N₂
       z.y.c₂ z.N₂ z.c₂ ((merge h1 h2 h4).pos z.y) z.y.y.res (Marked.typ_res h1 z.y.y) (fun _ => rfl)
       z.y.y.complete z.y.y.eq_zero z.y.eq_zero t))
 
@@ -1079,35 +1088,37 @@ functors `Merge ∘ E_{σ₃}(Merge)` and `Merge ∘ Merge` from `E_{σ₃} E_{�
 `E_{σ₁·σ₂·σ₃}(Y)` agree. Their targets `E_{(σ₁·σ₂)·σ₃}(Y)` and `E_{σ₁·(σ₂·σ₃)}(Y)` are equal by
 `mul_assoc`, so the equation is a heterogeneous one. -/
 theorem merge_assoc {σ₁ σ₂ σ₃ : Selection ℕ Ty} :
-    HEq ((markedMap h2 σ₃ (merge h1 h2 h4 (σ := σ₁) (σ' := σ₂) (Y := Y))).G ⋙
-        (merge h1 h2 h4 (σ := σ₁ * σ₂) (σ' := σ₃) (Y := Y)).G)
-      ((merge h1 h2 h4 (σ := σ₂) (σ' := σ₃) (Y := marked h2 σ₁ Y)).G ⋙
-        (merge h1 h2 h4 (σ := σ₁) (σ' := σ₂ * σ₃) (Y := Y)).G) :=
+    HEq ((markedMap h2 σ₃ (merge h1 h2 h4 (σ := σ₁) (σ' := σ₂) (Y := Y))).functor ⋙
+        (merge h1 h2 h4 (σ := σ₁ * σ₂) (σ' := σ₃) (Y := Y)).functor)
+      ((merge h1 h2 h4 (σ := σ₂) (σ' := σ₃) (Y := marked h2 σ₁ Y)).functor ⋙
+        (merge h1 h2 h4 (σ := σ₁) (σ' := σ₂ * σ₃) (Y := Y)).functor) :=
   Marked.functor_hext (_root_.mul_assoc σ₁ σ₂ σ₃) (merge_assoc_obj h1 h2 h4) fun _ => HEq.rfl
 
 theorem merge_unit_left_obj {σ : Selection ℕ Ty} (z : K.Marked σ Y) :
-    HEq ((merge h1 h2 h4 (σ := 1) (σ' := σ) (Y := Y)).G.obj
-      ((markedMap h2 σ (unit h2 h4 Y)).G.obj z)) z :=
+    HEq ((merge h1 h2 h4 (σ := 1) (σ' := σ) (Y := Y)).functor.obj
+      ((markedMap h2 σ (unit h2 h4 Y)).functor.obj z)) z :=
   Marked.heq_of_sel (_root_.one_mul σ) rfl (heq_of_eq (unit_left_N z.N))
-    (heq_of_eq (funext fun t => mergeMarks_unit_left (Y.p.obj z.y).C z.N z.c z.eq_zero t))
+    (heq_of_eq (funext fun t => mergeMarks_unit_left (Y.over.proj.obj z.y).C z.N z.c z.eq_zero t))
 
 theorem merge_unit_right_obj {σ : Selection ℕ Ty} (z : K.Marked σ Y) :
-    HEq ((merge h1 h2 h4 (σ := σ) (σ' := 1) (Y := Y)).G.obj
-      ((unit h2 h4 (marked h2 σ Y)).G.obj z)) z :=
+    HEq ((merge h1 h2 h4 (σ := σ) (σ' := 1) (Y := Y)).functor.obj
+      ((unit h2 h4 (marked h2 σ Y)).functor.obj z)) z :=
   Marked.heq_of_sel (_root_.mul_one σ) rfl (heq_of_eq (unit_right_N z.N))
-    (heq_of_eq (funext fun t => mergeMarks_unit_right (Y.p.obj z.y).C z.N z.c σ t))
+    (heq_of_eq (funext fun t => mergeMarks_unit_right (Y.over.proj.obj z.y).C z.N z.c σ t))
 
 /-- **Theorem 4.13(3)**, left unit: `Merge ∘ E_σ(η_Y) = id`, an equation between functors into
 `E_{(0, ∅)·σ}(Y)` and `E_σ(Y)`, equal by `one_mul`. -/
 theorem merge_unit_left {σ : Selection ℕ Ty} :
-    HEq ((markedMap h2 σ (unit h2 h4 Y)).G ⋙ (merge h1 h2 h4 (σ := 1) (σ' := σ) (Y := Y)).G)
+    HEq ((markedMap h2 σ (unit h2 h4 Y)).functor ⋙
+        (merge h1 h2 h4 (σ := 1) (σ' := σ) (Y := Y)).functor)
       (𝟭 (K.Marked σ Y)) :=
   Marked.functor_hext (_root_.one_mul σ) (merge_unit_left_obj h1 h2 h4) fun _ => HEq.rfl
 
 /-- **Theorem 4.13(3)**, right unit: `Merge ∘ η_{E_σ(Y)} = id`, an equation between functors into
 `E_{σ·(0, ∅)}(Y)` and `E_σ(Y)`, equal by `mul_one`. -/
 theorem merge_unit_right {σ : Selection ℕ Ty} :
-    HEq ((unit h2 h4 (marked h2 σ Y)).G ⋙ (merge h1 h2 h4 (σ := σ) (σ' := 1) (Y := Y)).G)
+    HEq ((unit h2 h4 (marked h2 σ Y)).functor ⋙
+        (merge h1 h2 h4 (σ := σ) (σ' := 1) (Y := Y)).functor)
       (𝟭 (K.Marked σ Y)) :=
   Marked.functor_hext (_root_.mul_one σ) (merge_unit_right_obj h1 h2 h4) fun _ => HEq.rfl
 

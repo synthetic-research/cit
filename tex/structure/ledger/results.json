@@ -1912,27 +1912,27 @@
     {
      "name": "Contraction.ContractionSystem.marked",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 219
+     "line": 220
     },
     {
      "name": "Contraction.ContractionSystem.Marked.instGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 142
+     "line": 143
     },
     {
      "name": "Contraction.ContractionSystem.Marked.resFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 191
+     "line": 192
     },
     {
      "name": "Contraction.ContractionSystem.markedMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 324
+     "line": 328
     },
     {
      "name": "Contraction.ContractionSystem.markedMap_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 336
+     "line": 341
     }
    ],
    "proofs": [
@@ -2017,82 +2017,82 @@
     {
      "name": "Contraction.ContractionSystem.merge",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 315
+     "line": 317
     },
     {
      "name": "Contraction.ContractionSystem.merge_bijective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 763
+     "line": 768
     },
     {
      "name": "Contraction.ContractionSystem.merge_full",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 750
+     "line": 755
     },
     {
      "name": "Contraction.ContractionSystem.merge_faithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 756
+     "line": 761
     },
     {
      "name": "Contraction.ContractionSystem.merge_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 333
+     "line": 335
     },
     {
      "name": "Contraction.ContractionSystem.merge_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 337
+     "line": 339
     },
     {
      "name": "Contraction.ContractionSystem.merge_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 859
+     "line": 867
     },
     {
      "name": "Contraction.ContractionSystem.merge_naturality_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 868
+     "line": 876
     },
     {
      "name": "Contraction.ContractionSystem.unit",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 373
+     "line": 379
     },
     {
      "name": "Contraction.ContractionSystem.unit_bijective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 389
+     "line": 395
     },
     {
      "name": "Contraction.ContractionSystem.unit_full",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 400
+     "line": 406
     },
     {
      "name": "Contraction.ContractionSystem.unit_faithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 404
+     "line": 410
     },
     {
      "name": "Contraction.ContractionSystem.unit_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean",
-     "line": 385
+     "line": 391
     },
     {
      "name": "Contraction.ContractionSystem.merge_assoc",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 1081
+     "line": 1090
     },
     {
      "name": "Contraction.ContractionSystem.merge_unit_left",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 1102
+     "line": 1111
     },
     {
      "name": "Contraction.ContractionSystem.merge_unit_right",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingOneConfiguration.lean",
-     "line": 1109
+     "line": 1119
     }
    ],
    "proofs": [
