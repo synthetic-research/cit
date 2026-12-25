@@ -346,6 +346,7 @@ import TranscendentalSyntaxMathlib.Width.SlotForms
 import TranscendentalSyntaxMathlib.Width.SlotHeights
 import TranscendentalSyntaxMathlib.Width.SlotsDecision
 import TranscendentalSyntaxMathlib.Width.StateListLength
+import TranscendentalSyntaxMathlib.Width.StepCycleDecision
 import TranscendentalSyntaxMathlib.Width.StepCycles
 import TranscendentalSyntaxMathlib.Width.TreeCoverings
 import TranscendentalSyntaxMathlib.Width.TreeGluing
