@@ -17,8 +17,8 @@ clauses"), (H) then implies `H_M` for the largest height `M` of an argument of t
 
 * **Shallow terms** (`ShallowSide`, `Shallow`): the paper's `𝒜`, here the variables and the ground
   terms of height less than `h`, and its shallow terms, here the terms of `𝒜`, the ground terms of
-  height at most `h` and the pairs of two terms of `𝒜`. They have height at most `h`
-  (`Shallow.height_le`), and substitutions with values in `𝒜` keep them (`Shallow.subst`), so
+  height at most `h` and, when `1 ≤ h`, the pairs of two terms of `𝒜`. They have height at most
+  `h` (`Shallow.height_le`), and substitutions with values in `𝒜` keep them (`Shallow.subst`), so
   renamings do (`Shallow.of_variant`).
 * **Unifiers with values in `𝒜`** (`shallowSide_values_of_derivation`,
   `exists_principal_shallowSide`): equations between terms of `𝒜` that have a unifier have a
