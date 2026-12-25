@@ -5011,37 +5011,37 @@
     {
      "name": "Contraction.Matchings.DisjointStepCycles.satisfiesH_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycles.lean",
-     "line": 396
+     "line": 397
     },
     {
      "name": "Contraction.Matchings.disjointCyclesBound",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycles.lean",
-     "line": 388
+     "line": 389
     },
     {
      "name": "Contraction.Matchings.cycleHeight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycles.lean",
-     "line": 325
+     "line": 326
     },
     {
      "name": "Contraction.Matchings.disjointCyclesDecisionOn_eq_some_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 545
+     "line": 559
     },
     {
      "name": "Contraction.Matchings.disjointCyclesDecisionOn_eq_none_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 538
+     "line": 552
     },
     {
      "name": "Contraction.Matchings.cycleHeightOf_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 382
+     "line": 396
     },
     {
      "name": "Contraction.Matchings.disjointCyclesBoundOf_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 404
+     "line": 418
     },
     {
      "name": "Contraction.Matchings.graded_satisfiesH_iff_hgt",

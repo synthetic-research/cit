@@ -15,9 +15,10 @@ satisfies (H), are decided from its clauses and a list of its indices.
   the largest height of an argument on `R` under the principal unifier that the core's certified
   unifier finds (`Interaction.unifier`). Every unifier is that one followed by a substitution,
   which lowers no height (`Principal.height_subst_le`), and that one with its variables sent to `z`,
-  the paper's `nil`, is a ground unifier with the same heights (`height_subst_symbol`). The paper
-  computes least heights by the cells of Lemma 7.1 ("Clashes and cycles", RES-071); here they are
-  read off the principal unifier.
+  the paper's `nil`, is a ground unifier with the same heights (`height_subst_symbol`). This is the
+  fact "Least heights" of Appendix A.6 ("Cycle rank one"), which the proof of row 10 uses, proved
+  for the principal unifier of the certified unifier; the cells of Lemma 7.1 ("Clashes and
+  cycles", RES-071) are not used.
 * **The measures, from the clauses** (`positionList`, `sizeOnROf`, `maxPositionsOnROf`,
   `positionCountOf`, `cycleRankBoundOf`, `cycleRankBoundOf_eq`): `|P|`, `δ`, `|pos|` and the `d`
   of Proposition 7.17(1) ("Cycle rank one", RES-120), computed from a list of the indices; they
@@ -102,6 +103,7 @@ def leastHeight (Γ : TranscendentalSyntax.Interaction ι) : Option Nat :=
 variable {P R}
 
 omit [DecidableEq Symbol] in
+/-- At an occurrence of a literal on `R`, `heightOnRAt` is the height of its argument under `μ`. -/
 theorem heightOnRAt_of_literal {Γ : TranscendentalSyntax.Interaction ι} {μ : Nat → Term Symbol}
     {o : Occurrence} {a : Literal Symbol} (ha : Γ.literal P o = some a) (hR : R a.symbol) :
     heightOnRAt P R Γ μ o = height ((a.arg.rename (slot o.inst)).subst μ) := by
@@ -127,10 +129,11 @@ theorem exists_leastHeight_eq_some {Γ : TranscendentalSyntax.Interaction ι} (h
   | none => exact absurd hs (leastHeight_eq_none_iff.mp h)
   | some n => exact ⟨n, rfl⟩
 
-/-- **Least heights** (Paper IV (Resources) at main 556a49f3, Section 7.1): if `leastHeight` gives
-`n`, the matching has a ground unifier within height `d` exactly when `n ≤ d`, so `n` is its least
-height. The paper reads least heights off the cells of Lemma 7.1(2) (RES-071); here they are read
-off the principal unifier. The symbol `z` plays the paper's `nil`. -/
+/-- **Least heights** (Paper IV (Resources) at main 556a49f3, Section 7.1, and the fact "Least
+heights" of Appendix A.6, "Cycle rank one"): if `leastHeight` gives `n`, the matching has a ground
+unifier within height `d` exactly when `n ≤ d`, so `n` is its least height. The fact is proved for
+the principal unifier of the certified unifier; the cells of Lemma 7.1(2) (RES-071) are not used.
+The symbol `z` plays the paper's `nil`. -/
 theorem hasGroundUnifier_iff_leastHeight_le (z : Symbol) {Γ : TranscendentalSyntax.Interaction ι}
     {n : Nat} (h : leastHeight P R Γ = some n) {d : Nat} :
     HasGroundUnifier P R Γ d ↔ n ≤ d := by
@@ -182,6 +185,7 @@ def positionList (j : ι) : List Nat :=
 
 variable {P R}
 
+/-- The positions listed by `positionList` are the positions on `R` of `j`. -/
 theorem mem_positionList {j : ι} {p : Nat} : p ∈ positionList P R j ↔ PositionOn P R j p := by
   unfold positionList
   rw [List.mem_filter, List.mem_range, positionOnB_iff]
@@ -191,13 +195,16 @@ theorem mem_positionList {j : ι} {p : Nat} : p ∈ positionList P R j ↔ Posit
     obtain ⟨a, ha, -⟩ := id h
     exact ⟨lt_length_of_literalAt ha, h⟩
 
+/-- `positionList` lists each position once. -/
 theorem nodup_positionList (j : ι) : (positionList P R j).Nodup :=
   List.nodup_range.filter _
 
+/-- As a set, `positionList` is `positionsOnR` of `Width/CycleRankOne.lean`. -/
 theorem toFinset_positionList (j : ι) : (positionList P R j).toFinset = positionsOnR P R j := by
   ext p
   rw [List.mem_toFinset, mem_positionList, mem_positionsOnR]
 
+/-- `positionList` has as many entries as `positionsOnR` has members. -/
 theorem length_positionList (j : ι) :
     (positionList P R j).length = (positionsOnR P R j).card := by
   rw [← toFinset_positionList, List.toFinset_card_of_nodup (nodup_positionList j)]
@@ -228,9 +235,11 @@ def cycleRankBoundOf (D : Nat) : Nat :=
 variable {P R idx} [Fintype ι]
 
 omit [DecidablePred R] in
+/-- A list of every index, without its repeats, is every index as a set. -/
 theorem dedup_toFinset_eq_univ (hidx : ∀ j, j ∈ idx) : idx.dedup.toFinset = Finset.univ :=
   Finset.eq_univ_of_forall fun j => List.mem_toFinset.mpr (List.mem_dedup.mpr (hidx j))
 
+/-- **`|P|` is computed**: `sizeOnROf` is `sizeOnR`. -/
 theorem sizeOnROf_eq (hidx : ∀ j, j ∈ idx) : sizeOnROf P R idx = sizeOnR P R := by
   unfold sizeOnROf sizeOnR
   rw [← dedup_toFinset_eq_univ hidx, List.sum_toFinset _ (List.nodup_dedup idx)]
@@ -239,6 +248,7 @@ theorem sizeOnROf_eq (hidx : ∀ j, j ∈ idx) : sizeOnROf P R idx = sizeOnR P R
   rw [← toFinset_positionList, List.sum_toFinset _ (nodup_positionList j)]
 
 omit [DecidableEq ι] in
+/-- **`δ` is computed**: `maxPositionsOnROf` is `maxPositionsOnR`. -/
 theorem maxPositionsOnROf_eq (hidx : ∀ j, j ∈ idx) :
     maxPositionsOnROf P R idx = maxPositionsOnR P R := by
   unfold maxPositionsOnROf maxPositionsOnR
@@ -251,6 +261,7 @@ theorem maxPositionsOnROf_eq (hidx : ∀ j, j ∈ idx) :
     rw [← length_positionList]
     exact le_foldr_max (List.mem_map.mpr ⟨j, hidx j, rfl⟩)
 
+/-- **`|pos|` is computed**: `positionCountOf` is `positionCount`. -/
 theorem positionCountOf_eq (hidx : ∀ j, j ∈ idx) : positionCountOf P R idx = positionCount P R := by
   unfold positionCountOf positionCount
   rw [← dedup_toFinset_eq_univ hidx, List.sum_toFinset _ (List.nodup_dedup idx)]
@@ -281,6 +292,7 @@ def isStepB (s : Step ι) : Bool :=
 
 variable {P R}
 
+/-- `isStepB` decides `IsStep`. -/
 theorem isStepB_iff {s : Step ι} : isStepB P R s = true ↔ IsStep P R s := by
   simp only [isStepB, Bool.and_eq_true, positionOnB_iff, bne_iff_ne, IsStep, and_assoc]
 
@@ -294,6 +306,7 @@ def stepsOf : List (Step ι) :=
 
 variable {P R idx}
 
+/-- **The steps are listed**: with every index in `idx`, `stepsOf` lists exactly the steps. -/
 theorem mem_stepsOf (hidx : ∀ j, j ∈ idx) {s : Step ι} :
     s ∈ stepsOf P R idx ↔ IsStep P R s := by
   simp only [stepsOf, List.mem_flatMap, List.mem_map, List.mem_filter, List.mem_dedup,
@@ -317,6 +330,7 @@ def stepEdgeB (s s' : Step ι) : Bool :=
 
 variable {P R}
 
+/-- `stepEdgeB` decides `StepEdge`. -/
 theorem stepEdgeB_iff {s s' : Step ι} : stepEdgeB P R s s' = true ↔ StepEdge P R s s' := by
   simp only [stepEdgeB, Bool.and_eq_true, isStepB_iff, linkB_iff, StepEdge, and_assoc]
 
