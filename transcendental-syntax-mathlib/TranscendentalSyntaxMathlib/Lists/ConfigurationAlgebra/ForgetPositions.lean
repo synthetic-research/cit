@@ -38,10 +38,11 @@ expectation are those of the list model, when there are infinitely many position
 The package declarations used are `pairSupport` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
 `Kept`, `project`, `project_single_of_kept`, `project_single_of_not_kept`, `contraction`,
 `selected`, `weighted_single`, `pairs`, `mem_pairs`, `edge`, `EdgeOn`, `edgeSymbol_edge`,
-`sym_eq_of_edgeSymbol_eq_some`, `IsFree`, `free`, `freeWeight`, `expectation`,
+`sym_eq_of_edgeSymbol_eq_some`, `free`, `freeWeight`, `expectation`,
 `contraction_eq_forced_add_free`, `pairSupport_singleton`, `weighted_comm`,
 `project_weighted_comm` and `locallyNilpotent_weighted`
-(`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`,
+(`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `IsFree`
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `Orbits`,
 `toOrbits`, `toOrbits_single`, `toOrbits_surjective`, `Equivariant`, `descend`,
 `descend_toOrbits`, `equivariant_locExp`, `commute_descend`, `locallyNilpotent_descend`,
 `weighted_equivariant`, `project_equivariant` and `classExpectation`
@@ -553,7 +554,7 @@ theorem locExp_intertwine {V W : Type*} [AddCommGroup V] [Module k V] [AddCommGr
   exact Finset.sum_congr rfl fun i _ => by rw [map_smul, hpow]
 
 theorem not_isFree_univ {Ty : Type*} (e : Sym2 Ty) :
-    ¬ LinearContractionSystem.IsFree Set.univ e := fun h => by
+    ¬ IsFree Set.univ e := fun h => by
   induction e using Sym2.ind with
   | mk a b => exact h a (Sym2.mem_mk_left a b) (Set.mem_univ a)
 
