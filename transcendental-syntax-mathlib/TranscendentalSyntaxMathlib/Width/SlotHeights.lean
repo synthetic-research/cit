@@ -222,14 +222,14 @@ namespace Cut
 
 /-- The condition at one leaf of `LowFor`: at a sink, the slot of `xl` has height at most `H`;
 at a leaf that is not a sink, it is `low` of the slot of `x`. -/
-def lowSlot (low : Term Symbol → Term Symbol) (H : Nat) : Bool → Term Symbol → Term Symbol → Prop
+def LowSlot (low : Term Symbol → Term Symbol) (H : Nat) : Bool → Term Symbol → Term Symbol → Prop
   | true, xl, _ => height xl ≤ H
   | false, xl, x => xl = low x
 
 /-- **A low term for `x`** at `c`: cut by `c` as `x` is, with `low` of the slot of `x` at each
 leaf that is not a sink and a term of height at most `H` at each sink. -/
 def LowFor (low : Term Symbol → Term Symbol) (H : Nat) : Cut → Term Symbol → Term Symbol → Prop
-  | leaf s, xl, x => lowSlot low H s xl x
+  | leaf s, xl, x => LowSlot low H s xl x
   | node l r, .pair a' b', .pair a b => l.LowFor low H a' a ∧ r.LowFor low H b' b
   | node _ _, .pair _ _, .var _ => False
   | node _ _, .pair _ _, .symbol _ => False
@@ -279,7 +279,7 @@ theorem height_le_of_lowFor {low : Term Symbol → Term Symbol} {H : Nat}
 /-- A cut term under two substitutions gives a low term for the other when each slot does. -/
 theorem lowFor_subst {low : Term Symbol → Term Symbol} {H : Nat} {σ₁ σ₂ : Nat → Term Symbol} :
     ∀ (c : Cut) (t : Term Symbol), c.IsCut t →
-      (∀ s w, (s, w) ∈ c.slots t → lowSlot low H s (w.subst σ₁) (w.subst σ₂)) →
+      (∀ s w, (s, w) ∈ c.slots t → LowSlot low H s (w.subst σ₁) (w.subst σ₂)) →
       c.LowFor low H (t.subst σ₁) (t.subst σ₂)
   | leaf s, t, _, h => h s t (List.mem_singleton_self _)
   | node l r, .pair a b, hc, h =>
