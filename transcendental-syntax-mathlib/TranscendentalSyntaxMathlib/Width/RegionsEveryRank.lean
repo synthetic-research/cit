@@ -5,7 +5,7 @@ import TranscendentalSyntaxMathlib.Width.BalancedProducts
 # Regions at every rank
 
 Lemma "Regions", being placed in Paper IV (Resources) Section 3.4 (appendix, "Products one flow
-at a time") with Theorem "Largest residuals", after Theorem 3.8 (RES-018) at main 1bc4e5e9, is
+at a time") with Theorem "Largest residuals", after Theorem "Polynomial residuals" (RES-018), is
 stated for balanced flows of any rank. `Width/Regions.lean` proves its count of part (4) for
 flows of rank at most `2`, because the core proves that products stay balanced (Lemma 2.7,
 RES-008) only at rank at most `2` (`principal_path_cap`). With Lemma 2.7 at every rank
@@ -103,7 +103,7 @@ theorem rightRegions_tile_of_balanced (p : Path Symbol) (hs : p.freshScopes)
 
 /-- **Lemma "Regions"** (4), the count, at every rank (being placed in Paper IV (Resources)
 Section 3.4, appendix "Products one flow at a time", with Theorem "Largest residuals" after
-Theorem 3.8 (RES-018) at main 1bc4e5e9): for balanced flows of any rank with fresh scopes, the
+Theorem "Polynomial residuals" (RES-018)): for balanced flows of any rank with fresh scopes, the
 regions tile the left argument `t` of the residual, `|t| + #regions = 1 + ∑ |s|`, that is
 `|t| = 1 + ∑ (|s| - 1)` over all the regions, the first one included. -/
 theorem leftRegions_tile_of_balanced (p : Path Symbol) (hs : p.freshScopes)

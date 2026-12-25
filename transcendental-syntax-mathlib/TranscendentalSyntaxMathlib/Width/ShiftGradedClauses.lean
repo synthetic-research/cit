@@ -1,43 +1,31 @@
 import TranscendentalSyntaxMathlib.Width.RecordLows
-import TranscendentalSyntaxMathlib.Width.RouteHeights
+import TranscendentalSyntaxMathlib.Width.RouteRelations
 
 /-!
 # Shift-graded clauses
 
 Theorem "Shift-graded clauses" (RES-139, being placed in Paper IV (Resources) Section 7.9, "Two
-positions per index"), parts (1) and (2), for the whole class of programmes it is stated for: a
-finite programme that is shift-graded on `R` in the sense of row 15 of Theorem 7.12 (RES-082,
-row 15 being placed with the theorem), that is, a one-symbol programme on `R` (`OneSymbol`,
+positions per index"), part (1), for the whole class of programmes it is stated for: a finite
+programme that is shift-graded on `R` in the sense of row 15 of Theorem 7.12 (RES-082, row 15
+being placed with the theorem), that is, a one-symbol programme on `R` (`OneSymbol`,
 `Width/RouteFlows.lean`) whose flows `E_j` are shift-graded (`ShiftGradedOn`), with finitely many
 indices (`Fintype`). The numbers of the theorem are `h = hgt(P)`, `c = shiftBound` and
 `ν = stateCount`, the least length of a list that covers the state triples (`StateCover`,
-`Width/WordStates.lean`); `shiftGradedBound` is `h + c ν`.
+`Width/WordStates.lean`); `shiftGradedBound` is `h + c ν`. Part (2), `H_(h + c ν)` and the least
+`d`, is in `Width/ShiftGradedHeights.lean`, and the decision of (H) in
+`Width/ShiftGradedDecision.lean`.
 
 * **The bound, as the proof gives it** (`OneSymbol.shiftGraded_flow_heights`): when the flow of
   every closed route that is defined closes, both arguments of the flow of every word that is
   defined have height at most `h + c ν`, by `flow_heights_le_of_cover` (`Width/RecordLows.lean`)
   in the setting `OneSymbol.gradedLetters`; a word whose flow is defined is a route.
-* **Part (1)** (`OneSymbol.shiftGraded_word_heights`, `OneSymbol.shiftGraded_satisfiesHeight`,
-  `OneSymbol.shiftGraded_satisfiesH_iff`): under (H) every closed route closes
-  (`OneSymbol.satisfiesH_iff_routes`), so the bound holds; the programme satisfies `H_d` for
-  `d = 2^(h + c ν + 2)` (Definition 7.2, RES-072, of Paper IV at main 1bc4e5e9), and so (H) holds
-  exactly when `H_d` does. `OneSymbol.shiftGraded_satisfiesHeight_max` gives the smaller
-  `d = max h (2^(h + c ν + 1) - 2)`, through `OneSymbol.satisfiesHeight_of_route_heights`.
-  The clause "(H) is decidable" is `OneSymbol.decideSatisfiesH` (`Width/ShiftGradedDecision.lean`),
-  which checks `H_d` by Proposition 7.5(2) (RES-075, of Paper IV at main 1bc4e5e9) for this class
-  (`Width/HeightDecision.lean`) at a `d` computed from the programme.
-* **Which heights are bounded.** Write `B = h + c ν`. The arguments of the flows of the words
-  have height at most `B` (`OneSymbol.shiftGraded_word_heights`). `H_d` asks more: one ground
-  unifier of a whole matching, with all its arguments within height `d`. For it the proof gives
-  `d = max h (2^(B + 1) - 2)` (`OneSymbol.shiftGraded_satisfiesHeight_max`); the statement as
-  first placed has `d = 2^(B + 2)` (`OneSymbol.shiftGraded_satisfiesHeight`). The statement as
-  revised since has `H_B`, which is sharper: it does not follow from these declarations by
-  monotonicity, and it is not formalised here.
-* **Part (2)** (`OneSymbol.shiftGraded_word_flows_cover`): when the flow of every word that is
-  defined closes, the flows of the words that are defined are finitely many, up to renaming,
-  without the hypothesis of the theorem that every negative position be a partner of every
-  positive one. It is `OneSymbol.shiftGraded_flows_cover`, the same finiteness when only the
-  defined closed routes are assumed to close.
+* **Part (1), the bound** (`OneSymbol.shiftGraded_word_heights`): under (H) every closed route
+  closes (`OneSymbol.satisfiesH_iff_routes`), so the bound holds.
+* **Part (1), finitely many flows** (`OneSymbol.shiftGraded_flows_cover`): the flows of the words
+  that are defined are finitely many, up to renaming, when the defined closed routes close. With
+  every defined word assumed to close, `OneSymbol.shiftGraded_word_flows_cover` gives the same
+  finiteness without the hypothesis, in the statement as first placed, that every negative
+  position be a partner of every positive one.
 * **The numbers**: `stateCount` (`exists_stateCover_stateCount`, `stateCount_le`), `shiftBound`
   (`natAbs_shiftOf_le`, `shiftBound_le_iff`), `argumentSymbols` (`over_argumentSymbols`) and
   `OneSymbol.height_le_hgt`, with `mem_of_literalAt`.
@@ -49,13 +37,11 @@ this package: `Width/RecordLows.lean` (`GradedLetters`, `flow_heights_le_of_cove
 `allRules_pathOfWord`), `Width/WordStates.lean` (`StateCover`, `exists_stateCover`,
 `over_of_flowOf_rules`), `Width/ShiftGradedFlows.lean` (`shiftOf`, `shiftOf_of_disjoint`,
 `IsShiftGraded.shiftGraded_shiftOf`), `Width/GradedFiniteness.lean` (`nodes_pair_le`),
-`Width/RouteHeights.lean` (`OneSymbol.satisfiesHeight_of_route_heights`),
 `Width/RouteFlows.lean` (`OneSymbol`, `literalAt`, `HasPosition`,
 `OneSymbol.satisfiesH_iff_routes`), `Width/RouteRelations.lean` (`isRoute_iff_isChain`),
 `Width/ProgrammeWords.lean` (`isRoute_of_realizes`), `Width/SharedValues.lean`
 (`realizes_of_flowOf`), `Width/ClosingRotation.lean` (`FlowCloses`, `flowCloses_iff`) and
-`Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`, `SatisfiesHeight.mono`,
-`SatisfiesHeight.satisfiesH`, `hgt`, `height_le_hgt`).
+`Width/Matchings.lean` (`SatisfiesH`, `hgt`, `height_le_hgt`).
 -/
 
 namespace Contraction
@@ -226,7 +212,8 @@ noncomputable def shiftGradedBound [Fintype ι] (P : ι → Clause Symbol) (R : 
 in Paper IV Section 7.9): in a shift-graded one-symbol programme with finitely many indices in
 which the flow of every closed route that is defined closes, both arguments of the flow of every
 word that is defined have height at most `h + c ν`. A word whose flow is defined is a route
-(`isRoute_of_realizes`). Under (H) every closed route closes (part (1)); part (2) assumes it. -/
+(`isRoute_of_realizes`). Part (1) assumes this; (H) gives it (`OneSymbol.satisfiesH_iff_routes`),
+as in part (2). -/
 theorem OneSymbol.shiftGraded_flow_heights [Fintype ι] (hP : OneSymbol P R b E negAt posAt)
     (hsg : ShiftGradedOn P R E)
     (hcl : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') → IsClosedRoute E j js →
@@ -255,41 +242,8 @@ theorem OneSymbol.shiftGraded_word_heights [Fintype ι] (hP : OneSymbol P R b E 
   hP.shiftGraded_flow_heights hsg fun j js hj hjs hc _ =>
     (hP.satisfiesH_iff_routes.mp hH).2 j js hj hjs hc
 
-/-- **Theorem "Shift-graded clauses"(1), `H_d` with the smaller `d`** (RES-139, being placed in
-Paper IV Section 7.9): a shift-graded one-symbol programme with finitely many indices that
-satisfies (H) on `R` satisfies `H_d` for `d = max h (2^(h + c ν + 1) - 2)`, by
-`OneSymbol.satisfiesHeight_of_route_heights`. -/
-theorem OneSymbol.shiftGraded_satisfiesHeight_max [Fintype ι]
-    (hP : OneSymbol P R b E negAt posAt) (hsg : ShiftGradedOn P R E) (hH : SatisfiesH P R) :
-    SatisfiesHeight P R (max (hgt P R) (2 ^ (shiftGradedBound P R E + 1) - 2)) :=
-  hP.satisfiesHeight_of_route_heights hH fun j js hj hjs _ =>
-    hP.shiftGraded_word_heights hsg hH j js hj hjs
-
-/-- **Theorem "Shift-graded clauses"(1), `H_d`** (RES-139, being placed in Paper IV
-Section 7.9): a shift-graded one-symbol programme with finitely many indices that satisfies (H)
-on `R` satisfies `H_d` (Definition 7.2, RES-072, of Paper IV at main 1bc4e5e9) for
-`d = 2^(h + c ν + 2)`. -/
-theorem OneSymbol.shiftGraded_satisfiesHeight [Fintype ι] (hP : OneSymbol P R b E negAt posAt)
-    (hsg : ShiftGradedOn P R E) (hH : SatisfiesH P R) :
-    SatisfiesHeight P R (2 ^ (shiftGradedBound P R E + 2)) := by
-  refine (hP.shiftGraded_satisfiesHeight_max hsg hH).mono (Nat.max_le.mpr ⟨?_, ?_⟩)
-  · have h₁ := Nat.lt_two_pow_self (n := shiftGradedBound P R E + 2)
-    have h₂ : hgt P R ≤ shiftGradedBound P R E := Nat.le_add_right _ _
-    omega
-  · exact Nat.le_trans (Nat.sub_le _ _) (Nat.pow_le_pow_right (by omega) (by omega))
-
-/-- **Theorem "Shift-graded clauses"(1), the decision of (H)** (RES-139, being placed in Paper IV
-Section 7.9): a shift-graded one-symbol programme with finitely many indices satisfies (H) on `R`
-exactly when it satisfies `H_d` for `d = 2^(h + c ν + 2)`. The decision of (H), with a `d`
-computed from the programme, is `OneSymbol.decideSatisfiesH` (`Width/ShiftGradedDecision.lean`).
--/
-theorem OneSymbol.shiftGraded_satisfiesH_iff [Fintype ι] (hP : OneSymbol P R b E negAt posAt)
-    (hsg : ShiftGradedOn P R E) :
-    SatisfiesH P R ↔ SatisfiesHeight P R (2 ^ (shiftGradedBound P R E + 2)) :=
-  ⟨hP.shiftGraded_satisfiesHeight hsg, SatisfiesHeight.satisfiesH⟩
-
 /-- **The defined flows of the words are finitely many, as the proof gives it** (Theorem
-"Shift-graded clauses"(2), RES-139, being placed in Paper IV Section 7.9): in a shift-graded
+"Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9): in a shift-graded
 one-symbol programme with finitely many indices in which the flow of every closed route that is
 defined closes, the flows of the words that are defined are finitely many, up to renaming: their
 arguments have height at most `h + c ν` and are over the symbols of the arguments on `R`. -/
@@ -312,12 +266,13 @@ theorem OneSymbol.shiftGraded_flows_cover [Fintype ι] (hP : OneSymbol P R b E n
   · exact hover.1 s hs
   · exact hover.2 s hs
 
-/-- **Theorem "Shift-graded clauses"(2)** (RES-139, being placed in Paper IV Section 7.9): in a
-shift-graded one-symbol programme with finitely many indices in which the flow of every word that
-is defined closes, the flows of the words that are defined are finitely many, up to renaming.
-The theorem also asks that every negative position be a partner of every positive one, so that
-every word is a closed route (`isClosedRoute_of_partners_on`); the proof does not need it, as a
-word whose flow is defined is a route, and the closed routes it uses come from the states. -/
+/-- **Theorem "Shift-graded clauses", the finiteness as first placed** (RES-139, being placed in
+Paper IV Section 7.9): in a shift-graded one-symbol programme with finitely many indices in which
+the flow of every word that is defined closes, the flows of the words that are defined are
+finitely many, up to renaming. The statement as first placed also asked that every negative
+position be a partner of every positive one, so that every word is a closed route
+(`isClosedRoute_of_partners_on`); the proof does not need it, as a word whose flow is defined is a
+route, and the closed routes it uses come from the states. -/
 theorem OneSymbol.shiftGraded_word_flows_cover [Fintype ι] (hP : OneSymbol P R b E negAt posAt)
     (hsg : ShiftGradedOn P R E)
     (hcl : ∀ j js, HasPosition P R j → (∀ j' ∈ js, HasPosition P R j') →

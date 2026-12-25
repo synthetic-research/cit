@@ -7,7 +7,7 @@ A one-symbol programme on `R` (`OneSymbol`, `Width/RouteFlows.lean`, being place
 (Resources) Section 7.9, "Two positions per index") comes with its data: the symbol `b`, the flows
 `E` and the two positions `negAt` and `posAt` of each index. Here these data are read off the
 clauses, so that the decisions of `H_d` (Proposition 7.5(2), RES-075, of Paper IV at main
-1bc4e5e9) and of (H) (Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV
+1bc4e5e9) and of (H) (Theorem "Shift-graded clauses"(2), RES-139, being placed in Paper IV
 Section 7.9) take the programme alone.
 
 * **The positions** (`signedOnB`, `firstPosition`, `negAtOf`, `posAtOf`): the first position of
@@ -305,8 +305,8 @@ def shiftGradedCheckOf (P : ι → Clause Symbol) (R : Symbol → Prop) [Decidab
   | some c => shiftGradedCheck P c (flowOf P R) (negAtOf P R) idx
   | none => true
 
-/-- **The check of (H) on the programme alone is correct** (Theorem "Shift-graded clauses"(1),
-RES-139, being placed in Paper IV Section 7.9, the clause "(H) is decidable"): a shift-graded
+/-- **The check of (H) on the programme alone is correct** (Theorem "Shift-graded clauses"(2),
+RES-139, being placed in Paper IV Section 7.9, the decidability clause): a shift-graded
 one-symbol programme with finitely many indices, listed in `idx`, satisfies (H) on `R` exactly
 when `shiftGradedCheckOf` passes. -/
 theorem IsShiftGradedOneSymbol.shiftGradedCheckOf_iff (h : IsShiftGradedOneSymbol P R)
@@ -319,7 +319,7 @@ theorem IsShiftGradedOneSymbol.shiftGradedCheckOf_iff (h : IsShiftGradedOneSymbo
     rw [hP.satisfiesH_iff_routes]
     exact ⟨fun j _ hj => absurd hj (hno j (hidx j)), fun j _ hj => absurd hj (hno j (hidx j))⟩
 
-/-- **(H) is decidable** (Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV
+/-- **(H) is decidable** (Theorem "Shift-graded clauses"(2), RES-139, being placed in Paper IV
 Section 7.9) for a shift-graded one-symbol programme with finitely many indices, listed in `idx`,
 from the programme alone: by `shiftGradedCheckOf`, through `decidable_of_iff`. -/
 def IsShiftGradedOneSymbol.decideSatisfiesH (h : IsShiftGradedOneSymbol P R) {idx : List ι}

@@ -6,8 +6,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 /-!
 # Two closed forms of the largest residuals
 
-Corollary "Two closed forms", being placed in Paper IV (Resources) Section 3.4 after Theorem 3.8
-(RES-018) at main 1bc4e5e9, with Theorem "Largest residuals":
+Corollary "Two closed forms", being placed in Paper IV (Resources) Section 3.4 after Theorem
+"Polynomial residuals" (RES-018), with Theorem "Largest residuals":
 
 1. `3 M(2h + 1, h) = h³ + 5h + 3` (`largestResidual_two_mul_add_one`), for every `h`;
 2. `M(m, h) ≤ 2^(h+1) - 1`, the number of nodes of the complete tree of height `h`, for all `m`
@@ -61,7 +61,7 @@ theorem twoHoleBound_two_mul_add_one (h : ℕ) :
     ring
 
 /-- **Corollary "Two closed forms"** (1) (being placed in Paper IV (Resources) Section 3.4 after
-Theorem 3.8 (RES-018) at main 1bc4e5e9): `M(2h + 1, h) = (h³ + 5h + 3)/3`, for every `h`. -/
+Theorem "Polynomial residuals" (RES-018)): `M(2h + 1, h) = (h³ + 5h + 3)/3`, for every `h`. -/
 theorem largestResidual_two_mul_add_one (h : ℕ) :
     3 * largestResidual (2 * h + 1) h = h ^ 3 + 5 * h + 3 := by
   have h1 := twoHoleBound_two_mul_add_one h h le_rfl
@@ -132,7 +132,7 @@ theorem bounds_eq_of_levelGain {m h : ℕ}
     omega
 
 /-- **Corollary "Two closed forms"** (2) (being placed in Paper IV (Resources) Section 3.4 after
-Theorem 3.8 (RES-018) at main 1bc4e5e9): for `h ≥ 2` and `m ≥ 2h + 1`, `M(m, h) = 2^(h+1) - 1`,
+Theorem "Polynomial residuals" (RES-018)): for `h ≥ 2` and `m ≥ 2h + 1`, `M(m, h) = 2^(h+1) - 1`,
 the number of nodes of the complete tree of height `h`, exactly when `m ≥ 2^(h-1) + 3`. -/
 theorem largestResidual_eq_pow_iff {m h : ℕ} (hh : 2 ≤ h) (hm : 2 * h + 1 ≤ m) :
     largestResidual m h = 2 ^ (h + 1) - 1 ↔ 2 ^ (h - 1) + 3 ≤ m := by
@@ -178,8 +178,9 @@ theorem largestResidual_eq_pow_iff {m h : ℕ} (hh : 2 ≤ h) (hm : 2 * h + 1 �
     rw [show h - 1 + 1 = h by omega] at c1 f1 hQ
     omega
 
-/-- `M(m, h) ≤ B = (1 + m) h(h + 1)/2 + m`, the bound of Theorem 3.8 (RES-018), for `m ≥ 1`
-and every `h`: `a(d) ≤ m - 1` gives `2 M(m, h) ≤ 4h + 2 + (m - 1) h (h - 1) ≤ 2B`. -/
+/-- `M(m, h) ≤ B = (1 + m) h(h + 1)/2 + m`, the bound of Theorem "Polynomial residuals"
+(RES-018), for `m ≥ 1` and every `h`: `a(d) ≤ m - 1` gives
+`2 M(m, h) ≤ 4h + 2 + (m - 1) h (h - 1) ≤ 2B`. -/
 theorem largestResidual_le_polynomial {m : ℕ} (hm : 1 ≤ m) (h : ℕ) :
     largestResidual m h ≤ (1 + m) * (h * (h + 1) / 2) + m := by
   rcases h with _ | h'

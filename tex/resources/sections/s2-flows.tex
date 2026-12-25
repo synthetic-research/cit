@@ -314,8 +314,15 @@ $n \ge 2$. Their principal product is defined exactly when the principal
 product $F$ of $E_1, \dots, E_{n-1}$ is defined and the principal product
 of $F$ and $E_n$ is defined, and then the two products are equal.
 \end{lemma}
-% status: by hand, proof in the paper, from [I] Staged unification and
-% Variables outside the equations
+% status: Lean: Contraction.GradedFlows.stages_defined_iff (defined exactly
+% when F and the product of F and E_n are defined, E_n being renamed apart
+% from F, as in the proof, by the principal unifier of the first n - 2
+% equations that gives F: Contraction.GradedFlows.stage_renames and
+% Contraction.GradedFlows.stage_fresh),
+% Contraction.GradedFlows.stages_product and
+% Contraction.GradedFlows.stages_variant (the two products are then equal,
+% up to renaming, for every principal unifier), for flows renamed apart
+% along a path, at main 084f6474
 % checked by computation: checks/composition/audit_check.py (Appendix app:checks)
 
 The proof (Appendix~\ref{app:proofs-flows}) unifies in two stages. A
@@ -342,12 +349,17 @@ Then $E$ is balanced, and
 For $n = 2$, the rank $\rk(E)$ is the number of variables of the overlay of
 $t'_1$ and $t_2$.
 \end{lemma}
-% status: partly Lean: ResourceClosure.principal_flow_profile (two flows),
+% status: Lean: Contraction.GradedFlows.balanced_products (E is balanced,
+% at every rank and for every principal unifier, and hgt(E) <= max_j
+% hgt(E_j)) and Contraction.GradedFlows.balanced_product_rank (for n = 2,
+% the overlay is linear and the rank of E, its number of distinct
+% variables, Contraction.GradedFlows.rank, is the number of variables of
+% the overlay), for flows renamed apart along a path, at main 084f6474;
+% earlier, in part, ResourceClosure.principal_flow_profile (two flows),
 % ResourceClosure.path_profile (depths of the variables along a path, for
-% every unifier), ResourcePath.Path.principal_height (the height), and
+% every unifier), ResourcePath.Path.principal_height (the height) and
 % ResourceClosure.principal_path_cap (balance, for flows of rank at most
-% 2), at main 603d9447; by hand: balance at every rank and the rank for
-% n = 2, proof in the paper
+% 2), at main 603d9447
 
 The proof (Appendix~\ref{app:proofs-flows}) treats two flows and then
 argues by induction with Lemma~\ref{flows:stages}. For two flows, let

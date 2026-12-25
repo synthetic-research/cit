@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Width.GradedFlows
+import TranscendentalSyntax.Width.Chains.Composition
 import TranscendentalSyntax.Width.Patterns.FinitePatterns
 import Mathlib.Data.Finset.Card
 
@@ -18,16 +19,18 @@ clause: the core's binary step `principal_flow_profile` already holds at every r
 is the one of Proposition "Graded clauses"(2), being placed in Paper IV Section 7, since balanced
 flows are graded (`Width/GradedFlows.lean`).
 
-A balanced flow is `Balanced a b`: both arguments linear, with the same variables at the same
-depths, with multiplicity (the core's `Profile`). This is Definition 2.3's balance: each variable
-occurs exactly once in each argument, at one depth. The core's `cappedRule k` is `Balanced` with
-at most `k` variables (`balanced_of_cappedRule`).
+A balanced flow is `Balanced a b`, the core's `balancedFlow`: both arguments linear, with the
+same variables at the same depths, with multiplicity (the core's `Profile`). This is
+Definition 2.3's balance: each variable occurs exactly once in each argument, at one depth. The
+rank of a flow, `rank a b`, is the core's `distinctVars`, the number of distinct variables. The
+core's `cappedRule k` is `Balanced` with at most `k` variables (`balanced_of_cappedRule`).
 
 Uses, from the core: `ResourcePath.Path` with `first`, `last`, `equations`, `freshScopes`,
 `allRules`, `allRules_mono`, `allAbsent`; `ResourceClosure.Profile`, `Profile.subst`,
 `Profile.holes_eq`, `path_profile`, `principal_flow_profile`, `principal_middle_linear`,
 `principal_exists`, `principal_mutual`, `independent_head_linear`, `independent_head_disjoint`,
-`linear_of_mutual`, `linear_iff_count`, `countVar`, `absent_iff_count_zero`, `cappedRule`;
+`linear_of_mutual`, `linear_iff_count`, `countVar`, `cappedRule`,
+`balancedFlow`, `distinctVars`, `distinctVars_balanced`;
 `ResourceOverlay.Linear`, `Disjoint`, `holes`, `occurrences`; `ResourceAlphabet.occurrences_length`;
 `FiniteUnification.Principal`, `Solves`, `solves_cons_iff`, `principal_empty`,
 `principal_congr_mem`, `Principal.compose_append`, `FactorsThrough.subst_eq`, `compose`,
@@ -45,8 +48,8 @@ universe u
 variable {Symbol : Type u}
 
 /-- A flow `[a, b]` is *balanced* (Definition 2.3, RES-004): its two arguments are linear and
-have the same variables at the same depths. -/
-def Balanced (a b : Term Symbol) : Prop := Linear a ∧ Linear b ∧ Profile a b
+have the same variables at the same depths. This is the core's `balancedFlow`. -/
+abbrev Balanced (a b : Term Symbol) : Prop := balancedFlow a b
 
 theorem balanced_of_cappedRule {k : Nat} {a b : Term Symbol} (h : cappedRule k a b) :
     Balanced a b :=
@@ -134,8 +137,9 @@ theorem balanced_products (p : Path Symbol) (hs : p.freshScopes) (hp : p.allRule
 /-- The number of distinct variables of a term. -/
 def varCount (t : Term Symbol) : Nat := (occurrences t).toFinset.card
 
-/-- The rank of a flow (Definition 2.3, RES-004): its number of distinct variables. -/
-def rank (a b : Term Symbol) : Nat := (occurrences a ++ occurrences b).toFinset.card
+/-- The rank of a flow (Definition 2.3, RES-004): its number of distinct variables, the core's
+`distinctVars`. -/
+abbrev rank (a b : Term Symbol) : Nat := distinctVars a b
 
 theorem mem_occurrences_iff (x : Nat) :
     ∀ t : Term Symbol, x ∈ occurrences t ↔ ¬ Term.Absent x t
@@ -173,24 +177,8 @@ theorem varCount_of_linear {t : Term Symbol} (h : Linear t) : varCount t = holes
 
 /-- The rank of a balanced flow is the number of variables of either argument. -/
 theorem rank_of_balanced {a b : Term Symbol} (h : Balanced a b) :
-    rank a b = holes a ∧ rank a b = holes b := by
-  have hsame : ∀ x, x ∈ occurrences b → x ∈ occurrences a := by
-    intro x hx
-    rw [mem_occurrences_iff] at hx ⊢
-    intro ha
-    apply hx
-    rw [absent_iff_count_zero] at ha ⊢
-    rw [← h.2.2.count_eq x]
-    exact ha
-  have hset : (occurrences a ++ occurrences b).toFinset = (occurrences a).toFinset := by
-    ext x
-    simp only [List.mem_toFinset, List.mem_append]
-    exact ⟨fun hx => hx.elim id (hsame x), Or.inl⟩
-  have h1 : rank a b = holes a := by
-    unfold rank
-    rw [hset]
-    exact varCount_of_linear h.1
-  exact ⟨h1, h1.trans h.2.2.holes_eq⟩
+    rank a b = holes a ∧ rank a b = holes b :=
+  ⟨distinctVars_balanced h.1 h.2.2, (distinctVars_balanced h.1 h.2.2).trans h.2.2.holes_eq⟩
 
 /-- **Lemma 2.7 (RES-008), the rank for two flows** (Paper IV (Resources) at main 1bc4e5e9): the
 principal product `[a[μ], e[μ]]` of two balanced flows `[a, b]` and `[c, e]` with no common
