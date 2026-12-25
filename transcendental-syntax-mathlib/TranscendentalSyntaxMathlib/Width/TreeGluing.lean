@@ -7,11 +7,13 @@ The two operations on trees behind the summaries of the proof of Proposition 7.5
 Paper IV (Resources), Section 7.2 ("Small witnesses") and Appendix A.6, where the summary of a tree
 is computed from the summaries of its parts.
 
-* **Cutting at a child of the root** (`AddressTree.remove`, `AddressTree.subtree`): the addresses
-  of a tree that do not lie below the child `[y]` of its root, and the subtree below `[y]`, with
-  `[y]` as its root. When the tree is well formed and its links join partners, so are both parts
-  (`AddressTree.WellFormed.remove`, `AddressTree.WellFormed.subtree`,
-  `AddressTree.Partners.remove`, `AddressTree.Partners.subtree`), and both have fewer addresses
+* **Pruning, and cutting at a child of the root** (`AddressTree.prune`, `AddressTree.remove`,
+  `AddressTree.subtree`): the tree without the addresses that end with `c`; at `c = [y]`, the
+  addresses of a tree that do not lie below the child `[y]` of its root; and the subtree below
+  `[y]`, with `[y]` as its root. When the tree is well formed and its links join partners, so are
+  the parts (`AddressTree.WellFormed.prune`, `AddressTree.WellFormed.remove`,
+  `AddressTree.WellFormed.subtree`, `AddressTree.Partners.prune`, `AddressTree.Partners.remove`,
+  `AddressTree.Partners.subtree`), and the two parts at `[y]` have fewer addresses
   (`AddressTree.length_remove_lt`, `AddressTree.length_subtree_lt`). Families within a height of
   the two parts that solve the equation of the link of `[y]` glue into a family of the tree
   (`AddressTree.FamilyWithin.glue`).
@@ -26,7 +28,8 @@ is computed from the summaries of its parts.
 
 Uses, from the core: `Term.subst`. From this package: `Width/AddressTrees.lean` (`AddressTree`,
 `AddressTree.WellFormed`, `AddressTree.WellFormed.root_mem`, `AddressTree.Partners`,
-`AddressTree.FamilyWithin`) and `Width/RouteFlows.lean` (`literalAt`).
+`AddressTree.FamilyWithin`) and `Width/RouteFlows.lean` (`literalAt`). From Lean's library:
+`List.singleton_suffix_iff_getLast?_eq_some`.
 -/
 
 namespace Contraction
@@ -76,25 +79,44 @@ private theorem append_singleton_ne {a : List α} {y : α} (h : a ≠ []) : a ++
   | nil => exact absurd rfl h
   | cons x t => simp
 
-/-- **The tree without the addresses below the child `[y]` of its root.** -/
-def remove (T : AddressTree ι α) (y : α) : AddressTree ι α :=
-  { T with addresses := T.addresses.filter fun a => a.getLast? ≠ some y }
+/-- **The tree without the addresses that end with `c`**, the subtree at `c`. -/
+def prune (T : AddressTree ι α) (c : List α) : AddressTree ι α :=
+  { T with addresses := T.addresses.filter fun a => ¬ c <:+ a }
 
-theorem mem_remove {y : α} {a : List α} :
-    a ∈ (T.remove y).addresses ↔ a ∈ T.addresses ∧ a.getLast? ≠ some y := by
-  simp [remove]
+theorem mem_prune {c a : List α} :
+    a ∈ (T.prune c).addresses ↔ a ∈ T.addresses ∧ ¬ c <:+ a := by
+  simp [prune]
 
-theorem WellFormed.remove (hT : T.WellFormed) (y : α) : (T.remove y).WellFormed where
+theorem WellFormed.prune (hT : T.WellFormed) {c : List α} (hc : c ≠ []) :
+    (T.prune c).WellFormed where
   nodup := hT.nodup.filter _
   head := by
     obtain ⟨ys, hys⟩ := List.head?_eq_some_iff.mp hT.head
-    simp [AddressTree.remove, hys]
-  tail h := mem_remove.mpr ⟨hT.tail (mem_remove.mp h).1, getLast?_ne_of_cons (mem_remove.mp h).2⟩
-  siblings h h' e := hT.siblings (mem_remove.mp h).1 (mem_remove.mp h').1 e
-  apart h := hT.apart (mem_remove.mp h).1
+    have h : ¬ c <:+ ([] : List α) := fun h => hc (List.suffix_nil.mp h)
+    simp [AddressTree.prune, hys, h]
+  tail h := mem_prune.mpr ⟨hT.tail (mem_prune.mp h).1,
+    fun hs => (mem_prune.mp h).2 (hs.trans (List.suffix_cons _ _))⟩
+  siblings h h' e := hT.siblings (mem_prune.mp h).1 (mem_prune.mp h').1 e
+  apart h := hT.apart (mem_prune.mp h).1
+
+theorem Partners.prune {P : ι → Clause Symbol} {R : Symbol → Prop} (hp : T.Partners P R)
+    (c : List α) : (T.prune c).Partners P R := fun h => hp (mem_prune.mp h).1
+
+/-- **The tree without the addresses below the child `[y]` of its root**: the tree pruned at
+`[y]`, as the addresses below `[y]` are those that end with `y`. -/
+def remove (T : AddressTree ι α) (y : α) : AddressTree ι α :=
+  T.prune [y]
+
+theorem mem_remove {y : α} {a : List α} :
+    a ∈ (T.remove y).addresses ↔ a ∈ T.addresses ∧ a.getLast? ≠ some y := by
+  simp only [remove, mem_prune, List.singleton_suffix_iff_getLast?_eq_some, ne_eq]
+
+theorem WellFormed.remove (hT : T.WellFormed) (y : α) : (T.remove y).WellFormed :=
+  hT.prune (List.cons_ne_nil y [])
 
 theorem Partners.remove {P : ι → Clause Symbol} {R : Symbol → Prop} (hp : T.Partners P R)
-    (y : α) : (T.remove y).Partners P R := fun h => hp (mem_remove.mp h).1
+    (y : α) : (T.remove y).Partners P R :=
+  hp.prune [y]
 
 theorem length_remove_lt {y : α} (hy : [y] ∈ T.addresses) :
     (T.remove y).addresses.length < T.addresses.length :=
