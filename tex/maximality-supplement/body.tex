@@ -13,7 +13,7 @@ symbol of the first, since expansion (\compI, Definition~``Plain expansion'')
 keeps
 the links of the first stage; with one set for both stages, \cond{keeps
 partners} and \cond{finds partners} make the expansion of a complete
-interaction complete (Lemma~\ref{lem:expansion}). With more symbols in the
+interaction complete (\compI, Lemma~``Plain expansion''). With more symbols in the
 second stage they need not: a literal of $P$ whose symbol only the second
 stage selects may have a partner in $P$ itself, which the first stage leaves
 unlinked. For instance, with $Q = \zs$, $A = \{\sy c\}$,
@@ -198,317 +198,34 @@ $\{\sy c^+, \sy c^-\}$.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\section{Expansion and collapse}\label{sec:lifts}
-% ---------------------------------------------------------------------------
-
-By \compI, Lemma~``Inert survivors'', \emph{Residuals never link}, no
-link of an interaction over $Q + r(P_A)$, admissible on $A$, joins two instances of
-clauses of $r(P_A)$, or two positions of one. Expansion
-(\compI, Definition~``Plain expansion''), and collapse below, are
-the plain forms of the expansion and collapse of programmes with groups
-(\compI, Section~``Staging''): they glue along the identity of the
-positions of $r_\kappa$, which is a morphism of $\Rc$ only when every value
-of $r_\kappa$ is a renaming of its expression of $P$, since $r(P_A)$ is
-labelled by its values. So the parts of \compI, Theorem~``Two stages are
-one marked stage'', and the steps of its proof that read only values hold
-with the same proofs: in~(1), the bijection of unlinked occurrences;
-in~(2), connectedness; and solvability, by \compI, Fact~``Staged
-unification'', with the plain residuals in place of the residuals. The
-labels at corresponding occurrences, and with
-them admissibility and completeness, need not correspond;
-Lemma~\ref{lem:expansion} gives what remains of them, and this is where
-eligibility is lost. In Example~``A faithful staging'' of the
-record~\cite{StructureRecord}, the staged class expands to the direct class (Figure~\ref{fig:expansion}):
-\[
-  [\sy e^-, \sy d] \lk{\sy e} [\sy e^+]
-  \quad\overset{\Expand}{\longmapsto}\quad
-  [\sy e^-, \sy d] \lk{\sy e} [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-].
-\]
-
-\begin{figure}[tbp]
-\centering
-\begin{tikzpicture}[node distance=9mm]
-\node[ts star=2, anchor=west] (p) at (0,0) {$\sy e^-$\nodepart{two}$\sy d$};
-\node[ts star, right=of p] (x) {$\sy e^+$};
-\draw[ts link] (p.one north) to[bend left=45]
-  node[ts colour, above] {$\sy e$} (x.north);
-\node[ts note, anchor=north] at ($(p.south)!0.5!(x.south)+(0,-3mm)$)
-  {$\varepsilon$, staged};
-\coordinate (mid) at ($(x.east)+(15mm,0)$);
-\node[ts star=2, anchor=west] (q) at ($(mid)+(15mm,0)$)
-  {$\sy e^-$\nodepart{two}$\sy d$};
-\node[ts star=2, right=of q] (k1) {$\sy b^+$\nodepart{two}$\sy e^+$};
-\node[ts star, right=of k1] (k2) {$\sy b^-$};
-\draw[ts link] (q.one north) to[bend left=35]
-  node[ts colour, above] {$\sy e$} (k1.two north);
-\draw[ts link] (k1.one south) to[bend right=45]
-  node[ts colour, below] {$\sy b$} (k2.south);
-\node[ts block, fit=(k1)(k2)] (blk) {};
-\node[ts note, anchor=north] at ($(q.south)+(0,-3mm)$)
-  {$\Expand(\varepsilon)$, direct};
-\node[ts note, anchor=south west] at (blk.north east) {block};
-\draw[ts arrow] ($(mid)+(-9mm,1.4mm)$) --
-  node[ts colour, above] {$\Expand$} ($(mid)+(9mm,1.4mm)$);
-\draw[ts arrow] ($(mid)+(9mm,-1.4mm)$) --
-  node[ts colour, below] {$\Collapse$} ($(mid)+(-9mm,-1.4mm)$);
-\end{tikzpicture}
-\caption{Expansion and collapse (Example~``A faithful staging'' of the
-record~\cite{StructureRecord}), for
-$P = [\sy b^+, \sy e^+] + [\sy b^-]$ and $Q = [\sy e^-, \sy d]$. Expansion
-replaces the instance of $[\sy e^+] = r_\kappa$ by a copy of
-$\delta_\kappa = [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-]$ and attaches the
-$\sy e$-link at the unlinked occurrence $\sy e^+$ of the copy; collapse
-replaces the block by the plain residual of its class. Both interactions
-have the plain residual $[\sy d]$.}
-\label{fig:expansion}
-\end{figure}
-
-\begin{lemma}[Plain expansion]\label{lem:expansion}
-Let $\varepsilon$ be a solvable interaction over $Q + r(P_A)$, admissible
-on $A$.
-\begin{enumerate}
-\item $\Expand(\varepsilon)$ is a solvable interaction over $Q + P$,
-  admissible on $A$, and its plain residual is a variant of that of
-  $\varepsilon$: $r(\Expand(\varepsilon)) \var r(\varepsilon)$.
-\item Isomorphic interactions have isomorphic expansions.
-\item If $\varepsilon$ is complete, and \cond{keeps partners} and
-  \cond{finds partners} hold, then $\Expand(\varepsilon)$ is complete.
-\end{enumerate}
-Hence, under \cond{keeps partners} and \cond{finds partners}, expansion
-induces a map of classes that keeps plain residuals up to variants:
-\[
-\begin{gathered}
-  \pz \Expand \colon \pz \Int_A\bigl(Q + r(P_A)\bigr) \to
-  \pz \Int_A(Q + P),\\
-  \pz \Expand[\varepsilon] := [\Expand(\varepsilon)].
-\end{gathered}
-\]
-\end{lemma}
-% status: Lean Staging.admissible_expand, Staging.solvable_expand_iff,
-% Staging.variant_resolvent_expand, Staging.expand_spec,
-% Staging.Isomorphic.expand, Staging.complete_expand_maximal,
-% Staging.accepted_expand_maximal, at main 8438f77d
-
-\begin{proof}
-\emph{Outline.} The expansion is solved in two stages: first inside each
-copy, which is what $r(P_A)$ keeps, then along the links of
-$\varepsilon$, which is what the solvability of $\varepsilon$ provides;
-\compI, Fact~``Staged unification''(2) glues the stages. An unlinked literal
-of the expansion is either one of a copy, which \cond{keeps partners} keeps
-without a partner in $Q$, or one of a $Q$-instance, which
-\cond{finds partners} keeps without a partner in $P$.
-
-(1) The links of $\varepsilon$ between $Q$-instances are kept, and the
-links inside the copies are links of the $\delta_\kappa$; no link of
-$\varepsilon$ joins two positions of $r(P_A)$
-(\compI, Lemma~``Inert survivors''). A link of $\varepsilon$ between position $p$
-of $r_\kappa$, whose expression is $\ell[\theta_\kappa]$ for the literal
-$\ell$ at the corresponding occurrence of $\delta_\kappa$, and a literal $m$
-of a $Q$-instance has $\ell[\theta_\kappa] \dual m$, so $\ell \dual m$ by
-\compI, Fact~``Complementarity descends from instances'', and it becomes a cross link between complementary
-literals, on the same symbol. The expansion is connected when
-$\varepsilon$ is, because the $\delta_\kappa$ are, and its links are
-disjoint because theirs are and each unlinked occurrence of a copy receives
-at most the one link at its position in $\varepsilon$. Its equations are
-$E(\Expand(\varepsilon)) = E_{\mathrm{in}} \cup F$, where $E_{\mathrm{in}}$
-is the union of the equations of the copies and $F$ consists of the
-equations of the links of $\varepsilon$, read on the literals of $Q + P$.
-The copies have disjoint variables, and the copy at an instance $v$ of
-$r_\kappa$ has the principal unifier $\theta_v$, which is $\theta_\kappa$
-renamed for that copy. So $E_{\mathrm{in}}$ has the principal unifier
-$\theta$ that acts as $\theta_v$ on the variables of the copy at $v$, for
-each $v$: two instances of the same clause get two renamings of
-$\theta_\kappa$. Up to renaming, $F[\theta]$ is $E(\varepsilon)$, which has
-a principal unifier $\theta_\varepsilon$ since $\varepsilon$ is solvable.
-By \compI, Fact~``Staged unification''(2), $\theta\theta_\varepsilon$, which
-applies $\theta$ and then $\theta_\varepsilon$, is a principal unifier of
-the equations of the expansion. Its unlinked occurrences are those of
-$\varepsilon$, and $\theta\theta_\varepsilon$ gives each of them, up to
-renaming, the expression it has in the plain residual of $\varepsilon$.
-
-(2) An isomorphism $\varepsilon \to \varepsilon'$ keeps the index of each
-instance and the positions (\compI, Definition~``Isomorphisms''): it maps each
-instance of $r_\kappa$ to an instance of $r_\kappa$. Extend it by the
-identity of $\delta_\kappa$ on each copy.
-
-(3) Let $\ell$ be an unlinked literal of $\Expand(\varepsilon)$ whose
-symbol lies in $A$. \emph{If $\ell$ lies in a copy of $\delta_\kappa$},
-unlinked at its position $p$ in $\varepsilon$, then $\ell$ is complementary
-to no literal of $P$, since $\delta_\kappa$ is complete relative to the
-expressions of $P$. If $\ell$ were complementary to a literal of $Q$, then
-by \cond{keeps partners} so would be $\ell[\theta_\kappa]$, and the
-unlinked position $p$ of $\varepsilon$ would hold a required literal,
-against the completeness of $\varepsilon$. \emph{If $\ell$ lies in a
-$Q$-instance}, unlinked in $\varepsilon$, then $\ell$ is complementary to no
-literal of $Q$ and to none of $r(P_A)$, since $\varepsilon$ is complete; by
-\cond{finds partners} it is then complementary to no literal of $P$ either.
-So no occurrence of $\Expand(\varepsilon)$ required relative to the
-expressions of $Q + P$ is unlinked, and $\Expand(\varepsilon)$ is complete.
-\end{proof}
-
-The complementarity of the cross links and the solvability of the
-expansion need no condition; its completeness uses \cond{keeps partners} at
-the unlinked occurrences of the copies and \cond{finds partners} at those
-of the $Q$-instances. Lean proves the lemma, items~(1) and~(2) for every
-completion and item~(3) for one set of symbols for both stages
-(\leanref{F36}).
-
-\begin{lemma}[Plain collapse]\label{lem:plain-collapse}
-Assume \cond{separated}, and let $\delta \in \Int_A(Q + P)$.
-\begin{enumerate}
-\item Each block $b$ of $\delta$, as an interaction over $P$, lies in
-  $\Int_A(P)$; let $\kappa(b) \in \pz \Int_A(P)$ be its class.
-\item Choose isomorphisms $\phi_b \colon b \to \delta_{\kappa(b)}$.
-  Replacing each block $b$ by one instance of $r_{\kappa(b)}$, and
-  attaching each cross link at the position $\phi_b(o)$ of $r_{\kappa(b)}$,
-  for the occurrence $o$ of $b$ that it meets, gives an interaction
-  $\Collapse(\delta) \in \Int_A(Q + r(P_A))$, the \emph{collapse} of
-  $\delta$, whose plain residual is a variant of that of $\delta$:
-  $r(\Collapse(\delta)) \var r(\delta)$.
-\item $\Expand(\Collapse(\delta)) \cong \delta$.
-\end{enumerate}
-\end{lemma}
-% status: Lean Staging.admissible_blockOf, Staging.solvable_blockOf,
-% Staging.complete_blockOf_maximal, Staging.Contraction.admissible,
-% Staging.Contraction.solvable, Staging.Contraction.resolvent_variant,
-% Staging.Contraction.complete, Staging.Contraction.iso,
-% Staging.Contraction.nonempty, Staging.exists_class_of_blocks,
-% at main 8438f77d
-
-\begin{proof}
-\emph{Outline.} Cut the direct interaction along its cross links. Each
-block is a class of $P$, because a literal of the block on a cross link has
-a partner in $Q$, hence, by \cond{separated}, none in $P$. Replace each
-block by the plain residual of its class. The cross links survive, because
-a unifier of the whole interaction factors through the principal unifier of
-each block (\compI, Fact~``Staged unification''(1)), and the result is
-complete, because values have no more partners than the literals they come
-from (\compI, Fact~``Complementarity descends from instances'') and never link to each other
-(\compI, Lemma~``Inert survivors'').
-
-(1) The block $b$ is connected by definition, admissible on $A$, and its
-links are disjoint as links of $\delta$. Its equations are among those of
-$\delta$, so a unifier of $\delta$ unifies them, and $b$ is solvable. Let
-$o$ be an unlinked occurrence of $b$ with a literal $\ell$ whose symbol
-lies in $A$. Every link of $\delta$ is on $A$, so every link of $\delta$
-between two $P$-instances at an instance of $b$ belongs to $b$. So either
-$o$ is unlinked in $\delta$, and $\ell$ is not required relative to the
-expressions of $Q + P$, because $\delta$ is complete, or $o$ lies on a
-cross link, and then $\ell$ is complementary to a literal of $Q$, hence by
-\cond{separated} to no literal of $P$. In both cases $\ell$ is
-complementary to no literal of $P$, so $b$ is complete relative to the
-expressions of $P$.
-
-(2) Let $\theta_b$ be the principal unifier of $b$; through $\phi_b$ it is
-$\theta_{\kappa(b)}$ up to renaming. A cross link of $\delta$ between an
-occurrence $o$ of $b$ with literal $\ell$ and an occurrence of a
-$Q$-instance with literal $m$ becomes a link between the position
-$\phi_b(o)$ of $r_{\kappa(b)}$, whose expression is $\ell[\theta_b]$ up to
-renaming, and the same occurrence of the $Q$-instance. A unifier $\sigma$
-of the equations of $\delta$ unifies those of each block $b$, so on the
-variables of $b$ it is $\theta_b$ followed by some substitution
-(\compI, Fact~``Staged unification''(1)); the blocks have disjoint
-variables, so one substitution $\theta'$ serves for all of them, and we let
-it send the variables of the $Q$-instances, which no $\theta_b$ moves,
-where $\sigma$ does. Then $\ell[\theta_b\theta'] = \ell[\sigma]$ and
-$m[\theta'] = m[\sigma]$ have equal arguments, so the arguments of
-$\ell[\theta_b]$ and $m$ have a common instance, and
-$\ell[\theta_b] \dual m$. Thus $\Collapse(\delta)$ is an interaction, and
-its links join complementary literals, on $A$. It is connected because
-$\delta$ and the blocks are, and its links are disjoint because each
-position of $r_{\kappa(b)}$ is one unlinked occurrence of $b$. Write the
-equations of $\delta$ as $E(\delta) = E_{\mathrm{in}} \cup F$, with
-$E_{\mathrm{in}}$ the equations of the blocks and $F$ the equations of the
-links outside the blocks, and let $\theta$ act as $\theta_b$ on the
-variables of each block $b$. Then the equations of $\Collapse(\delta)$ are
-$F[\theta]$ up to renaming, and $\theta'$ unifies them, so
-$\Collapse(\delta)$ is solvable; by \compI, Fact~``Staged unification''(2)
-its plain residual is a variant of that of $\delta$, as in
-Lemma~\ref{lem:expansion}(1). It remains to see that $\Collapse(\delta)$ is
-complete relative to the expressions of $Q + r(P_A)$. Let $m$ be one of its
-unlinked literals, with its symbol in $A$. \emph{If $m$ lies in a
-$Q$-instance}, then $m$ is complementary to no literal of $Q + P$, since
-$\delta$ is complete; if $m$ were complementary to a literal
-$\ell[\theta_\kappa]$ of $r(P_A)$, then $m \dual \ell$ by
-\compI, Fact~``Complementarity descends from instances'', which is impossible. \emph{If $m$ is at a position
-of $r_{\kappa(b)}$}, it is $\ell[\theta_b]$ for the literal $\ell$ of an
-occurrence of $b$ that is unlinked in $\delta$, and $\ell$ is complementary
-to no literal of $Q + P$; so $\ell[\theta_b]$ is complementary to no
-literal of $Q$, by \compI, Fact~``Complementarity descends from instances'' again, and to no literal of
-$r(P_A)$, by \compI, Lemma~``Inert survivors''.
-
-(3) Expanding $\Collapse(\delta)$ puts a copy of $\delta_{\kappa(b)}$ in
-place of each block, and $\phi_b^{-1}$ maps it onto $b$, compatibly with
-the cross links by construction.
-\end{proof}
-
-Only the proof of part~(1) uses \cond{separated}; parts~(2) and~(3) use it
-through the classes $\kappa(b)$ of~(1). The lemma does not claim that
-$\Collapse(\delta)$ is determined by $\delta$ up to isomorphism: it depends
-on the choice of the $\phi_b$, and two choices that differ by an
-automorphism of a block moving its unlinked occurrences can give
-non-isomorphic staged classes. This is where rigidity enters. The collapse
-of programmes with groups (\compI, Section~``Staging'') makes no such
-choice, since there each
-block is itself an object of the residual programme, which keeps its group.
-Lean proves the lemma, items~(2) and~(3) for every completion, and that
-collapses exist (\leanref{F36}).
-
-% ---------------------------------------------------------------------------
-\section{The surjection}\label{sec:principal}
-% ---------------------------------------------------------------------------
-
-\paragraph{Proof of \compI, Theorem~``Expansion is a surjection''.}
-\emph{Outline.} Onto is the collapse read backwards. For one-to-one, an
-isomorphism between two expansions must map the inserted copies onto each
-other, since they are the blocks; on each copy it is an automorphism of a
-class of $P$, and \cond{rigid} says that such an automorphism does not move
-the occurrences where the rest of the interaction is attached, so it
-descends to an isomorphism of the staged interactions.
-
-By Lemma~\ref{lem:expansion}, $\pz \Expand$ is well defined and keeps plain
-residuals up to variants. By Lemma~\ref{lem:plain-collapse}, every direct
-class is the class of $\Expand(\Collapse(\delta))$ for some $\delta$, so
-$\pz \Expand$ is onto.
-
-Assume \cond{rigid}, and let
-$\phi \colon \Expand(\varepsilon_1) \to \Expand(\varepsilon_2)$ be an
-isomorphism. In $\Expand(\varepsilon_i)$ no link outside the copies joins
-two of their occurrences, since no link of $\varepsilon_i$ joins two
-positions of instances of clauses of $r(P_A)$: by \compI, Lemma~``Inert
-survivors'', \emph{Residuals never link}, or directly, because the
-expressions of $P$ at the two positions would be partners in $P$, hence
-required, and so linked in the classes $\delta_\kappa$, where they are
-unlinked. As each copy is
-connected, the blocks of $\Expand(\varepsilon_i)$ are exactly the copies. As $\phi$ preserves the index of each instance and
-the symbols of links, it maps blocks onto blocks: the copy of
-$\delta_\kappa$ at an instance $v$ of $\varepsilon_1$ onto the copy of some
-$\delta_{\kappa'}$ at an instance $v'$ of $\varepsilon_2$. Then
-$\kappa = \kappa'$, since representatives of distinct classes are not
-isomorphic, and through the two copies $\phi$ restricts to an automorphism
-$\alpha_v$ of $\delta_\kappa$. Since $r_\kappa$ is the clause of the
-instance $v$ of the accepted interaction $\varepsilon_1$, \cond{rigid} says
-that $\alpha_v$ fixes every unlinked occurrence of $\delta_\kappa$. Define
-$\bar\phi \colon \varepsilon_1 \to \varepsilon_2$ as $\phi$ on
-$Q$-instances and on links, and by $v \mapsto v'$ on the other instances. A
-cross link at position $p$ of $v$ is, in $\Expand(\varepsilon_1)$, the link
-at the unlinked occurrence $p$ of the copy at $v$, which $\phi$ maps to the
-link at the occurrence $\alpha_v(p) = p$ of the copy at $v'$, that is, to
-the cross link at position $p$ of $v'$. So $\bar\phi$ is an isomorphism,
-and $\pz \Expand$ is one-to-one.
-
-\paragraph{Proof of \compI, Corollary~``Plain staging under structural maximality''.}
-The surjection $\pz \Expand$ restricts to surjections
-$\St(C) \to \Dir(C)$, since it keeps plain residuals up to variants. So
-$\St(C)$ is nonempty exactly when $\Dir(C)$ is, which gives~(1). A
-surjection $\St(C) \to \Dir(C)$ has a section, chosen with the axiom of
-choice since programmes may be indexed by any set, and this gives~(2);
-Proposition~\ref{prop:split}(1) below gives it from \cond{separated} alone.
-And~(3) is the bijective case.
-
-% ---------------------------------------------------------------------------
 \section{Fibres and the direction of failure}\label{sec:fibres}
 % ---------------------------------------------------------------------------
+
+\compI\ proves the following, with both stages under structural
+maximality on $A$. The \emph{expansion} $\Expand(\varepsilon)$ of an
+interaction $\varepsilon$ over $Q + r(P_A)$ replaces each instance of a
+clause $r_\kappa$ by a copy of $\delta_\kappa$, and attaches each link at a
+position of that instance to the unlinked occurrence of the copy that the
+position comes from (\compI, Definition~``Plain expansion''). If
+$\varepsilon$ is solvable and admissible on $A$, then
+$\Expand(\varepsilon)$ is a solvable interaction over $Q + P$, admissible
+on $A$, with $r(\Expand(\varepsilon)) \var r(\varepsilon)$; isomorphic
+interactions have isomorphic expansions; and under \cond{keeps partners}
+and \cond{finds partners} the expansion of a complete interaction is
+complete, so that $\pz \Expand[\varepsilon] := [\Expand(\varepsilon)]$
+maps the staged classes to the direct classes and keeps plain residuals up
+to variants (\compI, Lemma~``Plain expansion''). A \emph{block} of a direct
+interaction is a connected component of its instances of clauses of $P$
+under its links on $A$. Under \cond{separated}, each block $b$ of a direct
+interaction $\delta$ lies in $\Int_A(P)$, with a class $\kappa(b)$, and a
+choice of isomorphisms $\phi_b \colon b \to \delta_{\kappa(b)}$ gives the
+\emph{collapse} $\Collapse(\delta) \in \Int_A(Q + r(P_A))$, which replaces
+each block $b$ by an instance of $r_{\kappa(b)}$, with
+$r(\Collapse(\delta)) \var r(\delta)$ and
+$\Expand(\Collapse(\delta)) \cong \delta$ (\compI, Lemma~``Plain
+collapse''). In the expansion of a staged interaction the blocks are
+exactly the copies (\compI, proof of Theorem~``Expansion is a
+surjection'').
 
 The proof of \compI, Theorem~``Expansion is a surjection'' splits by hypothesis
 (Table~\ref{tab:hypotheses}), and on counts the split needs rigidity
@@ -541,10 +258,10 @@ Hypotheses & Result & Where \\
 \midrule
 \cond{keeps partners} and \cond{finds partners} & expansion from the staged
   to the direct classes, keeping plain residuals up to variants &
-  Lemma~\ref{lem:expansion} \\
+  \compI, Lemma ``Plain expansion'' \\
 \cond{separated} & collapse, keeping plain residuals up to variants: every
   direct class is the expansion of a staged class &
-  Lemma~\ref{lem:plain-collapse} \\
+  \compI, Lemma ``Plain collapse'' \\
 \cond{separated} & an injection $\Dir(C) \to \St(C)$, so
   $|\Dir(C)| \le |\St(C)|$ & Proposition~\ref{prop:split} \\
 \cond{keeps partners} and \cond{finds partners} & expansion injective at
@@ -602,12 +319,14 @@ staging'', whose plain residual is a variant of $C$.
 % Staging.count_failure_maximal, at main 8438f77d
 
 \begin{proof}
-(1) By Lemma~\ref{lem:plain-collapse}, each direct class $\delta$ has a
-collapse $\Collapse(\delta)$, a staged class with a variant plain residual,
-and $\Expand(\Collapse(\delta)) \cong \delta$. If
+(1) Each direct class $\delta$ has a collapse $\Collapse(\delta)$, a staged
+class with a variant plain residual, and
+$\Expand(\Collapse(\delta)) \cong \delta$ (\compI, Lemma~``Plain
+collapse''). If
 $\Collapse(\delta_1) \cong \Collapse(\delta_2)$, then
 $\delta_1 \cong \delta_2$, since isomorphic interactions have isomorphic
-expansions (Lemma~\ref{lem:expansion}(2), which uses no condition).
+expansions (\compI, Lemma~``Plain expansion''(2), which uses no
+condition).
 (2) A reattachment $\varepsilon^\alpha$ of an accepted $\varepsilon$ is
 accepted, with a variant plain residual. Since $\res(\alpha_v)$ is an
 automorphism of $\res(\delta_\kappa)$ in $\Rc$
@@ -633,7 +352,9 @@ choices $\alpha$. (3) follows from (1) and~(2).
 Lean proves the proposition, item~(3) from the absence of an injection,
 which a strict inequality implies; the injection of item~(1) is a section
 of $\pz \Expand$ chosen through collapses, and can depend on the choice
-when \cond{rigid} fails (\leanref{F39}).
+when \cond{rigid} fails (\leanref{F39}). Item~(1) gives \compI,
+Corollary~``Plain staging under structural maximality''(2) from
+\cond{separated} alone.
 
 \begin{corollary}[Direction of failure]\label{cor:inclusions}
 Let both stages be under structural maximality on $A$, and let
@@ -648,9 +369,9 @@ and of $\St$, up to variants. If $\Res(\Dir) \nsubseteq \Res(\St)$, then
 % at main 8438f77d
 
 \begin{proof}
-By Lemma~\ref{lem:expansion}, \cond{keeps partners} and
+By \compI, Lemma~``Plain expansion'', \cond{keeps partners} and
 \cond{finds partners} give $\Res(\St) \subseteq \Res(\Dir)$; by
-Lemma~\ref{lem:plain-collapse}, \cond{separated} gives
+\compI, Lemma~``Plain collapse'', \cond{separated} gives
 $\Res(\Dir) \subseteq \Res(\St)$.
 \end{proof}
 
@@ -887,7 +608,8 @@ because \cond{finds partners} fails at $m$. For the last claim,
 at fault is not a tree, by \compI, Lemma~``Rigidity'', so $P_A$ has
 infinitely many classes by \compI, Fact~``Covers''; and $\delta_\kappa$ is a
 block of the expansion of a staged class, which is an accepted interaction
-over $Q + P$ by Lemma~\ref{lem:expansion} and is not a tree either, so
+over $Q + P$ by \compI, Lemma~``Plain expansion'', and is not a tree
+either, so
 $(Q + P)_A$ has infinitely many classes too.
 \end{proof}
 
@@ -968,13 +690,13 @@ partner on $A$, and conversely: the analogue of \cond{separated} holds
 automatically. In an interaction in $\Int_{A \cup B}(P)$, the components of
 the links on $A$, an instance with no such link being a component by
 itself, are therefore interactions in $\Int_A(P)$, exactly as in
-Lemma~\ref{lem:plain-collapse}(1), and collapsing them gives an interaction
+\compI, Lemma~``Plain collapse''(1), and collapsing them gives an interaction
 in $\Int_B(r(P_A))$, with a variant plain residual: its unlinked values on
 $B$ come from literals with no partner in $P$, so they have none in
 $r(P_A)$, by \compI, Fact~``Complementarity descends from instances''. Conversely, the expansion of an
 interaction in $\Int_B(r(P_A))$ is a solvable interaction over $P$,
 admissible on $A \cup B$, with a variant plain residual, as in
-Lemma~\ref{lem:expansion}(1); links between two expanded instances are now
+\compI, Lemma~``Plain expansion''(1); links between two expanded instances are now
 allowed, and their literals are complementary by \compI, Fact~``Complementarity descends from instances''.
 Every unlinked occurrence of the expansion is an unlinked occurrence of a
 copy of some $\delta_\kappa$, not required on $A$ since $\delta_\kappa$ is
