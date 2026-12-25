@@ -23,10 +23,10 @@ and both are copied into a tree covering of the matching, which is a tree matchi
   covering is the union over `N`.
 * **Copies along walks** (Lemma A.28, RES-113, `Related.lifts`): if two places are related by `∼`,
   then from every copy of the instance of either, some copy of the instance of the other, at most
-  `W` darts further, holds a copy of it related to the copy of the first, for one `W`, in every
-  tree covering cut deep enough. The printed proof follows a walk; here the walk is replaced by its
-  length, which bounds how deep the copies go, and a symmetric statement, which the rule of
-  symmetry swaps.
+  `W` darts deeper in the covering, holds a copy of it related to the copy of the first, for one
+  `W`, in every tree covering cut deep enough. The printed proof follows a walk; here the end of
+  the lift of the walk is replaced by such a copy: its depth is bounded, but no path to it from
+  the first copy is given. The statement is made symmetric, which the rule of symmetry needs.
 * **Clashes and walks are copied** (`Clash.exists_treeCovering`, `WalkFrom.exists_treeCovering`):
   a clash of a matching gives a clash of a tree covering, and a walk of `n` edges from the cell of
   an argument gives one from the cell of a copy of that argument. So if a matching has a clash,
@@ -423,8 +423,9 @@ variable (P : ι → Clause Symbol) (R : Symbol → Prop) (Γ : TranscendentalSy
   (γ₀ : Nat) (i₀ : ι)
 
 /-- From every copy of the instance of `p` at most `N - W` darts from the root, some copy of the
-instance of `q`, at most `W` darts further, holds a copy of `q` related to the copy of `p`, in the
-tree covering cut at `N` darts. -/
+instance of `q`, at most `W` darts deeper in the covering, holds a copy of `q` related to the copy
+of `p`, in the tree covering cut at `N` darts. The bound is on the depth of that copy; no path
+from the first copy to it is given. -/
 def Lifts (W : Nat) (p q : Place) : Prop :=
   ∀ N w, w ∈ (treeCovering Γ γ₀ i₀ N).addresses → walkEnd γ₀ w = p.occ.inst →
     w.length + W ≤ N → ∃ w', w' ∈ (treeCovering Γ γ₀ i₀ N).addresses ∧
@@ -470,8 +471,9 @@ theorem lifts_dart (hΓ : IsMatching P R Γ) (hγ₀ : γ₀ < Γ.instances.leng
 
 /-- **Copies along walks** (Lemma A.28, RES-113, of Paper IV): two related places have related
 copies in the tree coverings, from every copy of the instance of either, at a bounded number of
-darts. The proof is the printed one, by induction on the derivation of `∼`, with the walk replaced
-by its length and the statement made symmetric. -/
+darts deeper. The proof is the printed one, by induction on the derivation of `∼`, with the end of
+the lift of the walk replaced by a copy at most `W` darts deeper, and the statement made
+symmetric. -/
 theorem Related.lifts (hΓ : IsMatching P R Γ) (hγ₀ : γ₀ < Γ.instances.length) {p q : Place}
     (h : Related P R Γ p q) : ∃ W, Lifts P R Γ γ₀ i₀ W p q ∧ Lifts P R Γ γ₀ i₀ W q p := by
   induction h with

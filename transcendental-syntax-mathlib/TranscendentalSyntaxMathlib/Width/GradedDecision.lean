@@ -11,7 +11,7 @@ and, when it does, whether it satisfies (H), are decided from its clauses.
 
 * **Whether `P` is graded** (`gradedB`, `gradedB_iff`): within each index, any two places of one
   variable among the arguments on `R` have one depth. The places of the variables of a term are
-  listed with their depths (`placeDepths`, `mem_placeDepths`).
+  listed with their depths by `placeList` of `Width/ShiftGradedHypothesis.lean` (`mem_placeList`).
 * **A bound of the heights** (`heightBound`, `heightsAtMost_heightBound`): the largest height of an
   argument on `R`, computed from the clauses.
 * **The decision** (`gradedDecision`, `gradedDecision_eq_none_iff`, `gradedDecision_eq_some_iff`,
@@ -26,7 +26,8 @@ package: `Width/GradedMatchings.lean` (`graded_satisfiesH_iff`, `graded_satisfie
 `graded_ground_unifier_of_solvable`), `Width/Matchings.lean` (`GradedProgramme`,
 `HeightsAtMost`, `SatisfiesH`, `IsTreeMatching`, `height_le_hgt`, `le_foldr_max`),
 `Width/GradedFlows.lean` (`GradedFlows.PlaceAt`), `Width/ShiftGradedHypothesis.lean`
-(`IndexList`), `Width/TreeCoverings.lean` (`satisfiesHeight_iff_treeMatchings`) and
+(`IndexList`, `placeList`, `mem_placeList`), `Width/TreeCoverings.lean`
+(`satisfiesHeight_iff_treeMatchings`) and
 `Width/TreeSummaries.lean` (`summaryCheck`, `summaryCheck_iff`).
 -/
 
@@ -37,26 +38,6 @@ open TranscendentalSyntax ProtectedFork
 
 universe u v
 variable {ι : Type u} {Symbol : Type v}
-
-/-! ## Places and their depths -/
-
-/-- The places of the variables of a term, each as the pair of its variable and its depth, when the
-term sits at the depth `d`. -/
-def placeDepths : Nat → Term Symbol → List (Nat × Nat)
-  | d, .var y => [(y, d)]
-  | _, .symbol _ => []
-  | d, .pair a b => placeDepths (d + 1) a ++ placeDepths (d + 1) b
-
-theorem mem_placeDepths {x i : Nat} :
-    ∀ {d : Nat} {t : Term Symbol}, (x, i) ∈ placeDepths d t ↔ GradedFlows.PlaceAt x i d t
-  | d, .var y => by
-    simp only [placeDepths, List.mem_singleton, Prod.mk.injEq, GradedFlows.PlaceAt]
-    exact ⟨fun ⟨h₁, h₂⟩ => ⟨h₁.symm, h₂.symm⟩, fun ⟨h₁, h₂⟩ => ⟨h₁.symm, h₂.symm⟩⟩
-  | _, .symbol _ => by simp [placeDepths, GradedFlows.PlaceAt]
-  | d, .pair a b => by
-    change (x, i) ∈ placeDepths (d + 1) a ++ placeDepths (d + 1) b ↔
-      GradedFlows.PlaceAt x i (d + 1) a ∨ GradedFlows.PlaceAt x i (d + 1) b
-    rw [List.mem_append, mem_placeDepths, mem_placeDepths]
 
 /-! ## Row 14 from the clauses -/
 
@@ -72,6 +53,8 @@ def argumentsOnR (j : ι) : List (Term Symbol) :=
     | .term _ => none
 
 variable {P R} in
+/-- The arguments on `R` of the clause of `j` are the arguments of its literals whose symbols are
+in `R`. -/
 theorem mem_argumentsOnR {j : ι} {t : Term Symbol} :
     t ∈ argumentsOnR P R j ↔ ∃ a, Item.literal a ∈ P j ∧ R a.symbol ∧ a.arg = t := by
   simp only [argumentsOnR, List.mem_filterMap]
@@ -93,7 +76,7 @@ variable (idx : List ι)
 any two places of one variable among the arguments on `R` have one depth. -/
 def gradedB : Bool :=
   idx.all fun j => (argumentsOnR P R j).all fun s => (argumentsOnR P R j).all fun t =>
-    (placeDepths 0 s).all fun p => (placeDepths 0 t).all fun q => decide (p.1 = q.1 → p.2 = q.2)
+    (placeList 0 s).all fun p => (placeList 0 t).all fun q => decide (p.1 = q.1 → p.2 = q.2)
 
 /-- **A bound of the heights** of the arguments on `R`, computed from the clauses of the indices
 in `idx`: the largest of their heights. -/
@@ -109,15 +92,15 @@ theorem gradedB_iff (hidx : ∀ j, j ∈ idx) : gradedB P R idx = true ↔ Grade
   constructor
   · intro h i a b ha hRa hb hRb x d e hd he
     exact h i (hidx i) a.arg (mem_argumentsOnR.mpr ⟨a, ha, hRa, rfl⟩) b.arg
-      (mem_argumentsOnR.mpr ⟨b, hb, hRb, rfl⟩) (x, d) (mem_placeDepths.mpr hd) (x, e)
-      (mem_placeDepths.mpr he) rfl
+      (mem_argumentsOnR.mpr ⟨b, hb, hRb, rfl⟩) (x, d) (mem_placeList.mpr hd) (x, e)
+      (mem_placeList.mpr he) rfl
   · intro h j _ s hs t ht p hp q hq hpq
     obtain ⟨a, ha, hRa, rfl⟩ := mem_argumentsOnR.mp hs
     obtain ⟨b, hb, hRb, rfl⟩ := mem_argumentsOnR.mp ht
     have hq' : GradedFlows.PlaceAt p.1 q.2 0 b.arg := by
       rw [hpq]
-      exact mem_placeDepths.mp hq
-    exact h j a b ha hRa hb hRb p.1 p.2 q.2 (mem_placeDepths.mp hp) hq'
+      exact mem_placeList.mp hq
+    exact h j a b ha hRa hb hRb p.1 p.2 q.2 (mem_placeList.mp hp) hq'
 
 /-- The computed bound bounds the heights of the arguments on `R`, when `idx` lists every
 index. -/

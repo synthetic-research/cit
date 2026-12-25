@@ -7,13 +7,14 @@ The two operations on trees behind the summaries of the proof of Proposition 7.5
 Paper IV (Resources), Section 7.2 ("Small witnesses") and Appendix A.6, where the summary of a tree
 is computed from the summaries of its parts.
 
-* **Cutting at a child of the root** (`AddressTree.remove`, `AddressTree.sub`): the addresses of a
-  tree that do not lie below the child `[y]` of its root, and the subtree below `[y]`, with `[y]` as
-  its root. When the tree is well formed and its links join partners, so are both parts
-  (`AddressTree.WellFormed.remove`, `AddressTree.WellFormed.sub`, `AddressTree.Partners.remove`,
-  `AddressTree.Partners.sub`), and both have fewer addresses (`AddressTree.length_remove_lt`,
-  `AddressTree.length_sub_lt`). Families within a height of the two parts that solve the equation
-  of the link of `[y]` glue into a family of the tree (`AddressTree.FamilyWithin.glue`).
+* **Cutting at a child of the root** (`AddressTree.remove`, `AddressTree.subtree`): the addresses
+  of a tree that do not lie below the child `[y]` of its root, and the subtree below `[y]`, with
+  `[y]` as its root. When the tree is well formed and its links join partners, so are both parts
+  (`AddressTree.WellFormed.remove`, `AddressTree.WellFormed.subtree`,
+  `AddressTree.Partners.remove`, `AddressTree.Partners.subtree`), and both have fewer addresses
+  (`AddressTree.length_remove_lt`, `AddressTree.length_subtree_lt`). Families within a height of
+  the two parts that solve the equation of the link of `[y]` glue into a family of the tree
+  (`AddressTree.FamilyWithin.glue`).
 * **Step trees and attaching** (`AddressTree.IsStepTree`, `AddressTree.attach`): in a step tree,
   each step is the position, in the parent, of the link of the child it leads to. Attaching a step
   tree `T'` to the root of a step tree `T`, by a link from the position `r` of the root of `T` to
@@ -66,11 +67,11 @@ theorem WellFormed.exists_singleton (hT : T.WellFormed) {a : List α} (ha : a �
   | some y => exact ⟨y, hT.singleton_mem ha h⟩
 
 omit [DecidableEq α] in
-theorem getLast?_ne_of_cons {x y : α} {t : List α} (h : (x :: t).getLast? ≠ some y) :
+private theorem getLast?_ne_of_cons {x y : α} {t : List α} (h : (x :: t).getLast? ≠ some y) :
     t.getLast? ≠ some y := fun h' => h (by rw [List.getLast?_cons, h']; rfl)
 
 omit [DecidableEq α] in
-theorem append_singleton_ne {a : List α} {y : α} (h : a ≠ []) : a ++ [y] ≠ [y] := by
+private theorem append_singleton_ne {a : List α} {y : α} (h : a ≠ []) : a ++ [y] ≠ [y] := by
   cases a with
   | nil => exact absurd rfl h
   | cons x t => simp
@@ -101,16 +102,16 @@ theorem length_remove_lt {y : α} (hy : [y] ∈ T.addresses) :
 
 /-- **The subtree below the child `[y]` of the root**, with `[y]` as its root: its address `a` is
 the address `a ++ [y]` of the tree. -/
-def sub (T : AddressTree ι α) (y : α) : AddressTree ι α where
+def subtree (T : AddressTree ι α) (y : α) : AddressTree ι α where
   addresses := [] :: (((T.addresses.filter fun a => a.getLast? = some y).filter
     fun a => a ≠ [y]).map List.dropLast)
   label a := T.label (a ++ [y])
   down a := T.down (a ++ [y])
   up a := T.up (a ++ [y])
 
-theorem mem_sub {y : α} {a : List α} :
-    a ∈ (T.sub y).addresses ↔ a = [] ∨ a ≠ [] ∧ a ++ [y] ∈ T.addresses := by
-  simp only [sub, List.mem_cons, List.mem_map, List.mem_filter, decide_eq_true_eq]
+theorem mem_subtree {y : α} {a : List α} :
+    a ∈ (T.subtree y).addresses ↔ a = [] ∨ a ≠ [] ∧ a ++ [y] ∈ T.addresses := by
+  simp only [subtree, List.mem_cons, List.mem_map, List.mem_filter, decide_eq_true_eq]
   constructor
   · rintro (rfl | ⟨b, ⟨⟨hb, hl⟩, hne⟩, rfl⟩)
     · exact Or.inl rfl
@@ -122,7 +123,7 @@ theorem mem_sub {y : α} {a : List α} :
     · exact Or.inr ⟨a ++ [y], ⟨⟨ha, List.getLast?_concat⟩, append_singleton_ne hne⟩,
         List.dropLast_concat⟩
 
-theorem WellFormed.sub (hT : T.WellFormed) (y : α) : (T.sub y).WellFormed where
+theorem WellFormed.subtree (hT : T.WellFormed) (y : α) : (T.subtree y).WellFormed where
   nodup := by
     refine List.nodup_cons.mpr ⟨fun h => ?_, ?_⟩
     · obtain ⟨b, hb, e⟩ := List.mem_map.mp h
@@ -139,31 +140,31 @@ theorem WellFormed.sub (hT : T.WellFormed) (y : α) : (T.sub y).WellFormed where
       rw [e]
   head := rfl
   tail {x t} h := by
-    obtain ⟨-, hw⟩ := (mem_sub.mp h).resolve_left (List.cons_ne_nil x t)
+    obtain ⟨-, hw⟩ := (mem_subtree.mp h).resolve_left (List.cons_ne_nil x t)
     have ht : t ++ [y] ∈ T.addresses := hT.tail (x := x) hw
     by_cases h0 : t = []
-    · exact mem_sub.mpr (Or.inl h0)
-    · exact mem_sub.mpr (Or.inr ⟨h0, ht⟩)
+    · exact mem_subtree.mpr (Or.inl h0)
+    · exact mem_subtree.mpr (Or.inr ⟨h0, ht⟩)
   siblings {x x' t} h h' e := by
-    obtain ⟨-, hw⟩ := (mem_sub.mp h).resolve_left (List.cons_ne_nil x t)
-    obtain ⟨-, hw'⟩ := (mem_sub.mp h').resolve_left (List.cons_ne_nil x' t)
+    obtain ⟨-, hw⟩ := (mem_subtree.mp h).resolve_left (List.cons_ne_nil x t)
+    obtain ⟨-, hw'⟩ := (mem_subtree.mp h').resolve_left (List.cons_ne_nil x' t)
     exact hT.siblings (t := t ++ [y]) hw hw' e
   apart {x z t} h := by
-    obtain ⟨-, hw⟩ := (mem_sub.mp h).resolve_left (List.cons_ne_nil x (z :: t))
+    obtain ⟨-, hw⟩ := (mem_subtree.mp h).resolve_left (List.cons_ne_nil x (z :: t))
     exact hT.apart (t := t ++ [y]) hw
 
-theorem Partners.sub {P : ι → Clause Symbol} {R : Symbol → Prop} (hp : T.Partners P R)
-    (y : α) : (T.sub y).Partners P R := fun {x t} h =>
-  hp (t := t ++ [y]) ((mem_sub.mp h).resolve_left (List.cons_ne_nil x t)).2
+theorem Partners.subtree {P : ι → Clause Symbol} {R : Symbol → Prop} (hp : T.Partners P R)
+    (y : α) : (T.subtree y).Partners P R := fun {x t} h =>
+  hp (t := t ++ [y]) ((mem_subtree.mp h).resolve_left (List.cons_ne_nil x t)).2
 
-theorem length_sub_lt (hT : T.WellFormed) {y : α} (hy : [y] ∈ T.addresses) :
-    (T.sub y).addresses.length < T.addresses.length := by
+theorem length_subtree_lt (hT : T.WellFormed) {y : α} (hy : [y] ∈ T.addresses) :
+    (T.subtree y).addresses.length < T.addresses.length := by
   have h₁ : ((T.addresses.filter fun a => a.getLast? = some y).filter fun a => a ≠ [y]).length
       < (T.addresses.filter fun a => a.getLast? = some y).length :=
     List.length_filter_lt_length_iff_exists.mpr ⟨[y], by simp [hy], by simp⟩
   have h₂ : (T.addresses.filter fun a => a.getLast? = some y).length < T.addresses.length :=
     List.length_filter_lt_length_iff_exists.mpr ⟨[], hT.root_mem, by simp⟩
-  simp only [sub, List.length_cons, List.length_map]
+  simp only [subtree, List.length_cons, List.length_map]
   omega
 
 /-- The family glued from a family `F₀` of the tree without the addresses below `[y]` and a family
@@ -191,7 +192,7 @@ theorem glueFamily_singleton {y : α} {F₀ F₁ : List α → Nat → Term Symb
 the link of `[y]`. -/
 theorem FamilyWithin.glue {P : ι → Clause Symbol} {R : Symbol → Prop} {d : Nat} {y : α}
     {F₀ F₁ : List α → Nat → Term Symbol} (h₀ : FamilyWithin P R (T.remove y) d F₀)
-    (h₁ : FamilyWithin P R (T.sub y) d F₁)
+    (h₁ : FamilyWithin P R (T.subtree y) d F₁)
     (hl : ∀ {b b' : Literal Symbol}, literalAt P (T.label []) (T.down [y]) = some b →
       literalAt P (T.label [y]) (T.up [y]) = some b' →
         b.arg.subst (F₀ []) = b'.arg.subst (F₁ [])) :
@@ -215,8 +216,8 @@ theorem FamilyWithin.glue {P : ι → Clause Symbol} {R : Symbol → Prop} {d : 
       | cons w ys =>
         have e : x = w ∧ t = ys ++ [y] := by simpa using hys
         obtain ⟨-, rfl⟩ := e
-        have hm : x :: ys ∈ (T.sub y).addresses :=
-          mem_sub.mpr (Or.inr ⟨List.cons_ne_nil x ys, hw⟩)
+        have hm : x :: ys ∈ (T.subtree y).addresses :=
+          mem_subtree.mpr (Or.inr ⟨List.cons_ne_nil x ys, hw⟩)
         rw [show x :: (ys ++ [y]) = (x :: ys) ++ [y] from rfl, glueFamily_append,
           glueFamily_append]
         exact h₁.links hm hb hb'
@@ -227,10 +228,10 @@ theorem FamilyWithin.glue {P : ι → Clause Symbol} {R : Symbol → Prop} {d : 
     by_cases h : a.getLast? = some y
     · obtain ⟨ys, rfl⟩ := List.getLast?_eq_some_iff.mp h
       rw [glueFamily_append]
-      have hm : ys ∈ (T.sub y).addresses := by
+      have hm : ys ∈ (T.subtree y).addresses := by
         by_cases h0 : ys = []
-        · exact mem_sub.mpr (Or.inl h0)
-        · exact mem_sub.mpr (Or.inr ⟨h0, ha⟩)
+        · exact mem_subtree.mpr (Or.inl h0)
+        · exact mem_subtree.mpr (Or.inr ⟨h0, ha⟩)
       exact h₁.heights hm hb hR
     · rw [glueFamily_of_ne h]
       exact h₀.heights (mem_remove.mpr ⟨ha, h⟩) hb hR

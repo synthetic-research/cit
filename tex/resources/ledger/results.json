@@ -4697,7 +4697,7 @@
     {
      "name": "Contraction.Matchings.Clash.exists_treeMatching",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TreeCoverings.lean",
-     "line": 552
+     "line": 554
     }
    ],
    "proofs": [
@@ -4742,17 +4742,17 @@
     {
      "name": "Contraction.Matchings.satisfiesHeight_iff_treeMatchings",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TreeCoverings.lean",
-     "line": 609
+     "line": 611
     },
     {
      "name": "Contraction.Matchings.summaryCheck_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TreeSummaries.lean",
-     "line": 584
+     "line": 577
     },
     {
      "name": "Contraction.Matchings.decideSatisfiesHeight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TreeSummaries.lean",
-     "line": 606
+     "line": 599
     }
    ],
    "proofs": [
@@ -4991,22 +4991,22 @@
    "section": "7.7",
    "section_title": "The decidable fragments",
    "status_class": "partly Lean",
-   "status": "partly Lean: in row 14, (H) exactly when H_h, Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a decision, from the clauses, of whether P lies in row 14 and, if it does, whether it satisfies (H), Contraction.Matchings.gradedDecisionOn_eq_some_iff and Contraction.Matchings.gradedDecisionOn_eq_none_iff at main cc816b72; in row 15, (H) exactly when H_d for d = h + c nu, Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main b1f9737b, and, with no position on R, in particular for R empty, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150, and a decision, from the clauses, of whether P lies in row 15 and, if it does, whether it satisfies (H), Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand: the other rows, their costs, and the decisions of whether P lies in the other rows or is stable after k rounds; computed, Appendix \\ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py",
+   "status": "partly Lean: in row 14, (H) exactly when H_h, Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 14 and, if it does, whether it satisfies (H), Contraction.Matchings.gradedDecisionOn_eq_some_iff and Contraction.Matchings.gradedDecisionOn_eq_none_iff at main cc816b72; in row 15, (H) exactly when H_d for d = h + c nu, Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound at main b1f9737b, and, with no position on R, in particular for R empty, Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main 25dba150, and a decision, from the clauses and a list of the indices of P, of whether P lies in row 15 and, if it does, whether it satisfies (H), Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand: the other rows, their costs, and the decisions of whether P lies in the other rows or is stable after k rounds; computed, Appendix \\ref{app:checks}: check_flat_H.py, check_unary_H.py, check_multi_unary_H.py, check_flat_branching_H.py, check_linear_address_H.py, check_H_tree_monoid.py, check_H_onevar.py, check_H_multitrack.py, check_H_decomposition.py, check_H_balanced_transport.py, check_H_copy_transport.py",
    "lean": [
     {
      "name": "Contraction.Matchings.graded_satisfiesH_iff_hgt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedMatchings.lean",
-     "line": 151
+     "line": 153
     },
     {
      "name": "Contraction.Matchings.gradedDecisionOn_eq_some_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedDecision.lean",
-     "line": 235
+     "line": 218
     },
     {
      "name": "Contraction.Matchings.gradedDecisionOn_eq_none_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedDecision.lean",
-     "line": 228
+     "line": 211
     },
     {
      "name": "Contraction.Matchings.OneSymbol.shiftGraded_satisfiesH_iff_bound",
@@ -5230,7 +5230,7 @@
     {
      "name": "Contraction.Matchings.graded_satisfiesH_iff_treeMatchings",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/GradedDecision.lean",
-     "line": 146
+     "line": 129
     }
    ],
    "proofs": [
@@ -5427,12 +5427,12 @@
     {
      "name": "Contraction.Matchings.OneSymbol.satisfiesH_iff_routes",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RouteFlows.lean",
-     "line": 454
+     "line": 464
     },
     {
      "name": "Contraction.Matchings.OneSymbol.satisfiesH_iff_words",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RouteFlows.lean",
-     "line": 497
+     "line": 507
     }
    ],
    "proofs": [
@@ -9677,12 +9677,12 @@
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:fragments}",
    "status_class": "partly Lean",
-   "status": "partly Lean: for tree coverings, cut at a finite depth, with the walk replaced by a bound on its length, Contraction.Matchings.Related.lifts at main cc816b72; by hand: the walk itself, the other coverings, and every matching of the covering that contains the lift",
+   "status": "partly Lean: for tree coverings, cut at a finite depth, with the end of the lift of the walk replaced by a copy at most W darts deeper in the covering, Contraction.Matchings.Related.lifts at main cc816b72; by hand: the walk itself, the other coverings, and every matching of the covering that contains the lift",
    "lean": [
     {
      "name": "Contraction.Matchings.Related.lifts",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TreeCoverings.lean",
-     "line": 475
+     "line": 477
     }
    ],
    "proofs": [
