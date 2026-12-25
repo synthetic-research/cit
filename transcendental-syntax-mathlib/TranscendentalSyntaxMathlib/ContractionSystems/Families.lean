@@ -1,5 +1,6 @@
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Data.Fintype.BigOperators
+import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
 import TranscendentalSyntaxMathlib.ContractionSystems.MarkedMatchings
 import TranscendentalSyntaxMathlib.ContractionSystems.ProductsOfFamilies
 
@@ -13,8 +14,9 @@ finite hom-sets, and the maps that a map over `R_k` induces on them (Lemma 4.11(
 `staging:lem:maps`, STR-054).
 
 * `typ_prod`: the types of a product are those of its factors.
-* `Family X`: a family `(x_v)_{v ∈ V}` of objects of `X` indexed by a finite type `V`;
-  `Family.Hom`: a bijection `φ : V → V'` with morphisms `g_v : x_v → x'_{φ v}`, composed as in
+* `Family X`: the shared core's `IndexedFamily` on the objects of `X`, with its groupoid: a family
+  `(x_v)_{v ∈ V}` indexed by a finite type `V` (`Index`, `member`); a morphism is a bijection
+  `φ : V → V'` with morphisms `g_v : x_v → x'_{φ v}` (`perm`, `map`), composed as in
   Definition 3.11.
 * `fam X`: `Fam(X)` over `R_k` by the product: the family has the positions `(v, r)`,
   `r ∈ S_{x_v}`, and the configuration `∏_v C_{x_v}` (`prod`); `(φ, g)` has the bijection
@@ -32,7 +34,9 @@ finite hom-sets, and the maps that a map over `R_k` induces on them (Lemma 4.11(
   `(G, a)` does (`famMap_keeps`, `intMap_keeps`).
 
 The index sets of families are types in the universe of positions, so the objects of `Fam(X)`
-lie one universe up.
+lie one universe up. The families and their groupoid are those of
+`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`, with the index universe that of the
+positions.
 -/
 
 open CategoryTheory
@@ -75,50 +79,30 @@ end Products
 
 variable (X : GroupoidOver.{u, v, w, w', x, x'} K)
 
-/-- **A family `(x_v)_{v ∈ V}` of objects of `X`**, indexed by a finite type. -/
-structure Family where
-  /-- The index set. -/
-  V : Type u
-  [fintype : Fintype V]
-  /-- The objects. -/
-  x : V → X.Obj
-
-attribute [instance] Family.fintype
+/-- **A family `(x_v)_{v ∈ V}` of objects of `X`**, indexed by a finite type in the universe of
+positions: the shared core's `IndexedFamily` on the objects of `X`, with its groupoid `Fam(X)`
+(Paper I, Definition 4.10(2)), whose morphisms `(φ, g)` are a bijection `φ` of the indices
+(`perm`) with morphisms `g_v : x_v → x'_{φ v}` (`map`). -/
+abbrev Family := IndexedFamily.{x, u} X.Obj
 
 variable {X}
+
+attribute [local simp] IndexedFamily.id_perm IndexedFamily.id_map IndexedFamily.comp_perm
+  IndexedFamily.comp_map
 
 namespace Family
 
 /-- The positions of a family, `(v, r)` with `r ∈ S_{x_v}`. -/
-abbrev Pos (F : Family X) : Type u := Σ v, (X.p.obj (F.x v)).S
+abbrev Pos (F : Family X) : Type u := Σ v, (X.p.obj (F.member v)).S
 
 /-- The configuration of a family, `∏_v C_{x_v}`. -/
 noncomputable abbrev conf (F : Family X) : Conf F.Pos :=
-  K.prod (fun v => (X.p.obj (F.x v)).S) fun v => (X.p.obj (F.x v)).C
-
-/-- A morphism of families `(φ, g)`: a bijection of the indices with morphisms
-`g_v : x_v → x'_{φ v}`. -/
-structure Hom (F F' : Family X) where
-  /-- The bijection of the indices. -/
-  φ : F.V ≃ F'.V
-  /-- The morphisms. -/
-  g : ∀ v, F.x v ⟶ F'.x (φ v)
-
-/-- Morphisms of families are equal when their bijections are and their morphisms agree up to
-the identity of equal indices. -/
-theorem Hom.ext' {F F' : Family X} {f f' : Hom F F'} (hφ : f.φ = f'.φ)
-    (hg : ∀ v, f.g v ≫ eqToHom (by rw [hφ]) = f'.g v) : f = f' := by
-  obtain ⟨φ, g⟩ := f
-  obtain ⟨φ', g'⟩ := f'
-  cases hφ
-  have : g = g' := funext fun v => by simpa using hg v
-  cases this
-  rfl
+  K.prod (fun v => (X.p.obj (F.member v)).S) fun v => (X.p.obj (F.member v)).C
 
 /-- Morphisms of families are equal when their bijections are and their morphisms are
 heterogeneously equal. -/
-theorem Hom.hext {F F' : Family X} {f f' : Hom F F'} (hφ : f.φ = f'.φ)
-    (hg : ∀ v, HEq (f.g v) (f'.g v)) : f = f' := by
+theorem Hom.hext {F F' : Family X} {f f' : F ⟶ F'} (hφ : f.perm = f'.perm)
+    (hg : ∀ v, HEq (f.map v) (f'.map v)) : f = f' := by
   obtain ⟨φ, g⟩ := f
   obtain ⟨φ', g'⟩ := f'
   cases hφ
@@ -126,64 +110,23 @@ theorem Hom.hext {F F' : Family X} {f f' : Hom F F'} (hφ : f.φ = f'.φ)
   cases this
   rfl
 
-/-- The inverse of `g_{φ⁻¹ v'}`, from `x'_{v'}` to `x_{φ⁻¹ v'}`. -/
-def Hom.invG {F F' : Family X} (f : Hom F F') (v' : F'.V) : F'.x v' ⟶ F.x (f.φ.symm v') :=
-  eqToHom (by rw [f.φ.apply_symm_apply]) ≫ Groupoid.inv (f.g (f.φ.symm v'))
-
-private theorem inv_comp_aux {Y : Type*} [Groupoid Y] {a b c : Y} (h₁ : a = b) (g : c ⟶ b)
-    (h₂ : b = a) : ((eqToHom h₁ ≫ Groupoid.inv g) ≫ g) ≫ eqToHom h₂ = 𝟙 a := by
-  subst h₁
-  simp
-
-private theorem comp_inv_aux {ι κ Y : Type*} [Groupoid Y] (x : ι → Y) (y : κ → Y) (φ : ι → κ)
-    (g : ∀ v, x v ⟶ y (φ v)) (v w : ι) (hw : w = v) (h₁ : y (φ v) = y (φ w)) (h₂ : x w = x v) :
-    (g v ≫ eqToHom h₁ ≫ Groupoid.inv (g w)) ≫ eqToHom h₂ = 𝟙 (x v) := by
-  subst hw
-  simp
-
-/-- **The groupoid of families** `Fam(X)` (Paper I, Definition 4.10(2)). -/
-instance instGroupoid : Groupoid (Family X) where
-  Hom := Hom
-  id F := ⟨Equiv.refl _, fun v => 𝟙 _⟩
-  comp f g := ⟨f.φ.trans g.φ, fun v => f.g v ≫ g.g (f.φ v)⟩
-  id_comp f := Hom.ext' rfl fun v => by simp
-  comp_id f := Hom.ext' rfl fun v => by simp
-  assoc f g h := Hom.ext' rfl fun v => by simp
-  inv f := ⟨f.φ.symm, f.invG⟩
-  inv_comp f := Hom.ext' (Equiv.symm_trans_self f.φ) fun _ => inv_comp_aux _ _ _
-  comp_inv {F _} f := Hom.ext' (Equiv.self_trans_symm f.φ) fun v =>
-    comp_inv_aux F.x _ f.φ f.g v _ (f.φ.symm_apply_apply v) _ _
-
-@[simp]
-theorem id_φ (F : Family X) : (𝟙 F : F ⟶ F).φ = Equiv.refl _ := rfl
-
-@[simp]
-theorem id_g (F : Family X) (v : F.V) : (𝟙 F : F ⟶ F).g v = 𝟙 _ := rfl
-
-@[simp]
-theorem comp_φ {F F' F'' : Family X} (f : F ⟶ F') (g : F' ⟶ F'') :
-    (f ≫ g).φ = f.φ.trans g.φ := rfl
-
-@[simp]
-theorem comp_g {F F' F'' : Family X} (f : F ⟶ F') (g : F' ⟶ F'') (v : F.V) :
-    (f ≫ g).g v = f.g v ≫ g.g (f.φ v) := rfl
-
 /-- The bijection of positions of a morphism of families, `(v, r) ↦ (φ v, p(g_v) r)`. -/
 def posEquiv {F F' : Family X} (f : F ⟶ F') : F.Pos ≃ F'.Pos :=
-  Equiv.sigmaCongr f.φ fun v => (X.p.map (f.g v)).toEquiv
+  Equiv.sigmaCongr f.perm fun v => (X.p.map (f.map v)).toEquiv
 
 @[simp]
 theorem posEquiv_apply {F F' : Family X} (f : F ⟶ F') (r : F.Pos) :
-    posEquiv f r = ⟨f.φ r.1, (X.p.map (f.g r.1)).toEquiv r.2⟩ := rfl
+    posEquiv f r = ⟨f.perm r.1, (X.p.map (f.map r.1)).toEquiv r.2⟩ := rfl
 
 /-- The configuration of a family over `R_k`. -/
 noncomputable abbrev toConfigurations (F : Family X) : K.Configurations := ⟨F.Pos, F.conf⟩
 
 theorem transport_posEquiv {F F' : Family X} (f : F ⟶ F') :
     K.transport (posEquiv f) F.conf = F'.conf :=
-  K.transport_prod (S := fun v => (X.p.obj (F.x v)).S) (S' := fun v' => (X.p.obj (F'.x v')).S)
-    f.φ (fun v => (X.p.map (f.g v)).toEquiv) (fun v => (X.p.obj (F.x v)).C)
-    (fun v' => (X.p.obj (F'.x v')).C) fun v => (X.p.map (f.g v)).transport_eq
+  K.transport_prod (S := fun v => (X.p.obj (F.member v)).S)
+    (S' := fun v' => (X.p.obj (F'.member v')).S) f.perm (fun v => (X.p.map (f.map v)).toEquiv)
+    (fun v => (X.p.obj (F.member v)).C)
+    (fun v' => (X.p.obj (F'.member v')).C) fun v => (X.p.map (f.map v)).transport_eq
 
 /-- **`Fam(X)` lies over `R_k` by the product.** -/
 noncomputable abbrev functor : Family X ⥤ K.Configurations where
@@ -191,27 +134,18 @@ noncomputable abbrev functor : Family X ⥤ K.Configurations where
   map f := ⟨posEquiv f, transport_posEquiv f⟩
   map_id F := ContractionSystem.hom_ext <| Equiv.ext fun r => by
     obtain ⟨v, r⟩ := r
-    show (⟨v, (X.p.map (𝟙 (F.x v))).toEquiv r⟩ : F.Pos) = ⟨v, r⟩
+    show (⟨v, (X.p.map (𝟙 (F.member v))).toEquiv r⟩ : F.Pos) = ⟨v, r⟩
     rw [X.p.map_id]
     rfl
   map_comp {_ _ F''} f g := ContractionSystem.hom_ext <| Equiv.ext fun r => by
     obtain ⟨v, r⟩ := r
-    show (⟨g.φ (f.φ v), (X.p.map (f.g v ≫ g.g (f.φ v))).toEquiv r⟩ : F''.Pos) = _
+    show (⟨g.perm (f.perm v), (X.p.map (f.map v ≫ g.map (f.perm v))).toEquiv r⟩ : F''.Pos) = _
     rw [X.p.map_comp]
     rfl
 
 @[simp]
 theorem functor_map_toEquiv {F F' : Family X} (f : F ⟶ F') :
     (functor.map f).toEquiv = posEquiv f := rfl
-
-instance (F F' : Family X) : Finite (F ⟶ F') :=
-  Finite.of_injective
-    (fun f : Hom F F' => (⟨f.φ, f.g⟩ : Σ φ : F.V ≃ F'.V, ∀ v, F.x v ⟶ F'.x (φ v)))
-    fun f f' h => by
-      obtain ⟨φ, g⟩ := f
-      obtain ⟨φ', g'⟩ := f'
-      cases h
-      rfl
 
 end Family
 
@@ -223,10 +157,10 @@ its positions are those of the family, up to reducible unfolding, which `rw` nee
 noncomputable abbrev fam : GroupoidOver.{u, v, w, w', max (u + 1) x, max u x'} K where
   Obj := Family X
   p := Family.functor
-  weight F := ∏ v, X.weight (F.x v)
-  degree F := ∑ v, X.degree (F.x v)
-  weight_eq _ _ f := Fintype.prod_equiv f.φ _ _ fun v => X.weight_eq (f.g v)
-  degree_eq _ _ f := Fintype.sum_equiv f.φ _ _ fun v => X.degree_eq (f.g v)
+  weight F := ∏ v, X.weight (F.member v)
+  degree F := ∑ v, X.degree (F.member v)
+  weight_eq _ _ f := Fintype.prod_equiv f.perm _ _ fun v => X.weight_eq (f.map v)
+  degree_eq _ _ f := Fintype.sum_equiv f.perm _ _ fun v => X.degree_eq (f.map v)
 
 /-! ## Executions -/
 
@@ -235,7 +169,7 @@ namespace Family
 /-- **The graph of the links** of a set `N` of pairs of positions of a family: two distinct
 instances are adjacent when a pair of `N` joins an occurrence of one to an occurrence of the
 other. -/
-def linkGraph (F : Family X) (N : Finset (Sym2 F.Pos)) : SimpleGraph F.V where
+def linkGraph (F : Family X) (N : Finset (Sym2 F.Pos)) : SimpleGraph F.Index where
   Adj v v' := v ≠ v' ∧ ∃ t ∈ N, ∃ r r', (⟨v, r⟩ : F.Pos) ∈ t ∧ (⟨v', r'⟩ : F.Pos) ∈ t
   symm := ⟨fun _ _ ⟨hne, t, ht, r, r', hr, hr'⟩ => ⟨hne.symm, t, ht, r', r, hr', hr⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
@@ -302,30 +236,30 @@ variable {Y : GroupoidOver.{u, v, w, w', y, y'} K} (F : MapOver X Y)
 
 /-- The family `(G x_v)_v`. -/
 abbrev famMapObj (A : Family X) : Family Y where
-  V := A.V
-  x v := F.G.obj (A.x v)
+  Index := A.Index
+  member v := F.G.obj (A.member v)
 
 /-- The morphism `(φ, (G g_v)_v)` of families. -/
 def famMapHom {A A' : Family X} (f : A ⟶ A') : famMapObj F A ⟶ famMapObj F A' :=
-  (⟨f.φ, fun v => F.G.map (f.g v)⟩ : Family.Hom (famMapObj F A) (famMapObj F A'))
+  (⟨f.perm, fun v => F.G.map (f.map v)⟩ : IndexedFamily.Hom (famMapObj F A) (famMapObj F A'))
 
 /-- The functor of `Fam(G, a)`. -/
 def famMapFunctor : Family X ⥤ Family Y where
   obj := famMapObj F
   map := famMapHom F
-  map_id A := Family.Hom.ext' rfl fun v => by simp [famMapHom]
-  map_comp f g := Family.Hom.ext' rfl fun v => by simp [famMapHom]
+  map_id A := IndexedFamily.Hom.ext' rfl fun v => by simp [famMapHom]
+  map_comp f g := IndexedFamily.Hom.ext' rfl fun v => by simp [famMapHom]
 
 /-- The bijection `(v, r) ↦ (v, a_{x_v}(r))` of positions. -/
 def famPosEquiv (A : Family X) : A.Pos ≃ (famMapObj F A).Pos :=
-  Equiv.sigmaCongrRight fun v => F.pos (A.x v)
+  Equiv.sigmaCongrRight fun v => F.pos (A.member v)
 
 theorem transport_famPosEquiv (A : Family X) :
     K.transport (famPosEquiv F A) A.conf = (famMapObj F A).conf := by
-  have h := K.transport_prod (S := fun v => (X.p.obj (A.x v)).S)
-    (S' := fun v => (Y.p.obj (F.G.obj (A.x v))).S) (Equiv.refl A.V)
-    (fun v => F.pos (A.x v)) (fun v => (X.p.obj (A.x v)).C)
-    (fun v => (Y.p.obj (F.G.obj (A.x v))).C) fun v => (F.a.hom.app (A.x v)).transport_eq
+  have h := K.transport_prod (S := fun v => (X.p.obj (A.member v)).S)
+    (S' := fun v => (Y.p.obj (F.G.obj (A.member v))).S) (Equiv.refl A.Index)
+    (fun v => F.pos (A.member v)) (fun v => (X.p.obj (A.member v)).C)
+    (fun v => (Y.p.obj (F.G.obj (A.member v))).C) fun v => (F.a.hom.app (A.member v)).transport_eq
   refine Eq.trans ?_ h
   refine K.transport_congr (Equiv.ext fun _ => ?_) _
   rfl
@@ -340,27 +274,30 @@ noncomputable def famMap : MapOver (fam X) (fam Y) where
       (famPosEquiv F A) (transport_famPosEquiv F A))
     fun {A A'} f => ContractionSystem.hom_ext <| Equiv.ext fun r => by
       obtain ⟨v, r⟩ := r
-      show (⟨f.φ v, F.pos (A'.x (f.φ v)) ((X.p.map (f.g v)).toEquiv r)⟩ :
-          (famMapObj F A').Pos) = ⟨f.φ v, (Y.p.map (F.G.map (f.g v))).toEquiv (F.pos (A.x v) r)⟩
+      show (⟨f.perm v, F.pos (A'.member (f.perm v)) ((X.p.map (f.map v)).toEquiv r)⟩ :
+          (famMapObj F A').Pos) =
+        ⟨f.perm v, (Y.p.map (F.G.map (f.map v))).toEquiv (F.pos (A.member v) r)⟩
       rw [F.pos_naturality]
 
 /-- The bijections of `Fam(G, a)` send `(v, r)` to `(v, a_{x_v}(r))`. -/
-theorem famMap_pos (A : Family X) (r : A.Pos) : (famMap F).pos A r = ⟨r.1, F.pos (A.x r.1) r.2⟩ :=
+theorem famMap_pos (A : Family X) (r : A.Pos) :
+    (famMap F).pos A r = ⟨r.1, F.pos (A.member r.1) r.2⟩ :=
   rfl
 
 /-- `Fam(G, a)` keeps weights and degrees when `(G, a)` does (Paper I, Lemma 4.11(2)). -/
 theorem famMap_keeps (hF : F.Keeps) : (famMap F).Keeps := fun A =>
-  ⟨Fintype.prod_congr _ _ fun v => (hF (A.x v)).1, Fintype.sum_congr _ _ fun v => (hF (A.x v)).2⟩
+  ⟨Fintype.prod_congr _ _ fun v => (hF (A.member v)).1,
+    Fintype.sum_congr _ _ fun v => (hF (A.member v)).2⟩
 
 variable (h2 : K.Natural) (σ : Selection ℕ Ty)
 
 /-- `E_σ(Fam(G, a))` keeps the links: the bijections `(v, r) ↦ (v, a_{x_v}(r))` keep instances. -/
-theorem adj_markedMapObj_famMap {z : K.Marked σ (fam X)} {v v' : z.y.V}
+theorem adj_markedMapObj_famMap {z : K.Marked σ (fam X)} {v v' : z.y.Index}
     (h : (z.y.linkGraph z.N).Adj v v') :
     ((markedMapObj h2 σ (famMap F) z).y.linkGraph (markedMapObj h2 σ (famMap F) z).N).Adj v v' := by
   obtain ⟨hne, t, ht, r, r', hr, hr'⟩ := h
-  exact ⟨hne, Sym2.map (famPosEquiv F z.y) t, Finset.mem_map_of_mem _ ht, F.pos (z.y.x v) r,
-    F.pos (z.y.x v') r', Sym2.mem_map.2 ⟨⟨v, r⟩, hr, rfl⟩, Sym2.mem_map.2 ⟨⟨v', r'⟩, hr', rfl⟩⟩
+  exact ⟨hne, Sym2.map (famPosEquiv F z.y) t, Finset.mem_map_of_mem _ ht, F.pos (z.y.member v) r,
+    F.pos (z.y.member v') r', Sym2.mem_map.2 ⟨⟨v, r⟩, hr, rfl⟩, Sym2.mem_map.2 ⟨⟨v', r'⟩, hr', rfl⟩⟩
 
 /-- The execution `Int_σ(G, a)(e)`: the image of `e` in `E_σ(Fam(Y))`, connected as `e` is. -/
 noncomputable def intMapObj (e : Execution σ X) : Execution σ Y where
