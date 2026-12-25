@@ -22,14 +22,16 @@ matching part by part with three facts on heights, which hold for any finite sys
 * **Cutting links** (`Principal.exists_cut`): if `κ` is a principal unifier of a system `A` and
   `A ++ L` has a unifier, some unifier `θ` of `A ++ L` gives every term `t` height at most
   `hgt(t[κ])` plus the number of pairs of `L[κ]`. It is `κ` followed by a principal unifier of
-  `L[κ]`, staged unification (Fact 2.16 of Paper I, `Principal.compose_append`). The paper takes
-  tidy principal unifiers of the parts, which leave the variables of the other parts alone; here
-  the parts are glued first and solved by one principal unifier, so no tidy unifier is needed.
+  `L[κ]`, by staged unification (Paper I (Structure), Fact "Staged unification", STR-008;
+  `Principal.compose_append`). The paper takes tidy principal unifiers of the parts, which leave
+  the variables of the other parts alone; here the parts are glued first and solved by one
+  principal unifier, so no tidy unifier is needed.
 
 With them, a substitution that sends the variables of a term to variables keeps its number of
 pairs (`length_pairNodes_subst_of_vars`), and the pairs of a system add up over its equations
 (`length_systemPairs`). A solvable system has a principal unifier, the one that the core's total
-unifier finds (`exists_principal_of_solvable`).
+unifier finds (`exists_principal_of_solvable`); the core's `ResourceClosure.principal_exists`
+says the same, but package Unification reaches only core Terms/Unification.
 
 Uses, from the core: `Term` with `subst`, `subst_var`, `subst_pair`, `subst_comp`, `Absent`;
 `FiniteUnification.Solves`, `Principal`, `FactorsThrough.subst_eq`, `compose`, `transform`,
