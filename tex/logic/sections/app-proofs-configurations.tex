@@ -3793,10 +3793,27 @@ marker, and no other plain term occurs, by~(1). \qed
 \subsubsection{Proof of Lemma~\ref{cfg:lem-decode}}\label{cfg:app-decode}
 % ---------------------------------------------------------------------------
 
+First, no configuration of positive weight of a component of $h$ has a
+plain term owned by some $j_k$. This needs an argument, as substituting
+for a variable can turn a plain term owned by no name into an owned one.
+Suppose that a configuration $E$ of positive weight of $h_{S;T}$ has a
+plain term owned by $j_k$. As $p_S \circ i_S$ and each $p_{T_k} \circ
+i_{T_k}$ are sums of permutations of ports with weights in $(0, \infty)$,
+among them the identity (Subsection~\ref{cfg:generic}), and all weights
+lie in $[0, \infty]$, the series $p_S \circ (i_S \circ E \circ
+\bigotimes_k p_{T_k}) \circ \bigotimes_k i_{T_k}$ contains $E$ with
+positive weight. So $i_S \circ E \circ \bigotimes_k p_{T_k}$ has a
+configuration $F$ of positive weight. The plain terms of $F$ are those of
+$E$ under a unifier, and the terms owned by $j_k$ are closed under
+substitution, so $F$ has a plain term owned by $j_k$. As $h = \sum_{S, T}
+i_S \circ h_{S;T} \circ \bigotimes_k p_{T_k}$ and nothing cancels, $F$ has
+positive weight in $h$, against the hypothesis. The same holds for $h'$.
+
 Fix $S$, expansions of the slots (for a reusable slot, a list of $n_k$
 expansions of $A_{j_k}$), numbers of literals and indices, pairwise
 distinct within each reusable slot. As $s^\sharp = \sum_n J_n \circ
-s^{\otimes n}$, the configurations of $p_S \circ h \circ G$ whose markers
+s^{\otimes n}$, and no plain term of a configuration of $h_{S;T}$ is owned
+by a $j_k$, the configurations of $p_S \circ h \circ G$ whose markers
 owned by the $j_k$ are exactly those of the chosen probes arise only from
 configurations $E$ of the component $h_{S;T}$ composed with these probes,
 in one order at a linear slot and in $n_k!$ orders at a reusable slot,
