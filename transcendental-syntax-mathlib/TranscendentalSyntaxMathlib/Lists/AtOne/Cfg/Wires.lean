@@ -1,0 +1,683 @@
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
+
+/-!
+# Composing with wires at 1
+
+Paper III (Logic) at main 0e8f3800, Section 8, the proof of Theorem 8.3 (LOG-127),
+`app-proofs-configurations.tex`: the fact (E3) for the identity `id_S = e^{w_S}`. Executing a
+series at 1 beside the exponential of wires relabels: the wire `[a^∓(y), b^±(y)]` of the sign `±`
+takes each literal `a^±(t)` to `b^±(t)`, weights kept, infinite ones included.
+
+* **Complete matchings with wires are bijections** (`CfgWires.family`, `CfgWires.matching`,
+  `CfgWires.exists_eq_matching`). Let a list have the literals `a^s(t i)` on `a`, all of the sign
+  `s`, and other items without a literal on `a`, beside wires `[a^{-s}(y_j), b^s(y_j)]` with fresh
+  variables. A pair on `a` joins a literal of the list to a literal of a wire, so a complete
+  matching on `a` is a bijection `β` between the literals and the wires
+  (`CfgWires.matching_injective`). Each is solvable: each equation binds the variable of its own
+  wire (`CfgWires.principal_unifier`); and its contraction is the list with `a` relabelled to `b`
+  (`CfgWires.residual_matching`). So the count is the number of bijections
+  (`CfgWires.expectCount_family`), `k!` for `k` wires and none for other numbers of wires.
+* **One symbol** (`CfgSeries.expect_single_mul_exp_wire`): `E_a[K · e^{[a^{-s}(y), b^s(y)]}] = K`
+  with `a` relabelled to `b`, when the literals of `K` on `a` have the sign `s`: the term with `k`
+  wires is `k!/k!` times `K` relabelled, where the wires are the configuration `W^k`
+  (`CfgWires.ofFamily_wires`).
+* **Several symbols** (`CfgSeries.expect_single_mul_prod_exp_wire`): by (E1) and (E2), one symbol
+  at a time, where the paper takes all symbols at once.
+
+Package declarations used: Paper II's `IsPair`, `IsMatching`, `IsClosed`, `support`,
+`mem_support`, `equations`, `solves_equations_iff`, `residual_eq`, `residualFamily`,
+`solvableMatchings`, `mem_solvableMatchings`, `Configuration.ofFamily_comp_equiv`,
+`Configuration.ofFamily_sum_elim`, `Configuration.mk_map_rename`; `Configuration.relabel`,
+`Configuration.heads_relabel`, `Configuration.relabel_relabel` (from `AtOne.Relabelling`).
+-/
+
+namespace Contraction
+
+open TranscendentalSyntax GroundSemantics
+
+universe u
+
+variable {S : Type u}
+
+/-! ## Families of items -/
+
+theorem Configuration.ofFamily_sum_elim_eq {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (e : ι → Item S) (e' : κ → Item S) :
+    Configuration.ofFamily (Sum.elim e e') =
+      Configuration.ofMultiset (Finset.univ.val.map e + Finset.univ.val.map e') := by
+  rw [Configuration.ofFamily, ← Finset.univ_disjSum_univ, Finset.val_disjSum,
+    Multiset.map_disjSum]
+  rfl
+
+theorem Configuration.relabel_ofMultiset (ρ : S → S) (m : Multiset (Item S)) :
+    (Configuration.ofMultiset m).relabel ρ = Configuration.ofMultiset (m.map (relabelItem ρ)) := by
+  refine Quotient.inductionOn m fun L => ?_
+  show (Configuration.ofMultiset (L : Multiset (Item S))).relabel ρ =
+    Configuration.ofMultiset (((L : Multiset (Item S))).map (relabelItem ρ))
+  rw [Multiset.map_coe, Configuration.ofMultiset_coe, Configuration.ofMultiset_coe,
+    Configuration.relabel_mk]
+  rfl
+
+theorem Configuration.relabel_ofFamily {ι : Type*} [Fintype ι] (ρ : S → S) (e : ι → Item S) :
+    (Configuration.ofFamily e).relabel ρ = Configuration.ofFamily fun i => relabelItem ρ (e i) := by
+  rw [Configuration.ofFamily, Configuration.relabel_ofMultiset, Multiset.map_map]
+  rfl
+
+/-- A finite family of lists of numbers is bounded. -/
+theorem exists_bound {ι : Type*} [Fintype ι] (f : ι → List ℕ) : ∃ V, ∀ i, ∀ x ∈ f i, x < V := by
+  classical
+  refine ⟨(Finset.univ.sup fun i => (f i).toFinset.sup id) + 1, fun i x hx => Nat.lt_succ_of_le ?_⟩
+  exact (Finset.le_sup (f := id) (List.mem_toFinset.2 hx)).trans
+    (Finset.le_sup (f := fun i => (f i).toFinset.sup id) (Finset.mem_univ i))
+
+/-- A literal on `a` whose head is `(s, a)` is `a^s` of its argument. -/
+theorem Item.eq_literal_of_head {x : Item S} {s : Sign} {a : S}
+    (h : Item.head x = some (s, a)) : x = .literal ⟨s, a, Item.arg x⟩ := by
+  cases x with
+  | term t => simp [Item.head] at h
+  | literal l =>
+    simp only [Item.head, Option.some.injEq, Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    rfl
+
+end Contraction
+
+namespace Contraction.AtOne
+
+open TranscendentalSyntax FiniteUnification GroundSemantics
+open scoped ENNReal
+
+universe u
+
+namespace CfgWires
+
+/-! ## Complete matchings with wires -/
+
+section Matchings
+
+variable {S : Type u} {κ μ ν : Type*}
+
+/-- The family of a list with its literals on `a` first, `a^s(t i)`, then its other items `g`,
+beside one wire `[a^{-s}(y), b^s(y)]` for each `j`, with the variable `y = v j`. -/
+def family (s : Sign) (a b : S) (t : κ → Term S) (g : μ → Item S) (v : ν → ℕ) :
+    (κ ⊕ μ) ⊕ (ν ⊕ ν) → Item S :=
+  Sum.elim (Sum.elim (fun i => .literal ⟨s, a, t i⟩) g)
+    (Sum.elim (fun j => .literal ⟨s.flip, a, .var (v j)⟩) fun j => .literal ⟨s, b, .var (v j)⟩)
+
+/-- The pair of the literal `i` on `a` and the literal on `a` of the wire `j`, positive end
+first. -/
+def pair : Sign → κ → ν → ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))
+  | .pos, i, j => (Sum.inl (Sum.inl i), Sum.inr (Sum.inl j))
+  | .neg, i, j => (Sum.inr (Sum.inl j), Sum.inl (Sum.inl i))
+
+theorem pair_inj {s : Sign} {i i' : κ} {j j' : ν} :
+    (pair s i j : ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))) = pair s i' j' ↔ i = i' ∧ j = j' := by
+  cases s with
+  | pos => simp [pair]
+  | neg => simp [pair, and_comm]
+
+variable {s : Sign} {a b : S} {t : κ → Term S} {g : μ → Item S} {v : ν → ℕ}
+
+/-- **The pairs on `a`** join a literal of the list to a literal of a wire. -/
+theorem isPair_family (hab : b ≠ a) (hg : ∀ p, ¬IsLiteralOn {a} (g p))
+    {P : ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))} :
+    IsPair {a} (family s a b t g v) P ↔ ∃ i j, pair s i j = P := by
+  have hg' : ∀ p s', Item.head (g p) ≠ some (s', a) := fun p s' h =>
+    hg p (isLiteralOn_iff_head.2 ⟨s', a, h, rfl⟩)
+  have key : ∀ (z : (κ ⊕ μ) ⊕ (ν ⊕ ν)) (s' : Sign),
+      Item.head (family s a b t g v z) = some (s', a) →
+        (∃ i, z = Sum.inl (Sum.inl i) ∧ s' = s) ∨ ∃ j, z = Sum.inr (Sum.inl j) ∧ s' = s.flip := by
+    intro z s' hz
+    rcases z with ((i | p) | (j | j))
+    · simp only [family, Sum.elim_inl, Item.head, Option.some.injEq, Prod.mk.injEq] at hz
+      exact Or.inl ⟨i, rfl, hz.1.symm⟩
+    · exact absurd hz (hg' p s')
+    · simp only [family, Sum.elim_inr, Sum.elim_inl, Item.head, Option.some.injEq,
+        Prod.mk.injEq] at hz
+      exact Or.inr ⟨j, rfl, hz.1.symm⟩
+    · simp only [family, Sum.elim_inr, Item.head, Option.some.injEq, Prod.mk.injEq] at hz
+      exact absurd hz.2 hab
+  obtain ⟨x, y⟩ := P
+  constructor
+  · rintro ⟨f, hf, h₁, h₂⟩
+    rw [Set.mem_singleton_iff] at hf
+    subst hf
+    rcases key x _ h₁ with ⟨i, rfl, hs⟩ | ⟨j, rfl, hs⟩ <;>
+      rcases key y _ h₂ with ⟨i', rfl, hs'⟩ | ⟨j', rfl, hs'⟩
+    · exact absurd (hs.trans hs'.symm) (by decide)
+    · subst hs
+      exact ⟨i, j', rfl⟩
+    · subst hs'
+      exact ⟨i', j, rfl⟩
+    · exact absurd (hs.trans hs'.symm) (by decide)
+  · rintro ⟨i, j, h⟩
+    cases s with
+    | pos =>
+      simp only [pair, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨a, rfl, rfl, rfl⟩
+    | neg =>
+      simp only [pair, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨a, rfl, rfl, rfl⟩
+
+theorem eq_of_pair_left {A : Set S} {e : (κ ⊕ μ) ⊕ (ν ⊕ ν) → Item S}
+    {M : Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν)))} (hM : IsMatching A e M) {i : κ}
+    {j j' : ν} (h : pair s i j ∈ M) (h' : pair s i j' ∈ M) : j = j' := by
+  cases s with
+  | pos => exact (pair_inj.1 (hM.fst_inj _ h _ h' rfl)).2
+  | neg => exact (pair_inj.1 (hM.snd_inj _ h _ h' rfl)).2
+
+theorem eq_of_pair_right {A : Set S} {e : (κ ⊕ μ) ⊕ (ν ⊕ ν) → Item S}
+    {M : Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν)))} (hM : IsMatching A e M) {i i' : κ}
+    {j : ν} (h : pair s i j ∈ M) (h' : pair s i' j ∈ M) : i = i' := by
+  cases s with
+  | pos => exact (pair_inj.1 (hM.snd_inj _ h _ h' rfl)).1
+  | neg => exact (pair_inj.1 (hM.fst_inj _ h _ h' rfl)).1
+
+/-- The unifier of the matching of `β`: the variable `v j` of the wire `j` gets the argument of
+the literal `β⁻¹ j`, and the other variables stay. -/
+noncomputable def unifier (t : κ → Term S) (v : ν → ℕ) (β : κ ≃ ν) : ℕ → Term S :=
+  Function.extend v (fun j => t (β.symm j)) Term.var
+
+theorem unifier_apply_of_not_mem (β : κ ≃ ν) {x : ℕ} (hx : x ∉ Set.range v) :
+    unifier t v β x = .var x :=
+  Function.extend_apply' _ _ _ fun ⟨j, hj⟩ => hx ⟨j, hj⟩
+
+variable [Fintype κ]
+
+/-- The matching of a bijection `β` from the literals on `a` to the wires: the pairs
+`(i, β i)`. -/
+def matching (s : Sign) (β : κ ≃ ν) : Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))) :=
+  Finset.univ.map ⟨fun i => pair s i (β i), fun _ _ h => (pair_inj.1 h).1⟩
+
+theorem mem_matching {β : κ ≃ ν} {P : ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))} :
+    P ∈ matching s β ↔ ∃ i, pair s i (β i) = P := by
+  simp only [matching, Finset.mem_map, Finset.mem_univ, true_and]
+  rfl
+
+theorem pair_mem_matching (β : κ ≃ ν) (i : κ) :
+    (pair s i (β i) : ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))) ∈ matching s β :=
+  mem_matching.2 ⟨i, rfl⟩
+
+theorem matching_injective :
+    Function.Injective
+      (matching s : (κ ≃ ν) → Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν)))) := by
+  intro β β' h
+  ext i
+  have hi := pair_mem_matching (μ := μ) (s := s) β i
+  rw [h] at hi
+  obtain ⟨i', hi'⟩ := mem_matching.1 hi
+  obtain ⟨rfl, hj⟩ := pair_inj.1 hi'
+  exact hj.symm
+
+theorem isMatching_matching (hab : b ≠ a) (hg : ∀ p, ¬IsLiteralOn {a} (g p)) (β : κ ≃ ν) :
+    IsMatching {a} (family s a b t g v) (matching s β) where
+  isPair P hP := by
+    obtain ⟨i, rfl⟩ := mem_matching.1 hP
+    exact (isPair_family hab hg).2 ⟨i, β i, rfl⟩
+  fst_inj P hP Q hQ h := by
+    obtain ⟨i, rfl⟩ := mem_matching.1 hP
+    obtain ⟨i', rfl⟩ := mem_matching.1 hQ
+    cases s with
+    | pos =>
+      simp only [pair, Sum.inl.injEq] at h
+      rw [h]
+    | neg =>
+      simp only [pair, Sum.inr.injEq, Sum.inl.injEq] at h
+      rw [β.injective h]
+  snd_inj P hP Q hQ h := by
+    obtain ⟨i, rfl⟩ := mem_matching.1 hP
+    obtain ⟨i', rfl⟩ := mem_matching.1 hQ
+    cases s with
+    | pos =>
+      simp only [pair, Sum.inr.injEq, Sum.inl.injEq] at h
+      rw [β.injective h]
+    | neg =>
+      simp only [pair, Sum.inl.injEq] at h
+      rw [h]
+
+/-- **Each complete matching is solvable**: each equation binds the variable of its own wire,
+which does not occur in the list. -/
+theorem principal_unifier (hv : Function.Injective v)
+    (ht : ∀ i, ∀ x ∈ (t i).vars, x ∉ Set.range v) (β : κ ≃ ν) :
+    Principal (equations (family s a b t g v) (matching s β)) (unifier t v β) := by
+  have hfix : ∀ i, (t i).subst (unifier t v β) = t i := fun i =>
+    Contraction.Term.subst_eq_self fun x hx => unifier_apply_of_not_mem β (ht i x hx)
+  have hwire : ∀ j, unifier t v β (v j) = t (β.symm j) := fun j => hv.extend_apply _ _ j
+  refine ⟨solves_equations_iff.2 fun P hP => ?_, fun ρ hρ => ⟨ρ, fun x => ?_⟩⟩
+  · obtain ⟨i, rfl⟩ := mem_matching.1 hP
+    cases s with
+    | pos =>
+      show (t i).subst _ = (Term.var (v (β i))).subst _
+      rw [hfix, Term.subst_var, hwire, Equiv.symm_apply_apply]
+    | neg =>
+      show (Term.var (v (β i))).subst _ = (t i).subst _
+      rw [hfix, Term.subst_var, hwire, Equiv.symm_apply_apply]
+  · by_cases hx : x ∈ Set.range v
+    · obtain ⟨j, rfl⟩ := hx
+      rw [hwire]
+      have h := solves_equations_iff.1 hρ _ (pair_mem_matching β (β.symm j))
+      cases s with
+      | pos =>
+        change (t (β.symm j)).subst ρ = (Term.var (v (β (β.symm j)))).subst ρ at h
+        rw [Term.subst_var, Equiv.apply_symm_apply] at h
+        exact h.symm
+      | neg =>
+        change (Term.var (v (β (β.symm j)))).subst ρ = (t (β.symm j)).subst ρ at h
+        rw [Term.subst_var, Equiv.apply_symm_apply] at h
+        exact h
+    · rw [unifier_apply_of_not_mem β hx, Term.subst_var]
+
+variable [DecidableEq κ] [DecidableEq μ] [DecidableEq ν]
+
+theorem mem_support_matching {β : κ ≃ ν} {x : (κ ⊕ μ) ⊕ (ν ⊕ ν)} :
+    x ∈ support (matching s β) ↔
+      (∃ i, Sum.inl (Sum.inl i) = x) ∨ ∃ j, Sum.inr (Sum.inl j) = x := by
+  rw [mem_support]
+  constructor
+  · rintro ⟨P, hP, h⟩
+    obtain ⟨i, rfl⟩ := mem_matching.1 hP
+    cases s with
+    | pos =>
+      rcases h with h | h
+      · exact Or.inl ⟨i, h⟩
+      · exact Or.inr ⟨β i, h⟩
+    | neg =>
+      rcases h with h | h
+      · exact Or.inr ⟨β i, h⟩
+      · exact Or.inl ⟨i, h⟩
+  · rintro (⟨i, rfl⟩ | ⟨j, rfl⟩)
+    · refine ⟨_, pair_mem_matching β i, ?_⟩
+      cases s with
+      | pos => exact Or.inl rfl
+      | neg => exact Or.inr rfl
+    · refine ⟨_, pair_mem_matching β (β.symm j), ?_⟩
+      cases s with
+      | pos => exact Or.inr (by simp [pair])
+      | neg => exact Or.inl (by simp [pair])
+
+theorem isClosed_matching (hab : b ≠ a) (hg : ∀ p, ¬IsLiteralOn {a} (g p)) (β : κ ≃ ν) :
+    IsClosed {a} (family s a b t g v) (matching s β) := by
+  intro x hx
+  rw [mem_support_matching]
+  rcases x with ((i | p) | (j | j))
+  · exact Or.inl ⟨i, rfl⟩
+  · exact absurd hx (hg p)
+  · exact Or.inr ⟨j, rfl⟩
+  · exact absurd hx hab
+
+/-- **Complete matchings are bijections**: a complete matching on `a` is the matching of a
+bijection from the literals on `a` to the wires. -/
+theorem exists_eq_matching (hab : b ≠ a) (hg : ∀ p, ¬IsLiteralOn {a} (g p))
+    {M : Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν)))}
+    (hM : IsMatching {a} (family s a b t g v) M) (hcl : IsClosed {a} (family s a b t g v) M) :
+    ∃ β : κ ≃ ν, matching s β = M := by
+  have hP : ∀ P ∈ M, ∃ i j, pair s i j = P := fun P h =>
+    (isPair_family hab hg).1 (hM.isPair P h)
+  have hK : ∀ i, ∃ j, pair s i j ∈ M := by
+    intro i
+    obtain ⟨P, hPM, h⟩ := mem_support.1 (hcl (Sum.inl (Sum.inl i)) (by
+      simp [IsLiteralOn, family]))
+    obtain ⟨i', j, rfl⟩ := hP P hPM
+    refine ⟨j, ?_⟩
+    have hi : i' = i := by
+      cases s <;> rcases h with h | h <;>
+        simp only [pair, Sum.inl.injEq, reduceCtorEq] at h <;> exact h
+    rwa [hi] at hPM
+  have hW : ∀ j, ∃ i, pair s i j ∈ M := by
+    intro j
+    obtain ⟨P, hPM, h⟩ := mem_support.1 (hcl (Sum.inr (Sum.inl j)) (by
+      simp [IsLiteralOn, family]))
+    obtain ⟨i, j', rfl⟩ := hP P hPM
+    refine ⟨i, ?_⟩
+    have hj : j' = j := by
+      cases s <;> rcases h with h | h <;>
+        simp only [pair, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq] at h <;> exact h
+    rwa [hj] at hPM
+  choose f hf using hK
+  choose f' hf' using hW
+  refine ⟨⟨f, f', fun i => eq_of_pair_right hM (hf' (f i)) (hf i),
+    fun j => eq_of_pair_left hM (hf (f' j)) (hf' j)⟩, ?_⟩
+  ext P
+  constructor
+  · intro h
+    obtain ⟨i, rfl⟩ := mem_matching.1 h
+    exact hf i
+  · intro h
+    obtain ⟨i, j, rfl⟩ := hP P h
+    rw [eq_of_pair_left hM h (hf i)]
+    exact pair_mem_matching _ i
+
+/-- The positions outside the matching of `β`: the second literals of the wires, read back
+along `β`, and the other items of the list. -/
+def outside (β : κ ≃ ν) : κ ⊕ μ → (κ ⊕ μ) ⊕ (ν ⊕ ν)
+  | .inl i => Sum.inr (Sum.inr (β i))
+  | .inr p => Sum.inl (Sum.inr p)
+
+theorem outside_not_mem (β : κ ≃ ν) (y : κ ⊕ μ) : outside β y ∉ support (matching s β) := by
+  rw [mem_support_matching]
+  rcases y with i | p <;> simp [outside]
+
+/-- **The contraction along a complete matching** is the list with `a` relabelled to `b`. -/
+theorem residual_matching [Fintype μ] [Fintype ν] (hv : Function.Injective v)
+    (ht : ∀ i, ∀ x ∈ (t i).vars, x ∉ Set.range v) (hgv : ∀ p, ∀ x ∈ (g p).vars, x ∉ Set.range v)
+    (β : κ ≃ ν) :
+    residual (family s a b t g v) (matching s β) =
+      Configuration.ofFamily (Sum.elim (fun i => Item.literal ⟨s, b, t i⟩) g) := by
+  rw [residual_eq (principal_unifier hv ht β)]
+  let φ : κ ⊕ μ → {x // x ∉ support (matching s β)} := fun y => ⟨outside β y, outside_not_mem β y⟩
+  have hφ : Function.Bijective φ := by
+    constructor
+    · intro y y' h
+      have h' : outside β y = outside β y' := congrArg Subtype.val h
+      rcases y with i | p <;> rcases y' with i' | p' <;>
+        simp only [outside, Sum.inr.injEq, Sum.inl.injEq, reduceCtorEq] at h'
+      · rw [β.injective h']
+      · rw [h']
+    · rintro ⟨x, hx⟩
+      rw [mem_support_matching] at hx
+      rcases x with ((i | p) | (j | j))
+      · exact absurd (Or.inl ⟨i, rfl⟩) hx
+      · exact ⟨Sum.inr p, rfl⟩
+      · exact absurd (Or.inr ⟨j, rfl⟩) hx
+      · exact ⟨Sum.inl (β.symm j), Subtype.ext (by simp [φ, outside])⟩
+  rw [← Configuration.ofFamily_comp_equiv (Equiv.ofBijective φ hφ)]
+  congr 1
+  funext y
+  rcases y with i | p
+  · show (Item.literal ⟨s, b, .var (v (β i))⟩).subst (unifier t v β) = Item.literal ⟨s, b, t i⟩
+    show Item.literal ⟨s, b, unifier t v β (v (β i))⟩ = Item.literal ⟨s, b, t i⟩
+    rw [unifier, hv.extend_apply, Equiv.symm_apply_apply]
+  · show (g p).subst (unifier t v β) = g p
+    exact Contraction.Item.subst_eq_self fun x hx => unifier_apply_of_not_mem β (hgv p x hx)
+
+/-- The number of bijections between two finite types. -/
+theorem card_equiv_eq (κ ν : Type*) [Fintype κ] [Fintype ν] [DecidableEq κ] [DecidableEq ν] :
+    Fintype.card (κ ≃ ν) =
+      if Fintype.card κ = Fintype.card ν then (Fintype.card κ).factorial else 0 := by
+  split_ifs with h
+  · exact Fintype.card_equiv (Fintype.equivOfCardEq h)
+  · exact Fintype.card_eq_zero_iff.2 ⟨fun e => h (Fintype.card_congr e)⟩
+
+omit [DecidableEq μ] in
+/-- **The count with wires**: the complete solvable matchings on `a` of a list beside wires are
+the bijections between its literals on `a` and the wires, each with the list relabelled to `b`
+as contraction. -/
+theorem expectCount_family [Fintype μ] [Fintype ν] (hab : b ≠ a)
+    (hg : ∀ p, ¬IsLiteralOn {a} (g p)) (hv : Function.Injective v)
+    (ht : ∀ i, ∀ x ∈ (t i).vars, x ∉ Set.range v) (hgv : ∀ p, ∀ x ∈ (g p).vars, x ∉ Set.range v) :
+    expectCount {a} (Configuration.ofFamily (family s a b t g v)) =
+      Fintype.card (κ ≃ ν) •
+        Finsupp.single
+          (Configuration.ofFamily (Sum.elim (fun i => Item.literal ⟨s, b, t i⟩) g)) 1 := by
+  classical
+  rw [expectCount_ofFamily]
+  have hset : ((solvableMatchings {a} (family s a b t g v)).filter fun M =>
+      IsClosed {a} (family s a b t g v) M) = Finset.univ.image (matching s) := by
+    ext M
+    simp only [Finset.mem_filter, mem_solvableMatchings, Finset.mem_image, Finset.mem_univ,
+      true_and]
+    constructor
+    · rintro ⟨⟨hM, -⟩, hcl⟩
+      exact exists_eq_matching hab hg hM hcl
+    · rintro ⟨β, rfl⟩
+      exact ⟨⟨isMatching_matching hab hg β, _, (principal_unifier hv ht β).1⟩,
+        isClosed_matching hab hg β⟩
+  rw [hset, Finset.sum_image fun β _ β' _ h => matching_injective h,
+    Finset.sum_congr rfl fun β _ => by rw [residual_matching hv ht hgv β], Finset.sum_const,
+    Finset.card_univ]
+
+end Matchings
+
+/-! ## Powers of a wire -/
+
+section Powers
+
+variable {S : Type u}
+
+/-- The configuration of the wire of the sign `s` from `a` to `b`, `[a^{-s}(y), b^s(y)]`: it
+takes a literal `a^s(t)` to `b^s(t)`. -/
+def wireConfiguration (s : Sign) (a b : S) : Configuration S :=
+  Configuration.mk [.literal ⟨s.flip, a, .var 0⟩, .literal ⟨s, b, .var 0⟩]
+
+theorem heads_wireConfiguration {s : Sign} {a b : S} {p : Sign × S} :
+    p ∈ (wireConfiguration s a b).heads ↔ p = (s.flip, a) ∨ p = (s, b) := by
+  simp [wireConfiguration, listHeads, Item.head, eq_comm]
+
+theorem mk_wire_var (s : Sign) (a b : S) (V : ℕ) :
+    Configuration.mk [.literal ⟨s.flip, a, .var V⟩, .literal ⟨s, b, .var V⟩] =
+      wireConfiguration s a b := by
+  rw [wireConfiguration]
+  conv_rhs => rw [← Configuration.mk_map_rename (Equiv.swap 0 V)]
+  congr 1
+
+/-- `n` wires of the sign `s` from `a` to `b`, with the variables `V, …, V + n - 1`. -/
+def wires (s : Sign) (a b : S) (V n : ℕ) : Fin n ⊕ Fin n → Item S :=
+  Sum.elim (fun j => .literal ⟨s.flip, a, .var (V + j)⟩) fun j => .literal ⟨s, b, .var (V + j)⟩
+
+theorem ofFamily_wires_one (s : Sign) (a b : S) (V : ℕ) :
+    Configuration.ofFamily (wires s a b V 1) = wireConfiguration s a b := by
+  rw [wires, Configuration.ofFamily_sum_elim_eq, Fin.univ_val_map, Fin.univ_val_map,
+    List.ofFn_succ, List.ofFn_zero, List.ofFn_succ, List.ofFn_zero, Multiset.coe_add,
+    Configuration.ofMultiset_coe, ← mk_wire_var s a b V]
+  rfl
+
+/-- **Powers of a wire**: `n` wires with distinct variables are the `n`-th power of the wire. -/
+theorem ofFamily_wires (s : Sign) (a b : S) (V : ℕ) :
+    ∀ n, Configuration.ofFamily (wires s a b V n) = wireConfiguration s a b ^ n
+  | 0 => by
+    rw [pow_zero, Configuration.ofFamily, Finset.univ_eq_empty, Finset.empty_val,
+      Multiset.map_zero, ← Multiset.coe_nil, Configuration.ofMultiset_coe]
+    rfl
+  | n + 1 => by
+    have hap : ∀ x, Configuration.FVarOf x (wires s a b V n) →
+        ¬Configuration.FVarOf x (wires s a b (V + n) 1) := by
+      rintro x ⟨i, hi⟩ ⟨i', hi'⟩
+      have hlt : ∀ j : Fin n, (j : ℕ) < n := fun j => j.isLt
+      rcases i with j | j <;> rcases i' with j' | j' <;>
+        simp [wires, TranscendentalSyntax.Item.vars, Term.vars] at hi hi' <;>
+        have := hlt j <;> omega
+    have he : wires s a b V (n + 1) = Sum.elim (wires s a b V n) (wires s a b (V + n) 1) ∘
+        ((Equiv.sumCongr finSumFinEquiv.symm finSumFinEquiv.symm).trans
+          (Equiv.sumSumSumComm _ _ _ _)) := by
+      funext x
+      rcases x with j | j <;> induction j using Fin.lastCases with
+      | last => simp [wires, Equiv.sumSumSumComm]
+      | cast j => simp [wires, Equiv.sumSumSumComm]
+    rw [he, Configuration.ofFamily_comp_equiv, Configuration.ofFamily_sum_elim hap,
+      ofFamily_wires s a b V n, ofFamily_wires_one, pow_succ]
+
+end Powers
+
+end CfgWires
+
+/-! ## The expectation beside wires -/
+
+namespace CfgSeries
+
+variable {S : Type u}
+
+/-- A configuration whose literals on `a` have the sign `s`, with those literals first. -/
+theorem exists_literals_first {a : S} {s : Sign} (K : Configuration S)
+    (hK : ∀ s', (s', a) ∈ K.heads → s' = s) :
+    ∃ (k p : ℕ) (t : Fin k → Term S) (g : Fin p → Item S),
+      Configuration.ofFamily (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g) = K ∧
+        ∀ q, ¬IsLiteralOn {a} (g q) := by
+  classical
+  let P : Fin K.size → Prop := fun i => IsLiteralOn {a} (K.family i)
+  have hlit : ∀ i, P i → K.family i = .literal ⟨s, a, Item.arg (K.family i)⟩ := by
+    intro i hi
+    obtain ⟨s', f, hh, hf⟩ := isLiteralOn_iff_head.1 hi
+    rw [Set.mem_singleton_iff] at hf
+    subst hf
+    have hs : s' = s := hK s' (by
+      rw [← Configuration.ofFamily_family K, Configuration.heads_ofFamily]
+      exact ⟨i, hh⟩)
+    subst hs
+    exact Item.eq_literal_of_head hh
+  let eκ := Fintype.equivFin {i // P i}
+  let eμ := Fintype.equivFin {i // ¬P i}
+  refine ⟨_, _, fun i => Item.arg (K.family (eκ.symm i).1), fun q => K.family (eμ.symm q).1, ?_,
+    fun q => (eμ.symm q).2⟩
+  have h : (Sum.elim (fun i => Item.literal ⟨s, a, Item.arg (K.family (eκ.symm i).1)⟩)
+      fun q => K.family (eμ.symm q).1) =
+      K.family ∘ (Equiv.sumCompl P) ∘ (Equiv.sumCongr eκ eμ).symm := by
+    funext y
+    rcases y with i | q
+    · exact (hlit _ (eκ.symm i).2).symm
+    · rfl
+  rw [h, ← Function.comp_assoc, Configuration.ofFamily_comp_equiv,
+    Configuration.ofFamily_comp_equiv, Configuration.ofFamily_family]
+
+/-- **One symbol**: executing `a` on a configuration beside the exponential of the wire of the
+sign `s` from `a` to `b` relabels `a` to `b`, when the literals of the configuration on `a` have
+the sign `s`. -/
+theorem expect_single_mul_exp_wire [DecidableEq S] {a b : S} (hab : b ≠ a) (s : Sign)
+    (K : Configuration S)
+    (hK : ∀ s', (s', a) ∈ K.heads → s' = s) :
+    expect {a} (single K 1 * exp (single (CfgWires.wireConfiguration s a b) 1)) =
+      single (K.relabel (Function.update id a b)) 1 := by
+  classical
+  obtain ⟨k, p, t, g, hKe, hg⟩ := exists_literals_first K hK
+  obtain ⟨V₁, hV₁⟩ := exists_bound fun i => (t i).vars
+  obtain ⟨V₂, hV₂⟩ := exists_bound fun q => (g q).vars
+  have htarget : Configuration.ofFamily (Sum.elim (fun i => Item.literal ⟨s, b, t i⟩) g) =
+      K.relabel (Function.update id a b) := by
+    rw [← hKe, Configuration.relabel_ofFamily]
+    congr 1
+    funext y
+    rcases y with i | q
+    · show Item.literal ⟨s, b, t i⟩ = Item.literal ⟨s, Function.update id a b a, t i⟩
+      rw [Function.update_self]
+    · show g q = relabelItem (Function.update id a b) (g q)
+      have hq := hg q
+      generalize g q = x at hq ⊢
+      cases x with
+      | term u => rfl
+      | literal l =>
+        have hl : l.symbol ≠ a := hq
+        show Item.literal l = Item.literal { l with symbol := Function.update id a b l.symbol }
+        rw [Function.update_of_ne hl]
+        rfl
+  have hcount : ∀ n, expectCount {a} (K * CfgWires.wireConfiguration s a b ^ n) =
+      (if k = n then k.factorial else 0) •
+        Finsupp.single (K.relabel (Function.update id a b)) 1 := by
+    intro n
+    have hv : Function.Injective fun j : Fin n => V₁ + V₂ + (j : ℕ) := fun j j' h =>
+      Fin.ext (by simpa using h)
+    have hap : ∀ x, Configuration.FVarOf x (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g) →
+        ¬Configuration.FVarOf x (CfgWires.wires s a b (V₁ + V₂) n) := by
+      rintro x ⟨y, hy⟩ ⟨z, hz⟩
+      have hx : x < V₁ + V₂ := by
+        rcases y with i | q
+        · have := hV₁ i x hy
+          omega
+        · have := hV₂ q x hy
+          omega
+      rcases z with j | j <;>
+        simp [CfgWires.wires, TranscendentalSyntax.Item.vars, Term.vars] at hz <;>
+        omega
+    rw [← hKe, ← CfgWires.ofFamily_wires s a b (V₁ + V₂) n,
+      ← Configuration.ofFamily_sum_elim hap]
+    rw [show Sum.elim (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g)
+        (CfgWires.wires s a b (V₁ + V₂) n) =
+        CfgWires.family s a b t g fun j : Fin n => V₁ + V₂ + (j : ℕ) from rfl]
+    rw [CfgWires.expectCount_family hab hg hv (fun i x hx hxr => by
+        obtain ⟨j, hj⟩ := hxr
+        have := hV₁ i x hx
+        simp only at hj
+        omega) (fun q x hx hxr => by
+        obtain ⟨j, hj⟩ := hxr
+        have := hV₂ q x hx
+        simp only at hj
+        omega), htarget, CfgWires.card_equiv_eq, Fintype.card_fin, Fintype.card_fin, hKe]
+  rw [exp_single, mul_tsum, expect_tsum]
+  simp only [mul_smul', single_mul_single, one_mul, expect_smul, expect_single, one_smul, hcount]
+  rw [tsum_eq_single k fun n hn => by
+      rw [ite_eq_right (Ne.symm hn), zero_smul, map_zero, smul_zero],
+    ite_eq_left rfl, map_nsmul, ofCount_single, ← Nat.cast_smul_eq_nsmul ℝ≥0∞, smul_smul,
+    Nat.cast_one, ENNReal.inv_mul_cancel (by exact_mod_cast k.factorial_ne_zero)
+      (ENNReal.natCast_ne_top _), one_smul]
+
+/-- **Several symbols**: executing the symbols `a t`, `t ∈ U`, on a configuration beside the
+exponentials of the wires of the signs `sg t` from `a t` to `b t` relabels each `a t` to `b t`,
+when the literals of the configuration on `a t` have the sign `sg t`; by (E1) and (E2), one
+symbol at a time. -/
+theorem expect_single_mul_prod_exp_wire {T : Type*} (a b : T → S) (sg : T → Sign)
+    (ha : Function.Injective a) (hab : ∀ t t', b t' ≠ a t) (U : Finset T) :
+    ∀ K : Configuration S, (∀ t ∈ U, ∀ s', (s', a t) ∈ K.heads → s' = sg t) →
+      ∀ ρ : S → S, (∀ t ∈ U, ρ (a t) = b t) → (∀ c, (∀ t ∈ U, a t ≠ c) → ρ c = c) →
+        expect (a '' U)
+            (single K 1 * ∏ t ∈ U, exp (single (CfgWires.wireConfiguration (sg t) (a t) (b t)) 1)) =
+          single (K.relabel ρ) 1 := by
+  classical
+  induction U using Finset.induction_on with
+  | empty =>
+    intro K _ ρ _ hρ
+    have hid : ρ = id := funext fun c => hρ c fun t ht => absurd ht (Finset.notMem_empty t)
+    rw [Finset.coe_empty, Set.image_empty, Finset.prod_empty, mul_one, expect_empty, hid,
+      Configuration.relabel_id]
+  | insert t₀ U ht₀ ih =>
+    intro K hK ρ hρ₁ hρ₂
+    set P := ∏ t ∈ U, exp (single (CfgWires.wireConfiguration (sg t) (a t) (b t)) 1)
+    have hfree : ∀ K K' : Configuration S, K.Free {a t₀} → K'.Free {a t₀} →
+        (K * K').Free {a t₀} := fun K K' hK hK' => Configuration.free_mul.2 ⟨hK, hK'⟩
+    have hP : P.SupportedOn (Configuration.Free {a t₀}) := by
+      refine SupportedOn.prod hfree (Configuration.free_one _) U fun t ht => ?_
+      refine SupportedOn.exp hfree (Configuration.free_one _) (supportedOn_single ?_ 1)
+      rw [Configuration.free_iff_heads]
+      intro p hp hpa
+      rw [Set.mem_singleton_iff] at hpa
+      rcases CfgWires.heads_wireConfiguration.1 hp with rfl | rfl
+      · exact (fun h : t = t₀ => ht₀ (h ▸ ht)) (ha hpa)
+      · exact hab t₀ t hpa
+    obtain ⟨ρ', hρ'⟩ : ∃ ρ', ρ' = Function.update ρ (a t₀) (a t₀) := ⟨_, rfl⟩
+    have hcomp : ρ' ∘ Function.update id (a t₀) (b t₀) = ρ := by
+      funext c
+      by_cases hc : c = a t₀
+      · subst hc
+        rw [Function.comp_apply, Function.update_self, hρ', Function.update_of_ne (hab t₀ t₀),
+          hρ₂ (b t₀) fun t _ => (hab t t₀).symm, hρ₁ t₀ (Finset.mem_insert_self t₀ U)]
+      · rw [Function.comp_apply, Function.update_of_ne hc, id, hρ', Function.update_of_ne hc]
+    have hK₁ : ∀ t ∈ U, ∀ s', (s', a t) ∈ (K.relabel (Function.update id (a t₀) (b t₀))).heads →
+        s' = sg t := by
+      intro t ht s' hs'
+      rw [Configuration.heads_relabel] at hs'
+      obtain ⟨⟨s'', c⟩, hc, hq⟩ := hs'
+      simp only [Prod.mk.injEq] at hq
+      obtain ⟨hs, hq⟩ := hq
+      subst hs
+      by_cases hct : c = a t₀
+      · subst hct
+        rw [Function.update_self] at hq
+        exact absurd hq (hab t t₀)
+      · rw [Function.update_of_ne hct, id] at hq
+        subst hq
+        exact hK t (Finset.mem_insert_of_mem ht) _ hc
+    have hρ₁' : ∀ t ∈ U, ρ' (a t) = b t := fun t ht => by
+      have hne : a t ≠ a t₀ := fun h => ht₀ (ha h ▸ ht)
+      rw [hρ', Function.update_of_ne hne, hρ₁ t (Finset.mem_insert_of_mem ht)]
+    have hρ₂' : ∀ c, (∀ t ∈ U, a t ≠ c) → ρ' c = c := fun c hc => by
+      by_cases hct : c = a t₀
+      · subst hct
+        rw [hρ']
+        exact Function.update_self _ _ _
+      · rw [hρ', Function.update_of_ne hct]
+        refine hρ₂ c fun t ht => ?_
+        rcases Finset.mem_insert.1 ht with rfl | ht
+        · exact Ne.symm hct
+        · exact hc t ht
+    have himg : (a '' ↑(insert t₀ U) : Set S) = {a t₀} ∪ a '' ↑U := by
+      rw [Finset.coe_insert, Set.image_insert_eq, Set.insert_eq]
+    rw [Finset.prod_insert ht₀, himg, ← expect_expect,
+      show single K 1 * (exp (single (CfgWires.wireConfiguration (sg t₀) (a t₀) (b t₀)) 1) * P) =
+        P * (single K 1 * exp (single (CfgWires.wireConfiguration (sg t₀) (a t₀) (b t₀)) 1)) by
+        ring,
+      expect_mul_of_supportedOn hP,
+      expect_single_mul_exp_wire (hab t₀ t₀) (sg t₀) K (hK t₀ (Finset.mem_insert_self t₀ U)),
+      mul_comm, ih _ hK₁ ρ' hρ₁' hρ₂', Configuration.relabel_relabel, hcomp]
+
+end CfgSeries
+
+end Contraction.AtOne

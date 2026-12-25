@@ -114,12 +114,31 @@ the composition, the identities, the tensor product, the unit, the duals,
 and the units and counits of the duality of $\Prog$. Its scalars are the
 series $\lambda \emptyconf$, for $\lambda \in [0, \infty]$.
 \end{theorem}
-% status: partly Lean: ResourceInteraction.accepted_capped and
-% ResourceInteraction.execution_capped (every class of an execution of
-% balanced flows of rank at most k, for k at most 2, has the residual [ ]
-% or such a flow), at main 603d9447; by hand: the clauses [ ], and the
-% compact closed structure from [III] A compact closed category, proof in
-% the paper
+% status: partly Lean: for Prog at 1 of the calculus,
+% Contraction.AtOne.CalculusProg, with its interfaces as finite types of
+% ports and the symbols inside terms in any type, and for k = 1 or 2: the
+% morphisms whose clauses are each [ ] or a balanced flow of rank at most k
+% (Contraction.Configuration.Capped, through
+% ResourceInteraction.CappedClause and ResourceClosure.cappedRule_iff)
+% form a wide subcategory, Contraction.AtOne.CappedProg, closed under
+% composition (Contraction.AtOne.Series.Capped.execution, by
+% ResourceInteraction.accepted_cappedClause, where an instance of [ ] is
+% alone and leaves [ ]), and containing the identities, the tensor products
+% and the structure morphisms (Contraction.AtOne.cappedSeries and
+% Contraction.Logic.ClosedSeries.homs); it is compact closed with the
+% structure of Prog, Contraction.AtOne.CappedProg.symmetricCategory and
+% Contraction.AtOne.CappedProg.rigidCategory, the units and counits being
+% those of Prog (Contraction.Logic.ClosedSeries.coevaluation_hom and
+% Contraction.Logic.ClosedSeries.evaluation_hom), and its scalars are the
+% series w[ ], Contraction.AtOne.CappedProg.scalarEquiv; at main 0704d7c9;
+% by hand: reading Contraction.AtOne.CalculusProg as the Prog of [III] A
+% compact closed category, in its one set of symbols, as in the status of
+% that theorem (Contraction.AtOne.CalculusProg.homEquiv and
+% Contraction.AtOne.CalculusProg.toSym_comp identify the morphisms and the
+% composites for interfaces placed in that set with disjoint images), and
+% with it the condition on the clauses across that identification: that a
+% morphism has each clause [ ] or a balanced flow of rank at most k exactly
+% when its image under Contraction.AtOne.CalculusProg.homEquiv has
 
 The theorem is stated in the calculus of \compIII, with its infinite set
 of symbols and its weights in $[0, \infty]$; a morphism of $\Prog_k$ may
@@ -432,7 +451,18 @@ a_{n+1}^+(t')]$ is defined.
   L'$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean: with br as Contraction.Residuals.br, for flows renamed
+% apart along a path and every principal unifier, (1)
+% Contraction.Residuals.branching_depths, for balanced flows of any rank,
+% one flow at a time (Contraction.Residuals.mem_br_step) instead of
+% through the regions; (2) Contraction.Residuals.holes_le_two_pow_card_br;
+% (3) Contraction.Residuals.branching_rank_bound, the rank being the
+% number of distinct variables, with L and L' the nodes of the left and of
+% the right arguments of a list of flows of the path of which every flow
+% of the path is a renaming (one flow for each class, as in the paper),
+% Contraction.Residuals.branching_rank_bound_real (the closed form) and
+% Contraction.Residuals.branching_rank_bound_three (k = 3); at main
+% f3605a4a
 
 The proof is in Appendix~\ref{app:proofs-composition}. Part~(1) follows
 the regions, and the reversed path, which takes the flows $[\sy
@@ -670,10 +700,17 @@ a_{n+1}^+(t')]$ is a balanced flow of rank at most $2$, and
 \size{t}, \size{t'} &\le (1 + m)\, \frac{h(h + 1)}{2} + m.
 \end{leftdisplay}
 \end{theorem}
-% status: partly Lean: principal_height (the height), execution_size,
-% principal_size, endpoint_bound and nodes_le_polynomial (the weaker size
-% bound (1 + 2m)(h + 1)^2 + m), at main 603d9447; by hand: proof in the
-% paper, with the bound (1 + m)h(h + 1)/2 + m
+% status: Lean: Contraction.Residuals.polynomial_residuals, for flows
+% renamed apart along a path and every principal unifier: the residual is
+% balanced, of rank at most 2 as the number of distinct variables
+% (ResourceClosure.principal_path_rank_cap), with heights at most h
+% (Contraction.GradedFlows.balanced_products) and sizes at most
+% (1 + m)h(h + 1)/2 + m (Contraction.Residuals.residual_nodes_le_polynomial,
+% through the largest residual M(m, h) of Theorem "Largest residuals", not
+% through pruning), at main d57724d5; also, by pruning, the weaker size
+% bound (1 + 2m)(h + 1)^2 + m for flows that need not be linear:
+% principal_height, execution_size, principal_size, endpoint_bound and
+% nodes_le_polynomial, at main 603d9447
 
 \begin{proof}
 Balance, rank and height come from Theorem~\ref{thm:composition-bound}(3)
@@ -717,7 +754,22 @@ one more symbol $\sy c$ in their arguments, reaches it in the left
 argument of its residual, and the reversed path reaches it in the right
 argument.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean: Contraction.Residuals.largest_residuals (for
+% h >= 1 and m >= 2h + 1, both arguments of the residual of every such
+% path, renamed apart, have at most M(m, h) nodes, for every principal
+% unifier, and some path reaches M(m, h) in its left argument) and
+% Contraction.Residuals.residual_witness (the path of the paper, of
+% h(h + 1)/2 flows with the one symbol c besides their variables, has a
+% principal unifier, and every principal unifier gives it a residual whose
+% left argument has M(m, h) nodes), at main 1bf154c4;
+% Contraction.Residuals.residual_witness_reversed (the reversed path has a
+% principal unifier too, and every principal unifier gives it a residual
+% whose right argument has M(m, h) nodes), at main ec8bed8d;
+% Contraction.Residuals.witness_flows_distinct (the flows of the witness
+% are distinct: no one of them is a renaming of another, even for a
+% substitution that sends variables to variables without being
+% one-to-one, Contraction.Residuals.IsRenaming, and the same for the
+% reversed path), at main d28d7177
 % checked by computation: checks/composition/residual_size_check.py (Appendix app:checks)
 
 The \emph{reversed} path takes the flows $[\sy a^-(t'), \sy a^+(t)]$ in
@@ -769,7 +821,12 @@ holes, and at most $f(d)$ otherwise.
   2^{h - 1} + 3$.
 \end{enumerate}
 \end{corollary}
-% status: by hand, proof in the paper
+% status: Lean: Contraction.Residuals.largestResidual_two_mul_add_one
+% (3 M(2h + 1, h) = h^3 + 5h + 3, for every h) and
+% Contraction.Residuals.largestResidual_eq_pow_iff (for h >= 2 and
+% m >= 2h + 1, M(m, h) = 2^(h+1) - 1 exactly when m >= 2^(h-1) + 3), with
+% M(m, h) as in Theorem "Largest residuals"
+% (Contraction.Residuals.largestResidual), at main 1bf154c4
 
 So $M(2h + 1, h) = 3, 7, 15, 29, 51, 83, 127, 185$ for $h = 1, \dots, 8$.
 At $m = 15$ and $h = 4$ the largest residual is the complete tree of $31$
