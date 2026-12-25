@@ -1,5 +1,5 @@
+import TranscendentalSyntaxMathlib.Algebra.Selections
 import TranscendentalSyntaxMathlib.ContractionSystems.PartialSystems
-import TranscendentalSyntaxMathlib.ContractionSystems.Selections
 
 /-!
 # The groupoid `E_σ(Y)` of marked matchings
@@ -27,9 +27,9 @@ an object `y` of `Y`, a solvable matching `N` of `C_y`, complete for `q`, and ma
   objects and fully faithful, so an isomorphism of groupoids, and keeps weights and degrees
   (Theorem 4.13(2)).
 
-The package declarations used are those of
-`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean` and
-`TranscendentalSyntaxMathlib/ContractionSystems/Selections.lean`. No core declaration is used.
+Paper I's selections are the shared core's `Selection ℕ Ty`, with marks in `ℕ`. The package
+declarations used are those of `TranscendentalSyntaxMathlib/Algebra/Selections.lean` and
+`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`. No core declaration is used.
 -/
 
 namespace Contraction
@@ -92,7 +92,7 @@ variable (K) in
 /-- **An object `(y, N, c)` of `E_σ(Y)`** (Paper I, Definition 4.10(1), `def:two-groupoids`,
 STR-053): an object `y` of `Y`, a matching `N` of `C_y`, solvable with residual `res = C_y/N` and
 complete for the required types, and marks `c(λ) ∈ {1, …, m(λ)}` on its pairs, `0` elsewhere. -/
-structure Marked (σ : Selection Ty) (Y : GroupoidOver.{u, v, w, w', x, x'} K) where
+structure Marked (σ : Selection ℕ Ty) (Y : GroupoidOver.{u, v, w, w', x, x'} K) where
   /-- The object of `Y`. -/
   y : Y.Obj
   /-- The matching. -/
@@ -110,7 +110,7 @@ structure Marked (σ : Selection Ty) (Y : GroupoidOver.{u, v, w, w', x, x'} K) w
 
 namespace Marked
 
-variable {σ : Selection Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
+variable {σ : Selection ℕ Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
 
 /-- An object of `E_σ(Y)` is determined by `(y, N, c)`. -/
 theorem ext {z z' : K.Marked σ Y} (hy : z.y = z'.y) (hN : HEq z.N z'.N) (hc : HEq z.c z'.c) :
@@ -216,7 +216,7 @@ end Marked
 
 /-- **`E_σ(Y)` as a groupoid over `R_k`** (Paper I, Definition 4.10(1) and Lemma 4.11(1),
 STR-053, STR-054): over `R_k` by its residual, with the weight and the degree of `y`. -/
-def marked (h2 : K.Natural) (σ : Selection Ty) (Y : GroupoidOver.{u, v, w, w', x, x'} K) :
+def marked (h2 : K.Natural) (σ : Selection ℕ Ty) (Y : GroupoidOver.{u, v, w, w', x, x'} K) :
     GroupoidOver.{u, v, w, w', max u v x, x'} K where
   Obj := K.Marked σ Y
   p := Marked.resFunctor h2
@@ -275,7 +275,7 @@ theorem MapOver.pos_symm_naturality (F : MapOver X Y) {z z' : X.Obj} (g : z ⟶ 
       (X.p.map g).toEquiv ((F.pos z).symm r) := by
   rw [Equiv.symm_apply_eq, ← F.pos_naturality, Equiv.apply_symm_apply]
 
-variable (h2 : K.Natural) (σ : Selection Ty) (F : MapOver X Y)
+variable (h2 : K.Natural) (σ : Selection ℕ Ty) (F : MapOver X Y)
 
 /-- The object `(G y, a_y N, c ∘ a_y⁻¹)` of `E_σ(Y)`. -/
 def markedMapObj (z : K.Marked σ X) : K.Marked σ Y where
@@ -370,7 +370,7 @@ def unitFunctor : Y.Obj ⥤ K.Marked 1 Y where
 /-- **The unit `η_Y : Y → E_{(0, ∅)}(Y)`** (Paper I, Theorem 4.13(2), `thm:one-configuration`,
 STR-056): `y ↦ (y, ∅, ∅)` and `g ↦ g`, with the canonical bijections `S_y = S_y \ ⋃ ∅` as its
 natural isomorphism, Paper I's `res ∘ η_Y = p`. -/
-def unit : MapOver Y (marked h2 1 Y) where
+noncomputable def unit : MapOver Y (marked h2 1 Y) where
   G := unitFunctor h4 Y
   a := NatIso.ofComponents
     (fun z => isoMk (X := Y.p.obj z) (Y := (marked h2 1 Y).p.obj (unitObj h4 Y z))
@@ -391,7 +391,7 @@ theorem unit_bijective : Function.Bijective (unit h2 h4 Y).G.obj := by
   have hN : w.N = ∅ := Finset.eq_empty_of_forall_notMem fun t ht => by
     have h₁ := w.one_le t ht
     have h₂ := w.le_marks t ht
-    simp only [Selection.marks_one] at h₂
+    simp only [Selection.one_marks, Pi.zero_apply] at h₂
     omega
   refine Marked.ext rfl (heq_of_eq hN.symm) (heq_of_eq (funext fun t => ?_))
   exact (w.eq_zero t (by rw [hN]; exact Finset.notMem_empty _)).symm

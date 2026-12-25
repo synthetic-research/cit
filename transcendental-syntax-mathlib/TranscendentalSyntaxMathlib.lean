@@ -1,5 +1,8 @@
 import TranscendentalSyntaxMathlib.Algebra.ClassSeries
 import TranscendentalSyntaxMathlib.Algebra.Exponential
+import TranscendentalSyntaxMathlib.Algebra.FamilyComponents
+import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
+import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ControlTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.DegreeCharge
 import TranscendentalSyntaxMathlib.Algebra.Matrix.FirstVariation
@@ -24,6 +27,7 @@ import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.FiniteChargeProbe
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.FullAbstraction
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.Harmonic
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.Response
+import TranscendentalSyntaxMathlib.Algebra.Selections
 import TranscendentalSyntaxMathlib.Analysis.AlgebraicPoints
 import TranscendentalSyntaxMathlib.Analysis.BanachGeneralSolution
 import TranscendentalSyntaxMathlib.Analysis.BanachMeasurements
@@ -70,7 +74,6 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ProductsOfFamilies
 import TranscendentalSyntaxMathlib.ContractionSystems.RequiredPosition
 import TranscendentalSyntaxMathlib.ContractionSystems.RequiredPositionSeries
 import TranscendentalSyntaxMathlib.ContractionSystems.SelectedContractions
-import TranscendentalSyntaxMathlib.ContractionSystems.Selections
 import TranscendentalSyntaxMathlib.ContractionSystems.SeriesLaws
 import TranscendentalSyntaxMathlib.ContractionSystems.SignedSets
 import TranscendentalSyntaxMathlib.ContractionSystems.StagingLaws
