@@ -1820,6 +1820,680 @@ output of the sequent leaves a component with no tests among the tested
 ones; so every series is uniform. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-imll-units}}\label{cfg:app-imll-units}
+% ---------------------------------------------------------------------------
+
+Here and in the next subsubsection, $\sy k_1, \sy k_2, \dots$ are
+distinct constants, $e_i := [\sy a^+(\sy k_i)]$ and $x_i := [\sy
+a^-(\sy k_i)]$, so that $x_j \circ e_i$ is $\emptyconf$ for $i = j$ and
+$\zs$ otherwise.
+
+(1) On the one-sided sequents they stand for, the right rule of $\tp$
+and the left rule of implication are tensor rules, on $A$ and $B$ and on
+$A$ and $B^*$, and the left rule of $\tp$ and the right rule of
+implication are par rules. So (1) follows as
+Lemma~\ref{cfg:lem-unit-proofs}(2) does
+(Appendix~\ref{cfg:app-unit-proofs}): by induction on a proof, its
+series, read rule by rule as in Theorem~\ref{cfg:thm-sound}(1) and
+Lemma~\ref{cfg:lem-unit-proofs}(2), is a map from the tensor of its
+hypotheses to its conclusion in every interpretation, as each rule is
+sound in the $*$-autonomous category of \slack\ types
+(Proposition~\ref{cfg:prop-slack}(1)) whatever the types of its formulas;
+and each rule is read by a formula in $\Kar(\Cfg)$ that names no type.
+For a cut-free proof with atomic axioms, the axioms give the identities
+$e^w$ of their pairs, the right rule of the unit gives $\emptyconf$, the
+tensor rules take products, and the other rules keep the series up to
+relabelling; so the series is the product of the $e^w$ over the pairs of
+its linking, which is $e^\rho$.
+
+(2) By induction, every formula built from $\unitp$ alone is read as
+$\cunitp$, at every focus. Indeed $\cunitp \ctp \cunitp$ has the point
+$\emptyconf \cdot \emptyconf = \emptyconf$, and its tests are the maps
+$\cunitp \to \cunitm$, the accepted scalars
+(Proposition~\ref{cfg:prop-slack}(2)), which are the tests of $\cunitp$;
+and the points of $\cunitp \multimap \cunitp$ are the maps $\cunitp \to
+\cunitp$ (Proposition~\ref{cfg:prop-slack}(4)), the scalars $s$ with $s =
+s \cdot \emptyconf = \emptyconf$, and its tests are the $\emptyconf \cdot
+t$, for $t$ accepted; both lie on $(I, \emptyconf)$. So a uniform point
+of the sequent is a map $\cunitp \to \cunitp$, which is $\emptyconf$.
+Each such formula is isomorphic to $\unitp$, by proofs of $\unitp \vdash
+\unitp \tp \unitp$, $\unitp \tp \unitp \vdash \unitp$, $\unitp \vdash
+\unitp \multimap \unitp$ and $\unitp \multimap \unitp \vdash \unitp$;
+with cuts, the sequent reduces to $\unitp, \dots, \unitp \vdash \unitp$,
+which the left rules of $\unitp$ and its right rule prove. By~(1) the
+series of each proof is a uniform point, so it is $\emptyconf$.
+
+(3) At the empty focus $\cunitp$ has no test, so a series $s$ is a map
+from the tensor of the hypotheses to $\cunitp$ exactly when $s \circ v =
+\emptyconf$ for every point $v$ of the tensor. Composition is linear in
+each argument (Theorem~\ref{copying:thm-cfg}(2)), so $\lambda s + (1 -
+\lambda) s'$, $0 \le \lambda \le 1$, satisfies this when $s$ and $s'$
+do, in every interpretation.
+
+(4) A configuration of $e^\rho$ is a product of wires of the pairs of
+$\rho$. Let $W_\rho$ be the product of one wire for each pair of $\rho$;
+its weight is $1$ in $e^\rho$ and $0$ in $e^{\rho'}$ for $\rho' \ne
+\rho$, so $s(W_\rho) = \lambda_\rho$, and $s$ determines the
+$\lambda_\rho$. Read every atom $\alpha$ by $((\{\sy a\}, e^{w_{\sy a}}),
+\eqto{[\sy a^+(\nil)]}, \false)$. For a formula $A$, let $\kappa_A$ have
+one literal at each leaf of $A$, with the argument $\nil$ and the sign of
+the leaf in $A$, and let $\bar\kappa_A$ be the same with the opposite
+signs. By induction on $A$: $A$ has no test, $\kappa_A$ is a point of
+$A$, and $\bar\kappa_A \circ v = \emptyconf$ for every point $v$ of $A$.
+For an atom this is the reading, and for $\unitp$, $\kappa_{\unitp} =
+\bar\kappa_{\unitp} = \emptyconf$, and $\cunitp$ has no test at the empty
+focus. The points of $A \tp B$ are the products $v \cdot v'$; $\kappa_{A
+\tp B} = \kappa_A \cdot \kappa_B$ is one, $\bar\kappa_{A \tp B} \circ (v
+\cdot v') = (\bar\kappa_A \circ v)(\bar\kappa_B \circ v') = \emptyconf$,
+and a test $z$ would make $z \circ (\kappa_A \otimes \mathrm{id})$ a test
+of $B$, of which there is none. The tests of $A \multimap B$ are products
+with tests of $B$, so there is none, and its points are the morphisms $f$
+with $f \circ v$ a point of $B$ for every point $v$ of $A$; $\kappa_{A
+\multimap B} = \bar\kappa_A \cdot \kappa_B$ sends $v$ to $(\bar\kappa_A
+\circ v) \cdot \kappa_B = \kappa_B$, so it is one, and $\bar\kappa_{A
+\multimap B} = \kappa_A \cdot \bar\kappa_B$ meets $f$ in $\bar\kappa_B
+\circ f \circ \kappa_A = \emptyconf$, as $f \circ \kappa_A$ is a point of
+$B$. So the product $\kappa_\Gamma$ of the $\kappa_G$ over the hypotheses
+$G$ is a point of their tensor, with one literal at each leaf of the
+sequent, of argument $\nil$. A configuration of $e^\rho$ meets
+$\kappa_\Gamma$ through a complete matching only if it has one wire for
+each pair, that is, if it is $W_\rho$, and $W_\rho$ meets it through one
+matching, which is solvable, with the residual $\emptyconf$; so $e^\rho
+\circ \kappa_\Gamma = \emptyconf$ for every linking $\rho$. If $s$ is a
+uniform point, then $(\sum_\rho \lambda_\rho) \emptyconf = s \circ
+\kappa_\Gamma = \emptyconf$. Let $Q$ be the set of linkings of no
+cut-free proof, so $\nu = \sum_{\rho \in Q} \lambda_\rho$. For every
+point $v$ of the tensor of the hypotheses, in any interpretation, $e^\sigma
+\circ v = \emptyconf$ for $\sigma \notin Q$ by~(1), so $s \circ v =
+\emptyconf$ gives $\sum_{\rho \in Q} \lambda_\rho \, e^\rho \circ v =
+\nu\emptyconf$, as all weights are nonnegative; so if $\nu > 0$,
+$\nu^{-1} \sum_{\rho \in Q} \lambda_\rho e^\rho$ is a uniform point, as
+nothing else is asked at the empty focus. Conversely, if $\sum_\rho
+\lambda_\rho = 1$ and either $\nu = 0$ or that series is uniform, then
+$s$ is a convex combination of uniform points, uniform by~(1) and~(3).
+For $c \, e^\rho$ the sum of the weights is $c$.
+
+(5) The left rule of implication, with the premises $\alpha, \alpha
+\vdash \alpha \tp \alpha$, by the right rule of $\tp$ with the two
+hypotheses in either order, and $\unitp \vdash \unitp$, by the two rules
+of the unit, gives two
+cut-free proofs, with the two linkings $\sigma_1$ and $\sigma_2$ of the
+sequent. By~(1) and~(3) their mean is a uniform point at the empty focus.
+At $\eqto{\emptyconf}$, read $\alpha$ by $((\{\sy a\}, e^{w_{\sy a}}), U,
+\false)$, with $U$ satisfied by $e_1$ and $e_2$. The tests of $(\alpha
+\tp \alpha) \multimap \unitp$ are the products of a point of $\alpha$ at
+each of its two leaves, each a single configuration of weight $1$. The
+section of the mean at the points $e_1$ and $e_2$ of the two hypotheses
+carries them along the wires to these two leaves, in one order for
+$\sigma_1$ and in the other for $\sigma_2$, so it is the sum of two
+different configurations of weight $\tfrac12$, which is no test. So the
+mean is not a uniform point at $\eqto{\emptyconf}$, and by~(1) it is the
+series of no proof.
+
+(6) Let $X := (\alpha \multimap (\beta \tp \gamma)) \multimap \beta$.
+Each of $\alpha$, $\beta$ and $\gamma$ has one leaf of each sign in the
+sequent, so the sequent has one linking $\rho$. Read the atoms on $(\{\sy a\},
+e^{w_{\sy a}})$, $(\{\sy b\}, e^{w_{\sy b}})$ and $(\{\sy c\}, e^{w_{\sy
+c}})$, with no tests, and with the points $e_1$, $e_2$ and $e_1 + e_2$
+for $\alpha$, $b$ and $2b$ for $\beta$, and $g_1$, $g_2$ and $g_1 + g_2$
+for $\gamma$, where $b := [\sy b^+(\nil)]$ and $g_j := [\sy c^+(\sy
+k_j)]$. Then $\beta \tp \gamma$ has no test, as a test would send the
+point $b$ to a test of $\gamma$, and nor has any other subformula of the
+sequent, so only points are checked. For $j, l \in \{1, 2\}$ let $L_{jl}
+:= [\sy a^-(\sy k_j), \sy b^+(\nil), \sy c^+(\sy k_l)]$, which sends $e_j$
+to $b \cdot g_l$ and $e_{j'}$, $j' \ne j$, to $\zs$. The morphisms
+$p_{\mathrm{id}} := L_{11} + L_{22}$, $p_{\mathrm{sw}} := L_{12} +
+L_{21}$, $m_1 := L_{11} + L_{21}$ and $m_2 := L_{12} + L_{22}$, and $2
+p_{\mathrm{id}}$ and $2 p_{\mathrm{sw}}$, are points of $\alpha \multimap
+(\beta \tp \gamma)$, as they send $e_1$, $e_2$ and $e_1 + e_2$ to
+products of points. A point $f$ of $X$ sends $p_{\mathrm{id}}$ and $2
+p_{\mathrm{id}}$ to $b$ or $2b$, so $f \circ p_{\mathrm{id}} = b$, and
+likewise $f \circ p_{\mathrm{sw}} = b$; as $m_1 + m_2 = p_{\mathrm{id}} +
+p_{\mathrm{sw}}$, $f \circ m_1 + f \circ m_2 = 2b$ with both terms $b$ or
+$2b$, so $f \circ m_2 = b$. So $h_1 := m_2 \cdot [\sy b^-(\nil)]$, which
+meets $f$ in $[\sy b^-(\nil)] \circ f \circ m_2 = \emptyconf$, is a point
+of $X \multimap \unitp$. A point $r$ of $\alpha \multimap \gamma$ sends
+$e_1$, $e_2$ and $e_1 + e_2$ into the points of $\gamma$, and the only sum
+of two of them that is one is $g_1 + g_2$; so $r \circ (e_1 + e_2) = g_1 +
+g_2$, and $h_2 := (e_1 + e_2) \cdot [\sy c^-(\sy k_2)]$, which meets $r$
+in $[\sy c^-(\sy k_2)] \circ r \circ (e_1 + e_2) = \emptyconf$, is a
+point of $(\alpha \multimap \gamma) \multimap \unitp$. The wires of $\rho$
+join the literal $\sy a^-(\sy k_j)$ of $L_{j2}$ to the literal $\sy
+a^+(\sy k_{j'})$ of the $j'$-th term of $h_2$, which is solvable only for
+$j = j'$, $\sy c^+(\sy k_2)$ to $\sy c^-(\sy k_2)$, and $\sy b^+(\nil)$ to
+$\sy b^-(\nil)$; so $e^\rho$ meets $h_1 \cdot h_2$ in $2\emptyconf$, one
+$\emptyconf$ for each $j$, and $e^\rho$ is not a uniform point. A
+cut-free proof of the sequent would have the series $e^\rho$, by~(1),
+which would then be uniform; so there is none. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Remark~\ref{cfg:rem-mll-unit} and Theorem~\ref{cfg:thm-crossed}}\label{cfg:app-mll-unit}
+% ---------------------------------------------------------------------------
+
+\emph{Implications.} By Proposition~\ref{cfg:prop-slack}(4), the points
+of $A \multimap B = A^* \ctm B$ are the maps $A \to B$. Its tests are the
+points of $(A^* \ctm B)^* = A \ctp B^*$, which are the products $u \cdot
+y$ of a point $u$ of $A$ and a test $y$ of $B$
+(Definition~\ref{cfg:def-types}); such a test meets a point $f$ in $y
+\circ f \circ u$. So a point of $B \multimap \cunitp$ is a morphism $h$
+with $h \circ v = \emptyconf$ for every point $v$ of $B$ and $t \cdot h$
+a test of $B$ for every accepted $t$, and its tests are the $t \cdot v$,
+for $t$ accepted and $v$ a point of $B$. For series $u$ on an object
+$\Psi$ and $y$ on $\Psi^*$, the product $u \cdot y$, read as a morphism
+$\Psi \to \Psi$, is $u \circ y$, which sends $v$ to $(y \circ v) \cdot
+u$.
+
+\emph{The units at $\foc_{1,\mu}$.} The uniform points of ${\vdash}
+\unitm$ are the points of $\cunitm$, the maps $\cunitp \to \cunitm$
+(Proposition~\ref{cfg:prop-slack}(4)), which are $\emptyconf$ and
+$\mu\emptyconf$ (Proposition~\ref{cfg:prop-slack}(2)). A map $\cunitm \to
+\cunitp$ is a scalar $s$ that sends the points $\emptyconf$ and
+$\mu\emptyconf$ of $\cunitm$ to $\emptyconf$; then $s = \emptyconf$ and
+$\mu s = \emptyconf$, which $\mu \ne 1$ excludes.
+
+\emph{Counting rules.} In multiplicative linear logic with units and both
+mix rules, besides the axioms, exchange and the tensor and par rules, the
+rule of $\unitp$ proves ${\vdash} \unitp$, that of $\unitm$ takes
+${\vdash} \Gamma$ to ${\vdash} \Gamma, \unitm$, the nullary mix proves the
+empty sequent, and the binary mix takes ${\vdash} \Gamma$ and ${\vdash}
+\Delta$ to ${\vdash} \Gamma, \Delta$. A cut-free proof is a finite tree
+whose leaves are its axioms, its rules of $\unitp$ and its nullary mixes,
+and whose nodes with two children are its tensor rules and binary mixes;
+such a tree, whose nodes have at most two children, has one more leaf
+than nodes with two children, so
+\begin{leftdisplay}
+&n_{\mathrm{ax}} + n_{\unitp} + n_0 = 1 + n_{\tp} + n_2,
+\end{leftdisplay}
+for the numbers of axioms, rules of $\unitp$, nullary mixes, tensor rules
+and binary mixes. With atomic axioms, each axiom gives one pair of the
+linking, and each tensor and each $\unitp$ of the conclusion is introduced
+by exactly one rule; so $n_0 - n_2$ depends only on the conclusion. For
+${\vdash} \unitm$, $n_{\mathrm{ax}}$, $n_{\unitp}$ and $n_{\tp}$ vanish,
+so $n_0 \ge 1$.
+
+\emph{Units and both mix rules.} For a sequent ${\vdash} \Gamma$ of
+multiplicative linear logic with units, let ${\vdash} \Gamma^\circ$ be the
+unit-free sequent obtained by erasing the units: each unit is erased, a
+tensor or par one of whose two arguments is erased is replaced by the
+other one, or erased if both are, and the formulas erased entirely are
+dropped. The leaves of $\Gamma$ and of $\Gamma^\circ$ are the same, and so
+are their linkings.
+
+\begin{lemma}[Units and both mix rules]\label{cfg:lem-mix-units}
+A linking $\rho$ of a sequent ${\vdash} \Gamma$ of multiplicative linear
+logic with units is the linking of a cut-free proof with both mix rules
+exactly when $\Gamma^\circ$ is empty or $\rho$ is a mix net of ${\vdash}
+\Gamma^\circ$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $\pi$ be a cut-free proof of ${\vdash} \Gamma$ with both mix rules and
+atomic axioms. Erasing the units in each of its sequents gives, rule by
+rule, a proof $\pi^\circ$ of ${\vdash} \Gamma^\circ$ in unit-free
+multiplicative linear logic with both mix rules and with the same
+axioms: axioms and mixes stay; the rule of $\unitp$ becomes a nullary
+mix; the rule of $\unitm$, and a par rule with an active formula erased
+entirely, have a premise and a conclusion with the same erasure, and
+disappear; a tensor rule with an active formula erased entirely becomes a
+binary mix; the other rules stay. If $\Gamma^\circ$ is not empty, the
+nullary mixes then disappear too: the empty sequent is a premise only of
+binary mixes, and a binary mix of ${\vdash} \Delta$ and the empty sequent
+gives ${\vdash} \Delta$. So $\rho$ is the linking of a proof of ${\vdash}
+\Gamma^\circ$ with the mix rule, which is a mix net by Fleury and
+Retor\'e's theorem (Definition~\ref{def:nets}).
+
+Conversely, if $\Gamma^\circ$ is empty, each formula $E$ of $\Gamma$ is
+built from units and has a cut-free proof without axioms: ${\vdash}
+\unitp$ by its rule, ${\vdash} \unitm$ by a nullary mix and the rule of
+$\unitm$, ${\vdash} E_1 \tp E_2$ by a tensor rule and ${\vdash} E_1 \tm
+E_2$ by a binary mix and a par rule; binary mixes, or a nullary mix if
+$\Gamma$ is empty, then prove ${\vdash} \Gamma$, and $\rho$ is empty.
+Otherwise, by Fleury and Retor\'e's theorem, the mix net $\rho$ is the
+linking of a cut-free proof $\pi^\circ$ of ${\vdash} \Gamma^\circ$ with
+the binary mix rule. By induction on the size of $\pi^\circ$ and then on
+that of $\Gamma$, such a proof gives a cut-free proof of ${\vdash} \Gamma$
+with both mix rules and with the same axioms. If a formula $E$ of $\Gamma$
+is erased entirely, $\Gamma = \Gamma', E$ with $\Gamma'^\circ =
+\Gamma^\circ$, and a proof of ${\vdash} \Gamma'$ and one of ${\vdash} E$,
+as above, give one of ${\vdash} \Gamma$ by a binary mix. If a formula of
+$\Gamma$ is $B \tp E$, $E \tp B$, $B \tm E$ or $E \tm B$ with $E$ erased
+entirely and $B$ not, the sequent $\Gamma'$ with $B$ in its place has
+$\Gamma'^\circ = \Gamma^\circ$, and a proof of ${\vdash} \Gamma'$ gives one
+of ${\vdash} \Gamma$ by a tensor rule with ${\vdash} E$, or by a binary
+mix with ${\vdash} E$ and a par rule. Otherwise the formulas of $\Gamma$
+correspond one to one to those of $\Gamma^\circ$, with the same outermost
+connectives, and the last rule of $\pi^\circ$ lifts to ${\vdash} \Gamma$,
+with premises that erase to those of $\pi^\circ$, which have proofs by
+induction.
+\end{proof}
+
+\emph{The linkings of $H, H \vdash \unitp$.} The sequent stands for
+${\vdash} N \tp \unitm, N \tp \unitm, \unitp$, with $N = \alpha^* \tm
+\alpha$, whose leaves are the argument $\alpha^*$ and the result $\alpha$
+of each $N$; so it has the two linkings $\rho_{\mathrm{id}}$ and
+$\rho_{\mathrm{sw}}$, and $n_{\mathrm{ax}} = 2$, $n_{\unitp} = 1$ and
+$n_{\tp} = 2$ give $n_0 = n_2$ for each of its cut-free proofs. A
+cut-free intuitionistic proof is, on the one-sided sequents, a cut-free
+proof without mix, as the left rules of implication, of $\tp$ and of
+$\unitp$ become the tensor rule, the par rule and the rule of $\unitm$,
+and their right rules the par rule, the tensor rule and the rule of
+$\unitp$. One such proof has the linking $\rho_{\mathrm{id}}$: the left rule of
+implication on the first $H$, with the premises ${\vdash} N$, by the right
+rule of implication from the axiom $\alpha \vdash \alpha$, and $H, \unitp
+\vdash \unitp$, by the left rule of $\unitp$ from $H \vdash \unitp$, which
+the left rule of implication on this $H$ proves from ${\vdash} N$ and
+$\unitp \vdash \unitp$.
+
+Let $P$ be a cut-free proof with the linking $\rho_{\mathrm{sw}}$, mixes
+allowed. The two leaves of an axiom stay in every sequent below it, so
+the leaves of each sequent of $P$ form a union of pairs of
+$\rho_{\mathrm{sw}}$, and no rule of $P$ has premises that separate two
+leaves joined by $\rho_{\mathrm{sw}}$. For $i = 1, 2$, the tensor rule of
+the $i$-th formula $N \tp \unitm$ has premises ${\vdash} \Gamma_i, N$ and
+${\vdash} \Delta_i, \unitm$. As $\rho_{\mathrm{sw}}$ joins each leaf of
+this $N$ to a leaf of the other formula, the $j$-th, $\Gamma_i$ holds the
+leaves of the $j$-th formula, and $\Delta_i$ has no leaf. The axioms of
+the leaves of the $j$-th $N$ then lie above both tensor rules, so one of
+the two rules lies above the other. If the $j$-th lies above the $i$-th,
+the $j$-th formula is whole in $\Gamma_i$, with its $\unitm$, and the
+$j$-th rule lies above the first premise of the $i$-th. Otherwise the
+$i$-th rule lies above the first premise of the $j$-th, and the $\unitm$
+of the $j$-th formula only above its second premise. Either way
+$\Delta_i$ is empty or the occurrence of $\unitp$, and the subproofs of
+${\vdash} \Delta_1, \unitm$ and ${\vdash} \Delta_2, \unitm$ are disjoint.
+Hence one of $\Delta_1$ and $\Delta_2$ is empty, the subproof of that
+${\vdash} \unitm$ has a nullary mix, and $n_2 = n_0 \ge 1$. In particular
+no cut-free intuitionistic proof has the linking $\rho_{\mathrm{sw}}$, and
+those with atomic axioms all have the linking $\rho_{\mathrm{id}}$.
+Conversely, the axioms ${\vdash} \alpha^*, \alpha$ for the two pairs of
+$\rho_{\mathrm{sw}}$, a binary mix and two par rules prove ${\vdash} N,
+N$; a nullary mix and the rule of $\unitm$ prove ${\vdash} \unitm$, and
+the tensor rule gives ${\vdash} N \tp \unitm, N$; the rules of $\unitp$
+and of $\unitm$ prove ${\vdash} \unitp, \unitm$, and a last tensor rule
+gives the sequent. Erased, the sequent is ${\vdash} N, N$; by
+Lemma~\ref{cfg:lem-mix-units}, $\rho_{\mathrm{sw}}$ is a mix net of it,
+and it is no proof net, as each of its switching graphs has two more
+vertices than edges. By Theorem~\ref{cfg:thm-crossed}(3), as $\{1, \mu\}$
+has two elements, $e^{\rho_{\mathrm{sw}}}$ is a uniform point at
+$\foc_{1,\mu}$.
+
+\emph{The empty focus.} Read $\alpha$ by $((\{\sy a\}, e^{w_{\sy a}}),
+U, \false)$, with $U$ satisfied by $e_1$, $e_2$ and $e_1 + 2e_2$. A map
+$f \colon \alpha \to \alpha$ sends these into $U$, and $f \circ (e_1 +
+2e_2) = f \circ e_1 + 2 (f \circ e_2)$; the points of $U$ have total
+weights $1$, $1$ and $3$, so $f \circ e_1$ and $f \circ e_2$ have total
+weight $1$ and lie in $\{e_1, e_2\}$, and $f \circ e_1 + 2 (f \circ e_2)
+= e_1 + 2e_2$ forces $f \circ e_i = e_i$. Let $h := \sum_{i, j} c_{ij}
+\, e_i \cdot x_j$ with $c_{11} = c_{22} = \tfrac12$, $c_{12} = 1$ and
+$c_{21} = 0$. It meets every map in $(c_{11} + c_{22}) \emptyconf =
+\emptyconf$, and $\cunitp$ has no test, so $h$ is a point of $H$. The
+wires of $\rho_{\mathrm{sw}}$ join the argument of each $N$ to the result
+of the other, so $e^{\rho_{\mathrm{sw}}}$ meets a product $(u_1 \cdot
+y_1) \cdot (u_2 \cdot y_2)$, with $u_1, u_2, y_1, y_2$ on the object of
+$\alpha$, in $(y_2 \circ u_1)(y_1 \circ u_2)$; by bilinearity
+(Theorem~\ref{copying:thm-cfg}(2)) it meets $h \cdot h$ in $\sum_{i, j,
+k, l} c_{ij} c_{kl} (x_l \circ e_i)(x_j \circ e_k) = \sum_{i, j} c_{ij}
+c_{ji} \, \emptyconf = \tfrac12 \emptyconf$, which is not the point
+$\emptyconf$ of $\cunitp$. So $e^{\rho_{\mathrm{sw}}}$ is not a uniform
+point at the empty focus, and by Proposition~\ref{cfg:prop-imll-units}(1)
+it is the series of no proof.
+
+\emph{A linking of a proof with mix that is not uniform.} The sequent
+$(((\alpha \multimap \unitp) \multimap \unitp) \multimap \alpha)
+\multimap \unitp \vdash \unitp$ stands for ${\vdash} G \tp \unitm,
+\unitp$, with $G := ((\alpha^* \tm \unitp) \tp \unitm) \tm \alpha$; it
+has one leaf of each sign, so one linking. The axiom ${\vdash} \alpha^*,
+\alpha$, a binary mix with ${\vdash} \unitp$ and a par rule prove
+${\vdash} \alpha^* \tm \unitp, \alpha$; a tensor rule with ${\vdash}
+\unitm$, proved by a nullary mix and the rule of $\unitm$, and a par rule
+prove ${\vdash} G$; and a tensor rule with ${\vdash} \unitm, \unitp$
+proves the sequent. Here $n_{\mathrm{ax}} = 1$, $n_{\unitp} = 2$ and
+$n_{\tp} = 2$, so $n_0 = n_2$ for every cut-free proof. Without mix
+rules, the last rule of a cut-free proof would be the tensor rule of $G
+\tp \unitm$, with the premises ${\vdash} G$ and ${\vdash} \unitm,
+\unitp$, as ${\vdash} \unitm$ alone needs a nullary mix; the last rule
+for ${\vdash} G$ would be its par rule, and the one for ${\vdash}
+(\alpha^* \tm \unitp) \tp \unitm, \alpha$ the tensor rule, with a premise
+${\vdash} \unitm$ or ${\vdash} \unitm, \alpha$, neither of which has a
+proof without mix rules. So every cut-free proof uses both mix rules,
+equally often. Now let the focus accept a scalar, and read $\alpha$ by
+$((\{\sy a\}, e^{w_{\sy a}}), \false, \eqto{x_1})$. A point $h$ of
+$\alpha \multimap \cunitp$ has $s \cdot h = x_1$ for every accepted $s$;
+then $s = \sigma\emptyconf$ and $h = \sigma^{-1} x_1$ for some $0 <
+\sigma < \infty$, as in the proof of Theorem~\ref{cfg:thm-sound}(4)
+(Appendix~\ref{cfg:app-sound}), so the focus accepts only
+$\sigma\emptyconf$. At every other nonempty focus, then, $\alpha
+\multimap \cunitp$ has no point, and no test, as $\alpha$ has no point.
+So $(\alpha \multimap \cunitp) \multimap \cunitp$ has no point, as a
+point $h'$ would make $t \cdot h'$ a test of $\alpha \multimap \cunitp$
+for an accepted $t$, and no test; no morphism is a map from it to
+$\alpha$, as $x_1$ composed with the map would be one of its tests, so
+$((\alpha \multimap \cunitp) \multimap \cunitp) \multimap \alpha$ has no
+point, and no test; in the same way the hypothesis of the sequent has no
+test, and no morphism is a map from it to $\cunitp$, whose tests are the
+accepted scalars. So the sequent has no uniform point.
+
+\emph{Isomorphic units.} At $\eqto{\lambda\emptyconf}$,
+$\lambda\emptyconf \cdot \lambda^{-1}\emptyconf = \emptyconf$, so the two
+maps of the remark are inverse. A $*$-autonomous category is a linearly
+distributive category with negation \cite[p.~111]{CockettSeely1997}, so
+\slack\ types at $\eqto{\lambda\emptyconf}$ form an isoMIX category
+\cite[Lemma~6.6]{CockettSeely1997}. Let $B$ have points $V$ and tests
+$Y$. A point of $B \multimap \cunitp$ is an $h$ with $\lambda h$ a test
+and $h \circ v = \emptyconf$ for every point $v$; as every test meets
+every point in $\lambda\emptyconf$, these are the $\lambda^{-1} y$ with
+$Y(y)$, and the tests are the $\lambda v$ with $V(v)$. Twice over, $(B
+\multimap \cunitp) \multimap \cunitp$, on the object of $B$, has the
+points $V$ and the tests $Y$; so the identity is a map from it to $B$, and
+the series $e^w$ of the only linking of $(\alpha \multimap \unitp)
+\multimap \unitp \vdash \alpha$ is a uniform point at
+$\eqto{\lambda\emptyconf}$. The sequent stands for ${\vdash} (\alpha^*
+\tm \unitp) \tp \unitm, \alpha$. The axiom ${\vdash} \alpha^*, \alpha$,
+the rule of $\unitp$, a binary mix and a par rule prove ${\vdash}
+\alpha^* \tm \unitp, \alpha$; a nullary mix and the rule of $\unitm$
+prove ${\vdash} \unitm$; and a tensor rule gives the sequent. Read with
+the mix rules as in Theorem~\ref{cfg:thm-sound}(3) and the rules of the
+units as in Lemma~\ref{cfg:lem-unit-proofs}(2), its series is
+$\lambda^{-1} e^w \cdot \lambda\emptyconf = e^w$.
+
+\emph{The sequent $(\alpha \multimap \unitp) \multimap \unitp \vdash
+\alpha$ at $\foc_{1,\mu}$.} Read $\alpha$ with the points $e_1$ and $e_2$
+and the one test $x := x_1 + \mu x_2$, which meets them in $\emptyconf$
+and $\mu\emptyconf$. A point $h$ of $\alpha \multimap \cunitp$ would have
+$h = x$ and $\mu h = x$, as both must be tests; so there is none, and
+$(\alpha \multimap \cunitp) \multimap \cunitp$ has no test, as its tests
+are products with points of $\alpha \multimap \cunitp$. A map from it to
+$\alpha$ would send the test $x$ to one of its tests, so there is none,
+and the sequent has no uniform point. By
+Proposition~\ref{cfg:prop-imll-units}(1) it then has no proof, and $e^w$
+is the series of none.
+
+\emph{Points of $H$.} Let $F$ be a finite nonempty set of positive
+numbers, and read $\alpha$ as a \slack\ type at $\foc_F$ with points $U$
+and tests $X$ on an object $\Psi$ of $\Kar(\Cfg)$, whose identity takes
+the place of $e^{w_{\sy a}}$. The points of $N$ are the maps $\alpha \to
+\alpha$, the identity among them, and its tests are the products $u \cdot
+y$ with $U(u)$ and $X(y)$. Let $h$ be a point of $H$ and $t_0 \in F$. As
+$t_0 \cdot h$ is a test of $N$, $h = u_h \cdot y_h$ with $U(u_h)$ and
+$X(t_0 y_h)$, and $h$ meets the identity in $y_h \circ u_h = \emptyconf$.
+For $t \in F$, write $t \cdot h = u' \cdot y'$ with $U(u')$ and $X(y')$.
+As morphisms $\Psi \to \Psi$, $t \, (u_h \circ y_h) = u' \circ y'$;
+composing with $u_h$ on the right and with $y_h$ on the left gives $t \,
+u_h = (y' \circ u_h) \cdot u'$ and $t \, y_h = (y_h \circ u') \cdot y'$,
+where $y' \circ u_h = c\emptyconf$ with $c \in F$, and $y_h \circ u' =
+d\emptyconf$ with $t_0 d \in F$. So $u' = (t/c) \, u_h$ and $y' = (t/d)
+\, y_h$; and $t \cdot h$ meets the identity in $t\emptyconf = y' \circ
+u'$, so $(t/c)(t/d) = t$. Let $A_h$ be the set of the numbers $a > 0$
+with $U(a u_h)$, and $B_h$ that of the $b > 0$ with $X(b y_h)$. Then
+every $t \in F$ is the product of $t/c \in A_h$ and $t/d \in B_h$; and
+$A_h B_h \subseteq F$, as $b y_h$ meets $a u_h$ in $ab\emptyconf$. So
+$A_h B_h = F$, $A_h$ and $B_h$ are finite, as $A_h b \subseteq F$ for
+each $b \in B_h$, and $\max A_h \cdot \max B_h = \max F$ and $\min A_h
+\cdot \min B_h = \min F$. If $1 \in F$, take $t_0 = 1$: then $X(y_h)$,
+$1 \in A_h \cap B_h$, and $(A_h, B_h)$ is a factorisation of $F$.
+
+\emph{Proof of Theorem~\ref{cfg:thm-crossed}(1).} For points $h_1 = u_1
+\cdot y_1$ and $h_2 = u_2 \cdot y_2$ of $H$, written as above,
+$e^{\rho_{\mathrm{sw}}}$ meets $h_1 \cdot h_2$ in $(y_2 \circ u_1)(y_1
+\circ u_2)$. For $a \in A_{h_2}$ and $b \in B_{h_1}$, $b y_1$ meets $a
+u_2$ in an accepted scalar, so $y_1 \circ u_2 = p\emptyconf$ with $p
+A_{h_2} B_{h_1} \subseteq F$; likewise $y_2 \circ u_1 = q\emptyconf$ with
+$q A_{h_1} B_{h_2} \subseteq F$. With $M := \max F$, $p \max A_{h_2}
+\max B_{h_1} \le M$ and $q \max A_{h_1} \max B_{h_2} \le M$, whose
+product gives $pq M^2 \le M^2$, so $pq \le 1$; the minima give $pq \ge 1$
+in the same way. So $e^{\rho_{\mathrm{sw}}}$ meets $h_1 \cdot h_2$ in
+$\emptyconf$.
+
+\emph{Proof of~(2).} By~(1) and Definition~\ref{cfg:def-types},
+$e^{\rho_{\mathrm{sw}}}$ is a map $H \ctp H \to \cunitp$ exactly when,
+for every accepted $t$ and every point $h_2$ of the second hypothesis,
+$t$ times the section of $e^{\rho_{\mathrm{sw}}}$ at $h_2$ is a test of
+the first, and the same with the hypotheses exchanged; by the symmetry of
+the sequent, the first condition suffices. Let $1 \in F$, write $h_2 =
+u_2 \cdot y_2$ with $t_0 = 1$, and let $(A, B) := (A_{h_2}, B_{h_2})$.
+The section of $e^{\rho_{\mathrm{sw}}}$ at $h_2$ is the morphism $g := u_2
+\circ y_2$ of the first $N$, which sends $v$ to $(y_2 \circ v) \cdot u_2$.
+The tests of $H$ are the $s \cdot f$ with $s$ accepted and $f$ a map
+$\alpha \to \alpha$; so the condition asks, for every $t \in F$, that $\mu
+g$ be a map for some $\mu > 0$ with $t/\mu \in F$. Let $P$ be the set of
+the $p$ with $p\emptyconf = y_2 \circ v$ for a point $v$ of $\alpha$, and
+$Q$ that of the $q$ with $q\emptyconf = z \circ u_2$ for a test $z$. The
+morphism $\mu g$ sends a point $v$ to $\mu (y_2 \circ v) \cdot u_2$, and a
+test $z$ composed with it is $\mu (z \circ u_2) \cdot y_2$; so it is a map
+exactly when $\mu P \subseteq A$ and $\mu Q \subseteq B$. As $b y_2$ is a
+test for $b \in B$ and $a u_2$ a point for $a \in A$, $pB \subseteq F$ and
+$qA \subseteq F$ for $p \in P$ and $q \in Q$: $P \subseteq \pol(B)$ and $Q
+\subseteq \pol(A)$.
+
+If $(A, B)$ is tight, $P \subseteq A$ and $Q \subseteq B$, and $\mu = 1$
+works for every $t$. So if every factorisation of $F$ is tight,
+$e^{\rho_{\mathrm{sw}}}$ is a map $H \ctp H \to \cunitp$ for every reading
+of $\alpha$, on every object; in particular it is a uniform point.
+
+Conversely, let $(A, B)$ be a factorisation of $F$ that is not tight, and
+read $\alpha$ on $(\{\sy a\}, e^{w_{\sy a}})$. Suppose first that some $q
+\in \pol(A)$ is not in $B$. Let $U$ be satisfied by the $a e_1$ with $a
+\in A$, and $X$ by the $b x_1$ with $b \in B$ and by $q x_1 + x_2$; the
+tests meet the points in $ab\emptyconf$ and $qa\emptyconf$, accepted as
+$AB = F$ and $qA \subseteq F$, so $\alpha$ is a \slack\ type. A map $f
+\colon \alpha \to \alpha$ sends $e_1$ to some $c e_1$ with $c \in A$, and
+$a e_1$ to $ac e_1$, so $cA \subseteq A$ and $c = 1$, as $A$ is finite.
+So $h := e_1 \cdot x_1$ meets every map $f$ in $x_1 \circ f \circ e_1 =
+\emptyconf$, and $t \cdot h = (a e_1) \cdot (b x_1)$ for $t = ab \in F$:
+$h$ is a point of $H$, with $u_h = e_1$ and $y_h = x_1$. Its section $g$
+sends $e_1$ to $e_1$, so $\mu g$ is a map only for $\mu = 1$; and $(q x_1
++ x_2) \circ g = q x_1$ is no test, as $q \notin B$. So for $t = 1$ no
+$\mu$ works, and $e^{\rho_{\mathrm{sw}}}$ is not a uniform point. Suppose
+next that some $p \in \pol(B)$ is not in $A$. Let $U$ be satisfied by the
+$a e_1$ with $a \in A$ and by $p e_1 + e_2$, and $X$ by the $b x_1$ with
+$b \in B$; again $\alpha$ is a \slack\ type. A map $f$ has $x_1 \circ f =
+c x_1$ with $cB \subseteq B$, so $c = 1$, and $h := e_1 \cdot x_1$ is a
+point of $H$, as before. The morphism $\mu g$ sends $a e_1$ to $\mu a e_1$
+and $p e_1 + e_2$ to $\mu p e_1$, so it is a map only if $\mu (A \cup
+\{p\}) \subseteq A$, which is impossible, as $A \cup \{p\}$ has more
+elements than $A$. So no $\mu$ works, for any $t$.
+
+For $\lambda > 0$ and a \slack\ type $A = (\Psi, U, X)$ at $\foc_F$, let
+$A_\lambda := (\Psi, U, \lambda X)$, whose tests are the $\lambda x$ with
+$X(x)$; it is a \slack\ type at $\foc_{\lambda F}$. A morphism is a map
+$A \to B$ exactly when it is a map $A_\lambda \to B_\lambda$; the unit
+$\cunitp$ at $\foc_F$ goes to the unit at $\foc_{\lambda F}$; and $(A
+\ctp B)_\lambda = A_\lambda \ctp B_\lambda$ and $(A \multimap
+B)_\lambda = A_\lambda \multimap B_\lambda$: the points are the same, a
+morphism $z$ is a test of $A_\lambda \ctp B_\lambda$ exactly when
+$\lambda^{-1} z$ is a test of $A \ctp B$
+(Definition~\ref{cfg:def-types}), and the tests of an implication are the
+products of a point and a test. So $A \mapsto A_\lambda$, a bijection between the interpretations
+at the two foci, carries the interpretation of each formula built from
+atoms and $\unitp$ by $\tp$ and $\multimap$ at $\foc_F$ to its
+interpretation at $\foc_{\lambda F}$, and it keeps maps; so a series is a
+uniform point of such a sequent at $\foc_F$ exactly when it is one at
+$\foc_{\lambda F}$. With $\lambda = 1/t$, this is the last claim of~(2).
+
+\emph{Factorisations.} By logarithms, the claims of~(3) become claims on
+finite sets of real numbers under addition. For such a set $E$ with $0
+\in E$, a factorisation of $E$ is a pair $(E_1, E_2)$ of subsets with $0
+\in E_1 \cap E_2$ and $E_1 + E_2 = E$, where $E_1 + E_2$ is the set of
+the sums; so $E_1, E_2 \subseteq E$. Let $\pol(E_1)$ be the set of the
+$q$ with $q + E_1 \subseteq E$; then $E_2 \subseteq \pol(E_1)$ and $E_1
+\subseteq \pol(E_2)$, and the factorisation is tight when $\pol(E_1) =
+E_2$ and $\pol(E_2) = E_1$. A progression of $k$ terms is a set $\{s +
+id : 0 \le i < k\}$ with $d \ne 0$. The logarithm carries a finite set
+$F$ of positive numbers with $1 \in F$, its factorisations, $\pol$,
+tightness and geometric progressions to these notions, and $F/t$ to a
+translate. For finite nonempty sets $S$ and $S'$ of real numbers, $|S +
+S'| \ge |S| + |S'| - 1$, and if $|S|, |S'| \ge 2$ and equality holds,
+$S$ and $S'$ are progressions with one difference. Indeed, list $S$ as
+$s_1 < \dots < s_m$ and $S'$ as $s'_1 < \dots < s'_n$: along every path
+from $(1, 1)$ to $(m, n)$ that raises one index by one at each step, the
+sums $s_i + s'_j$ increase strictly, so there are at least $m + n - 1$
+of them; if there are exactly $m + n - 1$, every such path lists all of
+$S + S'$ in increasing order, and two paths that differ only in passing
+through $(i + 1, j)$ or through $(i, j + 1)$ give $s_{i+1} + s'_j = s_i
++ s'_{j+1}$, so $s_{i+1} - s_i = s'_{j+1} - s'_j$ for all $i < m$ and $j
+< n$.
+
+\begin{lemma}[Factorisations]\label{cfg:lem-factorisations}
+Let $(E_1, E_2)$ be a factorisation of a finite set $E$ of real numbers
+with $0 \in E$.
+\begin{enumerate}
+\item If $E_1 = \{0\}$ or $E_2 = \{0\}$, the factorisation is tight.
+\item If $q \in \pol(E_1)$ and $q \notin E_2$, then $|E_1| \ge 2$ and
+  $|E| \ge |E_1| + |E_2|$, and if $|E| = |E_1| + |E_2|$, $E$ is a
+  progression of $|E|$ terms.
+\item If $E$ is a progression of four terms or more, some factorisation
+  of $E$ is not tight.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) If $E_1 = \{0\}$, then $E_2 = E$, $\pol(E_1) = E$, and $\pol(E) =
+\{0\}$, as $q + E \subseteq E$ fails at $\max E$ for $q > 0$ and at $\min
+E$ for $q < 0$; symmetrically if $E_2 = \{0\}$.
+
+(2) As $q + E_1 \subseteq E$, $E_1 + (E_2 \cup \{q\}) = E$, with $|E_2
+\cup \{q\}| = |E_2| + 1$, and $E_1 \ne \{0\}$ by~(1). The bound above
+gives $|E| \ge |E_1| + |E_2|$, and in the case of equality $E_1$ and $E_2
+\cup \{q\}$ are progressions with one difference, so their sum $E$ is a
+progression of $|E|$ terms.
+
+(3) Write $E = \{jd : -m \le j \le M\}$ with $m, M \ge 0$ and $m + M \ge
+3$; replacing $d$ by $-d$ exchanges $m$ and $M$, so we may assume that $m
+= 0$, or that $m \ge 2$ and $M \ge 1$. Then $E_1 := \{0, d\}$ and $E_2 :=
+\{-md\} \cup \{jd : -m + 2 \le j \le M - 1\}$ contain $0$, $E_1 + E_2 =
+E$, and $q := (-m + 1)d$ has $q + E_1 \subseteq E$ and $q \notin E_2$.
+\end{proof}
+
+\begin{lemma}[Jumps]\label{cfg:lem-jumps}
+Let $(E_1, E_2)$ be a factorisation of a finite set $E$ of real numbers
+with $0 \in E$, and let $q \in \pol(E_1)$, $q \notin E_2$. For each $\xi
+\in E_1$ choose $r(\xi) \in E_1$ with $q + \xi - r(\xi) \in E_2$, and let
+$J := q - E_2$. Then $\xi + q - \delta \in E$ for all $\xi \in E_1$ and
+$\delta \in J$, and $r$ has a cycle $\xi_0 \mapsto \xi_1 \mapsto \dots
+\mapsto \xi_{k-1} \mapsto \xi_0$ of distinct elements, with $2 \le k \le
+|E_1|$, whose jumps $\delta_i := \xi_{i+1} - \xi_i$, with $\xi_k :=
+\xi_0$, lie in $J$, are not $0$ and sum to $0$.
+\begin{enumerate}
+\item If $\xi$, $\xi + \delta$ and $\xi + 2\delta$ lie in $E_1$ for some
+  $\delta \in J$, then $E$ contains the progression $\xi + q + \{-\delta,
+  0, \delta, 2\delta\}$.
+\item If $k = 2$, $E$ contains the progression $\xi_0 + q + \{-\delta_0,
+  0, \delta_0, 2\delta_0\}$.
+\item If $k = 3$, $E$ contains a progression of four terms, or $|E| \ge
+  9$.
+\item If $k = 4$ and the $\delta_i$ take at most three values, $E$
+  contains a progression of four terms.
+\item If $|E_1| = 2$ or $|E_2| = 2$, $E$ contains a progression of four
+  terms.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+As $q + \xi \in E = E_1 + E_2$, $r(\xi)$ exists, and $r(\xi) - \xi = q -
+(q + \xi - r(\xi)) \in J$. As $q \notin E_2$, $0 \notin J$, so $r$ has no
+fixed point, and following $r$ from an element of the finite set $E_1$
+reaches a cycle, of length $k \ge 2$. For $\delta \in J$, $q - \delta \in
+E_2$, so $\xi + q - \delta \in E_1 + E_2 = E$.
+
+(1) $\xi + q - \delta \in E$, and $\xi + q$, $\xi + \delta + q$ and $\xi +
+2\delta + q$ lie in $q + E_1 \subseteq E$; and $\delta \ne 0$.
+
+(2) Here $\delta_1 = -\delta_0$; $E$ contains $\xi_0 + q - \delta_0$,
+$\xi_1 + q - \delta_0 = \xi_0 + q$, $\xi_0 + q - \delta_1 = \xi_0 + q +
+\delta_0$ and $\xi_1 + q - \delta_1 = \xi_0 + q + 2\delta_0$.
+
+(3) Any two of the three jumps are cyclically adjacent, and if two are
+equal, (1) applies at the element where the first of them begins.
+Otherwise let $a := \delta_0$ and $b := \delta_0 + \delta_1$, so that the
+cycle is $\xi_0$, $\xi_0 + a$, $\xi_0 + b$, its jumps $a$, $b - a$ and
+$-b$ are distinct and not $0$, and $\lambda := b/a \notin \{0, 1, 2, -1,
+\frac12\}$. Then $E$ contains $\xi_0 + \{0, a, b\} + q - \{a, b - a,
+-b\} = \xi_0 + q - a + P$, with
+\begin{leftdisplay}
+&P := \{0, a, b\} + \{0, 2a - b, a + b\} = \{ia + jb : (i, j) \in I\},\\
+&I := \{(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1), (2, -1), (3,
+  -1), (1, 2)\}.
+\end{leftdisplay}
+Two of these nine values coincide only if $\lambda = (i - i')/(j' - j)$
+for some $(i, j)$ and $(i', j')$ in $I$ with $j \ne j'$, that is, for
+$\lambda \in \{0, \pm 1, 2, 3, \frac12, \frac32, \frac13, \frac23, -2,
+-\frac12\}$; so, besides the excluded values, only for $\lambda \in \{3,
+\frac32, \frac13, \frac23, -2, -\frac12\}$. There $P$ is $a$ times
+$\{-1, 0, 1, 2, 3, 4, 5, 7\}$, $\frac12 \{0, 1, 2, 3, 4, 5, 7, 8\}$,
+$\frac13 \{0, 1, 3, 4, 5, 6, 7, 8\}$, $\frac13 \{0, 2, 3, 4, 5, 6, 7,
+8\}$, $\{-3, -2, -1, 0, 1, 2, 4, 5\}$ and $\frac12 \{-1, 0, 1, 2, 3, 4, 5,
+7\}$, each of which contains a progression of four terms. Otherwise the
+nine values are distinct, and $|E| \ge 9$.
+
+(4) Two of the four jumps are equal. If two cyclically adjacent ones
+are, (1) applies. Otherwise two opposite ones are; rotating the cycle,
+let $\delta_0 = \delta_2 =: \delta$. Then $E$ contains $\xi_0 + q -
+\delta$, $\xi_1 + q - \delta = \xi_0 + q$, $\xi_2 + q - \delta_1 = \xi_0
++ q + \delta$ and $\xi_3 + q - \delta_1 = \xi_0 + q + 2\delta$.
+
+(5) If $|E_1| = 2$, then $k = 2$, and (2) applies. If $|E_2| = 2$, the
+jumps take at most two values, as $J$ has two elements. If two
+cyclically adjacent ones are equal, (1) applies; otherwise they alternate
+between two values $\delta$ and $\delta'$, so $k$ is even, $\tfrac{k}{2}
+(\delta + \delta') = 0$ and $\xi_2 = \xi_0 + \delta + \delta' = \xi_0$,
+which forces $k = 2$, where (2) applies.
+\end{proof}
+
+\emph{Proof of~(3).} By~(2), for $t \in F$, $e^{\rho_{\mathrm{sw}}}$ is a
+uniform point at $\foc_F$ exactly when every factorisation of $F/t$ is
+tight; $F/t$ contains $1$, has as many elements as $F$, and is, or
+contains, a geometric progression of $k$ terms exactly when $F$ is, or
+does. Let $E$ be the set of the logarithms of the elements of $F/t$. If
+$F$ is a geometric progression of $k \ge 4$ terms, $E$ is a progression
+of $k$ terms, and Lemma~\ref{cfg:lem-factorisations}(3) gives a
+factorisation that is not tight. Let now $(E_1, E_2)$ be a factorisation
+of $E$ that is not tight, with, up to exchanging $E_1$ and $E_2$, some $q
+\in \pol(E_1)$ not in $E_2$. By Lemma~\ref{cfg:lem-factorisations}(1)
+and~(2), $|E_1|, |E_2| \ge 2$ and $|E| \ge |E_1| + |E_2|$. If $|E| \le
+5$, then $|E| = |E_1| + |E_2|$, as $|E| \le |E_1| |E_2| = 4$ when $|E_1|
+= |E_2| = 2$, and $|E_1| + |E_2| \ge 5$ otherwise; so $E$ is a
+progression of four or five terms, by
+Lemma~\ref{cfg:lem-factorisations}(2). If $E$ contains no progression of
+four terms, then $|E_1|, |E_2| \ge 3$, by Lemma~\ref{cfg:lem-jumps}(5),
+and $|E| \ge |E_1| + |E_2| + 1
+\ge 7$, as equality in Lemma~\ref{cfg:lem-factorisations}(2) would make
+$E$ a progression of at least six terms. If moreover $|E| \le 8$, then
+$|E_1| + |E_2| \le 7$, so $|E_1| \le 4$, and the map $r$ of
+Lemma~\ref{cfg:lem-jumps} has a cycle of length $k \le 4$; $k = 2$ and $k
+= 3$ give a progression of four terms or $|E| \ge 9$, by
+Lemma~\ref{cfg:lem-jumps}(2) and~(3), and $k = 4$ forces $|E_1| = 4$ and
+$|E_2| = 3$, so that the jumps, in $J = q - E_2$, take at most three
+values, and Lemma~\ref{cfg:lem-jumps}(4) gives a progression. Each case
+contradicts the assumptions; so every factorisation of $E$ is tight when
+$E$ has at most five elements and is no progression of four or five
+terms, and when it has at most eight elements and contains no
+progression of four terms.
+
+At $\{1, 2, 3, 4, 8\}$, a factorisation $(F_1, F_2)$ has $3$ in $F_1$ or
+in $F_2$, as $3$ is a product of two elements only as $1 \cdot 3$; and
+$3x$ lies in the set only for $x = 1$, so the other side is $\{1\}$, and
+the factorisation is tight by Lemma~\ref{cfg:lem-factorisations}(1). At
+$\{1, 2, 3, 4, 6, 8\}$, $(\{1, 2\}, \{1, 3, 4\})$ is a factorisation, and
+$2 \in \pol(\{1, 2\})$ is not in $\{1, 3, 4\}$. At $F = \{1, \frac43, 2,
+\frac83, 3, 4, 6, 12, 18\}$, $(\{1, 2, 3\}, \{1, \frac43, 6\})$ is a
+factorisation, with nine distinct products, and $2 \in \pol(\{1, 2,
+3\})$ is not in $\{1, \frac43, 6\}$. The elements of this $F$ are the
+$2^i 3^j$ with $(i, j)$ in the set $I$ of the proof of
+Lemma~\ref{cfg:lem-jumps}(3), whose rows $j = -1, 0, 1, 2$ hold $i \in
+\{2, 3\}$, $\{0, 1, 2\}$, $\{0, 1, 2\}$ and $\{1\}$. A geometric
+progression of four terms in $F$ has as ratio a quotient $2^d 3^e$ of two
+elements, so its exponents form a progression of four terms in $I$: with
+$e = 0$ it would lie in one row, which has at most three points, and with
+$e \ne 0$ it would meet the four rows in turn, with $e = \pm 1$, so that,
+read from the row $j = -1$, $i_0 + 3d = 1$ for some $i_0 \in \{2, 3\}$,
+which no integer $d$ satisfies. With the first part of the proof, nine is
+the least number of elements of a set without such a progression at whose
+focus $e^{\rho_{\mathrm{sw}}}$ is not a uniform point. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{cfg:lem-merging}}\label{cfg:app-merging}
 % ---------------------------------------------------------------------------
 
@@ -4490,3 +5164,656 @@ $F_2$ and $\ell_1$ in that of $F_3$, and $\ell_4$ is in the left summand
 of all three. Each $e^\ell$ is nonzero, as the injections are split, and
 series with positive weights do not cancel; so both projections of each
 $F_i$ send $\sum_\ell \mu_\ell e^\ell$ to nonzero series. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Theorem~\ref{cfg:thm-equal-series}}\label{cfg:app-equal-series}
+% ---------------------------------------------------------------------------
+
+(b)$\Rightarrow$(a) is Lemma~\ref{cfg:lem-structure-series}, as
+equivalent structures have the same series. If (a) holds, then $\lb \pi
+\rb_{\mathbb N} = \mathrm{rel}(\lb \pi \rb) = \mathrm{rel}(\lb \pi' \rb) =
+\lb \pi' \rb_{\mathbb N}$ by Lemma~\ref{cfg:lem-series-relation}(3).
+Let $\lb \pi \rb_{\mathcal V} = \lb \pi' \rb_{\mathcal V}$ for a family
+$\mathcal V$ of infinite sets, for instance $\mathbb N$. Rename the
+elements of each $V_\alpha$ by a bijection so that no $V_\alpha$ contains
+a pair, a triple or the point $\ast$, and interpret the atoms that do not
+occur in the sequent by infinite sets as well; this keeps the equality of
+the relations, as the relational interpretation commutes with bijections
+of the sets, and it does not touch the structures. These are de
+Carvalho's assumptions after his Definition~4.22, and they make the union
+of the sets infinite, as the proof of his Theorem~4.36, through his
+Theorem~4.20, requires \cite{DeCarvalho2018}. By
+Lemma~\ref{cfg:lem-structure-relation}, the experiments on $\mathcal
+N(\pi)$ and on $\mathcal N(\pi')$ have the same results. Both are
+cut-free typed structures with the same conclusions, names and types, so
+his Theorem~4.36 gives $\mathcal N(\pi) \equiv
+\mathcal N(\pi')$.\footnote{De Carvalho's proof of his Theorem~4.36
+leaves three steps implicit, which hold here. In the proof of his
+Theorem~4.20, the injective experiments can be taken atomic, with the
+label of each axiom in the set of its atom, as these sets are infinite;
+his Lemma~4.29 then lets the points $x_1$ and $x$ of that proof be the
+results of these experiments, which are injective, and their images under
+his map $U$ are results of typed experiments, so that they lie in $\lb
+(R, T) \rb$. In the proof of his Theorem~4.36, the point $y'$ is
+injective, as his Fact~4.34 requires, because it is balanced (his
+Fact~4.33) and has the image $U \circ y' = U \circ y$ of an injective
+balanced point; and $y$ lies in $\lb R' \rb$, as his Lemma~4.35
+requires, because $y = \tau \cdot y'$ for a renaming $\tau$, by his
+Fact~4.34 again, and his relations are closed under renamings (his
+Definition~4.8). His two points can coincide, for instance when the
+structure has no box: at most two points is what the proof gives and
+uses.} Conversely (b) gives equal relations for every $\mathcal V$ by
+Lemma~\ref{cfg:lem-structure-relation}, as an isomorphism of structures
+carries experiments to experiments with the same results. So (a), (b) and
+the equality of the relations with $\mathbb N$ are equivalent, and the
+statements about relations hold. Finally, Taylor expansion is defined on
+the structure \cite[Def.~2.7]{DeCarvalho2018}, and an isomorphism of
+structures carries it to an isomorphic expansion, so (b) gives~(c); and
+(c) gives that the structures without their types are equivalent
+\cite[Cor.~3.51]{DeCarvalho2018}, hence, as their conclusions have the
+same types, that they are equivalent as typed structures
+\cite[Fact~1.13]{DeCarvalho2018}. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-structure-relation}}\label{cfg:app-structure-relation}
+% ---------------------------------------------------------------------------
+
+By induction on $\pi$, comparing de Carvalho's experiments
+\cite[Def.~4.22]{DeCarvalho2018}, with $V_\alpha$ for $\alpha$ and for
+$\alpha^*$, with the relational interpretation, rule by rule. An axiom
+link takes a value $(v, v)$, $v \in V_\alpha$: the identity relation.
+The $\unitp$- and $\unitm$-cells take the value $\ast$. The $\tp$- and
+$\tm$-cells pair the values of their premises, as the relations of the
+rules of $\tp$ and of ${\multimap}$ do. The ${?}$-cell of weakening takes
+the empty multiset, the new ${?}$-cell of dereliction takes $[a]$ for the
+value $a$ of its premise, and the ${?}$-cell of contraction, whose
+premises are those of the two merged cells, takes the sum of their
+multisets. For promotion, an experiment chooses a finite multiset of
+experiments on the content, one for each copy of the box; the main door
+takes the multiset $[b_1, \dots, b_n]$ of the values of the copies at its
+premise, and each new ${?}$-cell takes the sum over the copies of the
+multisets that the removed ${?}$-cell would take in them, a premise at the
+depth of the content contributing $[a]$ for its value $a$ and a deeper one
+its multiset. For the points $(m^i_1, \dots, m^i_n, b_i)$ of the
+relation of $\pi_0$ chosen by the copies, this is the point $(\sum_i
+m^i_1, \dots, \sum_i m^i_n, [b_1, \dots, b_n])$ of the promotion in the
+relational model. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-structure-series}}\label{cfg:app-structure-series}
+% ---------------------------------------------------------------------------
+
+\emph{Networks.} Let $f_1, \dots, f_n$ be morphisms on copies of
+interfaces, each symbol in at most two of them, as an output of one and an
+input of the other, and let $S$ be the set of the symbols in two.
+Composing them along $S$, in any order and with any symmetries, gives
+$\E_S[f_1 \cdots f_n]$. Indeed, $g \circ f = \E_Q[f \cdot g]$ and $f
+\otimes g = f \cdot g$ (Definition~\ref{copying:def-cfg}); $\E_Q[Z \cdot
+Z'] = \E_Q[Z] \cdot Z'$ when $Z'$ has no literal on $Q$, as a complete
+matching on $Q$ of $K K'$ is one of $K$ and leaves $K'$ as it is; $\E_Q
+\E_{Q'} = \E_{Q \cup Q'}$ for disjoint $Q$ and $Q'$, as a complete
+matching on $Q \cup Q'$ splits into its parts and contraction can be
+staged (proof of Theorem~\ref{copying:thm-cfg}); and symmetries relabel.
+So the series of a structure is the composite of the morphisms its cells
+and boxes carry, along its edges and crossings. It does not depend on the
+order of the premises of a ${?}$-cell, as $\dup^{(k)}$ absorbs the
+symmetries of its $k$ outputs, nor on the order of the crossings of a
+border, as $(f \circ \sigma)^\sharp = f^\sharp \circ \sigma$ for a
+symmetry $\sigma$ by the uniqueness of lifts; so equivalent structures
+have the same series.
+
+\emph{Induction on $\pi$}, with the series of the rules
+(Lemma~\ref{cfg:lem-unit-proofs}(2), and the rules of ${\multimap}$ in
+Subsection~\ref{cfg:generic}). An axiom gives the identity of $\lb
+\alpha \rb$ on both sides, and the right rule of the unit gives
+$\emptyconf$, the empty product. Exchange composes the series with a
+symmetry, which renames its symbols, and adds no cell. The left rules of
+the unit and of $\tp$ and the right rule of ${\multimap}$ rename the
+symbols of the series of the premise and add a cell that identifies
+copies; the $\unitm$-cell of the left rule of the unit has no symbols.
+The right rule of $\tp$ and the left rule of ${\multimap}$ give the
+product of the series of the premises, renamed, and the structure is the
+union of the two structures with a $\tp$-cell, whose series is that
+product. Weakening gives the product with $\weak = \dup^{(0)}$, the
+series of a ${?}$-cell without premises. Dereliction composes with $\der
+= \der \circ \dup^{(1)}$ at the hypothesis, the series of a ${?}$-cell
+with one premise at its depth. Contraction composes with $\dup$ at two
+hypotheses, the conclusions of ${?}$-cells with $k_1$ and $k_2$
+premises; by coassociativity and the counit, $(\dup^{(k_1)} \otimes
+\dup^{(k_2)}) \circ \dup = \dup^{(k_1 + k_2)}$ (proof of
+Lemma~\ref{cfg:lem-formula-trees}(3)), the series of the merged cell.
+
+For promotion, let $\pi_0$ prove ${!B_1}, \dots, {!B_n} \vdash D$, and let
+$o_i$ be the ${?}$-cell of ${!B_i}$ in $\mathcal N(\pi_0)$, with $k_i$
+premises. By the networks and induction, $\lb \pi_0 \rb = \lb \mathcal
+N(\pi_0) \rb = f \circ c$, where $c := (\dup^{(k_1)} \otimes \dots
+\otimes \dup^{(k_n)})$, followed by a symmetry that orders the copies,
+and $f$ is the composite of the rest of $\mathcal N(\pi_0)$ with $\der$
+at each premise of an $o_i$ at depth $0$ and the identity at each premise
+that enters a box. This $f$ is the series that the definition gives the
+content of the new box, whose crossings are the premises of the $o_i$.
+For a commutative comonoid, $\dup$ and $\weak$ are morphisms of comonoids
+into the tensor comonoids, and so are their tensors and composites with
+symmetries; so $c$ is a morphism of comonoids from the comonoid of the
+context ${!B_1} \otimes \dots \otimes {!B_n}$ to that of the crossings,
+and $f^\sharp \circ c$ is a morphism of comonoids with $\der \circ
+f^\sharp \circ c = f \circ c$. By the uniqueness of lifts
+(Theorem~\ref{copying:thm-lafont} and
+Corollary~\ref{cfg:cor-free-exponential}), $\lb \pi \rb = (f \circ
+c)^\sharp = f^\sharp \circ c$. This is the series of $\mathcal N(\pi)$:
+the box carries $f^\sharp$, and each new ${?}$-cell carries
+$\dup^{(k_i)}$ with identities, as all its premises enter the box. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-series-relation}}\label{cfg:app-series-relation}
+% ---------------------------------------------------------------------------
+
+\emph{Expansions with implication.} At $A \multimap B$,
+\begin{leftdisplay}
+&p_{(T, S)} \circ i_{(T', S')} = (p_{T'} \circ i_T)^* \otimes (p_S \circ
+  i_{S'}),
+\end{leftdisplay}
+and reorderings act on $T$ and $S$ apart; with $\sum_T i_T \circ p_T =
+\mathrm{id}$ (Subsection~\ref{cfg:generic}), this is the case of
+${\multimap}$ in Lemma~\ref{cfg:lem-formula-trees}(1) and~(2), and~(3)
+is stated for every object. A permutation of leaves is the sum $\sum_m
+W^m / m!$ of the products of wires between the leaves it matches, so by
+Lemma~\ref{cfg:lem-formula-trees}(2) every $p_t \circ i_T$ is wired, and
+its configurations of positive weight have the counts $(m, m')$ with
+$T[m] = t[m']$, every labelling $m$ of $T$ occurring, through the term
+of the identity in $p_T \circ i_T$, composed with $\pi^{-1}$ when $t$ is
+the reordering of $T$ with the permutation $\pi$. For a reordering $T'$
+of $T$, $i_{T'} = i_T \circ \pi$ and $p_{T'} = \pi^{-1} \circ p_T$, so
+the counts read through $T'$ are those read through $T$, permuted; in
+particular, for every expansion $U$ of a shape and every labelling $n$
+with $U[n] = y$, a pair $(x, y)$ of $\mathrm{rel}(h)$ has a witness
+through $U$ with the counts $n$, as two labellings of $U$ with one
+labelled shape differ by an element of $G_U$.
+
+(1) Identities and symmetries: by the above, their relations are the
+diagonals, and symmetries reorder. The evaluation map of $A \multimap B$
+and $\emptyconf = \mathrm{id}_I$ are identities, renamed. By
+Lemma~\ref{cfg:lem-merging}, $\der \circ J_k = Q_1 \circ J_k$ is $\zs$
+for $k \ne 1$ and the identity for $k = 1$, so $p_t \circ \der \circ
+i_{(T_1, \dots, T_k)}$ is $\zs$ unless $k = 1$, and then $p_t \circ
+i_{T_1}$: the relation $\{([x], x)\}$. Likewise $\weak \circ J_k = Q_0
+\circ J_k$ gives $\{([\,], \ast)\}$. By
+Lemma~\ref{cfg:lem-formula-trees}(3), $(p_{t_1} \otimes p_{t_2}) \circ
+\dup = p_{t_1 t_2}$, where the list $t_1 t_2$ has the children of both,
+so $\dup$ has the relation $\{(x_1 + x_2, (x_1, x_2))\}$.
+
+(2) \emph{Composites.} For wired $f \colon X \to Y$ and $g \colon Y \to
+Z$,
+\begin{leftdisplay}
+&p_t \circ g \circ f \circ i_T = \textstyle\sum_U (p_t \circ g \circ
+  i_U) \circ (p_U \circ f \circ i_T),
+\end{leftdisplay}
+over the expansions $U$ of $Y$. A term composes along the ports of the
+leaves of $U$. Configurations $K$ of positive weight of $p_U \circ f
+\circ i_T$ and $K'$ of $p_t \circ g \circ i_U$ have complete matchings
+on these ports exactly when they have the same number of literals on
+each, as each side has one sign per port. Every such matching is
+solvable, its equations joining variables. Following the variables and
+the matched pairs, each literal has at most two neighbours, so the
+literals form paths and cycles; a path leaves its two end literals,
+which now share one variable that no other literal has, and a cycle
+leaves nothing. As $K$ and $K'$ have no plain terms, neither has the
+contraction; so it is wired, with the counts of $K$ on $T$ and of $K'$
+on $t$. All weights are nonnegative, so a configuration has positive
+weight in the composite exactly when it arises in this way. So $g \circ
+f$ is wired, and with the witnesses through every expansion of a shape,
+$\mathrm{rel}(g \circ f) = \mathrm{rel}(g) \circ \mathrm{rel}(f)$.
+\emph{Tensors:} $p_{(t, t')} \circ (f \otimes g) \circ i_{(T, T')}$ is
+the product of $p_t \circ f \circ i_T$ and $p_{t'} \circ g \circ i_{T'}$,
+and products of wired configurations are wired. \emph{Curried forms:} by
+compact closure, $(i_{T_A}^* \otimes p_{T_B}) \circ \Lambda h \circ i_T =
+\Lambda(p_{T_B} \circ h \circ (i_T \otimes i_{T_A}))$, and $\Lambda$
+renames symbols, so $\mathrm{rel}(\Lambda h)$ is $\mathrm{rel}(h)$ with
+$((x, a), b)$ read as $(x, (a, b))$. \emph{Promotion:} let $f \colon D
+\to C$ be wired, $D$ the comonoid of the context ${!A_1} \otimes \dots
+\otimes {!A_p}$, and $t = (t_1, \dots, t_n)$ an expansion of ${!C}$. By
+Lemma~\ref{cfg:lem-formula-trees}(3) and~(1),
+\begin{leftdisplay}
+&p_t \circ f^\sharp \circ i_T = \textstyle\sum_{U_1, \dots, U_n}
+  \bigl(\bigotimes_j p_{t_j} \circ f \circ i_{U_j}\bigr) \circ
+  \bigl(\bigotimes_j p_{U_j}\bigr) \circ \delta^{(n)} \circ i_T,
+\end{leftdisplay}
+over expansions $U_j$ of $D$. As $\delta^{(n)}$ applies $\dup^{(n)}$ to
+each ${!A_i}$ and reorders the copies (Lemma~\ref{cfg:lem-unit-proofs}(1)),
+Lemma~\ref{cfg:lem-formula-trees}(3) gives $(\bigotimes_j p_{U_j}) \circ
+\delta^{(n)} = \sigma \circ p_V$, for a symmetry $\sigma$ and the
+expansion $V$ of $D$ whose list at ${!A_i}$ has the children of the lists
+of all the $U_j$ at ${!A_i}$. By the above, $p_V \circ i_T$ is $\zs$
+unless $V$ and $T$ have one shape, and then a combination, with
+nonnegative coefficients, of permutations of reorderings of $T$ onto $V$,
+every labelling of $T$ occurring. So the configurations of positive
+weight are the products of configurations of positive weight of the
+$p_{t_j} \circ f \circ i_{U_j}$, relabelled along these permutations;
+they are wired, and $\mathrm{rel}(f^\sharp) = \{(x_1 + \dots + x_n, [y_1,
+\dots, y_n]) : (x_j, y_j) \in \mathrm{rel}(f)\}$, the promotion of the
+relational model, where the sum adds the multisets at each ${!A_i}$.
+
+(3) By induction on the proof: each rule builds its series from those of
+its premises by the operations of~(2) and the morphisms of~(1)
+(Lemma~\ref{cfg:lem-unit-proofs}(2), and the rules of ${\multimap}$ in
+Subsection~\ref{cfg:generic}), with an identity at an axiom, of relation
+$\{(n, n)\}$ on an atom, and cut by composition; the relational model
+interprets each rule by the same construction on relations. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Proposition~\ref{cfg:prop-two-elements}}\label{cfg:app-two-elements}
+% ---------------------------------------------------------------------------
+
+For a bijection $\beta$ from the six atoms $u_j$ and $v_j$, $j = 0, 1,
+2$, to the six \emph{slots} $(k, 0)$ and $(k, 1)$, $k = 0, 1, 2$, let
+$\pi_\beta$ be the proof built as in the proposition in which the copy
+$w_k$ of $w$ is applied first to $\beta^{-1}(k, 0)$ and then to
+$\beta^{-1}(k, 1)$; so $\pi$ and $\pi'$ are two of them. Each $\pi_\beta$
+has seven axioms, three left rules of the unit, six left rules of
+${\multimap}$, six derelictions, three left rules of $\tp$ and four
+contractions: $29$ rules besides exchange.
+
+(1) By Definition~\ref{cfg:def-structures}, $\mathcal N(\pi_\beta)$ has
+no box; it has an axiom link from $x$ to $z$, a ${?}$-cell on $y$ whose
+premises are three $\tm$-cells, the $j$-th with the left premise $u_j$
+and the right premise $v_j$, a ${?}$-cell on $w$ whose premises are three
+$\tp$-cells, the $k$-th with the left premise $(k, 0)$ and as right
+premise a $\tp$-cell with the left premise $(k, 1)$ and a $\unitm$-cell
+on the right, and an axiom link from each of the six atoms to its slot
+under $\beta$. An isomorphism that fixes the names of the conclusions maps
+each ${?}$-cell to itself and preserves left premises and the targets of
+the cells \cite[Def.~1.11]{DeCarvalho2018}; so it permutes the copies of
+$y$ by some $\sigma$, mapping $u_j$ to $u_{\sigma(j)}$ and $v_j$ to
+$v_{\sigma(j)}$, and the copies of $w$ by some $\tau$, mapping $(k, i)$
+to $(\tau(k), i)$; and as it maps axiom links to axiom links, its image
+is $\mathcal N(\pi_{\beta'})$ for the bijection $\beta' = (\sigma, \tau)
+\cdot \beta$ that sends $u_{\sigma(j)}$ to $(\tau(k), i)$ when $\beta$
+sends $u_j$ to $(k, i)$, and likewise for the $v_j$. Conversely, every
+such renaming is an isomorphism. So $\mathcal N(\pi_\beta) \equiv
+\mathcal N(\pi_{\beta'})$ exactly when $\beta' = (\sigma, \tau) \cdot
+\beta$ for some permutations $\sigma$ and $\tau$.
+
+(2) Call a copy of $w$ a $uu$-copy when both its slots receive atoms
+$u_j$, and a $vv$-copy when both receive atoms $v_j$. In $\pi$, $w_0$ is
+the only $uu$-copy and $w_1$ the only $vv$-copy, and they share exactly
+one copy of $y$, the $0$-th, whose atoms both lie in slots of the form
+$(k, 0)$. In $\pi'$, $w_0$ and $w_2$ are the only $uu$- and $vv$-copies,
+and they share exactly the $1$-st copy of $y$, whose atoms both lie in
+slots of the form $(k, 1)$. Renamings keep these features, so $\mathcal
+N(\pi) \not\equiv \mathcal N(\pi')$ by~(1).
+
+(3) Let $V := V_\alpha$. Rule by rule, as each axiom carries one point
+of $V$ to both its ends, $\lb \pi_\beta \rb_{\mathcal V}$ is the set of
+the tuples $(v, P(f), C_\beta(f), v)$, for $v \in V$ and maps $f$ from
+the six atoms to $V$, where
+\begin{leftdisplay}
+&P(f) = [(f(u_j), f(v_j)) : j = 0, 1, 2],\\
+&C_\beta(f) = [(f(\beta^{-1}(k, 0)), (f(\beta^{-1}(k, 1)), \ast)) : k =
+  0, 1, 2].
+\end{leftdisplay}
+Write $st$ for the pair $(s, t)$ in $P$, and for the point $(s, (t,
+\ast))$ in $C$, and write $w_k = st$ when the copy $w_k$ has this point.
+In $\pi$, $w_0 = ab$, $w_1 = cd$ and $w_2 = eg$ fix $f$, with the pairs
+$ac$, $be$ and $gd$ of the copies of $y$; so the tuples of $\lb \pi
+\rb_{\mathcal V}$ are those with $P = [ac, be, gd]$ and $C = [ab, cd,
+eg]$, for all $a, b, c, d, e, g \in V$. In $\pi'$, $w_0 = p_0p_1$, $w_1 =
+q_0q_1$ and $w_2 = r_0r_1$ give the pairs $p_0q_0$, $p_1r_1$ and
+$q_1r_0$; so a tuple with $C = [ab, cd, eg]$ lies in $\lb \pi'
+\rb_{\mathcal V}$ exactly when $P$ is $[p_0q_0, p_1r_1, q_1r_0]$ for one
+of the six orders $(p_0p_1, q_0q_1, r_0r_1)$ of $ab$, $cd$ and $eg$:
+\begin{leftdisplay}
+&(\mathrm{o}1)\ (ab, cd, eg) \mapsto [ac, bg, de], \qquad
+  &&(\mathrm{o}2)\ (ab, eg, cd) \mapsto [ae, bd, gc],\\
+&(\mathrm{o}3)\ (cd, ab, eg) \mapsto [ca, dg, be], \qquad
+  &&(\mathrm{o}4)\ (cd, eg, ab) \mapsto [ce, db, ga],\\
+&(\mathrm{o}5)\ (eg, ab, cd) \mapsto [ea, gd, bc], \qquad
+  &&(\mathrm{o}6)\ (eg, cd, ab) \mapsto [ec, gb, da].
+\end{leftdisplay}
+The map $\Phi$ that reverses every pair of $P$ and exchanges the two
+points of every element of $C$ carries $\lb \pi \rb_{\mathcal V}$ onto
+$\lb \pi' \rb_{\mathcal V}$, for every $V$. It carries the tuple of $\pi$
+with $w_0 = ab$, $w_1 = cd$ and $w_2 = eg$ to the tuple with $P = [ca,
+eb, dg]$ and $C = [ba, dc, ge]$, which is the tuple of $\pi'$ with $w_0 =
+dc$, $w_1 = ge$ and $w_2 = ba$; and it carries the tuple of $\pi'$ with
+$w_0 = p_0p_1$, $w_1 = q_0q_1$ and $w_2 = r_0r_1$ to the tuple of $\pi$
+with $w_0 = r_1r_0$, $w_1 = p_1p_0$ and $w_2 = q_1q_0$. As $\Phi$ is an
+involution, the two inclusions give $\Phi \lb \pi \rb_{\mathcal V} = \lb
+\pi' \rb_{\mathcal V}$; so $\lb \pi \rb_{\mathcal V} \subseteq \lb \pi'
+\rb_{\mathcal V}$ implies $\lb \pi' \rb_{\mathcal V} = \Phi \lb \pi
+\rb_{\mathcal V} \subseteq \Phi \lb \pi' \rb_{\mathcal V} = \lb \pi
+\rb_{\mathcal V}$.
+
+(4) If $V$ has one element, each relation has one tuple, the same.
+
+(5) Let $V = \{0, 1\}$. By~(3) it suffices to show that $[ac, be, gd]$
+is one of the six multisets (o1)--(o6) for all $a, b, c, d, e, g \in V$.
+Exchanging $0$ and $1$ everywhere commutes with the display, so we may
+take $e = 0$ when $e \ne g$; write $\bar s := 1 - s$.
+\begin{itemize}
+\item $e = g = s$ and $d = s$: the multiset is $[ac, bs, ss]$, which is
+  (o1).
+\item $e = g = s$, $d = \bar s$ and $a = s$: it is $[sc, bs, s\bar s]$,
+  which is (o5), $[ss, s\bar s, bc]$, when $c = s$ or $b = s$, and (o6),
+  $[s\bar s, s\bar s, \bar s s]$, when $b = c = \bar s$.
+\item $e = g = s$, $d = \bar s$ and $a = \bar s$: it is $[\bar s c, bs,
+  s\bar s]$, which is (o3), $[s\bar s, \bar s s, bs]$, when $c = s$; when
+  $c = \bar s$ it is (o2), $[\bar s s, \bar s\bar s, s\bar s]$, if $b =
+  \bar s$, and (o6), $[s\bar s, ss, \bar s\bar s]$, if $b = s$.
+\item $e = 0$, $g = 1$ and $a = 0$: it is $[0c, b0, 1d]$, which is (o5),
+  $[00, 1d, bc]$, when $c = 0$ or $b = 0$; when $b = c = 1$ it is (o3),
+  $[10, 01, 10]$, if $d = 0$, and (o1), $[01, 11, 10]$, if $d = 1$.
+\item $e = 0$, $g = 1$ and $a = 1$: it is $[1c, b0, 1d]$, which is (o2),
+  $[10, 1d, 1c]$, when $b = 1$; when $b = 0$ it is (o2), $[10, 00, 10]$,
+  if $c = d = 0$, (o3), $[11, 11, 00]$, if $c = d = 1$, and (o4), $[c0,
+  d0, 11]$, if $c \ne d$.
+\end{itemize}
+
+(6) Let $V = \{0, 1, 2\}$. The tuple with $v = 0$, $P = [00, 01, 12]$
+and $C = [00, 01, 21]$ lies in $\lb \pi' \rb_{\mathcal V}$: the pairs
+$00$, $01$ and $12$ of the copies $0$, $1$ and $2$ of $y$ give $w_0 =
+u_0u_1 = 00$, $w_1 = v_0u_2 = 01$ and $w_2 = v_2v_1 = 21$. It does not
+lie in $\lb \pi \rb_{\mathcal V}$. The point $2$ occurs once in $P$, as
+the second member of $12$, so once among the atoms, as an atom $v_j$; in
+$C$ it is the first point of $21$, and in $\pi$ the copies of $w$ that
+receive an atom $v_j$ first are $w_1 = v_0v_2$ and $w_2 = v_1u_2$. If
+$w_1 = 21$, then the $0$-th copy of $y$ is $12$, so $u_0 = 1$, and $w_0
+= u_0u_1$ begins with $1$, but no element of $C$ does. If $w_2 = 21$,
+then the $1$-st copy of $y$ is $12$ and $u_2 = 1$; but the $2$-nd copy
+of $y$, $u_2v_2$, is $00$ or $01$, so $u_2 = 0$.
+
+(7) A bijection between two sets carries the relations of a proof with
+the one onto its relations with the other, so (4), (5) and (6) hold for
+all sets of one, two and three elements, and both relations are empty
+when $V$ is. If $V$ has three or more elements, the relation of each
+$\pi_\beta$ with a subset $F$ of $V$ is, by the formula of~(3), the part
+of its relation with $V$ whose tuples use only points of $F$, as every
+value of $f$ occurs in $P(f)$; so the tuple of~(6), read in a subset of
+three elements, lies in the relation of $\pi'$ with $V$ and not in that
+of $\pi$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{cfg:lem-relational-points}}\label{cfg:app-relational-points}
+% ---------------------------------------------------------------------------
+
+Write $(R_X, \varphi_X)$ for the object $\lb X \rb$ of a formula, or of
+a list of formulas; so $\lb {!Y} \rb = (\{\sy b\}, e^{\theta_Y})$ with
+$\theta_Y = \enc(R_Y) \circ \varphi_Y \circ \adec(R_Y)$, $\der =
+\varphi_Y \circ \adec(R_Y)$, $\weak = \emptyconf$ and $\dup =
+e^{\theta'_Y} \cdot e^{\theta''_Y}$ (Theorem~\ref{copying:thm-lafont}(5)).
+All weights are nonnegative, so a configuration has positive weight in a
+composite $g \circ f$ exactly when it is the contraction, along a
+complete solvable matching, of the product of a configuration of positive
+weight of $f$ and one of $g$, and positive weight in a sum exactly when
+it has positive weight in a summand. Each symbol has one sign, so such a
+matching pairs the outputs of the configuration of $f$ with the inputs of
+that of $g$ one to one on each symbol. The \emph{point} of a complete
+argument $c_n(t)$ on the symbol of ${!Y}$ is $\rho_Y([\sy a_i(t_{ij}) :
+i, j])$; the point of a multiset of literals depends only on their
+symbols and on the points of their arguments on symbols of exponentials.
+The points of the inputs and of the outputs of a configuration are those
+of its literals on the domain and on the codomain.
+
+\emph{Complete arguments.} By induction on $X$, the configurations of
+positive weight of $\varphi_X$ have complete arguments: at an atom they
+are products of wires, at $\unitp$ there is $\emptyconf$ alone, at $\tp$
+and ${\multimap}$ they are products, and at ${!Y}$ they are products of
+configurations of $\theta_Y$, each of the form $[\sy b^-(c_n(s)), \sy
+b'^{\,+}(c_{n'}(s'))]$ for a configuration $K_Y$ of positive weight of
+$\varphi_Y$ whose inputs have the arguments $s$ and the size list $n$,
+and whose outputs have the arguments $s'$ and the size list $n'$: the
+clauses of $\adec(R_Y)$ and of $\enc(R_Y)$ carry distinct variables in
+their codes, which the matchings bind to the arguments of $K_Y$. A
+morphism $h \colon \lb \Gamma \rb \to \lb C \rb$ satisfies $h =
+\varphi_C \circ h \circ \varphi_\Gamma$, and the matchings take all the
+literals of $h$; so the inputs of a configuration of positive weight of
+$h$ are instances of inputs of configurations of $\varphi_\Gamma$, and
+its outputs instances of outputs of configurations of $\varphi_C$. A
+substitution maps $c_n(t)$ to $c_n(t\sigma)$, so instances of complete
+arguments are complete and have the same points.
+
+\emph{Idempotents.} By the same induction, every configuration of
+positive weight of $\varphi_X$ has a point $(x, x)$: at ${!Y}$, the
+configuration of $\theta_Y$ above has the point $([y], [y'])$, where $(y,
+y')$ is the point of $K_Y$, and $y = y'$ by induction.
+
+\emph{Composites.} Two complete arguments on one symbol that unify have
+the same point: codes $c_n(t)$ and $c_{n'}(t')$ unify only if $n = n'$,
+and then their terms unify one by one (Subsection~\ref{copying:packing}),
+so this follows by induction on the nesting of exponentials. So if a
+configuration $K$ of positive weight of $g \circ f$ comes from
+configurations $K_f$ and $K_g$, the outputs of $K_f$ and the inputs of
+$K_g$ have the same point, and $\rho(K)$ pairs the point of the inputs of
+$K_f$ with that of the outputs of $K_g$. The configurations of a tensor
+have the pairs of the points of the factors.
+
+\emph{Basic maps.} The configurations of positive weight of $\der$ have
+the points $([y], y)$, that of $\weak$ the point $([\,], \ast)$, and
+those of $\dup$ the points $(a + b, (a, b))$: a configuration of $\der$
+is a clause of $\adec(R_Y)$ matched with a configuration $K_Y$ of
+positive weight of $\varphi_Y$, which gives $\sy b^-(c_n(s))$ with the
+outputs of $K_Y$, and a configuration of $\dup$ is a product of
+configurations of $\theta_Y$ with outputs on $\sy b'$ and on $\sy b''$.
+By induction on $n$ and the composites, $\dup^{(n)}$ has the points $(a_1
++ \dots + a_n, (a_1, \dots, a_n))$, and $Q_n = \der^{\otimes n} \circ
+\dup^{(n)}$ the points $([y_1, \dots, y_n], (y_1, \dots, y_n))$.
+
+\emph{Generic configurations.} Call a configuration \emph{generic} when
+its arguments are complete, its terms on the symbols of atoms are
+variables, and each of these variables occurs once among its inputs and
+once among its outputs. By induction on $X$, for every finite multiset of
+literals on the symbols of $\lb X \rb$ with complete arguments whose
+terms on the symbols of atoms are pairwise distinct variables,
+$\varphi_X$ has a generic configuration of positive weight with these
+literals as inputs, and one with them as outputs; at ${\multimap}$ the
+dual exchanges the two, and at ${!Y}$ it is the product of the
+configurations of $\theta_Y$ built, as above, from generic configurations
+of $\varphi_Y$ and from the clauses of $\adec(R_Y)$ and $\enc(R_Y)$ of
+the right size lists. Composing generic configurations along literals
+whose codes agree up to these variables solves equations between
+variables only, each joining a variable of an output of the first to the
+variable of an input of the second, and leaves a generic configuration;
+so $\theta_Y$ and $\der$ have generic configurations of positive weight
+with any single input of this kind, $\dup$ and, by induction on $n$,
+$\dup^{(n)}$ with any finite multiset of inputs of this kind, and $Q_n$
+with any $n$ inputs of this kind. These are the numbers of inputs that
+their points allow; $\der$, for instance, has no configuration of positive
+weight with two inputs.
+
+\emph{Merging.} Let $K$ be a configuration of positive weight of $J_k$
+with $n$ output literals. Their arguments are complete, so $Q_n$ has a
+generic configuration of positive weight whose inputs have the same codes
+up to the terms on the symbols of atoms; renamed apart, the two unify, so
+$Q_n \circ J_k \ne \zs$, and $n = k$ by Lemma~\ref{cfg:lem-merging},
+which also gives $Q_k \circ J_k = P_k$. The configurations of $P_k$, an
+average of symmetries, have the points $((y_1, \dots, y_k), (y_{\tau(1)},
+\dots, y_{\tau(k)}))$ for permutations $\tau$; with the points of $Q_k$
+and the composites, if the inputs of $K$ have the point $(y_1, \dots,
+y_k)$, its outputs have the point $[y_1, \dots, y_k]$.
+
+\emph{Expansions.} By induction on an expansion $T$, the configurations
+of positive weight of $p_T$ have the points $(T[m], m)$, and those of
+$i_T$ the points $(m, T[m])$, where $m$ gives each leaf of $T$ the
+number of literals on its port: leaves and $\diamond$ give identities,
+pairs tensors, the dual at $A \multimap B$ exchanges inputs and outputs,
+and at a list $i_T = J_k \circ \bigotimes_l i_{T_l}$ and $p_T =
+\bigotimes_l p_{T_l} \circ Q_k$.
+
+\emph{Conclusion.} As $\sum_T i_T \circ p_T = \mathrm{id}$
+(Subsection~\ref{cfg:generic}), $h = \sum_{t, T} i_t \circ h_{t;T} \circ
+p_T$. So a configuration of positive weight of $h$ comes from
+configurations of positive weight of $p_T$, of $h_{t;T}$, with $m_o$ and
+$m'_o$ literals on the ports of the leaves $o$ of $T$ and of $t$, and of
+$i_t$, and its point is $(T[m], t[m']) \in \mathrm{rel}(h)$. Conversely,
+a configuration of positive weight of $h_{t;T} = p_t \circ h \circ i_T$
+with these numbers comes from configurations of positive weight of
+$i_T$, of $h$ and of $p_t$, and the point of the configuration of $h$ is
+$(T[m], t[m'])$. With Lemma~\ref{cfg:lem-series-relation}(3), the points
+of the configurations of positive weight of $\lb \pi \rb$ form
+$\mathrm{rel}(\lb \pi \rb) = \lb \pi \rb_{\mathbb N}$. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Corollary~\ref{cfg:cor-two-configurations}}\label{cfg:app-two-configurations}
+% ---------------------------------------------------------------------------
+
+By Lemma~\ref{cfg:lem-cut}, applied to derivations without parameter
+rules, $\pi$ has a cut-free proof of $\Gamma \vdash C$ with the same
+series, and expanding its axioms into atomic ones keeps the series (the
+paragraph after Theorem~\ref{cfg:thm-equal-series}); the same holds for
+every proof $\pi'$ of $\Gamma \vdash C$. So we may take $\pi$ and the
+proofs $\pi'$ cut-free with atomic axioms.
+
+Let $A'$ be a countably infinite set that contains no pair, no triple and
+not $\ast$, $\beta \colon \mathbb N \to A'$ a bijection, and $\mathcal
+V'$ the family that gives every atom, in the sequent or not, the set
+$A'$. De Carvalho's Theorem~4.36, with the steps added in the footnote to
+the proof of Theorem~\ref{cfg:thm-equal-series}, gives a set $D_0$ of at
+most two results of experiments on $\mathcal N(\pi)$ such that every
+cut-free typed structure with the conclusions, names and types of
+$\mathcal N(\pi)$ that has all the points of $D_0$ among the results of
+its experiments is equivalent to $\mathcal N(\pi)$ \cite{DeCarvalho2018}.
+By Lemma~\ref{cfg:lem-structure-relation}, $D_0 \subseteq \lb \pi
+\rb_{\mathcal V'}$, and as the relational interpretation commutes with
+bijections of the sets, $\beta^{-1}$ carries $D_0$ to points $p_1$ and
+$p_2$ of $\lb \pi \rb_{\mathbb N}$, possibly equal. By
+Lemma~\ref{cfg:lem-relational-points}, $p_1 = \rho(c_1)$ and $p_2 =
+\rho(c_2)$ for configurations $c_1$ and $c_2$ of positive weight in $\lb
+\pi \rb$, equal if $p_1 = p_2$.
+
+Let $\pi'$ be a cut-free proof of $\Gamma \vdash C$ with atomic axioms in
+whose series $c_1$ and $c_2$ have positive weight. By
+Lemma~\ref{cfg:lem-relational-points}, $p_1, p_2 \in \lb \pi'
+\rb_{\mathbb N}$, so $\beta$ carries them into $\lb \pi' \rb_{\mathcal
+V'}$, which by Lemma~\ref{cfg:lem-structure-relation} is the set of
+results of the experiments on $\mathcal N(\pi')$. This structure is
+cut-free and typed, with the conclusions, names and types of $\mathcal
+N(\pi)$, as both come from proofs of one sequent; so $\mathcal N(\pi')
+\equiv \mathcal N(\pi)$, and $\lb \pi' \rb = \lb \pi \rb$ by
+Theorem~\ref{cfg:thm-equal-series}. \qed
+
+% ---------------------------------------------------------------------------
+\subsubsection{Proof of Remark~\ref{cfg:rem-one-configuration}}\label{cfg:app-one-configuration}
+% ---------------------------------------------------------------------------
+
+\emph{At ${!\unitp} \vdash {!\unitp}$.} The interface of $\lb \unitp \rb
+= (I, \emptyconf)$ has no symbol, so the only size list is empty, with the
+code $\nil$; so $\enc(I) = [\sy b^+(\nil)]$, $\adec(I) = [\sy
+b^-(\nil)]$, $\theta = [\sy b^-(\nil), \sy b'^{\,+}(\nil)]$, $\der = [\sy
+b^-(\nil)]$, and the identity of $\lb {!\unitp} \rb$ is $e^\theta =
+\sum_n K_{n,n} / n!$, with $K_{n,n'} = [\sy b^-(\nil)^n, \sy
+b'^{\,+}(\nil)^{n'}]$. The point $u := \emptyconf$ of $\unitp$, the
+series of its right rule, has the promotion $u^! = e^{[\sy b^+(\nil)]} =
+\sum_{n'} [\sy b^+(\nil)^{n'}] / n'!$
+(Corollary~\ref{cfg:cor-free-exponential}). By
+Lemma~\ref{cfg:lem-relational-points}, the configurations of positive
+weight of $Q_n$ have $n$ input literals $\sy b^-(\nil)$, and no plain
+terms, as none of the morphisms that build $Q_n$ has any; so $Q_n = q_n
+[\sy b^-(\nil)^n]$ for some $q_n$, which is positive as $Q_n \ne \zs$
+(Lemma~\ref{cfg:lem-formula-trees}(2)). By
+Lemma~\ref{cfg:lem-formula-trees}(3), $Q_n \circ u^! = u^{\otimes n} =
+\emptyconf$, and $Q_n \circ u^! = q_n \emptyconf$, as the $n!$ complete
+matchings of $[\sy b^-(\nil)^n]$ with $[\sy b^+(\nil)^n]$ each leave the
+empty configuration; so $q_n = 1$. The proof $\pi_{n,0}$ promotes ${}
+\vdash \unitp$, introduces $n$ hypotheses $\unitp$ by the left rule of
+the unit, derelicts and contracts them, or weakens the hypothesis if $n
+= 0$; its series is $Q_n \otimes u^!$, relabelled, that is, $\sum_{n'}
+K_{n,n'} / n'!$, and its structure is the structure $R'_n$ of de
+Carvalho's Proposition~3.52 \cite{DeCarvalho2018}. So $K_{n,n}$ has the
+weight $1/n!$ in both series, $K_{n,n+1}$ has positive weight in $\lb
+\pi_{n,0} \rb$ only, and as every configuration of positive weight of
+the identity is some $K_{n,n}$, none of them identifies it.
+
+\emph{At ${!!\alpha} \vdash {!\alpha}$.} For a tree $T$ of ${!!\alpha}$,
+every configuration of positive weight of $J_n \circ Q_T$ has $n$ output
+literals: by Lemma~\ref{cfg:lem-merging}, $p_t \circ J_n = \zs$ for
+every list $t$ with other than $n$ children, so the points of $J_n \circ
+Q_T$ have multisets of $n$ elements at ${!\alpha}$, and
+Lemma~\ref{cfg:lem-relational-points} applies. So the summands of
+$P_{i,j} = \sum_n J_n \circ Q_{((\bullet)^n, ()^{in + j})}$ have
+disjoint supports, and a configuration with $N$ output literals has in
+$P_{1,0}$ and in $P_{0,N}$ the weight that it has in their common summand
+$J_N \circ Q_{((\bullet)^N, ()^N)}$. And $P_{0,N} \ne P_{1,0}$: as $Q_k
+\circ J_n$ is $P_n$ for $k = n$ and $\zs$ otherwise, $Q_0 \circ P_{i,j} =
+Q_{(()^j)}$ and $Q_1 \circ P_{i,j} = Q_{((\bullet), ()^{i + j})}$; for
+$N \ge 1$ the trees $()$ and $(()^N)$ have different shapes, and for $N
+= 0$ so have $((\bullet), ())$ and $((\bullet))$; and $Q_S \ne Q_{S'}$
+for trees of different shapes, as $Q_S \circ J_S \ne \zs = Q_{S'} \circ
+J_S$ (Lemma~\ref{cfg:lem-formula-trees}(2)).
+
+\emph{Four occurrences.} Let $\Gamma \vdash C$ be a provable sequent
+without units with at most four occurrences of atoms and connectives, and
+take a cut-free proof with atomic axioms. Its axioms take every
+occurrence of an atom, except those inside hypotheses ${!B}$ that it
+weakens, and a formula with $b$ binary connectives has $b + 1$
+occurrences of atoms. If the sequent has no ${!}$, its occurrences of
+atoms pair off in axioms: either there are two, and the sequent is
+$\alpha \vdash \alpha$ or ${} \vdash \alpha \multimap \alpha$, as ${}
+\vdash \alpha \tp \alpha$ has no proof, or there are four atoms and no
+connective, and there is no proof, as a cut-free proof of a sequent of
+atoms is an axiom. Otherwise there are at most three occurrences of atoms
+and binary connectives. One atom gives ${} \vdash {!^e\alpha}$, which has
+no proof. Two atoms in two formulas $X \vdash Y$ are one atom $\alpha$,
+as weakening $X$ would leave ${} \vdash Y$, and $X$ is not $\alpha$ when
+$Y$ begins with ${!}$, as a promotion needs hypotheses that begin with
+${!}$; this leaves ${!\alpha} \vdash \alpha$, ${!!\alpha} \vdash \alpha$
+and ${!\alpha} \vdash {!\alpha}$. Two atoms in one formula $C$ give a
+proof of ${} \vdash C$ that ends with the right rule of the main
+connective of $C$; by the case of two formulas they are one atom
+$\alpha$, and $C$ is ${!(\alpha \multimap \alpha)}$ or ${!\alpha}
+\multimap \alpha$, as ${} \vdash \alpha$, ${} \vdash {!\alpha}$ and
+$\alpha \vdash {!\alpha}$ have no proof. Three atoms and one ${!}$, on a
+hypothesis since a promotion needs hypotheses that begin with ${!}$, give
+${!\beta}, X \vdash Y$ with atoms $X$ and $Y$: $X$ meets $Y$ in an
+axiom, and ${!\beta}$ is weakened, which leaves ${!\beta}, \alpha \vdash
+\alpha$, for any atom $\beta$, in either order. In each of these
+sequents but ${!!\alpha} \vdash \alpha$, the formulas fix the cells and
+the boxes of a cut-free structure with atomic axioms, and the axiom links
+are forced, as each occurrence of an atom has one possible partner; so
+all its cut-free proofs with atomic axioms have one series, by
+Theorem~\ref{cfg:thm-equal-series}, and so have its proofs with cuts, by
+Lemma~\ref{cfg:lem-cut}. The proofs of ${!!\alpha} \vdash \alpha$ have
+the series $\der^{(2)} \cdot w^k$, $k \ge 0$, and $\der^{(2)} \cdot w^k$
+has $k + 1$ literals on the symbol of ${!!A}$
+(Subsection~\ref{cfg:counts}), so these series have disjoint supports.
+In both cases a configuration of positive weight of a proof series has
+positive weight in no other proof series.
+
+\emph{No box.} Positive multisets come only from boxes, so if $\mathcal
+N(\pi)$ has no box, de Carvalho's Definitions~3.3 and~4.17 ask nothing of
+an experiment on it or of the results of one: all are $k$-heterogeneous
+for every $k > 1$. In the proof of his Theorem~4.20 the experiment $e$
+may then be the experiment $f$, and the point $x$ the point $x_1$; the
+rest of that proof, and of the proof of his Theorem~4.36, holds with
+the single point $x_1$, as the number of boxes $k_2$ is then $0$ for
+both structures. So the proof of
+Corollary~\ref{cfg:cor-two-configurations} gives $c_1 = c_2$.
+
+\emph{At ${!\unitp} \vdash {!\unitp} \tp {!\unitp}$.} The conclusions of
+a cut-free structure of this sequent are ${?\unitm}$, named $x$, and
+${!\unitp} \tp {!\unitp}$; the second is the conclusion of a $\tp$-cell
+whose premises are the main doors of two boxes; each box holds a
+$\unitp$-cell on its main door and some $\unitm$-cells, whose conclusions
+cross its border to the ${?}$-cell of $x$, as the formulas leave room for
+nothing else; and the ${?}$-cell has $m$ more premises, the conclusions
+of $\unitm$-cells at depth~$0$. So the structure is fixed by the numbers
+$m$, $a$ and $b$ of $\unitm$-cells at depth~$0$ and in the two boxes, and
+by Theorem~\ref{cfg:thm-equal-series} and Lemma~\ref{cfg:lem-cut} every
+proof of the sequent has the series of the proof $\pi_{m,a,b}$ with that
+structure. Its relation with $\mathbb N$ is the set of the points
+$([\ast^n], ([\ast^{n_1}], [\ast^{n_2}]))$ with $n_1, n_2 \ge 0$ and $n
+= m + a n_1 + b n_2$, where $\ast^n$ lists $n$ copies of $\ast$: the
+promotions of the relations $\{([\ast^a], \ast)\}$ and $\{([\ast^b],
+\ast)\}$ have the points $([\ast^{a n_1}], [\ast^{n_1}])$ and
+$([\ast^{b n_2}], [\ast^{n_2}])$. The arguments of the configurations of
+morphisms from $\lb {!\unitp} \rb$ to $\lb {!\unitp} \tp {!\unitp} \rb$
+are all $\nil$ (Lemma~\ref{cfg:lem-relational-points}), and series of
+cut-free proofs have no plain terms (Lemma~\ref{cfg:lem-runs}(1)); so a
+configuration of a proof series is fixed by its numbers $n$, $n_1$ and
+$n_2$ of literals on the three symbols, which its point records. By
+Lemma~\ref{cfg:lem-relational-points}, $\lb \pi_{m,a,b} \rb$ contains the
+configuration with these numbers exactly when $n = m + a n_1 + b n_2$.
+Configurations with $n_1 = n_2 = s$ have $n = m + (a + b)s$, which
+depends only on $m$ and $a + b$. If $\lb \pi_{m',a',b'} \rb$ contains the
+configurations with the numbers $(m + a + b; 1, 1)$ and $(m + ak + bk^2;
+k, k^2)$ for some $k > m + a + b$, then $m' + a' + b' = m + a + b < k$,
+so $m' + a'k + b'k^2 = m + ak + bk^2$ compares digits in base $k$, and
+$(m', a', b') = (m, a, b)$. \qed

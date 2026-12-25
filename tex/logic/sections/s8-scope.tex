@@ -81,7 +81,15 @@ that are not equal can have one series
 characterise the proof nets at every focus that accepts an invertible
 scalar $\lambda\emptyconf$ and some other scalar, and the mix nets, each
 with a scalar factor fixed by the net, at the foci
-$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}); at the five
+$\eqto{\lambda\emptyconf}$ (Theorem~\ref{cfg:thm-mll}); with the unit and
+implication they do not characterise the proofs at the foci that accept
+one, two or three scalars, all multiples $\lambda\emptyconf$ with $0 <
+\lambda < \infty$, nor at many other foci that accept finitely many such
+multiples and nothing else (Remark~\ref{cfg:rem-mll-unit} and
+Theorem~\ref{cfg:thm-crossed}); at the
+empty focus the uniform points of a sequent $\Gamma \vdash \unitp$ form a
+convex set, which can contain a mean of the series of two proofs that is
+the series of no proof (Proposition~\ref{cfg:prop-imll-units}); at the five
 convex foci of Table~\ref{copying:table-foci} the uniform points of
 \intv\ and \tgt\ types form convex sets, and these kinds do not
 characterise the proofs there (Proposition~\ref{cfg:prop-convex}).
@@ -179,7 +187,17 @@ formulas (Theorem~\ref{cfg:thm-monoid-foci}); both are instances of one
 recognition theorem (Theorem~\ref{cfg:thm-generic}). With the additives, \slack\
 types have, at every focus, a uniform point that no proof of
 multiplicative additive linear logic without units has, given by
-Gustave's function (Theorem~\ref{cfg:thm-gustave}).
+Gustave's function (Theorem~\ref{cfg:thm-gustave}). Without types, two
+cut-free proofs of intuitionistic MELL with units have equal series
+exactly when they have the same proof structure, and exactly when they
+have equal relations with infinite sets for the atoms
+(Theorem~\ref{cfg:thm-equal-series}); with sets of one or two elements
+the relational model identifies more (Remark~\ref{cfg:rem-finite-sets}
+and Proposition~\ref{cfg:prop-two-elements}). Two configurations of
+positive weight determine the series of a proof among those of the
+proofs of its sequent, and one does not suffice
+(Corollary~\ref{cfg:cor-two-configurations} and
+Remark~\ref{cfg:rem-one-configuration}).
 
 The values of the measurement are computed under (H) only
 (Section~\ref{sec:values}), while its growth is described for all finite
@@ -468,7 +486,19 @@ propositional linear logic \cite{Mellies2005}, and ludics with
 repetitions for a polarised MELL \cite{BasaldellaFaggian2011}. The line of
 stellar resolution has no result on MELL to compare with: Eng and Seiller
 treat multiplicative linear logic with and without the mix rule
-\cite{EngSeiller2022}.
+\cite{EngSeiller2022}. De Carvalho proves that the relational model, with
+infinite sets for the atoms, and Taylor expansion are injective on
+cut-free typed proof structures \cite[Thm.~4.36 and
+Cor.~3.51]{DeCarvalho2018}; his structures have no jumps, and, as he
+notes, they identify too many proofs of the sequent calculus, but not
+more than the relational model \cite[note~1]{DeCarvalho2018}.
+Theorem~\ref{cfg:thm-equal-series} places the series between his
+structures and the relational model, and uses his results for the
+relational step. He also observes that two well-chosen points rebuild
+the relational semantics of a proof net, and that one does not suffice
+\cite[Prop.~3.52 and p.~68]{DeCarvalho2018};
+Corollary~\ref{cfg:cor-two-configurations} carries this to series, whose
+weights the two configurations determine as well.
 
 Characterisations of provability, proofs or definable terms by
 invariance usually quantify over the interpretations of the atoms, each
@@ -1179,8 +1209,23 @@ four lifts of Theorem~\ref{cfg:thm-four-lifts} no longer suffice
 ${!!\alpha} \vdash {!!\alpha}$ and every positive sequent with units, as
 two lifts already do (Theorem~\ref{cfg:thm-two-lifts}); with implication,
 each lift alone characterises, at every focus, the sequents built from
-operations with atomic results (Theorem~\ref{cfg:thm-atomic}), and for
-other sequents with implication the question is open. Do \intv\ or \tgt\ types
+operations with atomic results (Theorem~\ref{cfg:thm-atomic}). For other
+sequents with implication, all lifts together do not characterise the
+proofs at a focus $\foc_F$ of a finite set $F$ whose factorisations are
+all tight, such as a focus that accepts one, two or three scalars, all
+multiples $\lambda\emptyconf$ with $0 < \lambda < \infty$, as a sequent
+without exponentials has a uniform point there that is the series of no
+proof (Remark~\ref{cfg:rem-mll-unit} and Theorem~\ref{cfg:thm-crossed}),
+nor at the empty focus (Proposition~\ref{cfg:prop-imll-units}(5)). In
+both cases the series is that of no proof of intuitionistic MELL with
+units either, even with cuts on formulas with exponentials: the series
+of every such proof is a uniform point at every focus
+(Subsection~\ref{cfg:generic}), while the series of the crossed linking
+is not one at the empty focus and the mean of
+Proposition~\ref{cfg:prop-imll-units}(5) is not one at
+$\eqto{\emptyconf}$ (Appendices~\ref{cfg:app-mll-unit}
+and~\ref{cfg:app-imll-units}). At the other foci the question is
+open. Do \intv\ or \tgt\ types
 characterise the proofs of multiplicative linear logic at
 $\widetilde{\foc_+}$, $\widetilde{\Fpow}$ or $\widetilde{\Frec}$, and do
 \tgt\ types exclude Gustave's function at some focus, such as
@@ -1197,3 +1242,32 @@ would make it faithful? And has the collapse theorem
 (Theorem~\ref{thm:collapse}), whose proof uses that scalars act on
 morphisms by addition (Lemma~\ref{interfaces:lem-scalars}(3)), an
 analogue over $\Kar(\Cfg)$, where they act by multiplication?
+
+\paragraph{The unit over $\Kar(\Cfg)$.}
+At the empty focus, the uniform points of intuitionistic multiplicative
+linear logic with units are not all series of proofs
+(Proposition~\ref{cfg:prop-imll-units}(5)), and two questions remain. Is
+every linking whose series is a uniform point the linking of a cut-free
+proof? Is every uniform convex combination of series of linkings one of
+series of linkings of cut-free proofs? The second implies the first,
+since on every sequent a combination of series of linkings determines
+its coefficients (the first step of the proof of
+Proposition~\ref{cfg:prop-imll-units}(4)); on a sequent $\Gamma \vdash
+\unitp$, by Proposition~\ref{cfg:prop-imll-units}(4), the second asks
+whether no convex combination of series of linkings of no cut-free
+proof is uniform. Two linkings of no cut-free proof are known not to give uniform
+points there: the crossed linking of Remark~\ref{cfg:rem-mll-unit} and
+the linking of Proposition~\ref{cfg:prop-imll-units}(6). Among the foci
+that accept finitely many multiples $\lambda\emptyconf$ with $0 < \lambda
+< \infty$, and nothing else, Theorem~\ref{cfg:thm-crossed} decides where
+the crossed linking is a uniform point; at the other nonempty foci,
+among them those that accept infinitely many such multiples, $\zs$ or an
+infinite multiple of $\emptyconf$, it is open. At the focus that accepts exactly $\emptyconf$ and
+$2\emptyconf$, the crossed linking is a uniform point and the linking of
+a cut-free proof with both mix rules, although no reading of the binary
+mix rule is sound there (Theorem~\ref{cfg:thm-sound}(4)). Is every
+linking whose series is a uniform point there the linking of a cut-free
+proof with both mix rules, that is, by Lemma~\ref{cfg:lem-mix-units}, a
+mix net once the units are erased, or a linking of a sequent that the
+erasure of the units empties? The converse fails
+(Remark~\ref{cfg:rem-mll-unit}).

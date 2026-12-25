@@ -16,8 +16,8 @@ alone (`OneSymbol.satisfiesHeight_iff_routeValues`).
   passes exactly when `H_d` holds (Proposition 7.5(1)–(2), RES-075, of Paper IV at main 1bc4e5e9,
   read on the one-symbol programmes being placed in Section 7.9), so it agrees with `heightCheck`.
 * **The check of (H)** (`shiftGradedRouteCheck`, `OneSymbol.shiftGradedRouteCheck_iff`): at the
-  height `decisionHeight`, on a shift-graded one-symbol programme, it passes exactly when (H) holds
-  (Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9).
+  height `wordHeightBound`, on a shift-graded one-symbol programme, it passes exactly when (H) holds
+  (Theorem "Shift-graded clauses"(2), RES-139, Paper IV Section 7.9).
 * **From the programme alone** (`routeHeightCheckOf`, `routeHeightCheckOf_eq_heightCheckOf`,
   `IsOneSymbol.routeHeightCheckOf_iff`, `shiftGradedRouteCheckOf`,
   `shiftGradedRouteCheckOf_eq_shiftGradedCheckOf`, `shiftGradedRouteCheckOf_iff_of_check`): on the
@@ -33,7 +33,7 @@ Uses, from this package: `Width/HeightDecision.lean` (`groundValues`, `routePair
 `over_flowSymbols`, `positionIndices`, `OneSymbol.mem_positionIndices`, `heightCheck`,
 `OneSymbol.heightCheck_iff`), `Width/GroundRoutes.lean` (`valuePairs`, `valuePairs_mono`),
 `Width/ClosingValues.lean` (`OneSymbol.satisfiesHeight_iff_routeValues`),
-`Width/ShiftGradedDecision.lean` (`decisionHeight`, `shiftGradedCheck`,
+`Width/ShiftGradedDecision.lean` (`wordHeightBound`, `shiftGradedCheck`,
 `OneSymbol.shiftGradedCheck_iff`), `Width/OneSymbolData.lean` (`symbolOf`, `flowOf`, `negAtOf`,
 `OneSymbol.ofSymbolOf`, `IsOneSymbol`, `heightCheckOf`, `IsOneSymbol.heightCheckOf_iff`,
 `shiftGradedCheckOf`) and `Width/ShiftGradedHypothesis.lean` (`shiftGradedOneSymbolB`,
@@ -103,13 +103,13 @@ theorem OneSymbol.routeHeightCheck_eq_heightCheck (hP : OneSymbol P R b E negAt 
     routeHeightCheck P b E negAt idx d = heightCheck P b E negAt idx d :=
   Bool.eq_iff_iff.mpr ((hP.routeHeightCheck_iff hidx d).trans (hP.heightCheck_iff hidx d).symm)
 
-/-- **The check of (H) on the routes alone**: `routeHeightCheck` at the height `decisionHeight`. -/
+/-- **The check of (H) on the routes alone**: `routeHeightCheck` at the height `wordHeightBound`. -/
 def shiftGradedRouteCheck (P : ι → Clause Symbol) (b : Symbol)
     (E : ι → Term Symbol × Term Symbol) (negAt : ι → Nat) (idx : List ι) : Bool :=
-  routeHeightCheck P b E negAt idx (decisionHeight P b E negAt idx)
+  routeHeightCheck P b E negAt idx (wordHeightBound P b E negAt idx)
 
-/-- **The check of (H) on the routes alone is correct** (Theorem "Shift-graded clauses"(1), RES-139,
-being placed in Paper IV Section 7.9, the clause "(H) is decidable"): a shift-graded one-symbol
+/-- **The check of (H) on the routes alone is correct** (Theorem "Shift-graded clauses"(2), RES-139,
+Paper IV Section 7.9, the clause "whether it does is decidable"): a shift-graded one-symbol
 programme with finitely many indices, listed in `idx`, satisfies (H) on `R` exactly when
 `shiftGradedRouteCheck` passes. -/
 theorem OneSymbol.shiftGradedRouteCheck_iff (hP : OneSymbol P R b E negAt posAt)
@@ -173,7 +173,7 @@ theorem shiftGradedRouteCheckOf_eq_shiftGradedCheckOf (h : IsOneSymbol P R)
     exact (hP.ofSymbolOf hc).routeHeightCheck_eq_heightCheck hidx _
 
 /-- **The check of (H) on the routes alone decides (H) from decidable data** (Theorem
-"Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9): when `idx` lists every
+"Shift-graded clauses"(2), RES-139, Paper IV Section 7.9): when `idx` lists every
 index and the class check `shiftGradedOneSymbolB` passes, `shiftGradedRouteCheckOf` passes exactly
 when `P` satisfies (H) on `R`. -/
 theorem shiftGradedRouteCheckOf_iff_of_check (hidx : ∀ j, j ∈ idx)
