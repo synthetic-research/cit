@@ -826,7 +826,14 @@ $d$ of its row, and whether it does is decided within the cost of its row,
 measured in the size of $P$. Whether $P$ lies in one of the rows $1$ to $7$ and $9$ to $21$ is decidable, and so is whether it is stable after $k$
 rounds, for each given $k$.
 \end{theorem}
-% status: partly Lean: in row 14, (H) exactly when H_h,
+% status: partly Lean: in row 1, (H) exactly when H_h,
+% Contraction.Matchings.variablesOrGround_satisfiesH_iff_hgt at main
+% 4c231da1, and a decision, from the clauses, of whether P lies in row 1
+% and, if it does, whether it satisfies (H),
+% Contraction.Matchings.variablesOrGroundDecisionOn_eq_some_iff and
+% Contraction.Matchings.variablesOrGroundDecisionOn_eq_none_iff at main
+% 4c231da1, both through row 14, in which row 1 lies; in row 14, (H)
+% exactly when H_h,
 % Contraction.Matchings.graded_satisfiesH_iff_hgt at main fce5ba31, and a
 % decision, from the clauses, of whether P lies in row 14 and, if it does,
 % whether it satisfies (H),
@@ -840,8 +847,8 @@ rounds, for each given $k$.
 % 25dba150, and a decision, from the clauses, of whether P lies in row 15
 % and, if it does, whether it satisfies (H),
 % Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand:
-% the other rows, their costs, and the decisions of whether P lies in the
-% other rows or is stable after k rounds; computed,
+% the costs of all the rows, the other rows, and the decisions of whether
+% P lies in the other rows or is stable after k rounds; computed,
 % Appendix \ref{app:checks}:
 % check_flat_H.py, check_unary_H.py, check_multi_unary_H.py,
 % check_flat_branching_H.py, check_linear_address_H.py,
