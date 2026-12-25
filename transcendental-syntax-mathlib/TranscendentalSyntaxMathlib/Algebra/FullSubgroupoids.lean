@@ -115,6 +115,21 @@ theorem algebraSeries_eq_of_fullyFaithful_of_term {X : ValuedGroupoid k A Y}
     · rw [Function.mem_support, ← hterm, hc]
       exact hκ'0
 
+/-- A valued groupoid with the values `single v(y) 1` in `k[M]` has, as a series with values in
+the algebra `k[M]`, the series of the values `v(y)`. -/
+theorem algebraSeries_eq_series [CommMonoid M] {X : ValuedGroupoid k M Y}
+    {X' : ValuedGroupoid k (MonoidAlgebra k M) Y} (hw : ∀ y, X'.weight y = X.weight y)
+    (hn : ∀ y, X'.degree y = X.degree y)
+    (hv : ∀ y, X'.value y = MonoidAlgebra.single (X.value y) 1) :
+    X'.algebraSeries = X.series := by
+  refine PowerSeries.ext fun d => ?_
+  rw [coeff_algebraSeries, coeff_series]
+  have hs : {κ : IsoClasses Y | X'.degree κ.out = d} = {κ : IsoClasses Y | X.degree κ.out = d} :=
+    Set.ext fun κ => by rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, hn]
+  rw [hs]
+  exact finsum_mem_congr rfl fun κ _ => by
+    rw [algebraTerm, term, hv, hw, MonoidAlgebra.smul_single', mul_one]
+
 end AlgebraSeries
 
 end ValuedGroupoid
