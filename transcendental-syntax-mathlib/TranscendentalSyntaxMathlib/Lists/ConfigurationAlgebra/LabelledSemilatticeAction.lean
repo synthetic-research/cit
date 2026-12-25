@@ -31,9 +31,11 @@ has no occurrence on `A` exactly when it has no position on `A`, that is, lies i
   `((S, R)_A)_B = (S, R)_{A ∪ B}`
   (`labelledSystem_invariantPair_algebraExecution_algebraExecution`), with `(S, R)_∅ = (S, R)`
   (`labelledSystem_algebraExecution_empty`, `LabelledStagingLaws.lean`); execution is idempotent
-  (`labelledSystem_invariantPair_algebraExecution_self`) and commutative
-  (`labelledSystem_invariantPair_algebraExecution_comm`); and the module law holds for every `T`
-  with no occurrence on `A`, invariant or not
+  (`labelledSystem_invariantPair_algebraExecution_self`); it is commutative for every series
+  without constant term, invariant or not (`algebraExecution_comm`, Corollary 5.8(2),
+  `StagingCounts.lean`, with `labelledSystem_typesKept`, `labelledSystem_natural` and
+  `labelledSystem_staged`); and the module law holds for every `T` with no occurrence on `A`,
+  invariant or not
   (`labelledSystem_algebraExecution_add_of_noOccurrenceOn`, `LabelledStagingLaws.lean`).
 
 The package declarations used are `labelledSystem`, `labelledSystem_typesKept`,
@@ -53,8 +55,8 @@ and `imageAlgebra` (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.
 `coefficientwise_algebraExpectation_tower_of_typesOn_subset`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ConditionalExpectation.lean`); and
 `InvariantPair`, `InvariantPair.algebraExecution`,
-`InvariantPair.algebraExecution_algebraExecution`,
-`InvariantPair.algebraExecution_algebraExecution_self` and `InvariantPair.algebraExecution_comm`
+`InvariantPair.algebraExecution_algebraExecution` and
+`InvariantPair.algebraExecution_algebraExecution_self`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SemilatticeAction.lean`). No core declaration is
 used.
 -/
@@ -172,17 +174,5 @@ theorem labelledSystem_invariantPair_algebraExecution_self {R : Set (Label Symbo
       (labelledSystem k Symbol Pos).algebraExecution R A S :=
   hS.algebraExecution_algebraExecution_self labelledSystem_typesKept labelledSystem_natural
     labelledSystem_staged hS0 A
-
-/-- **Proposition 5.19, commutation** (Paper II at main 57d4c6bb, ALG-058), in stellar resolution,
-with infinitely many positions: `((S, R)_A)_B = ((S, R)_B)_A` for every invariant pair `(S, R)`. -/
-theorem labelledSystem_invariantPair_algebraExecution_comm {R : Set (Label Symbol)}
-    {S : PowerSeries (labelledSystem k Symbol Pos).ClassAlgebra} (hS0 : constantCoeff S = 0)
-    (hS : (labelledSystem k Symbol Pos).InvariantPair S R) (A B : Set Symbol) :
-    (labelledSystem k Symbol Pos).algebraExecution R B
-        ((labelledSystem k Symbol Pos).algebraExecution R A S) =
-      (labelledSystem k Symbol Pos).algebraExecution R A
-        ((labelledSystem k Symbol Pos).algebraExecution R B S) :=
-  hS.algebraExecution_comm labelledSystem_typesKept labelledSystem_natural labelledSystem_staged
-    hS0 A B
 
 end Contraction

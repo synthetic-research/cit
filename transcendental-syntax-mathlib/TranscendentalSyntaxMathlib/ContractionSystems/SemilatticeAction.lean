@@ -22,13 +22,14 @@ read on the series, `R` fixed, as Corollary 5.8(1) is read in `StagingCounts.lea
   by the representation invariant (`Programme.invariantPair_series`).
 * **Proposition 5.19**: invariant pairs are closed under sums (`InvariantPair.add`) and, under (C1)
   and (C2), under execution (`InvariantPair.algebraExecution`); on them execution is a strict action
-  of the semilattice `(𝒫(Sym), ∪, ∅)`: `(S, R)_∅ = (S, R)` (`algebraExecution_empty`,
-  `SeriesLaws.lean`, for every pair) and, under (C1), (C2) and (C4),
-  `((S, R)_A)_B = (S, R)_{A ∪ B}` (`InvariantPair.algebraExecution_algebraExecution`). In
-  particular execution is idempotent (`InvariantPair.algebraExecution_algebraExecution_self`) and
-  commutative (`InvariantPair.algebraExecution_comm`). The module law `(S + T)_A = S_A + T` holds
-  for every `T` with no position on `A`, invariant or not (`algebraExecution_add_of_noPositionOn`,
-  `SeriesLaws.lean`).
+  of the semilattice `(𝒫(Sym), ∪, ∅)`: under (C1), (C2) and (C4), `(S, R)_∅ = (S, R)` for every
+  pair (`algebraExecution_empty`, `SeriesLaws.lean`) and `((S, R)_A)_B = (S, R)_{A ∪ B}`
+  (`InvariantPair.algebraExecution_algebraExecution`). In particular execution is idempotent
+  (`InvariantPair.algebraExecution_algebraExecution_self`); it is commutative for every series
+  without constant term, invariant or not, under the same axioms (`algebraExecution_comm`,
+  Corollary 5.8(2), `StagingCounts.lean`). Under (C2) and (C3), the module law
+  `(S + T)_A = S_A + T` holds for every `T` with no position on `A`, invariant or not
+  (`algebraExecution_add_of_noPositionOn`, `SeriesLaws.lean`).
 
 The proof is the paper's: the labels of an invariant pair are in the full regime for every set of
 symbols, by Lemma 5.3(1) (ALG-044, `full_of_presented_subset`), hence in the covering regime for
@@ -184,16 +185,6 @@ theorem InvariantPair.algebraExecution_algebraExecution_self (h1 : K.TypesKept) 
     (hS : K.InvariantPair S R) (A : Set Sym) :
     K.algebraExecution R A (K.algebraExecution R A S) = K.algebraExecution R A S := by
   rw [hS.algebraExecution_algebraExecution h1 h2 h4 hS0 A A, Set.union_self]
-
-/-- **Proposition 5.19, commutation** (ALG-058): under (C1), (C2) and (C4),
-`((S, R)_A)_B = ((S, R)_B)_A` for every invariant pair `(S, R)`. -/
-theorem InvariantPair.algebraExecution_comm (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
-    {S : PowerSeries K.ClassAlgebra} {R : Set Ty} (hS0 : constantCoeff S = 0)
-    (hS : K.InvariantPair S R) (A B : Set Sym) :
-    K.algebraExecution R B (K.algebraExecution R A S) =
-      K.algebraExecution R A (K.algebraExecution R B S) := by
-  rw [hS.algebraExecution_algebraExecution h1 h2 h4 hS0 A B,
-    hS.algebraExecution_algebraExecution h1 h2 h4 hS0 B A, Set.union_comm]
 
 end LinearContractionSystem
 

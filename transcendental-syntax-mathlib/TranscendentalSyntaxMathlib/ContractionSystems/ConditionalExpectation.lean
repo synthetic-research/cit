@@ -26,9 +26,10 @@ completeness on the executed symbols, `𝕋_B ⊆ R`: every type on `B` is requi
 * Corollary 5.15(1): `E_{B,R}[G] = G` for every series `G` with no position on `B`, for every `R`
   (`coefficientwise_algebraExpectation_eq_self_of_noPositionOn`), and under completeness on `B`,
   `E_{B,R}[F]` has no position on `B` (`coefficientwise_algebraExpectation_mem_noPositionAlgebra`).
-  Corollary 5.15(2), for every `R`, is `coefficientwise_algebraExpectation_mul_of_noPositionOn`
-  (`ModuleLawSeries.lean`). Corollary 5.15(3): under (C1), (C2) and (C4), and completeness on
-  `B ∩ B'`, `E_{B',R} E_{B,R} = E_{B ∪ B',R}` on every series
+  Corollary 5.15(2), for every `R`, under (C2) and (C3), is
+  `coefficientwise_algebraExpectation_mul_of_noPositionOn` (`ModuleLawSeries.lean`).
+  Corollary 5.15(3): under (C1), (C2) and (C4), and completeness on `B ∩ B'`,
+  `E_{B',R} E_{B,R} = E_{B ∪ B',R}` on every series
   (`coefficientwise_algebraExpectation_tower_of_typesOn_subset`).
 
 The labelled form, in stellar resolution, is
@@ -43,7 +44,8 @@ The package declarations used are `LinearContractionSystem` with `TypesKept`, `N
 `algebraExpectation` (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
 `classProject`, `classProject_single` and `kept_rep_classOf_iff`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `seriesIn`,
-`supportedAlgebra`, `mem_supportedAlgebra`, `typedAlgebra` and `imageAlgebra`
+`supportedAlgebra`, `mem_supportedAlgebra`, `single_mem_supportedAlgebra`, `typedAlgebra` and
+`imageAlgebra`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`); `noPositionAlgebra`,
 `coefficientwise_algebraExpectation_mem_image` and
 `coefficientwise_algebraExpectation_eq_self_of_covering`
@@ -168,6 +170,7 @@ theorem typedAlgebra_univ : K.typedAlgebra Set.univ = ⊤ := by
 
 variable [Infinite Pos]
 
+/-- Every series lies in `Λ_L[[z]]` for the set of all types `L`. -/
 theorem mem_seriesIn_typedAlgebra_univ (F : PowerSeries K.ClassAlgebra) :
     F ∈ seriesIn (K.typedAlgebra Set.univ) := fun _ => by
   rw [typedAlgebra_univ]

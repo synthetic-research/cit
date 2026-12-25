@@ -973,7 +973,8 @@ $\E_A[F] \in \series{\Free{A}}$.
 % Contraction.expectation_mul_of_isFreeSeries (2) and
 % Contraction.expectation_expectation (3), at main 5614c167; the labelled
 % form, in stellar resolution, the system of Proposition
-% prop:contraction-stellar(1), with infinitely many positions over a
+% prop:contraction-stellar(1), whose algebra is Lambda,
+% Contraction.labelledAlgEquiv, with infinitely many positions over a
 % characteristic-zero field, under completeness, any requirement set that
 % contains every literal, no occurrence on A being no position on A,
 % Contraction.labelledSystem_noPositionOn_iff, at main 3564332f: (1)
@@ -1142,8 +1143,8 @@ labels of $S$.\label{def:invariant} The pair $(\mu(X), \Req(X))$ of a
 programme is invariant, by the representation invariant.
 
 \begin{proposition}[The semilattice action]\label{prop:action}
-Invariant pairs are closed under sums and under execution, and on them
-execution is a strict action of the semilattice
+In stellar resolution, invariant pairs are closed under sums and under
+execution, and on them execution is a strict action of the semilattice
 $(\mathcal{P}(\Sym), \cup, \emptyset)$:
 \begin{leftdisplay}
 &(S, R)_\emptyset = (S, R), \qquad
@@ -1155,17 +1156,20 @@ $(S + T, R)_A = (S_A + T, R)$ holds for every $T$ with no occurrence on
 $A$ such that $(T, R)$ is invariant.
 \end{proposition}
 % status: Lean: in stellar resolution, the system of Proposition
-% prop:contraction-stellar(1), with infinitely many positions over a
-% characteristic-zero field, on the series with R fixed: invariant pairs, with
-% the labels of a series, Contraction.LinearContractionSystem.InvariantPair
-% and Contraction.LinearContractionSystem.seriesLabels, closed under sums,
+% prop:contraction-stellar(1), whose algebra is Lambda,
+% Contraction.labelledAlgEquiv, at main 3564332f, with infinitely many
+% positions over a characteristic-zero field, on the series with R fixed:
+% invariant pairs, with the labels of a series,
+% Contraction.LinearContractionSystem.InvariantPair and
+% Contraction.LinearContractionSystem.seriesLabels, closed under sums,
 % Contraction.LinearContractionSystem.InvariantPair.add, and under execution,
 % Contraction.labelledSystem_invariantPair_algebraExecution; the action,
 % Contraction.labelledSystem_invariantPair_algebraExecution_algebraExecution,
-% idempotence, Contraction.labelledSystem_invariantPair_algebraExecution_self,
-% and commutation,
-% Contraction.labelledSystem_invariantPair_algebraExecution_comm, at main
-% 76a91237; (S, R)_emptyset = (S, R),
+% and idempotence,
+% Contraction.labelledSystem_invariantPair_algebraExecution_self, at main
+% 76a91237; and commutation, for every S,
+% Contraction.LinearContractionSystem.algebraExecution_comm, at main
+% 57d4c6bb; (S, R)_emptyset = (S, R),
 % Contraction.labelledSystem_algebraExecution_empty, and the module law for
 % every T with no occurrence on A, invariant or not, where no position on A is
 % no occurrence on A, Contraction.labelledSystem_noPositionOn_iff,
