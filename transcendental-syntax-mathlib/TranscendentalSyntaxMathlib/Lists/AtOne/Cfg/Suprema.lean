@@ -8,8 +8,7 @@ Paper III (Logic) at main 0e8f3800, Lemma 8.2 (LOG-126), the exponential formula
 configurations to all series.
 
 * **Suprema in `[0, ∞]`.** Over a directed set, the suprema of monotone families pass through
-  products, sums and finite products (`iSup_mul_iSup_of_monotone`, `tsum_iSup_of_monotone`,
-  `list_prod_iSup_of_monotone`).
+  products, sums and finite products (private helpers of this module).
 * **The four operations of the formula keep directed suprema** of monotone families of series:
   the product of series and its powers (`CfgSeries.iSup_mul_iSup`, `CfgSeries.iSup_pow`), and so
   the exponential (`CfgSeries.iSup_exp`), as their weights are sums of products of weights; the
@@ -47,7 +46,7 @@ variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
 
 /-- Over a directed set, the product of the suprema of two monotone families is the supremum of
 their products. -/
-theorem iSup_mul_iSup_of_monotone {f g : ι → ℝ≥0∞} (hf : Monotone f) (hg : Monotone g) :
+private theorem iSup_mul_iSup_of_monotone {f g : ι → ℝ≥0∞} (hf : Monotone f) (hg : Monotone g) :
     (⨆ i, f i) * ⨆ i, g i = ⨆ i, f i * g i := by
   refine le_antisymm ?_ (iSup_le fun i => mul_le_mul' (le_iSup f i) (le_iSup g i))
   rw [ENNReal.iSup_mul]
@@ -59,7 +58,7 @@ theorem iSup_mul_iSup_of_monotone {f g : ι → ℝ≥0∞} (hf : Monotone f) (h
 
 /-- Over a directed set, the sum of the suprema of monotone families is the supremum of their
 sums. -/
-theorem tsum_iSup_of_monotone {κ : Type*} {f : κ → ι → ℝ≥0∞} (hf : ∀ x, Monotone (f x)) :
+private theorem tsum_iSup_of_monotone {κ : Type*} {f : κ → ι → ℝ≥0∞} (hf : ∀ x, Monotone (f x)) :
     ∑' x, ⨆ i, f x i = ⨆ i, ∑' x, f x i := by
   rw [tsum_eq_iSup_sum]
   have h : ∀ s : Finset κ, ∑ x ∈ s, ⨆ i, f x i = ⨆ i, ∑ x ∈ s, f x i := fun s =>
@@ -70,7 +69,7 @@ theorem tsum_iSup_of_monotone {κ : Type*} {f : κ → ι → ℝ≥0∞} (hf : 
 
 omit [IsDirectedOrder ι] in
 /-- A finite product of monotone families is monotone. -/
-theorem list_prod_monotone {κ : Type*} {f : κ → ι → ℝ≥0∞} (hf : ∀ x, Monotone (f x))
+private theorem list_prod_monotone {κ : Type*} {f : κ → ι → ℝ≥0∞} (hf : ∀ x, Monotone (f x))
     (l : List κ) : Monotone fun i => (l.map fun x => f x i).prod := by
   induction l with
   | nil => exact fun _ _ _ => le_rfl
@@ -81,7 +80,7 @@ theorem list_prod_monotone {κ : Type*} {f : κ → ι → ℝ≥0∞} (hf : ∀
 
 /-- Over a nonempty directed set, the finite product of the suprema of monotone families is the
 supremum of their finite products. -/
-theorem list_prod_iSup_of_monotone [Nonempty ι] {κ : Type*} {f : κ → ι → ℝ≥0∞}
+private theorem list_prod_iSup_of_monotone [Nonempty ι] {κ : Type*} {f : κ → ι → ℝ≥0∞}
     (hf : ∀ x, Monotone (f x)) (l : List κ) :
     (l.map fun x => ⨆ i, f x i).prod = ⨆ i, (l.map fun x => f x i).prod := by
   induction l with

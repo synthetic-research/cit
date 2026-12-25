@@ -4,13 +4,18 @@ import Mathlib.Basic.ENNReal.Basic
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fintype.Sum
 import Mathlib.Data.Sym.Sym2
+import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 
 /-!
 # Contraction systems with partial contraction
 
 Paper I (Structure) at main 0e8f3800, Section 4.1: contraction systems (Definition 4.2,
 `def:contraction-system`, STR-045), the groupoid `R_k` of configurations, and the groupoids and
-maps over it (the paragraph "The groupoid of configurations" after Definition 4.4).
+maps over it (the paragraph "The groupoid of configurations" after Definition 4.4). The
+identities, composites and isomorphisms of maps over `R_k` that the paragraph defines, and the
+quasi-inverse map of an equivalence, are the shared core's too (`Contraction.MapOver.id`,
+`Contraction.MapOver.comp`, `Contraction.MapOver.IsoOverBy`, `Contraction.MapOver.IsoOver`,
+`Contraction.MapOver.quasiInverse`).
 
 A set of positions is a type, and a set of positions `S \ ⋃ N` outside the pairs of a set `N` of
 pairs is the subtype `Unmatched N`. Where Paper I writes an equality between configurations on two
@@ -32,14 +37,16 @@ companions below).
   one configuration to the other.
 * `GroupoidOver`: a groupoid with finite hom-sets and a functor `p` to `R_k`, with a weight in
   `[0, ∞]` and a degree at each object, equal on isomorphic objects. `MapOver`: a map `(G, a)`
-  over `R_k`, a functor `G` with a natural isomorphism `a : p ≅ G ⋙ p'`; `MapOver.Keeps`: it keeps
-  weights and degrees.
+  over `R_k`, a functor `G` with a natural isomorphism `a : p ≅ G ⋙ p'`. Both are the shared
+  core's, of `TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`, over `R_k` with weights in
+  `[0, ∞]`; `Contraction.MapOver.Keeps` says that a map keeps weights and degrees.
 
 Paper II (Algebra) takes contraction systems up with contraction valued in formal combinations,
 on positions in one fixed type (`LinearContractionSystem`,
 `TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the systems here are
-Paper I's, with positions on arbitrary finite sets and partial contraction. No package or core
-declaration is used.
+Paper I's, with positions on arbitrary finite sets and partial contraction. The package
+declarations used are `GroupoidOver.Bundled` and `MapOver`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`). No core declaration is used.
 -/
 
 namespace Contraction
@@ -342,38 +349,24 @@ instance (X Y : K.Configurations) : Finite (X ⟶ Y) :=
 
 /-! ## Groupoids and maps over `R_k` -/
 
+/- The universes `x` and `x'` of the objects and of their morphisms occur only in the universe of
+the type below, as for Mathlib's bundled categories, so the universe linter is off for it. -/
+set_option linter.checkUnivs false in
 variable (K) in
 /-- **A groupoid over `R_k`**: a groupoid with finite hom-sets and a functor `p` to `R_k`, with a
-weight in `[0, ∞]` and a degree at each object, equal on isomorphic objects. -/
-structure GroupoidOver where
-  /-- The objects. -/
-  Obj : Type x
-  [groupoid : Groupoid.{x'} Obj]
-  [finiteHom : ∀ y y' : Obj, Finite (y ⟶ y')]
-  /-- The functor to `R_k`, `p(y) = (S_y, C_y)`. -/
-  p : Obj ⥤ K.Configurations
-  /-- The weight. -/
-  weight : Obj → ENNReal
-  /-- The degree. -/
-  degree : Obj → ℕ
-  weight_eq : ∀ ⦃y y' : Obj⦄, (y ⟶ y') → weight y = weight y'
-  degree_eq : ∀ ⦃y y' : Obj⦄, (y ⟶ y') → degree y = degree y'
+weight in `[0, ∞]` and a degree at each object, equal on isomorphic objects; the shared core's
+groupoid over a groupoid (`Contraction.GroupoidOver.Bundled`) over `R_k`, with weights in
+`[0, ∞]`. Its objects are `Obj`, and its functor `p`, weights and degrees are `over.proj`,
+`over.weight` and `over.degree`. -/
+abbrev GroupoidOver : Type _ :=
+  Contraction.GroupoidOver.Bundled.{_, _, x, x', 0} K.Configurations ENNReal
 
-attribute [instance] GroupoidOver.groupoid GroupoidOver.finiteHom
-
-/-- **A map `(G, a)` over `R_k`**: a functor `G` with a natural isomorphism `a : p ≅ G ⋙ p'`. -/
-structure MapOver (X : GroupoidOver.{u, v, w, w', x, x'} K)
-    (Y : GroupoidOver.{u, v, w, w', y, y'} K) where
-  /-- The functor. -/
-  G : X.Obj ⥤ Y.Obj
-  /-- The natural isomorphism. -/
-  a : X.p ≅ G ⋙ Y.p
-
-/-- A map over `R_k` **keeps weights and degrees** when `w'(G y) = w(y)` and `n'(G y) = n(y)`. -/
-def MapOver.Keeps {X : GroupoidOver.{u, v, w, w', x, x'} K}
-    {Y : GroupoidOver.{u, v, w, w', y, y'} K}
-    (F : MapOver X Y) : Prop :=
-  ∀ y, Y.weight (F.G.obj y) = X.weight y ∧ Y.degree (F.G.obj y) = X.degree y
+/-- **A map `(G, a)` over `R_k`**: a functor `G` with a natural isomorphism `a : p ≅ G ⋙ p'`, the
+shared core's `Contraction.MapOver` (fields `functor` and `iso`); `Contraction.MapOver.Keeps`
+says that it keeps weights and degrees. -/
+abbrev MapOver (X : GroupoidOver.{u, v, w, w', x, x'} K)
+    (Y : GroupoidOver.{u, v, w, w', y, y'} K) : Type _ :=
+  Contraction.MapOver X.over Y.over
 
 end ContractionSystem
 

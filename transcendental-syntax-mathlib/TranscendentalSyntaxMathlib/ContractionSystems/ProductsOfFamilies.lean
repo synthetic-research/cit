@@ -27,6 +27,11 @@ each position `r`; it does not depend on the order and the bracketing.
   which Paper I allows; its independence of the bracketing is not needed here.
 * `isMatching_prod_sigmaPairs`: `⊔_v N_v` is a matching of `∏_v C_v` when each `N_v` is a
   matching of `C_v`.
+* `transport_prod`: products are natural in bijections: a bijection `φ` of the indices with
+  bijections `s_v : S_v → S'_{φ v}` that carry each `C_v` to `C'_{φ v}` carries `∏_v C_v` to
+  `∏_{v'} C'_{v'}` along `(v, r) ↦ (φ v, s_v r)`.
+* `prod_sigma`: products nest: a product over the pairs `(j, v)` is, along
+  `((j, v), r) ↦ (j, (v, r))`, the product over `j` of the products over `v`.
 * **Lemma 4.3** (`contract_prod`): in a contraction system with (C2), (C3) and (C4), for a finite
   family of configurations `C_v` with a matching `N_v` of each, `(∏_v C_v) / ⊔_v N_v` is
   `∏_v (C_v / N_v)`, an equality of partial maps. `⊔_v N_v` is `sigmaPairs N`, the pairs of the
@@ -235,6 +240,207 @@ theorem prod_unique [Unique V] (C : ∀ v, Conf (S v)) :
   · exact r.elim
 
 end Products
+
+/-! ## Products are natural in bijections -/
+
+section Naturality
+
+variable {V V' : Type u} {S : V → Type u} {S' : V' → Type u}
+
+/-- The bijection of positions along a list that a map of indices and bijections of the factors
+give: `S_{v₁} ⊔ (⋯ ⊔ ∅) ≃ S'_{φ v₁} ⊔ (⋯ ⊔ ∅)`. -/
+def ListPos.mapEquiv (φ : V → V') (s : ∀ v, S v ≃ S' (φ v)) :
+    ∀ l : List V, ListPos S l ≃ ListPos S' (l.map φ)
+  | [] => Equiv.refl _
+  | v :: l => (s v).sumCongr (ListPos.mapEquiv φ s l)
+
+theorem ListPos.tag_mapEquiv (φ : V → V') (s : ∀ v, S v ≃ S' (φ v)) :
+    ∀ (l : List V) (p : ListPos S l),
+      ListPos.tag S' (l.map φ) (ListPos.mapEquiv φ s l p) =
+        ⟨φ (ListPos.tag S l p).1, s _ (ListPos.tag S l p).2⟩
+  | [], p => PEmpty.elim p
+  | _ :: _, .inl _ => rfl
+  | _ :: l, .inr p => ListPos.tag_mapEquiv φ s l p
+
+theorem listProd_mapEquiv [∀ v, Finite (S v)] (φ : V → V') (s : ∀ v, S v ≃ S' (φ v))
+    (C : ∀ v, Conf (S v)) (C' : ∀ v', Conf (S' v'))
+    (hC : ∀ v, K.transport (s v) (C v) = C' (φ v)) :
+    ∀ l : List V, K.transport (ListPos.mapEquiv φ s l) (K.listProd S C l) =
+      K.listProd S' C' (l.map φ)
+  | [] => K.transport_refl _
+  | v :: l => by
+    have h := listProd_mapEquiv φ s C C' hC l
+    have key : K.transport ((s v).sumCongr (ListPos.mapEquiv φ s l))
+        (K.mul (C v) (K.listProd S C l)) =
+          K.mul (C' (φ v)) (K.listProd S' C' (l.map φ)) := by
+      rw [K.transport_mul, hC, h]
+    exact key
+
+/-- **Products are natural in bijections** (the paragraph after Paper I's Definition 4.2): for a
+bijection `φ : V ≃ V'` of the indices and bijections `s_v : S_v ≃ S'_{φ v}` that carry `C_v` to
+`C'_{φ v}`, the bijection `(v, r) ↦ (φ v, s_v r)` carries `∏_v C_v` to `∏_{v'} C'_{v'}`. -/
+theorem transport_prod [Finite V] [Finite V'] [∀ v, Finite (S v)] [∀ v', Finite (S' v')]
+    (φ : V ≃ V')
+    (s : ∀ v, S v ≃ S' (φ v)) (C : ∀ v, Conf (S v)) (C' : ∀ v', Conf (S' v'))
+    (hC : ∀ v, K.transport (s v) (C v) = C' (φ v)) :
+    K.transport (Equiv.sigmaCongr φ s) (K.prod S C) = K.prod S' C' := by
+  have h₁ : ((productOrder V).map φ).Nodup := (productOrder_nodup V).map φ.injective
+  have h₂ : ∀ v', v' ∈ (productOrder V).map φ := fun v' =>
+    List.mem_map.2 ⟨φ.symm v', mem_productOrder _, φ.apply_symm_apply v'⟩
+  rw [K.prod_eq_listProd S' C' ((productOrder V).map φ) h₁ h₂, prod,
+    ← K.listProd_mapEquiv φ s C C' hC (productOrder V), ← K.transport_trans, ← K.transport_trans]
+  exact K.transport_congr (Equiv.ext fun p => (ListPos.tag_mapEquiv φ s (productOrder V) p).symm) _
+
+end Naturality
+
+/-! ## Nested products -/
+
+section Nesting
+
+variable {V : Type u} {S : V → Type u}
+
+/-- `ListPos S l₁ ⊔ ListPos S l₂ ≃ ListPos S (l₁ ++ l₂)`, by associativity and the unit. -/
+def ListPos.appendEquiv : ∀ l₁ l₂ : List V, ListPos S l₁ ⊕ ListPos S l₂ ≃ ListPos S (l₁ ++ l₂)
+  | [], l₂ => Equiv.emptySum PEmpty (ListPos S l₂)
+  | v :: l₁, l₂ => (Equiv.sumAssoc (S v) (ListPos S l₁) (ListPos S l₂)).trans
+      ((Equiv.refl (S v)).sumCongr (ListPos.appendEquiv l₁ l₂))
+
+theorem ListPos.tag_appendEquiv_inl :
+    ∀ (l₁ l₂ : List V) (p : ListPos S l₁),
+      ListPos.tag S (l₁ ++ l₂) (ListPos.appendEquiv l₁ l₂ (.inl p)) = ListPos.tag S l₁ p
+  | [], _, p => PEmpty.elim p
+  | _ :: _, _, .inl _ => rfl
+  | _ :: l₁, l₂, .inr p => ListPos.tag_appendEquiv_inl l₁ l₂ p
+
+theorem ListPos.tag_appendEquiv_inr :
+    ∀ (l₁ l₂ : List V) (q : ListPos S l₂),
+      ListPos.tag S (l₁ ++ l₂) (ListPos.appendEquiv l₁ l₂ (.inr q)) = ListPos.tag S l₂ q
+  | [], _, _ => rfl
+  | _ :: l₁, l₂, q => ListPos.tag_appendEquiv_inr l₁ l₂ q
+
+theorem listProd_append [∀ v, Finite (S v)] (C : ∀ v, Conf (S v)) :
+    ∀ l₁ l₂ : List V, K.listProd S C (l₁ ++ l₂) =
+      K.transport (ListPos.appendEquiv l₁ l₂) (K.mul (K.listProd S C l₁) (K.listProd S C l₂))
+  | [], _ => (K.one_mul _).symm
+  | v :: l₁, l₂ => by
+    have h := listProd_append C l₁ l₂
+    have key : K.mul (C v) (K.listProd S C (l₁ ++ l₂)) =
+        K.transport ((Equiv.sumAssoc (S v) (ListPos S l₁) (ListPos S l₂)).trans
+          ((Equiv.refl (S v)).sumCongr (ListPos.appendEquiv l₁ l₂)))
+          (K.mul (K.mul (C v) (K.listProd S C l₁)) (K.listProd S C l₂)) := by
+      rw [K.transport_trans, K.mul_assoc, K.transport_mul, K.transport_refl, ← h]
+    exact key
+
+end Nesting
+
+section Sigma
+
+variable {J : Type u} {V : J → Type u} {S : (Σ j, V j) → Type u}
+
+/-- The list of the pairs `(j, v)`: for each `j` of a list, the pairs `(j, v)` along the chosen
+list of `V j`. -/
+noncomputable def sigmaList [∀ j, Finite (V j)] : List J → List (Σ j, V j)
+  | [] => []
+  | j :: l => (productOrder (V j)).map (Sigma.mk j) ++ sigmaList l
+
+theorem mem_sigmaList [∀ j, Finite (V j)] {x : Σ j, V j} :
+    ∀ {l : List J}, x ∈ sigmaList l ↔ x.1 ∈ l
+  | [] => by simp [sigmaList]
+  | j :: l => by
+    rw [sigmaList, List.mem_append, mem_sigmaList, List.mem_cons, List.mem_map]
+    constructor
+    · rintro (⟨v, _, rfl⟩ | h)
+      · exact Or.inl rfl
+      · exact Or.inr h
+    · rintro (h | h)
+      · obtain ⟨j', v⟩ := x
+        obtain rfl : j' = j := h
+        exact Or.inl ⟨v, mem_productOrder v, rfl⟩
+      · exact Or.inr h
+
+theorem nodup_sigmaList [∀ j, Finite (V j)] :
+    ∀ {l : List J}, l.Nodup → (sigmaList (V := V) l).Nodup
+  | [], _ => List.nodup_nil
+  | j :: l, hl => by
+    obtain ⟨hj, hl'⟩ := List.nodup_cons.1 hl
+    refine List.nodup_append.2 ⟨(productOrder_nodup (V j)).map sigma_mk_injective,
+      nodup_sigmaList hl', fun a ha b hb hab => hj ?_⟩
+    obtain ⟨v, _, rfl⟩ := List.mem_map.1 ha
+    subst hab
+    exact mem_sigmaList.1 hb
+
+variable (S) in
+/-- The bijection of positions along a list of `J` and along `sigmaList` of it: the product
+along `l` of the products of the `V j` against the product along the pairs `(j, v)`. -/
+noncomputable def ListPos.sigmaEquiv [∀ j, Finite (V j)] :
+    ∀ l : List J, ListPos (fun j => Σ v, S ⟨j, v⟩) l ≃ ListPos S (sigmaList l)
+  | [] => Equiv.refl _
+  | j :: l => (((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (productOrder (V j))
+      (productOrder_nodup _) mem_productOrder).symm.trans
+        (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+          (productOrder (V j)))).sumCongr (ListPos.sigmaEquiv l)).trans
+      (ListPos.appendEquiv ((productOrder (V j)).map (Sigma.mk j)) (sigmaList l))
+
+theorem ListPos.tag_sigmaEquiv [∀ j, Finite (V j)] :
+    ∀ (l : List J) (p : ListPos (fun j => Σ v, S ⟨j, v⟩) l),
+      ListPos.tag S (sigmaList l) (ListPos.sigmaEquiv S l p) =
+        ⟨⟨(ListPos.tag _ l p).1, (ListPos.tag _ l p).2.1⟩, (ListPos.tag _ l p).2.2⟩
+  | [], p => PEmpty.elim p
+  | j :: l, .inl x => by
+    set e := ListPos.tagEquiv (fun v => S ⟨j, v⟩) (productOrder (V j))
+      (productOrder_nodup _) mem_productOrder
+    have e₁ := ListPos.tag_appendEquiv_inl ((productOrder (V j)).map (Sigma.mk j))
+      (sigmaList l) (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+        (productOrder (V j)) (e.symm x))
+    have e₂ := ListPos.tag_mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+      (productOrder (V j)) (e.symm x)
+    have e₃ : ListPos.tag (fun v => S ⟨j, v⟩) (productOrder (V j)) (e.symm x) = x :=
+      e.apply_symm_apply x
+    refine e₁.trans (e₂.trans ?_)
+    rw [e₃]
+    rfl
+  | _ :: l, .inr p => (ListPos.tag_appendEquiv_inr _ (sigmaList l) _).trans
+      (ListPos.tag_sigmaEquiv l p)
+
+theorem listProd_sigmaList [∀ j, Finite (V j)] [∀ x, Finite (S x)] (C : ∀ x, Conf (S x)) :
+    ∀ l : List J, K.listProd S C (sigmaList l) =
+      K.transport (ListPos.sigmaEquiv S l) (K.listProd (fun j => Σ v, S ⟨j, v⟩)
+        (fun j => K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩) l)
+  | [] => (K.transport_refl _).symm
+  | j :: l => by
+    have h := listProd_sigmaList C l
+    have h₁ : K.listProd S C ((productOrder (V j)).map (Sigma.mk j)) =
+        K.transport ((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (productOrder (V j))
+          (productOrder_nodup _) mem_productOrder).symm.trans
+            (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+              (productOrder (V j)))) (K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩) := by
+      rw [K.transport_trans, prod, K.transport_symm_transport,
+        K.listProd_mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩)) _ C
+          (fun v => K.transport_refl _)]
+    have key : K.listProd S C ((productOrder (V j)).map (Sigma.mk j) ++ sigmaList l) =
+        K.transport ((((ListPos.tagEquiv (fun v => S ⟨j, v⟩) (productOrder (V j))
+          (productOrder_nodup _) mem_productOrder).symm.trans
+            (ListPos.mapEquiv (Sigma.mk j) (fun v => Equiv.refl (S ⟨j, v⟩))
+              (productOrder (V j)))).sumCongr (ListPos.sigmaEquiv S l)).trans
+          (ListPos.appendEquiv ((productOrder (V j)).map (Sigma.mk j)) (sigmaList l)))
+          (K.mul (K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩)
+            (K.listProd (fun j => Σ v, S ⟨j, v⟩)
+              (fun j => K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩) l)) := by
+      rw [K.listProd_append, h₁, h, ← K.transport_mul, ← K.transport_trans]
+    exact key
+
+/-- **Nested products** (the paragraph after Paper I's Definition 4.2): `∏_{(j, v)} C_{j,v}` is
+`∏_j ∏_v C_{j,v}` transported along `((j, v), r) ↦ (j, (v, r))`. -/
+theorem prod_sigma [Finite J] [∀ j, Finite (V j)] [∀ x, Finite (S x)] (C : ∀ x, Conf (S x)) :
+    K.transport (Equiv.sigmaAssoc fun j v => S ⟨j, v⟩) (K.prod S C) =
+      K.prod (fun j => Σ v, S ⟨j, v⟩) fun j => K.prod (fun v => S ⟨j, v⟩) fun v => C ⟨j, v⟩ := by
+  rw [K.prod_eq_listProd S C (sigmaList (productOrder J)) (nodup_sigmaList (productOrder_nodup J))
+    (fun x => mem_sigmaList.2 (mem_productOrder x.1)), K.listProd_sigmaList C (productOrder J),
+    ← K.transport_trans, ← K.transport_trans, prod]
+  refine K.transport_congr (Equiv.ext fun p => ?_) _
+  exact congrArg (Equiv.sigmaAssoc fun j v => S ⟨j, v⟩) (ListPos.tag_sigmaEquiv (productOrder J) p)
+
+end Sigma
 
 /-! ## Matchings of a product of two configurations -/
 
