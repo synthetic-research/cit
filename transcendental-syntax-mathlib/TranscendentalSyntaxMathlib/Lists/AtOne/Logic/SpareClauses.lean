@@ -97,8 +97,9 @@ Core declarations used: `Interaction.capped_accepted`, `Interaction.exists_linke
 `Switching.blocks`, `Switching.wellFormed`, `Switching.WellFormed` (from `Switchings`); `LeafPart`,
 `LeafPart.of_execute`, `Shifts`, `blockTest`, `blockTests`, `blockTests_mem_tests`,
 `Formula.points`, `Formula.tests` (from `BlockTests`); `polarOn`, `closureOn`, `subset_closureOn`,
-`signedOn`, `flipSigns`, `flipSigns_flipSigns`, `Series.LiesOn.add`, `Series.liesOn_single`,
-`Series.liesOn_zero` (from `InterfacePolars`); `Interpretation`, `tightInterpretations`,
+`signedOn`, `flipSigns`, `flipSigns_flipSigns`, `Series.LiesOn.add`, `Series.liesOn_single`
+(from `InterfacePolars`); `Series.liesOn_zero` (from `AtOne.Series`); `Interpretation`,
+`tightInterpretations`,
 `leafGenerators`, `sideGenerators`, `posSigns`, `negSigns`, `polarOn_relabel`, `polarOn_congr`,
 `swap_image_singleton`, `Series.relabel_add`, `Series.relabel_single` (from `Interpretations`);
 `relabel_shapeGenerators`, `passesBlockTests_of_tests` (from `UniformRecords`); `recordShifts`,

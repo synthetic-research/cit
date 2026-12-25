@@ -1106,3 +1106,15 @@ label = "proofs:lem:one-term-registers"
 
 [LOG-612]
 label = "copying:lem-pinning"
+
+[LOG-630]
+label = "def:structures"
+
+[LOG-631]
+label = "def:level-graphs"
+
+[LOG-632]
+label = "thm:jumps"
+
+[LOG-633]
+label = "cor:erased-results"
