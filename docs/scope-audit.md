@@ -69,7 +69,7 @@ Each entry has these fields:
 | F43 | Proposition 4.15 | Same | Any | Not applicable | Lean | Lemma |
 | F44 | Proposition 4.16; Corollary 4.17 | Same | Any; structural maximality | Sets and counts | Lean; one example by hand | Positive associativity |
 | F45 | Proposition 5.3 | Reformulated | Hiding's; structural maximality | Classes | Lean | Lemma |
-| F46 | Theorem 5.11 | Narrower | Hiding's | Sets and counts | Lean; two parts and Remark 5.12 by hand | Core theorem |
+| F46 | Theorem 5.11 | Same | Hiding's | Sets and counts | Lean; Remark 5.12 by hand | Core theorem |
 | F47 | Theorem 5.22(ii) | More general, for possibly finer relations | Hiding's | ≡E and ≡N | Lean | Core theorem |
 | F48 | Example 5.9(1) | Narrower | Hiding's; structural maximality | Classes | Lean; Exh_P(Ψ) by hand | Example |
 | F49 | Remark 5.25 | Same | Hiding's | Sets | Lean | Remark |
@@ -95,7 +95,7 @@ Each entry has these fields:
 
 ### Narrower than the paper, or not proved
 
-- **F46, hiding adequacy.** Item 2's direction from injectivity over the entries with finitely many classes to the same counts; item 3's necessity of Rig_pub(A, B); Remark 5.12.
+- **F46, hiding adequacy.** Remark 5.12, which item 3 cites: Rig_pub(A, B) is not necessary for ≃_#. The rest of Theorem 5.11 is the same as the paper's.
 - **F47.** The contexts of the library's ≡E and ≡N may have any index type, where the paper's are countable. The congruences are proved for the library's relations, which may be finer.
 - **F48.** Exh_P(Ψ) is given as the paper computes it by hand.
 - **F9 and F13.** That every class of the loop is a cycle. The automorphisms of the cycles of Example 3.6, whose instances are of another clause (the proof for the loop carries over unchanged).
@@ -116,7 +116,7 @@ For the rewrite. None of these affects a result.
    - Fact 2.16(2) ("not cited from Lean");
    - the fibres and item 3 of Proposition 4.10, and Section 7.1 on them;
    - Corollary 4.17;
-   - in Section 8.1: Theorem 5.11, item 2; that the proofs do not use (W1) for the context (every labelled item now satisfies it); and the rest of Theorem 5.22.
+   - in Section 8.1: Theorem 5.11, item 2, and the necessity of Rig_pub(A, B) in its item 3; that the proofs do not use (W1) for the context (every labelled item now satisfies it); and the rest of Theorem 5.22.
    
    F13 is also said to be "in the library's experiments".
 2. **Weaker than proved.** After Corollary 4.13, "not of the staged execution": under (Sep), (L1) and (L2), the staged execution is finite exactly when the direct one is (`Staging.finiteClasses_iff_maximal`). Table 2 lists Theorem 5.21 as failing for ⊥1 on sets with the consumption triple. By hand it also fails for ⊥R on sets, since that instance is also an instance of Corollary 5.22.
@@ -727,17 +727,17 @@ In this part, "≈_set" and "≈" are `Programme.SameClauses` and `SameCounts`. 
 - **Paper.** Theorem 5.11, for A ⊆ B and a context W in which no colour of A occurs:
   1. q is onto and keeps labelled resolvents, so the two executions are ≃_E;
   2. the fibres are the classes of the reattachments, finitely many; q is injective at a class exactly when (Rig^exact) holds there; and ≃_# holds exactly when q is injective over every η for which U_η is finite;
-  3. Rig_pub(A, B) holds exactly when q is injective for every such W, and it holds for trees and for finite Cl_A(X).
+  3. Rig_pub(A, B) holds exactly when q is injective for every such W, and it holds for trees and for finite Cl_A(X); so it gives ≃_# against every such W, and it is not necessary for that (Remark 5.12).
 - **Lean.**
   - Item 1: `Programme.expansionClass`, `expansionClass_surjective`, `hiding_resolventsAgree`, `hiding_sameClauses`.
-  - Item 2: `expansionClass_eq_iff`, `exists_list_of_expansionClass_eq`, `expansionClass_injectiveAt_iff`. Also `injectiveOn_of_countsAgree` (≃_# gives injectivity over each η with finitely many classes) and `countsAgree_of_injectiveOn` (injectivity over every η gives ≃_#).
-  - Item 3: `expansionClass_injective_of_rigidPub`, `hiding_sameCounts_of_rigidPub`, `rigidPub_of_isTree`, `rigidPub_of_finiteClasses`.
-- **Hypotheses.** A ⊆ B and `W.Avoids A`, as in the paper. Neither countability nor closure under op is needed.
+  - Item 2: `expansionClass_eq_iff`, `exists_list_of_expansionClass_eq`, `expansionClass_injectiveAt_iff`. Also `injectiveOn_of_countsAgree` (≃_# gives injectivity over each η with finitely many classes) and `countsAgree_of_injectiveOn` (injectivity over every η gives ≃_#). The equivalence as stated, in both directions, is in the Mathlib package: `Contraction.countsAgree_iff_injective`, from the finite fibres, `Contraction.finite_fibre_expansionClass` (`TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Counts`, added after `b7524a9c`).
+  - Item 3: `expansionClass_injective_of_rigidPub`, `hiding_sameCounts_of_rigidPub`, `rigidPub_of_isTree`, `rigidPub_of_finiteClasses`. The necessity of Rig_pub(A, B), by the paper's probe: `rigidPub_iff`, and `rigidPub_iff_embed` with plain contexts, the probe being `probe` (`Staging/Labelled/Probe`, added after `b7524a9c`).
+- **Hypotheses.** A ⊆ B and `W.Avoids A`, as in the paper. Neither countability nor closure under op is needed. In item 3 the contexts range over the programmes whose index type lies in the universe of X's; the probe is one of them.
 - **Completion.** Hiding's acceptance.
 - **Observation.** Sets of labelled resolvents, and counts for each resolvent.
-- **Compared with the paper.** Narrower. Item 1 is the same, with labelled resolvents compared up to `LabelledClause.Variant`. Item 2 lacks one direction: ≃_# is derived from injectivity over every η, not only over the η with finitely many classes. Item 3 lacks the necessity of Rig_pub(A, B).
-- **Evidence.** Lean, except: the missing direction of item 2, the necessity in item 3, and Remark 5.12, which are by hand (`reconstruction.md`, §4.5).
-- **For the rewrite.** Core theorem. State item 2 with the direction that is proved, or prove the other.
+- **Compared with the paper.** Same. Item 1 is the same, with labelled resolvents compared up to `LabelledClause.Variant`. Item 2 is proved in both directions: ≃_# holds exactly when q is injective over every η for which U_η is finite. Item 3 is proved with the necessity of Rig_pub(A, B). Its last clause, that Rig_pub(A, B) is not necessary for ≃_#, is Remark 5.12.
+- **Evidence.** Lean, except Remark 5.12, which is by hand (`reconstruction.md`, §4.5).
+- **For the rewrite.** Core theorem.
 
 #### F47. ≡E and ≡N are congruences
 - **Paper.** Theorem 5.22(ii): for private colours P, ≡E and ≡N are congruences for union with objects free of P. If X ≡E Y for P, then Hide_c(X) ≡E Hide_c(Y) for P ∪ {c}; the same holds for ≡N when X and Y satisfy Rig_pub({c}, C). Whether ≡N is a congruence for hiding without rigidity is left open.

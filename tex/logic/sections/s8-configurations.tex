@@ -139,7 +139,8 @@ For every series $\sigma$ and every set of symbols $S$,
 \E_S\bigl[e^{\sigma}\bigr] = e^{\sigma_S}.
 \end{leftdisplay}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: Contraction.AtOne.CfgSeries.expect_exp, for every series at 1
+% over any type of symbols, at 3616b770
 
 For graded series, Definition~\ref{def:execution} defines execution by
 this identity; at $1$ it is a lemma, for series with any clauses and
@@ -181,10 +182,10 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
 \end{enumerate}
 \end{theorem}
 % status: partly Lean: for interfaces as finite types of signed ports, in
-% place of the paper's interfaces in one set of symbols, the theorem without
-% the composition law of (3), in one statement,
-% Contraction.AtOne.CalculusCfg.compactClosed. Cfg is Prog of the series at 1
-% under the product, which satisfy the rules of execution,
+% place of the paper's interfaces in one set of symbols, the theorem in one
+% statement, Contraction.AtOne.CalculusCfg.compactClosed, at 3616b770.
+% Cfg is Prog of the series at 1 under the product, which satisfy the rules
+% of execution,
 % Contraction.AtOne.SortedCfgSeries.executionRules, so that (1) and (2) need
 % no Lemma 8.2: (1) Contraction.AtOne.CalculusCfg.symmetricCategory,
 % Contraction.AtOne.CalculusCfg.rigidCategory and
@@ -203,9 +204,11 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
 % Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top, which needs
 % finite weights on one side only,
 % Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput and
-% Contraction.AtOne.CalculusCfg.exponential_witness, at 50942044. By hand: the
-% composition law of (3), which rests on Lemma 8.2, and the paper's interfaces
-% in one set of symbols
+% Contraction.AtOne.CalculusCfg.exponential_witness, at main ab0ad66c; and the
+% composition law of (3), from Lemma 8.2,
+% Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is
+% a functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 3616b770. By
+% hand: the paper's interfaces in one set of symbols
 
 The identity law is proved as in $\Prog$. A configuration
 with $k_{\sy a}$ literals on each symbol $\sy a$ of $S$ meets $W^m$ in a

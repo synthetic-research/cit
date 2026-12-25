@@ -627,11 +627,18 @@ e^{\D_B} K = \sum_{M \text{ solvable matching on } B} \ctr{K}{M},
 \end{leftdisplay}
 and the same holds in $\Alg$.
 \end{proposition}
-% status: partly Lean: stellar resolution without labels,
+% status: partly Lean: in every linear contraction system under (C1) and
+% the standing axiom (C2), for marks in the field, the two displays in
+% Lambda(K), with the averaged value
+% Contraction.LinearContractionSystem.averagedValue,
+% Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow
+% and Contraction.LinearContractionSystem.locExp_classWeighted_single, and
+% under (C4) Contraction.LinearContractionSystem.averagedValue_of_staged, at
+% main 78eaa22b; stellar resolution without labels,
 % Contraction.contraction_pow_ofFamily and
-% Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: the
-% rest, proof in the paper; computed indirectly, through checks C1 to C3 and
-% L1 of the checks appendix
+% Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: marks
+% in k[tau], and the rest, proof in the paper; computed indirectly, through
+% checks C1 to C3 and L1 of the checks appendix
 
 \begin{proof}
 By induction on $k$, $\D_\selm^k [C]$ is the sum of $\selm(P_1) \cdots
@@ -709,7 +716,25 @@ complementary pair with a nonzero mark and requires $\selq$, which is
 $(B, R)$ for $\cp_{B,R} \, e^{\D_B}$, and $\val(\Gamma)$ is the class of
 the residual.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for marks in the field, on the class algebra with
+% infinitely many positions over a characteristic-zero field,
+% Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp,
+% over the connected interactions
+% Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions with
+% the weights, degrees and values of
+% Contraction.LinearContractionSystem.GroupoidOver.connectedValued, finite in
+% each degree,
+% Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_pairsValued;
+% for cp_{B,R} e^{D_B},
+% Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation,
+% with Contraction.LinearContractionSystem.GroupoidOver.isInteraction_selectionOn_iff
+% and Contraction.LinearContractionSystem.GroupoidOver.connectedValued_selectionOn_weight;
+% under (C4), Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged;
+% under (C4) and (U), that val(Gamma) is 0 or the class of one configuration,
+% the residual, Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary;
+% at main afd291e4; by hand: marks in k[tau], and, under (C4) and (U), that
+% the classes with nonzero value are those of Paper I's execution
+% Int_{bar sigma}(X), proof in the paper
 
 \begin{proof}
 In degree $n$ an interaction has at most $n$ instances, each of degree at

@@ -33,7 +33,8 @@ Section 7.9) take the programme alone.
 Uses, from the core: `Literal`, `Sign`, `Item.literal?`. From Lean's library: `List.find?`,
 `List.find?_some`, `List.find?_eq_none`, `List.findSome?`, `List.exists_of_findSome?_eq_some`,
 `List.findSome?_eq_none_iff`, `Option.any`. From this package: `Width/RouteFlows.lean`
-(`OneSymbol`, `literalAt`, `PositionOn`, `HasPosition`, `OneSymbol.satisfiesH_iff_routes`),
+(`OneSymbol`, `literalAt`, `lt_length_of_literalAt`, `PositionOn`, `HasPosition`,
+`OneSymbol.satisfiesH_iff_routes`),
 `Width/GroundRoutes.lean` (`OneSymbol.satisfiesHeight_iff_valuePairs`),
 `Width/HeightDecision.lean` (`heightCheck`, `OneSymbol.heightCheck_iff`),
 `Width/ShiftGradedClauses.lean` (`ShiftGradedOn`) and `Width/ShiftGradedDecision.lean`
@@ -70,16 +71,6 @@ theorem OneSymbol.congr (hP : OneSymbol P R b E negAt posAt) {E' : ι → Term S
   only i k hk := by
     rw [hn i ⟨k, hk⟩, hp i ⟨k, hk⟩]
     exact hP.only i k hk
-
-/-- A position that holds a literal lies within the clause. -/
-theorem lt_length_of_literalAt {i : ι} {k : Nat} {a : Literal Symbol}
-    (h : literalAt P i k = some a) : k < (P i).length := by
-  unfold literalAt at h
-  cases hk : (P i)[k]? with
-  | none =>
-    rw [hk] at h
-    cases h
-  | some it => exact (List.getElem?_eq_some_iff.mp hk).1
 
 variable [DecidablePred R]
 
