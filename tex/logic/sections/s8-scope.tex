@@ -30,8 +30,8 @@ two series whole and has a free exponential. There MELL is sound for
 every lift, in all three kinds, and the characterisations of proofs
 concern unit-free multiplicative linear logic, the sequents
 ${!^d\alpha} \vdash \alpha^{\otimes m}$ and ${!!\alpha} \vdash
-{!\alpha}$, and every positive sequent with units; the additives give
-an obstruction.
+{!\alpha}$, every positive sequent with units, and three fragments with
+implication; the additives give an obstruction.
 
 \paragraph{What is proved, and where.}
 Which kind of type characterises the proofs of unit-free multiplicative
@@ -169,7 +169,14 @@ accepts an invertible multiple of $\emptyconf$
 classical MELL at a focus that accepts a scalar
 (Proposition~\ref{cfg:prop-no-points}(3)), and in \intv\ and \tgt\
 types none characterises intuitionistic MELL at any focus
-(Theorem~\ref{cfg:thm-closure-kinds}). With the additives, \slack\
+(Theorem~\ref{cfg:thm-closure-kinds}). With implication, each lift to
+\slack\ types characterises, at every focus, the sequents built from
+operations with atomic results (Theorem~\ref{cfg:thm-atomic}), and two
+foci together, with the polar lift, characterise in \tgt\ types the
+sequents with a positive
+conclusion whose hypotheses may contain implications between positive
+formulas (Theorem~\ref{cfg:thm-monoid-foci}); both are instances of one
+recognition theorem (Theorem~\ref{cfg:thm-generic}). With the additives, \slack\
 types have, at every focus, a uniform point that no proof of
 multiplicative additive linear logic without units has, given by
 Gustave's function (Theorem~\ref{cfg:thm-gustave}).
@@ -1170,8 +1177,10 @@ and~\ref{cfg:thm-count-depth}); on ${!!!\alpha} \vdash {!\alpha}$ the
 four lifts of Theorem~\ref{cfg:thm-four-lifts} no longer suffice
 (Theorem~\ref{cfg:thm-deeper}), but all lifts characterise it, and
 ${!!\alpha} \vdash {!!\alpha}$ and every positive sequent with units, as
-two lifts already do (Theorem~\ref{cfg:thm-two-lifts}); for sequents with
-implication the question is open. Do \intv\ or \tgt\ types
+two lifts already do (Theorem~\ref{cfg:thm-two-lifts}); with implication,
+each lift alone characterises, at every focus, the sequents built from
+operations with atomic results (Theorem~\ref{cfg:thm-atomic}), and for
+other sequents with implication the question is open. Do \intv\ or \tgt\ types
 characterise the proofs of multiplicative linear logic at
 $\widetilde{\foc_+}$, $\widetilde{\Fpow}$ or $\widetilde{\Frec}$, and do
 \tgt\ types exclude Gustave's function at some focus, such as
