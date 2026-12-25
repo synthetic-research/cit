@@ -1,4 +1,5 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformProofs
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.OneSetModel
+import TranscendentalSyntaxMathlib.UniformPoints.Soundness
 
 /-!
 # The foci `F_fin`, `F_GoI` and `F_set` at 1
@@ -22,14 +23,17 @@ Paper III (Logic) at main f3ba9872: three of the five foci of Definition 3.2 (LO
 On the scalars of Prog at 1, these are the foci `Weights.finFocus`, `Weights.goiFocus` and
 `Weights.setFocus` of `Connections/FiveFoci.lean`; `ProgFoci` proves it.
 
-**Sums.** The three foci accept sums (`AcceptsSums`), as Lemma 5.3 says: `aug(s + s') = aug(s) +
-aug(s')`, `(s + s')([ ]) = s([ ]) + s'([ ])` and `λ [ ] + λ' [ ] = (λ + λ') [ ]`
+**Sums.** The three foci accept sums (`UniformPoints.AcceptsSums`, read on the series at 1
+through the model `instOneSetExecution`: the focus accepts the sum of two scalars that it
+accepts), as Lemma 5.3 says: `aug(s + s') = aug(s) + aug(s')`, `(s + s')([ ]) = s([ ]) +
+s'([ ])` and `λ [ ] + λ' [ ] = (λ + λ') [ ]`, for all series `s` and `s'`
 (`finAccepts_acceptsSums`, `goiAccepts_acceptsSums`, `setAccepts_acceptsSums`). So, at each of
 them, the series of a mix net of a formula is a uniform point of the formula for every class of
 interpretations by tight types; `NetPoints` proves it.
 
 Package declarations used: `Series`, `Series.augmentation` (from `AtOne.Series`); `Series.single`,
-`Series.emptyConfiguration` (from `AtOne.Scalars`); `AcceptsSums` (from `UniformProofs`).
+`Series.emptyConfiguration` (from `AtOne.Scalars`); `instOneSetExecution` (from `OneSetModel`);
+`UniformPoints.AcceptsSums` (from `UniformPoints/Soundness.lean`).
 -/
 
 namespace Contraction.AtOne
@@ -79,13 +83,13 @@ end Foci
 
 section Sums
 
-variable {Sym : Type u}
+variable {Sym : Type u} [DecidableEq Sym]
 
 /-- **`F_fin` accepts sums** (Paper III (Logic) at main f3ba9872, Lemma 5.3, LOG-048, as its
 second sentence notes; the focus is that of Definition 3.2, LOG-015): `aug(a + b) = aug(a) +
 aug(b)`. -/
-theorem finAccepts_acceptsSums : AcceptsSums (FinAccepts (Sym := Sym)) := by
-  intro a b ha hb
+theorem finAccepts_acceptsSums : UniformPoints.AcceptsSums (FinAccepts (Sym := Sym)) := by
+  intro a b _ _ ha hb
   change (∑' E, (a E + b E)) < ∞
   rw [tsum_add]
   exact ENNReal.add_lt_top.2 ⟨ha, hb⟩
@@ -93,15 +97,15 @@ theorem finAccepts_acceptsSums : AcceptsSums (FinAccepts (Sym := Sym)) := by
 /-- **`F_GoI` accepts sums** (Paper III (Logic) at main f3ba9872, Lemma 5.3, LOG-048, as its
 second sentence notes; the focus is that of Definition 3.2, LOG-015): `(a + b)([ ]) = a([ ]) +
 b([ ])`. -/
-theorem goiAccepts_acceptsSums : AcceptsSums (GoIAccepts (Sym := Sym)) := by
-  intro a b ha hb
+theorem goiAccepts_acceptsSums : UniformPoints.AcceptsSums (GoIAccepts (Sym := Sym)) := by
+  intro a b _ _ ha hb
   exact ⟨lt_of_lt_of_le ha.1 le_self_add, ENNReal.add_lt_top.2 ⟨ha.2, hb.2⟩⟩
 
 /-- **`F_set` accepts sums** (Paper III (Logic) at main f3ba9872, Lemma 5.3, LOG-048, as its
 second sentence notes; the focus is that of Definition 3.2, LOG-015): `λ [ ] + λ' [ ] =
 (λ + λ') [ ]`. -/
-theorem setAccepts_acceptsSums : AcceptsSums (SetAccepts (Sym := Sym)) := by
-  rintro a b ⟨c, hc, rfl⟩ ⟨d, -, rfl⟩
+theorem setAccepts_acceptsSums : UniformPoints.AcceptsSums (SetAccepts (Sym := Sym)) := by
+  rintro a b - - ⟨c, hc, rfl⟩ ⟨d, -, rfl⟩
   exact ⟨c + d, lt_of_lt_of_le hc le_self_add, (add_smul c d _).symm⟩
 
 end Sums

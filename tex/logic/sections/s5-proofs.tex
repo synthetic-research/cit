@@ -167,17 +167,24 @@ and $\Fset$ do, so is the series of a mix net.
 % the series at 1 in one set of symbols, at any focus, for formulas with
 % distinct leaves: for every proof net, through sequentialization,
 % TranscendentalSyntax.ProofNets.IsProofNet.linkingSeries_mem_uniformPoints and
-% TranscendentalSyntax.ProofNets.IsProofNet.proofLinking; for the linkings of proofs,
-% with the mix rule when the focus accepts sums,
-% TranscendentalSyntax.ProofNets.ProofLinking.linkingSeries_mem_points and
-% Contraction.AtOne.linkingSeries_mem_uniformPoints, at main f3ba9872; and for
-% every mix net, when the focus accepts sums, through Fleury and Retor\'e's
-% theorem, which the proof cites,
-% TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints and
-% TranscendentalSyntax.ProofNets.IsMixNet.proofLinking, and at Ffin, FGoI and
-% Fset, which accept sums, Contraction.AtOne.finAccepts_acceptsSums,
-% Contraction.AtOne.goiAccepts_acceptsSums,
-% Contraction.AtOne.setAccepts_acceptsSums,
+% TranscendentalSyntax.ProofNets.IsProofNet.proofLinking, at main f3ba9872;
+% for the linkings of proofs, with the mix rule when the focus accepts sums
+% of scalars,
+% TranscendentalSyntax.ProofNets.ProofLinking.linkingSeries_mem_points, for
+% generators on their leaves in which each axiom gives a point, and
+% Contraction.AtOne.linkingSeries_mem_uniformPoints; for every mix net, when
+% the focus accepts sums of scalars, through Fleury and Retor\'e's theorem,
+% which the proof cites,
+% TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints; and
+% that Ffin, FGoI and Fset accept sums of scalars,
+% Contraction.AtOne.finAccepts_acceptsSums,
+% Contraction.AtOne.goiAccepts_acceptsSums and
+% Contraction.AtOne.setAccepts_acceptsSums; these six at 50eeae93, where the
+% first three are read at 1 from the lemma over every model below, through
+% the model Contraction.AtOne.instOneSetExecution and the snake property at
+% 1, Contraction.AtOne.snake_leafGenerators, at 50eeae93; with
+% TranscendentalSyntax.ProofNets.IsMixNet.proofLinking and the clause at Ffin,
+% FGoI and Fset,
 % TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts,
 % TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts and
 % TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts,
@@ -188,7 +195,8 @@ and $\Fset$ do, so is the series of a mix net.
 % the tests of a leaf alpha* are points of alpha
 % (Contraction.UniformPoints.Interpretation.Snake):
 % Contraction.UniformPoints.linkSeries_mem_seqPoints and
-% Contraction.UniformPoints.linkSeries_mem_uniformPoints, for proof nets
+% Contraction.UniformPoints.linkSeries_mem_uniformPoints, with
+% Contraction.UniformPoints.Interpretation.snake_iff at 50eeae93, for proof nets
 % Contraction.UniformPoints.IsProofNet.linkSeries_mem_uniformPoints, and for
 % mix nets, when the focus accepts sums, through Fleury and Retor\'e's
 % theorem TranscendentalSyntax.ProofNets.IsMixNet.proofLinking,

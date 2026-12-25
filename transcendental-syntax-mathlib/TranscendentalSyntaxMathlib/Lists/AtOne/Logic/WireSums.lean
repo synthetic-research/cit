@@ -1,6 +1,6 @@
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.HalfWires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.UniformProofs
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.OneSetModel
 
 /-!
 # The sum of the wires: step (g), second part
@@ -81,7 +81,7 @@ Package declarations used: `isPlain`, `countPlain`, `Configuration.plainCount`,
 `countProgramme_clause`, `Switching.exists_mem_blocks` (from `LeafLinks`);
 `Switching.nonempty_blocks` (from `UniformChoices`); `Configuration.leafSet`,
 `leafPartition_freePoint` (from `LeafPartition`); `partWeight` (from `Choices`); `pairWire`,
-`heads_pairWire`, `linkingSeries` (from `UniformProofs`); `IsLinking` (from `Linkings`);
+`heads_pairWire`, `linkingSeries` (from `OneSetModel`); `IsLinking` (from `Linkings`);
 `signedShape` (from `ShapeTests`); `markShape` (from `LeafFacts`); `Interpretation`,
 `uniformPoints`, `tightInterpretations` (from `Interpretations`);
 `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`, `Switching.leftmost`,

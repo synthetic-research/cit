@@ -60,11 +60,11 @@ Uses, from the core: `Literal`, `Sign`, `Item.literal?`, `Interaction.equations`
 `List.findSome?_eq_none_iff`, `List.exists_of_findSome?_eq_some`. From Mathlib: `FinEnum`,
 `FinEnum.toList`, `FinEnum.mem_toList`. From this package:
 `Width/ShiftGradedFlows.lean` (`PlaceAt`, `OneDepth`, `ShiftGraded`, `IsShiftGraded`),
-`Width/RouteFlows.lean` (`OneSymbol`, `literalAt`, `PositionOn`, `HasPosition`,
-`IsMatching.positionOn`, `exists_of_literal_eq_some`), `Width/Matchings.lean` (`IsMatching`,
-`SatisfiesH`, `SatisfiesHeight`), `Width/ShiftGradedClauses.lean` (`ShiftGradedOn`) and
-`Width/OneSymbolData.lean` (`signedOnB_iff`, `firstPosition`, `negAtOf`, `posAtOf`, `argAt`,
-`flowOf`, `symbolAt`, `symbolOf`, `lt_length_of_literalAt`, `symbolAt_eq_none`,
+`Width/RouteFlows.lean` (`OneSymbol`, `literalAt`, `lt_length_of_literalAt`, `PositionOn`,
+`HasPosition`, `IsMatching.positionOn`, `exists_of_literal_eq_some`), `Width/Matchings.lean`
+(`IsMatching`, `SatisfiesH`, `SatisfiesHeight`), `Width/ShiftGradedClauses.lean`
+(`ShiftGradedOn`) and `Width/OneSymbolData.lean` (`signedOnB_iff`, `firstPosition`, `negAtOf`,
+`posAtOf`, `argAt`, `flowOf`, `symbolAt`, `symbolOf`, `symbolAt_eq_none`,
 `OneSymbol.negAtOf_eq`, `OneSymbol.posAtOf_eq`, `OneSymbol.flowOf_eq`, `OneSymbol.symbolOf_eq`,
 `OneSymbol.ofClauses`, `IsOneSymbol`, `IsShiftGradedOneSymbol`, `shiftGradedCheckOf`,
 `IsShiftGradedOneSymbol.shiftGradedCheckOf_iff`, `heightCheckOf`,
