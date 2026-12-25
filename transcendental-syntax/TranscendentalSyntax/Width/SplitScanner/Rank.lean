@@ -33,10 +33,8 @@ theorem split_ground_exact (D : Nat) (s t : T) :
     obtain ⟨δ,d,x,ρ,ho,ha,hc,hs,h₁,h₂⟩ := split_word_witness D s t hr
     exact ⟨δ,d,x,ρ,ho,ha,hc,hs,h₁,h₂,hg,hg'⟩
 
-def outputFlow (D : Nat) : Flow Sym := ⟨.a,.b,template D .enter,template D .done⟩
-
 theorem output_flow_exact (D : Nat) (s t : T) :
-    GroundPairs [outputFlow D] s t ↔ SplitGroundPairs D s t := by
+    GroundPairs [fineFlow D] s t ↔ SplitGroundPairs D s t := by
   rw [split_ground_exact]
   constructor
   · rintro ⟨f,hf,ρ,hρ,hs,ht⟩
@@ -44,7 +42,7 @@ theorem output_flow_exact (D : Nat) (s t : T) :
     subst f
     exact ⟨ρ,hρ,hs,ht⟩
   · rintro ⟨ρ,hρ,hs,ht⟩
-    exact ⟨outputFlow D,by simp,ρ,hρ,hs,ht⟩
+    exact ⟨fineFlow D,by simp,ρ,hρ,hs,ht⟩
 
 def flatRank (L : List (Flow Sym)) : Nat :=
   GroundBasis.pairRank (L.map fun f => (f.left,f.right))
@@ -65,7 +63,7 @@ theorem flat_rank_le (L : List (Flow Sym)) (n : Nat)
   obtain ⟨f,hf,rfl⟩ := List.mem_map.mp hp
   exact h f hf
 
-theorem output_rank (D : Nat) : flatRank [outputFlow D] = 2^D := by
+theorem output_rank (D : Nat) : flatRank [fineFlow D] = 2^D := by
   change max (holes (template D .enter)) 0 = 2^D
   rw [template_holes,Nat.max_zero]
 
@@ -112,8 +110,8 @@ theorem G_rank_bound (D : Nat) : flatRank (G D) ≤ 1 :=
 large minimal flat public rank after closing their common interface. -/
 theorem amplification (D : Nat) :
     flatRank (F D) ≤ 3 ∧ flatRank (G D) ≤ 1 ∧
-    flatRank [outputFlow D] = 2^D ∧
-    (∀ s t, GroundPairs [outputFlow D] s t ↔ SplitGroundPairs D s t) ∧
+    flatRank [fineFlow D] = 2^D ∧
+    (∀ s t, GroundPairs [fineFlow D] s t ↔ SplitGroundPairs D s t) ∧
     (∀ L : List (Flow Sym),
       (∀ s t, GroundPairs L s t ↔ SplitGroundPairs D s t) → 2^D ≤ flatRank L) :=
   ⟨F_rank_bound D,G_rank_bound D,output_rank D,output_flow_exact D,output_rank_minimal D⟩

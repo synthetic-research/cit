@@ -87,9 +87,6 @@ variable {Sym : Type u}
 
 namespace Series
 
-theorem liesOn_zero (H : Set (Sign × Sym)) : (0 : Series Sym).LiesOn H :=
-  fun _ h => absurd rfl h
-
 theorem LiesOn.add {σ τ : Series Sym} {H : Set (Sign × Sym)} (hσ : σ.LiesOn H)
     (hτ : τ.LiesOn H) : (σ + τ).LiesOn H := by
   intro E hE

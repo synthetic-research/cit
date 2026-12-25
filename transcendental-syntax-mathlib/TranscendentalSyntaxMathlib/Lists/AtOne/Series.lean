@@ -235,6 +235,10 @@ the set of `R*` and `S`. -/
 def LiesOn (σ : Series Symbol) (H : Set (Sign × Symbol)) : Prop :=
   ∀ E, σ E ≠ 0 → E.heads ⊆ H
 
+/-- The empty series lies on every set of signed symbols. -/
+theorem liesOn_zero (H : Set (Sign × Symbol)) : (0 : Series Symbol).LiesOn H :=
+  fun _ h => absurd rfl h
+
 theorem NoLiteralOn.add {σ τ : Series Symbol} {R : Set Symbol} (hσ : σ.NoLiteralOn R)
     (hτ : τ.NoLiteralOn R) : (σ + τ).NoLiteralOn R := by
   intro E hE
