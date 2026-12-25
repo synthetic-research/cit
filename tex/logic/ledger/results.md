@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 388 numbered environments: 37 Corollary, 28 Definition, 13 Example, 1 Fact, 104 Lemma, 89 Proposition, 34 Remark, 82 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 6 Lean, 290 by hand, 1 other, 16 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 7 Lean, 290 by hand, 1 other, 15 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Lemma 2.3](#log-003), [Corollary 7.51](#log-206).
 
@@ -67,148 +67,148 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-045](#log-045) | Proposition 4.18 | Partitions | by hand |  | [sections/s4-types.tex:1226](../sections/s4-types.tex#L1226) |
 | [LOG-046](#log-046) | Definition 5.1 | Uniform points |  |  | [sections/s5-proofs.tex:113](../sections/s5-proofs.tex#L113) |
 | [LOG-047](#log-047) | Proposition 5.2 | Uniform points of intervals | by hand | 3 | [sections/s5-proofs.tex:124](../sections/s5-proofs.tex#L124) |
-| [LOG-048](#log-048) | Lemma 5.3 | Proof nets are uniform | by hand | 21 | [sections/s5-proofs.tex:160](../sections/s5-proofs.tex#L160) |
-| [LOG-049](#log-049) | Proposition 5.4 | Absorbed scalars act on uniform points | by hand |  | [sections/s5-proofs.tex:220](../sections/s5-proofs.tex#L220) |
-| [LOG-050](#log-050) | Theorem 5.5 | Plain terms | by hand |  | [sections/s5-proofs.tex:256](../sections/s5-proofs.tex#L256) |
-| [LOG-051](#log-051) | Proposition 5.6 | Uniform points that are not linkings | by hand |  | [sections/s5-proofs.tex:283](../sections/s5-proofs.tex#L283) |
-| [LOG-052](#log-052) | Theorem 5.7 | What the kinds recover | by hand | 9 | [sections/s5-proofs.tex:314](../sections/s5-proofs.tex#L314) |
-| [LOG-401](#log-401) | Remark 5.8 | Cuts of uniform points | by hand |  | [sections/s5-proofs.tex:369](../sections/s5-proofs.tex#L369) |
-| [LOG-053](#log-053) | Proposition 5.9 | The empty focus | by hand |  | [sections/s5-proofs.tex:404](../sections/s5-proofs.tex#L404) |
-| [LOG-054](#log-054) | Theorem 5.10 | The collapse theorem | by hand |  | [sections/s5-proofs.tex:446](../sections/s5-proofs.tex#L446) |
-| [LOG-187](#log-187) | Remark 5.11 | Bounded configurations | by hand |  | [sections/s5-proofs.tex:530](../sections/s5-proofs.tex#L530) |
-| [LOG-055](#log-055) | Lemma 5.12 | Shifted identities | by hand |  | [sections/s5-proofs.tex:552](../sections/s5-proofs.tex#L552) |
-| [LOG-170](#log-170) | Proposition 5.13 | Nil-free interpretations | by hand |  | [sections/s5-proofs.tex:597](../sections/s5-proofs.tex#L597) |
-| [LOG-182](#log-182) | Proposition 5.14 | The orbit design | by hand |  | [sections/s5-proofs.tex:648](../sections/s5-proofs.tex#L648) |
-| [LOG-179](#log-179) | Proposition 5.15 | An interpretation that is not nil-free | by hand |  | [sections/s5-proofs.tex:681](../sections/s5-proofs.tex#L681) |
-| [LOG-188](#log-188) | Proposition 5.16 | Atoms that carry a nil | by hand |  | [sections/s5-proofs.tex:737](../sections/s5-proofs.tex#L737) |
-| [LOG-183](#log-183) | Lemma 5.17 | Reach | by hand |  | [sections/s5-proofs.tex:778](../sections/s5-proofs.tex#L778) |
-| [LOG-230](#log-230) | Lemma 5.18 | Maps with plain-free partners | by hand |  | [sections/s5-proofs.tex:824](../sections/s5-proofs.tex#L824) |
-| [LOG-231](#log-231) | Lemma 5.19 | Glue | by hand |  | [sections/s5-proofs.tex:864](../sections/s5-proofs.tex#L864) |
-| [LOG-232](#log-232) | Lemma 5.20 | Literal-free parts and accompanied directions | by hand |  | [sections/s5-proofs.tex:898](../sections/s5-proofs.tex#L898) |
-| [LOG-171](#log-171) | Proposition 5.21 | `Scaled identities at $\foc_+$` | by hand |  | [sections/s5-proofs.tex:922](../sections/s5-proofs.tex#L922) |
-| [LOG-172](#log-172) | Proposition 5.22 | Atoms that carry products | by hand |  | [sections/s5-proofs.tex:961](../sections/s5-proofs.tex#L961) |
-| [LOG-181](#log-181) | Proposition 5.23 | `Tight types at $\Fpow$` | by hand |  | [sections/s5-proofs.tex:1003](../sections/s5-proofs.tex#L1003) |
-| [LOG-184](#log-184) | Theorem 5.24 | `Heavy loops at $\Fpow$` | by hand |  | [sections/s5-proofs.tex:1055](../sections/s5-proofs.tex#L1055) |
-| [LOG-260](#log-260) | Lemma 5.25 | Outcomes of degree 2 | by hand |  | [sections/s5-proofs.tex:1138](../sections/s5-proofs.tex#L1138) |
-| [LOG-261](#log-261) | Lemma 5.26 | A lower bound | by hand |  | [sections/s5-proofs.tex:1188](../sections/s5-proofs.tex#L1188) |
-| [LOG-262](#log-262) | Proposition 5.27 | The zero criterion | by hand |  | [sections/s5-proofs.tex:1213](../sections/s5-proofs.tex#L1213) |
-| [LOG-056](#log-056) | Corollary 5.28 | Comparing the kinds | by hand |  | [sections/s5-proofs.tex:1269](../sections/s5-proofs.tex#L1269) |
-| [LOG-402](#log-402) | Definition 5.29 | Linkings with cuts |  |  | [sections/s5-proofs.tex:1344](../sections/s5-proofs.tex#L1344) |
-| [LOG-403](#log-403) | Lemma 5.30 | Steps | by hand |  | [sections/s5-proofs.tex:1450](../sections/s5-proofs.tex#L1450) |
-| [LOG-404](#log-404) | Lemma 5.31 | Steps keep correctness | by hand |  | [sections/s5-proofs.tex:1462](../sections/s5-proofs.tex#L1462) |
-| [LOG-405](#log-405) | Theorem 5.32 | Cut elimination is execution | by hand |  | [sections/s5-proofs.tex:1477](../sections/s5-proofs.tex#L1477) |
-| [LOG-430](#log-430) | Theorem 5.33 | Linear terms | by hand |  | [sections/s5-proofs.tex:1630](../sections/s5-proofs.tex#L1630) |
-| [LOG-407](#log-407) | Lemma 5.34 | Polarised proofs | by hand |  | [sections/s5-proofs.tex:1724](../sections/s5-proofs.tex#L1724) |
-| [LOG-408](#log-408) | Corollary 5.35 | Linear terms are the uniform points | by hand |  | [sections/s5-proofs.tex:1733](../sections/s5-proofs.tex#L1733) |
-| [LOG-431](#log-431) | Corollary 5.36 | The unit adds no equations | by hand |  | [sections/s5-proofs.tex:1790](../sections/s5-proofs.tex#L1790) |
-| [LOG-432](#log-432) | Remark 5.37 | The unit | by hand |  | [sections/s5-proofs.tex:1808](../sections/s5-proofs.tex#L1808) |
-| [LOG-630](#log-630) | Definition 5.38 | Structures |  |  | [sections/s5-proofs.tex:1891](../sections/s5-proofs.tex#L1891) |
-| [LOG-631](#log-631) | Definition 5.39 | Level graphs and jumps |  |  | [sections/s5-proofs.tex:1942](../sections/s5-proofs.tex#L1942) |
-| [LOG-632](#log-632) | Theorem 5.40 | Proofs with units and boxes | by hand |  | [sections/s5-proofs.tex:1983](../sections/s5-proofs.tex#L1983) |
-| [LOG-633](#log-633) | Corollary 5.41 | Jumps at erased results | by hand |  | [sections/s5-proofs.tex:2021](../sections/s5-proofs.tex#L2021) |
-| [LOG-057](#log-057) | Lemma 5.42 | Cappings | by hand | 6 | [sections/s5-proofs.tex:2164](../sections/s5-proofs.tex#L2164) |
-| [LOG-058](#log-058) | Proposition 5.43 | Lowering | by hand |  | [sections/s5-proofs.tex:2400](../sections/s5-proofs.tex#L2400) |
-| [LOG-059](#log-059) | Lemma 5.44 | Block tests | by hand |  | [sections/s5-proofs.tex:2488](../sections/s5-proofs.tex#L2488) |
-| [LOG-060](#log-060) | Corollary 5.45 | Finitely many interpretations | by hand |  | [sections/s5-proofs.tex:2573](../sections/s5-proofs.tex#L2573) |
-| [LOG-061](#log-061) | Remark 5.46 | Kinds and foci | cited |  | [sections/s5-proofs.tex:2603](../sections/s5-proofs.tex#L2603) |
-| [LOG-062](#log-062) | Proposition 5.47 | The wire at the foci | by hand |  | [sections/s5-proofs.tex:2735](../sections/s5-proofs.tex#L2735) |
-| [LOG-199](#log-199) | Corollary 5.48 | `Sums of wires at $\Fpow$` | by hand |  | [sections/s5-proofs.tex:2776](../sections/s5-proofs.tex#L2776) |
-| [LOG-173](#log-173) | Theorem 5.49 | Foci determined by a weight | by hand |  | [sections/s5-proofs.tex:2819](../sections/s5-proofs.tex#L2819) |
-| [LOG-189](#log-189) | Theorem 5.50 | The wire at gapped foci | by hand |  | [sections/s5-proofs.tex:2860](../sections/s5-proofs.tex#L2860) |
-| [LOG-174](#log-174) | Proposition 5.51 | An open wire without absorbed scalars | by hand |  | [sections/s5-proofs.tex:2895](../sections/s5-proofs.tex#L2895) |
-| [LOG-063](#log-063) | Lemma 5.52 | Star probes | by hand |  | [sections/s5-proofs.tex:2951](../sections/s5-proofs.tex#L2951) |
-| [LOG-064](#log-064) | Lemma 5.53 | Predicates cut out by probes | by hand |  | [sections/s5-proofs.tex:2981](../sections/s5-proofs.tex#L2981) |
-| [LOG-610](#log-610) | Lemma 5.54 | Block tests from leaf parts | by hand | 3 | [sections/s5-proofs.tex:3047](../sections/s5-proofs.tex#L3047) |
-| [LOG-065](#log-065) | Lemma 5.55 | Block tests with closures | by hand |  | [sections/s5-proofs.tex:3083](../sections/s5-proofs.tex#L3083) |
-| [LOG-066](#log-066) | Theorem 5.56 | The closed wire | by hand |  | [sections/s5-proofs.tex:3114](../sections/s5-proofs.tex#L3114) |
-| [LOG-175](#log-175) | Proposition 5.57 | Finite tests on one symbol | by hand |  | [sections/s5-proofs.tex:3185](../sections/s5-proofs.tex#L3185) |
-| [LOG-176](#log-176) | Proposition 5.58 | Finite bases in the free interpretation | by hand |  | [sections/s5-proofs.tex:3255](../sections/s5-proofs.tex#L3255) |
-| [LOG-177](#log-177) | Remark 5.59 | `Finite bases at $\Fpow$` | by hand |  | [sections/s5-proofs.tex:3299](../sections/s5-proofs.tex#L3299) |
-| [LOG-067](#log-067) | Theorem 5.60 | Series without plain terms | by hand |  | [sections/s5-proofs.tex:3331](../sections/s5-proofs.tex#L3331) |
-| [LOG-068](#log-068) | Corollary 5.61 | Uniform points up to erasure | by hand |  | [sections/s5-proofs.tex:3358](../sections/s5-proofs.tex#L3358) |
-| [LOG-069](#log-069) | Proposition 5.62 | `The wire at $\foc_+$` | by hand |  | [sections/s5-proofs.tex:3390](../sections/s5-proofs.tex#L3390) |
-| [LOG-178](#log-178) | Corollary 5.63 | Tight types in the third class | by hand |  | [sections/s5-proofs.tex:3415](../sections/s5-proofs.tex#L3415) |
-| [LOG-185](#log-185) | Theorem 5.64 | `The uniform points of $D^* \tm D$` | by hand |  | [sections/s5-proofs.tex:3497](../sections/s5-proofs.tex#L3497) |
-| [LOG-180](#log-180) | Corollary 5.65 | The identity alone | by hand |  | [sections/s5-proofs.tex:3523](../sections/s5-proofs.tex#L3523) |
-| [LOG-186](#log-186) | Remark 5.66 | Foci of the family | by hand |  | [sections/s5-proofs.tex:3574](../sections/s5-proofs.tex#L3574) |
-| [LOG-190](#log-190) | Theorem 5.67 | Uniform scalars | by hand |  | [sections/s5-proofs.tex:3621](../sections/s5-proofs.tex#L3621) |
-| [LOG-191](#log-191) | Proposition 5.68 | Uniform scalars at two foci | by hand |  | [sections/s5-proofs.tex:3682](../sections/s5-proofs.tex#L3682) |
-| [LOG-192](#log-192) | Proposition 5.69 | A register design | by hand |  | [sections/s5-proofs.tex:3727](../sections/s5-proofs.tex#L3727) |
-| [LOG-193](#log-193) | Theorem 5.70 | Foci with a gain | by hand |  | [sections/s5-proofs.tex:3812](../sections/s5-proofs.tex#L3812) |
-| [LOG-256](#log-256) | Lemma 5.71 | Composites and renamings | by hand |  | [sections/s5-proofs.tex:3902](../sections/s5-proofs.tex#L3902) |
-| [LOG-257](#log-257) | Corollary 5.72 | Powers | by hand |  | [sections/s5-proofs.tex:3925](../sections/s5-proofs.tex#L3925) |
-| [LOG-200](#log-200) | Proposition 5.73 | Five conditions | by hand |  | [sections/s5-proofs.tex:3977](../sections/s5-proofs.tex#L3977) |
-| [LOG-233](#log-233) | Theorem 5.74 | Diagonal classes | by hand |  | [sections/s5-proofs.tex:4081](../sections/s5-proofs.tex#L4081) |
-| [LOG-234](#log-234) | Lemma 5.75 | Wires on an outcome | by hand |  | [sections/s5-proofs.tex:4106](../sections/s5-proofs.tex#L4106) |
-| [LOG-611](#log-611) | Lemma 5.76 | Weights and registers at one-term foci | by hand |  | [sections/s5-proofs.tex:4148](../sections/s5-proofs.tex#L4148) |
-| [LOG-258](#log-258) | Theorem 5.77 | One-term foci with a gap | by hand |  | [sections/s5-proofs.tex:4210](../sections/s5-proofs.tex#L4210) |
-| [LOG-235](#log-235) | Corollary 5.78 | `The uniform points at $\foc_{N, h}$` | by hand |  | [sections/s5-proofs.tex:4227](../sections/s5-proofs.tex#L4227) |
-| [LOG-323](#log-323) | Theorem 5.79 | Anchored one-term foci | by hand |  | [sections/s5-proofs.tex:4274](../sections/s5-proofs.tex#L4274) |
-| [LOG-324](#log-324) | Corollary 5.80 | Foci with a gap or an anchor | by hand |  | [sections/s5-proofs.tex:4283](../sections/s5-proofs.tex#L4283) |
-| [LOG-236](#log-236) | Remark 5.81 | One-term foci | by hand |  | [sections/s5-proofs.tex:4312](../sections/s5-proofs.tex#L4312) |
-| [LOG-327](#log-327) | Proposition 5.82 | Products at one-term foci | by hand |  | [sections/s5-proofs.tex:4364](../sections/s5-proofs.tex#L4364) |
-| [LOG-328](#log-328) | Proposition 5.83 | Small products | by hand |  | [sections/s5-proofs.tex:4393](../sections/s5-proofs.tex#L4393) |
-| [LOG-329](#log-329) | Proposition 5.84 | `The focus $\foc_{\mathrm{hb}}$` | by hand |  | [sections/s5-proofs.tex:4422](../sections/s5-proofs.tex#L4422) |
-| [LOG-237](#log-237) | Lemma 5.85 | Symmetries | by hand |  | [sections/s5-proofs.tex:4482](../sections/s5-proofs.tex#L4482) |
-| [LOG-238](#log-238) | Lemma 5.86 | Leaves without wires | by hand |  | [sections/s5-proofs.tex:4498](../sections/s5-proofs.tex#L4498) |
-| [LOG-239](#log-239) | Corollary 5.87 | Wires at every leaf | by hand |  | [sections/s5-proofs.tex:4515](../sections/s5-proofs.tex#L4515) |
-| [LOG-240](#log-240) | Corollary 5.88 | Ground designs | by hand |  | [sections/s5-proofs.tex:4529](../sections/s5-proofs.tex#L4529) |
-| [LOG-241](#log-241) | Proposition 5.89 | Scale factors give uniform points | by hand |  | [sections/s5-proofs.tex:4552](../sections/s5-proofs.tex#L4552) |
-| [LOG-242](#log-242) | Remark 5.90 | A counting focus | by hand |  | [sections/s5-proofs.tex:4584](../sections/s5-proofs.tex#L4584) |
-| [LOG-259](#log-259) | Lemma 5.91 | A levelled register | by hand |  | [sections/s5-proofs.tex:4613](../sections/s5-proofs.tex#L4613) |
-| [LOG-320](#log-320) | Corollary 5.92 | No levelled scale factor | by hand |  | [sections/s5-proofs.tex:4626](../sections/s5-proofs.tex#L4626) |
-| [LOG-326](#log-326) | Remark 5.93 | `The condition on $\zs$` | by hand |  | [sections/s5-proofs.tex:4658](../sections/s5-proofs.tex#L4658) |
-| [LOG-321](#log-321) | Proposition 5.94 | Levelled gaps | by hand |  | [sections/s5-proofs.tex:4671](../sections/s5-proofs.tex#L4671) |
-| [LOG-322](#log-322) | Theorem 5.95 | `A focus decided along $\emptyconf$` | by hand |  | [sections/s5-proofs.tex:4698](../sections/s5-proofs.tex#L4698) |
-| [LOG-325](#log-325) | Proposition 5.96 | A focus with levelled scale factors | by hand |  | [sections/s5-proofs.tex:4727](../sections/s5-proofs.tex#L4727) |
-| [LOG-197](#log-197) | Lemma 5.97 | Registers | by hand |  | [sections/s5-proofs.tex:4925](../sections/s5-proofs.tex#L4925) |
-| [LOG-252](#log-252) | Remark 5.98 | Fixed locks | by hand |  | [sections/s5-proofs.tex:4978](../sections/s5-proofs.tex#L4978) |
-| [LOG-196](#log-196) | Lemma 5.99 | Shapes | by hand | 10 | [sections/s5-proofs.tex:5010](../sections/s5-proofs.tex#L5010) |
-| [LOG-194](#log-194) | Theorem 5.100 | Every formula | partly Lean | 27 | [sections/s5-proofs.tex:5073](../sections/s5-proofs.tex#L5073) |
-| [LOG-195](#log-195) | Corollary 5.101 | Integral foci and other examples | by hand |  | [sections/s5-proofs.tex:5147](../sections/s5-proofs.tex#L5147) |
-| [LOG-198](#log-198) | Remark 5.102 | Foci that stack on a gapped shift set | by hand |  | [sections/s5-proofs.tex:5205](../sections/s5-proofs.tex#L5205) |
-| [LOG-243](#log-243) | Lemma 5.103 | `Shapes at $\foc_{[1, \infty)}$` | by hand |  | [sections/s5-proofs.tex:5262](../sections/s5-proofs.tex#L5262) |
-| [LOG-244](#log-244) | Theorem 5.104 | `Proof nets at $\foc_{[1, \infty)}$` | by hand |  | [sections/s5-proofs.tex:5290](../sections/s5-proofs.tex#L5290) |
-| [LOG-245](#log-245) | Lemma 5.105 | Walk bound | by hand |  | [sections/s5-proofs.tex:5331](../sections/s5-proofs.tex#L5331) |
-| [LOG-246](#log-246) | Remark 5.106 | The shape is not enough | by hand |  | [sections/s5-proofs.tex:5353](../sections/s5-proofs.tex#L5353) |
-| [LOG-247](#log-247) | Theorem 5.107 | Linkable leaves | by hand |  | [sections/s5-proofs.tex:5380](../sections/s5-proofs.tex#L5380) |
-| [LOG-248](#log-248) | Lemma 5.108 | Budgets | by hand |  | [sections/s5-proofs.tex:5412](../sections/s5-proofs.tex#L5412) |
-| [LOG-249](#log-249) | Corollary 5.109 | True sets of leaves | by hand |  | [sections/s5-proofs.tex:5427](../sections/s5-proofs.tex#L5427) |
-| [LOG-250](#log-250) | Lemma 5.110 | Kill tests | by hand |  | [sections/s5-proofs.tex:5451](../sections/s5-proofs.tex#L5451) |
-| [LOG-251](#log-251) | Remark 5.111 | `$D^* \tm D$ again` | by hand |  | [sections/s5-proofs.tex:5474](../sections/s5-proofs.tex#L5474) |
-| [LOG-253](#log-253) | Theorem 5.112 | A formula with eight leaves | by hand |  | [sections/s5-proofs.tex:5512](../sections/s5-proofs.tex#L5512) |
-| [LOG-254](#log-254) | Lemma 5.113 | Answers with yes | by hand |  | [sections/s5-proofs.tex:5539](../sections/s5-proofs.tex#L5539) |
-| [LOG-255](#log-255) | Remark 5.114 | Three types that answer no | by hand |  | [sections/s5-proofs.tex:5558](../sections/s5-proofs.tex#L5558) |
-| [LOG-070](#log-070) | Theorem 5.115 | Factorisation of proof tests | by hand |  | [sections/s5-proofs.tex:5634](../sections/s5-proofs.tex#L5634) |
-| [LOG-071](#log-071) | Lemma 5.116 |  | by hand |  | [sections/s5-proofs.tex:5679](../sections/s5-proofs.tex#L5679) |
-| [LOG-072](#log-072) | Lemma 5.117 |  | by hand |  | [sections/s5-proofs.tex:5714](../sections/s5-proofs.tex#L5714) |
-| [LOG-073](#log-073) | Proposition 5.118 | Finite tests for proof nets | by hand |  | [sections/s5-proofs.tex:5729](../sections/s5-proofs.tex#L5729) |
-| [LOG-074](#log-074) | Corollary 5.119 | `Finite tests at $\Fe$` | by hand |  | [sections/s5-proofs.tex:5823](../sections/s5-proofs.tex#L5823) |
-| [LOG-145](#log-145) | Theorem 5.120 | `The wire at $\Frec$` | by hand |  | [sections/s5-proofs.tex:5898](../sections/s5-proofs.tex#L5898) |
-| [LOG-159](#log-159) | Corollary 5.121 | Several wires | by hand |  | [sections/s5-proofs.tex:5917](../sections/s5-proofs.tex#L5917) |
-| [LOG-167](#log-167) | Lemma 5.122 | Reweighted proof nets | by hand |  | [sections/s5-proofs.tex:5947](../sections/s5-proofs.tex#L5947) |
-| [LOG-146](#log-146) | Proposition 5.123 | The wire among genuine series | by hand |  | [sections/s5-proofs.tex:5972](../sections/s5-proofs.tex#L5972) |
-| [LOG-147](#log-147) | Corollary 5.124 | `Proofs at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6006](../sections/s5-proofs.tex#L6006) |
-| [LOG-152](#log-152) | Lemma 5.125 | Records count instances | by hand | 4 | [sections/s5-proofs.tex:6098](../sections/s5-proofs.tex#L6098) |
-| [LOG-148](#log-148) | Proposition 5.126 | `A lossy atom at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6143](../sections/s5-proofs.tex#L6143) |
-| [LOG-153](#log-153) | Lemma 5.127 | Recorded block tests | by hand | 5 | [sections/s5-proofs.tex:6208](../sections/s5-proofs.tex#L6208) |
-| [LOG-154](#log-154) | Theorem 5.128 | `\Tgt\ types at $\Frec$` | by hand | 4 | [sections/s5-proofs.tex:6241](../sections/s5-proofs.tex#L6241) |
-| [LOG-155](#log-155) | Corollary 5.129 | Two interpretations | by hand | 2 | [sections/s5-proofs.tex:6286](../sections/s5-proofs.tex#L6286) |
-| [LOG-149](#log-149) | Corollary 5.130 | `Two formulas at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6323](../sections/s5-proofs.tex#L6323) |
-| [LOG-150](#log-150) | Remark 5.131 | Why the counting atom | by hand |  | [sections/s5-proofs.tex:6334](../sections/s5-proofs.tex#L6334) |
-| [LOG-160](#log-160) | Proposition 5.132 | One interpretation | by hand |  | [sections/s5-proofs.tex:6377](../sections/s5-proofs.tex#L6377) |
-| [LOG-161](#log-161) | Lemma 5.133 | Maps other than the wire | by hand |  | [sections/s5-proofs.tex:6398](../sections/s5-proofs.tex#L6398) |
-| [LOG-162](#log-162) | Corollary 5.134 | Atoms that are not rigid | by hand |  | [sections/s5-proofs.tex:6426](../sections/s5-proofs.tex#L6426) |
-| [LOG-168](#log-168) | Theorem 5.135 | Formulas that one interpretation misses | by hand |  | [sections/s5-proofs.tex:6456](../sections/s5-proofs.tex#L6456) |
-| [LOG-163](#log-163) | Proposition 5.136 | A rigid atom | by hand |  | [sections/s5-proofs.tex:6539](../sections/s5-proofs.tex#L6539) |
-| [LOG-164](#log-164) | Proposition 5.137 | Rigid atoms and tensors | by hand |  | [sections/s5-proofs.tex:6564](../sections/s5-proofs.tex#L6564) |
-| [LOG-169](#log-169) | Proposition 5.138 | Formulas that one interpretation characterises | by hand |  | [sections/s5-proofs.tex:6595](../sections/s5-proofs.tex#L6595) |
-| [LOG-156](#log-156) | Proposition 5.139 | `The constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6634](../sections/s5-proofs.tex#L6634) |
-| [LOG-157](#log-157) | Corollary 5.140 | `Unit laws at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6656](../sections/s5-proofs.tex#L6656) |
-| [LOG-165](#log-165) | Proposition 5.141 | `Sequents of constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6679](../sections/s5-proofs.tex#L6679) |
-| [LOG-151](#log-151) | Corollary 5.142 | `Units, mix and exponentials at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6692](../sections/s5-proofs.tex#L6692) |
-| [LOG-166](#log-166) | Proposition 5.143 | `Some formulas at $\Fconv$ and $\Frec^\Lambda$` | by hand |  | [sections/s5-proofs.tex:6741](../sections/s5-proofs.tex#L6741) |
-| [LOG-158](#log-158) | Remark 5.144 | Other record foci | by hand |  | [sections/s5-proofs.tex:6761](../sections/s5-proofs.tex#L6761) |
+| [LOG-048](#log-048) | Lemma 5.3 | Proof nets are uniform | by hand | 22 | [sections/s5-proofs.tex:160](../sections/s5-proofs.tex#L160) |
+| [LOG-049](#log-049) | Proposition 5.4 | Absorbed scalars act on uniform points | by hand |  | [sections/s5-proofs.tex:222](../sections/s5-proofs.tex#L222) |
+| [LOG-050](#log-050) | Theorem 5.5 | Plain terms | by hand |  | [sections/s5-proofs.tex:258](../sections/s5-proofs.tex#L258) |
+| [LOG-051](#log-051) | Proposition 5.6 | Uniform points that are not linkings | by hand |  | [sections/s5-proofs.tex:285](../sections/s5-proofs.tex#L285) |
+| [LOG-052](#log-052) | Theorem 5.7 | What the kinds recover | by hand | 9 | [sections/s5-proofs.tex:316](../sections/s5-proofs.tex#L316) |
+| [LOG-401](#log-401) | Remark 5.8 | Cuts of uniform points | by hand |  | [sections/s5-proofs.tex:371](../sections/s5-proofs.tex#L371) |
+| [LOG-053](#log-053) | Proposition 5.9 | The empty focus | by hand |  | [sections/s5-proofs.tex:406](../sections/s5-proofs.tex#L406) |
+| [LOG-054](#log-054) | Theorem 5.10 | The collapse theorem | by hand |  | [sections/s5-proofs.tex:448](../sections/s5-proofs.tex#L448) |
+| [LOG-187](#log-187) | Remark 5.11 | Bounded configurations | by hand |  | [sections/s5-proofs.tex:532](../sections/s5-proofs.tex#L532) |
+| [LOG-055](#log-055) | Lemma 5.12 | Shifted identities | by hand |  | [sections/s5-proofs.tex:554](../sections/s5-proofs.tex#L554) |
+| [LOG-170](#log-170) | Proposition 5.13 | Nil-free interpretations | by hand |  | [sections/s5-proofs.tex:599](../sections/s5-proofs.tex#L599) |
+| [LOG-182](#log-182) | Proposition 5.14 | The orbit design | by hand |  | [sections/s5-proofs.tex:650](../sections/s5-proofs.tex#L650) |
+| [LOG-179](#log-179) | Proposition 5.15 | An interpretation that is not nil-free | by hand |  | [sections/s5-proofs.tex:683](../sections/s5-proofs.tex#L683) |
+| [LOG-188](#log-188) | Proposition 5.16 | Atoms that carry a nil | by hand |  | [sections/s5-proofs.tex:739](../sections/s5-proofs.tex#L739) |
+| [LOG-183](#log-183) | Lemma 5.17 | Reach | by hand |  | [sections/s5-proofs.tex:780](../sections/s5-proofs.tex#L780) |
+| [LOG-230](#log-230) | Lemma 5.18 | Maps with plain-free partners | by hand |  | [sections/s5-proofs.tex:826](../sections/s5-proofs.tex#L826) |
+| [LOG-231](#log-231) | Lemma 5.19 | Glue | by hand |  | [sections/s5-proofs.tex:866](../sections/s5-proofs.tex#L866) |
+| [LOG-232](#log-232) | Lemma 5.20 | Literal-free parts and accompanied directions | by hand |  | [sections/s5-proofs.tex:900](../sections/s5-proofs.tex#L900) |
+| [LOG-171](#log-171) | Proposition 5.21 | `Scaled identities at $\foc_+$` | by hand |  | [sections/s5-proofs.tex:924](../sections/s5-proofs.tex#L924) |
+| [LOG-172](#log-172) | Proposition 5.22 | Atoms that carry products | by hand |  | [sections/s5-proofs.tex:963](../sections/s5-proofs.tex#L963) |
+| [LOG-181](#log-181) | Proposition 5.23 | `Tight types at $\Fpow$` | by hand |  | [sections/s5-proofs.tex:1005](../sections/s5-proofs.tex#L1005) |
+| [LOG-184](#log-184) | Theorem 5.24 | `Heavy loops at $\Fpow$` | by hand |  | [sections/s5-proofs.tex:1057](../sections/s5-proofs.tex#L1057) |
+| [LOG-260](#log-260) | Lemma 5.25 | Outcomes of degree 2 | by hand |  | [sections/s5-proofs.tex:1140](../sections/s5-proofs.tex#L1140) |
+| [LOG-261](#log-261) | Lemma 5.26 | A lower bound | by hand |  | [sections/s5-proofs.tex:1190](../sections/s5-proofs.tex#L1190) |
+| [LOG-262](#log-262) | Proposition 5.27 | The zero criterion | by hand |  | [sections/s5-proofs.tex:1215](../sections/s5-proofs.tex#L1215) |
+| [LOG-056](#log-056) | Corollary 5.28 | Comparing the kinds | by hand |  | [sections/s5-proofs.tex:1271](../sections/s5-proofs.tex#L1271) |
+| [LOG-402](#log-402) | Definition 5.29 | Linkings with cuts |  |  | [sections/s5-proofs.tex:1346](../sections/s5-proofs.tex#L1346) |
+| [LOG-403](#log-403) | Lemma 5.30 | Steps | by hand |  | [sections/s5-proofs.tex:1452](../sections/s5-proofs.tex#L1452) |
+| [LOG-404](#log-404) | Lemma 5.31 | Steps keep correctness | by hand |  | [sections/s5-proofs.tex:1464](../sections/s5-proofs.tex#L1464) |
+| [LOG-405](#log-405) | Theorem 5.32 | Cut elimination is execution | by hand |  | [sections/s5-proofs.tex:1479](../sections/s5-proofs.tex#L1479) |
+| [LOG-430](#log-430) | Theorem 5.33 | Linear terms | by hand |  | [sections/s5-proofs.tex:1632](../sections/s5-proofs.tex#L1632) |
+| [LOG-407](#log-407) | Lemma 5.34 | Polarised proofs | by hand |  | [sections/s5-proofs.tex:1726](../sections/s5-proofs.tex#L1726) |
+| [LOG-408](#log-408) | Corollary 5.35 | Linear terms are the uniform points | by hand |  | [sections/s5-proofs.tex:1735](../sections/s5-proofs.tex#L1735) |
+| [LOG-431](#log-431) | Corollary 5.36 | The unit adds no equations | by hand |  | [sections/s5-proofs.tex:1792](../sections/s5-proofs.tex#L1792) |
+| [LOG-432](#log-432) | Remark 5.37 | The unit | by hand |  | [sections/s5-proofs.tex:1810](../sections/s5-proofs.tex#L1810) |
+| [LOG-630](#log-630) | Definition 5.38 | Structures |  |  | [sections/s5-proofs.tex:1893](../sections/s5-proofs.tex#L1893) |
+| [LOG-631](#log-631) | Definition 5.39 | Level graphs and jumps |  |  | [sections/s5-proofs.tex:1944](../sections/s5-proofs.tex#L1944) |
+| [LOG-632](#log-632) | Theorem 5.40 | Proofs with units and boxes | by hand |  | [sections/s5-proofs.tex:1985](../sections/s5-proofs.tex#L1985) |
+| [LOG-633](#log-633) | Corollary 5.41 | Jumps at erased results | by hand |  | [sections/s5-proofs.tex:2023](../sections/s5-proofs.tex#L2023) |
+| [LOG-057](#log-057) | Lemma 5.42 | Cappings | by hand | 6 | [sections/s5-proofs.tex:2166](../sections/s5-proofs.tex#L2166) |
+| [LOG-058](#log-058) | Proposition 5.43 | Lowering | by hand |  | [sections/s5-proofs.tex:2402](../sections/s5-proofs.tex#L2402) |
+| [LOG-059](#log-059) | Lemma 5.44 | Block tests | by hand |  | [sections/s5-proofs.tex:2490](../sections/s5-proofs.tex#L2490) |
+| [LOG-060](#log-060) | Corollary 5.45 | Finitely many interpretations | by hand |  | [sections/s5-proofs.tex:2575](../sections/s5-proofs.tex#L2575) |
+| [LOG-061](#log-061) | Remark 5.46 | Kinds and foci | cited |  | [sections/s5-proofs.tex:2605](../sections/s5-proofs.tex#L2605) |
+| [LOG-062](#log-062) | Proposition 5.47 | The wire at the foci | by hand |  | [sections/s5-proofs.tex:2737](../sections/s5-proofs.tex#L2737) |
+| [LOG-199](#log-199) | Corollary 5.48 | `Sums of wires at $\Fpow$` | by hand |  | [sections/s5-proofs.tex:2778](../sections/s5-proofs.tex#L2778) |
+| [LOG-173](#log-173) | Theorem 5.49 | Foci determined by a weight | by hand |  | [sections/s5-proofs.tex:2821](../sections/s5-proofs.tex#L2821) |
+| [LOG-189](#log-189) | Theorem 5.50 | The wire at gapped foci | by hand |  | [sections/s5-proofs.tex:2862](../sections/s5-proofs.tex#L2862) |
+| [LOG-174](#log-174) | Proposition 5.51 | An open wire without absorbed scalars | by hand |  | [sections/s5-proofs.tex:2897](../sections/s5-proofs.tex#L2897) |
+| [LOG-063](#log-063) | Lemma 5.52 | Star probes | by hand |  | [sections/s5-proofs.tex:2953](../sections/s5-proofs.tex#L2953) |
+| [LOG-064](#log-064) | Lemma 5.53 | Predicates cut out by probes | by hand |  | [sections/s5-proofs.tex:2983](../sections/s5-proofs.tex#L2983) |
+| [LOG-610](#log-610) | Lemma 5.54 | Block tests from leaf parts | by hand | 3 | [sections/s5-proofs.tex:3049](../sections/s5-proofs.tex#L3049) |
+| [LOG-065](#log-065) | Lemma 5.55 | Block tests with closures | by hand |  | [sections/s5-proofs.tex:3085](../sections/s5-proofs.tex#L3085) |
+| [LOG-066](#log-066) | Theorem 5.56 | The closed wire | by hand |  | [sections/s5-proofs.tex:3116](../sections/s5-proofs.tex#L3116) |
+| [LOG-175](#log-175) | Proposition 5.57 | Finite tests on one symbol | by hand |  | [sections/s5-proofs.tex:3187](../sections/s5-proofs.tex#L3187) |
+| [LOG-176](#log-176) | Proposition 5.58 | Finite bases in the free interpretation | by hand |  | [sections/s5-proofs.tex:3257](../sections/s5-proofs.tex#L3257) |
+| [LOG-177](#log-177) | Remark 5.59 | `Finite bases at $\Fpow$` | by hand |  | [sections/s5-proofs.tex:3301](../sections/s5-proofs.tex#L3301) |
+| [LOG-067](#log-067) | Theorem 5.60 | Series without plain terms | by hand |  | [sections/s5-proofs.tex:3333](../sections/s5-proofs.tex#L3333) |
+| [LOG-068](#log-068) | Corollary 5.61 | Uniform points up to erasure | by hand |  | [sections/s5-proofs.tex:3360](../sections/s5-proofs.tex#L3360) |
+| [LOG-069](#log-069) | Proposition 5.62 | `The wire at $\foc_+$` | by hand |  | [sections/s5-proofs.tex:3392](../sections/s5-proofs.tex#L3392) |
+| [LOG-178](#log-178) | Corollary 5.63 | Tight types in the third class | by hand |  | [sections/s5-proofs.tex:3417](../sections/s5-proofs.tex#L3417) |
+| [LOG-185](#log-185) | Theorem 5.64 | `The uniform points of $D^* \tm D$` | by hand |  | [sections/s5-proofs.tex:3499](../sections/s5-proofs.tex#L3499) |
+| [LOG-180](#log-180) | Corollary 5.65 | The identity alone | by hand |  | [sections/s5-proofs.tex:3525](../sections/s5-proofs.tex#L3525) |
+| [LOG-186](#log-186) | Remark 5.66 | Foci of the family | by hand |  | [sections/s5-proofs.tex:3576](../sections/s5-proofs.tex#L3576) |
+| [LOG-190](#log-190) | Theorem 5.67 | Uniform scalars | by hand |  | [sections/s5-proofs.tex:3623](../sections/s5-proofs.tex#L3623) |
+| [LOG-191](#log-191) | Proposition 5.68 | Uniform scalars at two foci | by hand |  | [sections/s5-proofs.tex:3684](../sections/s5-proofs.tex#L3684) |
+| [LOG-192](#log-192) | Proposition 5.69 | A register design | by hand |  | [sections/s5-proofs.tex:3729](../sections/s5-proofs.tex#L3729) |
+| [LOG-193](#log-193) | Theorem 5.70 | Foci with a gain | by hand |  | [sections/s5-proofs.tex:3814](../sections/s5-proofs.tex#L3814) |
+| [LOG-256](#log-256) | Lemma 5.71 | Composites and renamings | by hand |  | [sections/s5-proofs.tex:3904](../sections/s5-proofs.tex#L3904) |
+| [LOG-257](#log-257) | Corollary 5.72 | Powers | by hand |  | [sections/s5-proofs.tex:3927](../sections/s5-proofs.tex#L3927) |
+| [LOG-200](#log-200) | Proposition 5.73 | Five conditions | by hand |  | [sections/s5-proofs.tex:3979](../sections/s5-proofs.tex#L3979) |
+| [LOG-233](#log-233) | Theorem 5.74 | Diagonal classes | by hand |  | [sections/s5-proofs.tex:4083](../sections/s5-proofs.tex#L4083) |
+| [LOG-234](#log-234) | Lemma 5.75 | Wires on an outcome | by hand |  | [sections/s5-proofs.tex:4108](../sections/s5-proofs.tex#L4108) |
+| [LOG-611](#log-611) | Lemma 5.76 | Weights and registers at one-term foci | by hand |  | [sections/s5-proofs.tex:4150](../sections/s5-proofs.tex#L4150) |
+| [LOG-258](#log-258) | Theorem 5.77 | One-term foci with a gap | by hand |  | [sections/s5-proofs.tex:4212](../sections/s5-proofs.tex#L4212) |
+| [LOG-235](#log-235) | Corollary 5.78 | `The uniform points at $\foc_{N, h}$` | by hand |  | [sections/s5-proofs.tex:4229](../sections/s5-proofs.tex#L4229) |
+| [LOG-323](#log-323) | Theorem 5.79 | Anchored one-term foci | by hand |  | [sections/s5-proofs.tex:4276](../sections/s5-proofs.tex#L4276) |
+| [LOG-324](#log-324) | Corollary 5.80 | Foci with a gap or an anchor | by hand |  | [sections/s5-proofs.tex:4285](../sections/s5-proofs.tex#L4285) |
+| [LOG-236](#log-236) | Remark 5.81 | One-term foci | by hand |  | [sections/s5-proofs.tex:4314](../sections/s5-proofs.tex#L4314) |
+| [LOG-327](#log-327) | Proposition 5.82 | Products at one-term foci | by hand |  | [sections/s5-proofs.tex:4366](../sections/s5-proofs.tex#L4366) |
+| [LOG-328](#log-328) | Proposition 5.83 | Small products | by hand |  | [sections/s5-proofs.tex:4395](../sections/s5-proofs.tex#L4395) |
+| [LOG-329](#log-329) | Proposition 5.84 | `The focus $\foc_{\mathrm{hb}}$` | by hand |  | [sections/s5-proofs.tex:4424](../sections/s5-proofs.tex#L4424) |
+| [LOG-237](#log-237) | Lemma 5.85 | Symmetries | by hand |  | [sections/s5-proofs.tex:4484](../sections/s5-proofs.tex#L4484) |
+| [LOG-238](#log-238) | Lemma 5.86 | Leaves without wires | by hand |  | [sections/s5-proofs.tex:4500](../sections/s5-proofs.tex#L4500) |
+| [LOG-239](#log-239) | Corollary 5.87 | Wires at every leaf | by hand |  | [sections/s5-proofs.tex:4517](../sections/s5-proofs.tex#L4517) |
+| [LOG-240](#log-240) | Corollary 5.88 | Ground designs | by hand |  | [sections/s5-proofs.tex:4531](../sections/s5-proofs.tex#L4531) |
+| [LOG-241](#log-241) | Proposition 5.89 | Scale factors give uniform points | by hand |  | [sections/s5-proofs.tex:4554](../sections/s5-proofs.tex#L4554) |
+| [LOG-242](#log-242) | Remark 5.90 | A counting focus | by hand |  | [sections/s5-proofs.tex:4586](../sections/s5-proofs.tex#L4586) |
+| [LOG-259](#log-259) | Lemma 5.91 | A levelled register | by hand |  | [sections/s5-proofs.tex:4615](../sections/s5-proofs.tex#L4615) |
+| [LOG-320](#log-320) | Corollary 5.92 | No levelled scale factor | by hand |  | [sections/s5-proofs.tex:4628](../sections/s5-proofs.tex#L4628) |
+| [LOG-326](#log-326) | Remark 5.93 | `The condition on $\zs$` | by hand |  | [sections/s5-proofs.tex:4660](../sections/s5-proofs.tex#L4660) |
+| [LOG-321](#log-321) | Proposition 5.94 | Levelled gaps | by hand |  | [sections/s5-proofs.tex:4673](../sections/s5-proofs.tex#L4673) |
+| [LOG-322](#log-322) | Theorem 5.95 | `A focus decided along $\emptyconf$` | by hand |  | [sections/s5-proofs.tex:4700](../sections/s5-proofs.tex#L4700) |
+| [LOG-325](#log-325) | Proposition 5.96 | A focus with levelled scale factors | by hand |  | [sections/s5-proofs.tex:4729](../sections/s5-proofs.tex#L4729) |
+| [LOG-197](#log-197) | Lemma 5.97 | Registers | by hand |  | [sections/s5-proofs.tex:4927](../sections/s5-proofs.tex#L4927) |
+| [LOG-252](#log-252) | Remark 5.98 | Fixed locks | by hand |  | [sections/s5-proofs.tex:4980](../sections/s5-proofs.tex#L4980) |
+| [LOG-196](#log-196) | Lemma 5.99 | Shapes | by hand | 10 | [sections/s5-proofs.tex:5012](../sections/s5-proofs.tex#L5012) |
+| [LOG-194](#log-194) | Theorem 5.100 | Every formula | partly Lean | 27 | [sections/s5-proofs.tex:5075](../sections/s5-proofs.tex#L5075) |
+| [LOG-195](#log-195) | Corollary 5.101 | Integral foci and other examples | by hand |  | [sections/s5-proofs.tex:5149](../sections/s5-proofs.tex#L5149) |
+| [LOG-198](#log-198) | Remark 5.102 | Foci that stack on a gapped shift set | by hand |  | [sections/s5-proofs.tex:5207](../sections/s5-proofs.tex#L5207) |
+| [LOG-243](#log-243) | Lemma 5.103 | `Shapes at $\foc_{[1, \infty)}$` | by hand |  | [sections/s5-proofs.tex:5264](../sections/s5-proofs.tex#L5264) |
+| [LOG-244](#log-244) | Theorem 5.104 | `Proof nets at $\foc_{[1, \infty)}$` | by hand |  | [sections/s5-proofs.tex:5292](../sections/s5-proofs.tex#L5292) |
+| [LOG-245](#log-245) | Lemma 5.105 | Walk bound | by hand |  | [sections/s5-proofs.tex:5333](../sections/s5-proofs.tex#L5333) |
+| [LOG-246](#log-246) | Remark 5.106 | The shape is not enough | by hand |  | [sections/s5-proofs.tex:5355](../sections/s5-proofs.tex#L5355) |
+| [LOG-247](#log-247) | Theorem 5.107 | Linkable leaves | by hand |  | [sections/s5-proofs.tex:5382](../sections/s5-proofs.tex#L5382) |
+| [LOG-248](#log-248) | Lemma 5.108 | Budgets | by hand |  | [sections/s5-proofs.tex:5414](../sections/s5-proofs.tex#L5414) |
+| [LOG-249](#log-249) | Corollary 5.109 | True sets of leaves | by hand |  | [sections/s5-proofs.tex:5429](../sections/s5-proofs.tex#L5429) |
+| [LOG-250](#log-250) | Lemma 5.110 | Kill tests | by hand |  | [sections/s5-proofs.tex:5453](../sections/s5-proofs.tex#L5453) |
+| [LOG-251](#log-251) | Remark 5.111 | `$D^* \tm D$ again` | by hand |  | [sections/s5-proofs.tex:5476](../sections/s5-proofs.tex#L5476) |
+| [LOG-253](#log-253) | Theorem 5.112 | A formula with eight leaves | by hand |  | [sections/s5-proofs.tex:5514](../sections/s5-proofs.tex#L5514) |
+| [LOG-254](#log-254) | Lemma 5.113 | Answers with yes | by hand |  | [sections/s5-proofs.tex:5541](../sections/s5-proofs.tex#L5541) |
+| [LOG-255](#log-255) | Remark 5.114 | Three types that answer no | by hand |  | [sections/s5-proofs.tex:5560](../sections/s5-proofs.tex#L5560) |
+| [LOG-070](#log-070) | Theorem 5.115 | Factorisation of proof tests | by hand |  | [sections/s5-proofs.tex:5636](../sections/s5-proofs.tex#L5636) |
+| [LOG-071](#log-071) | Lemma 5.116 |  | by hand |  | [sections/s5-proofs.tex:5681](../sections/s5-proofs.tex#L5681) |
+| [LOG-072](#log-072) | Lemma 5.117 |  | by hand |  | [sections/s5-proofs.tex:5716](../sections/s5-proofs.tex#L5716) |
+| [LOG-073](#log-073) | Proposition 5.118 | Finite tests for proof nets | by hand |  | [sections/s5-proofs.tex:5731](../sections/s5-proofs.tex#L5731) |
+| [LOG-074](#log-074) | Corollary 5.119 | `Finite tests at $\Fe$` | by hand |  | [sections/s5-proofs.tex:5825](../sections/s5-proofs.tex#L5825) |
+| [LOG-145](#log-145) | Theorem 5.120 | `The wire at $\Frec$` | by hand |  | [sections/s5-proofs.tex:5900](../sections/s5-proofs.tex#L5900) |
+| [LOG-159](#log-159) | Corollary 5.121 | Several wires | by hand |  | [sections/s5-proofs.tex:5919](../sections/s5-proofs.tex#L5919) |
+| [LOG-167](#log-167) | Lemma 5.122 | Reweighted proof nets | by hand |  | [sections/s5-proofs.tex:5949](../sections/s5-proofs.tex#L5949) |
+| [LOG-146](#log-146) | Proposition 5.123 | The wire among genuine series | by hand |  | [sections/s5-proofs.tex:5974](../sections/s5-proofs.tex#L5974) |
+| [LOG-147](#log-147) | Corollary 5.124 | `Proofs at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6008](../sections/s5-proofs.tex#L6008) |
+| [LOG-152](#log-152) | Lemma 5.125 | Records count instances | by hand | 4 | [sections/s5-proofs.tex:6100](../sections/s5-proofs.tex#L6100) |
+| [LOG-148](#log-148) | Proposition 5.126 | `A lossy atom at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6145](../sections/s5-proofs.tex#L6145) |
+| [LOG-153](#log-153) | Lemma 5.127 | Recorded block tests | by hand | 5 | [sections/s5-proofs.tex:6210](../sections/s5-proofs.tex#L6210) |
+| [LOG-154](#log-154) | Theorem 5.128 | `\Tgt\ types at $\Frec$` | by hand | 4 | [sections/s5-proofs.tex:6243](../sections/s5-proofs.tex#L6243) |
+| [LOG-155](#log-155) | Corollary 5.129 | Two interpretations | by hand | 2 | [sections/s5-proofs.tex:6288](../sections/s5-proofs.tex#L6288) |
+| [LOG-149](#log-149) | Corollary 5.130 | `Two formulas at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6325](../sections/s5-proofs.tex#L6325) |
+| [LOG-150](#log-150) | Remark 5.131 | Why the counting atom | by hand |  | [sections/s5-proofs.tex:6336](../sections/s5-proofs.tex#L6336) |
+| [LOG-160](#log-160) | Proposition 5.132 | One interpretation | by hand |  | [sections/s5-proofs.tex:6379](../sections/s5-proofs.tex#L6379) |
+| [LOG-161](#log-161) | Lemma 5.133 | Maps other than the wire | by hand |  | [sections/s5-proofs.tex:6400](../sections/s5-proofs.tex#L6400) |
+| [LOG-162](#log-162) | Corollary 5.134 | Atoms that are not rigid | by hand |  | [sections/s5-proofs.tex:6428](../sections/s5-proofs.tex#L6428) |
+| [LOG-168](#log-168) | Theorem 5.135 | Formulas that one interpretation misses | by hand |  | [sections/s5-proofs.tex:6458](../sections/s5-proofs.tex#L6458) |
+| [LOG-163](#log-163) | Proposition 5.136 | A rigid atom | by hand |  | [sections/s5-proofs.tex:6541](../sections/s5-proofs.tex#L6541) |
+| [LOG-164](#log-164) | Proposition 5.137 | Rigid atoms and tensors | by hand |  | [sections/s5-proofs.tex:6566](../sections/s5-proofs.tex#L6566) |
+| [LOG-169](#log-169) | Proposition 5.138 | Formulas that one interpretation characterises | by hand |  | [sections/s5-proofs.tex:6597](../sections/s5-proofs.tex#L6597) |
+| [LOG-156](#log-156) | Proposition 5.139 | `The constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6636](../sections/s5-proofs.tex#L6636) |
+| [LOG-157](#log-157) | Corollary 5.140 | `Unit laws at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6658](../sections/s5-proofs.tex#L6658) |
+| [LOG-165](#log-165) | Proposition 5.141 | `Sequents of constants at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6681](../sections/s5-proofs.tex#L6681) |
+| [LOG-151](#log-151) | Corollary 5.142 | `Units, mix and exponentials at $\Frec$` | by hand |  | [sections/s5-proofs.tex:6694](../sections/s5-proofs.tex#L6694) |
+| [LOG-166](#log-166) | Proposition 5.143 | `Some formulas at $\Fconv$ and $\Frec^\Lambda$` | by hand |  | [sections/s5-proofs.tex:6743](../sections/s5-proofs.tex#L6743) |
+| [LOG-158](#log-158) | Remark 5.144 | Other record foci | by hand |  | [sections/s5-proofs.tex:6763](../sections/s5-proofs.tex#L6763) |
 | [LOG-075](#log-075) | Example 6.1 | One clause |  |  | [sections/s6-decide.tex:20](../sections/s6-decide.tex#L20) |
 | [LOG-076](#log-076) | Example 6.2 | A counter |  |  | [sections/s6-decide.tex:121](../sections/s6-decide.tex#L121) |
 | [LOG-077](#log-077) | Lemma 6.3 | Balance | by hand |  | [sections/s6-decide.tex:215](../sections/s6-decide.tex#L215) |
@@ -295,91 +295,91 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [LOG-222](#log-222) | Corollary 7.71 | What a change of packing keeps | by hand |  | [sections/s7-copying.tex:3680](../sections/s7-copying.tex#L3680) |
 | [LOG-125](#log-125) | Definition 8.1 | Composing configurations whole |  |  | [sections/s8-configurations.tex:112](../sections/s8-configurations.tex#L112) |
 | [LOG-126](#log-126) | Lemma 8.2 | `The exponential formula at $1$` | Lean | 1 | [sections/s8-configurations.tex:136](../sections/s8-configurations.tex#L136) |
-| [LOG-127](#log-127) | Theorem 8.3 | Configurations form a compact closed category | partly Lean | 22 | [sections/s8-configurations.tex:159](../sections/s8-configurations.tex#L159) |
-| [LOG-128](#log-128) | Proposition 8.4 | No products of interfaces | by hand |  | [sections/s8-configurations.tex:257](../sections/s8-configurations.tex#L257) |
-| [LOG-129](#log-129) | Theorem 8.5 | Biproducts after splitting | by hand |  | [sections/s8-configurations.tex:304](../sections/s8-configurations.tex#L304) |
-| [LOG-450](#log-450) | Remark 8.6 | Countable biproducts of the unit | by hand |  | [sections/s8-configurations.tex:344](../sections/s8-configurations.tex#L344) |
-| [LOG-132](#log-132) | Theorem 8.7 | A Lafont category | by hand |  | [sections/s8-configurations.tex:395](../sections/s8-configurations.tex#L395) |
-| [LOG-451](#log-451) | Corollary 8.8 | The free exponential | by hand |  | [sections/s8-configurations.tex:468](../sections/s8-configurations.tex#L468) |
-| [LOG-452](#log-452) | Lemma 8.9 | The exponential of the unit | by hand |  | [sections/s8-configurations.tex:491](../sections/s8-configurations.tex#L491) |
-| [LOG-133](#log-133) | Proposition 8.10 | Not Lafont before splitting | by hand |  | [sections/s8-configurations.tex:528](../sections/s8-configurations.tex#L528) |
-| [LOG-134](#log-134) | Proposition 8.11 | Infinite weights are forced | by hand |  | [sections/s8-configurations.tex:562](../sections/s8-configurations.tex#L562) |
-| [LOG-131](#log-131) | Remark 8.12 | The foci along the exponential | by hand |  | [sections/s8-configurations.tex:623](../sections/s8-configurations.tex#L623) |
-| [LOG-453](#log-453) | Definition 8.13 | `\Slack\ types over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:687](../sections/s8-configurations.tex#L687) |
-| [LOG-454](#log-454) | Definition 8.14 | `\Intv\ and \tgt\ types over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:703](../sections/s8-configurations.tex#L703) |
-| [LOG-455](#log-455) | Proposition 8.15 | `\Slack\ types over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:740](../sections/s8-configurations.tex#L740) |
-| [LOG-456](#log-456) | Lemma 8.16 | `The \intv\ and \tgt\ types over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:793](../sections/s8-configurations.tex#L793) |
-| [LOG-457](#log-457) | Definition 8.17 | `Interpretations and lifts over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:843](../sections/s8-configurations.tex#L843) |
-| [LOG-458](#log-458) | Proposition 8.18 | `Lifts are comonads, and points of \slack\ types are rigid` | by hand |  | [sections/s8-configurations.tex:869](../sections/s8-configurations.tex#L869) |
-| [LOG-459](#log-459) | Proposition 8.19 | `Least and greatest lifts of the \intv\ and \tgt\ kinds` | by hand |  | [sections/s8-configurations.tex:908](../sections/s8-configurations.tex#L908) |
-| [LOG-460](#log-460) | Theorem 8.20 | `MELL is sound over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:965](../sections/s8-configurations.tex#L965) |
-| [LOG-461](#log-461) | Theorem 8.21 | `MELL is sound in the \intv\ and \tgt\ types` | by hand |  | [sections/s8-configurations.tex:994](../sections/s8-configurations.tex#L994) |
-| [LOG-530](#log-530) | Lemma 8.22 | Proofs with units | by hand |  | [sections/s8-configurations.tex:1051](../sections/s8-configurations.tex#L1051) |
-| [LOG-462](#log-462) | Definition 8.23 | Test comonoids and comparison lifts |  |  | [sections/s8-configurations.tex:1095](../sections/s8-configurations.tex#L1095) |
-| [LOG-463](#log-463) | Proposition 8.24 | Comparison lifts are lifts | by hand |  | [sections/s8-configurations.tex:1122](../sections/s8-configurations.tex#L1122) |
-| [LOG-464](#log-464) | Proposition 8.25 | Meets of lifts | by hand |  | [sections/s8-configurations.tex:1130](../sections/s8-configurations.tex#L1130) |
-| [LOG-465](#log-465) | Theorem 8.26 | Every lift is a meet of comparison lifts | by hand |  | [sections/s8-configurations.tex:1155](../sections/s8-configurations.tex#L1155) |
-| [LOG-466](#log-466) | Remark 8.27 | Liftings of monads |  |  | [sections/s8-configurations.tex:1167](../sections/s8-configurations.tex#L1167) |
-| [LOG-467](#log-467) | Example 8.28 | The lifts of this section | by hand |  | [sections/s8-configurations.tex:1183](../sections/s8-configurations.tex#L1183) |
-| [LOG-468](#log-468) | Theorem 8.29 | Multiplicative linear logic over configurations | by hand |  | [sections/s8-configurations.tex:1242](../sections/s8-configurations.tex#L1242) |
-| [LOG-469](#log-469) | Proposition 8.30 | Convex foci | by hand |  | [sections/s8-configurations.tex:1297](../sections/s8-configurations.tex#L1297) |
-| [LOG-661](#log-661) | Proposition 8.31 | Intuitionistic multiplicative linear logic with units | by hand |  | [sections/s8-configurations.tex:1357](../sections/s8-configurations.tex#L1357) |
-| [LOG-662](#log-662) | Remark 8.32 | The unit | by hand |  | [sections/s8-configurations.tex:1429](../sections/s8-configurations.tex#L1429) |
-| [LOG-663](#log-663) | Theorem 8.33 | The crossed linking at finite foci | by hand |  | [sections/s8-configurations.tex:1509](../sections/s8-configurations.tex#L1509) |
-| [LOG-470](#log-470) | Lemma 8.34 | Merging copies | by hand |  | [sections/s8-configurations.tex:1579](../sections/s8-configurations.tex#L1579) |
-| [LOG-471](#log-471) | Lemma 8.35 | Proofs with tensor conclusions | by hand |  | [sections/s8-configurations.tex:1618](../sections/s8-configurations.tex#L1618) |
-| [LOG-472](#log-472) | Theorem 8.36 | The count lift | by hand |  | [sections/s8-configurations.tex:1629](../sections/s8-configurations.tex#L1629) |
-| [LOG-473](#log-473) | Remark 8.37 | Sharpness | by hand |  | [sections/s8-configurations.tex:1666](../sections/s8-configurations.tex#L1666) |
-| [LOG-474](#log-474) | Proposition 8.38 | Sequents without uniform points, and classical MELL | by hand |  | [sections/s8-configurations.tex:1684](../sections/s8-configurations.tex#L1684) |
-| [LOG-475](#log-475) | Lemma 8.39 | Proofs with an exponential conclusion | by hand |  | [sections/s8-configurations.tex:1726](../sections/s8-configurations.tex#L1726) |
-| [LOG-476](#log-476) | Theorem 8.40 | Four lifts suffice | by hand |  | [sections/s8-configurations.tex:1749](../sections/s8-configurations.tex#L1749) |
-| [LOG-477](#log-477) | Theorem 8.41 | One lift for each focus with four scalars | by hand |  | [sections/s8-configurations.tex:1790](../sections/s8-configurations.tex#L1790) |
-| [LOG-478](#log-478) | Theorem 8.42 | Single lifts | by hand |  | [sections/s8-configurations.tex:1819](../sections/s8-configurations.tex#L1819) |
-| [LOG-479](#log-479) | Theorem 8.43 | Deeper exponentials | by hand |  | [sections/s8-configurations.tex:1849](../sections/s8-configurations.tex#L1849) |
-| [LOG-531](#log-531) | Lemma 8.44 | Trees of a formula | by hand |  | [sections/s8-configurations.tex:1911](../sections/s8-configurations.tex#L1911) |
-| [LOG-532](#log-532) | Definition 8.45 | Patterns and templates |  |  | [sections/s8-configurations.tex:1975](../sections/s8-configurations.tex#L1975) |
-| [LOG-533](#log-533) | Lemma 8.46 | Proofs act through their responses | by hand |  | [sections/s8-configurations.tex:2006](../sections/s8-configurations.tex#L2006) |
-| [LOG-534](#log-534) | Lemma 8.47 | Responses with templates come from proofs | by hand |  | [sections/s8-configurations.tex:2023](../sections/s8-configurations.tex#L2023) |
-| [LOG-535](#log-535) | Definition 8.48 | The forest and repetition lifts |  |  | [sections/s8-configurations.tex:2075](../sections/s8-configurations.tex#L2075) |
-| [LOG-536](#log-536) | Proposition 8.49 | The forest and repetition lifts are lifts | by hand |  | [sections/s8-configurations.tex:2093](../sections/s8-configurations.tex#L2093) |
-| [LOG-537](#log-537) | Theorem 8.50 | Two lifts for positive sequents | by hand |  | [sections/s8-configurations.tex:2102](../sections/s8-configurations.tex#L2102) |
-| [LOG-538](#log-538) | Remark 8.51 | Both lifts are needed | by hand |  | [sections/s8-configurations.tex:2137](../sections/s8-configurations.tex#L2137) |
-| [LOG-539](#log-539) | Proposition 8.52 | Rational means do not suffice | by hand |  | [sections/s8-configurations.tex:2159](../sections/s8-configurations.tex#L2159) |
-| [LOG-480](#log-480) | Theorem 8.53 | `The exponential in the \intv\ and \tgt\ types` | by hand |  | [sections/s8-configurations.tex:2197](../sections/s8-configurations.tex#L2197) |
-| [LOG-570](#log-570) | Corollary 8.54 | Copies under the comonoid maps | by hand |  | [sections/s8-configurations.tex:2286](../sections/s8-configurations.tex#L2286) |
-| [LOG-571](#log-571) | Lemma 8.55 | Plain terms survive | by hand |  | [sections/s8-configurations.tex:2376](../sections/s8-configurations.tex#L2376) |
-| [LOG-572](#log-572) | Corollary 8.56 | Two ways to remove plain terms | by hand |  | [sections/s8-configurations.tex:2396](../sections/s8-configurations.tex#L2396) |
-| [LOG-573](#log-573) | Lemma 8.57 | Support and runs | by hand |  | [sections/s8-configurations.tex:2416](../sections/s8-configurations.tex#L2416) |
-| [LOG-574](#log-574) | Lemma 8.58 | Decoding at a generic input | by hand |  | [sections/s8-configurations.tex:2438](../sections/s8-configurations.tex#L2438) |
-| [LOG-575](#log-575) | Lemma 8.59 | Cut elimination with parameters | by hand |  | [sections/s8-configurations.tex:2450](../sections/s8-configurations.tex#L2450) |
-| [LOG-576](#log-576) | Lemma 8.60 | Exposing a name | by hand |  | [sections/s8-configurations.tex:2471](../sections/s8-configurations.tex#L2471) |
-| [LOG-577](#log-577) | Theorem 8.61 | Recognition at a generic point | by hand |  | [sections/s8-configurations.tex:2493](../sections/s8-configurations.tex#L2493) |
-| [LOG-578](#log-578) | Corollary 8.62 | Reading at fresh names | by hand |  | [sections/s8-configurations.tex:2517](../sections/s8-configurations.tex#L2517) |
-| [LOG-579](#log-579) | Lemma 8.63 | Points of a term interpretation | by hand |  | [sections/s8-configurations.tex:2556](../sections/s8-configurations.tex#L2556) |
-| [LOG-580](#log-580) | Lemma 8.64 | Points are derivations | by hand |  | [sections/s8-configurations.tex:2573](../sections/s8-configurations.tex#L2573) |
-| [LOG-581](#log-581) | Theorem 8.65 | Operations with atomic results | by hand |  | [sections/s8-configurations.tex:2585](../sections/s8-configurations.tex#L2585) |
-| [LOG-582](#log-582) | Corollary 8.66 | Definability | by hand |  | [sections/s8-configurations.tex:2600](../sections/s8-configurations.tex#L2600) |
-| [LOG-583](#log-583) | Lemma 8.67 | Removing a continuation | by hand |  | [sections/s8-configurations.tex:2636](../sections/s8-configurations.tex#L2636) |
-| [LOG-584](#log-584) | Lemma 8.68 | Readings at the foci | by hand |  | [sections/s8-configurations.tex:2652](../sections/s8-configurations.tex#L2652) |
-| [LOG-585](#log-585) | Theorem 8.69 | Two monoid foci | by hand |  | [sections/s8-configurations.tex:2674](../sections/s8-configurations.tex#L2674) |
-| [LOG-586](#log-586) | Theorem 8.70 | Two unit monoids | by hand |  | [sections/s8-configurations.tex:2714](../sections/s8-configurations.tex#L2714) |
-| [LOG-587](#log-587) | Remark 8.71 | What the observations supply | by hand |  | [sections/s8-configurations.tex:2735](../sections/s8-configurations.tex#L2735) |
-| [LOG-588](#log-588) | Remark 8.72 | Intrinsic observations | by hand |  | [sections/s8-configurations.tex:2801](../sections/s8-configurations.tex#L2801) |
-| [LOG-130](#log-130) | Proposition 8.73 | Distinct additives | by hand |  | [sections/s8-configurations.tex:2829](../sections/s8-configurations.tex#L2829) |
-| [LOG-481](#log-481) | Definition 8.74 | Series of proofs with additives |  |  | [sections/s8-configurations.tex:2892](../sections/s8-configurations.tex#L2892) |
-| [LOG-482](#log-482) | Lemma 8.75 | Cut elimination with additives | by hand |  | [sections/s8-configurations.tex:2915](../sections/s8-configurations.tex#L2915) |
-| [LOG-483](#log-483) | Theorem 8.76 | Gustave's function | by hand |  | [sections/s8-configurations.tex:2932](../sections/s8-configurations.tex#L2932) |
-| [LOG-650](#log-650) | Definition 8.77 | Proof structures |  |  | [sections/s8-configurations.tex:3038](../sections/s8-configurations.tex#L3038) |
-| [LOG-651](#log-651) | Theorem 8.78 | Equal series, equal structures | by hand |  | [sections/s8-configurations.tex:3069](../sections/s8-configurations.tex#L3069) |
-| [LOG-652](#log-652) | Lemma 8.79 | Structures and relations | by hand |  | [sections/s8-configurations.tex:3106](../sections/s8-configurations.tex#L3106) |
-| [LOG-653](#log-653) | Lemma 8.80 | A structure fixes the series | by hand |  | [sections/s8-configurations.tex:3161](../sections/s8-configurations.tex#L3161) |
-| [LOG-654](#log-654) | Lemma 8.81 | The series of a proof fixes its relation | by hand |  | [sections/s8-configurations.tex:3230](../sections/s8-configurations.tex#L3230) |
-| [LOG-655](#log-655) | Remark 8.82 | Proofs with cuts | by hand |  | [sections/s8-configurations.tex:3274](../sections/s8-configurations.tex#L3274) |
-| [LOG-656](#log-656) | Remark 8.83 | Finite sets | by hand |  | [sections/s8-configurations.tex:3291](../sections/s8-configurations.tex#L3291) |
-| [LOG-657](#log-657) | Proposition 8.84 | Two elements do not separate | by hand |  | [sections/s8-configurations.tex:3316](../sections/s8-configurations.tex#L3316) |
-| [LOG-658](#log-658) | Lemma 8.85 | Configurations are relational points | by hand |  | [sections/s8-configurations.tex:3365](../sections/s8-configurations.tex#L3365) |
-| [LOG-659](#log-659) | Corollary 8.86 | Two configurations identify a proof | by hand |  | [sections/s8-configurations.tex:3384](../sections/s8-configurations.tex#L3384) |
-| [LOG-660](#log-660) | Remark 8.87 | One configuration does not suffice | by hand |  | [sections/s8-configurations.tex:3415](../sections/s8-configurations.tex#L3415) |
+| [LOG-127](#log-127) | Theorem 8.3 | Configurations form a compact closed category | Lean | 64 | [sections/s8-configurations.tex:159](../sections/s8-configurations.tex#L159) |
+| [LOG-128](#log-128) | Proposition 8.4 | No products of interfaces | by hand |  | [sections/s8-configurations.tex:304](../sections/s8-configurations.tex#L304) |
+| [LOG-129](#log-129) | Theorem 8.5 | Biproducts after splitting | by hand |  | [sections/s8-configurations.tex:351](../sections/s8-configurations.tex#L351) |
+| [LOG-450](#log-450) | Remark 8.6 | Countable biproducts of the unit | by hand |  | [sections/s8-configurations.tex:391](../sections/s8-configurations.tex#L391) |
+| [LOG-132](#log-132) | Theorem 8.7 | A Lafont category | by hand |  | [sections/s8-configurations.tex:442](../sections/s8-configurations.tex#L442) |
+| [LOG-451](#log-451) | Corollary 8.8 | The free exponential | by hand |  | [sections/s8-configurations.tex:515](../sections/s8-configurations.tex#L515) |
+| [LOG-452](#log-452) | Lemma 8.9 | The exponential of the unit | by hand |  | [sections/s8-configurations.tex:538](../sections/s8-configurations.tex#L538) |
+| [LOG-133](#log-133) | Proposition 8.10 | Not Lafont before splitting | by hand |  | [sections/s8-configurations.tex:575](../sections/s8-configurations.tex#L575) |
+| [LOG-134](#log-134) | Proposition 8.11 | Infinite weights are forced | by hand |  | [sections/s8-configurations.tex:609](../sections/s8-configurations.tex#L609) |
+| [LOG-131](#log-131) | Remark 8.12 | The foci along the exponential | by hand |  | [sections/s8-configurations.tex:670](../sections/s8-configurations.tex#L670) |
+| [LOG-453](#log-453) | Definition 8.13 | `\Slack\ types over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:734](../sections/s8-configurations.tex#L734) |
+| [LOG-454](#log-454) | Definition 8.14 | `\Intv\ and \tgt\ types over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:750](../sections/s8-configurations.tex#L750) |
+| [LOG-455](#log-455) | Proposition 8.15 | `\Slack\ types over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:787](../sections/s8-configurations.tex#L787) |
+| [LOG-456](#log-456) | Lemma 8.16 | `The \intv\ and \tgt\ types over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:840](../sections/s8-configurations.tex#L840) |
+| [LOG-457](#log-457) | Definition 8.17 | `Interpretations and lifts over $\Kar(\Cfg)$` |  |  | [sections/s8-configurations.tex:890](../sections/s8-configurations.tex#L890) |
+| [LOG-458](#log-458) | Proposition 8.18 | `Lifts are comonads, and points of \slack\ types are rigid` | by hand |  | [sections/s8-configurations.tex:916](../sections/s8-configurations.tex#L916) |
+| [LOG-459](#log-459) | Proposition 8.19 | `Least and greatest lifts of the \intv\ and \tgt\ kinds` | by hand |  | [sections/s8-configurations.tex:955](../sections/s8-configurations.tex#L955) |
+| [LOG-460](#log-460) | Theorem 8.20 | `MELL is sound over $\Kar(\Cfg)$` | by hand |  | [sections/s8-configurations.tex:1012](../sections/s8-configurations.tex#L1012) |
+| [LOG-461](#log-461) | Theorem 8.21 | `MELL is sound in the \intv\ and \tgt\ types` | by hand |  | [sections/s8-configurations.tex:1041](../sections/s8-configurations.tex#L1041) |
+| [LOG-530](#log-530) | Lemma 8.22 | Proofs with units | by hand |  | [sections/s8-configurations.tex:1098](../sections/s8-configurations.tex#L1098) |
+| [LOG-462](#log-462) | Definition 8.23 | Test comonoids and comparison lifts |  |  | [sections/s8-configurations.tex:1142](../sections/s8-configurations.tex#L1142) |
+| [LOG-463](#log-463) | Proposition 8.24 | Comparison lifts are lifts | by hand |  | [sections/s8-configurations.tex:1169](../sections/s8-configurations.tex#L1169) |
+| [LOG-464](#log-464) | Proposition 8.25 | Meets of lifts | by hand |  | [sections/s8-configurations.tex:1177](../sections/s8-configurations.tex#L1177) |
+| [LOG-465](#log-465) | Theorem 8.26 | Every lift is a meet of comparison lifts | by hand |  | [sections/s8-configurations.tex:1202](../sections/s8-configurations.tex#L1202) |
+| [LOG-466](#log-466) | Remark 8.27 | Liftings of monads |  |  | [sections/s8-configurations.tex:1214](../sections/s8-configurations.tex#L1214) |
+| [LOG-467](#log-467) | Example 8.28 | The lifts of this section | by hand |  | [sections/s8-configurations.tex:1230](../sections/s8-configurations.tex#L1230) |
+| [LOG-468](#log-468) | Theorem 8.29 | Multiplicative linear logic over configurations | by hand |  | [sections/s8-configurations.tex:1289](../sections/s8-configurations.tex#L1289) |
+| [LOG-469](#log-469) | Proposition 8.30 | Convex foci | by hand |  | [sections/s8-configurations.tex:1344](../sections/s8-configurations.tex#L1344) |
+| [LOG-661](#log-661) | Proposition 8.31 | Intuitionistic multiplicative linear logic with units | by hand |  | [sections/s8-configurations.tex:1404](../sections/s8-configurations.tex#L1404) |
+| [LOG-662](#log-662) | Remark 8.32 | The unit | by hand |  | [sections/s8-configurations.tex:1476](../sections/s8-configurations.tex#L1476) |
+| [LOG-663](#log-663) | Theorem 8.33 | The crossed linking at finite foci | by hand |  | [sections/s8-configurations.tex:1556](../sections/s8-configurations.tex#L1556) |
+| [LOG-470](#log-470) | Lemma 8.34 | Merging copies | by hand |  | [sections/s8-configurations.tex:1626](../sections/s8-configurations.tex#L1626) |
+| [LOG-471](#log-471) | Lemma 8.35 | Proofs with tensor conclusions | by hand |  | [sections/s8-configurations.tex:1665](../sections/s8-configurations.tex#L1665) |
+| [LOG-472](#log-472) | Theorem 8.36 | The count lift | by hand |  | [sections/s8-configurations.tex:1676](../sections/s8-configurations.tex#L1676) |
+| [LOG-473](#log-473) | Remark 8.37 | Sharpness | by hand |  | [sections/s8-configurations.tex:1713](../sections/s8-configurations.tex#L1713) |
+| [LOG-474](#log-474) | Proposition 8.38 | Sequents without uniform points, and classical MELL | by hand |  | [sections/s8-configurations.tex:1731](../sections/s8-configurations.tex#L1731) |
+| [LOG-475](#log-475) | Lemma 8.39 | Proofs with an exponential conclusion | by hand |  | [sections/s8-configurations.tex:1773](../sections/s8-configurations.tex#L1773) |
+| [LOG-476](#log-476) | Theorem 8.40 | Four lifts suffice | by hand |  | [sections/s8-configurations.tex:1796](../sections/s8-configurations.tex#L1796) |
+| [LOG-477](#log-477) | Theorem 8.41 | One lift for each focus with four scalars | by hand |  | [sections/s8-configurations.tex:1837](../sections/s8-configurations.tex#L1837) |
+| [LOG-478](#log-478) | Theorem 8.42 | Single lifts | by hand |  | [sections/s8-configurations.tex:1866](../sections/s8-configurations.tex#L1866) |
+| [LOG-479](#log-479) | Theorem 8.43 | Deeper exponentials | by hand |  | [sections/s8-configurations.tex:1896](../sections/s8-configurations.tex#L1896) |
+| [LOG-531](#log-531) | Lemma 8.44 | Trees of a formula | by hand |  | [sections/s8-configurations.tex:1958](../sections/s8-configurations.tex#L1958) |
+| [LOG-532](#log-532) | Definition 8.45 | Patterns and templates |  |  | [sections/s8-configurations.tex:2022](../sections/s8-configurations.tex#L2022) |
+| [LOG-533](#log-533) | Lemma 8.46 | Proofs act through their responses | by hand |  | [sections/s8-configurations.tex:2053](../sections/s8-configurations.tex#L2053) |
+| [LOG-534](#log-534) | Lemma 8.47 | Responses with templates come from proofs | by hand |  | [sections/s8-configurations.tex:2070](../sections/s8-configurations.tex#L2070) |
+| [LOG-535](#log-535) | Definition 8.48 | The forest and repetition lifts |  |  | [sections/s8-configurations.tex:2122](../sections/s8-configurations.tex#L2122) |
+| [LOG-536](#log-536) | Proposition 8.49 | The forest and repetition lifts are lifts | by hand |  | [sections/s8-configurations.tex:2140](../sections/s8-configurations.tex#L2140) |
+| [LOG-537](#log-537) | Theorem 8.50 | Two lifts for positive sequents | by hand |  | [sections/s8-configurations.tex:2149](../sections/s8-configurations.tex#L2149) |
+| [LOG-538](#log-538) | Remark 8.51 | Both lifts are needed | by hand |  | [sections/s8-configurations.tex:2184](../sections/s8-configurations.tex#L2184) |
+| [LOG-539](#log-539) | Proposition 8.52 | Rational means do not suffice | by hand |  | [sections/s8-configurations.tex:2206](../sections/s8-configurations.tex#L2206) |
+| [LOG-480](#log-480) | Theorem 8.53 | `The exponential in the \intv\ and \tgt\ types` | by hand |  | [sections/s8-configurations.tex:2244](../sections/s8-configurations.tex#L2244) |
+| [LOG-570](#log-570) | Corollary 8.54 | Copies under the comonoid maps | by hand |  | [sections/s8-configurations.tex:2333](../sections/s8-configurations.tex#L2333) |
+| [LOG-571](#log-571) | Lemma 8.55 | Plain terms survive | by hand |  | [sections/s8-configurations.tex:2423](../sections/s8-configurations.tex#L2423) |
+| [LOG-572](#log-572) | Corollary 8.56 | Two ways to remove plain terms | by hand |  | [sections/s8-configurations.tex:2443](../sections/s8-configurations.tex#L2443) |
+| [LOG-573](#log-573) | Lemma 8.57 | Support and runs | by hand |  | [sections/s8-configurations.tex:2463](../sections/s8-configurations.tex#L2463) |
+| [LOG-574](#log-574) | Lemma 8.58 | Decoding at a generic input | by hand |  | [sections/s8-configurations.tex:2485](../sections/s8-configurations.tex#L2485) |
+| [LOG-575](#log-575) | Lemma 8.59 | Cut elimination with parameters | by hand |  | [sections/s8-configurations.tex:2497](../sections/s8-configurations.tex#L2497) |
+| [LOG-576](#log-576) | Lemma 8.60 | Exposing a name | by hand |  | [sections/s8-configurations.tex:2518](../sections/s8-configurations.tex#L2518) |
+| [LOG-577](#log-577) | Theorem 8.61 | Recognition at a generic point | by hand |  | [sections/s8-configurations.tex:2540](../sections/s8-configurations.tex#L2540) |
+| [LOG-578](#log-578) | Corollary 8.62 | Reading at fresh names | by hand |  | [sections/s8-configurations.tex:2564](../sections/s8-configurations.tex#L2564) |
+| [LOG-579](#log-579) | Lemma 8.63 | Points of a term interpretation | by hand |  | [sections/s8-configurations.tex:2603](../sections/s8-configurations.tex#L2603) |
+| [LOG-580](#log-580) | Lemma 8.64 | Points are derivations | by hand |  | [sections/s8-configurations.tex:2620](../sections/s8-configurations.tex#L2620) |
+| [LOG-581](#log-581) | Theorem 8.65 | Operations with atomic results | by hand |  | [sections/s8-configurations.tex:2632](../sections/s8-configurations.tex#L2632) |
+| [LOG-582](#log-582) | Corollary 8.66 | Definability | by hand |  | [sections/s8-configurations.tex:2647](../sections/s8-configurations.tex#L2647) |
+| [LOG-583](#log-583) | Lemma 8.67 | Removing a continuation | by hand |  | [sections/s8-configurations.tex:2683](../sections/s8-configurations.tex#L2683) |
+| [LOG-584](#log-584) | Lemma 8.68 | Readings at the foci | by hand |  | [sections/s8-configurations.tex:2699](../sections/s8-configurations.tex#L2699) |
+| [LOG-585](#log-585) | Theorem 8.69 | Two monoid foci | by hand |  | [sections/s8-configurations.tex:2721](../sections/s8-configurations.tex#L2721) |
+| [LOG-586](#log-586) | Theorem 8.70 | Two unit monoids | by hand |  | [sections/s8-configurations.tex:2761](../sections/s8-configurations.tex#L2761) |
+| [LOG-587](#log-587) | Remark 8.71 | What the observations supply | by hand |  | [sections/s8-configurations.tex:2782](../sections/s8-configurations.tex#L2782) |
+| [LOG-588](#log-588) | Remark 8.72 | Intrinsic observations | by hand |  | [sections/s8-configurations.tex:2848](../sections/s8-configurations.tex#L2848) |
+| [LOG-130](#log-130) | Proposition 8.73 | Distinct additives | by hand |  | [sections/s8-configurations.tex:2876](../sections/s8-configurations.tex#L2876) |
+| [LOG-481](#log-481) | Definition 8.74 | Series of proofs with additives |  |  | [sections/s8-configurations.tex:2939](../sections/s8-configurations.tex#L2939) |
+| [LOG-482](#log-482) | Lemma 8.75 | Cut elimination with additives | by hand |  | [sections/s8-configurations.tex:2962](../sections/s8-configurations.tex#L2962) |
+| [LOG-483](#log-483) | Theorem 8.76 | Gustave's function | by hand |  | [sections/s8-configurations.tex:2979](../sections/s8-configurations.tex#L2979) |
+| [LOG-650](#log-650) | Definition 8.77 | Proof structures |  |  | [sections/s8-configurations.tex:3085](../sections/s8-configurations.tex#L3085) |
+| [LOG-651](#log-651) | Theorem 8.78 | Equal series, equal structures | by hand |  | [sections/s8-configurations.tex:3116](../sections/s8-configurations.tex#L3116) |
+| [LOG-652](#log-652) | Lemma 8.79 | Structures and relations | by hand |  | [sections/s8-configurations.tex:3153](../sections/s8-configurations.tex#L3153) |
+| [LOG-653](#log-653) | Lemma 8.80 | A structure fixes the series | by hand |  | [sections/s8-configurations.tex:3208](../sections/s8-configurations.tex#L3208) |
+| [LOG-654](#log-654) | Lemma 8.81 | The series of a proof fixes its relation | by hand |  | [sections/s8-configurations.tex:3277](../sections/s8-configurations.tex#L3277) |
+| [LOG-655](#log-655) | Remark 8.82 | Proofs with cuts | by hand |  | [sections/s8-configurations.tex:3321](../sections/s8-configurations.tex#L3321) |
+| [LOG-656](#log-656) | Remark 8.83 | Finite sets | by hand |  | [sections/s8-configurations.tex:3338](../sections/s8-configurations.tex#L3338) |
+| [LOG-657](#log-657) | Proposition 8.84 | Two elements do not separate | by hand |  | [sections/s8-configurations.tex:3363](../sections/s8-configurations.tex#L3363) |
+| [LOG-658](#log-658) | Lemma 8.85 | Configurations are relational points | by hand |  | [sections/s8-configurations.tex:3412](../sections/s8-configurations.tex#L3412) |
+| [LOG-659](#log-659) | Corollary 8.86 | Two configurations identify a proof | by hand |  | [sections/s8-configurations.tex:3431](../sections/s8-configurations.tex#L3431) |
+| [LOG-660](#log-660) | Remark 8.87 | One configuration does not suffice | by hand |  | [sections/s8-configurations.tex:3462](../sections/s8-configurations.tex#L3462) |
 | [LOG-116](#log-116) | Lemma A.1 | Requirement rules and completeness | by hand |  | [sections/app-proofs-interfaces.tex:181](../sections/app-proofs-interfaces.tex#L181) |
 | [LOG-117](#log-117) | Lemma A.2 | Identities under a requirement rule | by hand |  | [sections/app-proofs-interfaces.tex:219](../sections/app-proofs-interfaces.tex#L219) |
 | [LOG-118](#log-118) | Lemma A.3 | Composites within the hom-sets | by hand |  | [sections/app-proofs-interfaces.tex:299](../sections/app-proofs-interfaces.tex#L299) |
@@ -631,7 +631,7 @@ outside it.
 - Label `thm:prog`; [sections/s2-interfaces.tex:404–412](../sections/s2-interfaces.tex#L404); Section 2.3 (Interfaces and composition).
 - Proofs: [sections/s2-interfaces.tex:458–503](../sections/s2-interfaces.tex#L458).
 - Status: Lean: for the paper's own interfaces, finite sets of symbols of the infinite set Sym with a sign each, the category Contraction.AtOne.InterfaceProg, symmetric monoidal and compact closed, Contraction.AtOne.InterfaceProg.symmetricCategory and Contraction.AtOne.InterfaceProg.rigidCategory, with the tensor product of interfaces, the unit, the duals, the tensor of morphisms as their sum, cup and cap the wires of the identity, and the scalars of Definition def:at-one, which compose by addition, with id_I = 0, Contraction.AtOne.InterfaceProg.compactClosed; its morphisms, the series at 1 that lie on the tensor of R* and S, Contraction.AtOne.InterfaceProg.homEquiv, and its composite, Contraction.AtOne.InterfaceProg.toSym_comp; and its monoidal equivalence with Prog of the sorted series at 1, Contraction.AtOne.InterfaceProg.toCalculusMonoidal and Contraction.AtOne.InterfaceProg.equivalence, at main a5799d73; built from, for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, in place of the series at 1, the category Contraction.Logic.Prog, by Contraction.Logic.Prog.comp_assoc, Contraction.Logic.Prog.comp_id and Contraction.Logic.Prog.id_comp; its symmetric monoidal structure, by Contraction.Logic.Prog.tensorHom_comp_tensorHom, Contraction.Logic.Prog.pentagon_wires, Contraction.Logic.Prog.triangle_wires and Contraction.Logic.Prog.braiding_def; its duals, by Contraction.Logic.Prog.coevaluation_evaluation, Contraction.Logic.Prog.evaluation_coevaluation, Contraction.Logic.Prog.exactPairingDual and Contraction.Logic.Prog.exactPairingOfDual, with cup and cap the wires of the identity, Contraction.Logic.Prog.coevaluation_ofDual_series and Contraction.Logic.Prog.evaluation_ofDual_series; and its scalars, Contraction.Logic.Prog.scalarsMulEquiv, Contraction.Logic.Prog.exists_scalar_relabel, Contraction.Logic.Prog.scalar_comp_series and Contraction.Logic.Prog.id_unit_series; at 1, the steps Composition, Contraction.AtOne.Series.execution_noLiteralOn, Contraction.AtOne.Series.heads_execution and Contraction.AtOne.Series.LiesOn.execution, and Identities, Contraction.AtOne.Series.execution_add_wires and Contraction.AtOne.Series.execution_add_wires_relabel; and that the series at 1 form such a family, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, so that Prog at 1 is compact closed, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2
-- Lean: [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L520), [`Contraction.AtOne.InterfaceProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L547), [`Contraction.AtOne.InterfaceProg.compactClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L668), [`Contraction.AtOne.InterfaceProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L236), [`Contraction.AtOne.InterfaceProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L247), [`Contraction.AtOne.InterfaceProg.toCalculusMonoidal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L515), [`Contraction.AtOne.InterfaceProg.equivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L582), [`Contraction.Logic.ExecutionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean#L81), [`Contraction.Logic.Prog`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean#L47), [`Contraction.Logic.Prog.comp_assoc`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean#L325), [`Contraction.Logic.Prog.comp_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean#L313), [`Contraction.Logic.Prog.id_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean#L318), [`Contraction.Logic.Prog.tensorHom_comp_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L159), [`Contraction.Logic.Prog.pentagon_wires`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L269), [`Contraction.Logic.Prog.triangle_wires`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L278), [`Contraction.Logic.Prog.braiding_def`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L376), [`Contraction.Logic.Prog.coevaluation_evaluation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L148), [`Contraction.Logic.Prog.evaluation_coevaluation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L215), [`Contraction.Logic.Prog.exactPairingDual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L299), [`Contraction.Logic.Prog.exactPairingOfDual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L303), [`Contraction.Logic.Prog.coevaluation_ofDual_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L283), [`Contraction.Logic.Prog.evaluation_ofDual_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L291), [`Contraction.Logic.Prog.scalarsMulEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L122), [`Contraction.Logic.Prog.exists_scalar_relabel`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L133), [`Contraction.Logic.Prog.scalar_comp_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L102), [`Contraction.Logic.Prog.id_unit_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L150), [`Contraction.AtOne.Series.execution_noLiteralOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Support.lean#L139), [`Contraction.AtOne.Series.heads_execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Support.lean#L145), [`Contraction.AtOne.Series.LiesOn.execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Support.lean#L154), [`Contraction.AtOne.Series.execution_add_wires`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Identity.lean#L976), [`Contraction.AtOne.Series.execution_add_wires_relabel`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Identity.lean#L1060), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L188), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L267), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L278).
+- Lean: [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L520), [`Contraction.AtOne.InterfaceProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L547), [`Contraction.AtOne.InterfaceProg.compactClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L668), [`Contraction.AtOne.InterfaceProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L236), [`Contraction.AtOne.InterfaceProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L247), [`Contraction.AtOne.InterfaceProg.toCalculusMonoidal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L515), [`Contraction.AtOne.InterfaceProg.equivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L582), [`Contraction.Logic.ExecutionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean#L81), [`Contraction.Logic.Prog`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean#L47), [`Contraction.Logic.Prog.comp_assoc`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean#L325), [`Contraction.Logic.Prog.comp_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean#L313), [`Contraction.Logic.Prog.id_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Category.lean#L318), [`Contraction.Logic.Prog.tensorHom_comp_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L159), [`Contraction.Logic.Prog.pentagon_wires`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L269), [`Contraction.Logic.Prog.triangle_wires`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L278), [`Contraction.Logic.Prog.braiding_def`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L376), [`Contraction.Logic.Prog.coevaluation_evaluation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L148), [`Contraction.Logic.Prog.evaluation_coevaluation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L215), [`Contraction.Logic.Prog.exactPairingDual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L299), [`Contraction.Logic.Prog.exactPairingOfDual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L303), [`Contraction.Logic.Prog.coevaluation_ofDual_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L283), [`Contraction.Logic.Prog.evaluation_ofDual_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Duality.lean#L291), [`Contraction.Logic.Prog.scalarsMulEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L122), [`Contraction.Logic.Prog.exists_scalar_relabel`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L133), [`Contraction.Logic.Prog.scalar_comp_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L102), [`Contraction.Logic.Prog.id_unit_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Monoidal.lean#L150), [`Contraction.AtOne.Series.execution_noLiteralOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Support.lean#L139), [`Contraction.AtOne.Series.heads_execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Support.lean#L145), [`Contraction.AtOne.Series.LiesOn.execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Support.lean#L154), [`Contraction.AtOne.Series.execution_add_wires`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Identity.lean#L976), [`Contraction.AtOne.Series.execution_add_wires_relabel`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Identity.lean#L1060), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L186), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L193), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L272), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L283).
 - Cites: [Definition 2.5](#log-005), [Lemma 2.3](#log-003).
 - Cited by: [Proposition 2.12](#log-011), [Lemma 2.14](#log-013), [Theorem 3.6](#log-142), [Theorem 3.8](#log-144), [Remark 5.37](#log-432), [Theorem 5.112](#log-253), [Theorem 5.115](#log-070), [Lemma 7.3](#log-089), [Lemma 7.7](#log-093), [Lemma 7.10](#log-096), [Proposition 7.13](#log-099), [Proposition 7.16](#log-101), [Remark 7.43](#log-335), [Theorem 8.3](#log-127), [Lemma A.2](#log-117).
 - Fingerprint `7f6ff0fb22b5e0a3`, proofs `9fcf2d40d805c738`.
@@ -819,7 +819,7 @@ number of classes under structural maximality.
 - Label `interfaces:lem-scalars`; [sections/s2-interfaces.tex:885–911](../sections/s2-interfaces.tex#L885); Section 2.6 (Scalars).
 - Proofs: [sections/s2-interfaces.tex:954–968](../sections/s2-interfaces.tex#L954).
 - Status: Lean: for the paper's own Prog, Contraction.AtOne.InterfaceProg, with its scalars and morphisms read in Sym as series, (1) Contraction.AtOne.InterfaceProg.comp_comm, Contraction.AtOne.InterfaceProg.comp_eq_id_iff and Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id, (2) Contraction.AtOne.InterfaceProg.comp_scalarInfinity, (3) on every hom-set, the action, f + 0 = f and (f + s) + t = f + (s + t), Contraction.AtOne.InterfaceProg.addScalar, Contraction.AtOne.InterfaceProg.addScalar_id and Contraction.AtOne.InterfaceProg.addScalar_addScalar, read in Sym along any placement of the two interfaces, on copies when they have a common symbol, Contraction.AtOne.InterfaceProg.toSym_addScalar, Contraction.AtOne.InterfaceProg.addScalar_comp and Contraction.AtOne.InterfaceProg.comp_addScalar, (4) Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp, Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest and Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp, and (5) Contraction.AtOne.InterfaceProg.dim, Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_ne_empty and Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty, collected in Contraction.AtOne.InterfaceProg.scalars, at main 9b38ea4a; and at 1, (1) Contraction.AtOne.Series.isScalar_zero, Contraction.AtOne.Series.IsScalar.add, Contraction.AtOne.Series.add_eq_zero_iff and Contraction.AtOne.Series.emptyConfiguration_ne_zero, (2) Contraction.AtOne.Series.add_infinity, (3) Contraction.AtOne.Series.execution_add_scalar, Contraction.AtOne.Series.compose_add_scalar_left and Contraction.AtOne.Series.compose_add_scalar_right, and (4) Contraction.AtOne.Series.execution_eq_literalFree and Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn; for every family of series that satisfies the rules Contraction.Logic.ExecutionRules, the monoid of scalars in (1), Contraction.Logic.Prog.scalarsMulEquiv, (3) Contraction.Logic.Prog.Hom.addScalar, Contraction.Logic.Prog.addScalar_comp and Contraction.Logic.Prog.comp_addScalar, and the value of dim I in (5), Contraction.Logic.Prog.dim_unit_series; at 1, the value of dim R in (5), Contraction.AtOne.CalculusProg.dim_series_of_nonempty and Contraction.AtOne.CalculusProg.dim_series_of_isEmpty; and (3) on points and tests, for Prog over any model of the rules, Contraction.Logic.Prog.scalar_comp, Contraction.Logic.Prog.comp_scalar and Contraction.Logic.Prog.addScalar_comp_test, at main 01d262a2
-- Lean: [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.comp_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L64), [`Contraction.AtOne.InterfaceProg.comp_eq_id_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L69), [`Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L82), [`Contraction.AtOne.InterfaceProg.comp_scalarInfinity`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L97), [`Contraction.AtOne.InterfaceProg.addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L127), [`Contraction.AtOne.InterfaceProg.addScalar_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L152), [`Contraction.AtOne.InterfaceProg.addScalar_addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L160), [`Contraction.AtOne.InterfaceProg.toSym_addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L134), [`Contraction.AtOne.InterfaceProg.addScalar_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L168), [`Contraction.AtOne.InterfaceProg.comp_addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L175), [`Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L224), [`Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L240), [`Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L257), [`Contraction.AtOne.InterfaceProg.dim`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L282), [`Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_ne_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L344), [`Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L350), [`Contraction.AtOne.InterfaceProg.scalars`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L371), [`Contraction.AtOne.Series.isScalar_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L177), [`Contraction.AtOne.Series.IsScalar.add`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L180), [`Contraction.AtOne.Series.add_eq_zero_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L186), [`Contraction.AtOne.Series.emptyConfiguration_ne_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L204), [`Contraction.AtOne.Series.add_infinity`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L217), [`Contraction.AtOne.Series.execution_add_scalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L231), [`Contraction.AtOne.Series.compose_add_scalar_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L237), [`Contraction.AtOne.Series.compose_add_scalar_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L243), [`Contraction.AtOne.Series.execution_eq_literalFree`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L251), [`Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L314), [`Contraction.Logic.ExecutionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean#L81), [`Contraction.Logic.Prog.scalarsMulEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L122), [`Contraction.Logic.Prog.Hom.addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L143), [`Contraction.Logic.Prog.addScalar_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L170), [`Contraction.Logic.Prog.comp_addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L189), [`Contraction.Logic.Prog.dim_unit_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L225), [`Contraction.AtOne.CalculusProg.dim_series_of_nonempty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Dimension.lean#L337), [`Contraction.AtOne.CalculusProg.dim_series_of_isEmpty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Dimension.lean#L347), [`Contraction.Logic.Prog.scalar_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L108), [`Contraction.Logic.Prog.comp_scalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L115), [`Contraction.Logic.Prog.addScalar_comp_test`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L122).
+- Lean: [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.comp_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L64), [`Contraction.AtOne.InterfaceProg.comp_eq_id_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L69), [`Contraction.AtOne.InterfaceProg.scalar_emptyConfiguration_ne_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L82), [`Contraction.AtOne.InterfaceProg.comp_scalarInfinity`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L97), [`Contraction.AtOne.InterfaceProg.addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L127), [`Contraction.AtOne.InterfaceProg.addScalar_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L152), [`Contraction.AtOne.InterfaceProg.addScalar_addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L160), [`Contraction.AtOne.InterfaceProg.toSym_addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L134), [`Contraction.AtOne.InterfaceProg.addScalar_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L168), [`Contraction.AtOne.InterfaceProg.comp_addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L175), [`Contraction.AtOne.InterfaceProg.scalarEquiv_zeroPoint_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L224), [`Contraction.AtOne.InterfaceProg.scalarEquiv_comp_zeroTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L240), [`Contraction.AtOne.InterfaceProg.scalarEquiv_addScalar_zeroPoint_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L257), [`Contraction.AtOne.InterfaceProg.dim`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L282), [`Contraction.AtOne.InterfaceProg.scalarEquiv_dim_of_ne_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L340), [`Contraction.AtOne.InterfaceProg.scalarEquiv_dim_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L346), [`Contraction.AtOne.InterfaceProg.scalars`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceScalars.lean#L367), [`Contraction.AtOne.Series.isScalar_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L177), [`Contraction.AtOne.Series.IsScalar.add`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L180), [`Contraction.AtOne.Series.add_eq_zero_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L186), [`Contraction.AtOne.Series.emptyConfiguration_ne_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L204), [`Contraction.AtOne.Series.add_infinity`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L217), [`Contraction.AtOne.Series.execution_add_scalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L231), [`Contraction.AtOne.Series.compose_add_scalar_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L237), [`Contraction.AtOne.Series.compose_add_scalar_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L243), [`Contraction.AtOne.Series.execution_eq_literalFree`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L251), [`Contraction.AtOne.Series.execution_eq_literalFree_of_liesOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Scalars.lean#L314), [`Contraction.Logic.ExecutionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Rules.lean#L81), [`Contraction.Logic.Prog.scalarsMulEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L122), [`Contraction.Logic.Prog.Hom.addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L143), [`Contraction.Logic.Prog.addScalar_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L170), [`Contraction.Logic.Prog.comp_addScalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L189), [`Contraction.Logic.Prog.dim_unit_series`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ExecutionRules/Scalars.lean#L225), [`Contraction.AtOne.CalculusProg.dim_series_of_nonempty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Dimension.lean#L337), [`Contraction.AtOne.CalculusProg.dim_series_of_isEmpty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Dimension.lean#L347), [`Contraction.Logic.Prog.scalar_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L108), [`Contraction.Logic.Prog.comp_scalar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L115), [`Contraction.Logic.Prog.addScalar_comp_test`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L122).
 - Cites: [Theorem 2.8](#log-008), [Example 2.9](#log-009).
 - Cited by: [Theorem 3.8](#log-144), [Proposition 3.11](#log-019), [Proposition 3.14](#log-022), [Proposition 3.15](#log-023), [Proposition 3.19](#log-027), [Proposition 4.16](#log-043), [Theorem 5.7](#log-052), [Theorem 5.10](#log-054), [Proposition 5.15](#log-179), [Proposition 5.16](#log-188), [Lemma 5.17](#log-183), [Lemma 5.20](#log-232), [Proposition 5.23](#log-181), [Proposition 5.43](#log-058), [Proposition 5.47](#log-062), [Theorem 5.49](#log-173), [Proposition 5.57](#log-175), [Proposition 5.62](#log-069), [Theorem 5.67](#log-190), [Proposition 5.69](#log-192), [Proposition 5.73](#log-200), [Theorem 5.74](#log-233), [Lemma 5.76](#log-611), [Proposition 5.84](#log-329), [Lemma 5.86](#log-238), [Lemma 5.108](#log-248), [Proposition 5.123](#log-146), [Proposition 5.126](#log-148), [Theorem 7.30](#log-224), [Proposition 7.40](#log-223), [Theorem 7.41](#log-331), [Remark 7.43](#log-335), [Theorem 7.44](#log-333), [Lemma 7.65](#log-290), [Theorem 7.66](#log-291), [Theorem 7.68](#log-293), [Proposition 8.11](#log-134).
 - Fingerprint `5a00b7683c758b5e`, proofs `196f891003bfac62`.
@@ -1098,7 +1098,7 @@ Under \textup{(E1)}--\textup{(E3)}:
 - Label `lem:polars`; [sections/s3-observation.tex:595–613](../sections/s3-observation.tex#L595); Section 3.4 (Polars and closure).
 - Proofs: [sections/app-proofs-observation.tex:234–258](../sections/app-proofs-observation.tex#L234).
 - Status: partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.Focus.subset_testPolar_iff, (2) Contraction.Logic.Focus.polar_anti, Contraction.Logic.Focus.subset_closure and Contraction.Logic.Focus.polar_closure, (3) Contraction.Logic.Focus.isClosed_iff_exists and Contraction.Logic.Focus.closure_subset_iff, and (4) Contraction.Logic.Focus.closedEquiv, Contraction.Logic.Focus.extent_iInf, Contraction.Logic.Focus.extent_iSup, Contraction.Logic.Focus.iSup_ofObjects, Contraction.Logic.Focus.extent_top, Contraction.Logic.Focus.extent_bot, Contraction.Logic.Focus.polar_iUnion, Contraction.Logic.Focus.polarEquiv and Contraction.Logic.Focus.polar_iInter; at 1, in one set of symbols, (2), Contraction.AtOne.polarOn_closureOn, with the closure idempotent, Contraction.AtOne.closureOn_closureOn, and the polars and closures of Prog at 1 as those of this theory, Contraction.AtOne.image_polar, Contraction.AtOne.image_testPolar, Contraction.AtOne.image_closure and Contraction.AtOne.image_testClosure, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2
-- Lean: [`Contraction.Logic.Focus.subset_testPolar_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L111), [`Contraction.Logic.Focus.polar_anti`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L116), [`Contraction.Logic.Focus.subset_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L124), [`Contraction.Logic.Focus.polar_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L132), [`Contraction.Logic.Focus.isClosed_iff_exists`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L160), [`Contraction.Logic.Focus.closure_subset_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L180), [`Contraction.Logic.Focus.closedEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L235), [`Contraction.Logic.Focus.extent_iInf`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L268), [`Contraction.Logic.Focus.extent_iSup`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L273), [`Contraction.Logic.Focus.iSup_ofObjects`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L280), [`Contraction.Logic.Focus.extent_top`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L293), [`Contraction.Logic.Focus.extent_bot`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L296), [`Contraction.Logic.Focus.polar_iUnion`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L302), [`Contraction.Logic.Focus.polarEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L313), [`Contraction.Logic.Focus.polar_iInter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L334), [`Contraction.AtOne.polarOn_closureOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L210), [`Contraction.AtOne.closureOn_closureOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L223), [`Contraction.AtOne.image_polar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L318), [`Contraction.AtOne.image_testPolar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L337), [`Contraction.AtOne.image_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L356), [`Contraction.AtOne.image_testClosure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L363), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Lean: [`Contraction.Logic.Focus.subset_testPolar_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L111), [`Contraction.Logic.Focus.polar_anti`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L116), [`Contraction.Logic.Focus.subset_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L124), [`Contraction.Logic.Focus.polar_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L132), [`Contraction.Logic.Focus.isClosed_iff_exists`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L160), [`Contraction.Logic.Focus.closure_subset_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L180), [`Contraction.Logic.Focus.closedEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L235), [`Contraction.Logic.Focus.extent_iInf`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L268), [`Contraction.Logic.Focus.extent_iSup`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L273), [`Contraction.Logic.Focus.iSup_ofObjects`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L280), [`Contraction.Logic.Focus.extent_top`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L293), [`Contraction.Logic.Focus.extent_bot`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L296), [`Contraction.Logic.Focus.polar_iUnion`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L302), [`Contraction.Logic.Focus.polarEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L313), [`Contraction.Logic.Focus.polar_iInter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L334), [`Contraction.AtOne.polarOn_closureOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L210), [`Contraction.AtOne.closureOn_closureOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L223), [`Contraction.AtOne.image_polar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L318), [`Contraction.AtOne.image_testPolar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L337), [`Contraction.AtOne.image_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L356), [`Contraction.AtOne.image_testClosure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L363), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cited by: [Lemma 3.10](#log-018), [Proposition 3.11](#log-019), [Proposition 3.15](#log-023), [Proposition 3.18](#log-026), [Proposition 3.19](#log-027), [Theorem 4.2](#log-029), [Theorem 4.7](#log-034), [Theorem 4.11](#log-038), [Corollary 4.12](#log-039), [Proposition 5.2](#log-047), [Proposition 5.13](#log-170), [Proposition 5.14](#log-182), [Proposition 5.15](#log-179), [Proposition 5.16](#log-188), [Lemma 5.20](#log-232), [Proposition 5.23](#log-181), [Theorem 5.24](#log-184), [Theorem 5.67](#log-190), [Proposition 5.69](#log-192), [Theorem 5.70](#log-193), [Lemma 5.85](#log-237), [Remark 5.90](#log-242), [Lemma 7.3](#log-089), [Theorem 7.41](#log-331), [Theorem 8.53](#log-480), [Proposition 8.73](#log-130).
 - Fingerprint `f028c2c114a0f952`, proofs `d94a95ae1075f8ba`.
 
@@ -1129,7 +1129,7 @@ tests.
 - Label `lem:transfer`; [sections/s3-observation.tex:647–659](../sections/s3-observation.tex#L647); Section 3.4 (Polars and closure).
 - Proofs: [sections/app-proofs-observation.tex:261–273](../sections/app-proofs-observation.tex#L261).
 - Status: partly Lean: for a category with a focus in place of Prog, Contraction.Logic.Focus.orthogonal_comp_iff, (T) Contraction.Logic.Focus.mapsTo_testPolar_iff, (T') Contraction.Logic.Focus.mapsTo_testPolar_iff_closure and Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure, and the last sentence, Contraction.Logic.Focus.mapsTo_closure and Contraction.Logic.Focus.mapsTo_testClosure; at 1, in one set of symbols, for a series that executes part of the interface of its input, the first sentence, Contraction.AtOne.execution_transpose, and that f maps cl(U) into a closed V when it maps U into V, Contraction.AtOne.polarOn_transfer, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.Focus.orthogonal_comp_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L350), [`Contraction.Logic.Focus.mapsTo_testPolar_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L355), [`Contraction.Logic.Focus.mapsTo_testPolar_iff_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L361), [`Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L366), [`Contraction.Logic.Focus.mapsTo_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L371), [`Contraction.Logic.Focus.mapsTo_testClosure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L378), [`Contraction.AtOne.execution_transpose`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L235), [`Contraction.AtOne.polarOn_transfer`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L248), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Lean: [`Contraction.Logic.Focus.orthogonal_comp_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L350), [`Contraction.Logic.Focus.mapsTo_testPolar_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L355), [`Contraction.Logic.Focus.mapsTo_testPolar_iff_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L361), [`Contraction.Logic.Focus.mapsTo_testPolar_iff_testClosure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L366), [`Contraction.Logic.Focus.mapsTo_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L371), [`Contraction.Logic.Focus.mapsTo_testClosure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Polars.lean#L378), [`Contraction.AtOne.execution_transpose`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L235), [`Contraction.AtOne.polarOn_transfer`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L248), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 3.9](#log-017).
 - Cited by: [Proposition 3.18](#log-026), [Theorem 4.2](#log-029), [Theorem 4.3](#log-030), [Proposition 4.6](#log-033), [Theorem 4.11](#log-038), [Lemma 5.12](#log-055), [Proposition 5.15](#log-179), [Proposition 5.22](#log-172), [Proposition 5.23](#log-181), [Theorem 5.24](#log-184), [Lemma 5.54](#log-610), [Proposition 5.73](#log-200), [Lemma 5.122](#log-167), [Lemma 5.127](#log-153), [Remark 5.131](#log-150), [Proposition 5.132](#log-160), [Lemma 5.133](#log-161), [Proposition 5.137](#log-164), [Lemma 7.3](#log-089), [Theorem 7.15](#log-100), [Proposition 8.73](#log-130).
 - Fingerprint `b580c4711c6d4844`, proofs `538675f8f4e6b2c7`.
@@ -1155,7 +1155,7 @@ and if $X$ is closed and $Y \circ f \le X$, then $\cl(Y) \circ f \le X$.
 - Label `prop:lattice`; [sections/s3-observation.tex:699–715](../sections/s3-observation.tex#L699); Section 3.4 (Polars and closure).
 - Proofs: [sections/app-proofs-observation.tex:276–319](../sections/app-proofs-observation.tex#L276).
 - Status: partly Lean: for a braided monoidal category with a focus in place of Prog, (1) Contraction.Logic.Focus.polar_pointSums_closure_left and Contraction.Logic.Focus.polar_pointSums_closure_right; (2) up to the structure isomorphisms, Contraction.Logic.Focus.image_tensor_associator, Contraction.Logic.Focus.closure_pointSums_closure_left, Contraction.Logic.Focus.closure_pointSums_closure_right, Contraction.Logic.Focus.image_tensor_braiding and Contraction.Logic.Focus.image_tensor_rightUnitor; (3) for the tensor, Contraction.Logic.Focus.tensor_closure_iUnion_left, Contraction.Logic.Focus.tensor_closure_iUnion_right and Contraction.Logic.Focus.tensor_mono, and that the par is monotone, Contraction.Logic.Focus.par_mono; and (4) Contraction.Logic.Focus.polar_tensor and Contraction.Logic.Focus.polar_par; at 1, in one set of symbols, (1), stability, on disjoint interfaces, Contraction.AtOne.add_mem_closureOn, and the tensor and the par of Prog at 1 and their polars as those of this theory, Contraction.AtOne.image_tensor, Contraction.AtOne.image_par, Contraction.AtOne.image_polar_tensor and Contraction.AtOne.image_polar_par, with Prog at 1 as an instance, the braided monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: that the par preserves meets in (3), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.Focus.polar_pointSums_closure_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L212), [`Contraction.Logic.Focus.polar_pointSums_closure_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L206), [`Contraction.Logic.Focus.image_tensor_associator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L268), [`Contraction.Logic.Focus.closure_pointSums_closure_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L223), [`Contraction.Logic.Focus.closure_pointSums_closure_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L218), [`Contraction.Logic.Focus.image_tensor_braiding`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L283), [`Contraction.Logic.Focus.image_tensor_rightUnitor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L301), [`Contraction.Logic.Focus.tensor_closure_iUnion_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L243), [`Contraction.Logic.Focus.tensor_closure_iUnion_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L249), [`Contraction.Logic.Focus.tensor_mono`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L236), [`Contraction.Logic.Focus.par_mono`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L92), [`Contraction.Logic.Focus.polar_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L352), [`Contraction.Logic.Focus.polar_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L357), [`Contraction.AtOne.add_mem_closureOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L273), [`Contraction.AtOne.image_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L461), [`Contraction.AtOne.image_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L471), [`Contraction.AtOne.image_polar_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L482), [`Contraction.AtOne.image_polar_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L493), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
+- Lean: [`Contraction.Logic.Focus.polar_pointSums_closure_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L212), [`Contraction.Logic.Focus.polar_pointSums_closure_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L206), [`Contraction.Logic.Focus.image_tensor_associator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L268), [`Contraction.Logic.Focus.closure_pointSums_closure_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L223), [`Contraction.Logic.Focus.closure_pointSums_closure_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L218), [`Contraction.Logic.Focus.image_tensor_braiding`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L283), [`Contraction.Logic.Focus.image_tensor_rightUnitor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L301), [`Contraction.Logic.Focus.tensor_closure_iUnion_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L243), [`Contraction.Logic.Focus.tensor_closure_iUnion_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L249), [`Contraction.Logic.Focus.tensor_mono`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L236), [`Contraction.Logic.Focus.par_mono`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L92), [`Contraction.Logic.Focus.polar_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L352), [`Contraction.Logic.Focus.polar_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L357), [`Contraction.AtOne.add_mem_closureOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/InterfacePolars.lean#L273), [`Contraction.AtOne.image_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L461), [`Contraction.AtOne.image_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L471), [`Contraction.AtOne.image_polar_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L482), [`Contraction.AtOne.image_polar_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L493), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L186).
 - Cites: [Lemma 2.14](#log-013), [Lemma 3.9](#log-017).
 - Cited by: [Theorem 4.11](#log-038), [Proposition 4.13](#log-040), [Theorem 5.7](#log-052), [Lemma 5.12](#log-055), [Proposition 5.14](#log-182), [Proposition 5.16](#log-188), [Lemma 5.20](#log-232), [Theorem 5.24](#log-184), [Lemma 5.54](#log-610), [Theorem 5.67](#log-190), [Proposition 5.69](#log-192), [Theorem 5.70](#log-193), [Lemma 5.85](#log-237), [Remark 5.90](#log-242), [Corollary 5.121](#log-159), [Lemma 5.122](#log-167), [Proposition 5.126](#log-148), [Remark 5.131](#log-150), [Proposition 5.137](#log-164), [Lemma 7.3](#log-089), [Theorem 7.15](#log-100).
 - Fingerprint `b818eb1d406c593f`, proofs `96d13fd66a435353`.
@@ -1217,7 +1217,7 @@ scalar $s$.
 - Label `prop:fatal`; [sections/s3-observation.tex:800–817](../sections/s3-observation.tex#L800); Section 3.5 (Absorbed and fatal scalars).
 - Proofs: [sections/s3-observation.tex:831–844](../sections/s3-observation.tex#L831).
 - Status: partly Lean: (1) Contraction.Logic.MonoidFocus.absorbedSubmonoid and Contraction.Logic.MonoidFocus.add_mem_fatal, (2) Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal, (3) Contraction.Logic.MonoidFocus.zmod_two_counterexample and Contraction.Logic.MonoidFocus.nat_even_counterexample, (4) Contraction.Logic.MonoidFocus.tfae_of_absorbing, and (5) for the scalars of a category with a focus and a scalar that absorbs on both sides, in place of Prog and s_infinity, Contraction.Logic.Focus.tfae_of_absorbing, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1 in (5), Theorem thm:prog and Lemma interfaces:lem-scalars
-- Lean: [`Contraction.Logic.MonoidFocus.absorbedSubmonoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L95), [`Contraction.Logic.MonoidFocus.add_mem_fatal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L107), [`Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L120), [`Contraction.Logic.MonoidFocus.zmod_two_counterexample`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L125), [`Contraction.Logic.MonoidFocus.nat_even_counterexample`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L136), [`Contraction.Logic.MonoidFocus.tfae_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L161), [`Contraction.Logic.Focus.tfae_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L218), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Lean: [`Contraction.Logic.MonoidFocus.absorbedSubmonoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L95), [`Contraction.Logic.MonoidFocus.add_mem_fatal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L107), [`Contraction.Logic.MonoidFocus.satisfiesU0_of_mem_fatal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L120), [`Contraction.Logic.MonoidFocus.zmod_two_counterexample`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L125), [`Contraction.Logic.MonoidFocus.nat_even_counterexample`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L136), [`Contraction.Logic.MonoidFocus.tfae_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L161), [`Contraction.Logic.Focus.tfae_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L218), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 2.14](#log-013).
 - Cited by: [Proposition 3.15](#log-023), [Proposition 3.17](#log-025), [Proposition 3.18](#log-026), [Proposition 3.19](#log-027), [Theorem 4.2](#log-029).
 - Fingerprint `356d354b3bba7e4e`, proofs `202b2a2560749567`.
@@ -1248,7 +1248,7 @@ Let $(M, +, 0)$ be a commutative monoid and $\foc$ a predicate on $M$.
 - Label `observation:units`; [sections/s3-observation.tex:852–872](../sections/s3-observation.tex#L852); Section 3.5 (Absorbed and fatal scalars).
 - Proofs: [sections/app-proofs-observation.tex:325–353](../sections/app-proofs-observation.tex#L325).
 - Status: partly Lean: for a category with a focus in place of Prog, with commuting scalars where (1) and (2) use them and zero-sum-free scalars in (4), (1) Contraction.Logic.Focus.polar_singleton_id, Contraction.Logic.Focus.polar_accepted, Contraction.Logic.Focus.testPolar_absorbed, Contraction.Logic.Focus.testPolar_accepted_of_comm, Contraction.Logic.Focus.polar_absorbed_of_comm, Contraction.Logic.Focus.closure_singleton_id, Contraction.Logic.Focus.isClosed_accepted and Contraction.Logic.Focus.isClosed_absorbed, (2) Contraction.Logic.Focus.mapsTo_accepted_accepted_iff, Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff, Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff and Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff, (3) Contraction.Logic.Focus.id_mem_polar_sums_iff and Contraction.Logic.Focus.absorbed_eq_accepted_iff, and (4) Contraction.Logic.Focus.absorbed_of_closed_under_sums and Contraction.Logic.Focus.polar_sums_eq_empty, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
-- Lean: [`Contraction.Logic.Focus.polar_singleton_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L233), [`Contraction.Logic.Focus.polar_accepted`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L239), [`Contraction.Logic.Focus.testPolar_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L243), [`Contraction.Logic.Focus.testPolar_accepted_of_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L270), [`Contraction.Logic.Focus.polar_absorbed_of_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L280), [`Contraction.Logic.Focus.closure_singleton_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L290), [`Contraction.Logic.Focus.isClosed_accepted`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L250), [`Contraction.Logic.Focus.isClosed_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L294), [`Contraction.Logic.Focus.mapsTo_accepted_accepted_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L315), [`Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L321), [`Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L328), [`Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L338), [`Contraction.Logic.Focus.id_mem_polar_sums_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L348), [`Contraction.Logic.Focus.absorbed_eq_accepted_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L353), [`Contraction.Logic.Focus.absorbed_of_closed_under_sums`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L367), [`Contraction.Logic.Focus.polar_sums_eq_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L373), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Lean: [`Contraction.Logic.Focus.polar_singleton_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L233), [`Contraction.Logic.Focus.polar_accepted`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L239), [`Contraction.Logic.Focus.testPolar_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L243), [`Contraction.Logic.Focus.testPolar_accepted_of_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L270), [`Contraction.Logic.Focus.polar_absorbed_of_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L280), [`Contraction.Logic.Focus.closure_singleton_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L290), [`Contraction.Logic.Focus.isClosed_accepted`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L250), [`Contraction.Logic.Focus.isClosed_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L294), [`Contraction.Logic.Focus.mapsTo_accepted_accepted_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L315), [`Contraction.Logic.Focus.mapsTo_absorbed_absorbed_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L321), [`Contraction.Logic.Focus.mapsTo_absorbed_accepted_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L328), [`Contraction.Logic.Focus.mapsTo_accepted_absorbed_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L338), [`Contraction.Logic.Focus.id_mem_polar_sums_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L348), [`Contraction.Logic.Focus.absorbed_eq_accepted_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L353), [`Contraction.Logic.Focus.absorbed_of_closed_under_sums`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L367), [`Contraction.Logic.Focus.polar_sums_eq_empty`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean#L373), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 3.9](#log-017), [Definition 3.12](#log-020), [Proposition 3.14](#log-022), [Lemma 2.14](#log-013).
 - Cited by: [Proposition 3.19](#log-027), [Proposition 4.16](#log-043), [Proposition 4.17](#log-044), [Corollary 5.28](#log-056), [Proposition 5.139](#log-156), [Corollary 5.142](#log-151).
 - Fingerprint `ee5c70318a5f3896`, proofs `3ad51dcaf0822f25`.
@@ -1417,7 +1417,7 @@ predicate on the morphisms $R \to S$ that says that $f$ is a map.
 - Label `thm:adjoints`; [sections/s4-types.tex:92–122](../sections/s4-types.tex#L92); Section 4.1 (Slack types and their maps).
 - Proofs: [sections/s4-types.tex:170–216](../sections/s4-types.tex#L170).
 - Status: partly Lean: for a category with a focus in place of Prog, with the condition that false is closed, on the points or on the tests, in place of the rejection of s_infinity, (1) Contraction.Logic.SlackType.allTests_isInterval_iff, Contraction.Logic.SlackType.allPoints_isInterval_iff, Contraction.Logic.SlackType.isTight_allTests and Contraction.Logic.SlackType.isTight_allPoints, and, for a scalar that absorbs on both sides in place of s_infinity and an interface with a point and a test, Contraction.Logic.SlackType.allTests_isInterval_iff_of_absorbing and Contraction.Logic.SlackType.allPoints_isInterval_iff_of_absorbing, (2) Contraction.Logic.SlackType.isMap_allTests and Contraction.Logic.SlackType.isMap_allPoints, (3) Contraction.Logic.SlackType.allTestsAdjunction, Contraction.Logic.SlackType.allPointsAdjunction, Contraction.Logic.IntervalType.allTestsAdjunction, Contraction.Logic.IntervalType.allPointsAdjunction, Contraction.Logic.TightType.allTestsAdjunction, Contraction.Logic.TightType.allPointsAdjunction, Contraction.Logic.SlackType.forget_preservesLimits, Contraction.Logic.SlackType.forget_preservesColimits, Contraction.Logic.IntervalType.forget_preservesLimits, Contraction.Logic.IntervalType.forget_preservesColimits, Contraction.Logic.TightType.forget_preservesLimits and Contraction.Logic.TightType.forget_preservesColimits, and (4) Contraction.Logic.SlackType.isTight_closedAllTests, Contraction.Logic.SlackType.isTight_closedAllPoints, Contraction.Logic.SlackType.isMap_closedAllTests, Contraction.Logic.SlackType.isMap_closedAllPoints, Contraction.Logic.IntervalType.closedAllTestsAdjunction, Contraction.Logic.IntervalType.closedAllPointsAdjunction, Contraction.Logic.TightType.closedAllTestsAdjunction, Contraction.Logic.TightType.closedAllPointsAdjunction, Contraction.Logic.SlackType.closedAllTests_eq_allTests_iff and Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff; for Prog over any model of the rules, with a scalar that absorbs every scalar in place of s_infinity, (1) Contraction.Logic.Prog.isInterval_allTests_iff and Contraction.Logic.Prog.isInterval_allPoints_iff, and (3) Contraction.Logic.Prog.intervalAllTestsAdjunction, Contraction.Logic.Prog.intervalAllPointsAdjunction, Contraction.Logic.Prog.tightAllTestsAdjunction and Contraction.Logic.Prog.tightAllPointsAdjunction, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
-- Lean: [`Contraction.Logic.SlackType.allTests_isInterval_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L220), [`Contraction.Logic.SlackType.allPoints_isInterval_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L226), [`Contraction.Logic.SlackType.isTight_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L231), [`Contraction.Logic.SlackType.isTight_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L236), [`Contraction.Logic.SlackType.allTests_isInterval_iff_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L250), [`Contraction.Logic.SlackType.allPoints_isInterval_iff_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L263), [`Contraction.Logic.SlackType.isMap_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L274), [`Contraction.Logic.SlackType.isMap_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L279), [`Contraction.Logic.SlackType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L300), [`Contraction.Logic.SlackType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L313), [`Contraction.Logic.IntervalType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L512), [`Contraction.Logic.IntervalType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L517), [`Contraction.Logic.TightType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L553), [`Contraction.Logic.TightType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L558), [`Contraction.Logic.SlackType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L340), [`Contraction.Logic.SlackType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L344), [`Contraction.Logic.IntervalType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L535), [`Contraction.Logic.IntervalType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L540), [`Contraction.Logic.TightType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L573), [`Contraction.Logic.TightType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L578), [`Contraction.Logic.SlackType.isTight_closedAllTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L403), [`Contraction.Logic.SlackType.isTight_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L408), [`Contraction.Logic.SlackType.isMap_closedAllTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L415), [`Contraction.Logic.SlackType.isMap_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L421), [`Contraction.Logic.IntervalType.closedAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L521), [`Contraction.Logic.IntervalType.closedAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L526), [`Contraction.Logic.TightType.closedAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L562), [`Contraction.Logic.TightType.closedAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L566), [`Contraction.Logic.SlackType.closedAllTests_eq_allTests_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L489), [`Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L496), [`Contraction.Logic.Prog.isInterval_allTests_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L139), [`Contraction.Logic.Prog.isInterval_allPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L145), [`Contraction.Logic.Prog.intervalAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L182), [`Contraction.Logic.Prog.intervalAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L188), [`Contraction.Logic.Prog.tightAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L194), [`Contraction.Logic.Prog.tightAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L200), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Lean: [`Contraction.Logic.SlackType.allTests_isInterval_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L220), [`Contraction.Logic.SlackType.allPoints_isInterval_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L226), [`Contraction.Logic.SlackType.isTight_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L231), [`Contraction.Logic.SlackType.isTight_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L236), [`Contraction.Logic.SlackType.allTests_isInterval_iff_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L250), [`Contraction.Logic.SlackType.allPoints_isInterval_iff_of_absorbing`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L263), [`Contraction.Logic.SlackType.isMap_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L274), [`Contraction.Logic.SlackType.isMap_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L279), [`Contraction.Logic.SlackType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L300), [`Contraction.Logic.SlackType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L313), [`Contraction.Logic.IntervalType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L512), [`Contraction.Logic.IntervalType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L517), [`Contraction.Logic.TightType.allTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L553), [`Contraction.Logic.TightType.allPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L558), [`Contraction.Logic.SlackType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L340), [`Contraction.Logic.SlackType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L344), [`Contraction.Logic.IntervalType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L535), [`Contraction.Logic.IntervalType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L540), [`Contraction.Logic.TightType.forget_preservesLimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L573), [`Contraction.Logic.TightType.forget_preservesColimits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L578), [`Contraction.Logic.SlackType.isTight_closedAllTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L403), [`Contraction.Logic.SlackType.isTight_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L408), [`Contraction.Logic.SlackType.isMap_closedAllTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L415), [`Contraction.Logic.SlackType.isMap_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L421), [`Contraction.Logic.IntervalType.closedAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L521), [`Contraction.Logic.IntervalType.closedAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L526), [`Contraction.Logic.TightType.closedAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L562), [`Contraction.Logic.TightType.closedAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L566), [`Contraction.Logic.SlackType.closedAllTests_eq_allTests_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L489), [`Contraction.Logic.SlackType.closedAllPoints_eq_allPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean#L496), [`Contraction.Logic.Prog.isInterval_allTests_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L139), [`Contraction.Logic.Prog.isInterval_allPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L145), [`Contraction.Logic.Prog.intervalAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L182), [`Contraction.Logic.Prog.intervalAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L188), [`Contraction.Logic.Prog.tightAllTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L194), [`Contraction.Logic.Prog.tightAllPointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L200), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Proposition 3.14](#log-022), [Lemma 3.9](#log-017), [Proposition 3.19](#log-027), [Theorem 4.3](#log-030), [Lemma 3.10](#log-018).
 - Cites sections: `sec:interfaces`.
 - Cited by: [Corollary 4.12](#log-039), [Proposition 5.9](#log-053), [Corollary 5.28](#log-056), [Lemma 7.3](#log-089), [Proposition 7.4](#log-090), [Proposition 7.22](#log-103), [Remark 8.12](#log-131), [Lemma 8.16](#log-456).
@@ -1462,7 +1462,7 @@ Fix a focus $\foc$ and an interface $R$.
 - Label `thm:intervals`; [sections/s4-types.tex:237–255](../sections/s4-types.tex#L237); Section 4.2 (Interval types).
 - Proofs: [sections/s4-types.tex:287–300](../sections/s4-types.tex#L287).
 - Status: Lean: for the paper's own Prog, the monoidal category Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its scalars, with the dual type on R*, Contraction.AtOne.InterfaceProg.dualType, collected in Contraction.AtOne.InterfaceProg.intervalRepresentation, with (3) by Contraction.AtOne.InterfaceProg.polar_image_testPoint, Contraction.AtOne.InterfaceProg.testPolar_image_pointTest and Contraction.AtOne.InterfaceProg.dualType_ival, at main 9b38ea4a, and (1), (2) and (4) by the theorems for a category with a focus in place of Prog, which also give (3) with the dual type over the opposite category, (1) Contraction.Logic.SlackType.isInterval_ival, Contraction.Logic.SlackType.testPolar_tests_ival, Contraction.Logic.SlackType.IsInterval.ival_eq and Contraction.Logic.IntervalType.equivPairs, (2) Contraction.Logic.SlackType.isMap_ival_iff, (3) Contraction.Logic.SlackType.dual_ival, and (4) Contraction.Logic.SlackType.isTight_ival_self, Contraction.Logic.SlackType.IsTight.ival_eq, Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests and Contraction.Logic.SlackType.isMap_iff_of_isTight, at main 01d262a2, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.monoidalCategory, at main a5799d73; also, for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4) Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of symbols, the tight type of the points and tests of (4), Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2
-- Lean: [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.dualType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L159), [`Contraction.AtOne.InterfaceProg.intervalRepresentation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L320), [`Contraction.AtOne.InterfaceProg.polar_image_testPoint`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L247), [`Contraction.AtOne.InterfaceProg.testPolar_image_pointTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L259), [`Contraction.AtOne.InterfaceProg.dualType_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L302), [`Contraction.Logic.SlackType.isInterval_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L77), [`Contraction.Logic.SlackType.testPolar_tests_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L81), [`Contraction.Logic.SlackType.IsInterval.ival_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L104), [`Contraction.Logic.IntervalType.equivPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L179), [`Contraction.Logic.SlackType.isMap_ival_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L111), [`Contraction.Logic.SlackType.dual_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L164), [`Contraction.Logic.SlackType.isTight_ival_self`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L129), [`Contraction.Logic.SlackType.IsTight.ival_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L134), [`Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L150), [`Contraction.Logic.SlackType.isMap_iff_of_isTight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L164), [`Contraction.AtOne.InterfaceProg.monoidalCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L511), [`Contraction.Logic.Prog.intervalTypeEquivPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L208), [`Contraction.Logic.Prog.intervalTypeEquivConcepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L215), [`Contraction.Logic.Prog.tightTypeEquivConcepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L221), [`Contraction.AtOne.tightTypeOf`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L289), [`Contraction.AtOne.image_tightTypeOf_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L395), [`Contraction.AtOne.image_tightTypeOf_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L402), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Lean: [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.dualType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L159), [`Contraction.AtOne.InterfaceProg.intervalRepresentation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L320), [`Contraction.AtOne.InterfaceProg.polar_image_testPoint`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L247), [`Contraction.AtOne.InterfaceProg.testPolar_image_pointTest`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L259), [`Contraction.AtOne.InterfaceProg.dualType_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L302), [`Contraction.Logic.SlackType.isInterval_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L77), [`Contraction.Logic.SlackType.testPolar_tests_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L81), [`Contraction.Logic.SlackType.IsInterval.ival_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L104), [`Contraction.Logic.IntervalType.equivPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L179), [`Contraction.Logic.SlackType.isMap_ival_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L111), [`Contraction.Logic.SlackType.dual_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L164), [`Contraction.Logic.SlackType.isTight_ival_self`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L129), [`Contraction.Logic.SlackType.IsTight.ival_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L134), [`Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L150), [`Contraction.Logic.SlackType.isMap_iff_of_isTight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L164), [`Contraction.AtOne.InterfaceProg.monoidalCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L511), [`Contraction.Logic.Prog.intervalTypeEquivPairs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L208), [`Contraction.Logic.Prog.intervalTypeEquivConcepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L215), [`Contraction.Logic.Prog.tightTypeEquivConcepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L221), [`Contraction.AtOne.tightTypeOf`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L289), [`Contraction.AtOne.image_tightTypeOf_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L395), [`Contraction.AtOne.image_tightTypeOf_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean#L402), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 3.10](#log-018).
 - Cited by: [Theorem 4.2](#log-029), [Proposition 4.5](#log-032), [Theorem 4.8](#log-035), [Theorem 4.11](#log-038), [Corollary 4.12](#log-039), [Proposition 4.13](#log-040), [Proposition 4.16](#log-043), [Theorem 5.10](#log-054), [Lemma 5.12](#log-055), [Proposition 5.22](#log-172), [Corollary 5.28](#log-056), [Proposition 5.126](#log-148), [Remark 5.131](#log-150), [Proposition 5.132](#log-160), [Lemma 5.133](#log-161), [Lemma 7.3](#log-089), [Proposition 7.4](#log-090), [Proposition 7.40](#log-223), [Theorem 7.41](#log-331), [Theorem 7.42](#log-332), [Remark 7.43](#log-335), [Theorem 7.44](#log-333).
 - Fingerprint `4f8582e8d15a3e00`, proofs `e57b9e88ad4c6d3f`.
@@ -1514,7 +1514,7 @@ $I$ (Proposition~\ref{prop:closed-scalars}(1)), and $\false \ne \true$.
 - Label `prop:arrows`; [sections/s4-types.tex:349–356](../sections/s4-types.tex#L349); Section 4.2 (Interval types).
 - Proofs: [sections/s4-types.tex:366–374](../sections/s4-types.tex#L366).
 - Status: partly Lean: for a category with a focus in place of Prog, Contraction.Logic.IntervalType.toIdentitySeriesFullyFaithful and Contraction.Logic.IntervalType.toIdentitySeries_obj_bijective, with Contraction.Logic.IntervalType.toArrow and Contraction.Logic.IntervalType.toArrowFullyFaithful, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.IntervalType.toIdentitySeriesFullyFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L444), [`Contraction.Logic.IntervalType.toIdentitySeries_obj_bijective`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L454), [`Contraction.Logic.IntervalType.toArrow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L359), [`Contraction.Logic.IntervalType.toArrowFullyFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L422), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Lean: [`Contraction.Logic.IntervalType.toIdentitySeriesFullyFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L444), [`Contraction.Logic.IntervalType.toIdentitySeries_obj_bijective`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L454), [`Contraction.Logic.IntervalType.toArrow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L359), [`Contraction.Logic.IntervalType.toArrowFullyFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L422), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Theorem 4.3](#log-030).
 - Cited by: [Theorem 4.8](#log-035).
 - Fingerprint `51c07d44e0a32bde`, proofs `9b0a4c4eb0b0fbf5`.
@@ -1535,7 +1535,7 @@ isomorphism of categories
 - Label `prop:closing`; [sections/s4-types.tex:398–412](../sections/s4-types.tex#L398); Section 4.3 (Universal approximations).
 - Proofs: [sections/s4-types.tex:430–441](../sections/s4-types.tex#L430).
 - Status: partly Lean: for a category with a focus in place of Prog, (1) Contraction.Logic.SlackType.closePoints, Contraction.Logic.SlackType.closePointsAdjunction, Contraction.Logic.SlackType.closePointsAdjunction_unit_app and Contraction.Logic.SlackType.isMap_closePointsObj_iff, (2) Contraction.Logic.SlackType.closeTests, Contraction.Logic.SlackType.closeTestsAdjunction, Contraction.Logic.SlackType.closeTestsAdjunction_counit_app and Contraction.Logic.SlackType.isMap_closeTestsObj_iff, and (3) Contraction.Logic.SlackType.isMap_id_closePointsObj_closeTestsObj_iff, Contraction.Logic.SlackType.isMap_closePointsObj_closeTestsObj_id_iff, Contraction.Logic.SlackType.closePointsIntervalAdjunction and Contraction.Logic.SlackType.closeTestsIntervalAdjunction, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.SlackType.closePoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L103), [`Contraction.Logic.SlackType.closePointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L118), [`Contraction.Logic.SlackType.closePointsAdjunction_unit_app`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L144), [`Contraction.Logic.SlackType.isMap_closePointsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L87), [`Contraction.Logic.SlackType.closeTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L111), [`Contraction.Logic.SlackType.closeTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L132), [`Contraction.Logic.SlackType.closeTestsAdjunction_counit_app`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L148), [`Contraction.Logic.SlackType.isMap_closeTestsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L94), [`Contraction.Logic.SlackType.isMap_id_closePointsObj_closeTestsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L210), [`Contraction.Logic.SlackType.isMap_closePointsObj_closeTestsObj_id_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L226), [`Contraction.Logic.SlackType.closePointsIntervalAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L170), [`Contraction.Logic.SlackType.closeTestsIntervalAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L186), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Lean: [`Contraction.Logic.SlackType.closePoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L103), [`Contraction.Logic.SlackType.closePointsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L118), [`Contraction.Logic.SlackType.closePointsAdjunction_unit_app`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L144), [`Contraction.Logic.SlackType.isMap_closePointsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L87), [`Contraction.Logic.SlackType.closeTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L111), [`Contraction.Logic.SlackType.closeTestsAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L132), [`Contraction.Logic.SlackType.closeTestsAdjunction_counit_app`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L148), [`Contraction.Logic.SlackType.isMap_closeTestsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L94), [`Contraction.Logic.SlackType.isMap_id_closePointsObj_closeTestsObj_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L210), [`Contraction.Logic.SlackType.isMap_closePointsObj_closeTestsObj_id_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L226), [`Contraction.Logic.SlackType.closePointsIntervalAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L170), [`Contraction.Logic.SlackType.closeTestsIntervalAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Closing.lean#L186), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Lemma 3.10](#log-018).
 - Cited by: [Lemma 7.3](#log-089).
 - Fingerprint `9c95ff4519c985e0`, proofs `7d127ce7ae9093fa`.
@@ -1607,7 +1607,7 @@ points and on the tests of every interface
 - Label `thm:ends`; [sections/s4-types.tex:537–541](../sections/s4-types.tex#L537); Section 4.3 (Universal approximations).
 - Proofs: [sections/s4-types.tex:554–572](../sections/s4-types.tex#L554).
 - Status: partly Lean: for a category with a focus in place of Prog, with the dual type over the opposite category, Contraction.Logic.IntervalType.low, Contraction.Logic.IntervalType.up, Contraction.Logic.IntervalType.upAdjunction and Contraction.Logic.IntervalType.lowAdjunction, with identities as units and counits, and the duals, Contraction.Logic.SlackType.low_dual and Contraction.Logic.SlackType.up_dual, with Prog at 1 as an instance, the category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand: reading this category as Prog at 1, with the dual type on R*, Theorem thm:prog
-- Lean: [`Contraction.Logic.IntervalType.low`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L275), [`Contraction.Logic.IntervalType.up`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L281), [`Contraction.Logic.IntervalType.upAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L309), [`Contraction.Logic.IntervalType.lowAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L295), [`Contraction.Logic.SlackType.low_dual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L174), [`Contraction.Logic.SlackType.up_dual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L183), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
+- Lean: [`Contraction.Logic.IntervalType.low`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L275), [`Contraction.Logic.IntervalType.up`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L281), [`Contraction.Logic.IntervalType.upAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L309), [`Contraction.Logic.IntervalType.lowAdjunction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean#L295), [`Contraction.Logic.SlackType.low_dual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L174), [`Contraction.Logic.SlackType.up_dual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Duals.lean#L183), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728).
 - Cites: [Proposition 4.5](#log-032), [Theorem 4.3](#log-030).
 - Fingerprint `8d144874f6da1293`, proofs `3d0b8c59341c052f`.
 
@@ -1655,7 +1655,7 @@ Here $A \tp B$ is an \intv\ type, as the tests of $A \ctp B$ are closed
 - Label `prop:slack-maps`; [sections/s4-types.tex:627–653](../sections/s4-types.tex#L627); Section 4.4 (Tensor and par).
 - Proofs: [sections/s4-types.tex:706–722](../sections/s4-types.tex#L706), [sections/app-proofs-types.tex:121–152](../sections/app-proofs-types.tex#L121), [sections/app-proofs-types.tex:154–216](../sections/app-proofs-types.tex#L154).
 - Status: partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as the internal hom Contraction.Logic.SlackType.linearHom, (1) Contraction.Logic.SlackType.tensor and Contraction.Logic.SlackType.mem_linearHom_points, (2) currying the other factor, Contraction.Logic.SlackType.isMap_tensor_iff and Contraction.Logic.SlackType.isMap_curry_iff, (3) up to the right unitor, Contraction.Logic.SlackType.tensorUnitIso, and in (4) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.tensor and Contraction.Logic.SlackType.IsMap.par, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and with the paper's own Prog as an instance, the monoidal closed category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalClosed, at main a5799d73; and, for a symmetric monoidal closed category whose unit is dualising, the rest of (4), with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous: the symmetric monoidal closed structure with the slack tensor and unit and the structure maps of Prog, Contraction.Logic.SlackType.monoidalCategory, Contraction.Logic.SlackType.symmetricCategory and Contraction.Logic.SlackType.monoidalClosed, kept by the forgetful functor, the unit (I, q, (=0)) of the slack par as the dualising object, and the internal hom to it, the dual of A, with the points and tests of A*, collected in Contraction.Logic.SlackType.starAutonomy, with the paper's own Prog as an instance, whose unit is dualising, Contraction.AtOne.InterfaceProg.isDualising_unit and Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the paper's, an involution with natural bijections between the maps A tensor B to C* and the maps A to (B tensor C)*, Contraction.Logic.InvolutiveDuality and Contraction.Logic.involutiveDuality; and for the paper's own Prog, the dual A* = (R*, X, U) on R*, Contraction.AtOne.InterfaceProg.dualType, with the unitor from the internal hom from R to I, which is R* tensor I, to R*, Contraction.AtOne.InterfaceProg.ihomUnitIso, as an isomorphism of slack types from the internal hom from A to the unit of the slack par to A*, Contraction.AtOne.InterfaceProg.linearHomDualIso, a map f : A -> B acting on the duals as f : B* -> A*, the same series, Contraction.AtOne.InterfaceProg.transpose, Contraction.AtOne.InterfaceProg.toSym_transpose, Contraction.AtOne.InterfaceProg.pre_app_unit and Contraction.AtOne.InterfaceProg.dualTypeFunctor_map_hom, A** = A, Contraction.AtOne.InterfaceProg.dualTypeInvolution, and the paper's formulation with this involution, Contraction.AtOne.InterfaceProg.slackInvolutiveDuality, by Contraction.Logic.InvolutiveDuality.ofIso, collected in Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; by hand: the par as (A* tensor B*)* and its unit as (1s)*, which Lean defines without duals and reads, for A* and B, as the internal hom, (1) and (2) on the same series, (2) in the paper's factor, (3) as an equality, and the last sentence of (4) as an equality, R* tensor I being R* in Prog, where Lean has the unitor
-- Lean: [`Contraction.Logic.SlackType.linearHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L112), [`Contraction.Logic.SlackType.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L379), [`Contraction.Logic.SlackType.mem_linearHom_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L128), [`Contraction.Logic.SlackType.isMap_tensor_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L140), [`Contraction.Logic.SlackType.isMap_curry_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L159), [`Contraction.Logic.SlackType.tensorUnitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L453), [`Contraction.Logic.SlackType.IsMap.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L416), [`Contraction.Logic.SlackType.IsMap.par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L128), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L188), [`Contraction.Logic.Prog.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L262), [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L560), [`Contraction.Logic.StarAutonomous`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L74), [`Contraction.Logic.SlackType.monoidalCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L325), [`Contraction.Logic.SlackType.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L373), [`Contraction.Logic.SlackType.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L429), [`Contraction.Logic.SlackType.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L601), [`Contraction.AtOne.InterfaceProg.isDualising_unit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L33), [`Contraction.AtOne.InterfaceProg.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L58), [`Contraction.Logic.InvolutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L135), [`Contraction.Logic.involutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L257), [`Contraction.AtOne.InterfaceProg.dualType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L159), [`Contraction.AtOne.InterfaceProg.ihomUnitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L70), [`Contraction.AtOne.InterfaceProg.linearHomDualIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L208), [`Contraction.AtOne.InterfaceProg.transpose`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean#L495), [`Contraction.AtOne.InterfaceProg.toSym_transpose`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean#L503), [`Contraction.AtOne.InterfaceProg.pre_app_unit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L137), [`Contraction.AtOne.InterfaceProg.dualTypeFunctor_map_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L423), [`Contraction.AtOne.InterfaceProg.dualTypeInvolution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L434), [`Contraction.AtOne.InterfaceProg.slackInvolutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L451), [`Contraction.Logic.InvolutiveDuality.ofIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L162), [`Contraction.AtOne.InterfaceProg.dualType_comparison`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L573).
+- Lean: [`Contraction.Logic.SlackType.linearHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L112), [`Contraction.Logic.SlackType.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L379), [`Contraction.Logic.SlackType.mem_linearHom_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L128), [`Contraction.Logic.SlackType.isMap_tensor_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L140), [`Contraction.Logic.SlackType.isMap_curry_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L159), [`Contraction.Logic.SlackType.tensorUnitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L453), [`Contraction.Logic.SlackType.IsMap.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L416), [`Contraction.Logic.SlackType.IsMap.par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L128), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L193), [`Contraction.Logic.Prog.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L262), [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L560), [`Contraction.Logic.StarAutonomous`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L74), [`Contraction.Logic.SlackType.monoidalCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L325), [`Contraction.Logic.SlackType.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L373), [`Contraction.Logic.SlackType.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L429), [`Contraction.Logic.SlackType.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L601), [`Contraction.AtOne.InterfaceProg.isDualising_unit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L33), [`Contraction.AtOne.InterfaceProg.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L58), [`Contraction.Logic.InvolutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L135), [`Contraction.Logic.involutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L257), [`Contraction.AtOne.InterfaceProg.dualType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L159), [`Contraction.AtOne.InterfaceProg.ihomUnitIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L70), [`Contraction.AtOne.InterfaceProg.linearHomDualIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L208), [`Contraction.AtOne.InterfaceProg.transpose`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean#L495), [`Contraction.AtOne.InterfaceProg.toSym_transpose`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/InterfaceDuals.lean#L503), [`Contraction.AtOne.InterfaceProg.pre_app_unit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L137), [`Contraction.AtOne.InterfaceProg.dualTypeFunctor_map_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L423), [`Contraction.AtOne.InterfaceProg.dualTypeInvolution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L434), [`Contraction.AtOne.InterfaceProg.slackInvolutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L451), [`Contraction.Logic.InvolutiveDuality.ofIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L162), [`Contraction.AtOne.InterfaceProg.dualType_comparison`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L573).
 - Cites: [Lemma 2.6](#log-006).
 - Cites sections: `app:currying`, `app:slack-star`, `sec:slack`.
 - Cited by: [Corollary 4.12](#log-039), [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Proposition 5.9](#log-053), [Lemma 7.3](#log-089), [Theorem 7.37](#log-111), [Proposition 7.39](#log-204), [Theorem 7.46](#log-112), [Proposition 7.48](#log-114), [Proposition 7.63](#log-207), [Theorem 7.64](#log-229), [Lemma 7.65](#log-290), [Theorem 7.66](#log-291), [Theorem 7.68](#log-293).
@@ -1696,7 +1696,7 @@ types.
 - Label `thm:interval-formulas`; [sections/s4-types.tex:734–761](../sections/s4-types.tex#L734); Section 4.4 (Tensor and par).
 - Proofs: [sections/app-proofs-types.tex:218–296](../sections/app-proofs-types.tex#L218).
 - Status: partly Lean: for a monoidal closed category with a focus in place of Prog, with the par defined without duals and the par of A* and B read as an internal hom, (1) Contraction.Logic.SlackType.tensorTests_eq, Contraction.Logic.SlackType.isTestClosed_tensorTests, Contraction.Logic.SlackType.intervalTensor_eq_ival, Contraction.Logic.SlackType.intervalPar_eq_ival, Contraction.Logic.SlackType.intervalUnit_eq_ival and Contraction.Logic.SlackType.parUnit_eq_ival, (2) Contraction.Logic.SlackType.setOf_isMap_eq, Contraction.Logic.SlackType.linearHom_points_eq and Contraction.Logic.SlackType.isInterval_intervalHom, and in (3) the tensor and the par of maps, Contraction.Logic.SlackType.IsMap.intervalTensor and Contraction.Logic.SlackType.IsMap.intervalPar, of tight types, Contraction.Logic.SlackType.isTight_intervalTensor and Contraction.Logic.SlackType.isTight_intervalPar, currying, Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor, and its last sentence, Contraction.Logic.SlackType.isMap_intervalUnit_iff; for Prog over any model of the rules, (1) Contraction.Logic.Prog.intervalTensor_eq_ival and Contraction.Logic.Prog.intervalPar_eq_ival, (2) Contraction.Logic.Prog.setOf_isMap_eq, and currying, with the monoidal closed structure of the left duals, Contraction.Logic.Prog.monoidalClosed and Contraction.Logic.Prog.isMap_curry_iff_intervalTensor, with Prog at 1 as an instance, the monoidal closed category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.rigidCategory and Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and the theorems of the first list with the paper's own Prog as an instance, the monoidal closed category Contraction.AtOne.InterfaceProg of Theorem thm:prog, Contraction.AtOne.InterfaceProg.monoidalClosed, at main a5799d73; and, for a symmetric monoidal closed category whose unit is dualising, the rest of (3), with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous, for interval and tight types at once: the symmetric monoidal closed structures with the interval tensor, its unit, the internal hom clt(A -o B) and the structure maps of Prog, Contraction.Logic.SlackType.IntervalMonoidal.monoidalCategory, Contraction.Logic.SlackType.IntervalMonoidal.symmetricCategory and Contraction.Logic.SlackType.IntervalMonoidal.monoidalClosed, with tight types closed under the internal hom, Contraction.Logic.SlackType.isTight_intervalHom, kept by the forgetful functors and by iota, Contraction.Logic.SlackType.IntervalMonoidal.inclusionMonoidal, the unit (I, q, pol(q)) of the par as the dualising object, and the internal hom to it, the dual of A, with the points and tests of A*, collected in Contraction.Logic.SlackType.intervalStarAutonomy, with the paper's own Prog as an instance, whose unit is dualising, Contraction.AtOne.InterfaceProg.isDualising_unit and Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the paper's, Contraction.Logic.involutiveDuality; and for the paper's own Prog, the dual A* = (R*, X, U) on R* of an interval or a tight type, Contraction.AtOne.InterfaceProg.dualIntervalType and Contraction.AtOne.InterfaceProg.dualTightType, kept by iota and the forgetful functors, with the unitor from R* tensor I to R* as an isomorphism of interval types from the internal hom clt(A -o bot) to A*, Contraction.AtOne.InterfaceProg.intervalHomDualIso, a map acting on the duals as the same series, Contraction.AtOne.InterfaceProg.dualIntervalTypeFunctor_map_hom and Contraction.AtOne.InterfaceProg.dualTightTypeFunctor_map_hom, A** = A, Contraction.AtOne.InterfaceProg.dualIntervalTypeInvolution and Contraction.AtOne.InterfaceProg.dualTightTypeInvolution, and the paper's formulation with this involution, Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality and Contraction.AtOne.InterfaceProg.tightInvolutiveDuality, collected in Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; by hand: the par as (A* tensor B*)* and its unit as 1*, which Lean defines without duals and reads, for A* and B, as an internal hom
-- Lean: [`Contraction.Logic.SlackType.tensorTests_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L488), [`Contraction.Logic.SlackType.isTestClosed_tensorTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L498), [`Contraction.Logic.SlackType.intervalTensor_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L511), [`Contraction.Logic.SlackType.intervalPar_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L191), [`Contraction.Logic.SlackType.intervalUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L524), [`Contraction.Logic.SlackType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.SlackType.setOf_isMap_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L189), [`Contraction.Logic.SlackType.linearHom_points_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L216), [`Contraction.Logic.SlackType.isInterval_intervalHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L229), [`Contraction.Logic.SlackType.IsMap.intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L434), [`Contraction.Logic.SlackType.IsMap.intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L145), [`Contraction.Logic.SlackType.isTight_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L631), [`Contraction.Logic.SlackType.isTight_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L217), [`Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L239), [`Contraction.Logic.SlackType.isMap_intervalUnit_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L537), [`Contraction.Logic.Prog.intervalTensor_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L230), [`Contraction.Logic.Prog.intervalPar_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L241), [`Contraction.Logic.Prog.setOf_isMap_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L270), [`Contraction.Logic.Prog.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L262), [`Contraction.Logic.Prog.isMap_curry_iff_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L279), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L188), [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L560), [`Contraction.Logic.StarAutonomous`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L74), [`Contraction.Logic.SlackType.IntervalMonoidal.monoidalCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L333), [`Contraction.Logic.SlackType.IntervalMonoidal.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L375), [`Contraction.Logic.SlackType.IntervalMonoidal.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L409), [`Contraction.Logic.SlackType.isTight_intervalHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L228), [`Contraction.Logic.SlackType.IntervalMonoidal.inclusionMonoidal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L597), [`Contraction.Logic.SlackType.intervalStarAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L626), [`Contraction.AtOne.InterfaceProg.isDualising_unit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L33), [`Contraction.AtOne.InterfaceProg.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L58), [`Contraction.Logic.involutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L257), [`Contraction.AtOne.InterfaceProg.dualIntervalType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L456), [`Contraction.AtOne.InterfaceProg.dualTightType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L509), [`Contraction.AtOne.InterfaceProg.intervalHomDualIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L226), [`Contraction.AtOne.InterfaceProg.dualIntervalTypeFunctor_map_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L476), [`Contraction.AtOne.InterfaceProg.dualTightTypeFunctor_map_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L529), [`Contraction.AtOne.InterfaceProg.dualIntervalTypeInvolution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L488), [`Contraction.AtOne.InterfaceProg.dualTightTypeInvolution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L540), [`Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L504), [`Contraction.AtOne.InterfaceProg.tightInvolutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L556), [`Contraction.AtOne.InterfaceProg.dualType_comparison`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L573).
+- Lean: [`Contraction.Logic.SlackType.tensorTests_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L488), [`Contraction.Logic.SlackType.isTestClosed_tensorTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L498), [`Contraction.Logic.SlackType.intervalTensor_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L511), [`Contraction.Logic.SlackType.intervalPar_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L191), [`Contraction.Logic.SlackType.intervalUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L524), [`Contraction.Logic.SlackType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.SlackType.setOf_isMap_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L189), [`Contraction.Logic.SlackType.linearHom_points_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L216), [`Contraction.Logic.SlackType.isInterval_intervalHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L229), [`Contraction.Logic.SlackType.IsMap.intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L434), [`Contraction.Logic.SlackType.IsMap.intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L145), [`Contraction.Logic.SlackType.isTight_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L631), [`Contraction.Logic.SlackType.isTight_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L217), [`Contraction.Logic.SlackType.isMap_curry_iff_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Currying.lean#L239), [`Contraction.Logic.SlackType.isMap_intervalUnit_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L537), [`Contraction.Logic.Prog.intervalTensor_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L230), [`Contraction.Logic.Prog.intervalPar_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L241), [`Contraction.Logic.Prog.setOf_isMap_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L270), [`Contraction.Logic.Prog.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L262), [`Contraction.Logic.Prog.isMap_curry_iff_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L279), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L193), [`Contraction.AtOne.InterfaceProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L216), [`Contraction.AtOne.InterfaceProg.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Interfaces.lean#L560), [`Contraction.Logic.StarAutonomous`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L74), [`Contraction.Logic.SlackType.IntervalMonoidal.monoidalCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L333), [`Contraction.Logic.SlackType.IntervalMonoidal.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L375), [`Contraction.Logic.SlackType.IntervalMonoidal.monoidalClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L409), [`Contraction.Logic.SlackType.isTight_intervalHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L228), [`Contraction.Logic.SlackType.IntervalMonoidal.inclusionMonoidal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L597), [`Contraction.Logic.SlackType.intervalStarAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L626), [`Contraction.AtOne.InterfaceProg.isDualising_unit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L33), [`Contraction.AtOne.InterfaceProg.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L58), [`Contraction.Logic.involutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/StarAutonomous.lean#L257), [`Contraction.AtOne.InterfaceProg.dualIntervalType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L456), [`Contraction.AtOne.InterfaceProg.dualTightType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L509), [`Contraction.AtOne.InterfaceProg.intervalHomDualIso`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L226), [`Contraction.AtOne.InterfaceProg.dualIntervalTypeFunctor_map_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L476), [`Contraction.AtOne.InterfaceProg.dualTightTypeFunctor_map_hom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L529), [`Contraction.AtOne.InterfaceProg.dualIntervalTypeInvolution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L488), [`Contraction.AtOne.InterfaceProg.dualTightTypeInvolution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L540), [`Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L504), [`Contraction.AtOne.InterfaceProg.tightInvolutiveDuality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L556), [`Contraction.AtOne.InterfaceProg.dualType_comparison`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L573).
 - Cites: [Lemma 3.9](#log-017), [Theorem 4.3](#log-030), [Proposition 3.11](#log-019), [Lemma 3.10](#log-018), [Proposition 4.13](#log-040).
 - Cited by: [Definition 4.9](#log-036), [Corollary 4.12](#log-039), [Proposition 4.13](#log-040), [Example 4.15](#log-042), [Proposition 4.17](#log-044), [Proposition 5.2](#log-047), [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Proposition 5.9](#log-053), [Theorem 5.10](#log-054), [Lemma 5.12](#log-055), [Proposition 5.21](#log-171), [Proposition 5.22](#log-172), [Theorem 5.24](#log-184), [Corollary 5.28](#log-056), [Theorem 5.56](#log-066), [Theorem 5.60](#log-067), [Proposition 5.62](#log-069), [Remark 5.106](#log-246), [Lemma 5.108](#log-248), [Lemma 5.122](#log-167), [Proposition 5.126](#log-148), [Lemma 5.127](#log-153), [Remark 5.131](#log-150), [Proposition 5.132](#log-160), [Theorem 5.135](#log-168), [Proposition 5.138](#log-169), [Lemma 7.3](#log-089), [Theorem 7.15](#log-100), [Proposition 7.22](#log-103), [Proposition 7.40](#log-223), [Theorem 7.41](#log-331), [Theorem 7.42](#log-332), [Remark 7.43](#log-335), [Theorem 7.44](#log-333).
 - Fingerprint `562a07e74ac49d46`, proofs `83a27eb5099da2ee`.
@@ -1737,7 +1737,7 @@ types.
 - Label `cor:adjoints-tensor`; [sections/s4-types.tex:860–886](../sections/s4-types.tex#L860); Section 4.4 (Tensor and par).
 - Proofs: [sections/s4-types.tex:918–965](../sections/s4-types.tex#L918).
 - Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals and with the condition that false is closed in place of the rejection of s_infinity, (2) for slack types and, except G(R) par B, for interval types, Contraction.Logic.SlackType.allTests_tensor, Contraction.Logic.SlackType.allTests_intervalTensor, Contraction.Logic.SlackType.closedAllTests_intervalTensor, Contraction.Logic.SlackType.par_allPoints and Contraction.Logic.SlackType.intervalPar_closedAllPoints, and in (3) that there is no map from the unit to L(I), Contraction.Logic.SlackType.not_isMap_intervalUnit_allTests and Contraction.Logic.SlackType.not_isMap_tensorUnit_allTests, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; and (1) for a symmetric monoidal closed category whose unit is dualising, with the dual of A read as the internal hom from A to the dualising object: U is strict monoidal and braided and keeps the internal hom, Contraction.Logic.SlackType.starAutonomy and Contraction.Logic.SlackType.intervalStarAutonomy, with the paper's own Prog as an instance, Contraction.AtOne.InterfaceProg.starAutonomy, and with the paper's duals on R* for its own Prog, U(A*) = (UA)* for the three kinds, Contraction.AtOne.InterfaceProg.dualType, Contraction.AtOne.InterfaceProg.dualIntervalType, Contraction.AtOne.InterfaceProg.dualTightType and Contraction.AtOne.InterfaceProg.dualType_comparison, at main 9b38ea4a; by hand: in (2) G(R) par B for interval types and the equations for tight types, the rest of (3) and the closing sentence, proof in the paper, and (2) and (3) for the paper's own Prog, with the rejection of s_infinity in place of false being closed (Theorem thm:prog, Lemma interfaces:lem-scalars)
-- Lean: [`Contraction.Logic.SlackType.allTests_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L559), [`Contraction.Logic.SlackType.allTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L569), [`Contraction.Logic.SlackType.closedAllTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L586), [`Contraction.Logic.SlackType.par_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L279), [`Contraction.Logic.SlackType.intervalPar_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L288), [`Contraction.Logic.SlackType.not_isMap_intervalUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L607), [`Contraction.Logic.SlackType.not_isMap_tensorUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L614), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181), [`Contraction.Logic.SlackType.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L601), [`Contraction.Logic.SlackType.intervalStarAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L626), [`Contraction.AtOne.InterfaceProg.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L58), [`Contraction.AtOne.InterfaceProg.dualType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L159), [`Contraction.AtOne.InterfaceProg.dualIntervalType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L456), [`Contraction.AtOne.InterfaceProg.dualTightType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L509), [`Contraction.AtOne.InterfaceProg.dualType_comparison`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L573).
+- Lean: [`Contraction.Logic.SlackType.allTests_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L559), [`Contraction.Logic.SlackType.allTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L569), [`Contraction.Logic.SlackType.closedAllTests_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L586), [`Contraction.Logic.SlackType.par_allPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L279), [`Contraction.Logic.SlackType.intervalPar_closedAllPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L288), [`Contraction.Logic.SlackType.not_isMap_intervalUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L607), [`Contraction.Logic.SlackType.not_isMap_tensorUnit_allTests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L614), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L186), [`Contraction.Logic.SlackType.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean#L601), [`Contraction.Logic.SlackType.intervalStarAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean#L626), [`Contraction.AtOne.InterfaceProg.starAutonomy`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgStarAutonomy.lean#L58), [`Contraction.AtOne.InterfaceProg.dualType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L159), [`Contraction.AtOne.InterfaceProg.dualIntervalType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L456), [`Contraction.AtOne.InterfaceProg.dualTightType`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L509), [`Contraction.AtOne.InterfaceProg.dualType_comparison`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgDuals.lean#L573).
 - Cites: [Definition 4.9](#log-036), [Proposition 4.10](#log-037), [Theorem 4.11](#log-038), [Theorem 4.2](#log-029), [Lemma 2.6](#log-006), [Lemma 3.9](#log-017), [Theorem 4.3](#log-030).
 - Cited by: [Proposition 4.17](#log-044), [Corollary 5.28](#log-056).
 - Fingerprint `cdb76dfff3945d20`, proofs `c8b2edee3c194b48`.
@@ -1777,7 +1777,7 @@ test is $\mathrm{G}(R)$.
 - Label `prop:ends-tensor`; [sections/s4-types.tex:975–996](../sections/s4-types.tex#L975); Section 4.4 (Tensor and par).
 - Proofs: [sections/app-proofs-types.tex:298–319](../sections/app-proofs-types.tex#L298).
 - Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, (1) without its last sentence, Contraction.Logic.SlackType.low_intervalTensor, Contraction.Logic.SlackType.up_intervalPar, Contraction.Logic.SlackType.low_intervalUnit, Contraction.Logic.SlackType.up_intervalUnit, Contraction.Logic.SlackType.low_parUnit, Contraction.Logic.SlackType.up_parUnit, Contraction.Logic.SlackType.isMap_up_intervalTensor and Contraction.Logic.SlackType.isMap_low_intervalPar, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: (2) and the last sentence of (1), proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.SlackType.low_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L638), [`Contraction.Logic.SlackType.up_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L226), [`Contraction.Logic.SlackType.low_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L255), [`Contraction.Logic.SlackType.up_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L260), [`Contraction.Logic.SlackType.low_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L267), [`Contraction.Logic.SlackType.up_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L271), [`Contraction.Logic.SlackType.isMap_up_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L657), [`Contraction.Logic.SlackType.isMap_low_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L239), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
+- Lean: [`Contraction.Logic.SlackType.low_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L638), [`Contraction.Logic.SlackType.up_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L226), [`Contraction.Logic.SlackType.low_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L255), [`Contraction.Logic.SlackType.up_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L260), [`Contraction.Logic.SlackType.low_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L267), [`Contraction.Logic.SlackType.up_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L271), [`Contraction.Logic.SlackType.isMap_up_intervalTensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L657), [`Contraction.Logic.SlackType.isMap_low_intervalPar`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Par.lean#L239), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L186).
 - Cites: [Theorem 4.11](#log-038), [Proposition 3.11](#log-019), [Theorem 4.3](#log-030).
 - Cited by: [Theorem 4.11](#log-038).
 - Fingerprint `675015abae2d7742`, proofs `77d59eb8ae44e013`.
@@ -1873,7 +1873,7 @@ satisfies $\true$ and not $\Fone$.
 - Label `prop:units`; [sections/s4-types.tex:1099–1149](../sections/s4-types.tex#L1099); Section 4.5 (Units, mix and partitions).
 - Proofs: [sections/app-proofs-types.tex:321–475](../sections/app-proofs-types.tex#L321).
 - Status: partly Lean: for a monoidal category with a focus in place of Prog, with the par defined without duals, the first sentence, Contraction.Logic.SlackType.intervalUnit_eq_ival_absorbed, Contraction.Logic.SlackType.isTight_intervalUnit, Contraction.Logic.SlackType.parUnit_eq_ival and Contraction.Logic.SlackType.isTight_parUnit; for Prog over any model of the rules, the first sentence, Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed and Contraction.Logic.Prog.parUnit_eq_ival, with Prog at 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand: the rest, proof in the paper, and reading this category as Prog at 1, Theorem thm:prog
-- Lean: [`Contraction.Logic.SlackType.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L687), [`Contraction.Logic.SlackType.isTight_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L531), [`Contraction.Logic.SlackType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.SlackType.isTight_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L697), [`Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L251), [`Contraction.Logic.Prog.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L256), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L175), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181).
+- Lean: [`Contraction.Logic.SlackType.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L687), [`Contraction.Logic.SlackType.isTight_intervalUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L531), [`Contraction.Logic.SlackType.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L694), [`Contraction.Logic.SlackType.isTight_parUnit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean#L697), [`Contraction.Logic.Prog.intervalUnit_eq_ival_absorbed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L251), [`Contraction.Logic.Prog.parUnit_eq_ival`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Connections/ProgTypes.lean#L256), [`Contraction.AtOne.CalculusProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L180), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L186).
 - Cites: [Proposition 3.19](#log-027), [Proposition 3.15](#log-023), [Theorem 4.3](#log-030), [Lemma 2.14](#log-013), [Lemma 5.3](#log-048), [Lemma 5.99](#log-196), [Lemma 5.42](#log-057).
 - Cites sections: `sec:every-formula`, `proofs:app-every-formula`.
 - Cited by: [Proposition 4.17](#log-044), [Proposition 5.139](#log-156), [Theorem 7.41](#log-331), [Remark 7.43](#log-335).
@@ -2039,8 +2039,8 @@ Fix a focus.
 
 - Label `lem:nets-uniform`; [sections/s5-proofs.tex:160–165](../sections/s5-proofs.tex#L160); Section 5.1 (Uniform points).
 - Proofs: [sections/app-proofs-proofs.tex:6–51](../sections/app-proofs-proofs.tex#L6), [sections/app-proofs-proofs.tex:2620–2639](../sections/app-proofs-proofs.tex#L2620).
-- Status: by hand, proof in the paper; also Lean, for tight types only, on the series at 1 in one set of symbols, at any focus, for formulas with distinct leaves: for every proof net, through sequentialization, TranscendentalSyntax.ProofNets.IsProofNet.linkingSeries_mem_uniformPoints and TranscendentalSyntax.ProofNets.IsProofNet.proofLinking, at main f3ba9872; for the linkings of proofs, with the mix rule when the focus accepts sums of scalars, TranscendentalSyntax.ProofNets.ProofLinking.linkingSeries_mem_points, for generators on their leaves in which each axiom gives a point, and Contraction.AtOne.linkingSeries_mem_uniformPoints; for every mix net, when the focus accepts sums of scalars, through Fleury and Retor\'e's theorem, which the proof cites, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints; and that Ffin, FGoI and Fset accept sums of scalars, Contraction.AtOne.finAccepts_acceptsSums, Contraction.AtOne.goiAccepts_acceptsSums and Contraction.AtOne.setAccepts_acceptsSums; these six at 556a49f3, where the first three are read at 1 from the lemma over every model below, through the model Contraction.AtOne.instOneSetExecution and the snake property at 1, Contraction.AtOne.snake_leafGenerators, at 556a49f3; with TranscendentalSyntax.ProofNets.IsMixNet.proofLinking and the clause at Ffin, FGoI and Fset, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts and TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts, at main c907da17; and Lean, for tight types only, read in one set of symbols over every model of the rules Contraction.UniformPoints.OneSetExecution, in place of the series at 1, at any focus, for formulas with distinct leaves and interpretations in which the tests of a leaf alpha* are points of alpha (Contraction.UniformPoints.Interpretation.Snake): Contraction.UniformPoints.linkSeries_mem_seqPoints and Contraction.UniformPoints.linkSeries_mem_uniformPoints, with Contraction.UniformPoints.Interpretation.snake_iff at 556a49f3, for proof nets Contraction.UniformPoints.IsProofNet.linkSeries_mem_uniformPoints, and for mix nets, when the focus accepts sums, through Fleury and Retor\'e's theorem TranscendentalSyntax.ProofNets.IsMixNet.proofLinking, Contraction.UniformPoints.IsMixNet.linkSeries_mem_uniformPoints
-- Lean: [`ProofNets.IsProofNet.linkingSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L58), [`ProofNets.IsProofNet.proofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Sequentialization.lean#L314), [`ProofNets.ProofLinking.linkingSeries_mem_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofs.lean#L189), [`Contraction.AtOne.linkingSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofs.lean#L215), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L75), [`Contraction.AtOne.finAccepts_acceptsSums`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean#L91), [`Contraction.AtOne.goiAccepts_acceptsSums`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean#L100), [`Contraction.AtOne.setAccepts_acceptsSums`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean#L107), [`Contraction.AtOne.instOneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/OneSetModel.lean#L110), [`Contraction.AtOne.snake_leafGenerators`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofs.lean#L151), [`ProofNets.IsMixNet.proofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/MixNets.lean#L259), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L97), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L106), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L115), [`Contraction.UniformPoints.OneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean#L56), [`Contraction.UniformPoints.Interpretation.Snake`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L152), [`Contraction.UniformPoints.linkSeries_mem_seqPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L223), [`Contraction.UniformPoints.linkSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L302), [`Contraction.UniformPoints.Interpretation.snake_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L189), [`Contraction.UniformPoints.IsProofNet.linkSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L310), [`Contraction.UniformPoints.IsMixNet.linkSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L319).
+- Status: by hand, proof in the paper; also Lean, for tight types only, on the series at 1 in one set of symbols, at any focus, for formulas with distinct leaves: for every proof net, through sequentialization, TranscendentalSyntax.ProofNets.IsProofNet.linkingSeries_mem_uniformPoints and TranscendentalSyntax.ProofNets.IsProofNet.proofLinking, at main f3ba9872; for the linkings of proofs, with the mix rule when the focus accepts sums of scalars, TranscendentalSyntax.ProofNets.ProofLinking.linkingSeries_mem_points, for generators on their leaves in which each axiom gives a point, and Contraction.AtOne.linkingSeries_mem_uniformPoints; for every mix net, when the focus accepts sums of scalars, through Fleury and Retor\'e's theorem, which the proof cites, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints; and that Ffin, FGoI and Fset accept sums of scalars, Contraction.AtOne.finAccepts_acceptsSums, Contraction.AtOne.goiAccepts_acceptsSums and Contraction.AtOne.setAccepts_acceptsSums; these six at 556a49f3, where the first three are read at 1 from the lemma over every model below, through the model Contraction.AtOne.instOneSetExecution, the first with Contraction.UniformPoints.Interpretation.snake_iff and the other two with the snake property at 1, Contraction.AtOne.snake_leafGenerators; with TranscendentalSyntax.ProofNets.IsMixNet.proofLinking and the clause at Ffin, FGoI and Fset, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts and TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts, at main c907da17; and Lean, for tight types only, read in one set of symbols over every model of the rules Contraction.UniformPoints.OneSetExecution, in place of the series at 1, at any focus, for formulas with distinct leaves and interpretations in which the tests of a leaf alpha* are points of alpha (Contraction.UniformPoints.Interpretation.Snake): Contraction.UniformPoints.linkSeries_mem_seqPoints, Contraction.UniformPoints.linkSeries_mem_points and Contraction.UniformPoints.linkSeries_mem_uniformPoints, with Contraction.UniformPoints.Interpretation.snake_iff at 556a49f3, for proof nets Contraction.UniformPoints.IsProofNet.linkSeries_mem_uniformPoints, and for mix nets, when the focus accepts sums of scalars, through Fleury and Retor\'e's theorem TranscendentalSyntax.ProofNets.IsMixNet.proofLinking, Contraction.UniformPoints.IsMixNet.linkSeries_mem_uniformPoints
+- Lean: [`ProofNets.IsProofNet.linkingSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L58), [`ProofNets.IsProofNet.proofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Sequentialization.lean#L314), [`ProofNets.ProofLinking.linkingSeries_mem_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofs.lean#L191), [`Contraction.AtOne.linkingSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofs.lean#L217), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L75), [`Contraction.AtOne.finAccepts_acceptsSums`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean#L91), [`Contraction.AtOne.goiAccepts_acceptsSums`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean#L100), [`Contraction.AtOne.setAccepts_acceptsSums`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/Foci.lean#L107), [`Contraction.AtOne.instOneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/OneSetModel.lean#L111), [`Contraction.UniformPoints.Interpretation.snake_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L189), [`Contraction.AtOne.snake_leafGenerators`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofs.lean#L153), [`ProofNets.IsMixNet.proofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/MixNets.lean#L259), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L97), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L106), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L115), [`Contraction.UniformPoints.OneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean#L56), [`Contraction.UniformPoints.Interpretation.Snake`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L152), [`Contraction.UniformPoints.linkSeries_mem_seqPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L223), [`Contraction.UniformPoints.linkSeries_mem_points`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L293), [`Contraction.UniformPoints.linkSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L302), [`Contraction.UniformPoints.IsProofNet.linkSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L310), [`Contraction.UniformPoints.IsMixNet.linkSeries_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L319).
 - Cites: [Theorem 4.11](#log-038), [Proposition 5.2](#log-047), [Proposition 4.10](#log-037), [Definition 4.9](#log-036).
 - Cites sections: `app:nets-uniform`.
 - Cited by: [Proposition 4.16](#log-043), [Theorem 5.5](#log-050), [Proposition 5.6](#log-051), [Theorem 5.7](#log-052), [Corollary 5.28](#log-056), [Corollary 5.35](#log-408), [Theorem 5.50](#log-189), [Theorem 5.56](#log-066), [Theorem 5.60](#log-067), [Proposition 5.62](#log-069), [Corollary 5.65](#log-180), [Theorem 5.70](#log-193), [Theorem 5.77](#log-258), [Theorem 5.100](#log-194), [Lemma 5.127](#log-153), [Theorem 5.128](#log-154), [Corollary 5.129](#log-155), [Theorem 5.135](#log-168), [Proposition 5.143](#log-166).
@@ -2057,8 +2057,8 @@ and $\Fset$ do, so is the series of a mix net.
 
 <a id="log-049"></a>
 
-- Label `prop:absorbed-act`; [sections/s5-proofs.tex:220–223](../sections/s5-proofs.tex#L220); Section 5.1 (Uniform points).
-- Proofs: [sections/s5-proofs.tex:226–235](../sections/s5-proofs.tex#L226).
+- Label `prop:absorbed-act`; [sections/s5-proofs.tex:222–225](../sections/s5-proofs.tex#L222); Section 5.1 (Uniform points).
+- Proofs: [sections/s5-proofs.tex:228–237](../sections/s5-proofs.tex#L228).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#log-047).
 - Cited by: [Proposition 5.6](#log-051), [Remark 5.46](#log-061), [Proposition 5.47](#log-062), [Theorem 5.50](#log-189), [Corollary 5.63](#log-178), [Theorem 5.100](#log-194), [Corollary 5.101](#log-195).
@@ -2073,8 +2073,8 @@ $u + c$ is a uniform point of a formula whenever $u$ is one.
 
 <a id="log-050"></a>
 
-- Label `thm:plain-terms`; [sections/s5-proofs.tex:256–263](../sections/s5-proofs.tex#L256); Section 5.1 (Uniform points).
-- Proofs: [sections/s5-proofs.tex:266–278](../sections/s5-proofs.tex#L266).
+- Label `thm:plain-terms`; [sections/s5-proofs.tex:258–265](../sections/s5-proofs.tex#L258); Section 5.1 (Uniform points).
+- Proofs: [sections/s5-proofs.tex:268–280](../sections/s5-proofs.tex#L268).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.6](#log-006), [Lemma 5.3](#log-048), [Proposition 5.2](#log-047).
 - Cites sections: `sec:measurement`.
@@ -2094,8 +2094,8 @@ neither kind characterises the proofs at such a focus.
 
 <a id="log-051"></a>
 
-- Label `prop:beyond-linkings`; [sections/s5-proofs.tex:283–290](../sections/s5-proofs.tex#L283); Section 5.1 (Uniform points).
-- Proofs: [sections/s5-proofs.tex:293–307](../sections/s5-proofs.tex#L293).
+- Label `prop:beyond-linkings`; [sections/s5-proofs.tex:285–292](../sections/s5-proofs.tex#L285); Section 5.1 (Uniform points).
+- Proofs: [sections/s5-proofs.tex:295–309](../sections/s5-proofs.tex#L295).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.4](#log-049), [Lemma 5.3](#log-048), [Proposition 5.2](#log-047).
 - Fingerprint `b9ee769d0f08b677`, proofs `53650a180c099fba`.
@@ -2113,8 +2113,8 @@ of these series is the series of a linking.
 
 <a id="log-052"></a>
 
-- Label `thm:later`; [sections/s5-proofs.tex:314–336](../sections/s5-proofs.tex#L314); Section 5.1 (Uniform points).
-- Proofs: [sections/s5-proofs.tex:479–484](../sections/s5-proofs.tex#L479), [sections/s5-proofs.tex:2292–2312](../sections/s5-proofs.tex#L2292), [sections/s5-proofs.tex:2514–2567](../sections/s5-proofs.tex#L2514), [sections/s5-proofs.tex:3158–3162](../sections/s5-proofs.tex#L3158), [sections/app-proofs-proofs.tex:2470–2591](../sections/app-proofs-proofs.tex#L2470), [sections/app-proofs-proofs.tex:2660–2795](../sections/app-proofs-proofs.tex#L2660), [sections/app-proofs-proofs.tex:7853–7989](../sections/app-proofs-proofs.tex#L7853), [sections/app-proofs-proofs.tex:8015–8033](../sections/app-proofs-proofs.tex#L8015).
+- Label `thm:later`; [sections/s5-proofs.tex:316–338](../sections/s5-proofs.tex#L316); Section 5.1 (Uniform points).
+- Proofs: [sections/s5-proofs.tex:481–486](../sections/s5-proofs.tex#L481), [sections/s5-proofs.tex:2294–2314](../sections/s5-proofs.tex#L2294), [sections/s5-proofs.tex:2516–2569](../sections/s5-proofs.tex#L2516), [sections/s5-proofs.tex:3160–3164](../sections/s5-proofs.tex#L3160), [sections/app-proofs-proofs.tex:2470–2591](../sections/app-proofs-proofs.tex#L2470), [sections/app-proofs-proofs.tex:2660–2795](../sections/app-proofs-proofs.tex#L2660), [sections/app-proofs-proofs.tex:7853–7989](../sections/app-proofs-proofs.tex#L7853), [sections/app-proofs-proofs.tex:8015–8033](../sections/app-proofs-proofs.tex#L8015).
 - Status: by hand, proof in the paper; also Lean, for the direction of (1) from mix nets only: for tight types, on the series at 1 in one set of symbols, for formulas with distinct leaves, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts, TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts and TranscendentalSyntax.ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts; the converse of (1), and (2) to (6), are not in Lean, at main c907da17; and Lean, combinatorially, the facts (i) to (iii) on blocks and cycles of the proof of (1), which the trap of Lemma proofs:lem:shape (LOG-196) also uses, TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles, TranscendentalSyntax.ProofNets.CycleData.not_splits_par, TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits, TranscendentalSyntax.ProofNets.CycleData.eq_of_splits, TranscendentalSyntax.ProofNets.CycleData.straddles_union_left and TranscendentalSyntax.ProofNets.CycleData.straddles_union_right
 - Lean: [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_finAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L97), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_goiAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L106), [`ProofNets.IsMixNet.linkingSeries_mem_uniformPoints_setAccepts`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/NetPoints.lean#L115), [`ProofNets.CycleData.eq_of_straddles`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L355), [`ProofNets.CycleData.not_splits_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L370), [`ProofNets.CycleData.not_straddles_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L448), [`ProofNets.CycleData.eq_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L471), [`ProofNets.CycleData.straddles_union_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L420), [`ProofNets.CycleData.straddles_union_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L433).
 - Cites: [Proposition 5.9](#log-053), [Theorem 5.10](#log-054), [Lemma 5.3](#log-048), [Lemma 2.3](#log-003), [Proposition 4.10](#log-037), [Theorem 4.11](#log-038), [Lemma 5.44](#log-059), [Proposition 5.47](#log-062), [Theorem 5.56](#log-066), [Lemma 2.14](#log-013), [Lemma 5.42](#log-057), [Proposition 3.11](#log-019), [Lemma 5.116](#log-071), [Fact 2.1](#log-001), [Corollary 5.119](#log-074).
@@ -2150,7 +2150,7 @@ of these series is the series of a linking.
 
 <a id="log-401"></a>
 
-- Label `proofs:rem:cut-uniform`; [sections/s5-proofs.tex:369–386](../sections/s5-proofs.tex#L369); Section 5.1 (Uniform points).
+- Label `proofs:rem:cut-uniform`; [sections/s5-proofs.tex:371–388](../sections/s5-proofs.tex#L371); Section 5.1 (Uniform points).
 - Proofs: [sections/app-proofs-proofs.tex:1504–1519](../sections/app-proofs-proofs.tex#L1504).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.7](#log-052), [Theorem 5.5](#log-050), [Theorem 5.32](#log-405).
@@ -2179,8 +2179,8 @@ linkings, such as $[\sy a_1^-(y), \sy a_2^+(y), \nil]$ at $\Fone$
 
 <a id="log-053"></a>
 
-- Label `proofs:prop:empty-focus`; [sections/s5-proofs.tex:404–408](../sections/s5-proofs.tex#L404); Section 5.2 (The collapse).
-- Proofs: [sections/s5-proofs.tex:411–431](../sections/s5-proofs.tex#L411).
+- Label `proofs:prop:empty-focus`; [sections/s5-proofs.tex:406–410](../sections/s5-proofs.tex#L406); Section 5.2 (The collapse).
+- Proofs: [sections/s5-proofs.tex:413–433](../sections/s5-proofs.tex#L413).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Proposition 3.19](#log-027), [Theorem 4.2](#log-029), [Proposition 4.10](#log-037).
 - Cited by: [Theorem 5.7](#log-052), [Remark 5.46](#log-061), [Corollary 5.63](#log-178).
@@ -2196,7 +2196,7 @@ $D^* \tm D$ is a uniform point.
 
 <a id="log-054"></a>
 
-- Label `thm:collapse`; [sections/s5-proofs.tex:446–456](../sections/s5-proofs.tex#L446); Section 5.2 (The collapse).
+- Label `thm:collapse`; [sections/s5-proofs.tex:448–458](../sections/s5-proofs.tex#L448); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:64–147](../sections/app-proofs-proofs.tex#L64).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.14](#log-013), [Proposition 3.19](#log-027), [Theorem 4.11](#log-038), [Theorem 4.3](#log-030).
@@ -2219,7 +2219,7 @@ some scalar other than $\zs$. Consider \tgt\ types.
 
 <a id="log-187"></a>
 
-- Label `proofs:rem:bounded-configurations`; [sections/s5-proofs.tex:530–541](../sections/s5-proofs.tex#L530); Section 5.2 (The collapse).
+- Label `proofs:rem:bounded-configurations`; [sections/s5-proofs.tex:532–543](../sections/s5-proofs.tex#L532); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:1359–1374](../sections/app-proofs-proofs.tex#L1359).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.10](#log-054).
@@ -2243,8 +2243,8 @@ weights.
 
 <a id="log-055"></a>
 
-- Label `proofs:lem:shifted`; [sections/s5-proofs.tex:552–568](../sections/s5-proofs.tex#L552); Section 5.2 (The collapse).
-- Proofs: [sections/s5-proofs.tex:571–583](../sections/s5-proofs.tex#L571).
+- Label `proofs:lem:shifted`; [sections/s5-proofs.tex:554–570](../sections/s5-proofs.tex#L554); Section 5.2 (The collapse).
+- Proofs: [sections/s5-proofs.tex:573–585](../sections/s5-proofs.tex#L573).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.11](#log-019), [Theorem 4.11](#log-038), [Theorem 4.3](#log-030), [Lemma 3.10](#log-018).
 - Cited by: [Proposition 5.13](#log-170), [Lemma 5.17](#log-183), [Proposition 5.22](#log-172), [Theorem 5.67](#log-190), [Proposition 5.69](#log-192), [Lemma 5.71](#log-256), [Proposition 5.73](#log-200), [Lemma 5.76](#log-611), [Lemma 5.85](#log-237), [Proposition 5.89](#log-241), [Proposition 5.126](#log-148).
@@ -2272,7 +2272,7 @@ leaves of $D$.
 
 <a id="log-170"></a>
 
-- Label `proofs:prop:nil-free`; [sections/s5-proofs.tex:597–612](../sections/s5-proofs.tex#L597); Section 5.2 (The collapse).
+- Label `proofs:prop:nil-free`; [sections/s5-proofs.tex:599–614](../sections/s5-proofs.tex#L599); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:149–205](../sections/app-proofs-proofs.tex#L149).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.12](#log-055), [Lemma 3.9](#log-017).
@@ -2300,7 +2300,7 @@ At $\foc_+$, interpret $\alpha$ and $\beta$ by the \tgt\ types $A =
 
 <a id="log-182"></a>
 
-- Label `proofs:prop:orbit-design`; [sections/s5-proofs.tex:648–665](../sections/s5-proofs.tex#L648); Section 5.2 (The collapse).
+- Label `proofs:prop:orbit-design`; [sections/s5-proofs.tex:650–667](../sections/s5-proofs.tex#L650); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:207–278](../sections/app-proofs-proofs.tex#L207).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.11](#log-019), [Lemma 3.9](#log-017).
@@ -2330,7 +2330,7 @@ $x$ of $A$. So these outcomes $x \circ g$ of $A$ are outcomes of $D$.
 
 <a id="log-179"></a>
 
-- Label `proofs:prop:not-nil-free`; [sections/s5-proofs.tex:681–714](../sections/s5-proofs.tex#L681); Section 5.2 (The collapse).
+- Label `proofs:prop:not-nil-free`; [sections/s5-proofs.tex:683–716](../sections/s5-proofs.tex#L683); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:280–442](../sections/app-proofs-proofs.tex#L280).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.9](#log-017), [Lemma 2.3](#log-003), [Lemma 2.14](#log-013), [Proposition 5.14](#log-182), [Proposition 5.13](#log-170), [Lemma 3.10](#log-018).
@@ -2375,7 +2375,7 @@ by $B_\nil$.
 
 <a id="log-188"></a>
 
-- Label `proofs:prop:nil-carrying`; [sections/s5-proofs.tex:737–750](../sections/s5-proofs.tex#L737); Section 5.2 (The collapse).
+- Label `proofs:prop:nil-carrying`; [sections/s5-proofs.tex:739–752](../sections/s5-proofs.tex#L739); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:1376–1410](../sections/app-proofs-proofs.tex#L1376).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.14](#log-013), [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Remark 5.11](#log-187).
@@ -2400,7 +2400,7 @@ in $[\nil]$.
 
 <a id="log-183"></a>
 
-- Label `proofs:lem:reach`; [sections/s5-proofs.tex:778–782](../sections/s5-proofs.tex#L778); Section 5.2 (The collapse).
+- Label `proofs:lem:reach`; [sections/s5-proofs.tex:780–784](../sections/s5-proofs.tex#L780); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:444–466](../sections/app-proofs-proofs.tex#L444).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.14](#log-013), [Proposition 5.14](#log-182), [Lemma 5.12](#log-055).
@@ -2417,7 +2417,7 @@ r$ is a uniform point of $D^* \tm D$ exactly when $\foc$ absorbs $r$.
 
 <a id="log-230"></a>
 
-- Label `proofs:lem:plain-free-maps`; [sections/s5-proofs.tex:824–843](../sections/s5-proofs.tex#L824); Section 5.2 (The collapse).
+- Label `proofs:lem:plain-free-maps`; [sections/s5-proofs.tex:826–845](../sections/s5-proofs.tex#L826); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:468–563](../sections/app-proofs-proofs.tex#L468).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 5.74](#log-233).
@@ -2448,7 +2448,7 @@ a ground term $c$.
 
 <a id="log-231"></a>
 
-- Label `proofs:lem:glue`; [sections/s5-proofs.tex:864–886](../sections/s5-proofs.tex#L864); Section 5.2 (The collapse).
+- Label `proofs:lem:glue`; [sections/s5-proofs.tex:866–888](../sections/s5-proofs.tex#L866); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:565–597](../sections/app-proofs-proofs.tex#L565).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 5.74](#log-233).
@@ -2482,7 +2482,7 @@ $x$-instances, the map $W$ and $x \circ (W \circ (W \circ u))$.
 
 <a id="log-232"></a>
 
-- Label `proofs:lem:fake`; [sections/s5-proofs.tex:898–908](../sections/s5-proofs.tex#L898); Section 5.2 (The collapse).
+- Label `proofs:lem:fake`; [sections/s5-proofs.tex:900–910](../sections/s5-proofs.tex#L900); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:599–620](../sections/app-proofs-proofs.tex#L599).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.9](#log-017), [Proposition 3.11](#log-019), [Remark 5.11](#log-187), [Lemma 2.14](#log-013).
@@ -2505,7 +2505,7 @@ literal-free part.
 
 <a id="log-171"></a>
 
-- Label `proofs:prop:scaled`; [sections/s5-proofs.tex:922–931](../sections/s5-proofs.tex#L922); Section 5.2 (The collapse).
+- Label `proofs:prop:scaled`; [sections/s5-proofs.tex:924–933](../sections/s5-proofs.tex#L924); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:622–709](../sections/app-proofs-proofs.tex#L622).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.42](#log-057), [Theorem 4.11](#log-038).
@@ -2527,7 +2527,7 @@ is a uniform point of $D^* \tm D$, then $\lambda_1 = \lambda_2 =
 
 <a id="log-172"></a>
 
-- Label `proofs:prop:products`; [sections/s5-proofs.tex:961–980](../sections/s5-proofs.tex#L961); Section 5.2 (The collapse).
+- Label `proofs:prop:products`; [sections/s5-proofs.tex:963–982](../sections/s5-proofs.tex#L963); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:711–811](../sections/app-proofs-proofs.tex#L711).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.19](#log-027), [Lemma 5.12](#log-055), [Theorem 4.3](#log-030), [Theorem 4.11](#log-038), [Lemma 3.10](#log-018), [Theorem 5.10](#log-054), [Proposition 5.21](#log-171).
@@ -2559,7 +2559,7 @@ for the type of $D$ when $\alpha$ and $\beta$ stand for $A$ and $B$.
 
 <a id="log-181"></a>
 
-- Label `proofs:prop:pow-atoms`; [sections/s5-proofs.tex:1003–1019](../sections/s5-proofs.tex#L1003); Section 5.2 (The collapse).
+- Label `proofs:prop:pow-atoms`; [sections/s5-proofs.tex:1005–1021](../sections/s5-proofs.tex#L1005); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:813–903](../sections/app-proofs-proofs.tex#L813).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Theorem 5.10](#log-054), [Lemma 3.10](#log-018), [Lemma 2.14](#log-013), [Lemma 2.3](#log-003), [Lemma 3.9](#log-017), [Theorem 5.24](#log-184).
@@ -2588,7 +2588,7 @@ At $\Fpow$, consider \tgt\ types.
 
 <a id="log-184"></a>
 
-- Label `proofs:thm:heavy-loops`; [sections/s5-proofs.tex:1055–1081](../sections/s5-proofs.tex#L1055); Section 5.2 (The collapse).
+- Label `proofs:thm:heavy-loops`; [sections/s5-proofs.tex:1057–1083](../sections/s5-proofs.tex#L1057); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:905–1102](../sections/app-proofs-proofs.tex#L905).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.22](#log-172), [Lemma 2.3](#log-003), [Proposition 5.23](#log-181), [Lemma 3.9](#log-017), [Theorem 4.11](#log-038), [Proposition 3.11](#log-019), [Lemma 3.10](#log-018).
@@ -2627,7 +2627,7 @@ At $\Fpow$, consider \tgt\ types.
 
 <a id="log-260"></a>
 
-- Label `proofs:lem:degree-two`; [sections/s5-proofs.tex:1138–1147](../sections/s5-proofs.tex#L1138); Section 5.2 (The collapse).
+- Label `proofs:lem:degree-two`; [sections/s5-proofs.tex:1140–1149](../sections/s5-proofs.tex#L1140); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:1104–1184](../sections/app-proofs-proofs.tex#L1104).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.6](#log-006), [Lemma 2.3](#log-003), [Lemma A.4](#log-119), [Lemma A.5](#log-120).
@@ -2649,7 +2649,7 @@ is symmetric with nonnegative entries, and $0 < \det(1 - SQ) \le 1$.
 
 <a id="log-261"></a>
 
-- Label `proofs:lem:lower-bound`; [sections/s5-proofs.tex:1188–1200](../sections/s5-proofs.tex#L1188); Section 5.2 (The collapse).
+- Label `proofs:lem:lower-bound`; [sections/s5-proofs.tex:1190–1202](../sections/s5-proofs.tex#L1190); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:1186–1249](../sections/app-proofs-proofs.tex#L1186).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.25](#log-260).
@@ -2674,7 +2674,7 @@ where $m_Q(\pi)$ is the least value of $p' \cdot \pi + \frac12 \, p'
 
 <a id="log-262"></a>
 
-- Label `proofs:prop:zero-criterion`; [sections/s5-proofs.tex:1213–1241](../sections/s5-proofs.tex#L1213); Section 5.2 (The collapse).
+- Label `proofs:prop:zero-criterion`; [sections/s5-proofs.tex:1215–1243](../sections/s5-proofs.tex#L1215); Section 5.2 (The collapse).
 - Proofs: [sections/app-proofs-proofs.tex:1251–1302](../sections/app-proofs-proofs.tex#L1251).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.26](#log-261), [Lemma 5.25](#log-260), [Proposition 5.23](#log-181), [Proposition 3.17](#log-025), [Theorem 5.10](#log-054).
@@ -2714,8 +2714,8 @@ for each point $u$ and each $\pi \in \mathbb{R}^\tau$.
 
 <a id="log-056"></a>
 
-- Label `cor:compare`; [sections/s5-proofs.tex:1269–1289](../sections/s5-proofs.tex#L1269); Section 5.2 (The collapse).
-- Proofs: [sections/s5-proofs.tex:1292–1302](../sections/s5-proofs.tex#L1292), [sections/app-proofs-proofs.tex:1304–1357](../sections/app-proofs-proofs.tex#L1304).
+- Label `cor:compare`; [sections/s5-proofs.tex:1271–1291](../sections/s5-proofs.tex#L1271); Section 5.2 (The collapse).
+- Proofs: [sections/s5-proofs.tex:1294–1304](../sections/s5-proofs.tex#L1294), [sections/app-proofs-proofs.tex:1304–1357](../sections/app-proofs-proofs.tex#L1304).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#log-047), [Theorem 5.7](#log-052), [Lemma 5.3](#log-048), [Proposition 3.17](#log-025), [Proposition 3.15](#log-023), [Theorem 4.3](#log-030), [Theorem 4.11](#log-038), [Theorem 5.10](#log-054), [Corollary 4.12](#log-039), [Theorem 4.2](#log-029).
 - Cited by: [Corollary 5.61](#log-068).
@@ -2747,7 +2747,7 @@ for each point $u$ and each $\pi \in \mathbb{R}^\tau$.
 
 <a id="log-402"></a>
 
-- Label `proofs:def:cuts`; [sections/s5-proofs.tex:1344–1357](../sections/s5-proofs.tex#L1344); Section 5.3 (Cut and execution).
+- Label `proofs:def:cuts`; [sections/s5-proofs.tex:1346–1359](../sections/s5-proofs.tex#L1346); Section 5.3 (Cut and execution).
 - Fingerprint `c0d08507b3ef311e`.
 
 ```latex
@@ -2769,7 +2769,7 @@ $\nu$ is $(\sigma_\nu)_{S_\nu}$, a series on the interface of $\vdash
 
 <a id="log-403"></a>
 
-- Label `proofs:lem:steps`; [sections/s5-proofs.tex:1450–1459](../sections/s5-proofs.tex#L1450); Section 5.3 (Cut and execution).
+- Label `proofs:lem:steps`; [sections/s5-proofs.tex:1452–1461](../sections/s5-proofs.tex#L1452); Section 5.3 (Cut and execution).
 - Proofs: [sections/app-proofs-proofs.tex:1420–1442](../sections/app-proofs-proofs.tex#L1420).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 5.32](#log-405).
@@ -2790,7 +2790,7 @@ Let $\nu$ be a linking with cuts.
 
 <a id="log-404"></a>
 
-- Label `proofs:lem:steps-correct`; [sections/s5-proofs.tex:1462–1465](../sections/s5-proofs.tex#L1462); Section 5.3 (Cut and execution).
+- Label `proofs:lem:steps-correct`; [sections/s5-proofs.tex:1464–1467](../sections/s5-proofs.tex#L1464); Section 5.3 (Cut and execution).
 - Proofs: [sections/app-proofs-proofs.tex:1444–1480](../sections/app-proofs-proofs.tex#L1444).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 5.32](#log-405).
@@ -2805,7 +2805,7 @@ linking with a vicious circle is not a mix net.
 
 <a id="log-405"></a>
 
-- Label `proofs:thm:cut-execution`; [sections/s5-proofs.tex:1477–1496](../sections/s5-proofs.tex#L1477); Section 5.3 (Cut and execution).
+- Label `proofs:thm:cut-execution`; [sections/s5-proofs.tex:1479–1498](../sections/s5-proofs.tex#L1479); Section 5.3 (Cut and execution).
 - Proofs: [sections/app-proofs-proofs.tex:1482–1502](../sections/app-proofs-proofs.tex#L1482).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.10](#log-400), [Lemma 5.30](#log-403), [Lemma 5.31](#log-404).
@@ -2838,7 +2838,7 @@ Let $\nu$ be a linking with cuts of $\vdash \Gamma$.
 
 <a id="log-430"></a>
 
-- Label `proofs:thm:tensor-terms`; [sections/s5-proofs.tex:1630–1654](../sections/s5-proofs.tex#L1630); Section 5.4 (Proofs as linear terms).
+- Label `proofs:thm:tensor-terms`; [sections/s5-proofs.tex:1632–1656](../sections/s5-proofs.tex#L1632); Section 5.4 (Proofs as linear terms).
 - Proofs: [sections/app-proofs-proofs.tex:1567–1646](../sections/app-proofs-proofs.tex#L1567), [sections/app-proofs-proofs.tex:1747–2005](../sections/app-proofs-proofs.tex#L1747), [sections/app-proofs-proofs.tex:2007–2022](../sections/app-proofs-proofs.tex#L2007).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.32](#log-405), [Lemma 5.34](#log-407).
@@ -2875,7 +2875,7 @@ Let $\nu$ be a linking with cuts of $\vdash \Gamma$.
 
 <a id="log-407"></a>
 
-- Label `proofs:lem:polarised`; [sections/s5-proofs.tex:1724–1730](../sections/s5-proofs.tex#L1724); Section 5.4 (Proofs as linear terms).
+- Label `proofs:lem:polarised`; [sections/s5-proofs.tex:1726–1732](../sections/s5-proofs.tex#L1726); Section 5.4 (Proofs as linear terms).
 - Proofs: [sections/app-proofs-proofs.tex:1706–1745](../sections/app-proofs-proofs.tex#L1706).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.33](#log-430).
@@ -2894,7 +2894,7 @@ series of the linking of the proof.
 
 <a id="log-408"></a>
 
-- Label `proofs:cor:linear-terms`; [sections/s5-proofs.tex:1733–1745](../sections/s5-proofs.tex#L1733); Section 5.4 (Proofs as linear terms).
+- Label `proofs:cor:linear-terms`; [sections/s5-proofs.tex:1735–1747](../sections/s5-proofs.tex#L1735); Section 5.4 (Proofs as linear terms).
 - Proofs: [sections/app-proofs-proofs.tex:2024–2056](../sections/app-proofs-proofs.tex#L2024).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.33](#log-430), [Theorem 5.7](#log-052), [Lemma 5.3](#log-048), [Lemma 5.34](#log-407).
@@ -2918,7 +2918,7 @@ x_n : A_n$.
 
 <a id="log-431"></a>
 
-- Label `proofs:cor:unit-conservative`; [sections/s5-proofs.tex:1790–1795](../sections/s5-proofs.tex#L1790); Section 5.4 (Proofs as linear terms).
+- Label `proofs:cor:unit-conservative`; [sections/s5-proofs.tex:1792–1797](../sections/s5-proofs.tex#L1792); Section 5.4 (Proofs as linear terms).
 - Proofs: [sections/app-proofs-proofs.tex:2075–2081](../sections/app-proofs-proofs.tex#L2075).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.33](#log-430).
@@ -2935,7 +2935,7 @@ $\beta\eta$-equal.
 
 <a id="log-432"></a>
 
-- Label `proofs:rem:unit-terms`; [sections/s5-proofs.tex:1808–1833](../sections/s5-proofs.tex#L1808); Section 5.4 (Proofs as linear terms).
+- Label `proofs:rem:unit-terms`; [sections/s5-proofs.tex:1810–1835](../sections/s5-proofs.tex#L1810); Section 5.4 (Proofs as linear terms).
 - Proofs: [sections/app-proofs-proofs.tex:2083–2156](../sections/app-proofs-proofs.tex#L2083).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 2.8](#log-008), [Theorem 5.33](#log-430).
@@ -2972,7 +2972,7 @@ which is compact closed (Theorem~\ref{thm:prog}). With the unit, then,
 
 <a id="log-630"></a>
 
-- Label `def:structures`; [sections/s5-proofs.tex:1891–1934](../sections/s5-proofs.tex#L1891); Section 5.5 (Units, boxes and jumps).
+- Label `def:structures`; [sections/s5-proofs.tex:1893–1936](../sections/s5-proofs.tex#L1893); Section 5.5 (Units, boxes and jumps).
 - Fingerprint `b172fca1591664ef`.
 
 ```latex
@@ -3024,7 +3024,7 @@ Let $\vdash \Theta$ be a sequent of MELL with units.
 
 <a id="log-631"></a>
 
-- Label `def:level-graphs`; [sections/s5-proofs.tex:1942–1966](../sections/s5-proofs.tex#L1942); Section 5.5 (Units, boxes and jumps).
+- Label `def:level-graphs`; [sections/s5-proofs.tex:1944–1968](../sections/s5-proofs.tex#L1944); Section 5.5 (Units, boxes and jumps).
 - Fingerprint `590aabcf0670c485`.
 
 ```latex
@@ -3057,7 +3057,7 @@ $\ell$ be a level.
 
 <a id="log-632"></a>
 
-- Label `thm:jumps`; [sections/s5-proofs.tex:1983–2006](../sections/s5-proofs.tex#L1983); Section 5.5 (Units, boxes and jumps).
+- Label `thm:jumps`; [sections/s5-proofs.tex:1985–2008](../sections/s5-proofs.tex#L1985); Section 5.5 (Units, boxes and jumps).
 - Proofs: [sections/app-proofs-proofs.tex:2167–2182](../sections/app-proofs-proofs.tex#L2167), [sections/app-proofs-proofs.tex:2184–2237](../sections/app-proofs-proofs.tex#L2184), [sections/app-proofs-proofs.tex:2239–2284](../sections/app-proofs-proofs.tex#L2239), [sections/app-proofs-proofs.tex:2286–2378](../sections/app-proofs-proofs.tex#L2286), [sections/app-proofs-proofs.tex:2380–2413](../sections/app-proofs-proofs.tex#L2380).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.34](#log-407).
@@ -3094,7 +3094,7 @@ $\ell$ be a level.
 
 <a id="log-633"></a>
 
-- Label `cor:erased-results`; [sections/s5-proofs.tex:2021–2036](../sections/s5-proofs.tex#L2021); Section 5.5 (Units, boxes and jumps).
+- Label `cor:erased-results`; [sections/s5-proofs.tex:2023–2038](../sections/s5-proofs.tex#L2023); Section 5.5 (Units, boxes and jumps).
 - Proofs: [sections/app-proofs-proofs.tex:2415–2466](../sections/app-proofs-proofs.tex#L2415).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.40](#log-632).
@@ -3121,8 +3121,8 @@ that, at every level, every switching graph with these jumps is a tree.
 
 <a id="log-057"></a>
 
-- Label `lem:stars`; [sections/s5-proofs.tex:2164–2183](../sections/s5-proofs.tex#L2164); Section 5.6 (Linkings).
-- Proofs: [sections/s5-proofs.tex:2193–2211](../sections/s5-proofs.tex#L2193).
+- Label `lem:stars`; [sections/s5-proofs.tex:2166–2185](../sections/s5-proofs.tex#L2166); Section 5.6 (Linkings).
+- Proofs: [sections/s5-proofs.tex:2195–2213](../sections/s5-proofs.tex#L2195).
 - Status: by hand, proof in the paper; also Lean, on the series at 1, Contraction.AtOne.Series.execution_add_caps, with every accepted interaction isomorphic to a capping, which has one automorphism, Contraction.AtOne.exists_instanceIso_capping and Contraction.AtOne.autCard_capping, and the last sentence, Contraction.AtOne.solvable_capping_of_var, Contraction.AtOne.mk_resolvent_capping_of_var and Contraction.AtOne.Series.execution_add_caps_of_var, at main 01d262a2
 - Lean: [`Contraction.AtOne.Series.execution_add_caps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cappings.lean#L1191), [`Contraction.AtOne.exists_instanceIso_capping`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cappings.lean#L435), [`Contraction.AtOne.autCard_capping`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cappings.lean#L666), [`Contraction.AtOne.solvable_capping_of_var`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cappings.lean#L904), [`Contraction.AtOne.mk_resolvent_capping_of_var`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cappings.lean#L1024), [`Contraction.AtOne.Series.execution_add_caps_of_var`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cappings.lean#L1063).
 - Cites: [Lemma 2.6](#log-006), [Lemma 2.3](#log-003).
@@ -3154,8 +3154,8 @@ of the caps without their literals on $A$.
 
 <a id="log-058"></a>
 
-- Label `proofs:prop:lowering`; [sections/s5-proofs.tex:2400–2405](../sections/s5-proofs.tex#L2400); Section 5.7 (Beyond linkings).
-- Proofs: [sections/s5-proofs.tex:2408–2416](../sections/s5-proofs.tex#L2408).
+- Label `proofs:prop:lowering`; [sections/s5-proofs.tex:2402–2407](../sections/s5-proofs.tex#L2402); Section 5.7 (Beyond linkings).
+- Proofs: [sections/s5-proofs.tex:2410–2418](../sections/s5-proofs.tex#L2410).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.2](#log-047), [Lemma 2.14](#log-013).
 - Cited by: [Remark 5.46](#log-061), [Corollary 5.63](#log-178).
@@ -3172,7 +3172,7 @@ is not the series of a linking.
 
 <a id="log-059"></a>
 
-- Label `lem:block-tests`; [sections/s5-proofs.tex:2488–2498](../sections/s5-proofs.tex#L2488); Section 5.8 (Slack types).
+- Label `lem:block-tests`; [sections/s5-proofs.tex:2490–2500](../sections/s5-proofs.tex#L2490); Section 5.8 (Slack types).
 - Proofs: [sections/app-proofs-proofs.tex:2641–2658](../sections/app-proofs-proofs.tex#L2641).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.42](#log-057), [Lemma 5.54](#log-610).
@@ -3196,8 +3196,8 @@ the block tests of a switching of $F$.
 
 <a id="log-060"></a>
 
-- Label `rem:slack-closed`; [sections/s5-proofs.tex:2573–2580](../sections/s5-proofs.tex#L2573); Section 5.8 (Slack types).
-- Proofs: [sections/s5-proofs.tex:2583–2598](../sections/s5-proofs.tex#L2583).
+- Label `rem:slack-closed`; [sections/s5-proofs.tex:2575–2582](../sections/s5-proofs.tex#L2575); Section 5.8 (Slack types).
+- Proofs: [sections/s5-proofs.tex:2585–2600](../sections/s5-proofs.tex#L2585).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.7](#log-052).
 - Cited by: [Theorem 5.56](#log-066), [Theorem 5.115](#log-070).
@@ -3216,7 +3216,7 @@ for different atoms, eight.
 
 <a id="log-061"></a>
 
-- Label `rem:slack`; [sections/s5-proofs.tex:2603–2714](../sections/s5-proofs.tex#L2603); Section 5.8 (Slack types).
+- Label `rem:slack`; [sections/s5-proofs.tex:2605–2716](../sections/s5-proofs.tex#L2605); Section 5.8 (Slack types).
 - Status: cited, Tan Thm 2.2.14; Schalk and Steele Thms 4.24 and 5.11; Haghverdi Thm 10.6.11; Loader Thm 10; Abramsky and Jagadeesan Thm 1; Blute and Scott Thm 10.3; Devarajan, Hughes, Plotkin and Pratt Thms 9.25, 10.8 and 10.9; Ragot, Seiller and Tortora de Falco Thm 88
 - Cites: [Theorem 5.7](#log-052), [Theorem 8.29](#log-468), [Remark 8.32](#log-662), [Theorem 8.33](#log-663), [Proposition 5.4](#log-049), [Proposition 5.43](#log-058), [Theorem 5.5](#log-050), [Proposition 5.9](#log-053), [Proposition 3.17](#log-025), [Theorem 5.10](#log-054), [Corollary 5.63](#log-178), [Lemma 5.99](#log-196), [Theorem 5.100](#log-194), [Theorem 5.70](#log-193), [Theorem 5.32](#log-405), [Proposition 7.4](#log-090), [Lemma 5.117](#log-072), [Lemma 5.44](#log-059), [Theorem 5.56](#log-066).
 - Cites sections: `sec:closed-proofs`, `proofs:sec:cut`.
@@ -3340,7 +3340,7 @@ restricted.
 
 <a id="log-062"></a>
 
-- Label `proofs:prop:wire`; [sections/s5-proofs.tex:2735–2758](../sections/s5-proofs.tex#L2735); Section 5.9 (The closed wire).
+- Label `proofs:prop:wire`; [sections/s5-proofs.tex:2737–2760](../sections/s5-proofs.tex#L2737); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:2805–2858](../sections/app-proofs-proofs.tex#L2805).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.42](#log-057), [Lemma 2.14](#log-013), [Theorem 5.5](#log-050), [Proposition 5.4](#log-049).
@@ -3376,7 +3376,7 @@ For $0 < l, m \le 1$ and a ground term $c$, let
 
 <a id="log-199"></a>
 
-- Label `proofs:cor:pow-closure`; [sections/s5-proofs.tex:2776–2781](../sections/s5-proofs.tex#L2776); Section 5.9 (The closed wire).
+- Label `proofs:cor:pow-closure`; [sections/s5-proofs.tex:2778–2783](../sections/s5-proofs.tex#L2778); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:2860–2906](../sections/app-proofs-proofs.tex#L2860).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.47](#log-062), [Lemma 5.42](#log-057).
@@ -3393,7 +3393,7 @@ of the proof net of $D^* \tm D$.
 
 <a id="log-173"></a>
 
-- Label `proofs:thm:weight-foci`; [sections/s5-proofs.tex:2819–2832](../sections/s5-proofs.tex#L2819); Section 5.9 (The closed wire).
+- Label `proofs:thm:weight-foci`; [sections/s5-proofs.tex:2821–2834](../sections/s5-proofs.tex#L2821); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:2908–3030](../sections/app-proofs-proofs.tex#L2908).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.14](#log-013), [Proposition 5.47](#log-062), [Lemma 5.42](#log-057).
@@ -3418,7 +3418,7 @@ $\theta \in (0, 1)$.
 
 <a id="log-189"></a>
 
-- Label `proofs:thm:wire-gapped`; [sections/s5-proofs.tex:2860–2869](../sections/s5-proofs.tex#L2860); Section 5.9 (The closed wire).
+- Label `proofs:thm:wire-gapped`; [sections/s5-proofs.tex:2862–2871](../sections/s5-proofs.tex#L2862); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3717–3782](../sections/app-proofs-proofs.tex#L3717).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.56](#log-066), [Proposition 5.62](#log-069), [Lemma 5.42](#log-057), [Lemma 5.3](#log-048), [Proposition 5.4](#log-049).
@@ -3440,7 +3440,7 @@ and the wire is closed (Theorem~\ref{thm:closed-wire}).
 
 <a id="log-174"></a>
 
-- Label `proofs:prop:open-wire`; [sections/s5-proofs.tex:2895–2911](../sections/s5-proofs.tex#L2895); Section 5.9 (The closed wire).
+- Label `proofs:prop:open-wire`; [sections/s5-proofs.tex:2897–2913](../sections/s5-proofs.tex#L2897); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3032–3096](../sections/app-proofs-proofs.tex#L3032).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Lemma 5.42](#log-057), [Theorem 5.56](#log-066).
@@ -3469,8 +3469,8 @@ and neither \intv\ nor \tgt\ types characterise the proofs of $\alpha^*
 
 <a id="log-063"></a>
 
-- Label `proofs:lem:star-probes`; [sections/s5-proofs.tex:2951–2965](../sections/s5-proofs.tex#L2951); Section 5.9 (The closed wire).
-- Proofs: [sections/s5-proofs.tex:2968–2979](../sections/s5-proofs.tex#L2968).
+- Label `proofs:lem:star-probes`; [sections/s5-proofs.tex:2953–2967](../sections/s5-proofs.tex#L2953); Section 5.9 (The closed wire).
+- Proofs: [sections/s5-proofs.tex:2970–2981](../sections/s5-proofs.tex#L2970).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.42](#log-057).
 - Cited by: [Lemma 5.53](#log-064).
@@ -3496,7 +3496,7 @@ of caps is solvable and marks no cap.
 
 <a id="log-064"></a>
 
-- Label `proofs:lem:cut-out`; [sections/s5-proofs.tex:2981–2996](../sections/s5-proofs.tex#L2981); Section 5.9 (The closed wire).
+- Label `proofs:lem:cut-out`; [sections/s5-proofs.tex:2983–2998](../sections/s5-proofs.tex#L2983); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3098–3211](../sections/app-proofs-proofs.tex#L3098).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.42](#log-057), [Lemma 5.52](#log-063), [Lemma 2.3](#log-003).
@@ -3524,7 +3524,7 @@ $\{\sy a_i\}$.
 
 <a id="log-610"></a>
 
-- Label `lem:leaf-part-blocks`; [sections/s5-proofs.tex:3047–3066](../sections/s5-proofs.tex#L3047); Section 5.9 (The closed wire).
+- Label `lem:leaf-part-blocks`; [sections/s5-proofs.tex:3049–3068](../sections/s5-proofs.tex#L3049); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3213–3275](../sections/app-proofs-proofs.tex#L3213).
 - Status: by hand, proof in the paper; also Lean, (1) and (2), for tight types only, in the scope recorded for Lemma proofs:lem:rec-blocks: on the series at 1 in one set of symbols, not for the types of Prog, for formulas with distinct leaves, at any focus, for any record map and any leaf parts with (L1) and (L2), Contraction.AtOne.blockTests_mem_tests, Contraction.AtOne.execution_mem_block and Contraction.AtOne.execution_mem_tensor; no instance for slack or interval types (Lemmas lem:block-tests and lem:closed-block-tests) is stated, at main 01d262a2
 - Lean: [`Contraction.AtOne.blockTests_mem_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1086), [`Contraction.AtOne.execution_mem_block`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1094), [`Contraction.AtOne.execution_mem_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1104).
@@ -3557,7 +3557,7 @@ Then, for any shifts of the blocks:
 
 <a id="log-065"></a>
 
-- Label `lem:closed-block-tests`; [sections/s5-proofs.tex:3083–3102](../sections/s5-proofs.tex#L3083); Section 5.9 (The closed wire).
+- Label `lem:closed-block-tests`; [sections/s5-proofs.tex:3085–3104](../sections/s5-proofs.tex#L3085); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3277–3293](../sections/app-proofs-proofs.tex#L3277).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.7](#log-052), [Lemma 5.44](#log-059), [Lemma 5.54](#log-610), [Lemma 5.53](#log-064).
@@ -3590,8 +3590,8 @@ interpretation with the connectives of \intv\ types.
 
 <a id="log-066"></a>
 
-- Label `thm:closed-wire`; [sections/s5-proofs.tex:3114–3133](../sections/s5-proofs.tex#L3114); Section 5.9 (The closed wire).
-- Proofs: [sections/s5-proofs.tex:3136–3143](../sections/s5-proofs.tex#L3136), [sections/app-proofs-proofs.tex:3295–3320](../sections/app-proofs-proofs.tex#L3295).
+- Label `thm:closed-wire`; [sections/s5-proofs.tex:3116–3135](../sections/s5-proofs.tex#L3116); Section 5.9 (The closed wire).
+- Proofs: [sections/s5-proofs.tex:3138–3145](../sections/s5-proofs.tex#L3138), [sections/app-proofs-proofs.tex:3295–3320](../sections/app-proofs-proofs.tex#L3295).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.45](#log-060), [Proposition 5.2](#log-047), [Lemma 5.53](#log-064), [Lemma 5.3](#log-048), [Theorem 5.7](#log-052), [Lemma 5.44](#log-059), [Lemma 5.55](#log-065), [Definition 4.9](#log-036), [Theorem 4.11](#log-038).
 - Cites sections: `proofs:app-slack`.
@@ -3623,7 +3623,7 @@ implies~(iii), and (ii) and~(v) are equivalent.
 
 <a id="log-175"></a>
 
-- Label `proofs:prop:one-symbol`; [sections/s5-proofs.tex:3185–3211](../sections/s5-proofs.tex#L3185); Section 5.9 (The closed wire).
+- Label `proofs:prop:one-symbol`; [sections/s5-proofs.tex:3187–3213](../sections/s5-proofs.tex#L3187); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3322–3428](../sections/app-proofs-proofs.tex#L3322).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.53](#log-064), [Lemma 5.42](#log-057), [Lemma 2.14](#log-013), [Theorem 6.9](#log-083).
@@ -3662,7 +3662,7 @@ At $\Fe$, on the points of $\{\sy a\}$ with the sign $+$:
 
 <a id="log-176"></a>
 
-- Label `proofs:prop:free-bases`; [sections/s5-proofs.tex:3255–3279](../sections/s5-proofs.tex#L3255); Section 5.9 (The closed wire).
+- Label `proofs:prop:free-bases`; [sections/s5-proofs.tex:3257–3281](../sections/s5-proofs.tex#L3257); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3430–3659](../sections/app-proofs-proofs.tex#L3430).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.57](#log-175), [Lemma 2.3](#log-003), [Proposition 5.47](#log-062), [Theorem 5.7](#log-052), [Lemma 5.55](#log-065), [Lemma 5.44](#log-059), [Definition 4.9](#log-036).
@@ -3700,7 +3700,7 @@ for the type $(R_F, U_F, X_F)$.
 
 <a id="log-177"></a>
 
-- Label `proofs:rem:pow-bases`; [sections/s5-proofs.tex:3299–3318](../sections/s5-proofs.tex#L3299); Section 5.9 (The closed wire).
+- Label `proofs:rem:pow-bases`; [sections/s5-proofs.tex:3301–3320](../sections/s5-proofs.tex#L3301); Section 5.9 (The closed wire).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.58](#log-176).
 - Fingerprint `24d42947aec0a5d8`.
@@ -3730,7 +3730,7 @@ $\emptyconf + s$.
 
 <a id="log-067"></a>
 
-- Label `proofs:thm:plain-free`; [sections/s5-proofs.tex:3331–3339](../sections/s5-proofs.tex#L3331); Section 5.9 (The closed wire).
+- Label `proofs:thm:plain-free`; [sections/s5-proofs.tex:3333–3341](../sections/s5-proofs.tex#L3333); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3661–3715](../sections/app-proofs-proofs.tex#L3661).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.47](#log-062), [Lemma 5.53](#log-064), [Theorem 5.7](#log-052), [Lemma 5.55](#log-065), [Lemma 5.44](#log-059), [Theorem 4.11](#log-038), [Proposition 5.2](#log-047), [Lemma 5.3](#log-048).
@@ -3751,8 +3751,8 @@ the only point of $\cl\eqto{w}$ without plain terms.
 
 <a id="log-068"></a>
 
-- Label `proofs:cor:erasure`; [sections/s5-proofs.tex:3358–3364](../sections/s5-proofs.tex#L3358); Section 5.9 (The closed wire).
-- Proofs: [sections/s5-proofs.tex:3367–3374](../sections/s5-proofs.tex#L3367).
+- Label `proofs:cor:erasure`; [sections/s5-proofs.tex:3360–3366](../sections/s5-proofs.tex#L3360); Section 5.9 (The closed wire).
+- Proofs: [sections/s5-proofs.tex:3369–3376](../sections/s5-proofs.tex#L3369).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.60](#log-067), [Corollary 5.28](#log-056), [Proposition 5.2](#log-047), [Theorem 5.7](#log-052).
 - Fingerprint `d820521a450e5f70`, proofs `d0fdc30170223496`.
@@ -3769,7 +3769,7 @@ $\Fe$ (Corollary~\ref{cor:compare}(2)), $\zs$ is a uniform point of $D^*
 
 <a id="log-069"></a>
 
-- Label `proofs:prop:q-plus`; [sections/s5-proofs.tex:3390–3395](../sections/s5-proofs.tex#L3390); Section 5.9 (The closed wire).
+- Label `proofs:prop:q-plus`; [sections/s5-proofs.tex:3392–3397](../sections/s5-proofs.tex#L3392); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3784–3859](../sections/app-proofs-proofs.tex#L3784).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Lemma 5.42](#log-057), [Lemma 2.14](#log-013), [Lemma 5.3](#log-048), [Theorem 5.56](#log-066).
@@ -3787,8 +3787,8 @@ its proof nets.
 
 <a id="log-178"></a>
 
-- Label `proofs:cor:third-class`; [sections/s5-proofs.tex:3415–3431](../sections/s5-proofs.tex#L3415); Section 5.9 (The closed wire).
-- Proofs: [sections/s5-proofs.tex:3434–3465](../sections/s5-proofs.tex#L3434).
+- Label `proofs:cor:third-class`; [sections/s5-proofs.tex:3417–3433](../sections/s5-proofs.tex#L3417); Section 5.9 (The closed wire).
+- Proofs: [sections/s5-proofs.tex:3436–3467](../sections/s5-proofs.tex#L3436).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Proposition 5.22](#log-172), [Theorem 5.56](#log-066), [Remark 5.46](#log-061), [Proposition 5.4](#log-049), [Proposition 5.9](#log-053), [Proposition 5.43](#log-058), [Theorem 5.10](#log-054), [Theorem 5.5](#log-050), [Proposition 5.51](#log-174), [Proposition 5.62](#log-069), [Proposition 5.47](#log-062).
 - Cited by: [Remark 5.46](#log-061), [Proposition 5.68](#log-191).
@@ -3816,7 +3816,7 @@ its proof nets.
 
 <a id="log-185"></a>
 
-- Label `proofs:thm:d-uniform`; [sections/s5-proofs.tex:3497–3509](../sections/s5-proofs.tex#L3497); Section 5.9 (The closed wire).
+- Label `proofs:thm:d-uniform`; [sections/s5-proofs.tex:3499–3511](../sections/s5-proofs.tex#L3499); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3861–3884](../sections/app-proofs-proofs.tex#L3861).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Lemma 5.99](#log-196), [Lemma 5.17](#log-183).
@@ -3841,8 +3841,8 @@ Let $\foc$ stack on a gapped shift set, and consider \tgt\ types.
 
 <a id="log-180"></a>
 
-- Label `proofs:cor:identity-alone`; [sections/s5-proofs.tex:3523–3537](../sections/s5-proofs.tex#L3523); Section 5.9 (The closed wire).
-- Proofs: [sections/s5-proofs.tex:3540–3567](../sections/s5-proofs.tex#L3540).
+- Label `proofs:cor:identity-alone`; [sections/s5-proofs.tex:3525–3539](../sections/s5-proofs.tex#L3525); Section 5.9 (The closed wire).
+- Proofs: [sections/s5-proofs.tex:3542–3569](../sections/s5-proofs.tex#L3542).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.64](#log-185), [Lemma 5.3](#log-048).
 - Cited by: [Corollary 5.101](#log-195).
@@ -3868,7 +3868,7 @@ Consider \tgt\ types.
 
 <a id="log-186"></a>
 
-- Label `proofs:rem:family-foci`; [sections/s5-proofs.tex:3574–3603](../sections/s5-proofs.tex#L3574); Section 5.9 (The closed wire).
+- Label `proofs:rem:family-foci`; [sections/s5-proofs.tex:3576–3605](../sections/s5-proofs.tex#L3576); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3886–3953](../sections/app-proofs-proofs.tex#L3886).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.64](#log-185).
@@ -3909,7 +3909,7 @@ Let $\foc$ isolate $\emptyconf$, unless stated otherwise.
 
 <a id="log-190"></a>
 
-- Label `proofs:thm:scalar-points`; [sections/s5-proofs.tex:3621–3656](../sections/s5-proofs.tex#L3621); Section 5.9 (The closed wire).
+- Label `proofs:thm:scalar-points`; [sections/s5-proofs.tex:3623–3658](../sections/s5-proofs.tex#L3623); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:3955–4059](../sections/app-proofs-proofs.tex#L3955).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.12](#log-055), [Lemma 2.14](#log-013), [Remark 5.11](#log-187), [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Proposition 5.14](#log-182), [Lemma 5.42](#log-057).
@@ -3958,7 +3958,7 @@ Consider \tgt\ types.
 
 <a id="log-191"></a>
 
-- Label `proofs:prop:ge-sw`; [sections/s5-proofs.tex:3682–3696](../sections/s5-proofs.tex#L3682); Section 5.9 (The closed wire).
+- Label `proofs:prop:ge-sw`; [sections/s5-proofs.tex:3684–3698](../sections/s5-proofs.tex#L3684); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:4061–4112](../sections/app-proofs-proofs.tex#L4061).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.63](#log-178), [Remark 5.11](#log-187), [Theorem 5.67](#log-190), [Proposition 5.62](#log-069), [Theorem 5.50](#log-189), [Proposition 5.22](#log-172).
@@ -3985,7 +3985,7 @@ Consider \tgt\ types.
 
 <a id="log-192"></a>
 
-- Label `proofs:prop:register-design`; [sections/s5-proofs.tex:3727–3734](../sections/s5-proofs.tex#L3727); Section 5.9 (The closed wire).
+- Label `proofs:prop:register-design`; [sections/s5-proofs.tex:3729–3736](../sections/s5-proofs.tex#L3729); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:4114–4287](../sections/app-proofs-proofs.tex#L4114).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.42](#log-057), [Lemma 2.14](#log-013), [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Proposition 5.14](#log-182), [Lemma 5.12](#log-055), [Lemma 5.17](#log-183), [Lemma 5.97](#log-197).
@@ -4006,7 +4006,7 @@ a gain from some level (Section~\ref{sec:every-formula}).
 
 <a id="log-193"></a>
 
-- Label `proofs:thm:gain`; [sections/s5-proofs.tex:3812–3853](../sections/s5-proofs.tex#L3812); Section 5.9 (The closed wire).
+- Label `proofs:thm:gain`; [sections/s5-proofs.tex:3814–3855](../sections/s5-proofs.tex#L3814); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:4289–4625](../sections/app-proofs-proofs.tex#L4289).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.99](#log-196), [Theorem 5.64](#log-185), [Proposition 5.69](#log-192), [Remark 5.11](#log-187), [Theorem 5.67](#log-190), [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Proposition 5.14](#log-182), [Lemma 5.42](#log-057), [Lemma 5.3](#log-048), [Proposition 5.68](#log-191).
@@ -4061,7 +4061,7 @@ by~(4), at $\foc_{[1, \infty)}$, at $\foc^T_{\sy e}$ for $T = (\frac12,
 
 <a id="log-256"></a>
 
-- Label `proofs:lem:composites`; [sections/s5-proofs.tex:3902–3922](../sections/s5-proofs.tex#L3902); Section 5.9 (The closed wire).
+- Label `proofs:lem:composites`; [sections/s5-proofs.tex:3904–3924](../sections/s5-proofs.tex#L3904); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:4627–4680](../sections/app-proofs-proofs.tex#L4627).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.12](#log-055).
@@ -4094,8 +4094,8 @@ Fix a focus, and consider \tgt\ types.
 
 <a id="log-257"></a>
 
-- Label `proofs:cor:powers`; [sections/s5-proofs.tex:3925–3931](../sections/s5-proofs.tex#L3925); Section 5.9 (The closed wire).
-- Proofs: [sections/s5-proofs.tex:3934–3939](../sections/s5-proofs.tex#L3934).
+- Label `proofs:cor:powers`; [sections/s5-proofs.tex:3927–3933](../sections/s5-proofs.tex#L3927); Section 5.9 (The closed wire).
+- Proofs: [sections/s5-proofs.tex:3936–3941](../sections/s5-proofs.tex#L3936).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.71](#log-256).
 - Cited by: [Proposition 5.94](#log-321).
@@ -4113,7 +4113,7 @@ point has $\lambda_j(c) \ge 1$.
 
 <a id="log-200"></a>
 
-- Label `proofs:prop:five-conditions`; [sections/s5-proofs.tex:3977–3998](../sections/s5-proofs.tex#L3977); Section 5.9 (The closed wire).
+- Label `proofs:prop:five-conditions`; [sections/s5-proofs.tex:3979–4000](../sections/s5-proofs.tex#L3979); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:4682–4897](../sections/app-proofs-proofs.tex#L4682).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.47](#log-062), [Lemma 5.42](#log-057), [Lemma 2.14](#log-013), [Proposition 5.68](#log-191), [Proposition 3.17](#log-025), [Proposition 5.22](#log-172), [Theorem 5.67](#log-190), [Remark 5.11](#log-187), [Theorem 5.10](#log-054), [Lemma 3.10](#log-018), [Lemma 5.12](#log-055), [Theorem 5.70](#log-193), [Lemma 5.91](#log-259).
@@ -4147,7 +4147,7 @@ Consider \tgt\ types.
 
 <a id="log-233"></a>
 
-- Label `proofs:thm:diagonal-classes`; [sections/s5-proofs.tex:4081–4086](../sections/s5-proofs.tex#L4081); Section 5.9 (The closed wire).
+- Label `proofs:thm:diagonal-classes`; [sections/s5-proofs.tex:4083–4088](../sections/s5-proofs.tex#L4083); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:4899–5085](../sections/app-proofs-proofs.tex#L4899).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.18](#log-230), [Theorem 5.10](#log-054), [Lemma 2.14](#log-013), [Lemma 5.19](#log-231), [Lemma 5.42](#log-057), [Lemma 2.3](#log-003).
@@ -4165,7 +4165,7 @@ is not $E_1$ is $(c, d)$-diagonal.
 
 <a id="log-234"></a>
 
-- Label `proofs:lem:wires`; [sections/s5-proofs.tex:4106–4127](../sections/s5-proofs.tex#L4106); Section 5.9 (The closed wire).
+- Label `proofs:lem:wires`; [sections/s5-proofs.tex:4108–4129](../sections/s5-proofs.tex#L4108); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5087–5132](../sections/app-proofs-proofs.tex#L5087).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 5.76](#log-611), [Theorem 5.77](#log-258), [Proposition 5.84](#log-329), [Proposition 5.89](#log-241).
@@ -4198,7 +4198,7 @@ d)$-diagonal, and $0$ otherwise.
 
 <a id="log-611"></a>
 
-- Label `proofs:lem:one-term-registers`; [sections/s5-proofs.tex:4148–4195](../sections/s5-proofs.tex#L4148); Section 5.9 (The closed wire).
+- Label `proofs:lem:one-term-registers`; [sections/s5-proofs.tex:4150–4197](../sections/s5-proofs.tex#L4150); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5134–5285](../sections/app-proofs-proofs.tex#L5134).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Proposition 5.69](#log-192), [Lemma 2.14](#log-013), [Lemma 5.42](#log-057), [Theorem 5.10](#log-054), [Theorem 5.74](#log-233), [Lemma 5.75](#log-234), [Lemma 5.12](#log-055).
@@ -4258,7 +4258,7 @@ empty, and consider \tgt\ types.
 
 <a id="log-258"></a>
 
-- Label `proofs:thm:one-term-gap`; [sections/s5-proofs.tex:4210–4224](../sections/s5-proofs.tex#L4210); Section 5.9 (The closed wire).
+- Label `proofs:thm:one-term-gap`; [sections/s5-proofs.tex:4212–4226](../sections/s5-proofs.tex#L4212); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5287–5350](../sections/app-proofs-proofs.tex#L5287).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.76](#log-611), [Theorem 5.70](#log-193), [Lemma 5.85](#log-237), [Lemma 5.3](#log-048), [Theorem 5.74](#log-233), [Lemma 5.75](#log-234).
@@ -4285,7 +4285,7 @@ S_\foc(E_1)$.
 
 <a id="log-235"></a>
 
-- Label `proofs:cor:one-term`; [sections/s5-proofs.tex:4227–4241](../sections/s5-proofs.tex#L4227); Section 5.9 (The closed wire).
+- Label `proofs:cor:one-term`; [sections/s5-proofs.tex:4229–4243](../sections/s5-proofs.tex#L4229); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5352–5362](../sections/app-proofs-proofs.tex#L5352).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.77](#log-258).
@@ -4311,7 +4311,7 @@ $h = 1$, and at $\foc_{T, h}$.
 
 <a id="log-323"></a>
 
-- Label `proofs:thm:one-term-anchor`; [sections/s5-proofs.tex:4274–4280](../sections/s5-proofs.tex#L4274); Section 5.9 (The closed wire).
+- Label `proofs:thm:one-term-anchor`; [sections/s5-proofs.tex:4276–4282](../sections/s5-proofs.tex#L4276); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5364–5441](../sections/app-proofs-proofs.tex#L5364).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.77](#log-258), [Lemma 5.76](#log-611), [Theorem 5.70](#log-193), [Lemma 5.85](#log-237).
@@ -4330,7 +4330,7 @@ $\foc$ accepts $\zs$, these series for $\rho = 0$ as well.
 
 <a id="log-324"></a>
 
-- Label `proofs:cor:gap-or-anchor`; [sections/s5-proofs.tex:4283–4290](../sections/s5-proofs.tex#L4283); Section 5.9 (The closed wire).
+- Label `proofs:cor:gap-or-anchor`; [sections/s5-proofs.tex:4285–4292](../sections/s5-proofs.tex#L4285); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5443–5449](../sections/app-proofs-proofs.tex#L5443).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.77](#log-258), [Theorem 5.79](#log-323).
@@ -4349,7 +4349,7 @@ and has no gap, these series for $\rho = 0$ as well.
 
 <a id="log-236"></a>
 
-- Label `proofs:rem:one-term-foci`; [sections/s5-proofs.tex:4312–4339](../sections/s5-proofs.tex#L4312); Section 5.9 (The closed wire).
+- Label `proofs:rem:one-term-foci`; [sections/s5-proofs.tex:4314–4341](../sections/s5-proofs.tex#L4314); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5451–5514](../sections/app-proofs-proofs.tex#L5451).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.20](#log-232), [Remark 5.11](#log-187), [Theorem 5.67](#log-190), [Lemma 5.76](#log-611).
@@ -4388,7 +4388,7 @@ and has no gap, these series for $\rho = 0$ as well.
 
 <a id="log-327"></a>
 
-- Label `proofs:prop:one-term-products`; [sections/s5-proofs.tex:4364–4382](../sections/s5-proofs.tex#L4364); Section 5.9 (The closed wire).
+- Label `proofs:prop:one-term-products`; [sections/s5-proofs.tex:4366–4384](../sections/s5-proofs.tex#L4366); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5516–5542](../sections/app-proofs-proofs.tex#L5516).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.76](#log-611), [Lemma 5.91](#log-259), [Lemma 5.85](#log-237).
@@ -4419,7 +4419,7 @@ that is a sum of clauses $w_j(s)$, and let $b_1 \ne b_2$ be ground terms.
 
 <a id="log-328"></a>
 
-- Label `proofs:prop:one-term-sufficient`; [sections/s5-proofs.tex:4393–4405](../sections/s5-proofs.tex#L4393); Section 5.9 (The closed wire).
+- Label `proofs:prop:one-term-sufficient`; [sections/s5-proofs.tex:4395–4407](../sections/s5-proofs.tex#L4395); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5544–5558](../sections/app-proofs-proofs.tex#L5544).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.76](#log-611).
@@ -4444,7 +4444,7 @@ types.
 
 <a id="log-329"></a>
 
-- Label `proofs:prop:focus-hb`; [sections/s5-proofs.tex:4422–4446](../sections/s5-proofs.tex#L4422); Section 5.9 (The closed wire).
+- Label `proofs:prop:focus-hb`; [sections/s5-proofs.tex:4424–4448](../sections/s5-proofs.tex#L4424); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5560–5709](../sections/app-proofs-proofs.tex#L5560).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.77](#log-258), [Lemma 5.76](#log-611), [Proposition 5.82](#log-327), [Theorem 5.70](#log-193), [Proposition 5.83](#log-328), [Theorem 5.79](#log-323), [Lemma 5.85](#log-237), [Lemma 2.14](#log-013), [Lemma 5.42](#log-057), [Lemma 5.75](#log-234).
@@ -4480,7 +4480,7 @@ neither a gap nor an anchor, and it rejects $\zs$. Consider \tgt\ types.
 
 <a id="log-237"></a>
 
-- Label `proofs:lem:symmetries`; [sections/s5-proofs.tex:4482–4488](../sections/s5-proofs.tex#L4482); Section 5.9 (The closed wire).
+- Label `proofs:lem:symmetries`; [sections/s5-proofs.tex:4484–4490](../sections/s5-proofs.tex#L4484); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5711–5761](../sections/app-proofs-proofs.tex#L5711).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Lemma 5.12](#log-055).
@@ -4499,7 +4499,7 @@ with $\lambda_j = 0$.
 
 <a id="log-238"></a>
 
-- Label `proofs:lem:leaves-without-wires`; [sections/s5-proofs.tex:4498–4512](../sections/s5-proofs.tex#L4498); Section 5.9 (The closed wire).
+- Label `proofs:lem:leaves-without-wires`; [sections/s5-proofs.tex:4500–4514](../sections/s5-proofs.tex#L4500); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5763–5801](../sections/app-proofs-proofs.tex#L5763).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Lemma 5.85](#log-237), [Lemma 2.14](#log-013), [Theorem 5.67](#log-190).
@@ -4526,7 +4526,7 @@ point of $D^* \tm D$ and $j$ a leaf of $D$.
 
 <a id="log-239"></a>
 
-- Label `proofs:cor:wires-every-leaf`; [sections/s5-proofs.tex:4515–4519](../sections/s5-proofs.tex#L4515); Section 5.9 (The closed wire).
+- Label `proofs:cor:wires-every-leaf`; [sections/s5-proofs.tex:4517–4521](../sections/s5-proofs.tex#L4517); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5803–5818](../sections/app-proofs-proofs.tex#L5803).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Lemma 5.86](#log-238).
@@ -4542,7 +4542,7 @@ at every leaf $j$.
 
 <a id="log-240"></a>
 
-- Label `proofs:cor:ground-designs`; [sections/s5-proofs.tex:4529–4537](../sections/s5-proofs.tex#L4529); Section 5.9 (The closed wire).
+- Label `proofs:cor:ground-designs`; [sections/s5-proofs.tex:4531–4539](../sections/s5-proofs.tex#L4531); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5803–5818](../sections/app-proofs-proofs.tex#L5803).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Lemma 5.86](#log-238).
@@ -4563,7 +4563,7 @@ $D^* \tm D$ for \tgt\ types.
 
 <a id="log-241"></a>
 
-- Label `proofs:prop:scale-points`; [sections/s5-proofs.tex:4552–4562](../sections/s5-proofs.tex#L4552); Section 5.9 (The closed wire).
+- Label `proofs:prop:scale-points`; [sections/s5-proofs.tex:4554–4564](../sections/s5-proofs.tex#L4554); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5820–5880](../sections/app-proofs-proofs.tex#L5820).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Theorem 5.10](#log-054), [Lemma 5.75](#log-234), [Lemma 5.12](#log-055), [Proposition 5.73](#log-200), [Remark 5.11](#log-187).
@@ -4585,7 +4585,7 @@ number $\theta$.
 
 <a id="log-242"></a>
 
-- Label `proofs:rem:counting-focus`; [sections/s5-proofs.tex:4584–4596](../sections/s5-proofs.tex#L4584); Section 5.9 (The closed wire).
+- Label `proofs:rem:counting-focus`; [sections/s5-proofs.tex:4586–4598](../sections/s5-proofs.tex#L4586); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5882–5922](../sections/app-proofs-proofs.tex#L5882).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Corollary 5.88](#log-240), [Proposition 3.11](#log-019), [Lemma 3.9](#log-017), [Theorem 5.67](#log-190).
@@ -4609,7 +4609,7 @@ Corollary~\ref{proofs:cor:ground-designs}.
 
 <a id="log-259"></a>
 
-- Label `proofs:lem:levelled-register`; [sections/s5-proofs.tex:4613–4623](../sections/s5-proofs.tex#L4613); Section 5.9 (The closed wire).
+- Label `proofs:lem:levelled-register`; [sections/s5-proofs.tex:4615–4625](../sections/s5-proofs.tex#L4615); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5924–5994](../sections/app-proofs-proofs.tex#L5924).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Proposition 5.69](#log-192), [Lemma 5.42](#log-057).
@@ -4632,8 +4632,8 @@ holds without~\textup{(N4)} when $\sigma$ is a sum of clauses $w_j(s)$.
 
 <a id="log-320"></a>
 
-- Label `proofs:cor:levelled-scale`; [sections/s5-proofs.tex:4626–4632](../sections/s5-proofs.tex#L4626); Section 5.9 (The closed wire).
-- Proofs: [sections/s5-proofs.tex:4635–4647](../sections/s5-proofs.tex#L4635).
+- Label `proofs:cor:levelled-scale`; [sections/s5-proofs.tex:4628–4634](../sections/s5-proofs.tex#L4628); Section 5.9 (The closed wire).
+- Proofs: [sections/s5-proofs.tex:4637–4649](../sections/s5-proofs.tex#L4637).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Corollary 5.88](#log-240), [Lemma 5.91](#log-259), [Lemma 5.86](#log-238).
 - Cited by: [Remark 5.93](#log-326), [Theorem 5.95](#log-322).
@@ -4651,7 +4651,7 @@ point of $D^* \tm D$ for \tgt\ types.
 
 <a id="log-326"></a>
 
-- Label `proofs:rem:levelled-zs`; [sections/s5-proofs.tex:4658–4666](../sections/s5-proofs.tex#L4658); Section 5.9 (The closed wire).
+- Label `proofs:rem:levelled-zs`; [sections/s5-proofs.tex:4660–4668](../sections/s5-proofs.tex#L4660); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:5996–6019](../sections/app-proofs-proofs.tex#L5996).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.92](#log-320), [Theorem 5.70](#log-193), [Proposition 5.73](#log-200), [Corollary 5.88](#log-240).
@@ -4671,7 +4671,7 @@ there, by Proposition~\ref{proofs:prop:five-conditions}(1).
 
 <a id="log-321"></a>
 
-- Label `proofs:prop:levelled-gap`; [sections/s5-proofs.tex:4671–4677](../sections/s5-proofs.tex#L4671); Section 5.9 (The closed wire).
+- Label `proofs:prop:levelled-gap`; [sections/s5-proofs.tex:4673–4679](../sections/s5-proofs.tex#L4673); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:6021–6056](../sections/app-proofs-proofs.tex#L6021).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Theorem 5.67](#log-190), [Lemma 5.85](#log-237), [Corollary 5.72](#log-257).
@@ -4690,7 +4690,7 @@ types.
 
 <a id="log-322"></a>
 
-- Label `proofs:thm:focus-lv`; [sections/s5-proofs.tex:4698–4711](../sections/s5-proofs.tex#L4698); Section 5.9 (The closed wire).
+- Label `proofs:thm:focus-lv`; [sections/s5-proofs.tex:4700–4713](../sections/s5-proofs.tex#L4700); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:6058–6133](../sections/app-proofs-proofs.tex#L6058).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Corollary 5.92](#log-320), [Corollary 5.88](#log-240), [Proposition 5.94](#log-321), [Theorem 5.67](#log-190), [Lemma 5.91](#log-259).
@@ -4716,7 +4716,7 @@ Proposition~\ref{proofs:prop:levelled-gap}, applies.
 
 <a id="log-325"></a>
 
-- Label `proofs:prop:levelled-undecided`; [sections/s5-proofs.tex:4727–4735](../sections/s5-proofs.tex#L4727); Section 5.9 (The closed wire).
+- Label `proofs:prop:levelled-undecided`; [sections/s5-proofs.tex:4729–4737](../sections/s5-proofs.tex#L4729); Section 5.9 (The closed wire).
 - Proofs: [sections/app-proofs-proofs.tex:6135–6199](../sections/app-proofs-proofs.tex#L6135).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Theorem 5.95](#log-322), [Lemma 5.91](#log-259), [Lemma 5.42](#log-057).
@@ -4736,7 +4736,7 @@ $D^* \tm D$ for \tgt\ types.
 
 <a id="log-197"></a>
 
-- Label `proofs:lem:registers`; [sections/s5-proofs.tex:4925–4941](../sections/s5-proofs.tex#L4925); Section 5.10 (Every formula in the third class).
+- Label `proofs:lem:registers`; [sections/s5-proofs.tex:4927–4943](../sections/s5-proofs.tex#L4927); Section 5.10 (Every formula in the third class).
 - Proofs: [sections/app-proofs-proofs.tex:6213–6614](../sections/app-proofs-proofs.tex#L6213).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.42](#log-057).
@@ -4766,7 +4766,7 @@ a proof of $G$ that uses the mix rule $m$ times.
 
 <a id="log-252"></a>
 
-- Label `proofs:rem:fixed-locks`; [sections/s5-proofs.tex:4978–5001](../sections/s5-proofs.tex#L4978); Section 5.10 (Every formula in the third class).
+- Label `proofs:rem:fixed-locks`; [sections/s5-proofs.tex:4980–5003](../sections/s5-proofs.tex#L4980); Section 5.10 (Every formula in the third class).
 - Proofs: [sections/app-proofs-proofs.tex:6616–6677](../sections/app-proofs-proofs.tex#L6616).
 - Status: by hand, proof in the paper
 - Fingerprint `e72242cf892edb54`, proofs `dc14bb9cf3932051`.
@@ -4800,7 +4800,7 @@ sets $Y_b$.
 
 <a id="log-196"></a>
 
-- Label `proofs:lem:shape`; [sections/s5-proofs.tex:5010–5026](../sections/s5-proofs.tex#L5010); Section 5.10 (Every formula in the third class).
+- Label `proofs:lem:shape`; [sections/s5-proofs.tex:5012–5028](../sections/s5-proofs.tex#L5012); Section 5.10 (Every formula in the third class).
 - Proofs: [sections/app-proofs-proofs.tex:6679–6987](../sections/app-proofs-proofs.tex#L6679).
 - Status: by hand, proof in the paper; the trap of the proof of case (1), for any shift system, read in one set of symbols over every model of the rules Contraction.UniformPoints.OneSetExecution, with the step at each n_i taken as a hypothesis on the tests delta^i (Contraction.UniformPoints.Trap.MeetsSafePoints), is Lean: Contraction.UniformPoints.Trap.shiftable_test; so is Step 0 at a par and at a tensor, Contraction.UniformPoints.Shiftable.par and Contraction.UniformPoints.Shiftable.tensor, and so are the facts on K_Theta that its three cases use: over every model of the rules, for a shift set read on its scalars, Contraction.UniformPoints.IsShiftSet.acceptedWith_subset and Contraction.UniformPoints.ShiftSystem.ofStacksOn, and on the series at 1 in one set of symbols Contraction.AtOne.exists_shiftSystem_of_stacksOn, in cases (1) and (3), and Contraction.AtOne.acceptedWith_addsAlong and Contraction.AtOne.shiftSystemOfAddsAlong, in case (2)
 - Lean: [`Contraction.UniformPoints.OneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean#L56), [`Contraction.UniformPoints.Trap.MeetsSafePoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean#L221), [`Contraction.UniformPoints.Trap.shiftable_test`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean#L353), [`Contraction.UniformPoints.Shiftable.par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L165), [`Contraction.UniformPoints.Shiftable.tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L180), [`Contraction.UniformPoints.IsShiftSet.acceptedWith_subset`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L232), [`Contraction.UniformPoints.ShiftSystem.ofStacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L240), [`Contraction.AtOne.exists_shiftSystem_of_stacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L118), [`Contraction.AtOne.acceptedWith_addsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L152), [`Contraction.AtOne.shiftSystemOfAddsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L179).
@@ -4831,10 +4831,10 @@ cases~(2) and~(3), $\lfree(u)$ is a multiple of $E_0$.
 
 <a id="log-194"></a>
 
-- Label `proofs:thm:every-formula`; [sections/s5-proofs.tex:5073–5096](../sections/s5-proofs.tex#L5073); Section 5.10 (Every formula in the third class).
+- Label `proofs:thm:every-formula`; [sections/s5-proofs.tex:5075–5098](../sections/s5-proofs.tex#L5075); Section 5.10 (Every formula in the third class).
 - Proofs: [sections/app-proofs-proofs.tex:6989–7032](../sections/app-proofs-proofs.tex#L6989).
 - Status: partly Lean: the abstract theorem behind it, for tight types read in one set of symbols over every model of the rules Contraction.UniformPoints.OneSetExecution, in place of Prog, at every focus, for formulas with distinct leaves and a class of interpretations in which the tests of a leaf alpha* are points of alpha (Contraction.UniformPoints.Interpretation.Snake), with the properties of the foci replaced by hypotheses: a shift system (Contraction.UniformPoints.ShiftSystem), the shape, trap and register hypotheses (Contraction.UniformPoints.HasShapes, Contraction.UniformPoints.HasTraps and Contraction.UniformPoints.HasRegisters) and, in place of the third class, no absorbed scalar but zero: (1) Contraction.UniformPoints.linkSeries_add_mem_uniformPoints_iff, (2), with absorbing read as absorbing a scalar other than zero, Contraction.UniformPoints.exists_absorbs_ne_zero, and (3) Contraction.UniformPoints.exists_isMixNet_of_mem_uniformPoints and Contraction.UniformPoints.uniformPoints_eq; the trap of the proof of Lemma proofs:lem:shape (LOG-196), for any shift system, Contraction.UniformPoints.Trap.shiftable_test, on the facts (i) to (iii) of the proof of Theorem thm:later (LOG-052), TranscendentalSyntax.ProofNets.CycleData.eq_of_straddles, TranscendentalSyntax.ProofNets.CycleData.not_splits_par, TranscendentalSyntax.ProofNets.CycleData.not_straddles_of_splits, TranscendentalSyntax.ProofNets.CycleData.eq_of_splits, TranscendentalSyntax.ProofNets.CycleData.straddles_union_left and TranscendentalSyntax.ProofNets.CycleData.straddles_union_right; the count of mix rules, TranscendentalSyntax.ProofNets.CountedProofLinking.card_eq, and that every proof of a mix net that is not a proof net uses the mix rule, TranscendentalSyntax.ProofNets.IsMixNet.pos_of_countedProofLinking. The series at 1 in one set of symbols are a model of the rules, Contraction.AtOne.instOneSetExecution, and on them, at the foci of part (3), (H1) holds, Contraction.AtOne.exists_shiftSystem_of_stacksOn in cases (1) and (3) of Lemma proofs:lem:shape (LOG-196) and Contraction.AtOne.shiftSystemOfAddsAlong in case (2), and the third class is (H5), Contraction.AtOne.thirdClass_iff, with Contraction.AtOne.exists_le_of_shiftSet and Contraction.AtOne.AddsAlong.exists_le; so the second clause of (3) follows there from the shape, trap and register hypotheses, Contraction.AtOne.uniformPoints_eq_of_stacksOn and Contraction.AtOne.uniformPoints_eq_of_addsAlong. The interpretations of the model are not yet related to the tight types of Prog, the shape, trap and register hypotheses are not proved at the foci of the theorem (Lemmas proofs:lem:registers (LOG-197) and proofs:lem:shape (LOG-196) are by hand), and part (4) is not covered
-- Lean: [`Contraction.UniformPoints.OneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean#L56), [`Contraction.UniformPoints.Interpretation.Snake`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L152), [`Contraction.UniformPoints.ShiftSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L72), [`Contraction.UniformPoints.HasShapes`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L94), [`Contraction.UniformPoints.HasTraps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L102), [`Contraction.UniformPoints.HasRegisters`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L111), [`Contraction.UniformPoints.linkSeries_add_mem_uniformPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L124), [`Contraction.UniformPoints.exists_absorbs_ne_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L142), [`Contraction.UniformPoints.exists_isMixNet_of_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L167), [`Contraction.UniformPoints.uniformPoints_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L184), [`Contraction.UniformPoints.Trap.shiftable_test`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean#L353), [`ProofNets.CycleData.eq_of_straddles`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L355), [`ProofNets.CycleData.not_splits_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L370), [`ProofNets.CycleData.not_straddles_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L448), [`ProofNets.CycleData.eq_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L471), [`ProofNets.CycleData.straddles_union_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L420), [`ProofNets.CycleData.straddles_union_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L433), [`ProofNets.CountedProofLinking.card_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/MixCounts.lean#L161), [`ProofNets.IsMixNet.pos_of_countedProofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/MixCounts.lean#L433), [`Contraction.AtOne.instOneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/OneSetModel.lean#L110), [`Contraction.AtOne.exists_shiftSystem_of_stacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L118), [`Contraction.AtOne.shiftSystemOfAddsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L179), [`Contraction.AtOne.thirdClass_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L300), [`Contraction.AtOne.exists_le_of_shiftSet`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L315), [`Contraction.AtOne.AddsAlong.exists_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L337), [`Contraction.AtOne.uniformPoints_eq_of_stacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L366), [`Contraction.AtOne.uniformPoints_eq_of_addsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L387).
+- Lean: [`Contraction.UniformPoints.OneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean#L56), [`Contraction.UniformPoints.Interpretation.Snake`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Soundness.lean#L152), [`Contraction.UniformPoints.ShiftSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Shifts.lean#L72), [`Contraction.UniformPoints.HasShapes`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L94), [`Contraction.UniformPoints.HasTraps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L102), [`Contraction.UniformPoints.HasRegisters`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L111), [`Contraction.UniformPoints.linkSeries_add_mem_uniformPoints_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L124), [`Contraction.UniformPoints.exists_absorbs_ne_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L142), [`Contraction.UniformPoints.exists_isMixNet_of_mem_uniformPoints`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L167), [`Contraction.UniformPoints.uniformPoints_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Readings.lean#L184), [`Contraction.UniformPoints.Trap.shiftable_test`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean#L353), [`ProofNets.CycleData.eq_of_straddles`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L355), [`ProofNets.CycleData.not_splits_par`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L370), [`ProofNets.CycleData.not_straddles_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L448), [`ProofNets.CycleData.eq_of_splits`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L471), [`ProofNets.CycleData.straddles_union_left`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L420), [`ProofNets.CycleData.straddles_union_right`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean#L433), [`ProofNets.CountedProofLinking.card_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/MixCounts.lean#L161), [`ProofNets.IsMixNet.pos_of_countedProofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/MixCounts.lean#L433), [`Contraction.AtOne.instOneSetExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/OneSetModel.lean#L111), [`Contraction.AtOne.exists_shiftSystem_of_stacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L118), [`Contraction.AtOne.shiftSystemOfAddsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L179), [`Contraction.AtOne.thirdClass_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L300), [`Contraction.AtOne.exists_le_of_shiftSet`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L315), [`Contraction.AtOne.AddsAlong.exists_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L337), [`Contraction.AtOne.uniformPoints_eq_of_stacksOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L366), [`Contraction.AtOne.uniformPoints_eq_of_addsAlong`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShiftSystems.lean#L387).
 - Cites: [Lemma 5.97](#log-197), [Lemma 5.99](#log-196), [Lemma 5.3](#log-048), [Proposition 5.4](#log-049).
 - Cites sections: `app:nets-uniform`, `sec:every-formula`.
 - Cited by: [Remark 5.46](#log-061), [Corollary 5.101](#log-195), [Remark 5.102](#log-198), [Theorem 5.104](#log-244), [Theorem 5.107](#log-247).
@@ -4869,7 +4869,7 @@ every focus that meets case~(2) of Lemma~\ref{proofs:lem:registers}.
 
 <a id="log-195"></a>
 
-- Label `proofs:cor:every-formula`; [sections/s5-proofs.tex:5147–5179](../sections/s5-proofs.tex#L5147); Section 5.10 (Every formula in the third class).
+- Label `proofs:cor:every-formula`; [sections/s5-proofs.tex:5149–5181](../sections/s5-proofs.tex#L5149); Section 5.10 (Every formula in the third class).
 - Proofs: [sections/app-proofs-proofs.tex:7034–7122](../sections/app-proofs-proofs.tex#L7034).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Theorem 5.100](#log-194), [Theorem 5.64](#log-185), [Proposition 5.4](#log-049), [Corollary 5.65](#log-180), [Lemma 5.99](#log-196).
@@ -4913,7 +4913,7 @@ Consider \tgt\ types.
 
 <a id="log-198"></a>
 
-- Label `proofs:rem:tame-foci`; [sections/s5-proofs.tex:5205–5225](../sections/s5-proofs.tex#L5205); Section 5.10 (Every formula in the third class).
+- Label `proofs:rem:tame-foci`; [sections/s5-proofs.tex:5207–5227](../sections/s5-proofs.tex#L5207); Section 5.10 (Every formula in the third class).
 - Proofs: [sections/app-proofs-proofs.tex:7124–7156](../sections/app-proofs-proofs.tex#L7124).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.100](#log-194).
@@ -4945,7 +4945,7 @@ Consider \tgt\ types.
 
 <a id="log-243"></a>
 
-- Label `proofs:lem:half-line-shape`; [sections/s5-proofs.tex:5262–5271](../sections/s5-proofs.tex#L5262); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:lem:half-line-shape`; [sections/s5-proofs.tex:5264–5273](../sections/s5-proofs.tex#L5264); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7181–7254](../sections/app-proofs-proofs.tex#L7181).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.99](#log-196), [Lemma 5.42](#log-057).
@@ -4967,7 +4967,7 @@ point of a unit-free formula.
 
 <a id="log-244"></a>
 
-- Label `proofs:thm:half-line`; [sections/s5-proofs.tex:5290–5297](../sections/s5-proofs.tex#L5290); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:thm:half-line`; [sections/s5-proofs.tex:5292–5299](../sections/s5-proofs.tex#L5292); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7256–7323](../sections/app-proofs-proofs.tex#L7256).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.103](#log-243), [Lemma 5.99](#log-196), [Lemma 5.42](#log-057), [Theorem 5.100](#log-194).
@@ -4987,7 +4987,7 @@ inequalities.
 
 <a id="log-245"></a>
 
-- Label `proofs:lem:walk-bound`; [sections/s5-proofs.tex:5331–5341](../sections/s5-proofs.tex#L5331); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:lem:walk-bound`; [sections/s5-proofs.tex:5333–5343](../sections/s5-proofs.tex#L5333); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7325–7362](../sections/app-proofs-proofs.tex#L7325).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.103](#log-243).
@@ -5010,7 +5010,7 @@ of $\emptyconf$.
 
 <a id="log-246"></a>
 
-- Label `proofs:rem:walk-witness`; [sections/s5-proofs.tex:5353–5365](../sections/s5-proofs.tex#L5353); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:rem:walk-witness`; [sections/s5-proofs.tex:5355–5367](../sections/s5-proofs.tex#L5355); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7364–7410](../sections/app-proofs-proofs.tex#L7364).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.103](#log-243), [Lemma 5.105](#log-245), [Lemma 5.42](#log-057), [Theorem 4.11](#log-038).
@@ -5034,7 +5034,7 @@ Lemma~\ref{proofs:lem:walk-bound} is strict here, as $\lambda_1(c) = 1$.
 
 <a id="log-247"></a>
 
-- Label `proofs:thm:linkable`; [sections/s5-proofs.tex:5380–5390](../sections/s5-proofs.tex#L5380); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:thm:linkable`; [sections/s5-proofs.tex:5382–5392](../sections/s5-proofs.tex#L5382); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7420–7451](../sections/app-proofs-proofs.tex#L7420).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.100](#log-194), [Lemma 5.42](#log-057), [Lemma 5.103](#log-243), [Lemma 5.105](#log-245), [Theorem 5.104](#log-244).
@@ -5057,7 +5057,7 @@ formula.
 
 <a id="log-248"></a>
 
-- Label `proofs:lem:budgets`; [sections/s5-proofs.tex:5412–5424](../sections/s5-proofs.tex#L5412); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:lem:budgets`; [sections/s5-proofs.tex:5414–5426](../sections/s5-proofs.tex#L5414); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7453–7484](../sections/app-proofs-proofs.tex#L7453).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 2.14](#log-013), [Theorem 4.11](#log-038).
@@ -5082,7 +5082,7 @@ by $H$.
 
 <a id="log-249"></a>
 
-- Label `proofs:cor:true-sets`; [sections/s5-proofs.tex:5427–5433](../sections/s5-proofs.tex#L5427); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:cor:true-sets`; [sections/s5-proofs.tex:5429–5435](../sections/s5-proofs.tex#L5429); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7486–7500](../sections/app-proofs-proofs.tex#L7486).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.108](#log-248), [Lemma 5.103](#log-243), [Lemma 5.42](#log-057).
@@ -5101,7 +5101,7 @@ uniform point of $G$ has $\sum \omega_{ij}(c) \ge 1$, over the leaves $i
 
 <a id="log-250"></a>
 
-- Label `proofs:lem:kill`; [sections/s5-proofs.tex:5451–5465](../sections/s5-proofs.tex#L5451); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:lem:kill`; [sections/s5-proofs.tex:5453–5467](../sections/s5-proofs.tex#L5453); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7502–7549](../sections/app-proofs-proofs.tex#L7502).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.42](#log-057).
@@ -5128,7 +5128,7 @@ by $A$.
 
 <a id="log-251"></a>
 
-- Label `proofs:rem:d-half-line`; [sections/s5-proofs.tex:5474–5489](../sections/s5-proofs.tex#L5474); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:rem:d-half-line`; [sections/s5-proofs.tex:5476–5491](../sections/s5-proofs.tex#L5476); Section 5.11 (A focus with a half-line of weights).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.70](#log-193), [Lemma 5.110](#log-250), [Corollary 5.109](#log-249), [Theorem 5.104](#log-244).
 - Fingerprint `63fb4924d604be2b`.
@@ -5154,7 +5154,7 @@ proof net of $D^* \tm D$, which is $\pi$.
 
 <a id="log-253"></a>
 
-- Label `proofs:thm:frontier`; [sections/s5-proofs.tex:5512–5526](../sections/s5-proofs.tex#L5512); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:thm:frontier`; [sections/s5-proofs.tex:5514–5528](../sections/s5-proofs.tex#L5514); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7562–7616](../sections/app-proofs-proofs.tex#L7562).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 2.8](#log-008).
@@ -5180,7 +5180,7 @@ $1$ to $8$ from the left, and let $u := w_{37} + w_{54} + w_{68}$.
 
 <a id="log-254"></a>
 
-- Label `proofs:lem:positive-answers`; [sections/s5-proofs.tex:5539–5552](../sections/s5-proofs.tex#L5539); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:lem:positive-answers`; [sections/s5-proofs.tex:5541–5554](../sections/s5-proofs.tex#L5541); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7618–7652](../sections/app-proofs-proofs.tex#L7618).
 - Status: by hand, proof in the paper
 - Fingerprint `63519e645ec5fba7`, proofs `df0a373725f7ab45`.
@@ -5204,7 +5204,7 @@ $f$, $p$ and $x$ be as in~(Z2).
 
 <a id="log-255"></a>
 
-- Label `proofs:rem:answer-no`; [sections/s5-proofs.tex:5558–5567](../sections/s5-proofs.tex#L5558); Section 5.11 (A focus with a half-line of weights).
+- Label `proofs:rem:answer-no`; [sections/s5-proofs.tex:5560–5569](../sections/s5-proofs.tex#L5560); Section 5.11 (A focus with a half-line of weights).
 - Proofs: [sections/app-proofs-proofs.tex:7654–7708](../sections/app-proofs-proofs.tex#L7654).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.110](#log-250), [Theorem 5.107](#log-247), [Lemma 5.42](#log-057).
@@ -5225,7 +5225,7 @@ from these types removes it.
 
 <a id="log-070"></a>
 
-- Label `proofs:thm:factorisation`; [sections/s5-proofs.tex:5634–5644](../sections/s5-proofs.tex#L5634); Section 5.12 (Finitely many tests).
+- Label `proofs:thm:factorisation`; [sections/s5-proofs.tex:5636–5646](../sections/s5-proofs.tex#L5636); Section 5.12 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:7712–7754](../sections/app-proofs-proofs.tex#L7712).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 2.8](#log-008), [Theorem 5.7](#log-052), [Lemma 5.44](#log-059), [Corollary 5.45](#log-060).
@@ -5248,7 +5248,7 @@ Let $F$ be a formula.
 
 <a id="log-071"></a>
 
-- Label `lem:caps`; [sections/s5-proofs.tex:5679–5693](../sections/s5-proofs.tex#L5679); Section 5.12 (Finitely many tests).
+- Label `lem:caps`; [sections/s5-proofs.tex:5681–5695](../sections/s5-proofs.tex#L5681); Section 5.12 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:7756–7777](../sections/app-proofs-proofs.tex#L7756).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.42](#log-057).
@@ -5275,7 +5275,7 @@ Let $u$ be a point of $R$, and $s$ a scalar.
 
 <a id="log-072"></a>
 
-- Label `lem:switching-tests`; [sections/s5-proofs.tex:5714–5721](../sections/s5-proofs.tex#L5714); Section 5.12 (Finitely many tests).
+- Label `lem:switching-tests`; [sections/s5-proofs.tex:5716–5723](../sections/s5-proofs.tex#L5716); Section 5.12 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:7779–7797](../sections/app-proofs-proofs.tex#L7779).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 4.18](#log-045).
@@ -5296,7 +5296,7 @@ when the linking is a proof net.
 
 <a id="log-073"></a>
 
-- Label `prop:finite-tests`; [sections/s5-proofs.tex:5729–5736](../sections/s5-proofs.tex#L5729); Section 5.12 (Finitely many tests).
+- Label `prop:finite-tests`; [sections/s5-proofs.tex:5731–5738](../sections/s5-proofs.tex#L5731); Section 5.12 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:7799–7851](../sections/app-proofs-proofs.tex#L7799).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.116](#log-071), [Lemma 5.117](#log-072), [Lemma 2.3](#log-003).
@@ -5316,7 +5316,7 @@ $\Gamma$ exactly when $u$ is the series of a proof net of $\Gamma$.
 
 <a id="log-074"></a>
 
-- Label `cor:exact-focus`; [sections/s5-proofs.tex:5823–5835](../sections/s5-proofs.tex#L5823); Section 5.12 (Finitely many tests).
+- Label `cor:exact-focus`; [sections/s5-proofs.tex:5825–5837](../sections/s5-proofs.tex#L5825); Section 5.12 (Finitely many tests).
 - Proofs: [sections/app-proofs-proofs.tex:7991–8013](../sections/app-proofs-proofs.tex#L7991).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.118](#log-073), [Lemma 5.42](#log-057).
@@ -5341,7 +5341,7 @@ Proposition~\ref{prop:finite-tests}.
 
 <a id="log-145"></a>
 
-- Label `proofs:thm:rec-wire`; [sections/s5-proofs.tex:5898–5901](../sections/s5-proofs.tex#L5898); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:thm:rec-wire`; [sections/s5-proofs.tex:5900–5903](../sections/s5-proofs.tex#L5900); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8060–8080](../sections/app-proofs-proofs.tex#L8060).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.47](#log-062).
@@ -5357,7 +5357,7 @@ $w$ passes is $w$.
 
 <a id="log-159"></a>
 
-- Label `proofs:cor:rec-wires`; [sections/s5-proofs.tex:5917–5921](../sections/s5-proofs.tex#L5917); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:cor:rec-wires`; [sections/s5-proofs.tex:5919–5923](../sections/s5-proofs.tex#L5919); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8082–8091](../sections/app-proofs-proofs.tex#L8082).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.136](#log-163), [Proposition 3.11](#log-019), [Proposition 5.137](#log-164).
@@ -5373,7 +5373,7 @@ w_k$ is closed: its closure is $\eqto{w_1 + \dots + w_k}$.
 
 <a id="log-167"></a>
 
-- Label `proofs:lem:rec-reweight`; [sections/s5-proofs.tex:5947–5958](../sections/s5-proofs.tex#L5947); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:lem:rec-reweight`; [sections/s5-proofs.tex:5949–5960](../sections/s5-proofs.tex#L5949); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8093–8134](../sections/app-proofs-proofs.tex#L8093).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Proposition 3.11](#log-019), [Lemma 3.10](#log-018), [Lemma 5.133](#log-161).
@@ -5397,7 +5397,7 @@ w_k$ is closed: its closure is $\eqto{w_1 + \dots + w_k}$.
 
 <a id="log-146"></a>
 
-- Label `proofs:prop:genuine-wire`; [sections/s5-proofs.tex:5972–5986](../sections/s5-proofs.tex#L5972); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:genuine-wire`; [sections/s5-proofs.tex:5974–5988](../sections/s5-proofs.tex#L5974); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8136–8181](../sections/app-proofs-proofs.tex#L8136).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.4](#log-140), [Lemma 2.14](#log-013), [Lemma 5.42](#log-057).
@@ -5423,8 +5423,8 @@ the predicate $\eqto{w}$ is closed.
 
 <a id="log-147"></a>
 
-- Label `proofs:cor:rec`; [sections/s5-proofs.tex:6006–6016](../sections/s5-proofs.tex#L6006); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/s5-proofs.tex:6019–6026](../sections/s5-proofs.tex#L6019).
+- Label `proofs:cor:rec`; [sections/s5-proofs.tex:6008–6018](../sections/s5-proofs.tex#L6008); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Proofs: [sections/s5-proofs.tex:6021–6028](../sections/s5-proofs.tex#L6021).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.56](#log-066), [Theorem 5.7](#log-052), [Theorem 5.120](#log-145).
 - Fingerprint `e731a595528d3214`, proofs `6632a0aa1a37b31e`.
@@ -5445,7 +5445,7 @@ At $\Frec$:
 
 <a id="log-152"></a>
 
-- Label `proofs:lem:rec-count`; [sections/s5-proofs.tex:6098–6126](../sections/s5-proofs.tex#L6098); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:lem:rec-count`; [sections/s5-proofs.tex:6100–6128](../sections/s5-proofs.tex#L6100); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8260–8313](../sections/app-proofs-proofs.tex#L8260).
 - Status: by hand, proof in the paper; also Lean, at the record focus on the series at 1, (1) and (2), Contraction.AtOne.recordsCount, and (3) for shapes with any number of literals, Contraction.AtOne.atomTest_of_shape, with each accepted interaction a tree, Contraction.AtOne.isTree_of_shapeCount, in which each clause of the test has one literal, Contraction.AtOne.length_literalsOn_eq_one; that it is a capping is not stated, at main 01d262a2
 - Lean: [`Contraction.AtOne.recordsCount`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/RecordsCount.lean#L401), [`Contraction.AtOne.atomTest_of_shape`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShapeTests.lean#L491), [`Contraction.AtOne.isTree_of_shapeCount`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShapeTests.lean#L219), [`Contraction.AtOne.length_literalsOn_eq_one`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ShapeTests.lean#L296).
@@ -5486,7 +5486,7 @@ interactions of $\rho + \sum_j \tau_j$ on $R$.
 
 <a id="log-148"></a>
 
-- Label `proofs:prop:rec-atom`; [sections/s5-proofs.tex:6143–6159](../sections/s5-proofs.tex#L6143); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-atom`; [sections/s5-proofs.tex:6145–6161](../sections/s5-proofs.tex#L6145); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8183–8258](../sections/app-proofs-proofs.tex#L8183).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.10](#log-054), [Lemma 2.14](#log-013), [Lemma 5.42](#log-057), [Theorem 3.8](#log-144), [Theorem 4.3](#log-030), [Proposition 3.11](#log-019), [Lemma 5.12](#log-055), [Theorem 5.120](#log-145), [Theorem 4.11](#log-038).
@@ -5515,7 +5515,7 @@ At $\Frec$:
 
 <a id="log-153"></a>
 
-- Label `proofs:lem:rec-blocks`; [sections/s5-proofs.tex:6208–6220](../sections/s5-proofs.tex#L6208); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:lem:rec-blocks`; [sections/s5-proofs.tex:6210–6222](../sections/s5-proofs.tex#L6210); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8315–8381](../sections/app-proofs-proofs.tex#L8315).
 - Status: by hand, proof in the paper; also Lean, (1) and (2), on the series at 1 in one set of symbols, for formulas with distinct leaves, at any focus and for any leaf parts with (L1) and (L2) for the record map rec, Contraction.AtOne.blockTests_mem_tests, Contraction.AtOne.execution_mem_block and Contraction.AtOne.execution_mem_tensor, and at the record focus with the leaf parts of the paper, Contraction.AtOne.recordedBlockTests_mem_tests and Contraction.AtOne.recordedBlockTests_execution_mem; the last paragraph, for any tests of the tensors, is not stated, at main 01d262a2
 - Lean: [`Contraction.AtOne.blockTests_mem_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1086), [`Contraction.AtOne.execution_mem_block`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1094), [`Contraction.AtOne.execution_mem_tensor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/BlockTests.lean#L1104), [`Contraction.AtOne.recordedBlockTests_mem_tests`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/RecordedBlockTests.lean#L374), [`Contraction.AtOne.recordedBlockTests_execution_mem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/RecordedBlockTests.lean#L386).
@@ -5541,7 +5541,7 @@ the tensors $T_b$, one for each block of a switching, is a test of $F$; so
 
 <a id="log-154"></a>
 
-- Label `proofs:thm:rec-tight`; [sections/s5-proofs.tex:6241–6244](../sections/s5-proofs.tex#L6241); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:thm:rec-tight`; [sections/s5-proofs.tex:6243–6246](../sections/s5-proofs.tex#L6243); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8383–8590](../sections/app-proofs-proofs.tex#L8383).
 - Status: by hand, proof in the paper; also Lean, both directions, at the record focus on the series at 1: for formulas with distinct leaves, Contraction.AtOne.uniformPoints_tight_eq; for sequents with distinct leaves, each read as the par of its formulas in any order, Contraction.AtOne.uniformPoints_tight_eq_sequent and Contraction.AtOne.uniformPoints_tight_sequentPar_perm; sequentialization, which the proof takes from the literature, is TranscendentalSyntax.ProofNets.IsProofNet.proofLinking, at main f3ba9872
 - Lean: [`Contraction.AtOne.uniformPoints_tight_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L78), [`Contraction.AtOne.uniformPoints_tight_eq_sequent`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L105), [`Contraction.AtOne.uniformPoints_tight_sequentPar_perm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L119), [`ProofNets.IsProofNet.proofLinking`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Sequentialization.lean#L314).
@@ -5559,8 +5559,8 @@ of every sequent, are exactly the series of its proof nets.
 
 <a id="log-155"></a>
 
-- Label `proofs:cor:rec-count`; [sections/s5-proofs.tex:6286–6294](../sections/s5-proofs.tex#L6286); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/s5-proofs.tex:6303–6310](../sections/s5-proofs.tex#L6303).
+- Label `proofs:cor:rec-count`; [sections/s5-proofs.tex:6288–6296](../sections/s5-proofs.tex#L6288); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Proofs: [sections/s5-proofs.tex:6305–6312](../sections/s5-proofs.tex#L6305).
 - Status: by hand, proof in the paper; also Lean, on the series at 1: the first sentence, both directions, at the record focus, for formulas with distinct leaves, and for any ground marks other than c_0 that tell the atoms apart and any ground b other than c_0 and the marks, as the paper's d_m and b are, Contraction.AtOne.mem_points_twoInterpretations_iff; the last sentence, at every focus, Contraction.AtOne.not_forall_characterisesProofs, at main f3ba9872
 - Lean: [`Contraction.AtOne.mem_points_twoInterpretations_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L156), [`Contraction.AtOne.not_forall_characterisesProofs`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean#L255).
 - Cites: [Lemma 5.3](#log-048), [Theorem 5.128](#log-154).
@@ -5582,8 +5582,8 @@ $\alpha$ or $\alpha^*$ has a point, and neither has a proof net.
 
 <a id="log-149"></a>
 
-- Label `proofs:thm:rec-d`; [sections/s5-proofs.tex:6323–6326](../sections/s5-proofs.tex#L6323); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/s5-proofs.tex:6329–6332](../sections/s5-proofs.tex#L6329).
+- Label `proofs:thm:rec-d`; [sections/s5-proofs.tex:6325–6328](../sections/s5-proofs.tex#L6325); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Proofs: [sections/s5-proofs.tex:6331–6334](../sections/s5-proofs.tex#L6331).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.128](#log-154).
 - Fingerprint `9835cd8d71fa2993`, proofs `b1123b15a6c77ed7`.
@@ -5597,7 +5597,7 @@ are exactly $w$, and those of $D^* \tm D$ are exactly $\pi$.
 
 <a id="log-150"></a>
 
-- Label `proofs:rem:gauge`; [sections/s5-proofs.tex:6334–6351](../sections/s5-proofs.tex#L6334); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:rem:gauge`; [sections/s5-proofs.tex:6336–6353](../sections/s5-proofs.tex#L6336); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8592–8612](../sections/app-proofs-proofs.tex#L8592).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.126](#log-148), [Theorem 5.128](#log-154), [Lemma 5.125](#log-152), [Lemma 5.42](#log-057), [Proposition 3.11](#log-019), [Lemma 3.10](#log-018), [Theorem 4.3](#log-030), [Theorem 4.11](#log-038).
@@ -5626,7 +5626,7 @@ $\alpha^*$ of $D^*$, the outcome has the weight $\lambda^2 \lambda^{-1} =
 
 <a id="log-160"></a>
 
-- Label `proofs:prop:rec-one`; [sections/s5-proofs.tex:6377–6389](../sections/s5-proofs.tex#L6377); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-one`; [sections/s5-proofs.tex:6379–6391](../sections/s5-proofs.tex#L6379); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8614–8643](../sections/app-proofs-proofs.tex#L8614).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Theorem 4.3](#log-030), [Lemma 3.10](#log-018).
@@ -5651,7 +5651,7 @@ Interpret the atoms by \tgt\ types.
 
 <a id="log-161"></a>
 
-- Label `proofs:lem:rec-maps`; [sections/s5-proofs.tex:6398–6423](../sections/s5-proofs.tex#L6398); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:lem:rec-maps`; [sections/s5-proofs.tex:6400–6425](../sections/s5-proofs.tex#L6400); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8645–8675](../sections/app-proofs-proofs.tex#L8645).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 3.10](#log-018), [Theorem 4.3](#log-030).
@@ -5689,7 +5689,7 @@ follows it, other than $w$.
 
 <a id="log-162"></a>
 
-- Label `proofs:cor:rec-not-rigid`; [sections/s5-proofs.tex:6426–6436](../sections/s5-proofs.tex#L6426); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:cor:rec-not-rigid`; [sections/s5-proofs.tex:6428–6438](../sections/s5-proofs.tex#L6428); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8677–8751](../sections/app-proofs-proofs.tex#L8677).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.126](#log-148), [Lemma 5.133](#log-161), [Lemma 5.125](#log-152), [Lemma 5.122](#log-167).
@@ -5712,7 +5712,7 @@ it as its only point, and its maps to itself are the series $\lambda w +
 
 <a id="log-168"></a>
 
-- Label `proofs:thm:rec-misses`; [sections/s5-proofs.tex:6456–6483](../sections/s5-proofs.tex#L6456); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:thm:rec-misses`; [sections/s5-proofs.tex:6458–6485](../sections/s5-proofs.tex#L6458); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8753–8861](../sections/app-proofs-proofs.tex#L8753).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.11](#log-038), [Proposition 5.132](#log-160), [Lemma 5.3](#log-048).
@@ -5752,7 +5752,7 @@ Interpret the atoms by \tgt\ types.
 
 <a id="log-163"></a>
 
-- Label `proofs:prop:rec-rigid`; [sections/s5-proofs.tex:6539–6545](../sections/s5-proofs.tex#L6539); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-rigid`; [sections/s5-proofs.tex:6541–6547](../sections/s5-proofs.tex#L6541); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8863–8905](../sections/app-proofs-proofs.tex#L8863).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.132](#log-160).
@@ -5771,7 +5771,7 @@ $\Fconv$, the tensor $\Alab \tp \Alab$ has no test.
 
 <a id="log-164"></a>
 
-- Label `proofs:prop:rec-tensors`; [sections/s5-proofs.tex:6564–6581](../sections/s5-proofs.tex#L6564); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-tensors`; [sections/s5-proofs.tex:6566–6583](../sections/s5-proofs.tex#L6566); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:8907–9051](../sections/app-proofs-proofs.tex#L8907).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.136](#log-163), [Corollary 5.134](#log-162), [Lemma 3.10](#log-018), [Proposition 3.11](#log-019).
@@ -5801,7 +5801,7 @@ and $\lambda_0 N_g$ in place of $M_g$ and $N_g$ in the generating tests:
 
 <a id="log-169"></a>
 
-- Label `proofs:prop:rec-small`; [sections/s5-proofs.tex:6595–6617](../sections/s5-proofs.tex#L6595); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-small`; [sections/s5-proofs.tex:6597–6619](../sections/s5-proofs.tex#L6597); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:9053–9133](../sections/app-proofs-proofs.tex#L9053).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.137](#log-164), [Theorem 4.11](#log-038), [Proposition 5.132](#log-160), [Lemma 5.127](#log-153), [Theorem 5.135](#log-168), [Corollary 5.134](#log-162).
@@ -5836,7 +5836,7 @@ atoms of Proposition~\ref{proofs:prop:rec-tensors}:
 
 <a id="log-156"></a>
 
-- Label `proofs:prop:rec-constants`; [sections/s5-proofs.tex:6634–6653](../sections/s5-proofs.tex#L6634); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-constants`; [sections/s5-proofs.tex:6636–6655](../sections/s5-proofs.tex#L6636); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:9135–9170](../sections/app-proofs-proofs.tex#L9135).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#log-025), [Proposition 4.16](#log-043), [Proposition 3.15](#log-023).
@@ -5868,7 +5868,7 @@ At $\Frec$, with \intv\ and with \tgt\ types:
 
 <a id="log-157"></a>
 
-- Label `proofs:cor:rec-unit-laws`; [sections/s5-proofs.tex:6656–6663](../sections/s5-proofs.tex#L6656); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:cor:rec-unit-laws`; [sections/s5-proofs.tex:6658–6665](../sections/s5-proofs.tex#L6658); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:9172–9187](../sections/app-proofs-proofs.tex#L9172).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.139](#log-156), [Theorem 5.128](#log-154), [Theorem 7.33](#log-110).
@@ -5887,7 +5887,7 @@ units.
 
 <a id="log-165"></a>
 
-- Label `proofs:prop:rec-unit-sequents`; [sections/s5-proofs.tex:6679–6689](../sections/s5-proofs.tex#L6679); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-unit-sequents`; [sections/s5-proofs.tex:6681–6691](../sections/s5-proofs.tex#L6681); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:9189–9250](../sections/app-proofs-proofs.tex#L9189).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 5.139](#log-156), [Theorem 5.128](#log-154), [Proposition 5.2](#log-047).
@@ -5909,8 +5909,8 @@ nullary mix rule and contraction. Neither rule can be left out: $\vdash
 
 <a id="log-151"></a>
 
-- Label `proofs:cor:rec-units`; [sections/s5-proofs.tex:6692–6713](../sections/s5-proofs.tex#L6692); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
-- Proofs: [sections/s5-proofs.tex:6716–6737](../sections/s5-proofs.tex#L6716).
+- Label `proofs:cor:rec-units`; [sections/s5-proofs.tex:6694–6715](../sections/s5-proofs.tex#L6694); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Proofs: [sections/s5-proofs.tex:6718–6739](../sections/s5-proofs.tex#L6718).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Theorem 7.33](#log-110), [Proposition 3.15](#log-023), [Proposition 5.139](#log-156), [Proposition 4.17](#log-044), [Theorem 7.37](#log-111).
 - Fingerprint `1c48037902d66f37`, proofs `f57e3cbd6a7516f9`.
@@ -5942,7 +5942,7 @@ At $\Frec$:
 
 <a id="log-166"></a>
 
-- Label `proofs:prop:rec-foci`; [sections/s5-proofs.tex:6741–6754](../sections/s5-proofs.tex#L6741); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:prop:rec-foci`; [sections/s5-proofs.tex:6743–6756](../sections/s5-proofs.tex#L6743); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:9252–9269](../sections/app-proofs-proofs.tex#L9252).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.3](#log-048), [Proposition 5.136](#log-163), [Proposition 5.2](#log-047), [Proposition 5.137](#log-164).
@@ -5968,7 +5968,7 @@ nets:
 
 <a id="log-158"></a>
 
-- Label `proofs:rem:record-foci`; [sections/s5-proofs.tex:6761–6842](../sections/s5-proofs.tex#L6761); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
+- Label `proofs:rem:record-foci`; [sections/s5-proofs.tex:6763–6844](../sections/s5-proofs.tex#L6763); Section 5.13 (The focus \texorpdfstring{$\Frec$}{F-rec}).
 - Proofs: [sections/app-proofs-proofs.tex:9271–9384](../sections/app-proofs-proofs.tex#L9271).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.128](#log-154), [Corollary 5.129](#log-155), [Lemma 5.125](#log-152), [Proposition 5.143](#log-166), [Lemma 5.127](#log-153), [Theorem 5.135](#log-168), [Lemma 5.122](#log-167), [Proposition 5.138](#log-169).
@@ -8645,7 +8645,7 @@ $e^f$ of $\Cfg$.
 - Label `copying:lem-exp-formula`; [sections/s8-configurations.tex:136–141](../sections/s8-configurations.tex#L136); Section 8.1 (The category).
 - Proofs: [sections/app-proofs-configurations.tex:7–82](../sections/app-proofs-configurations.tex#L7).
 - Status: Lean: Contraction.AtOne.CfgSeries.expect_exp, for every series at 1 over any type of symbols, at 27d6f71a
-- Lean: [`Contraction.AtOne.CfgSeries.expect_exp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean#L307).
+- Lean: [`Contraction.AtOne.CfgSeries.expect_exp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean#L303).
 - Cites: [Definition 2.2](#log-002), [Fact 2.1](#log-001), [Definition 2.5](#log-005).
 - Cited by: [Theorem 8.3](#log-127), [Proposition 8.11](#log-134).
 - Fingerprint `7e67f7d3bf1fb474`, proofs `d81b7278e76c9b9c`.
@@ -8663,8 +8663,8 @@ For every series $\sigma$ and every set of symbols $S$,
 
 - Label `copying:thm-cfg`; [sections/s8-configurations.tex:159–183](../sections/s8-configurations.tex#L159); Section 8.1 (The category).
 - Proofs: [sections/app-proofs-configurations.tex:85–225](../sections/app-proofs-configurations.tex#L85).
-- Status: partly Lean: for interfaces as finite types of signed ports, in place of the paper's interfaces in one set of symbols, the theorem in one statement, Contraction.AtOne.CalculusCfg.compactClosed, at 27d6f71a. Cfg is Prog of the series at 1 under the product, which satisfy the rules of execution, Contraction.AtOne.SortedCfgSeries.executionRules, so that (1) and (2) need no Lemma 8.2: (1) Contraction.AtOne.CalculusCfg.symmetricCategory, Contraction.AtOne.CalculusCfg.rigidCategory and Contraction.AtOne.CalculusCfg.exponential_structure; (2) Contraction.AtOne.CalculusCfg.sum, Contraction.AtOne.CalculusCfg.smul, Contraction.AtOne.CalculusCfg.comp_sum, Contraction.AtOne.CalculusCfg.sum_comp, Contraction.AtOne.CalculusCfg.tensorHom_sum, Contraction.AtOne.CalculusCfg.sum_tensorHom, Contraction.AtOne.CalculusCfg.comp_zero, Contraction.AtOne.CalculusCfg.zero_comp, Contraction.AtOne.CalculusCfg.comp_val_of_unit and Contraction.AtOne.CalculusCfg.id_unit_val; of (3), the identities and the tensor products, Contraction.AtOne.CalculusCfg.exponential_id and Contraction.AtOne.CalculusCfg.exponential_tensorHom; (4) Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top, which needs finite weights on one side only, Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput and Contraction.AtOne.CalculusCfg.exponential_witness, at main ab0ad66c; and the composition law of (3), from Lemma 8.2, Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is a functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 27d6f71a. By hand: the paper's interfaces in one set of symbols
-- Lean: [`Contraction.AtOne.CalculusCfg.compactClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean#L397), [`Contraction.AtOne.SortedCfgSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Rules.lean#L409), [`Contraction.AtOne.CalculusCfg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L122), [`Contraction.AtOne.CalculusCfg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L127), [`Contraction.AtOne.CalculusCfg.exponential_structure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L254), [`Contraction.AtOne.CalculusCfg.sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L283), [`Contraction.AtOne.CalculusCfg.smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L295), [`Contraction.AtOne.CalculusCfg.comp_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L329), [`Contraction.AtOne.CalculusCfg.sum_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L339), [`Contraction.AtOne.CalculusCfg.tensorHom_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L373), [`Contraction.AtOne.CalculusCfg.sum_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L381), [`Contraction.AtOne.CalculusCfg.comp_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L365), [`Contraction.AtOne.CalculusCfg.zero_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L369), [`Contraction.AtOne.CalculusCfg.comp_val_of_unit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L404), [`Contraction.AtOne.CalculusCfg.id_unit_val`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L415), [`Contraction.AtOne.CalculusCfg.exponential_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L221), [`Contraction.AtOne.CalculusCfg.exponential_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L231), [`Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Injectivity.lean#L527), [`Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Injectivity.lean#L541), [`Contraction.AtOne.CalculusCfg.exponential_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Injectivity.lean#L623), [`Contraction.AtOne.CalculusCfg.exponential_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean#L343), [`Contraction.AtOne.CalculusCfg.exponentialFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean#L372).
+- Status: Lean: for the paper's own interfaces, finite sets of symbols of the infinite set Sym with a sign each, the theorem in one statement, Contraction.AtOne.InterfaceCfg.compactClosed, at de88273b: the morphisms of Definition 8.1, those of Prog with the same series, Contraction.AtOne.InterfaceCfg.homEquivProg, and, read in Sym for interfaces with no common symbol, its morphisms, Contraction.AtOne.InterfaceCfg.homEquiv, its composite, for three interfaces pairwise so, Contraction.AtOne.InterfaceCfg.toSym_comp, and its tensor product, Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint, and its identity, read on a relabelled copy of the interface, Contraction.AtOne.InterfaceCfg.toSym_id; (1) Contraction.AtOne.InterfaceCfg.symmetricCategory, Contraction.AtOne.InterfaceCfg.rigidCategory, Contraction.AtOne.InterfaceCfg.exponential_structure, Contraction.AtOne.InterfaceCfg.toSym_cup and Contraction.AtOne.InterfaceCfg.toSym_cap; (2) Contraction.AtOne.InterfaceCfg.sum, Contraction.AtOne.InterfaceCfg.smul, Contraction.AtOne.InterfaceCfg.comp_sum, Contraction.AtOne.InterfaceCfg.sum_comp, Contraction.AtOne.InterfaceCfg.comp_smul, Contraction.AtOne.InterfaceCfg.smul_comp, Contraction.AtOne.InterfaceCfg.tensorHom_sum, Contraction.AtOne.InterfaceCfg.sum_tensorHom, Contraction.AtOne.InterfaceCfg.tensorHom_smul, Contraction.AtOne.InterfaceCfg.smul_tensorHom, Contraction.AtOne.InterfaceCfg.comp_zero, Contraction.AtOne.InterfaceCfg.zero_comp, Contraction.AtOne.InterfaceCfg.scalarEquiv_homEquivProg, Contraction.AtOne.InterfaceCfg.scalarEquiv_comp and Contraction.AtOne.InterfaceCfg.scalarEquiv_id; (3) from Lemma 8.2, Contraction.AtOne.InterfaceCfg.exponential_comp, read in Sym by Contraction.AtOne.InterfaceCfg.toSym_exponential_comp, with Contraction.AtOne.InterfaceCfg.exponential_id and Contraction.AtOne.InterfaceCfg.exponential_tensorHom, so that the exponential is a functor, the identity on objects, Contraction.AtOne.InterfaceCfg.exponentialFunctor, and strict symmetric monoidal, Contraction.AtOne.InterfaceCfg.exponentialFunctorBraided; (4) Contraction.AtOne.InterfaceCfg.exponential_injective_of_ne_top, which needs finite weights on one side only, Contraction.AtOne.InterfaceCfg.exponential_injective_of_oneOutput and Contraction.AtOne.InterfaceCfg.exponential_witness, at de88273b. Built through the functor to Cfg on interfaces as finite types of signed ports, full, faithful and monoidal, Contraction.AtOne.InterfaceCfg.toCalculusMonoidal, an equivalence, Contraction.AtOne.InterfaceCfg.equivalence, at de88273b, from the facts that the theorem there states in one statement, Contraction.AtOne.CalculusCfg.compactClosed, at 27d6f71a. There Cfg is Prog of the series at 1 under the product, which satisfy the rules of execution, Contraction.AtOne.SortedCfgSeries.executionRules, so that (1) and (2) need no Lemma 8.2: (1) Contraction.AtOne.CalculusCfg.symmetricCategory, Contraction.AtOne.CalculusCfg.rigidCategory and Contraction.AtOne.CalculusCfg.exponential_structure; (2) Contraction.AtOne.CalculusCfg.sum, Contraction.AtOne.CalculusCfg.smul, Contraction.AtOne.CalculusCfg.comp_sum, Contraction.AtOne.CalculusCfg.sum_comp, Contraction.AtOne.CalculusCfg.comp_smul, Contraction.AtOne.CalculusCfg.smul_comp, Contraction.AtOne.CalculusCfg.tensorHom_sum, Contraction.AtOne.CalculusCfg.sum_tensorHom, Contraction.AtOne.CalculusCfg.tensorHom_smul, Contraction.AtOne.CalculusCfg.smul_tensorHom, Contraction.AtOne.CalculusCfg.comp_zero, Contraction.AtOne.CalculusCfg.zero_comp, Contraction.AtOne.CalculusCfg.comp_val_of_unit and Contraction.AtOne.CalculusCfg.id_unit_val; of (3), the identities and the tensor products, Contraction.AtOne.CalculusCfg.exponential_id and Contraction.AtOne.CalculusCfg.exponential_tensorHom; (4) Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top, Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput and Contraction.AtOne.CalculusCfg.exponential_witness, at main ab0ad66c; and the composition law of (3), from Lemma 8.2, Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is a functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 27d6f71a, strict symmetric monoidal, Contraction.AtOne.CalculusCfg.exponentialFunctorBraided, at de88273b
+- Lean: [`Contraction.AtOne.InterfaceCfg.compactClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/InterfaceExponential.lean#L237), [`Contraction.AtOne.InterfaceCfg.homEquivProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L371), [`Contraction.AtOne.InterfaceCfg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L392), [`Contraction.AtOne.InterfaceCfg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L402), [`Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L629), [`Contraction.AtOne.InterfaceCfg.toSym_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L422), [`Contraction.AtOne.InterfaceCfg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L554), [`Contraction.AtOne.InterfaceCfg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L584), [`Contraction.AtOne.InterfaceCfg.exponential_structure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L898), [`Contraction.AtOne.InterfaceCfg.toSym_cup`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L656), [`Contraction.AtOne.InterfaceCfg.toSym_cap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L677), [`Contraction.AtOne.InterfaceCfg.sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L927), [`Contraction.AtOne.InterfaceCfg.smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L931), [`Contraction.AtOne.InterfaceCfg.comp_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L953), [`Contraction.AtOne.InterfaceCfg.sum_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L958), [`Contraction.AtOne.InterfaceCfg.comp_smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L963), [`Contraction.AtOne.InterfaceCfg.smul_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L967), [`Contraction.AtOne.InterfaceCfg.tensorHom_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L983), [`Contraction.AtOne.InterfaceCfg.sum_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L991), [`Contraction.AtOne.InterfaceCfg.tensorHom_smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L999), [`Contraction.AtOne.InterfaceCfg.smul_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L1007), [`Contraction.AtOne.InterfaceCfg.comp_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L971), [`Contraction.AtOne.InterfaceCfg.zero_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L975), [`Contraction.AtOne.InterfaceCfg.scalarEquiv_homEquivProg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L456), [`Contraction.AtOne.InterfaceCfg.scalarEquiv_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L462), [`Contraction.AtOne.InterfaceCfg.scalarEquiv_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L472), [`Contraction.AtOne.InterfaceCfg.exponential_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/InterfaceExponential.lean#L139), [`Contraction.AtOne.InterfaceCfg.toSym_exponential_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/InterfaceExponential.lean#L146), [`Contraction.AtOne.InterfaceCfg.exponential_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L728), [`Contraction.AtOne.InterfaceCfg.exponential_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L733), [`Contraction.AtOne.InterfaceCfg.exponentialFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/InterfaceExponential.lean#L157), [`Contraction.AtOne.InterfaceCfg.exponentialFunctorBraided`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/InterfaceExponential.lean#L212), [`Contraction.AtOne.InterfaceCfg.exponential_injective_of_ne_top`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L1027), [`Contraction.AtOne.InterfaceCfg.exponential_injective_of_oneOutput`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L1044), [`Contraction.AtOne.InterfaceCfg.exponential_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L1129), [`Contraction.AtOne.InterfaceCfg.toCalculusMonoidal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L549), [`Contraction.AtOne.InterfaceCfg.equivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean#L615), [`Contraction.AtOne.CalculusCfg.compactClosed`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean#L393), [`Contraction.AtOne.SortedCfgSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Rules.lean#L409), [`Contraction.AtOne.CalculusCfg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L122), [`Contraction.AtOne.CalculusCfg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L127), [`Contraction.AtOne.CalculusCfg.exponential_structure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L254), [`Contraction.AtOne.CalculusCfg.sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L283), [`Contraction.AtOne.CalculusCfg.smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L295), [`Contraction.AtOne.CalculusCfg.comp_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L329), [`Contraction.AtOne.CalculusCfg.sum_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L339), [`Contraction.AtOne.CalculusCfg.comp_smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L349), [`Contraction.AtOne.CalculusCfg.smul_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L357), [`Contraction.AtOne.CalculusCfg.tensorHom_sum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L373), [`Contraction.AtOne.CalculusCfg.sum_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L381), [`Contraction.AtOne.CalculusCfg.tensorHom_smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L389), [`Contraction.AtOne.CalculusCfg.smul_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L396), [`Contraction.AtOne.CalculusCfg.comp_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L365), [`Contraction.AtOne.CalculusCfg.zero_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L369), [`Contraction.AtOne.CalculusCfg.comp_val_of_unit`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L404), [`Contraction.AtOne.CalculusCfg.id_unit_val`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L415), [`Contraction.AtOne.CalculusCfg.exponential_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L221), [`Contraction.AtOne.CalculusCfg.exponential_tensorHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Category.lean#L231), [`Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Injectivity.lean#L527), [`Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Injectivity.lean#L541), [`Contraction.AtOne.CalculusCfg.exponential_witness`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Injectivity.lean#L623), [`Contraction.AtOne.CalculusCfg.exponential_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean#L339), [`Contraction.AtOne.CalculusCfg.exponentialFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/ExponentialFormula.lean#L368), [`Contraction.AtOne.CalculusCfg.exponentialFunctorBraided`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Graded/InterfaceExponential.lean#L124).
 - Cites: [Lemma 8.2](#log-126), [Theorem 2.8](#log-008).
 - Cited by: [Proposition 8.4](#log-128), [Theorem 8.5](#log-129), [Remark 8.6](#log-450), [Theorem 8.7](#log-132), [Lemma 8.9](#log-452), [Proposition 8.11](#log-134), [Remark 8.12](#log-131), [Lemma 8.16](#log-456), [Theorem 8.29](#log-468), [Proposition 8.30](#log-469), [Proposition 8.31](#log-661), [Remark 8.32](#log-662), [Theorem 8.33](#log-663), [Lemma 8.44](#log-531), [Lemma 8.80](#log-653).
 - Fingerprint `b9fa1c1556a111e0`, proofs `665cda05d509a27a`.
@@ -8699,7 +8699,7 @@ For every series $\sigma$ and every set of symbols $S$,
 
 <a id="log-128"></a>
 
-- Label `copying:prop-cfg-products`; [sections/s8-configurations.tex:257–268](../sections/s8-configurations.tex#L257); Section 8.1 (The category).
+- Label `copying:prop-cfg-products`; [sections/s8-configurations.tex:304–315](../sections/s8-configurations.tex#L304); Section 8.1 (The category).
 - Proofs: [sections/app-proofs-configurations.tex:228–294](../sections/app-proofs-configurations.tex#L228).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.5](#log-091), [Theorem 8.3](#log-127).
@@ -8723,7 +8723,7 @@ For every series $\sigma$ and every set of symbols $S$,
 
 <a id="log-129"></a>
 
-- Label `copying:thm-biproducts`; [sections/s8-configurations.tex:304–326](../sections/s8-configurations.tex#L304); Section 8.2 (Biproducts and the free exponential).
+- Label `copying:thm-biproducts`; [sections/s8-configurations.tex:351–373](../sections/s8-configurations.tex#L351); Section 8.2 (Biproducts and the free exponential).
 - Proofs: [sections/app-proofs-configurations.tex:297–342](../sections/app-proofs-configurations.tex#L297).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.3](#log-127).
@@ -8758,7 +8758,7 @@ So $\Kar(\Cfg)$ has finite biproducts.
 
 <a id="log-450"></a>
 
-- Label `cfg:rem-countable-biproduct`; [sections/s8-configurations.tex:344–358](../sections/s8-configurations.tex#L344); Section 8.2 (Biproducts and the free exponential).
+- Label `cfg:rem-countable-biproduct`; [sections/s8-configurations.tex:391–405](../sections/s8-configurations.tex#L391); Section 8.2 (Biproducts and the free exponential).
 - Proofs: [sections/app-proofs-configurations.tex:345–366](../sections/app-proofs-configurations.tex#L345).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.3](#log-127).
@@ -8785,7 +8785,7 @@ finitely many terms $\tau_i$ the same holds for finite biproducts.
 
 <a id="log-132"></a>
 
-- Label `copying:thm-lafont`; [sections/s8-configurations.tex:395–439](../sections/s8-configurations.tex#L395); Section 8.2 (Biproducts and the free exponential).
+- Label `copying:thm-lafont`; [sections/s8-configurations.tex:442–486](../sections/s8-configurations.tex#L442); Section 8.2 (Biproducts and the free exponential).
 - Proofs: [sections/app-proofs-configurations.tex:369–609](../sections/app-proofs-configurations.tex#L369).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.11](#log-097), [Theorem 8.3](#log-127), [Lemma 7.7](#log-093), [Lemma 7.10](#log-096).
@@ -8843,7 +8843,7 @@ finitely many terms $\tau_i$ the same holds for finite biproducts.
 
 <a id="log-451"></a>
 
-- Label `cfg:cor-free-exponential`; [sections/s8-configurations.tex:468–485](../sections/s8-configurations.tex#L468); Section 8.2 (Biproducts and the free exponential).
+- Label `cfg:cor-free-exponential`; [sections/s8-configurations.tex:515–532](../sections/s8-configurations.tex#L515); Section 8.2 (Biproducts and the free exponential).
 - Proofs: [sections/app-proofs-configurations.tex:682–773](../sections/app-proofs-configurations.tex#L682).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.7](#log-132).
@@ -8873,7 +8873,7 @@ u^! = u^! \otimes u^!$.
 
 <a id="log-452"></a>
 
-- Label `cfg:lem-exp-unit`; [sections/s8-configurations.tex:491–510](../sections/s8-configurations.tex#L491); Section 8.2 (Biproducts and the free exponential).
+- Label `cfg:lem-exp-unit`; [sections/s8-configurations.tex:538–557](../sections/s8-configurations.tex#L538); Section 8.2 (Biproducts and the free exponential).
 - Proofs: [sections/app-proofs-configurations.tex:776–821](../sections/app-proofs-configurations.tex#L776).
 - Status: by hand, proof in the paper
 - Cites: [Remark 8.6](#log-450), [Theorem 8.3](#log-127), [Corollary 8.8](#log-451).
@@ -8905,7 +8905,7 @@ for every scalar $s$, with $s^0 = \emptyconf$.
 
 <a id="log-133"></a>
 
-- Label `copying:prop-cfg-lafont`; [sections/s8-configurations.tex:528–532](../sections/s8-configurations.tex#L528); Section 8.2 (Biproducts and the free exponential).
+- Label `copying:prop-cfg-lafont`; [sections/s8-configurations.tex:575–579](../sections/s8-configurations.tex#L575); Section 8.2 (Biproducts and the free exponential).
 - Proofs: [sections/app-proofs-configurations.tex:612–679](../sections/app-proofs-configurations.tex#L612).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.7](#log-132), [Proposition 8.4](#log-128).
@@ -8921,8 +8921,8 @@ commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
 
 <a id="log-134"></a>
 
-- Label `copying:prop-infinite`; [sections/s8-configurations.tex:562–577](../sections/s8-configurations.tex#L562); Section 8.2 (Biproducts and the free exponential).
-- Proofs: [sections/s8-configurations.tex:580–602](../sections/s8-configurations.tex#L580).
+- Label `copying:prop-infinite`; [sections/s8-configurations.tex:609–624](../sections/s8-configurations.tex#L609); Section 8.2 (Biproducts and the free exponential).
+- Proofs: [sections/s8-configurations.tex:627–649](../sections/s8-configurations.tex#L627).
 - Status: by hand, proof in the paper
 - Cites: [Example 2.9](#log-009), [Theorem 8.3](#log-127), [Lemma 2.14](#log-013), [Lemma 8.2](#log-126).
 - Fingerprint `5417cbda24ff7a88`, proofs `c500512090802191`.
@@ -8948,7 +8948,7 @@ commutative comonoid in $\Cfg$, and $\Cfg$ is not a Lafont category.
 
 <a id="log-131"></a>
 
-- Label `copying:rem-foci`; [sections/s8-configurations.tex:623–650](../sections/s8-configurations.tex#L623); Section 8.3 (Types).
+- Label `copying:rem-foci`; [sections/s8-configurations.tex:670–697](../sections/s8-configurations.tex#L670); Section 8.3 (Types).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.3](#log-127), [Proposition 8.73](#log-130), [Theorem 4.2](#log-029).
 - Fingerprint `c85fc2044c5e4942`.
@@ -8986,7 +8986,7 @@ in $\Cfg$, $\zs$ included, and $\zs$ is no exponential.
 
 <a id="log-453"></a>
 
-- Label `cfg:def-types`; [sections/s8-configurations.tex:687–701](../sections/s8-configurations.tex#L687); Section 8.3 (Types).
+- Label `cfg:def-types`; [sections/s8-configurations.tex:734–748](../sections/s8-configurations.tex#L734); Section 8.3 (Types).
 - Cites: [Definition 4.9](#log-036).
 - Cited by: [Definition 8.14](#log-454), [Definition 8.17](#log-457), [Remark 8.32](#log-662), [Theorem 8.33](#log-663), [Lemma 8.63](#log-579), [Theorem 8.76](#log-483).
 - Fingerprint `532f9828e1e08b7a`.
@@ -9011,7 +9011,7 @@ $v$ of $B$.
 
 <a id="log-454"></a>
 
-- Label `cfg:def-closure-types`; [sections/s8-configurations.tex:703–714](../sections/s8-configurations.tex#L703); Section 8.3 (Types).
+- Label `cfg:def-closure-types`; [sections/s8-configurations.tex:750–761](../sections/s8-configurations.tex#L750); Section 8.3 (Types).
 - Cites: [Definition 4.9](#log-036), [Definition 8.13](#log-453).
 - Cited by: [Definition 8.17](#log-457).
 - Fingerprint `c371f7569c8dde48`.
@@ -9033,7 +9033,7 @@ A \tp B := \clp(A \ctp B), \qquad \unitp := ((I, \emptyconf),
 
 <a id="log-455"></a>
 
-- Label `cfg:prop-slack`; [sections/s8-configurations.tex:740–756](../sections/s8-configurations.tex#L740); Section 8.3 (Types).
+- Label `cfg:prop-slack`; [sections/s8-configurations.tex:787–803](../sections/s8-configurations.tex#L787); Section 8.3 (Types).
 - Proofs: [sections/app-proofs-configurations.tex:824–893](../sections/app-proofs-configurations.tex#L824).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition 8.18](#log-458), [Theorem 8.20](#log-460), [Theorem 8.21](#log-461), [Lemma 8.22](#log-530), [Theorem 8.29](#log-468), [Proposition 8.31](#log-661), [Remark 8.32](#log-662), [Theorem 8.33](#log-663), [Theorem 8.36](#log-472), [Proposition 8.38](#log-474), [Remark 8.51](#log-538), [Lemma 8.63](#log-579).
@@ -9061,7 +9061,7 @@ A \tp B := \clp(A \ctp B), \qquad \unitp := ((I, \emptyconf),
 
 <a id="log-456"></a>
 
-- Label `cfg:lem-closure-kinds`; [sections/s8-configurations.tex:793–822](../sections/s8-configurations.tex#L793); Section 8.3 (Types).
+- Label `cfg:lem-closure-kinds`; [sections/s8-configurations.tex:840–869](../sections/s8-configurations.tex#L840); Section 8.3 (Types).
 - Proofs: [sections/app-proofs-configurations.tex:896–973](../sections/app-proofs-configurations.tex#L896).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.2](#log-029), [Theorem 8.3](#log-127).
@@ -9103,7 +9103,7 @@ Fix a focus $\foc$, and \intv\ types $A = \ival{U}{U'}$ on $\Psi$ and $B
 
 <a id="log-457"></a>
 
-- Label `cfg:def-lifts`; [sections/s8-configurations.tex:843–867](../sections/s8-configurations.tex#L843); Section 8.4 (Lifts and soundness).
+- Label `cfg:def-lifts`; [sections/s8-configurations.tex:890–914](../sections/s8-configurations.tex#L890); Section 8.4 (Lifts and soundness).
 - Cites: [Definition 5.1](#log-046), [Definition 7.24](#log-105), [Definition 8.13](#log-453), [Corollary 8.8](#log-451), [Theorem 7.11](#log-097), [Definition 8.14](#log-454), [Lemma 8.16](#log-456), [Theorem 7.29](#log-217).
 - Cites sections: `copying:mell`, `copying:positive`.
 - Cited by: [Lemma 8.22](#log-530), [Theorem 8.53](#log-480).
@@ -9139,8 +9139,8 @@ ends are larger.
 
 <a id="log-458"></a>
 
-- Label `cfg:prop-rigid`; [sections/s8-configurations.tex:869–882](../sections/s8-configurations.tex#L869); Section 8.4 (Lifts and soundness).
-- Proofs: [sections/s8-configurations.tex:885–902](../sections/s8-configurations.tex#L885), [sections/app-proofs-configurations.tex:1028–1061](../sections/app-proofs-configurations.tex#L1028).
+- Label `cfg:prop-rigid`; [sections/s8-configurations.tex:916–929](../sections/s8-configurations.tex#L916); Section 8.4 (Lifts and soundness).
+- Proofs: [sections/s8-configurations.tex:932–949](../sections/s8-configurations.tex#L932), [sections/app-proofs-configurations.tex:1028–1061](../sections/app-proofs-configurations.tex#L1028).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 8.8](#log-451), [Proposition 8.15](#log-455), [Lemma 8.16](#log-456).
 - Cites sections: `cfg:app-polar-lift`.
@@ -9166,7 +9166,7 @@ Fix a focus and a lift to a kind.
 
 <a id="log-459"></a>
 
-- Label `cfg:prop-closure-lifts`; [sections/s8-configurations.tex:908–956](../sections/s8-configurations.tex#L908); Section 8.4 (Lifts and soundness).
+- Label `cfg:prop-closure-lifts`; [sections/s8-configurations.tex:955–1003](../sections/s8-configurations.tex#L955); Section 8.4 (Lifts and soundness).
 - Proofs: [sections/app-proofs-configurations.tex:1064–1217](../sections/app-proofs-configurations.tex#L1064).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.9](#log-452), [Proposition 8.18](#log-458), [Lemma 8.16](#log-456).
@@ -9227,7 +9227,7 @@ be satisfied by the $x$ with $S(x_k)$ for every $k$.
 
 <a id="log-460"></a>
 
-- Label `cfg:thm-sound`; [sections/s8-configurations.tex:965–988](../sections/s8-configurations.tex#L965); Section 8.4 (Lifts and soundness).
+- Label `cfg:thm-sound`; [sections/s8-configurations.tex:1012–1035](../sections/s8-configurations.tex#L1012); Section 8.4 (Lifts and soundness).
 - Proofs: [sections/app-proofs-configurations.tex:1220–1348](../sections/app-proofs-configurations.tex#L1220).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.15](#log-455), [Lemma 8.16](#log-456), [Proposition 8.18](#log-458), [Theorem 8.21](#log-461).
@@ -9263,7 +9263,7 @@ Fix a focus and a lift, in \slack\ types over $\Kar(\Cfg)$.
 
 <a id="log-461"></a>
 
-- Label `cfg:thm-sound-closure`; [sections/s8-configurations.tex:994–1018](../sections/s8-configurations.tex#L994); Section 8.4 (Lifts and soundness).
+- Label `cfg:thm-sound-closure`; [sections/s8-configurations.tex:1041–1065](../sections/s8-configurations.tex#L1041); Section 8.4 (Lifts and soundness).
 - Proofs: [sections/app-proofs-configurations.tex:1220–1348](../sections/app-proofs-configurations.tex#L1220).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460), [Proposition 8.15](#log-455), [Lemma 8.16](#log-456), [Proposition 8.18](#log-458).
@@ -9300,7 +9300,7 @@ Fix a focus $\foc$ and a lift, in \intv\ or \tgt\ types over $\Kar(\Cfg)$.
 
 <a id="log-530"></a>
 
-- Label `cfg:lem-unit-proofs`; [sections/s8-configurations.tex:1051–1081](../sections/s8-configurations.tex#L1051); Section 8.4 (Lifts and soundness).
+- Label `cfg:lem-unit-proofs`; [sections/s8-configurations.tex:1098–1128](../sections/s8-configurations.tex#L1098); Section 8.4 (Lifts and soundness).
 - Proofs: [sections/app-proofs-configurations.tex:1351–1412](../sections/app-proofs-configurations.tex#L1351).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.7](#log-132), [Corollary 8.8](#log-451), [Proposition 8.15](#log-455), [Proposition 8.18](#log-458), [Definition 8.17](#log-457).
@@ -9344,7 +9344,7 @@ Consider \slack\ types over $\Kar(\Cfg)$.
 
 <a id="log-462"></a>
 
-- Label `cfg:def-comparison`; [sections/s8-configurations.tex:1095–1120](../sections/s8-configurations.tex#L1095); Section 8.4 (Lifts and soundness).
+- Label `cfg:def-comparison`; [sections/s8-configurations.tex:1142–1167](../sections/s8-configurations.tex#L1142); Section 8.4 (Lifts and soundness).
 - Cited by: [Remark 8.27](#log-466).
 - Fingerprint `a8c0a93adb3ddd30`.
 
@@ -9379,7 +9379,7 @@ $\Sigma(t \circ r^\sharp)$ for every admissible $r$.
 
 <a id="log-463"></a>
 
-- Label `cfg:prop-comparison`; [sections/s8-configurations.tex:1122–1127](../sections/s8-configurations.tex#L1122); Section 8.4 (Lifts and soundness).
+- Label `cfg:prop-comparison`; [sections/s8-configurations.tex:1169–1174](../sections/s8-configurations.tex#L1169); Section 8.4 (Lifts and soundness).
 - Proofs: [sections/app-proofs-configurations.tex:1415–1464](../sections/app-proofs-configurations.tex#L1415).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.18](#log-458).
@@ -9398,7 +9398,7 @@ $\varphi$ with $\Sigma(\varphi)$, then $\Sigma^\sharp_B \le \pol(V^!)$.
 
 <a id="log-464"></a>
 
-- Label `cfg:prop-meets`; [sections/s8-configurations.tex:1130–1148](../sections/s8-configurations.tex#L1130); Section 8.4 (Lifts and soundness).
+- Label `cfg:prop-meets`; [sections/s8-configurations.tex:1177–1195](../sections/s8-configurations.tex#L1177); Section 8.4 (Lifts and soundness).
 - Proofs: [sections/app-proofs-configurations.tex:1467–1518](../sections/app-proofs-configurations.tex#L1467).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.5](#log-129), [Proposition 8.18](#log-458), [Proposition 8.24](#log-463).
@@ -9429,7 +9429,7 @@ Fix a focus and consider the lifts to \slack\ types over $\Kar(\Cfg)$.
 
 <a id="log-465"></a>
 
-- Label `cfg:thm-every-lift`; [sections/s8-configurations.tex:1155–1164](../sections/s8-configurations.tex#L1155); Section 8.4 (Lifts and soundness).
+- Label `cfg:thm-every-lift`; [sections/s8-configurations.tex:1202–1211](../sections/s8-configurations.tex#L1202); Section 8.4 (Lifts and soundness).
 - Proofs: [sections/app-proofs-configurations.tex:1521–1540](../sections/app-proofs-configurations.tex#L1521).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.18](#log-458), [Corollary 8.8](#log-451), [Proposition 8.24](#log-463).
@@ -9451,7 +9451,7 @@ $L_{\mathbf L(C)}(B)$ for every $C$, and already for $C = B$.
 
 <a id="log-466"></a>
 
-- Label `cfg:rem-ksu`; [sections/s8-configurations.tex:1167–1181](../sections/s8-configurations.tex#L1167); Section 8.4 (Lifts and soundness).
+- Label `cfg:rem-ksu`; [sections/s8-configurations.tex:1214–1228](../sections/s8-configurations.tex#L1214); Section 8.4 (Lifts and soundness).
 - Cites: [Theorem 8.26](#log-465), [Definition 8.23](#log-462).
 - Cites sections: `cfg:app-every-lift`.
 - Fingerprint `7fb5af07077ca464`.
@@ -9476,7 +9476,7 @@ $\mathbf L(C)$ satisfies them because $L$ makes $\weak$ and $\dup$ maps.
 
 <a id="log-467"></a>
 
-- Label `cfg:ex-lifts`; [sections/s8-configurations.tex:1183–1226](../sections/s8-configurations.tex#L1183); Section 8.4 (Lifts and soundness).
+- Label `cfg:ex-lifts`; [sections/s8-configurations.tex:1230–1273](../sections/s8-configurations.tex#L1230); Section 8.4 (Lifts and soundness).
 - Proofs: [sections/app-proofs-configurations.tex:1543–1589](../sections/app-proofs-configurations.tex#L1543).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.5](#log-129), [Remark 8.6](#log-450), [Lemma 8.9](#log-452), [Proposition 8.25](#log-464).
@@ -9532,7 +9532,7 @@ at every focus.
 
 <a id="log-468"></a>
 
-- Label `cfg:thm-mll`; [sections/s8-configurations.tex:1242–1265](../sections/s8-configurations.tex#L1242); Section 8.5 (Multiplicative linear logic).
+- Label `cfg:thm-mll`; [sections/s8-configurations.tex:1289–1312](../sections/s8-configurations.tex#L1289); Section 8.5 (Multiplicative linear logic).
 - Proofs: [sections/app-proofs-configurations.tex:1592–1820](../sections/app-proofs-configurations.tex#L1592).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.15](#log-455), [Theorem 8.20](#log-460), [Theorem 8.3](#log-127).
@@ -9569,8 +9569,8 @@ linear logic.
 
 <a id="log-469"></a>
 
-- Label `cfg:prop-convex`; [sections/s8-configurations.tex:1297–1307](../sections/s8-configurations.tex#L1297); Section 8.5 (Multiplicative linear logic).
-- Proofs: [sections/s8-configurations.tex:1310–1327](../sections/s8-configurations.tex#L1310).
+- Label `cfg:prop-convex`; [sections/s8-configurations.tex:1344–1354](../sections/s8-configurations.tex#L1344); Section 8.5 (Multiplicative linear logic).
+- Proofs: [sections/s8-configurations.tex:1357–1374](../sections/s8-configurations.tex#L1357).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.3](#log-127), [Lemma 8.16](#log-456), [Theorem 8.21](#log-461), [Theorem 8.20](#log-460), [Theorem 8.29](#log-468).
 - Fingerprint `6f9e36f3ba5b7b1d`, proofs `bdd39af0b1db76ca`.
@@ -9591,7 +9591,7 @@ series of no proof of MELL.
 
 <a id="log-661"></a>
 
-- Label `cfg:prop-imll-units`; [sections/s8-configurations.tex:1357–1392](../sections/s8-configurations.tex#L1357); Section 8.5 (Multiplicative linear logic).
+- Label `cfg:prop-imll-units`; [sections/s8-configurations.tex:1404–1439](../sections/s8-configurations.tex#L1404); Section 8.5 (Multiplicative linear logic).
 - Proofs: [sections/app-proofs-configurations.tex:1823–1967](../sections/app-proofs-configurations.tex#L1823).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.22](#log-530), [Theorem 8.20](#log-460), [Proposition 8.15](#log-455), [Theorem 8.3](#log-127).
@@ -9640,7 +9640,7 @@ multiplicative linear logic with units.
 
 <a id="log-662"></a>
 
-- Label `cfg:rem-mll-unit`; [sections/s8-configurations.tex:1429–1485](../sections/s8-configurations.tex#L1429); Section 8.5 (Multiplicative linear logic).
+- Label `cfg:rem-mll-unit`; [sections/s8-configurations.tex:1476–1532](../sections/s8-configurations.tex#L1476); Section 8.5 (Multiplicative linear logic).
 - Proofs: [sections/app-proofs-configurations.tex:1970–2494](../sections/app-proofs-configurations.tex#L1970).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.29](#log-468), [Proposition 8.15](#log-455), [Proposition 8.31](#log-661), [Theorem 8.33](#log-663), [Lemma A.10](#log-664), [Theorem 8.20](#log-460), [Lemma 8.22](#log-530), [Definition 8.13](#log-453), [Theorem 8.3](#log-127), [Lemma A.11](#log-665), [Lemma A.12](#log-666).
@@ -9710,7 +9710,7 @@ Appendix~\ref{cfg:app-mll-unit}.
 
 <a id="log-663"></a>
 
-- Label `cfg:thm-crossed`; [sections/s8-configurations.tex:1509–1534](../sections/s8-configurations.tex#L1509); Section 8.5 (Multiplicative linear logic).
+- Label `cfg:thm-crossed`; [sections/s8-configurations.tex:1556–1581](../sections/s8-configurations.tex#L1556); Section 8.5 (Multiplicative linear logic).
 - Proofs: [sections/app-proofs-configurations.tex:1970–2494](../sections/app-proofs-configurations.tex#L1970).
 - Status: by hand, proof in the paper
 - Cites: [Remark 8.32](#log-662), [Proposition 8.15](#log-455), [Definition 8.13](#log-453), [Lemma A.10](#log-664), [Theorem 8.3](#log-127), [Proposition 8.31](#log-661), [Theorem 8.20](#log-460), [Lemma 8.22](#log-530), [Lemma A.11](#log-665), [Lemma A.12](#log-666).
@@ -9749,7 +9749,7 @@ Remark~\ref{cfg:rem-mll-unit}.
 
 <a id="log-470"></a>
 
-- Label `cfg:lem-merging`; [sections/s8-configurations.tex:1579–1591](../sections/s8-configurations.tex#L1579); Section 8.6 (Copies and the count lift).
+- Label `cfg:lem-merging`; [sections/s8-configurations.tex:1626–1638](../sections/s8-configurations.tex#L1626); Section 8.6 (Copies and the count lift).
 - Proofs: [sections/app-proofs-configurations.tex:2497–2534](../sections/app-proofs-configurations.tex#L2497).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.7](#log-132), [Corollary 8.8](#log-451).
@@ -9774,7 +9774,7 @@ and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 
 <a id="log-471"></a>
 
-- Label `cfg:lem-tensor-proofs`; [sections/s8-configurations.tex:1618–1626](../sections/s8-configurations.tex#L1618); Section 8.6 (Copies and the count lift).
+- Label `cfg:lem-tensor-proofs`; [sections/s8-configurations.tex:1665–1673](../sections/s8-configurations.tex#L1665); Section 8.6 (Copies and the count lift).
 - Proofs: [sections/app-proofs-configurations.tex:2601–2621](../sections/app-proofs-configurations.tex#L2601).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460).
@@ -9795,7 +9795,7 @@ leaves to the atoms of the conclusion.
 
 <a id="log-472"></a>
 
-- Label `cfg:thm-count-depth`; [sections/s8-configurations.tex:1629–1641](../sections/s8-configurations.tex#L1629); Section 8.6 (Copies and the count lift).
+- Label `cfg:thm-count-depth`; [sections/s8-configurations.tex:1676–1688](../sections/s8-configurations.tex#L1676); Section 8.6 (Copies and the count lift).
 - Proofs: [sections/app-proofs-configurations.tex:2624–2730](../sections/app-proofs-configurations.tex#L2624).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.35](#log-471), [Proposition 8.18](#log-458), [Lemma A.13](#log-484), [Theorem 8.20](#log-460), [Proposition 8.15](#log-455), [Lemma 8.34](#log-470), [Remark 8.6](#log-450).
@@ -9821,7 +9821,7 @@ Consider \slack\ types over $\Kar(\Cfg)$, and $d, m \ge 1$.
 
 <a id="log-473"></a>
 
-- Label `cfg:rem-count-sharp`; [sections/s8-configurations.tex:1666–1676](../sections/s8-configurations.tex#L1666); Section 8.6 (Copies and the count lift).
+- Label `cfg:rem-count-sharp`; [sections/s8-configurations.tex:1713–1723](../sections/s8-configurations.tex#L1713); Section 8.6 (Copies and the count lift).
 - Status: by hand, proof in the paper
 - Cited by: [Remark 8.51](#log-538), [Proposition 8.52](#log-539), [Remark 8.71](#log-587).
 - Fingerprint `89f5a6e7170716a0`.
@@ -9842,7 +9842,7 @@ admissible, and every test of ${!!A}$ is allowed.
 
 <a id="log-474"></a>
 
-- Label `cfg:prop-no-points`; [sections/s8-configurations.tex:1684–1698](../sections/s8-configurations.tex#L1684); Section 8.6 (Copies and the count lift).
+- Label `cfg:prop-no-points`; [sections/s8-configurations.tex:1731–1745](../sections/s8-configurations.tex#L1731); Section 8.6 (Copies and the count lift).
 - Proofs: [sections/app-proofs-configurations.tex:2733–2765](../sections/app-proofs-configurations.tex#L2733).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.18](#log-458), [Theorem 8.20](#log-460), [Lemma A.13](#log-484), [Theorem 8.36](#log-472), [Proposition 8.15](#log-455), [Lemma 8.16](#log-456), [Lemma 7.34](#log-700).
@@ -9868,7 +9868,7 @@ Consider \slack\ types over $\Kar(\Cfg)$.
 
 <a id="log-475"></a>
 
-- Label `cfg:lem-promotion-proofs`; [sections/s8-configurations.tex:1726–1731](../sections/s8-configurations.tex#L1726); Section 8.7 (Every lift at once).
+- Label `cfg:lem-promotion-proofs`; [sections/s8-configurations.tex:1773–1778](../sections/s8-configurations.tex#L1773); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:2795–2824](../sections/app-proofs-configurations.tex#L2795).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.35](#log-471), [Theorem 8.20](#log-460).
@@ -9886,7 +9886,7 @@ of depth $d$.
 
 <a id="log-476"></a>
 
-- Label `cfg:thm-four-lifts`; [sections/s8-configurations.tex:1749–1769](../sections/s8-configurations.tex#L1749); Section 8.7 (Every lift at once).
+- Label `cfg:thm-four-lifts`; [sections/s8-configurations.tex:1796–1816](../sections/s8-configurations.tex#L1796); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:2827–2901](../sections/app-proofs-configurations.tex#L2827).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460), [Lemma 8.39](#log-475).
@@ -9920,7 +9920,7 @@ Theorem~\ref{cfg:thm-sound}(3).
 
 <a id="log-477"></a>
 
-- Label `cfg:thm-one-lift`; [sections/s8-configurations.tex:1790–1802](../sections/s8-configurations.tex#L1790); Section 8.7 (Every lift at once).
+- Label `cfg:thm-one-lift`; [sections/s8-configurations.tex:1837–1849](../sections/s8-configurations.tex#L1837); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:2904–2937](../sections/app-proofs-configurations.tex#L2904).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.24](#log-463), [Proposition 8.25](#log-464), [Theorem 8.36](#log-472), [Lemma 8.35](#log-471), [Theorem 8.40](#log-476).
@@ -9945,7 +9945,7 @@ scalars.
 
 <a id="log-478"></a>
 
-- Label `cfg:thm-single-lifts`; [sections/s8-configurations.tex:1819–1840](../sections/s8-configurations.tex#L1819); Section 8.7 (Every lift at once).
+- Label `cfg:thm-single-lifts`; [sections/s8-configurations.tex:1866–1887](../sections/s8-configurations.tex#L1866); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:2940–3000](../sections/app-proofs-configurations.tex#L2940).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460), [Theorem 8.40](#log-476), [Theorem 8.36](#log-472), [Lemma 8.34](#log-470).
@@ -9979,7 +9979,7 @@ test $t$ of every ${!A}$ with $c := t \circ J_0 \ne \zs$ has $(t - c
 
 <a id="log-479"></a>
 
-- Label `cfg:thm-deeper`; [sections/s8-configurations.tex:1849–1871](../sections/s8-configurations.tex#L1849); Section 8.7 (Every lift at once).
+- Label `cfg:thm-deeper`; [sections/s8-configurations.tex:1896–1918](../sections/s8-configurations.tex#L1896); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3003–3131](../sections/app-proofs-configurations.tex#L3003).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.40](#log-476), [Lemma 7.34](#log-700), [Lemma 8.39](#log-475).
@@ -10014,7 +10014,7 @@ ${!^d\alpha} \vdash {!\alpha}$.
 
 <a id="log-531"></a>
 
-- Label `cfg:lem-formula-trees`; [sections/s8-configurations.tex:1911–1930](../sections/s8-configurations.tex#L1911); Section 8.7 (Every lift at once).
+- Label `cfg:lem-formula-trees`; [sections/s8-configurations.tex:1958–1977](../sections/s8-configurations.tex#L1958); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3134–3181](../sections/app-proofs-configurations.tex#L3134).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.3](#log-127), [Lemma 8.34](#log-470).
@@ -10047,7 +10047,7 @@ Let $X$ be a positive formula with units, or a list of them.
 
 <a id="log-532"></a>
 
-- Label `cfg:def-templates`; [sections/s8-configurations.tex:1975–2000](../sections/s8-configurations.tex#L1975); Section 8.7 (Every lift at once).
+- Label `cfg:def-templates`; [sections/s8-configurations.tex:2022–2047](../sections/s8-configurations.tex#L2022); Section 8.7 (Every lift at once).
 - Fingerprint `7323d79efd5b4ed6`.
 
 ```latex
@@ -10081,7 +10081,7 @@ Let $X$ be a positive formula with units, or a list of them, and $r \ge
 
 <a id="log-533"></a>
 
-- Label `cfg:lem-responses`; [sections/s8-configurations.tex:2006–2016](../sections/s8-configurations.tex#L2006); Section 8.7 (Every lift at once).
+- Label `cfg:lem-responses`; [sections/s8-configurations.tex:2053–2063](../sections/s8-configurations.tex#L2053); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3184–3232](../sections/app-proofs-configurations.tex#L3184).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.22](#log-530), [Lemma 8.44](#log-531), [Lemma 8.35](#log-471).
@@ -10104,7 +10104,7 @@ Let $\pi$ be a cut-free proof of a positive sequent with units $\Gamma
 
 <a id="log-534"></a>
 
-- Label `cfg:lem-reconstruction`; [sections/s8-configurations.tex:2023–2027](../sections/s8-configurations.tex#L2023); Section 8.7 (Every lift at once).
+- Label `cfg:lem-reconstruction`; [sections/s8-configurations.tex:2070–2074](../sections/s8-configurations.tex#L2070); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3346–3601](../sections/app-proofs-configurations.tex#L3346).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.14](#log-540).
@@ -10122,7 +10122,7 @@ $\pi$ of $\Gamma \vdash C$ with atomic axioms.
 
 <a id="log-535"></a>
 
-- Label `cfg:def-forest-lifts`; [sections/s8-configurations.tex:2075–2088](../sections/s8-configurations.tex#L2075); Section 8.7 (Every lift at once).
+- Label `cfg:def-forest-lifts`; [sections/s8-configurations.tex:2122–2135](../sections/s8-configurations.tex#L2122); Section 8.7 (Every lift at once).
 - Cites: [Example 8.28](#log-467).
 - Fingerprint `9d4ea342a530d98f`.
 
@@ -10145,7 +10145,7 @@ G$ the laws generated from the chosen count laws.
 
 <a id="log-536"></a>
 
-- Label `cfg:prop-forest-lifts`; [sections/s8-configurations.tex:2093–2099](../sections/s8-configurations.tex#L2093); Section 8.7 (Every lift at once).
+- Label `cfg:prop-forest-lifts`; [sections/s8-configurations.tex:2140–2146](../sections/s8-configurations.tex#L2140); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:3604–3630](../sections/app-proofs-configurations.tex#L3604).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.24](#log-463), [Example 8.28](#log-467).
@@ -10165,7 +10165,7 @@ $L_{\mathrm F}$ and $L_{\mathrm R}$ are lifts.
 
 <a id="log-537"></a>
 
-- Label `cfg:thm-two-lifts`; [sections/s8-configurations.tex:2102–2116](../sections/s8-configurations.tex#L2102); Section 8.7 (Every lift at once).
+- Label `cfg:thm-two-lifts`; [sections/s8-configurations.tex:2149–2163](../sections/s8-configurations.tex#L2149); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:4010–4081](../sections/app-proofs-configurations.tex#L4010).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.22](#log-530), [Proposition 8.49](#log-536), [Lemma A.16](#log-542), [Lemma A.15](#log-541), [Lemma 8.44](#log-531), [Lemma A.19](#log-545), [Lemma A.20](#log-546), [Lemma A.14](#log-540), [Lemma 8.47](#log-534), [Lemma 8.46](#log-533).
@@ -10192,7 +10192,7 @@ with units $\Gamma \vdash C$, and a morphism $h \colon \lb \Gamma \rb \to
 
 <a id="log-538"></a>
 
-- Label `cfg:rem-both-lifts`; [sections/s8-configurations.tex:2137–2153](../sections/s8-configurations.tex#L2137); Section 8.7 (Every lift at once).
+- Label `cfg:rem-both-lifts`; [sections/s8-configurations.tex:2184–2200](../sections/s8-configurations.tex#L2184); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:4084–4163](../sections/app-proofs-configurations.tex#L4084).
 - Status: by hand, proof in the paper
 - Cites: [Remark 8.37](#log-473), [Theorem 8.40](#log-476), [Theorem 8.42](#log-478), [Lemma 8.44](#log-531), [Proposition 8.18](#log-458), [Lemma A.15](#log-541), [Lemma 8.22](#log-530), [Proposition 8.15](#log-455), [Theorem 8.50](#log-537), [Lemma A.18](#log-544).
@@ -10222,7 +10222,7 @@ neither is the series of a proof.
 
 <a id="log-539"></a>
 
-- Label `cfg:prop-rational-means`; [sections/s8-configurations.tex:2159–2167](../sections/s8-configurations.tex#L2159); Section 8.7 (Every lift at once).
+- Label `cfg:prop-rational-means`; [sections/s8-configurations.tex:2206–2214](../sections/s8-configurations.tex#L2206); Section 8.7 (Every lift at once).
 - Proofs: [sections/app-proofs-configurations.tex:4252–4365](../sections/app-proofs-configurations.tex#L4252).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.22](#log-548), [Remark 8.37](#log-473), [Theorem 8.43](#log-479), [Lemma 8.46](#log-533), [Lemma 8.44](#log-531), [Proposition 8.18](#log-458), [Lemma 8.34](#log-470), [Remark 8.51](#log-538), [Lemma A.21](#log-547), [Theorem 8.50](#log-537).
@@ -10242,7 +10242,7 @@ S}$ include continuum many that are the series of no proof.
 
 <a id="log-480"></a>
 
-- Label `cfg:thm-closure-kinds`; [sections/s8-configurations.tex:2197–2216](../sections/s8-configurations.tex#L2197); Section 8.8 (The \intv\ and \tgt\ kinds).
+- Label `cfg:thm-closure-kinds`; [sections/s8-configurations.tex:2244–2263](../sections/s8-configurations.tex#L2244); Section 8.8 (The \intv\ and \tgt\ kinds).
 - Proofs: [sections/app-proofs-configurations.tex:4368–4409](../sections/app-proofs-configurations.tex#L4368).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.17](#log-457), [Proposition 8.18](#log-458), [Proposition 8.19](#log-459), [Theorem 8.21](#log-461), [Lemma 8.16](#log-456), [Lemma 7.34](#log-700), [Lemma 3.9](#log-017), [Theorem 8.20](#log-460), [Theorem 8.36](#log-472).
@@ -10274,8 +10274,8 @@ and MELL is sound for each, Theorem~\ref{cfg:thm-sound-closure}).
 
 <a id="log-570"></a>
 
-- Label `cfg:cor-merging`; [sections/s8-configurations.tex:2286–2296](../sections/s8-configurations.tex#L2286); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/s8-configurations.tex:2299–2308](../sections/s8-configurations.tex#L2299).
+- Label `cfg:cor-merging`; [sections/s8-configurations.tex:2333–2343](../sections/s8-configurations.tex#L2333); Section 8.9 (Recognition at a generic point).
+- Proofs: [sections/s8-configurations.tex:2346–2355](../sections/s8-configurations.tex#L2346).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.34](#log-470), [Lemma 8.44](#log-531).
 - Cited by: [Lemma 8.57](#log-573).
@@ -10297,7 +10297,7 @@ so that $\dup \circ J_n = \sum_{a + b = n} (J_a \otimes J_b) \circ P_n$.
 
 <a id="log-571"></a>
 
-- Label `cfg:lem-survive`; [sections/s8-configurations.tex:2376–2388](../sections/s8-configurations.tex#L2376); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-survive`; [sections/s8-configurations.tex:2423–2435](../sections/s8-configurations.tex#L2423); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4412–4432](../sections/app-proofs-configurations.tex#L4412).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.34](#log-470).
@@ -10322,8 +10322,8 @@ plain term of $h$. Every generic input has the form of $x$.
 
 <a id="log-572"></a>
 
-- Label `cfg:cor-clean`; [sections/s8-configurations.tex:2396–2408](../sections/s8-configurations.tex#L2396); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/s8-configurations.tex:2411–2414](../sections/s8-configurations.tex#L2411).
+- Label `cfg:cor-clean`; [sections/s8-configurations.tex:2443–2455](../sections/s8-configurations.tex#L2443); Section 8.9 (Recognition at a generic point).
+- Proofs: [sections/s8-configurations.tex:2458–2461](../sections/s8-configurations.tex#L2458).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.55](#log-571).
 - Cited by: [Theorem 8.65](#log-581), [Theorem 8.70](#log-586), [Remark 8.71](#log-587).
@@ -10347,7 +10347,7 @@ Let $h$ be a series from $\Gamma$ to $B$.
 
 <a id="log-573"></a>
 
-- Label `cfg:lem-runs`; [sections/s8-configurations.tex:2416–2429](../sections/s8-configurations.tex#L2416); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-runs`; [sections/s8-configurations.tex:2463–2476](../sections/s8-configurations.tex#L2463); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4435–4467](../sections/app-proofs-configurations.tex#L4435).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.34](#log-470), [Lemma 8.44](#log-531), [Corollary 8.54](#log-570).
@@ -10373,7 +10373,7 @@ Let $d$ be a cut-free derivation with parameters.
 
 <a id="log-574"></a>
 
-- Label `cfg:lem-decode`; [sections/s8-configurations.tex:2438–2443](../sections/s8-configurations.tex#L2438); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-decode`; [sections/s8-configurations.tex:2485–2490](../sections/s8-configurations.tex#L2485); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4470–4507](../sections/app-proofs-configurations.tex#L4470).
 - Status: by hand, proof in the paper
 - Cites sections: `cfg:generic`.
@@ -10391,7 +10391,7 @@ for every expansion $S$ of $B$, then $h = h'$.
 
 <a id="log-575"></a>
 
-- Label `cfg:lem-cut`; [sections/s8-configurations.tex:2450–2454](../sections/s8-configurations.tex#L2450); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-cut`; [sections/s8-configurations.tex:2497–2501](../sections/s8-configurations.tex#L2497); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4510–4691](../sections/app-proofs-configurations.tex#L4510).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.22](#log-530), [Theorem 8.7](#log-132), [Theorem 8.5](#log-129), [Corollary 8.8](#log-451), [Remark 7.35](#log-701).
@@ -10409,7 +10409,7 @@ parameter rules may be copied or erased.
 
 <a id="log-576"></a>
 
-- Label `cfg:lem-expose`; [sections/s8-configurations.tex:2471–2486](../sections/s8-configurations.tex#L2471); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-expose`; [sections/s8-configurations.tex:2518–2533](../sections/s8-configurations.tex#L2518); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4694–4706](../sections/app-proofs-configurations.tex#L4694).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.7](#log-132), [Corollary 8.8](#log-451).
@@ -10437,7 +10437,7 @@ and $j$ a name.
 
 <a id="log-577"></a>
 
-- Label `cfg:thm-generic`; [sections/s8-configurations.tex:2493–2504](../sections/s8-configurations.tex#L2493); Section 8.9 (Recognition at a generic point).
+- Label `cfg:thm-generic`; [sections/s8-configurations.tex:2540–2551](../sections/s8-configurations.tex#L2540); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4709–4735](../sections/app-proofs-configurations.tex#L4709).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.59](#log-575), [Lemma 8.57](#log-573), [Lemma 8.60](#log-576), [Lemma 8.58](#log-574).
@@ -10461,8 +10461,8 @@ G$ is the series of a derivation with parameters.
 
 <a id="log-578"></a>
 
-- Label `cfg:cor-fresh`; [sections/s8-configurations.tex:2517–2525](../sections/s8-configurations.tex#L2517); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/s8-configurations.tex:2528–2533](../sections/s8-configurations.tex#L2528).
+- Label `cfg:cor-fresh`; [sections/s8-configurations.tex:2564–2572](../sections/s8-configurations.tex#L2564); Section 8.9 (Recognition at a generic point).
+- Proofs: [sections/s8-configurations.tex:2575–2580](../sections/s8-configurations.tex#L2575).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.55](#log-571), [Theorem 8.61](#log-577).
 - Cited by: [Lemma 8.68](#log-584).
@@ -10482,7 +10482,7 @@ names are in $N$.
 
 <a id="log-579"></a>
 
-- Label `cfg:lem-term-points`; [sections/s8-configurations.tex:2556–2567](../sections/s8-configurations.tex#L2556); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-term-points`; [sections/s8-configurations.tex:2603–2614](../sections/s8-configurations.tex#L2603); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4738–4759](../sections/app-proofs-configurations.tex#L4738).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.13](#log-453), [Proposition 8.15](#log-455), [Proposition 8.18](#log-458), [Lemma 8.55](#log-571).
@@ -10506,7 +10506,7 @@ In the term interpretation of $a$:
 
 <a id="log-580"></a>
 
-- Label `cfg:lem-term-define`; [sections/s8-configurations.tex:2573–2578](../sections/s8-configurations.tex#L2573); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-term-define`; [sections/s8-configurations.tex:2620–2625](../sections/s8-configurations.tex#L2620); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4762–4782](../sections/app-proofs-configurations.tex#L4762).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.57](#log-573), [Lemma 8.63](#log-579), [Theorem 8.61](#log-577).
@@ -10524,7 +10524,7 @@ names in $N$.
 
 <a id="log-581"></a>
 
-- Label `cfg:thm-atomic`; [sections/s8-configurations.tex:2585–2590](../sections/s8-configurations.tex#L2585); Section 8.9 (Recognition at a generic point).
+- Label `cfg:thm-atomic`; [sections/s8-configurations.tex:2632–2637](../sections/s8-configurations.tex#L2632); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4785–4800](../sections/app-proofs-configurations.tex#L4785).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.20](#log-460), [Lemma 8.63](#log-579), [Lemma 8.55](#log-571), [Corollary 8.56](#log-572), [Lemma 8.64](#log-580), [Theorem 8.61](#log-577).
@@ -10543,8 +10543,8 @@ $\Gamma \vdash Y$. The term interpretations of two alphabets suffice.
 
 <a id="log-582"></a>
 
-- Label `cfg:cor-term-define`; [sections/s8-configurations.tex:2600–2604](../sections/s8-configurations.tex#L2600); Section 8.9 (Recognition at a generic point).
-- Proofs: [sections/s8-configurations.tex:2607–2616](../sections/s8-configurations.tex#L2607).
+- Label `cfg:cor-term-define`; [sections/s8-configurations.tex:2647–2651](../sections/s8-configurations.tex#L2647); Section 8.9 (Recognition at a generic point).
+- Proofs: [sections/s8-configurations.tex:2654–2663](../sections/s8-configurations.tex#L2654).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.63](#log-579), [Lemma 8.64](#log-580), [Lemma 8.59](#log-575), [Lemma 8.60](#log-576), [Theorem 8.20](#log-460).
 - Fingerprint `4dcef41957a5d92f`, proofs `0464fe64ce75a885`.
@@ -10559,7 +10559,7 @@ derivations suffice.
 
 <a id="log-583"></a>
 
-- Label `cfg:lem-continuation`; [sections/s8-configurations.tex:2636–2645](../sections/s8-configurations.tex#L2636); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-continuation`; [sections/s8-configurations.tex:2683–2692](../sections/s8-configurations.tex#L2683); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4803–4826](../sections/app-proofs-configurations.tex#L4803).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 8.68](#log-584), [Theorem 8.69](#log-585).
@@ -10580,7 +10580,7 @@ C$ with the names of $w$ such that, up to symmetries,
 
 <a id="log-584"></a>
 
-- Label `cfg:lem-foci`; [sections/s8-configurations.tex:2652–2667](../sections/s8-configurations.tex#L2652); Section 8.9 (Recognition at a generic point).
+- Label `cfg:lem-foci`; [sections/s8-configurations.tex:2699–2714](../sections/s8-configurations.tex#L2699); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4829–4873](../sections/app-proofs-configurations.tex#L4829).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.16](#log-456), [Lemma 8.59](#log-575), [Lemma 8.57](#log-573), [Corollary 8.62](#log-578), [Lemma 8.67](#log-583).
@@ -10608,7 +10608,7 @@ In the interpretation $c$:
 
 <a id="log-585"></a>
 
-- Label `cfg:thm-monoid-foci`; [sections/s8-configurations.tex:2674–2684](../sections/s8-configurations.tex#L2674); Section 8.9 (Recognition at a generic point).
+- Label `cfg:thm-monoid-foci`; [sections/s8-configurations.tex:2721–2731](../sections/s8-configurations.tex#L2721); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4876–4903](../sections/app-proofs-configurations.tex#L4876).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.68](#log-584), [Lemma 8.67](#log-583), [Lemma 8.59](#log-575), [Lemma 8.60](#log-576), [Theorem 8.21](#log-461), [Lemma 8.57](#log-573), [Lemma 8.16](#log-456).
@@ -10631,7 +10631,7 @@ Let $\Gamma$ be a list of formulas $H$, and $B$ a formula of the form $B$.
 
 <a id="log-586"></a>
 
-- Label `cfg:thm-unit-monoids`; [sections/s8-configurations.tex:2714–2726](../sections/s8-configurations.tex#L2714); Section 8.9 (Recognition at a generic point).
+- Label `cfg:thm-unit-monoids`; [sections/s8-configurations.tex:2761–2773](../sections/s8-configurations.tex#L2761); Section 8.9 (Recognition at a generic point).
 - Proofs: [sections/app-proofs-configurations.tex:4906–4929](../sections/app-proofs-configurations.tex#L4906).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.68](#log-584), [Lemma 8.59](#log-575), [Lemma 8.57](#log-573), [Lemma 8.55](#log-571), [Corollary 8.56](#log-572), [Theorem 8.61](#log-577).
@@ -10655,7 +10655,7 @@ $H'_1, \dots, H'_l$ of the form $H$.
 
 <a id="log-587"></a>
 
-- Label `cfg:rem-supply`; [sections/s8-configurations.tex:2735–2769](../sections/s8-configurations.tex#L2735); Section 8.9 (Recognition at a generic point).
+- Label `cfg:rem-supply`; [sections/s8-configurations.tex:2782–2816](../sections/s8-configurations.tex#L2782); Section 8.9 (Recognition at a generic point).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.61](#log-577), [Corollary 8.56](#log-572), [Theorem 8.53](#log-480), [Remark 8.37](#log-473), [Theorem 8.65](#log-581).
 - Fingerprint `448307e92fee601d`.
@@ -10700,7 +10700,7 @@ both; their points are not closed under convex combinations.
 
 <a id="log-588"></a>
 
-- Label `cfg:rem-intrinsic`; [sections/s8-configurations.tex:2801–2806](../sections/s8-configurations.tex#L2801); Section 8.9 (Recognition at a generic point).
+- Label `cfg:rem-intrinsic`; [sections/s8-configurations.tex:2848–2853](../sections/s8-configurations.tex#L2848); Section 8.9 (Recognition at a generic point).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.50](#log-537), [Theorem 8.61](#log-577), [Lemma 8.47](#log-534).
 - Fingerprint `9bba4e683e022bcd`.
@@ -10716,7 +10716,7 @@ function with property~(P) (Lemma~\ref{cfg:lem-reconstruction}).
 
 <a id="log-130"></a>
 
-- Label `copying:prop-additives`; [sections/s8-configurations.tex:2829–2860](../sections/s8-configurations.tex#L2829); Section 8.10 (The additives).
+- Label `copying:prop-additives`; [sections/s8-configurations.tex:2876–2907](../sections/s8-configurations.tex#L2876); Section 8.10 (The additives).
 - Proofs: [sections/app-proofs-configurations.tex:4932–5040](../sections/app-proofs-configurations.tex#L4932).
 - Status: by hand, proof in the paper
 - Cites: [Definition 4.9](#log-036), [Theorem 8.5](#log-129), [Lemma 3.9](#log-017), [Lemma 3.10](#log-018).
@@ -10760,7 +10760,7 @@ closure for \intv\ and \tgt\ types.
 
 <a id="log-481"></a>
 
-- Label `cfg:def-mall-series`; [sections/s8-configurations.tex:2892–2913](../sections/s8-configurations.tex#L2892); Section 8.10 (The additives).
+- Label `cfg:def-mall-series`; [sections/s8-configurations.tex:2939–2960](../sections/s8-configurations.tex#L2939); Section 8.10 (The additives).
 - Cites: [Proposition 8.73](#log-130), [Theorem 8.20](#log-460).
 - Cited by: [Lemma 7.34](#log-700), [Lemma 8.75](#log-482), [Theorem 8.76](#log-483).
 - Fingerprint `035230652e250906`.
@@ -10792,7 +10792,7 @@ a cut reads the same from either side.
 
 <a id="log-482"></a>
 
-- Label `cfg:lem-mall-cut`; [sections/s8-configurations.tex:2915–2920](../sections/s8-configurations.tex#L2915); Section 8.10 (The additives).
+- Label `cfg:lem-mall-cut`; [sections/s8-configurations.tex:2962–2967](../sections/s8-configurations.tex#L2962); Section 8.10 (The additives).
 - Proofs: [sections/app-proofs-configurations.tex:5043–5094](../sections/app-proofs-configurations.tex#L5043).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.74](#log-481).
@@ -10810,7 +10810,7 @@ proof of a sequent is the series of a cut-free proof of it.
 
 <a id="log-483"></a>
 
-- Label `cfg:thm-gustave`; [sections/s8-configurations.tex:2932–2954](../sections/s8-configurations.tex#L2932); Section 8.10 (The additives).
+- Label `cfg:thm-gustave`; [sections/s8-configurations.tex:2979–3001](../sections/s8-configurations.tex#L2979); Section 8.10 (The additives).
 - Proofs: [sections/app-proofs-configurations.tex:5097–5170](../sections/app-proofs-configurations.tex#L5097).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.73](#log-130), [Theorem 8.5](#log-129), [Definition 8.74](#log-481), [Definition 8.13](#log-453), [Lemma 8.75](#log-482).
@@ -10844,7 +10844,7 @@ arguments that contain its leaves, and let $f := \sum_\ell e^\ell$.
 
 <a id="log-650"></a>
 
-- Label `cfg:def-structures`; [sections/s8-configurations.tex:3038–3067](../sections/s8-configurations.tex#L3038); Section 8.11 (Which proofs have equal series).
+- Label `cfg:def-structures`; [sections/s8-configurations.tex:3085–3114](../sections/s8-configurations.tex#L3085); Section 8.11 (Which proofs have equal series).
 - Cited by: [Proposition 8.84](#log-657).
 - Fingerprint `c1a1735ec013f3a7`.
 
@@ -10883,7 +10883,7 @@ $\mathrm{Tay}(R)$ of a structure is a set of simple differential nets
 
 <a id="log-651"></a>
 
-- Label `cfg:thm-equal-series`; [sections/s8-configurations.tex:3069–3083](../sections/s8-configurations.tex#L3069); Section 8.11 (Which proofs have equal series).
+- Label `cfg:thm-equal-series`; [sections/s8-configurations.tex:3116–3130](../sections/s8-configurations.tex#L3116); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5173–5219](../sections/app-proofs-configurations.tex#L5173).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.80](#log-653), [Lemma 8.81](#log-654), [Lemma 8.79](#log-652).
@@ -10910,7 +10910,7 @@ implies them.
 
 <a id="log-652"></a>
 
-- Label `cfg:lem-structure-relation`; [sections/s8-configurations.tex:3106–3111](../sections/s8-configurations.tex#L3106); Section 8.11 (Which proofs have equal series).
+- Label `cfg:lem-structure-relation`; [sections/s8-configurations.tex:3153–3158](../sections/s8-configurations.tex#L3153); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5222–5244](../sections/app-proofs-configurations.tex#L5222).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 8.78](#log-651), [Corollary 8.86](#log-659).
@@ -10927,7 +10927,7 @@ de Carvalho's experiments on $\mathcal N(\pi)$
 
 <a id="log-653"></a>
 
-- Label `cfg:lem-structure-series`; [sections/s8-configurations.tex:3161–3164](../sections/s8-configurations.tex#L3161); Section 8.11 (Which proofs have equal series).
+- Label `cfg:lem-structure-series`; [sections/s8-configurations.tex:3208–3211](../sections/s8-configurations.tex#L3208); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5247–5309](../sections/app-proofs-configurations.tex#L5247).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.1](#log-125), [Theorem 8.3](#log-127), [Lemma 8.22](#log-530), [Lemma 8.44](#log-531), [Theorem 8.7](#log-132), [Corollary 8.8](#log-451).
@@ -10944,7 +10944,7 @@ For every cut-free proof $\pi$ with atomic axioms, $\lb \pi \rb = \lb
 
 <a id="log-654"></a>
 
-- Label `cfg:lem-series-relation`; [sections/s8-configurations.tex:3230–3245](../sections/s8-configurations.tex#L3230); Section 8.11 (Which proofs have equal series).
+- Label `cfg:lem-series-relation`; [sections/s8-configurations.tex:3277–3292](../sections/s8-configurations.tex#L3277); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5312–5405](../sections/app-proofs-configurations.tex#L5312).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.44](#log-531), [Lemma 8.34](#log-470), [Lemma 8.22](#log-530).
@@ -10973,7 +10973,7 @@ For every cut-free proof $\pi$ with atomic axioms, $\lb \pi \rb = \lb
 
 <a id="log-655"></a>
 
-- Label `cfg:rem-equal-series-cuts`; [sections/s8-configurations.tex:3274–3288](../sections/s8-configurations.tex#L3274); Section 8.11 (Which proofs have equal series).
+- Label `cfg:rem-equal-series-cuts`; [sections/s8-configurations.tex:3321–3335](../sections/s8-configurations.tex#L3321); Section 8.11 (Which proofs have equal series).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.81](#log-654), [Lemma 8.59](#log-575).
 - Fingerprint `0831015fdd3b0cf8`.
@@ -10998,7 +10998,7 @@ with cuts, with $\beta$-equivalence in place of equal series
 
 <a id="log-656"></a>
 
-- Label `cfg:rem-finite-sets`; [sections/s8-configurations.tex:3291–3313](../sections/s8-configurations.tex#L3291); Section 8.11 (Which proofs have equal series).
+- Label `cfg:rem-finite-sets`; [sections/s8-configurations.tex:3338–3360](../sections/s8-configurations.tex#L3338); Section 8.11 (Which proofs have equal series).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 8.84](#log-657).
 - Fingerprint `5d3cf993ff7e47c9`.
@@ -11031,7 +11031,7 @@ nor whether sets of any one finite size do.
 
 <a id="log-657"></a>
 
-- Label `cfg:prop-two-elements`; [sections/s8-configurations.tex:3316–3332](../sections/s8-configurations.tex#L3316); Section 8.11 (Which proofs have equal series).
+- Label `cfg:prop-two-elements`; [sections/s8-configurations.tex:3363–3379](../sections/s8-configurations.tex#L3363); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5408–5536](../sections/app-proofs-configurations.tex#L5408).
 - Status: by hand, proof in the paper
 - Cites: [Definition 8.77](#log-650).
@@ -11060,7 +11060,7 @@ at most two elements.
 
 <a id="log-658"></a>
 
-- Label `cfg:lem-relational-points`; [sections/s8-configurations.tex:3365–3374](../sections/s8-configurations.tex#L3365); Section 8.11 (Which proofs have equal series).
+- Label `cfg:lem-relational-points`; [sections/s8-configurations.tex:3412–3421](../sections/s8-configurations.tex#L3412); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5539–5656](../sections/app-proofs-configurations.tex#L5539).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 8.7](#log-132), [Lemma 8.34](#log-470), [Lemma 8.81](#log-654).
@@ -11083,7 +11083,7 @@ of the configurations of positive weight of $\lb \pi \rb$ form $\lb \pi
 
 <a id="log-659"></a>
 
-- Label `cfg:cor-two-configurations`; [sections/s8-configurations.tex:3384–3391](../sections/s8-configurations.tex#L3384); Section 8.11 (Which proofs have equal series).
+- Label `cfg:cor-two-configurations`; [sections/s8-configurations.tex:3431–3438](../sections/s8-configurations.tex#L3431); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5659–5695](../sections/app-proofs-configurations.tex#L5659).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.59](#log-575), [Theorem 8.78](#log-651), [Lemma 8.79](#log-652), [Lemma 8.85](#log-658).
@@ -11103,7 +11103,7 @@ series both $c_1$ and $c_2$ have positive weight has $\lb \pi' \rb = \lb
 
 <a id="log-660"></a>
 
-- Label `cfg:rem-one-configuration`; [sections/s8-configurations.tex:3415–3441](../sections/s8-configurations.tex#L3415); Section 8.11 (Which proofs have equal series).
+- Label `cfg:rem-one-configuration`; [sections/s8-configurations.tex:3462–3488](../sections/s8-configurations.tex#L3462); Section 8.11 (Which proofs have equal series).
 - Proofs: [sections/app-proofs-configurations.tex:5698–5823](../sections/app-proofs-configurations.tex#L5698).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 8.39](#log-475), [Corollary 8.8](#log-451), [Lemma 8.85](#log-658), [Lemma 8.44](#log-531), [Lemma 8.34](#log-470), [Theorem 8.78](#log-651), [Lemma 8.59](#log-575), [Corollary 8.86](#log-659), [Lemma 8.57](#log-573).
@@ -11671,7 +11671,7 @@ Paragraphs that carry a status comment but are not numbered. They have no id; th
 
 - [sections/s8-scope.tex:274–316](../sections/s8-scope.tex#L274); Section A (Proofs).
 - Status: Lean Contraction.Interaction.Iso.eq_refl_of_apply_eq, Contraction.Interaction.autCard_le, Contraction.exists_tidy_principal and Contraction.tidy_unique, at main 8438f77d; and Prog at 1 as an instance, for the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules, Contraction.AtOne.CalculusProg.symmetricCategory and Contraction.AtOne.CalculusProg.rigidCategory, and in one set of symbols, Contraction.AtOne.CalculusProg.homEquiv and Contraction.AtOne.CalculusProg.toSym_comp, at main 01d262a2; and eight results of Section 5, with the Lean names that their own statuses give; and the abstract theorem behind Theorem Every formula (proofs:thm:every-formula), with the Lean names that its status gives
-- Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L181), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L188), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L267), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L278).
+- Lean: [`Contraction.Interaction.Iso.eq_refl_of_apply_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L170), [`Contraction.Interaction.autCard_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Measurement.lean#L196), [`Contraction.exists_tidy_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L199), [`Contraction.tidy_unique`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean#L277), [`Contraction.AtOne.SortedSeries.executionRules`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Rules.lean#L728), [`Contraction.AtOne.CalculusProg.symmetricCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L186), [`Contraction.AtOne.CalculusProg.rigidCategory`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L193), [`Contraction.AtOne.CalculusProg.homEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L272), [`Contraction.AtOne.CalculusProg.toSym_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Calculus.lean#L283).
 - Fingerprint `257b5b25e52d21ba`.
 
 ```latex

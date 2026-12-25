@@ -181,11 +181,54 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
   a\}$, with the sign $+$, $e^f = e^{f'}$.
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: for interfaces as finite types of signed ports, in
-% place of the paper's interfaces in one set of symbols, the theorem in one
-% statement, Contraction.AtOne.CalculusCfg.compactClosed, at 27d6f71a.
-% Cfg is Prog of the series at 1 under the product, which satisfy the rules
-% of execution,
+% status: Lean: for the paper's own interfaces, finite sets of symbols of the
+% infinite set Sym with a sign each, the theorem in one statement,
+% Contraction.AtOne.InterfaceCfg.compactClosed, at de88273b: the morphisms of
+% Definition 8.1, those of Prog with the same series,
+% Contraction.AtOne.InterfaceCfg.homEquivProg, and, read in Sym for interfaces
+% with no common symbol, its morphisms,
+% Contraction.AtOne.InterfaceCfg.homEquiv, its composite, for three interfaces
+% pairwise so, Contraction.AtOne.InterfaceCfg.toSym_comp, and its tensor
+% product, Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint, and its
+% identity, read on a relabelled copy of the interface,
+% Contraction.AtOne.InterfaceCfg.toSym_id; (1)
+% Contraction.AtOne.InterfaceCfg.symmetricCategory,
+% Contraction.AtOne.InterfaceCfg.rigidCategory,
+% Contraction.AtOne.InterfaceCfg.exponential_structure,
+% Contraction.AtOne.InterfaceCfg.toSym_cup and
+% Contraction.AtOne.InterfaceCfg.toSym_cap; (2)
+% Contraction.AtOne.InterfaceCfg.sum, Contraction.AtOne.InterfaceCfg.smul,
+% Contraction.AtOne.InterfaceCfg.comp_sum,
+% Contraction.AtOne.InterfaceCfg.sum_comp,
+% Contraction.AtOne.InterfaceCfg.comp_smul,
+% Contraction.AtOne.InterfaceCfg.smul_comp,
+% Contraction.AtOne.InterfaceCfg.tensorHom_sum,
+% Contraction.AtOne.InterfaceCfg.sum_tensorHom,
+% Contraction.AtOne.InterfaceCfg.tensorHom_smul,
+% Contraction.AtOne.InterfaceCfg.smul_tensorHom,
+% Contraction.AtOne.InterfaceCfg.comp_zero,
+% Contraction.AtOne.InterfaceCfg.zero_comp,
+% Contraction.AtOne.InterfaceCfg.scalarEquiv_homEquivProg,
+% Contraction.AtOne.InterfaceCfg.scalarEquiv_comp and
+% Contraction.AtOne.InterfaceCfg.scalarEquiv_id; (3) from Lemma 8.2,
+% Contraction.AtOne.InterfaceCfg.exponential_comp, read in Sym by
+% Contraction.AtOne.InterfaceCfg.toSym_exponential_comp, with
+% Contraction.AtOne.InterfaceCfg.exponential_id and
+% Contraction.AtOne.InterfaceCfg.exponential_tensorHom, so that the
+% exponential is a functor, the identity on objects,
+% Contraction.AtOne.InterfaceCfg.exponentialFunctor, and strict symmetric
+% monoidal, Contraction.AtOne.InterfaceCfg.exponentialFunctorBraided; (4)
+% Contraction.AtOne.InterfaceCfg.exponential_injective_of_ne_top, which needs
+% finite weights on one side only,
+% Contraction.AtOne.InterfaceCfg.exponential_injective_of_oneOutput and
+% Contraction.AtOne.InterfaceCfg.exponential_witness, at de88273b. Built
+% through the functor to Cfg on interfaces as finite types of signed ports,
+% full, faithful and monoidal,
+% Contraction.AtOne.InterfaceCfg.toCalculusMonoidal, an equivalence,
+% Contraction.AtOne.InterfaceCfg.equivalence, at de88273b, from the facts that
+% the theorem there states in one statement,
+% Contraction.AtOne.CalculusCfg.compactClosed, at 27d6f71a. There Cfg is Prog
+% of the series at 1 under the product, which satisfy the rules of execution,
 % Contraction.AtOne.SortedCfgSeries.executionRules, so that (1) and (2) need
 % no Lemma 8.2: (1) Contraction.AtOne.CalculusCfg.symmetricCategory,
 % Contraction.AtOne.CalculusCfg.rigidCategory and
@@ -193,22 +236,26 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
 % Contraction.AtOne.CalculusCfg.sum, Contraction.AtOne.CalculusCfg.smul,
 % Contraction.AtOne.CalculusCfg.comp_sum,
 % Contraction.AtOne.CalculusCfg.sum_comp,
+% Contraction.AtOne.CalculusCfg.comp_smul,
+% Contraction.AtOne.CalculusCfg.smul_comp,
 % Contraction.AtOne.CalculusCfg.tensorHom_sum,
 % Contraction.AtOne.CalculusCfg.sum_tensorHom,
+% Contraction.AtOne.CalculusCfg.tensorHom_smul,
+% Contraction.AtOne.CalculusCfg.smul_tensorHom,
 % Contraction.AtOne.CalculusCfg.comp_zero,
 % Contraction.AtOne.CalculusCfg.zero_comp,
 % Contraction.AtOne.CalculusCfg.comp_val_of_unit and
 % Contraction.AtOne.CalculusCfg.id_unit_val; of (3), the identities and the
 % tensor products, Contraction.AtOne.CalculusCfg.exponential_id and
 % Contraction.AtOne.CalculusCfg.exponential_tensorHom; (4)
-% Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top, which needs
-% finite weights on one side only,
+% Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top,
 % Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput and
 % Contraction.AtOne.CalculusCfg.exponential_witness, at main ab0ad66c; and the
 % composition law of (3), from Lemma 8.2,
-% Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is
-% a functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 27d6f71a. By
-% hand: the paper's interfaces in one set of symbols
+% Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is a
+% functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 27d6f71a,
+% strict symmetric monoidal,
+% Contraction.AtOne.CalculusCfg.exponentialFunctorBraided, at de88273b
 
 The identity law is proved as in $\Prog$. A configuration
 with $k_{\sy a}$ literals on each symbol $\sy a$ of $S$ meets $W^m$ in a
@@ -3447,13 +3494,29 @@ The proofs are in Appendix~\ref{cfg:app-one-configuration}.
 \subsection{What was learned}\label{cfg:learned}
 % ---------------------------------------------------------------------------
 
-\begin{table}[!htbp]
-\centering
+% This table is taller than a page, so it is a longtable. Its third column
+% has the width that tabularx gave its X column, so that every cell breaks
+% as it did in the float.
+\begingroup
 \small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}X@{}}
+\begin{longtable}{@{}L{0.3\textwidth}L{0.17\textwidth}%
+  L{\dimexpr 0.53\textwidth - 4\tabcolsep\relax}@{}}
 \toprule
 kind and focus & sequents & what is proved\\
 \midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\emph{Table~\ref{cfg:tab-settings}, continued}} \\
+\toprule
+kind and focus & sequents & what is proved\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\caption{What is proved about uniform points and proofs, by base
+category, kind, focus and sequent.}
+\label{cfg:tab-settings}
+\endlastfoot
 \multicolumn{3}{@{}l}{over $\Kar(\Prog)$, with the exponential of Theorem~\ref{thm:exponential}}\\
 \addlinespace
 each kind, every focus & ${!!\alpha} \vdash \alpha$ & for every lift, a uniform point that is the series of no proof, the same for all lifts (Theorem~\ref{copying:thm-one-sequent})\\
@@ -3478,12 +3541,8 @@ each kind; a focus with a scalar & ${\vdash} {?\alpha}$ & a uniform point and no
 \intv, \tgt; every focus & ${!!\alpha} \vdash \alpha$ or $\alpha \vdash \alpha$ & for every lift, a uniform point that is no proof (Theorem~\ref{cfg:thm-closure-kinds})\\
 \intv, \tgt; the five convex foci & $\alpha \tp \alpha \vdash \alpha \tp \alpha$ & a convex combination of two proofs is uniform (Proposition~\ref{cfg:prop-convex})\\
 \slack; every focus & ${\vdash} F_1, F_2, F_3$ & a uniform point that no proof in multiplicative additive linear logic without units has (Theorem~\ref{cfg:thm-gustave})\\
-\bottomrule
-\end{tabularx}
-\caption{What is proved about uniform points and proofs, by base
-category, kind, focus and sequent.}
-\label{cfg:tab-settings}
-\end{table}
+\end{longtable}
+\endgroup
 
 Composing the configurations of two series whole, connected or not,
 gives a compact closed category $\Cfg$ on the same series, into which the
