@@ -227,6 +227,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.StarAutonomy
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ZeroFocus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.RealElements
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Recorders
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Relabelling
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Suprema
