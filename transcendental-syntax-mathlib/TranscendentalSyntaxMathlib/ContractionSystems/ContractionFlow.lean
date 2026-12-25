@@ -59,9 +59,10 @@ The package declarations used are `LinearContractionSystem` with its fields `pos
 `weighted_single`, `weighted_add`, `weighted_zero`, `linearMap_ext_single`, `selected`,
 `contraction`, `pairs`, `mem_pairs`, `edge`, `edgeSymbol`, `edgeSymbol_edge`, `EdgeOn`,
 `locallyNilpotent_weighted`, `weighted_comm`, `Kept`, `kept_union_iff`, `project`,
-`project_single_of_kept`, `project_single_of_not_kept`, `project_empty`, `IsFree`, `forcedWeight`,
+`project_single_of_kept`, `project_single_of_not_kept`, `project_empty`, `forcedWeight`,
 `freeWeight`, `forced`, `free`, `expectation` and `expectation_mul_expectation`
-(`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`, `toOrbits`,
+(`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `IsFree`
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `Orbits`, `toOrbits`,
 `toOrbits_surjective`, `descend`, `descend_toOrbits`, `descend_add`, `descend_zero`,
 `descend_locExp`, `commute_descend`, `locallyNilpotent_descend`, `equivariant_locExp`,
 `weighted_equivariant` and `kept_smul_iff`
