@@ -282,6 +282,7 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Execution
 import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
+import TranscendentalSyntaxMathlib.Unification.CutHeights
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 import TranscendentalSyntaxMathlib.Width.AddressTrees
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
@@ -291,6 +292,7 @@ import TranscendentalSyntaxMathlib.Width.CertificateEquivalence
 import TranscendentalSyntaxMathlib.Width.ClosedForms
 import TranscendentalSyntaxMathlib.Width.ClosingRotation
 import TranscendentalSyntaxMathlib.Width.ClosingValues
+import TranscendentalSyntaxMathlib.Width.CycleRankOne
 import TranscendentalSyntaxMathlib.Width.DecisionExamples
 import TranscendentalSyntaxMathlib.Width.DisjointCertificate
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
@@ -338,6 +340,7 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
 import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.TreeCoverings
 import TranscendentalSyntaxMathlib.Width.TreeGluing
+import TranscendentalSyntaxMathlib.Width.TreeParts
 import TranscendentalSyntaxMathlib.Width.TreeSummaries
 import TranscendentalSyntaxMathlib.Width.VariablesOrGround
 import TranscendentalSyntaxMathlib.Width.WitnessFlows
