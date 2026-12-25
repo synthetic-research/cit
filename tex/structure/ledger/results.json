@@ -1659,7 +1659,7 @@
    "section": "4.1",
    "section_title": "Contraction systems",
    "status_class": "Lean",
-   "status": "Lean Contraction.ContractionSystem.contract_prod, with Contraction.ContractionSystem.prod, Contraction.ContractionSystem.prodOpt, Contraction.ContractionSystem.sigmaPairs and Contraction.ContractionSystem.sigmaUnmatchedEquiv, at main 14a91df5. There the product is formed along a list of the indices, each once, bracketed to the right, as the paragraph above allows, and closed by the unit, which the right unit law removes (Contraction.ContractionSystem.transport_mul_one), so that one index gives C_v (Contraction.ContractionSystem.prod_unique); every order of the indices gives the same product (Contraction.ContractionSystem.prod_eq_listProd); a product of contractions is undefined when one of them is; and the positions outside the union of the N_v form a subtype, which the bijection that keeps tags and positions identifies with the tagged positions outside the N_v. The proof does not use the paragraph's claims that the product does not depend on the bracketing, is natural in bijections, and nests",
+   "status": "Lean Contraction.ContractionSystem.contract_prod, with Contraction.ContractionSystem.prod, Contraction.ContractionSystem.prodOpt, Contraction.ContractionSystem.sigmaPairs and Contraction.ContractionSystem.sigmaUnmatchedEquiv, at main 4310187b. There the product is formed along a list of the indices, each once, bracketed to the right, as the paragraph above allows, and closed by the unit, which the right unit law removes (Contraction.ContractionSystem.transport_mul_one), so that one index gives C_v (Contraction.ContractionSystem.prod_unique); every order of the indices gives the same product (Contraction.ContractionSystem.prod_eq_listProd); a product of contractions is undefined when one of them is; and the positions outside the union of the N_v form a subtype, which the bijection that keeps tags and positions identifies with the tagged positions outside the N_v. The proof does not use the paragraph's claims that the product does not depend on the bracketing, is natural in bijections, and nests",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.contract_prod",
@@ -1948,7 +1948,7 @@
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "Lean",
-   "status": "Lean: (1) for the groupoids of marked matchings, Contraction.ContractionSystem.marked, with Contraction.ContractionSystem.Marked.instGroupoid and Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map over R_k induces on them, Contraction.ContractionSystem.markedMap, which keeps weights and degrees when the map does, Contraction.ContractionSystem.markedMap_keeps, at main 5a68ddc7; (1) for families and executions, Contraction.ContractionSystem.fam and Contraction.ContractionSystem.int, and in (2) the maps induced on them, Contraction.ContractionSystem.famMap and Contraction.ContractionSystem.intMap, which keep weights and degrees when the map does, Contraction.ContractionSystem.famMap_keeps and Contraction.ContractionSystem.intMap_keeps, at main 09bdbe6c; in (2), that the induced maps keep identities and composites, Contraction.ContractionSystem.markedMap_id, Contraction.ContractionSystem.markedMap_comp, Contraction.ContractionSystem.famMap_id, Contraction.ContractionSystem.famMap_comp, Contraction.ContractionSystem.intMap_id and Contraction.ContractionSystem.intMap_comp, and that an isomorphism over R_k between two maps induces one between the induced maps, with the components of the text, Contraction.ContractionSystem.markedMap_isoOverBy with Contraction.ContractionSystem.markedMapIso_hom_app_base, Contraction.ContractionSystem.famMap_isoOverBy with Contraction.ContractionSystem.famMapIso_hom_app, and Contraction.ContractionSystem.intMap_isoOverBy with Contraction.ContractionSystem.intMapIso_hom_app_base; and (3), Contraction.ContractionSystem.markedMap_isEquivalence, Contraction.ContractionSystem.famMap_isEquivalence and Contraction.ContractionSystem.intMap_isEquivalence, at main cf7aa4c8. There identities and composites are kept as equalities of maps over R_k, two maps being equal when their functors are equal and their bijections agree at every object, Contraction.ContractionSystem.MapOver.ext_pos; an equivalence of groupoids is a functor that is full, faithful and essentially surjective; the positions outside a matching form a subtype, so the bijections on residuals are those of the positions they restrict; and selections give marks to every pair of types, read only on the complementary pairs",
+   "status": "Lean: (1) for the groupoids of marked matchings, Contraction.ContractionSystem.marked, with Contraction.ContractionSystem.Marked.instGroupoid and Contraction.ContractionSystem.Marked.resFunctor; in (2), the map that a map over R_k induces on them, Contraction.ContractionSystem.markedMap, which keeps weights and degrees when the map does, Contraction.ContractionSystem.markedMap_keeps, at main 0f77330f; (1) for families and executions, Contraction.ContractionSystem.fam and Contraction.ContractionSystem.int, and in (2) the maps induced on them, Contraction.ContractionSystem.famMap and Contraction.ContractionSystem.intMap, which keep weights and degrees when the map does, Contraction.ContractionSystem.famMap_keeps and Contraction.ContractionSystem.intMap_keeps, at main 5a3218c1; in (2), that the induced maps keep identities and composites, Contraction.ContractionSystem.markedMap_id, Contraction.ContractionSystem.markedMap_comp, Contraction.ContractionSystem.famMap_id, Contraction.ContractionSystem.famMap_comp, Contraction.ContractionSystem.intMap_id and Contraction.ContractionSystem.intMap_comp, and that an isomorphism over R_k between two maps induces one between the induced maps, with the components of the text, Contraction.ContractionSystem.markedMap_isoOverBy with Contraction.ContractionSystem.markedMapIso_hom_app_base, Contraction.ContractionSystem.famMap_isoOverBy with Contraction.ContractionSystem.famMapIso_hom_app, and Contraction.ContractionSystem.intMap_isoOverBy with Contraction.ContractionSystem.intMapIso_hom_app_base; and (3), Contraction.ContractionSystem.markedMap_isEquivalence, Contraction.ContractionSystem.famMap_isEquivalence and Contraction.ContractionSystem.intMap_isEquivalence, at main cf7aa4c8. There identities and composites are kept as equalities of maps over R_k, two maps being equal when their functors are equal and their bijections agree at every object, Contraction.ContractionSystem.MapOver.ext_pos; an equivalence of groupoids is a functor that is full, faithful and essentially surjective; the positions outside a matching form a subtype, so the bijections on residuals are those of the positions they restrict; and selections give marks to every pair of types, read only on the complementary pairs",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.marked",
@@ -1988,22 +1988,22 @@
     {
      "name": "Contraction.ContractionSystem.famMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean",
-     "line": 265
+     "line": 264
     },
     {
      "name": "Contraction.ContractionSystem.intMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean",
-     "line": 315
+     "line": 314
     },
     {
      "name": "Contraction.ContractionSystem.famMap_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean",
-     "line": 284
+     "line": 283
     },
     {
      "name": "Contraction.ContractionSystem.intMap_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean",
-     "line": 333
+     "line": 332
     },
     {
      "name": "Contraction.ContractionSystem.markedMap_id",
@@ -2163,7 +2163,7 @@
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "Lean",
-   "status": "Lean (1) Contraction.ContractionSystem.merge, Contraction.ContractionSystem.merge_bijective, Contraction.ContractionSystem.merge_full, Contraction.ContractionSystem.merge_faithful, Contraction.ContractionSystem.merge_pos, Contraction.ContractionSystem.merge_keeps, Contraction.ContractionSystem.merge_naturality, Contraction.ContractionSystem.merge_naturality_pos; (2) Contraction.ContractionSystem.unit, Contraction.ContractionSystem.unit_bijective, Contraction.ContractionSystem.unit_full, Contraction.ContractionSystem.unit_faithful, Contraction.ContractionSystem.unit_pos; (3) Contraction.ContractionSystem.merge_assoc, Contraction.ContractionSystem.merge_unit_left, Contraction.ContractionSystem.merge_unit_right, at main 5a68ddc7. There the positions outside a matching form a subtype, so the equalities of residual positions are the canonical bijections that fix every position; an isomorphism of groupoids is a functor bijective on objects, full and faithful; selections give marks to every pair of types, read only on the complementary pairs; and the equations of (3) are heterogeneous, as their targets are the groupoids E_τ(Y) for selections τ that the monoid laws make equal, such as (σ1σ2)σ3 and σ1(σ2σ3)",
+   "status": "Lean (1) Contraction.ContractionSystem.merge, Contraction.ContractionSystem.merge_bijective, Contraction.ContractionSystem.merge_full, Contraction.ContractionSystem.merge_faithful, Contraction.ContractionSystem.merge_pos, Contraction.ContractionSystem.merge_keeps, Contraction.ContractionSystem.merge_naturality, Contraction.ContractionSystem.merge_naturality_pos; (2) Contraction.ContractionSystem.unit, Contraction.ContractionSystem.unit_bijective, Contraction.ContractionSystem.unit_full, Contraction.ContractionSystem.unit_faithful, Contraction.ContractionSystem.unit_pos; (3) Contraction.ContractionSystem.merge_assoc, Contraction.ContractionSystem.merge_unit_left, Contraction.ContractionSystem.merge_unit_right, at main 0f77330f. There the positions outside a matching form a subtype, so the equalities of residual positions are the canonical bijections that fix every position; an isomorphism of groupoids is a functor bijective on objects, full and faithful; selections give marks to every pair of types, read only on the complementary pairs; and the equations of (3) are heterogeneous, as their targets are the groupoids E_τ(Y) for selections τ that the monoid laws make equal, such as (σ1σ2)σ3 and σ1(σ2σ3)",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.merge",
@@ -2277,7 +2277,7 @@
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "Lean",
-   "status": "Lean Contraction.ContractionSystem.unionMap, with Contraction.ContractionSystem.unionFunctor, Contraction.ContractionSystem.unionIso, Contraction.ContractionSystem.unionMap_pos and Contraction.ContractionSystem.unionMap_isEquivalence; Contraction.ContractionSystem.unionMap_keeps; Contraction.ContractionSystem.unionMap_naturality, with Contraction.ContractionSystem.famMap, Contraction.ContractionSystem.intMap, Contraction.ContractionSystem.unionMap_naturality_obj and Contraction.ContractionSystem.unionMap_naturality_pos; Contraction.ContractionSystem.cutMap, with Contraction.ContractionSystem.cut, Contraction.ContractionSystem.cutFunctor and Contraction.ContractionSystem.cutMap_pos; Contraction.ContractionSystem.cutMap_comp_unionMap_by and Contraction.ContractionSystem.unionMap_comp_cutMap_by, by renamings, Contraction.ContractionSystem.cutUnionIso_hom_app, Contraction.ContractionSystem.cutHom_renames, Contraction.ContractionSystem.cutHom_base_g, Contraction.ContractionSystem.map_unionCutIso_hom and Contraction.ContractionSystem.unionCutIso_hom_app_g_heq; and Contraction.ContractionSystem.nonempty_iso_union_iff_connected, at main 09bdbe6c. There the positions outside a matching form a subtype, so the bijections on residuals are those of the positions they restrict, and the two composites of the naturality are equal as functors and give the same positions; selections give marks to every pair of types, read only on the complementary pairs; an equivalence of groupoids is a functor that is full, faithful and essentially surjective; the isomorphism of Cut after Union with the identity runs towards the identity, the inverse of the appendix's; and the connectedness of an index set by a matching, that any two instances are joined by a chain of pairs, includes nonemptiness",
+   "status": "Lean Contraction.ContractionSystem.unionMap, with Contraction.ContractionSystem.unionFunctor, Contraction.ContractionSystem.unionIso, Contraction.ContractionSystem.unionMap_pos and Contraction.ContractionSystem.unionMap_isEquivalence; Contraction.ContractionSystem.unionMap_keeps; Contraction.ContractionSystem.unionMap_naturality, with Contraction.ContractionSystem.famMap, Contraction.ContractionSystem.intMap, Contraction.ContractionSystem.unionMap_naturality_obj and Contraction.ContractionSystem.unionMap_naturality_pos; Contraction.ContractionSystem.cutMap, with Contraction.ContractionSystem.cut, Contraction.ContractionSystem.cutFunctor and Contraction.ContractionSystem.cutMap_pos; Contraction.ContractionSystem.cutMap_comp_unionMap_by and Contraction.ContractionSystem.unionMap_comp_cutMap_by, by renamings, Contraction.ContractionSystem.cutUnionIso_hom_app, Contraction.ContractionSystem.cutHom_renames, Contraction.ContractionSystem.cutHom_base_g, Contraction.ContractionSystem.map_unionCutIso_hom and Contraction.ContractionSystem.unionCutIso_hom_app_g_heq; and Contraction.ContractionSystem.nonempty_iso_union_iff_connected, at main 5a3218c1. There the positions outside a matching form a subtype, so the bijections on residuals are those of the positions they restrict, and the two composites of the naturality are equal as functors and give the same positions; selections give marks to every pair of types, read only on the complementary pairs; an equivalence of groupoids is a functor that is full, faithful and essentially surjective; the isomorphism of Cut after Union with the identity runs towards the identity, the inverse of the appendix's; Cut's family is indexed by the numbers of the components, from 0, not by the components themselves; and the connectedness of an index set by a matching, that any two instances are joined by a chain of pairs, includes nonemptiness",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.unionMap",
@@ -2317,12 +2317,12 @@
     {
      "name": "Contraction.ContractionSystem.famMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean",
-     "line": 265
+     "line": 264
     },
     {
      "name": "Contraction.ContractionSystem.intMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Families.lean",
-     "line": 315
+     "line": 314
     },
     {
      "name": "Contraction.ContractionSystem.unionMap_naturality_obj",
@@ -2398,8 +2398,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 808,
-     "end_line": 831
+     "line": 809,
+     "end_line": 832
     },
     {
      "file": "sections/app-proofs-staging.tex",
@@ -2430,8 +2430,8 @@
    "title": "Gluing",
    "label": "def:gluing",
    "file": "sections/s4-staging.tex",
-   "line": 845,
-   "end_line": 865,
+   "line": 846,
+   "end_line": 866,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "none",
@@ -2457,8 +2457,8 @@
    "title": "Solving in stages",
    "label": "lem:stages",
    "file": "sections/s4-staging.tex",
-   "line": 871,
-   "end_line": 889,
+   "line": 872,
+   "end_line": 890,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "by hand",
@@ -2467,8 +2467,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 892,
-     "end_line": 917
+     "line": 893,
+     "end_line": 918
     }
    ],
    "cites": [
@@ -2492,8 +2492,8 @@
    "title": "Expansion and collapse",
    "label": "def:expand",
    "file": "sections/s4-staging.tex",
-   "line": 932,
-   "end_line": 960,
+   "line": 933,
+   "end_line": 961,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "none",
@@ -2516,8 +2516,8 @@
    "title": "Two stages are one marked stage",
    "label": "thm:marked-stage",
    "file": "sections/s4-staging.tex",
-   "line": 962,
-   "end_line": 989,
+   "line": 963,
+   "end_line": 990,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "by hand",
@@ -2526,8 +2526,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 992,
-     "end_line": 1019
+     "line": 993,
+     "end_line": 1020
     },
     {
      "file": "sections/app-proofs-staging.tex",
@@ -2563,8 +2563,8 @@
    "title": "Lone instances",
    "label": "staging:lem:lone",
    "file": "sections/s4-staging.tex",
-   "line": 1030,
-   "end_line": 1047,
+   "line": 1031,
+   "end_line": 1048,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "by hand",
@@ -2573,8 +2573,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1050,
-     "end_line": 1060
+     "line": 1051,
+     "end_line": 1061
     }
    ],
    "cites": [],
@@ -2599,8 +2599,8 @@
    "title": "Comparing selections",
    "label": "staging:prop:compare",
    "file": "sections/s4-staging.tex",
-   "line": 1083,
-   "end_line": 1117,
+   "line": 1084,
+   "end_line": 1118,
    "section": "4.3",
    "section_title": "Three theorems",
    "status_class": "by hand",
@@ -2639,8 +2639,8 @@
    "title": "Modules and contexts",
    "label": "def:contexts",
    "file": "sections/s4-staging.tex",
-   "line": 1147,
-   "end_line": 1158,
+   "line": 1148,
+   "end_line": 1159,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -2663,8 +2663,8 @@
    "title": "Inert survivors",
    "label": "lem:inert",
    "file": "sections/s4-staging.tex",
-   "line": 1196,
-   "end_line": 1204,
+   "line": 1197,
+   "end_line": 1205,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2673,8 +2673,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1207,
-     "end_line": 1214
+     "line": 1208,
+     "end_line": 1215
     }
    ],
    "cites": [
@@ -2698,8 +2698,8 @@
    "title": "Sums",
    "label": "cor:sums",
    "file": "sections/s4-staging.tex",
-   "line": 1251,
-   "end_line": 1265,
+   "line": 1252,
+   "end_line": 1266,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2708,8 +2708,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1268,
-     "end_line": 1280
+     "line": 1269,
+     "end_line": 1281
     }
    ],
    "cites": [
@@ -2733,12 +2733,12 @@
    "title": "The staging theorem",
    "label": "thm:staging",
    "file": "sections/s4-staging.tex",
-   "line": 1299,
-   "end_line": 1349,
+   "line": 1300,
+   "end_line": 1350,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose clauses carry no groups, for all A and B and W free of A: expansion is an equivalence of groupoids, Contraction.stagingEquivalence, with Contraction.expansionFunctor, Contraction.expansionFullyFaithful and Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is its quasi-inverse, Contraction.collapse, with Contraction.collapseIso, Contraction.stagingEquivalence_unitIso and Contraction.stagingEquivalence_counitIso; both keep weights and degrees, Contraction.interactionWeight_expansionFunctor, Contraction.interactionDegree_expansionFunctor, Contraction.interactionWeight_collapse, Contraction.interactionDegree_collapse; expansion keeps residuals up to variants, Contraction.residual_expansionFunctor, and is a bijection on classes, Contraction.SymmetricClass.expansionEquivOr; at main e8beedce; by hand: the equivalence over Rc on isomorphisms (Lean compares the residuals of objects), the composites isomorphic to the identities by renamings of instances alone (Lean reads X_A on a skeletal presentation, so collapse chooses an isomorphism onto the representative of each block), the consequences (X_A)_B ≃ X_{A ∪ B} and X_∅ ≃ X, the general case, with clauses with groups, and the general form (i) and (ii), proof in the paper",
+   "status": "partly Lean: for programmes whose clauses carry no groups, for all A and B and W free of A: expansion is an equivalence of groupoids, Contraction.stagingEquivalence, with Contraction.expansionFunctor, Contraction.expansionFullyFaithful and Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is its quasi-inverse, Contraction.collapse, with Contraction.collapseIso, Contraction.stagingEquivalence_unitIso and Contraction.stagingEquivalence_counitIso; both keep weights and degrees, Contraction.interactionWeight_expansionFunctor, Contraction.interactionDegree_expansionFunctor, Contraction.interactionWeight_collapse, Contraction.interactionDegree_collapse; expansion keeps residuals up to variants, Contraction.residual_expansionFunctor, and is a bijection on classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4; by hand: the equivalence over Rc on isomorphisms (Lean compares the residuals of objects), the composites isomorphic to the identities by renamings of instances alone (Lean reads X_A on a skeletal presentation, so collapse chooses an isomorphism onto the representative of each block), the consequences (X_A)_B ≃ X_{A ∪ B} and X_∅ ≃ X, the general case, with clauses with groups, and the general form (i) and (ii), proof in the paper",
    "lean": [
     {
      "name": "Contraction.stagingEquivalence",
@@ -2814,8 +2814,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1371,
-     "end_line": 1437
+     "line": 1372,
+     "end_line": 1438
     }
    ],
    "cites": [
@@ -2856,8 +2856,8 @@
    "title": "Privacy",
    "label": "prop:privacy",
    "file": "sections/s4-staging.tex",
-   "line": 1460,
-   "end_line": 1497,
+   "line": 1461,
+   "end_line": 1498,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2866,8 +2866,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1500,
-     "end_line": 1533
+     "line": 1501,
+     "end_line": 1534
     }
    ],
    "cites": [
@@ -2891,8 +2891,8 @@
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s4-staging.tex",
-   "line": 1545,
-   "end_line": 1561,
+   "line": 1546,
+   "end_line": 1562,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2901,8 +2901,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1564,
-     "end_line": 1577
+     "line": 1565,
+     "end_line": 1578
     }
    ],
    "cites": [
@@ -2935,8 +2935,8 @@
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/s4-staging.tex",
-   "line": 1585,
-   "end_line": 1613,
+   "line": 1586,
+   "end_line": 1614,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -2973,8 +2973,8 @@
    "title": "One execution, with the groups of its classes",
    "label": "cor:one-execution",
    "file": "sections/s4-staging.tex",
-   "line": 1635,
-   "end_line": 1653,
+   "line": 1636,
+   "end_line": 1654,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -3014,8 +3014,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1665,
-     "end_line": 1685
+     "line": 1666,
+     "end_line": 1686
     }
    ],
    "cites": [
@@ -3036,8 +3036,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s4-staging.tex",
-   "line": 1694,
-   "end_line": 1738,
+   "line": 1695,
+   "end_line": 1739,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -3066,8 +3066,8 @@
    "title": "Staging on sets",
    "label": "cor:sets",
    "file": "sections/s4-staging.tex",
-   "line": 1816,
-   "end_line": 1831,
+   "line": 1817,
+   "end_line": 1832,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -3112,8 +3112,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1843,
-     "end_line": 1852
+     "line": 1844,
+     "end_line": 1853
     }
    ],
    "cites": [
@@ -3136,8 +3136,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s4-staging.tex",
-   "line": 1862,
-   "end_line": 1879,
+   "line": 1863,
+   "end_line": 1880,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -3160,8 +3160,8 @@
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/s4-staging.tex",
-   "line": 1889,
-   "end_line": 1897,
+   "line": 1890,
+   "end_line": 1898,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -3200,8 +3200,8 @@
    "title": "The algebra of execution",
    "label": "thm:algebra",
    "file": "sections/s4-staging.tex",
-   "line": 1934,
-   "end_line": 1958,
+   "line": 1935,
+   "end_line": 1959,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -3261,8 +3261,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1973,
-     "end_line": 2001
+     "line": 1974,
+     "end_line": 2002
     }
    ],
    "cites": [
@@ -3293,8 +3293,8 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s4-staging.tex",
-   "line": 2037,
-   "end_line": 2070,
+   "line": 2038,
+   "end_line": 2071,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3303,8 +3303,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2073,
-     "end_line": 2084
+     "line": 2074,
+     "end_line": 2085
     }
    ],
    "cites": [
@@ -3337,8 +3337,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/s4-staging.tex",
-   "line": 2099,
-   "end_line": 2124,
+   "line": 2100,
+   "end_line": 2125,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3347,8 +3347,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2127,
-     "end_line": 2139
+     "line": 2128,
+     "end_line": 2140
     }
    ],
    "cites": [
@@ -3380,8 +3380,8 @@
    "title": "Counting stages",
    "label": "cor:counting-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2157,
-   "end_line": 2185,
+   "line": 2158,
+   "end_line": 2186,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3417,8 +3417,8 @@
    "title": "Two stages",
    "label": "cor:two-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2198,
-   "end_line": 2217,
+   "line": 2199,
+   "end_line": 2218,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3427,8 +3427,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2220,
-     "end_line": 2228
+     "line": 2221,
+     "end_line": 2229
     }
    ],
    "cites": [
@@ -3452,8 +3452,8 @@
    "title": "Exactness",
    "label": "thm:exactness",
    "file": "sections/s4-staging.tex",
-   "line": 2234,
-   "end_line": 2248,
+   "line": 2235,
+   "end_line": 2249,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3462,8 +3462,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2251,
-     "end_line": 2260
+     "line": 2252,
+     "end_line": 2261
     }
    ],
    "cites": [
@@ -3489,8 +3489,8 @@
    "title": "Unique factorisation",
    "label": "cor:factorisation",
    "file": "sections/s4-staging.tex",
-   "line": 2273,
-   "end_line": 2296,
+   "line": 2274,
+   "end_line": 2297,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3524,8 +3524,8 @@
    "title": "Idempotence",
    "label": "thm:idempotence",
    "file": "sections/s4-staging.tex",
-   "line": 2319,
-   "end_line": 2351,
+   "line": 2320,
+   "end_line": 2352,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3561,8 +3561,8 @@
    "title": "Where multiplicities matter",
    "label": "rem:multiplicity-scope",
    "file": "sections/s4-staging.tex",
-   "line": 2375,
-   "end_line": 2413,
+   "line": 2376,
+   "end_line": 2414,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "none",
@@ -3595,8 +3595,8 @@
    "title": "Each property is needed",
    "label": "prop:staging-witnesses",
    "file": "sections/s4-staging.tex",
-   "line": 2491,
-   "end_line": 2592,
+   "line": 2492,
+   "end_line": 2593,
    "section": "4.6",
    "section_title": "What staging uses",
    "status_class": "by hand",
@@ -4372,7 +4372,7 @@
    "section": "6.1",
    "section_title": "Observations",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose clauses carry no groups, for all A and B: (1) Contraction.comparison_surjective, Contraction.residual_comparison, Programme.hide_union_hide_sameClauses; (2) the fibres, Contraction.comparison_eq_iff, Contraction.finite_fibre_comparison, Contraction.comparison_injectiveAt_iff, and the counts, for every reading of residuals that does not separate variants, Contraction.counts_eq_iff_or, Contraction.mk_direct_lt_staged_or, and refined by degree, Contraction.countsByDegree_eq_iff_or, Contraction.mk_direct_lt_staged_degree_or; (3) Contraction.rigidPub_iff_or, with plain probes Contraction.rigidPub_iff_embed_or, and Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses; for A in B, from which these follow, Programme.expansionClass_surjective, Programme.expansionClass_eq_iff, Programme.expansionClass_injectiveAt_iff, Contraction.counts_eq_iff, Contraction.countsByDegree_eq_iff, on resolvents Contraction.countsAgree_iff_injective, Programme.rigidPub_iff and Programme.rigidPub_iff_embed; at main e8beedce; by hand: the general case, with clauses with groups, proof in the paper",
+   "status": "partly Lean: for programmes whose clauses carry no groups, for all A and B: (1) Contraction.comparison_surjective, Contraction.residual_comparison, Programme.hide_union_hide_sameClauses; (2) the fibres, Contraction.comparison_eq_iff, Contraction.finite_fibre_comparison, Contraction.comparison_injectiveAt_iff, and the counts, for every reading of residuals that does not separate variants, Contraction.counts_eq_iff_or, Contraction.mk_direct_lt_staged_or, and refined by degree, Contraction.countsByDegree_eq_iff_or, Contraction.mk_direct_lt_staged_degree_or; (3) Contraction.rigidPub_iff_or, with plain probes Contraction.rigidPub_iff_embed_or, and Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses; for A in B, from which these follow, Programme.expansionClass_surjective, Programme.expansionClass_eq_iff, Programme.expansionClass_injectiveAt_iff, Contraction.counts_eq_iff, Contraction.countsByDegree_eq_iff, on resolvents Contraction.countsAgree_iff_injective, Programme.rigidPub_iff and Programme.rigidPub_iff_embed; at main 07c0a0c4; by hand: the general case, with clauses with groups, proof in the paper",
    "lean": [
     {
      "name": "Contraction.comparison_surjective",
@@ -4534,7 +4534,7 @@
    "section": "6.1",
    "section_title": "Observations",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1) for Z = Y + W, with Y the skeletal presentation of X_A with its groups, X and W programmes whose clauses carry no groups and W free of A, for every B, coefficient by coefficient at each degree and each labelled list up to variants that keep labels, Contraction.symmetricGradedWeightedExecution_eq_hidden, and summed over the degrees, Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden, through μ((Y + W)_B) = μ((X + W)_{A ∪ B}), Contraction.symmetricGradedWeightedExecution_eq, as in the proof of (3); (3) for programmes whose clauses carry no groups, for all A and B: the first identity, Contraction.finsum_inv_autCard_symmetricClass_or; the second, coefficient by coefficient, Contraction.gradedWeightedExecution_union_hide_or, and summed over the degrees, Contraction.weightedExecution_union_hide_or; for A in B, from which these follow, Contraction.finsum_inv_autCard_symmetricClass, Contraction.tsum_inv_autCard_fibre, Contraction.gradedWeightedExecution_union_hide, Contraction.weightedExecution_union_hide and Contraction.tsum_groupoidWeight_fibre; at main e8beedce; by hand: (1) for other programmes with skeletal presentations, by the orbit-stabiliser theorem, (2), and (3) for programmes with groups, proof in the paper",
+   "status": "partly Lean: (1) for Z = Y + W, with Y the skeletal presentation of X_A with its groups, X and W programmes whose clauses carry no groups and W free of A, for every B, coefficient by coefficient at each degree and each labelled list up to variants that keep labels, Contraction.symmetricGradedWeightedExecution_eq_hidden, and summed over the degrees, Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden, through μ((Y + W)_B) = μ((X + W)_{A ∪ B}), Contraction.symmetricGradedWeightedExecution_eq, as in the proof of (3); (3) for programmes whose clauses carry no groups, for all A and B: the first identity, Contraction.finsum_inv_autCard_symmetricClass_or; the second, coefficient by coefficient, Contraction.gradedWeightedExecution_union_hide_or, and summed over the degrees, Contraction.weightedExecution_union_hide_or; for A in B, from which these follow, Contraction.finsum_inv_autCard_symmetricClass, Contraction.tsum_inv_autCard_fibre, Contraction.gradedWeightedExecution_union_hide, Contraction.weightedExecution_union_hide and Contraction.tsum_groupoidWeight_fibre; at main 07c0a0c4; by hand: (1) for other programmes with skeletal presentations, by the orbit-stabiliser theorem, (2), and (3) for programmes with groups, proof in the paper",
    "lean": [
     {
      "name": "Contraction.symmetricGradedWeightedExecution_eq_hidden",
@@ -8406,7 +8406,7 @@
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "partly Lean",
-   "status": "partly Lean: for Z = Y + W, with Y the skeletal presentation of X_A with its groups, X and W programmes whose clauses carry no groups, and J' the indices of Y: the first identity, for A in B, Contraction.finsum_inv_autCard_symmetricClass, with Contraction.tsum_inv_autCard_fibre, and for W free of A, Contraction.finsum_inv_autCard_symmetricClass_or; the second, over a fibre of the comparison for A in B, Contraction.tsum_groupoidWeight_fibre; the last sentence, μ(Z^{J'}_B) = μ(Z_B), for W free of A, coefficient by coefficient at each degree and each labelled list up to variants that keep labels, Contraction.symmetricGradedWeightedExecution_eq_hidden, and summed over the degrees, Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden; at main e8beedce; by hand: the general statement, for other programmes and sets of indices, and for Y + W the first identity when A is not in B and W is not free of A, the second when A is not in B, and the last sentence when W is not free of A, proof in the paper",
+   "status": "partly Lean: for Z = Y + W, with Y the skeletal presentation of X_A with its groups, X and W programmes whose clauses carry no groups, and J' the indices of Y: the first identity, for A in B, Contraction.finsum_inv_autCard_symmetricClass, with Contraction.tsum_inv_autCard_fibre, and for W free of A, Contraction.finsum_inv_autCard_symmetricClass_or; the second, over a fibre of the comparison for A in B, Contraction.tsum_groupoidWeight_fibre; the last sentence, μ(Z^{J'}_B) = μ(Z_B), for W free of A, coefficient by coefficient at each degree and each labelled list up to variants that keep labels, Contraction.symmetricGradedWeightedExecution_eq_hidden, and summed over the degrees, Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden; at main 07c0a0c4; by hand: the general statement, for other programmes and sets of indices, and for Y + W the first identity when A is not in B and W is not free of A, the second when A is not in B, and the last sentence when W is not free of A, proof in the paper",
    "lean": [
     {
      "name": "Contraction.finsum_inv_autCard_symmetricClass",
@@ -12106,8 +12106,8 @@
   },
   {
    "file": "sections/s4-staging.tex",
-   "line": 1235,
-   "end_line": 1237,
+   "line": 1236,
+   "end_line": 1238,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
