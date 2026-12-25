@@ -5,7 +5,7 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Multiplicities
 
 Paper I (Structure) at main 0e8f3800, Section 4: Proposition 4.27 (Coherence, `prop:coherence`,
 STR-069), its isomorphisms over `R_k`, for every contraction system that satisfies (C1)-(C4) and
-every groupoid `X` over `R_k`, and the same for multiplicities, Theorem 4.34(3)
+every groupoid `X` over `R_k`, and Theorem 4.34(3) for multiplicities up to isomorphism over `R_k`
 (`thm:multiplicities`, STR-076).
 
 * **The pairs of an expansion** (Definition 4.17(1)): a pair of `Expand(Γ)` is a pair of an
@@ -766,9 +766,9 @@ theorem expandMult_unitRight :
   rw [expandMult, expandTo_comp_intRelabel]
   exact expandTo_unitRight h1 h2 h3 h4 _ _
 
-/-- **Paper I, Theorem 4.34(3)**: the equivalences of (1) and (2) are coherent, by the
-renamings of instances of Proposition 4.27: `expandMult_assoc`, `expandMult_unitLeft` and
-`expandMult_unitRight`. -/
+/-- **Paper I, Theorem 4.34(3)**, up to isomorphism over `R_k`: the composites of the equivalences
+of (1) and (2) are isomorphic over `R_k` (`expandMult_assoc`, `expandMult_unitLeft` and
+`expandMult_unitRight`). -/
 theorem expandMult_coherence :
     ((intMap (expandMult h1 h2 h3 h4 R m m' (X := X)) h2 (K.multiplicitySelection R m'')).comp
         (expandMult h1 h2 h3 h4 R (m + m') m'')).IsoOver
