@@ -1,3 +1,6 @@
+-- The import check reads `Term.eq_var_of_subst_eq_var`, used below, as an equation lemma of
+-- `Term`, by its prefix `eq_`; the marker keeps the import that defines it.
+import TranscendentalSyntax.Interactions.VariableArguments -- import-check: keep
 import TranscendentalSyntaxMathlib.Width.VariablesOrGround
 
 /-!
@@ -35,14 +38,16 @@ clauses"), (H) then implies `H_M` for the largest height `M` of an argument of t
   satisfies (H), by the decision of row 15 (`hDecision`).
 
 The printed proof (Appendix A.6, "Rows 1, 3 and 13") takes `𝒜` and the shallow terms from the
-finite sets `G_0` and `G_1` of ground arguments on `R` and of their ground proper subterms, and
-bounds the terms that the links of a path carry by Lemma "Heights along words"; here heights
-stand for those sets, and Theorem 7.26(2) for that lemma. The finiteness of `G_0` and `G_1` serves
-the polynomial cost of the printed decision by triples, which is not formalised: the decision
-here is that of row 15. Lemma "No nesting" for an address other than the root is not formalised.
+finite sets `G_0` of the ground arguments on `R` and `G_1` of the ground proper subterms of the
+arguments on `R`, and bounds the terms that the links of a path carry in its paragraph "Values",
+for Lemma "Heights along words"; here heights stand for those sets, and Theorem 7.26(2) stands
+for that lemma. The finiteness of `G_0` and `G_1` serves the polynomial cost of the printed
+decision by triples, which is not formalised: the decision here is that of row 15. Lemma "No
+nesting" for an address other than the root is not formalised.
 
 Uses, from the core: `Term` with `subst`, `subst_id`, `single`, `single_self`, `single_other`,
-`subst_congr_of_absent`, `Absent`; `FiniteUnification.Solves`, `Principal`, `compose`,
+`subst_congr_of_absent`, `Absent`, `eq_var_of_subst_eq_var`; `FiniteUnification.Solves`,
+`Principal`, `compose`,
 `transform`, `Derivation`, `Derivation.principal`, `principal_empty`, `principal_reflexive`,
 `principal_flip`, `principal_pair`, `principal_eliminate`, `solves_cons_iff`;
 `TotalExecutableUnifier.solve`; `UnificationObstructions.occurs_no_fixed_point`,
@@ -63,7 +68,8 @@ package: `Width/ShiftGradedFlows.lean` (`IsShiftGraded`), `Width/GradedFlows.lea
 `Width/OneSymbolData.lean` (`IsOneSymbol`, `IsShiftGradedOneSymbol`),
 `Width/ShiftGradedHypothesis.lean` (`hDecision`, `hDecision_eq_none_iff`,
 `hDecision_eq_some_iff`, `IndexList`, `satisfiesHeight_of_forall_not_hasPosition`),
-`Width/HeightDecision.lean` (`subst_of_ground`), `Width/Matchings.lean` (`SatisfiesH`,
+`Width/HeightDecision.lean` (`subst_of_ground`), `Width/GroundRoutes.lean` (`GroundWithin`),
+`Width/Matchings.lean` (`SatisfiesH`,
 `SatisfiesHeight`, `hgt`, `height_le_hgt`), `Width/GradedDecision.lean` (`argumentsOnR`,
 `mem_argumentsOnR`) and `Width/VariablesOrGround.lean` (`isVariableOrGround`,
 `isVariableOrGround_iff`).
@@ -158,7 +164,7 @@ def ShallowSide (h : Nat) (s : Term Symbol) : Prop :=
 /-- A **shallow** term for the bound `h` (the proof of row 13): a variable, a ground term of
 height at most `h`, or a pair of two terms of `𝒜`, when `1 ≤ h`. -/
 def Shallow (h : Nat) (t : Term Symbol) : Prop :=
-  (∃ x, t = .var x) ∨ ((∀ y, Term.Absent y t) ∧ height t ≤ h) ∨
+  (∃ x, t = .var x) ∨ GroundWithin h t ∨
     ∃ t₁ t₂, t = .pair t₁ t₂ ∧ ShallowSide h t₁ ∧ ShallowSide h t₂ ∧ 1 ≤ h
 
 variable {h : Nat}
@@ -232,8 +238,8 @@ theorem Shallow.height_le {t : Term Symbol} (ht : Shallow h t) : height t ≤ h 
     show 1 + max (height t₁) (height t₂) ≤ h
     omega
 
-/-- **Renamings keep terms shallow**: a term that is an instance of a shallow term of which it is
-an instance in turn is shallow. -/
+/-- **Renamings keep terms shallow**: a variant of a shallow term (an instance of it of which it
+is in turn an instance) is shallow. -/
 theorem Shallow.of_variant {s t : Term Symbol} (hv : Variant s t) (ht : Shallow h t) :
     Shallow h s := by
   obtain ⟨⟨ρ, hρ⟩, ⟨σ, hσ⟩⟩ := hv
@@ -319,27 +325,25 @@ theorem exists_principal_shallowSide {eqs : List (Equation Symbol)}
 
 /-- **The case of a variable of Lemma "No nesting"** (Appendix A.6, the case of the root): if
 `u ≐ x` has a unifier, for a variable `x`, then `u` is `x` or `x` does not occur in `u`. -/
-theorem eq_var_or_absent_of_closes {u : Term Symbol} {x : Nat} (h : Closes u (.var x)) :
+theorem eq_var_or_absent_of_closes {u : Term Symbol} {x : Nat} (hc : Closes u (.var x)) :
     u = .var x ∨ Term.Absent x u := by
   by_cases hu : u = .var x
   · exact Or.inl hu
   · refine Or.inr (Classical.byContradiction fun hx => ?_)
-    obtain ⟨σ, hσ⟩ := h
+    obtain ⟨σ, hσ⟩ := hc
     exact UnificationObstructions.occurs_no_fixed_point σ x u
       ((UnificationObstructions.occurs_iff_not_absent x u).mpr hx) hu hσ.symm
 
-/-- A term of which a variable is an instance is a variable. -/
-theorem exists_var_of_instance_var {t : Term Symbol} {x : Nat} (h : Instance (.var x) t) :
-    ∃ v, t = .var v := by
-  obtain ⟨ρ, hρ⟩ := h
-  cases t with
-  | var v => exact ⟨v, rfl⟩
-  | symbol _ => cases hρ
-  | pair _ _ => cases hρ
+/-- A term of which a variable is an instance is a variable: the core's
+`Term.eq_var_of_subst_eq_var`, with `Instance` unfolded. -/
+theorem exists_var_of_instance_var {t : Term Symbol} {x : Nat} (hi : Instance (.var x) t) :
+    ∃ v, t = .var v :=
+  let ⟨_, hρ⟩ := hi
+  Term.eq_var_of_subst_eq_var hρ
 
 /-- Every term is an instance of a variable. -/
-theorem instance_of_eq_var {t s : Term Symbol} {y : Nat} (h : s = .var y) : Instance t s := by
-  subst h
+theorem instance_of_eq_var {t s : Term Symbol} {y : Nat} (hs : s = .var y) : Instance t s := by
+  subst hs
   exact ⟨fun _ => t, rfl⟩
 
 /-- **The step of the proof of row 13** (Appendix A.6, "Flows of routes"): let the flows `[a, b]`
