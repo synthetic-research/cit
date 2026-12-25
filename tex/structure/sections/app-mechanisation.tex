@@ -9,7 +9,8 @@ Theorem~\ref{thm:one-configuration} and Lemma~\ref{staging:lem:maps}, and at
 commit \texttt{c5167492} for Lemma~\ref{lem:selection-monoid}, and at commit \texttt{4310187b} for
 Lemma~\ref{staging:lem:products}, and at commit \texttt{5a3218c1} for
 Theorem~\ref{thm:families} and Lemma~\ref{staging:lem:maps} on families and
-executions, formalises the calculus of
+executions, and at commit \texttt{29fe0bae} for the rest of
+Lemma~\ref{staging:lem:maps}, formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
 the others are proved by hand. Its core depends on Lean alone, and a second
@@ -88,6 +89,13 @@ Theorem~\ref{thm:families}; Lemma~\ref{staging:lem:maps}(1) and part
   that is full, faithful and essentially surjective, the isomorphism of Cut
   after the union with the identity towards the identity, Cut indexed by the
   numbers of the components, and connectedness including nonemptiness \\
+Lemma~\ref{staging:lem:maps}(2), the rest, and~(3) & package &
+  as stated, for every contraction system with \textup{(C2)}: the induced
+  maps keep identities and composites, an isomorphism over $\Rk$ between two
+  maps induces one between the induced maps, and equivalences over $\Rk$ go
+  to equivalences over $\Rk$; with two maps over $\Rk$ equal when their
+  functors are and their bijections agree, and an equivalence of groupoids a
+  functor that is full, faithful and essentially surjective \\
 Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
   equivalence of groupoids from $\Int_B(X_A + W)$ onto
