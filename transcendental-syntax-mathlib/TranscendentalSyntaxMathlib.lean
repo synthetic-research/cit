@@ -193,6 +193,13 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Series
 import TranscendentalSyntaxMathlib.Lists.AtOne.Staging
 import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CompactClosed
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Injectivity
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rules
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Graded.Values
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.AtomTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
