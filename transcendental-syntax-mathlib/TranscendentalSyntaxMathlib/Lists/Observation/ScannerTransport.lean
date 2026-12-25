@@ -1,6 +1,7 @@
 import TranscendentalSyntaxMathlib.Lists.Observation.Zeta
 import TranscendentalSyntaxMathlib.Lists.Observation.Focus
 import TranscendentalSyntax.Ground.PairBasis
+import TranscendentalSyntax.Width.Scanner.Cycles
 import TranscendentalSyntax.Width.SplitScanner.Scalar
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Adequacy
 
@@ -192,6 +193,28 @@ theorem split_scanner_groupoidWeight (D : Nat) (δ : Interaction (ResourceScanne
     (w : ResourceScanner.Split.SplitSource D → ℝ≥0∞) :
     groupoidWeight w δ = interactionWeight w δ := by
   simp [groupoidWeight,split_scanner_autCard_one D δ ha]
+
+/-- The same holds for the scanner `σ_D` of Paper IV, Theorem 3.3: every
+accepted interaction of its execution on the hidden symbol, under
+completeness, has a single automorphism, since it has no hidden cycle
+(`ResourceScanner.no_hidden_cycle`). -/
+theorem scanner_autCard_one (D : Nat) (δ : Interaction (ResourceScanner.Source D))
+    (ha : δ.Accepted (ResourceInteraction.programme Subtype.val) ResourceScanner.selected .closed) :
+    InstanceIso.autCard δ = 1 := by
+  obtain ⟨d,x,ho⟩ := order_exists ha.admissible
+  exact ordered_open_autCard_one ho ha.admissible
+    (ResourceScanner.no_hidden_cycle ho ha.admissible ha.solvable)
+
+/-- **The weight `1`** (Paper IV, Theorem 3.3(2), RES-013): with each flow of
+the scanner at the weight `1`, every accepted interaction of its execution on
+the hidden symbol, under completeness, has the weight
+`w(Γ) / |Aut Γ| = 1`. With `ResourceScanner.scanner_one_class` (exactly one
+class) and `ResourceScanner.class_resolvent_variant` (its residual is
+`E_fine`), the execution is `E_fine` with the weight `1`. -/
+theorem scanner_groupoidWeight_one (D : Nat) (δ : Interaction (ResourceScanner.Source D))
+    (ha : δ.Accepted (ResourceInteraction.programme Subtype.val) ResourceScanner.selected .closed) :
+    groupoidWeight (fun _ => 1) δ = 1 := by
+  simp [groupoidWeight,interactionWeight,scanner_autCard_one D δ ha]
 
 
 /-- An exhaustive order enumerates all instances bijectively. -/

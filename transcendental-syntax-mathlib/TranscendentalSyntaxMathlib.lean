@@ -229,6 +229,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
 import TranscendentalSyntaxMathlib.Lists.Observation.Focus
 import TranscendentalSyntaxMathlib.Lists.Observation.NormalForms
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerObservation
+import TranscendentalSyntaxMathlib.Lists.Observation.ScannerSize
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerTransport
 import TranscendentalSyntaxMathlib.Lists.Observation.Zeta
 import TranscendentalSyntaxMathlib.Lists.Cycles.Execution

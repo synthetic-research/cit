@@ -61,6 +61,15 @@ A module may import modules of its own folder and of the folders its folder reac
 
 The [historical results map](../docs/results-map.md) and [scope audit](../docs/scope-audit.md) record the correspondence with earlier manuscripts. The four current papers now have individual [results ledgers](../tex/ledger/README.md).
 
+## Paper IV in Lean
+
+Paper IV (*The Resources of Execution*) has no mechanisation record, so this section records what the libraries prove of it.
+
+- **Theorem 3.3 (The scanner, RES-013)**, for the scanner `σ_D` as Paper IV defines it, in `TranscendentalSyntax/Width/Scanner/` (namespace `ResourceScanner`, where the hidden symbol `e` is written `p`):
+  - part (1), `scanner_flows` (`Sizes.lean`): the `4D + 3` flows are balanced and size-preserving, with the ranks `3`, `2` and `1` as numbers of distinct variables (`flowRank`), and each argument has at most `3D² + 7D + 9` nodes, from the exact count `ξ_i + |t| + |t'|` of a record (`nodes_record_exact`); the bound is reached (`argument_bound_attained`);
+  - part (2), `scanner_execution` (`Classes.lean`): under completeness there is exactly one class of accepted interactions, a path through `5 · 2^D - 2` instances from the entry to the exit, with no automorphism but the identity, and its residual is a variant of `E_fine` (`fineFlow`), of rank `2^D`; there is no hidden cycle, because a potential drops by exactly `1` at every step (`potential_step` in `Potential.lean`, `no_hidden_cycle` in `Cycles.lean`); the weight `1` of the class is `Contraction.QuantitativeZeta.scanner_groupoidWeight_one` in the second package;
+  - part (3), `scanner_size` (`Bits.lean`): the exact counts of nodes, leaves, symbols and bits (`scannerNodes_eq`, `scannerSymbolCount_eq`, `bits_eq`), the `3D + 9` symbols, `Θ(D³)` nodes and `n_D = Θ(D³ log D)` bits with explicit constants and binary logarithms, `D³ = Θ(n_D / log n_D)`, and `n_D^k < 2^D` for large `D`; the form `2^D = 2^{Θ((n_D / log n_D)^{1/3})}`, with the natural logarithm and cube roots, is `Contraction.ScannerSize.scanner_rank_bounds` in the second package.
+
 ## The archive
 
 The tag [`pre-reconstruction`](https://github.com/synthetic-research/transcendental-syntax/tree/pre-reconstruction), on commit `5991ff9d`, keeps the repository as it was before the reconstruction: 946 modules in three libraries (`TranscendentalSyntax`, `Calibration` and `Experiments`), its documents, its ledgers and its research scripts. The paper's version at `347cc8c3` cites that commit, and everything proved there stays checkable there:
