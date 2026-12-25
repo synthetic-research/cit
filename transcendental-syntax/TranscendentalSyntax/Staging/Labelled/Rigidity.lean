@@ -49,7 +49,8 @@ requirement is proved here for covers.
 
 That exact rigidity makes the map `q` of hiding adequacy injective (item 2 of the theorem, its
 fibres), hence that `q` is injective under `Rig_pub(A, B)`, is proved in
-`Staging/Labelled/Fibres.lean`. Not proved: the necessity of `Rig_pub(A, B)` in item 3.
+`Staging/Labelled/Fibres.lean`. The necessity of `Rig_pub(A, B)` in item 3, with plain probe
+contexts, is proved in `Staging/Labelled/Probe.lean` (`Programme.rigidPub_iff`).
 -/
 
 namespace TranscendentalSyntax

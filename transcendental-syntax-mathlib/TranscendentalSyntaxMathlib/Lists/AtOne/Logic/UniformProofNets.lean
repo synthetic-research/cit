@@ -53,8 +53,8 @@ Core declarations used: `Sign` (from `Interactions.Sign`); `Term` (from `Terms.T
 `IsProofNet.linkingSeries_mem_uniformPoints` (from `NetPoints`); `isProofNet_iff_proofLinking`
 (from `NetsOfProofs`); `isProofNet_tight`, `isProofNet_twoInterpretations` (from `UniformNets`);
 `Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints`, `points_leaf_pos`,
-`points_leaf_neg` (from `Interpretations`); `subset_closureOn`, `Series.liesOn_zero` (from
-`InterfacePolars`); `Series.relabel` (from `AtOne.Relabelling`);
+`points_leaf_neg` (from `Interpretations`); `subset_closureOn` (from `InterfacePolars`);
+`Series.liesOn_zero` (from `AtOne.Series`); `Series.relabel` (from `AtOne.Relabelling`);
 `Formula.points` (from `BlockTests`); `RecAccepts` (from `AtomTests`); `shapeInterpretation`,
 `shapeInterpretation_mem` (from `UniformRecords`); `spareInterpretation`, `spareInterpretation_mem`
 (from `SpareClauses`); `markShape` (from `LeafFacts`); `exists_marks_injOn` (from `Wires`); `Series`

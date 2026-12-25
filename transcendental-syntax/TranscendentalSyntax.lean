@@ -66,6 +66,7 @@ import TranscendentalSyntax.Staging.Labelled.Algebra
 import TranscendentalSyntax.Staging.Labelled.Coherence
 import TranscendentalSyntax.Staging.Labelled.Fibres
 import TranscendentalSyntax.Staging.Labelled.PreExecution
+import TranscendentalSyntax.Staging.Labelled.Probe
 import TranscendentalSyntax.Staging.Labelled.Rigidity
 import TranscendentalSyntax.Ground.FlatRank
 import TranscendentalSyntax.Ground.ProbeContexts
