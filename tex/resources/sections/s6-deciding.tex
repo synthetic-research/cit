@@ -681,8 +681,10 @@ $w_i \in [0, \infty)$.
     [\sy a^-(\sy m_{i,k}(t_i)),\ \sy a^+(\sy e(t'_i))],
   \end{leftdisplay}
   each of weight $1/2$. Then no rule of $P''$ is repeated, its rules are
-  balanced when those of $P$ are, the largest rank of its rules is at most
-  that of the rules of $P$, with equality when every $w_i$ is positive, and
+  balanced when those of $P$ are, the largest rank of its rules, or $0$ if
+  it has none, is $\max(\{0\} \cup \{\rk(E_i) : w_i > 0\})$, at most the
+  same maximum over all $i \in J$, with equality when every $w_i$ is
+  positive, and
   its scalar is $\mval(z^2)$.
   \proofsitemlabel{dec:one-weight-split}
 \item $\prob{Fin}_0$ and $\prob{GoI}_0$ are $\cc{PL}$-hard under logspace

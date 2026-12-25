@@ -764,8 +764,10 @@ rank $\rk(E_i)$. When $E_i$ is balanced, both have the variables of $t_i$,
 each once on each side, and the symbols $\sy e$ and $\sy m_{i,k}$ lower
 them all by one level; so the rules are balanced when $E_i$ is. A rule
 $E_i$ of weight $0$ gives no rule of $P''$, and one of positive weight
-gives $4 w_i \ge 1$ pairs; so the largest rank of a rule of $P''$ is at
-most that of a rule of $P$, with equality when every $w_i$ is positive.
+gives $4 w_i \ge 1$ pairs; so the largest rank of a rule of $P''$, or $0$
+if there is none, as when every $w_i$ is $0$, is $\max(\{0\} \cup
+\{\rk(E_i) : w_i > 0\})$, which is at most the same maximum over all $i
+\in J$, with equality when every $w_i$ is positive.
 The symbol $\sy m_{i,k}$ occurs in exactly two rules of $P''$, in the
 output of the first and in the input of the second, so no rule of $P''$ is
 repeated, even where $P$ repeats one. In a word of $P''$, the output
