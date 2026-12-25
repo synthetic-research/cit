@@ -16,7 +16,8 @@ theorems of `Types/` give star-autonomous categories of slack, interval and tigh
 `InterfaceCfg.tightStarAutonomous`), with the structure of Proposition 4.10(4)
 (`Contraction.Logic.SlackType.starAutonomy`: the forgetful functor is strict monoidal and
 braided, and carries the internal hom and the evaluation to those of `Cfg`) and of Theorem 4.11(3)
-(`Contraction.Logic.SlackType.intervalStarAutonomy`); `InterfaceCfg.starAutonomy` collects them.
+(`Contraction.Logic.SlackType.intervalStarAutonomy`); `InterfaceCfg.starAutonomy` collects the
+dualising objects.
 The forgetful functor is faithful (`Contraction.Logic.SlackType.forget`, a map is its morphism).
 This is `Lists/AtOne/Logic/ProgStarAutonomy.lean` with `Cfg` in place of `Prog`.
 
@@ -77,9 +78,11 @@ namespace CalculusCfg
 
 variable {Sym : Type u}
 
-/-- **Cfg of the calculus is monoidal closed**, by its left duals (Paper III at main 556a49f3,
-Theorem 8.3(1), LOG-127, which makes it compact closed): the internal hom from `R` to `S` is
-`ᘁR ⊗ S`. -/
+/-- **Cfg of the calculus is monoidal closed**, by the left duals that every Prog has (Paper III
+at main 556a49f3, Theorem 2.8, LOG-008, step *Duality*): the internal hom from `R` to `S` is
+`ᘁR ⊗ S`. The body is that of `Contraction.Logic.Prog.monoidalClosed` in
+`Connections/ProgTypes.lean`; it is repeated here, as an instance, because the import boundary
+does not let `Lists/AtOne/Cfg/Logic` import `Connections`. -/
 noncomputable instance monoidalClosed : MonoidalClosed (CalculusCfg Sym) :=
   monoidalClosedOfLeftRigidCategory _
 
