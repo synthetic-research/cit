@@ -56,8 +56,9 @@ Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `lite
 `Interaction.solves_equations_iff`, `Interaction.Reaches.mono`; `slot`, `slot_inj`, `unslot_slot`;
 `Term.rename`, `Term.subst_rename`, `Term.subst_comp`, `Term.subst_id`, `Term.Absent`,
 `Term.absent_subst_var`; `FiniteUnification.Solves`, `Solves.compose`, `Principal`,
+`ResourceClosure.principal_exists`,
 `Principal.var_of_unused`, `Unused`; `ProtectedFork.height`. From this package:
-`Unification/CutHeights.lean` (`exists_principal_of_solvable`, `Principal.height_subst_le`),
+`Unification/CutHeights.lean` (`Principal.height_subst_le`),
 `Unification/UnifierHeight.lean` (`height_subst_symbol`, `absent_subst_symbol`),
 `Width/TreeGluing.lean` (`AddressTree.subtree`, `mem_subtree`, `WellFormed.subtree`,
 `Partners.subtree`), `Width/AddressTrees.lean` (`AddressTree`, `index`, `linkOf`,
@@ -510,7 +511,7 @@ theorem SolvedOn.exists_familyWithin (hT : T.WellFormed) (z : Symbol)
     {d : Nat} (h : T.SolvedOn P R (fun _ => True) d F) : ∃ F', FamilyWithin P R T d F' := by
   classical
   have hσ := h.solves hT
-  obtain ⟨κ, hκ⟩ := Unifiers.exists_principal_of_solvable ⟨_, hσ⟩
+  obtain ⟨κ, hκ⟩ := ResourceClosure.principal_exists ⟨_, hσ⟩
   have hκ' := hκ.1.compose fun _ => .symbol z
   refine ⟨T.familyOf (compose κ fun _ => .symbol z), fun a y w => ?_, ?_, ?_⟩
   · exact Unifiers.absent_subst_symbol z w (κ _)
