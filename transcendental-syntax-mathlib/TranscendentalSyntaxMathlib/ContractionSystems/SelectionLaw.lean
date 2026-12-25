@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Algebra.Selections
 import TranscendentalSyntaxMathlib.ContractionSystems.ClassSeries
 import TranscendentalSyntaxMathlib.ContractionSystems.ContractionFlow
 
@@ -11,14 +12,15 @@ The operators are read on formal combinations of configurations, on the formal c
 their classes, on the configuration algebra `Λ(𝕂)` and, with infinitely many positions, on its
 series; the exponentials need a field of characteristic `0`.
 
-A selection `σ = (m, q)` (`Selection`, Definition 4.1, ALG-027) has marks `m` on every set of at
-most two types, which the operators read only on the complementary pairs (`IsComplementaryPair`;
-`MarksOnPairs` says that the marks lie there), and a set `q` of required types. Its operator is
+A selection `σ = (m, q)` (`Selection` of `Algebra/Selections.lean`, Definition 4.1, ALG-027) has
+marks `m` on every set of at most two types, which the operators read only on the complementary
+pairs (`IsComplementaryPair`; `MarksOnPairs` says that the marks lie there), and a set `q` of
+required types. Its operator is
 `E_σ = cp_q e^{D_m}` (`selectionExpectation`, `classSelectionExpectation`,
 `algebraSelectionExpectation`), with `cp_q` the requirement projection of `q` (`projectTypes`)
 and `D_m` the contraction operator with the marks `m` (`weighted`, `classWeighted`). The
 composite `σ · σ' = (m + [no type in q] m', q ∪ q')` makes the selections a monoid
-(`Selection.instMonoid`).
+(`Selection.instMonoid`, in the same module).
 
 * Lemma 5.5(2) for every set of types `q`: under (C1), `cp_q D_m = D_m cp_q` if no complementary
   pair with a nonzero mark has a type in `q` (`projectTypes_weighted_comm`), and on `Λ(𝕂)` under
@@ -55,11 +57,13 @@ The package declarations used are `LocallyNilpotent`, `expSum`, `locExp`, `locEx
 (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`); `LinearContractionSystem` with
 `positions`, `typ`, `Compl`, `sym`, `contract`, `positions_smul`, `typ_smul`, `TypesKept`,
 `Natural`, `Staged`, `Realised`, `IsPair`, `isMatching_singleton` and `linearMap_apply_eq_sum`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `IsFree`, `EdgeOn`,
-`Kept`, `edge`, `edge_mem_iff`, `edgeSymbol`, `pairs`, `mem_pairs`, `positions_of_mem_support`,
-`card_positions_of_mem_support`, `project`, `project_single_of_kept`, `project_single_of_not_kept`,
-`typesOn`, `typesOn_union`, `expectation`, `weighted`, `weighted_single`, `weighted_add`,
-`weighted_zero`, `weighted_comm`, `locallyNilpotent_weighted` and `linearMap_ext_single`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `IsFree`, `Selection`,
+`Selection.freeMarks`, `Selection.instMonoid`, `Selection.castMarks` and their lemmas
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `EdgeOn`, `Kept`, `edge`, `edge_mem_iff`,
+`edgeSymbol`, `pairs`, `mem_pairs`, `positions_of_mem_support`, `card_positions_of_mem_support`,
+`project`, `project_single_of_kept`, `project_single_of_not_kept`, `typesOn`, `typesOn_union`,
+`expectation`, `weighted`, `weighted_single`, `weighted_add`, `weighted_zero`, `weighted_comm`,
+`locallyNilpotent_weighted` and `linearMap_ext_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Orbits`,
 `toOrbits`, `toOrbits_single`, `transport_single`, `Equivariant`, `descend`, `descend_toOrbits`,
 `descend_add`, `descend_zero`, `descend_one`, `descend_mul`, `commute_descend`,
@@ -86,174 +90,6 @@ and `classWeighted` and `descend_single`
 namespace Contraction
 
 open Finset PowerSeries MultiplicityOperators
-
-/-! ## Selections and their composite -/
-
-/-- A **selection** `σ = (m, q)` (Definition 4.1, ALG-027): marks `m` on the complementary pairs
-and a set `q` of *required* types. The marks are given on every set of at most two types; the
-operators read them only on complementary pairs. -/
-@[ext]
-structure Selection (k Ty : Type*) where
-  /-- The marks `m`. -/
-  marks : Sym2 Ty → k
-  /-- The required types `q`. -/
-  required : Set Ty
-
-namespace Selection
-
-variable {k Ty : Type*} [AddMonoid k]
-
-open Classical in
-/-- The marks `[no type in q] m`: the marks of `m` on the pairs with no type in `q`, and `0` on
-the others. -/
-noncomputable def freeMarks (q : Set Ty) (m : Sym2 Ty → k) : Sym2 Ty → k :=
-  fun e => if LinearContractionSystem.IsFree q e then m e else 0
-
-theorem freeMarks_of_isFree {q : Set Ty} {m : Sym2 Ty → k} {e : Sym2 Ty}
-    (h : LinearContractionSystem.IsFree q e) : freeMarks q m e = m e :=
-  ite_eq_left h
-
-theorem freeMarks_of_not_isFree {q : Set Ty} {m : Sym2 Ty → k} {e : Sym2 Ty}
-    (h : ¬ LinearContractionSystem.IsFree q e) : freeMarks q m e = 0 :=
-  ite_eq_right h
-
-theorem isFree_of_freeMarks_ne_zero {q : Set Ty} {m : Sym2 Ty → k} {e : Sym2 Ty}
-    (h : freeMarks q m e ≠ 0) : LinearContractionSystem.IsFree q e := by
-  by_contra h'
-  exact h (freeMarks_of_not_isFree h')
-
-theorem isFree_union_iff {q q' : Set Ty} {e : Sym2 Ty} :
-    LinearContractionSystem.IsFree (q ∪ q') e ↔
-      LinearContractionSystem.IsFree q e ∧ LinearContractionSystem.IsFree q' e :=
-  ⟨fun h => ⟨fun a ha haq => h a ha (Or.inl haq), fun a ha haq => h a ha (Or.inr haq)⟩,
-    fun h a ha haq => haq.elim (h.1 a ha) (h.2 a ha)⟩
-
-theorem isFree_empty (e : Sym2 Ty) : LinearContractionSystem.IsFree (∅ : Set Ty) e :=
-  fun a _ => Set.notMem_empty a
-
-theorem freeMarks_add (q : Set Ty) (m m' : Sym2 Ty → k) :
-    freeMarks q (m + m') = freeMarks q m + freeMarks q m' := by
-  funext e
-  by_cases h : LinearContractionSystem.IsFree q e
-  · rw [Pi.add_apply, freeMarks_of_isFree h, freeMarks_of_isFree h, freeMarks_of_isFree h,
-      Pi.add_apply]
-  · rw [Pi.add_apply, freeMarks_of_not_isFree h, freeMarks_of_not_isFree h,
-      freeMarks_of_not_isFree h, add_zero]
-
-theorem freeMarks_zero (q : Set Ty) : freeMarks q (0 : Sym2 Ty → k) = 0 := by
-  funext e
-  by_cases h : LinearContractionSystem.IsFree q e
-  · rw [freeMarks_of_isFree h]
-  · rw [freeMarks_of_not_isFree h, Pi.zero_apply]
-
-theorem freeMarks_empty (m : Sym2 Ty → k) : freeMarks ∅ m = m :=
-  funext fun e => freeMarks_of_isFree (isFree_empty e)
-
-/-- `[no type in q] [no type in q'] = [no type in q ∪ q']`. -/
-theorem freeMarks_freeMarks (q q' : Set Ty) (m : Sym2 Ty → k) :
-    freeMarks q (freeMarks q' m) = freeMarks (q ∪ q') m := by
-  funext e
-  by_cases h : LinearContractionSystem.IsFree q e
-  · by_cases h' : LinearContractionSystem.IsFree q' e
-    · rw [freeMarks_of_isFree h, freeMarks_of_isFree h',
-        freeMarks_of_isFree (isFree_union_iff.2 ⟨h, h'⟩)]
-    · rw [freeMarks_of_isFree h, freeMarks_of_not_isFree h',
-        freeMarks_of_not_isFree fun h'' => h' (isFree_union_iff.1 h'').2]
-  · rw [freeMarks_of_not_isFree h, freeMarks_of_not_isFree fun h'' => h (isFree_union_iff.1 h'').1]
-
-/-- **The monoid of selections** (Theorem 5.6(1), ALG-340, with Definition 5.4, ALG-045): the
-composite `σ · σ' = (m + [no type in q] m', q ∪ q')`, first `σ` and then `σ'`, is associative,
-with the unit `(0, ∅)`. Associativity rests on `freeMarks_freeMarks`. -/
-noncomputable instance instMonoid : Monoid (Selection k Ty) where
-  mul σ σ' := ⟨σ.marks + freeMarks σ.required σ'.marks, σ.required ∪ σ'.required⟩
-  one := ⟨0, ∅⟩
-  mul_assoc σ σ' σ'' := by
-    refine Selection.ext ?_ (Set.union_assoc _ _ _)
-    show σ.marks + freeMarks σ.required σ'.marks + freeMarks (σ.required ∪ σ'.required) σ''.marks =
-      σ.marks + freeMarks σ.required (σ'.marks + freeMarks σ'.required σ''.marks)
-    rw [freeMarks_add, freeMarks_freeMarks, add_assoc]
-  one_mul σ := by
-    refine Selection.ext ?_ (Set.empty_union _)
-    show 0 + freeMarks ∅ σ.marks = σ.marks
-    rw [freeMarks_empty, zero_add]
-  mul_one σ := by
-    refine Selection.ext ?_ (Set.union_empty _)
-    show σ.marks + freeMarks σ.required 0 = σ.marks
-    rw [freeMarks_zero, add_zero]
-
-theorem mul_marks (σ σ' : Selection k Ty) :
-    (σ * σ').marks = σ.marks + freeMarks σ.required σ'.marks :=
-  rfl
-
-theorem mul_required (σ σ' : Selection k Ty) :
-    (σ * σ').required = σ.required ∪ σ'.required :=
-  rfl
-
-theorem one_marks : (1 : Selection k Ty).marks = 0 :=
-  rfl
-
-theorem one_required : (1 : Selection k Ty).required = ∅ :=
-  rfl
-
-end Selection
-
-namespace Selection
-
-variable {k Ty : Type*} [AddMonoidWithOne k]
-
-variable (k) in
-/-- The selection with marks in `k` of a selection with marks in `ℕ`. -/
-def castMarks (σ : Selection ℕ Ty) : Selection k Ty :=
-  ⟨fun e => (σ.marks e : k), σ.required⟩
-
-theorem castMarks_mul (σ σ' : Selection ℕ Ty) :
-    castMarks k (σ * σ') = castMarks k σ * castMarks k σ' := by
-  refine Selection.ext (funext fun e => ?_) rfl
-  show ((σ.marks e + freeMarks σ.required σ'.marks e : ℕ) : k) =
-    (σ.marks e : k) + freeMarks σ.required (fun e => (σ'.marks e : k)) e
-  by_cases h : LinearContractionSystem.IsFree σ.required e
-  · rw [freeMarks_of_isFree h, freeMarks_of_isFree h, Nat.cast_add]
-  · rw [freeMarks_of_not_isFree h, freeMarks_of_not_isFree h, Nat.cast_add, Nat.cast_zero]
-
-theorem castMarks_zero_mk (q : Set Ty) :
-    castMarks k (⟨0, q⟩ : Selection ℕ Ty) = ⟨0, q⟩ :=
-  Selection.ext (funext fun _ => Nat.cast_zero) rfl
-
-theorem castMarks_indicator_mk (e : Sym2 Ty) (q : Set Ty) :
-    castMarks k (⟨Set.indicator {e} 1, q⟩ : Selection ℕ Ty) = ⟨Set.indicator {e} 1, q⟩ := by
-  refine Selection.ext (funext fun e' => ?_) rfl
-  show ((Set.indicator {e} (1 : Sym2 Ty → ℕ) e' : ℕ) : k) = Set.indicator {e} (1 : Sym2 Ty → k) e'
-  by_cases h : e' ∈ ({e} : Set (Sym2 Ty))
-  · rw [Set.indicator_of_mem h, Set.indicator_of_mem h, Pi.one_apply, Pi.one_apply, Nat.cast_one]
-  · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem h, Nat.cast_zero]
-
-/-- With no type of `e` in `q`, `(0, q) · (1_e, ∅) = (1_e, q)`. -/
-theorem zero_mk_mul_indicator_mk {q : Set Ty} {e : Sym2 Ty}
-    (he : LinearContractionSystem.IsFree q e) :
-    (⟨0, q⟩ : Selection k Ty) * ⟨Set.indicator {e} 1, ∅⟩ = ⟨Set.indicator {e} 1, q⟩ := by
-  refine Selection.ext ?_ (Set.union_empty q)
-  show (0 : Sym2 Ty → k) + freeMarks q (Set.indicator {e} (1 : Sym2 Ty → k)) =
-    Set.indicator {e} 1
-  rw [zero_add]
-  funext e'
-  by_cases h : e' = e
-  · rw [h]
-    exact freeMarks_of_isFree he
-  · have h' : e' ∉ ({e} : Set (Sym2 Ty)) := h
-    by_cases hf : LinearContractionSystem.IsFree q e'
-    · rw [freeMarks_of_isFree hf]
-    · rw [freeMarks_of_not_isFree hf, Set.indicator_of_notMem h']
-
-/-- `(1_e, ∅) · (1_{e'}, ∅) = (1_e + 1_{e'}, ∅)`. -/
-theorem indicator_mk_mul_indicator_mk (e e' : Sym2 Ty) :
-    (⟨Set.indicator {e} 1, ∅⟩ : Selection k Ty) * ⟨Set.indicator {e'} 1, ∅⟩ =
-      ⟨Set.indicator {e} 1 + Set.indicator {e'} 1, ∅⟩ := by
-  refine Selection.ext ?_ (Set.union_empty ∅)
-  show Set.indicator {e} 1 + freeMarks ∅ (Set.indicator {e'} (1 : Sym2 Ty → k)) =
-    Set.indicator {e} 1 + Set.indicator {e'} 1
-  rw [freeMarks_empty]
-
-end Selection
 
 /-! ## Grades -/
 

@@ -1,4 +1,5 @@
 import Mathlib.Data.Sym.Card
+import TranscendentalSyntaxMathlib.Algebra.Selections
 import TranscendentalSyntaxMathlib.ContractionSystems.ContractionSystem
 import TranscendentalSyntaxMathlib.ContractionSystems.MultiplicityOperators
 
@@ -13,8 +14,9 @@ Definition 5.4 (ALG-045), Lemma 5.5, *Contractions selected by labels* (ALG-046)
 The operators act on the formal combinations `Conf →₀ k` of configurations, before configurations
 are identified with their transports; `TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean` passes them to the classes.
 
-* `edge`, `edgeSymbol`, `IsFree`: the edge of the contraction graph that a pair forms, its symbol,
-  and whether it is free relative to a requirement set (Definitions 5.2 and 5.4).
+* `edge`, `edgeSymbol`: the edge of the contraction graph that a pair forms and its symbol
+  (Definitions 5.2 and 5.4); whether an edge is free relative to a requirement set is
+  `Contraction.IsFree` of `TranscendentalSyntaxMathlib/Algebra/Selections.lean`.
 * `weighted c`: the operator `D_c` that contracts each pair with the weight `c` of its edge; the
   paper's `D_Φ` is `D_c` for the indicator of `Φ` (`selected`), its `D^forced_B` and `D^free_τ`
   are `forced` and `free`, and its `D_B` is `contraction`, with `D_B = D^forced_B + D^free_{1_B}`
@@ -35,7 +37,8 @@ The package declarations used are `LinearContractionSystem` with `IsPair`, `IsMa
 `linearMap_apply_eq_sum` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `MultiplicityOperators`
 and `MultiplicityOperators.expectation_mul_expectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`); `LocallyNilpotent`, `locExp` and
-`pow_apply_eq_zero_of_le` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`). No core declaration is used.
+`pow_apply_eq_zero_of_le` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`); `IsFree`
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`). No core declaration is used.
 -/
 
 namespace Contraction
@@ -87,10 +90,6 @@ def typesOn (B : Set Sym) : Set Ty := {a | ∃ f ∈ B, K.sym a = some f}
 
 /-- An edge is *on* `B` when its symbol lies in `B`. -/
 def EdgeOn (B : Set Sym) (e : Sym2 Ty) : Prop := ∃ f ∈ B, K.edgeSymbol e = some f
-
-/-- Relative to a requirement set `R`, an edge is *free* when neither of its ends lies in `R`, and
-*forced* otherwise (Definition 5.2, ALG-043). -/
-def IsFree (R : Set Ty) (e : Sym2 Ty) : Prop := ∀ a ∈ e, a ∉ R
 
 theorem edge_mem_iff {C : Conf} {P : Sym2 Pos} {a : Ty} :
     a ∈ K.edge C P ↔ ∃ p ∈ P, K.typ C p = a := by

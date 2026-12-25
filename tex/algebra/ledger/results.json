@@ -979,7 +979,7 @@
     {
      "name": "Contraction.forgetLinear_project_univ",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean",
-     "line": 350
+     "line": 351
     },
     {
      "name": "Contraction.classAlgEquiv",
@@ -3119,12 +3119,12 @@
     {
      "name": "Contraction.LinearContractionSystem.paramFlow_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 506
+     "line": 507
     },
     {
      "name": "Contraction.LinearContractionSystem.paramFlow_paramFlow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 514
+     "line": 515
     },
     {
      "name": "Contraction.LinearContractionSystem.paramFlow_paramFlow_iff",
@@ -3139,7 +3139,7 @@
     {
      "name": "Contraction.LinearContractionSystem.seriesLog_algebraExpectation_seriesExp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 539
+     "line": 540
     },
     {
      "name": "Contraction.paramFlow_zero",
@@ -3197,22 +3197,22 @@
     {
      "name": "Contraction.LinearContractionSystem.paramCoeff_zero_classFlow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 551
+     "line": 552
     },
     {
      "name": "Contraction.LinearContractionSystem.paramCoeff_succ_classFlow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 557
+     "line": 558
     },
     {
      "name": "Contraction.LinearContractionSystem.finite_support_coeff_paramCoeff_classFlow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 569
+     "line": 570
     },
     {
      "name": "Contraction.LinearContractionSystem.seriesLog_algebraExpectation_eq_finsum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 589
+     "line": 590
     },
     {
      "name": "Contraction.paramCoeff_zero_flow_contraction",
@@ -3481,22 +3481,22 @@
     {
      "name": "Contraction.LinearContractionSystem.weighted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean",
-     "line": 161
+     "line": 160
     },
     {
      "name": "Contraction.LinearContractionSystem.selected",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean",
-     "line": 194
+     "line": 193
     },
     {
      "name": "Contraction.LinearContractionSystem.weighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean",
-     "line": 473
+     "line": 472
     },
     {
      "name": "Contraction.LinearContractionSystem.project_weighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean",
-     "line": 514
+     "line": 513
     },
     {
      "name": "Contraction.commute_descend",
@@ -3521,12 +3521,12 @@
     {
      "name": "Contraction.LinearContractionSystem.projectTypes_weighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 653
+     "line": 489
     },
     {
      "name": "Contraction.LinearContractionSystem.commute_algebraProjectTypes_classWeighted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1477
+     "line": 1313
     }
    ],
    "proofs": [
@@ -3563,58 +3563,58 @@
    "lean": [
     {
      "name": "Contraction.Selection",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 96
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Selections.lean",
+     "line": 48
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1540
+     "line": 1376
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1548
+     "line": 1384
     },
     {
      "name": "Contraction.Selection.instMonoid",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 167
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Selections.lean",
+     "line": 111
     },
     {
      "name": "Contraction.LinearContractionSystem.MarksOnPairs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1209
+     "line": 1045
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_comp_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1639
+     "line": 1475
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_castMarks_comp_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1658
+     "line": 1494
     },
     {
      "name": "Contraction.LinearContractionSystem.restriction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 785
+     "line": 621
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_mem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1553
+     "line": 1389
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraSelectionExpectation_eq_of_restriction_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1561
+     "line": 1397
     },
     {
      "name": "Contraction.LinearContractionSystem.restriction_eq_of_coefficientwise_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1571
+     "line": 1407
     }
    ],
    "proofs": [
@@ -3988,27 +3988,27 @@
     {
      "name": "Contraction.LinearContractionSystem.selectionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1039
+     "line": 875
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_selection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1590
+     "line": 1426
     },
     {
      "name": "Contraction.LinearContractionSystem.marks_selectionOn_mul_selectionOn_of_isFree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1188
+     "line": 1024
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_of",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1601
+     "line": 1437
     },
     {
      "name": "Contraction.LinearContractionSystem.coefficientwise_algebraExpectation_comp_eq_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean",
-     "line": 1616
+     "line": 1452
     }
    ],
    "proofs": [
