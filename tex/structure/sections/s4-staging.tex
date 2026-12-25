@@ -988,7 +988,44 @@ satisfies \textup{(C1)}--\textup{(C4)}, and $X$ a groupoid over $\Rk$.
 No covering condition, no fixed requirement and no condition on a context
 is assumed.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean (1) Contraction.ContractionSystem.expand, with
+% Contraction.ContractionSystem.expandMarked,
+% Contraction.ContractionSystem.expandMarked_N,
+% Contraction.ContractionSystem.expandMarked_c_of_mem,
+% Contraction.ContractionSystem.expandMarked_c_map_val,
+% Contraction.ContractionSystem.expandMarked_map_base_perm and
+% Contraction.ContractionSystem.expandMarked_map_base_map;
+% Contraction.ContractionSystem.expand_isEquivalence,
+% Contraction.ContractionSystem.expand_pos,
+% Contraction.ContractionSystem.expand_keeps and
+% Contraction.ContractionSystem.expand_naturality; (2)
+% Contraction.ContractionSystem.firstN_expandMarked,
+% Contraction.ContractionSystem.eqvGen_firstN_expandMarked_iff and
+% Contraction.ContractionSystem.famConnected_expandMarked_iff; (3)
+% Contraction.ContractionSystem.collapseFunctor, with
+% Contraction.ContractionSystem.collapseObj_toMarked,
+% Contraction.ContractionSystem.collapseMarkedObj_c and
+% Contraction.ContractionSystem.collapse;
+% Contraction.ContractionSystem.collapse_comp_expand_by and
+% Contraction.ContractionSystem.expand_comp_collapse_by, by renamings,
+% Contraction.ContractionSystem.collapseMarkedHom_renames,
+% Contraction.ContractionSystem.collapseMarkedHom_base_map,
+% Contraction.ContractionSystem.expandCollapseIso_hom_app_renames and
+% Contraction.ContractionSystem.expandCollapseIso_hom_app_map_heq, at main
+% 28917e41. There Expand is, as in the proof, Merge after E_σ'(Union),
+% restricted to the executions, with the objects and morphisms of the
+% expansion of Definition def:expand; its naturality is an equality of maps
+% over R_k; Collapse is E_σ'(Cut) after the inverse of Merge on objects, a
+% functor through the full faithfulness of Expand, so on a morphism it is the
+% one whose expansion is the given one read through the renamings; the
+% first-stage components are numbered from 0, as Cut's components are; the
+% isomorphisms of (3) run towards the identities, the inverses of the
+% renamings; the positions outside a matching form a subtype; selections give
+% marks to every pair of types, read only on the complementary pairs; an
+% equivalence of groupoids is a functor that is full, faithful and
+% essentially surjective; and the connectedness of an index set by a
+% matching, that any two instances are joined by a chain of pairs, includes
+% nonemptiness
 
 \begin{proof}
 By Lemma~\ref{staging:lem:maps}(3) and Theorems~\ref{thm:families}
