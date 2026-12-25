@@ -13,7 +13,8 @@ series of its arguments.
 
 * Placements in `Ω`: `Prog.unitIn` (no ports), `Prog.pointIn j` and `Prog.testIn j` (the ports of
   the points `I ⟶ P` and of the tests `P ⟶ I` along a placement `j` of the ports of `P`),
-  `Prog.scalarIn` and `Prog.tensorIn j j'` (the ports of `P ⊗ P'`).
+  `Prog.scalarIn` and `Prog.tensorIn j j'` (the ports of `P ⊗ P'`, with `Prog.range_tensorIn` and
+  `Prog.tensorIn_sign`). `Lists/AtOne/Logic/ProgPolars.lean` uses them for Prog of the calculus.
 * `Prog.relabel_sumOfPoints` and `Prog.relabel_sumOfTests`: the sums of points and of tests,
   `I ≅ I ⊗ I → P ⊗ P'` and `P ⊗ P' → I ⊗ I ≅ I`, are the sums of the series.
 * `Prog.relabel_comp_scalar`: the outcome of a point `u` against a test `x` of `P` is
@@ -25,14 +26,16 @@ series of its arguments.
 * `Prog.relabel_coevalLeft`: for a point `p` of `R ⊗ S` and a test `x` of `R`, the point
   `I → R ⊗ S → I ⊗ S ≅ S` of `S` is `(x + p)_R`, in the same way.
 
-The evaluations at the other factor follow through the symmetry, where `Types/` is at hand
-(`Contraction.Logic.evalRight_braiding`, `Contraction.Logic.coevalLeft_braiding`).
+* `Prog.relabel_evalLeft` and `Prog.relabel_coevalRight`: the evaluations at the other factor,
+  through the symmetry, which is made of wires (`Prog.relabel_braiding_comp`,
+  `Prog.relabel_comp_braiding`).
 
 It uses, of this package, `Prog`, `Prog.comp_def`, `Prog.relabel_inl_comp`, `Prog.compSeries`,
 `Prog.leftIn`, `Prog.rightIn`, `Prog.relabel_comp`, `Prog.wires_comp_series`,
 `Prog.comp_wires_series`, `Prog.tensorHom_def'`, `Prog.tensorHom_series`,
 `Prog.whiskerRight_def`, `Prog.id_eq_wires`, `Prog.leftUnitor_inv_def`,
-`Prog.leftUnitor_hom_def`, `ExecutionRules.execute_add_execute` (`ExecutionRules/`);
+`Prog.leftUnitor_hom_def`, `Prog.braiding_def`, `ExecutionRules.execute_add_execute`
+(`ExecutionRules/`);
 `Prog.rightUnitor_inv_whiskerLeft_series` and `Prog.placePoint`
 (`Lists/AtOne/Prog/InterfaceDuals.lean`); and
 `ExecutionRules.execute_relabel_add_wires_of_embedding` (`Lists/AtOne/Prog/Trace.lean`).
@@ -79,6 +82,13 @@ def tensorIn {P P' : Prog Series} (j : P.ports ↪ Ω) (j' : P'.ports ↪ Ω)
 theorem range_tensorIn {P P' : Prog Series} (j : P.ports ↪ Ω) (j' : P'.ports ↪ Ω)
     (h : ∀ a b, j a ≠ j' b) : Set.range (tensorIn j j' h) = Set.range j ∪ Set.range j' :=
   Set.Sum.elim_range j j'
+
+/-- The placement of `P ⊗ P'` carries the signs `t` when those of `P` and `P'` do. -/
+theorem tensorIn_sign {P P' : Prog Series} {j : P.ports ↪ Ω} {j' : P'.ports ↪ Ω}
+    {t : Ω → Sign} (hj : ∀ a, P.sign a = t (j a)) (hj' : ∀ a, P'.sign a = t (j' a))
+    (h : ∀ a b, j a ≠ j' b) : ∀ a, (P ⊗ P').sign a = t (tensorIn j j' h a) := by
+  rintro (a | a)
+  exacts [hj a, hj' a]
 
 /-! ## Sums and outcomes -/
 
@@ -279,6 +289,55 @@ theorem relabel_coevalLeft {R S : Prog Series} (j : R.ports ↪ Ω) (j' : S.port
     ∑ t, signedWire wire (S.sign t) (k (J t)) (cS t)) + X) = _
   rw [hlaw, map_add, relabel_relabel, relabel_relabel, add_comm]
   rfl
+
+/-! ## Through the symmetry -/
+
+/-- The symmetry `S ⊗ R → R ⊗ S` before a test of `R ⊗ S` exchanges the placements of the two
+factors: the symmetry is made of wires, and composing with wires relabels. -/
+theorem relabel_braiding_comp {R S : Prog Series} (j : R.ports ↪ Ω) (j' : S.ports ↪ Ω)
+    (h : ∀ a b, j a ≠ j' b) (z : R ⊗ S ⟶ 𝟙_ (Prog Series)) :
+    relabel (testIn (tensorIn j' j fun b a hb => h a b hb.symm)) ((β_ S R).hom ≫ z).series =
+      relabel (testIn (tensorIn j j' h)) z.series := by
+  rw [braiding_def, wiresIso_hom, wires_comp_series, relabel_relabel]
+  exact relabel_congr (by rintro ((a | b) | e) <;> rfl) _
+
+/-- The symmetry `R ⊗ S → S ⊗ R` after a point of `R ⊗ S` exchanges the placements of the two
+factors. -/
+theorem relabel_comp_braiding {R S : Prog Series} (j : R.ports ↪ Ω) (j' : S.ports ↪ Ω)
+    (h : ∀ a b, j a ≠ j' b) (p : 𝟙_ (Prog Series) ⟶ R ⊗ S) :
+    relabel (pointIn (tensorIn j' j fun b a hb => h a b hb.symm)) (p ≫ (β_ R S).hom).series =
+      relabel (pointIn (tensorIn j j' h)) p.series := by
+  rw [braiding_def, wiresIso_hom, comp_wires_series, relabel_relabel]
+  exact relabel_congr (by rintro (e | a | b) <;> rfl) _
+
+/-- **The evaluation of a test at a point of the left factor is an execution** (Definition 4.9,
+LOG-036): for a test `z` of `R ⊗ S` and a point `u` of `R`, the test `S ≅ I ⊗ S → R ⊗ S → I` of
+`S`, read along `j'`, is `(u + z)_R`. It is the evaluation at the right factor after the
+symmetry (`relabel_evalRight`, `relabel_braiding_comp`). -/
+theorem relabel_evalLeft {R S : Prog Series} (j : R.ports ↪ Ω) (j' : S.ports ↪ Ω)
+    (h : ∀ a b, j a ≠ j' b) (z : R ⊗ S ⟶ 𝟙_ (Prog Series)) (u : 𝟙_ (Prog Series) ⟶ R) :
+    relabel (testIn j') ((λ_ S).inv ≫ u ▷ S ≫ z).series =
+      execute (Set.range j)
+        (relabel (pointIn j) u.series + relabel (testIn (tensorIn j j' h)) z.series) := by
+  have e : (λ_ S).inv ≫ u ▷ S ≫ z = (ρ_ S).inv ≫ S ◁ u ≫ (β_ S R).hom ≫ z := by
+    rw [BraidedCategory.braiding_naturality_right_assoc, braiding_tensorUnit_right]
+    simp
+  rw [e, relabel_evalRight j' j (fun b a hb => h a b hb.symm), relabel_braiding_comp j j' h]
+
+/-- **The evaluation of a point at a test of the right factor is an execution** (Definition 4.9,
+LOG-036): for a point `p` of `R ⊗ S` and a test `y` of `S`, the point `I → R ⊗ S → R ⊗ I ≅ R` of
+`R`, read along `j`, is `(y + p)_S`. It is the evaluation at the left factor after the symmetry
+(`relabel_coevalLeft`, `relabel_comp_braiding`). -/
+theorem relabel_coevalRight {R S : Prog Series} (j : R.ports ↪ Ω) (j' : S.ports ↪ Ω)
+    (h : ∀ a b, j a ≠ j' b) (p : 𝟙_ (Prog Series) ⟶ R ⊗ S) (y : S ⟶ 𝟙_ (Prog Series)) :
+    relabel (pointIn j) (p ≫ R ◁ y ≫ (ρ_ R).hom).series =
+      execute (Set.range j')
+        (relabel (testIn j') y.series + relabel (pointIn (tensorIn j j' h)) p.series) := by
+  have e : p ≫ R ◁ y ≫ (ρ_ R).hom = (p ≫ (β_ R S).hom) ≫ y ▷ R ≫ (λ_ R).hom := by
+    rw [Category.assoc, ← BraidedCategory.braiding_naturality_right_assoc,
+      braiding_tensorUnit_right]
+    simp
+  rw [e, relabel_coevalLeft j' j (fun b a hb => h a b hb.symm), relabel_comp_braiding j j' h]
 
 end Prog
 
