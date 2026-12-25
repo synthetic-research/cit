@@ -17,7 +17,7 @@ open ResourceInteraction GroundSemantics FiniteUnification
 
 theorem combined_full_ground (D : Nat) :
     GroundEquivalent (Execution.resolvent (operand (combined D)) selected .closed)
-      (fun _ : Unit => (outputFlow D).clause) := by
+      (fun _ : Unit => (fineFlow D).clause) := by
   intro C
   constructor
   · rintro ⟨κ,hC⟩
@@ -45,10 +45,10 @@ theorem combined_full_ground (D : Nat) :
     obtain ⟨ρ,hρ,hs,ht⟩ := (execution_template_exact D s t).mp hpair
     have hg : GroundSub ρ := fun z => (ground_iff_holes _).mpr (hρ z)
     refine ⟨(),(ground_instance_iff .stop _ _).mpr ⟨ρ,hg,?_⟩⟩
-    change ((outputFlow D).clause.subst ρ).Perm C
+    change ((fineFlow D).clause.subst ρ).Perm C
     change (template D .enter).subst ρ = s at hs
     change (template D .done).subst ρ = t at ht
-    simpa only [GroundProbe.flowClause,outputFlow,Flow.clause,Clause.subst,List.map_cons,List.map_nil,Item.subst,Literal.subst,hs,ht] using hperm'
+    simpa only [GroundProbe.flowClause,fineFlow,Flow.clause,Clause.subst,List.map_cons,List.map_nil,Item.subst,Literal.subst,hs,ht] using hperm'
   · rintro ⟨_,hC⟩
     obtain ⟨ρ,hρ,hperm⟩ := (ground_instance_iff .stop _ _).mp hC
     let s := (template D .enter).subst ρ
@@ -63,7 +63,7 @@ theorem combined_full_ground (D : Nat) :
 theorem composition_full_ground (D : Nat) :
     GroundEquivalent
       (Execution.resolvent (add (operand (F D)) (operand (G D))) selected .closed)
-      (fun _ : Unit => (outputFlow D).clause) :=
+      (fun _ : Unit => (fineFlow D).clause) :=
   (execution_ground_congruence _ _ .stop (combined_add_equivalent D) selected).symm.trans
     (combined_full_ground D)
 
