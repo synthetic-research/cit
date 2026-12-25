@@ -27,11 +27,13 @@ STR-057): taking the union of a family of executions is an equivalence over `R_k
   morphisms, is an isomorphism onto the object (`cutHom`, `cutIso`, `cutHom_renames`,
   `cutHom_base_g`). So the union is essentially surjective, and an equivalence of groupoids
   (`unionMap_isEquivalence`).
-* `MapOver.id`, `MapOver.comp`, `MapOver.IsoOverBy`, `MapOver.IsoOver`: the identities and
-  composites of maps over `R_k`, and maps isomorphic over `R_k`, by a given natural isomorphism or
-  by some; `MapOver.quasiInverse`: a functor `H` with `ε : G H ≅ 𝟭` carries the bijections
-  `a_{H y}⁻¹ p'(ε_y)⁻¹`, and its composites with `(G, a)` are isomorphic over `R_k` to the
-  identities (`MapOver.quasiInverse_comp_isoOverBy`, `MapOver.comp_quasiInverse_isoOverBy`).
+* The identities and composites of maps over `R_k`, maps isomorphic over `R_k`, by a given
+  natural isomorphism or by some, and the quasi-inverse map are the shared core's
+  (`Contraction.MapOver.id`, `Contraction.MapOver.comp`, `Contraction.MapOver.IsoOverBy`,
+  `Contraction.MapOver.IsoOver`, `Contraction.MapOver.quasiInverse`, in
+  `TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`): a functor `H` with `ε : G H ≅ 𝟭`
+  carries the bijections `a_{H y}⁻¹ p'(ε_y)⁻¹`, and its composites with `(G, a)` are isomorphic
+  over `R_k` to the identities.
 * `cutFunctor`, `cutMap`: Cut as a functor and a map over `R_k`, a quasi-inverse of the union,
   with the bijections `(u, q) ↦ (D, (u, q))` on residuals (`cutMap_pos`); its composites with the
   union are isomorphic over `R_k` to the identities (`cutMap_comp_unionMap`,
@@ -89,7 +91,7 @@ abbrev unionFamily : Family X where
 
 /-- The positions of the union are those of the members: `((j, v), r) ↦ (j, (v, r))`. -/
 def unionPosEquiv : (unionFamily Γ).Pos ≃ Σ j, (Γ j).y.Pos :=
-  Equiv.sigmaAssoc fun j v => (X.p.obj ((Γ j).y.member v)).S
+  Equiv.sigmaAssoc fun j v => (X.over.proj.obj ((Γ j).y.member v)).S
 
 /-- The occurrence `(v, r)` of the `j`-th member as the occurrence `((j, v), r)` of the union. -/
 def unionInj (j : J) (q : (Γ j).y.Pos) : (unionFamily Γ).Pos := ⟨⟨j, q.1⟩, q.2⟩
@@ -170,8 +172,8 @@ theorem unionC_eq_zero {t : Sym2 (unionFamily Γ).Pos} (ht : t ∉ unionN Γ) : 
 
 theorem typ_unionInj (j : J) (q : (Γ j).y.Pos) :
     K.typ (unionFamily Γ).conf (unionInj Γ j q) = K.typ (Γ j).y.conf q :=
-  (typ_prod (fun v => (X.p.obj ((unionFamily Γ).member v)).C) (unionInj Γ j q)).trans
-    (typ_prod (fun v => (X.p.obj ((Γ j).y.member v)).C) q).symm
+  (typ_prod (fun v => (X.over.proj.obj ((unionFamily Γ).member v)).C) (unionInj Γ j q)).trans
+    (typ_prod (fun v => (X.over.proj.obj ((Γ j).y.member v)).C) q).symm
 
 theorem pairTypes_map_unionInj (j : J) (t₀ : Sym2 (Γ j).y.Pos) :
     K.pairTypes (unionFamily Γ).conf (Sym2.map (unionInj Γ j) t₀) =
@@ -185,8 +187,8 @@ theorem pairTypes_map_unionInj (j : J) (t₀ : Sym2 (Γ j).y.Pos) :
 theorem transport_unionPosEquiv :
     K.transport (unionPosEquiv Γ) (unionFamily Γ).conf =
       K.prod (fun j => (Γ j).y.Pos) fun j => (Γ j).y.conf :=
-  K.prod_sigma (S := fun jv : Σ j, (Γ j).y.Index => (X.p.obj ((Γ jv.1).y.member jv.2)).S)
-    fun jv => (X.p.obj ((Γ jv.1).y.member jv.2)).C
+  K.prod_sigma (S := fun jv : Σ j, (Γ j).y.Index => (X.over.proj.obj ((Γ jv.1).y.member jv.2)).S)
+    fun jv => (X.over.proj.obj ((Γ jv.1).y.member jv.2)).C
 
 theorem isMatching_unionN : K.IsMatching (unionFamily Γ).conf (unionN Γ) := by
   have h := (isMatching_prod_sigmaPairs fun j => (Γ j).isMatching).transport
@@ -345,15 +347,15 @@ noncomputable def unionFunctor : (fam (int h2 σ X)).Obj ⥤ (marked h2 σ (fam 
 
 /-- The bijections `(j, (v, r)) ↦ ((j, v), r)` on residuals, natural in families of executions. -/
 noncomputable def unionIso :
-    (fam (int h2 σ X)).p ≅ unionFunctor h2 h3 h4 ⋙ (marked h2 σ (fam X)).p :=
+    (fam (int h2 σ X)).over.proj ≅ unionFunctor h2 h3 h4 ⋙ (marked h2 σ (fam X)).over.proj :=
   NatIso.ofComponents (fun F => isoMk (unionResEquiv fun j => (F.member j).toMarked).symm rfl)
     fun _ => ContractionSystem.hom_ext (Equiv.ext fun _ => Subtype.ext rfl)
 
 /-- **The union as a map over `R_k`** (Paper I, Theorem 4.14): `Fam(Int_σ(X)) → E_σ(Fam(X))`, with
 the bijections `(j, (v, r)) ↦ ((j, v), r)` on residuals. -/
 noncomputable def unionMap : MapOver (fam (int h2 σ X)) (marked h2 σ (fam X)) where
-  G := unionFunctor h2 h3 h4
-  a := unionIso h2 h3 h4
+  functor := unionFunctor h2 h3 h4
+  iso := unionIso h2 h3 h4
 
 /-- The bijections of the union on residuals send `(j, (v, r))` to `((j, v), r)`. -/
 theorem unionMap_pos (F : (fam (int h2 σ X)).Obj) (j : F.Index)
@@ -362,12 +364,14 @@ theorem unionMap_pos (F : (fam (int h2 σ X)).Obj) (j : F.Index)
   rfl
 
 /-- **The union keeps weights and degrees**: they multiply and add over the same objects. -/
-theorem unionMap_keeps : (unionMap (X := X) (σ := σ) h2 h3 h4).Keeps := fun F => by
+theorem unionMap_keeps : (unionMap (X := X) (σ := σ) h2 h3 h4).Keeps := by
   constructor
-  · exact Fintype.prod_sigma fun jv : Σ j, (F.member j).toMarked.y.Index =>
-      X.weight ((F.member jv.1).toMarked.y.member jv.2)
-  · exact Fintype.sum_sigma fun jv : Σ j, (F.member j).toMarked.y.Index =>
-      X.degree ((F.member jv.1).toMarked.y.member jv.2)
+  · intro F
+    exact Fintype.prod_sigma fun jv : Σ j, (F.member j).toMarked.y.Index =>
+      X.over.weight ((F.member jv.1).toMarked.y.member jv.2)
+  · intro F
+    exact Fintype.sum_sigma fun jv : Σ j, (F.member j).toMarked.y.Index =>
+      X.over.degree ((F.member jv.1).toMarked.y.member jv.2)
 
 end Map
 
@@ -391,7 +395,7 @@ theorem Marked.adj_map {z z' : K.Marked σ (fam X)} (m : z ⟶ z') {u u' : z.y.I
     (z'.y.linkGraph z'.N).Adj (m.base.perm u) (m.base.perm u') := by
   obtain ⟨hne, t, ht, r, r', hr, hr'⟩ := h
   refine ⟨fun e => hne (m.base.perm.injective e), Sym2.map (Family.posEquiv m.base) t, ?_,
-    (X.p.map (m.base.map u)).toEquiv r, (X.p.map (m.base.map u')).toEquiv r',
+    (X.over.proj.map (m.base.map u)).toEquiv r, (X.over.proj.map (m.base.map u')).toEquiv r',
     Sym2.mem_map.2 ⟨⟨u, r⟩, hr, rfl⟩, Sym2.mem_map.2 ⟨⟨u', r'⟩, hr', rfl⟩⟩
   rw [← m.map_N]
   exact Finset.mem_map_of_mem _ ht
@@ -426,10 +430,10 @@ theorem Family.Hom.g_heq_of_eq {X : GroupoidOver.{u, v, w, w', x, x'} K} {A B : 
 
 /-- Renaming an instance along an equality of indices does not move its occurrences. -/
 theorem Family.pos_eqToHom {X : GroupoidOver.{u, v, w, w', x, x'} K} (F : Family X) {u u' : F.Index}
-    (e : u = u') (r : (X.p.obj (F.member u)).S) :
-    (⟨u', (X.p.map (eqToHom (congrArg F.member e))).toEquiv r⟩ : F.Pos) = ⟨u, r⟩ := by
+    (e : u = u') (r : (X.over.proj.obj (F.member u)).S) :
+    (⟨u', (X.over.proj.map (eqToHom (congrArg F.member e))).toEquiv r⟩ : F.Pos) = ⟨u, r⟩ := by
   subst e
-  rw [eqToHom_refl, X.p.map_id]
+  rw [eqToHom_refl, X.over.proj.map_id]
   rfl
 
 /-- An element of a sigma type, read through `Equiv.sigmaSubtype` at its own index, is itself. -/
@@ -514,9 +518,9 @@ theorem posEquiv_blockBase (j : J) (q : (Γ j).y.Pos) :
       Family.posEquiv m.base (unionInj Γ j q) := by
   obtain ⟨v, r⟩ := q
   show (⟨⟨blockEquiv hΓ hΓ' m j, blockφ hΓ hΓ' m j v⟩,
-      (X.p.map (m.base.map ⟨j, v⟩ ≫ eqToHom _)).toEquiv r⟩ : (unionFamily Γ').Pos) =
-    ⟨m.base.perm ⟨j, v⟩, (X.p.map (m.base.map ⟨j, v⟩)).toEquiv r⟩
-  rw [X.p.map_comp, comp_toEquiv, Equiv.trans_apply]
+      (X.over.proj.map (m.base.map ⟨j, v⟩ ≫ eqToHom _)).toEquiv r⟩ : (unionFamily Γ').Pos) =
+    ⟨m.base.perm ⟨j, v⟩, (X.over.proj.map (m.base.map ⟨j, v⟩)).toEquiv r⟩
+  rw [X.over.proj.map_comp, comp_toEquiv, Equiv.trans_apply]
   exact Family.pos_eqToHom (unionFamily Γ') (blockEquiv_blockφ hΓ hΓ' m j v).symm _
 
 theorem map_unionInj_blockBase (j : J) (t₀ : Sym2 (Γ j).y.Pos) :
@@ -709,8 +713,8 @@ theorem exists_cutN {t : Sym2 z.y.Pos} (ht : t ∈ z.N) {D : z.links.ConnectedCo
 
 theorem typ_cutInj (D : z.links.ConnectedComponent) (q : (cutFamily z D).Pos) :
     K.typ (cutFamily z D).conf q = K.typ z.y.conf (cutInj z D q) :=
-  (typ_prod (fun u : D => (X.p.obj (z.y.member u.1)).C) q).trans
-    (typ_prod (fun u => (X.p.obj (z.y.member u)).C) (cutInj z D q)).symm
+  (typ_prod (fun u : D => (X.over.proj.obj (z.y.member u.1)).C) q).trans
+    (typ_prod (fun u => (X.over.proj.obj (z.y.member u)).C) (cutInj z D q)).symm
 
 theorem pairTypes_cutInj (D : z.links.ConnectedComponent) (t : Sym2 (cutFamily z D).Pos) :
     K.pairTypes z.y.conf (Sym2.map (cutInj z D) t) = K.pairTypes (cutFamily z D).conf t := by
@@ -756,13 +760,13 @@ theorem cutPosEquiv_cutInj (D : z.links.ConnectedComponent) (q : (cutFamily z D)
 theorem transport_cutPosEquiv :
     K.transport (cutPosEquiv z) z.y.conf =
       K.prod (fun D => (cutFamily z D).Pos) fun D => (cutFamily z D).conf := by
-  have h1 := K.transport_prod (S := fun u => (X.p.obj (z.y.member u)).S)
-    (S' := fun p : Σ D : z.links.ConnectedComponent, D => (X.p.obj (z.y.member p.2.1)).S)
-    (cutIndexEquiv z) (fun u => Equiv.refl _) (fun u => (X.p.obj (z.y.member u)).C)
-    (fun p => (X.p.obj (z.y.member p.2.1)).C) fun u => K.transport_refl _
+  have h1 := K.transport_prod (S := fun u => (X.over.proj.obj (z.y.member u)).S)
+    (S' := fun p : Σ D : z.links.ConnectedComponent, D => (X.over.proj.obj (z.y.member p.2.1)).S)
+    (cutIndexEquiv z) (fun u => Equiv.refl _) (fun u => (X.over.proj.obj (z.y.member u)).C)
+    (fun p => (X.over.proj.obj (z.y.member p.2.1)).C) fun u => K.transport_refl _
   have h2' := K.prod_sigma (V := fun D : z.links.ConnectedComponent => D)
-    (S := fun p : Σ D : z.links.ConnectedComponent, D => (X.p.obj (z.y.member p.2.1)).S)
-    fun p => (X.p.obj (z.y.member p.2.1)).C
+    (S := fun p : Σ D : z.links.ConnectedComponent, D => (X.over.proj.obj (z.y.member p.2.1)).S)
+    fun p => (X.over.proj.obj (z.y.member p.2.1)).C
   rw [← h1, ← K.transport_trans] at h2'
   refine Eq.trans ?_ h2'
   refine K.transport_congr (Equiv.ext fun _ => ?_) _
@@ -847,8 +851,8 @@ noncomputable def cutBase : unionFamily (fun D => cutMarked z h2 h3 h4 D) ⟶ z.
 theorem posEquiv_cutBase (D : z.links.ConnectedComponent) (q : (cutFamily z D).Pos) :
     Family.posEquiv (cutBase z h2 h3 h4) (unionInj (fun D => cutMarked z h2 h3 h4 D) D q) =
       cutInj z D q := by
-  show (⟨q.1.1, (X.p.map (𝟙 (z.y.member q.1.1))).toEquiv q.2⟩ : z.y.Pos) = ⟨q.1.1, q.2⟩
-  rw [X.p.map_id]
+  show (⟨q.1.1, (X.over.proj.map (𝟙 (z.y.member q.1.1))).toEquiv q.2⟩ : z.y.Pos) = ⟨q.1.1, q.2⟩
+  rw [X.over.proj.map_id]
   rfl
 
 theorem map_posEquiv_cutBase (D : z.links.ConnectedComponent) (t₀ : Sym2 (cutFamily z D).Pos) :
@@ -916,79 +920,6 @@ end Cut
 
 attribute [local instance] Family.fintypeComponents Family.decEqComponents
 
-/-! ## Maps over `R_k`: identities, composites and isomorphisms -/
-
-section MapsOver
-
-universe y y' t t'
-
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w', y, y'} K}
-  {Z : GroupoidOver.{u, v, w, w', t, t'} K}
-
-/-- The identity map `(𝟭, id)` over `R_k`. -/
-def MapOver.id (X : GroupoidOver.{u, v, w, w', x, x'} K) : MapOver X X where
-  G := 𝟭 _
-  a := (Functor.leftUnitor X.p).symm
-
-/-- **Maps over `R_k` compose** by `(G', a')(G, a) := (G'G, (a'_{Gy} a_y)_y)`. -/
-def MapOver.comp (F : MapOver X Y) (F' : MapOver Y Z) : MapOver X Z where
-  G := F.G ⋙ F'.G
-  a := F.a ≪≫ Functor.isoWhiskerLeft F.G F'.a ≪≫ (Functor.associator _ _ _).symm
-
-/-- A natural isomorphism `β : G ≅ G'` makes two maps `(G, a)` and `(G', a')` over `R_k`
-isomorphic over `R_k` when `p'(β_y) a_y = a'_y` for every `y`. -/
-def MapOver.IsoOverBy (F F' : MapOver X Y) (β : F.G ≅ F'.G) : Prop :=
-  ∀ y, F.a.hom.app y ≫ Y.p.map (β.hom.app y) = F'.a.hom.app y
-
-/-- Two maps `(G, a)` and `(G', a')` over `R_k` are **isomorphic over `R_k`** when a natural
-isomorphism `β : G ≅ G'` has `p'(β_y) a_y = a'_y` for every `y`. -/
-def MapOver.IsoOver (F F' : MapOver X Y) : Prop :=
-  ∃ β : F.G ≅ F'.G, F.IsoOverBy F' β
-
-variable (F : MapOver X Y) (H : Y.Obj ⥤ X.Obj) (ε : H ⋙ F.G ≅ 𝟭 _)
-
-/-- The map `(H, b)` over `R_k` of a functor `H` with `ε : G H ≅ 𝟭`, where `(G, a)` is a map over
-`R_k`: its bijections are `b_y := a_{H y}⁻¹ p'(ε_y)⁻¹`. -/
-def MapOver.quasiInverse : MapOver Y X where
-  G := H
-  a := (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight ε.symm _ ≪≫
-    Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ F.a.symm
-
-/-- `ε` makes `(G, a) (H, b)` isomorphic over `R_k` to the identity. -/
-theorem MapOver.quasiInverse_comp_isoOverBy :
-    ((F.quasiInverse H ε).comp F).IsoOverBy (MapOver.id _) ε := fun y => by
-  simp [MapOver.quasiInverse, MapOver.comp, MapOver.id, ← Functor.map_comp]
-
-/-- `(G, a) (H, b)` is isomorphic over `R_k` to the identity, by `ε`. -/
-theorem MapOver.quasiInverse_comp_isoOver :
-    ((F.quasiInverse H ε).comp F).IsoOver (MapOver.id _) :=
-  ⟨ε, F.quasiInverse_comp_isoOverBy H ε⟩
-
-/-- Every `η : H G ≅ 𝟭` with `G(η_x) = ε_{G x}` makes `(H, b) (G, a)` isomorphic over `R_k` to the
-identity. -/
-theorem MapOver.comp_quasiInverse_isoOverBy (η : F.G ⋙ H ≅ 𝟭 _)
-    (hη : ∀ x, F.G.map (η.hom.app x) = ε.hom.app (F.G.obj x)) :
-    (F.comp (F.quasiInverse H ε)).IsoOverBy (MapOver.id _) η := by
-  intro x
-  have h := F.a.inv.naturality (η.hom.app x)
-  simp only [Functor.comp_map, Functor.id_obj, Functor.comp_obj, hη] at h
-  simp only [MapOver.quasiInverse, MapOver.comp, MapOver.id, Iso.trans_hom, Iso.symm_hom,
-    NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom,
-    Functor.whiskerLeft_app, Functor.whiskerRight_app, Functor.leftUnitor_inv_app,
-    Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp, Category.comp_id,
-    Category.assoc, Functor.id_obj, Functor.comp_obj]
-  rw [← h, ← Functor.map_comp_assoc, Iso.inv_hom_id_app]
-  simp
-
-/-- `(H, b) (G, a)` is isomorphic over `R_k` to the identity, by any `η : H G ≅ 𝟭` with
-`G(η_x) = ε_{G x}`. -/
-theorem MapOver.comp_quasiInverse_isoOver (η : F.G ⋙ H ≅ 𝟭 _)
-    (hη : ∀ x, F.G.map (η.hom.app x) = ε.hom.app (F.G.obj x)) :
-    (F.comp (F.quasiInverse H ε)).IsoOver (MapOver.id _) :=
-  ⟨η, F.comp_quasiInverse_isoOverBy H ε η hη⟩
-
-end MapsOver
-
 /-! ## The union is an equivalence over `R_k` -/
 
 section Equivalence
@@ -1006,7 +937,7 @@ instance : (unionFunctor (X := X) (σ := σ) h2 h3 h4).IsEquivalence where
 /-- **The union is an equivalence over `R_k`** (Paper I, Theorem 4.14), with the bijections
 `(j, (v, r)) ↦ ((j, v), r)` on residuals (`unionIso`). It keeps weights and degrees
 (`unionMap_keeps`). -/
-theorem unionMap_isEquivalence : (unionMap (X := X) (σ := σ) h2 h3 h4).G.IsEquivalence :=
+theorem unionMap_isEquivalence : (unionMap (X := X) (σ := σ) h2 h3 h4).functor.IsEquivalence :=
   inferInstanceAs (unionFunctor h2 h3 h4).IsEquivalence
 
 /-- **Cut**, as a functor: a morphism `f : z → z'` goes to the morphism of families whose union is
@@ -1090,8 +1021,9 @@ theorem cutMap_pos (z : K.Marked σ (fam X)) (r : Unmatched z.N) :
       cutInj z ((cutMap h2 h3 h4).pos z r).1 ((cutMap h2 h3 h4).pos z r).2.1 = r.1 := by
   have h : cutInj z ((cutMap h2 h3 h4).pos z r).1 ((cutMap h2 h3 h4).pos z r).2.1 = r.1 :=
     (posEquiv_cutBase z h2 h3 h4 _ _).symm.trans
-      (congrArg (fun f : (marked h2 σ (fam X)).p.obj z ⟶ (marked h2 σ (fam X)).p.obj z =>
-        (f.toEquiv r).1) (cutMap_comp_unionMap_by h2 h3 h4 z))
+      (congrArg
+        (fun f : (marked h2 σ (fam X)).over.proj.obj z ⟶ (marked h2 σ (fam X)).over.proj.obj z =>
+          (f.toEquiv r).1) (cutMap_comp_unionMap_by h2 h3 h4 z))
   refine ⟨?_, h⟩
   rw [← congrArg Sigma.fst h]
   exact ((SimpleGraph.ConnectedComponent.mem_supp_iff _ _).1
@@ -1144,8 +1076,8 @@ variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {X' : GroupoidOver.{u, v, w, 
 theorem Family.posEquiv_id_apply {Y : GroupoidOver.{u, v, w, w', y, y'} K} (B : Family Y)
     (q : B.Pos) : Family.posEquiv (𝟙 B) q = q := by
   obtain ⟨v, r⟩ := q
-  show (⟨v, (Y.p.map (𝟙 (B.member v))).toEquiv r⟩ : B.Pos) = ⟨v, r⟩
-  rw [Y.p.map_id]
+  show (⟨v, (Y.over.proj.map (𝟙 (B.member v))).toEquiv r⟩ : B.Pos) = ⟨v, r⟩
+  rw [Y.over.proj.map_id]
   rfl
 
 variable {J : Type u} [Fintype J] [DecidableEq J] (Γ : J → K.Marked σ (fam X))
@@ -1220,8 +1152,8 @@ noncomputable def unionNatHom :
 omit [Fintype J] in
 /-- The isomorphism between the two composites, by the identity of instances. -/
 noncomputable def unionNatIso :
-    (famMap (intMap F h2 σ)).G ⋙ unionFunctor h2 h3 h4 ≅
-      unionFunctor h2 h3 h4 ⋙ (markedMap h2 σ (famMap F)).G :=
+    (famMap (intMap F h2 σ)).functor ⋙ unionFunctor h2 h3 h4 ≅
+      unionFunctor h2 h3 h4 ⋙ (markedMap h2 σ (famMap F)).functor :=
   NatIso.ofComponents
     (fun A => (Groupoid.isoEquivHom _ _).symm
       (unionNatHom h2 h3 h4 F fun j => (A.member j).toMarked))
@@ -1261,8 +1193,8 @@ omit [Fintype J] in
 /-- The two composites of `unionMap_naturality` agree on objects: the union of the images is the
 image of the union. -/
 theorem unionMap_naturality_obj (A : (fam (int h2 σ X)).Obj) :
-    (unionFunctor h2 h3 h4).obj ((famMap (intMap F h2 σ)).G.obj A) =
-      (markedMap h2 σ (famMap F)).G.obj ((unionFunctor h2 h3 h4).obj A) :=
+    (unionFunctor h2 h3 h4).obj ((famMap (intMap F h2 σ)).functor.obj A) =
+      (markedMap h2 σ (famMap F)).functor.obj ((unionFunctor h2 h3 h4).obj A) :=
   Marked.ext rfl
     (heq_of_eq (Finset.ext fun t =>
       (mem_unionN_markedMapObj_iff h2 h3 h4 F (fun j => (A.member j).toMarked) t).symm))
@@ -1274,8 +1206,8 @@ omit [Fintype J] in
 `X` to `X'` over `R_k`, `Union ∘ Fam(Int_σ(G, a)) = E_σ(Fam(G, a)) ∘ Union` as functors; their
 bijections agree (`unionMap_naturality_pos`). -/
 theorem unionMap_naturality :
-    (famMap (intMap F h2 σ)).G ⋙ unionFunctor h2 h3 h4 =
-      unionFunctor h2 h3 h4 ⋙ (markedMap h2 σ (famMap F)).G :=
+    (famMap (intMap F h2 σ)).functor ⋙ unionFunctor h2 h3 h4 =
+      unionFunctor h2 h3 h4 ⋙ (markedMap h2 σ (famMap F)).functor :=
   CategoryTheory.Functor.hext (unionMap_naturality_obj h2 h3 h4 F) fun A A' _ =>
     Marked.hom_hext (unionMap_naturality_obj h2 h3 h4 F A)
       (unionMap_naturality_obj h2 h3 h4 F A') HEq.rfl
@@ -1284,9 +1216,9 @@ omit [Fintype J] in
 /-- The bijections of the two composites of `unionMap_naturality` agree: both send `(j, (v, r))`
 to `((j, v), a_{x_{j,v}}(r))`. -/
 theorem unionMap_naturality_pos (A : (fam (int h2 σ X)).Obj)
-    (r : ((fam (int h2 σ X)).p.obj A).S) :
-    (((famMap (intMap F h2 σ)).comp (unionMap h2 h3 h4)).pos A r).1 =
-      (((unionMap h2 h3 h4).comp (markedMap h2 σ (famMap F))).pos A r).1 :=
+    (r : ((fam (int h2 σ X)).over.proj.obj A).S) :
+    (MapOver.pos ((famMap (intMap F h2 σ)).comp (unionMap h2 h3 h4)) A r).1 =
+      (MapOver.pos ((unionMap h2 h3 h4).comp (markedMap h2 σ (famMap F))) A r).1 :=
   rfl
 
 end Naturality
