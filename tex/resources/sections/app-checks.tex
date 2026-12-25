@@ -9,7 +9,8 @@ section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
 \texttt{record} lists the Lean declarations that the status lines name,
 at commit \texttt{603d9447} of the main branch of the Lean library of
-this series: $52$ of them with what each states in the terms of this
+this series, and those of Theorem~\ref{thm:scanner} at commit
+\texttt{1d4e9094}: $57$ of them with what each states in the terms of this
 paper and where its scope differs from the statement of the paper, and
 the $37$ others with their places; it also describes each computed
 check, with its counts and the time of one run. The folder
@@ -44,8 +45,9 @@ proofs of this paper and replace none of them.
   >{\raggedright\arraybackslash}p{0.29\textwidth}
   >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
 \caption{Checks and mechanisation, section by section. \emph{Lean}: the
-  declarations at commit \texttt{603d9447}, with their number, listed in
-  the folder \texttt{record}. \emph{Computed}: the scripts of the folder
+  declarations at commit \texttt{603d9447}, and those of
+  Theorem~\ref{thm:scanner} at commit \texttt{1d4e9094}, with their
+  number, listed in the folder \texttt{record}. \emph{Computed}: the scripts of the folder
   \texttt{checks}. \emph{By hand}: what the proofs of the paper do
   without either.}
 \label{checks:tab}\\
@@ -73,14 +75,19 @@ Lean & Computed & By hand\\
   (Proposition~\ref{prop:paths-cycles}); balance at every rank.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:composition}, \nameref{sec:composition}}}\\*[2pt]
   The composition bound and its attainment; the flows, sizes and
-  residual of the scanner; the size of residuals and of pruned terms;
-  pruning commutes with steps ($9$).
+  residual of the scanner, its one class and its weight; the size of the
+  scanner in bits, with an identifier of the least width that names its
+  $3D + 9$ symbols for each symbol and variable of an argument and for
+  the symbol of each literal; the size of residuals and of pruned terms;
+  pruning commutes with steps ($14$).
   & Pruning and the size bound $(1 + 2m)(h + 1)^2 + m$, with a negative
   control at three variables ($2$ scripts); the composition bound on
-  small patterns, and the scanner for $D \le 6$ ($1$ more script); the
+  small patterns, and the scanner for $D \le 6$ ($1$ more script), which
+  Lean covers for every $D$ (\texttt{scanner\_flows},
+  \texttt{scanner\_execution}); the
   largest residuals at rank at most $2$, along the witnesses for $h \le 8$
   and over all small flows for $m \le 9$ ($1$ more script).
-  & The size of the scanner in bits; the count $(1 + m)h(h + 1)/2 + m$ of
+  & The count $(1 + m)h(h + 1)/2 + m$ of
   Lemma~\ref{lem:pruning}(3); ground codes and the growth of rank
   (Theorems~\ref{comp:codes} and~\ref{comp:branching}); the upper bound
   of Theorem~\ref{comp:residual-size}, and
