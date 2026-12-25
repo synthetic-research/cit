@@ -14767,16 +14767,18 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 3792,
-     "end_line": 3812
+     "end_line": 3829
     }
    ],
    "cites": [],
-   "cites_sections": [],
+   "cites_sections": [
+    "cfg:generic"
+   ],
    "cited_by": [
     "cfg:thm-generic"
    ],
    "fingerprint": "0a9f1cbb3a1f6686",
-   "proof_fingerprint": "74b2a654fc691db6",
+   "proof_fingerprint": "007ddce66826df11",
    "statement": "Let $G$ be a generic input of $\\Gamma$ with names $j_1, \\dots, j_n$, and\nlet $h$ and $h'$ be series from $\\Gamma$ to $B$ none of whose plain terms\nis owned by some $j_k$. If $p_S \\circ h \\circ G = p_S \\circ h' \\circ G$\nfor every expansion $S$ of $B$, then $h = h'$.",
    "checks": []
   },
@@ -14798,8 +14800,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3815,
-     "end_line": 3996
+     "line": 3832,
+     "end_line": 4013
     }
    ],
    "cites": [
@@ -14844,8 +14846,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3999,
-     "end_line": 4011
+     "line": 4016,
+     "end_line": 4028
     }
    ],
    "cites": [
@@ -14881,8 +14883,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4014,
-     "end_line": 4040
+     "line": 4031,
+     "end_line": 4057
     }
    ],
    "cites": [
@@ -14958,8 +14960,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4043,
-     "end_line": 4064
+     "line": 4060,
+     "end_line": 4081
     }
    ],
    "cites": [
@@ -14997,8 +14999,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4067,
-     "end_line": 4087
+     "line": 4084,
+     "end_line": 4104
     }
    ],
    "cites": [
@@ -15034,8 +15036,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4090,
-     "end_line": 4105
+     "line": 4107,
+     "end_line": 4122
     }
    ],
    "cites": [
@@ -15111,8 +15113,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4108,
-     "end_line": 4131
+     "line": 4125,
+     "end_line": 4148
     }
    ],
    "cites": [],
@@ -15144,8 +15146,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4134,
-     "end_line": 4178
+     "line": 4151,
+     "end_line": 4195
     }
    ],
    "cites": [
@@ -15183,8 +15185,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4181,
-     "end_line": 4208
+     "line": 4198,
+     "end_line": 4225
     }
    ],
    "cites": [
@@ -15223,8 +15225,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4211,
-     "end_line": 4234
+     "line": 4228,
+     "end_line": 4251
     }
    ],
    "cites": [
@@ -15318,8 +15320,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4237,
-     "end_line": 4345
+     "line": 4254,
+     "end_line": 4362
     }
    ],
    "cites": [
@@ -15388,8 +15390,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4348,
-     "end_line": 4399
+     "line": 4365,
+     "end_line": 4416
     }
    ],
    "cites": [
@@ -15423,8 +15425,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4402,
-     "end_line": 4475
+     "line": 4419,
+     "end_line": 4492
     }
    ],
    "cites": [
