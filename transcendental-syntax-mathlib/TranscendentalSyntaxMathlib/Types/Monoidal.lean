@@ -493,9 +493,9 @@ theorem isMap_slackParUnit_iff {A : SlackType q} (x : A.interface ⟶ 𝟙_ C) :
     change x ≫ 𝟙 (𝟙_ C) ∈ A.tests
     rwa [Category.comp_id]
 
-/-- **The maps `1s ⟶ A` are the points of `A`** (Paper III at main 556a49f3, Proposition 8.15(4),
-LOG-455; for the interval unit, `isMap_intervalUnit_iff`): the point condition at the point `ζ`
-of `1s`, and the test condition by compatibility. -/
+/-- **The maps `1s ⟶ A` are the points of `A`** (Paper III at main 556a49f3, the first sentence of
+Proposition 8.15(4), LOG-455; for the interval unit, `isMap_intervalUnit_iff`): the point
+condition at the point `ζ` of `1s`, and the test condition by compatibility. -/
 theorem isMap_tensorUnit_iff {A : SlackType q} (u : 𝟙_ C ⟶ A.interface) :
     IsMap (tensorUnit q) A u ↔ u ∈ A.points := by
   refine ⟨fun h => ?_, fun h => ⟨?_, fun x hx => A.compatible h hx⟩⟩
