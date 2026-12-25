@@ -608,10 +608,16 @@ both closed. That $\Prog$ is $\mathrm{Int}$ of its traced positive part
 applies Joyal, Street and Verity's construction. The exponential comes
 from a linear--non-linear adjunction in Benton's original sense, with a
 cartesian closed category \cite{Benton1994}, \cite[Def.~21,
-p.~140]{Mellies2009}. The cut elimination with parameters
-(Lemma~\ref{cfg:lem-cut}) takes its cases from Bierman's cut elimination
+p.~140]{Mellies2009}. The cut elimination of parts~(1) and~(2) of
+Lemma~\ref{copying:lem-cut-series}, and the one with parameters
+(Lemma~\ref{cfg:lem-cut}), take their cases from Bierman's cut elimination
 for intuitionistic linear logic \cite[Lemma~1, pp.~11--22]{Bierman1994},
-but eliminates topmost cuts first. The relational step of
+but eliminate topmost cuts first, and move a cut into a promotion through
+its context only when its other premise ends with a promotion. So every
+proof has a cut-free proof with the same series; moving the cut into the
+promotion whatever the last rule of its other premise, as Bierman's
+case~2(q) allows, can change the series
+(Remark~\ref{copying:rem-cut-order}). The relational step of
 Theorem~\ref{cfg:thm-equal-series} is de Carvalho's injectivity theorem
 for the relational model \cite[Thm.~4.36]{DeCarvalho2018}, whose proof
 leaves three steps implicit, which we supply; that the series of a proof

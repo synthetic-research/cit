@@ -1169,3 +1169,9 @@ label = "cfg:lem-factorisations"
 
 [LOG-666]
 label = "cfg:lem-jumps"
+
+[LOG-700]
+label = "copying:lem-cut-series"
+
+[LOG-701]
+label = "copying:rem-cut-order"

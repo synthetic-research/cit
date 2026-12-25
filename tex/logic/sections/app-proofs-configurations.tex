@@ -2761,8 +2761,8 @@ ${!(A^*)}$, as $\weak$ is a map to the unit
 $s$ is a test of the unit (Proposition~\ref{cfg:prop-slack}(2) and
 Lemma~\ref{cfg:lem-closure-kinds}(3)); so it is a point of ${?A}$. A
 cut-free proof of ${\vdash} {?\alpha}$ would hold no formula but ${?\alpha}$
-and $\alpha$, so no axiom; and cut elimination \cite{Girard1987} leaves
-no other proof. \qed
+and $\alpha$, so no axiom; and cut elimination
+(Lemma~\ref{copying:lem-cut-series}(1)) leaves no other proof. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Trees of a uniform point}\label{cfg:app-four-lifts}
@@ -3061,9 +3061,8 @@ it lies in some $\Phi_m$ and in some $\Theta_q$, $q \ge 1$; then $M(\Phi)
 2\}$ for all $q' \ge 1$; in each case $M(U) \ne 1$. So $h$ is uniform for
 the six-grade lift.
 
-\emph{Proofs.} A proof with cuts has the series of its cut-free form, as
-cut elimination \cite{Girard1987} does not change the series
-\cite[pp.~21 and~36, and \S7.4]{Mellies2009}. By the subformula property,
+\emph{Proofs.} A proof with cuts has the series of a cut-free proof of
+its sequent (Lemma~\ref{copying:lem-cut-series}(1)). By the subformula property,
 every sequent of a cut-free proof of ${!^d\alpha} \vdash {!\alpha}$ is
 ${\vdash} \Gamma^*, C$ with $C = \alpha$ or $C = {!\alpha}$, as no rule with
 two premises occurs; so it is a proof of intuitionistic MELL, with the
@@ -4368,9 +4367,9 @@ the copies of $\ell$ and two copies of $E_S$: none qualifies. \qed
 (1) By Lemma~\ref{cfg:lem-closure-kinds}(4), $c \cdot \mathrm{id}$ is a map
 $A \to A$ for every type $A$, so a uniform point of $\alpha \vdash \alpha$,
 whatever the lift. A proof of $\alpha \vdash \alpha$ has the series
-$\mathrm{id}$: its cut-free form is the axiom, and cut elimination
-\cite{Girard1987} does not change the series \cite[pp.~21 and~36, and
-\S7.4]{Mellies2009}; and $c \cdot \mathrm{id} \ne \mathrm{id}$. The foci
+$\mathrm{id}$ of the axiom, its only cut-free proof, by the subformula
+property and Lemma~\ref{copying:lem-cut-series}(1) and~(2); and $c \cdot
+\mathrm{id} \ne \mathrm{id}$. The foci
 are read off Table~\ref{cfg:tab-stab}; at the empty focus every scalar
 keeps the focus.
 
@@ -4552,7 +4551,7 @@ them, each with the equation that makes it sound.
 derivation $\pi_2$ of $\Delta, A^n \vdash B$ with $n \ge 1$ designated
 copies of $A$, the multiple cut $\mathrm{Cut}_n(\pi_1, \pi_2)$, of
 $\Gamma^n, \Delta \vdash B$, stands for $n$ cuts, one at each designated
-copy \cite[pp.~10--11]{Bierman1994}; with $f := \lb \pi_1 \rb$ and $g :=
+copy \cite[p.~11]{Bierman1994}; with $f := \lb \pi_1 \rb$ and $g :=
 \lb \pi_2 \rb$ it reads $g \circ (\mathrm{id} \otimes f^{\otimes n})$, up
 to symmetries. It is \emph{topmost} when $\pi_1$ and $\pi_2$ are
 cut-free. We reduce every topmost multiple cut to a cut-free derivation
@@ -4682,28 +4681,10 @@ monoidal closed category and cofreeness, never a property of the $s_j$.
 \qed
 
 \emph{The order matters.} Case~2(q) of Bierman's Lemma~1 moves the cut
-into the promotion for every $\pi_1$ of ${!\Gamma} \vdash {!A'}$; we do
-so only when $\pi_1$ ends with a promotion, as (b) comes first. Otherwise
-the reading can change: for $\pi_1$ the dereliction of the axiom of
-${!\alpha}$, of ${!!\alpha} \vdash {!\alpha}$, and $\pi_2$ the promotion
-of the dereliction of the axiom of $\alpha$, the cut reads
-$\der_{!A}$, and the cut moved into the promotion reads $(\der_A \circ
-\der_{!A})^\sharp = {!\der_A}$. In $\Kar(\Cfg)$ these differ:
-Lemma~\ref{cfg:lem-formula-trees}(3) gives $Q_2 \circ {!\der_A} =
-(\der_A \otimes \der_A) \circ Q^{!A}_2 = Q_{((\bullet), (\bullet))}$,
-while $Q_2 \circ \der_{!A} = Q_{((\bullet, \bullet))}$, and trees of
-different shapes give different $Q_T$, by
-Lemma~\ref{cfg:lem-formula-trees}(2). More precisely, the cut can be
-moved into the promotion for every $\pi_2$ without changing the reading
-exactly when $\lb \pi_1 \rb$ is a morphism of comonoids from the
-comonoid of its context; for $\pi_2$ the promotion of the dereliction of
-an axiom, the two readings are $\lb \pi_1 \rb$ and $(\der \circ \lb
-\pi_1 \rb)^\sharp$. Among Bierman's reductions on
-terms, the only one that moves a cut into a promotion on its right has a
-promotion on the left \cite[Chapter~3, Figure~3.10 and \S4.3, pp.~81--82
-and~85--87]{Bierman1994},
-and so it is for Benton, Bierman, de Paiva and Hyland
-\cite[\S5.2]{BentonBiermanDePaivaHyland1993}.
+into the promotion for every $\pi_1$ of ${!\Gamma} \vdash {!A'}$, while
+(c) does so only when $\pi_1$ ends with a promotion, as (b) comes first;
+without this condition the reading can change, in $\Kar(\Cfg)$ as in
+$\Kar(\Prog)$ (Remark~\ref{copying:rem-cut-order}).
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{cfg:lem-expose}}\label{cfg:app-expose}
