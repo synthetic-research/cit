@@ -17,6 +17,8 @@ with no contraction system.
 * `ValuedGroupoid.algebraSeries_eq_of_fullyFaithful_of_term`: a fully faithful functor that keeps
   weights, degrees and values, and whose image meets every class with a nonzero term, keeps the
   series with values in an algebra.
+* `ValuedGroupoid.algebraSeries_eq_series`: a valued groupoid with the values `single v(y) 1` in
+  the algebra `k[M]` has, as a series with values in that algebra, the series of the values `v(y)`.
 * `FullSubgroupoid Y P`: the full subgroupoid of `Y` on the objects with a property `P`, Mathlib's
   `InducedCategory`, with finite hom-sets when `Y` has them. `ValuedGroupoid.restrict`: a valued
   groupoid restricted to it, finite in each degree when the groupoid is
@@ -24,8 +26,9 @@ with no contraction system.
   object of nonzero value (`ValuedGroupoid.algebraSeries_restrict`).
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
-`ValuedGroupoid` with `FiniteInEachDegree`, `degree_out`, `Keeps`, `classMap`, `classMap_isoClass`,
-`degree_classMap` and `natCard_hom_self_map` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`),
+`ValuedGroupoid` with `FiniteInEachDegree`, `term`, `series`, `coeff_series`, `Keeps`,
+`classMap`, `classMap_isoClass`, `degree_classMap` and `natCard_hom_self_map`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`),
 `ValuedGroupoid.algebraTerm`, `algebraTerm_out`, `algebraSeries` and `coeff_algebraSeries`
 (`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`), and `ValuedGroupoid.classMap_injective`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`). No core declaration is used.

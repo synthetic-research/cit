@@ -48,8 +48,8 @@ executions of their series (`Programme.algebraExecution_algebraExecution_sum`).
   * `Programme.interactions` and `Programme.execution`: `Int_{B,R}(X)` and the execution `X_B` of
     a programme, as programmes with the requirement `Req(X)` (`Programme.requirement_interactions`),
     finite in each degree when `X` is (`Programme.finiteInEachDegree_interactions`).
-  * `Programme.series_interactions`: **Theorem 4.9** for programmes, and `Programme.series_execution`
-    its square, `μ(X_B) = log E_{B,Req(X)}[e^{μ(X)}]`.
+  * `Programme.series_interactions`: **Theorem 4.9** for programmes, and
+    `Programme.series_execution` its square, `μ(X_B) = log E_{B,Req(X)}[e^{μ(X)}]`.
   * `Programme.series_execution_eq_of_series_eq`: **Corollary 4.10**, the first statement.
   * `Programme.series_execution_sum_execution`: **Theorem 5.24 for programmes**,
     `μ((X_A + Y)_B) = μ((X + Y)_{A ∪ B})`. Both sides have the requirement `Req(X) ∪ Req(Y)`
@@ -60,19 +60,19 @@ executions of their series (`Programme.algebraExecution_algebraExecution_sum`).
     (P1) and (P2) (`Programme.series_execution_sum`).
 
 The package declarations used are:
-* `LinearContractionSystem` with its fields `contract`, `positions`, `typ` and `positions_contract`,
-  and `IsMatching`, `TypesKept`, `Natural`, `Local`, `Staged` and `Unitary`
+* `LinearContractionSystem` with its fields `contract`, `positions` and `positions_contract`, and
+  `TypesKept`, `Natural`, `Local`, `Staged` and `Unitary`
   (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
 * `mem_positions_smul` (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`);
-* `classOf`, `ClassAlgebra`, `toClassAlgebra` and `toClassAlgebra_single`
+* `classOf`, `toClassAlgebra` and `toClassAlgebra_single`
   (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
-* `Configurations`, `ConfigurationHom` with `ext`, and `GroupoidOver` with `config`, `toValued`,
-  `series` and `FiniteInEachDegree`
+* `Configurations`, `ConfigurationHom` with `ext`, and `GroupoidOver` with `toValued`, `series`
+  and `FiniteInEachDegree`
   (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`);
 * `IndexedFamily` and `ValuedGroupoid.indexedFamilies`
   (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`);
-* `IndexedFamily.posMap_id`, `IndexedFamily.posMap_comp`, `IndexedFamily.MarkedPairs` and
-  `IndexedFamily.PairProperty.val_eq_map_of_hom`
+* `IndexedFamily.posMap_id`, `IndexedFamily.posMap_comp`, `IndexedFamily.MarkedPairs`,
+  `IndexedFamily.PairProperty.connected` and `IndexedFamily.PairProperty.val_eq_map_of_hom`
   (`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`);
 * `GroupoidOver.FamPos`, `posMap`, `placedPos`, `placedConf`, `placement`,
   `isPlacement_placement`, `exists_perm_placedConf`, `isPlacement_pullPlacement`,
@@ -94,7 +94,7 @@ The package declarations used are:
   (`TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean`);
 * `presented_mono`, `full_of_presented_subset`, `GroupoidOver.labels`, `typesIn_labels`,
   `GroupoidOver.FiniteInEachDegree.sum`, `series_sum` and `series_mem_seriesIn_typedAlgebra`, and
-  `Programme` with `sum`, `Private` and `algebraExecution_algebraExecution_sum`
+  `Programme` with its fields, `sum`, `Private` and `algebraExecution_algebraExecution_sum`
   (`TranscendentalSyntaxMathlib/ContractionSystems/WeightedStaging.lean`);
 * `FullSubgroupoid`, `ValuedGroupoid.restrict`, `ValuedGroupoid.FiniteInEachDegree.restrict`,
   `ValuedGroupoid.algebraSeries_restrict` and `ValuedGroupoid.algebraSeries_eq_series`
@@ -153,7 +153,8 @@ variable {F F' F'' : IndexedFamily Y}
 its source to that of its target, and each placed position to the placed position of its image. -/
 theorem exists_perm_placement (f : F ⟶ F') : ∃ ρ : Equiv.Perm Pos,
     ρ • X.placedConf F (X.placement F) = X.placedConf F' (X.placement F') ∧
-      ∀ x, ρ (X.placedPos F (X.placement F) x) = X.placedPos F' (X.placement F') (X.posMap f x) := by
+      ∀ x, ρ (X.placedPos F (X.placement F) x) =
+        X.placedPos F' (X.placement F') (X.posMap f x) := by
   obtain ⟨ρ, hC, hx⟩ := exists_perm_placedConf (X.isPlacement_placement F)
     (isPlacement_pullPlacement f (X.isPlacement_placement F'))
   exact ⟨ρ, hC.trans (placedConf_pullPlacement f (X.isPlacement_placement F')),
