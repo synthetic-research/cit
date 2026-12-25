@@ -1635,7 +1635,7 @@ $1, \dots, m_f$, and a forced link the one mark $1$.
 
 - Label `lem:selection-monoid`; [sections/s4-staging.tex:404–421](../sections/s4-staging.tex#L404); Section 4.2 (Selections).
 - Proofs: [sections/s4-staging.tex:428–454](../sections/s4-staging.tex#L428).
-- Status: partly Lean: (1) for selections that give marks to every pair of types, Contraction.Selection.instMonoid with marks in the natural numbers, at main 74146166; by hand: the passage in (1) to the selections above, which give marks to complementary pairs only, and (2) and (3), proof in the paper
+- Status: partly Lean: (1) for selections that give marks to every pair of types, Contraction.Selection.instMonoid with marks in the natural numbers, at main c5167492; by hand: the passage in (1) to the selections above, which give marks to complementary pairs only, and (2) and (3), proof in the paper
 - Lean: [`Contraction.Selection.instMonoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Selections.lean#L111).
 - Cited by: [Theorem 4.34](#str-076), [Corollary 4.35](#str-077), [Remark 4.41](#str-083).
 - Fingerprint `7210fa523ee68141`, proofs `d3c13049448ed525`.

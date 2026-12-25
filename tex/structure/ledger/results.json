@@ -1838,7 +1838,7 @@
    "section": "4.2",
    "section_title": "Selections",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1) for selections that give marks to every pair of types, Contraction.Selection.instMonoid with marks in the natural numbers, at main 74146166; by hand: the passage in (1) to the selections above, which give marks to complementary pairs only, and (2) and (3), proof in the paper",
+   "status": "partly Lean: (1) for selections that give marks to every pair of types, Contraction.Selection.instMonoid with marks in the natural numbers, at main c5167492; by hand: the passage in (1) to the selections above, which give marks to complementary pairs only, and (2) and (3), proof in the paper",
    "lean": [
     {
      "name": "Contraction.Selection.instMonoid",
