@@ -161,14 +161,22 @@ the sums running over one interaction $\Delta$ in each class of
 $\Int_B(Z^{J'})$ contained in the class of $\Gamma$. Hence $\mu(Z^{J'}_B) =
 \mu(Z_B)$.
 \end{lemma}
-% status: partly Lean: for Z the sum of a residual programme and a programme
-% whose clauses carry no groups, both with presented requirements, with J'
-% the indices of the residual programme and A in B,
-% Contraction.finsum_inv_autCard_symmetricClass,
-% Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre,
-% at main 8438f77d; by hand: the last sentence, mu(Z^{J'}_B) = mu(Z_B), and the
-% general statement, including requirements that are not presented, proof in
-% the paper
+% status: partly Lean: for Z = Y + W, with Y the skeletal presentation of X_A
+% with its groups, X and W programmes whose clauses carry no groups, and J'
+% the indices of Y: the first identity, for A in B,
+% Contraction.finsum_inv_autCard_symmetricClass, with
+% Contraction.tsum_inv_autCard_fibre, and for W free of A,
+% Contraction.finsum_inv_autCard_symmetricClass_or; the second, over a fibre
+% of the comparison for A in B, Contraction.tsum_groupoidWeight_fibre; the
+% last sentence, mu(Z^{J'}_B) = mu(Z_B), for W free of A, coefficient by
+% coefficient at each degree and each labelled list up to variants that keep
+% labels, Contraction.symmetricGradedWeightedExecution_eq_hidden, and summed
+% over the degrees,
+% Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden; at main
+% 07c0a0c4; by hand: the general statement, for other programmes and sets of
+% indices, and for Y + W the first identity when A is not in B and W is not
+% free of A, the second when A is not in B, and the last sentence when W is
+% not free of A, proof in the paper
 
 \begin{proof}
 Acceptance and residuals read only the labelled lists and the requirement,

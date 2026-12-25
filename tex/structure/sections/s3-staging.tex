@@ -754,23 +754,32 @@ Consider the conditions
   itself, as in stellar resolution.
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: Contraction.SymmetricIso.acceptedExpansion,
-% Contraction.SymmetricIso.acceptedExpansion_refl,
-% Contraction.SymmetricIso.acceptedExpansion_trans,
-% Contraction.SymmetricIso.acceptedExpansion_bijective,
-% Contraction.SymmetricIso.residual_variant,
-% Contraction.exists_accepted_iso_expand,
-% Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids,
-% Contraction.SymmetricClass.expansionEquivOr, at main 8438f77d (programmes
-% whose clauses carry no groups and whose requirements are presented, with W
-% free of A for the equivalence; acceptedExpansion_bijective, residual_variant
-% and exists_accepted_iso_expand for A in B; acceptedExpansion_bijective and
-% residual_variant, for A in B and any W, give the fully faithful half of the
-% separation part); by hand: that expansion keeps weights and degrees,
-% collapse as its quasi-inverse, the general case, including clauses with
-% groups and requirements that are not presented, contexts that are private
-% on A minus B and separated on the intersection, the rest of the separation
-% part, and exactness, proof in the paper
+% status: partly Lean: for programmes whose clauses carry no groups, for all A
+% and B and W free of A: expansion is an equivalence of groupoids,
+% Contraction.stagingEquivalence, with Contraction.expansionFunctor,
+% Contraction.expansionFullyFaithful and
+% Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is
+% its quasi-inverse, Contraction.collapse, with Contraction.collapseIso,
+% Contraction.stagingEquivalence_unitIso and
+% Contraction.stagingEquivalence_counitIso; both keep weights and degrees,
+% Contraction.interactionWeight_expansionFunctor,
+% Contraction.interactionDegree_expansionFunctor,
+% Contraction.interactionWeight_collapse,
+% Contraction.interactionDegree_collapse; expansion keeps residuals up to
+% variants, Contraction.residual_expansionFunctor, and is a bijection on
+% classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4; for
+% A in B, any W and requirements that are presented, the fully faithful half
+% of the separation part, Contraction.SymmetricIso.acceptedExpansion_bijective
+% and Contraction.SymmetricIso.residual_variant, at main 8438f77d; by hand:
+% the equivalence over Rc on isomorphisms (Lean compares the residuals of
+% objects), the composites isomorphic to the identities by renamings of
+% instances alone (Lean reads X_A on a skeletal presentation, so collapse
+% chooses an isomorphism onto the representative of each block), the
+% consequences (X_A + W)_B equivalent to (X + W)_{A union B}, (X_A)_B
+% equivalent to X_{A union B} and X_{empty} equivalent to X, the general case,
+% with clauses with groups, contexts that are private on A minus B and
+% separated on the intersection, the rest of the separation part, and
+% exactness, proof in the paper
 
 By Theorem~\ref{thm:marked-stage} the two stages are one execution of the
 composite selection, and by Proposition~\ref{staging:prop:compare} the
