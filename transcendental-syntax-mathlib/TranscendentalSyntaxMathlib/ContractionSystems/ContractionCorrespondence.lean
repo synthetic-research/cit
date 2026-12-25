@@ -56,14 +56,14 @@ The package declarations used are `seriesExp`, `seriesLog` and `seriesLog_series
 `mem_positions_placedConf`, `classOf_placedConf`,
 `IsFamMatching`, `isFamMatching_iff`, `famMarks`, `famMarks_eq`, `FamComplete`, `famComplete_iff`,
 `placement`, `isPlacement_placement` and `famValue`
-(`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`), `GroupoidOver.pairSets`,
-`IsInteraction`, `interactionProperty`, `ConnectedInteractions`, `pairsValued_weight`,
+(`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`),
+`GroupoidOver.IsInteraction`, `interactionProperty`, `ConnectedInteractions`, `pairsValued_weight`,
 `interactionsValued`, `connectedValued` and `one_le_connectedValued_degree`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean`),
 `GroupoidOver.algebraSeries_interactionsValued`
 (`TranscendentalSyntaxMathlib/ContractionSystems/InteractionComponents.lean`), and
-`exists_sym2Map_eq` (`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`). No core
-declaration is used.
+`exists_sym2Map_eq`, `IndexedFamily.MarkedPairs` and `IndexedFamily.PairProperty.pairSets`
+(`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`). No core declaration is used.
 -/
 
 namespace Contraction
@@ -117,8 +117,8 @@ theorem sum_matchings_placedConf (σ : Selection k Ty) (F : IndexedFamily Y)
         K.CompleteFor σ.required (X.placedConf F (X.placement F)) N,
       K.markProd σ.marks (X.placedConf F (X.placement F)) N •
         K.averagedValue (X.placedConf F (X.placement F)) N =
-      ∑ N : (pairSets (X.interactionProperty σ)).obj F,
-        X.famMarks σ.marks F N.1 • X.famValue F N.1 := by
+      ∑ N : (X.interactionProperty σ).pairSets.obj F,
+        X.famMarks σ.marks F N.1.pairs • X.famValue F N.1.pairs := by
   classical
   have hπ := X.isPlacement_placement F
   have hfilter := Finset.sum_filter_of_ne
@@ -130,18 +130,19 @@ theorem sum_matchings_placedConf (σ : Selection k Ty) (F : IndexedFamily Y)
     fun N _ hN h0 => hN (by simp only [h0, zero_smul])
   rw [← hfilter]
   symm
-  refine Finset.sum_bij (fun N _ => N.1.image (Sym2.map (X.placedPos F (X.placement F))))
+  refine Finset.sum_bij (fun N _ => N.1.pairs.image (Sym2.map (X.placedPos F (X.placement F))))
     (fun N _ => ?_) (fun N _ N' _ h => ?_) (fun N' hN' => ?_) (fun N _ => ?_)
   · obtain ⟨hm, hc, hmk⟩ := N.2
     rw [Finset.mem_filter, Finset.mem_filter, mem_matchings]
-    exact ⟨⟨(isFamMatching_iff hπ).1 hm, (famComplete_iff σ.required hπ N.1).1 hc⟩,
+    exact ⟨⟨(isFamMatching_iff hπ).1 hm, (famComplete_iff σ.required hπ N.1.pairs).1 hc⟩,
       by rwa [← famMarks_eq σ.marks hπ]⟩
-  · exact Subtype.ext (Finset.image_injective (Sym2.map.injective hπ) h)
+  · exact Subtype.ext (IndexedFamily.MarkedPairs.ext
+      (Finset.image_injective (Sym2.map.injective hπ) h) (funext fun _ => rfl))
   · rw [Finset.mem_filter, Finset.mem_filter, mem_matchings] at hN'
     obtain ⟨⟨hm, hc⟩, hmk⟩ := hN'
     obtain ⟨N, rfl⟩ := exists_image_sym2Map_eq hπ fun P hP p hp =>
       (mem_positions_placedConf hπ).1 ((hm.1 P hP).2.1 p hp)
-    exact ⟨⟨N, (isFamMatching_iff hπ).2 hm, (famComplete_iff σ.required hπ N).2 hc,
+    exact ⟨⟨⟨N, fun _ => ()⟩, (isFamMatching_iff hπ).2 hm, (famComplete_iff σ.required hπ N).2 hc,
       by rwa [famMarks_eq σ.marks hπ]⟩, Finset.mem_univ _, rfl⟩
   · rw [famMarks_eq σ.marks hπ]
     rfl
@@ -152,11 +153,11 @@ over the interaction matchings `N` of `F`. -/
 theorem algebraSelectionExpectation_term (h1 : K.TypesKept) (h2 : K.Natural) (σ : Selection k Ty)
     (F : IndexedFamily Y) :
     K.algebraSelectionExpectation σ (X.toValued.indexedFamilies.term F) =
-      (Nat.card (F ⟶ F) : k)⁻¹ • ∑ N : (pairSets (X.interactionProperty σ)).obj F,
+      (Nat.card (F ⟶ F) : k)⁻¹ • ∑ N : (X.interactionProperty σ).pairSets.obj F,
         (X.interactionsValued h1 h2 σ).weight
-            ((pairSets (X.interactionProperty σ)).elementsMk F N) •
+            ((X.interactionProperty σ).pairSets.elementsMk F N) •
           (X.interactionsValued h1 h2 σ).value
-            ((pairSets (X.interactionProperty σ)).elementsMk F N) := by
+            ((X.interactionProperty σ).pairSets.elementsMk F N) := by
   classical
   have hπ := X.isPlacement_placement F
   have hterm : X.toValued.indexedFamilies.term F =
@@ -167,8 +168,8 @@ theorem algebraSelectionExpectation_term (h1 : K.TypesKept) (h2 : K.Natural) (σ
     rfl
   have hE : K.algebraSelectionExpectation σ
       (K.toClassAlgebra (Finsupp.single (X.placedConf F (X.placement F)) 1)) =
-        ∑ N : (pairSets (X.interactionProperty σ)).obj F,
-          X.famMarks σ.marks F N.1 • X.famValue F N.1 := by
+        ∑ N : (X.interactionProperty σ).pairSets.obj F,
+          X.famMarks σ.marks F N.1.pairs • X.famValue F N.1.pairs := by
     rw [K.algebraSelectionExpectation_toClassAlgebra h2, K.selectionExpectation_single h1, map_sum,
       ← X.sum_matchings_placedConf σ F]
     refine Finset.sum_congr rfl fun N _ => ?_
@@ -177,9 +178,9 @@ theorem algebraSelectionExpectation_term (h1 : K.TypesKept) (h2 : K.Natural) (σ
   rw [hterm, map_smul, hE, Finset.smul_sum, Finset.smul_sum]
   refine Finset.sum_congr rfl fun N _ => ?_
   change ((∏ v, X.weight (F.member v)) / Nat.card (F ⟶ F)) •
-      (X.famMarks σ.marks F N.1 • X.famValue F N.1) =
+      (X.famMarks σ.marks F N.1.pairs • X.famValue F N.1.pairs) =
     (Nat.card (F ⟶ F) : k)⁻¹ •
-      ((X.famMarks σ.marks F N.1 * ∏ v, X.weight (F.member v)) • X.famValue F N.1)
+      ((X.famMarks σ.marks F N.1.pairs * ∏ v, X.weight (F.member v)) • X.famValue F N.1.pairs)
   rw [smul_smul, smul_smul]
   congr 1
   ring
@@ -254,8 +255,9 @@ omit [CharZero k] in
 theorem connectedValued_selectionOn_weight (B : Set Sym) (R : Set Ty)
     (e : X.ConnectedInteractions (K.selectionOn B R)) :
     (X.connectedValued h1 h2 (K.selectionOn B R)).weight e = ∏ v, X.weight (e.obj.member v) := by
-  rw [pairsValued_weight, X.famMarks_selectionOn
-    ((X.isInteraction_selectionOn_iff B R e.obj e.val.1).1 e.val.2.1).2.2, one_mul]
+  rw [pairsValued_weight h1 h2 _ (X.interactionProperty (K.selectionOn B R)).connected
+    fun h => h.1.1, X.famMarks_selectionOn
+    ((X.isInteraction_selectionOn_iff B R e.obj e.val.1.pairs).1 e.val.2.1).2.2, one_mul]
 
 /-- **Theorem 3.15 for `cp_{B,R} e^{D_B}`** (ALG-022): under (C1)–(C3),
 `log cp_{B,R} e^{D_B} e^{μ(X)}` is the series of the connected interactions on `B` complete for `R`
