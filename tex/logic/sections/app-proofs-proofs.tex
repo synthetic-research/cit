@@ -2155,6 +2155,316 @@ series of $d$ and of $e$ are the wires that join the two leaves of their
 sequents, which compose to identities either way, by the identity law. In
 pointed sets $d$ is not invertible, as the two terms differ there. \qed
 
+\subsubsection{The proofs of Section~\ref{sec:jumps}}\label{proofs:app-jumps}
+
+A finite graph, with loops and parallel edges allowed, is a tree when it
+is connected and has one vertex more than edges. So the following moves,
+and their converses, keep a graph a tree and keep it not a tree: (G1)
+contracting an edge that is not a loop, that is, removing it and merging
+its two ends; (G2) removing a vertex that has exactly one edge, not a
+loop, together with that edge.
+
+\paragraph{Proof of Theorem~\ref{thm:jumps}, Step~1: terms and outputs.}
+Lemma~\ref{proofs:lem:polarised} holds for MLL with units, with the same
+proof and two more cases. The one rule has one output and the term $\vdash
+\ast : \unitp$, of series $\zs$, the series of its empty linking. The
+bottom rule adds the input $\unitm$ to a premise with one output $E$ and a
+term $\Gamma' \vdash s : E$; for a new variable $x : \unitp$, the term
+$\mathrm{let}\ x\ \mathrm{be}\ \ast\ \mathrm{in}\ s$ has the series $\lb x
+\rb + \lb s \rb = \lb s \rb$, as $\unitp$ has no leaf, and the bottom rule
+keeps the linking. This gives the second sentence of
+Theorem~\ref{thm:jumps}(1). With $!$ and $?$, the count of outputs goes
+through as in that proof: no output has the form ${?H}$ and no input the
+form ${!H}$, so dereliction, contraction and weakening act on inputs and
+keep the count, and in a promotion of $\vdash {?\Gamma}, G$ to $\vdash
+{?\Gamma}, {!G}$ the formula $G$ is an output and those of ${?\Gamma}$ are
+inputs. So every sequent of a proof of $\vdash \Gamma^*, C$ has exactly
+one output. \qed
+
+\paragraph{Proof of Theorem~\ref{thm:jumps}, Step~2: a correct linking is the linking of a proof.}
+Let $L$ be a linking of a sequent $\vdash \Theta$ of MLL with units, with
+jumps that make every switching graph a tree. Take a new atom $\gamma_x$
+for each occurrence $x$ of $\unitm$, and a new atom $\gamma_o$ for each
+occurrence $o$ of $\unitp$. Let $\Theta^\circ$ come from $\Theta$ by
+replacing each $x$ by $\gamma_x^*$ and each $o$ by $\gamma_o^* \tm
+\gamma_o$, and then each vertex $y$ by $(\cdots(y \tp \gamma_{x_1}) \tp
+\cdots) \tp \gamma_{x_m}$, where $x_1, \dots, x_m$ are the occurrences of
+$\unitm$ that jump to $y$; let $L^\circ$ be $L$ with the pairs of each
+$\gamma_x$ with $\gamma_x^*$ and of each $\gamma_o$ with $\gamma_o^*$. A
+switching of $\Theta^\circ$ is a switching of $\Theta$ with a choice at each
+par $\gamma_o^* \tm \gamma_o$. In its switching graph, contract the edge
+from each new tensor to its first child, so that the new tensors above $y$
+merge with $y$, and then the edge from $y$ to each $\gamma_{x_i}$, which
+$\gamma_{x_i}^*$ joins by its pair; and at each $o$, of $\gamma_o^*$ and
+$\gamma_o$, one is joined to the par and the other to it, by their pair:
+remove the other, then the one. What remains is the switching graph of
+$\Theta$, with $\gamma_x^*$ in the place of $x$ joined to its jump, and the
+par in the place of $o$. By (G1) and (G2), every switching graph of
+$L^\circ$ is a tree. So is every switching graph of the par of the
+formulas of $\Theta^\circ$, as Section~\ref{sec:proofs} reads the
+sequent: each of the pars that join these formulas is joined to the
+other vertices only by the edge it keeps and by the edges of the pars that
+keep it, and they can be removed one by one from the root down (G2). By
+Danos and Regnier's theorem, $L^\circ$ is the linking of a proof
+$\pi^\circ$ of $\vdash \Theta^\circ$.
+
+Replace each $\gamma_x$ and each $\gamma_o$ by $\unitp$ throughout
+$\pi^\circ$, and each axiom on them, now $\vdash \unitm, \unitp$, by the one
+rule followed by the bottom rule. This gives a proof $\pi^1$, with the
+linking $L$, of the sequent in which each $x$ is $\unitm$ again, each $o$
+is $\unitm \tm \unitp$, and each $y$ is $(\cdots(y \tp \unitp) \cdots) \tp
+\unitp$. Two moves bring it to $\vdash \Theta$.
+\begin{enumerate}
+\item[(a)] Let a tensor rule introduce $Y \tp \unitp$ from $\vdash
+  \Delta_1, Y$ and $\vdash \Delta_2, \unitp$. Follow this $\unitp$ up from
+  the second premise: it lies in the context of each rule it meets and
+  goes on into one premise, until a one rule $\vdash \unitp$. Replace it by
+  $\Delta_1, Y$ in every sequent on the way, and the one rule by the proof
+  of $\vdash \Delta_1, Y$. Each rule on the way stays a rule, the second
+  premise becomes $\vdash \Delta_2, \Delta_1, Y$ and replaces the tensor
+  rule, and below, $Y \tp \unitp$ becomes $Y$.
+\item[(b)] Let a par rule introduce $\unitm \tm \unitp$ from $\vdash
+  \Delta, \unitm, \unitp$. Follow this $\unitm$ up to the bottom rule that
+  introduces it, remove that rule and this $\unitm$ from every sequent on
+  the way, and remove the par rule; below, $\unitm \tm \unitp$ becomes
+  $\unitp$.
+\end{enumerate}
+Neither move changes an axiom or decomposes a formula. Applying (a) to each
+new tensor and then (b) at each $o$ gives a proof of $\vdash \Theta$ with
+the linking $L$, which proves Theorem~\ref{thm:jumps}(1) from right to
+left. In it, by (a), the bottom rule that introduces each $x$ comes right
+after the proof of a sequent of which the jump of $x$ is a whole formula.
+\qed
+
+\paragraph{Proof of Theorem~\ref{thm:jumps}, Step~3: the structure of a proof is correct.}
+Call a vertex \emph{firm} when it is neither a $?$-vertex nor labelled
+$\unitm$. The level $\mathrm{top}$ of the structure of every proof has a
+firm vertex: an axiom and the one rule give one, every rule other than
+promotion keeps the vertices of level $\mathrm{top}$, and promotion adds a
+box. We choose jumps along a proof and show, by induction on it, that with
+them, at every level, every switching graph of its structure is a tree,
+and that no jump goes to a $?$-vertex or a door.
+\begin{itemize}
+\item An axiom or the one rule: one switching graph, an edge or a vertex.
+\item The bottom rule or weakening: the new erasing vertex jumps to a firm
+  vertex of level $\mathrm{top}$ of the premise; at level $\mathrm{top}$
+  each switching graph gains a vertex with one edge (G2).
+\item Tensor: the structures of the two premises are disjoint; at level
+  $\mathrm{top}$ the new vertex joins two trees, and every other level
+  graph is one of a premise. Par: the new vertex is joined to one of two
+  vertices of one tree.
+\item Dereliction: the new $?$-vertex is joined only to its copy, as no
+  jump goes to a $?$-vertex (G2).
+\item Contraction, merging $v_1$ and $v_2$ into $v$: at each level $\ell$
+  at which both have a door, and at $\mathrm{top}$, $(v_1)_\ell$ and
+  $(v_2)_\ell$ merge into $v_\ell$, with the premises of both; where one
+  has a door, it becomes $v_\ell$. Given a switching of the conclusion, take
+  the switching of the premise that agrees with it, in which one of
+  $(v_1)_\ell$ and $(v_2)_\ell$ keeps the premise that $v_\ell$ keeps, and
+  the other, $w$, keeps any of its premises, or has its jump if it has none;
+  if $v$ is erasing, it keeps the jump of $v_1$, and $w := v_2$. As no jump
+  goes to a $?$-vertex or a door, $w$ has one edge, and the switching graph
+  of the conclusion is that of the premise without $w$ (G2).
+\item Promotion of $\vdash {?\Gamma}, G$, adding the box $s$: each erasing
+  root of ${?\Gamma}$ now jumps to $s$; every other jump from a vertex of
+  level $\mathrm{top}$ goes to a firm vertex of level $\mathrm{top}$,
+  which is not a root of ${?\Gamma}$ and
+  moves into $s$ with its source. At level $\mathrm{top}$ the conclusion has
+  $s$ and the roots of ${?\Gamma}$; each root with copies has the one
+  premise $s$, and each other root jumps to $s$, so each switching graph is
+  a tree. $G_s$ is the level graph at $\mathrm{top}$ of the premise, with
+  each root $v$ of ${?\Gamma}$ that has copies renamed $v_s$, which has the
+  same premises, and without the erasing roots of ${?\Gamma}$, each of which
+  had one edge, its jump (G2). The other level graphs do not change.
+\end{itemize}
+For a sequent $\vdash \Gamma^*, C$, the premise of a bottom rule or of a
+weakening has one output, by Step~1, whose root is firm; let the jump go
+there. As the box $s$ is labelled by an output, all the jumps are outputs.
+This proves the first sentences of Theorem~\ref{thm:jumps}(1) and~(2) from
+left to right, and the last claim of~(2). \qed
+
+\paragraph{Proof of Theorem~\ref{thm:jumps}, Step~4: a correct structure is the structure of a proof.}
+By induction on the number of boxes. Let a structure of $\vdash \Theta$ be
+correct, with the jumps $\mathrm{jump}$.
+
+\emph{The boxes of level $\mathrm{top}$.} Let $s$ be such a box, with its
+child labelled $G$, and let $v_1, \dots, v_k$, labelled ${?H_1}, \dots,
+{?H_k}$, be the $?$-vertices of level $\mathrm{top}$ with a copy that $s$
+contains, that is, those with a door at $s$. (A box that is itself a copy
+of a $?$-vertex is a premise of it, but gives it a door only when it
+contains a copy of it.) The vertices that $s$ contains, with a
+new $?$-vertex $v_i'$ for each $i$, whose copies are those of $v_i$ in $s$,
+form a structure of $\vdash {?H_1}, \dots, {?H_k}, G$, with the pairs among
+them, the same levels, and $\mathrm{top}$ in the place of $s$. Its level
+graph at $\mathrm{top}$ is $G_s$ with $v_i'$ in the place of $(v_i)_s$, and
+its other level graphs are the $G_\ell$ for the levels $\ell$ that lie in
+$s$; so, with the jumps at these levels, one to $(v_i)_s$ going to $v_i'$,
+it is correct. It has fewer boxes; by induction it is the structure of a
+proof $\pi_s$, and the promotion of $\pi_s$ proves $\vdash {?H_1}, \dots,
+{?H_k}, {!G}$, with $s$ as its box.
+
+\emph{The level $\mathrm{top}$.} For each box $s$ of level $\mathrm{top}$,
+with $v_1, \dots, v_k$ as above, take new atoms $\delta_{s,1}, \dots,
+\delta_{s,k}$ and let $F_s := (\cdots(\delta_{s,1} \tp \delta_{s,2}) \tp
+\cdots) \tp \delta_{s,k}$, or $F_s := \unitp$ if $k = 0$. Give each vertex
+$y$ of level $\mathrm{top}$ a formula $y^\flat$: a leaf and a unit keep
+their labels; $y^\flat := y_1^\flat \tp y_2^\flat$, or $y_1^\flat \tm
+y_2^\flat$, when $y$ is labelled by a tensor, or a par, with the children
+$y_1$ and $y_2$; $s^\flat := F_s$ for a box $s$; and, for a $?$-vertex
+$v$, $v^\flat$ is the par, in any order and bracketing, of the $u^\flat$
+for the copies $u$ of $v$ of level $\mathrm{top}$ and of the
+$\delta_{s,i}^*$ with $v = v_i$, or this formula if there is only one, or
+$\unitm$ if there is none, that is, if $v$ is erasing. Let $\vdash
+\Theta^\flat$ have the formulas $r^\flat$ of the roots $r$, let $L^\flat$
+consist of the pairs of level $\mathrm{top}$ and the pairs of each
+$\delta_{s,i}$ with $\delta_{s,i}^*$, and let each erasing vertex $x$ of
+level $\mathrm{top}$, now an occurrence of $\unitm$, jump to the root of
+$\mathrm{jump}(x)^\flat$.
+This root is not $x$: otherwise $\mathrm{jump}(x)$ is a $?$-vertex, and
+from it the only premise of each $?$-vertex leads down to $x$; these
+premise edges, which every switching keeps, and the jump of $x$ make a
+cycle in every switching graph of $G_{\mathrm{top}}$.
+
+In a switching graph of $\Theta^\flat$, contract the edges of the tensors of
+each $F_s$ and of the pairs of the $\delta_{s,i}$, which merges them into
+one vertex, $s$; in the pars of each $v^\flat$, contract the edges kept from
+its root down to the formula they reach, and remove the other pars of
+$v^\flat$, each of which is joined only by the edge it keeps and the edges
+of pars of $v^\flat$ that keep it, as no jump goes to them, one by one,
+each when no par left keeps it. In $G_\mathrm{top}$,
+contract the edge from each $?$-vertex with premises to the premise it
+keeps.
+The two graphs are then equal, with $v$ keeping the premise reached, and
+every switching of $G_\mathrm{top}$ arises so. By (G1) and (G2), every
+switching graph of $L^\flat$ with these jumps is a tree, and by Step~2
+$L^\flat$ is the linking of a proof $\pi^\flat$ of $\vdash \Theta^\flat$.
+
+\emph{Gathering each $F_s$.} Let a tensor rule $t$ of $F_s$, one that
+introduces a subformula of $F_s$, have a premise $\vdash \Lambda$ concluded
+by a rule $r$ that is neither a tensor rule of $F_s$ nor an axiom on some
+$\delta_{s,i}$. The subformula of $F_s$ in $\Lambda$ is not introduced by
+$r$ and is not $\unitp$, so $r$ is a par rule, a bottom rule or a tensor
+rule, and that subformula lies in its context, in one premise $\vdash
+\Lambda'$ of $r$. Apply $t$ first, to $\vdash \Lambda'$ and the other
+premise of $t$, and then $r$. The conclusion and the linking do not change,
+and the sum, over the tensor rules of $F_s$, of the number of rules above
+each that are neither tensor rules of $F_s$ nor axioms on the
+$\delta_{s,i}$ goes down: for $t$ it loses $r$, and for the other tensor
+rules of $F_s$ it does not change. When no
+such move is left, the tensor rules of $F_s$ and the axioms on the
+$\delta_{s,i}$ form a proof of $\vdash \delta_{s,1}^*, \dots,
+\delta_{s,k}^*, F_s$ within the proof; the moves for another box leave it
+whole, as its last sequent contains no subformula of another $F_{s'}$. If
+$k = 0$, $F_s = \unitp$ is introduced by a one rule.
+
+\emph{Putting the boxes back.} Replace each of these proofs of $\vdash
+\delta_{s,1}^*, \dots, \delta_{s,k}^*, F_s$ by the promotion of $\pi_s$,
+and in every sequent below it replace each $\delta_{s,i}^*$ by ${?H_i}$ and
+$F_s$ by ${!G}$. Then give each copy $u$ of level $\mathrm{top}$ of a
+$?$-vertex, labelled $H$, a dereliction $\vdash \Lambda, H$ to $\vdash
+\Lambda, {?H}$ right after the rule that introduces it, adding these
+derelictions from the leaves of the copy trees up, so that the formula of
+a copy $u$ whose only premise is a copy $p$ of $u$ is introduced by the
+dereliction of $p$; read every formula
+of the par tree of each $v^\flat$, for $v$ labelled ${?H}$, as ${?H}$, so
+that each of its par rules joins two formulas ${?H}$ and becomes a
+contraction; and the
+bottom rule that introduces $v^\flat = \unitm$, for an erasing $v$, becomes
+a weakening. Every rule stays a rule, and the result is a proof of $\vdash
+\Theta$. Its structure is the given one: at level $\mathrm{top}$ it has the
+vertices and pairs of level $\mathrm{top}$; inside each box $s$ of level
+$\mathrm{top}$ it has the structure of $\pi_s$; and, through the
+contractions, the copies of each $v_i$ in $s$ are copies of $v_i$. This
+proves Theorem~\ref{thm:jumps}(2) from right to left. \qed
+
+\paragraph{Proof of Theorem~\ref{thm:jumps}, Step~5: part~(3).}
+Let no vertex jump to a $?$-vertex or a door, so that each
+$\mathrm{jump}(x)$ is a vertex of the level of $x$. In a proof with the
+given structure, $\mathrm{jump}(x)$ then has the level $\mathrm{top}$ in
+the premise of the rule that introduces $x$ as soon as it is a vertex of
+that premise: a promotion that had put it in a box would have left $x$
+outside that box, and so at another level.
+
+Suppose that every switching graph is a tree. Step~4 builds a proof by
+induction on the number of boxes, and inside each box $s$ it uses $\pi_s$,
+built from the structure that $s$ contains, whose jumps go to no
+$?$-vertex and no door either. Each erasing vertex $x$ of level
+$\mathrm{top}$ is an occurrence of $\unitm$ in $\Theta^\flat$, introduced
+in $\pi^\flat$ by one bottom rule, which becomes a bottom rule or a
+weakening; no contraction merges $x$ with another vertex, as the
+contractions come from the par trees of the $v^\flat$. By the end of
+Step~2, the premise of that rule has $\mathrm{jump}(x)^\flat$ as a whole
+formula. Gathering moves a bottom rule only below a tensor rule, which
+keeps every vertex of its premise in the new premise, and putting the boxes
+back turns each $y^\flat$ into the formula of $y$, and $F_s$ into the box
+$s$; so the premise of the rule that introduces $x$ has the vertex
+$\mathrm{jump}(x)$, which is not a $?$-vertex, and the same holds inside
+each box by induction.
+
+Conversely, given a proof as in~(3), run Step~3 with these jumps for the
+erasing vertices of the structure, and with any choice, as in Step~3, for
+the $?$-vertices that a weakening introduces and a contraction later
+merges with another. The induction goes through, as Step~3 used only that
+each jump goes, when its source is introduced, to a vertex of level
+$\mathrm{top}$ of the premise that is neither a $?$-vertex nor a door, and
+that a promotion never leaves the source of a jump outside its box with the
+jump inside: if $x$ were a root of the context of a promotion, the first
+such promotion would put $\mathrm{jump}(x)$, which is not a $?$-vertex, in
+its box, and leave $x$ outside. \qed
+
+\paragraph{Proof of Corollary~\ref{cor:erased-results}.}
+An output labelled $H \tm H'$ is $A^* \tm B$ for an output $A \multimap B$,
+and has the output $B$ as a child; so a par all of whose arguments below
+it are erasing is an input, and so are the erasing vertices, which are
+labelled $\unitm$ or ${?H}$; the doors have no label, so no door is an
+output. Fix a level $\ell$. Two steps change the
+structure and the jumps.
+\begin{enumerate}
+\item[(a)] Let $X$ be an erased part whose highest vertex is a root, and
+  let no jump go to a vertex of $X$. In every switching graph, the
+  vertices of $X$ form trees, each with one erasing vertex, as each par
+  keeps one edge to a child, and each joined to the other vertices by one
+  edge, the jump of that erasing vertex. So deleting $X$ changes no answer
+  (G2), whatever the jumps of its erasing vertices.
+\item[(b)] Let an erasing vertex $x$, to which no jump goes, be a child of
+  a par $p$; let $c$ be the other child, and let $x$ jump to $c$ instead. In a switching in which $p$
+  keeps $c$, the vertex $x$ has one edge, its jump, before and after the
+  change (G2). In a switching $\sigma$ in which $p$ keeps $x$, the
+  switching graph after the change is that of the switching $\sigma'$ in
+  which $p$ keeps $c$, before the change, without $x$, which had one edge
+  there, and with the edge from $p$ to $c$ replaced by the path through
+  $x$ (G1, G2). So if every switching graph was a tree, every one still is.
+  Now delete $x$ and contract the edge from $p$ to $c$, which every
+  switching then keeps, so that $c$ takes the place of $p$ and the jumps
+  to $p$: every switching graph is a tree before exactly when every one is
+  after (G1, G2). If $p$ is an output, then $x$, an input, is not its
+  output child, which is $c$.
+\end{enumerate}
+If the structure is correct, it has jumps to outputs, by
+Theorem~\ref{thm:jumps}(2). Apply (a) to each erased part whose highest
+vertex is a root, and then (b) while some erasing vertex is a child of a
+par: after each step the jumps are at outputs (within a step (b), $x$ may
+jump to an erasing child $c$, but $x$ is deleted in that step), so none
+goes to an erasing vertex or to a vertex of an erased part. At the end,
+each other erased part is one erasing vertex in the
+place of its highest vertex, with a jump to an output of level $\ell$, and
+the graphs are those of the corollary, with each par left with one child
+contracted into it, which changes no answer (G1). So jumps as in the
+corollary exist.
+
+Conversely, given jumps as in the corollary, fix a run of these steps,
+which depends only on the structure, and let the new vertex of each erased
+part whose highest vertex is not a root be the vertex that the run leaves
+of it. Contract each par left with
+one child into it (G1); undo the steps (b) in the reverse order, putting
+each $x$ back with a jump to its $c$, while every other jump stays where it
+is; then no jump goes to the $x$ being put back, as the jumps of the
+vertices already back go to vertices present after its step. Last, put
+back the erased parts of~(a), with all their erasing vertices jumping to
+the root of
+$C$. By the equivalences of (a) and (b), every switching graph is then a
+tree, and the structure is correct. \qed
+
 \subsubsection{The claims of Section~\ref{sec:linkings}}\label{proofs:app-linkings}
 
 \paragraph{Proof of Theorem~\ref{thm:later}(1): the claims.}
@@ -3155,21 +3465,22 @@ is a forest, each of its components has a block with a leaf of $C$, and
 the sets of leaves of $C$ in the blocks of the components form a net
 partition $\rho$ of $C$.
 
-For the proof, a \emph{structure} is a formula $C$, pairs $(D_k, D_k^*)$ of
-formulas for $k = 1, \dots, m$, and a partition $\theta$ of all their
-leaves. A switching $S$ keeps one premise of each par in these formulas;
+For the proof, a \emph{partition with cuts} is a formula $C$, pairs
+$(D_k, D_k^*)$ of formulas for $k = 1, \dots, m$, and a partition $\theta$
+of all their leaves. A switching $S$ keeps one premise of each par in these formulas;
 its blocks are the sets of leaves of the components of their syntax trees
 with the other premises removed and the roots of $D_k$ and $D_k^*$ joined
 for each $k$; and $\Gamma(S)$ is the graph with a vertex for each block of
 $S$ and of $\theta$ and an edge for each leaf, which joins the two blocks
-that contain it. The structure is \emph{correct} when $\Gamma(S)$ is a tree
-for every $S$; for $m = 0$, when $\theta$ is a net partition of $C$. The
-structure $C$, $(A, A^*)$, $\pi \cup \sigma$ is correct: $\Gamma(S)$ is
+that contain it. The partition with cuts is \emph{correct} when
+$\Gamma(S)$ is a tree for every $S$; for $m = 0$, when $\theta$ is a net
+partition of $C$. The partition with cuts $C$, $(A, A^*)$,
+$\pi \cup \sigma$ is correct: $\Gamma(S)$ is
 $B(S', \pi)$ and $B(S'', \sigma)$ glued at the root blocks of $A$ and
 $A^*$, where $S''$ is the switching of $A^*$ that $S$ induces and $S'$ is
 a switching of $A \tm C$ that agrees with $S$ on $A$ and $C$, as the par
 at the root of $A \tm C$ merges no blocks, whichever premise it keeps. Two
-steps keep a structure correct.
+steps keep a partition with cuts correct.
 \begin{itemize}
 \item \emph{Atomic.} Let $D_k$ be a leaf $i$, so that $D_k^*$ is a leaf
   $i^*$. The block $\{i, i^*\}$ of a switching has the two edges $i$ and
@@ -3183,8 +3494,8 @@ steps keep a structure correct.
 \item \emph{Compound.} Let $D_k = D' \tp D''$, so that $D_k^* = D'^* \tm
   D''^*$; the case with $D_k$ and $D_k^*$ exchanged is the same. Replace
   the pair by $(D', D'^*)$ and $(D'', D''^*)$. A switching $S$ of the new
-  structure extends to two switchings of the old one, $S_1$ and $S_2$,
-  which keep $D'^*$ and $D''^*$ at the par. Let $\Delta$ be the graph
+  partition with cuts extends to two switchings of the old one, $S_1$ and
+  $S_2$, which keep $D'^*$ and $D''^*$ at the par. Let $\Delta$ be the graph
   defined as $\Gamma(S)$ but with the roots of $D'$, $D''$, $D'^*$ and
   $D''^*$ joined to nothing, so that their root blocks $b'$, $b''$, $b'^*$
   and $b''^*$ are four vertices. The graphs of $S_1$, $S_2$ and $S$ arise
@@ -3200,8 +3511,8 @@ steps keep a structure correct.
 The compound steps lower the number of connectives in the pairs, and the
 atomic steps the number of pairs; as $A$ and $A^*$ have the same shape, the
 atomic steps are those of the pairs $(i, i^*)$ for the leaves $i$ of $A$.
-So the steps lead to a correct structure $C$, $\theta$ without pairs. The
-compound steps keep the partition, and the atomic step of $(i, i^*)$ merges
+So the steps lead to a correct partition with cuts $C$, $\theta$ without
+pairs. The compound steps keep the partition, and the atomic step of $(i, i^*)$ merges
 the blocks with $i$ and $i^*$, which differ; so the edges of $H$, taken in
 the order of these steps, never join two vertices already joined, and $H$
 is a forest. The blocks of $\theta$ are the sets of leaves of $C$ in the
