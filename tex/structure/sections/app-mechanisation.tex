@@ -7,7 +7,10 @@ Which results of this paper has a machine checked? A Lean~4 library
 and~\ref{thm:weights}, and at commit \texttt{0f77330f} for
 Theorem~\ref{thm:one-configuration} and Lemma~\ref{staging:lem:maps}, and at
 commit \texttt{c5167492} for Lemma~\ref{lem:selection-monoid}, and at commit \texttt{4310187b} for
-Lemma~\ref{staging:lem:products}, formalises the calculus of
+Lemma~\ref{staging:lem:products}, and at commit \texttt{5a3218c1} for
+Theorem~\ref{thm:families} and Lemma~\ref{staging:lem:maps} on families and
+executions, and at commit \texttt{29fe0bae} for the rest of
+Lemma~\ref{staging:lem:maps}, formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
 the others are proved by hand. Its core depends on Lean alone, and a second
@@ -18,7 +21,8 @@ presented requirements at commit \texttt{8438f77d} and any requirement from
 commit \texttt{ade8d9eb} on, and without weights or degrees; the second
 package adds the groups of the classes of one execution, weights and
 degrees, and the contraction systems of Section~\ref{staging:sec:systems},
-with the products of finite families, selections and marked matchings.
+with the products of finite families, selections, marked matchings,
+families and executions.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -74,6 +78,24 @@ Theorem~\ref{thm:one-configuration}; Lemma~\ref{lem:selection-monoid}(1);
   of groupoids a functor bijective on objects, full and faithful, selections
   that give marks to every pair of types, and the equations of (3)
   heterogeneous \\
+Theorem~\ref{thm:families}; Lemma~\ref{staging:lem:maps}(1) and part
+  of~(2), for $\Fam$ and $\Int_\sel$ & package &
+  the theorem as stated, for every contraction system with \textup{(C2)},
+  \textup{(C3)} and \textup{(C4)} and every groupoid over $\Rk$; the
+  groupoids $\Fam(X)$ and $\Int_\sel(X)$ over $\Rk$, and the maps that a map
+  over $\Rk$ induces on them, which keep weights and degrees when the map
+  does; with the positions outside a matching a subtype, selections that
+  give marks to every pair of types, an equivalence of groupoids a functor
+  that is full, faithful and essentially surjective, the isomorphism of Cut
+  after the union with the identity towards the identity, Cut indexed by the
+  numbers of the components, and connectedness including nonemptiness \\
+Lemma~\ref{staging:lem:maps}(2), the rest, and~(3) & package &
+  as stated, for every contraction system with \textup{(C2)}: the induced
+  maps keep identities and composites, an isomorphism over $\Rk$ between two
+  maps induces one between the induced maps, and equivalences over $\Rk$ go
+  to equivalences over $\Rk$; with two maps over $\Rk$ equal when their
+  functors are and their bijections agree, and an equivalence of groupoids a
+  functor that is full, faithful and essentially surjective \\
 Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
   equivalence of groupoids from $\Int_B(X_A + W)$ onto
