@@ -5,8 +5,8 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Multiplicities
 
 Paper I (Structure) at main 0e8f3800, Section 4: Proposition 4.27 (Coherence, `prop:coherence`,
 STR-069), its isomorphisms over `R_k`, for every contraction system that satisfies (C1)-(C4) and
-every groupoid `X` over `R_k`, and Theorem 4.34(3) for multiplicities up to isomorphism over `R_k`
-(`thm:multiplicities`, STR-076).
+every groupoid `X` over `R_k`, and Theorem 4.34(3) (`thm:multiplicities`, STR-076) in part, for
+multiplicities: that the composites of the equivalences of (1) and (2) are isomorphic over `R_k`.
 
 * **The pairs of an expansion** (Definition 4.17(1)): a pair of `Expand(Γ)` is a pair of an
   instance `Γ_j` at its block, or a pair of `Γ` at the positions `((j, v), r)` of its residual
@@ -35,9 +35,9 @@ every groupoid `X` over `R_k`, and Theorem 4.34(3) for multiplicities up to isom
 * **Through equations of selections**: the composites are isomorphic over `R_k` also for
   expansions read into any selections equal to the products (`expandTo_assoc`,
   `expandTo_unitLeft`, `expandTo_unitRight`), as relabellings compose (`intRelabel_comp`,
-  `expandTo_comp_intRelabel`); for the selections `(m, R)` of multiplicities this is
-  Theorem 4.34(3) up to isomorphism over `R_k` (`expandMult_assoc`, `expandMult_unitLeft`,
-  `expandMult_unitRight`, `expandMult_coherence`).
+  `expandTo_comp_intRelabel`); for the selections `(m, R)` of multiplicities this gives
+  Theorem 4.34(3) in part: that the composites are isomorphic over `R_k` (`expandMult_assoc`,
+  `expandMult_unitLeft`, `expandMult_unitRight`, `expandMult_coherence`).
 
 Lean reads the text as for Theorems 4.18 and 4.34. The index set `{1}` of a lone instance is
 `PUnit`. The products of selections are associative and unital up to equality, not
@@ -680,8 +680,9 @@ variable (h1 : K.TypesKept) (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged)
 /-- **Paper I, Proposition 4.27 (Coherence)**, its isomorphisms: for selections `σ₁`, `σ₂`,
 `σ₃` and `σ`, the composites `Expand_{σ₁σ₂, σ₃} ∘ Int_{σ₃}(Expand_{σ₁, σ₂})` and
 `Expand_{σ₁, σ₂σ₃} ∘ Expand^{Int_{σ₁}(X)}_{σ₂, σ₃}` are isomorphic over `R_k`, and so are
-`Expand_{(0, ∅), σ} ∘ Int_σ(ι_X)` and `Expand_{σ, (0, ∅)} ∘ ι_{Int_σ(X)}` to the identity, by the
-renamings of instances `expandAssocIso`, `expandUnitLeftIso` and `expandUnitRightIso`. -/
+`Expand_{(0, ∅), σ} ∘ Int_σ(ι_X)` and `Expand_{σ, (0, ∅)} ∘ ι_{Int_σ(X)}` to the identity (the
+proof uses the renamings of instances `expandAssocIso`, `expandUnitLeftIso` and
+`expandUnitRightIso`; the statement does not name the isomorphisms). -/
 theorem expand_coherence (σ₁ σ₂ σ₃ σ : Selection ℕ Ty) :
     (expandAssocLeft h1 h2 h3 h4 (σ₁ := σ₁) (σ₂ := σ₂) (σ₃ := σ₃) (X := X)).IsoOver
         (expandAssocRight h1 h2 h3 h4) ∧
@@ -736,7 +737,8 @@ variable (R : Set Ty) (m m' m'' : Sym → ℕ)
 /-- **Paper I, Theorem 4.34(3)**, associativity: for multiplicities `m`, `m'` and `m''`, the
 composites `Expand_{m + m', m''} ∘ Int_{(m'', R)}(Expand_{m, m'})` and
 `Expand_{m, m' + m''} ∘ Expand^{Int_{(m, R)}(X)}_{m', m''}`, the second read into
-`Int_{((m + m') + m'', R)}(X)`, are isomorphic over `R_k`, by `expandAssocIso`. -/
+`Int_{((m + m') + m'', R)}(X)`, are isomorphic over `R_k` (the proof uses `expandAssocIso`; the
+statement does not name the isomorphism). -/
 theorem expandMult_assoc :
     ((intMap (expandMult h1 h2 h3 h4 R m m' (X := X)) h2 (K.multiplicitySelection R m'')).comp
         (expandMult h1 h2 h3 h4 R (m + m') m'')).IsoOver
@@ -747,7 +749,8 @@ theorem expandMult_assoc :
   exact expandTo_assoc h1 h2 h3 h4 _ _ _ _
 
 /-- **Paper I, Theorem 4.34(3)**, the left unit: `Expand_{0, m} ∘ Int_{(m, R)}(ι_X)`, read into
-`Int_{(m, R)}(X)`, is isomorphic over `R_k` to the identity, by `expandUnitLeftIso`. -/
+`Int_{(m, R)}(X)`, is isomorphic over `R_k` to the identity (the proof uses
+`expandUnitLeftIso`; the statement does not name the isomorphism). -/
 theorem expandMult_unitLeft :
     ((intMap (loneMult h2 h4 R (X := X)) h2 (K.multiplicitySelection R m)).comp
       ((expandMult h1 h2 h3 h4 R 0 m).comp
@@ -757,7 +760,8 @@ theorem expandMult_unitLeft :
   exact expandTo_unitLeft h1 h2 h3 h4 _ _
 
 /-- **Paper I, Theorem 4.34(3)**, the right unit: `Expand_{m, 0} ∘ ι_{Int_{(m, R)}(X)}`, read into
-`Int_{(m, R)}(X)`, is isomorphic over `R_k` to the identity, by `expandUnitRightIso`. -/
+`Int_{(m, R)}(X)`, is isomorphic over `R_k` to the identity (the proof uses
+`expandUnitRightIso`; the statement does not name the isomorphism). -/
 theorem expandMult_unitRight :
     ((loneMult h2 h4 R (X := int h2 (K.multiplicitySelection R m) X)).comp
       ((expandMult h1 h2 h3 h4 R m 0).comp
@@ -766,9 +770,8 @@ theorem expandMult_unitRight :
   rw [expandMult, expandTo_comp_intRelabel]
   exact expandTo_unitRight h1 h2 h3 h4 _ _
 
-/-- **Paper I, Theorem 4.34(3)**, up to isomorphism over `R_k`: the composites of the equivalences
-of (1) and (2) are isomorphic over `R_k` (`expandMult_assoc`, `expandMult_unitLeft` and
-`expandMult_unitRight`). -/
+/-- **Paper I, Theorem 4.34(3)**, in part: the composites of the equivalences of (1) and (2) are
+isomorphic over `R_k` (`expandMult_assoc`, `expandMult_unitLeft` and `expandMult_unitRight`). -/
 theorem expandMult_coherence :
     ((intMap (expandMult h1 h2 h3 h4 R m m' (X := X)) h2 (K.multiplicitySelection R m'')).comp
         (expandMult h1 h2 h3 h4 R (m + m') m'')).IsoOver
