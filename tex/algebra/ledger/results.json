@@ -2813,20 +2813,95 @@
    "end_line": 570,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
-   "status_class": "partly Lean",
-   "status": "partly Lean: the formal multiplicity/factorial power-series identity underlying (1), Contraction.seriesExp_classSeries; the identification of family groupoid classes and their automorphisms, finiteness of the groupoids, and (2)--(5) are by hand.",
+   "status_class": "Lean",
+   "status": "Lean: for a linear contraction system that satisfies (C2) and (U), a contraction system of Paper I, with infinitely many positions, a selection sigma with marks in N, read in the field for E_sigma, and groupoids over R_k with finite hom-sets: the groupoids Fam(X), E_sigma(Y) and Int_sigma(X) over R_k, Contraction.LinearContractionSystem.GroupoidOver.familyGroupoid, Contraction.LinearContractionSystem.GroupoidOver.matchingGroupoid and Contraction.LinearContractionSystem.GroupoidOver.executionGroupoid, with finite hom-sets, Contraction.LinearContractionSystem.GroupoidOver.finite_hom_familyGroupoid, Contraction.LinearContractionSystem.GroupoidOver.finite_hom_matchings and Contraction.LinearContractionSystem.GroupoidOver.finite_hom_execution; (1), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.familyGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_familyGroupoid; (2), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.matchingGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_matchingGroupoid; (3), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.executionGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid; (5), over a characteristic-zero field, with the sum the series of Int_{bar sigma}(X) with the weights (prod_{lambda in N_Gamma} m(lambda)) w(Gamma), Contraction.Selection.truncMarks, Contraction.LinearContractionSystem.GroupoidOver.markedExecution and Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid_eq_markedExecution; at main b69897ed; and (4), with no finiteness asked, Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence, at main 67ceca11",
    "lean": [
     {
-     "name": "Contraction.seriesExp_classSeries",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/ClassSeries.lean",
-     "line": 168
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.familyGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 749
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.matchingGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 459
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.executionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 949
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.finite_hom_familyGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 769
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.finite_hom_matchings",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 362
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.finite_hom_execution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 959
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.familyGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 807
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.series_familyGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 813
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.matchingGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 471
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.series_matchingGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 688
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.executionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 965
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 1193
+    },
+    {
+     "name": "Contraction.Selection.truncMarks",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 102
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.markedExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 1053
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid_eq_markedExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 1217
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean",
+     "line": 254
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 593,
-     "end_line": 606
+     "line": 618,
+     "end_line": 631
     },
     {
      "file": "sections/app-proofs-execution.tex",
@@ -2877,8 +2952,8 @@
    "title": "Correspondence",
    "label": "thm:correspondence",
    "file": "sections/s4-execution.tex",
-   "line": 632,
-   "end_line": 651,
+   "line": 657,
+   "end_line": 676,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -2953,8 +3028,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 686,
-     "end_line": 697
+     "line": 711,
+     "end_line": 722
     }
    ],
    "cites": [
@@ -2989,8 +3064,8 @@
    "title": "Presentation invariance",
    "label": "cor:presentation",
    "file": "sections/s4-execution.tex",
-   "line": 707,
-   "end_line": 715,
+   "line": 732,
+   "end_line": 740,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -3020,8 +3095,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 733,
-     "end_line": 737
+     "line": 758,
+     "end_line": 762
     }
    ],
    "cites": [
@@ -3045,8 +3120,8 @@
    "title": "Kernels count",
    "label": "rem:kernels",
    "file": "sections/s4-execution.tex",
-   "line": 747,
-   "end_line": 757,
+   "line": 772,
+   "end_line": 782,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3071,8 +3146,8 @@
    "title": "Flattening",
    "label": "rem:flattening",
    "file": "sections/s4-execution.tex",
-   "line": 759,
-   "end_line": 769,
+   "line": 784,
+   "end_line": 794,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3095,8 +3170,8 @@
    "title": "Infinitely many clauses of one degree",
    "label": "rem:infinite",
    "file": "sections/s4-execution.tex",
-   "line": 771,
-   "end_line": 780,
+   "line": 796,
+   "end_line": 805,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3123,8 +3198,8 @@
    "title": "Absolute class sums and numbers",
    "label": "def:numbers",
    "file": "sections/s4-execution.tex",
-   "line": 786,
-   "end_line": 805,
+   "line": 811,
+   "end_line": 830,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3149,8 +3224,8 @@
    "title": "Absolute convergence",
    "label": "thm:absolute",
    "file": "sections/s4-execution.tex",
-   "line": 826,
-   "end_line": 846,
+   "line": 851,
+   "end_line": 871,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -3159,8 +3234,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 849,
-     "end_line": 875
+     "line": 874,
+     "end_line": 900
     }
    ],
    "cites": [
@@ -3184,8 +3259,8 @@
    "title": "Merging clauses",
    "label": "prop:merging-numbers",
    "file": "sections/s4-execution.tex",
-   "line": 890,
-   "end_line": 906,
+   "line": 915,
+   "end_line": 931,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -3194,8 +3269,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 909,
-     "end_line": 940
+     "line": 934,
+     "end_line": 965
     }
    ],
    "cites": [
@@ -3219,8 +3294,8 @@
    "title": "Numbers depend on the grouping",
    "label": "ex:grouping",
    "file": "sections/s4-execution.tex",
-   "line": 945,
-   "end_line": 982,
+   "line": 970,
+   "end_line": 1007,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3250,8 +3325,8 @@
    "title": "Contraction flow",
    "label": "thm:flow",
    "file": "sections/s4-execution.tex",
-   "line": 1014,
-   "end_line": 1034,
+   "line": 1039,
+   "end_line": 1059,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -3328,8 +3403,8 @@
    "title": "One pair at a time",
    "label": "cor:recursion",
    "file": "sections/s4-execution.tex",
-   "line": 1093,
-   "end_line": 1102,
+   "line": 1118,
+   "end_line": 1127,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -3379,8 +3454,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1113,
-     "end_line": 1119
+     "line": 1138,
+     "end_line": 1144
     }
    ],
    "cites": [
@@ -3401,8 +3476,8 @@
    "title": "One required position at a time",
    "label": "prop:required-position",
    "file": "sections/s4-execution.tex",
-   "line": 1147,
-   "end_line": 1176,
+   "line": 1172,
+   "end_line": 1201,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -3411,8 +3486,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1179,
-     "end_line": 1201
+     "line": 1204,
+     "end_line": 1226
     }
    ],
    "cites": [
@@ -3437,8 +3512,8 @@
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 1219,
-   "end_line": 1245,
+   "line": 1244,
+   "end_line": 1270,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -3463,8 +3538,8 @@
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 1252,
-   "end_line": 1265,
+   "line": 1277,
+   "end_line": 1290,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -3473,8 +3548,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1269,
-     "end_line": 1283
+     "line": 1294,
+     "end_line": 1308
     }
    ],
    "cites": [

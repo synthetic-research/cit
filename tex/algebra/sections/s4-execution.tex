@@ -568,9 +568,34 @@ groupoid over $\Rk$ with degrees at least $1$, finite in each degree.
   matching of $\Gamma$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: the formal multiplicity/factorial power-series identity underlying (1),
-% Contraction.seriesExp_classSeries; the identification of family groupoid classes
-% and their automorphisms, finiteness of the groupoids, and (2)--(5) are by hand.
+% status: Lean: for a linear contraction system that satisfies (C2) and (U),
+% a contraction system of Paper I, with infinitely many positions, a selection
+% sigma with marks in N, read in the field for E_sigma, and groupoids over R_k
+% with finite hom-sets: the groupoids Fam(X), E_sigma(Y) and Int_sigma(X) over
+% R_k, Contraction.LinearContractionSystem.GroupoidOver.familyGroupoid,
+% Contraction.LinearContractionSystem.GroupoidOver.matchingGroupoid and
+% Contraction.LinearContractionSystem.GroupoidOver.executionGroupoid, with
+% finite hom-sets,
+% Contraction.LinearContractionSystem.GroupoidOver.finite_hom_familyGroupoid,
+% Contraction.LinearContractionSystem.GroupoidOver.finite_hom_matchings and
+% Contraction.LinearContractionSystem.GroupoidOver.finite_hom_execution; (1),
+% Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.familyGroupoid
+% and, over a characteristic-zero field,
+% Contraction.LinearContractionSystem.GroupoidOver.series_familyGroupoid; (2),
+% Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.matchingGroupoid
+% and, over a characteristic-zero field,
+% Contraction.LinearContractionSystem.GroupoidOver.series_matchingGroupoid; (3),
+% Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.executionGroupoid
+% and, over a characteristic-zero field,
+% Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid;
+% (5), over a characteristic-zero field, with the sum the series of
+% Int_{bar sigma}(X) with the weights (prod_{lambda in N_Gamma} m(lambda))
+% w(Gamma), Contraction.Selection.truncMarks,
+% Contraction.LinearContractionSystem.GroupoidOver.markedExecution and
+% Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid_eq_markedExecution;
+% at main b69897ed; and (4), with no finiteness asked,
+% Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence,
+% at main 67ceca11
 
 Items (1) and (4) use no axiom of contraction; (C2), which makes the
 residual a functor and $\E_\sel$ well defined on classes, serves (2), (3)
