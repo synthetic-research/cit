@@ -15457,8 +15457,8 @@
    "title": "A structure fixes the series",
    "label": "cfg:lem-structure-series",
    "file": "sections/s8-configurations.tex",
-   "line": 2861,
-   "end_line": 2864,
+   "line": 2864,
+   "end_line": 2867,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15498,8 +15498,8 @@
    "title": "The series of a proof fixes its relation",
    "label": "cfg:lem-series-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 2930,
-   "end_line": 2945,
+   "line": 2933,
+   "end_line": 2948,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15538,8 +15538,8 @@
    "title": "Proofs with cuts",
    "label": "cfg:rem-equal-series-cuts",
    "file": "sections/s8-configurations.tex",
-   "line": 2974,
-   "end_line": 2988,
+   "line": 2977,
+   "end_line": 2991,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15565,8 +15565,8 @@
    "title": "Finite sets",
    "label": "cfg:rem-finite-sets",
    "file": "sections/s8-configurations.tex",
-   "line": 2991,
-   "end_line": 3013,
+   "line": 2994,
+   "end_line": 3016,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15591,8 +15591,8 @@
    "title": "Two elements do not separate",
    "label": "cfg:prop-two-elements",
    "file": "sections/s8-configurations.tex",
-   "line": 3016,
-   "end_line": 3032,
+   "line": 3019,
+   "end_line": 3035,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15625,8 +15625,8 @@
    "title": "Configurations are relational points",
    "label": "cfg:lem-relational-points",
    "file": "sections/s8-configurations.tex",
-   "line": 3065,
-   "end_line": 3074,
+   "line": 3068,
+   "end_line": 3077,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15636,7 +15636,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 4880,
-     "end_line": 4994
+     "end_line": 4997
     }
    ],
    "cites": [
@@ -15653,7 +15653,7 @@
     "cfg:rem-one-configuration"
    ],
    "fingerprint": "5edf8147b72be758",
-   "proof_fingerprint": "68c39a8a8534275f",
+   "proof_fingerprint": "43d52de629ebb452",
    "statement": "Let $\\Gamma$ be a list of formulas and $C$ a formula of intuitionistic\nMELL with units, and $h \\colon \\lb \\Gamma \\rb \\to \\lb C \\rb$ a morphism\nof $\\Kar(\\Cfg)$. Every configuration of positive weight of $h$ has\ncomplete arguments on the symbols of exponentials, and the points of\nthese configurations form the set $\\mathrm{rel}(h)$. In particular, for\nevery proof $\\pi$ of $\\Gamma \\vdash C$, with or without cuts, the points\nof the configurations of positive weight of $\\lb \\pi \\rb$ form $\\lb \\pi\n\\rb_{\\mathbb N}$.",
    "checks": []
   },
@@ -15665,8 +15665,8 @@
    "title": "Two configurations identify a proof",
    "label": "cfg:cor-two-configurations",
    "file": "sections/s8-configurations.tex",
-   "line": 3084,
-   "end_line": 3091,
+   "line": 3087,
+   "end_line": 3094,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15675,8 +15675,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4997,
-     "end_line": 5033
+     "line": 5000,
+     "end_line": 5036
     }
    ],
    "cites": [
@@ -15702,8 +15702,8 @@
    "title": "One configuration does not suffice",
    "label": "cfg:rem-one-configuration",
    "file": "sections/s8-configurations.tex",
-   "line": 3115,
-   "end_line": 3141,
+   "line": 3118,
+   "end_line": 3144,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -15712,8 +15712,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5036,
-     "end_line": 5161
+     "line": 5039,
+     "end_line": 5164
     }
    ],
    "cites": [
