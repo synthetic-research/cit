@@ -6,7 +6,16 @@ import TranscendentalSyntaxMathlib.ContractionSystems.SeriesLaws
 
 Paper II (Algebra) at main 83b00627, Proposition 5.11, *Matching identity with multiplicities*
 (ALG-050), and Corollary 5.12, *Staging counts free links* (ALG-051), for a linear contraction
-system, on the class algebra `Λ(𝕂)` over a field of characteristic `0`.
+system, on the class algebra `Λ(𝕂)` over a field of characteristic `0`, with Corollary 5.8,
+*Execution is an action of multiplicities* (ALG-048), on `Λ(𝕂)`.
+
+* `MultiplicityOperators.conj`: operators of multiplicities carried along a linear equivalence,
+  whose expectations are the carried ones (`MultiplicityOperators.conj_expectation` and
+  `MultiplicityOperators.conj_multiplicityExpectation`).
+* `algebraOperators`: the operators of multiplicities of `Λ(𝕂)`, those of the classes of
+  configurations (`classOperators`) read on `Λ(𝕂)` through its coefficients (`ofCoeffEquiv`); their
+  expectations of multiplicities are the `E_{m,R}` of `Λ(𝕂)`
+  (`algebraOperators_multiplicityExpectation`).
 
 * `selectionAt` and `multiplicitySelection`: the selections `σ_R(τ, B)` and `σ_R(m, |m|)` of
   Definition 5.4(4) (ALG-045), with `E_{(τ,B),R} = E_{σ_R(τ,B)}`
@@ -24,11 +33,15 @@ system, on the class algebra `Λ(𝕂)` over a field of characteristic `0`.
   (`locExp_classWeighted_single` and `selectionExpectation_single`) with `val(C, M) = [C/M]` under
   (C4).
 * The executions `S_m := log E_{m,R}[e^S]` on the series of `Λ(𝕂)`
-  (`algebraMultiplicityExecution`), with `S_{1_B} = S_B`; under (C2), `E_σ` fixes `1`
-  (`algebraSelectionExpectation_apply_one`), so that, under (C1), (C2) and (C4), `S_0 = S` and
-  `(S_m)_{m'} = S_{m + m'}` (`algebraMultiplicityExecution_zero`,
-  `algebraMultiplicityExecution_comp`), and executing in stages on `A₁, …, Aₙ` is executing with
-  `m = 1_{A₁} + ⋯ + 1_{Aₙ}` (`foldl_algebraExecution`), Corollary 5.8(1) and (2) on `Λ(𝕂)`.
+  (`algebraMultiplicityExecution`), with `S_{1_B} = S_B`, are those of `algebraOperators`
+  (`algebraOperators_execution`). Under (C2), `E_σ` fixes `1`
+  (`algebraSelectionExpectation_apply_one`), so the laws of operators of multiplicities give
+  Corollary 5.8 on `Λ(𝕂)`, under (C1), (C2) and (C4): (1) `S_0 = S` and `(S_m)_{m'} = S_{m + m'}`
+  (`algebraMultiplicityExecution_zero`, `algebraMultiplicityExecution_comp`); (2) executing in
+  stages on `A₁, …, Aₙ` is executing with `m = 1_{A₁} + ⋯ + 1_{Aₙ}` (`foldl_algebraExecution`),
+  and staging commutes (`algebraExecution_comm`); and (3)
+  `(S_A)_B = log cp_{A ∪ B,R} e^{D_{A ∪ B} + D^free_{A ∩ B}} e^S`
+  (`algebraExecution_algebraExecution_eq`).
 * **Corollary 5.12**, for a groupoid `X` over `R_k`: the interactions of `σ_R(m, |m|)` are those on
   `|m|` complete for `R ∩ 𝕋_{|m|}` (`GroupoidOver.isInteraction_multiplicitySelection_iff`), with
   the weight `c_m(Γ) w(Γ)` (`GroupoidOver.connectedValued_multiplicitySelection_weight`), and
@@ -44,8 +57,7 @@ system, on the class algebra `Λ(𝕂)` over a field of characteristic `0`.
 The package declarations used are `Selection` and `IsFree`
 (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `locExp` and
 `locExp_apply_of_apply_eq_zero` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`);
-`seriesExp`, `seriesLog`, `constantCoeff_seriesExp`, `seriesExp_seriesLog` and
-`seriesLog_seriesExp` (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`); `IsoClasses`
+`seriesExp` and `seriesLog` (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`); `IsoClasses`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `ValuedGroupoid.algebraSeries`
 (`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`); `IndexedFamily` with `member`
 (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`); `IndexedFamily.MarkedPairs` with
@@ -56,13 +68,19 @@ The package declarations used are `Selection` and `IsFree`
 `locallyNilpotent_weighted`, `forced`, `free`, `forcedWeight`, `freeWeight` and `expectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `ClassAlgebra`,
 `toClassAlgebra`, `toClassAlgebra_single` and `classOf_one`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `classExpectation`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `MultiplicityOperators.indicator`,
-`support_indicator`, `support_add_nat`, `coefficientwise` and `constantCoeff_coefficientwise`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `Orbits`,
+`classOperators`, `classExpectation` and `classExpectation_eq`
+(`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `classMultiplicityExpectation`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `MultiplicityOperators`
+with `expectation`, `operator`, `multiplicityExpectation`, `execution`, `execution_zero`,
+`execution_execution`, `foldl_execution`, `execution_stages`, `execution_comm` and
+`execution_execution_indicator`, and `MultiplicityOperators.indicator`, `support_indicator`,
+`support_add_nat` and `coefficientwise`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
-`algebraExpectationAt`, `algebraMultiplicityExpectation`, `algebraMultiplicityExpectation_eq`,
-`algebraMultiplicityExpectation_indicator`, `coefficientwise_algebraMultiplicityExpectation_comp`
-and `coefficientwise_algebraMultiplicityExpectation_zero`
+`linearEquiv_conj_mul`, `commute_conj`, `LocallyNilpotent.conj` and `locExp_conj`
+(`TranscendentalSyntaxMathlib/ContractionSystems/FlowOperators.lean`); `algebraExpectationAt`,
+`toAlgebraEnd`, `algebraMultiplicityExpectation`, `algebraMultiplicityExpectation_eq` and
+`algebraMultiplicityExpectation_indicator`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`); `algebraExecution`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`); `classWeighted`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `projectTypes`,
@@ -88,6 +106,61 @@ namespace Contraction
 open Finset CategoryTheory PowerSeries MultiplicityOperators
 
 universe u v
+
+/-! ## Operators of multiplicities along a linear equivalence -/
+
+namespace MultiplicityOperators
+
+variable {k : Type*} [Field k] {V W : Type*} [AddCommGroup V] [Module k V] [AddCommGroup W]
+  [Module k W] {Sym M : Type*} [AddMonoid M]
+
+/-- Operators of multiplicities carried along a linear equivalence `e`: each operator `T` becomes
+`e T e⁻¹`. -/
+noncomputable def conj (O : MultiplicityOperators k V Sym M) (e : V ≃ₗ[k] W) :
+    MultiplicityOperators k W Sym M where
+  forced B := e.conj (O.forced B)
+  free := e.conj.toLinearMap.toAddMonoidHom.comp O.free
+  project B := e.conj (O.project B)
+  forced_union h := by rw [O.forced_union h, map_add]
+  forced_mul_project h := by rw [← linearEquiv_conj_mul, O.forced_mul_project h, map_zero]
+  project_mul_project B B' := by rw [← linearEquiv_conj_mul, O.project_mul_project]
+  project_empty := by
+    rw [O.project_empty]
+    exact e.conj_id
+  commute_forced B B' := commute_conj (O.commute_forced B B') e
+  commute_forced_free B τ := commute_conj (O.commute_forced_free B τ) e
+  commute_free τ τ' := commute_conj (O.commute_free τ τ') e
+  commute_project_forced h := commute_conj (O.commute_project_forced h) e
+  commute_project_free B τ := commute_conj (O.commute_project_free B τ) e
+  locallyNilpotent B τ := by
+    have h := (O.locallyNilpotent B τ).conj e
+    rwa [map_add] at h
+
+theorem conj_forced (O : MultiplicityOperators k V Sym M) (e : V ≃ₗ[k] W) (B : Set Sym) :
+    (O.conj e).forced B = e.conj (O.forced B) :=
+  rfl
+
+theorem conj_free (O : MultiplicityOperators k V Sym M) (e : V ≃ₗ[k] W) (τ : M) :
+    (O.conj e).free τ = e.conj (O.free τ) :=
+  rfl
+
+theorem conj_project (O : MultiplicityOperators k V Sym M) (e : V ≃ₗ[k] W) (B : Set Sym) :
+    (O.conj e).project B = e.conj (O.project B) :=
+  rfl
+
+/-- The expectations of the carried operators are the carried expectations. -/
+theorem conj_expectation (O : MultiplicityOperators k V Sym M) (e : V ≃ₗ[k] W) (τ : M)
+    (B : Set Sym) : (O.conj e).expectation τ B = e.conj (O.expectation τ B) := by
+  simp only [expectation, operator, conj_forced, conj_free, conj_project]
+  rw [linearEquiv_conj_mul, ← locExp_conj (O.locallyNilpotent B τ) e, map_add]
+
+/-- The expectations of multiplicities of the carried operators are the carried ones. -/
+theorem conj_multiplicityExpectation (O : MultiplicityOperators k V Sym (Sym → k))
+    (e : V ≃ₗ[k] W) (m : Sym → ℕ) :
+    (O.conj e).multiplicityExpectation m = e.conj (O.multiplicityExpectation m) :=
+  O.conj_expectation e _ _
+
+end MultiplicityOperators
 
 namespace LinearContractionSystem
 
@@ -243,6 +316,32 @@ theorem selectionExpectation_single_one (σ : Selection k Ty) :
     rw [K.positions_one] at hp
     exact absurd hp (Finset.notMem_empty p)
 
+/-- `Λ(𝕂)` as the formal combinations of the classes of configurations, through its
+coefficients. -/
+noncomputable def ofCoeffEquiv : (Orbits (Equiv.Perm Pos) Conf →₀ k) ≃ₗ[k] K.ClassAlgebra :=
+  (MonoidAlgebra.coeffLinearEquiv k).symm
+
+theorem toAlgebraEnd_eq_conj (T : Module.End k (Orbits (Equiv.Perm Pos) Conf →₀ k)) :
+    K.toAlgebraEnd T = K.ofCoeffEquiv.conj T :=
+  rfl
+
+/-- **The operators of multiplicities on `Λ(𝕂)`** (Definition 5.4, ALG-045): `D^forced_B`,
+`D^free_τ` and `cp_{B,R}` on the classes of configurations (`classOperators`), read on `Λ(𝕂)`
+through its coefficients, in a linear contraction system that satisfies (C1), (C2) and (C4). -/
+noncomputable def algebraOperators (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
+    (R : Set Ty) : MultiplicityOperators k K.ClassAlgebra Sym (Sym → k) :=
+  (K.classOperators h1 h2 h4 R).conj K.ofCoeffEquiv
+
+/-- The expectations of multiplicities of `algebraOperators` are the `E_{m,R}` of `Λ(𝕂)`. -/
+theorem algebraOperators_multiplicityExpectation (h1 : K.TypesKept) (h2 : K.Natural)
+    (h4 : K.Staged) (R : Set Ty) (m : Sym → ℕ) :
+    (K.algebraOperators h1 h2 h4 R).multiplicityExpectation m =
+      K.algebraMultiplicityExpectation R m := by
+  rw [algebraOperators, MultiplicityOperators.conj_multiplicityExpectation,
+    algebraMultiplicityExpectation, toAlgebraEnd_eq_conj, classMultiplicityExpectation,
+    K.classExpectation_eq h1 h2 h4]
+  rfl
+
 variable [Infinite Pos]
 
 /-- Under (C2), `E_σ` fixes `1` on `Λ(𝕂)`. -/
@@ -257,6 +356,13 @@ theorem algebraMultiplicityExpectation_apply_one (h2 : K.Natural) (R : Set Ty) (
     K.algebraMultiplicityExpectation R m 1 = 1 := by
   rw [algebraMultiplicityExpectation_eq_algebraSelectionExpectation,
     K.algebraSelectionExpectation_apply_one h2]
+
+/-- Under (C2), the expectations of multiplicities of `algebraOperators` fix `1`. -/
+theorem algebraOperators_multiplicityExpectation_apply_one (h1 : K.TypesKept) (h2 : K.Natural)
+    (h4 : K.Staged) (R : Set Ty) (m : Sym → ℕ) :
+    (K.algebraOperators h1 h2 h4 R).multiplicityExpectation m 1 = 1 := by
+  rw [algebraOperators_multiplicityExpectation]
+  exact K.algebraMultiplicityExpectation_apply_one h2 R m
 
 variable [CharZero k]
 
@@ -273,49 +379,94 @@ theorem algebraMultiplicityExecution_indicator (R : Set Ty) (B : Set Sym)
   rw [algebraMultiplicityExecution, algebraMultiplicityExpectation_indicator]
   rfl
 
-/-- **Corollary 5.8(1)** (ALG-048) on the series of `Λ(𝕂)`: `S_0 = S`. -/
+/-- The executions of `algebraOperators` are the executions `S_m` of `Λ(𝕂)`. -/
+theorem algebraOperators_execution (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
+    (R : Set Ty) (m : Sym → ℕ) (S : PowerSeries K.ClassAlgebra) :
+    (K.algebraOperators h1 h2 h4 R).execution m S = K.algebraMultiplicityExecution R m S := by
+  rw [MultiplicityOperators.execution, algebraOperators_multiplicityExpectation]
+  rfl
+
+/-- The executions of `algebraOperators` on a set of symbols are the executions `S_B`. -/
+theorem algebraOperators_execution_indicator (h1 : K.TypesKept) (h2 : K.Natural)
+    (h4 : K.Staged) (R : Set Ty) (B : Set Sym) (S : PowerSeries K.ClassAlgebra) :
+    (K.algebraOperators h1 h2 h4 R).execution (indicator B) S = K.algebraExecution R B S := by
+  rw [algebraOperators_execution, algebraMultiplicityExecution_indicator]
+
+/-- The executions in stages of `algebraOperators` are the executions in stages of `Λ(𝕂)`. -/
+theorem algebraOperators_foldl (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) (R : Set Ty)
+    (As : List (Set Sym)) (S : PowerSeries K.ClassAlgebra) :
+    As.foldl (fun T B => (K.algebraOperators h1 h2 h4 R).execution (indicator B) T) S =
+      As.foldl (fun T B => K.algebraExecution R B T) S := by
+  simp only [K.algebraOperators_execution_indicator h1 h2 h4]
+
+/-- **Corollary 5.8(1)** (ALG-048) on the series of `Λ(𝕂)`: `S_0 = S`, by
+`MultiplicityOperators.execution_zero` for `algebraOperators`. -/
 theorem algebraMultiplicityExecution_zero (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
     (R : Set Ty) {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) :
     K.algebraMultiplicityExecution R 0 S = S := by
-  rw [algebraMultiplicityExecution, K.coefficientwise_algebraMultiplicityExpectation_zero h1 h2 h4,
-    seriesLog_seriesExp hS]
+  rw [← K.algebraOperators_execution h1 h2 h4]
+  exact (K.algebraOperators h1 h2 h4 R).execution_zero hS
 
 /-- **Corollary 5.8(1)** (ALG-048) on the series of `Λ(𝕂)`: under (C1), (C2) and (C4),
-`(S_m)_{m'} = S_{m + m'}`. -/
+`(S_m)_{m'} = S_{m + m'}`, by `MultiplicityOperators.execution_execution` for
+`algebraOperators`. -/
 theorem algebraMultiplicityExecution_comp (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
     (R : Set Ty) (m m' : Sym → ℕ) {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) :
     K.algebraMultiplicityExecution R m' (K.algebraMultiplicityExecution R m S) =
       K.algebraMultiplicityExecution R (m + m') S := by
-  have h : constantCoeff (coefficientwise (K.algebraMultiplicityExpectation R m) (seriesExp S)) =
-      1 := by
-    rw [constantCoeff_coefficientwise, constantCoeff_seriesExp hS,
-      K.algebraMultiplicityExpectation_apply_one h2]
-  rw [algebraMultiplicityExecution, algebraMultiplicityExecution, seriesExp_seriesLog h,
-    K.coefficientwise_algebraMultiplicityExpectation_comp h1 h2 h4, algebraMultiplicityExecution]
+  rw [← K.algebraOperators_execution h1 h2 h4 R m, ← K.algebraOperators_execution h1 h2 h4 R m',
+    ← K.algebraOperators_execution h1 h2 h4 R (m + m')]
+  exact (K.algebraOperators h1 h2 h4 R).execution_execution
+    (K.algebraOperators_multiplicityExpectation_apply_one h1 h2 h4 R) m m' hS
 
 /-- Executing in stages on `A₁, …, Aₙ` after an execution with `m` is executing with
-`m + 1_{A₁} + ⋯ + 1_{Aₙ}`. -/
+`m + 1_{A₁} + ⋯ + 1_{Aₙ}`, by `MultiplicityOperators.foldl_execution` for `algebraOperators`. -/
 theorem foldl_algebraExecution_algebraMultiplicityExecution (h1 : K.TypesKept) (h2 : K.Natural)
     (h4 : K.Staged) (R : Set Ty) (As : List (Set Sym)) (m : Sym → ℕ)
     {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) :
     As.foldl (fun T B => K.algebraExecution R B T) (K.algebraMultiplicityExecution R m S) =
       K.algebraMultiplicityExecution R (m + (As.map indicator).sum) S := by
-  induction As generalizing m with
-  | nil => simp
-  | cons B As ih =>
-    rw [List.foldl_cons, ← algebraMultiplicityExecution_indicator,
-      K.algebraMultiplicityExecution_comp h1 h2 h4 R m _ hS, ih, List.map_cons, List.sum_cons,
-      add_assoc]
+  rw [← K.algebraOperators_foldl h1 h2 h4, ← K.algebraOperators_execution h1 h2 h4,
+    ← K.algebraOperators_execution h1 h2 h4]
+  exact (K.algebraOperators h1 h2 h4 R).foldl_execution
+    (K.algebraOperators_multiplicityExpectation_apply_one h1 h2 h4 R) As m hS
 
 /-- **Corollary 5.8(2)** (ALG-048) on the series of `Λ(𝕂)`: under (C1), (C2) and (C4), executing
 in stages on `A₁, …, Aₙ` is executing with the number of stages on each symbol,
-`m = 1_{A₁} + ⋯ + 1_{Aₙ}`. -/
+`m = 1_{A₁} + ⋯ + 1_{Aₙ}`, by `MultiplicityOperators.execution_stages` for `algebraOperators`. -/
 theorem foldl_algebraExecution (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) (R : Set Ty)
     (As : List (Set Sym)) {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) :
     As.foldl (fun T B => K.algebraExecution R B T) S =
       K.algebraMultiplicityExecution R (As.map indicator).sum S := by
-  have h := K.foldl_algebraExecution_algebraMultiplicityExecution h1 h2 h4 R As 0 hS
-  rwa [K.algebraMultiplicityExecution_zero h1 h2 h4 R hS, zero_add] at h
+  rw [← K.algebraOperators_foldl h1 h2 h4, ← K.algebraOperators_execution h1 h2 h4]
+  exact (K.algebraOperators h1 h2 h4 R).execution_stages
+    (K.algebraOperators_multiplicityExpectation_apply_one h1 h2 h4 R) As hS
+
+/-- **Corollary 5.8(2), in particular** (ALG-048) on the series of `Λ(𝕂)`: under (C1), (C2) and
+(C4), staging commutes, `(S_A)_B = (S_B)_A`, by `MultiplicityOperators.execution_comm` for
+`algebraOperators`. -/
+theorem algebraExecution_comm (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) (R : Set Ty)
+    (A B : Set Sym) {S : PowerSeries K.ClassAlgebra} (hS : constantCoeff S = 0) :
+    K.algebraExecution R B (K.algebraExecution R A S) =
+      K.algebraExecution R A (K.algebraExecution R B S) := by
+  simp only [← K.algebraOperators_execution_indicator h1 h2 h4]
+  exact (K.algebraOperators h1 h2 h4 R).execution_comm
+    (K.algebraOperators_multiplicityExpectation_apply_one h1 h2 h4 R) A B hS
+
+/-- **Corollary 5.8(3)** (ALG-048) on the series of `Λ(𝕂)`: under (C1), (C2) and (C4),
+`(S_A)_B = log cp_{A ∪ B,R} e^{D_{A ∪ B} + D^free_{A ∩ B}} e^S`, with the operators
+`cp_{A ∪ B,R}`, `D_{A ∪ B} = D^forced_{A ∪ B} + D^free_{1_{A ∪ B}}` and `D^free_{A ∩ B}` of
+`algebraOperators`, by `MultiplicityOperators.execution_execution_indicator`. -/
+theorem algebraExecution_algebraExecution_eq (h1 : K.TypesKept) (h2 : K.Natural)
+    (h4 : K.Staged) (R : Set Ty) (A B : Set Sym) {S : PowerSeries K.ClassAlgebra}
+    (hS : constantCoeff S = 0) :
+    K.algebraExecution R B (K.algebraExecution R A S) =
+      seriesLog (coefficientwise ((K.algebraOperators h1 h2 h4 R).project (A ∪ B) *
+        locExp ((K.algebraOperators h1 h2 h4 R).operator ((A ∪ B).indicator 1) (A ∪ B) +
+          (K.algebraOperators h1 h2 h4 R).free ((A ∩ B).indicator 1))) (seriesExp S)) := by
+  simp only [← K.algebraOperators_execution_indicator h1 h2 h4]
+  exact (K.algebraOperators h1 h2 h4 R).execution_execution_indicator
+    (K.algebraOperators_multiplicityExpectation_apply_one h1 h2 h4 R) A B hS
 
 /-! ## Two stages -/
 

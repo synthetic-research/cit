@@ -17,6 +17,9 @@ configurations of Proposition 3.17(1) (ALG-023).
   many positions: `log E_{m,R}[e^{μ(X)}]` is the series of the connected interactions on `|m|`
   complete for `R`, each with the weight `c_m(Γ) w(Γ)`; the stages,
   `labelledSystem_foldl_algebraExecution_series`.
+* `labelledSystem_algebraMultiplicityExecution_comp`: Corollary 5.8(1) in stellar resolution,
+  `((S, R)_m)_{m'} = (S, R)_{m + m'}` for an algebraic programme `(S, R)`, whose executions keep
+  `R`.
 
 The package declarations used are `labelledSystem`, `labelledSystem_contract`,
 `labelledSystem_typesKept`, `labelledSystem_natural`, `labelledSystem_local` and
@@ -38,6 +41,7 @@ with `series` and `FiniteInEachDegree`
 `algebraMultiplicityExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`); `algebraExecution`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`); and `multiplicitySelection`,
+`algebraMultiplicityExecution`, `algebraMultiplicityExecution_comp`,
 `GroupoidOver.seriesLog_coefficientwise_algebraMultiplicityExpectation` and
 `GroupoidOver.foldl_algebraExecution_series`
 (`TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean`). The core declaration used is
@@ -91,5 +95,18 @@ theorem labelledSystem_foldl_algebraExecution_series (R : Set (Label Symbol))
           (As.map indicator).sum)).algebraSeries :=
   X.foldl_algebraExecution_series labelledSystem_typesKept labelledSystem_natural
     labelledSystem_local labelledSystem_staged R As hn hX
+
+/-- **Corollary 5.8(1)** (Paper II at main 83b00627, ALG-048), *Execution is an action of
+multiplicities*, in stellar resolution: for the algebraic programme `(S, R)`,
+`((S, R)_m)_{m'} = (S, R)_{m + m'}`. The execution `(S, R)_m = (S_m, R)` keeps the requirement
+set, so this is `(S_m)_{m'} = S_{m + m'}` relative to `R`. -/
+theorem labelledSystem_algebraMultiplicityExecution_comp (R : Set (Label Symbol))
+    (m m' : Symbol → ℕ) {S : PowerSeries (labelledSystem k Symbol Pos).ClassAlgebra}
+    (hS : constantCoeff S = 0) :
+    (labelledSystem k Symbol Pos).algebraMultiplicityExecution R m'
+        ((labelledSystem k Symbol Pos).algebraMultiplicityExecution R m S) =
+      (labelledSystem k Symbol Pos).algebraMultiplicityExecution R (m + m') S :=
+  (labelledSystem k Symbol Pos).algebraMultiplicityExecution_comp labelledSystem_typesKept
+    labelledSystem_natural labelledSystem_staged R m m' hS
 
 end Contraction
