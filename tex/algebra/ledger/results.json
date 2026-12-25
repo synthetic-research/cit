@@ -979,7 +979,7 @@
     {
      "name": "Contraction.forgetLinear_project_univ",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean",
-     "line": 350
+     "line": 351
     },
     {
      "name": "Contraction.classAlgEquiv",
@@ -3119,12 +3119,12 @@
     {
      "name": "Contraction.LinearContractionSystem.paramFlow_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 506
+     "line": 507
     },
     {
      "name": "Contraction.LinearContractionSystem.paramFlow_paramFlow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 514
+     "line": 515
     },
     {
      "name": "Contraction.LinearContractionSystem.paramFlow_paramFlow_iff",
@@ -3139,7 +3139,7 @@
     {
      "name": "Contraction.LinearContractionSystem.seriesLog_algebraExpectation_seriesExp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 539
+     "line": 540
     },
     {
      "name": "Contraction.paramFlow_zero",
@@ -3197,22 +3197,22 @@
     {
      "name": "Contraction.LinearContractionSystem.paramCoeff_zero_classFlow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 551
+     "line": 552
     },
     {
      "name": "Contraction.LinearContractionSystem.paramCoeff_succ_classFlow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 557
+     "line": 558
     },
     {
      "name": "Contraction.LinearContractionSystem.finite_support_coeff_paramCoeff_classFlow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 569
+     "line": 570
     },
     {
      "name": "Contraction.LinearContractionSystem.seriesLog_algebraExpectation_eq_finsum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean",
-     "line": 589
+     "line": 590
     },
     {
      "name": "Contraction.paramCoeff_zero_flow_contraction",
@@ -3481,22 +3481,22 @@
     {
      "name": "Contraction.LinearContractionSystem.weighted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean",
-     "line": 161
+     "line": 160
     },
     {
      "name": "Contraction.LinearContractionSystem.selected",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean",
-     "line": 194
+     "line": 193
     },
     {
      "name": "Contraction.LinearContractionSystem.weighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean",
-     "line": 473
+     "line": 472
     },
     {
      "name": "Contraction.LinearContractionSystem.project_weighted_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean",
-     "line": 514
+     "line": 513
     },
     {
      "name": "Contraction.commute_descend",

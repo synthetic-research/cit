@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Algebra.FamilySeries
+import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 import TranscendentalSyntaxMathlib.ContractionSystems.ClassAlgebra
 
 /-!
@@ -16,15 +17,17 @@ Definition 5.2 (STR-086).
   here says that a permutation of `Pos` extends `s` and transports `C` to `C'`. It has finite
   hom-sets, and its classes are the classes `[C]` of configurations under transport that span
   `Λ(𝕂)` (`isoClass_eq_iff_classOf_eq`, `isoClassesEquiv`).
-* `GroupoidOver`: a groupoid `Y` with a functor `p` to `R_k`, `p(y) = (S_y, C_y)`, a weight and a
-  degree at each object. `GroupoidOver.toValued`: its valued groupoid, with the class `[C_y]` as
-  value; `GroupoidOver.series`: `μ(Y) = ∑_{[y]} w(y)/|Aut y| z^{n(y)} C_y`, for `Pos` infinite,
-  as the product of `Λ(𝕂)` needs.
-* `MapOver`, `MapOver.Keeps`: the maps `(G, a)` over `R_k`, with `a : p ⇒ p' G`, and those that
-  keep weights and degrees. `series_eq_of_equivalence` (Lemma 4.6(4)): an equivalence over `R_k`
-  that keeps weights and degrees keeps the series. `series_eq_of_fullyFaithful` and
-  `finiteInEachDegree_iff` ask less: a fully faithful, essentially surjective functor that keeps
-  weights and degrees, with `C_y` isomorphic to `C'_{G y}` for each `y` and no naturality.
+* `GroupoidOver`: a groupoid `Y` with a functor `p` to `R_k`, `p(y) = (S_y, C_y)`, a weight in
+  the field and a degree at each object: the groupoids over a groupoid of
+  `Algebra/GroupoidsOver.lean`, over `R_k` with weights in `k`. `GroupoidOver.toValued`: its
+  valued groupoid, with the class `[C_y]` as value; `GroupoidOver.series`:
+  `μ(Y) = ∑_{[y]} w(y)/|Aut y| z^{n(y)} C_y`, for `Pos` infinite, as the product of `Λ(𝕂)` needs.
+* The maps `(G, a)` over `R_k`, with `a : p ⇒ p' G`, and those that keep weights and degrees are
+  `MapOver` and `MapOver.Keeps` of `Algebra/GroupoidsOver.lean`. `series_eq_of_equivalence`
+  (Lemma 4.6(4)): an equivalence over `R_k` that keeps weights and degrees keeps the series.
+  `series_eq_of_fullyFaithful` and `finiteInEachDegree_iff` ask less: a fully faithful,
+  essentially surjective functor that keeps weights and degrees, with `C_y` isomorphic to
+  `C'_{G y}` for each `y` and no naturality.
 * `FiniteInEachDegree.families` and `seriesExp_series` (Lemma 4.6(1)): if `X` has degrees at
   least `1` and is finite in each degree, then `Fam(X)` is finite in each degree; if moreover `X`
   has finite hom-sets and the field has characteristic `0`, then `μ(Fam(X)) = e^{μ(X)}`, for `Pos`
@@ -48,7 +51,8 @@ The package declarations used are `LinearContractionSystem` with its field `posi
 `series_eq_of_fullyFaithful` and `finiteInEachDegree_iff`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), `ValuedGroupoid.families`,
 `ValuedGroupoid.FiniteInEachDegree.families` and `ValuedGroupoid.seriesExp_series`
-(`TranscendentalSyntaxMathlib/Algebra/FamilySeries.lean`), and `seriesExp`
+(`TranscendentalSyntaxMathlib/Algebra/FamilySeries.lean`), `GroupoidOver`, `MapOver` and
+`MapOver.Keeps` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`), and `seriesExp`
 (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`). No core declaration is used.
 -/
 
@@ -167,16 +171,9 @@ noncomputable def isoClassesEquiv : IsoClasses K.Configurations ≃ K.Classes wh
 
 /-- **A groupoid over `R_k`**: a groupoid `Y` with a functor `p` to `R_k`, `p(y) = (S_y, C_y)`, a
 weight `w(y)` in the field and a degree `n(y)` in `ℕ` for each object, equal on isomorphic
-objects. -/
-structure GroupoidOver (Y : Type u) [Groupoid.{v} Y] where
-  /-- The functor `p` to `R_k`. -/
-  proj : Y ⥤ K.Configurations
-  /-- The weight `w(y)`. -/
-  weight : Y → k
-  /-- The degree `n(y)`. -/
-  degree : Y → ℕ
-  weight_eq_of_hom {y y' : Y} : (y ⟶ y') → weight y' = weight y
-  degree_eq_of_hom {y y' : Y} : (y ⟶ y') → degree y' = degree y
+objects; a groupoid over the groupoid `R_k` in the sense of `Algebra/GroupoidsOver.lean`. -/
+abbrev GroupoidOver (Y : Type u) [Groupoid.{v} Y] : Type _ :=
+  _root_.Contraction.GroupoidOver K.Configurations k Y
 
 namespace GroupoidOver
 
@@ -217,27 +214,6 @@ end GroupoidOver
 
 /-! ## Maps and equivalences over the groupoid of configurations -/
 
-/-- **A map over `R_k`** `(G, a) : Y → Y'`: a functor `G` with a natural isomorphism
-`a : p ⇒ p' G`. -/
-structure MapOver {Y : Type u} [Groupoid.{v} Y] {Y' : Type u'} [Groupoid.{v'} Y']
-    (X : K.GroupoidOver Y) (X' : K.GroupoidOver Y') where
-  /-- The functor `G`. -/
-  functor : Y ⥤ Y'
-  /-- The natural isomorphism `a : p ⇒ p' G`. -/
-  iso : X.proj ≅ functor ⋙ X'.proj
-
-namespace MapOver
-
-variable {K} {Y : Type u} [Groupoid.{v} Y] {Y' : Type u'} [Groupoid.{v'} Y']
-  {X : K.GroupoidOver Y} {X' : K.GroupoidOver Y'}
-
-/-- A map over `R_k` *keeps weights and degrees*. -/
-structure Keeps (F : MapOver K X X') : Prop where
-  weight (y : Y) : X'.weight (F.functor.obj y) = X.weight y
-  degree (y : Y) : X'.degree (F.functor.obj y) = X.degree y
-
-end MapOver
-
 namespace GroupoidOver
 
 variable {K} {Y : Type u} [Groupoid.{v} Y] {Y' : Type u'} [Groupoid.{v'} Y']
@@ -275,7 +251,7 @@ over `R_k` that are equivalent over `R_k` by an equivalence that keeps weights a
 same series. Neither needs to be finite in each degree (`finiteInEachDegree_iff`); without that,
 the series are read with Mathlib's conventions (a `finsum` over an infinite support is `0`, and
 `Nat.card` of an infinite automorphism group is `0`), so the equality gives no convergence. -/
-theorem series_eq_of_equivalence (F : MapOver K X X') [F.functor.IsEquivalence] (h : F.Keeps) :
+theorem series_eq_of_equivalence (F : MapOver X X') [F.functor.IsEquivalence] (h : F.Keeps) :
     X'.series = X.series :=
   series_eq_of_fullyFaithful F.functor (Functor.FullyFaithful.ofFullyFaithful F.functor) h.weight
     h.degree fun y => ⟨F.iso.hom.app y⟩
