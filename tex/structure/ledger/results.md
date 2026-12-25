@@ -8,7 +8,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 7 Lean, 49 by hand, 11 partly Lean.
 
-Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact A.3](#str-010), [Theorem A.47](#str-162).
+Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact A.3](#str-010).
 
 ## Index
 
@@ -131,8 +131,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-403](#str-403) | Lemma A.44 | Rotations | by hand |  | [sections/app-proofs-context.tex:1581](../sections/app-proofs-context.tex#L1581) |
 | [STR-132](#str-132) | Theorem A.45 | Wheels | by hand |  | [sections/app-proofs-context.tex:1627](../sections/app-proofs-context.tex#L1627) |
 | [STR-161](#str-161) | Definition A.46 | Plain expansion |  |  | [sections/app-proofs-plain.tex:59](../sections/app-proofs-plain.tex#L59) |
-| [STR-162](#str-162) | Theorem A.47 | Expansion is a surjection | Lean | 5 | [sections/app-proofs-plain.tex:249](../sections/app-proofs-plain.tex#L249) |
-| [STR-166](#str-166) | Proposition A.48 | Rigidity from finiteness | Lean | 4 | [sections/app-proofs-plain.tex:282](../sections/app-proofs-plain.tex#L282) |
+| [STR-162](#str-162) | Theorem A.47 | Expansion is a surjection | Lean | 5 | [sections/app-proofs-plain.tex:250](../sections/app-proofs-plain.tex#L250) |
+| [STR-166](#str-166) | Proposition A.48 | Rigidity from finiteness | Lean | 4 | [sections/app-proofs-plain.tex:285](../sections/app-proofs-plain.tex#L285) |
 
 ## Entries
 
@@ -2305,11 +2305,11 @@ Let $A \subseteq B$, and fix a completion $\gamma$.
 <a id="str-142"></a>
 
 - Label `plain:values-decide`; [sections/s6-plain.tex:170–210](../sections/s6-plain.tex#L170); Section 6.2 (Under completeness).
-- Proofs: [sections/app-proofs-plain.tex:14–66](../sections/app-proofs-plain.tex#L14).
+- Proofs: [sections/app-proofs-plain.tex:14–57](../sections/app-proofs-plain.tex#L14).
 - Status: by hand, proof in the paper
 - Cites: [Definition 2.6](#str-018), [Fact A.3](#str-010), [Definition 2.14](#str-026), [Proposition 2.18](#str-033), [Definition 2.20](#str-038).
 - Cited by: [Theorem 6.4](#str-143).
-- Fingerprint `7212a4fe4d44d431`, proofs `315c2d19d66e8993`.
+- Fingerprint `7212a4fe4d44d431`, proofs `48668df3b67e4a8b`.
 
 ```latex
 Let $\Gamma$ be an interaction over a programme $Z$, $B$ a set of symbols
@@ -2405,11 +2405,10 @@ No finiteness is assumed in~(1), (2) and~(4).
 <a id="str-159"></a>
 
 - Label `fact:maximality`; [sections/s6-plain.tex:436–441](../sections/s6-plain.tex#L436); Section 6.3 (Stellar resolution and structural maximality).
-- Proofs: [sections/app-proofs-plain.tex:210–290](../sections/app-proofs-plain.tex#L210).
+- Proofs: [sections/app-proofs-plain.tex:210–237](../sections/app-proofs-plain.tex#L210).
 - Status: Lean Interaction.complete_maximal_iff, ES2022.Diagram.saturated_iff_complete, ES2022.Diagram.saturated_iff_not_strictlyExtends, at main 8438f77d
 - Lean: [`Interaction.complete_maximal_iff`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Maximality.lean#L275), [`ES2022.Diagram.saturated_iff_complete`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Correspondence.lean#L1010), [`ES2022.Diagram.saturated_iff_not_strictlyExtends`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Correspondence.lean#L995).
-- Cites: [Lemma A.20](#str-064).
-- Fingerprint `fb63aaddd067d4c0`, proofs `da03015d4e75f6cc`.
+- Fingerprint `fb63aaddd067d4c0`, proofs `d56a7faaae3e13fc`.
 
 ```latex
 Let $P$ be a plain programme, $A$ a set of symbols and $\delta$ a connected
@@ -3006,7 +3005,7 @@ $\Rk^L$.
 - Status: partly Lean: (3) for programmes whose clauses carry no groups and whose requirements are presented, Programme.labelsUnlinkable_hide, Programme.LabelsUnlinkable.union, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 8438f77d; by hand: (1), (2), and the general case of (3), including clauses with groups and requirements that are not presented, proof in the paper
 - Lean: [`Programme.labelsUnlinkable_hide`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L631), [`Programme.LabelsUnlinkable.union`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L638), [`Programme.accepted_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L161), [`Contraction.accepted_union_hide_or_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L63).
 - Cites: [Fact A.3](#str-010), [Definition 2.6](#str-018), [Proposition 2.18](#str-033).
-- Cited by: [Theorem 5.4](#str-108), [Fact 6.5](#str-159).
+- Cited by: [Theorem 5.4](#str-108), [Theorem A.47](#str-162).
 - Fingerprint `c1d024da149f5c33`, proofs `30681cd84c4cce01`.
 
 ```latex
@@ -3784,11 +3783,13 @@ the copy that position $p$ of $r_\kappa$ comes from.
 
 <a id="str-162"></a>
 
-- Label `thm:surjection`; [sections/app-proofs-plain.tex:249–262](../sections/app-proofs-plain.tex#L249); Section A.5 (Proofs for Section~\ref{sec:plain}).
+- Label `thm:surjection`; [sections/app-proofs-plain.tex:250–263](../sections/app-proofs-plain.tex#L250); Section A.5 (Proofs for Section~\ref{sec:plain}).
+- Proofs: [sections/app-proofs-plain.tex:268–283](../sections/app-proofs-plain.tex#L268).
 - Status: Lean Staging.expandMaximal, Staging.resolvent_expandMaximal, Staging.expandMaximal_surjective, Staging.expandMaximal_bijective, Staging.expandMaximal_injective, at main 8438f77d
 - Lean: [`Staging.expandMaximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean#L240), [`Staging.resolvent_expandMaximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean#L250), [`Staging.expandMaximal_surjective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean#L259), [`Staging.expandMaximal_bijective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Injectivity.lean#L747), [`Staging.expandMaximal_injective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Injectivity.lean#L736).
+- Cites: [Lemma A.20](#str-064).
 - Cited by: [Corollary 6.7](#str-163).
-- Fingerprint `779fe501da903b5e`.
+- Fingerprint `779fe501da903b5e`, proofs `c4bd124ed0cd3171`.
 
 ```latex
 Let $P$ and $Q$ be plain programmes and $A$ a set of symbols, with both
@@ -3809,8 +3810,8 @@ bijection.
 
 <a id="str-166"></a>
 
-- Label `prop:rig-finite`; [sections/app-proofs-plain.tex:282–290](../sections/app-proofs-plain.tex#L282); Section A.5 (Proofs for Section~\ref{sec:plain}).
-- Proofs: [sections/app-proofs-plain.tex:295–305](../sections/app-proofs-plain.tex#L295).
+- Label `prop:rig-finite`; [sections/app-proofs-plain.tex:285–293](../sections/app-proofs-plain.tex#L285); Section A.5 (Proofs for Section~\ref{sec:plain}).
+- Proofs: [sections/app-proofs-plain.tex:298–308](../sections/app-proofs-plain.tex#L298).
 - Status: Lean Staging.Rigid.of_finiteClasses, Staging.Rigid.of_finiteClasses_direct_maximal, Staging.Rigid.of_isTree, Staging.isTree_of_isTree_expand, at main 8438f77d
 - Lean: [`Staging.Rigid.of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Rigidity.lean#L125), [`Staging.Rigid.of_finiteClasses_direct_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Rigidity.lean#L156), [`Staging.Rigid.of_isTree`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Rigidity.lean#L115), [`Staging.isTree_of_isTree_expand`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Rigidity.lean#L89).
 - Cites: [Fact A.7](#str-034), [Lemma A.29](#str-180).
@@ -4024,9 +4025,9 @@ pruned. If the requirement of $P_{\sy a}$ did not contain $\sy c^-$,
 executing on $\sy c$ would keep $[\sy c^-, \sy n]$.
 ```
 
-### sections/app-proofs-plain.tex:238
+### sections/app-proofs-plain.tex:239
 
-- [sections/app-proofs-plain.tex:238–246](../sections/app-proofs-plain.tex#L238); Section A.5 (Proofs for Section~\ref{sec:plain}).
+- [sections/app-proofs-plain.tex:239–247](../sections/app-proofs-plain.tex#L239); Section A.5 (Proofs for Section~\ref{sec:plain}).
 - Status: by hand: the two examples, proof in the paper
 - Fingerprint `5f5d9f20769f3db7`.
 

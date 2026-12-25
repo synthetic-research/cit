@@ -5,12 +5,15 @@ Which results of this paper has a machine checked? A Lean~4 library
 \cite{TSRepo}, at commit \texttt{8438f77d}, formalises the calculus of
 Section~\ref{sec:calculus} and proves the results of Table~\ref{tab:lean},
 as stated or in the reading that the table gives; the others are proved by
-hand. Its core depends on Lean alone, and a second package on Mathlib and
+hand. The declarations added since for Theorems~\ref{thm:staging},
+\ref{thm:forgetting} and~\ref{thm:weights} and
+Lemma~\ref{lem:orbit-stabiliser} are cited at commit \texttt{07c0a0c4}.
+Its core depends on Lean alone, and a second package on Mathlib and
 the core; its continuous integration treats every warning as an error and
 admits no axiom beyond Lean's three standard ones. Its general objects are
 programmes whose groups are trivial and whose requirements are presented,
 without weights or degrees; the second package adds the groups of the
-classes of one execution, and weights. Table~\ref{tab:computed} lists the
+classes of one execution, weights and degrees. Table~\ref{tab:computed} lists the
 computed checks. The repository, at the tag \papertag{} of this paper,
 holds in the folder \texttt{tex/structure/record} the declaration list,
 which says what the declarations prove, item by item, names those that no
@@ -42,10 +45,12 @@ Definition~\ref{def:interaction} and the reading after it, for plain
   programmes; the example \\
 \midrule
 Theorem~\ref{thm:staging} & package &
-  for $X$ whose groups are trivial and $W$ free of $A$: expansion is a
-  bijection from the classes of $(X_A + W)_B$ onto those of
-  $(X + W)_{A \cup B}$ that keeps residuals up to variants, and a
-  bijection on automorphisms; for $A \subseteq B$ and every $W$, the fully
+  for $X$ whose groups are trivial, every $A$ and $B$ and $W$ free of $A$,
+  read on a skeletal presentation of $X_A$: expansion is an equivalence of
+  groupoids from the accepted interactions of $(X_A + W)_B$ onto those of
+  $(X + W)_{A \cup B}$, with collapse as its quasi-inverse; both keep
+  weights and degrees; expansion keeps residuals up to variants and is a
+  bijection on classes; for $A \subseteq B$ and every $W$, the fully
   faithful half of the separation part \\
 Corollary~\ref{cor:laws}, for trivial groups & F47, F49 &
   with the groups of the classes forgotten: sums, congruence, executing
@@ -60,12 +65,23 @@ Definition~\ref{def:readings}; Example~\ref{ex:abstract-group} &
   the comparisons of executions on sets and on counts; the covers of the
   loop $[\sy b^+(x), \sy b^-(x)]$, pairwise not isomorphic, and their
   automorphisms, the rotations \\
-Theorem~\ref{thm:forgetting} & F46 &
-  in part, for trivial groups and $A \subseteq B$: the comparison is onto
-  and keeps residuals; its fibres; the tree and finite cases \\
+Theorem~\ref{thm:forgetting} & F46, package &
+  for trivial groups and every $A$ and $B$: (1); in (2), the fibres and
+  the counts, for every reading of residuals that does not separate
+  variants, and by degree; (3), with plain probes, and the tree and finite
+  cases; the residuals of (4), and its counts beside plain contexts under
+  $\rigpub{H}{\Sym}$ \\
 Theorem~\ref{thm:weights} & package &
-  the weights of one execution, for $A \subseteq B$, with weights on the
-  indices and no degrees \\
+  for trivial groups: (1) for $Y + W$, with $Y$ a skeletal presentation of
+  $X_A$ and $W$ free of $A$, at each degree and summed over the degrees;
+  (3) for every $A$ and $B$, with its second identity at each degree and
+  summed over the degrees \\
+Lemma~\ref{lem:orbit-stabiliser} & package &
+  for $Y + W$, with $Y$ a skeletal presentation of $X_A$ and trivial
+  groups: the first identity, for $A \subseteq B$ or $W$ free of $A$; the
+  second, over a fibre of the comparison, for $A \subseteq B$; the last
+  sentence, for $W$ free of $A$, at each degree and summed over the
+  degrees \\
 Lemma~\ref{lem:rigidity} & F40 & as stated \\
 \midrule
 Examples~\ref{ex:competition}, \ref{ex:eligibility}

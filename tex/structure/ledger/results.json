@@ -2500,7 +2500,7 @@
     {
      "file": "sections/app-proofs-plain.tex",
      "line": 14,
-     "end_line": 66
+     "end_line": 57
     }
    ],
    "cites": [
@@ -2515,7 +2515,7 @@
     "thm:closure"
    ],
    "fingerprint": "7212a4fe4d44d431",
-   "proof_fingerprint": "315c2d19d66e8993",
+   "proof_fingerprint": "48668df3b67e4a8b",
    "statement": "Let $\\Gamma$ be an interaction over a programme $Z$, $B$ a set of symbols\nand $\\selr$ a requirement.\n\\begin{enumerate}\n\\item If $\\Gamma$ is solvable, it is admissible on $B$ exactly when every\n  link joins two occurrences whose values are literals with one symbol in\n  $B$ and opposite signs. So $\\Gamma$ is accepted on $B$ relative to\n  $\\selr$ exactly when it is connected and solvable, its links join such\n  values, and every occurrence whose label is a literal of $\\selr$ with\n  its symbol in $B$ is linked: labels act only through the requirement.\n\\item Let $Z'$ be a programme with the same groupoid, the same values and\n  the same action on positions as $Z$, and $\\selr'$ a requirement. Then\n  $\\Gamma$ is an interaction over $Z'$, with the same isomorphisms and the\n  same plain residual. If every unlinked occurrence of $\\Gamma$ whose label\n  in $Z'$ is a literal of $\\selr'$ on $B$ has its label in $Z$ in $\\selr$,\n  and $\\Gamma$ is accepted on $B$ over $Z$ relative to $\\selr$, then it is\n  accepted on $B$ over $Z'$ relative to $\\selr'$.\n\\item A literal complementary to a value is complementary to its label; so\n  the values of labelled expressions require only literals that their\n  labels require.\n\\item \\emph{Values decide under completeness:} an occurrence is required\n  on $B$ exactly when its value is a literal on $B$. So let $Z'$ be as\n  in~(2), and $W$ a programme. Then $\\Int^{\\cp}_B(Z + W)$ and\n  $\\Int^{\\cp}_B(Z' + W)$ have the same objects and the same isomorphisms,\n  and each object has in both the same plain residual; the same weight and\n  degree, if $Z$ and $Z'$ have the same weights and degrees; and the same\n  residual, up to variants, if the labels of $Z$ and $Z'$ agree at each\n  position whose value is not a literal on $B$. In particular:\n  \\begin{enumerate}\n  \\item if $Z$ is given by a skeletal presentation with trivial groups,\n    then $\\Int^{\\cp}_B(Z + W)$ and $\\Int^{\\cp}_B(r(Z) + W)$ have the same\n    objects, isomorphisms and plain residuals;\n  \\item if the values of $Z$ are literals, and $Z^{\\mathrm{v}}$ is $Z$\n    with each labelled list replaced by the list of its values, labelled\n    by itself, and what these values require added to its requirement,\n    then $(Z + W)^{\\cp}_{\\Sym}$ and $(Z^{\\mathrm{v}} + W)^{\\cp}_{\\Sym}$\n    have the same accepted interactions, with the same isomorphisms,\n    residuals, weights and degrees.\n  \\end{enumerate}\n\\end{enumerate}",
    "checks": []
   },
@@ -2660,16 +2660,14 @@
     {
      "file": "sections/app-proofs-plain.tex",
      "line": 210,
-     "end_line": 290
+     "end_line": 237
     }
    ],
-   "cites": [
-    "lem:inert"
-   ],
+   "cites": [],
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "fb63aaddd067d4c0",
-   "proof_fingerprint": "da03015d4e75f6cc",
+   "proof_fingerprint": "d56a7faaae3e13fc",
    "statement": "Let $P$ be a plain programme, $A$ a set of symbols and $\\delta$ a connected\ninteraction over $P$, admissible on $A$. Then $\\delta$ is complete on $A$\nrelative to $\\Req(P)$ exactly when no connected interaction over $P$,\nadmissible on $A$, extends $\\delta$ strictly.",
    "checks": []
   },
@@ -3554,7 +3552,7 @@
    "cites_sections": [],
    "cited_by": [
     "thm:forgetting",
-    "fact:maximality"
+    "thm:surjection"
    ],
    "fingerprint": "c1d024da149f5c33",
    "proof_fingerprint": "30681cd84c4cce01",
@@ -4527,8 +4525,8 @@
    "title": "Expansion is a surjection",
    "label": "thm:surjection",
    "file": "sections/app-proofs-plain.tex",
-   "line": 249,
-   "end_line": 262,
+   "line": 250,
+   "end_line": 263,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "Lean",
@@ -4560,14 +4558,22 @@
      "line": 736
     }
    ],
-   "proofs": [],
-   "cites": [],
+   "proofs": [
+    {
+     "file": "sections/app-proofs-plain.tex",
+     "line": 268,
+     "end_line": 283
+    }
+   ],
+   "cites": [
+    "lem:inert"
+   ],
    "cites_sections": [],
    "cited_by": [
     "cor:surjection"
    ],
    "fingerprint": "779fe501da903b5e",
-   "proof_fingerprint": null,
+   "proof_fingerprint": "c4bd124ed0cd3171",
    "statement": "Let $P$ and $Q$ be plain programmes and $A$ a set of symbols, with both\nstages under structural maximality on $A$, and assume \\cond{separated},\n\\cond{keeps partners} and \\cond{finds partners}. Expansion induces a\nsurjection $\\pz \\Expand$ from the staged classes onto the direct classes,\nwhich keeps plain residuals up to variants:\n\\begin{leftdisplay}\n\\pz \\Expand \\colon \\pz \\Int_A\\bigl(Q + r(P_A)\\bigr) \\to\n\\pz \\Int_A(Q + P), \\qquad r \\circ \\pz \\Expand = r,\n\\end{leftdisplay}\nwhere $r$ maps a class to the plain residual of its members, taken as a\nconfiguration. If moreover \\cond{rigid} holds, $\\pz \\Expand$ is a\nbijection.",
    "checks": []
   },
@@ -4579,8 +4585,8 @@
    "title": "Rigidity from finiteness",
    "label": "prop:rig-finite",
    "file": "sections/app-proofs-plain.tex",
-   "line": 282,
-   "end_line": 290,
+   "line": 285,
+   "end_line": 293,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "Lean",
@@ -4610,8 +4616,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-plain.tex",
-     "line": 295,
-     "end_line": 305
+     "line": 298,
+     "end_line": 308
     }
    ],
    "cites": [
@@ -4927,8 +4933,8 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 238,
-   "end_line": 246,
+   "line": 239,
+   "end_line": 247,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",

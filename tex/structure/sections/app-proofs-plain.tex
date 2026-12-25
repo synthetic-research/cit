@@ -11,7 +11,7 @@ $Y$, $\pz Y$ is its set of classes.
 \subsubsection{Under completeness}\label{plain:app-completeness}
 % ---------------------------------------------------------------------------
 
-\paragraph{Proof of Lemma~\ref{plain:values-decide}.}
+\begin{proof}[Proof of Lemma~\ref{plain:values-decide}]
 A value is an instance of its label (\textup{(W1)} of
 Definition~\ref{def:labelled}), so the two have the same sign and symbol,
 and one is a literal exactly when the other is, as variables stand for
@@ -54,7 +54,7 @@ to $K'^{\mathrm{v}}$, since the renaming that carries the values renames
 each value on its own; so $Z$ and $Z^{\mathrm{v}}$ have the same groupoid,
 values, action on positions, weights and degrees, and as every value is a
 literal on $\Sym$, the condition on labels holds with nothing to check.
-\qed
+\end{proof}
 
 \begin{definition}[Plain expansion]\label{def:expansion}
 Fix a completion $\gamma$ and a set of symbols $A$, and let $\varepsilon$
@@ -207,7 +207,7 @@ $\sum_{k \ge 1} 1/(kV) = \infty$. \qed
 As in Section~\ref{plain:maximality}, both stages of a staging by parts are
 under structural maximality on one set of symbols $A$.
 
-\paragraph{Proof of Fact~\ref{fact:maximality}.}
+\begin{proof}[Proof of Fact~\ref{fact:maximality}]
 Identify $\delta$ with the part of an extension that the removal leaves.
 Suppose that $\delta'$ is connected, admissible on $A$, and extends
 $\delta$ strictly, so that it has an instance or a link that $\delta$ has
@@ -233,7 +233,8 @@ the occurrence $(w, q)$. The result is an interaction over $P$, since $o$
 was unlinked and $(w, q)$ is new; it is admissible on $A$, since its new
 link joins complementary literals with a symbol in $A$; it is connected,
 since $\delta$ is and $w$ is linked to it; and it extends $\delta$
-strictly. \qed
+strictly.
+\end{proof}
 
 Both directions need connectedness. Without it on the extensions, adding
 an instance with no link would extend every interaction strictly: in
@@ -264,6 +265,7 @@ bijection.
 % Staging.expandMaximal_surjective, Staging.expandMaximal_bijective,
 % Staging.expandMaximal_injective, at main 8438f77d
 
+\begin{proof}
 The maximality supplement proves it, in its Sections ``Expansion and
 collapse'' and ``The surjection'' \cite{MaximalitySupplement}. Its Lemma
 ``Plain expansion'' shows that expansion keeps admissibility, solvability
@@ -278,6 +280,7 @@ expressions would be partners in $P$, hence linked in $\delta_\kappa$),
 and restricts on each copy to an
 automorphism of a representative, which fixes the positions where the rest
 is attached; so it descends to an isomorphism of the staged interactions.
+\end{proof}
 
 \begin{proposition}[Rigidity from finiteness]\label{prop:rig-finite}
 Let both stages be under structural maximality on $A$. Then \cond{rigid}
