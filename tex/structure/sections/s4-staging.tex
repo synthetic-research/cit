@@ -888,7 +888,11 @@ $\Gamma[\delta]$ be a gluing as in Definition~\ref{def:gluing}.
   exactly when $\Gamma$ is.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, the connectedness of (2)
+% for a union of connected families with further pairs, each read as a link
+% between the families of its two ends,
+% Contraction.IndexedFamily.famConnected_unionPairs_union_iff, at main
+% 12962cf9
 
 \begin{proof}
 (1) The positions of $\Gamma[\delta]$ outside the inner pairs are the
@@ -1004,21 +1008,27 @@ is assumed.
 % Contraction.ContractionSystem.famConnected_expandMarked_iff; (3)
 % Contraction.ContractionSystem.collapseFunctor, with
 % Contraction.ContractionSystem.collapseObj_toMarked,
-% Contraction.ContractionSystem.collapseMarkedObj_c and
-% Contraction.ContractionSystem.collapse;
+% Contraction.ContractionSystem.collapseMarkedObj_c,
+% Contraction.ContractionSystem.collapseFunctor_map_base_perm and
+% Contraction.ContractionSystem.collapseFunctor_map_base_map_heq;
+% Contraction.ContractionSystem.collapse, with
+% Contraction.ContractionSystem.collapse_pos;
 % Contraction.ContractionSystem.collapse_comp_expand_by and
 % Contraction.ContractionSystem.expand_comp_collapse_by, by renamings,
 % Contraction.ContractionSystem.collapseMarkedHom_renames,
 % Contraction.ContractionSystem.collapseMarkedHom_base_map,
 % Contraction.ContractionSystem.expandCollapseIso_hom_app_renames and
 % Contraction.ContractionSystem.expandCollapseIso_hom_app_map_heq, at main
-% 1fae66ef. There Expand is, as in the proof, Merge after E_σ'(Union),
+% 12962cf9. There Expand is, as in the proof, Merge after E_σ'(Union),
 % restricted to the executions, with the objects and morphisms of the
 % expansion of Definition def:expand; its naturality is an equality of maps
 % over R_k; Collapse is E_σ'(Cut) after the inverse of Merge on objects, a
 % functor through the full faithfulness of Expand, so on a morphism it is the
-% one whose expansion is the given one read through the renamings; the
-% first-stage components are numbered from 0, as Cut's components are; the
+% one whose expansion is the given one read through the renamings, which
+% restricts the given one to each first-stage component, and a map over R_k
+% through the shared core's quasi-inverse, whose bijections on residuals are
+% (u, q) ↦ (D, (u, q)); the first-stage components are numbered from 0, as
+% Cut's components are; the
 % isomorphisms of (3) run towards the identities, the inverses of the
 % renamings; the positions outside a matching form a subtype; selections give
 % marks to every pair of types, read only on the complementary pairs; an
