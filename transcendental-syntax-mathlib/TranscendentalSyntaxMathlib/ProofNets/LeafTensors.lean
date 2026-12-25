@@ -20,10 +20,7 @@ Here the sequent is `G :: l.map Formula.leaf`, with `G` a formula without pars.
   `l` split between the two sides as `τ` sends them. The pairs of distinct leaves of `G` differ
   (`injOn_orientedPair`), and every formula has a leaf (`Formula.leaves_nonempty`).
 * **Danos and Regnier's theorem for a sequent** (`isProofNet_sequentPar_iff`): the proof nets of
-  the par of a sequent with distinct leaves are the linkings of its proofs without mix. It is
-  the statement of `Contraction.AtOne.isProofNet_sequentPar_iff` in
-  `Lists/AtOne/Logic/UniformProofNets.lean`, here in `ProofNets/`, where the modules of
-  `Lists/AtOne/Cfg/Logic/` can import it.
+  the par of a sequent with distinct leaves are the linkings of its proofs without mix.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves` (from `Switchings`); `Formula.pars` (from `FormulaSteps`);
@@ -93,19 +90,18 @@ theorem injOn_orientedPair {s : Sym → Sign} {G : Formula Sym} {I : Finset Sym}
 
 /-- **The proof of a bijection** (Paper III at main 67ceca11, the proof of Theorem 8.29(1),
 "each `π_σ` is a proof net"): let `G` be a formula without pars with distinct leaves, and `l` a
-list without repetition of other leaves; for a map `τ` from the leaves of `G` onto `l`,
-one-to-one, that keeps atoms and flips signs, the pairs `{m, τ m}`, each with its positive leaf
-first, are the linking of a proof without mix of `⊢ G, l`. At a leaf `m` of `G` the proof is the
-axiom `⊢ m, τ m`; at a tensor `G ⊗ H` it is the tensor rule, the leaves of `l` split between `G`
-and `H` as `τ` sends them. -/
+list without repetition; for a map `τ` from the leaves of `G` onto `l`, one-to-one, that keeps
+atoms and flips signs, the pairs `{m, τ m}`, each with its positive leaf first, are the linking
+of a proof without mix of `⊢ G, l`. At a leaf `m` of `G` the proof is the axiom `⊢ m, τ m`; at a
+tensor `G ⊗ H` it is the tensor rule, the leaves of `l` split between `G` and `H` as `τ` sends
+them. -/
 theorem ProofLinking.of_leafTensor {atom : Sym → Atom} {s : Sym → Sign} (τ : Sym → Sym) :
     ∀ {G : Formula Sym}, G.pars = 0 → G.DistinctLeaves → ∀ {l : List Sym}, l.Nodup →
-      Disjoint G.leaves l.toFinset →
       (∀ b ∈ G.leaves, τ b ∈ l ∧ atom (τ b) = atom b ∧ s (τ b) = (s b).flip) →
       Set.InjOn τ ↑G.leaves → (∀ a ∈ l, ∃ b ∈ G.leaves, τ b = a) →
       ProofLinking atom s false (G :: l.map Formula.leaf)
         (G.leaves.image fun b => orientedPair s b (τ b))
-  | .leaf b, _, _, l, hl, _, hτ, _, hsurj => by
+  | .leaf b, _, _, l, hl, hτ, _, hsurj => by
     obtain ⟨hbl, hatom, hsign⟩ := hτ b (Finset.mem_singleton_self b)
     have hall : ∀ a ∈ l, a = τ b := fun a ha => by
       obtain ⟨b', hb', rfl⟩ := hsurj a ha
@@ -129,16 +125,12 @@ theorem ProofLinking.of_leafTensor {atom : Sym → Atom} {s : Sym → Sign} (τ 
       rw [hb] at hsign
       rw [ite_eq_right (by decide)]
       exact .axiomRule hsign hb hatom
-  | .tensor G H, hp, hd, l, hl, hdisj, hτ, hinj, hsurj => by
+  | .tensor G H, hp, hd, l, hl, hτ, hinj, hsurj => by
     obtain ⟨hG, hH⟩ : G.pars = 0 ∧ H.pars = 0 := by
       simp only [Formula.pars] at hp
       omega
     obtain ⟨hdG, hdH, hGH⟩ := hd
     let p : Sym → Bool := fun a => decide (a ∈ G.leaves.image τ)
-    have hsub : ∀ {k : List Sym}, k ⊆ l → Disjoint (G.leaves ∪ H.leaves) k.toFinset := by
-      intro k hk
-      refine Finset.disjoint_left.2 fun b hb hb' => Finset.disjoint_left.1 hdisj hb ?_
-      exact List.mem_toFinset.2 (hk (List.mem_toFinset.1 hb'))
     have hGl : ∀ b ∈ G.leaves, b ∈ (G.tensor H).leaves := fun b hb => Finset.mem_union_left _ hb
     have hHl : ∀ b ∈ H.leaves, b ∈ (G.tensor H).leaves := fun b hb => Finset.mem_union_right _ hb
     have hnot : ∀ b ∈ H.leaves, τ b ∉ G.leaves.image τ := by
@@ -147,15 +139,13 @@ theorem ProofLinking.of_leafTensor {atom : Sym → Atom} {s : Sym → Sign} (τ 
       have := hinj (hGl b' hb'G) (hHl b hb) hbb'
       exact Finset.disjoint_left.1 hGH hb'G (this ▸ hb)
     have h₁ := ProofLinking.of_leafTensor (atom := atom) (s := s) τ hG hdG (l := l.filter p)
-      (hl.filter p) (Finset.disjoint_of_subset_left Finset.subset_union_left
-        (hsub List.filter_sublist.subset))
+      (hl.filter p)
       (fun b hb => ⟨List.mem_filter.2 ⟨(hτ b (hGl b hb)).1,
         decide_eq_true (Finset.mem_image_of_mem τ hb)⟩, (hτ b (hGl b hb)).2⟩)
       (hinj.mono fun b hb => hGl b hb)
       (fun a ha => Finset.mem_image.1 (of_decide_eq_true (List.mem_filter.1 ha).2))
     have h₂ := ProofLinking.of_leafTensor (atom := atom) (s := s) τ hH hdH
       (l := l.filter fun a => !p a) (hl.filter _)
-      (Finset.disjoint_of_subset_left Finset.subset_union_right (hsub List.filter_sublist.subset))
       (fun b hb => ⟨List.mem_filter.2 ⟨(hτ b (hHl b hb)).1, by
         simp only [p, Bool.not_eq_true', decide_eq_false_iff_not]
         exact hnot b hb⟩, (hτ b (hHl b hb)).2⟩)
@@ -172,7 +162,7 @@ theorem ProofLinking.of_leafTensor {atom : Sym → Atom} {s : Sym → Sign} (τ 
     rw [← List.map_append] at h
     rw [Formula.leaves, Finset.image_union]
     exact ProofLinking.exchange ((List.filter_append_perm p l).map Formula.leaf |>.cons _) h
-  | .par G H, hp, _, _, _, _, _, _, _ => by
+  | .par G H, hp, _, _, _, _, _, _ => by
     simp only [Formula.pars] at hp
     omega
 

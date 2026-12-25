@@ -110,7 +110,7 @@ def family (s : Sign) (a : S) (h : Term S → Item S) (t : κ → Term S) (g : �
   Sum.elim (Sum.elim (fun i => .literal ⟨s, a, t i⟩) g)
     (Sum.elim (fun j => .literal ⟨s.flip, a, .var (v j)⟩) fun j => h (.var (v j)))
 
-/-- The pair of the literal `i` on `a` and the literal on `a` of the wire `j`, positive end
+/-- The pair of the literal `i` on `a` and the literal on `a` of the gadget `j`, positive end
 first. -/
 def pair : Sign → κ → ν → ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))
   | .pos, i, j => (Sum.inl (Sum.inl i), Sum.inr (Sum.inl j))
@@ -183,7 +183,7 @@ theorem eq_of_pair_right {A : Set S} {e : (κ ⊕ μ) ⊕ (ν ⊕ ν) → Item S
   | pos => exact (pair_inj.1 (hM.snd_inj _ h _ h' rfl)).1
   | neg => exact (pair_inj.1 (hM.fst_inj _ h _ h' rfl)).1
 
-/-- The unifier of the matching of `β`: the variable `v j` of the wire `j` gets the argument of
+/-- The unifier of the matching of `β`: the variable `v j` of the gadget `j` gets the argument of
 the literal `β⁻¹ j`, and the other variables stay. -/
 noncomputable def unifier (t : κ → Term S) (v : ν → ℕ) (β : κ ≃ ν) : ℕ → Term S :=
   Function.extend v (fun j => t (β.symm j)) Term.var
@@ -194,7 +194,7 @@ theorem unifier_apply_of_not_mem (β : κ ≃ ν) {x : ℕ} (hx : x ∉ Set.rang
 
 variable [Fintype κ]
 
-/-- The matching of a bijection `β` from the literals on `a` to the wires: the pairs
+/-- The matching of a bijection `β` from the literals on `a` to the gadgets: the pairs
 `(i, β i)`. -/
 def matching (s : Sign) (β : κ ≃ ν) : Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))) :=
   Finset.univ.map ⟨fun i => pair s i (β i), fun _ _ h => (pair_inj.1 h).1⟩
@@ -519,7 +519,7 @@ end Powers
 
 end CfgWires
 
-/-! ## The expectation beside wires -/
+/-! ## The expectation beside gadgets and wires -/
 
 namespace CfgSeries
 

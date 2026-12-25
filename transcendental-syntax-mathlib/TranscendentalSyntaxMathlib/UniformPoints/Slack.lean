@@ -426,7 +426,8 @@ theorem exists_eq_sum_of_mem_points : ∀ {G : Formula Sym}, G.pars = 0 → G.Di
     simp only [Formula.pars] at hp
     omega
 
-/-- **A test of a sequent of leaves**: a sum of tests of its leaves, one at each. -/
+/-- **A test of a sequent of leaves**: a sum of tests of leaves, one at each, is a test of the
+sequent of those leaves. -/
 theorem sum_mem_seqTests_map_leaf (f : Sym → Ser) :
     ∀ {l : List Sym}, (∀ a ∈ l, f a ∈ T.leafTests a) →
       (l.map f).sum ∈ T.seqTests (l.map Formula.leaf)

@@ -44,10 +44,11 @@ Package declarations used: `CfgSeries.AtomType`, `CfgSeries.AtomType.side`,
 `Lists/AtOne/Cfg/Product.lean`); `CfgWires.gadgetConfiguration` (from
 `Lists/AtOne/Cfg/Wires.lean`); `CfgRecorders.recorder`, `CfgRecorders.unrecordOn`,
 `CfgRecorders.unrecordItem`, `CfgRecorders.unrecordItem_recorder_of_mem`,
-`CfgRecorders.heads_gadgetConfiguration_recorder`, `Configuration.mapItems`,
-`Configuration.mapItems_mul`, `Configuration.mapItems_one` (from `Lists/AtOne/Cfg/Recorders.lean`);
-`orientedPair` (from `ProofNets/LeafTensors.lean`). Core declarations used: `Sign.flip_flip`,
-`GroundSemantics.relabelClause`, `GroundSemantics.relabelItem`.
+`CfgRecorders.heads_gadgetConfiguration_recorder` (from `Lists/AtOne/Cfg/Recorders.lean`);
+`Configuration.mapItems`, `Configuration.mapItems_mul`, `Configuration.mapItems_one` (from
+`Lists/ConfigurationAlgebra/ItemMaps.lean`); `orientedPair` (from `ProofNets/LeafTensors.lean`).
+Core declarations used: `Sign.flip_flip`, `GroundSemantics.relabelClause`,
+`GroundSemantics.relabelItem`.
 -/
 
 namespace Contraction.AtOne
