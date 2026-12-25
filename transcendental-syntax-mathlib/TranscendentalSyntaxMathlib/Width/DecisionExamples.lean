@@ -3,8 +3,8 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedHypothesis
 /-!
 # Examples of the decision of (H): a negative test, its consequences and three decision heights
 
-Theorem "Shift-graded clauses"(1) (RES-139, being placed in Paper IV (Resources) Section 7.9),
-the clause "(H) is decidable", is decided for shift-graded one-symbol programmes by
+Theorem "Shift-graded clauses"(2) (RES-139, being placed in Paper IV (Resources) Section 7.9),
+the decidability clause, is decided for shift-graded one-symbol programmes by
 `shiftGradedCheck` (`Width/ShiftGradedDecision.lean`) and, from the programme alone, by
 `shiftGradedCheckOf` (`Width/OneSymbolData.lean`). This module gives a programme that the
 decision must reject: the one index with the flow `(x, a) → (d, x)`, for two different symbols
@@ -21,8 +21,9 @@ decision must reject: the one index with the flow `(x, a) → (d, x)`, for two d
   (Definition 7.2, RES-072, of Paper IV at main 1bc4e5e9).
 * **The decision rejects it** (`shiftGradedCheckOf_clashing`, `shiftGradedCheck_clashing`,
   `decideSatisfiesH_clashing`, `heightCheckOf_clashing`, `heightCheck_clashing`): the checks
-  return `false`. The decision height is `2^899` here, so the checks are not evaluated; the
-  rejection follows from the failure of (H) through the `_iff` lemmas of the checks.
+  return `false`. The decision height is `897` here, with too many ground values within it for the
+  checks to be evaluated; the rejection follows from the failure of (H) through the `_iff` lemmas
+  of the checks.
 * **With its class decided** (`shiftGradedOneSymbolB_clashing`, `hDecision_clashing`,
   `shiftGradedOneSymbolB_clashing_nat`, `decideSatisfiesHOfCheck_clashing_nat`): the class check
   of `Width/ShiftGradedHypothesis.lean` passes, `decide` evaluating it on the symbols `0`, `1`,
@@ -35,7 +36,8 @@ decision must reject: the one index with the flow `(x, a) → (d, x)`, for two d
   `(a, a) → (d, d)` and no third copy composes, so the flow of every route that is defined has
   arguments of height at most `1`, while `H_m` fails for every `m`. Without (H),
   `OneSymbol.satisfiesHeight_of_route_heights` (`Width/RouteHeights.lean`) would give `H_2`
-  (`clashing_route_heights_without_H`).
+  (`clashing_route_heights_without_H`), and `OneSymbol.satisfiesHeight_of_word_heights`
+  (`Width/ShiftGradedHeights.lean`), as the flow is shift-graded, would give `H_1`.
 * **(H) cannot be dropped from Proposition "Route flows"(1)** (RES-130, being placed in Paper IV
   Section 7.9; `clashing_route_variant`, `clashing_route_nodes`, `not_solvable_selfLink`,
   `clashing_uniformHeight_without_H`, `clashing_cycle_without_H`). The flows of the routes are
@@ -44,14 +46,14 @@ decision must reject: the one index with the flow `(x, a) → (d, x)`, for two d
   against `OneSymbol.uniformHeight_iff`; and the self-link, the matching of the closed route of
   one letter (`wordMatching () [] true`), is a connected matching that links every position on
   `R` of its instance but has no unifier, against `OneSymbol.cycle_height_le`.
-* **Decision heights** (`decisionHeight_diagonal`, `decisionHeight_identity`,
-  `decisionHeight_clashing`, with `length_stateList_diagonal` and `length_stateList_identity`):
-  by the recurrence of `Width/StateListLength.lean`, the decision height is `2^483` for the flow
-  `(x, x) → (x, x)` at `idx = [j]`, whose cover has `30 · 16 = 480` entries, and `2^899` for the
-  identity flow `(x, a) → (x, a)` and for `(x, a) → (d, x)`, whose covers have `56 · 16 = 896`
-  entries, as `flowSymbols` keeps repeated occurrences. These are the values of the module
-  overview of `Width/ShiftGradedDecision.lean`. Lean's `decide` computes them, the cover length
-  by the recurrence, as `stateList` is never built.
+* **Decision heights** (`wordHeightBound_diagonal`, `wordHeightBound_identity`,
+  `wordHeightBound_clashing`, with `length_stateList_diagonal` and `length_stateList_identity`):
+  by the recurrence of `Width/StateListLength.lean`, the height `h' + h' ν'` at which the checks
+  look is `481` for the flow `(x, x) → (x, x)` at `idx = [j]`, whose cover has `30 · 16 = 480`
+  entries, and `897` for the identity flow `(x, a) → (x, a)` and for `(x, a) → (d, x)`, whose
+  covers have `56 · 16 = 896` entries, as `flowSymbols` keeps repeated occurrences. These are the
+  values of the module overview of `Width/ShiftGradedDecision.lean`. Lean's `decide` computes
+  them, the cover length by the recurrence, as `stateList` is never built.
 
 Uses, from the core: `ResourceInteraction.programme`, `Flow.clause`, `ResourceInteraction.neg`,
 `ResourceInteraction.pos`; `Interaction.endpoints`, `Interaction.equations`, `Occurrence.eq_mk`;
@@ -71,7 +73,7 @@ Uses, from the core: `ResourceInteraction.programme`, `Flow.clause`, `ResourceIn
 `positionIndices`, `flowSymbols`), `Width/WordStates.lean` (`stateList`),
 `Width/StateListLength.lean` (`stateListLength`, `length_stateList`),
 `Width/ShiftGradedDecision.lean` (`shiftGradedCheck`, `OneSymbol.shiftGradedCheck_iff`,
-`wordHeightBound`, `decisionHeight`, `flowHeightOf`), `Width/OneSymbolData.lean`
+`wordHeightBound`, `flowHeightOf`), `Width/OneSymbolData.lean`
 (`IsShiftGradedOneSymbol`, `shiftGradedCheckOf`, `IsShiftGradedOneSymbol.shiftGradedCheckOf_iff`,
 `IsShiftGradedOneSymbol.decideSatisfiesH`, `heightCheckOf`, `IsOneSymbol.heightCheckOf_iff`) and
 `Width/ShiftGradedHypothesis.lean` (`shiftGradedOneSymbolB`, `shiftGradedOneSymbolB_iff`,
@@ -158,7 +160,7 @@ theorem not_flowCloses_clashing (had : a ≠ d) :
   rw [e₁] at e₂
   exact had (Term.symbol.inj e₂)
 
-/-- **(H) fails** (the negative test of the decision of Theorem "Shift-graded clauses"(1),
+/-- **(H) fails** (the negative test of the decision of Theorem "Shift-graded clauses"(2),
 RES-139, being placed in Paper IV Section 7.9): for `a ≠ d`, the self-link of the one instance
 is a matching on `R` with no solution. Read on routes (Proposition "Route flows"(3), RES-130,
 being placed in Paper IV Section 7.9, `OneSymbol.satisfiesH_iff_routes`), the one letter is a
@@ -206,9 +208,9 @@ theorem heightCheck_clashing (hR : R b) (had : a ≠ d) (m : Nat) :
 variable [DecidablePred R]
 
 /-- **The decision of (H) from the programme alone rejects the programme**
-(`IsShiftGradedOneSymbol.shiftGradedCheckOf_iff`, Theorem "Shift-graded clauses"(1), RES-139,
+(`IsShiftGradedOneSymbol.shiftGradedCheckOf_iff`, Theorem "Shift-graded clauses"(2), RES-139,
 being placed in Paper IV Section 7.9): `shiftGradedCheckOf` returns `false`. The proof does not
-run the check, whose height is `2^899`; it goes through the `_iff` lemma and the failure of
+run the check, whose height is `897`; it goes through the `_iff` lemma and the failure of
 (H). -/
 theorem shiftGradedCheckOf_clashing (hR : R b) (had : a ≠ d) :
     shiftGradedCheckOf (clashingProgramme b a d) R [()] = false := by
@@ -232,7 +234,7 @@ theorem shiftGradedOneSymbolB_clashing (hR : R b) :
   (shiftGradedOneSymbolB_iff mem_unit_list).mpr (Or.inl (isShiftGradedOneSymbol_clashing hR))
 
 /-- **The decision of (H) from decidable data rejects the programme** (`hDecision_eq_some_iff`,
-Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9): `hDecision`
+Theorem "Shift-graded clauses"(2), RES-139, being placed in Paper IV Section 7.9): `hDecision`
 finds the programme in its class and answers `false`. -/
 theorem hDecision_clashing (hR : R b) (had : a ≠ d) :
     hDecision (clashingProgramme b a d) R [()] = some false :=
@@ -248,7 +250,7 @@ theorem hDecision_nil_clashing (hR : R b) (had : a ≠ d) :
   ⟨hDecision_nil _ _, not_satisfiesH_clashing hR had⟩
 
 /-- **On a list of every index, the decision rejects the programme** (`hDecisionOn_eq_some_iff`,
-Theorem "Shift-graded clauses"(1), RES-139, being placed in Paper IV Section 7.9): whatever list of
+Theorem "Shift-graded clauses"(2), RES-139, being placed in Paper IV Section 7.9): whatever list of
 every index it is given, `[()]` or `IndexList.ofFinEnum Unit` among them, `hDecisionOn` answers
 `some false`. -/
 theorem hDecisionOn_clashing (hR : R b) (had : a ≠ d) (idx : IndexList Unit) :
@@ -514,7 +516,9 @@ theorem positionIndices_flowsOn (b : Symbol) (E : ι → Term Symbol × Term Sym
     positionIndices (programme (flowsOn b E)) b E (fun _ => 0) idx = idx :=
   List.filter_eq_self.mpr fun j _ => decide_eq_true (literalAt_flowsOn_zero b E j)
 
-/-- The bound `h' + h' ν'` of the flow `(x, x) → (x, x)` at `idx = [j]` is `1 + 480`. -/
+/-- **The decision height of the flow `(x, x) → (x, x)`** (the module overview of
+`Width/ShiftGradedDecision.lean`): for `idx = [j]`, the flow has height `1` and no symbol, and the
+bound `h' + h' ν'` at which `shiftGradedCheck` looks is `1 + 480`. -/
 theorem wordHeightBound_diagonal (b : Symbol) :
     wordHeightBound (programme (flowsOn b fun _ : Unit => diagonalFlow)) b
       (fun _ => diagonalFlow) (fun _ => 0) [()] = 481 := by
@@ -522,15 +526,8 @@ theorem wordHeightBound_diagonal (b : Symbol) :
   show 1 + 1 * stateListLength 1 1 1 = 481
   decide
 
-/-- **The decision height of the flow `(x, x) → (x, x)`** (the module overview of
-`Width/ShiftGradedDecision.lean`): for `idx = [j]`, the flow has height `1` and no symbol, and
-`decisionHeight = 2^483`. -/
-theorem decisionHeight_diagonal (b : Symbol) :
-    decisionHeight (programme (flowsOn b fun _ : Unit => diagonalFlow)) b
-      (fun _ => diagonalFlow) (fun _ => 0) [()] = 2 ^ 483 := by
-  rw [decisionHeight, wordHeightBound_diagonal]
-
-/-- The bound `h' + h' ν'` of the identity flow `(x, a) → (x, a)` is `1 + 896`. -/
+/-- **The decision height of the identity flow `(x, a) → (x, a)`** (the module overview of
+`Width/ShiftGradedDecision.lean`): the bound `h' + h' ν'` is `1 + 896`. -/
 theorem wordHeightBound_identity (b a : Symbol) :
     wordHeightBound (programme (flowsOn b fun _ : Unit => identityFlow a)) b
       (fun _ => identityFlow a) (fun _ => 0) [()] = 897 := by
@@ -538,28 +535,15 @@ theorem wordHeightBound_identity (b a : Symbol) :
   show 1 + 1 * stateListLength 1 3 1 = 897
   decide
 
-/-- **The decision height of the identity flow `(x, a) → (x, a)`** (the module overview of
-`Width/ShiftGradedDecision.lean`): `decisionHeight = 2^899`. -/
-theorem decisionHeight_identity (b a : Symbol) :
-    decisionHeight (programme (flowsOn b fun _ : Unit => identityFlow a)) b
-      (fun _ => identityFlow a) (fun _ => 0) [()] = 2 ^ 899 := by
-  rw [decisionHeight, wordHeightBound_identity]
-
-/-- The bound `h' + h' ν'` of the negative test `(x, a) → (d, x)` is `1 + 896`, as its
-`flowSymbols` is `[b, a, d]`. -/
+/-- **The decision height of the negative test `(x, a) → (d, x)`**: the bound `h' + h' ν'` at
+which `shiftGradedCheck` would look for ground values is `1 + 896`, as its `flowSymbols` is
+`[b, a, d]`. -/
 theorem wordHeightBound_clashing (b a d : Symbol) :
     wordHeightBound (clashingProgramme b a d) b (fun _ => clashingFlow a d) (fun _ => 0) [()] =
       897 := by
   rw [wordHeightBound, clashingProgramme, positionIndices_flowsOn]
   show 1 + 1 * stateListLength 1 3 1 = 897
   decide
-
-/-- **The decision height of the negative test `(x, a) → (d, x)`** is `2^899`, the height at
-which `shiftGradedCheck` would look for ground values. -/
-theorem decisionHeight_clashing (b a d : Symbol) :
-    decisionHeight (clashingProgramme b a d) b (fun _ => clashingFlow a d) (fun _ => 0) [()] =
-      2 ^ 899 := by
-  rw [decisionHeight, wordHeightBound_clashing]
 
 end DecisionHeights
 

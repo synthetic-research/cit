@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 # The largest residuals at rank two: the witness
 
 The second half of Theorem "Largest residuals", being placed in Paper IV (Resources) Section 3.4
-after Theorem 3.8 (RES-018) at main 1bc4e5e9: for `h ≥ 1` and `m ≥ 2h + 1`, a path of
+after Theorem "Polynomial residuals" (RES-018): for `h ≥ 1` and `m ≥ 2h + 1`, a path of
 `h(h + 1)/2` balanced flows of rank at most `2`, with arguments of at most `m` nodes and height at
 most `h` and with one symbol `c` besides their variables, whose residual has a left argument of
 exactly `M(m, h)` nodes (`residual_witness`); the reversed path reaches it in the right argument
@@ -589,7 +589,7 @@ theorem blocks_facts (hh : 1 ≤ h) (hm : 2 * h + 1 ≤ m) :
       _ = (n + 1 + 1) * (n + 1 + 2) := by ring
 
 /-- **Theorem "Largest residuals"**, the witness (being placed in Paper IV (Resources)
-Section 3.4 after Theorem 3.8 (RES-018) at main 1bc4e5e9): for `h ≥ 1` and `m ≥ 2h + 1`, the path
+Section 3.4 after Theorem "Polynomial residuals" (RES-018)): for `h ≥ 1` and `m ≥ 2h + 1`, the path
 `F_0, C_{0,1}, …, C_{0,h-2}, J_0, …, F_{h-2}, J_{h-2}, Z` of `h(h + 1)/2` balanced flows of rank
 at most `2`, with arguments of at most `m` nodes and height at most `h` and no shared variables,
 has a principal product (Definition 2.4, RES-005), and every principal unifier sends its first
@@ -610,20 +610,24 @@ theorem residual_witness (c : Symbol) (hh : 1 ≤ h) (hm : 2 * h + 1 ≤ m) :
   rw [hall μ hμ, ← one_add_twoHoleBound_zero]
   exact nodes_top (c := c) hm (by omega)
 
-/-- The reversed witness reaches `M(m, h)` in the right argument of its residual. -/
+/-- The reversed witness has a principal product, the same equations having the same principal
+unifiers (`principal_reverse_iff`), and every principal unifier gives it a residual whose right
+argument has `M(m, h)` nodes. -/
 theorem residual_witness_reversed (c : Symbol) (hh : 1 ≤ h) (hm : 2 * h + 1 ≤ m) :
     (reversePath (witnessPath c m h)).freshScopes ∧
       (reversePath (witnessPath c m h)).allRules (rankTwoFlow m h) ∧
+      (∃ μ, Principal (reversePath (witnessPath c m h)).equations μ) ∧
       ∀ μ, Principal (reversePath (witnessPath c m h)).equations μ →
         nodes ((reversePath (witnessPath c m h)).last.subst μ) = largestResidual m h := by
-  obtain ⟨hs, hp, -, -, hall⟩ := residual_witness c hh hm
+  obtain ⟨hs, hp, -, ⟨μ₀, hμ₀⟩, hall⟩ := residual_witness c hh hm
   refine ⟨freshScopes_reverse _ hs, (reversePath _).allRules_mono
-    (fun _ _ hr => rankTwoFlow_symm hr) (allRules_reverse _ hp), fun μ hμ => ?_⟩
+    (fun _ _ hr => rankTwoFlow_symm hr) (allRules_reverse _ hp),
+    ⟨μ₀, (principal_reverse_iff _ μ₀).mpr hμ₀⟩, fun μ hμ => ?_⟩
   rw [last_reverse]
   exact (hall μ ((principal_reverse_iff _ μ).mp hμ)).2
 
 /-- **Theorem "Largest residuals"** (being placed in Paper IV (Resources) Section 3.4 after
-Theorem 3.8 (RES-018) at main 1bc4e5e9): for `h ≥ 1` and `m ≥ 2h + 1`, among the residuals of
+Theorem "Polynomial residuals" (RES-018)): for `h ≥ 1` and `m ≥ 2h + 1`, among the residuals of
 the paths of balanced flows of rank at most `2` whose arguments have at most `m` nodes and height
 at most `h`, with fresh scopes and a principal product, the largest number of nodes of an
 argument is `M(m, h)`, for any type of symbols with at least one symbol `c`. -/
@@ -640,7 +644,7 @@ theorem largest_residuals (c : Symbol) (hh : 1 ≤ h) (hm : 2 * h + 1 ≤ m) :
     witnessPath c m h, hs, hp, hex, fun μ hμ => (hall μ hμ).2⟩
 
 /-- **Theorem "Largest residuals"** with the remark after it (being placed in Paper IV (Resources)
-Section 3.4 after Theorem 3.8 (RES-018) at main 1bc4e5e9), for all `m ≥ 1` and `h`: the largest
+Section 3.4 after Theorem "Polynomial residuals" (RES-018)), for all `m ≥ 1` and `h`: the largest
 number of nodes of an argument of a residual is `M(m, min(h, ⌊(m - 1)/2⌋))`; so it is
 `M(m, ⌊(m - 1)/2⌋)` for `3 ≤ m < 2h + 1`, and `1` for `m ≤ 2`. Below the height `1` the flow
 `[c, c]` alone reaches it. -/

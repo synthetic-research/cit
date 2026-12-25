@@ -973,6 +973,9 @@ $c_1$; $h$ & the code $c_{(0)}() = \lst(\nil)$, which is the term $c_1$
 $m_0$; $d$, $d^k$ & the scalar of the nullary mix rule; the series of the
   proof of $\vdash {?\alpha}, {?\alpha^*}$, and its powers &
   Thm.~\ref{thm:mell-sound}, Thm.~\ref{thm:no-lift} \\
+$\mathcal C$; $\mu$; $f^\sharp$ & $\Kar(\Prog)$ or $\Kar(\Cfg)$; the scalar
+  of the binary mix rule; the promotion of $f$, $\pk(f)$ over $\Kar(\Prog)$
+  & Lem.~\ref{copying:lem-cut-series}, Rem.~\ref{copying:rem-cut-order} \\
 $c$; $h$ & $c_{(1, 1)}(\nil, \nil)$, an inaccessible code; the test $[\sy
   b^-(c)]$ & Thm.~\ref{thm:no-lift} \\
 $y_1$, $y_2$ & the tests $[\sy b_i^-(c_{(3)}(\nil, \nil, \nil))]$ of
@@ -1207,6 +1210,46 @@ $\mathcal K$, $t_\mu$ & the laws of the sums of counts with laws in
 $\pi_{a, b}$, $h_{\mathcal M}$ & the proofs and the uniform points of
   Prop.~\ref{cfg:prop-rational-means} & App.~\ref{cfg:app-rational-means}
   \\
+$L_T$, $i_T$, $p_T$; $h_{S;T}$; clean & an expansion $T$ of a formula,
+  with its interface and morphisms; the component of $h$ at expansions
+  $S$ and $T$; a series without plain terms & Sec.~\ref{cfg:generic} \\
+$a_{j, T, m, r}$, $c_{j, T, m, r}$; $s_j$; owned & a probe of a name $j$
+  and its marker; the generic point of $j$; a plain term that is a marker
+  or tag pair of a name, and a series whose plain terms all are &
+  Sec.~\ref{cfg:generic} \\
+$G$, linear, reusable; $\mathrm{ser}(d)$ & a generic input and its two
+  kinds of slot; the series of a derivation $d$ with parameters &
+  Sec.~\ref{cfg:generic} \\
+$\mathrm{val}(e)$; $S^c_A$, $M_c$; $s_k(v)$; $G_M$ & the value of an
+  expression; the series of the derivations of ${} \vdash A$ with names
+  in $c$, and $S^c_{\unitp}$; $\mathrm{ev}_B \circ (v \otimes s_k)$; the
+  points that a set $M$ of scalars gives each formula &
+  Sec.~\ref{cfg:generic} \\
+$\lb \pi \rb_{\mathcal V}$, $\lb \pi \rb_{\mathbb N}$ & the relation of a
+  proof in the relational model with the sets $V_\alpha$ of $\mathcal V$,
+  and with $\mathbb N$ for every atom & Sec.~\ref{cfg:equal-series} \\
+$\mathcal N(\pi)$; $R \equiv R'$; $\mathrm{Tay}(R)$ & the structure of a
+  cut-free proof; equivalent structures; the Taylor expansion of a
+  structure & Def.~\ref{cfg:def-structures} \\
+$\lb R \rb$; crossing & the series of a structure; a passage of a premise
+  of a ${?}$-cell through the border of a box &
+  Sec.~\ref{cfg:equal-series} \\
+$T[m]$; $\mathrm{rel}(h)$; wired & the labelled shape of an expansion
+  with the labels $m$; the relation of a morphism, read through
+  expansions; a configuration of one-variable literals whose variables
+  occur twice each, and a morphism whose configurations of positive weight
+  all are & Sec.~\ref{cfg:equal-series} \\
+complete; $\rho_X(L)$, $\rho(K)$ & an argument that is a code whose terms
+  on the symbols of exponentials are complete; the point of a multiset of
+  literals, and of a configuration & Sec.~\ref{cfg:equal-series} \\
+$u_j$, $v_j$, $w_k$; $\pi_\beta$, $P(f)$, $C_\beta(f)$ & the atoms and
+  copies of Prop.~\ref{cfg:prop-two-elements}; the proof with the wiring
+  $\beta$, and the two multisets of its relation &
+  App.~\ref{cfg:app-two-elements} \\
+$K_{n,n'}$; $\pi_{n,0}$, $\pi_{m,a,b}$ & the configuration of
+  ${!\unitp} \vdash {!\unitp}$ with $n$ input and $n'$ output literals;
+  the proofs and series of Rem.~\ref{cfg:rem-one-configuration} &
+  Rem.~\ref{cfg:rem-one-configuration} \\
 % ---------------------------------------------------------------------------
 \midrule
 \multicolumn{3}{@{}l}{\emph{Scope, related work, open problems}
@@ -1299,6 +1342,9 @@ $\kappa$, $\kappa^M$; $g'$, $\hat g$; $\zeta$ & $g \mapsto \der \circ g$
   and $g \mapsto \der^M \circ g$; a morphism $1 \to M^M$ and its
   transpose; an isomorphism of comonoids that does not exist &
   App.~\ref{copying:app-second-exponential} \\
+(P1)--(P3); $\mathrm{Cut}_n(\pi_1, \pi_2)$ & the properties of promotion
+  used in cut elimination; $n$ cuts of $\pi_1$ with designated copies in
+  $\pi_2$ & App.~\ref{copying:app-cut-series} \\
 $\varphi_2$; $\varphi_2^{\otimes}$ & the idempotent of ${!!\{\sy a\}}$,
   or of ${!!\Psi}$ in App.~\ref{copying:app-empty-code}, also used in
   App.~\ref{copying:app-no-lift} and~\ref{copying:app-closure-depth-two};
