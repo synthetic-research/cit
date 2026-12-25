@@ -165,8 +165,15 @@ set.
   \end{leftdisplay}
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper; computed, (2) in the exact-conditions
-% check of Appendix app:checks
+% status: Lean: in every linear contraction system, with Req(L) the types
+% with a partner in L, so in stellar resolution, Contraction.labelledSystem,
+% whose partners are complementary literals: (1)
+% Contraction.LinearContractionSystem.full_of_presented_subset, and (2)
+% Contraction.LinearContractionSystem.full_iff_presented_inter_subset and,
+% for the first reading,
+% Contraction.LinearContractionSystem.full_iff_union_presented_inter_eq,
+% at main 0ade002e; computed, (2) in the exact-conditions check of
+% Appendix app:checks
 
 Part~(1) holds because complementarity is symmetric: an edge
 $\{\ell, \ell'\}$ of $\Graph_B[L]$ has $\ell \in \Req(\{\ell'\}) \subseteq
@@ -1282,11 +1289,22 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 % z Lambda_L[[z]], T with no position on A, and two requirement sets under
 % (a) and (b) of Corollary cor:two-requirements,
 % Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements,
-% at main 03078634; by hand: programmes with labels, groups and their
-% requirements, their sums with mu(X + Y) = mu(X) + mu(Y), and the
-% requirement clause, through Theorem thm:correspondence, and (a), (b) and
-% no position on A from (P1), (P2) and the representation invariant, proof
-% in the paper; computed, checks C2 and L5 of Appendix app:checks
+% at main 03078634; for programmes over R_k of a linear contraction system,
+% finite in each degree, with their requirements and the representation
+% invariant, under (P1) and (P2), the theorem on their series with mu(X_A)
+% read as log E_{A,Req(X)}[e^{mu(X)}],
+% Contraction.LinearContractionSystem.Programme.algebraExecution_algebraExecution_sum,
+% with the sum Contraction.LinearContractionSystem.Programme.sum, its
+% requirement and mu(X + Y) = mu(X) + mu(Y),
+% Contraction.LinearContractionSystem.GroupoidOver.series_sum, and (a), (b)
+% and no position on A from (P1), (P2) and the representation invariant,
+% Contraction.LinearContractionSystem.twoRequirements_union_of_privacy and
+% Contraction.LinearContractionSystem.covering_union_of_disjoint,
+% at main 0ade002e; by hand: a programme read as a programme over R_k of
+% stellar resolution, and the execution X_A as a programme finite in each
+% degree with Req(X_A) = Req(X) and mu(X_A) = log E_{A,Req(X)}[e^{mu(X)}],
+% through Theorem thm:correspondence, which gives the requirement clause,
+% proof in the paper; computed, checks C2 and L5 of Appendix app:checks
 
 \begin{proof}
 Let $R := \Req(X) \cup \Req(Y)$, the requirement of $X + Y$ and of
