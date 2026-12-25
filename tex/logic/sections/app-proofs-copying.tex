@@ -1952,12 +1952,216 @@ with $\sum_j s_j (j - f_j) = n - 1$, and $\frac{n-1}{n} t_3$ gives $(n -
 induction both marginals satisfy the least lift. \qed
 
 % ---------------------------------------------------------------------------
+\subsubsection{Proof of Lemma~\ref{copying:lem-cut-series}}\label{copying:app-cut-series}
+% ---------------------------------------------------------------------------
+
+\emph{Promotion.} In both categories the promotion of a morphism $f
+\colon {!\Psi_1} \otimes \dots \otimes {!\Psi_k} \to \Psi$ is a morphism
+$f^\sharp$ into ${!\Psi}$ with
+\begin{leftdisplay}
+&\text{(P1)}\quad \der \circ f^\sharp = f,\\
+&\text{(P2)}\quad \weak \circ f^\sharp = \weak^{\otimes k}, \qquad \dup
+  \circ f^\sharp = (f^\sharp \otimes f^\sharp) \circ \delta,\\
+&\text{(P3)}\quad g^\sharp \circ \bigl(\mathrm{id} \otimes
+  (f^\sharp)^{\otimes n}\bigr) = \bigl(g \circ (\mathrm{id} \otimes
+  (f^\sharp)^{\otimes n})\bigr)^\sharp,
+\end{leftdisplay}
+where $\weak^{\otimes k}$ and $\delta$ are the counit and the
+comultiplication of the tensor of the comonoids $({!\Psi_i}, \weak,
+\dup)$, and $g \colon {!\Phi_1} \otimes \dots \otimes {!\Phi_l} \otimes
+{!\Psi}^{\otimes n} \to \Phi$. Over $\Kar(\Cfg)$, $f^\sharp$ is the
+morphism of comonoids with (P1) (Theorem~\ref{copying:thm-lafont}(5) and
+Corollary~\ref{cfg:cor-free-exponential}), and (P3) holds as both sides
+are morphisms of comonoids with the same dereliction
+(Appendix~\ref{cfg:app-cut}, case~(c)). Over $\Kar(\Prog)$, $f^\sharp =
+\pk_S(f) = J(\tilde f)$, where $\tilde f \colon N\Psi_1 \times \dots
+\times N\Psi_k \to N\Psi$ is the morphism of $\Kar(\Kc)$ that corresponds
+to $f$ under $J \dashv N$ (Subsection~\ref{copying:mell}). Then (P1) holds
+as $\der$ is the counit. Every morphism of the cartesian category
+$\Kar(\Kc)$ respects the morphisms to the terminal object and the
+diagonals, and $J$ sends those of $N\Psi$ to $\weak$ and $\dup$, and
+those of a product to the counit and the comultiplication of the tensor
+of the comonoids (Lemma~\ref{lem:cartesian}(2),
+Appendix~\ref{copying:app-exponential}); this gives (P2). The bijection
+of the adjunction is natural in the source: $g \circ J(h)$ corresponds to
+$\tilde g \circ h$ for every morphism $h$ of $\Kar(\Kc)$. With $h :=
+\mathrm{id} \times \tilde f^{\times n}$, for which $J(h) = \mathrm{id}
+\otimes (f^\sharp)^{\otimes n}$, this is (P3). Below, the exponential
+enters only through (P1), (P2) and (P3).
+
+\emph{Part~(2).} Over $\Kar(\Cfg)$ it is Lemma~\ref{cfg:lem-cut}. Its
+proof in Appendix~\ref{cfg:app-cut} uses the exponential only through
+(P3), in case~(c) for a promotion, where cofreeness gives uniqueness,
+through (P1), in~(d4), and through (P2), in~(d5) and~(d6); every other
+equation there holds in every symmetric monoidal closed category.
+$\Kar(\Prog)$ is one, being compact closed (Lemma~\ref{lem:karoubi}(1)),
+with $A \multimap B$ on $\lb A \rb^* \otimes \lb B \rb$. The rule-by-rule
+reading there is the series of the translation into the one-sided
+calculus, in which the left rule of $\tp$ and the right rule of
+$\multimap$ are par rules, which keep the series, and the left rule of
+$\multimap$ is a tensor rule. So the same procedure proves~(2) over
+$\Kar(\Prog)$.
+
+\emph{Part~(1): reading.} Both categories are compact closed
+(Lemma~\ref{lem:karoubi}(1), Subsection~\ref{cfg:biproducts}). The
+object of $F^*$ is the dual of that of $F$; those of $F \tp G$ and $F \tm
+G$ are $\lb F \rb \otimes \lb G \rb$, those of $\unitp$ and $\unitm$ the
+unit, and that of ${?F}$ is $({!\lb F^* \rb})^*$. Write $\lb \Delta \rb$
+for the tensor of the objects of a list $\Delta$. A proof of ${\vdash}
+\Delta^*, \Gamma$ may then be read as a morphism from $\lb \Delta \rb$ to
+$\lb \Gamma \rb$, for any split of its conclusion into $\Delta^*$ and
+$\Gamma$; the readings for different splits are transposes of one
+another. In these readings an axiom is an identity, an exchange a
+symmetry and a cut a composite; the tensor rule is the tensor, the binary
+mix rule the tensor with $\mu$, the nullary mix rule $m_0$, and the rule
+of $\unitp$ the identity of the unit; the par rule and the rule of
+$\unitm$ keep the morphism, up to a unitor; a dereliction, a weakening or
+a contraction of ${?B}$, with ${?B}$ read in the source as ${!\lb B^*
+\rb}$, composes with $\der$, $\weak$ or $\dup$; and a promotion of a
+proof of ${\vdash} {?\Gamma'}, B$, read as $f \colon \lb {!\Gamma'^*} \rb
+\to \lb B \rb$, gives $f^\sharp$. This is the series of
+Subsection~\ref{copying:mell} and of Theorem~\ref{cfg:thm-sound}.
+
+\emph{Orientation.} The two cut formulas $A$ and $A^*$ are not both of the
+form ${?C}$. Call $\pi_1$ the premise whose cut formula $A$ is not of this
+form, and $\pi_2$ the other, choosing either when neither cut formula has
+this form. A formula of the context of a promotion has the form ${?C}$.
+So if $\pi_1$ ends with a promotion, $A$ is its principal formula; and if
+$\pi_2$ ends with a promotion, every copy of $A^*$ in its conclusion lies
+in its context, as $A^* = {!D}$ would give $A = {?D^*}$.
+
+\emph{Multiple cuts.} For $\pi_1$ of ${\vdash} \Gamma, A$ and $\pi_2$ of
+${\vdash} \Delta, (A^*)^n$ with $n \ge 1$ designated copies of $A^*$, the
+multiple cut $\mathrm{Cut}_n(\pi_1, \pi_2)$, of ${\vdash} \Gamma^n,
+\Delta$, stands for $n$ cuts, one at each designated copy, each with its
+own copy of $\pi_1$ \cite[p.~11]{Bierman1994}; over $\Kar(\Prog)$ every
+copy of a subproof, here and below, carries fresh packed symbols, and its
+series is that of the subproof with its packed symbols renamed. The
+multiple cut occurs only with $n = 1$ or $A = {!B}$, and every step below
+keeps this so. Read $\pi_1$ as
+$f \colon \lb \Gamma^* \rb \to \lb A \rb$ and $\pi_2$ as $g \colon \lb A
+\rb^{\otimes n} \otimes \lb \Delta_1^* \rb \to \lb \Delta_2 \rb$, for a
+split of $\Delta$ into $\Delta_1$ and $\Delta_2$; the multiple cut reads
+$g \circ (f^{\otimes n} \otimes \mathrm{id})$, up to symmetries. As in
+Appendix~\ref{cfg:app-cut}, a topmost multiple cut, with cut-free
+premises, is reduced in the order (a) to (d) below, by induction on the
+size of $A$ and then on the sum of the depths of $\pi_1$ and $\pi_2$. Each
+case replaces it by subproofs of $\pi_1$ and $\pi_2$, copies of them,
+rules, and multiple cuts on a smaller formula or on $A$ with a smaller sum
+of depths, which are reduced first, innermost first. Replacing topmost
+cuts one at a time then removes every cut, by induction on the number of
+cuts.
+
+\emph{(a) An axiom.} If $\pi_1$ is an axiom, the multiple cut becomes
+$\pi_2$; if $\pi_2$ is one, so that $n = 1$, it becomes $\pi_1$.
+
+\emph{(b) The last rule of $\pi_1$ does not introduce $A$.} By the
+orientation it is not a promotion. It is an exchange, a par rule, the rule
+of $\unitm$, a dereliction, a weakening or a contraction, on $\Gamma$, or
+a tensor or binary mix rule with $A$ in one premise $\pi'_1$. The multiple
+cut becomes $\mathrm{Cut}_n(\pi'_1, \pi_2)$ followed by $n$ copies of the
+rule, each copy of a rule with two premises with its own copy of the other
+premise $\pi_c$. With $f = f' \circ r$ for a rule with one premise, and
+$f = \nu \otimes f' \otimes f_c$, up to symmetries, for a rule with two
+premises, where $\nu$ is $\mathrm{id}_I$ for the tensor rule and $\mu$ for
+the mix rule,
+\begin{leftdisplay}
+&g \circ \bigl((f' \circ r)^{\otimes n} \otimes \mathrm{id}\bigr) = \bigl(g
+  \circ (f'^{\otimes n} \otimes \mathrm{id})\bigr) \circ (r^{\otimes n}
+  \otimes \mathrm{id}),\\
+&g \circ \bigl((\nu \otimes f' \otimes f_c)^{\otimes n} \otimes
+  \mathrm{id}\bigr) = \nu^{\otimes n} \otimes \bigl(g \circ (f'^{\otimes n}
+  \otimes \mathrm{id})\bigr) \otimes f_c^{\otimes n},
+\end{leftdisplay}
+by the interchange law, up to symmetries, as scalars commute with
+composites and tensors.
+
+\emph{(c) The last rule of $\pi_2$ does not act on a designated copy.} By
+(a) and~(b), $\pi_1$ ends with the rule that introduces $A$. If the rule
+has one premise $\pi'_2$ (an exchange, or a par rule, the rule of
+$\unitm$, a dereliction, a weakening or a contraction on $\Delta$), it
+comes after $\mathrm{Cut}_n(\pi_1, \pi'_2)$, by the interchange law and,
+for an exchange, the naturality of the symmetry. A tensor or
+binary mix rule with $k$ designated copies in its first premise is applied
+to $\mathrm{Cut}_k(\pi_1, \cdot)$ and $\mathrm{Cut}_{n-k}(\pi_1, \cdot)$,
+omitting a cut of no copy, by the interchange law, $\mu$ again moving out.
+If it is a promotion, of a proof $\pi'_2$ of ${\vdash} {?\Delta'},
+({?B^*})^n, D$, then $A = {!B}$ by the orientation, and $\pi_1$ is the
+promotion of some $\pi'_1$ of ${\vdash} {?\Gamma'}, B$. With $g' \colon \lb
+{!\Delta'^*} \rb \otimes {!\lb B \rb}^{\otimes n} \to \lb D \rb$ and $f_1
+\colon \lb {!\Gamma'^*} \rb \to \lb B \rb$ the readings of $\pi'_2$ and
+$\pi'_1$, the multiple cut becomes the promotion of $\mathrm{Cut}_n(\pi_1,
+\pi'_2)$, of context ${?\Delta'}, {?\Gamma'}^n$, by (P3) for $g'$ and
+$f_1$; a box enters a box only through its principal door.
+
+\emph{(d) Both rules introduce $A$.} By (a) and~(b), $A$ is not an atom.
+Except in (d6), when $n \ge 2$ the other $n - 1$ copies are first removed
+by a multiple cut of $\pi_1$ with the premise of the rule of $\pi_2$,
+which has a smaller depth, and we write each step for the one copy left.
+That copy's cut is reduced at once, so for $n \ge 2$ the result of~(d4) is
+$\mathrm{Cut}(\pi'_1, \mathrm{Cut}_{n-1}(\pi_1, \pi'))$ and that of~(d5) is
+$\mathrm{Cut}_{n-1}(\pi_1, \pi')$ followed by the weakenings, with $\pi'$
+the premise of the rule of $\pi_2$; both are of the form required above.
+$A$ has no main connective $\multimap$, so case~(d3) of
+Appendix~\ref{cfg:app-cut} does not arise.
+\begin{enumerate}
+\item[(d1)] The rule of $\unitp$ against the rule of $\unitm$, from a
+  proof $\pi'$: the cut becomes $\pi'$, as the first rule reads as the
+  identity of the unit and the second as a unitor.
+\item[(d2)] A tensor rule, from $\pi_a$ of ${\vdash} \Gamma_a, B$ and
+  $\pi_b$ of ${\vdash} \Gamma_b, C$, against a par rule, from $\pi'$ of
+  ${\vdash} \Delta, B^*, C^*$: the cut becomes $\mathrm{Cut}(\pi_b,
+  \mathrm{Cut}(\pi_a, \pi'))$, and likewise when the tensor rule is the
+  last rule of $\pi_2$; both sides read $g' \circ (f_a \otimes f_b)$, or
+  $(g_a \otimes g_b) \circ f'$, up to symmetries.
+\item[(d4)] The promotion of $\pi'_1$ against a dereliction, from $\pi'$ of
+  ${\vdash} \Delta, B^*$: the cut becomes $\mathrm{Cut}(\pi'_1, \pi')$, by
+  (P1).
+\item[(d5)] Against a weakening, from $\pi'$ of ${\vdash} \Delta$: the
+  cut becomes $\pi'$ followed by a weakening of each formula of
+  ${?\Gamma'}$, by (P2). The copy of $\pi_1$ is erased.
+\item[(d6)] Against a contraction, from $\pi'$ of ${\vdash} \Delta,
+  ({?B^*})^{n+1}$: the cut becomes $\mathrm{Cut}_{n+1}(\pi_1, \pi')$, with
+  a smaller sum of depths, followed by the contraction of the two copies
+  of each formula of ${?\Gamma'}$, by (P2). Here $\pi_1$ is copied.
+\end{enumerate}
+No step acts on a mix rule: the nullary rule has no formula, and the
+binary rule introduces none. The steps that copy or erase a premise, (b)
+and (c) for rules with two premises, (d5) and (d6), are equations that hold
+for any morphism in place of its reading, so also for readings with the
+factors $m_0$ and $\mu$. Every rule of the result is a copy of a rule of
+the first proof, or a weakening, a contraction or an exchange; this proves
+the last claim of~(1).
+
+\emph{The steps.} Each step above, and each step of
+Appendix~\ref{cfg:app-cut}, is an equation between the series before and
+after it that holds for all series of the subproofs it moves, copies or
+erases, so these may contain cuts; as the series of a proof is computed
+rule by rule, each step keeps the series wherever it is applied. The only
+step that moves a cut into a promotion through its context is the case of
+a promotion in~(c), here and in Appendix~\ref{cfg:app-cut}, and there
+$\pi_1$ ends with a promotion. This proves the sentence after the parts,
+for (1) and~(2).
+
+\emph{Part~(3).} It is Lemma~\ref{cfg:lem-mall-cut}: every step of cut
+elimination keeps the reading (Appendix~\ref{cfg:app-mall-cut}). The steps
+reach a cut-free proof by the induction of part~(1), with $n = 1$
+throughout and no orientation: a cut on a formula of the context of a rule
+for $\with$ becomes two cuts, one in each premise, each with a smaller sum
+of depths, and a cut of the rule for $B_1 \with B_2$ against the rule for
+a summand of $B_1^* \oplus B_2^*$ becomes one cut on $B_1$ or on $B_2$.
+
+\emph{The last sentence.} By (1) to (3), every proof has the series, or
+the reading, of a cut-free proof of its sequent, and a cut-free proof is a
+proof. \qed
+
+% ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{copying:lem-depth-two}}\label{copying:app-depth-two}
 % ---------------------------------------------------------------------------
 
-As in the first paragraph of Appendix~\ref{copying:app-no-lift}, a proof
-has the series of its cut-free forms, with or without the nullary mix
-rule. The subformulas of $\vdash {??\alpha^*}, \alpha$ are
+By Lemma~\ref{copying:lem-cut-series}(1), with or without the nullary mix
+rule, the series of the proofs are those of the cut-free proofs. The
+subformulas of $\vdash {??\alpha^*}, \alpha$ are
 ${??\alpha^*}$, ${?\alpha^*}$, $\alpha^*$ and $\alpha$, so the rules of a
 cut-free proof of it are the axiom $\vdash \alpha^*, \alpha$, the nullary
 mix rule, dereliction, weakening and contraction, all with at most one
@@ -2014,26 +2218,14 @@ these series are pairwise distinct. \qed
 \subsubsection{Proof of Theorem~\ref{thm:no-lift}}\label{copying:app-no-lift}
 % ---------------------------------------------------------------------------
 
-\emph{Proofs and their series.} A cut-free proof has the subformula
-property, and the cut elimination of MELL \cite{Girard1987} turns every
-proof into a cut-free one with the same conclusion. Its steps never apply
-to the nullary mix rule, whose conclusion is empty and so contains no cut
-formula, and they move, copy or erase whole subproofs, which may contain
-it; so they apply to MELL with this rule as well, and to the
-intuitionistic sequent calculus of MELL. With the binary mix rule, read as
-the sum of series, the procedure has one more commuting step: a cut on a
-formula of one premise of a binary mix rule moves into that premise, and
-the series does not change, by Lemma~\ref{lem:at-one}(X3), as the series
-of the other premise has no literal on the symbols of the cut; so it
-applies with both mix rules. The interpretation of a proof
-in a $*$-autonomous category with a linear exponential comonad does not
-change under cut elimination \cite[pp.~21 and~36, and \S\S7.4 and~7.6]{Mellies2009}, and the steps
-that copy or erase a subproof are naturality and comonoid equations that
-hold for any map in its place, as for the map $m_0$; so a proof has the
-series of its cut-free forms (Theorem~\ref{thm:mell-sound}). In these
-series, the tensor rule adds the series of its premises, weakening adds
-the empty series, and contraction and dereliction compose with the duals
-of $\dup$ and of $\der$.
+\emph{Proofs and their series.} By
+Lemma~\ref{copying:lem-cut-series}(1) and~(2), with or without each of
+the two mix rules, the binary one read as the sum of series, every proof
+has the series of a cut-free proof of its sequent in the same calculus,
+and a cut-free proof has the subformula property. In these series, the
+tensor rule adds the series of its premises, weakening adds the empty
+series, and contraction and dereliction compose with the duals of $\dup$
+and of $\der$.
 
 (1) Let $A$ interpret $\alpha$, in some kind. Weakening $\weak \colon
 {!(A^*)} \to \unitp$ is a map, so its dual, of the series $\zs$, is a map
@@ -2124,8 +2316,9 @@ are each derelicted exactly once, as the conclusion has no atom, and the
 other occurrences of ${?\alpha}$ and ${?\alpha^*}$ are weakened, and
 joined by contractions; by naturality and the laws of the comonoids
 $({!\Psi}, \weak, \dup)$, the series is that of the axiom followed by the
-two derelictions, $d$. With the first paragraph, every proof has the
-series $d$, or $m_0$ with the mix rule; so no $d^k$ with $k \ge 2$ is the
+two derelictions, $d$. By Lemma~\ref{copying:lem-cut-series}(1), every
+proof has the series $d$, or $m_0$ with the mix rule; so no $d^k$ with $k
+\ge 2$ is the
 series of a proof. At the other four foci, which accept scalars other
 than $\emptyconf$, such as $2\emptyconf$ or $[\nil]$, (1) applies.
 
@@ -2400,7 +2593,8 @@ weakenings. The formula ${!\beta}$ is introduced by a promotion of a
 sequent with $\beta$, which enters only through an axiom $\vdash \beta^*,
 \beta$. Its $\beta^*$ would have to become part of the formula $\alpha^*
 \tm {?\beta^*}$, which does not occur; so no cut-free proof exists, with
-or without the nullary mix rule, and by cut elimination no proof.
+or without the nullary mix rule, and by cut elimination
+(Lemma~\ref{copying:lem-cut-series}(1)) no proof.
 
 \emph{A uniform point.} The object of an atom is an interface, whose
 identity has clauses with one input and one output. So, at every
@@ -2453,7 +2647,8 @@ by a dereliction of one of ${?\alpha^*}$. As in the proof of
 Lemma~\ref{copying:lem-depth-two}, its series is $w_\beta + k [\sy
 b^-(c_1)]$, where $k \in \mathbb{N}$ counts the derelictions of weakened
 occurrences of ${?\alpha^*}$. As $\lambda \notin \mathbb{N}$, this
-contradicts cut elimination. \qed
+contradicts Lemma~\ref{copying:lem-cut-series}(1), by which every proof
+has the series of a cut-free proof. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{copying:thm-empty-code}}\label{copying:app-empty-code}
@@ -2938,8 +3133,8 @@ $\vdash {?\alpha} \tp {?\beta}$, the last rule introduces the formula
 ${?\alpha} \tp {?\beta}$, which is not of the form ${?C}$ or ${!C}$; so it
 is the tensor rule, with the premises $\vdash {?\alpha}$ and $\vdash
 {?\beta}$, and the series is $\emptyconf + \emptyconf = 2 \emptyconf$.
-By cut elimination, as in the proof of Theorem~\ref{thm:no-lift}, every
-proof has this series. \qed
+By Lemma~\ref{copying:lem-cut-series}(1), as in the proof of
+Theorem~\ref{thm:no-lift}, every proof has this series. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{scope:point-quotient}}\label{scope:app-point-quotient}
@@ -3561,9 +3756,8 @@ Proposition~\ref{copying:prop-not-complete}(1), the $q_\lambda$ are
 pairwise distinct uniform maps of $\vdash {!E}$; by~(1), the
 $f_{q_\lambda}$ are uniform, and as the only point of the empty tensor is
 $\zs$, with $q \circ \zs = q$, they are pairwise not point-equal. A proof
-with cuts has the series of its cut-free form, as cut elimination
-\cite{Girard1987} does not change the series \cite[pp.~21 and~36, and
-\S7.4]{Mellies2009}. In a cut-free proof of $\vdash {!E} \tp \gamma^*,
+with cuts has the series of a cut-free proof of its sequent
+(Lemma~\ref{copying:lem-cut-series}(1)). In a cut-free proof of $\vdash {!E} \tp \gamma^*,
 \gamma$, the last rule is the tensor, as the sequent is not an axiom and
 neither formula is a par or a formula ${?C}$; as $\vdash \gamma^*$ has no proof, its premises are
 $\vdash {!E}$, a promotion of a proof of $\vdash E$, which ends with a
@@ -3742,12 +3936,8 @@ with its dual. A copy of ${?(\alpha^* \tm {?\beta^*})}$ that is derelicted
 gives an occurrence of $\alpha^*$, which no axiom can pair, as $\alpha$
 occurs nowhere; so every copy is weakened, and then the $\beta$ of
 ${!\beta}$ meets no $\beta^*$. So the sequent has no cut-free proof, and by
-cut elimination no proof. Cut elimination for MELL \cite{Girard1987}
-extends to the units: a cut between the proof of $\vdash 1$ and the rule
-that adds $1^*$ is replaced by the premise of that rule, and a cut on
-another formula commutes with that rule as with the other rules with one
-premise. It extends to the mix rules as in the proof of
-Theorem~\ref{thm:no-lift} (Appendix~\ref{copying:app-no-lift}). Below the
+Lemma~\ref{copying:lem-cut-series}(1), which allows the units and both
+mix rules, no proof. Below the
 cone lift, by~(3), a uniform map would
 give a proof of ${!(\alpha \tp {!\beta})} \vdash {!\beta}$, which has none
 (Example~\ref{copying:ex-positive}(2)); so $f_{\mathrm{ex}}$ is not a

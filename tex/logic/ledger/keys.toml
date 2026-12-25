@@ -1042,6 +1042,62 @@ label = "cfg:lem-compounds"
 [LOG-548]
 label = "cfg:lem-balanced-blocks"
 
+[LOG-570]
+label = "cfg:cor-merging"
+
+[LOG-571]
+label = "cfg:lem-survive"
+
+[LOG-572]
+label = "cfg:cor-clean"
+
+[LOG-573]
+label = "cfg:lem-runs"
+
+[LOG-574]
+label = "cfg:lem-decode"
+
+[LOG-575]
+label = "cfg:lem-cut"
+
+[LOG-576]
+label = "cfg:lem-expose"
+
+[LOG-577]
+label = "cfg:thm-generic"
+
+[LOG-578]
+label = "cfg:cor-fresh"
+
+[LOG-579]
+label = "cfg:lem-term-points"
+
+[LOG-580]
+label = "cfg:lem-term-define"
+
+[LOG-581]
+label = "cfg:thm-atomic"
+
+[LOG-582]
+label = "cfg:cor-term-define"
+
+[LOG-583]
+label = "cfg:lem-continuation"
+
+[LOG-584]
+label = "cfg:lem-foci"
+
+[LOG-585]
+label = "cfg:thm-monoid-foci"
+
+[LOG-586]
+label = "cfg:thm-unit-monoids"
+
+[LOG-587]
+label = "cfg:rem-supply"
+
+[LOG-588]
+label = "cfg:rem-intrinsic"
 [LOG-610]
 label = "lem:leaf-part-blocks"
 
@@ -1062,3 +1118,60 @@ label = "thm:jumps"
 
 [LOG-633]
 label = "cor:erased-results"
+
+[LOG-650]
+label = "cfg:def-structures"
+
+[LOG-651]
+label = "cfg:thm-equal-series"
+
+[LOG-652]
+label = "cfg:lem-structure-relation"
+
+[LOG-653]
+label = "cfg:lem-structure-series"
+
+[LOG-654]
+label = "cfg:lem-series-relation"
+
+[LOG-655]
+label = "cfg:rem-equal-series-cuts"
+
+[LOG-656]
+label = "cfg:rem-finite-sets"
+
+[LOG-657]
+label = "cfg:prop-two-elements"
+
+[LOG-658]
+label = "cfg:lem-relational-points"
+
+[LOG-659]
+label = "cfg:cor-two-configurations"
+
+[LOG-660]
+label = "cfg:rem-one-configuration"
+
+[LOG-661]
+label = "cfg:prop-imll-units"
+
+[LOG-662]
+label = "cfg:rem-mll-unit"
+
+[LOG-663]
+label = "cfg:thm-crossed"
+
+[LOG-664]
+label = "cfg:lem-mix-units"
+
+[LOG-665]
+label = "cfg:lem-factorisations"
+
+[LOG-666]
+label = "cfg:lem-jumps"
+
+[LOG-700]
+label = "copying:lem-cut-series"
+
+[LOG-701]
+label = "copying:rem-cut-order"
