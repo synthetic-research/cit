@@ -804,7 +804,26 @@ Table~\ref{copying:table-foci} under multiplication.}
   \to B$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, in one set of symbols for
+% slack types on interfaces, at 16e0b024: of (1), that the type of a unit-free
+% multiplicative formula with distinct leaves, and of a sequent, is a slack
+% type, read over every model of the rules
+% Contraction.UniformPoints.OneSetExecution,
+% Contraction.UniformPoints.SlackInterpretation.meet and
+% Contraction.UniformPoints.SlackInterpretation.meet_seqTests; (3): at the
+% focus =lambda[ ], 0 < lambda < infinity, lambda^{-1}[ ] is a scalar whose
+% product with every accepted scalar is [ ], a map from the unit of the par to
+% that of the tensor, Contraction.UniformPoints.IsMixScalar, and the only one,
+% Contraction.AtOne.CfgSeries.isMixScalar_inv_smul_one and
+% Contraction.AtOne.CfgSeries.eq_inv_smul_one_of_isMixScalar; the product
+% with such a scalar carries the points of the tensor of two slack types on
+% disjoint interfaces to points of their par,
+% Contraction.UniformPoints.add_mem_mapsOn_of_isMixScalar, and for the types
+% of formulas it is a map from the tensor to the par,
+% Contraction.UniformPoints.SlackInterpretation.add_mem_points_par_of_tensor
+% and Contraction.UniformPoints.SlackInterpretation.add_mem_tests_tensor_of_par;
+% the rest of (1), (2), (4), and (3) on the objects of Kar(Cfg) that are not
+% interfaces, by hand
 
 \Slack\ types at a focus $\foc$ are the objects of Schalk and Steele's
 glueing of $\Kar(\Cfg)$ focused on the scalars that $\foc$ accepts, an
@@ -1036,7 +1055,28 @@ Fix a focus and a lift, in \slack\ types over $\Kar(\Cfg)$.
   the empty focus every multiple of the product reads it soundly.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, for unit-free
+% multiplicative linear logic in one set of symbols, for the interpretations
+% of Definition 8.17 with every atom on one symbol,
+% Contraction.AtOne.CfgSeries.slackInterpretation, at 16e0b024: (1) for a proof
+% without cut of a sequent with distinct leaves, with the linking pi, the
+% series e^pi is a point in every interpretation, at every focus,
+% Contraction.AtOne.CfgSeries.prod_wire_mem_seqPoints, and the cut rule gives
+% a point of its conclusion from points of its premises, with no cut
+% elimination, Contraction.AtOne.CfgSeries.expect_mem_seqPoints_cut; (2) for
+% the proof of the empty sequent by the nullary mix rule alone,
+% Contraction.UniformPoints.SlackInterpretation.seqPoints_nil; (3) for the
+% binary mix rule, read as lambda^{-1} times the product, a proof with m
+% binary mix rules has the point lambda^{-m} e^pi,
+% Contraction.AtOne.CfgSeries.smul_prod_wire_mem_seqPoints; read over every
+% model of the rules Contraction.UniformPoints.OneSetExecution, for the
+% interpretations with the snake property,
+% Contraction.UniformPoints.SlackInterpretation.mixSeries_mem_seqPoints,
+% Contraction.UniformPoints.SlackInterpretation.linkSeries_mem_seqPoints and
+% Contraction.UniformPoints.SlackInterpretation.cut_mem_seqPoints, which
+% Contraction.AtOne.CfgSeries.snake_slackInterpretation applies over Kar(Cfg)
+% by the identity law; the exponentials, the units, the lifts, the nullary mix
+% rule in other proofs, the last sentence of (3), and (4), by hand
 
 No cut elimination is used. The proof is in
 Appendix~\ref{cfg:app-sound}.
@@ -1313,7 +1353,23 @@ linear logic.
   net.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, the inclusions from nets,
+% in one set of symbols, for every formula, and so for every sequent, the par
+% of its formulas, TranscendentalSyntax.ProofNets.Sequent.par, and for the
+% interpretations of Definition 8.17 with every atom on one symbol,
+% Contraction.AtOne.CfgSeries.slackInterpretations, at 16e0b024: in (1) and (2), at
+% every focus, the empty one included, the series e^pi of a proof net pi is a
+% uniform point, Contraction.AtOne.CfgSeries.prod_wire_mem_slackUniformPoints,
+% through sequentialization; in (3), at =lambda[ ], 0 < lambda < infinity, the
+% series lambda^{1 - chi} e^pi of a mix net pi is a uniform point,
+% Contraction.AtOne.CfgSeries.smul_prod_wire_mem_slackUniformPoints, through
+% Fleury and Retor\'e's theorem; read over every model of the rules
+% Contraction.UniformPoints.OneSetExecution,
+% Contraction.UniformPoints.IsProofNet.linkSeries_mem_slackUniformPoints and
+% Contraction.UniformPoints.IsMixNet.mixSeries_mem_slackUniformPoints; e^pi
+% is the product of the identities of the pairs of pi,
+% Contraction.AtOne.CfgSeries.linkSeries_eq; the converse inclusions of (1) to
+% (3), and (4), by hand
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
