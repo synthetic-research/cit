@@ -45,8 +45,8 @@ whose minimal flat public rank is exactly 2^D. No infinite alphabet
 is required for this lower bound. -/
 theorem composition_amplification (D : Nat) :
     flatRank (F D) ≤ 3 ∧ flatRank (G D) ≤ 1 ∧
-    flatRank [outputFlow D] = 2^D ∧
-    (∀ s t, GroundPairs [outputFlow D] s t ↔
+    flatRank [fineFlow D] = 2^D ∧
+    (∀ s t, GroundPairs [fineFlow D] s t ↔
       ClassGroundSupport (add (operand (F D)) (operand (G D)))
         selected (GroundProbe.flowClause .a .b s t)) ∧
     (∀ L : List (Flow Sym),

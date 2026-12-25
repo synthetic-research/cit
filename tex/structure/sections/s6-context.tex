@@ -417,19 +417,25 @@ In the setting above:
 \end{enumerate}
 No finiteness is assumed for (1).
 \end{theorem}
-% status: partly Lean: for A in B and programmes whose clauses carry no
-% groups and whose requirements are presented,
-% Programme.expansionClass_surjective,
-% Programme.hiding_resolventsAgree,
-% Programme.expansionClass_injectiveAt_iff,
-% Programme.injectiveOn_of_countsAgree,
-% Programme.countsAgree_of_injectiveOn,
-% Programme.hiding_sameCounts_of_rigidPub,
-% Programme.rigidPub_of_isTree, Programme.rigidPub_of_finiteClasses,
-% at main 8438f77d; by hand: the general case, including clauses with groups
-% and requirements that are not presented, the counts from injectivity over
-% the residuals with finitely many direct classes, summed over degrees and
-% degree by degree, and the necessity of rigid_pub(A, B), proof in the paper
+% status: partly Lean: for programmes whose clauses carry no groups, for all
+% A and B: (1) Contraction.comparison_surjective,
+% Contraction.residual_comparison, Programme.hide_union_hide_sameClauses;
+% (2) the fibres, Contraction.comparison_eq_iff,
+% Contraction.finite_fibre_comparison,
+% Contraction.comparison_injectiveAt_iff, and the counts, for every reading
+% of residuals that does not separate variants, Contraction.counts_eq_iff_or,
+% Contraction.mk_direct_lt_staged_or, and refined by degree,
+% Contraction.countsByDegree_eq_iff_or,
+% Contraction.mk_direct_lt_staged_degree_or; (3)
+% Contraction.rigidPub_iff_or, with plain probes
+% Contraction.rigidPub_iff_embed_or, and Programme.rigidPub_of_isTree,
+% Programme.rigidPub_of_finiteClasses; for A in B, from which these follow,
+% Programme.expansionClass_surjective, Programme.expansionClass_eq_iff,
+% Programme.expansionClass_injectiveAt_iff, Contraction.counts_eq_iff,
+% Contraction.countsByDegree_eq_iff, on resolvents
+% Contraction.countsAgree_iff_injective, Programme.rigidPub_iff and
+% Programme.rigidPub_iff_embed; at main e8beedce; by hand: the general case, with
+% clauses with groups, proof in the paper
 
 The proof (Appendix~\ref{context:app-forgetting}) rests on one
 factorisation. An isomorphism $(\phi, g)$ over $Y + W$ between two
@@ -545,14 +551,26 @@ symbols.
 \end{enumerate}
 Neither rigidity nor finiteness is assumed.
 \end{theorem}
-% status: partly Lean: for A in B and programmes whose clauses carry no
-% groups and whose requirements are presented, (3), with the degrees
-% forgotten (each coefficient summed over all degrees), is
-% Contraction.weightedExecution_union_hide with
-% Contraction.tsum_inv_autCard_fibre, Contraction.tsum_groupoidWeight_fibre
-% and Contraction.finsum_inv_autCard_symmetricClass, at main 8438f77d; by
-% hand: (1), (2), the grading of (3) and its general case, including clauses
-% with groups and requirements that are not presented, proof in the paper
+% status: partly Lean: (1) for Z = Y + W, with Y the skeletal presentation of
+% X_A with its groups, X and W programmes whose clauses carry no groups and W
+% free of A, for every B, coefficient by coefficient at each degree and each
+% labelled list up to variants that keep labels,
+% Contraction.symmetricGradedWeightedExecution_eq_hidden, and summed over the
+% degrees, Contraction.tsum_symmetricGradedWeightedExecution_eq_hidden,
+% through μ((Y + W)_B) = μ((X + W)_{A ∪ B}),
+% Contraction.symmetricGradedWeightedExecution_eq, as in the proof of (3);
+% (3) for programmes whose clauses carry no groups, for all A and B: the
+% first identity, Contraction.finsum_inv_autCard_symmetricClass_or; the
+% second, coefficient by coefficient,
+% Contraction.gradedWeightedExecution_union_hide_or, and summed over the
+% degrees, Contraction.weightedExecution_union_hide_or; for A in B, from
+% which these follow, Contraction.finsum_inv_autCard_symmetricClass,
+% Contraction.tsum_inv_autCard_fibre,
+% Contraction.gradedWeightedExecution_union_hide,
+% Contraction.weightedExecution_union_hide and
+% Contraction.tsum_groupoidWeight_fibre; at main e8beedce; by hand: (1) for
+% other programmes with skeletal presentations, by the orbit-stabiliser
+% theorem, (2), and (3) for programmes with groups, proof in the paper
 
 \begin{proof}
 (1) is Lemma~\ref{lem:orbit-stabiliser} with $J'$ all indices. In (3), the

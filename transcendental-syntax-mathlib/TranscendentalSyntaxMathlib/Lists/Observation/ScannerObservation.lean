@@ -16,7 +16,7 @@ open scoped BigOperators ENNReal NNReal
 universe v w
 variable {Symbol : Type v} {M : Type w}
 
-/-! ## The scanner at F_fin, F_GoI and F_1 (Theorem 4.25, RES-043) -/
+/-! ## The scanner at F_fin, F_GoI and F_1 (Theorem 4.55, RES-043) -/
 section ScannerCanonical
 open ResourceInteraction ResourceScanner ResourceScanner.Split
 variable {K : Type}
@@ -115,7 +115,7 @@ theorem scanner_hidden_presentation_rank_lower_bound {J : Type} [Fintype J]
 end ScannerCanonical
 
 
-/-! ## The weighted operands `f_D` and `g_D` (Proposition 3.5, RES-015) give the point `u_D` of Theorem 4.25 (RES-043) -/
+/-! ## The weighted operands `f_D` and `g_D` (Proposition 3.8, RES-015) give the point `u_D` of Theorem 4.55 (RES-043) -/
 section ScannerOperands
 open ResourceInteraction ResourceScanner ResourceScanner.Split
 
