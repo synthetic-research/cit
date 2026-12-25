@@ -21,6 +21,9 @@ Mathlib, from its directory after its build; imports of Mathlib are not checked:
     lake env lean --run ../.github/scripts/CheckImports.lean --library TranscendentalSyntaxMathlib \
       --dependency TranscendentalSyntax
 
+A use of an equation lemma or an induction principle that Lean generates counts as a use of the
+module of its parent declaration (see `owner`).
+
 An import needed for a reason this check cannot see, such as notation, can be
 kept by ending its line with `-- import-check: keep`.
 
@@ -58,10 +61,13 @@ def isChecked (o : ImportOptions) (n : Name) : Bool :=
   o.library.isPrefixOf n && n != o.library
 
 /-- Equation and induction lemmas are generated in whichever module first needs
-them, so a use of one counts as a use of its parent declaration. -/
+them, so a use of one counts as a use of its parent declaration. The equation lemmas are the
+names that Lean reserves for them, `f.eq_1`, `f.eq_2`, ..., `f.eq_def` and `f.eq_unfold`
+(`Lean.Meta.isEqnLikeSuffix`). Any other name under a declaration, such as a theorem
+`f.eq_iff` stated in a module, is a declaration of that module. -/
 def owner (env : Environment) : Name → Name
   | c@(.str p s) =>
-    if (s.startsWith "eq_" || s == "induct" || s == "mutual_induct" ||
+    if (Lean.Meta.isEqnLikeSuffix s || s == "induct" || s == "mutual_induct" ||
         s == "fun_cases" || s == "induct_unfolding") && env.contains p then p else c
   | c => c
 
