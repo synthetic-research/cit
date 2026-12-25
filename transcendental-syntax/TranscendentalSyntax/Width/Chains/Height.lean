@@ -123,9 +123,10 @@ theorem principal_height (p : Path Symbol) (hs : p.freshScopes)
     rw [hl] at h
     exact Nat.le_trans (height_le_subst θ _) h
 
-/-- **Theorem 3.8** (Paper IV at e2082f50, RES-018), *Polynomial residuals*,
+/-- **Theorem "Polynomial residuals"** (Paper IV, RES-018),
 with the weaker bound `(1 + 2m)(h + 1)^2 + m` (Paper IV's
-`(1 + m)h(h + 1)/2 + m` is proved by hand): the explicit size of both
+`(1 + m)h(h + 1)/2 + m`, for flows of rank at most `2`, is proved in the second package,
+`Contraction.Residuals.residual_nodes_le_polynomial`): the explicit size of both
 principal endpoints is polynomial in the largest size and height of the
 rules, independent of word length. -/
 theorem principal_size (p : Path Symbol) (hs : p.freshScopes)

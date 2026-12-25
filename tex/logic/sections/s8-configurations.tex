@@ -172,7 +172,32 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
   a\}$, with the sign $+$, $e^f = e^{f'}$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for interfaces as finite types of signed ports, in
+% place of the paper's interfaces in one set of symbols, the theorem without
+% the composition law of (3), in one statement,
+% Contraction.AtOne.CalculusCfg.compactClosed. Cfg is Prog of the series at 1
+% under the product, which satisfy the rules of execution,
+% Contraction.AtOne.SortedCfgSeries.executionRules, so that (1) and (2) need
+% no Lemma 8.2: (1) Contraction.AtOne.CalculusCfg.symmetricCategory,
+% Contraction.AtOne.CalculusCfg.rigidCategory and
+% Contraction.AtOne.CalculusCfg.exponential_structure; (2)
+% Contraction.AtOne.CalculusCfg.sum, Contraction.AtOne.CalculusCfg.smul,
+% Contraction.AtOne.CalculusCfg.comp_sum,
+% Contraction.AtOne.CalculusCfg.sum_comp,
+% Contraction.AtOne.CalculusCfg.tensorHom_sum,
+% Contraction.AtOne.CalculusCfg.sum_tensorHom,
+% Contraction.AtOne.CalculusCfg.comp_zero,
+% Contraction.AtOne.CalculusCfg.zero_comp,
+% Contraction.AtOne.CalculusCfg.comp_val_of_unit and
+% Contraction.AtOne.CalculusCfg.id_unit_val; of (3), the identities and the
+% tensor products, Contraction.AtOne.CalculusCfg.exponential_id and
+% Contraction.AtOne.CalculusCfg.exponential_tensorHom; (4)
+% Contraction.AtOne.CalculusCfg.exponential_injective_of_ne_top, which needs
+% finite weights on one side only,
+% Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput and
+% Contraction.AtOne.CalculusCfg.exponential_witness, at 50942044. By hand: the
+% composition law of (3), which rests on Lemma 8.2, and the paper's interfaces
+% in one set of symbols
 
 The identity law is proved as in $\Prog$. A configuration
 with $k_{\sy a}$ literals on each symbol $\sy a$ of $S$ meets $W^m$ in a
