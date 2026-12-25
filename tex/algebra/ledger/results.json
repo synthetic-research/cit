@@ -925,17 +925,17 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean",
-     "line": 132
+     "line": 133
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean",
-     "line": 186
+     "line": 187
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_pairsValued",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean",
-     "line": 171
+     "line": 172
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation",

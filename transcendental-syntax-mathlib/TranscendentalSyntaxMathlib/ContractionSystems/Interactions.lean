@@ -57,13 +57,14 @@ variable {Y : Type u} [Groupoid.{v} Y] (X : K.GroupoidOver Y)
 
 /-! ## Sets of pairs with a property -/
 
-/-- A property of the sets of pairs of positions of families, kept by the morphisms of families. -/
+/-- A property of the sets of pairs of positions of families, kept by the morphisms of families.
+The families are indexed by finite types in `Type`. -/
 structure PairProperty where
   /-- The property. -/
-  holds : ∀ F : IndexedFamily Y, Finset (Sym2 (X.FamPos F)) → Prop
-  holds_image {F F' : IndexedFamily Y} (f : F ⟶ F') (N : Finset (Sym2 (X.FamPos F))) :
+  holds : ∀ F : IndexedFamily.{u, 0} Y, Finset (Sym2 (X.FamPos F)) → Prop
+  holds_image {F F' : IndexedFamily.{u, 0} Y} (f : F ⟶ F') (N : Finset (Sym2 (X.FamPos F))) :
     holds F' (N.image (Sym2.map (X.posMap f))) ↔ holds F N
-  isFamMatching {F : IndexedFamily Y} {N : Finset (Sym2 (X.FamPos F))} :
+  isFamMatching {F : IndexedFamily.{u, 0} Y} {N : Finset (Sym2 (X.FamPos F))} :
     holds F N → X.IsFamMatching F N
 
 variable {X}
