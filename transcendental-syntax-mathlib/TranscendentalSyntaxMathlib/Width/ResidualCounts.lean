@@ -4,7 +4,7 @@ import Mathlib.Algebra.BigOperators.Intervals
 # The numbers of Theorem "Largest residuals"
 
 The numbers of Theorem "Largest residuals", being placed in Paper IV (Resources) Section 3.4 after
-Theorem 3.8 (RES-018) at main 1bc4e5e9, and of the appendix paragraph "Counting regions at rank
+Theorem "Polynomial residuals" (RES-018), and of the appendix paragraph "Counting regions at rank
 two" that proves it. For `m` and `h`:
 
 * `largestOdd m` is `m_o`, the largest odd number at most `m` (and `0` for `m = 0`);

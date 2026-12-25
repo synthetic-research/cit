@@ -14,9 +14,9 @@ point `r` of `P` to `(r + Ψ)_A`, for the symbols `A` that it executes. This is 
 under which the lemma "Recorded block tests", being placed in Paper III Section 5.6, says
 "executing the leaves outside `b`".
 
-* **Heads** (`Configuration.heads_mul`, `Configuration.heads_one`,
-  `Configuration.heads_prod_subset`, `Configuration.Free.mono`): the heads of a product are those
-  of its factors.
+* **Heads** (`Configuration.heads_prod_subset`, `Configuration.Free.mono`): the heads of a
+  finite product are among those of its factors, by `Configuration.heads_mul` and
+  `Configuration.heads_one` (from `AtOne.Series`).
 * **Supports** (`Series.LiesOn.add`, `Series.liesOn_sum`, `Series.liesOn_single`,
   `Series.LiesOn.execution_of`, `noLiteralOn_of_liesOn`): sums, single configurations and
   executions of series on an interface; an execution keeps the heads off the executed symbols.
@@ -55,28 +55,6 @@ open TranscendentalSyntax
 namespace Configuration
 
 variable {Sym : Type u}
-
-/-- The heads of a product are those of its two factors. -/
-theorem heads_mul (C D : Configuration Sym) : (C * D).heads = C.heads ∪ D.heads := by
-  induction C using ind with | h L => ?_
-  induction D using ind with | h L' => ?_
-  obtain ⟨L'', hL'', hap⟩ := exists_apart L' L
-  rw [← hL'', mk_mul_mk_of_apart hap, heads_mk, heads_mk, heads_mk]
-  ext p
-  simp only [listHeads, Set.mem_union, Set.mem_ofPred_eq, List.mem_append]
-  constructor
-  · rintro ⟨x, hx | hx, hp⟩
-    · exact Or.inl ⟨x, hx, hp⟩
-    · exact Or.inr ⟨x, hx, hp⟩
-  · rintro (⟨x, hx, hp⟩ | ⟨x, hx, hp⟩)
-    · exact ⟨x, Or.inl hx, hp⟩
-    · exact ⟨x, Or.inr hx, hp⟩
-
-/-- The empty configuration has no heads. -/
-theorem heads_one : (1 : Configuration Sym).heads = ∅ := by
-  rw [one_def, heads_mk]
-  ext p
-  simp [listHeads]
 
 /-- A configuration without literals has no heads. -/
 theorem heads_subset_of_free_univ {E : Configuration Sym} (h : E.Free Set.univ)
