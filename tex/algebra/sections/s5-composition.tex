@@ -450,7 +450,8 @@ multiplicities, and let $A$, $B$ and $A_1, \dots, A_n$ be sets of symbols.
 % characteristic-zero field, on the series, (1)
 % Contraction.LinearContractionSystem.algebraMultiplicityExecution_zero and
 % Contraction.LinearContractionSystem.algebraMultiplicityExecution_comp, and
-% in stellar resolution
+% in stellar resolution, on the first component, (S, R)_m being (S_m, R) by
+% Definition def:multiplicity(4),
 % Contraction.labelledSystem_algebraMultiplicityExecution_comp, (2)
 % Contraction.LinearContractionSystem.foldl_algebraExecution and
 % Contraction.LinearContractionSystem.algebraExecution_comm, and (3)
@@ -465,7 +466,12 @@ multiplicities, and let $A$, $B$ and $A_1, \dots, A_n$ be sets of symbols.
 % Contraction.MultiplicityOperators.foldl_execution,
 % Contraction.MultiplicityOperators.execution_comm and
 % Contraction.MultiplicityOperators.execution_execution_indicator,
-% at main d26d58cd; computed, (2) for two and three stages on the series of
+% at main d26d58cd; (3) also with the contraction operator of the class
+% algebra in the exponent,
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq_classContraction,
+% since D_B = D^forced_B + D^free_{1_B} there,
+% Contraction.LinearContractionSystem.algebraOperators_operator_indicator,
+% at main e8d7fe45; computed, (2) for two and three stages on the series of
 % programmes, checks M3 and M4 of Appendix app:checks
 
 Taking logarithms turns the theorem into~(1), induction on the number of
@@ -1277,9 +1283,10 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 % (a) and (b) of Corollary cor:two-requirements,
 % Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements,
 % at main 03078634; by hand: programmes with labels, groups and their
-% requirements, through Theorem thm:correspondence, and (a), (b) and no
-% position on A from (P1), (P2) and the representation invariant, proof in
-% the paper; computed, checks C2 and L5 of Appendix app:checks
+% requirements, their sums with mu(X + Y) = mu(X) + mu(Y), and the
+% requirement clause, through Theorem thm:correspondence, and (a), (b) and
+% no position on A from (P1), (P2) and the representation invariant, proof
+% in the paper; computed, checks C2 and L5 of Appendix app:checks
 
 \begin{proof}
 Let $R := \Req(X) \cup \Req(Y)$, the requirement of $X + Y$ and of
