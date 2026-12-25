@@ -245,14 +245,14 @@ end Family
 /-- **An execution** (Paper I, Definition 4.10(3)): an object `((x_v)_{v ∈ V}, N, c)` of
 `E_σ(Fam(X))` with `V` nonempty and connected by `N`: every two instances are joined by a path of
 pairs of `N`. -/
-structure Execution (σ : Selection Ty) (X : GroupoidOver.{u, v, w, w', x, x'} K) where
+structure Execution (σ : Selection ℕ Ty) (X : GroupoidOver.{u, v, w, w', x, x'} K) where
   /-- The object of `E_σ(Fam(X))`. -/
   toMarked : K.Marked σ (fam X)
   connected : (toMarked.y.linkGraph toMarked.N).Connected
 
 namespace Execution
 
-variable {σ : Selection Ty}
+variable {σ : Selection ℕ Ty}
 
 /-- **The groupoid of executions**, the full subgroupoid of `E_σ(Fam(X))` on the executions. -/
 noncomputable instance instGroupoid : Groupoid (Execution σ X) where
@@ -279,7 +279,7 @@ instance : (toMarkedFunctor (X := X) (σ := σ)).Faithful where
 
 end Execution
 
-variable (h2 : K.Natural) (σ : Selection Ty) in
+variable (h2 : K.Natural) (σ : Selection ℕ Ty) in
 /-- **`Int_σ(X)` as a groupoid over `R_k`** (Paper I, Definition 4.10(3) and Lemma 4.11(1)):
 the executions, over `R_k` by their residuals, with the weights and degrees of their families. -/
 noncomputable def int (X : GroupoidOver.{u, v, w, w', x, x'} K) :
@@ -352,7 +352,7 @@ theorem famMap_pos (A : Family X) (r : A.Pos) : (famMap F).pos A r = ⟨r.1, F.p
 theorem famMap_keeps (hF : F.Keeps) : (famMap F).Keeps := fun A =>
   ⟨Fintype.prod_congr _ _ fun v => (hF (A.x v)).1, Fintype.sum_congr _ _ fun v => (hF (A.x v)).2⟩
 
-variable (h2 : K.Natural) (σ : Selection Ty)
+variable (h2 : K.Natural) (σ : Selection ℕ Ty)
 
 /-- `E_σ(Fam(G, a))` keeps the links: the bijections `(v, r) ↦ (v, a_{x_v}(r))` keep instances. -/
 theorem adj_markedMapObj_famMap {z : K.Marked σ (fam X)} {v v' : z.y.V}

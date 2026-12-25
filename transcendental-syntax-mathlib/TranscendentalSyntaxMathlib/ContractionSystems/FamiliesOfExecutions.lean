@@ -79,7 +79,7 @@ theorem prodOpt_some {V : Type u} [Finite V] {T : V → Type u} (D : ∀ v, Conf
 
 section Union
 
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection ℕ Ty}
   {J : Type u} [Fintype J] (Γ : J → K.Marked σ (fam X))
 
 /-- The family `(x_{j,v})_{(j, v)}` of the instances of a family of objects of `E_σ(Fam(X))`. -/
@@ -269,7 +269,7 @@ end Union
 
 section UnionHom
 
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection ℕ Ty}
   {J J' : Type u} [Fintype J] [Fintype J'] {Γ : J → K.Marked σ (fam X)}
   {Γ' : J' → K.Marked σ (fam X)}
 
@@ -332,7 +332,7 @@ end UnionHom
 
 section Map
 
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection ℕ Ty}
   (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged)
 
 /-- **The union** as a functor from `Fam(Int_σ(X))` to `E_σ(Fam(X))`. -/
@@ -373,7 +373,7 @@ end Map
 
 section Links
 
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection ℕ Ty}
 
 /-- A function that agrees on the two ends of every edge agrees along every walk. -/
 theorem eq_of_reachable {V α : Type*} {G : SimpleGraph V} (f : V → α)
@@ -441,7 +441,7 @@ theorem sigma_mk_sigmaSubtype {α : Type*} {β : α → Type*} {a : α} (p : Sig
 
 section Blocks
 
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection ℕ Ty}
   {J J' : Type u} [Fintype J] [Fintype J'] {Γ : J → K.Marked σ (fam X)}
   {Γ' : J' → K.Marked σ (fam X)}
   (hΓ : ∀ j, ((Γ j).y.linkGraph (Γ j).N).Connected)
@@ -550,7 +550,7 @@ end Blocks
 
 section FullyFaithful
 
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection ℕ Ty}
   (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged)
 
 /-- **The union is faithful**: the image of `(j, v)` determines `ψ(j)`, since `V_j` is nonempty. -/
@@ -634,7 +634,7 @@ theorem isSome_of_prodOpt {V : Type u} [Finite V] {T : V → Type u}
 
 section Cut
 
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty} (z : K.Marked σ (fam X))
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection ℕ Ty} (z : K.Marked σ (fam X))
 
 /-- The graph of the links of an object of `E_σ(Fam(X))`, on its instances. -/
 abbrev Marked.links : SimpleGraph z.y.V := z.y.linkGraph z.N
@@ -982,7 +982,7 @@ end MapsOver
 
 section Equivalence
 
-variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection Ty}
+variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {σ : Selection ℕ Ty}
   (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged)
 
 /-- **The union is essentially surjective**: every object is the union of its cut. -/
@@ -1126,7 +1126,7 @@ section Naturality
 universe y y'
 
 variable {X : GroupoidOver.{u, v, w, w', x, x'} K} {X' : GroupoidOver.{u, v, w, w', y, y'} K}
-  {σ : Selection Ty} (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged) (F : MapOver X X')
+  {σ : Selection ℕ Ty} (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged) (F : MapOver X X')
 
 /-- The identity of a family moves no occurrence. -/
 theorem Family.posEquiv_id_apply {Y : GroupoidOver.{u, v, w, w', y, y'} K} (B : Family Y)

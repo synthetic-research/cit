@@ -28,9 +28,9 @@ Paper I reads `S \ ⋃ N` as a subset, so its equalities of residual positions, 
 `Unmatched N`, and these equalities are the canonical bijections that fix every position of `S`.
 
 Locality (C3) is not used. The package declarations used are those of
-`TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean`,
-`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean` and
-`TranscendentalSyntaxMathlib/ContractionSystems/Selections.lean`. No core declaration is used.
+`TranscendentalSyntaxMathlib/Algebra/Selections.lean` (the shared core's selections, here with
+marks in `ℕ`), `TranscendentalSyntaxMathlib/ContractionSystems/MarkedMatchings.lean` and
+`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`. No core declaration is used.
 -/
 
 namespace Contraction
@@ -90,14 +90,14 @@ section MergeMarks
 variable (K) in
 /-- The marks `c ∪ (m + c')` of `N ⊔ N'`: `c` on the pairs of `N`, `m(λ) + c'(λ)` on the pairs of
 `N'`, read in `S`, and `0` elsewhere. -/
-noncomputable def mergeMarks (σ : Selection Ty) {S : Type u} (C : Conf S) (N : Finset (Sym2 S))
+noncomputable def mergeMarks (σ : Selection ℕ Ty) {S : Type u} (C : Conf S) (N : Finset (Sym2 S))
     (c : Sym2 S → ℕ) (N₂ : Finset (Sym2 (Unmatched N))) (c₂ : Sym2 (Unmatched N) → ℕ)
     (t : Sym2 S) : ℕ :=
   c t + Function.extend (Sym2.map Subtype.val)
     (fun t' => if t' ∈ N₂ then σ.marks (K.pairTypes C (Sym2.map Subtype.val t')) + c₂ t' else 0)
     0 t
 
-variable (σ : Selection Ty) {S : Type u} (C : Conf S) {N : Finset (Sym2 S)} (c : Sym2 S → ℕ)
+variable (σ : Selection ℕ Ty) {S : Type u} (C : Conf S) {N : Finset (Sym2 S)} (c : Sym2 S → ℕ)
   (N₂ : Finset (Sym2 (Unmatched N))) (c₂ : Sym2 (Unmatched N) → ℕ)
 
 theorem mergeMarks_of_mem {t : Sym2 S} (ht : t ∈ N) : K.mergeMarks σ C N c N₂ c₂ t = c t := by
@@ -163,7 +163,7 @@ theorem merge_map_N {S S' : Type u} (s : S ≃ S') {N : Finset (Sym2 S)} {N' : F
 
 section Merge
 
-variable {σ σ' : Selection Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
+variable {σ σ' : Selection ℕ Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
 
 namespace Marked
 
@@ -195,8 +195,8 @@ noncomputable abbrev mergeN (z : K.Marked σ' (marked h2 σ Y)) : Finset (Sym2 (
   z.y.N ∪ z.N₂.map (Unmatched.lift z.y.N)
 
 /-- A pair of the second stage has no end required by the first, by completeness. -/
-theorem noEndIn_map_val (z : K.Marked σ Y) (t' : Sym2 (Unmatched z.N)) :
-    Selection.NoEndIn σ.required (K.pairTypes (Y.p.obj z.y).C (Sym2.map Subtype.val t')) := by
+theorem isFree_map_val (z : K.Marked σ Y) (t' : Sym2 (Unmatched z.N)) :
+    IsFree σ.required (K.pairTypes (Y.p.obj z.y).C (Sym2.map Subtype.val t')) := by
   intro a ha hq
   simp only [pairTypes, Sym2.map_map] at ha
   obtain ⟨r, _, rfl⟩ := Sym2.mem_map.1 ha
@@ -271,11 +271,12 @@ noncomputable def mergeObj (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
       exact (z.one_le t' ht').trans (Nat.le_add_left _ _)
   le_marks t ht := by
     rcases Finset.mem_union.1 ht with ht | ht
-    · rw [mergeMarks_of_mem _ _ _ _ _ ht, Selection.marks_mul]
+    · rw [mergeMarks_of_mem _ _ _ _ _ ht, Selection.mul_marks σ σ', Pi.add_apply]
       exact (z.y.le_marks t ht).trans (Nat.le_add_right _ _)
     · obtain ⟨t', ht', rfl⟩ := Finset.mem_map.1 ht
       rw [Unmatched.lift_apply, mergeMarks_map_val _ _ _ _ _ z.y.eq_zero, ite_eq_left ht',
-        Selection.marks_mul_of_noEndIn _ _ (noEndIn_map_val z.y t')]
+        Selection.mul_marks σ σ', Pi.add_apply,
+        Selection.freeMarks_of_isFree (isFree_map_val z.y t')]
       have h := z.le_marks t' ht'
       rw [show K.pairTypes ((marked h2 σ Y).p.obj z.y).C t' =
         K.pairTypes (Y.p.obj z.y.y).C (Sym2.map Subtype.val t') from pairTypes_res h1 z.y t'] at h
@@ -342,7 +343,7 @@ end Merge
 
 section Split
 
-variable (σ : Selection Ty) {S : Type u} (C : Conf S) {N : Finset (Sym2 S)} (c : Sym2 S → ℕ)
+variable (σ : Selection ℕ Ty) {S : Type u} (C : Conf S) {N : Finset (Sym2 S)} (c : Sym2 S → ℕ)
   (N₂ : Finset (Sym2 (Unmatched N))) (c₂ : Sym2 (Unmatched N) → ℕ)
 
 theorem disjoint_map_lift : Disjoint N (N₂.map (Unmatched.lift N)) :=
@@ -418,7 +419,7 @@ theorem isPair_map_val_iff {S : Type u} {C : Conf S} {N : Finset (Sym2 S)} {D : 
       refine ⟨a'.1, b'.1, fun h => hab (Subtype.ext h), by rw [he]; rfl, ?_⟩
       rwa [hD, hD] at hc
 
-theorem merge_data_inj (σ : Selection Ty) {S : Type u} {C : Conf S} {N N' : Finset (Sym2 S)}
+theorem merge_data_inj (σ : Selection ℕ Ty) {S : Type u} {C : Conf S} {N N' : Finset (Sym2 S)}
     {c c' : Sym2 S → ℕ} {N₂ : Finset (Sym2 (Unmatched N))} {N₂' : Finset (Sym2 (Unmatched N'))}
     {c₂ : Sym2 (Unmatched N) → ℕ} {c₂' : Sym2 (Unmatched N') → ℕ}
     (hc0 : ∀ t ∉ N, c t = 0) (hcle : ∀ t ∈ N, c t ≤ σ.marks (K.pairTypes C t))
@@ -447,7 +448,7 @@ theorem merge_data_inj (σ : Selection Ty) {S : Type u} {C : Conf S} {N N' : Fin
 
 section Bijective
 
-variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) {σ σ' : Selection Ty}
+variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) {σ σ' : Selection ℕ Ty}
   {Y : GroupoidOver.{u, v, w, w', x, x'} K}
 
 theorem mergeObj_injective :
@@ -465,15 +466,15 @@ end Bijective
 
 section Split
 
-variable {σ σ' : Selection Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
+variable {σ σ' : Selection ℕ Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
 
 /-- The first stage of an object of `E_{σ·σ'}(Y)`: its pairs `λ` with `d(λ) ≤ m(λ)`. -/
-noncomputable def firstN (σ : Selection Ty) (w : K.Marked (σ * σ') Y) :
+noncomputable def firstN (σ : Selection ℕ Ty) (w : K.Marked (σ * σ') Y) :
     Finset (Sym2 (Y.p.obj w.y).S) :=
   w.N.filter fun t => w.c t ≤ σ.marks (K.pairTypes (Y.p.obj w.y).C t)
 
 /-- The second stage of an object of `E_{σ·σ'}(Y)`, read on the positions outside the first. -/
-noncomputable def secondN (σ : Selection Ty) (w : K.Marked (σ * σ') Y) :
+noncomputable def secondN (σ : Selection ℕ Ty) (w : K.Marked (σ * σ') Y) :
     Finset (Sym2 (Unmatched (firstN σ w))) :=
   (w.N.filter fun t => σ.marks (K.pairTypes (Y.p.obj w.y).C t) < w.c t).preimage
     (Sym2.map Subtype.val) (Unmatched.map_val_injective _).injOn
@@ -579,8 +580,9 @@ theorem mergeObj_surjective :
         obtain ⟨t, ht, hrt⟩ := w.complete r (Set.mem_union_left _ hr)
         refine ⟨t, mem_firstN.2 ⟨ht, ?_⟩, hrt⟩
         have h := w.le_marks t ht
-        rwa [Selection.marks_mul_of_not_noEndIn _ _ (t := K.pairTypes (Y.p.obj w.y).C t)
-          (fun h' => h' _ (Sym2.mem_map.2 ⟨r, hrt, rfl⟩) hr)] at h
+        rwa [Selection.mul_marks σ σ', Pi.add_apply,
+          Selection.freeMarks_of_not_isFree (e := K.pairTypes (Y.p.obj w.y).C t)
+            (fun h' => h' _ (Sym2.mem_map.2 ⟨r, hrt, rfl⟩) hr), add_zero] at h
       one_le := fun t ht => by
         have h := mem_firstN.1 ht
         rw [ite_eq_left h.2]
@@ -622,12 +624,14 @@ theorem mergeObj_surjective :
         omega
       le_marks := fun t' ht' => by
         have h₁ := w.le_marks _ (mem_secondN.1 ht').1
-        rw [Selection.marks_mul] at h₁
-        have h₂ : (if Selection.NoEndIn σ.required
-            (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t'))
-            then σ'.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) else 0) ≤
+        rw [Selection.mul_marks σ σ', Pi.add_apply] at h₁
+        have h₂ : Selection.freeMarks σ.required σ'.marks
+            (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) ≤
             σ'.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) := by
-          split_ifs <;> simp
+          by_cases hf : IsFree σ.required (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t'))
+          · rw [Selection.freeMarks_of_isFree hf]
+          · rw [Selection.freeMarks_of_not_isFree hf]
+            exact Nat.zero_le _
         show w.c (Sym2.map Subtype.val t') -
           σ.marks (K.pairTypes (Y.p.obj w.y).C (Sym2.map Subtype.val t')) ≤
             σ'.marks (K.pairTypes D₁ t')
@@ -647,7 +651,7 @@ end Split
 
 section HomData
 
-variable (σ : Selection Ty) {S S' : Type u} (s : S ≃ S') (C : Conf S) (C' : Conf S')
+variable (σ : Selection ℕ Ty) {S S' : Type u} (s : S ≃ S') (C : Conf S) (C' : Conf S')
   {N : Finset (Sym2 S)} {N' : Finset (Sym2 S')} (c : Sym2 S → ℕ) (c' : Sym2 S' → ℕ)
   (N₂ : Finset (Sym2 (Unmatched N))) (N₂' : Finset (Sym2 (Unmatched N')))
   (c₂ : Sym2 (Unmatched N) → ℕ) (c₂' : Sym2 (Unmatched N') → ℕ)
@@ -727,7 +731,7 @@ end HomData
 
 section FullyFaithful
 
-variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) {σ σ' : Selection Ty}
+variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) {σ σ' : Selection ℕ Ty}
   {Y : GroupoidOver.{u, v, w, w', x, x'} K}
 
 theorem exists_mergeHom {z z' : K.Marked σ' (marked h2 σ Y)}
@@ -775,7 +779,7 @@ namespace Marked
 
 /-- Objects of `E_σ(Y)` and of `E_σ'(Y)`, for equal selections `σ = σ'`, are the same when they
 have the same `y`, `N` and `c`. -/
-theorem heq_of_sel {σ σ' : Selection Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
+theorem heq_of_sel {σ σ' : Selection ℕ Ty} {Y : GroupoidOver.{u, v, w, w', x, x'} K}
     (hσ : σ = σ') {z : K.Marked σ Y} {z' : K.Marked σ' Y} (hy : z.y = z'.y)
     (hN : HEq z.N z'.N) (hc : HEq z.c z'.c) : HEq z z' := by
   subst hσ
@@ -783,7 +787,7 @@ theorem heq_of_sel {σ σ' : Selection Ty} {Y : GroupoidOver.{u, v, w, w', x, x'
 
 /-- Two functors into `E_σ(Y)` and `E_σ'(Y)`, for equal selections `σ = σ'`, are the same when
 they agree on objects and on the bases of morphisms. -/
-theorem functor_hext {C : Type y} [Category.{y'} C] {σ σ' : Selection Ty}
+theorem functor_hext {C : Type y} [Category.{y'} C] {σ σ' : Selection ℕ Ty}
     {Y : GroupoidOver.{u, v, w, w', x, x'} K} (hσ : σ = σ') {F : C ⥤ K.Marked σ Y}
     {G : C ⥤ K.Marked σ' Y} (hobj : ∀ c, HEq (F.obj c) (G.obj c))
     (hmap : ∀ {c c' : C} (f : c ⟶ c'), HEq (F.map f).base (G.map f).base) : HEq F G := by
@@ -795,7 +799,7 @@ end Marked
 
 section MarksAlong
 
-variable (σ : Selection Ty) {S S' : Type u} (C : Conf S) {N : Finset (Sym2 S)}
+variable (σ : Selection ℕ Ty) {S S' : Type u} (C : Conf S) {N : Finset (Sym2 S)}
   (c : Sym2 S → ℕ) (N₂ : Finset (Sym2 (Unmatched N))) (c₂ : Sym2 (Unmatched N) → ℕ)
 
 /-- Merged marks vanish outside the merged matching. -/
@@ -827,7 +831,7 @@ end MarksAlong
 
 section Naturality
 
-variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) {σ σ' : Selection Ty}
+variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) {σ σ' : Selection ℕ Ty}
   {X : GroupoidOver.{u, v, w, w', x, x'} K} {Y : GroupoidOver.{u, v, w, w', y, y'} K}
   (F : MapOver X Y)
 
@@ -880,7 +884,7 @@ theorem map_unionLift {S T : Type u} (N : Finset (Sym2 S)) (N' : Finset (Sym2 (U
     (unionLift N N').map f = N.map f ∪ (N'.map (Unmatched.lift N)).map f := by
   rw [unionLift, Finset.map_union]
 
-variable (σ₁ σ₂ : Selection Ty) {S : Type u} (C : Conf S) {N₁ : Finset (Sym2 S)}
+variable (σ₁ σ₂ : Selection ℕ Ty) {S : Type u} (C : Conf S) {N₁ : Finset (Sym2 S)}
   (c₁ : Sym2 S → ℕ) (N₂ : Finset (Sym2 (Unmatched N₁))) (c₂ : Sym2 (Unmatched N₁) → ℕ)
   (N₃ : Finset (Sym2 (Unmatched N₂))) (c₃ : Sym2 (Unmatched N₂) → ℕ)
   (e : Unmatched N₂ ≃ Unmatched (N₁ ∪ N₂.map (Unmatched.lift N₁)))
@@ -964,7 +968,7 @@ theorem mergeMarks_assoc (D : Conf (Unmatched N₁)) (hD : K.typ D = K.typ C ∘
       Finset.mem_map_of_mem (sym2Equiv e).toEmbedding h₃
     have hm₂ : Sym2.map Subtype.val t₃ ∈ unionLift N₂ N₃ :=
       mem_unionLift.2 (Or.inr (Finset.mem_map_of_mem _ h₃))
-    have hno : Selection.NoEndIn σ₁.required
+    have hno : IsFree σ₁.required
         (K.pairTypes C (Sym2.map Subtype.val (Sym2.map Subtype.val t₃))) := by
       intro a ha haq
       obtain ⟨r, hr, rfl⟩ := Sym2.mem_map.1 ha
@@ -977,8 +981,8 @@ theorem mergeMarks_assoc (D : Conf (Unmatched N₁)) (hD : K.typ D = K.typ C ∘
       rw [pairTypes, pairTypes, hD, ← Sym2.map_map]
     have hc₃ : c₃ (Sym2.map e.symm (Sym2.map e t₃)) = c₃ t₃ :=
       congrArg c₃ ((sym2Equiv e).symm_apply_apply t₃)
-    rw [ite_eq_left hm₃, ite_eq_left hm₂, ite_eq_left h₃, Selection.marks_mul_of_noEndIn _ _ hno,
-      hpt]
+    rw [ite_eq_left hm₃, ite_eq_left hm₂, ite_eq_left h₃, Selection.mul_marks σ₁ _, Pi.add_apply,
+      Selection.freeMarks_of_isFree hno, hpt]
     simp only [hc₃]
     omega
   · have hm₃ : Sym2.map e t₃ ∉ N₃.map (sym2Equiv e).toEmbedding := fun h =>
@@ -1020,7 +1024,7 @@ theorem mergeMarks_unit_left (hc : ∀ t ∉ N, c t = 0) (t : Sym2 S) :
   have ht : Sym2.map Subtype.val (Sym2.map (Unmatched.emptyEquiv S) t) = t := by
     rw [Sym2.map_map]
     exact congrFun Sym2.map_id t
-  have h := mergeMarks_map_val (K := K) (1 : Selection Ty) C (fun _ => 0)
+  have h := mergeMarks_map_val (K := K) (1 : Selection ℕ Ty) C (fun _ => 0)
     (N.map (sym2Equiv (Unmatched.emptyEquiv S)).toEmbedding)
     (fun t' => c (Sym2.map (Unmatched.emptyEquiv S).symm t')) (fun _ _ => rfl)
     (Sym2.map (Unmatched.emptyEquiv S) t)
@@ -1029,14 +1033,14 @@ theorem mergeMarks_unit_left (hc : ∀ t ∉ N, c t = 0) (t : Sym2 S) :
   by_cases hN : t ∈ N
   · have hm : Sym2.map (Unmatched.emptyEquiv S) t ∈
         N.map (sym2Equiv (Unmatched.emptyEquiv S)).toEmbedding := Finset.mem_map_of_mem _ hN
-    rw [ite_eq_left hm, Selection.marks_one, zero_add]
+    rw [ite_eq_left hm, Selection.one_marks, Pi.zero_apply, zero_add]
     exact congrArg c ((sym2Equiv _).symm_apply_apply t)
   · have hm : Sym2.map (Unmatched.emptyEquiv S) t ∉
         N.map (sym2Equiv (Unmatched.emptyEquiv S)).toEmbedding := fun h' =>
       hN ((Finset.mem_map' (sym2Equiv (Unmatched.emptyEquiv S)).toEmbedding).1 h')
     rw [ite_eq_right hm, hc t hN]
 
-theorem mergeMarks_unit_right (σ : Selection Ty) (t : Sym2 S) :
+theorem mergeMarks_unit_right (σ : Selection ℕ Ty) (t : Sym2 S) :
     K.mergeMarks σ C N c ∅ (fun _ => 0) t = c t := by
   by_cases hr : ∃ t' : Sym2 (Unmatched N), Sym2.map Subtype.val t' = t
   · obtain ⟨t', rfl⟩ := hr
@@ -1051,7 +1055,7 @@ section Laws
 variable (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
   {Y : GroupoidOver.{u, v, w, w', x, x'} K}
 
-theorem merge_assoc_obj {σ₁ σ₂ σ₃ : Selection Ty}
+theorem merge_assoc_obj {σ₁ σ₂ σ₃ : Selection ℕ Ty}
     (z : K.Marked σ₃ (marked h2 σ₂ (marked h2 σ₁ Y))) :
     HEq ((merge h1 h2 h4 (σ := σ₁ * σ₂) (σ' := σ₃) (Y := Y)).G.obj
         ((markedMap h2 σ₃ (merge h1 h2 h4 (σ := σ₁) (σ' := σ₂) (Y := Y))).G.obj z))
@@ -1067,20 +1071,20 @@ theorem merge_assoc_obj {σ₁ σ₂ σ₃ : Selection Ty}
 functors `Merge ∘ E_{σ₃}(Merge)` and `Merge ∘ Merge` from `E_{σ₃} E_{σ₂} E_{σ₁}(Y)` to
 `E_{σ₁·σ₂·σ₃}(Y)` agree. Their targets `E_{(σ₁·σ₂)·σ₃}(Y)` and `E_{σ₁·(σ₂·σ₃)}(Y)` are equal by
 `mul_assoc`, so the equation is a heterogeneous one. -/
-theorem merge_assoc {σ₁ σ₂ σ₃ : Selection Ty} :
+theorem merge_assoc {σ₁ σ₂ σ₃ : Selection ℕ Ty} :
     HEq ((markedMap h2 σ₃ (merge h1 h2 h4 (σ := σ₁) (σ' := σ₂) (Y := Y))).G ⋙
         (merge h1 h2 h4 (σ := σ₁ * σ₂) (σ' := σ₃) (Y := Y)).G)
       ((merge h1 h2 h4 (σ := σ₂) (σ' := σ₃) (Y := marked h2 σ₁ Y)).G ⋙
         (merge h1 h2 h4 (σ := σ₁) (σ' := σ₂ * σ₃) (Y := Y)).G) :=
   Marked.functor_hext (_root_.mul_assoc σ₁ σ₂ σ₃) (merge_assoc_obj h1 h2 h4) fun _ => HEq.rfl
 
-theorem merge_unit_left_obj {σ : Selection Ty} (z : K.Marked σ Y) :
+theorem merge_unit_left_obj {σ : Selection ℕ Ty} (z : K.Marked σ Y) :
     HEq ((merge h1 h2 h4 (σ := 1) (σ' := σ) (Y := Y)).G.obj
       ((markedMap h2 σ (unit h2 h4 Y)).G.obj z)) z :=
   Marked.heq_of_sel (_root_.one_mul σ) rfl (heq_of_eq (unit_left_N z.N))
     (heq_of_eq (funext fun t => mergeMarks_unit_left (Y.p.obj z.y).C z.N z.c z.eq_zero t))
 
-theorem merge_unit_right_obj {σ : Selection Ty} (z : K.Marked σ Y) :
+theorem merge_unit_right_obj {σ : Selection ℕ Ty} (z : K.Marked σ Y) :
     HEq ((merge h1 h2 h4 (σ := σ) (σ' := 1) (Y := Y)).G.obj
       ((unit h2 h4 (marked h2 σ Y)).G.obj z)) z :=
   Marked.heq_of_sel (_root_.mul_one σ) rfl (heq_of_eq (unit_right_N z.N))
@@ -1088,14 +1092,14 @@ theorem merge_unit_right_obj {σ : Selection Ty} (z : K.Marked σ Y) :
 
 /-- **Theorem 4.13(3)**, left unit: `Merge ∘ E_σ(η_Y) = id`, an equation between functors into
 `E_{(0, ∅)·σ}(Y)` and `E_σ(Y)`, equal by `one_mul`. -/
-theorem merge_unit_left {σ : Selection Ty} :
+theorem merge_unit_left {σ : Selection ℕ Ty} :
     HEq ((markedMap h2 σ (unit h2 h4 Y)).G ⋙ (merge h1 h2 h4 (σ := 1) (σ' := σ) (Y := Y)).G)
       (𝟭 (K.Marked σ Y)) :=
   Marked.functor_hext (_root_.one_mul σ) (merge_unit_left_obj h1 h2 h4) fun _ => HEq.rfl
 
 /-- **Theorem 4.13(3)**, right unit: `Merge ∘ η_{E_σ(Y)} = id`, an equation between functors into
 `E_{σ·(0, ∅)}(Y)` and `E_σ(Y)`, equal by `mul_one`. -/
-theorem merge_unit_right {σ : Selection Ty} :
+theorem merge_unit_right {σ : Selection ℕ Ty} :
     HEq ((unit h2 h4 (marked h2 σ Y)).G ⋙ (merge h1 h2 h4 (σ := σ) (σ' := 1) (Y := Y)).G)
       (𝟭 (K.Marked σ Y)) :=
   Marked.functor_hext (_root_.mul_one σ) (merge_unit_right_obj h1 h2 h4) fun _ => HEq.rfl
