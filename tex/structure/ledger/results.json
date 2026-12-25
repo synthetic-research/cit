@@ -1842,8 +1842,8 @@
    "lean": [
     {
      "name": "Contraction.Selection.instMonoid",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Selections.lean",
-     "line": 86
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Selections.lean",
+     "line": 111
     }
    ],
    "proofs": [
