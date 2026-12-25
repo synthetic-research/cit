@@ -3465,9 +3465,13 @@ the last edge of a path of weight $0$ into a piece, or is that piece; in
 each case $E$ holds a variable $u$ of a pair slot of its flow $f$. Followed
 in the run, after a word $w'$, the path from $A_0$ to $E$ gives
 $a_{T_{w'}(0)}(u) = a_{T_{w'}(0)}(E) \ge L$, so $\Pi$ holds. So without
-$\Pi$, $P$ satisfies $\Hd{r + L}$. Conversely, the path of a word $w$ with
-the level $L$ at a slot has, under any ground unifier, a last argument
-that is an instance of $u(T_w(0))$, of height $r + L$; and under $\Pi$,
+$\Pi$, $P$ satisfies $\Hd{r + L}$. Conversely, take a word $w$ with the
+level $L$ at a slot and a letter other than $S$: when $L \ge 1$ every word
+with the level $L$ at a slot has such a letter, as $T_S$ fixes $0$, and
+when $L = 0$ the word $f_1$ will do, as $p \ge 1$. By
+Lemma~\ref{frag:lem-levels}, the path of $w$ has, under any ground
+unifier, a last argument that is an instance of $u(T_w(0))$, of height $r
++ L$; and under $\Pi$,
 the instance of $f$ in the path of $w f$ has, at the pair slot holding
 $u$, the pair of $u$ and another term, under a principal unifier, where
 $u$ takes the value $z^{[L]}$ of its piece by
@@ -3788,8 +3792,9 @@ E-links, gives it a way to accept.
 
 So whether $P$ violates $\Hd{r + c}$, that is, whether some level of at
 least $c + 1$ is reached, or one of at least $c$ at a checked slot, is
-decided in nondeterministic logarithmic space; for $c = 0$ the second holds
-as soon as $P$ has a flow other than $S$. By the theorem of Immerman and
+decided in nondeterministic logarithmic space; for $c = 0$ the second
+always holds, as $P$ has a flow other than $S$ and that flow has a check.
+By the theorem of Immerman and
 Szelepcs\'enyi \cite{AroraBarak2009}, nondeterministic logarithmic space is
 closed under complement, which gives (2).
 \end{proof}
