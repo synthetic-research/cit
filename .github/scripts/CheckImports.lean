@@ -21,8 +21,9 @@ Mathlib, from its directory after its build; imports of Mathlib are not checked:
     lake env lean --run ../.github/scripts/CheckImports.lean --library TranscendentalSyntaxMathlib \
       --dependency TranscendentalSyntax
 
-A use of an equation lemma or an induction principle that Lean generates counts as a use of the
-module of its parent declaration (see `owner`).
+A use of a declaration that Lean generates on demand, under a name that it reserves below a parent
+declaration (an equation lemma `f.eq_1`, an induction principle `f.induct`, a congruence lemma
+`f.congr_simp`, ...), counts as a use of the module of the parent (see `owner`).
 
 An import needed for a reason this check cannot see, such as notation, can be
 kept by ending its line with `-- import-check: keep`.
@@ -60,15 +61,23 @@ import everything. -/
 def isChecked (o : ImportOptions) (n : Name) : Bool :=
   o.library.isPrefixOf n && n != o.library
 
-/-- Equation and induction lemmas are generated in whichever module first needs
-them, so a use of one counts as a use of its parent declaration. The equation lemmas are the
-names that Lean reserves for them, `f.eq_1`, `f.eq_2`, ..., `f.eq_def` and `f.eq_unfold`
-(`Lean.Meta.isEqnLikeSuffix`). Any other name under a declaration, such as a theorem
-`f.eq_iff` stated in a module, is a declaration of that module. -/
+/-- Lean generates some declarations on demand, in whichever module first needs them, under names
+that it reserves below a parent declaration, so a use of one counts as a use of its parent. These
+are the names that `Lean.isReservedName` accepts and whose parent is a declaration:
+* the equation lemmas `f.eq_1`, `f.eq_2`, ..., `f.eq_def` and `f.eq_unfold`;
+* the functional induction and cases principles `f.induct`, `f.mutual_induct`, `f.fun_cases` and
+  their `_unfolding` forms;
+* the congruence lemmas `f.congr_simp` and `f.hcongr_1`, `f.hcongr_2`, ...;
+* the others that Lean registers, such as `C.hinj` for a constructor `C`.
+
+`Lean.isReservedName` runs every predicate that Lean registers for these names. Most also check the
+parent's kind: `f.eq_1` is reserved only when `f` is a safe definition that is not a matcher, and
+`f.induct` only when `f` is defined by structural or well-founded recursion. Any other name below a
+declaration counts for the module that holds it: a theorem `f.eq_iff`, or a theorem `T.eq_1` stated
+for an inductive type `T`. So does an equation lemma of a matcher, whose name is private to the
+module that makes it. -/
 def owner (env : Environment) : Name → Name
-  | c@(.str p s) =>
-    if (Lean.Meta.isEqnLikeSuffix s || s == "induct" || s == "mutual_induct" ||
-        s == "fun_cases" || s == "induct_unfolding") && env.contains p then p else c
+  | c@(.str p _) => if Lean.isReservedName env c && env.contains p then p else c
   | c => c
 
 /-- Imports whose line ends with the `-- import-check: keep` marker. -/
