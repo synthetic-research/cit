@@ -13,6 +13,14 @@ Lemma 4.8 is stated for unitary systems, so (U) is not a new condition. The exec
 as programmes, so Theorem 5.24 holds for the three executions it names, and not only for the
 executions of their series (`Programme.algebraExecution_algebraExecution_sum`).
 
+Definition 4.7 is stated in stellar resolution, through unifiers. Here the interactions of a
+groupoid over `R_k` are read in any such system, as in Paper I: `Int_{B,R}(X)` below is Paper I's
+execution `Int_{(B,R)}(X)` of the selection `(B, R)`, which Paper II recalls in Section 4.3. In
+stellar resolution it is the `Int_{B,R}(X)` of Definition 4.7(5) by Paper I's Lemma "The stellar
+reading"; and a programme of the paper, over `Rcat`, is a groupoid over `R_k` of stellar
+resolution by Paper I's Lemma "Stellar resolution is a contraction system". Neither reading is
+proved here.
+
 * `residual`: the residual `C/N` of a matching whose contraction is one configuration `D`, which
   is `D` (`residual_eq`).
 * For a family `F` of objects of a groupoid `X` over `R_k`, placed in the configuration `C_F`:
@@ -25,7 +33,9 @@ executions of their series (`Programme.algebraExecution_algebraExecution_sum`).
   * under (U), when that contraction is not `0`, it carries the residual to the residual
     (`GroupoidOver.famResidual_eq_smul`), whose positions are placed positions of `F`
     (`GroupoidOver.exists_placedPos_of_mem_famResidual`).
-* `GroupoidOver.Accepted B R`: the interaction groupoid `Int_{B,R}(X)` of Definition 4.7(5).
+* `GroupoidOver.Accepted B R`: the interaction groupoid `Int_{B,R}(X)`, Paper I's execution
+  `Int_{(B,R)}(X)` of the selection `(B, R)` (Section 4.3); in stellar resolution it is that of
+  Definition 4.7(5) by Paper I's Lemma "The stellar reading", which is not proved here.
   * It is the full subgroupoid (`FullSubgroupoid`) of the connected interactions of the selection
     `(B, R)` on the *solvable* ones, those whose contraction is not `0`. The connected interactions
     of `(B, R)` are those on `B` that are complete for `R ∩ 𝕋_B` (`isInteraction_selectionOn_iff`).
@@ -261,10 +271,12 @@ theorem pairs_eq_of_hom {σ : Selection k Ty} {e e' : X.ConnectedInteractions σ
     e'.val.1.pairs = e.val.1.pairs.image (Sym2.map (X.posMap g.hom)) :=
   congrArg IndexedFamily.MarkedPairs.pairs (IndexedFamily.PairProperty.val_eq_map_of_hom g)
 
-/-- **The interaction groupoid** `Int_{B,R}(X)` (Definition 4.7(5)) of a groupoid over `R_k`: the
-full subgroupoid of the connected interactions of the selection `(B, R)`, those on `B` that are
-complete for `R ∩ 𝕋_B` (`isInteraction_selectionOn_iff`), on the *solvable* ones, whose
-contraction `C_F/N` is not `0`. -/
+/-- **The interaction groupoid** `Int_{B,R}(X)` of a groupoid over `R_k`: Paper I's execution
+`Int_{(B,R)}(X)` of the selection `(B, R)` (Section 4.3), the full subgroupoid of the connected
+interactions of `(B, R)`, those on `B` that are complete for `R ∩ 𝕋_B`
+(`isInteraction_selectionOn_iff`), on the *solvable* ones, whose contraction `C_F/N` is not `0`.
+In stellar resolution it is the `Int_{B,R}(X)` of Definition 4.7(5) by Paper I's Lemma "The
+stellar reading", which is not proved here. -/
 abbrev Accepted (B : Set Sym) (R : Set Ty) : Type _ :=
   FullSubgroupoid (X.ConnectedInteractions (K.selectionOn B R))
     fun e => X.famContract e.obj e.val.1.pairs ≠ 0

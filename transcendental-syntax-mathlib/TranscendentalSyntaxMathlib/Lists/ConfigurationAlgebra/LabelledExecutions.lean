@@ -15,6 +15,12 @@ step of Paper II's proof of Theorem 4.9. The interactions are those of the full 
 contraction is not `0`; in stellar resolution a contraction is `0` when the equations of its pairs
 have no solution (`labelledSystem_contract_eq_zero`).
 
+The theorems are for groupoids over `R_k` of `labelledSystem`, whose positions lie in `Pos` and
+whose series lie in `Λ(𝕂)[[z]]`. The paper's programmes lie over `Rcat`, with their series in
+`zΛ[[z]]`; reading one as a groupoid over `R_k` of stellar resolution is Paper I's Lemma "Stellar
+resolution is a contraction system", and reading the interactions of `GroupoidOver.Accepted` as
+those of Definition 4.7 is Paper I's Lemma "The stellar reading". Neither is proved here.
+
 * `labelledSystem_series_interactions`: **Theorem 4.9**, `μ(Int_{B,R}(X)) = log E_{B,R}[e^{μ(X)}]`
   for every requirement set `R`, and `labelledSystem_series_execution`, its square,
   `μ(X_B) = log E_{B,Req(X)}[e^{μ(X)}]`.

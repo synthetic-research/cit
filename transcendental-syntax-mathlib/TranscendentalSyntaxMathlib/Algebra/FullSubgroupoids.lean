@@ -74,11 +74,6 @@ section AlgebraSeries
 
 variable [Field k] {A : Type*} [CommRing A] [Algebra k A]
 
-/-- Isomorphic objects have the same term. -/
-theorem algebraTerm_eq_of_hom (X : ValuedGroupoid k A Y) {y y' : Y} (f : y ⟶ y') :
-    X.algebraTerm y' = X.algebraTerm y := by
-  rw [← X.algebraTerm_out y', ← X.algebraTerm_out y, isoClass_eq_iff.2 ⟨f⟩]
-
 /-- A fully faithful functor that keeps weights and values keeps the terms. -/
 theorem algebraTerm_map {X : ValuedGroupoid k A Y} {X' : ValuedGroupoid k A Y'} {G : Y ⥤ Y'}
     (h : Keeps X X' G) (hG : G.FullyFaithful) (y : Y) :
