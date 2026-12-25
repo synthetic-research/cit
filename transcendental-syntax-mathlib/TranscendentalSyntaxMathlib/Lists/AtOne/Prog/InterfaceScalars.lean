@@ -302,11 +302,6 @@ theorem dim_hom (R : InterfaceProg Sym) :
   rfl
 
 omit [Infinite Sym] in
-theorem sort_one : (1 : Configuration Sym).sort = 1 := by
-  rw [Configuration.sort, Configuration.one_def, Configuration.mapSymbols_mk]
-  rfl
-
-omit [Infinite Sym] in
 /-- `∞ · ∅` as a sorted series is `∞ · ∅` in `Sym`. -/
 theorem sortSeries_symm_infiniteEmpty :
     sortSeries.symm (SortedSeries.infiniteEmpty Sym Sym) =
@@ -316,9 +311,10 @@ theorem sortSeries_symm_infiniteEmpty :
   rw [SortedSeries.infiniteEmpty_val]
   by_cases hE : E = 1
   · subst hE
-    rw [sort_one]
+    rw [Configuration.sort_one]
     simp [Series.emptyConfiguration, Series.single]
-  · have h : E.sort ≠ 1 := fun h => hE (Configuration.sort_injective (h.trans sort_one.symm))
+  · have h : E.sort ≠ 1 := fun h =>
+      hE (Configuration.sort_injective (h.trans Configuration.sort_one.symm))
     simp [Series.emptyConfiguration, Series.single, hE, h]
 
 /-- **The dimension of an interface with a symbol** (Paper III at main 0e8f3800, Lemma 2.14(5),

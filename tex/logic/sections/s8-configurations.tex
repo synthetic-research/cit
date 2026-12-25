@@ -140,7 +140,7 @@ For every series $\sigma$ and every set of symbols $S$,
 \end{leftdisplay}
 \end{lemma}
 % status: Lean: Contraction.AtOne.CfgSeries.expect_exp, for every series at 1
-% over any type of symbols, at 3616b770
+% over any type of symbols, at 27d6f71a
 
 For graded series, Definition~\ref{def:execution} defines execution by
 this identity; at $1$ it is a lemma, for series with any clauses and
@@ -185,12 +185,13 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
 % infinite set Sym with a sign each, the theorem in one statement,
 % Contraction.AtOne.InterfaceCfg.compactClosed, at de88273b: the morphisms of
 % Definition 8.1, those of Prog with the same series,
-% Contraction.AtOne.InterfaceCfg.homEquivProg and
-% Contraction.AtOne.InterfaceCfg.homEquiv, and, read in Sym, its composite,
-% identity and tensor product, the last for interfaces with no common symbol,
-% Contraction.AtOne.InterfaceCfg.toSym_comp,
-% Contraction.AtOne.InterfaceCfg.toSym_id and
-% Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint; (1)
+% Contraction.AtOne.InterfaceCfg.homEquivProg, and, read in Sym for interfaces
+% with no common symbol, its morphisms,
+% Contraction.AtOne.InterfaceCfg.homEquiv, its composite, for three interfaces
+% pairwise so, Contraction.AtOne.InterfaceCfg.toSym_comp, and its tensor
+% product, Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint, and its
+% identity, read on a relabelled copy of the interface,
+% Contraction.AtOne.InterfaceCfg.toSym_id; (1)
 % Contraction.AtOne.InterfaceCfg.symmetricCategory,
 % Contraction.AtOne.InterfaceCfg.rigidCategory,
 % Contraction.AtOne.InterfaceCfg.exponential_structure,
@@ -220,18 +221,14 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
 % Contraction.AtOne.InterfaceCfg.exponential_injective_of_ne_top, which needs
 % finite weights on one side only,
 % Contraction.AtOne.InterfaceCfg.exponential_injective_of_oneOutput and
-% Contraction.AtOne.InterfaceCfg.exponential_witness; and, in Sym, the series
-% at 1 under the product, with the expectation as execution, are a model of
-% the rules of execution in one set of symbols,
-% Contraction.AtOne.CfgSeries.instOneSetExecution, in which the composite of
-% Cfg is execution, Contraction.AtOne.InterfaceCfg.toSym_comp_execute, at
-% de88273b. Built through the functor to Cfg on interfaces as finite types of
-% signed ports, full, faithful and monoidal,
+% Contraction.AtOne.InterfaceCfg.exponential_witness, at de88273b. Built
+% through the functor to Cfg on interfaces as finite types of signed ports,
+% full, faithful and monoidal,
 % Contraction.AtOne.InterfaceCfg.toCalculusMonoidal, an equivalence,
-% Contraction.AtOne.InterfaceCfg.equivalence, at de88273b, from the theorem
-% there in one statement, Contraction.AtOne.CalculusCfg.compactClosed, at
-% 3616b770. There Cfg is Prog of the series at 1 under the product, which
-% satisfy the rules of execution,
+% Contraction.AtOne.InterfaceCfg.equivalence, at de88273b, from the facts that
+% the theorem there states in one statement,
+% Contraction.AtOne.CalculusCfg.compactClosed, at 27d6f71a. There Cfg is Prog
+% of the series at 1 under the product, which satisfy the rules of execution,
 % Contraction.AtOne.SortedCfgSeries.executionRules, so that (1) and (2) need
 % no Lemma 8.2: (1) Contraction.AtOne.CalculusCfg.symmetricCategory,
 % Contraction.AtOne.CalculusCfg.rigidCategory and
@@ -255,8 +252,8 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
 % Contraction.AtOne.CalculusCfg.exponential_injective_of_oneOutput and
 % Contraction.AtOne.CalculusCfg.exponential_witness, at main ab0ad66c; and the
 % composition law of (3), from Lemma 8.2,
-% Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is
-% a functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 3616b770,
+% Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is a
+% functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 27d6f71a,
 % strict symmetric monoidal,
 % Contraction.AtOne.CalculusCfg.exponentialFunctorBraided, at de88273b
 
