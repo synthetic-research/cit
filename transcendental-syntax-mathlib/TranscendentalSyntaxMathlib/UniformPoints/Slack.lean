@@ -48,12 +48,13 @@ model in place of the product (in the model of the series at 1 under the product
   interpretation of a given class.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
-`Formula.DistinctLeaves`, `Formula.pars`, `Sequent.leaves`, `Sequent.leaves_cons`, `Sequent.leaves_nil`,
-`Sequent.leaves_perm`, `Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons` (from
-`ProofNets/`); `OneSetExecution`, `LiesOn`, `NoLiteralOn`, `flipSigns`, `LiesOn.mono`,
-`LiesOn.mem`, `LiesOn.noLiteralOn`, `liesOn_execute_add`, `execute_add_execute`, `execute_empty`
-(from `Execution.lean`); `liesOn_of_mem_add` (from `Polars.lean`); `seqTestsOf`,
-`seqTestsOf_append`, `seqTestsOf_perm`, `liesOn_of_mem_seqTestsOf` (from `Sequents.lean`).
+`Formula.DistinctLeaves`, `Formula.pars`, `Sequent.leaves`, `Sequent.leaves_cons`,
+`Sequent.leaves_nil`, `Sequent.leaves_perm`, `Sequent.DistinctLeaves`,
+`Sequent.distinctLeaves_cons` (from `ProofNets/`); `OneSetExecution`, `LiesOn`, `NoLiteralOn`,
+`flipSigns`, `LiesOn.mono`, `LiesOn.mem`, `LiesOn.noLiteralOn`, `liesOn_execute_add`,
+`execute_add_execute`, `execute_empty` (from `Execution.lean`); `liesOn_of_mem_add` (from
+`Polars.lean`); `seqTestsOf`, `seqTestsOf_append`, `seqTestsOf_perm`, `liesOn_of_mem_seqTestsOf`
+(from `Sequents.lean`).
 -/
 
 namespace Contraction.UniformPoints

@@ -17,7 +17,8 @@ Here the sequent is `G :: l.map Formula.leaf`, with `G` a formula without pars.
   from the leaves of `G` onto `l`, one-to-one, that keeps atoms and flips signs, the pairs
   `{m, τ m}`, each with its positive leaf first, are the linking of a proof without mix of
   `⊢ G, l`: an axiom at each leaf of `G` and the tensor rule at each tensor of `G`, the leaves of
-  `l` split between the two sides as `τ` sends them.
+  `l` split between the two sides as `τ` sends them. The pairs of distinct leaves of `G` differ
+  (`injOn_orientedPair`), and every formula has a leaf (`Formula.leaves_nonempty`).
 * **Danos and Regnier's theorem for a sequent** (`isProofNet_sequentPar_iff`): the proof nets of
   the par of a sequent with distinct leaves are the linkings of its proofs without mix. It is
   the statement of `Contraction.AtOne.isProofNet_sequentPar_iff` in
@@ -59,6 +60,12 @@ theorem distinctLeaves_map_leaf {l : List Sym} :
 
 end Sequent
 
+/-- Every formula has a leaf. -/
+theorem Formula.leaves_nonempty : ∀ G : Formula Sym, G.leaves.Nonempty
+  | .leaf a => Finset.singleton_nonempty a
+  | .tensor G _ => (Formula.leaves_nonempty G).mono Finset.subset_union_left
+  | .par G _ => (Formula.leaves_nonempty G).mono Finset.subset_union_left
+
 /-! ## The proof of a bijection -/
 
 omit [DecidableEq Sym] in
@@ -66,6 +73,23 @@ omit [DecidableEq Sym] in
 when `b` is positive, `(a, b)` otherwise. -/
 def orientedPair (s : Sym → Sign) (b a : Sym) : Sym × Sym :=
   if s b = .pos then (b, a) else (a, b)
+
+/-- **The pairs of a map from the leaves of `G` to other leaves are distinct**: the leaf of `G`
+in the pair `orientedPair s b (τ b)` is `b`. -/
+theorem injOn_orientedPair {s : Sym → Sign} {G : Formula Sym} {I : Finset Sym}
+    (hdisj : Disjoint G.leaves I) {τ : Sym → Sym} (hτ : ∀ b ∈ G.leaves, τ b ∈ I) :
+    Set.InjOn (fun b => orientedPair s b (τ b)) ↑G.leaves := by
+  intro b hb b' hb' h
+  simp only [orientedPair] at h
+  split_ifs at h
+  · exact (Prod.mk.inj h).1
+  · have hb'I := hτ b' hb'
+    rw [← (Prod.mk.inj h).1] at hb'I
+    exact absurd hb'I (Finset.disjoint_left.1 hdisj hb)
+  · have hbI := hτ b hb
+    rw [(Prod.mk.inj h).1] at hbI
+    exact absurd hbI (Finset.disjoint_left.1 hdisj hb')
+  · exact (Prod.mk.inj h).2
 
 /-- **The proof of a bijection** (Paper III at main 67ceca11, the proof of Theorem 8.29(1),
 "each `π_σ` is a proof net"): let `G` be a formula without pars with distinct leaves, and `l` a

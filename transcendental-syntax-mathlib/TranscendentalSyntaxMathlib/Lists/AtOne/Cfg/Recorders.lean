@@ -13,12 +13,15 @@ weights kept, so the composite is the image of the series along that map of item
 * **Maps of items** (`ItemMap`, `Configuration.mapItems`): a map of items that commutes with
   the renamings of variables and adds no variable lifts to configurations; the lift keeps
   products and `[ ]` (`Configuration.mapItems_mul`, `Configuration.mapItems_one`) and composes
-  (`Configuration.mapItems_mapItems`).
+  (`Configuration.mapItems_mapItems`, `Configuration.mapItems_mapItems_mk`).
 * **Recording and turning back** (`CfgRecorders.recordOn`, `CfgRecorders.unrecordOn`): recording
   the literals on `A` turns each `a^s(t)`, `a ∈ A`, into `(c a, t)`, and turning back the terms
   `(a, u)`, `a ∈ A`, into `a^{sg a}(u)` undoes it on each item that is no term `(a, u)` with
   `a ∈ A` and whose literal on `A`, if any, has the sign `sg` of its symbol
-  (`CfgRecorders.unrecordItem_recordLiteral`). Recording removes the heads on `A` and keeps the
+  (`CfgRecorders.unrecordItem_recordLiteral`). Turning back keeps the recorders of the codes
+  outside `A`, and so their gadgets (`CfgRecorders.unrecordItem_recorder`,
+  `CfgRecorders.mapItems_unrecordOn_gadget`), and turns those of the codes in `A` into literals
+  (`CfgRecorders.unrecordItem_recorder_of_mem`). Recording removes the heads on `A` and keeps the
   others (`CfgRecorders.heads_mapItems_recordOn`).
 * **One symbol** (`CfgSeries.expect_single_mul_exp_recorder`): `E_a[K · e^{[a^{-s}(y), (c, y)]}]`
   is `K` with each `a^s(t)` recorded, when the literals of `K` on `a` have the sign `s`; the
@@ -28,7 +31,8 @@ weights kept, so the composite is the image of the series along that map of item
   series term by term: executing `A` beside the product of the probes of the symbols of `A` is
   the image of the series along recording (`CfgSeries.pushforward`), which keeps finite products
   (`CfgSeries.pushforward_prod`) and the configurations of nonzero weight
-  (`CfgSeries.pushforward_apply_ne_zero`).
+  (`CfgSeries.pushforward_apply_ne_zero`). A product of configurations of the weight `1` is a
+  configuration of the weight `1` (`CfgSeries.prod_single_one`).
 
 Core declarations used: `Item`, `Literal`, `Term`, `Item.rename`, `Item.subst`, `Item.vars`,
 `Term.vars`. Package declarations used: `Variant`, `VarOf`, `Apart`, `Configuration.mk`,
@@ -40,8 +44,9 @@ Core declarations used: `Item`, `Literal`, `Term`, `Item.rename`, `Item.subst`, 
 `Lists/AtOne/Series.lean`); `CfgSeries.pushforward`, `CfgSeries.pushforward_apply`,
 `CfgSeries.pushforward_mul`, `CfgSeries.pushforward_one`, `CfgSeries.pushforward_single`,
 `CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`, `CfgSeries.tsum_single`,
-`CfgSeries.tsum_mul`, `CfgSeries.smul_mul'`, `CfgSeries.SupportedOn.prod`,
-`CfgSeries.SupportedOn.exp`, `CfgSeries.supportedOn_single` (from `Lists/AtOne/Cfg/Product.lean`);
+`CfgSeries.tsum_mul`, `CfgSeries.smul_mul'`, `CfgSeries.single_one_one`,
+`CfgSeries.single_mul_single`, `CfgSeries.SupportedOn.prod`, `CfgSeries.SupportedOn.exp`,
+`CfgSeries.supportedOn_single` (from `Lists/AtOne/Cfg/Product.lean`);
 `CfgSeries.expect_expect`, `CfgSeries.expect_empty`, `CfgSeries.expect_tsum`,
 `CfgSeries.expect_smul`, `CfgSeries.expect_mul_of_supportedOn` (from
 `Lists/AtOne/Cfg/Expectation.lean`); `CfgWires.gadgetConfiguration`,
@@ -131,6 +136,12 @@ theorem mapItems_eq_self {F : ItemMap S} (h : ∀ x, F.toFun x = x) (E : Configu
   | h L =>
     rw [mapItems_mk]
     exact congrArg mk ((List.map_congr_left fun x _ => h x).trans (List.map_id L))
+
+/-- Two maps whose composite fixes each item of a list fix its configuration. -/
+theorem mapItems_mapItems_mk {F G : ItemMap S} {L : List (Item S)}
+    (h : ∀ x ∈ L, F.toFun (G.toFun x) = x) : ((mk L).mapItems G).mapItems F = mk L := by
+  rw [mapItems_mk, mapItems_mk, List.map_map]
+  exact congrArg mk ((List.map_congr_left h).trans (List.map_id L))
 
 theorem mapItems_ofMultiset (F : ItemMap S) (m : Multiset (Item S)) :
     (ofMultiset m).mapItems F = ofMultiset (m.map F.toFun) :=
@@ -271,6 +282,26 @@ def unrecordOn (A : Finset S) (sg : S → Sign) : ItemMap S where
       exact hy
     | literal l => exact hy
 
+/-- Turning back the recorders on `A` keeps a recorder whose code is not in `A`. -/
+theorem unrecordItem_recorder {A : Finset S} {sg : S → Sign} {c : S} (hc : c ∉ A)
+    (t : Term S) : unrecordItem A sg (recorder c t) = recorder c t :=
+  ite_eq_right hc
+
+/-- Turning back the recorders on `A` turns a recorder `(a, t)`, `a ∈ A`, into `a^{sg a}(t)`. -/
+theorem unrecordItem_recorder_of_mem {A : Finset S} {sg : S → Sign} {a : S} (ha : a ∈ A)
+    (t : Term S) : unrecordItem A sg (recorder a t) = .literal ⟨sg a, a, t⟩ :=
+  ite_eq_left ha
+
+/-- Turning back the recorders on `A` fixes the gadget of a recorder whose code is not in `A`. -/
+theorem mapItems_unrecordOn_gadget {A : Finset S} {sg : S → Sign} {c : S} (hc : c ∉ A)
+    (t : Sign) (a : S) :
+    (CfgWires.gadgetConfiguration t a (recorder c)).mapItems (unrecordOn A sg) =
+      CfgWires.gadgetConfiguration t a (recorder c) := by
+  show Configuration.mk [.literal ⟨t.flip, a, .var 0⟩, unrecordItem A sg (recorder c (.var 0))] =
+    CfgWires.gadgetConfiguration t a (recorder c)
+  rw [unrecordItem_recorder hc]
+  rfl
+
 /-- Recording nothing changes nothing. -/
 theorem recordLiteral_empty (c : S → S) (x : Item S) : recordLiteral ∅ c x = x := by
   cases x with
@@ -369,6 +400,15 @@ theorem pushforward_apply_ne_zero (F : Configuration S → Configuration S') {σ
   rw [pushforward_apply]
   exact ((pos_iff_ne_zero.2 hK).trans_le
     (le_tsum (fun E : {E // F E = F K} => σ E) ⟨K, rfl⟩)).ne'
+
+/-- A finite product of configurations of the weight `1` is their product, of the weight `1`. -/
+theorem prod_single_one {ι : Type*} (s : Finset ι) (K : ι → Configuration S) :
+    ∏ i ∈ s, single (K i) 1 = single (∏ i ∈ s, K i) 1 := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.prod_empty, Finset.prod_empty, single_one_one]
+  | insert i s hi ih =>
+    rw [Finset.prod_insert hi, Finset.prod_insert hi, ih, single_mul_single, mul_one]
 
 variable [DecidableEq S]
 
