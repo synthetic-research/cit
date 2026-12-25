@@ -253,8 +253,15 @@ Fix a focus and an interface $R$.
   test condition.
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: for a category with a focus in place of Prog, with the
-% dual type over the opposite category in (3), (1)
+% status: Lean: for the paper's own Prog, the monoidal category
+% Contraction.AtOne.InterfaceProg of Theorem thm:prog, at every focus on its
+% scalars, with the dual type on R*, Contraction.AtOne.InterfaceProg.dualType,
+% collected in Contraction.AtOne.InterfaceProg.intervalRepresentation, with (3)
+% by Contraction.AtOne.InterfaceProg.polar_image_testPoint,
+% Contraction.AtOne.InterfaceProg.testPolar_image_pointTest and
+% Contraction.AtOne.InterfaceProg.dualType_ival, at main 5c6dde32, and (1), (2)
+% and (4) by the theorems for a category with a focus in place of Prog, which
+% also give (3) with the dual type over the opposite category, (1)
 % Contraction.Logic.SlackType.isInterval_ival,
 % Contraction.Logic.SlackType.testPolar_tests_ival,
 % Contraction.Logic.SlackType.IsInterval.ival_eq and
@@ -264,17 +271,18 @@ Fix a focus and an interface $R$.
 % Contraction.Logic.SlackType.isTight_ival_self,
 % Contraction.Logic.SlackType.IsTight.ival_eq,
 % Contraction.Logic.SlackType.mapsTo_points_iff_mapsTo_tests and
-% Contraction.Logic.SlackType.isMap_iff_of_isTight; for Prog over any
-% model of the rules, (1) Contraction.Logic.Prog.intervalTypeEquivPairs and
+% Contraction.Logic.SlackType.isMap_iff_of_isTight, at main 01d262a2, with the
+% paper's own Prog as an instance,
+% Contraction.AtOne.InterfaceProg.monoidalCategory, at main b9262f90; also, for
+% Prog over any model of the rules, (1)
+% Contraction.Logic.Prog.intervalTypeEquivPairs and
 % Contraction.Logic.Prog.intervalTypeEquivConcepts, and (4)
 % Contraction.Logic.Prog.tightTypeEquivConcepts; and at 1, in one set of
 % symbols, the tight type of the points and tests of (4),
 % Contraction.AtOne.tightTypeOf, Contraction.AtOne.image_tightTypeOf_points
 % and Contraction.AtOne.image_tightTypeOf_tests, with Prog at 1 as an
 % instance, the category Contraction.AtOne.CalculusProg of the sorted series at
-% 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2; by hand:
-% reading this category as Prog at 1, with the dual type on R* in (3), Theorem
-% thm:prog
+% 1, Contraction.AtOne.SortedSeries.executionRules, at main 01d262a2
 
 \begin{proof}
 (1) If $U$ and $X$ are closed and $U \le \pol(X)$, then $U' := \pol(X)$
@@ -659,8 +667,41 @@ types.
 % Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and with the
 % paper's own Prog as an instance, the monoidal closed category
 % Contraction.AtOne.InterfaceProg of Theorem thm:prog,
-% Contraction.AtOne.InterfaceProg.monoidalClosed, at main b9262f90; by hand: the
-% rest of (4), proof in the paper
+% Contraction.AtOne.InterfaceProg.monoidalClosed, at main b9262f90; and, for a
+% symmetric monoidal closed category whose unit is dualising, the rest of (4),
+% with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous:
+% the symmetric monoidal closed structure with the slack tensor and unit and the
+% structure maps of Prog, Contraction.Logic.SlackType.monoidalCategory,
+% Contraction.Logic.SlackType.symmetricCategory and
+% Contraction.Logic.SlackType.monoidalClosed, kept by the forgetful functor, the
+% unit (I, q, (=0)) of the slack par as the dualising object, and the internal
+% hom to it, the dual of A, with the points and tests of A*, collected in
+% Contraction.Logic.SlackType.starAutonomy, with the paper's own Prog as an
+% instance, whose unit is dualising,
+% Contraction.AtOne.InterfaceProg.isDualising_unit and
+% Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the
+% paper's, an involution with natural bijections between the maps A tensor B to
+% C* and the maps A to (B tensor C)*, Contraction.Logic.InvolutiveDuality and
+% Contraction.Logic.involutiveDuality; and for the paper's own Prog, the dual
+% A* = (R*, X, U) on R*, Contraction.AtOne.InterfaceProg.dualType, with the
+% unitor from the internal hom from R to I, which is R* tensor I, to R*,
+% Contraction.AtOne.InterfaceProg.ihomUnitIso, as an isomorphism of slack types
+% from the internal hom from A to the unit of the slack par to A*,
+% Contraction.AtOne.InterfaceProg.linearHomDualIso, a map f : A -> B acting on
+% the duals as f : B* -> A*, the same series,
+% Contraction.AtOne.InterfaceProg.transpose,
+% Contraction.AtOne.InterfaceProg.toSym_transpose,
+% Contraction.AtOne.InterfaceProg.pre_app_unit and
+% Contraction.AtOne.InterfaceProg.dualTypeFunctor_map_hom, A** = A,
+% Contraction.AtOne.InterfaceProg.dualTypeInvolution, and the paper's
+% formulation with this involution,
+% Contraction.AtOne.InterfaceProg.slackInvolutiveDuality, by
+% Contraction.Logic.InvolutiveDuality.ofIso, collected in
+% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 5c6dde32; by hand:
+% the par as (A* tensor B*)* and its unit as (1s)*, which Lean defines without
+% duals and reads, for A* and B, as the internal hom, (1) and (2) on the same
+% series, (2) in the paper's factor, (3) as an equality, and the last sentence
+% of (4) as an equality, R* tensor I being R* in Prog, where Lean has the unitor
 
 \begin{proof}
 (1) By staging (Lemma~\ref{lem:at-one}), $z \circ (u + v) = (z \circ u +
@@ -745,9 +786,45 @@ types.
 % an instance, the monoidal closed category Contraction.AtOne.CalculusProg of
 % the sorted series at 1, Contraction.AtOne.SortedSeries.executionRules,
 % Contraction.AtOne.CalculusProg.rigidCategory and
-% Contraction.Logic.Prog.monoidalClosed, at main 01d262a2; by hand: the rest of
-% (3), proof in the paper, and reading this category as Prog at 1, Theorem
-% thm:prog
+% Contraction.Logic.Prog.monoidalClosed, at main 01d262a2, and the theorems of
+% the first list with the paper's own Prog as an instance, the monoidal closed
+% category Contraction.AtOne.InterfaceProg of Theorem thm:prog,
+% Contraction.AtOne.InterfaceProg.monoidalClosed, at main b9262f90; and, for a
+% symmetric monoidal closed category whose unit is dualising, the rest of (3),
+% with star-autonomy in Barr's formulation, Contraction.Logic.StarAutonomous,
+% for interval and tight types at once: the symmetric monoidal closed
+% structures with the interval tensor, its unit, the internal hom clt(A -o B)
+% and the structure maps of Prog,
+% Contraction.Logic.SlackType.IntervalMonoidal.monoidalCategory,
+% Contraction.Logic.SlackType.IntervalMonoidal.symmetricCategory and
+% Contraction.Logic.SlackType.IntervalMonoidal.monoidalClosed, with tight types
+% closed under the internal hom, Contraction.Logic.SlackType.isTight_intervalHom,
+% kept by the forgetful functors and by iota,
+% Contraction.Logic.SlackType.IntervalMonoidal.inclusionMonoidal, the unit
+% (I, q, pol(q)) of the par as the dualising object, and the internal hom to
+% it, the dual of A, with the points and tests of A*, collected in
+% Contraction.Logic.SlackType.intervalStarAutonomy, with the paper's own Prog as
+% an instance, whose unit is dualising,
+% Contraction.AtOne.InterfaceProg.isDualising_unit and
+% Contraction.AtOne.InterfaceProg.starAutonomy; Barr's formulation gives the
+% paper's, Contraction.Logic.involutiveDuality; and for the paper's own Prog,
+% the dual A* = (R*, X, U) on R* of an interval or a tight type,
+% Contraction.AtOne.InterfaceProg.dualIntervalType and
+% Contraction.AtOne.InterfaceProg.dualTightType, kept by iota and the
+% forgetful functors, with the unitor from R* tensor I to R* as an isomorphism
+% of interval types from the internal hom clt(A -o bot) to A*,
+% Contraction.AtOne.InterfaceProg.intervalHomDualIso, a map acting on the duals
+% as the same series,
+% Contraction.AtOne.InterfaceProg.dualIntervalTypeFunctor_map_hom and
+% Contraction.AtOne.InterfaceProg.dualTightTypeFunctor_map_hom, A** = A,
+% Contraction.AtOne.InterfaceProg.dualIntervalTypeInvolution and
+% Contraction.AtOne.InterfaceProg.dualTightTypeInvolution, and the paper's
+% formulation with this involution,
+% Contraction.AtOne.InterfaceProg.intervalInvolutiveDuality and
+% Contraction.AtOne.InterfaceProg.tightInvolutiveDuality, collected in
+% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 5c6dde32; by hand:
+% the par as (A* tensor B*)* and its unit as 1*, which Lean defines without
+% duals and reads, for A* and B, as an internal hom
 
 The proof (Appendix~\ref{app:interval-formulas}) unfolds the definitions
 by staging. For~(1), a test $z$ of $A \ctp B$, read as a morphism $R \to
@@ -821,10 +898,22 @@ test is $\mathrm{G}(R)$.
 % Contraction.Logic.SlackType.not_isMap_tensorUnit_allTests, with Prog at
 % 1 as an instance, the monoidal category Contraction.AtOne.CalculusProg of the
 % sorted series at 1, Contraction.AtOne.SortedSeries.executionRules and
-% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; by hand:
-% (1), in (2) G(R) par B for interval types and the equations for tight types,
-% the rest of (3) and the closing sentence, proof in the paper, and reading
-% this category as Prog at 1, Theorem thm:prog and Lemma interfaces:lem-scalars
+% Contraction.AtOne.CalculusProg.symmetricCategory, at main 01d262a2; and (1)
+% for a symmetric monoidal closed category whose unit is dualising, with the
+% dual of A read as the internal hom from A to the dualising object: U is strict
+% monoidal and braided and keeps the internal hom,
+% Contraction.Logic.SlackType.starAutonomy and
+% Contraction.Logic.SlackType.intervalStarAutonomy, with the paper's own Prog as
+% an instance, Contraction.AtOne.InterfaceProg.starAutonomy, and with the
+% paper's duals on R* for its own Prog, U(A*) = (UA)* for the three kinds,
+% Contraction.AtOne.InterfaceProg.dualType,
+% Contraction.AtOne.InterfaceProg.dualIntervalType,
+% Contraction.AtOne.InterfaceProg.dualTightType and
+% Contraction.AtOne.InterfaceProg.dualType_comparison, at main 5c6dde32; by
+% hand: in (2) G(R) par B for interval types and the equations for tight types,
+% the rest of (3) and the closing sentence, proof in the paper, and (2) and (3)
+% for the paper's own Prog, with the rejection of s_infinity in place of false
+% being closed (Theorem thm:prog, Lemma interfaces:lem-scalars)
 
 \begin{proof}
 (1) The interfaces of $A \otimes B$, $1$ and $A^*$ are $R \otimes S$, $I$

@@ -82,10 +82,13 @@ import TranscendentalSyntaxMathlib.ExecutionRules.Scalars
 import TranscendentalSyntaxMathlib.Types.Closing
 import TranscendentalSyntaxMathlib.Types.Currying
 import TranscendentalSyntaxMathlib.Types.Duals
+import TranscendentalSyntaxMathlib.Types.IntervalMonoidal
 import TranscendentalSyntaxMathlib.Types.Intervals
+import TranscendentalSyntaxMathlib.Types.Monoidal
 import TranscendentalSyntaxMathlib.Types.Par
 import TranscendentalSyntaxMathlib.Types.Polars
 import TranscendentalSyntaxMathlib.Types.Scalars
+import TranscendentalSyntaxMathlib.Types.StarAutonomous
 import TranscendentalSyntaxMathlib.Types.Tensor
 import TranscendentalSyntaxMathlib.Types.Types
 import TranscendentalSyntaxMathlib.Connections.FiveFoci
@@ -205,8 +208,10 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.NetPoints
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.OneSetModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PartWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.PlainTerms
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgFoci
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgPolars
+import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.ProgStarAutonomy
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordedBlockTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Records
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.RecordsCount
@@ -224,6 +229,8 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.WireSums
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceDuals
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceScalars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
