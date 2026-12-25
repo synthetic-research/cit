@@ -32,7 +32,7 @@ proof of Theorem 8.29 (LOG-468), item (4), uses (`app-proofs-configurations.tex`
   (`CfgSeries.exp_sum_wire_add_one_ne_smul`): Paper III's "by its weights at `[ ]` and at a wire".
 
 Package declarations used: `Series.literalFree`, `CfgSeries.relabel`, `CfgSeries.relabel_of_equiv`,
-`Series.relabel`, `Configuration.relabel_congr`, `Configuration.relabel_id`, `expectCount`,
+`Series.relabel`, `Configuration.relabel_of_free`, `expectCount`,
 `castCount_injective`, `castCount_expectCount`, `castCount_single`, `expectationMap_of_mem_free`,
 `single_mem_freeSubmodule`, `solvableMatchings`, `mem_solvableMatchings`, `IsMatching.isPair`,
 `IsClosed`, `mem_support`, `Configuration.family`, `Configuration.ofFamily_family`,
@@ -145,9 +145,7 @@ theorem literalFree_relabel_equiv (e : S ≃ S) (σ : CfgSeries S) :
   rw [literalFree_apply, literalFree_apply, relabel_of_equiv]
   split_ifs with hD
   · show σ (D.relabel e.symm) = σ D
-    rw [Configuration.relabel_congr (ρ' := id) fun p hp =>
-      absurd (Set.mem_univ p.2) (Configuration.free_iff_heads.1 hD p hp),
-      Configuration.relabel_id]
+    rw [Configuration.relabel_of_free hD]
   · rfl
 
 /-! ## No zero divisors -/
