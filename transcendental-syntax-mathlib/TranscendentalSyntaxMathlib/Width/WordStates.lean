@@ -1,7 +1,8 @@
+import Mathlib.Data.List.Sublists
 import TranscendentalSyntax.Width.Patterns.FinitePatterns
+import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
-import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.RouteRelations
 
 /-!
