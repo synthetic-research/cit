@@ -2887,7 +2887,7 @@
     {
      "name": "Contraction.LabelledProgramme.interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 275
+     "line": 282
     },
     {
      "name": "Contraction.LabelledProgramme.AcceptedOn",
@@ -2902,7 +2902,7 @@
     {
      "name": "Contraction.LabelledProgramme.residualFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 218
+     "line": 225
     },
     {
      "name": "Contraction.LabelledProgramme.residual",
@@ -2912,27 +2912,27 @@
     {
      "name": "Contraction.LabelledProgramme.finiteInEachDegree_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 303
+     "line": 310
     },
     {
      "name": "Contraction.LabelledProgramme.series_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 326
+     "line": 333
     },
     {
      "name": "Contraction.LabelledProgramme.execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 291
+     "line": 298
     },
     {
      "name": "Contraction.LabelledProgramme.requirement_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 297
+     "line": 304
     },
     {
      "name": "Contraction.LabelledProgramme.series_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 343
+     "line": 350
     },
     {
      "name": "Contraction.LabelledProgramme.acceptedOn_iff",
@@ -2947,12 +2947,12 @@
     {
      "name": "Contraction.LabelledProgramme.toAccepted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 149
+     "line": 154
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 444
+     "line": 450
     },
     {
      "name": "Contraction.labelledSystem_series_interactions",
@@ -3014,12 +3014,12 @@
     {
      "name": "Contraction.LabelledProgramme.series_execution_eq_of_series_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 351
+     "line": 358
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 485
+     "line": 491
     },
     {
      "name": "Contraction.labelledSystem_series_execution_eq_of_series_eq",
@@ -5144,32 +5144,32 @@
     {
      "name": "Contraction.LinearContractionSystem.Programme.execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 413
+     "line": 419
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.requirement_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 418
+     "line": 424
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.finiteInEachDegree_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 433
+     "line": 439
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 453
+     "line": 459
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_sum_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 465
+     "line": 471
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.requirement_execution_sum_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 424
+     "line": 430
     },
     {
      "name": "Contraction.labelledSystem_execution_sum_execution",
@@ -5179,7 +5179,7 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.Accepted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 280
+     "line": 286
     }
    ],
    "proofs": [
@@ -8408,17 +8408,17 @@
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 507
+     "line": 513
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 497
+     "line": 503
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 522
+     "line": 528
     },
     {
      "name": "Contraction.labelledSystem_series_execution_execution",
@@ -8433,7 +8433,7 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.Accepted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean",
-     "line": 280
+     "line": 286
     }
    ],
    "fingerprint": "b73be9c1a65bb08b",

@@ -19,7 +19,10 @@ execution `Int_{(B,R)}(X)` of the selection `(B, R)`, which Paper II recalls in 
 stellar resolution it is the `Int_{B,R}(X)` of Definition 4.7(5) by Paper I's Lemma "The stellar
 reading"; and a programme of the paper, over `Rcat`, is a groupoid over `R_k` of stellar
 resolution by Paper I's Lemma "Stellar resolution is a contraction system". Neither reading is
-proved here.
+proved here. Both are proved for the paper's programmes over `Rcat`, in
+`Lists/ConfigurationAlgebra/`: the second by `LabelledProgramme.toProgramme` and
+`LabelledProgramme.series_eq_map` (`LabelledProgrammes.lean`), and the first by
+`LabelledProgramme.toAccepted` (`ProgrammeExecutions.lean`).
 
 * `residual`: the residual `C/N` of a matching whose contraction is one configuration `D`, which
   is `D` (`residual_eq`).
@@ -35,7 +38,9 @@ proved here.
     (`GroupoidOver.exists_placedPos_of_mem_famResidual`).
 * `GroupoidOver.Accepted B R`: the interaction groupoid `Int_{B,R}(X)`, Paper I's execution
   `Int_{(B,R)}(X)` of the selection `(B, R)` (Section 4.3); in stellar resolution it is that of
-  Definition 4.7(5) by Paper I's Lemma "The stellar reading", which is not proved here.
+  Definition 4.7(5) by Paper I's Lemma "The stellar reading", which is not proved here; for the
+  programmes over `Rcat` it is proved in `Lists/ConfigurationAlgebra/ProgrammeExecutions.lean`
+  (`LabelledProgramme.toAccepted`).
   * It is the full subgroupoid (`FullSubgroupoid`) of the connected interactions of the selection
     `(B, R)` on the *solvable* ones, those whose contraction is not `0`. The connected interactions
     of `(B, R)` are those on `B` that are complete for `R ∩ 𝕋_B` (`isInteraction_selectionOn_iff`).
@@ -276,7 +281,8 @@ theorem pairs_eq_of_hom {σ : Selection k Ty} {e e' : X.ConnectedInteractions σ
 interactions of `(B, R)`, those on `B` that are complete for `R ∩ 𝕋_B`
 (`isInteraction_selectionOn_iff`), on the *solvable* ones, whose contraction `C_F/N` is not `0`.
 In stellar resolution it is the `Int_{B,R}(X)` of Definition 4.7(5) by Paper I's Lemma "The
-stellar reading", which is not proved here. -/
+stellar reading", which is not proved here; for the programmes over `Rcat` it is proved in
+`Lists/ConfigurationAlgebra/ProgrammeExecutions.lean` (`LabelledProgramme.toAccepted`). -/
 abbrev Accepted (B : Set Sym) (R : Set Ty) : Type _ :=
   FullSubgroupoid (X.ConnectedInteractions (K.selectionOn B R))
     fun e => X.famContract e.obj e.val.1.pairs ≠ 0

@@ -72,7 +72,7 @@ namespace Contraction
 
 open CategoryTheory PowerSeries
 
-universe u v u' v'
+universe u v u' v' u'' v''
 
 namespace LabelledProgramme
 
@@ -130,13 +130,18 @@ theorem finite_hom_interactionGroupoid [∀ x x' : I, Finite (x ⟶ x')]
     (e e' : X.InteractionGroupoid B R) : Finite (e ⟶ e') :=
   inferInstance
 
+/-- The links of an accepted interaction are a matching of the positions of its family, read over
+`R_k` (`acceptedOn_iff`). -/
 theorem isFamMatching_of_mem (e : X.InteractionGroupoid B R) :
     X.toProgramme.toGroupoidOver.IsFamMatching e.obj e.val.1.pairs :=
   (X.acceptedOn_iff.1 e.val.2).1.1.1
 
+/-- An accepted interaction is solvable. -/
 theorem solvable_of_mem (e : X.InteractionGroupoid B R) : X.Solvable e.obj e.val.1.pairs :=
   e.val.2.2.2.2.1
 
+/-- Read over `R_k`, the contraction of an accepted interaction along its links is not `0`
+(`acceptedOn_iff`). -/
 theorem famContract_ne_zero_of_mem (e : X.InteractionGroupoid B R) :
     X.toProgramme.toGroupoidOver.famContract e.obj e.val.1.pairs ≠ 0 :=
   (X.acceptedOn_iff.1 e.val.2).2
@@ -200,6 +205,8 @@ theorem smul_residual (g : e ⟶ e') :
     (congrArg IndexedFamily.MarkedPairs.pairs
       (IndexedFamily.PairProperty.val_eq_map_of_hom g))).symm
 
+/-- A morphism of accepted interactions carries the positions of the residual of its source onto
+those of the residual of its target, by the permutation of `Pos` of its placements. -/
 theorem mem_residual_positions_iff (g : e ⟶ e') (p : Pos) :
     p ∈ (X.residual e.obj e.val.1.pairs).values.positions ↔
       X.toProgramme.toGroupoidOver.placementPerm g.hom p ∈
@@ -348,7 +355,7 @@ theorem series_execution [∀ x x' : I, Finite (x ⟶ x')] (hX : X.FiniteInEachD
 /-- **Corollary 4.10** (ALG-034), *Presentation invariance*, its first statement: programmes with
 finite hom-sets, finite in each degree, with the same series and the same requirement have
 executions with the same series. -/
-theorem series_execution_eq_of_series_eq {J : Type u'} [Groupoid.{v'} J]
+theorem series_execution_eq_of_series_eq {J : Type u''} [Groupoid.{v''} J]
     [∀ x x' : I, Finite (x ⟶ x')] [∀ y y' : J, Finite (y ⟶ y')]
     {Y : LabelledProgramme k Symbol Pos J} (hX : X.FiniteInEachDegree)
     (hY : Y.FiniteInEachDegree) (hs : X.series = Y.series) (hr : X.requirement = Y.requirement)
