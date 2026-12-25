@@ -1,6 +1,6 @@
 # Papers
 
-The four working manuscripts of *A Theory of Compositional Interaction* and their three companion manuscripts. See the [research overview](../README.md) for the mathematical questions and the [citation instructions](../README.md#citation).
+The four working manuscripts of *A Theory of Compositional Interaction* and their four companion manuscripts. See the [research overview](../README.md) for the mathematical questions and the [citation instructions](../README.md#citation).
 
 | Manuscript | Source |
 | --- | --- |
@@ -8,6 +8,7 @@ The four working manuscripts of *A Theory of Compositional Interaction* and thei
 | *A Theory of Compositional Interaction II: Algebra* | [algebra/](algebra/) |
 | *A Theory of Compositional Interaction III: Logic* | [logic/](logic/) |
 | *A Theory of Compositional Interaction IV: Resources* | [resources/](resources/) |
+| *Structure: The Record* | [structure-record/](structure-record/) |
 | *Composition under Structural Maximality* | [maximality-supplement/](maximality-supplement/) |
 | *Counts Summed over Degrees* | [summed-counts-supplement/](summed-counts-supplement/) |
 | *Where Eng and Seiller's Statements Fail* | [sources-note/](sources-note/) |

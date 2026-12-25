@@ -202,7 +202,9 @@ Each table is ordered by weakest hypotheses.
 
 | Notion or law | Needs | Source |
 | --- | --- | --- |
-| staging, for one configuration and for execution | (C1) and (C4); (C2) to pass to classes | I Thm A.17 (STR-056); I Thm 3.9 (STR-061); II Thm 5.7 (ALG-047) |
+| staging one configuration | (C1), (C2) and (C4) | I Thm A.17 (STR-056); II Thm 5.7 (ALG-047) |
+| families: an execution of a family is a union of executions | (C2) to (C4) | I Thm A.18 (STR-057) |
+| staging executions: two stages are one marked stage | (C1) to (C4); without (C3) it fails, Record Prop 2.8(2) (STR-084) | I Thm 3.9 (STR-061) |
 | selections act: E_{σ′}E_σ = E_{σ·σ′} | a linear system with (C1) and (C4) | I4 [hand]; #677 |
 | the module law | (C3) | II's table of axioms |
 | the correspondence | (C1) to (C3); (C4) for global contractions; (U) to read it through groupoids | II Thm 3.15 (ALG-022) |
@@ -346,7 +348,7 @@ Each table is ordered by weakest hypotheses.
 | --- | --- | --- | --- | --- |
 | I1 structural and unitary linear systems | equivalence; specialisation | proved | paper, hand | unify |
 | I2 programme: groupoid, presentation, value | representation; distinction | proved | paper | keep distinct |
-| I3 the execution ladder | representation | proved; three links missing | paper, Lean | keep the bridges |
+| I3 the execution ladder | representation | proved | paper, Lean | keep the bridges |
 | I4 staging is one law | derivation | proved | paper, hand, Lean | derive |
 | I5 the counter formulas and II Thm 7.6 | representation; derivation | proved | Lean, hand (checked), computation | keep the bridge |
 | I6 Schur's identity from staging | derivation | proved | hand (checked) | derive |
@@ -400,7 +402,7 @@ Each table is ordered by weakest hypotheses.
 - **Verdict.** "Programme" names the groupoid (I Def 2.9); a family is a presentation; a series is a value. Execution closes on groupoids, with counts and groups, and on series, with weights. On families it closes only through their series.
 
 **I3. The execution ladder.**
-*Representation · proved, with three links missing · paper, Lean · keep the bridges, and supply the missing links.*
+*Representation · proved · paper, Lean · keep the bridges.*
 
 ```mermaid
 flowchart LR
@@ -414,16 +416,14 @@ flowchart LR
   AT1["series at 1<br/>III Def 2.5"]
   RUL["rules of execution<br/>III Lemma 2.6; Lean #678"]
 
-  UNI -->|"instance of, in the papers"| CS
+  UNI -->|"instance of: II Prop 3.17; Lean"| CS
   POL <-->|"I Thm 4.7"| GRP
   GRP -->|"μ: II Lemma 4.8, Thm 4.9"| SER
   SER -->|"II Thm 4.18(3)"| OPS
   SER -->|"II Cor 4.3"| PLN
-  PLN -->|"III (X1); II Cor 5.28"| AT1
-  AT1 -->|"instance of: III Lemma 2.6"| RUL
+  PLN -->|"III (X1); II Cor 5.28; Lean"| AT1
+  AT1 -->|"instance of: III Lemma 2.6; Lean"| RUL
   POL -->|"the square: F4"| SER
-  UNI -.->|"missing in Lean"| CS
-  AT1 -.->|"missing in Lean"| RUL
 ```
 
 - **The rungs:**
@@ -431,16 +431,17 @@ flowchart LR
   - groupoid → series: II Lemma 4.8 and Thm 4.9 (ALG-032, ALG-033) [paper];
   - series → operators: II Thm 4.18(3), log E_{B,R}[e^S] = cp_{B,R} Flow_{1_B}(S) [paper];
   - labels forgotten: II Cor 4.3 (ALG-029) [paper];
-  - graded series → series at 1: III (X1) and II Cor 5.28 (ALG-067) [paper];
-  - series at 1 → rules: III Lemma 2.6 (LOG-006) [paper]; #679 at 1, directly in [0, ∞] [Lean];
+  - graded series → series at 1: III (X1) and II Cor 5.28 (ALG-067) [paper]; `Series.valueAtOne_hide`, for graded series with nonnegative coefficients [Lean];
+  - series at 1 → rules: III Lemma 2.6 (LOG-006) [paper]; the instance `SortedSeries.executionRules` of #678's rules, and #679 at 1, directly in [0, ∞] [Lean];
   - programmes with groups → Prog: weighted cardinality, full and not faithful [hand, checked; F4].
 - **What each rung loses.** The groups go at μ (I2, I30), labels at II Cor 4.3, and degree at 1. In plain unification the loss of degree is forced: in a compact closed category with degrees, the dimension's classes lie in one degree with total coefficient Σ 1/d = ∞ [hand, checked; F4]. The argument needs a closed loop to have a nonzero value, and a system in which no cycle of wires contracts has dimension 0 [hand, checked; F5].
 - **What kind of map each rung is** [hand, checked; F1]. Forgetting labels is a morphism of contraction systems, and II Cor 4.3 is the local form of F1's theorem, whose hypothesis is necessary. Weighted cardinality is a map between levels, not a morphism.
 - **Execution at 1 is Paper I's execution with every literal required,** under completeness, flattened and read at 1 [Lean: #679 `executionEquiv`, on classes].
 - **The square from polynomials to series,** μ(Pol_{m,R}(X)) = log E_{m,R}[e^{μX}] for a requirement R, is not stated in the papers, but it is a chain of their results: I Thm 4.7 (STR-095), I Lemma A.14 (STR-055), II Lemma 4.8(3) (ALG-032) and II Prop 5.11 (ALG-050) [hand, checked; F4]. It carries I Thm 4.9 (STR-099) onto II Cor 5.8(1) (ALG-048), a third derivation of staging.
-- **The two missing links (dashed):**
-  - Lean has no instance of #678's rules for series at 1, which is bookkeeping, and no graded half of (X1);
-  - #677's linear contraction systems have no unification instance in Lean.
+- **The links once missing in Lean are now there:**
+  - #678's rules for series at 1: `SortedSeries.executionRules` (`Lists/AtOne/Prog/Rules.lean`);
+  - the graded half of (X1): `Series.valueAtOne_hide` (`Lists/AtOne/Graded/Values.lean`);
+  - unification instances of #677's linear contraction systems, both with (C1)–(C4), (U) and (R) (`Lists/ConfigurationAlgebra/`): `listSystem`, plain unification (II Prop 3.17(2), ALG-023), and `labelledSystem`, stellar resolution (II Prop 3.17(1)).
 
 **I4. Staging is one law.**
 *Derivation · proved · paper, hand, Lean · derive every level from two proofs.*
@@ -892,8 +893,8 @@ This is I24. Observational equivalence contains the kernel of the retraction. Co
 
 | System | Satisfies | Fails | Source |
 | --- | --- | --- | --- |
-| labelled unification | (C1)–(C4), (U), (R), realisation by fusion | — | I Lemma 3.4 (STR-048); II Prop 3.17(1) cites it. Lean: ingredients only |
-| plain unification | (C1)–(C4), (U), (R) | — | II Prop 3.17(2). Lean: (C1)–(C4) on classes, in the package's `Matching.lean` |
+| labelled unification | (C1)–(C4), (U), (R), realisation by fusion | — | I Lemma 3.4 (STR-048); II Prop 3.17(1) cites it. Lean: `labelledSystem`, with (C1)–(C4), (U) and (R) |
+| plain unification | (C1)–(C4), (U), (R) | — | II Prop 3.17(2). Lean: `listSystem`, with (C1)–(C4), (U) and (R); also (C1)–(C4) on classes, in the package's `Matching.lean` |
 | ground unification | all of the above; a polynomial algebra, Wick's theorem, the determinant formula | — | II Section 7 |
 | relational contraction | (C1)–(C4), (U), (R) | — | II Ex 3.19 (ALG-025) |
 | blocks system | unitary, (C1)–(C4), (R) | realisation by fusion | II's appendix |

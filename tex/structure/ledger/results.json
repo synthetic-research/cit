@@ -760,8 +760,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 334,
-     "end_line": 365
+     "line": 326,
+     "end_line": 357
     }
    ],
    "cites": [
@@ -2786,8 +2786,8 @@
    "title": "Principal unifiers",
    "label": "lem:principal-unique",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 113,
-   "end_line": 126,
+   "line": 105,
+   "end_line": 118,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -2796,8 +2796,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 129,
-     "end_line": 152
+     "line": 121,
+     "end_line": 144
     }
    ],
    "cites": [],
@@ -2818,8 +2818,8 @@
    "title": "Staged unification",
    "label": "fact:staged-unification",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 154,
-   "end_line": 166,
+   "line": 146,
+   "end_line": 158,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -2844,8 +2844,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 171,
-     "end_line": 182
+     "line": 163,
+     "end_line": 174
     }
    ],
    "cites": [],
@@ -2869,8 +2869,8 @@
    "title": "Complementarity descends from instances",
    "label": "fact:descent",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 184,
-   "end_line": 189,
+   "line": 176,
+   "end_line": 181,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -2907,8 +2907,8 @@
    "title": "Variables outside the equations",
    "label": "proofs-calculus:outside",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 200,
-   "end_line": 211,
+   "line": 192,
+   "end_line": 203,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "partly Lean",
@@ -2928,8 +2928,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 216,
-     "end_line": 237
+     "line": 208,
+     "end_line": 229
     }
    ],
    "cites": [],
@@ -2950,8 +2950,8 @@
    "title": "Locality",
    "label": "lem:locality",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 239,
-   "end_line": 250,
+   "line": 231,
+   "end_line": 242,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -2960,8 +2960,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 253,
-     "end_line": 267
+     "line": 245,
+     "end_line": 259
     }
    ],
    "cites": [
@@ -2986,8 +2986,8 @@
    "title": "Transport",
    "label": "lem:transport",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 277,
-   "end_line": 291,
+   "line": 269,
+   "end_line": 283,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -2996,8 +2996,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 294,
-     "end_line": 332
+     "line": 286,
+     "end_line": 324
     }
    ],
    "cites": [
@@ -3028,8 +3028,8 @@
    "title": "Covers",
    "label": "fact:covers",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 367,
-   "end_line": 373,
+   "line": 359,
+   "end_line": 365,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "Lean",
@@ -3059,8 +3059,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 379,
-     "end_line": 398
+     "line": 371,
+     "end_line": 390
     }
    ],
    "cites": [],
@@ -3083,8 +3083,8 @@
    "title": "Pruning",
    "label": "def:pruning",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 403,
-   "end_line": 411,
+   "line": 395,
+   "end_line": 403,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "none",
@@ -3109,8 +3109,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 413,
-   "end_line": 421,
+   "line": 405,
+   "end_line": 413,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -3119,8 +3119,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 424,
-     "end_line": 448
+     "line": 416,
+     "end_line": 440
     }
    ],
    "cites": [
@@ -3146,8 +3146,8 @@
    "title": "Executing private symbols",
    "label": "prop:private-execution",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 450,
-   "end_line": 464,
+   "line": 442,
+   "end_line": 456,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "partly Lean",
@@ -3162,8 +3162,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 469,
-     "end_line": 485
+     "line": 461,
+     "end_line": 477
     }
    ],
    "cites": [
@@ -3189,8 +3189,8 @@
    "title": "The requirement after execution",
    "label": "lem:requirement-after-execution",
    "file": "sections/app-proofs-calculus.tex",
-   "line": 496,
-   "end_line": 503,
+   "line": 488,
+   "end_line": 495,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
@@ -3199,8 +3199,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-calculus.tex",
-     "line": 506,
-     "end_line": 515
+     "line": 498,
+     "end_line": 507
     }
    ],
    "cites": [
@@ -5061,41 +5061,8 @@
   },
   {
    "file": "sections/app-proofs-calculus.tex",
-   "line": 102,
-   "end_line": 101,
-   "section": "A.1",
-   "section_title": "Proofs for Section~\\ref{sec:calculus}",
-   "status_class": "partly Lean",
-   "status": "partly Lean: one direct class and two staged classes with the plain residual [a, d], under both completions, Examples.WitnessSymmetry.direct_maximal, Examples.WitnessSymmetry.staged_maximal, Examples.WitnessSymmetry.direct_closed, Examples.WitnessSymmetry.staged_closed, at main 8438f77d; by hand: the description of the classes, the sets of plain residuals and the counts of [a, a, d], proof in the paper",
-   "lean": [
-    {
-     "name": "Examples.WitnessSymmetry.direct_maximal",
-     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean",
-     "line": 869
-    },
-    {
-     "name": "Examples.WitnessSymmetry.staged_maximal",
-     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean",
-     "line": 879
-    },
-    {
-     "name": "Examples.WitnessSymmetry.direct_closed",
-     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean",
-     "line": 874
-    },
-    {
-     "name": "Examples.WitnessSymmetry.staged_closed",
-     "path": "transcendental-syntax/TranscendentalSyntax/Examples/Staging/WitnessSymmetry.lean",
-     "line": 885
-    }
-   ],
-   "fingerprint": "e3b0c44298fc1c14",
-   "statement": ""
-  },
-  {
-   "file": "sections/app-proofs-calculus.tex",
-   "line": 525,
-   "end_line": 539,
+   "line": 517,
+   "end_line": 531,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
