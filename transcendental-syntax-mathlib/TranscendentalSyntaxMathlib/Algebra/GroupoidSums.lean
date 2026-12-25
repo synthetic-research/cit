@@ -25,8 +25,9 @@ series of a sum, in the abstract form of `Algebra/GroupoidSeries.lean`.
   (Mathlib's `Functor.sum'`), with the weights and degrees of the two parts.
 
 Without finiteness in each degree the sum of the series can fail: Mathlib's `finsum` is `0` over an
-infinite support, so a part with infinitely many classes of nonzero term in one degree has the
-coefficient `0` there, and the sum the coefficient of the other part.
+infinite support, so when a part has infinitely many classes of nonzero term in one degree, that
+part and the sum have the coefficient `0` there, while `μ(X) + μ(X')` has the coefficient of the
+other part.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `ValuedGroupoid` with `degree_out`, `term_out`, `series`, `coeff_series`, `FiniteInEachDegree`,
