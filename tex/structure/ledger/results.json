@@ -3238,7 +3238,7 @@
     {
      "name": "Contraction.ContractionSystem.expand_coherence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 685
+     "line": 686
     },
     {
      "name": "Contraction.ContractionSystem.intRelabel",
@@ -3692,22 +3692,22 @@
     {
      "name": "Contraction.ContractionSystem.expandMult_assoc",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 740
+     "line": 742
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_unitLeft",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 751
+     "line": 754
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_unitRight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 761
+     "line": 765
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_coherence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 772
+     "line": 775
     },
     {
      "name": "Contraction.ContractionSystem.intRelabel",
