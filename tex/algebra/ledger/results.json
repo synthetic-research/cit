@@ -851,22 +851,22 @@
     {
      "name": "Contraction.LinearContractionSystem.averagedValue",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean",
-     "line": 163
+     "line": 168
     },
     {
      "name": "Contraction.LinearContractionSystem.inv_factorial_smul_weighted_pow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean",
-     "line": 300
+     "line": 306
     },
     {
      "name": "Contraction.LinearContractionSystem.locExp_weighted_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean",
-     "line": 406
+     "line": 413
     },
     {
      "name": "Contraction.LinearContractionSystem.averagedValue_of_staged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean",
-     "line": 428
+     "line": 470
     },
     {
      "name": "Contraction.contraction_pow_ofFamily",

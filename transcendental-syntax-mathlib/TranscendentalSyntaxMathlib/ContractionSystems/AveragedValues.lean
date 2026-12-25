@@ -16,12 +16,15 @@ of a configuration `C` (the paragraph before Proposition 3.14, ALG-021), and Pro
   on formal combinations of configurations; `averagedValue C N`, its class in `Λ(𝕂)`: the paper's
   `val(C, N)`. It satisfies the recursion `val(C, N) = (1/|N|) ∑_{P ∈ N} val(C/P, N \ {P})`
   (`averagedContraction_apply`).
-* **Proposition 3.14** (`inv_factorial_smul_weighted_pow`, `locExp_weighted_single`): under (C1),
+* **Proposition 3.14** in `Λ(𝕂)` (`inv_factorial_smul_classWeighted_pow`,
+  `locExp_classWeighted_single`): under (C1) and the standing axiom (C2), for marks in the field,
   `(D_m^k / k!) [C] = ∑_{|N| = k} m(N) val(C, N)` and `e^{D_m} [C] = ∑_N m(N) val(C, N)`, over the
   matchings `N` of `C` (`matchings`), with `m(N)` the product of the marks of the pairs of `N`
-  (`markProd`). The proof is the paper's induction on `k`, through the recursion; it holds over
-  every field. Under (C4), `val(C, N) = [C/N]` (`averagedContraction_single_of_staged`, by
-  Lemma 3.2).
+  (`markProd`). They are the classes of the same identities on formal combinations of
+  configurations, which need (C1) alone and have the averaged contraction in place of `val(C, N)`
+  (`inv_factorial_smul_weighted_pow`, `locExp_weighted_single`); their proof is the paper's
+  induction on `k`, through the recursion, and holds over every field. Under (C4),
+  `val(C, N) = [C/N]` (`averagedValue_of_staged`, by Lemma 3.2).
 * Under (C1) and (C2), the averaged value does not depend on the positions
   (`averagedValue_smul`); under (C1), `cp_q val(C, N)` is `val(C, N)` when `N` is complete for `q`
   and `0` otherwise (`projectTypes_averagedContraction`), so that `E_σ [C]` sums `m(N) val(C, N)`
@@ -42,6 +45,8 @@ The package declarations used are `LinearContractionSystem` with `positions_cont
 `weighted_pow_single_eq_zero` and `locallyNilpotent_weighted`
 (`ContractionSystems/SelectedContractions.lean`); `classOf`, `ClassAlgebra`, `toClassAlgebra`,
 `toClassAlgebra_single` and `toClassAlgebra_single_mul` (`ContractionSystems/ClassAlgebra.lean`);
+`classWeighted`, `classWeighted_toClassAlgebra` and `locExp_classWeighted_toClassAlgebra`
+(`ContractionSystems/ContractionFlow.lean`);
 `toClassAlgebra_mapDomain_smul` (`ContractionSystems/RequiredPositionSeries.lean`); `Selection`,
 `TypesOutside`, `projectTypes`, `projectTypes_eq_self`, `projectTypes_eq_zero` and
 `selectionExpectation` (`ContractionSystems/SelectionLaw.lean`); and `locExp`, `locExp_apply` and
@@ -294,9 +299,10 @@ theorem sum_matchings_succ {M : Type*} [AddCommMonoid M] (C : Conf) (n : ℕ)
 
 /-! ## The matching identity -/
 
-/-- **Proposition 3.14**, *Matching identity* (ALG-021), for the `k`-th power: under (C1),
-`(D_m^k / k!) [C] = ∑_{|N| = k} m(N) val(C, N)` over the matchings `N` of `C` with `k` pairs, on
-formal combinations of configurations. -/
+/-- The identity of Proposition 3.14 (ALG-021) for the `k`-th power on formal combinations of
+configurations: under (C1), `(D_m^k / k!) C = ∑_{|N| = k} m(N) (1/k!) ∑_σ C/σ` over the matchings
+`N` of `C` with `k` pairs, with the averaged contraction in place of `val(C, N)`. Its class is the
+paper's display, `inv_factorial_smul_classWeighted_pow`. -/
 theorem inv_factorial_smul_weighted_pow (h1 : K.TypesKept) (m : Sym2 Ty → k) :
     ∀ (n : ℕ) (C : Conf), ((n.factorial : k)⁻¹) • (K.weighted m ^ n) (Finsupp.single C 1) =
       ∑ N ∈ K.matchings C with N.card = n,
@@ -400,9 +406,10 @@ theorem card_le_of_isMatching {C : Conf} {N : Finset (Sym2 Pos)} (hN : K.IsMatch
   rw [← hcard] at hle
   exact hle.trans (card_le_card hsub)
 
-/-- **Proposition 3.14**, *Matching identity* (ALG-021): under (C1),
-`e^{D_m} [C] = ∑_N m(N) val(C, N)` over the matchings `N` of `C`, on formal combinations of
-configurations. -/
+/-- The identity of Proposition 3.14 (ALG-021) for the exponential on formal combinations of
+configurations: under (C1), `e^{D_m} C = ∑_N m(N) (1/|N|!) ∑_σ C/σ` over the matchings `N` of `C`,
+with the averaged contraction in place of `val(C, N)`. Its class is the paper's display,
+`locExp_classWeighted_single`. -/
 theorem locExp_weighted_single (h1 : K.TypesKept) (m : Sym2 Ty → k) (C : Conf) :
     locExp (K.weighted m) (Finsupp.single C 1) =
       ∑ N ∈ K.matchings C, K.markProd m C N • K.averagedContraction N (Finsupp.single C 1) := by
@@ -412,10 +419,43 @@ theorem locExp_weighted_single (h1 : K.TypesKept) (m : Sym2 Ty → k) (C : Conf)
   exact sum_fiberwise_of_maps_to (fun N hN => mem_range.2
     (Nat.lt_succ_of_le (K.card_le_of_isMatching ((K.mem_matchings).1 hN)))) _
 
+/-- Under (C2), the powers of `D_m` on `Λ(𝕂)` are induced by those on formal combinations of
+configurations. -/
+theorem classWeighted_pow_toClassAlgebra (h2 : K.Natural) (m : Sym2 Ty → k) (n : ℕ)
+    (w : Conf →₀ k) :
+    (K.classWeighted m ^ n) (K.toClassAlgebra w) = K.toClassAlgebra ((K.weighted m ^ n) w) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [pow_succ', mul_apply_eq_comp, ih, K.classWeighted_toClassAlgebra h2, pow_succ',
+      mul_apply_eq_comp]
+
+/-- **Proposition 3.14**, *Matching identity* (ALG-021), for the `k`-th power, in `Λ(𝕂)`: under
+(C1) and the standing axiom (C2), for marks in the field,
+`(D_m^k / k!) [C] = ∑_{|N| = k} m(N) val(C, N)` over the matchings `N` of `C` with `k` pairs. -/
+theorem inv_factorial_smul_classWeighted_pow (h1 : K.TypesKept) (h2 : K.Natural)
+    (m : Sym2 Ty → k) (n : ℕ) (C : Conf) :
+    ((n.factorial : k)⁻¹) • (K.classWeighted m ^ n) (K.toClassAlgebra (Finsupp.single C 1)) =
+      ∑ N ∈ K.matchings C with N.card = n, K.markProd m C N • K.averagedValue C N := by
+  rw [K.classWeighted_pow_toClassAlgebra h2, ← map_smul,
+    K.inv_factorial_smul_weighted_pow h1 m n C, map_sum]
+  simp only [map_smul, averagedValue]
+
+/-- **Proposition 3.14**, *Matching identity* (ALG-021), in `Λ(𝕂)`: under (C1) and the standing
+axiom (C2), for marks in the field, `e^{D_m} [C] = ∑_N m(N) val(C, N)` over the matchings `N` of
+`C`. -/
+theorem locExp_classWeighted_single (h1 : K.TypesKept) (h2 : K.Natural) (m : Sym2 Ty → k)
+    (C : Conf) :
+    locExp (K.classWeighted m) (K.toClassAlgebra (Finsupp.single C 1)) =
+      ∑ N ∈ K.matchings C, K.markProd m C N • K.averagedValue C N := by
+  rw [K.locExp_classWeighted_toClassAlgebra h2, K.locExp_weighted_single h1 m C, map_sum]
+  simp only [map_smul, averagedValue]
+
 /-! ## Staging -/
 
-/-- Under (C1) and (C4), the averaged value is the class of the global contraction:
-`val(C, N) = [C/N]` (Lemma 3.2, ALG-014, applied to each ordering). -/
+/-- Under (C1) and (C4), on formal combinations of configurations, the averaged contraction of a
+matching `N` of `C` is its global contraction: `(1/|N|!) ∑_σ C/σ = C/N` (Lemma 3.2, ALG-014,
+applied to each ordering). -/
 theorem averagedContraction_single_of_staged [CharZero k] (h1 : K.TypesKept) (h4 : K.Staged)
     {C : Conf} {N : Finset (Sym2 Pos)} (hN : K.IsMatching C N) :
     K.averagedContraction N (Finsupp.single C 1) = K.contract C N := by
@@ -425,6 +465,8 @@ theorem averagedContraction_single_of_staged [CharZero k] (h1 : K.TypesKept) (h4
     sum_const, card_orderings, ← Nat.cast_smul_eq_nsmul k, smul_smul,
     inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)), one_smul]
 
+/-- Under (C1) and (C4), the averaged value is the class of the global contraction:
+`val(C, N) = [C/N]` (Lemma 3.2, ALG-014, applied to each ordering). -/
 theorem averagedValue_of_staged [CharZero k] (h1 : K.TypesKept) (h4 : K.Staged) {C : Conf}
     {N : Finset (Sym2 Pos)} (hN : K.IsMatching C N) :
     K.averagedValue C N = K.toClassAlgebra (K.contract C N) := by
