@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Selection
+import TranscendentalSyntax.Execution.Labelled.Union
 
 /-!
 # Labels at required positions, and labels under completeness
@@ -15,12 +16,20 @@ Lemma A.13 (Labels under completeness, STR-187).
   in `A` that lies in `r`; an interaction is accepted on `A` relative to `r` when it is admissible
   on `A` and solvable, on the values, and every occurrence so required is linked. Relative to the
   requirement of the programme this is the core's acceptance (`acceptedRelative_requirement_iff`).
-* **Lemma 6.50** (`acceptedRelative_iff_of_required`, `residual_eq_of_required`). Let two
-  programmes have the same values at the instances of an interaction, and let the occurrences
-  required on `A` relative to `r` in the first be those required relative to `r'` in the second.
-  Then the interaction is accepted relative to `r` in the first exactly when it is relative to
-  `r'` in the second. If its labels in the two differ only at occurrences so required, and they
-  are linked, the two residuals are equal.
+* **Lemma 6.50, one interaction** (`acceptedRelative_iff_of_required`,
+  `residual_eq_of_required`). Let two programmes have the same values at the instances of an
+  interaction, and let the occurrences required on `A` relative to `r` in the first be those
+  required relative to `r'` in the second. Then the interaction is accepted relative to `r` in
+  the first exactly when it is relative to `r'` in the second. If its labels in the two differ
+  only at occurrences so required, and they are linked, the two residuals are equal.
+* **Lemma 6.50** (`SameValues`, `acceptedRelative_iff_of_sameValues`,
+  `residual_eq_of_sameValues`). Two interactions over two programmes, on any indices, have the
+  same instances, occurrences, links and values when they have as many instances, the same links
+  and at each instance the same values. The interaction on pairs of indices that pairs their
+  instances (`pairInteraction`) reindexes to each (`reindex_fst_pairInteraction`,
+  `reindex_snd_pairInteraction`), and acceptance relative to a requirement and residuals follow
+  reindexing (`acceptedRelative_reindex_iff`, the core's `Programme.residual_reindex`), so the
+  case of one interaction gives the lemma as stated.
 * **Lemma A.13** (`accepted_union_embed_values_iff`, `residual_union_embed_values`,
   `gradedWeightedExecution_union_embed_values`). `requireAll X` is `X` with every literal required,
   Paper I's `X^cp` (Definition `def:completion`). Under it, on all symbols, an occurrence is
@@ -30,10 +39,9 @@ Lemma A.13 (Labels under completeness, STR-187).
   graded weighted executions agree, for all weights and degrees.
 
 Readings of the paper's statements:
-* Lemma 6.50 speaks of two interactions over two programmes with the same instances, occurrences,
-  links and values. Here they are one interaction over two programmes on the same indices whose
-  values agree at its instances; the occurrences are then the same
-  (`occurrences_congr_instances`). The requirements `r` and `r'` are any sets of literals. The
+* In Lemma 6.50, the same instances, occurrences, links and values are read as `SameValues`:
+  the instances are numbered alike, and the occurrences, positions of the values, are then the
+  same. The requirements `r` and `r'` are any sets of literals. The
   paper's admissibility reads labels and the core's reads values; for solvable interactions the
   two agree (the core's `Programme.admissible_labels_iff`), so acceptance is the paper's. Acceptance
   needs no condition on labels, and the residuals are equal, not only variants.
@@ -49,7 +57,10 @@ Core declarations used: `Interaction.item`, `Interaction.literal`, `Interaction.
 `Programme.Accepted`, `Programme.item_values`, `Programme.item_labels`,
 `Programme.literal_labels_of_values`, `Programme.literal_values_of_labels`, `Programme.residual`,
 `Programme.embed`, `Programme.embed_values`, `Programme.embed_labels`, `Programme.union_values`,
-`Programme.union_labels`. Package declarations used: `gradedWeightedExecution`,
+`Programme.union_labels`, `Interaction.reindex`, `Interaction.item_reindex`,
+`Interaction.admissible_reindex_iff`, `Interaction.solvable_reindex_iff`,
+`Interaction.literal_reindex`, `Programme.reindex`, `Programme.residual_reindex`. Package
+declarations used: `gradedWeightedExecution`,
 `gradedWeightedExecution_eq_of_accepted_of_variant`.
 -/
 
@@ -215,6 +226,137 @@ theorem residual_eq_of_required [DecidableEq Symbol]
   rw [labelledAt_eq_of_items (item_congr_instances hv o) hl]
 
 end Relative
+
+/-! ## Two interactions with the same values -/
+
+section Pairs
+
+variable {ι₀ ι ι' : Type u}
+
+/-- Required occurrences along a map of indices. -/
+theorem requiredRelative_reindex_iff {X : Programme ι Symbol} {f : ι₀ → ι}
+    {r : Literal Symbol → Prop} {A : Symbol → Prop} {δ : Interaction ι₀} {o : Occurrence} :
+    RequiredRelative X r A (δ.reindex f) o ↔ RequiredRelative (X.reindex f) r A δ o := by
+  unfold RequiredRelative
+  rw [Interaction.literal_reindex (P := (X.reindex f).labels) (Q := X.labels) (e := f)
+    (fun _ => rfl) δ o]
+
+/-- Acceptance relative to a requirement along a map of indices. -/
+theorem acceptedRelative_reindex_iff {X : Programme ι Symbol} {f : ι₀ → ι}
+    {r : Literal Symbol → Prop} {A : Symbol → Prop} {δ : Interaction ι₀} :
+    AcceptedRelative X r A (δ.reindex f) ↔ AcceptedRelative (X.reindex f) r A δ := by
+  have hadm := Interaction.admissible_reindex_iff (P := (X.reindex f).values) (Q := X.values)
+    (e := f) (fun _ => rfl) A δ
+  have hsol := Interaction.solvable_reindex_iff (P := (X.reindex f).values) (Q := X.values)
+    (e := f) (fun _ => rfl) δ
+  exact ⟨fun h => ⟨hadm.1 h.admissible, hsol.1 h.solvable,
+      fun o ho => h.complete o (requiredRelative_reindex_iff.2 ho)⟩,
+    fun h => ⟨hadm.2 h.admissible, hsol.2 h.solvable,
+      fun o ho => h.complete o (requiredRelative_reindex_iff.1 ho)⟩⟩
+
+/-- The interaction on pairs of indices whose instances pair those of `δ` and `δ'`, with the
+links of `δ`. -/
+def pairInteraction (δ : Interaction ι) (δ' : Interaction ι') : Interaction (ι × ι') where
+  instances := δ.instances.zip δ'.instances
+  links := δ.links
+
+theorem reindex_fst_pairInteraction {δ : Interaction ι} {δ' : Interaction ι'}
+    (hn : δ.instances.length = δ'.instances.length) :
+    (pairInteraction δ δ').reindex Prod.fst = δ := by
+  have h := List.map_fst_zip (l₂ := δ'.instances) (Nat.le_of_eq hn)
+  calc (pairInteraction δ δ').reindex Prod.fst
+      = Interaction.mk ((δ.instances.zip δ'.instances).map Prod.fst) δ.links := rfl
+    _ = Interaction.mk δ.instances δ.links := by rw [h]
+    _ = δ := rfl
+
+theorem reindex_snd_pairInteraction {δ : Interaction ι} {δ' : Interaction ι'}
+    (hn : δ.instances.length = δ'.instances.length) (hl : δ.links = δ'.links) :
+    (pairInteraction δ δ').reindex Prod.snd = δ' := by
+  have h := List.map_snd_zip (l₁ := δ.instances) (Nat.le_of_eq hn.symm)
+  calc (pairInteraction δ δ').reindex Prod.snd
+      = Interaction.mk ((δ.instances.zip δ'.instances).map Prod.snd) δ.links := rfl
+    _ = Interaction.mk δ'.instances δ'.links := by rw [h, hl]
+    _ = δ' := rfl
+
+/-- Two interactions over two programmes *with the same instances, occurrences, links and
+values* (Paper I, Lemma 6.50): as many instances, the same links, and at each instance the same
+values, so the same occurrences. -/
+structure SameValues (X : Programme ι Symbol) (X' : Programme ι' Symbol) (δ : Interaction ι)
+    (δ' : Interaction ι') : Prop where
+  /-- As many instances. -/
+  length_eq : δ.instances.length = δ'.instances.length
+  /-- The same links. -/
+  links_eq : δ.links = δ'.links
+  /-- The same values at each instance. -/
+  values_eq : ∀ (v : ℕ) (h : v < δ.instances.length) (h' : v < δ'.instances.length),
+    X.values δ.instances[v] = X'.values δ'.instances[v]
+
+variable {X : Programme ι Symbol} {X' : Programme ι' Symbol} {r r' : Literal Symbol → Prop}
+  {A : Symbol → Prop} {δ : Interaction ι} {δ' : Interaction ι'}
+
+/-- Over pairs of indices, the two programmes have the same values at the instances of the
+paired interaction. -/
+theorem SameValues.values_pair (h : SameValues X X' δ δ') (i : ι × ι')
+    (hi : i ∈ (pairInteraction δ δ').instances) :
+    (X.reindex Prod.fst).values i = (X'.reindex Prod.snd).values i := by
+  change i ∈ δ.instances.zip δ'.instances at hi
+  obtain ⟨v, hv⟩ := List.mem_iff_getElem?.1 hi
+  obtain ⟨h₁, h₂⟩ := List.getElem?_zip_eq_some.1 hv
+  obtain ⟨hv₁, e₁⟩ := List.getElem?_eq_some_iff.1 h₁
+  obtain ⟨hv₂, e₂⟩ := List.getElem?_eq_some_iff.1 h₂
+  have hval := h.values_eq v hv₁ hv₂
+  rw [e₁, e₂] at hval
+  exact hval
+
+/-- **Labels at required positions, acceptance** (Paper I, Lemma 6.50): two interactions with the
+same instances, occurrences, links and values, and the same required occurrences, the first
+relative to `r` and the second relative to `r'`, are accepted together. -/
+theorem acceptedRelative_iff_of_sameValues (h : SameValues X X' δ δ')
+    (hreq : ∀ o, RequiredRelative X r A δ o ↔ RequiredRelative X' r' A δ' o) :
+    AcceptedRelative X r A δ ↔ AcceptedRelative X' r' A δ' := by
+  have e₁ := reindex_fst_pairInteraction h.length_eq
+  have e₂ := reindex_snd_pairInteraction h.length_eq h.links_eq
+  have key : AcceptedRelative (X.reindex Prod.fst) r A (pairInteraction δ δ') ↔
+      AcceptedRelative (X'.reindex Prod.snd) r' A (pairInteraction δ δ') := by
+    refine acceptedRelative_iff_of_required h.values_pair fun o => ?_
+    rw [← requiredRelative_reindex_iff, ← requiredRelative_reindex_iff, e₁, e₂]
+    exact hreq o
+  rw [← acceptedRelative_reindex_iff, ← acceptedRelative_reindex_iff, e₁, e₂] at key
+  exact key
+
+/-- **Labels at required positions, residuals** (Paper I, Lemma 6.50): two interactions with the
+same instances, occurrences, links and values, whose labels differ only at occurrences required
+relative to `r` in the first, all linked, have equal residuals. -/
+theorem residual_eq_of_sameValues [DecidableEq Symbol] (h : SameValues X X' δ δ')
+    (hlab : ∀ o, δ.item X.labels o ≠ δ'.item X'.labels o → RequiredRelative X r A δ o)
+    (hc : ∀ o, RequiredRelative X r A δ o → o ∈ δ.endpoints) :
+    X.residual δ = X'.residual δ' := by
+  have e₁ := reindex_fst_pairInteraction h.length_eq
+  have e₂ := reindex_snd_pairInteraction h.length_eq h.links_eq
+  have hi₁ : ∀ o, (pairInteraction δ δ').item (X.reindex Prod.fst).labels o =
+      δ.item X.labels o := fun o => by
+    rw [← Interaction.item_reindex (P := (X.reindex Prod.fst).labels) (Q := X.labels)
+      (e := Prod.fst) (fun _ => rfl) (pairInteraction δ δ') o, e₁]
+  have hi₂ : ∀ o, (pairInteraction δ δ').item (X'.reindex Prod.snd).labels o =
+      δ'.item X'.labels o := fun o => by
+    rw [← Interaction.item_reindex (P := (X'.reindex Prod.snd).labels) (Q := X'.labels)
+      (e := Prod.snd) (fun _ => rfl) (pairInteraction δ δ') o, e₂]
+  have hr : ∀ o, RequiredRelative (X.reindex Prod.fst) r A (pairInteraction δ δ') o ↔
+      RequiredRelative X r A δ o := fun o => by
+    rw [← requiredRelative_reindex_iff, e₁]
+  calc X.residual δ = X.residual ((pairInteraction δ δ').reindex Prod.fst) := by rw [e₁]
+    _ = (X.reindex Prod.fst).residual (pairInteraction δ δ') :=
+      Programme.residual_reindex X Prod.fst (pairInteraction δ δ')
+    _ = (X'.reindex Prod.snd).residual (pairInteraction δ δ') := by
+      refine residual_eq_of_required h.values_pair (r := r) (A := A) (fun o ho => ?_)
+        (fun o ho => hc o ((hr o).1 ho))
+      rw [hi₁, hi₂] at ho
+      exact (hr o).2 (hlab o ho)
+    _ = X'.residual ((pairInteraction δ δ').reindex Prod.snd) :=
+      (Programme.residual_reindex X' Prod.snd (pairInteraction δ δ')).symm
+    _ = X'.residual δ' := by rw [e₂]
+
+end Pairs
 
 /-! ## Labels under completeness -/
 
