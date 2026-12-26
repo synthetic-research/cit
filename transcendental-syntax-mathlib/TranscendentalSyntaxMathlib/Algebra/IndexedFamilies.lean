@@ -15,11 +15,10 @@ Paper I (Structure) at main 0e8f3800, Definition 4.10(2) (STR-053), the groupoid
   fully faithful (`ofFiniteFullyFaithful`), essentially surjective functor.
 * `IndexedFamily.mapFunctor G`: the families of the images under a functor `G`, faithful, full or
   essentially surjective when `G` is.
-* `IndexedFamily.valuesMap` and `valuesFunctor`: for a functor `G` to sets, the families
-  `(s_v)_v` of values `s_v ∈ G(x_v)` of a family `(x_v)_v`, and the family
-  `(G(g_{φ⁻¹(v')})(s_{φ⁻¹(v')}))_{v'}` that a morphism `(φ, g)` carries them to
-  (`valuesMap_perm`, `valuesMap_eq_iff`), a functor to sets (`valuesMap_id`,
-  `valuesMap_comp`).
+* `IndexedFamily.valuesMap`: for a functor `G` to sets, the families `(s_v)_v` of values
+  `s_v ∈ G(x_v)` of a family `(x_v)_v`, and the family `(G(g_{φ⁻¹(v')})(s_{φ⁻¹(v')}))_{v'}` that a
+  morphism `(φ, g)` carries them to (`valuesMap_perm`, `valuesMap_eq_iff`), with the laws of a
+  functor to sets (`valuesMap_id`, `valuesMap_comp`).
 * `ValuedGroupoid.indexedFamilies`: weights and values multiplied, degrees added;
   `FiniteInEachDegree.indexedFamilies` and `seriesExp_series_indexedFamilies` (Lemma 4.8(1)): if `X`
   has degrees at least `1` and is finite in each degree, so is the groupoid of its indexed
@@ -237,15 +236,6 @@ theorem valuesMap_comp (f : F ⟶ F') (g : F' ⟶ F'') (s : ∀ v, G.obj (F.memb
     show G.map (f.map v ≫ g.map (f.perm v)) (s v) =
       valuesMap G g (valuesMap G f s) (g.perm (f.perm v))
     rw [valuesMap_perm, valuesMap_perm, Functor.map_comp_apply]
-
-/-- **The families of values** of a functor `G` to sets: a family `(x_v)_v` goes to the families
-`(s_v)_v` with `s_v ∈ G(x_v)`, and a morphism `(φ, g)` to `valuesMap`, with `valuesMap_id` and
-`valuesMap_comp` as its laws. -/
-noncomputable def valuesFunctor : IndexedFamily.{u, w} Y ⥤ Type (max w w') where
-  obj F := ∀ v, G.obj (F.member v)
-  map f := ↾(valuesMap G f)
-  map_id _ := ConcreteCategory.hom_ext _ _ fun s => valuesMap_id G s
-  map_comp f g := ConcreteCategory.hom_ext _ _ fun s => valuesMap_comp G f g s
 
 end Values
 

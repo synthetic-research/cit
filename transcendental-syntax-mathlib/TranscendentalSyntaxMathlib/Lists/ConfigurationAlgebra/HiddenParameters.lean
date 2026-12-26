@@ -24,15 +24,16 @@ the first half of Proposition 6.8(3)).
 **Hypotheses.** Weights lie in any field, as in `Grounding.lean`. Positions are drawn from an
 infinite type `Pos`, which every statement that reads `res(Γ)` assumes, as in
 `ProgrammeInteractions.lean`; Proposition 6.8(1) does not need it. Ground solutions take their
-values in `Herb` (`groundTerms`). The statements that need a ground term ask for a symbol
-(`Nonempty Symbol`), which makes `Herb` infinite (`groundTerms_infinite`): that `ε_Γ` is onto
-(Proposition 6.8(2)), that every ground instance of `res(Γ)` is a residual `res(Γ^σ)` (the word
-"exactly" of Theorem 6.7(3)), that `∫ε` is an equivalence only when no interaction has a hidden
-parameter, and the last sentence of Theorem 6.7(4). The paper uses that `Herb` is not empty, and
-infinite, without stating it. That last sentence also asks, as the paper does, that `X` be finite
-in each degree and that some interaction have a hidden parameter, and that `X` have finite
-hom-sets, as the paper's programmes have by definition. The statements on one interaction hold
-for every family with links `(F, N)` such that `X.Solvable F N`, as every object of
+values in `Herb` (`groundTerms`). Paper II fixes a designated symbol `nil` (Section 2) and states
+that `Herb` is infinite (Section 6.2). Lean's `Symbol` is any type, so the statements that need a
+ground term assume a symbol (`Nonempty Symbol`), which makes `Herb` infinite
+(`groundTerms_infinite`): that `ε_Γ` is onto (Proposition 6.8(2)), that every ground instance of
+`res(Γ)` is a residual `res(Γ^σ)` (the word "exactly" of Theorem 6.7(3)), that `∫ε` is an
+equivalence only when no interaction has a hidden parameter, and the last sentence of
+Theorem 6.7(4). That last sentence also asks, as the paper does, that `X` be finite in each degree
+and that some interaction have a hidden parameter, and that `X` have finite hom-sets, as the
+paper's programmes have by definition. The statements on one interaction hold for every family
+with links `(F, N)` such that `X.Solvable F N`, as every object of
 `Int_{B,R}(X)` is.
 
 **Equality kinds.** `res(Γ^σ)` has the positions and the labels of `res(Γ)` by definition
@@ -63,9 +64,15 @@ a list represents the configuration of `res(Γ)[ν']` when it is isomorphic to `
   with `θ'` are the variables of the values `e_o[θ']` at all the occurrences and at the unlinked
   ones (`parametersOf`, `residualParametersOf`); for Lean's `θ` the latter are the variables of
   the values of `res(Γ)` (`valueVars_residual`).
-* The discrete fibrations are defined in `Algebra/CategoriesOfElements.lean`, with Mathlib's lifts
-  of morphisms (`Functor.IsHomLift`), since Mathlib has none. `∫ε` is one as the composite of the
-  isomorphism of Theorem 6.7(1) with the functor that `ε` induces on the groupoids of elements.
+* The paper's discrete fibrations of groupoids are read as `IsDiscreteOpfibration`
+  (`Algebra/CategoriesOfElements.lean`): exactly one lift of each morphism out of `p(a)`, read with
+  Mathlib's `Functor.IsHomLift`, as in the paper's definition. On arbitrary categories that is a
+  discrete opfibration; on groupoids it agrees with the lifts into `p(a)`, and it is Mathlib's
+  covering, `Prefunctor.IsCovering` (`isDiscreteOpfibration_iff_isCovering`).
+* `∫ε` is one as the composite of the isomorphism of Theorem 6.7(1) with the functor that `ε`
+  induces on the groupoids of elements (`isDiscreteOpfibration_mapElements`), and its fibres come
+  from those of that functor (`fibreMapElementsEquiv`, `fibreCompEquiv`); the paper's proof goes
+  through Proposition 6.8(5) and `μ_h`, which are not used.
 * The last sentence of Theorem 6.7(4) is proved in a stronger form. The paper excludes an
   equivalence over `Rcat` that keeps degrees; `not_full_of_hiddenParameter` excludes every full
   functor from `Int_{B,R}(X^gr)` to `Int_{B,R}(X)^gr` that keeps degrees with an isomorphism of
@@ -81,9 +88,9 @@ a list represents the configuration of `res(Γ)[ν']` when it is isomorphic to `
   of the fibre.
 
 * `Term.eqOn_vars_of_subst_eq`, `Item.eqOn_vars_of_subst_eq`, `Term.vars_eq_nil_of_subst`,
-  `Term.subst_vars_eq_nil`, `Term.mem_vars_rename`, `Item.mem_vars_subst_of_rename`, `substOn` and
-  `substOn_of_mem`: substitutions that agree on an expression, ground instances, the variables of
-  an instance under a renaming, and a map on finitely many variables read as a substitution.
+  `Term.subst_vars_eq_nil`, `Term.mem_vars_rename` and `Item.mem_vars_subst_of_rename`:
+  substitutions that agree on an expression, ground instances, and the variables of an instance
+  under a renaming.
 * `symbolTower`, `symbolTower_injective`, `symbolTower_mem` and `groundTerms_infinite`, with the
   instances `Infinite (groundTerms Symbol)` and `Nonempty (groundTerms Symbol)`: with a symbol,
   `Herb` is infinite.
@@ -110,22 +117,22 @@ a list represents the configuration of `res(Γ)[ν']` when it is isomorphic to `
   `ε : Sol ⇒ Gr ∘ res`.
 * `residualGrounding`, `weight_residualGrounding`, `degree_residualGrounding`,
   `residualTransport`, `residualTransportIso`, `groundInteractionsIsoCat`,
-  `isDiscreteFibration_residualGrounding` and `residualGroundingFiberEquiv`: the functor `∫ε`, a
-  discrete fibration over `Rcat` up to the transports that keeps weights and degrees, with fibres
-  in bijection with `Herb^{hid(Γ)}`.
+  `isDiscreteOpfibration_residualGrounding` and `residualGroundingFibreEquiv`: the functor `∫ε`, a
+  discrete fibration of the paper (`IsDiscreteOpfibration`) over `Rcat` up to the transports that
+  keeps weights and degrees, with fibres in bijection with `Herb^{hid(Γ)}`.
 * `isIso_residualGroundSubsts`, `residualGroundingIsoCat`, `residualGroundingIsoCat_functor`,
   `residualGrounding_isIso` and `residualGrounding_isEquivalence_iff`: `∫ε` is an equivalence
   exactly when no interaction has a hidden parameter, and then an isomorphism of categories.
-* `residualGrounding_discreteFibration`: **Theorem 6.7(4), without its last sentence**.
+* `residualGrounding_discreteOpfibration`: **Theorem 6.7(4), without its last sentence**.
 * `finite_classes_groundingInteractions`, `infinite_classes_groundInteractions`,
   `not_full_of_hiddenParameter` and `groundings_not_equivalent`: **the last sentence of
   Theorem 6.7(4)**, in a stronger form.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `Item.mem_vars_rename` and `Item.rename_id` (`Configuration.lean`); `Item.rename_of_vars_eq_nil`
-and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`); `groundTerms`,
-`PlacedLabelledList.valueVars`, `mem_valueVars`, `mem_valueVars_of_mem`, `substOf`,
-`substOf_of_mem`, `groundInstance`, `groundMap` and `item_groundInstance_toEquiv`, and
+and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`); `groundTerms`, `substOn`,
+`substOn_of_mem`, `PlacedLabelledList.valueVars`, `mem_valueVars`, `mem_valueVars_of_mem`,
+`substOf`, `substOf_of_mem`, `groundInstance`, `groundMap` and `item_groundInstance_toEquiv`, and
 `LabelledProgramme.grounding`, `groundSubsts`, `solutionSubst`, `solutionSubst_pair`,
 `groundValue`, `groundValue_posMap`, `groundValue_vars`, `value_subst_solutionSubst`,
 `IsGroundSolution`, `isGroundSolution_iff`, `groundSolutions`, `groundFamily`,
@@ -145,9 +152,9 @@ and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`); `groundTerms`,
 (`Unifier.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`: `pairSupport`
 (`ContractionSystem.lean`); `GroupoidOver.FamPos` and `posMap` (`PlacedFamilies.lean`); and the
 field `Programme.toGroupoidOver` (`WeightedStaging.lean`). From
-`TranscendentalSyntaxMathlib/Algebra/`: `IsDiscreteFibration`, `IsDiscreteFibration.comp`,
-`isDiscreteFibration_isoCat`, `isDiscreteFibration_mapElements`, `fiberCompEquiv`,
-`fiberMapElementsEquiv`, `autMulAction`, `isIsomorphic_elementsMk_iff` and
+`TranscendentalSyntaxMathlib/Algebra/`: `IsDiscreteOpfibration`, `IsDiscreteOpfibration.comp`,
+`isDiscreteOpfibration_isoCat`, `isDiscreteOpfibration_mapElements`, `fibreCompEquiv`,
+`fibreMapElementsEquiv`, `autMulAction`, `isIsomorphic_elementsMk_iff` and
 `exists_isIsomorphic_elementsMk` (`CategoriesOfElements.lean`); `IndexedFamily.MarkedPairs.pairs`
 (`FamilyComponents.lean`); `IsoClasses`, `isoClass`, `isoClass_eq_iff` and `nonempty_hom_out`
 (`GroupoidSeries.lean`); `GroupoidOver.proj`, `weight`, `degree` and `degree_eq_of_hom`
@@ -216,7 +223,9 @@ theorem Term.subst_vars_eq_nil {κ : ℕ → Term Symbol} {t : Term Symbol}
     rw [h w hw] at hyw
     exact List.not_mem_nil hyw
 
-/-- The variables of a renamed term are the images of its variables. -/
+/-- The variables of a renamed term are the images of its variables. The core's
+`TranscendentalSyntax.Term.mem_vars_rename` states the same with `y = f x`, in
+`Staging/Locations.lean`, outside the imports that `Lists/ConfigurationAlgebra` may reach. -/
 theorem Term.mem_vars_rename {f : ℕ → ℕ} {t : Term Symbol} {y : ℕ} :
     y ∈ (t.rename f).vars ↔ ∃ x ∈ t.vars, f x = y := by
   simp only [TranscendentalSyntax.Term.rename, Term.mem_vars_subst, Term.vars,
@@ -236,15 +245,6 @@ theorem Item.mem_vars_subst_of_rename {θ θ' : ℕ → Term Symbol} {σ : ℕ �
     exact ⟨z, ⟨x, hx, hz⟩, rfl⟩
   · rintro ⟨z, ⟨x, hx, hz⟩, rfl⟩
     exact ⟨x, hx, by rw [h x hx, Term.mem_vars_rename]; exact ⟨z, hz, rfl⟩⟩
-
-/-- A map `ν : S → U` on a finite set `S` of variables, read as a substitution that fixes every
-other variable. -/
-noncomputable def substOn (S : Finset ℕ) {U : Set (Term Symbol)} (ν : S → U) : ℕ → Term Symbol :=
-  fun y => if h : y ∈ S then (ν ⟨y, h⟩ : Term Symbol) else .var y
-
-theorem substOn_of_mem (S : Finset ℕ) {U : Set (Term Symbol)} (ν : S → U) {y : ℕ}
-    (hy : y ∈ S) : substOn S ν y = ν ⟨y, hy⟩ :=
-  dite_eq_left hy
 
 end Substitutions
 
@@ -951,22 +951,23 @@ noncomputable def groundInteractionsIsoCat :
   counit_eq := rfl
 
 variable (B R) in
-/-- **`∫ε` is a discrete fibration** (Theorem 6.7(4)): the isomorphism of Theorem 6.7(1), followed
-by the functor that `ε` induces on the groupoids of elements, both discrete fibrations. -/
-theorem isDiscreteFibration_residualGrounding : IsDiscreteFibration (X.residualGrounding B R) :=
-  (isDiscreteFibration_isoCat (X.groundInteractionsIsoCat B R)).comp
-    (isDiscreteFibration_mapElements (X.residualGroundSubsts B R))
+/-- **`∫ε` is a discrete fibration** of the paper, a discrete opfibration (Theorem 6.7(4)): the
+isomorphism of Theorem 6.7(1), followed by the functor that `ε` induces on the groupoids of
+elements, both discrete opfibrations. -/
+theorem isDiscreteOpfibration_residualGrounding : IsDiscreteOpfibration (X.residualGrounding B R) :=
+  (isDiscreteOpfibration_isoCat (X.groundInteractionsIsoCat B R)).comp
+    (isDiscreteOpfibration_mapElements (X.residualGroundSubsts B R))
 
 variable (B R) in
 /-- **The fibres of `∫ε`** (Theorem 6.7(4)): the fibre over `(Γ, ν')` is in bijection with
 `Herb^{hid(Γ)}`, through the ground solutions `σ` of `Γ` with `ε_Γ(σ) = ν'`
 (`residualGroundSubstFibreEquiv`). -/
-noncomputable def residualGroundingFiberEquiv
+noncomputable def residualGroundingFibreEquiv
     (y : ((X.interactions B R).groundSubsts (groundTerms Symbol)).Elements) :
     (X.residualGrounding B R).Fiber y ≃
       (Fin (X.hiddenParameters y.obj.obj y.obj.val.1.pairs).card → groundTerms Symbol) :=
-  (fiberCompEquiv (X.groundInteractionsIsoCat B R) (X.residualGroundSubsts B R).mapElements
-    y).trans ((fiberMapElementsEquiv (X.residualGroundSubsts B R) y).symm.trans
+  (fibreCompEquiv (X.groundInteractionsIsoCat B R) (X.residualGroundSubsts B R).mapElements
+    y).trans ((fibreMapElementsEquiv (X.residualGroundSubsts B R) y).symm.trans
       (X.residualGroundSubstFibreEquiv (X.solvable_of_mem y.obj) y.val))
 
 variable (B R) in
@@ -1052,20 +1053,22 @@ theorem residualGrounding_isEquivalence_iff [Nonempty Symbol] :
 variable (B R) in
 /-- **Theorem 6.7(4), without its last sentence** (with infinitely many positions, read with
 Lean's principal unifiers, `LabelledProgramme.unifier`). `ε` is natural; the functor
-`∫ε : Int_{B,R}(X^gr) → Int_{B,R}(X)^gr` is a discrete fibration; it lies over `Rcat` up to the
+`∫ε : Int_{B,R}(X^gr) → Int_{B,R}(X)^gr` is a discrete fibration of the paper, a discrete
+opfibration (`IsDiscreteOpfibration`, which on groupoids agrees with the lifts into `p(a)`); it
+lies over `Rcat` up to the
 natural isomorphism `residualTransportIso`, whose components are the transports
 `res(Γ)[ε_Γ(σ)] → res(Γ^σ)`, the identities of the positions; it keeps weights and degrees; its
 fibre over `(Γ, ν')` is in bijection with `Herb^{hid(Γ)}`; when there is a symbol, it is an
 equivalence exactly when no interaction has a hidden parameter; and then it is an isomorphism of
 categories (Mathlib's `Functor.IsIso`). -/
-theorem residualGrounding_discreteFibration :
+theorem residualGrounding_discreteOpfibration :
     (∀ {Γ Γ' : X.InteractionGroupoid B R} (h : Γ ⟶ Γ')
         (σ : (X.groundSolutions (groundTerms Symbol) B R).obj Γ),
       X.residualGroundSubst (X.solvable_of_mem Γ')
           ((X.groundSolutions (groundTerms Symbol) B R).map h σ) =
         PlacedLabelledList.groundMap (groundTerms Symbol) ((X.residualFunctor B R).map h)
           (X.residualGroundSubst (X.solvable_of_mem Γ) σ)) ∧
-    IsDiscreteFibration (X.residualGrounding B R) ∧
+    IsDiscreteOpfibration (X.residualGrounding B R) ∧
     (∀ b, PlacedLabelledList.Hom.toEquiv ((X.residualTransportIso B R).hom.app b) =
       Equiv.refl _) ∧
     (∀ b, ((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.weight
@@ -1081,9 +1084,9 @@ theorem residualGrounding_discreteFibration :
       ∀ Γ : X.InteractionGroupoid B R, X.hiddenParameters Γ.obj Γ.val.1.pairs = ∅)) ∧
     ((∀ Γ : X.InteractionGroupoid B R, X.hiddenParameters Γ.obj Γ.val.1.pairs = ∅) →
       (X.residualGrounding B R).IsIso) :=
-  ⟨fun h σ => X.residualGroundSubst_map h σ, X.isDiscreteFibration_residualGrounding B R,
+  ⟨fun h σ => X.residualGroundSubst_map h σ, X.isDiscreteOpfibration_residualGrounding B R,
     fun _ => rfl, fun _ => rfl, fun _ => rfl,
-    fun y => ⟨X.residualGroundingFiberEquiv B R y⟩,
+    fun y => ⟨X.residualGroundingFibreEquiv B R y⟩,
     fun _ => X.residualGrounding_isEquivalence_iff B R, X.residualGrounding_isIso B R⟩
 
 end Epsilon
