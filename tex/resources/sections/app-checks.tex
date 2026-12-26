@@ -9,9 +9,9 @@ section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
 \texttt{record} lists the Lean declarations that the status lines name,
 at commit \texttt{603d9447} of the main branch of the Lean library of
-this series or at the later commit that the status line gives: $164$ of
+this series or at the later commit that the status line gives: $168$ of
 them with what each states in the terms of this paper and where its
-scope differs from the statement of the paper, and the $76$ others with
+scope differs from the statement of the paper, and the $79$ others with
 their places; it also describes each computed
 check, with its counts and the time of one run. The folder
 \texttt{checks} holds the $51$ scripts of the checks and their recorded
@@ -143,6 +143,9 @@ Lean & Computed & By hand\\
   row $2$;
   (H) and $\Hd{4\size{P} - 1}$ in row $11$, whose runs have
   at most one internal switch, and the decisions of row $11$;
+  (H) and $\Hd{d}$ in rows $9$ and $12$, for a $d$ computed from the
+  clauses, through the transfers along routes and folding, and the
+  decisions of rows $9$ and $12$;
   the bound from the connected matchings of cycle rank~$1$, and from the
   matchings of closed walks of steps when each index has at most two
   positions on~$R$; (H) and $\Hd{d_{10}(P)}$ in row~$10$, and the
@@ -158,7 +161,7 @@ Lean & Computed & By hand\\
   sink-slot form at one cut and one set of sinks, and, in rows $16$
   and $17$, the finiteness of the flows of the words, (H) and
   $\Hd{2m - 1}$, and the decision of (H) at a given cut and set of
-  sinks ($79$).
+  sinks ($83$).
   & The decision procedures for (H) on the fragments, the codings of
   Post's correspondence problem, folding and rounds, the computed
   ring heights of two clauses, the levels and heights of
@@ -169,7 +172,8 @@ Lean & Computed & By hand\\
   with halving slots, among them a counter ($25$ scripts).
   & Every other theorem of the section, and the parts of those named here
   that their status lines leave by hand: among them the costs of the
-  rows, and the other rows of Theorem~\ref{thm:fragments}.\\[4pt]
+  rows, the printed bounds $d_9(P)$ and $d_{12}(P)$ of rows $9$ and
+  $12$, and the other rows of Theorem~\ref{thm:fragments}.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:types}, \nameref{sec:types}}}\\*[2pt]
   None.
   & Feasible sets, cover numbers and $\mathrm{lb}(E)$ of the $35$ small
