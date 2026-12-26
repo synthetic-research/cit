@@ -376,6 +376,8 @@ def transportClass (hreq : ∀ a, X.requirement a ↔ X'.requirement a) (A : Sym
         (linksAtInstances_of_admissible δ.2.admissible)
         (linksAtInstances_of_admissible δ'.2.admissible) h)
 
+/-- The class map sends the class of an accepted interaction to the class of the moved
+interaction. -/
 theorem transportClass_mk (hreq : ∀ a, X.requirement a ↔ X'.requirement a)
     {A : Symbol → Prop} (δ : Interaction ι) (h : X.Accepted A δ) :
     transportClass s hreq A (ProgrammeExecution.mk X A δ h) =

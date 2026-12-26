@@ -260,6 +260,8 @@ def pairInteraction (δ : Interaction ι) (δ' : Interaction ι') : Interaction 
   instances := δ.instances.zip δ'.instances
   links := δ.links
 
+/-- With as many instances, the paired interaction reindexes to the first along the first
+projection. -/
 theorem reindex_fst_pairInteraction {δ : Interaction ι} {δ' : Interaction ι'}
     (hn : δ.instances.length = δ'.instances.length) :
     (pairInteraction δ δ').reindex Prod.fst = δ := by
@@ -269,6 +271,8 @@ theorem reindex_fst_pairInteraction {δ : Interaction ι} {δ' : Interaction ι'
     _ = Interaction.mk δ.instances δ.links := by rw [h]
     _ = δ := rfl
 
+/-- With as many instances and the same links, the paired interaction reindexes to the second
+along the second projection. -/
 theorem reindex_snd_pairInteraction {δ : Interaction ι} {δ' : Interaction ι'}
     (hn : δ.instances.length = δ'.instances.length) (hl : δ.links = δ'.links) :
     (pairInteraction δ δ').reindex Prod.snd = δ' := by

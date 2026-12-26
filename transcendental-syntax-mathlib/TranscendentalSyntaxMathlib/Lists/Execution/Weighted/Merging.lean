@@ -79,6 +79,7 @@ section MovePositions
 
 variable {ι : Type u}
 
+/-- Moving positions keeps links that join instances. -/
 theorem linksAtInstances_movePositions (π : ι → ℕ → ℕ) {δ : Interaction ι}
     (hδ : LinksAtInstances δ) : LinksAtInstances (δ.movePositions π) := by
   intro l' hl'
@@ -86,6 +87,7 @@ theorem linksAtInstances_movePositions (π : ι → ℕ → ℕ) {δ : Interacti
   obtain ⟨l, hl, rfl⟩ := List.mem_map.1 hl'
   simpa using hδ l hl
 
+/-- When the links join instances, every endpoint lies at an instance. -/
 theorem inst_lt_of_linksAtInstances {δ : Interaction ι} (hδ : LinksAtInstances δ)
     {o : Occurrence} (ho : o ∈ δ.endpoints) : o.inst < δ.instances.length := by
   obtain ⟨l, hl, rfl | rfl⟩ := Interaction.mem_endpoints.1 ho
@@ -247,6 +249,7 @@ variable (d : ProgrammeExecution Y B)
 local notation "Γ" => ProgrammeExecution.rep Y B d
 
 omit [DecidableEq Symbol] in
+/-- A colouring of the representative of `d` is accepted over `Y.reindex e`. -/
 theorem colour_accepted_reindex (f : Colouring e Γ) :
     (Y.reindex e).Accepted B (colourInteraction e Γ f) :=
   Programme.accepted_reindex_iff.mpr
@@ -258,6 +261,7 @@ noncomputable def reindexColourClass (f : Colouring e Γ) : ProgrammeExecution (
   ProgrammeExecution.mk _ B (colourInteraction e Γ f) (colour_accepted_reindex d f)
 
 omit [DecidableEq Symbol] in
+/-- The class of a colouring goes back to `d` under the class map along `e`. -/
 theorem reindexClass_reindexColourClass (f : Colouring e Γ) :
     Programme.reindexClass B (reindexColourClass d f) = d := by
   unfold reindexColourClass
