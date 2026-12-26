@@ -2942,17 +2942,17 @@
     {
      "name": "Contraction.LabelledProgramme.toProgramme",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
-     "line": 260
+     "line": 281
     },
     {
      "name": "Contraction.LabelledProgramme.series_eq_map",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
-     "line": 276
+     "line": 299
     },
     {
      "name": "Contraction.map_algebraExecution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
-     "line": 127
+     "line": 135
     },
     {
      "name": "Contraction.LabelledProgramme.acceptedOn_iff",
@@ -5204,12 +5204,12 @@
     {
      "name": "Contraction.LabelledProgramme.toProgramme",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
-     "line": 260
+     "line": 281
     },
     {
      "name": "Contraction.LabelledProgramme.series_eq_map",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
-     "line": 276
+     "line": 299
     },
     {
      "name": "Contraction.LabelledProgramme.toAccepted",
@@ -8473,12 +8473,12 @@
     {
      "name": "Contraction.LabelledProgramme.toProgramme",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
-     "line": 260
+     "line": 281
     },
     {
      "name": "Contraction.LabelledProgramme.series_eq_map",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
-     "line": 276
+     "line": 299
     },
     {
      "name": "Contraction.LabelledProgramme.toAccepted",
