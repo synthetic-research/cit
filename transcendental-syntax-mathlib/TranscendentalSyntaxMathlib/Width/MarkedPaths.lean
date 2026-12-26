@@ -15,8 +15,9 @@ marked contexts".
   sum, over the vertices, of the potential times the number of edges entering minus the number
   leaving; so it is `0` when as many edges enter each end of an edge as leave it. The paper splits
   the chosen edges of a closing into closed walks instead.
-* **Bounded gains** (`natAbs_gainOf_chosenEdges_le`): the chosen edges of a list of edges gain at
-  most the sum of bounds on the gains of the edges, in absolute value.
+* **Bounded gains** (`natAbs_gainOf_chosenEdges_le`, `edgeBound`): the chosen edges of a list of
+  edges gain at most the sum of bounds on the gains of the edges, in absolute value, such as the
+  largest gain of each edge over its two directions.
 * **One more choice** (`Marking.set`, `chosenEdges_set_perm`, `markedEdges_set_perm`): a choice
   made at a place of a record that chose nothing adds the edge chosen there, up to order; the
   empty marking (`emptyMarking`) chooses nothing.
@@ -123,6 +124,42 @@ theorem natAbs_gainOf_chosenEdges_le (c : SchemeEdge E → Nat) :
       | none => simp [gainOf]
       | some F => simpa [gainOf] using h e List.mem_cons_self d F hp
     exact (Int.natAbs_add_le _ _).trans (Nat.add_le_add h₁ ih)
+
+/-- **The largest gain of an edge**, in absolute value, over its two directions. -/
+def edgeBound (e : SchemeEdge E) : Nat :=
+  max (e.fwd.getD 0).natAbs (e.bwd.getD 0).natAbs
+
+/-- An edge chosen in a direction gains at most its largest gain, in absolute value. -/
+theorem natAbs_le_edgeBound {e : SchemeEdge E} {d : Option Bool} {F : E × E × Int}
+    (h : e.pick d = some F) : F.2.2.natAbs ≤ edgeBound e := by
+  match d, h with
+  | some true, h =>
+    simp only [SchemeEdge.pick] at h
+    obtain ⟨k, hk, rfl⟩ := Option.map_eq_some_iff.mp h
+    show k.natAbs ≤ max (e.fwd.getD 0).natAbs (e.bwd.getD 0).natAbs
+    rw [hk]
+    exact le_max_left _ _
+  | some false, h =>
+    simp only [SchemeEdge.pick] at h
+    obtain ⟨k, hk, rfl⟩ := Option.map_eq_some_iff.mp h
+    show k.natAbs ≤ max (e.fwd.getD 0).natAbs (e.bwd.getD 0).natAbs
+    rw [hk]
+    exact le_max_right _ _
+  | none, h => exact absurd h (by simp [SchemeEdge.pick])
+
+/-- The ends of an edge chosen in a direction are the ends of the edge. -/
+theorem pick_ends {e : SchemeEdge E} {d : Option Bool} {F : E × E × Int}
+    (h : e.pick d = some F) : (F.1 = e.src ∨ F.1 = e.dst) ∧ (F.2.1 = e.src ∨ F.2.1 = e.dst) := by
+  match d, h with
+  | some true, h =>
+    simp only [SchemeEdge.pick] at h
+    obtain ⟨k, -, rfl⟩ := Option.map_eq_some_iff.mp h
+    exact ⟨Or.inl rfl, Or.inr rfl⟩
+  | some false, h =>
+    simp only [SchemeEdge.pick] at h
+    obtain ⟨k, -, rfl⟩ := Option.map_eq_some_iff.mp h
+    exact ⟨Or.inr rfl, Or.inl rfl⟩
+  | none, h => exact absurd h (by simp [SchemeEdge.pick])
 
 /-- **Choosing at a place that chose nothing adds one edge**: when the choice at the place `i` is
 `none`, setting it to `d` adds the edge at `i` chosen in the direction `d`, up to order. -/
