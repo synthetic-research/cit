@@ -16,8 +16,9 @@ the product. The leaf points of `Slack.lean` already carry the sign of their lea
 leaf they are the tests of the atom.
 
 The induction is proved once, for any family of block tests with two laws in place of the
-products of leaf tests, so that it serves Lemma BT, Lemma J of step (S5) ("As in Lemma BT", with
-the tests `J_b`) and the block tests `τ^b` with floors of the ladder in the proof of item (2).
+products of leaf tests, so that it serves Lemma BT, and is meant to serve Lemma J of step (S5)
+("As in Lemma BT", with the tests `J_b`) and the block tests `τ^b` with floors of the ladder in
+the proof of item (2) (not yet in Lean).
 As in the paper, and as in `Lists/AtOne/Logic/BlockTests.lean` for the tight types of Section 5,
 (B1) at `G ⊗ H` uses (B2) for `G` at its root block, and (B2) at `G ⅋ H` uses (B1) for the other
 side, so both are proved by one induction over formulas (`BlockTests.joint`). The paper's
@@ -34,11 +35,14 @@ of the family does that work.
   test at each block but `b` is a sum of points of the leaves of `b`; and a point meets a sum of
   a block test at each block in an accepted outcome. The parts of the induction are
   `BlockTests.TestsPart` and `BlockTests.PointsPart`.
-* **Leaf tests** (`leafBlockTests`): a test `τ l` of each leaf that meets every point of the
-  leaf in `0` gives the block tests `∑ l ∈ B, τ l`, the family of Lemma BT
-  (`sum_mem_tests_of_leafTests`, `execute_sum_add_mem_sum_leafPoints`,
+* **Leaf tests** (`leafBlockTests`): a test `τ l` at each symbol `l` of a finite set `A`, meeting
+  every point of the leaf in `0`, gives the block tests `∑ l ∈ B, τ l` at the sets `B ⊆ A`, the
+  family of Lemma BT for every formula with its leaves in `A`. So (B1) to (B3) need the leaf tests
+  at the leaves of the formula only, whether the paper's "each leaf" means each leaf of `F` or
+  each symbol (`sum_mem_tests_of_leafTests`, `execute_sum_add_mem_sum_leafPoints`,
   `execute_add_sum_eq_zero_of_leafTests`). The split law is `execute_sum_add_sum_leafTests`:
-  executing the leaves of `B₁` one at a time (`execute_sum_add`).
+  executing the leaves of `B₁` one at a time (`execute_sum_add`). At the focus `= 0`, the paper's
+  `=[ ]`, every leaf test meets the points of its leaf in `0` (`meet_leaf_eq_zero`).
 * **Sequents** (`BlockTests.execute_mem_sum_leafPoints_of_mem_seqPoints`,
   `execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints`): a point of a sequent with distinct
   leaves is a point of the par of its formulas (`seqPoints_eq_points_par`), whose switchings
@@ -57,7 +61,8 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 `liesOn_sum`, `execute_add_of_noLiteralOn`, `execute_add_of_noLiteralOn'` (from
 `Execution.lean`); `SlackInterpretation`, `SlackInterpretation.points`,
 `SlackInterpretation.tests`, `SlackInterpretation.liesOn_of_mem_points`,
-`SlackInterpretation.meet`, `SlackInterpretation.seqPoints` (from `Slack.lean`);
+`SlackInterpretation.meet`, `SlackInterpretation.meet_leaf`, `SlackInterpretation.seqPoints`
+(from `Slack.lean`);
 `SlackInterpretation.seqPoints_eq_points_par` (from `SlackSoundness.lean`).
 -/
 
@@ -162,11 +167,11 @@ namespace SlackInterpretation
 variable [DecidableEq Sym] {q : Ser → Prop} {s : Sym → Sign}
 
 /-- **Block tests** for an interpretation `T` (Paper III at main 67ceca11, the proof of Theorem
-8.29 (LOG-468): the products of leaf tests of Lemma BT, the tests `J_b` of Lemma J, and the block
-tests `τ^b` with floors of the ladder): a set of tests at each finite set `B` of leaves, lying on
-`B` with the signs of tests. (F1) At one leaf they are tests of the leaf. (F2) The split law: for
-disjoint nonempty `B₁` and `B₂`, a test of `B₁ ∪ B₂`, composed on `B₁` with a sum of points of
-the leaves of `B₁`, is a test of `B₂`. -/
+8.29 (LOG-468): the products of leaf tests of Lemma BT; the family is meant to serve the tests
+`J_b` of Lemma J and the block tests `τ^b` with floors of the ladder as well, not yet in Lean): a
+set of tests at each finite set `B` of leaves, lying on `B` with the signs of tests. (F1) At one
+leaf they are tests of the leaf. (F2) The split law: for disjoint nonempty `B₁` and `B₂`, a test
+of `B₁ ∪ B₂`, composed on `B₁` with a sum of points of the leaves of `B₁`, is a test of `B₂`. -/
 structure BlockTests (T : SlackInterpretation q s) where
   /-- The tests at a set of leaves. -/
   tests : Finset Sym → Set Ser
@@ -466,8 +471,8 @@ variable (T : SlackInterpretation q s)
 
 /-- **The split law for leaf tests**: composing on `B₁` the leaf tests of `B₁ ∪ B₂` with points
 `v l` of the leaves of `B₁`, each meeting its test in `0`, leaves the leaf tests of `B₂`. -/
-theorem execute_sum_add_sum_leafTests {τ : Sym → Ser} (hτ : ∀ l, τ l ∈ T.leafTests l)
-    {B₁ B₂ : Finset Sym} (hd : Disjoint B₁ B₂) {v : Sym → Ser}
+theorem execute_sum_add_sum_leafTests {τ : Sym → Ser} {B₁ B₂ : Finset Sym}
+    (hτ : ∀ l ∈ B₁ ∪ B₂, τ l ∈ T.leafTests l) (hd : Disjoint B₁ B₂) {v : Sym → Ser}
     (hv : ∀ l ∈ B₁, v l ∈ T.leafPoints l) (h0 : ∀ l ∈ B₁, execute {l} (v l + τ l) = 0) :
     execute ↑B₁ ((∑ l ∈ B₁, v l) + ∑ l ∈ B₁ ∪ B₂, τ l) = ∑ l ∈ B₂, τ l := by
   have hlit : ∀ l ∈ B₁, NoLiteralOn (v l + τ l) ↑(B₁.erase l) := fun l hl => by
@@ -475,65 +480,82 @@ theorem execute_sum_add_sum_leafTests {τ : Sym → Ser} (hτ : ∀ l, τ l ∈ 
       rw [Set.disjoint_singleton_left, Finset.mem_coe]
       exact Finset.notMem_erase l B₁
     exact ((T.liesOn_leafPoints l (v l) (hv l hl)).noLiteralOn hd').add
-      ((T.liesOn_leafTests l (τ l) (hτ l)).noLiteralOn hd')
+      ((T.liesOn_leafTests l (τ l) (hτ l (Finset.mem_union_left B₂ hl))).noLiteralOn hd')
   have hB₂ : NoLiteralOn (∑ l ∈ B₂, τ l) ↑B₁ := by
     refine (liesOn_sum B₂ (t := flipSigns s) (R := ↑B₂) fun l hl =>
-      (T.liesOn_leafTests l (τ l) (hτ l)).mono ?_).noLiteralOn (Finset.disjoint_coe.2 hd.symm)
+      (T.liesOn_leafTests l (τ l) (hτ l (Finset.mem_union_right B₁ hl))).mono ?_).noLiteralOn
+        (Finset.disjoint_coe.2 hd.symm)
     rw [Set.singleton_subset_iff, Finset.mem_coe]
     exact hl
   rw [Finset.sum_union hd, ← add_assoc, ← Finset.sum_add_distrib, execute_sum_add hlit hB₂,
     Finset.sum_congr rfl h0, Finset.sum_const_zero, zero_add]
 
-/-- **The leaf tests of Lemma BT** as block tests: a test `τ l` of each leaf that meets every
-point of the leaf in `0` gives at each set `B` of leaves the one test `∑ l ∈ B, τ l`. -/
-def leafBlockTests (τ : Sym → Ser) (hτ : ∀ l, τ l ∈ T.leafTests l)
-    (h0 : ∀ l, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0) : T.BlockTests where
-  tests B := {∑ l ∈ B, τ l}
+/-- **The leaf tests of Lemma BT** as block tests: a test `τ l` at each symbol `l` of a finite
+set `A`, meeting every point of the leaf in `0`, gives at each set `B ⊆ A` of leaves the one test
+`∑ l ∈ B, τ l`, and no test at the other sets. -/
+def leafBlockTests (A : Finset Sym) (τ : Sym → Ser) (hτ : ∀ l ∈ A, τ l ∈ T.leafTests l)
+    (h0 : ∀ l ∈ A, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0) : T.BlockTests where
+  tests B := {x | B ⊆ A ∧ x = ∑ l ∈ B, τ l}
   liesOn B x hx := by
-    simp only [Set.mem_singleton_iff] at hx
-    rw [hx]
-    refine liesOn_sum B fun l hl => (T.liesOn_leafTests l (τ l) (hτ l)).mono ?_
+    obtain ⟨hBA, rfl⟩ := hx
+    refine liesOn_sum B fun l hl => (T.liesOn_leafTests l (τ l) (hτ l (hBA hl))).mono ?_
     rw [Set.singleton_subset_iff, Finset.mem_coe]
     exact hl
   subset_leafTests l x hx := by
-    simp only [Set.mem_singleton_iff, Finset.sum_singleton] at hx
-    rw [hx]
-    exact hτ l
+    obtain ⟨hlA, rfl⟩ := hx
+    rw [Finset.sum_singleton]
+    exact hτ l (hlA (Finset.mem_singleton_self l))
   split {B₁ B₂} hd _ _ u hu x hx := by
+    obtain ⟨hBA, rfl⟩ := hx
     obtain ⟨v, hv, rfl⟩ := (Set.mem_finsetSum B₁ _ u).1 hu
-    simp only [Set.mem_singleton_iff] at hx ⊢
-    rw [hx]
-    exact T.execute_sum_add_sum_leafTests hτ hd (fun l hl => hv hl)
-      fun l hl => h0 l (v l) (hv hl)
+    exact ⟨Finset.subset_union_right.trans hBA, T.execute_sum_add_sum_leafTests
+      (fun l hl => hτ l (hBA hl)) hd (fun l hl => hv hl)
+      fun l hl => h0 l (hBA (Finset.mem_union_left B₂ hl)) (v l) (hv hl)⟩
+
+omit [DecidableEq Sym] in
+/-- **At the focus `= 0`, the paper's `=[ ]`, every leaf test meets the points of its leaf in
+`0`**, by the meet of the leaf: there the hypothesis `h0` of `leafBlockTests` holds for every
+choice of leaf tests. -/
+theorem meet_leaf_eq_zero (T : SlackInterpretation (fun x : Ser => x = 0) s) {l : Sym}
+    {v x : Ser} (hv : v ∈ T.leafPoints l) (hx : x ∈ T.leafTests l) :
+    execute {l} (v + x) = 0 :=
+  T.meet_leaf l v hv x hx
 
 variable {T}
 
-/-- **Lemma BT, (B1)**: the sum of the leaf tests is a test of the formula. -/
-theorem sum_mem_tests_of_leafTests {τ : Sym → Ser} (hτ : ∀ l, τ l ∈ T.leafTests l)
-    (h0 : ∀ l, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0) {F : Formula Sym}
+/-- **Lemma BT, (B1)**: the sum of the leaf tests of the leaves of a formula is a test of the
+formula. -/
+theorem sum_mem_tests_of_leafTests {F : Formula Sym} {τ : Sym → Ser}
+    (hτ : ∀ l ∈ F.leaves, τ l ∈ T.leafTests l)
+    (h0 : ∀ l ∈ F.leaves, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)
     (hF : F.DistinctLeaves) : ∑ l ∈ F.leaves, τ l ∈ T.tests F := by
   have w := Switching.leftmost F
   have hw := w.wellFormed hF
-  refine (T.leafBlockTests τ hτ h0).sum_subset_tests w hF ?_
-  rw [← Switching.biUnion_blocks w, ← sum_blocks_sum hw τ (Finset.Subset.refl _)]
-  exact Set.finsetSum_mem_finsetSum _ _ _ fun b _ => Set.mem_singleton _
+  refine (T.leafBlockTests F.leaves τ hτ h0).sum_subset_tests w hF ?_
+  have hsum : ∑ l ∈ F.leaves, τ l = ∑ b ∈ w.blocks, ∑ l ∈ b, τ l := by
+    rw [sum_blocks_sum hw τ (Finset.Subset.refl _), Switching.biUnion_blocks w]
+  rw [hsum]
+  exact Set.finsetSum_mem_finsetSum _ _ _ fun b hb => ⟨hw.subset b hb, rfl⟩
 
 /-- **Lemma BT, (B2)**: a point of a formula with distinct leaves, composed with the leaf tests
 of the leaves outside a block `b` of a switching, is a sum of points of the leaves of `b`. -/
-theorem execute_sum_add_mem_sum_leafPoints {τ : Sym → Ser} (hτ : ∀ l, τ l ∈ T.leafTests l)
-    (h0 : ∀ l, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0) {F : Formula Sym}
+theorem execute_sum_add_mem_sum_leafPoints {F : Formula Sym} {τ : Sym → Ser}
+    (hτ : ∀ l ∈ F.leaves, τ l ∈ T.leafTests l)
+    (h0 : ∀ l ∈ F.leaves, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)
     (w : Switching F) (hF : F.DistinctLeaves) {b : Finset Sym} (hb : b ∈ w.blocks) {p : Ser}
     (hp : p ∈ T.points F) :
     execute (↑F.leaves \ ↑b) ((∑ l ∈ F.leaves \ b, τ l) + p) ∈ ∑ l ∈ b, T.leafPoints l := by
   have hw := w.wellFormed hF
-  refine (T.leafBlockTests τ hτ h0).execute_mem_sum_leafPoints w hF hb ?_ hp
+  refine (T.leafBlockTests F.leaves τ hτ h0).execute_mem_sum_leafPoints w hF hb ?_ hp
   rw [← hw.biUnion_erase hb, ← sum_blocks_sum hw τ (Finset.erase_subset b _)]
-  exact Set.finsetSum_mem_finsetSum _ _ _ fun b' _ => Set.mem_singleton _
+  exact Set.finsetSum_mem_finsetSum _ _ _ fun b' hb' =>
+    ⟨hw.subset b' (Finset.mem_of_mem_erase hb'), rfl⟩
 
 /-- **Lemma BT, (B3)**: a point of a formula with distinct leaves meets the sum of the leaf tests
 in `0`: by (B2) at a block `b`, then the leaves of `b` one at a time. -/
-theorem execute_add_sum_eq_zero_of_leafTests {τ : Sym → Ser} (hτ : ∀ l, τ l ∈ T.leafTests l)
-    (h0 : ∀ l, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0) {F : Formula Sym}
+theorem execute_add_sum_eq_zero_of_leafTests {F : Formula Sym} {τ : Sym → Ser}
+    (hτ : ∀ l ∈ F.leaves, τ l ∈ T.leafTests l)
+    (h0 : ∀ l ∈ F.leaves, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)
     (hF : F.DistinctLeaves) {p : Ser} (hp : p ∈ T.points F) :
     execute ↑F.leaves (p + ∑ l ∈ F.leaves, τ l) = 0 := by
   have w := Switching.leftmost F
@@ -544,30 +566,35 @@ theorem execute_add_sum_eq_zero_of_leafTests {τ : Sym → Ser} (hτ : ∀ l, τ
     (execute_sum_add_mem_sum_leafPoints hτ h0 w hF hb hp)
   have hτb : NoLiteralOn (∑ l ∈ w.root, τ l) (↑F.leaves \ ↑w.root) := by
     refine (liesOn_sum w.root (t := flipSigns s) (R := ↑w.root) fun l hl =>
-      (T.liesOn_leafTests l (τ l) (hτ l)).mono ?_).noLiteralOn Set.disjoint_sdiff_right
+      (T.liesOn_leafTests l (τ l) (hτ l (hbF hl))).mono ?_).noLiteralOn Set.disjoint_sdiff_right
     rw [Set.singleton_subset_iff, Finset.mem_coe]
     exact hl
   rw [← Finset.sum_sdiff hbF, show p + ((∑ l ∈ F.leaves \ w.root, τ l) + ∑ l ∈ w.root, τ l) =
       ((∑ l ∈ F.leaves \ w.root, τ l) + p) + ∑ l ∈ w.root, τ l by abel,
     ← Set.sdiff_union_of_subset (Finset.coe_subset.2 hbF), ← execute_add_execute _ _ _ _ hτb,
     ← hveq]
-  have h := T.execute_sum_add_sum_leafTests hτ (Finset.disjoint_empty_right w.root)
-    (fun l hl => hv hl) fun l hl => h0 l (v l) (hv hl)
+  have h := T.execute_sum_add_sum_leafTests (B₁ := w.root) (B₂ := ∅)
+    (fun l hl => hτ l (hbF ((Finset.mem_union.1 hl).resolve_right (Finset.notMem_empty l))))
+    (Finset.disjoint_empty_right w.root) (fun l hl => hv hl)
+    fun l hl => h0 l (hbF hl) (v l) (hv hl)
   rwa [Finset.union_empty, Finset.sum_empty] at h
 
 /-- **Lemma BT, (B2), for a sequent**: a point of a sequent with distinct leaves, composed with
 the leaf tests of the leaves outside a block `b` of a switching of the par of its formulas, is a
 sum of points of the leaves of `b`. -/
-theorem execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints {τ : Sym → Ser}
-    (hτ : ∀ l, τ l ∈ T.leafTests l) (h0 : ∀ l, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)
-    {G : Formula Sym} {Γ : List (Formula Sym)} (hd : Sequent.DistinctLeaves (G :: Γ))
-    (w : Switching (Sequent.par G Γ)) {b : Finset Sym} (hb : b ∈ w.blocks) {p : Ser}
-    (hp : p ∈ T.seqPoints (G :: Γ)) :
+theorem execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints {G : Formula Sym}
+    {Γ : List (Formula Sym)} {τ : Sym → Ser}
+    (hτ : ∀ l ∈ Sequent.leaves (G :: Γ), τ l ∈ T.leafTests l)
+    (h0 : ∀ l ∈ Sequent.leaves (G :: Γ), ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)
+    (hd : Sequent.DistinctLeaves (G :: Γ)) (w : Switching (Sequent.par G Γ)) {b : Finset Sym}
+    (hb : b ∈ w.blocks) {p : Ser} (hp : p ∈ T.seqPoints (G :: Γ)) :
     execute (↑(Sequent.leaves (G :: Γ)) \ ↑b)
         ((∑ l ∈ Sequent.leaves (G :: Γ) \ b, τ l) + p) ∈ ∑ l ∈ b, T.leafPoints l := by
   rw [T.seqPoints_eq_points_par hd] at hp
-  have h' := execute_sum_add_mem_sum_leafPoints hτ h0 w ((Sequent.distinctLeaves_par G Γ).2 hd)
-    hb hp
+  have h' := execute_sum_add_mem_sum_leafPoints (F := Sequent.par G Γ)
+    (fun l hl => hτ l (by rwa [Sequent.leaves_par] at hl))
+    (fun l hl => h0 l (by rwa [Sequent.leaves_par] at hl)) w
+    ((Sequent.distinctLeaves_par G Γ).2 hd) hb hp
   rwa [Sequent.leaves_par] at h'
 
 end SlackInterpretation

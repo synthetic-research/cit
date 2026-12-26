@@ -456,7 +456,7 @@ theorem exists_wired_iff (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     obtain ⟨u, rfl, hu⟩ := mem_leafPoints_groundInterpretation.1 hv
     exact congrArg Additive.ofMul (expect_typeSeries_mul_typeSeries_flip hu (hτ l))
   have h := UniformPoints.SlackInterpretation.execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints
-    hτ' h0 hd w hb hG
+    (fun l _ => hτ' l) (fun l _ => h0 l) hd w hb hG
   rw [Set.mem_finsetSum] at h
   obtain ⟨g, hg, hgsum⟩ := h
   have hu : ∀ l, ∃ u, l ∈ b → g l = Additive.ofMul (typeSeries l (s l) u) ∧

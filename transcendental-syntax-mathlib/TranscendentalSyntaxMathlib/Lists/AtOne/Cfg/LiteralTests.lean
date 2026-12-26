@@ -98,15 +98,10 @@ theorem mem_heads_literalOf {t : Sign} {a : S} {u : Term S} {p : Sign × S} :
     p ∈ (literalOf t a u).heads ↔ p = (t, a) := by
   simp [literalOf, listHeads, Item.head, eq_comm]
 
+/-- The one head of `[a^t(y)]` is `(t, a)`. -/
 theorem mem_heads_literalConfiguration {t : Sign} {a : S} {p : Sign × S} :
     p ∈ (literalConfiguration t a).heads ↔ p = (t, a) :=
   mem_heads_literalOf
-
-theorem literalConfiguration_ne_one (t : Sign) (a : S) : literalConfiguration t a ≠ 1 := by
-  intro h
-  have hp : (t, a) ∈ (literalConfiguration t a).heads := mem_heads_literalConfiguration.2 rfl
-  rw [h, Configuration.heads_one] at hp
-  exact hp
 
 /-- A lone literal with any variable is `[a^t(y)]`. -/
 theorem mk_literal_var (t : Sign) (a : S) (V : ℕ) :
@@ -122,6 +117,7 @@ theorem mk_literal_var (t : Sign) (a : S) (V : ℕ) :
 def lones (t : Sign) (a : S) (V n : ℕ) : Fin n → Item S :=
   fun j => .literal ⟨t, a, .var (V + j)⟩
 
+/-- One lone literal is `[a^t(y)]`. -/
 theorem ofFamily_lones_one (t : Sign) (a : S) (V : ℕ) :
     Configuration.ofFamily (lones t a V 1) = literalConfiguration t a := by
   rw [Configuration.ofFamily, Fin.univ_val_map, List.ofFn_succ, List.ofFn_zero,

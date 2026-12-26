@@ -98,9 +98,11 @@ noncomputable def freeWeight : Sign → ℝ≥0∞
   | .pos => 1
   | .neg => (CfgSeries.expScalar 1)⁻¹
 
+/-- The number `e`, `expScalar 1`, is not `0`. -/
 theorem expScalar_one_ne_zero : CfgSeries.expScalar (1 : ℝ≥0∞) ≠ 0 :=
   (lt_of_lt_of_le zero_lt_one (CfgSeries.one_le_expScalar 1)).ne'
 
+/-- The weights of the free series are not `0`. -/
 theorem freeWeight_ne_zero (t : Sign) : freeWeight t ≠ 0 := by
   cases t
   · exact one_ne_zero
@@ -187,6 +189,8 @@ noncomputable def freeType (q : CfgSeries Sym → Prop) (hq : q 1) (o : Sym) :
       expect_freeSeries_mul_freeSeries_flip]
     exact hq
 
+/-- The side of the sign `t` of the free type is the free series of `t`: the point for `+`, the
+test for `-`. -/
 theorem side_freeType (q : CfgSeries Sym → Prop) (hq : q 1) (o : Sym) (t : Sign) :
     (freeType q hq o).side t = {freeSeries o t} := by
   cases t <;> rfl
@@ -225,7 +229,9 @@ theorem freeInterpretation_mem :
     freeInterpretation q hq s o atom ∈ CfgSeries.slackInterpretations q s o atom :=
   ⟨fun _ => freeType q hq o, rfl⟩
 
-/-- **A uniform point is a point in the interpretation by free types.** -/
+variable (hq) in
+/-- **A uniform point is a point in the interpretation by free types**, at every focus that
+accepts `[ ]`, given as `hq`. -/
 theorem mem_seqPoints_freeInterpretation {Γ : List (Formula Sym)} {z : Additive (CfgSeries Sym)}
     (hz : z ∈ slackUniformPoints (CfgSeries.slackInterpretations q s o atom) Γ) :
     z ∈ (freeInterpretation q hq s o atom).seqPoints Γ :=
@@ -276,7 +282,7 @@ theorem smul_pushforward_deleteOn_eq_prod {G : Formula Sym} {Γ : List (Formula 
     rw [← Set.finsetSum_singleton]
     exact Finset.sum_congr rfl fun l _ => leafPoints_freeInterpretation l
   have h := UniformPoints.SlackInterpretation.execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints
-    hτ h0 hd w hb hf
+    (fun l _ => hτ l) (fun l _ => h0 l) hd w hb hf
   rw [hsum, Set.mem_singleton_iff] at h
   have h' := congrArg Additive.toMul h
   simp only [CfgSeries.execute_eq, toMul_ofMul, toMul_add, toMul_sum] at h'
