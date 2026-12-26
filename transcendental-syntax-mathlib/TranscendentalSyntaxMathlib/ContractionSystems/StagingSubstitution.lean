@@ -16,7 +16,8 @@ contraction system that satisfies (C1)–(C4), every three selections `σ`, `σ'
 * **The expansion of shapes** `ε = Expand ∘ Φ^{σ'}_{Sh_σ} : M_{σ,σ'} → Sh_τ`, expansion at the
   generic programme, a map over `R_k` (`expandShapes`). Its source `M_{σ,σ'} = P_{σ'}(Sh_σ)` is
   the groupoid of the shapes `(Γ, δ, ψ)` of the substitution `P_{σ'} ∘ P_σ` (Definition 5.6). It
-  is an equivalence, by Theorem 5.11 at `Sh_σ` and Theorem 4.34 (`expandShapes_isEquivalence`).
+  is an equivalence, by Theorem 5.11 at `Sh_σ` and Theorem 4.18(1) (Theorem 4.34(1) for
+  multiplicities) (`expandShapes_isEquivalence`).
 * **The expansion morphism** `ε_{σ,σ'} = (ε, ε̂, a^out) : P_{σ'} ∘ P_σ → P_τ` (Definition 5.14), a
   cartesian morphism of polynomials (Definition 5.8, `expansionMorphism`): `ε̂` sends the leaf
   `(v, u)` of `(Γ, δ, ψ)` to the instance `(v, u)` of `ε(Γ, δ, ψ)`, by the identity
@@ -34,18 +35,19 @@ contraction system that satisfies (C1)–(C4), every three selections `σ`, `σ'
 The formula is checked as in the paper's appendix: both sides glue the same instances, objects,
 pairs and marks. Merging two stages commutes with moving the pairs along a morphism of `R_k`
 (`transport_mergeObj`), and so does the union of a family of marked objects, member by member
-(`unionN_map`, `unionC_map`). Lean does not state the explicit description of `ε(Γ, δ, ψ)` that
-follows Definition 5.14, with the marks `m_f + c'(λ)` of the free outer links, which the paper's
-proof of the formula reads: `ε` is `Expand ∘ Φ^{σ'}_{Sh_σ}` by definition, and the proof here
-does not need that description.
+(`unionN_map`, `unionC_map`). Not stated in Lean: the links of the explicit description of
+`ε(Γ, δ, ψ)` after Definition 5.14, with the marks `m_f + c'(λ)` of the free outer links; its
+instances, labelled lists and action on morphisms are `expansionLeaves` and
+`expansion_input_eq`. The paper's proof of the formula reads the links; `ε` is
+`Expand ∘ Φ^{σ'}_{Sh_σ}` by definition, and the proof here does not need them.
 
 Lean's induced functor of a cartesian morphism (`CartesianMorphism.induced`, Lemma 5.9) reads the
 leaves through the inverse `α̂⁻¹` of its maps of fibres, which is built by choice
 (`CartesianMorphism.leavesInv`), so it is not the identity by definition when `α̂` is the identity,
-as `ε̂` is. The formula needs it to be: so this module adds the induced functor and map read
-through any inverse `g` of `α̂` (`inducedBy`, `inducedMapBy`), proves that map equal to Lean's
-(`inducedMap_eq_inducedMapBy`), and reads `Θ_X` through the identity (`substExpand_eq`). Nothing
-of Lemma 5.9 changes.
+as `ε̂` is. The proof of the formula needs it to be: so this module adds the induced functor and
+map read through any inverse `g` of `α̂` (`inducedBy`, `inducedMapBy`), proves that map equal to
+Lean's (`inducedMap_eq_inducedMapBy`), and reads `Θ_X` through the identity (`substExpand_eq`).
+Nothing of Lemma 5.9 changes.
 
 Lean reads the text as for Theorem 5.11, with `R_k` in place of `R_c` and pairs and marks in place
 of links and stage marks; in Theorem 5.15, `Expand` is `expandMult`. Lean's groupoids over `R_k`
@@ -273,7 +275,7 @@ noncomputable def expansionMorphism :
   output := (expandShapes h1 h2 h3 h4 h).iso
 
 /-- **The expansion of shapes is an equivalence** (Paper I, Theorem 5.15(1)), by Theorem 5.11 at
-`Sh_σ` and Theorem 4.34. -/
+`Sh_σ` and Theorem 4.18(1) (Theorem 4.34(1) for multiplicities). -/
 theorem expandShapes_isEquivalence : (expandShapes h1 h2 h3 h4 h).functor.IsEquivalence := by
   have := polyExtToInt_isEquivalence (h2 := h2) (σ := σ') (X := int h2 σ (configurationsOver K))
   have := expandTo_isEquivalence h1 h2 h3 h4 h (X := configurationsOver K)
@@ -308,8 +310,8 @@ theorem map_map_map_sym2Equiv {α β γ δ β' : Type u} (N : Finset (Sym2 α)) 
     ((N.map (sym2Equiv s₁).toEmbedding).map (sym2Equiv s₂).toEmbedding).map
         (sym2Equiv s₃).toEmbedding =
       (N.map (sym2Equiv s₁').toEmbedding).map (sym2Equiv s₂').toEmbedding := by
-  rw [← map_sym2Equiv_trans, ← map_sym2Equiv_trans, ← map_sym2Equiv_trans]
-  exact congrArg (fun s => N.map (sym2Equiv s).toEmbedding) (Equiv.ext hs)
+  rw [← map_sym2Equiv_trans]
+  exact map_sym2Equiv_comm _ _ _ _ hs N
 
 /-- Marks read back along three bijections are marks read back along two whose composite
 agrees. -/
