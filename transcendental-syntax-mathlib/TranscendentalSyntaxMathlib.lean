@@ -322,6 +322,7 @@ import TranscendentalSyntaxMathlib.Width.GroundRoutes
 import TranscendentalSyntaxMathlib.Width.HeightDecision
 import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.LinearArguments
+import TranscendentalSyntaxMathlib.Width.LinearArgumentsDecision
 import TranscendentalSyntaxMathlib.Width.MatchingComponents
 import TranscendentalSyntaxMathlib.Width.Matchings
 import TranscendentalSyntaxMathlib.Width.OneSymbolData
