@@ -373,6 +373,9 @@ import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
 import TranscendentalSyntaxMathlib.Width.ProgrammeWords
 import TranscendentalSyntaxMathlib.Width.PrunedUnifiers
+import TranscendentalSyntaxMathlib.Width.PureArguments
+import TranscendentalSyntaxMathlib.Width.PureArgumentsDecision
+import TranscendentalSyntaxMathlib.Width.PureTerms
 import TranscendentalSyntaxMathlib.Width.ReachedSites
 import TranscendentalSyntaxMathlib.Width.RecordLows
 import TranscendentalSyntaxMathlib.Width.Regions
