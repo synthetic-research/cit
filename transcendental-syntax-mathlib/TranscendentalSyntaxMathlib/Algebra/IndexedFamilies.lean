@@ -13,6 +13,8 @@ Paper I (Structure) at main 0e8f3800, Definition 4.10(2) (STR-053), the groupoid
   families lie in one universe, which may be that of the positions of the members.
 * `IndexedFamily.ofFinite`: the families indexed by `Fin m`, lifted to that universe, among them, a
   fully faithful (`ofFiniteFullyFaithful`), essentially surjective functor.
+* `IndexedFamily.mapFunctor G`: the families of the images under a functor `G`, faithful, full or
+  essentially surjective when `G` is.
 * `ValuedGroupoid.indexedFamilies`: weights and values multiplied, degrees added;
   `FiniteInEachDegree.indexedFamilies` and `seriesExp_series_indexedFamilies` (Lemma 4.8(1)): if `X`
   has degrees at least `1` and is finite in each degree, so is the groupoid of its indexed
@@ -145,6 +147,46 @@ instance : (ofFinite.{u, v, w} (Y := Y)).EssSurj where
     ⟨⟨Fintype.card F.Index, fun i => F.member ((Fintype.equivFin F.Index).symm i)⟩,
       ⟨(Groupoid.isoEquivHom _ _).symm
         (⟨Equiv.ulift.trans (Fintype.equivFin F.Index).symm, fun _ => 𝟙 _⟩ : Hom _ F)⟩⟩
+
+/-! ## Families of images -/
+
+section MapFunctor
+
+universe u' v'
+
+variable {Y' : Type u'} [Groupoid.{v'} Y'] (G : Y ⥤ Y')
+
+/-- **The families of images** under a functor `G`: `(x_v)_v ↦ (G x_v)_v` and
+`(φ, g) ↦ (φ, (G g_v)_v)`. -/
+abbrev mapFunctor : IndexedFamily.{u, w} Y ⥤ IndexedFamily.{u', w} Y' where
+  obj F := ⟨F.Index, fun i => G.obj (F.member i)⟩
+  map f := ⟨f.perm, fun i => G.map (f.map i)⟩
+  map_id F := Hom.ext' rfl fun i => by
+    show G.map (𝟙 (F.member i)) = 𝟙 _ ≫ 𝟙 _
+    rw [G.map_id, Category.comp_id]
+  map_comp f g := Hom.ext' rfl fun i => by
+    show G.map (f.map i ≫ g.map (f.perm i)) = (G.map (f.map i) ≫ G.map (g.map (f.perm i))) ≫ 𝟙 _
+    rw [G.map_comp, Category.comp_id]
+
+instance [G.Faithful] : (mapFunctor G).Faithful where
+  map_injective {F F'} {f g} h := by
+    obtain ⟨p, m⟩ := f
+    obtain ⟨q, n⟩ := g
+    obtain ⟨rfl, hm⟩ := Hom.mk.inj h
+    exact congrArg (Hom.mk p) (funext fun i => G.map_injective (congrFun (eq_of_heq hm) i))
+
+instance [G.Full] : (mapFunctor G).Full where
+  map_surjective {F F'} f := ⟨⟨f.perm, fun i => G.preimage (f.map i)⟩, Hom.ext' rfl fun i => by
+    show G.map (G.preimage (f.map i)) = f.map i ≫ 𝟙 _
+    rw [G.map_preimage, Category.comp_id]⟩
+
+instance [G.EssSurj] : (mapFunctor G).EssSurj where
+  mem_essImage F' :=
+    let F : IndexedFamily Y := ⟨F'.Index, fun i => G.objPreimage (F'.member i)⟩
+    ⟨F, ⟨(Groupoid.isoEquivHom ((mapFunctor G).obj F) F').symm
+      ⟨Equiv.refl _, fun i => (G.objObjPreimageIso (F'.member i)).hom⟩⟩⟩
+
+end MapFunctor
 
 end IndexedFamily
 
