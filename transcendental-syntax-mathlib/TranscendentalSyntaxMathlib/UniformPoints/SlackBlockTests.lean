@@ -553,7 +553,9 @@ theorem execute_sum_add_mem_sum_leafPoints {F : Formula Sym} {τ : Sym → Ser}
     ⟨hw.subset b' (Finset.mem_of_mem_erase hb'), rfl⟩
 
 /-- **Lemma BT, (B3)**: a point of a formula with distinct leaves meets the sum of the leaf tests
-in `0`: by (B2) at a block `b`, then the leaves of `b` one at a time. -/
+in `0`, when each leaf test meets every point of its leaf in `0`, as at `=[ ]`
+(`meet_leaf_eq_zero`); away from `=[ ]` this hypothesis is what makes (B3) hold. By (B2) at a
+block `b`, then the leaves of `b` one at a time. -/
 theorem execute_add_sum_eq_zero_of_leafTests {F : Formula Sym} {τ : Sym → Ser}
     (hτ : ∀ l ∈ F.leaves, τ l ∈ T.leafTests l)
     (h0 : ∀ l ∈ F.leaves, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)
@@ -599,7 +601,8 @@ theorem execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints {G : Formula Sym}
   rwa [Sequent.leaves_par] at h'
 
 /-- **Lemma BT, (B3), for a sequent**: a point of a sequent with distinct leaves meets the sum of
-the leaf tests of all its leaves in `0`, by (B3) for the par of its formulas. -/
+the leaf tests of all its leaves in `0`, when each leaf test meets every point of its leaf in
+`0`, as at `=[ ]`; by (B3) for the par of its formulas. -/
 theorem execute_add_sum_eq_zero_of_mem_seqPoints {G : Formula Sym} {Γ : List (Formula Sym)}
     {τ : Sym → Ser} (hτ : ∀ l ∈ Sequent.leaves (G :: Γ), τ l ∈ T.leafTests l)
     (h0 : ∀ l ∈ Sequent.leaves (G :: Γ), ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)

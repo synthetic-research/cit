@@ -25,15 +25,20 @@ infinite ones included.
   finite products and powers (`Configuration.deleteOn_mul`, `Configuration.deleteOn_one`,
   `Configuration.deleteOnHom`, `Configuration.deleteOn_prod`, `Configuration.deleteOn_pow`),
   composes (`Configuration.deleteOn_deleteOn`), removes exactly the heads on `A`
-  (`Configuration.mem_heads_deleteOn`), and takes a literal on `A` to `[ ]`
-  (`Configuration.deleteOn_literalOf_of_mem`).
+  (`Configuration.mem_heads_deleteOn`), keeps the literals at a symbol outside `A`
+  (`Configuration.literalCount_deleteOn_of_notMem`), and takes a literal on `A`, and a wire with
+  both ends on `A`, to `[ ]` (`Configuration.deleteOn_literalOf_of_mem`,
+  `Configuration.deleteOn_wireConfiguration_of_mem`).
 * **One symbol** (`CfgSeries.expectCount_ofFamily_mul_pow_literal`,
   `CfgSeries.expect_ofFamily_mul_exp_literal`, `CfgSeries.expect_single_mul_exp_literal`,
   `CfgSeries.expect_mul_exp_literal`): by the count of `Cfg/Wires.lean` for lone literals
   (`CfgWires.expectCount_family_of_forall`), the complete matchings with `n` lone literals are the
   bijections from the `k` literals on `a`, each solvable and each with the contraction `K` without
   these literals, `k!` of them when `n = k` and none otherwise; the term with `k` lone literals is
-  `k!/k!` times it (`CfgSeries.expect_single_mul_exp_of_expectCount`).
+  `k!/k!` times it (`CfgSeries.expect_single_mul_exp_of_expectCount`). **The power test**
+  (`CfgSeries.expect_single_mul_single_pow_literal`): beside the power `[a^{-s}(y)]^n` alone, a
+  configuration whose literals on `a` have the sign `s` gives `n!` times the configuration
+  without them when it has `n` literals on `a`, and `0` otherwise.
 * **Several symbols** (`CfgSeries.expect_single_mul_prod_exp_literal`,
   `CfgSeries.expect_mul_prod_exp_literal`): by (E1) and (E2), one symbol at a time, and for a
   series term by term: executing `A` beside the product of the exponentials of the lone literals
@@ -55,7 +60,10 @@ Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.
 `Term.mem_vars_subst`, `Sign`, `Sign.flip`. Package declarations used: `Configuration.filterItems`,
 `Configuration.filterItems_mul`, `Configuration.filterItems_ofMultiset`,
 `Configuration.filterItems_filterItems`, `Configuration.filterItems_congr`,
-`Configuration.filterItems_of_forall` (from `Lists/ConfigurationAlgebra/ItemMaps.lean`);
+`Configuration.filterItems_of_forall`, `Configuration.filterItems_mk` (from
+`Lists/ConfigurationAlgebra/ItemMaps.lean`); `Configuration.one_def` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`); `Configuration.literalCount`,
+`Configuration.literalCount_mk`, `countAt` (from `Lists/AtOne/Series.lean`);
 `IsLiteralOn`, `isLiteralOn_rename`, `isLiteralOn_union`, `isLiteralOn_iff_head`, `Item.head`,
 `Item.subst_eq_self`, `Term.subst_eq_self`, `Configuration.mk`, `Configuration.ind`,
 `Configuration.ofMultiset_coe`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
@@ -65,17 +73,19 @@ Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.
 `Lists/ConfigurationAlgebra/` and `Lists/AtOne/Series.lean`); `Configuration.ofFamily_sum_elim_eq`,
 `exists_bound`, `CfgWires.family`, `CfgWires.expectCount_family_of_forall`,
 `CfgWires.unifier_apply_of_not_mem`, `CfgWires.card_equiv_eq`, `CfgSeries.exists_literals_first`,
-`CfgSeries.expect_single_mul_exp_of_expectCount` (from `Lists/AtOne/Cfg/Wires.lean`);
+`CfgSeries.expect_single_mul_exp_of_expectCount`, `CfgWires.wireConfiguration`,
+`Configuration.literalCount_ofFamily_sum_elim` (from `Lists/AtOne/Cfg/Wires.lean`);
 `CfgSeries.pushforward`, `CfgSeries.pushforward_exp`, `CfgSeries.pushforward_single`,
 `CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`, `CfgSeries.tsum_single`,
 `CfgSeries.tsum_mul`, `CfgSeries.smul_mul'`, `CfgSeries.mul_apply`, `CfgSeries.single`,
 `CfgSeries.single_eq_smul`, `CfgSeries.single_one_one`, `CfgSeries.single_apply_self`,
 `CfgSeries.single_apply_of_ne`, `CfgSeries.smul_apply`, `CfgSeries.tsum_apply`,
 `CfgSeries.one_apply_one`, `CfgSeries.exp_single`, `CfgSeries.SupportedOn`,
-`CfgSeries.SupportedOn.prod`, `CfgSeries.SupportedOn.exp`, `CfgSeries.supportedOn_single` (from
-`Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect_expect`, `CfgSeries.expect_empty`,
-`CfgSeries.expect_tsum`, `CfgSeries.expect_smul`, `CfgSeries.expect_mul_of_supportedOn` (from
-`Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries.expScalar`, `CfgSeries.exp_single_one`,
+`CfgSeries.SupportedOn.prod`, `CfgSeries.SupportedOn.exp`, `CfgSeries.supportedOn_single`,
+`CfgSeries.single_mul_single` (from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect_expect`,
+`CfgSeries.expect_empty`, `CfgSeries.expect_tsum`, `CfgSeries.expect_smul`,
+`CfgSeries.expect_mul_of_supportedOn`, `CfgSeries.expect_single`, `CfgSeries.ofCount_single`
+(from `Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries.expScalar`, `CfgSeries.exp_single_one`,
 `CfgSeries.supportedOn_exp_single` (from `Lists/AtOne/Cfg/Injectivity.lean`).
 -/
 
@@ -292,6 +302,28 @@ theorem deleteOn_literalConfiguration_of_mem {A : Set S} {t : Sign} {a : S} (ha 
     (AtOne.CfgLiterals.literalConfiguration t a).deleteOn A = 1 :=
   deleteOn_literalOf_of_mem (.var 0) ha
 
+/-- Deleting the literals on `A` from a wire with both ends on `A` leaves `[ ]`. -/
+theorem deleteOn_wireConfiguration_of_mem {A : Set S} {t : Sign} {a b : S} (ha : a ∈ A)
+    (hb : b ∈ A) : (AtOne.CfgWires.wireConfiguration t a b).deleteOn A = 1 := by
+  classical
+  rw [AtOne.CfgWires.wireConfiguration, deleteOn, filterItems_mk, one_def]
+  congr 1
+  simp [IsLiteralOn, ha, hb]
+
+/-- Deleting the literals on `A` keeps those at a symbol outside `A`. -/
+theorem literalCount_deleteOn_of_notMem [DecidableEq S] {A : Set S} {a : S} (ha : a ∉ A)
+    (E : Configuration S) : (E.deleteOn A).literalCount a = E.literalCount a := by
+  classical
+  induction E using Configuration.ind with
+  | h L =>
+    rw [deleteOn, filterItems_mk, literalCount_mk, literalCount_mk, countAt, countAt,
+      List.countP_filter]
+    congr 1
+    funext x
+    cases x with
+    | term t => simp
+    | literal y => by_cases hy : y.symbol = a <;> simp [IsLiteralOn, hy, ha]
+
 end Contraction.Configuration
 
 namespace Contraction.AtOne
@@ -386,6 +418,26 @@ theorem expect_mul_exp_literal {a : S} (s : Sign) (σ : CfgSeries S)
   by_cases hK : σ K = 0
   · rw [hK, zero_smul, zero_smul]
   · rw [expect_single_mul_exp_literal s K (hσ K hK)]
+
+/-- **The power test**: executing `a` on a configuration whose literals on `a` have the sign `s`,
+beside the power `[a^{-s}(y)]^n`, gives `n!` times the configuration without its literals on
+`a` when it has `n` of them, one contraction for each bijection, and `0` otherwise. -/
+theorem expect_single_mul_single_pow_literal [DecidableEq S] {a : S} (s : Sign)
+    (K : Configuration S) (hK : ∀ s', (s', a) ∈ K.heads → s' = s) (n : ℕ) :
+    expect {a} (single K 1 * single (CfgLiterals.literalConfiguration s.flip a ^ n) 1) =
+      (if K.literalCount a = n then (n.factorial : ℝ≥0∞) else 0) •
+        single (K.deleteOn {a}) 1 := by
+  obtain ⟨k, p, t, g, hKe, hg⟩ := exists_literals_first K hK
+  rw [← hKe, single_mul_single, mul_one, expect_single, one_smul,
+    expectCount_ofFamily_mul_pow_literal s t g hg n, map_nsmul, ofCount_single, Nat.cast_one,
+    ← Nat.cast_smul_eq_nsmul ℝ≥0∞,
+    Configuration.deleteOn_ofFamily_sum_elim (e := fun i => Item.literal ⟨s, a, t i⟩)
+      (fun _ => Set.mem_singleton a) hg,
+    Configuration.literalCount_ofFamily_sum_elim s t g hg]
+  by_cases h : k = n
+  · subst h
+    simp
+  · simp [h]
 
 /-! ## Several symbols -/
 

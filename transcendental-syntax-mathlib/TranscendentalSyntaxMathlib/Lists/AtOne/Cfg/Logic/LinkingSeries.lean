@@ -12,14 +12,6 @@ negative leaf `j ∈ b` it has a fixed number `k_{π^{-1}(j)}` of literals, so t
 is `[a^-(c_0)]^{k_{π^{-1}(j)}}`, and comparing weights gives `f(∏_l w_l^{m_l}) = ∏_l 1/m_l!` for
 every `m`, as no link has both ends in `b`, by (S2), and every `m` arises. So `f = e^π`."
 
-* **Literal counts** (`Configuration.literalCount_ofFamily_sum_elim`,
-  `Configuration.literalCount_deleteOn_of_notMem`, `Configuration.literalCount_wireConfiguration`):
-  the number of literals at a symbol of a family, after deleting the literals on other symbols,
-  and of a wire, from the counts of `Lists/AtOne/Series.lean`.
-* **The power test** (`CfgSeries.expect_single_mul_single_pow_literal`): a configuration whose
-  literals on `a` have the sign `s`, beside the power `[a^{-s}(y)]^n`, has the count `n!` times the
-  configuration without them when it has `n` literals on `a`, and none otherwise, by the count of
-  `LiteralTests.lean` (`CfgSeries.expectCount_ofFamily_mul_pow_literal`).
 * **The power type** (`powerType`, `powerInterpretation`, `powerInterpretation_mem`): on `o`, the
   point `e^{[o⁺(y)]}` and the tests `[o⁻(y)]^k`, `k ≥ 0`, which meet in `[ ]`
   (`expect_freeSeries_mul_single_pow`); the interpretation that reads every atom so is one of the
@@ -29,7 +21,8 @@ every `m`, as no link has both ends in `b`, by (S2), and every `m` arises. So `f
   `expect_single_mul_prod_powerTest`, `expect_mul_prod_powerTest_apply_one`): `[l⁻(y)]^{k l}` at a
   positive leaf, `e^{[l⁺(y)]}` at a negative one; executing the leaves of a configuration beside
   them deletes its literals there, with the weight `(k l)!` at a positive leaf with `k l` literals,
-  `0` at one with another number, and `1` at a negative leaf.
+  `0` at one with another number, by the power test of `Cfg/LiteralTests.lean`
+  (`CfgSeries.expect_single_mul_single_pow_literal`), and `1` at a negative leaf.
 * **The weights of `e^π`** (`literalCount_prod_wire`, `prod_wire_injective`, `prod_wire_apply`,
   `prod_wire_apply_ne_zero_iff`): for a linking `π`, `e^π` has the weight `∏_{l ∈ π} 1/m_l!` at
   `∏_{l ∈ π} w_l^{m_l}`, for every `m`, through the weights of a product of exponentials
@@ -55,54 +48,57 @@ is the paper's.
   both ends in `b`. Here every leaf is tested, `[l⁻(y)]^{k l}` at a positive leaf `l` and
   `e^{[l⁺(y)]}` at a negative one, and (B3) of the paper's Lemma BT for the sequent
   (`UniformPoints.SlackInterpretation.execute_add_sum_eq_zero_of_mem_seqPoints`) gives the
-  composite `[ ]`: the configuration `∏_{l ∈ π} w_l^{k l}` alone contributes, with the weight
-  `f(∏_l w_l^{k l}) ∏_l k_l!`. That no link has both ends in a block is not used here; it stays
-  proved as `notMem_of_mem_partnerLinking`.
+  composite `[ ]`: the configuration `∏_{l ∈ π} w_l^{m_l}`, with `m_{(l, π(l))} = k l`, alone
+  contributes, with the weight `f(∏_l w_l^{m_l}) ∏_l m_l!`. That no link has both ends in a block
+  is not used here; it stays proved as `notMem_of_mem_partnerLinking`.
 
-The composite is `[ ]` exactly at every focus, as each leaf test meets the points of its leaf in `[
-]` by computation; so the theorems hold at every focus `q` that accepts `[ ]`, as step (S3) does,
-the paper's `=[ ]` included. The declarations specific to the theorem are in the namespace
+The composite is `[ ]` exactly at every focus, as each leaf test meets the points of its leaf in
+`[ ]` by computation; so the theorems hold at every focus `q` that accepts `[ ]`, as step (S3)
+does, the paper's `=[ ]` included. The declarations specific to the theorem are in the namespace
 `CfgMixNets` of the converse of Theorem 8.29(3).
 
 Package declarations used: `partnerLeaf`, `partnerLinking`, `mem_partnerLinking`,
 `isLinking_partnerLinking`, `eq_prod_partnerLinking` (from
 `Lists/AtOne/Cfg/Logic/WireLinkings.lean`); `freeSeries`, `freeWeight`, `hasLiteral_freeSeries`,
 `relabel_swap_freeSeries` (from `Lists/AtOne/Cfg/Logic/FreeLiteralTypes.lean`);
-`CfgSeries.AtomType`, `CfgSeries.AtomType.leaf`, `CfgSeries.slackInterpretation`,
-`CfgSeries.slackInterpretations` (from `Lists/AtOne/Cfg/Logic/SlackInterpretations.lean`);
-`CfgSeries.wire`, `CfgSeries.HasLiteral`, `CfgSeries.execute_eq` (from
-`Lists/AtOne/Cfg/Logic/ProductModel.lean`);
+`CfgSeries.AtomType`, `CfgSeries.AtomType.leaf`, `CfgSeries.AtomType.side`,
+`CfgSeries.slackInterpretation`, `CfgSeries.slackInterpretations` (from
+`Lists/AtOne/Cfg/Logic/SlackInterpretations.lean`); `CfgSeries.wire`, `CfgSeries.HasLiteral`,
+`CfgSeries.execute_eq` (from `Lists/AtOne/Cfg/Logic/ProductModel.lean`);
 `UniformPoints.SlackInterpretation.execute_add_sum_eq_zero_of_mem_seqPoints` (from
-`UniformPoints/SlackBlockTests.lean`); `UniformPoints.slackUniformPoints` (from
+`UniformPoints/SlackBlockTests.lean`); `UniformPoints.SlackInterpretation`,
+`UniformPoints.SlackInterpretation.leafPoints`, `UniformPoints.SlackInterpretation.leafTests`,
+`UniformPoints.SlackInterpretation.seqPoints`, `UniformPoints.slackUniformPoints` (from
 `UniformPoints/Slack.lean`); `UniformPoints.OneSetExecution.execute` (from
-`UniformPoints/Execution.lean`); `CfgSeries.expectCount_ofFamily_mul_pow_literal`,
+`UniformPoints/Execution.lean`); `CfgSeries.expect_single_mul_single_pow_literal`,
 `CfgSeries.expect_single_mul_exp_literal`, `CfgSeries.supportedOn_exp_literal`,
 `CfgSeries.prod_exp_single_apply_prod_pow`, `CfgSeries.supportedOn_prod_exp_single`,
 `CfgLiterals.literalConfiguration`, `CfgLiterals.mem_heads_literalConfiguration`,
-`Configuration.deleteOn`, `Configuration.deleteOn_ofFamily_sum_elim`,
-`Configuration.deleteOn_literalConfiguration_of_mem`, `Configuration.deleteOn_pow`,
+`Configuration.deleteOn`, `Configuration.deleteOn_literalConfiguration_of_mem`,
+`Configuration.deleteOn_wireConfiguration_of_mem`, `Configuration.deleteOn_pow`,
 `Configuration.deleteOn_prod`, `Configuration.deleteOn_deleteOn`, `Configuration.deleteOn_empty`,
-`Configuration.mem_heads_deleteOn` (from `Lists/AtOne/Cfg/LiteralTests.lean`);
-`CfgSeries.exists_literals_first`, `CfgWires.wireConfiguration`,
-`Configuration.ofFamily_sum_elim_eq` (from `Lists/AtOne/Cfg/Wires.lean`);
-`Configuration.literalCount`, `Configuration.literalCount_mk`, `Configuration.literalCount_prod`,
-`Configuration.literalCount_pow`, `Configuration.literalCount_ofMultiset`, `countAt`, `literalAt`,
-`literalAt_eq_true` (from `Lists/AtOne/Series.lean`); `CfgSeries.single`,
-`CfgSeries.single_apply_self`, `CfgSeries.single_apply_of_ne`, `CfgSeries.single_one_one`,
-`CfgSeries.one_apply_one`, `CfgSeries.smul_apply`, `CfgSeries.smul_mul'`, `CfgSeries.mul_smul'`,
-`CfgSeries.tsum_apply`, `CfgSeries.tsum_mul`, `CfgSeries.tsum_single`, `CfgSeries.exp`,
-`CfgSeries.supportedOn_single`, `CfgSeries.SupportedOn.prod`, `CfgSeries.pushforward_single` (from
-`Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect`, `CfgSeries.expect_empty`,
-`CfgSeries.expect_smul`, `CfgSeries.expect_tsum`, `CfgSeries.expect_expect`,
-`CfgSeries.expect_mul_of_supportedOn`, `CfgSeries.expect_single`, `CfgSeries.ofCount_single` (from
-`Lists/AtOne/Cfg/Expectation.lean`); `Configuration.free_iff_heads` (from
-`Lists/AtOne/Series.lean`); `CfgSeries.relabel`, `Configuration.relabel_mul`,
-`Configuration.relabel_mk` (from `Lists/AtOne/Cfg/Relabelling.lean` and
+`Configuration.mem_heads_deleteOn`, `Configuration.literalCount_deleteOn_of_notMem` (from
+`Lists/AtOne/Cfg/LiteralTests.lean`); `CfgWires.wireConfiguration`,
+`Configuration.literalCount_wireConfiguration` (from `Lists/AtOne/Cfg/Wires.lean`);
+`Configuration.heads`, `Configuration.heads_pow_subset`, `Configuration.literalCount`,
+`Configuration.literalCount_prod`, `Configuration.literalCount_pow`, `Configuration.free_iff_heads`
+(from `Lists/AtOne/Series.lean`); `CfgSeries`, `CfgSeries.single`, `CfgSeries.single_apply_self`,
+`CfgSeries.single_apply_of_ne`, `CfgSeries.single_one_one`, `CfgSeries.one_apply_one`,
+`CfgSeries.smul_apply`, `CfgSeries.smul_mul'`, `CfgSeries.mul_smul'`, `CfgSeries.tsum_apply`,
+`CfgSeries.tsum_mul`, `CfgSeries.tsum_single`, `CfgSeries.exp`, `CfgSeries.supportedOn_single`,
+`CfgSeries.SupportedOn`, `CfgSeries.SupportedOn.prod`, `CfgSeries.SupportedOn.mono`,
+`CfgSeries.SupportedOn.smul`, `CfgSeries.pushforward_single` (from `Lists/AtOne/Cfg/Product.lean`);
+`CfgSeries.expect`, `CfgSeries.expect_empty`, `CfgSeries.expect_smul`, `CfgSeries.expect_tsum`,
+`CfgSeries.expect_expect`, `CfgSeries.expect_mul_of_supportedOn` (from
+`Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries.relabel` (from `Lists/AtOne/Cfg/Relabelling.lean`);
+`Configuration.relabel`, `Configuration.relabel_mul`, `Configuration.relabel_mk` (from
 `Lists/AtOne/Relabelling.lean`); `Configuration.Free`, `Configuration.free_one`,
-`Configuration.free_mul` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration.ind` (from
-`Lists/ConfigurationAlgebra/Configuration.lean`); `IsLinking`, `Sequent.leaves`,
-`Sequent.DistinctLeaves` (from `ProofNets/Linkings.lean`). Core declarations used: `Sign`,
-`Sign.flip`, `Item`, `Term`.
+`Configuration.free_mul` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`); `IsLinking`, `IsLinking.existsUnique`,
+`IsLinking.fst_mem`, `IsLinking.snd_mem`, `IsLinking.sign_fst`, `IsLinking.sign_snd`,
+`Sequent.leaves`, `Sequent.DistinctLeaves` (from `ProofNets/Linkings.lean`); `Formula` (from
+`ProofNets/Switchings.lean`). Core declarations used: `Sign`, `Sign.pos`, `Sign.neg`, `Sign.flip`,
+`GroundSemantics.relabelClause`, `GroundSemantics.relabelItem`.
 -/
 
 namespace Contraction
@@ -111,104 +107,11 @@ open TranscendentalSyntax
 
 universe u w
 
-namespace Configuration
-
-variable {Sym : Type u}
-
-/-- The heads of a power lie among those of the configuration. -/
-theorem heads_pow_subset (K : Configuration Sym) (n : ℕ) : (K ^ n).heads ⊆ K.heads := by
-  induction n with
-  | zero =>
-    rw [pow_zero, heads_one]
-    exact Set.empty_subset _
-  | succ n ih =>
-    rw [pow_succ, heads_mul]
-    exact Set.union_subset ih subset_rfl
-
-/-- Deleting the literals on `A` from a wire with both ends on `A` leaves `[ ]`. -/
-theorem deleteOn_wireConfiguration_of_mem {A : Set Sym} {t : Sign} {a b : Sym} (ha : a ∈ A)
-    (hb : b ∈ A) : (AtOne.CfgWires.wireConfiguration t a b).deleteOn A = 1 := by
-  classical
-  rw [AtOne.CfgWires.wireConfiguration, deleteOn, filterItems_mk, one_def]
-  congr 1
-  simp [IsLiteralOn, ha, hb]
-
-variable [DecidableEq Sym]
-
-/-- The literals at `a` of a family of `k` literals on `a` beside items with no literal on `a`:
-`k`. -/
-theorem literalCount_ofFamily_sum_elim {a : Sym} (s : Sign) {k p : ℕ} (t : Fin k → Term Sym)
-    (g : Fin p → Item Sym) (hg : ∀ q, ¬IsLiteralOn {a} (g q)) :
-    (ofFamily (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g)).literalCount a = k := by
-  have h₁ : ∀ x ∈ Finset.univ.val.map fun i => Item.literal ⟨s, a, t i⟩,
-      literalAt a x = true := by
-    intro x hx
-    obtain ⟨i, -, rfl⟩ := Multiset.mem_map.1 hx
-    simp
-  have h₂ : ∀ x ∈ Finset.univ.val.map g, ¬literalAt a x = true := by
-    intro x hx h
-    obtain ⟨q, -, rfl⟩ := Multiset.mem_map.1 hx
-    obtain ⟨y, hy, hya⟩ := literalAt_eq_true.1 h
-    exact hg q (by rw [hy]; exact hya)
-  rw [ofFamily_sum_elim_eq, literalCount_ofMultiset, Multiset.countP_add,
-    Multiset.countP_eq_card.2 h₁, Multiset.countP_eq_zero.2 h₂, add_zero, Multiset.card_map,
-    Finset.card_val, Finset.card_univ, Fintype.card_fin]
-
-/-- Deleting the literals on `A` keeps those at a symbol outside `A`. -/
-theorem literalCount_deleteOn_of_notMem {A : Set Sym} {a : Sym} (ha : a ∉ A)
-    (E : Configuration Sym) : (E.deleteOn A).literalCount a = E.literalCount a := by
-  classical
-  induction E using Configuration.ind with
-  | h L =>
-    rw [deleteOn, filterItems_mk, literalCount_mk, literalCount_mk, countAt, countAt,
-      List.countP_filter]
-    congr 1
-    funext x
-    cases x with
-    | term t => simp
-    | literal y => by_cases hy : y.symbol = a <;> simp [IsLiteralOn, hy, ha]
-
-/-- The literals at `c` of a wire: one for each end at `c`. -/
-theorem literalCount_wireConfiguration (t : Sign) (a b c : Sym) :
-    (AtOne.CfgWires.wireConfiguration t a b).literalCount c =
-      (if a = c then 1 else 0) + if b = c then 1 else 0 := by
-  simp only [AtOne.CfgWires.wireConfiguration, literalCount_mk, countAt, List.countP_cons,
-    List.countP_nil, literalAt_literal, decide_eq_true_eq]
-  split_ifs <;> simp_all
-
-end Configuration
-
 namespace AtOne
 
 open TranscendentalSyntax.ProofNets
 open UniformPoints (SlackInterpretation slackUniformPoints)
 open scoped ENNReal
-
-namespace CfgSeries
-
-variable {Sym : Type u} [DecidableEq Sym]
-
-/-- **The power test**: executing `a` on a configuration whose literals on `a` have the sign `s`,
-beside the power `[a^{-s}(y)]^n`, gives `n!` times the configuration without its literals on
-`a` when it has `n` of them, one contraction for each bijection, and `0` otherwise. -/
-theorem expect_single_mul_single_pow_literal {a : Sym} (s : Sign) (K : Configuration Sym)
-    (hK : ∀ s', (s', a) ∈ K.heads → s' = s) (n : ℕ) :
-    expect {a} (single K 1 * single (CfgLiterals.literalConfiguration s.flip a ^ n) 1) =
-      (if K.literalCount a = n then (n.factorial : ℝ≥0∞) else 0) •
-        single (K.deleteOn {a}) 1 := by
-  obtain ⟨k, p, t, g, hKe, hg⟩ := exists_literals_first K hK
-  rw [← hKe, single_mul_single, mul_one, expect_single, one_smul,
-    expectCount_ofFamily_mul_pow_literal s t g hg n, map_nsmul, ofCount_single, Nat.cast_one,
-    ← Nat.cast_smul_eq_nsmul ℝ≥0∞,
-    Configuration.deleteOn_ofFamily_sum_elim (e := fun i => Item.literal ⟨s, a, t i⟩)
-      (fun _ => Set.mem_singleton a) hg,
-    Configuration.literalCount_ofFamily_sum_elim s t g hg]
-  by_cases h : k = n
-  · subst h
-    simp
-  · simp [h]
-
-end CfgSeries
 
 namespace CfgMixNets
 
@@ -305,7 +208,6 @@ theorem relabel_swap_single_pow (o l : Sym) (t : Sign) (n : ℕ) :
     CfgLiterals.literalConfiguration, Configuration.relabel_mk]
   simp [GroundSemantics.relabelClause, GroundSemantics.relabelItem]
 
-
 variable {Atom : Type w}
 
 /-- **The interpretation by power types** at a focus `q` that accepts `[ ]`, for the signs `s` and
@@ -388,9 +290,10 @@ theorem expect_single_mul_prod_powerTest (s : Sym → Sign) (k : Sym → ℕ) (A
       ih _ hK₁, hw, smul_smul, Configuration.deleteOn_deleteOn]
 
 /-- **The composite at `[ ]`**: for a series `g` whose configurations of nonzero weight have
-literals at each leaf `l ∈ X` of the sign `s l` only, and none outside `X`, executing `X` beside
-the product of the tests has at `[ ]` the weight `∑_K g(K) ∏_{l ∈ X} w_l(K)`, the weights of the
-tests at the configurations of `g`; term by term. -/
+literals at each leaf `l ∈ X` of the sign `s l` only, and no other item (no literal outside `X`,
+no plain term), executing `X` beside the product of the tests has at `[ ]` the weight
+`∑_K g(K) ∏_{l ∈ X} w_l(K)`, the weights of the tests at the configurations of `g`; term by
+term. -/
 theorem expect_mul_prod_powerTest_apply_one (s : Sym → Sign) (k : Sym → ℕ) (X : Finset Sym)
     (g : CfgSeries Sym) (hg : ∀ K, g K ≠ 0 → ∀ l ∈ X, ∀ s', (s', l) ∈ K.heads → s' = s l)
     (hdel : ∀ K, g K ≠ 0 → K.deleteOn ↑X = 1) :

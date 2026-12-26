@@ -18,7 +18,9 @@ Paper III at 964c2c6a, Definition 2.2 (LOG-002, programmes and interactions) and
   (`mk_eq_mk_iff_clauseVariant`).
 * **Heads.** The signs and symbols of the literals of a configuration (`Configuration.heads`),
   which variants keep. A configuration has no literal on `R` when it is `R`-free, the package's
-  `Configuration.Free R` (Paper II's Definition "A-free").
+  `Configuration.Free R` (Paper II's Definition "A-free"). The heads of a product are those of
+  its factors, and those of a power lie among those of the configuration
+  (`Configuration.heads_mul`, `Configuration.heads_pow_subset`).
 * **Literals at a symbol** (`literalAt`, `countAt`, `Configuration.literalCount`): the number of
   literals at a symbol of a configuration, that of any of its lists, which variants keep. It adds
   up under the product (`Configuration.literalCount_mul`, `Configuration.literalCount_prod`,
@@ -202,6 +204,17 @@ theorem Configuration.heads_one : (1 : Configuration Symbol).heads = ∅ := by
   rw [Configuration.one_def, Configuration.heads_mk]
   ext p
   simp [listHeads]
+
+/-- The heads of a power lie among those of the configuration. -/
+theorem Configuration.heads_pow_subset (K : Configuration Symbol) (n : ℕ) :
+    (K ^ n).heads ⊆ K.heads := by
+  induction n with
+  | zero =>
+    rw [pow_zero, Configuration.heads_one]
+    exact Set.empty_subset _
+  | succ n ih =>
+    rw [pow_succ, Configuration.heads_mul]
+    exact Set.union_subset ih subset_rfl
 
 end Configurations
 
