@@ -11,12 +11,15 @@ finite hom-sets, positions in an infinite type `Pos`, and `k` of characteristic 
 
 * `labelledMultiplicityExpectation`: `E_{m,R}` on `Λ` (Definition 5.4(4), ALG-045), the expectation
   of stellar resolution carried to `Λ` by `labelledAlgEquiv`, as `D_B` and `cp_{B,R}` are;
-  `labelledMultiplicityExecution`: `log E_{m,R}[e^S]` for a series `S` over `Λ`;
-  `map_algebraMultiplicityExecution` and `map_foldl_algebraExecution`: read over `R_k`, they and
-  the executions in stages are those of stellar resolution, carried to `Λ`.
+  `labelledMultiplicityExpectation_labelledAlgEquiv` and
+  `map_coefficientwise_algebraMultiplicityExpectation`: read over `R_k`, it is that of stellar
+  resolution, and so applied coefficientwise; `labelledMultiplicityExecution`: `log E_{m,R}[e^S]`
+  for a series `S` over `Λ`; `map_algebraMultiplicityExecution` and `map_foldl_algebraExecution`:
+  read over `R_k`, it and the executions in stages are those of stellar resolution, carried to `Λ`.
 * `multiplicityInteractionGroupoidOver`: `Int_{|m|,R}(X)` over `Rcat` by the residual functor,
   with the weights `c_m(Γ) w(Γ)`, where `c_m(Γ)` is the product of `m_f` over the free links of
-  `Γ`, and the degrees `n(Γ)`.
+  `Γ`, and the degrees `n(Γ)`; `finiteInEachDegree_multiplicityInteractionGroupoidOver`: it has
+  finitely many classes in each degree when `X` has.
 * `labelledSeries_multiplicityInteractionGroupoidOver`: **Corollary 5.12**,
   `log E_{m,R}[e^{μ(X)}] = ∑_{[Γ]} c_m(Γ) w(Γ)/|Aut Γ| z^{n(Γ)} res(Γ)`, summed over the classes of
   `Int_{|m|,R}(X)`; `foldl_labelledExecution_series`: the stages on `A₁, …, Aₙ` are the case
@@ -35,15 +38,17 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `labelledSystem_natural`, `labelledSystem_local`, `labelledSystem_staged` and
 `labelledSystem_unitary` (`LabelledContractionSystem.lean`); `labelledAlgEquiv`
 (`ForgetLabelledPositions.lean`); `LabelledLists` (`LabelledLists.lean`); `labelledExecution`,
-`map_algebraExecution`, `GroupoidOver.labelledSeries`, `GroupoidOver.labelledSeries_eq_map`,
-`GroupoidOver.overConfigurations`, and `LabelledProgramme` with `toGroupoidOver`, `toProgramme`,
-`series`, `series_eq_map` and `FiniteInEachDegree` (`LabelledProgrammes.lean`); `famResidual_eq`
-(`ProgrammeInteractions.lean`); and `LabelledProgramme.InteractionGroupoid`, `toAccepted`,
-`toAcceptedFullyFaithful`, `essSurj_toAccepted`, `residualFunctor` and `solvable_of_mem`
+`map_algebraExecution`, `GroupoidOver.labelledValued`, `GroupoidOver.labelledSeries`,
+`GroupoidOver.labelledSeries_eq_map`, `GroupoidOver.overConfigurations`, and `LabelledProgramme`
+with `toGroupoidOver`, `toProgramme`, `series`, `series_eq_map` and `FiniteInEachDegree`
+(`LabelledProgrammes.lean`); `famResidual_eq` (`ProgrammeInteractions.lean`); and
+`LabelledProgramme.InteractionGroupoid`, `toAccepted`, `toAcceptedFullyFaithful`,
+`essSurj_toAccepted`, `residualFunctor`, `solvable_of_mem` and `finiteInEachDegree_interactions`
 (`ProgrammeExecutions.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
 `ClassAlgebra` (`ClassAlgebra.lean`); `Configurations`, `GroupoidOver.toValued` and
-`GroupoidOver.series_eq_of_fullyFaithful` (`ConfigurationGroupoid.lean`); `EdgeOn`
-(`SelectedContractions.lean`); `GroupoidOver.posMap` and `famTyp`
+`GroupoidOver.series_eq_of_fullyFaithful` (`ConfigurationGroupoid.lean`); `Programme` with
+`one_le_degree` (`WeightedStaging.lean`); `EdgeOn` (`SelectedContractions.lean`);
+`GroupoidOver.posMap` and `famTyp`
 (`PlacedFamilies.lean`); `algebraMultiplicityExpectation` (`ClassSeries.lean`); `algebraExecution`
 and `constantCoeff_algebraExecution` (`SeriesLaws.lean`); `coefficientwise`,
 `coeff_coefficientwise`, `constantCoeff_coefficientwise` and `MultiplicityOperators.indicator`
@@ -54,7 +59,8 @@ and `constantCoeff_algebraExecution` (`SeriesLaws.lean`); `coefficientwise`,
 `series_multiplicityInteractionGroupoid` and `famLinkFactor_accepted_indicator_add`
 (`MultiplicityInteractions.lean`). From `TranscendentalSyntaxMathlib/Algebra/`: `seriesExp`,
 `seriesLog`, `constantCoeff_seriesExp`, `map_seriesExp` and `map_seriesLog` (`PowerSeries.lean`);
-`GroupoidOver` (`GroupoidsOver.lean`); `ValuedGroupoid.indexedFamilies` (`IndexedFamilies.lean`);
+`GroupoidOver` (`GroupoidsOver.lean`); `ValuedGroupoid.FiniteInEachDegree` (`GroupoidSeries.lean`);
+`ValuedGroupoid.indexedFamilies` (`IndexedFamilies.lean`);
 `IndexedFamily.MarkedPairs` and `IndexedFamily.PairProperty.val_eq_map_of_hom`
 (`FamilyComponents.lean`); and `IsFree` (`Selections.lean`). No core declaration is used.
 -/
@@ -79,6 +85,7 @@ noncomputable def labelledMultiplicityExpectation (R : Set (Label Symbol)) (m : 
   (labelledAlgEquiv k Symbol Pos).toLinearEquiv.conj
     ((labelledSystem k Symbol Pos).algebraMultiplicityExpectation R m)
 
+/-- `E_{m,R}` on `Λ` is the expectation of stellar resolution, carried to `Λ`. -/
 theorem labelledMultiplicityExpectation_labelledAlgEquiv (R : Set (Label Symbol))
     (m : Symbol → ℕ) (y : (labelledSystem k Symbol Pos).ClassAlgebra) :
     labelledMultiplicityExpectation k Symbol Pos R m (labelledAlgEquiv k Symbol Pos y) =
@@ -173,6 +180,13 @@ noncomputable def multiplicityInteractionGroupoidOver :
       (X.toProgramme.toGroupoidOver.toValued.indexedFamilies.weight_eq_of_hom g.hom)
   degree_eq_of_hom g :=
     X.toProgramme.toGroupoidOver.toValued.indexedFamilies.degree_eq_of_hom g.hom
+
+/-- `Int_{|m|,R}(X)` with the weights of the stages has finitely many classes in each degree when
+`X` has: its classes and degrees are those of the programme `Int_{|m|,R}(X)`
+(`finiteInEachDegree_interactions`). -/
+theorem finiteInEachDegree_multiplicityInteractionGroupoidOver (hX : X.FiniteInEachDegree) :
+    (X.multiplicityInteractionGroupoidOver R m).labelledValued.FiniteInEachDegree :=
+  X.finiteInEachDegree_interactions (Function.support m) R hX
 
 variable [CharZero k]
 
