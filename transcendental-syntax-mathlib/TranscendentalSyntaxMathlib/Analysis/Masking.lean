@@ -6,7 +6,9 @@ import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 Paper I (Structure) at main 53df42cb, Section 6: Definition 6.16 (*Derivation systems*, STR-116),
 Lemma 6.17 (*Rerouting*, STR-117) and Theorem 6.18 (*Masking over derivation systems*, STR-118),
-with the proofs of Appendix *context:app-masking*.
+with the proofs of Appendix *context:app-masking*, except (C) in the proof of Theorem 6.18(2),
+which substitutes along the whole chain and repairs once (`exists_weight_pos_of_sources`). The
+module uses no declaration of the package or of the core.
 
 A derivation system (`DerivationSystem`) has patterns with a strict order `lt`, `lt q p` being
 `q ⊲ p`, and for each pattern `p` a type `Der p` of the derivations of `p`. A derivation `d` of
@@ -50,17 +52,24 @@ the substitutions too. -/
 structure DerivationSystem (Pattern : Type u₁) where
   /-- The strict order of the patterns: `lt q p` is `q ⊲ p`. -/
   lt : Pattern → Pattern → Prop
+  /-- The order is irreflexive. -/
   lt_irrefl : ∀ p, ¬ lt p p
+  /-- The order is transitive. -/
   lt_trans : ∀ {p q r}, lt p q → lt q r → lt p r
   /-- The derivations of a pattern. -/
   Der : Pattern → Type u₂
   /-- The sources of a derivation, a finite multiset of patterns. -/
   src : ∀ {p}, Der p → Multiset Pattern
+  /-- The sources of a derivation are nonempty, as Definition 6.16 asks; no proof here uses
+  this field. -/
   src_ne_zero : ∀ {p} (d : Der p), src d ≠ 0
+  /-- Each source of a derivation of `p` is below `p`. -/
   lt_of_mem_src : ∀ {p} (d : Der p) {q}, q ∈ src d → lt q p
   /-- The coefficient of a derivation. -/
   coef : ∀ {p}, Der p → ℝ≥0∞
+  /-- The coefficient of a derivation is positive. -/
   coef_pos : ∀ {p} (d : Der p), 0 < coef d
+  /-- The coefficient of a derivation is finite. -/
   coef_lt_top : ∀ {p} (d : Der p), coef d < ∞
   /-- The substitution `d ∘_q e` of a derivation `e` of a source `q` of `d` in `d`. -/
   subst : ∀ {p} (d : Der p) {q}, q ∈ src d → Der q → Der p
@@ -76,6 +85,7 @@ section Products
 
 variable {α : Type*} {m : Multiset α} {u v : α → ℝ≥0∞}
 
+/-- If `a ∈ s` and `a ::ₘ t = s + n`, then `t = s.erase a + n`. -/
 theorem eq_erase_add_of_cons_eq [DecidableEq α] {a : α} {s t n : Multiset α} (ha : a ∈ s)
     (h : a ::ₘ t = s + n) : t = s.erase a + n := by
   rw [← Multiset.cons_erase ha, Multiset.cons_add] at h
@@ -101,9 +111,12 @@ theorem prod_map_eq_top_iff :
       · exact Or.inr ⟨ha', hm⟩
       · exact Or.inl ⟨ha, hm, hq⟩
 
+/-- A finite product in `[0, ∞]` is monotone in its factors: Mathlib's
+`Multiset.prod_map_le_prod_map`. -/
 theorem prod_map_mono (h : ∀ q ∈ m, u q ≤ v q) : (m.map u).prod ≤ (m.map v).prod :=
   Multiset.prod_map_le_prod_map u v h
 
+/-- Two finite products agree when their factors agree on the multiset. -/
 theorem prod_map_congr (h : ∀ q ∈ m, u q = v q) : (m.map u).prod = (m.map v).prod := by
   rw [Multiset.map_congr rfl h]
 
@@ -140,6 +153,7 @@ noncomputable def normalForm (u : Pattern → ℝ≥0∞) (p : Pattern) : ℝ≥
 def DeletesValues {α : Type*} (w v : α → ℝ≥0∞) : Prop :=
   ∀ p, w p = 0 ∨ w p = v p
 
+/-- `w ≼ v` implies `w ≤ v`, pointwise. -/
 theorem DeletesValues.le {α : Type*} {w v : α → ℝ≥0∞} (h : DeletesValues w v) : w ≤ v := by
   intro p
   rcases h p with h0 | h1
@@ -149,22 +163,27 @@ theorem DeletesValues.le {α : Type*} {w v : α → ℝ≥0∞} (h : DeletesValu
 
 variable {S} {u v x y : Pattern → ℝ≥0∞} {p : Pattern}
 
+/-- The paper's form of the sources of a substitution, `src(d ∘_q e) = src(d) - q + src(e)`,
+under decidable equality of patterns. -/
 theorem src_subst_eq [DecidableEq Pattern] {d : S.Der p} {q : Pattern} (hq : q ∈ S.src d)
     (e : S.Der q) : S.src (S.subst d hq e) = (S.src d).erase q + S.src e :=
   eq_erase_add_of_cons_eq hq (S.src_subst d hq e)
 
+/-- A source of `d ∘_q e` is a source of `d` or of `e`. -/
 theorem mem_or_mem_of_mem_src_subst {d : S.Der p} {q : Pattern} (hq : q ∈ S.src d)
     (e : S.Der q) {r : Pattern} (hr : r ∈ S.src (S.subst d hq e)) :
     r ∈ S.src d ∨ r ∈ S.src e := by
   rw [← Multiset.mem_add, ← S.src_subst d hq e]
   exact Multiset.mem_cons_of_mem hr
 
+/-- Each source of `e` is a source of `d ∘_q e`. -/
 theorem mem_src_subst_of_mem_right {d : S.Der p} {q : Pattern} (hq : q ∈ S.src d)
     {e : S.Der q} {r : Pattern} (hr : r ∈ S.src e) : r ∈ S.src (S.subst d hq e) := by
   classical
   rw [src_subst_eq hq e]
   exact Multiset.mem_add.mpr (Or.inr hr)
 
+/-- Each source of `d` other than `q` is a source of `d ∘_q e`. -/
 theorem mem_src_subst_of_mem_of_ne {d : S.Der p} {q : Pattern} (hq : q ∈ S.src d)
     (e : S.Der q) {r : Pattern} (hr : r ∈ S.src d) (hrq : r ≠ q) :
     r ∈ S.src (S.subst d hq e) := by
@@ -172,6 +191,8 @@ theorem mem_src_subst_of_mem_of_ne {d : S.Der p} {q : Pattern} (hq : q ∈ S.src
   rw [src_subst_eq hq e]
   exact Multiset.mem_add.mpr (Or.inl ((Multiset.mem_erase_of_ne hrq).mpr hr))
 
+/-- The weight of a derivation is nonzero exactly when `u` is nonzero at each of its
+sources. -/
 theorem weight_ne_zero_iff {d : S.Der p} : S.weight u d ≠ 0 ↔ ∀ q ∈ S.src d, u q ≠ 0 := by
   rw [weight, mul_ne_zero_iff, prod_map_ne_zero_iff]
   exact and_iff_right (S.coef_pos d).ne'
@@ -191,13 +212,17 @@ theorem weight_eq_top_iff {d : S.Der p} :
     · exact absurd h (S.coef_lt_top d).ne
   · exact fun h => Or.inl ⟨(S.coef_pos d).ne', h⟩
 
+/-- The weight of a derivation is monotone in `u`. -/
 theorem weight_mono {d : S.Der p} (h : u ≤ x) : S.weight u d ≤ S.weight x d :=
   mul_le_mul_right (prod_map_mono fun q _ => h q) _
 
+/-- The weight of a derivation depends only on the values of `u` at its sources. -/
 theorem weight_congr {d : S.Der p} (h : ∀ q ∈ S.src d, u q = x q) :
     S.weight u d = S.weight x d := by
   rw [weight, weight, prod_map_congr h]
 
+/-- Substituting a derivation of weight `∞` in a derivation of weight `∞` gives a
+derivation of weight `∞`. -/
 theorem weight_subst_eq_top {d : S.Der p} {q : Pattern} (hq : q ∈ S.src d) {e : S.Der q}
     (hd : S.weight u d = ∞) (he : S.weight u e = ∞) : S.weight u (S.subst d hq e) = ∞ := by
   rw [weight_eq_top_iff] at hd he ⊢
@@ -206,12 +231,15 @@ theorem weight_subst_eq_top {d : S.Der p} {q : Pattern} (hq : q ∈ S.src d) {e 
   rcases mem_or_mem_of_mem_src_subst hq e hs with h | h
   exacts [hd.1 s h, he.1 s h]
 
+/-- `N(u)` vanishes at the patterns masked in `u`. -/
 theorem normalForm_of_masked (h : S.Masked u p) : S.normalForm u p = 0 := by
   simp [normalForm, h]
 
+/-- `N(u)` agrees with `u` at the patterns not masked in `u`. -/
 theorem normalForm_of_not_masked (h : ¬ S.Masked u p) : S.normalForm u p = u p := by
   simp [normalForm, h]
 
+/-- `N(u) ≤ u`, pointwise. -/
 theorem normalForm_le : S.normalForm u ≤ u := by
   intro p
   by_cases h : S.Masked u p
@@ -219,6 +247,7 @@ theorem normalForm_le : S.normalForm u ≤ u := by
     exact zero_le
   · rw [normalForm_of_not_masked h]
 
+/-- A function below a locally finite function is locally finite. -/
 theorem locallyFinite_of_le (hx : S.LocallyFinite x) (h : u ≤ x) : S.LocallyFinite u :=
   fun p => (hx p).subset fun _ hd => lt_of_lt_of_le hd (weight_mono h)
 
@@ -326,6 +355,7 @@ noncomputable def observable {A : Type u₃} (pat : A → Multiset Pattern) (c :
     (u : Pattern → ℝ≥0∞) : ℝ≥0∞ :=
   ∑' α, c α * ((pat α).map u).prod
 
+/-- An observable is monotone in `u`. -/
 theorem observable_mono {A : Type u₃} (pat : A → Multiset Pattern) (c : A → ℝ≥0∞)
     (h : u ≤ x) : observable pat c u ≤ observable pat c x :=
   tsum_le_tsum fun _ => mul_le_mul_right (prod_map_mono fun q _ => h q) _
@@ -412,6 +442,7 @@ theorem masked_normalForm_iff (hu : S.LocallyFinite u) :
     obtain ⟨d, hd, hns⟩ := rerouting hu hp
     exact ⟨d, (weight_congr fun q hq => normalForm_of_not_masked (hns q hq)).trans hd⟩
 
+/-- A sum in `[0, ∞]` over `Option β` is its term at `none` plus the sum over `β`. -/
 theorem tsum_option_eq {β : Type*} (f : Option β → ℝ≥0∞) :
     ∑' o, f o = f none + ∑' b, f (some b) := by
   classical
@@ -438,12 +469,15 @@ noncomputable def transformCoefficients (p : Pattern) : Option (S.Der p) → ℝ
   | some d => S.coef d
 
 variable (S) in
+/-- The transform at `p` is the observable of the monomials `transformPatterns p`, with
+the coefficients `transformCoefficients p`. -/
 theorem transform_eq_observable (u : Pattern → ℝ≥0∞) (p : Pattern) :
     S.transform u p = observable (S.transformPatterns p) (S.transformCoefficients p) u := by
   rw [observable, tsum_option_eq]
   simp [transform, transformPatterns, transformCoefficients, weight]
 
 variable (S) in
+/-- The coefficients of the monomials of the transform are positive. -/
 theorem transformCoefficients_pos (p : Pattern) (o : Option (S.Der p)) :
     0 < S.transformCoefficients p o := by
   cases o with
@@ -471,6 +505,8 @@ theorem transform_normalForm (hu : S.LocallyFinite u) :
 
 /-! ## Theorem 6.18 (2) -/
 
+/-- If `x` is locally finite and `p` is not masked in `x`, the derivations of `p` have a
+finite total weight. -/
 theorem tsum_weight_ne_top (hx : S.LocallyFinite x) (hp : ¬ S.Masked x p) :
     ∑' d : S.Der p, S.weight x d ≠ ∞ := by
   classical
@@ -557,6 +593,7 @@ theorem exists_weight_pos_of_sources (x : Pattern → ℝ≥0∞) :
     exact mem_src_subst_of_mem_of_ne hq e hr hrq
 
 variable (S) in
+/-- A sequence of patterns that descends strictly at each step is injective. -/
 theorem injective_of_lt_succ (r : ℕ → Pattern) (h : ∀ k, S.lt (r (k + 1)) (r k)) :
     Function.Injective r := by
   have hlt : ∀ i k, S.lt (r (i + k + 1)) (r i) := by
