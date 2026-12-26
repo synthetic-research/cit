@@ -203,6 +203,17 @@ theorem LiesOn.execute {σ : Ser} {t : Sym → Sign} {R : Set Sym} (h : LiesOn �
   fun a s ha => ⟨⟨(h a s (hasLiteral_execute ha).2).1, (hasLiteral_execute ha).1⟩,
     (h a s (hasLiteral_execute ha).2).2⟩
 
+/-- **Executing part of an interface**: if `u` lies on `R` with the signs `t`, and every literal
+of `x` has its symbol in `A`, whatever its sign, then `(u + x)_A` lies on `R \ A` with the signs
+`t`. -/
+theorem liesOn_execute_add {u x : Ser} {t : Sym → Sign} {R A : Set Sym} (hu : LiesOn u t R)
+    (hx : ∀ a s, HasLiteral x a s → a ∈ A) : LiesOn (execute A (u + x)) t (R \ A) := by
+  intro a e ha
+  obtain ⟨haA, ha⟩ := hasLiteral_execute ha
+  rcases hasLiteral_add ha with ha | ha
+  · exact ⟨⟨(hu a e ha).1, haA⟩, (hu a e ha).2⟩
+  · exact absurd (hx a e ha) haA
+
 /-- Staging (X2) with `τ = 0`: executing `R` and then `S` is executing `R ∪ S`. -/
 theorem execute_execute (R S : Set Sym) (σ : Ser) :
     execute S (execute R σ) = execute (R ∪ S) σ := by
