@@ -4162,9 +4162,100 @@
    "end_line": 232,
    "section": "5.1",
    "section_title": "Polynomials over groupoids",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean (1) Contraction.GroupoidPolynomial.Extension.instGroupoid, Contraction.GroupoidPolynomial.Extension.proj, Contraction.GroupoidPolynomial.Extension.mapFunctor, Contraction.GroupoidPolynomial.Extension.mapFunctor_comp_proj, Contraction.GroupoidPolynomial.Extension.mapFunctor_id, Contraction.GroupoidPolynomial.Extension.mapFunctor_comp and Contraction.GroupoidPolynomial.Extension.isEquivalence_mapFunctor; (2) Contraction.GroupoidPolynomial.Extension.eta, Contraction.GroupoidPolynomial.Extension.eta_comp_proj and Contraction.GroupoidPolynomial.Extension.isEquivalence_eta; (3) Contraction.GroupoidPolynomial.restrict, Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj, Contraction.GroupoidPolynomial.Extension.inclusion_comp_mapFunctor, Contraction.GroupoidPolynomial.Extension.sumInclusion, Contraction.GroupoidPolynomial.Extension.bijective_sumInclusion_obj and Contraction.GroupoidPolynomial.Extension.fullyFaithfulSumInclusion, at main bbf845f4. There a polynomial is given by the fibre functor of its covering, and that of a finite covering, Contraction.GroupoidPolynomial.ofCovering, has the objects of the fibre Lf_b as the leaves of b, the input polin(u) at a leaf u and polin(β_u) at the lift of β there (Contraction.GroupoidPolynomial.ofCovering_input_map_liftTo); a morphism (β, ξ) indexes ξ by the pairs (u, β_* u); a map (G, a) over I is a functor with a natural transformation, invertible as I is a groupoid; identities and composites are kept as equalities of functors; and in (3) Sh_1 and Sh_2 are the shapes with and without a property that no morphism of shapes changes, F_k is the restriction, and Ext_F(X) is the disjoint union in that the inclusions lie over J and together form a functor from the disjoint union, Mathlib's sum of categories, bijective on objects and fully faithful",
+   "lean": [
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.instGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 204
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.proj",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 258
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 290
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp_proj",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 302
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_id",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 352
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 365
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_mapFunctor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 344
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.eta",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 387
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.eta_comp_proj",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 396
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_eta",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 400
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.restrict",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean",
+     "line": 290
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 469
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_mapFunctor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 472
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.sumInclusion",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 492
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.bijective_sumInclusion_obj",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 498
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.Extension.fullyFaithfulSumInclusion",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
+     "line": 517
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.ofCovering",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean",
+     "line": 228
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.ofCovering_input_map_liftTo",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean",
+     "line": 250
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-polynomial.tex",
@@ -4191,8 +4282,8 @@
    "title": "Substitution of polynomials",
    "label": "def:substitution",
    "file": "sections/s5-polynomial.tex",
-   "line": 245,
-   "end_line": 279,
+   "line": 273,
+   "end_line": 307,
    "section": "5.1",
    "section_title": "Polynomials over groupoids",
    "status_class": "none",
@@ -4215,8 +4306,8 @@
    "title": "Substitution of polynomials is composition",
    "label": "lem:substitution",
    "file": "sections/s5-polynomial.tex",
-   "line": 294,
-   "end_line": 311,
+   "line": 322,
+   "end_line": 339,
    "section": "5.1",
    "section_title": "Polynomials over groupoids",
    "status_class": "by hand",
@@ -4248,8 +4339,8 @@
    "title": "Cartesian morphisms",
    "label": "def:cartesian",
    "file": "sections/s5-polynomial.tex",
-   "line": 326,
-   "end_line": 355,
+   "line": 354,
+   "end_line": 383,
    "section": "5.1",
    "section_title": "Polynomials over groupoids",
    "status_class": "none",
@@ -4274,8 +4365,8 @@
    "title": null,
    "label": "lem:cartesian",
    "file": "sections/s5-polynomial.tex",
-   "line": 366,
-   "end_line": 374,
+   "line": 394,
+   "end_line": 402,
    "section": "5.1",
    "section_title": "Polynomials over groupoids",
    "status_class": "by hand",
@@ -4306,8 +4397,8 @@
    "title": "The polynomial of execution",
    "label": "def:polynomial-execution",
    "file": "sections/s5-polynomial.tex",
-   "line": 415,
-   "end_line": 445,
+   "line": 443,
+   "end_line": 473,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "none",
@@ -4334,8 +4425,8 @@
    "title": "Execution is a polynomial functor",
    "label": "thm:representation",
    "file": "sections/s5-polynomial.tex",
-   "line": 461,
-   "end_line": 483,
+   "line": 489,
+   "end_line": 511,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "by hand",
@@ -4374,8 +4465,8 @@
    "title": "Executions as values",
    "label": "cor:executions",
    "file": "sections/s5-polynomial.tex",
-   "line": 507,
-   "end_line": 517,
+   "line": 535,
+   "end_line": 545,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "by hand",
@@ -4384,8 +4475,8 @@
    "proofs": [
     {
      "file": "sections/s5-polynomial.tex",
-     "line": 520,
-     "end_line": 526
+     "line": 548,
+     "end_line": 554
     }
    ],
    "cites": [
@@ -4410,8 +4501,8 @@
    "title": "Sums for a fixed requirement",
    "label": "prop:sums",
    "file": "sections/s5-polynomial.tex",
-   "line": 530,
-   "end_line": 540,
+   "line": 558,
+   "end_line": 568,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "by hand",
@@ -4420,8 +4511,8 @@
    "proofs": [
     {
      "file": "sections/s5-polynomial.tex",
-     "line": 543,
-     "end_line": 550
+     "line": 571,
+     "end_line": 578
     }
    ],
    "cites": [
@@ -4444,8 +4535,8 @@
    "title": "The expansion morphism",
    "label": "def:expansion-morphism",
    "file": "sections/s5-polynomial.tex",
-   "line": 586,
-   "end_line": 608,
+   "line": 614,
+   "end_line": 636,
    "section": "5.3",
    "section_title": "Staging is substitution of polynomials",
    "status_class": "none",
@@ -4470,8 +4561,8 @@
    "title": "Staging is substitution of polynomials",
    "label": "thm:substitution",
    "file": "sections/s5-polynomial.tex",
-   "line": 622,
-   "end_line": 642,
+   "line": 650,
+   "end_line": 670,
    "section": "5.3",
    "section_title": "Staging is substitution of polynomials",
    "status_class": "by hand",
@@ -4480,8 +4571,8 @@
    "proofs": [
     {
      "file": "sections/s5-polynomial.tex",
-     "line": 645,
-     "end_line": 667
+     "line": 673,
+     "end_line": 695
     },
     {
      "file": "sections/app-proofs-polynomial.tex",
@@ -4514,8 +4605,8 @@
    "title": "Fibred cardinality",
    "label": "lem:fibred-cardinality",
    "file": "sections/s5-polynomial.tex",
-   "line": 737,
-   "end_line": 757,
+   "line": 765,
+   "end_line": 785,
    "section": "5.4",
    "section_title": "Fibred cardinality",
    "status_class": "by hand",

@@ -15,7 +15,8 @@ Lemma~\ref{staging:lem:maps}, and at commit \texttt{12962cf9} for
 Theorem~\ref{thm:marked-stage}, and at commit \texttt{44465ebe} for
 Lemma~\ref{lem:selection-monoid}(3), Lemma~\ref{staging:lem:lone} and
 Theorem~\ref{thm:multiplicities}, and at commit \texttt{797da7cd} for
-Proposition~\ref{prop:coherence} and Theorem~\ref{thm:multiplicities}(3),
+Proposition~\ref{prop:coherence} and Theorem~\ref{thm:multiplicities}(3), and
+at commit \texttt{bbf845f4} for Lemma~\ref{lem:extension},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -29,7 +30,8 @@ package adds the groups of the classes of one execution, weights and
 degrees, and the contraction systems of Section~\ref{staging:sec:systems},
 with the products of finite families, selections, marked matchings,
 families and executions, expansion and collapse, multiplicities, and the
-coherence of expansions.
+coherence of expansions; and the polynomials over groupoids of
+Section~\ref{sec:polynomials}, with their extensions.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -156,6 +158,17 @@ Theorem~\ref{thm:staging} & package &
 Theorem~\ref{thm:algebra}, for trivial groups & F47, F49 &
   with the groups of the classes forgotten: sums, congruence, executing
   twice, associativity and idempotence \\
+Lemma~\ref{lem:extension}; Definitions~\ref{def:over}, \ref{def:polynomial}
+  and~\ref{def:extension} & package &
+  as stated, for every polynomial and every groupoid over~$I$; with a
+  polynomial given by the fibre functor of its covering, that of a finite
+  covering having the fibres $\Lf_b$ as leaves, the morphisms of the
+  extension indexed by the pairs $(u, \beta_* u)$, a map over~$I$ a functor
+  with a natural transformation, identities and composites kept as
+  equalities of functors, and in~(3) $\Sh_1$ and $\Sh_2$ the shapes with
+  and without a property that no morphism of shapes changes, and the
+  disjoint union a functor from the sum of the two parts, bijective on
+  objects and fully faithful \\
 \midrule
 Definition~\ref{def:readings}; Remark~\ref{rem:finite} & F8, F9, F13 &
   the comparisons of executions on sets and on counts; the covers of the

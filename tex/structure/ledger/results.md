@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 314 numbered environments: 33 Corollary, 59 Definition, 32 Example, 4 Fact, 62 Lemma, 56 Proposition, 4 Question, 18 Remark, 46 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 24 Lean, 156 by hand, 21 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 25 Lean, 155 by hand, 21 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.6](#str-010), [Fact 3.17](#str-034), [Corollary 6.21](#str-121), [Corollary 6.22](#str-122), [Proposition 7.13](#str-146), [Theorem 7.22](#str-312), [Proposition 7.23](#str-313), [Theorem 8.5](#str-162), [Proposition 8.7](#str-164), [Proposition 8.13](#str-170).
 
@@ -103,18 +103,18 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-086](#str-086) | Definition 5.2 | Groupoids over a groupoid |  |  | [sections/s5-polynomial.tex:118](../sections/s5-polynomial.tex#L118) |
 | [STR-087](#str-087) | Definition 5.3 | Polynomials |  |  | [sections/s5-polynomial.tex:144](../sections/s5-polynomial.tex#L144) |
 | [STR-088](#str-088) | Definition 5.4 | Extension |  |  | [sections/s5-polynomial.tex:180](../sections/s5-polynomial.tex#L180) |
-| [STR-089](#str-089) | Lemma 5.5 | Extensions | by hand |  | [sections/s5-polynomial.tex:212](../sections/s5-polynomial.tex#L212) |
-| [STR-090](#str-090) | Definition 5.6 | Substitution of polynomials |  |  | [sections/s5-polynomial.tex:245](../sections/s5-polynomial.tex#L245) |
-| [STR-091](#str-091) | Lemma 5.7 | Substitution of polynomials is composition | by hand |  | [sections/s5-polynomial.tex:294](../sections/s5-polynomial.tex#L294) |
-| [STR-092](#str-092) | Definition 5.8 | Cartesian morphisms |  |  | [sections/s5-polynomial.tex:326](../sections/s5-polynomial.tex#L326) |
-| [STR-093](#str-093) | Lemma 5.9 |  | by hand |  | [sections/s5-polynomial.tex:366](../sections/s5-polynomial.tex#L366) |
-| [STR-094](#str-094) | Definition 5.10 | The polynomial of execution |  |  | [sections/s5-polynomial.tex:415](../sections/s5-polynomial.tex#L415) |
-| [STR-095](#str-095) | Theorem 5.11 | Execution is a polynomial functor | by hand |  | [sections/s5-polynomial.tex:461](../sections/s5-polynomial.tex#L461) |
-| [STR-096](#str-096) | Corollary 5.12 | Executions as values | by hand |  | [sections/s5-polynomial.tex:507](../sections/s5-polynomial.tex#L507) |
-| [STR-097](#str-097) | Proposition 5.13 | Sums for a fixed requirement | by hand |  | [sections/s5-polynomial.tex:530](../sections/s5-polynomial.tex#L530) |
-| [STR-098](#str-098) | Definition 5.14 | The expansion morphism |  |  | [sections/s5-polynomial.tex:586](../sections/s5-polynomial.tex#L586) |
-| [STR-099](#str-099) | Theorem 5.15 | Staging is substitution of polynomials | by hand |  | [sections/s5-polynomial.tex:622](../sections/s5-polynomial.tex#L622) |
-| [STR-100](#str-100) | Lemma 5.16 | Fibred cardinality | by hand |  | [sections/s5-polynomial.tex:737](../sections/s5-polynomial.tex#L737) |
+| [STR-089](#str-089) | Lemma 5.5 | Extensions | Lean | 18 | [sections/s5-polynomial.tex:212](../sections/s5-polynomial.tex#L212) |
+| [STR-090](#str-090) | Definition 5.6 | Substitution of polynomials |  |  | [sections/s5-polynomial.tex:273](../sections/s5-polynomial.tex#L273) |
+| [STR-091](#str-091) | Lemma 5.7 | Substitution of polynomials is composition | by hand |  | [sections/s5-polynomial.tex:322](../sections/s5-polynomial.tex#L322) |
+| [STR-092](#str-092) | Definition 5.8 | Cartesian morphisms |  |  | [sections/s5-polynomial.tex:354](../sections/s5-polynomial.tex#L354) |
+| [STR-093](#str-093) | Lemma 5.9 |  | by hand |  | [sections/s5-polynomial.tex:394](../sections/s5-polynomial.tex#L394) |
+| [STR-094](#str-094) | Definition 5.10 | The polynomial of execution |  |  | [sections/s5-polynomial.tex:443](../sections/s5-polynomial.tex#L443) |
+| [STR-095](#str-095) | Theorem 5.11 | Execution is a polynomial functor | by hand |  | [sections/s5-polynomial.tex:489](../sections/s5-polynomial.tex#L489) |
+| [STR-096](#str-096) | Corollary 5.12 | Executions as values | by hand |  | [sections/s5-polynomial.tex:535](../sections/s5-polynomial.tex#L535) |
+| [STR-097](#str-097) | Proposition 5.13 | Sums for a fixed requirement | by hand |  | [sections/s5-polynomial.tex:558](../sections/s5-polynomial.tex#L558) |
+| [STR-098](#str-098) | Definition 5.14 | The expansion morphism |  |  | [sections/s5-polynomial.tex:614](../sections/s5-polynomial.tex#L614) |
+| [STR-099](#str-099) | Theorem 5.15 | Staging is substitution of polynomials | by hand |  | [sections/s5-polynomial.tex:650](../sections/s5-polynomial.tex#L650) |
+| [STR-100](#str-100) | Lemma 5.16 | Fibred cardinality | by hand |  | [sections/s5-polynomial.tex:765](../sections/s5-polynomial.tex#L765) |
 | [STR-101](#str-101) | Example 6.1 | `A cycle of $m$ instances` |  |  | [sections/s6-context.tex:21](../sections/s6-context.tex#L21) |
 | [STR-102](#str-102) | Definition 6.2 | Observations |  |  | [sections/s6-context.tex:92](../sections/s6-context.tex#L92) |
 | [STR-103](#str-103) | Example 6.3 | Two readings | partly Lean | 4 | [sections/s6-context.tex:168](../sections/s6-context.tex#L168) |
@@ -3069,7 +3069,8 @@ a map over $J$ with the identity natural isomorphism.
 
 - Label `lem:extension`; [sections/s5-polynomial.tex:212–232](../sections/s5-polynomial.tex#L212); Section 5.1 (Polynomials over groupoids).
 - Proofs: [sections/app-proofs-polynomial.tex:6–57](../sections/app-proofs-polynomial.tex#L6).
-- Status: by hand, proof in the paper
+- Status: Lean (1) Contraction.GroupoidPolynomial.Extension.instGroupoid, Contraction.GroupoidPolynomial.Extension.proj, Contraction.GroupoidPolynomial.Extension.mapFunctor, Contraction.GroupoidPolynomial.Extension.mapFunctor_comp_proj, Contraction.GroupoidPolynomial.Extension.mapFunctor_id, Contraction.GroupoidPolynomial.Extension.mapFunctor_comp and Contraction.GroupoidPolynomial.Extension.isEquivalence_mapFunctor; (2) Contraction.GroupoidPolynomial.Extension.eta, Contraction.GroupoidPolynomial.Extension.eta_comp_proj and Contraction.GroupoidPolynomial.Extension.isEquivalence_eta; (3) Contraction.GroupoidPolynomial.restrict, Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj, Contraction.GroupoidPolynomial.Extension.inclusion_comp_mapFunctor, Contraction.GroupoidPolynomial.Extension.sumInclusion, Contraction.GroupoidPolynomial.Extension.bijective_sumInclusion_obj and Contraction.GroupoidPolynomial.Extension.fullyFaithfulSumInclusion, at main bbf845f4. There a polynomial is given by the fibre functor of its covering, and that of a finite covering, Contraction.GroupoidPolynomial.ofCovering, has the objects of the fibre Lf_b as the leaves of b, the input polin(u) at a leaf u and polin(β_u) at the lift of β there (Contraction.GroupoidPolynomial.ofCovering_input_map_liftTo); a morphism (β, ξ) indexes ξ by the pairs (u, β_* u); a map (G, a) over I is a functor with a natural transformation, invertible as I is a groupoid; identities and composites are kept as equalities of functors; and in (3) Sh_1 and Sh_2 are the shapes with and without a property that no morphism of shapes changes, F_k is the restriction, and Ext_F(X) is the disjoint union in that the inclusions lie over J and together form a functor from the disjoint union, Mathlib's sum of categories, bijective on objects and fully faithful
+- Lean: [`Contraction.GroupoidPolynomial.Extension.instGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L204), [`Contraction.GroupoidPolynomial.Extension.proj`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L258), [`Contraction.GroupoidPolynomial.Extension.mapFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L290), [`Contraction.GroupoidPolynomial.Extension.mapFunctor_comp_proj`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L302), [`Contraction.GroupoidPolynomial.Extension.mapFunctor_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L352), [`Contraction.GroupoidPolynomial.Extension.mapFunctor_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L365), [`Contraction.GroupoidPolynomial.Extension.isEquivalence_mapFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L344), [`Contraction.GroupoidPolynomial.Extension.eta`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L387), [`Contraction.GroupoidPolynomial.Extension.eta_comp_proj`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L396), [`Contraction.GroupoidPolynomial.Extension.isEquivalence_eta`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L400), [`Contraction.GroupoidPolynomial.restrict`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean#L290), [`Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L469), [`Contraction.GroupoidPolynomial.Extension.inclusion_comp_mapFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L472), [`Contraction.GroupoidPolynomial.Extension.sumInclusion`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L492), [`Contraction.GroupoidPolynomial.Extension.bijective_sumInclusion_obj`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L498), [`Contraction.GroupoidPolynomial.Extension.fullyFaithfulSumInclusion`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean#L517), [`Contraction.GroupoidPolynomial.ofCovering`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean#L228), [`Contraction.GroupoidPolynomial.ofCovering_input_map_liftTo`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean#L250).
 - Cited by: [Theorem 5.11](#str-095), [Theorem 5.15](#str-099).
 - Fingerprint `cb32a52b07236cb4`, proofs `6c75f21f82d128b1`.
 
@@ -3099,7 +3100,7 @@ Let $F$ be a polynomial from $I$ to $J$.
 
 <a id="str-090"></a>
 
-- Label `def:substitution`; [sections/s5-polynomial.tex:245–279](../sections/s5-polynomial.tex#L245); Section 5.1 (Polynomials over groupoids).
+- Label `def:substitution`; [sections/s5-polynomial.tex:273–307](../sections/s5-polynomial.tex#L273); Section 5.1 (Polynomials over groupoids).
 - Fingerprint `8f46f1c3b2e5e8b8`.
 
 ```latex
@@ -3142,7 +3143,7 @@ where:
 
 <a id="str-091"></a>
 
-- Label `lem:substitution`; [sections/s5-polynomial.tex:294–311](../sections/s5-polynomial.tex#L294); Section 5.1 (Polynomials over groupoids).
+- Label `lem:substitution`; [sections/s5-polynomial.tex:322–339](../sections/s5-polynomial.tex#L322); Section 5.1 (Polynomials over groupoids).
 - Proofs: [sections/app-proofs-polynomial.tex:59–82](../sections/app-proofs-polynomial.tex#L59).
 - Status: by hand, proof in the paper
 - Cited by: [Definition 5.14](#str-098), [Theorem 5.15](#str-099).
@@ -3170,7 +3171,7 @@ isomorphism. It commutes with the extensions of every map over $I$.
 
 <a id="str-092"></a>
 
-- Label `def:cartesian`; [sections/s5-polynomial.tex:326–355](../sections/s5-polynomial.tex#L326); Section 5.1 (Polynomials over groupoids).
+- Label `def:cartesian`; [sections/s5-polynomial.tex:354–383](../sections/s5-polynomial.tex#L354); Section 5.1 (Polynomials over groupoids).
 - Cited by: [Theorem 5.15](#str-099).
 - Fingerprint `296f4c7e81e7c369`.
 
@@ -3209,7 +3210,7 @@ $\hat\alpha$ on the fibre.
 
 <a id="str-093"></a>
 
-- Label `lem:cartesian`; [sections/s5-polynomial.tex:366–374](../sections/s5-polynomial.tex#L366); Section 5.1 (Polynomials over groupoids).
+- Label `lem:cartesian`; [sections/s5-polynomial.tex:394–402](../sections/s5-polynomial.tex#L394); Section 5.1 (Polynomials over groupoids).
 - Proofs: [sections/app-proofs-polynomial.tex:84–114](../sections/app-proofs-polynomial.tex#L84).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 5.15](#str-099).
@@ -3229,7 +3230,7 @@ as maps over $J$, for every map $(G, a) \colon X \to Y$ over $I$.
 
 <a id="str-094"></a>
 
-- Label `def:polynomial-execution`; [sections/s5-polynomial.tex:415–445](../sections/s5-polynomial.tex#L415); Section 5.2 (The polynomial of execution).
+- Label `def:polynomial-execution`; [sections/s5-polynomial.tex:443–473](../sections/s5-polynomial.tex#L443); Section 5.2 (The polynomial of execution).
 - Cites: [Definition 3.9](#str-026).
 - Cited by: [Lemma A.25](#str-280).
 - Fingerprint `8c3cd6ca1a10b973`.
@@ -3269,7 +3270,7 @@ Let $m$ be a multiplicity function and $\selr$ a requirement.
 
 <a id="str-095"></a>
 
-- Label `thm:representation`; [sections/s5-polynomial.tex:461–483](../sections/s5-polynomial.tex#L461); Section 5.2 (The polynomial of execution).
+- Label `thm:representation`; [sections/s5-polynomial.tex:489–511](../sections/s5-polynomial.tex#L489); Section 5.2 (The polynomial of execution).
 - Proofs: [sections/app-proofs-polynomial.tex:119–166](../sections/app-proofs-polynomial.tex#L119).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 5.5](#str-089), [Lemma 3.13](#str-030).
@@ -3304,8 +3305,8 @@ Lemma~\ref{lem:extension}(2).
 
 <a id="str-096"></a>
 
-- Label `cor:executions`; [sections/s5-polynomial.tex:507–517](../sections/s5-polynomial.tex#L507); Section 5.2 (The polynomial of execution).
-- Proofs: [sections/s5-polynomial.tex:520–526](../sections/s5-polynomial.tex#L520).
+- Label `cor:executions`; [sections/s5-polynomial.tex:535–545](../sections/s5-polynomial.tex#L535); Section 5.2 (The polynomial of execution).
+- Proofs: [sections/s5-polynomial.tex:548–554](../sections/s5-polynomial.tex#L548).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.15](#str-032), [Theorem 5.11](#str-095).
 - Cited by: [Corollary 6.33](#str-128), [Corollary A.19](#str-191).
@@ -3327,8 +3328,8 @@ Let $X$ be a programme and $A$ a set of symbols.
 
 <a id="str-097"></a>
 
-- Label `prop:sums`; [sections/s5-polynomial.tex:530–540](../sections/s5-polynomial.tex#L530); Section 5.2 (The polynomial of execution).
-- Proofs: [sections/s5-polynomial.tex:543–550](../sections/s5-polynomial.tex#L543).
+- Label `prop:sums`; [sections/s5-polynomial.tex:558–568](../sections/s5-polynomial.tex#L558); Section 5.2 (The polynomial of execution).
+- Proofs: [sections/s5-polynomial.tex:571–578](../sections/s5-polynomial.tex#L571).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.23](#str-065), [Lemma 4.5](#str-048), [Theorem 5.11](#str-095).
 - Fingerprint `e592740f311293ef`, proofs `681580756b77daa8`.
@@ -3349,7 +3350,7 @@ $\Pol_{A,\selr}(X + W) \simeq \Pol_{A,\selr}(X) + W$ over $\Rc$.
 
 <a id="str-098"></a>
 
-- Label `def:expansion-morphism`; [sections/s5-polynomial.tex:586–608](../sections/s5-polynomial.tex#L586); Section 5.3 (Staging is substitution of polynomials).
+- Label `def:expansion-morphism`; [sections/s5-polynomial.tex:614–636](../sections/s5-polynomial.tex#L614); Section 5.3 (Staging is substitution of polynomials).
 - Cites: [Lemma 5.7](#str-091).
 - Fingerprint `8e1194ac94611cf9`.
 
@@ -3381,8 +3382,8 @@ of Lemma~\ref{lem:substitution}.
 
 <a id="str-099"></a>
 
-- Label `thm:substitution`; [sections/s5-polynomial.tex:622–642](../sections/s5-polynomial.tex#L622); Section 5.3 (Staging is substitution of polynomials).
-- Proofs: [sections/s5-polynomial.tex:645–667](../sections/s5-polynomial.tex#L645), [sections/app-proofs-polynomial.tex:170–215](../sections/app-proofs-polynomial.tex#L170).
+- Label `thm:substitution`; [sections/s5-polynomial.tex:650–670](../sections/s5-polynomial.tex#L650); Section 5.3 (Staging is substitution of polynomials).
+- Proofs: [sections/s5-polynomial.tex:673–695](../sections/s5-polynomial.tex#L673), [sections/app-proofs-polynomial.tex:170–215](../sections/app-proofs-polynomial.tex#L170).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.11](#str-095), [Theorem 4.34](#str-076), [Lemma 5.9](#str-093), [Lemma 5.7](#str-091), [Lemma 5.5](#str-089), [Definition 5.8](#str-092).
 - Cites sections: `polynomial:app:substitution`.
@@ -3413,7 +3414,7 @@ $\selr$.
 
 <a id="str-100"></a>
 
-- Label `lem:fibred-cardinality`; [sections/s5-polynomial.tex:737–757](../sections/s5-polynomial.tex#L737); Section 5.4 (Fibred cardinality).
+- Label `lem:fibred-cardinality`; [sections/s5-polynomial.tex:765–785](../sections/s5-polynomial.tex#L765); Section 5.4 (Fibred cardinality).
 - Proofs: [sections/app-proofs-polynomial.tex:219–292](../sections/app-proofs-polynomial.tex#L219).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 6.32](#str-127), [Lemma A.11](#str-401).
