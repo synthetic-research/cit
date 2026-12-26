@@ -7,8 +7,9 @@ Paper I (Structure) at main 0e8f3800, Section 4: the rest of the pseudo-action o
 (Coherence, `prop:coherence`, STR-069), for every contraction system that satisfies (C1)-(C4),
 and its instance for multiplicities in Theorem 4.34(3) (`thm:multiplicities`, STR-076). With the
 laws of `CoherenceLaws.lean` and the facts on maps of `MapsAndEquivalences.lean` and
-`Multiplicities.lean`, the executions satisfy every condition of a pseudo-action at every groupoid
-`X` over `R_k`, for selections whose products are given by equations.
+`Multiplicities.lean`, the executions satisfy every condition of a pseudo-action, its coherence
+conditions read as the laws (P) and (T1)-(T3), at every groupoid `X` over `R_k`, for selections
+whose products are given by equations.
 
 * **Isomorphisms of maps over `R_k`**: the identity isomorphism of a map is over `R_k`
   (`Contraction.MapOver.IsoOverBy.refl`), so are composites `β' • β` of isomorphisms over `R_k`
@@ -40,7 +41,9 @@ maps up to equality. These equations are read at each object as `eqToHom`. The c
 `Int_σ(γ)`, and the expansions of their images, have the identity bijections and the morphisms
 `γ_x` at the members, so each equation for `γ` holds by computation
 (`int_hom_eq_eqToHom_comp`). `α`, `λ` and `ρ` and their images under `Int_σ(F)` rename
-(`renames_intMap_map_base`), so their naturality holds as the laws do.
+(`renames_intMap_map_base`), so their naturality holds as the laws do. The equality of the other
+composites of `α`, `λ` and `ρ`, with more stages or more units, and the form of the proposition
+for programmes are by hand.
 -/
 
 open CategoryTheory

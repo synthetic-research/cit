@@ -26,7 +26,9 @@ which is the unit, the laws (T1)-(T3).
 * **The laws** (`PentagonLaw`, `MiddleUnitLaw`, `LeftUnitLaw`, `RightUnitLaw`): (P) the two ways
   of re-bracketing four stages by `α` agree (`pentagonLaw`); (T1), (T2) and (T3) the same for
   three stages with the unit in the middle, first or last, with `λ` and `ρ` (`middleUnitLaw`,
-  `leftUnitLaw`, `rightUnitLaw`).
+  `leftUnitLaw`, `rightUnitLaw`); in particular for the monoid's own products of selections, each
+  bracketed to the left, and its unit (`pentagonLaw_mul`, `middleUnitLaw_mul`, `leftUnitLaw_mul`,
+  `rightUnitLaw_mul`).
 * **Multiplicities** (Theorem 4.34(3)): the four laws for the selections `(m, R)`
   (`expandMult_pentagonLaw`, `expandMult_middleUnitLaw`, `expandMult_leftUnitLaw`,
   `expandMult_rightUnitLaw`), their products read through `(m, R) (m', R) = (m + m', R)` and
@@ -43,10 +45,12 @@ identities of maps up to equality (`intMapObj_comp`, `intMapObj_id`), and the na
 laws read these equations at each object as `eqToHom`, as the paper reads them as equalities; in
 (P) and (T2) the naturality of `Expand` is whiskered by an expansion, `Expand(eqToHom _)`, and in
 (T3) that of `ι`. The products of selections are read through equations, as in
-`Coherence.lean`: each law takes the equations of its products as hypotheses. The rest of the
-pseudo-action, that `Int_σ` keeps identities and composites of isomorphisms of maps, that the
-expansions and `ι` are natural in isomorphisms of maps, and that `α`, `λ` and `ρ` are natural in
-maps, is in `PseudoAction.lean`; the form of the proposition for programmes is by hand.
+`Coherence.lean`: each law takes the equations of its products as hypotheses, which for the
+monoid's own products, bracketed to the left, are those of associativity and of the unit. The rest
+of the pseudo-action, that `Int_σ` keeps identities and composites of isomorphisms of maps, that
+the expansions and `ι` are natural in isomorphisms of maps, and that `α`, `λ` and `ρ` are natural
+in maps, is in `PseudoAction.lean`; the equality of the other composites, with more stages or more
+units, and the form of the proposition for programmes are by hand.
 -/
 
 open CategoryTheory
@@ -477,6 +481,38 @@ theorem rightUnitLaw {σ σ' τ₀ τ : Selection ℕ Ty} (h₀ : 1 = τ₀) (hr
   refine IndexedFamily.Hom.Renames.ext ?_ ?_ (Equiv.ext fun ⟨_, _, _⟩ => rfl)
   · exact renames_int_comp_base h2 (fun _ => ⟨rfl, rfl⟩) (fun ⟨_, _⟩ => ⟨rfl, rfl⟩)
   · exact renames_int_comp_base h2 (renames_map_intEqHom h2 _ _) (fun _ => ⟨rfl, rfl⟩)
+
+/-- **Paper I, Proposition 4.27**, the law (P) for the monoid's own products of selections
+`σ₁, …, σ₄`, each bracketed to the left, through the equations of associativity. -/
+theorem pentagonLaw_mul (σ₁ σ₂ σ₃ σ₄ : Selection ℕ Ty) :
+    PentagonLaw h1 h2 h3 h4 X (rfl : σ₁ * σ₂ = σ₁ * σ₂) (rfl : σ₂ * σ₃ = σ₂ * σ₃)
+      (rfl : σ₃ * σ₄ = σ₃ * σ₄) (rfl : σ₁ * σ₂ * σ₃ = σ₁ * σ₂ * σ₃)
+      (_root_.mul_assoc σ₁ σ₂ σ₃).symm (rfl : σ₂ * σ₃ * σ₄ = σ₂ * σ₃ * σ₄)
+      (_root_.mul_assoc σ₂ σ₃ σ₄).symm (rfl : σ₁ * σ₂ * σ₃ * σ₄ = σ₁ * σ₂ * σ₃ * σ₄)
+      (by rw [← _root_.mul_assoc, ← _root_.mul_assoc])
+      (_root_.mul_assoc (σ₁ * σ₂) σ₃ σ₄).symm :=
+  pentagonLaw h1 h2 h3 h4 _ _ _ _ _ _ _ _ _ _
+
+/-- **Paper I, Proposition 4.27**, the law (T1) for the monoid's own unit and the product of
+selections `σ` and `σ'`, through `σ 1 = σ` and `1 σ' = σ'`. -/
+theorem middleUnitLaw_mul (σ σ' : Selection ℕ Ty) :
+    MiddleUnitLaw h1 h2 h3 h4 X rfl (_root_.mul_one σ) (_root_.one_mul σ')
+      (rfl : σ * σ' = σ * σ') :=
+  middleUnitLaw h1 h2 h3 h4 _ _ _ _
+
+/-- **Paper I, Proposition 4.27**, the law (T2) for the monoid's own unit and the product of
+selections `σ` and `σ'`, through `1 σ = σ` and `1 (σ σ') = σ σ'`. -/
+theorem leftUnitLaw_mul (σ σ' : Selection ℕ Ty) :
+    LeftUnitLaw h1 h2 h3 h4 X rfl (_root_.one_mul σ) (rfl : σ * σ' = σ * σ')
+      (_root_.one_mul (σ * σ')) :=
+  leftUnitLaw h1 h2 h3 h4 _ _ _ _
+
+/-- **Paper I, Proposition 4.27**, the law (T3) for the monoid's own unit and the product of
+selections `σ` and `σ'`, through `σ' 1 = σ'` and `(σ σ') 1 = σ σ'`. -/
+theorem rightUnitLaw_mul (σ σ' : Selection ℕ Ty) :
+    RightUnitLaw h1 h2 h3 h4 X rfl (_root_.mul_one σ') (rfl : σ * σ' = σ * σ')
+      (_root_.mul_one (σ * σ')) :=
+  rightUnitLaw h1 h2 h3 h4 _ _ _ _
 
 end Laws
 
