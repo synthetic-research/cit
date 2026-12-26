@@ -333,6 +333,8 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
 import TranscendentalSyntaxMathlib.Unification.CutHeights
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight
+import TranscendentalSyntaxMathlib.Width.AddressAutomaton
+import TranscendentalSyntaxMathlib.Width.AddressPumping
 import TranscendentalSyntaxMathlib.Width.AddressTrees
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.BranchingDepths
@@ -346,6 +348,7 @@ import TranscendentalSyntaxMathlib.Width.DecisionExamples
 import TranscendentalSyntaxMathlib.Width.DisjointCertificate
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
 import TranscendentalSyntaxMathlib.Width.DisjointProducts
+import TranscendentalSyntaxMathlib.Width.FlatPartners
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
 import TranscendentalSyntaxMathlib.Width.GradedDecision
@@ -357,6 +360,8 @@ import TranscendentalSyntaxMathlib.Width.GradedUnifiers
 import TranscendentalSyntaxMathlib.Width.GroundRoutes
 import TranscendentalSyntaxMathlib.Width.HeightDecision
 import TranscendentalSyntaxMathlib.Width.LargestResiduals
+import TranscendentalSyntaxMathlib.Width.LinearArguments
+import TranscendentalSyntaxMathlib.Width.LinearArgumentsDecision
 import TranscendentalSyntaxMathlib.Width.MatchingComponents
 import TranscendentalSyntaxMathlib.Width.Matchings
 import TranscendentalSyntaxMathlib.Width.OneSymbolData
@@ -367,6 +372,8 @@ import TranscendentalSyntaxMathlib.Width.PolynomialResiduals
 import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
 import TranscendentalSyntaxMathlib.Width.ProgrammeWords
+import TranscendentalSyntaxMathlib.Width.PrunedUnifiers
+import TranscendentalSyntaxMathlib.Width.ReachedSites
 import TranscendentalSyntaxMathlib.Width.RecordLows
 import TranscendentalSyntaxMathlib.Width.Regions
 import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
@@ -379,6 +386,8 @@ import TranscendentalSyntaxMathlib.Width.RouteHeightCheck
 import TranscendentalSyntaxMathlib.Width.RouteHeights
 import TranscendentalSyntaxMathlib.Width.RoutePowers
 import TranscendentalSyntaxMathlib.Width.RouteRelations
+import TranscendentalSyntaxMathlib.Width.RunMatchings
+import TranscendentalSyntaxMathlib.Width.ShallowArguments
 import TranscendentalSyntaxMathlib.Width.SharedValues
 import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
 import TranscendentalSyntaxMathlib.Width.ShiftGradedDecision
@@ -386,6 +395,9 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedFlows
 import TranscendentalSyntaxMathlib.Width.ShiftGradedHeights
 import TranscendentalSyntaxMathlib.Width.ShiftGradedHypothesis
 import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
+import TranscendentalSyntaxMathlib.Width.SlotForms
+import TranscendentalSyntaxMathlib.Width.SlotHeights
+import TranscendentalSyntaxMathlib.Width.SlotsDecision
 import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.StepCycleDecision
 import TranscendentalSyntaxMathlib.Width.StepCycles
