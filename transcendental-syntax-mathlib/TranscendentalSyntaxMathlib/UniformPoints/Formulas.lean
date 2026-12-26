@@ -1,5 +1,6 @@
 import TranscendentalSyntaxMathlib.ProofNets.Linkings
 import TranscendentalSyntaxMathlib.UniformPoints.Polars
+import TranscendentalSyntaxMathlib.UniformPoints.Sequents
 
 /-!
 # Formulas interpreted by tight types
@@ -21,20 +22,20 @@ the signs `s` of their points: `+` at a leaf `α`, `-` at a leaf `α*`.
   `H`, and the tests their polar; dually at `G ⅋ H`. The types are tight
   (`Interpretation.isTight`).
 * **The type of a sequent** (`Interpretation.seqTests`, `Interpretation.seqPoints`): the par of its
-  formulas, with the sums of their tests as tests; it does not depend on their order
-  (`Interpretation.seqPoints_perm`), and a sequent of one formula has the points of the formula
-  (`Interpretation.seqPoints_singleton`).
+  formulas, with the sums of their tests as tests (`seqTestsOf`, in `Sequents.lean`); it does not
+  depend on their order (`Interpretation.seqPoints_perm`), and a sequent of one formula has the
+  points of the formula (`Interpretation.seqPoints_singleton`).
 * **Uniform points** (`uniformPoints`): the points of the type of a formula in every
   interpretation of a given class.
 * **The series of a linking** (`linkSeries`): the sum of the wires `[i^+(y), j^-(y)]` of its pairs
   `(i, j)`.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
-`Sequent.leaves`, `Sequent.leaves_cons`, `Sequent.leaves_nil`, `Sequent.leaves_append`,
-`Sequent.leaves_perm` (from `ProofNets/`); `OneSetExecution`, `LiesOn`, `flipSigns`,
-`flipSigns_flipSigns`, `liesOn_zero`, `liesOn_sum`, `liesOn_wire`, `LiesOn.mono` (from
-`Execution.lean`); `polarOn`, `closureOn`, `IsTight`, `polarOn_closureOn`, `liesOn_of_mem_add`
-(from `Polars.lean`).
+`Sequent.leaves`, `Sequent.leaves_cons`, `Sequent.leaves_nil`, `Sequent.leaves_perm` (from
+`ProofNets/`); `OneSetExecution`, `LiesOn`, `flipSigns`, `flipSigns_flipSigns`, `liesOn_sum`,
+`liesOn_wire` (from `Execution.lean`); `polarOn`, `closureOn`, `IsTight`, `polarOn_closureOn`,
+`liesOn_of_mem_add` (from `Polars.lean`); `seqTestsOf`, `seqTestsOf_append`, `seqTestsOf_perm`,
+`liesOn_of_mem_seqTestsOf` (from `Sequents.lean`).
 -/
 
 namespace Contraction.UniformPoints
@@ -186,10 +187,10 @@ theorem isTight (F : Formula Sym) : IsTight q s ↑F.leaves (T.points F) (T.test
 
 /-! ### Sequents -/
 
-/-- The tests of a sequent, the par of its formulas: the sums of a test of each formula. -/
-def seqTests : List (Formula Sym) → Set Ser
-  | [] => 0
-  | G :: Γ => T.tests G + seqTests Γ
+/-- The tests of a sequent, the par of its formulas: the sums of a test of each formula
+(`seqTestsOf` of `Sequents.lean`, for the tests of the types of the formulas). -/
+def seqTests (Γ : List (Formula Sym)) : Set Ser :=
+  seqTestsOf T.tests Γ
 
 /-- The points of a sequent: the polar of its tests, on its leaves. -/
 def seqPoints (Γ : List (Formula Sym)) : Set Ser :=
@@ -200,35 +201,21 @@ def seqPoints (Γ : List (Formula Sym)) : Set Ser :=
 @[simp] theorem seqTests_cons (G : Formula Sym) (Γ : List (Formula Sym)) :
     T.seqTests (G :: Γ) = T.tests G + T.seqTests Γ := rfl
 
-theorem seqTests_append :
-    ∀ (Γ Δ : List (Formula Sym)), T.seqTests (Γ ++ Δ) = T.seqTests Γ + T.seqTests Δ
-  | [], Δ => by simp
-  | G :: Γ, Δ => by simp [seqTests_append Γ Δ, add_assoc]
+theorem seqTests_append (Γ Δ : List (Formula Sym)) :
+    T.seqTests (Γ ++ Δ) = T.seqTests Γ + T.seqTests Δ :=
+  seqTestsOf_append T.tests Γ Δ
 
 theorem seqTests_perm {Γ Δ : List (Formula Sym)} (h : Γ.Perm Δ) :
-    T.seqTests Γ = T.seqTests Δ := by
-  induction h with
-  | nil => rfl
-  | cons G _ ih => simp [ih]
-  | swap G H Γ => simp [add_left_comm]
-  | trans _ _ ih ih' => exact ih.trans ih'
+    T.seqTests Γ = T.seqTests Δ :=
+  seqTestsOf_perm T.tests h
 
 theorem seqPoints_perm {Γ Δ : List (Formula Sym)} (h : Γ.Perm Δ) :
     T.seqPoints Γ = T.seqPoints Δ := by
   rw [seqPoints, seqPoints, Sequent.leaves_perm h, T.seqTests_perm h]
 
-theorem liesOn_of_mem_seqTests :
-    ∀ {Γ : List (Formula Sym)} {x : Ser},
-    x ∈ T.seqTests Γ → LiesOn x (flipSigns s) ↑(Sequent.leaves Γ)
-  | [], x, hx => by
-    rw [seqTests_nil, Set.mem_zero] at hx
-    rw [hx]
-    exact liesOn_zero _ _
-  | G :: Γ, _, hx => by
-    obtain ⟨a, ha, b, hb, rfl⟩ := hx
-    rw [Sequent.leaves_cons, Finset.coe_union]
-    exact ((T.liesOn_of_mem_tests ha).mono Set.subset_union_left).add
-      ((liesOn_of_mem_seqTests hb).mono Set.subset_union_right)
+theorem liesOn_of_mem_seqTests {Γ : List (Formula Sym)} {x : Ser} (hx : x ∈ T.seqTests Γ) :
+    LiesOn x (flipSigns s) ↑(Sequent.leaves Γ) :=
+  liesOn_of_mem_seqTestsOf (fun _ _ h => T.liesOn_of_mem_tests h) hx
 
 /-- The points of a sequent of one formula are those of the formula. -/
 theorem seqPoints_singleton (F : Formula Sym) : T.seqPoints [F] = T.points F := by
