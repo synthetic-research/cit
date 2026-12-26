@@ -4311,7 +4311,7 @@
    "section": "5.1",
    "section_title": "Polynomials over groupoids",
    "status_class": "Lean",
-   "status": "Lean Contraction.GroupoidPolynomial.subst, Contraction.GroupoidPolynomial.substExt, Contraction.GroupoidPolynomial.substExtInv, Contraction.GroupoidPolynomial.substExt_comp_substExtInv, Contraction.GroupoidPolynomial.substExtInv_comp_substExt, Contraction.GroupoidPolynomial.substExt_comp_proj and Contraction.GroupoidPolynomial.mapFunctor_comp_substExt; with weights Contraction.GroupoidPolynomial.substMapOver, Contraction.GroupoidPolynomial.substMapOver_keeps and Contraction.GroupoidPolynomial.map_comp_substMapOver, at main 71ab6a1c. There polynomials and maps over I are read as in Lemma 5.5; the shapes (b', b, ψ) of F' ∘ F are the objects of Ext_{F'}(Sh), with Sh over J by polout; the isomorphism of groupoids is a functor whose composites with its inverse are the identity functors; and lying over J' with the identity natural isomorphism, and commuting with the extensions of maps, are equalities of functors, every natural isomorphism over J' involved being the identity, and with weights equalities of maps over J'",
+   "status": "Lean Contraction.GroupoidPolynomial.subst, Contraction.GroupoidPolynomial.substExt, Contraction.GroupoidPolynomial.substExtInv, Contraction.GroupoidPolynomial.substExt_comp_substExtInv, Contraction.GroupoidPolynomial.substExtInv_comp_substExt, Contraction.GroupoidPolynomial.substExt_comp_proj and Contraction.GroupoidPolynomial.mapFunctor_comp_substExt; with weights Contraction.GroupoidPolynomial.substMapOver, Contraction.GroupoidPolynomial.substMapOver_keeps and Contraction.GroupoidPolynomial.map_comp_substMapOver, at main 3d7ade71. There polynomials and maps over I are read as in Lemma 5.5; the shapes (b', b, ψ) of F' ∘ F are the objects of Ext_{F'}(Sh), with Sh over J by polout; the isomorphism of groupoids is a functor whose composites with its inverse are the identity functors; and lying over J' with the identity natural isomorphism, and commuting with the extensions of maps, are equalities of functors, every natural isomorphism over J' involved being the identity, and with weights equalities of maps over J'",
    "lean": [
     {
      "name": "Contraction.GroupoidPolynomial.subst",
@@ -4421,52 +4421,52 @@
    "section": "5.1",
    "section_title": "Polynomials over groupoids",
    "status_class": "Lean",
-   "status": "Lean Contraction.GroupoidPolynomial.CartesianMorphism, Contraction.GroupoidPolynomial.CartesianMorphism.ofFunctor, Contraction.GroupoidPolynomial.CartesianMorphism.induced, Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso, Contraction.GroupoidPolynomial.CartesianMorphism.mapFunctor_comp_induced and Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso_app_mapFunctor; with weights Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap and Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap, at main 71ab6a1c. There polynomials and maps over I are read as in Lemma 5.5; α̂ is given by its maps of fibres Lf'_b → Lf_{α b}, natural in b and each a bijection, so that polsh ∘ α̂ = α ∘ polsh' holds by definition, and every functor α̂ with that equation is the functor of its maps of fibres (Contraction.GroupoidPolynomial.leafMap_fibreMap); polin ∘ α̂ = polin' is an equality of functors, as stated; the frame of α_X(b', x) at u is ω_{α̂⁻¹ u} after the identity polin(u) = polin'(α̂⁻¹ u) that this equality gives; and the equation is an equality of functors whose natural isomorphisms over J are both a^out at each object, and with weights an equality of maps over J",
+   "status": "Lean Contraction.GroupoidPolynomial.CartesianMorphism, Contraction.GroupoidPolynomial.CartesianMorphism.ofFunctor, Contraction.GroupoidPolynomial.CartesianMorphism.induced, Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso, Contraction.GroupoidPolynomial.CartesianMorphism.mapFunctor_comp_induced and Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso_app_mapFunctor; with weights Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap and Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap, at main 3d7ade71. There polynomials and maps over I are read as in Lemma 5.5; α̂ is given by its maps of fibres Lf'_b → Lf_{α b}, natural in b and each a bijection, so that polsh ∘ α̂ = α ∘ polsh' holds by definition, and every functor α̂ with that equation is the functor of its maps of fibres (Contraction.GroupoidPolynomial.leafMap_fibreMap); polin ∘ α̂ = polin' is an equality of functors, as stated; the frame of α_X(b', x) at u is ω_{α̂⁻¹ u} after the identity polin(u) = polin'(α̂⁻¹ u) that this equality gives; and the equation is an equality of functors whose natural isomorphisms over J are both a^out at each object, and with weights an equality of maps over J",
    "lean": [
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 141
+     "line": 203
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.ofFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 167
+     "line": 229
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.induced",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 247
+     "line": 343
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 262
+     "line": 358
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.mapFunctor_comp_induced",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 270
+     "line": 366
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso_app_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 285
+     "line": 381
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 297
+     "line": 393
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 314
+     "line": 410
     },
     {
      "name": "Contraction.GroupoidPolynomial.leafMap_fibreMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 116
+     "line": 130
     }
    ],
    "proofs": [
