@@ -1470,8 +1470,9 @@ linear logic.
 % uniform point of |- alpha*, alpha,
 % Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; the rest, the
 % converse inclusions of (2) and (3), by hand, proof in the paper; of that
-% proof, Lemma BT and step (S1) of the converse of (3) at =[ ] also in Lean,
-% at 508cdf58, in one set of symbols: Lemma BT for every family of block tests,
+% proof, Lemma BT and steps (S1) and (S2) of the converse of (3) at =[ ] also
+% in Lean, in one set of symbols; at 508cdf58: Lemma BT for every family of
+% block tests,
 % at every focus, (B1) and (B2) by one induction,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.meet_sum, the leaf
@@ -1487,7 +1488,28 @@ linear logic.
 % Contraction.AtOne.CfgMixNets.exists_deleteOn_eq_prod_pow, it has no plain
 % term, Contraction.AtOne.CfgMixNets.deleteOn_univ_eq_one, and each leaf has
 % literals in some configuration,
-% Contraction.AtOne.CfgMixNets.exists_mem_heads
+% Contraction.AtOne.CfgMixNets.exists_mem_heads; at 2330a671, (S2), for the
+% uniform points, at every focus that accepts [ ], with one atom read as a
+% ground type on a closed term c, the series w_t e^{[o^t(u)]} for u in U on
+% the side t and the free series on the other, Gr_+({c}) and Gr_-({c}) being
+% P_0 and P_1, Contraction.AtOne.CfgMixNets.groundType: testing the leaves
+% outside a block by ground and free literals, (B2) chooses one argument at
+% each leaf of the block, and a literal there shares its variable with one at
+% the ground leaves exactly when that argument is c,
+% Contraction.AtOne.CfgMixNets.exists_wired_iff; so a literal at a block that
+% shares its variable with one at a leaf outside it is of the same atom with
+% the other sign, (b) and (b'),
+% Contraction.AtOne.CfgMixNets.atom_eq_and_sign_eq_of_wired, two literals of
+% one sign share no variable,
+% Contraction.AtOne.CfgMixNets.NormalFamily.eq_of_sign_eq, each literal at a
+% block shares its variable with one of its atom and the other sign outside
+% it, (a) and (a'),
+% Contraction.AtOne.CfgMixNets.NormalFamily.exists_partner, and each
+% variable occurs in exactly two literals,
+% Contraction.AtOne.CfgMixNets.NormalFamily.eq_or_eq_of_x_eq; the ground
+% tests are computed for distinct variables at the tested leaves only, so
+% (b) and (b') come first, from one tested leaf, with Gr_t({c, y}), and (a)
+% and (a') after; that K is a product of wires is left to (S3)
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
