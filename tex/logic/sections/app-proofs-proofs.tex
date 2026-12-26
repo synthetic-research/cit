@@ -8513,8 +8513,8 @@ $S_p$ with $p \ge 2$, a partition of the rest into $r$ blocks, which go to
 $r$ of the $n - 1$ other literals in $(n - 1)_r := (n - 1)(n - 2) \cdots
 (n - r)$ ways. With $D := W(\emptyset; c_0)$,
 \begin{leftdisplay}
-&T(n) = \textstyle\sum_{r = 0}^k \gamma_r \, (n - 1)_r \, D^{n - 1 -
-  r},\\
+&T(n) = \textstyle\sum_{r = 0}^{\min(k, n - 1)} \gamma_r \, (n - 1)_r \,
+  D^{n - 1 - r},\\
 &\gamma_r := \textstyle\sum_{S} W(S; d_{m'}) \sum_{\beta_1, \dots,
   \beta_r} \prod_{q = 1}^r W(\beta_q; c_0),
 \end{leftdisplay}

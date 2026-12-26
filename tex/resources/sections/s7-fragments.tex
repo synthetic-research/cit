@@ -365,7 +365,9 @@ $\zeta\omega'$, with $\zeta$ of length $\ell' - \ell \ge 1$, and never pops
 $\omega'$; so the same transitions also form a run from the stack
 $\frempty$ to the stack $\zeta$. By (2) a matching $\Gamma$ whose graph is
 a cycle realises it, with one instance $\gamma$ for its first and last
-visits. If $\Gamma$ had a ground unifier, its first situation would denote
+visits. If $\Gamma$ were solvable, it would have a ground unifier $\theta$,
+sending to $\nil$ the variables a unifier leaves; its first situation
+would then denote
 $t_r^\gamma[\theta]|_\omega$, which exists, and by (1) its last one would
 denote the same term, as $t_r^\gamma[\theta]|_{\omega\zeta}$: a term equal
 to one of its proper subterms, which is impossible.
@@ -847,11 +849,12 @@ rounds, for each given $k$.
 % Contraction.Matchings.linearArguments_satisfiesH_iff at main 4f4186ee,
 % and a decision, from the clauses and a list of the indices of P, of
 % whether P lies in row 2, or in row 4, and, if it does, whether it
-% satisfies (H), Contraction.Matchings.unarySymbolsDecisionOn_eq_some_iff,
+% satisfies (H), by the check of H_{2|P|} of Proposition 7.5(2),
+% Contraction.Matchings.unarySymbolsDecisionOn_eq_some_iff,
 % Contraction.Matchings.unarySymbolsDecisionOn_eq_none_iff,
 % Contraction.Matchings.linearArgumentsDecisionOn_eq_some_iff and
-% Contraction.Matchings.linearArgumentsDecisionOn_eq_none_iff at main 0a4c6cb6;
-% in row 3, (H) exactly when H_d for d = 2h,
+% Contraction.Matchings.linearArgumentsDecisionOn_eq_none_iff at main
+% 0a4c6cb6; in row 3, (H) exactly when H_d for d = 2h,
 % Contraction.Matchings.FlatPartners.satisfiesH_iff_hgt at main dc027dca,
 % and a decision, from the clauses and a list of the indices of P, of
 % whether P lies in row 3 and, if it does, whether it satisfies (H), by
@@ -876,6 +879,17 @@ rounds, for each given $k$.
 % Contraction.Matchings.disjointCyclesDecisionOn_eq_none_iff,
 % Contraction.Matchings.cycleHeightOf_eq and
 % Contraction.Matchings.disjointCyclesBoundOf_eq at main 39626963; in
+% row 11, (H) exactly when H_{4|P|-1},
+% Contraction.Matchings.oneSidedSharing_satisfiesH_iff at main c70eb19e, and,
+% for P in row 11 and a list of its indices, a decision of whether P
+% satisfies (H),
+% Contraction.Matchings.oneSidedSharing_summaryCheck_iff at main c70eb19e,
+% and a decision, from the clauses and a list of the indices of P, of
+% whether P lies in row 11, by a search of the markings of its positions
+% on R, and, if it does, whether it satisfies (H),
+% Contraction.Matchings.oneSidedSharingDecisionOn_eq_some_iff and
+% Contraction.Matchings.oneSidedSharingDecisionOn_eq_none_iff at main
+% 47980889; in
 % row 13, (H) exactly when H_h, through row 15, in which row 13 lies,
 % Contraction.Matchings.ShallowProgramme.satisfiesH_iff_hgt and
 % Contraction.Matchings.OneSymbol.shiftGradedOn_of_shallowArguments at
@@ -970,7 +984,8 @@ other direction. Row 13 rests on a direct look at the equations: in a flow
 that closes, no variable of one side sits strictly inside itself on the
 other side (Lemma~\ref{frag:lem-no-nesting}), and so, under (H), the
 principal unifiers of paths and cycles keep every argument a variable, a
-ground subterm of an argument of $P$, or a pair of two such terms.
+ground subterm of an argument of $P$, or a pair of two terms that are
+variables or ground proper subterms of arguments of $P$.
 Row 14 rests on depths: unification relates only nodes of one depth, so
 each edge of a cell graph goes one level deeper, and a matching is solvable
 exactly when it has no clash, within height $h$. Row 15 rests on levels,

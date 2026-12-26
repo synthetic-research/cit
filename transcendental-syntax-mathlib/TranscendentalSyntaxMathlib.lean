@@ -28,7 +28,8 @@ import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.FiniteChargeProbe
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.FullAbstraction
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.Harmonic
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.Response
-import TranscendentalSyntaxMathlib.Algebra.PolynomialExtensions
+import TranscendentalSyntaxMathlib.Algebra.PolynomialMorphisms
+import TranscendentalSyntaxMathlib.Algebra.PolynomialSubstitution
 import TranscendentalSyntaxMathlib.Algebra.Selections
 import TranscendentalSyntaxMathlib.Analysis.AlgebraicPoints
 import TranscendentalSyntaxMathlib.Analysis.BanachGeneralSolution
@@ -156,6 +157,7 @@ import TranscendentalSyntaxMathlib.UniformPoints.Readings
 import TranscendentalSyntaxMathlib.UniformPoints.Sequents
 import TranscendentalSyntaxMathlib.UniformPoints.Shifts
 import TranscendentalSyntaxMathlib.UniformPoints.Slack
+import TranscendentalSyntaxMathlib.UniformPoints.SlackBlockTests
 import TranscendentalSyntaxMathlib.UniformPoints.SlackSoundness
 import TranscendentalSyntaxMathlib.UniformPoints.Soundness
 import TranscendentalSyntaxMathlib.UniformPoints.Traps
@@ -241,15 +243,20 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.GroundTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Injectivity
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralFree
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.FreeLiteralTypes
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.GroundLiteralTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensorProbes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensors
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ProductModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackInterpretations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.StarAutonomy
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.WireLinkings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ZeroFocus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.RealElements
@@ -364,6 +371,8 @@ import TranscendentalSyntaxMathlib.Width.LinearArguments
 import TranscendentalSyntaxMathlib.Width.LinearArgumentsDecision
 import TranscendentalSyntaxMathlib.Width.MatchingComponents
 import TranscendentalSyntaxMathlib.Width.Matchings
+import TranscendentalSyntaxMathlib.Width.OneSidedSharing
+import TranscendentalSyntaxMathlib.Width.OneSidedSharingDecision
 import TranscendentalSyntaxMathlib.Width.OneSymbolData
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PathReversal
