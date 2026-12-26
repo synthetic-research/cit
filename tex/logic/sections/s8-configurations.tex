@@ -801,28 +801,55 @@ Table~\ref{copying:table-foci} under multiplication.}
   \to B$.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: in one set of symbols for slack types on interfaces,
-% at 16e0b024: of (1), that the type of a unit-free multiplicative formula
-% with distinct leaves, and of a sequent, is a slack type, over every model of
-% the rules (Contraction.UniformPoints.OneSetExecution):
+% status: partly Lean: for slack types on interfaces; at 16e0b024, in one set of
+% symbols: of (1), that the type of a unit-free multiplicative formula with
+% distinct leaves, and of a sequent, is a slack type, over every model of the
+% rules (Contraction.UniformPoints.OneSetExecution):
 % Contraction.UniformPoints.SlackInterpretation.meet and
-% Contraction.UniformPoints.SlackInterpretation.meet_seqTests; (3): at the
-% focus =lambda[ ], 0 < lambda < infinity, lambda^{-1}[ ] is a scalar whose
-% product with every accepted scalar is [ ], a map from the unit of the par to
-% that of the tensor, Contraction.UniformPoints.IsMixScalar, and the only one,
+% Contraction.UniformPoints.SlackInterpretation.meet_seqTests; (3): at the focus
+% =lambda[ ], 0 < lambda < infinity, lambda^{-1}[ ] is a scalar whose product
+% with every accepted scalar is [ ], a map from the unit of the par to that of
+% the tensor, Contraction.UniformPoints.IsMixScalar, and the only one,
 % Contraction.AtOne.CfgSeries.isMixScalar_inv_smul_one and
-% Contraction.AtOne.CfgSeries.eq_inv_smul_one_of_isMixScalar; the product
-% with such a scalar carries the points of the tensor of two slack types on
-% disjoint interfaces to points of their par,
+% Contraction.AtOne.CfgSeries.eq_inv_smul_one_of_isMixScalar; the product with
+% such a scalar carries the points of the tensor of two slack types on disjoint
+% interfaces to points of their par,
 % Contraction.UniformPoints.add_mem_mapsOn_of_isMixScalar, and the tests of
 % their par to tests of their tensor,
-% Contraction.UniformPoints.add_mem_mapsOn_tests_of_isMixScalar, at 0a46dfd6,
-% so for the types of formulas it is a map from the tensor to the par,
-% Contraction.UniformPoints.SlackInterpretation.add_mem_points_par_of_tensor
-% and Contraction.UniformPoints.SlackInterpretation.add_mem_tests_tensor_of_par;
-% the rest of (1), (2) and (4), and (3) on the objects of Kar(Cfg) that are
-% not interfaces and on interfaces with a common symbol, whose tensor the
-% paper takes on relabelled copies, by hand, proof in the paper
+% Contraction.UniformPoints.add_mem_mapsOn_tests_of_isMixScalar, at 0a46dfd6, so
+% for the types of formulas it is a map from the tensor to the par,
+% Contraction.UniformPoints.SlackInterpretation.add_mem_points_par_of_tensor and
+% Contraction.UniformPoints.SlackInterpretation.add_mem_tests_tensor_of_par; at
+% e6aa2de4: (1) on interfaces, at every focus: the slack types over the paper's
+% own Cfg on its interfaces form a star-autonomous category in Barr's
+% formulation, Contraction.AtOne.InterfaceCfg.slackStarAutonomous, with the
+% slack tensor and unit, the unit of the slack par as the dualising object, the
+% internal hom from A to it as Barr's dual of A, whose points and tests are, up
+% to currying, the tests and the points of A, and the forgetful functor strict
+% monoidal and braided, Contraction.Logic.SlackType.starAutonomy, and faithful,
+% Contraction.Logic.SlackType.hom_ext; (2), and the first sentence of (4) on
+% interfaces, over every monoidal category with a focus on its scalars, Cfg
+% among them, Contraction.Logic.SlackType.isMap_tensorUnit_slackParUnit_iff,
+% Contraction.Logic.SlackType.isMap_tensorUnit_iff and
+% Contraction.Logic.SlackType.isMap_slackParUnit_iff; by hand, proof in the
+% paper: (1) and the first sentence of (4) on the objects of Kar(Cfg) that are
+% not interfaces; on interfaces, the dual A* = (R*, X, U) on R* with A** = A,
+% the paper's formulation, where Lean has the internal hom from A to the unit of
+% the slack par, on R* tensor I, and no isomorphism of slack types between the
+% two; the par as (A* tensor B*)* and its unit as (1s)*, which Lean defines
+% without duals; the sums of points as the products u . v, where Lean composes
+% u tensor v with the unitor I -> I tensor I; the second sentence of (4); and
+% (3) on those objects and on interfaces with a common symbol, whose tensor the
+% paper takes on relabelled copies; also Lean, for Cfg on finite types of signed
+% ports, at e6aa2de4: its slack types form a star-autonomous category in the
+% same way, Contraction.AtOne.CalculusCfg.slackStarAutonomous, and for a formula
+% with distinct leaves, its slack type in one set of symbols above, in the model
+% of the series under the product, read in Sym along the placement of its
+% leaves, is a slack type over that Cfg, at the focus that the same predicate
+% gives on its scalars, the type of a tensor the tensor of that category and
+% that of a par the slack par, Contraction.AtOne.CalculusCfg.formulaType,
+% Contraction.AtOne.CalculusCfg.formulaType_tensor and
+% Contraction.AtOne.CalculusCfg.mem_formulaType_iff
 
 \Slack\ types at a focus $\foc$ are the objects of Schalk and Steele's
 glueing of $\Kar(\Cfg)$ focused on the scalars that $\foc$ accepts, an
@@ -888,7 +915,43 @@ Fix a focus $\foc$, and \intv\ types $A = \ival{U}{U'}$ on $\Psi$ and $B
   W'$, $U \cdot V' \cdot W$ and $U' \cdot V \cdot W$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: at e6aa2de4, (6) on the paper's own interfaces but its
+% last sentence, at every focus: the interval types over the paper's Cfg on its
+% interfaces, and the tight types, form star-autonomous categories in Barr's
+% formulation, Contraction.AtOne.InterfaceCfg.intervalStarAutonomous and
+% Contraction.AtOne.InterfaceCfg.tightStarAutonomous, with the tensor
+% clp(A tensor_s B) and the unit of Definition cfg:def-closure-types, whose
+% tests are the accepted scalars and whose points their polar, the tight types a
+% full subcategory whose inclusion keeps the tensor, the unit, the braiding and
+% the internal hom, the forgetful functors strict monoidal and braided, and the
+% internal hom from A to the dualising object as Barr's dual of A, whose points
+% and tests are, up to currying, the tests and the points of A,
+% Contraction.Logic.SlackType.intervalStarAutonomy at
+% Contraction.AtOne.InterfaceCfg.isDualising_unit, with its dualising objects in
+% Contraction.AtOne.InterfaceCfg.starAutonomy; at main 67ceca11, (1) to (3) on
+% interfaces but the last clause of (3), over every monoidal category with a
+% focus on its scalars, Cfg among them, with U . V the sums of points and
+% Stab(q) the absorbed scalars, the scalars c with q(s . c) for every accepted
+% s, as the scalars of Cfg compose by the product,
+% Contraction.AtOne.InterfaceCfg.scalarEquiv_comp: (1), transfer,
+% Contraction.Logic.SlackType.isMap_ival_iff, and cl(cl U . cl V) = cl(U . V),
+% Contraction.Logic.Focus.closure_pointSums_closure_left and
+% Contraction.Logic.Focus.closure_pointSums_closure_right; (2), with
+% cl(cl(U . V') or cl(U' . V)) for cl(U . V' or U' . V),
+% Contraction.Logic.SlackType.intervalTensor_eq_ival,
+% Contraction.Logic.SlackType.tensorTests_eq and
+% Contraction.Logic.SlackType.IsMap.intervalTensor; (3),
+% Contraction.Logic.Focus.polar_accepted,
+% Contraction.Logic.Focus.testPolar_absorbed,
+% Contraction.Logic.SlackType.intervalUnit_eq_ival_absorbed and
+% Contraction.Logic.SlackType.isTight_intervalUnit; by hand, proof in the paper:
+% on interfaces, the dual A* = <pol U', pol U> on Psi*, A** = A, a map acting on
+% duals as the same series, and the forgetful functors keeping duals, where Lean
+% has the internal hom clt(A -o bot) on Psi* tensor I; the sums of points as the
+% products u . v, where Lean composes u tensor v with the unitor
+% I -> I tensor I; the last sentence of (6); the last clause of (3), (4) and
+% (5), which Lean does not state; and the objects of Kar(Cfg) that are not
+% interfaces
 
 So the maps $\unitp \to C$ are the guaranteed points of $C$, the points of
 $A^* \tm B$ are the maps $A \to B$, and $\unitm = \ival{\foc}{\foc}$. By
