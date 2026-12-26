@@ -594,7 +594,7 @@ exponential carries $({!R}, \weak, \dup)$, with ${!R} = (\{\sy b\},
 \emph{Step 10: the comonoid on $(R, \varphi)$.} By~(2), $\theta \circ
 \theta = \theta$ and $\symm(R) \circ \theta = \theta = \theta \circ
 \symm(R)$ in $\Cfg$. (F6) If each clause of $f \colon P \to S$ and of $g
-\colon S \to Q$ has exactly one literal on $S$, then $e^g \circ e^f =
+\colon S \to Q$ has exactly one literal on $S$, then, in $\Cfg$, $e^g \circ e^f =
 e^{g \circ f}$: as the literals on $S$ of $f$ and of $g$ have opposite
 signs, a complete matching on $S$ of a product of $a$ configurations of
 $f$ and $b$ of $g$ exists only for $a = b$, and is then a union of
@@ -611,7 +611,9 @@ $\adec(R) \circ e^{\theta} = \adec(R) \circ \chi_1 \circ e^{\theta} =
 \adec(R) \circ \theta = \varphi \circ \adec(R)$. By Steps~5 and~8, $e^{\theta}$
 is the idempotent $q$ of Step~8 for $X = (R, \varphi)$, $s = r = \varphi$,
 $D = D_R$ and $d = \adec(R)$, and it splits as itself. The counit is
-$\emptyconf \circ e^{\theta} = \emptyconf$. The comultiplication is
+$\emptyconf \circ e^{\theta} = \emptyconf$. The comultiplication
+$(e^{\theta} \otimes e^{\theta}) \circ e^{\dup} \circ e^{\theta}$ of
+Step~8 is, as $e^{\theta}$ is an idempotent morphism of comonoids,
 $e^{\dup} \circ e^{\theta} = e^{\theta' + \theta''} = e^{\theta'} \cdot
 e^{\theta''}$, by (F6), as each clause of $\dup = \symm(R)' +
 \symm(R)''$ has one literal on its source $\{\sy b\}$, and $\dup \circ
@@ -1147,7 +1149,8 @@ $x_n$ lies in $\pol(\foc) = S$, and $L_{\unitp} \le S^{\mathbb{N}}$; with
 (1) and (3), $\cl(S^!) \le P_{\unitp} \le L_{\unitp} \le S^{\mathbb{N}}$.
 Where $S = \eqto{\emptyconf}$, as at $\widetilde{\Fe}$,
 $\widetilde{\foc_+}$, $\widetilde{\Fpow}$ and $\widetilde{\Frec}$
-(Table~\ref{cfg:tab-stab}), and at every $\eqto{\lambda\emptyconf}$, where
+(Table~\ref{cfg:tab-stab}), and at every $\eqto{\lambda\emptyconf}$ with
+$0 < \lambda < \infty$, where
 $c \cdot \lambda\emptyconf = \lambda\emptyconf$ forces $c = \emptyconf$,
 $S^{\mathbb{N}}$
 has the single point $\emptyconf^! = (\emptyconf)_k$. At
