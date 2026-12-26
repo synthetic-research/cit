@@ -16,17 +16,17 @@ infinite ones included.
 * **Lone literals** (`CfgLiterals.literalConfiguration`, `CfgLiterals.ofFamily_lones`): the
   configuration `[a^t(y)]`, and its `n`-th power, `n` lone literals with distinct variables.
 * **Deleting literals** (`Configuration.deleteOn`): the configuration of the items that are no
-  literal on `A`, a filter of items (`Configuration.filterItems`). It keeps products and `[ ]`
-  (`Configuration.deleteOn_mul`, `Configuration.deleteOn_one`), composes
-  (`Configuration.deleteOn_deleteOn`), and removes exactly the heads on `A`
+  literal on `A`, a filter of items (`Configuration.filterItems`). It keeps products, `[ ]`,
+  finite products and powers (`Configuration.deleteOn_mul`, `Configuration.deleteOn_one`,
+  `Configuration.deleteOnHom`, `Configuration.deleteOn_prod`, `Configuration.deleteOn_pow`),
+  composes (`Configuration.deleteOn_deleteOn`), and removes exactly the heads on `A`
   (`Configuration.mem_heads_deleteOn`).
 * **One symbol** (`CfgSeries.expect_ofFamily_mul_exp_literal`,
-  `CfgSeries.expect_single_mul_exp_literal`, `CfgSeries.expect_mul_exp_literal`): a lone literal
-  is a gadget without second item, so the count of `Cfg/Wires.lean` applies
-  (`CfgWires.expectCount_family_of_forall`): the complete matchings with `n` lone literals are the
-  bijections from the `k` literals on `a`, each solvable and each with the contraction `K`
-  without these literals; the term with `k` lone literals is `k!/k!` times it
-  (`CfgSeries.expect_single_mul_exp_of_expectCount`).
+  `CfgSeries.expect_single_mul_exp_literal`, `CfgSeries.expect_mul_exp_literal`): by the count
+  of `Cfg/Wires.lean` for lone literals (`CfgWires.expectCount_family_of_forall`), the complete
+  matchings with `n` lone literals are the bijections from the `k` literals on `a`, each solvable
+  and each with the contraction `K` without these literals; the term with `k` lone literals is
+  `k!/k!` times it (`CfgSeries.expect_single_mul_exp_of_expectCount`).
 * **Several symbols** (`CfgSeries.expect_single_mul_prod_exp_literal`,
   `CfgSeries.expect_mul_prod_exp_literal`): by (E1) and (E2), one symbol at a time, and for a
   series term by term: executing `A` beside the product of the exponentials of the lone literals
@@ -59,7 +59,7 @@ Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.
 `CfgSeries.SupportedOn.prod`, `CfgSeries.SupportedOn.exp`, `CfgSeries.supportedOn_single` (from
 `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect_expect`, `CfgSeries.expect_empty`,
 `CfgSeries.expect_tsum`, `CfgSeries.expect_smul`, `CfgSeries.expect_mul_of_supportedOn` (from
-`Lists/AtOne/Cfg/Expectation.lean`); `expScalar`, `CfgSeries.exp_single_one` (from
+`Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries.expScalar`, `CfgSeries.exp_single_one` (from
 `Lists/AtOne/Cfg/Injectivity.lean`).
 -/
 
@@ -176,6 +176,22 @@ theorem deleteOn_deleteOn (A B : Set S) (E : Configuration S) :
   unfold deleteOn
   rw [filterItems_filterItems]
   exact filterItems_congr _ _ (fun x => by rw [isLiteralOn_union, not_or]) E
+
+/-- **Deleting as a map of monoids**: deleting the literals on `A` keeps products and `[ ]`. -/
+noncomputable def deleteOnHom (A : Set S) : Configuration S →* Configuration S where
+  toFun := deleteOn A
+  map_one' := deleteOn_one A
+  map_mul' := deleteOn_mul A
+
+/-- Deleting keeps finite products. -/
+theorem deleteOn_prod {ι : Type*} (A : Set S) (B : Finset ι) (K : ι → Configuration S) :
+    (∏ i ∈ B, K i).deleteOn A = ∏ i ∈ B, (K i).deleteOn A :=
+  map_prod (deleteOnHom A) K B
+
+/-- Deleting keeps powers. -/
+theorem deleteOn_pow (A : Set S) (K : Configuration S) (n : ℕ) :
+    (K ^ n).deleteOn A = K.deleteOn A ^ n :=
+  map_pow (deleteOnHom A) K n
 
 /-- **The heads of a configuration without its literals on `A`** are its heads outside `A`. -/
 theorem mem_heads_deleteOn {A : Set S} {E : Configuration S} {q : Sign × S} :
@@ -427,17 +443,6 @@ theorem le_prod_apply_prod {ι : Type*} (B : Finset ι) (f : ι → CfgSeries S)
   | insert i B hi ih =>
     rw [Finset.prod_insert hi, Finset.prod_insert hi, Finset.prod_insert hi]
     exact (mul_le_mul' le_rfl ih).trans (le_mul_apply _ _ _ _)
-
-/-- A finite product of multiples of series is the product of the numbers times the product of
-the series. -/
-theorem prod_smul {ι : Type*} (B : Finset ι) (c : ι → ℝ≥0∞) (f : ι → CfgSeries S) :
-    ∏ i ∈ B, c i • f i = (∏ i ∈ B, c i) • ∏ i ∈ B, f i := by
-  classical
-  induction B using Finset.induction_on with
-  | empty => rw [Finset.prod_empty, Finset.prod_empty, Finset.prod_empty, one_smul]
-  | insert i B hi ih =>
-    rw [Finset.prod_insert hi, Finset.prod_insert hi, Finset.prod_insert hi, ih,
-      smul_mul_smul_comm]
 
 end CfgSeries
 

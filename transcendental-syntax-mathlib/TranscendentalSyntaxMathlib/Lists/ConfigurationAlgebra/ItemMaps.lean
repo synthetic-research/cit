@@ -179,7 +179,8 @@ theorem filterItems_one (hp : ∀ (f : ℕ → ℕ) (x : Item S), p (x.rename f)
 /-- **The filter keeps products**, since the items of lists without common variables have
 none. -/
 theorem filterItems_mul (hp : ∀ (f : ℕ → ℕ) (x : Item S), p (x.rename f) ↔ p x)
-    (C D : Configuration S) : (C * D).filterItems p hp = C.filterItems p hp * D.filterItems p hp := by
+    (C D : Configuration S) :
+    (C * D).filterItems p hp = C.filterItems p hp * D.filterItems p hp := by
   induction C using Configuration.ind with | h L => ?_
   induction D using Configuration.ind with | h L' => ?_
   obtain ⟨L'', hL'', hap⟩ := exists_apart L' L
