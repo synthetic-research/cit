@@ -593,18 +593,30 @@ exponential carries $({!R}, \weak, \dup)$, with ${!R} = (\{\sy b\},
 
 \emph{Step 10: the comonoid on $(R, \varphi)$.} By~(2), $\theta \circ
 \theta = \theta$ and $\symm(R) \circ \theta = \theta = \theta \circ
-\symm(R)$. Each clause of $\theta$ has one literal on each side, so
+\symm(R)$ in $\Cfg$. (F6) If each clause of $f \colon P \to S$ and of $g
+\colon S \to Q$ has exactly one literal on $S$, then $e^g \circ e^f =
+e^{g \circ f}$: as the literals on $S$ of $f$ and of $g$ have opposite
+signs, a complete matching on $S$ of a product of $a$ configurations of
+$f$ and $b$ of $g$ exists only for $a = b$, and is then a union of
+matchings of one configuration of each, along a permutation of $\{1,
+\dots, a\}$; so, by Fact ``What contraction does''(4) of \compII,
+$\E_S[f^a \cdot g^b]$ is $a! \, (g \circ f)^a$ for $a = b$ and $\zs$
+otherwise, and $\E_S[e^f \cdot e^g] = \sum_a (g \circ f)^a / a!$. Each
+clause of $\theta$, and of $\symm(R)$, has one literal on each side, so
 $e^{\theta}$ is a morphism of comonoids of $(\{\sy b\}, \emptyconf,
 e^{\Delta_{\{\sy b\}}})$ (Step~6) with $e^{\symm(R)} \circ e^{\theta} =
-e^{\theta} = e^{\theta} \circ e^{\symm(R)}$
-(Theorem~\ref{copying:thm-cfg}(3)); hence it is one of $D_R$. Also
+e^{\theta} = e^{\theta} \circ e^{\symm(R)}$, by (F6); hence it is one of
+$D_R$. Also
 $\adec(R) \circ e^{\theta} = \adec(R) \circ \chi_1 \circ e^{\theta} =
 \adec(R) \circ \theta = \varphi \circ \adec(R)$. By Steps~5 and~8, $e^{\theta}$
 is the idempotent $q$ of Step~8 for $X = (R, \varphi)$, $s = r = \varphi$,
 $D = D_R$ and $d = \adec(R)$, and it splits as itself. The counit is
 $\emptyconf \circ e^{\theta} = \emptyconf$. The comultiplication is
 $e^{\dup} \circ e^{\theta} = e^{\theta' + \theta''} = e^{\theta'} \cdot
-e^{\theta''}$, as $\dup \circ \theta = \theta' + \theta''$ in $\Kc$. The
+e^{\theta''}$, by (F6), as each clause of $\dup = \symm(R)' +
+\symm(R)''$ has one literal on its source $\{\sy b\}$, and $\dup \circ
+\theta = \symm(R)' \circ \theta + \symm(R)'' \circ \theta = \theta' +
+\theta''$ in $\Cfg$. The
 dereliction is $\varphi \circ \adec(R) \circ e^{\theta} = \varphi \circ
 \adec(R)$. This proves~(5). \qed
 
@@ -693,8 +705,9 @@ on comonoids come first.
   \Delta_{C'}))$, with $\sigma$ the symmetry, a commutative comonoid:
   coassociativity and commutativity follow from those of the factors and
   the coherence of the symmetry. The unit $I$, with the identities, is a
-  commutative comonoid; composites and tensors of morphisms of comonoids,
-  and the symmetry, are morphisms of comonoids.
+  commutative comonoid; composites and tensors of morphisms of comonoids
+  are morphisms of comonoids, and so, by coherence, are the associator,
+  the unitors and the symmetry.
 \item[(F2)] For a commutative comonoid $C$, $w_C \colon C \to I$ and
   $\Delta_C \colon C \to C \otimes C$ are morphisms of comonoids: for $w_C$
   this is the counit law, and for $\Delta_C$ coassociativity and
@@ -936,8 +949,16 @@ gives the last claim.
 
 (4) By (B3), $c \cdot \mathrm{id}$ sends $U$ into $U$ and $U'$ into $U'$.
 
-(5) $\zs$ is a zero morphism (Theorem~\ref{copying:thm-cfg}(2)), so $z
-\circ \zs = \zs$ for every test $z$.
+(5) $\zs$ is a zero morphism (Theorem~\ref{copying:thm-cfg}(2)), so every
+test meets the point $\zs$ in $\zs$, and the test $\zs$ meets every point
+in $\zs$. If $\foc$ accepts $\zs$, the point $\zs$ passes every test and
+the test $\zs$ every point; if not, no point passes the test $\zs$ and no
+test the point $\zs$. So $\false$ is closed on the points of an object,
+and on its tests, exactly when $\foc$ rejects $\zs$: the types
+$\mathrm{L}(\Psi) = (\Psi, \false, \true)$ and $\mathrm{G}(\Psi) = (\Psi,
+\true, \false)$ of Theorem~\ref{thm:adjoints} are \intv\ types exactly
+when $\foc$ rejects $\zs$, as over $\Prog$ exactly when it rejects
+$s_\infty$, and then they are \tgt.
 
 (6) Identities and composites of maps are maps, and by~(2) the tensor is
 a functor. By (B5), $(A \tp B) \tp C$ and $A \tp (B \tp C)$ are both
@@ -1125,8 +1146,10 @@ L_{\unitp}$, hence $\dup \circ x$, which it meets in $f \cdot x_n$. So
 $x_n$ lies in $\pol(\foc) = S$, and $L_{\unitp} \le S^{\mathbb{N}}$; with
 (1) and (3), $\cl(S^!) \le P_{\unitp} \le L_{\unitp} \le S^{\mathbb{N}}$.
 Where $S = \eqto{\emptyconf}$, as at $\widetilde{\Fe}$,
-$\widetilde{\foc_+}$, $\widetilde{\Fpow}$, $\widetilde{\Frec}$ and every
-$\eqto{\lambda\emptyconf}$ (Table~\ref{cfg:tab-stab}), $S^{\mathbb{N}}$
+$\widetilde{\foc_+}$, $\widetilde{\Fpow}$ and $\widetilde{\Frec}$
+(Table~\ref{cfg:tab-stab}), and at every $\eqto{\lambda\emptyconf}$, where
+$c \cdot \lambda\emptyconf = \lambda\emptyconf$ forces $c = \emptyconf$,
+$S^{\mathbb{N}}$
 has the single point $\emptyconf^! = (\emptyconf)_k$. At
 $\widetilde{\Fone}$, a test $y$ passes $S^!$ exactly when $\sum_k
 \aug(y_k) = e$, as $\aug(y \circ s^!) = \sum_k \aug(y_k) \aug(s)^k$; then
@@ -1136,7 +1159,9 @@ y_k = \lambda\emptyconf$ with $\lambda > 1$, so $y_k = \eta_k \emptyconf$
 with $\eta_k \ge 0$, and for $x$ in $S^{\mathbb{N}}$, $x_k = \xi_k
 \emptyconf$ with $\xi_k \ge 1$, $y \circ x = \sum_k \eta_k \xi_k
 \emptyconf$ is accepted. At the empty focus $S$ is $\true$ and so is
-$\cl(S^!)$. In each case $S^{\mathbb{N}} \le \cl(S^!)$.
+$\cl(S^!)$. In each case $S^{\mathbb{N}} \le \cl(S^!)$; as $\unitp$ is \tgt, every
+lift has $Q_{\unitp} \le M_{\unitp} = L_{\unitp}$ by~(3), so with~(1),
+$P_{\unitp} = Q_{\unitp} = \cl(S^!)$.
 
 At $\widetilde{\Ffin}$, $S$ is $\aug < \infty$; let $z$ pass
 $S^{\mathbb{N}} \cdot S^{\mathbb{N}}$ and $z_{kl} := z \circ (e_k \otimes
@@ -1344,8 +1369,13 @@ clause $\emptyconf$; $s = t = e^{a_{\emptyconf}}$ gives $\mu(\emptyconf)
 \in \{e^{-2}, e^{-1}\}$ and $s = t = e^{a_{[\nil]}}$ gives
 $\mu(\emptyconf) \in \{1, e\}$, a contradiction.
 
-Finally, with both rules, the induction needs both maps, which proves
-Theorem~\ref{cfg:thm-sound-closure}(4). \qed
+Finally, with both rules, the induction needs both maps, which proves the
+sufficiency in Theorem~\ref{cfg:thm-sound-closure}(4). For its necessity,
+the proof of the empty sequent by the nullary rule alone, and the proof of
+${\vdash} \alpha^*, \alpha, \beta^*, \beta$ by two axioms and one binary
+mix, are also proofs with both rules; so $\foc(m_0)$ is needed, by the
+paragraph \emph{Nullary mix}, and $\mu$ must be a map $\unitm \to \unitp$,
+by the paragraph \emph{Binary mix, necessity}. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{cfg:lem-unit-proofs}}\label{cfg:app-unit-proofs}
@@ -1586,7 +1616,9 @@ grade of $t \circ r^\sharp$ accepted, as $t \circ r^\sharp \circ \eta = t
 \circ (r \circ \eta)^!$. So the admissible morphisms and the tests agree
 with those of the count lift.
 
-(4) Proposition~\ref{cfg:prop-meets}(1). \qed
+(4) Both meets are lifts by Proposition~\ref{cfg:prop-meets}(1). The
+second is a meet of comparison lifts by~(1)--(3), and the least lift is
+one, as every lift is (Theorem~\ref{cfg:thm-every-lift}). \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{cfg:thm-mll}}\label{cfg:app-mll}
@@ -1612,16 +1644,16 @@ binary mixes, as each axiom adds a piece and each tensor or mix joins two.
 
 \emph{(1).} Let $f$ be uniform. For an atom whose occurrences among the
 $\ell_i$ are negative, interpret it by $A_U := ((\{\sy a\}, e^{w_{\sy
-a}}), U, \false)$, and otherwise by $A_U^*$; then every $\ell_i$ is the
+a}}), U, \false)$, and otherwise by $A'_U := ((\{\sy a\}, e^{w_{\sy a}}), \false, U)$; then every $\ell_i$ is the
 dual of a type without tests, every $m_j$ is a type without tests, and
 so is $G$, whose points are the products and whose tests are none, as a
 map into a type without points from a type with a point fails. So $f$
 must satisfy $f \circ (u_1 \cdots u_n) = v_1 \cdots v_n$, with $v_j$
 satisfying the predicate of $m_j$, whenever $u_i$ satisfies that of
 $\ell_i$; nothing else is asked. Fix a finite set $Q$ of symbols, and for
-each $i$ distinct unary symbols $\sy D_{i,k}$, $k \ge 1$, outside $Q$; let
-$u^{(i)} := \sum_{m \ge 0} [\sy a^+(y_1), \sy D_{i,1}(y_1), \dots, \sy
-a^+(y_m), \sy D_{i,m}(y_m)]$, and let the predicate of each atom be
+each $i$ distinct unary symbols $\sy D_{i,k}$, $k \ge 1$, outside $Q$; let $\epsilon_i$ be $+$ if $\ell_i$ is negative and $-$ if it is positive,
+$u^{(i)} := \sum_{m \ge 0} [\sy a^{\epsilon_i}(y_1), \sy D_{i,1}(y_1),
+\dots, \sy a^{\epsilon_i}(y_m), \sy D_{i,m}(y_m)]$, and let the predicate of each atom be
 satisfied by the $u^{(i)}$ at its occurrences. Then $f \circ (u^{(1)}
 \cdots u^{(n)})$ is a product with one factor at each output leaf; as
 each factor has the weight $1$ at $\emptyconf$, the factors are
@@ -1631,10 +1663,9 @@ respects atoms. A configuration $K$ of $f$ with $m_i$ literals at the
 input leaf $i$ meets the configuration of size $m_i$ of $u^{(i)}$ through
 every bijection, and each is solvable, as each probe variable occurs
 once in a literal and once in a recorder $\sy D_{i,k}$; the residual is
-$K$ without its input literals, with one recorder $\sy D_{i,k}(t)$ for
-each input literal $\sy a_i^-(t)$. So every residual is a configuration
-$Q_{m'} := \prod_j [\sy a_{n+j}^+(y_{jk}), \sy D_{\tau(j),k}(y_{jk}) : k
-\le m'_j]$ of the right side. If $K$ had a plain term, taking $Q$ to
+$K$ without its input literals, with one recorder $\sy D_{i,k}(t)$ for each input literal $\sy a_i^{-\epsilon_i}(t)$. So every residual is a
+configuration $Q_{m'} := \prod_j [\sy a_{n+j}^{\epsilon_{\tau(j)}}(y_{jk}),
+\sy D_{\tau(j),k}(y_{jk}) : k \le m'_j]$ of the right side. If $K$ had a plain term, taking $Q$ to
 contain its symbols, its residual would keep a plain term without a
 recorder symbol, which no $Q_{m'}$ has; so $f$ has no plain term. If
 $\tau(j) = \tau(j') = i$ for $j \ne j'$, the right side has, with the
@@ -1813,11 +1844,16 @@ $t_{56} \circ_5 u$ is a test of $\alpha$ whose part without literals
 contains $(t_{56})_{00} \cdot u_0$, so $(t_{56})_{00} = \zs$; the output
 $\alpha^*$ is dual, and at the outputs $\alpha^* \tp \alpha^*$ and
 $\alpha \tp \alpha$, $c$ contains a factor $u_0 \cdot x_0 = \zs$. So
-$e^\pi + \sigma$ is uniform, and for $\sigma = \emptyconf$ it is no
-multiple of $e^\pi$, by its weights at $\emptyconf$ and at a wire.
-At the empty focus a \slack\ type has no point or no test, and each
-output of the sequent leaves a component with no tests among the tested
-ones; so every series is uniform. \qed
+$e^\pi + \sigma$ is uniform, and for $\sigma = \emptyconf$ it has the weights $2$ at $\emptyconf$ and
+$1$ at a wire of $\pi$; a multiple $c \cdot e^{\pi'}$ of the series of a
+proof net has the weight $c(\emptyconf)$ at $\emptyconf$ and $0$ or
+$c(\emptyconf)$ at each wire, as the leaves carry distinct symbols, so it
+is no such multiple. At the empty focus a \slack\ type has no point or no
+test. If the atom has no tests, each output but $\alpha$ is tested at the
+leaf $\alpha$, and $\alpha$ at $\alpha^*$ and at $\alpha \tp \alpha$, one
+of which has no tests, as a map from a type with a point into one without
+fails; dually if it has no points. So each output has a tested component
+without tests, and every series is uniform. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{cfg:prop-imll-units}}\label{cfg:app-imll-units}
