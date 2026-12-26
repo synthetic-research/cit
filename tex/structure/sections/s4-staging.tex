@@ -1697,17 +1697,41 @@ symbols under union.
 % Contraction.ContractionSystem.expandUnitRight_isoOverBy,
 % Contraction.ContractionSystem.expandUnitLeft_pos and
 % Contraction.ContractionSystem.expandUnitRight_pos; the three together,
-% Contraction.ContractionSystem.expand_coherence, at main 797da7cd; by
-% hand: that the executions form a pseudo-action, whose coherence
-% conditions are that any two composites of these isomorphisms between the
-% same two functors, for four stages or with the units, are equal, and the
-% statement for programmes, proof in the paper. There the second composite
-% is read into Int_{(σ_1 σ_2) σ_3}(X), and the unit composites into
-% Int_σ(X), through the equations of Lemma lem:selection-monoid(1) by the
-% identity on families, matchings, marks, residuals and morphisms,
+% Contraction.ContractionSystem.expand_coherence, at main 797da7cd; the
+% coherence conditions of the pseudo-action, that the two ways of
+% re-bracketing four stages by α agree, (P), and the same for three stages
+% with the unit in the middle, first or last, with λ and ρ, (T1)-(T3), for
+% α, λ and ρ through equations of selections,
+% Contraction.ContractionSystem.expandToAssocIso,
+% Contraction.ContractionSystem.expandToUnitLeftIso and
+% Contraction.ContractionSystem.expandToUnitRightIso, with
+% Contraction.ContractionSystem.expandToAssocIso_renames,
+% Contraction.ContractionSystem.expandToUnitLeftIso_renames,
+% Contraction.ContractionSystem.expandToUnitRightIso_renames,
+% Contraction.ContractionSystem.expandToAssocIso_isoOverBy,
+% Contraction.ContractionSystem.expandToUnitLeftIso_isoOverBy and
+% Contraction.ContractionSystem.expandToUnitRightIso_isoOverBy,
+% Contraction.ContractionSystem.pentagonLaw,
+% Contraction.ContractionSystem.middleUnitLaw,
+% Contraction.ContractionSystem.leftUnitLaw and
+% Contraction.ContractionSystem.rightUnitLaw, at main f80273e1; by hand:
+% the rest of the pseudo-action, that Int_σ keeps the identities and
+% composites of isomorphisms of maps, that the expansions and ι are natural
+% in isomorphisms of maps and that α, λ and ρ are natural in maps, and the
+% statement for programmes, proof in the paper. There α, λ and ρ are the
+% isomorphisms of the proposition; the second composite is read into
+% Int_{(σ_1 σ_2) σ_3}(X), and the unit composites into Int_σ(X), through
+% the equations of Lemma lem:selection-monoid(1) by the identity on
+% families, matchings, marks, residuals and morphisms,
 % Contraction.ContractionSystem.intRelabel; ι is that of Lemma
-% staging:lem:lone for (0, ∅); and the readings of Theorem
-% thm:marked-stage and Lemma staging:lem:lone hold
+% staging:lem:lone for (0, ∅); the coherence conditions, that any two
+% composites of these isomorphisms between the same two functors, for four
+% stages or with the units, are equal, are read as the laws (P) and
+% (T1)-(T3), at every object, with the products of the selections given by
+% equations, and the equations of Int_σ on composites and identities of
+% maps and those of the naturality of Expand and ι in maps read as
+% identities, eqToHom; and the readings of Theorem thm:marked-stage and
+% Lemma staging:lem:lone hold
 
 Both composites send an object to the family of the same leaves, with the
 links of the three stages at the same occurrences and the same marks; they
@@ -2185,10 +2209,22 @@ requirement $\selr$ and every groupoid $X$ over $\Rc$.
 % are isomorphic over R_k, Contraction.ContractionSystem.expandMult_assoc,
 % Contraction.ContractionSystem.expandMult_unitLeft and
 % Contraction.ContractionSystem.expandMult_unitRight, the three together
-% Contraction.ContractionSystem.expandMult_coherence, at main 797da7cd; by
-% hand: in (3), that these isomorphisms are the renamings of instances of
-% Proposition prop:coherence and that m ↦ Int_{(m, R)} is a
-% pseudo-action, and the stellar form, proof in the paper. There
+% Contraction.ContractionSystem.expandMult_coherence, at main 797da7cd;
+% in (3), the coherence conditions of the pseudo-action, the laws (P) and
+% (T1)-(T3) read as for Proposition prop:coherence, for the renamings of
+% instances of that proposition,
+% Contraction.ContractionSystem.expandMult_pentagonLaw,
+% Contraction.ContractionSystem.expandMult_middleUnitLaw,
+% Contraction.ContractionSystem.expandMult_leftUnitLaw and
+% Contraction.ContractionSystem.expandMult_rightUnitLaw, with
+% Contraction.ContractionSystem.expandToAssocIso_renames,
+% Contraction.ContractionSystem.expandToUnitLeftIso_renames,
+% Contraction.ContractionSystem.expandToUnitRightIso_renames,
+% Contraction.ContractionSystem.expandTo_multiplicitySelection_add and
+% Contraction.ContractionSystem.loneTo_multiplicitySelection_zero, at
+% main f80273e1; by hand: in (3), the rest of the pseudo-action
+% m ↦ Int_{(m, R)}, as in Proposition prop:coherence, and the stellar form,
+% proof in the paper. There
 % (m, R) and (A, R) give no marks to the pairs of types that are not
 % complementary; Expand and Collapse are those of Theorem thm:marked-stage
 % for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for
@@ -2198,7 +2234,10 @@ requirement $\selr$ and every groupoid $X$ over $\Rc$.
 % morphisms of the expansion of Definition def:expand; in (3) the
 % composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X)
 % through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the
-% same way; ≃ in (4) is an
+% same way, and in the laws of (3) the sums of multiplicities are
+% bracketed to the left, through the equations of addition,
+% Contraction.ContractionSystem.multiplicitySelection_mul_eq, with Expand
+% and ι those of (1) and (2); ≃ in (4) is an
 % equivalence over R_k that keeps weights and degrees, each from a
 % two-stage execution to Int_{(1_A + 1_B, R)}(X); n executions on A,
 % for n ≥ 1, are Int_{(A, R)} applied n times,
