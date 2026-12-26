@@ -587,11 +587,33 @@ where $G$ is \emph{off} $B$ when no configuration of $G$ has a position
 whose type lies in $\Types_B$. In stellar resolution without labels, (2) holds with the
 completeness projection, and~(3) for $G \in \series{\Free{B}}$.
 \end{proposition}
-% status: partly Lean: stellar resolution without labels,
-% Contraction.contraction_comm (1), Contraction.closure_comp_contraction (2,
-% completeness) and Contraction.contraction_mul_of_mem_free (3, the first
-% identity), at main 5614c167; by hand: the rest, proof in the paper;
-% computed, check C5 of the checks appendix, without labels
+% status: Lean: in every linear contraction system under the standing axiom
+% (C2), with infinitely many positions, on Lambda(K), and on its series
+% coefficient by coefficient: (1) under (C1) and (C4),
+% Contraction.LinearContractionSystem.commute_classContraction, at main
+% 30e8bfc0, and
+% Contraction.LinearContractionSystem.coefficientwise_classContraction_comm;
+% (2) under (C1), for disjoint B and B',
+% Contraction.LinearContractionSystem.commute_classProject_classContraction
+% and
+% Contraction.LinearContractionSystem.coefficientwise_classProject_classContraction_comm;
+% (3) under (C3), for G off B, with no position on B,
+% Contraction.LinearContractionSystem.classContraction_mul_of_noPositionOn,
+% Contraction.LinearContractionSystem.fusionBracket_classContraction_eq_zero_of_noPositionOn,
+% Contraction.LinearContractionSystem.coefficientwise_classContraction_mul_of_noPositionOn
+% and
+% Contraction.LinearContractionSystem.fusionBracket_coefficientwise_classContraction_eq_zero_of_noPositionOn,
+% at main d06b6e19, the series off B being those of
+% Contraction.LinearContractionSystem.noPositionAlgebra, at main ff654fc4;
+% stellar resolution without labels, Contraction.contraction_comm (1),
+% Contraction.closure_comp_contraction (2, completeness) and
+% Contraction.contraction_mul_of_mem_free (3, the first identity), at main
+% 5614c167, and on the series Contraction.coefficientwise_contraction_comm
+% (1), Contraction.coefficientwise_closure_contraction_comm (2,
+% completeness), and Contraction.coefficientwise_contraction_mul_of_mem_free
+% and Contraction.fusionBracket_coefficientwise_contraction_eq_zero_of_mem_free
+% (3, both identities), at main d06b6e19; computed, check C5 of the checks
+% appendix, without labels
 
 Under (C1) the pairs of a contraction are the pairs of the configuration
 disjoint from the contracted one, and (C4) makes the two orders agree,
@@ -634,11 +656,22 @@ and the same holds in $\Alg$.
 % Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow
 % and Contraction.LinearContractionSystem.locExp_classWeighted_single, and
 % under (C4) Contraction.LinearContractionSystem.averagedValue_of_staged, at
-% main 40bb0418; stellar resolution without labels,
+% main 40bb0418; for D_B, the sums over the matchings on B, each with
+% m(N) = 1, Contraction.LinearContractionSystem.markProd_indicator_smul,
+% Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow
+% and Contraction.LinearContractionSystem.locExp_classContraction_single, at
+% main d06b6e19; in stellar resolution, the system of Proposition
+% prop:contraction-stellar(1), whose algebra is Lambda,
+% Contraction.labelledAlgEquiv, with infinitely many positions over a
+% characteristic-zero field, every labelled configuration being given on
+% positions, Contraction.PlacedLabelledConfiguration.exists_forget_eq, at
+% main 3564332f, e^{D_B} K is the sum of K/M over the solvable matchings M on
+% B, Contraction.locExp_labelledContraction_single, at main d06b6e19; the same
+% in Alg, stellar resolution without labels,
 % Contraction.contraction_pow_ofFamily and
 % Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: marks
-% in k[tau], and the rest, proof in the paper; computed indirectly, through
-% checks C1 to C3 and L1 of the checks appendix
+% in k[tau], proof in the paper; computed indirectly, through checks C1 to C3
+% and L1 of the checks appendix
 
 \begin{proof}
 By induction on $k$, $\D_\selm^k [C]$ is the sum of $\selm(P_1) \cdots
