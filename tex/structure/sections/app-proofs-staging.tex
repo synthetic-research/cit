@@ -118,7 +118,7 @@ so $E$ is full and faithful, and every class has a representative.
 % Contraction.ContractionSystem.multiplicitySelection_add and
 % Contraction.ContractionSystem.multiplicitySelection_zero, with
 % Contraction.ContractionSystem.multiplicitySelection_indicator and
-% Contraction.ContractionSystem.symbolSelection_mul, at main 44465ebe; by
+% Contraction.ContractionSystem.symbolSelection_mul, at main 0cf01c7e; by
 % hand: the passage in (1) and (3) to the selections above, which give marks
 % to complementary pairs only, and (2), proof in the paper
 
@@ -356,7 +356,7 @@ groupoid $X$ over $\Rk$.
 % Contraction.ContractionSystem.lone_pos,
 % Contraction.ContractionSystem.lone_naturality and
 % Contraction.ContractionSystem.lone_keeps; in particular
-% Contraction.ContractionSystem.inert_one, at main 44465ebe. There C/∅ = C
+% Contraction.ContractionSystem.inert_one, at main 0cf01c7e. There C/∅ = C
 % is the first part of (C4), stated alone; the index set {1} is a
 % one-element type; the positions outside a matching form a subtype, so the
 % residual of ι_Y(y) is C_y read through the bijection r ↦ (1, r); the
@@ -1338,10 +1338,11 @@ monoid of sets of symbols under union at $X$.
 % Contraction.ContractionSystem.expandUnitRight_isoOverBy,
 % Contraction.ContractionSystem.expandUnitLeft_pos and
 % Contraction.ContractionSystem.expandUnitRight_pos; the three together,
-% Contraction.ContractionSystem.expand_coherence, at main 797da7cd; by
+% Contraction.ContractionSystem.expand_coherence, at main 9da3e6ba; by
 % hand: that the executions form a pseudo-action, that is, that Int_σ
-% keeps the composites of isomorphisms of maps, that the expansions and ι
-% are natural in isomorphisms of maps, that α, λ and ρ are natural in maps,
+% keeps the identities and composites of isomorphisms of maps, that the
+% expansions and ι are natural in isomorphisms of maps, that α, λ and ρ
+% are natural in maps,
 % and the laws (P) and (T1)-(T3); and the statement for programmes, proof
 % in the paper. There the second composite is read into
 % Int_{(σ_1 σ_2) σ_3}(X), and the unit composites into Int_σ(X), through
@@ -1397,9 +1398,10 @@ in the same way.
 \emph{The pseudo-action.} Each $\Int_\sel$ keeps identities and composites
 of maps by Lemma~\ref{staging:lem:maps}(2), and it sends an isomorphism of
 maps $\beta$ to the one with the components
-$(\mathrm{id}, (\beta_{x_v})_v)$; so it also keeps the composites
-$\beta' \bullet \beta$ and $H \circ \beta \circ K$, which are computed
-instance by instance. The expansions are natural by
+$(\mathrm{id}, (\beta_{x_v})_v)$; so it also keeps the identity
+isomorphisms of maps and the composites $\beta' \bullet \beta$ and
+$H \circ \beta \circ K$, which are computed instance by instance. The
+expansions are natural by
 Theorem~\ref{thm:marked-stage}(1), and $\iota$ by
 Lemma~\ref{staging:lem:lone}, as every groupoid is inert for
 $(0, \emptyset)$. They are natural in isomorphisms of maps
@@ -1431,9 +1433,11 @@ $\Theta_{A, B \cup B'} \circ \Theta^{\Int_{(A, \selr)}(X)}_{B, B'}$ act as
 the two composites above, with every mark $1$, and $\chi$ is an isomorphism
 of maps between them; the unit renamings are isomorphisms of maps in the
 same way, as $U_{1_A}$ is the identity. The maps $\Theta$ are natural in
-$X$, as expansion (Theorem~\ref{thm:marked-stage}(1)) and $U_m$
-(Corollary~\ref{cor:forgetting-colours}(1)) are, and so are the renamings,
-as before; the laws hold as before, so sets of symbols act laxly. For a
+$X$ and in isomorphisms of maps, as expansion
+(Theorem~\ref{thm:marked-stage}(1), and the pseudo-action above) and $U_m$
+(Corollary~\ref{cor:forgetting-colours}(1); it is the identity on
+morphisms) are, and so are the renamings, as before; the laws hold as
+before, so sets of symbols act laxly. For a
 programme $X$ and $\selr := \Req(X)$, the equivalences of
 Theorem~\ref{thm:staging} with $W := \zs$ are these maps $\Theta$, at $X$
 and at its iterated executions, which have the requirement $\Req(X)$, with
