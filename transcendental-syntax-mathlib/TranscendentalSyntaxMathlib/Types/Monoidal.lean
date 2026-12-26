@@ -26,6 +26,10 @@ internal hom `A ⊸ ⊥s`, which is Paper III's `A* = (R*, X, U)` with `R*` read
 * `SlackType.monoidalClosed`: the internal hom `A ⊸ B` is `linearHom A B`, Paper III's
   `A* ⅋s B`, by currying (`isMap_curry_iff`); `curry_hom`, `ihom_ev_app_hom`, and `pre_app_hom`:
   Lean's dual of a map is that of `C`.
+* The maps from and into the units: the maps `A ⟶ ⊥s` are the tests of `A`
+  (`isMap_slackParUnit_iff`), the maps `1s ⟶ A` its points (`isMap_tensorUnit_iff`), and a scalar
+  is a map `1s ⟶ ⊥s` exactly when the focus accepts it (`isMap_tensorUnit_slackParUnit_iff`):
+  Paper III's Proposition 8.15(2) and (4) (LOG-455), over every monoidal category.
 * `SlackType.slackParUnit q`, the unit `⊥s` of the slack par; `isDualising_slackParUnit`: when
   the unit of `C` is dualising, `⊥s` is dualising, as the inverse of the canonical map of `C` is
   a map (`homPoint_evalTest`, `toDoubleDual_comp_evalTest`); `SlackType.starAutonomous`.
@@ -488,6 +492,25 @@ theorem isMap_slackParUnit_iff {A : SlackType q} (x : A.interface ⟶ 𝟙_ C) :
   · rintro _ rfl
     change x ≫ 𝟙 (𝟙_ C) ∈ A.tests
     rwa [Category.comp_id]
+
+/-- **The maps `1s ⟶ A` are the points of `A`** (Paper III at main 556a49f3, the first sentence of
+Proposition 8.15(4), LOG-455; for the interval unit, `isMap_intervalUnit_iff`): the point
+condition at the point `ζ` of `1s`, and the test condition by compatibility. -/
+theorem isMap_tensorUnit_iff {A : SlackType q} (u : 𝟙_ C ⟶ A.interface) :
+    IsMap (tensorUnit q) A u ↔ u ∈ A.points := by
+  refine ⟨fun h => ?_, fun h => ⟨?_, fun x hx => A.compatible h hx⟩⟩
+  · have : 𝟙 (𝟙_ C) ≫ u ∈ A.points :=
+      h.1 (show 𝟙 (𝟙_ C) ∈ (tensorUnit q).points from rfl)
+    rwa [Category.id_comp] at this
+  · rintro _ rfl
+    change 𝟙 (𝟙_ C) ≫ u ∈ A.points
+    rwa [Category.id_comp]
+
+/-- **A scalar is a map `1s ⟶ ⊥s` exactly when the focus accepts it** (Paper III at main
+556a49f3, Proposition 8.15(2), LOG-455): the maps into `⊥s` are the tests of `1s`. -/
+theorem isMap_tensorUnit_slackParUnit_iff (c : 𝟙_ C ⟶ 𝟙_ C) :
+    IsMap (tensorUnit q) (slackParUnit q) c ↔ q c :=
+  isMap_slackParUnit_iff (A := tensorUnit q) c
 
 variable [MonoidalClosed C]
 
