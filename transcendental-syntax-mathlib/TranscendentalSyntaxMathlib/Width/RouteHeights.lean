@@ -53,7 +53,7 @@ Uses, from the core: `ResourceInteraction.programme`, `Edge`, `Order`, `order_ex
 (`wordMatching`), `Width/GradedFiniteness.lean` (`nodes_pair_le`), `Width/PathValues.lean`
 (`over_of_flowOf`), `Width/OrderValues.lean`, `Width/RouteRelations.lean` and
 `Unification/UnifierHeight.lean` (`pairNodes`, `nodes_eq_pairs`, `height_le_pairs`,
-`height_subst_symbol`, `absent_subst_symbol`) and `Width/Potential.lean` (`nodes_add_one_le_pow`).
+`height_subst_symbol`, `absent_subst_symbol`, `length_pairNodes_lt_pow`).
 -/
 
 namespace Contraction
@@ -455,13 +455,6 @@ theorem OneSymbol.uniformHeight_iff [Fintype ι] (hP : OneSymbol P R b E negAt p
       have h₁ := pairs_le_of_variant hv (hK' G hG)
       omega
 
-/-- A term of height `H` has fewer than `2^H` pairs. -/
-theorem length_pairNodes_lt_pow (t : Term Symbol) :
-    (Unifiers.pairNodes t).length + 1 ≤ 2 ^ height t := by
-  have h₁ := Residuals.nodes_add_one_le_pow t
-  rw [Unifiers.nodes_eq_pairs, Nat.pow_succ] at h₁
-  omega
-
 /-- **`H_d` from the heights of the flows of the routes.** Let a one-symbol programme with
 finitely many indices satisfy (H) on `R`, and let the flows of its routes have arguments of height
 at most `H`. Then it satisfies `H_d` for `d = max hgt(P) (2^(H+1) - 2)`. On a shift-graded
@@ -476,8 +469,8 @@ theorem OneSymbol.satisfiesHeight_of_route_heights [Fintype ι]
         (Unifiers.pairNodes u).length ≤ 2 ^ H - 1 ∧ (Unifiers.pairNodes u').length ≤ 2 ^ H - 1 := by
     intro j js hj hjs hr u u' hf
     obtain ⟨h₁, h₂⟩ := hroutes j js hj hjs hr u u' hf
-    have e₁ := length_pairNodes_lt_pow u
-    have e₂ := length_pairNodes_lt_pow u'
+    have e₁ := Unifiers.length_pairNodes_lt_pow u
+    have e₂ := Unifiers.length_pairNodes_lt_pow u'
     have p₁ : 2 ^ height u ≤ 2 ^ H := Nat.pow_le_pow_right (by omega) h₁
     have p₂ : 2 ^ height u' ≤ 2 ^ H := Nat.pow_le_pow_right (by omega) h₂
     omega
