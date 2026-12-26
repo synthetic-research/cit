@@ -60,23 +60,24 @@ is the paper's.
   `f(∏_l w_l^{k l}) ∏_l k_l!`. That no link has both ends in a block is not used here; it stays
   proved as `notMem_of_mem_partnerLinking`.
 
-The composite is `[ ]` exactly at every focus, as each leaf test meets the points of its leaf in
-`[ ]` by computation; so the theorems hold at every focus `q` that accepts `[ ]`, as step (S3)
-does, the paper's `=[ ]` included. The declarations specific to the theorem are in the namespace
-`CfgMixNets` of the converse of Theorem 8.29(3). This module imports `Lists/AtOne/Logic/LeafLinks.lean`
-for `Configuration.literalCount`.
+The composite is `[ ]` exactly at every focus, as each leaf test meets the points of its leaf in `[
+]` by computation; so the theorems hold at every focus `q` that accepts `[ ]`, as step (S3) does,
+the paper's `=[ ]` included. The declarations specific to the theorem are in the namespace
+`CfgMixNets` of the converse of Theorem 8.29(3). This module imports
+`Lists/AtOne/Logic/LeafLinks.lean` for `Configuration.literalCount`.
 
 Package declarations used: `partnerLeaf`, `partnerLinking`, `mem_partnerLinking`,
-`isLinking_partnerLinking`, `eq_prod_partnerLinking`, `notMem_of_mem_partnerLinking` (from
+`isLinking_partnerLinking`, `eq_prod_partnerLinking` (from
 `Lists/AtOne/Cfg/Logic/WireLinkings.lean`); `freeSeries`, `freeWeight`, `hasLiteral_freeSeries`,
 `relabel_swap_freeSeries` (from `Lists/AtOne/Cfg/Logic/FreeLiteralTypes.lean`);
 `CfgSeries.AtomType`, `CfgSeries.AtomType.leaf`, `CfgSeries.slackInterpretation`,
-`CfgSeries.slackInterpretations`, `CfgSeries.wire_eq_exp_neg` (from
-`Lists/AtOne/Cfg/Logic/SlackInterpretations.lean`); `CfgSeries.wire`, `CfgSeries.HasLiteral`,
-`CfgSeries.execute_eq` (from `Lists/AtOne/Cfg/Logic/ProductModel.lean`);
+`CfgSeries.slackInterpretations` (from `Lists/AtOne/Cfg/Logic/SlackInterpretations.lean`);
+`CfgSeries.wire`, `CfgSeries.HasLiteral`, `CfgSeries.execute_eq` (from
+`Lists/AtOne/Cfg/Logic/ProductModel.lean`);
 `UniformPoints.SlackInterpretation.execute_add_sum_eq_zero_of_mem_seqPoints` (from
 `UniformPoints/SlackBlockTests.lean`); `UniformPoints.slackUniformPoints` (from
-`UniformPoints/Slack.lean`); `CfgSeries.expectCount_ofFamily_mul_pow_literal`,
+`UniformPoints/Slack.lean`); `UniformPoints.OneSetExecution.execute` (from
+`UniformPoints/Execution.lean`); `CfgSeries.expectCount_ofFamily_mul_pow_literal`,
 `CfgSeries.expect_single_mul_exp_literal`, `CfgSeries.supportedOn_exp_literal`,
 `CfgSeries.prod_exp_single_apply_prod_pow`, `CfgSeries.supportedOn_prod_exp_single`,
 `CfgLiterals.literalConfiguration`, `CfgLiterals.mem_heads_literalConfiguration`,
@@ -88,11 +89,22 @@ Package declarations used: `partnerLeaf`, `partnerLinking`, `mem_partnerLinking`
 `Configuration.ofFamily_sum_elim_eq` (from `Lists/AtOne/Cfg/Wires.lean`);
 `Configuration.literalCount`, `Configuration.literalCount_mk`, `Configuration.literalCount_one`,
 `Configuration.literalCount_mul`, `Configuration.literalCount_prod`, `countAt`, `literalAt`,
-`literalAt_eq_true` (from `Lists/AtOne/Logic/LeafLinks.lean`); `CfgSeries.expect_expect`,
-`CfgSeries.expect_mul_of_supportedOn`, `CfgSeries.expect_single`, `CfgSeries.ofCount_single`
-(from `Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries.relabel`, `Configuration.relabel_mul` (from
-`Lists/AtOne/Cfg/Relabelling.lean` and `Lists/AtOne/Relabelling.lean`); `IsLinking` (from
-`ProofNets/Linkings.lean`). Core declarations used: `Sign`, `Sign.flip`, `Item`, `Term`.
+`literalAt_eq_true` (from `Lists/AtOne/Logic/LeafLinks.lean`); `CfgSeries.single`,
+`CfgSeries.single_apply_self`, `CfgSeries.single_apply_of_ne`, `CfgSeries.single_one_one`,
+`CfgSeries.one_apply_one`, `CfgSeries.smul_apply`, `CfgSeries.smul_mul'`, `CfgSeries.mul_smul'`,
+`CfgSeries.tsum_apply`, `CfgSeries.tsum_mul`, `CfgSeries.tsum_single`, `CfgSeries.exp`,
+`CfgSeries.supportedOn_single`, `CfgSeries.SupportedOn.prod`, `CfgSeries.pushforward_single` (from
+`Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect`, `CfgSeries.expect_empty`,
+`CfgSeries.expect_smul`, `CfgSeries.expect_tsum`, `CfgSeries.expect_expect`,
+`CfgSeries.expect_mul_of_supportedOn`, `CfgSeries.expect_single`, `CfgSeries.ofCount_single` (from
+`Lists/AtOne/Cfg/Expectation.lean`); `Configuration.free_iff_heads` (from
+`Lists/AtOne/Series.lean`); `CfgSeries.relabel`, `Configuration.relabel_mul`,
+`Configuration.relabel_mk` (from `Lists/AtOne/Cfg/Relabelling.lean` and
+`Lists/AtOne/Relabelling.lean`); `Configuration.Free`, `Configuration.free_one`,
+`Configuration.free_mul` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration.ind` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`); `IsLinking`, `Sequent.leaves`,
+`Sequent.DistinctLeaves` (from `ProofNets/Linkings.lean`). Core declarations used: `Sign`,
+`Sign.flip`, `Item`, `Term`.
 -/
 
 namespace Contraction
