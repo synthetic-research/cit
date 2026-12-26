@@ -840,8 +840,11 @@ rounds, for each given $k$.
 % P, of whether P lies in row 1 and, if it does, whether it satisfies (H),
 % Contraction.Matchings.variablesOrGroundDecisionOn_eq_some_iff and
 % Contraction.Matchings.variablesOrGroundDecisionOn_eq_none_iff at main
-% 50b79a7f, both through row 14, in which row 1 lies; in row 10, (H)
-% exactly when H_d for d = d_10(P),
+% 50b79a7f, both through row 14, in which row 1 lies; in rows 2 and 4,
+% (H) exactly when H_{2|P|},
+% Contraction.Matchings.unarySymbols_satisfiesH_iff and
+% Contraction.Matchings.linearArguments_satisfiesH_iff at main 4f4186ee;
+% in row 10, (H) exactly when H_d for d = d_10(P),
 % Contraction.Matchings.DisjointStepCycles.satisfiesH_iff, with
 % Contraction.Matchings.disjointCyclesBound and
 % Contraction.Matchings.cycleHeight, at main 30b9fdea, and a decision, from
@@ -866,7 +869,8 @@ rounds, for each given $k$.
 % P, of whether P lies in row 15 and, if it does, whether it satisfies (H),
 % Contraction.Matchings.hDecisionOn_eq_some_iff at main 25dba150; by hand:
 % the costs of all the rows, the other rows, and the decisions of whether
-% P lies in the other rows or is stable after k rounds; computed,
+% P lies in rows 2 and 4 or in the other rows, or is stable after k
+% rounds; computed,
 % Appendix \ref{app:checks}:
 % check_flat_H.py, check_unary_H.py, check_multi_unary_H.py,
 % check_flat_branching_H.py, check_linear_address_H.py,
