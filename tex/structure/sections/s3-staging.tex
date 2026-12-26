@@ -533,7 +533,61 @@ satisfies \textup{(C1)}--\textup{(C4)}, and $X$ a groupoid over $\Rk$.
 No covering condition, no fixed requirement and no condition on a context
 is assumed.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean (1) Contraction.ContractionSystem.expandMarked, with
+% Contraction.ContractionSystem.expandMarked_obj,
+% Contraction.ContractionSystem.expandMarked_N,
+% Contraction.ContractionSystem.expandMarked_c_of_mem,
+% Contraction.ContractionSystem.expandMarked_c_map_val,
+% Contraction.ContractionSystem.expandMarked_map_base_perm and
+% Contraction.ContractionSystem.expandMarked_map_base_map;
+% Contraction.ContractionSystem.expandMarked_isEquivalence,
+% Contraction.ContractionSystem.expandMarked_pos,
+% Contraction.ContractionSystem.expandMarked_keeps and
+% Contraction.ContractionSystem.expandMarked_naturality; (2)
+% Contraction.ContractionSystem.firstN_expandMarked,
+% Contraction.ContractionSystem.eqvGen_firstN_expandMarked_iff and
+% Contraction.ContractionSystem.famConnected_expandMarked_iff, through
+% Contraction.IndexedFamily.famConnected_unionPairs_union_iff; the
+% restriction, Contraction.ContractionSystem.expand, with
+% Contraction.ContractionSystem.expand_isEquivalence,
+% Contraction.ContractionSystem.expand_pos,
+% Contraction.ContractionSystem.expand_keeps and
+% Contraction.ContractionSystem.expand_naturality; (3)
+% Contraction.ContractionSystem.collapseMarkedFunctor, with
+% Contraction.ContractionSystem.collapseMarkedFunctor_obj,
+% Contraction.ContractionSystem.collapseMarkedObj_c,
+% Contraction.ContractionSystem.collapseMarkedFunctor_map_base_perm and
+% Contraction.ContractionSystem.collapseMarkedFunctor_map_base_map_heq;
+% Contraction.ContractionSystem.collapseMarked, with
+% Contraction.ContractionSystem.collapseMarked_pos;
+% Contraction.ContractionSystem.collapseMarked_comp_expandMarked_by and
+% Contraction.ContractionSystem.expandMarked_comp_collapseMarked_by, by
+% renamings, Contraction.ContractionSystem.collapseMarkedHom_renames,
+% Contraction.ContractionSystem.collapseMarkedHom_base_map,
+% Contraction.ContractionSystem.expandCollapseMarkedIso_hom_app_renames and
+% Contraction.ContractionSystem.expandCollapseMarkedIso_hom_app_map_heq; and
+% restricted to the executions,
+% Contraction.ContractionSystem.collapseFunctor,
+% Contraction.ContractionSystem.collapse,
+% Contraction.ContractionSystem.collapse_comp_expand_by and
+% Contraction.ContractionSystem.expand_comp_collapse_by, at main 12962cf9.
+% There Expand is, as in the proof, Merge after E_σ'(Union), with the
+% objects and morphisms of the expansion of Definition def:expand, and in
+% (2) its restriction to the executions; their naturality is an equality of
+% maps over R_k; Collapse is E_σ'(Cut) after the inverse of Merge on
+% objects, a functor through the full faithfulness of Expand, so on a
+% morphism it is the one whose expansion is the given one read through the
+% renamings, which restricts the given one to each first-stage component,
+% and a map over R_k through the shared core's quasi-inverse, whose
+% bijections on residuals are (u, q) ↦ (D, (u, q)); the first-stage
+% components are numbered from 0, as Cut's components are; the
+% isomorphisms of (3) run towards the identities, the inverses of the
+% renamings; the positions outside a matching form a subtype; selections
+% give marks to every pair of types, read only on the complementary pairs;
+% an equivalence of groupoids is a functor that is full, faithful and
+% essentially surjective; and the connectedness of an index set by a
+% matching, that any two instances are joined by a chain of pairs, includes
+% nonemptiness
 
 Expansion is the union of each family of executions of the first stage
 followed by the merging of the two stages; both are equivalences, so it is
@@ -1200,7 +1254,47 @@ No covering condition is assumed. In stellar resolution,
 $\Int_{m',\selr}(\Int_{m,\selr}(X)) \simeq \Int_{m+m',\selr}(X)$ for every
 requirement $\selr$ and every groupoid $X$ over $\Rc$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: (1) Contraction.ContractionSystem.expandMult, with
+% Contraction.ContractionSystem.expandMult_obj and
+% Contraction.ContractionSystem.expandMult_c_map_val_of_isFree;
+% Contraction.ContractionSystem.expandMult_isEquivalence,
+% Contraction.ContractionSystem.expandMult_keeps,
+% Contraction.ContractionSystem.expandMult_naturality,
+% Contraction.ContractionSystem.collapseMult,
+% Contraction.ContractionSystem.collapseMult_comp_expandMult and
+% Contraction.ContractionSystem.expandMult_comp_collapseMult; (2)
+% Contraction.ContractionSystem.loneMult, with
+% Contraction.ContractionSystem.loneMult_isEquivalence,
+% Contraction.ContractionSystem.loneMult_naturality and
+% Contraction.ContractionSystem.loneMult_keeps; the first part of (4),
+% Contraction.ContractionSystem.symbolSelection_int_comm,
+% Contraction.ContractionSystem.intIter_symbolSelection and
+% Contraction.ContractionSystem.symbolSelection_no_execution; and R_k over
+% itself, Contraction.ContractionSystem.configurationsOver, at main
+% 44465ebe; (3), that the composites of the equivalences of (1) and (2)
+% are isomorphic over R_k, Contraction.ContractionSystem.expandMult_assoc,
+% Contraction.ContractionSystem.expandMult_unitLeft and
+% Contraction.ContractionSystem.expandMult_unitRight, the three together
+% Contraction.ContractionSystem.expandMult_coherence, at main 797da7cd; by
+% hand: in (3), that these isomorphisms are the renamings of instances of
+% Proposition prop:coherence and that m ↦ Int_{(m, R)} is a
+% pseudo-action; the last part of (4), the equivalence with T(X); and the
+% stellar form, proof in the paper. There (m, R) and (A, R) give no marks
+% to the pairs of types that are not complementary; Expand and Collapse are
+% those of Theorem thm:marked-stage, restricted to the executions, for
+% (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for
+% (0, ∅), read through the equations of Lemma lem:selection-monoid(3) by
+% the identity on families, matchings, marks, residuals and morphisms,
+% Contraction.ContractionSystem.intRelabel, so Expand has the objects and
+% morphisms of the expansion of Definition def:expand; in (3) the
+% composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X)
+% through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the
+% same way; ≃ in (4) is an equivalence over R_k that keeps weights and
+% degrees, each from a two-stage execution to Int_{(1_A + 1_B, R)}(X); n
+% executions on A, for n ≥ 1, are Int_{(A, R)} applied n times,
+% Contraction.ContractionSystem.intIter; and the readings of Theorem
+% thm:marked-stage, Lemma staging:lem:lone and Proposition prop:coherence
+% hold
 
 \begin{proof}
 By Lemma~\ref{lem:selection-monoid}(3),

@@ -69,6 +69,11 @@ variable {ι : Type u} {Symbol : Type v}
 def literalAt (P : ι → Clause Symbol) (i : ι) (k : Nat) : Option (Literal Symbol) :=
   ((P i)[k]?).bind Item.literal?
 
+/-- The argument of the literal at the position `k` of the clause `P i`, or the variable `0` when
+the position holds no literal. -/
+def argAt (P : ι → Clause Symbol) (i : ι) (k : Nat) : Term Symbol :=
+  ((literalAt P i k).map Literal.arg).getD (.var 0)
+
 /-- A position that holds a literal lies within the clause. -/
 theorem lt_length_of_literalAt {P : ι → Clause Symbol} {i : ι} {k : Nat} {a : Literal Symbol}
     (h : literalAt P i k = some a) : k < (P i).length := by

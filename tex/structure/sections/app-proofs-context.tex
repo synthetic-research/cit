@@ -539,7 +539,12 @@ Let $Z$ and $W$ be programmes and $\selr$ a requirement.
 \item If the framed images of $Z$ are semiregular, so are those of $Z^*$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, the step Connectedness
+% of the proof of (1), as the connectedness of a union of connected
+% families with further pairs, each read as a link between the families of
+% its two ends, an instance of W being a family of one element,
+% Contraction.IndexedFamily.famConnected_unionPairs_union_iff, at main
+% 12962cf9
 
 \begin{proof}
 (1) For a sparse interaction $\bar\Gamma$ over $Z^* + W$, with the object

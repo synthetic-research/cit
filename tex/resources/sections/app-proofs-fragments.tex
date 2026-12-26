@@ -582,7 +582,10 @@ equation $u \eqd u'$ has a unifier. Then no variable occurs in $u$ at an
 address $\pi$ and in $u'$ at an address $\pi\pi'$ with $\pi' \ne
 \frempty$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: the empty address pi, where u is a variable x: then
+% u' is x or x does not occur in u',
+% Contraction.Matchings.eq_var_or_absent_of_closes at main 82595e4f; by
+% hand: the other addresses, proof in the paper
 
 \begin{proof}
 Let $\theta$ be a unifier, and let the variable $x$ occur in $u$ at $\pi$
@@ -3465,9 +3468,13 @@ the last edge of a path of weight $0$ into a piece, or is that piece; in
 each case $E$ holds a variable $u$ of a pair slot of its flow $f$. Followed
 in the run, after a word $w'$, the path from $A_0$ to $E$ gives
 $a_{T_{w'}(0)}(u) = a_{T_{w'}(0)}(E) \ge L$, so $\Pi$ holds. So without
-$\Pi$, $P$ satisfies $\Hd{r + L}$. Conversely, the path of a word $w$ with
-the level $L$ at a slot has, under any ground unifier, a last argument
-that is an instance of $u(T_w(0))$, of height $r + L$; and under $\Pi$,
+$\Pi$, $P$ satisfies $\Hd{r + L}$. Conversely, take a word $w$ with the
+level $L$ at a slot and a letter other than $S$: when $L \ge 1$ every word
+with the level $L$ at a slot has such a letter, as $T_S$ fixes $0$, and
+when $L = 0$ the word $f_1$ will do, as $p \ge 1$. By
+Lemma~\ref{frag:lem-levels}, the path of $w$ has, under any ground
+unifier, a last argument that is an instance of $u(T_w(0))$, of height $r
++ L$; and under $\Pi$,
 the instance of $f$ in the path of $w f$ has, at the pair slot holding
 $u$, the pair of $u$ and another term, under a principal unifier, where
 $u$ takes the value $z^{[L]}$ of its piece by
@@ -3562,12 +3569,12 @@ of its checks. When $k_{c_i} \ge 1$, the piece of both at $k$ is $\{c_i,
 e_i\}$, so $a_k(y_i) = a_k(y'_i) = \max(k_{c_i} - 1, k_{e_i})$; when
 $k_{c_i} = 0$, the pair slot $c_i$ is taken out, the piece of $y_i$ is
 $\{e_i\}$ and that of $y'_i$ is empty, so $a_k(y_i) = k_{e_i}$ and
-$a_k(y'_i) = 0$. If $P$ has a flow other than $S$, a check gives its output
-the level $1$ after that flow alone, so $L \ge 1$; and $k_{c_i} \le L$. So
+$a_k(y'_i) = 0$. As $p \ge 1$ and $f_1$ is a check-and-double flow, a
+check of $f_1$ gives its output the level $1$ after $f_1$ alone, so
+$L \ge 1$; and $k_{c_i} \le L$. So
 $a_k(u) = L$ for a variable $u$ of a pair slot of $f$ exactly when
 $k_{e_i} = L$ for a check of $f$, and Theorem~\ref{frag:thm-doubling}(2)
-gives the least $d$ stated; without a flow other than $S$ there is neither
-a pair slot nor a check, and both give $r + L$. As $L \le 1 + q 2^{n-1}$,
+gives the least $d$ stated. As $L \le 1 + q 2^{n-1}$,
 $P$ satisfies $\Hd{r + q 2^{n-1} + 2}$.
 \end{proof}
 
@@ -3789,8 +3796,10 @@ E-links, gives it a way to accept.
 
 So whether $P$ violates $\Hd{r + c}$, that is, whether some level of at
 least $c + 1$ is reached, or one of at least $c$ at a checked slot, is
-decided in nondeterministic logarithmic space; for $c = 0$ the second holds
-as soon as $P$ has a flow other than $S$. By the theorem of Immerman and
+decided in nondeterministic logarithmic space; for $c = 0$ the second
+always holds, as $p \ge 1$ and the check-and-double flow $f_1$ has a
+check.
+By the theorem of Immerman and
 Szelepcs\'enyi \cite{AroraBarak2009}, nondeterministic logarithmic space is
 closed under complement, which gives (2).
 \end{proof}
@@ -5544,8 +5553,7 @@ with its positive position linked to the negative position of the next.
 The path of a word with a letter other than $S$ is the matching of the word
 closed into a cycle, less one link, so a solution of the latter solves it,
 with the same arguments; the path of $S^m$ is part of that of $S^m f$ for a
-flow $f$ of $P$, and if $P$ has no flow other than $S$ it is solved by
-$\nil$ in every variable, within height $r$. So let $y$ have a letter other
+flow $f$ of $P$ other than $S$. So let $y$ have a letter other
 than $S$, and take the solution of the proof of
 Theorem~\ref{frag:thm-ring-criterion}, which applies by (c) $\Rightarrow$
 (d), for the matching of $y$ closed into a cycle, with $\nil$ for the
