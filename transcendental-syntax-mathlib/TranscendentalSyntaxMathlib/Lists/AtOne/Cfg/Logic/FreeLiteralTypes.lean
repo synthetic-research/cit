@@ -20,14 +20,19 @@ block have bare and pairwise distinct variables, and each leaf has literals in s
 
 * **The free type** (`freeWeight`, `freeSeries`, `freeType`, `side_freeType`): the point
   `e^{[o⁺(y)]}` and the test `e⁻¹ e^{[o⁻(y)]}` on `o`, where `e` is `expScalar 1`. They meet in
-  `[ ]` (`expect_freeSeries_mul_freeSeries_flip`, by `CfgSeries.expect_exp_mul_exp_literal`), so
-  `P_f` is a type at every focus that accepts `[ ]`, `=[ ]` among them.
+  `[ ]` (`expect_freeSeries_mul_freeSeries_flip`), so `P_f` is a type at every focus that accepts
+  `[ ]`, `=[ ]` among them. The free series is the series of the argument `y` among the series
+  `w_t e^{[o^t(u)]}` of the arguments `u` (`typeSeries`, `typeSeries_var`), each of which meets
+  the free series of the other sign in `[ ]` (`expect_typeSeries_mul_freeSeries_flip`, by
+  `CfgSeries.expect_exp_literalOf_mul_exp_literal`); `Cfg/Logic/GroundLiteralTypes.lean` reads
+  atoms by them.
 * **The interpretation by free types** (`freeInterpretation`, `freeInterpretation_mem`,
-  `mem_seqPoints_freeInterpretation`, `leafPoints_freeInterpretation`,
+  `mem_seqPoints_freeInterpretation`, `leafPoints_freeInterpretation`, `mem_leaf_freeType`,
   `leafTests_freeInterpretation`): every atom read as `P_f`. It is one of the interpretations of
   Definition 8.17 (`CfgSeries.slackInterpretations`), so every uniform point is a point in it. The
   point of a leaf `l` is the free series at `l` of its sign, and its test the dual, as renaming
-  `o ↦ l` changes the symbols of literals only (`relabel_swap_freeSeries`).
+  `o ↦ l` changes the symbols of literals only, not their arguments (`relabel_swap_typeSeries`,
+  `relabel_swap_freeSeries`).
 * **Step (S1)** (`smul_pushforward_deleteOn_eq_prod`): for a point `f` of a sequent `G, Γ` with
   distinct leaves, a switching of the par of the sequent and a block `b` of it, testing the leaves
   outside `b` by their tests deletes the literals of `f` on them (`Configuration.deleteOn`), up to
@@ -50,12 +55,13 @@ Package declarations used: `CfgSeries.AtomType`, `CfgSeries.AtomType.side`,
 `UniformPoints.SlackInterpretation.execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints` (from
 `UniformPoints/SlackBlockTests.lean`); `UniformPoints.SlackInterpretation.seqPoints`,
 `UniformPoints.slackUniformPoints` (from `UniformPoints/Slack.lean`);
-`CfgLiterals.literalConfiguration`, `CfgLiterals.mem_heads_literalConfiguration`,
+`CfgLiterals.literalOf`, `CfgLiterals.literalConfiguration`,
+`CfgLiterals.mem_heads_literalConfiguration`,
 `Configuration.deleteOn`, `Configuration.deleteOn_deleteOn`, `Configuration.deleteOn_prod`,
 `Configuration.deleteOn_pow`,
 `Configuration.deleteOn_literalConfiguration_of_mem`, `Configuration.mem_heads_deleteOn`,
-`CfgSeries.expect_exp_mul_exp_literal`, `CfgSeries.expect_mul_prod_exp_literal`,
-`CfgSeries.supportedOn_exp_literal`, `CfgSeries.supportedOn_prod_exp_literal`,
+`CfgSeries.expect_exp_literalOf_mul_exp_literal`, `CfgSeries.expect_mul_prod_exp_literal`,
+`CfgSeries.supportedOn_exp_literalOf`, `CfgSeries.supportedOn_prod_exp_literal`,
 `CfgSeries.le_prod_apply_prod` (from `Lists/AtOne/Cfg/LiteralTests.lean`);
 `CfgSeries.pushforward_apply_ne_zero` (from `Lists/AtOne/Cfg/Recorders.lean`);
 `CfgSeries.relabel` (from `Lists/AtOne/Cfg/Relabelling.lean`); `Configuration.relabel_mk`,
@@ -109,10 +115,19 @@ theorem freeWeight_mul_freeWeight_flip (t : Sign) :
   · exact one_mul _
   · exact mul_one _
 
+/-- **The series of an argument** at `a` of the sign `t`: `e^{[a⁺(u)]}` for `+` and
+`e⁻¹ e^{[a⁻(u)]}` for `-`, with the weights of the free series. -/
+noncomputable def typeSeries (a : Sym) (t : Sign) (u : Term Sym) : CfgSeries Sym :=
+  freeWeight t • CfgSeries.exp (CfgSeries.single (CfgLiterals.literalOf t a u) 1)
+
 /-- **The free series** at `a` of the sign `t`: `e^{[a⁺(y)]}` for `+`, the point `P` of `P_f`
 renamed to `a`, and `e⁻¹ e^{[a⁻(y)]}` for `-`, its test `T`. -/
 noncomputable def freeSeries (a : Sym) (t : Sign) : CfgSeries Sym :=
   freeWeight t • CfgSeries.exp (CfgSeries.single (CfgLiterals.literalConfiguration t a) 1)
+
+/-- The free series is the series of the argument `y`. -/
+theorem typeSeries_var (a : Sym) (t : Sign) : typeSeries a t (.var 0) = freeSeries a t :=
+  rfl
 
 /-- A finite product of free series is the product of their weights times the product of the
 exponentials of their lone literals. -/
@@ -121,25 +136,37 @@ theorem prod_freeSeries (B : Finset Sym) (t : Sym → Sign) :
       ∏ l ∈ B, CfgSeries.exp (CfgSeries.single (CfgLiterals.literalConfiguration (t l) l) 1) :=
   Finset.prod_smul _ _ _
 
-/-- The literals of the free series at `a` of the sign `t` are `a^t`. -/
-theorem hasLiteral_freeSeries {a : Sym} {t : Sign} {b : Sym} {s' : Sign}
-    (h : CfgSeries.HasLiteral (freeSeries a t) b s') : b = a ∧ s' = t := by
+/-- The literals of the series of an argument at `a` of the sign `t` are `a^t`. -/
+theorem hasLiteral_typeSeries {a : Sym} {t : Sign} {u : Term Sym} {b : Sym} {s' : Sign}
+    (h : CfgSeries.HasLiteral (typeSeries a t u) b s') : b = a ∧ s' = t := by
   obtain ⟨E, hE, hp⟩ := h
-  have hE' : CfgSeries.exp (CfgSeries.single (CfgLiterals.literalConfiguration t a) 1) E ≠ 0 :=
-    fun h0 => hE (by rw [freeSeries, CfgSeries.smul_apply, h0, mul_zero])
+  have hE' : CfgSeries.exp (CfgSeries.single (CfgLiterals.literalOf t a u) 1) E ≠ 0 :=
+    fun h0 => hE (by rw [typeSeries, CfgSeries.smul_apply, h0, mul_zero])
   obtain ⟨rfl, rfl⟩ :=
-    Prod.mk.inj (Set.mem_singleton_iff.1 (CfgSeries.supportedOn_exp_literal t a E hE' hp))
+    Prod.mk.inj (Set.mem_singleton_iff.1 (CfgSeries.supportedOn_exp_literalOf t a u E hE' hp))
   exact ⟨rfl, rfl⟩
 
-/-- **The free point meets the free test in `[ ]`**: `E_a[e^{[a^t(y)]} · e⁻¹ e^{[a^{-t}(y)]}]`
-is `[ ]`, for either sign `t`, as the meet of the exponentials is `e [ ]`. -/
-theorem expect_freeSeries_mul_freeSeries_flip (a : Sym) (t : Sign) :
-    CfgSeries.expect {a} (freeSeries a t * freeSeries a t.flip) = 1 := by
-  rw [freeSeries, freeSeries, CfgSeries.smul_mul', CfgSeries.mul_smul', CfgSeries.expect_smul,
-    CfgSeries.expect_smul, CfgSeries.expect_exp_mul_exp_literal, smul_smul, smul_smul,
+/-- The literals of the free series at `a` of the sign `t` are `a^t`. -/
+theorem hasLiteral_freeSeries {a : Sym} {t : Sign} {b : Sym} {s' : Sign}
+    (h : CfgSeries.HasLiteral (freeSeries a t) b s') : b = a ∧ s' = t :=
+  hasLiteral_typeSeries (u := .var 0) h
+
+/-- **The series of an argument meets the free series of the other sign in `[ ]`**:
+`E_a[w_t e^{[a^t(u)]} · w_{-t} e^{[a^{-t}(y)]}]` is `[ ]`, for either sign `t` and every argument
+`u`, as the meet of the exponentials is `e [ ]` and the weights multiply to `e⁻¹`. -/
+theorem expect_typeSeries_mul_freeSeries_flip (a : Sym) (t : Sign) (u : Term Sym) :
+    CfgSeries.expect {a} (typeSeries a t u * freeSeries a t.flip) = 1 := by
+  rw [typeSeries, freeSeries, CfgSeries.smul_mul', CfgSeries.mul_smul', CfgSeries.expect_smul,
+    CfgSeries.expect_smul, CfgSeries.expect_exp_literalOf_mul_exp_literal, smul_smul, smul_smul,
     freeWeight_mul_freeWeight_flip,
     ENNReal.inv_mul_cancel expScalar_one_ne_zero (CfgSeries.expScalar_ne_top ENNReal.one_ne_top),
     one_smul]
+
+/-- **The free point meets the free test in `[ ]`**: `E_a[e^{[a^t(y)]} · e⁻¹ e^{[a^{-t}(y)]}]`
+is `[ ]`, for either sign `t`. -/
+theorem expect_freeSeries_mul_freeSeries_flip (a : Sym) (t : Sign) :
+    CfgSeries.expect {a} (freeSeries a t * freeSeries a t.flip) = 1 :=
+  expect_typeSeries_mul_freeSeries_flip a t (.var 0)
 
 /-- **The free type `P_f`** on `o`, at a focus `q` that accepts `[ ]`: the point `e^{[o⁺(y)]}`
 and the test `e⁻¹ e^{[o⁻(y)]}`. -/
@@ -172,14 +199,19 @@ theorem side_freeType (q : CfgSeries Sym → Prop) (hq : q 1) (o : Sym) (t : Sig
 
 variable [DecidableEq Sym]
 
-/-- Renaming `o ↦ l` takes the free series at `o` to that at `l`, with its sign: the renaming
-changes the symbols of literals only. -/
-theorem relabel_swap_freeSeries (o l : Sym) (t : Sign) :
-    CfgSeries.relabel (Equiv.swap o l) (freeSeries o t) = freeSeries l t := by
-  rw [freeSeries, freeSeries, CfgSeries.relabel, CfgSeries.pushforward_smul,
+/-- Renaming `o ↦ l` takes the series of an argument at `o` to that at `l`, with its sign and
+argument: the renaming changes the symbols of literals only, not their arguments. -/
+theorem relabel_swap_typeSeries (o l : Sym) (t : Sign) (u : Term Sym) :
+    CfgSeries.relabel (Equiv.swap o l) (typeSeries o t u) = typeSeries l t u := by
+  rw [typeSeries, typeSeries, CfgSeries.relabel, CfgSeries.pushforward_smul,
     CfgSeries.pushforward_exp (Configuration.relabel_mul _) rfl, CfgSeries.pushforward_single,
-    CfgLiterals.literalConfiguration, CfgLiterals.literalConfiguration, Configuration.relabel_mk]
+    CfgLiterals.literalOf, CfgLiterals.literalOf, Configuration.relabel_mk]
   simp [GroundSemantics.relabelClause, GroundSemantics.relabelItem]
+
+/-- Renaming `o ↦ l` takes the free series at `o` to that at `l`, with its sign. -/
+theorem relabel_swap_freeSeries (o l : Sym) (t : Sign) :
+    CfgSeries.relabel (Equiv.swap o l) (freeSeries o t) = freeSeries l t :=
+  relabel_swap_typeSeries o l t (.var 0)
 
 variable {Atom : Type w}
 
@@ -219,6 +251,12 @@ theorem leafTests_freeInterpretation (l : Sym) :
       {Additive.ofMul (freeSeries l (s l).flip)} := by
   show (freeType q hq o).leaf l (s l).flip = _
   rw [CfgSeries.AtomType.leaf, side_freeType, Set.image_singleton, relabel_swap_freeSeries]
+
+/-- The series of the free type at the leaf `l` with the sign `t'`: the free series at `l`. -/
+theorem mem_leaf_freeType {l : Sym} {t' : Sign} {v : Additive (CfgSeries Sym)} :
+    v ∈ (freeType q hq o).leaf l t' ↔ v = Additive.ofMul (freeSeries l t') := by
+  rw [CfgSeries.AtomType.leaf, side_freeType, Set.image_singleton, relabel_swap_freeSeries,
+    Set.mem_singleton_iff]
 
 /-! ## Step (S1) -/
 

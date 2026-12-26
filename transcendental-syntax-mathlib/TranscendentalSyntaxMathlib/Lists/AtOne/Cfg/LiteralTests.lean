@@ -13,14 +13,20 @@ constant times `∑_K f(K) K|_b`", and "A test `e^{[a^-(t')]}` meets `e^{[a^+(t)
 the exponential of the lone literal `[a^{-s}(y)]` deletes its literals `a^s(t)`, weights kept,
 infinite ones included.
 
-* **Lone literals** (`CfgLiterals.literalConfiguration`, `CfgLiterals.ofFamily_lones`): the
-  configuration `[a^t(y)]`, and its `n`-th power, `n` lone literals with distinct variables.
+* **Lone literals** (`CfgLiterals.literalOf`, `CfgLiterals.literalConfiguration`,
+  `CfgLiterals.literalOf_var`): the configuration `[a^t(u)]` of one literal with the argument `u`,
+  and the lone literal `[a^t(y)]` for `u = y`.
+* **Copies of a single literal** (`CfgLiterals.copies`, `CfgLiterals.ofFamily_copies`,
+  `CfgLiterals.ofFamily_lones`): `n` copies of `[a^t(u)]`, for an argument `u` that is `y` or
+  closed, with distinct variables, are its `n`-th power; so `n` lone literals with distinct
+  variables are the `n`-th power of `[a^t(y)]`.
 * **Deleting literals** (`Configuration.deleteOn`): the configuration of the items that are no
   literal on `A`, a filter of items (`Configuration.filterItems`). It keeps products, `[ ]`,
   finite products and powers (`Configuration.deleteOn_mul`, `Configuration.deleteOn_one`,
   `Configuration.deleteOnHom`, `Configuration.deleteOn_prod`, `Configuration.deleteOn_pow`),
-  composes (`Configuration.deleteOn_deleteOn`), and removes exactly the heads on `A`
-  (`Configuration.mem_heads_deleteOn`).
+  composes (`Configuration.deleteOn_deleteOn`), removes exactly the heads on `A`
+  (`Configuration.mem_heads_deleteOn`), and takes a literal on `A` to `[ ]`
+  (`Configuration.deleteOn_literalOf_of_mem`).
 * **One symbol** (`CfgSeries.expect_ofFamily_mul_exp_literal`,
   `CfgSeries.expect_single_mul_exp_literal`, `CfgSeries.expect_mul_exp_literal`): by the count
   of `Cfg/Wires.lean` for lone literals (`CfgWires.expectCount_family_of_forall`), the complete
@@ -31,22 +37,25 @@ infinite ones included.
   `CfgSeries.expect_mul_prod_exp_literal`): by (E1) and (E2), one symbol at a time, and for a
   series term by term: executing `A` beside the product of the exponentials of the lone literals
   is the image of the series along deleting (`CfgSeries.pushforward`).
-* **The meet of dual exponentials** (`CfgSeries.expect_exp_mul_exp_literal`):
-  `E_a[e^{[a^t(y)]} · e^{[a^{-t}(y)]}] = e [ ]`, where `e` is `expScalar 1`.
-* **The configurations of products** (`CfgSeries.supportedOn_prod_exp_literal`,
-  `CfgSeries.le_prod_apply_prod`): those of a product of exponentials of lone literals at the
-  symbols of `B` are the products of powers of the lone literals, and a product of series has at
-  least the product of the weights of the factors at the product of configurations.
+* **The meet of dual exponentials** (`CfgSeries.expect_exp_literalOf_mul_exp_literal`,
+  `CfgSeries.expect_exp_mul_exp_literal`): `E_a[e^{[a^t(u)]} · e^{[a^{-t}(y)]}] = e [ ]` for every
+  argument `u`, where `e` is `expScalar 1`.
+* **The configurations of products** (`CfgSeries.supportedOn_prod_exp_single`,
+  `CfgSeries.supportedOn_prod_exp_literal`, `CfgSeries.le_prod_apply_prod`): those of a product
+  of the exponentials of configurations `C a`, `a ∈ B`, are the products of powers of the `C a`,
+  the lone literals at the symbols of `B` for instance, and a product of series has at least the
+  product of the weights of the factors at the product of configurations.
 
-Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.vars`, `Sign`,
-`Sign.flip`. Package declarations used: `Configuration.filterItems`,
+Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.vars`, `Term.subst`,
+`Term.mem_vars_subst`, `Sign`, `Sign.flip`. Package declarations used: `Configuration.filterItems`,
 `Configuration.filterItems_mul`, `Configuration.filterItems_ofMultiset`,
 `Configuration.filterItems_filterItems`, `Configuration.filterItems_congr`,
 `Configuration.filterItems_of_forall` (from `Lists/ConfigurationAlgebra/ItemMaps.lean`);
-`IsLiteralOn`, `isLiteralOn_rename`, `isLiteralOn_union`, `isLiteralOn_iff_head`,
-`Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`,
-`Configuration.FVarOf`, `Configuration.mk_map_rename`, `Configuration.heads`,
-`Configuration.heads_mul`, `Configuration.heads_one`, `Configuration.Free`,
+`IsLiteralOn`, `isLiteralOn_rename`, `isLiteralOn_union`, `isLiteralOn_iff_head`, `Item.head`,
+`Item.subst_eq_self`, `Term.subst_eq_self`, `Configuration.mk`, `Configuration.ind`,
+`Configuration.ofMultiset_coe`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
+`Configuration.ofFamily_sum_elim`, `Configuration.FVarOf`, `Configuration.mk_map_rename`,
+`Configuration.heads`, `Configuration.heads_mul`, `Configuration.heads_one`, `Configuration.Free`,
 `Configuration.free_iff_heads`, `Configuration.free_mul`, `Configuration.free_one` (from
 `Lists/ConfigurationAlgebra/` and `Lists/AtOne/Series.lean`); `Configuration.ofFamily_sum_elim_eq`,
 `exists_bound`, `CfgWires.family`, `CfgWires.expectCount_family_of_forall`,
@@ -76,14 +85,27 @@ namespace CfgLiterals
 
 variable {S : Type u}
 
+/-- **The configuration of a single literal** `[a^t(u)]`. -/
+def literalOf (t : Sign) (a : S) (u : Term S) : Configuration S :=
+  Configuration.mk [.literal ⟨t, a, u⟩]
+
 /-- **The configuration of a lone literal** `[a^t(y)]`. -/
 def literalConfiguration (t : Sign) (a : S) : Configuration S :=
   Configuration.mk [.literal ⟨t, a, .var 0⟩]
 
+/-- The lone literal is the single literal with the argument `y`. -/
+theorem literalOf_var (t : Sign) (a : S) : literalOf t a (.var 0) = literalConfiguration t a :=
+  rfl
+
+/-- The one head of `[a^t(u)]` is `(t, a)`. -/
+theorem mem_heads_literalOf {t : Sign} {a : S} {u : Term S} {p : Sign × S} :
+    p ∈ (literalOf t a u).heads ↔ p = (t, a) := by
+  simp [literalOf, listHeads, Item.head, eq_comm]
+
 /-- The one head of `[a^t(y)]` is `(t, a)`. -/
 theorem mem_heads_literalConfiguration {t : Sign} {a : S} {p : Sign × S} :
-    p ∈ (literalConfiguration t a).heads ↔ p = (t, a) := by
-  simp [literalConfiguration, listHeads, Item.head, eq_comm]
+    p ∈ (literalConfiguration t a).heads ↔ p = (t, a) :=
+  mem_heads_literalOf
 
 /-- A lone literal with any variable is `[a^t(y)]`. -/
 theorem mk_literal_var (t : Sign) (a : S) (V : ℕ) :
@@ -95,40 +117,65 @@ theorem mk_literal_var (t : Sign) (a : S) (V : ℕ) :
   rw [literalConfiguration, ← Configuration.mk_map_rename (Equiv.swap 0 V)
     [.literal ⟨t, a, .var 0⟩], List.map_cons, List.map_nil, h]
 
-/-- `n` lone literals `a^t(y)` with the variables `V, …, V + n - 1`. -/
-def lones (t : Sign) (a : S) (V n : ℕ) : Fin n → Item S :=
-  fun j => .literal ⟨t, a, .var (V + j)⟩
+/-! ## Copies of a single literal -/
 
-/-- One lone literal is `[a^t(y)]`. -/
-theorem ofFamily_lones_one (t : Sign) (a : S) (V : ℕ) :
-    Configuration.ofFamily (lones t a V 1) = literalConfiguration t a := by
-  rw [Configuration.ofFamily, Fin.univ_val_map, List.ofFn_succ, List.ofFn_zero,
-    Configuration.ofMultiset_coe, ← mk_literal_var t a V]
-  rfl
+/-- The variables of a term with every variable turned into `m` are `m`. -/
+theorem eq_of_mem_vars_subst_const {u : Term S} {m x : ℕ}
+    (hx : x ∈ (u.subst fun _ => .var m).vars) : x = m := by
+  obtain ⟨_, _, h⟩ := TranscendentalSyntax.Term.mem_vars_subst.1 hx
+  simpa [Term.vars] using h
 
-/-- **Powers of a lone literal**: `n` lone literals with distinct variables are the `n`-th power
-of `[a^t(y)]`. -/
-theorem ofFamily_lones (t : Sign) (a : S) (V : ℕ) :
-    ∀ n, Configuration.ofFamily (lones t a V n) = literalConfiguration t a ^ n
+/-- `n` copies of the literal `a^t(u)`, the variables of the copy `j` turned into `V + j`. -/
+def copies (t : Sign) (a : S) (u : Term S) (V n : ℕ) : Fin n → Item S :=
+  fun j => .literal ⟨t, a, u.subst fun _ => .var (V + j)⟩
+
+/-- A copy of a single literal whose argument is `y` or closed is the literal. -/
+theorem mk_copy {u : Term S} (hu : u = .var 0 ∨ u.vars = []) (t : Sign) (a : S) (V : ℕ) :
+    Configuration.mk [.literal ⟨t, a, u.subst fun _ => .var V⟩] = literalOf t a u := by
+  rcases hu with rfl | hu
+  · exact mk_literal_var t a V
+  · rw [Contraction.Term.subst_eq_self fun x hx => by simp [hu] at hx]
+    rfl
+
+/-- **Powers of a single literal**: `n` copies of a single literal whose argument is `y` or
+closed are its `n`-th power. -/
+theorem ofFamily_copies {u : Term S} (hu : u = .var 0 ∨ u.vars = []) (t : Sign) (a : S)
+    (V : ℕ) : ∀ n, Configuration.ofFamily (copies t a u V n) = literalOf t a u ^ n
   | 0 => by
     rw [pow_zero, Configuration.ofFamily, Finset.univ_eq_empty, Finset.empty_val,
       Multiset.map_zero, ← Multiset.coe_nil, Configuration.ofMultiset_coe]
     rfl
   | n + 1 => by
-    have hap : ∀ x, Configuration.FVarOf x (lones t a V n) →
-        ¬Configuration.FVarOf x (lones t a (V + n) 1) := by
+    have hap : ∀ x, Configuration.FVarOf x (copies t a u V n) →
+        ¬Configuration.FVarOf x (copies t a u (V + n) 1) := by
       rintro x ⟨j, hj⟩ ⟨j', hj'⟩
+      have h₁ := eq_of_mem_vars_subst_const (u := u) (m := V + j) hj
+      have h₂ := eq_of_mem_vars_subst_const (u := u) (m := V + n + j') hj'
       have hlt : (j : ℕ) < n := j.isLt
-      simp [lones, TranscendentalSyntax.Item.vars, Term.vars] at hj hj'
       omega
-    have he : lones t a V (n + 1) = Sum.elim (lones t a V n) (lones t a (V + n) 1) ∘
+    have he : copies t a u V (n + 1) = Sum.elim (copies t a u V n) (copies t a u (V + n) 1) ∘
         finSumFinEquiv.symm := by
       funext j
       induction j using Fin.lastCases with
-      | last => simp [lones]
-      | cast j => simp [lones]
+      | last => simp [copies]
+      | cast j => simp [copies]
     rw [he, Configuration.ofFamily_comp_equiv, Configuration.ofFamily_sum_elim hap,
-      ofFamily_lones t a V n, ofFamily_lones_one, pow_succ]
+      ofFamily_copies hu t a V n, pow_succ]
+    congr 1
+    rw [Configuration.ofFamily, Fin.univ_val_map, List.ofFn_succ, List.ofFn_zero,
+      Configuration.ofMultiset_coe, ← mk_copy hu t a (V + n)]
+    rfl
+
+/-- `n` lone literals `a^t(y)` with the variables `V, …, V + n - 1`. -/
+def lones (t : Sign) (a : S) (V n : ℕ) : Fin n → Item S :=
+  fun j => .literal ⟨t, a, .var (V + j)⟩
+
+/-- **Powers of a lone literal**: `n` lone literals with distinct variables are the `n`-th power
+of `[a^t(y)]`, as copies of `[a^t(y)]`. -/
+theorem ofFamily_lones (t : Sign) (a : S) (V : ℕ) :
+    ∀ n, Configuration.ofFamily (lones t a V n) = literalConfiguration t a ^ n := fun n => by
+  rw [show lones t a V n = copies t a (.var 0) V n from rfl, ofFamily_copies (Or.inl rfl),
+    literalOf_var]
 
 end CfgLiterals
 
@@ -225,13 +272,18 @@ theorem deleteOn_ofFamily_sum_elim {A : Set S} {ι κ : Type*} [Fintype ι] [Fin
     zero_add]
   rfl
 
-/-- Deleting the literals on `A` from a lone literal on `A` leaves `[ ]`. -/
-theorem deleteOn_literalConfiguration_of_mem {A : Set S} {t : Sign} {a : S} (ha : a ∈ A) :
-    (AtOne.CfgLiterals.literalConfiguration t a).deleteOn A = 1 := by
+/-- Deleting the literals on `A` from a single literal on `A` leaves `[ ]`. -/
+theorem deleteOn_literalOf_of_mem {A : Set S} {t : Sign} {a : S} (u : Term S) (ha : a ∈ A) :
+    (AtOne.CfgLiterals.literalOf t a u).deleteOn A = 1 := by
   classical
-  rw [AtOne.CfgLiterals.literalConfiguration, deleteOn, filterItems_mk, one_def]
+  rw [AtOne.CfgLiterals.literalOf, deleteOn, filterItems_mk, one_def]
   congr 1
   simp [IsLiteralOn, ha]
+
+/-- Deleting the literals on `A` from a lone literal on `A` leaves `[ ]`. -/
+theorem deleteOn_literalConfiguration_of_mem {A : Set S} {t : Sign} {a : S} (ha : a ∈ A) :
+    (AtOne.CfgLiterals.literalConfiguration t a).deleteOn A = 1 :=
+  deleteOn_literalOf_of_mem (.var 0) ha
 
 end Contraction.Configuration
 
@@ -319,15 +371,21 @@ theorem expect_mul_exp_literal {a : S} (s : Sign) (σ : CfgSeries S)
 
 /-! ## Several symbols -/
 
-/-- The literals of the exponential of a lone literal are those of the lone literal. -/
-theorem supportedOn_exp_literal (t : Sign) (a : S) :
-    (exp (single (CfgLiterals.literalConfiguration t a) 1)).SupportedOn
+/-- The literals of the exponential of a single literal are those of the literal. -/
+theorem supportedOn_exp_literalOf (t : Sign) (a : S) (u : Term S) :
+    (exp (single (CfgLiterals.literalOf t a u) 1)).SupportedOn
       fun K => K.heads ⊆ {(t, a)} :=
   SupportedOn.exp (fun K K' hK hK' => by
       rw [Configuration.heads_mul]
       exact Set.union_subset hK hK')
     (by rw [Configuration.heads_one]; exact Set.empty_subset _)
-    (supportedOn_single (fun _ hp => CfgLiterals.mem_heads_literalConfiguration.1 hp) 1)
+    (supportedOn_single (fun _ hp => CfgLiterals.mem_heads_literalOf.1 hp) 1)
+
+/-- The literals of the exponential of a lone literal are those of the lone literal. -/
+theorem supportedOn_exp_literal (t : Sign) (a : S) :
+    (exp (single (CfgLiterals.literalConfiguration t a) 1)).SupportedOn
+      fun K => K.heads ⊆ {(t, a)} :=
+  supportedOn_exp_literalOf t a (.var 0)
 
 /-- **Several symbols**: executing the symbols of `A` beside the product of the exponentials of
 the lone literals `[a^{-sg a}(y)]` deletes the literals of a configuration on `A`, when those on
@@ -385,40 +443,53 @@ theorem expect_mul_prod_exp_literal (sg : S → Sign) (A : Finset S) (σ : CfgSe
 
 /-! ## The meet of dual exponentials -/
 
-/-- **The meet of the exponentials of two dual lone literals**:
-`E_a[e^{[a^t(y)]} · e^{[a^{-t}(y)]}] = e [ ]`, where `e` is `expScalar 1`: at the size `n`, the
-`n!` bijections of the literals, each with the contraction `[ ]`, of the weight `1/(n!)^2`. -/
-theorem expect_exp_mul_exp_literal (t : Sign) (a : S) :
-    expect {a} (exp (single (CfgLiterals.literalConfiguration t a) 1) *
+/-- **The meet of the exponential of a single literal and of the dual lone literal**:
+`E_a[e^{[a^t(u)]} · e^{[a^{-t}(y)]}] = e [ ]`, where `e` is `expScalar 1`, for every argument
+`u`: at the size `n`, the `n!` bijections of the literals, each with the contraction `[ ]`, of the
+weight `1/(n!)^2`. -/
+theorem expect_exp_literalOf_mul_exp_literal (t : Sign) (a : S) (u : Term S) :
+    expect {a} (exp (single (CfgLiterals.literalOf t a u) 1) *
         exp (single (CfgLiterals.literalConfiguration t.flip a) 1)) = expScalar 1 • 1 := by
   rw [expect_mul_exp_literal t _ fun K hK s' hs' =>
-      (Prod.mk.inj (Set.mem_singleton_iff.1 (supportedOn_exp_literal t a K hK hs'))).1,
+      (Prod.mk.inj (Set.mem_singleton_iff.1 (supportedOn_exp_literalOf t a u K hK hs'))).1,
     pushforward_exp (Configuration.deleteOn_mul _) (Configuration.deleteOn_one _),
     pushforward_single,
-    Configuration.deleteOn_literalConfiguration_of_mem (Set.mem_singleton a), exp_single_one,
+    Configuration.deleteOn_literalOf_of_mem u (Set.mem_singleton a), exp_single_one,
     single_eq_smul, single_one_one]
+
+/-- **The meet of the exponentials of two dual lone literals**:
+`E_a[e^{[a^t(y)]} · e^{[a^{-t}(y)]}] = e [ ]`. -/
+theorem expect_exp_mul_exp_literal (t : Sign) (a : S) :
+    expect {a} (exp (single (CfgLiterals.literalConfiguration t a) 1) *
+        exp (single (CfgLiterals.literalConfiguration t.flip a) 1)) = expScalar 1 • 1 :=
+  expect_exp_literalOf_mul_exp_literal t a (.var 0)
 
 /-! ## The configurations of products -/
 
-/-- The configurations of a product of exponentials of lone literals at the symbols of `B` are
-the products of powers of the lone literals. -/
-theorem supportedOn_prod_exp_literal (sg : S → Sign) (B : Finset S) :
-    (∏ a ∈ B, exp (single (CfgLiterals.literalConfiguration (sg a) a) 1)).SupportedOn
-      fun E => ∃ n : S → ℕ, E = ∏ a ∈ B, CfgLiterals.literalConfiguration (sg a) a ^ n a := by
+/-- The configurations of a product of exponentials of configurations `C a`, `a ∈ B`, are the
+products of their powers. -/
+theorem supportedOn_prod_exp_single {T : Type*} (C : T → Configuration S) (B : Finset T) :
+    (∏ a ∈ B, exp (single (C a) 1)).SupportedOn
+      fun E => ∃ n : T → ℕ, E = ∏ a ∈ B, C a ^ n a := by
   classical
   have hP : ∀ E E' : Configuration S,
-      (∃ n : S → ℕ, E = ∏ a ∈ B, CfgLiterals.literalConfiguration (sg a) a ^ n a) →
-      (∃ n : S → ℕ, E' = ∏ a ∈ B, CfgLiterals.literalConfiguration (sg a) a ^ n a) →
-      ∃ n : S → ℕ, E * E' = ∏ a ∈ B, CfgLiterals.literalConfiguration (sg a) a ^ n a := by
+      (∃ n : T → ℕ, E = ∏ a ∈ B, C a ^ n a) → (∃ n : T → ℕ, E' = ∏ a ∈ B, C a ^ n a) →
+      ∃ n : T → ℕ, E * E' = ∏ a ∈ B, C a ^ n a := by
     rintro _ _ ⟨n, rfl⟩ ⟨m, rfl⟩
     exact ⟨n + m, by rw [← Finset.prod_mul_distrib]; simp only [Pi.add_apply, pow_add]⟩
-  have h1 : ∃ n : S → ℕ, (1 : Configuration S) =
-      ∏ a ∈ B, CfgLiterals.literalConfiguration (sg a) a ^ n a :=
+  have h1 : ∃ n : T → ℕ, (1 : Configuration S) = ∏ a ∈ B, C a ^ n a :=
     ⟨0, by simp only [Pi.zero_apply, pow_zero, Finset.prod_const_one]⟩
   refine SupportedOn.prod hP h1 B fun a ha => SupportedOn.exp hP h1 (supportedOn_single
     ⟨Pi.single a 1, ?_⟩ 1)
   rw [Finset.prod_eq_single a (fun b _ hb => by rw [Pi.single_eq_of_ne hb, pow_zero])
     fun h => absurd ha h, Pi.single_eq_same, pow_one]
+
+/-- The configurations of a product of exponentials of lone literals at the symbols of `B` are
+the products of powers of the lone literals. -/
+theorem supportedOn_prod_exp_literal (sg : S → Sign) (B : Finset S) :
+    (∏ a ∈ B, exp (single (CfgLiterals.literalConfiguration (sg a) a) 1)).SupportedOn
+      fun E => ∃ n : S → ℕ, E = ∏ a ∈ B, CfgLiterals.literalConfiguration (sg a) a ^ n a :=
+  supportedOn_prod_exp_single _ B
 
 /-- The weight of a product of two series at a product of configurations is at least the product
 of their weights. -/
