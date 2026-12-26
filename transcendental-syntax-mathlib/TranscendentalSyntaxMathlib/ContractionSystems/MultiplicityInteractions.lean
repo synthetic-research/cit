@@ -25,6 +25,45 @@ are the accepted interactions, whose values are the classes of their residuals.
   `m = 1_{A₁} + ⋯ + 1_{Aₙ}`; `famLinkFactor_accepted_indicator_add`: with two stages, on `A` and
   then on `B`, `c_m(Γ) = 2^{k(Γ)}` on `Int_{A ∪ B,R}(X)`, where `k(Γ)` is the number of free links
   of `Γ` on `A ∩ B`.
+
+The package declarations used are:
+* `LinearContractionSystem` with `TypesKept`, `Natural`, `Local`, `Staged` and `Unitary`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
+* `GroupoidOver` with `toValued`, `series` and `FiniteInEachDegree`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`);
+* `IndexedFamily` and `ValuedGroupoid.indexedFamilies`
+  (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`);
+* `IndexedFamily.posMap_injective`, `IndexedFamily.PairProperty.pairSets_map_val` and
+  `IndexedFamily.PairProperty.val_eq_map_of_hom`
+  (`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`);
+* `ValuedGroupoid.algebraTerm` (`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`);
+* `ValuedGroupoid.comap`, `ValuedGroupoid.keeps_comap`,
+  `ValuedGroupoid.algebraSeries_eq_of_fullyFaithful_of_term` and
+  `ValuedGroupoid.algebraSeries_eq_series`
+  (`TranscendentalSyntaxMathlib/Algebra/FullSubgroupoids.lean`);
+* `IsFree` (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`), `EdgeOn`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`) and `selectionOn`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean`);
+* `GroupoidOver.FamPos`, `posMap`, `positionsFunctor`, `famTyp` and `famTyp_posMap`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`);
+* `GroupoidOver.IsInteraction`, `ConnectedInteractions` and `connectedValued`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean`);
+* `GroupoidOver.isInteraction_selectionOn_iff`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean`);
+* `algebraExecution` (`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`);
+* `MultiplicityOperators.indicator`, `support_indicator` and `support_add_nat`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
+* `multiplicitySelection`, `algebraMultiplicityExecution`, `foldl_algebraExecution`,
+  `GroupoidOver.famLinkFactor`, `isInteraction_multiplicitySelection_iff`,
+  `famLinkFactor_indicator_add`, `constantCoeff_series`,
+  `connectedValued_multiplicitySelection_weight` and
+  `seriesLog_coefficientwise_algebraMultiplicityExpectation`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean`);
+* `GroupoidOver.Accepted`, `residualFunctor`, `pairs_eq_of_hom`, `isFamMatching_accepted`,
+  `famValue_eq_single` and `famContract_ne_zero`
+  (`TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean`).
+
+No core declaration is used.
 -/
 
 namespace Contraction

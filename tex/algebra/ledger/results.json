@@ -4785,55 +4785,55 @@
    "end_line": 764,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
-   "status_class": "partly Lean",
-   "status": "partly Lean: on the class algebra with infinitely many positions over a characteristic-zero field, for a groupoid over R_k with finite hom-sets, through Theorem thm:contraction-correspondence for the selection Contraction.LinearContractionSystem.multiplicitySelection in place of Lemma lem:valuation(3) and (5), Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraMultiplicityExpectation, over the connected interactions on |m| complete for R, Contraction.LinearContractionSystem.GroupoidOver.isInteraction_multiplicitySelection_iff, with the weights c_m(Gamma) w(Gamma), Contraction.LinearContractionSystem.GroupoidOver.connectedValued_multiplicitySelection_weight; the stages, Contraction.LinearContractionSystem.GroupoidOver.foldl_algebraExecution_series; with two stages, c_m(Gamma) = 2^{k(Gamma)}, Contraction.LinearContractionSystem.GroupoidOver.connectedValued_indicator_add_weight; in stellar resolution, Contraction.labelledSystem_seriesLog_coefficientwise_algebraMultiplicityExpectation and Contraction.labelledSystem_foldl_algebraExecution_series; at main 3eb4e7d8; by hand: a programme as a groupoid over R_k of stellar resolution, and that the classes with nonzero value are those of Int_{|m|,R}(X), with val(Gamma) the class of the residual, as in Theorem thm:contraction-correspondence, proof in the paper; computed, checks M1 to M4 of Appendix app:checks, for programmes with trivial groups",
+   "status_class": "Lean",
+   "status": "Lean: in stellar resolution with infinitely many positions over a characteristic-zero field, read on its algebra Lambda, Contraction.labelledAlgEquiv, with E_{m,R} and the execution on Lambda, Contraction.labelledMultiplicityExpectation and Contraction.labelledMultiplicityExecution, for a programme X with finite hom-sets: the sum over the classes of Int_{|m|,R}(X), each with the weight c_m(Gamma) w(Gamma) and its residual, Contraction.LabelledProgramme.multiplicityInteractionGroupoidOver and Contraction.LabelledProgramme.labelledSeries_multiplicityInteractionGroupoidOver; the stages, Contraction.LabelledProgramme.foldl_labelledExecution_series; with two stages, c_m(Gamma) = 2^{k(Gamma)}, Contraction.LabelledProgramme.famLinkFactor_interactionGroupoid_indicator_add; through the same sum for every linear contraction system with (C1) to (C4) and (U), with infinitely many positions over a characteristic-zero field, for a groupoid over R_k with finite hom-sets, Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid, at main 9f6ba01d; computed, checks M1 to M4 of Appendix app:checks, for programmes with trivial groups",
    "lean": [
     {
-     "name": "Contraction.LinearContractionSystem.multiplicitySelection",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 183
+     "name": "Contraction.labelledAlgEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean",
+     "line": 345
     },
     {
-     "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraMultiplicityExpectation",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 624
-    },
-    {
-     "name": "Contraction.LinearContractionSystem.GroupoidOver.isInteraction_multiplicitySelection_iff",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 564
-    },
-    {
-     "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued_multiplicitySelection_weight",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 607
-    },
-    {
-     "name": "Contraction.LinearContractionSystem.GroupoidOver.foldl_algebraExecution_series",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 635
-    },
-    {
-     "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued_indicator_add_weight",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 660
-    },
-    {
-     "name": "Contraction.labelledSystem_seriesLog_coefficientwise_algebraMultiplicityExpectation",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingCounts.lean",
+     "name": "Contraction.labelledMultiplicityExpectation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStagingCounts.lean",
      "line": 77
     },
     {
-     "name": "Contraction.labelledSystem_foldl_algebraExecution_series",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledStagingCounts.lean",
-     "line": 89
+     "name": "Contraction.labelledMultiplicityExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStagingCounts.lean",
+     "line": 107
+    },
+    {
+     "name": "Contraction.LabelledProgramme.multiplicityInteractionGroupoidOver",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStagingCounts.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.LabelledProgramme.labelledSeries_multiplicityInteractionGroupoidOver",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStagingCounts.lean",
+     "line": 183
+    },
+    {
+     "name": "Contraction.LabelledProgramme.foldl_labelledExecution_series",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStagingCounts.lean",
+     "line": 206
+    },
+    {
+     "name": "Contraction.LabelledProgramme.famLinkFactor_interactionGroupoid_indicator_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStagingCounts.lean",
+     "line": 221
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityInteractions.lean",
+     "line": 155
     }
    ],
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 788,
-     "end_line": 800
+     "line": 784,
+     "end_line": 796
     }
    ],
    "cites": [
@@ -4858,8 +4858,8 @@
    "title": "The wire",
    "label": "ex:wire",
    "file": "sections/s5-composition.tex",
-   "line": 808,
-   "end_line": 828,
+   "line": 804,
+   "end_line": 824,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "none",
@@ -4885,8 +4885,8 @@
    "title": "Exact conditions",
    "label": "thm:classification",
    "file": "sections/s5-composition.tex",
-   "line": 839,
-   "end_line": 860,
+   "line": 835,
+   "end_line": 856,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
    "status_class": "Lean",
@@ -5012,8 +5012,8 @@
    "title": "Completeness is a conditional expectation",
    "label": "thm:tower",
    "file": "sections/s5-composition.tex",
-   "line": 956,
-   "end_line": 969,
+   "line": 952,
+   "end_line": 965,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
    "status_class": "Lean",
@@ -5078,8 +5078,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 991,
-     "end_line": 999
+     "line": 987,
+     "end_line": 995
     }
    ],
    "cites": [
@@ -5102,8 +5102,8 @@
    "title": "Staging and the module law",
    "label": "cor:series-laws",
    "file": "sections/s5-composition.tex",
-   "line": 1014,
-   "end_line": 1036,
+   "line": 1010,
+   "end_line": 1032,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "Lean",
@@ -5211,8 +5211,8 @@
    "title": "Independent parts",
    "label": "cor:independent",
    "file": "sections/s5-composition.tex",
-   "line": 1076,
-   "end_line": 1088,
+   "line": 1072,
+   "end_line": 1084,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "Lean",
@@ -5299,8 +5299,8 @@
    "title": "Staging under completeness",
    "label": "cor:staging",
    "file": "sections/s5-composition.tex",
-   "line": 1111,
-   "end_line": 1119,
+   "line": 1107,
+   "end_line": 1115,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "Lean",
@@ -5320,8 +5320,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1123,
-     "end_line": 1128
+     "line": 1119,
+     "end_line": 1124
     }
    ],
    "cites": [
@@ -5346,8 +5346,8 @@
    "title": "The semilattice action",
    "label": "prop:action",
    "file": "sections/s5-composition.tex",
-   "line": 1145,
-   "end_line": 1157,
+   "line": 1141,
+   "end_line": 1153,
    "section": "5.5",
    "section_title": "The semilattice action",
    "status_class": "Lean",
@@ -5427,8 +5427,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1182,
-     "end_line": 1194
+     "line": 1178,
+     "end_line": 1190
     }
    ],
    "cites": [
@@ -5451,8 +5451,8 @@
    "title": "Freezing",
    "label": "def:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 1221,
-   "end_line": 1232,
+   "line": 1217,
+   "end_line": 1228,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "none",
@@ -5475,8 +5475,8 @@
    "title": "When freezing commutes with execution",
    "label": "prop:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 1238,
-   "end_line": 1250,
+   "line": 1234,
+   "end_line": 1246,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -5509,8 +5509,8 @@
    "title": "Structural maximality is completeness after freezing",
    "label": "cor:structural-closure",
    "file": "sections/s5-composition.tex",
-   "line": 1270,
-   "end_line": 1278,
+   "line": 1266,
+   "end_line": 1274,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -5519,8 +5519,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1281,
-     "end_line": 1288
+     "line": 1277,
+     "end_line": 1284
     }
    ],
    "cites": [
@@ -5543,8 +5543,8 @@
    "title": "Privacy",
    "label": "def:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1307,
-   "end_line": 1322,
+   "line": 1303,
+   "end_line": 1318,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -5569,8 +5569,8 @@
    "title": "Weighted staging",
    "label": "thm:weighted-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1332,
-   "end_line": 1339,
+   "line": 1328,
+   "end_line": 1335,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "Lean",
@@ -5735,8 +5735,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1403,
-     "end_line": 1422
+     "line": 1399,
+     "end_line": 1418
     }
    ],
    "cites": [
@@ -5765,8 +5765,8 @@
    "title": "A filter replaces (P2)",
    "label": "cor:filter",
    "file": "sections/s5-composition.tex",
-   "line": 1490,
-   "end_line": 1502,
+   "line": 1486,
+   "end_line": 1498,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -5800,8 +5800,8 @@
    "title": "Privacy with (P2) on $A \\setminus B$",
    "label": "cor:privacy-sharp",
    "file": "sections/s5-composition.tex",
-   "line": 1523,
-   "end_line": 1535,
+   "line": 1519,
+   "end_line": 1531,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -5833,8 +5833,8 @@
    "title": "Privacy is needed",
    "label": "ex:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1561,
-   "end_line": 1585,
+   "line": 1557,
+   "end_line": 1581,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -5857,8 +5857,8 @@
    "title": "At one",
    "label": "cor:at-one",
    "file": "sections/s5-composition.tex",
-   "line": 1611,
-   "end_line": 1619,
+   "line": 1607,
+   "end_line": 1615,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -5873,8 +5873,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1626,
-     "end_line": 1632
+     "line": 1622,
+     "end_line": 1628
     }
    ],
    "cites": [],
@@ -5896,8 +5896,8 @@
    "title": "At one, with complex weights",
    "label": "cor:at-one-complex",
    "file": "sections/s5-composition.tex",
-   "line": 1640,
-   "end_line": 1656,
+   "line": 1636,
+   "end_line": 1652,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -5906,8 +5906,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1659,
-     "end_line": 1686
+     "line": 1655,
+     "end_line": 1682
     }
    ],
    "cites": [
@@ -5931,8 +5931,8 @@
    "title": "Collapsing a stage",
    "label": "ex:collapse-stage",
    "file": "sections/s5-composition.tex",
-   "line": 1691,
-   "end_line": 1708,
+   "line": 1687,
+   "end_line": 1704,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -5958,8 +5958,8 @@
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1716,
-   "end_line": 1726,
+   "line": 1712,
+   "end_line": 1722,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -5979,8 +5979,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1733,
-     "end_line": 1737
+     "line": 1729,
+     "end_line": 1733
     }
    ],
    "cites": [
@@ -6003,8 +6003,8 @@
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1759,
-   "end_line": 1770,
+   "line": 1755,
+   "end_line": 1766,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
@@ -6034,8 +6034,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1779,
-     "end_line": 1790
+     "line": 1775,
+     "end_line": 1786
     }
    ],
    "cites": [
@@ -6056,8 +6056,8 @@
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1813,
-   "end_line": 1840,
+   "line": 1809,
+   "end_line": 1836,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -6083,8 +6083,8 @@
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1874,
-   "end_line": 1885,
+   "line": 1870,
+   "end_line": 1881,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",
@@ -8943,8 +8943,8 @@
   },
   {
    "file": "sections/s5-composition.tex",
-   "line": 1424,
-   "end_line": 1431,
+   "line": 1420,
+   "end_line": 1427,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",

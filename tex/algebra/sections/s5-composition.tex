@@ -762,28 +762,24 @@ set of symbols contains $f$. With two stages, on $A$ and then on $B$, the factor
 $c_m(\Gamma)$ is $2^{k(\Gamma)}$, where $k(\Gamma)$ is the number of free
 links of $\Gamma$ on $A \cap B$.
 \end{corollary}
-% status: partly Lean: on the class algebra with infinitely many positions
-% over a characteristic-zero field, for a groupoid over R_k with finite
-% hom-sets, through Theorem thm:contraction-correspondence for the selection
-% Contraction.LinearContractionSystem.multiplicitySelection in place of
-% Lemma lem:valuation(3) and (5),
-% Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraMultiplicityExpectation,
-% over the connected interactions on |m| complete for R,
-% Contraction.LinearContractionSystem.GroupoidOver.isInteraction_multiplicitySelection_iff,
-% with the weights c_m(Gamma) w(Gamma),
-% Contraction.LinearContractionSystem.GroupoidOver.connectedValued_multiplicitySelection_weight;
-% the stages,
-% Contraction.LinearContractionSystem.GroupoidOver.foldl_algebraExecution_series;
+% status: Lean: in stellar resolution with infinitely many positions over a
+% characteristic-zero field, read on its algebra Lambda,
+% Contraction.labelledAlgEquiv, with E_{m,R} and the execution on Lambda,
+% Contraction.labelledMultiplicityExpectation and
+% Contraction.labelledMultiplicityExecution, for a programme X with finite
+% hom-sets: the sum over the classes of Int_{|m|,R}(X), each with the weight
+% c_m(Gamma) w(Gamma) and its residual,
+% Contraction.LabelledProgramme.multiplicityInteractionGroupoidOver and
+% Contraction.LabelledProgramme.labelledSeries_multiplicityInteractionGroupoidOver;
+% the stages, Contraction.LabelledProgramme.foldl_labelledExecution_series;
 % with two stages, c_m(Gamma) = 2^{k(Gamma)},
-% Contraction.LinearContractionSystem.GroupoidOver.connectedValued_indicator_add_weight;
-% in stellar resolution,
-% Contraction.labelledSystem_seriesLog_coefficientwise_algebraMultiplicityExpectation
-% and Contraction.labelledSystem_foldl_algebraExecution_series;
-% at main 3eb4e7d8; by hand: a programme as a groupoid over R_k of stellar
-% resolution, and that the classes with nonzero value are those of
-% Int_{|m|,R}(X), with val(Gamma) the class of the residual, as in Theorem
-% thm:contraction-correspondence, proof in the paper; computed, checks M1 to
-% M4 of Appendix app:checks, for programmes with trivial groups
+% Contraction.LabelledProgramme.famLinkFactor_interactionGroupoid_indicator_add;
+% through the same sum for every linear contraction system with (C1) to (C4)
+% and (U), with infinitely many positions over a characteristic-zero field,
+% for a groupoid over R_k with finite hom-sets,
+% Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid,
+% at main 9f6ba01d; computed, checks M1 to M4 of Appendix app:checks, for
+% programmes with trivial groups
 
 \begin{proof}
 By Definition~\ref{def:multiplicity}(4), $\E_{m,R} = \E_{(m,R)}$ for the

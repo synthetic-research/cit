@@ -28,6 +28,35 @@ The proof reads the programme over `R_k` of stellar resolution (`LabelledProgram
 where `Int_{|m|,R}(X)` is `GroupoidOver.Accepted (Function.support m) R` by Paper I's Lemma 4.12,
 *The stellar reading* (`LabelledProgramme.toAccepted`), and applies Corollary 5.12 over the
 execution (`GroupoidOver.series_multiplicityInteractionGroupoid`).
+
+The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
+`Label` (`PlacedLabelledConfiguration.lean`); `LabelledConfigurationAlgebra`
+(`LabelledConfiguration.lean`); `labelledSystem` with `labelledSystem_typesKept`,
+`labelledSystem_natural`, `labelledSystem_local`, `labelledSystem_staged` and
+`labelledSystem_unitary` (`LabelledContractionSystem.lean`); `labelledAlgEquiv`
+(`ForgetLabelledPositions.lean`); `LabelledLists` (`LabelledLists.lean`); `labelledExecution`,
+`map_algebraExecution`, `GroupoidOver.labelledSeries`, `GroupoidOver.labelledSeries_eq_map`,
+`GroupoidOver.overConfigurations`, and `LabelledProgramme` with `toGroupoidOver`, `toProgramme`,
+`series`, `series_eq_map` and `FiniteInEachDegree` (`LabelledProgrammes.lean`); `famResidual_eq`
+(`ProgrammeInteractions.lean`); and `LabelledProgramme.InteractionGroupoid`, `toAccepted`,
+`toAcceptedFullyFaithful`, `essSurj_toAccepted`, `residualFunctor` and `solvable_of_mem`
+(`ProgrammeExecutions.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
+`ClassAlgebra` (`ClassAlgebra.lean`); `Configurations`, `GroupoidOver.toValued` and
+`GroupoidOver.series_eq_of_fullyFaithful` (`ConfigurationGroupoid.lean`); `EdgeOn`
+(`SelectedContractions.lean`); `GroupoidOver.posMap` and `famTyp`
+(`PlacedFamilies.lean`); `algebraMultiplicityExpectation` (`ClassSeries.lean`); `algebraExecution`
+and `constantCoeff_algebraExecution` (`SeriesLaws.lean`); `coefficientwise`,
+`coeff_coefficientwise`, `constantCoeff_coefficientwise` and `MultiplicityOperators.indicator`
+(`MultiplicityOperators.lean`); `algebraMultiplicityExpectation_apply_one`,
+`algebraMultiplicityExecution`, `foldl_algebraExecution`, `GroupoidOver.famLinkFactor` and
+`GroupoidOver.constantCoeff_series` (`StagingCounts.lean`); and
+`GroupoidOver.famLinkFactor_image`, `multiplicityInteractionGroupoid`,
+`series_multiplicityInteractionGroupoid` and `famLinkFactor_accepted_indicator_add`
+(`MultiplicityInteractions.lean`). From `TranscendentalSyntaxMathlib/Algebra/`: `seriesExp`,
+`seriesLog`, `constantCoeff_seriesExp`, `map_seriesExp` and `map_seriesLog` (`PowerSeries.lean`);
+`GroupoidOver` (`GroupoidsOver.lean`); `ValuedGroupoid.indexedFamilies` (`IndexedFamilies.lean`);
+`IndexedFamily.MarkedPairs` and `IndexedFamily.PairProperty.val_eq_map_of_hom`
+(`FamilyComponents.lean`); and `IsFree` (`Selections.lean`). No core declaration is used.
 -/
 
 namespace Contraction
