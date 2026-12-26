@@ -118,6 +118,7 @@
     "proofs:lem:cut-out",
     "proofs:prop:free-bases",
     "proofs:thm:diagonal-classes",
+    "proofs:lem:registers",
     "prop:finite-tests",
     "proofs:thm:rec-tight",
     "copying:ex-clause",
@@ -4578,13 +4579,13 @@
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7853,
-     "end_line": 7989
+     "line": 7871,
+     "end_line": 8007
     },
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8015,
-     "end_line": 8033
+     "line": 8033,
+     "end_line": 8051
     }
    ],
    "cites": [
@@ -8133,11 +8134,12 @@
     {
      "file": "sections/app-proofs-proofs.tex",
      "line": 6213,
-     "end_line": 6614
+     "end_line": 6630
     }
    ],
    "cites": [
-    "lem:stars"
+    "lem:stars",
+    "lem:free-action"
    ],
    "cites_sections": [
     "sec:every-formula"
@@ -8147,7 +8149,7 @@
     "proofs:thm:every-formula"
    ],
    "fingerprint": "2250223dff2b82c6",
-   "proof_fingerprint": "4b8b24b9871b3586",
+   "proof_fingerprint": "65e61305da5f5f95",
    "statement": "Let $G$ be a unit-free formula, and $\\lambda$ the series of the linking of\na proof of $G$ that uses the mix rule $m$ times.\n\\begin{enumerate}\n\\item Let $\\foc$ stack on a shift set $\\Theta'$ along a configuration $E_0$\n  without literals, with a positive number in $\\Theta'$, and interpret\n  every atom by the register type $A_{\\Theta'}$. Then for every scalar $f$\n  that $\\foc$ accepts and every $j \\in \\Theta'$, some test of $G$ meets\n  $\\lambda$ in $f + m j E_0$.\n\\item Let $\\foc$ accept only scalars with finite weights, isolate a\n  configuration $E_0$ without literals, and add along $E_0$ with a gain\n  from some level; interpret every atom by the key type with the budget $n\n  + 1$, where $n$ is the number of tensors of $G$. Then for all scalars\n  $f_0, \\dots, f_m$ that $\\foc$ accepts, some test of $G$ meets $\\lambda$\n  in $f_0 + f_1 + \\dots + f_m$.\n\\end{enumerate}",
    "checks": []
   },
@@ -8169,8 +8171,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6616,
-     "end_line": 6677
+     "line": 6632,
+     "end_line": 6693
     }
    ],
    "cites": [],
@@ -8250,8 +8252,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6679,
-     "end_line": 6987
+     "line": 6695,
+     "end_line": 7003
     }
    ],
    "cites": [
@@ -8432,8 +8434,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 6989,
-     "end_line": 7032
+     "line": 7005,
+     "end_line": 7050
     }
    ],
    "cites": [
@@ -8454,7 +8456,7 @@
     "proofs:thm:linkable"
    ],
    "fingerprint": "0ce16ecbfee48098",
-   "proof_fingerprint": "b33252225a15861c",
+   "proof_fingerprint": "a2e5d525ad2fdb97",
    "statement": "Consider \\tgt\\ types, and let $G$ be a unit-free formula. Parts~(1)\nand~(2) hold at every focus that stacks on a shift set, along some\nconfiguration without literals, that holds a positive number, and at\nevery focus that meets case~(2) of Lemma~\\ref{proofs:lem:registers}.\n\\begin{enumerate}\n\\item For the series $\\lambda$ of a proof net of $G$ and a scalar $r$,\n  $\\lambda + r$ is a uniform point exactly when $\\foc$ absorbs $r$.\n\\item If $\\lambda + r$ is a uniform point, for the series $\\lambda$ of a\n  mix net of $G$ that is not a proof net and a scalar $r$, then $\\foc$ is\n  absorbing.\n\\item If $\\foc$ stacks on a gapped shift set, or meets case~(2) or\n  case~(3) of Lemma~\\ref{proofs:lem:shape}, every uniform point of $G$ is\n  $r + \\lambda$ for a scalar $r$ and the series $\\lambda$ of a mix net; so\n  if moreover $\\foc$ lies in the third class, the uniform points of $G$\n  are exactly the series of its proof nets.\n\\item At a focus that stacks on a gapped shift set, or meets case~(2) or\n  case~(3) of Lemma~\\ref{proofs:lem:shape}, the following are equivalent:\n  \\tgt\\ types\n  characterise the proofs of every unit-free formula; they characterise\n  those of $D^* \\tm D$; they characterise those of $\\alpha^* \\tm \\alpha$;\n  the focus lies in the third class.\n\\end{enumerate}",
    "checks": []
   },
@@ -8476,8 +8478,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7034,
-     "end_line": 7122
+     "line": 7052,
+     "end_line": 7140
     }
    ],
    "cites": [
@@ -8513,8 +8515,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7124,
-     "end_line": 7156
+     "line": 7142,
+     "end_line": 7174
     }
    ],
    "cites": [
@@ -8545,8 +8547,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7181,
-     "end_line": 7254
+     "line": 7199,
+     "end_line": 7272
     }
    ],
    "cites": [
@@ -8584,8 +8586,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7256,
-     "end_line": 7323
+     "line": 7274,
+     "end_line": 7341
     }
    ],
    "cites": [
@@ -8622,8 +8624,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7325,
-     "end_line": 7362
+     "line": 7343,
+     "end_line": 7380
     }
    ],
    "cites": [
@@ -8657,8 +8659,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7364,
-     "end_line": 7410
+     "line": 7382,
+     "end_line": 7428
     }
    ],
    "cites": [
@@ -8692,8 +8694,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7420,
-     "end_line": 7451
+     "line": 7438,
+     "end_line": 7469
     }
    ],
    "cites": [
@@ -8730,8 +8732,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7453,
-     "end_line": 7484
+     "line": 7471,
+     "end_line": 7502
     }
    ],
    "cites": [
@@ -8765,8 +8767,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7486,
-     "end_line": 7500
+     "line": 7504,
+     "end_line": 7518
     }
    ],
    "cites": [
@@ -8801,8 +8803,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7502,
-     "end_line": 7549
+     "line": 7520,
+     "end_line": 7567
     }
    ],
    "cites": [
@@ -8865,8 +8867,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7562,
-     "end_line": 7616
+     "line": 7580,
+     "end_line": 7634
     }
    ],
    "cites": [
@@ -8897,8 +8899,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7618,
-     "end_line": 7652
+     "line": 7636,
+     "end_line": 7670
     }
    ],
    "cites": [],
@@ -8927,8 +8929,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7654,
-     "end_line": 7708
+     "line": 7672,
+     "end_line": 7726
     }
    ],
    "cites": [
@@ -8961,8 +8963,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7712,
-     "end_line": 7754
+     "line": 7730,
+     "end_line": 7772
     }
    ],
    "cites": [
@@ -8998,8 +9000,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7756,
-     "end_line": 7777
+     "line": 7774,
+     "end_line": 7795
     }
    ],
    "cites": [
@@ -9033,8 +9035,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7779,
-     "end_line": 7797
+     "line": 7797,
+     "end_line": 7815
     }
    ],
    "cites": [
@@ -9070,8 +9072,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7799,
-     "end_line": 7851
+     "line": 7817,
+     "end_line": 7869
     }
    ],
    "cites": [
@@ -9106,8 +9108,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 7991,
-     "end_line": 8013
+     "line": 8009,
+     "end_line": 8031
     }
    ],
    "cites": [
@@ -9141,8 +9143,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8060,
-     "end_line": 8080
+     "line": 8078,
+     "end_line": 8098
     }
    ],
    "cites": [
@@ -9176,8 +9178,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8082,
-     "end_line": 8091
+     "line": 8100,
+     "end_line": 8109
     }
    ],
    "cites": [
@@ -9210,8 +9212,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8093,
-     "end_line": 8134
+     "line": 8111,
+     "end_line": 8152
     }
    ],
    "cites": [
@@ -9248,8 +9250,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8136,
-     "end_line": 8181
+     "line": 8154,
+     "end_line": 8199
     }
    ],
    "cites": [
@@ -9337,8 +9339,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8260,
-     "end_line": 8313
+     "line": 8278,
+     "end_line": 8331
     }
    ],
    "cites": [],
@@ -9373,8 +9375,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8183,
-     "end_line": 8258
+     "line": 8201,
+     "end_line": 8276
     }
    ],
    "cites": [
@@ -9442,8 +9444,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8315,
-     "end_line": 8381
+     "line": 8333,
+     "end_line": 8399
     }
    ],
    "cites": [
@@ -9505,8 +9507,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8383,
-     "end_line": 8590
+     "line": 8401,
+     "end_line": 8608
     }
    ],
    "cites": [
@@ -9634,8 +9636,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8592,
-     "end_line": 8612
+     "line": 8610,
+     "end_line": 8630
     }
    ],
    "cites": [
@@ -9673,8 +9675,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8614,
-     "end_line": 8643
+     "line": 8632,
+     "end_line": 8661
     }
    ],
    "cites": [
@@ -9711,8 +9713,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8645,
-     "end_line": 8675
+     "line": 8663,
+     "end_line": 8693
     }
    ],
    "cites": [
@@ -9747,8 +9749,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8677,
-     "end_line": 8751
+     "line": 8695,
+     "end_line": 8769
     }
    ],
    "cites": [
@@ -9785,8 +9787,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8753,
-     "end_line": 8861
+     "line": 8771,
+     "end_line": 8879
     }
    ],
    "cites": [
@@ -9822,8 +9824,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8863,
-     "end_line": 8905
+     "line": 8881,
+     "end_line": 8923
     }
    ],
    "cites": [
@@ -9858,8 +9860,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 8907,
-     "end_line": 9051
+     "line": 8925,
+     "end_line": 9069
     }
    ],
    "cites": [
@@ -9897,8 +9899,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9053,
-     "end_line": 9133
+     "line": 9071,
+     "end_line": 9151
     }
    ],
    "cites": [
@@ -9936,8 +9938,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9135,
-     "end_line": 9170
+     "line": 9153,
+     "end_line": 9188
     }
    ],
    "cites": [
@@ -9974,8 +9976,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9172,
-     "end_line": 9187
+     "line": 9190,
+     "end_line": 9205
     }
    ],
    "cites": [
@@ -10008,8 +10010,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9189,
-     "end_line": 9250
+     "line": 9207,
+     "end_line": 9268
     }
    ],
    "cites": [
@@ -10079,8 +10081,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9252,
-     "end_line": 9269
+     "line": 9270,
+     "end_line": 9287
     }
    ],
    "cites": [
@@ -10116,8 +10118,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-proofs.tex",
-     "line": 9271,
-     "end_line": 9384
+     "line": 9289,
+     "end_line": 9402
     }
    ],
    "cites": [
@@ -14676,6 +14678,7 @@
     "cfg:prop-no-points",
     "cfg:lem-promotion-proofs",
     "cfg:thm-four-lifts",
+    "cfg:thm-one-lift",
     "cfg:thm-single-lifts",
     "cfg:thm-closure-kinds",
     "cfg:thm-atomic",
@@ -14763,6 +14766,7 @@
     "cfg:prop-imll-units",
     "cfg:rem-mll-unit",
     "cfg:thm-crossed",
+    "cfg:prop-no-points",
     "cfg:lem-responses",
     "cfg:thm-two-lifts",
     "cfg:rem-both-lifts",
@@ -15228,7 +15232,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 1627,
-     "end_line": 1860
+     "end_line": 1862
     }
    ],
    "cites": [
@@ -15245,7 +15249,7 @@
     "cfg:rem-mll-unit"
    ],
    "fingerprint": "6d977f81101394ba",
-   "proof_fingerprint": "de035e9edc6c4bd7",
+   "proof_fingerprint": "e7238f51c8889b2c",
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$ and unit-free multiplicative\nlinear logic.\n\\begin{enumerate}\n\\item At every focus, the empty one included, let $\\Gamma = {\\vdash}\n  \\ell_1, \\dots, \\ell_n, G$, where the $\\ell_i$ are literals, $G$ is a\n  tensor of literals $m_1, \\dots, m_n$, and the occurrences of each atom\n  among the $\\ell_i$ have one sign and those among the $m_j$ the other.\n  The uniform points of $\\Gamma$ are exactly the series of its proof\n  nets. In particular $e^w$ is the only uniform point of ${\\vdash}\n  \\alpha^*, \\alpha$.\n\\item At a focus that accepts an invertible scalar $\\lambda\\emptyconf$,\n  $0 < \\lambda < \\infty$, and some other scalar, the uniform points of\n  every sequent are exactly the series of its proof nets.\n\\item At the focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, the\n  uniform points of a sequent are exactly the series $\\lambda^{1 - \\chi}\n  e^\\pi$, for $\\pi$ a mix net, where $\\chi$ is the number of axiom links\n  of $\\pi$ minus the number of tensors of the sequent.\n\\item At the focus $\\eqto{\\zs}$ and at the empty focus, the uniform\n  points of ${\\vdash} \\alpha^*, \\alpha, \\alpha^* \\tp \\alpha^*, \\alpha \\tp\n  \\alpha$ include series that are no multiple of the series of a proof\n  net.\n\\end{enumerate}",
    "checks": []
   },
@@ -15303,8 +15307,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 1863,
-     "end_line": 2007
+     "line": 1865,
+     "end_line": 2009
     }
    ],
    "cites": [
@@ -15343,8 +15347,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2010,
-     "end_line": 2534
+     "line": 2012,
+     "end_line": 2537
     }
    ],
    "cites": [
@@ -15370,7 +15374,7 @@
     "cfg:thm-crossed"
    ],
    "fingerprint": "85dbeaf3a6d0b5d1",
-   "proof_fingerprint": "a3363538b27d6040",
+   "proof_fingerprint": "d43cb22b38d06826",
    "statement": "Theorem~\\ref{cfg:thm-mll}(2) does not extend to the unit. Let $0 < \\mu <\n\\infty$ and $\\mu \\ne 1$. Both scalars that $\\foc_{1,\\mu}$ accepts are maps $\\cunitp \\to\n\\cunitm$ (Proposition~\\ref{cfg:prop-slack}(2)), so the sequent ${\\vdash}\n\\unitm$, whose cut-free proofs all use the nullary mix rule, has two\nuniform points, as $\\unitm$ has two points in Chu spaces over $\\{0, 1\\}$\n\\cite[Rem.~6.2]{DevarajanHughesPlotkinPratt2026}; and no scalar is a map\n$\\cunitm \\to \\cunitp$, the direction that the binary mix rule needs. The\nfailure persists in the intuitionistic fragment, which has no sequent\n${\\vdash} \\unitm$. The cut-free proofs of $H, H \\vdash \\unitp$ with\natomic axioms all have the linking\n$\\rho_{\\mathrm{id}}$, and $e^{\\rho_{\\mathrm{sw}}}$ is the series of no\nproof: the series of every proof is a uniform point at every focus\n(Proposition~\\ref{cfg:prop-imll-units}(1)), and $e^{\\rho_{\\mathrm{sw}}}$\nis not one at the empty focus. Yet $e^{\\rho_{\\mathrm{sw}}}$ is a uniform\npoint at $\\foc_{1,\\mu}$, and at many other foci $\\foc_F$\n(Theorem~\\ref{cfg:thm-crossed}). Read as the one-sided sequent it stands\nfor, the sequent has a cut-free proof with the linking\n$\\rho_{\\mathrm{sw}}$ in multiplicative linear logic with units and both\nmix rules, with one nullary and one binary mix, and every such proof uses\nboth mix rules, equally often; once the units are erased, both\nlinkings are mix nets of ${\\vdash} N, N$, and neither is a proof net\n(Lemma~\\ref{cfg:lem-mix-units}). So $e^{\\rho_{\\mathrm{sw}}}$ is uniform at\n$\\foc_{1,\\mu}$, although no reading of the binary mix rule is sound there\n(Theorem~\\ref{cfg:thm-sound}(4)); the nullary rule is sound there, read\nas $\\emptyconf$ or as $\\mu\\emptyconf$ (Theorem~\\ref{cfg:thm-sound}(2)).\nNot every linking of a cut-free proof with both mix rules gives a uniform\npoint there: the sequent\n\\begin{leftdisplay}\n&(((\\alpha \\multimap \\unitp) \\multimap \\unitp) \\multimap \\alpha)\n  \\multimap \\unitp \\vdash \\unitp\n\\end{leftdisplay}\nhas one linking, that of a cut-free proof with one binary and one nullary\nmix, and every cut-free proof of it uses both mix rules; but at every\nnonempty focus other than the $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda <\n\\infty$, it has no uniform point.\n\nAt $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, the maps\n$\\lambda\\emptyconf \\colon \\cunitp \\to \\cunitm$ and\n$\\lambda^{-1}\\emptyconf \\colon \\cunitm \\to \\cunitp$ are inverse\n(Proposition~\\ref{cfg:prop-slack}(2) and~(3)); so the units are\nisomorphic, and \\slack\\ types form an isoMIX category\n\\cite[Def.~6.5 and Lemma~6.6]{CockettSeely1997}. Murawski and Ong note\nthat such models have a map from $(\\alpha \\multimap \\unitp) \\multimap\n\\unitp$ to $\\alpha$, while the sequent $(\\alpha \\multimap \\unitp)\n\\multimap \\unitp \\vdash \\alpha$ has no proof\n\\cite[p.~271]{MurawskiOng2003}. So it is here. At\n$\\eqto{\\lambda\\emptyconf}$, $(B \\multimap \\cunitp) \\multimap \\cunitp$ has\nthe points and the tests of $B$, and the series $e^w$ of the only linking\nof this sequent is a uniform point; it is the series of a cut-free proof\nwith one binary and one nullary mix, with the mix rules read as in\nTheorem~\\ref{cfg:thm-sound}(3) and the rules of the units as in\nLemma~\\ref{cfg:lem-unit-proofs}(2). At $\\foc_{1,\\mu}$ the sequent has no\nuniform point, so by Proposition~\\ref{cfg:prop-imll-units}(1) it has no\nproof, and $e^w$ is the series of none. The proofs are in\nAppendix~\\ref{cfg:app-mll-unit}.",
    "checks": []
   },
@@ -15392,8 +15396,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2010,
-     "end_line": 2534
+     "line": 2012,
+     "end_line": 2537
     }
    ],
    "cites": [
@@ -15417,7 +15421,7 @@
     "cfg:rem-mll-unit"
    ],
    "fingerprint": "0a535cbe6c9dd4f3",
-   "proof_fingerprint": "a3363538b27d6040",
+   "proof_fingerprint": "d43cb22b38d06826",
    "statement": "Let $F$ be a finite nonempty set of positive numbers, and consider\n\\slack\\ types at $\\foc_F$ and the sequent $H, H \\vdash \\unitp$ with its\ncrossed linking $\\rho_{\\mathrm{sw}}$, defined before\nRemark~\\ref{cfg:rem-mll-unit}.\n\\begin{enumerate}\n\\item For every reading of $\\alpha$ as a \\slack\\ type on any object of\n  $\\Kar(\\Cfg)$, with $e^{\\rho_{\\mathrm{sw}}}$ formed from the identity of\n  that object at each of its two pairs, $e^{\\rho_{\\mathrm{sw}}}$ meets\n  every point of $H \\ctp H$ in $\\emptyconf$.\n\\item For every $t \\in F$, $e^{\\rho_{\\mathrm{sw}}}$ is a uniform point\n  at $\\foc_F$ exactly when it is one at $\\foc_{F/t}$. If $1 \\in F$, the\n  following are equivalent: $e^{\\rho_{\\mathrm{sw}}}$ is a uniform point;\n  it is a map $H \\ctp H \\to \\cunitp$ for every reading of $\\alpha$ as\n  in~(1); every factorisation of $F$ is tight.\n\\item It is not a uniform point when $F$ is a geometric progression of\n  four terms or more. It is one when $F$ has at most five elements and is\n  not such a progression, and when $F$ has at most eight elements and\n  contains no geometric progression of four terms. It is one at\n  $\\foc_{1,2,3,4,8}$, and not at $\\foc_{1,2,3,4,6,8}$, nor at $\\foc_F$\n  for $F = \\{1, \\frac43, 2, \\frac83, 3, 4, 6, 12, 18\\}$, which contains\n  no geometric progression of four terms; so nine is the least number of\n  elements of a set $F$ without such a progression at whose focus\n  $e^{\\rho_{\\mathrm{sw}}}$ is not a uniform point.\n\\end{enumerate}",
    "checks": []
   },
@@ -15429,8 +15433,8 @@
    "title": "Merging copies",
    "label": "cfg:lem-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 1849,
-   "end_line": 1861,
+   "line": 1857,
+   "end_line": 1869,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15439,8 +15443,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2537,
-     "end_line": 2574
+     "line": 2540,
+     "end_line": 2582
     }
    ],
    "cites": [
@@ -15450,6 +15454,8 @@
    "cites_sections": [],
    "cited_by": [
     "cfg:thm-count-depth",
+    "cfg:prop-no-points",
+    "cfg:thm-four-lifts",
     "cfg:thm-single-lifts",
     "cfg:lem-formula-trees",
     "cfg:prop-rational-means",
@@ -15462,7 +15468,7 @@
     "cfg:lem-reading"
    ],
    "fingerprint": "5edb2c4edbaf91f4",
-   "proof_fingerprint": "2566ca2424e0cf93",
+   "proof_fingerprint": "872438fa264e19c7",
    "statement": "For every object $B$ of $\\Kar(\\Cfg)$ there are morphisms $J^B_n \\colon\nB^{\\otimes n} \\to {!B}$, $n \\ge 0$, invariant under the symmetries of\n$B^{\\otimes n}$, with\n\\begin{leftdisplay}\n&\\textstyle\\sum_{n \\ge 0} J^B_n \\circ Q^B_n = \\mathrm{id}_{!B}, \\qquad\n  Q^B_n \\circ J^B_n = P_n, \\qquad Q^B_n \\circ J^B_j = \\zs \\quad (n \\ne\n  j).\n\\end{leftdisplay}\nSo $u^! = \\sum_n J^B_n \\circ u^{\\otimes n}$ for every point $u$ of $B$,\nand ${!f} \\circ J^B_n = J^C_n \\circ f^{\\otimes n}$ for every morphism $f\n\\colon B \\to C$.",
    "checks": []
   },
@@ -15474,8 +15480,8 @@
    "title": "Proofs with tensor conclusions",
    "label": "cfg:lem-tensor-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1888,
-   "end_line": 1896,
+   "line": 1898,
+   "end_line": 1906,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15484,8 +15490,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2641,
-     "end_line": 2661
+     "line": 2649,
+     "end_line": 2669
     }
    ],
    "cites": [
@@ -15512,8 +15518,8 @@
    "title": "The count lift",
    "label": "cfg:thm-count-depth",
    "file": "sections/s8-configurations.tex",
-   "line": 1899,
-   "end_line": 1911,
+   "line": 1909,
+   "end_line": 1921,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15522,8 +15528,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2664,
-     "end_line": 2770
+     "line": 2672,
+     "end_line": 2780
     }
    ],
    "cites": [
@@ -15539,7 +15545,6 @@
     "cfg:app-extensions"
    ],
    "cited_by": [
-    "cfg:prop-no-points",
     "cfg:thm-one-lift",
     "cfg:thm-single-lifts",
     "cfg:thm-closure-kinds",
@@ -15547,7 +15552,7 @@
     "cfg:lem-uniform-responses"
    ],
    "fingerprint": "609f62077aec502d",
-   "proof_fingerprint": "49640595aad52728",
+   "proof_fingerprint": "ff7cf5c2010fbfbf",
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$, and $d, m \\ge 1$.\n\\begin{enumerate}\n\\item At every focus and for every lift, $Q_m$ is the only uniform point\n  of ${!\\alpha} \\vdash \\alpha^{\\otimes m}$, and the series of each of its\n  proofs.\n\\item At every focus that accepts a scalar other than $\\zs$, the uniform\n  points of ${!^d\\alpha} \\vdash \\alpha^{\\otimes m}$ for the count lift\n  are exactly the series $\\sigma \\circ Q_T$ of its cut-free proofs, for\n  the trees $T$ of depth $d$ with $m$ leaves and the bijections $\\sigma$\n  of Lemma~\\ref{cfg:lem-tensor-proofs}.\n\\end{enumerate}",
    "checks": []
   },
@@ -15559,8 +15564,8 @@
    "title": "Sharpness",
    "label": "cfg:rem-count-sharp",
    "file": "sections/s8-configurations.tex",
-   "line": 1936,
-   "end_line": 1946,
+   "line": 1946,
+   "end_line": 1956,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15587,8 +15592,8 @@
    "title": "Sequents without uniform points, and classical MELL",
    "label": "cfg:prop-no-points",
    "file": "sections/s8-configurations.tex",
-   "line": 1954,
-   "end_line": 1968,
+   "line": 1964,
+   "end_line": 1978,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15597,15 +15602,16 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2773,
-     "end_line": 2805
+     "line": 2783,
+     "end_line": 2821
     }
    ],
    "cites": [
     "cfg:prop-rigid",
     "cfg:thm-sound",
+    "cfg:lem-unit-proofs",
     "cfg:lem-wires",
-    "cfg:thm-count-depth",
+    "cfg:lem-merging",
     "cfg:prop-slack",
     "cfg:lem-closure-kinds",
     "copying:lem-cut-series"
@@ -15613,7 +15619,7 @@
    "cites_sections": [],
    "cited_by": [],
    "fingerprint": "bce518034af4519b",
-   "proof_fingerprint": "0b6210ce936b8eb7",
+   "proof_fingerprint": "c3b48c3ef1e2b2f4",
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$.\n\\begin{enumerate}\n\\item At every focus and for every lift, ${!(\\alpha \\tp \\beta)} \\vdash\n  {!\\alpha} \\tp {!\\beta}$, $\\alpha \\vdash {!\\alpha}$, $\\alpha \\vdash\n  {!!\\alpha}$, $\\alpha \\vdash \\unitp$, ${\\vdash} \\alpha$, ${\\vdash}\n  {!\\alpha}$ and ${\\vdash} {!!\\alpha}$ have no uniform point, and no\n  proof.\n\\item At every focus and for every lift, $\\dig$ is the only uniform point\n  of ${!\\alpha} \\vdash {!!\\alpha}$.\n\\item In each of the three kinds, at every focus that accepts some\n  scalar, and for every lift, ${\\vdash} {?\\alpha}$ has a uniform point,\n  and no proof.\n\\end{enumerate}",
    "checks": []
   },
@@ -15625,8 +15631,8 @@
    "title": "Proofs with an exponential conclusion",
    "label": "cfg:lem-promotion-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1996,
-   "end_line": 2001,
+   "line": 2006,
+   "end_line": 2011,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15635,13 +15641,14 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2835,
-     "end_line": 2864
+     "line": 2851,
+     "end_line": 2885
     }
    ],
    "cites": [
     "cfg:lem-tensor-proofs",
-    "cfg:thm-sound"
+    "cfg:thm-sound",
+    "cfg:lem-formula-trees"
    ],
    "cites_sections": [],
    "cited_by": [
@@ -15650,7 +15657,7 @@
     "cfg:rem-one-configuration"
    ],
    "fingerprint": "c1ec0a26dfad59f6",
-   "proof_fingerprint": "31833410065a937a",
+   "proof_fingerprint": "b7ccfb445e7d3288",
    "statement": "Let $d \\ge 1$. The series of the cut-free proofs of ${!^d\\alpha} \\vdash\n{!\\alpha}$ in intuitionistic MELL with atomic axioms are exactly the\nmorphisms $\\sum_n J_n \\circ Q_{S[n \\cdot C]}$, for the templates $(S, C)$\nof depth $d$.",
    "checks": []
   },
@@ -15662,8 +15669,8 @@
    "title": "Four lifts suffice",
    "label": "cfg:thm-four-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2019,
-   "end_line": 2039,
+   "line": 2029,
+   "end_line": 2049,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15672,13 +15679,15 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2867,
-     "end_line": 2941
+     "line": 2888,
+     "end_line": 2965
     }
    ],
    "cites": [
     "cfg:thm-sound",
-    "cfg:lem-promotion-proofs"
+    "cfg:lem-promotion-proofs",
+    "cfg:lem-formula-trees",
+    "cfg:lem-merging"
    ],
    "cites_sections": [
     "cfg:app-count-depth",
@@ -15691,7 +15700,7 @@
     "cfg:rem-both-lifts"
    ],
    "fingerprint": "a9de8e6dfebc61e7",
-   "proof_fingerprint": "07806a2ba04fd29f",
+   "proof_fingerprint": "39e7aec4b2c3c2e7",
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$, at a focus that accepts\n$\\lambda\\emptyconf$ for some $0 < \\lambda < \\infty$, as every focus of\nTable~\\ref{copying:table-foci} does, and a morphism $f \\colon {!!A} \\to\n{!A}$ of $\\Kar(\\Cfg)$. The following are equivalent:\n\\begin{enumerate}\n\\item $f$ is a uniform point of ${!!\\alpha} \\vdash {!\\alpha}$ for every\n  lift;\n\\item $f$ is a uniform point of ${!!\\alpha} \\vdash {!\\alpha}$ for each of\n  the count, the capped, the tangent and the six-grade lifts;\n\\item $f$ is one of the $P_{i,j}$ and $Q_{i,j}$;\n\\item $f$ is the series of a cut-free proof of ${!!\\alpha} \\vdash\n  {!\\alpha}$ in intuitionistic MELL;\n\\item $f$ is the series of a proof of ${!!\\alpha} \\vdash {!\\alpha}$ in\n  MELL.\n\\end{enumerate}\nAt a focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, they are also\nequivalent to: $f$ is\nthe series of a proof in MELL with both mix rules, read as in\nTheorem~\\ref{cfg:thm-sound}(3).",
    "checks": []
   },
@@ -15703,8 +15712,8 @@
    "title": "One lift for each focus with four scalars",
    "label": "cfg:thm-one-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 2060,
-   "end_line": 2072,
+   "line": 2070,
+   "end_line": 2082,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15713,8 +15722,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2944,
-     "end_line": 2977
+     "line": 2968,
+     "end_line": 3010
     }
    ],
    "cites": [
@@ -15722,6 +15731,7 @@
     "cfg:prop-meets",
     "cfg:thm-count-depth",
     "cfg:lem-tensor-proofs",
+    "cfg:thm-sound",
     "cfg:thm-four-lifts"
    ],
    "cites_sections": [
@@ -15729,7 +15739,7 @@
    ],
    "cited_by": [],
    "fingerprint": "0a3efa0feecce494",
-   "proof_fingerprint": "123a982d93145b51",
+   "proof_fingerprint": "492d005a74b1768f",
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$, at a focus that accepts\npairwise distinct scalars $c_{\\mathbb{N}}$, $c_{\\mathrm{cap}}$,\n$c_{\\mathrm{tan}}$ and $c_{\\mathrm{six}}$ other than $\\zs$, with\n$c_{\\mathrm{tan}}$ finite. Let $L_M$ be the meet of the comparison lifts\nof $\\mathbf D_X^{[c_X]}$, for the test comonoids $\\mathbf D_X$ of the\ncount, capped, tangent and six-grade lifts. Then $L_M$ is a lift; the\nuniform points of ${!!\\alpha} \\vdash {!\\alpha}$ for $L_M$ are exactly the\n$P_{i,j}$ and $Q_{i,j}$; and for every $d \\ge 1$, those of ${!^d\\alpha}\n\\vdash \\alpha$ are exactly the series of its proofs. Every focus of\nTable~\\ref{copying:table-foci} other than $\\widetilde{\\Fe}$ accepts such\nscalars.",
    "checks": []
   },
@@ -15741,8 +15751,8 @@
    "title": "Single lifts",
    "label": "cfg:thm-single-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2089,
-   "end_line": 2110,
+   "line": 2099,
+   "end_line": 2120,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15751,22 +15761,23 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2980,
-     "end_line": 3040
+     "line": 3013,
+     "end_line": 3084
     }
    ],
    "cites": [
     "cfg:thm-sound",
     "cfg:thm-four-lifts",
     "cfg:thm-count-depth",
-    "cfg:lem-merging"
+    "cfg:lem-merging",
+    "cfg:lem-formula-trees"
    ],
    "cites_sections": [],
    "cited_by": [
     "cfg:rem-both-lifts"
    ],
    "fingerprint": "f3df022e46b4af38",
-   "proof_fingerprint": "a2d6c2962317e2bb",
+   "proof_fingerprint": "d207bdfc633d8f65",
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$ and the sequent ${!!\\alpha}\n\\vdash {!\\alpha}$. Say that a lift has \\emph{zero-copy tests} when every\ntest $t$ of every ${!A}$ with $c := t \\circ J_0 \\ne \\zs$ has $(t - c\n\\cdot \\weak) \\circ u^! = \\zs$ for every point $u$ of $A$; $c \\cdot\n\\weak$ is the part of $t$ without literals.\n\\begin{enumerate}\n\\item At every focus, for every lift with zero-copy tests, among them the\n  count, the capped and the least lift, and for all $j, k, l \\ge 0$, the\n  series\n  \\begin{leftdisplay}\n  f_{j;k,l} := \\textstyle\\sum_n J_n \\circ Q_{T_n}, \\qquad T_0 :=\n    (()^j), \\quad T_n := ((\\bullet)^n, ()^{kn + l}) \\ (n \\ge 1),\n  \\end{leftdisplay}\n  is a uniform point; for $j \\ne l$ it is the series of no proof.\n\\item At a focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, every\n  lift has a uniform point that is the series of no proof.\n\\item At every focus that accepts a finite scalar other than $\\zs$,\n  $\\frac12 (P_{0,0} + P_{0,2})$ is a uniform point for the tangent lift\n  and the series of no proof.\n\\end{enumerate}",
    "checks": []
   },
@@ -15778,8 +15789,8 @@
    "title": "Deeper exponentials",
    "label": "cfg:thm-deeper",
    "file": "sections/s8-configurations.tex",
-   "line": 2119,
-   "end_line": 2141,
+   "line": 2129,
+   "end_line": 2151,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15788,8 +15799,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3043,
-     "end_line": 3171
+     "line": 3087,
+     "end_line": 3215
     }
    ],
    "cites": [
@@ -15814,8 +15825,8 @@
    "title": "Trees of a formula",
    "label": "cfg:lem-formula-trees",
    "file": "sections/s8-configurations.tex",
-   "line": 2181,
-   "end_line": 2200,
+   "line": 2191,
+   "end_line": 2210,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15824,8 +15835,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3174,
-     "end_line": 3221
+     "line": 3218,
+     "end_line": 3266
     }
    ],
    "cites": [
@@ -15833,10 +15844,13 @@
     "cfg:lem-merging"
    ],
    "cites_sections": [
-    "cfg:app-merging"
+    "cfg:app-trees"
    ],
    "cited_by": [
     "copying:rem-cut-order",
+    "cfg:lem-promotion-proofs",
+    "cfg:thm-four-lifts",
+    "cfg:thm-single-lifts",
     "cfg:lem-responses",
     "cfg:thm-two-lifts",
     "cfg:rem-both-lifts",
@@ -15850,7 +15864,7 @@
     "cfg:lem-uniform-responses"
    ],
    "fingerprint": "9ea817ca4fea309a",
-   "proof_fingerprint": "6f9d935f8159672e",
+   "proof_fingerprint": "75c49ca4957f8133",
    "statement": "Let $X$ be a positive formula with units, or a list of them.\n\\begin{enumerate}\n\\item $\\sum_T J_T \\circ Q_T = \\mathrm{id}_{\\lb X \\rb}$, summed over the\n  trees of $X$; $Q_T \\circ X[u] = \\bigotimes_l u_{o(l)}$, the tensor over\n  the leaves $l$ of $T$ of the point at the leaf $o(l)$ of $X$ of which\n  $l$ is a copy; and a reordering $T'$ of $T$, with the permutation $\\pi$\n  of the leaves, has $J_{T'} = J_T \\circ \\pi$ and $Q_{T'} = \\pi^{-1}\n  \\circ Q_T$.\n\\item $Q_T \\circ J_{T'} = \\zs$ unless $T$ and $T'$ have the same shape;\n  and $Q_T \\circ J_T$ is a combination with nonnegative coefficients of\n  the permutations in $G_T$, with a positive coefficient at the identity,\n  so $Q_T \\circ J_T \\ne \\zs$.\n\\item For every object $B$ and all $k_1, \\dots, k_p \\ge 0$, $(Q^B_{k_1}\n  \\otimes \\dots \\otimes Q^B_{k_p}) \\circ \\dup^{(p)} = Q^B_{k_1 + \\dots +\n  k_p}$; and for every commutative comonoid $(D, \\omega, \\delta)$ and\n  every $f \\colon D \\to B$, $Q^B_k \\circ f^\\sharp = f^{\\otimes k} \\circ\n  \\delta^{(k)}$.\n\\end{enumerate}",
    "checks": []
   },
@@ -15862,8 +15876,8 @@
    "title": "Patterns and templates",
    "label": "cfg:def-templates",
    "file": "sections/s8-configurations.tex",
-   "line": 2245,
-   "end_line": 2270,
+   "line": 2255,
+   "end_line": 2280,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -15886,8 +15900,8 @@
    "title": "Proofs act through their responses",
    "label": "cfg:lem-responses",
    "file": "sections/s8-configurations.tex",
-   "line": 2276,
-   "end_line": 2286,
+   "line": 2286,
+   "end_line": 2296,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15896,8 +15910,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3224,
-     "end_line": 3272
+     "line": 3269,
+     "end_line": 3317
     }
    ],
    "cites": [
@@ -15923,8 +15937,8 @@
    "title": "Responses with templates come from proofs",
    "label": "cfg:lem-reconstruction",
    "file": "sections/s8-configurations.tex",
-   "line": 2293,
-   "end_line": 2297,
+   "line": 2303,
+   "end_line": 2307,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15933,8 +15947,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3386,
-     "end_line": 3641
+     "line": 3431,
+     "end_line": 3686
     }
    ],
    "cites": [
@@ -15960,8 +15974,8 @@
    "title": "The forest and repetition lifts",
    "label": "cfg:def-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2345,
-   "end_line": 2358,
+   "line": 2355,
+   "end_line": 2368,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -15986,8 +16000,8 @@
    "title": "The forest and repetition lifts are lifts",
    "label": "cfg:prop-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2363,
-   "end_line": 2369,
+   "line": 2373,
+   "end_line": 2379,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15996,8 +16010,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3644,
-     "end_line": 3670
+     "line": 3689,
+     "end_line": 3715
     }
    ],
    "cites": [
@@ -16024,8 +16038,8 @@
    "title": "Two lifts for positive sequents",
    "label": "cfg:thm-two-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2372,
-   "end_line": 2386,
+   "line": 2382,
+   "end_line": 2396,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16034,8 +16048,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4050,
-     "end_line": 4121
+     "line": 4096,
+     "end_line": 4167
     }
    ],
    "cites": [
@@ -16069,8 +16083,8 @@
    "title": "Both lifts are needed",
    "label": "cfg:rem-both-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2407,
-   "end_line": 2423,
+   "line": 2417,
+   "end_line": 2433,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16079,8 +16093,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4124,
-     "end_line": 4203
+     "line": 4170,
+     "end_line": 4249
     }
    ],
    "cites": [
@@ -16115,8 +16129,8 @@
    "title": "Rational means do not suffice",
    "label": "cfg:prop-rational-means",
    "file": "sections/s8-configurations.tex",
-   "line": 2429,
-   "end_line": 2437,
+   "line": 2439,
+   "end_line": 2447,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16125,8 +16139,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4292,
-     "end_line": 4405
+     "line": 4338,
+     "end_line": 4451
     }
    ],
    "cites": [
@@ -16156,8 +16170,8 @@
    "title": "The exponential in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 2467,
-   "end_line": 2486,
+   "line": 2477,
+   "end_line": 2496,
    "section": "8.8",
    "section_title": "The \\intv\\ and \\tgt\\ kinds",
    "status_class": "by hand",
@@ -16166,8 +16180,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4408,
-     "end_line": 4449
+     "line": 4454,
+     "end_line": 4495
     }
    ],
    "cites": [
@@ -16198,8 +16212,8 @@
    "title": "Copies under the comonoid maps",
    "label": "cfg:cor-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 2556,
-   "end_line": 2566,
+   "line": 2566,
+   "end_line": 2576,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16208,8 +16222,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2569,
-     "end_line": 2578
+     "line": 2579,
+     "end_line": 2588
     }
    ],
    "cites": [
@@ -16233,8 +16247,8 @@
    "title": "Plain terms survive",
    "label": "cfg:lem-survive",
    "file": "sections/s8-configurations.tex",
-   "line": 2646,
-   "end_line": 2658,
+   "line": 2656,
+   "end_line": 2668,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16243,8 +16257,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4452,
-     "end_line": 4472
+     "line": 4498,
+     "end_line": 4518
     }
    ],
    "cites": [
@@ -16271,8 +16285,8 @@
    "title": "Two ways to remove plain terms",
    "label": "cfg:cor-clean",
    "file": "sections/s8-configurations.tex",
-   "line": 2666,
-   "end_line": 2678,
+   "line": 2676,
+   "end_line": 2688,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16281,8 +16295,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2681,
-     "end_line": 2684
+     "line": 2691,
+     "end_line": 2694
     }
    ],
    "cites": [
@@ -16307,8 +16321,8 @@
    "title": "Support and runs",
    "label": "cfg:lem-runs",
    "file": "sections/s8-configurations.tex",
-   "line": 2686,
-   "end_line": 2699,
+   "line": 2696,
+   "end_line": 2709,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16317,8 +16331,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4475,
-     "end_line": 4507
+     "line": 4521,
+     "end_line": 4553
     }
    ],
    "cites": [
@@ -16348,8 +16362,8 @@
    "title": "Decoding at a generic input",
    "label": "cfg:lem-decode",
    "file": "sections/s8-configurations.tex",
-   "line": 2708,
-   "end_line": 2713,
+   "line": 2718,
+   "end_line": 2723,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16358,8 +16372,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4510,
-     "end_line": 4547
+     "line": 4556,
+     "end_line": 4593
     }
    ],
    "cites": [],
@@ -16382,8 +16396,8 @@
    "title": "Cut elimination with parameters",
    "label": "cfg:lem-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2720,
-   "end_line": 2724,
+   "line": 2730,
+   "end_line": 2734,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16392,8 +16406,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4550,
-     "end_line": 4731
+     "line": 4596,
+     "end_line": 4777
     }
    ],
    "cites": [
@@ -16431,8 +16445,8 @@
    "title": "Exposing a name",
    "label": "cfg:lem-expose",
    "file": "sections/s8-configurations.tex",
-   "line": 2741,
-   "end_line": 2756,
+   "line": 2751,
+   "end_line": 2766,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16441,8 +16455,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4734,
-     "end_line": 4746
+     "line": 4780,
+     "end_line": 4792
     }
    ],
    "cites": [
@@ -16468,8 +16482,8 @@
    "title": "Recognition at a generic point",
    "label": "cfg:thm-generic",
    "file": "sections/s8-configurations.tex",
-   "line": 2763,
-   "end_line": 2774,
+   "line": 2773,
+   "end_line": 2784,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16478,8 +16492,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4749,
-     "end_line": 4775
+     "line": 4795,
+     "end_line": 4821
     }
    ],
    "cites": [
@@ -16510,8 +16524,8 @@
    "title": "Reading at fresh names",
    "label": "cfg:cor-fresh",
    "file": "sections/s8-configurations.tex",
-   "line": 2787,
-   "end_line": 2795,
+   "line": 2797,
+   "end_line": 2805,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16520,8 +16534,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2798,
-     "end_line": 2803
+     "line": 2808,
+     "end_line": 2813
     }
    ],
    "cites": [
@@ -16545,8 +16559,8 @@
    "title": "Points of a term interpretation",
    "label": "cfg:lem-term-points",
    "file": "sections/s8-configurations.tex",
-   "line": 2826,
-   "end_line": 2837,
+   "line": 2836,
+   "end_line": 2847,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16555,8 +16569,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4778,
-     "end_line": 4799
+     "line": 4824,
+     "end_line": 4845
     }
    ],
    "cites": [
@@ -16584,8 +16598,8 @@
    "title": "Points are derivations",
    "label": "cfg:lem-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2843,
-   "end_line": 2848,
+   "line": 2853,
+   "end_line": 2858,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16594,8 +16608,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4802,
-     "end_line": 4822
+     "line": 4848,
+     "end_line": 4868
     }
    ],
    "cites": [
@@ -16621,8 +16635,8 @@
    "title": "Operations with atomic results",
    "label": "cfg:thm-atomic",
    "file": "sections/s8-configurations.tex",
-   "line": 2855,
-   "end_line": 2860,
+   "line": 2865,
+   "end_line": 2870,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16631,8 +16645,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4825,
-     "end_line": 4840
+     "line": 4871,
+     "end_line": 4886
     }
    ],
    "cites": [
@@ -16662,8 +16676,8 @@
    "title": "Definability",
    "label": "cfg:cor-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2870,
-   "end_line": 2874,
+   "line": 2880,
+   "end_line": 2884,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16672,8 +16686,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2877,
-     "end_line": 2886
+     "line": 2887,
+     "end_line": 2896
     }
    ],
    "cites": [
@@ -16698,8 +16712,8 @@
    "title": "Removing a continuation",
    "label": "cfg:lem-continuation",
    "file": "sections/s8-configurations.tex",
-   "line": 2906,
-   "end_line": 2915,
+   "line": 2916,
+   "end_line": 2925,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16708,8 +16722,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4843,
-     "end_line": 4866
+     "line": 4889,
+     "end_line": 4912
     }
    ],
    "cites": [],
@@ -16731,8 +16745,8 @@
    "title": "Readings at the foci",
    "label": "cfg:lem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2922,
-   "end_line": 2937,
+   "line": 2932,
+   "end_line": 2947,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16741,8 +16755,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4869,
-     "end_line": 4913
+     "line": 4915,
+     "end_line": 4959
     }
    ],
    "cites": [
@@ -16770,8 +16784,8 @@
    "title": "Two monoid foci",
    "label": "cfg:thm-monoid-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2944,
-   "end_line": 2954,
+   "line": 2954,
+   "end_line": 2964,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16780,8 +16794,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4916,
-     "end_line": 4943
+     "line": 4962,
+     "end_line": 4989
     }
    ],
    "cites": [
@@ -16810,8 +16824,8 @@
    "title": "Two unit monoids",
    "label": "cfg:thm-unit-monoids",
    "file": "sections/s8-configurations.tex",
-   "line": 2984,
-   "end_line": 2996,
+   "line": 2994,
+   "end_line": 3006,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16820,8 +16834,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4946,
-     "end_line": 4969
+     "line": 4992,
+     "end_line": 5015
     }
    ],
    "cites": [
@@ -16847,8 +16861,8 @@
    "title": "What the observations supply",
    "label": "cfg:rem-supply",
    "file": "sections/s8-configurations.tex",
-   "line": 3005,
-   "end_line": 3039,
+   "line": 3015,
+   "end_line": 3049,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16877,8 +16891,8 @@
    "title": "Intrinsic observations",
    "label": "cfg:rem-intrinsic",
    "file": "sections/s8-configurations.tex",
-   "line": 3071,
-   "end_line": 3076,
+   "line": 3081,
+   "end_line": 3086,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16905,8 +16919,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s8-configurations.tex",
-   "line": 3099,
-   "end_line": 3130,
+   "line": 3109,
+   "end_line": 3140,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -16915,8 +16929,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4972,
-     "end_line": 5080
+     "line": 5018,
+     "end_line": 5126
     }
    ],
    "cites": [
@@ -16944,8 +16958,8 @@
    "title": "Series of proofs with additives",
    "label": "cfg:def-mall-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3162,
-   "end_line": 3183,
+   "line": 3172,
+   "end_line": 3193,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "none",
@@ -16975,8 +16989,8 @@
    "title": "Cut elimination with additives",
    "label": "cfg:lem-mall-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 3185,
-   "end_line": 3190,
+   "line": 3195,
+   "end_line": 3200,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -16985,8 +16999,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5083,
-     "end_line": 5134
+     "line": 5129,
+     "end_line": 5180
     }
    ],
    "cites": [
@@ -17010,8 +17024,8 @@
    "title": "Gustave's function",
    "label": "cfg:thm-gustave",
    "file": "sections/s8-configurations.tex",
-   "line": 3202,
-   "end_line": 3224,
+   "line": 3212,
+   "end_line": 3234,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -17020,8 +17034,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5137,
-     "end_line": 5210
+     "line": 5183,
+     "end_line": 5256
     }
    ],
    "cites": [
@@ -17046,8 +17060,8 @@
    "title": "Proof structures",
    "label": "cfg:def-structures",
    "file": "sections/s8-configurations.tex",
-   "line": 3308,
-   "end_line": 3337,
+   "line": 3318,
+   "end_line": 3347,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "none",
@@ -17072,8 +17086,8 @@
    "title": "Equal series, equal structures",
    "label": "cfg:thm-equal-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3339,
-   "end_line": 3353,
+   "line": 3349,
+   "end_line": 3363,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17082,8 +17096,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5213,
-     "end_line": 5259
+     "line": 5259,
+     "end_line": 5305
     }
    ],
    "cites": [
@@ -17109,8 +17123,8 @@
    "title": "Structures and relations",
    "label": "cfg:lem-structure-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3376,
-   "end_line": 3381,
+   "line": 3386,
+   "end_line": 3391,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17119,8 +17133,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5262,
-     "end_line": 5284
+     "line": 5308,
+     "end_line": 5330
     }
    ],
    "cites": [],
@@ -17142,8 +17156,8 @@
    "title": "A structure fixes the series",
    "label": "cfg:lem-structure-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3431,
-   "end_line": 3434,
+   "line": 3441,
+   "end_line": 3444,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17152,8 +17166,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5287,
-     "end_line": 5349
+     "line": 5333,
+     "end_line": 5395
     }
    ],
    "cites": [
@@ -17183,8 +17197,8 @@
    "title": "The series of a proof fixes its relation",
    "label": "cfg:lem-series-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3500,
-   "end_line": 3515,
+   "line": 3510,
+   "end_line": 3525,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17193,8 +17207,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5352,
-     "end_line": 5445
+     "line": 5398,
+     "end_line": 5491
     }
    ],
    "cites": [
@@ -17223,8 +17237,8 @@
    "title": "Proofs with cuts",
    "label": "cfg:rem-equal-series-cuts",
    "file": "sections/s8-configurations.tex",
-   "line": 3544,
-   "end_line": 3558,
+   "line": 3554,
+   "end_line": 3568,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17250,8 +17264,8 @@
    "title": "Finite sets",
    "label": "cfg:rem-finite-sets",
    "file": "sections/s8-configurations.tex",
-   "line": 3561,
-   "end_line": 3583,
+   "line": 3571,
+   "end_line": 3593,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17276,8 +17290,8 @@
    "title": "Two elements do not separate",
    "label": "cfg:prop-two-elements",
    "file": "sections/s8-configurations.tex",
-   "line": 3586,
-   "end_line": 3602,
+   "line": 3596,
+   "end_line": 3612,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17286,8 +17300,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5448,
-     "end_line": 5576
+     "line": 5494,
+     "end_line": 5622
     }
    ],
    "cites": [
@@ -17310,8 +17324,8 @@
    "title": "Configurations are relational points",
    "label": "cfg:lem-relational-points",
    "file": "sections/s8-configurations.tex",
-   "line": 3635,
-   "end_line": 3644,
+   "line": 3645,
+   "end_line": 3654,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17320,8 +17334,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5579,
-     "end_line": 5696
+     "line": 5625,
+     "end_line": 5742
     }
    ],
    "cites": [
@@ -17350,8 +17364,8 @@
    "title": "Two configurations identify a proof",
    "label": "cfg:cor-two-configurations",
    "file": "sections/s8-configurations.tex",
-   "line": 3654,
-   "end_line": 3661,
+   "line": 3664,
+   "end_line": 3671,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17360,8 +17374,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5699,
-     "end_line": 5735
+     "line": 5745,
+     "end_line": 5781
     }
    ],
    "cites": [
@@ -17387,8 +17401,8 @@
    "title": "One configuration does not suffice",
    "label": "cfg:rem-one-configuration",
    "file": "sections/s8-configurations.tex",
-   "line": 3685,
-   "end_line": 3711,
+   "line": 3695,
+   "end_line": 3721,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17397,8 +17411,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5738,
-     "end_line": 5863
+     "line": 5784,
+     "end_line": 5909
     }
    ],
    "cites": [
@@ -17719,8 +17733,8 @@
    "title": "Units and both mix rules",
    "label": "cfg:lem-mix-units",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 2062,
-   "end_line": 2067,
+   "line": 2064,
+   "end_line": 2069,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17729,8 +17743,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2070,
-     "end_line": 2109
+     "line": 2072,
+     "end_line": 2111
     }
    ],
    "cites": [],
@@ -17754,8 +17768,8 @@
    "title": "Factorisations",
    "label": "cfg:lem-factorisations",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 2377,
-   "end_line": 2388,
+   "line": 2380,
+   "end_line": 2391,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17764,8 +17778,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2391,
-     "end_line": 2407
+     "line": 2394,
+     "end_line": 2410
     }
    ],
    "cites": [],
@@ -17787,8 +17801,8 @@
    "title": "Jumps",
    "label": "cfg:lem-jumps",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 2409,
-   "end_line": 2431,
+   "line": 2412,
+   "end_line": 2434,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17797,8 +17811,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2434,
-     "end_line": 2483
+     "line": 2437,
+     "end_line": 2486
     }
    ],
    "cites": [],
@@ -17820,8 +17834,8 @@
    "title": "Points force wires",
    "label": "cfg:lem-wires",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 2591,
-   "end_line": 2599,
+   "line": 2599,
+   "end_line": 2607,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17830,8 +17844,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2602,
-     "end_line": 2638
+     "line": 2610,
+     "end_line": 2646
     }
    ],
    "cites": [],
@@ -17854,8 +17868,8 @@
    "title": "Forest templates",
    "label": "cfg:lem-forest-templates",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3315,
-   "end_line": 3339,
+   "line": 3360,
+   "end_line": 3384,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17864,8 +17878,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3342,
-     "end_line": 3383
+     "line": 3387,
+     "end_line": 3428
     }
    ],
    "cites": [],
@@ -17888,8 +17902,8 @@
    "title": "Readings",
    "label": "cfg:lem-reading",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3711,
-   "end_line": 3728,
+   "line": 3756,
+   "end_line": 3773,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17898,8 +17912,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3731,
-     "end_line": 3801
+     "line": 3776,
+     "end_line": 3847
     }
    ],
    "cites": [
@@ -17920,7 +17934,7 @@
     "cfg:lem-uniform-responses"
    ],
    "fingerprint": "6f3c6bf4bec26eaf",
-   "proof_fingerprint": "a662bbf96298d733",
+   "proof_fingerprint": "b63763485b8999c4",
    "statement": "In the probe interpretation, let $X$ be a positive formula with units, or\na list of them.\n\\begin{enumerate}\n\\item $\\varpi_X = \\sum_C z_C$, over the labelled shapes $C$ of $X$ with\n  labels in $\\Lambda$, and $z_C = \\sum J_T \\circ (\\bigotimes_l\n  \\varpi_{\\kappa(l)})$, over the labelled trees $(T, \\kappa)$ of the shape\n  $C$.\n\\item For every tree $T$ of $X$, $Q_T$ is the series of a cut-free proof of\n  $X \\vdash D_T$. For every labelled tree $(T, \\kappa)$, $c \\cdot \\xi_{T,\n  \\kappa}$ is a test of $X$ for every lift, and $\\xi_{T, \\kappa} \\circ z_C$\n  is $\\emptyconf$ if $C$ is the shape of $(T, \\kappa)$ and $\\zs$\n  otherwise.\n\\item For the lift $L_{\\mathcal G}$, every test $t$ of $X$ with $t \\circ\n  \\varpi_X = c$ reads a law $\\nu$ in $\\mathcal G$ concentrated on codes:\n  $t \\circ z_C = \\nu(\\ulcorner C \\urcorner) \\, c$ for every $C$.\n\\end{enumerate}",
    "checks": []
   },
@@ -17932,8 +17946,8 @@
    "title": "The forest lift gives a response function",
    "label": "cfg:lem-uniform-responses",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3803,
-   "end_line": 3813,
+   "line": 3849,
+   "end_line": 3859,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17942,8 +17956,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3816,
-     "end_line": 3869
+     "line": 3862,
+     "end_line": 3915
     }
    ],
    "cites": [
@@ -17969,8 +17983,8 @@
    "title": "Square roots",
    "label": "cfg:lem-square-roots",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3875,
-   "end_line": 3878,
+   "line": 3921,
+   "end_line": 3924,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17979,8 +17993,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3881,
-     "end_line": 3895
+     "line": 3927,
+     "end_line": 3941
     }
    ],
    "cites": [],
@@ -17999,8 +18013,8 @@
    "title": "Sizes of generated laws",
    "label": "cfg:lem-generated",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3912,
-   "end_line": 3923,
+   "line": 3958,
+   "end_line": 3969,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18009,8 +18023,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3926,
-     "end_line": 3969
+     "line": 3972,
+     "end_line": 4015
     }
    ],
    "cites": [],
@@ -18032,8 +18046,8 @@
    "title": "Chains",
    "label": "cfg:lem-chain",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3971,
-   "end_line": 3976,
+   "line": 4017,
+   "end_line": 4022,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18042,8 +18056,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3979,
-     "end_line": 4014
+     "line": 4025,
+     "end_line": 4060
     }
    ],
    "cites": [
@@ -18066,8 +18080,8 @@
    "title": "From chains to templates",
    "label": "cfg:lem-global",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4016,
-   "end_line": 4020,
+   "line": 4062,
+   "end_line": 4066,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18076,8 +18090,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4023,
-     "end_line": 4047
+     "line": 4069,
+     "end_line": 4093
     }
    ],
    "cites": [
@@ -18100,8 +18114,8 @@
    "title": "Compounds",
    "label": "cfg:lem-compounds",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4221,
-   "end_line": 4229,
+   "line": 4267,
+   "end_line": 4275,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18110,8 +18124,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4232,
-     "end_line": 4249
+     "line": 4278,
+     "end_line": 4295
     }
    ],
    "cites": [],
@@ -18132,8 +18146,8 @@
    "title": "Balanced blocks",
    "label": "cfg:lem-balanced-blocks",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4251,
-   "end_line": 4259,
+   "line": 4297,
+   "end_line": 4305,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18142,8 +18156,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4262,
-     "end_line": 4289
+     "line": 4308,
+     "end_line": 4335
     }
    ],
    "cites": [],
