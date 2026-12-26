@@ -1472,7 +1472,8 @@ linear logic.
 % converse inclusions of (2) and (3), by hand, proof in the paper; of that
 % proof, Lemma BT, steps (S1) to (S5) and the rescaling, so the converse of (3)
 % for nonempty sequents with distinct leaves, at =[ ] by (S5) and at every
-% =lambda[ ] by the rescaling, also in Lean, in one set of symbols; at 49957060:
+% =lambda[ ] by the rescaling, and the converse of (2) at the foci that accept
+% two invertible scalars, also in Lean, in one set of symbols; at 49957060:
 % Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one
 % induction,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
@@ -1639,14 +1640,14 @@ linear logic.
 % count of mix rules, as in the inclusion from nets; (vi) the reading of (S1) to
 % (S5): one set of symbols, every atom on one symbol, and sequents with distinct
 % leaves, through the par of the sequent (nonempty, the paper's own scope); at
-% 977bf1c1, the converse of (2) at two invertible scalars: over every model of
-% the rules, the types of the formulas and the points of a nonempty sequent do
-% not depend on the focus,
-% Contraction.UniformPoints.SlackInterpretation.seqPoints_cons_congr, so a type
-% slack at a focus is slack at every larger one,
-% Contraction.AtOne.CfgSeries.AtomType.mono, and a uniform point of a nonempty
-% sequent at a focus is one at every focus whose outcomes the first accepts,
-% Contraction.AtOne.CfgSeries.slackUniformPoints_mono; at every focus that
+% 977bf1c1, the converse of (2) at two invertible scalars: a type slack at a
+% focus is slack at every larger one, Contraction.AtOne.CfgSeries.AtomType.mono,
+% and, over every model of the rules, the types of the formulas and the points
+% of a nonempty sequent do not depend on the focus,
+% Contraction.UniformPoints.SlackInterpretation.seqPoints_cons_congr, so a
+% uniform point of a nonempty sequent at a focus is one at every focus whose
+% outcomes the first accepts,
+% Contraction.AtOne.CfgSeries.slackUniformPoints_anti; at every focus that
 % accepts lambda[ ] and mu[ ], 0 < lambda, mu < infinity, lambda different
 % from mu, a uniform point of a nonempty sequent with distinct leaves is, by
 % the converse of (3) at =lambda[ ] and at =mu[ ], (lambda^{-1})^{|pi| - t - 1}
@@ -1661,12 +1662,13 @@ linear logic.
 % Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_iff_isProofNet_of_smul_ne;
 % two differences from the paper: (a1) the paper reads pi' = pi off the
 % support, the Lean compares the weights at [ ], with |pi| = |pi'| from one
-% pair per positive leaf; (a2) chi = 1 gives a proof net through the count of
-% the mix rules of a proof of the mix net, by Fleury and Retor\'e's theorem, as
-% in the inclusion from nets; by hand only: the converse of (2) at a focus that
-% accepts lambda[ ] and another scalar but no mu[ ] with 0 < mu < infinity
-% other than lambda, the paper's ladder case, and the paper's J_b and its exact
-% formula
+% pair per positive leaf; (a2) the paper leaves implicit that chi = 1 makes pi a
+% proof net; the Lean takes it from the count in the preamble of the proof, a
+% proof of a mix net uses chi - 1 binary mixes, for a proof of the mix net,
+% which exists by Fleury and Retor\'e's theorem, as in the inclusion from mix
+% nets of (3); by hand only: the converse of (2) at a focus that accepts
+% lambda[ ] and another scalar but no mu[ ] with 0 < mu < infinity other than
+% lambda, the paper's ladder case, and the paper's J_b and its exact formula
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
