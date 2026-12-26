@@ -58,8 +58,11 @@ morphism `s` of labelled lists is chosen (`valueRenaming`); it is unique on the 
 values (`eq_valueRenaming_of_forall`), which are all that `Gr(s)(ν) := ρ_s⁻¹ ν` reads.
 
 * `groundTerms`: the set `Herb` of the terms with no variable.
+* `substOn` and `substOn_of_mem`: a map `ν : S → U` on a finite set `S` of variables, read as a
+  substitution that fixes every other variable.
 * `PlacedLabelledList.valueVars`, `substOf` and `groundInstance`: the ground substitutions
-  `ν ∈ Gr_U(L)` and the ground instances `L[ν]` (Definition 6.6).
+  `ν ∈ Gr_U(L)`, read as substitutions through `substOn`, and the ground instances `L[ν]`
+  (Definition 6.6).
 * `PlacedLabelledList.Hom.valueRenaming`, `groundMap`, `item_groundInstance_toEquiv`, `groundHom`
   and `LabelledLists.groundSubsts`: the functor `Gr_U : Rcat → Set`, `Gr(s)(ν) := ρ_s⁻¹ ν`, and
   `s` as a morphism `L[ν] → L'[Gr(s)(ν)]`, since `e_r[ρ_s][ρ_s⁻¹ ν] = e_r[ν]`.
@@ -171,6 +174,23 @@ theorem Item.subst_unpair_rename_pair (c : ℕ) (e : Item Symbol) :
 
 end Renaming
 
+/-! ## Maps on finitely many variables, read as substitutions -/
+
+section Substitutions
+
+variable {Symbol : Type u}
+
+/-- A map `ν : S → U` on a finite set `S` of variables, read as a substitution that fixes every
+other variable. -/
+noncomputable def substOn (S : Finset ℕ) {U : Set (Term Symbol)} (ν : S → U) : ℕ → Term Symbol :=
+  fun y => if h : y ∈ S then (ν ⟨y, h⟩ : Term Symbol) else .var y
+
+theorem substOn_of_mem (S : Finset ℕ) {U : Set (Term Symbol)} (ν : S → U) {y : ℕ}
+    (hy : y ∈ S) : substOn S ν y = ν ⟨y, hy⟩ :=
+  dite_eq_left hy
+
+end Substitutions
+
 /-! ## Ground substitutions of a labelled list (Definition 6.6) -/
 
 namespace PlacedLabelledList
@@ -192,14 +212,14 @@ theorem mem_valueVars_of_mem {L : PlacedLabelledList Symbol Pos} {p : Pos}
 variable (U : Set (Term Symbol))
 
 /-- A ground substitution `ν ∈ Gr_U(L)`, a map from the variables of the values of `L` to `U`,
-read as a substitution that fixes every other variable. -/
+read as a substitution that fixes every other variable (`substOn`). -/
 noncomputable def substOf (L : PlacedLabelledList Symbol Pos) (ν : L.valueVars → U) :
     ℕ → Term Symbol :=
-  fun y => if h : y ∈ L.valueVars then (ν ⟨y, h⟩ : Term Symbol) else .var y
+  substOn L.valueVars ν
 
 theorem substOf_of_mem (L : PlacedLabelledList Symbol Pos) (ν : L.valueVars → U) {y : ℕ}
     (hy : y ∈ L.valueVars) : L.substOf U ν y = ν ⟨y, hy⟩ :=
-  dite_eq_left hy
+  substOn_of_mem _ ν hy
 
 /-- **The ground instance** `L[ν]` of a labelled list (Definition 6.6): the list `L` with `ν`
 applied to its values and its labels kept. -/
