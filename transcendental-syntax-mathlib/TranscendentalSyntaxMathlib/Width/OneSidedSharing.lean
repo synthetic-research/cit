@@ -45,9 +45,9 @@ Uses, from the core: `Literal.Complementary`. From this package: `Width/AddressA
 `reachedSite_of_labelled`), `Width/PrunedUnifiers.lean` (`exists_ground_unifier_of_closed`),
 `Width/TreeSummaries.lean` (`summaryCheck`, `summaryCheck_iff`), `Width/StepCycleDecision.lean`
 (`sizeOnROf`, `sizeOnROf_eq`), `Width/RouteFlows.lean` (`literalAt`, `PositionOn`),
-`Width/OneSymbolData.lean` (`argAt`), `Width/Rounds.lean` (`subtermAt`), `Width/CycleRankOne.lean`
-(`sizeOnR`) and `Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`,
-`SatisfiesHeight.satisfiesH`).
+`Width/Rounds.lean` (`subtermAt`), `Width/CycleRankOne.lean` (`sizeOnR`) and
+`Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`, `SatisfiesHeight.satisfiesH`), with
+`argAt`.
 -/
 
 namespace Contraction
