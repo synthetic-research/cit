@@ -28,7 +28,9 @@ groupoid `R_k` of configurations, `S y` is the set of positions of the configura
 * `IndexedFamily.union G`: the union of finitely many families, indexed by the pairs `(j, v)`; the
   families and the type of their numbers have their indices in one universe `t`;
   `unionMarkedPairs`: the union of marked pairs, one set for each family, with the mark `0` on the
-  pairs that join two families; `unionMap`: the union of morphisms.
+  pairs that join two families; `unionMap`: the union of morphisms;
+  `famConnected_unionPairs_union_iff`: when each family is connected by its pairs, these pairs and
+  further pairs of the union connect it exactly when the further pairs connect the families.
 * `PairProperty.IsLocal`: the marks vanish off the pairs, and the property holds of a union exactly
   when it holds of each part.
 * `PairProperty.unionFunctor`: for a local property, the union functor from the finite families
@@ -335,6 +337,12 @@ theorem famConnected_image (f : F ⟶ F') (N : Finset (Sym2 (F.Pos S))) :
     have := hfwd _ _ (h (f.perm.symm v') (f.perm.symm w'))
     rwa [f.perm.apply_symm_apply, f.perm.apply_symm_apply] at this
 
+omit [∀ y, DecidableEq (S.obj y)] in
+/-- Paths of pairs of a set are paths of pairs of every larger set. -/
+theorem eqvGen_meets_mono {N₁ N₂ : Finset (Sym2 (F.Pos S))} (h : N₁ ⊆ N₂) {a b : F.Index}
+    (hab : Relation.EqvGen (Meets S F N₁) a b) : Relation.EqvGen (Meets S F N₂) a b :=
+  hab.mono fun _ _ ⟨P, hP, x, hx, y, hy, hxa, hyb⟩ => ⟨P, h hP, x, hx, y, hy, hxa, hyb⟩
+
 /-- The marked pairs with a property whose pairs are connected, a property kept by morphisms. -/
 def PairProperty.connected (P : PairProperty S M) : PairProperty S M where
   holds F A := P.holds F A ∧ FamConnected S F A.pairs
@@ -367,6 +375,90 @@ theorem block_eq_of_mem_unionPairs {P : Sym2 ((union G).Pos S)} (hP : P ∈ unio
     {z z' : (union G).Pos S} (hz : z ∈ P) (hz' : z' ∈ P) : z.1.1 = z'.1.1 := by
   obtain ⟨j, Q, -, rfl⟩ := mem_unionPairs.1 hP
   rw [fst_fst_of_mem_map_blockPos hz, fst_fst_of_mem_map_blockPos hz']
+
+/-- When the pairs `N j` connect each family `G j`, two members of the union are joined by a path
+of pairs of the `N j` exactly when they belong to the same family. -/
+theorem eqvGen_meets_unionPairs_iff (hG : ∀ j, FamConnected S (G j) (N j))
+    {a b : (union G).Index} :
+    Relation.EqvGen (Meets S (union G) (unionPairs S G N)) a b ↔ a.1 = b.1 := by
+  constructor
+  · intro hab
+    induction hab with
+    | rel a b hab =>
+      obtain ⟨P, hP, x, hx, y, hy, rfl, rfl⟩ := hab
+      exact block_eq_of_mem_unionPairs hP hx hy
+    | refl a => rfl
+    | symm a b _ ih => exact ih.symm
+    | trans a b c _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+  · obtain ⟨i, v⟩ := a
+    obtain ⟨i', v'⟩ := b
+    rintro (rfl : i = i')
+    have hmap : ∀ v v', Meets S (G i) (N i) v v' →
+        Meets S (union G) (unionPairs S G N) ⟨i, v⟩ ⟨i, v'⟩ := by
+      rintro _ _ ⟨Q, hQ, x, hx, y, hy, rfl, rfl⟩
+      exact ⟨_, map_blockPos_mem_unionPairs_iff.2 hQ, blockPos S G i x,
+        Sym2.mem_map.2 ⟨x, hx, rfl⟩, blockPos S G i y, Sym2.mem_map.2 ⟨y, hy, rfl⟩, rfl, rfl⟩
+    have hvv := (hG i).2 v v'
+    induction hvv with
+    | rel a b hab => exact Relation.EqvGen.rel _ _ (hmap a b hab)
+    | refl a => exact Relation.EqvGen.refl _
+    | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih
+    | trans a b c _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
+
+/-- **The union of connected families with further pairs** (the connectedness of a gluing, Paper I,
+Lemma 4.16(2)): when the pairs `N j` connect each family `G j`, the pairs of the `N j` with a set
+`N'` of pairs of positions of the union connect the union exactly when the index set is nonempty
+and connected by the pairs of `N'`, each read as a link between the families of its two ends. -/
+theorem famConnected_unionPairs_union_iff (hG : ∀ j, FamConnected S (G j) (N j))
+    (N' : Finset (Sym2 ((union G).Pos S))) :
+    FamConnected S (union G) (unionPairs S G N ∪ N') ↔ Nonempty ι ∧ ∀ i i', Relation.EqvGen
+      (fun k k' => ∃ P ∈ N', ∃ x ∈ P, ∃ y ∈ P, x.1.1 = k ∧ y.1.1 = k') i i' := by
+  have hblock : ∀ i (v v' : (G i).Index),
+      Relation.EqvGen (Meets S (union G) (unionPairs S G N ∪ N')) ⟨i, v⟩ ⟨i, v'⟩ :=
+    fun _ _ _ => eqvGen_meets_mono subset_union_left ((eqvGen_meets_unionPairs_iff hG).2 rfl)
+  constructor
+  · rintro ⟨⟨a⟩, h⟩
+    refine ⟨⟨a.1⟩, fun i i' => ?_⟩
+    obtain ⟨v⟩ := (hG i).1
+    obtain ⟨v'⟩ := (hG i').1
+    have key : ∀ a b, Relation.EqvGen (Meets S (union G) (unionPairs S G N ∪ N')) a b →
+        Relation.EqvGen (fun k k' => ∃ P ∈ N', ∃ x ∈ P, ∃ y ∈ P, x.1.1 = k ∧ y.1.1 = k')
+          a.1 b.1 := by
+      intro a b hab
+      induction hab with
+      | rel a b hab =>
+        obtain ⟨P, hP, x, hx, y, hy, rfl, rfl⟩ := hab
+        rcases mem_union.1 hP with hP | hP
+        · rw [block_eq_of_mem_unionPairs hP hx hy]
+          exact Relation.EqvGen.refl _
+        · exact Relation.EqvGen.rel _ _ ⟨P, hP, x, hx, y, hy, rfl, rfl⟩
+      | refl a => exact Relation.EqvGen.refl _
+      | symm a b _ ih => exact Relation.EqvGen.symm _ _ ih
+      | trans a b c _ _ ih₁ ih₂ => exact Relation.EqvGen.trans _ _ _ ih₁ ih₂
+    exact key ⟨i, v⟩ ⟨i', v'⟩ (h _ _)
+  · rintro ⟨⟨i⟩, h⟩
+    obtain ⟨v⟩ := (hG i).1
+    refine ⟨⟨⟨i, v⟩⟩, fun a b => ?_⟩
+    have key : ∀ i i', Relation.EqvGen
+        (fun k k' => ∃ P ∈ N', ∃ x ∈ P, ∃ y ∈ P, x.1.1 = k ∧ y.1.1 = k') i i' →
+        ∀ (v : (G i).Index) (v' : (G i').Index),
+          Relation.EqvGen (Meets S (union G) (unionPairs S G N ∪ N')) ⟨i, v⟩ ⟨i', v'⟩ := by
+      intro i i' hii
+      induction hii with
+      | rel i i' hii =>
+        obtain ⟨P, hP, x, hx, y, hy, rfl, rfl⟩ := hii
+        intro v v'
+        exact Relation.EqvGen.trans _ _ _ (hblock _ v x.1.2)
+          (Relation.EqvGen.trans _ _ _
+            (Relation.EqvGen.rel _ _ ⟨P, mem_union_right _ hP, x, hx, y, hy, rfl, rfl⟩)
+            (hblock _ y.1.2 v'))
+      | refl i => exact hblock i
+      | symm i i' _ ih => exact fun v v' => Relation.EqvGen.symm _ _ (ih v' v)
+      | trans i i' i'' _ _ ih₁ ih₂ =>
+        intro v v''
+        obtain ⟨v'⟩ := (hG i').1
+        exact Relation.EqvGen.trans _ _ _ (ih₁ v v') (ih₂ v' v'')
+    exact key a.1 b.1 (h _ _) a.2 b.2
 
 section Marks
 
