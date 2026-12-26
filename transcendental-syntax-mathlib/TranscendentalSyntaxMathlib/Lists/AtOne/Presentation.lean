@@ -1,5 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.AtOne.Series
-import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Colourings
+import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Merging
 import TranscendentalSyntax.Execution.Reindexing
 
 /-!
@@ -10,7 +10,8 @@ with any programme that presents `σ`, with any set of indices and weights in `[
 here works in `[0, ∞]` directly, with bijections of classes and an orbit count, and uses no
 graded series.
 
-* **Automorphisms under moved positions** (`autCard_movePositions`). The core's
+* **Automorphisms under moved positions** (the package's `autCard_movePositions`, in
+  `TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Merging`). The core's
   `Interaction.movePositions` moves the ends of the links of an interaction along a bijection of
   positions for each index, and keeps the instances; it keeps the number of automorphisms. The
   core's `Interaction.Iso.movePositions` carries automorphisms with their maps of instances.
@@ -29,8 +30,8 @@ graded series.
   instance (the package's `QuantitativeZeta.Colouring`, with its orbit count
   `QuantitativeZeta.colour_orbit_card`). Summing over the colourings gives
   `∑ w(Γ')/|Aut Γ'| = (∏_γ ∑_{i ↦ i_γ} w_i)/|Aut Γ| = w'(Γ)/|Aut Γ|` over the fibre
-  (`tsum_classWeight_fibre`), with the product of sums in `[0, ∞]`
-  (`tsum_pi_fin_prod`).
+  (`tsum_classWeight_fibre`, from the package's `tsum_range_colour`), with the product of sums
+  in `[0, ∞]` (the package's `tsum_pi_fin_prod`).
 * **(X1)** (`Programme.execution_eq_series_execution`, `Programme.Presents.execution_eq`). A
   programme `P` executes as the programme of the series it presents: replace each list by the
   fixed list of its configuration, then merge the indices along the map to their
@@ -49,8 +50,9 @@ Core declarations used: `Interaction.movePositions`, `Interaction.Iso.movePositi
 `InstanceIso`, `InstanceIso.autCard`, `InstanceIso.toIso`, `InstanceIso.ofIso`,
 `isomorphic_iff_nonempty_instanceIso`, `interactionWeight`, `groupoidWeight`, and from
 `TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Colourings` the colourings `Colouring`, `colourInteraction`,
-`colour_reindex`, `colour_orbit_iff`, `colour_orbit_card`, `exists_colour_of_reindex_iso`,
-`colour_index_symm`, `colourPos`.
+`colour_reindex`, `colour_orbit_iff`, `exists_colour_of_reindex_iso`, and from
+`TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Merging` `tsum_range_colour`,
+`autCard_movePositions`.
 -/
 
 namespace Contraction.AtOne
@@ -60,68 +62,11 @@ open scoped ENNReal
 
 universe u u' v
 
-/-! ## Products of sums in `[0, ∞]` -/
-
-/-- The sum, over the choices of one element in each of finitely many types, of the product of
-their weights is the product of the sums of the weights, in `[0, ∞]`. -/
-theorem tsum_pi_fin_prod : ∀ (n : ℕ) (F : Fin n → Type u') (g : ∀ k, F k → ℝ≥0∞),
-    ∑' f : (∀ k, F k), ∏ k, g k (f k) = ∏ k, ∑' x : F k, g k x
-  | 0, F, g => by
-    simp only [Finset.univ_eq_empty, Finset.prod_empty]
-    have : Unique (∀ k : Fin 0, F k) := Pi.uniqueOfIsEmpty F
-    rw [tsum_eq_single (default : ∀ k : Fin 0, F k) fun f hf => absurd (Subsingleton.elim f _) hf]
-  | n + 1, F, g => by
-    rw [← (Fin.consEquiv F).tsum_eq]
-    simp only [Fin.prod_univ_succ, Fin.consEquiv_apply, Fin.cons_zero, Fin.cons_succ]
-    rw [tsum_prod', ← tsum_pi_fin_prod n (fun k => F k.succ) (fun k => g k.succ),
-      ← ENNReal.tsum_mul_right]
-    refine tsum_congr fun x => ?_
-    dsimp only
-    exact ENNReal.tsum_mul_left
-
 /-! ## Automorphisms under moved positions -/
 
 section MovePositions
 
 variable {ι : Type u}
-
-theorem linksAtInstances_movePositions (π : ι → ℕ → ℕ) {δ : Interaction ι}
-    (hδ : LinksAtInstances δ) : LinksAtInstances (δ.movePositions π) := by
-  intro l' hl'
-  rw [Interaction.movePositions_links] at hl'
-  obtain ⟨l, hl, rfl⟩ := List.mem_map.1 hl'
-  simpa using hδ l hl
-
-theorem inst_lt_of_linksAtInstances {δ : Interaction ι} (hδ : LinksAtInstances δ)
-    {o : Occurrence} (ho : o ∈ δ.endpoints) : o.inst < δ.instances.length := by
-  obtain ⟨l, hl, rfl | rfl⟩ := Interaction.mem_endpoints.1 ho
-  · exact (hδ l hl).1
-  · exact (hδ l hl).2
-
-/-- Moving positions carries the automorphisms of an interaction injectively. -/
-theorem autCard_le_movePositions (π : ι → ℕ → ℕ) {δ : Interaction ι}
-    (hδ : LinksAtInstances δ) :
-    InstanceIso.autCard δ ≤ InstanceIso.autCard (δ.movePositions π) := by
-  have h₁ : ∀ o ∈ δ.endpoints, o.inst < δ.instances.length :=
-    fun _ ho => inst_lt_of_linksAtInstances hδ ho
-  let F : InstanceIso δ δ → InstanceIso (δ.movePositions π) (δ.movePositions π) := fun f =>
-    InstanceIso.ofIso (Interaction.Iso.movePositions π (f.toIso hδ hδ) h₁ h₁)
-  refine Nat.card_le_card_of_injective F fun f g hfg => InstanceIso.ext (Equiv.ext fun n => ?_)
-  have := congrArg (fun h : InstanceIso (δ.movePositions π) (δ.movePositions π) =>
-    (h.toEquiv ⟨n.1, n.2⟩ : ℕ)) hfg
-  change (f.toIso hδ hδ).toFun n = (g.toIso hδ hδ).toFun n at this
-  rw [InstanceIso.toIso_toFun_of_lt f hδ hδ n.2, InstanceIso.toIso_toFun_of_lt g hδ hδ n.2]
-    at this
-  exact Fin.ext this
-
-/-- **Moving positions keeps the number of automorphisms**, when the positions move along
-bijections. -/
-theorem autCard_movePositions {π π' : ι → ℕ → ℕ} (hinv : ∀ i k, π' i (π i k) = k)
-    {δ : Interaction ι} (hδ : LinksAtInstances δ) :
-    InstanceIso.autCard (δ.movePositions π) = InstanceIso.autCard δ := by
-  refine le_antisymm ?_ (autCard_le_movePositions π hδ)
-  have := autCard_le_movePositions π' (linksAtInstances_movePositions π hδ)
-  rwa [Interaction.movePositions_movePositions hinv] at this
 
 /-- The correspondence of variants keeps the number of automorphisms. -/
 theorem autCard_ofVariant {Symbol : Type v} [DecidableEq Symbol] {P Q : ι → Clause Symbol}
@@ -287,112 +232,18 @@ theorem colourClass_eq_iff (f f' : Colouring e Γ) :
       (linksAtInstances_of_admissible (colour_accepted he R d f).admissible)]
   exact ⟨fun ⟨g⟩ => ⟨g.symm⟩, fun ⟨g⟩ => ⟨g.symm⟩⟩
 
-/-- The weight of the interaction of a colouring: the product of the weights of the chosen
-indices. -/
-theorem interactionWeight_colourInteraction (f : Colouring e Γ) :
-    interactionWeight P.weight (colourInteraction e Γ f) =
-      ∏ n : Fin (Γ).instances.length, P.weight (f n).1 := by
-  unfold interactionWeight
-  rw [← Fin.prod_univ_fun_getElem]
-  refine Fintype.prod_equiv (colourPos e Γ f).symm _ _ fun n => ?_
-  exact congrArg P.weight (colour_index_symm e Γ f n)
-
-/-- The sum over the colourings of their weights is the weight of `Γ` with the merged
-weights. -/
-theorem tsum_interactionWeight_colour
-    (hw : ∀ j, Q.weight j = ∑' i : {i // e i = j}, P.weight i) :
-    ∑' f : Colouring e Γ, interactionWeight P.weight (colourInteraction e Γ f) =
-      interactionWeight Q.weight Γ := by
-  calc ∑' f : Colouring e Γ, interactionWeight P.weight (colourInteraction e Γ f)
-      = ∑' f : Colouring e Γ, ∏ n : Fin (Γ).instances.length, P.weight (f n).1 :=
-        tsum_congr fun f => interactionWeight_colourInteraction R d f
-    _ = ∏ n : Fin (Γ).instances.length,
-          ∑' x : {i : I // e i = (Γ).instances[n]}, P.weight x.1 :=
-        tsum_pi_fin_prod _ (fun n => {i : I // e i = (Γ).instances[n]}) (fun _ x => P.weight x.1)
-    _ = ∏ n : Fin (Γ).instances.length, Q.weight (Γ).instances[n] :=
-        Finset.prod_congr rfl fun n _ => (hw _).symm
-    _ = interactionWeight Q.weight Γ := Fin.prod_univ_fun_getElem _ _
-
-/-- Over one class of the fibre, the colourings of that class weigh, divided by `|Aut Γ|`, the
-weight of the class. -/
-theorem tsum_colour_fibre (f₀ : Colouring e Γ) :
-    ∑' f : {f : Colouring e Γ // colourClass he R d f = colourClass he R d f₀},
-        interactionWeight P.weight (colourInteraction e Γ f.1) / InstanceIso.autCard Γ =
-      P.classWeight R (colourClass he R d f₀) := by
-  have hW : ∀ f : {f : Colouring e Γ // colourClass he R d f = colourClass he R d f₀},
-      interactionWeight P.weight (colourInteraction e Γ f.1) =
-        interactionWeight P.weight (colourInteraction e Γ f₀) := by
-    intro f
-    obtain ⟨g⟩ :=
-      (colour_orbit_iff e Γ f₀ f.1).1 ((colourClass_eq_iff he R d f₀ f.1).1 f.2)
-    exact interactionWeight_eq g
-  simp only [hW]
-  rw [ENNReal.tsum_const]
-  have horbit : {f : Colouring e Γ | colourClass he R d f = colourClass he R d f₀} =
-      MulAction.orbit (InstanceIso Γ Γ) f₀ := by
-    ext f
-    exact colourClass_eq_iff he R d f₀ f
-  have hfin : (MulAction.orbit (InstanceIso Γ Γ) f₀).Finite := Set.finite_range _
-  have hcard : ENat.card {f : Colouring e Γ // colourClass he R d f = colourClass he R d f₀} =
-      ((MulAction.orbit (InstanceIso Γ Γ) f₀).ncard : ℕ∞) := by
-    rw [hfin.cast_ncard_eq, Set.encard, ← horbit]
-    rfl
-  have hcount := colour_orbit_card e Γ f₀
-  have hN : (MulAction.orbit (InstanceIso Γ Γ) f₀).ncard ≠ 0 := by
-    intro h0
-    have := InstanceIso.autCard_pos Γ
-    rw [← hcount, h0, zero_mul] at this
-    exact lt_irrefl 0 this
-  have hN0 : ((MulAction.orbit (InstanceIso Γ Γ) f₀).ncard : ℝ≥0∞) ≠ 0 := by
-    exact_mod_cast hN
-  rw [hcard, colourClass, Programme.classWeight_mk]
-  unfold groupoidWeight
-  rw [ENat.toENNReal_coe, ← hcount, Nat.cast_mul, ENNReal.div_eq_inv_mul, ENNReal.div_eq_inv_mul,
-    ENNReal.mul_inv (Or.inl hN0) (Or.inl (ENNReal.natCast_ne_top _)), ← mul_assoc, ← mul_assoc,
-    ENNReal.mul_inv_cancel hN0 (ENNReal.natCast_ne_top _), one_mul]
-
 /-- **The fibre over a class.** With the merged weights, the classes of `P` over a class `d` of
-`Q` weigh, together, the weight of `d`. -/
+`Q` weigh, together, the weight of `d`: the package's `tsum_range_colour`, for the classes of the
+colourings. -/
 theorem tsum_classWeight_fibre (hw : ∀ j, Q.weight j = ∑' i : {i // e i = j}, P.weight i) :
     ∑' c : {c : Execution P.clause (· ∈ R) .closed // coarseClass he R c = d},
       P.classWeight R c = Q.classWeight R d := by
-  let g : Colouring e Γ →
-      {c : Execution P.clause (· ∈ R) .closed // coarseClass he R c = d} :=
-    fun f => ⟨colourClass he R d f, coarseClass_colourClass he R d f⟩
-  have hg : Function.Surjective g := fun c => by
-    obtain ⟨f, hf⟩ := exists_colourClass_eq he R d c.2
-    exact ⟨f, Subtype.ext hf⟩
-  have key : ∀ c, P.classWeight R c.1 = ∑' f : {f // g f = c},
-      interactionWeight P.weight (colourInteraction e Γ f.1) / InstanceIso.autCard Γ := by
-    intro c
-    obtain ⟨f₀, rfl⟩ := hg c
-    refine (tsum_colour_fibre he R d f₀).symm.trans ?_
-    exact (Equiv.subtypeEquivRight fun f =>
-      ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩).tsum_eq
-        (fun f : {f // g f = g f₀} =>
-          interactionWeight P.weight (colourInteraction e Γ f.1) / InstanceIso.autCard Γ)
-  calc ∑' c : {c : Execution P.clause (· ∈ R) .closed // coarseClass he R c = d},
-        P.classWeight R c
-      = ∑' c : {c : Execution P.clause (· ∈ R) .closed // coarseClass he R c = d},
-          ∑' f : {f // g f = c},
-            interactionWeight P.weight (colourInteraction e Γ f.1) / InstanceIso.autCard Γ :=
-        tsum_congr key
-    _ = ∑' p : (Σ c : {c : Execution P.clause (· ∈ R) .closed // coarseClass he R c = d},
-          {f // g f = c}),
-          interactionWeight P.weight (colourInteraction e Γ p.2.1) / InstanceIso.autCard Γ :=
-        (tsum_sigma fun c (f : {f // g f = c}) =>
-          interactionWeight P.weight (colourInteraction e Γ f.1) / InstanceIso.autCard Γ).symm
-    _ = ∑' f : Colouring e Γ,
-          interactionWeight P.weight (colourInteraction e Γ f) / InstanceIso.autCard Γ :=
-        (Equiv.sigmaFiberEquiv g).tsum_eq fun f =>
-          interactionWeight P.weight (colourInteraction e Γ f) / InstanceIso.autCard Γ
-    _ = (∑' f : Colouring e Γ, interactionWeight P.weight (colourInteraction e Γ f)) *
-          (InstanceIso.autCard Γ : ℝ≥0∞)⁻¹ := by
-        simp only [div_eq_mul_inv]
-        exact ENNReal.tsum_mul_right
-    _ = Q.classWeight R d := by
-        rw [tsum_interactionWeight_colour R d hw, Programme.classWeight, groupoidWeight,
-          div_eq_mul_inv]
+  show _ = groupoidWeight Q.weight Γ
+  rw [← tsum_range_colour hw (colourClass he R d) (colourClass_eq_iff he R d) (P.classWeight R)
+    fun f => Programme.classWeight_mk (colour_accepted he R d f)]
+  exact (Equiv.subtypeEquivRight fun c => ⟨fun hc => exists_colourClass_eq he R d hc,
+    fun ⟨f, hf⟩ => hf ▸ coarseClass_colourClass he R d f⟩).tsum_eq
+      fun c : Set.range (colourClass he R d) => P.classWeight R c.1
 
 end Fibre
 
