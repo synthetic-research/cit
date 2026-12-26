@@ -1,5 +1,4 @@
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.WireLinkings
-import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.LeafLinks
 
 /-!
 # The series of a uniform point over `Kar(Cfg)`: step (S4) of the converse of Theorem 8.29(3)
@@ -13,10 +12,10 @@ negative leaf `j ∈ b` it has a fixed number `k_{π^{-1}(j)}` of literals, so t
 is `[a^-(c_0)]^{k_{π^{-1}(j)}}`, and comparing weights gives `f(∏_l w_l^{m_l}) = ∏_l 1/m_l!` for
 every `m`, as no link has both ends in `b`, by (S2), and every `m` arises. So `f = e^π`."
 
-* **Literal counts** (`Configuration.literalCount_pow`, `Configuration.literalCount_ofMultiset`,
-  `Configuration.literalCount_ofFamily_sum_elim`, `Configuration.literalCount_deleteOn_of_notMem`,
-  `Configuration.literalCount_wireConfiguration`): the number of literals at a symbol of a power,
-  of a family, after deleting the literals on other symbols, and of a wire.
+* **Literal counts** (`Configuration.literalCount_ofFamily_sum_elim`,
+  `Configuration.literalCount_deleteOn_of_notMem`, `Configuration.literalCount_wireConfiguration`):
+  the number of literals at a symbol of a family, after deleting the literals on other symbols,
+  and of a wire, from the counts of `Lists/AtOne/Series.lean`.
 * **The power test** (`CfgSeries.expect_single_mul_single_pow_literal`): a configuration whose
   literals on `a` have the sign `s`, beside the power `[a^{-s}(y)]^n`, has the count `n!` times the
   configuration without them when it has `n` literals on `a`, and none otherwise, by the count of
@@ -63,8 +62,7 @@ is the paper's.
 The composite is `[ ]` exactly at every focus, as each leaf test meets the points of its leaf in `[
 ]` by computation; so the theorems hold at every focus `q` that accepts `[ ]`, as step (S3) does,
 the paper's `=[ ]` included. The declarations specific to the theorem are in the namespace
-`CfgMixNets` of the converse of Theorem 8.29(3). This module imports
-`Lists/AtOne/Logic/LeafLinks.lean` for `Configuration.literalCount`.
+`CfgMixNets` of the converse of Theorem 8.29(3).
 
 Package declarations used: `partnerLeaf`, `partnerLinking`, `mem_partnerLinking`,
 `isLinking_partnerLinking`, `eq_prod_partnerLinking` (from
@@ -87,9 +85,9 @@ Package declarations used: `partnerLeaf`, `partnerLinking`, `mem_partnerLinking`
 `Configuration.mem_heads_deleteOn` (from `Lists/AtOne/Cfg/LiteralTests.lean`);
 `CfgSeries.exists_literals_first`, `CfgWires.wireConfiguration`,
 `Configuration.ofFamily_sum_elim_eq` (from `Lists/AtOne/Cfg/Wires.lean`);
-`Configuration.literalCount`, `Configuration.literalCount_mk`, `Configuration.literalCount_one`,
-`Configuration.literalCount_mul`, `Configuration.literalCount_prod`, `countAt`, `literalAt`,
-`literalAt_eq_true` (from `Lists/AtOne/Logic/LeafLinks.lean`); `CfgSeries.single`,
+`Configuration.literalCount`, `Configuration.literalCount_mk`, `Configuration.literalCount_prod`,
+`Configuration.literalCount_pow`, `Configuration.literalCount_ofMultiset`, `countAt`, `literalAt`,
+`literalAt_eq_true` (from `Lists/AtOne/Series.lean`); `CfgSeries.single`,
 `CfgSeries.single_apply_self`, `CfgSeries.single_apply_of_ne`, `CfgSeries.single_one_one`,
 `CfgSeries.one_apply_one`, `CfgSeries.smul_apply`, `CfgSeries.smul_mul'`, `CfgSeries.mul_smul'`,
 `CfgSeries.tsum_apply`, `CfgSeries.tsum_mul`, `CfgSeries.tsum_single`, `CfgSeries.exp`,
@@ -136,19 +134,6 @@ theorem deleteOn_wireConfiguration_of_mem {A : Set Sym} {t : Sign} {a b : Sym} (
   simp [IsLiteralOn, ha, hb]
 
 variable [DecidableEq Sym]
-
-/-- The literals at `a` of a power: `n` times those of the configuration. -/
-theorem literalCount_pow (a : Sym) (K : Configuration Sym) (n : ℕ) :
-    (K ^ n).literalCount a = n * K.literalCount a := by
-  induction n with
-  | zero => rw [pow_zero, literalCount_one, zero_mul]
-  | succ n ih => rw [pow_succ, literalCount_mul, ih, add_one_mul]
-
-/-- The literals at `a` of the configuration of a multiset: those of the multiset. -/
-theorem literalCount_ofMultiset (a : Sym) (m : Multiset (Item Sym)) :
-    (ofMultiset m).literalCount a = m.countP fun x => literalAt a x = true := by
-  refine Quotient.inductionOn m fun L => ?_
-  simp [countAt]
 
 /-- The literals at `a` of a family of `k` literals on `a` beside items with no literal on `a`:
 `k`. -/
