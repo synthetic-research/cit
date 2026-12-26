@@ -18,22 +18,32 @@ programme lies in the row and, when it does, whether it satisfies (H).
   `_eq_some_iff`, and `linearArgumentsDecisionOn` and `unarySymbolsDecisionOn` on a list of every
   index). In row 4, (H) is `H_{2|P|}` (`linearArguments_satisfiesH_iff`), which the check of
   Proposition 7.5(2) decides (`summaryCheck_iff`), with `|P|` computed (`sizeOnROf_eq`):
-  `linearArguments_summaryCheck_iff`. Row 2 lies in row 4 (`UnarySymbols.linearArguments`).
+  `linearArguments_summaryCheck_iff`, made a decision by `decideSatisfiesHOfLinearArguments`.
+  Row 2 lies in row 4 (`UnarySymbols.linearArguments`).
 
 These are other decisions than the printed one (Appendix A.6, "Linear arguments and one-sided
 sharing"). It searches the address automaton, a pushdown system, for two kinds of situations, by
 the reachability of Bouajjani, Esparza and Maler, in polynomial time. The paper decides row 11 as
 these decisions do, by Proposition 7.5(2). Neither the pushdown search nor any cost is formalised.
+The decisions are too costly to run on examples: at each position on `R`, the check of `H_{2|P|}`
+tries every ground term within height `2|P|` over the symbols of the arguments and `z`
+(`rootChoices`), and there are doubly exponentially many in `|P|`.
 
 Uses, from the core: `Term.vars`, `Term.Absent`, `ResourceOverlay.Linear`,
-`ResourceOverlay.Disjoint`, `Item`, `Literal`. From Lean: `List.nodup_append`. From this package:
+`ResourceOverlay.Disjoint`, `Item`, `Literal`. From Lean: `List.nodup_append`. From Mathlib:
+`Fintype.ofList`. From this package: `Width/Matchings.lean` (`SatisfiesH`),
 `Width/LinearArguments.lean` (`LinearArguments`, `UnarySymbols`, `UnaryChain`,
 `UnarySymbols.linearArguments`, `linearArguments_satisfiesH_iff`), `Width/VariablesOrGround.lean`
 (`forall_absent_iff_vars_eq_nil`), `Width/GradedDecision.lean` (`argumentsOnR`,
 `mem_argumentsOnR`), `Width/TreeSummaries.lean` (`summaryCheck`, `summaryCheck_iff`),
 `Width/StepCycleDecision.lean` (`sizeOnROf`, `sizeOnROf_eq`) and `Width/ShiftGradedHypothesis.lean`
-(`IndexList`). `Lists/ConfigurationAlgebra/Unifier.lean` proves `absent_iff_not_mem_vars` too; this
-folder does not import it.
+(`IndexList`).
+
+The core has the first two lemmas below for `ResourceOverlay.occurrences`, a second definition of
+`Term.vars`: `ResourceClosure.absent_iff_not_mem`, and `ResourceClosure.linear_nodup`, one
+direction of `linear_iff_nodup_vars` (core `Width/Chains/Composition.lean`).
+`Lists/ConfigurationAlgebra/Unifier.lean` proves `absent_iff_not_mem_vars` too; this folder does
+not import it.
 -/
 
 namespace Contraction

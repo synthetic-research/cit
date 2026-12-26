@@ -736,10 +736,10 @@ The general forms are the groupoid form (I Thm 4.18 with I Prop 4.27) and the op
 | Level | Statement | Paper | D or S | Lean |
 | --- | --- | --- | --- | --- |
 | operators, any selection | E_{σ′}E_σ = E_{σ·σ′} | (hand) | — | #677, for a fixed requirement set |
-| one configuration, groupoids | I Thm 4.13 | STR-056 | S, the base of Paper I | — |
+| one configuration, groupoids | I Thm 4.13 | STR-056 | S, the base of Paper I | Lean |
 | one configuration, operators | II Thm 5.7 | ALG-047 | S; D for unitary systems through s(τ, B) | #677 |
-| execution, selections | I Thm 4.18, Prop 4.27 | STR-061, STR-069 | D from Thm 4.13 | — |
-| multiplicities | I Thm 4.34; II Cor 5.8 | STR-076, ALG-048 | D | #677 for II |
+| execution, selections | I Thm 4.18, Prop 4.27 | STR-061, STR-069 | D from Thm 4.13 | Thm 4.18 Lean; Prop 4.27 partly |
+| multiplicities | I Thm 4.34; II Cor 5.8 | STR-076, ALG-048 | D | I partly; II Lean (#677) |
 | polynomials | I Thm 5.15 | STR-099 | D, Thm 4.34 carried along Φ | — |
 | programmes and contexts | I Thm 4.24, Prop 4.25, Cor 4.26, Thm 4.33 | STR-066 to STR-075 | D; the necessity in Thm 4.24(ii) is S | partly, trivial groups: `SymmetricClass.expansionEquiv` |
 | series | II Cors 5.9, 5.15(3) and 5.18, Prop 5.19 | ALG-049 to ALG-058 | D | `Contraction.hide_hide_add` |
