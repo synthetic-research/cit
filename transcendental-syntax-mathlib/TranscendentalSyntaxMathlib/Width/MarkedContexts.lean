@@ -38,7 +38,9 @@ all four parts, on the marked address trees of `Width/MarkedTrees.lean`, for a r
 The readings of the statement:
 
 * `Γ` is a well-formed address tree whose links join partners, a tree matching with a root
-  (`WellFormed.isTreeMatching`), marked by a valid `Marking` of a `MarkingScheme`.
+  (`WellFormed.isTreeMatching`), marked by a valid `Marking` of a `MarkingScheme`; its records
+  choose only allowed directions, so that two records are equal exactly when they choose the same
+  link edges in the same directions, as the paper's profiles compare them.
 * The instances of `Γ°` are the addresses of the subtree of `γ` outside that of `γ'`
   (`closingAddresses`), read in the tree, with their chosen edges and the new link carrying the
   record of `γ` (`closingEdges`); its matching is the closing of `Width/TreeParts.lean`.
@@ -64,22 +66,22 @@ Uses, from the core: `Clause`. From this package: `Width/AddressTrees.lean` (`Ad
 (`AddressTree.degree`, `AddressTree.degree_eq`, `AddressTree.IsRepeat`, `AddressTree.IsRepeat.key`,
 `AddressTree.localsAt`, `AddressTree.markedGain`, `AddressTree.markedGain_eq`,
 `AddressTree.MarkingValid`, `AddressTree.MarkingValid.degree_le`,
-`AddressTree.MarkingValid.record_length`, `AddressTree.mem_subtreeAt`, `AddressTree.ownGain`,
-`AddressTree.pairEdges`, `AddressTree.profile`, `AddressTree.recordAt`, `AddressTree.subtreeAt`,
-`AddressTree.subtreeAt_nil`, `AddressTree.surplusAt`, `AddressTree.surplusCount`, `chosenEdges`,
-`countAt`, `gainOf`, `Marking`, `Marking.record`; `MarkingScheme` with `linkEdges` and `vertices`),
-`Width/Matchings.lean` (`Connected`, `cycleRank`, `IsMatching` and `IsTreeMatching`) and
-`Width/TreeParts.lean` (`AddressTree.closing`, `AddressTree.connected_closing`,
-`AddressTree.cycleRank_closing`, `AddressTree.isMatching_closing` and
-`AddressTree.WellFormed.suffix_mem`). From Mathlib: `add_comm`, `Eq.trans_le`, `Fintype`,
-`le_trans`, `List.mem_toFinset`, `List.toFinset`, `List.toFinset_card_of_nodup`, `LT.lt.le`,
-`Nat.strong_induction_on`, `pow_succ'`, `pow_zero`, `Relation.ReflTransGen`,
-`Relation.ReflTransGen.head`, `Relation.ReflTransGen.refl`, `Relation.ReflTransGen.tail`,
-`zero_add`; `Finset` with `card`, `card_eq_sum_card_fiberwise`, `card_le_card_of_injOn`,
-`card_le_mul_card_image_of_maps_to`, `card_le_one`, `card_range`, `filter`, `filter_congr`, `image`,
-`mem_coe`, `mem_filter`, `mem_range`, `mem_sdiff`, `range`, `sdiff_subset`, `sum_congr`,
-`sum_eq_zero_iff`, `sum_image`, `sum_le_sum`, `sum_nbij'`, `sum_sdiff` and `sum_subset`; `Set` with
-`InjOn` and `MapsTo`.
+`AddressTree.MarkingValid.record_allowed`, `AddressTree.MarkingValid.record_length`,
+`AddressTree.mem_subtreeAt`, `AddressTree.ownGain`, `AddressTree.pairEdges`, `AddressTree.profile`,
+`AddressTree.recordAt`, `AddressTree.subtreeAt`, `AddressTree.subtreeAt_nil`,
+`AddressTree.surplusAt`, `AddressTree.surplusCount`, `chosenEdges`, `countAt`, `gainOf`, `Marking`,
+`Marking.record`; `MarkingScheme` with `linkEdges` and `vertices`), `Width/Matchings.lean`
+(`Connected`, `cycleRank`, `IsMatching` and `IsTreeMatching`) and `Width/TreeParts.lean`
+(`AddressTree.closing`, `AddressTree.connected_closing`, `AddressTree.cycleRank_closing`,
+`AddressTree.isMatching_closing` and `AddressTree.WellFormed.suffix_mem`). From Mathlib: `add_comm`,
+`Eq.trans_le`, `Fintype`, `le_trans`, `List.mem_toFinset`, `List.toFinset`,
+`List.toFinset_card_of_nodup`, `LT.lt.le`, `Nat.strong_induction_on`, `pow_succ'`, `pow_zero`,
+`Relation.ReflTransGen`, `Relation.ReflTransGen.head`, `Relation.ReflTransGen.refl`,
+`Relation.ReflTransGen.tail`, `zero_add`; `Finset` with `card`, `card_eq_sum_card_fiberwise`,
+`card_le_card_of_injOn`, `card_le_mul_card_image_of_maps_to`, `card_le_one`, `card_range`, `filter`,
+`filter_congr`, `image`, `mem_coe`, `mem_filter`, `mem_range`, `mem_sdiff`, `range`, `sdiff_subset`,
+`sum_congr`, `sum_eq_zero_iff`, `sum_image`, `sum_le_sum`, `sum_nbij'`, `sum_sdiff` and
+`sum_subset`; `Set` with `InjOn` and `MapsTo`.
 -/
 
 namespace Contraction
@@ -266,7 +268,8 @@ theorem profile_graft (hT : T.WellFormed) (h : T.IsRepeat K m g c₀ x') {a : Li
   rfl
 
 /-- **Part (3) of the lemma, the marking of the graft is valid**: its records have one choice for
-each link edge, and its local vertices meet the chosen edges of the vertices behind them. -/
+each link edge, in an allowed direction, and its local vertices meet the chosen edges of the
+vertices behind them. -/
 theorem MarkingValid.graft (hT : T.WellFormed) (hm : T.MarkingValid K m)
     (h : T.IsRepeat K m g c₀ x') :
     (T.graft g (x' :: (c₀ ++ g))).MarkingValid K (m.graft g (x' :: (c₀ ++ g))) where
@@ -274,6 +277,9 @@ theorem MarkingValid.graft (hT : T.WellFormed) (hm : T.MarkingValid K m)
     change (m.record (graftPre g _ a)).length = _
     rw [pairEdges_graft h ha ha₀]
     exact hm.record_length _ (graftPre_mem ha) (graftPre_ne_nil ha ha₀)
+  record_allowed a ha ha₀ := by
+    rw [pairEdges_graft h ha ha₀]
+    exact hm.record_allowed _ (graftPre_mem ha) (graftPre_ne_nil ha ha₀)
   degree_le a ha v hv s := by
     rw [degree_graft hT h ha]
     exact hm.degree_le _ (graftPre_mem ha) v hv s

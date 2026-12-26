@@ -22,8 +22,9 @@ holds the addresses that end with `a`.
   chosen edges are placed at the addresses (`placeLocal`, `placeLink`, `markedEdges`): a local edge
   of `a` joins two local vertices of `a`, and a link edge of `a` has its side `false` at the parent
   and its side `true` at `a`. The marking is valid (`MarkingValid`) when each record has one choice
-  for each link edge and at every local vertex at most one chosen edge leaves and at most one
-  enters.
+  for each link edge, in an allowed direction when it chooses one, so that equal records are equal
+  sets of chosen link edges with their directions, as in the paper; and at every local vertex at
+  most one chosen edge leaves and at most one enters.
 * **Degrees, sources, sinks and gain** (`degree`, `surplusAt`, `surplusCount`, `markedGain`): the
   number of chosen edges that leave (`false`) or enter (`true`) a local vertex `(a, v)`; a *source*
   has one more leaving than entering, a *sink* one more entering than leaving; the gain is the sum
@@ -271,11 +272,16 @@ record. -/
 def ownGain (a : List α) : Int :=
   gainOf (T.localsAt K m a) + if a = [] then 0 else gainOf (T.recordAt K m a)
 
-/-- **A valid marking**: each record has one choice for each link edge, and at every local vertex
-at most one chosen edge leaves and at most one enters. -/
+/-- **A valid marking**: each record has one choice for each link edge, in an allowed direction
+when it chooses one, and at every local vertex at most one chosen edge leaves and at most one
+enters. -/
 structure MarkingValid : Prop where
   /-- Each record has one choice for each link edge of its link. -/
   record_length : ∀ a ∈ T.addresses, a ≠ [] → (m.record a).length = (T.pairEdges K a).length
+  /-- Each record chooses only allowed directions: it is the paper's record, the chosen link edges
+  with their directions. -/
+  record_allowed : ∀ a ∈ T.addresses, a ≠ [] → ∀ p ∈ (T.pairEdges K a).zip (m.record a),
+    p.2 = none ∨ p.1.pick p.2 ≠ none
   /-- At most one chosen edge leaves, and at most one enters, each local vertex. -/
   degree_le : ∀ a ∈ T.addresses, ∀ v ∈ K.vertices (T.label a), ∀ s, T.degree K m s a v ≤ 1
 
