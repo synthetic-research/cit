@@ -42,9 +42,9 @@ Uses, from the core: `Interaction` with `instances`, `literal`, `argument`, `equ
 `Linked`; `Literal.Complementary`; `slot`, `Term.rename`, `Term.subst`, `nodes`, `height`;
 `Interaction.argument_eq_some`, `Interaction.solves_equations_iff`. From this package:
 `Width/Rounds.lean` (`Address`, `subtermAt`, `subtermAt_cons_eq_some`, `length_add_height_le`),
-`Width/TreeCoverings.lean` (`subtermAt_rename`), `Width/RouteFlows.lean` (`literalAt`,
-`PositionOn`, `literal_eq_literalAt`), `Width/OneSymbolData.lean` (`argAt`) and
-`Width/CycleRankOne.lean` (`positionsOnR`, `mem_positionsOnR`, `sizeOnR`, `argAt_of_literalAt`).
+`Width/TreeCoverings.lean` (`subtermAt_rename`), `Width/RouteFlows.lean` (`literalAt`, `argAt`,
+`PositionOn`, `literal_eq_literalAt`) and `Width/CycleRankOne.lean` (`positionsOnR`,
+`mem_positionsOnR`, `sizeOnR`, `argAt_of_literalAt`).
 From Mathlib: `Finset.card_biUnion_le`, `Finset.card_le_two`, `Finset.sum_le_sum`,
 `Finset.sum_const_nat`, `Finset.sum_add_distrib`, `List.toFinset_card_le`,
 `List.eq_nil_or_concat'`.
