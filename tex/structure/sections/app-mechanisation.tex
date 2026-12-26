@@ -16,7 +16,8 @@ Theorem~\ref{thm:marked-stage}, and at commit \texttt{44465ebe} for
 Lemma~\ref{lem:selection-monoid}(3), Lemma~\ref{staging:lem:lone} and
 Theorem~\ref{thm:multiplicities}, and at commit \texttt{797da7cd} for
 Proposition~\ref{prop:coherence} and Theorem~\ref{thm:multiplicities}(3), and
-at commit \texttt{bbf845f4} for Lemma~\ref{lem:extension},
+at commit \texttt{bbf845f4} for Lemma~\ref{lem:extension}, and at commit
+\texttt{71ab6a1c} for Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -31,7 +32,8 @@ degrees, and the contraction systems of Section~\ref{staging:sec:systems},
 with the products of finite families, selections, marked matchings,
 families and executions, expansion and collapse, multiplicities, and the
 coherence of expansions; and the polynomials over groupoids of
-Section~\ref{sec:polynomials}, with their extensions.
+Section~\ref{sec:polynomials}, with their extensions, their substitution
+and their cartesian morphisms.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -169,6 +171,15 @@ Lemma~\ref{lem:extension}; Definitions~\ref{def:over}, \ref{def:polynomial}
   and without a property that no morphism of shapes changes, and the
   disjoint union a functor from the sum of the two parts, bijective on
   objects and fully faithful \\
+Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian};
+  Definitions~\ref{def:substitution} and~\ref{def:cartesian} & package &
+  as stated, for every polynomial and every groupoid over~$I$, read as for
+  Lemma~\ref{lem:extension}; with the isomorphism of
+  Lemma~\ref{lem:substitution} a functor whose composites with its inverse
+  are the identity functors, $\hat\alpha$ given by its maps of fibres
+  $\Lf'_{b'} \to \Lf_{\alpha b'}$, each a bijection, and the equation of
+  Lemma~\ref{lem:cartesian} an equality of functors whose natural
+  isomorphisms are both $a^{\mathrm{out}}$ \\
 \midrule
 Definition~\ref{def:readings}; Remark~\ref{rem:finite} & F8, F9, F13 &
   the comparisons of executions on sets and on counts; the covers of the
