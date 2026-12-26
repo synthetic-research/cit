@@ -22,10 +22,10 @@ the gain `κ` at each other tensor of `H` and `t` at each par.
   and `o_i` in `K_L`.
 * **Support** (`Trap.liesOn_test`): `x^H` lies on the leaves of `H`, with the signs of the tests,
   and has no literal at the end in `H` of a `δ_i` that straddles `H`.
-* **Safe points from shiftable tests** (`liesOn_execute_add`, `safe_execute_add`): if `x + y` is
-  a shiftable test of a tight type for every shiftable test `y` of its leaf `r`, and `x` has no
-  literal at `r`, then executing every leaf but `r` in `u + x`, for a point `u`, gives a safe point
-  of `r`.
+* **Safe points from shiftable tests** (`safe_execute_add`, with `liesOn_execute_add` of
+  `Execution.lean`): if `x + y` is a shiftable test of a tight type for every shiftable test `y`
+  of its leaf `r`, and `x` has no literal at `r`, then executing every leaf but `r` in `u + x`,
+  for a point `u`, gives a safe point of `r`.
 * **The node `n_i`** (`shiftable_tensor_of_meetsSafePoints`): by staging, `x^{n_i}` meets a sum
   `u₁ + u₂` of points as `δ_i` meets the safe points `v` and `v'` that `u₁` and `u₂` give, so (TC)
   makes it shiftable.
@@ -63,16 +63,6 @@ variable {Sym : Type u} {Ser : Type v} [AddCommMonoid Ser] [OneSetExecution Sym 
 
 /-! ## Safe points from shiftable tests -/
 
-/-- **Executing part of an interface**: if `u` lies on `R` with the signs `t` and `x` on `A`, then
-`(u + x)_A` lies on `R \ A` with the signs `t`. -/
-theorem liesOn_execute_add {u x : Ser} {t t' : Sym → Sign} {R A : Set Sym} (hu : LiesOn u t R) (hx : LiesOn x t' A) :
-    LiesOn (execute A (u + x)) t (R \ A) := by
-  intro a e ha
-  obtain ⟨haA, ha⟩ := hasLiteral_execute ha
-  rcases hasLiteral_add ha with ha | ha
-  · exact ⟨⟨(hu a e ha).1, haA⟩, (hu a e ha).2⟩
-  · exact absurd (hx a e ha).1 haA
-
 variable (S : ShiftSystem q)
 
 /-- **Safe points from shiftable tests** (the step at the node `n_i` of the proof of Lemma U2): if
@@ -84,7 +74,7 @@ theorem safe_execute_add {R : Set Sym} {P X : Set Ser} (hRX : IsTight q s R P X)
     (h : ∀ y, Shiftable S s {r} Xr y → Shiftable S s R X (x + y)) {u : Ser} (hu : u ∈ P) :
     Safe S s {r} Xr (execute (R \ {r}) (u + x)) := by
   have hRr : R \ (R \ {r}) = {r} := Set.sdiff_sdiff_cancel_left (Set.singleton_subset_iff.2 hr)
-  have hv := liesOn_execute_add (hRX.liesOn_points u hu) hx
+  have hv := liesOn_execute_add (hRX.liesOn_points u hu) fun _ _ h => hx.mem h
   rw [hRr] at hv
   refine ⟨hv, fun y hy => ?_⟩
   have hyR : NoLiteralOn y (R \ {r}) := hy.1.noLiteralOn Set.disjoint_sdiff_right
