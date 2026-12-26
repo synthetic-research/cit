@@ -315,8 +315,8 @@ theorem prod_ite_wire {atom : Sym → Atom} {s : Sym → Sign} {X : Finset Sym}
   · rw [h]
   · rw [h, pairConfiguration_comm]
 
-/-- **The composite of the test of the cycle with `e^π` is above a ring**: the series of the
-linking times the test of the cycle is at least a positive multiple of the ring of the stars of
+/-- **`e^π` times the test of the cycle is above a ring**: the series of the linking times the
+test of the cycle, before execution, is at least a positive multiple of the ring of the stars of
 the cycle and the wires of its pairs. -/
 theorem exists_smul_ringSeries_le {atom : Sym → Atom} {s : Sym → Sign} {X : Finset Sym}
     (hL : IsLinking atom s X L) (D : CycleData F L) :

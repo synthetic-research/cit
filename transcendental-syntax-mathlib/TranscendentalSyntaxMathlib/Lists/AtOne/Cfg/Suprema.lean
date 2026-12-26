@@ -22,8 +22,8 @@ configurations to all series.
   `CfgSeries.one_le_exp`, `CfgSeries.exists_smul_mul_le_mul`, `CfgSeries.exists_smul_prod_le_prod`):
   every exponential is at least `[ ]`, and if each factor of a finite product is at least a
   positive multiple of a series, the product is at least a positive multiple of their product.
-  Step (S5) of the converse of Theorem 8.29(3) (`Cfg/Logic/CycleTests.lean`) bounds its composite
-  below in this way.
+  Step (S5) of the converse of Theorem 8.29(3) (`Cfg/Logic/CycleTests.lean`) bounds `e^π` times
+  its test below in this way, before execution.
 * **Restrictions to finite sets.** A series is the directed supremum of its restrictions to the
   finite sets of configurations (`Series.iSup_indicator_finset`), so the formula for these
   restrictions gives it for the series (`CfgSeries.expect_exp_of_indicator`).
