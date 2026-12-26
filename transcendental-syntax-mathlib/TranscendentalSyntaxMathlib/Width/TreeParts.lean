@@ -13,11 +13,12 @@ from the subtree of a descendant `γ'` with the same key and the *context* betwe
 address trees of `Width/AddressTrees.lean`, whose addresses list their steps with the last step
 first, so that the subtree at the address `g` holds the addresses that end with `g`.
 
-* **Subtrees at any address, pruning** (`AddressTree.below`, `AddressTree.prune`): the subtree at
-  `g`, rooted at `g`, whose address `c` is the address `c ++ g` of the tree (`mem_below`,
-  `below_label`), obtained by taking the subtree below a child of the root once for each step of
-  `g`; and the tree without the addresses that end with `c`. Both keep trees well formed and
-  links between partners.
+* **Subtrees at any address, pruning** (`AddressTree.below`, and `AddressTree.prune` of
+  `Width/TreeGluing.lean`): the subtree at `g`, rooted at `g`, whose address `c` is the address
+  `c ++ g` of the tree (`mem_below`, `below_label`), obtained by taking the subtree below a child
+  of the root once for each step of `g`; and the tree without the addresses that end with `c`.
+  `below` keeps trees well formed, and `prune` does when `c` is not empty; both keep links
+  between partners.
 * **Closings** (`AddressTree.closeWith`): the interaction of a well-formed tree with one more link
   is connected and of cycle rank `1` (`WellFormed.connected_closeWith`,
   `WellFormed.cycleRank_closeWith`, from `WellFormed.length_links`: a tree has one link fewer than
@@ -61,13 +62,15 @@ Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `lite
 `Unification/CutHeights.lean` (`Principal.height_subst_le`),
 `Unification/UnifierHeight.lean` (`height_subst_symbol`, `absent_subst_symbol`),
 `Width/TreeGluing.lean` (`AddressTree.subtree`, `mem_subtree`, `WellFormed.subtree`,
-`Partners.subtree`), `Width/AddressTrees.lean` (`AddressTree`, `index`, `linkOf`,
+`Partners.subtree`, `AddressTree.prune`, `mem_prune`, `WellFormed.prune`, `Partners.prune`),
+`Width/AddressTrees.lean` (`AddressTree`, `index`, `linkOf`,
 `toInteraction`, `WellFormed`, `Partners`, `FamilyWithin`, `index_lt`, `index_inj`,
 `getElem_index`, `literal_index`, `mem_links`, `linkOf_mem`, `WellFormed.root_mem`,
 `WellFormed.index_root`, `WellFormed.endpoints_nodup`, `WellFormed.isMatching`,
 `WellFormed.connected`, `WellFormed.hasGroundUnifier_iff`), `Width/Cells.lean`
 (`HasGroundUnifier`), `Width/RouteFlows.lean` (`literalAt`) and `Width/Matchings.lean`
-(`IsMatching`, `Connected`, `cycleRank`, `SatisfiesH`).
+(`IsMatching`, `Connected`, `cycleRank`, `SatisfiesH`). From Lean's library:
+`List.suffix_append_self_iff`.
 -/
 
 namespace Contraction
@@ -155,37 +158,6 @@ theorem WellFormed.suffix_mem (hT : T.WellFormed) :
     · exact hT.suffix_mem (hT.tail ha) hs'
 
 end Below
-
-/-! ## Pruning -/
-
-section Prune
-
-/-- **The tree without the addresses that end with `c`**, the subtree at `c`. -/
-def prune (T : AddressTree ι α) (c : List α) : AddressTree ι α :=
-  { T with addresses := T.addresses.filter fun a => ¬ c <:+ a }
-
-variable {T : AddressTree ι α}
-
-theorem mem_prune {c a : List α} :
-    a ∈ (T.prune c).addresses ↔ a ∈ T.addresses ∧ ¬ c <:+ a := by
-  simp [prune]
-
-theorem WellFormed.prune (hT : T.WellFormed) {c : List α} (hc : c ≠ []) :
-    (T.prune c).WellFormed where
-  nodup := hT.nodup.filter _
-  head := by
-    obtain ⟨ys, hys⟩ := List.head?_eq_some_iff.mp hT.head
-    have h : ¬ c <:+ ([] : List α) := fun h => hc (List.suffix_nil.mp h)
-    simp [AddressTree.prune, hys, h]
-  tail h := mem_prune.mpr ⟨hT.tail (mem_prune.mp h).1,
-    fun hs => (mem_prune.mp h).2 (hs.trans (List.suffix_cons _ _))⟩
-  siblings h h' e := hT.siblings (mem_prune.mp h).1 (mem_prune.mp h').1 e
-  apart h := hT.apart (mem_prune.mp h).1
-
-theorem Partners.prune {P : ι → Clause Symbol} {R : Symbol → Prop} (hp : T.Partners P R)
-    (c : List α) : (T.prune c).Partners P R := fun h => hp (mem_prune.mp h).1
-
-end Prune
 
 /-! ## Closings -/
 
@@ -763,12 +735,6 @@ omit [DecidableEq α] in
 theorem take_append_length (c g : List α) : (c ++ g).take ((c ++ g).length - g.length) = c := by
   rw [List.length_append, Nat.add_sub_cancel, List.take_left]
 
-omit [DecidableEq α] in
-theorem suffix_append_right_of_suffix {c d : List α} (h : c <:+ d) (g : List α) :
-    c ++ g <:+ d ++ g := by
-  obtain ⟨l, rfl⟩ := h
-  exact ⟨l, by simp⟩
-
 /-- **A family of the context reads on the addresses of the tree**: a family within `d` of the
 context gives a family within `d` on the addresses that end with `g` but not with the descendant,
 each address `c ++ g` being read at the address `c` of the context. -/
@@ -781,7 +747,7 @@ theorem FamilyWithin.solvedOn_context (hT : T.WellFormed) {g c₀ : List α} {x'
     intro x t hw hs ht b b' hb hb'
     obtain ⟨t₀, rfl⟩ := ht.1
     have hm : x :: t₀ ∈ (T.context g c₀ x').addresses :=
-      (mem_context hT hg).mpr ⟨hw, fun h => hs.2 (suffix_append_right_of_suffix h g)⟩
+      (mem_context hT hg).mpr ⟨hw, fun h => hs.2 (List.suffix_append_self_iff.mpr h)⟩
     have e₁ : (t₀ ++ g).take ((t₀ ++ g).length - g.length) = t₀ := take_append_length t₀ g
     have e₂ : (x :: (t₀ ++ g)).take ((x :: (t₀ ++ g)).length - g.length) = x :: t₀ :=
       take_append_length (x :: t₀) g
@@ -793,7 +759,7 @@ theorem FamilyWithin.solvedOn_context (hT : T.WellFormed) {g c₀ : List α} {x'
     intro a ha hs p b hb hR
     obtain ⟨a₀, rfl⟩ := hs.1
     have hm : a₀ ∈ (T.context g c₀ x').addresses :=
-      (mem_context hT hg).mpr ⟨ha, fun h => hs.2 (suffix_append_right_of_suffix h g)⟩
+      (mem_context hT hg).mpr ⟨ha, fun h => hs.2 (List.suffix_append_self_iff.mpr h)⟩
     have e : (a₀ ++ g).take ((a₀ ++ g).length - g.length) = a₀ := take_append_length a₀ g
     simp only [e]
     have hh := hF.heights hm (p := p) (b := b)
