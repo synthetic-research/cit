@@ -46,28 +46,35 @@ to `Λ` (`LabelledProgramme.series_eq_map`, `map_algebraExecution`).
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `LabelledProgramme.AcceptedOn`, `Solvable`, `residual`, `place`, `acceptedOn_iff`,
 `mem_residual_positions`, `residual_label` and `famResidual_eq` (`ProgrammeInteractions.lean`);
-`LabelledProgramme` with `toProgramme`, `series`, `series_eq_map` and `FiniteInEachDegree`,
-`GroupoidOver.listLabels`, `labelledExecution` and `map_algebraExecution`
-(`LabelledProgrammes.lean`); `LabelledLists`, `PlacedLabelledList.Hom.ext` and
-`PlacedLabelledList.homOfExists` (`LabelledLists.lean`); `labelledSystem` with
-`labelledSystem_typesKept`, `labelledSystem_natural` and `labelledSystem_unitary`
-(`LabelledContractionSystem.lean`); `Label` and `PlacedLabelledList.toConfiguration`
-(`PlacedLabelledConfiguration.lean`); and `labelledSystem_series_interactions`
-(`LabelledExecutions.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`: `pairSupport`
+`LabelledProgramme` with its fields, `toProgramme`, `series`, `series_eq_map` and
+`FiniteInEachDegree`, `GroupoidOver.listLabels`, `labelledExecution` and `map_algebraExecution`
+(`LabelledProgrammes.lean`); `LabelledLists`, `PlacedLabelledList.Hom.toEquiv`,
+`PlacedLabelledList.Hom.ext` and `PlacedLabelledList.homOfExists` (`LabelledLists.lean`);
+`labelledSystem` with `labelledSystem_typesKept`, `labelledSystem_natural` and
+`labelledSystem_unitary` (`LabelledContractionSystem.lean`); `PlacedList.positions`
+(`PlacedConfiguration.lean`); `Label`, `Label.mk`, `PlacedLabelledList.values` and
+`PlacedLabelledList.toConfiguration` (`PlacedLabelledConfiguration.lean`); and
+`labelledSystem_series_interactions` (`LabelledExecutions.lean`). From
+`TranscendentalSyntaxMathlib/ContractionSystems/`: `positions` and `pairSupport`
 (`ContractionSystem.lean`); `mem_positions_smul` (`Classes.lean`); `selectionOn`
-(`SelectedContractions.lean`); `GroupoidOver.FamPos`, `posMap`, `positionsFunctor` and
-`IsFamMatching` (`PlacedFamilies.lean`); `GroupoidOver.interactionProperty` (`Interactions.lean`);
+(`SelectionLaw.lean`); `GroupoidOver.FamPos`, `posMap`, `positionsFunctor` and `IsFamMatching`
+(`PlacedFamilies.lean`); `GroupoidOver.interactionProperty` (`Interactions.lean`);
 `GroupoidOver.famContract`, `famContract_image`, `famResidual_eq_smul`, `placementPerm`,
 `placementPerm_apply`, `Accepted`, `interactionGroupoid` and
 `finiteInEachDegree_interactionGroupoid`, and `Programme.interactions` (`Executions.lean`);
-`Configurations`, `GroupoidOver.finiteInEachDegree_iff` and
+`Configurations` with `mk`, `GroupoidOver.toValued`, `GroupoidOver.finiteInEachDegree_iff` and
 `GroupoidOver.series_eq_of_fullyFaithful` (`ConfigurationGroupoid.lean`);
-`GroupoidOver.constantCoeff_series` (`StagingCounts.lean`); and `presented_mono`
-(`WeightedStaging.lean`). From `TranscendentalSyntaxMathlib/Algebra/`: `GroupoidOver`
-(`GroupoidsOver.lean`); `IndexedFamily` and `ValuedGroupoid.indexedFamilies`
+`GroupoidOver.constantCoeff_series` (`StagingCounts.lean`); and `Programme` with its fields, and
+`presented_mono` (`WeightedStaging.lean`). From `TranscendentalSyntaxMathlib/Algebra/`:
+`GroupoidOver` with its fields (`GroupoidsOver.lean`); `ValuedGroupoid` with its fields
+(`GroupoidSeries.lean`); `IndexedFamily` with its fields, and `ValuedGroupoid.indexedFamilies`
 (`IndexedFamilies.lean`); and `IndexedFamily.posMap_id`, `posMap_comp`, `famConnected_image`,
-`MarkedPairs`, `PairProperty`, `PairProperty.elementsMap`, `PairProperty.elementsMapFullyFaithful`
-and `PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`). No core declaration is used.
+`MarkedPairs` with `mk` and its fields, `PairProperty` with its fields, `PairProperty.Elements`,
+`PairProperty.connected`, `PairProperty.elementsMap`, `PairProperty.elementsMapFullyFaithful` and
+`PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`). The list gives the package
+declarations that the code writes; the module's terms also contain others, which are not listed:
+instances, fields and constructors that Lean fills in, and declarations in the statements of those
+listed or in the definitions that Lean unfolds. No core declaration is used.
 -/
 
 namespace Contraction

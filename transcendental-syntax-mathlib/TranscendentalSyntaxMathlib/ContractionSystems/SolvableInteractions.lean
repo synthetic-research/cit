@@ -64,16 +64,16 @@ the marked matchings (`GroupoidOver.Execution`, `SelectionGroupoids.lean`).
     (`GroupoidOver.series_markedExecutionGroupoid_baseChange`).
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`: `Selection` with
-`Selection.ext` and `Selection.castMarks` (`Selections.lean`); `seriesExp` and `seriesLog`
-(`PowerSeries.lean`); `ValuedGroupoid` with `weight`, `degree`, `value`, `Keeps` and
-`series_eq_of_fullyFaithful` (`GroupoidSeries.lean`); `ValuedGroupoid.algebraTerm`
-(`FibredSeries.lean`); `FullSubgroupoid`, `FullSubgroupoid.incl`,
+`mk`, its fields, `ext` and `castMarks` (`Selections.lean`); `seriesExp` and `seriesLog`
+(`PowerSeries.lean`); `GroupoidOver` with its fields (`GroupoidsOver.lean`); `ValuedGroupoid` with
+its fields, `Keeps.mk`, `series` and `series_eq_of_fullyFaithful` (`GroupoidSeries.lean`);
+`ValuedGroupoid.algebraTerm` (`FibredSeries.lean`); `FullSubgroupoid`, `FullSubgroupoid.incl`,
 `FullSubgroupoid.fullyFaithfulIncl`, `ValuedGroupoid.comap`, `ValuedGroupoid.keeps_comap`,
 `ValuedGroupoid.algebraSeries_eq_of_fullyFaithful_of_term` and
-`ValuedGroupoid.algebraSeries_eq_series` (`FullSubgroupoids.lean`); `IndexedFamily` and
-`ValuedGroupoid.indexedFamilies` (`IndexedFamilies.lean`); and `IndexedFamily.FamConnected`,
-`MarkedPairs`, `MarkedPairs.ext`, `MarkedPairs.map_id`, `PairProperty.pairSets_map_val` and
-`PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`). From
+`ValuedGroupoid.algebraSeries_eq_series` (`FullSubgroupoids.lean`); `IndexedFamily` with its
+fields, and `ValuedGroupoid.indexedFamilies` (`IndexedFamilies.lean`); and
+`IndexedFamily.FamConnected`, `MarkedPairs` with `mk`, its fields, `ext` and `map_id`,
+`PairProperty.pairSets_map_val` and `PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `LinearContractionSystem` with `TypesKept`,
 `Natural`, `Local`, `Staged`, `Unitary` and `contract` (`ContractionSystem.lean`); `classOf`
 (`ClassAlgebra.lean`); `GroupoidOver` with `config`, `toValued`, `series` and `FiniteInEachDegree`
@@ -85,16 +85,19 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`: 
 `GroupoidOver.ConnectedInteractions` and `connectedValued` (`Interactions.lean`); `residual`,
 `GroupoidOver.famContract`, `Accepted`, `famValue_eq_single` and `famContract_ne_zero`
 (`Executions.lean`); `Selection.truncMarks`, `Selection.truncMarks_marks`,
-`GroupoidOver.MarkedMatching` with its fields, `map_pairs` and `valPairs`, `markedMatchings`,
+`GroupoidOver.MarkedMatching` with its fields, `ext`, `map_pairs` and `valPairs`, `markedMatchings`,
 `markedMatchings_map`, `Matchings`, `posEdge`, `familyGroupoid`, `placedEquiv`, `famPairs`,
 `famPairs_injective`, `famPairs_image_placedEquiv`, `famPairs_image`, `isFamMatching_famPairs`,
 `famComplete_famPairs`, `famMarks_famPairs`, `famContract_famPairs`, `famResidual_famPairs`,
 `Execution`, `executionGroupoid`, `markedExecution` and `markedExecution_weight`
-(`SelectionGroupoids.lean`); `coefficientwise` (`MultiplicityOperators.lean`); `baseChange`,
-`baseChange_contract`, `TypesKept.baseChange`, `Natural.baseChange`, `Local.baseChange`,
-`Staged.baseChange`, `Unitary.baseChange` and `classAlgebraRingHom` (`BaseChange.lean`); and
-`GroupoidOver.baseChange` and `GroupoidOver.series_baseChange` (`BaseChangeCorrespondence.lean`). No
-core declaration is used.
+(`SelectionGroupoids.lean`); `MultiplicityOperators.coefficientwise`
+(`MultiplicityOperators.lean`); `baseChange`, `baseChange_contract`, `TypesKept.baseChange`,
+`Natural.baseChange`, `Local.baseChange`, `Staged.baseChange`, `Unitary.baseChange` and
+`classAlgebraRingHom` (`BaseChange.lean`); and `GroupoidOver.baseChange` and
+`GroupoidOver.series_baseChange` (`BaseChangeCorrespondence.lean`). The list gives the package
+declarations that the code writes; the module's terms also contain others, which are not listed:
+instances, fields and constructors that Lean fills in, and declarations in the statements of those
+listed or in the definitions that Lean unfolds. No core declaration is used.
 -/
 
 namespace Contraction

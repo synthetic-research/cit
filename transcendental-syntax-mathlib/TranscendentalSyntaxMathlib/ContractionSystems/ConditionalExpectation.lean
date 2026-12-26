@@ -53,9 +53,13 @@ The package declarations used are `LinearContractionSystem` with `TypesKept`, `N
 `coefficientwise_algebraExpectation_eq_self_of_covering`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean`);
 `coefficientwise_algebraExpectation_tower`
-(`TranscendentalSyntaxMathlib/ContractionSystems/StagingLaws.lean`); and `coefficientwise`
+(`TranscendentalSyntaxMathlib/ContractionSystems/StagingLaws.lean`); and
+`MultiplicityOperators.coefficientwise`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`). From
-`TranscendentalSyntaxMathlib/Algebra/`: `locExp` (`Exponential.lean`). No core declaration is used.
+`TranscendentalSyntaxMathlib/Algebra/`: `locExp` (`Exponential.lean`). The list gives the package
+declarations that the code writes; the module's terms also contain others, which are not listed:
+instances, fields and constructors that Lean fills in, and declarations in the statements of those
+listed or in the definitions that Lean unfolds. No core declaration is used.
 -/
 
 namespace Contraction

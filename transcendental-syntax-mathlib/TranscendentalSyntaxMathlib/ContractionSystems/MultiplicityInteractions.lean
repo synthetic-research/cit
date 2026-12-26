@@ -33,38 +33,43 @@ are the accepted interactions, whose values are the classes of their residuals.
   (`natMultiplicityExecutionEquivAccepted`). Along this equivalence the sum of Corollary 5.12 is
   that of Lemma 4.8(5), with no finiteness asked
   (`series_multiplicityInteractionGroupoid_eq_markedExecution`), so it is `μ(Int_σ(X))`
-  (`series_multiplicityInteractionGroupoid_eq_executionGroupoid`); and Lemma 4.8(3) gives
+  (`series_multiplicityInteractionGroupoid_eq_executionGroupoid`); Lemma 4.8(3) gives
   `log E_{m,R}[e^{μ(X)}] = μ(Int_σ(X))`
-  (`algebraMultiplicityExecution_eq_series_executionGroupoid`).
+  (`algebraMultiplicityExecution_eq_series_executionGroupoid`); and the two together give the
+  corollary by this route
+  (`series_multiplicityInteractionGroupoid_eq_algebraMultiplicityExecution`).
 
 The package declarations used are:
 * `LinearContractionSystem` with `TypesKept`, `Natural`, `Local`, `Staged` and `Unitary`
   (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
 * `GroupoidOver` with `toValued`, `series` and `FiniteInEachDegree`
   (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`);
+* `GroupoidOver` with its fields (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
 * `IndexedFamily` and `ValuedGroupoid.indexedFamilies`
   (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`);
-* `IndexedFamily.posMap_injective`, `IndexedFamily.PairProperty.elementsMap` and
+* `IndexedFamily.posMap_injective`, `IndexedFamily.MarkedPairs` with its fields,
+  `IndexedFamily.PairProperty.connected`, `IndexedFamily.PairProperty.elementsMap` and
   `IndexedFamily.PairProperty.elementsMapFullyFaithful`
   (`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`);
 * `ValuedGroupoid.algebraTerm` (`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`);
-* `ValuedGroupoid.Keeps` and `ValuedGroupoid.series_eq_of_fullyFaithful`
+* `ValuedGroupoid` with its fields, `series`, `series_eq_of_fullyFaithful` and `Keeps.mk`
   (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`);
 * `FullSubgroupoid.incl`, `FullSubgroupoid.fullyFaithfulIncl`, `ValuedGroupoid.comap`,
   `ValuedGroupoid.keeps_comap`, `ValuedGroupoid.algebraSeries_eq_of_fullyFaithful_of_term` and
   `ValuedGroupoid.algebraSeries_eq_series`
   (`TranscendentalSyntaxMathlib/Algebra/FullSubgroupoids.lean`);
-* `Selection`, `Selection.castMarks` and `IsFree`
+* `Selection` with `mk`, its fields, `ext` and `castMarks`, and `IsFree`
   (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`), `EdgeOn` and `typesOn`
   (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`), and `selectionOn`
   and `algebraSelectionExpectation`
   (`TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean`);
 * `GroupoidOver.FamPos`, `posMap`, `positionsFunctor`, `famTyp` and `famTyp_posMap`
   (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`);
-* `GroupoidOver.IsInteraction`, `ConnectedInteractions` and `connectedValued`
-  (`TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean`);
+* `GroupoidOver.IsInteraction`, `interactionProperty`, `ConnectedInteractions` and
+  `connectedValued` (`TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean`);
 * `GroupoidOver.isInteraction_selectionOn_iff`
   (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean`);
+* `classOf` (`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
 * `algebraMultiplicityExpectation`
   (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`);
 * `algebraExecution` (`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`);
@@ -82,14 +87,17 @@ The package declarations used are:
   (`TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean`);
 * `Selection.truncMarks`, `Selection.truncMarks_marks`, `GroupoidOver.familyGroupoid`, `posEdge`,
   `famPairs`, `famMarks_famPairs`, `famResidual_famPairs`, `Execution`, `executionGroupoid`,
-  `series_executionGroupoid`, `markedExecution`, `markedExecution_weight` and
-  `series_executionGroupoid_eq_markedExecution`
+  `series_executionGroupoid`, `markedExecution`, `markedExecution_weight`,
+  `series_executionGroupoid_eq_markedExecution`, and `GroupoidOver.MarkedMatching` with its fields
   (`TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean`);
 * `Selection.supportMarks`, `supportMarks_selectionOn`, `GroupoidOver.executionCastEquiv` and
   `GroupoidOver.executionEquivAccepted`
   (`TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean`).
 
-No core declaration is used.
+The list gives the package declarations that the code writes; the module's terms also contain
+others, which are not listed: instances, fields and constructors that Lean fills in, and
+declarations in the statements of those listed or in the definitions that Lean unfolds. No core
+declaration is used.
 -/
 
 namespace Contraction
@@ -329,6 +337,19 @@ theorem algebraMultiplicityExecution_eq_series_executionGroupoid [∀ y y' : Y, 
       (X.executionGroupoid h2 hU (K.natMultiplicitySelection R m)).series := by
   rw [series_executionGroupoid (X := X) h1 h2 h3 h4 hU _ hn hX, castMarks_natMultiplicitySelection,
     algebraMultiplicityExecution, algebraMultiplicityExpectation_eq_algebraSelectionExpectation]
+
+/-- **Corollary 5.12 by the paper's route** (ALG-051): the statement of
+`series_multiplicityInteractionGroupoid`, with the same hypotheses, through `μ(Int_σ(X))` for
+`σ = σ_R(m, |m|)` with its marks in `ℕ`: Lemma 4.8(5)
+(`series_multiplicityInteractionGroupoid_eq_executionGroupoid`) and then Lemma 4.8(3)
+(`algebraMultiplicityExecution_eq_series_executionGroupoid`). -/
+theorem series_multiplicityInteractionGroupoid_eq_algebraMultiplicityExecution (h1 : K.TypesKept)
+    (h2 : K.Natural) (h3 : K.Local) (h4 : K.Staged) (hU : K.Unitary)
+    [∀ y y' : Y, Finite (y ⟶ y')] (hn : ∀ y, 1 ≤ X.degree y) (hX : X.FiniteInEachDegree) :
+    (X.multiplicityInteractionGroupoid R m h2 hU).series =
+      K.algebraMultiplicityExecution R m X.series :=
+  (X.series_multiplicityInteractionGroupoid_eq_executionGroupoid R m h2 hU hn hX).trans
+    (X.algebraMultiplicityExecution_eq_series_executionGroupoid R m h1 h2 h3 h4 hU hn hX).symm
 
 end GroupoidOver
 
