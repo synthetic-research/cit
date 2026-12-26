@@ -16,9 +16,9 @@ A.6 ("Linear arguments and one-sided sharing"). Both rows are conditions on the 
   (`linearArguments_satisfiesH_iff`), by `satisfiesHeight_of_noInternalSwitch`.
 * **Row 2** (`UnaryChain`, `UnarySymbols`): every argument on `R` is ground or
   `a₁(a₂(⋯ aₙ(y)))`, for symbols `aᵢ` and `n ≥ 0`, where `a(t)` is the pair `(a, t)` (Paper IV,
-  Section 9.1). Such an argument is linear (`UnaryChain.linear`, `linear_of_forall_absent`), so row
-  2 lies in row 4 (`UnarySymbols.linearArguments`) and takes its bound
-  (`unarySymbols_satisfiesH_iff`), as the caption of Table 5 says.
+  Section 2, "Terms"). Such an argument is linear (`UnaryChain.linear`,
+  `linear_of_forall_absent`), so row 2 lies in row 4 (`UnarySymbols.linearArguments`) and takes
+  its bound (`unarySymbols_satisfiesH_iff`), as the caption of Table 5 says.
 
 The converse, `H_d` implies (H), holds for every `d` (`SatisfiesHeight.satisfiesH`). The symbol `c`
 of the two theorems plays the paper's `nil`, as in rows 1 and 14. The costs of the rows, the
