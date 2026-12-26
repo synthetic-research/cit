@@ -36,7 +36,7 @@ start in it. No start at a state `↑` is needed: every run has at most one inte
 rows 2 and 4, the reached sites of `Width/ReachedSites.lean` take the place of the sites at which
 a label is forced, and `Width/PrunedUnifiers.lean` the place of Lemma A.29, "Forced labels".
 
-The decision of whether a programme lies in row 11, and the cost of the row, are not formalised.
+Membership in row 11 is decided in `Width/OneSidedSharingDecision.lean`; costs are not formalised.
 
 Uses, from the core: `Literal.Complementary`. From this package: `Width/AddressAutomaton.lean`
 (`Situation`, `Direction`, `State.AtPlace`, `Transition`, `IsRun`, `IsInternalSwitch`,
