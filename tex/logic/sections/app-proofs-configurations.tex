@@ -2567,12 +2567,14 @@ $\dup$ are natural, so is $Q_n$: $Q^B_n \circ {!p} = p^{\otimes n} \circ
 Q^{C_{\sy b}}_n$ and $Q^{C_{\sy b}}_n \circ {!s} = s^{\otimes n} \circ
 Q^B_n$. So $Q^B_n \circ J^B_j = p^{\otimes n} \circ Q_n \circ J_j \circ
 s^{\otimes j}$, which is $\zs$ for $j \ne n$ and $p^{\otimes n} \circ P_n
-\circ s^{\otimes n} = P_n$ for $j = n$, and $\sum_n J^B_n \circ Q^B_n = {!p} \circ (\sum_n J_n \circ Q_n) \circ
+\circ s^{\otimes n} = P_n$ for $j = n$, and $\sum_n J^B_n \circ Q^B_n = {!p}
+\circ (\sum_n J_n \circ Q_n) \circ
 {!s} = {!(p \circ s)} = \mathrm{id}$. For $B = C_R$ this $J^B_n$ is the
 $\iota \circ J_n$ above,
 by the identities of both and the invariance of $J_n$: $J^B_n = \sum_j
 \iota \circ J_j \circ Q^B_j \circ J^B_n = \iota \circ J_n \circ P_n =
-\iota \circ J_n$. A point $u$ of $B$ has $Q^B_n \circ u^! = (\der \circ u^!)^{\otimes n} =
+\iota \circ J_n$. A point $u$ of $B$ has $Q^B_n \circ u^! = (\der \circ
+u^!)^{\otimes n} =
 u^{\otimes n}$, as $u^!$ is a morphism of comonoids
 (Corollary~\ref{cfg:cor-free-exponential}), so $u^! = \sum_n J^B_n \circ
 u^{\otimes n}$. Finally $Q^C_j \circ {!f} = f^{\otimes j} \circ Q^B_j$
@@ -2702,7 +2704,8 @@ $\nu^{(w_i)} \circ \varpi = \emptyconf$ (Proposition~\ref{cfg:prop-slack}(1)).
 
 \emph{Pieces.} In this paragraph, at depth $j$, $J_k$ and $Q_k$ stand for
 $J^{B_{j - 1}}_k$ and $Q^{B_{j - 1}}_k$. A labelled tree is a tree with a
-label in $\{0, \dots, m\}$ on each leaf; its shape forgets the order of the lists. For the
+label in $\{0, \dots, m\}$ on each leaf; its shape forgets the order of the
+lists. For the
 shape $C$ of a labelled tree of depth $j$, let $z_C := \varpi^{(i)}$ at depth $0$
 for a leaf with the label $i$, and $z_C := \sum J_k \circ (z_{C_1} \otimes
 \dots \otimes z_{C_k})$, summed over the distinct lists $(C_1, \dots,
@@ -2794,12 +2797,14 @@ $f$ of ${!(\alpha \tp \beta)} \vdash {!\alpha} \tp {!\beta}$ has $f \circ
 would give $(2u)^! \otimes v^! = u^! \otimes (2v)^!$, which $\der \otimes
 \weak$ sends to $2u$ and to $u$, distinct for $u = [\sy a^+(\nil)]$. The types $(A, \false, \false)$ and
 their images have no point, which disposes of ${\vdash} \alpha$, ${\vdash}
-{!\alpha}$ and ${\vdash} {!!\alpha}$. The series of a proof would be a uniform point
+{!\alpha}$ and ${\vdash} {!!\alpha}$. The series of a proof would be a
+uniform point
 (Theorem~\ref{cfg:thm-sound}(1), and Lemma~\ref{cfg:lem-unit-proofs}(2)
 for $\alpha \vdash \unitp$, which has a unit). (2) $\dig = \mathrm{id}^\sharp$
 is the series of a proof. A uniform point $h$ has $h \circ u^! = u_2$, so
 for each tree $T$ of depth $2$, $g := Q_T \circ h$ has $g \circ u^! =
-u^{\otimes |T|}$ for every $u$; by Lemma~\ref{cfg:lem-wires} with $d = 1$ and $m = k := |T|$, as the
+u^{\otimes |T|}$ for every $u$; by Lemma~\ref{cfg:lem-wires} with $d = 1$
+and $m = k := |T|$, as the
 trees of depth~$1$ are the lists of leaves, $g \circ J_n = \zs$ for $n
 \ne k$ and $g \circ J_k \circ P_k = P_k$; and $Q_k = Q_k \circ \sum_n
 J_n \circ Q_n = P_k \circ Q_k$ by Lemma~\ref{cfg:lem-merging}, so $g =
@@ -3214,7 +3219,8 @@ ${!A_c}$ rejects $f_3$. \qed
 % ---------------------------------------------------------------------------
 
 (1) By induction on $X$, with countable sums distributing over
-composition and tensor (Theorem~\ref{copying:thm-cfg}), as for the trees of depth $j$ (Appendix~\ref{cfg:app-trees}). An atom and $\unitp$ have
+composition and tensor (Theorem~\ref{copying:thm-cfg}), as for the trees of
+depth $j$ (Appendix~\ref{cfg:app-trees}). An atom and $\unitp$ have
 one tree each, with $J_T = Q_T = \mathrm{id}$; at $X_1 \tp X_2$ the sum is
 the tensor of the sums for $X_1$ and $X_2$; at ${!X'}$, by
 Lemma~\ref{cfg:lem-merging},
@@ -3225,7 +3231,8 @@ Lemma~\ref{cfg:lem-merging},
 \end{leftdisplay}
 and a list of formulas is their tensor. Likewise $Q_\diamond \circ
 \emptyconf = \emptyconf$, and at a list $(\bigotimes_i Q_{T_i}) \circ Q_k
-\circ v^! = \bigotimes_i (Q_{T_i} \circ v)$ for the point $v := X'[u]$, as $Q_k \circ v^! = P_k \circ v^{\otimes k} = v^{\otimes k}$
+\circ v^! = \bigotimes_i (Q_{T_i} \circ v)$ for the point $v := X'[u]$, as
+$Q_k \circ v^! = P_k \circ v^{\otimes k} = v^{\otimes k}$
 (Lemma~\ref{cfg:lem-merging}; the symmetries fix $v^{\otimes k}$).
 Reorderings act as for the trees of depth $j$, as $J_k$ and $Q_k$ are
 invariant under the symmetries.
