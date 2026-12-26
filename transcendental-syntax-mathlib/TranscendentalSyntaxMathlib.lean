@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Algebra.CategoriesOfElements
 import TranscendentalSyntaxMathlib.Algebra.ClassSeries
 import TranscendentalSyntaxMathlib.Algebra.Exponential
 import TranscendentalSyntaxMathlib.Algebra.ExponentialMaps
@@ -179,6 +180,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetLabels
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetPositions
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.GroundConfigurations
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Grounding
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.HiddenParameters
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ItemMaps
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.LabelledComponents
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.LabelledConfiguration

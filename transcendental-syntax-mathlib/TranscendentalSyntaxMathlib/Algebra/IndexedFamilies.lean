@@ -15,6 +15,11 @@ Paper I (Structure) at main 0e8f3800, Definition 4.10(2) (STR-053), the groupoid
   fully faithful (`ofFiniteFullyFaithful`), essentially surjective functor.
 * `IndexedFamily.mapFunctor G`: the families of the images under a functor `G`, faithful, full or
   essentially surjective when `G` is.
+* `IndexedFamily.valuesMap` and `valuesFunctor`: for a functor `G` to sets, the families
+  `(s_v)_v` of values `s_v ∈ G(x_v)` of a family `(x_v)_v`, and the family
+  `(G(g_{φ⁻¹(v')})(s_{φ⁻¹(v')}))_{v'}` that a morphism `(φ, g)` carries them to
+  (`valuesMap_perm`, `valuesMap_eq_iff`), a functor to sets (`valuesMap_id`,
+  `valuesMap_comp`).
 * `ValuedGroupoid.indexedFamilies`: weights and values multiplied, degrees added;
   `FiniteInEachDegree.indexedFamilies` and `seriesExp_series_indexedFamilies` (Lemma 4.8(1)): if `X`
   has degrees at least `1` and is finite in each degree, so is the groupoid of its indexed
@@ -187,6 +192,62 @@ instance [G.EssSurj] : (mapFunctor G).EssSurj where
       ⟨Equiv.refl _, fun i => (G.objObjPreimageIso (F'.member i)).hom⟩⟩⟩
 
 end MapFunctor
+
+/-! ## Families of values -/
+
+section Values
+
+universe w'
+
+variable (G : Y ⥤ Type w') {F F' F'' : IndexedFamily.{u, w} Y}
+
+/-- The family of values `(G(g_{φ⁻¹(v')})(s_{φ⁻¹(v')}))_{v'}` that a morphism `(φ, g)` of families
+carries a family of values `(s_v)_v` to. -/
+noncomputable def valuesMap (f : F ⟶ F') (s : ∀ v, G.obj (F.member v)) :
+    ∀ v', G.obj (F'.member v') :=
+  fun v' => G.map (f.map (f.perm.symm v') ≫
+    eqToHom (congrArg F'.member (f.perm.apply_symm_apply v'))) (s (f.perm.symm v'))
+
+/-- A morphism `(φ, g)` carries the value at `v` to `G(g_v)` of it, at `φ(v)`. -/
+theorem valuesMap_perm (f : F ⟶ F') (s : ∀ v, G.obj (F.member v)) (v : F.Index) :
+    valuesMap G f s (f.perm v) = G.map (f.map v) (s v) := by
+  have key : ∀ w (hw : w = v), G.map (f.map w ≫ eqToHom (congrArg F'.member (congrArg f.perm hw)))
+      (s w) = G.map (f.map v) (s v) := by
+    rintro w rfl
+    simp
+  exact key _ (f.perm.symm_apply_apply v)
+
+theorem valuesMap_eq_iff {f : F ⟶ F'} {s : ∀ v, G.obj (F.member v)}
+    {s' : ∀ v', G.obj (F'.member v')} :
+    valuesMap G f s = s' ↔ ∀ v, G.map (f.map v) (s v) = s' (f.perm v) := by
+  constructor
+  · rintro rfl v
+    exact (valuesMap_perm G f s v).symm
+  · intro h
+    funext v'
+    obtain ⟨v, rfl⟩ := f.perm.surjective v'
+    rw [valuesMap_perm, h]
+
+theorem valuesMap_id (s : ∀ v, G.obj (F.member v)) : valuesMap G (𝟙 F) s = s :=
+  (valuesMap_eq_iff G).2 fun v => Functor.map_id_apply G (F.member v) (s v)
+
+theorem valuesMap_comp (f : F ⟶ F') (g : F' ⟶ F'') (s : ∀ v, G.obj (F.member v)) :
+    valuesMap G (f ≫ g) s = valuesMap G g (valuesMap G f s) :=
+  (valuesMap_eq_iff G).2 fun v => by
+    show G.map (f.map v ≫ g.map (f.perm v)) (s v) =
+      valuesMap G g (valuesMap G f s) (g.perm (f.perm v))
+    rw [valuesMap_perm, valuesMap_perm, Functor.map_comp_apply]
+
+/-- **The families of values** of a functor `G` to sets: a family `(x_v)_v` goes to the families
+`(s_v)_v` with `s_v ∈ G(x_v)`, and a morphism `(φ, g)` to `valuesMap`, with `valuesMap_id` and
+`valuesMap_comp` as its laws. -/
+noncomputable def valuesFunctor : IndexedFamily.{u, w} Y ⥤ Type (max w w') where
+  obj F := ∀ v, G.obj (F.member v)
+  map f := ↾(valuesMap G f)
+  map_id _ := ConcreteCategory.hom_ext _ _ fun s => valuesMap_id G s
+  map_comp f g := ConcreteCategory.hom_ext _ _ fun s => valuesMap_comp G f g s
+
+end Values
 
 end IndexedFamily
 

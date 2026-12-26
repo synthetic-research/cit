@@ -1,4 +1,4 @@
-import Mathlib.CategoryTheory.Endomorphism
+import TranscendentalSyntaxMathlib.Algebra.CategoriesOfElements
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.GroundConfigurations
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ProgrammeExecutions
 
@@ -9,8 +9,9 @@ Paper II (Algebra) at main 53df42cb, Section 6.2, *Grounding*: Definition 6.6(1)
 grounding `X^gr` of a programme; the ground solutions, the functor `Sol` and the interactions
 `Γ^σ`, defined before Theorem 6.7; and Theorem 6.7 (ALG-078), *Grounding*, its items (1) and (2),
 for the paper's programmes (`LabelledProgramme`, Definition 4.6, `LabelledProgrammes.lean`) and
-the groupoids `Int_{B,R}(X)` of `ProgrammeExecutions.lean`. Items (3) and (4) and the sentence on
-ground labels are not proved here.
+the groupoids `Int_{B,R}(X)` of `ProgrammeExecutions.lean`. Items (3) and (4) are in
+`HiddenParameters.lean`, which says what of them is proved; the sentence on ground labels is not
+proved.
 
 **The paper's case and an extension.** The ground substitutions take their values in a set `U`
 of terms. The paper's set `Herb` of ground terms is `groundTerms`, and the main theorems,
@@ -36,15 +37,17 @@ map over `Rcat`: the paper gives `∫Sol` no functor to `Rcat`. It holds on the 
 `groundInteractions` and the functor `groundInteractionsInverse` compose to the identity functors,
 as equalities of functors, and weights and degrees agree by definition. Item (2) is about
 isomorphism classes (`IsIsomorphic`), the orbits and the stabilisers of the action
-`α • σ := Sol(α)(σ)` of `Aut Γ` on `Sol(Γ)` (`autMulAction`, read with Mathlib's
-`MulAction.orbit` and `MulAction.stabilizer`), and an isomorphism of groups `Aut(Γ^σ) ≃* Stab(σ)`.
+`α • σ := Sol(α)(σ)` of `Aut Γ` on `Sol(Γ)` (`autMulAction`, `Algebra/CategoriesOfElements.lean`,
+read with Mathlib's `MulAction.orbit` and `MulAction.stabilizer`), and an isomorphism of groups
+`Aut(Γ^σ) ≃* Stab(σ)`.
 Lean puts the residual of each family on the positions that a placement chosen for the family
 gives it (`ProgrammeInteractions.lean`). The family of `Γ^σ` has the instances of `Γ`, and each
 of its members sits on the positions of the corresponding member of `Γ`, since substitution keeps
 positions; so the placement chosen for `Γ^σ` is the one chosen for `Γ`, by definition
 (`placement_groundFamily`, proved by `rfl`), and `res(Γ^σ)` has the positions and the labels of
 `res(Γ)`, by definition (`residual_groundFamily_positions` and `residual_groundFamily_label`).
-Items (3) and (4), not proved here, compare their values; items (1) and (2) read no residual.
+Items (3) and (4) (`HiddenParameters.lean`) compare their values; items (1) and (2) read no
+residual.
 
 **Departures in form.** A ground solution is kept by its components: the paper's
 `σ : Var_Γ → Herb` is the family `(σ_v)_v` of the ground substitutions `σ_v(y) := σ(y_v)` of the
@@ -76,10 +79,6 @@ values (`eq_valueRenaming_of_forall`), which are all that `Gr(s)(ν) := ρ_s⁻�
   and faithful, and has an inverse when `U ⊆ Herb`.
 * `groundInteractions_isomorphism`: **Theorem 6.7(1)**, at `U = Herb`;
   `groundInteractions_isomorphism_of_subset`: the same for every `U ⊆ Herb`, an extension.
-* `autMulAction`, `isIsomorphic_elementsMk_iff`, `exists_isIsomorphic_elementsMk` and
-  `autElementsMkMulEquiv`: in the category of elements of a functor `G` to sets, two elements over
-  an object `c` are isomorphic exactly when one orbit of `Aut c` on `G(c)` holds both, and the
-  automorphisms of `(c, s)` form the stabiliser of `s`.
 * `forgetGround`, `isIsomorphic_forgetGround_iff`, `isIsomorphic_groundInteractions_iff`,
   `groundClass`, `groundClassesEquiv` and `autGroundInteractionsMulEquiv`: the classes of
   `Int_{B,R}(X^{gr,U})` over the class of `Γ`, in bijection with the orbits of `Aut Γ` on
@@ -103,11 +102,13 @@ with its fields and `LabelledProgramme.toProgramme` (`LabelledProgrammes.lean`);
 (`ProgrammeInteractions.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
 `GroupoidOver.FamPos`, `posMap` and `placement` (`PlacedFamilies.lean`); and the field
 `Programme.toGroupoidOver` and `presented_mono` (`WeightedStaging.lean`). From
-`TranscendentalSyntaxMathlib/Algebra/`:
+`TranscendentalSyntaxMathlib/Algebra/`: `autMulAction`, `isIsomorphic_elementsMk_iff`,
+`exists_isIsomorphic_elementsMk` and `autElementsMkMulEquiv` (`CategoriesOfElements.lean`);
 `IndexedFamily.MarkedPairs.mk`, `MarkedPairs.ext`, `MarkedPairs.pairs` and
 `PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`); `GroupoidOver` with its fields
-(`GroupoidsOver.lean`); and `IndexedFamily` with `mk` and its fields, and `IndexedFamily.Hom.mk`,
-`Hom.perm` and `Hom.map` (`IndexedFamilies.lean`). The core declarations used are
+(`GroupoidsOver.lean`); and `IndexedFamily` with `mk` and its fields, `IndexedFamily.Hom.mk`,
+`Hom.perm` and `Hom.map`, and `IndexedFamily.valuesMap`, `valuesMap_perm`, `valuesMap_eq_iff`,
+`valuesMap_id` and `valuesMap_comp` (`IndexedFamilies.lean`). The core declarations used are
 `FiniteUnification.Solves`, `Item`, `Item.literal`, `Item.literal.inj`, `Item.mem_vars_subst`,
 `Item.rename`, `Item.subst`, `Item.subst_comp`, `Item.subst_congr`, `Item.term`, `Item.term.inj`,
 `Item.vars`, `Literal.arg`, `Literal.rename`, `Term`, `Term.pair`, `Term.pair.inj`, `Term.rename`,
@@ -121,7 +122,7 @@ namespace Contraction
 
 open TranscendentalSyntax CategoryTheory FiniteUnification
 
-universe u v u' v' w t
+universe u v u' v'
 
 /-! ## Renamings and ground terms -/
 
@@ -327,107 +328,6 @@ noncomputable def LabelledLists.groundSubsts (U : Set (Term Symbol)) :
   map s := ↾(PlacedLabelledList.groundMap U s)
   map_id _ := ConcreteCategory.hom_ext _ _ fun ν => PlacedLabelledList.groundMap_id U ν
   map_comp s t := ConcreteCategory.hom_ext _ _ fun ν => PlacedLabelledList.groundMap_comp U s t ν
-
-/-! ## Families of values -/
-
-namespace IndexedFamily
-
-variable {Y : Type u'} [Groupoid.{v'} Y] (G : Y ⥤ Type w) {F F' F'' : IndexedFamily.{u', t} Y}
-
-/-- The family of values `(G(g_{φ⁻¹(v')})(s_{φ⁻¹(v')}))_{v'}` that a morphism `(φ, g)` of families
-carries a family of values `(s_v)_v` to. -/
-noncomputable def valuesMap (f : F ⟶ F') (s : ∀ v, G.obj (F.member v)) :
-    ∀ v', G.obj (F'.member v') :=
-  fun v' => G.map (f.map (f.perm.symm v') ≫
-    eqToHom (congrArg F'.member (f.perm.apply_symm_apply v'))) (s (f.perm.symm v'))
-
-/-- A morphism `(φ, g)` carries the value at `v` to `G(g_v)` of it, at `φ(v)`. -/
-theorem valuesMap_perm (f : F ⟶ F') (s : ∀ v, G.obj (F.member v)) (v : F.Index) :
-    valuesMap G f s (f.perm v) = G.map (f.map v) (s v) := by
-  have key : ∀ w (hw : w = v), G.map (f.map w ≫ eqToHom (congrArg F'.member (congrArg f.perm hw)))
-      (s w) = G.map (f.map v) (s v) := by
-    rintro w rfl
-    simp
-  exact key _ (f.perm.symm_apply_apply v)
-
-theorem valuesMap_eq_iff {f : F ⟶ F'} {s : ∀ v, G.obj (F.member v)}
-    {s' : ∀ v', G.obj (F'.member v')} :
-    valuesMap G f s = s' ↔ ∀ v, G.map (f.map v) (s v) = s' (f.perm v) := by
-  constructor
-  · rintro rfl v
-    exact (valuesMap_perm G f s v).symm
-  · intro h
-    funext v'
-    obtain ⟨v, rfl⟩ := f.perm.surjective v'
-    rw [valuesMap_perm, h]
-
-theorem valuesMap_id (s : ∀ v, G.obj (F.member v)) : valuesMap G (𝟙 F) s = s :=
-  (valuesMap_eq_iff G).2 fun v => Functor.map_id_apply G (F.member v) (s v)
-
-theorem valuesMap_comp (f : F ⟶ F') (g : F' ⟶ F'') (s : ∀ v, G.obj (F.member v)) :
-    valuesMap G (f ≫ g) s = valuesMap G g (valuesMap G f s) :=
-  (valuesMap_eq_iff G).2 fun v => by
-    show G.map (f.map v ≫ g.map (f.perm v)) (s v) =
-      valuesMap G g (valuesMap G f s) (g.perm (f.perm v))
-    rw [valuesMap_perm, valuesMap_perm, Functor.map_comp_apply]
-
-end IndexedFamily
-
-/-! ## Automorphisms of the objects of a category of elements -/
-
-section ElementsAut
-
-variable {C : Type u'} [Category.{v'} C] (G : C ⥤ Type w)
-
-/-- **The action of the automorphisms of an object `c` on `G(c)`**, for a functor `G` to sets:
-`α • s := G(α)(s)`. Used as a local instance. Mathlib's
-`CategoryTheory.PreGaloisCategory.autMulFiber` has the same formula for functors to `FintypeCat`.
--/
-abbrev autMulAction (c : C) : MulAction (Aut c) (G.obj c) where
-  smul α s := G.map α.asIso.hom s
-  one_smul s := by
-    show G.map (Aut.asIso 1).hom s = s
-    rw [Aut.one_asIso, Iso.refl_hom, Functor.map_id_apply]
-  mul_smul α β s := by
-    show G.map (α * β).asIso.hom s = G.map α.asIso.hom (G.map β.asIso.hom s)
-    rw [Aut.mul_asIso, Iso.trans_hom, Functor.map_comp_apply]
-
-attribute [local instance] autMulAction
-
-theorem autMulAction_smul {c : C} (α : Aut c) (s : G.obj c) : α • s = G.map α.asIso.hom s :=
-  rfl
-
-/-- Two elements over the same object `c` are isomorphic exactly when an automorphism of `c`
-carries one to the other: they lie in one orbit of `Aut c`. -/
-theorem isIsomorphic_elementsMk_iff {c : C} {s s' : G.obj c} :
-    IsIsomorphic (G.elementsMk c s) (G.elementsMk c s') ↔ s' ∈ MulAction.orbit (Aut c) s := by
-  rw [MulAction.mem_orbit_iff]
-  constructor
-  · rintro ⟨e⟩
-    exact ⟨Aut.of ((Functor.Elements.π G).mapIso e), e.hom.map_val⟩
-  · rintro ⟨α, h⟩
-    exact ⟨Functor.Elements.isoMk α.asIso h⟩
-
-/-- An element over an object isomorphic to `c` is isomorphic to an element over `c`. -/
-theorem exists_isIsomorphic_elementsMk {c : C} (b : G.Elements) (h : IsIsomorphic b.obj c) :
-    ∃ s : G.obj c, IsIsomorphic b (G.elementsMk c s) := by
-  obtain ⟨e⟩ := h
-  exact ⟨G.map e.hom b.val, ⟨Functor.Elements.isoMk e rfl⟩⟩
-
-/-- **The automorphisms of an element `(c, s)` are the stabiliser of `s` in `Aut c`.** This
-generalises Mathlib's `CategoryTheory.ActionCategory.stabilizerIsoEnd` from action categories to
-categories of elements. -/
-def autElementsMkMulEquiv (c : C) (s : G.obj c) :
-    Aut (G.elementsMk c s) ≃* MulAction.stabilizer (Aut c) s where
-  toFun β := ⟨Aut.of ((Functor.Elements.π G).mapIso β.asIso), β.asIso.hom.map_val⟩
-  invFun α := Aut.of (Functor.Elements.isoMk α.1.asIso α.2)
-  left_inv _ := Aut.ext (Iso.ext (Functor.Elements.hom_ext rfl))
-  right_inv _ := Subtype.ext (Aut.ext (Iso.ext rfl))
-  map_mul' β γ := Subtype.ext (Aut.ext (Iso.ext (by
-    rw [Subgroup.coe_mul, Aut.mul_asIso, Aut.mul_asIso]
-    rfl)))
-
-end ElementsAut
 
 /-! ## The grounding of a programme (Definition 6.6(1)) -/
 
