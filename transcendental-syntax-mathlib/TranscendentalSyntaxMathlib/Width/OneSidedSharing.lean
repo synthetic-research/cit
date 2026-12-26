@@ -44,10 +44,10 @@ Uses, from the core: `Literal.Complementary`. From this package: `Width/AddressA
 `ReachedSite.exists_run`, `ReachedSite.of_linked`, `ReachedSite.of_varPlaceOn`,
 `reachedSite_of_labelled`), `Width/PrunedUnifiers.lean` (`exists_ground_unifier_of_closed`),
 `Width/TreeSummaries.lean` (`summaryCheck`, `summaryCheck_iff`), `Width/StepCycleDecision.lean`
-(`sizeOnROf`, `sizeOnROf_eq`), `Width/RouteFlows.lean` (`literalAt`, `PositionOn`),
-`Width/Rounds.lean` (`subtermAt`), `Width/CycleRankOne.lean` (`sizeOnR`) and
-`Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`, `SatisfiesHeight.satisfiesH`), with
-`argAt`.
+(`sizeOnROf`, `sizeOnROf_eq`), `Width/RouteFlows.lean` (`literalAt`, `argAt`, `PositionOn`),
+`Width/Rounds.lean` (`Address`, `subtermAt`), `Width/CycleRankOne.lean` (`sizeOnR`) and
+`Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`, `SatisfiesHeight.satisfiesH`). From
+Mathlib: `Fintype.ofList`.
 -/
 
 namespace Contraction
