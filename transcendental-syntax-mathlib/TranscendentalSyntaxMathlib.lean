@@ -28,7 +28,8 @@ import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.FiniteChargeProbe
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.FullAbstraction
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.Harmonic
 import TranscendentalSyntaxMathlib.Algebra.Matrix.Boundary.Response
-import TranscendentalSyntaxMathlib.Algebra.PolynomialExtensions
+import TranscendentalSyntaxMathlib.Algebra.PolynomialMorphisms
+import TranscendentalSyntaxMathlib.Algebra.PolynomialSubstitution
 import TranscendentalSyntaxMathlib.Algebra.Selections
 import TranscendentalSyntaxMathlib.Analysis.AlgebraicPoints
 import TranscendentalSyntaxMathlib.Analysis.BanachGeneralSolution
