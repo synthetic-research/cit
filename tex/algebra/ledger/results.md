@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 212 numbered environments: 36 Corollary, 31 Definition, 20 Example, 1 Fact, 32 Lemma, 2 Observation, 45 Proposition, 13 Remark, 32 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 26 Lean, 108 by hand, 1 cited, 11 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 28 Lean, 107 by hand, 1 cited, 10 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.4](#alg-005).
 
@@ -25,7 +25,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-009](#alg-009) | Proposition 2.8 | Polynomial algebras | Lean | 13 | [sections/s2-configurations.tex:312](../sections/s2-configurations.tex#L312) |
 | [ALG-010](#alg-010) | Definition 2.9 | Series and augmentation |  |  | [sections/s2-configurations.tex:349](../sections/s2-configurations.tex#L349) |
 | [ALG-011](#alg-011) | Definition 2.10 | Requirement projections |  |  | [sections/s2-configurations.tex:392](../sections/s2-configurations.tex#L392) |
-| [ALG-012](#alg-012) | Proposition 2.11 | Projections are homomorphisms | partly Lean | 17 | [sections/s2-configurations.tex:427](../sections/s2-configurations.tex#L427) |
+| [ALG-012](#alg-012) | Proposition 2.11 | Projections are homomorphisms | Lean | 20 | [sections/s2-configurations.tex:427](../sections/s2-configurations.tex#L427) |
 | [ALG-013](#alg-013) | Definition 3.1 | Linear contraction systems |  |  | [sections/s3-contraction.tex:42](../sections/s3-contraction.tex#L42) |
 | [ALG-014](#alg-014) | Lemma 3.2 | Pair by pair | Lean | 1 | [sections/s3-contraction.tex:109](../sections/s3-contraction.tex#L109) |
 | [ALG-140](#alg-140) | Definition 3.3 | Feynman categories and ops, after Kaufmann and Ward |  |  | [sections/s3-contraction.tex:169](../sections/s3-contraction.tex#L169) |
@@ -87,26 +87,26 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-220](#alg-220) | Observation 3.59 | Further separating instances | other |  | [sections/s3-contraction.tex:3228](../sections/s3-contraction.tex#L3228) |
 | [ALG-027](#alg-027) | Definition 4.1 | Expectation and execution |  |  | [sections/s4-execution.tex:99](../sections/s4-execution.tex#L99) |
 | [ALG-028](#alg-028) | Proposition 4.2 | Expectation of a configuration | partly Lean | 5 | [sections/s4-execution.tex:148](../sections/s4-execution.tex#L148) |
-| [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | by hand |  | [sections/s4-execution.tex:200](../sections/s4-execution.tex#L200) |
-| [ALG-146](#alg-146) | Proposition 4.4 | The disc of an execution | by hand |  | [sections/s4-execution.tex:248](../sections/s4-execution.tex#L248) |
-| [ALG-147](#alg-147) | Example 4.5 | A zero inside the disc |  |  | [sections/s4-execution.tex:295](../sections/s4-execution.tex#L295) |
-| [ALG-030](#alg-030) | Definition 4.6 | Programmes |  |  | [sections/s4-execution.tex:341](../sections/s4-execution.tex#L341) |
-| [ALG-031](#alg-031) | Definition 4.7 | `Interactions and execution, after~\compI` |  |  | [sections/s4-execution.tex:401](../sections/s4-execution.tex#L401) |
-| [ALG-032](#alg-032) | Lemma 4.8 | Valuation | Lean | 17 | [sections/s4-execution.tex:541](../sections/s4-execution.tex#L541) |
-| [ALG-033](#alg-033) | Theorem 4.9 | Correspondence | Lean | 20 | [sections/s4-execution.tex:659](../sections/s4-execution.tex#L659) |
-| [ALG-034](#alg-034) | Corollary 4.10 | Presentation invariance | partly Lean | 4 | [sections/s4-execution.tex:734](../sections/s4-execution.tex#L734) |
-| [ALG-035](#alg-035) | Remark 4.11 | Kernels count |  |  | [sections/s4-execution.tex:771](../sections/s4-execution.tex#L771) |
-| [ALG-036](#alg-036) | Remark 4.12 | Flattening |  |  | [sections/s4-execution.tex:783](../sections/s4-execution.tex#L783) |
-| [ALG-037](#alg-037) | Remark 4.13 | Infinitely many clauses of one degree |  |  | [sections/s4-execution.tex:795](../sections/s4-execution.tex#L795) |
-| [ALG-148](#alg-148) | Definition 4.14 | Absolute class sums and numbers |  |  | [sections/s4-execution.tex:810](../sections/s4-execution.tex#L810) |
-| [ALG-149](#alg-149) | Theorem 4.15 | Absolute convergence | by hand |  | [sections/s4-execution.tex:850](../sections/s4-execution.tex#L850) |
-| [ALG-150](#alg-150) | Proposition 4.16 | Merging clauses | by hand |  | [sections/s4-execution.tex:914](../sections/s4-execution.tex#L914) |
-| [ALG-151](#alg-151) | Example 4.17 | Numbers depend on the grouping |  |  | [sections/s4-execution.tex:969](../sections/s4-execution.tex#L969) |
-| [ALG-038](#alg-038) | Theorem 4.18 | Contraction flow | Lean | 8 | [sections/s4-execution.tex:1038](../sections/s4-execution.tex#L1038) |
-| [ALG-039](#alg-039) | Corollary 4.19 | One pair at a time | Lean | 8 | [sections/s4-execution.tex:1117](../sections/s4-execution.tex#L1117) |
-| [ALG-152](#alg-152) | Proposition 4.20 | One required position at a time | by hand |  | [sections/s4-execution.tex:1171](../sections/s4-execution.tex#L1171) |
-| [ALG-040](#alg-040) | Example 4.21 | A cycle |  |  | [sections/s4-execution.tex:1243](../sections/s4-execution.tex#L1243) |
-| [ALG-041](#alg-041) | Proposition 4.22 | What the flow counts | by hand |  | [sections/s4-execution.tex:1276](../sections/s4-execution.tex#L1276) |
+| [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | Lean | 7 | [sections/s4-execution.tex:200](../sections/s4-execution.tex#L200) |
+| [ALG-146](#alg-146) | Proposition 4.4 | The disc of an execution | by hand |  | [sections/s4-execution.tex:263](../sections/s4-execution.tex#L263) |
+| [ALG-147](#alg-147) | Example 4.5 | A zero inside the disc |  |  | [sections/s4-execution.tex:310](../sections/s4-execution.tex#L310) |
+| [ALG-030](#alg-030) | Definition 4.6 | Programmes |  |  | [sections/s4-execution.tex:356](../sections/s4-execution.tex#L356) |
+| [ALG-031](#alg-031) | Definition 4.7 | `Interactions and execution, after~\compI` |  |  | [sections/s4-execution.tex:416](../sections/s4-execution.tex#L416) |
+| [ALG-032](#alg-032) | Lemma 4.8 | Valuation | Lean | 17 | [sections/s4-execution.tex:556](../sections/s4-execution.tex#L556) |
+| [ALG-033](#alg-033) | Theorem 4.9 | Correspondence | Lean | 20 | [sections/s4-execution.tex:674](../sections/s4-execution.tex#L674) |
+| [ALG-034](#alg-034) | Corollary 4.10 | Presentation invariance | partly Lean | 4 | [sections/s4-execution.tex:749](../sections/s4-execution.tex#L749) |
+| [ALG-035](#alg-035) | Remark 4.11 | Kernels count |  |  | [sections/s4-execution.tex:786](../sections/s4-execution.tex#L786) |
+| [ALG-036](#alg-036) | Remark 4.12 | Flattening |  |  | [sections/s4-execution.tex:798](../sections/s4-execution.tex#L798) |
+| [ALG-037](#alg-037) | Remark 4.13 | Infinitely many clauses of one degree |  |  | [sections/s4-execution.tex:810](../sections/s4-execution.tex#L810) |
+| [ALG-148](#alg-148) | Definition 4.14 | Absolute class sums and numbers |  |  | [sections/s4-execution.tex:825](../sections/s4-execution.tex#L825) |
+| [ALG-149](#alg-149) | Theorem 4.15 | Absolute convergence | by hand |  | [sections/s4-execution.tex:865](../sections/s4-execution.tex#L865) |
+| [ALG-150](#alg-150) | Proposition 4.16 | Merging clauses | by hand |  | [sections/s4-execution.tex:929](../sections/s4-execution.tex#L929) |
+| [ALG-151](#alg-151) | Example 4.17 | Numbers depend on the grouping |  |  | [sections/s4-execution.tex:984](../sections/s4-execution.tex#L984) |
+| [ALG-038](#alg-038) | Theorem 4.18 | Contraction flow | Lean | 8 | [sections/s4-execution.tex:1053](../sections/s4-execution.tex#L1053) |
+| [ALG-039](#alg-039) | Corollary 4.19 | One pair at a time | Lean | 8 | [sections/s4-execution.tex:1132](../sections/s4-execution.tex#L1132) |
+| [ALG-152](#alg-152) | Proposition 4.20 | One required position at a time | by hand |  | [sections/s4-execution.tex:1186](../sections/s4-execution.tex#L1186) |
+| [ALG-040](#alg-040) | Example 4.21 | A cycle |  |  | [sections/s4-execution.tex:1258](../sections/s4-execution.tex#L1258) |
+| [ALG-041](#alg-041) | Proposition 4.22 | What the flow counts | by hand |  | [sections/s4-execution.tex:1291](../sections/s4-execution.tex#L1291) |
 | [ALG-042](#alg-042) | Example 5.1 | One free pair |  |  | [sections/s5-composition.tex:16](../sections/s5-composition.tex#L16) |
 | [ALG-043](#alg-043) | Definition 5.2 | Contraction graph and regimes |  |  | [sections/s5-composition.tex:70](../sections/s5-composition.tex#L70) |
 | [ALG-044](#alg-044) | Lemma 5.3 | Where the full regime comes from | Lean | 5 | [sections/s5-composition.tex:154](../sections/s5-composition.tex#L154) |
@@ -537,8 +537,8 @@ kernel $\Ideal{B}$ the span of the others, so that
 
 - Label `prop:closure`; [sections/s2-configurations.tex:427–446](../sections/s2-configurations.tex#L427); Section 2.4 (Requirement and projections).
 - Proofs: [sections/app-proofs-contraction.tex:44–58](../sections/app-proofs-contraction.tex#L44).
-- Status: partly Lean: (1) for every linear contraction system with infinitely many positions, so in stellar resolution, the system of Proposition prop:contraction-stellar(1), whose algebra is Lambda, Contraction.labelledAlgEquiv, with cp_{B,R} carried to the projection of Lambda, Contraction.labelledProjection_labelledAlgEquiv and Contraction.labelledProjection_single, at main 3564332f: cp_{B,R} is an algebra homomorphism, Contraction.LinearContractionSystem.classProject, idempotent, Contraction.LinearContractionSystem.classProject_classProject, with cp_{B,R} cp_{B',R} = cp_{B cup B',R}, Contraction.LinearContractionSystem.classProject_comp_classProject, at main 30e8bfc0, onto Img_{B,R}, the range of an algebra homomorphism and so a subalgebra, Contraction.LinearContractionSystem.range_classProject, and it maps Lambda_L into itself for every set of labels L, Contraction.LinearContractionSystem.classProject_mem_typedAlgebra, at main 76a91237; (2) the completeness projection of Alg, an algebra homomorphism, Contraction.closure, idempotent, Contraction.closure_idem, onto Free_B, Contraction.closure_mem_free and Contraction.closure_eq_self_iff, which is a subalgebra, Contraction.freeSubalgebra, with kernel Ideal_B, Contraction.closure_eq_zero_iff, an ideal, Contraction.freeIdeal, and cp_B cp_{B'} = cp_{B cup B'}, Contraction.closure_comp_closure, with Contraction.isCompl_free_ideal, at main 5614c167; by hand: (3), proof in the paper
-- Lean: [`Contraction.labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L345), [`Contraction.labelledProjection_labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L405), [`Contraction.labelledProjection_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L416), [`Contraction.LinearContractionSystem.classProject`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L433), [`Contraction.LinearContractionSystem.classProject_classProject`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L477), [`Contraction.LinearContractionSystem.classProject_comp_classProject`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L464), [`Contraction.LinearContractionSystem.range_classProject`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConditionalExpectation.lean#L101), [`Contraction.LinearContractionSystem.classProject_mem_typedAlgebra`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConditionalExpectation.lean#L128), [`Contraction.closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L156), [`Contraction.closure_idem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L186), [`Contraction.closure_mem_free`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L219), [`Contraction.closure_eq_self_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L247), [`Contraction.freeSubalgebra`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L280), [`Contraction.closure_eq_zero_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L264), [`Contraction.freeIdeal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L289), [`Contraction.closure_comp_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L194), [`Contraction.isCompl_free_ideal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L306).
+- Status: Lean: (1) for every linear contraction system with infinitely many positions, so in stellar resolution, the system of Proposition prop:contraction-stellar(1), whose algebra is Lambda, Contraction.labelledAlgEquiv, with cp_{B,R} carried to the projection of Lambda, Contraction.labelledProjection_labelledAlgEquiv and Contraction.labelledProjection_single, at main 3564332f: cp_{B,R} is an algebra homomorphism, Contraction.LinearContractionSystem.classProject, idempotent, Contraction.LinearContractionSystem.classProject_classProject, with cp_{B,R} cp_{B',R} = cp_{B cup B',R}, Contraction.LinearContractionSystem.classProject_comp_classProject, at main 30e8bfc0, onto Img_{B,R}, the range of an algebra homomorphism and so a subalgebra, Contraction.LinearContractionSystem.range_classProject, and it maps Lambda_L into itself for every set of labels L, Contraction.LinearContractionSystem.classProject_mem_typedAlgebra, at main 76a91237; (2) the completeness projection of Alg, an algebra homomorphism, Contraction.closure, idempotent, Contraction.closure_idem, onto Free_B, Contraction.closure_mem_free and Contraction.closure_eq_self_iff, which is a subalgebra, Contraction.freeSubalgebra, with kernel Ideal_B, Contraction.closure_eq_zero_iff, an ideal, Contraction.freeIdeal, and cp_B cp_{B'} = cp_{B cup B'}, Contraction.closure_comp_closure, with Contraction.isCompl_free_ideal, at main 5614c167; (3) on a labelled configuration K in which every label that is a literal on B lies in R, that is K kept by cp_{B,R^c}, Contraction.LabelledConfiguration.kept_compl_mk_iff, Forget(cp_{B,R} K) = cp_B Forget(K), Contraction.forgetLabelsAlg_labelledProjection_single, with cp_{B,R} the projection of Lambda as in (1); in particular Forget o cp_B = cp_B o Forget on Lambda, as Forget o cp_{B,R} = cp_B o Forget on Lambda for every R that contains every literal on B, as completeness does, Contraction.forgetLabelsAlg_labelledProjection, at main 2f22144c
+- Lean: [`Contraction.labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L345), [`Contraction.labelledProjection_labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L405), [`Contraction.labelledProjection_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L416), [`Contraction.LinearContractionSystem.classProject`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L433), [`Contraction.LinearContractionSystem.classProject_classProject`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L477), [`Contraction.LinearContractionSystem.classProject_comp_classProject`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L464), [`Contraction.LinearContractionSystem.range_classProject`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConditionalExpectation.lean#L101), [`Contraction.LinearContractionSystem.classProject_mem_typedAlgebra`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConditionalExpectation.lean#L128), [`Contraction.closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L156), [`Contraction.closure_idem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L186), [`Contraction.closure_mem_free`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L219), [`Contraction.closure_eq_self_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L247), [`Contraction.freeSubalgebra`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L280), [`Contraction.closure_eq_zero_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L264), [`Contraction.freeIdeal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L289), [`Contraction.closure_comp_closure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L194), [`Contraction.isCompl_free_ideal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean#L306), [`Contraction.LabelledConfiguration.kept_compl_mk_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean#L115), [`Contraction.forgetLabelsAlg_labelledProjection_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean#L158), [`Contraction.forgetLabelsAlg_labelledProjection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean#L172).
 - Cited by: [Example 1.1](#alg-001), [Proposition 4.2](#alg-028), [Corollary 4.3](#alg-029), [Theorem 4.18](#alg-038), [Corollary 5.25](#alg-064), [Proposition 7.35](#alg-115).
 - Fingerprint `c1be0923b2d0d5da`, proofs `43a8513049e2685a`.
 
@@ -2596,8 +2596,9 @@ $S_B \in z\series{\Free{B}}$.
 <a id="alg-029"></a>
 
 - Label `cor:closure-forgets`; [sections/s4-execution.tex:200–210](../sections/s4-execution.tex#L200); Section 4.1 (Expectation and execution).
-- Proofs: [sections/s4-execution.tex:213–220](../sections/s4-execution.tex#L213).
-- Status: by hand, proof in the paper
+- Proofs: [sections/s4-execution.tex:228–235](../sections/s4-execution.tex#L228).
+- Status: Lean: in stellar resolution with infinitely many positions over a characteristic-zero field, read on its algebra Lambda, Contraction.labelledAlgEquiv, with Lambda_L its typed algebra, Contraction.map_labelledAlgEquiv_typedAlgebra, at main b93ba397, and E_{B,R} and the execution those of Lambda, Contraction.labelledExpectation_labelledAlgEquiv and Contraction.map_algebraExecution, at main 27cd76cd; for L in which every literal on B lies in R: Forget(E_{B,R}[F]) = E_B[Forget F] for F in Lambda_L[[z]], Contraction.map_forgetLabelsAlg_coefficientwise_algebraExpectation, and Forget(log E_{B,R}[e^S]) = (Forget S)_B for S in z Lambda_L[[z]], Contraction.map_forgetLabelsAlg_algebraExecution; in particular, for every S in z Alg[[z]], the execution of S on B under completeness is Forget of the execution on B of iota S relative to any R that contains every literal on B, as completeness does, Contraction.hide_eq_map_forgetLabelsAlg_algebraExecution; at main 2f22144c
+- Lean: [`Contraction.labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L345), [`Contraction.map_labelledAlgEquiv_typedAlgebra`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean#L230), [`Contraction.labelledExpectation_labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean#L97), [`Contraction.map_algebraExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean#L135), [`Contraction.map_forgetLabelsAlg_coefficientwise_algebraExpectation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean#L280), [`Contraction.map_forgetLabelsAlg_algebraExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean#L301), [`Contraction.hide_eq_map_forgetLabelsAlg_algebraExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean#L336).
 - Cites: [Proposition 3.18](#alg-024), [Proposition 2.11](#alg-012), [Proposition 2.8](#alg-009).
 - Cited by: [Corollary 5.15](#alg-054), [Corollary 5.17](#alg-056), [Corollary 5.18](#alg-057), [Theorem 7.38](#alg-159).
 - Fingerprint `b7d9a3ba63346661`, proofs `d0238fa09b21be12`.
@@ -2618,8 +2619,8 @@ $\iota S$, which is $S$ labelled by itself.
 
 <a id="alg-146"></a>
 
-- Label `prop:disc`; [sections/s4-execution.tex:248–267](../sections/s4-execution.tex#L248); Section 4.1 (Expectation and execution).
-- Proofs: [sections/s4-execution.tex:270–287](../sections/s4-execution.tex#L270).
+- Label `prop:disc`; [sections/s4-execution.tex:263–282](../sections/s4-execution.tex#L263); Section 4.1 (Expectation and execution).
+- Proofs: [sections/s4-execution.tex:285–302](../sections/s4-execution.tex#L285).
 - Status: by hand, proof in the paper
 - Cited by: [Example 4.17](#alg-151), [Corollary 7.9](#alg-158).
 - Fingerprint `4c67b21606aafa2c`, proofs `1dae0b7bb70b98f3`.
@@ -2649,7 +2650,7 @@ The same holds on $\Alg$, under completeness.
 
 <a id="alg-147"></a>
 
-- Label `ex:zero-in-disc`; [sections/s4-execution.tex:295–322](../sections/s4-execution.tex#L295); Section 4.1 (Expectation and execution).
+- Label `ex:zero-in-disc`; [sections/s4-execution.tex:310–337](../sections/s4-execution.tex#L310); Section 4.1 (Expectation and execution).
 - Cited by: [Example 4.17](#alg-151).
 - Fingerprint `f653cf0727ade6b7`.
 
@@ -2686,7 +2687,7 @@ zero above or below gives $\ln\lvert e(x)\rvert \pm i\pi$.
 
 <a id="alg-030"></a>
 
-- Label `def:programme`; [sections/s4-execution.tex:341–367](../sections/s4-execution.tex#L341); Section 4.2 (Programmes and interactions).
+- Label `def:programme`; [sections/s4-execution.tex:356–382](../sections/s4-execution.tex#L356); Section 4.2 (Programmes and interactions).
 - Cited by: [Corollary 7.37](#alg-117).
 - Fingerprint `2e30e9b1808cb3b0`.
 
@@ -2722,7 +2723,7 @@ empty requirement.
 
 <a id="alg-031"></a>
 
-- Label `def:interaction`; [sections/s4-execution.tex:401–443](../sections/s4-execution.tex#L401); Section 4.2 (Programmes and interactions).
+- Label `def:interaction`; [sections/s4-execution.tex:416–458](../sections/s4-execution.tex#L416); Section 4.2 (Programmes and interactions).
 - Cited by: [Definition 4.14](#alg-148).
 - Fingerprint `f1f41d0d21ac7458`.
 
@@ -2773,8 +2774,8 @@ Let $X$ be a programme, $B$ a set of symbols and $R$ a requirement set.
 
 <a id="alg-032"></a>
 
-- Label `lem:valuation`; [sections/s4-execution.tex:541–570](../sections/s4-execution.tex#L541); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:620–633](../sections/s4-execution.tex#L620), [sections/app-proofs-execution.tex:11–27](../sections/app-proofs-execution.tex#L11), [sections/app-proofs-execution.tex:29–47](../sections/app-proofs-execution.tex#L29), [sections/app-proofs-execution.tex:49–56](../sections/app-proofs-execution.tex#L49), [sections/app-proofs-execution.tex:58–72](../sections/app-proofs-execution.tex#L58).
+- Label `lem:valuation`; [sections/s4-execution.tex:556–585](../sections/s4-execution.tex#L556); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:635–648](../sections/s4-execution.tex#L635), [sections/app-proofs-execution.tex:11–27](../sections/app-proofs-execution.tex#L11), [sections/app-proofs-execution.tex:29–47](../sections/app-proofs-execution.tex#L29), [sections/app-proofs-execution.tex:49–56](../sections/app-proofs-execution.tex#L49), [sections/app-proofs-execution.tex:58–72](../sections/app-proofs-execution.tex#L58).
 - Status: Lean: for a linear contraction system that satisfies (C2) and (U), a contraction system of Paper I, with infinitely many positions, a selection sigma with marks in N, read in the field for E_sigma, and groupoids over R_k with finite hom-sets: the groupoids Fam(X), E_sigma(Y) and Int_sigma(X) over R_k, Contraction.LinearContractionSystem.GroupoidOver.familyGroupoid, Contraction.LinearContractionSystem.GroupoidOver.matchingGroupoid and Contraction.LinearContractionSystem.GroupoidOver.executionGroupoid, with finite hom-sets, Contraction.LinearContractionSystem.GroupoidOver.finite_hom_familyGroupoid, Contraction.LinearContractionSystem.GroupoidOver.finite_hom_matchings and Contraction.LinearContractionSystem.GroupoidOver.finite_hom_execution; (1), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.familyGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_familyGroupoid; (2), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.matchingGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_matchingGroupoid; (3), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.executionGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid; (5), over a characteristic-zero field, with the sum the series of Int_{bar sigma}(X) with the weights (prod_{lambda in N_Gamma} m(lambda)) w(Gamma), Contraction.Selection.truncMarks, Contraction.LinearContractionSystem.GroupoidOver.markedExecution and Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid_eq_markedExecution, a finite sum in each degree, Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.markedExecution; at main 18f0f198; and (4), with no finiteness asked, Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence, at main 67ceca11
 - Lean: [`Contraction.LinearContractionSystem.GroupoidOver.familyGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L749), [`Contraction.LinearContractionSystem.GroupoidOver.matchingGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L459), [`Contraction.LinearContractionSystem.GroupoidOver.executionGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L948), [`Contraction.LinearContractionSystem.GroupoidOver.finite_hom_familyGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L769), [`Contraction.LinearContractionSystem.GroupoidOver.finite_hom_matchings`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L362), [`Contraction.LinearContractionSystem.GroupoidOver.finite_hom_execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L958), [`Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.familyGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L807), [`Contraction.LinearContractionSystem.GroupoidOver.series_familyGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L813), [`Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.matchingGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L471), [`Contraction.LinearContractionSystem.GroupoidOver.series_matchingGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L688), [`Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.executionGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L964), [`Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L1194), [`Contraction.Selection.truncMarks`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L103), [`Contraction.LinearContractionSystem.GroupoidOver.markedExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L1052), [`Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid_eq_markedExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L1218), [`Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.markedExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean#L1082), [`Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean#L254).
 - Cites: [Proposition 4.2](#alg-028).
@@ -2817,8 +2818,8 @@ groupoid over $\Rk$ with degrees at least $1$, finite in each degree.
 
 <a id="alg-033"></a>
 
-- Label `thm:correspondence`; [sections/s4-execution.tex:659–678](../sections/s4-execution.tex#L659); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:713–724](../sections/s4-execution.tex#L713).
+- Label `thm:correspondence`; [sections/s4-execution.tex:674–693](../sections/s4-execution.tex#L674); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:728–739](../sections/s4-execution.tex#L728).
 - Status: Lean: for programmes over Rcat, whose hom-sets are finite, finite in each degree, with infinitely many positions over a characteristic-zero field, and for every requirement set R: the formula, with Int_{B,R}(X) the programme Contraction.LabelledProgramme.interactions, whose objects are the interactions accepted on B relative to R, Contraction.LabelledProgramme.AcceptedOn, and whose morphisms are their isomorphisms, Contraction.LabelledProgramme.InteractionGroupoid, with finite hom-sets, Contraction.LabelledProgramme.finite_hom_interactionGroupoid, over Rcat by the residual functor Contraction.LabelledProgramme.residualFunctor, with the residuals Contraction.LabelledProgramme.residual, finite in each degree, Contraction.LabelledProgramme.finiteInEachDegree_interactions, and Contraction.LabelledProgramme.series_interactions; and the square, with X_B the programme Contraction.LabelledProgramme.execution of requirement Req(X), Contraction.LabelledProgramme.requirement_interactions, and Contraction.LabelledProgramme.series_execution; at main 57458135, with AcceptedOn and residual at main 69dc8359; with X read over R_k of stellar resolution, Contraction.LabelledProgramme.toProgramme, and Lambda(K) as Lambda, Contraction.LabelledProgramme.series_eq_map and Contraction.map_algebraExecution, at main 69dc8359; through the part of Lemma The stellar reading of Paper I that these programmes need, Contraction.LabelledProgramme.acceptedOn_iff and Contraction.LabelledProgramme.famResidual_eq, at main 69dc8359, and Contraction.LabelledProgramme.toAccepted, at main 57458135, from the theorem for programmes over R_k of a linear contraction system that satisfies (C1) to (C4) and (U), Contraction.LinearContractionSystem.Programme.series_interactions, in stellar resolution Contraction.labelledSystem_series_interactions, at main 7b1d4bce; also, under completeness, for unlabelled programmes with trivial groups and their own clauses as labels, Contraction.Family.hide_programme, at main 5614c167, by the labelled exponential formula in place of the count of components; computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks
 - Lean: [`Contraction.LabelledProgramme.interactions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L282), [`Contraction.LabelledProgramme.AcceptedOn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean#L234), [`Contraction.LabelledProgramme.InteractionGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L125), [`Contraction.LabelledProgramme.finite_hom_interactionGroupoid`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L129), [`Contraction.LabelledProgramme.residualFunctor`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L225), [`Contraction.LabelledProgramme.residual`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean#L383), [`Contraction.LabelledProgramme.finiteInEachDegree_interactions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L310), [`Contraction.LabelledProgramme.series_interactions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L333), [`Contraction.LabelledProgramme.execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L298), [`Contraction.LabelledProgramme.requirement_interactions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L304), [`Contraction.LabelledProgramme.series_execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L350), [`Contraction.LabelledProgramme.toProgramme`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean#L281), [`Contraction.LabelledProgramme.series_eq_map`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean#L299), [`Contraction.map_algebraExecution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean#L135), [`Contraction.LabelledProgramme.acceptedOn_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean#L531), [`Contraction.LabelledProgramme.famResidual_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean#L511), [`Contraction.LabelledProgramme.toAccepted`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L154), [`Contraction.LinearContractionSystem.Programme.series_interactions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean#L450), [`Contraction.labelledSystem_series_interactions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledExecutions.lean#L71), [`Contraction.Family.hide_programme`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean#L63).
 - Cites: [Lemma 4.8](#alg-032).
@@ -2850,8 +2851,8 @@ commutes: the series of the execution is the execution of the series.
 
 <a id="alg-034"></a>
 
-- Label `cor:presentation`; [sections/s4-execution.tex:734–742](../sections/s4-execution.tex#L734); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:757–761](../sections/s4-execution.tex#L757).
+- Label `cor:presentation`; [sections/s4-execution.tex:749–757](../sections/s4-execution.tex#L749); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:772–776](../sections/s4-execution.tex#L772).
 - Status: partly Lean: the first statement, for programmes over Rcat, whose hom-sets are finite, finite in each degree, with infinitely many positions over a characteristic-zero field, Contraction.LabelledProgramme.series_execution_eq_of_series_eq, at main 3bbb762f, by Theorem thm:correspondence for them; for programmes over R_k of a linear contraction system that satisfies (C1) to (C4) and (U), Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq, and in stellar resolution, Contraction.labelledSystem_series_execution_eq_of_series_eq, at main 7b1d4bce; under completeness, for unlabelled programmes with trivial groups, Contraction.Family.weightedExecution_eq_of_programme_eq, at main 5614c167; by hand: the three changes of the second statement, which keep the series and the requirement
 - Lean: [`Contraction.LabelledProgramme.series_execution_eq_of_series_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L358), [`Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Executions.lean#L491), [`Contraction.labelledSystem_series_execution_eq_of_series_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledExecutions.lean#L92), [`Contraction.Family.weightedExecution_eq_of_programme_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Families/Correspondence.lean#L69).
 - Cites: [Theorem 4.9](#alg-033).
@@ -2872,7 +2873,7 @@ $w / \lvert G \rvert$.
 
 <a id="alg-035"></a>
 
-- Label `rem:kernels`; [sections/s4-execution.tex:771–781](../sections/s4-execution.tex#L771); Section 4.3 (Each coefficient counts interactions).
+- Label `rem:kernels`; [sections/s4-execution.tex:786–796](../sections/s4-execution.tex#L786); Section 4.3 (Each coefficient counts interactions).
 - Cited by: [Example 6.24](#alg-094).
 - Fingerprint `9b7b5284fdb2b777`.
 
@@ -2892,7 +2893,7 @@ elements of each group.
 
 <a id="alg-036"></a>
 
-- Label `rem:flattening`; [sections/s4-execution.tex:783–793](../sections/s4-execution.tex#L783); Section 4.3 (Each coefficient counts interactions).
+- Label `rem:flattening`; [sections/s4-execution.tex:798–808](../sections/s4-execution.tex#L798); Section 4.3 (Each coefficient counts interactions).
 - Fingerprint `b1c7cd0edf70fc45`.
 
 ```latex
@@ -2911,7 +2912,7 @@ clause: here the clause $[\sy a^+, \sy b^+]$, of degree $2$.
 
 <a id="alg-037"></a>
 
-- Label `rem:infinite`; [sections/s4-execution.tex:795–804](../sections/s4-execution.tex#L795); Section 4.3 (Each coefficient counts interactions).
+- Label `rem:infinite`; [sections/s4-execution.tex:810–819](../sections/s4-execution.tex#L810); Section 4.3 (Each coefficient counts interactions).
 - Cites: [Corollary 5.28](#alg-067).
 - Cites sections: `sec:composition`.
 - Fingerprint `a9268648fbfb8f04`.
@@ -2931,7 +2932,7 @@ Section~\ref{sec:composition} also evaluates at $z = 1$, in $[0, \infty]$
 
 <a id="alg-148"></a>
 
-- Label `def:numbers`; [sections/s4-execution.tex:810–829](../sections/s4-execution.tex#L810); Section 4.3 (Each coefficient counts interactions).
+- Label `def:numbers`; [sections/s4-execution.tex:825–844](../sections/s4-execution.tex#L825); Section 4.3 (Each coefficient counts interactions).
 - Cites: [Definition 4.7](#alg-031).
 - Fingerprint `720d092fea1b6218`.
 
@@ -2960,8 +2961,8 @@ residuals, weights and degrees of Definition~\ref{def:interaction}: the
 
 <a id="alg-149"></a>
 
-- Label `thm:absolute`; [sections/s4-execution.tex:850–870](../sections/s4-execution.tex#L850); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:873–899](../sections/s4-execution.tex#L873).
+- Label `thm:absolute`; [sections/s4-execution.tex:865–885](../sections/s4-execution.tex#L865); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:888–914](../sections/s4-execution.tex#L888).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.9](#alg-033).
 - Cited by: [Example 4.17](#alg-151), [Corollary 5.29](#alg-153).
@@ -2993,8 +2994,8 @@ $\lvert x \rvert \le r$:
 
 <a id="alg-150"></a>
 
-- Label `prop:merging-numbers`; [sections/s4-execution.tex:914–930](../sections/s4-execution.tex#L914); Section 4.3 (Each coefficient counts interactions).
-- Proofs: [sections/s4-execution.tex:933–964](../sections/s4-execution.tex#L933).
+- Label `prop:merging-numbers`; [sections/s4-execution.tex:929–945](../sections/s4-execution.tex#L929); Section 4.3 (Each coefficient counts interactions).
+- Proofs: [sections/s4-execution.tex:948–979](../sections/s4-execution.tex#L948).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 4.8](#alg-032).
 - Cited by: [Example 4.17](#alg-151), [Corollary 5.29](#alg-153).
@@ -3022,7 +3023,7 @@ $A(\Int_{B,R}(X), r) < \infty$.
 
 <a id="alg-151"></a>
 
-- Label `ex:grouping`; [sections/s4-execution.tex:969–1006](../sections/s4-execution.tex#L969); Section 4.3 (Each coefficient counts interactions).
+- Label `ex:grouping`; [sections/s4-execution.tex:984–1021](../sections/s4-execution.tex#L984); Section 4.3 (Each coefficient counts interactions).
 - Cites: [Example 4.5](#alg-147), [Proposition 4.4](#alg-146), [Theorem 4.15](#alg-149), [Proposition 4.16](#alg-150).
 - Cited by: [Example 5.30](#alg-154).
 - Fingerprint `7d78f8ce56cb3e9e`.
@@ -3070,7 +3071,7 @@ principal logarithm $(4 - 2\pi) i$.
 
 <a id="alg-038"></a>
 
-- Label `thm:flow`; [sections/s4-execution.tex:1038–1058](../sections/s4-execution.tex#L1038); Section 4.4 (The flow that adds one link at a time).
+- Label `thm:flow`; [sections/s4-execution.tex:1053–1073](../sections/s4-execution.tex#L1053); Section 4.4 (The flow that adds one link at a time).
 - Proofs: [sections/app-proofs-execution.tex:92–115](../sections/app-proofs-execution.tex#L92).
 - Status: Lean: on the class algebra with infinitely many positions over a characteristic-zero field: (1) Contraction.LinearContractionSystem.paramFlow_zero and Contraction.LinearContractionSystem.paramFlow_paramFlow under (C1), (C2), (C4); the commutation equivalence under (C2), Contraction.LinearContractionSystem.paramFlow_paramFlow_iff. (2) Contraction.LinearContractionSystem.classContraction_flow_equation under (C2), (C3); (3) Contraction.LinearContractionSystem.seriesLog_algebraExpectation_seriesExp under (C2) for arbitrary requirement sets. The list-model transport gives (1) and (3) under completeness: Contraction.paramFlow_zero, Contraction.paramFlow_paramFlow and Contraction.seriesLog_expectation_seriesExp; the list-model versions of (2) and other requirement sets are not separately formalised. Computed, check C6 of Appendix app:checks under completeness on the unlabelled algebra.
 - Lean: [`Contraction.LinearContractionSystem.paramFlow_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L507), [`Contraction.LinearContractionSystem.paramFlow_paramFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L515), [`Contraction.LinearContractionSystem.paramFlow_paramFlow_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean#L504), [`Contraction.LinearContractionSystem.classContraction_flow_equation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean#L364), [`Contraction.LinearContractionSystem.seriesLog_algebraExpectation_seriesExp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L540), [`Contraction.paramFlow_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L130), [`Contraction.paramFlow_paramFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L137), [`Contraction.seriesLog_expectation_seriesExp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L147).
@@ -3104,8 +3105,8 @@ For $S \in z\series{\Lam}$ and a parameter vector $\tau$, let
 
 <a id="alg-039"></a>
 
-- Label `cor:recursion`; [sections/s4-execution.tex:1117–1126](../sections/s4-execution.tex#L1117); Section 4.4 (The flow that adds one link at a time).
-- Proofs: [sections/s4-execution.tex:1137–1143](../sections/s4-execution.tex#L1137).
+- Label `cor:recursion`; [sections/s4-execution.tex:1132–1141](../sections/s4-execution.tex#L1132); Section 4.4 (The flow that adds one link at a time).
+- Proofs: [sections/s4-execution.tex:1152–1158](../sections/s4-execution.tex#L1152).
 - Status: Lean: on the class algebra with infinitely many positions over a characteristic-zero field: Contraction.LinearContractionSystem.paramCoeff_zero_classFlow, Contraction.LinearContractionSystem.paramCoeff_succ_classFlow (C2), (C3), Contraction.LinearContractionSystem.finite_support_coeff_paramCoeff_classFlow and Contraction.LinearContractionSystem.seriesLog_algebraExpectation_eq_finsum (C2); in the list model under completeness, Contraction.paramCoeff_zero_flow_contraction, Contraction.paramCoeff_succ_flow_contraction, Contraction.finite_support_coeff_paramCoeff_flow_contraction and Contraction.seriesLog_expectation_eq_finsum. Computed, check C6 of Appendix app:checks under completeness on the unlabelled algebra.
 - Lean: [`Contraction.LinearContractionSystem.paramCoeff_zero_classFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L552), [`Contraction.LinearContractionSystem.paramCoeff_succ_classFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L558), [`Contraction.LinearContractionSystem.finite_support_coeff_paramCoeff_classFlow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L570), [`Contraction.LinearContractionSystem.seriesLog_algebraExpectation_eq_finsum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean#L590), [`Contraction.paramCoeff_zero_flow_contraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L160), [`Contraction.paramCoeff_succ_flow_contraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L167), [`Contraction.finite_support_coeff_paramCoeff_flow_contraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L179), [`Contraction.seriesLog_expectation_eq_finsum`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Flow.lean#L197).
 - Cites: [Theorem 4.18](#alg-038).
@@ -3126,8 +3127,8 @@ where in each degree in $z$ only finitely many $\Flow^{(k)}$ are nonzero.
 
 <a id="alg-152"></a>
 
-- Label `prop:required-position`; [sections/s4-execution.tex:1171–1200](../sections/s4-execution.tex#L1171); Section 4.4 (The flow that adds one link at a time).
-- Proofs: [sections/s4-execution.tex:1203–1225](../sections/s4-execution.tex#L1203).
+- Label `prop:required-position`; [sections/s4-execution.tex:1186–1215](../sections/s4-execution.tex#L1186); Section 4.4 (The flow that adds one link at a time).
+- Proofs: [sections/s4-execution.tex:1218–1240](../sections/s4-execution.tex#L1218).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.14](#alg-021).
 - Cites sections: `contraction:operators`.
@@ -3168,7 +3169,7 @@ $\E_{B,R}$, and $r$ is an occurrence required on $B$ relative to $R$.
 
 <a id="alg-040"></a>
 
-- Label `ex:cycle`; [sections/s4-execution.tex:1243–1269](../sections/s4-execution.tex#L1243); Section 4.4 (The flow that adds one link at a time).
+- Label `ex:cycle`; [sections/s4-execution.tex:1258–1284](../sections/s4-execution.tex#L1258); Section 4.4 (The flow that adds one link at a time).
 - Cites: [Example 1.1](#alg-001).
 - Fingerprint `76c254b9ecec5f51`.
 
@@ -3204,8 +3205,8 @@ cyclic permutations of $m$ copies, with the factor $1/m!$, which gives $1/m$.
 
 <a id="alg-041"></a>
 
-- Label `prop:flow-interactions`; [sections/s4-execution.tex:1276–1289](../sections/s4-execution.tex#L1276); Section 4.4 (The flow that adds one link at a time).
-- Proofs: [sections/s4-execution.tex:1293–1307](../sections/s4-execution.tex#L1293).
+- Label `prop:flow-interactions`; [sections/s4-execution.tex:1291–1304](../sections/s4-execution.tex#L1291); Section 4.4 (The flow that adds one link at a time).
+- Proofs: [sections/s4-execution.tex:1308–1322](../sections/s4-execution.tex#L1308).
 - Status: by hand, proof in the paper; computed under completeness, for the value at 1 only, checks C3 and C6 of Appendix app:checks
 - Cites: [Theorem 3.15](#alg-022).
 - Cited by: [Proposition 7.35](#alg-115).
