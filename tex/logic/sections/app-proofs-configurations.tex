@@ -1646,11 +1646,11 @@ binary mixes, as each axiom adds a piece and each tensor or mix joins two.
 $\ell_i$ are negative, interpret it by $A_U := ((\{\sy a\}, e^{w_{\sy
 a}}), U, \false)$, and otherwise by $A'_U := ((\{\sy a\}, e^{w_{\sy a}}), \false, U)$; then every $\ell_i$ is the
 dual of a type without tests, every $m_j$ is a type without tests, and
-so is $G$, whose points are the products and whose tests are none, as a
-map into a type without points from a type with a point fails. So $f$
+the points of $G$ are the products of points of the $m_j$. So, by the
+condition at the component $G$, $f$
 must satisfy $f \circ (u_1 \cdots u_n) = v_1 \cdots v_n$, with $v_j$
 satisfying the predicate of $m_j$, whenever $u_i$ satisfies that of
-$\ell_i$; nothing else is asked. Fix a finite set $Q$ of symbols, and for
+$\ell_i$. Fix a finite set $Q$ of symbols, and for
 each $i$ distinct unary symbols $\sy D_{i,k}$, $k \ge 1$, outside $Q$; let $\epsilon_i$ be $+$ if $\ell_i$ is negative and $-$ if it is positive,
 $u^{(i)} := \sum_{m \ge 0} [\sy a^{\epsilon_i}(y_1), \sy D_{i,1}(y_1),
 \dots, \sy a^{\epsilon_i}(y_m), \sy D_{i,m}(y_m)]$, and let the predicate of each atom be
@@ -1851,7 +1851,8 @@ $c(\emptyconf)$ at each wire, as the leaves carry distinct symbols, so it
 is no such multiple. At the empty focus a \slack\ type has no point or no
 test. If the atom has no tests, each output but $\alpha$ is tested at the
 leaf $\alpha$, and $\alpha$ at $\alpha^*$ and at $\alpha \tp \alpha$, one
-of which has no tests, as a map from a type with a point into one without
+of which has no tests: $\alpha^*$ if the atom has no point, and otherwise
+$\alpha \tp \alpha$, as a map from a type with a point into one without
 fails; dually if it has no points. So each output has a tested component
 without tests, and every series is uniform. \qed
 
