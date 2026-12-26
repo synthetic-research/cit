@@ -19,13 +19,18 @@ Appendix A.6, "Rows 9 and 12: transfers".
   after `F` replaces each address leaf `ω₁` of `G` by the transfer of `F` at `ω₁`. It computes the
   value of `G` at the value of `F`, and it is defined whenever that value is. Its leaves are the
   symbol leaves of `G`, and below each address leaf `ω₁` of `G` the leaves of the transfer of `F`
-  at `ω₁` (`Transfer.andThen_leaf`). These are the paper's composite entries: `ω₂ ↦ xζ` and
-  `ω₂ ↦ x` when `ω₁ = ω₃ζ` for an entry `ω₃ ↦ x` of `F`, and `ω₂ζ ↦ x` when `ω₃ = ω₁ζ`.
+  at `ω₁` (`Transfer.andThen_leaf`). These are the paper's composite entries, for an address
+  leaf `ω₁` of `G` at `ω₂` and an entry `ω₃ ↦ x` of `F`: when `ω₁ = ω₃ζ`, the entry `ω₂ ↦ xζ`
+  if `x` is an address, and `ω₂ ↦ x` if `x` is a symbol and `ζ` is empty, while nothing is
+  read below a symbol, so that the composite is undefined when `x` is a symbol and `ζ` is not
+  empty; when `ω₃ = ω₁ζ` with `ζ` not empty, the entry `ω₂ζ ↦ x`; and the symbol leaves of `G`
+  are kept.
 * **Turns** (`turnTransfer`, `apply_turnTransfer`, `subtermAt_turnTransfer`): the transfer from
   `t` to `t'` writes the symbols of `t'` and reads each variable of `t'` at its first place in `t`
-  (`firstPlace`). When every variable of `t'` has a place in `t`, it maps `t[θ]` to `t'[θ]` for
-  every `θ`. A variable of `t'` without a place in `t` stays a variable, and then no transfer is
-  composed with it (`Transfer.andThen_ne_var`).
+  (`firstPlace`). When it has no variable leaf, it maps `t[θ]` to `t'[θ]` for every `θ`. A
+  variable leaf is a variable of `t'` without a place in `t` (`turnTransfer_var`), so there is
+  none when every variable of `t'` has a place in `t` (`exists_firstPlace`); and no transfer is
+  composed with a variable leaf (`Transfer.andThen_ne_var`).
 
 **Addresses.** As in `Width/Rounds.lean`, an address is read from the place up to the root: the
 child `b` of the place at `α` is at `b :: α`, and the subterm at `ζ ++ α` is the subterm at `ζ` of

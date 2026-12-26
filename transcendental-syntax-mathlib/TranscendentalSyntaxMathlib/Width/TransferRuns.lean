@@ -9,6 +9,10 @@ The routes of the proofs of rows 9 and 12 of Table 5 of Theorem 7.12, "Decidable
 *Bounded transfers* of the proof of row 9 (Appendix A.6, "Rows 9 and 12: transfers"): under (H),
 the leaves of the composite transfers have addresses shorter than `2|P|` and symbols of `P`.
 
+**Stacks.** Addresses are read from the place up to the root, as in `Width/Rounds.lean`, and a
+stack lists the letters still to descend, from the root down: the stack that holds the address
+`ω` is `ω.reverse`, which spells the paper's address `ω` from the root.
+
 * **Runs without internal switches** (`AddressAutomaton.Leads`): finitely many transitions of the
   address automaton of Definition 7.6, none of them an internal switch. Such a run
   * keeps being one when an address is put below all its stacks (`Leads.pushBottom`);
@@ -16,7 +20,9 @@ the leaves of the composite transfers have addresses shorter than `2|P|` and sym
     an ascent, a crossing a crossing and a switch a switch;
   * descends from the root of a position to an address of its argument (`leads_descend_root`),
     ascends back (`leads_ascend_root`), switches between two places of one variable at two
-    positions of one index (`leads_switch`), and crosses between partners (`leads_crossing`);
+    positions of one index (`leads_switch`), crosses between partners (`leads_crossing`), and
+    turns: descends from the root to a place of a variable, switches to a place of it at another
+    position of the index, and ascends to the root there (`leads_turn`);
   * is a run of the automaton (`Leads.exists_run`), so that, from an empty stack, its stacks stay
     shorter than `2|P|` under (H), by Lemma 7.7(3) (`Leads.length_stack_lt`).
 * **The routes** (`ReachedTransfer`): from an occurrence `o₀` of a matching, a route alternates
@@ -29,28 +35,39 @@ the leaves of the composite transfers have addresses shorter than `2|P|` and sym
   next argument, as composition never meets a variable.
 * **Each leaf is read by runs** (`LeafPaths`, `ReachedTransfer.leafPaths`), the paper's run of an
   entry: a symbol leaf `c` at the address `ω` by a run from the place of `c`, with the empty stack,
-  to the root of the occurrence, with the stack `ω`; an address leaf `α` at `ω` by a run from the
-  root of `o₀` with the stack `α` that reaches the empty stack and goes on to the root of the
-  occurrence with the stack `ω`. A link adds a crossing; a turn adds a descent, an external switch
-  and an ascent, below the leaves of the transfer that the turn reads; and below an address leaf of
-  the earlier transfer, the runs of the leaf, with the rest of the address put below their stacks,
-  reach the empty stack at the place of the variable.
+  to the root of the occurrence, with the stack `ω.reverse`; an address leaf `α` at `ω` by a run
+  from the root of `o₀`, with the stack `α.reverse`, that reaches the empty stack and goes on to
+  the root of the occurrence, with the stack `ω.reverse`. A link adds a crossing. A turn writes
+  the symbols of the next argument, each read by an ascent from its place, and reads each
+  variable of the next argument at a place `ω₁` of it in the argument that the turn leaves. A
+  leaf of the transfer so far at `ω₁` or below it gets a descent from the root to that place, an
+  external switch and an ascent (`leads_turn`). When `ω₁` lies strictly below an address leaf of
+  the transfer so far, the runs of that leaf, with the rest of `ω₁` put below their stacks
+  (`Leads.pushBottom`), descend to the place of the variable, where the stack is empty, and go
+  on by the switch and the ascent.
 * **Bounded transfers** (`LeafBound`, `ReachedTransfer.leafBound`): under (H), every leaf of a
   transfer reached sits at an address shorter than `2|P|`; an address leaf reads an address
   shorter than `2|P|`, by the run read backwards; a symbol leaf writes a symbol of an argument on
   `R`; and no leaf is a variable.
 
-The proof is the paper's. The paper reads a route as a sequence of positions; here it is the
+The proof is the paper's, under a stronger hypothesis. The paper's part assumes only that the
+matchings whose graphs are cycles are solvable; here (H), which implies that; rows 9 and 12 use
+the bound only under (H). The paper reads a route as a sequence of positions; here it is the
 derivation of `ReachedTransfer`, and the runs of the leaves are carried along it.
 
-Uses, from the core: `Interaction` with `Linked`, `argument`, `equations`, `literal`;
+Two facts that the proofs of rows 9 and 12 need are not proved here: that the composite
+transfer exists along a route of a solvable matching, and that the transfers within the bound
+form a finite set, the paper's `𝒯`. The stacked pull request proves the existence of the
+composite along routes and the finiteness of `𝒯`.
+
+Uses, from the core: `Interaction` with `Linked`, `argument`, `equations`, `literal`; `Occurrence`;
 `Interaction.argument_eq_some`, `Interaction.solves_equations_iff`, `Literal.Complementary.symm`,
 `Term.subst_rename`, `Solves`, `slot`. From Mathlib: `Relation.ReflTransGen`. From this package:
 `Width/Transfers.lean` (`Transfer`, `Transfer.apply`, `Transfer.andThen`, `Transfer.atAddr_spec`,
 `Transfer.andThen_leaf`, `Transfer.andThen_ne_var`, `Transfer.apply_andThen`, `turnTransfer`,
-`apply_turnTransfer`, `turnTransfer_read`, `turnTransfer_sym`, `turnTransfer_var`,
-`subtermAt_of_height_zero`), `Width/AddressAutomaton.lean` (`Situation`, `Transition`, `IsRun`,
-`IsInternalSwitch`, `NoInternalSwitch`, `PlaceOn`, `argument_of_literalAt`, `subtermAt_append`),
+`apply_turnTransfer`, `turnTransfer_read`, `turnTransfer_sym`, `subtermAt_of_height_zero`),
+`Width/AddressAutomaton.lean` (`Direction`, `State.AtPlace`, `Situation`, `Transition`, `IsRun`,
+`IsInternalSwitch`, `NoInternalSwitch`, `argument_of_literalAt`, `subtermAt_append`),
 `Width/AddressPumping.lean` (`IsRun.not_satisfiesH`), `Width/WalkMatchings.lean`
 (`IsMatching.partners_of_linked`), `Width/Matchings.lean` (`IsMatching`, `SatisfiesH`),
 `Width/RouteFlows.lean` (`literalAt`, `argAt`, `PositionOn`, `literal_eq_literalAt`,
@@ -373,10 +390,13 @@ variable (P R) in
 root of the position `p₀` of `j₀` to the root of the position `p` of `j`, with the direction `d`
 (the paper's run of an entry):
 * a symbol leaf `c`, by a run without internal switches from a place of `c` in an argument on `R`,
-  with the empty stack, to the root of `p`, with the stack `ω`;
-* an address leaf `α`, by a run from the root of `p₀`, with the stack `α`, to a place with the
-  empty stack, followed by a run from there to the root of `p`, with the stack `ω`;
-* never a variable; and a pair is not a leaf. -/
+  with the empty stack, to the root of `p`, with the stack `ω.reverse`;
+* an address leaf `α`, by a run from the root of `p₀`, with the stack `α.reverse`, to a place with
+  the empty stack, followed by a run from there to the root of `p`, with the stack `ω.reverse`;
+* never a variable; and a pair is not a leaf.
+
+A stack lists the letters still to descend, from the root down, so the stack `ω.reverse` holds
+the address `ω`, read from the place up. -/
 def LeafPaths (j₀ : ι) (p₀ : Nat) (j : ι) (p : Nat) (d : Direction) (ω : Address) :
     Transfer Symbol → Prop
   | .var _ => False
@@ -389,8 +409,8 @@ def LeafPaths (j₀ : ι) (p₀ : Nat) (j : ι) (p : Nat) (d : Direction) (ω : 
       Leads P R s ⟨⟨j, p, [], d⟩, ω.reverse⟩
   | .pair _ _ => True
 
-/-- **The runs of a leaf go on** along a run from the root of `p`, with the stack `ω`, to the root
-of `p'`, with the stack `ω'`. -/
+/-- **The runs of a leaf go on** along a run from the root of `p`, with the stack `ω.reverse`, to
+the root of `p'`, with the stack `ω'.reverse`. -/
 theorem LeafPaths.trans {j₀ j j' : ι} {p₀ p p' : Nat} {d d' : Direction} {ω ω' : Address}
     {x : Transfer Symbol} (h : LeafPaths P R j₀ p₀ j p d ω x)
     (hl : Leads P R ⟨⟨j, p, [], d⟩, ω.reverse⟩ ⟨⟨j', p', [], d'⟩, ω'.reverse⟩) :
@@ -405,10 +425,13 @@ theorem LeafPaths.trans {j₀ j j' : ι} {p₀ p p' : Nat} {d d' : Direction} {�
 
 /-- **Every leaf of a transfer reached is read by runs** (the proof of row 9, part *Bounded
 transfers*): at the start, the address leaf `[]` by the empty run; along a link, by the runs of
-the leaf and a crossing; along a turn, by the runs of a leaf of the earlier transfer followed by a
-descent, an external switch and an ascent, or, below an address leaf of the earlier transfer, by
-its runs with the rest of the address put below their stacks, which reach the empty stack at the
-place of the variable that the turn reads. -/
+the leaf and a crossing; along a turn, a symbol leaf of the turn's own transfer, a symbol of the
+next argument, by an ascent from its place to the root; a leaf of the earlier transfer at the
+place that the turn reads or below it, by its runs followed by a descent, an external switch
+and an ascent (`leads_turn`); and, when the turn reads a place strictly below an address leaf of
+the earlier transfer, the new address leaf, by the runs of that leaf with the rest of the address
+put below their stacks, which reach the empty stack at the place of the variable, followed by
+the switch and the ascent. -/
 theorem ReachedTransfer.leafPaths (hΓ : IsMatching P R Γ) {j₀ : ι}
     (hj₀ : Γ.instances[o₀.inst]? = some j₀) (hp₀ : PositionOn P R j₀ o₀.pos) {d : Direction}
     {o : Occurrence} {F : Transfer Symbol} (h : ReachedTransfer P R Γ o₀ d o F) :
