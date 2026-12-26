@@ -26,17 +26,24 @@ on `Λ`.
 * `LabelledProgramme`: **Definition 4.6**, a groupoid over `Rcat` with weights in `k`, degrees at
   least `1` and a requirement `Req(X)` that contains every literal with a partner among its labels;
   `LabelledProgramme.toProgramme`: the same programme over `R_k`.
+* `LabelledProgramme.sum`: the sum `X + Y` of Definition 4.6, the disjoint union, with
+  `Req(X + Y) = Req(X) ∪ Req(Y)` (`requirement_sum`) and the labels of its two parts
+  (`GroupoidOver.listLabels_sum`); `series_sum`: `μ(X + Y) = μ(X) + μ(Y)` (the paragraph after the
+  definition), for `X` and `Y` finite in each degree, and then `X + Y` is finite in each degree
+  (`FiniteInEachDegree.sum`).
 
 The paper's programmes also have finite hom-sets; the results that need them ask
-`[∀ x x', Finite (x ⟶ x')]`. The sum `X + Y` and the empty programme of Definition 4.6 are not
-defined over `Rcat`.
+`[∀ x x', Finite (x ⟶ x')]`, which sums keep (`finite_hom_sum`). The empty programme of
+Definition 4.6 is not defined over `Rcat`.
 
 The package declarations used are `seriesExp`, `seriesLog`, `map_seriesExp` and `map_seriesLog`
 (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`); the structure `GroupoidOver` with its
 fields `proj`, `weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `IsoClasses`, `ValuedGroupoid` with
-`FiniteInEachDegree`, `series` and `coeff_series`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `coefficientwise` and
+`FiniteInEachDegree`, `series`, `coeff_series` and `Keeps`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `sumGroupoid`, `GroupoidOver.sum`,
+`ValuedGroupoid.finiteInEachDegree_of_keeps` and `ValuedGroupoid.series_eq_add_of_keeps`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`); `coefficientwise` and
 `coeff_coefficientwise`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
 `locExp_conj` (`TranscendentalSyntaxMathlib/ContractionSystems/FlowOperators.lean`);
@@ -44,8 +51,9 @@ fields `proj`, `weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `algebraExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
 `algebraExecution` and `constantCoeff_coefficientwise_seriesExp`
-(`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`); `presented`, `Programme` and
-`GroupoidOver.labels` (`TranscendentalSyntaxMathlib/ContractionSystems/WeightedStaging.lean`);
+(`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`); `presented`, `presented_union`,
+`Programme` and `GroupoidOver.labels`
+(`TranscendentalSyntaxMathlib/ContractionSystems/WeightedStaging.lean`);
 `GroupoidOver.config`, `GroupoidOver.series` and `GroupoidOver.coeff_series`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`);
 `PlacedLabelledConfiguration.forget` and `forget_smul`, `labelledAlgEquiv`,
@@ -67,7 +75,7 @@ namespace Contraction
 
 open CategoryTheory PowerSeries MultiplicityOperators
 
-universe u v u' v'
+universe u v u' v' u'' v''
 
 variable {k : Type*} [Field k] {Symbol : Type u} {Pos : Type v} [DecidableEq Pos]
 
@@ -161,6 +169,7 @@ noncomputable def overConfigurations : (labelledSystem k Symbol Pos).GroupoidOve
   weight_eq_of_hom := Y.weight_eq_of_hom
   degree_eq_of_hom := Y.degree_eq_of_hom
 
+/-- Read over `R_k`, the configuration of an object is the labelled configuration of its list. -/
 theorem config_overConfigurations (x : I) :
     Y.overConfigurations.config x = PlacedLabelledList.toConfiguration (Y.proj.obj x) :=
   rfl
@@ -221,6 +230,18 @@ theorem labelledSeries_eq_map [Infinite Pos] :
   rw [ValuedGroupoid.term, labelledAlgEquiv_single]
   rfl
 
+omit [Field k] [DecidableEq Pos] in
+/-- The labels of a sum of two groupoids over `Rcat` are those of its two parts. -/
+theorem listLabels_sum {J : Type u''} [Groupoid.{v''} J]
+    (Y' : GroupoidOver (LabelledLists Symbol Pos) k J) :
+    (Y.sum Y').listLabels = Y.listLabels ∪ Y'.listLabels := by
+  ext a
+  constructor
+  · rintro ⟨x | x, r, hr, rfl⟩
+    exacts [Or.inl ⟨x, r, hr, rfl⟩, Or.inr ⟨x, r, hr, rfl⟩]
+  · rintro (⟨x, r, hr, rfl⟩ | ⟨x, r, hr, rfl⟩)
+    exacts [⟨Sum.inl x, r, hr, rfl⟩, ⟨Sum.inr x, r, hr, rfl⟩]
+
 end GroupoidOver
 
 /-! ## Programmes -/
@@ -265,9 +286,11 @@ noncomputable def toProgramme : (labelledSystem k Symbol Pos).Programme I where
     rw [GroupoidOver.labels_overConfigurations]
     exact X.presented_labels_subset
 
+/-- Read over `R_k`, a programme keeps its requirement. -/
 theorem requirement_toProgramme : X.toProgramme.requirement = X.requirement :=
   rfl
 
+/-- Read over `R_k`, a programme is finite in each degree exactly when it is over `Rcat`. -/
 theorem finiteInEachDegree_toProgramme :
     X.toProgramme.toGroupoidOver.FiniteInEachDegree ↔ X.FiniteInEachDegree :=
   Iff.rfl
@@ -278,6 +301,45 @@ theorem series_eq_map [Infinite Pos] :
       PowerSeries.map (labelledAlgEquiv k Symbol Pos : _ →+* LabelledConfigurationAlgebra k Symbol)
         X.toProgramme.toGroupoidOver.series :=
   X.toGroupoidOver.labelledSeries_eq_map
+
+/-! ## Sums -/
+
+variable {J : Type u''} [Groupoid.{v''} J]
+
+/-- **The sum** `X + Y` of two programmes (Definition 4.6, ALG-030): the disjoint union, over
+`Rcat` by the functors of `X` and of `Y`, with the weights and the degrees of the two parts and
+the requirement `Req(X + Y) := Req(X) ∪ Req(Y)`. It keeps the representation invariant, since
+`Req(labels(X + Y)) = Req(labels(X)) ∪ Req(labels(Y))`. -/
+def sum (Y : LabelledProgramme k Symbol Pos J) : LabelledProgramme k Symbol Pos (I ⊕ J) where
+  toGroupoidOver := X.toGroupoidOver.sum Y.toGroupoidOver
+  requirement := X.requirement ∪ Y.requirement
+  one_le_degree
+    | .inl x => X.one_le_degree x
+    | .inr y => Y.one_le_degree y
+  presented_labels_subset := by
+    rw [GroupoidOver.listLabels_sum, LinearContractionSystem.presented_union]
+    exact Set.union_subset_union X.presented_labels_subset Y.presented_labels_subset
+
+/-- The requirement of a sum (Definition 4.6): `Req(X + Y) = Req(X) ∪ Req(Y)`. -/
+theorem requirement_sum (Y : LabelledProgramme k Symbol Pos J) :
+    (X.sum Y).requirement = X.requirement ∪ Y.requirement :=
+  rfl
+
+/-- A sum of two programmes finite in each degree is finite in each degree. -/
+theorem FiniteInEachDegree.sum {X : LabelledProgramme k Symbol Pos I}
+    {Y : LabelledProgramme k Symbol Pos J} (hX : X.FiniteInEachDegree)
+    (hY : Y.FiniteInEachDegree) : (X.sum Y).FiniteInEachDegree :=
+  ValuedGroupoid.finiteInEachDegree_of_keeps (X := X.toGroupoidOver.labelledValued)
+    (X' := Y.toGroupoidOver.labelledValued) ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+    ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩ hX hY
+
+/-- **The series of a sum** (after Definition 4.6, ALG-030): `μ(X + Y) = μ(X) + μ(Y)`, for `X`
+and `Y` finite in each degree. -/
+theorem series_sum {Y : LabelledProgramme k Symbol Pos J} (hX : X.FiniteInEachDegree)
+    (hY : Y.FiniteInEachDegree) : (X.sum Y).series = X.series + Y.series :=
+  ValuedGroupoid.series_eq_add_of_keeps (X := X.toGroupoidOver.labelledValued)
+    (X' := Y.toGroupoidOver.labelledValued) ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+    ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩ hX hY
 
 end LabelledProgramme
 
