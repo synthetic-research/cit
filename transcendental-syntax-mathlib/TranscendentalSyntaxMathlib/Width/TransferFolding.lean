@@ -18,9 +18,9 @@ a ground unifier within a height computed from the clauses.
 * **The bounded transfers, listed** (`transferList`, `mem_transferList`,
   `ReachedTransfer.mem_transferList`): the transfers whose leaves are bounded as in `LeafBound`,
   at addresses shorter than `2|P|`, reading addresses shorter than `2|P|` and writing symbols
-  of the arguments on `R`, are terms over a finite alphabet within a height, which the core's
-  enumeration of terms lists; so, under (H), the transfers reached lie in a finite set, the
-  paper's `𝒯`.
+  of the arguments on `R`, are terms over a finite alphabet of height less than `2|P|`, which the
+  core's enumeration of terms lists; so, under (H), `transferList` is a finite list that contains
+  every transfer reached, in the role of the paper's `𝒯`, whose symbols are those of `P`.
 * **Full positions and turns** (`FullPosition`, `turnTransfer_ne_var`,
   `ReachedTransfer.exists_turn`): the transfer of a turn has no variable leaf when the argument
   that the turn leaves holds every variable of the next one, and then, along a solvable
@@ -30,10 +30,11 @@ a ground unifier within a height computed from the clauses.
   (`ReachedTransfer.eq_or_linked_of_down`), and each instance with an occurrence reached has one
   entered (`ReachedTransfer.exists_down`).
 * **The classes and the folded equations** (`TransferClass`, `transferClassesOf`,
-  `foldedEquationsOf`, `transferBoundOf`): a class is an index with a full position and a listed
-  transfer, or an index alone; the folded equations join two arguments on `R` of two listed
-  classes, renamed apart by their places in the list. `transferBoundOf P R idx` is the largest
-  height `h` of an argument on `R` plus the number of pairs of the folded equations.
+  `foldedEquationsOf`, `transferBoundOf`): a listed class is an index with a position on `R` and
+  a listed transfer, or an index alone (the classes that instances get have full positions); the
+  folded equations join two arguments on `R` of two listed classes, renamed apart by their places
+  in the list. `transferBoundOf P R idx` is the largest height `h` of an argument on `R` plus the
+  number of pairs of the folded equations.
 * **Folding** (`exists_unifier_of_reached`, `satisfiesHeight_of_reached`): under (H), when an
   occurrence `o₀` reaches every instance with a position on `R` at a full position, the instances
   of one class have the same values on their arguments on `R`, as the transfer computes the value
@@ -45,13 +46,14 @@ a ground unifier within a height computed from the clauses.
   occurrence.
 
 The proof is not the paper's at one point: folding takes the place of the part *Compression* of
-the proof of row 9. The paper writes, for each matching, equations over names of transfers, entries
-and pairs of an index and its transfers, all in one finite set, and bounds the heights by Lemma
-7.1(2), through the number of nodes of that set, which gives `d_9(P)` and `d_12(P)`. Here the
-copies of the variables are those of one instance of each class, and the bound is
-`transferBoundOf P R idx`, the largest height of an argument on `R` plus the number of pairs of
-the folded equations; it is computed from the clauses, one bound for both rows, and is not the
-paper's `d_9(P)` or `d_12(P)`.
+the proof of row 9. Here *folding* names the identification of the instances of one class; it is
+not the paper's Folding of Section 7.4 (Lemma "Folding"), which rows 9 and 12 do not use. The
+paper writes, for each matching, equations over names of transfers, entries and pairs of an index
+and its transfers, all in one finite set, and bounds the heights by Lemma 7.1(2), through the
+number of nodes of that set, which gives `d_9(P)` and `d_12(P)`. Here the copies of the variables
+are those of one instance of each class, and the bound is `transferBoundOf P R idx`, the largest
+height of an argument on `R` plus the number of pairs of the folded equations; it is computed
+from the clauses, one bound for both rows, and is not the paper's `d_9(P)` or `d_12(P)`.
 
 Uses, from the core: `Interaction` with `equations`, `argument`, `literal`, `Linked`;
 `Interaction.mem_equations`, `Term.subst_congr`, `Term.subst_comp`, `Term.subst_rename`,
@@ -68,8 +70,8 @@ package: `Width/TransferRuns.lean` (`ReachedTransfer`, `ReachedTransfer.position
 `Width/StepCycleDecision.lean` (`positionList`, `mem_positionList`, `sizeOnROf`, `sizeOnROf_eq`),
 `Width/RouteHeights.lean` (`satisfiesHeight_of_connected`, `height_rename_subst_symbol`),
 `Unification/CutHeights.lean` (`exists_principal_of_solvable`, `Principal.height_subst_le_pairs`),
-`Unification/UnifierHeight.lean` (`systemPairs`), `Width/ClosingValues.lean`
-(`height_subst_symbol`), `Width/GradedUnifiers.lean` (`absent_subst_symbol`),
+`Unification/UnifierHeight.lean` (`Unifiers.systemPairs`, `Unifiers.height_subst_symbol`,
+`Unifiers.absent_subst_symbol`), `Width/WalkMatchings.lean` (`IsMatching.partners_of_linked`),
 `Width/ShiftGradedClauses.lean` (`mem_of_literalAt`), `Width/RouteFlows.lean` (`literalAt`, `argAt`,
 `PositionOn`, `exists_of_literal_eq_some`), `Width/CycleRankOne.lean` (`argAt_of_literalAt`) and
 `Width/Rounds.lean` (`Address`, `subtermAt`, `subtermAt_cons_eq_some`, `height_rename`).
@@ -89,7 +91,8 @@ variable {ι : Type u} {Symbol : Type v}
 
 section Leaves
 
-/-- The variables of a subterm are variables of the term. -/
+/-- The variables of a subterm are variables of the term (for a variable leaf, this is
+`mem_vars_of_subtermAt` of `Width/OneSidedSharingDecision.lean`, which is not imported here). -/
 theorem vars_subset_of_subtermAt {t : Term Symbol} :
     ∀ {ω : Address} {u : Term Symbol}, subtermAt t ω = some u → ∀ y ∈ u.vars, y ∈ t.vars
   | [], u, h, y, hy => by
@@ -213,9 +216,10 @@ def transferAlphabet : List (Symbol ⊕ Address) :=
   (symbolsOnROf P R idx).map Sum.inl ++ (addressesBelow (2 * sizeOnROf P R idx)).map Sum.inr
 
 /-- **The bounded transfers**, listed: the terms without variables over `transferAlphabet`, of
-height at most `2|P|`, by the core's enumeration of terms. -/
+height at most `2|P| - 1`, by the core's enumeration of terms. Under (H) it contains every transfer
+reached, in the role of the paper's `𝒯`, whose symbols are those of `P`. -/
 def transferList : List (Transfer Symbol) :=
-  ResourceAlphabet.enumerate (transferAlphabet P R idx) 0 (2 * sizeOnROf P R idx)
+  ResourceAlphabet.enumerate (transferAlphabet P R idx) 0 (2 * sizeOnROf P R idx - 1)
 
 variable {P R idx}
 
@@ -251,14 +255,14 @@ theorem mem_transferList [Fintype ι] (hidx : ∀ j, j ∈ idx) {F : Transfer Sy
     have hb := hF ω x hx
     rcases x with _ | (c | α) | _
     · exact False.elim hb
-    · exact hb.1.le
-    · exact hb.1.le
+    · exact Nat.le_sub_one_of_lt hb.1
+    · exact Nat.le_sub_one_of_lt hb.1
     · exact absurd rfl (hp _ _)
 
-/-- **The transfers reached lie in a finite set** (the proof of row 9, part *Bounded transfers*:
-the paper's set `𝒯`): under (H), every transfer reached from an occurrence on `R` of a matching
-is listed in `transferList`, when `idx` lists every index, as its leaves are bounded
-(`ReachedTransfer.leafBound`). -/
+/-- **The transfers reached lie in a finite list** (the proof of row 9, part *Bounded transfers*,
+with `transferList` in the role of the paper's set `𝒯`): under (H), every transfer reached from
+an occurrence on `R` of a matching is listed in `transferList`, when `idx` lists every index, as
+its leaves are bounded (`ReachedTransfer.leafBound`). -/
 theorem ReachedTransfer.mem_transferList [Fintype ι] (hH : SatisfiesH P R) (hidx : ∀ j, j ∈ idx)
     {Γ : TranscendentalSyntax.Interaction ι} (hΓ : IsMatching P R Γ) {o₀ : Occurrence} {j₀ : ι}
     (hj₀ : Γ.instances[o₀.inst]? = some j₀) (hp₀ : PositionOn P R j₀ o₀.pos) {d : Direction}
@@ -352,8 +356,8 @@ abbrev TransferClass (ι : Type u) (Symbol : Type v) := ι × Option (Nat × Tra
 variable [DecidableEq ι] [DecidableEq Symbol] (P : ι → Clause Symbol) (R : Symbol → Prop)
   [DecidablePred R] (idx : List ι)
 
-/-- **The classes, listed** from the clauses of the indices in `idx`, with the bounded transfers
-of `transferList`. -/
+/-- **The classes, listed** from the clauses of the indices in `idx`: each index alone, and each
+index with each of its positions on `R`, full or not, and each transfer of `transferList`. -/
 def transferClassesOf : List (TransferClass ι Symbol) :=
   idx.dedup.flatMap fun j => (j, none) :: (positionList P R j).flatMap fun p =>
     (transferList P R idx).map fun F => (j, some (p, F))
@@ -411,7 +415,8 @@ theorem length_systemPairs_le {E L : List (Equation Symbol)} (hE : E.Nodup) (h :
 
 omit [DecidableEq ι] [DecidableEq Symbol] [DecidablePred R] in
 /-- **The arguments of a link of a matching**: each equation of a matching is that of a link
-between two occurrences at positions on `R`, between their arguments. -/
+between two occurrences at positions on `R`, between their arguments (the form, with indices and
+`argAt`, of `exists_link_of_mem_equations` of `Width/PureArguments.lean`, not imported here). -/
 theorem IsMatching.exists_link_arguments {Γ : TranscendentalSyntax.Interaction ι}
     (hΓ : IsMatching P R Γ) {e : Equation Symbol} (he : e ∈ Γ.equations P) :
     ∃ l ∈ Γ.links, ∃ j j' : ι, Γ.instances[l.1.inst]? = some j ∧
@@ -439,15 +444,15 @@ section Folding
 variable [DecidableEq ι] [DecidableEq Symbol] {P : ι → Clause Symbol} {R : Symbol → Prop}
   [DecidablePred R] {idx : List ι}
 
-/-- **Folding** (in place of the paper's part *Compression* of the proof of row 9): under (H), a
-matching in which an occurrence `o₀` on `R` reaches every instance with a position on `R` at a
-full position, by a route with its transfer, has a ground unifier under which every argument on
-`R` has height at most `transferBoundOf`. The instances with one index, one full position and one
-transfer at it have the same values on their arguments on `R` under a unifier `θ` of the matching,
-as the transfer computes the value at the full position from the value at `o₀`. The matching
-folded along these classes is solved by `θ` read at one instance of each class, and a principal
-unifier of its different equations, which are listed folded equations, raises every argument by
-at most the number of their pairs. -/
+/-- **Folding** (in place of the paper's part *Compression* of the proof of row 9; not the paper's
+Folding of Section 7.4): under (H), a matching in which an occurrence `o₀` on `R` reaches, at a
+full position, every instance with a position on `R`, by a route with its transfer, has a ground
+unifier under which every argument on `R` has height at most `transferBoundOf`. The instances with
+one index, one full position and one transfer at it have the same values on their arguments on
+`R` under a unifier `θ` of the matching, as the transfer computes the value at the full position
+from the value at `o₀`. The matching folded along these classes is solved by `θ` read at one of
+the instances of each class, and a principal unifier of its different equations, which are listed
+folded equations, raises every argument by at most the number of their pairs. -/
 theorem exists_unifier_of_reached (hH : SatisfiesH P R) (hidx : ∀ j, j ∈ idx) (z : Symbol)
     {Γ : TranscendentalSyntax.Interaction ι} (hΓ : IsMatching P R Γ) {o₀ : Occurrence} {j₀ : ι}
     (hj₀ : Γ.instances[o₀.inst]? = some j₀) (hp₀ : PositionOn P R j₀ o₀.pos)

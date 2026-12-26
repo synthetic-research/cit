@@ -29,7 +29,8 @@ clauses (the proof of row 9 in Appendix A.6, "Rows 9 and 12: transfers").
 
 The paper's route is a shortest one, through links and turns; here a route is a derivation of
 `ReachedTransfer`, and every instance is reached by closure under links. The bound is not the
-paper's `d_9(P)`: folding takes the place of the part *Compression* of the proof
+paper's `d_9(P)`: folding, the identification of the instances of one class (not the paper's
+Folding of Section 7.4), takes the place of the part *Compression* of the proof
 (`Width/TransferFolding.lean`), and `d = transferBoundOf P R idx` is the largest height of an
 argument on `R` plus the number of pairs of the folded equations.
 

@@ -59,7 +59,7 @@ Two facts that the proofs of rows 9 and 12 need are proved in `Width/TransferFol
 where the rows use them: that the composite transfer exists along a route of a solvable matching
 when each turn leaves an argument that holds the variables of the next one
 (`turnTransfer_ne_var`, `ReachedTransfer.exists_turn`), and that the transfers reached lie in a
-finite set, the paper's `𝒯` (`transferList`, `ReachedTransfer.mem_transferList`).
+finite list, in the role of the paper's `𝒯` (`transferList`, `ReachedTransfer.mem_transferList`).
 
 Uses, from the core: `Interaction` with `Linked`, `argument`, `equations`, `literal`; `Occurrence`;
 `Interaction.argument_eq_some`, `Interaction.solves_equations_iff`, `Literal.Complementary.symm`,

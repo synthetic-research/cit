@@ -22,11 +22,11 @@ transfers").
   a link enters the instance of its dominant end; each link has exactly one dominant end, and an
   instance has at most one dominant occurrence, entered by at most one link.
 * **Every instance is reached** (`DominantChoice.reached`): under (H), from the root, at its
-  dominant occurrence or at its only occurrence on `R`, a route reaches every instance at its
-  dominant occurrence, entered: at each step it turns from the dominant occurrence of an instance
-  to the end of the link that enters the next one, and crosses that link. The route never needs
-  to leave a dominant occurrence along its link, as that link enters the other end, whose
-  occurrence is not dominant.
+  dominant occurrence or at its only occurrence on `R`, a route reaches every other instance at
+  its dominant occurrence, entered: at each step it turns from the dominant occurrence of an
+  instance to the end of the link that enters the next one, and crosses that link. The route
+  never needs to leave a dominant occurrence along its link, as that link enters the instance of
+  the dominant occurrence, from its other end, which is not dominant.
 * **(H) and `H_d`** (`dominantPositions_satisfiesH_iff`): under (H), folding along the routes
   gives `H_d` for `d = transferBoundOf P R idx` (`satisfiesHeight_of_reached`); `H_d` gives (H).
 * **The decisions**: `dominantPositionsB`, with `dominantPositionsB_iff`, decides whether `P` lies
@@ -43,7 +43,8 @@ The proof is the paper's, but for two points. First, the paper counts links and 
 some instance is entered by no link, the matching is a tree with one root, and otherwise it has
 cycle rank 1; here a root is an instance whose set of instances reached is largest, which covers
 both cases.
-Second, folding takes the place of the part *Compression*, as for row 9
+Second, folding, the identification of the instances of one class (not the paper's Folding of
+Section 7.4), takes the place of the part *Compression*, as for row 9
 (`Width/TransferFolding.lean`), so the bound `d = transferBoundOf P R idx` is not the paper's
 `d_12(P)`. The decision of membership tries each of the choices of at most one dominant position
 for each index, taken once; its cost is not formalised.
