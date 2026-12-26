@@ -1177,13 +1177,17 @@ theorem infinite_classes_groundInteractions [Nonempty Symbol] [∀ x x' : I, Fin
 variable (B R) in
 /-- **No full functor from `Int_{B,R}(X^gr)` to `Int_{B,R}(X)^gr` keeps degrees and, up to
 isomorphism, lists** (Theorem 6.7(4), its last sentence, widened), when there is a symbol, `X` has
-finite hom-sets and is finite in each degree, and some interaction `Γ` has a hidden parameter. The
-paper excludes an equivalence over `Rcat` that keeps degrees; this excludes every full functor `G`
-that keeps degrees with an isomorphism `p(G(b)) ≅ p(b)` in `Rcat` at each object `b`, natural or
-not. Between groupoids a full functor reflects isomorphism, so it is injective on classes, and it
-would carry the infinitely many classes of `Int_{B,R}(X^gr)` of the degree of `Γ` with residuals
-isomorphic to `res(Γ)[ν']` (`infinite_classes_groundInteractions`) into the finitely many of
-`Int_{B,R}(X)^gr` with lists isomorphic to it (`finite_classes_groundingInteractions`). -/
+finite hom-sets and is finite in each degree, and some interaction `Γ` has a hidden parameter.
+
+This is a widening of the paper's statement, which excludes an equivalence over `Rcat` that keeps
+degrees. It excludes every full functor `G`, in place of an equivalence, that keeps degrees with an
+isomorphism `p(G(b)) ≅ p(b)` in `Rcat` at each object `b`, in place of a natural one. Fullness is
+all that the argument needs. Between groupoids a full functor reflects isomorphism: the preimage
+of an isomorphism `G(b) ≅ G(b')` is a morphism `b ⟶ b'` of a groupoid, hence invertible. So `G` is
+injective on classes, and it would carry the infinitely many classes of `Int_{B,R}(X^gr)` of the
+degree of `Γ` with residuals isomorphic to `res(Γ)[ν']` (`infinite_classes_groundInteractions`)
+into the finitely many of `Int_{B,R}(X)^gr` with lists isomorphic to it
+(`finite_classes_groundingInteractions`). -/
 theorem not_full_of_hiddenParameter [Nonempty Symbol] [∀ x x' : I, Finite (x ⟶ x')]
     (hX : X.FiniteInEachDegree)
     (hΓ : ∃ Γ : X.InteractionGroupoid B R, (X.hiddenParameters Γ.obj Γ.val.1.pairs).Nonempty)
@@ -1221,9 +1225,13 @@ variable (B R) in
 principal unifier): when there is a symbol, `X` has finite hom-sets and is finite in each degree,
 and some interaction of `Int_{B,R}(X)` has a hidden parameter, no full functor from
 `Int_{B,R}(X^gr)` to `Int_{B,R}(X)^gr` keeps degrees and has an isomorphism of lists in `Rcat` at
-each object, and no equivalence in either direction does that. An equivalence over `Rcat` that
-keeps degrees, as in the paper, does that, whether "over `Rcat`" is read as an equality of the
-functors to `Rcat` or as a natural isomorphism, whose components are such isomorphisms. -/
+each object, and no equivalence in either direction does that.
+
+This is a widening of the paper's statement in two ways: full functors in place of equivalences,
+and an isomorphism of lists at each object in place of an equivalence over `Rcat`. An equivalence
+over `Rcat` that keeps degrees, as in the paper, is excluded, whether "over `Rcat`" is read as an
+equality of the functors to `Rcat` or as a natural isomorphism, whose components are such
+isomorphisms. -/
 theorem groundings_not_equivalent [Nonempty Symbol] [∀ x x' : I, Finite (x ⟶ x')]
     (hX : X.FiniteInEachDegree)
     (hΓ : ∃ Γ : X.InteractionGroupoid B R, (X.hiddenParameters Γ.obj Γ.val.1.pairs).Nonempty) :
