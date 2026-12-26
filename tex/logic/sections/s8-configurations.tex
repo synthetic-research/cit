@@ -1557,8 +1557,40 @@ linear logic.
 % has both ends in a block, which stays proved,
 % Contraction.AtOne.CfgMixNets.notMem_of_mem_partnerLinking; otherwise the
 % paper's (S4) computation is unchanged, and the conclusion, the weight prod
-% 1/m!, is the paper's; by hand only: step (S5) at =[ ], the converse of (3) at
-% =lambda[ ] by the rescaling, and the converse of (2)
+% 1/m!, is the paper's; at 028402be, (S5), for the same uniform points, at
+% every focus that accepts [ ] and accepts no outcome of weight infinity at
+% [ ], the paper's =[ ] among them,
+% Contraction.AtOne.CfgMixNets.eq_one_meets_focus_hypotheses: with every atom
+% read as P_f, one of the interpretations of Definition 8.17 at every focus
+% that accepts [ ], Contraction.AtOne.CfgMixNets.freeInterpretation_mem, a
+% switching of the par of the sequent that is not acyclic for the linking pi
+% of (S4) has cycle data, a cycle through distinct blocks with distinct
+% leaves, TranscendentalSyntax.ProofNets.CycleData.exists_of_not_linksAcyclic;
+% the test with the star e w_{-t} w_{-t'} e^{[i^{-t}(y), o^{-t'}(y)]} on the
+% two cycle leaves i and o of each block of the cycle, beside the free tests of
+% its other leaves, and the free tests at every other block,
+% Contraction.AtOne.CfgMixNets.cycleBlockTest, is a sum of block tests,
+% Contraction.UniformPoints.SlackInterpretation.starBlockTests, so by (B3) the
+% point meets it in an accepted outcome; that outcome is at least a positive
+% multiple of the ring of the stars and the wires of the cycle,
+% Contraction.AtOne.CfgMixNets.exists_smul_ringSeries_le, whose leaves executed
+% give infinity [ ], Contraction.AtOne.CfgSeries.expect_ringSeries, so its
+% weight at [ ] is infinity,
+% Contraction.AtOne.CfgSeries.expect_apply_one_eq_top, which the focus does
+% not accept; so pi is acyclic at every switching,
+% Contraction.AtOne.CfgMixNets.linksAcyclic_of_uniform, and a uniform point is
+% e^pi for a mix net pi of the par of the sequent,
+% Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform, at =[ ]
+% Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_one; three
+% differences from the paper: (i) the star on the two cycle leaves of each
+% block of the cycle, with leaf tests elsewhere, instead of J_b on whole
+% blocks; (ii) a lower bound on one cycle instead of the exact product over
+% the components, with no Euler characteristic; (iii) the focus: any that
+% accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's
+% =[ ] included; the conclusion, a mix net, is the paper's; the paper's J_b and
+% its exact formula prod_C e^{-chi_C} sum_n (n!)^{-chi_C} stay by hand, as (S5)
+% in Lean uses only the lower bound on one cycle; by hand only: the converse of
+% (3) at =lambda[ ] by the rescaling, and the converse of (2)
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
