@@ -267,6 +267,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.RealElements
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Recorders
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Relabelling
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Suprema
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Wires
