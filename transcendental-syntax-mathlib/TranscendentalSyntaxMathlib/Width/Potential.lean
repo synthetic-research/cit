@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 import TranscendentalSyntaxMathlib.Width.ResidualCounts
 import TranscendentalSyntax.Width.Chains.PathClosure
 
@@ -10,8 +11,9 @@ tree of regions. The *room* of a term at the depth `d` is the sum of `c(e)` over
 occurrences, at the depths `e` they have when the term sits at the depth `d` (`holeRoom`), plus
 the largest `f(e) - c(e)` over them (`extraRoom`). This module proves:
 
-* the appendix Lemmas "Room below a height" (`nodes_add_one_le_pow`, its first half) and
-  "Regions with at most one hole", in the form `nodes_add_holeRoom_le`: a term `t` with at most
+* the appendix Lemma "Regions with at most one hole", with the first half of Lemma "Room below
+  a height" (`Unifiers.nodes_add_one_le_pow`, in `Unification/UnifierHeight.lean`), in the form
+  `nodes_add_holeRoom_le`: a term `t` with at most
   one variable, of at most `m_o - 2d` nodes and height at most `h - d`, has
   `|t| + c(depth of its variable) ≤ 1 + c(d)`;
 * the bound for at most two variables, `nodes_add_room_le`: `|t| + room ≤ 1 + f(d)`, which takes
@@ -30,7 +32,7 @@ Uses, from the core: `Term`, `Term.subst`, `Term.subst_comp`, `Term.Absent`;
 `overlay_exists`, `Overlay.realize`, `Overlay.agrees`; `ProtectedFork.height`;
 `ResourceClosure.measure`, `Profile`, `Profile.subst`, `Profile.holes_eq`, `subst_eq_on_occ`;
 `FiniteUnification.Principal`, `FactorsThrough.subst_eq`. From this package: the numbers of
-`Width/ResidualCounts.lean`.
+`Width/ResidualCounts.lean`, and `Unification/UnifierHeight.lean` (`nodes_add_one_le_pow`).
 -/
 
 namespace Contraction
@@ -94,24 +96,6 @@ theorem room_of_ground {t : Term Symbol} (ht : holes t = 0) (d : ℕ) :
     rw [holeRoom_pair, extraRoom_pair, h1, h2, h3, h4]
     exact ⟨rfl, rfl⟩
 
-/-- The first half of the appendix Lemma "Room below a height": a term of height at most `H` has
-at most `2^(H+1) - 1` nodes. -/
-theorem nodes_add_one_le_pow (t : Term Symbol) : nodes t + 1 ≤ 2 ^ (height t + 1) := by
-  induction t with
-  | var _ => simp [nodes, height]
-  | symbol _ => simp [nodes, height]
-  | pair a b iha ihb =>
-    have hmax : height (Term.pair a b) + 1 = (max (height a) (height b) + 1) + 1 := by
-      simp only [height]
-      omega
-    rw [hmax, pow_succ]
-    have ha := Nat.pow_le_pow_right (show 0 < 2 by omega)
-      (show height a + 1 ≤ max (height a) (height b) + 1 by omega)
-    have hb := Nat.pow_le_pow_right (show 0 < 2 by omega)
-      (show height b + 1 ≤ max (height a) (height b) + 1 by omega)
-    simp only [nodes]
-    omega
-
 /-- The arithmetic of a pair with a component without variables, for
 `nodes_add_holeRoom_le`. -/
 private theorem pair_one_hole {d na nb ra hb : ℕ} (hd : d < h)
@@ -145,11 +129,12 @@ theorem nodes_add_holeRoom_le (t : Term Symbol) (d : ℕ)
     rcases Nat.eq_zero_or_pos (holes b) with hb0 | hb0
     · have ia := iha (d + 1) (by omega) (by omega) (by omega)
       rw [(room_of_ground hb0 (d + 1)).1]
-      have := pair_one_hole (m := m) hd hn hna ia (nodes_add_one_le_pow b) (by omega)
+      have := pair_one_hole (m := m) hd hn hna ia (Unifiers.nodes_add_one_le_pow b) (by omega)
       omega
     · have ib := ihb (d + 1) (by omega) (by omega) (by omega)
       rw [(room_of_ground (show holes a = 0 by omega) (d + 1)).1]
-      have := pair_one_hole (m := m) hd (by omega) hnb ib (nodes_add_one_le_pow a) (by omega)
+      have := pair_one_hole (m := m) hd (by omega) hnb ib (Unifiers.nodes_add_one_le_pow a)
+        (by omega)
       omega
 
 /-- The bound for at most two variables: a term `t` with at most two variables, of at most

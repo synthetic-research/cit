@@ -1,7 +1,8 @@
+import Mathlib.Data.List.Sublists
 import TranscendentalSyntax.Width.Patterns.FinitePatterns
+import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
-import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.RouteRelations
 
 /-!
@@ -43,7 +44,8 @@ Uses, from the core: `ResourcePath.Path`, `realizes`, `allRules`, `Path.allRules
 From this package: `Width/DisjointFlows.lean` (`Rectangle`, `Rectangle.congr`,
 `disjoint_iff_rectangle`), `Width/SharedValues.lean` (`FlowOf`, `realizes_of_flowOf`,
 `agree_of_subst`), `Width/RouteRelations.lean` (`relComp`), `Width/BalancedProducts.lean`
-(`mem_occurrences_iff`) and `Width/Potential.lean` (`nodes_add_one_le_pow`).
+(`mem_occurrences_iff`) and `Unification/UnifierHeight.lean` (`nodes_add_one_le_pow`). From
+Mathlib: `List.sublists`, `List.mem_sublists`.
 -/
 
 namespace Contraction
@@ -343,7 +345,7 @@ theorem stateCover_stateList (h : Nat) (S : List Symbol) (Pos : ι → Prop) (id
   have hlen : L.length < 2 ^ (h + 1) := by
     have h₁ : L.length = ResourceOverlay.holes u := occurrences_length u
     have h₂ := holes_le_nodes u
-    have h₃ := Residuals.nodes_add_one_le_pow u
+    have h₃ := Unifiers.nodes_add_one_le_pow u
     have h₄ : 2 ^ (height u + 1) ≤ 2 ^ (h + 1) := Nat.pow_le_pow_right (by omega) (by omega)
     omega
   have hlt : ∀ x, ¬ Term.Absent x u₀ → x < 2 ^ (h + 1) := by
