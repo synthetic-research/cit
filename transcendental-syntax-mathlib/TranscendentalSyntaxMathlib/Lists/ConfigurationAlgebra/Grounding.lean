@@ -22,12 +22,14 @@ and `Sol`, without its hypotheses that `X` is flat and finite in each degree. Th
 `(Γ, σ) ↦ Γ^σ` is defined, and is full and faithful, for every set `U` of terms; its inverse
 needs `U ⊆ Herb`, since only then do the ground values have a unifier exactly when they are equal.
 
-**Hypotheses.** Weights lie in a field `k`, as in the paper (Definition 4.6). Hom-sets may be
-infinite, which widens the statements. Positions are drawn from an infinite type `Pos` with
-decidable equality: the paper places each family on finite sets of its own choice, and Lean, which
-draws all positions from one type, needs infinitely many of them to place every family; this only
-makes explicit what the paper assumes. Items (1) and (2) need neither a nonempty set of symbols,
-nor an infinite `Herb`, nor finiteness in each degree; these enter only items (3) and (4).
+**Hypotheses.** Weights lie in any field `k`, while Paper II fixes a field of characteristic 0
+(Section 2, *The algebras*): this widens the statements, as do hom-sets that may be infinite.
+Positions are drawn from an infinite type `Pos` with decidable equality. The paper has no type of
+positions: each labelled list sits on finite positions of its own. `Infinite Pos` is a hypothesis
+of the encoding, inherited from `InteractionGroupoid` and `interactions`, which place every family
+in `Pos`; it costs nothing, since every programme has a copy on infinitely many positions. Items
+(1) and (2) need neither a nonempty set of symbols, nor an infinite `Herb`, nor finiteness in each
+degree; these enter only items (3) and (4).
 
 **Equality kinds.** Item (1) is an isomorphism of groupoids that keeps weights and degrees, not a
 map over `Rcat`: the paper gives `∫Sol` no functor to `Rcat`. It holds on the nose: the functor
@@ -36,11 +38,13 @@ as equalities of functors, and weights and degrees agree by definition. Item (2)
 isomorphism classes (`IsIsomorphic`), the orbits and the stabilisers of the action
 `α • σ := Sol(α)(σ)` of `Aut Γ` on `Sol(Γ)` (`autMulAction`, read with Mathlib's
 `MulAction.orbit` and `MulAction.stabilizer`), and an isomorphism of groups `Aut(Γ^σ) ≃* Stab(σ)`.
-Items (3) and (4), which compare `res(Γ^σ)` with `res(Γ)`, can hold only up to the transports
-between two placements, and the difference cannot be avoided: Lean puts the residual of each
-family on positions that a placement chosen for that family gives it (`ProgrammeInteractions.lean`),
-while Paper I's residual sits on the unlinked occurrences themselves, so the residuals of `Γ` and
-of `Γ^σ` lie on positions chosen independently. Items (1) and (2) read no residual.
+Lean puts the residual of each family on the positions that a placement chosen for the family
+gives it (`ProgrammeInteractions.lean`). The family of `Γ^σ` has the instances of `Γ`, and each
+of its members sits on the positions of the corresponding member of `Γ`, since substitution keeps
+positions; so the placement chosen for `Γ^σ` is the one chosen for `Γ`, by definition
+(`placement_groundFamily`, proved by `rfl`), and `res(Γ^σ)` has the positions and the labels of
+`res(Γ)`, by definition (`residual_groundFamily_positions` and `residual_groundFamily_label`).
+Items (3) and (4), not proved here, compare their values; items (1) and (2) read no residual.
 
 **Departures in form.** A ground solution is kept by its components: the paper's
 `σ : Var_Γ → Herb` is the family `(σ_v)_v` of the ground substitutions `σ_v(y) := σ(y_v)` of the
@@ -64,6 +68,9 @@ values (`eq_valueRenaming_of_forall`), which are all that `Gr(s)(ν) := ρ_s⁻�
   `Sol(h)(σ) := ρ_h⁻¹ σ`, componentwise through `IndexedFamily.valuesMap`.
 * `groundFamily`, `acceptedOn_groundFamily` and `acceptedOn_groundFamily_iff`: the interaction
   `Γ^σ` and its acceptance, the first statement of Theorem 6.7(1).
+* `placement_groundFamily`, `place_groundFamily`, `residual_groundFamily_positions` and
+  `residual_groundFamily_label`: `Γ^σ` has the placement of `Γ`, so `res(Γ^σ)` has the positions
+  and the labels of `res(Γ)`, by definition.
 * `groundInteractions`, `groundInteractionsFullyFaithful` and `groundInteractionsInverse`: the
   functor `∫Sol_U → Int_{B,R}(X^{gr,U})`, which sends a morphism to the same isomorphism, is full
   and faithful, and has an inverse when `U ⊆ Herb`.
@@ -92,10 +99,11 @@ with its fields and `LabelledProgramme.toProgramme` (`LabelledProgrammes.lean`);
 `PlacedLabelledList` with its fields (`PlacedLabelledConfiguration.lean`);
 `LabelledProgramme.InteractionGroupoid` and `interactions` (`ProgrammeExecutions.lean`); and
 `IndexedFamily.instanceCode`, `IndexedFamily.instanceCode_injective`, `LabelledProgramme.list`,
-`value`, `equations`, `Solvable` and `AcceptedOn` (`ProgrammeInteractions.lean`). From
-`TranscendentalSyntaxMathlib/ContractionSystems/`: `GroupoidOver.FamPos` and `posMap`
-(`PlacedFamilies.lean`); and the field `Programme.toGroupoidOver` and `presented_mono`
-(`WeightedStaging.lean`). From `TranscendentalSyntaxMathlib/Algebra/`:
+`value`, `equations`, `Solvable`, `AcceptedOn`, `place` and `residual`
+(`ProgrammeInteractions.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
+`GroupoidOver.FamPos`, `posMap` and `placement` (`PlacedFamilies.lean`); and the field
+`Programme.toGroupoidOver` and `presented_mono` (`WeightedStaging.lean`). From
+`TranscendentalSyntaxMathlib/Algebra/`:
 `IndexedFamily.MarkedPairs.mk`, `MarkedPairs.ext`, `MarkedPairs.pairs` and
 `PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`); `GroupoidOver` with its fields
 (`GroupoidsOver.lean`); and `IndexedFamily` with `mk` and its fields, and `IndexedFamily.Hom.mk`,
@@ -121,7 +129,8 @@ section Renaming
 
 variable {Symbol : Type u}
 
-/-- **The ground terms** `Herb` (Paper II, Definition 6.6): the terms with no variable. -/
+/-- **The ground terms** `Herb` (Paper II, Definition 6.6): the terms with no variable, as a set;
+`GroundTerm` (`GroundConfigurations.lean`) is the same set as a subtype. -/
 def groundTerms (Symbol : Type u) : Set (Term Symbol) := {t | t.vars = []}
 
 /-- Two renamings that agree on a term agree on its variables. -/
@@ -371,7 +380,9 @@ section ElementsAut
 variable {C : Type u'} [Category.{v'} C] (G : C ⥤ Type w)
 
 /-- **The action of the automorphisms of an object `c` on `G(c)`**, for a functor `G` to sets:
-`α • s := G(α)(s)`. Used as a local instance. -/
+`α • s := G(α)(s)`. Used as a local instance. Mathlib's
+`CategoryTheory.PreGaloisCategory.autMulFiber` has the same formula for functors to `FintypeCat`.
+-/
 abbrev autMulAction (c : C) : MulAction (Aut c) (G.obj c) where
   smul α s := G.map α.asIso.hom s
   one_smul s := by
@@ -403,7 +414,9 @@ theorem exists_isIsomorphic_elementsMk {c : C} (b : G.Elements) (h : IsIsomorphi
   obtain ⟨e⟩ := h
   exact ⟨G.map e.hom b.val, ⟨Functor.Elements.isoMk e rfl⟩⟩
 
-/-- **The automorphisms of an element `(c, s)` are the stabiliser of `s` in `Aut c`.** -/
+/-- **The automorphisms of an element `(c, s)` are the stabiliser of `s` in `Aut c`.** This
+generalises Mathlib's `CategoryTheory.ActionCategory.stabilizerIsoEnd` from action categories to
+categories of elements. -/
 def autElementsMkMulEquiv (c : C) (s : G.obj c) :
     Aut (G.elementsMk c s) ≃* MulAction.stabilizer (Aut c) s where
   toFun β := ⟨Aut.of ((Functor.Elements.π G).mapIso β.asIso), β.asIso.hom.map_val⟩
@@ -651,14 +664,14 @@ variable {B : Set Symbol} {R : Set (Label Symbol)}
 on `B` relative to `R` and a ground solution `σ` of `Γ`, the interaction `Γ^σ` over `X^{gr,U}`,
 with the objects `(x_v, σ_v)` and the links of `Γ`, is accepted on `B` relative to `R`. Its labels,
 links and instances are those of `Γ`, and its values are the ground values. -/
-theorem acceptedOn_groundFamily [Infinite Pos] (h : X.AcceptedOn B R F N)
+theorem acceptedOn_groundFamily (h : X.AcceptedOn B R F N)
     (hs : X.IsGroundSolution U F N s) : (X.grounding U).AcceptedOn B R (X.groundFamily U F s) N :=
   ⟨h.1, h.2.1, h.2.2.1, X.solvable_groundFamily U hs, h.2.2.2.2⟩
 
 /-- Over ground terms, an interaction over `X^{gr,U}` with the family `(x_v, σ_v)_v` is accepted
 exactly when the interaction over `X` with the family `(x_v)_v` and the same links is accepted and
 `σ` is a ground solution of it. -/
-theorem acceptedOn_groundFamily_iff [Infinite Pos] (hU : U ⊆ groundTerms Symbol) :
+theorem acceptedOn_groundFamily_iff (hU : U ⊆ groundTerms Symbol) :
     (X.grounding U).AcceptedOn B R (X.groundFamily U F s) N ↔
       X.AcceptedOn B R F N ∧ X.IsGroundSolution U F N s := by
   refine ⟨fun h => ?_, fun h => X.acceptedOn_groundFamily U h.1 h.2⟩
@@ -666,6 +679,41 @@ theorem acceptedOn_groundFamily_iff [Infinite Pos] (hU : U ⊆ groundTerms Symbo
   exact ⟨⟨h.1, h.2.1, h.2.2.1, ⟨_, hs⟩, h.2.2.2.2⟩, hs⟩
 
 end GroundInteractions
+
+/-! ## The placement of `Γ^σ` -/
+
+section Placement
+
+variable [Infinite Pos] {F : IndexedFamily.{u', 0} I}
+
+/-- **`Γ^σ` has the placement of `Γ`**, by definition: the family of `Γ^σ` has the instances of
+`Γ`, each of its members sits on the positions of the corresponding member of `Γ`, since
+substitution keeps positions, and a placement reads only these positions. -/
+theorem placement_groundFamily (s : ∀ v, (X.groundSubsts U).obj (F.member v)) :
+    (X.grounding U).toProgramme.toGroupoidOver.placement (X.groundFamily U F s) =
+      X.toProgramme.toGroupoidOver.placement F :=
+  rfl
+
+/-- Each occurrence of `Γ^σ` has the position of the same occurrence of `Γ`. -/
+theorem place_groundFamily (s : ∀ v, (X.groundSubsts U).obj (F.member v))
+    (o : X.toProgramme.toGroupoidOver.FamPos F) :
+    (X.grounding U).place (X.groundFamily U F s) o = X.place F o :=
+  rfl
+
+/-- `res(Γ^σ)` has the positions of `res(Γ)`, by definition. -/
+theorem residual_groundFamily_positions (s : ∀ v, (X.groundSubsts U).obj (F.member v))
+    (N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))) :
+    ((X.grounding U).residual (X.groundFamily U F s) N).values.positions =
+      (X.residual F N).values.positions :=
+  rfl
+
+/-- `res(Γ^σ)` has the labels of `res(Γ)`, by definition. -/
+theorem residual_groundFamily_label (s : ∀ v, (X.groundSubsts U).obj (F.member v))
+    (N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))) :
+    ((X.grounding U).residual (X.groundFamily U F s) N).label = (X.residual F N).label :=
+  rfl
+
+end Placement
 
 section Isomorphism
 
