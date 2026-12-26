@@ -148,8 +148,8 @@ theorem partnerLeaf_spec (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
       s (partnerLeaf s (Sequent.leaves (G :: Γ)) f l) = (s l).flip ∧
       partnerLeaf s (Sequent.leaves (G :: Γ)) f (partnerLeaf s (Sequent.leaves (G :: Γ)) f l) =
         l ∧
-      ∀ w : Switching (Sequent.par G Γ), ∀ c ∈ w.blocks, l ∈ c →
-        partnerLeaf s (Sequent.leaves (G :: Γ)) f l ∉ c := by
+      ∀ w : Switching (Sequent.par G Γ), ∀ b ∈ w.blocks, l ∈ b →
+        partnerLeaf s (Sequent.leaves (G :: Γ)) f l ∉ b := by
   have hfree := mem_seqPoints_freeInterpretation (hq := hq) hf
   obtain ⟨K, hK, hhead⟩ := exists_mem_heads hd hfree hl
   obtain ⟨N⟩ := exists_normalFamily hd hfree hK
@@ -159,7 +159,7 @@ theorem partnerLeaf_spec (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
   obtain ⟨j, hjk, hja, hjs, hjx, -⟩ := N.exists_partner_unique hq hd hf hK k
   rw [← N.a_eq_partnerLeaf hq hd hf hK hjk hjx]
   exact ⟨N.mem j, hja, hjs, (N.a_eq_partnerLeaf hq hd hf hK (Ne.symm hjk) hjx.symm).symm,
-    fun w c hc hkc => N.notMem_of_x_eq hd hfree hK hjk hjx w hc hkc⟩
+    fun w b hb hkb => N.notMem_of_x_eq hd hfree hK hjk hjx w hb hkb⟩
 
 /-! ## The linking -/
 
@@ -246,10 +246,10 @@ theorem notMem_of_mem_partnerLinking (hq : q 1) {G : Formula Sym} {Γ : List (Fo
     (hf : Additive.ofMul f ∈
       slackUniformPoints (CfgSeries.slackInterpretations q s o atom) (G :: Γ))
     {p : Sym × Sym} (hp : p ∈ partnerLinking s (Sequent.leaves (G :: Γ)) f)
-    (w : Switching (Sequent.par G Γ)) {c : Finset Sym} (hc : c ∈ w.blocks) (h1 : p.1 ∈ c) :
-    p.2 ∉ c := by
+    (w : Switching (Sequent.par G Γ)) {b : Finset Sym} (hb : b ∈ w.blocks) (h1 : p.1 ∈ b) :
+    p.2 ∉ b := by
   obtain ⟨l, hl, -, rfl⟩ := mem_partnerLinking.1 hp
-  exact (partnerLeaf_spec hq hd hf hl).2.2.2.2 w c hc h1
+  exact (partnerLeaf_spec hq hd hf hl).2.2.2.2 w b hb h1
 
 /-! ## The product -/
 
@@ -307,11 +307,11 @@ theorem exists_linking (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     (hf : Additive.ofMul f ∈
       slackUniformPoints (CfgSeries.slackInterpretations q s o atom) (G :: Γ)) :
     ∃ L : Finset (Sym × Sym), IsLinking atom s (Sequent.leaves (G :: Γ)) L ∧
-      (∀ p ∈ L, ∀ w : Switching (Sequent.par G Γ), ∀ c ∈ w.blocks, p.1 ∈ c → p.2 ∉ c) ∧
+      (∀ p ∈ L, ∀ w : Switching (Sequent.par G Γ), ∀ b ∈ w.blocks, p.1 ∈ b → p.2 ∉ b) ∧
       ∀ K, f K ≠ 0 → ∃ m : Sym × Sym → ℕ,
         K = ∏ p ∈ L, CfgWires.wireConfiguration .neg p.1 p.2 ^ m p :=
   ⟨partnerLinking s (Sequent.leaves (G :: Γ)) f, isLinking_partnerLinking hq hd hf,
-    fun _ hp w _ hc h1 => notMem_of_mem_partnerLinking hq hd hf hp w hc h1,
+    fun _ hp w _ hb h1 => notMem_of_mem_partnerLinking hq hd hf hp w hb h1,
     fun _ hK => eq_prod_partnerLinking hq hd hf hK⟩
 
 end CfgMixNets
