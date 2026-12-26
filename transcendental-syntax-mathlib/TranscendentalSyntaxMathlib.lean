@@ -156,6 +156,7 @@ import TranscendentalSyntaxMathlib.UniformPoints.Readings
 import TranscendentalSyntaxMathlib.UniformPoints.Sequents
 import TranscendentalSyntaxMathlib.UniformPoints.Shifts
 import TranscendentalSyntaxMathlib.UniformPoints.Slack
+import TranscendentalSyntaxMathlib.UniformPoints.SlackBlockTests
 import TranscendentalSyntaxMathlib.UniformPoints.SlackSoundness
 import TranscendentalSyntaxMathlib.UniformPoints.Soundness
 import TranscendentalSyntaxMathlib.UniformPoints.Traps
@@ -244,6 +245,8 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Injectivity
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralFree
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.FreeLiteralTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensorProbes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensors
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ProductModel

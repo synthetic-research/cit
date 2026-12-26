@@ -1469,7 +1469,29 @@ linear logic.
 % linkings of proofs do not depend on the order (exchange); and e^w is the only
 % uniform point of |- alpha*, alpha,
 % Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; the rest, the
-% converse inclusions of (2) and (3), by hand, proof in the paper
+% converse inclusions of (2) and (3), by hand, proof in the paper; of that
+% proof, Lemma BT and step (S1) of the converse of (3) at =[ ] also in Lean,
+% at 49957060, in one set of symbols: Lemma BT for every family of block tests,
+% at every focus, (B1) and (B2) by one induction,
+% Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
+% Contraction.UniformPoints.SlackInterpretation.BlockTests.meet_sum, the leaf
+% tests of the lemma, needed at the leaves of the formula only, which meet the
+% points of their leaves in [ ], as every leaf test does at =[ ],
+% Contraction.UniformPoints.SlackInterpretation.meet_leaf_eq_zero, being one
+% such family, Contraction.UniformPoints.SlackInterpretation.leafBlockTests;
+% (S1) at every focus that accepts [ ], for the points in the interpretation
+% that reads every atom as P_f, which every uniform point is,
+% Contraction.AtOne.CfgMixNets.mem_seqPoints_freeInterpretation: the tests of
+% the leaves outside a block delete their literals, and the composite is the
+% product of the points of the block,
+% Contraction.AtOne.CfgMixNets.smul_pushforward_deleteOn_eq_prod; so the
+% literals of a configuration at a block are lone, with distinct variables,
+% Contraction.AtOne.CfgMixNets.exists_deleteOn_eq_prod_pow, it has no plain
+% term, Contraction.AtOne.CfgMixNets.deleteOn_univ_eq_one, and each leaf has
+% literals in some configuration,
+% Contraction.AtOne.CfgMixNets.exists_mem_heads; by hand only: steps (S2) to
+% (S5) at =[ ], the converse of (3) at =lambda[ ] by the rescaling, and the
+% converse of (2)
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
