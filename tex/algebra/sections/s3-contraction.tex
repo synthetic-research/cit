@@ -649,7 +649,7 @@ e^{\D_B} K = \sum_{M \text{ solvable matching on } B} \ctr{K}{M},
 \end{leftdisplay}
 and the same holds in $\Alg$.
 \end{proposition}
-% status: partly Lean: in every linear contraction system under (C1) and
+% status: Lean: in every linear contraction system under (C1) and
 % the standing axiom (C2), for marks in the field, the two displays in
 % Lambda(K), with the averaged value
 % Contraction.LinearContractionSystem.averagedValue,
@@ -672,7 +672,21 @@ and the same holds in $\Alg$.
 % Contraction.LinearContractionSystem.locExp_classWeighted_single_baseChange,
 % and for marks in k[tau], with L = k(tau),
 % Contraction.LinearContractionSystem.locExp_classWeighted_single_polynomial,
-% at main 4ce604ed; for D_B, the sums over the matchings on B, each with
+% at main 4ce604ed; the two displays in Lambda(K)[tau] itself, for marks in
+% a commutative ring R, such as k[tau], with an injective map into such a
+% field L, on Lambda(K) with its coefficients in R,
+% Contraction.LinearContractionSystem.ClassAlgebraOver, whose map to the
+% algebra of the base change that reads the coefficients in L is
+% injective and commutes with D_m,
+% Contraction.LinearContractionSystem.coeffsToField_injective and
+% Contraction.LinearContractionSystem.coeffsToField_comp_classWeightedOver,
+% Contraction.LinearContractionSystem.inv_factorial_smul_classWeightedOver_pow
+% and Contraction.LinearContractionSystem.locExp_classWeightedOver_single,
+% and for marks in k[tau], read in k(tau),
+% Contraction.LinearContractionSystem.inv_factorial_smul_classWeightedOver_pow_polynomial
+% and
+% Contraction.LinearContractionSystem.locExp_classWeightedOver_single_polynomial,
+% at main a17d0154; for D_B, the sums over the matchings on B, each with
 % m(N) = 1, Contraction.LinearContractionSystem.markProd_indicator_smul,
 % Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow
 % and Contraction.LinearContractionSystem.locExp_classContraction_single, at
@@ -685,9 +699,7 @@ and the same holds in $\Alg$.
 % B, Contraction.locExp_labelledContraction_single, at main d06b6e19; the same
 % in Alg, stellar resolution without labels,
 % Contraction.contraction_pow_ofFamily and
-% Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: for
-% marks in k[tau], the displays in Lambda(K)[tau], from those read in
-% k(tau): the coefficient map is injective and commutes with D_m; computed
+% Contraction.locExp_contraction_ofFamily, at main 5614c167; computed
 % indirectly, through checks C1 to C3 and L1 of the checks appendix
 
 \begin{proof}
@@ -766,7 +778,7 @@ complementary pair with a nonzero mark and requires $\selq$, which is
 $(B, R)$ for $\cp_{B,R} \, e^{\D_B}$, and $\val(\Gamma)$ is the class of
 the residual.
 \end{theorem}
-% status: partly Lean: for marks in the field, on the class algebra with
+% status: Lean: for marks in the field, on the class algebra with
 % infinitely many positions over a characteristic-zero field,
 % Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp,
 % over the connected interactions
@@ -828,10 +840,33 @@ the residual.
 % in k[tau], read in its field of fractions k(tau), a characteristic-zero
 % field that contains k, with infinitely many positions,
 % Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_polynomial,
-% at main 4ce604ed; by hand: for marks in k[tau], the passage from
-% Lambda(K_{k(tau)})[[z]] to the paper's Lambda(K)[tau][[z]]: the
-% coefficient map along k[tau] -> k(tau) is injective and commutes with D_m,
-% cp_q and products, and with exp and log applied coefficientwise
+% at main 4ce604ed; in the paper's Lambda(K)[tau][[z]], for marks in a
+% commutative ring R, such as k[tau], with an injective map into such a
+% field L, with mu(X) read in Lambda(K) with its coefficients in R,
+% Contraction.LinearContractionSystem.ClassAlgebraOver,
+% Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_selectionExpectationOver,
+% the coefficient map to the algebra of the base change being injective
+% and commuting with cp_q e^{D_m},
+% Contraction.LinearContractionSystem.coeffsToFieldRingHom_injective and
+% Contraction.LinearContractionSystem.map_coefficientwise_selectionExpectationOver,
+% over the connected interactions of bar sigma read in k, with the
+% weights w(Gamma) and the values m(N) val(Gamma),
+% Contraction.LinearContractionSystem.GroupoidOver.connectedValuedOver,
+% finite in each degree,
+% Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_connectedValuedOver,
+% which are those of the marks read in L by an equivalence,
+% Contraction.LinearContractionSystem.GroupoidOver.connectedInteractionsToField
+% and
+% Contraction.LinearContractionSystem.GroupoidOver.connectedInteractionsToFieldFullyFaithful;
+% for marks in k[tau],
+% Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_selectionExpectationOver_polynomial;
+% the statements under (C4) and under (C4) and (U) apply to these
+% interactions, those of the selection bar sigma read in k, whose bar sigma
+% is bar sigma, Contraction.Selection.supportMarks_castMarks_supportMarks,
+% so that Int_{bar sigma}(X) is the groupoid of its solvable connected
+% interactions,
+% Contraction.LinearContractionSystem.GroupoidOver.executionEquivSolvableOver;
+% at main a17d0154
 
 \begin{proof}
 In degree $n$ an interaction has at most $n$ instances, each of degree at
