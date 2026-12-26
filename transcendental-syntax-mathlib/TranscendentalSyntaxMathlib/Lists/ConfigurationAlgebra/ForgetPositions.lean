@@ -47,12 +47,10 @@ The package declarations used are `pairSupport` (`TranscendentalSyntaxMathlib/Co
 `weighted_equivariant`, `project_equivariant` and `classExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `LocallyNilpotent`,
 `LocallyNilpotent.add` and `locExp` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`);
-`locExp_intertwine` (`TranscendentalSyntaxMathlib/Algebra/ExponentialMaps.lean`); the
-configurations on positions, their
-contraction and `listSystem` with `listSystem_contract`, `listSystem_typesKept`,
-`listSystem_natural`, `listSystem_staged`, `listSystem_classExpectation_mul_classExpectation`
-and `optionSingle`
-(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`,
+`locExp_intertwine` (`TranscendentalSyntaxMathlib/Algebra/ExponentialMaps.lean`); the configurations
+on positions, their contraction and `listSystem` with `listSystem_contract`, `listSystem_typesKept`,
+`listSystem_natural`, `listSystem_staged`, `listSystem_classExpectation_mul_classExpectation` and
+`optionSingle` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`,
 `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean` and
 `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean`);
 `Configuration`, `Configuration.ofFamily`, `ofFamily_rename`, `ofFamily_comp_equiv`,

@@ -1101,37 +1101,37 @@
     {
      "name": "Contraction.LinearContractionSystem.ClassAlgebraOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 200
+     "line": 149
     },
     {
      "name": "Contraction.LinearContractionSystem.coeffsToField_injective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 312
+     "line": 261
     },
     {
      "name": "Contraction.LinearContractionSystem.coeffsToField_comp_classWeightedOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 334
+     "line": 283
     },
     {
      "name": "Contraction.LinearContractionSystem.inv_factorial_smul_classWeightedOver_pow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 402
+     "line": 351
     },
     {
      "name": "Contraction.LinearContractionSystem.locExp_classWeightedOver_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 421
+     "line": 370
     },
     {
      "name": "Contraction.LinearContractionSystem.inv_factorial_smul_classWeightedOver_pow_polynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 764
+     "line": 702
     },
     {
      "name": "Contraction.LinearContractionSystem.locExp_classWeightedOver_single_polynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 775
+     "line": 713
     },
     {
      "name": "Contraction.LinearContractionSystem.markProd_indicator_smul",
@@ -1215,7 +1215,7 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 244
+     "line": 245
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions",
@@ -1235,7 +1235,7 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 266
+     "line": 267
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.isInteraction_selectionOn_iff",
@@ -1245,82 +1245,82 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued_selectionOn_weight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 255
+     "line": 256
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 283
+     "line": 284
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean",
-     "line": 291
+     "line": 292
     },
     {
      "name": "Contraction.Selection.supportMarks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 109
+     "line": 110
     },
     {
      "name": "Contraction.LinearContractionSystem.supportMarks_selectionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 184
+     "line": 194
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionEquivSolvable",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 330
+     "line": 340
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionEquivAccepted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 340
+     "line": 350
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.famValue_ne_zero_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 377
+     "line": 387
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued_value_executionToSolvable",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 386
+     "line": 396
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.markedExecutionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 346
+     "line": 356
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_markedExecutionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 404
+     "line": 414
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionBaseChangeEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 517
+     "line": 527
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionEquivSolvableBaseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 526
+     "line": 536
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_markedExecutionGroupoid_baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 540
+     "line": 550
     },
     {
      "name": "Contraction.Selection.supportMarks_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 142
+     "line": 143
     },
     {
      "name": "Contraction.Selection.supportMarks_fractionRing",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 156
+     "line": 157
     },
     {
      "name": "Contraction.LinearContractionSystem.baseChange",
@@ -1375,57 +1375,57 @@
     {
      "name": "Contraction.LinearContractionSystem.ClassAlgebraOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 200
+     "line": 149
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_selectionExpectationOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 691
+     "line": 629
     },
     {
      "name": "Contraction.LinearContractionSystem.coeffsToFieldRingHom_injective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 459
+     "line": 408
     },
     {
      "name": "Contraction.LinearContractionSystem.map_coefficientwise_selectionExpectationOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 466
+     "line": 415
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValuedOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 590
+     "line": 528
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_connectedValuedOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 623
+     "line": 561
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedInteractionsToField",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 559
+     "line": 485
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedInteractionsToFieldFullyFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 571
+     "line": 497
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_selectionExpectationOver_polynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 745
+     "line": 683
     },
     {
      "name": "Contraction.Selection.supportMarks_castMarks_supportMarks",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 169
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
+     "line": 177
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionEquivSolvableOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/PolynomialMarks.lean",
-     "line": 634
+     "line": 572
     }
    ],
    "proofs": [
@@ -1510,7 +1510,7 @@
     {
      "name": "Contraction.forgetLinear_project_univ",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean",
-     "line": 351
+     "line": 349
     },
     {
      "name": "Contraction.classAlgEquiv",

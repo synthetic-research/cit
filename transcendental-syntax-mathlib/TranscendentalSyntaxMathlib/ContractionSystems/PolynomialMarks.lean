@@ -44,16 +44,18 @@ map into a field `L` that contains `k`, such as `k[τ] = MvPolynomial ι k` in
   whose pairs have nonzero marks, with the weight `w(F)`, the degree `n(F)` and the value
   `m(N) val(Γ)` in `Λ(𝕂)[τ]` (`GroupoidOver.connectedValuedOver_weight`,
   `GroupoidOver.connectedValuedOver_degree`, `GroupoidOver.connectedValuedOver_value`), where
-  `m(N)` is the product of the marks in `R` (`GroupoidOver.famMarksOver`, kept by morphisms:
-  `GroupoidOver.famMarksOver_image`); finite in each degree
+  `m(N)` is the product of the marks in `R` (`GroupoidOver.famMarksOver` of `PlacedFamilies.lean`,
+  which morphisms keep); finite in each degree
   (`GroupoidOver.finiteInEachDegree_connectedValuedOver`). These are the connected interactions
   of `σ̄`, the selection that marks by `1` the pairs with nonzero marks, read in `k`
   (`GroupoidOver.famMarks_castMarks_supportMarks_ne_zero_iff`); a full and faithful, essentially
-  surjective functor carries them to the connected interactions of the marks read in `L`
-  (`GroupoidOver.famMarks_baseChange_ne_zero_iff`,
+  surjective functor carries them to the connected interactions of the marks read in `L`, an
+  equivalence of groupoids (`GroupoidOver.famMarks_baseChange_ne_zero_iff`,
   `GroupoidOver.connected_holds_castMarks_supportMarks_iff`,
   `GroupoidOver.connectedInteractionsToField`,
-  `GroupoidOver.connectedInteractionsToFieldFullyFaithful`). The coefficient map carries each term
+  `GroupoidOver.connectedInteractionsToFieldFullyFaithful`,
+  `GroupoidOver.connectedInteractionsToField_essSurj`,
+  `GroupoidOver.connectedInteractionsEquivField`). The coefficient map carries each term
   to the term of `BaseChangeCorrespondence.lean` (`GroupoidOver.famMarks_baseChange_comp`,
   `GroupoidOver.coeffsToField_algebraTerm_connectedValuedOver`), and so the series to its series
   (`GroupoidOver.map_algebraSeries_connectedValuedOver`, by
@@ -72,109 +74,56 @@ map into a field `L` that contains `k`, such as `k[τ] = MvPolynomial ι k` in
   class of the residual.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`: `Selection` with
-`Selection.ext` and `Selection.castMarks` (`Selections.lean`); `seriesExp`, `seriesLog`,
-`seriesLog_seriesExp` and `map_seriesExp` (`PowerSeries.lean`); `LocallyNilpotent` and `locExp`
-(`Exponential.lean`); `pow_apply_intertwine`, `locExp_intertwine`,
-`LocallyNilpotent.of_injective`, `restrictScalars_pow_apply`, `LocallyNilpotent.restrictScalars`
-and `locExp_restrictScalars` (`ExponentialMaps.lean`); `GroupoidOver` with `weight` and `degree`
-(`GroupoidsOver.lean`); `IsoClasses`, `isoClass`, `ValuedGroupoid` with `weight`, `degree`,
-`value`, `weight_eq_of_hom`, `degree_eq_of_hom`, `degree_out`, `term`, `series`, `coeff_series`
-and `FiniteInEachDegree`, and `ValuedGroupoid.classMap`, `classMap_bijective` and
-`natCard_hom_self_map` (`GroupoidSeries.lean`); `ValuedGroupoid.algebraTerm`, `algebraTerm_out`,
-`algebraSeries`, `coeff_algebraSeries` and `constantCoeff_algebraSeries` (`FibredSeries.lean`);
-`IndexedFamily` with `member`, and `ValuedGroupoid.indexedFamilies` (`IndexedFamilies.lean`); and
-`IndexedFamily.Pos`, `posMap`, `posMap_injective` and `FamConnected`, `MarkedPairs` with `map`
-and `map_pairs`, and `PairProperty.holds`, `pairSets`, `connected` and `val_eq_map_of_hom`
+`Selection.castMarks` (`Selections.lean`); `seriesExp`, `seriesLog`, `seriesLog_seriesExp` and
+`map_seriesExp` (`PowerSeries.lean`); `LocallyNilpotent` and `locExp` (`Exponential.lean`);
+`pow_apply_intertwine`, `locExp_intertwine`, `LocallyNilpotent.of_injective`,
+`restrictScalars_pow_apply`, `LocallyNilpotent.restrictScalars` and `locExp_restrictScalars`
+(`ExponentialMaps.lean`); `GroupoidOver` with `weight` and `degree` (`GroupoidsOver.lean`);
+`IsoClasses`, `ValuedGroupoid` with `weight`, `degree`, `value`, `weight_eq_of_hom`,
+`degree_eq_of_hom`, `term`, `series`, `coeff_series` and `FiniteInEachDegree`, and
+`ValuedGroupoid.natCard_hom_self_map` (`GroupoidSeries.lean`); `ValuedGroupoid.algebraTerm`,
+`algebraSeries`, `constantCoeff_algebraSeries` and `map_algebraSeries_of_fullyFaithful`
+(`FibredSeries.lean`); `IndexedFamily` with `member`, and `ValuedGroupoid.indexedFamilies`
+(`IndexedFamilies.lean`); and `IndexedFamily.Pos`, `posMap` and `FamConnected`, `MarkedPairs` with
+`map` and `map_pairs`, and `PairProperty.holds`, `pairSets`, `connected` and `val_eq_map_of_hom`
 (`FamilyComponents.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
 `LinearContractionSystem` with `positions`, `TypesKept`, `Natural`, `Local` and `contract`
 (`ContractionSystem.lean`); `pairs`, `edge`, `weighted` and `weighted_single`
 (`SelectedContractions.lean`); `Classes`, `rep`, `classOf`, `classOf_rep`, `ClassAlgebra`,
-`toClassAlgebra` and `toClassAlgebra_single` (`ClassAlgebra.lean`); `Orbits`, `toOrbits`,
-`descend` and `descend_toOrbits` (`Classes.lean`); `toAlgebraEnd` and `toAlgebraEnd_mul`
-(`ClassSeries.lean`); `classWeighted`, `classWeighted_single` and
-`locallyNilpotent_classWeighted` (`ContractionFlow.lean`); `locExp_conj` (`FlowOperators.lean`);
-`TypesOutside`, `projectTypes`, `projectTypes_single_of_outside`,
-`projectTypes_single_of_not_outside`, `projectTypes_equivariant`,
-`locallyNilpotent_descend_weighted`, `classSelectionExpectation`, `classSelectionExpectation_eq`
-and `algebraSelectionExpectation` (`SelectionLaw.lean`); `matchings`, `markProd` and
-`averagedValue` (`AveragedValues.lean`); `Configurations` and `GroupoidOver` with `config`,
-`toValued`, `series` and `FiniteInEachDegree` (`ConfigurationGroupoid.lean`);
-`GroupoidOver.FamPos`, `famTyp`, `famTyp_posMap`, `posMap`, `positionsFunctor`, `IsFamMatching`,
-`FamComplete`, `famMarks`, `famValue` and `famValue_image` (`PlacedFamilies.lean`);
-`GroupoidOver.Interactions`, `interactionProperty`, `ConnectedInteractions`,
-`interactionsValued`, `connectedValued`, `finiteInEachDegree_pairsValued` and
-`one_le_connectedValued_degree` (`Interactions.lean`);
-`GroupoidOver.coefficientwise_seriesExp_series` (`ContractionCorrespondence.lean`);
-`GroupoidOver.algebraSeries_interactionsValued` (`InteractionComponents.lean`); `coefficientwise`
-and `coeff_coefficientwise` (`MultiplicityOperators.lean`); `GroupoidOver.famContract`
-(`Executions.lean`); `baseChange`, `baseChange_contract`, `TypesKept.baseChange`,
-`Natural.baseChange`, `Local.baseChange`, `classAlgebraMap`, `classAlgebraRingHom`,
-`classAlgebraRingHom_apply`, `toClassAlgebra_mapRange`, `toClassAlgebra_baseChange_single`,
-`inv_factorial_smul_classWeighted_pow_baseChange` and `locExp_classWeighted_single_baseChange`
-(`BaseChange.lean`); `GroupoidOver.baseChange`, `series_baseChange`,
-`connectedValued_baseChange_weight` and `connectedValued_baseChange_value`
-(`BaseChangeCorrespondence.lean`); `Selection.truncMarks` and `truncMarks_marks`, and
-`GroupoidOver.Execution` with `familyGroupoid`, `Matchings`, `markedMatchings`,
-`MarkedMatching.pairs` and `famPairs` (`SelectionGroupoids.lean`); and `Selection.supportMarks`,
-`supportMarks_marks_of_eq_zero`, `supportMarks_marks_of_ne_zero`, `supportMarks_marks_le_one`,
-`supportMarks_castMarks`, `GroupoidOver.SolvableInteractions` and `executionEquivSolvable`
-(`SolvableInteractions.lean`). No core declaration is used.
+`toClassAlgebra` and `toClassAlgebra_single` (`ClassAlgebra.lean`); `Orbits`, `toOrbits`, `descend`
+and `descend_toOrbits` (`Classes.lean`); `toAlgebraEnd` and `toAlgebraEnd_mul` (`ClassSeries.lean`);
+`classWeighted`, `classWeighted_single` and `locallyNilpotent_classWeighted`
+(`ContractionFlow.lean`); `locExp_conj` (`FlowOperators.lean`); `TypesOutside`, `projectTypes`,
+`projectTypes_single_of_outside`, `projectTypes_single_of_not_outside`, `projectTypes_equivariant`,
+`locallyNilpotent_descend_weighted`, `classSelectionExpectation`, `classSelectionExpectation_eq` and
+`algebraSelectionExpectation` (`SelectionLaw.lean`); `matchings`, `markProd` and `averagedValue`
+(`AveragedValues.lean`); `Configurations` and `GroupoidOver` with `config`, `toValued`, `series` and
+`FiniteInEachDegree` (`ConfigurationGroupoid.lean`); `GroupoidOver.FamPos`, `famTyp`, `posMap`,
+`positionsFunctor`, `IsFamMatching`, `FamComplete`, `famMarks`, `famMarksOver`,
+`famMarksOver_image`, `famValue` and `famValue_image` (`PlacedFamilies.lean`);
+`GroupoidOver.Interactions`, `interactionProperty`, `ConnectedInteractions`, `interactionsValued`,
+`connectedValued`, `finiteInEachDegree_pairsValued` and `one_le_connectedValued_degree`
+(`Interactions.lean`); `GroupoidOver.coefficientwise_seriesExp_series`
+(`ContractionCorrespondence.lean`); `GroupoidOver.algebraSeries_interactionsValued`
+(`InteractionComponents.lean`); `coefficientwise` and `coeff_coefficientwise`
+(`MultiplicityOperators.lean`); `GroupoidOver.famContract` (`Executions.lean`); `baseChange`,
+`baseChange_contract`, `TypesKept.baseChange`, `Natural.baseChange`, `Local.baseChange`,
+`classAlgebraMap`, `classAlgebraRingHom`, `classAlgebraRingHom_apply`, `toClassAlgebra_mapRange`,
+`toClassAlgebra_baseChange_single`, `inv_factorial_smul_classWeighted_pow_baseChange` and
+`locExp_classWeighted_single_baseChange` (`BaseChange.lean`); `GroupoidOver.baseChange`,
+`series_baseChange`, `connectedValued_baseChange_weight` and `connectedValued_baseChange_value`
+(`BaseChangeCorrespondence.lean`); `GroupoidOver.Execution` with `familyGroupoid`, `Matchings`,
+`markedMatchings`, `MarkedMatching.pairs` and `famPairs` (`SelectionGroupoids.lean`); and
+`Selection.supportMarks`, `supportMarks_marks_of_eq_zero`, `supportMarks_marks_of_ne_zero`,
+`supportMarks_castMarks_supportMarks`, `GroupoidOver.SolvableInteractions` and
+`executionEquivSolvable` (`SolvableInteractions.lean`). No core declaration is used.
 -/
 
 namespace Contraction
 
 open CategoryTheory MultiplicityOperators
 
-universe u v u' v'
-
-namespace ValuedGroupoid
-
-/-- A fully faithful, essentially surjective functor that keeps degrees, with an injective ring
-homomorphism of the algebras that carries the term of each object to that of its image, carries
-the series with values in an algebra to that of the target. -/
-theorem map_algebraSeries_of_fullyFaithful {k k' A A' : Type*} [Field k] [Field k'] [CommRing A]
-    [Algebra k A] [CommRing A'] [Algebra k' A'] {Y : Type u} [Groupoid.{v} Y] {Y' : Type u'}
-    [Groupoid.{v'} Y'] (X : ValuedGroupoid k A Y) (X' : ValuedGroupoid k' A' Y') (φ : A →+* A')
-    (hφ : Function.Injective φ) {G : Y ⥤ Y'} (hG : G.FullyFaithful) [G.EssSurj]
-    (hdeg : ∀ y, X'.degree (G.obj y) = X.degree y)
-    (hterm : ∀ y, φ (X.algebraTerm y) = X'.algebraTerm (G.obj y)) :
-    PowerSeries.map φ X.algebraSeries = X'.algebraSeries := by
-  have hsum : ∀ g : IsoClasses Y → A, φ (∑ᶠ κ, g κ) = ∑ᶠ κ, φ (g κ) := fun g =>
-    φ.toAddMonoidHom.map_finsum_of_injective hφ g
-  have hsum' : ∀ (p : Prop) (a : p → A), φ (∑ᶠ h, a h) = ∑ᶠ h, φ (a h) := fun _ a =>
-    φ.toAddMonoidHom.map_finsum_of_injective hφ a
-  have hcl : ∀ κ : IsoClasses Y, X'.degree (classMap G κ).out = X.degree κ.out := fun κ => by
-    rw [classMap, X'.degree_out, hdeg]
-  refine PowerSeries.ext fun d => ?_
-  rw [PowerSeries.coeff_map, coeff_algebraSeries, coeff_algebraSeries, hsum]
-  simp only [hsum']
-  refine finsum_mem_eq_of_bijOn (s := {κ : IsoClasses Y | X.degree κ.out = d})
-    (t := {κ' : IsoClasses Y' | X'.degree κ'.out = d}) (classMap G) ⟨fun κ hκ => ?_,
-      fun κ _ κ' _ h' => (classMap_bijective hG).1 h', fun κ' hκ' => ?_⟩ fun κ _ => ?_
-  · rw [Set.mem_ofPred_eq, hcl]
-    exact hκ
-  · obtain ⟨κ, rfl⟩ := (classMap_bijective hG).2 κ'
-    refine ⟨κ, ?_, rfl⟩
-    rw [Set.mem_ofPred_eq, ← hcl]
-    exact hκ'
-  · rw [classMap, X'.algebraTerm_out, hterm]
-
-end ValuedGroupoid
-
-namespace Selection
-
-variable {Ty : Type*}
-
-/-- `σ̄` of `σ̄`, read in a ring of characteristic `0`, is `σ̄`: its marks are `0` and `1`. -/
-theorem supportMarks_castMarks_supportMarks (k : Type*) [AddMonoidWithOne k] [CharZero k]
-    {R : Type*} [Zero R] (σ : Selection R Ty) :
-    (castMarks k σ.supportMarks).supportMarks = σ.supportMarks := by
-  rw [supportMarks_castMarks]
-  refine Selection.ext (funext fun e => ?_) rfl
-  rw [truncMarks_marks]
-  exact min_eq_left (supportMarks_marks_le_one σ e)
-
-end Selection
+universe u v
 
 namespace LinearContractionSystem
 
@@ -360,7 +309,7 @@ theorem coeffsToField_classProjectTypesOver (q : Set Ty) (y : K.ClassAlgebraOver
 
 variable {L}
 
-/-- `D_m` on `Λ(𝕂)[τ]` is locally nilpotent, when `R` embeds in a field `L`. -/
+/-- `D_m` on `Λ(𝕂)[τ]` is locally nilpotent under (C2), when `R` embeds in a field `L`. -/
 theorem locallyNilpotent_classWeightedOver (h2 : K.Natural)
     (hRL : Function.Injective (algebraMap R L)) (m : Sym2 Ty → R) :
     LocallyNilpotent ((K.classWeightedOver m).restrictScalars k) :=
@@ -481,29 +430,6 @@ namespace GroupoidOver
 
 variable {K} {Y : Type u} [Groupoid.{v} Y] (X : K.GroupoidOver Y)
 
-section Marks
-
-variable {M : Type*} [CommMonoid M]
-
-/-- The product `m(N)` of the marks of the pairs of a set of pairs of positions of a family, for
-marks in a commutative monoid `M`, such as `k[τ]`. -/
-def famMarksOver (m : Sym2 Ty → M) (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) : M :=
-  ∏ P ∈ N, m (P.map (X.famTyp F))
-
-/-- Morphisms of families keep the product of the marks. -/
-theorem famMarksOver_image (m : Sym2 Ty → M) {F F' : IndexedFamily Y} (f : F ⟶ F')
-    (N : Finset (Sym2 (X.FamPos F))) :
-    X.famMarksOver m F' (N.image (Sym2.map (X.posMap f))) = X.famMarksOver m F N := by
-  rw [famMarksOver, Finset.prod_image fun P _ Q _ h =>
-    Sym2.map.injective (IndexedFamily.posMap_injective (S := X.positionsFunctor) f) h]
-  refine Finset.prod_congr rfl fun P _ => ?_
-  rw [Sym2.map_map]
-  congr 2
-  funext x
-  exact X.famTyp_posMap f x
-
-end Marks
-
 section Interactions
 
 variable {R : Type*} [CommRing R] {L : Type*} [Field L] [Algebra k L] [Algebra R L]
@@ -514,7 +440,7 @@ theorem famMarks_castMarks_supportMarks_ne_zero_iff (m : Sym2 Ty → R) (q : Set
     (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) :
     X.famMarks (Selection.castMarks k (⟨m, q⟩ : Selection R Ty).supportMarks).marks F N ≠ 0 ↔
       ∀ P ∈ N, m (P.map (X.famTyp F)) ≠ 0 := by
-  rw [famMarks, Finset.prod_ne_zero_iff]
+  rw [famMarks, famMarksOver, Finset.prod_ne_zero_iff]
   refine forall₂_congr fun P _ => ?_
   change (((⟨m, q⟩ : Selection R Ty).supportMarks.marks (P.map (X.famTyp F)) : ℕ) : k) ≠ 0 ↔ _
   by_cases h : m (P.map (X.famTyp F)) = 0
@@ -554,8 +480,8 @@ theorem connected_holds_castMarks_supportMarks_iff (hRL : Function.Injective (al
       (X.famMarks_baseChange_ne_zero_iff hRL m F A.pairs).symm))) Iff.rfl
 
 variable (L) in
-/-- **The connected interactions of `σ̄` are those of the marks read in `L`**: the same families,
-pairs and morphisms, when the map `R → L` is injective. -/
+/-- The reading of the connected interactions of `σ̄` among those of the marks read in `L`: the
+same families, pairs and morphisms, when the map `R → L` is injective. -/
 noncomputable def connectedInteractionsToField (hRL : Function.Injective (algebraMap R L))
     (m : Sym2 Ty → R) (q : Set Ty) :
     X.ConnectedInteractions (Selection.castMarks k (⟨m, q⟩ : Selection R Ty).supportMarks) ⥤
@@ -575,11 +501,23 @@ def connectedInteractionsToFieldFullyFaithful (hRL : Function.Injective (algebra
   preimage_map _ := rfl
 
 /-- Every connected interaction of the marks read in `L` comes from one of `σ̄`. -/
-instance (hRL : Function.Injective (algebraMap R L)) (m : Sym2 Ty → R) (q : Set Ty) :
-    (X.connectedInteractionsToField L hRL m q).EssSurj where
+instance connectedInteractionsToField_essSurj (hRL : Function.Injective (algebraMap R L))
+    (m : Sym2 Ty → R) (q : Set Ty) : (X.connectedInteractionsToField L hRL m q).EssSurj where
   mem_essImage b := ⟨Functor.elementsMk _ b.obj
     ⟨b.val.1, (X.connected_holds_castMarks_supportMarks_iff hRL m q b.val.1).2 b.val.2⟩,
     ⟨Iso.refl _⟩⟩
+
+variable (L) in
+/-- **The connected interactions of `σ̄` are those of the marks read in `L`**, by an equivalence of
+groupoids, when the map `R → L` is injective. -/
+noncomputable def connectedInteractionsEquivField (hRL : Function.Injective (algebraMap R L))
+    (m : Sym2 Ty → R) (q : Set Ty) :
+    X.ConnectedInteractions (Selection.castMarks k (⟨m, q⟩ : Selection R Ty).supportMarks) ≌
+      (X.baseChange L).ConnectedInteractions ⟨algebraMap R L ∘ m, q⟩ := by
+  haveI := (X.connectedInteractionsToFieldFullyFaithful L hRL m q).full
+  haveI := (X.connectedInteractionsToFieldFullyFaithful L hRL m q).faithful
+  haveI : (X.connectedInteractionsToField L hRL m q).IsEquivalence := {}
+  exact (X.connectedInteractionsToField L hRL m q).asEquivalence
 
 variable [Algebra k R] [Infinite Pos]
 

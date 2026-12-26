@@ -15,9 +15,10 @@ of a linear contraction system (`Lists/ConfigurationAlgebra/ForgetPositions.lean
   their exponentials.
 * `LocallyNilpotent.of_injective`: an operator that an injective linear map intertwines with a
   locally nilpotent operator is locally nilpotent.
-* `restrictScalars_pow_apply`, `LocallyNilpotent.restrictScalars` and `locExp_restrictScalars`: an
-  operator over a field `L` that contains `k`, read over `k`, has the same powers, is locally
-  nilpotent when it is over `L`, and then has the same exponential.
+* `restrictScalars_pow_apply`: an operator over a ring `R`, read over `k`, has the same powers.
+* `LocallyNilpotent.restrictScalars` and `locExp_restrictScalars`: an operator over a field `L`
+  that contains `k`, read over `k`, is locally nilpotent when it is over `L`, and then has the
+  same exponential.
 
 The package declarations used are `LocallyNilpotent`, `expSum`, `locExp` and `locExp_apply`
 (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`). No core declaration is used.
@@ -37,7 +38,7 @@ theorem pow_apply_intertwine (φ : V →ₗ[k] W) {D : Module.End k V} {D' : Mod
     rw [pow_succ', mul_apply_eq_comp, pow_succ', mul_apply_eq_comp, ← ih,
       ← LinearMap.comp_apply, h, LinearMap.comp_apply]
 
-/-- An operator that intertwines two locally nilpotent operators intertwines their
+/-- A linear map that intertwines two locally nilpotent operators intertwines their
 exponentials. -/
 theorem locExp_intertwine (φ : V →ₗ[k] W) {D : Module.End k V} {D' : Module.End k W}
     (hD : LocallyNilpotent D) (hD' : LocallyNilpotent D') (h : φ ∘ₗ D = D' ∘ₗ φ) (x : V) :
