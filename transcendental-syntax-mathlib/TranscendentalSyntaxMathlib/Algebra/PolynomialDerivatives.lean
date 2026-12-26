@@ -4,9 +4,9 @@ import TranscendentalSyntaxMathlib.Algebra.Exponential
 /-!
 # Partial derivatives of polynomials: variables, degrees and local nilpotence
 
-General facts on the polynomials `MvPolynomial σ k` over a field `k`, used for the Laplacians of
-Wick's theorem (`Lists/ConfigurationAlgebra/GroundConfigurations.lean` and
-`Lists/ConfigurationAlgebra/Wick.lean`).
+General facts on the polynomials `MvPolynomial σ R` over a commutative semiring `R`, and over a
+field `k` from `KeepsVars` on, used for the Laplacians of Wick's theorem
+(`Lists/ConfigurationAlgebra/GroundConfigurations.lean` and `Lists/ConfigurationAlgebra/Wick.lean`).
 
 * `pderiv_prod_X`: the product rule for a product of indeterminates: `∂_x ∏_{i ∈ s} X_{e i}` is the
   sum, over the `j ∈ s` with `e j = x`, of the product of the `X_{e i}` with `i ∈ s` other than
@@ -22,7 +22,9 @@ Wick's theorem (`Lists/ConfigurationAlgebra/GroundConfigurations.lean` and
   partial derivative has a smaller total degree (`totalDegree_pderiv_lt`), so partial derivatives
   lower the degree (`lowersDegree_pderiv`), and so do products and finite sums of operators that
   lower it (`LowersDegree.mul`, `LowersDegree.sum`).
-* `commute_pderiv_toLinearMap`: partial derivatives commute, as linear maps.
+* `commute_pderiv_toLinearMap`: partial derivatives commute, as linear maps. This restates
+  Mathlib's `MvPolynomial.pderiv_comm` and `MvPolynomial.commute_pderiv` as `Commute` in
+  `Module.End`.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`: `expSum`,
 `LocallyNilpotent`, `locExp` and `locExp_apply` (`Exponential.lean`). No core declaration is used.
@@ -34,10 +36,9 @@ section Derivatives
 
 open MvPolynomial
 
-open Classical in
 /-- The product rule for a product of indeterminates. -/
-theorem pderiv_prod_X {σ R ι : Type*} [CommSemiring R] [DecidableEq ι] (e : ι → σ)
-    (s : Finset ι) (x : σ) :
+theorem pderiv_prod_X {σ R ι : Type*} [CommSemiring R] [DecidableEq σ] [DecidableEq ι]
+    (e : ι → σ) (s : Finset ι) (x : σ) :
     pderiv x (∏ i ∈ s, (X (e i) : MvPolynomial σ R)) =
       ∑ j ∈ s with e j = x, ∏ i ∈ s.erase j, X (e i) := by
   induction s using Finset.induction_on with
@@ -176,8 +177,9 @@ theorem LowersDegree.sum {ι : Type*} (s : Finset ι) (T : ι → Module.End k (
   · have := hT j hj p hj'
     omega
 
-
-theorem commute_pderiv_toLinearMap {σ : Type*} (i j : σ) :
+/-- Partial derivatives commute, as linear maps: `MvPolynomial.pderiv_comm` as `Commute` in
+`Module.End`. -/
+theorem commute_pderiv_toLinearMap (i j : σ) :
     Commute (pderiv i : Derivation k (MvPolynomial σ k) _).toLinearMap (pderiv j).toLinearMap :=
   LinearMap.ext fun p => pderiv_comm i j p
 

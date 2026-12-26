@@ -11,9 +11,10 @@ under completeness of Definition 4.1 (ALG-027) on the unlabelled algebra.
 * **The first display.** On `Alg_gr`, `E_A` is the formal Gaussian expectation:
   `E_A [p] = [(e^{Δ_A} p)|_{φ_λ = φ̄_λ = 0 (λ on A)}]`, with `[p]` the image of a polynomial `p`
   under `groundAlgHom` and `Δ_A = ∑_{λ on A} ∂²/∂φ_λ ∂φ̄_λ` (`expectationMap_groundAlgHom`); and on
-  `Alg_gr[[z]]`, coefficientwise (`expectation_map_groundAlgHom`). As in the paper, this is the
-  definition of `E_A` with Proposition 7.1(2): `groundAlgHom` carries `e^{Δ_A}` to `e^{D_A}`
-  (`locExp_intertwine`) and the evaluation to `cp_A`.
+  `Alg_gr[[z]]`, coefficientwise (`expectation_powerSeriesMap_groundAlgHom`). As in the paper,
+  this is the definition of `E_A` with Proposition 7.1(2): `Δ_A` is locally nilpotent
+  (`locallyNilpotent_groundLaplacian`), so `locExp` gives its exponential `e^{Δ_A}`, and
+  `groundAlgHom` carries it to `e^{D_A}` (`locExp_intertwine`) and the evaluation to `cp_A`.
 * **The second display.** Over a field of characteristic `0`, for a finite set `U` of locations on
   `A`, a ground configuration `K` with no literal on `A` and exponents `a` and `b`,
   `E_A[K ∏_{λ ∈ U} φ_λ^{a_λ} φ̄_λ^{b_λ}] = (∏_{λ ∈ U} δ_{a_λ b_λ} a_λ!) K`
@@ -44,7 +45,7 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `groundAlgHom_X`, `groundConfiguration`, `groundEval`, `groundEval_of_forall_vars`,
 `groundEval_X_literal`, `GroundItem`, `groundLaplacian`, `groundLaplacian_eq_laplacianOn`,
 `GroundLocation`, `GroundLocation.literal`, `GroundLocation.literal_eq_literal_iff`,
-`GroundLocation.literal_ne_literal`, `isLiteralOn_literal`, `laplacianOn`,
+`GroundLocation.literal_ne_literal`, `GroundTerm`, `isLiteralOn_literal`, `laplacianOn`,
 `locallyNilpotent_groundLaplacian`, `mem_of_mem_vars_multiset_prod_X` and `pairLaplacian`
 (`GroundConfigurations.lean`); `closureMap`, `contraction` and `locallyNilpotent_contraction`
 (`Operator.lean`); and `coeff_coeffwise` and `coeffwise` (`Series.lean`). From
@@ -123,7 +124,7 @@ theorem expectationMap_groundAlgHom (A : Set Symbol) (p : MvPolynomial (GroundIt
   exact closure_groundAlgHom A _
 
 /-- **Theorem 7.2** (Wick), the first display, on series, coefficientwise. -/
-theorem expectation_map_groundAlgHom (A : Set Symbol)
+theorem expectation_powerSeriesMap_groundAlgHom (A : Set Symbol)
     (F : PowerSeries (MvPolynomial (GroundItem Symbol) k)) :
     expectation k A (PowerSeries.map (groundAlgHom k Symbol).toRingHom F) =
       PowerSeries.map (groundAlgHom k Symbol).toRingHom

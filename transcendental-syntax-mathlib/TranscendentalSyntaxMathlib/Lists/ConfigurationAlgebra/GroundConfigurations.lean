@@ -14,20 +14,24 @@ has no variable, and `Alg_gr` is the span of the ground configurations.
   ground literals `λ⁺ = f⁺(t)` and `λ⁻ = f⁻(t)` (`GroundLocation.literal`). `Configuration.Ground`:
   the ground configurations, which are those of the multisets of ground expressions
   (`ground_iff_exists`).
-* **The algebra map.** The paper has no such map. `groundConfiguration m`: the configuration of a
-  multiset of ground expressions. It sends sums to products (`groundConfiguration_add`), since
-  ground expressions are apart, and it is injective (`groundConfiguration_injective`), since
-  renaming does nothing to them. `groundAlgHom k Symbol`: the algebra map from the polynomial
-  algebra on the ground expressions to `Alg` that sends each monomial to the configuration of its
-  multiset of indeterminates (`groundAlgHom_monomial`), so `X e` to `[e]` (`groundAlgHom_X`). It
-  is injective (`groundAlgHom_injective`).
+* **The identification of (1), which the paper leaves implicit: the algebra map that sends `X e`
+  to `[e]`.** `groundConfiguration m`: the configuration of a multiset of ground expressions. It
+  sends sums to products (`groundConfiguration_add`), since ground expressions are apart, and it
+  is injective (`groundConfiguration_injective`), since renaming does nothing to them.
+  `groundAlgHom k Symbol`: the algebra map from the polynomial algebra on the ground expressions
+  to `Alg` that sends each monomial to the configuration of its multiset of indeterminates
+  (`groundAlgHom_monomial`), so `X e` to `[e]` (`groundAlgHom_X`). It is injective
+  (`groundAlgHom_injective`), and its range is `Alg_gr` (below).
 * **(1).** `groundSubalgebra k Symbol`: the range of `groundAlgHom`. It is the span of the ground
   configurations (`toSubmodule_groundSubalgebra`), so that span is a subalgebra, and the
   polynomial algebra on the ground expressions is isomorphic to it (`groundAlgEquiv`), `X e` going
   to `[e]`. For ground expressions, `[e₁, …, eₙ] = [e₁] ⋯ [eₙ]` (`mk_eq_prod_of_ground`). The
   indeterminates: a ground expression is `λ⁺`, giving `φ_λ`, `λ⁻`, giving `φ̄_λ`, or a ground term
-  `t`, giving `[t]`, in exactly one way (`groundItemEquiv`). The paper applies Proposition 2.8
-  (ALG-009) to the connected configurations `[e]`; here the map is built directly.
+  `t`, giving `[t]`, in exactly one way (`groundItemEquiv`). So `Alg_gr` is the polynomial algebra
+  in the `φ_λ`, the `φ̄_λ` and the `[t]` (`groundPolynomialEquiv`, with
+  `groundPolynomialEquiv_X_pos`, `groundPolynomialEquiv_X_neg` and `groundPolynomialEquiv_X_term`).
+  The paper applies Proposition 2.8 (ALG-009) to the connected configurations `[e]`; here the map
+  is built directly.
 * **(2), `cp_A`.** `groundEval A`: the evaluation at `φ_λ = φ̄_λ = 0` for the locations `λ` on `A`
   (`groundEval_X_literal`), which sends the other indeterminates to themselves. On `Alg_gr`,
   `cp_A` is this evaluation: `cp_A ∘ groundAlgHom = groundAlgHom ∘ groundEval A`
@@ -59,17 +63,16 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `Configuration.ofMultiset_add_of_apart`, `Configuration.ofMultiset_eq_ofMultiset_iff`,
 `Configuration.one_def`, `Item.mem_vars_rename`, `Variant`, `Variant.symm`, `variantSetoid` and
 `VarOf` (`Configuration.lean`); `equations`, `IsPair`, `Item.arg`, `Item.arg_subst`, `Item.head`,
-`Item.vars_eq_arg_vars`, `mem_support_singleton`, `residual`, `residualFamily`, `Solvable`,
-`solves_equations_iff`, `support` and `unifierOf` (`Matching.lean`); and `contraction`,
-`contraction_ofFamily`, `locallyNilpotent_contraction`, `mem_solvablePairs`, `pairSum` and
-`solvablePairs` (`Operator.lean`). From `TranscendentalSyntaxMathlib/Algebra/`: `LocallyNilpotent`
-(`Exponential.lean`); `LocallyNilpotent.of_injective` (`ExponentialMaps.lean`); and `pderiv_prod_X`
-(`PolynomialDerivatives.lean`). The core declarations used are `FiniteUnification.Solves`, `Item`,
-`Item.casesOn`, `Item.literal`, `Item.literal.noConfusion`, `Item.rename`, `Item.subst`,
-`Item.subst_congr`, `Item.term`, `Item.vars`, `Literal`, `Literal.arg`, `Literal.casesOn`,
-`Literal.mk`, `Literal.mk.noConfusion`, `Literal.sign`, `Literal.subst`, `Literal.symbol`, `Sign`,
-`Sign.casesOn`, `Sign.neg`, `Sign.pos`, `Term`, `Term.subst`, `Term.subst_id`, `Term.var` and
-`Term.vars`.
+`Item.subst_eq_self`, `Item.vars_eq_arg_vars`, `mem_support_singleton`, `residual`,
+`residualFamily`, `Solvable`, `solves_equations_iff`, `support` and `unifierOf` (`Matching.lean`);
+and `contraction`, `contraction_ofFamily`, `locallyNilpotent_contraction`, `mem_solvablePairs`,
+`pairSum` and `solvablePairs` (`Operator.lean`). From `TranscendentalSyntaxMathlib/Algebra/`:
+`LocallyNilpotent` (`Exponential.lean`); `LocallyNilpotent.of_injective` (`ExponentialMaps.lean`);
+and `pderiv_prod_X` (`PolynomialDerivatives.lean`). The core declarations used are
+`FiniteUnification.Solves`, `Item`, `Item.casesOn`, `Item.literal`, `Item.literal.noConfusion`,
+`Item.rename`, `Item.subst`, `Item.term`, `Item.vars`, `Literal`, `Literal.casesOn`, `Literal.mk`,
+`Literal.mk.noConfusion`, `Literal.sign`, `Literal.symbol`, `Sign`, `Sign.casesOn`, `Sign.neg`,
+`Sign.pos`, `Term`, `Term.subst`, `Term.var` and `Term.vars`.
 -/
 
 namespace Contraction
@@ -85,10 +88,13 @@ variable {Symbol : Type u}
 /-- A ground item: an item with no variable. -/
 abbrev GroundItem (Symbol : Type u) := {e : Item Symbol // e.vars = []}
 
+/-- A ground term. -/
+abbrev GroundTerm (Symbol : Type u) := {t : Term Symbol // t.vars = []}
+
+/-- A substitution fixes a ground item (`Item.subst_eq_self`). -/
 theorem Item.subst_of_vars_eq_nil {e : Item Symbol} (h : e.vars = []) (θ : ℕ → Term Symbol) :
-    e.subst θ = e := by
-  rw [Item.subst_congr (ρ := θ) (σ := Term.var) (x := e) (by simp [h])]
-  cases e <;> simp [Item.subst, Literal.subst, Term.subst_id]
+    e.subst θ = e :=
+  Item.subst_eq_self (by simp [h])
 
 theorem Item.rename_of_vars_eq_nil {e : Item Symbol} (h : e.vars = []) (f : ℕ → ℕ) :
     e.rename f = e :=
@@ -127,12 +133,6 @@ def groundConfigurationHom : Multiplicative (Multiset (GroundItem Symbol)) →* 
   map_one' := groundConfiguration_zero
   map_mul' _ _ := groundConfiguration_add _ _
 
-theorem toMultiset_injective {α : Type*} :
-    Function.Injective (Finsupp.toMultiset (α := α)) := fun f g h => by
-  classical
-  ext a
-  rw [← Finsupp.count_toMultiset f a, ← Finsupp.count_toMultiset g a, h]
-
 section Algebra
 
 variable (k : Type*) [Field k] (Symbol : Type u)
@@ -155,10 +155,11 @@ theorem groundAlgHom_monomial (s : GroundItem Symbol →₀ ℕ) (c : k) :
   simp [AddMonoidAlgebra.toMultiplicativeAlgEquiv_single, groundConfigurationHom]
 
 theorem groundAlgHom_injective : Function.Injective (groundAlgHom k Symbol) := by
+  classical
   rw [groundAlgHom, AlgHom.coe_comp]
   refine Function.Injective.comp ?_ (AddMonoidAlgebra.toMultiplicativeAlgEquiv k k _).injective
-  exact MonoidAlgebra.mapDomain_injective
-    (groundConfiguration_injective.comp toMultiset_injective)
+  exact MonoidAlgebra.mapDomain_injective (groundConfiguration_injective.comp
+    (Finsupp.orderIsoMultiset (ι := GroundItem Symbol)).injective)
 
 end Algebra
 
@@ -169,7 +170,7 @@ section Locations
 variable {Symbol : Type u}
 
 /-- A ground location `λ = (f, t)`: a symbol and a ground term. -/
-abbrev GroundLocation (Symbol : Type u) := Symbol × {t : Term Symbol // t.vars = []}
+abbrev GroundLocation (Symbol : Type u) := Symbol × GroundTerm Symbol
 
 /-- The ground literal `f^s(t)` at a location `(f, t)`. -/
 def GroundLocation.literal (s : Sign) (l : GroundLocation Symbol) : GroundItem Symbol :=
@@ -236,7 +237,6 @@ theorem isPair_solvable_iff_of_ground {ι : Type*} {e : ι → GroundItem Symbol
       rw [h₁, h₂]
       rfl
 
-
 theorem GroundLocation.literal_eq_literal_iff {l l' : GroundLocation Symbol} {s s' : Sign} :
     l.literal s = l'.literal s' ↔ s = s' ∧ l = l' := by
   constructor
@@ -248,6 +248,7 @@ theorem GroundLocation.literal_eq_literal_iff {l l' : GroundLocation Symbol} {s 
     exact ⟨rfl, GroundLocation.literal_injective s h⟩
   · rintro ⟨rfl, rfl⟩
     rfl
+
 end Locations
 
 /-! ## Families of ground items and products of indeterminates -/
@@ -410,7 +411,7 @@ theorem laplacianOn_prod_X {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Set S
         ∏ i ∈ (Finset.univ.erase P.2).erase P.1, X (e i) := by
   classical
   set F : ι × ι → MvPolynomial (GroundItem Symbol) k :=
-    fun P => ∏ i ∈ (Finset.univ.erase P.2).erase P.1, X (e i) with hF
+    fun P => ∏ i ∈ (Finset.univ.erase P.2).erase P.1, X (e i)
   have hinner : ∀ l : GroundLocation Symbol,
       pderiv (l.literal .pos)
           (pderiv (l.literal .neg) (∏ i, X (e i) : MvPolynomial (GroundItem Symbol) k)) =
@@ -422,9 +423,7 @@ theorem laplacianOn_prod_X {ι : Type*} [Fintype ι] [DecidableEq ι] (A : Set S
     · have hq' : e q ≠ l.literal .pos := fun h =>
         GroundLocation.literal_ne_literal (by decide) l l (h.symm.trans hq)
       rw [ite_eq_left hq, pderiv_prod_X, Finset.sum_filter, Finset.sum_erase]
-      · exact Finset.sum_congr rfl fun p _ => by
-          simp only [F, hq, and_true]
-          split_ifs <;> rfl
+      · exact Finset.sum_congr rfl fun p _ => by simp only [F, hq, and_true]
       · rw [ite_eq_right hq']
     · rw [ite_eq_right hq]
       exact (Finset.sum_eq_zero fun p _ => by simp [hq]).symm
@@ -681,9 +680,6 @@ theorem mk_eq_prod_of_ground {L : List (Item Symbol)} (hL : ListGround L) :
     rw [List.mem_singleton.1 he', hL e List.mem_cons_self] at hx
     exact List.not_mem_nil hx
 
-/-- A ground term. -/
-abbrev GroundTerm (Symbol : Type u) := {t : Term Symbol // t.vars = []}
-
 /-- **Proposition 7.1(1)**, the indeterminates: a ground item is `λ⁺` (giving `φ_λ`), `λ⁻`
 (giving `φ̄_λ`) or a ground term `t` (giving `[t]`), in exactly one way. -/
 def groundItemEquiv :
@@ -707,7 +703,8 @@ open MvPolynomial
 
 variable (k : Type*) [Field k] (Symbol : Type u)
 
-/-- `Alg_gr`, the ground algebra: the image of the polynomial algebra on the ground items. -/
+/-- The range of `groundAlgHom`, a subalgebra of `Alg`. As a submodule it is `Alg_gr`, the span of
+the ground configurations (`toSubmodule_groundSubalgebra`). -/
 noncomputable def groundSubalgebra : Subalgebra k (ConfigurationAlgebra k Symbol) :=
   (groundAlgHom k Symbol).range
 
@@ -716,7 +713,46 @@ noncomputable def groundAlgEquiv :
     MvPolynomial (GroundItem Symbol) k ≃ₐ[k] groundSubalgebra k Symbol :=
   AlgEquiv.ofInjective (groundAlgHom k Symbol) groundAlgHom_injective
 
+/-- **Proposition 7.1(1)**, the indeterminates: `Alg_gr` is the polynomial algebra in the `φ_λ`,
+the `φ̄_λ` and the `[t]`, for the locations `λ` and the ground terms `t` (`groundItemEquiv`). -/
+noncomputable def groundPolynomialEquiv :
+    MvPolynomial (GroundLocation Symbol ⊕ GroundLocation Symbol ⊕ GroundTerm Symbol) k ≃ₐ[k]
+      groundSubalgebra k Symbol :=
+  (MvPolynomial.renameEquiv k (groundItemEquiv (Symbol := Symbol)).symm).trans
+    (groundAlgEquiv k Symbol)
+
 variable {k Symbol}
+
+theorem groundPolynomialEquiv_X
+    (y : GroundLocation Symbol ⊕ GroundLocation Symbol ⊕ GroundTerm Symbol) :
+    (groundPolynomialEquiv k Symbol (X y) : ConfigurationAlgebra k Symbol) =
+      groundAlgHom k Symbol (X (groundItemEquiv.symm y)) := by
+  rw [groundPolynomialEquiv, AlgEquiv.trans_apply, renameEquiv_apply, rename_X]
+  rfl
+
+/-- `φ_λ`, the configuration `[λ⁺]`. -/
+@[simp]
+theorem groundPolynomialEquiv_X_pos (l : GroundLocation Symbol) :
+    (groundPolynomialEquiv k Symbol (X (.inl l)) : ConfigurationAlgebra k Symbol) =
+      MonoidAlgebra.single (mk [(l.literal .pos).1]) 1 := by
+  rw [groundPolynomialEquiv_X, groundAlgHom_X]
+  rfl
+
+/-- `φ̄_λ`, the configuration `[λ⁻]`. -/
+@[simp]
+theorem groundPolynomialEquiv_X_neg (l : GroundLocation Symbol) :
+    (groundPolynomialEquiv k Symbol (X (.inr (.inl l))) : ConfigurationAlgebra k Symbol) =
+      MonoidAlgebra.single (mk [(l.literal .neg).1]) 1 := by
+  rw [groundPolynomialEquiv_X, groundAlgHom_X]
+  rfl
+
+/-- `[t]`, the configuration of the ground term `t`. -/
+@[simp]
+theorem groundPolynomialEquiv_X_term (t : GroundTerm Symbol) :
+    (groundPolynomialEquiv k Symbol (X (.inr (.inr t))) : ConfigurationAlgebra k Symbol) =
+      MonoidAlgebra.single (mk [.term t.1]) 1 := by
+  rw [groundPolynomialEquiv_X, groundAlgHom_X]
+  rfl
 
 /-- The product of the indeterminates of a multiset of ground items is its configuration. -/
 theorem groundAlgHom_multiset_prod_X (m : Multiset (GroundItem Symbol)) :
@@ -744,7 +780,8 @@ theorem mem_of_mem_vars_multiset_prod_X {m : Multiset (GroundItem Symbol)} {x : 
       exact h ▸ Multiset.mem_cons_self e m
     · exact Multiset.mem_cons_of_mem (ih h)
 
-/-- **Proposition 7.1(1)**: `Alg_gr` is the span of the ground configurations. -/
+/-- **Proposition 7.1(1)**, `Alg_gr` is a subalgebra: the range of `groundAlgHom` is, as a
+submodule, the span of the ground configurations, which is `Alg_gr`. -/
 theorem toSubmodule_groundSubalgebra :
     Subalgebra.toSubmodule (groundSubalgebra k Symbol) =
       Submodule.span k (Set.range fun C : {C : Configuration Symbol // C.Ground} =>
