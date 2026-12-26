@@ -659,9 +659,36 @@ commutes: the series of the execution is the execution of the series.
 % status: partly Lean: under completeness, for unlabelled programmes with
 % trivial groups and their own clauses as labels,
 % Contraction.Family.hide_programme, at main 5614c167, by the labelled
-% exponential formula in place of the count of components; by hand: labelled
-% programmes with groups and every requirement set, proof in the paper;
-% computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks
+% exponential formula in place of the count of components; for programmes over
+% R_k of a linear contraction system that satisfies (C1) to (C4) and (U), with
+% infinitely many positions over a characteristic-zero field, with finite
+% hom-sets and finite in each degree, and for every requirement set R, the
+% formula, with Int_{B,R}(X) the full subgroupoid
+% Contraction.LinearContractionSystem.GroupoidOver.Accepted of the connected
+% interactions on B complete for R cap T_B whose contraction is not 0, over R_k
+% by the residual functor
+% Contraction.LinearContractionSystem.GroupoidOver.residualFunctor, with the
+% weights and degrees of Definition def:interaction,
+% Contraction.LinearContractionSystem.GroupoidOver.interactionGroupoid, finite
+% in each degree, so that its series is the sum of the formula,
+% Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_interactionGroupoid,
+% Contraction.LinearContractionSystem.GroupoidOver.series_interactionGroupoid
+% and Contraction.LinearContractionSystem.Programme.series_interactions, and the
+% square, with X_B the programme
+% Contraction.LinearContractionSystem.Programme.execution of requirement Req(X),
+% Contraction.LinearContractionSystem.Programme.requirement_interactions, finite
+% in each degree,
+% Contraction.LinearContractionSystem.Programme.finiteInEachDegree_interactions,
+% Contraction.LinearContractionSystem.Programme.series_execution; in stellar
+% resolution, Contraction.labelledSystem_series_interactions and
+% Contraction.labelledSystem_series_execution, at main 7b1d4bce; by hand: a
+% programme as a groupoid over R_k of stellar resolution, with R_k read as Rcat
+% and Lambda(K) as Lambda (Paper I, Lemma Stellar resolution is a contraction
+% system); the interactions of Definition def:interaction in stellar resolution
+% read as those of Contraction.LinearContractionSystem.GroupoidOver.Accepted,
+% solvable as a contraction other than 0 and the residual under a principal
+% unifier as the configuration of the contraction, by Lemma The stellar reading
+% of Paper I; computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks
 
 \begin{proof}
 Stellar resolution is a contraction system that satisfies (C1)--(C4)
@@ -695,7 +722,20 @@ $w / \lvert G \rvert$.
 \end{corollary}
 % status: partly Lean: under completeness, for unlabelled programmes with
 % trivial groups, Contraction.Family.weightedExecution_eq_of_programme_eq,
-% at main 5614c167; by hand: the rest, from Theorem thm:correspondence
+% at main 5614c167; the first statement, for programmes over R_k of a linear
+% contraction system that satisfies (C1) to (C4) and (U), with infinitely many
+% positions over a characteristic-zero field, with finite hom-sets and finite
+% in each degree,
+% Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq,
+% and in stellar resolution,
+% Contraction.labelledSystem_series_execution_eq_of_series_eq, at main 7b1d4bce;
+% by hand: a programme as a groupoid over R_k of stellar resolution, with R_k
+% read as Rcat and Lambda(K) as Lambda (Paper I, Lemma Stellar resolution is a
+% contraction system); the interactions of Definition def:interaction in
+% stellar resolution read as those of
+% Contraction.LinearContractionSystem.GroupoidOver.Accepted, as for Theorem
+% thm:correspondence; and the three changes of the second statement, which keep
+% the series and the requirement
 
 \begin{proof}
 By Theorem~\ref{thm:correspondence}, $\mu(X_B) = \log
