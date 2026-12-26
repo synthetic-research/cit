@@ -49,8 +49,8 @@ Core declarations used: `Interaction.movePositions`, `Interaction.Iso.movePositi
 `Interaction.Isomorphic.reindex`, `Execution.mk_eq_mk_iff`. Package declarations used:
 `InstanceIso`, `InstanceIso.autCard`, `InstanceIso.toIso`, `InstanceIso.ofIso`,
 `isomorphic_iff_nonempty_instanceIso`, `interactionWeight`, `groupoidWeight`, and from
-`TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Colourings` the colourings `Colouring`, `colourInteraction`,
-`colour_reindex`, `colour_orbit_iff`, `exists_colour_of_reindex_iso`, and from
+`TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Colourings` the colourings `Colouring`,
+`colourInteraction`, `colour_reindex`, `colour_orbit_iff`, `exists_colour_of_reindex_iso`, and from
 `TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Merging` `tsum_range_colour`,
 `autCard_movePositions`.
 -/
