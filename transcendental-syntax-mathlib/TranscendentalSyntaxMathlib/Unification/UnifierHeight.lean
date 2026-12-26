@@ -31,11 +31,14 @@ finite system of equations, with a bound in pairs:
   `height_subst_symbol`, `absent_subst_symbol`): a term has height at most its number of pairs,
   which a renaming keeps; sending every variable to one symbol keeps the height and leaves no
   variable. The proof of "Route flows"(1) uses them to make a principal unifier ground.
+* **Nodes and pairs below a height** (`nodes_add_one_le_pow`, `length_pairNodes_lt_pow`): a term
+  of height `H` has at most `2^(H+1) - 1` nodes, the first half of the appendix Lemma "Room below
+  a height" of Theorem "Largest residuals", and fewer than `2^H` pairs.
 
 Uses, from the core: `Term` with `subst`, `subst_var`, `subst_pair`, `pair.inj`, `Absent`;
 `FiniteUnification.Equation`, `Solves`, `Principal`; `ResourceOverlay.nodes`;
 `ProtectedFork.height`. From Lean's library and Mathlib: `List.Nodup.subperm`,
-`List.Subperm.length_le`.
+`List.Subperm.length_le`, `Nat.pow_le_pow_right`, `Nat.pow_succ`.
 -/
 
 namespace Contraction
@@ -354,6 +357,31 @@ theorem absent_subst_symbol (c : Symbol) (y : Nat) :
   | .pair a b => by
     rw [Term.subst_pair]
     exact ⟨absent_subst_symbol c y a, absent_subst_symbol c y b⟩
+
+/-- The first half of the appendix Lemma "Room below a height": a term of height at most `H` has
+at most `2^(H+1) - 1` nodes. -/
+theorem nodes_add_one_le_pow (t : Term Symbol) : nodes t + 1 ≤ 2 ^ (height t + 1) := by
+  induction t with
+  | var _ => simp [nodes, height]
+  | symbol _ => simp [nodes, height]
+  | pair a b iha ihb =>
+    have hmax : height (Term.pair a b) + 1 = (max (height a) (height b) + 1) + 1 := by
+      simp only [height]
+      omega
+    rw [hmax, Nat.pow_succ]
+    have ha := Nat.pow_le_pow_right (show 0 < 2 by omega)
+      (show height a + 1 ≤ max (height a) (height b) + 1 by omega)
+    have hb := Nat.pow_le_pow_right (show 0 < 2 by omega)
+      (show height b + 1 ≤ max (height a) (height b) + 1 by omega)
+    simp only [nodes]
+    omega
+
+/-- A term of height `H` has fewer than `2^H` pairs. -/
+theorem length_pairNodes_lt_pow (t : Term Symbol) :
+    (pairNodes t).length + 1 ≤ 2 ^ height t := by
+  have h₁ := nodes_add_one_le_pow t
+  rw [nodes_eq_pairs, Nat.pow_succ] at h₁
+  omega
 
 end Unifiers
 end Contraction

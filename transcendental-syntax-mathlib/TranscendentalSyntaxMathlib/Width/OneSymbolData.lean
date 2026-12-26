@@ -13,9 +13,9 @@ Section 7.9) take the programme alone.
 * **The positions** (`signedOnB`, `firstPosition`, `negAtOf`, `posAtOf`): the first position of
   the clause `P i` with a negative literal whose symbol is in `R`, and the first with a positive
   one; `0` when there is none.
-* **The flows and the symbol** (`argAt`, `flowOf`, `symbolAt`, `symbolOf`): the arguments of the
-  literals at these positions, and the symbol of the negative literal of the first index of a
-  list with a position on `R`.
+* **The flows and the symbol** (`flowOf`, `symbolAt`, `symbolOf`): the arguments of the
+  literals at these positions (`argAt`, `Width/RouteFlows.lean`), and the symbol of the negative
+  literal of the first index of a list with a position on `R`.
 * **They are one-symbol data** (`OneSymbol.firstPosition_neg`, `OneSymbol.negAtOf_eq`,
   `OneSymbol.flowOf_eq`, `OneSymbol.symbolOf_eq`, `OneSymbol.ofClauses`, `OneSymbol.ofSymbolOf`):
   when a programme is a one-symbol programme on `R` with some data, the data read off its clauses
@@ -33,7 +33,7 @@ Section 7.9) take the programme alone.
 Uses, from the core: `Literal`, `Sign`, `Item.literal?`. From Lean's library: `List.find?`,
 `List.find?_some`, `List.find?_eq_none`, `List.findSome?`, `List.exists_of_findSome?_eq_some`,
 `List.findSome?_eq_none_iff`, `Option.any`. From this package: `Width/RouteFlows.lean`
-(`OneSymbol`, `literalAt`, `lt_length_of_literalAt`, `PositionOn`, `HasPosition`,
+(`OneSymbol`, `literalAt`, `argAt`, `lt_length_of_literalAt`, `PositionOn`, `HasPosition`,
 `OneSymbol.satisfiesH_iff_routes`),
 `Width/GroundRoutes.lean` (`OneSymbol.satisfiesHeight_iff_valuePairs`),
 `Width/HeightDecision.lean` (`heightCheck`, `OneSymbol.heightCheck_iff`),
@@ -104,11 +104,6 @@ def negAtOf (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R] (
 positive literal on `R`, or `0` when there is none. -/
 def posAtOf (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R] (i : ι) : Nat :=
   (firstPosition P R .pos i).getD 0
-
-/-- The argument of the literal at the position `k` of the clause `P i`, or the variable `0` when
-the position holds no literal. -/
-def argAt (P : ι → Clause Symbol) (i : ι) (k : Nat) : Term Symbol :=
-  ((literalAt P i k).map Literal.arg).getD (.var 0)
 
 /-- The flow of the index `i`, read off its clause: the arguments of the literals at `negAtOf` and
 at `posAtOf`. -/

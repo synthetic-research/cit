@@ -24,7 +24,8 @@ main 556a49f3, Section 7.7, with the proof of Appendix A.6 ("Cycle rank one", pr
   a ground unifier, when it is solvable. The cycles are finitely many: the lists that stand for
   them are among the permutations of the sublists of the steps (`cycleList`, `mem_cycleList`).
   Each solvable matching has a ground unifier within some height
-  (`exists_hasGroundUnifier_of_solvable`), so these matchings have ground unifiers within `D_P`
+  (`exists_hasGroundUnifier_of_solvable`, `Width/Cells.lean`), so these matchings have ground
+  unifiers within `D_P`
   (`cycleHeight_spec`); `D_P` is the largest of their least heights, or `0` if none is solvable
   (`cycleHeight_le`, `exists_cycleHeight_eq`).
   The matchings of the rotations of a list are isomorphic (`isomorphic_walkMatching_rotate`), so
@@ -37,8 +38,7 @@ main 556a49f3, Section 7.7, with the proof of Appendix A.6 ("Cycle rank one", pr
 The decisions of membership in row 10 and of (H) on it, with `D_P` and `d_10(P)` computed from the
 clauses, are in `Width/StepCycleDecision.lean`.
 
-Uses, from the core: `Interaction.Solvable`, `occurrences`, `mem_occurrences_iff`,
-`literal_eq_some`; `compose`, `Solves.compose`. From Mathlib: `Cycle` with `Cycle.Chain`,
+Uses, from the core: `Interaction.Solvable`. From Mathlib: `Cycle` with `Cycle.Chain`,
 `Cycle.Nodup`, `Cycle.coe_eq_coe`, `Cycle.chain_coe_cons`; `List.next` with
 `List.isRotated_next_eq`, `List.next_cons_cons_eq`, `List.next_singleton`;
 `Relation.ReflTransGen.head_induction_on`; `Classical.epsilon`; `Function.minimalPeriod` with
@@ -48,9 +48,9 @@ Uses, from the core: `Interaction.Solvable`, `occurrences`, `mem_occurrences_iff
 this package: `Width/WalkMatchings.lean` (`Step`, `IsStep`, `StepEdge`, `IsClosedWalk`,
 `walkMatching`, `cycle_chain_iff`, `getElem?_flatten_replicate`, `length_flatten_replicate`,
 `isMatching_walkMatching`, `satisfiesHeight_of_closedWalks`), `Width/CycleRankOne.lean`
-(`positionsOnR`, `mem_positionsOnR`, `cycleRankBound`), `Width/Cells.lean` (`HasGroundUnifier`),
-`Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`, `le_foldr_max`) and
-`Unification/UnifierHeight.lean` (`absent_subst_symbol`).
+(`positionsOnR`, `mem_positionsOnR`, `cycleRankBound`), `Width/Cells.lean` (`HasGroundUnifier`,
+`HasGroundUnifier.mono`, `exists_hasGroundUnifier_of_solvable`) and `Width/Matchings.lean`
+(`SatisfiesH`, `SatisfiesHeight`).
 -/
 
 namespace Contraction
@@ -266,25 +266,6 @@ end Cycles
 section Heights
 
 variable {P : ι → Clause Symbol} {R : Symbol → Prop}
-
-/-- A ground unifier within a height is one within every larger height. -/
-theorem HasGroundUnifier.mono {Γ : TranscendentalSyntax.Interaction ι} {d d' : Nat}
-    (h : HasGroundUnifier P R Γ d) (hd : d ≤ d') : HasGroundUnifier P R Γ d' :=
-  let ⟨σ, hσ, hg, hh⟩ := h
-  ⟨σ, hσ, hg, fun o a ho hR => Nat.le_trans (hh o a ho hR) hd⟩
-
-/-- **A solvable matching has a ground unifier within some height**: send every variable of the
-values of a unifier to the symbol `z`, and take the largest height of an argument on `R`. -/
-theorem exists_hasGroundUnifier_of_solvable (z : Symbol) {Γ : TranscendentalSyntax.Interaction ι}
-    (hs : Γ.Solvable P) : ∃ d, HasGroundUnifier P R Γ d := by
-  obtain ⟨θ, hθ⟩ := hs
-  let σ : Nat → Term Symbol := compose θ fun _ => .symbol z
-  let hts : List Nat := (Γ.occurrences P).map fun o =>
-    ((Γ.literal P o).map fun a => height ((a.arg.rename (slot o.inst)).subst σ)).getD 0
-  refine ⟨hts.foldr max 0, σ, hθ.compose _, fun x y => Unifiers.absent_subst_symbol z y (θ x), ?_⟩
-  intro o a ha _
-  refine le_foldr_max (List.mem_map.mpr ⟨o, ?_, by simp [ha]⟩)
-  exact Interaction.mem_occurrences_iff.mpr ⟨_, Interaction.literal_eq_some.mp ha⟩
 
 variable (P R) in
 /-- The steps of `P` on `R`, listed: for each index, the pairs of its positions on `R`. -/
