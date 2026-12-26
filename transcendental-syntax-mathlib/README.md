@@ -565,10 +565,10 @@ The modules in `TranscendentalSyntaxMathlib/ContractionSystems/` formalise Paper
 `MapsAndEquivalences.lean`, `TwoStages.lean`, `Multiplicities.lean`, `Coherence.lean`,
 `CoherenceLaws.lean` and `PseudoAction.lean`, which formalise Section 4 of Paper I (*Structure*) at main
 0e8f3800, its contraction systems and the staging of executions, and `ExecutionPolynomial.lean`,
-which formalises the polynomial of execution of its Section 5 for these systems, and cite it in the
-same way. They state the theory of
-multiplicities of its Section 5 for operators and for the linear contraction systems of its
-Definition 3.1, not only for stellar resolution. That the list model is one of these systems,
+which formalises the polynomial of execution of Paper I's Section 5 for these systems; all of
+them cite Paper I in the same way. The modules on Paper II state the theory of
+multiplicities of Paper II's Section 5 for operators and for the linear contraction systems of
+Paper II's Definition 3.1, not only for stellar resolution. That the list model is one of these systems,
 Proposition 3.11(2) at bf83d994, is proved in `Lists/ConfigurationAlgebra/` by
 `PlacedConfiguration`, `PlacedContraction` and `ListContractionSystem`, and `ForgetPositions`
 identifies its algebra and operators with those of the list model. At 0e8f3800, Theorem 5.7,

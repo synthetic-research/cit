@@ -46,6 +46,15 @@ for the groupoids of Definition 5.2 whose hom-sets are not all finite; the stell
 theorem and of the corollary, through Lemma 4.12 (The stellar reading), with
 `X_A = Int_{(A, Req(X))}(X)` and `X^cp_A = Int_{(A, R_cp)}(X)` for a programme `X`; and `P^cp_A`
 of Definition 5.10(6).
+
+The package declarations used are those of `Algebra/GroupoidPolynomials.lean`,
+`Algebra/PolynomialExtensions.lean`, `Algebra/GroupoidsOver.lean`, `Algebra/IndexedFamilies.lean`,
+`Algebra/FamilyComponents.lean` and `Algebra/Selections.lean`; those of
+`ContractionSystems/PartialSystems.lean`, `ContractionSystems/MarkedMatchings.lean`,
+`ContractionSystems/Families.lean` and `ContractionSystems/ProductsOfFamilies.lean`;
+`Execution.ext` and `MapOver.ext_pos` (`ContractionSystems/MapsAndEquivalences.lean`); and
+`configurationsOver`, `multiplicitySelection`, `multiplicitySelection_indicator` and
+`symbolSelection` (`ContractionSystems/Multiplicities.lean`). No core declaration is used.
 -/
 
 open CategoryTheory
@@ -117,12 +126,6 @@ namespace ContractionSystem
 
 variable {Sym : Type w} {Ty : Type w'} {Conf : Type u → Type v}
   {K : ContractionSystem Sym Ty Conf}
-
-/-- Moving a pair along `e` and back gives it again. -/
-theorem sym2_map_symm_map {α β : Type*} (e : α ≃ β) (s : Sym2 α) :
-    Sym2.map e.symm (Sym2.map e s) = s :=
-  (Sym2.map_map s).trans
-    ((congrArg (fun φ => Sym2.map φ s) e.symm_comp_self).trans (congrFun Sym2.map_id s))
 
 /-! ## Moving the pairs of a marked object along a morphism of `R_k` -/
 
@@ -206,8 +209,8 @@ def Marked.homOfTransport {z z' : K.Marked σ Y} {y₁ y₁' : Y'.Obj}
   map_N := (Finset.map_injective (sym2Equiv f'.toEquiv).toEmbedding)
     ((map_sym2Equiv_comm _ _ _ _ hsq z.N).symm.trans k.map_N)
   map_c t := (congrArg z'.c ((congrArg (Sym2.map f'.toEquiv.symm)
-      (sym2_map_comm _ _ _ _ hsq t)).trans (sym2_map_symm_map _ _)).symm).trans
-    ((k.map_c (Sym2.map f.toEquiv t)).trans (congrArg z.c (sym2_map_symm_map _ t)))
+      (sym2_map_comm _ _ _ _ hsq t)).trans ((sym2Equiv _).left_inv _)).symm).trans
+    ((k.map_c (Sym2.map f.toEquiv t)).trans (congrArg z.c ((sym2Equiv _).left_inv t)))
 
 end Transport
 
@@ -348,7 +351,7 @@ theorem polyExtToInt_pos (e : (polyExt h2 σ X).Obj) (r : Unmatched e.shape.toMa
 /-- `ω_*Γ` gives each moved pair the mark of the pair it is moved from. -/
 theorem polyExtToIntObj_c (e : (polyExt h2 σ X).Obj) (t : Sym2 (Family.Pos e.shape.toMarked.y)) :
     (polyExtToIntObj h2 σ e).toMarked.c (Sym2.map (framePos e) t) = e.shape.toMarked.c t :=
-  congrArg e.shape.toMarked.c (sym2_map_symm_map _ t)
+  congrArg e.shape.toMarked.c ((sym2Equiv _).left_inv t)
 
 /-- **`Φ_X` keeps weights and degrees** (Paper I, Theorem 5.11). -/
 theorem polyExtToInt_keeps : (polyExtToInt h2 σ X).Keeps :=

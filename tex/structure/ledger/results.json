@@ -4807,92 +4807,92 @@
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "partly Lean",
-   "status": "partly Lean: Contraction.ContractionSystem.polyExtToInt, with Contraction.ContractionSystem.polyExtToIntObj, Contraction.ContractionSystem.polyExtToIntHom, Contraction.ContractionSystem.polyExtToIntObj_c and Contraction.ContractionSystem.polyExtToInt_pos; Contraction.ContractionSystem.polyExtToIntFullyFaithful, Contraction.ContractionSystem.polyExtToInt_surjective, Contraction.ContractionSystem.polyExtToInt_isEquivalence and Contraction.ContractionSystem.polyExtToInt_keeps; Contraction.ContractionSystem.polyExtToInt_naturality; Contraction.ContractionSystem.eta_comp_polyExtToInt, Contraction.ContractionSystem.etaOver and Contraction.ContractionSystem.etaOver_comp_polyExtToInt; for the polynomial of execution of Definition def:polynomial-execution, Contraction.ContractionSystem.executionPolynomial, with Contraction.ContractionSystem.shapeLeaves, Contraction.ContractionSystem.shapeInput and its extension Contraction.ContractionSystem.polyExt, at main 92ea1ca5; by hand: the stellar form, through Lemma staging:lem:stellar-reading, and the groupoids over R_c of Definition def:over whose hom-sets are not all finite, proof in the paper. There the theorem is read in the form of the contraction systems, as Theorem thm:multiplicities is: for every contraction system with (C2), with R_k in place of R_c, every selection σ in place of (m, R), the selection (m, R) being Contraction.ContractionSystem.multiplicitySelection, pairs and marks in place of links and stage marks, and every groupoid X over R_k as Section staging:sec:systems defines them, with finite hom-sets, weights and degrees; the leaves are the category of elements of the functor that gives a shape its instances and an isomorphism (φ, g) its bijection φ, as Lemma lem:extension reads polynomials, and the lifts (φ, g)_v are its morphisms; the frames move the pairs of a shape with their marks, Contraction.ContractionSystem.Marked.transport; the naturality is an equality of maps over R_k; Φ ∘ η = Id is an equality of functors, and also of maps over R_k, η with the identity natural isomorphism; and an equivalence of groupoids is a functor that is full, faithful and essentially surjective",
+   "status": "partly Lean: Contraction.ContractionSystem.polyExtToInt, with Contraction.ContractionSystem.polyExtToIntObj, Contraction.ContractionSystem.polyExtToIntHom, Contraction.ContractionSystem.polyExtToIntObj_c and Contraction.ContractionSystem.polyExtToInt_pos; Contraction.ContractionSystem.polyExtToIntFullyFaithful, Contraction.ContractionSystem.polyExtToInt_surjective, Contraction.ContractionSystem.polyExtToInt_isEquivalence and Contraction.ContractionSystem.polyExtToInt_keeps; Contraction.ContractionSystem.polyExtToInt_naturality; Contraction.ContractionSystem.eta_comp_polyExtToInt, Contraction.ContractionSystem.etaOver and Contraction.ContractionSystem.etaOver_comp_polyExtToInt; for the polynomial of execution of Definition def:polynomial-execution, Contraction.ContractionSystem.executionPolynomial, with Contraction.ContractionSystem.shapeLeaves, Contraction.ContractionSystem.shapeInput and its extension Contraction.ContractionSystem.polyExt, at main 92ea1ca5; by hand: the stellar form, through Lemma staging:lem:stellar-reading, and the groupoids over R_c of Definition def:over whose hom-sets are not all finite, proof in the paper. There the theorem is read in the form of the contraction systems, as Theorem thm:multiplicities is: for every contraction system with (C2), with R_k in place of R_c, every selection σ in place of (m, R), the selection (m, R) being Contraction.ContractionSystem.multiplicitySelection, (m, R) and (A, R) giving no marks to the pairs of types that are not complementary, pairs and marks in place of links and stage marks, and every groupoid X over R_k as Section staging:sec:systems defines them, with finite hom-sets, weights and degrees; the leaves are the category of elements of the functor that gives a shape its instances and an isomorphism (φ, g) its bijection φ, as Lemma lem:extension reads polynomials, and the lifts (φ, g)_v are its morphisms; the frames move the pairs of a shape with their marks, Contraction.ContractionSystem.Marked.transport; the naturality is an equality of maps over R_k; Φ ∘ η = Id is an equality of functors, and also of maps over R_k, η with the identity natural isomorphism; and an equivalence of groupoids is a functor that is full, faithful and essentially surjective",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 327
+     "line": 330
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntObj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 285
+     "line": 288
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 309
+     "line": 312
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntObj_c",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 349
+     "line": 352
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 344
+     "line": 347
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntFullyFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 402
+     "line": 405
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 453
+     "line": 456
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 457
+     "line": 460
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 354
+     "line": 357
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 488
+     "line": 491
     },
     {
      "name": "Contraction.ContractionSystem.eta_comp_polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 511
+     "line": 514
     },
     {
      "name": "Contraction.ContractionSystem.etaOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 522
+     "line": 525
     },
     {
      "name": "Contraction.ContractionSystem.etaOver_comp_polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 529
+     "line": 532
     },
     {
      "name": "Contraction.ContractionSystem.executionPolynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 239
+     "line": 242
     },
     {
      "name": "Contraction.ContractionSystem.shapeLeaves",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 222
+     "line": 225
     },
     {
      "name": "Contraction.ContractionSystem.shapeInput",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 230
+     "line": 233
     },
     {
      "name": "Contraction.ContractionSystem.polyExt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 250
+     "line": 253
     },
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection",
@@ -4902,7 +4902,7 @@
     {
      "name": "Contraction.ContractionSystem.Marked.transport",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 136
+     "line": 139
     }
    ],
    "proofs": [
@@ -4938,22 +4938,22 @@
    "title": "Executions as values",
    "label": "cor:executions",
    "file": "sections/s5-polynomial.tex",
-   "line": 617,
-   "end_line": 627,
+   "line": 618,
+   "end_line": 628,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "partly Lean",
-   "status": "partly Lean: for every requirement R and set of symbols A, Φ_X : P_{(A, R)}(X) → Int_{(A, R)}(X) is an equivalence over R_k that keeps weights and degrees, Contraction.ContractionSystem.polyExtToInt_symbolSelection, with P_{(1_A, R)} = P_{(A, R)} of Definition def:polynomial-execution(4), Contraction.ContractionSystem.executionPolynomial_indicator, at main 92ea1ca5; by hand: the stellar form, through Lemma staging:lem:stellar-reading, with X_A = Int_{(A, Req(X))}(X) and X^cp_A = Int_{(A, R_cp)}(X) for a programme X, and P^cp_A of Definition def:polynomial-execution(6), proof in the paper. There the corollary is read in the form of the contraction systems, as Theorem thm:representation is: for every contraction system with (C2), with R_k in place of R_c, (A, R) being Contraction.ContractionSystem.symbolSelection, pairs and marks in place of links and stage marks, and every groupoid X over R_k as Section staging:sec:systems defines them, with finite hom-sets, weights and degrees, as a programme has; and ≃ is Φ_X, a map over R_k whose functor is full, faithful and essentially surjective",
+   "status": "partly Lean: for every requirement R and set of symbols A, Φ_X : P_{(A, R)}(X) → Int_{(A, R)}(X) is an equivalence over R_k that keeps weights and degrees, Contraction.ContractionSystem.polyExtToInt_symbolSelection, with P_{(1_A, R)} = P_{(A, R)} of Definition def:polynomial-execution(4), Contraction.ContractionSystem.executionPolynomial_indicator, at main 92ea1ca5; by hand: the stellar form, through Lemma staging:lem:stellar-reading, with X_A = Int_{(A, Req(X))}(X) and X^cp_A = Int_{(A, R_cp)}(X) for a programme X, and P^cp_A of Definition def:polynomial-execution(6), proof in the paper. There the corollary is read in the form of the contraction systems, as Theorem thm:representation is: for every contraction system with (C2), with R_k in place of R_c, (A, R) being Contraction.ContractionSystem.symbolSelection, (m, R) and (A, R) giving no marks to the pairs of types that are not complementary, pairs and marks in place of links and stage marks, and every groupoid X over R_k as Section staging:sec:systems defines them, with finite hom-sets, weights and degrees, as a programme has; and ≃ is Φ_X, a map over R_k whose functor is full, faithful and essentially surjective",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_symbolSelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 465
+     "line": 468
     },
     {
      "name": "Contraction.ContractionSystem.executionPolynomial_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 338
+     "line": 341
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection",
@@ -4964,8 +4964,8 @@
    "proofs": [
     {
      "file": "sections/s5-polynomial.tex",
-     "line": 647,
-     "end_line": 653
+     "line": 649,
+     "end_line": 655
     }
    ],
    "cites": [
@@ -4990,8 +4990,8 @@
    "title": "Sums for a fixed requirement",
    "label": "prop:sums",
    "file": "sections/s5-polynomial.tex",
-   "line": 657,
-   "end_line": 667,
+   "line": 659,
+   "end_line": 669,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "by hand",
@@ -5000,8 +5000,8 @@
    "proofs": [
     {
      "file": "sections/s5-polynomial.tex",
-     "line": 670,
-     "end_line": 677
+     "line": 672,
+     "end_line": 679
     }
    ],
    "cites": [
@@ -5024,8 +5024,8 @@
    "title": "The expansion morphism",
    "label": "def:expansion-morphism",
    "file": "sections/s5-polynomial.tex",
-   "line": 713,
-   "end_line": 735,
+   "line": 715,
+   "end_line": 737,
    "section": "5.3",
    "section_title": "Staging is substitution of polynomials",
    "status_class": "none",
@@ -5050,8 +5050,8 @@
    "title": "Staging is substitution of polynomials",
    "label": "thm:substitution",
    "file": "sections/s5-polynomial.tex",
-   "line": 749,
-   "end_line": 769,
+   "line": 751,
+   "end_line": 771,
    "section": "5.3",
    "section_title": "Staging is substitution of polynomials",
    "status_class": "by hand",
@@ -5060,8 +5060,8 @@
    "proofs": [
     {
      "file": "sections/s5-polynomial.tex",
-     "line": 772,
-     "end_line": 794
+     "line": 774,
+     "end_line": 796
     },
     {
      "file": "sections/app-proofs-polynomial.tex",
@@ -5094,8 +5094,8 @@
    "title": "Fibred cardinality",
    "label": "lem:fibred-cardinality",
    "file": "sections/s5-polynomial.tex",
-   "line": 864,
-   "end_line": 884,
+   "line": 866,
+   "end_line": 886,
    "section": "5.4",
    "section_title": "Fibred cardinality",
    "status_class": "by hand",
