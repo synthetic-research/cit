@@ -7144,7 +7144,7 @@
    "section": "7.1",
    "section_title": "Ground configurations: Wick's theorem",
    "status_class": "Lean",
-   "status": "Lean: on the unlabelled algebra, through the algebra map from the polynomial algebra on the ground expressions to Alg that sends X e to [e], Contraction.groundAlgHom and Contraction.groundAlgHom_X, which is injective, Contraction.groundAlgHom_injective, and which the paper does not have: in (2), cp_A and D_A are compared through it with the evaluation and the Laplacian on the polynomials; (1) Alg_gr is its range, a subalgebra, Contraction.groundSubalgebra and Contraction.toSubmodule_groundSubalgebra, isomorphic to the polynomial algebra on the [e], Contraction.groundAlgEquiv, with [e_1, ..., e_n] = [e_1] ... [e_n], Contraction.mk_eq_prod_of_ground, and with the indeterminates phi_lambda, bar phi_lambda and [t], Contraction.groundItemEquiv, the map being built directly where the paper applies Proposition prop:polynomial; (2) cp_A and D_A map Alg_gr into itself, Contraction.closure_mem_groundSubalgebra and Contraction.contraction_mem_groundSubalgebra; cp_A is the evaluation, Contraction.groundEval and Contraction.closure_groundAlgHom, checked on each indeterminate as in the paper, Contraction.free_mk_singleton; D_A is the Laplacian, a locally finite sum, Contraction.groundLaplacian, Contraction.groundLaplacian_eq_laplacianOn and Contraction.contraction_groundAlgHom, with the paper's solvable pairs and residuals, Contraction.isPair_solvable_iff_of_ground and Contraction.residual_ground_pair, but not its count of the a_lambda bar a_lambda solvable pairs at each location: each solvable pair of a product of indeterminates is matched with one term of the product rule, Contraction.pderiv_prod_X, Contraction.laplacianOn_prod_X and Contraction.contraction_groundAlgHom_prod, at main cc9e3be7",
+   "status": "Lean: on the unlabelled algebra, through the identification of (1), which the paper leaves implicit: the algebra map from the polynomial algebra on the ground expressions to Alg that sends X e to [e], Contraction.groundAlgHom and Contraction.groundAlgHom_X, which is injective, Contraction.groundAlgHom_injective; in (2), cp_A and D_A are compared through it with the evaluation and the Laplacian on the polynomials; (1) Alg_gr is its range, a subalgebra, Contraction.groundSubalgebra and Contraction.toSubmodule_groundSubalgebra, isomorphic to the polynomial algebra on the [e], Contraction.groundAlgEquiv, with [e_1, ..., e_n] = [e_1] ... [e_n], Contraction.mk_eq_prod_of_ground, and with the indeterminates phi_lambda, bar phi_lambda and [t], Contraction.groundItemEquiv and Contraction.groundPolynomialEquiv, the map being built directly where the paper applies Proposition prop:polynomial; (2) cp_A and D_A map Alg_gr into itself, Contraction.closure_mem_groundSubalgebra and Contraction.contraction_mem_groundSubalgebra; cp_A is the evaluation, Contraction.groundEval and Contraction.closure_groundAlgHom, checked on each indeterminate as in the paper, Contraction.free_mk_singleton; D_A is the Laplacian, a locally finite sum, Contraction.groundLaplacian, Contraction.groundLaplacian_eq_laplacianOn and Contraction.contraction_groundAlgHom, with the paper's solvable pairs and residuals, Contraction.isPair_solvable_iff_of_ground and Contraction.residual_ground_pair, but not its count of the a_lambda bar a_lambda solvable pairs at each location: each solvable pair of a product of indeterminates is matched with one term of the product rule, Contraction.pderiv_prod_X, Contraction.laplacianOn_prod_X and Contraction.contraction_groundAlgHom_prod, at main debf36a7",
    "lean": [
     {
      "name": "Contraction.groundAlgHom",
@@ -7154,7 +7154,7 @@
     {
      "name": "Contraction.groundAlgHom_X",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 276
+     "line": 277
     },
     {
      "name": "Contraction.groundAlgHom_injective",
@@ -7164,99 +7164,104 @@
     {
      "name": "Contraction.groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 711
+     "line": 708
     },
     {
      "name": "Contraction.toSubmodule_groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 748
+     "line": 785
     },
     {
      "name": "Contraction.groundAlgEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 715
+     "line": 712
     },
     {
      "name": "Contraction.mk_eq_prod_of_ground",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 673
+     "line": 672
     },
     {
      "name": "Contraction.groundItemEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 689
+     "line": 685
+    },
+    {
+     "name": "Contraction.groundPolynomialEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
+     "line": 718
     },
     {
      "name": "Contraction.closure_mem_groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 767
+     "line": 804
     },
     {
      "name": "Contraction.contraction_mem_groundSubalgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 773
+     "line": 810
     },
     {
      "name": "Contraction.groundEval",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 325
+     "line": 326
     },
     {
      "name": "Contraction.closure_groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 336
+     "line": 337
     },
     {
      "name": "Contraction.free_mk_singleton",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 329
+     "line": 330
     },
     {
      "name": "Contraction.groundLaplacian",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 551
+     "line": 550
     },
     {
      "name": "Contraction.groundLaplacian_eq_laplacianOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 581
+     "line": 580
     },
     {
      "name": "Contraction.contraction_groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 588
+     "line": 587
     },
     {
      "name": "Contraction.isPair_solvable_iff_of_ground",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 212
+     "line": 213
     },
     {
      "name": "Contraction.residual_ground_pair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 468
+     "line": 467
     },
     {
      "name": "Contraction.pderiv_prod_X",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialDerivatives.lean",
-     "line": 39
+     "line": 40
     },
     {
      "name": "Contraction.laplacianOn_prod_X",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 405
+     "line": 406
     },
     {
      "name": "Contraction.contraction_groundAlgHom_prod",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
-     "line": 489
+     "line": 488
     }
    ],
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 144,
-     "end_line": 160
+     "line": 145,
+     "end_line": 161
     }
    ],
    "cites": [
@@ -7283,12 +7288,12 @@
    "title": "Wick",
    "label": "thm:goi-wick",
    "file": "sections/s7-classical.tex",
-   "line": 162,
-   "end_line": 189,
+   "line": 163,
+   "end_line": 190,
    "section": "7.1",
    "section_title": "Ground configurations: Wick's theorem",
    "status_class": "partly Lean",
-   "status": "partly Lean: on the unlabelled algebra, through the algebra map Contraction.groundAlgHom of Proposition prop:goi-ground; the first display, on Alg_gr, Contraction.expectationMap_groundAlgHom, and on Alg_gr[[z]] coefficientwise, Contraction.expectation_map_groundAlgHom, with E_A = cp_A e^{D_A} the expectation under completeness of Definition def:execution, by that definition and Proposition prop:goi-ground(2), as in the paper, the map carrying the exponential of the Laplacian to e^{D_A}, Contraction.locExp_intertwine; the second display, over a characteristic-zero field, Contraction.expectationMap_ground_moment, computed from the first display location by location, Contraction.locExp_groundLaplacian_eq, Contraction.locExp_laplacianOn_mul_prod and Contraction.groundEval_locExp_pairLaplacian, and not by the paper's count of the matchings that Proposition prop:expectation sums over, at main cc9e3be7; by hand, as classical analysis: the third display, the Gaussian integral over C^U for k a subfield of C, proof in the paper by linearity, Fubini's theorem and the moments of a standard complex Gaussian variable computed before Proposition prop:goi-ground; it is Wick's theorem as the paper cites it, Wick 1950, and in the form of Bauerschmidt, Brydges and Slade 2019, Proposition 2.1.6",
+   "status": "partly Lean: on the unlabelled algebra, through the identification of Proposition prop:goi-ground(1), Contraction.groundAlgHom; the first display, on Alg_gr, Contraction.expectationMap_groundAlgHom, and on Alg_gr[[z]] coefficientwise, Contraction.expectation_powerSeriesMap_groundAlgHom, with E_A = cp_A e^{D_A} the expectation under completeness of Definition def:execution, by that definition and Proposition prop:goi-ground(2), as in the paper, the Laplacian being locally nilpotent, Contraction.locallyNilpotent_groundLaplacian, and the map carrying its exponential to e^{D_A}, Contraction.locExp_intertwine; the second display, over a characteristic-zero field, Contraction.expectationMap_ground_moment, computed from the first display location by location, Contraction.locExp_groundLaplacian_eq, Contraction.locExp_laplacianOn_mul_prod and Contraction.groundEval_locExp_pairLaplacian, and not by the paper's count of the matchings that Proposition prop:expectation sums over, at main debf36a7; by hand, as classical analysis: the third display, the Gaussian integral over C^U for k a subfield of C, proof in the paper by linearity, Fubini's theorem and the moments of a standard complex Gaussian variable computed before Proposition prop:goi-ground; it is Wick's theorem as the paper cites it, Wick 1950, and in the form of Bauerschmidt, Brydges and Slade 2019, Proposition 2.1.6",
    "lean": [
     {
      "name": "Contraction.groundAlgHom",
@@ -7298,12 +7303,17 @@
     {
      "name": "Contraction.expectationMap_groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Wick.lean",
-     "line": 115
+     "line": 116
     },
     {
-     "name": "Contraction.expectation_map_groundAlgHom",
+     "name": "Contraction.expectation_powerSeriesMap_groundAlgHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Wick.lean",
-     "line": 126
+     "line": 127
+    },
+    {
+     "name": "Contraction.locallyNilpotent_groundLaplacian",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/GroundConfigurations.lean",
+     "line": 598
     },
     {
      "name": "Contraction.locExp_intertwine",
@@ -7313,29 +7323,29 @@
     {
      "name": "Contraction.expectationMap_ground_moment",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Wick.lean",
-     "line": 364
+     "line": 365
     },
     {
      "name": "Contraction.locExp_groundLaplacian_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Wick.lean",
-     "line": 315
+     "line": 316
     },
     {
      "name": "Contraction.locExp_laplacianOn_mul_prod",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Wick.lean",
-     "line": 282
+     "line": 283
     },
     {
      "name": "Contraction.groundEval_locExp_pairLaplacian",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Wick.lean",
-     "line": 245
+     "line": 246
     }
    ],
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 211,
-     "end_line": 224
+     "line": 214,
+     "end_line": 227
     }
    ],
    "cites": [
@@ -7360,8 +7370,8 @@
    "title": "Requirement by whole symbols",
    "label": "thm:background",
    "file": "sections/s7-classical.tex",
-   "line": 264,
-   "end_line": 275,
+   "line": 267,
+   "end_line": 278,
    "section": "7.1",
    "section_title": "Ground configurations: Wick's theorem",
    "status_class": "by hand",
@@ -7370,8 +7380,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 278,
-     "end_line": 293
+     "line": 281,
+     "end_line": 296
     }
    ],
    "cites": [],
@@ -7390,8 +7400,8 @@
    "title": "Effective actions, stages and Polchinski's equation",
    "label": "cor:wilson-polchinski",
    "file": "sections/s7-classical.tex",
-   "line": 295,
-   "end_line": 344,
+   "line": 298,
+   "end_line": 347,
    "section": "7.1",
    "section_title": "Ground configurations: Wick's theorem",
    "status_class": "by hand",
@@ -7400,8 +7410,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 347,
-     "end_line": 372
+     "line": 350,
+     "end_line": 375
     }
    ],
    "cites": [
@@ -7425,8 +7435,8 @@
    "title": "Edges",
    "label": "def:goi-edges",
    "file": "sections/s7-classical.tex",
-   "line": 463,
-   "end_line": 482,
+   "line": 466,
+   "end_line": 485,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "none",
@@ -7451,8 +7461,8 @@
    "title": "Determinant and execution formula",
    "label": "thm:goi-det",
    "file": "sections/s7-classical.tex",
-   "line": 489,
-   "end_line": 502,
+   "line": 492,
+   "end_line": 505,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -7490,8 +7500,8 @@
    "title": null,
    "label": "lem:goi-cycles-paths",
    "file": "sections/s7-classical.tex",
-   "line": 513,
-   "end_line": 533,
+   "line": 516,
+   "end_line": 536,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -7529,8 +7539,8 @@
    "title": "A two-cycle",
    "label": "ex:goi-loop",
    "file": "sections/s7-classical.tex",
-   "line": 550,
-   "end_line": 566,
+   "line": 553,
+   "end_line": 569,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "none",
@@ -7553,8 +7563,8 @@
    "title": "The determinant as numbers",
    "label": "cor:det-numbers",
    "file": "sections/s7-classical.tex",
-   "line": 615,
-   "end_line": 639,
+   "line": 618,
+   "end_line": 642,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -7563,8 +7573,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 642,
-     "end_line": 667
+     "line": 645,
+     "end_line": 670
     }
    ],
    "cites": [
@@ -7587,8 +7597,8 @@
    "title": "Interaction graphs",
    "label": "def:goi-seiller",
    "file": "sections/s7-classical.tex",
-   "line": 742,
-   "end_line": 785,
+   "line": 745,
+   "end_line": 788,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -7613,8 +7623,8 @@
    "title": "Graded graphs",
    "label": "def:goi-graded",
    "file": "sections/s7-classical.tex",
-   "line": 794,
-   "end_line": 805,
+   "line": 797,
+   "end_line": 808,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -7641,8 +7651,8 @@
    "title": "Encoding",
    "label": "def:goi-encoding",
    "file": "sections/s7-classical.tex",
-   "line": 828,
-   "end_line": 859,
+   "line": 831,
+   "end_line": 862,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -7667,8 +7677,8 @@
    "title": null,
    "label": "lem:goi-junctions",
    "file": "sections/s7-classical.tex",
-   "line": 905,
-   "end_line": 922,
+   "line": 908,
+   "end_line": 925,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7699,8 +7709,8 @@
    "title": "Graph execution and measurement",
    "label": "thm:goi-execution",
    "file": "sections/s7-classical.tex",
-   "line": 930,
-   "end_line": 941,
+   "line": 933,
+   "end_line": 944,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7736,8 +7746,8 @@
    "title": "Merging",
    "label": "cor:goi-merging",
    "file": "sections/s7-classical.tex",
-   "line": 982,
-   "end_line": 988,
+   "line": 985,
+   "end_line": 991,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7746,8 +7756,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 991,
-     "end_line": 997
+     "line": 994,
+     "end_line": 1000
     }
    ],
    "cites": [
@@ -7772,8 +7782,8 @@
    "title": "Trefoil and associativity",
    "label": "thm:goi-trefoil",
    "file": "sections/s7-classical.tex",
-   "line": 1005,
-   "end_line": 1028,
+   "line": 1008,
+   "end_line": 1031,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7782,8 +7792,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1032,
-     "end_line": 1052
+     "line": 1035,
+     "end_line": 1055
     }
    ],
    "cites": [
@@ -7810,8 +7820,8 @@
    "title": "Adjunction",
    "label": "cor:goi-adjunction",
    "file": "sections/s7-classical.tex",
-   "line": 1063,
-   "end_line": 1071,
+   "line": 1066,
+   "end_line": 1074,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7820,8 +7830,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1074,
-     "end_line": 1081
+     "line": 1077,
+     "end_line": 1084
     }
    ],
    "cites": [
@@ -7842,8 +7852,8 @@
    "title": "The determinant",
    "label": "cor:goi-det",
    "file": "sections/s7-classical.tex",
-   "line": 1092,
-   "end_line": 1104,
+   "line": 1095,
+   "end_line": 1107,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7878,8 +7888,8 @@
    "title": "The determinant is forced",
    "label": "prop:goi-forced",
    "file": "sections/s7-classical.tex",
-   "line": 1199,
-   "end_line": 1213,
+   "line": 1202,
+   "end_line": 1216,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7888,8 +7898,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1216,
-     "end_line": 1290
+     "line": 1219,
+     "end_line": 1293
     }
    ],
    "cites": [
@@ -7914,8 +7924,8 @@
    "title": "The general solution",
    "label": "thm:classical-general",
    "file": "sections/s7-classical.tex",
-   "line": 1341,
-   "end_line": 1359,
+   "line": 1344,
+   "end_line": 1362,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7953,8 +7963,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1379,
-   "end_line": 1404,
+   "line": 1382,
+   "end_line": 1407,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7983,8 +7993,8 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1407,
-   "end_line": 1414,
+   "line": 1410,
+   "end_line": 1417,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7993,8 +8003,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1417,
-     "end_line": 1436
+     "line": 1420,
+     "end_line": 1439
     }
    ],
    "cites": [
@@ -8017,8 +8027,8 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1479,
-   "end_line": 1501,
+   "line": 1482,
+   "end_line": 1504,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -8044,8 +8054,8 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1505,
-   "end_line": 1513,
+   "line": 1508,
+   "end_line": 1516,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8080,8 +8090,8 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1538,
-   "end_line": 1549,
+   "line": 1541,
+   "end_line": 1552,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8090,8 +8100,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1557,
-     "end_line": 1591
+     "line": 1560,
+     "end_line": 1594
     }
    ],
    "cites": [
@@ -8116,8 +8126,8 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1596,
-   "end_line": 1610,
+   "line": 1599,
+   "end_line": 1613,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8126,8 +8136,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1613,
-     "end_line": 1616
+     "line": 1616,
+     "end_line": 1619
     },
     {
      "file": "sections/app-proofs-classical.tex",
@@ -8158,8 +8168,8 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1646,
-   "end_line": 1663,
+   "line": 1649,
+   "end_line": 1666,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -8185,8 +8195,8 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1668,
-   "end_line": 1672,
+   "line": 1671,
+   "end_line": 1675,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8217,8 +8227,8 @@
    "title": "Countable merging forces the determinant",
    "label": "thm:classical-countable",
    "file": "sections/s7-classical.tex",
-   "line": 1704,
-   "end_line": 1711,
+   "line": 1707,
+   "end_line": 1714,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8227,8 +8237,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1714,
-     "end_line": 1730
+     "line": 1717,
+     "end_line": 1733
     }
    ],
    "cites": [
@@ -8253,8 +8263,8 @@
    "title": "Continuum many families",
    "label": "rem:classical-continuum",
    "file": "sections/s7-classical.tex",
-   "line": 1746,
-   "end_line": 1794,
+   "line": 1749,
+   "end_line": 1797,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8280,8 +8290,8 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 1797,
-   "end_line": 1815,
+   "line": 1800,
+   "end_line": 1818,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8309,8 +8319,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 1851,
-   "end_line": 1859,
+   "line": 1854,
+   "end_line": 1862,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8343,8 +8353,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1869,
-   "end_line": 1887,
+   "line": 1872,
+   "end_line": 1890,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8378,8 +8388,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1970,
-   "end_line": 1987,
+   "line": 1973,
+   "end_line": 1990,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -8405,8 +8415,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 2002,
-   "end_line": 2017,
+   "line": 2005,
+   "end_line": 2020,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8445,8 +8455,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 2066,
-   "end_line": 2077,
+   "line": 2069,
+   "end_line": 2080,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8478,8 +8488,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 2087,
-   "end_line": 2102,
+   "line": 2090,
+   "end_line": 2105,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8519,8 +8529,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 2168,
-   "end_line": 2188,
+   "line": 2171,
+   "end_line": 2191,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8529,8 +8539,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2191,
-     "end_line": 2215
+     "line": 2194,
+     "end_line": 2218
     }
    ],
    "cites": [
@@ -8554,8 +8564,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2222,
-   "end_line": 2250,
+   "line": 2225,
+   "end_line": 2253,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -8582,8 +8592,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2255,
-   "end_line": 2278,
+   "line": 2258,
+   "end_line": 2281,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8592,8 +8602,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2281,
-     "end_line": 2293
+     "line": 2284,
+     "end_line": 2296
     }
    ],
    "cites": [
@@ -8614,8 +8624,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2298,
-   "end_line": 2310,
+   "line": 2301,
+   "end_line": 2313,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8624,8 +8634,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2313,
-     "end_line": 2321
+     "line": 2316,
+     "end_line": 2324
     }
    ],
    "cites": [
@@ -9446,8 +9456,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 2124,
-   "end_line": 2142,
+   "line": 2127,
+   "end_line": 2145,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
