@@ -29,6 +29,12 @@ of Theorem 7.12, part *Levels of ground terms*, for a list `L` of letters given 
 
 The paper's letters are the irreducible factors of the terms of the free bindings; here the
 letters are any list with the properties above, over which those terms factor.
+
+Uses, from the core: `ProtectedFork.height`; `Term` with `pair`, `subst`, `subst_pair`, `symbol`,
+`var` and `vars`. From this package: `Width/OneVariableTerms.lean` (`OneVarTerm` with `HasVar`,
+`height`, `height_subst_prod_le`, `length_le_height_prod`, `lt_height_mul`, `lt_height_subst`,
+`mul`, `pair`, `pair_mul`, `prod`, `prod_append`, `prod_cons`, `prod_nil`, `subst`,
+`subst_injective`, `subst_mul`, `subst_pair`, `subst_var`, `symbol` and `var`).
 -/
 
 namespace Contraction

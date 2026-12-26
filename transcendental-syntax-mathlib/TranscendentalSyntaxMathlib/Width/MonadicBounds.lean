@@ -34,7 +34,22 @@ letters `L`.
 literals are partners, the keys of the profiles. The level of the term of a free binding is that
 of the term read in `y` over the letters `L` (`OneVarTerm.levelIn`).
 
-Uses: none yet.
+Uses, from the core: `Clause`, `ProtectedFork.height`; `Literal` with `Complementary`, `sign` and
+`symbol`; `Term` with `var` and `vars`. From this package: `Width/CycleRankOne.lean` (`keysOnR`,
+`maxPositionsOnR` and `mem_keysOnR`), `Width/GradedDecision.lean` (`heightBound`),
+`Width/MarkedPaths.lean` (`edgeBound`), `Width/MarkedTrees.lean` (`MarkingScheme.linkEdges`),
+`Width/Matchings.lean` (`foldr_max_le`, `hgt` and `le_foldr_max`), `Width/MonadicGains.lean`
+(`PartnerKey`), `Width/MonadicLevels.lean` (`OneVarTerm.levelIn`), `Width/MonadicLinks.lean`
+(`exists_freeEdge`, `exists_pairUnifier`, `freeEdge`, `freeEdge_eq_some`, `freeEdges`,
+`monadicScheme`, `pairEdgesOf`, `pairEdgesOf_some`, `pairUnifier`, `pairUnifier_isSome_iff`,
+`sideVar` and `sideVars`), `Width/OneVariableLinks.lean` (`OneVarTerm.ofTerm`),
+`Width/OneVariableTerms.lean` (`OneVarTerm` and `OneVarTerm.height`),
+`Width/PureArgumentsDecision.lean` (`heightBound_eq_hgt`), `Width/RouteFlows.lean` (`literalAt`) and
+`Width/StepCycleDecision.lean` (`maxPositionsOnROf`, `maxPositionsOnROf_eq`, `mem_positionsOnRList`,
+`nodup_positionsOnRList` and `positionsOnRList`). From Mathlib: `Fintype`, `List.mem_toFinset`,
+`List.Nodup.filter`, `List.Nodup.map`, `List.Nodup.pairwise_of_forall_ne`, `List.nodup_flatMap`,
+`List.sum_toFinset`, `List.toFinset`; `Finset` with `filter`, `image`, `le_sup`, `mem_filter`,
+`mem_image`, `mem_product`, `range`, `sup` and `sup_le`.
 -/
 
 namespace Contraction

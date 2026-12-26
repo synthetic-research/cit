@@ -45,6 +45,27 @@ partners; that it does not depend on the principal unifier chosen, and the sente
 stay by hand. A variable that the unifier leaves alone is bound to nothing. A renaming `v ↦ v'` is
 a binding to a term with exactly one variable, with the empty word, of level `0`. Both match "a
 ground term or a term with exactly one variable" of the printed row 7.
+
+Uses, from the core: `Clause`, `FiniteUnification.compose`, `FiniteUnification.Derivation`,
+`FiniteUnification.Derivation.eliminate`, `FiniteUnification.Derivation.empty`,
+`FiniteUnification.Derivation.orient`, `FiniteUnification.Derivation.pair`,
+`FiniteUnification.Derivation.principal`, `FiniteUnification.Derivation.reflexive`,
+`FiniteUnification.Equation`, `FiniteUnification.pivot_factor`, `FiniteUnification.Solves`,
+`FiniteUnification.solves_congr`, `FiniteUnification.solves_cons_iff`,
+`FiniteUnification.solves_flip_iff`, `FiniteUnification.solves_pair_iff`,
+`FiniteUnification.solves_transform_iff`, `FiniteUnification.transform`, `ProtectedFork.height`,
+`slot`, `slot_injective`, `slot_succ`, `TotalExecutableUnifier.solve`,
+`TotalUnification.Result.impossible`, `TotalUnification.Result.solved`, `unslot`, `unslot_slot`;
+`Literal` with `arg`, `Complementary`, `sign` and `symbol`; `Term` with `mem_vars_subst`, `pair`,
+`pair.injEq`, `rename`, `single`, `subst`, `subst_comp`, `subst_congr`, `subst_id`, `subst_pair`,
+`subst_rename`, `symbol`, `var` and `vars`. From this package: `Width/GradedDecision.lean`
+(`argumentsOnR`), `Width/MarkedTrees.lean` (`MarkingScheme` with `linkEdges`, `localEdges` and
+`vertices`; `SchemeEdge` with `bwd`, `dst`, `fwd`, `pick` and `src`), `Width/Matchings.lean`
+(`complementary_iff_solvable`), `Width/MonadicLevels.lean` (`OneVarTerm.Letters`,
+`OneVarTerm.levelIn`, `OneVarTerm.levelIn_prod`, `OneVarTerm.levelOf` and
+`OneVarTerm.levelOf_subst_prod`), `Width/OneVariableLinks.lean` (`OneVarTerm.ofTerm` and
+`OneVarTerm.subst_ofTerm`), `Width/OneVariableTerms.lean` (`OneVarTerm` with `prod`, `subst` and
+`termHeight_pair`) and `Width/RouteFlows.lean` (`literalAt`). From Mathlib: `List.dedup`.
 -/
 
 namespace Contraction

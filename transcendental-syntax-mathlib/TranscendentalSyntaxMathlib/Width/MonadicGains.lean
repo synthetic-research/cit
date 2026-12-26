@@ -35,7 +35,42 @@ Paper IV (Resources), Theorem 7.12 *Decidable fragments* (RES-082), row 7 of its
 The paper reads the path in a matching and lifts it into a tree covering; here the path lies in a
 tree from the start (Proposition 7.5(1)).
 
-Uses: none yet.
+Uses, from the core: `Clause`, `FiniteUnification.Solves`, `Interaction.argument_eq_some`,
+`Interaction.equations`, `Interaction.links`, `Interaction.literal`,
+`Interaction.solves_equations_iff`, `Link`, `Occurrence.inst`, `slot`; `Literal` with `arg`,
+`Complementary` and `symbol`; `Term` with `rename`, `subst` and `vars`. From this package:
+`Width/AddressTrees.lean` (`AddressTree` with `addresses`, `down`, `index`, `label`, `linkOf_mem`,
+`literal_index`, `Partners`, `toInteraction`, `up`, `WellFormed`, `WellFormed.index_root`,
+`WellFormed.nodup`, `WellFormed.root_mem` and `WellFormed.tail`), `Width/CycleRankOne.lean`
+(`maxPositionsOnR`), `Width/GradedDecision.lean` (`argumentsOnR` and `mem_argumentsOnR`),
+`Width/MarkedClosings.lean` (`AddressTree.append_mem_closingAddresses`,
+`AddressTree.closing_balanced`, `AddressTree.closingAddresses`, `AddressTree.closingEdges`,
+`AddressTree.closingParent` and `AddressTree.mem_closingAddresses`), `Width/MarkedContexts.lean`
+(`AddressTree.Cut`, `AddressTree.markedContexts_four` and `AddressTree.MarkingValid.graft`),
+`Width/MarkedGrafts.lean` (`AddressTree.Partners.graft` and `AddressTree.WellFormed.graft`),
+`Width/MarkedPaths.lean` (`AddressTree.exists_pathMarking_valid`, `AddressTree.SlotEdge`,
+`AddressTree.slotGraph`, `edgeBound`, `gainOf_eq_zero_of_balanced`, `natAbs_gainOf_chosenEdges_le`,
+`natAbs_le_edgeBound` and `pick_ends`), `Width/MarkedTrees.lean` (`AddressTree.IsRepeat`,
+`AddressTree.IsRepeat.key`, `AddressTree.localsAt`, `AddressTree.markedGain`,
+`AddressTree.markedGain_eq`, `AddressTree.MarkingValid`, `AddressTree.ownGain`,
+`AddressTree.pairEdges`, `AddressTree.profile`, `AddressTree.recordAt`, `AddressTree.subtreeAt`,
+`AddressTree.surplusCount`, `chosenEdges`, `gainOf`, `Marking`, `Marking.record`, `placeLink`,
+`placeSide`; `MarkingScheme` with `linkEdges` and `vertices`; `SchemeEdge` with `bwd`, `fwd` and
+`pick`), `Width/Matchings.lean` (`SatisfiesH`), `Width/MonadicLevels.lean` (`OneVarTerm.Letters` and
+`OneVarTerm.levelOf`), `Width/MonadicLinks.lean` (`exists_pairUnifier`, `freeEdge_allowed`,
+`freeEdge_values`, `freeEdges`, `mem_sideVars`, `Monadic`, `MonadicPair`, `monadicScheme`,
+`pairEdgesOf`, `pairEdgesOf_some`, `pairUnifier`, `pick_gain` and `sideVars`),
+`Width/OneVariableTerms.lean` (`OneVarTerm`), `Width/RouteFlows.lean` (`literalAt`),
+`Width/ShiftGradedClauses.lean` (`mem_of_literalAt`) and `Width/TreeParts.lean`
+(`AddressTree.closing`, `AddressTree.closingLink`, `AddressTree.context`,
+`AddressTree.context_down`, `AddressTree.context_label`, `AddressTree.context_up`,
+`AddressTree.familyOf`, `AddressTree.isMatching_closing`, `AddressTree.mem_context`,
+`AddressTree.SolvesLink`, `AddressTree.subst_familyOf`, `AddressTree.take_append_length` and
+`AddressTree.WellFormed.context`). From Mathlib: `Fintype`, `Int.natAbs_sum_le`, `LE.le.trans`,
+`le_trans`, `List.mem_toFinset`, `List.toFinset`, `List.toFinset_card_le`, `Relation.ReflTransGen`,
+`Relation.ReflTransGen.refl`, `Relation.ReflTransGen.tail`, `SimpleGraph.Adj`,
+`SimpleGraph.fromRel_adj`, `SimpleGraph.Reachable`, `smul_eq_mul`, `zero_add`; `Finset` with `card`,
+`filter_subset`, `range`, `sum_const`, `sum_le_sum` and `sum_le_sum_of_subset`.
 -/
 
 namespace Contraction

@@ -22,7 +22,17 @@ The ordered pairs of partners are those of `partnerKeysOf`: the pairs of positio
 opposite signs and one symbol on which the core's unifier succeeds (`partnerB_iff`); a pair on
 which it fails is no pair of partners (`pairUnifier_isSome_iff`) and is skipped.
 
-Uses: none yet.
+Uses, from the core: `Clause`; `Sign` with `neg` and `pos`; `Term` with `var` and `vars`. From this
+package: `Width/Matchings.lean` (`SatisfiesH`), `Width/Monadic.lean` (`monadic_satisfiesH_iff`),
+`Width/MonadicBounds.lean` (`mem_partnerKeysOf`, `monadicBoundOf` and `partnerKeysOf`),
+`Width/MonadicLevels.lean` (`OneVarTerm.Letters`, `OneVarTerm.Letters.apart`,
+`OneVarTerm.Letters.hasVar`, `OneVarTerm.Letters.ne_var`, `OneVarTerm.subst_termSubst`,
+`OneVarTerm.wordIn` and `OneVarTerm.wordIn_isSome_iff`), `Width/MonadicLinks.lean`
+(`exists_pairUnifier`, `Monadic`, `pairUnifier`, `pairUnifier_isSome_iff`, `sideVar` and
+`sideVars`), `Width/OneVariableLinks.lean` (`OneVarTerm.ofTerm`), `Width/OneVariableTerms.lean`
+(`OneVarTerm` with `HasVar`, `height`, `pair`, `prod`, `subst`, `symbol` and `var`),
+`Width/RouteFlows.lean` (`literalAt`), `Width/ShiftGradedHypothesis.lean` (`IndexList` with `list`
+and `mem_list`) and `Width/TreeSummaries.lean` (`summaryCheck` and `summaryCheck_iff`).
 -/
 
 namespace Contraction

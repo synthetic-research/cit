@@ -28,7 +28,20 @@ marked contexts".
   and whose only sink is its end, and whose gain is the potential at the end minus that at the
   start, when each placed edge gains the difference of a potential.
 
-Uses: none yet.
+Uses, from this package: `Width/AddressTrees.lean` (`AddressTree` with `addresses`, `WellFormed` and
+`WellFormed.nodup`) and `Width/MarkedTrees.lean` (`AddressTree.degree`, `AddressTree.localsAt`,
+`AddressTree.markedEdges`, `AddressTree.markedGain`, `AddressTree.MarkingValid`,
+`AddressTree.pairEdges`, `AddressTree.recordAt`, `AddressTree.surplusAt`,
+`AddressTree.surplusCount`, `chosenEdges`, `countAt`, `endOf`, `gainOf`, `gainOf_append`,
+`MarkingScheme`, `placeLink`, `placeSide`; `Marking` with `locals` and `record`; `SchemeEdge` with
+`bwd`, `dst`, `fwd`, `pick` and `src`). From Mathlib: `LE.le.trans`, `le_max_left`, `le_max_right`,
+`List.mem_toFinset`, `List.Nodup.filter`, `List.Perm.sum_eq`, `List.toFinset`,
+`MulZeroClass.mul_zero`, `sub_self`; `Finset` with `card_le_one`, `card_sigma`, `mem_filter`,
+`mem_sigma`, `sum_add_distrib`, `sum_congr`, `sum_eq_zero`, `sum_ite_eq` and `sum_sub_distrib`;
+`SimpleGraph` with `Adj`, `Dart.toProd`, `fromRel`, `Reachable`, `Reachable.exists_isPath`, `Walk`,
+`Walk.cons`, `Walk.cons_isPath_iff`, `Walk.darts`, `Walk.darts_cons`, `Walk.darts_nil`,
+`Walk.end_mem_support`, `Walk.IsPath`, `Walk.nil`, `Walk.start_mem_support`, `Walk.support` and
+`Walk.support_cons`.
 -/
 
 namespace Contraction
