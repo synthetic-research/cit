@@ -230,7 +230,35 @@ Let $F$ be a polynomial from $I$ to $J$.
   it.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean (1) Contraction.GroupoidPolynomial.Extension.instGroupoid,
+% Contraction.GroupoidPolynomial.Extension.proj,
+% Contraction.GroupoidPolynomial.Extension.mapFunctor,
+% Contraction.GroupoidPolynomial.Extension.mapFunctor_comp_proj,
+% Contraction.GroupoidPolynomial.Extension.mapFunctor_id,
+% Contraction.GroupoidPolynomial.Extension.mapFunctor_comp and
+% Contraction.GroupoidPolynomial.Extension.isEquivalence_mapFunctor; (2)
+% Contraction.GroupoidPolynomial.Extension.eta,
+% Contraction.GroupoidPolynomial.Extension.eta_comp_proj and
+% Contraction.GroupoidPolynomial.Extension.isEquivalence_eta; (3)
+% Contraction.GroupoidPolynomial.restrict,
+% Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj,
+% Contraction.GroupoidPolynomial.Extension.inclusion_comp_mapFunctor,
+% Contraction.GroupoidPolynomial.Extension.sumInclusion,
+% Contraction.GroupoidPolynomial.Extension.bijective_sumInclusion_obj and
+% Contraction.GroupoidPolynomial.Extension.fullyFaithfulSumInclusion, at main
+% bbf845f4. There a polynomial is given by the fibre functor of its covering,
+% and that of a finite covering, Contraction.GroupoidPolynomial.ofCovering,
+% has the objects of the fibre Lf_b as the leaves of b, the input polin(u)
+% at a leaf u and polin(β_u) at the lift of β there
+% (Contraction.GroupoidPolynomial.ofCovering_input_map_liftTo); a morphism
+% (β, ξ) indexes ξ by the pairs (u, β_* u); a map (G, a) over I is a functor
+% with a natural transformation, invertible as I is a groupoid; identities
+% and composites are kept as equalities of functors; and in (3) Sh_1 and
+% Sh_2 are the shapes with and without a property that no morphism of
+% shapes changes, F_k is the restriction, and Ext_F(X) is the disjoint union
+% in that the inclusions lie over J and together form a functor from the
+% disjoint union, Mathlib's sum of categories, bijective on objects and fully
+% faithful
 
 Every item is checked leaf by leaf. Condition $(\dagger)$ is stable under
 composition and inversion; an equivalence over $I$ lets one choose, at each

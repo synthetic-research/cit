@@ -6,8 +6,18 @@ Which results of this paper has a machine checked? A Lean~4 library
 \texttt{07c0a0c4} for Theorems~\ref{thm:staging}, \ref{thm:forgetting}
 and~\ref{thm:weights}, and at commit \texttt{0f77330f} for
 Theorem~\ref{thm:one-configuration} and Lemma~\ref{staging:lem:maps}, and at
-commit \texttt{c5167492} for Lemma~\ref{lem:selection-monoid}, and at commit \texttt{4310187b} for
-Lemma~\ref{staging:lem:products}, formalises the calculus of
+commit \texttt{c5167492} for Lemma~\ref{lem:selection-monoid}(1), and at
+commit \texttt{4310187b} for
+Lemma~\ref{staging:lem:products}, and at commit \texttt{5a3218c1} for
+Theorem~\ref{thm:families} and Lemma~\ref{staging:lem:maps} on families and
+executions, and at commit \texttt{29fe0bae} for the rest of
+Lemma~\ref{staging:lem:maps}, and at commit \texttt{12962cf9} for
+Theorem~\ref{thm:marked-stage}, and at commit \texttt{44465ebe} for
+Lemma~\ref{lem:selection-monoid}(3), Lemma~\ref{staging:lem:lone} and
+Theorem~\ref{thm:multiplicities}, and at commit \texttt{797da7cd} for
+Proposition~\ref{prop:coherence} and Theorem~\ref{thm:multiplicities}(3), and
+at commit \texttt{bbf845f4} for Lemma~\ref{lem:extension},
+formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
 the others are proved by hand. Its core depends on Lean alone, and a second
@@ -18,7 +28,10 @@ presented requirements at commit \texttt{8438f77d} and any requirement from
 commit \texttt{ade8d9eb} on, and without weights or degrees; the second
 package adds the groups of the classes of one execution, weights and
 degrees, and the contraction systems of Section~\ref{staging:sec:systems},
-with the products of finite families, selections and marked matchings.
+with the products of finite families, selections, marked matchings,
+families and executions, expansion and collapse, multiplicities, and the
+coherence of expansions; and the polynomials over groupoids of
+Section~\ref{sec:polynomials}, with their extensions.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -74,6 +87,69 @@ Theorem~\ref{thm:one-configuration}; Lemma~\ref{lem:selection-monoid}(1);
   of groupoids a functor bijective on objects, full and faithful, selections
   that give marks to every pair of types, and the equations of (3)
   heterogeneous \\
+Theorem~\ref{thm:families}; Lemma~\ref{staging:lem:maps}(1) and part
+  of~(2), for $\Fam$ and $\Int_\sel$ & package &
+  the theorem as stated, for every contraction system with \textup{(C2)},
+  \textup{(C3)} and \textup{(C4)} and every groupoid over $\Rk$; the
+  groupoids $\Fam(X)$ and $\Int_\sel(X)$ over $\Rk$, and the maps that a map
+  over $\Rk$ induces on them, which keep weights and degrees when the map
+  does; with the positions outside a matching a subtype, selections that
+  give marks to every pair of types, an equivalence of groupoids a functor
+  that is full, faithful and essentially surjective, the isomorphism of Cut
+  after the union with the identity towards the identity, Cut indexed by the
+  numbers of the components, and connectedness including nonemptiness \\
+Lemma~\ref{staging:lem:maps}(2), the rest, and~(3) & package &
+  as stated, for every contraction system with \textup{(C2)}: the induced
+  maps keep identities and composites, an isomorphism over $\Rk$ between two
+  maps induces one between the induced maps, and equivalences over $\Rk$ go
+  to equivalences over $\Rk$; with two maps over $\Rk$ equal when their
+  functors are and their bijections agree, and an equivalence of groupoids a
+  functor that is full, faithful and essentially surjective \\
+Theorem~\ref{thm:marked-stage}; Definition~\ref{def:expand} & package &
+  the theorem as stated, for every contraction system with
+  \textup{(C1)}--\textup{(C4)} and every groupoid over $\Rk$; with
+  $\Expand$, as in the proof, $\Merge$ after $\Econf_{\sel'}(\Union)$
+  restricted to the executions, its naturality an equality of maps over
+  $\Rk$, $\Collapse$ a functor through the full faithfulness of $\Expand$,
+  which restricts a morphism to each first-stage component, and a map over
+  $\Rk$ through a quasi-inverse, with the bijections
+  $(u, q) \mapsto (D, (u, q))$ on residuals,
+  the first-stage components numbered from~$0$, the isomorphisms of~(3)
+  towards the identities, the positions outside a matching a subtype,
+  selections that give marks to every pair of types, an equivalence of
+  groupoids a functor that is full, faithful and essentially surjective,
+  and connectedness including nonemptiness \\
+Lemma~\ref{lem:selection-monoid}(3); Lemma~\ref{staging:lem:lone} & package &
+  the equations of~(3), with $(m, \selr)$ and $(A, \selr)$ giving no marks
+  to the pairs of types that are not complementary; the lemma as stated,
+  for every contraction system with \textup{(C2)} and $C/\emptyset = C$;
+  with the index set $\{1\}$ a one-element type, the positions outside a
+  matching a subtype, the naturality an equality of maps over $\Rk$,
+  selections that give marks to every pair of types, and an equivalence of
+  groupoids a functor that is full, faithful and essentially surjective \\
+Theorem~\ref{thm:multiplicities}(1), (2) and~(4) & package &
+  as stated, for every contraction system with \textup{(C1)}--\textup{(C4)}
+  and every groupoid over $\Rk$; with $\Expand$ and $\Collapse$ those of
+  Theorem~\ref{thm:marked-stage} and $\iota_X$ that of
+  Lemma~\ref{staging:lem:lone} for $(0, \emptyset)$, read through the
+  equations of Lemma~\ref{lem:selection-monoid}(3) by the identity on
+  executions, $\simeq$ in~(4) an equivalence over $\Rk$ that keeps weights
+  and degrees, each from a two-stage execution to
+  $\Int_{(1_A + 1_B, \selr)}(X)$, and $n \ge 1$ executions on $A$ the execution of
+  $(A, \selr)$ applied $n$ times; the stellar form is by hand \\
+Proposition~\ref{prop:coherence};
+  Theorem~\ref{thm:multiplicities}(3) & package &
+  for every contraction system with \textup{(C1)}--\textup{(C4)} and every
+  groupoid over $\Rk$, the isomorphisms over $\Rk$ of the proposition, by
+  the renamings of instances with identity morphisms, and for the theorem
+  that the composites are isomorphic over $\Rk$; with the second composite
+  and the units read through the equations of
+  Lemma~\ref{lem:selection-monoid}(1) and, for the theorem, through
+  $m + (m' + m'') = (m + m') + m''$, $0 + m = m$ and $m + 0 = m$, by the
+  identity on executions, the index set $\{1\}$ a one-element type, the
+  positions outside a matching a subtype, and selections that give marks to
+  every pair of types; the pseudo-actions, the renamings in the theorem and
+  the statement for programmes are by hand \\
 Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
   equivalence of groupoids from $\Int_B(X_A + W)$ onto
@@ -82,6 +158,17 @@ Theorem~\ref{thm:staging} & package &
 Theorem~\ref{thm:algebra}, for trivial groups & F47, F49 &
   with the groups of the classes forgotten: sums, congruence, executing
   twice, associativity and idempotence \\
+Lemma~\ref{lem:extension}; Definitions~\ref{def:over}, \ref{def:polynomial}
+  and~\ref{def:extension} & package &
+  as stated, for every polynomial and every groupoid over~$I$; with a
+  polynomial given by the fibre functor of its covering, that of a finite
+  covering having the fibres $\Lf_b$ as leaves, the morphisms of the
+  extension indexed by the pairs $(u, \beta_* u)$, a map over~$I$ a functor
+  with a natural transformation, identities and composites kept as
+  equalities of functors, and in~(3) $\Sh_1$ and $\Sh_2$ the shapes with
+  and without a property that no morphism of shapes changes, and the
+  disjoint union a functor from the sum of the two parts, bijective on
+  objects and fully faithful \\
 \midrule
 Definition~\ref{def:readings}; Remark~\ref{rem:finite} & F8, F9, F13 &
   the comparisons of executions on sets and on counts; the covers of the
