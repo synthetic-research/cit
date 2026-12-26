@@ -767,8 +767,12 @@ links of $\Gamma$ on $A \cap B$.
 % Contraction.labelledAlgEquiv, with E_{m,R} and the execution on Lambda,
 % Contraction.labelledMultiplicityExpectation and
 % Contraction.labelledMultiplicityExecution, for a programme X with finite
-% hom-sets: the sum over the classes of Int_{|m|,R}(X), each with the weight
-% c_m(Gamma) w(Gamma) and its residual,
+% hom-sets, finite in each degree: the sum over the classes of
+% Int_{|m|,R}(X), finitely many in each degree,
+% Contraction.LabelledProgramme.finiteInEachDegree_multiplicityInteractionGroupoidOver,
+% with finite hom-sets,
+% Contraction.LabelledProgramme.finite_hom_interactionGroupoid, each with the
+% weight c_m(Gamma) w(Gamma) and its residual,
 % Contraction.LabelledProgramme.multiplicityInteractionGroupoidOver and
 % Contraction.LabelledProgramme.labelledSeries_multiplicityInteractionGroupoidOver;
 % the stages, Contraction.LabelledProgramme.foldl_labelledExecution_series;
@@ -776,9 +780,14 @@ links of $\Gamma$ on $A \cap B$.
 % Contraction.LabelledProgramme.famLinkFactor_interactionGroupoid_indicator_add;
 % through the same sum for every linear contraction system with (C1) to (C4)
 % and (U), with infinitely many positions over a characteristic-zero field,
-% for a groupoid over R_k with finite hom-sets,
+% for a groupoid over R_k with finite hom-sets, degrees at least 1 and
+% finitely many classes in each degree,
 % Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid,
-% at main 9f6ba01d; computed, checks M1 to M4 of Appendix app:checks, for
+% proved through Theorem thm:contraction-correspondence for the selection
+% sigma_R(m, |m|), Contraction.LinearContractionSystem.multiplicitySelection,
+% in place of Lemma lem:valuation(3) and (5); at main d52533a0, with
+% finite_hom_interactionGroupoid at main 27a6d138 and multiplicitySelection
+% at main bcf651e8; computed, checks M1 to M4 of Appendix app:checks, for
 % programmes with trivial groups
 
 \begin{proof}
