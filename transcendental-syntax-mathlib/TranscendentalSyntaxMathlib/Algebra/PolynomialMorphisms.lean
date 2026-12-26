@@ -9,10 +9,16 @@ polynomials `F'` and `F` from `I` to `J` (`Algebra/GroupoidPolynomials.lean`) an
 
 * `leafMap α θ`: the functor `α̂ : Lf' → Lf` of a functor `α : Sh' → Sh` and maps
   `θ_b : Lf'_b → Lf_{α b}` of fibres, natural in `b`: the leaf `(b, s)` goes to `(α b, θ_b s)` and
-  the lift of `β` at `s` to the lift of `α β` at `θ_b s`, so that `polsh ∘ α̂ = α ∘ polsh'`
-  (`leafMap_comp_covering`). Conversely, a functor `α̂ : Lf' → Lf` with `polsh ∘ α̂ = α ∘ polsh'`
-  has maps of fibres (`fibreMap`), and it is the functor of them (`leafMap_fibreMap`); the maps of
-  fibres of `leafMap α θ` are the maps `θ_b` (`fibreMap_leafMap`).
+  the lift of `β` at `s` to the lift of `α β` at `θ_b s` (`leafMap_map_liftTo`), so that
+  `polsh ∘ α̂ = α ∘ polsh'` (`leafMap_comp_covering`). Conversely, a functor `α̂ : Lf' → Lf` with
+  `polsh ∘ α̂ = α ∘ polsh'` has maps of fibres (`fibreMap`), and it is the functor of them
+  (`leafMap_fibreMap`); the maps of fibres of `leafMap α θ` are the maps `θ_b` (`fibreMap_leafMap`).
+* `Pullback F α`: the pullback of `α` and `polsh`, with the pairs `(b', u)` with `α b' = polsh(u)`
+  and the pairs `(β', μ)` with `α β' = polsh(μ)`; `toPullback α θ`, the functor
+  `u' ↦ (polsh'(u'), α̂(u'))` to it. For a cartesian morphism it is bijective on objects and
+  fully faithful (`CartesianMorphism.bijective_toPullback_obj`,
+  `CartesianMorphism.fullyFaithfulToPullback`): the middle square is a pullback, as the paragraph
+  after Definition 5.8 says.
 * `CartesianMorphism F' F`: a cartesian morphism `(α, α̂, a^out) : F' → F` of Definition 5.8: the
   functor `α`; the functor `α̂`, given by its maps of fibres, each a bijection `Lf'_b → Lf_{α b}`;
   the condition `polin ∘ α̂ = polin'`, an equality of functors as in the definition; and the natural
@@ -76,6 +82,14 @@ theorem leafMap_obj (α : F'.Shape ⥤ F.Shape) (θ : F'.leaves ⟶ α ⋙ F.lea
     (s : F'.leaves.obj b) : (leafMap α θ).obj (F'.leaf b s) = F.leaf (α.obj b) (θ.app b s) :=
   rfl
 
+/-- **`α̂` carries lifts to lifts**: the lift of `β` at `s` goes to the lift of `α β` at `θ_b s`. -/
+theorem leafMap_map_liftTo (α : F'.Shape ⥤ F.Shape) (θ : F'.leaves ⟶ α ⋙ F.leaves)
+    {b b' : F'.Shape} (β : b ⟶ b') {s : F'.leaves.obj b} {t : F'.leaves.obj b'}
+    (h : F'.leaves.map β s = t) :
+    (leafMap α θ).map (F'.liftTo β h) =
+      F.liftTo (α.map β) ((NatTrans.naturality_apply θ β s).symm.trans (congrArg (θ.app b') h)) :=
+  rfl
+
 variable {α : F'.Shape ⥤ F.Shape} (αLf : F'.leaves.Elements ⥤ F.leaves.Elements)
   (h : αLf ⋙ F.covering = F'.covering ⋙ α)
 
@@ -130,6 +144,54 @@ theorem fibreMap_leafMap (θ : F'.leaves ⟶ α ⋙ F.leaves) :
   NatTrans.ext (funext fun b => ConcreteCategory.hom_ext _ _ fun s => by
     change F.leaves.map (eqToHom _) (θ.app b s) = θ.app b s
     exact map_eqToHom_self _ _)
+
+variable (F) in
+/-- **The pullback of `α : Sh' → Sh` and `polsh : Lf → Sh`**: the pairs `(b', u)` of a shape `b'`
+of `F'` and a leaf `u` of `F` with `α b' = polsh(u)`. -/
+structure Pullback (α : F'.Shape ⥤ F.Shape) where
+  /-- The shape `b'` of `F'`. -/
+  shape : F'.Shape
+  /-- The leaf `u` of `F`. -/
+  leaf : F.leaves.Elements
+  /-- `α b' = polsh(u)`. -/
+  over : α.obj shape = F.covering.obj leaf
+
+namespace Pullback
+
+variable {α : F'.Shape ⥤ F.Shape}
+
+/-- The morphisms `(β', μ)` of the pullback, with `α β' = polsh(μ)`, an equality of morphisms
+between equal objects. -/
+@[ext]
+structure Hom (P Q : Pullback F α) where
+  /-- The morphism `β'` of shapes of `F'`. -/
+  shape : P.shape ⟶ Q.shape
+  /-- The morphism `μ` of leaves of `F`. -/
+  leaf : P.leaf ⟶ Q.leaf
+  /-- `α β' = polsh(μ)`. -/
+  over : α.map shape ≍ F.covering.map leaf
+
+instance : Category (Pullback F α) where
+  Hom := Hom
+  id P := ⟨𝟙 P.shape, 𝟙 P.leaf, by rw [α.map_id, F.covering.map_id, P.over]⟩
+  comp {P Q R} f g := ⟨f.shape ≫ g.shape, f.leaf ≫ g.leaf, by
+    rw [α.map_comp, F.covering.map_comp]
+    exact heq_comp P.over Q.over R.over f.over g.over⟩
+  id_comp f := Hom.ext (Category.id_comp f.shape) (Category.id_comp f.leaf)
+  comp_id f := Hom.ext (Category.comp_id f.shape) (Category.comp_id f.leaf)
+  assoc f g h := Hom.ext (Category.assoc f.shape g.shape h.shape)
+    (Category.assoc f.leaf g.leaf h.leaf)
+
+end Pullback
+
+/-- **The functor `u' ↦ (polsh'(u'), α̂(u'))` from `Lf'` to the pullback** of `α` and `polsh`, for
+the functor `α̂` of the maps of fibres `θ`. -/
+def toPullback (α : F'.Shape ⥤ F.Shape) (θ : F'.leaves ⟶ α ⋙ F.leaves) :
+    F'.leaves.Elements ⥤ Pullback F α where
+  obj u := ⟨F'.covering.obj u, (leafMap α θ).obj u, rfl⟩
+  map f := ⟨F'.covering.map f, (leafMap α θ).map f, HEq.rfl⟩
+  map_id u := Pullback.Hom.ext (F'.covering.map_id u) ((leafMap α θ).map_id u)
+  map_comp f g := Pullback.Hom.ext (F'.covering.map_comp f g) ((leafMap α θ).map_comp f g)
 
 end LeafMaps
 
@@ -237,6 +299,40 @@ theorem input_map_liftTo {b b' : F'.Shape} (β : b ⟶ b') {u : F.leaves.obj (c.
         (congrArg (c.leaves.app b') (c.leaves_map_leavesInv β h))) h
   rw [Functor.congr_hom c.input_eq.symm, key]
   simp
+
+/-- **The functor to the pullback is bijective on objects**, as `α̂` maps each fibre `Lf'_b`
+bijectively onto `Lf_{α b}`. -/
+theorem bijective_toPullback_obj : Function.Bijective (toPullback c.shape c.leaves).obj := by
+  refine ⟨fun u u' h => ?_, fun P => ?_⟩
+  · obtain @⟨b, s⟩ := u
+    obtain @⟨b', s'⟩ := u'
+    obtain rfl : b = b' := congrArg Pullback.shape h
+    have hl : F.leaves.elementsMk (c.shape.obj b) (c.leaves.app b s) =
+        F.leaves.elementsMk (c.shape.obj b) (c.leaves.app b s') :=
+      congrArg Pullback.leaf h
+    obtain rfl : s = s' := (c.bijective b).1 (eq_of_heq (Functor.Elements.mk.inj hl).2)
+    rfl
+  · obtain ⟨b', @⟨b, x⟩, e⟩ := P
+    change c.shape.obj b' = b at e
+    subst e
+    obtain ⟨s, rfl⟩ := (c.bijective b').2 x
+    exact ⟨F'.leaves.elementsMk b' s, rfl⟩
+
+/-- `α β' = polsh(μ)` for a morphism `(β', μ)` of the pullback between images of leaves. -/
+theorem toPullback_map_over {u u' : F'.leaves.Elements}
+    (f : (toPullback c.shape c.leaves).obj u ⟶ (toPullback c.shape c.leaves).obj u') :
+    c.shape.map (f.shape : u.obj ⟶ u'.obj) = f.leaf.hom :=
+  eq_of_heq f.over
+
+/-- **The functor to the pullback is fully faithful**: a morphism `(β', μ)` of the pullback from
+the image of a leaf `(b, s)` has `μ = (α β')_{θ_b s}`, the image of the lift `β'_s`. -/
+def fullyFaithfulToPullback : (toPullback c.shape c.leaves).FullyFaithful where
+  preimage {u u'} f := Functor.Elements.homMk (f.shape : u.obj ⟶ u'.obj) ((c.bijective u'.obj).1
+    ((NatTrans.naturality_apply c.leaves (f.shape : u.obj ⟶ u'.obj) u.val).trans
+      ((congrArg (fun g => F.leaves.map g (c.leaves.app u.obj u.val))
+        (c.toPullback_map_over f)).trans f.leaf.map_val)))
+  map_preimage f := Pullback.Hom.ext rfl (Functor.Elements.hom_ext (c.toPullback_map_over f))
+  preimage_map _ := Functor.Elements.hom_ext rfl
 
 section Induced
 
