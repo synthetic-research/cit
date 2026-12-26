@@ -15,6 +15,11 @@ sequent; and the preamble of that proof: "a proof of a mix net uses `χ - 1` bin
   has tensors, as a proof of it with `m` binary mix rules has `t + m + 1` axioms
   (`CountedProofLinking.card_eq`), and such a proof exists by Fleury and Retoré's theorem
   (`IsMixNet.exists_countedProofLinking`).
+* **`χ = 1` gives a proof net** (`IsMixNet.isProofNet_of_card_eq`; Paper III at main 53df42cb,
+  the proof of Theorem 8.29 (LOG-468), item (2): "In all cases `χ = 1` and `π` is a proof net"): a
+  mix net of a formula with one more pair than the formula has tensors is a proof net, as a proof
+  of it has no mix rule by the same count, and a mix net with a proof without mix is a proof net
+  (`IsMixNet.isProofNet_of_proofLinking`).
 
 The exponent of the rescaling, which these counts compute, is in
 `UniformPoints/SlackRescaling.lean`.
@@ -22,9 +27,10 @@ The exponent of the rescaling, which these counts compute, is in
 Core declarations used: `Sign`, `Sign.pos`. Package declarations used: `Formula`,
 `Formula.tensors` (from `Switchings.lean` and `FormulaSteps.lean`); `IsLinking`,
 `IsLinking.fst_mem`, `IsLinking.sign_fst`, `IsLinking.sign_snd`, `IsLinking.existsUnique`,
-`IsMixNet`, `Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons` (from `Linkings.lean`);
-`Sequent.tensors`, `CountedProofLinking.card_eq`, `IsMixNet.exists_countedProofLinking` (from
-`MixCounts.lean`).
+`IsMixNet`, `IsProofNet`, `Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons` (from
+`Linkings.lean`); `Sequent.tensors`, `CountedProofLinking.card_eq`,
+`CountedProofLinking.proofLinking_false`, `IsMixNet.exists_countedProofLinking`,
+`IsMixNet.isProofNet_of_proofLinking` (from `MixCounts.lean`).
 -/
 
 namespace TranscendentalSyntax.ProofNets
@@ -69,5 +75,20 @@ theorem IsMixNet.tensors_lt_card [DecidableEq Sym] {F : Formula Sym} {L : Finset
   simp only [Sequent.tensors, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
     add_zero] at hcard
   omega
+
+/-- **A mix net with `χ = 1` is a proof net** (Paper III at main 53df42cb, the proof of Theorem
+8.29 (LOG-468), item (2): "In all cases `χ = 1` and `π` is a proof net"): a mix net of `F` with
+one more pair than `F` has tensors has a proof with no mix rule, by the count of mix rules, and
+so is a proof net. -/
+theorem IsMixNet.isProofNet_of_card_eq [DecidableEq Sym] {F : Formula Sym}
+    {L : Finset (Sym × Sym)} (h : IsMixNet atom s F L) (hc : L.card = F.tensors + 1) :
+    IsProofNet atom s F L := by
+  obtain ⟨m, hm⟩ := h.exists_countedProofLinking
+  have hcard := hm.card_eq
+    (Sequent.distinctLeaves_cons.2 ⟨h.1, by simp, by simp [Sequent.DistinctLeaves]⟩)
+  simp only [Sequent.tensors, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    add_zero] at hcard
+  obtain rfl : m = 0 := by omega
+  exact h.isProofNet_of_proofLinking hm.proofLinking_false
 
 end TranscendentalSyntax.ProofNets
