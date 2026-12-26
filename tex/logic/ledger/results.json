@@ -1371,22 +1371,22 @@
     {
      "name": "Contraction.AtOne.image_polar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 318
+     "line": 294
     },
     {
      "name": "Contraction.AtOne.image_testPolar",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 337
+     "line": 313
     },
     {
      "name": "Contraction.AtOne.image_closure",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 356
+     "line": 332
     },
     {
      "name": "Contraction.AtOne.image_testClosure",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 363
+     "line": 339
     },
     {
      "name": "Contraction.AtOne.CalculusProg",
@@ -1634,22 +1634,22 @@
     {
      "name": "Contraction.AtOne.image_tensor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 461
+     "line": 437
     },
     {
      "name": "Contraction.AtOne.image_par",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 471
+     "line": 447
     },
     {
      "name": "Contraction.AtOne.image_polar_tensor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 482
+     "line": 458
     },
     {
      "name": "Contraction.AtOne.image_polar_par",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 493
+     "line": 469
     },
     {
      "name": "Contraction.AtOne.CalculusProg",
@@ -2685,17 +2685,17 @@
     {
      "name": "Contraction.AtOne.tightTypeOf",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 289
+     "line": 265
     },
     {
      "name": "Contraction.AtOne.image_tightTypeOf_points",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 395
+     "line": 371
     },
     {
      "name": "Contraction.AtOne.image_tightTypeOf_tests",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/ProgPolars.lean",
-     "line": 402
+     "line": 378
     },
     {
      "name": "Contraction.AtOne.CalculusProg",
@@ -3238,22 +3238,22 @@
     {
      "name": "Contraction.Logic.SlackType.monoidalCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
-     "line": 325
+     "line": 329
     },
     {
      "name": "Contraction.Logic.SlackType.symmetricCategory",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
-     "line": 373
+     "line": 377
     },
     {
      "name": "Contraction.Logic.SlackType.monoidalClosed",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
-     "line": 429
+     "line": 433
     },
     {
      "name": "Contraction.Logic.SlackType.starAutonomy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
-     "line": 601
+     "line": 624
     },
     {
      "name": "Contraction.AtOne.InterfaceProg.isDualising_unit",
@@ -3743,7 +3743,7 @@
     {
      "name": "Contraction.Logic.SlackType.starAutonomy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
-     "line": 601
+     "line": 624
     },
     {
      "name": "Contraction.Logic.SlackType.intervalStarAutonomy",
@@ -8204,12 +8204,12 @@
     {
      "name": "Contraction.UniformPoints.Trap.MeetsSafePoints",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean",
-     "line": 221
+     "line": 211
     },
     {
      "name": "Contraction.UniformPoints.Trap.shiftable_test",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean",
-     "line": 353
+     "line": 343
     },
     {
      "name": "Contraction.UniformPoints.Shiftable.par",
@@ -8346,7 +8346,7 @@
     {
      "name": "Contraction.UniformPoints.Trap.shiftable_test",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Traps.lean",
-     "line": 353
+     "line": 343
     },
     {
      "name": "ProofNets.CycleData.eq_of_straddles",
@@ -9484,17 +9484,17 @@
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 78
+     "line": 79
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq_sequent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 105
+     "line": 97
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_sequentPar_perm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 119
+     "line": 111
     },
     {
      "name": "ProofNets.IsProofNet.proofLinking",
@@ -9553,12 +9553,12 @@
     {
      "name": "Contraction.AtOne.mem_points_twoInterpretations_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 156
+     "line": 148
     },
     {
      "name": "Contraction.AtOne.not_forall_characterisesProofs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 255
+     "line": 247
     }
    ],
    "proofs": [
@@ -14181,9 +14181,110 @@
    "end_line": 803,
    "section": "8.3",
    "section_title": "Types",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for slack types on interfaces; at 16e0b024, in one set of symbols: of (1), that the type of a unit-free multiplicative formula with distinct leaves, and of a sequent, is a slack type, over every model of the rules (Contraction.UniformPoints.OneSetExecution): Contraction.UniformPoints.SlackInterpretation.meet and Contraction.UniformPoints.SlackInterpretation.meet_seqTests; (3): at the focus =lambda[ ], 0 < lambda < infinity, lambda^{-1}[ ] is a scalar whose product with every accepted scalar is [ ], a map from the unit of the par to that of the tensor, Contraction.UniformPoints.IsMixScalar, and the only one, Contraction.AtOne.CfgSeries.isMixScalar_inv_smul_one and Contraction.AtOne.CfgSeries.eq_inv_smul_one_of_isMixScalar; the product with such a scalar carries the points of the tensor of two slack types on disjoint interfaces to points of their par, Contraction.UniformPoints.add_mem_mapsOn_of_isMixScalar, and the tests of their par to tests of their tensor, Contraction.UniformPoints.add_mem_mapsOn_tests_of_isMixScalar, at 0a46dfd6, so for the types of formulas it is a map from the tensor to the par, Contraction.UniformPoints.SlackInterpretation.add_mem_points_par_of_tensor and Contraction.UniformPoints.SlackInterpretation.add_mem_tests_tensor_of_par; at e6aa2de4: (1) on interfaces, at every focus: the slack types over the paper's own Cfg on its interfaces form a star-autonomous category in Barr's formulation, Contraction.AtOne.InterfaceCfg.slackStarAutonomous, with the slack tensor and unit, the unit of the slack par as the dualising object, the internal hom from A to it as Barr's dual of A, whose points and tests are, up to currying, the tests and the points of A, and the forgetful functor strict monoidal and braided, Contraction.Logic.SlackType.starAutonomy, and faithful, Contraction.Logic.SlackType.hom_ext; (2), and the first sentence of (4) on interfaces, over every monoidal category with a focus on its scalars, Cfg among them, Contraction.Logic.SlackType.isMap_tensorUnit_slackParUnit_iff, Contraction.Logic.SlackType.isMap_tensorUnit_iff and Contraction.Logic.SlackType.isMap_slackParUnit_iff; by hand, proof in the paper: (1) and the first sentence of (4) on the objects of Kar(Cfg) that are not interfaces; on interfaces, the dual A* = (R*, X, U) on R* with A** = A, the paper's formulation, where Lean has the internal hom from A to the unit of the slack par, on R* tensor I, and no isomorphism of slack types between the two; the par as (A* tensor B*)* and its unit as (1s)*, which Lean defines without duals; the sums of points as the products u . v, where Lean composes u tensor v with the unitor I -> I tensor I; the second sentence of (4); and (3) on those objects and on interfaces with a common symbol, whose tensor the paper takes on relabelled copies; also Lean, for Cfg on finite types of signed ports, at e6aa2de4: its slack types form a star-autonomous category in the same way, Contraction.AtOne.CalculusCfg.slackStarAutonomous, and for a formula with distinct leaves, its slack type in one set of symbols above, in the model of the series under the product, read in Sym along the placement of its leaves, is a slack type over that Cfg, at the focus that the same predicate gives on its scalars, the type of a tensor the tensor of that category and that of a par the slack par, Contraction.AtOne.CalculusCfg.formulaType, Contraction.AtOne.CalculusCfg.formulaType_tensor and Contraction.AtOne.CalculusCfg.mem_formulaType_iff",
+   "lean": [
+    {
+     "name": "Contraction.UniformPoints.OneSetExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean",
+     "line": 56
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.meet",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
+     "line": 232
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.meet_seqTests",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
+     "line": 380
+    },
+    {
+     "name": "Contraction.UniformPoints.IsMixScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 87
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.isMixScalar_inv_smul_one",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 139
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.eq_inv_smul_one_of_isMixScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 150
+    },
+    {
+     "name": "Contraction.UniformPoints.add_mem_mapsOn_of_isMixScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 96
+    },
+    {
+     "name": "Contraction.UniformPoints.add_mem_mapsOn_tests_of_isMixScalar",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 124
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.add_mem_points_par_of_tensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 149
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.add_mem_tests_tensor_of_par",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceCfg.slackStarAutonomous",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/StarAutonomy.lean",
+     "line": 50
+    },
+    {
+     "name": "Contraction.Logic.SlackType.starAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
+     "line": 624
+    },
+    {
+     "name": "Contraction.Logic.SlackType.hom_ext",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Types.lean",
+     "line": 123
+    },
+    {
+     "name": "Contraction.Logic.SlackType.isMap_tensorUnit_slackParUnit_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
+     "line": 511
+    },
+    {
+     "name": "Contraction.Logic.SlackType.isMap_tensorUnit_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
+     "line": 499
+    },
+    {
+     "name": "Contraction.Logic.SlackType.isMap_slackParUnit_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Monoidal.lean",
+     "line": 487
+    },
+    {
+     "name": "Contraction.AtOne.CalculusCfg.slackStarAutonomous",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/StarAutonomy.lean",
+     "line": 98
+    },
+    {
+     "name": "Contraction.AtOne.CalculusCfg.formulaType",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackTypes.lean",
+     "line": 352
+    },
+    {
+     "name": "Contraction.AtOne.CalculusCfg.formulaType_tensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackTypes.lean",
+     "line": 362
+    },
+    {
+     "name": "Contraction.AtOne.CalculusCfg.mem_formulaType_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackTypes.lean",
+     "line": 444
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
@@ -14220,13 +14321,94 @@
    "title": "The \\intv\\ and \\tgt\\ types over $\\Kar(\\Cfg)$",
    "label": "cfg:lem-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 840,
-   "end_line": 869,
+   "line": 888,
+   "end_line": 917,
    "section": "8.3",
    "section_title": "Types",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: at e6aa2de4, (6) on the paper's own interfaces but its last sentence, at every focus: the interval types over the paper's Cfg on its interfaces, and the tight types, form star-autonomous categories in Barr's formulation, Contraction.AtOne.InterfaceCfg.intervalStarAutonomous and Contraction.AtOne.InterfaceCfg.tightStarAutonomous, with the tensor clp(A tensor_s B) and the unit of Definition cfg:def-closure-types, whose tests are the accepted scalars and whose points their polar, the tight types a full subcategory whose inclusion keeps the tensor, the unit, the braiding and the internal hom, the forgetful functors strict monoidal and braided, and the internal hom from A to the dualising object as Barr's dual of A, whose points and tests are, up to currying, the tests and the points of A, Contraction.Logic.SlackType.intervalStarAutonomy at Contraction.AtOne.InterfaceCfg.isDualising_unit, with its dualising objects in Contraction.AtOne.InterfaceCfg.starAutonomy; at main 67ceca11, (1) to (3) on interfaces but the last clause of (3), over every monoidal category with a focus on its scalars, Cfg among them, with U . V the sums of points and Stab(q) the absorbed scalars, the scalars c with q(s . c) for every accepted s, as the scalars of Cfg compose by the product, Contraction.AtOne.InterfaceCfg.scalarEquiv_comp: (1), transfer, Contraction.Logic.SlackType.isMap_ival_iff, and cl(cl U . cl V) = cl(U . V), Contraction.Logic.Focus.closure_pointSums_closure_left and Contraction.Logic.Focus.closure_pointSums_closure_right; (2), with cl(cl(U . V') or cl(U' . V)) for cl(U . V' or U' . V), Contraction.Logic.SlackType.intervalTensor_eq_ival, Contraction.Logic.SlackType.tensorTests_eq and Contraction.Logic.SlackType.IsMap.intervalTensor; (3), Contraction.Logic.Focus.polar_accepted, Contraction.Logic.Focus.testPolar_absorbed, Contraction.Logic.SlackType.intervalUnit_eq_ival_absorbed and Contraction.Logic.SlackType.isTight_intervalUnit; by hand, proof in the paper: on interfaces, the dual A* = <pol U', pol U> on Psi*, A** = A, a map acting on duals as the same series, and the forgetful functors keeping duals, where Lean has the internal hom clt(A -o bot) on Psi* tensor I; the sums of points as the products u . v, where Lean composes u tensor v with the unitor I -> I tensor I; the last sentence of (6); the last clause of (3), (4) and (5), which Lean does not state; and the objects of Kar(Cfg) that are not interfaces",
+   "lean": [
+    {
+     "name": "Contraction.AtOne.InterfaceCfg.intervalStarAutonomous",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/StarAutonomy.lean",
+     "line": 55
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceCfg.tightStarAutonomous",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/StarAutonomy.lean",
+     "line": 60
+    },
+    {
+     "name": "Contraction.Logic.SlackType.intervalStarAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/IntervalMonoidal.lean",
+     "line": 626
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceCfg.isDualising_unit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/StarAutonomy.lean",
+     "line": 43
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceCfg.starAutonomy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/StarAutonomy.lean",
+     "line": 68
+    },
+    {
+     "name": "Contraction.AtOne.InterfaceCfg.scalarEquiv_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Interfaces.lean",
+     "line": 462
+    },
+    {
+     "name": "Contraction.Logic.SlackType.isMap_ival_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Intervals.lean",
+     "line": 111
+    },
+    {
+     "name": "Contraction.Logic.Focus.closure_pointSums_closure_left",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 223
+    },
+    {
+     "name": "Contraction.Logic.Focus.closure_pointSums_closure_right",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 218
+    },
+    {
+     "name": "Contraction.Logic.SlackType.intervalTensor_eq_ival",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 511
+    },
+    {
+     "name": "Contraction.Logic.SlackType.tensorTests_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 488
+    },
+    {
+     "name": "Contraction.Logic.SlackType.IsMap.intervalTensor",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 434
+    },
+    {
+     "name": "Contraction.Logic.Focus.polar_accepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 239
+    },
+    {
+     "name": "Contraction.Logic.Focus.testPolar_absorbed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Scalars.lean",
+     "line": 243
+    },
+    {
+     "name": "Contraction.Logic.SlackType.intervalUnit_eq_ival_absorbed",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 687
+    },
+    {
+     "name": "Contraction.Logic.SlackType.isTight_intervalUnit",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Types/Tensor.lean",
+     "line": 531
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
@@ -14264,8 +14446,8 @@
    "title": "Interpretations and lifts over $\\Kar(\\Cfg)$",
    "label": "cfg:def-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 890,
-   "end_line": 914,
+   "line": 974,
+   "end_line": 998,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -14303,8 +14485,8 @@
    "title": "Lifts are comonads, and points of \\slack\\ types are rigid",
    "label": "cfg:prop-rigid",
    "file": "sections/s8-configurations.tex",
-   "line": 916,
-   "end_line": 929,
+   "line": 1000,
+   "end_line": 1013,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14313,8 +14495,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 932,
-     "end_line": 949
+     "line": 1016,
+     "end_line": 1033
     },
     {
      "file": "sections/app-proofs-configurations.tex",
@@ -14358,8 +14540,8 @@
    "title": "Least and greatest lifts of the \\intv\\ and \\tgt\\ kinds",
    "label": "cfg:prop-closure-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 955,
-   "end_line": 1003,
+   "line": 1039,
+   "end_line": 1087,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14394,13 +14576,79 @@
    "title": "MELL is sound over $\\Kar(\\Cfg)$",
    "label": "cfg:thm-sound",
    "file": "sections/s8-configurations.tex",
-   "line": 1012,
-   "end_line": 1035,
+   "line": 1096,
+   "end_line": 1119,
    "section": "8.4",
    "section_title": "Lifts and soundness",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for unit-free multiplicative linear logic in one set of symbols, for the interpretations of Definition 8.17 with every atom on one symbol, Contraction.AtOne.CfgSeries.slackInterpretation, at 16e0b024, where the points of a nonempty sequent with distinct leaves are those of the par of its formulas, Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par, at 0a46dfd6: (1) for a proof without cut of a sequent with distinct leaves, with the linking pi, the series e^pi is a point in every interpretation, at every focus, Contraction.AtOne.CfgSeries.prod_wire_mem_seqPoints, where e^pi is the product of the identities of the pairs of pi, Contraction.AtOne.CfgSeries.linkSeries_eq, and the exponential of the series of pi, Contraction.AtOne.CfgSeries.prod_wire_eq_exp; and the cut rule, as one step, gives a point of its conclusion from points of its premises, with no cut elimination, Contraction.AtOne.CfgSeries.expect_mem_seqPoints_cut; (2) for the proof of the empty sequent by the nullary mix rule alone, Contraction.UniformPoints.SlackInterpretation.seqPoints_nil; (3) for a proof without cut, with the binary mix rule read as lambda^{-1} times the product: a proof with m binary mix rules has the point lambda^{-m} e^pi, Contraction.AtOne.CfgSeries.smul_prod_wire_mem_seqPoints; read over every model of the rules (Contraction.UniformPoints.OneSetExecution), for the interpretations with the snake property: Contraction.UniformPoints.SlackInterpretation.mixSeries_mem_seqPoints, Contraction.UniformPoints.SlackInterpretation.linkSeries_mem_seqPoints and Contraction.UniformPoints.SlackInterpretation.cut_mem_seqPoints, which Contraction.AtOne.CfgSeries.snake_slackInterpretation applies over Kar(Cfg) by the identity law; the rest, proofs with cuts as a whole, the exponentials, the units, the lifts, the nullary mix rule in other proofs, the last sentence of (3), and (4), by hand, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.AtOne.CfgSeries.slackInterpretation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 256
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 336
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.prod_wire_mem_seqPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 364
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.linkSeries_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 177
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.prod_wire_eq_exp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 183
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.expect_mem_seqPoints_cut",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 423
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.seqPoints_nil",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
+     "line": 363
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.smul_prod_wire_mem_seqPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 379
+    },
+    {
+     "name": "Contraction.UniformPoints.OneSetExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean",
+     "line": 56
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.mixSeries_mem_seqPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 498
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.linkSeries_mem_seqPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 532
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.cut_mem_seqPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 731
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.snake_slackInterpretation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 307
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
@@ -14447,8 +14695,8 @@
    "title": "MELL is sound in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-sound-closure",
    "file": "sections/s8-configurations.tex",
-   "line": 1041,
-   "end_line": 1065,
+   "line": 1153,
+   "end_line": 1177,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14487,8 +14735,8 @@
    "title": "Proofs with units",
    "label": "cfg:lem-unit-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1098,
-   "end_line": 1128,
+   "line": 1210,
+   "end_line": 1240,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14536,8 +14784,8 @@
    "title": "Test comonoids and comparison lifts",
    "label": "cfg:def-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1142,
-   "end_line": 1167,
+   "line": 1254,
+   "end_line": 1279,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -14562,8 +14810,8 @@
    "title": "Comparison lifts are lifts",
    "label": "cfg:prop-comparison",
    "file": "sections/s8-configurations.tex",
-   "line": 1169,
-   "end_line": 1174,
+   "line": 1281,
+   "end_line": 1286,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14601,8 +14849,8 @@
    "title": "Meets of lifts",
    "label": "cfg:prop-meets",
    "file": "sections/s8-configurations.tex",
-   "line": 1177,
-   "end_line": 1195,
+   "line": 1289,
+   "end_line": 1307,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14638,8 +14886,8 @@
    "title": "Every lift is a meet of comparison lifts",
    "label": "cfg:thm-every-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1202,
-   "end_line": 1211,
+   "line": 1314,
+   "end_line": 1323,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14674,8 +14922,8 @@
    "title": "Liftings of monads",
    "label": "cfg:rem-ksu",
    "file": "sections/s8-configurations.tex",
-   "line": 1214,
-   "end_line": 1228,
+   "line": 1326,
+   "end_line": 1340,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "none",
@@ -14703,8 +14951,8 @@
    "title": "The lifts of this section",
    "label": "cfg:ex-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1230,
-   "end_line": 1273,
+   "line": 1342,
+   "end_line": 1385,
    "section": "8.4",
    "section_title": "Lifts and soundness",
    "status_class": "by hand",
@@ -14741,13 +14989,114 @@
    "title": "Multiplicative linear logic over configurations",
    "label": "cfg:thm-mll",
    "file": "sections/s8-configurations.tex",
-   "line": 1289,
-   "end_line": 1312,
+   "line": 1401,
+   "end_line": 1424,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: the inclusions from nets, in one set of symbols, for every formula, and so for every sequent, the par of its formulas, TranscendentalSyntax.ProofNets.Sequent.par, whose points are those of the sequent when its leaves are distinct, Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par, at 0a46dfd6, and for the interpretations of Definition 8.17 with every atom on one symbol, Contraction.AtOne.CfgSeries.slackInterpretations, at 16e0b024: in (1) and (2), at every focus, the empty one included, the series e^pi of a proof net pi is a uniform point, Contraction.AtOne.CfgSeries.prod_wire_mem_slackUniformPoints, through sequentialization; in (3), at =lambda[ ], 0 < lambda < infinity, the series lambda^{1 - chi} e^pi of a mix net pi is a uniform point, Contraction.AtOne.CfgSeries.smul_prod_wire_mem_slackUniformPoints, through Fleury and Retor\\'e's theorem; read over every model of the rules (Contraction.UniformPoints.OneSetExecution): Contraction.UniformPoints.IsProofNet.linkSeries_mem_slackUniformPoints and Contraction.UniformPoints.IsMixNet.mixSeries_mem_slackUniformPoints; e^pi is the product of the identities of the pairs of pi, Contraction.AtOne.CfgSeries.linkSeries_eq, and the exponential of the series of pi, Contraction.AtOne.CfgSeries.prod_wire_eq_exp; (4), at 4a0d601a, in one set of symbols, for these interpretations with the one atom alpha: at every focus that accepts no scalar but 0, the uniform points of the sequent of (4) include e^pi + c[ ] for the linking pi of every proof of it and every c, Contraction.AtOne.CfgSeries.add_smul_one_mem_slackUniformPoints, so e^pi + [ ] for the proof net pi with the pairs 5-1, 2-3 and 6-4 of its leaves 1 to 6, Contraction.AtOne.CfgSeries.proofLinking_witnessNet, which is no multiple of e^pi' for any linking pi', Contraction.AtOne.CfgSeries.prod_wire_add_one_ne_smul; so (4) at every such focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul, so at =0, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_eq_zero, and at the empty focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_empty; the converse of (1), at 22202409, in one set of symbols, for these interpretations, at every focus, the empty one included, read for |- G, l_1, ..., l_n, G first, whose points are those of the paper's order, Contraction.UniformPoints.SlackInterpretation.seqPoints_perm, with G a formula without pars, so a tensor of its leaves m_1, ..., m_n, and all leaves distinct: a uniform point is the series e^pi of the linking pi of a proof without mix, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff, so of a proof net of the par of the sequent in this order, by Danos and Regnier's theorem, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff_isProofNet; the linkings of proofs do not depend on the order (exchange); and e^w is the only uniform point of |- alpha*, alpha, Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; the rest, the converse inclusions of (2) and (3), by hand, proof in the paper",
+   "lean": [
+    {
+     "name": "ProofNets.Sequent.par",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/ParInversion.lean",
+     "line": 47
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 336
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.slackInterpretations",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 281
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.prod_wire_mem_slackUniformPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 394
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.smul_prod_wire_mem_slackUniformPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 409
+    },
+    {
+     "name": "Contraction.UniformPoints.OneSetExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Execution.lean",
+     "line": 56
+    },
+    {
+     "name": "Contraction.UniformPoints.IsProofNet.linkSeries_mem_slackUniformPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 546
+    },
+    {
+     "name": "Contraction.UniformPoints.IsMixNet.mixSeries_mem_slackUniformPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/SlackSoundness.lean",
+     "line": 560
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.linkSeries_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 177
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.prod_wire_eq_exp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/SlackInterpretations.lean",
+     "line": 183
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.add_smul_one_mem_slackUniformPoints",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/ZeroFocus.lean",
+     "line": 281
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.proofLinking_witnessNet",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/ZeroFocus.lean",
+     "line": 130
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.prod_wire_add_one_ne_smul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/ZeroFocus.lean",
+     "line": 301
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/ZeroFocus.lean",
+     "line": 312
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_eq_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/ZeroFocus.lean",
+     "line": 325
+    },
+    {
+     "name": "Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_empty",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/ZeroFocus.lean",
+     "line": 335
+    },
+    {
+     "name": "Contraction.UniformPoints.SlackInterpretation.seqPoints_perm",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
+     "line": 318
+    },
+    {
+     "name": "Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/LeafTensors.lean",
+     "line": 428
+    },
+    {
+     "name": "Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff_isProofNet",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/LeafTensors.lean",
+     "line": 460
+    },
+    {
+     "name": "Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/LeafTensors.lean",
+     "line": 477
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
@@ -14781,8 +15130,8 @@
    "title": "Convex foci",
    "label": "cfg:prop-convex",
    "file": "sections/s8-configurations.tex",
-   "line": 1344,
-   "end_line": 1354,
+   "line": 1503,
+   "end_line": 1513,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -14791,8 +15140,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 1357,
-     "end_line": 1374
+     "line": 1516,
+     "end_line": 1533
     }
    ],
    "cites": [
@@ -14817,8 +15166,8 @@
    "title": "Intuitionistic multiplicative linear logic with units",
    "label": "cfg:prop-imll-units",
    "file": "sections/s8-configurations.tex",
-   "line": 1404,
-   "end_line": 1439,
+   "line": 1563,
+   "end_line": 1598,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -14857,8 +15206,8 @@
    "title": "The unit",
    "label": "cfg:rem-mll-unit",
    "file": "sections/s8-configurations.tex",
-   "line": 1476,
-   "end_line": 1532,
+   "line": 1635,
+   "end_line": 1691,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -14906,8 +15255,8 @@
    "title": "The crossed linking at finite foci",
    "label": "cfg:thm-crossed",
    "file": "sections/s8-configurations.tex",
-   "line": 1556,
-   "end_line": 1581,
+   "line": 1715,
+   "end_line": 1740,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -14953,8 +15302,8 @@
    "title": "Merging copies",
    "label": "cfg:lem-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 1626,
-   "end_line": 1638,
+   "line": 1785,
+   "end_line": 1797,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -14998,8 +15347,8 @@
    "title": "Proofs with tensor conclusions",
    "label": "cfg:lem-tensor-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1665,
-   "end_line": 1673,
+   "line": 1824,
+   "end_line": 1832,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15036,8 +15385,8 @@
    "title": "The count lift",
    "label": "cfg:thm-count-depth",
    "file": "sections/s8-configurations.tex",
-   "line": 1676,
-   "end_line": 1688,
+   "line": 1835,
+   "end_line": 1847,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15083,8 +15432,8 @@
    "title": "Sharpness",
    "label": "cfg:rem-count-sharp",
    "file": "sections/s8-configurations.tex",
-   "line": 1713,
-   "end_line": 1723,
+   "line": 1872,
+   "end_line": 1882,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15111,8 +15460,8 @@
    "title": "Sequents without uniform points, and classical MELL",
    "label": "cfg:prop-no-points",
    "file": "sections/s8-configurations.tex",
-   "line": 1731,
-   "end_line": 1745,
+   "line": 1890,
+   "end_line": 1904,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15149,8 +15498,8 @@
    "title": "Proofs with an exponential conclusion",
    "label": "cfg:lem-promotion-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1773,
-   "end_line": 1778,
+   "line": 1932,
+   "end_line": 1937,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15186,8 +15535,8 @@
    "title": "Four lifts suffice",
    "label": "cfg:thm-four-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1796,
-   "end_line": 1816,
+   "line": 1955,
+   "end_line": 1975,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15227,8 +15576,8 @@
    "title": "One lift for each focus with four scalars",
    "label": "cfg:thm-one-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 1837,
-   "end_line": 1849,
+   "line": 1996,
+   "end_line": 2008,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15265,8 +15614,8 @@
    "title": "Single lifts",
    "label": "cfg:thm-single-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 1866,
-   "end_line": 1887,
+   "line": 2025,
+   "end_line": 2046,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15302,8 +15651,8 @@
    "title": "Deeper exponentials",
    "label": "cfg:thm-deeper",
    "file": "sections/s8-configurations.tex",
-   "line": 1896,
-   "end_line": 1918,
+   "line": 2055,
+   "end_line": 2077,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15338,8 +15687,8 @@
    "title": "Trees of a formula",
    "label": "cfg:lem-formula-trees",
    "file": "sections/s8-configurations.tex",
-   "line": 1958,
-   "end_line": 1977,
+   "line": 2117,
+   "end_line": 2136,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15386,8 +15735,8 @@
    "title": "Patterns and templates",
    "label": "cfg:def-templates",
    "file": "sections/s8-configurations.tex",
-   "line": 2022,
-   "end_line": 2047,
+   "line": 2181,
+   "end_line": 2206,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -15410,8 +15759,8 @@
    "title": "Proofs act through their responses",
    "label": "cfg:lem-responses",
    "file": "sections/s8-configurations.tex",
-   "line": 2053,
-   "end_line": 2063,
+   "line": 2212,
+   "end_line": 2222,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15447,8 +15796,8 @@
    "title": "Responses with templates come from proofs",
    "label": "cfg:lem-reconstruction",
    "file": "sections/s8-configurations.tex",
-   "line": 2070,
-   "end_line": 2074,
+   "line": 2229,
+   "end_line": 2233,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15484,8 +15833,8 @@
    "title": "The forest and repetition lifts",
    "label": "cfg:def-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2122,
-   "end_line": 2135,
+   "line": 2281,
+   "end_line": 2294,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -15510,8 +15859,8 @@
    "title": "The forest and repetition lifts are lifts",
    "label": "cfg:prop-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2140,
-   "end_line": 2146,
+   "line": 2299,
+   "end_line": 2305,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15548,8 +15897,8 @@
    "title": "Two lifts for positive sequents",
    "label": "cfg:thm-two-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2149,
-   "end_line": 2163,
+   "line": 2308,
+   "end_line": 2322,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15593,8 +15942,8 @@
    "title": "Both lifts are needed",
    "label": "cfg:rem-both-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2184,
-   "end_line": 2200,
+   "line": 2343,
+   "end_line": 2359,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15639,8 +15988,8 @@
    "title": "Rational means do not suffice",
    "label": "cfg:prop-rational-means",
    "file": "sections/s8-configurations.tex",
-   "line": 2206,
-   "end_line": 2214,
+   "line": 2365,
+   "end_line": 2373,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15680,8 +16029,8 @@
    "title": "The exponential in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 2244,
-   "end_line": 2263,
+   "line": 2403,
+   "end_line": 2422,
    "section": "8.8",
    "section_title": "The \\intv\\ and \\tgt\\ kinds",
    "status_class": "by hand",
@@ -15722,8 +16071,8 @@
    "title": "Copies under the comonoid maps",
    "label": "cfg:cor-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 2333,
-   "end_line": 2343,
+   "line": 2492,
+   "end_line": 2502,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15732,8 +16081,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2346,
-     "end_line": 2355
+     "line": 2505,
+     "end_line": 2514
     }
    ],
    "cites": [
@@ -15757,8 +16106,8 @@
    "title": "Plain terms survive",
    "label": "cfg:lem-survive",
    "file": "sections/s8-configurations.tex",
-   "line": 2423,
-   "end_line": 2435,
+   "line": 2582,
+   "end_line": 2594,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15795,8 +16144,8 @@
    "title": "Two ways to remove plain terms",
    "label": "cfg:cor-clean",
    "file": "sections/s8-configurations.tex",
-   "line": 2443,
-   "end_line": 2455,
+   "line": 2602,
+   "end_line": 2614,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15805,8 +16154,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2458,
-     "end_line": 2461
+     "line": 2617,
+     "end_line": 2620
     }
    ],
    "cites": [
@@ -15831,8 +16180,8 @@
    "title": "Support and runs",
    "label": "cfg:lem-runs",
    "file": "sections/s8-configurations.tex",
-   "line": 2463,
-   "end_line": 2476,
+   "line": 2622,
+   "end_line": 2635,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15872,8 +16221,8 @@
    "title": "Decoding at a generic input",
    "label": "cfg:lem-decode",
    "file": "sections/s8-configurations.tex",
-   "line": 2485,
-   "end_line": 2490,
+   "line": 2644,
+   "end_line": 2649,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15906,8 +16255,8 @@
    "title": "Cut elimination with parameters",
    "label": "cfg:lem-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2497,
-   "end_line": 2501,
+   "line": 2656,
+   "end_line": 2660,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15955,8 +16304,8 @@
    "title": "Exposing a name",
    "label": "cfg:lem-expose",
    "file": "sections/s8-configurations.tex",
-   "line": 2518,
-   "end_line": 2533,
+   "line": 2677,
+   "end_line": 2692,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -15992,8 +16341,8 @@
    "title": "Recognition at a generic point",
    "label": "cfg:thm-generic",
    "file": "sections/s8-configurations.tex",
-   "line": 2540,
-   "end_line": 2551,
+   "line": 2699,
+   "end_line": 2710,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16034,8 +16383,8 @@
    "title": "Reading at fresh names",
    "label": "cfg:cor-fresh",
    "file": "sections/s8-configurations.tex",
-   "line": 2564,
-   "end_line": 2572,
+   "line": 2723,
+   "end_line": 2731,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16044,8 +16393,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2575,
-     "end_line": 2580
+     "line": 2734,
+     "end_line": 2739
     }
    ],
    "cites": [
@@ -16069,8 +16418,8 @@
    "title": "Points of a term interpretation",
    "label": "cfg:lem-term-points",
    "file": "sections/s8-configurations.tex",
-   "line": 2603,
-   "end_line": 2614,
+   "line": 2762,
+   "end_line": 2773,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16108,8 +16457,8 @@
    "title": "Points are derivations",
    "label": "cfg:lem-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2620,
-   "end_line": 2625,
+   "line": 2779,
+   "end_line": 2784,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16145,8 +16494,8 @@
    "title": "Operations with atomic results",
    "label": "cfg:thm-atomic",
    "file": "sections/s8-configurations.tex",
-   "line": 2632,
-   "end_line": 2637,
+   "line": 2791,
+   "end_line": 2796,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16186,8 +16535,8 @@
    "title": "Definability",
    "label": "cfg:cor-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2647,
-   "end_line": 2651,
+   "line": 2806,
+   "end_line": 2810,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16196,8 +16545,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2654,
-     "end_line": 2663
+     "line": 2813,
+     "end_line": 2822
     }
    ],
    "cites": [
@@ -16222,8 +16571,8 @@
    "title": "Removing a continuation",
    "label": "cfg:lem-continuation",
    "file": "sections/s8-configurations.tex",
-   "line": 2683,
-   "end_line": 2692,
+   "line": 2842,
+   "end_line": 2851,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16255,8 +16604,8 @@
    "title": "Readings at the foci",
    "label": "cfg:lem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2699,
-   "end_line": 2714,
+   "line": 2858,
+   "end_line": 2873,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16294,8 +16643,8 @@
    "title": "Two monoid foci",
    "label": "cfg:thm-monoid-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2721,
-   "end_line": 2731,
+   "line": 2880,
+   "end_line": 2890,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16334,8 +16683,8 @@
    "title": "Two unit monoids",
    "label": "cfg:thm-unit-monoids",
    "file": "sections/s8-configurations.tex",
-   "line": 2761,
-   "end_line": 2773,
+   "line": 2920,
+   "end_line": 2932,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16371,8 +16720,8 @@
    "title": "What the observations supply",
    "label": "cfg:rem-supply",
    "file": "sections/s8-configurations.tex",
-   "line": 2782,
-   "end_line": 2816,
+   "line": 2941,
+   "end_line": 2975,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16401,8 +16750,8 @@
    "title": "Intrinsic observations",
    "label": "cfg:rem-intrinsic",
    "file": "sections/s8-configurations.tex",
-   "line": 2848,
-   "end_line": 2853,
+   "line": 3007,
+   "end_line": 3012,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16429,8 +16778,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s8-configurations.tex",
-   "line": 2876,
-   "end_line": 2907,
+   "line": 3035,
+   "end_line": 3066,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -16468,8 +16817,8 @@
    "title": "Series of proofs with additives",
    "label": "cfg:def-mall-series",
    "file": "sections/s8-configurations.tex",
-   "line": 2939,
-   "end_line": 2960,
+   "line": 3098,
+   "end_line": 3119,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "none",
@@ -16499,8 +16848,8 @@
    "title": "Cut elimination with additives",
    "label": "cfg:lem-mall-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2962,
-   "end_line": 2967,
+   "line": 3121,
+   "end_line": 3126,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -16534,8 +16883,8 @@
    "title": "Gustave's function",
    "label": "cfg:thm-gustave",
    "file": "sections/s8-configurations.tex",
-   "line": 2979,
-   "end_line": 3001,
+   "line": 3138,
+   "end_line": 3160,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -16570,8 +16919,8 @@
    "title": "Proof structures",
    "label": "cfg:def-structures",
    "file": "sections/s8-configurations.tex",
-   "line": 3085,
-   "end_line": 3114,
+   "line": 3244,
+   "end_line": 3273,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "none",
@@ -16596,8 +16945,8 @@
    "title": "Equal series, equal structures",
    "label": "cfg:thm-equal-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3116,
-   "end_line": 3130,
+   "line": 3275,
+   "end_line": 3289,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16633,8 +16982,8 @@
    "title": "Structures and relations",
    "label": "cfg:lem-structure-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3153,
-   "end_line": 3158,
+   "line": 3312,
+   "end_line": 3317,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16666,8 +17015,8 @@
    "title": "A structure fixes the series",
    "label": "cfg:lem-structure-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3208,
-   "end_line": 3211,
+   "line": 3367,
+   "end_line": 3370,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16707,8 +17056,8 @@
    "title": "The series of a proof fixes its relation",
    "label": "cfg:lem-series-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3277,
-   "end_line": 3292,
+   "line": 3436,
+   "end_line": 3451,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16747,8 +17096,8 @@
    "title": "Proofs with cuts",
    "label": "cfg:rem-equal-series-cuts",
    "file": "sections/s8-configurations.tex",
-   "line": 3321,
-   "end_line": 3335,
+   "line": 3480,
+   "end_line": 3494,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16774,8 +17123,8 @@
    "title": "Finite sets",
    "label": "cfg:rem-finite-sets",
    "file": "sections/s8-configurations.tex",
-   "line": 3338,
-   "end_line": 3360,
+   "line": 3497,
+   "end_line": 3519,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16800,8 +17149,8 @@
    "title": "Two elements do not separate",
    "label": "cfg:prop-two-elements",
    "file": "sections/s8-configurations.tex",
-   "line": 3363,
-   "end_line": 3379,
+   "line": 3522,
+   "end_line": 3538,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16834,8 +17183,8 @@
    "title": "Configurations are relational points",
    "label": "cfg:lem-relational-points",
    "file": "sections/s8-configurations.tex",
-   "line": 3412,
-   "end_line": 3421,
+   "line": 3571,
+   "end_line": 3580,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16874,8 +17223,8 @@
    "title": "Two configurations identify a proof",
    "label": "cfg:cor-two-configurations",
    "file": "sections/s8-configurations.tex",
-   "line": 3431,
-   "end_line": 3438,
+   "line": 3590,
+   "end_line": 3597,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -16911,8 +17260,8 @@
    "title": "One configuration does not suffice",
    "label": "cfg:rem-one-configuration",
    "file": "sections/s8-configurations.tex",
-   "line": 3462,
-   "end_line": 3488,
+   "line": 3621,
+   "end_line": 3647,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
