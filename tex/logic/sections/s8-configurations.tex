@@ -1515,10 +1515,11 @@ linear logic.
 % of wires, Contraction.AtOne.CfgMixNets.exists_eq_prod_wires; the ground tests
 % are computed for distinct variables at the tested leaves only, so (b) and (b')
 % come first, from one tested leaf, with Gr_t({c, y}), and (a) and (a') after;
-% at 8e17a117, (S3), for the same uniform points: the literals at one leaf l, in
+% at b9f64174, (S3), for the same uniform points: the literals at one leaf l, in
 % all configurations, share their variables with literals at one leaf pi(l),
-% chosen from one configuration, by the all-or-none choice of (S2) at one leaf,
-% with one constant where the paper labels the leaves by two,
+% chosen from one configuration, by the all-or-none choice of the one-leaf
+% ground test, Contraction.AtOne.CfgMixNets.exists_wiredLeaves, with one
+% constant where the paper labels the leaves by two,
 % Contraction.AtOne.CfgMixNets.NormalFamily.a_eq_partnerLeaf; pi is an
 % involution of the leaves that keeps atoms, flips signs and sends each leaf out
 % of its block in every switching,
@@ -1528,9 +1529,9 @@ linear logic.
 % Contraction.AtOne.CfgMixNets.NormalFamily.exists_eq_prod_wires, is a product
 % of powers of the wires of the linking,
 % Contraction.AtOne.CfgMixNets.eq_prod_partnerLinking; together,
-% Contraction.AtOne.CfgMixNets.exists_linking; by hand only: steps (S4) and (S5)
-% at =[ ], the converse of (3) at =lambda[ ] by the rescaling, and the converse
-% of (2)
+% Contraction.AtOne.CfgMixNets.exists_linking_of_uniform; by hand only: steps
+% (S4) and (S5) at =[ ], the converse of (3) at =lambda[ ] by the rescaling, and
+% the converse of (2)
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
