@@ -47,11 +47,11 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 (`LabelledProgrammes.lean`); `LabelledProgramme.execution`, `finiteInEachDegree_interactions` and
 `series_execution` (`ProgrammeExecutions.lean`); `LabelledLists` and
 `PlacedLabelledList.label_toConfiguration_of_mem` (`LabelledLists.lean`); `labelledSystem` with
-`labelledSystem_mem_typesOn`, `labelledSystem_compl_mk`, `labelledSystem_typesKept`,
-`labelledSystem_natural`, `labelledSystem_local` and `labelledSystem_staged`
-(`LabelledContractionSystem.lean`); `Label` with `Label.ind`, `Label.mk` and `Label.sym`,
-`Item.Complementary` and `PlacedLabelledList` (`PlacedLabelledConfiguration.lean`); and `Item.head`
-(`Matching.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
+`labelledSystem_mem_typesOn`, `labelledSystem_exists_compl_mem_typesOn`,
+`labelledSystem_typesKept`, `labelledSystem_natural`, `labelledSystem_local` and
+`labelledSystem_staged` (`LabelledContractionSystem.lean`); and `Label` with `Label.mk`, and
+`PlacedLabelledList` (`PlacedLabelledConfiguration.lean`). From
+`TranscendentalSyntaxMathlib/ContractionSystems/`:
 `LinearContractionSystem` (`ContractionSystem.lean`); `typesOn` (`SelectedContractions.lean`);
 `Full.covering` (`ExactConditions.lean`); `NoPositionOn` (`ModuleLaw.lean`); `algebraExecution`,
 `constantCoeff_algebraExecution`, `algebraExecution_algebraExecution` and `algebraExecution_empty`
@@ -61,33 +61,16 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `GroupoidOver.series_sum`, `GroupoidOver.series_mem_seriesIn_typedAlgebra`,
 `GroupoidOver.typesIn_labels` and `full_of_presented_subset` (`WeightedStaging.lean`). From
 `TranscendentalSyntaxMathlib/Algebra/`: `GroupoidOver` (`GroupoidsOver.lean`), and `sumGroupoid`
-and `finite_hom_sum` (`GroupoidSums.lean`). The core declarations used are `Item`, `Literal`,
-`Literal.Complementary`, `Sign.flip`, `Sign.flip_ne`, `Term.var` and `Term.subst`.
+and `finite_hom_sum` (`GroupoidSums.lean`). No core declaration is used.
 -/
 
 namespace Contraction
 
-open CategoryTheory PowerSeries TranscendentalSyntax
+open CategoryTheory PowerSeries
 
 universe u v u' v' u'' v''
 
 variable {k : Type*} [Field k] {Symbol : Type u} {Pos : Type v} [DecidableEq Pos]
-
-/-- **A literal on `A` has a partner on `A`** in stellar resolution: `f^s(t)` is complementary to
-`f^{s̄}(x)`. -/
-theorem labelledSystem_exists_compl_mem_typesOn {A : Set Symbol} {a : Label Symbol}
-    (ha : a ∈ (labelledSystem k Symbol Pos).typesOn A) :
-    ∃ b ∈ (labelledSystem k Symbol Pos).typesOn A, (labelledSystem k Symbol Pos).Compl b a := by
-  induction a using Label.ind with
-  | h e =>
-    obtain ⟨f, hf, he⟩ := labelledSystem_mem_typesOn.1 ha
-    cases e with
-    | term t => simp [Label.sym, Item.head] at he
-    | literal l =>
-      refine ⟨Label.mk (.literal ⟨l.sign.flip, l.symbol, .var 0⟩),
-        labelledSystem_mem_typesOn.2 ⟨f, hf, he⟩, ?_⟩
-      exact labelledSystem_compl_mk.2
-        ⟨_, _, rfl, rfl, Sign.flip_ne l.sign, rfl, fun _ => l.arg.subst Term.var, Term.var, rfl⟩
 
 namespace LabelledProgramme
 

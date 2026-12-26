@@ -1055,12 +1055,12 @@
     {
      "name": "Contraction.labelledSystem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
-     "line": 75
+     "line": 77
     },
     {
      "name": "Contraction.labelledSystem_axioms",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
-     "line": 315
+     "line": 332
     },
     {
      "name": "Contraction.labelledAlgEquiv",
@@ -3595,7 +3595,7 @@
     {
      "name": "Contraction.labelledSystem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
-     "line": 75
+     "line": 77
     },
     {
      "name": "Contraction.LinearContractionSystem.full_of_presented_subset",
@@ -4206,7 +4206,7 @@
     {
      "name": "Contraction.labelledSystem_realised",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
-     "line": 287
+     "line": 304
     },
     {
      "name": "Contraction.labelledSystem_coefficientwise_algebraMultiplicityExpectation_eq_iff",
@@ -4565,7 +4565,7 @@
     {
      "name": "Contraction.labelledSystem_axioms",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
-     "line": 315
+     "line": 332
     },
     {
      "name": "Contraction.labelledSystem_coefficientwise_algebraExpectation_eq_self_iff",
@@ -4752,7 +4752,7 @@
     {
      "name": "Contraction.labelledSystem_axioms",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
-     "line": 315
+     "line": 332
     },
     {
      "name": "Contraction.labelledSystem_noPositionOn_iff",
@@ -5109,7 +5109,7 @@
     {
      "name": "Contraction.LabelledProgramme.Private",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 101
+     "line": 84
     },
     {
      "name": "Contraction.LabelledProgramme.sum",
@@ -5129,12 +5129,12 @@
     {
      "name": "Contraction.LabelledProgramme.series_execution_sum_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 183
+     "line": 166
     },
     {
      "name": "Contraction.LabelledProgramme.requirement_execution_sum_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 166
+     "line": 149
     },
     {
      "name": "Contraction.LabelledProgramme.series_execution",
@@ -5154,7 +5154,7 @@
     {
      "name": "Contraction.LabelledProgramme.Private.toProgramme",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 137
+     "line": 120
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.algebraExecution_algebraExecution_sum",
@@ -8468,37 +8468,37 @@
     {
      "name": "Contraction.LabelledProgramme.series_execution_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 233
+     "line": 216
     },
     {
      "name": "Contraction.LabelledProgramme.series_execution_empty",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 218
+     "line": 201
     },
     {
      "name": "Contraction.LabelledProgramme.series_execution_sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 256
+     "line": 239
     },
     {
      "name": "Contraction.LabelledProgramme.series_execution_sum_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 183
+     "line": 166
     },
     {
      "name": "Contraction.LabelledProgramme.FreeOf",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 117
+     "line": 100
     },
     {
      "name": "Contraction.LabelledProgramme.FreeOf.toPrivate",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 123
+     "line": 106
     },
     {
      "name": "Contraction.labelledSystem_exists_compl_mem_typesOn",
-     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeStaging.lean",
-     "line": 78
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean",
+     "line": 126
     },
     {
      "name": "Contraction.LabelledProgramme.series_execution",
