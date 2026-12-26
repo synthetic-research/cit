@@ -36,14 +36,15 @@ ground terms are those of `Width/PureTerms.lean`.
   satisfies `H_d`.
 
 The paper takes letters only for the factors of the arguments, and new symbols for the other
-factors and rests; here every pure term has its letter and every term `g` its symbol `c_g`, and
-one symbol `z` takes the place of the new symbols, as no two rests need different values. The
+factors and rests; here every pure term has its letter and every term `g` its symbol `c_g`, so
+writing values in letters needs no further symbol. In the read-back, one symbol `z` takes the
+place of the paper's new symbols for the rests, as no two rests need different values. The
 decision of whether a programme lies in row 5, and of (H) in it, is in
 `Width/PureArgumentsDecision.lean`; the cost of the row is not formalised.
 
 Uses, from the core: `Term.subst`, `Term.rename`, `Term.subst_rename`, `Term.subst_comp`,
-`Term.Absent`, `Literal.Complementary`, `Interaction.literal`, `Interaction.argument`,
-`Interaction.mem_equations`, `Interaction.mem_equations_of_mem_links`,
+`Solves.compose`, `Term.Absent`, `Literal.Complementary`, `Interaction.literal`,
+`Interaction.argument`, `Interaction.mem_equations`, `Interaction.mem_equations_of_mem_links`,
 `ResourceOverlay.nodes` and `ProtectedFork.height`. From this package: `Width/PureTerms.lean`
 (`PureTerm`, `PureTerm.word`, `PureTerm.tailOf` and their lemmas), `Width/LinearArguments.lean`
 (`UnaryChain`, `UnarySymbols`, `unarySymbols_satisfiesH_iff`), `Width/Matchings.lean`
@@ -474,17 +475,13 @@ theorem unarySymbols_letterProgramme (hP : PureArguments P R) :
       rw [hy, toLetters_pure]
       exact unaryChain_spell y _
 
-/-- A unifier made ground: every variable sent to `z` afterwards. -/
-theorem solves_ground (z : Symbol) {eqs : List (Equation Symbol)} {ρ : Nat → Term Symbol}
-    (h : Solves eqs ρ) : Solves eqs fun x => Term.subst (fun _ => .symbol z) (ρ x) :=
-  fun e he => by rw [← Term.subst_comp, ← Term.subst_comp, h e he]
-
 /-- **Partners in `P` are partners in letters.** -/
 theorem complementary_letterLiteral (z : Symbol) {a b : Literal Symbol} (ha : GroundOrPure a.arg)
     (hb : GroundOrPure b.arg) (h : a.Complementary b) :
     (letterLiteral a).Complementary (letterLiteral b) := by
   obtain ⟨hs, hf, ρ, hρ⟩ := (complementary_iff_solvable a b).mp h
-  have hσ := solves_ground z hρ
+  have hσ : Solves _ fun x => Term.subst (fun _ => .symbol z) (ρ x) :=
+    hρ.compose fun _ => .symbol z
   have hg : ∀ x y, Term.Absent y (Term.subst (fun _ => .symbol z) (ρ x)) :=
     fun x y => GradedFlows.absent_subst_symbol z y (ρ x)
   refine (complementary_iff_solvable _ _).mpr ⟨hs, congrArg Sum.inl hf,
@@ -585,7 +582,8 @@ theorem solvable_letterProgramme (z : Symbol) (hP : PureArguments P R)
     {Γ : TranscendentalSyntax.Interaction ι} (hΓ : IsMatching P R Γ) (h : Γ.Solvable P) :
     Γ.Solvable (letterProgramme P) := by
   obtain ⟨ρ, hρ⟩ := h
-  have hσ := solves_ground z hρ
+  have hσ : Solves _ fun x => Term.subst (fun _ => .symbol z) (ρ x) :=
+    hρ.compose fun _ => .symbol z
   have hg : ∀ x y, Term.Absent y (Term.subst (fun _ => .symbol z) (ρ x)) :=
     fun x y => GradedFlows.absent_subst_symbol z y (ρ x)
   refine ⟨fun x => toLetters (Term.subst (fun _ => .symbol z) (ρ x)), fun e he => ?_⟩
@@ -669,7 +667,7 @@ variable {P : ι → Clause Symbol} {R : Symbol → Prop}
 /-- **Row 5 of Theorem 7.12** (RES-082; the proof of row 5 in Appendix A.6): a finite programme
 whose arguments on `R` are all ground or pure, of heights at most `H`, satisfies (H) on `R`
 exactly when it satisfies `H_d` for `d = H(2|pos|(2H + 1) + 1)`. The symbol `z` plays the paper's
-`nil`, and takes the place of the new symbols of the paper. -/
+`nil`, and, in the read-back, takes the place of the paper's new symbols for the rests. -/
 theorem pureArguments_satisfiesH_iff [Fintype ι] (z : Symbol) (hP : PureArguments P R) {H : Nat}
     (hH : HeightsAtMost P R H) :
     SatisfiesH P R ↔ SatisfiesHeight P R (H * (2 * (positionCount P R * (2 * H + 1)) + 1)) := by
