@@ -43,10 +43,10 @@ identities of maps up to equality (`intMapObj_comp`, `intMapObj_id`), and the na
 laws read these equations at each object as `eqToHom`, as the paper reads them as equalities; in
 (P) and (T2) the naturality of `Expand` is whiskered by an expansion, `Expand(eqToHom _)`, and in
 (T3) that of `ι`. The products of selections are read through equations, as in
-`Coherence.lean`: each law takes the equations of its products as hypotheses. By hand remain the
-rest of the pseudo-action: that `Int_σ` keeps identities and composites of isomorphisms of maps,
-that the expansions and `ι` are natural in isomorphisms of maps, and that `α`, `λ` and `ρ` are
-natural in maps; and the form of the proposition for programmes.
+`Coherence.lean`: each law takes the equations of its products as hypotheses. The rest of the
+pseudo-action, that `Int_σ` keeps identities and composites of isomorphisms of maps, that the
+expansions and `ι` are natural in isomorphisms of maps, and that `α`, `λ` and `ρ` are natural in
+maps, is in `PseudoAction.lean`; the form of the proposition for programmes is by hand.
 -/
 
 open CategoryTheory

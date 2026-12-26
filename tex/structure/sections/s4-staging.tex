@@ -1714,15 +1714,24 @@ symbols under union.
 % Contraction.ContractionSystem.pentagonLaw,
 % Contraction.ContractionSystem.middleUnitLaw,
 % Contraction.ContractionSystem.leftUnitLaw and
-% Contraction.ContractionSystem.rightUnitLaw, at main f80273e1; by hand:
-% the rest of the pseudo-action, that Int_σ keeps the identities and
-% composites of isomorphisms of maps, that the expansions and ι are natural
-% in isomorphisms of maps and that α, λ and ρ are natural in maps, and the
-% statement for programmes, proof in the paper. There α, λ and ρ are the
-% isomorphisms of the proposition; the second composite is read into
-% Int_{(σ_1 σ_2) σ_3}(X), and the unit composites into Int_σ(X), through
-% the equations of Lemma lem:selection-monoid(1) by the identity on
-% families, matchings, marks, residuals and morphisms,
+% Contraction.ContractionSystem.rightUnitLaw, at main f80273e1; the rest of
+% the pseudo-action, that Int_σ keeps the identities and composites of
+% isomorphisms of maps, Contraction.ContractionSystem.intMapIso_refl,
+% Contraction.ContractionSystem.intMapIso_trans and
+% Contraction.ContractionSystem.intMapIso_whisker, with
+% Contraction.MapOver.IsoOverBy.refl, Contraction.MapOver.IsoOverBy.trans,
+% Contraction.MapOver.whiskerIso and Contraction.MapOver.IsoOverBy.whisker,
+% that the expansions and ι are natural in isomorphisms of maps,
+% Contraction.ContractionSystem.expandTo_isoNatural and
+% Contraction.ContractionSystem.loneTo_isoNatural, and that α, λ and ρ are
+% natural in maps, Contraction.ContractionSystem.expandToAssocIso_natural,
+% Contraction.ContractionSystem.expandToUnitLeftIso_natural and
+% Contraction.ContractionSystem.expandToUnitRightIso_natural, at main
+% b3a5384b; by hand: the statement for programmes, proof in the paper.
+% There α, λ and ρ are the isomorphisms of the proposition; the second
+% composite is read into Int_{(σ_1 σ_2) σ_3}(X), and the unit composites
+% into Int_σ(X), through the equations of Lemma lem:selection-monoid(1) by
+% the identity on families, matchings, marks, residuals and morphisms,
 % Contraction.ContractionSystem.intRelabel; ι is that of Lemma
 % staging:lem:lone for (0, ∅); the coherence conditions, that any two
 % composites of these isomorphisms between the same two functors, for four
@@ -1730,7 +1739,10 @@ symbols under union.
 % (T1)-(T3), at every object, with the products of the selections given by
 % equations, and the equations of Int_σ on composites and identities of
 % maps and those of the naturality of Expand and ι in maps read as
-% identities, eqToHom; and the readings of Theorem thm:marked-stage and
+% identities, eqToHom; the rest of the pseudo-action is read in the same
+% way, at every object, the composites of isomorphisms of maps that Int_σ
+% keeps being β' • β and H ∘ β ∘ L, for maps L and H, with the components
+% H(β_{L z}); and the readings of Theorem thm:marked-stage and
 % Lemma staging:lem:lone hold
 
 Both composites send an object to the family of the same leaves, with the
@@ -2222,9 +2234,19 @@ requirement $\selr$ and every groupoid $X$ over $\Rc$.
 % Contraction.ContractionSystem.expandToUnitRightIso_renames,
 % Contraction.ContractionSystem.expandTo_multiplicitySelection_add and
 % Contraction.ContractionSystem.loneTo_multiplicitySelection_zero, at
-% main f80273e1; by hand: in (3), the rest of the pseudo-action
-% m ↦ Int_{(m, R)}, as in Proposition prop:coherence, and the stellar form,
-% proof in the paper. There
+% main f80273e1; in (3), the rest of the pseudo-action m ↦ Int_{(m, R)},
+% as in Proposition prop:coherence, that Int_{(m, R)} keeps the identities
+% and composites of isomorphisms of maps,
+% Contraction.ContractionSystem.intMapIso_refl,
+% Contraction.ContractionSystem.intMapIso_trans and
+% Contraction.ContractionSystem.intMapIso_whisker, that Expand and ι are
+% natural in isomorphisms of maps and that α, λ and ρ are natural in maps,
+% Contraction.ContractionSystem.expandMult_isoNatural,
+% Contraction.ContractionSystem.loneMult_isoNatural,
+% Contraction.ContractionSystem.expandMult_assocNatural,
+% Contraction.ContractionSystem.expandMult_unitLeftNatural and
+% Contraction.ContractionSystem.expandMult_unitRightNatural, at main
+% b3a5384b; by hand: the stellar form, proof in the paper. There
 % (m, R) and (A, R) give no marks to the pairs of types that are not
 % complementary; Expand and Collapse are those of Theorem thm:marked-stage
 % for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for
@@ -2234,10 +2256,10 @@ requirement $\selr$ and every groupoid $X$ over $\Rc$.
 % morphisms of the expansion of Definition def:expand; in (3) the
 % composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X)
 % through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the
-% same way, and in the laws of (3) the sums of multiplicities are
-% bracketed to the left, through the equations of addition,
-% Contraction.ContractionSystem.multiplicitySelection_mul_eq, with Expand
-% and ι those of (1) and (2); ≃ in (4) is an
+% same way, and in the laws of (3) and the naturality of α the sums of
+% multiplicities are bracketed to the left, through the equations of
+% addition, Contraction.ContractionSystem.multiplicitySelection_mul_eq, with
+% Expand and ι those of (1) and (2); ≃ in (4) is an
 % equivalence over R_k that keeps weights and degrees, each from a
 % two-stage execution to Int_{(1_A + 1_B, R)}(X); n executions on A,
 % for n ≥ 1, are Int_{(A, R)} applied n times,
