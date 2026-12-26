@@ -1,4 +1,7 @@
 import Mathlib.Logic.Equiv.Fin.Rotate
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralFree
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Suprema
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Wires
 
 /-!
@@ -30,6 +33,19 @@ once; here the leaves are executed one at a time, by (E1) and (E2), each step by
   of the last block merges its clause and the wires at its ends into one wire from the block
   before it to the first block, which leaves a ring with one block fewer; one block is a loop
   once its out leaf is executed.
+* **Above a ring** (`CfgSeries.expect_apply_one_eq_top`): a series at least a positive multiple
+  of a ring of `n ≥ 1` blocks with distinct leaves, all in `A`, executes on `A` to the weight `∞`
+  at `[ ]`, as the expectation is monotone (`CfgSeries.expect_mono` of `Cfg/Suprema.lean`) and
+  executing the other symbols of `A` keeps the weight at `[ ]`
+  (`CfgSeries.le_expect_apply_of_free`). Step (S5) in `Cfg/Logic/CycleTests.lean` uses this
+  lower bound, on one cycle, in place of the paper's exact count.
+* **Lone literals and clauses** (`CfgRings.pow_literalConfiguration`,
+  `CfgSeries.expect_exp_literal_mul_exp_pair`, `CfgSeries.supportedOn_heads_exp_pair`): the
+  `n`th power of `[a^t(y)]` is the family of the literals `a^t(y_j)`
+  (`CfgLiterals.ofFamily_lones`), so that executing `a` beside `e^{[a^t(y)]}` and
+  `e^{[a^{-t}(y), c^r(y)]}`, for `c ≠ a`, gives `e^{[c^r(y)]}` by the same gadget law; and the
+  literals of `e^{[a^r(y), b^t(y)]}` are `a^r` and `b^t`. The star tests of step (S5) meet the
+  free points in this way.
 
 Package declarations used: `Configuration`, `Configuration.mk`, `Configuration.mk_perm`,
 `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`, `Configuration.one_def` (from
@@ -37,8 +53,12 @@ Package declarations used: `Configuration`, `Configuration.mk`, `Configuration.m
 `solves_equations_iff`, `support` (from `Lists/ConfigurationAlgebra/Matching.lean`);
 `solvableMatchings`, `mem_solvableMatchings` (from `Lists/ConfigurationAlgebra/Operator.lean`);
 `Configuration.Free`, `Configuration.free_mul`, `Configuration.free_one`, `IsLiteralOn` (from
-`Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration.heads`, `Configuration.free_iff_heads`
-(from `Lists/AtOne/Series.lean`); `CfgSeries`, `CfgSeries.ext`, `CfgSeries.single`,
+`Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration.heads`, `Configuration.free_iff_heads`,
+`Configuration.heads_mul`, `Configuration.heads_one` (from `Lists/AtOne/Series.lean`);
+`CfgLiterals.literalConfiguration`, `CfgLiterals.ofFamily_lones` (from `Cfg/LiteralTests.lean`);
+`CfgSeries.le_expect_apply_of_free` (from `Cfg/LiteralFree.lean`); `CfgSeries.le_def`,
+`CfgSeries.expect_mono` (from `Cfg/Suprema.lean`); `CfgSeries`, `CfgSeries.ext`,
+`CfgSeries.one_apply_one`, `CfgSeries.single`,
 `CfgSeries.single_one_one`, `CfgSeries.exp`, `CfgSeries.exp_single`, `CfgSeries.smul_apply`,
 `CfgSeries.smul_mul'`, `CfgSeries.tsum_apply`, `CfgSeries.tsum_mul`, `CfgSeries.SupportedOn`,
 `CfgSeries.SupportedOn.exp`, `CfgSeries.SupportedOn.mul`, `CfgSeries.SupportedOn.prod`,
@@ -103,6 +123,20 @@ theorem pow_pairConfiguration (t : Sign) (a : S) (r : Sign) (b : S) (n : ℕ) :
     (fun _ => rfl) t.flip a 0 n
   rw [CfgWires.gadgets, gadgetConfiguration_literal, Sign.flip_flip] at h
   exact h.symm
+
+/-- **Powers of a lone literal as a family** with no other item: `[a^t(y)]^n` is the family of the
+literals `a^t(y_j)`, `j < n`, beside the empty family. -/
+theorem pow_literalConfiguration (t : Sign) (a : S) (n : ℕ) :
+    CfgLiterals.literalConfiguration t a ^ n = Configuration.ofFamily
+      (Sum.elim (fun j : Fin n => Item.literal ⟨t, a, .var (0 + (j : ℕ))⟩)
+        (Fin.elim0 : Fin 0 → Item S)) := by
+  rw [← CfgLiterals.ofFamily_lones t a 0 n, ← Configuration.ofFamily_comp_equiv
+    (Equiv.sumEmpty (Fin n) (Fin 0))]
+  congr 1
+  funext x
+  rcases x with j | j
+  · rfl
+  · exact j.elim0
 
 /-- The family of the loop `[a^t(y), a^{-t}(y)]^n`, with the literals `a^t(y_j)` first, no other
 item, and the lone literals `a^{-t}(y_j)`. -/
@@ -205,6 +239,22 @@ theorem expect_exp_mul_exp_pair {a b c : S} (hb : b ≠ a) (hc : c ≠ a) (t r r
       (fun j : Fin n => Item.literal ⟨r, b, .var (0 + (j : ℕ))⟩) fun _ => hb,
     pow_pairConfiguration]
 
+/-- **A lone literal merged with a clause**: executing `a` beside `e^{[a^t(y)]}` and
+`e^{[a^{-t}(y), c^r(y)]}`, with `c ≠ a`, gives `e^{[c^r(y)]}`: at each power, the clause is the
+gadget of `u ↦ c^r(u)` on `a`, which turns each `a^t(y_j)` into `c^r(y_j)`. -/
+theorem expect_exp_literal_mul_exp_pair {a c : S} (hc : c ≠ a) (t r : Sign) :
+    expect {a} (exp (single (CfgLiterals.literalConfiguration t a) 1) *
+        exp (single (pairConfiguration t.flip a r c) 1)) =
+      exp (single (CfgLiterals.literalConfiguration r c) 1) := by
+  rw [exp_single (CfgLiterals.literalConfiguration t a), tsum_mul, expect_tsum,
+    exp_single (CfgLiterals.literalConfiguration r c)]
+  refine tsum_congr fun n => ?_
+  rw [smul_mul', expect_smul, pow_literalConfiguration, ← gadgetConfiguration_literal,
+    expect_ofFamily_mul_exp_gadget (h := fun u => Item.literal ⟨r, c, u⟩)
+      (fun _ => hc) (fun _ _ => rfl) (fun _ => rfl) t (fun j : Fin n => .var (0 + (j : ℕ)))
+      (Fin.elim0 : Fin 0 → Item S) fun j => j.elim0,
+    pow_literalConfiguration]
+
 /-- **The loop gives `∞ [ ]`**: executing `a` on `e^{[a^t(y), a^{-t}(y)]}` gives
 `∑_n (1/n!) n! [ ] = ∞ [ ]`. -/
 theorem expect_exp_loop (t : Sign) (a : S) :
@@ -229,6 +279,19 @@ theorem supportedOn_exp_pair {X : Set S} {r t : Sign} {a b : S} (ha : a ∉ X) (
     (exp (single (pairConfiguration r a t b) 1)).SupportedOn (Configuration.Free X) :=
   SupportedOn.exp free_mul_of_free (Configuration.free_one _)
     (supportedOn_single (free_pairConfiguration ha hb) 1)
+
+/-- The literals of the exponential of the clause are those of the clause. -/
+theorem supportedOn_heads_exp_pair (r : Sign) (a : S) (t : Sign) (b : S) :
+    (exp (single (pairConfiguration r a t b) 1)).SupportedOn
+      fun K => K.heads ⊆ {(r, a), (t, b)} :=
+  SupportedOn.exp (fun K K' hK hK' => by
+      rw [Configuration.heads_mul]
+      exact Set.union_subset hK hK')
+    (by rw [Configuration.heads_one]; exact Set.empty_subset _)
+    (supportedOn_single (fun p hp => by
+      rcases heads_pairConfiguration.1 hp with rfl | rfl
+      · exact Set.mem_insert _ _
+      · exact Set.mem_insert_of_mem _ rfl) 1)
 
 /-- **The series of a ring** of `n` blocks: the clause `[ι_i^{a_i}(y), o_i^{b_i}(y)]` in each
 block `i`, and the wire `[o_i^{-b_i}(y), ι_{i+1}^{-a_{i+1}}(y)]` from each block to the next,
@@ -352,6 +415,27 @@ theorem expect_ringSeries {n : ℕ} (hn : 0 < n) (ι o : Fin n → S) (a b : Fin
     expect (Set.range ι ∪ Set.range o) (ringSeries ι o a b) = (⊤ : ℝ≥0∞) • 1 := by
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
   exact expect_ringSeries_succ ι o a b hinj
+
+/-- **Above a ring, the weight at `[ ]` is `∞`**: if a series `Z` is at least a positive multiple
+of a ring of `n ≥ 1` blocks with distinct leaves, all of them in `A`, then executing `A` on `Z`
+gives the weight `∞` at `[ ]`. The ring executes to `∞ [ ]` on its leaves (`expect_ringSeries`),
+and executing the other symbols of `A` keeps the weight at `[ ]`, which has no literal
+(`le_expect_apply_of_free`). -/
+theorem expect_apply_one_eq_top {n : ℕ} (hn : 0 < n) {ι o : Fin n → S} (a b : Fin n → Sign)
+    (hinj : Function.Injective (Sum.elim ι o)) {A : Set S}
+    (hA : Set.range ι ∪ Set.range o ⊆ A) {Z : CfgSeries S}
+    (hZ : ∃ c : ℝ≥0∞, c ≠ 0 ∧ c • ringSeries ι o a b ≤ Z) : expect A Z 1 = ⊤ := by
+  obtain ⟨c, hc, hle⟩ := hZ
+  have h1 : (⊤ : ℝ≥0∞) ≤ expect A (ringSeries ι o a b) 1 := by
+    rw [← Set.union_eq_right.2 hA, ← expect_expect]
+    calc (⊤ : ℝ≥0∞) = expect (Set.range ι ∪ Set.range o) (ringSeries ι o a b) 1 := by
+          rw [expect_ringSeries hn ι o a b hinj, smul_apply, one_apply_one, mul_one]
+      _ ≤ _ := le_expect_apply_of_free _ (Configuration.free_one _)
+  refine top_le_iff.1 ?_
+  calc (⊤ : ℝ≥0∞) = c * ⊤ := (ENNReal.mul_top hc).symm
+    _ ≤ c * expect A (ringSeries ι o a b) 1 := mul_le_mul' le_rfl h1
+    _ = expect A (c • ringSeries ι o a b) 1 := by rw [expect_smul, smul_apply]
+    _ ≤ expect A Z 1 := le_def.1 (expect_mono A hle) 1
 
 end CfgSeries
 

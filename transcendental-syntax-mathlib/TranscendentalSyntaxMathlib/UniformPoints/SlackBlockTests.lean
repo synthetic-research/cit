@@ -16,9 +16,10 @@ the product. The leaf points of `Slack.lean` already carry the sign of their lea
 leaf they are the tests of the atom.
 
 The induction is proved once, for any family of block tests with two laws in place of the
-products of leaf tests, so that it serves Lemma BT, and is meant to serve Lemma J of step (S5)
-("As in Lemma BT", with the tests `J_b`) and the block tests `τ^b` with floors of the ladder in
-the proof of item (2) (not yet in Lean).
+products of leaf tests, so that it serves Lemma BT, and step (S5) through the star tests of
+`StarBlockTests.lean` (where the paper's Lemma J tests by `J_b`, "As in Lemma BT"), and is meant
+to serve the block tests `τ^b` with floors of the ladder in the proof of item (2) (not yet in
+Lean).
 As in the paper, and as in `Lists/AtOne/Logic/BlockTests.lean` for the tight types of Section 5,
 (B1) at `G ⊗ H` uses (B2) for `G` at its root block, and (B2) at `G ⅋ H` uses (B1) for the other
 side, so both are proved by one induction over formulas (`BlockTests.joint`). The paper's
