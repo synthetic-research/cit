@@ -9484,17 +9484,17 @@
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 78
+     "line": 79
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_eq_sequent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 105
+     "line": 97
     },
     {
      "name": "Contraction.AtOne.uniformPoints_tight_sequentPar_perm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 119
+     "line": 111
     },
     {
      "name": "ProofNets.IsProofNet.proofLinking",
@@ -9553,12 +9553,12 @@
     {
      "name": "Contraction.AtOne.mem_points_twoInterpretations_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 156
+     "line": 148
     },
     {
      "name": "Contraction.AtOne.not_forall_characterisesProofs",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Logic/UniformProofNets.lean",
-     "line": 255
+     "line": 247
     }
    ],
    "proofs": [
@@ -14192,12 +14192,12 @@
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.meet",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
-     "line": 226
+     "line": 232
     },
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.meet_seqTests",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
-     "line": 374
+     "line": 380
     },
     {
      "name": "Contraction.UniformPoints.IsMixScalar",
@@ -14616,7 +14616,7 @@
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.seqPoints_nil",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/UniformPoints/Slack.lean",
-     "line": 357
+     "line": 363
     },
     {
      "name": "Contraction.AtOne.CfgSeries.smul_prod_wire_mem_seqPoints",
