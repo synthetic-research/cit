@@ -359,7 +359,8 @@ theorem height_monadicFamily_le [Fintype ι] [DecidableEq ι] {idx : List ι} (h
     generalize hn : levelOf L (W v.1 v.2) - lowLevel (T.slotGraph (monadicScheme P R L))
       (fun v => levelOf L (W v.1 v.2)) v = n
     have h₁ := height_subst_prod_le (k := letterHeight L) (Term.symbol z)
-      (l := (wordOf L (W v.1 v.2)).take n) fun φ hφ => hk φ (mem_wordOf hL (List.mem_of_mem_take hφ))
+      (l := (wordOf L (W v.1 v.2)).take n) fun φ hφ =>
+        hk φ (mem_wordOf hL (List.mem_of_mem_take hφ))
     have h₂ := List.length_take_le n (wordOf L (W v.1 v.2))
     have h₃ : ((wordOf L (W v.1 v.2)).take n).length * letterHeight L ≤
         (monadicHOf P R idx + monadicDeltaOf P R L idx) * letterHeight L :=
