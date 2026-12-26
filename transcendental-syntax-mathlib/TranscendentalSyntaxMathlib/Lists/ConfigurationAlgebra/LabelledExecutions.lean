@@ -19,7 +19,12 @@ The theorems are for groupoids over `R_k` of `labelledSystem`, whose positions l
 whose series lie in `Λ(𝕂)[[z]]`. The paper's programmes lie over `Rcat`, with their series in
 `zΛ[[z]]`; reading one as a groupoid over `R_k` of stellar resolution is Paper I's Lemma "Stellar
 resolution is a contraction system", and reading the interactions of `GroupoidOver.Accepted` as
-those of Definition 4.7 is Paper I's Lemma "The stellar reading". Neither is proved here.
+those of Definition 4.7 is Paper I's Lemma "The stellar reading". Neither is proved here: both
+are proved in `LabelledProgrammes.lean` (`LabelledProgramme.toProgramme`,
+`LabelledProgramme.series_eq_map`), `ProgrammeInteractions.lean`
+(`LabelledProgramme.acceptedOn_iff`, `LabelledProgramme.famResidual_eq`) and
+`ProgrammeExecutions.lean` (`LabelledProgramme.toAccepted`), which proves Theorem 4.9 for the
+paper's programmes over `Rcat` (`LabelledProgramme.series_interactions`) from the theorems here.
 
 * `labelledSystem_series_interactions`: **Theorem 4.9**, `μ(Int_{B,R}(X)) = log E_{B,R}[e^{μ(X)}]`
   for every requirement set `R`, and `labelledSystem_series_execution`, its square,
