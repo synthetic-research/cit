@@ -39,10 +39,11 @@ classes of accepted interactions.
 
 Deviations from the paper's statements:
 * Lemma 3.13 allows a bijection of the instances and a morphism `s_v` of `Rc` at each instance,
-  which may rename labels, and any requirement. Here the instances stay, `s_v` depends only on the
-  index of `v` and keeps the labels, and the requirements are those of the two programmes, which
-  agree. Item (2) is read as: the residuals are variants, with the positions of the unlinked
-  occurrences moved (`residualWith_movePositions_perm`).
+  which may rename labels. Here the instances stay, and `s_v` depends only on the index of `v` and
+  keeps the labels. Completeness relative to a requirement `r` is completeness for the two
+  programmes given the requirement `r`, so the lemma's `r` is read as the requirements of the two
+  programmes, which agree. Item (2) is read as: the residuals are variants, with the positions of
+  the unlinked occurrences moved (`residualWith_movePositions_perm`).
 * Lemma A.11 allows any bijections `s_j` of positions, any set `𝒜'` of interactions over `Q + W`
   closed under isomorphism, and a programme `W` with groups. Here the `s_j` are renamings that keep
   labels, `𝒜'` is the set of accepted interactions on `B` whose classes lie in `S`, and no
