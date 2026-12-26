@@ -2,16 +2,17 @@ import Mathlib.Logic.Equiv.Fin.Rotate
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Wires
 
 /-!
-# Rings of clauses of two literals at 1
+# Rings of exponentials of clauses of two literals at 1
 
 Paper III (Logic) at main 53df42cb, the proof of Theorem 8.29 (LOG-468), item (3) at `=[ ]`,
 `app-proofs-configurations.tex`, step (S5) (Lemma J): "a component with a cycle gives `∞`", for
-one cycle. On a cycle of `k` blocks with distinct leaves `ι_i ≠ o_i` in the block `i`, the clause
-`[ι_i^{a_i}(y), o_i^{b_i}(y)]` in each block and the wire `[o_i^{-b_i}(y), ι_{i+1}^{-a_{i+1}}(y)]`
-from each block to the next form a ring; executing all its leaves gives `∞ [ ]`. The paper counts
-the `(n!)^{2k}` solvable bijections of `n` copies of the ring against their weight `(n!)^{-2k}`, at
-once; here the leaves are executed one at a time, by (E1) and (E2), each step by the gadget law of
-`Cfg/Wires.lean`.
+one cycle. On a cycle of `k` blocks with distinct leaves `ι_i ≠ o_i` in the block `i`, the
+exponentials of the clause `[ι_i^{a_i}(y), o_i^{b_i}(y)]` in each block and of the wire
+`[o_i^{-b_i}(y), ι_{i+1}^{-a_{i+1}}(y)]` from each block to the next form a ring; executing all its
+leaves gives `∞ [ ]`. The paper counts the `(n!)^{2k}` solvable bijections of `n` copies of the
+ring against their weight `(n!)^{-2k}`, at once; here the leaves are executed one at a time, by
+(E1) and (E2), each merge by the gadget law of `Cfg/Wires.lean`, and the loop by its count of `n!`
+bijections.
 
 * **Clauses of two literals** (`CfgRings.pairConfiguration`, `CfgRings.pow_pairConfiguration`):
   `[a^r(y), b^t(y)]`, whose `n`th power is the family of the literals `a^r(y_j)` and `b^t(y_j)`,
@@ -27,9 +28,9 @@ once; here the leaves are executed one at a time, by (E1) and (E2), each step by
   `e^{[a^t(y), a^{-t}(y)]}` gives `∑_n (1/n!) n! [ ] = ∞ [ ]`.
 * **Rings** (`CfgSeries.ringSeries`, `CfgSeries.expect_ringSeries_succ`,
   `CfgSeries.expect_ringSeries`): by induction on the number of blocks, executing the two leaves
-  of the last block merges its clause and the wires at its ends into one wire from the block
-  before it to the first block, which leaves a ring with one block fewer; one block is a loop
-  once its out leaf is executed.
+  of the last block merges the exponentials of its clause and of the wires at its ends into the
+  exponential of one wire from the block before it to the first block, which leaves a ring with
+  one block fewer; one block is the exponential of a loop once its out leaf is executed.
 
 Package declarations used: `Configuration`, `Configuration.mk`, `Configuration.mk_perm`,
 `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`, `Configuration.one_def` (from
@@ -37,21 +38,21 @@ Package declarations used: `Configuration`, `Configuration.mk`, `Configuration.m
 `solves_equations_iff`, `support` (from `Lists/ConfigurationAlgebra/Matching.lean`);
 `solvableMatchings`, `mem_solvableMatchings` (from `Lists/ConfigurationAlgebra/Operator.lean`);
 `Configuration.Free`, `Configuration.free_mul`, `Configuration.free_one`, `IsLiteralOn` (from
-`Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration.heads`, `Configuration.free_iff_heads`
-(from `Lists/AtOne/Series.lean`); `CfgSeries`, `CfgSeries.ext`, `CfgSeries.single`,
-`CfgSeries.single_one_one`, `CfgSeries.exp`, `CfgSeries.exp_single`, `CfgSeries.smul_apply`,
-`CfgSeries.smul_mul'`, `CfgSeries.tsum_apply`, `CfgSeries.tsum_mul`, `CfgSeries.SupportedOn`,
-`CfgSeries.SupportedOn.exp`, `CfgSeries.SupportedOn.mul`, `CfgSeries.SupportedOn.prod`,
-`CfgSeries.supportedOn_single` (from `Cfg/Product.lean`); `CfgSeries.expect`,
-`CfgSeries.expect_expect`, `CfgSeries.expect_mul_of_supportedOn`, `CfgSeries.expect_single`,
-`CfgSeries.expect_smul`, `CfgSeries.expect_tsum`, `CfgSeries.ofCount_single`, `expectCount`,
-`expectCount_ofFamily` (from `Cfg/Expectation.lean`); `CfgWires.gadgetConfiguration`,
-`CfgWires.gadgets`, `CfgWires.ofFamily_gadgets`, `CfgWires.family`, `CfgWires.matching`,
-`CfgWires.mem_matching`, `CfgWires.mem_support_matching`, `CfgWires.matching_injective`,
-`CfgWires.exists_eq_matching`, `CfgWires.isMatching_matching`, `CfgWires.isClosed_matching`,
-`CfgWires.card_equiv_eq`, `CfgSeries.expect_ofFamily_mul_exp_gadget` (from `Cfg/Wires.lean`).
-Core declarations used: `Item`, `Item.literal`, `Literal.mk`, `Literal.sign`, `Literal.symbol`,
-`Sign`, `Sign.flip`, `Sign.flip_flip`, `Term.var`.
+`Lists/ConfigurationAlgebra/Algebra.lean`); `listHeads`, `Configuration.heads`,
+`Configuration.free_iff_heads` (from `Lists/AtOne/Series.lean`); `CfgSeries`, `CfgSeries.ext`,
+`CfgSeries.single`, `CfgSeries.single_one_one`, `CfgSeries.exp`, `CfgSeries.exp_single`,
+`CfgSeries.smul_apply`, `CfgSeries.smul_mul'`, `CfgSeries.tsum_apply`, `CfgSeries.tsum_mul`,
+`CfgSeries.SupportedOn`, `CfgSeries.SupportedOn.exp`, `CfgSeries.SupportedOn.mul`,
+`CfgSeries.SupportedOn.prod`, `CfgSeries.supportedOn_single` (from `Cfg/Product.lean`);
+`CfgSeries.expect`, `CfgSeries.expect_expect`, `CfgSeries.expect_mul_of_supportedOn`,
+`CfgSeries.expect_single`, `CfgSeries.expect_smul`, `CfgSeries.expect_tsum`,
+`CfgSeries.ofCount_single`, `expectCount`, `expectCount_ofFamily` (from `Cfg/Expectation.lean`);
+`CfgWires.gadgetConfiguration`, `CfgWires.gadgets`, `CfgWires.ofFamily_gadgets`, `CfgWires.family`,
+`CfgWires.matching`, `CfgWires.mem_matching`, `CfgWires.mem_support_matching`,
+`CfgWires.matching_injective`, `CfgWires.exists_eq_matching`, `CfgWires.isMatching_matching`,
+`CfgWires.isClosed_matching`, `CfgWires.card_equiv_eq`, `CfgSeries.expect_ofFamily_mul_exp_gadget`
+(from `Cfg/Wires.lean`). Core declarations used: `Item`, `Item.literal`, `Literal.mk`,
+`Literal.sign`, `Literal.symbol`, `Sign`, `Sign.flip`, `Sign.flip_flip`, `Term.var`.
 -/
 
 namespace Contraction.AtOne
@@ -230,9 +231,9 @@ theorem supportedOn_exp_pair {X : Set S} {r t : Sign} {a b : S} (ha : a ∉ X) (
   SupportedOn.exp free_mul_of_free (Configuration.free_one _)
     (supportedOn_single (free_pairConfiguration ha hb) 1)
 
-/-- **The series of a ring** of `n` blocks: the clause `[ι_i^{a_i}(y), o_i^{b_i}(y)]` in each
-block `i`, and the wire `[o_i^{-b_i}(y), ι_{i+1}^{-a_{i+1}}(y)]` from each block to the next,
-`i + 1` taken modulo `n`. -/
+/-- **The series of a ring** of `n` blocks: the product of the exponentials of the clause
+`[ι_i^{a_i}(y), o_i^{b_i}(y)]` in each block `i` and of the wire
+`[o_i^{-b_i}(y), ι_{i+1}^{-a_{i+1}}(y)]` from each block to the next, `i + 1` taken modulo `n`. -/
 noncomputable def ringSeries {n : ℕ} (ι o : Fin n → S) (a b : Fin n → Sign) : CfgSeries S :=
   (∏ i, exp (single (pairConfiguration (a i) (ι i) (b i) (o i)) 1)) *
     ∏ i, exp (single (pairConfiguration (b i).flip (o i) (a (finRotate n i)).flip
@@ -240,9 +241,10 @@ noncomputable def ringSeries {n : ℕ} (ι o : Fin n → S) (a b : Fin n → Sig
 
 /-- **A ring gives `∞ [ ]`**: executing all the leaves of a ring of `k + 1` blocks, which are
 distinct, gives `∞ [ ]`. By induction on `k`: executing the two leaves of the last block merges
-its clause and the wires at its ends into one wire from the block before it to the first block
-(`expect_exp_mul_exp_pair`), which leaves a ring with one block fewer; one block is a loop once
-its out leaf is executed (`expect_exp_loop`). -/
+the exponentials of its clause and of the wires at its ends into the exponential of one wire from
+the block before it to the first block (`expect_exp_mul_exp_pair`), which leaves a ring with one
+block fewer; one block is the exponential of a loop once its out leaf is executed
+(`expect_exp_loop`). -/
 theorem expect_ringSeries_succ : ∀ {k : ℕ} (ι o : Fin (k + 1) → S) (a b : Fin (k + 1) → Sign),
     Function.Injective (Sum.elim ι o) →
       expect (Set.range ι ∪ Set.range o) (ringSeries ι o a b) = (⊤ : ℝ≥0∞) • 1

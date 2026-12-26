@@ -13,7 +13,8 @@ setting of Theorem 5.7, LOG-052), and the facts (i) to (iii) of the appendix pro
 (LOG-194) uses. If a linking is not a mix net, some switching has a cycle through distinct blocks
 `b_1, …, b_k`, along distinct pairs, the `i`th of which joins a leaf `o_i` of `b_i` to a leaf
 `ι_{i+1}` of `b_{i+1}`. The lowest common ancestor `n_i` of `ι_i` and `o_i` is a tensor. The
-proofs here use only the blocks; the pairs are recorded for the tests that run along the cycle.
+proofs of the facts (i) to (iii) use only the blocks; the pairs are recorded for the tests that
+run along the cycle, and the proof that cycle data exist uses them and the signs of their ends.
 
 * **Blocks against a subterm** (`Formula.Subterm.trans`, `Formula.Subterm.exists_restriction`): for
   a subterm `P` of `F`, with distinct leaves, and a switching `w` of `F`, there is a switching `v`
@@ -43,18 +44,18 @@ proofs here use only the blocks; the pairs are recorded for the tests that run a
   `CycleData.exists_of_not_linksAcyclic`), Paper III (Logic) at main 53df42cb, Section 5.6, the
   same paragraph: if a switching `w` is not acyclic for a linking `L` of a formula with distinct
   leaves, some cycle data have the switching `w`. A pair `p` of `L` with its ends in blocks `b`
-  and `b'` that the other pairs join gives a path from `b` to `b'` in the simple graph of the
+  and `b'` that the other pairs join gives a walk from `b` to `b'` in the simple graph of the
   blocks that the other pairs join, and so a path of distinct blocks (Mathlib's
   `SimpleGraph.Walk.toPath`), which `p` closes; one block when `b = b'`. The pairs along the path
   are distinct, as the blocks are disjoint, and `ι_i ≠ o_i`, as a leaf lies in one pair of `L`
   and the two ends of a pair have opposite signs. The leaves of the cycle are distinct
   (`CycleData.injective_sum_elim`).
 
-Package declarations used: `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`,
-`Formula.Subterm`, `Formula.Subterm.leaves_subset`, `Formula.Subterm.distinctLeaves` (from
-`FormulaSteps.lean`), `Switching`, `Switching.root`, `Switching.others`, `Switching.blocks`,
-`Switching.blocks_left`, `Switching.blocks_right`, `Switching.root_mem_blocks`,
-`Switching.mem_blocks_of_mem_others`, `Switching.wellFormed`, `Switching.WellFormed.disjoint`,
+Package declarations used: `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Formula.Subterm`,
+`Formula.Subterm.leaves_subset`, `Formula.Subterm.distinctLeaves` (from `FormulaSteps.lean`),
+`Switching`, `Switching.root`, `Switching.others`, `Switching.blocks`, `Switching.blocks_left`,
+`Switching.blocks_right`, `Switching.root_mem_blocks`, `Switching.mem_blocks_of_mem_others`,
+`Switching.wellFormed`, `Switching.WellFormed.disjoint`, `Switching.WellFormed.nonempty`,
 `Switching.WellFormed.subset` (from `Switchings.lean`); `IsLinking`, `IsLinking.existsUnique`,
 `IsLinking.sign_fst`, `IsLinking.sign_snd`, `Switching.PairJoins`, `Switching.Joined`,
 `Switching.LinksAcyclic` (from `Linkings.lean`). Core declarations used: `Sign`.
