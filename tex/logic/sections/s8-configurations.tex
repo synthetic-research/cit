@@ -1529,20 +1529,24 @@ linear logic.
 % Contraction.AtOne.CfgMixNets.NormalFamily.exists_eq_prod_wires, is a product
 % of powers of the wires of the linking,
 % Contraction.AtOne.CfgMixNets.eq_prod_partnerLinking; together,
-% Contraction.AtOne.CfgMixNets.exists_linking_of_uniform; at c38a6523, (S4), for
+% Contraction.AtOne.CfgMixNets.exists_linking_of_uniform; at 0da2a373, (S4), for
 % the same uniform points, at every focus that accepts [ ], as (S3), the paper's
 % =[ ] included: every leaf tested, by [l^-(y)]^k at a positive leaf l and by
 % e^{[l^+(y)]} at a negative one, Contraction.AtOne.CfgMixNets.powerTest, the
-% composite is [ ] by (B3) of Lemma BT for the sequent, and only the product of
-% the powers w^k of the wires of the linking contributes, the power test needing
-% exactly k literals at its leaf and giving k! bijections,
-% Contraction.AtOne.CfgMixNets.apply_prod_mul_prod_factorial; so f(prod w^m) =
-% prod 1/m! for every m, Contraction.AtOne.CfgMixNets.apply_prod_partnerLinking,
-% the weights of e^pi, Contraction.AtOne.CfgMixNets.prod_wire_apply, whose
-% configurations of nonzero weight are exactly the products prod w^m,
+% composite is [ ] by (B3) of Lemma BT for the sequent,
+% Contraction.UniformPoints.SlackInterpretation.execute_add_sum_eq_zero_of_mem_seqPoints,
+% and only the product of the powers w^k of the wires of the linking
+% contributes, the power test needing exactly k literals at its leaf and giving
+% k! bijections, Contraction.AtOne.CfgMixNets.apply_prod_mul_prod_factorial; so
+% f(prod w^m) = prod 1/m! for every m,
+% Contraction.AtOne.CfgMixNets.apply_prod_partnerLinking, the weights of e^pi,
+% Contraction.AtOne.CfgMixNets.prod_wire_apply, whose configurations of nonzero
+% weight are exactly the products prod w^m,
 % Contraction.AtOne.CfgMixNets.prod_wire_apply_ne_zero_iff, and f = e^pi,
-% Contraction.AtOne.CfgMixNets.eq_prod_wire_of_uniform; two differences from the
-% paper: the Lean reads every atom as the power type,
+% Contraction.AtOne.CfgMixNets.eq_prod_wire_of_uniform; so, with (S1) to (S3), a
+% uniform point is e^pi for a linking pi of the leaves,
+% Contraction.AtOne.CfgMixNets.exists_eq_prod_wire_of_uniform; two differences
+% from the paper: the Lean reads every atom as the power type,
 % Contraction.AtOne.CfgMixNets.powerType, in place of the paper's P_3, with the
 % lone literal y in place of the constant c_0 and without the test e^{-1}
 % e^{[a^-(c_0)]}, as the library has no lemma for matchings of ground literals
