@@ -1639,7 +1639,7 @@
    "section": "3.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1) Contraction.ContractionSystem.expandMult, with Contraction.ContractionSystem.expandMult_obj and Contraction.ContractionSystem.expandMult_c_map_val_of_isFree; Contraction.ContractionSystem.expandMult_isEquivalence, Contraction.ContractionSystem.expandMult_keeps, Contraction.ContractionSystem.expandMult_naturality, Contraction.ContractionSystem.collapseMult, Contraction.ContractionSystem.collapseMult_comp_expandMult and Contraction.ContractionSystem.expandMult_comp_collapseMult; (2) Contraction.ContractionSystem.loneMult, with Contraction.ContractionSystem.loneMult_isEquivalence, Contraction.ContractionSystem.loneMult_naturality and Contraction.ContractionSystem.loneMult_keeps; the first part of (4), Contraction.ContractionSystem.symbolSelection_int_comm, Contraction.ContractionSystem.intIter_symbolSelection and Contraction.ContractionSystem.symbolSelection_no_execution; and R_k over itself, Contraction.ContractionSystem.configurationsOver, at main 44465ebe; (3), that the composites of the equivalences of (1) and (2) are isomorphic over R_k, Contraction.ContractionSystem.expandMult_assoc, Contraction.ContractionSystem.expandMult_unitLeft and Contraction.ContractionSystem.expandMult_unitRight, the three together Contraction.ContractionSystem.expandMult_coherence, at main 797da7cd; by hand: in (3), that these isomorphisms are the renamings of instances of Proposition prop:coherence and that m ↦ Int_{(m, R)} is a pseudo-action; the last part of (4), the equivalence with T(X); and the stellar form, proof in the paper. There (m, R) and (A, R) give no marks to the pairs of types that are not complementary; Expand and Collapse are those of Theorem thm:marked-stage, restricted to the executions, for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for (0, ∅), read through the equations of Lemma lem:selection-monoid(3) by the identity on families, matchings, marks, residuals and morphisms, Contraction.ContractionSystem.intRelabel, so Expand has the objects and morphisms of the expansion of Definition def:expand; in (3) the composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X) through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the same way; ≃ in (4) is an equivalence over R_k that keeps weights and degrees, each from a two-stage execution to Int_{(1_A + 1_B, R)}(X); n executions on A, for n ≥ 1, are Int_{(A, R)} applied n times, Contraction.ContractionSystem.intIter; and the readings of Theorem thm:marked-stage, Lemma staging:lem:lone and Proposition prop:coherence hold",
+   "status": "partly Lean: (1) Contraction.ContractionSystem.expandMult, with Contraction.ContractionSystem.expandMult_obj and Contraction.ContractionSystem.expandMult_c_map_val_of_isFree; Contraction.ContractionSystem.expandMult_isEquivalence, Contraction.ContractionSystem.expandMult_keeps, Contraction.ContractionSystem.expandMult_naturality, Contraction.ContractionSystem.collapseMult, Contraction.ContractionSystem.collapseMult_comp_expandMult and Contraction.ContractionSystem.expandMult_comp_collapseMult; (2) Contraction.ContractionSystem.loneMult, with Contraction.ContractionSystem.loneMult_isEquivalence, Contraction.ContractionSystem.loneMult_naturality and Contraction.ContractionSystem.loneMult_keeps; the first part of (4), Contraction.ContractionSystem.symbolSelection_int_comm, Contraction.ContractionSystem.intIter_symbolSelection and Contraction.ContractionSystem.symbolSelection_no_execution; and R_k over itself, Contraction.ContractionSystem.configurationsOver, at main 44465ebe; (3), that the composites of the equivalences of (1) and (2) are isomorphic over R_k, Contraction.ContractionSystem.expandMult_assoc, Contraction.ContractionSystem.expandMult_unitLeft and Contraction.ContractionSystem.expandMult_unitRight, the three together Contraction.ContractionSystem.expandMult_coherence, at main 797da7cd; by hand: in (3), that these isomorphisms are the renamings of instances of Proposition prop:coherence and that with them the executions Int_{(m, R)}, the expansions and ι form a pseudo-action; the last part of (4), the equivalence with T(X); and the stellar form, proof in the paper. There (m, R) and (A, R) give no marks to the pairs of types that are not complementary; Expand and Collapse are those of Theorem thm:marked-stage, restricted to the executions, for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for (0, ∅), read through the equations of Lemma lem:selection-monoid(3) by the identity on families, matchings, marks, residuals and morphisms, Contraction.ContractionSystem.intRelabel, so Expand has the objects and morphisms of the expansion of Definition def:expand; in (3) the composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X) through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the same way; ≃ in (4) is an equivalence over R_k that keeps weights and degrees, each from a two-stage execution to Int_{(1_A + 1_B, R)}(X); n executions on A, for n ≥ 1, are Int_{(A, R)} applied n times, Contraction.ContractionSystem.intIter; and the readings of Theorem thm:marked-stage, Lemma staging:lem:lone and Proposition prop:coherence hold",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.expandMult",
@@ -1760,8 +1760,8 @@
    "proofs": [
     {
      "file": "sections/s3-staging.tex",
-     "line": 1299,
-     "end_line": 1317
+     "line": 1300,
+     "end_line": 1318
     }
    ],
    "cites": [
@@ -1775,9 +1775,9 @@
    "cited_by": [
     "thm:substitution"
    ],
-   "fingerprint": "84b321a1177f11d3",
+   "fingerprint": "5766178f3bf29f14",
    "proof_fingerprint": "09df58a46bc6e5db",
-   "statement": "Let $\\selr$ be a set of types of a contraction system that satisfies\n\\textup{(C1)}--\\textup{(C4)}, and $m$ and $m'$ multiplicities. For every\ngroupoid $X$ over $\\Rk$, the groupoid $\\Rk$ itself included, over itself by\nthe identity and with every weight and degree $1$:\n\\begin{enumerate}\n\\item Expansion is an equivalence over $\\Rk$,\n  \\begin{leftdisplay}\n  \\Expand \\colon \\Int_{(m', \\selr)}\\bigl(\\Int_{(m, \\selr)}(X)\\bigr) \\to\n    \\Int_{(m + m', \\selr)}(X),\n  \\end{leftdisplay}\n  with the quasi-inverse collapse, that keeps weights and degrees and is\n  natural in maps $X \\to X'$ over $\\Rk$. A free link on $f$ formed in the\n  second stage with the stage mark $c'$ gets the stage mark $m_f + c'$.\n\\item $\\iota_X \\colon X \\to \\Int_{(0, \\selr)}(X)$ is an equivalence over\n  $\\Rk$, natural in $X$, that keeps weights and degrees.\n\\item The equivalences of (1) and (2) are coherent, by the renamings of\n  instances of Proposition~\\ref{prop:coherence}. So\n  $m \\mapsto \\Int_{(m, \\selr)}$ is a pseudo-action of the monoid\n  $(\\mathbb{N}^{\\Sym}, +, 0)$ on groupoids over $\\Rk$.\n\\item In particular, executions with one requirement commute and add up:\n  \\begin{leftdisplay}\n  \\Int_{(B, \\selr)}\\bigl(\\Int_{(A, \\selr)}(X)\\bigr) \\simeq\n    \\Int_{(1_A + 1_B, \\selr)}(X) \\simeq\n    \\Int_{(A, \\selr)}\\bigl(\\Int_{(B, \\selr)}(X)\\bigr)\n  \\end{leftdisplay}\n  for all sets of symbols $A$ and $B$, and $n$ executions on $A$ are one\n  execution with the multiplicity $n 1_A$. Let $\\fr(\\Delta)$ be the set of\n  the free links on $A \\cap B$ of an object $\\Delta$ of\n  $\\Int_{(A \\cup B, \\selr)}(X)$, and $\\mathcal{T}(X)$ the groupoid of the\n  pairs $(\\Delta, \\Lambda)$ with $\\Lambda \\subseteq \\fr(\\Delta)$, whose\n  morphisms $(\\Delta, \\Lambda) \\to (\\Delta', \\Lambda')$ are the morphisms\n  $\\Delta \\to \\Delta'$ that carry $\\Lambda$ onto $\\Lambda'$, over $\\Rk$ by\n  the residual of $\\Delta$ and with its weight and degree. Then\n  $\\Int_{(B, \\selr)}(\\Int_{(A, \\selr)}(X)) \\simeq \\mathcal{T}(X)$ over\n  $\\Rk$, naturally in $X$, keeping weights and degrees, and $\\Lambda$ is\n  the set of the links on $A \\cap B$ formed in the second stage.\n\\end{enumerate}\nNo covering condition is assumed. In stellar resolution,\n$\\Int_{m',\\selr}(\\Int_{m,\\selr}(X)) \\simeq \\Int_{m+m',\\selr}(X)$ for every\nrequirement $\\selr$ and every groupoid $X$ over $\\Rc$.",
+   "statement": "Let $\\selr$ be a set of types of a contraction system that satisfies\n\\textup{(C1)}--\\textup{(C4)}, and $m$ and $m'$ multiplicities. For every\ngroupoid $X$ over $\\Rk$, the groupoid $\\Rk$ itself included, over itself by\nthe identity and with every weight and degree $1$:\n\\begin{enumerate}\n\\item Expansion is an equivalence over $\\Rk$,\n  \\begin{leftdisplay}\n  \\Expand \\colon \\Int_{(m', \\selr)}\\bigl(\\Int_{(m, \\selr)}(X)\\bigr) \\to\n    \\Int_{(m + m', \\selr)}(X),\n  \\end{leftdisplay}\n  with the quasi-inverse collapse, that keeps weights and degrees and is\n  natural in maps $X \\to X'$ over $\\Rk$. A free link on $f$ formed in the\n  second stage with the stage mark $c'$ gets the stage mark $m_f + c'$.\n\\item $\\iota_X \\colon X \\to \\Int_{(0, \\selr)}(X)$ is an equivalence over\n  $\\Rk$, natural in $X$, that keeps weights and degrees.\n\\item With the renamings of instances of Proposition~\\ref{prop:coherence},\n  the executions $\\Int_{(m, \\selr)}$, these expansions and $\\iota$ form a\n  pseudo-action of the monoid $(\\mathbb{N}^{\\Sym}, +, 0)$ on groupoids\n  over $\\Rk$.\n\\item In particular, executions with one requirement commute and add up:\n  \\begin{leftdisplay}\n  \\Int_{(B, \\selr)}\\bigl(\\Int_{(A, \\selr)}(X)\\bigr) \\simeq\n    \\Int_{(1_A + 1_B, \\selr)}(X) \\simeq\n    \\Int_{(A, \\selr)}\\bigl(\\Int_{(B, \\selr)}(X)\\bigr)\n  \\end{leftdisplay}\n  for all sets of symbols $A$ and $B$, and $n$ executions on $A$ are one\n  execution with the multiplicity $n 1_A$. Let $\\fr(\\Delta)$ be the set of\n  the free links on $A \\cap B$ of an object $\\Delta$ of\n  $\\Int_{(A \\cup B, \\selr)}(X)$, and $\\mathcal{T}(X)$ the groupoid of the\n  pairs $(\\Delta, \\Lambda)$ with $\\Lambda \\subseteq \\fr(\\Delta)$, whose\n  morphisms $(\\Delta, \\Lambda) \\to (\\Delta', \\Lambda')$ are the morphisms\n  $\\Delta \\to \\Delta'$ that carry $\\Lambda$ onto $\\Lambda'$, over $\\Rk$ by\n  the residual of $\\Delta$ and with its weight and degree. Then\n  $\\Int_{(B, \\selr)}(\\Int_{(A, \\selr)}(X)) \\simeq \\mathcal{T}(X)$ over\n  $\\Rk$, naturally in $X$, keeping weights and degrees, and $\\Lambda$ is\n  the set of the links on $A \\cap B$ formed in the second stage.\n\\end{enumerate}\nNo covering condition is assumed. In stellar resolution,\n$\\Int_{m',\\selr}(\\Int_{m,\\selr}(X)) \\simeq \\Int_{m+m',\\selr}(X)$ for every\nrequirement $\\selr$ and every groupoid $X$ over $\\Rc$.",
    "checks": []
   },
   {
@@ -4407,8 +4407,8 @@
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1269,
-   "end_line": 1297,
+   "line": 1292,
+   "end_line": 1321,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
@@ -4513,8 +4513,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1330,
-     "end_line": 1412
+     "line": 1354,
+     "end_line": 1441
     }
    ],
    "cites": [
@@ -4530,9 +4530,9 @@
     "thm:multiplicities",
     "cor:forgetting-colours"
    ],
-   "fingerprint": "0224619d67b2acb7",
-   "proof_fingerprint": "6c2598361c8c0163",
-   "statement": "Let $\\sel_1$, $\\sel_2$ and $\\sel_3$ be selections of a contraction system\nthat satisfies \\textup{(C1)}--\\textup{(C4)}, and $X$ a groupoid over $\\Rk$.\nThe two equivalences over $\\Rk$\n\\begin{leftdisplay}\n&\\Expand_{\\sel_1 \\sel_2, \\sel_3} \\circ\n  \\Int_{\\sel_3}(\\Expand_{\\sel_1, \\sel_2}) \\quad\\text{and}\\quad\n  \\Expand_{\\sel_1, \\sel_2 \\sel_3} \\circ\n  \\Expand^{\\Int_{\\sel_1}(X)}_{\\sel_2, \\sel_3}\\\\\n&\\colon \\Int_{\\sel_3}\\Int_{\\sel_2}\\Int_{\\sel_1}(X) \\to\n  \\Int_{\\sel_1 \\sel_2 \\sel_3}(X),\n\\end{leftdisplay}\nthe second with $\\Expand_{\\sel_2, \\sel_3}$ taken at $\\Int_{\\sel_1}(X)$, are\nisomorphic as maps over $\\Rk$ by the isomorphism that renames each instance\n$(\\bar v, (v, u))$ of the first image to $((\\bar v, v), u)$, with identity\nmorphisms. Likewise $\\Expand_{(0, \\emptyset), \\sel} \\circ\n\\Int_\\sel(\\iota_X)$ and $\\Expand_{\\sel, (0, \\emptyset)} \\circ\n\\iota_{\\Int_\\sel(X)}$ are isomorphic to the identity of $\\Int_\\sel(X)$ by\nthe renamings $(u, 1) \\mapsto u$ and $(1, u) \\mapsto u$. So the executions\nform a pseudo-action of the monoid of selections on groupoids over $\\Rk$,\nwhose coherence isomorphisms are canonical renamings of instances. For a\nprogramme $X$ and sets of symbols $A$, $B$ and $B'$, this gives the\ncoherence of the equivalences of Theorem~\\ref{thm:staging}:\n$\\Expand_{A \\cup B, B'} \\circ (\\Expand_{A,B})_*$ and\n$\\Expand_{A, B \\cup B'} \\circ \\Expand^{X_A}_{B, B'}$ from $((X_A)_B)_{B'}$\nto $X_{A \\cup B \\cup B'}$ are isomorphic by the same renaming, and with\nthe renamings of the units these isomorphisms satisfy the laws of a\npseudo-action of the monoid of sets of symbols under union at $X$.",
+   "fingerprint": "d648e6e0b53ccaa8",
+   "proof_fingerprint": "cb585cdd2c6e7902",
+   "statement": "Let $\\sel_1$, $\\sel_2$ and $\\sel_3$ be selections of a contraction system\nthat satisfies \\textup{(C1)}--\\textup{(C4)}, and $X$ a groupoid over $\\Rk$.\nThe two equivalences over $\\Rk$\n\\begin{leftdisplay}\n&\\Expand_{\\sel_1 \\sel_2, \\sel_3} \\circ\n  \\Int_{\\sel_3}(\\Expand_{\\sel_1, \\sel_2}) \\quad\\text{and}\\quad\n  \\Expand_{\\sel_1, \\sel_2 \\sel_3} \\circ\n  \\Expand^{\\Int_{\\sel_1}(X)}_{\\sel_2, \\sel_3}\\\\\n&\\colon \\Int_{\\sel_3}\\Int_{\\sel_2}\\Int_{\\sel_1}(X) \\to\n  \\Int_{\\sel_1 \\sel_2 \\sel_3}(X),\n\\end{leftdisplay}\nthe second with $\\Expand_{\\sel_2, \\sel_3}$ taken at $\\Int_{\\sel_1}(X)$, are\nisomorphic as maps over $\\Rk$ by the isomorphism that renames each instance\n$(\\bar v, (v, u))$ of the first image to $((\\bar v, v), u)$, with identity\nmorphisms. Likewise $\\Expand_{(0, \\emptyset), \\sel} \\circ\n\\Int_\\sel(\\iota_X)$ and $\\Expand_{\\sel, (0, \\emptyset)} \\circ\n\\iota_{\\Int_\\sel(X)}$ are isomorphic to the identity of $\\Int_\\sel(X)$ by\nthe renamings $(u, 1) \\mapsto u$ and $(1, u) \\mapsto u$. So the executions\nform a pseudo-action of the monoid of selections on groupoids over $\\Rk$,\nwhose coherence isomorphisms are canonical renamings of instances. For a\nprogramme $X$ and sets of symbols $A$, $B$ and $B'$, this gives the\ncoherence of the equivalences of Theorem~\\ref{thm:staging}:\n$\\Expand_{A \\cup B, B'} \\circ (\\Expand_{A,B})_*$ and\n$\\Expand_{A, B \\cup B'} \\circ \\Expand^{X_A}_{B, B'}$ from $((X_A)_B)_{B'}$\nto $X_{A \\cup B \\cup B'}$ are isomorphic by the same renaming; over all\nsets of symbols, these renamings, at $X$ and at its iterated executions,\nwith the renamings of the units, satisfy the laws of a pseudo-action of the\nmonoid of sets of symbols under union at $X$.",
    "checks": []
   },
   {
@@ -4543,8 +4543,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1424,
-   "end_line": 1450,
+   "line": 1453,
+   "end_line": 1478,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -4553,8 +4553,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1453,
-     "end_line": 1464
+     "line": 1481,
+     "end_line": 1492
     }
    ],
    "cites": [
@@ -4567,9 +4567,9 @@
    "cited_by": [
     "prop:coherence"
    ],
-   "fingerprint": "6bd7765ce92e8c1f",
+   "fingerprint": "7b0a5e20c675adfb",
    "proof_fingerprint": "5d0411cc030e9e11",
-   "statement": "Let $m$ be a multiplicity and $L$ a set of types.\n\\begin{enumerate}\n\\item $U_m$ is a map over $\\Rk$, with the identity bijections on\n  residuals, natural in $X$, that keeps weights and degrees; it is faithful\n  and surjective on objects.\n\\item $U_m$ is an equivalence at $X$ exactly when no object of\n  $\\Int_{(|m|, \\selr)}(X)$ has a free link on a symbol $f$ with\n  $m_f \\ge 2$, and then it is an isomorphism. So it is an isomorphism at\n  every groupoid over $\\Rk^L$ if it is one at the generic groupoid\n  $\\Rk^L$, and both hold if $L$ is covering on $\\{f : m_f \\ge 2\\}$\n  relative to $\\selr$. If the system satisfies \\textup{(R$_L$)} and $U_m$\n  is an equivalence at $\\Rk^L$, then $L$ is covering on that set.\n\\item For sets of symbols $A$ and $B$, the map $\\Theta$ of\n  Theorem~\\ref{thm:staging} with $\\selr_1 = \\selr_2 = \\selr$ is\n  \\begin{leftdisplay}\n  \\Theta_{A,B} = U_{1_A + 1_B} \\circ \\Expand \\colon\n    \\Int_{(B, \\selr)}\\bigl(\\Int_{(A, \\selr)}(X)\\bigr) \\to\n    \\Int_{(A \\cup B, \\selr)}(X).\n  \\end{leftdisplay}\n  The maps $\\Theta_{A,B}$ and $\\iota$, with the renamings of\n  Proposition~\\ref{prop:coherence}, form a lax action of the monoid of sets\n  of symbols under union: with one requirement, sets of symbols act laxly,\n  by the pseudo-action of multiplicities followed by forgetting stage\n  marks.\n\\end{enumerate}",
+   "statement": "Let $m$ be a multiplicity and $L$ a set of types.\n\\begin{enumerate}\n\\item $U_m$ is a map over $\\Rk$, with the identity bijections on\n  residuals, natural in $X$, that keeps weights and degrees; it is faithful\n  and surjective on objects.\n\\item $U_m$ is an equivalence at $X$ exactly when no object of\n  $\\Int_{(|m|, \\selr)}(X)$ has a free link on a symbol $f$ with\n  $m_f \\ge 2$, and then it is an isomorphism. So it is an isomorphism at\n  every groupoid over $\\Rk^L$ if it is one at the generic groupoid\n  $\\Rk^L$, and both hold if $L$ is covering on $\\{f : m_f \\ge 2\\}$\n  relative to $\\selr$. If the system satisfies \\textup{(R$_L$)} and $U_m$\n  is an equivalence at $\\Rk^L$, then $L$ is covering on that set.\n\\item For sets of symbols $A$ and $B$, the map $\\Theta$ of\n  Theorem~\\ref{thm:staging} with $\\selr_1 = \\selr_2 = \\selr$ is\n  \\begin{leftdisplay}\n  \\Theta_{A,B} = U_{1_A + 1_B} \\circ \\Expand \\colon\n    \\Int_{(B, \\selr)}\\bigl(\\Int_{(A, \\selr)}(X)\\bigr) \\to\n    \\Int_{(A \\cup B, \\selr)}(X).\n  \\end{leftdisplay}\n  The maps $\\Theta_{A,B}$ and $\\iota$, with the renamings of\n  Proposition~\\ref{prop:coherence}, form a lax action of the monoid of sets\n  of symbols under union: the pseudo-action of multiplicities followed by\n  forgetting stage marks.\n\\end{enumerate}",
    "checks": []
   },
   {

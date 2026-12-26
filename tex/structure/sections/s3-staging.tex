@@ -1190,11 +1190,11 @@ them on sets, and on counts under the rigidity of Section~\ref{sec:context}
 again, and the equivalences compose coherently: by the renamings of
 instances that relate the bracketings of the names of the leaves, the
 executions of a programme satisfy the laws of a pseudo-action of the monoid
-of sets of symbols under union (Proposition~\ref{prop:coherence}, with the
-definition before it). So programmes are
-reusable interfaces: execution can be applied in any grouping and any
-order, beside any context that does not use what is executed, without
-changing the groupoid of interactions up to equivalence.
+of sets of symbols under union (Proposition~\ref{prop:coherence};
+pseudo-actions are defined in Appendix~\ref{staging:app:coherence}). So
+programmes are reusable interfaces: execution can be applied in any
+grouping and any order, beside any context that does not use what is
+executed, without changing the groupoid of interactions up to equivalence.
 
 % ---------------------------------------------------------------------------
 \subsection{Multiplicities}\label{sec:multiplicities}
@@ -1228,10 +1228,10 @@ the identity and with every weight and degree $1$:
   second stage with the stage mark $c'$ gets the stage mark $m_f + c'$.
 \item $\iota_X \colon X \to \Int_{(0, \selr)}(X)$ is an equivalence over
   $\Rk$, natural in $X$, that keeps weights and degrees.
-\item The equivalences of (1) and (2) are coherent, by the renamings of
-  instances of Proposition~\ref{prop:coherence}. So
-  $m \mapsto \Int_{(m, \selr)}$ is a pseudo-action of the monoid
-  $(\mathbb{N}^{\Sym}, +, 0)$ on groupoids over $\Rk$.
+\item With the renamings of instances of Proposition~\ref{prop:coherence},
+  the executions $\Int_{(m, \selr)}$, these expansions and $\iota$ form a
+  pseudo-action of the monoid $(\mathbb{N}^{\Sym}, +, 0)$ on groupoids
+  over $\Rk$.
 \item In particular, executions with one requirement commute and add up:
   \begin{leftdisplay}
   \Int_{(B, \selr)}\bigl(\Int_{(A, \selr)}(X)\bigr) \simeq
@@ -1277,9 +1277,10 @@ requirement $\selr$ and every groupoid $X$ over $\Rc$.
 % Contraction.ContractionSystem.expandMult_unitRight, the three together
 % Contraction.ContractionSystem.expandMult_coherence, at main 797da7cd; by
 % hand: in (3), that these isomorphisms are the renamings of instances of
-% Proposition prop:coherence and that m ↦ Int_{(m, R)} is a
-% pseudo-action; the last part of (4), the equivalence with T(X); and the
-% stellar form, proof in the paper. There (m, R) and (A, R) give no marks
+% Proposition prop:coherence and that with them the executions
+% Int_{(m, R)}, the expansions and ι form a pseudo-action; the last part
+% of (4), the equivalence with T(X); and the stellar form, proof in the
+% paper. There (m, R) and (A, R) give no marks
 % to the pairs of types that are not complementary; Expand and Collapse are
 % those of Theorem thm:marked-stage, restricted to the executions, for
 % (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for

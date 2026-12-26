@@ -743,7 +743,7 @@ The general forms are the groupoid form (I Thm 3.9 with I Prop A.23) and the ope
 | execution, selections | I Thm 3.9, Prop A.23 | STR-061, STR-069 | D: Thm 3.9 from Thms A.17 and A.18 (families, under (C2)–(C4)) and Lemma A.15; Prop A.23 from Thms 3.11 and A.17, Lemma A.15 and Cor A.24(3) | — |
 | multiplicities | I Thm 3.15; II Cor 5.8 | STR-076, ALG-048 | D | #677 for II |
 | polynomials | I Thm 4.9 | STR-099 | D, Thm 3.15 carried along Φ | — |
-| programmes and contexts | I Thm 3.11 and Cor 3.14 | STR-066 to STR-075 | D; the necessity in Thm 3.11(ii) is S | partly, trivial groups: `SymmetricClass.expansionEquiv` |
+| programmes and contexts | I Thm 3.11 and Cor 3.14 | STR-066, STR-068 | D; the necessity in Thm 3.11(ii) is S | partly, trivial groups: `SymmetricClass.expansionEquiv` |
 | series | II Cors 5.9, 5.15(3) and 5.18, Prop 5.19 | ALG-049 to ALG-058 | D | `Contraction.hide_hide_add` |
 | weights | I Thm 5.5(3); II Thm 5.24 | STR-109, ALG-063 | S (orbit–stabiliser; algebraic) | `weightedExecution_union_hide` |
 | sets and counts | I Thms 3.11, 5.4 and 6.4 and Cor 3.14; Record Cor 2.4; II Cors 5.12 and 5.32 | | D | core `hide_hide_sameClauses` and companions |
