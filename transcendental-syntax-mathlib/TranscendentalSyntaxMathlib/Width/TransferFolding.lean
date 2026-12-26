@@ -15,14 +15,18 @@ a ground unifier within a height computed from the clauses.
   `exists_subtermAt_of_mem_occurrences`, `exists_subtermAt_of_mem_symbols`,
   `exists_leaf_of_height`, `eq_on_vars_of_subst_eq`, `addressesBelow`): the variables and symbols
   of a term sit at its addresses, and a term has a leaf as deep as its height.
-* **The bounded transfers, listed** (`transferList`, `mem_transferList`): the transfers whose
-  leaves are bounded as in `LeafBound`, at addresses shorter than `2|P|`, reading addresses
-  shorter than `2|P|` and writing symbols of the arguments on `R`, are terms over a finite
-  alphabet within a height, which the core's enumeration of terms lists.
-* **Full positions and turns** (`FullPosition`, `ReachedTransfer.exists_turn`): a turn is
-  composed when the argument that it leaves holds every variable of the next one; from a full
-  position, whose argument holds every variable of the arguments on `R` of its index, every turn
-  is composed. An entered occurrence is the start or is entered along its link
+* **The bounded transfers, listed** (`transferList`, `mem_transferList`,
+  `ReachedTransfer.mem_transferList`): the transfers whose leaves are bounded as in `LeafBound`,
+  at addresses shorter than `2|P|`, reading addresses shorter than `2|P|` and writing symbols
+  of the arguments on `R`, are terms over a finite alphabet within a height, which the core's
+  enumeration of terms lists; so, under (H), the transfers reached lie in a finite set, the
+  paper's `𝒯`.
+* **Full positions and turns** (`FullPosition`, `turnTransfer_ne_var`,
+  `ReachedTransfer.exists_turn`): the transfer of a turn has no variable leaf when the argument
+  that the turn leaves holds every variable of the next one, and then, along a solvable
+  matching, the turn is composed: the composite exists along the route; from a full position,
+  whose argument holds every variable of the arguments on `R` of its index, every turn is
+  composed. An entered occurrence is the start or is entered along its link
   (`ReachedTransfer.eq_or_linked_of_down`), and each instance with an occurrence reached has one
   entered (`ReachedTransfer.exists_down`).
 * **The classes and the folded equations** (`TransferClass`, `transferClassesOf`,
@@ -51,22 +55,24 @@ paper's `d_9(P)` or `d_12(P)`.
 
 Uses, from the core: `Interaction` with `equations`, `argument`, `literal`, `Linked`;
 `Interaction.mem_equations`, `Term.subst_congr`, `Term.subst_comp`, `Term.subst_rename`,
-`Term.vars`, `renameSlots`, `renameSlots_slot`, `slot`, `ResourceOverlay.occurrences`,
-`GroundBasis.symbols`, `ResourceAlphabet.enumerate`, `ResourceAlphabet.enumerate_complete`. From
-Mathlib: `List.dedup`, `List.subperm_of_subset`, `List.Perm.flatMap_right`, `List.Sublist.flatMap`,
-`List.idxOf_inj`, `Fintype.ofList`. From this package: `Width/TransferRuns.lean`
-(`ReachedTransfer`, `ReachedTransfer.apply_eq`, `ReachedTransfer.leafBound`, `LeafBound`),
-`Width/Transfers.lean` (`Transfer`, `Transfer.exists_andThen`, `turnTransfer`,
-`apply_turnTransfer`, `turnTransfer_var`, `exists_firstPlace`), `Width/AddressAutomaton.lean`
-(`argument_of_literalAt`), `Width/GradedDecision.lean` (`heightBound`,
-`heightsAtMost_heightBound`), `Width/StepCycleDecision.lean` (`positionList`, `sizeOnROf`),
+`Term.subst_pair`, `Term.subst_var`, `Term.vars`, `Term.Absent`, `renameSlots`, `renameSlots_slot`,
+`slot`, `ResourceOverlay.occurrences`, `GroundBasis.symbols`, `ResourceAlphabet.enumerate`,
+`ResourceAlphabet.enumerate_complete`. From Mathlib: `List.dedup`, `List.subperm_of_subset`,
+`List.Perm.flatMap_right`, `List.Sublist.flatMap`, `List.idxOf_inj`, `Fintype.ofList`. From this
+package: `Width/TransferRuns.lean` (`ReachedTransfer`, `ReachedTransfer.positionOn`,
+`ReachedTransfer.apply_eq`, `ReachedTransfer.leafBound`, `LeafBound`), `Width/Transfers.lean`
+(`Transfer`, `Transfer.exists_andThen`, `turnTransfer`, `apply_turnTransfer`, `turnTransfer_var`,
+`exists_firstPlace`), `Width/AddressAutomaton.lean` (`Direction`, `argument_of_literalAt`,
+`subtermAt_pair_append`), `Width/Matchings.lean` (`IsMatching`, `Connected`, `SatisfiesH`,
+`SatisfiesHeight`), `Width/GradedDecision.lean` (`heightBound`, `heightsAtMost_heightBound`),
+`Width/StepCycleDecision.lean` (`positionList`, `mem_positionList`, `sizeOnROf`, `sizeOnROf_eq`),
 `Width/RouteHeights.lean` (`satisfiesHeight_of_connected`, `height_rename_subst_symbol`),
 `Unification/CutHeights.lean` (`exists_principal_of_solvable`, `Principal.height_subst_le_pairs`),
 `Unification/UnifierHeight.lean` (`systemPairs`), `Width/ClosingValues.lean`
 (`height_subst_symbol`), `Width/GradedUnifiers.lean` (`absent_subst_symbol`),
-`Width/ShiftGradedClauses.lean` (`mem_of_literalAt`), `Width/RouteFlows.lean` (`literalAt`,
-`argAt`, `PositionOn`, `exists_of_literal_eq_some`), `Width/CycleRankOne.lean`
-(`argAt_of_literalAt`) and `Width/Rounds.lean` (`subtermAt`, `height_rename`).
+`Width/ShiftGradedClauses.lean` (`mem_of_literalAt`), `Width/RouteFlows.lean` (`literalAt`, `argAt`,
+`PositionOn`, `exists_of_literal_eq_some`), `Width/CycleRankOne.lean` (`argAt_of_literalAt`) and
+`Width/Rounds.lean` (`Address`, `subtermAt`, `subtermAt_cons_eq_some`, `height_rename`).
 -/
 
 namespace Contraction
@@ -249,6 +255,18 @@ theorem mem_transferList [Fintype ι] (hidx : ∀ j, j ∈ idx) {F : Transfer Sy
     · exact hb.1.le
     · exact absurd rfl (hp _ _)
 
+/-- **The transfers reached lie in a finite set** (the proof of row 9, part *Bounded transfers*:
+the paper's set `𝒯`): under (H), every transfer reached from an occurrence on `R` of a matching
+is listed in `transferList`, when `idx` lists every index, as its leaves are bounded
+(`ReachedTransfer.leafBound`). -/
+theorem ReachedTransfer.mem_transferList [Fintype ι] (hH : SatisfiesH P R) (hidx : ∀ j, j ∈ idx)
+    {Γ : TranscendentalSyntax.Interaction ι} (hΓ : IsMatching P R Γ) {o₀ : Occurrence} {j₀ : ι}
+    (hj₀ : Γ.instances[o₀.inst]? = some j₀) (hp₀ : PositionOn P R j₀ o₀.pos) {d : Direction}
+    {o : Occurrence} {F : Transfer Symbol} (h : ReachedTransfer P R Γ o₀ d o F) :
+    F ∈ transferList P R idx := by
+  obtain ⟨j, hj, -⟩ := h.positionOn hΓ ⟨j₀, hj₀, hp₀⟩
+  exact Matchings.mem_transferList hidx fun _ _ hx => h.leafBound hH hΓ hj₀ hp₀ hj hx
+
 end Enumeration
 
 /-! ## Full positions and turns -/
@@ -262,6 +280,20 @@ def FullPosition (P : ι → Clause Symbol) (R : Symbol → Prop) (j : ι) (p : 
 
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} {Γ : TranscendentalSyntax.Interaction ι}
   {o₀ : Occurrence}
+
+/-- **A turn transfer without variable leaves** (the proof of row 9, part *Transfers*): when every
+variable of `t'` is a variable of `t`, the transfer from `t` to `t'` has no variable leaf, as a
+variable leaf is a variable of `t'` without a place in `t` (`turnTransfer_var`), and every
+variable of `t` has one (`exists_firstPlace`). Then it computes `t'[θ]` from `t[θ]`
+(`apply_turnTransfer`). -/
+theorem turnTransfer_ne_var {t t' : Term Symbol} (h : ∀ y ∈ t'.vars, y ∈ t.vars) :
+    ∀ ω y, subtermAt (turnTransfer t t') ω ≠ some (.var y) := by
+  intro ω y hy
+  obtain ⟨hy', hf⟩ := turnTransfer_var hy
+  obtain ⟨ω', hω'⟩ := exists_firstPlace (h y (vars_subset_of_subtermAt hy' y (by
+    simp [Term.vars])))
+  rw [hf] at hω'
+  exact nomatch hω'
 
 /-- **A turn is composed when the argument it leaves holds the variables of the next one**: along
 a solvable matching, from an occurrence entered at `p`, a route turns to every other position `q`
@@ -282,12 +314,7 @@ theorem ReachedTransfer.exists_turn (hΓ : IsMatching P R Γ)
   have hG : Transfer.apply (turnTransfer (argAt P j₁ p) (argAt P j₁ q))
       ((argAt P j₁ p).subst fun x => θ (slot n x)) =
         some ((argAt P j₁ q).subst fun x => θ (slot n x)) := by
-    refine apply_turnTransfer _ fun ω y hy => ?_
-    obtain ⟨hy', hf⟩ := turnTransfer_var hy
-    obtain ⟨ω', hω'⟩ := exists_firstPlace (hvars y (vars_subset_of_subtermAt hy' y (by
-      simp [Term.vars])))
-    rw [hf] at hω'
-    exact nomatch hω'
+    exact apply_turnTransfer _ (turnTransfer_ne_var hvars)
   obtain ⟨H, hH, -⟩ := Transfer.exists_andThen hF hG
   exact ⟨H, .turn h hj₁ hq hne hH⟩
 

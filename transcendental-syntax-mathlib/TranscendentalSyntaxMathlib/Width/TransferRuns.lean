@@ -55,10 +55,11 @@ matchings whose graphs are cycles are solvable; here (H), which implies that; ro
 the bound only under (H). The paper reads a route as a sequence of positions; here it is the
 derivation of `ReachedTransfer`, and the runs of the leaves are carried along it.
 
-Two facts that the proofs of rows 9 and 12 need are not proved here: that the composite
-transfer exists along a route of a solvable matching, and that the transfers within the bound
-form a finite set, the paper's `𝒯`. The stacked pull request proves the existence of the
-composite along routes and the finiteness of `𝒯`.
+Two facts that the proofs of rows 9 and 12 need are proved in `Width/TransferFolding.lean`,
+where the rows use them: that the composite transfer exists along a route of a solvable matching
+when each turn leaves an argument that holds the variables of the next one
+(`turnTransfer_ne_var`, `ReachedTransfer.exists_turn`), and that the transfers reached lie in a
+finite set, the paper's `𝒯` (`transferList`, `ReachedTransfer.mem_transferList`).
 
 Uses, from the core: `Interaction` with `Linked`, `argument`, `equations`, `literal`; `Occurrence`;
 `Interaction.argument_eq_some`, `Interaction.solves_equations_iff`, `Literal.Complementary.symm`,
