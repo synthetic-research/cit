@@ -77,6 +77,17 @@ theorem eqvGen_equiv_iff (f : α ≃ β) (h : ∀ a b, r' (f a) (f b) ↔ r a b)
 
 end EqvGen
 
+/-! ## Properties that split over products -/
+
+/-- A property of the elements of a commutative monoid that holds of `1`, and of a product exactly
+when it holds of both factors, holds of the product of a multiset exactly when it holds of each of
+its elements. -/
+theorem multiset_prod_iff_of_mul_iff {M : Type*} [CommMonoid M] {P : M → Prop} (h₁ : P 1)
+    (hmul : ∀ a b, P (a * b) ↔ P a ∧ P b) (s : Multiset M) : P s.prod ↔ ∀ a ∈ s, P a := by
+  induction s using Multiset.induction_on with
+  | empty => simpa using h₁
+  | cons a s ih => simp [hmul, ih]
+
 variable {Symbol : Type u}
 
 namespace Configuration
@@ -425,10 +436,8 @@ theorem components_prod (K : Multiset (Configuration Symbol)) :
 holds of a product of a multiset exactly when it holds of each factor. -/
 theorem prod_iff_of_mul_iff {P : Configuration Symbol → Prop} (h₁ : P 1)
     (hmul : ∀ C D, P (C * D) ↔ P C ∧ P D) (K : Multiset (Configuration Symbol)) :
-    P K.prod ↔ ∀ D ∈ K, P D := by
-  induction K using Multiset.induction_on with
-  | empty => simpa using h₁
-  | cons D K ih => simp [hmul, ih]
+    P K.prod ↔ ∀ D ∈ K, P D :=
+  multiset_prod_iff_of_mul_iff h₁ hmul K
 
 /-- A configuration is *connected* when it has exactly one component, itself (Paper II
 (Algebra) at main 1bc4e5e9, Definition 2.1, ALG-002). The empty configuration has no component, so
