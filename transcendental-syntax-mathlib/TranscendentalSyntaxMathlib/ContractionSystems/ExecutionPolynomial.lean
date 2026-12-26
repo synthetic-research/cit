@@ -35,13 +35,17 @@ satisfies (C2), every selection `σ` and every groupoid `X` over `R_k`.
   `Φ_X : P_{(A, R)}(X) → Int_{(A, R)}(X)` is an equivalence over `R_k` that keeps weights and
   degrees (`polyExtToInt_symbolSelection`).
 
-Lean reads the text as for Theorem 4.34: the selection of a multiplicity function `m` relative to a
-requirement `R` is `multiplicitySelection R m`, and that of a set of symbols `A` is
-`symbolSelection R A`; selections give marks to every pair of types, read only on the
-complementary pairs. The frames `ω_v` are the morphisms `frame v` of the extension. Lean's groupoids
-over `R_k` have finite hom-sets, weights and degrees, so `X` has them. By hand remain the theorem
-for groupoids whose hom-sets are not all finite, and the stellar form of the theorem and of the
-corollary, for programmes over `R_c`, from Lemma 4.12 (The stellar reading).
+Lean reads the text as for Theorem 4.34, with `R_k` in place of `R_c` and pairs and marks in place
+of links and stage marks: the selection of a multiplicity function `m` relative to a requirement
+`R` is `multiplicitySelection R m`, and that of a set of symbols `A` is `symbolSelection R A`;
+selections give marks to every pair of types, read only on the complementary pairs. The frames
+`ω_v` are the morphisms `frame v` of the extension. Lean's groupoids over `R_k` are those of
+Section 4, with finite hom-sets, weights and degrees. The naturality is an equality of maps over
+`R_k`, and `Φ_{R_k} ∘ η = Id` one of functors and of maps over `R_k`. By hand remain the theorem
+for the groupoids of Definition 5.2 whose hom-sets are not all finite; the stellar form of the
+theorem and of the corollary, through Lemma 4.12 (The stellar reading), with
+`X_A = Int_{(A, Req(X))}(X)` and `X^cp_A = Int_{(A, R_cp)}(X)` for a programme `X`; and `P^cp_A`
+of Definition 5.10(6).
 -/
 
 open CategoryTheory

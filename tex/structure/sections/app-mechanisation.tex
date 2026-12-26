@@ -21,6 +21,8 @@ pseudo-actions, and
 at commit \texttt{b3a5384b} for the rest of these pseudo-actions, and
 at commit \texttt{47ff7be4} for Lemma~\ref{lem:extension}, and at commit
 \texttt{39a413b2} for Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian},
+and at commit \texttt{92ea1ca5} for Theorem~\ref{thm:representation} and
+Corollary~\ref{cor:executions},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -35,8 +37,8 @@ degrees, and the contraction systems of Section~\ref{staging:sec:systems},
 with the products of finite families, selections, marked matchings,
 families and executions, expansion and collapse, multiplicities, and the
 coherence of expansions; and the polynomials over groupoids of
-Section~\ref{sec:polynomials}, with their extensions, their substitution
-and their cartesian morphisms.
+Section~\ref{sec:polynomials}, with their extensions, their substitution,
+their cartesian morphisms and the polynomial of execution.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -192,6 +194,23 @@ Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian};
   $\Lf'_{b'} \to \Lf_{\alpha b'}$, each a bijection, and the equation of
   Lemma~\ref{lem:cartesian} an equality of functors whose natural
   isomorphisms are both $a^{\mathrm{out}}$ \\
+Theorem~\ref{thm:representation} and Corollary~\ref{cor:executions};
+  Definition~\ref{def:polynomial-execution} & package &
+  for every contraction system with \textup{(C2)}, with $\Rk$ in place of
+  $\Rc$, every selection in place of $(m, \selr)$ and every groupoid over
+  $\Rk$: the polynomial of execution and its extensions, and $\Phi_X$, an
+  equivalence over $\Rk$, fully faithful and surjective on objects, with
+  the bijections of the theorem on residuals, that keeps weights and
+  degrees and is natural in maps over $\Rk$, with
+  $\Phi_{\Rk} \circ \eta = \mathrm{Id}$; for the corollary, $\Phi_X$ at
+  $(A, \selr)$ for every requirement $\selr$; read as for
+  Lemma~\ref{lem:extension} and Theorem~\ref{thm:multiplicities}, with the
+  leaves the category of elements of the functor of leaves, the naturality
+  an equality of maps over $\Rk$, $\Phi_{\Rk} \circ \eta = \mathrm{Id}$ one
+  of functors and of maps over $\Rk$, and an equivalence of groupoids a
+  functor that is full, faithful and essentially surjective; the stellar
+  form, with the identifications of the corollary and $\Pol^{\cp}_A$, and
+  the groupoids whose hom-sets are not all finite, are by hand \\
 \midrule
 Definition~\ref{def:readings}; Remark~\ref{rem:finite} & F8, F9, F13 &
   the comparisons of executions on sets and on counts; the covers of the

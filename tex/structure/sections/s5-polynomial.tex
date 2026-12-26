@@ -556,7 +556,42 @@ At the generic programme, $\Phi^m_{\Rc} \circ \eta = \mathrm{Id}$
 for the equivalence $\eta \colon \Sh_{m,\selr} \to \Pol_{m,\selr}(\Rc)$ of
 Lemma~\ref{lem:extension}(2).
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: Contraction.ContractionSystem.polyExtToInt, with
+% Contraction.ContractionSystem.polyExtToIntObj,
+% Contraction.ContractionSystem.polyExtToIntHom,
+% Contraction.ContractionSystem.polyExtToIntObj_c and
+% Contraction.ContractionSystem.polyExtToInt_pos;
+% Contraction.ContractionSystem.polyExtToIntFullyFaithful,
+% Contraction.ContractionSystem.polyExtToInt_surjective,
+% Contraction.ContractionSystem.polyExtToInt_isEquivalence and
+% Contraction.ContractionSystem.polyExtToInt_keeps;
+% Contraction.ContractionSystem.polyExtToInt_naturality;
+% Contraction.ContractionSystem.eta_comp_polyExtToInt,
+% Contraction.ContractionSystem.etaOver and
+% Contraction.ContractionSystem.etaOver_comp_polyExtToInt; for the
+% polynomial of execution of Definition def:polynomial-execution,
+% Contraction.ContractionSystem.executionPolynomial, with
+% Contraction.ContractionSystem.shapeLeaves,
+% Contraction.ContractionSystem.shapeInput and its extension
+% Contraction.ContractionSystem.polyExt, at main 92ea1ca5; by hand: the
+% stellar form, through Lemma staging:lem:stellar-reading, and the
+% groupoids over R_c of Definition def:over whose hom-sets are not all
+% finite, proof in the paper. There the theorem is read in the form of the
+% contraction systems, as Theorem thm:multiplicities is: for every
+% contraction system with (C2), with R_k in place of R_c, every selection
+% σ in place of (m, R), the selection (m, R) being
+% Contraction.ContractionSystem.multiplicitySelection, pairs and marks in
+% place of links and stage marks, and every groupoid X over R_k as
+% Section staging:sec:systems defines them, with finite hom-sets, weights
+% and degrees; the leaves are the category of elements of the functor that
+% gives a shape its instances and an isomorphism (φ, g) its bijection φ,
+% as Lemma lem:extension reads polynomials, and the lifts (φ, g)_v are its
+% morphisms; the frames move the pairs of a shape with their marks,
+% Contraction.ContractionSystem.Marked.transport; the naturality is an
+% equality of maps over R_k; Φ ∘ η = Id is an equality of functors, and
+% also of maps over R_k, η with the identity natural isomorphism; and an
+% equivalence of groupoids is a functor that is full, faithful and
+% essentially surjective
 
 The proof reads the frames. The links of $\omega_*\Gamma$ are those of
 $\Gamma$ moved along the frames, so Lemma~\ref{lem:transport} carries
@@ -590,7 +625,24 @@ Let $X$ be a programme and $A$ a set of symbols.
   the values of one polynomial functor.
 \end{enumerate}
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: for every requirement R and set of symbols A,
+% Φ_X : P_{(A, R)}(X) → Int_{(A, R)}(X) is an equivalence over R_k that
+% keeps weights and degrees,
+% Contraction.ContractionSystem.polyExtToInt_symbolSelection, with
+% P_{(1_A, R)} = P_{(A, R)} of Definition def:polynomial-execution(4),
+% Contraction.ContractionSystem.executionPolynomial_indicator, at main
+% 92ea1ca5; by hand: the stellar form, through Lemma
+% staging:lem:stellar-reading, with X_A = Int_{(A, Req(X))}(X) and
+% X^cp_A = Int_{(A, R_cp)}(X) for a programme X, and P^cp_A of Definition
+% def:polynomial-execution(6), proof in the paper. There the corollary is
+% read in the form of the contraction systems, as Theorem
+% thm:representation is: for every contraction system with (C2), with R_k
+% in place of R_c, (A, R) being
+% Contraction.ContractionSystem.symbolSelection, pairs and marks in place
+% of links and stage marks, and every groupoid X over R_k as Section
+% staging:sec:systems defines them, with finite hom-sets, weights and
+% degrees, as a programme has; and ≃ is Φ_X, a map over R_k whose functor
+% is full, faithful and essentially surjective
 
 \begin{proof}
 (1) As groupoids over $\Rc$, $X_A = \Int_{A, \Req(X)}(X)$
