@@ -401,6 +401,8 @@ import TranscendentalSyntaxMathlib.Width.SlotsDecision
 import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.StepCycleDecision
 import TranscendentalSyntaxMathlib.Width.StepCycles
+import TranscendentalSyntaxMathlib.Width.TransferRuns
+import TranscendentalSyntaxMathlib.Width.Transfers
 import TranscendentalSyntaxMathlib.Width.TreeCoverings
 import TranscendentalSyntaxMathlib.Width.TreeGluing
 import TranscendentalSyntaxMathlib.Width.TreeParts
