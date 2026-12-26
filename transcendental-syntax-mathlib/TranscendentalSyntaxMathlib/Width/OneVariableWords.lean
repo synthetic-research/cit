@@ -350,14 +350,16 @@ end Words
 /-! ## Closed stacks, and ground values -/
 
 /-- **A closed stack of values is impossible** (Paper IV, Appendix A.6, row 6, *Pumping*): values
-`Y 0, …, Y L` that follow words `s 0 = [], …, s L` of terms with `y` other than `y`, each value
-`F k` applied to the one before when `F k` is pushed on the word, or the one before is `F k`
-applied to it when `F k` is popped, are `s k` applied to `Y 0` (by injectivity on pops), so they
-cannot come back to `Y 0` with a word `s L` that is not empty. -/
-theorem false_of_stack {L : Nat} {s F : Nat → List (OneVarTerm Symbol)} {Y : Nat → Term Symbol}
-    (hl : ∀ φ ∈ s L, φ.HasVar ∧ φ ≠ .var) (hF : ∀ k < L, ∀ φ ∈ F k, φ.HasVar)
-    (hstep : ∀ k < L, (s (k + 1) = F k ++ s k ∧ Y (k + 1) = (prod (F k)).subst (Y k)) ∨
-      (s k = F k ++ s (k + 1) ∧ Y k = (prod (F k)).subst (Y (k + 1))))
+`Y 0, …, Y L` that follow words `s 0 = [], …, s L` of terms with `y` other than `y`, at each step
+a word `F` of terms with `y` being pushed on the word and its product applied to the value before,
+or popped from the word with the value before being its product applied to the next value, are
+`s k` applied to `Y 0` (by injectivity on pops), so they cannot come back to `Y 0` with a word
+`s L` that is not empty. -/
+theorem false_of_stack {L : Nat} {s : Nat → List (OneVarTerm Symbol)} {Y : Nat → Term Symbol}
+    (hl : ∀ φ ∈ s L, φ.HasVar ∧ φ ≠ .var)
+    (hstep : ∀ k < L, ∃ F : List (OneVarTerm Symbol), (∀ φ ∈ F, φ.HasVar) ∧
+      ((s (k + 1) = F ++ s k ∧ Y (k + 1) = (prod F).subst (Y k)) ∨
+        (s k = F ++ s (k + 1) ∧ Y k = (prod F).subst (Y (k + 1)))))
     (h0 : s 0 = []) (hL : s L ≠ []) (hY : Y L = Y 0) : False := by
   have key : ∀ k ≤ L, Y k = (prod (s k)).subst (Y 0) := by
     intro k hk
@@ -365,10 +367,11 @@ theorem false_of_stack {L : Nat} {s F : Nat → List (OneVarTerm Symbol)} {Y : N
     | zero => rw [h0, prod_nil, subst_var]
     | succ k ih =>
       have ih := ih (Nat.le_of_succ_le hk)
-      rcases hstep k (Nat.lt_of_succ_le hk) with ⟨hs, hy⟩ | ⟨hs, hy⟩
+      obtain ⟨F, hF, hst⟩ := hstep k (Nat.lt_of_succ_le hk)
+      rcases hst with ⟨hs, hy⟩ | ⟨hs, hy⟩
       · rw [hy, ih, hs, prod_append, subst_mul]
       · rw [hs, prod_append, subst_mul, hy] at ih
-        exact subst_injective (hasVar_prod (hF k (Nat.lt_of_succ_le hk))) ih
+        exact subst_injective (hasVar_prod hF) ih
   have hne : prod (s L) ≠ .var := by
     intro he
     have h₁ := length_le_height_prod hl
@@ -379,12 +382,16 @@ theorem false_of_stack {L : Nat} {s F : Nat → List (OneVarTerm Symbol)} {Y : N
   rw [← key L (Nat.le_refl L), hY] at h₁
   exact Nat.lt_irrefl _ h₁
 
+namespace OneVarTerm
+
 /-- A term in `y` with a ground term in place of `y` is ground. -/
 theorem absent_subst {x : Nat} {g : Term Symbol} (hg : Term.Absent x g) :
     ∀ t : OneVarTerm Symbol, Term.Absent x (t.subst g)
   | .var => hg
   | .symbol _ => trivial
   | .pair a b => ⟨absent_subst hg a, absent_subst hg b⟩
+
+end OneVarTerm
 
 end Matchings
 end Contraction

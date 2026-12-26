@@ -196,7 +196,7 @@ variable (P : ι → Clause Symbol) (R : Symbol → Prop)
 /-- **Row 6 of Table 5** (Theorem 7.12, RES-082, Paper IV Section 7.7): each argument on `R` has
 at most one variable, which may occur several times. -/
 def OneVariable : Prop :=
-  ∀ j p (a : Literal Symbol), literalAt P j p = some a → R a.symbol →
+  ∀ j (a : Literal Symbol), Item.literal a ∈ P j → R a.symbol →
     ∀ x ∈ a.arg.vars, ∀ x' ∈ a.arg.vars, x = x'
 
 /-- **The variable of the argument** at the position `p` of `j`: its first variable, and `0` when
@@ -254,7 +254,7 @@ theorem eq_varAt (hP : OneVariable P R) {j : ι} {p : Nat} {a : Literal Symbol}
   | cons x₀ l =>
     have h₀ : varAt P j p = x₀ := by simp [varAt, argAt_eq_of_literalAt ha, hv]
     rw [h₀]
-    exact hP j p a ha hR x hx x₀ (by rw [hv]; exact List.mem_cons_self)
+    exact hP j a (mem_clause_of_literalAt ha) hR x hx x₀ (by rw [hv]; exact List.mem_cons_self)
 
 /-- **The argument of an occurrence under a substitution**, in row 6: the argument of the literal
 `a` at the position `p` of `j`, renamed for the instance `n`, is `argY[σ (slot n x)/y]` for its
