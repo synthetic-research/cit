@@ -338,8 +338,11 @@ $z^2 \, \ctr{(C_\ell C_{\ell'})}{P}$ on no position.
 Lemma ``Stellar resolution is a contraction system''. For complementary
 labels $\ell$ and $\ell'$, the product of $[\lab{\ell}{\ell}]$ and
 $[\lab{\ell'}{\ell'}]$ is $[\lab{\ell}{\ell}, \lab{\ell'[\rho]}{\ell'}]$,
-with $\rho$ renaming apart, whose pair is solvable, as in the proof of
-Corollary~\ref{cor:staging-monoid}, and contracts to $\emptyconf$.
+with $\rho$ renaming apart, whose pair is solvable and contracts to
+$\emptyconf$: for $\ell = f^s(t)$ and $\ell' = f^{\bar s}(u)$, a common
+instance $t[\sigma] = u[\sigma']$ gives the unifier of $t$ and $u[\rho]$,
+which share no variable, that is $\sigma$ on the variables of $t$ and sends
+$\rho(x)$ to $x[\sigma']$.
 \end{proof}
 
 \subsubsection{The blocks system}\label{composition:app-blocks}
@@ -496,10 +499,14 @@ $R_X \subseteq R$.
   \end{leftdisplay}
 \item \emph{Staging relative to $R$.} By step~2,
   $e^{\mu(\widetilde{X_A})} = \E_{A,R}[e^{\mu(X)}]$, and
-  $\widetilde{X_A} + Y$ has the requirement $R$. As in the proof of
-  Theorem~\ref{thm:weighted-staging}, now with
-  Corollary~\ref{cor:two-requirements} for $R_1 = R_2 = R$, whose
-  condition~(a) holds trivially and~(b) as there,
+  $\widetilde{X_A} + Y$ has the requirement $R$. By Theorem~\ref{thm:correspondence} and the module law of
+Theorem~\ref{thm:classification}(2), as by (P1) $\mu(Y)$ has no
+occurrence on $A$, and by Corollary~\ref{cor:two-requirements} for $R_1
+= R_2 = R$ on the set $L$ of the labels of $X + Y$, whose condition~(a)
+holds trivially and~(b) since, by (P1), the labels in $L$ on $A$ are
+labels of $X$ and the representation invariant puts
+$\Req(\labels(X))$ in $\Req(X) \subseteq R$, so that both ends of an
+edge of $\Graph_A[L]$ lie in $R$ (Lemma~\ref{lem:regimes-source}(1)),
   \begin{leftdisplay}
   e^{\mu((\widetilde{X_A} + Y)_B)}
     &= \E_{B,R} \, \E_{A,R}\bigl[e^{\mu(X + Y)}\bigr]\\

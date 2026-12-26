@@ -119,9 +119,8 @@ $\omega(e_1) \cdots \omega(e_k)$ over the sequences of edges of $G$ and
 $H$ in which the head symbol of each $e_j$ is the tail symbol of
 $e_{j+1}$, indices modulo $k$, and lies in $A$. By
 Lemma~\ref{lem:goi-junctions}(1) these are the alternating cycles of
-length $k$ (Def.~8). As for the sequences of clauses in
-Lemma~\ref{lem:goi-cycles-paths}, each is $\nu^d$ for exactly one
-primitive $\nu$ and one $d \ge 1$, and $\nu$ is then an alternating
+length $k$ (Def.~8). Each is $\nu^d$ for exactly one primitive $\nu$ and one $d \ge 1$
+(Section~\ref{sec:goi-det}), and $\nu$ is then an alternating
 1-cycle; by Prop.~7 its circuit has $\lvert\nu\rvert$ elements,
 $\lvert\nu\rvert$ being the length, all of weight $\omega(\nu)$. Grouping
 cycles by the circuit of $\nu$,
@@ -187,10 +186,9 @@ and~\ref{thm:classical-logarithmic} rest on three lemmas. We use the words
 and weights of Section~\ref{sec:classical-forced}: for positive weights
 $w_1, \dots, w_k$, a word $u$ over $\{1, \dots, k\}$ has the length
 $\lvert u\rvert$ and the weight $w_u$, and $u^d$ is the concatenation of
-$d$ copies of $u$. As in the proof of Proposition~\ref{prop:goi-forced},
-every word of length $N$ is $\nu^n$ for exactly one primitive word $\nu$,
+$d$ copies of $u$. Every word of length $N$ is $\nu^n$ for exactly one primitive word $\nu$,
 of length $N/n$, and a primitive word of length $\ell$ has $\ell$ distinct
-rotations. So, for a function $f$ on $(0, 1)$,
+rotations (Section~\ref{sec:goi-det}). So, for a function $f$ on $(0, 1)$,
 \begin{leftdisplay}
 \sum_{\lvert u\rvert = N} f(w_u) = \sum_{n \mid N} \frac{N}{n}
   \sum_{\lvert\nu\rvert = N/n} f\bigl(w_\nu^n\bigr),
@@ -548,14 +546,26 @@ lies within $2\varepsilon$ of $m(y)/y$ for all small enough $y'$. So
 $m(y)/y$ satisfies Cauchy's criterion as $y \to 0$, and tends to a limit
 $c$.
 
-\emph{The logarithm.} This is the last step of the proof of
-Proposition~\ref{prop:goi-forced}, with absolute values. For
-$x \in (0, 1)$ and $k \ge \max(2, x/x_1)$, the hypothesis on $k$ edges of
-weight $x/k$ reads $m(x) = \sum_{n \ge 1} M_k(n) \, m((x/k)^n)$. The term
-of $n$ is at most $K x^n/n$ in absolute value, as $(x/k)^n \le x_1$ and
-$n M_k(n) \le k^n$, and it tends to $c x^n/n$ as $k \to \infty$, as
-$n M_k(n) k^{-n} \to 1$ and $m(y)/y \to c$. Tannery's theorem gives
-$m(x) = \sum_{n \ge 1} c x^n/n = -c \log(1 - x)$.
+\emph{The logarithm.} Let $M_k(n)$ be the number of primitive words of
+length $n$ over $\{1, \dots, k\}$ up to rotation; as a primitive word of
+length $n$ has $n$ distinct rotations, $n M_k(n) \le k^n$. Let
+$m_0(x) := -\log(1 - x)$, $g := m - c \, m_0$, and, for
+$0 < y \le x_1$, $\varepsilon(y) := \sup_{0 < t \le y} \lvert g(t)
+\rvert / t$, which is finite, as $\lvert m(t) \rvert \le K t$ and
+$m_0(t)/t \le m_0(x_1)/x_1$, and tends to $0$ with $y$, as
+$m(t)/t \to c$ and $m_0(t)/t \to 1$. For $x \in (0, 1)$ and
+$k \ge \max(2, x/x_1)$, the hypothesis on $k$ edges of weight $x/k$ reads
+$m(x) = \sum_{n \ge 1} M_k(n) \, m((x/k)^n)$, and $m_0$ satisfies the same
+identity (Corollary~\ref{cor:goi-merging} at $z = 1$). Both series
+converge absolutely, as $(x/k)^n \le x_1$,
+$\lvert m((x/k)^n) \rvert \le K (x/k)^n$ and
+$M_k(n) (x/k)^n \le x^n/n$. Subtracting,
+\begin{leftdisplay}
+\lvert g(x) \rvert \le \sum_{n \ge 1} M_k(n) \, \varepsilon(x/k) \,
+  (x/k)^n \le \varepsilon(x/k) \, m_0(x),
+\end{leftdisplay}
+as $y \le m_0(y)$; this tends to $0$ as $k \to \infty$, so
+$m(x) = c \, m_0(x) = -c \log(1 - x)$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:classical-algebraic}]
@@ -570,10 +580,11 @@ space of dimension $r$, in which the embeddings are linearly independent,
 by Dedekind's independence of characters; so
 $A = \sum_\sigma c_\sigma \sigma$ on $K$, with complex $c_\sigma$.
 
-Let $y \in K$ with $0 < y < 1$. As in the proof of
-Theorem~\ref{thm:classical-general}(2), summability for the weight $qy$,
-for rationals $q < 1/y$, makes the power series
-$\sum_n A(y^n) t^n$ converge for $\lvert t\rvert < 1/y$. For small
+Let $y \in K$ with $0 < y < 1$. Summability for the single weight $qy$, for a rational $q$ with $0 < q <
+1/y$, gives $\sum_n q^n \lvert A(y^n)\rvert/n < \infty$, as $A$ is
+linear over $\mathbb{Q}$; for $\lvert t\rvert < q$, as $n(\lvert
+t\rvert/q)^n$ is bounded, the power series $\sum_n A(y^n) t^n$ converges
+absolutely, and every $t$ with $\lvert t\rvert < 1/y$ has such a $q$. For small
 $\lvert t\rvert$ it is
 \begin{leftdisplay}
 \sum_{n \ge 1} A(y^n) t^n = \sum_\sigma c_\sigma
@@ -614,10 +625,10 @@ $\trace(P^N)$ is the sum of $\omega(\xi)$ over the sequences
 $\xi = (e_1, \dots, e_{2N})$ of edges, those of odd index in $F$ and those
 of even index in $G$, in which each edge ends where the next starts and
 $e_{2N}$ ends where $e_1$ starts: over the alternating cycles of length
-$2N$ whose first edge lies in $F$. As in the proof of
-Lemma~\ref{lem:goi-cycles-paths}, such a cycle is $\nu^d$ for exactly one
-primitive $\nu$ and one $d \ge 1$, and $\nu$ is then an alternating
-1-cycle whose first edge lies in $F$. An alternating cycle takes edges of
+$2N$ whose first edge lies in $F$. Such a cycle is $\nu^d$ for exactly one primitive $\nu$ and one $d \ge 1$
+(Section~\ref{sec:goi-det}), and $\nu$ is then an alternating 1-cycle
+whose first edge lies in $F$, as alternation bears on cyclically
+consecutive edges. An alternating cycle takes edges of
 $F$ and of $G$ in turn, so $\nu$ has an even length $2n$, with $nd = N$;
 conversely, the $(N/n)$-th power of an alternating 1-cycle of length $2n$
 that starts in $F$, for $n \mid N$, is a cycle of the sum, of weight
@@ -676,8 +687,8 @@ Let $X/\hbar$ be $X$ with each weight divided by $\hbar$, so that
 $\mu(X/\hbar) = \mu(X)/\hbar$, and an interaction $\Gamma$ over $X/\hbar$
 has the weight $w(\Gamma) \, \hbar^{-\lvert V_\Gamma\rvert}$. The
 projection $\cp_{B,R}$ is an algebra homomorphism
-(Proposition~\ref{prop:closure}), applied coefficientwise, so it commutes
-with the logarithm, as in the proof of Theorem~\ref{thm:flow}, and
+(Proposition~\ref{prop:closure}), applied coefficientwise, so it commutes with the logarithm,
+$\log(1 + u) = \sum_{k \ge 1} (-1)^{k+1} u^k/k$, and
 \begin{leftdisplay}
 \mu(X)^\hbar_{B,R} = \hbar \, \cp_{B,R} \log\bigl(e^{\hbar\D_B}
   e^{\mu(X/\hbar)}\bigr).
