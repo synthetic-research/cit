@@ -744,8 +744,9 @@ $R$:
   occurs;
 \item as in row $13$, each index with a position on $R$ has exactly two, the
   negative and the positive literal of one symbol $\sy b$, the same for all
-  indices; and the flows of these indices form a doubling machine whose
-  flows other than $S$ are check-and-double flows;
+  indices; and the flows of these indices form a doubling machine
+  $f_1 + \dots + f_p + S$ whose flows $f_1, \dots, f_p$ are
+  check-and-double flows;
 \item as in row $18$, with a doubling machine without halving slots;
 \item as in row $18$, with any doubling machine.
 \item as in row $18$, with a doubling machine whose arrow graph has no
@@ -2308,7 +2309,16 @@ different slots of $t'$ lie in different components, a variable of $t'$
 that is not in $t$ forming a component of its own. A slot of $t'$ is
 \emph{halving} when it is a variable that occurs in a pair slot of $t$. A
 \emph{doubling machine} of depth $r$ is a programme $f_1 + \dots + f_p + S$
-on $\{\sy b\}$ of machine flows of depth $r$ and the swap. In a doubling
+on $\{\sy b\}$, with $p \ge 1$, of machine flows of depth $r$ and the swap.
+Its last index, that of $S$, is its \emph{swap index}, and $S$ names
+this index in its words; a flow or a letter \emph{other than $S$} is one
+of $f_1, \dots, f_p$, by its index. At depth $1$ the swap is itself a
+machine flow, and some $f_i$ may equal it.
+The swap alone is left out: its matchings only identify variables, so it
+satisfies $\Hd{1}$, and the least heights of
+Theorem~\ref{frag:thm-doubling}(2) and
+Corollary~\ref{frag:cor-check-double}, which are at least $r$, would not
+hold for it at a depth $r \ge 2$. In a doubling
 machine every negative position is a partner of every positive one
 (Appendix~\ref{frag:app-doubling}).
 
@@ -2450,8 +2460,9 @@ of the flow, and $e_i$ is its \emph{checked slot}. It has no halving slot, and $
 0$.
 
 \begin{corollary}[Check-and-double flows]\label{frag:cor-check-double}
-Let $P$ be a doubling machine of depth $r$ whose flows other than $S$ are
-check-and-double flows, and let $q$ be the number of the slots at which
+Let $P = f_1 + \dots + f_p + S$ be a doubling machine of depth $r$ whose
+flows $f_1, \dots, f_p$ are check-and-double flows, and let $q$ be the
+number of the slots at which
 one of these has a double. Then
 $P$ satisfies \textup{(H)} on $\{\sy b\}$ exactly when its levels are
 bounded. Then $L \le 1 + q 2^{n-1}$, and the least $d$ such that $P$
