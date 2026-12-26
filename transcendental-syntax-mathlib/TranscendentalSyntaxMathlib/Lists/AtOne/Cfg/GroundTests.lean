@@ -44,20 +44,20 @@ symbols; here the distinct variables are a hypothesis, which the proof of (S2) e
 (`Cfg/Logic/GroundLiteralTypes.lean`).
 
 Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.subst`,
-`Term.subst_comp`, `Term.subst_id`, `Term.subst_var`, `Term.vars`, `Sign`,
-`Sign.flip`, `Sign.flip_flip`. Package declarations used: `IsLiteralOn`, `Configuration.mk`,
+`Term.subst_comp`, `Term.subst_id`, `Term.subst_var`, `Term.vars`, `Sign`, `Sign.flip`,
+`Sign.flip_flip`. Package declarations used: `IsLiteralOn`, `Configuration.mk`,
 `Configuration.mk_map_rename`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
-`Configuration.ofFamily_sum_elim`, `Configuration.ofFamily_eq_ofFamily_iff`,
-`Configuration.FVarOf`, `Configuration.MVarOf`, `Configuration.ofMultiset`,
-`Configuration.ofMultiset_add_of_apart`, `Configuration.ofMultiset_coe`,
-`Item.mem_vars_rename`, `Item.rename_perm_symm`, `Term.subst_eq_self`, `Configuration.Free`,
-`Configuration.free_iff_heads`, `Configuration.free_mul`, `Configuration.free_one` (from
-`Lists/ConfigurationAlgebra/` and `Lists/AtOne/Series.lean`); `exists_bound`, `CfgWires.family`,
-`CfgWires.wireConfiguration`, `CfgWires.expectCount_family_of_forall`, `CfgWires.unifier_apply`,
+`Configuration.ofFamily_sum_elim`, `Configuration.ofFamily_eq_ofFamily_iff`, `Configuration.FVarOf`,
+`Configuration.MVarOf`, `Configuration.ofMultiset`, `Configuration.ofMultiset_add_of_apart`,
+`Configuration.ofMultiset_coe`, `Item.mem_vars_rename`, `Item.rename_perm_symm`,
+`Term.subst_eq_self`, `Configuration.Free`, `Configuration.free_iff_heads`,
+`Configuration.free_mul`, `Configuration.free_one` (from `Lists/ConfigurationAlgebra/` and
+`Lists/AtOne/Series.lean`); `exists_bound`, `CfgWires.family`, `CfgWires.wireConfiguration`,
+`CfgWires.expectCount_family_of_forall`, `CfgWires.unifier_apply`,
 `CfgWires.unifier_apply_of_not_mem`, `CfgWires.card_equiv_eq`,
 `CfgSeries.expect_single_mul_exp_of_expectCount` (from `Lists/AtOne/Cfg/Wires.lean`);
-`CfgLiterals.literalOf`, `CfgLiterals.copies`,
-`CfgLiterals.ofFamily_copies`, `CfgLiterals.eq_of_mem_vars_subst_const`, `Configuration.deleteOn`,
+`CfgLiterals.literalOf`, `CfgLiterals.copies`, `CfgLiterals.ofFamily_copies`,
+`CfgLiterals.eq_of_mem_vars_subst_const`, `Configuration.deleteOn`,
 `Configuration.deleteOn_ofFamily_sum_elim`, `CfgSeries.supportedOn_exp_literalOf` (from
 `Lists/AtOne/Cfg/LiteralTests.lean`); `CfgSeries.single`, `CfgSeries.single_apply_self`,
 `CfgSeries.exp`, `CfgSeries.smul_apply`, `CfgSeries.smul_mul'`, `CfgSeries.tsum_apply`,

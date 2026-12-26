@@ -93,7 +93,7 @@ Package declarations used: `CfgSeries.AtomType`, `CfgSeries.AtomType.side`,
 `Lists/AtOne/Cfg/Wires.lean`); `CfgLiterals.literalOf`, `CfgLiterals.literalOf_var`,
 `CfgLiterals.literalConfiguration`, `CfgSeries.expect_single_mul_prod_exp_literal`,
 `CfgSeries.supportedOn_exp_literal`, `CfgSeries.supportedOn_prod_exp_single` (from
-`Lists/AtOne/Cfg/LiteralTests.lean`); `Configuration.ofFamily`,
+`Lists/AtOne/Cfg/LiteralTests.lean`); `Configuration.mk`, `Configuration.ofFamily`,
 `Configuration.ofFamily_eq_of_equiv`, `Configuration.exists_ofFamily`, `Configuration.MVarOf`,
 `Configuration.Free`, `Configuration.free_iff_heads`, `Configuration.free_mul`,
 `Configuration.free_one`, `Term.subst_eq_self` (from `Lists/ConfigurationAlgebra/` and
@@ -640,12 +640,11 @@ theorem NormalFamily.eq_of_sign_eq (hq : q 1) {G : Formula Sym} {Γ : List (Form
     rw [hs] at h
     exact absurd h.symm (Sign.flip_ne _)
 
-/-- **Each variable occurs in exactly two literals** (the end of step (S2)): in a configuration of
-a uniform point, a literal that shares its variable with a literal `k'` of the other sign is that
-literal or `k`. With `NormalFamily.exists_partner`, the variable of each literal occurs in exactly
-one other literal, of the same atom and the other sign (`NormalFamily.exists_partner_unique`); by
-(S1), the two leaves are in different blocks of every switching (`NormalFamily.notMem_of_x_eq`).
--/
+/-- **At most two literals per variable**: in a configuration of a uniform point, if a literal
+`k'` of the other sign shares the variable of `k`, every literal with that variable is `k` or
+`k'`. With `NormalFamily.exists_partner`, the variable of each literal occurs in exactly one other
+literal, of the same atom and the other sign (`NormalFamily.exists_partner_unique`); by (S1), the
+two leaves are in different blocks of every switching (`NormalFamily.notMem_of_x_eq`). -/
 theorem NormalFamily.eq_or_eq_of_x_eq (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈
@@ -736,8 +735,8 @@ theorem NormalFamily.notMem_of_x_eq {G : Formula Sym} {Γ : List (Formula Sym)}
     (hf : Additive.ofMul f ∈ (freeInterpretation q hq s o atom).seqPoints (G :: Γ))
     {K : Configuration Sym} (hK : f K ≠ 0) (N : NormalFamily s (Sequent.leaves (G :: Γ)) K)
     {k k' : Fin N.n} (hne : k' ≠ k) (hxx : N.x k' = N.x k) (w : Switching (Sequent.par G Γ))
-    {c : Finset Sym} (hc : c ∈ w.blocks) (hk : N.a k ∈ c) : N.a k' ∉ c := fun hk' =>
-  hne (N.injOn_of_mem_blocks hd hf hK w hc hk' hk hxx)
+    {b : Finset Sym} (hb : b ∈ w.blocks) (hk : N.a k ∈ b) : N.a k' ∉ b := fun hk' =>
+  hne (N.injOn_of_mem_blocks hd hf hK w hb hk' hk hxx)
 
 /-- **A product of wires** (the end of step (S2): "So each variable occurs in exactly two
 literals, at dual leaves of one atom in different blocks of every switching: `K` is a product of
@@ -751,7 +750,7 @@ theorem exists_eq_prod_wires (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sy
     {K : Configuration Sym} (hK : f K ≠ 0) :
     ∃ M : Multiset (Sym × Sym), (∀ p ∈ M, p.1 ∈ Sequent.leaves (G :: Γ) ∧
       p.2 ∈ Sequent.leaves (G :: Γ) ∧ atom p.1 = atom p.2 ∧ s p.1 = .pos ∧ s p.2 = .neg ∧
-      ∀ w : Switching (Sequent.par G Γ), ∀ c ∈ w.blocks, p.1 ∈ c → p.2 ∉ c) ∧
+      ∀ w : Switching (Sequent.par G Γ), ∀ b ∈ w.blocks, p.1 ∈ b → p.2 ∉ b) ∧
       K = (M.map fun p => CfgWires.wireConfiguration .neg p.1 p.2).prod := by
   classical
   have hfree := mem_seqPoints_freeInterpretation (hq := hq) hf
@@ -810,8 +809,8 @@ theorem exists_eq_prod_wires (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sy
     have hsPk : s (N.a (P k)) = .neg := by
       rw [hPs, hsk]
       rfl
-    exact ⟨N.mem k, N.mem (P k), (hPa k).symm, hsk, hsPk, fun w c hc hkc =>
-      N.notMem_of_x_eq hd hfree hK (hPk k) (hPx k) w hc hkc⟩
+    exact ⟨N.mem k, N.mem (P k), (hPa k).symm, hsk, hsPk, fun w b hb hkb =>
+      N.notMem_of_x_eq hd hfree hK (hPk k) (hPx k) w hb hkb⟩
   · rw [Multiset.map_map, Finset.prod_map_val]
     exact hK'.trans (Finset.prod_congr rfl hwire)
 
