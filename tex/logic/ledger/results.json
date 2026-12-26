@@ -15855,6 +15855,7 @@
     "cfg:thm-two-lifts",
     "cfg:rem-both-lifts",
     "cfg:prop-rational-means",
+    "cfg:thm-closure-kinds",
     "cfg:cor-merging",
     "cfg:lem-runs",
     "cfg:lem-structure-series",
@@ -16181,7 +16182,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 4454,
-     "end_line": 4495
+     "end_line": 4498
     }
    ],
    "cites": [
@@ -16193,14 +16194,15 @@
     "copying:lem-cut-series",
     "lem:polars",
     "cfg:thm-sound",
-    "cfg:thm-count-depth"
+    "cfg:thm-count-depth",
+    "cfg:lem-formula-trees"
    ],
    "cites_sections": [],
    "cited_by": [
     "cfg:rem-supply"
    ],
    "fingerprint": "bd965b45c4fc0480",
-   "proof_fingerprint": "c806640a087d6bea",
+   "proof_fingerprint": "c162d085ee3c98fa",
    "statement": "Consider \\intv\\ or \\tgt\\ types over $\\Kar(\\Cfg)$, a focus $\\foc$, and a\nlift (Definition~\\ref{cfg:def-lifts}; lifts exist at every focus,\nPropositions~\\ref{cfg:prop-rigid}(3) and~\\ref{cfg:prop-closure-lifts},\nand MELL is sound for each, Theorem~\\ref{cfg:thm-sound-closure}).\n\\begin{enumerate}\n\\item If $\\operatorname{Stab}(\\foc)$ accepts a scalar $c \\ne\n  \\emptyconf$, then $c \\cdot \\mathrm{id}$ is a uniform point of $\\alpha\n  \\vdash \\alpha$ that is not the series of a proof; this happens at every\n  focus of Table~\\ref{cfg:tab-stab} other than $\\widetilde{\\Fe}$,\n  $\\widetilde{\\foc_+}$, $\\widetilde{\\Fpow}$ and $\\widetilde{\\Frec}$, and\n  at the empty focus.\n\\item If $\\operatorname{Stab}(\\foc) = \\eqto{\\emptyconf}$, then, for\n  weights $\\lambda_k$, $\\der^{(2)} \\cdot \\sum_k \\lambda_k w^k$ is a\n  uniform point of ${!!\\alpha} \\vdash \\alpha$ exactly when $\\sum_k\n  \\lambda_k = 1$; and then $\\sum_k \\lambda_k P_{0,k}$ is a uniform point\n  of ${!!\\alpha} \\vdash {!\\alpha}$.\n\\item So no lift characterises intuitionistic MELL at any focus.\n\\end{enumerate}",
    "checks": []
   },
@@ -16257,8 +16259,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4498,
-     "end_line": 4518
+     "line": 4501,
+     "end_line": 4521
     }
    ],
    "cites": [
@@ -16331,8 +16333,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4521,
-     "end_line": 4553
+     "line": 4524,
+     "end_line": 4556
     }
    ],
    "cites": [
@@ -16372,8 +16374,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4556,
-     "end_line": 4593
+     "line": 4559,
+     "end_line": 4596
     }
    ],
    "cites": [],
@@ -16406,8 +16408,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4596,
-     "end_line": 4777
+     "line": 4599,
+     "end_line": 4781
     }
    ],
    "cites": [
@@ -16433,7 +16435,7 @@
     "cfg:rem-one-configuration"
    ],
    "fingerprint": "38e4739562ac8af5",
-   "proof_fingerprint": "8a40ae7ca701d61c",
+   "proof_fingerprint": "9a1bfd8ea3504b96",
    "statement": "Every derivation with parameters of $\\Delta \\vdash C$ has a cut-free one\nwith the same series, whose names are among those of the first;\nparameter rules may be copied or erased.",
    "checks": []
   },
@@ -16455,8 +16457,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4780,
-     "end_line": 4792
+     "line": 4784,
+     "end_line": 4796
     }
    ],
    "cites": [
@@ -16492,8 +16494,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4795,
-     "end_line": 4821
+     "line": 4799,
+     "end_line": 4825
     }
    ],
    "cites": [
@@ -16569,8 +16571,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4824,
-     "end_line": 4845
+     "line": 4828,
+     "end_line": 4849
     }
    ],
    "cites": [
@@ -16608,8 +16610,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4848,
-     "end_line": 4868
+     "line": 4852,
+     "end_line": 4872
     }
    ],
    "cites": [
@@ -16645,8 +16647,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4871,
-     "end_line": 4886
+     "line": 4875,
+     "end_line": 4890
     }
    ],
    "cites": [
@@ -16722,8 +16724,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4889,
-     "end_line": 4912
+     "line": 4893,
+     "end_line": 4916
     }
    ],
    "cites": [],
@@ -16755,8 +16757,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4915,
-     "end_line": 4959
+     "line": 4919,
+     "end_line": 4963
     }
    ],
    "cites": [
@@ -16794,8 +16796,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4962,
-     "end_line": 4989
+     "line": 4966,
+     "end_line": 4993
     }
    ],
    "cites": [
@@ -16834,8 +16836,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4992,
-     "end_line": 5015
+     "line": 4996,
+     "end_line": 5019
     }
    ],
    "cites": [
@@ -16929,8 +16931,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5018,
-     "end_line": 5126
+     "line": 5022,
+     "end_line": 5130
     }
    ],
    "cites": [
@@ -16999,8 +17001,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5129,
-     "end_line": 5180
+     "line": 5133,
+     "end_line": 5184
     }
    ],
    "cites": [
@@ -17034,8 +17036,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5183,
-     "end_line": 5256
+     "line": 5187,
+     "end_line": 5260
     }
    ],
    "cites": [
@@ -17096,8 +17098,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5259,
-     "end_line": 5305
+     "line": 5263,
+     "end_line": 5309
     }
    ],
    "cites": [
@@ -17133,8 +17135,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5308,
-     "end_line": 5330
+     "line": 5312,
+     "end_line": 5334
     }
    ],
    "cites": [],
@@ -17166,8 +17168,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5333,
-     "end_line": 5395
+     "line": 5337,
+     "end_line": 5399
     }
    ],
    "cites": [
@@ -17207,8 +17209,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5398,
-     "end_line": 5491
+     "line": 5402,
+     "end_line": 5495
     }
    ],
    "cites": [
@@ -17300,8 +17302,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5494,
-     "end_line": 5622
+     "line": 5498,
+     "end_line": 5626
     }
    ],
    "cites": [
@@ -17334,8 +17336,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5625,
-     "end_line": 5742
+     "line": 5629,
+     "end_line": 5746
     }
    ],
    "cites": [
@@ -17374,8 +17376,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5745,
-     "end_line": 5781
+     "line": 5749,
+     "end_line": 5785
     }
    ],
    "cites": [
@@ -17411,8 +17413,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5784,
-     "end_line": 5909
+     "line": 5788,
+     "end_line": 5913
     }
    ],
    "cites": [

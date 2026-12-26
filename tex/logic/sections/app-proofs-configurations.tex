@@ -4488,11 +4488,14 @@ accepted for every accepted $s$, that is, only if $(\sum_k \lambda_k)
 (3) The scalar $\emptyconf$ keeps every focus. So either
 $\operatorname{Stab}(\foc)$ accepts another scalar and~(1) applies, or
 $\operatorname{Stab}(\foc) = \eqto{\emptyconf}$ and~(2) applies, and
-then $\frac12 \der^{(2)} \cdot (\weak + w)$ is a uniform
-point of ${!!\alpha} \vdash \alpha$, while the series of the proofs of
-this sequent are the $\der^{(2)} \cdot w^k$
+then $\frac12 \der^{(2)} \cdot (\weak + w) = \frac12 (Q_{T_0} + Q_{T_1})$
+is a uniform point of ${!!\alpha} \vdash \alpha$, while the series of the
+proofs of this sequent are the $\der^{(2)} \cdot w^k = Q_{T_k}$, for the
+trees $T_k = ((\bullet), (), \dots, ())$ with $k$ empty lists
 (Theorems~\ref{cfg:thm-sound}(1) and~\ref{cfg:thm-count-depth}(2) at
-$\widetilde{\Fe}$). \qed
+$\widetilde{\Fe}$). It is none of them, as $Q_{T_k} \circ J_{T_j} \ne
+\zs$ exactly when $j = k$ (Lemma~\ref{cfg:lem-formula-trees}(2)), while
+$\frac12 (Q_{T_0} + Q_{T_1}) \circ J_{T_j} \ne \zs$ for $j = 0, 1$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{cfg:lem-survive}}\label{cfg:app-survive}
@@ -4630,10 +4633,11 @@ That a Lafont category interprets proofs invariantly under the steps of
 cut elimination in which a cut enters a promotion only from a promotion
 is standard: Melli\`es derives it from the soundness of
 linear--non-linear adjunctions \cite[p.~163]{Mellies2009}, and Bierman
-states it for his linear categories, of which $\Kar(\Cfg)$ is one
+states that his linear categories, of which $\Kar(\Cfg)$ is one
 (Theorem~\ref{copying:thm-biproducts} and
-Corollary~\ref{cfg:cor-free-exponential}), and checks three of the
-equations \cite[Definition~35, p.~140; Theorem~24 and p.~150]{Bierman1994}.
+Corollary~\ref{cfg:cor-free-exponential}), model all the reduction rules
+of his term calculus as equations in context, and checks three of them
+\cite[Definition~35, p.~140; Theorem~24 and p.~150]{Bierman1994}.
 Neither prints all the steps, and the parameter rule is new, so we list
 them, each with the equation that makes it sound.
 
