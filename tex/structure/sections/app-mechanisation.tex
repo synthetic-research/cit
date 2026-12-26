@@ -18,6 +18,9 @@ Theorem~\ref{thm:multiplicities}, and at commit \texttt{9da3e6ba} for
 Proposition~\ref{prop:coherence} and Theorem~\ref{thm:multiplicities}(3), and
 at commit \texttt{47ff7be4} for Lemma~\ref{lem:extension}, and at commit
 \texttt{39a413b2} for Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian},
+and at commit \texttt{486933fd} for Lemmas~\ref{lem:transport},
+\ref{context:lem-required-labels}, \ref{context:lem-merging}
+and~\ref{context:lem-labels},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -33,7 +36,9 @@ with the products of finite families, selections, marked matchings,
 families and executions, expansion and collapse, multiplicities, and the
 coherence of expansions; and the polynomials over groupoids of
 Section~\ref{sec:polynomials}, with their extensions, their substitution
-and their cartesian morphisms.
+and their cartesian morphisms; and, for the executions of programmes, the
+transport of interactions along renamings of their lists, the merging of
+indices, and the labels at required positions and under completeness.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -74,6 +79,11 @@ Proposition~\ref{prop:embedding}; Fact~\ref{fact:covers};
   Example~\ref{ex:labels-at-work}(1) & F45, F34, F48 &
   the two executions of plain programmes agree; covers, for plain
   programmes; the example \\
+Lemma~\ref{lem:transport} & package &
+  for two programmes on the same indices, with the instances kept, at each
+  index a renaming of its list that keeps the labels, and the requirement
+  read as that of both programmes; (2) read as residuals that are
+  variants \\
 \midrule
 Lemma~\ref{staging:lem:products} & package &
   as stated; with the product formed along a list of the indices and closed
@@ -192,7 +202,18 @@ Theorem~\ref{thm:weights} & package &
   for trivial groups, with weights and degrees on the indices: (3), for
   every $A$ and $B$; (1) for $Z = Y + W$, with $Y$ a skeletal presentation
   of $X_A$ and $W$ free of $A$ \\
+Lemma~\ref{context:lem-required-labels} & package &
+  as stated, with any sets of literals as requirements and admissibility
+  read on the values; the residuals equal \\
 Lemma~\ref{lem:rigidity} & F40 & as stated \\
+Lemma~\ref{context:lem-merging} & package &
+  for $W$ whose groups are trivial, each $s_j$ a renaming that keeps the
+  labels, requirements of $Z$ and $Q$ that agree, and $\mathcal{A}'$ the
+  interactions accepted on $B$ whose classes lie in a given set \\
+Lemma~\ref{context:lem-labels} & package &
+  for programmes whose groups are trivial, with $U^{\mathrm{v}}$ the
+  embedding of the values of $U$, whose requirement the completion
+  replaces \\
 \midrule
 Examples~\ref{ex:competition}, \ref{ex:eligibility}, \ref{ex:symmetry}
   and~\ref{ex:tripleA}; Proposition~\ref{prop:irredundance} &

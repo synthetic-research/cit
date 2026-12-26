@@ -2631,7 +2631,14 @@ so required. Then $\Gamma$ is accepted on $A$ relative to $\selr$ exactly
 when $\Gamma'$ is relative to $\selr'$, and then the two have the same
 residual, up to variants.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.acceptedRelative_iff_of_sameValues and
+% Contraction.residual_eq_of_sameValues, at main 486933fd. There the same
+% instances, occurrences, links and values are Contraction.SameValues, the
+% requirements are any sets of literals, an occurrence is required as in
+% Contraction.RequiredRelative, and acceptance relative to a requirement is
+% Contraction.AcceptedRelative, whose admissibility reads the values, which
+% for solvable interactions is the paper's (Programme.admissible_labels_iff);
+% acceptance needs no condition on labels, and the residuals are equal
 
 \begin{proof}
 Connectedness, solvability and the equations read only the links and the
