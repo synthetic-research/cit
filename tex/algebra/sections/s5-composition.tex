@@ -174,7 +174,7 @@ set.
 % its first form, adding Req(L) to R changes no requirement on B of a
 % label in L,
 % Contraction.LinearContractionSystem.full_iff_union_presented_inter_eq,
-% at main 0ade002e; computed, (2) in the exact-conditions check of
+% at main 88f78d3d; computed, (2) in the exact-conditions check of
 % Appendix app:checks
 
 Part~(1) holds because complementarity is symmetric: an edge
@@ -1308,16 +1308,20 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 % in each degree, with infinitely many positions over a characteristic-zero
 % field, and Y with (P1) and (P2) relative to X and A,
 % Contraction.LabelledProgramme.Private: the formula, with X + Y the sum
-% Contraction.LabelledProgramme.sum, of series mu(X) + mu(Y),
-% Contraction.LabelledProgramme.series_sum, and the executions the programmes
-% Contraction.LabelledProgramme.execution,
+% Contraction.LabelledProgramme.sum, finite in each degree,
+% Contraction.LabelledProgramme.FiniteInEachDegree.sum, of series
+% mu(X) + mu(Y), Contraction.LabelledProgramme.series_sum,
 % Contraction.LabelledProgramme.series_execution_sum_execution, and the
 % requirement clause,
 % Contraction.LabelledProgramme.requirement_execution_sum_execution, at main
-% a18704a4; with the series of each execution the execution of its series, by
-% Theorem thm:correspondence, Contraction.LabelledProgramme.series_execution,
-% at main 57458135, and X and Y read over R_k of stellar resolution, with
-% Lambda(K) as Lambda, Contraction.LabelledProgramme.series_eq_map and
+% a18704a4; with the executions the programmes
+% Contraction.LabelledProgramme.execution, X_A finite in each degree,
+% Contraction.LabelledProgramme.finiteInEachDegree_interactions, and the
+% series of each execution the execution of its series, by Theorem
+% thm:correspondence, Contraction.LabelledProgramme.series_execution, at main
+% 57458135, and X and Y read over R_k of stellar resolution,
+% Contraction.LabelledProgramme.toProgramme, with Lambda(K) as Lambda,
+% Contraction.LabelledProgramme.series_eq_map and
 % Contraction.map_algebraExecution, at main 69dc8359, and (P1) and (P2) as
 % there, Contraction.LabelledProgramme.Private.toProgramme, at main a18704a4;
 % from the theorem for programmes over R_k of a linear contraction system
@@ -1338,7 +1342,7 @@ and both sides have the requirement $\Req(X) \cup \Req(Y)$.
 % Contraction.LinearContractionSystem.covering_union_of_disjoint, and no
 % position on A from (P1),
 % Contraction.LinearContractionSystem.GroupoidOver.series_mem_seriesIn_typedAlgebra,
-% at main 0ade002e, and the identity of the proof, for S and T in
+% at main 88f78d3d, and the identity of the proof, for S and T in
 % z Lambda_L[[z]], T with no position on A, and two requirement sets under
 % (a) and (b),
 % Contraction.LinearContractionSystem.algebraExecution_algebraExecution_add_of_twoRequirements,
@@ -1394,28 +1398,41 @@ $\mu((X + Y)_A) = \mu(X_A + Y)$ when $Y$ satisfies (P1) and (P2), in
 particular when $Y$ is free of $A$.\label{cor:laws-programmes}
 % status: Lean: for programmes over Rcat, whose hom-sets are finite, finite
 % in each degree, with infinitely many positions over a characteristic-zero
-% field: staging, Contraction.LabelledProgramme.series_execution_execution,
+% field: the first sentence for the Lean proof of Theorem
+% thm:weighted-staging, an identity of series with no rigidity hypothesis
+% and no hypothesis that A is a subset of B, which uses no regime on A cap B
+% but the covering regime, given by (P1) and the representation invariant,
+% Contraction.LinearContractionSystem.covering_union_of_disjoint, at main
+% 88f78d3d; staging, Contraction.LabelledProgramme.series_execution_execution,
 % with mu(X_emptyset) = mu(X),
 % Contraction.LabelledProgramme.series_execution_empty, and the module law
-% under (P1) and (P2), Contraction.LabelledProgramme.series_execution_sum,
-% from Theorem thm:weighted-staging for these programmes,
+% under (P1) and (P2), the case B = emptyset,
+% Contraction.LabelledProgramme.series_execution_sum, from Theorem
+% thm:weighted-staging for these programmes,
 % Contraction.LabelledProgramme.series_execution_sum_execution, in particular
 % for Y free of A, Contraction.LabelledProgramme.FreeOf, which satisfies (P1)
 % and (P2), Contraction.LabelledProgramme.FreeOf.toPrivate, since a literal on
 % A has a partner on A,
-% Contraction.labelledSystem_exists_compl_mem_typesOn, at main a18704a4; with
-% the series of each execution the execution of its series, by Theorem
+% Contraction.labelledSystem_exists_compl_mem_typesOn, at main a18704a4, and
+% the module law then,
+% Contraction.LabelledProgramme.series_execution_sum_of_freeOf, at main
+% 4ab9ffbb; with X_A finite in each degree,
+% Contraction.LabelledProgramme.finiteInEachDegree_interactions, and the
+% series of each execution the execution of its series, by Theorem
 % thm:correspondence, Contraction.LabelledProgramme.series_execution, at main
-% 57458135, and X read over R_k of stellar resolution, with Lambda(K) as
-% Lambda, Contraction.LabelledProgramme.series_eq_map and
-% Contraction.map_algebraExecution, at main 69dc8359; staging from staging on
-% the series of the class algebra in the covering regime,
-% Contraction.LinearContractionSystem.algebraExecution_algebraExecution, which
-% the representation invariant gives,
-% Contraction.LinearContractionSystem.full_of_presented_subset, and
-% mu(X_emptyset) = mu(X) from
+% 57458135, and X and Y read over R_k of stellar resolution,
+% Contraction.LabelledProgramme.toProgramme, with Lambda(K) as Lambda,
+% Contraction.LabelledProgramme.series_eq_map and
+% Contraction.map_algebraExecution, at main 69dc8359; staging proved on the
+% series, not as the case Y = emptyset, since the empty programme is not
+% defined over Rcat: from staging on the series of the class algebra in the
+% covering regime,
+% Contraction.LinearContractionSystem.algebraExecution_algebraExecution, at
+% main ff654fc4, which the representation invariant gives,
+% Contraction.LinearContractionSystem.full_of_presented_subset, at main
+% 88f78d3d, and mu(X_emptyset) = mu(X) from
 % Contraction.LinearContractionSystem.algebraExecution_empty, at main
-% 67ceca11; also, for programmes over R_k of a linear contraction system that
+% ff654fc4; also, for programmes over R_k of a linear contraction system that
 % satisfies (C1) to (C4) and (U), with infinitely many positions over a
 % characteristic-zero field, with finite hom-sets and finite in each degree,
 % staging,
