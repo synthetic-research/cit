@@ -16,7 +16,8 @@ closing sentence of Theorem 5.14 (ALG-053) adds that its products are realised.
   with coefficient `1`, or `0`. A pair of the system is a pair of positions whose labels are
   complementary literals, and it is on `B` when their symbol is in `B`, as in Definition 2.3; an
   occurrence on `B` is a position whose label is a literal on `B` (`labelledSystem_mem_typesOn`),
-  as in Definition 2.2.
+  as in Definition 2.2. A literal `f^s(t)` on `B` has the partner `f^{s̄}(x)` on `B`
+  (`labelledSystem_exists_compl_mem_typesOn`).
 * `labelledSystem_typesKept`, `labelledSystem_natural`, `labelledSystem_local`,
   `labelledSystem_staged` and `labelledSystem_unitary`: (C1)–(C4) and (U).
 * `labelledSystem_realised` and `labelledSystem_productsRealised`: (R), and products realised,
@@ -48,11 +49,12 @@ the labelled configurations on positions and their contraction
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
 `PlacedList.solves_equations_iff`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean`);
-`Item.arg` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`); and
+`Item.arg` and `Item.head`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`); and
 `Item.mem_vars_rename`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Configuration.lean`).
-The core declarations used are `Item`, `Literal`, `Literal.Complementary`, `Term`,
-`Term.subst_congr` and `Term.subst_rename`.
+The core declarations used are `Item`, `Literal`, `Literal.Complementary`, `Sign.flip`,
+`Sign.flip_ne`, `Term`, `Term.var`, `Term.subst`, `Term.subst_congr` and `Term.subst_rename`.
 -/
 
 namespace Contraction
@@ -119,6 +121,21 @@ configuration are its occurrences on `B` (Paper II, Definition 2.2). -/
 theorem labelledSystem_mem_typesOn {B : Set Symbol} {a : Label Symbol} :
     a ∈ (labelledSystem k Symbol Pos).typesOn B ↔ ∃ f ∈ B, a.sym = some f :=
   Iff.rfl
+
+/-- **A literal on `B` has a partner on `B`**: `f^s(t)` is complementary to `f^{s̄}(x)`. -/
+theorem labelledSystem_exists_compl_mem_typesOn {B : Set Symbol} {a : Label Symbol}
+    (ha : a ∈ (labelledSystem k Symbol Pos).typesOn B) :
+    ∃ b ∈ (labelledSystem k Symbol Pos).typesOn B, (labelledSystem k Symbol Pos).Compl b a := by
+  induction a using Label.ind with
+  | h e =>
+    obtain ⟨f, hf, he⟩ := labelledSystem_mem_typesOn.1 ha
+    cases e with
+    | term t => simp [Label.sym, Item.head] at he
+    | literal l =>
+      refine ⟨Label.mk (.literal ⟨l.sign.flip, l.symbol, .var 0⟩),
+        labelledSystem_mem_typesOn.2 ⟨f, hf, he⟩, ?_⟩
+      exact labelledSystem_compl_mk.2
+        ⟨_, _, rfl, rfl, Sign.flip_ne l.sign, rfl, fun _ => l.arg.subst Term.var, Term.var, rfl⟩
 
 theorem pairSupport_subset_of_labelledSystem_isMatching {C : PlacedLabelledConfiguration Symbol Pos}
     {N : Finset (Sym2 Pos)} (h : (labelledSystem k Symbol Pos).IsMatching C N) :
