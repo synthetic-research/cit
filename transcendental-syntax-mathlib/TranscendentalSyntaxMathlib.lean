@@ -378,6 +378,7 @@ import TranscendentalSyntaxMathlib.Width.Matchings
 import TranscendentalSyntaxMathlib.Width.OneSidedSharing
 import TranscendentalSyntaxMathlib.Width.OneSidedSharingDecision
 import TranscendentalSyntaxMathlib.Width.OneSymbolData
+import TranscendentalSyntaxMathlib.Width.OneVariable
 import TranscendentalSyntaxMathlib.Width.OneVariableLinks
 import TranscendentalSyntaxMathlib.Width.OneVariablePumping
 import TranscendentalSyntaxMathlib.Width.OneVariableTerms
