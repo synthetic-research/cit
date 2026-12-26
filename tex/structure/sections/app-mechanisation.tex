@@ -19,8 +19,9 @@ step of the proof of Lemma~\ref{context:lem-closure}(1) at
 \texttt{868a9ec7}, for Lemma~\ref{lem:selection-monoid}(3),
 Lemma~\ref{staging:lem:lone} and Theorem~\ref{thm:multiplicities} at
 \texttt{0cf01c7e}, for Proposition~\ref{prop:coherence} and
-Theorem~\ref{thm:multiplicities}(3) at \texttt{9da3e6ba}, and for
-Lemma~\ref{lem:extension} at \texttt{47ff7be4}.
+Theorem~\ref{thm:multiplicities}(3) at \texttt{9da3e6ba}, for
+Lemma~\ref{lem:extension} at \texttt{47ff7be4}, and for
+Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian} at \texttt{5a29b7ab}.
 Its core depends on Lean alone, and a second package on Mathlib and
 the core; its continuous integration treats every warning as an error and
 admits no axiom beyond Lean's three standard ones. Its general objects are
@@ -32,7 +33,7 @@ systems of Section~\ref{staging:sec:systems}, with the products of finite
 families, selections, marked matchings, families and executions,
 expansion and collapse, multiplicities, and the coherence of expansions;
 and the polynomials over groupoids of Section~\ref{sec:polynomials}, with
-their extensions.
+their extensions, their substitution and their cartesian morphisms.
 Table~\ref{tab:computed} lists
 the computed checks. The repository, at the tag \papertag{} of this paper,
 holds in the folder \texttt{tex/structure/record} the declaration list,
@@ -186,6 +187,18 @@ Lemma~\ref{lem:extension}; Definitions~\ref{def:over}, \ref{def:polynomial}
   and without a property that no morphism of shapes changes, and the
   disjoint union a functor from the sum of the two parts, bijective on
   objects and fully faithful \\
+Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian};
+  Definitions~\ref{def:substitution} and~\ref{def:cartesian} & package &
+  as stated, for every polynomial and every groupoid over~$I$, read as for
+  Lemma~\ref{lem:extension}; with $F' \circ F$ given by the fibre functor
+  of its covering, the isomorphism of Lemma~\ref{lem:substitution}(2) a
+  functor whose composites with its inverse are the identity functors,
+  $\hat\alpha$ given by its maps of fibres $\Lf'_{b'} \to \Lf_{\alpha b'}$,
+  each a bijection, the equation of Lemma~\ref{lem:cartesian}(2) an
+  equality of functors whose natural isomorphisms are both
+  $a^{\mathrm{out}}$, and the isomorphism of Lemma~\ref{lem:cartesian}(1)
+  a functor bijective on objects and fully faithful, with
+  $\alpha\beta' = \polsh(\mu)$ heterogeneous \\
 \midrule
 Definition~\ref{def:readings}; Example~\ref{ex:abstract-group} &
   F8, F9, F13 &

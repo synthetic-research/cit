@@ -151,7 +151,31 @@ $X$ a groupoid over $I$.
   isomorphism. It commutes with the extensions of every map over $I$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean (1) Contraction.GroupoidPolynomial.subst,
+% Contraction.GroupoidPolynomial.substLeaves,
+% Contraction.GroupoidPolynomial.substLeaf and
+% Contraction.GroupoidPolynomial.isFiniteCovering_covering; (2)
+% Contraction.GroupoidPolynomial.substExt,
+% Contraction.GroupoidPolynomial.substExtInv,
+% Contraction.GroupoidPolynomial.substExt_comp_substExtInv,
+% Contraction.GroupoidPolynomial.substExtInv_comp_substExt,
+% Contraction.GroupoidPolynomial.substExt_comp_proj and
+% Contraction.GroupoidPolynomial.mapFunctor_comp_substExt; with weights
+% Contraction.GroupoidPolynomial.substMapOver,
+% Contraction.GroupoidPolynomial.substMapOver_keeps and
+% Contraction.GroupoidPolynomial.map_comp_substMapOver, at main 5a29b7ab.
+% There polynomials and maps over I are read as in Lemma A.25, F' ∘ F
+% given by the fibre functor of its covering: its leaves over (b', b, ψ)
+% are the pairs (v, u), so that the objects and morphisms of its covering
+% are the triples ((b', b, ψ), v, u) and the lifts ζ_(v,u), and (1) is that
+% its leaves and its input are functors and its covering a finite covering,
+% as for every polynomial so given; the shapes (b', b, ψ) are the objects of
+% Ext_{F'}(Sh), with Sh over J by polout; the isomorphism of groupoids is a
+% functor whose composites with its inverse are the identity functors; and
+% lying over J' with the identity natural isomorphism, and commuting with
+% the extensions of maps, are equalities of functors, every natural
+% isomorphism over J' involved being the identity, and with weights
+% equalities of maps over J'
 
 \begin{proof}
 (1) $M$ is a groupoid over $J'$, by Lemma~\ref{lem:extension}(1). For
@@ -219,7 +243,33 @@ cartesian morphism of polynomials from $I$ to $J$.
   as maps over $J$, for every map $(G, a) \colon X \to Y$ over $I$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean (1) Contraction.GroupoidPolynomial.leafMap_map_liftTo,
+% Contraction.GroupoidPolynomial.Pullback,
+% Contraction.GroupoidPolynomial.toPullback,
+% Contraction.GroupoidPolynomial.CartesianMorphism.bijective_toPullback_obj
+% and Contraction.GroupoidPolynomial.CartesianMorphism.fullyFaithfulToPullback;
+% (2) Contraction.GroupoidPolynomial.CartesianMorphism,
+% Contraction.GroupoidPolynomial.CartesianMorphism.ofFunctor,
+% Contraction.GroupoidPolynomial.CartesianMorphism.induced,
+% Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso,
+% Contraction.GroupoidPolynomial.CartesianMorphism.mapFunctor_comp_induced and
+% Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso_app_mapFunctor;
+% with weights Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap,
+% Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap_keeps and
+% Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap,
+% at main 5a29b7ab.
+% There polynomials and maps over I are read as in Lemma A.25; α̂ is given by
+% its maps of fibres Lf'_b → Lf_{α b}, natural in b and each a bijection,
+% so that polsh ∘ α̂ = α ∘ polsh' holds by definition, and every functor α̂
+% with that equation is the functor of its maps of fibres
+% (Contraction.GroupoidPolynomial.leafMap_fibreMap); polin ∘ α̂ = polin' is an
+% equality of functors, as stated; the frame of α_X(b', x) at u is ω_{α̂⁻¹ u}
+% after the identity polin(u) = polin'(α̂⁻¹ u) that this equality gives; the
+% equation of (2) is an equality of functors whose natural isomorphisms over
+% J are both a^out at each object, and with weights an equality of maps over
+% J; and in (1) αβ' = polsh(μ) is an equality of morphisms between equal
+% objects, and the isomorphism a functor bijective on objects and fully
+% faithful
 
 \begin{proof}
 (1) $\hat\alpha(\beta'_{u'})$ has the source $\hat\alpha u'$ and lies over
