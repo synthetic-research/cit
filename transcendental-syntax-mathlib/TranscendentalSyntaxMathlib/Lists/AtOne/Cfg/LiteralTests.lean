@@ -13,14 +13,17 @@ constant times `∑_K f(K) K|_b`", and "A test `e^{[a^-(t')]}` meets `e^{[a^+(t)
 the exponential of the lone literal `[a^{-s}(y)]` deletes its literals `a^s(t)`, weights kept,
 infinite ones included.
 
-* **Lone literals** (`CfgLiterals.literalConfiguration`, `CfgLiterals.ofFamily_lones`): the
-  configuration `[a^t(y)]`, and its `n`-th power, `n` lone literals with distinct variables.
+* **Lone literals** (`CfgLiterals.literalOf`, `CfgLiterals.literalConfiguration`,
+  `CfgLiterals.literalOf_var`, `CfgLiterals.ofFamily_lones`): the configuration `[a^t(u)]` of one
+  literal with the argument `u`, the lone literal `[a^t(y)]` for `u = y`, and the `n`-th power of
+  `[a^t(y)]`, `n` lone literals with distinct variables.
 * **Deleting literals** (`Configuration.deleteOn`): the configuration of the items that are no
   literal on `A`, a filter of items (`Configuration.filterItems`). It keeps products, `[ ]`,
   finite products and powers (`Configuration.deleteOn_mul`, `Configuration.deleteOn_one`,
   `Configuration.deleteOnHom`, `Configuration.deleteOn_prod`, `Configuration.deleteOn_pow`),
-  composes (`Configuration.deleteOn_deleteOn`), and removes exactly the heads on `A`
-  (`Configuration.mem_heads_deleteOn`).
+  composes (`Configuration.deleteOn_deleteOn`), removes exactly the heads on `A`
+  (`Configuration.mem_heads_deleteOn`), and takes a literal on `A` to `[ ]`
+  (`Configuration.deleteOn_literalOf_of_mem`).
 * **One symbol** (`CfgSeries.expect_ofFamily_mul_exp_literal`,
   `CfgSeries.expect_single_mul_exp_literal`, `CfgSeries.expect_mul_exp_literal`): by the count
   of `Cfg/Wires.lean` for lone literals (`CfgWires.expectCount_family_of_forall`), the complete
@@ -31,19 +34,22 @@ infinite ones included.
   `CfgSeries.expect_mul_prod_exp_literal`): by (E1) and (E2), one symbol at a time, and for a
   series term by term: executing `A` beside the product of the exponentials of the lone literals
   is the image of the series along deleting (`CfgSeries.pushforward`).
-* **The meet of dual exponentials** (`CfgSeries.expect_exp_mul_exp_literal`):
-  `E_a[e^{[a^t(y)]} · e^{[a^{-t}(y)]}] = e [ ]`, where `e` is `expScalar 1`.
-* **The configurations of products** (`CfgSeries.supportedOn_prod_exp_literal`,
-  `CfgSeries.le_prod_apply_prod`): those of a product of exponentials of lone literals at the
-  symbols of `B` are the products of powers of the lone literals, and a product of series has at
-  least the product of the weights of the factors at the product of configurations.
+* **The meet of dual exponentials** (`CfgSeries.expect_exp_literalOf_mul_exp_literal`,
+  `CfgSeries.expect_exp_mul_exp_literal`): `E_a[e^{[a^t(u)]} · e^{[a^{-t}(y)]}] = e [ ]` for every
+  argument `u`, where `e` is `expScalar 1`.
+* **The configurations of products** (`CfgSeries.supportedOn_prod_exp_single`,
+  `CfgSeries.supportedOn_prod_exp_literal`, `CfgSeries.le_prod_apply_prod`): those of a product
+  of the exponentials of configurations `C a`, `a ∈ B`, are the products of powers of the `C a`,
+  the lone literals at the symbols of `B` for instance, and a product of series has at least the
+  product of the weights of the factors at the product of configurations.
 
 Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.vars`, `Sign`,
 `Sign.flip`. Package declarations used: `Configuration.filterItems`,
 `Configuration.filterItems_mul`, `Configuration.filterItems_ofMultiset`,
 `Configuration.filterItems_filterItems`, `Configuration.filterItems_congr`,
 `Configuration.filterItems_of_forall` (from `Lists/ConfigurationAlgebra/ItemMaps.lean`);
-`IsLiteralOn`, `isLiteralOn_rename`, `isLiteralOn_union`, `isLiteralOn_iff_head`,
+`IsLiteralOn`, `isLiteralOn_rename`, `isLiteralOn_union`, `isLiteralOn_iff_head`, `Item.head`,
+`Item.subst_eq_self`, `Configuration.mk`, `Configuration.ind`, `Configuration.ofMultiset_coe`,
 `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`,
 `Configuration.FVarOf`, `Configuration.mk_map_rename`, `Configuration.heads`,
 `Configuration.heads_mul`, `Configuration.heads_one`, `Configuration.Free`,

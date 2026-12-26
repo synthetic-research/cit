@@ -31,27 +31,32 @@ the other items, weights kept.
 * **Several symbols** (`CfgSeries.expect_ofFamily_mul_prod_exp_ground`): by (E1) and (E2), one
   symbol at a time, when the lone literals on the symbols of `Q` have distinct variables, so that
   binding the variables on one symbol keeps the literals on the others lone.
+* **Configurations that survive** (`CfgSeries.expect_mul_apply_ne_zero`): if executing a
+  configuration `K` beside `T` gives one configuration `K'`, then executing a series beside `T`
+  gives `K'` a nonzero weight when the series gives `K` one, as all weights are nonnegative.
 
 The paper's matchings "stay solvable" also when a variable is shared by literals on two tested
 symbols; here the distinct variables are a hypothesis, which the proof of (S2) establishes first
 (`Cfg/Logic/GroundLiteralTypes.lean`).
 
 Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.subst`,
-`Term.subst_comp`, `Term.subst_id`, `Term.vars`, `Sign`, `Sign.flip`, `Sign.flip_flip`. Package
-declarations used: `IsLiteralOn`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
-`Configuration.ofFamily_sum_elim`, `Configuration.ofFamily_eq_ofFamily_iff`,
-`Configuration.FVarOf`, `Configuration.ofMultiset_coe`, `Item.mem_vars_rename`,
-`Item.rename_perm_symm`, `Configuration.Free`, `Configuration.free_iff_heads`,
-`Configuration.free_mul`, `Configuration.free_one` (from `Lists/ConfigurationAlgebra/` and
-`Lists/AtOne/Series.lean`); `Term.subst_eq_self`, `exists_bound`, `CfgWires.family`,
+`Term.subst_comp`, `Term.subst_id`, `Term.subst_var`, `Term.subst_pair`, `Term.vars`, `Sign`,
+`Sign.flip`, `Sign.flip_flip`. Package declarations used: `IsLiteralOn`, `Configuration.mk`,
+`Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`,
+`Configuration.ofFamily_eq_ofFamily_iff`, `Configuration.FVarOf`, `Configuration.ofMultiset_coe`,
+`Item.mem_vars_rename`, `Item.rename_perm_symm`, `Term.subst_eq_self`, `Configuration.Free`,
+`Configuration.free_iff_heads`, `Configuration.free_mul`, `Configuration.free_one` (from
+`Lists/ConfigurationAlgebra/` and `Lists/AtOne/Series.lean`); `exists_bound`, `CfgWires.family`,
 `CfgWires.expectCount_family_of_forall`, `CfgWires.unifier_apply`,
 `CfgWires.unifier_apply_of_not_mem`, `CfgWires.card_equiv_eq`,
 `CfgSeries.expect_single_mul_exp_of_expectCount` (from `Lists/AtOne/Cfg/Wires.lean`);
 `CfgLiterals.literalOf`, `CfgLiterals.mk_literal_var`, `Configuration.deleteOn`,
 `Configuration.deleteOn_ofFamily_sum_elim`, `CfgSeries.supportedOn_exp_literalOf` (from
-`Lists/AtOne/Cfg/LiteralTests.lean`); `CfgSeries.single`, `CfgSeries.exp`,
-`CfgSeries.SupportedOn.prod` (from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect_expect`,
-`CfgSeries.expect_empty`, `CfgSeries.expect_mul_of_supportedOn` (from
+`Lists/AtOne/Cfg/LiteralTests.lean`); `CfgSeries.single`, `CfgSeries.single_apply_self`,
+`CfgSeries.exp`, `CfgSeries.smul_apply`, `CfgSeries.smul_mul'`, `CfgSeries.tsum_apply`,
+`CfgSeries.tsum_mul`, `CfgSeries.tsum_single`, `CfgSeries.SupportedOn.prod` (from
+`Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect_expect`, `CfgSeries.expect_empty`,
+`CfgSeries.expect_smul`, `CfgSeries.expect_tsum`, `CfgSeries.expect_mul_of_supportedOn` (from
 `Lists/AtOne/Cfg/Expectation.lean`).
 -/
 

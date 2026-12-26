@@ -20,14 +20,19 @@ block have bare and pairwise distinct variables, and each leaf has literals in s
 
 * **The free type** (`freeWeight`, `freeSeries`, `freeType`, `side_freeType`): the point
   `e^{[o⁺(y)]}` and the test `e⁻¹ e^{[o⁻(y)]}` on `o`, where `e` is `expScalar 1`. They meet in
-  `[ ]` (`expect_freeSeries_mul_freeSeries_flip`, by `CfgSeries.expect_exp_mul_exp_literal`), so
-  `P_f` is a type at every focus that accepts `[ ]`, `=[ ]` among them.
+  `[ ]` (`expect_freeSeries_mul_freeSeries_flip`), so `P_f` is a type at every focus that accepts
+  `[ ]`, `=[ ]` among them. The free series is the series of the argument `y` among the series
+  `w_t e^{[o^t(u)]}` of the arguments `u` (`typeSeries`, `typeSeries_var`), each of which meets
+  the free series of the other sign in `[ ]` (`expect_typeSeries_mul_freeSeries_flip`, by
+  `CfgSeries.expect_exp_literalOf_mul_exp_literal`); `Cfg/Logic/GroundLiteralTypes.lean` reads
+  atoms by them.
 * **The interpretation by free types** (`freeInterpretation`, `freeInterpretation_mem`,
   `mem_seqPoints_freeInterpretation`, `leafPoints_freeInterpretation`,
   `leafTests_freeInterpretation`): every atom read as `P_f`. It is one of the interpretations of
   Definition 8.17 (`CfgSeries.slackInterpretations`), so every uniform point is a point in it. The
   point of a leaf `l` is the free series at `l` of its sign, and its test the dual, as renaming
-  `o ↦ l` changes the symbols of literals only (`relabel_swap_freeSeries`).
+  `o ↦ l` changes the symbols of literals only, not their arguments (`relabel_swap_typeSeries`,
+  `relabel_swap_freeSeries`).
 * **Step (S1)** (`smul_pushforward_deleteOn_eq_prod`): for a point `f` of a sequent `G, Γ` with
   distinct leaves, a switching of the par of the sequent and a block `b` of it, testing the leaves
   outside `b` by their tests deletes the literals of `f` on them (`Configuration.deleteOn`), up to
@@ -50,12 +55,13 @@ Package declarations used: `CfgSeries.AtomType`, `CfgSeries.AtomType.side`,
 `UniformPoints.SlackInterpretation.execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints` (from
 `UniformPoints/SlackBlockTests.lean`); `UniformPoints.SlackInterpretation.seqPoints`,
 `UniformPoints.slackUniformPoints` (from `UniformPoints/Slack.lean`);
-`CfgLiterals.literalConfiguration`, `CfgLiterals.mem_heads_literalConfiguration`,
+`CfgLiterals.literalOf`, `CfgLiterals.literalConfiguration`,
+`CfgLiterals.mem_heads_literalConfiguration`,
 `Configuration.deleteOn`, `Configuration.deleteOn_deleteOn`, `Configuration.deleteOn_prod`,
 `Configuration.deleteOn_pow`,
 `Configuration.deleteOn_literalConfiguration_of_mem`, `Configuration.mem_heads_deleteOn`,
-`CfgSeries.expect_exp_mul_exp_literal`, `CfgSeries.expect_mul_prod_exp_literal`,
-`CfgSeries.supportedOn_exp_literal`, `CfgSeries.supportedOn_prod_exp_literal`,
+`CfgSeries.expect_exp_literalOf_mul_exp_literal`, `CfgSeries.expect_mul_prod_exp_literal`,
+`CfgSeries.supportedOn_exp_literalOf`, `CfgSeries.supportedOn_prod_exp_literal`,
 `CfgSeries.le_prod_apply_prod` (from `Lists/AtOne/Cfg/LiteralTests.lean`);
 `CfgSeries.pushforward_apply_ne_zero` (from `Lists/AtOne/Cfg/Recorders.lean`);
 `CfgSeries.relabel` (from `Lists/AtOne/Cfg/Relabelling.lean`); `Configuration.relabel_mk`,
