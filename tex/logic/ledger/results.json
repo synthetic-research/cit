@@ -14767,6 +14767,7 @@
     "cfg:rem-mll-unit",
     "cfg:thm-crossed",
     "cfg:prop-no-points",
+    "cfg:thm-single-lifts",
     "cfg:lem-responses",
     "cfg:thm-two-lifts",
     "cfg:rem-both-lifts",
@@ -15762,7 +15763,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 3013,
-     "end_line": 3084
+     "end_line": 3086
     }
    ],
    "cites": [
@@ -15770,14 +15771,15 @@
     "cfg:thm-four-lifts",
     "cfg:thm-count-depth",
     "cfg:lem-merging",
-    "cfg:lem-formula-trees"
+    "cfg:lem-formula-trees",
+    "cfg:lem-unit-proofs"
    ],
    "cites_sections": [],
    "cited_by": [
     "cfg:rem-both-lifts"
    ],
    "fingerprint": "f3df022e46b4af38",
-   "proof_fingerprint": "d207bdfc633d8f65",
+   "proof_fingerprint": "dbbe6da522754d6c",
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$ and the sequent ${!!\\alpha}\n\\vdash {!\\alpha}$. Say that a lift has \\emph{zero-copy tests} when every\ntest $t$ of every ${!A}$ with $c := t \\circ J_0 \\ne \\zs$ has $(t - c\n\\cdot \\weak) \\circ u^! = \\zs$ for every point $u$ of $A$; $c \\cdot\n\\weak$ is the part of $t$ without literals.\n\\begin{enumerate}\n\\item At every focus, for every lift with zero-copy tests, among them the\n  count, the capped and the least lift, and for all $j, k, l \\ge 0$, the\n  series\n  \\begin{leftdisplay}\n  f_{j;k,l} := \\textstyle\\sum_n J_n \\circ Q_{T_n}, \\qquad T_0 :=\n    (()^j), \\quad T_n := ((\\bullet)^n, ()^{kn + l}) \\ (n \\ge 1),\n  \\end{leftdisplay}\n  is a uniform point; for $j \\ne l$ it is the series of no proof.\n\\item At a focus $\\eqto{\\lambda\\emptyconf}$, $0 < \\lambda < \\infty$, every\n  lift has a uniform point that is the series of no proof.\n\\item At every focus that accepts a finite scalar other than $\\zs$,\n  $\\frac12 (P_{0,0} + P_{0,2})$ is a uniform point for the tangent lift\n  and the series of no proof.\n\\end{enumerate}",
    "checks": []
   },
@@ -15799,8 +15801,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3087,
-     "end_line": 3215
+     "line": 3089,
+     "end_line": 3217
     }
    ],
    "cites": [
@@ -15835,8 +15837,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3218,
-     "end_line": 3266
+     "line": 3220,
+     "end_line": 3268
     }
    ],
    "cites": [
@@ -15911,8 +15913,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3269,
-     "end_line": 3317
+     "line": 3271,
+     "end_line": 3319
     }
    ],
    "cites": [
@@ -15948,8 +15950,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3431,
-     "end_line": 3686
+     "line": 3433,
+     "end_line": 3688
     }
    ],
    "cites": [
@@ -16011,8 +16013,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3689,
-     "end_line": 3715
+     "line": 3691,
+     "end_line": 3717
     }
    ],
    "cites": [
@@ -16049,8 +16051,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4096,
-     "end_line": 4167
+     "line": 4098,
+     "end_line": 4169
     }
    ],
    "cites": [
@@ -16094,8 +16096,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4170,
-     "end_line": 4249
+     "line": 4172,
+     "end_line": 4251
     }
    ],
    "cites": [
@@ -16140,8 +16142,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4338,
-     "end_line": 4451
+     "line": 4340,
+     "end_line": 4453
     }
    ],
    "cites": [
@@ -16181,8 +16183,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4454,
-     "end_line": 4498
+     "line": 4456,
+     "end_line": 4500
     }
    ],
    "cites": [
@@ -16259,8 +16261,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4501,
-     "end_line": 4521
+     "line": 4503,
+     "end_line": 4523
     }
    ],
    "cites": [
@@ -16333,8 +16335,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4524,
-     "end_line": 4556
+     "line": 4526,
+     "end_line": 4558
     }
    ],
    "cites": [
@@ -16374,8 +16376,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4559,
-     "end_line": 4596
+     "line": 4561,
+     "end_line": 4598
     }
    ],
    "cites": [],
@@ -16408,8 +16410,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4599,
-     "end_line": 4781
+     "line": 4601,
+     "end_line": 4783
     }
    ],
    "cites": [
@@ -16457,8 +16459,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4784,
-     "end_line": 4796
+     "line": 4786,
+     "end_line": 4798
     }
    ],
    "cites": [
@@ -16494,8 +16496,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4799,
-     "end_line": 4825
+     "line": 4801,
+     "end_line": 4827
     }
    ],
    "cites": [
@@ -16571,8 +16573,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4828,
-     "end_line": 4849
+     "line": 4830,
+     "end_line": 4851
     }
    ],
    "cites": [
@@ -16610,8 +16612,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4852,
-     "end_line": 4872
+     "line": 4854,
+     "end_line": 4874
     }
    ],
    "cites": [
@@ -16647,8 +16649,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4875,
-     "end_line": 4890
+     "line": 4877,
+     "end_line": 4892
     }
    ],
    "cites": [
@@ -16724,8 +16726,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4893,
-     "end_line": 4916
+     "line": 4895,
+     "end_line": 4918
     }
    ],
    "cites": [],
@@ -16757,8 +16759,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4919,
-     "end_line": 4963
+     "line": 4921,
+     "end_line": 4965
     }
    ],
    "cites": [
@@ -16796,8 +16798,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4966,
-     "end_line": 4993
+     "line": 4968,
+     "end_line": 4995
     }
    ],
    "cites": [
@@ -16836,8 +16838,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4996,
-     "end_line": 5019
+     "line": 4998,
+     "end_line": 5021
     }
    ],
    "cites": [
@@ -16931,8 +16933,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5022,
-     "end_line": 5130
+     "line": 5024,
+     "end_line": 5132
     }
    ],
    "cites": [
@@ -17001,8 +17003,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5133,
-     "end_line": 5184
+     "line": 5135,
+     "end_line": 5186
     }
    ],
    "cites": [
@@ -17036,8 +17038,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5187,
-     "end_line": 5260
+     "line": 5189,
+     "end_line": 5262
     }
    ],
    "cites": [
@@ -17098,8 +17100,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5263,
-     "end_line": 5309
+     "line": 5265,
+     "end_line": 5311
     }
    ],
    "cites": [
@@ -17135,8 +17137,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5312,
-     "end_line": 5334
+     "line": 5314,
+     "end_line": 5336
     }
    ],
    "cites": [],
@@ -17168,8 +17170,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5337,
-     "end_line": 5399
+     "line": 5339,
+     "end_line": 5401
     }
    ],
    "cites": [
@@ -17209,8 +17211,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5402,
-     "end_line": 5495
+     "line": 5404,
+     "end_line": 5497
     }
    ],
    "cites": [
@@ -17302,8 +17304,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5498,
-     "end_line": 5626
+     "line": 5500,
+     "end_line": 5628
     }
    ],
    "cites": [
@@ -17336,8 +17338,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5629,
-     "end_line": 5746
+     "line": 5631,
+     "end_line": 5748
     }
    ],
    "cites": [
@@ -17376,8 +17378,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5749,
-     "end_line": 5785
+     "line": 5751,
+     "end_line": 5787
     }
    ],
    "cites": [
@@ -17413,8 +17415,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5788,
-     "end_line": 5913
+     "line": 5790,
+     "end_line": 5915
     }
    ],
    "cites": [
@@ -17870,8 +17872,8 @@
    "title": "Forest templates",
    "label": "cfg:lem-forest-templates",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3360,
-   "end_line": 3384,
+   "line": 3362,
+   "end_line": 3386,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17880,8 +17882,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3387,
-     "end_line": 3428
+     "line": 3389,
+     "end_line": 3430
     }
    ],
    "cites": [],
@@ -17904,8 +17906,8 @@
    "title": "Readings",
    "label": "cfg:lem-reading",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3756,
-   "end_line": 3773,
+   "line": 3758,
+   "end_line": 3775,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17914,8 +17916,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3776,
-     "end_line": 3847
+     "line": 3778,
+     "end_line": 3849
     }
    ],
    "cites": [
@@ -17948,8 +17950,8 @@
    "title": "The forest lift gives a response function",
    "label": "cfg:lem-uniform-responses",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3849,
-   "end_line": 3859,
+   "line": 3851,
+   "end_line": 3861,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17958,8 +17960,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3862,
-     "end_line": 3915
+     "line": 3864,
+     "end_line": 3917
     }
    ],
    "cites": [
@@ -17985,8 +17987,8 @@
    "title": "Square roots",
    "label": "cfg:lem-square-roots",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3921,
-   "end_line": 3924,
+   "line": 3923,
+   "end_line": 3926,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -17995,8 +17997,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3927,
-     "end_line": 3941
+     "line": 3929,
+     "end_line": 3943
     }
    ],
    "cites": [],
@@ -18015,8 +18017,8 @@
    "title": "Sizes of generated laws",
    "label": "cfg:lem-generated",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3958,
-   "end_line": 3969,
+   "line": 3960,
+   "end_line": 3971,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18025,8 +18027,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3972,
-     "end_line": 4015
+     "line": 3974,
+     "end_line": 4017
     }
    ],
    "cites": [],
@@ -18048,8 +18050,8 @@
    "title": "Chains",
    "label": "cfg:lem-chain",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4017,
-   "end_line": 4022,
+   "line": 4019,
+   "end_line": 4024,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18058,8 +18060,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4025,
-     "end_line": 4060
+     "line": 4027,
+     "end_line": 4062
     }
    ],
    "cites": [
@@ -18082,8 +18084,8 @@
    "title": "From chains to templates",
    "label": "cfg:lem-global",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4062,
-   "end_line": 4066,
+   "line": 4064,
+   "end_line": 4068,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18092,8 +18094,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4069,
-     "end_line": 4093
+     "line": 4071,
+     "end_line": 4095
     }
    ],
    "cites": [
@@ -18116,8 +18118,8 @@
    "title": "Compounds",
    "label": "cfg:lem-compounds",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4267,
-   "end_line": 4275,
+   "line": 4269,
+   "end_line": 4277,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18126,8 +18128,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4278,
-     "end_line": 4295
+     "line": 4280,
+     "end_line": 4297
     }
    ],
    "cites": [],
@@ -18148,8 +18150,8 @@
    "title": "Balanced blocks",
    "label": "cfg:lem-balanced-blocks",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4297,
-   "end_line": 4305,
+   "line": 4299,
+   "end_line": 4307,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18158,8 +18160,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4308,
-     "end_line": 4335
+     "line": 4310,
+     "end_line": 4337
     }
    ],
    "cites": [],

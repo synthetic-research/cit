@@ -7223,8 +7223,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 39,
-     "end_line": 63
+     "line": 37,
+     "end_line": 61
     }
    ],
    "cites": [
@@ -7252,8 +7252,8 @@
    "title": null,
    "label": "lem:goi-cycles-paths",
    "file": "sections/s7-classical.tex",
-   "line": 481,
-   "end_line": 501,
+   "line": 483,
+   "end_line": 503,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -7263,20 +7263,22 @@
     {
      "file": "sections/app-proofs-classical.tex",
      "line": 10,
-     "end_line": 37
+     "end_line": 35
     }
    ],
    "cites": [
     "prop:goi-ground"
    ],
-   "cites_sections": [],
+   "cites_sections": [
+    "sec:goi-det"
+   ],
    "cited_by": [
     "thm:goi-det",
     "cor:det-numbers",
     "cor:goi-loops"
    ],
    "fingerprint": "ce0a55e71c2a2c74",
-   "proof_fingerprint": "06e57635d89fe7a8",
+   "proof_fingerprint": "cbf32cc803e7b05f",
    "statement": "An accepted interaction $\\Gamma$ on $A$ of a series of edges is of one of\nthe following two kinds: its instances can be numbered $v_1, \\dots, v_k$,\nwith clauses $c_1, \\dots, c_k$, so that its links, all at locations on\n$A$, are\n\\begin{leftdisplay}\n&\\text{a cycle:} && \\{\\text{head of } v_j,\\ \\text{tail of }\n  v_{j+1}\\} \\quad (j \\in \\mathbb{Z}/k), && r(\\Gamma) = \\emptyconf,\\\\\n&\\text{a path:} && \\{\\text{head of } v_j,\\ \\text{tail of }\n  v_{j+1}\\} \\quad (1 \\le j < k), && r(\\Gamma) = [\\lambda^-,\n  \\lambda'^+],\n\\end{leftdisplay}\nwhere for a path $\\lambda \\in U_\\partial$ is the location of the tail of\n$v_1$, and $\\lambda' \\in U_\\partial$ that of the head of $v_k$. A path has\nno automorphism but the identity. The automorphisms of a cycle are the\nrotations $v_j \\mapsto v_{j + q}$ with $c_{j + q} = c_j$ for all $j$; if\n$(c_1, \\dots, c_k) = \\nu^d$ with $\\nu$ primitive, there are exactly $d$ of\nthem. Two such interactions are isomorphic exactly when they are of the\nsame kind and their sequences of clauses are equal, for paths, or equal up\nto rotation, for cycles.",
    "checks": []
   },
@@ -7288,8 +7290,8 @@
    "title": "A two-cycle",
    "label": "ex:goi-loop",
    "file": "sections/s7-classical.tex",
-   "line": 518,
-   "end_line": 534,
+   "line": 520,
+   "end_line": 536,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "none",
@@ -7312,8 +7314,8 @@
    "title": "The determinant as numbers",
    "label": "cor:det-numbers",
    "file": "sections/s7-classical.tex",
-   "line": 583,
-   "end_line": 607,
+   "line": 585,
+   "end_line": 609,
    "section": "7.2",
    "section_title": "Edges: determinants",
    "status_class": "by hand",
@@ -7322,8 +7324,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 610,
-     "end_line": 635
+     "line": 612,
+     "end_line": 637
     }
    ],
    "cites": [
@@ -7346,8 +7348,8 @@
    "title": "Interaction graphs",
    "label": "def:goi-seiller",
    "file": "sections/s7-classical.tex",
-   "line": 710,
-   "end_line": 753,
+   "line": 712,
+   "end_line": 755,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -7372,8 +7374,8 @@
    "title": "Graded graphs",
    "label": "def:goi-graded",
    "file": "sections/s7-classical.tex",
-   "line": 762,
-   "end_line": 773,
+   "line": 764,
+   "end_line": 775,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -7400,8 +7402,8 @@
    "title": "Encoding",
    "label": "def:goi-encoding",
    "file": "sections/s7-classical.tex",
-   "line": 796,
-   "end_line": 827,
+   "line": 798,
+   "end_line": 829,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "none",
@@ -7426,8 +7428,8 @@
    "title": null,
    "label": "lem:goi-junctions",
    "file": "sections/s7-classical.tex",
-   "line": 873,
-   "end_line": 890,
+   "line": 875,
+   "end_line": 892,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7436,8 +7438,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 91,
-     "end_line": 107
+     "line": 89,
+     "end_line": 105
     }
    ],
    "cites": [],
@@ -7458,8 +7460,8 @@
    "title": "Graph execution and measurement",
    "label": "thm:goi-execution",
    "file": "sections/s7-classical.tex",
-   "line": 898,
-   "end_line": 909,
+   "line": 900,
+   "end_line": 911,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7468,8 +7470,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 109,
-     "end_line": 148
+     "line": 107,
+     "end_line": 146
     }
    ],
    "cites": [
@@ -7496,8 +7498,8 @@
    "title": "Merging",
    "label": "cor:goi-merging",
    "file": "sections/s7-classical.tex",
-   "line": 950,
-   "end_line": 956,
+   "line": 952,
+   "end_line": 958,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7506,8 +7508,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 959,
-     "end_line": 965
+     "line": 961,
+     "end_line": 967
     }
    ],
    "cites": [
@@ -7533,8 +7535,8 @@
    "title": "Trefoil and associativity",
    "label": "thm:goi-trefoil",
    "file": "sections/s7-classical.tex",
-   "line": 973,
-   "end_line": 996,
+   "line": 975,
+   "end_line": 998,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7543,8 +7545,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1000,
-     "end_line": 1020
+     "line": 1002,
+     "end_line": 1022
     }
    ],
    "cites": [
@@ -7571,8 +7573,8 @@
    "title": "Adjunction",
    "label": "cor:goi-adjunction",
    "file": "sections/s7-classical.tex",
-   "line": 1031,
-   "end_line": 1039,
+   "line": 1033,
+   "end_line": 1041,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7581,8 +7583,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1042,
-     "end_line": 1049
+     "line": 1044,
+     "end_line": 1051
     }
    ],
    "cites": [
@@ -7603,8 +7605,8 @@
    "title": "The determinant",
    "label": "cor:goi-det",
    "file": "sections/s7-classical.tex",
-   "line": 1060,
-   "end_line": 1072,
+   "line": 1062,
+   "end_line": 1074,
    "section": "7.3",
    "section_title": "Interaction graphs",
    "status_class": "by hand",
@@ -7613,8 +7615,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 166,
-     "end_line": 183
+     "line": 164,
+     "end_line": 181
     }
    ],
    "cites": [
@@ -7639,8 +7641,8 @@
    "title": "The determinant is forced",
    "label": "prop:goi-forced",
    "file": "sections/s7-classical.tex",
-   "line": 1167,
-   "end_line": 1181,
+   "line": 1169,
+   "end_line": 1183,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7649,8 +7651,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1184,
-     "end_line": 1258
+     "line": 1186,
+     "end_line": 1260
     }
    ],
    "cites": [
@@ -7676,8 +7678,8 @@
    "title": "The general solution",
    "label": "thm:classical-general",
    "file": "sections/s7-classical.tex",
-   "line": 1309,
-   "end_line": 1327,
+   "line": 1311,
+   "end_line": 1329,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7686,8 +7688,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 315,
-     "end_line": 404
+     "line": 313,
+     "end_line": 402
     }
    ],
    "cites": [
@@ -7715,8 +7717,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1347,
-   "end_line": 1372,
+   "line": 1349,
+   "end_line": 1374,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7745,8 +7747,8 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1375,
-   "end_line": 1382,
+   "line": 1377,
+   "end_line": 1384,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7755,8 +7757,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1385,
-     "end_line": 1404
+     "line": 1387,
+     "end_line": 1406
     }
    ],
    "cites": [
@@ -7779,8 +7781,8 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1447,
-   "end_line": 1469,
+   "line": 1449,
+   "end_line": 1471,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -7806,8 +7808,8 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1473,
-   "end_line": 1481,
+   "line": 1475,
+   "end_line": 1483,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7816,8 +7818,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 406,
-     "end_line": 468
+     "line": 404,
+     "end_line": 466
     }
    ],
    "cites": [
@@ -7842,8 +7844,8 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1506,
-   "end_line": 1517,
+   "line": 1508,
+   "end_line": 1519,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7852,8 +7854,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1525,
-     "end_line": 1559
+     "line": 1527,
+     "end_line": 1561
     }
    ],
    "cites": [
@@ -7878,8 +7880,8 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1564,
-   "end_line": 1578,
+   "line": 1566,
+   "end_line": 1580,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7888,13 +7890,13 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1581,
-     "end_line": 1584
+     "line": 1583,
+     "end_line": 1586
     },
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 478,
-     "end_line": 571
+     "line": 476,
+     "end_line": 569
     }
    ],
    "cites": [
@@ -7921,8 +7923,8 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1614,
-   "end_line": 1631,
+   "line": 1616,
+   "end_line": 1633,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "none",
@@ -7948,8 +7950,8 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1636,
-   "end_line": 1640,
+   "line": 1638,
+   "end_line": 1642,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7958,8 +7960,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 573,
-     "end_line": 622
+     "line": 571,
+     "end_line": 620
     }
    ],
    "cites": [
@@ -7980,8 +7982,8 @@
    "title": "Countable merging forces the determinant",
    "label": "thm:classical-countable",
    "file": "sections/s7-classical.tex",
-   "line": 1672,
-   "end_line": 1679,
+   "line": 1674,
+   "end_line": 1681,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -7990,8 +7992,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1682,
-     "end_line": 1698
+     "line": 1684,
+     "end_line": 1700
     }
    ],
    "cites": [
@@ -8016,8 +8018,8 @@
    "title": "Continuum many families",
    "label": "rem:classical-continuum",
    "file": "sections/s7-classical.tex",
-   "line": 1714,
-   "end_line": 1762,
+   "line": 1716,
+   "end_line": 1764,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8043,8 +8045,8 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 1765,
-   "end_line": 1783,
+   "line": 1767,
+   "end_line": 1785,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8072,8 +8074,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 1819,
-   "end_line": 1827,
+   "line": 1821,
+   "end_line": 1829,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8082,8 +8084,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 624,
-     "end_line": 643
+     "line": 622,
+     "end_line": 641
     }
    ],
    "cites": [],
@@ -8106,8 +8108,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1837,
-   "end_line": 1855,
+   "line": 1839,
+   "end_line": 1857,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8116,8 +8118,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 645,
-     "end_line": 687
+     "line": 643,
+     "end_line": 685
     }
    ],
    "cites": [
@@ -8141,8 +8143,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1938,
-   "end_line": 1955,
+   "line": 1940,
+   "end_line": 1957,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -8168,8 +8170,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 1970,
-   "end_line": 1985,
+   "line": 1972,
+   "end_line": 1987,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8178,8 +8180,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 689,
-     "end_line": 717
+     "line": 687,
+     "end_line": 715
     }
    ],
    "cites": [
@@ -8207,8 +8209,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 2034,
-   "end_line": 2045,
+   "line": 2036,
+   "end_line": 2047,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8217,8 +8219,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 719,
-     "end_line": 740
+     "line": 717,
+     "end_line": 738
     }
    ],
    "cites": [],
@@ -8240,8 +8242,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 2055,
-   "end_line": 2070,
+   "line": 2057,
+   "end_line": 2072,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8250,8 +8252,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 742,
-     "end_line": 786
+     "line": 740,
+     "end_line": 784
     }
    ],
    "cites": [
@@ -8281,8 +8283,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 2136,
-   "end_line": 2156,
+   "line": 2138,
+   "end_line": 2158,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8291,8 +8293,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2159,
-     "end_line": 2183
+     "line": 2161,
+     "end_line": 2185
     }
    ],
    "cites": [
@@ -8316,8 +8318,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2190,
-   "end_line": 2218,
+   "line": 2192,
+   "end_line": 2220,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -8344,8 +8346,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2223,
-   "end_line": 2246,
+   "line": 2225,
+   "end_line": 2248,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8354,8 +8356,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2249,
-     "end_line": 2261
+     "line": 2251,
+     "end_line": 2263
     }
    ],
    "cites": [
@@ -8376,8 +8378,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2266,
-   "end_line": 2278,
+   "line": 2268,
+   "end_line": 2280,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8386,8 +8388,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2281,
-     "end_line": 2289
+     "line": 2283,
+     "end_line": 2291
     }
    ],
    "cites": [
@@ -8892,8 +8894,8 @@
    "title": null,
    "label": "lem:goi-graded",
    "file": "sections/app-proofs-classical.tex",
-   "line": 65,
-   "end_line": 76,
+   "line": 63,
+   "end_line": 74,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -8902,8 +8904,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 79,
-     "end_line": 89
+     "line": 77,
+     "end_line": 87
     }
    ],
    "cites": [],
@@ -8927,8 +8929,8 @@
    "title": null,
    "label": "lem:goi-inherited",
    "file": "sections/app-proofs-classical.tex",
-   "line": 150,
-   "end_line": 155,
+   "line": 148,
+   "end_line": 153,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -8937,8 +8939,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 158,
-     "end_line": 164
+     "line": 156,
+     "end_line": 162
     }
    ],
    "cites": [],
@@ -8959,8 +8961,8 @@
    "title": "Doubling",
    "label": "lem:classical-doubling",
    "file": "sections/app-proofs-classical.tex",
-   "line": 208,
-   "end_line": 215,
+   "line": 206,
+   "end_line": 213,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -8969,8 +8971,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 218,
-     "end_line": 236
+     "line": 216,
+     "end_line": 234
     }
    ],
    "cites": [],
@@ -8991,8 +8993,8 @@
    "title": "Exponential decay",
    "label": "lem:classical-decay",
    "file": "sections/app-proofs-classical.tex",
-   "line": 238,
-   "end_line": 245,
+   "line": 236,
+   "end_line": 243,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -9001,8 +9003,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 248,
-     "end_line": 273
+     "line": 246,
+     "end_line": 271
     }
    ],
    "cites": [
@@ -9025,8 +9027,8 @@
    "title": "Inversion",
    "label": "lem:classical-inversion",
    "file": "sections/app-proofs-classical.tex",
-   "line": 275,
-   "end_line": 286,
+   "line": 273,
+   "end_line": 284,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
    "status_class": "by hand",
@@ -9035,8 +9037,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 289,
-     "end_line": 313
+     "line": 287,
+     "end_line": 311
     }
    ],
    "cites": [
@@ -9208,8 +9210,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 2092,
-   "end_line": 2110,
+   "line": 2094,
+   "end_line": 2112,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
