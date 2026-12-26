@@ -171,6 +171,40 @@ A lemma of the second package.
 \end{document}
 """
 
+# the section of a claim in prose is the last heading before it in document order,
+# also when the heading is in the file that inputs the claim's file, or in a file
+# input above the claim, and when the main file has a heading after its inputs
+MAIN_R = r"""\documentclass{article}
+\newtheorem{theorem}{Theorem}[section]
+\begin{document}
+\section{Body}
+\input{body}
+
+After the input, a claim in the main file.
+% status: by hand, proof in the paper
+
+\appendix
+\section{Proofs}
+
+A claim in the appendix of the main file.
+% status: by hand, proof in the paper
+
+\input{app}
+\end{document}
+"""
+
+BODY_R = r"""\subsection{Part}
+
+A claim in a file of the body.
+% status: by hand, proof in the paper
+"""
+
+APP_R = r"""\section{More}
+
+A claim in a file of the appendix.
+% status: by hand, proof in the paper
+"""
+
 LEAN = """namespace TranscendentalSyntax
 namespace Foo
 theorem bar : True := trivial
@@ -338,6 +372,19 @@ def main():
                     ('Graphs.Multigraph.corge', 'transcendental-syntax-mathlib/'
                      'TranscendentalSyntaxMathlib/Graphs/Qux.lean')],
                    f'names of the second package: {res["lem:g"]["lean"]}')
+
+            # the section of a claim in prose follows document order
+            write('tex/r/main.tex', MAIN_R)
+            write('tex/r/body.tex', BODY_R)
+            write('tex/r/app.tex', APP_R)
+            write('tex/r/ledger/keys.toml', 'prefix = "R"\n')
+            code, out = run('build', 'tex/r')
+            expect(code == 0, f'build with claims in prose in input files fails: {out}')
+            data = json.load(open('tex/r/ledger/results.json', encoding='utf-8'))
+            expect(sorted((c['file'], c['section']) for c in data['claims_in_prose']) ==
+                   [('app.tex', 'B'), ('body.tex', '1.1'), ('main.tex', '1.1'),
+                    ('main.tex', 'A')],
+                   f'sections of claims in prose: {data["claims_in_prose"]}')
 
             # a result without a status comment fails
             write('tex/p/main.tex', MAIN)

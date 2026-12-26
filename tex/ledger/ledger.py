@@ -217,6 +217,9 @@ class Paper:
         self.event_re = event_re(self.label_macros)
         self.label_re = label_re(self.label_macros)
         self.proofs_in_prose = []
+        # file -> [(line, number of headings read by then)], in document order: the
+        # file's start, each of its headings and the end of each file it inputs
+        self.timeline = {}
         self._read()
 
     # paths -------------------------------------------------------------
@@ -247,6 +250,7 @@ class Paper:
             raise Problem(f'{self.rel(path)} is input twice')
         raw = open(path, encoding='utf-8').read()
         self.files.append(path)
+        self.timeline[path] = [(0, len(self.sections))]
         self.raw[path] = raw.split('\n')
         for no, line in enumerate(self.raw[path], 1):
             if re.match(r'\s*%\s*status:', line):
@@ -286,6 +290,7 @@ class Paper:
             if m.group('input'):
                 self._close_sub_proof(text, pos, line_of)
                 self._file(self._tex_path(m.group('inarg').strip()))
+                self.timeline[path].append((line_of(pos), len(self.sections)))
                 continue
             if m.group('begin') and m.group('benv') == 'document':
                 st['in_document'] = True
@@ -406,6 +411,7 @@ class Paper:
                'title': ' '.join((title or '').split()), 'file': path, 'line': line,
                'labels': []}
         self.sections.append(sec)
+        self.timeline[path].append((line, len(self.sections)))
         st['sec_obj'] = sec
 
     def _within(self, counter):
@@ -500,11 +506,13 @@ class Paper:
                 and not re.match(r'\s*\\(begin|end)\{', lines[start - 1]):
             start -= 1
         status, taken = self._status_after(path, k)
-        sec = None
-        order = self.files.index(path)
-        for s in self.sections:
-            if (self.files.index(s['file']), s['line']) <= (order, no):
-                sec = s
+        # the last heading before the claim in document order, which may be in
+        # the file that inputs this one, or in a file input above the claim
+        read = 0
+        for line, n in self.timeline[path]:
+            if line <= no:
+                read = n
+        sec = self.sections[read - 1] if read else None
         text = '\n'.join(lines[start:k])
         return {'file': path, 'line': start + 1, 'end_line': k,
                 'section': sec['number'] if sec else None,
