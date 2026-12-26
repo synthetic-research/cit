@@ -145,6 +145,7 @@ import TranscendentalSyntaxMathlib.UniformPoints.Readings
 import TranscendentalSyntaxMathlib.UniformPoints.Sequents
 import TranscendentalSyntaxMathlib.UniformPoints.Shifts
 import TranscendentalSyntaxMathlib.UniformPoints.Slack
+import TranscendentalSyntaxMathlib.UniformPoints.SlackBlockTests
 import TranscendentalSyntaxMathlib.UniformPoints.SlackSoundness
 import TranscendentalSyntaxMathlib.UniformPoints.Soundness
 import TranscendentalSyntaxMathlib.UniformPoints.Traps
