@@ -208,7 +208,17 @@ In particular, for every $S \in z\series{\Alg}$, the execution of $S$ on
 $B$ under completeness is $\Forget$ of the execution under completeness of
 $\iota S$, which is $S$ labelled by itself.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: Lean: in stellar resolution with infinitely many positions over a
+% characteristic-zero field, read on its algebra Lambda,
+% Contraction.labelledAlgEquiv, for L in which every literal on B lies in R:
+% Forget(E_{B,R}[F]) = E_B[Forget F] for F in Lambda_L[[z]],
+% Contraction.map_forgetLabelsAlg_coefficientwise_algebraExpectation, and
+% Forget(log E_{B,R}[e^S]) = (Forget S)_B for S in z Lambda_L[[z]],
+% Contraction.map_forgetLabelsAlg_algebraExecution; in particular, for every
+% S in z Alg[[z]], the execution of S on B under completeness is Forget of the
+% execution on B of iota S relative to any R that contains every literal on
+% B, as completeness does,
+% Contraction.hide_eq_map_forgetLabelsAlg_algebraExecution; at main 2f22144c
 
 \begin{proof}
 Products and contraction keep labels, so the configurations reached from
