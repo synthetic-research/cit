@@ -1732,7 +1732,13 @@ $t$ that contains $y$, so pure when $t$ is. For a fixed $g$ of either kind,
 $\varphi \mapsto \varphi[g/y]$ is injective on the terms $\varphi$ of the
 kind of $t$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: for pure t and t' and any terms g and g', so the
+% first case and the second case for pure t and t', with phi pure, and
+% the injectivity on pure terms phi,
+% Contraction.Matchings.PureTerm.right_factor_of_nodes_le and
+% Contraction.Matchings.PureTerm.subst_injective at main 7b11ce6b; by
+% hand: the second case when t or t' is not pure, and the injectivity on
+% one-variable terms that are not both pure, proof in the paper
 
 \begin{proof}
 Write $\bar g := t[g/y]$ for the common term. The copies of $g$ in $\bar g$
