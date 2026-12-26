@@ -17,14 +17,21 @@ hom-sets, positions in an infinite type `Pos`, and `k` of characteristic `0`. Th
   after the definition), since a literal on `A` has a partner on `A`
   (`labelledSystem_exists_compl_mem_typesOn`), which the representation invariant puts in the
   requirement.
-* `Private.toProgramme`: read over `R_k` of stellar resolution, (P1) and (P2) are those of
-  `LinearContractionSystem.Programme.Private`.
+* `Private.toProgramme` and its converse `Private.of_toProgramme`: read over `R_k` of stellar
+  resolution, (P1) and (P2) are those of `LinearContractionSystem.Programme.Private`.
 * `series_execution_sum_execution` and `requirement_execution_sum_execution`: **Theorem 5.24**,
   `μ((X_A + Y)_B) = μ((X + Y)_{A ∪ B})`, and both sides have the requirement `Req(X) ∪ Req(Y)`.
-* The two laws of composition for programmes, the cases of Theorem 5.24 named after its proof:
+  There is no hypothesis `A ⊆ B`, and the theorem over `R_k` that gives it uses no regime on `A ∩ B`
+  beyond the covering regime, which (P1) and the representation invariant give
+  (`LinearContractionSystem.covering_union_of_disjoint`).
+* The two laws of composition for programmes, named after the proof of Theorem 5.24:
   `series_execution_execution`, **staging**, `μ((X_A)_B) = μ(X_{A ∪ B})`, with
   `series_execution_empty`, `μ(X_∅) = μ(X)` (Corollary 5.17(1), ALG-056); and
-  `series_execution_sum`, **the module law**, `μ((X + Y)_A) = μ(X_A + Y)` under (P1) and (P2).
+  `series_execution_sum`, **the module law**, `μ((X + Y)_A) = μ(X_A + Y)` under (P1) and (P2),
+  the case `B = ∅` of Theorem 5.24, with `series_execution_sum_of_freeOf` for `Y` free of `A`.
+  The paper obtains staging as the case of Theorem 5.24 where `Y` is the empty programme; that
+  programme is not defined over `Rcat`, so staging is proved here on the series instead, from
+  staging on the series of the class algebra in the covering regime.
 
 The proofs are on the series. By Theorem 4.9 for these programmes (`series_execution`), each side
 is the execution of a series over `Λ`. Read over `R_k` of stellar resolution (`series_eq_map`,
@@ -38,24 +45,24 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `FiniteInEachDegree.sum` and `series_sum`, `GroupoidOver.listLabels`,
 `GroupoidOver.labels_overConfigurations`, `labelledExecution` and `map_algebraExecution`
 (`LabelledProgrammes.lean`); `LabelledProgramme.execution`, `finiteInEachDegree_interactions` and
-`series_execution` (`ProgrammeExecutions.lean`); `PlacedLabelledList.label_toConfiguration_of_mem`
-(`LabelledLists.lean`); `labelledSystem` with `labelledSystem_mem_typesOn`,
-`labelledSystem_compl_mk`, `labelledSystem_typesKept`, `labelledSystem_natural`,
-`labelledSystem_local` and `labelledSystem_staged` (`LabelledContractionSystem.lean`); `Label` with
-`Label.ind`, `Label.mk` and `Label.sym`, and `PlacedLabelledList`
-(`PlacedLabelledConfiguration.lean`); and `Item.head` (`Matching.lean`). From
-`TranscendentalSyntaxMathlib/ContractionSystems/`: `LinearContractionSystem`
-(`ContractionSystem.lean`); `typesOn` (`SelectedContractions.lean`); `Full.covering`
-(`ExactConditions.lean`); `algebraExecution`, `constantCoeff_algebraExecution`,
-`algebraExecution_algebraExecution` and `algebraExecution_empty` (`SeriesLaws.lean`);
-`GroupoidOver.constantCoeff_series` (`StagingCounts.lean`); `GroupoidOver.series`
-(`ConfigurationGroupoid.lean`); and `Programme`, `Programme.Private`, `Programme.sum`,
-`Programme.algebraExecution_algebraExecution_sum`, `GroupoidOver.labels`, `GroupoidOver.series_sum`,
-`GroupoidOver.series_mem_seriesIn_typedAlgebra`, `GroupoidOver.typesIn_labels` and
-`full_of_presented_subset` (`WeightedStaging.lean`). From `TranscendentalSyntaxMathlib/Algebra/`:
-`GroupoidOver` (`GroupoidsOver.lean`) and `finite_hom_sum` (`GroupoidSums.lean`). The core
-declarations used are `Item`, `Literal`, `Literal.Complementary`, `Sign.flip`, `Sign.flip_ne`,
-`Term.var` and `Term.subst`.
+`series_execution` (`ProgrammeExecutions.lean`); `LabelledLists` and
+`PlacedLabelledList.label_toConfiguration_of_mem` (`LabelledLists.lean`); `labelledSystem` with
+`labelledSystem_mem_typesOn`, `labelledSystem_compl_mk`, `labelledSystem_typesKept`,
+`labelledSystem_natural`, `labelledSystem_local` and `labelledSystem_staged`
+(`LabelledContractionSystem.lean`); `Label` with `Label.ind`, `Label.mk` and `Label.sym`,
+`Item.Complementary` and `PlacedLabelledList` (`PlacedLabelledConfiguration.lean`); and `Item.head`
+(`Matching.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
+`LinearContractionSystem` (`ContractionSystem.lean`); `typesOn` (`SelectedContractions.lean`);
+`Full.covering` (`ExactConditions.lean`); `NoPositionOn` (`ModuleLaw.lean`); `algebraExecution`,
+`constantCoeff_algebraExecution`, `algebraExecution_algebraExecution` and `algebraExecution_empty`
+(`SeriesLaws.lean`); `GroupoidOver.constantCoeff_series` (`StagingCounts.lean`);
+`GroupoidOver.series` (`ConfigurationGroupoid.lean`); and `Programme`, `Programme.Private`,
+`Programme.sum`, `Programme.algebraExecution_algebraExecution_sum`, `GroupoidOver.labels`,
+`GroupoidOver.series_sum`, `GroupoidOver.series_mem_seriesIn_typedAlgebra`,
+`GroupoidOver.typesIn_labels` and `full_of_presented_subset` (`WeightedStaging.lean`). From
+`TranscendentalSyntaxMathlib/Algebra/`: `GroupoidOver` (`GroupoidsOver.lean`), and `sumGroupoid`
+and `finite_hom_sum` (`GroupoidSums.lean`). The core declarations used are `Item`, `Literal`,
+`Literal.Complementary`, `Sign.flip`, `Sign.flip_ne`, `Term.var` and `Term.subst`.
 -/
 
 namespace Contraction
@@ -137,6 +144,20 @@ theorem Private.toProgramme {Y : LabelledProgramme k Symbol Pos J}
       X.toGroupoidOver.labels_overConfigurations]
     exact h.requirement_inter_subset
 
+/-- The converse of `Private.toProgramme`: (P1) and (P2) read over `R_k` of stellar resolution give
+(P1) and (P2), so the two readings agree. -/
+theorem Private.of_toProgramme {Y : LabelledProgramme k Symbol Pos J}
+    {X : LabelledProgramme k Symbol Pos I} {A : Set Symbol}
+    (h : Y.toProgramme.Private X.toProgramme A) : Y.Private X A where
+  noOccurrence y r hr hmem := h.noOccurrence y r hr (by
+    rw [← PlacedLabelledList.label_toConfiguration_of_mem (Y.toGroupoidOver.proj.obj y) hr] at hmem
+    exact hmem)
+  requirement_inter_subset := by
+    have h' := h.requirement_inter_subset
+    rw [show X.toProgramme.toGroupoidOver.labels = X.toGroupoidOver.listLabels from
+      X.toGroupoidOver.labels_overConfigurations] at h'
+    exact h'
+
 /-! ## Theorem 5.24 and the two laws -/
 
 variable [Infinite Pos]
@@ -203,9 +224,12 @@ theorem series_execution_empty [∀ x x' : I, Finite (x ⟶ x')]
     (labelledSystem k Symbol Pos).algebraExecution_empty labelledSystem_typesKept
       labelledSystem_natural labelledSystem_staged _ hSX]
 
-/-- **Staging for programmes** (the case of Theorem 5.24, ALG-063, where `Y` is the empty
-programme, after its proof): `μ((X_A)_B) = μ(X_{A ∪ B})`. By the representation invariant the
-labels of `X` are in the full regime for `A ∩ B` and `Req(X)` (Lemma 5.3(1), ALG-044). -/
+/-- **Staging for programmes** (after the proof of Theorem 5.24, ALG-063):
+`μ((X_A)_B) = μ(X_{A ∪ B})`. The paper obtains it as the case of Theorem 5.24 where `Y` is the
+empty programme; that programme is not defined over `Rcat`, so it is proved here on the series,
+from staging on the series of the class algebra in the covering regime on `A ∩ B`, which the
+representation invariant gives: the labels of `X` are in the full regime for `A ∩ B` and `Req(X)`
+(Lemma 5.3(1), ALG-044). -/
 theorem series_execution_execution [∀ x x' : I, Finite (x ⟶ x')]
     {X : LabelledProgramme k Symbol Pos I} (hX : X.FiniteInEachDegree) (A B : Set Symbol) :
     ((X.execution A).execution B).series = (X.execution (A ∪ B)).series := by
@@ -238,6 +262,16 @@ theorem series_execution_sum [∀ x x' : I, Finite (x ⟶ x')] [∀ y y' : J, Fi
   rw [Set.union_empty] at h
   rw [← h]
   exact series_execution_empty ((X.finiteInEachDegree_interactions A X.requirement hX).sum hY)
+
+/-- **The module law for a programme free of `A`** (after the proof of Theorem 5.24, ALG-063): for
+`Y` free of `A`, `μ((X + Y)_A) = μ(X_A + Y)`, since `Y` then satisfies (P1) and (P2)
+(`FreeOf.toPrivate`). -/
+theorem series_execution_sum_of_freeOf [∀ x x' : I, Finite (x ⟶ x')]
+    [∀ y y' : J, Finite (y ⟶ y')] {X : LabelledProgramme k Symbol Pos I}
+    {Y : LabelledProgramme k Symbol Pos J} (hX : X.FiniteInEachDegree)
+    (hY : Y.FiniteInEachDegree) {A : Set Symbol} (hF : Y.FreeOf A) :
+    ((X.sum Y).execution A).series = ((X.execution A).sum Y).series :=
+  series_execution_sum hX hY (hF.toPrivate X)
 
 end LabelledProgramme
 

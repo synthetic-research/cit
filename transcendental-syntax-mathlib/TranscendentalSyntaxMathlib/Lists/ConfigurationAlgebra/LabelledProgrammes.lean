@@ -41,7 +41,7 @@ The package declarations used are `seriesExp`, `seriesLog`, `map_seriesExp` and 
 fields `proj`, `weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `IsoClasses`, `ValuedGroupoid` with
 `FiniteInEachDegree`, `series`, `coeff_series` and `Keeps`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `GroupoidOver.sum`,
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `sumGroupoid`, `GroupoidOver.sum`,
 `ValuedGroupoid.finiteInEachDegree_of_keeps` and `ValuedGroupoid.series_eq_add_of_keeps`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`); `coefficientwise` and
 `coeff_coefficientwise`
