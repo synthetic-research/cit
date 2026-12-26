@@ -568,9 +568,16 @@ groupoid over $\Rk$ with degrees at least $1$, finite in each degree.
   matching of $\Gamma$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: the formal multiplicity/factorial power-series identity underlying (1),
-% Contraction.seriesExp_classSeries; the identification of family groupoid classes
-% and their automorphisms, finiteness of the groupoids, and (2)--(5) are by hand.
+% status: partly Lean: for linear contraction systems with infinitely many
+% positions: (1), with Fam(X) the groupoid of the families indexed by Fin m,
+% with weights multiplied, degrees added and the class of the product
+% configuration, all that its series reads, its functor to R_k not built,
+% Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.families
+% and, with finite hom-sets over a characteristic-zero field,
+% Contraction.LinearContractionSystem.GroupoidOver.seriesExp_series, and (4),
+% with no finiteness asked,
+% Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence, at
+% main c5167492; by hand: (2), (3) and (5), proofs in the paper
 
 Items (1) and (4) use no axiom of contraction; (C2), which makes the
 residual a functor and $\E_\sel$ well defined on classes, serves (2), (3)
