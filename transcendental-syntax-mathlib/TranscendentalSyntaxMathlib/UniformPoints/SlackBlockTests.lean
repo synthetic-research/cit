@@ -44,9 +44,10 @@ of the family does that work.
   executing the leaves of `B₁` one at a time (`execute_sum_add`). At the focus `= 0`, the paper's
   `=[ ]`, every leaf test meets the points of its leaf in `0` (`meet_leaf_eq_zero`).
 * **Sequents** (`BlockTests.execute_mem_sum_leafPoints_of_mem_seqPoints`,
-  `execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints`): a point of a sequent with distinct
-  leaves is a point of the par of its formulas (`seqPoints_eq_points_par`), whose switchings
-  have for blocks those of switchings of the formulas.
+  `execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints`,
+  `execute_add_sum_eq_zero_of_mem_seqPoints`): a point of a sequent with distinct leaves is a
+  point of the par of its formulas (`seqPoints_eq_points_par`), whose switchings have for blocks
+  those of switchings of the formulas; so (B2) and (B3) hold for sequents.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching`, `Switching.root`, `Switching.others`, `Switching.blocks`,
@@ -595,6 +596,20 @@ theorem execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints {G : Formula Sym}
     (fun l hl => hτ l (by rwa [Sequent.leaves_par] at hl))
     (fun l hl => h0 l (by rwa [Sequent.leaves_par] at hl)) w
     ((Sequent.distinctLeaves_par G Γ).2 hd) hb hp
+  rwa [Sequent.leaves_par] at h'
+
+/-- **Lemma BT, (B3), for a sequent**: a point of a sequent with distinct leaves meets the sum of
+the leaf tests of all its leaves in `0`, by (B3) for the par of its formulas. -/
+theorem execute_add_sum_eq_zero_of_mem_seqPoints {G : Formula Sym} {Γ : List (Formula Sym)}
+    {τ : Sym → Ser} (hτ : ∀ l ∈ Sequent.leaves (G :: Γ), τ l ∈ T.leafTests l)
+    (h0 : ∀ l ∈ Sequent.leaves (G :: Γ), ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)
+    (hd : Sequent.DistinctLeaves (G :: Γ)) {p : Ser} (hp : p ∈ T.seqPoints (G :: Γ)) :
+    execute ↑(Sequent.leaves (G :: Γ)) (p + ∑ l ∈ Sequent.leaves (G :: Γ), τ l) = 0 := by
+  rw [T.seqPoints_eq_points_par hd] at hp
+  have h' := execute_add_sum_eq_zero_of_leafTests (F := Sequent.par G Γ)
+    (fun l hl => hτ l (by rwa [Sequent.leaves_par] at hl))
+    (fun l hl => h0 l (by rwa [Sequent.leaves_par] at hl))
+    ((Sequent.distinctLeaves_par G Γ).2 hd) hp
   rwa [Sequent.leaves_par] at h'
 
 end SlackInterpretation
