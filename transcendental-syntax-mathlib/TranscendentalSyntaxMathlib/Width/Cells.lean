@@ -1,5 +1,6 @@
 import TranscendentalSyntax.Interactions.Invariance
 import TranscendentalSyntax.Interactions.Transfer
+import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 import TranscendentalSyntaxMathlib.Width.Rounds
 
 /-!
@@ -14,7 +15,10 @@ cell of each of its children.
 
 * **Ground unifiers within a height** (`HasGroundUnifier`): the condition of Definition 7.2
   (RES-072) on one matching, so that `H_d` asks it of every matching
-  (`satisfiesHeight_iff_hasGroundUnifier`).
+  (`satisfiesHeight_iff_hasGroundUnifier`). One within a height is one within every larger height
+  (`HasGroundUnifier.mono`); a solvable matching has one within some height
+  (`exists_hasGroundUnifier_of_solvable`); isomorphic matchings have the same ones, up to the
+  renaming of the variables of each instance (`HasGroundUnifier.of_iso`).
 * **Clashes and walks** (`Clash`, `WalkFrom`): a clash is a cell with two different symbols, or a
   symbol and a pair; `WalkFrom p n` says that a walk of `n` edges of the cell graph starts at the
   cell of `p`. Walks depend only on the cell (`WalkFrom.of_related`), shorten
@@ -34,12 +38,17 @@ cell of each of its children.
 * **Lemma 7.1(2)** (`hasGroundUnifier_of_not_clash`, `hasGroundUnifier_iff`).
 
 Uses, from the core: `Interaction` with `literal`, `links`, `equations`, `Solvable`,
-`Interaction.solves_equations_iff`, `Interaction.argument_eq_some`; `FiniteUnification.Solves`;
-`Term.Absent`, `Term.subst_pair`; `ProtectedFork.height`; `slot`. From this package:
+`occurrences`, `Interaction.solves_equations_iff`, `Interaction.argument_eq_some`,
+`Interaction.mem_occurrences_iff`, `Interaction.literal_eq_some`,
+`Interaction.inst_lt_of_literal_eq_some`, `Interaction.Iso` with `Iso.solves_rename` and
+`Iso.literal_relabel`; `FiniteUnification.Solves`, `compose`, `Solves.compose`; `Term.Absent`,
+`Term.subst_pair`, `Term.subst_rename`; `ProtectedFork.height`; `slot`, `renameSlots`,
+`renameSlots_slot`, `Occurrence.relabel`, `Occurrence.relabel_inst`. From this package:
 `Width/Rounds.lean` (`Place`, `Place.child`, `TermAt`, `TermAt.unique`, `TermAt.child`,
 `IsPlace`, `OnR`, `SameNode`, `Base`, `Related`, `related_places`, `sameNode_related`,
-`IsMatching.base_link`, `subtermAt`, `subtermAt_cons_eq_some`) and `Width/Matchings.lean`
-(`IsMatching`, `SatisfiesHeight`).
+`IsMatching.base_link`, `subtermAt`, `subtermAt_cons_eq_some`), `Width/Matchings.lean`
+(`IsMatching`, `SatisfiesHeight`, `le_foldr_max`) and `Unification/UnifierHeight.lean`
+(`absent_subst_symbol`).
 -/
 
 namespace Contraction
@@ -63,6 +72,44 @@ def HasGroundUnifier (P : ι → Clause Symbol) (R : Symbol → Prop)
 theorem satisfiesHeight_iff_hasGroundUnifier {P : ι → Clause Symbol} {R : Symbol → Prop}
     {d : Nat} : SatisfiesHeight P R d ↔ ∀ Γ, IsMatching P R Γ → HasGroundUnifier P R Γ d :=
   Iff.rfl
+
+section GroundUnifiers
+
+variable {P : ι → Clause Symbol} {R : Symbol → Prop}
+
+/-- A ground unifier within a height is one within every larger height. -/
+theorem HasGroundUnifier.mono {Γ : TranscendentalSyntax.Interaction ι} {d d' : Nat}
+    (h : HasGroundUnifier P R Γ d) (hd : d ≤ d') : HasGroundUnifier P R Γ d' :=
+  let ⟨σ, hσ, hg, hh⟩ := h
+  ⟨σ, hσ, hg, fun o a ho hR => Nat.le_trans (hh o a ho hR) hd⟩
+
+/-- **A solvable matching has a ground unifier within some height**: send every variable of the
+values of a unifier to the symbol `z`, and take the largest height of an argument on `R`. -/
+theorem exists_hasGroundUnifier_of_solvable (z : Symbol) {Γ : TranscendentalSyntax.Interaction ι}
+    (hs : Γ.Solvable P) : ∃ d, HasGroundUnifier P R Γ d := by
+  obtain ⟨θ, hθ⟩ := hs
+  let σ : Nat → Term Symbol := compose θ fun _ => .symbol z
+  let hts : List Nat := (Γ.occurrences P).map fun o =>
+    ((Γ.literal P o).map fun a => height ((a.arg.rename (slot o.inst)).subst σ)).getD 0
+  refine ⟨hts.foldr max 0, σ, hθ.compose _, fun x y => Unifiers.absent_subst_symbol z y (θ x), ?_⟩
+  intro o a ha _
+  refine le_foldr_max (List.mem_map.mpr ⟨o, ?_, by simp [ha]⟩)
+  exact Interaction.mem_occurrences_iff.mpr ⟨_, Interaction.literal_eq_some.mp ha⟩
+
+/-- **Isomorphic matchings have the same ground unifiers**, up to the renaming of the variables of
+each instance to those of its image, within the same height. -/
+theorem HasGroundUnifier.of_iso {Γ Γ' : TranscendentalSyntax.Interaction ι}
+    (e : Interaction.Iso Γ Γ') {d : Nat} (h : HasGroundUnifier P R Γ' d) :
+    HasGroundUnifier P R Γ d := by
+  obtain ⟨σ, hσ, hg, hh⟩ := h
+  refine ⟨fun v => σ (renameSlots e.toFun v), e.solves_rename P hσ, fun x y => hg _ y, ?_⟩
+  intro o a ha hR
+  have hlt := Interaction.inst_lt_of_literal_eq_some ha
+  have h' := hh (o.relabel e.toFun) a (by rw [e.literal_relabel P hlt]; exact ha) hR
+  rw [Term.subst_rename] at h' ⊢
+  simpa only [renameSlots_slot, Occurrence.relabel_inst] using h'
+
+end GroundUnifiers
 
 section Cells
 
