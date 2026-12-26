@@ -1,7 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
-import TranscendentalSyntaxMathlib.Width.OneSymbolData
-import TranscendentalSyntaxMathlib.Width.RouteHeights
 import TranscendentalSyntaxMathlib.Width.TreeCoverings
 import TranscendentalSyntaxMathlib.Width.TreeParts
 
@@ -43,7 +41,8 @@ Uses, from the core: `Interaction`, `Literal`, `nodes`, `slot`, `slot_inj`, `Ter
 `solves_append_iff`, `Principal.var_of_unused`, `transform`, `Unused`,
 `ResourceClosure.principal_exists`; `ProtectedFork.height`.
 From this package: `Unification/UnifierHeight.lean` (`pairNodes`, `systemPairs`,
-`nodes_eq_pairs`, `height_le_pairs`, `length_pairNodes_subst_var`), `Unification/CutHeights.lean`
+`nodes_eq_pairs`, `height_le_pairs`, `length_pairNodes_subst_var`, `length_pairNodes_lt_pow`),
+`Unification/CutHeights.lean`
 (`Principal.height_subst_le`, `Principal.exists_cut`,
 `length_pairNodes_subst_of_vars`, `length_systemPairs`),
 `Width/TreeParts.lean` (`SolvedOn`, `equationsAt`, `linkEquation_eq_some`, `inside`, `children`,
@@ -53,8 +52,7 @@ From this package: `Unification/UnifierHeight.lean` (`pairNodes`, `systemPairs`,
 `FamilyWithin.solvedOn_context`, `SolvedOn.exists_familyWithin`), `Width/AddressTrees.lean`
 (`AddressTree`, `WellFormed`, `Partners`, `FamilyWithin`, `index_inj`,
 `WellFormed.hasGroundUnifier_iff`), `Width/TreeCoverings.lean`
-(`exists_treeCovering_of_not_satisfiesHeight`), `Width/OneSymbolData.lean` (`argAt`),
-`Width/RouteHeights.lean` (`length_pairNodes_lt_pow`), `Width/RouteFlows.lean` (`literalAt`,
+(`exists_treeCovering_of_not_satisfiesHeight`), `Width/RouteFlows.lean` (`literalAt`, `argAt`,
 `PositionOn`, `lt_length_of_literalAt`), `Width/Cells.lean` (`HasGroundUnifier`) and
 `Width/Matchings.lean` (`IsMatching`, `Connected`, `cycleRank`, `SatisfiesH`, `SatisfiesHeight`,
 `UniformHeight`, `SatisfiesHeight.satisfiesH`).
@@ -365,7 +363,7 @@ theorem exists_solvedOn_of_children (hT : T.WellFormed) (hp : T.Partners P R)
         le_trans (Unifiers.Principal.height_subst_le hκ hθ' _)
           (hB.height_le hcT ⟨List.suffix_cons x g, List.cons_ne_self x g⟩ hb'
             (hp.symbol_up hcT hb'))
-      have h3 := length_pairNodes_lt_pow
+      have h3 := Unifiers.length_pairNodes_lt_pow
         ((b'.arg.rename (slot (T.index (x :: g)))).subst κ)
       have h4 : 2 ^ height ((b'.arg.rename (slot (T.index (x :: g)))).subst κ) ≤ 2 ^ e :=
         Nat.pow_le_pow_right (by omega) h2
@@ -505,9 +503,9 @@ theorem exists_solvedOn_of_context (hT : T.WellFormed) (hp : T.Partners P R)
     have h2 : height ((b'.arg.rename (slot (T.index (x' :: (c₀ ++ g))))).subst κ) ≤ e' :=
       le_trans (Unifiers.Principal.height_subst_le hκ hθ' _)
         (hF2.height_le hw List.suffix_rfl hb' (hp.symbol_up hw hb'))
-    have h3 := length_pairNodes_lt_pow
+    have h3 := Unifiers.length_pairNodes_lt_pow
       ((b.arg.rename (slot (T.index (c₀ ++ g)))).subst κ)
-    have h4 := length_pairNodes_lt_pow
+    have h4 := Unifiers.length_pairNodes_lt_pow
       ((b'.arg.rename (slot (T.index (x' :: (c₀ ++ g))))).subst κ)
     have h5 : 2 ^ height ((b.arg.rename (slot (T.index (c₀ ++ g)))).subst κ) ≤ 2 ^ D :=
       Nat.pow_le_pow_right (by omega) h1
