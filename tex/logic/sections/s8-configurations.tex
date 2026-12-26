@@ -1663,10 +1663,21 @@ linear logic.
 % support, the Lean compares the weights at [ ], with |pi| = |pi'| from one
 % pair per positive leaf; (a2) chi = 1 gives a proof net through the count of
 % the mix rules of a proof of the mix net, by Fleury and Retor\'e's theorem, as
-% in the inclusion from nets; by hand only: the converse of (2) at a focus that
-% accepts lambda[ ] and another scalar but no mu[ ] with 0 < mu < infinity
-% other than lambda, the paper's ladder case, and the paper's J_b and its exact
-% formula
+% in the inclusion from nets; at 6e1d8f76, a step of the converse of (2) in the
+% paper's ladder case, over every model of the rules: block tests from the split
+% law at one leaf, the form of the paper's floors,
+% Contraction.UniformPoints.SlackInterpretation.BlockTests.ofErase; when every
+% point of a leaf meets every test of the leaf in one scalar s,
+% Contraction.UniformPoints.SlackInterpretation.ExactLeafMeet, for a proof with
+% linking pi and m counted mix rules of a sequent with distinct leaves, at every
+% block b of every switching, the series of pi composed on the leaves outside b
+% with a block test at each other block is m times s plus a sum of points of the
+% leaves of b, the paper's s^{chi - 1} p_{P_o}, and with every block tested
+% (m + 1) times s, by induction on the proof in place of the walk over the
+% forest, Contraction.UniformPoints.SlackInterpretation.BlockTests.composite; by
+% hand only: the converse of (2) at a focus that accepts lambda[ ] and another
+% scalar but no mu[ ] with 0 < mu < infinity other than lambda, the paper's
+% ladder case, and the paper's J_b and its exact formula
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
