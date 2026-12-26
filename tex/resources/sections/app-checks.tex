@@ -9,9 +9,9 @@ section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
 \texttt{record} lists the Lean declarations that the status lines name,
 at commit \texttt{603d9447} of the main branch of the Lean library of
-this series or at the later commit that the status line gives: $145$ of
+this series or at the later commit that the status line gives: $160$ of
 them with what each states in the terms of this paper and where its
-scope differs from the statement of the paper, and the $71$ others with
+scope differs from the statement of the paper, and the $73$ others with
 their places; it also describes each computed
 check, with its counts and the time of one run. The folder
 \texttt{checks} holds the $51$ scripts of the checks and their recorded
@@ -130,6 +130,7 @@ Lean & Computed & By hand\\
   Graded clauses, the bound and the decisions of row $14$ of
   Theorem~\ref{thm:fragments}, and (H) on their tree matchings; the
   bound and the decisions of row $1$, which lies in row $14$; the
+  bound $2h$ and the decisions of row $3$, by decomposition; the
   ground unifiers of a matching within a height, by its cells; fixed
   heights, through tree coverings and the summaries of tree matchings;
   the address automaton, the subterms that its runs denote, the paths
@@ -145,9 +146,15 @@ Lean & Computed & By hand\\
   and $D_P$ and $d_{10}(P)$ computed; a clash in a
   tree matching; disjoint flows; shift-graded products; for
   one-symbol programmes, route flows and shift-graded clauses, with the
-  bound $h + c\nu$ and the decisions of row $15$; the flows of the powers
+  bound $h + c\nu$ and the decisions of row $15$, and the bound and the
+  decisions of row $13$, which lies in row $15$, with
+  Lemma~\ref{frag:lem-no-nesting} at the empty address; the flows of the powers
   of a closed route; the shared values of a flow and a rotation, with
-  tuples that end in a symbol ($60$).
+  tuples that end in a symbol; slots: the products over flows in
+  sink-slot form at one cut and one set of sinks, and, in rows $16$
+  and $17$, the finiteness of the flows of the words, (H) and
+  $\Hd{2m - 1}$, and the decision of (H) at a given cut and set of
+  sinks ($75$).
   & The decision procedures for (H) on the fragments, the codings of
   Post's correspondence problem, folding and rounds, the computed
   ring heights of two clauses, the levels and heights of

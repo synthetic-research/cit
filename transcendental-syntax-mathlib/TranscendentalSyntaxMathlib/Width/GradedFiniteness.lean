@@ -28,8 +28,8 @@ Uses, from the core: `ResourceAlphabet.Over`, `principal_over`, `enumerate`, `fi
 `equations`, `freshScopes` and `allRules`, `balancedRule`, `height_le_subst`;
 `ProtectedFork.height`; `ResourceOverlay.nodes`; `FiniteUnification.Principal`. From this
 package: `Width/GradedFlows.lean` (`Graded`, `PlaceAt`, `flowHeight`, `balancedRule_iff`,
-`principal_balancedRule`, `not_absent_of_placeAt`) and `Width/Potential.lean`
-(`nodes_add_one_le_pow`, `Renames`, `renames_of_mutual`).
+`principal_balancedRule`, `not_absent_of_placeAt`), `Width/Potential.lean` (`Renames`,
+`renames_of_mutual`) and `Unification/UnifierHeight.lean` (`nodes_add_one_le_pow`).
 -/
 
 namespace Contraction
@@ -141,8 +141,8 @@ theorem allRules_over_equations {S : List Symbol} :
 /-- A flow of height at most `H`, packed into one term, has at most `2^(H+2)` nodes. -/
 theorem nodes_pair_le {H : Nat} {a b : Term Symbol} (h : flowHeight a b ≤ H) :
     nodes (.pair a b) ≤ 2 ^ (H + 2) := by
-  have hA := Residuals.nodes_add_one_le_pow a
-  have hB := Residuals.nodes_add_one_le_pow b
+  have hA := Unifiers.nodes_add_one_le_pow a
+  have hB := Unifiers.nodes_add_one_le_pow b
   unfold flowHeight at h
   have pA : 2 ^ (height a + 1) ≤ 2 ^ (H + 1) := Nat.pow_le_pow_right (by omega) (by omega)
   have pB : 2 ^ (height b + 1) ≤ 2 ^ (H + 1) := Nat.pow_le_pow_right (by omega) (by omega)
