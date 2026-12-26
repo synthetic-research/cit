@@ -5460,32 +5460,32 @@
     {
      "name": "Contraction.DerivationSystem.rerouting",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 286
+     "line": 315
     },
     {
      "name": "Contraction.DerivationSystem.observable_normalForm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 371
+     "line": 401
     },
     {
      "name": "Contraction.DerivationSystem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 50
+     "line": 52
     },
     {
      "name": "Contraction.DerivationSystem.src_subst_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 152
+     "line": 168
     },
     {
      "name": "Contraction.DerivationSystem.ClosedUnderSubstitution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 320
+     "line": 349
     },
     {
      "name": "Contraction.DerivationSystem.observable",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 325
+     "line": 354
     }
    ],
    "proofs": [
@@ -5523,52 +5523,52 @@
     {
      "name": "Contraction.DerivationSystem.masking",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 693
+     "line": 730
     },
     {
      "name": "Contraction.DerivationSystem.locallyFinite_normalForm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 400
+     "line": 430
     },
     {
      "name": "Contraction.DerivationSystem.masked_normalForm_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 404
+     "line": 434
     },
     {
      "name": "Contraction.DerivationSystem.transform_normalForm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 465
+     "line": 499
     },
     {
      "name": "Contraction.DerivationSystem.transform_eq_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 660
+     "line": 697
     },
     {
      "name": "Contraction.DerivationSystem.deletesValues_normalForm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 674
+     "line": 711
     },
     {
      "name": "Contraction.DerivationSystem.isLeast_normalForm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 684
+     "line": 721
     },
     {
      "name": "Contraction.DerivationSystem.normalForm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 136
+     "line": 149
     },
     {
      "name": "Contraction.DerivationSystem.transform",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 122
+     "line": 135
     },
     {
      "name": "Contraction.DerivationSystem.DeletesValues",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/Masking.lean",
-     "line": 140
+     "line": 153
     }
    ],
    "proofs": [
