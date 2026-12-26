@@ -5,7 +5,9 @@ import TranscendentalSyntaxMathlib.Algebra.PolynomialExtensions
 
 Paper I (Structure) at main 67ceca11, Definition 5.8 (STR-092) and Lemma 5.9 (STR-093), for
 polynomials `F'` and `F` from `I` to `J` (`Algebra/GroupoidPolynomials.lean`) and every groupoid
-`X` over `I`, given by its functor `p : X ⥤ I`.
+`X` over `I`, given by its functor `p : X ⥤ I`. The leaves of `F'` and `F` lie in one universe, as
+the maps of fibres of `α̂` form a natural transformation between their functors of leaves; the
+paper, with one universe of sets, does not see this restriction.
 
 * `leafMap α θ`: the functor `α̂ : Lf' → Lf` of a functor `α : Sh' → Sh` and maps
   `θ_b : Lf'_b → Lf_{α b}` of fibres, natural in `b`: the leaf `(b, s)` goes to `(α b, θ_b s)` and

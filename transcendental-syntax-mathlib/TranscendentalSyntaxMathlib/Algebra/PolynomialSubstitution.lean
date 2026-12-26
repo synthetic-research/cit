@@ -36,10 +36,10 @@ of the same data, so Lean checks the composites by `rfl`.
 
 The package declarations used are `GroupoidPolynomial` with `leaf`, `liftTo` and `eq_of_map_id`
 (`Algebra/GroupoidPolynomials.lean`); `Extension` and `Extension.Hom`, with `Extension.Hom.ext`,
-`Extension.Hom.comp_obj_congr`, `Extension.Hom.heq_of_frame`, `Extension.id_obj`,
-`Extension.comp_obj`, `Extension.mk_eq_mk_of_frame`, `Extension.proj`, `Extension.mapFunctor`,
-`Extension.over` and `Extension.map` (`Algebra/PolynomialExtensions.lean`); and `GroupoidOver`,
-`MapOver`, `MapOver.id`, `MapOver.comp`, `MapOver.ext` and `MapOver.Keeps`
+`Extension.Hom.ext'`, `Extension.Hom.comp_obj_congr`, `Extension.Hom.heq_of_frame`,
+`Extension.id_obj`, `Extension.comp_obj`, `Extension.mk_eq_mk_of_frame`, `Extension.proj`,
+`Extension.mapFunctor`, `Extension.over` and `Extension.map` (`Algebra/PolynomialExtensions.lean`);
+and `GroupoidOver`, `MapOver`, `MapOver.id`, `MapOver.comp`, `MapOver.ext` and `MapOver.Keeps`
 (`Algebra/GroupoidsOver.lean`). No core declaration is used.
 -/
 
@@ -53,19 +53,6 @@ namespace GroupoidPolynomial
 
 variable {I : Type u₁} [Groupoid.{v₁} I] {J : Type u₂} [Groupoid.{v₂} J]
   {J' : Type u₃} [Groupoid.{v₃} J']
-
-namespace Extension
-
-variable {F : GroupoidPolynomial.{u, v, w} I J} {Y : Type u''} [Groupoid.{v''} Y] {p : Y ⥤ I}
-
-/-- Two morphisms of an extension are equal when their morphisms of shapes are and their
-morphisms at the leaves agree, at every pair `(s, t)` with `t = β_* s`. -/
-theorem Hom.ext' {e e' : F.Extension p} {f g : e ⟶ e'} (h : f.shape = g.shape)
-    (h' : ∀ s t (hg : F.leaves.map g.shape s = t), f.obj s t (h ▸ hg) = g.obj s t hg) :
-    f = g :=
-  Hom.ext h fun s => h' s _ _
-
-end Extension
 
 section Substitution
 
