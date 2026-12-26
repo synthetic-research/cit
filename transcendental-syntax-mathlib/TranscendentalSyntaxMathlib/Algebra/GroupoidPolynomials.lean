@@ -32,7 +32,9 @@ the bijections `β_*` between them, and the input of each leaf.
   `polin : Lf → I` and `polout : Sh → J`: its leaves of a shape `b` are the objects of the fibre
   `Lf_b` (`IsFiniteCovering.fibres`, `ofCovering_leaves_obj`), the input of a leaf `u` is
   `polin(u)` (`ofCovering_input_obj`), and that of the lift of `β` at `u` is `polin(β_u)`
-  (`ofCovering_input_map_liftTo`).
+  (`ofCovering_input_map_liftTo`). The input is `polin` after `IsFiniteCovering.ofElements`, which
+  reads a leaf `(b, u)` as the object `u` of `Lf` and the lift of `β` at `u` as `β_u`; it is a
+  functor because lifts compose, by their uniqueness (`IsFiniteCovering.lift_eq`).
 * `restrict P`: the polynomial with the shapes that have a property `P`, as a full subgroupoid
   (Mathlib's `InducedCategory`), their leaves, and the restrictions of the input and the output.
 
@@ -128,7 +130,10 @@ variable {L : Type u'} [Groupoid.{v'} L] {S : Type u} [Groupoid.{v} S]
 /-- **A finite covering** `polsh : Lf → Sh` (Paper I, Definition 5.3): every morphism
 `β : polsh(u) → b'` of `Sh` lifts to exactly one morphism of `Lf` with source `u`, that is,
 Mathlib's map `Prefunctor.star` of stars of quivers is bijective at every object, and every fibre
-`Lf_b = {u : polsh(u) = b}` is finite. -/
+`Lf_b = {u : polsh(u) = b}` is finite. For a functor of groupoids, a bijective star at every object
+gives a bijective costar at every object, by lifting `β⁻¹` and inverting, so the underlying
+prefunctor of a finite covering is a covering of quivers in the sense of Mathlib's
+`Prefunctor.IsCovering`. -/
 structure IsFiniteCovering (π : L ⥤ S) : Prop where
   /-- Every morphism lifts uniquely from every object above its source. -/
   star_bijective : ∀ u, Function.Bijective (π.toPrefunctor.star u)

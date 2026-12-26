@@ -4218,7 +4218,7 @@
     {
      "name": "Contraction.GroupoidPolynomial.restrict",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean",
-     "line": 285
+     "line": 290
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj",
@@ -4248,12 +4248,12 @@
     {
      "name": "Contraction.GroupoidPolynomial.ofCovering",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean",
-     "line": 223
+     "line": 228
     },
     {
      "name": "Contraction.GroupoidPolynomial.ofCovering_input_map_liftTo",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean",
-     "line": 245
+     "line": 250
     }
    ],
    "proofs": [

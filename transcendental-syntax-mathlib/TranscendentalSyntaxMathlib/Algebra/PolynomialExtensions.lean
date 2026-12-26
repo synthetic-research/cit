@@ -52,7 +52,7 @@ isomorphism since `I` is a groupoid. Identities and composites are preserved as 
 functors, and, with weights, as equalities of maps over `J` (`MapOver.ext`).
 
 The package declarations used are `GroupoidPolynomial` with `leaf`, `liftTo`, `eq_of_map_id`,
-`liftTo_id`, `liftTo_id_self`, `input_map_liftTo_id_comp`, `leavesEquiv` and `restrict`
+`liftTo_id`, `input_map_liftTo_id_comp`, `leavesEquiv` and `restrict`
 (`Algebra/GroupoidPolynomials.lean`), and `GroupoidOver`, `MapOver`, `MapOver.id`,
 `MapOver.comp`, `MapOver.ext` and `MapOver.Keeps` (`Algebra/GroupoidsOver.lean`). No core
 declaration is used.
