@@ -11,9 +11,6 @@ on `a` are lone, with distinct variables, beside the exponential of the ground l
 `[a^{-s}(c)]`, for a closed term `c`, deletes these literals and binds their variables to `c` in
 the other items, weights kept.
 
-* **Copies of a single literal** (`CfgLiterals.copies`, `CfgLiterals.ofFamily_copies`): `n`
-  copies of `[a^t(u)]`, for an argument `u` that is `y` or closed, with distinct variables, are
-  its `n`-th power.
 * **Families of products of single literals** (`CfgLiterals.exists_family_prod_literalOf`,
   `CfgLiterals.items_of_ofFamily_eq_prod_literalOf`): every family of the configuration
   `∏_{l ∈ B} [l^{t l}(u l)]^{n l}`, for arguments `u l` that are `y` or closed, has at each
@@ -21,6 +18,13 @@ the other items, weights kept.
   a product of lone literals are distinct, and a ground literal stays ground in every family.
 * **Deleting from a family** (`Configuration.deleteOn_ofFamily`): the family of the positions
   that are no literal on `A`.
+* **Families of pairs** (`Configuration.ofMultiset_sum_of_apart`,
+  `Configuration.ofFamily_eq_prod_pairs`, `CfgWires.mk_wire_var`): finitely many multisets of
+  items, no two of which share a variable, have the product of their configurations as the
+  configuration of their sum; so a family whose positions pair up, the pairs sharing no
+  variable, has the product of the pairs as its configuration. A pair `[a^{-s}(y), b^s(y)]` is
+  the wire from `a` to `b` of `Cfg/Wires.lean`, whatever the variable `y`. These serve the end
+  of step (S2): each configuration is a product of wires.
 * **One symbol** (`CfgSeries.expect_ofFamily_mul_exp_ground`): by the count of
   `Cfg/Wires.lean` with the roles of the two sides swapped: the `n` copies of the ground literal
   are the literals of the list, with the closed argument `c`, and the literals of the
@@ -40,17 +44,20 @@ symbols; here the distinct variables are a hypothesis, which the proof of (S2) e
 (`Cfg/Logic/GroundLiteralTypes.lean`).
 
 Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.subst`,
-`Term.subst_comp`, `Term.subst_id`, `Term.subst_var`, `Term.subst_pair`, `Term.vars`, `Sign`,
+`Term.subst_comp`, `Term.subst_id`, `Term.subst_var`, `Term.vars`, `Sign`,
 `Sign.flip`, `Sign.flip_flip`. Package declarations used: `IsLiteralOn`, `Configuration.mk`,
-`Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`,
-`Configuration.ofFamily_eq_ofFamily_iff`, `Configuration.FVarOf`, `Configuration.ofMultiset_coe`,
+`Configuration.mk_map_rename`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
+`Configuration.ofFamily_sum_elim`, `Configuration.ofFamily_eq_ofFamily_iff`,
+`Configuration.FVarOf`, `Configuration.MVarOf`, `Configuration.ofMultiset`,
+`Configuration.ofMultiset_add_of_apart`, `Configuration.ofMultiset_coe`,
 `Item.mem_vars_rename`, `Item.rename_perm_symm`, `Term.subst_eq_self`, `Configuration.Free`,
 `Configuration.free_iff_heads`, `Configuration.free_mul`, `Configuration.free_one` (from
 `Lists/ConfigurationAlgebra/` and `Lists/AtOne/Series.lean`); `exists_bound`, `CfgWires.family`,
-`CfgWires.expectCount_family_of_forall`, `CfgWires.unifier_apply`,
+`CfgWires.wireConfiguration`, `CfgWires.expectCount_family_of_forall`, `CfgWires.unifier_apply`,
 `CfgWires.unifier_apply_of_not_mem`, `CfgWires.card_equiv_eq`,
 `CfgSeries.expect_single_mul_exp_of_expectCount` (from `Lists/AtOne/Cfg/Wires.lean`);
-`CfgLiterals.literalOf`, `CfgLiterals.mk_literal_var`, `Configuration.deleteOn`,
+`CfgLiterals.literalOf`, `CfgLiterals.copies`,
+`CfgLiterals.ofFamily_copies`, `CfgLiterals.eq_of_mem_vars_subst_const`, `Configuration.deleteOn`,
 `Configuration.deleteOn_ofFamily_sum_elim`, `CfgSeries.supportedOn_exp_literalOf` (from
 `Lists/AtOne/Cfg/LiteralTests.lean`); `CfgSeries.single`, `CfgSeries.single_apply_self`,
 `CfgSeries.exp`, `CfgSeries.smul_apply`, `CfgSeries.smul_mul'`, `CfgSeries.tsum_apply`,
@@ -67,64 +74,11 @@ open scoped ENNReal
 
 universe u v
 
-/-! ## Copies of a single literal -/
+/-! ## Families of products of single literals -/
 
 namespace CfgLiterals
 
 variable {S : Type u}
-
-/-- The variables of a term with every variable turned into `m` are `m`. -/
-theorem eq_of_mem_vars_subst_const {u : Term S} {m x : ℕ}
-    (hx : x ∈ (u.subst fun _ => .var m).vars) : x = m := by
-  induction u with
-  | var y => simpa only [Term.subst_var, Term.vars, List.mem_singleton] using hx
-  | symbol b => simp [Term.vars] at hx
-  | pair b b' hb hb' =>
-    simp only [Term.subst_pair, Term.vars, List.mem_append] at hx
-    exact hx.elim hb hb'
-
-/-- `n` copies of the literal `a^t(u)`, the variables of the copy `j` turned into `V + j`. -/
-def copies (t : Sign) (a : S) (u : Term S) (V n : ℕ) : Fin n → Item S :=
-  fun j => .literal ⟨t, a, u.subst fun _ => .var (V + j)⟩
-
-/-- A copy of a single literal whose argument is `y` or closed is the literal. -/
-theorem mk_copy {u : Term S} (hu : u = .var 0 ∨ u.vars = []) (t : Sign) (a : S) (V : ℕ) :
-    Configuration.mk [.literal ⟨t, a, u.subst fun _ => .var V⟩] = literalOf t a u := by
-  rcases hu with rfl | hu
-  · exact mk_literal_var t a V
-  · rw [Contraction.Term.subst_eq_self fun x hx => by simp [hu] at hx]
-    rfl
-
-/-- **Powers of a single literal**: `n` copies of a single literal whose argument is `y` or
-closed are its `n`-th power. -/
-theorem ofFamily_copies {u : Term S} (hu : u = .var 0 ∨ u.vars = []) (t : Sign) (a : S)
-    (V : ℕ) : ∀ n, Configuration.ofFamily (copies t a u V n) = literalOf t a u ^ n
-  | 0 => by
-    rw [pow_zero, Configuration.ofFamily, Finset.univ_eq_empty, Finset.empty_val,
-      Multiset.map_zero, ← Multiset.coe_nil, Configuration.ofMultiset_coe]
-    rfl
-  | n + 1 => by
-    have hap : ∀ x, Configuration.FVarOf x (copies t a u V n) →
-        ¬Configuration.FVarOf x (copies t a u (V + n) 1) := by
-      rintro x ⟨j, hj⟩ ⟨j', hj'⟩
-      have h₁ := eq_of_mem_vars_subst_const (u := u) (m := V + j) hj
-      have h₂ := eq_of_mem_vars_subst_const (u := u) (m := V + n + j') hj'
-      have hlt : (j : ℕ) < n := j.isLt
-      omega
-    have he : copies t a u V (n + 1) = Sum.elim (copies t a u V n) (copies t a u (V + n) 1) ∘
-        finSumFinEquiv.symm := by
-      funext j
-      induction j using Fin.lastCases with
-      | last => simp [copies]
-      | cast j => simp [copies]
-    rw [he, Configuration.ofFamily_comp_equiv, Configuration.ofFamily_sum_elim hap,
-      ofFamily_copies hu t a V n, pow_succ]
-    congr 1
-    rw [Configuration.ofFamily, Fin.univ_val_map, List.ofFn_succ, List.ofFn_zero,
-      Configuration.ofMultiset_coe, ← mk_copy hu t a (V + n)]
-    rfl
-
-/-! ## Families of products of single literals -/
 
 /-- **A family of a product of single literals**: the copies of the literals `[l^{sg l}(u l)]`,
 `n l` of them for each `l ∈ B`, with distinct variables, for arguments that are `y` or closed. -/
@@ -227,6 +181,60 @@ theorem deleteOn_ofFamily (A : Set S) {ι : Type*} [Fintype ι] (e : ι → Item
   exact deleteOn_ofFamily_sum_elim (e := fun k : {k // IsLiteralOn A (e k)} => e k)
     (e' := fun k : {k // ¬IsLiteralOn A (e k)} => e k) (fun k => k.2) fun k => k.2
 
+/-! ## Families of pairs -/
+
+/-- **Products of multisets apart**: the configurations of finitely many multisets of items, no
+two of which share a variable, multiply to the configuration of their sum. -/
+theorem ofMultiset_sum_of_apart {ι : Type*} (A : Finset ι) (m : ι → Multiset (Item S))
+    (h : ∀ i ∈ A, ∀ j ∈ A, i ≠ j → ∀ x, MVarOf x (m i) → ¬MVarOf x (m j)) :
+    ofMultiset (∑ i ∈ A, m i) = ∏ i ∈ A, ofMultiset (m i) := by
+  classical
+  induction A using Finset.induction_on with
+  | empty =>
+    rw [Finset.sum_empty, Finset.prod_empty]
+    rfl
+  | insert a A ha ih =>
+    rw [Finset.sum_insert ha, Finset.prod_insert ha, ofMultiset_add_of_apart,
+      ih fun i hi j hj hij => h i (Finset.mem_insert_of_mem hi) j (Finset.mem_insert_of_mem hj) hij]
+    rintro x hx ⟨e, he, hxe⟩
+    obtain ⟨i, hi, hei⟩ := Multiset.mem_sum.1 he
+    exact h a (Finset.mem_insert_self a A) i (Finset.mem_insert_of_mem hi)
+      (fun hai => ha (hai ▸ hi)) x hx ⟨e, hei, hxe⟩
+
+/-- **A family of pairs**: if the positions of a family are those of `A` and their images by
+`P`, injective on `A`, and no two of the pairs `[e k, e (P k)]` share a variable, the
+configuration of the family is the product of the configurations of the pairs. -/
+theorem ofFamily_eq_prod_pairs {ι : Type*} [Fintype ι] (e : ι → Item S)
+    (A : Finset ι) (P : ι → ι) (hPA : ∀ k ∈ A, P k ∉ A) (hP : Set.InjOn P ↑A)
+    (hcover : ∀ j, j ∉ A → ∃ k ∈ A, P k = j)
+    (hapart : ∀ k ∈ A, ∀ k' ∈ A, k ≠ k' → ∀ x,
+      MVarOf x (↑[e k, e (P k)] : Multiset (Item S)) →
+        ¬MVarOf x (↑[e k', e (P k')] : Multiset (Item S))) :
+    ofFamily e = ∏ k ∈ A, mk [e k, e (P k)] := by
+  classical
+  have hdisj : Disjoint A (A.image P) := Finset.disjoint_left.2 fun j hjA hjP => by
+    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.1 hjP
+    exact hPA k hk hjA
+  have huniv : (Finset.univ : Finset ι) = A.disjUnion (A.image P) hdisj := by
+    ext j
+    simp only [Finset.mem_univ, Finset.mem_disjUnion, Finset.mem_image, true_iff]
+    by_cases hj : j ∈ A
+    · exact Or.inl hj
+    · exact Or.inr (hcover j hj)
+  have hsing : ∀ f : ι → Item S, ∑ k ∈ A, ({f k} : Multiset (Item S)) = A.val.map f :=
+    fun f => by
+      rw [← Multiset.sum_map_singleton (A.val.map f), Multiset.map_map]
+      rfl
+  have hpair : ∀ k, (↑[e k, e (P k)] : Multiset (Item S)) = {e k} + {e (P k)} := fun k => by
+    rw [Multiset.singleton_add, ← Multiset.coe_singleton, Multiset.cons_coe]
+  have hsum : Finset.univ.val.map e = ∑ k ∈ A, (↑[e k, e (P k)] : Multiset (Item S)) := by
+    simp only [hpair]
+    rw [Finset.sum_add_distrib, hsing e, hsing fun k => e (P k), huniv]
+    show (A.val + (A.image P).val).map e = _
+    rw [Multiset.map_add, Finset.image_val_of_injOn hP, Multiset.map_map, Function.comp_def]
+  rw [ofFamily, hsum, ofMultiset_sum_of_apart A _ hapart]
+  exact Finset.prod_congr rfl fun k _ => ofMultiset_coe _
+
 end Contraction.Configuration
 
 namespace Contraction.AtOne
@@ -238,6 +246,17 @@ universe u v
 
 variable {S : Type u}
 
+/-- **A pair is a wire** (`Cfg/Wires.lean`): `[a^{-s}(y), b^s(y)]` is the wire of the sign `s`
+from `a` to `b`, whatever the variable `y`. -/
+theorem CfgWires.mk_wire_var (s : Sign) (a b : S) (y : ℕ) :
+    Configuration.mk [.literal ⟨s.flip, a, .var y⟩, .literal ⟨s, b, .var y⟩] =
+      CfgWires.wireConfiguration s a b := by
+  rw [← Configuration.mk_map_rename (Equiv.swap y 0)]
+  show Configuration.mk [.literal ⟨s.flip, a, .var (Equiv.swap y 0 y)⟩,
+    .literal ⟨s, b, .var (Equiv.swap y 0 y)⟩] = _
+  rw [Equiv.swap_apply_left]
+  rfl
+
 /-! ## Binding to a ground term -/
 
 open Classical in
@@ -246,11 +265,13 @@ the others. -/
 noncomputable def groundSubst (c : Term S) (X : Set ℕ) (y : ℕ) : Term S :=
   if y ∈ X then c else .var y
 
+/-- `groundSubst c X` takes the variables of `X` to `c`. -/
 theorem groundSubst_of_mem {c : Term S} {X : Set ℕ} {y : ℕ} (hy : y ∈ X) :
     groundSubst c X y = c := by
   classical
   rw [groundSubst, ite_eq_left hy]
 
+/-- `groundSubst c X` keeps the variables outside `X`. -/
 theorem groundSubst_of_not_mem {c : Term S} {X : Set ℕ} {y : ℕ} (hy : y ∉ X) :
     groundSubst c X y = .var y := by
   classical

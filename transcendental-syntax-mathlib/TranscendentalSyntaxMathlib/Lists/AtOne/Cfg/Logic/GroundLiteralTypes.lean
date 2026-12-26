@@ -13,12 +13,13 @@ has `c_0` exactly at the positive leaves of `γ` in `b`; so (a) every positive l
 shares its variable with a negative literal of `γ` outside `b`, and (b) no other literal in `b`
 does. `P_1` gives the duals (a') and (b')."
 
-* **Ground types** (`typeSeries`, `groundSide`, `groundType`): the type `Gr_t(U)` on `o` whose
-  series of the sign `t` are `w_t e^{[o^t(u)]}` for the arguments `u ∈ U`, and whose series of the
-  other sign are the free series. For a closed term `c`, `Gr_+({c})` is the paper's `P_0` and
-  `Gr_-({c})` its `P_1`; with `U = {c, y}`, each leaf of the other sign may be tested by the ground
-  or by the free series. Each meets the free series of the other sign in `[ ]`
-  (`expect_typeSeries_mul_freeSeries_flip`), so these are types at every focus that accepts `[ ]`.
+* **Ground types** (`groundSide`, `groundType`, `side_groundType`): the type `Gr_t(U)` on `o`
+  whose series of the sign `t` are `w_t e^{[o^t(u)]}` for the arguments `u ∈ U` (`typeSeries`,
+  from `FreeLiteralTypes.lean`), and whose series of the other sign are the free series. For a
+  closed term `c`, `Gr_+({c})` is the paper's `P_0` and `Gr_-({c})` its `P_1`; with `U = {c, y}`,
+  each leaf of the other sign may be tested by the ground or by the free series. Each meets the
+  free series of the other sign in `[ ]` (`expect_typeSeries_mul_freeSeries_flip`, from
+  `FreeLiteralTypes.lean`), so these are types at every focus that accepts `[ ]`.
 * **The ground interpretation** (`groundInterpretation`, `Allowed`,
   `mem_leafPoints_groundInterpretation`, `mem_leafTests_groundInterpretation`): the atom `γ` read
   as `Gr_t(U)`, the others as `P_f`; the series of a leaf are those of its allowed arguments.
@@ -32,25 +33,34 @@ does. `P_1` gives the duals (a') and (b')."
   their literals and binds the variables of those on `Q` to `c`
   (`CfgSeries.expect_ofFamily_mul_prod_exp_ground`), when these have distinct variables; by (B2)
   of Lemma BT the result is a product of leaf points of `b`, one choice of arguments for all
-  configurations. So a literal in `b` is wired to `Q` exactly when the argument chosen at its leaf
-  is `c`.
-* **(S2), one leaf** (`NormalFamily.injOn_leaf`, `atom_eq_and_sign_eq_of_wired`,
-  `exists_wiredLeaves`): the atom of a leaf `q₀` outside `b` read as `Gr_t({c, y})`, `t` the other
-  sign, `q₀` tested by the ground series and the other leaves by the free ones; by (S1) the
-  literals at `q₀` have distinct variables. A literal in `b` that shares its variable with a
-  literal at `q₀` is of the atom of `q₀` with the other sign: the paper's (b) and (b'). The
-  literals in `b` that do are those at a set of leaves, the same for all configurations: all
-  literals at such a leaf share their variables with literals at `q₀`, in every configuration, or
-  none does.
+  configurations. So, in each configuration whose literals at the leaves of `Q` have distinct
+  variables, a literal in `b` is wired to `Q` exactly when the argument chosen at its leaf is
+  `c`. The tests are chosen at the leaves of the sequent only, as in the paper.
+* **(S2), one leaf** (`NormalFamily.injOn_leaf`, `exists_wired_leaf_iff`,
+  `atom_eq_and_sign_eq_of_wired`): the atom of a leaf `q₀` outside `b` read as `Gr_t({c, y})`,
+  `t` the other sign, `q₀` tested by the ground series and the other leaves by the free ones; by
+  (S1) the literals at `q₀` have distinct variables. A literal in `b` that shares its variable
+  with a literal at `q₀` is of the atom of `q₀` with the other sign: the paper's (b) and (b').
 * **One sign, distinct variables** (`NormalFamily.eq_of_sign_eq`): two literals of one sign that
   share their variable are one literal, by (S1) in a block of the leftmost switching, and by the
   one-leaf step across blocks.
-* **(S2), all leaves** (`NormalFamily.exists_partner`, `NormalFamily.eq_or_eq_of_x_eq`): the atom of
-  a literal in `b` read as `Gr_t({c})`, `t` its sign, its leaves of the other sign outside `b`
-  tested by the ground series, whose literals have distinct variables by the previous step: the
-  literal shares its variable with a literal of its atom and the other sign outside `b`, the
-  paper's (a) and (a'). So each variable occurs in exactly two literals, of one atom and dual
-  signs, at leaves in different blocks of every switching (by (S1)).
+* **(S2), all leaves** (`NormalFamily.exists_partner`, `NormalFamily.eq_or_eq_of_x_eq`,
+  `NormalFamily.exists_partner_unique`): the atom of a literal in `b` read as `Gr_t({c})`, `t` its
+  sign, its leaves of the other sign outside `b` tested by the ground series, whose literals have
+  distinct variables by the previous step: the literal shares its variable with a literal of its
+  atom and the other sign outside `b`, the paper's (a) and (a'). So each variable occurs in
+  exactly two literals, of one atom and dual signs.
+* **(S2), the end** (`NormalFamily.notMem_of_x_eq`, `exists_eq_prod_wires`): by (S1), the two
+  literals of a variable lie at leaves in different blocks of every switching; so every
+  configuration of nonzero weight of a uniform point is a product of wires `[a⁺(y), b⁻(y)]`
+  (`CfgWires.wireConfiguration`), one for each variable, between leaves of one atom in different
+  blocks of every switching, by the products of families of pairs of `Cfg/GroundTests.lean`
+  (`Configuration.ofFamily_eq_prod_pairs`, `CfgWires.mk_wire_var`).
+* **Toward step (S3)** (`exists_wiredLeaves`): for a block `b` of a switching and a leaf `q₀`
+  outside it, the leaves of `b` whose literals are wired to `q₀` form one set, the same in every
+  configuration: all literals at such a leaf are wired to `q₀`, in every configuration, or none
+  is. With `NormalFamily.exists_partner` and `NormalFamily.eq_or_eq_of_x_eq`, all literals at a
+  leaf of `b` go to one leaf, the first step of the paper's (S3).
 
 The paper tests all leaves of `γ` of one sign outside `b` at once, by `P_0` or `P_1`, and counts
 the matchings of the ground tests without asking for distinct variables. Here the composite of
@@ -58,37 +68,39 @@ the ground tests is computed for distinct variables at the tested leaves only
 (`CfgSeries.expect_ofFamily_mul_prod_exp_ground`), so (b) and (b') come first, from one tested
 leaf, whose variables are distinct by (S1), with `γ` read as `Gr_t({c, y})` so that the other
 leaves may keep the free tests; distinct variables of one sign follow, and then (a) and (a') with
-all leaves tested. The one-leaf step also gives the all-or-none choice on which the paper's step
-(S3) rests (`exists_wiredLeaves`), with one constant instead of the labels `κ` of `P_2` and
+all leaves tested. The one-leaf step also gives the all-or-none choice with which the paper's
+step (S3) begins (`exists_wiredLeaves`), with one constant instead of the labels `κ` of `P_2` and
 `P_2'`. The constant is any closed term in the sequent's own symbols, `.symbol o` here; no new
 symbol is needed. The declarations are in the namespace `CfgMixNets` of the converse of
 Theorem 8.29(3).
 
 Package declarations used: `CfgSeries.AtomType`, `CfgSeries.AtomType.side`,
-`CfgSeries.AtomType.leaf`, `CfgSeries.slackInterpretation`, `CfgSeries.slackInterpretations`
-(from `SlackInterpretations.lean`); `CfgSeries.execute_eq` (from `ProductModel.lean`);
+`CfgSeries.AtomType.leaf`, `CfgSeries.slackInterpretation`, `CfgSeries.slackInterpretations` (from
+`SlackInterpretations.lean`); `CfgSeries.execute_eq` (from `ProductModel.lean`);
 `UniformPoints.SlackInterpretation.execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints` (from
 `UniformPoints/SlackBlockTests.lean`); `UniformPoints.SlackInterpretation.seqPoints`,
 `UniformPoints.slackUniformPoints` (from `UniformPoints/Slack.lean`);
 `UniformPoints.OneSetExecution.execute` (from `UniformPoints/Execution.lean`); `freeWeight`,
 `freeWeight_ne_zero`, `typeSeries`, `freeSeries`, `typeSeries_var`, `hasLiteral_typeSeries`,
 `expect_typeSeries_mul_freeSeries_flip`, `relabel_swap_typeSeries`, `freeType`,
-`side_freeType`, `freeInterpretation`, `mem_seqPoints_freeInterpretation`,
+`mem_leaf_freeType`, `freeInterpretation`, `mem_seqPoints_freeInterpretation`,
 `exists_deleteOn_eq_prod_pow`, `deleteOn_univ_eq_one`, `exists_mem_blocks_leftmost` (from
 `Lists/AtOne/Cfg/Logic/FreeLiteralTypes.lean`); `groundSubst`, `groundSubst_of_mem`,
 `groundSubst_of_not_mem`, `CfgLiterals.items_of_ofFamily_eq_prod_literalOf`,
 `Configuration.deleteOn_ofFamily`, `CfgSeries.expect_ofFamily_mul_prod_exp_ground`,
-`CfgSeries.expect_mul_apply_ne_zero` (from `Lists/AtOne/Cfg/GroundTests.lean`);
-`CfgLiterals.literalOf`, `CfgLiterals.literalOf_var`, `CfgLiterals.literalConfiguration`,
-`CfgSeries.expect_single_mul_prod_exp_literal`, `CfgSeries.supportedOn_exp_literal`,
-`CfgSeries.supportedOn_prod_exp_single` (from `Lists/AtOne/Cfg/LiteralTests.lean`);
-`Configuration.ofFamily`, `Configuration.ofFamily_eq_of_equiv`, `Configuration.exists_ofFamily`,
+`CfgSeries.expect_mul_apply_ne_zero`, `Configuration.ofFamily_eq_prod_pairs`, `CfgWires.mk_wire_var`
+(from `Lists/AtOne/Cfg/GroundTests.lean`); `CfgWires.wireConfiguration` (from
+`Lists/AtOne/Cfg/Wires.lean`); `CfgLiterals.literalOf`, `CfgLiterals.literalOf_var`,
+`CfgLiterals.literalConfiguration`, `CfgSeries.expect_single_mul_prod_exp_literal`,
+`CfgSeries.supportedOn_exp_literal`, `CfgSeries.supportedOn_prod_exp_single` (from
+`Lists/AtOne/Cfg/LiteralTests.lean`); `Configuration.ofFamily`,
+`Configuration.ofFamily_eq_of_equiv`, `Configuration.exists_ofFamily`, `Configuration.MVarOf`,
 `Configuration.Free`, `Configuration.free_iff_heads`, `Configuration.free_mul`,
 `Configuration.free_one`, `Term.subst_eq_self` (from `Lists/ConfigurationAlgebra/` and
-`Lists/AtOne/`); `CfgSeries.exp`, `CfgSeries.single`, `CfgSeries.smul_apply`,
-`CfgSeries.smul_mul'`, `CfgSeries.SupportedOn`, `CfgSeries.SupportedOn.prod` (from
-`Lists/AtOne/Cfg/Product.lean`); `Configuration.heads_ofFamily`, `CfgSeries.expect`,
-`CfgSeries.expect_expect`, `CfgSeries.expect_smul`, `CfgSeries.expect_mul_of_supportedOn` (from
+`Lists/AtOne/`); `CfgSeries.exp`, `CfgSeries.single`, `CfgSeries.smul_apply`, `CfgSeries.smul_mul'`,
+`CfgSeries.SupportedOn`, `CfgSeries.SupportedOn.prod` (from `Lists/AtOne/Cfg/Product.lean`);
+`Configuration.heads_ofFamily`, `CfgSeries.expect`, `CfgSeries.expect_expect`,
+`CfgSeries.expect_smul`, `CfgSeries.expect_mul_of_supportedOn` (from
 `Lists/AtOne/Cfg/Expectation.lean`); `Sequent.leaves`, `Sequent.DistinctLeaves` (from
 `ProofNets/Linkings.lean`); `Sequent.par`, `Sequent.leaves_par` (from
 `ProofNets/ParInversion.lean`). Core declarations used: `Sign`, `Sign.flip`, `Sign.flip_flip`,
@@ -142,6 +154,7 @@ noncomputable def groundType (q : CfgSeries Sym → Prop) (hq : q 1) (o : Sym) (
       rw [expect_typeSeries_mul_freeSeries_flip]
       exact hq
 
+/-- The series of the sign `t'` of the ground type are those of `groundSide`. -/
 theorem side_groundType (q : CfgSeries Sym → Prop) (hq : q 1) (o : Sym) (t : Sign)
     (U : Set (Term Sym)) (t' : Sign) :
     (groundType q hq o t U).side t' = groundSide o t U t' := by
@@ -194,6 +207,8 @@ theorem groundInterpretation_mem :
     groundInterpretation q hq s o atom γ t U ∈ CfgSeries.slackInterpretations q s o atom :=
   ⟨_, rfl⟩
 
+/-- The series of the ground type at the leaf `l` with the sign `t'`: those at `l` of the
+arguments of `U` for `t' = t`, and the free series for the other sign. -/
 theorem mem_leaf_groundType {l : Sym} {t' : Sign} {v : Additive (CfgSeries Sym)} :
     v ∈ (groundType q hq o t U).leaf l t' ↔
       ∃ u, v = Additive.ofMul (typeSeries l t' u) ∧ (t' = t → u ∈ U) ∧ (t' ≠ t → u = .var 0) := by
@@ -205,12 +220,9 @@ theorem mem_leaf_groundType {l : Sym} {t' : Sign} {v : Additive (CfgSeries Sym)}
     exact ⟨typeSeries o t' u, ⟨u, rfl, hu⟩,
       congrArg Additive.ofMul (relabel_swap_typeSeries o l t' u)⟩
 
-theorem mem_leaf_freeType {l : Sym} {t' : Sign} {v : Additive (CfgSeries Sym)} :
-    v ∈ (freeType q hq o).leaf l t' ↔ v = Additive.ofMul (freeSeries l t') := by
-  rw [CfgSeries.AtomType.leaf, side_freeType, Set.image_singleton, relabel_swap_freeSeries,
-    Set.mem_singleton_iff]
-
 open Classical in
+/-- The series at the leaf `l` with the sign `t'` of the type of its atom in the ground
+interpretation: those at `l` of its allowed arguments. -/
 theorem mem_leaf_ground {l : Sym} {t' : Sign} {v : Additive (CfgSeries Sym)} :
     v ∈ (if atom l = γ then groundType q hq o t U else freeType q hq o).leaf l t' ↔
       ∃ u, v = Additive.ofMul (typeSeries l t' u) ∧ Allowed atom γ t U l t' u := by
@@ -251,8 +263,8 @@ theorem expect_typeSeries_mul_typeSeries_flip {l : Sym} {u u' : Term Sym}
     (hu : Allowed atom γ t U l (s l) u) (hu' : Allowed atom γ t U l (s l).flip u') :
     CfgSeries.expect {l} (typeSeries l (s l) u * typeSeries l (s l).flip u') = 1 := by
   by_cases h : atom l = γ ∧ s l = t
-  · have hne : ∀ r : Sign, r.flip ≠ r := fun r => by cases r <;> decide
-    have h' : ¬(atom l = γ ∧ (s l).flip = t) := fun h' => hne (s l) (h'.2.trans h.2.symm)
+  · have h' : ¬(atom l = γ ∧ (s l).flip = t) := fun h' =>
+      Sign.flip_ne (s l) (h'.2.trans h.2.symm)
     rw [hu'.2 h', typeSeries_var, expect_typeSeries_mul_freeSeries_flip]
   · rw [hu.2 h, typeSeries_var, mul_comm]
     have h' := expect_typeSeries_mul_freeSeries_flip l (s l).flip u'
@@ -427,12 +439,12 @@ theorem expect_ofFamily_mul_prod_tests {X b Q : Finset Sym} (hQ : Q ⊆ X \ b) {
       right_inv := fun _ => rfl } fun _ => rfl
 
 /-- **The composite at a block** (the computation of step (S2)): for a uniform point `f` of
-`G, Γ`, a block `b` of a switching, and tests of the leaves outside `b` that the ground
+`G, Γ`, a block `b` of a switching, and tests at the leaves of `G, Γ` that the ground
 interpretation of `γ` by `Gr_t(U)` allows, by the ground literals of a closed term `c` on `Q`
-and the free literals elsewhere, (B2) chooses arguments `u` at the leaves of `b`, allowed and the
-same for all configurations, such that in each configuration of `f` with distinct variables at
-the leaves of `Q`, a literal at a leaf of `b` shares its variable with a literal at `Q` exactly
-when the argument at its leaf is `c`. -/
+and the free literals elsewhere outside `b`, (B2) chooses arguments `u` at the leaves of `b`,
+allowed and the same for all configurations, such that in each configuration of `f` whose
+literals at the leaves of `Q` have distinct variables, a literal at a leaf of `b` shares its
+variable with a literal at `Q` exactly when the argument at its leaf is `c`. -/
 theorem exists_wired_iff (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈
@@ -440,23 +452,24 @@ theorem exists_wired_iff (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     {c : Term Sym} (hc : c.vars = []) (hU : ∀ u ∈ U, u = c ∨ u = .var 0)
     (w : Switching (Sequent.par G Γ)) {b : Finset Sym} (hb : b ∈ w.blocks) {Q : Finset Sym}
     (hQ : Q ⊆ Sequent.leaves (G :: Γ) \ b) {u' : Sym → Term Sym}
-    (hτ : ∀ l, Allowed atom γ t U l (s l).flip (u' l))
+    (hτ : ∀ l ∈ Sequent.leaves (G :: Γ), Allowed atom γ t U l (s l).flip (u' l))
     (hu' : ∀ l ∈ Sequent.leaves (G :: Γ) \ b, u' l = if l ∈ Q then c else .var 0) :
     ∃ u : Sym → Term Sym, (∀ l ∈ b, Allowed atom γ t U l (s l) (u l)) ∧
       ∀ K, f K ≠ 0 → ∀ N : NormalFamily s (Sequent.leaves (G :: Γ)) K,
         Set.InjOn N.x {k | N.a k ∈ Q} → ∀ k, N.a k ∈ b → (N.Wired k ↑Q ↔ u (N.a k) = c) := by
   have hG := hf _ (groundInterpretation_mem (hq := hq) (γ := γ) (t := t) (U := U))
-  have hτ' : ∀ l, Additive.ofMul (typeSeries l (s l).flip (u' l)) ∈
-      (groundInterpretation q hq s o atom γ t U).leafTests l := fun l =>
-    mem_leafTests_groundInterpretation.2 ⟨u' l, rfl, hτ l⟩
-  have h0 : ∀ l, ∀ v ∈ (groundInterpretation q hq s o atom γ t U).leafPoints l,
+  have hτ' : ∀ l ∈ Sequent.leaves (G :: Γ), Additive.ofMul (typeSeries l (s l).flip (u' l)) ∈
+      (groundInterpretation q hq s o atom γ t U).leafTests l := fun l hl =>
+    mem_leafTests_groundInterpretation.2 ⟨u' l, rfl, hτ l hl⟩
+  have h0 : ∀ l ∈ Sequent.leaves (G :: Γ),
+      ∀ v ∈ (groundInterpretation q hq s o atom γ t U).leafPoints l,
       UniformPoints.OneSetExecution.execute {l}
         (v + Additive.ofMul (typeSeries l (s l).flip (u' l))) = 0 := by
-    intro l v hv
+    intro l hl v hv
     obtain ⟨u, rfl, hu⟩ := mem_leafPoints_groundInterpretation.1 hv
-    exact congrArg Additive.ofMul (expect_typeSeries_mul_typeSeries_flip hu (hτ l))
+    exact congrArg Additive.ofMul (expect_typeSeries_mul_typeSeries_flip hu (hτ l hl))
   have h := UniformPoints.SlackInterpretation.execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints
-    (fun l _ => hτ' l) (fun l _ => h0 l) hd w hb hG
+    hτ' h0 hd w hb hG
   rw [Set.mem_finsetSum] at h
   obtain ⟨g, hg, hgsum⟩ := h
   have hu : ∀ l, ∃ u, l ∈ b → g l = Additive.ofMul (typeSeries l (s l) u) ∧
@@ -547,23 +560,27 @@ theorem NormalFamily.injOn_leaf {G : Formula Sym} {Γ : List (Formula Sym)}
   exact (N.injOn_of_mem_blocks hd hf hK _ hb).mono fun k (hk : N.a k = l) =>
     show N.a k ∈ b by rw [hk]; exact hlb
 
-/-- **(S2), one leaf** (the paper's (b) and (b')): in a configuration of a uniform point, a
-literal at a leaf of a block `b` that shares its variable with a literal at a leaf `q₀` outside
-`b` is of the atom of `q₀`, with the other sign. The ground interpretation reads the atom of `q₀`
-as `Gr_t({c, y})`, `t` the other sign than that of `q₀`, with `c` the closed term `o`, and tests
-`q₀` by the ground literal and the other leaves by the free ones. -/
-theorem atom_eq_and_sign_eq_of_wired (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
+/-- **The composite at one leaf**: the atom of a leaf `q₀` outside a block `b` read as
+`Gr_t({c, y})`, `t` the other sign than that of `q₀`, with `c` the closed term `o`, `q₀` tested by
+the ground literal and the other leaves by the free ones. By `exists_wired_iff`, there are allowed
+arguments `u` at the leaves of `b`, the same for all configurations, such that in every
+configuration of a uniform point a literal at a leaf of `b` shares its variable with a literal at
+`q₀` exactly when the argument at its leaf is `o`; the literals at `q₀` have distinct variables
+by (S1). -/
+theorem exists_wired_leaf_iff (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈
       slackUniformPoints (CfgSeries.slackInterpretations q s o atom) (G :: Γ))
     (w : Switching (Sequent.par G Γ)) {b : Finset Sym} (hb : b ∈ w.blocks) {q₀ : Sym}
-    (hq₀ : q₀ ∈ Sequent.leaves (G :: Γ) \ b) {K : Configuration Sym} (hK : f K ≠ 0)
-    (N : NormalFamily s (Sequent.leaves (G :: Γ)) K) {k k' : Fin N.n} (hk : N.a k ∈ b)
-    (hk' : N.a k' = q₀) (hxx : N.x k' = N.x k) :
-    atom (N.a k) = atom q₀ ∧ s (N.a k) = (s q₀).flip := by
-  have hτ : ∀ l, Allowed atom (atom q₀) (s q₀).flip {Term.symbol o, .var 0} l (s l).flip
+    (hq₀ : q₀ ∈ Sequent.leaves (G :: Γ) \ b) :
+    ∃ u : Sym → Term Sym,
+      (∀ l ∈ b, Allowed atom (atom q₀) (s q₀).flip {Term.symbol o, .var 0} l (s l) (u l)) ∧
+      ∀ K, f K ≠ 0 → ∀ N : NormalFamily s (Sequent.leaves (G :: Γ)) K, ∀ k, N.a k ∈ b →
+        (N.Wired k {q₀} ↔ u (N.a k) = .symbol o) := by
+  have hτ : ∀ l ∈ Sequent.leaves (G :: Γ), Allowed atom (atom q₀) (s q₀).flip
+      {Term.symbol o, .var 0} l (s l).flip
       (if l ∈ ({q₀} : Finset Sym) then .symbol o else .var 0) := by
-    intro l
+    intro l _
     refine ⟨fun _ => ?_, fun h => ?_⟩
     · split_ifs
       · exact Set.mem_insert _ _
@@ -576,13 +593,29 @@ theorem atom_eq_and_sign_eq_of_wired (hq : q 1) {G : Formula Sym} {Γ : List (Fo
     (U := {Term.symbol o, .var 0}) hq hd hf (c := .symbol o) rfl (fun v hv => hv) w hb
     (Q := {q₀}) (Finset.singleton_subset_iff.2 hq₀)
     (u' := fun l => if l ∈ ({q₀} : Finset Sym) then .symbol o else .var 0) hτ fun _ _ => rfl
+  refine ⟨u, hA, fun K hK N k hk => ?_⟩
   have hx : Set.InjOn N.x {j | N.a j ∈ ({q₀} : Finset Sym)} :=
     (N.injOn_leaf hd (mem_seqPoints_freeInterpretation (hq := hq) hf) hK
       (Finset.mem_sdiff.1 hq₀).1).mono fun j hj => Finset.mem_singleton.1 hj
-  have hk'q : N.a k' ∈ (↑({q₀} : Finset Sym) : Set Sym) := by
-    rw [hk']
-    exact Finset.mem_coe.2 (Finset.mem_singleton_self q₀)
-  have hc := (hiff K hK N hx k hk).1 ⟨k', hk'q, hxx⟩
+  exact (by rw [Finset.coe_singleton] : N.Wired k ({q₀} : Set Sym) ↔
+    N.Wired k ↑({q₀} : Finset Sym)).trans (hiff K hK N hx k hk)
+
+/-- **(S2), one leaf** (the paper's (b) and (b')): in a configuration of a uniform point, a
+literal at a leaf of a block `b` that shares its variable with a literal at a leaf `q₀` outside
+`b` is of the atom of `q₀`, with the other sign. The ground interpretation reads the atom of `q₀`
+as `Gr_t({c, y})`, `t` the other sign than that of `q₀`, with `c` the closed term `o`, and tests
+`q₀` by the ground literal and the other leaves by the free ones (`exists_wired_leaf_iff`). -/
+theorem atom_eq_and_sign_eq_of_wired (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
+    (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
+    (hf : Additive.ofMul f ∈
+      slackUniformPoints (CfgSeries.slackInterpretations q s o atom) (G :: Γ))
+    (w : Switching (Sequent.par G Γ)) {b : Finset Sym} (hb : b ∈ w.blocks) {q₀ : Sym}
+    (hq₀ : q₀ ∈ Sequent.leaves (G :: Γ) \ b) {K : Configuration Sym} (hK : f K ≠ 0)
+    (N : NormalFamily s (Sequent.leaves (G :: Γ)) K) {k k' : Fin N.n} (hk : N.a k ∈ b)
+    (hk' : N.a k' = q₀) (hxx : N.x k' = N.x k) :
+    atom (N.a k) = atom q₀ ∧ s (N.a k) = (s q₀).flip := by
+  obtain ⟨u, hA, hiff⟩ := exists_wired_leaf_iff hq hd hf w hb hq₀
+  have hc := (hiff K hK N k hk).1 ⟨k', Set.mem_singleton_iff.2 hk', hxx⟩
   by_contra hne
   exact ne_var_of_vars_eq_nil (c := .symbol o) rfl 0 (hc.symm.trans ((hA (N.a k) hk).2 hne))
 
@@ -610,8 +643,9 @@ theorem NormalFamily.eq_of_sign_eq (hq : q 1) {G : Formula Sym} {Γ : List (Form
 /-- **Each variable occurs in exactly two literals** (the end of step (S2)): in a configuration of
 a uniform point, a literal that shares its variable with a literal `k'` of the other sign is that
 literal or `k`. With `NormalFamily.exists_partner`, the variable of each literal occurs in exactly
-one other literal, of the same atom and the other sign; by (S1), the two leaves are in different
-blocks of every switching (`NormalFamily.injOn_of_mem_blocks`). -/
+one other literal, of the same atom and the other sign (`NormalFamily.exists_partner_unique`); by
+(S1), the two leaves are in different blocks of every switching (`NormalFamily.notMem_of_x_eq`).
+-/
 theorem NormalFamily.eq_or_eq_of_x_eq (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈
@@ -645,9 +679,10 @@ theorem NormalFamily.exists_partner (hq : q 1) {G : Formula Sym} {Γ : List (For
   have hmemQ : ∀ l, l ∈ Q ↔ l ∈ Sequent.leaves (G :: Γ) \ b ∧
       (atom l = atom (N.a k) ∧ (s l).flip = s (N.a k)) := fun l => by
     rw [hQ, Finset.mem_filter]
-  have hτ : ∀ l, Allowed atom (atom (N.a k)) (s (N.a k)) {Term.symbol o} l (s l).flip
+  have hτ : ∀ l ∈ Sequent.leaves (G :: Γ), Allowed atom (atom (N.a k)) (s (N.a k))
+      {Term.symbol o} l (s l).flip
       (if atom l = atom (N.a k) ∧ (s l).flip = s (N.a k) then .symbol o else .var 0) :=
-    fun l => ⟨fun h => by rw [ite_eq_left h]; exact Set.mem_singleton _,
+    fun l _ => ⟨fun h => by rw [ite_eq_left h]; exact Set.mem_singleton _,
       fun h => by rw [ite_eq_right h]⟩
   have hu' : ∀ l ∈ Sequent.leaves (G :: Γ) \ b,
       (if atom l = atom (N.a k) ∧ (s l).flip = s (N.a k) then Term.symbol o else .var 0) =
@@ -671,10 +706,122 @@ theorem NormalFamily.exists_partner (hq : q 1) {G : Formula Sym} {Γ : List (For
   refine ⟨k', (Finset.mem_sdiff.1 hk'X).2, hk'a, ?_, hxk⟩
   rw [← hk's, Sign.flip_flip]
 
-/-- **(S2), one leaf, all or none** (with (S1), the paper's step (S3)): for a block `b` of a
-switching and a leaf `q₀` outside it, there is a set `W` of leaves such that in every
+/-- **Each variable occurs in exactly two literals** (step (S2)): in a configuration of a uniform
+point, the variable of a literal occurs in exactly one other literal, of the same atom and the
+other sign: `NormalFamily.exists_partner` at the block of the leftmost switching that holds the
+leaf of the literal, and `NormalFamily.eq_or_eq_of_x_eq`. -/
+theorem NormalFamily.exists_partner_unique (hq : q 1) {G : Formula Sym}
+    {Γ : List (Formula Sym)} (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
+    (hf : Additive.ofMul f ∈
+      slackUniformPoints (CfgSeries.slackInterpretations q s o atom) (G :: Γ))
+    {K : Configuration Sym} (hK : f K ≠ 0) (N : NormalFamily s (Sequent.leaves (G :: Γ)) K)
+    (k : Fin N.n) :
+    ∃ k', k' ≠ k ∧ atom (N.a k') = atom (N.a k) ∧ s (N.a k') = (s (N.a k)).flip ∧
+      N.x k' = N.x k ∧ ∀ j, N.x j = N.x k → j = k ∨ j = k' := by
+  have hl : N.a k ∈ (Sequent.par G Γ).leaves := by
+    rw [Sequent.leaves_par]
+    exact N.mem k
+  obtain ⟨b, hb, hkb⟩ := exists_mem_blocks_leftmost hl
+  obtain ⟨k', hk'b, hk'a, hk's, hk'x⟩ := N.exists_partner hq hd hf _ hb hK hkb
+  exact ⟨k', fun h => hk'b (h ▸ hkb), hk'a, hk's, hk'x,
+    fun j hj => N.eq_or_eq_of_x_eq hq hd hf hK hk's hk'x hj⟩
+
+/-! ## The end of step (S2): a product of wires -/
+
+/-- **Partners in different blocks** (the end of step (S2), by (S1)): two literals of a
+configuration of nonzero weight of a point in the interpretation by free types that share their
+variable lie at leaves in different blocks of every switching. -/
+theorem NormalFamily.notMem_of_x_eq {G : Formula Sym} {Γ : List (Formula Sym)}
+    (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
+    (hf : Additive.ofMul f ∈ (freeInterpretation q hq s o atom).seqPoints (G :: Γ))
+    {K : Configuration Sym} (hK : f K ≠ 0) (N : NormalFamily s (Sequent.leaves (G :: Γ)) K)
+    {k k' : Fin N.n} (hne : k' ≠ k) (hxx : N.x k' = N.x k) (w : Switching (Sequent.par G Γ))
+    {c : Finset Sym} (hc : c ∈ w.blocks) (hk : N.a k ∈ c) : N.a k' ∉ c := fun hk' =>
+  hne (N.injOn_of_mem_blocks hd hf hK w hc hk' hk hxx)
+
+/-- **A product of wires** (the end of step (S2): "So each variable occurs in exactly two
+literals, at dual leaves of one atom in different blocks of every switching: `K` is a product of
+wires"): every configuration of nonzero weight of a uniform point is the product of the wires
+`[a⁺(y), b⁻(y)]` (`CfgWires.wireConfiguration`) of a multiset of pairs `(a, b)` of leaves of one
+atom, `a` positive and `b` negative, in different blocks of every switching. -/
+theorem exists_eq_prod_wires (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
+    (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
+    (hf : Additive.ofMul f ∈
+      slackUniformPoints (CfgSeries.slackInterpretations q s o atom) (G :: Γ))
+    {K : Configuration Sym} (hK : f K ≠ 0) :
+    ∃ M : Multiset (Sym × Sym), (∀ p ∈ M, p.1 ∈ Sequent.leaves (G :: Γ) ∧
+      p.2 ∈ Sequent.leaves (G :: Γ) ∧ atom p.1 = atom p.2 ∧ s p.1 = .pos ∧ s p.2 = .neg ∧
+      ∀ w : Switching (Sequent.par G Γ), ∀ c ∈ w.blocks, p.1 ∈ c → p.2 ∉ c) ∧
+      K = (M.map fun p => CfgWires.wireConfiguration .neg p.1 p.2).prod := by
+  classical
+  have hfree := mem_seqPoints_freeInterpretation (hq := hq) hf
+  obtain ⟨N⟩ := exists_normalFamily hd hfree hK
+  choose P hPk hPa hPs hPx hPu using N.exists_partner_unique hq hd hf hK
+  have hPP : ∀ k, P (P k) = k := fun k =>
+    (hPu k (P (P k)) ((hPx (P k)).trans (hPx k))).resolve_right (hPk (P k))
+  set A := Finset.univ.filter fun k => s (N.a k) = .pos with hA
+  have hmemA : ∀ k, k ∈ A ↔ s (N.a k) = .pos := fun k => by
+    simp only [hA, Finset.mem_filter, Finset.mem_univ, true_and]
+  have hPA : ∀ k ∈ A, P k ∉ A := fun k hk hPk' => by
+    rw [hmemA, hPs, (hmemA k).1 hk] at hPk'
+    exact absurd hPk' (by decide)
+  have hPinj : Set.InjOn P ↑A := fun k _ k' _ h => by
+    rw [← hPP k, h, hPP k']
+  have hcover : ∀ j, j ∉ A → ∃ k ∈ A, P k = j := fun j hj => by
+    refine ⟨P j, ?_, hPP j⟩
+    rw [hmemA, hPs]
+    rw [hmemA] at hj
+    cases hsj : s (N.a j) with
+    | pos => exact absurd hsj hj
+    | neg => rfl
+  have hvars : ∀ k x, Configuration.MVarOf x
+      (↑[Item.literal ⟨s (N.a k), N.a k, .var (N.x k)⟩,
+        Item.literal ⟨s (N.a (P k)), N.a (P k), .var (N.x (P k))⟩] : Multiset (Item Sym)) →
+      x = N.x k := by
+    intro k x hx
+    obtain ⟨e, he, hxe⟩ := hx
+    simp only [Multiset.mem_coe, List.mem_cons, List.not_mem_nil, or_false] at he
+    rcases he with rfl | rfl
+    · simpa [TranscendentalSyntax.Item.vars, Term.vars] using hxe
+    · simpa [TranscendentalSyntax.Item.vars, Term.vars, hPx k] using hxe
+  have hapart : ∀ k ∈ A, ∀ k' ∈ A, k ≠ k' → ∀ x,
+      Configuration.MVarOf x (↑[Item.literal ⟨s (N.a k), N.a k, .var (N.x k)⟩,
+        Item.literal ⟨s (N.a (P k)), N.a (P k), .var (N.x (P k))⟩] : Multiset (Item Sym)) →
+      ¬Configuration.MVarOf x (↑[Item.literal ⟨s (N.a k'), N.a k', .var (N.x k')⟩,
+        Item.literal ⟨s (N.a (P k')), N.a (P k'), .var (N.x (P k'))⟩] : Multiset (Item Sym)) :=
+    fun k hk k' hk' hkk' x hx hx' => hkk' (N.eq_of_sign_eq hq hd hf hK
+      (((hmemA k).1 hk).trans ((hmemA k').1 hk').symm)
+      ((hvars k x hx).symm.trans (hvars k' x hx')))
+  have hK' := Configuration.ofFamily_eq_prod_pairs
+    (fun k => Item.literal ⟨s (N.a k), N.a k, .var (N.x k)⟩) A P hPA hPinj hcover hapart
+  rw [N.ofFamily_eq] at hK'
+  have hwire : ∀ k ∈ A, Configuration.mk [Item.literal ⟨s (N.a k), N.a k, .var (N.x k)⟩,
+      Item.literal ⟨s (N.a (P k)), N.a (P k), .var (N.x (P k))⟩] =
+        CfgWires.wireConfiguration .neg (N.a k) (N.a (P k)) := fun k hk => by
+    have hsk := (hmemA k).1 hk
+    have hsPk : s (N.a (P k)) = .neg := by
+      rw [hPs, hsk]
+      rfl
+    rw [hsk, hsPk, hPx k]
+    exact CfgWires.mk_wire_var .neg _ _ _
+  refine ⟨A.val.map fun k => (N.a k, N.a (P k)), fun p hp => ?_, ?_⟩
+  · obtain ⟨k, hk, rfl⟩ := Multiset.mem_map.1 hp
+    have hsk := (hmemA k).1 hk
+    have hsPk : s (N.a (P k)) = .neg := by
+      rw [hPs, hsk]
+      rfl
+    exact ⟨N.mem k, N.mem (P k), (hPa k).symm, hsk, hsPk, fun w c hc hkc =>
+      N.notMem_of_x_eq hd hfree hK (hPk k) (hPx k) w hc hkc⟩
+  · rw [Multiset.map_map, Finset.prod_map_val]
+    exact hK'.trans (Finset.prod_congr rfl hwire)
+
+/-! ## Toward step (S3) -/
+
+/-- **All or none at one leaf** (toward the paper's step (S3): with `NormalFamily.exists_partner`
+and `NormalFamily.eq_or_eq_of_x_eq`, all literals at a leaf of `b` go to one leaf): for a block
+`b` of a switching and a leaf `q₀` outside it, there is a set `W` of leaves such that in every
 configuration of a uniform point, a literal at a leaf of `b` shares its variable with a literal
-at `q₀` exactly when its leaf is in `W`. -/
+at `q₀` exactly when its leaf is in `W` (`exists_wired_leaf_iff`). -/
 theorem exists_wiredLeaves (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈
@@ -683,27 +830,8 @@ theorem exists_wiredLeaves (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)
     (hq₀ : q₀ ∈ Sequent.leaves (G :: Γ) \ b) :
     ∃ W : Set Sym, ∀ K, f K ≠ 0 → ∀ N : NormalFamily s (Sequent.leaves (G :: Γ)) K,
       ∀ k, N.a k ∈ b → (N.Wired k {q₀} ↔ N.a k ∈ W) := by
-  have hτ : ∀ l, Allowed atom (atom q₀) (s q₀).flip {Term.symbol o, .var 0} l (s l).flip
-      (if l ∈ ({q₀} : Finset Sym) then .symbol o else .var 0) := by
-    intro l
-    refine ⟨fun _ => ?_, fun h => ?_⟩
-    · split_ifs
-      · exact Set.mem_insert _ _
-      · exact Set.mem_insert_of_mem _ (Set.mem_singleton _)
-    · rw [ite_eq_right]
-      intro hl
-      rw [Finset.mem_singleton.1 hl] at h
-      exact h ⟨rfl, rfl⟩
-  obtain ⟨u, -, hiff⟩ := exists_wired_iff (γ := atom q₀) (t := (s q₀).flip)
-    (U := {Term.symbol o, .var 0}) hq hd hf (c := .symbol o) rfl (fun v hv => hv) w hb
-    (Q := {q₀}) (Finset.singleton_subset_iff.2 hq₀)
-    (u' := fun l => if l ∈ ({q₀} : Finset Sym) then .symbol o else .var 0) hτ fun _ _ => rfl
-  refine ⟨{l | u l = .symbol o}, fun K hK N k hk => ?_⟩
-  have hx : Set.InjOn N.x {j | N.a j ∈ ({q₀} : Finset Sym)} :=
-    (N.injOn_leaf hd (mem_seqPoints_freeInterpretation (hq := hq) hf) hK
-      (Finset.mem_sdiff.1 hq₀).1).mono fun j hj => Finset.mem_singleton.1 hj
-  exact (by rw [Finset.coe_singleton] : N.Wired k ({q₀} : Set Sym) ↔
-    N.Wired k ↑({q₀} : Finset Sym)).trans (hiff K hK N hx k hk)
+  obtain ⟨u, -, hiff⟩ := exists_wired_leaf_iff hq hd hf w hb hq₀
+  exact ⟨{l | u l = .symbol o}, hiff⟩
 
 end CfgMixNets
 

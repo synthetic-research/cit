@@ -14,9 +14,12 @@ the exponential of the lone literal `[a^{-s}(y)]` deletes its literals `a^s(t)`,
 infinite ones included.
 
 * **Lone literals** (`CfgLiterals.literalOf`, `CfgLiterals.literalConfiguration`,
-  `CfgLiterals.literalOf_var`, `CfgLiterals.ofFamily_lones`): the configuration `[a^t(u)]` of one
-  literal with the argument `u`, the lone literal `[a^t(y)]` for `u = y`, and the `n`-th power of
-  `[a^t(y)]`, `n` lone literals with distinct variables.
+  `CfgLiterals.literalOf_var`): the configuration `[a^t(u)]` of one literal with the argument `u`,
+  and the lone literal `[a^t(y)]` for `u = y`.
+* **Copies of a single literal** (`CfgLiterals.copies`, `CfgLiterals.ofFamily_copies`,
+  `CfgLiterals.ofFamily_lones`): `n` copies of `[a^t(u)]`, for an argument `u` that is `y` or
+  closed, with distinct variables, are its `n`-th power; so `n` lone literals with distinct
+  variables are the `n`-th power of `[a^t(y)]`.
 * **Deleting literals** (`Configuration.deleteOn`): the configuration of the items that are no
   literal on `A`, a filter of items (`Configuration.filterItems`). It keeps products, `[ ]`,
   finite products and powers (`Configuration.deleteOn_mul`, `Configuration.deleteOn_one`,
@@ -43,16 +46,16 @@ infinite ones included.
   the lone literals at the symbols of `B` for instance, and a product of series has at least the
   product of the weights of the factors at the product of configurations.
 
-Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.vars`, `Sign`,
-`Sign.flip`. Package declarations used: `Configuration.filterItems`,
+Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.vars`, `Term.subst`,
+`Term.mem_vars_subst`, `Sign`, `Sign.flip`. Package declarations used: `Configuration.filterItems`,
 `Configuration.filterItems_mul`, `Configuration.filterItems_ofMultiset`,
 `Configuration.filterItems_filterItems`, `Configuration.filterItems_congr`,
 `Configuration.filterItems_of_forall` (from `Lists/ConfigurationAlgebra/ItemMaps.lean`);
 `IsLiteralOn`, `isLiteralOn_rename`, `isLiteralOn_union`, `isLiteralOn_iff_head`, `Item.head`,
-`Item.subst_eq_self`, `Configuration.mk`, `Configuration.ind`, `Configuration.ofMultiset_coe`,
-`Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`,
-`Configuration.FVarOf`, `Configuration.mk_map_rename`, `Configuration.heads`,
-`Configuration.heads_mul`, `Configuration.heads_one`, `Configuration.Free`,
+`Item.subst_eq_self`, `Term.subst_eq_self`, `Configuration.mk`, `Configuration.ind`,
+`Configuration.ofMultiset_coe`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
+`Configuration.ofFamily_sum_elim`, `Configuration.FVarOf`, `Configuration.mk_map_rename`,
+`Configuration.heads`, `Configuration.heads_mul`, `Configuration.heads_one`, `Configuration.Free`,
 `Configuration.free_iff_heads`, `Configuration.free_mul`, `Configuration.free_one` (from
 `Lists/ConfigurationAlgebra/` and `Lists/AtOne/Series.lean`); `Configuration.ofFamily_sum_elim_eq`,
 `exists_bound`, `CfgWires.family`, `CfgWires.expectCount_family_of_forall`,
@@ -94,6 +97,7 @@ def literalConfiguration (t : Sign) (a : S) : Configuration S :=
 theorem literalOf_var (t : Sign) (a : S) : literalOf t a (.var 0) = literalConfiguration t a :=
   rfl
 
+/-- The one head of `[a^t(u)]` is `(t, a)`. -/
 theorem mem_heads_literalOf {t : Sign} {a : S} {u : Term S} {p : Sign × S} :
     p ∈ (literalOf t a u).heads ↔ p = (t, a) := by
   simp [literalOf, listHeads, Item.head, eq_comm]
@@ -113,40 +117,65 @@ theorem mk_literal_var (t : Sign) (a : S) (V : ℕ) :
   rw [literalConfiguration, ← Configuration.mk_map_rename (Equiv.swap 0 V)
     [.literal ⟨t, a, .var 0⟩], List.map_cons, List.map_nil, h]
 
-/-- `n` lone literals `a^t(y)` with the variables `V, …, V + n - 1`. -/
-def lones (t : Sign) (a : S) (V n : ℕ) : Fin n → Item S :=
-  fun j => .literal ⟨t, a, .var (V + j)⟩
+/-! ## Copies of a single literal -/
 
-/-- One lone literal is `[a^t(y)]`. -/
-theorem ofFamily_lones_one (t : Sign) (a : S) (V : ℕ) :
-    Configuration.ofFamily (lones t a V 1) = literalConfiguration t a := by
-  rw [Configuration.ofFamily, Fin.univ_val_map, List.ofFn_succ, List.ofFn_zero,
-    Configuration.ofMultiset_coe, ← mk_literal_var t a V]
-  rfl
+/-- The variables of a term with every variable turned into `m` are `m`. -/
+theorem eq_of_mem_vars_subst_const {u : Term S} {m x : ℕ}
+    (hx : x ∈ (u.subst fun _ => .var m).vars) : x = m := by
+  obtain ⟨_, _, h⟩ := TranscendentalSyntax.Term.mem_vars_subst.1 hx
+  simpa [Term.vars] using h
 
-/-- **Powers of a lone literal**: `n` lone literals with distinct variables are the `n`-th power
-of `[a^t(y)]`. -/
-theorem ofFamily_lones (t : Sign) (a : S) (V : ℕ) :
-    ∀ n, Configuration.ofFamily (lones t a V n) = literalConfiguration t a ^ n
+/-- `n` copies of the literal `a^t(u)`, the variables of the copy `j` turned into `V + j`. -/
+def copies (t : Sign) (a : S) (u : Term S) (V n : ℕ) : Fin n → Item S :=
+  fun j => .literal ⟨t, a, u.subst fun _ => .var (V + j)⟩
+
+/-- A copy of a single literal whose argument is `y` or closed is the literal. -/
+theorem mk_copy {u : Term S} (hu : u = .var 0 ∨ u.vars = []) (t : Sign) (a : S) (V : ℕ) :
+    Configuration.mk [.literal ⟨t, a, u.subst fun _ => .var V⟩] = literalOf t a u := by
+  rcases hu with rfl | hu
+  · exact mk_literal_var t a V
+  · rw [Contraction.Term.subst_eq_self fun x hx => by simp [hu] at hx]
+    rfl
+
+/-- **Powers of a single literal**: `n` copies of a single literal whose argument is `y` or
+closed are its `n`-th power. -/
+theorem ofFamily_copies {u : Term S} (hu : u = .var 0 ∨ u.vars = []) (t : Sign) (a : S)
+    (V : ℕ) : ∀ n, Configuration.ofFamily (copies t a u V n) = literalOf t a u ^ n
   | 0 => by
     rw [pow_zero, Configuration.ofFamily, Finset.univ_eq_empty, Finset.empty_val,
       Multiset.map_zero, ← Multiset.coe_nil, Configuration.ofMultiset_coe]
     rfl
   | n + 1 => by
-    have hap : ∀ x, Configuration.FVarOf x (lones t a V n) →
-        ¬Configuration.FVarOf x (lones t a (V + n) 1) := by
+    have hap : ∀ x, Configuration.FVarOf x (copies t a u V n) →
+        ¬Configuration.FVarOf x (copies t a u (V + n) 1) := by
       rintro x ⟨j, hj⟩ ⟨j', hj'⟩
+      have h₁ := eq_of_mem_vars_subst_const (u := u) (m := V + j) hj
+      have h₂ := eq_of_mem_vars_subst_const (u := u) (m := V + n + j') hj'
       have hlt : (j : ℕ) < n := j.isLt
-      simp [lones, TranscendentalSyntax.Item.vars, Term.vars] at hj hj'
       omega
-    have he : lones t a V (n + 1) = Sum.elim (lones t a V n) (lones t a (V + n) 1) ∘
+    have he : copies t a u V (n + 1) = Sum.elim (copies t a u V n) (copies t a u (V + n) 1) ∘
         finSumFinEquiv.symm := by
       funext j
       induction j using Fin.lastCases with
-      | last => simp [lones]
-      | cast j => simp [lones]
+      | last => simp [copies]
+      | cast j => simp [copies]
     rw [he, Configuration.ofFamily_comp_equiv, Configuration.ofFamily_sum_elim hap,
-      ofFamily_lones t a V n, ofFamily_lones_one, pow_succ]
+      ofFamily_copies hu t a V n, pow_succ]
+    congr 1
+    rw [Configuration.ofFamily, Fin.univ_val_map, List.ofFn_succ, List.ofFn_zero,
+      Configuration.ofMultiset_coe, ← mk_copy hu t a (V + n)]
+    rfl
+
+/-- `n` lone literals `a^t(y)` with the variables `V, …, V + n - 1`. -/
+def lones (t : Sign) (a : S) (V n : ℕ) : Fin n → Item S :=
+  fun j => .literal ⟨t, a, .var (V + j)⟩
+
+/-- **Powers of a lone literal**: `n` lone literals with distinct variables are the `n`-th power
+of `[a^t(y)]`, as copies of `[a^t(y)]`. -/
+theorem ofFamily_lones (t : Sign) (a : S) (V : ℕ) :
+    ∀ n, Configuration.ofFamily (lones t a V n) = literalConfiguration t a ^ n := fun n => by
+  rw [show lones t a V n = copies t a (.var 0) V n from rfl, ofFamily_copies (Or.inl rfl),
+    literalOf_var]
 
 end CfgLiterals
 

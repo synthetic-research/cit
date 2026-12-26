@@ -27,7 +27,7 @@ block have bare and pairwise distinct variables, and each leaf has literals in s
   `CfgSeries.expect_exp_literalOf_mul_exp_literal`); `Cfg/Logic/GroundLiteralTypes.lean` reads
   atoms by them.
 * **The interpretation by free types** (`freeInterpretation`, `freeInterpretation_mem`,
-  `mem_seqPoints_freeInterpretation`, `leafPoints_freeInterpretation`,
+  `mem_seqPoints_freeInterpretation`, `leafPoints_freeInterpretation`, `mem_leaf_freeType`,
   `leafTests_freeInterpretation`): every atom read as `P_f`. It is one of the interpretations of
   Definition 8.17 (`CfgSeries.slackInterpretations`), so every uniform point is a point in it. The
   point of a leaf `l` is the free series at `l` of its sign, and its test the dual, as renaming
@@ -251,6 +251,12 @@ theorem leafTests_freeInterpretation (l : Sym) :
       {Additive.ofMul (freeSeries l (s l).flip)} := by
   show (freeType q hq o).leaf l (s l).flip = _
   rw [CfgSeries.AtomType.leaf, side_freeType, Set.image_singleton, relabel_swap_freeSeries]
+
+/-- The series of the free type at the leaf `l` with the sign `t'`: the free series at `l`. -/
+theorem mem_leaf_freeType {l : Sym} {t' : Sign} {v : Additive (CfgSeries Sym)} :
+    v ∈ (freeType q hq o).leaf l t' ↔ v = Additive.ofMul (freeSeries l t') := by
+  rw [CfgSeries.AtomType.leaf, side_freeType, Set.image_singleton, relabel_swap_freeSeries,
+    Set.mem_singleton_iff]
 
 /-! ## Step (S1) -/
 
