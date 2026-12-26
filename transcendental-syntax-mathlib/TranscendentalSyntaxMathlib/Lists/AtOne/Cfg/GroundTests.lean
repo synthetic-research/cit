@@ -123,8 +123,8 @@ theorem ofFamily_copies {u : Term S} (hu : u = .var 0 ∨ u.vars = []) (t : Sign
 
 /-- **A family of a product of single literals**: the copies of the literals `[l^{sg l}(u l)]`,
 `n l` of them for each `l ∈ B`, with distinct variables, for arguments that are `y` or closed. -/
-theorem exists_family_prod_literalOf (sg : S → Sign) (u : S → Term S)
-    (hu : ∀ l, u l = .var 0 ∨ (u l).vars = []) (n : S → ℕ) (B : Finset S) :
+theorem exists_family_prod_literalOf (sg : S → Sign) (u : S → Term S) (n : S → ℕ)
+    (B : Finset S) (hu : ∀ l ∈ B, u l = .var 0 ∨ (u l).vars = []) :
     ∃ (ι : Type) (_ : Fintype ι) (e : ι → Item S),
       Configuration.ofFamily e = ∏ l ∈ B, literalOf (sg l) l (u l) ^ n l ∧
         (∀ k, ∃ l ∈ B, ∃ y, e k = .literal ⟨sg l, l, (u l).subst fun _ => .var y⟩) ∧
@@ -132,12 +132,13 @@ theorem exists_family_prod_literalOf (sg : S → Sign) (u : S → Term S)
   classical
   induction B using Finset.induction_on with
   | empty =>
+    clear hu
     refine ⟨Empty, inferInstance, Empty.elim, ?_, fun k => k.elim, fun k => k.elim⟩
     rw [Finset.prod_empty, Configuration.ofFamily, Finset.univ_eq_empty, Finset.empty_val,
       Multiset.map_zero, ← Multiset.coe_nil, Configuration.ofMultiset_coe]
     rfl
   | insert a B ha ih =>
-    obtain ⟨ι, _, e, he, h₁, h₂⟩ := ih
+    obtain ⟨ι, _, e, he, h₁, h₂⟩ := ih fun l hl => hu l (Finset.mem_insert_of_mem hl)
     obtain ⟨V, hV⟩ := exists_bound fun k => (e k).vars
     refine ⟨Fin (n a) ⊕ ι, inferInstance, Sum.elim (copies (sg a) a (u a) V (n a)) e, ?_, ?_,
       ?_⟩
@@ -147,7 +148,8 @@ theorem exists_family_prod_literalOf (sg : S → Sign) (u : S → Term S)
         have h := eq_of_mem_vars_subst_const (u := u a) (m := V + j) hj
         have := hV k x hk
         omega
-      rw [Configuration.ofFamily_sum_elim hap, ofFamily_copies (hu a), he, Finset.prod_insert ha]
+      rw [Configuration.ofFamily_sum_elim hap, ofFamily_copies (hu a (Finset.mem_insert_self a B)),
+        he, Finset.prod_insert ha]
     · rintro (j | k)
       · exact ⟨a, Finset.mem_insert_self a B, V + j, rfl⟩
       · obtain ⟨l, hl, y, hy⟩ := h₁ k
@@ -167,13 +169,13 @@ theorem exists_family_prod_literalOf (sg : S → Sign) (u : S → Term S)
 /-- **The items of a product of single literals**: in every family of
 `∏_{l ∈ B} [l^{sg l}(u l)]^{n l}`, for arguments that are `y` or closed, each position carries
 a copy `l^{sg l}(u l[y ↦ y'])` of one of the literals, and no variable is at two positions. -/
-theorem items_of_ofFamily_eq_prod_literalOf {sg : S → Sign} {u : S → Term S}
-    (hu : ∀ l, u l = .var 0 ∨ (u l).vars = []) {n : S → ℕ} {B : Finset S} {ι : Type*}
+theorem items_of_ofFamily_eq_prod_literalOf {sg : S → Sign} {u : S → Term S} {n : S → ℕ}
+    {B : Finset S} (hu : ∀ l ∈ B, u l = .var 0 ∨ (u l).vars = []) {ι : Type*}
     [Fintype ι] {e : ι → Item S}
     (h : Configuration.ofFamily e = ∏ l ∈ B, literalOf (sg l) l (u l) ^ n l) :
     (∀ k, ∃ l ∈ B, ∃ y, e k = .literal ⟨sg l, l, (u l).subst fun _ => .var y⟩) ∧
       ∀ k k' y, y ∈ (e k).vars → y ∈ (e k').vars → k = k' := by
-  obtain ⟨κ, _, e', he', h₁, h₂⟩ := exists_family_prod_literalOf sg u hu n B
+  obtain ⟨κ, _, e', he', h₁, h₂⟩ := exists_family_prod_literalOf sg u n B hu
   obtain ⟨β, σ, hβ⟩ := Configuration.ofFamily_eq_ofFamily_iff.1 (h.trans he'.symm)
   have he : ∀ i, e i = (e' (β i)).rename σ.symm := fun i => by
     rw [hβ i, Contraction.Item.rename_perm_symm]
@@ -425,6 +427,24 @@ theorem expect_ofFamily_mul_prod_exp_ground [DecidableEq S] (sg : S → Sign) {c
     rw [Term.subst_comp]
     congr 2
     exact congrArg (fun θ => Term.subst θ (w k.1.1)) (funext hcomp)
+
+/-! ## Configurations that survive -/
+
+/-- **A configuration survives execution**: if a configuration `K` of nonzero weight in `f`,
+executed on `A` beside `T`, gives the configuration `K'`, then `K'` has nonzero weight in the
+execution of `f` beside `T`, as all weights are nonnegative. -/
+theorem expect_mul_apply_ne_zero {A : Set S} {f T : CfgSeries S} {K K' : Configuration S}
+    (hK : f K ≠ 0) (h : expect A (single K 1 * T) = single K' 1) :
+    expect A (f * T) K' ≠ 0 := by
+  have hf : f * T = ∑' K'', f K'' • (single K'' 1 * T) := by
+    conv_lhs => rw [← tsum_single f]
+    rw [tsum_mul]
+    simp only [smul_mul']
+  rw [hf, expect_tsum]
+  simp only [expect_smul, tsum_apply, smul_apply]
+  refine (lt_of_lt_of_le ?_ (le_tsum (fun K'' => f K'' * expect A (single K'' 1 * T) K') K)).ne'
+  rw [h, single_apply_self, mul_one]
+  exact pos_iff_ne_zero.2 hK
 
 end CfgSeries
 
