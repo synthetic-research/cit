@@ -75,16 +75,21 @@ def height : PureTerm → Nat
   | .var => 0
   | .pair a b => 1 + max a.height b.height
 
+/-- `y[g/y] = g`. -/
 @[simp] theorem subst_var (g : Term Symbol) : PureTerm.var.subst g = g := rfl
 
+/-- `(a, b)[g/y] = (a[g/y], b[g/y])`. -/
 @[simp] theorem subst_pair (a b : PureTerm) (g : Term Symbol) :
     (PureTerm.pair a b).subst g = .pair (a.subst g) (b.subst g) := rfl
 
+/-- `y` is a left unit of the product. -/
 @[simp] theorem var_mul (t : PureTerm) : PureTerm.var.mul t = t := rfl
 
+/-- The product of a pair is the pair of the products. -/
 @[simp] theorem pair_mul (a b t : PureTerm) :
     (PureTerm.pair a b).mul t = .pair (a.mul t) (b.mul t) := rfl
 
+/-- `y` is a right unit of the product. -/
 @[simp] theorem mul_var : ∀ t : PureTerm, t.mul .var = t
   | .var => rfl
   | .pair a b => by rw [pair_mul, mul_var a, mul_var b]
@@ -134,7 +139,7 @@ theorem eq_var_of_height_eq_zero : ∀ {t : PureTerm}, t.height = 0 → t = .var
   | .var, _ => rfl
   | .pair _ _, h => by rw [height] at h; omega
 
-/-- Substitution does not decrease the size, and a pure term other than `y` increases it. -/
+/-- Substitution does not decrease the size: `|g| ≤ |t[g/y]|`. -/
 theorem nodes_le_subst (g : Term Symbol) : ∀ t : PureTerm, nodes g ≤ nodes (t.subst g)
   | .var => Nat.le_refl _
   | .pair a b => by
@@ -143,6 +148,7 @@ theorem nodes_le_subst (g : Term Symbol) : ∀ t : PureTerm, nodes g ≤ nodes (
     have := nodes_le_subst g a
     omega
 
+/-- A pure term other than `y` increases the size: `|g| < |t[g/y]|`. -/
 theorem nodes_lt_subst (g : Term Symbol) : ∀ {t : PureTerm}, t ≠ .var → nodes g < nodes (t.subst g)
   | .var, h => absurd rfl h
   | .pair a b, _ => by
@@ -212,9 +218,11 @@ theorem right_factor_of_height_le {g g' : Term Symbol}
 /-- A pure term as a term over one symbol: `t[*/y]` for the symbol `*`. -/
 def toTerm (t : PureTerm) : Term Unit := t.subst (.symbol ())
 
+/-- The product over one symbol: `(t t')[*/y] = t[t'[*/y]/y]`. -/
 theorem toTerm_mul (t t' : PureTerm) : (t.mul t').toTerm = t.subst t'.toTerm :=
   subst_mul t' _ t
 
+/-- `t[*/y]` has the height of `t`. -/
 theorem height_toTerm (t : PureTerm) : ProtectedFork.height t.toTerm = t.height := by
   rw [toTerm, height_subst]
   rfl
@@ -244,16 +252,20 @@ def prod : List PureTerm → PureTerm
   | [] => .var
   | φ :: w => φ.mul (prod w)
 
+/-- The product of no factor is `y`. -/
 @[simp] theorem prod_nil : prod [] = .var := rfl
 
+/-- The product of `φ :: w` is `φ` times the product of `w`. -/
 @[simp] theorem prod_cons (φ : PureTerm) (w : List PureTerm) : prod (φ :: w) = φ.mul (prod w) :=
   rfl
 
+/-- The product of a concatenation is the product of the two products. -/
 theorem prod_append (w' : List PureTerm) : ∀ w : List PureTerm,
     prod (w ++ w') = (prod w).mul (prod w')
   | [] => rfl
   | φ :: w => by rw [List.cons_append, prod_cons, prod_cons, prod_append w' w, mul_assoc]
 
+/-- The product of `[φ]` is `φ`. -/
 theorem prod_singleton (φ : PureTerm) : prod [φ] = φ := mul_var φ
 
 /-- **Each irreducible factor has a height of at least `1`**, so a product of irreducible terms
@@ -267,6 +279,7 @@ theorem length_le_height_prod : ∀ {w : List PureTerm}, (∀ φ ∈ w, Irreduci
     have h2 := length_le_height_prod fun ψ hψ => h ψ (List.mem_cons_of_mem φ hψ)
     omega
 
+/-- Each factor of a product has at most the height of the product. -/
 theorem height_le_height_prod : ∀ {w : List PureTerm} {φ : PureTerm}, φ ∈ w →
     φ.height ≤ (prod w).height
   | ψ :: w, φ, h => by
@@ -355,9 +368,11 @@ theorem factors_unique : ∀ {w w' : List PureTerm}, (∀ φ ∈ w, Irreducible 
 unique (`factors_unique`). -/
 noncomputable def word (t : PureTerm) : List PureTerm := (exists_factors t).choose
 
+/-- The factors in the word of a pure term are irreducible. -/
 theorem irreducible_of_mem_word {t φ : PureTerm} (h : φ ∈ word t) : Irreducible φ :=
   (exists_factors t).choose_spec.1 φ h
 
+/-- The product of the word of `t` is `t`. -/
 @[simp] theorem prod_word (t : PureTerm) : prod (word t) = t := (exists_factors t).choose_spec.2
 
 /-- Any list of irreducible factors of `t` is its word. -/
@@ -439,6 +454,7 @@ noncomputable def tailOf (g : Term Symbol) : PureTerm × Term Symbol :=
   if hg : ∀ x, Term.Absent x g then ((exists_tail hg).choose, (exists_tail hg).choose_spec.choose)
   else (.var, g)
 
+/-- For a ground `g`, `(tailOf g).2` is a tail, and `g` is `(tailOf g).1` applied to it. -/
 theorem tailOf_spec {g : Term Symbol} (hg : ∀ x, Term.Absent x g) :
     IsTail (tailOf g).2 ∧ g = (tailOf g).1.subst (tailOf g).2 := by
   unfold tailOf

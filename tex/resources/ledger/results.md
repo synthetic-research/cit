@@ -7329,7 +7329,7 @@ address $\pi$ and in $u'$ at an address $\pi\pi'$ with $\pi' \ne
 - Label `frag:lem-right-factors`; [sections/app-proofs-fragments.tex:1726–1734](../sections/app-proofs-fragments.tex#L1726); Section A.6 (Proofs for Section~\ref{sec:fragments}).
 - Proofs: [sections/app-proofs-fragments.tex:1743–1770](../sections/app-proofs-fragments.tex#L1743).
 - Status: partly Lean: for pure t and t' and any terms g and g', so the first case and the second case for pure t and t', with phi pure, and the injectivity on pure terms phi, Contraction.Matchings.PureTerm.right_factor_of_nodes_le and Contraction.Matchings.PureTerm.subst_injective at main 549e90a5; by hand: the second case for one-variable terms t and t' that are not pure, and the injectivity on them, proof in the paper
-- Lean: [`Contraction.Matchings.PureTerm.right_factor_of_nodes_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PureTerms.lean#L189), [`Contraction.Matchings.PureTerm.subst_injective`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PureTerms.lean#L158).
+- Lean: [`Contraction.Matchings.PureTerm.right_factor_of_nodes_le`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PureTerms.lean#L195), [`Contraction.Matchings.PureTerm.subst_injective`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PureTerms.lean#L164).
 - Cited by: [Theorem 7.12](#res-082).
 - Fingerprint `9ec1712be0e7f3b4`, proofs `72b23832df34344a`.
 

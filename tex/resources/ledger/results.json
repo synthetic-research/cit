@@ -10085,12 +10085,12 @@
     {
      "name": "Contraction.Matchings.PureTerm.right_factor_of_nodes_le",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PureTerms.lean",
-     "line": 189
+     "line": 195
     },
     {
      "name": "Contraction.Matchings.PureTerm.subst_injective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/PureTerms.lean",
-     "line": 158
+     "line": 164
     }
    ],
    "proofs": [
