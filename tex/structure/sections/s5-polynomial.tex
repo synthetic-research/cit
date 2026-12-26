@@ -337,7 +337,23 @@ and on morphisms by
 is an isomorphism of groupoids over $J'$, with the identity natural
 isomorphism. It commutes with the extensions of every map over $I$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.GroupoidPolynomial.subst,
+% Contraction.GroupoidPolynomial.substExt,
+% Contraction.GroupoidPolynomial.substExtInv,
+% Contraction.GroupoidPolynomial.substExt_comp_substExtInv,
+% Contraction.GroupoidPolynomial.substExtInv_comp_substExt,
+% Contraction.GroupoidPolynomial.substExt_comp_proj and
+% Contraction.GroupoidPolynomial.mapFunctor_comp_substExt; with weights
+% Contraction.GroupoidPolynomial.substMapOver,
+% Contraction.GroupoidPolynomial.substMapOver_keeps and
+% Contraction.GroupoidPolynomial.map_comp_substMapOver, at main 39a413b2.
+% There polynomials and maps over I are read as in Lemma 5.5; the shapes
+% (b', b, ψ) of F' ∘ F are the objects of Ext_{F'}(Sh), with Sh over J by
+% polout; the isomorphism of groupoids is a functor whose composites with
+% its inverse are the identity functors; and lying over J' with the identity
+% natural isomorphism, and commuting with the extensions of maps, are
+% equalities of functors, every natural isomorphism over J' involved being
+% the identity, and with weights equalities of maps over J'
 
 Both sides consist of the same data: a shape of $F'$ with, at each of its
 leaves, a shape of $F$ and an isomorphism from the input of the leaf to the
@@ -390,6 +406,19 @@ induce
 polynomial functors in one variable, without proof, that cartesian
 transformations correspond to such diagrams \cite[\S2.6]{Kock2012}. We
 need only that the induced maps are maps, natural in $X$.
+% status: partly Lean: the middle square is a pullback,
+% Contraction.GroupoidPolynomial.Pullback,
+% Contraction.GroupoidPolynomial.toPullback,
+% Contraction.GroupoidPolynomial.CartesianMorphism.bijective_toPullback_obj
+% and Contraction.GroupoidPolynomial.CartesianMorphism.fullyFaithfulToPullback,
+% at main 39a413b2; cited: that these are the cartesian morphisms of Gambino
+% and Kock, with the strong natural transformations they induce, and the
+% statement of Kock. There the pullback of α and polsh is the category of
+% the pairs (b', u) with α b' = polsh(u) and the pairs (β', μ) with
+% αβ' = polsh(μ), an equality of morphisms between equal objects; and that
+% the square is a pullback is read as: the functor u' ↦ (polsh'(u'), α̂(u'))
+% to it is bijective on objects and fully faithful, an isomorphism of
+% categories
 
 \begin{lemma}\label{lem:cartesian}
 Let $(\alpha, \hat\alpha, a^{\mathrm{out}}) \colon F' \to F$ be a
@@ -400,7 +429,25 @@ is a map over $J$ for every groupoid $X$ over $I$, and
 \end{leftdisplay}
 as maps over $J$, for every map $(G, a) \colon X \to Y$ over $I$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.GroupoidPolynomial.CartesianMorphism,
+% Contraction.GroupoidPolynomial.CartesianMorphism.ofFunctor,
+% Contraction.GroupoidPolynomial.CartesianMorphism.induced,
+% Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso,
+% Contraction.GroupoidPolynomial.CartesianMorphism.mapFunctor_comp_induced and
+% Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso_app_mapFunctor;
+% with weights Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap,
+% Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap_keeps and
+% Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap,
+% at main 39a413b2.
+% There polynomials and maps over I are read as in Lemma 5.5; α̂ is given by
+% its maps of fibres Lf'_b → Lf_{α b}, natural in b and each a bijection,
+% so that polsh ∘ α̂ = α ∘ polsh' holds by definition, and every functor α̂
+% with that equation is the functor of its maps of fibres
+% (Contraction.GroupoidPolynomial.leafMap_fibreMap); polin ∘ α̂ = polin' is an
+% equality of functors, as stated; the frame of α_X(b', x) at u is ω_{α̂⁻¹ u}
+% after the identity polin(u) = polin'(α̂⁻¹ u) that this equality gives; and
+% the equation is an equality of functors whose natural isomorphisms over J
+% are both a^out at each object, and with weights an equality of maps over J
 
 The key is that $\hat\alpha$ carries lifts to lifts: for a morphism
 $\beta'$ of $\Sh'$ and a leaf $u'$ of its source,

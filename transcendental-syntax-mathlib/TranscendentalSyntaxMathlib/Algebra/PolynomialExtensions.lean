@@ -45,11 +45,12 @@ groupoid `X` over `I`, given by its functor `p : X ⥤ I`.
   (`Extension.isEquivalence_map`).
 
 A morphism `(β, ξ)` indexes `ξ` by the graph of `β_*`: `ξ s t h : x_s ⟶ x'_t` for each proof
-`h : β_* s = t`, a family that the value at `t = β_* s` determines (`Extension.Hom.ext`). So
-composition needs no transport along `(β'β)_* = β'_* β_*`, which holds only up to equality. A map
-`(G, a)` over `I` is given by a natural transformation `a : p ⟶ G ⋙ p'`, which is a natural
-isomorphism since `I` is a groupoid. Identities and composites are preserved as equalities of
-functors, and, with weights, as equalities of maps over `J` (`MapOver.ext`).
+`h : β_* s = t`, a family that the value at `t = β_* s` determines (`Extension.Hom.ext`,
+`Extension.Hom.ext'`). So composition needs no transport along `(β'β)_* = β'_* β_*`, which holds
+only up to equality. A map `(G, a)` over `I` is given by a natural transformation
+`a : p ⟶ G ⋙ p'`, which is a natural isomorphism since `I` is a groupoid. Identities and
+composites are preserved as equalities of functors, and, with weights, as equalities of maps over
+`J` (`MapOver.ext`).
 
 The package declarations used are `GroupoidPolynomial` with `leaf`, `liftTo`, `eq_of_map_id`,
 `liftTo_id`, `input_map_liftTo_id_comp`, `leavesEquiv` and `restrict`
@@ -107,6 +108,13 @@ theorem ext {f g : Hom e e'} (h : f.shape = g.shape)
     subst ht
     exact h' s
   rfl
+
+/-- Two morphisms of an extension are equal when their morphisms of shapes are and their
+morphisms at the leaves agree, at every pair `(s, t)` with `t = β_* s`. -/
+theorem ext' {f g : Hom e e'} (h : f.shape = g.shape)
+    (h' : ∀ s t (hg : F.leaves.map g.shape s = t), f.obj s t (h ▸ hg) = g.obj s t hg) :
+    f = g :=
+  ext h fun s => h' s _ _
 
 theorem congr_obj {f g : Hom e e'} (h : f = g) (s t) (hf : F.leaves.map f.shape s = t)
     (hg : F.leaves.map g.shape s = t) : f.obj s t hf = g.obj s t hg := by
