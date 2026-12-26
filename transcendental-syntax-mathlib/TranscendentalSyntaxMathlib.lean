@@ -142,6 +142,7 @@ import TranscendentalSyntaxMathlib.Graphs.Walks
 import TranscendentalSyntaxMathlib.ProofNets.Cycles
 import TranscendentalSyntaxMathlib.ProofNets.FormulaSteps
 import TranscendentalSyntaxMathlib.ProofNets.LeafTensors
+import TranscendentalSyntaxMathlib.ProofNets.LinkingCounts
 import TranscendentalSyntaxMathlib.ProofNets.Linkings
 import TranscendentalSyntaxMathlib.ProofNets.MixCounts
 import TranscendentalSyntaxMathlib.ProofNets.MixNets
@@ -160,6 +161,7 @@ import TranscendentalSyntaxMathlib.UniformPoints.Sequents
 import TranscendentalSyntaxMathlib.UniformPoints.Shifts
 import TranscendentalSyntaxMathlib.UniformPoints.Slack
 import TranscendentalSyntaxMathlib.UniformPoints.SlackBlockTests
+import TranscendentalSyntaxMathlib.UniformPoints.SlackRescaling
 import TranscendentalSyntaxMathlib.UniformPoints.SlackSoundness
 import TranscendentalSyntaxMathlib.UniformPoints.Soundness
 import TranscendentalSyntaxMathlib.UniformPoints.StarBlockTests
@@ -260,6 +262,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensorProbes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensors
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LinkingSeries
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ProductModel
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.Rescaling
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackInterpretations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.StarAutonomy
