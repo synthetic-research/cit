@@ -1159,6 +1159,94 @@ Write $\Expand_{\sel, \sel'}$ for the expansion of
 Theorem~\ref{thm:marked-stage} and $\iota$ for the equivalence
 $X \to \Int_{(0, \emptyset)}(X)$ of Lemma~\ref{staging:lem:lone}.
 
+\emph{Pseudo-actions.} Groupoids over $\Rk$, maps over $\Rk$ and
+isomorphisms of maps form a $2$-category. Isomorphisms of maps
+$\beta \colon (G, a) \Rightarrow (G', a')$ and
+$\beta' \colon (G', a') \Rightarrow (G'', a'')$ compose to
+$\beta' \bullet \beta$, with the components $\beta'_y \beta_y$. For maps
+$(H, h) \colon Y' \to Y''$ and $K \colon Z \to Y$, and an isomorphism of
+maps $\beta$ between two maps from $Y$ to $Y'$, the isomorphism of maps
+$H \circ \beta \circ K$ from $H \circ (G, a) \circ K$ to
+$H \circ (G', a') \circ K$ has the components $H(\beta_{K z})$; it is one
+by the naturality of $h$. We write $H \circ \beta$ and $\beta \circ K$ when
+$K$ or $H$ is an identity. Let $M$ be a monoid, with its product written by
+juxtaposition and its unit $1$. A \emph{pseudo-action} of $M$ on groupoids
+over $\Rk$ consists of data named as for selections:
+\begin{enumerate}
+\item for each $\sel \in M$, an operation $\Int_\sel$ on groupoids over
+  $\Rk$, on maps and on isomorphisms of maps, which keeps identities, the
+  composites of maps, and the composites $\beta' \bullet \beta$ and
+  $H \circ \beta \circ K$;
+\item for all $\sel, \sel' \in M$ and every groupoid $X$ over $\Rk$,
+  equivalences over $\Rk$
+  \begin{leftdisplay}
+  \Expand_{\sel, \sel'} = \Expand^X_{\sel, \sel'} \colon
+    \Int_{\sel'}\Int_\sel(X) \to \Int_{\sel\sel'}(X), \qquad
+  \iota_X \colon X \to \Int_1(X),
+  \end{leftdisplay}
+  natural in maps $F \colon X \to X'$:
+  $\Int_{\sel\sel'}(F) \circ \Expand^X_{\sel, \sel'} =
+  \Expand^{X'}_{\sel, \sel'} \circ \Int_{\sel'}\Int_\sel(F)$ and
+  $\Int_1(F) \circ \iota_X = \iota_{X'} \circ F$;
+\item isomorphisms of maps
+  \begin{leftdisplay}
+  \alpha_{\sel_1, \sel_2, \sel_3} &\colon
+    \Expand_{\sel_1 \sel_2, \sel_3} \circ
+    \Int_{\sel_3}(\Expand_{\sel_1, \sel_2})\\
+  &\qquad \Rightarrow \Expand_{\sel_1, \sel_2 \sel_3} \circ
+    \Expand^{\Int_{\sel_1}(X)}_{\sel_2, \sel_3},\\
+  \lambda_\sel &\colon \Expand_{1, \sel} \circ \Int_\sel(\iota_X)
+    \Rightarrow \mathrm{id},\\
+  \rho_\sel &\colon \Expand_{\sel, 1} \circ \iota_{\Int_\sel(X)}
+    \Rightarrow \mathrm{id},
+  \end{leftdisplay}
+  the first between maps from $\Int_{\sel_3}\Int_{\sel_2}\Int_{\sel_1}(X)$
+  to $\Int_{\sel_1 \sel_2 \sel_3}(X)$ and the others between maps from
+  $\Int_\sel(X)$ to itself, all natural in maps $F \colon X \to X'$: for
+  example, $\Int_{\sel_1 \sel_2 \sel_3}(F) \circ \alpha^X_{\sel_1, \sel_2,
+  \sel_3} = \alpha^{X'}_{\sel_1, \sel_2, \sel_3} \circ
+  \Int_{\sel_3}\Int_{\sel_2}\Int_{\sel_1}(F)$.
+\end{enumerate}
+These data satisfy four laws at every $X$. In them, each expansion, each
+$\iota$ and each of $\alpha$, $\lambda$ and $\rho$ is taken at the groupoid
+where the composite needs it:
+\begin{leftdisplay}
+\textup{(P)}\quad &
+  (\Expand_{\sel_1, \sel_2 \sel_3 \sel_4} \circ
+  \alpha_{\sel_2, \sel_3, \sel_4}) \bullet
+  (\alpha_{\sel_1, \sel_2 \sel_3, \sel_4} \circ
+  \Int_{\sel_4}(\Expand_{\sel_2, \sel_3}))\\
+& \qquad \bullet (\Expand_{\sel_1 \sel_2 \sel_3, \sel_4} \circ
+  \Int_{\sel_4}(\alpha_{\sel_1, \sel_2, \sel_3}))\\
+& \quad = (\alpha_{\sel_1, \sel_2, \sel_3 \sel_4} \circ
+  \Expand_{\sel_3, \sel_4}) \bullet
+  (\alpha_{\sel_1 \sel_2, \sel_3, \sel_4} \circ
+  \Int_{\sel_4}\Int_{\sel_3}(\Expand_{\sel_1, \sel_2})),\\
+\textup{(T1)}\quad &
+  (\Expand_{\sel, \sel'} \circ \lambda_{\sel'}) \bullet
+  (\alpha_{\sel, 1, \sel'} \circ \Int_{\sel'}(\iota)) =
+  \Expand_{\sel, \sel'} \circ \Int_{\sel'}(\rho_\sel),\\
+\textup{(T2)}\quad &
+  (\lambda_{\sel \sel'} \circ \Expand_{\sel, \sel'}) \bullet
+  (\alpha_{1, \sel, \sel'} \circ \Int_{\sel'}\Int_\sel(\iota)) =
+  \Expand_{\sel, \sel'} \circ \Int_{\sel'}(\lambda_\sel),\\
+\textup{(T3)}\quad &
+  (\Expand_{\sel, \sel'} \circ \rho_{\sel'}) \bullet
+  (\alpha_{\sel, \sel', 1} \circ \iota) =
+  \rho_{\sel \sel'} \circ \Expand_{\sel, \sel'}.
+\end{leftdisplay}
+By the naturality in (2), each composite in the laws is defined, and the
+two sides of each law are isomorphisms between the same two maps. So (P)
+asks that the two ways of re-bracketing four stages by $\alpha$ agree, and
+(T1)--(T3) ask the same of three stages one of which is the unit, with
+$\lambda$ and $\rho$. A \emph{lax action} has the same data and laws,
+except that the maps $\Expand_{\sel, \sel'}$ and $\iota_X$ need not be
+equivalences; $M$ then \emph{acts laxly}. When the operations, the maps and
+the isomorphisms are given only at one groupoid $X$ and at the groupoids
+$\Int_{\sel_n} \cdots \Int_{\sel_1}(X)$, as the executions of a programme
+are, they \emph{satisfy the laws of a pseudo-action at $X$} when (P) and
+(T1)--(T3) hold there.
+
 \begin{proposition}[Coherence]\label{prop:coherence}
 Let $\sel_1$, $\sel_2$ and $\sel_3$ be selections of a contraction system
 that satisfies \textup{(C1)}--\textup{(C4)}, and $X$ a groupoid over $\Rk$.
@@ -1184,9 +1272,9 @@ programme $X$ and sets of symbols $A$, $B$ and $B'$, this gives the
 coherence of the equivalences of Theorem~\ref{thm:staging}:
 $\Expand_{A \cup B, B'} \circ (\Expand_{A,B})_*$ and
 $\Expand_{A, B \cup B'} \circ \Expand^{X_A}_{B, B'}$ from $((X_A)_B)_{B'}$
-to $X_{A \cup B \cup B'}$ are isomorphic by the same renaming, and the
-executions of programmes form a pseudo-action of the monoid of sets of
-symbols under union.
+to $X_{A \cup B \cup B'}$ are isomorphic by the same renaming, and with
+the renamings of the units these isomorphisms satisfy the laws of a
+pseudo-action of the monoid of sets of symbols under union at $X$.
 \end{proposition}
 % status: by hand, proof in the paper
 
@@ -1233,13 +1321,28 @@ $\Expand_{\sel, (0, \emptyset)}(\iota_{\Int_\sel(X)}(\Delta))$ is $\Delta$
 with the instances $(1, u)$; the renamings to $u$ are isomorphisms of maps
 in the same way.
 
-\emph{The pseudo-action.} Each of these isomorphisms renames every leaf
-from one bracketing of its components to another, with identity morphisms,
-and so do their composites and their images under the maps $\Int_\sel$ and
-$\Expand$. Between two bracketings of the same components there is only
-one such renaming, so any two composites of these isomorphisms between the
-same two functors, for four stages or with the units, are equal: these are
-the coherence conditions of a pseudo-action.
+\emph{The pseudo-action.} Each $\Int_\sel$ keeps identities and composites
+of maps by Lemma~\ref{staging:lem:maps}(2), and it sends an isomorphism of
+maps $\beta$ to the one with the components
+$(\mathrm{id}, (\beta_{x_v})_v)$; so it also keeps the composites
+$\beta' \bullet \beta$ and $H \circ \beta \circ K$, which are computed
+instance by instance. The expansions are natural by
+Theorem~\ref{thm:marked-stage}(1), and $\iota$ by
+Lemma~\ref{staging:lem:lone}, as every groupoid is inert for
+$(0, \emptyset)$. A map $F \colon X \to X'$ keeps the instances and applies
+$F$ at each leaf, so it carries each renaming at $X$ to the same renaming
+at $X'$: $\chi$ and the renamings of the units are natural in $X$, and we
+take them as $\alpha$, $\lambda$ and $\rho$. Each of these isomorphisms
+renames every leaf from one bracketing of the names of its instances to
+another, with identity morphisms, adding or removing the lone instances
+$1$ of the units. So do its images under $\Int_\sel$, its composites with
+maps on either side, which keep the instances or expand them, and the
+composites of such isomorphisms. A morphism of $\Int_\sel(X)$ is
+determined by its bijection of instances and its morphisms at them, so
+between two maps into $\Int_\sel(X)$ there is at most one isomorphism that
+renames the leaves in this way. The two sides of (P), and of each of
+(T1)--(T3), are such isomorphisms between the same two maps, so the laws
+hold, and the executions form a pseudo-action.
 
 \emph{Forgetting marks.} For a set of types $\selr$ and sets of symbols
 $A$, $B$ and $B'$, let $\Theta_{A,B} := U_{1_A + 1_B} \circ \Expand$ for
@@ -1251,8 +1354,10 @@ $\Theta_{A \cup B, B'} \circ \Int_{(B', \selr)}(\Theta_{A,B})$ and
 $\Theta_{A, B \cup B'} \circ \Theta^{\Int_{(A, \selr)}(X)}_{B, B'}$ act as
 the two composites above, with every mark $1$, and $\chi$ is an isomorphism
 of maps between them; the unit renamings are isomorphisms of maps in the
-same way, as $U_{1_A}$ is the identity, and the coherence conditions hold
-as before. For a programme $X$ and $\selr := \Req(X)$, the equivalences of
+same way, as $U_{1_A}$ is the identity. The maps $\Theta$ are natural in
+$X$, as expansion and $U_m$ are (Corollary~\ref{cor:forgetting-colours}(1)),
+and the laws hold as before, so sets of symbols act laxly. For a programme
+$X$ and $\selr := \Req(X)$, the equivalences of
 Theorem~\ref{thm:staging} with $W := \zs$ are these maps $\Theta$, with
 every mark of an expansion $1$; this gives the statement for programmes.
 \end{proof}
@@ -1287,10 +1392,11 @@ Let $m$ be a multiplicity and $L$ a set of types.
     \Int_{(B, \selr)}\bigl(\Int_{(A, \selr)}(X)\bigr) \to
     \Int_{(A \cup B, \selr)}(X).
   \end{leftdisplay}
-  The maps $\Theta_{A,B}$ and $\iota$ satisfy the associativity and unit
-  laws of Proposition~\ref{prop:coherence}, up to the same renamings: with
-  one requirement, sets of symbols act laxly, by the pseudo-action of
-  multiplicities followed by forgetting stage marks.
+  The maps $\Theta_{A,B}$ and $\iota$, with the renamings of
+  Proposition~\ref{prop:coherence}, form a lax action of the monoid of sets
+  of symbols under union: with one requirement, sets of symbols act laxly,
+  by the pseudo-action of multiplicities followed by forgetting stage
+  marks.
 \end{enumerate}
 \end{corollary}
 % status: by hand, proof in the paper

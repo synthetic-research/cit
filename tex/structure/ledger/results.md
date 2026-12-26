@@ -53,7 +53,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-071](#str-071) | Example 3.12 | Executing twice |  |  | [sections/s3-staging.tex:893](../sections/s3-staging.tex#L893) |
 | [STR-073](#str-073) | Definition 3.13 | Contextual equivalence |  |  | [sections/s3-staging.tex:1022](../sections/s3-staging.tex#L1022) |
 | [STR-068](#str-068) | Corollary 3.14 | The laws | partly Lean | 11 | [sections/s3-staging.tex:1082](../sections/s3-staging.tex#L1082) |
-| [STR-076](#str-076) | Theorem 3.15 | Staging adds multiplicities | by hand |  | [sections/s3-staging.tex:1160](../sections/s3-staging.tex#L1160) |
+| [STR-076](#str-076) | Theorem 3.15 | Staging adds multiplicities | by hand |  | [sections/s3-staging.tex:1161](../sections/s3-staging.tex#L1161) |
 | [STR-086](#str-086) | Definition 4.1 | Groupoids over a groupoid |  |  | [sections/s4-polynomial.tex:61](../sections/s4-polynomial.tex#L61) |
 | [STR-087](#str-087) | Definition 4.2 | Polynomials |  |  | [sections/s4-polynomial.tex:80](../sections/s4-polynomial.tex#L80) |
 | [STR-088](#str-088) | Definition 4.3 | Extension |  |  | [sections/s4-polynomial.tex:111](../sections/s4-polynomial.tex#L111) |
@@ -107,8 +107,8 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-064](#str-064) | Lemma A.20 | Inert survivors | partly Lean | 6 | [sections/app-proofs-staging.tex:814](../sections/app-proofs-staging.tex#L814) |
 | [STR-065](#str-065) | Corollary A.21 | Sums | by hand |  | [sections/app-proofs-staging.tex:883](../sections/app-proofs-staging.tex#L883) |
 | [STR-074](#str-074) | Proposition A.22 | The same clauses | by hand |  | [sections/app-proofs-staging.tex:1057](../sections/app-proofs-staging.tex#L1057) |
-| [STR-069](#str-069) | Proposition A.23 | Coherence | by hand |  | [sections/app-proofs-staging.tex:1162](../sections/app-proofs-staging.tex#L1162) |
-| [STR-077](#str-077) | Corollary A.24 | Forgetting stage marks | by hand |  | [sections/app-proofs-staging.tex:1270](../sections/app-proofs-staging.tex#L1270) |
+| [STR-069](#str-069) | Proposition A.23 | Coherence | by hand |  | [sections/app-proofs-staging.tex:1250](../sections/app-proofs-staging.tex#L1250) |
+| [STR-077](#str-077) | Corollary A.24 | Forgetting stage marks | by hand |  | [sections/app-proofs-staging.tex:1375](../sections/app-proofs-staging.tex#L1375) |
 | [STR-089](#str-089) | Lemma A.25 | Extensions | by hand |  | [sections/app-proofs-polynomial.tex:17](../sections/app-proofs-polynomial.tex#L17) |
 | [STR-091](#str-091) | Lemma A.26 | Substitution of polynomials is composition | by hand |  | [sections/app-proofs-polynomial.tex:104](../sections/app-proofs-polynomial.tex#L104) |
 | [STR-093](#str-093) | Lemma A.27 | Cartesian morphisms induce maps | by hand |  | [sections/app-proofs-polynomial.tex:176](../sections/app-proofs-polynomial.tex#L176) |
@@ -1108,7 +1108,7 @@ over $\Rk$.
 - Proofs: [sections/app-proofs-staging.tex:600–659](../sections/app-proofs-staging.tex#L600).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.15](#str-054), [Theorem A.17](#str-056), [Theorem A.18](#str-057).
-- Cited by: [Theorem 3.11](#str-066), [Theorem 3.15](#str-076).
+- Cited by: [Theorem 3.11](#str-066), [Theorem 3.15](#str-076), [Proposition A.23](#str-069).
 - Fingerprint `f6101674eb27d5a3`, proofs `3c1a34415f09f90a`.
 
 ```latex
@@ -1381,8 +1381,8 @@ No rigidity and no finiteness is assumed.
 
 <a id="str-076"></a>
 
-- Label `thm:multiplicities`; [sections/s3-staging.tex:1160–1201](../sections/s3-staging.tex#L1160); Section 3.5 (Multiplicities).
-- Proofs: [sections/s3-staging.tex:1204–1222](../sections/s3-staging.tex#L1204).
+- Label `thm:multiplicities`; [sections/s3-staging.tex:1161–1202](../sections/s3-staging.tex#L1161); Section 3.5 (Multiplicities).
+- Proofs: [sections/s3-staging.tex:1205–1223](../sections/s3-staging.tex#L1205).
 - Status: by hand, proof in the paper
 - Cites: [Proposition A.23](#str-069), [Lemma A.13](#str-052), [Theorem 3.9](#str-061), [Lemma A.16](#str-062), [Lemma A.14](#str-055).
 - Cited by: [Theorem 4.9](#str-099).
@@ -2843,7 +2843,7 @@ Let $\sel$ be a selection of a contraction system that satisfies
 - Label `staging:lem:lone`; [sections/app-proofs-staging.tex:328–345](../sections/app-proofs-staging.tex#L328); Section A.2 (Proofs for Section~\ref{sec:staging}).
 - Proofs: [sections/app-proofs-staging.tex:348–358](../sections/app-proofs-staging.tex#L348).
 - Status: by hand, proof in the paper
-- Cited by: [Theorem 3.11](#str-066), [Theorem 3.15](#str-076), [Corollary A.21](#str-065).
+- Cited by: [Theorem 3.11](#str-066), [Theorem 3.15](#str-076), [Corollary A.21](#str-065), [Proposition A.23](#str-069).
 - Fingerprint `cde2691f5cf05051`, proofs `867c433775f39409`.
 
 ```latex
@@ -3099,12 +3099,12 @@ Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
 
 <a id="str-069"></a>
 
-- Label `prop:coherence`; [sections/app-proofs-staging.tex:1162–1190](../sections/app-proofs-staging.tex#L1162); Section A.2 (Proofs for Section~\ref{sec:staging}).
-- Proofs: [sections/app-proofs-staging.tex:1193–1258](../sections/app-proofs-staging.tex#L1193).
+- Label `prop:coherence`; [sections/app-proofs-staging.tex:1250–1278](../sections/app-proofs-staging.tex#L1250); Section A.2 (Proofs for Section~\ref{sec:staging}).
+- Proofs: [sections/app-proofs-staging.tex:1281–1363](../sections/app-proofs-staging.tex#L1281).
 - Status: by hand, proof in the paper
-- Cites: [Theorem 3.11](#str-066), [Lemma A.15](#str-054), [Theorem A.17](#str-056), [Corollary A.24](#str-077).
+- Cites: [Theorem 3.11](#str-066), [Lemma A.15](#str-054), [Theorem A.17](#str-056), [Theorem 3.9](#str-061), [Lemma A.16](#str-062), [Corollary A.24](#str-077).
 - Cited by: [Theorem 3.15](#str-076), [Corollary A.24](#str-077).
-- Fingerprint `03831e9a66910b5c`, proofs `23dc70ad882e8828`.
+- Fingerprint `0224619d67b2acb7`, proofs `6c2598361c8c0163`.
 
 ```latex
 Let $\sel_1$, $\sel_2$ and $\sel_3$ be selections of a contraction system
@@ -3131,21 +3131,21 @@ programme $X$ and sets of symbols $A$, $B$ and $B'$, this gives the
 coherence of the equivalences of Theorem~\ref{thm:staging}:
 $\Expand_{A \cup B, B'} \circ (\Expand_{A,B})_*$ and
 $\Expand_{A, B \cup B'} \circ \Expand^{X_A}_{B, B'}$ from $((X_A)_B)_{B'}$
-to $X_{A \cup B \cup B'}$ are isomorphic by the same renaming, and the
-executions of programmes form a pseudo-action of the monoid of sets of
-symbols under union.
+to $X_{A \cup B \cup B'}$ are isomorphic by the same renaming, and with
+the renamings of the units these isomorphisms satisfy the laws of a
+pseudo-action of the monoid of sets of symbols under union at $X$.
 ```
 
 ### STR-077: Corollary A.24 (Forgetting stage marks)
 
 <a id="str-077"></a>
 
-- Label `cor:forgetting-colours`; [sections/app-proofs-staging.tex:1270–1295](../sections/app-proofs-staging.tex#L1270); Section A.2 (Proofs for Section~\ref{sec:staging}).
-- Proofs: [sections/app-proofs-staging.tex:1298–1309](../sections/app-proofs-staging.tex#L1298).
+- Label `cor:forgetting-colours`; [sections/app-proofs-staging.tex:1375–1401](../sections/app-proofs-staging.tex#L1375); Section A.2 (Proofs for Section~\ref{sec:staging}).
+- Proofs: [sections/app-proofs-staging.tex:1404–1415](../sections/app-proofs-staging.tex#L1404).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.11](#str-066), [Proposition A.23](#str-069), [Proposition A.19](#str-402), [Lemma A.13](#str-052).
 - Cited by: [Proposition A.23](#str-069).
-- Fingerprint `96ac4fd02dfc241f`, proofs `5d0411cc030e9e11`.
+- Fingerprint `6bd7765ce92e8c1f`, proofs `5d0411cc030e9e11`.
 
 ```latex
 Let $m$ be a multiplicity and $L$ a set of types.
@@ -3167,10 +3167,11 @@ Let $m$ be a multiplicity and $L$ a set of types.
     \Int_{(B, \selr)}\bigl(\Int_{(A, \selr)}(X)\bigr) \to
     \Int_{(A \cup B, \selr)}(X).
   \end{leftdisplay}
-  The maps $\Theta_{A,B}$ and $\iota$ satisfy the associativity and unit
-  laws of Proposition~\ref{prop:coherence}, up to the same renamings: with
-  one requirement, sets of symbols act laxly, by the pseudo-action of
-  multiplicities followed by forgetting stage marks.
+  The maps $\Theta_{A,B}$ and $\iota$, with the renamings of
+  Proposition~\ref{prop:coherence}, form a lax action of the monoid of sets
+  of symbols under union: with one requirement, sets of symbols act laxly,
+  by the pseudo-action of multiplicities followed by forgetting stage
+  marks.
 \end{enumerate}
 ```
 
