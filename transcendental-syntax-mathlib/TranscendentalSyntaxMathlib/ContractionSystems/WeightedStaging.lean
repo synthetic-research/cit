@@ -46,11 +46,13 @@ Sections 2, 4 and 5 that the proof uses. These statements read the same at main 
   and `A`, and `R = Req(X + Y)`,
   `log E_{B,R}[e^{log E_{A,Req(X)}[e^{μ(X)}] + μ(Y)}] = log E_{A ∪ B,R}[e^{μ(X + Y)}]`.
 
-The executions are not built here as programmes of a linear contraction system. With `X_A` a
-programme finite in each degree, so that `μ(X_A + Y) = μ(X_A) + μ(Y)`, Theorem 4.9 for `X_A`,
-`(X_A + Y)_B` and `(X + Y)_{A ∪ B}`, `μ(Z_C) = log E_{C,Req(Z)}[e^{μ(Z)}]`, and Definition 4.7
-(ALG-031), `Req(Z_C) = Req(Z)`, the last statement is `μ((X_A + Y)_B) = μ((X + Y)_{A ∪ B})`, and
-both sides have the requirement `Req(X) ∪ Req(Y)`.
+The executions are not built here as programmes of a linear contraction system;
+`ContractionSystems/Executions.lean` builds them and proves the theorem for them
+(`Programme.series_execution_sum_execution`). With `X_A` a programme finite in each degree, so
+that `μ(X_A + Y) = μ(X_A) + μ(Y)`, Theorem 4.9 for `X_A`, `(X_A + Y)_B` and `(X + Y)_{A ∪ B}`,
+`μ(Z_C) = log E_{C,Req(Z)}[e^{μ(Z)}]`, and Definition 4.7 (ALG-031), `Req(Z_C) = Req(Z)`, the last
+statement is `μ((X_A + Y)_B) = μ((X + Y)_{A ∪ B})`, and both sides have the requirement
+`Req(X) ∪ Req(Y)`.
 
 The package declarations used are `seriesExp`, `seriesExp_add`
 (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`); `ValuedGroupoid.Keeps`
@@ -379,9 +381,10 @@ with (P1) and (P2) relative to `X` and `A`, with `R = Req(X) ∪ Req(Y) = Req(X 
 `log E_{B,R}[e^{log E_{A,Req(X)}[e^{μ(X)}] + μ(Y)}] = log E_{A ∪ B,R}[e^{μ(X + Y)}]`. With `X_A`
 a programme finite in each degree, Theorem 4.9 for `X_A`, `(X_A + Y)_B` and `(X + Y)_{A ∪ B}`,
 `μ(Z_C) = log E_{C,Req(Z)}[e^{μ(Z)}]`, and Definition 4.7, `Req(Z_C) = Req(Z)`, this is
-`μ((X_A + Y)_B) = μ((X + Y)_{A ∪ B})`. The proof is the paper's: `μ(X + Y) = μ(X) + μ(Y)`
-(`GroupoidOver.series_sum`); (a) and (b) on the labels of `X + Y`
-(`twoRequirements_union_of_privacy`, `covering_union_of_disjoint`); and
+`μ((X_A + Y)_B) = μ((X + Y)_{A ∪ B})`, which `Programme.series_execution_sum_execution` of
+`ContractionSystems/Executions.lean` proves for the executions as programmes. The proof is the
+paper's: `μ(X + Y) = μ(X) + μ(Y)` (`GroupoidOver.series_sum`); (a) and (b) on the labels of
+`X + Y` (`twoRequirements_union_of_privacy`, `covering_union_of_disjoint`); and
 `algebraExecution_algebraExecution_add_of_twoRequirements`. -/
 theorem algebraExecution_algebraExecution_sum (h1 : K.TypesKept) (h2 : K.Natural) (h3 : K.Local)
     (h4 : K.Staged) {X : K.Programme I} {Y : K.Programme J}

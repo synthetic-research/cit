@@ -435,9 +435,14 @@ relative to its own requirement (Remark~\ref{rem:multiplicity-scope}).
 \end{lemma}
 % status: partly Lean: (1) for selections that give marks to every pair of
 % types, Contraction.Selection.instMonoid with marks in the natural numbers,
-% at main c5167492; by hand: the passage in (1) to the selections above,
-% which give marks to complementary pairs only, and (2) and (3), proof in the
-% paper
+% at main c5167492; (3) for the same selections, with (m, R) and (A, R)
+% giving no marks to the pairs of types that are not complementary,
+% Contraction.ContractionSystem.multiplicitySelection_add and
+% Contraction.ContractionSystem.multiplicitySelection_zero, with
+% Contraction.ContractionSystem.multiplicitySelection_indicator and
+% Contraction.ContractionSystem.symbolSelection_mul, at main 44465ebe; by
+% hand: the passage in (1) and (3) to the selections above, which give marks
+% to complementary pairs only, and (2), proof in the paper
 
 \begin{proof}
 (1) The required types of a composite are a union, which is associative
@@ -888,7 +893,11 @@ $\Gamma[\delta]$ be a gluing as in Definition~\ref{def:gluing}.
   exactly when $\Gamma$ is.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: by hand, proof in the paper; also Lean, the connectedness of (2)
+% for a union of connected families with further pairs, each read as a link
+% between the families of its two ends,
+% Contraction.IndexedFamily.famConnected_unionPairs_union_iff, at main
+% 12962cf9
 
 \begin{proof}
 (1) The positions of $\Gamma[\delta]$ outside the inner pairs are the
@@ -988,7 +997,50 @@ satisfies \textup{(C1)}--\textup{(C4)}, and $X$ a groupoid over $\Rk$.
 No covering condition, no fixed requirement and no condition on a context
 is assumed.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean (1) Contraction.ContractionSystem.expand, with
+% Contraction.ContractionSystem.expandMarked,
+% Contraction.ContractionSystem.expandMarked_N,
+% Contraction.ContractionSystem.expandMarked_c_of_mem,
+% Contraction.ContractionSystem.expandMarked_c_map_val,
+% Contraction.ContractionSystem.expandMarked_map_base_perm and
+% Contraction.ContractionSystem.expandMarked_map_base_map;
+% Contraction.ContractionSystem.expand_isEquivalence,
+% Contraction.ContractionSystem.expand_pos,
+% Contraction.ContractionSystem.expand_keeps and
+% Contraction.ContractionSystem.expand_naturality; (2)
+% Contraction.ContractionSystem.firstN_expandMarked,
+% Contraction.ContractionSystem.eqvGen_firstN_expandMarked_iff and
+% Contraction.ContractionSystem.famConnected_expandMarked_iff; (3)
+% Contraction.ContractionSystem.collapseFunctor, with
+% Contraction.ContractionSystem.collapseObj_toMarked,
+% Contraction.ContractionSystem.collapseMarkedObj_c,
+% Contraction.ContractionSystem.collapseFunctor_map_base_perm and
+% Contraction.ContractionSystem.collapseFunctor_map_base_map_heq;
+% Contraction.ContractionSystem.collapse, with
+% Contraction.ContractionSystem.collapse_pos;
+% Contraction.ContractionSystem.collapse_comp_expand_by and
+% Contraction.ContractionSystem.expand_comp_collapse_by, by renamings,
+% Contraction.ContractionSystem.collapseMarkedHom_renames,
+% Contraction.ContractionSystem.collapseMarkedHom_base_map,
+% Contraction.ContractionSystem.expandCollapseIso_hom_app_renames and
+% Contraction.ContractionSystem.expandCollapseIso_hom_app_map_heq, at main
+% 12962cf9. There Expand is, as in the proof, Merge after E_σ'(Union),
+% restricted to the executions, with the objects and morphisms of the
+% expansion of Definition def:expand; its naturality is an equality of maps
+% over R_k; Collapse is E_σ'(Cut) after the inverse of Merge on objects, a
+% functor through the full faithfulness of Expand, so on a morphism it is the
+% one whose expansion is the given one read through the renamings, which
+% restricts the given one to each first-stage component, and a map over R_k
+% through the shared core's quasi-inverse, whose bijections on residuals are
+% (u, q) ↦ (D, (u, q)); the first-stage components are numbered from 0, as
+% Cut's components are; the
+% isomorphisms of (3) run towards the identities, the inverses of the
+% renamings; the positions outside a matching form a subtype; selections give
+% marks to every pair of types, read only on the complementary pairs; an
+% equivalence of groupoids is a functor that is full, faithful and
+% essentially surjective; and the connectedness of an index set by a
+% matching, that any two instances are joined by a chain of pairs, includes
+% nonemptiness
 
 \begin{proof}
 By Lemma~\ref{staging:lem:maps}(3) and Theorems~\ref{thm:families}
@@ -1046,7 +1098,21 @@ residuals, natural in maps between such groupoids, that keeps weights and
 degrees. In particular $\Int_{(0, \emptyset)}(X) \simeq X$ for every
 groupoid $X$ over $\Rk$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.ContractionSystem.lone, with
+% Contraction.ContractionSystem.Inert,
+% Contraction.ContractionSystem.loneExecution and
+% Contraction.ContractionSystem.loneHom;
+% Contraction.ContractionSystem.lone_isEquivalence,
+% Contraction.ContractionSystem.lone_pos,
+% Contraction.ContractionSystem.lone_naturality and
+% Contraction.ContractionSystem.lone_keeps; in particular
+% Contraction.ContractionSystem.inert_one, at main 44465ebe. There C/∅ = C
+% is the first part of (C4), stated alone; the index set {1} is a
+% one-element type; the positions outside a matching form a subtype, so the
+% residual of ι_Y(y) is C_y read through the bijection r ↦ (1, r); the
+% naturality is an equality of maps over R_k; selections give marks to every
+% pair of types, read only on the complementary pairs; and an equivalence of
+% groupoids is a functor that is full, faithful and essentially surjective
 
 \begin{proof}
 A pair of an object of $\Int_\sel(Y)$ would join two complementary types
@@ -1612,7 +1678,36 @@ to $X_{A \cup B \cup B'}$ are isomorphic by the same renaming, and the
 executions of programmes form a pseudo-action of the monoid of sets of
 symbols under union.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: the two composites,
+% Contraction.ContractionSystem.expandAssocLeft and
+% Contraction.ContractionSystem.expandAssocRight, are isomorphic over R_k
+% by the renaming, Contraction.ContractionSystem.expandAssocIso, with
+% Contraction.ContractionSystem.expandAssocIso_renames,
+% Contraction.ContractionSystem.expandAssoc_isoOverBy,
+% Contraction.ContractionSystem.expandAssocLeft_pos and
+% Contraction.ContractionSystem.expandAssocRight_pos; the composites of
+% the units, Contraction.ContractionSystem.expandUnitLeft and
+% Contraction.ContractionSystem.expandUnitRight, are isomorphic over R_k
+% to the identity by the renamings,
+% Contraction.ContractionSystem.expandUnitLeftIso and
+% Contraction.ContractionSystem.expandUnitRightIso, with
+% Contraction.ContractionSystem.expandUnitLeftIso_renames,
+% Contraction.ContractionSystem.expandUnitRightIso_renames,
+% Contraction.ContractionSystem.expandUnitLeft_isoOverBy,
+% Contraction.ContractionSystem.expandUnitRight_isoOverBy,
+% Contraction.ContractionSystem.expandUnitLeft_pos and
+% Contraction.ContractionSystem.expandUnitRight_pos; the three together,
+% Contraction.ContractionSystem.expand_coherence, at main 797da7cd; by
+% hand: that the executions form a pseudo-action, whose coherence
+% conditions are that any two composites of these isomorphisms between the
+% same two functors, for four stages or with the units, are equal, and the
+% statement for programmes, proof in the paper. There the second composite
+% is read into Int_{(σ_1 σ_2) σ_3}(X), and the unit composites into
+% Int_σ(X), through the equations of Lemma lem:selection-monoid(1) by the
+% identity on families, matchings, marks, residuals and morphisms,
+% Contraction.ContractionSystem.intRelabel; ι is that of Lemma
+% staging:lem:lone for (0, ∅); and the readings of Theorem
+% thm:marked-stage and Lemma staging:lem:lone hold
 
 Both composites send an object to the family of the same leaves, with the
 links of the three stages at the same occurrences and the same marks; they
@@ -2069,7 +2164,47 @@ No covering condition is assumed. In stellar resolution,
 $\Int_{m',\selr}(\Int_{m,\selr}(X)) \simeq \Int_{m+m',\selr}(X)$ for every
 requirement $\selr$ and every groupoid $X$ over $\Rc$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: (1) Contraction.ContractionSystem.expandMult, with
+% Contraction.ContractionSystem.expandMult_obj and
+% Contraction.ContractionSystem.expandMult_c_map_val_of_isFree;
+% Contraction.ContractionSystem.expandMult_isEquivalence,
+% Contraction.ContractionSystem.expandMult_keeps,
+% Contraction.ContractionSystem.expandMult_naturality,
+% Contraction.ContractionSystem.collapseMult,
+% Contraction.ContractionSystem.collapseMult_comp_expandMult and
+% Contraction.ContractionSystem.expandMult_comp_collapseMult; (2)
+% Contraction.ContractionSystem.loneMult, with
+% Contraction.ContractionSystem.loneMult_isEquivalence,
+% Contraction.ContractionSystem.loneMult_naturality and
+% Contraction.ContractionSystem.loneMult_keeps; (4)
+% Contraction.ContractionSystem.symbolSelection_int_comm,
+% Contraction.ContractionSystem.intIter_symbolSelection and
+% Contraction.ContractionSystem.symbolSelection_no_execution; and R_k over
+% itself, Contraction.ContractionSystem.configurationsOver, at main
+% 44465ebe; (3), that the composites of the equivalences of (1) and (2)
+% are isomorphic over R_k, Contraction.ContractionSystem.expandMult_assoc,
+% Contraction.ContractionSystem.expandMult_unitLeft and
+% Contraction.ContractionSystem.expandMult_unitRight, the three together
+% Contraction.ContractionSystem.expandMult_coherence, at main 797da7cd; by
+% hand: in (3), that these isomorphisms are the renamings of instances of
+% Proposition prop:coherence and that m ↦ Int_{(m, R)} is a
+% pseudo-action, and the stellar form, proof in the paper. There
+% (m, R) and (A, R) give no marks to the pairs of types that are not
+% complementary; Expand and Collapse are those of Theorem thm:marked-stage
+% for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for
+% (0, ∅), read through the equations of Lemma lem:selection-monoid(3) by
+% the identity on families, matchings, marks, residuals and morphisms,
+% Contraction.ContractionSystem.intRelabel, so Expand has the objects and
+% morphisms of the expansion of Definition def:expand; in (3) the
+% composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X)
+% through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the
+% same way; ≃ in (4) is an
+% equivalence over R_k that keeps weights and degrees, each from a
+% two-stage execution to Int_{(1_A + 1_B, R)}(X); n executions on A,
+% for n ≥ 1, are Int_{(A, R)} applied n times,
+% Contraction.ContractionSystem.intIter; and the readings of Theorem
+% thm:marked-stage, Lemma staging:lem:lone and Proposition prop:coherence
+% hold
 
 \begin{proof}
 By Lemma~\ref{lem:selection-monoid}(3),
