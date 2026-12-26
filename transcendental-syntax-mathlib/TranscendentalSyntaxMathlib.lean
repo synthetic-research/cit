@@ -295,6 +295,7 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
 import TranscendentalSyntaxMathlib.Unification.CutHeights
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight
+import TranscendentalSyntaxMathlib.Width.AddressAutomaton
 import TranscendentalSyntaxMathlib.Width.AddressPumping
 import TranscendentalSyntaxMathlib.Width.AddressTrees
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
