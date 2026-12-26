@@ -1,0 +1,2029 @@
+% Part E1 writes this file.
+\section{Refinements and witnesses}\label{rec:refinements}
+
+Which hypotheses of the theorems of \compI\ are needed, and what do their
+conclusions become when one is dropped? The answers are witnesses, small
+programmes on which a conclusion fails once a hypothesis is dropped, and
+refinements, forms of the conclusions that survive without it.
+
+\subsection{Witnesses for privacy and separation}\label{sup:privacy}
+
+When does a first stage beside the rest of a programme give what
+executing everything at once gives? Let $X$ and $Y$ be programmes and $A$
+and $B$ sets of symbols, and execute $X$ on $A$, then $X_A + Y$ on $B$.
+Two conditions keep $Y$ out of the way of the first stage; together they
+are the \emph{privacy} of $Y$ relative to $X$ and $A$:
+\begin{description}
+\item[\textup{(P1)}] no label of $Y$ is a literal with its symbol in $A$;
+\item[\textup{(P2)}] every label of $X$ on $A$ that lies in $\Req(Y)$ lies
+  in $\Req(X)$.
+\end{description}
+Condition (P2) \emph{on} a set of symbols $C$ asks this only of the labels
+of $X$ on $C$. If $Y$ satisfies (P1) relative to $A$ and (P2) on
+$A \setminus B$ (more generally, if $Y$ is private on $A \setminus B$ and
+separated from $X$ on $A \cap B$, in the sense defined below), then
+expansion is an equivalence over $\Rc$ that keeps
+weights and degrees, and $(X_A + Y)_B \simeq (X + Y)_{A \cup B}$, with
+$X_A$ executed relative to $\Req(X)$ alone; this holds in particular when
+$A \subseteq B$ and $Y$ satisfies (P1) (\compI, Theorem ``The staging
+theorem''). Neither condition can be weakened as one might hope.
+
+\begin{proposition}[Witnesses for privacy]\label{prop:privacy-witnesses}
+Let $X$ and $Y$ be programmes and $A$ and $B$ sets of symbols.
+\begin{enumerate}
+\item Without $A \subseteq B$, \textup{(P1)} alone does not suffice: for
+  $X := [\sy c^+, \sy e^+]$, the programme $Y$ with the clause
+  $[\sy e^-, \sy a]$, labelled by itself, and the requirement that
+  $\{\sy e^-, \sy a, \sy c^-\}$ presents, $A := \{\sy c\}$ and
+  $B := \{\sy e\}$,
+  $(X_A + Y)_B$ has a class with the plain residual $[\sy c^+, \sy a]$, and
+  $(X + Y)_{A \cup B}$ has no class.
+\item Condition \textup{(P2)} on $A \setminus B$ is not necessary for
+  given $X$ and $Y$. But whenever it fails, staging fails for programmes
+  with the same requirements: if it fails at a label $\ell$ of $X$, let
+  $X'$ be the programme with the one clause $[\ell]$, labelled by itself,
+  and the requirement $\Req(X)$, and $Y'$ the programme with no clause and
+  the requirement $\Req(Y)$. Then $Y'$ satisfies \textup{(P1)} relative to
+  $X'$ and $A$, and over $[\ell]$, $(X'_A + Y')_B$ has a class and
+  $(X' + Y')_{A \cup B}$ has none.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) $X_A$ executes $X$ relative to $\Req(X)$, whose literals all have the
+sign $-$, so that it contains no label of $X$, and no link is possible, so
+$X_A \simeq X$. In $(X_A + Y)_B$, relative to $\Req(X) \cup \Req(Y)$, the
+interaction linking $\sy e^+$ to $\sy e^-$ is accepted on $\{\sy e\}$: its
+unlinked $\sy c^+$ is not on $B$. Its plain residual is $[\sy c^+, \sy a]$.
+On $A \cup B$, the literal $\sy c^+$ is required, since
+$\sy c^+ \in \Req(Y)$, and no label $\sy c^-$ exists, so no accepted
+interaction contains $X$; and $Y$ alone leaves its required $\sy e^-$
+unlinked. Here (P2) fails on $A \setminus B = \{\sy c\}$: $\sy c^+$ lies in
+$\Req(Y)$ and not in $\Req(X)$.
+
+(2) For $A := \{\sy c, \sy g\}$, $B := \emptyset$,
+$X := [\sy c^+, \sy g^+]$ with the requirement that
+$\{\sy c^+, \sy g^+, \sy g^-\}$ presents, and $Y$ with no clause and the
+requirement $\{\sy c^+\}$, (P1) holds and (P2) on $A \setminus B$ fails at
+$\sy c^+$, which lies in $\Req(Y)$ and not in $\Req(X)$. Yet both sides are
+empty: relative to $\Req(X)$, and to $\Req(X) \cup \Req(Y)$, the label
+$\sy g^+$ is required, and no label is a partner of it. For $X'$ and $Y'$:
+the label $\ell$ is on $A \setminus B$, it does not lie in $\Req(X)$, and
+no two instances of $[\ell]$ can be linked, as $\ell$ is not complementary
+to itself; so the lone instance of $[\ell]$ is the one class of $X'_A$,
+and it stays a class on $B$ relative to $\Req(X) \cup \Req(Y)$, as its
+symbol is not in $B$. On $A \cup B$, $\ell$ is required, as it lies in
+$\Req(Y)$, and no label of $X' + Y'$ is a partner of it, so
+$(X' + Y')_{A \cup B}$ has no class.
+\end{proof}
+
+When $A \subseteq B$, a weaker condition than (P1) suffices. Say that a
+programme $W$ is \emph{separated from $X$ on $A$} when no label of $X$
+that lies in $\Req(X)$ and has its symbol in $A$ is complementary to a
+label of $W$. For $A \subseteq B$ and $W$ separated from $X$ on $A$,
+expansion is an equivalence, with the quasi-inverse collapse, and
+$(X_A + W)_B \simeq (X + W)_B$ (\compI, Theorem ``The staging theorem'').
+Separation cannot be weakened either.
+
+\begin{proposition}[Witnesses for separation]%
+\label{prop:separation-witnesses}
+Let $X$ and $W$ be programmes and $A \subseteq B$ sets of symbols.
+Whenever separation fails, staging fails for programmes with the same
+requirements: if it fails at a label $\ell$ of $X$ and a label $w$ of $W$,
+let $X'$ have the one list $[\ell]$ and the requirement $\Req(X)$, and
+$W'$ the one list $[w]$ and the requirement $\Req(W)$, each list labelled
+by itself. Then $(X' + W')_B$ has a class, and $(X'_A + W')_B$ has none.
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+$X'$ and $W'$ are programmes, with the requirements of $X$ and of $W$,
+since $\Req(\{\ell\}) \subseteq \Req(X)$ and $\Req(\{w\}) \subseteq
+\Req(W)$ by the representation invariant. Both labels have their symbol in
+$A \subseteq B$; $w$ lies in $\Req(\{\ell\}) \subseteq \Req(X)$, being
+complementary to $\ell$; and neither label is complementary to itself, so
+no two instances of $[\ell]$, or of $[w]$, can be linked. So $X'_A$ has
+no object, the lone instance of $[\ell]$ being incomplete on $A$; over
+$X'_A + W'$, the lone instance of $[w]$, whose label lies in $\Req(X) \cup
+\Req(W)$, is incomplete on $B$; and $[\ell]$ linked to $[w]$ is accepted
+over $X' + W'$, with no unlinked occurrence.
+\end{proof}
+
+Which direct classes does the staged execution reach? To see it, cut a
+direct interaction into the parts that the first stage could have
+executed. Let $P$ and $Q$ be plain programmes, executed by parts
+under a completion: $P$ on $A$, and then $Q$ beside the plain residuals on
+$B \supseteq A$, with the staged and direct executions $\St$ and $\Dir$ of
+\compI, Definition ``Plain staging''. For each class $\kappa$ of the first
+stage, let $\delta_\kappa$ be a representative and $r_\kappa$ its plain
+residual, the clause of $\kappa$ in $r(P^\gamma_A)$. In an interaction
+over $Q + P$, a \emph{$P$-instance} is an instance of a clause of $P$, and
+a \emph{$Q$-instance} one of a clause of $Q$; a \emph{block} is a
+connected component of the graph whose vertices are the $P$-instances and
+whose edges are the links on $A$ between them, and a \emph{cross link}
+joins a $Q$-instance to a $P$-instance. Expansion replaces each instance
+of a clause $r_\kappa$ by a copy of $\delta_\kappa$.
+
+\begin{example}[A faithful staging]\label{ex:blocks}
+Under completeness, first on $\{\sy b\}$ and then on all symbols, let
+\begin{leftdisplay}
+&\rowlabel{parts} && P = [\sy b^+, \sy e^+] + [\sy b^-], \qquad
+  Q = [\sy e^-, \sy d],\\
+&\rowlabel{first stage} && r(P^{\cp}_{\sy b}) = [\sy e^+], \text{ the
+  class of } \delta_\kappa = [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-],\\
+&\rowlabel{both sides} && \St = \Dir = [\sy d].
+\end{leftdisplay}
+The direct class $[\sy e^-, \sy d] \lk{\sy e} [\sy b^+, \sy e^+] \lk{\sy b}
+[\sy b^-]$ has one block, $\delta_\kappa$, and one cross link, on $\sy e$.
+Replacing the block by an instance of $r_\kappa = [\sy e^+]$ gives the
+staged class, and expansion goes back. Under structural maximality on all
+symbols the classes are the same. Here $\sy b$ is private to $P$, while a
+first stage on all symbols under completeness would strand $\sy e^+$.
+\end{example}
+% status: by hand, proof in the paper
+
+Replacing each block of a direct interaction by an instance of the clause
+of its class \emph{collapses} it to a staged one, once every block is an
+interaction that the first stage accepts. For programmes in general, one
+condition on labels and the requirement, separation, makes every block
+accepted, and so makes collapse invert expansion (\compI, Theorem ``The
+staging theorem'').
+
+\subsection{Counting stages}\label{sup:counting}
+
+How many classes does a two-stage execution have when both stages, and
+the direct execution, have one requirement? We work in a
+contraction system that satisfies (C1)--(C4) (\compI, Definition
+``Contraction systems''), with a fixed set of types $\selr$. A link, and
+the pair of complementary types at its ends, is \emph{free} when neither
+type is in $\selr$, and \emph{forced} otherwise; in an execution for the
+selection $(m, \selr)$ of a multiplicity $m$, a free link on $f$ carries
+one of the stage marks $1, \dots, m_f$, and a forced link the one mark
+$1$. Groupoids over the groupoid of
+configurations $\Rk$, maps and equivalences over $\Rk$, and the generic
+groupoid $\Rk^L$ of a set of types $L$ are those of \compI, Section
+``Staging''; so are the execution $\Int_\sel(X)$ of a groupoid $X$ over
+$\Rk$ for a selection $\sel$ (\compI, Definitions ``Selections'' and
+``The two groupoids of a selection''), the multiplicities $m$, with their
+supports $|m|$, the selections $(m, \selr)$ and their stage marks (\compI,
+Definition ``Multiplicities''), and the conditions \textup{(R0$_L$)} and
+\textup{(R$_L$)} (\compI, Definition ``Realisation''). A set of types $L$
+is \emph{covering} on a set of symbols $H$ relative to $\selr$ when every
+two complementary types in $L$ whose symbol lies in $H$, possibly one
+type complementary to itself, include one in $\selr$.
+
+Executions with one requirement compose by adding multiplicities:
+expansion is an equivalence over $\Rk$
+\begin{leftdisplay}
+\Expand \colon \Int_{(m', \selr)}\bigl(\Int_{(m, \selr)}(X)\bigr) \to
+  \Int_{(m + m', \selr)}(X),
+\end{leftdisplay}
+with the quasi-inverse collapse, that keeps weights and degrees, and a
+free link on $f$ formed in the second stage with the stage mark $c'$ gets
+the stage mark $m_f + c'$ (\compI, Theorem ``Staging adds
+multiplicities''). We write an object of $\Int_{(m, \selr)}(X)$ as
+$(\Delta, c)$, with $c$ its marks. Forgetting them is a map over $\Rk$
+that keeps weights and degrees,
+\begin{leftdisplay}
+U_m \colon \Int_{(m, \selr)}(X) \to \Int_{(|m|, \selr)}(X), \qquad
+(\Delta, c) \mapsto \Delta,
+\end{leftdisplay}
+and for sets of symbols $A$ and $B$ the two-stage execution is compared
+with the direct one by
+\begin{leftdisplay}
+\Theta_{A,B} := U_{1_A + 1_B} \circ \Expand \colon
+  \Int_{(B, \selr)}\bigl(\Int_{(A, \selr)}(X)\bigr) \to
+  \Int_{(A \cup B, \selr)}(X)
+\end{leftdisplay}
+(\compI, Corollary ``Forgetting stage marks'').
+
+We count the classes with weights. For an object $\Delta$ of
+$\Int_{(|m|, \selr)}(X)$, let
+$N_m(\Delta)$ be the product of the numbers $m_f$ over the free links of
+$\Delta$, $f$ the symbol of each link: the number of its stage marks for
+$m$. For two sets of symbols, $N_{1_A + 1_B}(\Delta) = 2^{|\fr(\Delta)|}$,
+where $\fr(\Delta)$ is the set of the free links of $\Delta$ on $A \cap B$.
+For a groupoid $Y$ over $\Rk$, a configuration $C$ and a degree $d$, let
+\begin{leftdisplay}
+\mu_Y(C, d) := \sum_{[y]} \frac{w(y)}{|\Aut(y)|} \in [0, \infty],
+\end{leftdisplay}
+summed over the classes of the objects $y$ of $Y$ over $C$ of degree $d$.
+An equivalence over $\Rk$ that keeps weights and degrees keeps $\mu$.
+
+\begin{corollary}[Counting stages]\label{cor:counting-stages}
+Let $m$ be a multiplicity and $X$ a groupoid over $\Rk$.
+\begin{enumerate}
+\item For every object $\Delta$ of $\Int_{(|m|, \selr)}(X)$, the classes of
+  the objects $\Gamma$ of $\Int_{(m, \selr)}(X)$ with
+  $U_m(\Gamma) \cong \Delta$ satisfy
+  \begin{leftdisplay}
+  \sum_{[\Gamma]} \frac{1}{|\Aut(\Gamma)|} =
+    \frac{N_m(\Delta)}{|\Aut(\Delta)|}.
+  \end{leftdisplay}
+\item Let $A_1, \dots, A_n$ be sets of symbols, $n \ge 0$,
+  $m := 1_{A_1} + \dots + 1_{A_n}$, and let $Y$ be the execution of $X$ on
+  $A_1$, then on $A_2$, and so on to $A_n$, each relative to $\selr$. Then
+  \begin{leftdisplay}
+  \mu_Y(C, d) = \sum_{[\Delta]} N_m(\Delta)\, \frac{w(\Delta)}{|\Aut(\Delta)|},
+  \end{leftdisplay}
+  summed over the classes of $\Int_{(A_1 \cup \dots \cup A_n, \selr)}(X)$
+  over $C$ of degree $d$: each class counts once for each way of assigning
+  its free links to stages that execute their symbols.
+\item In stellar resolution, let $\ell$ and $\ell'$ be complementary
+  literals on a symbol of $A$, neither in $\selr$, let $\nu$ rename the
+  variables of $\ell'$ apart from those of $\ell$, and let $K$ be the plain
+  programme with the one clause $[\ell, \ell'[\nu]]$. After $k \ge 1$
+  executions of $K$ on $A$ relative to $\selr$, the classes over $[\,]$ give
+  \begin{leftdisplay}
+  \sum_{[\kappa]} \frac{z^{n(\kappa)}}{|\Aut(\kappa)|} = -\log(1 - kz).
+  \end{leftdisplay}
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+In (2), one execution with the multiplicity $m$ replaces the $n$ stages.
+In (3), the classes over $[\,]$ of one execution are the cycles of
+$j \ge 1$ instances of $K$, with the $j$ rotations as automorphisms, and a
+cycle has $j$ free links, hence $k^j$ choices of marks; and
+$\sum_{j \ge 1} k^j z^j/j = -\log(1 - kz)$.
+
+\begin{proof}
+(1) is the count of \compI, Proposition ``Comparing selections'', for
+the selection $(m, \selr)$: its markings of $\Delta$ are the choices of
+stage marks, and $N_{(m, \selr)}(\Delta) = N_m(\Delta)$, as a forced link
+has one mark.
+
+(2) Since $(A_i, \selr) = (1_{A_i}, \selr)$, expansion (\compI, Theorem
+``Staging adds multiplicities''), applied $n - 1$ times, with execution
+carrying equivalences over $\Rk$ to equivalences (\compI, Lemma ``Maps
+and equivalences''), if $n \ge 1$, and the equivalence
+$\iota_X \colon X \to \Int_{(0, \selr)}(X)$ of the same theorem if
+$n = 0$, make $Y$
+equivalent over $\Rk$ to $\Int_{(m, \selr)}(X)$, keeping weights and
+degrees; so they have the same $\mu$. The support of $m$ is
+$A_1 \cup \dots \cup A_n$. Group the classes of $\Int_{(m, \selr)}(X)$ over
+$C$ of degree $d$ by the classes of their images under $U_m$, which have
+the same residual, weight and degree. By (1) the classes over the class of
+$\Delta$ contribute $w(\Delta)\, N_m(\Delta)/|\Aut(\Delta)|$, with
+$0 \cdot \infty = 0$ and $N_m(\Delta) \ge 1$. For a free link on $f$, $m_f$
+is the number of the sets $A_i$ that contain $f$.
+
+(3) By (2) with $m := k 1_A$, the left-hand side is
+$\sum_{[\Delta]} k^{j(\Delta)} z^{n(\Delta)}/|\Aut(\Delta)|$, over the
+classes of $\Int_{A,\selr}(K)$ over $[\,]$, where $j(\Delta)$ is the number
+of
+the free links of $\Delta$; all weights are $1$. Each instance of $K$ has
+two positions, with the labels $\ell$ and $\ell'[\nu]$, and no literal is
+complementary to itself; so a link joins a position of label $\ell$ to one
+of label $\ell'[\nu]$, and it is free, as neither label is in $\selr$,
+which is closed under renaming. An object over $[\,]$ links every position,
+so its links send each instance to the instance whose second position is
+linked to its first, a permutation, which is one cycle as the object is
+connected. A cycle of $j \ge 1$ instances is solvable: the equation of each
+link relates the value of $\ell$ at one instance to that of $\ell'[\nu]$ at
+the same or another one, these two values have no variable in common, and
+the equations of distinct links have no variable in common; each equation
+is solvable, as $\ell$ and $\ell'$ are complementary, so they are solvable
+together. Any two cycles of $j$ instances are isomorphic, and the
+automorphisms of one are the bijections of its instances that commute with
+the cycle, with identity morphisms, as $K$ has only identities: the $j$
+rotations. A cycle of $j$ instances has degree $j$ and $j$ free links. So
+the left-hand side is $\sum_{j \ge 1} k^j z^j/j = -\log(1 - kz)$.
+\end{proof}
+
+With two sets of symbols $A$ and $B$, let $\mathcal{T}(X)$ be the
+groupoid of the pairs $(\Delta, \Lambda)$ of an object $\Delta$ of
+$\Int_{(A \cup B, \selr)}(X)$ and a set $\Lambda \subseteq \fr(\Delta)$,
+whose morphisms $(\Delta, \Lambda) \to (\Delta', \Lambda')$ are the
+morphisms $\Delta \to \Delta'$ that carry $\Lambda$ onto $\Lambda'$, over
+$\Rk$ by the residual of $\Delta$ and with its weight and degree. The
+two-stage execution
+\begin{leftdisplay}
+\Int_{(B, \selr)}\bigl(\Int_{(A, \selr)}(X)\bigr)
+\end{leftdisplay}
+is equivalent over $\Rk$ to $\mathcal{T}(X)$, keeping weights and degrees,
+with $\Lambda$ the set of the free links on $A \cap B$ formed in the
+second stage, those with the stage mark $2$ (\compI, Theorem ``Staging
+adds multiplicities''). The classes of $\mathcal{T}(X)$ over one direct
+class are counted as follows.
+
+\begin{corollary}[Two stages, counted]\label{cor:two-stages-counted}
+Let $A$ and $B$ be sets of symbols, $X$ a groupoid over $\Rk$, and
+$\Delta$ an object of $\Int_{(A \cup B, \selr)}(X)$. The classes of the
+pairs $(\Delta', \Lambda)$ of $\mathcal{T}(X)$ with $\Delta' \cong \Delta$
+satisfy
+\begin{leftdisplay}
+\sum_{[(\Delta', \Lambda)]} \frac{1}{|\Aut(\Delta', \Lambda)|} =
+  \frac{2^{|\fr(\Delta)|}}{|\Aut(\Delta)|}.
+\end{leftdisplay}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+For $1_A + 1_B$, a free link on $A \cap B$ has the stage mark $1$ or $2$,
+and every other link the mark $1$. So $(\Delta, c) \mapsto
+(\Delta, c^{-1}(2))$ is an isomorphism over $\Rk$ from
+$\Int_{(1_A + 1_B, \selr)}(X)$ onto $\mathcal{T}(X)$, and it carries the
+objects $\Gamma$ with $U_{1_A + 1_B}(\Gamma) \cong \Delta$ onto the pairs
+$(\Delta', \Lambda)$ with $\Delta' \cong \Delta$, with their automorphism
+groups. Corollary~\ref{cor:counting-stages}(1) for $m := 1_A + 1_B$, with
+$N_m(\Delta) = 2^{|\fr(\Delta)|}$, gives the identity.
+\end{proof}
+
+When is a two-stage execution of $\Delta$ unique? Exactly when no free link
+on $A \cap B$ can be moved from one stage to the other.
+
+\begin{corollary}[Unique factorisation]\label{cor:factorisation}
+Let $A$ and $B$ be sets of symbols, $X$ a groupoid over $\Rk$, and
+$\Delta$ an object of $\Int_{(A \cup B, \selr)}(X)$. A
+\emph{factorisation} of $\Delta$ is an object $\Gamma$ of
+$\Int_{(B, \selr)}(\Int_{(A, \selr)}(X))$ with an isomorphism
+$\xi \colon \Theta_{A,B}(\Gamma) \to \Delta$; a morphism
+$(\Gamma, \xi) \to (\Gamma', \xi')$ is a morphism
+$\zeta \colon \Gamma \to \Gamma'$ with
+$\xi' \circ \Theta_{A,B}(\zeta) = \xi$. Let $\Fact(\Delta)$ be the
+groupoid of the factorisations of $\Delta$.
+\begin{enumerate}
+\item $\Fact(\Delta)$ is equivalent to the discrete groupoid on the subsets
+  of $\fr(\Delta)$; the subset of $(\Gamma, \xi)$ is the image under $\xi$
+  of the set of the links on $A \cap B$ that the second stage of $\Gamma$
+  forms. So, up to isomorphism, $\Delta$ has $2^{|\fr(\Delta)|}$
+  factorisations, each with only the identity as automorphism.
+\item The factorisations whose second stage forms no link on $A$ form a
+  contractible groupoid: there is one, and between any two of them exactly
+  one morphism. Collapse along the links on $A$ gives one.
+\item Every $\Fact(\Delta)$, for every groupoid $X$ over $\Rk^L$, is
+  contractible if $L$ is covering on $A \cap B$ relative to $\selr$; under
+  \textup{(R$_L$)}, only then.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+As $\Theta_{A,B} = U_{1_A + 1_B} \circ \Expand$ and expansion is an
+equivalence, $\Fact(\Delta)$ is equivalent to the groupoid of the same
+pairs for $U_{1_A + 1_B}$, which is equivalent to the discrete groupoid of
+the choices of stage marks of $\Delta$ (\compI, Proposition ``Comparing
+selections''). So every execution on $A \cup B$
+is, in exactly one way up to unique isomorphism, an execution on $B$ whose
+links avoid $A$, over executions on $A$, and collapse computes it. The
+classes of two-stage executions whose expansions are isomorphic to $\Delta$
+can be fewer than $2^{|\fr(\Delta)|}$, since automorphisms of $\Delta$ may
+exchange the subsets (Corollary~\ref{cor:two-stages-counted}).
+
+\begin{proof}
+Let $\sel := (1_A + 1_B, \selr)$, so that $\Theta_{A,B} = U_\sel \circ
+\Expand$. A marking of
+$\Delta$ for $\sel$ marks each free link on $A \cap B$ with $1$ or $2$ and
+every other link with $1$, so it is the subset of $\fr(\Delta)$ that it
+marks $2$; in an expansion, the links marked $2$ are the free links on
+$A \cap B$ formed in the second stage (\compI, Theorem ``Staging adds
+multiplicities'').
+
+(1) Sending $(\Gamma, \xi)$ to $(\Expand(\Gamma), \xi)$ is a functor from
+$\Fact(\Delta)$ to the groupoid of the pairs $(\Gamma', \xi')$ of an
+object $\Gamma'$ of $\Int_\sel(X)$ and an isomorphism
+$\xi' \colon U_\sel(\Gamma') \to \Delta$, whose morphisms
+$\zeta \colon \Gamma' \to \Gamma''$ satisfy
+$\xi'' \circ U_\sel(\zeta) = \xi'$. It is fully faithful
+because $\Expand$ is, and essentially surjective because $\Expand$ is: a
+pair $(\Gamma', \xi')$ receives the isomorphism $e$ from
+$(\Expand(\Gamma), \xi' \circ U_\sel(e))$ for any isomorphism
+$e \colon \Expand(\Gamma) \to \Gamma'$. The groupoid of these pairs is
+equivalent to the discrete groupoid on the markings of $\Delta$, by moving
+the marks along $\xi'$ (\compI, Proposition ``Comparing selections''). So
+$\Fact(\Delta)$ is
+equivalent to the discrete groupoid on the subsets of $\fr(\Delta)$, which
+has $2^{|\fr(\Delta)|}$ objects, each with only its identity, and the
+subset of $(\Gamma, \xi)$ is the image under $\xi$ of the set of the links
+on $A \cap B$ that the second stage of $\Gamma$ forms.
+
+(2) A second stage forms no link on $A$ exactly when it forms none on
+$A \cap B$, that is, when the subset is empty; by (1) these factorisations
+form a contractible groupoid. Let $(\Delta, 1)$ be $\Delta$ with the stage
+mark $1$ on every link, an object of $\Int_\sel(X)$. For the selection
+$(A, \selr)$, a link with the mark $1$ is of the first stage exactly when
+its symbol lies in $A$, so the first-stage components of $(\Delta, 1)$ are
+those of its links on $A$, and $\Gamma := \Collapse(\Delta, 1)$ forms its
+links on $A$ in the first stage. With the canonical renaming $\xi$ from
+$\Expand(\Gamma)$ to $(\Delta, 1)$ (\compI, Theorem ``Two stages are one
+marked stage''), with its marks forgotten, $(\Gamma, \xi)$ is such a
+factorisation.
+
+(3) By (1), every $\Fact(\Delta)$ at $X$ is contractible exactly when no
+object of $\Int_{(A \cup B, \selr)}(X)$ has a free link on $A \cap B$, a
+link with two marks for $\sel$, that is, exactly when $U_\sel$ is an
+isomorphism at $X$. By \compI, Proposition ``Comparing selections'',
+$U_\sel$ is an isomorphism at every groupoid over $\Rk^L$ if $\sel$ is
+simple on $L$, and, under \textup{(R$_L$)}, only then; and $\sel$ is
+simple on $L$ exactly when $L$ is covering on $A \cap B$ relative to
+$\selr$.
+\end{proof}
+
+Is executing twice on the same symbols the same as executing once? For a
+programme, $(X_A)_A \simeq X_A$ (\compI, Corollary ``The laws''). With one
+requirement it depends again on covering. Say that $A$ is \emph{inert} in
+a groupoid $Y$ over $\Rk$ when $Y$ is inert for the selection
+$(A, \selr)$ (\compI, Lemma ``Lone instances''): no type of $Y$ on $A$ is in
+$\selr$, and no type of $Y$ on $A$ is complementary to a type of $Y$ on
+$A$, itself included.
+
+\begin{theorem}[Idempotence]\label{thm:idempotence}
+Let $L$ be a set of types and $A$ a set of symbols.
+\begin{enumerate}
+\item If $A$ is inert in a groupoid $Y$ over $\Rk$, then
+  $\iota_Y \colon Y \to \Int_{(A, \selr)}(Y)$ is an equivalence over
+  $\Rk$, natural in maps between such groupoids.
+\item If $L$ is covering on $A$ relative to $\selr$, then $A$ is inert in
+  $\Int_{(A, \selr)}(X)$ for every groupoid $X$ over $\Rk^L$; under
+  \textup{(R0$_L$)}, only then.
+\item If $L$ is covering on $A$ relative to $\selr$, execution on $A$ is
+  idempotent on groupoids over $\Rk^L$: its values are groupoids in which
+  $A$ is inert, on which it is equivalent to the identity by (1), and
+  $\Theta_{A,A}$ is a quasi-inverse of $\iota$ at its values. If $\selr$
+  contains every type on $A$, as under completeness, $A$ is inert in $Y$
+  exactly when no type of $Y$ is on $A$.
+\item If $L$ is not covering on $A$ relative to $\selr$ and the system
+  satisfies \textup{(R$_L$)}, there is a groupoid $X$ over $\Rk^L$ with one
+  object and one morphism, of degree $1$, for which no equivalence over
+  $\Rk$ that keeps degrees relates
+  $\Int_{(A, \selr)}(\Int_{(A, \selr)}(X))$ and $\Int_{(A, \selr)}(X)$; and
+  none at all if neither of the two types at which covering fails is
+  complementary to itself. In stellar resolution, for
+  $K = [\sy c^+, \sy c^-]$, $\selr = \emptyset$ and $A = \{\sy c\}$, the
+  classes over $[\,]$ give the series $-\log(1 - z)$ for one execution and
+  $-\log(1 - 2z)$ for two.
+\item Let the system satisfy \textup{(R$_L$)}, and let
+  $\ell, \ell' \in L$ be complementary types on $A$ with $\ell \in \selr$.
+  Let $X$ have one object, with only its identity, over a configuration
+  $D$ on two positions, of types $\ell$ and $\ell'$, that contracts along
+  its pair. There is no map over $\Rk$ from $X$ to
+  $\Int_{(A, \selr)}(X)$, and none from $\Int_{(A, \selr)}(X)$ to $X$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Items (1) to (3) rest on survivors: the types on $A$ of a residual are
+never required (\compI, Lemma ``Inert survivors''), and when $L$ is covering on $A$ no
+two of them are complementary; a groupoid in which $A$ is inert has only
+lone instances (\compI, Lemma ``Lone instances''). Item (4) is the
+necessity of covering in the general form of \compI, Theorem ``The
+staging theorem'', with $B = A$, and its series are
+Corollary~\ref{cor:counting-stages}(3) for $k = 1$ and $k = 2$. For (5),
+$D$ has a position of type $\ell$, which is required, and no residual of
+$\Int_{(A, \selr)}(X)$ has one; and $\Int_{(A, \selr)}(X)$ has an object
+over a configuration on no position, the loop on $D$, and $X$ has none.
+
+\begin{proof}
+(1) $A$ is inert in $Y$ exactly when $Y$ is inert for $(A, \selr)$, so
+this is \compI, Lemma ``Lone instances'', which also keeps weights and
+degrees.
+
+(2) Let $X$ lie over $\Rk^L$. A type of $\Int_{(A, \selr)}(X)$ is the type
+of a position of a residual, which is the type of that position in the
+product of the configurations of the family, by (C1); so it lies in $L$,
+and by \compI, Lemma ``Inert survivors'' it is not in $\selr \cap \Types_A$. So no
+type of $\Int_{(A, \selr)}(X)$ on $A$ is in $\selr$, and if one of them
+were complementary to one of them, itself included, covering would put one
+of the two in $\selr$: $A$ is inert. Conversely, let $\ell, \ell' \in L$,
+possibly equal, be complementary types on $A$, neither in $\selr$. Under
+(R0$_L$), let $X$ have two objects, of weight and
+degree $1$ and with only their identities, over configurations on one
+position of type $\ell$ and on one position of type $\ell'$. Their lone
+instances are objects of $\Int_{(A, \selr)}(X)$, as nothing is required at
+their positions and $C/\emptyset = C$, and their residuals have the
+complementary types $\ell$ and $\ell'$ on $A$. So $A$ is not inert in
+$\Int_{(A, \selr)}(X)$.
+
+(3) Let $X$ lie over $\Rk^L$ and $Y := \Int_{(A, \selr)}(X)$. By (C1), $Y$
+lies over $\Rk^L$, and by (2) $A$ is inert in $Y$, so
+$\iota_Y \colon Y \to \Int_{(A, \selr)}(Y)$ is an equivalence by (1). The
+composite $\Theta_{A,A} \circ \iota_Y$ sends $\Delta$ to the expansion of
+its lone instance, which is $\Delta$ with each instance $u$ renamed
+$(1, u)$ and its marks, all $1$, forgotten; the renaming
+$(1, u) \mapsto u$, with identity morphisms, is a natural isomorphism over
+$\Rk$ from $\Theta_{A,A} \circ \iota_Y$ to the identity. As $\iota_Y$ is
+an equivalence, $\Theta_{A,A}$ is a quasi-inverse of it. If $\selr$
+contains every type on $A$, the first condition of inertness says that no
+type of $Y$ is on $A$, and then the second holds.
+
+(4) The general form of \compI, Theorem ``The staging theorem'' compares
+the executions of the selections $(A, \selr_1)$, then $(B, \selr_2)$, with
+that of $(A \cup B, \selr_2)$, under two conditions: (a), that the first
+stage requires on $A \setminus B$ the same types of $L$ as the direct
+execution, and on $A \cap B$ only types that it requires; and (b), that
+$L$ is covering on $A \cap B$ relative to $\selr_1$; and it shows each of
+them needed. With $B := A$ and $\selr_1 = \selr_2 := \selr$, condition (a)
+holds, and (b) is covering on $A$ relative to $\selr$; so (4) is the
+necessity of (b) stated there. The series are
+Corollary~\ref{cor:counting-stages}(3) for $\ell = \sy c^+$ and
+$\ell' = \sy c^-$, which have no variable, with $k = 1$ and $k = 2$;
+nothing is required relative to $\emptyset$.
+
+(5) A map over $\Rk$ from $X$ to $\Int_{(A, \selr)}(X)$ would give an
+isomorphism of $\Rk$ from $D$ to the residual of an object; isomorphisms
+of $\Rk$ keep types, and by \compI, Lemma ``Inert survivors'' no residual has a
+position of type $\ell$, which lies in $\selr \cap \Types_A$. The one
+instance of the object of $X$, with its pair linked, is an object of
+$\Int_{(A, \selr)}(X)$: the pair has a mark, as its symbol is in $A$; it
+is solvable by (C2), as $D$ contracts along it; it leaves no position
+unlinked; and one instance is connected. Its residual is a configuration on
+no position, and a map over $\Rk$ from $\Int_{(A, \selr)}(X)$ to $X$ would
+give an isomorphism of $\Rk$ from it to $D$, which has two positions.
+\end{proof}
+
+So when the system satisfies \textup{(R$_L$)} and $L$ is covering on $A$
+relative to $\selr$ and has two complementary types on $A$, one of which
+is then in $\selr$, execution on $A$ is a retraction onto the groupoids in
+which $A$ is inert that is neither a reflection nor a coreflection: by
+(5), the groupoid $X$ there admits neither the component of a unit, a map
+$X \to \Int_{(A, \selr)}(X)$, nor that of a counit, a map
+$\Int_{(A, \selr)}(X) \to X$, natural or not. This is the case in stellar
+resolution under completeness whenever $L$ has two complementary types on
+$A$.
+
+\subsection{What staging uses}\label{sec:staging-uses}
+
+Which of the assumptions do the staging results need, those of \compI\ and
+those above, and can any of them be dropped? Table~\ref{staging:tab:uses}
+lists the axioms that each proof uses.
+
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\textwidth}{@{}Xl@{}}
+\toprule
+Result & Axioms used\\
+\midrule
+In \compI: Lemma ``Maps and equivalences''; Proposition ``Comparing
+  selections'', parts~(1) to~(3), but the last sentence of~(3); Corollary
+  ``Forgetting stage marks'', parts~(1) and~(2), but the last sentence
+  of~(2) & (C2)\\
+In \compI: Lemma ``Lone instances''; Corollary ``Sums''. Here:
+  Theorem~\ref{thm:idempotence}(1) & (C2), $C/\emptyset = C$\\
+In \compI: Lemma ``Inert survivors'', part~(1). Here:
+  Theorem~\ref{thm:idempotence}(2), its first half & (C1)\\
+In \compI: Theorem ``Staging one configuration'' & (C1), (C2), (C4)\\
+In \compI: Lemma ``Contraction of products''; Theorem ``Families'' &
+  (C2)--(C4)\\
+In \compI: Theorem ``Two stages are one marked stage''; the general
+  form of Theorem ``The staging theorem'', its sufficient conditions;
+  Proposition ``Coherence''; the other results
+  on multiplicities, there and in Section~\ref{sup:counting}, but those
+  below & (C1)--(C4)\\
+In \compI: Proposition ``Comparing selections'', the first sentence of
+  part~(4); the general form of Theorem ``The staging theorem'', the
+  necessity of~(a). Here: Theorem~\ref{thm:idempotence}(2), its second
+  half & (R0$_L$), $C/\emptyset = C$\\
+In \compI: Proposition ``Comparing selections'', the last sentence of
+  part~(3) and the rest of part~(4); the general form of Theorem ``The
+  staging theorem'', the necessity of~(b), and its exactness criterion,
+  from equivalence at the generic groupoid to covering; Corollary
+  ``Forgetting stage marks'', the last sentence of part~(2). Here:
+  Corollary~\ref{cor:factorisation}(3), its second half;
+  Theorem~\ref{thm:idempotence}(4) and~(5) & (R$_L$)\\
+The results for programmes, in \compI, Section ``Staging'' & the
+  stellar instance\\
+\bottomrule
+\end{tabularx}
+\caption{The axioms that the proofs of the staging results use, those of
+\compI, Section ``Staging'', and those of Section~\ref{sup:counting}. A
+result in a row also uses the axioms of the results it cites; the rows
+with realisation use it to build the smallest groupoid on which a
+condition fails.}
+\label{staging:tab:uses}
+\end{table}
+
+In stellar resolution, the assumptions come from eight properties of the
+calculus: \emph{one requirement} for the stages and the direct execution;
+\emph{separate instances}, as distinct instances of an interaction share
+no variable (\compI, Definition ``Interactions over programmes''); \emph{principal residuals},
+as every solvable set of equations has a principal unifier
+(\compI, Lemma ``Principal unifiers''); \emph{connectedness} of the accepted
+interactions; \emph{requirement by symbol}, as an execution on $H$ relative
+to a requirement $\selr$ must link exactly the occurrences whose labels are
+literals of $\selr$ with their symbols in $H$;
+\emph{labels kept} by residuals (\compI, Definition ``Residuals'');
+\emph{covering} on the symbols executed twice; and \emph{symmetries kept},
+as the second stage executes the first with all its isomorphisms. Three of
+them are axioms: labels kept is (C1), separate instances is (C3), and
+principal residuals make contraction a function on configurations, which
+satisfies (C4) by staged unification (\compI, Lemma ``Stellar resolution
+is a contraction system''). Two are part of the definition of execution
+(\compI, Definition ``The two groupoids of a selection''): an execution is
+connected, and the second stage executes the groupoid $\Int_\sel(X)$ with
+all its morphisms. The other three are conditions on the selections, not
+properties of contraction. Requirement by symbol is the form
+$\selr \cap \Types_A$ of the required types of the selection
+$(A, \selr)$; one requirement and covering are conditions (a) and (b) of
+the general form of \compI, Theorem ``The staging theorem'', which lets
+the requirement change between the stages as long as (a) holds. Axiom
+(C2) is of another kind: the residual of an execution (\compI, Definition
+``The two groupoids of a selection'') is a functor because of it, since
+$\res(g) = p(g)|$ is a morphism of $\Rk$
+exactly when (C2) holds for $p(g)$ at the matching. It makes the statements
+of this section meaningful, and we do not separate it by an example.
+
+\begin{proposition}[Each property is needed]\label{prop:staging-witnesses}
+In each item below, the change stated there breaks the axiom or the
+property named. In each item but (5), staging fails: the two-stage
+execution, by the selections of $A$ and then of $B$, and the direct
+execution, by the selection of $A \cup B$, are not equivalent over $\Rk$.
+In (5), staging holds where realisation makes it fail. Every list is
+labelled by itself and every programme is plain; $\sy a$, $\sy b$ and
+$\sy d$ are distinct constants; $\sy g$ is a symbol other than $\sy a$ and
+$\sy b$; under \emph{completeness} the requirement is the set of all
+literals, presented by $\{f^s(x) : f \in \Sym,\ s \in \{+, -\}\}$
+(\compI, Definition ``The two completions'').
+\begin{enumerate}
+\item \emph{Without \textup{(C1)}: labels become values.} Change: in
+  stellar resolution, the type of each position of a configuration is its
+  value, so that a contraction relabels every remaining position by its new
+  value; (C2), (C3) and (C4) still hold, the last when $(C/N)/N'$ is read
+  as undefined if $N'$ is not a matching of $C/N$. Let
+  $X := [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)] + [\sy e^-(\sy b)]$,
+  with the requirement $\Req(X)$, $A := \{\sy c\}$ and
+  $B := \{\sy e\}$. The two-stage execution has one class, over
+  $[\sy e^+(\sy a)]$, with no link in the second stage, and the direct
+  execution is empty.
+\item \emph{Without \textup{(C3)}: instances share their variables.}
+  Change: the values of an interaction are those of its objects, not
+  renamed apart, and a contraction puts every value under its unifier.
+  Then (C3) fails: contracting $[\sy c^+(x), \sy e^+]\, [\sy c^-(\sy a)]$
+  along its link on $\sy c$, beside $[\sy c^+(x), \sy e^-]$, sends the $x$
+  of that list to $\sy a$ as well. Let
+  \begin{leftdisplay}
+  X &:= [\sy c^+(x), \sy e^+] + [\sy c^+(x), \sy e^-] + [\sy c^-(\sy a)]
+    + [\sy c^-(\sy b)],
+  \end{leftdisplay}
+  under completeness, with $A := \{\sy c\}$ and $B := \{\sy e\}$. Over
+  $[\,]$, the two-stage execution has four classes, and the direct execution
+  two.
+\item \emph{Without \textup{(C4)}.} Change: the types are $f^+$ and $f^-$,
+  for all symbols $f$, with $f^+ \dual f^-$ and the symbol $f$; a
+  configuration on $S$ is a map $S \to \Types$, transported by composition,
+  with the product on the tagged union; and $C/N$ is the restriction of $C$
+  to $S \setminus \bigcup N$ when $N$ has at most one pair, and undefined
+  otherwise. Then (C1)--(C3) and (R) hold, and (C4) fails. Let
+  $X := [\sy c^+, \sy e^+] + [\sy c^-] + [\sy e^-]$, with every type
+  required, $A := \{\sy c\}$ and $B := \{\sy e\}$. Over the configuration on
+  no position, the two-stage execution has one class, and the direct
+  execution none.
+\item \emph{Without principal residuals.} Change: terms are read modulo the
+  commutativity of $\sy g$, that is, modulo the least equivalence relation
+  $\approx$ on terms that is respected by pairing and has
+  $\sy g(t, t') \approx \sy g(t', t)$ for all terms $t$ and $t'$; a unifier
+  of a set of equations makes the two sides of each equation equivalent;
+  the residual of a solvable interaction is taken under a unifier chosen
+  for it; and the second stage executes one interaction chosen in each
+  class of the first stage, with its chosen residual and its automorphism
+  group. Let
+  \begin{leftdisplay}
+  X &:= [\sy c^+(\sy g(x, y)), \sy e^+(x)] + [\sy c^-(\sy g(\sy a,
+    \sy b))] + [\sy e^-(\sy a)] + [\sy e^-(\sy b)],
+  \end{leftdisplay}
+  under completeness, with $A := \{\sy c\}$ and $B := \{\sy e\}$. The
+  equation $\sy g(x, y) \eqd \sy g(\sy a, \sy b)$ has no principal unifier,
+  and the chosen unifiers break (C4). Whatever the choices, over $[\,]$ the
+  two-stage execution has one class, and the direct execution two.
+\item \emph{Without \textup{(R)}.} Change: the types and configurations of
+  (3), with $C/\emptyset := C$ and $C/N$ undefined for every nonempty
+  matching $N$. Then (C1)--(C4) and (R0) hold, and (R) fails. Every
+  execution is a lone instance, and for every set of types $\selr$ and all
+  sets of symbols $A$ and $B$, the map $\Theta_{A,B}$ of
+  Section~\ref{sup:counting} is an equivalence over $\Rk$ at every
+  groupoid over $\Rk$, whether or not $\Types$ is covering on $A \cap B$
+  relative to $\selr$. So for $L := \Types$, $\selr := \emptyset$ and
+  $A = B := \{\sy c\}$, $\Theta_{A,B}$ is an equivalence at the generic
+  groupoid $\Rk^L$ while $L$ is not covering on $A \cap B$: the exactness
+  criterion of \compI, Theorem ``The staging theorem'' fails in the
+  direction from equivalence at the generic groupoid to covering, and so
+  do the necessity of (b) in its general form and
+  Theorem~\ref{thm:idempotence}(4).
+\item \emph{Without connectedness.} Change: executions need not be
+  connected. Let $X := [\sy d]$, $A = B := \emptyset$, and let the
+  requirement be any set of types. Over $[\sy d, \sy d]$, the two-stage
+  execution has two classes, with no link, and the direct execution one.
+\item \emph{Without symmetries kept.}
+  \begin{enumerate}
+  \item Change: the second stage executes $(X_A)^\flat$, a skeletal
+    presentation of the first stage with every group trivial. Let
+    $X := [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-,
+    \sy d]$, with the requirement $\Req(X)$, $A := \{\sy b\}$ and
+    $B := \{\sy e\}$. Over $[\sy a, \sy d]$, the two-stage execution has two
+    classes, and the direct execution one.
+  \item Change: the second stage executes a skeletal presentation of $X_A$
+    in which each group is replaced by its image in the automorphism
+    group, in $\Rc$, of its residual. Let $X := [\sy c^+, \sy c^-]$, with
+    the requirement $\Req(X)$, $A := \{\sy c\}$ and
+    $B := \emptyset$. Both executions have infinitely many classes over
+    $[\,]$; in the two-stage execution every class has a trivial group, and
+    in the direct execution only one does.
+  \end{enumerate}
+\item \emph{Without requirement by symbol.} Change: the selection of a set
+  of symbols $H$ relative to $\selr$ requires every type in $\selr$,
+  whatever its symbol: it is $(\selm_H, \selr)$. Let
+  $X := [\sy c^+, \sy e^+] + [\sy c^-] + [\sy e^-]$, under completeness,
+  with $A := \{\sy c\}$ and $B := \{\sy e\}$. The two-stage execution is
+  empty, and the direct execution has one class, over $[\,]$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Each witness is checked by listing, in the two executions, the classes
+over one configuration, in the proof below. In (1) and (3), the two
+selections
+compose to the selection of $A \cup B$, as $A \cap B$ is empty, so the
+failure is that of \compI, Theorem ``Two stages are one marked stage''. In (2), the two
+interactions of the first stage that send $x$ to $\sy a$ and to $\sy b$
+form a family whose union is not solvable, so \compI, Theorem ``Families''
+fails: (C3) is what carries contraction from the parts of a family to the
+whole. In (4) the residual depends on
+the choice: $\sy g(x, y) \eqd \sy g(\sy a, \sy b)$ is solved by sending
+$x$ to $\sy a$ or to $\sy b$, and only the chosen one survives into the
+second stage. Item (5) concerns only the necessity statements, and (6) is
+the connectedness that \compI, Theorem ``Families'' needs. Item (7)(a) is
+\compI, Example ``Executing twice'', with the groups forgotten, and (7)(b)
+is \compI, Example ``A cycle of $m$ instances'', with the groups replaced
+by their actions. In (8) the two changed selections compose to the
+selection of $A$ alone, as every pair has an end required by the first.
+The conditions of the general form of \compI, Theorem ``The staging
+theorem'' are needed: one requirement fails in
+Proposition~\ref{prop:privacy-witnesses}(1), and covering fails for the
+clause $[\sy c^+, \sy c^-]$ executed twice on $\sy c$ relative to the
+empty requirement: over $[\,]$, the two stages give two classes with one
+instance, the loop formed in either stage, against one for a single
+execution (Theorem~\ref{thm:idempotence}(4)).
+
+\begin{proof}
+\emph{Plan.} In each item we list the classes of the two executions over
+one configuration and compare them: an equivalence over $\Rk$ induces a
+bijection between the classes, keeps the configuration of each class up to
+isomorphism, and gives isomorphisms between the automorphism groups of
+corresponding objects. Where an item says that axioms still hold, we
+check them first.
+
+(1) \emph{The axioms.} The change keeps the configurations, products and
+contractions of stellar resolution and changes only the types, which
+renumbering and products move with the values. The pairs of a matching
+hold complementary values, that is, literals with one symbol and opposite
+signs whose arguments have a common instance, so contraction along them is
+that of \compI, Definition ``Contraction along a matching'', and (C2) and (C3), which
+are equations between configurations, hold as in
+\compI, Lemma ``Stellar resolution is a contraction system''; so does $C/\emptyset = C$. For the rest of
+(C4), let $N \cup N'$ be a matching of $C$, with $N$ and $N'$ disjoint. If
+$C/(N \cup N')$ is defined, so is $C/N$, and the equations of $N'$ under
+$\theta_N$ have a unifier (\compI, Fact ``Staged unification''); so the
+values at each pair of $N'$ have a common instance, hence are
+complementary, $N'$ is a matching of $C/N$, and
+$(C/N)/N' = C/(N \cup N')$ by staged unification. If $C/(N \cup N')$ is
+undefined, then $C/N$ is undefined, or $N'$ is not a matching of $C/N$, or
+it is one and its equations under $\theta_N$ have no unifier, by staged
+unification again; in each case $(C/N)/N'$ is undefined. (C1) fails:
+contracting $[\sy c^+(\sy a), \sy c^-(x), \sy e^+(x)]$ along its pair on
+$\sy c$ gives $[\sy e^+(\sy a)]$, of the type $\sy e^+(\sy a)$, not
+$\sy e^+(x)$.
+
+\emph{The counts.} Let $O := \{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a),
+\sy e^-(\sy b)\}$, the expressions of $X$, so that $\Req(X) = \Req(O)$.
+Every literal of $O$ is in $\Req(O)$, as
+$\sy c^-(x)$ and $\sy c^+(\sy a)$ are complementary, and so are
+$\sy e^+(x)$ and $\sy e^-(\sy b)$. In the first stage, an object with an
+instance of $[\sy c^-(x), \sy e^+(x)]$ or of $[\sy c^+(\sy a)]$ links its
+literal on $\sy c$, and each instance has at most one. So the classes are
+$\delta := [\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$, solved
+by sending $x$ to $\sy a$, and the lone instance of $[\sy e^-(\sy b)]$,
+whose literal is not on $A$; both have trivial groups. Under the change,
+$\res(\delta) = [\sy e^+(\sy a)]$ has the type $\sy e^+(\sy a)$. In the
+second stage, $\sy e^+(\sy a)$ is not in $\Req(O)$, since the only literal
+of $O$ with the symbol $\sy e$ and the sign $-$ is $\sy e^-(\sy b)$, and
+$\sy a$ and $\sy b$ have no common instance; $\sy e^-(\sy b)$ is in
+$\Req(O)$; and $\sy e^+(\sy a)$ and $\sy e^-(\sy b)$ are not complementary,
+so no link joins them. So the one class is the lone instance of the class
+of $\delta$, over $[\sy e^+(\sy a)]$, with no link in the second stage. In
+the direct execution, an object with an instance of
+$[\sy c^-(x), \sy e^+(x)]$ links its two literals, which are required, to
+$\sy c^+(\sy a)$ and to $\sy e^-(\sy b)$, their only partners, and the
+equations $x \eqd \sy a$ and $x \eqd \sy b$ have no common unifier; and the
+required literal of an instance of $[\sy c^+(\sy a)]$ or of
+$[\sy e^-(\sy b)]$ can be linked only to an instance of
+$[\sy c^-(x), \sy e^+(x)]$. So the direct execution is empty.
+
+(2) \emph{The axiom.} Contracting $C\, C'$, with
+$C := [\sy c^+(x), \sy e^+]\, [\sy c^-(\sy a)]$ and
+$C' := [\sy c^+(x), \sy e^-]$, along the pair $N$ on $\sy c$ of $C$ puts
+every value under the unifier that sends $x$ to $\sy a$, and gives
+$[\sy e^+, \sy c^+(\sy a), \sy e^-]$, while $(C/N)\, C'$ is
+$[\sy e^+, \sy c^+(x), \sy e^-]$: (C3) fails.
+
+\emph{The counts.} Under completeness every literal is required. In the
+first stage, each instance has exactly one literal on $\sy c$, which must
+be linked. So an object is an instance of $[\sy c^+(x), \sy e^+]$ or of
+$[\sy c^+(x), \sy e^-]$ linked to an instance of $[\sy c^-(t)]$, for
+$t \in \{\sy a, \sy b\}$, with the equation $x \eqd t$ and the residual
+$[\sy e^+]$ or $[\sy e^-]$. These four classes have trivial groups, as
+their two instances carry distinct lists. In the second stage each residual
+has one literal, on $\sy e$, which must be linked; so an object is an
+instance carrying a class with the residual $[\sy e^+]$ linked on $\sy e$
+to one carrying a class with the residual $[\sy e^-]$. Each of the four
+such objects is solvable, as its equation is $\nil \eqd \nil$, and has the
+residual $[\,]$ and its one link on $\sy e$; no two are isomorphic, since
+an isomorphism carries each instance to one carrying an isomorphic class.
+In the direct execution every literal is linked. The links on $\sy e$ join
+the $\sy e^+$ of an instance of $[\sy c^+(x), \sy e^+]$ to the $\sy e^-$
+of an instance of $[\sy c^+(x), \sy e^-]$, and the links on $\sy c$ join
+each of these to its own instance of some $[\sy c^-(t)]$, which has no
+other literal. So a connected object has exactly four instances, of
+$[\sy c^-(t)]$, $[\sy c^+(x), \sy e^+]$, $[\sy c^+(x), \sy e^-]$ and
+$[\sy c^-(t')]$, in this order along its links. Under the change both
+literals $\sy c^+(x)$ carry the same variable $x$, so the equations
+$x \eqd t$ and $x \eqd t'$ are solvable together exactly when $t = t'$:
+two classes, both over $[\,]$, with trivial groups, as an automorphism
+fixes the instances of the two distinct middle lists and hence their
+neighbours.
+
+(3) \emph{The axioms.} The product is natural, associative, commutative
+and unital up to the bijections of tags, as maps to $\Types$ are
+transported by composition, and $C/\emptyset = C$. Definedness depends
+only on the number of pairs, and restriction keeps types and commutes with
+transport, so (C1) and (C2) hold; (C3) holds, since $N$ has the same pairs
+in $C$ and in $C\, C'$, and restricting $C\, C'$ outside $\bigcup N$ gives
+$(C/N)\, C'$. (R) holds, as every type, and every two complementary types,
+are the types of a map on one or two positions, and a single pair can be
+contracted. (C4) fails: for two disjoint pairs $N$ and $N'$ of a
+configuration, $C/(N \cup N')$ is undefined, while $(C/N)/N'$ is defined.
+
+\emph{The counts.} Every type is required. In the first stage, an object
+links every position on $\sy c$; each instance has at most one, and only
+$[\sy c^+, \sy e^+]$ and $[\sy c^-]$ have one. So the classes are
+$[\sy c^+, \sy e^+] \lk{\sy c} [\sy c^-]$, with one pair and the residual
+$[\sy e^+]$, and the lone instance of $[\sy e^-]$, whose position is not
+on $A$. In the second stage the two residuals must be linked on $\sy e$,
+by one pair: one class, over the configuration on no position. In the
+direct execution, an instance of $[\sy c^+, \sy e^+]$ must be linked on
+$\sy c$ and on $\sy e$, by two pairs, along which contraction is
+undefined; and an instance of $[\sy c^-]$ or of $[\sy e^-]$ can be linked
+only to an instance of $[\sy c^+, \sy e^+]$. So the direct execution is
+empty.
+
+(4) \emph{Two facts about $\approx$.} (i) A symbol $f$ is equivalent only
+to itself: the relation that holds between two terms when both are $f$ or
+neither is, is an equivalence relation, respected by pairing, and it holds
+between $\sy g(t, t')$ and $\sy g(t', t)$, which are pairs; so it contains
+$\approx$. (ii) Equivalent terms have the same multiset of \emph{leaves},
+the symbols and variables that occur in them, counted with multiplicity:
+by the same argument, since the leaves of a pair are those of its two terms
+together, and $\sy g(t, t')$ and $\sy g(t', t)$ have the same leaves.
+
+\emph{No principal unifier.} Here
+$\sy g(t, t') = (\sy g, (t, (t', \nil)))$. If
+$\sy g(t, t') \approx \sy g(\sy a, \sy b)$, then by (ii) $t$ and $t'$ have
+one leaf each, and these are $\sy a$ and $\sy b$ in some order; and
+$\sy g(\sy a, \sy b) \approx \sy g(\sy b, \sy a)$. So a substitution
+$\tau$ unifies $\sy g(x, y) \eqd \sy g(\sy a, \sy b)$ exactly when
+$(x[\tau], y[\tau])$ is $(\sy a, \sy b)$ or $(\sy b, \sy a)$. A principal
+unifier $\theta$ would be a unifier through which every unifier $\tau$
+factors up to $\approx$, with $x[\tau] \approx x[\theta][\sigma]$ for some
+$\sigma$. But $x[\theta]$ is $\sy a$ or $\sy b$, so
+$x[\theta][\sigma] = x[\theta]$, and $x[\tau] = x[\theta]$ by (i), for
+every unifier $\tau$; yet there are unifiers with $x[\tau] = \sy a$ and
+with $x[\tau] = \sy b$.
+
+\emph{The counts.} Under completeness every literal is required. In the
+first stage the literals on $\sy c$ must be linked, each instance has at
+most one, and $\sy c^+(\sy g(x, y))$ is complementary to
+$\sy c^-(\sy g(\sy a, \sy b))$; so the classes are
+$\delta := [\sy c^+(\sy g(x, y)), \sy e^+(x)] \lk{\sy c}
+[\sy c^-(\sy g(\sy a, \sy b))]$ and the lone instances of
+$[\sy e^-(\sy a)]$ and of $[\sy e^-(\sy b)]$, all with trivial groups.
+Whatever interaction is chosen in the class of $\delta$, and whatever
+unifier $\tau$ is chosen for it, its residual is
+$[(\sy e^+(t_0) \mid \sy e^+(x))]$, where $t_0 := x_v[\tau]$, which is
+$\sy a$ or $\sy b$, for its instance $v$ of the first list; the other two
+residuals are the lists themselves. In the second stage the literals on
+$\sy e$ must be linked, and a link from $\sy e^+(t_0)$ to $\sy e^-(t)$
+gives the equation $t_0 \eqd t$, which has a unifier exactly when
+$t = t_0$, by (i). So the one class links the first residual to
+$[\sy e^-(t_0)]$; its residual is $[\,]$ and its link is on $\sy e$. In
+the direct execution every literal is linked; an object is an instance $v$
+of the first list linked on $\sy c$ to an instance of the second and on
+$\sy e$ to an instance of some $[\sy e^-(t)]$, as these have one literal
+each, with the equations $\sy g(x_v, y_v) \eqd \sy g(\sy a, \sy b)$ and
+$x_v \eqd t$. For each $t \in \{\sy a, \sy b\}$ they are solved by sending
+$x_v$ to $t$ and $y_v$ to the other constant: two classes, over $[\,]$,
+with trivial groups.
+
+\emph{The chosen unifiers break \textup{(C4)}.} Let $C$ be the product of
+the four lists of $X$, $N$ its pair on $\sy c$, and $N_t$, for
+$t \in \{\sy a, \sy b\}$, its pair joining $\sy e^+(x)$ to
+$\sy e^-(t)$. For both $t$, $C/(N \cup N_t)$ is defined, by sending $x$ to
+$t$ and $y$ to the other constant. But $C/N$ is taken under one chosen
+unifier, which sends $x$ to one constant $t_1$, and $(C/N)/N_t$ is
+undefined for $t \ne t_1$, whose equation is $t_1 \eqd t$.
+
+(5) \emph{The axioms.} (C1) and (C2) hold, as in (3). (C3) holds: both
+sides are defined only when $N$ is empty, and then both are $C\, C'$. (C4)
+holds: $C/(N \cup N')$ and $(C/N)/N'$ are both defined only when $N$ and
+$N'$ are empty, and then both are $C$. (R0) holds as in (3), and (R)
+fails, as no pair can be contracted.
+
+\emph{Staging.} A nonempty matching is never solvable, so every object of
+an execution has no pair and, being connected, one instance: it is a lone
+instance, an object exactly when no type of its configuration is required.
+So $\Int_{(B, \selr)}(\Int_{(A, \selr)}(X))$ consists of the lone instances
+of the lone instances of the objects of $X$ with no type in
+$\selr \cap \Types_A$ and none in $\selr \cap \Types_B$, and
+$\Int_{(A \cup B, \selr)}(X)$ of the lone instances of the objects with no
+type in $\selr \cap \Types_{A \cup B}$, the same objects. The map
+$\Theta_{A,B}$ keeps the object and renames its instance $(1, 1)$, and the
+morphisms of both groupoids are those of $X$ at that instance; so it is an
+equivalence over $\Rk$ that keeps weights and degrees, whatever $L$ is.
+For $\selr := \emptyset$ and $A = B := \{\sy c\}$, the types $\sy c^+$ and
+$\sy c^-$ are complementary and neither is in $\selr$, so $\Types$ is not
+covering on $\{\sy c\}$; and $\Theta_{A,A}$ is an equivalence that keeps
+degrees at every groupoid over $\Rk$, the generic one included. These are
+the failures stated.
+
+(6) Without connectedness, an object for the selection
+$(\emptyset, \selr) = (0, \emptyset)$ is a nonempty family with no pair,
+and it is accepted, as nothing is required. So the first stage, and the
+direct execution, have one class for each $n \ge 1$, of $n$ instances and
+no link, with the residual $[\sy d, \dots, \sy d]$ on $n$ positions; over
+$[\sy d, \sy d]$ the direct execution has the one class of two instances.
+An object of the second stage has instances carrying classes of
+$n_1, \dots, n_k$ instances, no link, and a residual on
+$n_1 + \dots + n_k$ positions. Over $[\sy d, \sy d]$ it is one instance
+carrying the class of two instances, or two instances each carrying the
+class of one: two classes, as an isomorphism keeps the number of instances
+of the second stage.
+
+(7)(a) By \compI, Example ``Executing twice'', the direct execution
+$X_{\{\sy b, \sy e\}}$ has one class over $[\sy a, \sy d]$. Under the
+change, the two-stage execution is $(Y^\flat)_{\sy e}$ for a skeletal
+presentation $Y$ of $X_{\sy b}$, which has two classes over
+$[\sy a, \sy d]$ (\compI, Example ``Executing twice''); its links are on
+$\sy e$, not on $A$.
+
+(b) By \compI, Example ``A cycle of $m$ instances'', the classes of $X_{\sy c}$ over
+$[\,]$ are the cycles $c_m$ of $m \ge 1$ instances, each with the cyclic
+group of order $m$, which moves no position of the residual $[\,]$, as it
+has none; they are also the classes of the direct execution, on
+$A \cup B = \{\sy c\}$. Under the change every group is trivial. The
+second stage executes on $\emptyset$, so by \compI, Lemma ``Lone instances''
+its classes are the lone instances of the objects $c_m$, with trivial
+groups. So the two-stage execution has infinitely many classes over $[\,]$
+with a trivial group, and the direct execution one, $c_1$.
+
+(8) Under completeness, the changed selection of $A$ requires every
+literal, and gives a mark only to the pairs on $\sy c$. An instance of
+$[\sy c^+, \sy e^+]$ or of $[\sy e^-]$ has a literal on $\sy e$, which no
+pair can link, and an instance of $[\sy c^-]$ can be linked only to the
+$\sy c^+$ of an instance of $[\sy c^+, \sy e^+]$. So the first stage is
+empty, and so is the second. On $A \cup B$, the interaction in which an
+instance of $[\sy c^+, \sy e^+]$ is linked on $\sy c$ to an instance of
+$[\sy c^-]$ and on $\sy e$ to an instance of $[\sy e^-]$ links every
+literal, and it is connected and solvable. Every object links each
+literal; the lists $[\sy c^-]$ and $[\sy e^-]$ have one literal each, and
+no two instances of $[\sy c^+, \sy e^+]$ can be linked; so this is the only
+class, over $[\,]$.
+\end{proof}
+
+\subsection{Forgetting the groups}\label{sup:forgetting}
+
+What do the groups of a first stage contribute to what a context sees? An
+execution, read as a programme, has three \emph{observations} (\compI,
+Definition ``Observations''): its \emph{residuals}, the labelled
+configurations of its classes; its \emph{counts}, the number of classes
+over each labelled configuration, \emph{refined by degree} when counted in
+each degree; and its \emph{weights}, the series
+$\mu(X) := \sum_\kappa w(x_\kappa)/|\Aut(x_\kappa)|\,
+z^{n(x_\kappa)}\, p(x_\kappa)$, in which each class $\kappa$ counts with its
+\emph{groupoid weight}. For plain programmes $P$ and $Q$,
+$\Res(P) = \Res(Q)$ says that every clause of each is a variant of a
+clause of the other, and $\#(P) = \#(Q)$ that a bijection of indices
+carries each clause to a variant.
+
+The programme $X_A$ determines the three observations. The counts
+determine the residuals, since the residuals of a programme are the
+labelled configurations with a nonzero count. So do the weights when every
+weight is positive, since a class of positive weight has a positive
+groupoid weight. Neither the counts nor the weights determine the other.
+
+\begin{proposition}[Counts and weights are independent]\label{prop:hierarchy}
+\leavevmode
+\begin{enumerate}
+\item The counts do not determine the weights, even on executions of plain
+  programmes. Let $E_k := [\sy e^+, \dots, \sy e^+]$, with $k$ expressions.
+  Let $\nu(1) := \nil$ and $\nu(n + 1) := (\nil, \nu(n))$, ground terms
+  that differ for different $n$, and $c_{k,i} := (\nu(k), \nu(i))$, which
+  differ for different pairs $(k, i)$. Let $P$ be the plain programme
+  with, for each $k \ge 1$, the $k$ clauses
+  \begin{leftdisplay}
+    [\sy e^+, \sy b^+(c_{k,1})], \quad
+    [\sy b^-(c_{k,1}), \sy e^+, \sy b^+(c_{k,2})],
+    \quad \dots, \quad [\sy b^-(c_{k,k-1}), \sy e^+],
+  \end{leftdisplay}
+  the one clause $[\sy e^+]$ when $k = 1$; it uses only the symbols
+  $\sy b$, $\sy e$ and $\nil$. On $\sy b$, the plain programmes
+  $[\sy b^+, \sy b^-, \sy e^+]$ and $P$ have the same counts, refined by
+  degree: each execution has exactly one class over the residual $E_k$,
+  labelled by itself, for each $k \ge 1$, of degree $k$, and no other
+  class. The groupoid weight of that class is $1/k$ in the first and $1$ in
+  the second.
+\item The weight over a residual does not determine the count over it. For
+  the plain programme
+  $X := [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d]$,
+  let $Y'$ be $(X_{\sy b})^\flat$ with the weight of each index divided by
+  the order of its group in $X_{\sy b}$. Then $Y'_{\sy e}$ has two classes
+  with the plain residual $[\sy a, \sy d]$, each of groupoid weight $1/2$,
+  and $X_{\{\sy b, \sy e\}}$ has one, of groupoid weight $1$; the residuals
+  of these classes are variants.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+Part~(1) is the computation of \compI, Example ``A cycle of $m$ instances'', with the
+clause $[\sy b^+, \sy b^-, \sy e^+]$ in place of $[\sy c^+, \sy c^-]$: the
+classes are the cycles $\delta_k$ of \compI, Example ``Witness symmetry'', each with
+the $k$ rotations as automorphisms, which permute the positions of its
+residual $E_k$ cyclically. Those of $P$ are paths through the $k$ clauses
+of one $k$, in order, with trivial groups. Part~(2) is a calculation.
+In (2) the weights over
+$[\sy a, \sy d]$ agree, at $1$, and the counts do not; with the groups
+kept, $(X_{\sy b})_{\sy e}$ has one class over $[\sy a, \sy d]$, as
+$X_{\{\sy b, \sy e\}}$ does (\compI, Example ``Executing twice''). So counts
+need more of the groups than weights do. How much more is the question of
+the rest of this subsection, and of Section~\ref{sup:full-abstraction}.
+
+\begin{proof}
+(1) Both literals on $\sy b$ of $[\sy b^+, \sy b^-, \sy e^+]$ have a
+partner among its expressions, so they are required on $\sy b$ under either
+completion, and its $\sy e^+$ is not on $\sy b$. As
+in \compI, Example ``A cycle of $m$ instances'', an accepted interaction is a cycle of
+$k \ge 1$ instances, the cycle $\delta_k$ of \compI, Example ``Witness symmetry'',
+with the $k$ rotations as automorphisms, weight $1$, degree $k$, and the
+residual $E_k$ of its unlinked occurrences of $\sy e^+$, labelled by
+itself; any two cycles of $k$ instances are isomorphic.
+
+In $P$, call the clauses for one $k$ its first, \dots, $k$-th, in the
+order displayed. The arguments $c_{k,i}$ are ground, and they differ for
+different pairs, so $\sy b^+(c_{k,i})$ and $\sy b^-(c_{k',i'})$ are
+complementary exactly when $(k', i') = (k, i)$; and the literal
+$\sy b^+(c_{k,i})$ occurs only in the $i$-th clause for $k$, and
+$\sy b^-(c_{k,i})$ only in the $(i+1)$-th. So each literal of $P$ on
+$\sy b$ has a partner among the expressions of $P$, hence is required
+under either completion, while no $\sy e^+$ is on $\sy b$. A link
+admissible on $\sy b$ joins the $\sy b^+(c_{k,i})$ of an instance of the
+$i$-th clause for some $k$ to the $\sy b^-(c_{k,i})$ of an instance of the
+$(i+1)$-th, so the instances of a connected interaction all
+have clauses for one $k$; for $k = 1$ it is one instance of $[\sy e^+]$,
+with no link. Let $k \ge 2$. In an accepted interaction every occurrence of
+a literal $\sy b^\pm(c_{k,i})$ is linked, and distinct links are disjoint,
+so the links at the literals $\sy b^\pm(c_{k,i})$ match the instances of
+the $i$-th clause one to one with those of the $(i+1)$-th. Following them
+from an instance of the first clause gives a path through one instance of
+each clause, in order; every instance lies on one such path, and no link
+joins two of them. By connectedness there is one path, with $k$ instances
+and $k - 1$ links, whose equations $c_{k,i} \eqd c_{k,i}$, between equal
+ground terms, every substitution solves. So, for each $k \ge 1$, the
+accepted interactions with clauses for $k$ are these paths, any two isomorphic by
+the bijection that matches their instances of each clause, with the
+residual $E_k$ of the occurrences of $\sy e^+$, labelled by itself, the
+degree $k$ and the weight $1$. An isomorphism keeps the index of each
+instance (\compI, Definition ``Isomorphisms''), and each index occurs once in a path,
+so the group is trivial and the groupoid weight is $1$.
+
+(2) The classes of $X_{\sy b}$ are those of the cycles $\delta_k$ of
+$[\sy b^+, \sy b^-, \sy e^+]$, $k \ge 1$, with the residual $E_k$ and the
+cyclic group of order $k$ rotating its positions (part~(1)), and the single
+instances of $[\sy e^-, \sy a]$ and of $[\sy e^-, \sy d]$, which have no
+literal on $\sy b$. So $Y'$ has the clauses $E_k$, of weights $1/k$, and the
+clauses $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$, of weight $1$, all with
+trivial groups, and the requirement $\Req(X)$. Both $\sy e^+$ and
+$\sy e^-$ are expressions of $X$, so every literal on $\sy e$ is required.
+In an interaction
+over $Y'$ accepted on $\sy e$ with the plain residual $[\sy a, \sy d]$, the
+unlinked occurrences are those of $\sy a$ and of $\sy d$. So it has one
+instance of each of $[\sy e^-, \sy a]$ and $[\sy e^-, \sy d]$, and its
+instances of the clauses $E_k$ carry two occurrences of $\sy e^+$ in all,
+linked to the two occurrences of $\sy e^-$. Two instances of $E_1$ would
+leave it disconnected; so it has one instance $u$ of $E_2$, whose two
+positions are linked to the two caps, in one of two ways. These two
+interactions are not isomorphic over $Y'$: an isomorphism fixes $u$, the
+only instance of $E_2$, with the identity of its trivial group, so it keeps
+the positions of $u$, and it fixes each cap, as the two caps are distinct
+indices. For the same reason the identity is the only automorphism of each.
+Each has the weight $\frac12 \cdot 1 \cdot 1$, hence the groupoid weight
+$1/2$.
+
+On $\{\sy b, \sy e\}$ every literal of $X$ is required. An interaction over
+$X$ accepted there with the plain residual $[\sy a, \sy d]$ has one instance
+of each cap, as before, and so exactly two occurrences of $\sy e^+$, those
+of two instances of $[\sy b^+, \sy b^-, \sy e^+]$. Their literals on
+$\sy b$ are linked to each other, and the interaction is connected, so they
+form a cycle of two instances on $\sy b$, whose occurrences of $\sy e^+$ are
+linked to the two caps in one of two ways. Exchanging the two instances of
+the cycle carries one way to the other, so there is one class. An
+automorphism fixes the instances of the two distinct caps, so it is the
+identity, by the first step of the proof of \compI, Lemma ``Rigidity''. The
+weight is $1$, and so is the groupoid weight. On both sides the residual is
+$[\sy a, \sy d]$, labelled by itself, up to the order of its positions.
+\end{proof}
+
+\paragraph{The setting.}
+For the rest of this section, as in \compI, Theorem ``Forgetting the
+groups'', $X$ and $W$ are programmes, $W$ free of $A$, $B$ is a set of
+symbols, and $Y$ is a skeletal presentation of $X_A$, with representatives
+$\delta_\kappa$ of the classes $\kappa$ of $\Int_A(X)$ (\compI, Definition
+``Execution''); an instance of an interaction over $Y + W$ that carries an
+index of $Y$ is a \emph{residual instance}, and $Y^\flat$ is $Y$ with
+every group made trivial (\compI, Definition ``Forgetting''). The results
+hold for either completion, reading $X^\gamma$ for $X$. The staging
+theorem gives an equivalence over $\Rc$, \emph{expansion},
+\begin{leftdisplay}
+  \mathcal{E} \colon \Int_B(Y + W) \to \Int_{A \cup B}(X + W),
+\end{leftdisplay}
+which replaces each residual instance $v$ by a copy of
+$\delta_{\kappa(v)}$, keeps weights and degrees, and carries each residual
+to a variant. The \emph{comparison}
+\begin{leftdisplay}
+  q \colon \pz \Int_B(Y^\flat + W) \to \pz \Int_{A \cup B}(X + W)
+\end{leftdisplay}
+sends the class of $\Gamma$ over $Y^\flat + W$ to the class of
+$\mathcal{E}(\Gamma)$, and for a labelled configuration $K$, $\St(K)$ and
+$\Dir(K)$ are the classes of the two sides whose residual is a variant of
+$K$: the \emph{staged} and the \emph{direct} classes over $K$. Three
+consequences are used throughout.
+\begin{enumerate}
+\item[(E1)] Every class of $\Int_{A \cup B}(X + W)$ is the class of some
+  $\mathcal{E}(\Gamma)$, with $\Gamma$ over $Y + W$ accepted on $B$, and
+  the residual of $\mathcal{E}(\Gamma)$ is a variant of that of $\Gamma$;
+  $\mathcal{E}$ keeps weights and degrees.
+\item[(E2)] If $\mathcal{E}(\Gamma) \cong \mathcal{E}(\Gamma')$, then
+  $\Gamma \cong \Gamma'$ over $Y + W$, since $\mathcal{E}$ is fully
+  faithful; and $\Aut(\mathcal{E}(\Gamma)) \cong \Aut(\Gamma)$.
+\item[(E3)] Each class of $\Int_B(Y^\flat + W)$ lies in one class of
+  $\Int_B(Y + W)$, with the same interactions and residuals, since the
+  two programmes have the same objects, labelled lists and requirement,
+  and an isomorphism over $Y^\flat + W$ is one over $Y + W$.
+\end{enumerate}
+We also use that \emph{residuals never link on $A$}: at a residual instance
+of an interaction over $Y + W$ admissible on $B$, every link lies at a
+position whose label is a literal with its symbol in $B \setminus A$.
+Indeed the label $\ell$ at that position is the label of $X$ at an unlinked
+occurrence of some $\delta_\kappa$, and admissibility makes it a literal on
+$B$ complementary to the label $\ell'$ at the other end. If the symbol of
+$\ell$ were in $A$, then $\ell'$ would not be a label of $W$, which is free
+of $A$, so it would be a label of $X$, and $\ell$ would lie in
+$\Req(\labels(X)) \subseteq \Req(X)$; so $\ell$ would be required on $A$
+relative to $\Req(X)$, yet it is unlinked in the accepted interaction
+$\delta_\kappa$.
+
+For an interaction $\Gamma$ over $Y^\flat + W$ and an automorphism
+$\alpha_v$ of $\delta_{\kappa(v)}$ at each residual instance $v$, the
+\emph{reattachment} $\Gamma^\alpha$ is the image of $\Gamma$ under the
+isomorphism $(\mathrm{id}, \alpha)$ over $Y + W$, with identities at the
+instances of $W$. The condition $\rigex$ holds at $\Gamma$ when every
+reattachment of $\Gamma$ is isomorphic to $\Gamma$ over $Y^\flat + W$, and
+$\rigpub{A}{B}$ holds for $X$ when, for every class $\kappa$ of
+$\Int_A(X)$, every automorphism of $\delta_\kappa$ fixes each position of
+$\res(\delta_\kappa)$ whose label is a literal with its symbol in
+$B \setminus A$ (\compI, Definition ``Reattachment and rigidity''). By
+\compI, Theorem ``Forgetting the groups'': $q$ is onto, keeps residuals up
+to variants and maps $\St(K)$ onto $\Dir(K)$ (\emph{Sets}); its fibre
+through the class of $\Gamma$ is the finite set of the classes of the
+reattachments of $\Gamma$ over $Y^\flat + W$, and the counts of
+$(Y^\flat + W)_B$ and $(X + W)_{A \cup B}$ agree exactly when $q$ is
+injective over every $K$ for which $\Dir(K)$ is finite, and likewise
+degree by degree (\emph{Counts}); and $\rigpub{A}{B}$ holds for $X$
+exactly when $q$ is injective for every $W$ free of $A$, which is the
+case when the groups of $X$ are trivial and $\Int_A(X)$ has finitely many
+classes (\emph{Rigidity}).
+
+\paragraph{When forgetting the groups changes counts.}
+Rigidity is sufficient for the counts to agree beside every context, but
+not necessary for a given programme.
+
+\begin{remark}\label{rem:rig-not-necessary}
+Let $X$ be the plain programme
+$[\sy b^+, \sy b^-, \sy e^+] + [\sy b^+, \sy b^-]$, with $A = \{\sy b\}$
+and $B = \Sym$. The cycle of two instances of $[\sy b^+, \sy b^-, \sy e^+]$
+is a class of $\Int_{\sy b}(X)$, and its rotation exchanges its two
+unlinked occurrences of $\sy e^+$, so $\rigpub{A}{B}$ fails. Yet the counts
+agree beside every $W$ free of $A$. Let $K$ be a labelled configuration
+with $\Dir(K)$ finite. Every literal on $\sy b$ is required, and is linked
+only to a clause of $X$, since $W$ is free of $\sy b$; so a class in
+$\Dir(K)$ that met a clause of $X$ would contain a cycle of links on
+$\sy b$. Putting a new instance of $[\sy b^+, \sy b^-]$ in the middle of
+one of its links keeps it connected, solvable, since the clauses of $X$
+are ground, and complete, and keeps its residual; doing so any number of
+times would give infinitely many classes in $\Dir(K)$. So no class in
+$\Dir(K)$ meets a clause of $X$, and no class in $\St(K)$ has a residual
+instance, since its image under $\mathcal{E}$ would meet one. On
+interactions over $W$ alone, $q$ is injective, and
+\compI, Theorem ``Forgetting the groups'', \emph{Counts} applies.
+\end{remark}
+
+\begin{remark}\label{rem:counting-obstruction}
+The two classes of $(Y^\flat)_{\sy e}$ over $[\sy a, \sy d]$ in
+\compI, Example ``Executing twice'' differ only in which position of
+$[\sy e^+, \sy e^+]$ each cap is linked to. The labels are the same at
+both positions, and so is what the requirement says of them; these decide
+which interactions are accepted, not which are isomorphic, so no change to
+the labels or to the requirement identifies the two classes. The group of
+the class does: with it, the two
+are one (\compI, Theorem ``Forgetting the groups'', \emph{Counts}). By
+\compI, Theorem ``Forgetting the groups'', \emph{Counts}, forgetting the groups adds classes only
+through automorphisms of classes of $\Int_A(X)$ that move occurrences
+linked in the second stage, the witness symmetry of
+\compI, Example ``Witness symmetry'', and it changes the count over a residual exactly
+when the residual has finitely many direct classes and one of its staged
+interactions has a reattachment that is not isomorphic to it. So witness
+symmetry is necessary for forgetting the groups to change counts, but not
+sufficient (Remark~\ref{rem:rig-not-necessary}). For plain staging it is
+one of the mechanisms that a failure on counts can exhibit, competition
+being another (\cite{MaximalitySupplement}, Proposition ``Every failure
+exhibits a mechanism'').
+\end{remark}
+
+The criterion of \compI, Theorem ``Forgetting the groups'', \emph{Counts} reads only the residuals
+with finitely many direct classes, and it must. Add the clause
+$[\sy b^+, \sy b^-]$ to the programme $X$ of
+\compI, Example ``Executing twice'', keeping the names $X$ and $Y$. Among the
+classes over $[\sy a, \sy d]$ with $k$ instances of $[\sy b^+, \sy b^-]$, a
+direct class is a cycle of the two instances of
+$[\sy b^+, \sy b^-, \sy e^+]$ and the $k$ others, capped; it is fixed by the
+number $i$ of instances of $[\sy b^+, \sy b^-]$ that follow the instance
+capped by $\sy a$ before the other: $k + 1$ classes. A class of
+$\Int_{\sy b}(X)$ with two unlinked occurrences of $\sy e^+$ and $k$
+instances of $[\sy b^+, \sy b^-]$ is fixed by the unordered pair
+$\{i, k - i\}$, and its group is trivial, unless $i = k - i$, when it has
+order~$2$ and exchanges the two positions. So $(Y^\flat)_{\sy e}$ has
+$2(\lfloor k/2 \rfloor + 1)$ classes over $[\sy a, \sy d]$ with $k$ such
+instances, one more than the $k + 1$ direct classes when $k$ is even.
+Summed over $k$, both sides have infinitely many classes over every
+residual that occurs, and countably many, so the counts agree, yet $q$ is
+not injective. In each degree the classes are finitely many, and for $k$
+even the staged ones are one more than the direct ones; so the two
+programmes of Corollary~\ref{cor:forgetting-laws}(i) are not related by
+$\apc$, which keeps degrees, as (i) says.
+
+In weight the two sides agree, as \compI, Theorem ``Weights'', \emph{Contextual staging in weight} says. With
+the weight of the clause of each class of $\Int_{\sy b}(X)$ divided by the
+order of its group, the weight over $[\sy a, \sy d]$ with $k$ instances of
+$[\sy b^+, \sy b^-]$ is $k + 1$ on both sides: the two cappings of a class
+with $i \ne k - i$ weigh $1$ each, and those of the class with $i = k - i$
+weigh $1/2$ each. With the groups kept, $Y_{\sy e}$ has $k + 1$ classes
+over $[\sy a, \sy d]$ with $k$ such instances, as the direct side does: the
+two cappings of the class with $i = k - i$ are isomorphic over $Y$, through
+the half rotation.
+
+\paragraph{The laws with the groups forgotten.}
+
+With the groups forgotten, the laws of \compI, Corollary ``The laws'' hold on
+sets, and on counts under rigidity. For programmes whose groups are
+trivial, $\aps$ and $\apc$ compare their skeletal presentations
+(\compI, Definition ``Contextual equivalence'').
+
+\begin{corollary}\label{cor:forgetting-laws}
+Let $X$, $Z$ and $V$ be programmes and $A$, $B$, $H$ sets of symbols.
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Staging.}
+  $(((X_A)^\flat)_B)^\flat \aps (X_{A \cup B})^\flat$, and both have the
+  requirement $\Req(X)$. They are related by $\apc$ exactly when $q$, with
+  $W = \zs$, is injective over every labelled configuration and degree
+  with finitely many classes of that degree in $X_{A \cup B}$; in
+  particular when $\rigpub{A}{B}$ holds for $X$.
+\item[\textup{(ii)}] \emph{Congruence.} If $X \cxs{H} Z$, then
+  $(X_A)^\flat \cxs{H \cup A} (Z_A)^\flat$. If $X \cxc{H} Z$ and
+  $\rigpub{A}{\Sym}$ holds for $X$ and for $Z$, then
+  $(X_A)^\flat \cxc{H \cup A} (Z_A)^\flat$.
+\item[\textup{(iii)}] \emph{Associativity.} If $V$ is free of $A$ and $X$
+  is free of $B$, the programmes $((((X + Z)_A)^\flat + V)_B)^\flat$ and
+  $((X + ((Z + V)_B)^\flat)_A)^\flat$ are related by $\aps$, and by $\apc$
+  when $\rigpub{A}{B}$ holds for $X + Z$ and $\rigpub{B}{A}$ for $Z + V$.
+\item[\textup{(iv)}] \emph{Idempotence.}
+  $(((X_A)^\flat)_A)^\flat \apc (X_A)^\flat$.
+\end{enumerate}
+\end{corollary}
+% status: partly Lean: for programmes whose clauses carry no groups and whose
+% requirements are presented, Programme.hide_hide_sameClauses,
+% Programme.hide_or_sameClauses_hide_hide,
+% Programme.hide_hide_sameCounts,
+% Programme.compose_assoc_sameClauses,
+% Programme.compose_assoc_sameCounts, Programme.hide_hide_self; for
+% the contextual equivalences read on plain residuals, which forget the labels
+% and are coarser than those of the corollary,
+% Programme.ContextEquivE.hide_symbol,
+% Programme.ContextEquivN.hide_symbol; at main 8438f77d; by hand: the
+% general case, including clauses with groups and requirements that are not
+% presented, the contextual equivalences with labels kept, and the criterion
+% in (i), proof in the paper
+
+\begin{proof}
+(i) By \compI, Theorem ``Forgetting the groups'', \emph{Sets} with $W = \zs$, the two programmes
+have the same labelled lists up to variants, and both have the requirement
+$\Req(X)$ (\compI, Proposition ``Execution is a programme''). They are related by
+$\apc$ exactly when, in each degree, they have equally many classes over
+each list. The map $q$ keeps degrees, as an instance of $(X_A)^\flat$ has
+the degree of the class of $X_A$ that it carries; it is onto with finite
+fibres, by the parts \emph{Sets} and \emph{Counts} of the theorem. So,
+over a list and a degree with finitely many direct classes, the counts
+agree exactly when $q$ is injective there, and over infinitely many they
+agree; the part \emph{Rigidity} gives the case $\rigpub{A}{B}$.
+
+(ii) For $W$ free of $H \cup A$, \compI, Theorem ``Forgetting the groups'', \emph{Sets} with
+$B = \Sym$, the hypothesis, and the theorem again give
+\begin{leftdisplay}
+  \Res\bigl(((X_A)^\flat + W)_{\Sym}\bigr)
+  &= \Res\bigl((X + W)_{\Sym}\bigr)
+  = \Res\bigl((Z + W)_{\Sym}\bigr)\\
+  &= \Res\bigl(((Z_A)^\flat + W)_{\Sym}\bigr);
+\end{leftdisplay}
+under the rigidity hypotheses, the parts \emph{Counts} and
+\emph{Rigidity} of the theorem give the same chain for counts.
+
+(iii) The first programme is $(X + Z + V)_{A \cup B}$ with the groups
+forgotten, on sets, by the theorem with $V$ as the context; the second is
+$(Z + V + X)_{B \cup A}$, with $X$ as the context; and these two agree
+(\compI, Lemma ``Maps and equivalences''). Under the rigidity
+hypotheses, the part \emph{Rigidity} of the theorem makes both
+comparisons injective.
+
+(iv) Residuals never link on $A$, so, with $W = \zs$, an interaction over
+$(X_A)^\flat$ accepted on $A$ has no link, hence one instance. Every lone
+instance is accepted: an unlinked label on $A$ of a residual does not lie
+in $\Req(X)$, being unlinked in an accepted interaction over $X$. Its only
+automorphism is the identity, and its
+residual is the labelled list of that instance, by the identity on
+positions.
+\end{proof}
+
+In (ii), on counts, rigidity is needed for both programmes: it may hold for
+one of two equivalent programmes and fail for the other, and then forgetting
+the groups after a stage separates them. For $i, j \ge 0$, write
+$[\sy a^i, \sy d^j]$ for the list of $i$ copies of $\sy a$ followed by $j$
+copies of $\sy d$, labelled by itself.
+
+\begin{proposition}[Rigidity on both sides]\label{context:prop-rigid-both}
+Let $H := \{\sy b, \sy c, \sy e\}$, $A := \{\sy b\}$, and let $X$ and $Z$
+be the plain programmes
+\begin{leftdisplay}
+  X &:= [\sy b^+, \sy b^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d],\\
+  Z &:= [\sy c^+, \sy c^-, \sy e^+] + [\sy e^-, \sy a] + [\sy e^-, \sy d].
+\end{leftdisplay}
+\begin{enumerate}
+\item For every programme $W$ free of $H$, renaming $\sy b$ to $\sy c$ in
+  the instances of the first clause is a bijection from the interactions
+  over $X + W$ accepted on $\Sym$ onto those over $Z + W$, which keeps
+  residuals, isomorphisms, weights and degrees. In particular
+  $X \cxc{H} Z$.
+\item $\rigpub{A}{\Sym}$ holds for $Z$ and fails for $X$.
+\item For $i + j \ge 1$, $((X_A)^\flat)_{\Sym}$ has $\binom{i+j}{i}$
+  classes over $[\sy a^i, \sy d^j]$, and $((Z_A)^\flat)_{\Sym}$ has as many
+  as there are ways of placing $i$ copies of $\sy a$ and $j$ of $\sy d$
+  around a directed cycle of $i + j$ places, up to rotation, all of degree
+  $2(i + j)$. Over $[\sy a, \sy d]$ these numbers are $2$ and $1$, so
+  $(X_A)^\flat$ and $(Z_A)^\flat$ are not related by $\cxc{H \cup A}$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) As $W$ is free of $H$, no label or value of $W$ is a literal on
+$\sy b$, $\sy c$ or $\sy e$. The literals $\sy b^\pm$ of $X$ are therefore
+linked only to each other, and likewise $\sy c^\pm$ in $Z$; their equations
+are trivial, as their arguments are $\nil$. They are required, each having
+its partner among the expressions, and the other occurrences are required
+exactly alike in $X + W$ and $Z + W$, as $\Req(X + W)$ and $\Req(Z + W)$
+differ only by $\sy b^\pm$ against $\sy c^\pm$, which are labels of no
+clause of $W$ and of none of the other clauses. So renaming keeps
+admissibility,
+solvability, connectedness and completeness, every occurrence on $\sy b$
+or $\sy c$ is linked, and the residuals agree; isomorphisms of interactions
+over plain programmes keep the clause of each instance, and correspond.
+
+(2) In an interaction over $X$ accepted on $A$, every literal $\sy b^\pm$
+is required, hence linked, and only to a literal on $\sy b$ of an instance
+of the first clause; each instance has one of each, so the links form a
+permutation of these instances, one cycle by connectedness, and the other
+clauses stand alone. The class $\delta_k$ of the cycle of $k \ge 1$
+instances has the residual $[\sy e^+, \ldots, \sy e^+]$, of $k$ positions,
+and its automorphisms are the rotations of the cycle. For $k = 2$ the
+rotation exchanges the two positions, whose label $\sy e^+$ has its symbol
+in $\Sym \setminus A$; so $\rigpub{A}{\Sym}$ fails for $X$. $Z$ has no
+literal on $A$, so the classes of $Z_A$ are its clauses alone, with trivial
+groups, and $\rigpub{A}{\Sym}$ holds.
+
+(3) $(X_A)^\flat$ has, for each $k \ge 1$, an index with the residual
+$[\sy e^+, \ldots, \sy e^+]$ of $\delta_k$, of $k$ positions, the trivial
+group and the degree $k$, and the lone clauses $[\sy e^-, \sy a]$ and
+$[\sy e^-, \sy d]$, of degree $1$; its requirement is $\Req(X)$, which
+contains $\sy e^+$ and $\sy e^-$. An interaction over it with a
+residual that is a variant of
+$[\sy a^i, \sy d^j]$ has $i$ instances of $[\sy e^-, \sy a]$ and $j$ of
+$[\sy e^-, \sy d]$, as only these carry $\sy a$ and $\sy d$; each of their
+literals is linked to a literal $\sy e^+$ of an instance of some
+$\delta_k$, and every such literal is linked to one of them. These
+instances meet only through the others, which have one literal each, so by
+connectedness there is one instance of an index of the first kind, with
+$i + j$ positions, linked one to one to the $i + j$ others. Its group is
+trivial, and the isomorphisms permute the instances of each clause; so the
+classes are the choices of the $i$ positions linked to
+$[\sy e^-, \sy a]$, and their degree is $(i + j) + (i + j)$. As $Z$ has no
+literal on $A$, the interactions over $Z$ accepted on $A$ are its lone
+instances, so $(Z_A)^\flat \simeq Z_A \simeq Z$, and
+$((Z_A)^\flat)_{\Sym} \simeq Z_{\Sym}$ (\compI, Lemma ``Maps and equivalences''). In an interaction
+over $Z$ with a residual that is a variant of $[\sy a^i, \sy d^j]$, the
+literals $\sy c^\pm$ link the instances of the first clause into cycles,
+each instance carries one $\sy e^+$, linked to one of the $i + j$ other
+instances, and these have one literal each; so by connectedness there is
+one cycle, of $i + j$ instances. Its isomorphisms are the rotations of the
+cycle, with the instances attached to it, so the classes are the
+placements of $i$ copies of $\sy a$ and $j$ of $\sy d$ around the cycle up
+to rotation. Over $[\sy a, \sy d]$ there are $\binom{2}{1} = 2$ placements
+of the first kind and $1$ of the second; beside the empty context, which is
+free of $H \cup A$, the counts differ.
+\end{proof}
+
+Rigidity is not the only way. Forgetting the groups after a stage is
+harmless when the executions at the stage are finite in each degree and
+already have the same counts, refined by degree, and, under structural
+maximality, the same requirement; and under completeness, with literal
+values, whenever the stage contains the private symbols.
+
+\begin{proposition}[Forgetting the groups after a stage]%
+\label{context:prop-forgetting-stage}
+Let $X$ and $Z$ be programmes, $A$ a set of symbols and $\gamma$ a
+completion.
+\begin{enumerate}
+\item Suppose that $X^\gamma_A$ and $Z^\gamma_A$ are finite in each degree
+  and have the same counts, refined by degree, and, under structural
+  maximality, that $\Req(X) = \Req(Z)$. Then, for every programme $W$ and
+  every set of symbols $B$, $((X^\gamma_A)^\flat + W)^\gamma_B$ and
+  $((Z^\gamma_A)^\flat + W)^\gamma_B$ have the same counts, refined by
+  degree. This is so when $X$ and $Z$ are finite in each degree and have
+  the same character, and, under structural maximality, the same
+  requirement.
+\item Let $H$ be a set of symbols, and suppose that $X^{\cp}_A$ and
+  $Z^{\cp}_A$ are finite in each degree and that their values are
+  literals. Then $(X^{\cp}_A)^\flat \simeq^{H \cup A, \cp}_\#
+  (Z^{\cp}_A)^\flat$ if and only if $((X^{\cp}_A)^\flat)^{\cp}_{H \cup A}$
+  and $((Z^{\cp}_A)^\flat)^{\cp}_{H \cup A}$ have the same character with
+  labels forgotten. It holds when $(X^{\cp}_A)^{\mathrm{v}}$ and
+  $(Z^{\cp}_A)^{\mathrm{v}}$ have the same counts, refined by degree, and,
+  if $X$ and $Z$ are modules with private symbols $H \subseteq A$ and
+  $X \simeq^{H,\cp}_\# Z$, it always holds.
+\item The counts at the stage need not agree. Let $H := \{\sy h\}$,
+  $A := \emptyset$, and let $X := [\sy h^+, \sy f^+] + [\sy h^-, \sy g^+]$
+  and $Z := [\sy h^+, \sy f^+, \sy g^+] + [\sy h^-]$ be plain modules.
+  Then $(X_A)^\flat \cxc{H} (Z_A)^\flat$ and
+  $(X^{\cp}_A)^\flat \simeq^{H,\cp}_\# (Z^{\cp}_A)^\flat$, while
+  $X^\gamma_A$ and $Z^\gamma_A$ have their classes over different lists,
+  with the labels kept or forgotten.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) With trivial groups, the framed fibre of a programme over $K$ is the
+union of one copy of $\Aut_{\Rc}(K)$ for each class over $K$, on which
+$\Aut_{\Rc}(K)$ acts freely, so
+$\chi_{Y^\flat}(n, K; y) = [y = 1]\, |\Aut_{\Rc}(K)|\, c_Y(n, K)$, with
+$c_Y(n, K)$ the number of classes of $Y$ of degree $n$ over $K$
+(\compI, Lemma ``Cosets''). So $(X^\gamma_A)^\flat$ and $(Z^\gamma_A)^\flat$
+have the same character. They are finite in each degree, and, under
+structural maximality, their requirements are $\Req(X)$ and $\Req(Z)$
+(\compI, Proposition ``Execution is a programme''). So \compI, Corollary
+``Factoring'', for programmes finite in each degree with the same
+character, and under structural maximality the same requirement, gives
+the conclusion. If $X$ and $Z$ have the same character, and the same
+requirement under structural maximality, the same corollary with
+$W := \zs$ and $B := A$ gives $X^\gamma_A$ and $Z^\gamma_A$ the same
+counts, refined by degree, and \compI, Corollary ``Characters of
+executions'' makes them finite in each degree.
+
+(2) Let $M_1 := (X^{\cp}_A)^\flat$ and $M_2 := (Z^{\cp}_A)^\flat$, modules
+with private symbols $H \cup A$. Their executions on $H \cup A$ are finite
+in each degree (\compI, Corollary ``Characters of executions''), and their
+values, instances of the values of $M_1$ and $M_2$, are literals; so the
+first claim is \compI, Theorem ``Full abstraction for counts'', in its
+form for literal values. If
+$(X^{\cp}_A)^{\mathrm{v}}$ and $(Z^{\cp}_A)^{\mathrm{v}}$ have the same
+counts, refined by degree, then, by the formula of (1),
+$M_1^{\mathrm{v}}$ and $M_2^{\mathrm{v}}$ have the same character, as
+forgetting the labels and forgetting the groups commute; and the
+sufficiency in the proof of \compI, Theorem ``Full abstraction for counts'', with $M_1$ and
+$M_2$ in place of $Z$ and $V$, gives $(M_1 + W)^{\cp}_{\Sym}$ and
+$(M_2 + W)^{\cp}_{\Sym}$ the same counts, refined by degree, for every
+programme $W$. Now let $X$ and $Z$ be modules with private symbols
+$H \subseteq A$ and $X \simeq^{H,\cp}_\# Z$. For $W$ free of $A$, hence of
+$H$, $(X + W)^{\cp} = X^{\cp} + W$, and \compI, Corollary ``The laws'', \emph{Contextual staging} for
+$X^{\cp}$ gives $(X + W)^{\cp}_{\Sym} \simeq (X^{\cp}_A + W)_{\Sym}$, which
+is $(X^{\cp}_A + W)^{\cp}_{\Sym}$, since the requirement of $X^{\cp}_A$ is
+the set of all literals (\compI, Proposition ``Execution is a programme'');
+likewise for $Z$.
+So $X^{\cp}_A \simeq^{A,\cp}_\# Z^{\cp}_A$. For the same reason
+$(X^{\cp}_A)^{\cp}_A = (X^{\cp}_A)_A \simeq X^{\cp}_A$
+(\compI, Corollary ``The laws'', \emph{Idempotence and commutativity}), and likewise for $Z$. So
+\compI, Theorem ``Full abstraction for counts'', in its form for literal
+values, for the modules $X^{\cp}_A$ and
+$Z^{\cp}_A$ with private symbols $A$, gives $(X^{\cp}_A)^{\mathrm{v}}$ and
+$(Z^{\cp}_A)^{\mathrm{v}}$ the same character, hence the same counts,
+refined by degree (the counting formula of \compI, Corollary
+``Factoring''), and the previous
+case applies, with $H \cup A = A$.
+
+(3) Under either completion, every literal on $\sy h$ is required beside a
+context free of $H$, as $\sy h^+$ and $\sy h^-$ are expressions of both
+modules. An interaction over $X$ accepted on $H$ links the two clauses of
+$X$ by their literals on $\sy h$, as each instance has one literal on
+$\sy h$ and the two literals on $\sy h$ of one clause are not
+complementary; likewise over $Z$. So each execution has one class, of
+degree $2$, with the residual $[\sy f^+, \sy g^+]$, labelled by itself, and
+the trivial group; and $X^\gamma_H \simeq Z^\gamma_H$, with the same
+requirement. By \compI, Corollary ``The laws'', \emph{Contextual staging} and \compI, Lemma ``Maps and equivalences'',
+$X \cxc{H} Z$ and $X \simeq^{H,\cp}_\# Z$. With $A = \emptyset$ nothing is
+linked, so $X^\gamma_A \simeq X^\gamma$ and $Z^\gamma_A \simeq Z^\gamma$
+(\compI, Corollary ``The laws'', \emph{Staging}), whose groups are trivial; forgetting them
+changes nothing, and the requirement of $X^{\cp}$ and $Z^{\cp}$, the set
+of all literals, changes nothing under completeness. The classes of
+$X^\gamma_A$ are over
+$[\sy h^+, \sy f^+]$ and $[\sy h^-, \sy g^+]$, and those of $Z^\gamma_A$
+over $[\sy h^+, \sy f^+, \sy g^+]$ and $[\sy h^-]$.
+\end{proof}
+
+\paragraph{Weights.}
+In weight, the groups are needed only through their orders. For a
+programme $Z$ with a skeletal presentation $(L, \selr, w, G)$, let
+\begin{leftdisplay}
+  Z' := \bigl(L, \selr, (w_j / |G_j|)_j, 1\bigr),
+\end{leftdisplay}
+with trivial groups and the groupoid weights as weights. Then
+$\mu(Z_B) = \mu(Z'_B)$ for every set of symbols $B$, and, in the setting
+above, with no rigidity or finiteness hypothesis,
+\begin{leftdisplay}
+  \mu\bigl((Y' + W)_B\bigr) = \mu\bigl((X + W)_{A \cup B}\bigr)
+\end{leftdisplay}
+(\compI, Theorem ``Weights'', \emph{The groups as weights} and
+\emph{Contextual staging in weight}). With $X \simeq^H_\mu Z$ the equality
+of weights beside every context free of $H$ (\compI, Definition
+``Contextual equivalence''), the laws of composition therefore hold in
+weight.
+
+\begin{corollary}\label{cor:weighted-laws}
+Let $X$, $Z$ and $V$ be programmes, and $A$, $B$ and $H$ sets of symbols.
+\begin{enumerate}
+\item[\textup{(i)}] \emph{Congruence.} If $X \simeq^H_\mu Z$, then
+  $X + V \simeq^H_\mu Z + V$ for $V$ free of $H$, and
+  $(X_A)' \simeq^{H \cup A}_\mu (Z_A)'$, the primes taken on skeletal
+  presentations.
+\item[\textup{(ii)}] \emph{Staging.}
+  $\mu(((X_A)')_B) = \mu(X_{A \cup B}) = \mu(((X_B)')_A)$.
+\item[\textup{(iii)}] \emph{Associativity.} If $V$ is free of $A$ and $X$
+  is free of $B$,
+  $\mu((((X + Z)_A)' + V)_B) = \mu((X + ((Z + V)_B)')_A)$.
+\item[\textup{(iv)}] \emph{Idempotence.} $\mu(((X_A)')_A) = \mu(X_A)$.
+\end{enumerate}
+\end{corollary}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(i) The first statement holds since $V + W$ is free of $H$ when $V$ and $W$
+are. For $W$ free of $H \cup A$, \compI, Theorem ``Weights'', \emph{Contextual staging in weight} with
+$B = \Sym$, the hypothesis, and the theorem again give the same weights to
+$((X_A)' + W)_{\Sym}$, $(X + W)_{\Sym}$, $(Z + W)_{\Sym}$ and
+$((Z_A)' + W)_{\Sym}$. (ii), (iii) and (iv) are
+\compI, Theorem ``Weights'', \emph{Contextual staging in weight} with $W = \zs$, or with $V$ and $X$ as the
+contexts, followed by \compI, Corollary ``The laws'' and \compI, Lemma ``Maps and equivalences''.
+\end{proof}
+
+Is $1/|\Aut|$ the only weight that makes staging exact? On the cycles
+$\delta_m$, it is.
+
+\begin{proposition}[The weights are forced]\label{prop:weights-forced}
+Suppose that each class $\delta$ has a weight $\varpi(\delta)$, equal to
+$w(\delta)$ when $\Aut(\delta)$ is trivial. For a programme $X$ and a set
+of symbols $A$, let $Y_\varpi$ be a skeletal presentation of $X_A$ with
+the weight of the clause of each class $\delta$ replaced by
+$\varpi(\delta)$ and its group by the trivial group, and suppose that
+$\mu((Y_\varpi + W)_B) = \mu((X + W)_{A \cup B})$ for all such $X$ and
+$A$, every set of symbols $B$ and every programme $W$ free of $A$, as the
+identity displayed above says for $Y'$. For $m \ge 1$, let $\delta_m$ be
+the cycle of $m$ instances of the
+clause $[\sy b^+, \sy b^-, \sy e^+]$ with weight $1$, as in
+\compI, Example ``Witness symmetry'', an accepted interaction of its execution on
+$\sy b$. Then $\varpi(\delta_m) = 1/m = w(\delta_m)/|\Aut(\delta_m)|$. In
+particular, if $\varpi(\delta) = w(\delta)\, f(|\Aut(\delta)|)$ for a
+function $f$ on the positive integers with $f(1) = 1$, then $f(m) = 1/m$
+for every $m \ge 1$.
+\end{proposition}
+% status: by hand, proof in the paper
+
+The proof caps the $m$
+occurrences of $\sy e^+$ of $\delta_m$ with $m$ clauses
+$[\sy e^-, \sy a_i]$, the constants $\sy a_i$ being distinct. Executed at
+once, the $m!$ cappings fall into $(m - 1)!$ classes, as the rotations of
+$\delta_m$ act freely on them, and each class weighs $1$. Executed in two
+stages, they are $m!$ classes, each weighing $\varpi(\delta_m)$. So
+$m!\, \varpi(\delta_m) = (m - 1)!$. The weights are thus forced on the
+cycles $\delta_m$, and on every class only among weights of the form
+$w(\delta)\, f(|\Aut(\delta)|)$; this is the sense in which the orders of
+the groups must be kept.
+
+\begin{proof}
+Let $X := [\sy b^+, \sy b^-, \sy e^+]$ with weight $1$,
+$A := \{\sy b\}$, $B := \{\sy b, \sy e\}$, and let $W$ consist of the
+clauses $[\sy e^-, \sy a_i]$ for $1 \le i \le m$, with distinct constants
+$\sy a_i$ and weight $1$. The classes of $\Int_{\sy b}(X)$ are those of the
+cycles $\delta_k$, with $|\Aut(\delta_k)| = k$
+(Proposition~\ref{prop:hierarchy}). Every literal on $B$ is required. So,
+over the plain residual $[\sy a_1, \dots, \sy a_m]$, the classes of
+$(X + W)_B$ are the cycles $\delta_m$ with each occurrence of $\sy e^+$
+capped by a distinct $[\sy e^-, \sy a_i]$, up to rotation. The rotations
+act freely on the $m!$ cappings, so there are $m!/m = (m - 1)!$ classes,
+each with a trivial group and weight $1$, hence of groupoid weight $1$. In
+the second stage, on $B$, an interaction is connected, so it has one
+instance of a class of the first stage, and the residual
+$[\sy a_1, \dots, \sy a_m]$ makes it an instance of the class of
+$\delta_m$ with its $m$ positions capped. Its classes over that residual
+are therefore the $m!$ cappings of the clause $[\sy e^+, \dots, \sy e^+]$
+of $\delta_m$, with trivial groups, each weighing $\varpi(\delta_m)$, the
+weight of that clause. So $m!\, \varpi(\delta_m) = (m - 1)!$, that is,
+$\varpi(\delta_m) = 1/m$, while $w(\delta_m) = 1$ and
+$|\Aut(\delta_m)| = m$. When $\varpi(\delta) = w(\delta)\,
+f(|\Aut(\delta)|)$, this is $f(m) = 1/m$.
+\end{proof}
+
+\subsection{Masking over a finite order}\label{sup:masking}
+
+When does a sum over a finite order determine its terms? Beside its
+contexts a module shows its weights only up to masking: a class is
+invisible when another way of producing its degree and its list already
+has the weight $\infty$ (\compI, Example ``A masked clause'' and Theorem
+``Masking over derivation systems''). A sum with an absorbing value can be
+inverted only up to masking, and over a finite order exactly up to it, in
+every commutative monoid with a cancellation property that the theorem
+below shows to be necessary.
+
+Let $\Mon$ be a commutative monoid, written additively, and $\Ord$ a
+finite order. A function $u \colon \Ord \to \Mon$ has the \emph{transform}
+$\hat u$ and the sums $u_{>p}$ above each point,
+\begin{leftdisplay}
+  \hat u(p) := \sum_{q \ge p} u(q), \qquad u_{>p} := \sum_{q > p} u(q).
+\end{leftdisplay}
+When $\Mon$ is a group, $\hat u$ determines $u$, from the maximal points
+down, as $u(p) = \hat u(p) - u_{>p}$. In $[0, \infty]$ it does not: on
+two points $p < q$, every function with $u(q) = \infty$ has the transform
+$\infty$ at both points, whatever $u(p)$ is.
+
+\begin{definition}[Masked points and the normal form]\label{def:masked-order}
+Let $u \colon \Ord \to \Mon$. A point $p$ is \emph{masked} in $u$ when
+$u(p) + u_{>p} = u_{>p}$, and the \emph{normal form} $N(u)$ is $u$ with
+every masked point set to $0$. The monoid $\Mon$ is \emph{cancellative up
+to absorption} when, for all $a, b, s \in \Mon$,
+\begin{leftdisplay}
+  a + s = b + s \quad\text{implies}\quad a = b \ \text{ or } \
+  a + s = b + s = s.
+\end{leftdisplay}
+For $w, v \colon \Ord \to \Mon$ we write $w \dle v$ when
+$w(p) \in \{0, v(p)\}$ for every $p$: $w$ is $v$ with some values deleted.
+\end{definition}
+
+Every point at which $u$ is $0$ is masked. In $[0, \infty]$, a point $p$
+is masked exactly when $u(p) = 0$ or $u_{>p} = \infty$.
+
+\begin{theorem}[Masking]\label{thm:masking-linear}
+Let $\Mon$ be a commutative monoid, $\Ord$ a finite order, and
+$u, v \colon \Ord \to \Mon$.
+\begin{enumerate}
+\item $\sum_{q \in U} N(u)(q) = \sum_{q \in U} u(q)$ for every up-set $U$
+  of $\Ord$. Hence $\widehat{N(u)} = \hat u$, the masked points of $N(u)$
+  are those of $u$, and $N(N(u)) = N(u)$.
+\item If $\Mon$ is cancellative up to absorption, then $\hat u = \hat v$
+  if and only if $N(u) = N(v)$.
+\item Conversely, if $\Ord$ has two points $p < q$, and $\hat u = \hat v$
+  implies $N(u) = N(v)$ for all functions $u, v \colon \Ord \to \Mon$,
+  then $\Mon$ is cancellative up to absorption.
+\item If $\Mon$ is cancellative up to absorption, then $N(u)$ is the least
+  element, for $\dle$, of the fibre $\{v : \hat v = \hat u\}$, and
+  its only element $w$ with $N(w) = w$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) By induction on the number of points of $U$. If $U$ is not empty, let
+$p$ be a minimal point of $U$. Then $U' := U \setminus \{p\}$ is an up-set
+containing every point above $p$, and $\sum_{U'} N(u) = \sum_{U'} u$ by
+induction. If $p$ is not masked, $N(u)(p) = u(p)$. If it is, then
+$N(u)(p) = 0$, and, writing $\sum_{U'} u = u_{>p} + s$,
+\begin{leftdisplay}
+  \sum_{U} u = u(p) + u_{>p} + s = u_{>p} + s = \sum_{U'} u
+  = \sum_{U} N(u).
+\end{leftdisplay}
+The up-sets $\{q : q \ge p\}$ give $\widehat{N(u)} = \hat u$, and the
+up-sets $\{q : q > p\}$ give $N(u)_{>p} = u_{>p}$. Masking at $p$ reads
+$u(p)$ and $u_{>p}$, and $N(u)(p)$ is $0$ where $p$ is masked and $u(p)$
+elsewhere; so the masked points of $N(u)$ are those of $u$.
+
+(2) If $N(u) = N(v)$, then $\hat u = \hat v$ by (1). Conversely, let
+$\hat u = \hat v$, and suppose that $N(u)$ and $N(v)$ agree at the points
+above $p$. By (1), $u_{>p} = N(u)_{>p} = N(v)_{>p} = v_{>p} =: s$, and
+\begin{leftdisplay}
+  u(p) + s = \hat u(p) = \hat v(p) = v(p) + s.
+\end{leftdisplay}
+Either $u(p) = v(p)$, and $p$ is masked in both or in neither; or
+$u(p) + s = v(p) + s = s$, and $p$ is masked in both. Either way
+$N(u)(p) = N(v)(p)$. As $\Ord$ is finite, induction downwards from its
+maximal points gives $N(u) = N(v)$.
+
+(3) Suppose that $a + s = b + s \ne s$ and $a \ne b$. Let $u$ and $v$ be
+$0$ except at $p$ and $q$, with $u(p) := a$, $v(p) := b$ and
+$u(q) := v(q) := s$. Every point $r \le p$ has $r \le q$, so
+$\hat u = \hat v$. At $p$ the sums above are $u_{>p} = v_{>p} = s$, and
+$a + s = b + s \ne s$, so $p$ is masked in neither, and
+$N(u)(p) = a \ne b = N(v)(p)$.
+
+(4) If $\hat v = \hat u$, then $N(u) = N(v) \dle v$ by (2), and
+$N(u)$ lies in the fibre by (1). If moreover $N(w) = w$ for $w$ in the
+fibre, then $w = N(w) = N(u)$ by (2), and $N(N(u)) = N(u)$ by (1).
+\end{proof}
+
+The condition is exactly right: (3) shows that no weaker condition makes
+(2) hold on an order with two comparable points, while on an order with no
+two comparable points $\hat u = u = N(u)$, and (2) holds in every monoid.
+In (4), $N(u)$ is not characterised as the element of its fibre with no
+masked point: every point at which a function is $0$ is masked, and
+$N(u)$ is $0$ at its masked points.
+
+Many monoids are cancellative up to absorption: every cancellative monoid,
+such as $\mathbb{N}$; the half-line $[0, \infty]$, since $a + s = b + s$
+gives $a = b$ when $s$ is finite, and absorbs everything when
+$s = \infty$; and every chain with least element $0$ under $\max$, since
+$\max(a, s) = \max(b, s) > s$ gives $a = b$, and otherwise both are
+absorbed. The last include the Booleans $\{0 < 1\}$, where $\hat u$ is the
+indicator of the down-set generated by the support of $u$, and $N(u)$ that
+of the maximal points of the support. Two monoids that are not: the
+truncated sums on $\{0, 1, 2\}$, with $a + b$ read as $\min(a + b, 2)$,
+where $1 + 1 = 2 + 1 = 2 \ne 1$; and the pairs of Booleans under $\max$,
+where $\max((0, 1), (1, 0)) = \max((1, 1), (1, 0)) = (1, 1) \ne (1, 0)$.
+In the first, the functions $(1, 1)$ and $(2, 1)$ on $p < q$ have the same
+transform and different normal forms.
+
+\subsection{Witnesses for full abstraction}\label{sup:full-abstraction}
+
+What do the contexts of a module see of its weights and of its counts,
+and what do they not see? Let $X$ and $Y$ be modules with private symbols
+$H$, and $Z$ and $V$ skeletal presentations of $X^{\cp}_H$ and $Y^{\cp}_H$,
+their \emph{residual programmes} under completeness, whose values we
+assume to be literals. A \emph{pattern} is a pair $(n, K)$ of a degree
+$n \ge 1$ and a configuration $K$ of literals; the \emph{residual series}
+$u_Z$ gives $(n, K)$ the coefficient at $z^n K$ of the weight series of $Z$
+with labels forgotten, and $\Pat_u$ is the programme with one index for
+each pattern, with the weight $u(n, K)$ (\compI, Definition
+``Patterns''). A \emph{derivation} of $(n, K)$ is a class of interactions
+$\Delta$ over $\Pat_u$ with at least one link, admissible on $\Sym$,
+connected and solvable, of degree $n$, whose plain residual is a variant
+of $K$; its weight is $w_u(\Delta) := w(\Delta)/|\Aut(\Delta)|$. The
+\emph{transform} $\hat u$ adds to $u$ at each pattern the weights of all
+its derivations; $u$ is \emph{locally finite} when each pattern has
+finitely many derivations of positive weight; a pattern is \emph{masked}
+in $u$ when one of its derivations has the weight $\infty$; $N(u)$ is $u$
+with every masked pattern set to $0$; and $w \dle v$ when
+$w(p) \in \{0, v(p)\}$ at every pattern $p$ (\compI, Definition
+``Derivation systems''). Beside the contexts free of $H$, the weights see
+exactly $\hat u_Z$, and, when $u_Z$ is locally finite, exactly $N(u_Z)$
+(\compI, Theorem ``Full abstraction for weights''); and among locally
+finite functions $N(u)$ is the least, for $\dle$ and pointwise, with the
+transform $\hat u$ (\compI, Theorem ``Masking over derivation systems'').
+
+Without local finiteness the normal form also fails the other way: equal
+normal forms need not give equal weights, and a transform need not have a
+least function below it.
+
+\begin{example}[A chain]\label{context:ex-chain}
+Let $H := \emptyset$, and for $k \ge 1$ let $L_k$ be the list of $k$
+literals $\sy h^+(\sy c)$ followed by $k$ literals $\sy h^-(\sy c)$. For a
+set $S$ of positive integers, let $X_S$ be the programme with one index for
+each $k \in S$, with the list $L_k$ labelled by itself, the weight
+$\infty$, the degree $1$ and the trivial group, and with the requirement
+that its expressions present. Nothing links on $\emptyset$, so $X_S$ is its
+own residual
+programme, with $u_{X_S}(1, L_k) = \infty$ for $k \in S$ and the value $0$
+at every other pattern. A link joins an $\sy h^+(\sy c)$ to an
+$\sy h^-(\sy c)$, so the plain residuals of the interactions over
+$\Pat_{u_{X_S}}$ of positive weight are the lists $L_m$, $m \ge 0$, with
+$L_0 := \emptyconf$. Let $S$ be infinite, $n \ge 1$ and $m \ge 0$, and
+take $k \in S$ with $k > m + n$: $n$ instances of $(1, L_k)$, with
+$nk - m$ links of which $n - 1$ join them in a path, form a derivation of
+$(n, L_m)$ of weight $\infty$. So $\hat u_{X_S}$ is $\infty$ at the
+patterns $(n, L_m)$ and $0$ elsewhere, whatever the infinite set $S$, and,
+as the weights see exactly the transform (\compI, Theorem ``Full
+abstraction for weights''), all these $X_S$ have the same weights beside
+every context.
+\begin{enumerate}
+\item Let $S$ be the set of all positive integers. Each pattern
+  $(1, L_k)$ has a derivation of weight $\infty$, one instance of
+  $(1, L_{k+1})$ with one link, so it is masked, and
+  $N(u_{X_S}) = 0$, the normal form of the empty programme. Yet the
+  empty context reads $\hat u_{X_S}(1, \emptyconf) = \infty$ for $X_S$ and
+  $0$ for the empty programme.
+\item No function $w$ with the transform $\hat u_{X_S}$ lies below all
+  the others. If $w \dle u_{X_{S'}}$ for every infinite $S'$, then $w$
+  vanishes at each $(1, L_k)$, taking $S'$ without $k$, so $w = 0$, whose
+  transform is $0$.
+\end{enumerate}
+So the least function with a given transform, of \compI, Theorem
+``Masking over derivation systems'', has no counterpart without local
+finiteness, and the transform, not a normal form, is the invariant that
+the weights see (\compI, Theorem ``Full abstraction for weights'').
+\end{example}
+% status: by hand, proof in the paper
+
+Counts are seen through the character. For a groupoid $X$ over $\Rc$ with
+degrees and finitely many classes in each degree, a labelled list $K$ and
+a degree $n$, the \emph{framed fibre} $F_X(n, K)$ is the set of the
+classes of the pairs of an object $x$ of degree $n$ and a morphism
+$\psi \colon K \to p(x)$ of $\Rc$, a \emph{frame}, two pairs lying in one
+class when the frames differ by a morphism of $X$; the group
+$\Aut_{\Rc}(K)$ acts on it, and the \emph{character} $\chi_X(n, K; y)$ is
+the number of elements of $F_X(n, K)$ that $y \in \Aut_{\Rc}(K)$ fixes
+(\compI, Definition ``Framed fibres and characters''). For an object
+$x_\kappa$ of a class $\kappa$ and a frame $\psi_\kappa$, the \emph{framed
+image} of the group of $\kappa$ is
+$H_\kappa := \psi_\kappa^{-1}\, p(\Aut(x_\kappa))\, \psi_\kappa$, and
+\begin{leftdisplay}
+  \chi_X(n, K; y) = \sum_\kappa
+    \frac{|C(y)|\, |H_\kappa \cap y^{\Aut_{\Rc}(K)}|}{|H_\kappa|},
+\end{leftdisplay}
+with $C(y)$ the centraliser of $y$ and $y^{\Aut_{\Rc}(K)}$ its conjugacy
+class (\compI, Lemma ``Cosets''). Two programmes with the same character,
+and under structural maximality the same requirement, have the same
+counts beside every context (\compI, Corollary ``Factoring''). The
+character is coarser than the groups.
+The cycle types of the framed images, the classes of the group of all
+permutations of positions that they meet, would be coarser still, and they
+do not suffice.
+
+\begin{proposition}[Cycle types do not suffice]\label{prop:cycle-types}
+Let $K$ be the labelled list
+\begin{leftdisplay}
+  K := [\sy c^+(x), \sy c^+(x), \sy c^+(y), \sy c^+(y)],
+\end{leftdisplay}
+labelled by itself. $\Aut_{\Rc}(K)$ is the dihedral group of order $8$ of
+the permutations of positions that keep the blocks $\{1, 2\}$ and
+$\{3, 4\}$ or exchange them. For $i = 1, 2$, let $Z^{(i)}$ be the programme
+with one index, the labelled list $K$, weight and degree $1$, the
+requirement presented by $\{\sy c^+(x)\}$, and the group $H_i$ acting by
+inclusion,
+where $H_1 := \{1, (1\,2)(3\,4)\}$ and $H_2 := \{1, (1\,3)(2\,4)\}$.
+\begin{enumerate}
+\item On every set of symbols and under either completion, the executions
+  of $Z^{(1)}$ and of $Z^{(2)}$ have the same residuals, counts and
+  weights.
+\item $H_1$ and $H_2$ are conjugate in the group of all permutations of
+  the positions, so their elements have the same cycle types. They are not
+  conjugate in $\Aut_{\Rc}(K)$, in which $H_1$ is central.
+\item Over $K$ and in degree $1$, $\chi_{Z^{(1)}}$ is $4$ at $1$ and at
+  $(1\,2)(3\,4)$, and $\chi_{Z^{(2)}}$ is $4$ at $1$ and $2$ at
+  $(1\,3)(2\,4)$ and at $(1\,4)(2\,3)$; both are $0$ elsewhere.
+\item Let $T := [\sy c^-(u), \sy c^-(u), \sy m(u)]$. In degree $3$,
+  $(Z^{(1)} + T)^{\cp}_{\{\sy c\}}$ has $6$ classes over
+  $[\sy m(x), \sy m(x)]$ and $2$ over $[\sy m(x), \sy m(y)]$, and
+  $(Z^{(2)} + T)^{\cp}_{\{\sy c\}}$ has $5$ and $3$, these configurations
+  being labelled by themselves.
+\item Both groups arise from plain programmes. Executed on $\{\sy b\}$
+  under completeness, the interaction of two instances of
+  $[\sy b^+, \sy b^-, \sy c^+(x), \sy c^+(x)]$ in which the $\sy b^+$ of
+  each is linked to the $\sy b^-$ of the other has a residual that is a
+  variant of $K$, and, for a suitable frame, the framed image $H_2$ of its
+  automorphism group. For $[\sy b^+(x, y), \sy b^-(x, y), \sy c^+(x),
+  \sy c^+(y)]$ the framed image is $H_1$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+In (4), an accepted interaction of degree $3$ links the four positions of
+one instance of $K$ to the four occurrences of $\sy c^-(u)$ in two
+instances of $T$, and its residual records whether each instance of $T$
+takes one position of each block of $K$, or a whole block; Burnside's lemma
+counts the orbits, on the $24$ such linkings, of the group of order $4$ of
+the pairs of an element of $H_i$ and a permutation of the two instances of
+$T$. So the plain context $T$
+separates by counts $Z^{(1)}$ and $Z^{(2)}$, whose groups have the same
+cycle types: $(1\,2)(3\,4)$ keeps the blocks, and $(1\,3)(2\,4)$ exchanges
+them. What contexts cannot separate, by \compI, Corollary ``Factoring'', is a
+group replaced by one whose framed image is Gassmann equivalent.
+
+\begin{proof}
+(1) An interaction with two instances or more is connected only through
+links, and a link joins complementary literals; the literals of $K$ are all
+positive. So the interactions accepted over $Z^{(i)}$ are lone instances.
+Under structural maximality a lone instance is accepted on every set of
+symbols, as no literal of $K$ lies in $\Req(Z^{(i)})$, whose literals have
+the sign $-$; under completeness it is accepted on $B$ exactly when
+$\sy c \notin B$. So each execution has no class, or one class over $K$
+whose group is $H_i$, of order $2$, with the series $0$ or
+$\frac12 z K$, for both $i$.
+
+(2) Conjugating by $(2\,3)$ carries $(1\,2)(3\,4)$ to $(1\,3)(2\,4)$. In
+$\Aut_{\Rc}(K)$, which $(1\,2)$ and $(1\,3)(2\,4)$ generate,
+$(1\,2)(3\,4)$ commutes with both generators, while conjugating
+$(1\,3)(2\,4)$ by $(1\,2)$ gives $(1\,4)(2\,3)$.
+
+(3) By (2), the conjugacy classes of $\Aut_{\Rc}(K)$ that meet $H_1$ or
+$H_2$ are $\{1\}$ and $\{(1\,2)(3\,4)\}$, with centralisers of order $8$,
+and $\{(1\,3)(2\,4), (1\,4)(2\,3)\}$, with centralisers of order $4$.
+\compI, Lemma ``Cosets'', with the frame $\mathrm{id}_K$, gives the values.
+
+(4) Every degree is $1$, so the degree of an interaction is its number of
+instances. Under completeness on $\{\sy c\}$ every literal on $\sy c$ must
+be linked, and a link joins a positive literal to a negative one; an
+instance of $Z^{(i)}$ has four positive ones and an instance of $T$ two
+negative ones. So an accepted interaction has twice as many instances of
+$T$ as of $Z^{(i)}$, and one of degree $3$ has one instance $z$ of
+$Z^{(i)}$ and two, $t_1$ and $t_2$, of $T$, and links the four literals of
+$z$ bijectively to the four occurrences of $\sy c^-(u)$ in $t_1$ and
+$t_2$. Each of these $24$ linkings is solvable, and the residual is
+$[\sy m(u_1), \sy m(u_2)]$, where $u_k$ is unified with the variables of
+the positions of $z$ linked to $t_k$. In $16$ linkings each $t_k$ takes one
+position of each block, $x$ and $y$ are unified, and the residual is a
+variant of $[\sy m(x), \sy m(x)]$; in the other $8$, $t_1$ and $t_2$ take
+one block each, and the residual is a variant of $[\sy m(x), \sy m(y)]$.
+By the proof of \compI, Lemma ``Orbit and stabiliser'', the classes are the
+orbits on these linkings of the group of order $4$ of the pairs of an
+element $h$ of $H_i$, moving the positions of $z$, and a permutation of
+$\{t_1, t_2\}$. The identity fixes every linking. A pair with $h \ne 1$
+and the identity of $\{t_1, t_2\}$, or with $h = 1$ and the exchange,
+fixes none, as it moves a position of $z$ or the occurrences of $t_1$ and
+$t_2$. The pair of $h \ne 1$ and the exchange fixes a linking exactly when
+the positions $r$ and $h(r)$ are linked to the occurrences at the same
+place of $t_1$ and of $t_2$, for every $r$. For $h = (1\,2)(3\,4)$, the
+positions $1$ and $2$ go to the same place of the two instances, $4$
+choices, and so do $3$ and $4$, $2$ choices: $8$ linkings, in each of which
+every $t_k$ takes one position of each block. For $h = (1\,3)(2\,4)$, the
+positions $1$ and $3$ go to the same place of the two instances, $4$
+choices, and so do $2$ and $4$, $2$ choices: $8$ linkings, in $4$ of which
+each $t_k$ takes a block, and in the other $4$ one position of each block.
+Burnside's lemma gives $(16 + 8)/4 = 6$ and $(8 + 0)/4 = 2$ for
+$Z^{(1)}$, and $(16 + 4)/4 = 5$ and $(8 + 4)/4 = 3$ for $Z^{(2)}$.
+
+(5) In the first interaction, write $x_1$ and $x_2$ for the variables of
+the two instances. The literals $\sy b^\pm$ have no variables, so the
+residual is
+\[
+  [\sy c^+(x_1), \sy c^+(x_1), \sy c^+(x_2), \sy c^+(x_2)],
+\]
+a variant of $K$, with the labels $\sy c^+(x)$. The instances carry objects
+of a plain programme, which have only identities, so the automorphisms are
+the identity and the exchange of the two instances, which carries each
+link to the other. Read through the frame that sends $1, 2$ to the
+positions of $\sy c^+(x_1)$ and $3, 4$ to those of $\sy c^+(x_2)$, in
+order, the exchange is $(1\,3)(2\,4)$. In the second interaction the links
+unify the variables $x$, and the variables $y$, of the two instances, and
+the residual is $[\sy c^+(x), \sy c^+(y), \sy c^+(x), \sy c^+(y)]$; through
+the frame that sends $1, 2$ to the positions of $\sy c^+(x)$ and $3, 4$ to
+those of $\sy c^+(y)$, each in the order of the instances, the exchange is
+$(1\,2)(3\,4)$.
+\end{proof}
+
+Plain terms show the same: a group can differ where no context sees it.
+
+\begin{remark}\label{rem:terms}
+Let $K_{\mathrm{t}} := [\sy d(x), \sy d(x), \sy d(y), \sy d(y)]$, labelled
+by itself, a list of plain terms whose automorphism group in $\Rc$ is the
+dihedral group of Proposition~\ref{prop:cycle-types}, and let $Z^{(3)}$
+and $Z^{(4)}$ be the programmes $Z^{(1)}$ and $Z^{(2)}$ of that proposition
+with $K_{\mathrm{t}}$ in place of $K$ and the empty requirement, which
+their labels present.
+An instance of $K_{\mathrm{t}}$ has no literal, so it takes part in no link
+and has no required occurrence. Beside any programme $W$, on any set of
+symbols and under either completion, an interaction that contains one is
+therefore that instance alone, accepted, with the residual $K_{\mathrm{t}}$
+and the group $H_i$; the other classes are those of $W$ alone, accepted
+under the same conditions, since the requirement of $Z^{(i)}$ is empty. So
+$Z^{(3)}$ and $Z^{(4)}$, as modules with any
+private symbols, have the same residuals, counts and weights in every
+context, while their characters, which are those of their executions,
+differ as in Proposition~\ref{prop:cycle-types}(3), with labels forgotten
+or not.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{example}[Redistributed weights]\label{ex:redistributed-weights}
+Let $X$ have two indices with the labelled list $[\sy a]$, of weights $1$
+and $3$, and $X'$ two with weights $2$ and $2$, with trivial groups,
+degrees $1$ and the empty requirement, which their labels present. Their
+series are
+$4z\, [\sy a]$ on both sides, so \compI, Theorem ``Weights'', \emph{Presentations} gives
+$(X + W)_B$ and $(X' + W)_B$ the same weights, for every programme $W$ and
+set of symbols $B$. Their characters are $2$ at the identity over
+$[\sy a]$ in degree $1$, and $0$ elsewhere, and both programmes are finite
+in each degree with equal requirements, so \compI, Corollary
+``Factoring'', for programmes with the same character, gives them the
+same counts, refined by degree, and so the same residuals.
+Yet $X \not\simeq X'$, since an equivalence over $\Rc$ keeps the weights
+of the classes. Each is equivalent to its own residual programme on every
+set of symbols $H$: an instance of $[\sy a]$ has no literal, so the
+interactions accepted on $H$ are the lone instances.
+\end{example}

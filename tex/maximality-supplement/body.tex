@@ -4,16 +4,20 @@
 \section{Introduction}\label{sup:introduction}
 
 This supplement proves the results of
-\compI, Section~``Stellar resolution and structural maximality'', on
-composition under structural maximality, and states those that the section
-only summarises. Its conventions are those of that section, structural
-maximality with one set of symbols $A$ for both stages; here $A$ is the set
-of all symbols unless stated otherwise. The second stage must select every
+\compI, Section~``Plain staging under the two completions'', on
+composition under structural maximality that Paper~I does not prove
+itself, and states those that the section only summarises. Its conventions
+are those of that section, structural maximality with one set of symbols
+$A$ for both stages; here $A$ is the set of all symbols unless stated
+otherwise. Paper~I proves that structural maximality is maximality
+(\compI, Fact~``Structural maximality is maximality'') and that expansion
+is a surjection (\compI, Theorem~``Expansion is a surjection''). The
+second stage must select every
 symbol of the first, since expansion (\compI, Definition~``Plain expansion'')
 keeps
 the links of the first stage; with one set for both stages, \cond{keeps
 partners} and \cond{finds partners} make the expansion of a complete
-interaction complete (Lemma~\ref{lem:expansion}). With more symbols in the
+interaction complete (\compI, Lemma~``Plain expansion''). With more symbols in the
 second stage they need not: a literal of $P$ whose symbol only the second
 stage selects may have a partner in $P$ itself, which the first stage leaves
 unlinked. For instance, with $Q = \zs$, $A = \{\sy c\}$,
@@ -30,6 +34,24 @@ $x \mapsto \sy 0$ and $x \mapsto \sy 1$. Yet \cond{separated},
 $Q = \zs$. We check this by hand.
 % status: by hand, proof in the supplement
 
+Under structural maximality the requirement depends on the context, and
+\compI\ states the following without proof or leaves them out. The weights
+beside contexts see of a module the public literals of its requirement and
+its series with the labels at forced positions forgotten, exactly, for
+residual programmes with finite weights and finitely many classes in each
+degree, given infinitely many fresh symbols
+(Theorem~\ref{context:thm-sm-weights}); no invariant of this kind works
+without either finiteness hypothesis
+(Proposition~\ref{context:prop-sm-limits}). The counts beside contexts
+agree when the public literals of the requirements agree and the
+characters of the linked closures agree at the sets of positions that a
+context can require, and, under further hypotheses, only then, with plain
+contexts enough (Theorem~\ref{context:thm-sm-counts}).
+The four conditions on a staging are irredundant
+(Proposition~\ref{prop:irredundance}). These results fix their own sets of
+symbols; the convention above on $A$ holds up to the end of
+Section~\ref{sec:symbols}.
+
 \paragraph{Conventions.}
 Results of Paper~I are cited by their names, as in \compI,
 Theorem~``Expansion is a surjection''. Where the text says that Lean proves
@@ -38,83 +60,33 @@ declaration list of the Lean library that \compI, Appendix~``Mechanisation
 and computed checks'', describes.
 
 % ---------------------------------------------------------------------------
-\section{Structural maximality is maximality}\label{maximality:fact}
-% ---------------------------------------------------------------------------
-
-\paragraph{Proof of \compI, Fact~``Structural maximality is maximality''.}
-An interaction $\delta'$ over $P$ \emph{extends} $\delta$ when removing some
-of its instances, with the links that meet them, and some of its other
-links gives an interaction isomorphic to $\delta$; the extension is strict
-when something is removed. Identify $\delta$ with that part of $\delta'$.
-
-Suppose that $\delta'$ is connected, admissible on $A$, and extends
-$\delta$ strictly. If some link of $\delta'$ that is not a link of
-$\delta$ joins two occurrences of instances of $\delta$, call it $L$.
-Otherwise $\delta'$ has an instance $v$ that is not an instance of
-$\delta$. As $\delta$, like every interaction, has an instance, and
-$\delta'$ is connected, a path of links of $\delta'$ joins an instance of
-$\delta$ to $v$; the links of $\delta$ join instances of $\delta$, so the
-first link on that path that is not a link of $\delta$ meets an instance
-of $\delta$; call it $L$. In both cases $L$ meets an occurrence $o$ of an
-instance of $\delta$, and $o$ is unlinked in $\delta$, since a link of
-$\delta$ at $o$ would be a second link of $\delta'$ at $o$, and distinct
-links are disjoint. As $\delta'$ is admissible on $A$, the label at $o$ has
-its symbol in $A$ and is complementary to the label at the other end of
-$L$, an expression of $P$. So it is required on $A$ relative to $\ob(P)$
-(\compI, Section~``The calculus''), and $\delta$ is not
-complete.
-
-Conversely, suppose that $\delta$ is not complete: an unlinked occurrence
-$o$ of $\delta$ holds a literal with its symbol in $A$ that is
-complementary to a literal of $P$, at a position $q$ of a clause $C$ of
-$P$. Add to $\delta$ a new instance $w$ of $C$ and the link between $o$ and
-the occurrence $(w, q)$. The result is an interaction over $P$, since $o$
-was unlinked and $(w, q)$ is new, admissible on $A$, since its new link
-joins complementary literals with a symbol in $A$, and connected, since
-$\delta$ is and $w$ is linked to it; and it extends $\delta$ strictly.
-
-Both directions need connectedness. Without it on the extensions, adding
-an instance with no link would extend every interaction strictly: in
-$P = [\sy c^+] + [\sy c^-]$ on $\{\sy c\}$, the complete interaction
-$[\sy c^+] \lk{\sy c} [\sy c^-]$ is extended strictly by adding an instance
-of $[\sy c^+]$ with no link. Without it on $\delta$, the converse fails: in
-$P = [\sy a^+] + [\sy c^+] + [\sy c^-]$ on $\{\sy a, \sy c\}$, the
-interaction made of one instance of $[\sy a^+]$ and one of $[\sy c^+]$, with
-no link, is not complete, since $\sy c^+$ has a partner, and no connected
-interaction extends it, since $\sy a^+$ has none. Lean proves the fact, with
-connectedness and nonemptiness in its definition of an admissible
-interaction, and its form in ES2022's words (\leanref{F32}).
-% status: Lean Interaction.complete_maximal_iff (Interaction.Admissible
-% includes nonempty and connected), ES2022.Diagram.saturated_iff_complete,
-% ES2022.Diagram.saturated_iff_not_strictlyExtends, at main 8438f77d; by
-% hand: the two examples, proof in the supplement
-
-% ---------------------------------------------------------------------------
 \section{Inclusions and partial maps}\label{maximality:inclusions}
 % ---------------------------------------------------------------------------
 
-The following two propositions are those that \compI,
-Section~``Stellar resolution and structural maximality'', cites on
-structural maximality and functoriality; $\Progsub$ is the category of
+The second of the following two propositions is the one that \compI,
+Section~``Plain staging under the two completions'', cites on structural
+maximality and functoriality, and the first proves the contravariance of
+the requirement that it recalls there; $\Progsub$ is the category of
 programmes and inclusions defined there.
 
-\begin{proposition}[The obligations act contravariantly]%
+\begin{proposition}[The requirement acts contravariantly]%
 \label{prop:contravariant}
-Let $A$ be a set of symbols and $O \subseteq O'$ sets of expressions.
+Let $A$ be a set of symbols and $\selr \subseteq \selr'$ requirements.
 \begin{enumerate}
-\item For every groupoid $X$ over $\Rc$, $\Int_{A,O'}(X)$ is a full
-  subgroupoid of $\Int_{A,O}(X)$ with no morphism to the rest. The
-  inclusions $\Sh_{A,O'} \subseteq \Sh_{A,O}$ and
-  $\Lf_{A,O'} \subseteq \Lf_{A,O}$, with identity natural isomorphisms,
-  form a cartesian morphism $\Pol_{A,O'} \to \Pol_{A,O}$, whose induced
-  maps are these inclusions under the representations.
+\item For every groupoid $X$ over $\Rc$, $\Int_{A,\selr'}(X)$ is a full
+  subgroupoid of $\Int_{A,\selr}(X)$ with no morphism to the rest. The
+  inclusions $\Sh_{A,\selr'} \subseteq \Sh_{A,\selr}$ and
+  $\Lf_{A,\selr'} \subseteq \Lf_{A,\selr}$, with identity natural
+  isomorphisms, form a cartesian morphism
+  $\Pol_{A,\selr'} \to \Pol_{A,\selr}$, whose induced maps are these
+  inclusions under the representations.
 \item In general no map over $\Rc$ goes the other way: for
-  $A = \{\sy c\}$, $O = \emptyset$, $O' = \{\sy c^-\}$ and
-  $X = [\sy c^+]$, $\Int_{A,O}(X)$ has an object over $[\sy c^+]$ and
-  $\Int_{A,O'}(X)$ is empty.
+  $A = \{\sy c\}$, $\selr = \emptyset$, $\selr' = \Req(\{\sy c^-\})$ and
+  $X = [\sy c^+]$, $\Int_{A,\selr}(X)$ has an object over $[\sy c^+]$ and
+  $\Int_{A,\selr'}(X)$ is empty.
 \item For a morphism $X \to Y$ of $\Progsub$,
   \[
-    X_A \subseteq \Int_{A, \ob(X)}(Y) \supseteq Y_A,
+    X_A \subseteq \Int_{A, \Req(X)}(Y) \supseteq Y_A,
   \]
   both inclusions of full subgroupoids with no morphism to the rest.
 \end{enumerate}
@@ -123,32 +95,33 @@ Let $A$ be a set of symbols and $O \subseteq O'$ sets of expressions.
 
 \begin{proof}
 We prove this by hand. (1) Admissibility, connectedness and solvability do
-not involve the
-obligations, and $\Req_A(O) \subseteq \Req_A(O')$, so an interaction
-complete relative to $O'$ is complete relative to $O$. An isomorphism
-carries interactions accepted relative to $O'$ to such interactions
-(\compI, Proposition~``The residual functor''(1)). On shapes, the inclusion of leaves
-keeps the instances, so it is bijective on fibres; and $\Phi$ is given by
-the same formula on both sides. (2) Relative to $\emptyset$ nothing is
-required, and the lone instance of $[\sy c^+]$ is accepted. Relative to
-$\{\sy c^-\}$, $\sy c^+$ is required, and no link is possible, as $X$ has
-the one label $\sy c^+$. (3) An interaction over $X$ is an interaction over
-$Y$, accepted relative to $\ob(X)$ on both readings, and an isomorphism of
-interactions over $Y$ moves the objects of $X$ only within $X$; so
-$X_A = \Int_{A,\ob(X)}(X)$ is a full subgroupoid of $\Int_{A,\ob(X)}(Y)$
-with no morphism to the rest. The second inclusion is~(1), for
-$\ob(X) \subseteq \ob(Y)$.
+not involve the requirement, and $\selr \subseteq \selr'$, so an
+interaction complete relative to $\selr'$ is complete relative to $\selr$.
+An isomorphism carries interactions accepted relative to $\selr'$ to such
+interactions (\compI, Proposition~``Execution is a programme''). On shapes,
+the inclusion of leaves keeps the instances, so it is bijective on fibres;
+and $\Phi$ is given by the same formula on both sides. (2) Relative to
+$\emptyset$ nothing is required, and the lone instance of $[\sy c^+]$ is
+accepted. Relative to $\Req(\{\sy c^-\})$, $\sy c^+$ is required, and no
+link is possible, as $X$ has the one label $\sy c^+$. (3) An interaction
+over $X$ is an interaction over $Y$, accepted relative to $\Req(X)$ on both
+readings, and an isomorphism of interactions over $Y$ moves the objects of
+$X$ only within $X$; so $X_A = \Int_{A,\Req(X)}(X)$ is a full subgroupoid
+of $\Int_{A,\Req(X)}(Y)$ with no morphism to the rest. The second inclusion
+is~(1), for $\Req(X) \subseteq \Req(Y)$.
 \end{proof}
 
-So $O \mapsto \Pol_{A,O}$ is contravariant, by cartesian inclusions of
-summands, while structural maximality evaluates it at $\ob(X)$, which grows
-along $\Progsub$. The two directions meet in the cospan of~(3), not in a
+So $\selr \mapsto \Pol_{A,\selr}$ is contravariant, by cartesian inclusions
+of summands, while structural maximality evaluates it at $\Req(X)$, which
+grows along $\Progsub$. The two directions meet in the cospan of~(3), not in a
 map; this is the mechanism of \compI, Theorem~``Structural maximality is not a functor''.
 
 \begin{proposition}[Structural maximality into partial maps]%
 \label{prop:partial}
 For a morphism $X \to Y$ of $\Progsub$, let
-$D(X, Y) := \Int_{A, \ob(Y)}(X)$. Then $D(X, Y)$ is a full subgroupoid with
+$D(X, Y) := \Int_{A, \Req(Y)}(X)$, equivalent over $\Rc$ to its polynomial
+form $\Pol_{A, \Req(Y)}(X)$ (\compI, Theorem~``Execution is a polynomial
+functor''(1)). Then $D(X, Y)$ is a full subgroupoid with
 no morphism to the rest of $X_A$, and of $Y_A$; $D(X, X) = X_A$; and for
 morphisms $X \to Y \to Z$, $D(X, Y) \cap D(Y, Z) = D(X, Z)$ in $Y_A$. So
 the partial maps $X_A \rightharpoonup Y_A$ that are the identity on
@@ -160,15 +133,15 @@ $D(X, X + W)$ is empty.
 % status: by hand, proof in the supplement
 
 \begin{proof}
-We prove this by hand. $D(X, Y) \subseteq \Int_{A,\ob(X)}(X) = X_A$ by
+We prove this by hand. $D(X, Y) \subseteq \Int_{A,\Req(X)}(X) = X_A$ by
 Proposition~\ref{prop:contravariant}(1), and $D(X, Y)$ consists of the
 objects of $Y_A$ that use only objects of $X$, a full subgroupoid with no
 morphism to the rest, as in Proposition~\ref{prop:contravariant}(3).
 $D(X, X) = X_A$ by definition. In $Y_A$, $D(X, Y)$ consists of the
-interactions over $X$ accepted relative to $\ob(Y)$, and $D(Y, Z)$ of those
-over $Y$ accepted relative to $\ob(Z)$; since $\ob(Y) \subseteq \ob(Z)$,
-an interaction accepted relative to $\ob(Z)$ is accepted relative to
-$\ob(Y)$, so the intersection is $D(X, Z)$. The composite of the partial
+interactions over $X$ accepted relative to $\Req(Y)$, and $D(Y, Z)$ of
+those over $Y$ accepted relative to $\Req(Z)$; since
+$\Req(Y) \subseteq \Req(Z)$, an interaction accepted relative to $\Req(Z)$
+is accepted relative to $\Req(Y)$, so the intersection is $D(X, Z)$. The composite of the partial
 maps for $X \to Y$ and $Y \to Z$ is the identity on
 $D(X, Y) \cap D(Y, Z) = D(X, Z)$, which is the partial map for $X \to Z$.
 In \compI, Theorem~``Structural maximality is not a functor'', no
@@ -177,312 +150,34 @@ $\{\sy c^+, \sy c^-\}$.
 \end{proof}
 
 % ---------------------------------------------------------------------------
-\section{Expansion and collapse}\label{sec:lifts}
-% ---------------------------------------------------------------------------
-
-By \compI, Corollary~``Residuals never link'', no link of an
-interaction over $Q + r(P_A)$, admissible on $A$, joins two instances of
-clauses of $r(P_A)$, or two positions of one. Expansion
-(\compI, Definition~``Plain expansion''), and collapse below, are
-the plain forms of the expansion and collapse of programmes with groups
-(\compI, Section~``Staging''): they glue along values only, as there
-with each $s_v$ the identity of the positions of $r_\kappa$, which is a
-morphism of $\Rc$ only when every value of $r_\kappa$ is a renaming of its
-expression of $P$, since $r(P_A)$ is labelled by its values. So the parts
-of the lemma there on solving in stages that read only values hold with
-the same proofs: in~(1), the bijection of unlinked
-occurrences; in~(2), connectedness; and~(3), with the plain residuals in
-place of the residuals. The labels at corresponding occurrences, and with
-them admissibility and completeness, need not correspond;
-Lemma~\ref{lem:expansion} gives what remains of them, and this is where
-eligibility is lost. In \compI, Example~``A faithful staging'', the staged class
-expands
-to the direct class (Figure~\ref{fig:expansion}):
-\[
-  [\sy e^-, \sy d] \lk{\sy e} [\sy e^+]
-  \quad\overset{\Expand}{\longmapsto}\quad
-  [\sy e^-, \sy d] \lk{\sy e} [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-].
-\]
-
-\begin{figure}[tbp]
-\centering
-\begin{tikzpicture}[node distance=9mm]
-\node[ts star=2, anchor=west] (p) at (0,0) {$\sy e^-$\nodepart{two}$\sy d$};
-\node[ts star, right=of p] (x) {$\sy e^+$};
-\draw[ts link] (p.one north) to[bend left=45]
-  node[ts colour, above] {$\sy e$} (x.north);
-\node[ts note, anchor=north] at ($(p.south)!0.5!(x.south)+(0,-3mm)$)
-  {$\varepsilon$, staged};
-\coordinate (mid) at ($(x.east)+(15mm,0)$);
-\node[ts star=2, anchor=west] (q) at ($(mid)+(15mm,0)$)
-  {$\sy e^-$\nodepart{two}$\sy d$};
-\node[ts star=2, right=of q] (k1) {$\sy b^+$\nodepart{two}$\sy e^+$};
-\node[ts star, right=of k1] (k2) {$\sy b^-$};
-\draw[ts link] (q.one north) to[bend left=35]
-  node[ts colour, above] {$\sy e$} (k1.two north);
-\draw[ts link] (k1.one south) to[bend right=45]
-  node[ts colour, below] {$\sy b$} (k2.south);
-\node[ts block, fit=(k1)(k2)] (blk) {};
-\node[ts note, anchor=north] at ($(q.south)+(0,-3mm)$)
-  {$\Expand(\varepsilon)$, direct};
-\node[ts note, anchor=south west] at (blk.north east) {block};
-\draw[ts arrow] ($(mid)+(-9mm,1.4mm)$) --
-  node[ts colour, above] {$\Expand$} ($(mid)+(9mm,1.4mm)$);
-\draw[ts arrow] ($(mid)+(9mm,-1.4mm)$) --
-  node[ts colour, below] {$\Collapse$} ($(mid)+(-9mm,-1.4mm)$);
-\end{tikzpicture}
-\caption{Expansion and collapse (\compI, Example~``A faithful staging''), for
-$P = [\sy b^+, \sy e^+] + [\sy b^-]$ and $Q = [\sy e^-, \sy d]$. Expansion
-replaces the instance of $[\sy e^+] = r_\kappa$ by a copy of
-$\delta_\kappa = [\sy b^+, \sy e^+] \lk{\sy b} [\sy b^-]$ and attaches the
-$\sy e$-link at the unlinked occurrence $\sy e^+$ of the copy; collapse
-replaces the block by the plain residual of its class. Both interactions
-have the plain residual $[\sy d]$.}
-\label{fig:expansion}
-\end{figure}
-
-\begin{lemma}[Plain expansion]\label{lem:expansion}
-Let $\varepsilon$ be a solvable interaction over $Q + r(P_A)$, admissible
-on $A$.
-\begin{enumerate}
-\item $\Expand(\varepsilon)$ is a solvable interaction over $Q + P$,
-  admissible on $A$, and its plain residual is a variant of that of
-  $\varepsilon$: $r(\Expand(\varepsilon)) \var r(\varepsilon)$.
-\item Isomorphic interactions have isomorphic expansions.
-\item If $\varepsilon$ is complete, and \cond{keeps partners} and
-  \cond{finds partners} hold, then $\Expand(\varepsilon)$ is complete.
-\end{enumerate}
-Hence, under \cond{keeps partners} and \cond{finds partners}, expansion
-induces a map of classes that keeps plain residuals up to variants:
-\[
-\begin{gathered}
-  \pz \Expand \colon \pz \Int_A\bigl(Q + r(P_A)\bigr) \to
-  \pz \Int_A(Q + P),\\
-  \pz \Expand[\varepsilon] := [\Expand(\varepsilon)].
-\end{gathered}
-\]
-\end{lemma}
-% status: Lean Staging.admissible_expand, Staging.solvable_expand_iff,
-% Staging.variant_resolvent_expand, Staging.expand_spec,
-% Staging.Isomorphic.expand, Staging.complete_expand_maximal,
-% Staging.accepted_expand_maximal, at main 8438f77d
-
-\begin{proof}
-\emph{Outline.} The expansion is solved in two stages: first inside each
-copy, which is what $r(P_A)$ keeps, then along the links of
-$\varepsilon$, which is what the solvability of $\varepsilon$ provides;
-\compI, Fact~``Staged unification''(2) glues the stages. An unlinked literal
-of the expansion is either one of a copy, which \cond{keeps partners} keeps
-without a partner in $Q$, or one of a $Q$-instance, which
-\cond{finds partners} keeps without a partner in $P$.
-
-(1) The links of $\varepsilon$ between $Q$-instances are kept, and the
-links inside the copies are links of the $\delta_\kappa$; no link of
-$\varepsilon$ joins two positions of $r(P_A)$
-(\compI, Corollary~``Residuals never link''). A link of $\varepsilon$ between position $p$
-of $r_\kappa$, whose expression is $\ell[\theta_\kappa]$ for the literal
-$\ell$ at the corresponding occurrence of $\delta_\kappa$, and a literal $m$
-of a $Q$-instance has $\ell[\theta_\kappa] \dual m$, so $\ell \dual m$ by
-\compI, Fact~``Complementarity descends from instances'', and it becomes a cross link between complementary
-literals, on the same symbol. The expansion is connected when
-$\varepsilon$ is, because the $\delta_\kappa$ are, and its links are
-disjoint because theirs are and each unlinked occurrence of a copy receives
-at most the one link at its position in $\varepsilon$. Its equations are
-$E(\Expand(\varepsilon)) = E_{\mathrm{in}} \cup F$, where $E_{\mathrm{in}}$
-is the union of the equations of the copies and $F$ consists of the
-equations of the links of $\varepsilon$, read on the literals of $Q + P$.
-The copies have disjoint variables, and the copy at an instance $v$ of
-$r_\kappa$ has the principal unifier $\theta_v$, which is $\theta_\kappa$
-renamed for that copy. So $E_{\mathrm{in}}$ has the principal unifier
-$\theta$ that acts as $\theta_v$ on the variables of the copy at $v$, for
-each $v$: two instances of the same clause get two renamings of
-$\theta_\kappa$. Up to renaming, $F[\theta]$ is $E(\varepsilon)$, which has
-a principal unifier $\theta_\varepsilon$ since $\varepsilon$ is solvable.
-By \compI, Fact~``Staged unification''(2), $\theta\theta_\varepsilon$, which
-applies $\theta$ and then $\theta_\varepsilon$, is a principal unifier of
-the equations of the expansion. Its unlinked occurrences are those of
-$\varepsilon$, and $\theta\theta_\varepsilon$ gives each of them, up to
-renaming, the expression it has in the plain residual of $\varepsilon$.
-
-(2) An isomorphism $\varepsilon \to \varepsilon'$ keeps the index of each
-instance and the positions (\compI, Definition~``Isomorphisms''): it maps each
-instance of $r_\kappa$ to an instance of $r_\kappa$. Extend it by the
-identity of $\delta_\kappa$ on each copy.
-
-(3) Let $\ell$ be an unlinked literal of $\Expand(\varepsilon)$ whose
-symbol lies in $A$. \emph{If $\ell$ lies in a copy of $\delta_\kappa$},
-unlinked at its position $p$ in $\varepsilon$, then $\ell$ is complementary
-to no literal of $P$, since $\delta_\kappa$ is complete relative to the
-expressions of $P$. If $\ell$ were complementary to a literal of $Q$, then
-by \cond{keeps partners} so would be $\ell[\theta_\kappa]$, and the
-unlinked position $p$ of $\varepsilon$ would hold a required literal,
-against the completeness of $\varepsilon$. \emph{If $\ell$ lies in a
-$Q$-instance}, unlinked in $\varepsilon$, then $\ell$ is complementary to no
-literal of $Q$ and to none of $r(P_A)$, since $\varepsilon$ is complete; by
-\cond{finds partners} it is then complementary to no literal of $P$ either.
-So no occurrence of $\Expand(\varepsilon)$ required relative to the
-expressions of $Q + P$ is unlinked, and $\Expand(\varepsilon)$ is complete.
-\end{proof}
-
-The complementarity of the cross links and the solvability of the
-expansion need no condition; its completeness uses \cond{keeps partners} at
-the unlinked occurrences of the copies and \cond{finds partners} at those
-of the $Q$-instances. Lean proves the lemma, items~(1) and~(2) for every
-completion and item~(3) for one set of symbols for both stages
-(\leanref{F36}).
-
-\begin{lemma}[Plain collapse]\label{lem:plain-collapse}
-Assume \cond{separated}, and let $\delta \in \Int_A(Q + P)$.
-\begin{enumerate}
-\item Each block $b$ of $\delta$, as an interaction over $P$, lies in
-  $\Int_A(P)$; let $\kappa(b) \in \pz \Int_A(P)$ be its class.
-\item Choose isomorphisms $\phi_b \colon b \to \delta_{\kappa(b)}$.
-  Replacing each block $b$ by one instance of $r_{\kappa(b)}$, and
-  attaching each cross link at the position $\phi_b(o)$ of $r_{\kappa(b)}$,
-  for the occurrence $o$ of $b$ that it meets, gives an interaction
-  $\Collapse(\delta) \in \Int_A(Q + r(P_A))$, the \emph{collapse} of
-  $\delta$, whose plain residual is a variant of that of $\delta$:
-  $r(\Collapse(\delta)) \var r(\delta)$.
-\item $\Expand(\Collapse(\delta)) \cong \delta$.
-\end{enumerate}
-\end{lemma}
-% status: Lean Staging.admissible_blockOf, Staging.solvable_blockOf,
-% Staging.complete_blockOf_maximal, Staging.Contraction.admissible,
-% Staging.Contraction.solvable, Staging.Contraction.resolvent_variant,
-% Staging.Contraction.complete, Staging.Contraction.iso,
-% Staging.Contraction.nonempty, Staging.exists_class_of_blocks,
-% at main 8438f77d
-
-\begin{proof}
-\emph{Outline.} Cut the direct interaction along its cross links. Each
-block is a class of $P$, because a literal of the block on a cross link has
-a partner in $Q$, hence, by \cond{separated}, none in $P$. Replace each
-block by the plain residual of its class. The cross links survive, because
-a unifier of the whole interaction factors through the principal unifier of
-each block (\compI, Fact~``Staged unification''(1)), and the result is
-complete, because values have no more partners than the literals they come
-from (\compI, Fact~``Complementarity descends from instances'') and never link to each other
-(\compI, Corollary~``Residuals never link'').
-
-(1) The block $b$ is connected by definition, admissible on $A$, and its
-links are disjoint as links of $\delta$. Its equations are among those of
-$\delta$, so a unifier of $\delta$ unifies them, and $b$ is solvable. Let
-$o$ be an unlinked occurrence of $b$ with a literal $\ell$ whose symbol
-lies in $A$. Every link of $\delta$ is on $A$, so every link of $\delta$
-between two $P$-instances at an instance of $b$ belongs to $b$. So either
-$o$ is unlinked in $\delta$, and $\ell$ is not required relative to the
-expressions of $Q + P$, because $\delta$ is complete, or $o$ lies on a
-cross link, and then $\ell$ is complementary to a literal of $Q$, hence by
-\cond{separated} to no literal of $P$. In both cases $\ell$ is
-complementary to no literal of $P$, so $b$ is complete relative to the
-expressions of $P$.
-
-(2) Let $\theta_b$ be the principal unifier of $b$; through $\phi_b$ it is
-$\theta_{\kappa(b)}$ up to renaming. A cross link of $\delta$ between an
-occurrence $o$ of $b$ with literal $\ell$ and an occurrence of a
-$Q$-instance with literal $m$ becomes a link between the position
-$\phi_b(o)$ of $r_{\kappa(b)}$, whose expression is $\ell[\theta_b]$ up to
-renaming, and the same occurrence of the $Q$-instance. A unifier $\sigma$
-of the equations of $\delta$ unifies those of each block $b$, so on the
-variables of $b$ it is $\theta_b$ followed by some substitution
-(\compI, Fact~``Staged unification''(1)); the blocks have disjoint
-variables, so one substitution $\theta'$ serves for all of them, and we let
-it send the variables of the $Q$-instances, which no $\theta_b$ moves,
-where $\sigma$ does. Then $\ell[\theta_b\theta'] = \ell[\sigma]$ and
-$m[\theta'] = m[\sigma]$ have equal arguments, so the arguments of
-$\ell[\theta_b]$ and $m$ have a common instance, and
-$\ell[\theta_b] \dual m$. Thus $\Collapse(\delta)$ is an interaction, and
-its links join complementary literals, on $A$. It is connected because
-$\delta$ and the blocks are, and its links are disjoint because each
-position of $r_{\kappa(b)}$ is one unlinked occurrence of $b$. Write the
-equations of $\delta$ as $E(\delta) = E_{\mathrm{in}} \cup F$, with
-$E_{\mathrm{in}}$ the equations of the blocks and $F$ the equations of the
-links outside the blocks, and let $\theta$ act as $\theta_b$ on the
-variables of each block $b$. Then the equations of $\Collapse(\delta)$ are
-$F[\theta]$ up to renaming, and $\theta'$ unifies them, so
-$\Collapse(\delta)$ is solvable; by \compI, Fact~``Staged unification''(2)
-its plain residual is a variant of that of $\delta$, as in
-Lemma~\ref{lem:expansion}(1). It remains to see that $\Collapse(\delta)$ is
-complete relative to the expressions of $Q + r(P_A)$. Let $m$ be one of its
-unlinked literals, with its symbol in $A$. \emph{If $m$ lies in a
-$Q$-instance}, then $m$ is complementary to no literal of $Q + P$, since
-$\delta$ is complete; if $m$ were complementary to a literal
-$\ell[\theta_\kappa]$ of $r(P_A)$, then $m \dual \ell$ by
-\compI, Fact~``Complementarity descends from instances'', which is impossible. \emph{If $m$ is at a position
-of $r_{\kappa(b)}$}, it is $\ell[\theta_b]$ for the literal $\ell$ of an
-occurrence of $b$ that is unlinked in $\delta$, and $\ell$ is complementary
-to no literal of $Q + P$; so $\ell[\theta_b]$ is complementary to no
-literal of $Q$, by \compI, Fact~``Complementarity descends from instances'' again, and to no literal of
-$r(P_A)$, by \compI, Corollary~``Residuals never link''.
-
-(3) Expanding $\Collapse(\delta)$ puts a copy of $\delta_{\kappa(b)}$ in
-place of each block, and $\phi_b^{-1}$ maps it onto $b$, compatibly with
-the cross links by construction.
-\end{proof}
-
-Only the proof of part~(1) uses \cond{separated}; parts~(2) and~(3) use it
-through the classes $\kappa(b)$ of~(1). The lemma does not claim that
-$\Collapse(\delta)$ is determined by $\delta$ up to isomorphism: it depends
-on the choice of the $\phi_b$, and two choices that differ by an
-automorphism of a block moving its unlinked occurrences can give
-non-isomorphic staged classes. This is where rigidity enters. The collapse
-of programmes with groups (\compI, Section~``Staging'') makes no such
-choice, since there each
-block is itself an object of the residual programme, which keeps its group.
-Lean proves the lemma, items~(2) and~(3) for every completion, and that
-collapses exist (\leanref{F36}).
-
-% ---------------------------------------------------------------------------
-\section{The surjection}\label{sec:principal}
-% ---------------------------------------------------------------------------
-
-\paragraph{Proof of \compI, Theorem~``Expansion is a surjection''.}
-\emph{Outline.} Onto is the collapse read backwards. For one-to-one, an
-isomorphism between two expansions must map the inserted copies onto each
-other, since they are the blocks; on each copy it is an automorphism of a
-class of $P$, and \cond{rigid} says that such an automorphism does not move
-the occurrences where the rest of the interaction is attached, so it
-descends to an isomorphism of the staged interactions.
-
-By Lemma~\ref{lem:expansion}, $\pz \Expand$ is well defined and keeps plain
-residuals up to variants. By Lemma~\ref{lem:plain-collapse}, every direct
-class is the class of $\Expand(\Collapse(\delta))$ for some $\delta$, so
-$\pz \Expand$ is onto.
-
-Assume \cond{rigid}, and let
-$\phi \colon \Expand(\varepsilon_1) \to \Expand(\varepsilon_2)$ be an
-isomorphism. In $\Expand(\varepsilon_i)$ no link joins two different
-copies, since no link of $\varepsilon_i$ joins two instances of clauses of
-$r(P_A)$, and each copy is connected: the blocks of $\Expand(\varepsilon_i)$
-are exactly the copies. As $\phi$ preserves the index of each instance and
-the symbols of links, it maps blocks onto blocks: the copy of
-$\delta_\kappa$ at an instance $v$ of $\varepsilon_1$ onto the copy of some
-$\delta_{\kappa'}$ at an instance $v'$ of $\varepsilon_2$. Then
-$\kappa = \kappa'$, since representatives of distinct classes are not
-isomorphic, and through the two copies $\phi$ restricts to an automorphism
-$\alpha_v$ of $\delta_\kappa$. Since $r_\kappa$ is the clause of the
-instance $v$ of the accepted interaction $\varepsilon_1$, \cond{rigid} says
-that $\alpha_v$ fixes every unlinked occurrence of $\delta_\kappa$. Define
-$\bar\phi \colon \varepsilon_1 \to \varepsilon_2$ as $\phi$ on
-$Q$-instances and on links, and by $v \mapsto v'$ on the other instances. A
-cross link at position $p$ of $v$ is, in $\Expand(\varepsilon_1)$, the link
-at the unlinked occurrence $p$ of the copy at $v$, which $\phi$ maps to the
-link at the occurrence $\alpha_v(p) = p$ of the copy at $v'$, that is, to
-the cross link at position $p$ of $v'$. So $\bar\phi$ is an isomorphism,
-and $\pz \Expand$ is one-to-one.
-
-\paragraph{Proof of \compI, Corollary~``Plain staging under structural maximality''.}
-The surjection $\pz \Expand$ restricts to surjections
-$\St(C) \to \Dir(C)$, since it keeps plain residuals up to variants. So
-$\St(C)$ is nonempty exactly when $\Dir(C)$ is, which gives~(1). A
-surjection $\St(C) \to \Dir(C)$ has a section, chosen with the axiom of
-choice since programmes may be indexed by any set, and this gives~(2);
-Proposition~\ref{prop:split}(1) below gives it from \cond{separated} alone.
-And~(3) is the bijective case.
-
-% ---------------------------------------------------------------------------
 \section{Fibres and the direction of failure}\label{sec:fibres}
 % ---------------------------------------------------------------------------
+
+\compI\ proves the following, with both stages under structural
+maximality on $A$. The \emph{expansion} $\Expand(\varepsilon)$ of an
+interaction $\varepsilon$ over $Q + r(P_A)$ replaces each instance of a
+clause $r_\kappa$ by a copy of $\delta_\kappa$, and attaches each link at a
+position of that instance to the unlinked occurrence of the copy that the
+position comes from (\compI, Definition~``Plain expansion''). If
+$\varepsilon$ is solvable and admissible on $A$, then
+$\Expand(\varepsilon)$ is a solvable interaction over $Q + P$, admissible
+on $A$, with $r(\Expand(\varepsilon)) \var r(\varepsilon)$; isomorphic
+interactions have isomorphic expansions; and under \cond{keeps partners}
+and \cond{finds partners} the expansion of a complete interaction is
+complete, so that $\pz \Expand[\varepsilon] := [\Expand(\varepsilon)]$
+maps the staged classes to the direct classes and keeps plain residuals up
+to variants (\compI, Lemma~``Plain expansion''). A \emph{block} of a direct
+interaction is a connected component of its instances of clauses of $P$
+under its links on $A$. Under \cond{separated}, each block $b$ of a direct
+interaction $\delta$ lies in $\Int_A(P)$, with a class $\kappa(b)$, and a
+choice of isomorphisms $\phi_b \colon b \to \delta_{\kappa(b)}$ gives the
+\emph{collapse} $\Collapse(\delta) \in \Int_A(Q + r(P_A))$, which replaces
+each block $b$ by an instance of $r_{\kappa(b)}$, with
+$r(\Collapse(\delta)) \var r(\delta)$ and
+$\Expand(\Collapse(\delta)) \cong \delta$ (\compI, Lemma~``Plain
+collapse''). In the expansion of a staged interaction the blocks are
+exactly the copies (\compI, proof of Theorem~``Expansion is a
+surjection'').
 
 The proof of \compI, Theorem~``Expansion is a surjection'' splits by hypothesis
 (Table~\ref{tab:hypotheses}), and on counts the split needs rigidity
@@ -508,16 +203,17 @@ makes every $\alpha_v$ fix the positions of $v$.
 \centering
 \small
 \begin{tabularx}{\textwidth}%
-  {@{}L{0.3\textwidth}>{\raggedright\arraybackslash}Xl@{}}
+  {@{}L{0.3\textwidth}>{\raggedright\arraybackslash}X%
+  >{\raggedright\arraybackslash\hyphenpenalty=10000}p{0.22\textwidth}@{}}
 \toprule
 Hypotheses & Result & Where \\
 \midrule
 \cond{keeps partners} and \cond{finds partners} & expansion from the staged
   to the direct classes, keeping plain residuals up to variants &
-  Lemma~\ref{lem:expansion} \\
+  \compI, Lemma ``Plain expansion'' \\
 \cond{separated} & collapse, keeping plain residuals up to variants: every
   direct class is the expansion of a staged class &
-  Lemma~\ref{lem:plain-collapse} \\
+  \compI, Lemma ``Plain collapse'' \\
 \cond{separated} & an injection $\Dir(C) \to \St(C)$, so
   $|\Dir(C)| \le |\St(C)|$ & Proposition~\ref{prop:split} \\
 \cond{keeps partners} and \cond{finds partners} & expansion injective at
@@ -526,9 +222,9 @@ Hypotheses & Result & Where \\
 \cond{keeps partners}, \cond{finds partners} and \cond{rigid} & injective
   expansion, so $|\St(C)| \le |\Dir(C)|$ & Proposition~\ref{prop:split} \\
 \cond{separated}, \cond{keeps partners} and \cond{finds partners} &
-  surjective expansion & \compI, Theorem~``Expansion is a surjection'' \\
+  surjective expansion & \compI, Theorem ``Expansion is a surjection'' \\
 \cond{separated}, \cond{keeps partners}, \cond{finds partners} and
-  \cond{rigid} & bijective expansion & \compI, Theorem~``Expansion is a surjection'' \\
+  \cond{rigid} & bijective expansion & \compI, Theorem ``Expansion is a surjection'' \\
 \bottomrule
 \end{tabularx}
 \caption{What each hypothesis gives, for staging by parts under structural
@@ -539,7 +235,10 @@ Proposition~\ref{prop:split}.}
 \end{table}
 
 \begin{proposition}[Counts, hypothesis by hypothesis]\label{prop:split}
-Let $\St(C)$ and $\Dir(C)$ be as in \compI, Definition~``Plain staging''.
+Let both stages be under structural maximality on $A$, and let $\St(C)$
+and $\Dir(C)$ be the staged and the direct classes over a configuration
+$C$: the classes of the two executions of \compI, Definition~``Plain
+staging'', whose plain residual is a variant of $C$.
 \begin{enumerate}
 \item Assume \cond{separated}. Choosing one collapse of each direct class
   gives an injection $\Dir(C) \to \St(C)$ that keeps plain residuals up to
@@ -572,16 +271,18 @@ Let $\St(C)$ and $\Dir(C)$ be as in \compI, Definition~``Plain staging''.
 % Staging.count_failure_maximal, at main 8438f77d
 
 \begin{proof}
-(1) By Lemma~\ref{lem:plain-collapse}, each direct class $\delta$ has a
-collapse $\Collapse(\delta)$, a staged class with a variant plain residual,
-and $\Expand(\Collapse(\delta)) \cong \delta$. If
+(1) Each direct class $\delta$ has a collapse $\Collapse(\delta)$, a staged
+class with a variant plain residual, and
+$\Expand(\Collapse(\delta)) \cong \delta$ (\compI, Lemma~``Plain
+collapse''). If
 $\Collapse(\delta_1) \cong \Collapse(\delta_2)$, then
 $\delta_1 \cong \delta_2$, since isomorphic interactions have isomorphic
-expansions (Lemma~\ref{lem:expansion}(2), which uses no condition).
+expansions (\compI, Lemma~``Plain expansion''(2), which uses no
+condition).
 (2) A reattachment $\varepsilon^\alpha$ of an accepted $\varepsilon$ is
 accepted, with a variant plain residual. Since $\res(\alpha_v)$ is an
 automorphism of $\res(\delta_\kappa)$ in $\Rc$
-(\compI, Proposition~``The residual functor''(2)), one renaming $\tau_v$ carries the
+(\compI, Proposition~``Execution is a programme''), one renaming $\tau_v$ carries the
 expression of $r_\kappa$ at each position $p$ to the expression at
 $\alpha_v(p)$ (\compI, Definition~``The groupoid $\Rc$''). The renaming that applies $\tau_v$
 to the variables of each instance $v$ of a clause of $r(P_A)$ carries the
@@ -603,10 +304,13 @@ choices $\alpha$. (3) follows from (1) and~(2).
 Lean proves the proposition, item~(3) from the absence of an injection,
 which a strict inequality implies; the injection of item~(1) is a section
 of $\pz \Expand$ chosen through collapses, and can depend on the choice
-when \cond{rigid} fails (\leanref{F39}).
+when \cond{rigid} fails (\leanref{F39}). Item~(1) gives \compI,
+Corollary~``Plain staging under structural maximality''(2) from
+\cond{separated} alone.
 
 \begin{corollary}[Direction of failure]\label{cor:inclusions}
-Let $\Res(\Dir)$ and $\Res(\St)$ be the sets of plain residuals of $\Dir$
+Let both stages be under structural maximality on $A$, and let
+$\Res(\Dir)$ and $\Res(\St)$ be the sets of plain residuals of $\Dir$
 and of $\St$, up to variants. If $\Res(\Dir) \nsubseteq \Res(\St)$, then
 \cond{separated} fails; and if $\Res(\St) \nsubseteq \Res(\Dir)$, then
 \cond{keeps partners} or \cond{finds partners} fails.
@@ -617,9 +321,9 @@ and of $\St$, up to variants. If $\Res(\Dir) \nsubseteq \Res(\St)$, then
 % at main 8438f77d
 
 \begin{proof}
-By Lemma~\ref{lem:expansion}, \cond{keeps partners} and
+By \compI, Lemma~``Plain expansion'', \cond{keeps partners} and
 \cond{finds partners} give $\Res(\St) \subseteq \Res(\Dir)$; by
-Lemma~\ref{lem:plain-collapse}, \cond{separated} gives
+\compI, Lemma~``Plain collapse'', \cond{separated} gives
 $\Res(\Dir) \subseteq \Res(\St)$.
 \end{proof}
 
@@ -627,10 +331,10 @@ Lean proves the corollary (\leanref{F36}). It is a diagnostic of the
 direction in which staging fails, not a characterisation. A plain residual
 that only the direct execution has points to competition; one that only the
 staged execution has points to lost eligibility. The converses fail: in
-\compI, Example~``Competition''(1) \cond{separated} fails and
-$\Res(\Dir) = \Res(\St)$, and \compI, Remark~``Mechanisms without disagreement'' gives a failure
+\compI, Example~``Competition'', \emph{On counts}, \cond{separated} fails and
+$\Res(\Dir) = \Res(\St)$, and Remark~\ref{rem:coincidence} gives a failure
 of \cond{finds partners} with $\Res(\Dir) = \Res(\St)$. The examples of
-\compI, Section~``The problem'' fit: in \compI, Example~``Competition''(2), only
+\compI, Section~``The problem'' fit: in \compI, Example~``Competition'', \emph{On sets}, only
 \cond{separated} fails, and $\Res(\St) \subsetneq \Res(\Dir)$; in the
 drop-out and instantiation examples, \cond{separated} holds and
 $\Res(\Dir) \subsetneq \Res(\St)$. In the consumption example
@@ -642,62 +346,31 @@ the direct execution never has more classes with a given plain residual
 than the staged one; when \cond{keeps partners}, \cond{finds partners} and
 $\rigex$ hold, the staged execution never has more. The same reattachments
 decide the counts when the groups of the residual programme are forgotten
-(\compI, Theorem~``Forgetting the groups''(2)).
+(\compI, Theorem~``Forgetting the groups'', \emph{Counts}).
 
-% ---------------------------------------------------------------------------
-\section{Rigidity and the finite case}\label{sec:rigidity}
-% ---------------------------------------------------------------------------
-
-\begin{proposition}[Rigidity from finiteness]\label{prop:rig-finite}
-\cond{rigid} holds in each of the following cases:
-\begin{enumerate}
-\item $P_A$ has finitely many classes;
-\item $(Q + P)_A$ has finitely many classes, and \cond{keeps partners} and
-  \cond{finds partners} hold.
-\end{enumerate}
-\end{proposition}
-% status: Lean Staging.Rigid.of_finiteClasses,
-% Staging.Rigid.of_finiteClasses_direct_maximal, Staging.Rigid.of_isTree,
-% Staging.isTree_of_isTree_expand, at main 8438f77d
-
-\begin{proof}
-(1) By \compI, Fact~``Covers'', every interaction in $\Int_A(P)$ is a tree,
-and the rigidity lemma of \compI applies to each $\delta_\kappa$. (2) If
-$r_\kappa$ is the clause of an instance of an accepted interaction
-$\varepsilon$, then $\Expand(\varepsilon)$ lies in $\Int_A(Q + P)$ by
-Lemma~\ref{lem:expansion}, hence is a tree by \compI, Fact~``Covers''; the
-copy of $\delta_\kappa$ in it is a connected part of a tree, hence a tree,
-and the rigidity lemma of \compI applies.
-\end{proof}
-
-Lean proves both cases, the first for any completion of either stage
-(\leanref{F41}).
-
-\begin{corollary}[The finite case]\label{cor:finite}
-Assume \cond{separated}, \cond{keeps partners} and \cond{finds partners}.
-If $P_A$ or $(Q + P)_A$ has finitely many classes, then
-$\#(\Dir) = \#(\St)$.
-\end{corollary}
-% status: Lean Staging.sameCounts_maximal_of_finiteClasses,
-% Staging.exists_bijective_with_maximal_of_finiteClasses, at main 8438f77d
-
-\begin{proof}
-Proposition~\ref{prop:rig-finite} gives \cond{rigid}, and
-\compI, Corollary~``Plain staging under structural maximality''(3) applies.
-\end{proof}
-
-Finite means finitely many classes (\compI, Section~``What a context can see''), and the
-finiteness may be that of $P_A$, of the direct execution or of the staged
-one: under \cond{separated}, \cond{keeps partners} and \cond{finds
-partners} the staged execution is finite exactly when the direct one is,
-and when either is, expansion is a bijection. Lean proves the corollary as a
-bijection $\St(C) \to \Dir(C)$ for every configuration $C$, and these two
-facts (\leanref{F42}).
+\paragraph{The finite case.}
+Finiteness gives \cond{rigid}, and with it the counts. By
+\compI, Proposition~``Rigidity from finiteness'', \cond{rigid} holds when
+$P_A$ has finitely many classes, or when $(Q + P)_A$ has and \cond{keeps
+partners} and \cond{finds partners} hold; so, under the three conditions
+on partners, $\#(\Dir) = \#(\St)$ in either case (\compI,
+Corollary~``Plain staging under structural maximality'', \emph{The finite
+case}). Finite means finitely many classes
+(\compI, Section~``What contexts see''), and the finiteness may be that of
+$P_A$, of the direct execution or of the staged one: under
+\cond{separated}, \cond{keeps partners} and \cond{finds partners} the
+staged execution is finite exactly when the direct one is, since
+$\pz \Expand$ is onto with finite fibres
+(Proposition~\ref{prop:split}(1) and~(2)), and when either is, expansion
+is a bijection. So witness symmetry needs infinitely many classes on both
+sides. Lean proves these two facts (\leanref{F42}).
 % status: Lean Staging.finiteClasses_iff_maximal,
 % Staging.bijective_of_finiteClasses_maximal, at main 8438f77d
-The tree property is specific to accepted interactions: the plain programme
+The tree property on which \compI, Proposition~``Rigidity from
+finiteness'', rests (\compI, Fact~``Covers'') is specific to accepted
+interactions: the plain programme
 $[\sy a^+, \sy b^+, \sy c^-, \sy c^+, \sy c^+] + [\sy a^-, \sy b^-]$ has no
-class, since its first clause is stuck as in \compI, Lemma~``A stuck list'', and its
+class, since its first clause is stuck as in Lemma~\ref{lem:stuck}, and its
 second clause has required literals whose only partners lie in the first;
 yet its two clauses form a solvable admissible interaction with a $2$-cycle
 of $\sy a$- and $\sy b$-links.
@@ -748,11 +421,11 @@ the conclusion: with
   P = [\sy g^-, \sy g^+, \sy g^+, \sy c^+] + [\sy c^+], \qquad
   Q = [\sy c^-],
 \]
-the first clause drops out, by \compI, Lemma~``A stuck list'' read on $\sy g$, and
+the first clause drops out, by Lemma~\ref{lem:stuck} read on $\sy g$, and
 \cond{in pieces} fails, but the second clause is a class of $P$ by itself,
 with the plain residual $[\sy c^+]$, and $\Dir$ and $\St$ have the same set
-of plain residuals, $\{\emptyconf\}$. In the drop-out row of the table that proves
-\compI, Proposition~``Irredundance'', \cond{separated} holds and
+of plain residuals, $\{\emptyconf\}$. In the drop-out row of the table that
+proves Proposition~\ref{prop:irredundance}, \cond{separated} holds and
 \cond{finds partners} fails, so by Proposition~\ref{prop:instantiation}
 \cond{in pieces} or \cond{keeps each partner} fails; it is \cond{in pieces},
 since $K$ lies in no accepted interaction over $P$ while its $\sy e^+$ is
@@ -783,11 +456,13 @@ $\ell[\theta_\kappa] = \ell$. Lean proves Proposition~\ref{prop:hbr} and
 this remark (\leanref{F44}).
 
 \begin{corollary}[The ground case]\label{cor:ground}
-Let $P$ have no variables, and assume \cond{separated} and \cond{in pieces}.
+Let both stages be under structural maximality on $A$, let $P$ have no
+variables, and assume \cond{separated} and \cond{in pieces}.
 Then $\Res(\Dir) = \Res(\St)$, and $\#(\Dir) = \#(\St)$ if moreover $P_A$
 or $(Q + P)_A$ has finitely many classes. In particular, let $P$, $Q$ and
 $R$ be plain programmes without variables, and stage $P + Q + R$ in the two
-ways, with $Q + R$ or with $P + Q$ executed first. If both stagings satisfy
+ways, under structural maximality on $A$, with $Q + R$ or with $P + Q$
+executed first. If both stagings satisfy
 \cond{separated} and \cond{in pieces}, and $(P + Q + R)_A$ has finitely many
 classes, the two staged executions have the same counts: associativity
 holds up to presentation,
@@ -802,8 +477,9 @@ holds up to presentation,
 \begin{proof}
 For $P$ without variables \cond{keeps each partner} holds, so
 Proposition~\ref{prop:instantiation} gives \cond{keeps partners} and
-\cond{finds partners}; \compI, Corollary~``Plain staging under structural maximality''(1) gives the sets,
-and Corollary~\ref{cor:finite} the counts. For the triple, both stagings
+\cond{finds partners}; \compI, Corollary~``Plain staging under structural
+maximality'', gives the sets, by~(1), and the counts, by \emph{The finite
+case}. For the triple, both stagings
 have the direct execution $(P + Q + R)_A$, so both staged executions have
 its counts.
 \end{proof}
@@ -835,7 +511,8 @@ We check these executions by hand.
 
 \begin{proposition}[Every failure exhibits a mechanism]%
 \label{prop:classification}
-Suppose that $\Res(\Dir) \neq \Res(\St)$. Then \cond{separated},
+Let both stages be under structural maximality on $A$, and suppose that
+$\Res(\Dir) \neq \Res(\St)$. Then \cond{separated},
 \cond{keeps partners} or \cond{finds partners} fails, and every such
 failure exhibits one of the mechanisms of \compI, Section~``The problem'':
 \begin{enumerate}
@@ -880,10 +557,11 @@ occurrence is unlinked in every admissible interaction over $P$, so the
 three cases are exhaustive, and in case~(c) $\ell[\theta_\kappa] \ndual m$
 because \cond{finds partners} fails at $m$. For the last claim,
 \cond{rigid} fails by \compI, Corollary~``Plain staging under structural maximality''(3). The class $\kappa$
-at fault is not a tree, by the rigidity lemma of \compI, so $P_A$ has
+at fault is not a tree, by \compI, Lemma~``Rigidity'', so $P_A$ has
 infinitely many classes by \compI, Fact~``Covers''; and $\delta_\kappa$ is a
 block of the expansion of a staged class, which is an accepted interaction
-over $Q + P$ by Lemma~\ref{lem:expansion} and is not a tree either, so
+over $Q + P$ by \compI, Lemma~``Plain expansion'', and is not a tree
+either, so
 $(Q + P)_A$ has infinitely many classes too.
 \end{proof}
 
@@ -891,18 +569,21 @@ Lean proves the first claim, the cases of~(1) to~(3), with case~(c) at every
 instance of $C$ in every representative, and the automorphism of the last
 claim. The proposition classifies failures; it does not explain them. It
 shows which condition fails, not that the corresponding mechanism causes
-the difference, and \compI, Remark~``Mechanisms without disagreement'' shows the mechanisms at
+the difference, and Remark~\ref{rem:coincidence} shows the mechanisms at
 work where the two sides agree. On counts, witness symmetry acts as
 follows: if a block $b$ has the automorphism group $\Aut(b)$, the staged
 execution counts the attachments to its unlinked occurrences as words,
 while the direct execution counts their $\Aut(b)$-orbits
 (Proposition~\ref{prop:split}(2)), whose number Burnside's lemma gives; the
-two agree when $\Aut(b)$ acts trivially on the attachments that occur. By
-Corollary~\ref{cor:finite}, witness symmetry cannot occur when $P_A$ or the
-direct execution has finitely many classes, nor when the staged execution
-has, since under \cond{separated}, \cond{keeps partners} and \cond{finds
-partners} it is finite exactly when the direct one is
-(Section~\ref{sec:rigidity}). Under staging by symbols
+two agree when $\Aut(b)$ acts trivially on the attachments that occur;
+in \compI, Example~``Witness symmetry'', $|\St([\sy a, \sy d])| = 2$ and
+$|\Dir([\sy a, \sy d])| = 1$. By \compI, Corollary~``Plain staging under
+structural maximality'', \emph{The finite case}, witness symmetry cannot
+occur when $P_A$ or the direct execution has finitely many classes, nor
+when the staged execution has, since under \cond{separated}, \cond{keeps
+partners} and \cond{finds partners} it is finite exactly when the direct
+one is (Section~\ref{sec:fibres}, paragraph \emph{The finite case}). Under
+staging by symbols
 (Proposition~\ref{prop:symbols}), competition cannot occur, since each
 literal has one symbol, and a failure on sets is a failure of
 \cond{keeps partners in plain residuals}: a literal $\ell$ on $B$ at an
@@ -926,8 +607,8 @@ $\kappa \in \pz \Int_A(P)$, let $\delta_\kappa$, $\theta_\kappa$ and
 $r_\kappa$ be as above, for the execution of $P$ on $A$.
 
 \begin{proposition}[Staging by symbols]\label{prop:symbols}
-Let $A$ and $B$ be disjoint sets of symbols, and $P$ a plain programme.
-Consider the condition
+Let $A$ and $B$ be disjoint sets of symbols, and $P$ a plain programme,
+every execution being under structural maximality. Consider the condition
 \begin{description}
 \item[\cond{keeps partners in plain residuals}] for every
   $\kappa \in \pz \Int_A(P)$ and every unlinked occurrence $o$ of
@@ -961,13 +642,13 @@ partner on $A$, and conversely: the analogue of \cond{separated} holds
 automatically. In an interaction in $\Int_{A \cup B}(P)$, the components of
 the links on $A$, an instance with no such link being a component by
 itself, are therefore interactions in $\Int_A(P)$, exactly as in
-Lemma~\ref{lem:plain-collapse}(1), and collapsing them gives an interaction
+\compI, Lemma~``Plain collapse''(1), and collapsing them gives an interaction
 in $\Int_B(r(P_A))$, with a variant plain residual: its unlinked values on
 $B$ come from literals with no partner in $P$, so they have none in
 $r(P_A)$, by \compI, Fact~``Complementarity descends from instances''. Conversely, the expansion of an
 interaction in $\Int_B(r(P_A))$ is a solvable interaction over $P$,
 admissible on $A \cup B$, with a variant plain residual, as in
-Lemma~\ref{lem:expansion}(1); links between two expanded instances are now
+\compI, Lemma~``Plain expansion''(1); links between two expanded instances are now
 allowed, and their literals are complementary by \compI, Fact~``Complementarity descends from instances''.
 Every unlinked occurrence of the expansion is an unlinked occurrence of a
 copy of some $\delta_\kappa$, not required on $A$ since $\delta_\kappa$ is
@@ -988,7 +669,7 @@ complementary to no literal of the first stage's plain residuals
 $[\sy a^+(\sy 0)] + [\sy a^-(\sy 1)]$: \cond{keeps partners in plain
 residuals} fails by instantiation. The example of witness symmetry fails
 the rigidity hypothesis. Under completeness, staging by symbols needs no
-condition on sets (\compI, Theorem~``Plain staging under completeness''(1),
+condition on sets (\compI, Theorem~``Plain staging under completeness'', \emph{By symbols},
 \leanref{C2}), and on counts
 only the rigidity hypothesis, which Lean proves too.
 % status: Lean Staging.sameCounts_twoStages_closed, at main 8438f77d
@@ -1047,7 +728,8 @@ two; locatedness gives \cond{keeps each partner}, hence
 \cond{keeps partners}; the three properties give normalisation, hence
 \cond{in pieces}, and so \cond{finds partners} by
 Proposition~\ref{prop:instantiation}; and finitely many classes of the
-sum give \cond{rigid} (Proposition~\ref{prop:rig-finite}). The
+sum give \cond{rigid} (\compI, Proposition~``Rigidity from finiteness'').
+The
 instantiation example has at most one partner for each literal and still
 fails, because it is not located.
 \end{remark}
@@ -1076,7 +758,8 @@ in Remark~\ref{rem:library-confluence}. Then
   \Res\bigl(r((Q + P)_{A \cup B})\bigr),
 \]
 also with the second stage on $B$ alone. The library derives this from the
-conditions of \compI, Section~``Plain residuals and their limits'', for a second stage on more symbols:
+conditions of \compI, Section~``Plain staging under the two
+completions'', for a second stage on more symbols:
 \cond{private} gives \cond{separated} on $A$, and the other two hypotheses
 give \cond{finds partners}, and \cond{keeps partners} with partners taken
 in $Q + P$ for the literal and in $Q + r(P_A)$ for its value. When every
@@ -1087,10 +770,1608 @@ $\Int_{\Sym}(P)$, and $r(P_{A'})$ is $r(P_{\Sym})$, since a literal of $P$
 with a symbol outside $A'$ has no partner in $P$. We check this derivation
 by hand. \compI, Theorem~``Expansion is a surjection'' adds the case where one symbol links
 both inside $P$ and across, and replaces the hypotheses by conditions that
-are irredundant (\compI, Proposition~``Irredundance'').
+are irredundant (Proposition~\ref{prop:irredundance}).
 \end{remark}
 % status: partly Lean: Staging.sameResolvents_preExecution,
 % Staging.sameResolvents_preExecution_second, with Staging.Private,
 % Staging.OnlyRenames, Staging.EveryClauseInClass, at main 8438f77d; by
 % hand: the case where the symbols that link inside P are private, proof in
 % the supplement
+
+% ---------------------------------------------------------------------------
+
+\section{Weights under structural maximality}\label{context:app-sm-weights}
+
+What do the weights beside contexts see of a module executed under
+structural maximality? Proposition~\ref{context:prop-sm-weights} gives a
+sufficient invariant and a necessary one, and
+Theorem~\ref{context:thm-sm-weights} the exact invariant, the public
+literals of the requirement with the series in which the labels at forced
+positions are forgotten, for residual programmes with finite weights and
+finitely many classes in each degree, given infinitely many fresh symbols;
+Proposition~\ref{context:prop-sm-limits} shows that no invariant of this
+kind works without either finiteness hypothesis. We use the weights, the
+full abstraction theorem for weights of~\compI, and its Lemma~``Merging''.
+
+Without completeness the labels no longer drop out, since a label is
+required only when it lies in the requirement; what the weights see is then
+known only on either side of a gap. In this section
+$Z$ and $V$ are skeletal presentations of $X_H$ and $Y_H$, executed under
+structural maximality, and $X \simeq^H_\mu Y$ is the relation of
+\compI, Definition~``Contextual equivalence''. A
+position of $Z$ is \emph{public} when its value is a literal not on $H$,
+and then its label is a literal with the same symbol and sign. Let $R_X$
+be the set of the literals of $\Req(X)$ not on $H$, and call a
+public position \emph{starred} when its label lies in $R_X$. Two labelled
+lists are \emph{$R_X$-equivalent} when a bijection of their positions
+carries their values by one renaming and each label to a renaming of the
+other, except that a label in $R_X$ may go to any label in $R_X$; let
+$\mu_\star(Z)$ be $\mu(Z)$ with each labelled configuration replaced by its
+class. Let $Z^{\mathrm{pv}}$ be $Z$ with the label of each public position
+replaced by its value, and call $Z$ \emph{saturated} when every public
+position is starred.
+
+\begin{proposition}[Weights on either side of a gap]%
+\label{context:prop-sm-weights}
+In this setting:
+\begin{enumerate}
+\item If $R_X = R_Y$ and $\mu_\star(Z) = \mu_\star(V)$, then
+  $X \simeq^H_\mu Y$.
+\item Suppose that $X \simeq^H_\mu Y$, and that some symbol outside $H$
+  is fresh for $X$ and for $Y$. Then $R_X = R_Y$; and if no two values of
+  $Z$ are complementary, nor two of $V$, then $\mu(Z^{\mathrm{pv}}) =
+  \mu(V^{\mathrm{pv}})$.
+\item Under the hypotheses of (2) on symbols and values, if $Z$ and $V$ are
+  saturated, then $X \simeq^H_\mu Y$ if and only if $R_X = R_Y$ and
+  $\mu_\star(Z) = \mu_\star(V)$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+A starred position is required beside every context, so it is always
+linked, and its label never shows; for solvable interactions admissibility
+reads only values. That is (1). For (2), with $\sy u$ the fresh symbol,
+the context $[m, \sy u^+]$ alone is accepted exactly when the literal $m$,
+not on $H$, is not in $R_X$, and a probe as in
+\compI, Theorem~``Full abstraction for weights'', with
+markers built on $\sy u$, caps every public position and reads
+$\mu(Z^{\mathrm{pv}})$. On saturated programmes the two series carry the
+same information, which gives (3).
+
+In the setting of Proposition~\ref{context:prop-sm-weights}, let $W$ be free
+of $H$, and consider interactions over $Z + W$ accepted on $\Sym$ under
+structural maximality, that is, relative to $\Req(X) \cup \Req(W)$, since
+$\Req(Z) = \Req(X)$ (\compI, Proposition~``Execution is a programme''). Five
+facts hold.
+\begin{enumerate}
+\item[(i)] A starred position is always required, as its label lies in
+  $R_X \subseteq \Req(X)$.
+\item[(ii)] An occurrence, of $Z$ or of $W$, whose label is a literal
+  $\ell$ not on $H$ is required exactly when
+  $\ell \in R_X \cup \Req(W)$.
+\item[(iii)] An occurrence of $Z$ whose label $\ell$ is a literal on $H$ is
+  neither required nor linked. Indeed the position survived in an accepted
+  interaction of $X_H$, so $\ell \notin \Req(X)$; $\Req(W)$ has no literal
+  on $H$, as $W$ is free of $H$; and a link at the occurrence would join it
+  to a label complementary to $\ell$, on $H$, so to a label of $Z$, which
+  would put $\ell$ in $\Req(\labels(Z)) \subseteq \Req(X)$. No label of $W$
+  is on $H$.
+\item[(iv)] An occurrence whose label is a plain term is neither required
+  nor linked.
+\item[(v)] A solvable interaction is admissible on $\Sym$ exactly when each
+  link joins two values with one symbol and opposite signs: the equation
+  of such a link has a solution, so the values are complementary, and so
+  are the labels (\compI, Fact~``Complementarity descends from instances'').
+\end{enumerate}
+So acceptance reads the values, which positions are starred, and the
+labels at the other positions; and a residual shows no starred position,
+since an accepted interaction links it. By the last sentence of
+\compI, Theorem~``Weights'', \emph{Presentations}, replacing $Z$ by $\mu(Z)$ read as a
+programme, with trivial groups, positive weights and the requirement
+$\Req(X)$, changes no weight beside $W$; so we may assume that $Z$ and $V$
+are of this form, with the same labels as before.
+
+\begin{proof}[Proof of Proposition~\ref{context:prop-sm-weights}]
+(1) Let $R := R_X = R_Y$. For each class $\bar\kappa$ of $R$-equivalence,
+with a degree, whose coefficient $c_{\bar\kappa}$ in
+$\mu_\star(Z) = \mu_\star(V)$ is positive, fix an index of $Z$ and one of
+$V$ in that class. Let $Q_X$ be the programme with one index for each such
+$\bar\kappa$, with the labelled list of the chosen index of $Z$, its
+degree, the weight $c_{\bar\kappa}$, the trivial group and the requirement
+$\Req(X)$; define $Q_Y$ in the same way from $V$, with $\Req(Y)$. For each
+index $j$ of $Z$, in the class $\bar\kappa$, fix an $R$-equivalence $s_j$
+from its list to that of $\bar\kappa$ in $Q_X$. Moving links along the
+$s_j$ keeps the values up to a renaming at each instance, so the
+equations, solvability, connectedness and, by (v), admissibility; it
+carries starred positions to starred positions, and each other label to a
+renaming of it, so by (i)--(iv), which hold for $Q_X$ as for $Z$, it keeps
+requirements, hence acceptance, and the residual up to a variant. As
+$c_{\bar\kappa}$ is the sum of the weights of the indices of $Z$ in
+$\bar\kappa$, \compI, Lemma~``Merging'' gives
+$\mu((Z + W)_{\Sym}) = \mu((Q_X + W)_{\Sym})$, and likewise for $V$ and
+$Q_Y$. Finally $Q_X$ and $Q_Y$ have the same indices, weights and degrees,
+and $R$-equivalent lists, and moving links along fixed $R$-equivalences
+keeps acceptance: by (i)--(iv), read once relative to
+$\Req(X) \cup \Req(W)$ and once relative to $\Req(Y) \cup \Req(W)$,
+starred positions are required on both sides, as $R_X = R_Y$; the other
+labels that are literals not on $H$ are renamed, and are required exactly
+when they lie in $\Req(W)$; the labels on $H$ of $Q_X$ and $Q_Y$, which
+are labels of $Z$ and of $V$, and the plain terms, are never required; and
+the occurrences of $W$ are required alike. It keeps the residual up to a
+variant, as an accepted interaction links every starred position and the
+other labels are renamed. So \compI, Lemma~``Merging'', with $k$ a
+bijection, gives
+$\mu((Q_X + W)_{\Sym}) = \mu((Q_Y + W)_{\Sym})$. By staging,
+$X \simeq^H_\mu Y$.
+
+(2) Let $\sy u$ be a symbol outside $H$ fresh for $X$ and for $Y$; then it
+occurs in no value or label of $Z$ or $V$, and no literal on $\sy u$ lies
+in $\Req(X)$ or $\Req(Y)$. Let $m$ be a literal
+on another symbol, not on $H$, and $W := [m, \sy u^+]$, a plain clause free
+of $H$. By staging, the weights of $(X + W)_{\Sym}$ are those of
+$(Z + W)_{\Sym}$. An interaction of degree $1$ has one instance; no list of
+$Z$ contains $\sy u$, so the only class of degree $1$ whose residual is a
+variant of $[m, \sy u^+]$, labelled by itself, is the instance of $W$
+alone. It is accepted exactly when neither of its literals is required.
+The literal $\sy u^+$ is not, as it lies neither in $\Req(X)$ nor in
+$\Req(W)$, whose literals are complementary to $m$ or to $\sy u^+$; and
+$m$ is required exactly when $m \in R_X$, as $m$ is complementary neither
+to itself nor to $\sy u^+$. So the coefficient at
+$z\, [m, \sy u^+]$ is $1$ if $m \notin R_X$ and $0$ otherwise, and
+$X \simeq^H_\mu Y$ gives $R_X = R_Y$.
+
+Let now no two values of $Z$ be complementary, nor two of $V$. For a
+labelled list $K$, with $p$ public positions, let
+\begin{leftdisplay}
+  W_K := \sum_{(f, s)} \bigl[f^{\bar s}(x), m'_{f,s}(x)\bigr],
+  \qquad m'_{f,s}(t) := \sy u(f, \varepsilon_s, t),
+\end{leftdisplay}
+the sum over the symbols and signs of the public positions of $K$, a plain
+programme free of $H$; and let $M'(K)$ be $K$ with each public position
+$(f^s(t) \mid \ell)$ replaced by $(m'_{f,s}(t) \mid m'_{f,s}(x))$. We
+show that the coefficient of $\mu((Z + W_K)_{\Sym})$ at $z^{n + p} M'(K)$
+is that of $\mu(Z^{\mathrm{pv}})$ at $z^n K^{\mathrm{pv}}$, where
+$K^{\mathrm{pv}}$ is $K$ with each public label replaced by its value. Let
+$\Gamma$ be accepted over $Z + W_K$ with a residual that is a variant of
+$M'(K)$. No link joins two instances of $Z$, nor two positions of one,
+since their values would be complementary. A cap, an instance of $W_K$,
+has one literal, so one link at most. If $\Gamma$ has no instance of $Z$,
+it is one cap, whose residual has a literal not on $H$, unlike $M'(K)$, or
+two caps linked to each other, of degree $2 < n + p$ if their two markers
+are all of $M'(K)$. Otherwise, by connectedness, $\Gamma$ is one instance
+of $Z$, at an index with a list $K'$, with caps. Its private positions and
+plain terms are unlinked, by (iii) and (iv); its public positions are
+linked, since $M'(K)$ shows none; and its residual is $M'(K')$, the
+variables of the caps taking the arguments they are linked to. The markers
+contain $\sy u$ and the values of $Z$ do not, so a variant of $M'(K')$ onto
+$M'(K)$ maps markers to markers; as a marker determines $f$, $s$ and $t$,
+$M'(K') \var M'(K)$ exactly when $K'^{\mathrm{pv}} \var K^{\mathrm{pv}}$,
+and then the index has the degree $n$. Conversely, an instance of such an
+index, with a cap at each public position, is accepted: its public
+positions are required, by the requirement of $W_K$, and capped; its
+private positions and plain terms are not required; and the literals of
+the caps are linked. Such a $\Gamma$ has a trivial automorphism group,
+since an automorphism fixes the positions of the instance of $Z$ and each
+cap follows the position it caps, and the weight of the index; any two of
+them at one index are isomorphic, by exchanging caps. So the coefficient
+is the sum of the weights of the indices of $Z$ of degree $n$ whose lists,
+with public labels replaced by values, are variants of $K^{\mathrm{pv}}$:
+the coefficient of $\mu(Z^{\mathrm{pv}})$ at $z^n K^{\mathrm{pv}}$. Taking
+$K$ among the lists of $Z$ and of $V$, $X \simeq^H_\mu Y$ gives
+$\mu(Z^{\mathrm{pv}}) = \mu(V^{\mathrm{pv}})$.
+
+(3) If $X \simeq^H_\mu Y$, then (2) gives $R_X = R_Y =: R$ and
+$\mu(Z^{\mathrm{pv}}) = \mu(V^{\mathrm{pv}})$. For saturated lists, $K$
+and $K'$ are $R$-equivalent exactly when
+$K^{\mathrm{pv}} \var K'^{\mathrm{pv}}$: in both, the values are carried
+by one renaming, the labels at private positions and plain terms to
+renamings, and public positions to public positions, whose labels lie in
+$R$ on both sides and are replaced by the values. So the classes of
+$R$-equivalence of the lists of $Z$ and $V$ correspond to the variant
+classes of their forms with public labels replaced by values, with the same
+coefficients, and $\mu_\star(Z) = \mu_\star(V)$. The converse is (1).
+\end{proof}
+
+Neither condition is the exact invariant. A label at an unstarred position
+can be invisible, when the position is required whenever its clause takes
+part: with $H := \{\sy h, \sy g\}$, the programmes
+\begin{leftdisplay}
+  X &:= [\sy f^+(\sy a, y), \sy f^+(x, \sy b), \sy h^+(x, y)]
+    + [\sy h^-(\sy a, \sy b)] + [\sy f^-(\sy a, \sy c)],\\
+  Y &:= [\sy f^+(\sy a, y), \sy f^+(\sy a, \sy b), \sy h^+(y)]
+    + [\sy h^-(\sy b)] + [\sy f^-(\sy a, \sy c)]\\
+    &\phantom{:=}\ {}+ [\sy g^+(z), \sy f^+(x, \sy b)]
+    + [\sy g^-(x), \sy g^+(\sy s(x))]
+\end{leftdisplay}
+have the same counts and weights beside every context free of $H$, and
+$R_X = R_Y$, but their residual programmes differ in the label of an
+unstarred position, $\sy f^+(x, \sy b)$ against $\sy f^+(\sy a, \sy b)$,
+so $\mu_\star(Z) \ne \mu_\star(V)$. And labels at unstarred positions can
+matter: $[\sy h^+(\sy a), \sy f^+(\sy a)] + [\sy h^-(\sy a)] + G$, with
+$G := [\sy g^+(z), \sy f^+(x)] + [\sy g^-(x), \sy g^+(\sy s(x))]$, and
+$[\sy h^+(\sy a)] + [\sy h^-(x), \sy f^+(x)]$ have the same $R$ and the
+same series with public labels replaced by values, and the empty context
+separates them, as we check below. The last two
+clauses of $Y$, and those of $G$, take part in no accepted interaction:
+they only add to the requirement.
+
+The first witness shows what decides. Its unstarred label
+$\sy f^+(x, \sy b)$ generalises the value $\sy f^+(\sy a, \sy b)$ of the
+starred position. That position is always linked, to an occurrence of the
+context whose label is complementary to $\sy f^+(\sy a, \sy b)$, hence to
+$\sy f^+(x, \sy b)$; as the context requires what its labels require, the
+unstarred position is then required too, and linked, and its label never
+shows. In
+the second witness no position is starred, and nothing forces the label
+$\sy f^+(x)$ to be linked.
+
+\emph{The two witnesses.} In the first, the
+executions on $H$ link the literals on $\sy h$ in pairs, and accept no
+interaction with the last two clauses of $Y$. Their literals on $\sy g$
+are required, so they would all be linked, in pairs of opposite signs. An
+instance of $[\sy g^+(z), \sy f^+(x, \sy b)]$ has a literal $\sy g^+$ and
+none $\sy g^-$, and an instance of $[\sy g^-(x), \sy g^+(\sy s(x))]$ one of
+each; so there would be no instance of the first, and the instances of the
+second would form cycles, each giving an equation $x \eqd \sy s^k(x)$ with
+$k \ge 1$, which has no solution. So, with weights $1$ and trivial
+groups,
+\begin{leftdisplay}
+  \mu(Z) &= z^2\, [(\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, y)),
+    (\sy f^+(\sy a, \sy b) \mid \sy f^+(x, \sy b))]
+    + z\, [\sy f^-(\sy a, \sy c)],\\
+  \mu(V) &= z^2\, [(\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, y)),
+    (\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, \sy b))]
+    + z\, [\sy f^-(\sy a, \sy c)].
+\end{leftdisplay}
+Both $\Req(X)$ and $\Req(Y)$ contain, among the literals not on $H$, exactly
+the $\sy f^-(t)$ with $t$ unifiable, once renamed apart, with
+$(\sy a, y)$ or $(x, \sy b)$, and the $\sy f^+(t)$ with $t$ unifiable
+with $(\sy a, \sy c)$; so $R_X = R_Y$, the label $\sy f^+(\sy a, y)$ is
+starred, and $\sy f^+(x, \sy b)$ and $\sy f^+(\sy a, \sy b)$ are not,
+which gives $\mu_\star(Z) \ne \mu_\star(V)$. Match the classes of $Z$ and
+$V$ in order. Beside $W$ free of $H$, by (i)--(v), the interactions over
+$Z + W$ and over $V + W$ are the same, with the same requirements, except
+at the second position of the first class, whose label
+$\sy f^+(x, \sy b)$, respectively $\sy f^+(\sy a, \sy b)$, is required
+exactly when it lies in $\Req(W)$. In an accepted interaction on
+either side, the first, starred, position of an instance of that class is
+linked: not to the first class, whose values have the same sign, nor to
+the second, whose value $\sy f^-(\sy a, \sy c)$ is not complementary to
+$\sy f^+(\sy a, \sy b)$, so to an occurrence of $W$ whose label $\ell'$ is
+complementary to $\sy f^+(\sy a, \sy b)$, by (v), hence to its
+generalisation $\sy f^+(x, \sy b)$ (\compI, Fact~``Complementarity descends from instances''). As $\Req(W)$
+contains what the labels of $W$ require, both labels of the second
+position are then required, and the two sides accept the same
+interactions, with the same
+isomorphisms, residuals, weights and degrees: they have the same counts and
+weights. In the second witness the residual programmes have the series
+$z^2\, [(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ and
+$z^2\, [(\sy f^+(\sy a) \mid \sy f^+(x))]$; both $R$ consist of all the
+literals $\sy f^-(t)$, as $\sy f^+(x)$ is an expression on both sides;
+and the series with public labels replaced by values agree. Beside the
+empty context the literal $\sy f^+(\sy a)$ is neither required nor
+linkable, as no expression and no value is complementary to it, so the two
+executions on $\Sym$ have these two series, which differ.
+
+\begin{definition}[Forced positions]\label{context:def-forced}
+In this setting, let $K$ be a labelled list of $Z$, or the residual of an
+interaction over $Z$, whose positions are then public or starred as the
+positions of $Z$ they come from; let $v_r$ be the value and $\ell_r$ the
+label at each position $r$. A public position $r$ is
+\emph{justified} by a position $s$ when $\ell_r$ generalises $v_s$. The
+\emph{forced set} $F_K$ is the least set of positions of $K$ that contains
+the starred positions and every public position justified by one of its
+members. The other positions, which are the public positions outside
+$F_K$, the positions labelled on $H$ and the plain terms, are \emph{free}.
+Two labelled lists $K$ and $K'$ are \emph{forced-equivalent} when a
+bijection of their positions carries the values by one renaming, $F_K$
+onto $F_{K'}$, and the label at each free position to a renaming of the
+label at its image. Let $\mu^F(Z)$ be $\mu(Z)$ with each labelled
+configuration replaced by its class, degrees kept. For $V$, starred
+positions and forced sets are read with $R_Y$.
+\end{definition}
+
+A morphism of $\Rc$ is a forced equivalence, since renamings keep
+generalisation and $R_X$ is closed under renaming; so $\mu^F(Z)$ is well
+defined. An $R_X$-equivalence is one too, since it carries starred
+positions to starred positions and renames the other labels; and on
+saturated lists the two notions agree, every public position being then
+starred. So, when $R_X = R_Y$, $\mu_\star(Z) = \mu_\star(V)$ gives
+$\mu^F(Z) = \mu^F(V)$. The forced positions are those that a context
+cannot leave unlinked.
+
+\emph{Forced positions.} The rest of this section proves
+Proposition~\ref{context:prop-forced}, Theorem~\ref{context:thm-sm-weights}
+and Proposition~\ref{context:prop-sm-limits}, in the same setting, with $Z$
+and $V$ reduced as above.
+
+\begin{lemma}[Links at forced positions]\label{context:lem-forced}
+Let $W$ be free of $H$, and $K$ a labelled list of $Z$.
+\begin{enumerate}
+\item In an interaction over $Z + W$ that is admissible on $\Sym$ and
+  solvable, each link joins two complementary values, and no occurrence of
+  $Z$ labelled on $H$, and no plain term, is linked.
+\item Let $r \in F_K$ be unstarred and justified by $s$. In an interaction
+  over $Z + W$ that is admissible on $\Sym$ and solvable, no occurrence at
+  $s$ of an instance of $K$ is linked to an occurrence of $Z$.
+\item In an interaction over $Z + W$ accepted on $\Sym$, every occurrence
+  at a position of $F_K$ of an instance of $K$ is linked.
+\item Let $C$ be an interaction over $Z$, admissible on $\Sym$ and
+  solvable. Then $F_{\res(C)}$ is the least set of positions of $\res(C)$
+  that contains those lying in the forced sets of their own instances and
+  every public position justified by one of its members.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) The first part is (v). A plain term is never linked. A link at an
+occurrence of $Z$ labelled on $H$ would join its label to a complementary
+label, on $H$, so a label of $Z$, as no label of $W$ is on $H$; as in
+(iii), this would put the label in $\Req(X)$.
+
+(2) If the occurrence at $s$ were linked to an occurrence $o'$ of $Z$,
+then by (1) the value $v_s$ would be complementary to the value of $o'$, and,
+by \compI, Fact~``Complementarity descends from instances'', so would be their generalisations: the label
+$\ell_r$, which generalises $v_s$, and the label of $o'$, a label of $Z$.
+Then $\ell_r$, a literal not on $H$, would lie in
+$\Req(\labels(Z)) \subseteq \Req(X)$, hence in $R_X$, and $r$ would be
+starred.
+
+(3) Follow the construction of $F_K$. An occurrence at a starred position
+is required, by (i), hence linked. Let $r$ be unstarred and justified by an
+earlier $s$, whose occurrence in the same instance is linked to some $o'$.
+By (2), $o'$ is an occurrence of $W$. By (1) and \compI, Fact~``Complementarity descends from instances'',
+as in (2), $\ell_r$ is complementary to its label, a label of $W$; so
+$\ell_r \in \Req(\labels(W)) \subseteq \Req(W)$, and by (ii) the
+occurrence at
+$r$ is required, hence linked.
+
+(4) Let $G$ be the set of the positions of $\res(C)$ that lie in the forced
+sets of their own instances, and $F'$ the least set that contains $G$ and
+every public position of $\res(C)$ justified by one of its members. A
+starred position of $\res(C)$ is starred in its own instance, so
+$F_{\res(C)} \subseteq F'$. Conversely, it suffices that
+$G \subseteq F_{\res(C)}$; take a position $p$ of $G$, of an instance of a
+list $K$, and follow the construction of $F_K$. If $p$ is starred, it lies
+in $F_{\res(C)}$. Otherwise it is justified in $K$ by an earlier $s$. By
+(2), the occurrence at $s$ of the same instance is not linked to an
+occurrence of $Z$, so, $C$ having no other occurrences, it is unlinked: it
+is a position of $G$, in $F_{\res(C)}$ by induction. Its value in
+$\res(C)$ is an instance of $v_s$, and so is generalised by $\ell_p$; so
+$p$ is justified by it in $\res(C)$, and lies in $F_{\res(C)}$.
+\end{proof}
+
+So the forced set of the residual of $C$ is computed from the values of
+its instances, their forced sets, their labels at their free positions,
+and its links: from the forced forms of its instances and its links.
+
+\begin{proposition}[Forced positions are always linked]%
+\label{context:prop-forced}
+In this setting, let $W$ be a context for $H$.
+\begin{enumerate}
+\item Every interaction over $Z + W$ accepted on $\Sym$ links, at each of
+  its instances of $Z$, every position in the forced set of its list.
+\item If infinitely many symbols outside $H$ occur in no value and no
+  label of $Z$, then, for every object $x$ of $Z$ and every free public
+  position $r$ of its list, some plain context $T$ for $H$ and some
+  interaction over $Z + T$ accepted on $\Sym$, whose only instance of $Z$
+  is an instance of $x$, leave $r$ unlinked.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper
+
+\begin{proof}[Proof of Proposition~\ref{context:prop-forced}]
+(1) is Lemma~\ref{context:lem-forced}(3). (2) Let $K$ be the list of $x$,
+with the values $v_q$ and the labels $\ell_q$, and let $x_1, \dots, x_p$
+be the variables of the values at the positions of $F_K$. Choose distinct
+symbols $\sy c_1, \dots, \sy c_p$ outside $H$ that occur in no value and no
+label of $Z$, and let $\sigma$ send $x_j$ to $\sy c_j$. The plain programme
+\begin{leftdisplay}
+  T := \sum_{s \in F_K} \bigl[(v_s \sigma)^\perp\bigr],
+\end{leftdisplay}
+with one clause for each forced position, holding the ground literal
+complementary to $v_s\sigma$, is a plain context for $H$. Let $\Gamma$ be
+an instance of $x$ with, at each forced position $s$, an instance of the
+clause of $s$ linked to it. It is admissible and solvable, by $\sigma$, and
+connected. The literals of $T$ and the forced positions are linked. A free
+position $q$ labelled on $H$, or a plain term, is not required, by (iii)
+and (iv). A free public position $q$ is not starred, as the starred
+positions are forced, so $\ell_q \notin R_X$; and if $\ell_q$ were
+complementary to a literal $(v_s\sigma)^\perp$ of $T$, it would generalise
+the ground literal $v_s\sigma$. Let $\alpha$ replace each symbol
+$\sy c_j$ by $x_j$. For every substitution $\rho$ and every term $t$ in
+which no $\sy c_j$ occurs, $\alpha(t\rho) = t\rho'$, where $\rho'$ sends
+each variable $y$ to $\alpha(\rho(y))$: induction on $t$, the $\sy c_j$
+being symbols, which a substitution never splits. So $\ell_q \rho = v_s
+\sigma$ would give $\ell_q \rho' = \alpha(v_s\sigma) = v_s$, and $q$ would
+be justified by $s$, hence forced. So $\ell_q \notin \Req(T)$, and, by
+(ii), $q$ is not required. Hence $\Gamma$ is accepted, with $r$ unlinked.
+\end{proof}
+
+A term built on one unused symbol would not do as a code, as the
+paragraph after Theorem~\ref{context:thm-sm-weights} explains: unlike a symbol, it can be split
+by a substitution of a label.
+
+\begin{theorem}[Weights under structural maximality]%
+\label{context:thm-sm-weights}
+In this setting:
+\begin{enumerate}
+\item If $R_X = R_Y$ and $\mu^F(Z) = \mu^F(V)$, then $X \simeq^H_\mu Y$.
+\item Suppose that infinitely many symbols outside $H$ are fresh for $X$
+  and for $Y$, and that $Z$ and $V$ have finite weights and finitely many
+  classes in each degree. Then $X \simeq^H_\mu Y$ if and only if
+  $R_X = R_Y$ and $\mu^F(Z) = \mu^F(V)$; and both hold as soon as
+  $(X + T)_{\Sym}$ and $(Y + T)_{\Sym}$ have the same weights for every
+  plain context $T$ for $H$.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+Part (1) contains Proposition~\ref{context:prop-sm-weights}(1), and it
+reads the first witness: there both residual lists of degree $2$ have
+both positions forced, and the same values, so $\mu^F(Z) = \mu^F(V)$. Part
+(2) needs no hypothesis on complementary values, unlike
+Proposition~\ref{context:prop-sm-weights}(2). The proofs follow. For (1), forced positions are linked
+on both sides, by Proposition~\ref{context:prop-forced}(1), and for
+solvable interactions admissibility reads only the values; so moving the
+links along forced equivalences keeps acceptance, and
+\compI, Lemma~``Merging'' applies, as for \compI, Theorem~``Weights'', \emph{Presentations}.
+For (2), the plain probe of a forced form caps the forced positions of one
+instance by ground literals, complementary to its values with their
+variables replaced by distinct fresh symbols, each with a marker. Beside
+it, the weight over the markers and the free positions is a sum over the
+forced forms of the residuals of
+connected interactions over $Z$, each at least as general as the probed
+form, with a positive coefficient at that form itself; inverting this
+triangular system in each degree, and then the classes with links by
+induction on the degree, gives $\mu^F(Z)$. Distinct fresh symbols are
+needed here, and not distinct terms built on one of them, since a label
+can generalise a ground instance of a value without generalising the
+value: $\sy f^+((x, y))$ generalises $\sy f^+(\sy u(\nil))$, which is
+$\sy f^+((\sy u, \nil))$, but not $\sy f^+(x)$. Both finiteness
+hypotheses are needed, by every invariant of this kind.
+
+\begin{proof}[Proof of Theorem~\ref{context:thm-sm-weights}]
+(1) The proof of Proposition~\ref{context:prop-sm-weights}(1) applies with
+forced equivalence in place of $R_X$-equivalence, and with $\mu^F$ in place
+of $\mu_\star$; only the step that moving links keeps acceptance changes.
+Moving links along forced equivalences, instance by instance, keeps the
+values up to a renaming at each instance, so the equations, solvability,
+connectedness and, by (v), admissibility. Let $\Gamma$ be accepted and
+$\tilde\Gamma$ its image. The occurrences at forced positions are linked in
+$\Gamma$, by Lemma~\ref{context:lem-forced}(3), and their images, at forced
+positions, are linked in $\tilde\Gamma$. An unlinked occurrence is at a
+free position, on both sides, whose label is carried to a renaming of it;
+by (ii)--(iv) its requirement reads only that label up to renaming, $R_X$
+and $\Req(W)$, so it is not required in $\tilde\Gamma$ either. The
+occurrences of $W$ keep their labels and links. Between the
+representatives of $Z$ and of $V$ the same holds, read once relative to
+$\Req(X) \cup \Req(W)$ and once relative to $\Req(Y) \cup \Req(W)$, since
+$R_X = R_Y$, and a label of $W$, not on $H$, lies in $\Req(X)$ exactly
+when it lies in $R_X$. The same holds for the inverse maps, so acceptance
+is kept both ways, and the residuals, made of free positions and
+occurrences of $W$, are carried to variants.
+
+(2) By (1), it suffices to show that equal weights beside every plain
+context for $H$ give $R_X = R_Y$ and $\mu^F(Z) = \mu^F(V)$. The first is
+read, as in the proof of Proposition~\ref{context:prop-sm-weights}(2), by
+the plain context $[m, \sy u^+]$. By the reduction above, $Z$ and $V$ have
+trivial groups, finite positive weights, and finitely many indices in
+each degree. A \emph{form} of degree $n$ is a degree $n$ with a class of
+forced equivalence; let $m_Z(n, \varphi)$ be the coefficient of
+$\mu^F(Z)$ at the form $(n, \varphi)$. Let $\mathcal{C}_n$ be the set of
+the classes of interactions $C$ over $Z$, admissible on $\Sym$, connected
+and solvable, of degree $n$; it is finite, since such a $C$ has at most
+$n$ instances, every degree being at least $1$. Let
+\begin{leftdisplay}
+  \hat m_Z(n, \varphi) := \sum_{[C]} \frac{w(C)}{|\Aut(C)|},
+\end{leftdisplay}
+the sum over the classes in $\mathcal{C}_n$ whose residual has the form
+$\varphi$; it is finite, and nonzero at finitely many forms of each
+degree. Define $m_V$ and $\hat m_V$ in the same way.
+
+\emph{Step 1: the probes.} Fix a form $(n, \varphi)$ with a representative
+$K$, a list of $Z$ or $V$ or the residual of an interaction over one of
+them, with the values $v_1, \dots, v_k$, the forced set $S$ and the labels
+$\lambda_r$. Choose distinct symbols $\sy c_1, \dots, \sy c_p$ and
+$\sy e_s$, $s \in S$, outside $H$ and fresh for $X$ and for $Y$; let
+$\sigma$ send the variables $x_1, \dots, x_p$ of the values at $S$ to the
+$\sy c_j$, and let $\theta$ be $\sigma$ on these variables and the
+identity elsewhere. Let
+\begin{leftdisplay}
+  W_\varphi := \sum_{s \in S} \bigl[(v_s\sigma)^\perp, \sy e_s\bigr],
+\end{leftdisplay}
+a plain context for $H$ with one \emph{cap} for each forced position, its
+literal ground, and its \emph{marker} $\sy e_s$; let $M_\varphi$ be the
+labelled configuration of the markers, each labelled by itself, and of
+the $(v_r\theta \mid \lambda_r)$, $r \notin S$; and let $P_Z(n, \varphi)$
+be the coefficient of $\mu((Z + W_\varphi)_{\Sym})$ at
+$z^{n + |S|} M_\varphi$. By staging, $P_Z = P_V$.
+
+For a labelled list $K'$ with the values $v'_q$, the forced set $F'$ and
+the labels $\ell'_q$, call an injective map $\kappa$ from $S$ to its
+positions a \emph{valid capping} when (a) some substitution $\tau$ sends
+each $v'_{\kappa(s)}$ to $v_s\sigma$, and $\tau$ is taken most general;
+(b) $F' \subseteq \kappa(S)$; (c) no label $\ell'_q$ at a public position
+$q \notin \kappa(S)$ generalises a literal $v_s\sigma$; and (d) the
+labelled configuration of the $(v'_q\tau \mid \ell'_q)$, $q \notin
+\kappa(S)$, is a variant of that of the $(v_r\theta \mid \lambda_r)$,
+$r \notin S$. Given (b), conditions (a)--(d) read only the values of $K'$
+up to one renaming, $F'$, and the labels at free positions up to
+renamings; so the number $A(\varphi, \varphi')$ of valid cappings of $K'$
+depends only on its form $\varphi'$, and is the same for $Z$ and $V$, as
+$R_X = R_Y$. We show
+\begin{leftdisplay}
+  P_Z(n, \varphi) = \sum_{\varphi'} A(\varphi, \varphi')\,
+    \hat m_Z(n, \varphi').
+\end{leftdisplay}
+Let $\Gamma$ be accepted over $Z + W_\varphi$, of degree $n + |S|$, with a
+residual that is a variant of $M_\varphi$. Markers are plain terms, never
+linked; the $\sy e_s$ are distinct and occur in no value of $Z$, nor in
+the literals of the caps, so $\Gamma$ has exactly one cap for each
+$s \in S$, and its instances of $Z$ have the degree $n$. The literal of a
+cap is linked: otherwise the cap would be all of $\Gamma$, by
+connectedness, of degree $1 < n + |S|$. It is not linked to another cap:
+the two would be all of $\Gamma$, so $|S| = 2$ and $n = 0$, whereas every
+degree is at least $1$. So the caps hang on occurrences of $Z$; removing
+them leaves an interaction $C$ over $Z$, admissible, connected, solvable,
+of degree $n$, and the caps define an injective map $\kappa$ from $S$ to
+the positions of $\res(C)$. By \compI, Fact~``Staged unification'' and
+(v), $\Gamma$ is admissible and solvable exactly when (a) holds for
+$\res(C)$, and then the residual of $\Gamma$ consists of the markers and of
+the $(v'_q\tau \mid \ell'_q)$, $q \notin \kappa(S)$; it is a variant of
+$M_\varphi$ exactly when (d) holds, as no marker occurs in a value or a
+label of $\res(C)$, or in $\tau$. Completeness concerns only the unlinked
+occurrences: the markers, which are not required, by (iv), and the
+positions $q$ of $\res(C)$ outside $\kappa(S)$. Such a $q$ is required
+exactly when it is public and
+$\ell'_q \in R_X$ or $\ell'_q$ is complementary to a literal of a cap, that
+is, generalises some ground $v_s\sigma$, by (ii)--(iv). If (b) and (c)
+hold, no unlinked $q$ is required, as an unlinked public $q$ is outside
+$F'$, so unstarred. Conversely, if $\Gamma$ is complete, then (c) holds,
+and so does (b): the first position $p$ of $F'$ outside $\kappa(S)$ in the
+construction of $F'$ would be starred, hence required, or justified by
+some $\kappa(s)$, so that $\ell'_p$ generalises $v'_{\kappa(s)}$, hence its
+instance $v_s\sigma$, and $p$ would again be required. So $\Gamma$ is
+accepted exactly when $\kappa$ is valid; and conversely every $C$ with a
+valid capping, capped accordingly, gives such a $\Gamma$. An isomorphism of
+such interactions keeps indices, so it sends each cap to the cap of the
+same $s$, and restricts to an isomorphism of the $C$ that carries capping
+to capping; conversely such an isomorphism extends uniquely. The caps weigh
+$1$. By orbit--stabiliser, $P_Z(n, \varphi) = \sum_{[C]} w(C)\,
+A(\varphi, \varphi'_C)/|\Aut(C)|$, with $\varphi'_C$ the form of
+$\res(C)$, which is the formula.
+
+\emph{Step 2: the order.} Write $\varphi' \succeq \varphi$ when a bijection
+$\pi$ from the positions of $K'$ to those of $K$ satisfies three
+conditions: a substitution $\eta$ sends each $v'_q$ to $v_{\pi(q)}$;
+$\pi(F') \subseteq S$; and for $\pi(q) \notin S$, the label $\ell'_q$ is a
+renaming of $\lambda_{\pi(q)}$. If $A(\varphi, \varphi') > 0$, then
+$\varphi' \succeq \varphi$. Indeed, take a valid capping $\kappa$, and let
+$\pi$ be $\kappa^{-1}$ on $\kappa(S)$ and the bijection of (d) elsewhere;
+with the renaming $\rho$ of (d), $v'_q \tau\rho = v_{\pi(q)}\theta$ for
+every $q$, the capped values being ground. Let $\alpha$ replace each
+$\sy c_j$ by $x_j$; as in the proof of
+Proposition~\ref{context:prop-forced}, $\alpha(v'_q\tau\rho) =
+v'_q\eta$ with $\eta(y) := \alpha(\tau\rho(y))$, and
+$\alpha(v_{\pi(q)}\theta) = v_{\pi(q)}$, as no $\sy c_j$ occurs in the
+$v'_q$ or the $v_i$. The other two conditions are (b) and (d). Let the
+\emph{size} of a list be the number of occurrences of symbols and variables
+in its values. If $\varphi' \succeq \varphi$, then the triple
+$(\mathrm{size}(K'), -\#\mathrm{var}(K'), |F'|)$ is at most the triple of
+$K$ in the lexicographic order, with equality only if
+$\varphi' = \varphi$: a substitution does not decrease the size, and keeps
+it only if it sends every variable to a variable or a symbol; it then does
+not increase the number of variables, and keeps it only if it is a
+renaming; and then $|F'| \le |S|$, with equality only if $\pi$ carries
+$F'$ onto $S$, which, with the third condition, makes $\pi$ a forced
+equivalence. Moreover $A(\varphi, \varphi) \ge 1$ when $K$ is a list of
+$Z$ or $V$ or a residual: the identity of $S$ is a valid capping of $K$.
+Indeed (a) holds with $\tau$ the restriction of $\sigma$, which leaves the
+values $v_r\theta$ at the other positions, (b) holds as $F_K = S$, and (d)
+holds by the identity; and for (c), if $\lambda_q$ generalised
+$v_s\sigma$, it would generalise $v_s$, by $\alpha$ as in the proof of
+Proposition~\ref{context:prop-forced}, as no $\sy c_j$ occurs in the
+values and labels of $K$, and $q$ would be forced.
+
+If $\hat m_Z$ and $\hat m_V$ differed in degree $n$, take, among the
+finitely many forms of degree $n$ where they differ, one with the least
+triple. It is the form of a residual, and all the forms strictly above it
+for $\succeq$ have smaller triples, so the sums of Step 1 differ there by
+$A(\varphi, \varphi)(\hat m_Z(n, \varphi) - \hat m_V(n, \varphi)) \ne 0$,
+all terms being finite: against $P_Z = P_V$. So $\hat m_Z = \hat m_V$.
+
+\emph{Step 3: the links.} The classes in $\mathcal{C}_n$ without a link are
+single instances, with trivial automorphism groups, and contribute
+$m_Z(n, \varphi)$ to $\hat m_Z(n, \varphi)$; call $D_Z(n, \varphi)$ the
+contribution of those with a link. Let $Q$ be the programme with one index
+for each form of $Z$ or $V$, with a representative list from $Z$ or $V$,
+the degree of the form, the trivial group, and a weight $m$ to be chosen.
+\compI, Lemma~``Merging'', with fixed forced equivalences as the
+$s_j$, gives
+$D_Z(n, \varphi) = D(n, \varphi; m_Z)$, where $D(n, \varphi; m)$ is the sum
+of $w(C)/|\Aut(C)|$ over the classes of interactions $C$ over $Q$ with the
+weights $m$, admissible on $\Sym$, connected and solvable, with a link, of
+degree $n$, whose residual has the form $\varphi$: admissibility reads only
+the values, by (v), and the form of the residual is kept, by
+Lemma~\ref{context:lem-forced}(4). Such a $C$ has two or more instances,
+each of degree less than $n$, or one instance with a link inside it, whose
+list has two more positions than the residual for each link. So
+$D(n, \varphi; m)$ depends only on the values of $m$ at the forms of degree
+less than $n$, and at those of degree $n$ with more positions than
+$\varphi$. Let $k_n$ be the largest length of a list of degree $n$ of $Z$
+or $V$. By induction on $n$, and then downwards on the length of
+$\varphi$, starting above $k_n$, where $m_Z = m_V = 0$,
+\begin{leftdisplay}
+  m_Z(n, \varphi) = \hat m_Z(n, \varphi) - D(n, \varphi; m_Z)
+  = \hat m_V(n, \varphi) - D(n, \varphi; m_V) = m_V(n, \varphi),
+\end{leftdisplay}
+all values being finite. So $\mu^F(Z) = \mu^F(V)$.
+\end{proof}
+
+\begin{example}[An invisible label]\label{ex:invisible-label}
+Let $H := \{\sy h, \sy g\}$, let $\sy f$ be a symbol outside $H$, $\sy s$ a
+symbol used in terms and $\sy a$ a constant, and
+\begin{leftdisplay}
+  X &:= [\sy h^+(\sy a)] + [\sy h^-(x), \sy f^+(x)] + [\sy f^-(y)],\\
+  X' &:= [\sy h^+(\sy a), \sy f^+(\sy a)] + [\sy h^-(\sy a)] +
+    [\sy f^-(y)]\\
+  &\phantom{:=}\quad + [\sy g^+(y), \sy f^+(x)] +
+    [\sy g^-(x), \sy g^+(\sy s(x))].
+\end{leftdisplay}
+Each of $X_H$ and $X'_H$ has two classes, with trivial groups:
+$[\sy h^+(\sy a)] \lk{\sy h} [\sy h^-(x), \sy f^+(x)]$, with the residual
+$[(\sy f^+(\sy a) \mid \sy f^+(x))]$, and $[\sy f^-(y)]$ alone, for $X$;
+$[\sy h^+(\sy a), \sy f^+(\sy a)] \lk{\sy h} [\sy h^-(\sy a)]$, with the
+residual $[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$, and $[\sy f^-(y)]$
+alone, for $X'$. The residual programmes differ in one label,
+$\sy f^+(x)$ against $\sy f^+(\sy a)$, and in their requirements, which
+agree off $H$: there both contain every literal on $\sy f$, which
+$\sy f^+(x)$ and $\sy f^-(y)$, expressions of both, require, and nothing
+else. So the set of the literals on $\sy f$ is a pruning of both for $H$
+(\compI, Lemma~``Pruning''). The labels $\sy f^+(x)$ and $\sy f^+(\sy a)$ lie
+in both requirements, so every context requires the positions that carry
+them. So $X$ and $X'$
+have the same residuals, counts and weights in every context, as we verify
+below, while $X_H \not\simeq X'_H$, whatever their requirements, since the
+labelled lists $[(\sy f^+(\sy a) \mid \sy f^+(x))]$ and
+$[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ are not variants. Every public
+position here is starred, so the label that differs sits at a forced
+position, which forced equivalence does not read
+(Definition~\ref{context:def-forced}); on the weights,
+Theorem~\ref{context:thm-sm-weights}(1) gives the conclusion at once.
+\end{example}
+
+\begin{proof}[Verification of Example~\ref{ex:invisible-label}]
+In $X$, the literals $\sy h^+(\sy a)$ and $\sy h^-(x)$ are required on
+$H$, and each clause has at most one literal on $H$; so $X$ has the two
+classes above on $H$. In $X'$, every literal of $X'$ on $H$ is required. An
+accepted interaction with $t$ instances of $[\sy g^+(y), \sy f^+(x)]$ and
+$t'$ of $[\sy g^-(x), \sy g^+(\sy s(x))]$ links its $t + t'$ literals
+$\sy g^+$ one to one to its $t'$ literals $\sy g^-$, so $t = 0$; and if
+$t' > 0$, the links on $\sy g$ between the instances of the last clause
+contain a cycle, whose equations $x_2 \eqd \sy s(x_1), \ldots,
+x_1 \eqd \sy s(x_k)$ have no solution, since a solution would make $x_1$
+equal to $\sy s^k(x_1)$. So $X'$ also has the two classes above on $H$.
+The four classes have trivial groups and weight $1$, and the degrees are
+$2$ and $1$ on both sides. The clause $[\sy g^+(y), \sy f^+(x)]$ of $X'$,
+which takes part in no class, is what puts every literal $\sy f^-(t)$ into
+$\Req(X')$, as into $\Req(X)$.
+
+Let $W$ be free of $H$, and let $Z$ and $V$ be the skeletal presentations
+of $X_H$ and $X'_H$ with the classes above; by \compI, Corollary~``The laws'', \emph{Contextual staging},
+and \compI, Lemma~``Maps and equivalences'', $(Z + W)_{\Sym}$ and $(V + W)_{\Sym}$ are
+equivalent over $\Rc$ to $(X + W)_{\Sym}$ and $(X' + W)_{\Sym}$. Pair the
+interactions over $Z + W$ and $V + W$ that have the same instances and
+links, the two clauses of $Z$ standing for those of $V$, which have the
+same values. The positions of these clauses are required on both sides, as
+both requirements contain every literal on $\sy f$; and an occurrence of
+$W$ is required relative to $\Req(X) \cup \Req(W)$ exactly when it is
+relative to $\Req(X') \cup \Req(W)$, as its label is not on $H$, and
+$\Req(X)$ and $\Req(X')$ agree off $H$. So, by
+\compI, Lemma~``Labels at required positions'', an interaction is accepted beside
+$Z$ exactly when its pair is accepted beside $V$, with the same residual;
+isomorphisms, weights and degrees are the same.
+\end{proof}
+
+The second part of Proposition~\ref{context:prop-sm-limits} below uses the
+following programmes, which we first read under completeness.
+
+\begin{example}[Infinitely many classes in one degree]%
+\label{context:ex-one-degree}
+With $H := \{\sy k\}$ and distinct constants $\sy c_i$, let
+\begin{leftdisplay}
+  X &:= \sum_{i \in \mathbb{N}} \bigl([\sy f^+(\sy a), \sy h^+(\sy c_i)]
+    + [\sy h^-(\sy c_i), \sy g^+(\sy b)]\bigr),\\
+  Y &:= X + [\sy f^+(\sy a), \sy k^+] + [\sy k^-, \sy g^+(\sy b)],
+\end{leftdisplay}
+all of weight $1$. As in \compI, Example~``A masked clause'', the residual
+programme of $Y$ is that of $X$ with one more class, over
+$E = [\sy f^+(\sy a), \sy g^+(\sy b)]$, of degree $2$ and weight $1$; all
+weights are finite. Beside a context $W$ free of $\sy k$, let $\Gamma$ be
+an accepted interaction over the residual programme of $Y$ and $W$, of
+positive weight, that uses $E$. For each of the infinitely many $i$ such
+that no instance of $\Gamma$ comes from a clause of $X$ with $\sy c_i$,
+replacing each instance of $E$ by the two clauses with $\sy c_i$, linked
+on $\sy h$, gives an
+accepted interaction over the residual programme of $X$ and $W$, with the
+degree, the residual and the weight of $\Gamma$, and with an automorphism
+group isomorphic to $\Aut(\Gamma)$; these are pairwise not isomorphic. So
+the coefficient to which $\Gamma$ contributes is $\infty$ on both sides,
+and $X \simeq^{H,\cp}_\mu Y$, although the series differ at $z^2 E$. Here
+the pattern $(2, E)$ has infinitely many derivations of weight $1$, and
+the residual programmes are not locally finite; their transforms agree,
+as \compI, Theorem~``Full abstraction for weights''(1) requires, both being $\infty$ at
+$(2, E)$.
+\end{example}
+
+\begin{proposition}[Finiteness is needed]\label{context:prop-sm-limits}
+Let $\Sym$ be infinite. For each set of literals $R$ and each degree $n$,
+let $\sim_{R,n}$ be an equivalence relation on labelled configurations,
+and let $\mu(Z)/{\sim}$ be the family of the sums of the coefficients of
+$\mu(Z)$ at the $z^n K$ over the classes of $\sim_{R_X,n}$. Then the pair
+$(R_X, \mu(Z)/{\sim})$ does not decide $\simeq^H_\mu$, neither on the
+modules that satisfy the hypotheses of
+Theorem~\ref{context:thm-sm-weights}(2) except that their weights may be
+$\infty$, nor on those that satisfy them except that a degree may have
+infinitely many classes: each of these two classes contains modules with
+the same pair that are not equivalent, or equivalent modules with
+different pairs.
+\end{proposition}
+% status: by hand, proof in the paper
+
+For the first class, take $H := \emptyset$, the requirement presented by
+$\sy f^+(\sy a, y)$, $\sy f^+(x, \sy b)$ and $\sy f^-(\sy a, \sy c)$
+throughout, and the programmes $T$ and $K$ with one index of weight $1$,
+over $[(\sy f^+(\sy a, \sy b) \mid \sy f^+(\sy a, y))]$, whose position is
+starred, and over $[(\sy f^+(\sy a, \sy b) \mid \sy f^+(x, \sy b))]$,
+whose position is free; let $\infty K$ be $K$ with the weight $\infty$.
+Then $T + \infty K \simeq^{\emptyset}_\mu \infty K$, since an instance of
+$T$ can always be replaced by one of $K$, while the empty context
+separates $T$ from $K$. For the second, the programmes of
+Example~\ref{context:ex-one-degree} serve under structural maximality. So, under structural maximality, the weights are known exactly
+when the residual programmes have finite weights and finitely many classes
+in each degree, given infinitely many fresh symbols. Beyond these, the
+exact invariant is open, and it is not of this kind; whether fewer fresh
+symbols suffice is open too.
+
+\begin{proof}[Proof of Proposition~\ref{context:prop-sm-limits}]
+For the first class, take $H := \emptyset$, so that each module is its own
+residual programme, and $T$, $K$ and $\infty K$ as above, all with
+the requirement $\Req(O)$, where $O := \{\sy f^+(\sy a, y),
+\sy f^+(x, \sy b), \sy f^-(\sy a, \sy c)\}$. The literal
+$\sy f^+(\sy a, y)$ lies in $\Req(O)$, through $\sy f^-(\sy a, \sy c)$, and
+$\sy f^+(x, \sy b)$ does not, since $\sy b \ne \sy c$; so the position of
+$T$ is starred, and that of $K$ is
+free. These programmes satisfy the hypotheses of
+Theorem~\ref{context:thm-sm-weights}(2), except for the weight $\infty$
+of $\infty K$. Beside the empty programme, $T$ accepts nothing, its
+position being required and alone, while $K$ has the coefficient $1$ at
+$z\, [(\sy f^+(\sy a, \sy b) \mid \sy f^+(x, \sy b))]$; so $T$ and $K$ are
+not equivalent. Let $W$ be free of $\emptyset$, and $\Gamma$ an accepted
+interaction over $T + \infty K + W$ with an instance of $T$. That instance
+is linked, as its position is required, and not to an instance of $T$ or
+$K$, whose values have its sign; so it is linked to an occurrence of $W$
+whose value is complementary to $\sy f^+(\sy a, \sy b)$, and whose label
+is then complementary to $\sy f^+(x, \sy b)$, by
+\compI, Fact~``Complementarity descends from instances''. Replacing every instance of $T$ by one of $K$
+therefore keeps acceptance, the residual and the degree, and gives an
+accepted interaction over $\infty K + W$, of weight $\infty$ unless that
+of $\Gamma$ is $0$. So every coefficient to which such a $\Gamma$
+contributes a positive weight is $\infty$ for both $T + \infty K$ and
+$\infty K$; the other classes are the same on both sides. Hence
+$T + \infty K \simeq^{\emptyset}_\mu \infty K$. Now let $\sim$ be as in
+the statement. If $T \sim K$ in degree $1$, the inequivalent $T$ and $K$
+have the same pair; otherwise the equivalent $T + \infty K$ and $\infty K$
+have different pairs, the first having the coefficient $1$ at the class
+of $T$, and the second $0$.
+
+For the second class, take $X$ and $Y$ as in
+Example~\ref{context:ex-one-degree}, with the constants $\sy c_i$ chosen so
+that infinitely many symbols are fresh for both, read under structural
+maximality. The literals on $\sy k$ are required, through each other, so
+the residual programme $V$ of $Y$ is the residual programme $Z$ of $X$, the
+clauses of $X$ themselves, with one more class over
+$E = [\sy f^+(\sy a), \sy g^+(\sy b)]$ of degree $2$; the weights are finite,
+and $R_X = R_Y$, as the requirements differ only on $H$. Beside $W$ free of
+$\sy k$, rerouting each instance of $E$ through the two clauses with a
+constant $\sy c_i$ unused by an interaction, linked on $\sy h$, keeps
+acceptance: the literal $\sy h^+(\sy c_i)$ is required and linked, and the
+other requirements are unchanged. As in Example~\ref{context:ex-one-degree},
+the coefficients to which an interaction with $E$ contributes a positive
+weight are $\infty$ on both sides, and $X \simeq^{H}_\mu Y$. Yet $\mu(Z)$ has no term of
+degree $2$, and $\mu(V)$ has $z^2 E$; so the pairs differ, whatever
+$\sim$.
+\end{proof}
+
+\section{Counts under structural maximality}\label{context:app-sm-counts}
+
+What do the counts, refined by degree, beside contexts see of a module
+executed under structural maximality? Theorem~\ref{context:thm-sm-counts}
+gives a sufficient condition through the characters of the linked closure
+at the sets of positions that a context can require, and shows it
+necessary, and plain contexts enough, under the hypotheses of its parts~(2)
+and~(4). We use the characters of framed fibres, the linked closures and
+the wheels of~\compI.
+
+Under structural maximality the requirement depends on the context, and a
+residual programme may keep complementary labels, which a context can then
+link. Let $X$ and $Y$ be modules with private symbols $H$ such that
+$Z := X_H$ and $V := Y_H$ are finite in each degree. Let $Q_X$ be the set of
+the public literals of $\Req(X)$, and, for a labelled list $K$ and a set
+$\Omega$ of public literals, let $S_\Omega(K)$ be the set of the positions
+of $K$ whose labels lie in $Q_X \cup \Req(\Omega)$: beside a context with
+the requirement $\Req(\Omega)$, these are the positions of an instance over
+$K$ that must be linked, and every automorphism of $K$ maps them onto
+themselves. Such contexts suffice: beside a context $W$, the classes are those
+beside $W^\circ$, which is $W$ with the requirement $\Req(\labels(W))$
+that its labels present, whose residual has no label in $\Req(W)$: the
+interactions over $X + W$ and over $X + W^\circ$ are the same, and an
+occurrence required beside $W$ and not beside $W^\circ$ has its label in
+$\Req(W)$. Counts are compared degree by
+degree (\compI, Definition~``Contextual equivalence''). We say that $Z$ and $V$ have the
+\emph{same characters at $(K, S)$} when $\chi N_Z(n, K, S; y) = \chi N_V(n,
+K, S; y)$ for every $n \ge 1$ and every $y \in H_S$. A context sees what $Z$
+forms with itself: the \emph{linked closure} of a programme $Z$, defined
+before \compI, Lemma~``Linked closures'', is the programme
+$Z^* := \Int_{\Sym, \emptyset}(Z)$, the execution of $Z$ on all symbols
+relative to the empty requirement, with the requirement of $Z$; its objects
+are the interactions over $Z$ that are admissible on $\Sym$, connected and
+solvable, with their residuals, weights, degrees and isomorphisms.
+
+Each instance of $Z$ alone is an object of $Z^*$, and $Z^* \simeq Z$ when no
+two labels of $Z$ are complementary; $Z^*$ is finite in each degree when $Z$
+is (\compI, Corollary~``Characters of executions''). Beside a context $W$,
+every accepted interaction over $Z + W$ splits, along its links between
+instances of $Z$, into objects of $Z^*$ joined through $W$ alone, and
+conversely
+(\compI, Lemma~``Linked closures''); so, beside every context, $Z$ counts as
+$Z^*$ with no link inside it.
+
+\begin{theorem}[Counts under structural maximality]%
+\label{context:thm-sm-counts}
+Let $X$, $Y$, $Z$ and $V$ be as above.
+\begin{enumerate}
+\item If $Q_X = Q_Y$, and $Z^*$ and $V^*$ have the same characters at
+  $(K, S_\Omega(K))$ for every list $K$ and every set $\Omega$ of public
+  literals, then $X \cxc{H} Y$.
+\item Suppose that two public labels of $Z$ or of $V$ with a common
+  instance are variants; that, for every $K$ and $\Omega$ such that $Z^*$
+  has an object over $K$, the group $H_{S_\Omega(K)}$ consists of the
+  permutations that map each block of some partition of $S_\Omega(K)$ onto
+  itself; and that infinitely many symbols outside $H$ occur in no list of
+  $Z$ or of $V$. Then $X \cxc{H} Y$ if and only if $(X + T)_{\Sym}$ and
+  $(Y + T)_{\Sym}$ have the same counts, refined by degree, for every plain
+  context $T$ for $H$ whose literals have the symbols of literals of
+  $\Req(X)$ or of $\Req(Y)$, and if and only if the condition of (1) holds.
+\item The first two hypotheses of (2) hold when every public literal
+  position of every list of $Z$ and of $V$ has a ground label, whatever
+  the groups.
+\item Suppose that the labels of $Z^*$ and of $V^*$ follow their values:
+  any two public literal positions, each in the list of an object of
+  $Z^*$ or of $V^*$, whose values are variants have labels that are
+  variants. Suppose also that $Z$ and $V$ have semiregular framed images,
+  and that a symbol $\sy b$ outside $H$ and a symbol $\sy c$ occur in no
+  list of $Z$ or of $V$. Then $X \cxc{H} Y$ if and only if the counts,
+  refined by degree, agree beside every plain context for $H$, and if and
+  only if $Q_X = Q_Y$ and $Z^*$ and $V^*$ have the same characters at
+  $(K, S)$ for every $K$ and every set $S$ of public literal positions of
+  $K$ that every automorphism of $K$ maps onto itself.
+\end{enumerate}
+\end{theorem}
+% status: by hand, proof in the paper
+
+In (1), the linked positions of an instance of $Z^*$ over $K$ beside a
+context with the requirement $\Req(\Omega)$ are exactly $S_\Omega(K)$,
+and \compI, Lemma~``Linked positions'', shape by shape and degree by degree,
+gives the counts from the characters at these sets. In (2), let $\kappa$
+map $S_\Omega(K)$ to a set of types, giving one type only to positions
+with variant labels. The \emph{recording probe} of $\kappa$ has, for each
+type $j$, the clause $[\opp{\ell_j}, \sy m_j(U_j)]$, with $\ell_j$ the
+label of the positions of type $j$, $U_j$ its variables and a marker
+symbol $\sy m_j$. It records the values of the one instance of $Z^*$ that
+it meets, and its count in each degree is the number of the orbits, on the
+framed fibre of one degree modulo $N_{S_\Omega(K)}$, of the elements of
+$H_{S_\Omega(K)}$ that keep $\kappa$. These numbers determine the
+character when the group is a product of symmetric groups, by the
+triangularity that \compI, Theorem~``Wheels'' uses. In (4), the wheels of
+the proof of \compI, Theorem~``Full abstraction for counts''(3) read the characters of
+$Z^*$ on the sets of positions that are required beside them, degree by
+degree and by induction on the lists; the semiregularity of the framed
+images passes from $Z$ to $Z^*$. The wheels see the values at the linked
+positions but not their labels (\compI, Lemma~``Labels at required positions''), and the condition that labels follow values gives these labels
+back.
+
+The sets of positions that contexts can require are closed in the
+following sense. For a list $K$, with the value $v_r$ at each position $r$,
+let $Q(K)$ be the set of the positions of $K$ whose labels lie in $Q_X$,
+and, for a set $S$ of public literal positions of $K$, let
+$\mathrm{cl}(S)$ be the union of $Q(K)$, $S$, and the set of the positions
+whose labels have, renamed apart, a common instance with $v_r$ for some
+$r \in S$. We call $S$ \emph{closed} when $\mathrm{cl}(S) = S$.
+
+\begin{lemma}[Closed sets]\label{context:lem-closed-sets}
+Let $K$ be a list.
+\begin{enumerate}
+\item Every automorphism of $K$ maps each closed set onto itself, and the
+  closed sets that contain a set $S$ of public literal positions have a
+  least element $C(S)$.
+\item Let $C$ be closed, $R \subseteq C$ a set such that each value at $C$
+  is a variant of a value at $R$, and $\Omega$ the set of the literals
+  $\opp{v_r}$, $r \in R$, together with some literals whose symbols occur
+  in no label of $K$. Then $S_\Omega(K) = C$.
+\end{enumerate}
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+(1) An automorphism $a$ of $K$ carries each value $v_r$ to $v_{a(r)}$ by
+one renaming, and each label to a variant of the label at its image. If $C$
+is closed and $r \in C$, the label at $a(r)$ has as an instance
+$v_{a(r)}$, a variant of $v_r$, so $a(r) \in \mathrm{cl}(C) = C$; hence
+$a(C) = C$. The map $\mathrm{cl}$ is monotone, so an intersection of closed
+sets is closed, and the set of all the public literal positions is closed:
+a label with a common instance with a public literal has its symbol. So
+$C(S)$ is the intersection of the closed sets that contain $S$.
+
+(2) A literal is complementary to $\opp{v_r}$ exactly when it has, renamed
+apart, a common instance with $v_r$ (\compI, Definition~``Complementary literals''),
+and no label of $K$ is complementary to a literal whose symbol occurs in no
+label of $K$. Each value at $C$ is a variant of a value at $R$, so
+$S_\Omega(K)$ is the union of $Q(K)$ and the set of the positions whose
+labels have a common instance with $v_r$ for some $r \in C$. This set
+contains $C$, as each value is an instance of its label; so it is
+$\mathrm{cl}(C) = C$.
+\end{proof}
+
+\begin{lemma}[Averaging]\label{context:lem-averaging}
+Let $Z$ be a groupoid over $\Rc$ with degrees, finite in each degree, $K$ a
+labelled list, and $S \subseteq C$ sets of positions of $K$ that every
+automorphism of $K$ maps onto themselves. For $y \in H_S$ with a
+representative $\hat y$,
+\begin{leftdisplay}
+  \chi N_Z(n, K, S; y) = \frac{|N_C|}{|N_S|} \sum_{a} \chi N_Z(n, K, C;
+    \hat y a),
+\end{leftdisplay}
+the sum running over representatives $a$ of the cosets of $N_C$ in $N_S$,
+and $\hat y a$ being read in $H_C$. So, in each degree, the characters at
+$S$ are determined by those at $C$.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+As $N_C \le N_S$, splitting the sum $\frac{1}{|N_S|} \sum_{u \in N_S}
+\chi_Z(n, K; \hat y u)$ that defines $\chi N_Z(n, K, S; y)$ over the cosets
+$a N_C$ gives $\frac{1}{|N_S|} \sum_a \sum_{u \in N_C} \chi_Z(n, K; \hat y
+a u)$, which is the right-hand side, as $\hat y a$ maps $C$ onto itself.
+\end{proof}
+
+\begin{lemma}[Requirements are seen]\label{context:lem-requirements-seen}
+Let $X$ and $Y$ be programmes, and $\lambda$ a literal in $\Req(X)$ and
+not in $\Req(Y)$. Then, with $[\lambda]$
+labelled by itself, $(X + [\lambda])_{\Sym}$ has no class over
+$[\lambda]$, and $(Y + [\lambda])_{\Sym}$ has one at least.
+\end{lemma}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let an interaction over $X + [\lambda]$, accepted on $\Sym$, have a
+residual that is a variant of $[\lambda]$, labelled by itself. The label of
+its one unlinked occurrence is then a variant of $\lambda$, so it lies in
+$\Req(X)$, which is closed under renaming; that occurrence is required,
+and so linked, which is absurd. So $(X + [\lambda])_{\Sym}$ has no class
+over $[\lambda]$. Beside $Y$, the literal $\lambda$ lies neither in
+$\Req(Y)$ nor in $\Req(\{\lambda\})$, as it is not complementary to
+itself, so the lone instance of $[\lambda]$ is accepted, with the residual
+$[\lambda]$.
+\end{proof}
+
+The proof of Theorem~\ref{context:thm-sm-counts} uses
+\compI, Lemma~``Linked closures'', and
+Lemmas~\ref{context:lem-closed-sets} to~\ref{context:lem-requirements-seen}. Call a list \emph{relevant} when it is
+a variant of the list of an object of $Z^*$ or of $V^*$. Its labels are
+labels of $Z$ or of $V$, and its symbols occur in lists of $Z$ or of $V$,
+as unification introduces no symbol; at a list that is not relevant, all
+the characters of $Z^*$ and of $V^*$ vanish.
+
+\begin{proof}[Proof of Theorem~\ref{context:thm-sm-counts}]
+Let $W$ be a programme free of $H$. The classes of $(X + W)_{\Sym}$ are
+those of $(X + W^\circ)_{\Sym}$ whose residual has no label in $\Req(W)$,
+with the same residuals and degrees, and likewise for $Y$, as above; as $W^\circ$ is free of $H$,
+we may take $W = W^\circ$. Its requirement is then $\Req(\Omega)$, for the
+set $\Omega$ of its literal labels, which are public; let
+$\selr := \Req(X) \cup \Req(\Omega)$. \compI, Corollary~``The laws'', \emph{Contextual staging}, gives
+$(X + W)_{\Sym} \simeq (Z + W)_{\Sym}$, and
+\compI, Lemma~``Linked closures''(1) identifies the classes of the latter,
+with their residuals and degrees, with those of the sparse interactions
+over $Z^* + W$ accepted on $\Sym$ relative to $\selr$; likewise for $Y$ and
+$V$, relative to $\Req(Y) \cup \Req(\Omega)$. By
+\compI, Lemma~``Linked closures''(2), when
+$Q_X = Q_Y$, these interactions link, on both sides, the occurrences of
+$W$ whose labels lie in $Q_X \cup \Req(\Omega)$, as the labels of $W$ are
+public, and the positions of $S_\Omega(K)$ on an instance of $Z^*$ or of
+$V^*$ over a list $K$.
+
+(1) Let $Q_X = Q_Y$. For a finite set $\mathcal{S}$ of classes of $W$, the
+remark after \compI, Lemma~``Linked positions'', applied to $Z^* + W$ with its
+full subgroupoid on the classes of $\mathcal{S}$, which is finite in each
+degree, and with the parts $Z^*$ and the classes of $W$, gives the number
+of the sparse classes of degree $n$ over a list that meet exactly the
+classes $\mathcal{S}$ of $W$: a sum over the marked shapes $\Gamma$ of
+$\frac{1}{|\Aut_{\mathrm{lk}}(\Gamma)|} \sum_{(\phi, g)}$ of the
+coefficient of $z^n$ in a product over the cycles of $\phi$, whose factor
+is a character of a class of $W$ for a cycle of instances of $W$, and
+$\chi N_{Z^*}(K_{v_1}, S_\Omega(K_{v_1}); h)(z^l)$ for a cycle
+$(v_1 \cdots v_l)$ of instances of $Z^*$ with the holonomy $h$. A class of
+degree $n$ has at most $n$ instances, whose lists, those of objects of
+degree at most $n$, lie in finitely many classes of variants; so finitely
+many marked shapes contribute, each with a finite coefficient. The marked
+shapes, and the factors for $W$, are the same for $V^*$, and the factors
+for $Z^*$ and for $V^*$ are the same series, by hypothesis. So the numbers
+agree, and, summing over the finite sets $\mathcal{S}$, $(X + W)_{\Sym}$
+and $(Y + W)_{\Sym}$ have the same counts in each degree.
+
+(2) The condition of (1) gives $X \cxc{H} Y$, which gives equal counts
+beside every plain context for $H$. Conversely, let the counts agree beside
+the plain contexts of (2). For a public literal $\lambda$ of $\Req(X)$ or
+of $\Req(Y)$, the plain context $[\lambda]$ is one of them, so
+$Q_X = Q_Y$ by Lemma~\ref{context:lem-requirements-seen}.
+Fix a relevant list $K$ and a set $\Omega$ of public literals, and let
+$S := S_\Omega(K)$. By the condition on labels, a label of $Z$ or of $V$
+with a common instance with a label at $S$ is a variant of it; and, with a
+position, $S$ contains every position with a variant label, as $Q_X$ and
+$\Req(\Omega)$ are closed under renaming.
+
+Let $\kappa$ map $S$ to a finite set $J$ of types, so that positions of
+one type have variant labels. For each type $j$, choose the label $\ell_j$
+at a position of type $j$, the tuple $U_j$ of its variables, and a symbol
+$\sy m_j$ outside $H$ that occurs in no list of $Z$ or of $V$, distinct for
+distinct types; each value $v_r$, $r \in S$, is $\ell_{\kappa(r)}[\sigma_r]$
+for a substitution $\sigma_r$, by \textup{(W1)}. The \emph{recording probe}
+$T_\kappa$ is the plain programme with the clauses
+$[\opp{\ell_j}, \sy m_j(U_j)]$, $j \in J$; its target is the list of the
+terms $(\sy m_{\kappa(r)}(U_{\kappa(r)}[\sigma_r]) \mid \sy m_{\kappa(r)}(U_{\kappa(r)}))$,
+$r \in S$, followed by the positions of $K$ outside $S$. It is one of the
+plain contexts of (2). Let $\Gamma$ be a sparse interaction over
+$Z^* + T_\kappa$, accepted on $\Sym$ relative to $\Req(X) \cup
+\Req(T_\kappa)$, with a residual that is a variant of the target. Each
+literal $\opp{\ell_j}$ has the partner $\ell_j$, a public label of $X$ or
+of $Y$, so it lies in $Q_X \cup Q_Y = Q_X$, and it is linked. An instance of
+$T_\kappa$ has one literal. If it is linked to another instance of
+$T_\kappa$, these two are $\Gamma$, which does not depend on $Z$.
+Otherwise each instance of $T_\kappa$ is linked to an instance of $Z^*$,
+which is linked only to instances of $T_\kappa$, so $\Gamma$ has exactly
+one instance $x$ of $Z^*$. By \compI, Lemma~``Linked closures''(2), the
+occurrences of $x$ that are linked are those whose labels lie in $Q_X$ or
+are variants of some $\ell_j$. At such an occurrence, linked to an instance
+of the clause of type $j$, the value is $\ell_j[\sigma]$ for some
+$\sigma$, and the equation binds the variables $U_j$ of that instance to
+$U_j[\sigma]$, and no variable of $x$. So the residual consists of the
+markers $\sy m_j(U_j[\sigma])$ and of the unlinked occurrences of $x$,
+unchanged. As the symbols $\sy m_j$ occur nowhere else, it is a variant of
+the target exactly when some isomorphism $f \colon p(x) \to K$ maps the
+occurrences linked to the clause of type $j$ onto the positions of type
+$j$, for every $j$: the renaming of the variant carries $U_j[\sigma]$ to
+$U_j[\sigma_r]$, hence the value at the occurrence to $v_r$, and the labels
+are variants. Then $f$ maps the linked occurrences onto $S$. Conversely,
+for every such $f$, linking each occurrence $f^{-1}(r)$, $r \in S$, to an
+instance of the clause of type $\kappa(r)$ gives an accepted interaction,
+complete as the occurrences that $x$ must link are those of $f^{-1}(S)$,
+with a residual that is a variant of the target. The isomorphisms of these
+interactions are the morphisms of $x$ with bijections between the
+instances of each clause; so their classes are the orbits, on the framed
+fibres of $K$, of the automorphisms $a$ of $K$ with $\kappa a = \kappa$ on
+$S$. These contain $N_S$; so the classes are the orbits of
+$P_\kappa := \{h \in H_S : \kappa h = \kappa\}$ on the set of the orbits of
+$N_S$. The instances of $T_\kappa$ have degree $1$, and $\Gamma$ has $|S|$
+of them, so its degree is $n + |S|$ when $x$ has the degree $n$. The count
+over the target beside $T_\kappa$ in the degree $n + |S|$ is the number of
+these orbits on the framed fibre of the degree $n$, a finite set, plus a
+number that does not depend on $Z$. With one type for each position,
+$P_\kappa$ is trivial, and the counts give $\chi N_{Z^*}(n, K, S; 1) =
+\chi N_{V^*}(n, K, S; 1)$ for every $n$; when these are all $0$, all the
+characters at $(K, S)$ vanish on both sides.
+
+Otherwise $Z^*$ has an object over $K$, and $H_S$ consists of the permutations that
+map each block $B_i$ of a partition of $S$ onto itself; the positions of a
+block have variant labels, as $H_S$ acts transitively on it. For a family
+$\mu$ of partitions $\mu_i$ of the sizes of the blocks $B_i$, split each
+$B_i$ into parts of the sizes of the parts of $\mu_i$, and let $\kappa$
+send each position to its part. Then $P_\kappa$ is the group of the
+permutations that map each part onto itself, and by Burnside's lemma the
+count in the degree $n + |S|$ is, up to the number that does not depend on
+$Z$, $\frac{1}{|P_\kappa|} \sum_{h \in P_\kappa} \chi N_{Z^*}(n, K, S; h)$.
+An element of $P_\kappa$ has at least as many cycles on $S$ as $\mu$ has
+parts, with equality exactly when it acts as one cycle on each part, and
+then its family of cycle types is $\mu$; there are $\prod_k (k - 1)! \ge 1$
+such elements, over the parts $k$ of the $\mu_i$. As
+$\chi N_{Z^*}(n, K, S; \cdot)$ is constant on the conjugacy classes of
+$H_S$, which are the families of cycle types, an induction on $|S|$ minus
+the number of parts of $\mu$ gives its value at every class from the
+counts, as in the proof of \compI, Theorem~``Wheels''. So $Z^*$ and $V^*$
+have the same characters at $(K, S)$, and at the lists that are not
+relevant too; this is the condition of (1).
+
+(3) Two ground labels with a common instance are equal, which gives the
+condition on labels. At a relevant list $K$, the public literal positions
+have ground labels, which are their values, by \textup{(W1)}. For a set
+$\Omega$, $S := S_\Omega(K)$ is a union of classes $B_i$ of positions with
+one label, as membership depends only on the label. An automorphism maps
+each $B_i$ onto itself, and every permutation of the $B_i$ with the
+identity elsewhere is an automorphism, as the values at $B_i$ are ground
+and equal; so $H_S$ consists of the permutations that map each $B_i$ onto
+itself. A list over which $Z^*$ has an object is relevant.
+
+(4) The last condition of (4) implies that of (1), as every automorphism
+of $K$ maps $S_\Omega(K)$ onto itself, and (1) gives $X \cxc{H} Y$, hence
+equal counts beside every plain context. Conversely, let the counts agree
+beside every plain context for $H$. By
+Lemma~\ref{context:lem-requirements-seen}, $Q_X = Q_Y$. By
+\compI, Lemma~``Linked closures''(3), $Z^*$ and $V^*$ have semiregular framed
+images. The symbols $\sy b$ and
+$\sy c$ occur in no relevant list.
+
+\emph{Support.} Let $C$ be a set of positions of $K$ that every
+automorphism maps onto itself, and let $c \in H_C$ fix the orbit of $N_C$
+of an element $[x, \psi]$ of a framed fibre: $w := \hat c u$ fixes it for
+some $u \in N_C$, so $\psi w^{-1} = p(g)\, \psi$ for an automorphism $g$ of
+$x$. If $c^k$ fixes a position $r$ of $C$, so does $w^k$, which acts on $C$
+as $c^k$, as $N_C$ is normal; then $p(g^k)$ fixes $\psi(r)$, so it is the
+identity on the positions, and so is $w^k$; hence $c^k = 1$. So
+$\chi N_{Z^*}(n, K, C; c) = 0$ for every $n$ unless $\langle c \rangle$ acts semiregularly on
+$C$, and likewise for $V^*$.
+
+\emph{Induction.} Write $K' \prec K$ when $K'$ has fewer positions than
+$K$, or as many and is strictly more general, as in the proof of
+\compI, Theorem~``Full abstraction for counts''; this is a well-founded strict
+order on the classes of variants. We show, by induction along $\prec$, that
+$\chi N_{Z^*}(n, K, C; \cdot) = \chi N_{V^*}(n, K, C; \cdot)$ for every
+$n$, every relevant list $K$ and every closed set $C$ of $K$. If $C$ is
+empty, so is $Q(K)$, and beside the empty context the classes over $K$
+are the lone instances of $Z^*$ over $K$, by
+\compI, Lemma~``Linked closures''; those of the degree $n$ are
+$\chi N_{Z^*}(n, K, \emptyset; 1)$ in number, and $H_\emptyset$ is trivial.
+
+Let $C$ be nonempty, and $y \in H_C$ generate a subgroup of order $h$ that
+acts semiregularly on $C$. Let $W$ be the wheel $W^{L, y}$ of the proof of
+\compI, Theorem~``Full abstraction for counts'', for $L := K$, with $C$ in place of
+$L^\ell$, the variables of the values at $C$ in place of
+$\mathrm{var}^\ell(L)$, and the positions outside $C$ in place of
+$L^\tau$; its target $T$ consists of the $h$ markers and the positions of
+$K$ outside $C$, with their values and labels. Its literals $\opp{v_r}$
+have the partners $\ell_r$, labels of $Z$ or of $V$, so they lie in $Q_X$
+and are required, as are its literals on $\sy b$. Let $\Gamma$ be a
+sparse interaction over $Z^* + W$, accepted on $\Sym$ relative to
+$\Req(X) \cup \Req(W)$, with a residual that is a variant of $T$. As in the
+proof of \compI, Lemma~``Readings''(3), as only the instances of $W$
+carry $\sy c$, $\Gamma$ has $h$ instances of $W$, linked along $\sy b$ in
+one cycle that carries each $\opp{v_r}$, $r \in C$, once; a principal
+unifier $\theta$ maps the variables of the instance $u_0$ injectively to
+variables, and we may take the renaming of the variant to be a renaming
+$\rho$ with $v[\theta][\rho] = v$ for these variables. Each $\opp{v_r}$ is
+linked, to an occurrence of an instance of $Z^*$ or to another literal of
+$W$, which is some $\opp{v_{r'}}$; let $D$ be the set of the pairs
+$\{r, r'\}$ of the latter kind. The instances $x_1, \ldots, x_k$ of $Z^*$
+are linked only to these literals, each at least once, by connectedness.
+Sending an occurrence linked to $\opp{v_r}$ to $r$, and an unlinked one to
+its position in $T$, is a bijection from the positions of the $x_i$ onto
+those of $K$ outside the pairs of $D$, through which $\theta\rho$ carries
+the values of the $x_i$ to those of $K$, and which keeps the labels at the
+unlinked occurrences, up to renaming.
+
+If $D$ is not empty or $k \ge 2$, each $x_i$ has fewer positions than $K$.
+If $D$ is empty and $k = 1$, the list $K'$ of $x_1$, read through the
+bijection, has $K$ as an instance: either $K'$ is strictly more general
+than $K$, or the bijection carries one renaming of its values to those of
+$K$. In the latter case it is an isomorphism $f \colon K' \to K$: an
+occurrence linked to $\opp{v_r}$ and the position $r$ of $K$ are public
+literal positions of lists of objects of $Z^*$ or of $V^*$, as $K$ is
+relevant, and their values are variants, so their labels are variants, as
+the labels of $Z^*$ and of $V^*$ follow their values. By
+Lemma~\ref{context:lem-closed-sets}(2), with a set $R$ of representatives
+of the orbits of $\langle y \rangle$ on $C$, the occurrences that $x_1$
+must link are those of $f^{-1}(C)$. Conversely, for an object $x$ of $Z^*$
+and an isomorphism $f \colon p(x) \to K$, linking each occurrence
+$f^{-1}(r)$ to $\opp{v_r}$ on the cycle gives an accepted interaction with
+a residual that is a variant of $T$, as in the proof of
+\compI, Lemma~``Readings''(3). An isomorphism of such interactions
+rotates the cycle, through an element $c$ of $\langle y \rangle$, and
+carries $x$ to $x'$ through a morphism $g$, sending $f$ to
+$\hat c f p(g)^{-1}$; and two isomorphisms $f$ with the same restriction to
+$f^{-1}(C)$ differ by an element of $N_C$. The instances of $W$ have the
+degree $1$, so the classes of this kind of the degree $n + h$ are the
+orbits of $\langle y \rangle$ on the set of the orbits of $N_C$ on the
+framed fibre of $K$ of the degree $n$, a finite set, and Burnside's lemma
+counts them as $\frac{1}{h} \sum_{c \in \langle y \rangle}
+\chi N_{Z^*}(n, K, C; c)$.
+
+The other classes with instances of $Z^*$ are those in which the lists of
+these instances precede $K$, a condition that isomorphisms keep. The
+remark after \compI, Lemma~``Linked positions'', with the parts $Z^*$ and $W$,
+counts them: in each degree, their number is the coefficient of a power of
+$z$ in a finite sum of finite products of characters of $W$ and of
+characters of $Z^*$ at the pairs $(K', S_{\Omega'}(K'))$, with $\Omega'$
+the literals of $W$ and $K' \prec K$. Indeed there are at most $|C|$
+instances of $Z^*$ and $h$ of $W$, and the lists of the former, read
+through the bijection, have sublists of $K$ as instances, so they lie in
+finitely many classes of variants. By the induction hypothesis and
+Lemma~\ref{context:lem-averaging}, with the closed set
+$C(S_{\Omega'}(K'))$, these characters agree for $Z^*$ and $V^*$. The
+classes with no instance of $Z^*$ are the same on both sides, as
+$Q_X = Q_Y$. So equal counts over $T$ in the degree $n + h$ give
+\begin{leftdisplay}
+  \sum_{c \in \langle y \rangle} \chi N_{Z^*}(n, K, C; c)
+  = \sum_{c \in \langle y \rangle} \chi N_{V^*}(n, K, C; c).
+\end{leftdisplay}
+This holds for every $n$ and every cyclic subgroup of $H_C$ that acts
+semiregularly on $C$, and its subgroups act so too. A permutation fixes
+what the group it generates fixes, so $\chi N(n, K, C; c)$ depends only on
+$\langle c \rangle$, and it vanishes unless $\langle c \rangle$ acts
+semiregularly; grouping the elements of $\langle y \rangle$ by the
+subgroups that they generate, an induction on $|\langle c \rangle|$ gives
+$\chi N_{Z^*}(n, K, C; c) = \chi N_{V^*}(n, K, C; c)$ for every $c$, as in
+Step~A of the proof of \compI, Theorem~``Full abstraction for counts''.
+
+Finally, for a set $S$ of public literal positions of a relevant list $K$
+that every automorphism maps onto itself, $C(S)$ is closed, so mapped onto
+itself by every automorphism, and Lemma~\ref{context:lem-averaging} gives,
+in each degree, the characters at $S$ from those at $C(S)$. At the other
+lists both vanish. So
+the last condition of (4) holds.
+\end{proof}
+
+\begin{example}[A linked closure]\label{context:ex-linked-closure}
+Let $H := \emptyset$, let $X_1$ be the plain programme
+$[\sy f^+(\sy a), \sy f^-(\sy a)]$, and $X_2$ the plain programme with two
+copies of this clause; executing on no symbol changes nothing, so
+$Z_i \simeq X_i$. The objects of $Z_i^*$ are the paths of $k \ge 1$
+instances, each linked by its $\sy f^+(\sy a)$ to the $\sy f^-(\sy a)$ of
+the next, with the residual $[\sy f^+(\sy a), \sy f^-(\sy a)]$, and the
+cycles of instances, with the residual $\emptyconf$: a connected graph in
+which every instance has at most two links is a path or a cycle. In the
+degree $k$, $Z_1^*$ has one path and one cycle; $Z_2^*$ has $2^k$ paths,
+one for each sequence of indices, and as many cycles as there are binary
+necklaces of length $k$. Beside the empty context every occurrence is
+required, so the classes of $(X_i)_{\Sym}$ are the cycles: in the degree
+$1$, one for $X_1$ and two for $X_2$, and $X_1 \ncxc{\emptyset} X_2$. The
+cycles are objects of $Z_i^*$ over the empty list, over which $Z_i$ has
+none.
+\end{example}
+
+The hypotheses of (4) are those of \compI, Theorem~``Full abstraction for counts''(3), with
+structural maximality in place of completeness and the condition that
+labels follow values. The
+condition on labels is one on the linked closures, and on $Z^*$ and $V^*$
+together: linking specialises values and keeps labels, so it can fail for
+$Z^*$ when the same condition holds for $Z$. It holds under the condition
+on labels of (2), read for $Z$ and $V$ together, as two labels whose
+values are variants have a common instance, and so on ground public
+labels, which are their values. Plain modules have
+semiregular framed images (\compI, Lemma~``Rigidity'', Step~1), so (4) covers
+the plain modules whose labels follow their values, with no condition on
+the signs of their literals. It needs no finiteness beyond that of $Z$ and
+$V$ in each degree: the clause $[\sy f^+(x), \sy f^-(x)]$ alone has
+infinitely many classes of its linked closure over
+$[\sy f^+(x), \sy f^-(x)]$, one in each degree.
+
+Without the condition on labels, the last condition of (4) is not
+necessary, as contexts do not see the label at a position that is always
+required.
+
+So the labels at the positions that every context requires are invisible:
+contexts see the values there, and the condition of (4) makes the values
+give the labels back.
+
+\begin{example}[Labels that do not follow values]%
+\label{context:ex-labels-values}
+Let $H := \emptyset$, and let $X$ and $Y$ have the requirement presented by
+$\sy f^+(\sy a)$, $\sy f^+(x)$ and $\sy f^-(\sy a)$, and one object each, of
+degree $1$ and with a trivial group, $X$ over $L_1$ and $Y$ over $L_2$,
+where
+\begin{leftdisplay}
+  L_1 &:= [(\sy f^+(\sy a) \mid \sy f^+(\sy a)),\
+    (\sy f^+(\sy a) \mid \sy f^+(\sy a))],\\
+  L_2 &:= [(\sy f^+(\sy a) \mid \sy f^+(\sy a)),\
+    (\sy f^+(\sy a) \mid \sy f^+(x))].
+\end{leftdisplay}
+Executing on no symbol changes nothing, and no two labels are
+complementary, so $Z^* \simeq Z \simeq X$ and $V^* \simeq V \simeq Y$; the
+groups are trivial, and the hypotheses of (4) other than the condition on
+labels hold. That condition fails in $Y$ alone: the two
+positions of $L_2$ carry one value under two labels that are not variants.
+Beside a programme $W$, all the labels of $X$ and of $Y$ lie in
+$\selr := \Req(X) \cup \Req(W)$, as they are complementary to
+$\sy f^-(\sy a)$; and the interactions over $X + W$ and over $Y + W$ that
+have the
+same instances, links and values differ in their labels only at the
+second position of an instance of $X$ or of $Y$. By
+\compI, Lemma~``Labels at required positions'', they are accepted on $\Sym$
+together, with the same residuals, and their isomorphisms are the same. So
+$X \cxc{\emptyset} Y$, and the counts agree beside every plain context. Yet
+$\Aut_{\Rc}(L_1)$ exchanges the two positions, and $L_2$ is not a variant of
+$L_1$, so, with $S$ the set of both positions,
+\begin{leftdisplay}
+  \chi N_{Z^*}(1, L_1, S; 1) = 2 \neq 0 = \chi N_{V^*}(1, L_1, S; 1).
+\end{leftdisplay}
+With the same requirement and one position, $X$ over
+$[(\sy f^+(\sy a) \mid \sy f^+(\sy a))]$ and $Y$ over
+$[(\sy f^+(\sy a) \mid \sy f^+(x))]$, the labels follow the values in each
+module but not in the two together, $X \cxc{\emptyset} Y$ again, and the
+characters of degree $1$ over the first list are $1$ and $0$: the condition of (4) is one on
+$Z^*$ and $V^*$ together.
+\end{example}
+
+Whether, without this condition, plain contexts see everything that
+contexts see in the setting of (4) is open; Question~``What contexts with
+trivial groups see'' of the record~\cite{StructureRecord} asks a question
+akin to it under completeness.
+Counts summed over the degrees, which can be infinite, are compared under
+structural maximality in a supplement \cite{SummedCountsSupplement}.
+
+\section{The conditions are irredundant}\label{plain:maximality}%
+\label{sec:the-conditions}
+
+Are the four conditions under which plain staging holds under structural
+maximality all needed? Proposition~\ref{prop:irredundance} shows that each
+can fail while the other three hold, with a difference between the staged
+and the direct execution; the witnesses are the mechanisms of~\compI, and
+drop-out needs the stuck list of Lemma~\ref{lem:stuck}.
+
+Drop-out needs a list that no accepted interaction contains. Let
+\begin{leftdisplay}
+&K := [\sy c^-, \sy c^+, \sy c^+, \sy e^+].
+\end{leftdisplay}
+
+\begin{lemma}[A stuck list]\label{lem:stuck}
+Let $P$ be a plain programme, $A$ a set of symbols and $\sy c \in A$, and
+suppose that every
+clause of $P$ with a literal of symbol $\sy c$ is $K$. For either
+completion $\gamma$, no interaction in $\Int^\gamma_A(P)$ has an instance
+of $K$.
+\end{lemma}
+% status: Lean Interaction.stuckClause_not_mem_instances_maximal,
+% Interaction.stuckClause_not_mem_instances_closed,
+% Interaction.not_mem_instances_of_countLiterals_ne, at main 8438f77d
+
+\begin{proof}
+Let an accepted interaction have $n \ge 1$ instances of $K$. Each of its
+occurrences with symbol $\sy c$ is required: under completeness because
+$\sy c \in A$, and under structural maximality because $\sy c^+$ and $\sy
+c^-$ are complementary expressions of $K$, so that each lies in
+$\Req(P)$. So each is
+linked, to an occurrence with symbol $\sy c$ and the opposite sign, which
+lies in an instance of $K$. Distinct links are disjoint, so the $2n$
+occurrences of $\sy c^+$ and the $n$ of $\sy c^-$ are paired one to one,
+and $2n = n$, which is impossible.
+\end{proof}
+
+Under structural maximality a literal is required when it lies in the
+requirement, for a plain programme the one its own expressions present, and
+the second stage recomputes this from the values of $r(P_A)$. Privacy no
+longer
+suffices. Take the instantiation of \compI, Example~``Lost eligibility'', $P = [\sy
+c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ and $Q = [\sy e^-(\sy b)] + [\sy
+d]$, with the first stage on $\{\sy c\}$, which is private to $P$, and the
+second on $\{\sy c, \sy e\}$: then $r(P_{\sy c}) = [\sy e^+(\sy a)]$, and
+$\St = [\sy e^+(\sy a)] + [\sy e^-(\sy b)] + [\sy d]$ while $\Dir = [\sy
+d]$, since at once the first list of $P$ would need $x = \sy a$ and $x =
+\sy b$. With one set of symbols for both stages, \cond{separated},
+\cond{keeps partners} and \cond{finds partners} suffice on sets, and with
+\cond{rigid} on counts (\compI, Theorem~``Expansion is a surjection'' and
+\compI, Corollary~``Plain staging under structural maximality''). Each of them is needed among the four.
+% status: by hand, proof in the paper
+
+\begin{proposition}[Irredundance]\label{prop:irredundance}
+Under structural maximality on all symbols, each of the four conditions
+\cond{separated}, \cond{keeps partners}, \cond{finds partners} and
+\cond{rigid} can fail while the other three hold, with $\Res(\St) \neq
+\Res(\Dir)$ for the first three and $\#(\St) \neq \#(\Dir)$ for
+\cond{rigid}.
+\end{proposition}
+% status: partly Lean: every row, the conditions hold and fail as the row
+% says and the two executions differ at the plain residual or count that the
+% row singles out, Examples.Irredundance.SeparatedFailsOnCounts.row,
+% Examples.Irredundance.SeparatedFailsOnSets.row,
+% Examples.Irredundance.FindsPartnersFailsByDropOut.row,
+% Examples.Irredundance.BothFailByInstantiation.row,
+% Examples.Irredundance.KeepsPartnersFails.row,
+% Examples.Irredundance.FindsPartnersFails.row,
+% Examples.Irredundance.RigidFails.row,
+% Examples.Irredundance.RigidFails.not_sameCounts, at main 8438f77d; by hand:
+% the full sets of the rows where only keeps partners or only finds partners
+% fails, and the counts of [a, a, d] in the last row, proof in the paper
+
+The witnesses are the mechanisms themselves (Table~\ref{tab:irredundance}): competition for \cond{separated},
+drop-out for \cond{finds partners}, instantiation for \cond{keeps partners}
+and \cond{finds partners}, alone or together as in the staging above, and
+witness symmetry for \cond{rigid}. This is irredundance, not necessity. The
+conditions quantify over all classes and literals of $P$, including those
+that occur in no staged class, and the two sides can agree when a condition
+fails, even with its mechanism present (Remark~\ref{rem:coincidence}).
+
+\paragraph{The witnesses.}\label{plain:app-maximality}
+Table~\ref{tab:irredundance} gives the witnesses of
+Proposition~\ref{prop:irredundance}. The first two rows are competition,
+the third is drop-out, the next three are instantiation, and the last is
+witness symmetry.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{0.2\textwidth}L{0.22\textwidth}L{0.17\textwidth}%
+  L{0.13\textwidth}L{0.17\textwidth}@{}}
+\toprule
+Fails & $P$ & $Q$ & $\Dir$ & $\St$ \\
+\midrule
+\cond{separated}, counts & $[\sy c^+] + [\sy c^-]$ &
+  $[\sy c^-] + [\sy c^+]$ & $\emptyconf$, 4 classes &
+  $\emptyconf$, 2 classes \\
+\cond{separated}, sets & $[\sy c^+, \sy d] + [\sy c^-]$ &
+  $[\sy c^-, \sy a] + [\sy c^+]$ &
+  $\{\emptyconf, [\sy d],\allowbreak [\sy a], [\sy d, \sy a]\}$ &
+  $\{[\sy d], [\sy a]\}$ \\
+\cond{finds partners}, by drop-out & $K + G$ & $[\sy e^-]$ & $\{G\}$ &
+  $\{[\sy e^-], G\}$ \\
+\cond{keeps partners} and \cond{finds partners}, by instantiation &
+  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ &
+  $[\sy e^-(\sy b)] + [\sy d]$ & $\{[\sy d]\}$ &
+  $\{[\sy e^+(\sy a)],\allowbreak [\sy e^-(\sy b)],\allowbreak
+  [\sy d]\}$ \\
+\cond{keeps partners} only &
+  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)] + [\sy e^+(\sy b)]$ &
+  $[\sy e^-(\sy b)] + [\sy d]$ & $\{\emptyconf, [\sy d]\}$ &
+  $\{\emptyconf, [\sy e^+(\sy a)],\allowbreak [\sy d]\}$ \\
+\cond{finds partners} only, by instantiation &
+  $[\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ &
+  $[\sy e^-(\sy b)] + [\sy e^-(\sy a)] + [\sy d]$ &
+  $\{\emptyconf, [\sy d]\}$ &
+  $\{\emptyconf, [\sy e^-(\sy b)],\allowbreak [\sy d]\}$ \\
+\cond{rigid}, counts & $[\sy b^+, \sy b^-, \sy e^+]$ &
+  $[\sy e^-, \sy a] + [\sy e^-, \sy d]$ &
+  $[\sy a, \sy d]$ once, $[\sy a, \sy a, \sy d]$ once &
+  $[\sy a, \sy d]$ twice, $[\sy a, \sy a, \sy d]$ three times \\
+\bottomrule
+\end{tabular}
+\caption{An irredundant family of witnesses, under structural maximality on
+all symbols, with $K$ the stuck list of Lemma~\ref{lem:stuck} and $G$ that
+of Example~``The triple $\mathcal{A}$'' of the note on Eng and Seiller's statements~\cite{SourcesNote}. The sets are the plain residuals,
+$\Res(\Dir)$ and $\Res(\St)$. In each row the conditions not named hold;
+in the last row \cond{finds partners} holds through the class of the loop,
+one instance whose $\sy b^+$ is linked to its own $\sy b^-$.}
+\label{tab:irredundance}
+\end{table}
+
+\paragraph{The rows of Table~\ref{tab:irredundance}.}
+We derive by hand the rows where only \cond{keeps partners} or only
+\cond{finds partners} fails, and the last row, under structural maximality
+on all symbols in both stages. In the first two the classes have trivial
+automorphism groups, so \cond{rigid} holds, and \cond{separated} holds
+because $\sy c$ occurs only in $P$ and $\sy e$ only positively in $P$.
+
+\emph{Only \cond{keeps partners} fails.} Let $P = [\sy c^-(x), \sy e^+(x)]
++ [\sy c^+(\sy a)] + [\sy e^+(\sy b)]$ and $Q = [\sy e^-(\sy b)] + [\sy d]$.
+In $P$ only the literals $\sy c^-(x)$ and $\sy c^+(\sy a)$ are required, so
+$r(P_{\Sym}) = [\sy e^+(\sy a)] + [\sy e^+(\sy b)]$, the first from the pair
+linked on $\sy c$, with $x = \sy a$. In the staged programme $[\sy e^-(\sy
+b)]$ and $[\sy e^+(\sy b)]$ are required and $[\sy e^+(\sy a)]$ is not, so
+$\Res(\St) = \{\emptyconf, [\sy e^+(\sy a)], [\sy d]\}$. At once, the first
+list of $P$ would need $x = \sy a$ for its $\sy c^-$ and $x = \sy b$ for its
+required $\sy e^+$, so no class contains it, nor $[\sy c^+(\sy a)]$, whose
+only partner is in it; so $\Res(\Dir) = \{\emptyconf, [\sy d]\}$. The value
+$\sy e^+(\sy a)$ of $\sy e^+(x)$ has lost the partner $\sy e^-(\sy b)$, so
+\cond{keeps partners} fails, and \cond{finds partners} holds through $[\sy
+e^+(\sy b)]$.
+
+\emph{Only \cond{finds partners} fails.} Let $P = [\sy c^-(x), \sy e^+(x)]
++ [\sy c^+(\sy a)]$ and $Q = [\sy e^-(\sy b)] + [\sy e^-(\sy a)] + [\sy d]$.
+Then $r(P_{\Sym}) = [\sy e^+(\sy a)]$. In the staged programme $\sy e^-(\sy
+a)$ and $\sy e^+(\sy a)$ are required and $\sy e^-(\sy b)$ is not, so
+$\Res(\St) = \{\emptyconf, [\sy e^-(\sy b)], [\sy d]\}$. At once every
+literal with symbol $\sy c$ or $\sy e$ is required; $[\sy e^-(\sy b)]$ would
+need $x = \sy b$ and $x = \sy a$, so the classes are the chain $[\sy e^-(\sy
+a)] \lk{\sy e} [\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$ and
+$[\sy d]$, and $\Res(\Dir) = \{\emptyconf, [\sy d]\}$. The value $\sy e^+(\sy
+a)$ keeps the partner $\sy e^-(\sy a)$, so \cond{keeps partners} holds,
+and no value is a partner of $\sy e^-(\sy b)$, so \cond{finds partners}
+fails.
+
+\emph{The last row.} Let $P = [\sy b^+, \sy b^-, \sy e^+]$ and $Q = [\sy
+e^-, \sy a] + [\sy e^-, \sy d]$. The literals $\sy b^\pm$ are required, so
+the classes of $P_{\Sym}$ are the directed cycles of $k \ge 1$ instances,
+each $\sy b^+$ linked to the next instance's $\sy b^-$, with the rotations
+as automorphisms; $r(P_{\Sym})$ has, for each $k$, the list of $k$ literals
+$\sy e^+$. A staged class attaches an instance of $[\sy e^-, \sy a]$ or of
+$[\sy e^-, \sy d]$ at each position of such a list, and positions are fixed,
+so there is one staged class for each nonempty word in $\sy a$ and $\sy d$.
+A direct class attaches them to the instances of a cycle, up to rotation, so
+there is one for each necklace. The words $\sy a \sy d$ and $\sy d \sy a$
+form one necklace, and so do $\sy a \sy a \sy d$, $\sy a \sy d \sy a$ and
+$\sy d \sy a \sy a$, which gives the counts of the table. The rotation of
+the cycle of two instances moves its unlinked occurrences, so \cond{rigid}
+fails; the other three conditions hold, since $\sy b$ occurs only in $P$,
+and every value $\sy e^+$ is a partner of $\sy e^-$.
+
+\begin{remark}[Mechanisms without disagreement]\label{rem:coincidence}
+A mechanism can be present while the two sides agree. In the first row of
+Table~\ref{tab:irredundance}, competition changes counts but not plain
+residuals. Under structural maximality on all symbols, take $P = K$ and $Q
+= [\sy e^-, \sy q^+, \sy q^+, \sy q^-]$. The literal $\sy e^-$ loses its
+only partner, the $\sy e^+$ of $K$, by drop-out, and \cond{finds partners}
+fails, yet $r(P_{\Sym}) = \zs$ and $\St = \Dir = \zs$: the list of $Q$ is
+stuck too, as in Lemma~\ref{lem:stuck} with $\sy q$ in place of $\sy c$.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+By Lemma~\ref{lem:stuck}, $P_{\Sym}$ has no class, so $r(P_{\Sym}) = \zs$
+and the staged programme is $Q$ alone. In $Q$, and in $Q + K$, the only
+clause with a literal of symbol $\sy q$ is $[\sy e^-, \sy q^+, \sy q^+,
+\sy q^-]$, and the count in the proof of Lemma~\ref{lem:stuck} applies to
+its two literals $\sy q^+$ and its one $\sy q^-$: no accepted interaction
+contains it. By the lemma, none contains $K$ either. So both sides have no
+class. The literal $\sy e^-$ has the partner $\sy e^+$ in $P$, none in $Q$,
+and none in $r(P_{\Sym}) = \zs$.
+\end{proof}
+
+\paragraph{Competition with labels.}
+\compI, Theorem~``The staging theorem'', read on plain programmes, gives
+$(P_A + Q)_B \simeq (P + Q)_B$ under \cond{private}. Without \cond{private},
+let $P := [\sy b^+] + [\sy b^-]$ and $Q := [\sy b^-, \sy d]$, with both stages on $\{\sy b\}$.
+Then
+\begin{leftdisplay}
+&r\bigl((P + Q)_{\sy b}\bigr) = \emptyconf + [\sy d], \qquad
+  r\bigl((P_{\sy b} + Q)_{\sy b}\bigr) = \emptyconf.
+\end{leftdisplay}
+At once, the $\sy b^+$ of $P$ is linked to either $\sy b^-$, and the term
+$\sy d$ is never required. The first stage links the two lists of $P$, so
+$P_{\sy b}$ has one empty labelled list, with the requirement that
+$\sy b^+$ and $\sy b^-$ present. Against it, the literal $\sy b^-$ of $Q$
+lies in that requirement, being complementary to $\sy b^+$, hence is
+required, and has no partner among the labels, so no accepted interaction
+contains $Q$.
+
+\begin{remark}[Staging by parts with labels]\label{rem:B2prime}
+Under structural maximality, let $A \subseteq B$ and $Z := (Q +
+(P_A)^\flat)_B$, the labelled staged execution of $Q + P$. Then $\Res(Z) =
+\Res((Q + P)_B)$ under \cond{separated} alone, and $\#(Z) = \#((Q + P)_B)$
+under \cond{separated} and \cond{rigid}: labels and the requirement remove
+lost eligibility, and competition remains. Under \cond{separated}, plain
+staging can only add: $\Res(\Dir) \subseteq \Res(\St)$, with at least as
+many staged classes as direct ones over each plain residual.
+\end{remark}
+% status: by hand, proof in the paper
+
+\begin{proof}
+Let $Y$ be a skeletal presentation of $P_A$, with the representatives
+$\delta_\kappa$, so that $(P_A)^\flat = Y^\flat$ and $Z = (Q + Y^\flat)_B$.
+Under structural maximality \cond{separated} says that $Q$ is separated from
+$P$ on $A$, so that expansion is an equivalence and the comparison $q$ of
+\compI, Theorem~``Forgetting the groups'' maps the classes of $Z$ onto those
+of $(Q + P)_B$, keeping residuals (\compI, Theorem~``The staging theorem'',
+for programmes separated on $A$); this gives the sets.
+Values require only what their labels require
+(\compI, Lemma~``What acceptance reads''(3)): an occurrence of an interaction over
+$Y^\flat + Q$ whose value is complementary to a value of $r(P_A)$, or to a
+literal of $Q$, has its label complementary to an expression of $P$, or to
+that literal. So, by \compI, Lemma~``What acceptance reads''(2), every interaction
+in $\Int_B(Q + Y^\flat)$ lies in $\Int_B(Q + r(P_A))$, with the same
+isomorphisms and plain residual, and the classes of $Z$ are some of the
+classes of $\St$; with $q$, this gives $\Res(\Dir) \subseteq \Res(\St)$ and
+the inequality of counts. The description of the fibres in \compI,
+Theorem~``Forgetting the groups'', \emph{Counts}, uses only that expansion
+is an equivalence, which holds here (\compI, Theorem~``The staging
+theorem''). By it, $q$ is
+injective at the class of $\Gamma$ when every automorphism of each
+$\delta_{\kappa(v)}$, $v$ a residual instance of $\Gamma$, fixes the
+unlinked occurrences of $\delta_{\kappa(v)}$, as then every reattachment of
+$\Gamma$ is $\Gamma$. \cond{rigid} gives this, since $\Gamma$, read in
+$\Int_B(Q + r(P_A))$, has an instance of the clause $r_{\kappa(v)}$.
+\cond{separated} cannot be dropped, since competition remains: for the
+triple $\mathcal{A}^*$, with $P = [\sy c^+] + [\sy c^-] + G$, $Q = [\sy c^-,
+\sy d]$ and $A = B = \Sym$, $\Res(Z) = \Res(\emptyconf + G)$, since $\sy
+c^-$ lies in the requirement, being complementary to the expression $\sy
+c^+$ of $P$, and has no partner among the labels, while $\Res((Q +
+P)_{\Sym}) = \Res([\sy d] + \emptyconf + G)$.
+\end{proof}

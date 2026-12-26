@@ -46,15 +46,19 @@ label = "calculus:plain"
 
 [STR-014]
 label = "calculus:interaction"
+retired = "merged into STR-024 (def:interaction), whose environment also carries this label"
 
 [STR-015]
 label = "calculus:residual"
+retired = "merged into STR-025 (def:solvable), whose environment also carries this label"
 
 [STR-016]
 label = "calculus:iso"
+retired = "merged into STR-028 (def:iso), whose environment also carries this label"
 
 [STR-017]
 label = "calculus:completeness"
+retired = "merged into STR-026 (def:completion), whose environment also carries this label"
 
 [STR-018]
 label = "def:labelled"
@@ -85,6 +89,7 @@ label = "def:completion"
 
 [STR-027]
 label = "prop:embedding"
+retired = "merged into the reading of plain programmes after def:interaction (STR-024), now prose"
 
 [STR-028]
 label = "def:iso"
@@ -97,6 +102,7 @@ label = "lem:transport"
 
 [STR-031]
 label = "prop:groupoid"
+retired = "merged into prop:execution-programme (STR-033)"
 
 [STR-032]
 label = "def:execution"
@@ -109,18 +115,21 @@ label = "fact:covers"
 
 [STR-035]
 label = "cor:exposed"
+retired = "merged into lem:inert (STR-064), part (2)"
 
 [STR-036]
 label = "def:equivalence"
 
 [STR-037]
 label = "lem:A2"
+retired = "merged into staging:lem:maps (STR-054), part (4)"
 
 [STR-038]
 label = "def:forget"
 
 [STR-039]
 label = "prop:obligations-equivalent"
+retired = "moved to the record (Structure: the record)"
 
 [STR-040]
 label = "def:pruning"
@@ -151,6 +160,7 @@ label = "lem:stellar-system"
 
 [STR-049]
 label = "staging:rem:pairs"
+retired = "now prose after the contraction axioms, in Section staging:sec:systems"
 
 [STR-050]
 label = "def:selection"
@@ -178,9 +188,11 @@ label = "thm:families"
 
 [STR-058]
 label = "def:gluing"
+retired = "removed: expansion (def:expand, STR-060) does its work, and the proof of context:lem-closure (STR-263) glues in place"
 
 [STR-059]
 label = "lem:stages"
+retired = "removed: solving in stages is proved in place, in thm:marked-stage (STR-061) and in the proof of context:lem-closure (STR-263)"
 
 [STR-060]
 label = "def:expand"
@@ -205,6 +217,7 @@ label = "thm:staging"
 
 [STR-067]
 label = "prop:privacy"
+retired = "merged into thm:staging (STR-066); its witnesses moved to the record (prop:privacy-witnesses)"
 
 [STR-068]
 label = "cor:laws"
@@ -214,12 +227,14 @@ label = "prop:coherence"
 
 [STR-070]
 label = "cor:one-execution"
+retired = "now the paragraph One execution, with the groups of its classes, after thm:staging (STR-066)"
 
 [STR-071]
 label = "ex:executing-twice"
 
 [STR-072]
 label = "cor:sets"
+retired = "merged into thm:forgetting (STR-108), parts (1) and (4), and cor:laws (STR-068), part (4)"
 
 [STR-073]
 label = "def:ctx-equiv"
@@ -229,6 +244,7 @@ label = "prop:same-clauses"
 
 [STR-075]
 label = "thm:algebra"
+retired = "merged into cor:laws (STR-068) and the laws of sums stated before it"
 
 [STR-076]
 label = "thm:multiplicities"
@@ -238,27 +254,35 @@ label = "cor:forgetting-colours"
 
 [STR-078]
 label = "cor:counting-stages"
+retired = "moved to the record (Structure: the record)"
 
 [STR-079]
 label = "cor:two-stages"
+retired = "merged into thm:multiplicities (STR-076), part (4)"
 
 [STR-080]
 label = "thm:exactness"
+retired = "merged into thm:staging (STR-066), its exactness part"
 
 [STR-081]
 label = "cor:factorisation"
+retired = "moved to the record (Structure: the record)"
 
 [STR-082]
 label = "thm:idempotence"
+retired = "moved to the record (Structure: the record)"
 
 [STR-083]
 label = "rem:multiplicity-scope"
+retired = "now prose in Section sec:multiplicities, after thm:multiplicities (STR-076)"
 
 [STR-084]
 label = "prop:staging-witnesses"
+retired = "moved to the record (Structure: the record)"
 
 [STR-085]
 label = "ex:fixed-requirement"
+retired = "now the loop of Figure staging:fig:loop and the opening of Section sec:polynomial"
 
 [STR-086]
 label = "def:over"
@@ -292,9 +316,11 @@ label = "thm:representation"
 
 [STR-096]
 label = "cor:executions"
+retired = "merged into thm:representation (STR-095), part Executions as values"
 
 [STR-097]
 label = "prop:sums"
+retired = "merged into cor:sums (STR-065)"
 
 [STR-098]
 label = "def:expansion-morphism"
@@ -313,15 +339,19 @@ label = "def:readings"
 
 [STR-103]
 label = "ex:readings"
+retired = "merged into ex:competition (STR-001), part (1)"
 
 [STR-104]
 label = "rem:finite"
+retired = "merged into ex:abstract-group (STR-101) and the paragraph after it"
 
 [STR-105]
 label = "prop:hierarchy"
+retired = "moved to the record (Structure: the record)"
 
 [STR-106]
 label = "ex:forgetting-twice"
+retired = "merged into ex:executing-twice (STR-071), part With the groups forgotten"
 
 [STR-107]
 label = "def:rigidity"
@@ -334,21 +364,26 @@ label = "thm:weights"
 
 [STR-110]
 label = "prop:weights-forced"
+retired = "moved to the record (Structure: the record)"
 
 [STR-111]
 label = "def:tests"
+retired = "moved to the note on Eng and Seiller's statements"
 
 [STR-112]
 label = "cor:tests"
+retired = "moved to the note on Eng and Seiller's statements"
 
 [STR-113]
 label = "context:ex-masked"
 
 [STR-114]
 label = "def:masked"
+retired = "merged into context:def-derivations (STR-116)"
 
 [STR-115]
 label = "thm:masking-linear"
+retired = "moved to the record (Structure: the record)"
 
 [STR-116]
 label = "context:def-derivations"
@@ -367,15 +402,19 @@ label = "thm:full-weights"
 
 [STR-121]
 label = "cor:weights-one-sided"
+retired = "merged into thm:full-weights (STR-120), part One-sided values"
 
 [STR-122]
 label = "cor:weights-finite"
+retired = "merged into thm:full-weights (STR-120), part Finite weights"
 
 [STR-123]
 label = "context:ex-one-degree"
+retired = "moved to the maximality supplement"
 
 [STR-124]
 label = "context:prop-sm-weights"
+retired = "moved to the maximality supplement"
 
 [STR-125]
 label = "def:character"
@@ -391,12 +430,15 @@ label = "cor:factoring"
 
 [STR-129]
 label = "prop:cycle-types"
+retired = "moved to the record (Structure: the record)"
 
 [STR-130]
 label = "thm:gassmann"
+retired = "merged into cor:factoring (STR-128), part (3)"
 
 [STR-131]
 label = "ex:sixteen"
+retired = "now prose in Section sec:characters, the example with d = 16"
 
 [STR-132]
 label = "thm:wheels"
@@ -409,24 +451,29 @@ label = "cor:counts-weights"
 
 [STR-135]
 label = "ex:tripleA"
+retired = "moved to the note on Eng and Seiller's statements"
 
 [STR-136]
 label = "def:staging"
 
 [STR-137]
 label = "lem:stuck"
+retired = "moved to the maximality supplement"
 
 [STR-138]
 label = "def:conditions"
 
 [STR-139]
 label = "prop:inclusion"
+retired = "merged into thm:closure (STR-143), part (2)"
 
 [STR-140]
 label = "def:blocks"
+retired = "moved to the record (Structure: the record)"
 
 [STR-141]
 label = "ex:blocks"
+retired = "moved to the record (Structure: the record)"
 
 [STR-142]
 label = "plain:values-decide"
@@ -436,48 +483,63 @@ label = "thm:closure"
 
 [STR-144]
 label = "thm:closure-counting"
+retired = "merged into thm:closure (STR-143), part (3)"
 
 [STR-145]
 label = "cor:closure-tests"
+retired = "moved to the note on Eng and Seiller's statements"
 
 [STR-146]
 label = "prop:irredundance"
+retired = "moved to the maximality supplement"
 
 [STR-147]
 label = "prop:H"
+retired = "now the paragraph Executing part of a plain programme, after thm:staging (STR-066)"
 
 [STR-148]
 label = "thm:plain-private"
+retired = "merged into thm:closure (STR-143), part (4)"
 
 [STR-149]
 label = "thm:stubs"
+retired = "moved to the record (Structure: the record)"
 
 [STR-150]
 label = "thm:B2"
+retired = "moved to the record (Structure: the record)"
 
 [STR-151]
 label = "def:executed-links"
+retired = "moved to the record (Structure: the record)"
 
 [STR-152]
 label = "ex:sealing"
+retired = "moved to the record (Structure: the record)"
 
 [STR-153]
 label = "thm:C0"
+retired = "moved to the record (Structure: the record)"
 
 [STR-154]
 label = "prop:LB"
+retired = "moved to the record (Structure: the record)"
 
 [STR-155]
 label = "thm:caps"
+retired = "moved to the record (Structure: the record)"
 
 [STR-156]
 label = "prop:symmetric-boundary"
+retired = "moved to the record (Structure: the record)"
 
 [STR-157]
 label = "prop:weights-need-cycles"
+retired = "moved to the record (Structure: the record)"
 
 [STR-158]
 label = "sources:partner-arrives"
+retired = "now prose in Section sec:plain, the part A partner arrives"
 
 [STR-159]
 label = "fact:maximality"
@@ -496,45 +558,58 @@ label = "cor:surjection"
 
 [STR-164]
 label = "prop:split"
+retired = "moved to the maximality supplement"
 
 [STR-165]
 label = "cor:inclusions"
+retired = "moved to the maximality supplement"
 
 [STR-166]
 label = "prop:rig-finite"
 
 [STR-167]
 label = "cor:finite"
+retired = "merged into cor:surjection (STR-163), part (3), The finite case"
 
 [STR-168]
 label = "cor:ground"
+retired = "moved to the maximality supplement"
 
 [STR-169]
 label = "prop:classification"
+retired = "moved to the maximality supplement"
 
 [STR-170]
 label = "prop:symbols"
+retired = "moved to the maximality supplement"
 
 [STR-171]
 label = "conclusion:p-subgroups"
+retired = "moved to the record (Structure: the record)"
 
 [STR-172]
 label = "conclusion:four-ports"
+retired = "moved to the record (Structure: the record)"
 
 [STR-173]
 label = "conclusion:finitely-many-degrees"
+retired = "moved to the record (Structure: the record)"
 
 [STR-174]
 label = "q:closed"
+retired = "answered for infinite programmes; the finite case is q:closed-finite, in the record"
 
 [STR-175]
 label = "conclusion:rings"
+retired = "moved to the record (Structure: the record)"
 
 [STR-176]
 label = "q:closed-finite"
+retired = "moved to the record (Structure: the record)"
 
 [STR-177]
 label = "q:groups-plain"
+retired = "moved to the record (Structure: the record)"
 
 [STR-178]
 label = "proofs-calculus:outside"
@@ -547,24 +622,30 @@ label = "lem:rigidity"
 
 [STR-181]
 label = "rem:rig-not-necessary"
+retired = "moved to the record (Structure: the record)"
 
 [STR-182]
 label = "rem:counting-obstruction"
+retired = "moved to the record (Structure: the record)"
 
 [STR-183]
 label = "cor:modules-counts"
+retired = "merged into thm:forgetting (STR-108), part (4)"
 
 [STR-184]
 label = "cor:forgetting-laws"
+retired = "moved to the record (Structure: the record)"
 
 [STR-185]
 label = "lem:orbit-stabiliser"
 
 [STR-186]
 label = "cor:weighted-laws"
+retired = "moved to the record (Structure: the record)"
 
 [STR-187]
 label = "context:lem-labels"
+retired = "merged into context:lem-required-labels (STR-278) and the remark after it"
 
 [STR-188]
 label = "context:lem-gluing"
@@ -580,51 +661,67 @@ label = "cor:characters-executions"
 
 [STR-192]
 label = "rem:terms"
+retired = "moved to the record (Structure: the record)"
 
 [STR-193]
 label = "ex:invisible-label"
+retired = "moved to the maximality supplement"
 
 [STR-194]
 label = "ex:redistributed-weights"
+retired = "moved to the record (Structure: the record)"
 
 [STR-195]
 label = "ex:roots-staging"
+retired = "moved to the note on Eng and Seiller's statements"
 
 [STR-196]
 label = "rem:mll"
+retired = "moved to the note on Eng and Seiller's statements"
 
 [STR-197]
 label = "rem:coincidence"
+retired = "moved to the maximality supplement"
 
 [STR-198]
 label = "prop:redundancy"
+retired = "moved to the mechanisation record, tex/structure/record/mechanisation.md"
 
 [STR-199]
 label = "rem:B2prime"
+retired = "moved to the maximality supplement"
 
 [STR-200]
 label = "prop:plain-residuals"
+retired = "moved to the record (Structure: the record)"
 
 [STR-201]
 label = "prop:gadget"
+retired = "moved to the record (Structure: the record)"
 
 [STR-202]
 label = "cor:plain-contexts"
+retired = "moved to the record (Structure: the record)"
 
 [STR-203]
 label = "lem:probes"
+retired = "moved to the record (Structure: the record)"
 
 [STR-204]
 label = "thm:C1"
+retired = "moved to the record (Structure: the record)"
 
 [STR-205]
 label = "thm:C1prime"
+retired = "moved to the record (Structure: the record)"
 
 [STR-206]
 label = "thm:C1star"
+retired = "moved to the record (Structure: the record)"
 
 [STR-207]
 label = "rem:C2"
+retired = "moved to the record (Structure: the record)"
 
 [STR-208]
 label = "q:cycle"
@@ -632,129 +729,170 @@ retired = "answered by thm:transparent and thm:transparency-undecidable; the rem
 
 [STR-209]
 label = "prop:variables"
+retired = "moved to the record (Structure: the record)"
 
 [STR-210]
 label = "prop:explicit-forms"
+retired = "moved to the note on Eng and Seiller's statements"
 
 [STR-211]
 label = "def:one-partner"
+retired = "moved to the record (Structure: the record)"
 
 [STR-212]
 label = "prop:covers"
+retired = "moved to the record (Structure: the record)"
 
 [STR-213]
 label = "lem:capping"
+retired = "moved to the record (Structure: the record)"
 
 [STR-214]
 label = "thm:one-partner"
+retired = "moved to the record (Structure: the record)"
 
 [STR-215]
 label = "one-partner:free"
+retired = "moved to the record (Structure: the record)"
 
 [STR-216]
 label = "one-partner:quotient"
+retired = "moved to the record (Structure: the record)"
 
 [STR-217]
 label = "one-partner:cyclic"
+retired = "moved to the record (Structure: the record)"
 
 [STR-218]
 label = "prop:closed-classes"
+retired = "moved to the record (Structure: the record)"
 
 [STR-219]
 label = "prop:weights-decide"
+retired = "moved to the record (Structure: the record)"
 
 [STR-220]
 label = "one-partner:rings"
+retired = "moved to the record (Structure: the record)"
 
 [STR-221]
 label = "one-partner:infinite-weights"
+retired = "moved to the record (Structure: the record)"
 
 [STR-222]
 label = "one-partner:finite-programmes"
+retired = "moved to the record (Structure: the record)"
 
 [STR-223]
 label = "def:instances"
+retired = "moved to the record (Structure: the record)"
 
 [STR-224]
 label = "lem:generalisations"
+retired = "moved to the record (Structure: the record)"
 
 [STR-225]
 label = "def:fresh-symbols"
+retired = "moved to the record (Structure: the record)"
 
 [STR-226]
 label = "thm:inclusion"
+retired = "moved to the record (Structure: the record)"
 
 [STR-227]
 label = "thm:most-general"
+retired = "moved to the record (Structure: the record)"
 
 [STR-228]
 label = "thm:ground-instances"
+retired = "moved to the record (Structure: the record)"
 
 [STR-229]
 label = "def:hull"
+retired = "moved to the record (Structure: the record)"
 
 [STR-230]
 label = "prop:hull"
+retired = "moved to the record (Structure: the record)"
 
 [STR-231]
 label = "cor:basis"
+retired = "moved to the record (Structure: the record)"
 
 [STR-232]
 label = "ex:fresh-needed"
+retired = "moved to the record (Structure: the record)"
 
 [STR-233]
 label = "thm:deciding-hull"
+retired = "moved to the record (Structure: the record)"
 
 [STR-234]
 label = "cor:deciding-equivalence"
+retired = "moved to the record (Structure: the record)"
 
 [STR-235]
 label = "prop:linear"
+retired = "moved to the record (Structure: the record)"
 
 [STR-236]
 label = "ex:infinite-basis"
+retired = "moved to the record (Structure: the record)"
 
 [STR-237]
 label = "prop:basis-membership"
+retired = "moved to the record (Structure: the record)"
 
 [STR-238]
 label = "lem:separating"
+retired = "moved to the record (Structure: the record)"
 
 [STR-239]
 label = "one-partner:rank-weights"
+retired = "moved to the record (Structure: the record)"
 
 [STR-240]
 label = "one-partner:tag-splits"
+retired = "moved to the record (Structure: the record)"
 
 [STR-241]
 label = "one-partner:two-classes"
+retired = "moved to the record (Structure: the record)"
 
 [STR-242]
 label = "one-partner:exp-small"
+retired = "moved to the record (Structure: the record)"
 
 [STR-243]
 label = "one-partner:rigid"
+retired = "moved to the record (Structure: the record)"
 
 [STR-250]
 label = "context:ex-chain"
+retired = "moved to the record (Structure: the record)"
 
 [STR-251]
 label = "context:def-forced"
+retired = "moved to the maximality supplement"
 
 [STR-252]
 label = "context:prop-forced"
+retired = "moved to the maximality supplement"
 
 [STR-253]
 label = "context:thm-sm-weights"
+retired = "moved to the maximality supplement"
 
 [STR-254]
 label = "context:prop-sm-limits"
+retired = "moved to the maximality supplement"
 
 [STR-255]
 label = "context:lem-sparse"
 
 [STR-256]
 label = "context:lem-forced"
+retired = "moved to the maximality supplement"
 
 [STR-257]
 label = "context:lem-linked"
@@ -767,66 +905,85 @@ label = "context:lem-readings"
 
 [STR-260]
 label = "context:def-linked-closure"
+retired = "merged into context:lem-closure (STR-263): the linked closure is defined before it"
 
 [STR-261]
 label = "context:thm-sm-counts"
+retired = "moved to the maximality supplement"
 
 [STR-262]
 label = "context:ex-linked-closure"
+retired = "moved to the maximality supplement"
 
 [STR-263]
 label = "context:lem-closure"
 
 [STR-264]
 label = "context:lem-closed-sets"
+retired = "moved to the maximality supplement"
 
 [STR-265]
 label = "context:lem-averaging"
+retired = "moved to the maximality supplement"
 
 [STR-266]
 label = "context:lem-requirements-seen"
+retired = "moved to the maximality supplement"
 
 [STR-267]
 label = "context:prop-twists"
+retired = "moved to the record (Structure: the record)"
 
 [STR-268]
 label = "context:thm-groups-see-more"
+retired = "moved to the record (Structure: the record)"
 
 [STR-269]
 label = "context:lem-orbit-lengths"
+retired = "moved to the record (Structure: the record)"
 
 [STR-270]
 label = "context:prop-semiregular-part"
+retired = "moved to the record (Structure: the record)"
 
 [STR-271]
 label = "context:ex-semiregular-part"
+retired = "moved to the record (Structure: the record)"
 
 [STR-272]
 label = "context:prop-narrow"
+retired = "moved to the record (Structure: the record)"
 
 [STR-273]
 label = "plain:prop-semiregular-contexts"
+retired = "moved to the record (Structure: the record)"
 
 [STR-274]
 label = "plain:cor-semiregular-contexts"
+retired = "moved to the record (Structure: the record)"
 
 [STR-275]
 label = "context:prop-rigid-both"
+retired = "moved to the record (Structure: the record)"
 
 [STR-276]
 label = "context:prop-forgetting-stage"
+retired = "moved to the record (Structure: the record)"
 
 [STR-277]
 label = "context:prop-twist-condition"
+retired = "moved to the record (Structure: the record)"
 
 [STR-278]
 label = "context:lem-required-labels"
 
 [STR-279]
 label = "context:ex-labels-values"
+retired = "moved to the maximality supplement"
 
 [STR-280]
 label = "context:lem-shapes"
+retired = "moved to the record (Structure: the record)"
 
 [STR-281]
 label = "context:lem-rational"
@@ -838,6 +995,7 @@ retired = "moved to the supplement on summed counts"
 
 [STR-283]
 label = "context:lem-block-contexts"
+retired = "moved to the record (Structure: the record)"
 
 [STR-284]
 label = "context:cor-two-triangles"
@@ -861,30 +1019,39 @@ retired = "moved to the supplement on summed counts"
 
 [STR-289]
 label = "plain:lem-readings-hexagon"
+retired = "moved to the record (Structure: the record)"
 
 [STR-290]
 label = "plain:thm-twists-generate"
+retired = "moved to the record (Structure: the record)"
 
 [STR-291]
 label = "plain:ex-one-instance"
+retired = "moved to the record (Structure: the record)"
 
 [STR-292]
 label = "plain:cor-twists-decide"
+retired = "moved to the record (Structure: the record)"
 
 [STR-293]
 label = "context:thm-support-twists"
+retired = "moved to the record (Structure: the record)"
 
 [STR-294]
 label = "context:prop-levels"
+retired = "moved to the record (Structure: the record)"
 
 [STR-295]
 label = "context:ex-support-twist"
+retired = "moved to the record (Structure: the record)"
 
 [STR-296]
 label = "context:lem-cover-contexts"
+retired = "moved to the record (Structure: the record)"
 
 [STR-297]
 label = "context:lem-unit-sums"
+retired = "moved to the record (Structure: the record)"
 
 [STR-298]
 label = "context:ex-split-between"
@@ -932,93 +1099,131 @@ retired = "moved to the supplement on summed counts"
 
 [STR-300]
 label = "one-partner:prescribes"
+retired = "moved to the record (Structure: the record)"
 
 [STR-301]
 label = "one-partner:spines"
+retired = "moved to the record (Structure: the record)"
 
 [STR-302]
 label = "one-partner:exponential"
+retired = "moved to the record (Structure: the record)"
 
 [STR-303]
 label = "one-partner:summed"
+retired = "moved to the record (Structure: the record)"
 
 [STR-304]
 label = "one-partner:largest-rank"
+retired = "moved to the record (Structure: the record)"
 
 [STR-305]
 label = "one-partner:room"
+retired = "moved to the record (Structure: the record)"
 
 [STR-306]
 label = "one-partner:chains"
+retired = "moved to the record (Structure: the record)"
 
 [STR-307]
 label = "prop:hull-cost"
+retired = "moved to the record (Structure: the record)"
 
 [STR-308]
 label = "prop:whole-basis"
+retired = "moved to the record (Structure: the record)"
 
 [STR-309]
 label = "rem:small-bases"
+retired = "moved to the record (Structure: the record)"
 
 [STR-310]
 label = "rem:finite-descriptions"
+retired = "moved to the record (Structure: the record)"
 
 [STR-311]
 label = "prop:basis-cost"
+retired = "moved to the record (Structure: the record)"
 
 [STR-312]
 label = "thm:private-links"
+retired = "moved to the record (Structure: the record)"
 
 [STR-313]
 label = "prop:how-many-links"
+retired = "moved to the record (Structure: the record)"
 
 [STR-314]
 label = "def:transparent-wires"
+retired = "moved to the record (Structure: the record)"
 
 [STR-315]
 label = "thm:transparent"
+retired = "moved to the record (Structure: the record)"
 
 [STR-316]
 label = "lem:uncut"
+retired = "moved to the record (Structure: the record)"
 
 [STR-317]
 label = "lem:passages"
+retired = "moved to the record (Structure: the record)"
 
 [STR-318]
 label = "lem:generic-probes"
+retired = "moved to the record (Structure: the record)"
 
 [STR-319]
 label = "ex:equal-arguments"
+retired = "moved to the record (Structure: the record)"
 
 [STR-320]
 label = "rem:stubs-every-link"
+retired = "moved to the record (Structure: the record)"
 
 [STR-321]
 label = "prop:stubs-transparent"
+retired = "moved to the record (Structure: the record)"
 
 [STR-322]
 label = "prop:twin"
+retired = "moved to the record (Structure: the record)"
 
 [STR-323]
 label = "thm:transparency-undecidable"
+retired = "moved to the record (Structure: the record)"
 
 [STR-324]
 label = "q:public-links"
+retired = "moved to the record (Structure: the record)"
 
 [STR-325]
 label = "lem:signs"
+retired = "moved to the record (Structure: the record)"
 
 [STR-326]
 label = "lem:one-link"
+retired = "moved to the record (Structure: the record)"
 
 [STR-359]
 label = "plain:prop-plain-complete"
+retired = "moved to the record (Structure: the record)"
 
 [STR-400]
 label = "plain:thm-separation"
+retired = "merged into thm:staging (STR-066), its separation part"
 
 [STR-401]
 label = "context:lem-merging"
 
 [STR-402]
 label = "staging:prop:compare"
+
+[STR-403]
+label = "context:lem-rotations"
+
+[STR-404]
+label = "lem:expansion"
+
+[STR-405]
+label = "lem:plain-collapse"

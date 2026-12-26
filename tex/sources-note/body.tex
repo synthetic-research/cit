@@ -1,19 +1,21 @@
 % The body of the companion note: the appendices "ES2022's
-% definitions" and "The sources' statements that fail as printed" of
+% definitions" and "Eng and Seiller's statements that fail as printed" of
 % the previous version of Paper I, and the paragraph of its Section 8 on
 % the premises, with their cross-references fixed; the introduction is
-% new.
+% new. The last three sections carry the tests, the compositional
+% statements with the triple A, and Girard's explicit forms, from the same
+% version of Paper I.
 \section{Introduction}\label{note:introduction}
 
-Paper~I \compI{} studies composition in stellar resolution, whose sources
-include Eng and Seiller's articles of 2020 \cite{EngSeiller2020} and 2022
-\cite{EngSeiller2022}, ES2020 and ES2022 below, and Eng's thesis
-\cite{Eng2023}. This note lists the compositional
+Paper~I \compI{} studies composition in stellar resolution, as Eng and
+Seiller define it in their articles of 2020 \cite{EngSeiller2020} and 2022
+\cite{EngSeiller2022}, ES2020 and ES2022 below, and as Eng defines it in
+his thesis \cite{Eng2023}. This note lists the compositional
 statements of ES2022 and of the thesis that fail as printed, each with a
 witness that meets its premises, with the lemmas on the premises that the
 witnesses need (Section~\ref{app:failing}); and it sets out how ES2022's
-definitions correspond to those of Paper~I, and where the sources leave
-room (Section~\ref{app:es2022}).
+definitions correspond to those of Paper~I, and where Eng and Seiller
+leave room (Section~\ref{app:es2022}).
 
 The premises restrict the variables (ES2022) or the rays (the thesis) that
 the parties share, while every witness of consumption, competition and
@@ -30,7 +32,7 @@ And no premise on what all three parties share can rescue associativity:
 such a premise holds as soon as one party is inert, and the triples
 $\mathcal{A}$, $\mathcal{A}'$ and $\mathcal{B}$ of Table~\ref{tab:audit},
 whose third party is inert or empty, refute associativity by consumption,
-competition and drop-out (Remark~\ref{rem:inert}). The sources diagnose
+competition and drop-out (Remark~\ref{rem:inert}). Eng and Seiller diagnose
 competition and consumption between two parties;
 Section~\ref{app:failing} lists what we did not find in them. The thesis
 knows that the trefoil property depends on these statements: ``This
@@ -41,6 +43,18 @@ states associativity under a premise on locations
 \cite[Thm.~68]{EngSeiller2020}; we have not checked whether our witnesses
 meet that premise.
 
+Eng and Seiller's first two tests survive execution: for programmes with
+trivial groups they read the same on the staged side, with its groups
+forgotten, as on the direct side (Corollary~\ref{cor:tests}), and under
+completeness they survive staging (Corollary~\ref{cor:closure-tests});
+the test by the roots does not (Example~\ref{ex:roots-staging}). ES2022
+rests the associativity of its composition on the associativity of
+execution, and its monoidal closure on the adjunction, and both fail as
+printed (Section~\ref{sec:related-stellar} and
+Example~\ref{ex:tripleA}). Girard's explicit forms, transplanted to our
+calculus, compose the complete part of execution on sets
+(Proposition~\ref{prop:explicit-forms}).
+
 Section~\ref{note-typing:typing} turns to the typing statements of
 ES2022, which Paper~III \compIII\ meets when it asks whether the type of a
 formula contains exactly the series of its proofs: it reads ES2022's
@@ -50,8 +64,8 @@ statements fail as printed.
 \paragraph{Conventions.}
 Results of Papers~I and~III are cited by their names, as in \compI,
 Theorem~``Expansion is a surjection'', and its notation is used
-throughout, except in quotations and in the restatements of the sources'
-statements, which keep the sources' notation. Where the text says that Lean
+throughout, except in quotations and in the restatements of Eng and
+Seiller's statements, which keep their notation. Where the text says that Lean
 proves a result, the items in parentheses, such as~(F16), are those of the
 declaration list of the Lean library that \compI, Appendix~``Mechanisation and computed checks'', describes.
 
@@ -59,8 +73,8 @@ declaration list of the Lean library that \compI, Appendix~``Mechanisation and c
 
 The Lean library of \compI, Appendix~``Mechanisation and computed checks'', states
 ES2022's definitions in ES2022's own words and proves that they agree with
-those of \compI, Section~``The calculus''. This section gives the
-correspondence, and the three places where the sources
+those of \compI, Section~``Calculus and programmes''. This section gives the
+correspondence, and the three places where Eng and Seiller
 leave room, each with the passage it settles. These three are statements of
 scope: our results are about the calculus they delimit. On ES2022's side of
 the correspondence we keep its words and its notation.
@@ -81,10 +95,10 @@ constellation & plain programme & selection of colours & set of symbols \\
 \bottomrule
 \end{tabular}
 \end{center}
-A colour $\pm f$ is ``constructed by juxtaposing a polarity in $\{-, +\}$ % sources' notation
+A colour $\pm f$ is ``constructed by juxtaposing a polarity in $\{-, +\}$ % notation of Eng and Seiller
 and a function symbol'' \cite[Def.~2.1, p.~8]{EngSeiller2022}, and $f$ is
 its underlying symbol; ES2022 compares coloured rays to ``atomic
-first-order formulas $P(t)$, $\neg P(t)$'' % sources' notation
+first-order formulas $P(t)$, $\neg P(t)$'' % notation of Eng and Seiller
 \cite[Section~2.2, p.~9]{EngSeiller2022}.
 
 \paragraph{Terms.} ES2022's terms are first-order terms over function
@@ -92,17 +106,17 @@ symbols with arities. A term and a coloured ray of ES2022, on the left, are
 encoded as a term and a literal, with variables kept and the arguments
 $t_i$ encoded in turn:
 \begin{leftdisplay}
-f(t_1, \dots, t_n) &\;\longmapsto\; % sources' notation
+f(t_1, \dots, t_n) &\;\longmapsto\; % notation of Eng and Seiller
   (f, (t_1, (t_2, \dots (t_n, \nil)))),\\
-+f(t_1, \dots, t_n) &\;\longmapsto\; % sources' notation
++f(t_1, \dots, t_n) &\;\longmapsto\; % notation of Eng and Seiller
   f^+((t_1, (t_2, \dots (t_n, \nil)))),\\
--f(t_1, \dots, t_n) &\;\longmapsto\; % sources' notation
+-f(t_1, \dots, t_n) &\;\longmapsto\; % notation of Eng and Seiller
   f^-((t_1, (t_2, \dots (t_n, \nil)))),
 \end{leftdisplay}
 where the list $(t_1, (t_2, \dots (t_n, \nil)))$ is $\nil$ when $n = 0$. The
 encoding is one-to-one, and it preserves and reflects solutions and
 principal solutions; every solvable system has a principal solution, which
-is the existence of ES2022's $\mathrm{solution}(P)$ % sources' notation
+is the existence of ES2022's $\mathrm{solution}(P)$ % notation of Eng and Seiller
 \cite[Theorem~A.6]{EngSeiller2022}. Lean proves these four facts
 (\compI, Appendix~``Mechanisation and computed checks'').
 % status: Lean RankedTerm.encode_injective, RankedTerm.solvable_iff,
@@ -112,32 +126,32 @@ is the existence of ES2022's $\mathrm{solution}(P)$ % sources' notation
 \paragraph{Scope 1: the objective fragment.}
 ES2022 defines rays with colours anywhere inside terms, but announces that
 ``only rays with colours as prefix will be used, hence rays
-$c(t_1, \ldots, t_n)$ such that $c \in C$ and the terms $t_i$ are % sources' notation
+$c(t_1, \ldots, t_n)$ such that $c \in C$ and the terms $t_i$ are % notation of Eng and Seiller
 uncoloured'' \cite[p.~9]{EngSeiller2022}. Eng's thesis calls a ray
 \emph{objective} ``if it is either uncoloured or it is a coloured ray
-$r = c(r_1, \ldots, r_n)$ such that $c$ is coloured and % sources' notation
-$r_1, \ldots, r_n$ are uncoloured'' \cite[\S48.7, p.~229]{Eng2023}. In our % sources' notation
+$r = c(r_1, \ldots, r_n)$ such that $c$ is coloured and % notation of Eng and Seiller
+$r_1, \ldots, r_n$ are uncoloured'' \cite[\S48.7, p.~229]{Eng2023}. In our % notation of Eng and Seiller
 calculus signs occur only at the head of a literal, so every clause is
 objective by construction, and every plain programme is the translation of
 an objective constellation (\leanref{F1}). Inside the calculus the word
-marks nothing. Against the sources it is a real restriction: rays with
+marks nothing. Against Eng and Seiller's definitions it is a real restriction: rays with
 colours inside their arguments are outside our scope.
 
 \paragraph{Scope 2: selections are sets of symbols.}
-ES2022's Definition~2.11 reads: ``Two rays $r$ and $r'$ are dual w.r.t.\ a % sources' notation
-set of colours $A \subseteq C$, written $r \bowtie_A r'$, when both have at % sources' notation
-least one colour $c \in A$ and $\{r \stackrel{?}{=} \op(r')\}$ has a % sources' notation
+ES2022's Definition~2.11 reads: ``Two rays $r$ and $r'$ are dual w.r.t.\ a % notation of Eng and Seiller
+set of colours $A \subseteq C$, written $r \bowtie_A r'$, when both have at % notation of Eng and Seiller
+least one colour $c \in A$ and $\{r \stackrel{?}{=} \op(r')\}$ has a % notation of Eng and Seiller
 solution'' \cite[p.~11]{EngSeiller2022}.
 % The text layer of the PDF prints the "?" of "=?" on a line of its own;
 % the quotation follows the printed page.
 If the elements of $A$ are signed colours, a selection may contain
-$+a$ without $-a$. % sources' notation
+$+a$ without $-a$. % notation of Eng and Seiller
 A set of symbols contains both signs of each, so it is a set of signed
-colours closed under $\op$, % sources' notation
+colours closed under $\op$, % notation of Eng and Seiller
 which is how ES2022's Example~2.13 uses selections:
-``We have $+c(X) \bowtie_{\{c\}} -c(0)$'' % sources' notation
+``We have $+c(X) \bowtie_{\{c\}} -c(0)$'' % notation of Eng and Seiller
 \cite[p.~11]{EngSeiller2022} (\leanref{F2}). Signed selections that are
-not closed under $\op$ allow a further failure of confluence % sources' notation
+not closed under $\op$ allow a further failure of confluence % notation of Eng and Seiller
 (Section~\ref{app:failing}); they are outside our scope.
 
 \paragraph{Scope 3: interactions have disjoint links.}
@@ -152,10 +166,10 @@ vertices)'' \cite[p.~13]{EngSeiller2022}, whose vertices are the rays of
 the diagram tagged with their stars. Read with occurrences of rays as
 vertices, this leaves no saturated diagram with an edge (\leanref{F5}). The
 other literal readings fare no better. ES2022 tags each ray of a diagram
-with the index of its star, $(\delta(x), j)$ \cite[p.~13]{EngSeiller2022}, % sources' notation
+with the index of its star, $(\delta(x), j)$ \cite[p.~13]{EngSeiller2022}, % notation of Eng and Seiller
 so the occurrences of a star share their vertices. If the edges form a set,
-a diagram with a link between occurrences $x$ and $y$ extends strictly: add % sources' notation
-a new occurrence of the star of $y$, linked to $x$ with the same label. The % sources' notation
+a diagram with a link between occurrences $x$ and $y$ extends strictly: add % notation of Eng and Seiller
+a new occurrence of the star of $y$, linked to $x$ with the same label. The % notation of Eng and Seiller
 graph does not change, so again no saturated diagram has an edge, and the
 saturated diagrams, which make up the execution, are the single stars none
 of whose rays is dual to a ray of the constellation: a single star with
@@ -165,7 +179,7 @@ link gives an edge, a diagram has at most one link for each pair of dual
 rays of the constellation, and, being connected, at most one more
 occurrence than links. So under each of these readings a finite
 constellation has a finite execution, while ES2022 computes
-$\Ex(\Phi^{\mathrm{comp}}_S) = \sum_{i=1}^{\infty} [\,]$ for a % sources' notation
+$\Ex(\Phi^{\mathrm{comp}}_S) = \sum_{i=1}^{\infty} [\,]$ for a % notation of Eng and Seiller
 constellation of three stars \cite[Ex.~4.21, p.~38]{EngSeiller2022}. Our
 interactions over plain programmes are diagrams whose links are disjoint
 (\compI, Definition~``Interactions over programmes'').
@@ -193,15 +207,15 @@ selection, that no such interaction extends strictly, which are those
 complete relative to the expressions of the programme
 (\compI, Fact~``Structural maximality is maximality'',
 \leanref{F32}).
-ES2022's execution $\Ex_A(\Phi)$ of a constellation $\Phi$ % sources' notation
-on a selection $A$ closed under $\op$, % sources' notation
+ES2022's execution $\Ex_A(\Phi)$ of a constellation $\Phi$ % notation of Eng and Seiller
+on a selection $A$ closed under $\op$, % notation of Eng and Seiller
 the actualisations of the correct saturated diagrams \cite[Def.~2.27,
 p.~17]{EngSeiller2022}, corresponds to the execution under structural
-maximality of the plain programme $P$ of $\Phi$, % sources' notation
+maximality of the plain programme $P$ of $\Phi$, % notation of Eng and Seiller
 each ray read as an expression, on the set $A'$ of the symbols of $A$, read
 through its plain residuals:
 \[
-  \Ex_A(\Phi) \;\longleftrightarrow\; r(P_{A'}). % sources' notation
+  \Ex_A(\Phi) \;\longleftrightarrow\; r(P_{A'}). % notation of Eng and Seiller
 \]
 It is in bijection with the classes of $P_{A'}$, the set
 $\pz \Int_{A'}(P)$, with each actualisation a variant of the plain residual
@@ -210,23 +224,23 @@ the set of plain residuals, up to variants, $\Res(r(P_{A'}))$
 (\leanref{F8}).
 
 % ===========================================================================
-\section{The sources' statements that fail as printed}\label{app:failing}
+\section{Eng and Seiller's statements that fail as printed}\label{app:failing}
 \label{app:sources}
 % ===========================================================================
-% Notation: quotations, and the sources' statements restated rather than
-% quoted, keep the sources' notation (each such line ends with the comment
-% "sources' notation"); the witnesses, their executions and the verdicts
+% Notation: quotations, and Eng and Seiller's statements restated rather
+% than quoted, keep their notation (each such line ends with the comment
+% "notation of Eng and Seiller"); the witnesses, their executions and the verdicts
 % use the paper's notation.
 
 Table~\ref{tab:audit} lists the compositional statements of ES2022
 \cite{EngSeiller2022} and of Eng's thesis \cite{Eng2023} that fail as
 printed, each with a witness that meets its premises. This section reads
-the sources, so their statements keep their words, with ours beside them
+Eng and Seiller's texts, so their statements keep their words, with ours beside them
 (Section~\ref{app:es2022}): a constellation is a plain programme, a star a
 clause of one, a ray an expression, and a selection of colours a set of
 symbols. Where we restate a statement instead of quoting it, we keep its
-notation: $\Phi$, $\Phi'$, $\Phi_1$, \dots{} are constellations, $\uplus$ % sources' notation
-is their union, $\emptyset$ the empty constellation, and $\Cap$ gives % sources' notation
+notation: $\Phi$, $\Phi'$, $\Phi_1$, \dots{} are constellations, $\uplus$ % notation of Eng and Seiller
+is their union, $\emptyset$ the empty constellation, and $\Cap$ gives % notation of Eng and Seiller
 what they share. The witnesses, their executions and our verdicts are in
 our notation: $P + Q$ combines plain programmes, $\zs$ is the empty
 programme, $\sy c^s$ is the literal $\sy c^s(\nil)$, and $\sy d$ in
@@ -236,7 +250,7 @@ The completion is structural maximality throughout, except in the last
 paragraph, on Maestracci's thesis, whose saturation is our completeness.
 Structural maximality is ES2022's saturation
 (\compI, Fact~``Structural maximality is maximality''), and ES2022's execution on a selection closed
-under $\op$ is structural maximality on its symbols % sources' notation
+under $\op$ is structural maximality on its symbols % notation of Eng and Seiller
 (Section~\ref{app:es2022}). For a plain programme $P$ and a set of symbols
 $A$, $r(P_A)$ is the plain programme of the plain residuals of the classes
 of $P$ on $A$, one clause for each class (\compI, Definition~``Forgetting''), and
@@ -249,7 +263,7 @@ failures are marked by hand: the last witness of Lemma~5.2
 (\emph{Premises read by hand}, below), and the
 consumption triple of Theorem~5.21 for $\perp^{\mathrm{roots}}$, which
 rests on a failure of Corollary~5.22 that Lean proves (\emph{Two claims of
-the table by hand}, below). The library refutes each statement for the selections closed under $\op$, % sources' notation
+the table by hand}, below). The library refutes each statement for the selections closed under $\op$, % notation of Eng and Seiller
 which the printed statement implies. That a failure also refutes the
 published statement rests on the scope set out in
 Section~\ref{app:es2022} and, for a premise marked with a dagger, on our
@@ -264,15 +278,15 @@ treated in the paragraph \emph{Further statements}, not in the table.
 
 The tests $\perp^{\mathrm{fin}}$, $\perp^1$ and $\perp^{\mathrm{roots}}$ of
 ES2022's Definition~5.1, which writes the last $\perp^R$, ask, in its
-notation, that the execution of $\Phi_1 \uplus \Phi_2$ be finite, have % sources' notation
+notation, that the execution of $\Phi_1 \uplus \Phi_2$ be finite, have % notation of Eng and Seiller
 exactly one element, or consist of the roots
-$\mathrm{Roots}(\Phi_1 \uplus \Phi_2)$ alone, where $\mathrm{Roots}(\Phi)$ % sources' notation
-is ``the star of uncoloured rays in $\Phi$'' \cite[Def.~5.1, % sources' notation
+$\mathrm{Roots}(\Phi_1 \uplus \Phi_2)$ alone, where $\mathrm{Roots}(\Phi)$ % notation of Eng and Seiller
+is ``the star of uncoloured rays in $\Phi$'' \cite[Def.~5.1, % notation of Eng and Seiller
 p.~44]{EngSeiller2022}: the configuration of the plain terms of the clauses
-of a programme. \compI, Definition~``Tests'' reads each test on counts and on
+of a programme. Definition~\ref{def:tests} reads each test on counts and on
 sets of plain residuals. ES2022 does not say whether the roots keep the
 variables of different stars apart. We rename them apart, as each use of a
-clause does, and so does \compI, Definition~``Tests''. Then
+clause does, and so does Definition~\ref{def:tests}. Then
 $\perp^{\mathrm{roots}}$ does not depend on how the union is presented: it
 is unchanged under every bijection of the indices that carries each clause
 to a variant, on counts and on sets. So it is symmetric, and unchanged when
@@ -316,28 +330,28 @@ tests of ES2022's Definition~5.1 (for the thesis, those of its \S69.4, on
 $\mathrm{AEx}$), with the roots renamed apart, read on sets of plain
 residuals or on counts, and ``both readings'' means both. A dagger marks a
 premise that we read by hand and that Lean proves in that reading. Premises
-are in the sources' notation, witnesses in ours, with $\zs$ the empty
+are in Eng and Seiller's notation, witnesses in ours, with $\zs$ the empty
 programme. In $[\sy d]$, $\sy d$ is a term; in $\sy d^+$ and $\sy d^-$, it
 is a symbol. The Lean items are those of
 \compI, Appendix~``Mechanisation and computed checks''.}
 \label{tab:audit}
 \endlastfoot
 ES2022 Lemma~3.17 (p.~28) & Def.~3.15$^\dagger$; at
-  $\Phi' = \emptyset$ for the witnesses of staging by symbols & % sources' notation
+  $\Phi' = \emptyset$ for the witnesses of staging by symbols & % notation of Eng and Seiller
   $[\sy c^+] + [\sy c^-]$ against $[\sy c^-]$: consumption, in both
   readings; the two witnesses of staging by symbols: instantiation, in both
   readings, and witness symmetry, on counts &
   \leanref{F11};
   \leanref{F18} \\
-ES2022 Thm.~3.18 (p.~29) & unbound $\Phi'$; the proof sets % sources' notation
-  $\Phi' := \emptyset$ & % sources' notation
+ES2022 Thm.~3.18 (p.~29) & unbound $\Phi'$; the proof sets % notation of Eng and Seiller
+  $\Phi' := \emptyset$ & % notation of Eng and Seiller
   the two witnesses of staging by symbols: instantiation, in both readings,
   and witness symmetry, on counts &
   \leanref{F16};
   \leanref{F17} \\
 Thesis Lemma~64.9 (p.~302), Thm.~64.10 (p.~304) & \S64.7$^\dagger$ at
-  $\Phi' = \emptyset$; none & % sources' notation
-  as for Lemma~3.17 at $\Phi' = \emptyset$ and for Thm.~3.18 & % sources' notation
+  $\Phi' = \emptyset$; none & % notation of Eng and Seiller
+  as for Lemma~3.17 at $\Phi' = \emptyset$ and for Thm.~3.18 & % notation of Eng and Seiller
   \leanref{F18};
   \leanref{F16};
   \leanref{F17} \\
@@ -354,8 +368,8 @@ ES2022 Lemma~5.2 (p.~45) & Def.~3.15$^\dagger$ &
   readings, by hand &
   \leanref{F19} \\
 ES2022 Lemma~5.12 (p.~48) & none &
-  the pairs $(\Phi, \Phi')$ of Lemma~5.2 that Lean proves, with the % sources' notation
-  behaviour $\{\Phi'\}^{\perp}$ & % sources' notation
+  the pairs $(\Phi, \Phi')$ of Lemma~5.2 that Lean proves, with the % notation of Eng and Seiller
+  behaviour $\{\Phi'\}^{\perp}$ & % notation of Eng and Seiller
   \leanref{F20} \\
 ES2022 Thm.~5.20 (p.~50) & Def.~3.15$^\dagger$ &
   $([\sy c^+], [\sy c^-], [\sy c^-])$ and
@@ -394,7 +408,7 @@ Thesis \S69.44 (p.~331) & \S64.7$^\dagger$ &
   drop-out, in both readings, with an inert third party &
   \leanref{F23} \\
 Thesis \S69.46 (p.~331) & \S64.7$^\dagger$, read over
-  $\Phi_a \uplus \Phi_b$ & as for Cor.~5.22, except that % sources' notation
+  $\Phi_a \uplus \Phi_b$ & as for Cor.~5.22, except that % notation of Eng and Seiller
   $([\sy c^+], [\sy c^-], [\sy c^-])$ separates the two sides only on sets,
   while the thesis counts classes (\S\S69.3--69.4) &
   \leanref{F25};
@@ -411,7 +425,7 @@ Thesis \S69.46 (p.~331) & \S64.7$^\dagger$, read over
 % ES2022.DropOutCycles.J = [+a, -a, -e].
 
 \paragraph{The witnesses of staging by symbols.}
-Lemma~3.17 at $\Phi' = \emptyset$ and Theorem~3.18 compare an execution in % sources' notation
+Lemma~3.17 at $\Phi' = \emptyset$ and Theorem~3.18 compare an execution in % notation of Eng and Seiller
 two stages, on one selection and then on another or on their union, with
 the execution on the union at once. Two plain programmes refute both. The
 first fails by instantiation, in both readings:
@@ -461,7 +475,7 @@ Under completeness the counts are again one and two. On sets the two sides
 agree, by hand: up to variants, both consist of the configurations of $i$
 terms headed by $\sy d$ and $j$ terms headed by $\sy e$, for all
 $i + j \ge 1$. Lean proves that Lemma~3.17 and the thesis's Lemma~64.9 fail
-at $\Phi' = \emptyset$ for both programmes (\leanref{F18}), as do % sources' notation
+at $\Phi' = \emptyset$ for both programmes (\leanref{F18}), as do % notation of Eng and Seiller
 Theorem~3.18 and the thesis's Theorem~64.10 (\leanref{F16},
 \leanref{F17}).
 % Selections in Lean: for the first programme, A = {b, c} and B = {a} for
@@ -485,7 +499,7 @@ Theorem~3.18 and the thesis's Theorem~64.10 (\leanref{F16},
 \paragraph{Two witnesses in words.}
 Recall $K = [\sy c^-, \sy c^+, \sy c^+, \sy e^+]$, which no accepted
 interaction contains when it is the only clause with the symbol $\sy c$
-(\compI, Lemma~``A stuck list''), and $G = [\sy b^+, \sy b'^+]$, whose literals have
+(Lemma~``A stuck list'' of the maximality supplement~\cite{MaximalitySupplement}), and $G = [\sy b^+, \sy b'^+]$, whose literals have
 no partner. In the triple $\mathcal{B} = ([\sy e^-], K, G)$, the left side
 of Theorem~5.20 executes $K + G$ first: $K$ drops out, so
 $r((K + G)_{\Sym}) = G$. The right side executes $[\sy e^-] + K$ first: the
@@ -518,7 +532,7 @@ is stuck. So the two sides of Theorem~5.21 differ:
   \text{ holds:} \quad r((J + K)_{\Sym}) = \zs
 \end{leftdisplay}
 The definition reads
-``$\Phi_1 \perp^{\mathrm{fin}}_A \Phi_2$ when $|\Ex_A(\Phi_1 \uplus \Phi_2)| % sources' notation
+``$\Phi_1 \perp^{\mathrm{fin}}_A \Phi_2$ when $|\Ex_A(\Phi_1 \uplus \Phi_2)| % notation of Eng and Seiller
 < \infty$'' \cite[Def.~5.1, p.~44]{EngSeiller2022}.
 % The text layer of the PDF drops the superscript "fin" and the subscripts,
 % and breaks the line after "fin"; the quotation follows the printed page.
@@ -552,7 +566,7 @@ so this instance of the theorem compares
   r(([\sy c^+] + [\sy c^-])_{\Sym}) \perp [\sy c^-].
 \]
 That is the instance
-$(\Phi_f, \Phi_a, \Phi_b) = ([\sy c^+], [\sy c^-], [\sy c^-])$ of % sources' notation
+$(\Phi_f, \Phi_a, \Phi_b) = ([\sy c^+], [\sy c^-], [\sy c^-])$ of % notation of Eng and Seiller
 Corollary~5.22, which fails for $\perp^{\mathrm{roots}}$ on sets
 (\leanref{F24}). So Theorem~5.21 fails for $\perp^{\mathrm{roots}}$ on sets
 too, besides $\perp^1$ (\leanref{F22}); only the identification of the two
@@ -562,16 +576,16 @@ instances is by hand. On counts both sides fail for both tests.
 ES2022's premises restrict shared variables. Its Definition~3.15 calls a
 variable accessible from a constellation when an edge path of the
 dependency graph leads from a star of that constellation to a ray
-containing the variable; $\Phi_1 \Cap_A \Phi_2$ is the set of variables % sources' notation
+containing the variable; $\Phi_1 \Cap_A \Phi_2$ is the set of variables % notation of Eng and Seiller
 accessible from both, and the set for $n$ constellations is the
 intersection of the sets for all pairs \cite[Def.~3.15,
 p.~28]{EngSeiller2022}. The thesis's premises restrict shared rays:
-$\Cap_C(\Phi_1, \ldots, \Phi_n)$ is the set of rays ``reachable from % sources' notation
-some $\Phi_i[k][l]$ for all $1 \le i \le n$ in $\mathrm{IM}_C(\Phi)$ with a % sources' notation
+$\Cap_C(\Phi_1, \ldots, \Phi_n)$ is the set of rays ``reachable from % notation of Eng and Seiller
+some $\Phi_i[k][l]$ for all $1 \le i \le n$ in $\mathrm{IM}_C(\Phi)$ with a % notation of Eng and Seiller
 non-empty path'' \cite[\S64.7, p.~301]{Eng2023}, where $\mathrm{IM}_C$ is
-the interaction map of \S64.4 and $\Phi$ is left unbound. We read the % sources' notation
-paths of both definitions as walks with at least one edge, $\Phi$ as the % sources' notation
-union of the $\Phi_i$, and the set for each pair inside the union of all % sources' notation
+the interaction map of \S64.4 and $\Phi$ is left unbound. We read the % notation of Eng and Seiller
+paths of both definitions as walks with at least one edge, $\Phi$ as the % notation of Eng and Seiller
+union of the $\Phi_i$, and the set for each pair inside the union of all % notation of Eng and Seiller
 the constellations. Lean states the premises in this reading, and each
 refutation proves its premise for its witness; the reading is ours, which
 is what the daggers of Table~\ref{tab:audit} mark.
@@ -580,18 +594,18 @@ is what the daggers of Table~\ref{tab:audit} mark.
 \emph{ES2022's Definition~3.15.} Constellations without variables share
 none, so every ground witness meets the premises
 \[
-  \Phi \Cap_{A \cup B} \Phi' = \emptyset % sources' notation
+  \Phi \Cap_{A \cup B} \Phi' = \emptyset % notation of Eng and Seiller
   \qquad\text{and}\qquad
-  \Phi_1 \Cap_A \Phi_2 \Cap_A \Phi_3 = \emptyset; % sources' notation
+  \Phi_1 \Cap_A \Phi_2 \Cap_A \Phi_3 = \emptyset; % notation of Eng and Seiller
 \]
 and nothing is shared with the empty constellation. ES2022 glosses the
 two-party premise more strongly: for disjoint behaviours, ``there is no
-path from one constellation to the other in % sources' notation
-$\mathfrak{D}[\Phi_A \uplus \Phi_B]$'' \cite[p.~49]{EngSeiller2022}. The % sources' notation
+path from one constellation to the other in % notation of Eng and Seiller
+$\mathfrak{D}[\Phi_A \uplus \Phi_B]$'' \cite[p.~49]{EngSeiller2022}. The % notation of Eng and Seiller
 two-party ground witnesses of Lemmas~3.17 and~5.2 link across the two
 parties, so they meet the premise as Definition~3.15 prints it but not that
 gloss. Under the gloss, Lemma~5.2 still fails for $\perp^{\mathrm{roots}}$,
-at $\Phi' = \emptyset$, which shares nothing, with the following witness. % sources' notation
+at $\Phi' = \emptyset$, which shares nothing, with the following witness. % notation of Eng and Seiller
 The plain programme $P = [\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ has one
 class on all symbols, $[\sy c^+(x), \sy d(x)] \lk{\sy c} [\sy c^-(\sy a)]$,
 solved by $x \mapsto \sy a$, with the plain residual $[\sy d(\sy a)]$; each
@@ -600,19 +614,19 @@ which $[\sy d(\sy a)]$ is not a variant, so $\zs \perp^{\mathrm{roots}} P$
 fails, while $\zs \perp^{\mathrm{roots}} r(P_{\Sym})$ holds, since
 $r(P_{\Sym}) = [\sy d(\sy a)]$ is its own roots. The first stage keeps the
 plain residual and changes the roots, as in
-\compI, Example~``$\perp^{\mathrm{roots}}$ under staging''. The roots of $P$ have one expression, so the
+Example~\ref{ex:roots-staging}. The roots of $P$ have one expression, so the
 two readings of the roots agree, and the verdicts hold on sets and on
 counts; this witness is checked by hand, not in Lean. Lemma~3.17 still
-fails through the witnesses of staging by symbols, at $\Phi' = \emptyset$; % sources' notation
+fails through the witnesses of staging by symbols, at $\Phi' = \emptyset$; % notation of Eng and Seiller
 Lemma~5.12, which has no premise, fails as before; and the witnesses of
 Corollary~5.22 meet the gloss too. In the instantiation triple
 \[
-  (\Phi_f, \Phi_a, \Phi_b) = % sources' notation
+  (\Phi_f, \Phi_a, \Phi_b) = % notation of Eng and Seiller
   ([\sy c^-(x), \sy e^+(x)],\ [\sy c^+(\sy a)],\
   [\sy e^-(\sy b)] + [\sy d]),
 \]
-$\Phi_a$ and $\Phi_b$ have no variable, and Lean proves the premise % sources' notation
-$\Phi_a \Cap_A \Phi_b = \emptyset$ (\leanref{F12}). % sources' notation
+$\Phi_a$ and $\Phi_b$ have no variable, and Lean proves the premise % notation of Eng and Seiller
+$\Phi_a \Cap_A \Phi_b = \emptyset$ (\leanref{F12}). % notation of Eng and Seiller
 
 \emph{The thesis's \S64.7.} In the triples $\mathcal{A}$, $\mathcal{A}'$ and
 $\mathcal{B}$, and in the drop-out triples of Theorem~5.21, the third
@@ -620,14 +634,14 @@ constellation is empty or links nothing outside itself. Then the three
 share nothing.
 
 \begin{lemma}[A separated party]\label{lem:separated}
-For constellations $\Phi_1$, $\Phi_2$, $\Phi_3$ and a set $A$ of % sources' notation
+For constellations $\Phi_1$, $\Phi_2$, $\Phi_3$ and a set $A$ of % notation of Eng and Seiller
 colours, let one of the three be \emph{separated} in
-$\Phi_1 \uplus \Phi_2 \uplus \Phi_3$: no ray of it is dual for $A$ to a ray % sources' notation
+$\Phi_1 \uplus \Phi_2 \uplus \Phi_3$: no ray of it is dual for $A$ to a ray % notation of Eng and Seiller
 of the other two. Then, in the reading above,
 \[
-  \Phi_1 \Cap_A \Phi_2 \Cap_A \Phi_3 = \emptyset % sources' notation
+  \Phi_1 \Cap_A \Phi_2 \Cap_A \Phi_3 = \emptyset % notation of Eng and Seiller
   \qquad\text{and}\qquad
-  {\Cap_A}(\Phi_1, \Phi_2, \Phi_3) = \emptyset. % sources' notation
+  {\Cap_A}(\Phi_1, \Phi_2, \Phi_3) = \emptyset. % notation of Eng and Seiller
 \]
 A constellation is separated in particular when no ray of it has a colour
 opposite to that of a ray of the union, and so when it is empty. (This is a
@@ -649,31 +663,31 @@ $\mathcal{A}'$, and $G$, $[\sy d]$ and $\zs$ of the drop-out triples are
 separated (\leanref{F10}, \leanref{F26}).
 
 \begin{lemma}[No link across]\label{lem:no-link-across}
-For constellations $\Phi_1$, $\Phi_2$ and a set $A$ of colours, if no ray % sources' notation
-of $\Phi_1$ is dual for $A$ to a ray of $\Phi_2$, then % sources' notation
+For constellations $\Phi_1$, $\Phi_2$ and a set $A$ of colours, if no ray % notation of Eng and Seiller
+of $\Phi_1$ is dual for $A$ to a ray of $\Phi_2$, then % notation of Eng and Seiller
 \[
-  \Phi_1 \Cap_A \Phi_2 = \emptyset % sources' notation
+  \Phi_1 \Cap_A \Phi_2 = \emptyset % notation of Eng and Seiller
   \qquad\text{and}\qquad
-  {\Cap_A}(\Phi_1, \Phi_2) = \emptyset, % sources' notation
+  {\Cap_A}(\Phi_1, \Phi_2) = \emptyset, % notation of Eng and Seiller
 \]
-the latter read over $\Phi_1 \uplus \Phi_2$. This holds in particular when % sources' notation
-no ray of $\Phi_1$ has a colour opposite to that of a ray of $\Phi_2$. % sources' notation
+the latter read over $\Phi_1 \uplus \Phi_2$. This holds in particular when % notation of Eng and Seiller
+no ray of $\Phi_1$ has a colour opposite to that of a ray of $\Phi_2$. % notation of Eng and Seiller
 \end{lemma}
 % status: Lean ES2022.NoLinkAcross, ES2022.NoLinkAcross.noSharedVariables,
 % ES2022.NoLinkAcross.noSharedRays, ES2022.noLinkAcross_of_isolated, at
 % main 8438f77d (reachability read with walks)
 
 Lean proves the lemma with reachability read with walks (\leanref{F27}). The
-two-party premise of \S69.46, $\Cap_C(\Phi_a, \Phi_b) = \emptyset$, read % sources' notation
-over $\Phi_a \uplus \Phi_b$ as its notation suggests, therefore holds for % sources' notation
+two-party premise of \S69.46, $\Cap_C(\Phi_a, \Phi_b) = \emptyset$, read % notation of Eng and Seiller
+over $\Phi_a \uplus \Phi_b$ as its notation suggests, therefore holds for % notation of Eng and Seiller
 the witnesses of Corollary~5.22, whether reachability is read with walks,
-paths or single links, since no ray of their $\Phi_a$ is dual for $C$ to a % sources' notation
-ray of their $\Phi_b$ (Lemma~\ref{lem:no-link-across}; paths and single % sources' notation
+paths or single links, since no ray of their $\Phi_a$ is dual for $C$ to a % notation of Eng and Seiller
+ray of their $\Phi_b$ (Lemma~\ref{lem:no-link-across}; paths and single % notation of Eng and Seiller
 links are walks). Lean proves it, read with walks, for the two consumption
 triples and for the instantiation triple (\leanref{F27}, \leanref{F12}).
-Read over $\Phi_f \uplus \Phi_a \uplus \Phi_b$ with walks, it would exclude % sources' notation
+Read over $\Phi_f \uplus \Phi_a \uplus \Phi_b$ with walks, it would exclude % notation of Eng and Seiller
 them; this is by hand. Two-party premises are delicate in general: read
-with walks, a single link between $\Phi$ and $\Phi'$ makes both of its % sources' notation
+with walks, a single link between $\Phi$ and $\Phi'$ makes both of its % notation of Eng and Seiller
 rays shared, so the premise forbids all interaction between the parties.
 
 \begin{remark}[An inert third party]\label{rem:inert}
@@ -687,7 +701,7 @@ associativity is exactly the two-party comparison of
   r\bigl(\bigl(r((P + Q)_{\Sym})\bigr)_{\Sym}\bigr).
 \]
 Since the plain residuals of an execution never link
-(\compI, Corollary~``Residuals never link''), $r((r(P'_{\Sym}))_{\Sym})$ and
+(\compI, Lemma~``Inert survivors''), $r((r(P'_{\Sym}))_{\Sym})$ and
 $r(P'_{\Sym})$ have the same counts for every plain programme $P'$, so this
 comparison is Lemma~3.17 with $A = B$, without a premise. When $R$ is
 inert, both sides gain the same clauses $r(R_{\Sym})$. The triple
@@ -708,8 +722,9 @@ refute associativity (\leanref{F10}); the reduction of an empty third party
 to Lemma~3.17, and the same clauses that an inert one adds to both sides,
 are by hand.
 
-\paragraph{What the sources diagnose.}
-Both sources identify competition and consumption between two parties.
+\paragraph{What Eng and Seiller diagnose.}
+ES2022 and the thesis both identify competition and consumption between
+two parties.
 ES2022 writes that ``The problem is that stars from two disjoint
 constellations can alter a same variable and a partial execution will erase
 some potential connexions which were present''
@@ -722,30 +737,30 @@ between constellations as in Seiller's works [98, Proposition 12][99,
 Theorem 24] where the same problem exists'' \cite[p.~50]{EngSeiller2022},
 where [98] and [99] are Seiller's \emph{Interaction graphs: multiplicatives}
 \cite{Seiller2012IGM} and \emph{Interaction graphs: additives}
-\cite{Seiller2016IGA}. In the sources searched by our survey of the
-literature (\compI, Section~``Stellar resolution and structural
-maximality''), we did not find drop-out or
+\cite{Seiller2016IGA}. In the texts searched by our survey of the
+literature (\compI, Section~``Related work and open problems''), we did
+not find drop-out or
 instantiation as separate routes, the failure of confluence at
-$\Phi' = \emptyset$, the effect on counts, or the observation that % sources' notation
+$\Phi' = \emptyset$, the effect on counts, or the observation that % notation of Eng and Seiller
 three-way premises are vacuous when one party is inert. The thesis does use
 the mechanism behind drop-out, interactions that can always be extended and
 so are never structurally maximal, to erase a constellation by design: its
 black holes \cite[\S62.5, pp.~294--295]{Eng2023}.
 
 \paragraph{Further statements.}
-The thesis states the invariance of orthogonality under execution: ``Let % sources' notation
-$\Phi$ and $\Phi'$ be constellations such that $\Cap_C(\Phi, \Phi') = % sources' notation
-\emptyset$ for a set of colours $C \subseteq F_+ \uplus F_-$. We have % sources' notation
-$\Phi \perp_C \Phi'$ if and only if $\Ex_C(\Phi) \perp_C \Phi'$ for % sources' notation
-$\perp_C \in \{\perp^1_C, \perp^{\mathrm{fin}}_C, \perp^R_C\}$'' % sources' notation
+The thesis states the invariance of orthogonality under execution: ``Let % notation of Eng and Seiller
+$\Phi$ and $\Phi'$ be constellations such that $\Cap_C(\Phi, \Phi') = % notation of Eng and Seiller
+\emptyset$ for a set of colours $C \subseteq F_+ \uplus F_-$. We have % notation of Eng and Seiller
+$\Phi \perp_C \Phi'$ if and only if $\Ex_C(\Phi) \perp_C \Phi'$ for % notation of Eng and Seiller
+$\perp_C \in \{\perp^1_C, \perp^{\mathrm{fin}}_C, \perp^R_C\}$'' % notation of Eng and Seiller
 \cite[\S69.8, p.~324]{Eng2023}. Its tests are those of its \S69.4, which
-\compI, Definition~``Tests'' restates with the roots renamed apart, and its
-proof reads each test as a property of $\Ex_C(\Phi \uplus \Phi')$ alone. % sources' notation
-Let $A$ be the set of the symbols of $C$, which we take closed under $\op$, % sources' notation
+Definition~\ref{def:tests} restates with the roots renamed apart, and its
+proof reads each test as a property of $\Ex_C(\Phi \uplus \Phi')$ alone. % notation of Eng and Seiller
+Let $A$ be the set of the symbols of $C$, which we take closed under $\op$, % notation of Eng and Seiller
 as in Section~\ref{app:es2022}.
 \begin{enumerate}
 \item For $\perp^{\mathrm{roots}}$ the statement fails in every reading of
-  the premise. At $\Phi' = \emptyset$, which shares nothing, the plain % sources' notation
+  the premise. At $\Phi' = \emptyset$, which shares nothing, the plain % notation of Eng and Seiller
   programme $P = [\sy c^+(x), \sy d(x)] + [\sy c^-(\sy a)]$ of the
   paragraph \emph{Premises read by hand} gives
   $\zs \perp^{\mathrm{roots}} r(P_{\Sym})$ but not
@@ -755,10 +770,10 @@ as in Section~\ref{app:es2022}.
   dual for $C$ to a ray of each constellation. This reading gives the sets
   that \S64.8 prints for the three examples of Figure~64.1, the third with
   its internal ray replaced by a variable, as in Figure~64.2
-  \cite[pp.~300--302]{Eng2023}; walks do not. In the first example, % sources' notation
-  $\Phi = [X, +c(X)] + [-c(l \cdot X)]$ and $\Phi' = [-c(r \cdot X)]$, and % sources' notation
-  \S64.8 prints $\Cap(\Phi, \Phi') = \{+c(X)\}$, while walks also reach % sources' notation
-  $-c(r \cdot X)$ from both. In the narrow reading the statement also fails % sources' notation
+  \cite[pp.~300--302]{Eng2023}; walks do not. In the first example, % notation of Eng and Seiller
+  $\Phi = [X, +c(X)] + [-c(l \cdot X)]$ and $\Phi' = [-c(r \cdot X)]$, and % notation of Eng and Seiller
+  \S64.8 prints $\Cap(\Phi, \Phi') = \{+c(X)\}$, while walks also reach % notation of Eng and Seiller
+  $-c(r \cdot X)$ from both. In the narrow reading the statement also fails % notation of Eng and Seiller
   for $\perp^1$ and $\perp^{\mathrm{fin}}$: the witnesses $K + [\sy d]$
   against $[\sy e^-]$, for $\perp^1$ and $\perp^{\mathrm{roots}}$, and
   $G + K$ against $[\sy b^-, \sy b'^-, \sy e^-]$, for
@@ -770,10 +785,10 @@ as in Section~\ref{app:es2022}.
   the literals $\sy c^\pm$ of $K$ have partners only in $K$, and $\sy d$ is
   a plain term.
 \item Under walks, as in Lean and in \emph{Premises read by hand}, the
-  premise forbids every link between $\Phi$ and $\Phi'$: if a ray $r$ of % sources' notation
-  $\Phi$ is dual for $C$ to a ray $r'$ of $\Phi'$, then $r$ is reached % sources' notation
+  premise forbids every link between $\Phi$ and $\Phi'$: if a ray $r$ of % notation of Eng and Seiller
+  $\Phi$ is dual for $C$ to a ray $r'$ of $\Phi'$, then $r$ is reached % notation of Eng and Seiller
   from $r'$, and from $r$ itself by the walk $r, r', r$. For the plain
-  programmes $P$ of $\Phi$ and $T$ of $\Phi'$, this gives % sources' notation
+  programmes $P$ of $\Phi$ and $T$ of $\Phi'$, this gives % notation of Eng and Seiller
   \[
     \#\bigl(r((P + T)_A)\bigr) = \#\bigl(r(P_A) + r(T_A)\bigr)
     = \#\bigl(r((r(P_A) + T)_A)\bigr).
@@ -782,7 +797,7 @@ as in Section~\ref{app:es2022}.
   literal whose symbol lies in $A$ has the same partners in $P + T$ as in
   its own part. A literal of $r(P_A)$ whose symbol lies in $A$ has no
   partner in $T$, by \compI, Fact~``Complementarity descends from instances'', and none in $r(P_A)$, by
-  \compI, Corollary~``Residuals never link''; so each clause of $r(P_A)$ is a class of
+  \compI, Lemma~``Inert survivors''; so each clause of $r(P_A)$ is a class of
   $(r(P_A) + T)_A$ by itself, and the other classes are those of $T$. So
   under walks the statement holds for $\perp^{\mathrm{fin}}$ and $\perp^1$,
   on sets and on counts, and fails for $\perp^{\mathrm{roots}}$ by~(1).
@@ -792,16 +807,16 @@ as in Section~\ref{app:es2022}.
   we leave $\perp^{\mathrm{fin}}$ and $\perp^1$ open.
 \end{enumerate}
 The thesis's \S69.31, invariance of typing under execution, follows from
-\S69.8 through $\mathbf{A} = \mathbf{A}^{\perp\perp}$ for a behaviour % sources' notation
-$\mathbf{A}$ \cite[\S\S69.31--69.32, p.~329]{Eng2023}, so under walks it % sources' notation
+\S69.8 through $\mathbf{A} = \mathbf{A}^{\perp\perp}$ for a behaviour % notation of Eng and Seiller
+$\mathbf{A}$ \cite[\S\S69.31--69.32, p.~329]{Eng2023}, so under walks it % notation of Eng and Seiller
 holds for $\perp^{\mathrm{fin}}$ and $\perp^1$. For $\perp^{\mathrm{roots}}$,
 and in the other readings, its premise ranges over all of
-$\mathbf{A}^\perp$, and we have not settled it. % sources' notation
+$\mathbf{A}^\perp$, and we have not settled it. % notation of Eng and Seiller
 
 ES2022 reads its units through a \emph{pole}: for an orthogonality
-$\perp$ given by execution, a set of constellations that contains % sources' notation
-$\Ex(\Phi \uplus \Phi')$ exactly when $\Phi \perp \Phi'$. It adds: ``if we % sources' notation
-consider $\perp^R$, then [the pole] is the set of all constellations % sources' notation
+$\perp$ given by execution, a set of constellations that contains % notation of Eng and Seiller
+$\Ex(\Phi \uplus \Phi')$ exactly when $\Phi \perp \Phi'$. It adds: ``if we % notation of Eng and Seiller
+consider $\perp^R$, then [the pole] is the set of all constellations % notation of Eng and Seiller
 normalising into a single uncoloured star''
 \cite[\S5.3, p.~51]{EngSeiller2022}. No pole represents
 $\perp^{\mathrm{roots}}$, since the test reads the roots as well as the
@@ -810,17 +825,17 @@ of the paragraph \emph{Premises read by hand} and its plain residual
 $r(P_{\Sym}) = [\sy d(\sy a)]$ have the same execution, the single plain
 clause $[\sy d(\sy a)]$, yet $\zs \perp^{\mathrm{roots}} r(P_{\Sym})$
 holds and $\zs \perp^{\mathrm{roots}} P$ fails. The proof of ES2022's
-Proposition~5.24, that $\{\emptyset\}$ is a behaviour for $\perp^R$, % sources' notation
-starts from $\{\emptyset\}^\perp$ being the pole % sources' notation
+Proposition~5.24, that $\{\emptyset\}$ is a behaviour for $\perp^R$, % notation of Eng and Seiller
+starts from $\{\emptyset\}^\perp$ being the pole % notation of Eng and Seiller
 \cite[p.~52]{EngSeiller2022}. That step fails at $P$, which normalises
 into a single plain clause but is not orthogonal to the empty programme.
 We have not settled Proposition~5.24 itself.
 
 One more statement is outside our scope, and we write it in ES2022's
 notation, since our calculus cannot express its selections: with signed
-selections that are not closed under $\op$ (Section~\ref{app:es2022}, % sources' notation
-\emph{Scope~2}), the constellation $[+a(X)] \uplus [-a(Y)]$ with % sources' notation
-$A = \{+a\}$ and $B = \{-a\}$ refutes both equations of Theorem~3.18, and % sources' notation
+selections that are not closed under $\op$ (Section~\ref{app:es2022}, % notation of Eng and Seiller
+\emph{Scope~2}), the constellation $[+a(X)] \uplus [-a(Y)]$ with % notation of Eng and Seiller
+$A = \{+a\}$ and $B = \{-a\}$ refutes both equations of Theorem~3.18, and % notation of Eng and Seiller
 the thesis's Theorem~64.10, since its one link is dual for $A \cup B$ but
 for neither $A$ nor $B$ (\leanref{F3}). ES2022's further statements on
 tests, and its statements on types and on completeness, are examined in the
@@ -836,14 +851,14 @@ injections $\delta_v$ for all vertices $v$ of a diagram''
 \cite[p.~139]{Maestracci2025}), and its execution is a multiset
 \cite[p.~130]{Maestracci2025}. Its saturation is our completeness
 (\compI, Definition~``The two completions''), not ES2022's: a diagram is saturated for
-a set $C$ of colours when none of its free rays has a colour in $C$, % sources' notation
+a set $C$ of colours when none of its free rays has a colour in $C$, % notation of Eng and Seiller
 whether or not that ray has a partner \cite[p.~126 and Def.~431,
 p.~128]{Maestracci2025}. So $[\sy c^+(\sy a)] + [\sy c^-(\sy b)]$, whose
 two literals are not complementary, executes to no clause there, as under
 completeness, and to both clauses under structural maximality; with all
 symbols selected, the interactions kept there are those whose plain
 residuals have no literal, as in Girard's normal forms
-(\compI, Section~``Girard's explicit forms''). For this execution the thesis states
+(Section~\ref{sec:explicit-forms}). For this execution the thesis states
 staging by symbols and staging by parts \cite[Def.~469, p.~141, and
 pp.~142--143]{Maestracci2025}; as its executions are multisets, the two laws
 say, in our notation,
@@ -857,7 +872,7 @@ say, in our notation,
 the second when no edge of colour in $A$ of the dependency graph joins $P$
 and $Q$. Its proofs establish both laws for sets of plain residuals, with no
 premise such as our \cond{keeps partners in plain residuals}
-(\compI, Proposition~``Staging by symbols''). In Lean, the first law holds on sets of
+(Proposition~``Staging by symbols'' of the maximality supplement~\cite{MaximalitySupplement}). In Lean, the first law holds on sets of
 plain residuals for any two sets of symbols, disjoint or not, and the
 second when no literal of $Q$ has a symbol in $A$ (\cond{private}), a
 premise stronger than his (\compI, Theorem~``Plain staging under completeness'',
@@ -891,24 +906,25 @@ executed first are private (\cond{private}), as they are in staging by
 symbols (\leanref{F37}). But its fibre over a class consists of the classes
 of the reattachments, so it is one-to-one exactly at the staged classes
 where $\rigex$ holds, for instance everywhere under \cond{rigid}
-(\compI, Proposition~``Counts, hypothesis by hypothesis''); the fibres are proved in Lean for both
+(Proposition~``Counts, hypothesis by hypothesis'' of the maximality supplement~\cite{MaximalitySupplement}); the fibres are proved in Lean for both
 completions (\leanref{F39}). So the thesis proves the laws on sets under
 completeness; we also study ES2022's saturation, structural maximality, and
 ask when the laws hold, on sets and on counts. We found in its Chapter~4 no
 counterpart of the residual programme, of the staging theorem
-(\compI, Theorem~``The staging theorem''), or of the rigidity lemma of \compI,
-\compI, Proposition~``Rigidity from finiteness'',
-\compI, Corollary~``The finite case'' and the results on the limits
-of plain representations (\compI, Section~``Plain residuals and their
-limits''),
-nor the observations listed as not found in the paragraph \emph{What the
-sources diagnose}; its Chapter~5 concerns interaction graphs, like the work
-of Maestracci and Seiller in \compI, Section~``Interaction graphs and
-other compositional semantics''. Its
+(\compI, Theorem~``The staging theorem''), of the rigidity lemma
+(\compI, Lemma~``Rigidity''), of \compI, Proposition~``Rigidity from
+finiteness'', and of \compI, Corollary~``Plain staging under structural
+maximality'', \emph{The finite case}, or of the
+results on the limits of plain representations (Chapter~``Plain representations and their
+limits'' of the record~\cite{StructureRecord}),
+nor the observations listed as not found in the paragraph \emph{What Eng
+and Seiller diagnose}; its Chapter~5 concerns interaction graphs, like the work
+of Maestracci and Seiller in \compI, Section~``Related work and open
+problems''. Its
 Section~4.4.1 shows that an execution that builds correct diagrams from the
 ground up is not confluent, because it may not terminate, and cites
 Girard's invisible stars
-(\compI, Section~``Girard's explicit forms'') among the attempts to repair this, of
+(Section~\ref{sec:explicit-forms}) among the attempts to repair this, of
 which ``none are considered to be completely satisfactory''
 \cite[p.~176]{Maestracci2025}.
 % status: Lean: the laws on sets under completeness (C2), the counts of the
@@ -934,3 +950,594 @@ which ``none are considered to be completely satisfactory''
 % keeps [-c(r.X)], whose c-ray is unlinked. Under Def. 431, (a) gives
 % [l.X] staged against [l.X] + [r.X] at once, and (b) [X, a] against
 % [X, a] + [X, b], so both remain counterexamples.
+
+% ---------------------------------------------------------------------------
+\section{Tests}\label{sec:tests}\label{context:app-tests}
+
+Do Eng and Seiller's tests survive execution? A test executes a programme
+beside another and reads whether the execution has finitely many classes,
+exactly one, or exactly one whose plain residual is the roots
+(Definition~\ref{def:tests}). For programmes with trivial groups, the first
+two tests read the same on the staged side, with its groups forgotten, as
+on the direct side, with no hypothesis of rigidity or finiteness
+(Corollary~\ref{cor:tests}); under completeness they survive staging
+(Corollary~\ref{cor:closure-tests}), while the third does not
+(Example~\ref{ex:roots-staging}); and where every literal has a partner,
+the two completions give the same verdicts (Remark~\ref{rem:mll}). We use
+the forgetting of the groups and the weights of~\compI, Theorems~``Forgetting
+the groups'' and~``Weights'', and plain staging under completeness.
+
+Eng and Seiller observe a programme by executing it against another, a test,
+and reading whether the execution has finitely many classes, or exactly
+one \cite[Def.~5.1, p.~44]{EngSeiller2022}.
+
+\begin{definition}[Tests]\label{def:tests}
+Fix a completion $\gamma$, a set of symbols $A$, a plain programme $P$ and a
+plain programme $T$, the \emph{test}. The tests \emph{on counts} are
+\begin{leftdisplay}
+&T \perp^{\mathrm{fin}} P &&\text{when } (T + P)^\gamma_A
+  \text{ has finitely many classes},\\
+&T \perp^{1} P &&\text{when } (T + P)^\gamma_A \text{ has exactly one
+  class},\\
+&T \perp^{\mathrm{roots}} P &&\text{when } (T + P)^\gamma_A \text{ has
+  exactly one class, whose plain residual}\\
+  &&& \text{is a variant of } \operatorname{roots}(T + P),
+\end{leftdisplay}
+where the \emph{roots} $\operatorname{roots}(T + P)$ are the configuration
+of all the plain terms of the clauses of $T + P$, with the variables of
+different clauses renamed apart. \emph{On sets}, the first two count the
+plain residuals up to variants instead of the classes, and the third asks
+that the roots be the only plain residual, up to variants.
+\end{definition}
+
+The three tests are symmetric, since $T + P \cong P + T$, and unchanged
+when a clause is replaced by a variant, since the programmes are then
+equivalent over $\Rc$ (\compI, Lemma~``Maps and equivalences'') and the roots, renamed apart,
+change into a variant. Counted in total, over all residuals, the classes
+need no groups.
+
+\paragraph{The setting.}
+Corollary~\ref{cor:tests} lives in the setting of~\compI,
+Theorem~``Forgetting the groups''. There $X$ and $W$ are programmes, $W$
+free of $A$, $B$ is a set of symbols, and $Y$ is a skeletal presentation of
+$X_A$, with representatives $\delta_\kappa$ of the classes $\kappa$ of
+$\Int_A(X)$; the results hold for either completion $\gamma$, reading
+$X^\gamma$ for $X$. An instance of an interaction over $Y + W$ that carries
+an index of $Y$ is a \emph{residual instance}. The programme $Y^\flat$ is
+$Y$ with its groups forgotten (\compI, Definition~``Forgetting''), so that
+$Y + W$ and $Y^\flat + W$ have the same interactions, accepted under the
+same conditions, and an isomorphism over $Y^\flat + W$ is one over
+$Y + W$; and $Y'$ is $Y$ with trivial groups and the weight of each index
+divided by the order of its group, as in~\compI, Theorem~``Weights''.
+\emph{Expansion}
+\begin{leftdisplay}
+  \mathcal{E} \colon \Int_B(Y + W) \to \Int_{A \cup B}(X + W)
+\end{leftdisplay}
+replaces each residual instance $v$ by a copy of $\delta_{\kappa(v)}$ and
+attaches the links at $v$ to the unlinked occurrences of the copy; it is an
+equivalence over $\Rc$ that keeps weights and degrees and carries each
+residual to a variant, by \compI, Theorem~``The staging theorem'', as $W$
+is free of $A$. Both facts are in the paragraph ``One execution, with the
+groups of its classes'' after that theorem. The \emph{comparison}
+\begin{leftdisplay}
+  q \colon \pz \Int_B(Y^\flat + W) \to \pz \Int_{A \cup B}(X + W)
+\end{leftdisplay}
+sends the class of $\Gamma$ to the class of $\mathcal{E}(\Gamma)$; it is
+well defined, since an isomorphism over $Y^\flat + W$ is one over $Y + W$.
+
+\begin{corollary}[Tests under execution]\label{cor:tests}
+In this setting, let the groups of $X$ and $W$ be trivial.
+\begin{enumerate}
+\item \emph{Counts.} $(Y^\flat + W)_B$ and $(X + W)_{A \cup B}$ have the
+  same number of classes, finite or infinite.
+\item \emph{Weights.} If every weight of $X$ and $W$ is $1$, the total
+  weight of $(Y' + W)_B$, the sum of all the coefficients of its series, is
+  that number when it is finite, and $\infty$ when it is infinite.
+\end{enumerate}
+So $(X + W)_{A \cup B}$ has finitely many classes, or exactly one, exactly
+when $(Y^\flat + W)_B$ has, and, when every weight is $1$, exactly when
+this total weight is finite, or equal to $1$. Neither rigidity nor
+finiteness of $\Int_A(X)$ is assumed.
+\end{corollary}
+% status: by hand, proof in the paper
+
+The proof uses two facts about a
+programme with trivial groups. If its execution has finitely many classes,
+every accepted interaction is a tree, since the covers of an interaction
+with a cycle would give infinitely many (\compI, Fact~``Covers''), and so,
+by \compI, Lemma~``Rigidity'', has no automorphism but the identity. And an
+interaction with $n$ instances has at most $n$ automorphisms, by the first
+step of the proof of that lemma. With $W$ as the test, the corollary reads
+as follows, under either completion. For plain programmes $P$ and $T$,
+with no literal of $T$ on $A$, take $X := P^\gamma$ and $W := T$, so that
+$X + W = (T + P)^\gamma$, and $Y$ a skeletal presentation of
+$P^\gamma_A$. Then $T \perp^{\mathrm{fin}} P$ on $A \cup B$ exactly when
+$(Y^\flat + T)_B$ has finitely many classes, and $T \perp^1 P$ exactly when
+it has one, and both ask whether one number of the groupoid weights is
+finite, or equal to $1$. On sets the two tests do not change either
+(\compI, Theorem~``Forgetting the groups'').
+
+\begin{proof}[Proof of Corollary~\ref{cor:tests}]
+Two facts hold for every programme $Z$ with trivial groups. First, if
+$\Int_B(Z)$ has finitely many classes, every accepted interaction is a tree,
+and a tree has no automorphism but the identity (the proof of
+\compI, Theorem~``Forgetting the groups'', \emph{Rigidity}). Second, an automorphism of an interaction
+over $Z$ that fixes an instance is the identity, by Step~1 of the proof of
+\compI, Lemma~``Rigidity'', which does not use trees; so the automorphisms
+act freely on the instances, and an interaction with $n$ instances has at
+most $n$ automorphisms.
+
+(1) By \compI, Theorem~``Forgetting the groups'', $q$ is onto, with finite fibres; so
+the two sides have the same infinite cardinal when either is infinite, by
+cardinal arithmetic. Let the direct side be finite, and $\Gamma$ over
+$Y^\flat + W$ accepted on $B$. Then $\mathcal{E}(\Gamma)$ is a tree, by the
+first fact, and each $\delta_{\kappa(v)}$ is a tree: each residual instance $v$ of $\Gamma$ is replaced, in
+$\mathcal{E}(\Gamma)$, by a copy of $\delta_{\kappa(v)}$, a connected part
+of that tree. So each $\delta_{\kappa(v)}$ has no automorphism but the
+identity, every reattachment of $\Gamma$ is $\Gamma$, and $q$ is
+injective at the class of $\Gamma$ (\compI, Theorem~``Forgetting the groups'', \emph{Counts}). So
+$q$ is a bijection.
+
+(2) By \compI, Theorem~``Weights'', \emph{Contextual staging in weight}, the total weight is
+$\sum 1/|\Aut(\Delta)|$ over the classes of $\Int_{A \cup B}(X + W)$. If
+there are finitely many, every term is $1$, by the first fact, and the sum
+is their number. If there are infinitely many and every class is a tree,
+the sum has infinitely many terms $1$. Otherwise some accepted $\Delta$,
+with $n$ instances, has a link on a cycle; its covers of each degree
+$d \ge 1$ are accepted and pairwise non-isomorphic (\compI, Fact~``Covers'',
+read on labelled interactions), with $dn$ instances, hence with at most
+$dn$ automorphisms, by the second fact, and the sum is at least
+$\sum_{d \ge 1} 1/(dn) = \infty$.
+\end{proof}
+
+\paragraph{Tests under completeness.}
+In ES2022 a programme is tested by executing it beside another
+\cite[Def.~5.1, p.~44]{EngSeiller2022}, and the invariance of orthogonality
+compares a test of the two sides of a staging \cite[Lemma~5.2,
+p.~45]{EngSeiller2022}. The three tests, $\perp^{\mathrm{fin}}$, $\perp^1$
+and $\perp^{\mathrm{roots}}$, ask for finitely many classes, exactly one, or
+exactly one whose plain residual is the roots, the configuration of all
+plain terms of the two programmes (Definition~\ref{def:tests}). Under
+completeness the first two survive staging.
+
+\begin{corollary}[Tests under completeness]\label{cor:closure-tests}
+Let $A \subseteq B$, and let no literal of the test $T$ have its symbol in
+$A$. With both tests on $B$, under completeness,
+\begin{leftdisplay}
+&T \perp^{\mathrm{fin}} r(P^{\cp}_A) \iff T \perp^{\mathrm{fin}} P,
+  \qquad
+  T \perp^{1} r(P^{\cp}_A) \iff T \perp^{1} P,
+\end{leftdisplay}
+on counts and on sets.
+\end{corollary}
+% status: Lean Orthogonal.finiteClasses_staged_iff_closed,
+% Orthogonal.oneClass_staged_iff_closed,
+% Orthogonal.finiteResolvents_staged_iff_closed,
+% Orthogonal.oneResolvent_staged_iff_closed, at main 8438f77d
+
+\begin{proof}
+The tests on the left observe the staged execution with $T$ as the rest,
+and those on the right the direct execution. On counts this is
+\compI, Theorem~``Plain staging under completeness'', \emph{Counting under
+completeness}, by which, under \cond{private}, the staged execution has
+finitely many classes, or exactly one, exactly when the direct one has; on
+sets it follows from its part \emph{By parts}.
+\end{proof}
+
+The third test does not survive staging, even with \cond{private}: a first
+stage can copy a plain term into several of its classes, and the roots,
+which collect the plain terms of the two programmes, then differ on the two
+sides (Example~\ref{ex:roots-staging}). Where every literal on $A$ has a
+partner, as in ES2022's proof structures of multiplicative linear logic and
+their tests, the two completions accept the same interactions, and the
+tests give the same verdicts under both (Remark~\ref{rem:mll}).
+
+\paragraph{The roots.}
+The test $\perp^{\mathrm{roots}}$ asks for exactly one class, whose plain
+residual is the roots (Definition~\ref{def:tests}).
+
+\begin{example}[$\perp^{\mathrm{roots}}$ under staging]%
+\label{ex:roots-staging}
+Under completeness, with the first stage on $\{\sy a\}$, which is private
+to $P$, the tests on all symbols, and a constant $\sy p$,
+\begin{leftdisplay}
+&\rowlabel{parts} && P = [\sy p, \sy a^+, \sy b^+] + [\sy a^-] +
+  [\sy a^-, \sy d^+], \qquad T = [\sy b^-],\\
+&\rowlabel{first stage} && r(P^{\cp}_{\sy a}) = [\sy p, \sy b^+] +
+  [\sy p, \sy b^+, \sy d^+],\\
+&\rowlabel{staged} && r\bigl((T + r(P^{\cp}_{\sy a}))^{\cp}_{\Sym}\bigr)
+  = [\sy p], \qquad \operatorname{roots}\bigl(T + r(P^{\cp}_{\sy a})\bigr)
+  = [\sy p, \sy p],\\
+&\rowlabel{direct} && r\bigl((T + P)^{\cp}_{\Sym}\bigr) = [\sy p],
+  \qquad \operatorname{roots}(T + P) = [\sy p].
+\end{leftdisplay}
+So $T \perp^{\mathrm{roots}} P$, and not $T \perp^{\mathrm{roots}}
+r(P^{\cp}_{\sy a})$, on sets and on counts. At once, the one class links
+$[\sy p, \sy a^+, \sy b^+]$ to $[\sy a^-]$ and to $[\sy b^-]$; no class
+contains $[\sy a^-, \sy d^+]$, whose literal $\sy d^+$ is required and has
+no partner. In the first stage, $[\sy p, \sy a^+, \sy b^+]$ is linked to
+$[\sy a^-]$ or to $[\sy a^-, \sy d^+]$, which gives two classes, and both
+carry the term $\sy p$. Against $T$, the staged programme has one class,
+$[\sy b^-]$ linked to $[\sy p, \sy b^+]$, but the roots of $T +
+r(P^{\cp}_{\sy a})$ hold the term $\sy p$ twice. Under structural
+maximality $\sy d^+$ has no partner and is not required, the classes with
+$[\sy a^-, \sy d^+]$ are kept, and $\perp^{\mathrm{roots}}$ fails on both
+sides.
+\end{example}
+% status: Lean Examples.RootsStaging.direct_roots,
+% Examples.RootsStaging.staged_oneClass,
+% Examples.RootsStaging.staged_not_roots,
+% Examples.RootsStaging.staged_not_rootsSets,
+% Examples.RootsStaging.Maximal.direct_not_roots,
+% Examples.RootsStaging.Maximal.staged_not_roots,
+% Examples.RootsStaging.direct_printedRoots,
+% Examples.RootsStaging.staged_not_printedRoots, at main 8438f77d
+
+\begin{remark}[Where every literal has a partner]\label{rem:mll}
+Every interaction accepted on $A$ under completeness is accepted on $A$
+under structural maximality. If every literal on $A$ of a plain programme
+$P$ has a partner in $P$, the two completions on $A$ require the same
+literals, so $\Int^{\cp}_A(P)$ and $\Int_A(P)$ have the same objects and
+isomorphisms, and $\#(r(P^{\cp}_A)) = \#(r(P_A))$. If moreover every
+literal on $A$ of a test $T$ has a partner in $T$, the same holds for $T +
+P$, and $\perp^{\mathrm{fin}}$ and $\perp^1$ give the same verdicts under
+both completions. ES2022's proof structures of multiplicative linear logic
+and their tests are of this kind; Lean proves this, but does not rebuild
+ES2022's Theorem~4.31.
+\end{remark}
+% status: Lean EveryLiteralHasPartner.complete_iff,
+% EveryLiteralHasPartner.accepted_iff,
+% EveryLiteralHasPartner.finiteClasses_iff,
+% EveryLiteralHasPartner.oneClass_iff,
+% ES2022.MLL.ProofStructure.everyLiteralHasPartner,
+% ES2022.MLL.ProofStructure.accepted_iff,
+% ES2022.MLL.ProofStructure.oneClass_iff,
+% ES2022.MLL.ProofStructure.finiteClasses_iff,
+% Interaction.accepted_maximal_of_closed, at main 8438f77d
+
+\begin{proof}
+An unlinked occurrence is required under completeness on $A$ when it holds
+a literal on $A$, and under structural maximality when it holds a literal
+on $A$ of the requirement, here one complementary to an expression of $P$.
+So every
+occurrence required under structural maximality is required under
+completeness, which gives the first statement. Under the hypothesis, every
+literal on $A$ of $P$ is complementary to an expression of $P$, and the two
+requirements agree; isomorphisms do not depend on the completion. A
+literal on $A$ of $T + P$ has a partner in $T$ or in $P$, so the second
+part follows.
+\end{proof}
+
+% ---------------------------------------------------------------------------
+\section{The compositional statements of Eng and Seiller}%
+\label{sec:related-stellar}
+
+Which compositional statements of Eng and Seiller fail as printed? Under their
+execution, structural maximality, each of the following fails on a plain
+programme that meets its premise as Section~\ref{app:failing} reads it,
+and Lean proves a failure of each: ES2022's partial pre-execution
+lemma \cite[Lemma~3.17, p.~28]{EngSeiller2022}, its confluence theorem
+\cite[Thm.~3.18, p.~29]{EngSeiller2022}, its invariance of orthogonality
+under execution \cite[Lemmas~5.2 and~5.12, pp.~45 and~48]{EngSeiller2022},
+its associativity theorem, trefoil property and adjunction
+\cite[Thms.~5.20--5.21, Cor.~5.22, pp.~50--51]{EngSeiller2022}, and the
+corresponding statements of Eng's thesis \cite{Eng2023}, its Lemma~64.9,
+Theorem~64.10 and \S\S69.43, 69.44 and~69.46; the mechanisms are consumption,
+competition, drop-out, instantiation and witness symmetry. One witness is
+the triple $\mathcal{A}$ of Example~\ref{ex:tripleA} below, with
+$P = [\sy c^-]$, $Q = [\sy c^+] + [\sy c^-]$ and $R = G$, which is ground
+and meets the premise of ES2022's associativity theorem: its right
+bracketing gives $[\sy c^-] + \emptyconf + G$ and its left one
+$\emptyconf + \emptyconf + G$, since the first stage on the right consumes
+the partner that the rest needs. The premises restrict the variables
+(ES2022) or the rays (the thesis) that the parties share, while every
+witness of consumption, competition and drop-out is ground; and no premise
+on what all three parties share can rescue associativity, since such a
+premise holds as soon as one party is empty or links nothing outside
+itself, as the third party $G$ of $\mathcal{A}$ does. ES2022 says what
+rests on two of these statements: ``The associativity of execution
+(Theorem 5.20) is essential for the associativity of the composition and
+the property of adjunction (Corollary 5.22) ensures a monoidal closure''
+\cite[p.~58]{EngSeiller2022}. ES2020 states associativity under a premise
+on locations \cite[Thm.~68]{EngSeiller2020}; we have not checked whether
+our witnesses meet that premise. Section~\ref{app:failing} gives the
+statements, their premises as we read them, and the witnesses with their
+proofs, within the scope that our calculus expresses
+(Section~\ref{app:es2022}): rays with signs only at their heads,
+selections of colours closed under the exchange of signs, diagrams with
+disjoint links, and sets of plain residuals or counts
+\cite[Def.~2.27 and p.~17]{EngSeiller2022}. The logical reading of
+execution, types defined by tests, is the subject of~\compIII.
+
+\begin{example}[The triple $\mathcal{A}$]\label{ex:tripleA}
+Under structural maximality on all symbols, let
+\begin{leftdisplay}
+&P = [\sy c^-], \qquad Q = [\sy c^+] + [\sy c^-], \qquad
+  R = G := [\sy b^+, \sy b'^+],
+\end{leftdisplay}
+where no literal of $G$ has a partner in any programme below. Executing
+$Q + R$ first and then $P$ beside the result, or $P + Q$ first and then
+$R$, or everything at once, gives
+\begin{leftdisplay}
+&\rowlabel{right} && r\bigl((P + r((Q + R)_{\Sym}))_{\Sym}\bigr)
+  = [\sy c^-] + \emptyconf + G,\\
+&\rowlabel{left} && r\bigl((r((P + Q)_{\Sym}) + R)_{\Sym}\bigr)
+  = \emptyconf + \emptyconf + G,\\
+&\rowlabel{at once} && r\bigl((P + Q + R)_{\Sym}\bigr)
+  = \emptyconf + \emptyconf + G.
+\end{leftdisplay}
+At once, $\sy c^+$ is linked to either $\sy c^-$, and $G$ is a class alone.
+On the right, the first stage links $\sy c^+$ to the $\sy c^-$ of $Q$. The
+$\sy c^-$ of $P$ then has no partner, so it is no longer required, and its
+list becomes a class of its own.
+\end{example}
+% status: partly Lean: Examples.TripleA.bracketings_differ,
+% Examples.TripleA.left_faithful (on counts),
+% Examples.TripleA.right_unfaithful (on sets), at main 8438f77d; by hand:
+% the executions listed in the rows, proof in the paper
+
+The two bracketings are the two sides of ES2022's associativity theorem,
+whose execution is structural maximality (\compI, Fact~``Structural
+maximality is maximality''), and $\mathcal{A}$ is ground and meets its
+premise \cite[Thm.~5.20, p.~50]{EngSeiller2022};
+Section~\ref{app:failing} reads that theorem in full. Yet the bracketings
+differ, on sets of plain residuals and so on counts. The first stage on the
+right used up the partner that the rest needed. Which mechanisms make a
+staged execution differ from the execution at once, under which
+completion, and what must be remembered to exclude each? Paper~I answers
+these questions (\compI, Sections~``The problem'' and~``Plain staging under
+the two completions'').
+
+% ---------------------------------------------------------------------------
+\section{Girard's explicit forms}\label{sec:explicit-forms}
+
+Is there a precedent, in Girard's transcendental syntax, for keeping
+between stages what plain execution discards? His explicit forms add stars
+to coloured stars so that, by his account, the normal forms enjoy the
+Church--Rosser property. Transplanted to our calculus, explicit forms
+compose the complete part of execution on sets, by symbols and, under
+\cond{separated}, by parts (Proposition~\ref{prop:explicit-forms}); they
+do not reconstruct ES2022's execution, on counts staging by parts can still
+differ, by witness symmetry, and a drop-out survives under Girard's
+restrictions. We use plain staging under completeness
+(\compI, Theorem~``Plain staging under completeness''), plain expansion
+and collapse (\compI, Lemmas~``Plain expansion'' and ``Plain collapse''),
+and the stubs of the record~\cite{StructureRecord}.
+
+A precedent for keeping, between stages, what plain execution discards is
+inside transcendental syntax itself. Girard observes that normalising a
+constellation colour by colour can terminate where normalising it at once
+does not, because of stars of arity greater than two, and proposes a
+repair: ``If the additional stars [\ldots] are systematically added to
+coloured stars, the normal forms thus obtained, the explicit forms, enjoy a
+full Church-Rosser property'' \cite[p.~9]{Girard2017TS1}; ``From this, it
+will be possible to show the compositionality of cut''
+\cite[p.~13]{Girard2017TS1}. The second paper calls the repair
+``technically correct'' and still lists Church--Rosser among its open
+questions \cite[pp.~8 and~13]{Girard2016TS2}. We did not find a proof of
+the compositionality of cut in the four papers on transcendental syntax,
+and the Eng--Seiller papers and the thesis do not mention explicit forms.
+In June 2024 Girard replaced the repair by \emph{invisible stars}, the
+residual stars that still carry the colours being eliminated, with the rays
+of those colours removed: ``exactement ce qu'il manquait pour obtenir
+Church-Rosser''; the proof that a normal form is a constellation can be
+adapted, ``mais je n'ai pas v\'erifi\'e les d\'etails''
+\cite[p.~7]{Girard2024Wo}.
+% The extra stars are printed with coloured variables; we elide them
+% ("[...]") rather than restore colours. The quotation of TS I p. 9 goes on:
+% "Usual normal forms are just what remains of explicit forms when we remove
+% all stars making use of the extra symbols gr, mg, ...". The replacement is
+% announced as "Ce qui suit remplace le bricolage peu satisfaisant de [1]",
+% where [1] is TS I; only the stars maximal for inclusion are retained (Wo
+% p. 7).
+
+The comparison depends on the observable. Girard's normal form is ``the
+(finite) set of its uncoloured residual stars'' \cite[p.~8]{Girard2017TS1},
+while ES2022's execution keeps saturated diagrams, which may expose
+coloured rays with no partner. Transplanted to our calculus, catch-all
+clauses for every symbol make every literal required, so that explicit
+forms keep exactly the classes with no unlinked literal: the \emph{complete
+part} of execution, which is completeness on all symbols. Staging by
+symbols and staging by parts agree on the complete part, on sets, the
+latter under \cond{separated} alone when the first stage is executed under
+structural maximality and the catch-alls are added to its output; and the
+stubs of
+Theorem~``Stubs encode ground requirements'' of the record~\cite{StructureRecord} are catch-all clauses restricted to a module's own
+literals (Proposition~\ref{prop:explicit-forms}). So explicit forms reconstruct
+compositionally the normal form of TS~I, not ES2022's execution, and on
+counts staging by parts can still differ, by witness symmetry.
+
+Invisible stars and residual programmes repair different defects. By
+Girard's account, invisible stars supply partners, and his three ways of
+eliminating two pairs of colours then agree on normal forms but not on
+strong normalisation \cite[pp.~6--7]{Girard2024Wo}; residual programmes
+keep labels, the requirement and groups, and our execution needs no
+finiteness.
+His normal forms are sets, and his strong normalisation excludes our
+solvable cycles, while trees are rigid (\compI, Lemma~``Rigidity''); so
+witness symmetry cannot arise for him. Lost eligibility can: the
+paragraph \emph{A drop-out under Girard's restrictions} below gives a
+drop-out under his restrictions
+\cite[pp.~5--6]{Girard2024Wo}, although there staging changes only a plain
+residual with a literal, which his normal forms discard. We compare
+definitions and prove none of his claims.
+
+\paragraph{Explicit forms.}
+We now prove these claims about
+Girard's explicit forms transplanted to our calculus. From here on
+every programme is plain, and we write the completion of every execution.
+Fix a fresh constant $\sy k$, which occurs in none of the programmes below
+and is used only as a term. The \emph{catch-alls} on a set of symbols $A$
+are the plain programme
+\begin{leftdisplay}
+\mathrm{CA}_A := \bigl( [f^s(x), \sy k] \bigr)_{f \in A \setminus
+  \{\sy k\},\ s \in \{+, -\}}.
+\end{leftdisplay}
+Since $f^s(x)$ is complementary to every literal $f^{\bar s}(t)$, every
+literal whose symbol lies in $A$ and is not $\sy k$ has a partner in
+$\mathrm{CA}_A$. The \emph{projection} $\mathrm{pr}$ keeps, of the plain
+residuals $r(Z_A)$ of an execution, the clauses that do not contain
+$\sy k$, one for each class whose plain residual does not contain $\sy k$.
+The \emph{explicit form} on $A$ of a plain programme $X$ in which $\sy k$
+does not occur is the plain programme
+\begin{leftdisplay}
+\mathrm{ef}_A(X) := \mathrm{pr}\, r\bigl((X + \mathrm{CA}_A)^{\sm}_A\bigr),
+\end{leftdisplay}
+indexed by the classes that it keeps.
+
+Let $X$ be a plain programme in which $\sy k$ does not occur, and $Z$ a
+plain programme of clauses $[e, \sy k]$, each with a literal $e$ in which
+$\sy k$ does not occur, such as $\mathrm{CA}_A$. An admissible solvable
+interaction over $X + Z$ has an instance of a clause of $Z$ exactly when
+its plain residual contains $\sy k$. If it has one, the term $\sy k$ of
+that instance is unlinked, since admissible links join literals, and its
+value is $\sy k$. If it has none, its equations do not
+contain $\sy k$, and neither do the values of their principal unifier
+$\theta$: otherwise, replacing $\sy k$ by a fresh variable in the values of
+$\theta$ would give another unifier, since the equations do not contain
+$\sy k$, and it would not factor through $\theta$, since a substitution
+leaves $\sy k$ in place. Its plain residual then does not contain $\sy k$,
+since the expressions of $X$ do not. In particular, $\sy k$ occurs in no
+execution of a plain programme in which it does not occur.
+
+\begin{proposition}[Explicit forms]\label{prop:explicit-forms}
+Let $P$, $Q$ and $X$ be plain programmes in which $\sy k$ does not occur,
+and $A$ and $B$ sets of symbols.
+\begin{enumerate}
+\item \emph{Complete part.} The explicit form of $X$ on $A$ is indexed by
+  the classes of $X^{\cp}_A$, with their plain residuals:
+  $\#(\mathrm{ef}_A(X)) = \#(r(X^{\cp}_A))$. On all symbols, an admissible
+  solvable interaction is complete exactly when its plain residual has no
+  literal, so the classes of $X^{\cp}_{\Sym}$ are the classes of
+  $X^{\sm}_{\Sym}$ whose plain residual has no literal.
+\item \emph{Staging by symbols.} With explicit forms at each stage,
+  \begin{leftdisplay}
+    \Res\bigl(\mathrm{ef}_B(\mathrm{ef}_A(P))\bigr)
+    = \Res\bigl(\mathrm{ef}_{A \cup B}(P)\bigr),
+  \end{leftdisplay}
+  and the counts agree under the condition of \compI, Theorem~``Plain
+  staging under completeness'', \emph{Counting under completeness}, for
+  staging by symbols.
+\item \emph{Staging by parts.} If no literal of $P$ has partners both in
+  $P$ and in $Q$, that is, under \cond{separated} on all symbols, then
+  \begin{leftdisplay}
+    \Res\bigl(\mathrm{ef}_{\Sym}(Q + r(P^{\sm}_{\Sym}))\bigr)
+    = \Res\bigl(\mathrm{ef}_{\Sym}(Q + P)\bigr).
+  \end{leftdisplay}
+\item \emph{Stubs.} Let $\Lambda$ be a set of literals and $g \in B$, let
+  neither $\sy k$ nor $g$ occur in $X$ or in $\Lambda$, and let
+  $\mathrm{CA}_\Lambda := ([e, \sy k])_{e \in \Lambda}$. The classes of
+  $(X + \mathrm{CA}_\Lambda)^{\sm}_B$ that $\mathrm{pr}$ keeps and the
+  classes of $(X + \Stub(\Lambda))^{\sm}_B$ are the same, with the same
+  plain residuals: the classes of the interactions over $X$, connected,
+  admissible on $B$ and solvable, that link every occurrence of a literal
+  whose symbol lies in $B$ and that has a partner in $X$ or in $\Lambda$.
+\end{enumerate}
+\end{proposition}
+% status: by hand, proof in the paper; item (2) rests on Theorem
+% thm:closure and item (3) on plain expansion and collapse, which Lean
+% proves
+
+\begin{proof}
+(1) Every literal of $X + \mathrm{CA}_A$ whose symbol lies in $A$ has a
+partner there, so on $A$ structural maximality requires exactly the
+literals that completeness requires. By the remark above, the classes whose
+plain residual does not contain $\sy k$ are those with no instance of a
+catch-all: the classes of the interactions over $X$ that are connected,
+admissible on $A$ and solvable, and that link every occurrence of a literal
+whose symbol lies in $A$. An isomorphism of interactions over a plain
+programme keeps the index of each instance, so these are the classes of
+$X^{\cp}_A$, with the same plain residuals. On all symbols, completeness
+requires every literal, and a substitution keeps the sign and the symbol of
+a literal and never turns a term into one; so an admissible solvable
+interaction links every literal exactly when its plain residual has no
+literal. Every interaction accepted under completeness is accepted under
+structural maximality, since $\Req(X^{\cp})$, the set of all literals,
+contains $\Req(X)$ (\compI, Definition~``The two completions''), and the last claim
+follows.
+
+(2) By~(1), $\mathrm{ef}_A(P)$ has, up to reindexing and variants, the
+clauses of $r(P^{\cp}_A)$, in which $\sy k$ does not occur, and two plain
+programmes related so have the same executions, up to variants of the
+plain residuals (\compI, Lemma~``Maps and equivalences'' and \compI, Definition~``Equivalence over $\Rc$'').
+Applying~(1) to $X := r(P^{\cp}_A)$ on $B$, and to $X := P$ on $A \cup B$,
+the two sides have the counts of $r((r(P^{\cp}_A))^{\cp}_B)$ and of
+$r(P^{\cp}_{A \cup B})$, which \compI, Theorem~``Plain staging under completeness'', \emph{By symbols}, compares on
+sets, and \compI, Theorem~``Plain staging under completeness'', \emph{Counting under completeness}, on counts under its condition.
+
+(3) The constant $\sy k$ does not occur in $r(P^{\sm}_{\Sym})$, so by~(1)
+the two sides have the counts of $r((Q + r(P^{\sm}_{\Sym}))^{\cp}_{\Sym})$
+and of $r((Q + P)^{\cp}_{\Sym})$. Let $\varepsilon$ be an interaction over
+$Q + r(P^{\sm}_{\Sym})$ accepted on $\Sym$ under completeness. By plain
+expansion (\compI, Lemma~``Plain expansion''), whose first part needs no
+condition, $\Expand(\varepsilon)$ is an admissible solvable interaction
+over $Q + P$ whose plain residual is a variant of that of $\varepsilon$,
+and so has no literal; it is connected, since $\varepsilon$ and the copies
+that it inserts are; by the second claim of~(1), it is accepted under
+completeness. Conversely, let $\delta$ be an interaction over $Q + P$
+accepted on $\Sym$ under completeness, hence under structural maximality.
+By plain collapse (\compI, Lemma~``Plain collapse''), which uses
+\cond{separated}, $\delta$ has a collapse $\Collapse(\delta)$, an
+interaction over $Q + r(P^{\sm}_{\Sym})$ accepted on $\Sym$ under
+structural maximality, with a plain residual that is a variant of that of
+$\delta$, and so has no literal; by the second claim of~(1), it is accepted
+under completeness. So the two executions under completeness have the same
+plain residuals, up to variants.
+
+(4) The literals of $\mathrm{CA}_\Lambda$ are the elements of $\Lambda$,
+and $\sy k$ occurs only in its clauses. As in~(1), the classes that
+$\mathrm{pr}$ keeps are those of the interactions over $X$, connected,
+admissible on $B$ and solvable, that link every occurrence of a literal
+whose symbol lies in $B$ and that has a partner in
+$X + \mathrm{CA}_\Lambda$, that is, in $X$ or in $\Lambda$. On the other
+side, let $Y$ be the programme $X$ with the requirement that
+$\labels(X) \cup \Lambda$, the expressions of $X$ together with $\Lambda$,
+presents; $g$ is fresh for $Y$ and for $\Lambda$.
+Theorem~``Stubs encode ground requirements'' of the record~\cite{StructureRecord}, applied to $Y$ with $S := \Lambda$, $W := \zs$ and
+the same $B$, says that the plain programme $X + \Stub(\Lambda)$, which is
+$Y^\circ$ with the stubs of $\Lambda$ added, has on $B$ the same accepted
+interactions, isomorphisms and residuals as $Y$: the interactions over $X$,
+accepted on $B$ relative to $\Req(Y)$. A term is complementary to nothing,
+so completeness relative to $\Req(Y)$ is the condition above. So these are
+the classes of
+$(X + \Stub(\Lambda))^{\sm}_B$, with their plain residuals.
+\end{proof}
+
+So stubs are catch-alls restricted to the literals of $\Lambda$, with the
+projection replaced by structural maximality, which keeps every stub out of
+every class. On counts, staging by parts can still differ:
+\compI, Example~``Witness symmetry'' satisfies \cond{separated}, and none of its plain
+residuals has a literal, so by~(1) the two sides of~(3) have the classes
+and plain residuals of its staged and direct executions, which differ on
+counts.
+
+\paragraph{A drop-out under Girard's restrictions.}\label{note:girard-drop-out}
+Under structural maximality, let
+\begin{leftdisplay}
+P := [\sy c^+(x), \sy d^+(x), \sy e^+(x)] + [\sy c^-(\sy a)] +
+  [\sy d^-(\sy b)] + [\sy e^-(y), \sy n(y)],
+\end{leftdisplay}
+where $\sy n(y)$ is a term. Executing $\{\sy c, \sy d\}$ first and then
+$\{\sy e\}$ on the plain residuals leaves $[\sy e^-(y), \sy n(y)]$, while
+executing $\{\sy c, \sy d, \sy e\}$ at once gives no class. In the first
+stage, $\sy c^+(x)$ and $\sy d^+(x)$ are required, and linking both needs
+$x \mapsto \sy a$ and $x \mapsto \sy b$, while $[\sy c^-(\sy a)]$ and
+$[\sy d^-(\sy b)]$ have their only partners in the first clause; so the
+one class is the lone instance of $[\sy e^-(y), \sy n(y)]$, whose literal
+has no partner in what the first stage hands on. At once, $\sy e^-(y)$ is
+required too, and its only partner lies in the first clause, which no
+class contains. The programme meets Girard's restrictions
+\cite[pp.~5--6]{Girard2024Wo}: no two of its expressions have a common
+instance once renamed apart, the expressions of each clause have the same
+variables, and its admissible solvable interactions are trees, finitely
+many up to isomorphism, each with an unlinked occurrence. Staging adds the
+plain residual $[\sy e^-(y), \sy n(y)]$, which has a literal, so Girard's
+normal forms, which keep only the uncoloured residual stars
+\cite[p.~8]{Girard2017TS1}, discard it.
+% status: by hand, proof in the paper
+% Quoted: the restrictions (Wo pp. 5-6: stars of pairwise disjoint rays
+% with the same variables, constellations of pairwise disjoint rays,
+% diagrams that are trees, finitely many correct diagrams, non-empty
+% residuals) and the normal form as the uncoloured residual stars (TS I
+% p. 8). By hand: the executions and the census of the restrictions, with
+% disjointness read over the whole programme.

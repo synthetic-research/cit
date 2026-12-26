@@ -1,0 +1,50 @@
+% Structure: The Record. A companion to A Theory of Compositional
+% Interaction I: Structure (Paper I).
+%
+% Conventions.
+% - It compiles with LuaLaTeX and BibTeX, from a copy of Paper I's
+%   preamble. The files are plain ASCII.
+% - It holds the finished results of Paper I that no headline needs, with
+%   their proofs and prose, moved from Paper I at main 0e8f3800. Nothing was
+%   deleted. Results of Paper I are cited as [I] with their names.
+% - Each chapter cites only Paper I, earlier chapters and the maximality
+%   supplement, apart from the pointers that the introduction names.
+
+\input{preamble}
+
+\begin{document}
+
+\maketitle
+
+% Standalone attribution: the exact legal rights holder and scope are in LICENSE.md.
+\begin{center}
+\small Copyright \textcopyright{} 2026 Synthetic LLC.
+Original material is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Third-party material is excluded; see the
+\href{https://github.com/synthetic-research/transcendental-syntax/blob/main/LICENSE.md}{repository licence}.
+\end{center}
+
+\tableofcontents
+
+\input{ch0-introduction}
+\input{ch1-obligations}
+\input{ch2-refinements}
+\input{ch3-plain-representations}
+\input{ch4-counts-trivial}
+\input{ch5-one-partner}
+
+\section*{Companion paper}
+\addcontentsline{toc}{section}{Companion paper}
+\begin{description}
+\item[\hypertarget{companion:I}{[I]}] \emph{A Theory of Compositional
+  Interaction I: Structure}. In preparation.
+\end{description}
+
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references,refs-e1,refs-e2}
+\endgroup
+
+\end{document}

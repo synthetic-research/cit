@@ -1,18 +1,17 @@
-% ===========================================================================
-\section{The calculus}\label{sec:calculus}
-% ===========================================================================
+% Part A writes this file.
+\section{Calculus and programmes}\label{sec:calculus}\label{sec:remember}
 
-What does a programme compute? Take the two configurations of
-Figure~\ref{fig:one-link}, $[\sy c^+(x), \sy d(x)]$ and $[\sy c^-(\sy a)]$.
-The literal $\sy c^+(x)$ looks for a partner on the symbol $\sy c$ with the
-opposite sign, and $\sy c^-(\sy a)$ is one, once $x$ is given the value
-$\sy a$. Linking the two literals solves the equation $x \eqd \sy a$, and
-what is left unlinked, under that solution, is the result:
-\begin{leftdisplay}
-[\sy c^+(x), \sy d(x)] \lk{\sy c} [\sy c^-(\sy a)]
-\qquad\text{leaves}\qquad [\sy d(\sy a)].
-\end{leftdisplay}
-The rest of this section makes each step precise, for plain programmes.
+What is a programme, and what must its execution keep so that it can be
+executed again? In Figure~\ref{fig:one-link}, linking $\sy c^+(x)$ to
+$\sy c^-(\sy a)$ solves the equation $x \eqd \sy a$, and what is left
+unlinked, under its solution, is the plain residual $[\sy d(\sy a)]$. This
+section makes each step precise: terms and unification, links and their
+contraction, and then programmes, which carry, beside the values they
+compute with, the three kinds of information that Section~\ref{sec:problem}
+found plain staging to lose: a label for each value, a requirement, and the
+symmetries of each clause. The main result is that the execution of a
+programme is again a programme, with the same requirement
+(Proposition~\ref{prop:execution-programme}).
 
 % ---------------------------------------------------------------------------
 \subsection{Terms, literals and configurations}\label{sec:terms}
@@ -80,13 +79,14 @@ positions that agrees with $K$ on the positions of $K$ and with $K'$ on
 those of $K'$.
 
 % ---------------------------------------------------------------------------
-\subsection{Solving equations}\label{calculus:unification}
+\subsection{Unifiers}\label{calculus:unification}
 % ---------------------------------------------------------------------------
 
+\paragraph{Background: unification.}
 When can two literals be linked? The literals $\sy c^+(x)$ and
 $\sy c^-(\sy a)$ can, because the equation $x \eqd \sy a$ between their
-arguments has a solution. An equation may have many solutions, and one of
-them is the best, in the sense of the next definition.
+arguments has a solution. Solving equations between terms is first-order
+unification \cite{Robinson1965}.
 
 \begin{definition}[Unifiers]\label{def:unifiers}
 An \emph{equation} $t \eqd u$ is a pair of terms. A \emph{unifier} of a set
@@ -98,86 +98,34 @@ $\sigma$.
 \end{definition}
 
 A principal unifier is a universal solution: every solution is an instance
-of it. For the equation $x \eqd \sy f(y)$ and the further equation
-$y \eqd \sy a$,
+of it. For a set $F$ of equations and a substitution $\theta$, write
+$F[\theta]$ for the set of the equations $t[\theta] \eqd u[\theta]$ with
+$t \eqd u$ in $F$. For instance,
 \begin{leftdisplay}
 &E = \{ x \eqd \sy f(y) \}, \quad x[\theta] := \sy f(y)
   && \text{a principal unifier of } E\text{; } y \text{ stays free},\\
 &x[\tau] := \sy f(\sy a), \quad y[\tau] := \sy a
   && \text{another unifier of } E,\\
 &\tau = \theta\rho, \quad y[\rho] := \sy a
-  && x[\theta\rho] = \sy f(y)[\rho] = \sy f(\sy a), \quad
-  y[\theta\rho] = \sy a.
+  && \rho \text{ principal for }
+  \{ y \eqd \sy a \} = \{ y \eqd \sy a \}[\theta].
 \end{leftdisplay}
-Here $\rho$ is a principal unifier of $\{ y \eqd \sy a \}$, so $\tau$, which
-solves $E$ and $y \eqd \sy a$ together, is obtained by solving $E$ first and
-the rest afterwards. Fact~\ref{fact:staged-unification} says that this
-always works.
+So $\tau$, which solves $E$ and $y \eqd \sy a$ together, is obtained by
+solving $E$ first and the rest afterwards. A link gives an equation, and an
+execution in stages solves the equations of its links in parts, so we need
+both the principal unifiers and this way of computing them. The
+established result we use is Robinson's: every solvable finite set of
+equations has a principal unifier, computed by his unification algorithm
+\cite{Robinson1965}.
 
-Every solvable finite set of equations has a principal unifier, computed by
-Robinson's algorithm \cite{Robinson1965}. A principal unifier is unique up
-to a renaming of what it produces.
-
-\begin{lemma}[Principal unifiers]\label{lem:principal-unique}
-Let $\theta$ and $\theta'$ be principal unifiers of a set $E$ of equations.
-Then $\theta' = \theta\sigma$ for a substitution $\sigma$ that is a renaming
-of the variables occurring in the terms $x[\theta]$, $x \in \Var$. In
-particular, for every family of expressions $(e_i)_i$, the family
-$(e_i[\theta'])_i$ is a variant of $(e_i[\theta])_i$, by one renaming for
-the whole family.
-\end{lemma}
-% status: by hand, proof in the paper
-
-\begin{proof}
-Since $\theta'$ is a unifier and $\theta$ is principal,
-$\theta' = \theta\sigma$ for some $\sigma$; symmetrically,
-$\theta = \theta'\sigma'$ for some $\sigma'$. Then
-$\theta\sigma\sigma' = \theta$, so $\sigma\sigma'$ fixes every term
-$x[\theta]$, hence every variable $y$ that occurs in one. For such a $y$,
-the term $y[\sigma]$ is a variable: a substitution sends a symbol to itself
-and a pair to a pair, and $(y[\sigma])[\sigma'] = y$. And
-$y_1[\sigma] = y_2[\sigma]$ gives
-$y_1 = y_1[\sigma\sigma'] = y_2[\sigma\sigma'] = y_2$. So $\sigma$ is a
-renaming of these variables. Every variable of an expression $e_i[\theta]$
-is of this kind, and $e_i[\theta'] = (e_i[\theta])[\sigma]$.
-\end{proof}
-
-Solving a set of equations can be done one part at a time. For a set $F$
-of equations and a substitution $\theta$, write $F[\theta]$ for the set of
-the equations $t[\theta] \eqd u[\theta]$ with $t \eqd u$ in $F$.
-
-\begin{fact}[Staged unification]\label{fact:staged-unification}
-Let $E$ and $F$ be finite sets of equations, and $\theta$ a principal
-unifier of $E$.
-\begin{enumerate}
-\item Every unifier $\sigma$ of $E \cup F$ factors as
-  $\sigma = \theta\theta'$ for some substitution $\theta'$.
-\item If $\rho$ is a principal unifier of $F[\theta]$, then $\theta\rho$ is
-  a principal unifier of $E \cup F$; and
-  \begin{leftdisplay}
-  E \cup F \text{ is solvable} \iff F[\theta] \text{ is solvable}.
-  \end{leftdisplay}
-\end{enumerate}
-\end{fact}
-% status: Lean FiniteUnification.Principal.factor_append,
-% FiniteUnification.Principal.compose_append,
-% FiniteUnification.Principal.solvable_append_iff, at main 8438f77d
-
-\begin{proof}
-(1) A unifier $\sigma$ of $E \cup F$ unifies $E$, and $\theta$ is
-principal. (2) The substitution $\theta\rho$ unifies $E$, as $\theta$ does,
-and $F$, as $t[\theta\rho] = t[\theta][\rho]$. If $\sigma$ unifies
-$E \cup F$, then $\sigma = \theta\theta'$ by (1), and $\theta'$ unifies
-$F[\theta]$, since $t[\theta][\theta'] = t[\sigma] = u[\sigma] =
-u[\theta][\theta']$ for $t \eqd u$ in $F$; so $\theta' = \rho\sigma'$ for
-some $\sigma'$, and $\sigma = \theta\rho\sigma'$. The same argument shows
-that $F[\theta]$ is solvable when $E \cup F$ is; conversely, if $F[\theta]$
-is solvable, it has a principal unifier $\rho$, being finite, and
-$\theta\rho$ unifies $E \cup F$.
-\end{proof}
-
-Part~(2) solves a set of equations one part at a time, and (1) cuts a
-unifier into parts.
+Two elementary facts, proved in Appendix~\ref{app:proofs-calculus}, are
+used throughout. A principal unifier is unique up to a renaming of the
+variables that it produces, and renaming the equations by a permutation of
+the variables changes their principal unifiers accordingly
+(Lemma~\ref{lem:principal-unique}). And equations can be solved one part
+at a time: if $\theta$ is a principal unifier of $E$ and $\rho$ one of
+$F[\theta]$, then $\theta\rho$ is one of $E \cup F$, and $E \cup F$ is
+solvable exactly when $F[\theta]$ is (Fact~\ref{fact:staged-unification}).
 
 % ---------------------------------------------------------------------------
 \subsection{Links and contraction}\label{calculus:links}
@@ -199,10 +147,10 @@ are renamed apart:
 A \emph{partner} of a literal is a literal complementary to it.
 \end{definition}
 
-Complementarity is symmetric, and no literal is complementary to itself,
-since $\bar s \ne s$. It is unchanged when either literal is renamed. Some
-cases, where $\sy c$ and $\sy e$ are symbols used in literals, $\sy f$ a
-symbol used in terms, and $\sy a$ and $\sy b$ constants:
+Complementarity is symmetric, it is unchanged when either literal is
+renamed, and no literal is complementary to itself, since $\bar s \ne s$.
+Some cases, where $\sy c$ and $\sy e$ are symbols used in literals,
+$\sy f$ a symbol used in terms, and $\sy a$ and $\sy b$ constants:
 \begin{center}
 \small
 \begin{tabular}{@{}lllL{0.5\textwidth}@{}}
@@ -210,34 +158,21 @@ symbol used in terms, and $\sy a$ and $\sy b$ constants:
 $\ell$ & $m$ & $\ell \dual m$ & because \\
 \midrule
 $\sy c^+(x)$ & $\sy c^-(\sy a)$ & yes & $x \mapsto \sy a$ \\
-$\sy c^+(\sy a)$ & $\sy c^-(\sy b)$ & no & $\sy a$ and $\sy b$ do not
-  unify \\
 $\sy c^+(x)$ & $\sy c^+(\sy a)$ & no & the signs are equal \\
 $\sy c^-(\sy f(x))$ & $\sy c^+(x)$ & yes & renamed apart, the equation is
   $\sy f(x) \eqd x'$, solved by $x' \mapsto \sy f(x)$ \\
-$\sy e^+(\sy a)$ & $\sy e^-(\sy b)$ & no & although
-  $\sy e^+(x) \dual \sy e^-(\sy b)$ \\
+$\sy e^+(\sy a)$ & $\sy e^-(\sy b)$ & no & $\sy a$ and $\sy b$ do not
+  unify, although $\sy e^+(x) \dual \sy e^-(\sy b)$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-In the fourth row, without renaming apart, the equation would be
+Without renaming apart, the equation of the third row would be
 $x \eqd \sy f(x)$, which has no solution. The last row shows that an
 instance of a literal can lose a partner of the literal: the instance
-$\sy e^+(\sy a)$ of $\sy e^+(x)$ loses $\sy e^-(\sy b)$. Instantiation
-exploits this (Example~\ref{ex:eligibility}(3)). The converse cannot
-happen:
-
-\begin{fact}[Complementarity descends from instances]\label{fact:descent}
-For literals $\ell$, $m$ and substitutions $\theta$, $\theta'$,
-\begin{leftdisplay}
-\infrule{\ell[\theta] \dual m[\theta']}{\ell \dual m}
-\end{leftdisplay}
-\end{fact}
-% status: Lean Literal.Complementary.of_subst, at main 8438f77d
-
-Indeed a common instance of the arguments of $\ell[\theta]$ and
-$m[\theta']$, renamed apart, is a common instance of those of $\ell$ and
-$m$, renamed apart.
+$\sy e^+(\sy a)$ of $\sy e^+(x)$ loses $\sy e^-(\sy b)$, which is how
+instantiation loses eligibility (Example~\ref{ex:eligibility}(3)). The
+converse cannot happen: if instances of two literals are complementary,
+so are the literals (Fact~\ref{fact:descent}).
 
 Inside one list, linking literals and solving the equations of the links
 is \emph{contraction}, the step that execution repeats.
@@ -258,16 +193,17 @@ If $E(N)$ is not solvable, $K/N$ is undefined.
 \end{definition}
 
 Whether $K/N$ is defined does not depend on $\theta_N$, and another choice
-of $\theta_N$ changes $K/N$ into a variant fixing positions
-(Lemma~\ref{lem:principal-unique}). Renaming $K$ first changes nothing
+of $\theta_N$ changes $K/N$ into a variant fixing positions, by
+Lemma~\ref{lem:principal-unique}(1). Renaming $K$ first changes nothing
 more: a renaming of the variables of $K$ extends to a permutation $\pi$ of
-all variables, and if $\pi'$ is the inverse permutation, then
-$\pi'\theta_N$ is a principal unifier of the equations of $N$ in $K[\pi]$,
-with which $K[\pi]/N = K/N$. So contraction is a partial function on lists
-up to variants fixing positions. Along the empty matching it gives $K$
-back, up to such a variant: by Lemma~\ref{lem:principal-unique}, applied
-to the identity, the principal unifiers of the empty set of equations are
-renamings of all variables.
+$\Var$, since $K$ has finitely many variables, and by
+Lemma~\ref{lem:principal-unique}(2) the substitution $\pi^{-1}\theta_N$ is
+a principal unifier of the equations of $N$ in $K[\pi]$, with which
+$K[\pi]/N = K/N$. So contraction is a partial function on lists up to
+variants fixing positions. Along the empty matching it gives $K$ back, up
+to such a variant: the identity is a principal unifier of the empty set of
+equations, so by Lemma~\ref{lem:principal-unique}(1) every principal
+unifier of it is a renaming of all variables.
 
 \begin{figure}[tbp]
 \centering
@@ -309,9 +245,9 @@ Contraction can be done in stages (Figure~\ref{fig:stages}). Let $N$ and
 $N'$ be matchings of $K$ whose pairs have no position in common, so that
 $N \cup N'$ is a matching too. If $K/N$ is defined, $N'$ is a matching of
 $K/N$, since a substitution keeps the sign and the symbol of a literal, and
-its set of equations there is $E(N')[\theta_N]$. As a unifier of
-$E(N \cup N') = E(N) \cup E(N')$ unifies $E(N)$,
-Fact~\ref{fact:staged-unification}(2) gives
+its set of equations there is $E(N')[\theta_N]$. By staged unification
+(Fact~\ref{fact:staged-unification}(2)), applied to
+$E(N \cup N') = E(N) \cup E(N')$,
 \begin{leftdisplay}
 K/(N \cup N') \text{ is defined} \iff K/N \text{ and } (K/N)/N'
 \text{ are defined}.
@@ -329,47 +265,21 @@ K/(N \cup N')
 && \text{by Definition~\ref{calculus:contraction}}.
 \end{leftdisplay}
 So $K/(N \cup N')$ and $(K/N)/N'$ are variants fixing positions, whatever
-principal unifiers compute them.
-
-Contraction also acts locally. A list $K'$ juxtaposed with $K$, with no
-variable in common with it, takes no part in the equations of a matching of
-$K$, and contracting $K$ only renames the variables of $K'$.
-
-\begin{lemma}[Locality]\label{lem:locality}
-Let $K$ and $K'$ be lists on disjoint sets of positions with no variable in
-common, and $N$ a matching of $K$. Then $N$ is a matching of
-$K \sqcup K'$ with the same equations, so $(K \sqcup K')/N$ is defined
-exactly when $K/N$ is. In that case, computing both with one principal
-unifier $\theta_N$ of $E(N)$,
-\begin{leftdisplay}
-(K \sqcup K')/N = (K/N) \sqcup K'[\theta_N],
-\end{leftdisplay}
-and $\theta_N$ maps the variables of $K'$ injectively to variables that do
-not occur in $K/N$.
-\end{lemma}
-% status: by hand, proof in the paper
-
-So contracting inside one factor of a juxtaposition gives the contraction
-of that factor, juxtaposed with the other factor renamed apart from it.
-Indeed $K'[\theta_N]$ is a variant of $K'$ fixing positions, and any
-variant $K''$ of $K'$ fixing positions with no variable in $K/N$ gives a
-variant $(K/N) \sqcup K''$ of $(K/N) \sqcup K'[\theta_N]$ fixing positions,
-by the renaming that fixes the variables of $K/N$ and carries
-$K'[\theta_N]$ onto $K''$. The displayed equality holds by
-Definition~\ref{calculus:contraction}, since the positions of $K'$ lie
-outside the pairs of $N$. The rest of the proof
-(Appendix~\ref{proofs-calculus:locality}) rests on one property of
-principal unifiers: a principal unifier $\theta$ of a set of equations with
-the variables $V$ maps the variables outside $V$ injectively to variables,
-none of which occurs in a term $x[\theta]$ with $x \in V$. A variable
-outside $V$ is constrained by no equation, so some unifier sends it to a
-variable, two of them to different terms, or one of them to a ground term
-larger than any given term; and every unifier factors through $\theta$.
-Paper~II \compII{} uses this fact for its contraction of configurations.
+principal unifiers compute them. Contraction also acts locally: a list $K'$
+juxtaposed with $K$, with no variable in common with it, takes no part in
+the equations of a matching of $K$, and contracting $K \sqcup K'$ along a
+matching of $K$ gives $K/N$, juxtaposed with $K'$ renamed apart from it
+(Lemma~\ref{lem:locality}). The key fact is that a principal unifier
+$\theta$ maps the variables that occur in no equation injectively to
+variables, none of which occurs in a term $x[\theta]$ with $x$ a variable
+of the equations (Lemma~\ref{proofs-calculus:outside}).
 
 % ---------------------------------------------------------------------------
-\subsection{Plain programmes and interactions}\label{sec:interactions}
+\subsection{Programmes}\label{sec:programmes}\label{remember:requirements}
 % ---------------------------------------------------------------------------
+
+The programmes of Section~\ref{sec:problem} are plain: families of
+configurations.
 
 \begin{definition}[Plain programmes]\label{calculus:plain}
 A \emph{plain programme} $P = (P(i))_{i \in I}$ is a family of
@@ -390,172 +300,657 @@ has a partner in $\lit(P)$.
 \end{definition}
 
 Up to reindexing, written $\cong$, the sum is associative and commutative,
-with unit $\zs$:
+with unit $\zs$. Plain programmes may be indexed by any set, because an
+execution can have infinitely many classes, and staging feeds them back as a
+programme.
+
+Section~\ref{sec:problem} found three kinds of information that a plain
+residual loses. In the instantiation example
+(Example~\ref{ex:eligibility}(3)), the first stage turns the expression
+$\sy e^+(x)$ into the value $\sy e^+(\sy a)$; the expression has the
+partner $\sy e^-(\sy b)$ in the rest, and the value has none. So a value
+keeps the expression it comes from, as its label.
+
+\begin{definition}[Labelled expressions]\label{def:labelled}
+A \emph{labelled expression} $(e \mid e')$ is a pair of expressions, its
+\emph{value} $e$ and its \emph{label} $e'$, such that
 \begin{leftdisplay}
-P + \zs \cong P, \qquad P + T \cong T + P, \qquad
-(P + T) + T' \cong P + (T + T').
+&e \text{ is an instance of } e'. && \textup{(W1)}
 \end{leftdisplay}
-Plain programmes may be indexed by any set, because an execution can have
-infinitely many classes, and staging feeds them back as a programme. A
-clause with no literal, such as $[\sy d]$ for a constant $\sy d$ or the
-empty clause $\emptyconf$, takes part in no link of the interactions that
-an execution keeps, which link literals only.
+A \emph{labelled list} $K = (K_r)_r$ is a family of labelled expressions
+indexed by a finite set of positions, usually written
+$[(e_1 \mid e'_1), \dots, (e_n \mid e'_n)]$. Its values share the variables
+of the list; each label has variables of its own and is taken up to
+renaming on its own. We write $\labels(K)$ for the set of its labels. A
+list $[e_1, \dots, e_n]$ is \emph{labelled by itself} as
+$[(e_1 \mid e_1), \dots, (e_n \mid e_n)]$.
+\end{definition}
 
-Executing a plain programme links occurrences of its literals in copies of
-its clauses, renamed apart.
+By \textup{(W1)}, the value and the label of a labelled expression are both
+plain terms, or both literals with the same sign and symbol, since a
+substitution changes neither. In the drop-out example
+(Example~\ref{ex:eligibility}(2)), no residual carries the literal
+$\sy e^+$ of $K$, yet it is that $\sy e^+$ which requires the $\sy e^-$ of
+the rest. So a programme also keeps what its expressions require, whether
+or not a residual carries them.
 
-\begin{definition}[Interactions over a plain programme]%
+\begin{definition}[Requirement]\label{def:requirement}
+A \emph{requirement} is a set of literals closed under renaming. For a set
+$O$ of expressions and a set $A$ of symbols, the \emph{required} literals
+are
+\begin{leftdisplay}
+\Req(O) &:= \{ \ell : \ell \dual o \text{ for some literal } o \in O \},\\
+\Req_A(O) &:= \{ \ell \in \Req(O) : \sym(\ell) \in A \}.
+\end{leftdisplay}
+$\Req(O)$ is a requirement; $O$ \emph{presents} it, and $O$ is then a set
+of \emph{obligations} for it. A requirement $\selr$ is \emph{ground} when a
+literal lies in $\selr$ exactly when one of its ground instances does.
+\end{definition}
+
+The requirement of a union is the union of the requirements,
+$\Req(O \cup O') = \Req(O) \cup \Req(O')$, which is what composition needs:
+beside a context, a programme requires what it requires and what the
+context requires, and nothing else. An instance of an expression requires
+no more than the expression: if $\ell \dual o[\theta]$, then
+$\ell \dual o$ (Fact~\ref{fact:descent}). The requirements that sets of
+expressions present are exactly the ground ones. If $\ell \dual o$, the
+arguments of $\ell$ and $o$, renamed apart, have a common instance, and
+substituting $\nil$ for its variables gives a common ground instance $g$;
+then $\ell$ with the argument $g$ is a ground instance of $\ell$
+complementary to $o$. Conversely, a literal with a ground instance in
+$\Req(O)$ lies in $\Req(O)$, by Fact~\ref{fact:descent}. So $\Req(O)$ is
+ground. And a ground requirement $\selr$ is presented by the literals
+$f^{\bar s}(g)$ with $f^s(g)$ a ground literal of $\selr$, since, for $g$
+ground, $f^s(t) \dual f^{\bar s}(g)$ exactly when $f^s(g)$ is an instance
+of $f^s(t)$. The record \cite{StructureRecord}, Chapter ``Obligations up
+to their requirement'', shows that two sets of obligations act alike in
+every context exactly when they require the same literals on the symbols
+executed (Proposition ``Equivalent obligations''), and treats sets of
+obligations up to their requirement.
+
+Last, in the witness-symmetry example (Example~\ref{ex:symmetry}), an
+interaction has symmetries that move the positions of its residual, and
+the direct execution counts up to them.
+
+\paragraph{Background: groupoids.}
+Symmetries of objects that differ by renaming and reordering are kept by
+comparing the objects through the bijections that carry one onto another.
+A \emph{groupoid} is a category in which every morphism is invertible; a
+group is a groupoid with one object, and the automorphisms of an object $x$
+of a groupoid form a group $\Aut(x)$. Functors and natural isomorphisms
+between groupoids are those of categories, and a functor is an
+\emph{equivalence} of groupoids when it is bijective on hom-sets and meets
+every isomorphism class (fully faithful and essentially surjective). An equivalence then induces a bijection between
+the sets of isomorphism classes, and isomorphisms between the automorphism
+groups of corresponding objects. We need groupoids because an execution
+keeps its interactions with their isomorphisms, and Section~\ref{sec:context}
+reads from them the counts and the weights.
+
+\begin{definition}[The groupoid $\Rc$]\label{def:R}
+The objects of $\Rc$ are the labelled lists. A morphism $s \colon K \to K'$
+is a bijection from the positions of $K$ to those of $K'$ such that $K'$
+read through $s$, the labelled list $(K'_{s(r)})_r$, is a variant of $K$:
+one renaming of the variables carries the value of $K_r$ to the value of
+$K'_{s(r)}$ for every $r$, and the label of $K'_{s(r)}$ is a renaming of
+the label of $K_r$, for each $r$ separately. Morphisms compose as
+bijections. $K$ and $K'$ are \emph{variants}, $K \var K'$, when there is a
+morphism $K \to K'$, and a \emph{labelled configuration} is a labelled list
+up to variants.
+\end{definition}
+
+Being a morphism is a property of the bijection $s$: the renaming of the
+values is forced on the variables that occur in them, by comparing the
+value at $r$ with the value at $s(r)$. Inverses and composites of morphisms
+are morphisms, with the inverse and composite renamings, so $\Rc$ is a
+groupoid. Its automorphism group $\Aut_{\Rc}(K)$ consists of the
+permutations of positions that carry $K$ onto a variant of itself.
+
+\begin{definition}[Programmes]\label{def:programme}
+A \emph{programme} $X$ consists of
+\begin{enumerate}
+\item a groupoid, also written $X$, whose hom-sets are finite;
+\item a functor $p \colon X \to \Rc$, which gives each object $x$ a labelled
+  list $p(x)$ and each morphism $g \colon x \to x'$ a bijection
+  $p(g) \colon p(x) \to p(x')$ of positions;
+\item a \emph{weight} $w(x)$, a nonnegative real number or $\infty$, and a
+  \emph{degree} $n(x) \in \{1, 2, \dots\}$ for each object $x$, equal on
+  isomorphic objects;
+\item a requirement $\Req(X)$ that contains what the labels of every
+  $p(x)$ require: $\Req(\labels(p(x))) \subseteq \Req(X)$.
+\end{enumerate}
+The last condition is the \emph{representation invariant}.
+\end{definition}
+
+The weights serve Section~\ref{sec:context}, which reads an execution
+through them; a plain programme gives every clause the weight $1$
+(Definition~\ref{def:clauses}). The degrees serve only to grade the
+weights and counts of Section~\ref{sec:context}, and may be ignored until
+then. The requirement
+is part of the data, not computed from the clauses: after an execution, a
+programme keeps in its requirement what the expressions of clauses that
+took part in no class require (Example~\ref{ex:labels-at-work}(2)).
+
+\begin{definition}[Presentations]\label{def:presentation}
+A \emph{skeletal presentation} $X = (L, \selr, w, G)$ consists of labelled
+lists $L = (L_j)_{j \in J}$, indexed by any set $J$; a requirement $\selr$
+containing $\Req(\labels(L_j))$ for every $j$; weights $w_j$ and degrees
+$n_j$; and finite groups $G_j$ with homomorphisms
+$p_j \colon G_j \to \Aut_{\Rc}(L_j)$. It is the programme whose objects are
+the indices $j$, with $\mathrm{Hom}(j, j) = G_j$ and no morphism between
+distinct indices, with $p(j) = L_j$ and $p(g) = p_j(g)$, and with the
+requirement $\selr$. Every programme $X$ has one: choose an object $j$ in
+each isomorphism class, and take $L_j = p(j)$, $w_j = w(j)$, $n_j = n(j)$,
+$G_j = \Aut(j)$, $p_j$ the restriction of $p$ to $\Aut(j)$, and
+$\selr = \Req(X)$.
+\end{definition}
+
+The homomorphisms $p_j$ need not be injective. An element of the kernel
+acts trivially on positions, yet it counts in every automorphism group
+below, and the kernels are kept (Example~\ref{ex:abstract-group}).
+
+\begin{definition}[Plain programmes as programmes, sums]\label{def:clauses}
+A plain programme $P$ (Definition~\ref{calculus:plain}) is read as the
+programme whose objects are its indices, with identity morphisms only,
+where the clause $P(i)$ at the index $i$ is labelled by itself, every
+weight and degree is $1$, and the requirement $\Req(P)$ is the one that the
+expressions of $P$ present. The \emph{sum} $X + Y$ of two programmes is
+their disjoint union, with $p$, weights and degrees taken from each, and
+$\Req(X + Y) := \Req(X) \cup \Req(Y)$. The empty programme $\zs$ has no
+object and the empty requirement. We write $\Req_A(X)$ for the set of the
+literals of $\Req(X)$ whose symbol is in $A$. A programme $X$ is
+\emph{free of} a set of symbols $A$ when $\Req_A(X)$ is empty.
+\end{definition}
+
+So the plain programmes are the programmes whose only morphisms are
+identities, whose lists are labelled by themselves, whose weights and
+degrees are $1$, and whose requirement is the one that their expressions
+present. Every notion below is defined once, for programmes, and read on
+plain programmes through this definition. For plain programmes the sum is
+that of Definition~\ref{calculus:plain}, and for all programmes the
+canonical bijections of objects give isomorphisms of groupoids that commute
+with $p$ and keep weights, degrees and requirements:
+\begin{leftdisplay}
+X + \zs \cong X, \qquad X + Y \cong Y + X, \qquad
+(X + Y) + W \cong X + (Y + W).
+\end{leftdisplay}
+A literal $f^s(t)$ is complementary to $f^{\bar s}(t)$, so if $X$ is free
+of $A$, then by the representation invariant no label of $X$ is a literal
+on $A$, and by \textup{(W1)} no value either.
+
+\paragraph{Fresh symbols.}
+A programme $X$ \emph{uses} the symbols that occur in its values and
+labels, and the symbols of the literals of $\Req(X)$; a plain programme
+uses the symbols that occur in it, since the literals that it requires have
+the symbols of its literals. A symbol is \emph{fresh} for $X$ when $X$ does
+not use it, and for a set of expressions when it occurs in none of them.
+The set $\Sym$ is fixed once, and each construction that uses fresh symbols
+presupposes that enough exist; the results that use them say so. They exist
+when $\Sym$ is infinite and the programmes at hand use only finitely many
+symbols. A programme that requires literals on every symbol leaves none.
+
+% ---------------------------------------------------------------------------
+\subsection{Interactions and execution}\label{sec:interactions}%
+\label{sec:execution}\label{calculus:completeness-section}%
+\label{remember:symmetries}\label{remember:after}
+% ---------------------------------------------------------------------------
+
+Executing a programme links occurrences of the values of its lists in
+copies of its objects, renamed apart, and keeps the copies whose links can
+all be solved and in which every occurrence that must be linked is linked.
+
+\begin{definition}[Interactions over programmes]\label{def:interaction}%
 \label{calculus:interaction}
-An \emph{interaction} $\Gamma$ over a plain programme $P$ consists of a
-finite nonempty set of \emph{instances}, an index $i_v$ at each instance
-$v$, and a set of \emph{links}. An \emph{occurrence} $o = (v, r)$ is a
-position $r$ of $P(i_v)$, and its expression $e_o$ is the expression of
-$P(i_v)$ at $r$ with its variables renamed apart, $y \mapsto y_v$. A link
-$\{o, o'\}$ is a set of two distinct occurrences, written $o \lk{} o'$, and
-distinct links are disjoint. The occurrences, and the linked ones, are
+Let $X$ be a programme. An \emph{interaction} $\Gamma$ over $X$ consists of
+a finite nonempty set of \emph{instances}, an object $x_v$ of $X$ at each
+instance $v$, and a set of \emph{links}. An \emph{occurrence} $o = (v, r)$
+is a position $r$ of $p(x_v)$; its \emph{value} $e_o$ is the value of
+$p(x_v)$ at $r$ with its variables renamed apart, $y \mapsto y_v$, and its
+\emph{label} $\ell_o$ is the label of $p(x_v)$ at $r$. A link $\{o, o'\}$
+is a set of two distinct occurrences, written $o \lk{} o'$, and distinct
+links are disjoint. The occurrences, and the linked ones, are
 \begin{leftdisplay}
 \occ(\Gamma) &:= \{ (v, r) : v \text{ an instance},\ r \text{ a position
-  of } P(i_v) \},\\
+  of } p(x_v) \},\\
 \linked(\Gamma) &:= \text{the union of the links}.
 \end{leftdisplay}
-A link between literals $f^s(t)$ and $f^{\bar s}(u)$ gives the equation
-$t \eqd u$, and $E(\Gamma)$ is the set of these equations. For a set of
-symbols $A$, the interaction $\Gamma$ is
+A link whose values are literals $f^s(t)$ and $f^{\bar s}(u)$ gives the
+equation $t \eqd u$, and $E(\Gamma)$ is the set of these equations. For a
+set of symbols $A$ and a requirement $\selr$, an occurrence $o$ is
+\emph{required} on $A$ relative to $\selr$ when $\ell_o \in \selr$ and
+$\sym(\ell_o) \in A$, and $\Gamma$ is
 \begin{leftdisplay}
 &\cond{admissible} \text{ on } A
-  && e_o \dual e_{o'} \text{ and } \sym(e_o) \in A
+  && \ell_o \dual \ell_{o'} \text{ and } \sym(\ell_o) \in A
   \text{ for every link } o \lk{} o',\\
 &\cond{connected} && \text{every two instances are joined by a path of
   links},\\
-&\cond{solvable} && E(\Gamma) \text{ has a unifier}.
+&\cond{solvable} && E(\Gamma) \text{ has a unifier},\\
+&\cond{complete} \text{ on } A
+  && \text{every occurrence required on } A \text{ relative to } \selr
+  \text{ is linked}.
 \end{leftdisplay}
-Loops, links between two positions of one instance, and parallel links,
-two links between the same two instances, are allowed.
+It is \emph{accepted} on $A$ relative to $\selr$ when it is admissible on
+$A$, connected, solvable, and complete on $A$ relative to $\selr$. The
+completions of Definition~\ref{def:completion} choose $\selr$.
+Relative to a set $O$ of expressions, or to the expressions of a plain
+programme, means relative to the requirement that they present. Loops,
+links between two positions of one instance, and parallel links, two links
+between the same two instances, are allowed.
 \end{definition}
 
-In running text, $C \lk{f} D$ is an interaction with one link, on the
-symbol $f$, between an instance of $C$ and one of $D$.
+By \textup{(W1)}, each admissible link joins two literals as values, with
+one symbol and opposite signs, and gives an equation. Admissibility could
+as well read values: complementary values have complementary labels
+(Fact~\ref{fact:descent}), and a link between complementary labels whose
+values are not complementary gives an equation with no solution. In running
+text, $C \lk{f} D$ is an interaction with one link, on the symbol $f$,
+between an instance of $C$ and one of $D$.
 
-\begin{definition}[Plain residuals]\label{calculus:residual}
+Over a plain programme $P$, labels and values are both the expressions of
+$P$, the values with their variables renamed apart, and the requirement is
+the one that the expressions of $P$ present. So the interactions over $P$
+accepted on $A$ relative to $\Req(P)$ are the admissible, connected and
+solvable ones that link every occurrence of a literal on $A$ with a partner
+in $P$. The Lean library defines the execution of plain programmes
+separately, with the completion as a parameter, and proves that it agrees
+with this reading, class by class.
+% status: partly Lean: the agreement with the library's execution of plain
+% programmes, Programme.embedding, Programme.embedding_union,
+% Programme.accepted_embed, Programme.complete_embed,
+% Programme.embedClass, Programme.embedClassInv,
+% Programme.resolvent_embedClass, Programme.residual_embed_values,
+% Programme.residual_embed_labels, at main 8438f77d; by hand: the
+% reading, which restates the definitions
+
+\begin{definition}[Residuals]\label{def:solvable}\label{calculus:residual}
 Let $\Gamma$ be solvable, and fix a principal unifier $\theta_\Gamma$ of
-$E(\Gamma)$. The \emph{plain residual} of $\Gamma$ is the list of its
-unlinked occurrences, each with its expression under $\theta_\Gamma$:
+$E(\Gamma)$. The \emph{residual} of $\Gamma$ is the labelled list of its
+unlinked occurrences, each value under $\theta_\Gamma$ and each label
+unchanged, and its \emph{plain residual} $r(\Gamma)$ is the list of these
+values:
 \begin{leftdisplay}
-r(\Gamma) := \bigl(\, e_o[\theta_\Gamma] \,\bigr)_{o \in \occ(\Gamma)
-\setminus \linked(\Gamma)}.
+\res(\Gamma) &:= \bigl(\, (e_o[\theta_\Gamma] \mid \ell_o) \,\bigr)_{o \in
+  \occ(\Gamma) \setminus \linked(\Gamma)},\\
+r(\Gamma) &:= \bigl(\, e_o[\theta_\Gamma] \,\bigr)_{o \in \occ(\Gamma)
+  \setminus \linked(\Gamma)}.
 \end{leftdisplay}
 \end{definition}
 
-Another choice of $\theta_\Gamma$ changes $r(\Gamma)$ into a variant
-(Lemma~\ref{lem:principal-unique}), so the configuration of $r(\Gamma)$
-does not depend on it. A solvable interaction with no unlinked occurrence
-has the plain residual $\emptyconf$.
-
-The plain residual is a contraction. The occurrences of $\Gamma$ with their
-expressions form the list $(e_o)_{o \in \occ(\Gamma)}$, the juxtaposition
-of its instances with their variables renamed apart. When $\Gamma$ is
-admissible on some set of symbols, its links join complementary literals,
-so they form a matching of this list whose equations are $E(\Gamma)$, and,
-computed with $\theta_\Gamma$,
+The residual satisfies \textup{(W1)}, since an instance of a value is still
+an instance of its label, and another choice of $\theta_\Gamma$ changes it
+into a variant fixing positions (Lemma~\ref{lem:principal-unique}). A
+solvable interaction with no unlinked occurrence has the residual
+$\emptyconf$. Execution never changes a label: each unlinked occurrence
+keeps the label it had, which over a plain programme is the expression of
+the programme there. The plain residual is a contraction: when $\Gamma$ is
+admissible on some set of symbols, its links form a matching of the list
+$(e_o)_{o \in \occ(\Gamma)}$, the juxtaposition of its instances, with the
+equations $E(\Gamma)$, and, computed with $\theta_\Gamma$,
 \begin{leftdisplay}
 r(\Gamma) = (e_o)_{o \in \occ(\Gamma)} \,/\, \{\text{the links of }
 \Gamma\}.
 \end{leftdisplay}
 So an interaction can be solved one set of links at a time, and, by
 Lemma~\ref{lem:locality}, the instances that no contracted link reaches
-keep their expressions, renamed.
+keep their values, renamed.
+
+Which occurrences must be linked? Over
+$P := [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$, one instance of the
+first clause, with no link, is admissible, connected and solvable; but its
+literal $\sy c^-(x)$ is still waiting for a partner. The requirement
+decides which occurrences must be linked, and a \emph{completion} decides
+which requirement an execution reads.
+
+\begin{definition}[The two completions]\label{def:completion}%
+\label{calculus:completeness}
+Executing a programme $X$ on $A$ under \emph{structural maximality} accepts
+interactions relative to $\Req(X)$. Under \emph{completeness} it accepts
+them relative to the requirement of
+\begin{leftdisplay}
+X^{\cp} := X \text{ with the requirement } \selr_{\cp},
+\end{leftdisplay}
+where $\selr_{\cp}$ is the set of all literals. We call the two
+\emph{completions}, write $X^{\sm} := X$, and for a completion $\gamma$ we
+say that an interaction is accepted on $A$ for $\gamma$ when it is accepted
+on $A$ relative to $\Req(X^\gamma)$.
+\end{definition}
+
+Under completeness every occurrence of a literal on $A$ must be linked.
+Every literal $f^s(t)$ has the partner $f^{\bar s}(x)$, so
+$\{ f^s(x) : f \in \Sym,\ s \in \{+, -\} \}$ presents $\selr_{\cp}$. For a
+plain programme $P$,
+\begin{leftdisplay}
+\Req_A(P^{\cp}) &= \{ \ell : \sym(\ell) \in A \},\\
+\Req_A(P) &= \{ \ell : \sym(\ell) \in A,\ \ell \dual P \}.
+\end{leftdisplay}
+So every interaction accepted under completeness is accepted under
+structural maximality. The requirement of completeness depends only on
+symbols, and that of structural maximality on the whole programme. For
+plain programmes, structural maximality is the saturation of Eng and
+Seiller: a connected interaction admissible on $A$ is maximal for
+extension among such interactions, as their saturated diagrams are,
+exactly when it links every occurrence that structural maximality requires
+on $A$ (Fact~\ref{fact:maximality}). In the
+example above, each instance has one literal on $\sy c$, which an accepted
+interaction on $\sy c$ links to a literal on $\sy c$ of an instance of the
+other clause; links are disjoint and the interaction is connected, so it is
+$[\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$, up to the
+isomorphisms below, with the plain residual $[\sy e^+(\sy a)]$. On all
+symbols, completeness also requires $\sy e^+(x)$, which has no partner in
+$P$, and discards the class; structural maximality does not require it,
+and keeps the class.
 
 When are two interactions the same? Renaming the instances changes nothing
 that an execution reads, and neither does exchanging two instances of one
-clause, with their links.
+object, with their links, nor moving the positions of an instance along a
+morphism of the programme.
 
-\begin{definition}[Isomorphisms]\label{calculus:iso}
-An \emph{isomorphism} $\phi \colon \Gamma \to \Gamma'$ of interactions over
-a plain programme $P$ is a bijection from the instances of $\Gamma$ to those
-of $\Gamma'$ that keeps the index of each instance, $i'_{\phi(v)} = i_v$,
-and whose \emph{occurrence map} $(v, r) \mapsto (\phi(v), r)$ carries the
-links of $\Gamma$ onto those of $\Gamma'$. A \emph{class} is an isomorphism
-class of interactions.
-\end{definition}
-
-An isomorphism may exchange two instances of one clause, but never two
-positions of a clause, and equal configurations at two indices of $P$ stay
-distinct. The classes of plain programmes are counted in this sense, and
-witness symmetry depends on it (Example~\ref{ex:symmetry}).
-Section~\ref{sec:remember} adds isomorphisms that move positions, through
-the symmetries that a programme records.
-
-% ---------------------------------------------------------------------------
-\subsection{Completeness}\label{calculus:completeness-section}
-% ---------------------------------------------------------------------------
-
-Which interactions does an execution keep? Over
-$P := [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$, one instance of the
-first clause, with no link, is admissible, connected and solvable; but its
-literal $\sy c^-(x)$ is still waiting for a partner. An execution on a set
-of symbols keeps the interactions in which every literal that must be
-linked is linked. Which literals must be linked is decided by a
-\emph{completion}. The first one requires them all.
-
-\begin{definition}[Completeness]\label{calculus:completeness}
-Let $P$ be a plain programme and $A$ a set of symbols. An interaction over
-$P$ is \emph{complete on} $A$ when every occurrence whose expression is a
-literal with its symbol in $A$ is linked, and it is \emph{accepted on $A$
-under completeness} when it is admissible on $A$, connected, solvable and
-complete on $A$. Executing $P$ on $A$ under completeness gives the plain
-programme $r(P^{\cp}_A)$, indexed by the classes of the accepted
-interactions, whose clause at a class is the plain residual of its
-interactions.
-\end{definition}
-
-An interaction isomorphic to an accepted one is accepted, and the plain
-residuals of isomorphic interactions are variants
-(Proposition~\ref{prop:groupoid}), so the clause at a class is well
-defined, as a configuration. The notation anticipates
-Section~\ref{sec:remember}, where the execution $P^{\cp}_A$ is itself a
-programme and $r$ keeps the values of its clauses
-(Definitions~\ref{def:execution} and~\ref{def:forget}).
-
-For $P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$ and the symbol
-$\sy c$, each instance has one literal on $\sy c$, which an accepted
-interaction links to a literal on $\sy c$ of another instance; links are
-disjoint and the interaction is connected, so it is
-$[\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$, up to isomorphism.
-On all symbols, the literal $\sy e^+(x)$ must be linked too, and it has no
-partner in $P$:
+\begin{definition}[Isomorphisms]\label{def:iso}\label{calculus:iso}
+An \emph{isomorphism} $(\phi, g) \colon \Gamma \to \Gamma'$ of interactions
+over $X$ is a bijection $\phi$ from the instances of $\Gamma$ to those of
+$\Gamma'$ with a morphism $g_v \colon x_v \to x'_{\phi(v)}$ of $X$ at each
+instance $v$, such that the \emph{occurrence map}
 \begin{leftdisplay}
-r(P^{\cp}_{\sy c}) = [\sy e^+(\sy a)], \qquad
-r(P^{\cp}_{\Sym}) = \zs .
+(v, r) \longmapsto (\phi(v), p(g_v)(r))
 \end{leftdisplay}
-On all symbols, completeness discards the clause $[\sy c^-(x),
-\sy e^+(x)]$, because nothing in $P$ could link its literal $\sy e^+(x)$.
-The completion of Eng and Seiller, structural maximality
-(Definition~\ref{def:completion}), requires only the literals that have a
-partner, and keeps the class on all symbols.
+carries the links of $\Gamma$ onto those of $\Gamma'$. Isomorphisms compose
+by $(\phi', g') \circ (\phi, g) := (\phi' \phi, (g'_{\phi(v)} g_v)_v)$. A
+\emph{class} is an isomorphism class of interactions.
+\end{definition}
 
-\paragraph{Fresh symbols.}
-Some constructions use \emph{fresh} symbols, which none of the programmes
-at hand uses: a plain programme uses the symbols that occur in it, and a
-programme of Section~\ref{sec:remember} also those of the literals that it
-requires (Section~\ref{sec:programmes}). The set of symbols $\Sym$ is fixed
-once, and each such construction presupposes that enough fresh symbols
-exist: one for each use, and, for some constructions of
-Section~\ref{sec:plain}, one for each labelled list; the results that use
-them say so. They exist when $\Sym$ is infinite and the programmes at hand
-use only finitely many symbols. A programme that requires literals on every
-symbol leaves none.
+The occurrence map of a composite is the composite of the occurrence maps,
+since $p$ is a functor. Over a plain programme every $g_v$ is an identity:
+an isomorphism may exchange two instances of one clause, but it keeps the
+index of each instance and the positions of its expressions, and equal
+configurations at two indices stay distinct. The classes of plain
+programmes are counted in this sense, and witness symmetry depends on it
+(Example~\ref{ex:symmetry}). With nontrivial groups, an isomorphism may
+also move positions.
 
-\paragraph{What Section~\ref{sec:staging} uses.}
-An execution, read through its plain residuals, is again a plain programme,
-which can be executed beside the rest of a programme: this is plain
-staging, whose losses Section~\ref{sec:problem} showed, and
-Section~\ref{sec:remember} keeps what it loses. The structural layer of
-Section~\ref{sec:staging} uses three facts of this section, read on the
-values of the labelled lists of Section~\ref{sec:remember}, whose labels
-contraction leaves unchanged. Principal unifiers are unique up to renaming
-(Lemma~\ref{lem:principal-unique}), so contraction along a matching is a
-partial function on lists up to variants fixing positions. Equations can
-be solved in stages (Fact~\ref{fact:staged-unification}), so contraction
-can be done in stages, as shown after Definition~\ref{calculus:contraction}.
-And contracting inside one factor of a juxtaposition leaves the other
-factor alone, up to renaming (Lemma~\ref{lem:locality}).
+\begin{definition}[The interaction groupoid]\label{def:groupoid}
+Let $X$ be a programme, $A$ a set of symbols and $\selr$ a requirement.
+The \emph{interaction groupoid} $\Int_{A,\selr}(X)$ has as objects the
+interactions over $X$ accepted on $A$ relative to $\selr$, and as
+morphisms their isomorphisms. We write
+\begin{leftdisplay}
+\Int_A(X) := \Int_{A, \Req(X)}(X), \qquad
+\Int^\gamma_A(X) := \Int_A(X^\gamma)
+\end{leftdisplay}
+for a completion $\gamma$, and $\pz \Int_A(X)$ for the set of its classes.
+$\Aut(\Gamma)$ is the group of isomorphisms of $\Gamma$ onto itself. We
+leave out $A$ when it is $\Sym$, and a single symbol $f$ stands for the set
+$\{f\}$ where a set of symbols is expected. An interaction $\Gamma$ has the
+\emph{weight} and the \emph{degree}
+\begin{leftdisplay}
+w(\Gamma) := \prod_v w(x_v), \qquad n(\Gamma) := \sum_v n(x_v),
+\end{leftdisplay}
+with $0 \cdot \infty = 0$.
+\end{definition}
+
+The equations of an interaction meet its symmetries in one place. A
+morphism of $\Rc$ renames the values of a list jointly, and principal
+unifiers are unique up to renaming, so moving the instances of an
+interaction along morphisms of $\Rc$ keeps acceptance and changes the
+residual into a variant (Lemma~\ref{lem:transport}, Transport). Its proof
+combines the renamings of the instances into one permutation of $\Var$,
+which carries the equations of one interaction onto those of the other,
+and then applies Lemma~\ref{lem:principal-unique}(2).
+
+\begin{definition}[Execution]\label{def:execution}
+The \emph{execution} of a programme $X$ on a set of symbols $A$ is the
+groupoid
+\begin{leftdisplay}
+X_A := \Int_A(X),
+\end{leftdisplay}
+with the functor $\res$, the weights and degrees of its interactions
+(Definition~\ref{def:groupoid}), and the requirement $\Req(X)$. For a
+completion $\gamma$, $X^\gamma_A := (X^\gamma)_A$. A skeletal presentation
+of $X_A$ chooses one interaction $\delta_\kappa$ in each class $\kappa$; it
+has one labelled list $\res(\delta_\kappa)$ for each class, with the weight
+$w(\delta_\kappa)$, the degree $n(\delta_\kappa)$, and the group
+$\Aut(\delta_\kappa)$ acting on positions through $\res$. We call it the
+\emph{residual programme}. Execution binds more tightly than sum, so
+$X_A + Y$ is $(X_A) + Y$.
+\end{definition}
+
+Can an execution be executed again, with its symmetries? It can, because
+the accepted interactions, with their isomorphisms, form a programme.
+
+\begin{proposition}[Execution is a programme]\label{prop:execution-programme}
+Let $X$ be a programme, $A$ a set of symbols and $\selr$ a requirement.
+\begin{enumerate}
+\item $\Int_{A,\selr}(X)$ is a groupoid with finite hom-sets. An
+  interaction isomorphic to an accepted one is accepted.
+\item The residual is a functor $\res \colon \Int_{A,\selr}(X) \to \Rc$. It
+  sends $\Gamma$ to $\res(\Gamma)$, whose positions are the unlinked
+  occurrences of $\Gamma$, and an isomorphism to the restriction of its
+  occurrence map.
+\item Weights and degrees are constant on classes, and isomorphic
+  interactions have residuals and plain residuals that are variants.
+\item $X_A$ is a programme, with $\Req(X_A) = \Req(X)$, and every label of
+  $X_A$ is a label of $X$.
+\end{enumerate}
+\end{proposition}
+% status: partly Lean: for plain programmes, the plain residuals of
+% isomorphic interactions are variants (Interaction.Iso.resolvent_variant),
+% at main 8438f77d; by hand: the rest, proof in the paper
+
+Isomorphisms compose componentwise, and their occurrence maps compose, as
+$p$ is a functor. The key step is Transport with $s_v := p(g_v)$: an
+isomorphism carries accepted interactions to accepted ones, and the
+restriction of its occurrence map is a morphism of residuals. The labels of
+a residual are labels of the lists of $X$, which execution leaves
+unchanged, so what they require lies in $\Req(X)$. The proof is in
+Appendix~\ref{proofs-calculus:groupoid}; for plain programmes, Lean proves
+that the plain residuals of isomorphic interactions are variants.
+
+So execution keeps the requirement and the representation invariant, and
+its result can be executed again, beside other programmes. Its objects are
+the accepted interactions themselves, and no representative is chosen.
+Executing $X$ and $Y$ together on $A$ is $(X + Y)_A$, so composition needs
+no notation of its own. Execution does not eliminate $A$: under structural
+maximality an occurrence on $A$ whose label is not required survives in a
+residual, while under completeness none does; in both cases the literals
+of the requirement on $A$ stay in $\Req(X_A)$.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\node[ts star=3, anchor=west] (u) at (0,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\node[ts star=3, anchor=west] (w) at (30mm,0)
+  {$\sy b^+$\nodepart{two}$\sy b^-$\nodepart{three}$\sy e^+$};
+\draw[ts link] (u.one north) to[bend left=35]
+  node[ts colour, above] {$\sy b$} (w.two north);
+\draw[ts link] (w.one south) to[bend left=35]
+  node[ts colour, below] {$\sy b$} (u.two south);
+\draw[ts arrow] ($(w.east)+(5mm,0)$) --
+  node[ts colour, above] {on $\sy b$} ++(14mm,0) coordinate (out);
+\node[ts star=2, anchor=west] (E) at ($(out)+(4mm,0)$)
+  {$\sy e^+$\nodepart{two}$\sy e^+$};
+\draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, semithick]
+  (E.one north) to[bend left=70] node[ts note, above] {$\mathbb{Z}/2$}
+  (E.two north);
+\end{tikzpicture}
+\caption{The $2$-cycle $\delta_2$ of Example~\ref{ex:symmetry}: two
+instances of $[\sy b^+, \sy b^-, \sy e^+]$, each $\sy b^+$ linked to the
+other's $\sy b^-$. Exchanging the two instances is an automorphism of
+$\delta_2$, and it exchanges the two unlinked occurrences of $\sy e^+$. The
+execution keeps it as the group $\mathbb{Z}/2$ acting on the two positions
+of the residual $[\sy e^+, \sy e^+]$; the plain residual forgets it.}
+\label{remember:fig-cycle}
+\end{figure}
+
+The groups of the residual programme are data that its residuals do not
+determine. In Example~\ref{ex:symmetry}, the class of the $2$-cycle
+$\delta_2$ has the group $\mathbb{Z}/2$, which exchanges the two positions
+of its residual (Figure~\ref{remember:fig-cycle}); the plain clause $E_2$
+has none, which is why plain staging counts two classes over
+$[\sy a, \sy d]$ where executing at once counts one. The second stage of
+an execution that keeps the groups counts the attachments to $E_2$ up to
+$\mathbb{Z}/2$, and finds one class, as at once
+(Example~\ref{ex:executing-twice}). The groups can be arbitrarily large:
+the cycles $\delta_k$ are the covers of the loop $\delta_1$, an instance
+whose $\sy b^+$ is linked to its own $\sy b^-$, and over a plain programme
+an accepted interaction with a link on a cycle always gives infinitely
+many accepted classes (Fact~\ref{fact:covers}).
+
+Programmes are compared up to equivalence, which keeps everything that an
+execution reads.
+
+\begin{definition}[Equivalence over $\Rc$]\label{def:equivalence}
+An \emph{equivalence over $\Rc$}, $(G, a) \colon X \to Y$, is an
+equivalence of groupoids $G \colon X \to Y$ with a natural isomorphism
+$a \colon p_X \Rightarrow p_Y \circ G$, such that $G$ keeps weights and
+degrees and $\Req(X) = \Req(Y)$. We write $X \simeq Y$ when there is one.
+\end{definition}
+
+A programme is equivalent over $\Rc$ to each of its skeletal presentations:
+the inclusion of the chosen objects is an equivalence, with $a$ the
+identity. Two skeletal presentations are equivalent over $\Rc$ exactly when
+a bijection $\beta$ of their indices carries each labelled list to a
+variant, by a morphism $a_j$ of $\Rc$, and keeps weights and degrees, with
+isomorphisms $G_j \cong G'_{\beta(j)}$ that intertwine the actions up to
+conjugation by $a_j$, and the requirements are equal: an
+equivalence between groupoids with no morphisms between distinct objects
+is a bijection of objects with isomorphisms of their groups. Sums respect
+$\simeq$: if $X \simeq X'$, then $X + Y \simeq X' + Y$. Executions respect
+it too: an equivalence $X \simeq Y$ induces equivalences
+$\Int_{A,\selr}(X) \simeq \Int_{A,\selr}(Y)$ over $\Rc$ that keep weights
+and degrees, and $X_A \simeq Y_A$ (Lemma~\ref{staging:lem:maps}(4)). So a
+skeletal presentation may be used at every stage, and replacing a clause
+of a plain programme by another list of the same configuration changes no
+execution, up to equivalence over $\Rc$.
+
+\begin{definition}[Forgetting]\label{def:forget}
+For a programme $X$ with a skeletal presentation $(L, \selr, w, G)$,
+\begin{enumerate}
+\item $X^\flat$ is $X$ with its groups forgotten: the skeletal presentation
+  $(L, \selr, w, 1)$, with trivial groups;
+\item $r(X)$ is the plain programme of its values: the list of the values
+  of $L_j$, for each index $j$.
+\end{enumerate}
+\end{definition}
+
+Up to $\simeq$ and reindexing, neither depends on the presentation. So
+$(X_A)^\flat$ has one labelled list $\res(\delta_\kappa)$ for each class,
+with its weight and the trivial group, and $r(X_A)$ is the plain programme
+of the plain residuals of the classes, one clause for each class. For a
+plain programme $P$, these are the plain programmes $r(P^{\cp}_A)$ and
+$r(P_A)$ of Section~\ref{sec:problem}. Feeding back $r(X_A)$ forgets
+labels, weights and groups at once, and keeps of the requirement only what
+the values require.
+
+The requirement only grows: a sum unites the requirements, and an
+execution keeps the requirement while its residuals may lose labels. Part
+of it can never act again, and may be removed. A \emph{pruning} of
+$\Req(X)$ for a set of symbols $H'$ is a requirement that contains what the
+labels of $X$ require and agrees with $\Req(X)$ off $H'$ and at the labels
+of $X$ (Definition~\ref{def:pruning}). Replacing $\Req(X)$ by a pruning
+changes no execution beside a programme free of $H'$, and the same holds
+after further such sums and executions (Lemma~\ref{lem:pruning}, Pruning).
+For a plain programme $P$ executed on a set of symbols $H$, the
+requirement presented by the labels of $P_H$ and by the literals of $P$ off
+$H$ is such a pruning for $H$ (Proposition~\ref{prop:private-execution}).
+The example below shows the labels and the requirement restoring what
+plain staging lost in Example~\ref{ex:eligibility}.
+
+\begin{example}[Labels and requirements at work]\label{ex:labels-at-work}
+\leavevmode
+\begin{enumerate}
+\item \emph{Labels.} Take the instantiation example,
+  Example~\ref{ex:eligibility}(3):
+  \begin{leftdisplay}
+  P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)], \qquad
+  T = [\sy e^-(\sy b)] + [\sy d].
+  \end{leftdisplay}
+  The execution on $\sy c$ has the one class
+  $[\sy c^-(x), \sy e^+(x)] \lk{\sy c} [\sy c^+(\sy a)]$, so $P_{\sy c}$
+  has the one labelled list $[(\sy e^+(\sy a) \mid \sy e^+(x))]$, and its
+  requirement is the one that $\{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\}$
+  presents. Its literals on $\sy c$ are not labels, and the label
+  $\sy e^+(x)$ requires none of them; pruned for $\sy c$, the requirement
+  is the one that $\{\sy e^+(x)\}$ presents, the literals $\sy e^-(t)$ for
+  all terms $t$. Against $T$, the label $\sy e^+(x)$ is complementary to
+  $\sy e^-(\sy b)$, so neither that list nor $[\sy e^-(\sy b)]$ is
+  complete alone, and the interaction linking them is not solvable, since
+  the values $\sy e^+(\sy a)$ and $\sy e^-(\sy b)$ have the arguments
+  $\sy a$ and $\sy b$, which do not unify. Only $[\sy d]$ remains
+  (Figure~\ref{fig:labels}):
+  \begin{leftdisplay}
+  r\bigl((P_{\sy c} + T)_{\Sym}\bigr) = [\sy d] = r\bigl((P +
+  T)_{\Sym}\bigr),
+  \end{leftdisplay}
+  whereas feeding back the plain residual $[\sy e^+(\sy a)]$, as a plain
+  programme, gives $[\sy e^+(\sy a)] + [\sy e^-(\sy b)] + [\sy d]$.
+\item \emph{Requirement.} Take the drop-out example,
+  Example~\ref{ex:eligibility}(2): $P = K + G$ and $T = [\sy e^-]$. The
+  execution on $\sy c$ drops $K$, so $P_{\sy c}$ has the one clause $G$,
+  labelled by itself, and the requirement that the expressions of $P$
+  present; pruned for $\sy c$, it is the one that
+  $\{\sy e^+, \sy b^+, \sy b'^+\}$ presents. Against $T$, the literal
+  $\sy e^-$ lies in it, required by the expression $\sy e^+$ of $K$, but is
+  complementary to no literal of $G$, so $[\sy e^-]$ is never complete,
+  while $G$ is:
+  \begin{leftdisplay}
+  r\bigl((P_{\sy c} + T)_{\Sym}\bigr) = G = r\bigl((P + T)_{\Sym}\bigr),
+  \end{leftdisplay}
+  whereas feeding back $G$ as a plain programme gives $[\sy e^-] + G$.
+\end{enumerate}
+\end{example}
+% status: partly Lean: item 1 for the pruned form of P_c, with the
+% requirement presented by {e^+(x)}, given as computed here by hand
+% (LabelsAtWork.hidden): [d] is the only class against T
+% (LabelsAtWork.class_eq_dClass), and r((P + T)_S) = [d]
+% (Examples.Eligibility.direct_maximal), at main 8438f77d; by hand: the
+% computation of P_c and its pruning, and item 2, proof in the paper
+
+Lean checks item~(1) for the pruned form of $P_{\sy c}$, given as computed
+here: $[\sy d]$ is the only class against $T$, on both sides.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[node distance=9mm]
+\node[ts star=2, anchor=west] (ce) at (0,0)
+  {$\sy c^-(x)$\nodepart{two}$\sy e^+(x)$};
+\node[ts star, right=of ce] (ca) {$\sy c^+(\sy a)$};
+\draw[ts link] (ce.one south) to[bend right=40]
+  node[ts colour, below] {$\sy c$} (ca.south);
+\draw[ts arrow] ($(ca.east)+(5mm,0)$) --
+  node[ts colour, above] {on $\sy c$} ++(14mm,0) coordinate (out);
+\node[ts star, anchor=west] (lab) at ($(out)+(4mm,0)$)
+  {$(\sy e^+(\sy a) \mid \sy e^+(x))$};
+\node[ts note, anchor=north west] at ($(lab.south west)+(0,-2mm)$)
+  {requirement presented by\\
+  $\{\sy c^-(x), \sy e^+(x), \sy c^+(\sy a)\}$;\\
+  pruned, by $\{\sy e^+(x)\}$};
+\node[ts star, anchor=west] (lab2) at (0,-27mm)
+  {$(\sy e^+(\sy a) \mid \sy e^+(x))$};
+\node[ts star, right=12mm of lab2] (eb) {$\sy e^-(\sy b)$};
+\node[ts star, right=7mm of eb] (d) {$\sy d$};
+\draw[ts link] (lab2.north) to[bend left=30]
+  node[ts colour, above] {$\sy e$} (eb.north);
+\node[ts note, anchor=west] at ($(d.east)+(6mm,0)$) {only class: $[\sy d]$};
+\node[ts note, anchor=north west] at ($(lab2.south west)+(0,-2.5mm)$)
+  {labels $\sy e^+(x)$ and $\sy e^-(\sy b)$ complementary: a link; values
+  $\sy e^+(\sy a)$ and $\sy e^-(\sy b)$: not solvable};
+\end{tikzpicture}
+\caption{Labels at work (Example~\ref{ex:labels-at-work}(1)). Top: the
+execution on $\sy c$ of $P = [\sy c^-(x), \sy e^+(x)] + [\sy c^+(\sy a)]$
+keeps the expression $\sy e^+(x)$ as the label of the value
+$\sy e^+(\sy a)$, and the requirement that the expressions of $P$ present,
+whose literals on $\sy c$ may be pruned. Bottom: against
+$[\sy e^-(\sy b)] + [\sy d]$ the label is still complementary to
+$\sy e^-(\sy b)$, so neither list is complete alone, and the interaction
+linking them is not solvable; as in the direct execution of
+Figure~\ref{fig:instantiation}, $[\sy d]$ is the only class.}
+\label{fig:labels}
+\end{figure}
+
+Execution that remembers keeps, beside the values, the labels, the
+requirement and the symmetries, and it is again a programme. Under
+completeness the sets of plain residuals need no labels
+(Theorem~\ref{thm:closure}); under structural maximality all three kinds
+of information are needed. Whether they suffice is the question of
+Section~\ref{sec:staging}: when the context is free of the symbols executed
+first, is the staged execution equivalent to the direct one?

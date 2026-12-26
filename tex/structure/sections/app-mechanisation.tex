@@ -1,49 +1,57 @@
-% Part F writes this file.
+% The coordinator writes this file at integration.
 \section{Mechanisation and computed checks}\label{app:mechanisation}
 
 Which results of this paper has a machine checked? A Lean~4 library
-\cite{TSRepo}, at commit \texttt{8438f77d}, and at commit
-\texttt{07c0a0c4} for Theorems~\ref{thm:staging}, \ref{thm:forgetting}
-and~\ref{thm:weights}, and at commit \texttt{0f77330f} for
-Theorem~\ref{thm:one-configuration} and Lemma~\ref{staging:lem:maps}, and at
-commit \texttt{c5167492} for Lemma~\ref{lem:selection-monoid}(1), and at
-commit \texttt{4310187b} for
-Lemma~\ref{staging:lem:products}, and at commit \texttt{5a3218c1} for
-Theorem~\ref{thm:families} and Lemma~\ref{staging:lem:maps} on families and
-executions, and at commit \texttt{29fe0bae} for the rest of
-Lemma~\ref{staging:lem:maps}, and at commit \texttt{12962cf9} for
-Theorem~\ref{thm:marked-stage}, and at commit \texttt{44465ebe} for
-Lemma~\ref{lem:selection-monoid}(3), Lemma~\ref{staging:lem:lone} and
-Theorem~\ref{thm:multiplicities}, and at commit \texttt{797da7cd} for
-Proposition~\ref{prop:coherence} and Theorem~\ref{thm:multiplicities}(3), and
-at commit \texttt{bbf845f4} for Lemma~\ref{lem:extension},
-formalises the calculus of
-Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
-of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
-the others are proved by hand. Its core depends on Lean alone, and a second
-package on Mathlib and the core; its continuous integration treats every
-warning as an error and admits no axiom beyond Lean's three standard ones.
-Its general objects are programmes whose groups are trivial, with
-presented requirements at commit \texttt{8438f77d} and any requirement from
-commit \texttt{ade8d9eb} on, and without weights or degrees; the second
-package adds the groups of the classes of one execution, weights and
-degrees, and the contraction systems of Section~\ref{staging:sec:systems},
-with the products of finite families, selections, marked matchings,
-families and executions, expansion and collapse, multiplicities, and the
-coherence of expansions; and the polynomials over groupoids of
-Section~\ref{sec:polynomials}, with their extensions.
-Table~\ref{tab:computed} lists the computed
-checks. The repository, at the tag
-\papertag{} of this paper, holds in the folder
-\texttt{tex/structure/record} the declarations and what they prove, item by
-item, and the inventory of the computed checks, and in the folder
-\texttt{tex/structure/checks} the scripts of the first three checks, the logs
-of their runs and how to run them.
+\cite{TSRepo}, at commit \texttt{8438f77d}, formalises the calculus of
+Section~\ref{sec:calculus} and proves the results of Table~\ref{tab:lean},
+as stated or in the reading that the table gives; the others are proved by
+hand. The declarations added since are cited at later commits: those for
+Theorems~\ref{thm:staging}, \ref{thm:forgetting} and~\ref{thm:weights}
+and Lemma~\ref{lem:orbit-stabiliser} at \texttt{07c0a0c4}, for
+Lemma~\ref{lem:selection-monoid}(1) at \texttt{c5167492}, for
+Theorem~\ref{thm:one-configuration} and Lemma~\ref{staging:lem:maps} at
+\texttt{0f77330f}, for Lemma~\ref{staging:lem:products} at
+\texttt{4310187b}, for Theorem~\ref{thm:families} and
+Lemma~\ref{staging:lem:maps} on families and executions at
+\texttt{ff589a3a}, for the rest of Lemma~\ref{staging:lem:maps}(2) and
+its~(3) at \texttt{67ceca11}, for Theorem~\ref{thm:marked-stage} and a
+step of the proof of Lemma~\ref{context:lem-closure}(1) at
+\texttt{868a9ec7}, for Lemma~\ref{lem:selection-monoid}(3),
+Lemma~\ref{staging:lem:lone} and Theorem~\ref{thm:multiplicities} at
+\texttt{0cf01c7e}, for Proposition~\ref{prop:coherence} and
+Theorem~\ref{thm:multiplicities}(3) at \texttt{9da3e6ba}, and for
+Lemma~\ref{lem:extension} at \texttt{47ff7be4}.
+Its core depends on Lean alone, and a second package on Mathlib and
+the core; its continuous integration treats every warning as an error and
+admits no axiom beyond Lean's three standard ones. Its general objects are
+programmes whose groups are trivial, with presented requirements at commit
+\texttt{8438f77d} and any requirement from commit \texttt{ade8d9eb} on,
+without weights or degrees; the second package adds the groups of the
+classes of one execution, weights and degrees, and the contraction
+systems of Section~\ref{staging:sec:systems}, with the products of finite
+families, selections, marked matchings, families and executions,
+expansion and collapse, multiplicities, and the coherence of expansions;
+and the polynomials over groupoids of Section~\ref{sec:polynomials}, with
+their extensions.
+Table~\ref{tab:computed} lists
+the computed checks. The repository, at the tag \papertag{} of this paper,
+holds in the folder \texttt{tex/structure/record} the declaration list,
+which says what the declarations prove, item by item, names those that no
+item covers and says what is by hand, and the inventory of the computed
+checks; and in the folder \texttt{tex/structure/checks} the scripts of the first two
+checks and of one check for the record \cite{StructureRecord}, the logs of
+their runs and how to run them. The declaration list also covers the
+results that moved to the record, to the maximality supplement
+\cite{MaximalitySupplement} and to the note on Eng and Seiller's statements
+\cite{SourcesNote}.
 
+% This table is taller than a page, so it is a longtable. Its third column
+% has the width that tabularx gave its X column, so that every cell breaks
+% as it did in the float.
 \begingroup
 \footnotesize
 \begin{longtable}{@{}L{0.33\textwidth}L{0.1\textwidth}%
-  L{\dimexpr 0.57\textwidth-4\tabcolsep\relax}@{}}
+  L{\dimexpr 0.57\textwidth - 4\tabcolsep\relax}@{}}
 \toprule
 Result & Items & What Lean proves \\
 \midrule
@@ -56,10 +64,8 @@ Result & Items & What Lean proves \\
 \bottomrule
 \endfoot
 \bottomrule
-\caption{The results that the Lean library proves. The items are those of
-the declaration list in the repository, which also names the declarations
-that no item covers and says what is by hand; ``package'' refers to its
-section on the second package.}
+\caption{The results that the Lean library proves, with their items in the
+declaration list; ``package'' refers to its section on the second package.}
 \label{tab:lean}
 \endlastfoot
 Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
@@ -68,7 +74,8 @@ Definitions~\ref{def:completion}, \ref{def:execution}
   and~\ref{def:forget}, for plain programmes & F7 &
   execution, for every completion; the plain residual of a class does not
   depend on its representative or on the unifier \\
-Proposition~\ref{prop:embedding}; Fact~\ref{fact:covers};
+Definition~\ref{def:interaction} and the reading after it, for plain
+  programmes; Fact~\ref{fact:covers};
   Example~\ref{ex:labels-at-work}(1) & F45, F34, F48 &
   the two executions of plain programmes agree; covers, for plain
   programmes; the example \\
@@ -96,23 +103,24 @@ Theorem~\ref{thm:families}; Lemma~\ref{staging:lem:maps}(1) and part
   does; with the positions outside a matching a subtype, selections that
   give marks to every pair of types, an equivalence of groupoids a functor
   that is full, faithful and essentially surjective, the isomorphism of Cut
-  after the union with the identity towards the identity, Cut indexed by the
-  numbers of the components, and connectedness including nonemptiness \\
+  after the union with the identity towards the identity, and Cut indexed by
+  the numbers of the components \\
 Lemma~\ref{staging:lem:maps}(2), the rest, and~(3) & package &
   as stated, for every contraction system with \textup{(C2)}: the induced
-  maps keep identities and composites, an isomorphism over $\Rk$ between two
-  maps induces one between the induced maps, and equivalences over $\Rk$ go
+  maps keep identities and composites, an isomorphism of maps induces one
+  between the induced maps, and equivalences over $\Rk$ go
   to equivalences over $\Rk$; with two maps over $\Rk$ equal when their
   functors are and their bijections agree, and an equivalence of groupoids a
   functor that is full, faithful and essentially surjective \\
 Theorem~\ref{thm:marked-stage}; Definition~\ref{def:expand} & package &
   the theorem as stated, for every contraction system with
   \textup{(C1)}--\textup{(C4)} and every groupoid over $\Rk$; with
-  $\Expand$, as in the proof, $\Merge$ after $\Econf_{\sel'}(\Union)$
-  restricted to the executions, its naturality an equality of maps over
-  $\Rk$, $\Collapse$ a functor through the full faithfulness of $\Expand$,
-  which restricts a morphism to each first-stage component, and a map over
-  $\Rk$ through a quasi-inverse, with the bijections
+  $\Expand$, as in the proof, $\Merge$ after $\Econf_{\sel'}(\Union)$,
+  restricted to the executions in~(2), its naturality and that of its
+  restriction equalities of maps over $\Rk$, $\Collapse$ a functor
+  through the full faithfulness of $\Expand$, which restricts a morphism
+  to each first-stage component, and a map over $\Rk$ through a
+  quasi-inverse, with the bijections
   $(u, q) \mapsto (D, (u, q))$ on residuals,
   the first-stage components numbered from~$0$, the isomorphisms of~(3)
   towards the identities, the positions outside a matching a subtype,
@@ -127,7 +135,8 @@ Lemma~\ref{lem:selection-monoid}(3); Lemma~\ref{staging:lem:lone} & package &
   matching a subtype, the naturality an equality of maps over $\Rk$,
   selections that give marks to every pair of types, and an equivalence of
   groupoids a functor that is full, faithful and essentially surjective \\
-Theorem~\ref{thm:multiplicities}(1), (2) and~(4) & package &
+Theorem~\ref{thm:multiplicities}(1), (2) and the first part of~(4) &
+  package &
   as stated, for every contraction system with \textup{(C1)}--\textup{(C4)}
   and every groupoid over $\Rk$; with $\Expand$ and $\Collapse$ those of
   Theorem~\ref{thm:marked-stage} and $\iota_X$ that of
@@ -135,8 +144,9 @@ Theorem~\ref{thm:multiplicities}(1), (2) and~(4) & package &
   equations of Lemma~\ref{lem:selection-monoid}(3) by the identity on
   executions, $\simeq$ in~(4) an equivalence over $\Rk$ that keeps weights
   and degrees, each from a two-stage execution to
-  $\Int_{(1_A + 1_B, \selr)}(X)$, and $n \ge 1$ executions on $A$ the execution of
-  $(A, \selr)$ applied $n$ times; the stellar form is by hand \\
+  $\Int_{(1_A + 1_B, \selr)}(X)$, and $n \ge 1$ executions on $A$ the
+  execution of $(A, \selr)$ applied $n$ times; the last part of~(4) and the
+  stellar form are by hand \\
 Proposition~\ref{prop:coherence};
   Theorem~\ref{thm:multiplicities}(3) & package &
   for every contraction system with \textup{(C1)}--\textup{(C4)} and every
@@ -151,13 +161,20 @@ Proposition~\ref{prop:coherence};
   every pair of types; the pseudo-actions, the renamings in the theorem and
   the statement for programmes are by hand \\
 Theorem~\ref{thm:staging} & package &
-  for $X$ whose groups are trivial and $W$ free of $A$: expansion is an
-  equivalence of groupoids from $\Int_B(X_A + W)$ onto
-  $\Int_{A \cup B}(X + W)$, with collapse as its quasi-inverse, that keeps
-  weights and degrees, and residuals up to variants \\
-Theorem~\ref{thm:algebra}, for trivial groups & F47, F49 &
+  for $X$ whose groups are trivial, every $A$ and $B$ and $W$ free of $A$,
+  read on a skeletal presentation of $X_A$: expansion is an equivalence of
+  groupoids from the accepted interactions of $(X_A + W)_B$ onto those of
+  $(X + W)_{A \cup B}$, with collapse as its quasi-inverse; both keep
+  weights and degrees; expansion keeps residuals up to variants and is a
+  bijection on classes; for $A \subseteq B$ and every $W$, the fully
+  faithful half of the separation part \\
+Corollary~\ref{cor:laws}, for trivial groups & F47, F49 &
   with the groups of the classes forgotten: sums, congruence, executing
   twice, associativity and idempotence \\
+Section~\ref{staging:sec:programmes}, paragraph \emph{Executing part of a
+  plain programme} & F50 & with the groups forgotten, under
+  \cond{private}: the same plain residuals, and the same counts under
+  $\rigpub{A}{B}$ \\
 Lemma~\ref{lem:extension}; Definitions~\ref{def:over}, \ref{def:polynomial}
   and~\ref{def:extension} & package &
   as stated, for every polynomial and every groupoid over~$I$; with a
@@ -170,39 +187,45 @@ Lemma~\ref{lem:extension}; Definitions~\ref{def:over}, \ref{def:polynomial}
   disjoint union a functor from the sum of the two parts, bijective on
   objects and fully faithful \\
 \midrule
-Definition~\ref{def:readings}; Remark~\ref{rem:finite} & F8, F9, F13 &
+Definition~\ref{def:readings}; Example~\ref{ex:abstract-group} &
+  F8, F9, F13 &
   the comparisons of executions on sets and on counts; the covers of the
-  loop, pairwise not isomorphic, and their automorphisms, the rotations \\
+  loop $[\sy b^+(x), \sy b^-(x)]$, pairwise not isomorphic, and their
+  automorphisms, the rotations \\
 Theorem~\ref{thm:forgetting} & F46, package &
-  for trivial groups and every $A$ and $B$: (1); (2), the fibres and the
-  counts, also refined by degree; (3), with plain programmes as probes,
-  and the tree and finite cases \\
+  for trivial groups and every $A$ and $B$: (1); in (2), the fibres and
+  the counts, for every reading of residuals that does not separate
+  variants, and by degree; (3), with plain probes, and the tree and finite
+  cases; the residuals of (4), and its counts beside plain contexts under
+  $\rigpub{H}{\Sym}$ \\
 Theorem~\ref{thm:weights} & package &
-  for trivial groups, with weights and degrees on the indices: (3), for
-  every $A$ and $B$; (1) for $Z = Y + W$, with $Y$ a skeletal presentation
-  of $X_A$ and $W$ free of $A$ \\
+  for trivial groups: (1) for $Y + W$, with $Y$ a skeletal presentation of
+  $X_A$ and $W$ free of $A$, at each degree and summed over the degrees;
+  (3) for every $A$ and $B$, with its second identity at each degree and
+  summed over the degrees \\
+Lemma~\ref{lem:orbit-stabiliser} & package &
+  for $Y + W$, with $Y$ a skeletal presentation of $X_A$ and trivial
+  groups: the first identity, for $A \subseteq B$ or $W$ free of $A$; the
+  second, over a fibre of the comparison, for $A \subseteq B$; the last
+  sentence, for $W$ free of $A$, at each degree and summed over the
+  degrees \\
 Lemma~\ref{lem:rigidity} & F40 & as stated \\
 \midrule
-Examples~\ref{ex:competition}, \ref{ex:eligibility}, \ref{ex:symmetry}
-  and~\ref{ex:tripleA}; Proposition~\ref{prop:irredundance} &
-  F10--F15, F35, C1 &
-  the witnesses of the mechanisms, under each completion, and the stuck
-  list behind drop-out \\
-Theorems~\ref{thm:closure} and~\ref{thm:closure-counting} & C2--C5 &
-  as stated, and the witnesses that their hypotheses are needed \\
-Proposition~\ref{prop:H}; Remark~\ref{rem:mll} & F50, C6 & as stated \\
+Examples~\ref{ex:competition}, \ref{ex:eligibility}
+  and~\ref{ex:symmetry}; Table~\ref{tab:mechanisms} &
+  F10--F15, C1 &
+  the witnesses of the mechanisms, under each completion \\
+Theorem~\ref{thm:closure} & C2--C5 &
+  (1); (2) under \cond{private}, and its inclusion; (3); and the
+  witnesses that their hypotheses are needed \\
 \midrule
 Fact~\ref{fact:maximality} & F32 & as stated \\
-Definition~\ref{def:expansion}, Theorem~\ref{thm:surjection},
-  Corollary~\ref{cor:surjection} & F36--F38 &
-  as stated, and under completeness with \cond{private} \\
-Propositions~\ref{prop:split} and~\ref{prop:rig-finite},
-  Corollaries~\ref{cor:inclusions}, \ref{cor:finite}
-  and~\ref{cor:ground} & F36, F39, F41--F44 &
-  as stated; Corollary~\ref{cor:ground} on sets also without
-  groundness \\
-Propositions~\ref{prop:classification} and~\ref{prop:symbols}; located
-  linear programmes & F28, F30 & as stated \\
+Definition~\ref{def:expansion}, Lemmas~\ref{lem:expansion}
+  and~\ref{lem:plain-collapse}, Theorem~\ref{thm:surjection},
+  Corollary~\ref{cor:surjection} & F36--F38, F42 &
+  as stated, the finite case of the corollary included, and under
+  completeness with \cond{private} \\
+Proposition~\ref{prop:rig-finite} & F41 & as stated \\
 The statements of ES2022 and of Eng's thesis that fail \cite{SourcesNote} &
   F2, F3, F5, F6, F16--F27 &
   the readings of their definitions; each failure on its
@@ -218,8 +241,8 @@ The statements of ES2022 and of Eng's thesis that fail \cite{SourcesNote} &
 \toprule
 Result & What is computed, and the outcome \\
 \midrule
-Theorem~\ref{thm:staging}, with Corollary~\ref{cor:laws},
-  Theorem~\ref{thm:weights} and Proposition~\ref{prop:privacy} &
+Theorem~\ref{thm:staging}, with Corollary~\ref{cor:laws} and
+  Theorem~\ref{thm:weights} &
   both sides, class by class, on ground programmes with groups and
   kernels, up to $7$ leaves: $8$ by hand and $1{,}138$ random or targeted,
   which agree where the hypotheses hold; three broken comparisons, on $400$
@@ -228,62 +251,29 @@ Theorem~\ref{thm:multiplicities} &
   the wire, to degree~$5$; on $390$ programmes with variables, to
   degree~$3$, the $2^k$ splittings, the series of two and three stages,
   commutation and two mutants: agreement, and the mutants are told apart \\
-Proposition~\ref{one-partner:room} &
-  the numbers of its proof for $K \le 8$ from its recursions, and the
-  recursions against the definitions: agreement \\
-Proposition~\ref{prop:privacy} &
-  with (P2) on $A \setminus B$ only, both sides, on small programmes up to
-  degree~$4$: agreement \\
+Theorem~\ref{thm:staging}: (P2) is needed only on $A \setminus B$ &
+  both sides, on small programmes up to degree~$4$: agreement \\
 Theorem~\ref{thm:counts-compose}, against
   Definition~\ref{def:character} &
   brute force on kernels, both completions, cycles with holonomy and the
   group $D_4$: no mismatch in more than $4{,}000$ pairs $(K, y)$ \\
-Proposition~\ref{prop:cycle-types}, Theorem~\ref{thm:wheels},
-  Corollary~\ref{thm:gassmann} &
-  the example, reproduced; for the subgroups of $\mathfrak{S}_2$ to
-  $\mathfrak{S}_4$, as many classes beside the wheels as double cosets; for
-  those of $\mathfrak{S}_1$ to $\mathfrak{S}_6$, the same numbers of double
-  cosets exactly for Gassmann-equivalent subgroups; the Gassmann pairs in
+Theorem~\ref{thm:wheels}, Corollary~\ref{cor:factoring}(3) &
+  for the subgroups of $\mathfrak{S}_2$ to $\mathfrak{S}_4$, as many
+  classes beside the wheels as double cosets; for those of
+  $\mathfrak{S}_1$ to $\mathfrak{S}_6$, the same numbers of double cosets
+  exactly for Gassmann-equivalent subgroups; the Gassmann pairs in
   $\mathfrak{S}_6$ to $\mathfrak{S}_8$ agree, one of them beside $13$
   contexts \\
 Theorem~\ref{thm:full-counts} & its probes, in $14$ cases: agreement; with
   labels forgotten, a witness beside $6$ contexts: equal counts \\
 Theorem~\ref{thm:full-weights} & the probe reading, for three modules to
   degree~$3$: agreement \\
-The answer on the families $(V_4, V_4, 1)$ and $(C_2, C_2, C_2)$ over
-  $L_4$ (Section~\ref{sec:conclusion}) &
-  for the families, characters, weights, and classes beside all wheels:
-  equal; for the lemmas of the answer, actions and quotients in $700$
-  trials: every action free and every quotient solvable; the invariant
-  double covers of a class with group $V_4$: $7$, all with groups of
-  order~$8$ \\
-Question~\ref{q:closed-finite} & searches over hundreds of thousands of
-  small finite ground programmes: no pair found \\
-Theorem~\ref{thm:caps} &
-  with the other limits that survive under completeness, both completions,
-  up to degree~$4$: agreement \\
-Theorems~\ref{thm:masking-linear} and~\ref{thm:masking} &
-  $8$ orders and $7$ monoids, and $60$ random derivation systems:
-  agreement, with no failure \\
-Theorem~\ref{plain:thm-twists-generate},
-  Lemma~\ref{plain:lem-readings-hexagon} and
-  Example~\ref{plain:ex-one-instance} &
-  all the matchings beside the eleven contexts, for $Z_1$ and $Z_2$ of
-  Theorem~\ref{context:thm-groups-see-more} and $Z_3$ and $Z_4$ of the
-  example: no mismatch with the lemma; $Z_1$ and $Z_2$ agree beside all
-  eleven, and $Z_3$ and $Z_4$ beside the ten block contexts, with $3{,}414$
-  and $3{,}406$ classes beside the parallel context \\
-Corollary~\ref{plain:cor-twists-decide}(3) &
-  searches for a programme with another character and the same counts, for
-  $704$, $27{,}000$ and $21{,}600$ programmes in bounded ranges: no
-  mismatch with the criterion \\
-Example~\ref{context:ex-labels-values} &
-  the modules over $L_1$ and $L_2$ beside six plain contexts: equal counts
-  \\
+Theorem~\ref{thm:masking} &
+  $60$ random derivation systems: agreement, with no failure \\
 \bottomrule
 \end{tabularx}
 \caption{The computed checks, evidence on finite examples, not proofs. The
-record describes each; the scripts of the first three are in the
-repository.}
+inventory in the repository describes each, with the checks for the
+companions; the scripts of the first two are in the repository.}
 \label{tab:computed}
 \end{table}
