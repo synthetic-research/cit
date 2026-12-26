@@ -23,8 +23,10 @@ groupoid `R_k` of configurations, `S y` is the set of positions of the configura
   element.
 * `PairProperty S M`: a property of marked pairs kept by the morphisms of families;
   `PairProperty.Elements`: the groupoid of the families with marked pairs that have it, the
-  category of elements of `pairSets P`; `PairProperty.connected`: those whose pairs connect the
-  members (`FamConnected`, through the relation `Meets` of two members joined by a pair).
+  category of elements of `pairSets P`; `PairProperty.elementsMap` and
+  `PairProperty.elementsMapFullyFaithful`: when `P` implies `Q`, the groupoid of `P` among those
+  of `Q`, full and faithful; `PairProperty.connected`: those whose pairs connect the members
+  (`FamConnected`, through the relation `Meets` of two members joined by a pair).
 * `IndexedFamily.union G`: the union of finitely many families, indexed by the pairs `(j, v)`; the
   families and the type of their numbers have their indices in one universe `t`;
   `unionMarkedPairs`: the union of marked pairs, one set for each family, with the mark `0` on the
@@ -277,6 +279,23 @@ along. -/
 theorem val_eq_map_of_hom {P : PairProperty S M} {e e' : P.Elements} (f : e ⟶ e') :
     e'.val.1 = e.val.1.map f.hom :=
   (congrArg Subtype.val f.map_val).symm
+
+/-- **The groupoid of a property among those of a weaker one**: when `P` implies `Q`, an element
+of `P.Elements` is one of `Q.Elements`, with the same family and marked pairs, and a morphism is
+the same morphism of families. -/
+noncomputable def elementsMap {P Q : PairProperty S M} (h : ∀ F A, P.holds F A → Q.holds F A) :
+    P.Elements ⥤ Q.Elements where
+  obj e := Functor.elementsMk _ e.obj ⟨e.val.1, h _ _ e.val.2⟩
+  map g := ⟨g.hom, Subtype.ext ((pairSets_map_val _ _ _).trans (val_eq_map_of_hom g).symm)⟩
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+/-- The reading of the groupoid of a property among those of a weaker one is full and faithful. -/
+noncomputable def elementsMapFullyFaithful {P Q : PairProperty S M}
+    (h : ∀ F A, P.holds F A → Q.holds F A) : (elementsMap h).FullyFaithful where
+  preimage g := ⟨g.hom, Subtype.ext ((pairSets_map_val _ _ _).trans (val_eq_map_of_hom g).symm)⟩
+  map_preimage _ := rfl
+  preimage_map _ := rfl
 
 end PairProperty
 

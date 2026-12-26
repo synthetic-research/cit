@@ -27,7 +27,9 @@ to `Λ` (`LabelledProgramme.series_eq_map`, `map_algebraExecution`).
   groupoid `Int_{B,R}(X)` of the accepted interactions and their isomorphisms, with finite
   hom-sets (Paper I, Proposition 3.14(1), STR-031).
 * `toAccepted`, `toAcceptedFullyFaithful`, `acceptedEquiv` and `essSurj_toAccepted`: the stellar
-  reading of the groupoid (Paper I, Lemma 4.12).
+  reading of the groupoid (Paper I, Lemma 4.12), through `IndexedFamily.PairProperty.elementsMap`,
+  since an accepted interaction is a connected interaction of the selection `(B, R)`
+  (`connected_of_acceptedOn`).
 * `residualFunctor` and `residualFunctor_map_apply`: **the residual functor**
   `res : Int_{B,R}(X) → Rcat` (Definition 4.7(3) and (4); Paper I, Proposition 3.14(2)), which
   sends an isomorphism to the restriction of its occurrence map.
@@ -51,8 +53,8 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `labelledSystem_typesKept`, `labelledSystem_natural` and `labelledSystem_unitary`
 (`LabelledContractionSystem.lean`); `Label` and `PlacedLabelledList.toConfiguration`
 (`PlacedLabelledConfiguration.lean`); and `labelledSystem_series_interactions`
-(`LabelledExecutions.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
-`pairSupport` (`ContractionSystem.lean`); `mem_positions_smul` (`Classes.lean`); `selectionOn`
+(`LabelledExecutions.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`: `pairSupport`
+(`ContractionSystem.lean`); `mem_positions_smul` (`Classes.lean`); `selectionOn`
 (`SelectedContractions.lean`); `GroupoidOver.FamPos`, `posMap`, `positionsFunctor` and
 `IsFamMatching` (`PlacedFamilies.lean`); `GroupoidOver.interactionProperty` (`Interactions.lean`);
 `GroupoidOver.famContract`, `famContract_image`, `famResidual_eq_smul`, `placementPerm`,
@@ -64,8 +66,8 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 (`WeightedStaging.lean`). From `TranscendentalSyntaxMathlib/Algebra/`: `GroupoidOver`
 (`GroupoidsOver.lean`); `IndexedFamily` and `ValuedGroupoid.indexedFamilies`
 (`IndexedFamilies.lean`); and `IndexedFamily.posMap_id`, `posMap_comp`, `famConnected_image`,
-`MarkedPairs`, `PairProperty`, `PairProperty.pairSets_map_val` and
-`PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`). No core declaration is used.
+`MarkedPairs`, `PairProperty`, `PairProperty.elementsMap`, `PairProperty.elementsMapFullyFaithful`
+and `PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`). No core declaration is used.
 -/
 
 namespace Contraction
@@ -147,26 +149,35 @@ theorem famContract_ne_zero_of_mem (e : X.InteractionGroupoid B R) :
   (X.acceptedOn_iff.1 e.val.2).2
 
 variable (B R) in
+/-- The links of an accepted interaction, read over `R_k`, are a connected interaction matching of
+the selection `(B, R)` (`acceptedOn_iff`). -/
+theorem connected_of_acceptedOn (F : IndexedFamily.{u', 0} I)
+    (A : IndexedFamily.MarkedPairs X.toProgramme.toGroupoidOver.positionsFunctor Unit F)
+    (h : (X.acceptedProperty B R).holds F A) :
+    (X.toProgramme.toGroupoidOver.interactionProperty
+      ((labelledSystem k Symbol Pos).selectionOn B R)).connected.holds F A :=
+  (X.acceptedOn_iff.1 h).1
+
+variable (B R) in
 /-- **The stellar reading of the interaction groupoid** (Paper I, Lemma "The stellar reading"):
 `Int_{B,R}(X)` goes to the groupoid `Accepted B R` of `X` read over `R_k`, its connected
 interaction matchings of the selection `(B, R)` whose contraction is not `0`, with the same
 families, links and morphisms. -/
 noncomputable def toAccepted :
     X.InteractionGroupoid B R ⥤ X.toProgramme.toGroupoidOver.Accepted B R where
-  obj e := ⟨Functor.elementsMk _ e.obj ⟨e.val.1, (X.acceptedOn_iff.1 e.val.2).1⟩,
+  obj e := ⟨(IndexedFamily.PairProperty.elementsMap (X.connected_of_acceptedOn B R)).obj e,
     (X.acceptedOn_iff.1 e.val.2).2⟩
-  map g := InducedCategory.homMk ⟨g.hom, Subtype.ext
-    ((IndexedFamily.PairProperty.pairSets_map_val _ _ _).trans
-      (IndexedFamily.PairProperty.val_eq_map_of_hom g).symm)⟩
+  map g := InducedCategory.homMk
+    ((IndexedFamily.PairProperty.elementsMap (X.connected_of_acceptedOn B R)).map g)
   map_id _ := rfl
   map_comp _ _ := rfl
 
 variable (B R) in
 /-- The stellar reading of the interaction groupoid is full and faithful. -/
 noncomputable def toAcceptedFullyFaithful : (X.toAccepted B R).FullyFaithful where
-  preimage g := ⟨g.hom.hom, Subtype.ext
-    ((IndexedFamily.PairProperty.pairSets_map_val _ _ _).trans
-      (IndexedFamily.PairProperty.val_eq_map_of_hom g.hom).symm)⟩
+  preimage g :=
+    (IndexedFamily.PairProperty.elementsMapFullyFaithful (X.connected_of_acceptedOn B R)).preimage
+      g.hom
   map_preimage _ := rfl
   preimage_map _ := rfl
 
