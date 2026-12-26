@@ -50,17 +50,19 @@ does. `P_1` gives the duals (a') and (b')."
   distinct variables by the previous step: the literal shares its variable with a literal of its
   atom and the other sign outside `b`, the paper's (a) and (a'). So each variable occurs in
   exactly two literals, of one atom and dual signs.
-* **(S2), the end** (`NormalFamily.notMem_of_x_eq`, `exists_eq_prod_wires`): by (S1), the two
-  literals of a variable lie at leaves in different blocks of every switching; so every
-  configuration of nonzero weight of a uniform point is a product of wires `[a⁺(y), b⁻(y)]`
-  (`CfgWires.wireConfiguration`), one for each variable, between leaves of one atom in different
-  blocks of every switching, by the products of families of pairs of `Cfg/GroundTests.lean`
-  (`Configuration.ofFamily_eq_prod_pairs`, `CfgWires.mk_wire_var`).
+* **(S2), the end** (`NormalFamily.notMem_of_x_eq`, `NormalFamily.exists_eq_prod_wires`,
+  `exists_eq_prod_wires`): by (S1), the two literals of a variable lie at leaves in different
+  blocks of every switching; so every configuration of nonzero weight of a uniform point is a
+  product of wires `[a⁺(y), b⁻(y)]` (`CfgWires.wireConfiguration`), one for each variable, between
+  leaves of one atom in different blocks of every switching: for each normal family, the wires of
+  its positive literals and their partners, by the products of families of pairs of
+  `Cfg/GroundTests.lean` (`Configuration.ofFamily_eq_prod_pairs`, `CfgWires.mk_wire_var`).
 * **Toward step (S3)** (`exists_wiredLeaves`): for a block `b` of a switching and a leaf `q₀`
   outside it, the leaves of `b` whose literals are wired to `q₀` form one set, the same in every
   configuration: all literals at such a leaf are wired to `q₀`, in every configuration, or none
   is. With `NormalFamily.exists_partner` and `NormalFamily.eq_or_eq_of_x_eq`, all literals at a
-  leaf of `b` go to one leaf, the first step of the paper's (S3).
+  leaf of `b` go to one leaf, the first step of the paper's (S3), which `WireLinkings.lean`
+  proves.
 
 The paper tests all leaves of `γ` of one sign outside `b` at once, by `P_0` or `P_1`, and counts
 the matchings of the ground tests without asking for distinct variables. Here the composite of
@@ -738,23 +740,23 @@ theorem NormalFamily.notMem_of_x_eq {G : Formula Sym} {Γ : List (Formula Sym)}
     {b : Finset Sym} (hb : b ∈ w.blocks) (hk : N.a k ∈ b) : N.a k' ∉ b := fun hk' =>
   hne (N.injOn_of_mem_blocks hd hf hK w hb hk' hk hxx)
 
-/-- **A product of wires** (the end of step (S2): "So each variable occurs in exactly two
-literals, at dual leaves of one atom in different blocks of every switching: `K` is a product of
-wires"): every configuration of nonzero weight of a uniform point is the product of the wires
-`[a⁺(y), b⁻(y)]` (`CfgWires.wireConfiguration`) of a multiset of pairs `(a, b)` of leaves of one
-atom, `a` positive and `b` negative, in different blocks of every switching. -/
-theorem exists_eq_prod_wires (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
-    (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
+/-- **A product of wires, for one normal family** (the end of step (S2)): in a configuration of
+nonzero weight of a uniform point, each literal `k` shares its variable with another literal
+`P k`, of its atom and the other sign (the only one, by `NormalFamily.exists_partner_unique`),
+and the configuration is the product of the wires `[a⁺(y), b⁻(y)]`
+(`CfgWires.wireConfiguration`) of its positive literals and their partners, by the products of
+families of pairs of `Cfg/GroundTests.lean` (`Configuration.ofFamily_eq_prod_pairs`,
+`CfgWires.mk_wire_var`). -/
+theorem NormalFamily.exists_eq_prod_wires (hq : q 1) {G : Formula Sym}
+    {Γ : List (Formula Sym)} (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈
       slackUniformPoints (CfgSeries.slackInterpretations q s o atom) (G :: Γ))
-    {K : Configuration Sym} (hK : f K ≠ 0) :
-    ∃ M : Multiset (Sym × Sym), (∀ p ∈ M, p.1 ∈ Sequent.leaves (G :: Γ) ∧
-      p.2 ∈ Sequent.leaves (G :: Γ) ∧ atom p.1 = atom p.2 ∧ s p.1 = .pos ∧ s p.2 = .neg ∧
-      ∀ w : Switching (Sequent.par G Γ), ∀ b ∈ w.blocks, p.1 ∈ b → p.2 ∉ b) ∧
-      K = (M.map fun p => CfgWires.wireConfiguration .neg p.1 p.2).prod := by
+    {K : Configuration Sym} (hK : f K ≠ 0) (N : NormalFamily s (Sequent.leaves (G :: Γ)) K) :
+    ∃ P : Fin N.n → Fin N.n, (∀ k, P k ≠ k ∧ atom (N.a (P k)) = atom (N.a k) ∧
+      s (N.a (P k)) = (s (N.a k)).flip ∧ N.x (P k) = N.x k) ∧
+      K = ∏ k ∈ Finset.univ.filter (fun k => s (N.a k) = .pos),
+        CfgWires.wireConfiguration .neg (N.a k) (N.a (P k)) := by
   classical
-  have hfree := mem_seqPoints_freeInterpretation (hq := hq) hf
-  obtain ⟨N⟩ := exists_normalFamily hd hfree hK
   choose P hPk hPa hPs hPx hPu using N.exists_partner_unique hq hd hf hK
   have hPP : ∀ k, P (P k) = k := fun k =>
     (hPu k (P (P k)) ((hPx (P k)).trans (hPx k))).resolve_right (hPk (P k))
@@ -803,16 +805,39 @@ theorem exists_eq_prod_wires (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sy
       rfl
     rw [hsk, hsPk, hPx k]
     exact CfgWires.mk_wire_var .neg _ _ _
-  refine ⟨A.val.map fun k => (N.a k, N.a (P k)), fun p hp => ?_, ?_⟩
+  exact ⟨P, fun k => ⟨hPk k, hPa k, hPs k, hPx k⟩, hK'.trans (Finset.prod_congr rfl hwire)⟩
+
+/-- **A product of wires** (the end of step (S2): "So each variable occurs in exactly two
+literals, at dual leaves of one atom in different blocks of every switching: `K` is a product of
+wires"): every configuration of nonzero weight of a uniform point is the product of the wires
+`[a⁺(y), b⁻(y)]` (`CfgWires.wireConfiguration`) of a multiset of pairs `(a, b)` of leaves of one
+atom, `a` positive and `b` negative, in different blocks of every switching, from
+`NormalFamily.exists_eq_prod_wires`. -/
+theorem exists_eq_prod_wires (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
+    (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
+    (hf : Additive.ofMul f ∈
+      slackUniformPoints (CfgSeries.slackInterpretations q s o atom) (G :: Γ))
+    {K : Configuration Sym} (hK : f K ≠ 0) :
+    ∃ M : Multiset (Sym × Sym), (∀ p ∈ M, p.1 ∈ Sequent.leaves (G :: Γ) ∧
+      p.2 ∈ Sequent.leaves (G :: Γ) ∧ atom p.1 = atom p.2 ∧ s p.1 = .pos ∧ s p.2 = .neg ∧
+      ∀ w : Switching (Sequent.par G Γ), ∀ b ∈ w.blocks, p.1 ∈ b → p.2 ∉ b) ∧
+      K = (M.map fun p => CfgWires.wireConfiguration .neg p.1 p.2).prod := by
+  have hfree := mem_seqPoints_freeInterpretation (hq := hq) hf
+  obtain ⟨N⟩ := exists_normalFamily hd hfree hK
+  obtain ⟨P, hP, hKP⟩ := N.exists_eq_prod_wires hq hd hf hK
+  refine ⟨(Finset.univ.filter fun k => s (N.a k) = .pos).val.map fun k => (N.a k, N.a (P k)),
+    fun p hp => ?_, ?_⟩
   · obtain ⟨k, hk, rfl⟩ := Multiset.mem_map.1 hp
-    have hsk := (hmemA k).1 hk
+    obtain ⟨hPk, hPa, hPs, hPx⟩ := hP k
+    have hsk : s (N.a k) = .pos := (Finset.mem_filter.1
+      (show k ∈ Finset.univ.filter (fun j => s (N.a j) = .pos) from hk)).2
     have hsPk : s (N.a (P k)) = .neg := by
       rw [hPs, hsk]
       rfl
-    exact ⟨N.mem k, N.mem (P k), (hPa k).symm, hsk, hsPk, fun w b hb hkb =>
-      N.notMem_of_x_eq hd hfree hK (hPk k) (hPx k) w hb hkb⟩
+    exact ⟨N.mem k, N.mem (P k), hPa.symm, hsk, hsPk, fun w b hb hkb =>
+      N.notMem_of_x_eq hd hfree hK hPk hPx w hb hkb⟩
   · rw [Multiset.map_map, Finset.prod_map_val]
-    exact hK'.trans (Finset.prod_congr rfl hwire)
+    exact hKP
 
 /-! ## Toward step (S3) -/
 
