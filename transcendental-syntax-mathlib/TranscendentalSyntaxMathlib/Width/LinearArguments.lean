@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Width.ReachedSites
+import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
 
 /-!
 # Rows 2 and 4: unary symbols and linear arguments

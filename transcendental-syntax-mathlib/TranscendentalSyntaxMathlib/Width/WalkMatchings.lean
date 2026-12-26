@@ -53,22 +53,23 @@ graph of their own, and the package's `Graphs/Walks.lean` is not reachable from 
 Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `literal`, `argument`,
 `equations`, `Linked`, `Adjacent`, `Reaches`, `Iso`, `Isomorphic`, `isomorphic_of_instances`,
 `listMap`, `listMap_of_lt`, `Iso.reaches`, `Iso.instances_length_eq`,
-`Iso.endpoints_perm_of_admissible`, `Iso.literal_relabel`, `Iso.solves_rename`, `coverSubst`,
-`coverSubst_slot`, `length_endpoints`, `endpoints_nodup_iff`, `exists_linked_of_mem_endpoints`,
-`Linked.eq_of_linked`, `Linked.left_mem_endpoints`, `Linked.right_mem_endpoints`,
-`argument_eq_some`, `inst_lt_of_literal_eq_some`, `solves_equations_iff`; `Occurrence.eq_mk`,
-`Occurrence.relabel`; `Literal.Complementary.symm`; `slot`, `renameSlots_slot`,
-`Term.subst_rename`. From Mathlib: `Cycle`, `Cycle.Chain`, `Cycle.chain_coe_cons`,
-`List.isChain_iff_getElem`, `Equiv.Perm`, `Function.Involutive.toPerm`, `Equiv.Perm.SameCycle`
-with `exists_nat_pow_eq`, `sameCycle_apply_right` and `sameCycle_pow_right`, `conj_zpow`,
-`Function.minimalPeriod` with `iterate_mod_minimalPeriod_eq`, `iterate_injOn_Iio_minimalPeriod`,
-`minimalPeriod_pos_of_mem_periodicPts`, `Function.Injective.mem_periodicPts`;
-`Finset.card_eq_sum_card_fiberwise`, `Finset.sum_eq_sum_iff_of_le`; `Nat.find`. From this package:
-`Width/RouteFlows.lean` (`literalAt`, `PositionOn`, `literal_eq_literalAt`,
-`IsMatching.positionOn_of_mem_endpoints`), `Width/Matchings.lean` (`IsMatching`, `Connected`,
-`admissible_iff`, `cycleRank`, `SatisfiesH`, `SatisfiesHeight`, `UniformHeight`), `Width/Cells.lean`
-(`HasGroundUnifier`) and `Width/CycleRankOne.lean` (`positionsOnR`, `mem_positionsOnR`,
-`cycleRankBound`, `satisfiesHeight_of_cycleRankOne`).
+`Iso.endpoints_perm_of_admissible`, `coverSubst`, `coverSubst_slot`, `length_endpoints`,
+`endpoints_nodup_iff`, `exists_linked_of_mem_endpoints`, `Linked.eq_of_linked`,
+`Linked.left_mem_endpoints`, `Linked.right_mem_endpoints`, `argument_eq_some`,
+`inst_lt_of_literal_eq_some`, `solves_equations_iff`; `Occurrence.eq_mk`, `Occurrence.relabel`;
+`slot`, `Term.subst_rename`. From Mathlib: `Cycle`, `Cycle.Chain`,
+`Cycle.chain_coe_cons`, `List.isChain_iff_getElem`, `Equiv.Perm`, `Function.Involutive.toPerm`,
+`Equiv.Perm.SameCycle` with `exists_nat_pow_eq`, `sameCycle_apply_right` and
+`sameCycle_pow_right`, `conj_zpow`, `Function.minimalPeriod` with `iterate_mod_minimalPeriod_eq`,
+`iterate_injOn_Iio_minimalPeriod`, `minimalPeriod_pos_of_mem_periodicPts`,
+`Function.Injective.mem_periodicPts`; `Finset.card_eq_sum_card_fiberwise`,
+`Finset.sum_eq_sum_iff_of_le`; `Nat.find`. From this package: `Width/RouteFlows.lean`
+(`literalAt`, `PositionOn`, `literal_eq_literalAt`, `IsMatching.positionOn_of_mem_endpoints`),
+`Width/Matchings.lean` (`IsMatching`, `Connected`, `admissible_iff`, `cycleRank`, `SatisfiesH`,
+`SatisfiesHeight`, `UniformHeight`), `Width/Cells.lean` (`HasGroundUnifier`,
+`HasGroundUnifier.of_iso`), `Width/TreeCoverings.lean` (`mem_darts`,
+`IsMatching.partners_of_mem_darts`) and `Width/CycleRankOne.lean` (`positionsOnR`,
+`mem_positionsOnR`, `cycleRankBound`, `satisfiesHeight_of_cycleRankOne`).
 -/
 
 namespace Contraction
@@ -185,7 +186,9 @@ end Lists
 /-! ## Steps and closed walks -/
 
 /-- **A step** (Paper IV (Resources) at main 556a49f3, Section 7.7, before Table 5): an index, read
-as an instance entered at the position `entry` and left at the position `exit`. -/
+as an instance entered at the position `entry` and left at the position `exit`. Steps have
+decidable equality when indices do: the cycles are lists of different steps, and they are compared
+up to rotation. -/
 structure Step (ι : Type u) where
   /-- The index. -/
   index : ι
@@ -193,6 +196,7 @@ structure Step (ι : Type u) where
   entry : Nat
   /-- The position at which the instance is left. -/
   exit : Nat
+deriving DecidableEq
 
 section Steps
 
@@ -477,19 +481,6 @@ section GroundUnifiers
 
 variable {P : ι → Clause Symbol} {R : Symbol → Prop}
 
-/-- **Isomorphic matchings have the same ground unifiers**, up to the renaming of the variables of
-each instance to those of its image, within the same height. -/
-theorem HasGroundUnifier.of_iso {Γ Γ' : TranscendentalSyntax.Interaction ι}
-    (e : Interaction.Iso Γ Γ') {d : Nat} (h : HasGroundUnifier P R Γ' d) :
-    HasGroundUnifier P R Γ d := by
-  obtain ⟨σ, hσ, hg, hh⟩ := h
-  refine ⟨fun v => σ (renameSlots e.toFun v), e.solves_rename P hσ, fun x y => hg _ y, ?_⟩
-  intro o a ha hR
-  have hlt := Interaction.inst_lt_of_literal_eq_some ha
-  have h' := hh (o.relabel e.toFun) a (by rw [e.literal_relabel P hlt]; exact ha) hR
-  rw [Term.subst_rename] at h' ⊢
-  simpa only [renameSlots_slot, Occurrence.relabel_inst] using h'
-
 /-- The matchings of a list and of its rotations have the same ground unifiers up to renaming,
 within the same heights. -/
 theorem hasGroundUnifier_walkMatching_rotate_iff {W : List (Step ι)} {r d : Nat} :
@@ -565,11 +556,8 @@ variable {P : ι → Clause Symbol} {R : Symbol → Prop} {Γ : TranscendentalSy
 /-- The two ends of a link are partners, in either order. -/
 theorem IsMatching.partners_of_linked (hΓ : IsMatching P R Γ) {o o' : Occurrence}
     (h : Γ.Linked o o') :
-    ∃ a b, Γ.literal P o = some a ∧ Γ.literal P o' = some b ∧ R a.symbol ∧ a.Complementary b := by
-  rcases h with h | h
-  · exact hΓ.partners _ h
-  · obtain ⟨a, b, ha, hb, hR, hab⟩ := hΓ.partners _ h
-    exact ⟨b, a, hb, ha, hab.2.1 ▸ hR, hab.symm⟩
+    ∃ a b, Γ.literal P o = some a ∧ Γ.literal P o' = some b ∧ R a.symbol ∧ a.Complementary b :=
+  hΓ.partners_of_mem_darts (mem_darts.mpr h)
 
 /-- **At most two linked occurrences per instance**, when each index has at most two positions on
 `R`: two linked occurrences of the instance of a third, both different from it, are equal. -/
