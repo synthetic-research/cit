@@ -427,12 +427,12 @@
     {
      "name": "Contraction.LinearContractionSystem.range_classProject",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConditionalExpectation.lean",
-     "line": 101
+     "line": 103
     },
     {
      "name": "Contraction.LinearContractionSystem.classProject_mem_typedAlgebra",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConditionalExpectation.lean",
-     "line": 128
+     "line": 130
     },
     {
      "name": "Contraction.closure",
@@ -482,17 +482,17 @@
     {
      "name": "Contraction.LabelledConfiguration.kept_compl_mk_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
-     "line": 115
+     "line": 116
     },
     {
      "name": "Contraction.forgetLabelsAlg_labelledProjection_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
-     "line": 158
+     "line": 159
     },
     {
      "name": "Contraction.forgetLabelsAlg_labelledProjection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
-     "line": 172
+     "line": 173
     }
    ],
    "proofs": [
@@ -1225,67 +1225,67 @@
     {
      "name": "Contraction.Selection.supportMarks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 109
+     "line": 117
     },
     {
      "name": "Contraction.LinearContractionSystem.supportMarks_selectionOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 184
+     "line": 192
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionEquivSolvable",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 330
+     "line": 338
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionEquivAccepted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 340
+     "line": 348
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.famValue_ne_zero_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 377
+     "line": 443
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.connectedValued_value_executionToSolvable",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 386
+     "line": 452
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.markedExecutionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 346
+     "line": 354
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_markedExecutionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 404
+     "line": 470
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionBaseChangeEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 517
+     "line": 601
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionEquivSolvableBaseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 526
+     "line": 610
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_markedExecutionGroupoid_baseChange",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 540
+     "line": 624
     },
     {
      "name": "Contraction.Selection.supportMarks_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 142
+     "line": 150
     },
     {
      "name": "Contraction.Selection.supportMarks_fractionRing",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SolvableInteractions.lean",
-     "line": 156
+     "line": 164
     },
     {
      "name": "Contraction.LinearContractionSystem.baseChange",
@@ -3064,17 +3064,17 @@
     {
      "name": "Contraction.map_forgetLabelsAlg_coefficientwise_algebraExpectation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
-     "line": 280
+     "line": 265
     },
     {
      "name": "Contraction.map_forgetLabelsAlg_algebraExecution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
-     "line": 301
+     "line": 286
     },
     {
      "name": "Contraction.hide_eq_map_forgetLabelsAlg_algebraExecution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
-     "line": 336
+     "line": 321
     }
    ],
    "proofs": [
@@ -3378,7 +3378,7 @@
     {
      "name": "Contraction.LabelledProgramme.interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 282
+     "line": 293
     },
     {
      "name": "Contraction.LabelledProgramme.AcceptedOn",
@@ -3388,17 +3388,17 @@
     {
      "name": "Contraction.LabelledProgramme.InteractionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 125
+     "line": 127
     },
     {
      "name": "Contraction.LabelledProgramme.finite_hom_interactionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 129
+     "line": 131
     },
     {
      "name": "Contraction.LabelledProgramme.residualFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 225
+     "line": 236
     },
     {
      "name": "Contraction.LabelledProgramme.residual",
@@ -3408,27 +3408,27 @@
     {
      "name": "Contraction.LabelledProgramme.finiteInEachDegree_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 310
+     "line": 321
     },
     {
      "name": "Contraction.LabelledProgramme.series_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 333
+     "line": 344
     },
     {
      "name": "Contraction.LabelledProgramme.execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 298
+     "line": 309
     },
     {
      "name": "Contraction.LabelledProgramme.requirement_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 304
+     "line": 315
     },
     {
      "name": "Contraction.LabelledProgramme.series_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 350
+     "line": 361
     },
     {
      "name": "Contraction.LabelledProgramme.toProgramme",
@@ -3458,7 +3458,7 @@
     {
      "name": "Contraction.LabelledProgramme.toAccepted",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 154
+     "line": 166
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_interactions",
@@ -3525,7 +3525,7 @@
     {
      "name": "Contraction.LabelledProgramme.series_execution_eq_of_series_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 358
+     "line": 369
     },
     {
      "name": "Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq",
@@ -4902,7 +4902,7 @@
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "Lean",
-   "status": "Lean: in stellar resolution with infinitely many positions over a characteristic-zero field, read on its algebra Lambda, Contraction.labelledAlgEquiv, with E_{m,R} and the execution on Lambda, Contraction.labelledMultiplicityExpectation and Contraction.labelledMultiplicityExecution, for a programme X with finite hom-sets, finite in each degree: the sum over the classes of Int_{|m|,R}(X), finitely many in each degree, Contraction.LabelledProgramme.finiteInEachDegree_multiplicityInteractionGroupoidOver, with finite hom-sets, Contraction.LabelledProgramme.finite_hom_interactionGroupoid, each with the weight c_m(Gamma) w(Gamma) and its residual, Contraction.LabelledProgramme.multiplicityInteractionGroupoidOver and Contraction.LabelledProgramme.labelledSeries_multiplicityInteractionGroupoidOver; the stages, Contraction.LabelledProgramme.foldl_labelledExecution_series; with two stages, c_m(Gamma) = 2^{k(Gamma)}, Contraction.LabelledProgramme.famLinkFactor_interactionGroupoid_indicator_add; through the same sum for every linear contraction system with (C1) to (C4) and (U), with infinitely many positions over a characteristic-zero field, for a groupoid over R_k with finite hom-sets, degrees at least 1 and finitely many classes in each degree, Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid, proved through Theorem thm:contraction-correspondence for the selection sigma_R(m, |m|), Contraction.LinearContractionSystem.multiplicitySelection, in place of Lemma lem:valuation(3) and (5); at main d52533a0, with finite_hom_interactionGroupoid at main 27a6d138 and multiplicitySelection at main bcf651e8; computed, checks M1 to M4 of Appendix app:checks, for programmes with trivial groups",
+   "status": "Lean: in stellar resolution with infinitely many positions over a characteristic-zero field, read on its algebra Lambda, Contraction.labelledAlgEquiv, with E_{m,R} and the execution on Lambda, Contraction.labelledMultiplicityExpectation and Contraction.labelledMultiplicityExecution, for a programme X with finite hom-sets, finite in each degree: the sum over the classes of Int_{|m|,R}(X), finitely many in each degree, Contraction.LabelledProgramme.finiteInEachDegree_multiplicityInteractionGroupoidOver, with finite hom-sets, Contraction.LabelledProgramme.finite_hom_interactionGroupoid, each with the weight c_m(Gamma) w(Gamma) and its residual, Contraction.LabelledProgramme.multiplicityInteractionGroupoidOver and Contraction.LabelledProgramme.labelledSeries_multiplicityInteractionGroupoidOver; the stages, Contraction.LabelledProgramme.foldl_labelledExecution_series; with two stages, c_m(Gamma) = 2^{k(Gamma)}, Contraction.LabelledProgramme.famLinkFactor_interactionGroupoid_indicator_add; through the same sum for every linear contraction system with (C1) to (C4) and (U), with infinitely many positions over a characteristic-zero field, for a groupoid over R_k with finite hom-sets, degrees at least 1 and finitely many classes in each degree, Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid, proved through Theorem thm:contraction-correspondence for the selection sigma_R(m, |m|), Contraction.LinearContractionSystem.multiplicitySelection, in place of Lemma lem:valuation(3) and (5); at main d52533a0, with finite_hom_interactionGroupoid at main 27a6d138 and multiplicitySelection at main bcf651e8; and by the paper's route, Lemma lem:valuation(3) and (5) for sigma_R(m, |m|) with its marks in N, Contraction.LinearContractionSystem.natMultiplicitySelection, read in the field as sigma_R(m, |m|), Contraction.LinearContractionSystem.castMarks_natMultiplicitySelection, whose bar sigma is that of the selection (|m|, R), Contraction.LinearContractionSystem.truncMarks_natMultiplicitySelection, so that Int_{bar sigma}(X) is Int_{|m|,R}(X), Contraction.LinearContractionSystem.GroupoidOver.natMultiplicityExecutionEquivAccepted, along which the weight (prod_{lambda in N_Gamma} m(lambda)) w(Gamma) of (5) is c_m(Gamma) w(Gamma), with the same degree and residual, Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid_eq_markedExecution; then (5) gives the sum as mu(Int_sigma(X)), Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid_eq_executionGroupoid, and (3) as log E_{m,R}[e^{mu(X)}], Contraction.LinearContractionSystem.GroupoidOver.algebraMultiplicityExecution_eq_series_executionGroupoid; at main 4fcfedfd; computed, checks M1 to M4 of Appendix app:checks, for programmes with trivial groups",
    "lean": [
     {
      "name": "Contraction.labelledAlgEquiv",
@@ -4927,7 +4927,7 @@
     {
      "name": "Contraction.LabelledProgramme.finite_hom_interactionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 129
+     "line": 131
     },
     {
      "name": "Contraction.LabelledProgramme.multiplicityInteractionGroupoidOver",
@@ -4952,19 +4952,54 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityInteractions.lean",
-     "line": 155
+     "line": 211
     },
     {
      "name": "Contraction.LinearContractionSystem.multiplicitySelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
      "line": 183
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.natMultiplicitySelection",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityInteractions.lean",
+     "line": 113
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.castMarks_natMultiplicitySelection",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityInteractions.lean",
+     "line": 118
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.truncMarks_natMultiplicitySelection",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityInteractions.lean",
+     "line": 128
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.natMultiplicityExecutionEquivAccepted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityInteractions.lean",
+     "line": 270
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid_eq_markedExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityInteractions.lean",
+     "line": 282
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid_eq_executionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityInteractions.lean",
+     "line": 313
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.algebraMultiplicityExecution_eq_series_executionGroupoid",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityInteractions.lean",
+     "line": 325
     }
    ],
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 793,
-     "end_line": 805
+     "line": 809,
+     "end_line": 821
     }
    ],
    "cites": [
@@ -4989,8 +5024,8 @@
    "title": "The wire",
    "label": "ex:wire",
    "file": "sections/s5-composition.tex",
-   "line": 813,
-   "end_line": 833,
+   "line": 829,
+   "end_line": 849,
    "section": "5.2",
    "section_title": "Staging adds multiplicities",
    "status_class": "none",
@@ -5016,8 +5051,8 @@
    "title": "Exact conditions",
    "label": "thm:classification",
    "file": "sections/s5-composition.tex",
-   "line": 844,
-   "end_line": 865,
+   "line": 860,
+   "end_line": 881,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
    "status_class": "Lean",
@@ -5143,8 +5178,8 @@
    "title": "Completeness is a conditional expectation",
    "label": "thm:tower",
    "file": "sections/s5-composition.tex",
-   "line": 961,
-   "end_line": 974,
+   "line": 977,
+   "end_line": 990,
    "section": "5.3",
    "section_title": "The laws and their exact conditions",
    "status_class": "Lean",
@@ -5209,8 +5244,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 996,
-     "end_line": 1004
+     "line": 1012,
+     "end_line": 1020
     }
    ],
    "cites": [
@@ -5233,8 +5268,8 @@
    "title": "Staging and the module law",
    "label": "cor:series-laws",
    "file": "sections/s5-composition.tex",
-   "line": 1019,
-   "end_line": 1041,
+   "line": 1035,
+   "end_line": 1057,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "Lean",
@@ -5342,8 +5377,8 @@
    "title": "Independent parts",
    "label": "cor:independent",
    "file": "sections/s5-composition.tex",
-   "line": 1081,
-   "end_line": 1093,
+   "line": 1097,
+   "end_line": 1109,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "Lean",
@@ -5430,8 +5465,8 @@
    "title": "Staging under completeness",
    "label": "cor:staging",
    "file": "sections/s5-composition.tex",
-   "line": 1116,
-   "end_line": 1124,
+   "line": 1132,
+   "end_line": 1140,
    "section": "5.4",
    "section_title": "The module law",
    "status_class": "Lean",
@@ -5451,8 +5486,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1128,
-     "end_line": 1133
+     "line": 1144,
+     "end_line": 1149
     }
    ],
    "cites": [
@@ -5477,8 +5512,8 @@
    "title": "The semilattice action",
    "label": "prop:action",
    "file": "sections/s5-composition.tex",
-   "line": 1150,
-   "end_line": 1162,
+   "line": 1166,
+   "end_line": 1178,
    "section": "5.5",
    "section_title": "The semilattice action",
    "status_class": "Lean",
@@ -5558,8 +5593,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1187,
-     "end_line": 1199
+     "line": 1203,
+     "end_line": 1215
     }
    ],
    "cites": [
@@ -5582,8 +5617,8 @@
    "title": "Freezing",
    "label": "def:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 1226,
-   "end_line": 1237,
+   "line": 1242,
+   "end_line": 1253,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "none",
@@ -5606,8 +5641,8 @@
    "title": "When freezing commutes with execution",
    "label": "prop:uncolouring",
    "file": "sections/s5-composition.tex",
-   "line": 1243,
-   "end_line": 1255,
+   "line": 1259,
+   "end_line": 1271,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -5640,8 +5675,8 @@
    "title": "Structural maximality is completeness after freezing",
    "label": "cor:structural-closure",
    "file": "sections/s5-composition.tex",
-   "line": 1275,
-   "end_line": 1283,
+   "line": 1291,
+   "end_line": 1299,
    "section": "5.6",
    "section_title": "Freezing",
    "status_class": "by hand",
@@ -5650,8 +5685,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1286,
-     "end_line": 1293
+     "line": 1302,
+     "end_line": 1309
     }
    ],
    "cites": [
@@ -5674,8 +5709,8 @@
    "title": "Privacy",
    "label": "def:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1312,
-   "end_line": 1327,
+   "line": 1328,
+   "end_line": 1343,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -5700,8 +5735,8 @@
    "title": "Weighted staging",
    "label": "thm:weighted-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1337,
-   "end_line": 1344,
+   "line": 1353,
+   "end_line": 1360,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "Lean",
@@ -5740,17 +5775,17 @@
     {
      "name": "Contraction.LabelledProgramme.execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 298
+     "line": 309
     },
     {
      "name": "Contraction.LabelledProgramme.finiteInEachDegree_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 310
+     "line": 321
     },
     {
      "name": "Contraction.LabelledProgramme.series_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 350
+     "line": 361
     },
     {
      "name": "Contraction.LabelledProgramme.toProgramme",
@@ -5866,8 +5901,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1408,
-     "end_line": 1427
+     "line": 1424,
+     "end_line": 1443
     }
    ],
    "cites": [
@@ -5896,8 +5931,8 @@
    "title": "A filter replaces (P2)",
    "label": "cor:filter",
    "file": "sections/s5-composition.tex",
-   "line": 1495,
-   "end_line": 1507,
+   "line": 1511,
+   "end_line": 1523,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -5931,8 +5966,8 @@
    "title": "Privacy with (P2) on $A \\setminus B$",
    "label": "cor:privacy-sharp",
    "file": "sections/s5-composition.tex",
-   "line": 1528,
-   "end_line": 1540,
+   "line": 1544,
+   "end_line": 1556,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -5964,8 +5999,8 @@
    "title": "Privacy is needed",
    "label": "ex:privacy",
    "file": "sections/s5-composition.tex",
-   "line": 1566,
-   "end_line": 1590,
+   "line": 1582,
+   "end_line": 1606,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -5988,8 +6023,8 @@
    "title": "At one",
    "label": "cor:at-one",
    "file": "sections/s5-composition.tex",
-   "line": 1616,
-   "end_line": 1624,
+   "line": 1632,
+   "end_line": 1640,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -6004,8 +6039,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1631,
-     "end_line": 1637
+     "line": 1647,
+     "end_line": 1653
     }
    ],
    "cites": [],
@@ -6027,8 +6062,8 @@
    "title": "At one, with complex weights",
    "label": "cor:at-one-complex",
    "file": "sections/s5-composition.tex",
-   "line": 1645,
-   "end_line": 1661,
+   "line": 1661,
+   "end_line": 1677,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "by hand",
@@ -6037,8 +6072,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1664,
-     "end_line": 1691
+     "line": 1680,
+     "end_line": 1707
     }
    ],
    "cites": [
@@ -6062,8 +6097,8 @@
    "title": "Collapsing a stage",
    "label": "ex:collapse-stage",
    "file": "sections/s5-composition.tex",
-   "line": 1696,
-   "end_line": 1713,
+   "line": 1712,
+   "end_line": 1729,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "none",
@@ -6089,8 +6124,8 @@
    "title": "Weighted staging under completeness",
    "label": "cor:closure-staging",
    "file": "sections/s5-composition.tex",
-   "line": 1721,
-   "end_line": 1731,
+   "line": 1737,
+   "end_line": 1747,
    "section": "5.7",
    "section_title": "Weighted staging of programmes",
    "status_class": "partly Lean",
@@ -6110,8 +6145,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1738,
-     "end_line": 1742
+     "line": 1754,
+     "end_line": 1758
     }
    ],
    "cites": [
@@ -6134,8 +6169,8 @@
    "title": "Staging on sets",
    "label": "cor:staging-sets",
    "file": "sections/s5-composition.tex",
-   "line": 1764,
-   "end_line": 1775,
+   "line": 1780,
+   "end_line": 1791,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "partly Lean",
@@ -6165,8 +6200,8 @@
    "proofs": [
     {
      "file": "sections/s5-composition.tex",
-     "line": 1784,
-     "end_line": 1795
+     "line": 1800,
+     "end_line": 1811
     }
    ],
    "cites": [
@@ -6187,8 +6222,8 @@
    "title": "Executing twice",
    "label": "ex:witness",
    "file": "sections/s5-composition.tex",
-   "line": 1818,
-   "end_line": 1845,
+   "line": 1834,
+   "end_line": 1861,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "none",
@@ -6214,8 +6249,8 @@
    "title": "Presentation invariance forces the weights",
    "label": "prop:forced",
    "file": "sections/s5-composition.tex",
-   "line": 1879,
-   "end_line": 1890,
+   "line": 1895,
+   "end_line": 1906,
    "section": "5.8",
    "section_title": "Sets, counts and forced weights",
    "status_class": "by hand",
@@ -9074,8 +9109,8 @@
   },
   {
    "file": "sections/s5-composition.tex",
-   "line": 1429,
-   "end_line": 1436,
+   "line": 1445,
+   "end_line": 1452,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",
@@ -9129,12 +9164,12 @@
     {
      "name": "Contraction.LabelledProgramme.finiteInEachDegree_interactions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 310
+     "line": 321
     },
     {
      "name": "Contraction.LabelledProgramme.series_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean",
-     "line": 350
+     "line": 361
     },
     {
      "name": "Contraction.LabelledProgramme.toProgramme",

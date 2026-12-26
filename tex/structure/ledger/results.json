@@ -2487,7 +2487,7 @@
     {
      "name": "Contraction.IndexedFamily.famConnected_unionPairs_union_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean",
-     "line": 412
+     "line": 431
     }
    ],
    "proofs": [
