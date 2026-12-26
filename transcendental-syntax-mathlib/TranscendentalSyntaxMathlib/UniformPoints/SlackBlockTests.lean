@@ -169,11 +169,11 @@ namespace SlackInterpretation
 variable [DecidableEq Sym] {q : Ser → Prop} {s : Sym → Sign}
 
 /-- **Block tests** for an interpretation `T` (Paper III at main 67ceca11, the proof of Theorem
-8.29 (LOG-468): the products of leaf tests of Lemma BT; the family is meant to serve the tests
-`J_b` of Lemma J and the block tests `τ^b` with floors of the ladder as well, not yet in Lean): a
-set of tests at each finite set `B` of leaves, lying on `B` with the signs of tests. (F1) At one
-leaf they are tests of the leaf. (F2) The split law: for disjoint nonempty `B₁` and `B₂`, a test
-of `B₁ ∪ B₂`, composed on `B₁` with a sum of points of the leaves of `B₁`, is a test of `B₂`. -/
+8.29 (LOG-468): the products of leaf tests of Lemma BT, and the star tests of step (S5) in
+`StarBlockTests.lean`; the block tests `τ^b` with floors of the ladder are still to come): a set
+of tests at each finite set `B` of leaves, lying on `B` with the signs of tests. (F1) At one leaf
+they are tests of the leaf. (F2) The split law: for disjoint nonempty `B₁` and `B₂`, a test of
+`B₁ ∪ B₂`, composed on `B₁` with a sum of points of the leaves of `B₁`, is a test of `B₂`. -/
 structure BlockTests (T : SlackInterpretation q s) where
   /-- The tests at a set of leaves. -/
   tests : Finset Sym → Set Ser

@@ -92,9 +92,9 @@ Package declarations used: `exists_eq_prod_wire_of_uniform` (from
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax FiniteUnification GroundSemantics
+open TranscendentalSyntax
 open TranscendentalSyntax.ProofNets
-open UniformPoints (SlackInterpretation slackUniformPoints)
+open UniformPoints (slackUniformPoints)
 open scoped ENNReal Pointwise
 
 universe u w
@@ -116,6 +116,7 @@ noncomputable def starWeight (t t' : Sign) : ℝ≥0∞ :=
 theorem starWeight_ne_zero (t t' : Sign) : starWeight t t' ≠ 0 :=
   mul_ne_zero (mul_ne_zero expScalar_one_ne_zero (freeWeight_ne_zero _)) (freeWeight_ne_zero _)
 
+/-- The weight of a star does not depend on the order of its ends. -/
 theorem starWeight_comm (t t' : Sign) : starWeight t t' = starWeight t' t := by
   rw [starWeight, starWeight, mul_right_comm]
 

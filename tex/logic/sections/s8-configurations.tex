@@ -1470,9 +1470,10 @@ linear logic.
 % uniform point of |- alpha*, alpha,
 % Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; the rest, the
 % converse inclusions of (2) and (3), by hand, proof in the paper; of that
-% proof, Lemma BT and steps (S1) to (S4) of the converse of (3) at =[ ] also
-% in Lean, in one set of symbols; at 49957060: Lemma BT for every family of
-% block tests, at every focus, (B1) and (B2) by one induction,
+% proof, Lemma BT and steps (S1) to (S5), so the converse of (3) at =[ ] for
+% distinct leaves, also in Lean, in one set of symbols; at 49957060: Lemma BT
+% for every family of block tests, at every focus, (B1) and (B2) by one
+% induction,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.meet_sum, the leaf
 % tests of the lemma, needed at the leaves of the formula only, which meet the
@@ -1567,8 +1568,8 @@ linear logic.
 % of (S4) has cycle data, a cycle through distinct blocks with distinct
 % leaves, TranscendentalSyntax.ProofNets.CycleData.exists_of_not_linksAcyclic;
 % the test with the star e w_{-t} w_{-t'} e^{[i^{-t}(y), o^{-t'}(y)]} on the
-% two cycle leaves i and o of each block of the cycle, beside the free tests of
-% its other leaves, and the free tests at every other block,
+% two cycle leaves i and o, of signs t and t', of each block of the cycle, with
+% the free tests of its other leaves, and the free tests at every other block,
 % Contraction.AtOne.CfgMixNets.cycleBlockTest, is a sum of block tests,
 % Contraction.UniformPoints.SlackInterpretation.starBlockTests, so by (B3) the
 % point meets it in an accepted outcome; e^pi times the test is at least a
@@ -1578,9 +1579,9 @@ linear logic.
 % outcome has the weight infinity at [ ],
 % Contraction.AtOne.CfgSeries.expect_apply_one_eq_top, which the focus does
 % not accept; so pi is acyclic at every switching,
-% Contraction.AtOne.CfgMixNets.linksAcyclic_of_uniform, and a uniform point is
-% e^pi for a mix net pi of the par of the sequent,
-% Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform, at =[ ]
+% Contraction.AtOne.CfgMixNets.linksAcyclic_of_uniform, and a uniform point of
+% a sequent with distinct leaves is e^pi for a mix net pi of the par of the
+% sequent, Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform, at =[ ]
 % Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_one; three
 % differences from the paper: (i) the star on the two cycle leaves of each
 % block of the cycle, with leaf tests elsewhere, instead of J_b on whole

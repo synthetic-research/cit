@@ -4517,32 +4517,32 @@
     {
      "name": "ProofNets.CycleData.eq_of_straddles",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 371
+     "line": 374
     },
     {
      "name": "ProofNets.CycleData.not_splits_par",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 386
+     "line": 389
     },
     {
      "name": "ProofNets.CycleData.not_straddles_of_splits",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 464
+     "line": 467
     },
     {
      "name": "ProofNets.CycleData.eq_of_splits",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 487
+     "line": 490
     },
     {
      "name": "ProofNets.CycleData.straddles_union_left",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 436
+     "line": 439
     },
     {
      "name": "ProofNets.CycleData.straddles_union_right",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 449
+     "line": 452
     }
    ],
    "proofs": [
@@ -8351,32 +8351,32 @@
     {
      "name": "ProofNets.CycleData.eq_of_straddles",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 371
+     "line": 374
     },
     {
      "name": "ProofNets.CycleData.not_splits_par",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 386
+     "line": 389
     },
     {
      "name": "ProofNets.CycleData.not_straddles_of_splits",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 464
+     "line": 467
     },
     {
      "name": "ProofNets.CycleData.eq_of_splits",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 487
+     "line": 490
     },
     {
      "name": "ProofNets.CycleData.straddles_union_left",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 436
+     "line": 439
     },
     {
      "name": "ProofNets.CycleData.straddles_union_right",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 449
+     "line": 452
     },
     {
      "name": "ProofNets.CountedProofLinking.card_eq",
@@ -14996,7 +14996,7 @@
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "partly Lean",
-   "status": "partly Lean: the inclusions from nets, in one set of symbols, for every formula, and so for every sequent, the par of its formulas, TranscendentalSyntax.ProofNets.Sequent.par, whose points are those of the sequent when its leaves are distinct, Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par, at 56415da6, and for the interpretations of Definition 8.17 with every atom on one symbol, Contraction.AtOne.CfgSeries.slackInterpretations, at 56415da6: in (1) and (2), at every focus, the empty one included, the series e^pi of a proof net pi is a uniform point, Contraction.AtOne.CfgSeries.prod_wire_mem_slackUniformPoints, through sequentialization; in (3), at =lambda[ ], 0 < lambda < infinity, the series lambda^{1 - chi} e^pi of a mix net pi is a uniform point, Contraction.AtOne.CfgSeries.smul_prod_wire_mem_slackUniformPoints, through Fleury and Retor\\'e's theorem; read over every model of the rules (Contraction.UniformPoints.OneSetExecution): Contraction.UniformPoints.IsProofNet.linkSeries_mem_slackUniformPoints and Contraction.UniformPoints.IsMixNet.mixSeries_mem_slackUniformPoints; e^pi is the product of the identities of the pairs of pi, Contraction.AtOne.CfgSeries.linkSeries_eq, and the exponential of the series of pi, Contraction.AtOne.CfgSeries.prod_wire_eq_exp; (4), at 2b044828, in one set of symbols, for these interpretations with the one atom alpha: at every focus that accepts no scalar but 0, the uniform points of the sequent of (4) include e^pi + c[ ] for the linking pi of every proof of it and every c, Contraction.AtOne.CfgSeries.add_smul_one_mem_slackUniformPoints, so e^pi + [ ] for the proof net pi with the pairs 5-1, 2-3 and 6-4 of its leaves 1 to 6, Contraction.AtOne.CfgSeries.proofLinking_witnessNet, which is no multiple of e^pi' for any linking pi', Contraction.AtOne.CfgSeries.prod_wire_add_one_ne_smul; so (4) at every such focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul, so at =0, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_eq_zero, and at the empty focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_empty; the converse of (1), at 9c892f59, in one set of symbols, for these interpretations, at every focus, the empty one included, read for |- G, l_1, ..., l_n, G first, whose points are those of the paper's order, Contraction.UniformPoints.SlackInterpretation.seqPoints_perm, with G a formula without pars, so a tensor of its leaves m_1, ..., m_n, and all leaves distinct: a uniform point is the series e^pi of the linking pi of a proof without mix, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff, so of a proof net of the par of the sequent in this order, by Danos and Regnier's theorem, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff_isProofNet; the linkings of proofs do not depend on the order (exchange); and e^w is the only uniform point of |- alpha*, alpha, Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; the rest, the converse inclusions of (2) and (3), by hand, proof in the paper; of that proof, Lemma BT and steps (S1) to (S4) of the converse of (3) at =[ ] also in Lean, in one set of symbols; at 49957060: Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one induction, Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3), Contraction.UniformPoints.SlackInterpretation.BlockTests.meet_sum, the leaf tests of the lemma, needed at the leaves of the formula only, which meet the points of their leaves in [ ], as every leaf test does at =[ ], Contraction.UniformPoints.SlackInterpretation.meet_leaf_eq_zero, being one such family, Contraction.UniformPoints.SlackInterpretation.leafBlockTests; (S1) at every focus that accepts [ ], for the points in the interpretation that reads every atom as P_f, which every uniform point is, Contraction.AtOne.CfgMixNets.mem_seqPoints_freeInterpretation: the tests of the leaves outside a block delete their literals, and the composite is the product of the points of the block, Contraction.AtOne.CfgMixNets.smul_pushforward_deleteOn_eq_prod; so the literals of a configuration at a block are lone, with distinct variables, Contraction.AtOne.CfgMixNets.exists_deleteOn_eq_prod_pow, it has no plain term, Contraction.AtOne.CfgMixNets.deleteOn_univ_eq_one, and each leaf has literals in some configuration, Contraction.AtOne.CfgMixNets.exists_mem_heads; at 1aa4567e, (S2), for the uniform points, at every focus that accepts [ ], with one atom read as a ground type on a closed term c, the series w_t e^{[o^t(u)]} for u in U on the side t and the free series on the other, Gr_+({c}) and Gr_-({c}) being P_0 and P_1, Contraction.AtOne.CfgMixNets.groundType: each configuration of nonzero weight has a normal family, of lone literals at leaves, Contraction.AtOne.CfgMixNets.exists_normalFamily; testing the leaves outside a block by ground and free literals, with the tests chosen at the leaves of the sequent only, (B2) chooses one argument at each leaf of the block, and in each configuration whose literals at the ground leaves have distinct variables a literal there shares its variable with one at the ground leaves exactly when that argument is c, Contraction.AtOne.CfgMixNets.exists_wired_iff; so a literal at a block that shares its variable with one at a leaf outside it is of the same atom with the other sign, (b) and (b'), Contraction.AtOne.CfgMixNets.atom_eq_and_sign_eq_of_wired, two literals of one sign share no variable, Contraction.AtOne.CfgMixNets.NormalFamily.eq_of_sign_eq, each literal at a block shares its variable with one of its atom and the other sign outside it, (a) and (a'), Contraction.AtOne.CfgMixNets.NormalFamily.exists_partner, each variable occurs in exactly two literals, Contraction.AtOne.CfgMixNets.NormalFamily.exists_partner_unique, at leaves in different blocks of every switching, Contraction.AtOne.CfgMixNets.NormalFamily.notMem_of_x_eq, and K is a product of wires, Contraction.AtOne.CfgMixNets.exists_eq_prod_wires; the ground tests are computed for distinct variables at the tested leaves only, so (b) and (b') come first, from one tested leaf, with Gr_t({c, y}), and (a) and (a') after; at b9f64174, (S3), for the same uniform points: the literals at one leaf l, in all configurations, share their variables with literals at one leaf pi(l), chosen from one configuration, by the all-or-none choice of the one-leaf ground test, Contraction.AtOne.CfgMixNets.exists_wiredLeaves, with one constant where the paper labels the leaves by two, Contraction.AtOne.CfgMixNets.NormalFamily.a_eq_partnerLeaf; pi is an involution of the leaves that keeps atoms, flips signs and sends each leaf out of its block in every switching, Contraction.AtOne.CfgMixNets.partnerLeaf_spec, so its pairs form a linking, Contraction.AtOne.CfgMixNets.isLinking_partnerLinking, and each configuration, the product of the wires of its positive literals and their partners, Contraction.AtOne.CfgMixNets.NormalFamily.exists_eq_prod_wires, is a product of powers of the wires of the linking, Contraction.AtOne.CfgMixNets.eq_prod_partnerLinking; together, Contraction.AtOne.CfgMixNets.exists_linking_of_uniform; at 0da2a373, (S4), for the same uniform points, at every focus that accepts [ ], as (S3), the paper's =[ ] included: every leaf tested, by [l^-(y)]^k at a positive leaf l and by e^{[l^+(y)]} at a negative one, Contraction.AtOne.CfgMixNets.powerTest, the composite is [ ] by (B3) of Lemma BT for the sequent, Contraction.UniformPoints.SlackInterpretation.execute_add_sum_eq_zero_of_mem_seqPoints, and only the product of the powers w^k of the wires of the linking contributes, the power test needing exactly k literals at its leaf and giving k! bijections, Contraction.AtOne.CfgMixNets.apply_prod_mul_prod_factorial; so f(prod w^m) = prod 1/m! for every m, Contraction.AtOne.CfgMixNets.apply_prod_partnerLinking, the weights of e^pi, Contraction.AtOne.CfgMixNets.prod_wire_apply, whose configurations of nonzero weight are exactly the products prod w^m, Contraction.AtOne.CfgMixNets.prod_wire_apply_ne_zero_iff, and f = e^pi, Contraction.AtOne.CfgMixNets.eq_prod_wire_of_uniform; so, with (S1) to (S3), a uniform point is e^pi for a linking pi of the leaves, Contraction.AtOne.CfgMixNets.exists_eq_prod_wire_of_uniform; two differences from the paper: the Lean reads every atom as the power type, Contraction.AtOne.CfgMixNets.powerType, in place of the paper's P_3, with the lone literal y in place of the constant c_0 and without the test e^{-1} e^{[a^-(c_0)]}, as the library has no lemma for matchings of ground literals against ground literals, and proves that this reading is one of the interpretations of Definition 8.17, Contraction.AtOne.CfgMixNets.powerInterpretation_mem; and it uses (B3) with every leaf tested in place of (B2) at a block, so it does not use that no link has both ends in a block, which stays proved, Contraction.AtOne.CfgMixNets.notMem_of_mem_partnerLinking; otherwise the paper's (S4) computation is unchanged, and the conclusion, the weight prod 1/m!, is the paper's; at 028402be, (S5), for the same uniform points, at every focus that accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's =[ ] among them, Contraction.AtOne.CfgMixNets.eq_one_meets_focus_hypotheses: with every atom read as P_f, one of the interpretations of Definition 8.17 at every focus that accepts [ ], Contraction.AtOne.CfgMixNets.freeInterpretation_mem, a switching of the par of the sequent that is not acyclic for the linking pi of (S4) has cycle data, a cycle through distinct blocks with distinct leaves, TranscendentalSyntax.ProofNets.CycleData.exists_of_not_linksAcyclic; the test with the star e w_{-t} w_{-t'} e^{[i^{-t}(y), o^{-t'}(y)]} on the two cycle leaves i and o of each block of the cycle, beside the free tests of its other leaves, and the free tests at every other block, Contraction.AtOne.CfgMixNets.cycleBlockTest, is a sum of block tests, Contraction.UniformPoints.SlackInterpretation.starBlockTests, so by (B3) the point meets it in an accepted outcome; e^pi times the test is at least a positive multiple of the ring of the stars and the wires of the cycle, Contraction.AtOne.CfgMixNets.exists_smul_ringSeries_le, whose leaves executed give infinity [ ], Contraction.AtOne.CfgSeries.expect_ringSeries, so the outcome has the weight infinity at [ ], Contraction.AtOne.CfgSeries.expect_apply_one_eq_top, which the focus does not accept; so pi is acyclic at every switching, Contraction.AtOne.CfgMixNets.linksAcyclic_of_uniform, and a uniform point is e^pi for a mix net pi of the par of the sequent, Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform, at =[ ] Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_one; three differences from the paper: (i) the star on the two cycle leaves of each block of the cycle, with leaf tests elsewhere, instead of J_b on whole blocks; (ii) a lower bound on one cycle instead of the exact product over the components, with no Euler characteristic; (iii) the focus: any that accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's =[ ] included; the conclusion, a mix net, is the paper's; the paper's J_b and its exact formula prod_C e^{-chi_C} sum_n (n!)^{-chi_C} stay by hand, as (S5) in Lean uses only the lower bound on one cycle; by hand only: the converse of (3) at =lambda[ ] by the rescaling, and the converse of (2)",
+   "status": "partly Lean: the inclusions from nets, in one set of symbols, for every formula, and so for every sequent, the par of its formulas, TranscendentalSyntax.ProofNets.Sequent.par, whose points are those of the sequent when its leaves are distinct, Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par, at 56415da6, and for the interpretations of Definition 8.17 with every atom on one symbol, Contraction.AtOne.CfgSeries.slackInterpretations, at 56415da6: in (1) and (2), at every focus, the empty one included, the series e^pi of a proof net pi is a uniform point, Contraction.AtOne.CfgSeries.prod_wire_mem_slackUniformPoints, through sequentialization; in (3), at =lambda[ ], 0 < lambda < infinity, the series lambda^{1 - chi} e^pi of a mix net pi is a uniform point, Contraction.AtOne.CfgSeries.smul_prod_wire_mem_slackUniformPoints, through Fleury and Retor\\'e's theorem; read over every model of the rules (Contraction.UniformPoints.OneSetExecution): Contraction.UniformPoints.IsProofNet.linkSeries_mem_slackUniformPoints and Contraction.UniformPoints.IsMixNet.mixSeries_mem_slackUniformPoints; e^pi is the product of the identities of the pairs of pi, Contraction.AtOne.CfgSeries.linkSeries_eq, and the exponential of the series of pi, Contraction.AtOne.CfgSeries.prod_wire_eq_exp; (4), at 2b044828, in one set of symbols, for these interpretations with the one atom alpha: at every focus that accepts no scalar but 0, the uniform points of the sequent of (4) include e^pi + c[ ] for the linking pi of every proof of it and every c, Contraction.AtOne.CfgSeries.add_smul_one_mem_slackUniformPoints, so e^pi + [ ] for the proof net pi with the pairs 5-1, 2-3 and 6-4 of its leaves 1 to 6, Contraction.AtOne.CfgSeries.proofLinking_witnessNet, which is no multiple of e^pi' for any linking pi', Contraction.AtOne.CfgSeries.prod_wire_add_one_ne_smul; so (4) at every such focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul, so at =0, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_eq_zero, and at the empty focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_empty; the converse of (1), at 9c892f59, in one set of symbols, for these interpretations, at every focus, the empty one included, read for |- G, l_1, ..., l_n, G first, whose points are those of the paper's order, Contraction.UniformPoints.SlackInterpretation.seqPoints_perm, with G a formula without pars, so a tensor of its leaves m_1, ..., m_n, and all leaves distinct: a uniform point is the series e^pi of the linking pi of a proof without mix, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff, so of a proof net of the par of the sequent in this order, by Danos and Regnier's theorem, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff_isProofNet; the linkings of proofs do not depend on the order (exchange); and e^w is the only uniform point of |- alpha*, alpha, Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; the rest, the converse inclusions of (2) and (3), by hand, proof in the paper; of that proof, Lemma BT and steps (S1) to (S5), so the converse of (3) at =[ ] for distinct leaves, also in Lean, in one set of symbols; at 49957060: Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one induction, Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3), Contraction.UniformPoints.SlackInterpretation.BlockTests.meet_sum, the leaf tests of the lemma, needed at the leaves of the formula only, which meet the points of their leaves in [ ], as every leaf test does at =[ ], Contraction.UniformPoints.SlackInterpretation.meet_leaf_eq_zero, being one such family, Contraction.UniformPoints.SlackInterpretation.leafBlockTests; (S1) at every focus that accepts [ ], for the points in the interpretation that reads every atom as P_f, which every uniform point is, Contraction.AtOne.CfgMixNets.mem_seqPoints_freeInterpretation: the tests of the leaves outside a block delete their literals, and the composite is the product of the points of the block, Contraction.AtOne.CfgMixNets.smul_pushforward_deleteOn_eq_prod; so the literals of a configuration at a block are lone, with distinct variables, Contraction.AtOne.CfgMixNets.exists_deleteOn_eq_prod_pow, it has no plain term, Contraction.AtOne.CfgMixNets.deleteOn_univ_eq_one, and each leaf has literals in some configuration, Contraction.AtOne.CfgMixNets.exists_mem_heads; at 1aa4567e, (S2), for the uniform points, at every focus that accepts [ ], with one atom read as a ground type on a closed term c, the series w_t e^{[o^t(u)]} for u in U on the side t and the free series on the other, Gr_+({c}) and Gr_-({c}) being P_0 and P_1, Contraction.AtOne.CfgMixNets.groundType: each configuration of nonzero weight has a normal family, of lone literals at leaves, Contraction.AtOne.CfgMixNets.exists_normalFamily; testing the leaves outside a block by ground and free literals, with the tests chosen at the leaves of the sequent only, (B2) chooses one argument at each leaf of the block, and in each configuration whose literals at the ground leaves have distinct variables a literal there shares its variable with one at the ground leaves exactly when that argument is c, Contraction.AtOne.CfgMixNets.exists_wired_iff; so a literal at a block that shares its variable with one at a leaf outside it is of the same atom with the other sign, (b) and (b'), Contraction.AtOne.CfgMixNets.atom_eq_and_sign_eq_of_wired, two literals of one sign share no variable, Contraction.AtOne.CfgMixNets.NormalFamily.eq_of_sign_eq, each literal at a block shares its variable with one of its atom and the other sign outside it, (a) and (a'), Contraction.AtOne.CfgMixNets.NormalFamily.exists_partner, each variable occurs in exactly two literals, Contraction.AtOne.CfgMixNets.NormalFamily.exists_partner_unique, at leaves in different blocks of every switching, Contraction.AtOne.CfgMixNets.NormalFamily.notMem_of_x_eq, and K is a product of wires, Contraction.AtOne.CfgMixNets.exists_eq_prod_wires; the ground tests are computed for distinct variables at the tested leaves only, so (b) and (b') come first, from one tested leaf, with Gr_t({c, y}), and (a) and (a') after; at b9f64174, (S3), for the same uniform points: the literals at one leaf l, in all configurations, share their variables with literals at one leaf pi(l), chosen from one configuration, by the all-or-none choice of the one-leaf ground test, Contraction.AtOne.CfgMixNets.exists_wiredLeaves, with one constant where the paper labels the leaves by two, Contraction.AtOne.CfgMixNets.NormalFamily.a_eq_partnerLeaf; pi is an involution of the leaves that keeps atoms, flips signs and sends each leaf out of its block in every switching, Contraction.AtOne.CfgMixNets.partnerLeaf_spec, so its pairs form a linking, Contraction.AtOne.CfgMixNets.isLinking_partnerLinking, and each configuration, the product of the wires of its positive literals and their partners, Contraction.AtOne.CfgMixNets.NormalFamily.exists_eq_prod_wires, is a product of powers of the wires of the linking, Contraction.AtOne.CfgMixNets.eq_prod_partnerLinking; together, Contraction.AtOne.CfgMixNets.exists_linking_of_uniform; at 0da2a373, (S4), for the same uniform points, at every focus that accepts [ ], as (S3), the paper's =[ ] included: every leaf tested, by [l^-(y)]^k at a positive leaf l and by e^{[l^+(y)]} at a negative one, Contraction.AtOne.CfgMixNets.powerTest, the composite is [ ] by (B3) of Lemma BT for the sequent, Contraction.UniformPoints.SlackInterpretation.execute_add_sum_eq_zero_of_mem_seqPoints, and only the product of the powers w^k of the wires of the linking contributes, the power test needing exactly k literals at its leaf and giving k! bijections, Contraction.AtOne.CfgMixNets.apply_prod_mul_prod_factorial; so f(prod w^m) = prod 1/m! for every m, Contraction.AtOne.CfgMixNets.apply_prod_partnerLinking, the weights of e^pi, Contraction.AtOne.CfgMixNets.prod_wire_apply, whose configurations of nonzero weight are exactly the products prod w^m, Contraction.AtOne.CfgMixNets.prod_wire_apply_ne_zero_iff, and f = e^pi, Contraction.AtOne.CfgMixNets.eq_prod_wire_of_uniform; so, with (S1) to (S3), a uniform point is e^pi for a linking pi of the leaves, Contraction.AtOne.CfgMixNets.exists_eq_prod_wire_of_uniform; two differences from the paper: the Lean reads every atom as the power type, Contraction.AtOne.CfgMixNets.powerType, in place of the paper's P_3, with the lone literal y in place of the constant c_0 and without the test e^{-1} e^{[a^-(c_0)]}, as the library has no lemma for matchings of ground literals against ground literals, and proves that this reading is one of the interpretations of Definition 8.17, Contraction.AtOne.CfgMixNets.powerInterpretation_mem; and it uses (B3) with every leaf tested in place of (B2) at a block, so it does not use that no link has both ends in a block, which stays proved, Contraction.AtOne.CfgMixNets.notMem_of_mem_partnerLinking; otherwise the paper's (S4) computation is unchanged, and the conclusion, the weight prod 1/m!, is the paper's; at 028402be, (S5), for the same uniform points, at every focus that accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's =[ ] among them, Contraction.AtOne.CfgMixNets.eq_one_meets_focus_hypotheses: with every atom read as P_f, one of the interpretations of Definition 8.17 at every focus that accepts [ ], Contraction.AtOne.CfgMixNets.freeInterpretation_mem, a switching of the par of the sequent that is not acyclic for the linking pi of (S4) has cycle data, a cycle through distinct blocks with distinct leaves, TranscendentalSyntax.ProofNets.CycleData.exists_of_not_linksAcyclic; the test with the star e w_{-t} w_{-t'} e^{[i^{-t}(y), o^{-t'}(y)]} on the two cycle leaves i and o, of signs t and t', of each block of the cycle, with the free tests of its other leaves, and the free tests at every other block, Contraction.AtOne.CfgMixNets.cycleBlockTest, is a sum of block tests, Contraction.UniformPoints.SlackInterpretation.starBlockTests, so by (B3) the point meets it in an accepted outcome; e^pi times the test is at least a positive multiple of the ring of the stars and the wires of the cycle, Contraction.AtOne.CfgMixNets.exists_smul_ringSeries_le, whose leaves executed give infinity [ ], Contraction.AtOne.CfgSeries.expect_ringSeries, so the outcome has the weight infinity at [ ], Contraction.AtOne.CfgSeries.expect_apply_one_eq_top, which the focus does not accept; so pi is acyclic at every switching, Contraction.AtOne.CfgMixNets.linksAcyclic_of_uniform, and a uniform point of a sequent with distinct leaves is e^pi for a mix net pi of the par of the sequent, Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform, at =[ ] Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_one; three differences from the paper: (i) the star on the two cycle leaves of each block of the cycle, with leaf tests elsewhere, instead of J_b on whole blocks; (ii) a lower bound on one cycle instead of the exact product over the components, with no Euler characteristic; (iii) the focus: any that accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's =[ ] included; the conclusion, a mix net, is the paper's; the paper's J_b and its exact formula prod_C e^{-chi_C} sum_n (n!)^{-chi_C} stay by hand, as (S5) in Lean uses only the lower bound on one cycle; by hand only: the converse of (3) at =lambda[ ] by the rescaling, and the converse of (2)",
    "lean": [
     {
      "name": "ProofNets.Sequent.par",
@@ -15281,7 +15281,7 @@
     {
      "name": "Contraction.AtOne.CfgMixNets.eq_one_meets_focus_hypotheses",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/CycleTests.lean",
-     "line": 407
+     "line": 408
     },
     {
      "name": "Contraction.AtOne.CfgMixNets.freeInterpretation_mem",
@@ -15291,12 +15291,12 @@
     {
      "name": "ProofNets.CycleData.exists_of_not_linksAcyclic",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 548
+     "line": 554
     },
     {
      "name": "Contraction.AtOne.CfgMixNets.cycleBlockTest",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/CycleTests.lean",
-     "line": 199
+     "line": 200
     },
     {
      "name": "Contraction.UniformPoints.SlackInterpretation.starBlockTests",
@@ -15306,32 +15306,32 @@
     {
      "name": "Contraction.AtOne.CfgMixNets.exists_smul_ringSeries_le",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/CycleTests.lean",
-     "line": 321
+     "line": 322
     },
     {
      "name": "Contraction.AtOne.CfgSeries.expect_ringSeries",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Rings.lean",
-     "line": 413
+     "line": 416
     },
     {
      "name": "Contraction.AtOne.CfgSeries.expect_apply_one_eq_top",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Rings.lean",
-     "line": 424
+     "line": 427
     },
     {
      "name": "Contraction.AtOne.CfgMixNets.linksAcyclic_of_uniform",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/CycleTests.lean",
-     "line": 361
+     "line": 362
     },
     {
      "name": "Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/CycleTests.lean",
-     "line": 392
+     "line": 393
     },
     {
      "name": "Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Cfg/Logic/CycleTests.lean",
-     "line": 413
+     "line": 414
     }
    ],
    "proofs": [
@@ -15367,8 +15367,8 @@
    "title": "Convex foci",
    "label": "cfg:prop-convex",
    "file": "sections/s8-configurations.tex",
-   "line": 1624,
-   "end_line": 1634,
+   "line": 1625,
+   "end_line": 1635,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -15377,8 +15377,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 1637,
-     "end_line": 1656
+     "line": 1638,
+     "end_line": 1657
     }
    ],
    "cites": [
@@ -15403,8 +15403,8 @@
    "title": "Intuitionistic multiplicative linear logic with units",
    "label": "cfg:prop-imll-units",
    "file": "sections/s8-configurations.tex",
-   "line": 1686,
-   "end_line": 1721,
+   "line": 1687,
+   "end_line": 1722,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -15443,8 +15443,8 @@
    "title": "The unit",
    "label": "cfg:rem-mll-unit",
    "file": "sections/s8-configurations.tex",
-   "line": 1758,
-   "end_line": 1814,
+   "line": 1759,
+   "end_line": 1815,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -15492,8 +15492,8 @@
    "title": "The crossed linking at finite foci",
    "label": "cfg:thm-crossed",
    "file": "sections/s8-configurations.tex",
-   "line": 1838,
-   "end_line": 1863,
+   "line": 1839,
+   "end_line": 1864,
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "by hand",
@@ -15539,8 +15539,8 @@
    "title": "Merging copies",
    "label": "cfg:lem-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 1908,
-   "end_line": 1920,
+   "line": 1909,
+   "end_line": 1921,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15584,8 +15584,8 @@
    "title": "Proofs with tensor conclusions",
    "label": "cfg:lem-tensor-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 1947,
-   "end_line": 1955,
+   "line": 1948,
+   "end_line": 1956,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15622,8 +15622,8 @@
    "title": "The count lift",
    "label": "cfg:thm-count-depth",
    "file": "sections/s8-configurations.tex",
-   "line": 1958,
-   "end_line": 1970,
+   "line": 1959,
+   "end_line": 1971,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15669,8 +15669,8 @@
    "title": "Sharpness",
    "label": "cfg:rem-count-sharp",
    "file": "sections/s8-configurations.tex",
-   "line": 1995,
-   "end_line": 2005,
+   "line": 1996,
+   "end_line": 2006,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15697,8 +15697,8 @@
    "title": "Sequents without uniform points, and classical MELL",
    "label": "cfg:prop-no-points",
    "file": "sections/s8-configurations.tex",
-   "line": 2013,
-   "end_line": 2027,
+   "line": 2014,
+   "end_line": 2028,
    "section": "8.6",
    "section_title": "Copies and the count lift",
    "status_class": "by hand",
@@ -15735,8 +15735,8 @@
    "title": "Proofs with an exponential conclusion",
    "label": "cfg:lem-promotion-proofs",
    "file": "sections/s8-configurations.tex",
-   "line": 2055,
-   "end_line": 2060,
+   "line": 2056,
+   "end_line": 2061,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15772,8 +15772,8 @@
    "title": "Four lifts suffice",
    "label": "cfg:thm-four-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2078,
-   "end_line": 2098,
+   "line": 2079,
+   "end_line": 2099,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15813,8 +15813,8 @@
    "title": "One lift for each focus with four scalars",
    "label": "cfg:thm-one-lift",
    "file": "sections/s8-configurations.tex",
-   "line": 2119,
-   "end_line": 2131,
+   "line": 2120,
+   "end_line": 2132,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15851,8 +15851,8 @@
    "title": "Single lifts",
    "label": "cfg:thm-single-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2148,
-   "end_line": 2169,
+   "line": 2149,
+   "end_line": 2170,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15888,8 +15888,8 @@
    "title": "Deeper exponentials",
    "label": "cfg:thm-deeper",
    "file": "sections/s8-configurations.tex",
-   "line": 2178,
-   "end_line": 2200,
+   "line": 2179,
+   "end_line": 2201,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15924,8 +15924,8 @@
    "title": "Trees of a formula",
    "label": "cfg:lem-formula-trees",
    "file": "sections/s8-configurations.tex",
-   "line": 2240,
-   "end_line": 2259,
+   "line": 2241,
+   "end_line": 2260,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -15972,8 +15972,8 @@
    "title": "Patterns and templates",
    "label": "cfg:def-templates",
    "file": "sections/s8-configurations.tex",
-   "line": 2304,
-   "end_line": 2329,
+   "line": 2305,
+   "end_line": 2330,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -15996,8 +15996,8 @@
    "title": "Proofs act through their responses",
    "label": "cfg:lem-responses",
    "file": "sections/s8-configurations.tex",
-   "line": 2335,
-   "end_line": 2345,
+   "line": 2336,
+   "end_line": 2346,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16033,8 +16033,8 @@
    "title": "Responses with templates come from proofs",
    "label": "cfg:lem-reconstruction",
    "file": "sections/s8-configurations.tex",
-   "line": 2352,
-   "end_line": 2356,
+   "line": 2353,
+   "end_line": 2357,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16070,8 +16070,8 @@
    "title": "The forest and repetition lifts",
    "label": "cfg:def-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2404,
-   "end_line": 2417,
+   "line": 2405,
+   "end_line": 2418,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "none",
@@ -16096,8 +16096,8 @@
    "title": "The forest and repetition lifts are lifts",
    "label": "cfg:prop-forest-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2422,
-   "end_line": 2428,
+   "line": 2423,
+   "end_line": 2429,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16134,8 +16134,8 @@
    "title": "Two lifts for positive sequents",
    "label": "cfg:thm-two-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2431,
-   "end_line": 2445,
+   "line": 2432,
+   "end_line": 2446,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16179,8 +16179,8 @@
    "title": "Both lifts are needed",
    "label": "cfg:rem-both-lifts",
    "file": "sections/s8-configurations.tex",
-   "line": 2466,
-   "end_line": 2482,
+   "line": 2467,
+   "end_line": 2483,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16225,8 +16225,8 @@
    "title": "Rational means do not suffice",
    "label": "cfg:prop-rational-means",
    "file": "sections/s8-configurations.tex",
-   "line": 2488,
-   "end_line": 2496,
+   "line": 2489,
+   "end_line": 2497,
    "section": "8.7",
    "section_title": "Every lift at once",
    "status_class": "by hand",
@@ -16266,8 +16266,8 @@
    "title": "The exponential in the \\intv\\ and \\tgt\\ types",
    "label": "cfg:thm-closure-kinds",
    "file": "sections/s8-configurations.tex",
-   "line": 2526,
-   "end_line": 2545,
+   "line": 2527,
+   "end_line": 2546,
    "section": "8.8",
    "section_title": "The \\intv\\ and \\tgt\\ kinds",
    "status_class": "by hand",
@@ -16308,8 +16308,8 @@
    "title": "Copies under the comonoid maps",
    "label": "cfg:cor-merging",
    "file": "sections/s8-configurations.tex",
-   "line": 2615,
-   "end_line": 2625,
+   "line": 2616,
+   "end_line": 2626,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16318,8 +16318,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2628,
-     "end_line": 2637
+     "line": 2629,
+     "end_line": 2638
     }
    ],
    "cites": [
@@ -16343,8 +16343,8 @@
    "title": "Plain terms survive",
    "label": "cfg:lem-survive",
    "file": "sections/s8-configurations.tex",
-   "line": 2705,
-   "end_line": 2717,
+   "line": 2706,
+   "end_line": 2718,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16381,8 +16381,8 @@
    "title": "Two ways to remove plain terms",
    "label": "cfg:cor-clean",
    "file": "sections/s8-configurations.tex",
-   "line": 2725,
-   "end_line": 2737,
+   "line": 2726,
+   "end_line": 2738,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16391,8 +16391,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2740,
-     "end_line": 2743
+     "line": 2741,
+     "end_line": 2744
     }
    ],
    "cites": [
@@ -16417,8 +16417,8 @@
    "title": "Support and runs",
    "label": "cfg:lem-runs",
    "file": "sections/s8-configurations.tex",
-   "line": 2745,
-   "end_line": 2758,
+   "line": 2746,
+   "end_line": 2759,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16458,8 +16458,8 @@
    "title": "Decoding at a generic input",
    "label": "cfg:lem-decode",
    "file": "sections/s8-configurations.tex",
-   "line": 2767,
-   "end_line": 2772,
+   "line": 2768,
+   "end_line": 2773,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16492,8 +16492,8 @@
    "title": "Cut elimination with parameters",
    "label": "cfg:lem-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 2779,
-   "end_line": 2783,
+   "line": 2780,
+   "end_line": 2784,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16541,8 +16541,8 @@
    "title": "Exposing a name",
    "label": "cfg:lem-expose",
    "file": "sections/s8-configurations.tex",
-   "line": 2800,
-   "end_line": 2815,
+   "line": 2801,
+   "end_line": 2816,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16578,8 +16578,8 @@
    "title": "Recognition at a generic point",
    "label": "cfg:thm-generic",
    "file": "sections/s8-configurations.tex",
-   "line": 2822,
-   "end_line": 2833,
+   "line": 2823,
+   "end_line": 2834,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16620,8 +16620,8 @@
    "title": "Reading at fresh names",
    "label": "cfg:cor-fresh",
    "file": "sections/s8-configurations.tex",
-   "line": 2846,
-   "end_line": 2854,
+   "line": 2847,
+   "end_line": 2855,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16630,8 +16630,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2857,
-     "end_line": 2862
+     "line": 2858,
+     "end_line": 2863
     }
    ],
    "cites": [
@@ -16655,8 +16655,8 @@
    "title": "Points of a term interpretation",
    "label": "cfg:lem-term-points",
    "file": "sections/s8-configurations.tex",
-   "line": 2885,
-   "end_line": 2896,
+   "line": 2886,
+   "end_line": 2897,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16694,8 +16694,8 @@
    "title": "Points are derivations",
    "label": "cfg:lem-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2902,
-   "end_line": 2907,
+   "line": 2903,
+   "end_line": 2908,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16731,8 +16731,8 @@
    "title": "Operations with atomic results",
    "label": "cfg:thm-atomic",
    "file": "sections/s8-configurations.tex",
-   "line": 2914,
-   "end_line": 2919,
+   "line": 2915,
+   "end_line": 2920,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16772,8 +16772,8 @@
    "title": "Definability",
    "label": "cfg:cor-term-define",
    "file": "sections/s8-configurations.tex",
-   "line": 2929,
-   "end_line": 2933,
+   "line": 2930,
+   "end_line": 2934,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16782,8 +16782,8 @@
    "proofs": [
     {
      "file": "sections/s8-configurations.tex",
-     "line": 2936,
-     "end_line": 2945
+     "line": 2937,
+     "end_line": 2946
     }
    ],
    "cites": [
@@ -16808,8 +16808,8 @@
    "title": "Removing a continuation",
    "label": "cfg:lem-continuation",
    "file": "sections/s8-configurations.tex",
-   "line": 2965,
-   "end_line": 2974,
+   "line": 2966,
+   "end_line": 2975,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16841,8 +16841,8 @@
    "title": "Readings at the foci",
    "label": "cfg:lem-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 2981,
-   "end_line": 2996,
+   "line": 2982,
+   "end_line": 2997,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16880,8 +16880,8 @@
    "title": "Two monoid foci",
    "label": "cfg:thm-monoid-foci",
    "file": "sections/s8-configurations.tex",
-   "line": 3003,
-   "end_line": 3013,
+   "line": 3004,
+   "end_line": 3014,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16920,8 +16920,8 @@
    "title": "Two unit monoids",
    "label": "cfg:thm-unit-monoids",
    "file": "sections/s8-configurations.tex",
-   "line": 3043,
-   "end_line": 3055,
+   "line": 3044,
+   "end_line": 3056,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16957,8 +16957,8 @@
    "title": "What the observations supply",
    "label": "cfg:rem-supply",
    "file": "sections/s8-configurations.tex",
-   "line": 3064,
-   "end_line": 3098,
+   "line": 3065,
+   "end_line": 3099,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -16987,8 +16987,8 @@
    "title": "Intrinsic observations",
    "label": "cfg:rem-intrinsic",
    "file": "sections/s8-configurations.tex",
-   "line": 3130,
-   "end_line": 3135,
+   "line": 3131,
+   "end_line": 3136,
    "section": "8.9",
    "section_title": "Recognition at a generic point",
    "status_class": "by hand",
@@ -17015,8 +17015,8 @@
    "title": "Distinct additives",
    "label": "copying:prop-additives",
    "file": "sections/s8-configurations.tex",
-   "line": 3158,
-   "end_line": 3189,
+   "line": 3159,
+   "end_line": 3190,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -17054,8 +17054,8 @@
    "title": "Series of proofs with additives",
    "label": "cfg:def-mall-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3221,
-   "end_line": 3242,
+   "line": 3222,
+   "end_line": 3243,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "none",
@@ -17085,8 +17085,8 @@
    "title": "Cut elimination with additives",
    "label": "cfg:lem-mall-cut",
    "file": "sections/s8-configurations.tex",
-   "line": 3244,
-   "end_line": 3249,
+   "line": 3245,
+   "end_line": 3250,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -17120,8 +17120,8 @@
    "title": "Gustave's function",
    "label": "cfg:thm-gustave",
    "file": "sections/s8-configurations.tex",
-   "line": 3261,
-   "end_line": 3283,
+   "line": 3262,
+   "end_line": 3284,
    "section": "8.10",
    "section_title": "The additives",
    "status_class": "by hand",
@@ -17156,8 +17156,8 @@
    "title": "Proof structures",
    "label": "cfg:def-structures",
    "file": "sections/s8-configurations.tex",
-   "line": 3367,
-   "end_line": 3396,
+   "line": 3368,
+   "end_line": 3397,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "none",
@@ -17182,8 +17182,8 @@
    "title": "Equal series, equal structures",
    "label": "cfg:thm-equal-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3398,
-   "end_line": 3412,
+   "line": 3399,
+   "end_line": 3413,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17219,8 +17219,8 @@
    "title": "Structures and relations",
    "label": "cfg:lem-structure-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3435,
-   "end_line": 3440,
+   "line": 3436,
+   "end_line": 3441,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17252,8 +17252,8 @@
    "title": "A structure fixes the series",
    "label": "cfg:lem-structure-series",
    "file": "sections/s8-configurations.tex",
-   "line": 3490,
-   "end_line": 3493,
+   "line": 3491,
+   "end_line": 3494,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17293,8 +17293,8 @@
    "title": "The series of a proof fixes its relation",
    "label": "cfg:lem-series-relation",
    "file": "sections/s8-configurations.tex",
-   "line": 3559,
-   "end_line": 3574,
+   "line": 3560,
+   "end_line": 3575,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17333,8 +17333,8 @@
    "title": "Proofs with cuts",
    "label": "cfg:rem-equal-series-cuts",
    "file": "sections/s8-configurations.tex",
-   "line": 3603,
-   "end_line": 3617,
+   "line": 3604,
+   "end_line": 3618,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17360,8 +17360,8 @@
    "title": "Finite sets",
    "label": "cfg:rem-finite-sets",
    "file": "sections/s8-configurations.tex",
-   "line": 3620,
-   "end_line": 3642,
+   "line": 3621,
+   "end_line": 3643,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17386,8 +17386,8 @@
    "title": "Two elements do not separate",
    "label": "cfg:prop-two-elements",
    "file": "sections/s8-configurations.tex",
-   "line": 3645,
-   "end_line": 3661,
+   "line": 3646,
+   "end_line": 3662,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17420,8 +17420,8 @@
    "title": "Configurations are relational points",
    "label": "cfg:lem-relational-points",
    "file": "sections/s8-configurations.tex",
-   "line": 3694,
-   "end_line": 3703,
+   "line": 3695,
+   "end_line": 3704,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17460,8 +17460,8 @@
    "title": "Two configurations identify a proof",
    "label": "cfg:cor-two-configurations",
    "file": "sections/s8-configurations.tex",
-   "line": 3713,
-   "end_line": 3720,
+   "line": 3714,
+   "end_line": 3721,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",
@@ -17497,8 +17497,8 @@
    "title": "One configuration does not suffice",
    "label": "cfg:rem-one-configuration",
    "file": "sections/s8-configurations.tex",
-   "line": 3744,
-   "end_line": 3770,
+   "line": 3745,
+   "end_line": 3771,
    "section": "8.11",
    "section_title": "Which proofs have equal series",
    "status_class": "by hand",

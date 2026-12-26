@@ -31,13 +31,13 @@ them, over every model of the rules of execution in one set of symbols. The fami
   meets every point of one end in the leaf test of the other end.
 
 Core declarations used: `Sign`. Package declarations used: `OneSetExecution`,
-`OneSetExecution.execute`, `NoLiteralOn`, `NoLiteralOn.add`, `LiesOn`, `LiesOn.add`,
-`LiesOn.mono`, `LiesOn.noLiteralOn`, `liesOn_sum`, `flipSigns`, `execute_execute`,
+`OneSetExecution.execute`, `NoLiteralOn`, `NoLiteralOn.add`, `LiesOn`, `LiesOn.add`, `LiesOn.mono`,
+`LiesOn.noLiteralOn`, `liesOn_sum`, `flipSigns`, `execute_execute`, `execute_add_of_noLiteralOn`,
 `execute_add_of_noLiteralOn'` (from `Execution.lean`); `SlackInterpretation`,
 `SlackInterpretation.leafPoints`, `SlackInterpretation.leafTests`,
-`SlackInterpretation.liesOn_leafPoints`, `SlackInterpretation.liesOn_leafTests` (from
-`Slack.lean`); `SlackInterpretation.BlockTests`, `SlackInterpretation.execute_sum_add_sum_leafTests`
-(from `SlackBlockTests.lean`).
+`SlackInterpretation.liesOn_leafPoints`, `SlackInterpretation.liesOn_leafTests` (from `Slack.lean`);
+`SlackInterpretation.BlockTests`, `SlackInterpretation.execute_sum_add_sum_leafTests` (from
+`SlackBlockTests.lean`).
 -/
 
 namespace Contraction.UniformPoints

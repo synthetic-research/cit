@@ -95,6 +95,7 @@ theorem pairConfiguration_comm (r : Sign) (a : S) (t : Sign) (b : S) :
     pairConfiguration r a t b = pairConfiguration t b r a :=
   Configuration.mk_perm (List.Perm.swap _ _ [])
 
+/-- The literals of the clause, as pairs of a sign and a symbol, are its two literals. -/
 theorem heads_pairConfiguration {r t : Sign} {a b : S} {p : Sign × S} :
     p ∈ (pairConfiguration r a t b).heads ↔ p = (r, a) ∨ p = (t, b) := by
   simp [pairConfiguration, listHeads, Item.head, eq_comm]
