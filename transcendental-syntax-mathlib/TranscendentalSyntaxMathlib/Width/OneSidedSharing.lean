@@ -10,8 +10,8 @@ arguments and one-sided sharing"). The positions on `R` can be marked in or out,
 marks on any two partners, so that no variable has two places among the arguments of the out
 positions of its index (`OneSidedMarking`, `OneSidedSharing`).
 
-* **At most one internal switch** (`IsRun.eq_of_internalSwitch`): two internal switches of a run
-  of the address automaton are one.
+* **At most one internal switch** (`IsRun.eq_of_internalSwitch`): with such a marking, every run
+  of the address automaton has at most one internal switch.
 * **The depth bound** (`IsRun.length_stack_le`): under (H), a run from the empty stack ends with
   at most `4|P| - 2` letters on its stack. Cut at its internal switch, which keeps the stack, the
   run is made of two runs without internal switches, in each of which the stack grows by less
@@ -39,7 +39,8 @@ a label is forced, and `Width/PrunedUnifiers.lean` the place of Lemma A.29, "For
 The decision of whether a programme lies in row 11, and the cost of the row, are not formalised.
 
 Uses, from the core: `Literal.Complementary`. From this package: `Width/AddressAutomaton.lean`
-(`Transition`, `IsRun`, `IsInternalSwitch`, `NoInternalSwitch`, `Transition.atPlace_right`),
+(`Situation`, `Direction`, `State.AtPlace`, `Transition`, `IsRun`, `IsInternalSwitch`,
+`NoInternalSwitch`, `Transition.atPlace_right`),
 `Width/AddressPumping.lean` (`IsRun.not_satisfiesH`), `Width/ReachedSites.lean` (`ReachedSite`,
 `ReachedSite.exists_run`, `ReachedSite.of_linked`, `ReachedSite.of_varPlaceOn`,
 `reachedSite_of_labelled`), `Width/PrunedUnifiers.lean` (`exists_ground_unifier_of_closed`),
@@ -176,14 +177,21 @@ section Runs
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} {m : ι → Nat → Bool}
   {s : Nat → Situation ι} {n : Nat}
 
-/-- **An internal switch keeps the stack**, as every switch does. -/
-theorem Transition.stack_eq_of_internalSwitch {x y : Situation ι} (h : Transition P R x y)
-    (hi : IsInternalSwitch x y) : y.stack = x.stack := by
+/-- **A transition from a state `↓` to a state `↑` keeps the stack**: it is a switch, and a
+switch keeps the stack. -/
+theorem Transition.stack_eq_of_down_up {x y : Situation ι} (h : Transition P R x y)
+    (hx : x.state.dir = .down) (hy : y.state.dir = .up) : y.stack = x.stack := by
   cases h with
-  | descent => exact nomatch hi.2.1
-  | ascent => exact nomatch hi.1
-  | crossing => exact nomatch hi.1
+  | descent => exact nomatch hy
+  | ascent => exact nomatch hx
+  | crossing => exact nomatch hx
   | switch => rfl
+
+/-- **An internal switch keeps the stack**, as every transition from a state `↓` to a state `↑`
+does. -/
+theorem Transition.stack_eq_of_internalSwitch {x y : Situation ι} (h : Transition P R x y)
+    (hi : IsInternalSwitch x y) : y.stack = x.stack :=
+  h.stack_eq_of_down_up hi.1 hi.2.1
 
 /-- **A run stays in the backward phase** (row 11): from a situation in it, every later situation
 is in it. -/
