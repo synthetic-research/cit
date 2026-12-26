@@ -782,7 +782,33 @@ the residual.
 % under (C4), Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged;
 % under (C4) and (U), that val(Gamma) is 0 or the class of one configuration,
 % the residual, Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary;
-% at main 40bb0418; for marks in every characteristic-zero field L that
+% at main 40bb0418; under (C4) and (U), that the classes with nonzero value
+% are those of Paper I's execution Int_{bar sigma}(X): bar sigma is
+% Contraction.Selection.supportMarks, which is (B, R) for cp_{B,R} e^{D_B},
+% Contraction.LinearContractionSystem.supportMarks_selectionOn;
+% Int_{bar sigma}(X) is the groupoid of the connected interactions of sigma
+% whose contraction is not 0, by an equivalence,
+% Contraction.LinearContractionSystem.GroupoidOver.executionEquivSolvable,
+% and Int_{B,R}(X) for (B, R),
+% Contraction.LinearContractionSystem.GroupoidOver.executionEquivAccepted;
+% these are the connected interactions of nonzero value,
+% Contraction.LinearContractionSystem.GroupoidOver.famValue_ne_zero_iff, with
+% the class of the residual as value,
+% Contraction.LinearContractionSystem.GroupoidOver.connectedValued_value_executionToSolvable;
+% and the sum is over the classes of Int_{bar sigma}(X) with the weights
+% m(N) w(Gamma),
+% Contraction.LinearContractionSystem.GroupoidOver.markedExecutionGroupoid and
+% Contraction.LinearContractionSystem.GroupoidOver.series_markedExecutionGroupoid;
+% the same for marks in a characteristic-zero field L that contains k, with X
+% read in L as below, since Paper I's execution of X read in L is
+% Int_{bar sigma}(X),
+% Contraction.LinearContractionSystem.GroupoidOver.executionBaseChangeEquiv,
+% Contraction.LinearContractionSystem.GroupoidOver.executionEquivSolvableBaseChange
+% and
+% Contraction.LinearContractionSystem.GroupoidOver.series_markedExecutionGroupoid_baseChange,
+% with bar sigma that of the marks when they are read along a map that sends
+% only 0 to 0, as k[tau] -> k(tau), Contraction.Selection.supportMarks_comp;
+% at main ddaf2180; for marks in every characteristic-zero field L that
 % contains k, with infinitely many positions, on the base change of the
 % system, Contraction.LinearContractionSystem.baseChange,
 % which keeps (C1) to (C3), Contraction.LinearContractionSystem.TypesKept.baseChange,
@@ -804,9 +830,7 @@ the residual.
 % at main 4ce604ed; by hand: for marks in k[tau], the passage from
 % Lambda(K_{k(tau)})[[z]] to the paper's Lambda(K)[tau][[z]]: the
 % coefficient map along k[tau] -> k(tau) is injective and commutes with D_m,
-% cp_q and products, and with exp and log applied coefficientwise; under (C4)
-% and (U), that the classes with nonzero value are those of Paper I's
-% execution Int_{bar sigma}(X), proof in the paper
+% cp_q and products, and with exp and log applied coefficientwise
 
 \begin{proof}
 In degree $n$ an interaction has at most $n$ instances, each of degree at
