@@ -5180,10 +5180,11 @@ For a ground term $s$, let
 call $d_i$ the \emph{partner} of $c_i$, and $c_i$ that of $d_i$, and let
 $A$ be the \tgt\ type whose points are the closure of $g$, $g'$ and the
 series $u_s$ for the terms $s$ among the $c_i$ and $d_i$. Let $x$ be a
-test of $A$. The scalar $x \circ u_s$ has a positive weight on $E_1$
-(Lemma~\ref{interfaces:lem-scalars}), so it is a multiple of $E_1$,
-by~(b); by Lemma~\ref{lem:stars} it is $h E_1 + \lfree(x)$ plus, for
-each $s$-visible clause $C$ of $x$, the weight $x(C)$ times the
+test of $A$. By Lemma~\ref{interfaces:lem-scalars}(3), the scalar $x \circ
+u_s$ is $h E_1$ plus $x \circ [\sy a^+(s), q_1]$; so it has a positive
+weight on $E_1$, and it is a multiple of $E_1$, by~(b). By
+Lemma~\ref{lem:stars}, $x \circ [\sy a^+(s), q_1]$ is $\lfree(x)$ plus,
+for each $s$-visible clause $C$ of $x$, the weight $x(C)$ times the
 configuration of the plain terms of $C$ with one $q_1$ for each literal of
 $C$. So $\lfree(x) = l E_1$ for a number $l \ge 0$, and the $s$-visible
 clauses of $x$ of positive weight have one literal and no plain term; let
