@@ -27,6 +27,9 @@ root is not among the others (`Switching.wellFormed`). The blocks cover the leav
 (`Switching.biUnion_blocks`), and every formula has a switching, the one that keeps the left
 premise of every par (`Switching.leftmost`).
 
+The dual of a formula (`Formula.dual`) exchanges its tensors and pars and keeps its leaves
+(`Formula.leaves_dual`); the signs of its leaves are given separately, as for every formula.
+
 No core or package declarations are used.
 -/
 
@@ -43,6 +46,13 @@ inductive Formula (Sym : Type u) : Type u where
 
 namespace Formula
 
+/-- The dual formula: the same leaves, with tensors and pars exchanged. Its leaves stand for the
+duals of the literals at the same leaves of the formula; their signs are given separately. -/
+def dual {Sym : Type u} : Formula Sym → Formula Sym
+  | leaf a => leaf a
+  | tensor G H => par G.dual H.dual
+  | par G H => tensor G.dual H.dual
+
 variable {Sym : Type u} [DecidableEq Sym]
 
 /-- The symbols of the leaves. -/
@@ -56,6 +66,12 @@ def DistinctLeaves : Formula Sym → Prop
   | leaf _ => True
   | tensor G H => G.DistinctLeaves ∧ H.DistinctLeaves ∧ Disjoint G.leaves H.leaves
   | par G H => G.DistinctLeaves ∧ H.DistinctLeaves ∧ Disjoint G.leaves H.leaves
+
+/-- The dual has the leaves of the formula. -/
+theorem leaves_dual : ∀ F : Formula Sym, F.dual.leaves = F.leaves
+  | leaf _ => rfl
+  | tensor G H => by rw [dual, leaves, leaves, leaves_dual G, leaves_dual H]
+  | par G H => by rw [dual, leaves, leaves, leaves_dual G, leaves_dual H]
 
 end Formula
 
