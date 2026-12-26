@@ -42,7 +42,8 @@ groupoids over `R_k` with finite hom-sets, which Paper II's definition of them a
   `μ(Int_σ(X)) = ∑_{[Γ]} (∏_{λ ∈ N_Γ} m(λ)) w(Γ)/|Aut Γ| z^{n(Γ)} res(Γ)` over the classes of
   `Int_σ̄(X)`. The right side is the series of `Int_σ̄(X)` with the weights
   `(∏_{λ ∈ N_Γ} m(λ)) w(Γ)` (`markedExecution_weight`) and the residuals as values
-  (`markedExecution_value`).
+  (`markedExecution_value`). It is finite in each degree (`FiniteInEachDegree.markedExecution`),
+  so the sum is finite in each degree.
 
 The marks of a marked matching are a function on all pairs of positions, `0` off `N`. A matching
 is *solvable* when its contraction is not `0`; under (U) it then contracts to one configuration,
@@ -253,7 +254,6 @@ theorem contract_valPairs_image (h2 : K.Natural) (g : y ⟶ y')
   exact (K.permOf_smul (X.proj.map g)).symm
 
 end Transport
-
 
 /-! ## The functor of marked matchings and the groupoid `E_σ(Y)` -/
 
@@ -819,7 +819,6 @@ theorem series_familyGroupoid [CharZero k] [∀ y y' : Y, Finite (y ⟶ y')]
     ⟨fun _ => rfl, fun _ => rfl, fun F => X.classOf_placedConf (X.isPlacement_placement F)⟩
     (Functor.FullyFaithful.id _)
 
-
 /-! ## The execution `Int_σ(X)` -/
 
 variable (X) in
@@ -1077,6 +1076,14 @@ theorem markedExecution_value (h2 : K.Natural) (hU : K.Unitary) (σ : Selection 
       K.classOf (K.residual (X.familyGroupoid.config a.1.obj) a.1.val.valPairs) :=
   rfl
 
+/-- **Lemma 4.8(5)**, finiteness: under (C2) and (U), for `X` with degrees at least `1`, finite in
+each degree, the valued groupoid of Lemma 4.8(5) is finite in each degree, as `Int_σ̄(X)` is, with
+the same degrees; so the sum over its classes is finite in each degree. -/
+theorem FiniteInEachDegree.markedExecution (hn : ∀ y, 1 ≤ X.degree y)
+    (hX : X.FiniteInEachDegree) (h2 : K.Natural) (hU : K.Unitary) (σ : Selection ℕ Ty) :
+    (X.markedExecution h2 hU σ).FiniteInEachDegree :=
+  FiniteInEachDegree.executionGroupoid hn hX h2 hU σ.truncMarks
+
 /-- The series of the valued groupoid of Lemma 4.8(5) is that of the connected marked matchings of
 `E_σ̄(Fam(X))` with the weights `(∏_{λ ∈ N} m(λ)) w(F)`. -/
 theorem series_markedExecution (h2 : K.Natural) (hU : K.Unitary) (σ : Selection ℕ Ty) :
@@ -1091,12 +1098,6 @@ theorem series_markedExecution (h2 : K.Natural) (hU : K.Unitary) (σ : Selection
       exact he (connectedValue_of_not_connected h)]
   exact (ValuedGroupoid.algebraSeries_eq_series (X := X.markedExecution h2 hU σ)
     (fun _ => rfl) (fun _ => rfl) fun a => connectedValue_of_connected a.2).symm
-
-/-- `min(n, 1) n = n`: a mark truncated at `1`, times the mark, is the mark. -/
-theorem min_one_mul_self (n : ℕ) : min n 1 * n = n := by
-  rcases Nat.eq_zero_or_pos n with h | h
-  · rw [h, Nat.zero_min, zero_mul]
-  · rw [min_eq_right h, one_mul]
 
 section ExecutionSeries
 
@@ -1254,7 +1255,11 @@ theorem series_executionGroupoid_eq_markedExecution [∀ y y' : Y, Finite (y ⟶
   congr 1
   rw [Nat.cast_prod, Nat.cast_prod, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun P _ => ?_
-  rw [← Nat.cast_mul, Selection.truncMarks_marks, min_one_mul_self]
+  have hmin : ∀ n : ℕ, min n 1 * n = n := fun n => by
+    rcases Nat.eq_zero_or_pos n with h | h
+    · rw [h, Nat.zero_min, zero_mul]
+    · rw [min_eq_right h, one_mul]
+  rw [← Nat.cast_mul, Selection.truncMarks_marks, hmin]
 
 end ExecutionSeries
 

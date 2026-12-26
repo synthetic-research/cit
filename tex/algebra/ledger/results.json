@@ -2829,7 +2829,7 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.executionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
-     "line": 949
+     "line": 948
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.finite_hom_familyGroupoid",
@@ -2844,7 +2844,7 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.finite_hom_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
-     "line": 959
+     "line": 958
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.familyGroupoid",
@@ -2869,27 +2869,27 @@
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.executionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
-     "line": 965
+     "line": 964
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
-     "line": 1193
+     "line": 1194
     },
     {
      "name": "Contraction.Selection.truncMarks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
-     "line": 102
+     "line": 103
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.markedExecution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
-     "line": 1053
+     "line": 1052
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid_eq_markedExecution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
-     "line": 1217
+     "line": 1218
     },
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence",
