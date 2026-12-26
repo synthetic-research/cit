@@ -10,10 +10,11 @@ Paper II (Algebra) at main 67ceca11, Theorem 3.15, *Contraction correspondence* 
 marks in a field `L` that contains `k`, on the base change `𝕂_L` (`baseChange`,
 `ContractionSystems/BaseChange.lean`), and so for marks in `k[τ]` read in its field of fractions
 `k(τ)`. The paper reads the identity for marks in `k[τ]` in `Λ(𝕂)[τ][[z]]`; the passage from
-`Λ(𝕂_{k(τ)})[[z]]` to `Λ(𝕂)[τ][[z]]` is not formalised. A groupoid `X` over `R_k` with weights
-in `k` is a groupoid over the configurations of `𝕂_L`, with the same objects, configurations,
-positions, families and matchings, and its weights read in `L`; its series `μ(X)` is that of `X`,
-read in `L`, and the value `val(Γ)` of an interaction is that of `𝕂`, read in `L`.
+`Λ(𝕂_{k(τ)})[[z]]` to `Λ(𝕂)[τ][[z]]` is in `ContractionSystems/PolynomialMarks.lean`. A groupoid
+`X` over `R_k` with weights in `k` is a groupoid over the configurations of `𝕂_L`, with the same
+objects, configurations, positions, families and matchings, and its weights read in `L`; its
+series `μ(X)` is that of `X`, read in `L`, and the value `val(Γ)` of an interaction is that of
+`𝕂`, read in `L`.
 
 * `configurationsMap L`: the groupoid of configurations of `𝕂` goes to that of `𝕂_L`, the same
   configurations and bijections.

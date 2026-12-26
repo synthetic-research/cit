@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Algebra.ExponentialMaps
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Expectation
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ListContractionSystem
 
@@ -32,8 +33,6 @@ expectation are those of the list model, when there are infinitely many position
   `closure_comp_contraction_of_listSystem`, from `project_weighted_comm`); and the local
   nilpotence of `D_A` stated after its Definition 4.1
   (`locallyNilpotent_contraction_of_listSystem`, from `locallyNilpotent_weighted`).
-* `locExp_intertwine`: a linear map that intertwines two locally nilpotent operators intertwines
-  their exponentials.
 
 The package declarations used are `pairSupport` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`);
 `Kept`, `project`, `project_single_of_kept`, `project_single_of_not_kept`, `contraction`,
@@ -47,8 +46,9 @@ The package declarations used are `pairSupport` (`TranscendentalSyntaxMathlib/Co
 `descend_toOrbits`, `equivariant_locExp`, `commute_descend`, `locallyNilpotent_descend`,
 `weighted_equivariant`, `project_equivariant` and `classExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/Classes.lean`); `LocallyNilpotent`,
-`LocallyNilpotent.add`, `locExp`, `locExp_apply` and `expSum`
-(`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`); the configurations on positions, their
+`LocallyNilpotent.add` and `locExp` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`);
+`locExp_intertwine` (`TranscendentalSyntaxMathlib/Algebra/ExponentialMaps.lean`); the
+configurations on positions, their
 contraction and `listSystem` with `listSystem_contract`, `listSystem_typesKept`,
 `listSystem_natural`, `listSystem_staged`, `listSystem_classExpectation_mul_classExpectation`
 and `optionSingle`
@@ -534,24 +534,6 @@ end ContractionOperator
 section Expectation
 
 variable {k : Type*} [Field k] [DecidableEq Pos]
-
-/-- An operator that intertwines two locally nilpotent operators intertwines their
-exponentials. -/
-theorem locExp_intertwine {V W : Type*} [AddCommGroup V] [Module k V] [AddCommGroup W]
-    [Module k W] (φ : V →ₗ[k] W) {D : Module.End k V} {D' : Module.End k W}
-    (hD : LocallyNilpotent D) (hD' : LocallyNilpotent D') (h : φ ∘ₗ D = D' ∘ₗ φ) (x : V) :
-    φ (locExp D x) = locExp D' (φ x) := by
-  have hpow : ∀ n, φ ((D ^ n) x) = (D' ^ n) (φ x) := by
-    intro n
-    induction n with
-    | zero => rfl
-    | succ n ih =>
-      rw [pow_succ', mul_apply_eq_comp, pow_succ', mul_apply_eq_comp, ← ih,
-        ← LinearMap.comp_apply, h, LinearMap.comp_apply]
-  obtain ⟨n, hn⟩ := hD x
-  rw [locExp_apply hD hn, locExp_apply hD' (n := n) (by rw [← hpow, hn, map_zero]), expSum,
-    expSum, map_sum]
-  exact Finset.sum_congr rfl fun i _ => by rw [map_smul, hpow]
 
 theorem not_isFree_univ {Ty : Type*} (e : Sym2 Ty) :
     ¬ IsFree Set.univ e := fun h => by
