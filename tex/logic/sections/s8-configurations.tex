@@ -1470,8 +1470,10 @@ linear logic.
 % uniform point of |- alpha*, alpha,
 % Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; the rest, the
 % converse inclusions of (2) and (3), by hand, proof in the paper; of that
-% proof, Lemma BT and steps (S1) to (S5), so the converse of (3) at =[ ] for
-% distinct leaves, also in Lean, in one set of symbols; at 49957060: Lemma BT
+% proof, Lemma BT, steps (S1) to (S5) and the rescaling, so the converse of
+% (3) for nonempty sequents with distinct leaves, at =[ ] by (S5) and at
+% every =lambda[ ] by the rescaling, also in Lean, in one set of symbols; at
+% 49957060: Lemma BT
 % for every family of block tests, at every focus, (B1) and (B2) by one
 % induction,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
@@ -1590,8 +1592,54 @@ linear logic.
 % accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's
 % =[ ] included; the conclusion, a mix net, is the paper's; the paper's J_b and
 % its exact formula prod_C e^{-chi_C} sum_n (n!)^{-chi_C} stay by hand, as (S5)
-% in Lean uses only the lower bound on one cycle; by hand only: the converse of
-% (3) at =lambda[ ] by the rescaling, and the converse of (2)
+% in Lean uses only the lower bound on one cycle; at 80172b92, the rescaling to
+% =lambda[ ]: over every model of the rules, with the paper's exponent c, 0 at a
+% positive leaf, 1 at a negative one, the sum at a tensor and the sum minus 1 at
+% a par, Contraction.UniformPoints.scaleExponent, an interpretation whose points
+% and tests at each leaf a are those of another moved by c(a) v and
+% (1 - c(a)) v, for an invertible scalar v whose inverse is a scalar,
+% Contraction.UniformPoints.SlackInterpretation.IsRescaling, has the points and
+% tests of every formula F moved by c(F) v and (1 - c(F)) v,
+% Contraction.UniformPoints.SlackInterpretation.IsRescaling.points_tests_eq, and
+% when each interpretation of two classes rescales or is rescaled by one of the
+% other, the uniform points of a nonempty sequent with distinct leaves in the
+% two classes differ by c v, c the exponent of the par of the sequent,
+% Contraction.UniformPoints.slackUniformPoints_eq_vadd; in one set of symbols,
+% for these interpretations, with lambda[ ] as v,
+% Contraction.AtOne.CfgSeries.smulUnit, and the paper's map, the tests divided
+% by lambda, and its inverse, Contraction.AtOne.CfgSeries.AtomType.smulTests,
+% the uniform points at every focus q are lambda^c times those at the focus that
+% accepts Z when q accepts lambda Z,
+% Contraction.AtOne.CfgSeries.mem_slackUniformPoints_iff_smul, at =lambda[ ]
+% those at =[ ],
+% Contraction.AtOne.CfgSeries.mem_slackUniformPoints_eq_smul_one_iff_smul;
+% c = 1 + t - |pi| for a linking pi of the leaves, t the number of tensors, as a
+% linking has one pair per positive leaf,
+% Contraction.UniformPoints.scaleExponent_eq_of_isLinking, and chi >= 1 for a
+% mix net by the count of mix rules,
+% TranscendentalSyntax.ProofNets.IsMixNet.tensors_lt_card; so, with (S5) at the
+% rescaled focus, the converse of (3), one inclusion, at every focus that
+% accepts lambda[ ] and accepts no outcome of weight infinity at [ ]: a uniform
+% point of a nonempty sequent with distinct leaves is lambda^{1 - chi} e^pi,
+% written (lambda^{-1})^{|pi| - t - 1} e^pi, for a mix net pi of the par of the
+% sequent, Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_smul, at
+% =lambda[ ]
+% Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_smul_one; with the
+% inclusion from nets, (3) at =lambda[ ], 0 < lambda < infinity, for these
+% sequents, Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_eq_smul_one_iff;
+% six differences from the paper: (i) the rescaling at every focus q, between q
+% and the focus that accepts Z when q accepts lambda Z, and the converse at
+% every focus that accepts lambda[ ] and accepts no outcome of weight infinity
+% at [ ], the paper's =lambda[ ] included; (ii) the paper's map and its inverse,
+% the tests multiplied by lambda, so that the uniform points at the two foci
+% correspond; (iii) the rescaling of the types over every model of the rules;
+% (iv) c = 1 + t minus the number of positive leaves, with one pair per positive
+% leaf, in place of the paper's count of leaves, tensors and pars; (v)
+% lambda^{1 - chi} written (lambda^{-1})^{|pi| - t - 1}, with chi >= 1 by the
+% count of mix rules, as in the inclusion from nets; (vi) the reading of (S1) to
+% (S5): one set of symbols, every atom on one symbol, and nonempty sequents with
+% distinct leaves, through the par of the sequent; by hand only: the converse of
+% (2), the paper's J_b and its exact formula, and (3) for the empty sequent
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
