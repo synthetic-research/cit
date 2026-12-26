@@ -568,9 +568,36 @@ groupoid over $\Rk$ with degrees at least $1$, finite in each degree.
   matching of $\Gamma$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: the formal multiplicity/factorial power-series identity underlying (1),
-% Contraction.seriesExp_classSeries; the identification of family groupoid classes
-% and their automorphisms, finiteness of the groupoids, and (2)--(5) are by hand.
+% status: Lean: for a linear contraction system that satisfies (C2) and (U),
+% a contraction system of Paper I, with infinitely many positions, a selection
+% sigma with marks in N, read in the field for E_sigma, and groupoids over R_k
+% with finite hom-sets: the groupoids Fam(X), E_sigma(Y) and Int_sigma(X) over
+% R_k, Contraction.LinearContractionSystem.GroupoidOver.familyGroupoid,
+% Contraction.LinearContractionSystem.GroupoidOver.matchingGroupoid and
+% Contraction.LinearContractionSystem.GroupoidOver.executionGroupoid, with
+% finite hom-sets,
+% Contraction.LinearContractionSystem.GroupoidOver.finite_hom_familyGroupoid,
+% Contraction.LinearContractionSystem.GroupoidOver.finite_hom_matchings and
+% Contraction.LinearContractionSystem.GroupoidOver.finite_hom_execution; (1),
+% Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.familyGroupoid
+% and, over a characteristic-zero field,
+% Contraction.LinearContractionSystem.GroupoidOver.series_familyGroupoid; (2),
+% Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.matchingGroupoid
+% and, over a characteristic-zero field,
+% Contraction.LinearContractionSystem.GroupoidOver.series_matchingGroupoid; (3),
+% Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.executionGroupoid
+% and, over a characteristic-zero field,
+% Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid;
+% (5), over a characteristic-zero field, with the sum the series of
+% Int_{bar sigma}(X) with the weights (prod_{lambda in N_Gamma} m(lambda))
+% w(Gamma), Contraction.Selection.truncMarks,
+% Contraction.LinearContractionSystem.GroupoidOver.markedExecution and
+% Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid_eq_markedExecution,
+% a finite sum in each degree,
+% Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.markedExecution;
+% at main 18f0f198; and (4), with no finiteness asked,
+% Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence,
+% at main 67ceca11
 
 Items (1) and (4) use no axiom of contraction; (C2), which makes the
 residual a functor and $\E_\sel$ well defined on classes, serves (2), (3)
@@ -649,12 +676,39 @@ X \arrow[r, mapsto, "\text{execute on } B"] \arrow[d, mapsto, "\mu"']
 \]
 commutes: the series of the execution is the execution of the series.
 \end{theorem}
-% status: partly Lean: under completeness, for unlabelled programmes with
-% trivial groups and their own clauses as labels,
-% Contraction.Family.hide_programme, at main 5614c167, by the labelled
-% exponential formula in place of the count of components; by hand: labelled
-% programmes with groups and every requirement set, proof in the paper;
-% computed, checks C1 to C3, C7, C8 and L4 of Appendix app:checks
+% status: Lean: for programmes over Rcat, whose hom-sets are finite, finite
+% in each degree, with infinitely many positions over a characteristic-zero
+% field, and for every requirement set R: the formula, with Int_{B,R}(X) the
+% programme Contraction.LabelledProgramme.interactions, whose objects are the
+% interactions accepted on B relative to R,
+% Contraction.LabelledProgramme.AcceptedOn, and whose morphisms are their
+% isomorphisms, Contraction.LabelledProgramme.InteractionGroupoid, with
+% finite hom-sets, Contraction.LabelledProgramme.finite_hom_interactionGroupoid,
+% over Rcat by the residual functor
+% Contraction.LabelledProgramme.residualFunctor, with the residuals
+% Contraction.LabelledProgramme.residual, finite in each degree,
+% Contraction.LabelledProgramme.finiteInEachDegree_interactions, and
+% Contraction.LabelledProgramme.series_interactions; and the square, with X_B
+% the programme Contraction.LabelledProgramme.execution of requirement Req(X),
+% Contraction.LabelledProgramme.requirement_interactions, and
+% Contraction.LabelledProgramme.series_execution; at main 57458135, with
+% AcceptedOn and residual at main 69dc8359; with X read over R_k of stellar
+% resolution, Contraction.LabelledProgramme.toProgramme, and Lambda(K) as
+% Lambda, Contraction.LabelledProgramme.series_eq_map and
+% Contraction.map_algebraExecution, at main 69dc8359; through the part of
+% Lemma The stellar reading of Paper I that these programmes need,
+% Contraction.LabelledProgramme.acceptedOn_iff and
+% Contraction.LabelledProgramme.famResidual_eq, at main 69dc8359, and
+% Contraction.LabelledProgramme.toAccepted, at main 57458135, from the
+% theorem for programmes over R_k of a linear contraction system that
+% satisfies (C1) to (C4) and (U),
+% Contraction.LinearContractionSystem.Programme.series_interactions, in
+% stellar resolution Contraction.labelledSystem_series_interactions, at main
+% 7b1d4bce; also, under completeness, for unlabelled programmes with trivial
+% groups and their own clauses as labels, Contraction.Family.hide_programme,
+% at main 5614c167, by the labelled exponential formula in place of the count
+% of components; computed, checks C1 to C3, C7, C8 and L4 of Appendix
+% app:checks
 
 \begin{proof}
 Stellar resolution is a contraction system that satisfies (C1)--(C4)
@@ -686,9 +740,19 @@ $w_1 + w_2$; a clause can be replaced by a variant; and a clause with
 group $G$ and weight $w$ executes as one with the trivial group and weight
 $w / \lvert G \rvert$.
 \end{corollary}
-% status: partly Lean: under completeness, for unlabelled programmes with
-% trivial groups, Contraction.Family.weightedExecution_eq_of_programme_eq,
-% at main 5614c167; by hand: the rest, from Theorem thm:correspondence
+% status: partly Lean: the first statement, for programmes over Rcat, whose
+% hom-sets are finite, finite in each degree, with infinitely many positions
+% over a characteristic-zero field,
+% Contraction.LabelledProgramme.series_execution_eq_of_series_eq, at main
+% 3bbb762f, by Theorem thm:correspondence for them; for programmes over R_k
+% of a linear contraction system that satisfies (C1) to (C4) and (U),
+% Contraction.LinearContractionSystem.Programme.series_execution_eq_of_series_eq,
+% and in stellar resolution,
+% Contraction.labelledSystem_series_execution_eq_of_series_eq, at main
+% 7b1d4bce; under completeness, for unlabelled programmes with trivial
+% groups, Contraction.Family.weightedExecution_eq_of_programme_eq, at main
+% 5614c167; by hand: the three changes of the second statement, which keep
+% the series and the requirement
 
 \begin{proof}
 By Theorem~\ref{thm:correspondence}, $\mu(X_B) = \log
