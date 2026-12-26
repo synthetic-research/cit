@@ -5117,12 +5117,12 @@
     {
      "name": "Contraction.Matchings.oneSidedSharing_satisfiesH_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/OneSidedSharing.lean",
-     "line": 286
+     "line": 294
     },
     {
      "name": "Contraction.Matchings.oneSidedSharing_summaryCheck_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/OneSidedSharing.lean",
-     "line": 301
+     "line": 309
     },
     {
      "name": "Contraction.Matchings.oneSidedSharingDecisionOn_eq_some_iff",
