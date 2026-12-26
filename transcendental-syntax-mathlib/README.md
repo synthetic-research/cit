@@ -92,11 +92,14 @@ reaches `AtOne/Prog/` and the core's `Width/BinaryClauses/`, whose closure of ba
 rank at most 2 under execution makes their morphisms the subcategories of Paper IV, Theorem 3.2.
 `AtOne/Cfg/` reaches `AtOne/Prog/`: the series at 1 under the product of series, with the
 expectation as execution, are a second model of the rules, whose Prog is the category Cfg of
-configurations of Paper III's Section 8. `AtOne/Cfg/Logic/` reaches `AtOne/Cfg/`,
-`UniformPoints/` and `Types/`: the series at 1 under the product in one set of symbols, with the
+configurations of Paper III's Section 8. `AtOne/Cfg/Logic/` reaches `AtOne/Cfg/`, `UniformPoints/`,
+`Types/` and `AtOne/Logic/`: the series at 1 under the product in one set of symbols, with the
 expectation as execution, are a model of the rules of `UniformPoints/`, as those with their
-execution are in `AtOne/Logic/`, and the types of formulas there are the slack types of `Types/` over
-Cfg, whose star-autonomy `Types/` gives. `AtOne/Logic/` reaches `AtOne/Prog/` and `Connections/`
+execution are in `AtOne/Logic/`, and the types of formulas there are the slack types of `Types/`
+over Cfg, whose star-autonomy `Types/` gives; it reaches `AtOne/Logic/` for the literal counts of
+configurations (`Configuration.literalCount` of `AtOne/Logic/LeafLinks.lean`), which step (S4) of
+the proof of Paper III's Theorem 8.29(3) compares, until they move beside the configurations.
+`AtOne/Logic/` reaches `AtOne/Prog/` and `Connections/`
 for the record focus and its tests,
 `ProofNets/` for the formulas and linkings that it interprets, and `UniformPoints/`, of whose rules
 the series at 1 in one set of symbols are a model. `ProofNets/` reaches `Graphs/` and
