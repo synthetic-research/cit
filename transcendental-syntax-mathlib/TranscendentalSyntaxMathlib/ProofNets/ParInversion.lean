@@ -12,7 +12,7 @@ sequent.
 * **The par of a sequent** (`Sequent.par`, `Sequent.par_nil`, `Sequent.par_cons`): the sequent
   `G :: Γ` stands for its formulas joined by pars nested to the right, `G ⅋ (H ⅋ ⋯)`. Its leaves
   are those of the sequent, and they are distinct exactly when those of the sequent are
-  (`Sequent.leaves_par`, `Sequent.distinctLeaves_par`).
+  (`Sequent.leaves_par`, `Sequent.distinctLeaves_par`, `Sequent.distinctLeaves_par_cons`).
 * **Par inversion** (`ProofLinking.of_perm_par`, `ProofLinking.par_iff`): a proof of
   `⊢ G ⅋ H, Γ`, with or without mix, gives a proof of `⊢ G, H, Γ` with the same linking. The
   proof is by induction on the proof. If the last rule is the par rule of `G ⅋ H`, its premise
@@ -25,7 +25,8 @@ sequent.
 
 Core declarations used: `Sign` (from `Interactions.Sign`). Package declarations used: `Formula`,
 `Formula.leaves`, `Formula.DistinctLeaves` (from `Switchings`); `Sequent.leaves`,
-`Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons`, `ProofLinking`, `ProofLinking.par`,
+`Sequent.DistinctLeaves`, `Sequent.distinctLeaves_cons`, `Sequent.distinctLeaves_append`,
+`ProofLinking`, `ProofLinking.par`,
 `ProofLinking.tensor`, `ProofLinking.exchange`, `ProofLinking.mix` (from `Linkings`).
 -/
 
@@ -68,6 +69,13 @@ theorem distinctLeaves_par : ∀ (G : Formula Sym) (Γ : List (Formula Sym)),
     rw [par_cons, Formula.DistinctLeaves, distinctLeaves_par H Γ, leaves_par,
       distinctLeaves_cons (G := G)]
     exact and_congr_right fun _ => and_comm
+
+/-- The par of the first formulas of a sequent, beside the others, has distinct leaves when the
+sequent has. -/
+theorem distinctLeaves_par_cons {G : Formula Sym} {Γ Ξ : List (Formula Sym)}
+    (h : DistinctLeaves (G :: (Γ ++ Ξ))) : DistinctLeaves (par G Γ :: Ξ) := by
+  obtain ⟨h₁, h₂, h₃⟩ := (distinctLeaves_append (Γ := G :: Γ) (Δ := Ξ)).1 h
+  exact distinctLeaves_cons.2 ⟨(distinctLeaves_par G Γ).2 h₁, by rw [leaves_par]; exact h₃, h₂⟩
 
 end Sequent
 
