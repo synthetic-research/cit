@@ -17,12 +17,12 @@ classes of accepted interactions.
   the clause of `X` at each index `i` into that of `X'`, with requirements that agree. Moving the
   links of an interaction along the bijections of positions (the core's
   `Interaction.movePositions`) keeps admissibility, connectedness and solvability, read on the
-  values (the core's `Interaction.admissible_movePositions` and
-  `Interaction.solvable_of_movePositions`), and completeness, as the labels are kept
-  (`complete_movePositions_iff`), both ways. The residuals are variants: the unlinked occurrences
-  correspond, the values are renamed by one substitution and the labels are kept
-  (`residualWith_movePositions_perm`), and a principal unifier of one side factors through one
-  of the other.
+  values (`admissible_movePositions_iff`, `solvable_movePositions_iff`, from the core's
+  `Interaction.admissible_movePositions` and `Interaction.solvable_of_movePositions`), and
+  completeness, as the labels are kept (`complete_movePositions_iff`), both ways. The residuals
+  are variants: the unlinked occurrences correspond, the values are renamed by one substitution
+  and the labels are kept (`residualWith_movePositions_perm`), and a principal unifier of one
+  side factors through one of the other.
 * **Classes** (`transportEquiv`). Moving the links is a bijection of the classes that keeps
   residuals up to variants, degrees and groupoid weights (`autCard_movePositions`), so the graded
   weighted executions agree (`gradedWeightedExecution_transport`).
@@ -331,25 +331,34 @@ theorem complete_movePositions_iff (hreq : ∀ a, X.requirement a ↔ X'.require
     exact (Interaction.mem_endpoints_movePositions_iff (valueRenamings s) δ _).2
       (h _ a ha ⟨hr.1, (hreq a).2 hr.2⟩)
 
+/-- **Transport, admissibility** (Lemma 3.13(1)): the moved interaction is admissible on `A`, and
+connected, exactly when the interaction is. -/
+theorem admissible_movePositions_iff {A : Symbol → Prop} {δ : Interaction ι} :
+    (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).Admissible X'.values A ↔
+      δ.Admissible X.values A := by
+  refine ⟨fun h => ?_, Interaction.admissible_movePositions (valueRenamings s)⟩
+  have h' := Interaction.admissible_movePositions (valueRenamings fun i => (s i).symm) h
+  rwa [movePositions_symm_valueRenamings s] at h'
+
+/-- **Transport, solvability** (Lemma 3.13(1)): the moved interaction is solvable exactly when the
+interaction is. -/
+theorem solvable_movePositions_iff {δ : Interaction ι} :
+    (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).Solvable X'.values ↔
+      δ.Solvable X.values := by
+  refine ⟨Interaction.solvable_of_movePositions (valueRenamings s), fun h => ?_⟩
+  rw [← movePositions_symm_valueRenamings s δ] at h
+  exact Interaction.solvable_of_movePositions (valueRenamings fun i => (s i).symm) h
+
 /-- **Transport, acceptance** (Lemma 3.13(1)): with requirements that agree, the moved
 interaction is accepted exactly when the interaction is. -/
 theorem accepted_movePositions_iff (hreq : ∀ a, X.requirement a ↔ X'.requirement a)
     {A : Symbol → Prop} {δ : Interaction ι} :
     X'.Accepted A (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))) ↔
-      X.Accepted A δ := by
-  constructor
-  · intro h
-    refine ⟨?_, Interaction.solvable_of_movePositions (valueRenamings s) h.solvable,
-      (complete_movePositions_iff hreq).1 h.complete⟩
-    have h' := Interaction.admissible_movePositions (valueRenamings fun i => (s i).symm)
-      h.admissible
-    rwa [movePositions_symm_valueRenamings s] at h'
-  · intro h
-    refine ⟨Interaction.admissible_movePositions (valueRenamings s) h.admissible, ?_,
-      (complete_movePositions_iff hreq).2 h.complete⟩
-    have hs := h.solvable
-    rw [← movePositions_symm_valueRenamings s δ] at hs
-    exact Interaction.solvable_of_movePositions (valueRenamings fun i => (s i).symm) hs
+      X.Accepted A δ :=
+  ⟨fun h => ⟨admissible_movePositions_iff.1 h.admissible, solvable_movePositions_iff.1 h.solvable,
+      (complete_movePositions_iff hreq).1 h.complete⟩,
+    fun h => ⟨admissible_movePositions_iff.2 h.admissible, solvable_movePositions_iff.2 h.solvable,
+      (complete_movePositions_iff hreq).2 h.complete⟩⟩
 
 variable (s)
 
