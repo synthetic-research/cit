@@ -19,9 +19,10 @@ weights in `[0, ∞]`, Paper II in the field; here they lie in any type `W`.
   of its hom-sets bundled.
 * `MapOver X X'`: a map `(G, a)` over `B`, a functor `G` with a natural isomorphism `a : p ⇒ p' G`;
   `MapOver.Keeps`: it keeps weights and degrees.
-* `MapOver.id`, `MapOver.comp`: maps over `B` compose by `(G', a')(G, a) := (G'G, (a'_{Gy} a_y)_y)`;
-  `MapOver.IsoOverBy`, `MapOver.IsoOver`: two maps are isomorphic over `B` when a natural
-  isomorphism `β : G ≅ G'` has `p'(β_y) a_y = a'_y` for every `y`.
+* `MapOver.id`, `MapOver.comp`: maps over `B` compose by `(G', a')(G, a) := (G'G, (a'_{Gy} a_y)_y)`,
+  associatively and with the identities as units (`MapOver.comp_assoc`, `MapOver.id_comp`,
+  `MapOver.comp_id`); `MapOver.IsoOverBy`, `MapOver.IsoOver`: two maps are isomorphic over `B`
+  when a natural isomorphism `β : G ≅ G'` has `p'(β_y) a_y = a'_y` for every `y`.
 * `MapOver.quasiInverse`, `MapOver.exists_quasiInverse`: an equivalence over `B`, a map over `B`
   whose functor is an equivalence, has a map over `B` back whose composites with it are isomorphic
   over `B` to the identities; `MapOver.isEquivalence_of_comp` is the converse.
@@ -33,7 +34,7 @@ namespace Contraction
 
 open CategoryTheory
 
-universe u v u' v' u'' v'' u''' v''' w
+universe u v u' v' u'' v'' u''' v''' u'''' v'''' w
 
 /-- **A groupoid over** a groupoid `B`: a groupoid `Y` with a functor `p` to `B`, a weight `w(y)`
 in `W` and a degree `n(y)` in `ℕ` for each object, equal on isomorphic objects. -/
@@ -113,6 +114,31 @@ theorem id_functor : (MapOver.id X).functor = 𝟭 Y := rfl
 
 theorem comp_functor (F : MapOver X X') (F' : MapOver X' X'') :
     (F.comp F').functor = F.functor ⋙ F'.functor := rfl
+
+section Laws
+
+variable {Y''' : Type u''''} [Groupoid.{v''''} Y'''] {X''' : GroupoidOver B W Y'''}
+
+/-- **Maps over `B` compose associatively.** -/
+theorem comp_assoc (F : MapOver X X') (F' : MapOver X' X'') (F'' : MapOver X'' X''') :
+    (F.comp F').comp F'' = F.comp (F'.comp F'') :=
+  ext rfl fun y => by
+    erw [eqToHom_refl, CategoryTheory.Functor.map_id]
+    simp [comp]
+
+/-- The identity map over `B` is a unit on the left. -/
+theorem id_comp (F : MapOver X X') : (MapOver.id X).comp F = F :=
+  ext rfl fun y => by
+    erw [eqToHom_refl, CategoryTheory.Functor.map_id]
+    simp [comp, MapOver.id]
+
+/-- The identity map over `B` is a unit on the right. -/
+theorem comp_id (F : MapOver X X') : F.comp (MapOver.id X') = F :=
+  ext rfl fun y => by
+    erw [eqToHom_refl, CategoryTheory.Functor.map_id]
+    simp [comp, MapOver.id]
+
+end Laws
 
 theorem Keeps.id : (MapOver.id X).Keeps :=
   ⟨fun _ => rfl, fun _ => rfl⟩

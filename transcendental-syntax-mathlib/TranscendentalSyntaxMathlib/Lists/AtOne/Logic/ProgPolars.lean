@@ -1,6 +1,7 @@
 import TranscendentalSyntaxMathlib.Connections.ProgTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.AtomTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.BlockTests
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Evaluations
 
 /-!
 # The polars on interfaces in one set of symbols are those of Prog
@@ -18,7 +19,9 @@ morphisms of `CalculusProg Sym` as series (`CalculusProg.toSym`, `CalculusProg.h
 injection `j` of its ports that carries the signs `t`: `P.sign a = t (j a)`. Its symbols are
 `Set.range j`. A finite set `R` of symbols with the signs `t` is such an interface
 (`CalculusProg.finsetInterface`, `CalculusProg.finsetPlacement`), and so is the tensor `P ⊗ P'`
-of interfaces placed in disjoint symbols (`CalculusProg.tensorIn`).
+of interfaces placed in disjoint symbols (`Prog.tensorIn`). The placements of the points, the
+tests and the tensor are those of `Lists/AtOne/Prog/Evaluations.lean`, for every model of the
+rules (`Prog.pointIn`, `Prog.testIn`, `Prog.tensorIn`).
 * The points `I ⟶ P`, read in `Sym`, are the series on `Set.range j` with the signs `t`
   (`pointSeries`, `pointEquiv`), and the tests `P ⟶ I` those with the signs `flipSigns t`
   (`testSeries`, `testEquiv`): this is `CalculusProg.homEquiv`.
@@ -72,7 +75,9 @@ Core declarations used: `Sign`, `Sign.flip`. Package declarations used: `Focus`,
 `Prog.leftUnitor_inv_def`, `Prog.leftUnitor_hom_def`, `Prog.wires_comp_series`,
 `Prog.comp_wires_series`, `Prog.tensorHom_def'`, `Prog.tensorHom_series`, `sumElimEmbedding`,
 `ExecutionRules.relabel`, `ExecutionRules.relabel_relabel`, `ExecutionRules.relabel_congr`
-(`ExecutionRules/`); `CalculusProg`, `CalculusProg.toSym`, `CalculusProg.homHeads`,
+(`ExecutionRules/`); `Prog.unitIn`, `Prog.pointIn`, `Prog.testIn`, `Prog.tensorIn`,
+`Prog.range_tensorIn`, `Prog.tensorIn_sign` (`Lists/AtOne/Prog/Evaluations.lean`);
+`CalculusProg`, `CalculusProg.toSym`, `CalculusProg.homHeads`,
 `CalculusProg.toSym_liesOn`, `CalculusProg.exists_toSym`, `CalculusProg.homEquiv`,
 `CalculusProg.toSym_comp`, `sortSeries` (`Lists/AtOne/Prog/Calculus.lean`); `scalarSeries`,
 `scalarSeries_injective`, `free_of_scalarSeries_ne_zero`, `recFocusAtOne`, `recFocusAtOne_iff`
@@ -89,6 +94,7 @@ open TranscendentalSyntax TranscendentalSyntax.ProofNets
 open CategoryTheory MonoidalCategory Contraction.Logic
 open scoped Pointwise
 open Function (Embedding)
+open Contraction.Logic.Prog (unitIn pointIn testIn tensorIn range_tensorIn tensorIn_sign)
 
 universe u
 
@@ -97,36 +103,6 @@ variable {Sym : Type u}
 /-! ## Interfaces placed in `Sym` -/
 
 namespace CalculusProg
-
-/-- The ports of the unit `I`, none, placed in `Sym`. -/
-def unitIn : (𝟙_ (CalculusProg Sym)).ports ↪ Sym :=
-  ⟨fun a => PEmpty.elim a, fun a => PEmpty.elim a⟩
-
-/-- The symbols of the points `I ⟶ P`, along a placement `j` of the ports of `P`. -/
-def pointIn {P : CalculusProg Sym} (j : P.ports ↪ Sym) :
-    (𝟙_ (CalculusProg Sym)).ports ⊕ P.ports ↪ Sym :=
-  sumElimEmbedding unitIn j fun a => PEmpty.elim a
-
-/-- The symbols of the tests `P ⟶ I`, along a placement `j` of the ports of `P`. -/
-def testIn {P : CalculusProg Sym} (j : P.ports ↪ Sym) :
-    P.ports ⊕ (𝟙_ (CalculusProg Sym)).ports ↪ Sym :=
-  sumElimEmbedding j unitIn fun _ b => PEmpty.elim b
-
-/-- The placement of `P ⊗ P'` along placements of `P` and `P'` in disjoint symbols. -/
-def tensorIn {P P' : CalculusProg Sym} (j : P.ports ↪ Sym) (j' : P'.ports ↪ Sym)
-    (h : ∀ a b, j a ≠ j' b) : (P ⊗ P').ports ↪ Sym :=
-  sumElimEmbedding j j' h
-
-theorem range_tensorIn {P P' : CalculusProg Sym} (j : P.ports ↪ Sym) (j' : P'.ports ↪ Sym)
-    (h : ∀ a b, j a ≠ j' b) : Set.range (tensorIn j j' h) = Set.range j ∪ Set.range j' :=
-  Set.Sum.elim_range j j'
-
-/-- The placement of `P ⊗ P'` carries the signs `t` when those of `P` and `P'` do. -/
-theorem tensorIn_sign {P P' : CalculusProg Sym} {j : P.ports ↪ Sym} {j' : P'.ports ↪ Sym}
-    {t : Sym → Sign} (hj : ∀ a, P.sign a = t (j a)) (hj' : ∀ a, P'.sign a = t (j' a))
-    (h : ∀ a b, j a ≠ j' b) : ∀ a, (P ⊗ P').sign a = t (tensorIn j j' h a) := by
-  rintro (a | a)
-  exacts [hj a, hj' a]
 
 /-- The interface of a finite set `R` of symbols with the signs `t`: a port for each element. -/
 def finsetInterface (t : Sym → Sign) (R : Finset Sym) : CalculusProg Sym :=
@@ -511,6 +487,7 @@ namespace TranscendentalSyntax.ProofNets.Formula
 open Contraction.AtOne Contraction.AtOne.CalculusProg
 open CategoryTheory MonoidalCategory Contraction.Logic
 open scoped Pointwise
+open Contraction.Logic.Prog (tensorIn)
 
 universe u
 
