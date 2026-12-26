@@ -21,7 +21,8 @@ the marked matchings (`GroupoidOver.Execution`, `SelectionGroupoids.lean`).
   * For `cp_{B,R} e^{D_B}`, it is the selection `(B, R)` with its marks in `ℕ`
     (`supportMarks_selectionOn`).
   * For marks read along a map that sends only `0` to `0`, such as `k[τ] → k(τ)`, it is that of
-    the marks (`Selection.supportMarks_comp`).
+    the marks (`Selection.supportMarks_comp`; for `k[τ] → k(τ)`,
+    `Selection.supportMarks_fractionRing`).
 * `GroupoidOver.SolvableInteractions σ`: the full subgroupoid of the connected interactions of `σ`
   on the *solvable* ones, whose contraction `C_F/N` is not `0`. For `(B, R)` it is
   `Int_{B,R}(X)` (`GroupoidOver.Accepted`).
@@ -29,8 +30,9 @@ the marked matchings (`GroupoidOver.Execution`, `SelectionGroupoids.lean`).
   connected interactions of `σ`**, by an equivalence of groupoids.
   * An element `(F, N, c)` of `Int_σ̄(X)` gives the interaction `(F, N)`
     (`GroupoidOver.executionToSolvable`).
-  * This reading is full and faithful, since the marks `c` are all `1`
-    (`GroupoidOver.MarkedMatching.ext_of_marks_le_one`).
+  * This reading is faithful, and full since the marks `c` are all `1`
+    (`GroupoidOver.executionToSolvableFullyFaithful`, with
+    `GroupoidOver.MarkedMatching.ext_of_marks_le_one`).
   * Every solvable connected interaction of `σ` comes from an element of `Int_σ̄(X)`
     (`GroupoidOver.solvableExecution` and `GroupoidOver.solvableExecutionHom`).
   * For `(B, R)`, `Int_σ̄(X)` is `Int_{B,R}(X)` (`GroupoidOver.executionEquivAccepted`).
@@ -40,12 +42,15 @@ the marked matchings (`GroupoidOver.Execution`, `SelectionGroupoids.lean`).
   `GroupoidOver.connectedValued_value_executionToSolvable`).
 * `GroupoidOver.markedExecutionGroupoid` and `GroupoidOver.series_markedExecutionGroupoid`:
   **the sum of Theorem 3.15 over the classes of `Int_σ̄(X)`**. `Int_σ̄(X)` lies over `R_k` by the
-  residual functor, with the weights `m(N) w(Γ)` (`GroupoidOver.markedExecutionGroupoid_weight`),
-  and its series is `log cp_q e^{D_m} e^{μ(X)}`.
+  residual functor (`GroupoidOver.markedExecutionGroupoid_config`), with the weights `m(N) w(Γ)`
+  (`GroupoidOver.markedExecutionGroupoid_weight`), and its series is `log cp_q e^{D_m} e^{μ(X)}`.
 * For marks in a field `L` that contains `k`, on the base change `𝕂_L`:
   * a matching is solvable in `𝕂_L` exactly when it is in `𝕂` (`baseChange_contract_eq_zero_iff`);
   * so Paper I's execution of `X` read in `L` is `Int_τ(X)`
-    (`GroupoidOver.executionBaseChangeEquiv`);
+    (`GroupoidOver.executionBaseChangeEquiv`): the marked matchings are the same
+    (`GroupoidOver.MarkedMatching.baseChange` and `GroupoidOver.MarkedMatching.ofBaseChange`),
+    and the reading (`GroupoidOver.executionBaseChange`) is full and faithful
+    (`GroupoidOver.executionBaseChangeFullyFaithful`);
   * `Int_σ̄(X)` is the groupoid of the solvable connected interactions of `X` read in `L`
     (`GroupoidOver.executionEquivSolvableBaseChange`);
   * the sum is over the classes of the execution of `X` read in `L`
@@ -145,6 +150,16 @@ theorem supportMarks_comp {k' : Type*} [Zero k'] {f : k → k'} (hf : ∀ a, f a
       supportMarks_marks_of_ne_zero (σ := ⟨m, q⟩) (e := e) h]
 
 end Support
+
+/-- For marks in `k[τ] = MvPolynomial ι k` read in their field of fractions `k(τ)`, `σ̄` is that of
+the marks in `k[τ]`, since the map `k[τ] → k(τ)` is injective. -/
+theorem supportMarks_fractionRing {k ι : Type*} [Field k] (m : Sym2 Ty → MvPolynomial ι k)
+    (q : Set Ty) :
+    (⟨algebraMap (MvPolynomial ι k) (FractionRing (MvPolynomial ι k)) ∘ m, q⟩ :
+        Selection (FractionRing (MvPolynomial ι k)) Ty).supportMarks =
+      (⟨m, q⟩ : Selection (MvPolynomial ι k) Ty).supportMarks :=
+  supportMarks_comp (f := algebraMap (MvPolynomial ι k) (FractionRing (MvPolynomial ι k)))
+    (fun _ => map_eq_zero_iff _ (IsFractionRing.injective _ _)) m q
 
 /-- For marks in `ℕ`, read in a ring of characteristic `0`, `σ̄` is the selection
 `(min(m, 1), q)` of Lemma 4.8(5). -/
@@ -303,6 +318,7 @@ noncomputable def solvableExecutionHom (h2 : K.Natural) (σ : Selection k Ty)
       ((IndexedFamily.MarkedPairs.map_id _).trans (IndexedFamily.MarkedPairs.ext
         (X.famPairs_solvableMarkedMatching σ e) (funext fun _ => rfl))))⟩
 
+/-- Every solvable connected interaction of `σ` comes from an element of `Int_σ̄(X)`. -/
 instance (h2 : K.Natural) (σ : Selection k Ty) : (X.executionToSolvable h2 σ).EssSurj where
   mem_essImage e := by
     exact ⟨X.solvableExecution h2 σ e,
@@ -319,7 +335,8 @@ noncomputable def executionEquivSolvable (h2 : K.Natural) (σ : Selection k Ty) 
   exact (X.executionToSolvable h2 σ).asEquivalence
 
 /-- For `cp_{B,R} e^{D_B}`, Paper I's execution of `σ̄ = (B, R)` (`supportMarks_selectionOn`) is
-the interaction groupoid `Int_{B,R}(X)` (`Accepted`). -/
+the interaction groupoid `Int_{B,R}(X)` (`Accepted`): `Accepted B R` is by definition
+`SolvableInteractions (K.selectionOn B R)`, so this is `executionEquivSolvable` for `(B, R)`. -/
 noncomputable def executionEquivAccepted (h2 : K.Natural) (B : Set Sym) (R : Set Ty) :
     X.Execution h2 (K.selectionOn B R).supportMarks ≌ X.Accepted B R :=
   X.executionEquivSolvable h2 (K.selectionOn B R)
@@ -381,8 +398,9 @@ contraction system with (C1)–(C4) and (U), infinitely many positions, over a f
 characteristic `0`, a selection `σ = (m, q)` with marks in the field and a groupoid `X` over `R_k`
 with finite hom-sets, degrees at least `1` and finitely many classes in each degree,
 `log cp_q e^{D_m} e^{μ(X)} = ∑_{[Γ]} m(N) w(Γ)/|Aut Γ| z^{n(Γ)} res(Γ)`, summed over the classes of
-Paper I's execution `Int_σ̄(X)`: the classes of nonzero value are those of `Int_σ̄(X)`, with the
-classes of the residuals as values. -/
+Paper I's execution `Int_σ̄(X)`, which are the classes of nonzero value (`executionEquivSolvable`,
+`famValue_ne_zero_iff`), with the classes of the residuals as values
+(`connectedValued_value_executionToSolvable`). -/
 theorem series_markedExecutionGroupoid (h1 : K.TypesKept) (h2 : K.Natural) (h3 : K.Local)
     (h4 : K.Staged) (hU : K.Unitary) (σ : Selection k Ty) [∀ y y' : Y, Finite (y ⟶ y')]
     (hn : ∀ y, 1 ≤ X.degree y) (hX : X.FiniteInEachDegree) :
@@ -489,6 +507,7 @@ noncomputable def executionBaseChangeFullyFaithful (h2 : K.Natural) (τ : Select
   map_preimage _ := rfl
   preimage_map _ := rfl
 
+/-- Every element of the execution of `X` read in `L` comes from one of `Int_τ(X)`. -/
 instance (h2 : K.Natural) (τ : Selection ℕ Ty) : (X.executionBaseChange L h2 τ).EssSurj where
   mem_essImage b :=
     ⟨⟨Functor.elementsMk _ b.1.obj (MarkedMatching.ofBaseChange b.1.val), b.2⟩, ⟨Iso.refl _⟩⟩
