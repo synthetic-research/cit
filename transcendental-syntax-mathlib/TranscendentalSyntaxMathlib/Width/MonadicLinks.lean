@@ -125,7 +125,8 @@ theorem mem_sideVars {b b' : Literal Symbol} {u : Bool × Nat} :
   obtain ⟨s, y⟩ := u
   cases s <;> simp [sideVars]
 
-/-- The variables of a renamed term are the renamed variables. -/
+/-- The variables of a renamed term are the renamed variables: the core's `Term.mem_vars_rename`
+(Staging/Locations.lean) at `slot n`, whose module is not imported here. -/
 theorem mem_vars_rename_slot {t : Term Symbol} {n w : Nat} :
     w ∈ (t.rename (slot n)).vars ↔ ∃ y ∈ t.vars, slot n y = w := by
   simp only [Term.rename, Term.mem_vars_subst, Term.vars, List.mem_singleton]
@@ -410,15 +411,6 @@ theorem pairEdgesOf_some {b b' : Literal Symbol} {μ : Nat → Term Symbol}
     (hμ : pairUnifier b b' = some μ) : pairEdgesOf L (some b) (some b') = freeEdges L μ b b' := by
   simp only [pairEdgesOf, hμ]
 
-/-- The first variable of a list of variables is one of them. -/
-theorem mem_of_head?_eq_some {l : List Nat} {w : Nat} (h : l.head? = some w) : w ∈ l := by
-  cases l with
-  | nil => cases h
-  | cons a l =>
-    simp only [List.head?_cons, Option.some.injEq] at h
-    subst h
-    exact List.mem_cons_self
-
 /-- **A free edge**: the unifier binds its end `dst` to a term other than `dst`, whose first
 variable is its end `src`, and its gains are the level of the term and its opposite. -/
 theorem freeEdge_eq_some {μ : Nat → Term Symbol} {u : Bool × Nat} {e : SchemeEdge (Bool × Nat)}
@@ -483,7 +475,7 @@ theorem freeEdge_values (hL : Letters L) {b b' : Literal Symbol} (hc : b.Complem
         ρ e.dst.1 e.dst.2 = (prod ws).subst (ρ e.src.1 e.src.2) := by
   obtain ⟨u, hu, hfe⟩ := mem_freeEdges.mp he
   obtain ⟨-, hdst, hhead, hfwd, hbwd⟩ := freeEdge_eq_some hfe
-  have hsrc := mem_of_head?_eq_some hhead
+  have hsrc := List.mem_of_mem_head? hhead
   rcases hM u hu with hg | ⟨hone, ws, hws, hprod⟩
   · rw [hg] at hsrc
     exact absurd hsrc List.not_mem_nil

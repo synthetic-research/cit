@@ -1,4 +1,5 @@
 import Mathlib.Order.Lattice.Nat
+import TranscendentalSyntax.Interactions.LinkEnds
 import TranscendentalSyntaxMathlib.Width.MonadicBounds
 
 /-!
@@ -28,7 +29,8 @@ a product of letters, `P` satisfies (H) on `R` exactly when it satisfies `H_d` o
 Both statements are equivalences of propositions, and the computed bound is the printed one, an
 equality of natural numbers (`monadicBoundOf_eq`): `h = hgt(P)`, `h_7`, `η_7`,
 `n_7 = 4 Σ 3^{n_rr'}`, `Δ_7 = η_7 (1 + δ + ⋯ + δ^{n_7})` and `h_Φ` as printed, with `δ` the
-largest number of positions on `R` of an index, for the letters `L`.
+largest number of positions on `R` of an index. The levels in `η_7` and the height `h_Φ` are read
+on the letters `L`; with the paper's letters as `L`, the bound is the paper's `d_7(P)`.
 
 **Readings.** The letters are an argument `L`: any list of one-variable terms other than `y`
 without common values (`OneVarTerm.Letters`), over which the free terms factor (`Monadic`). That
@@ -37,39 +39,43 @@ and that they are unique, stay by hand. The condition is read on the core's unif
 ordered pair of partners; that it does not depend on the principal unifier chosen, and the
 sentence on pure terms, stay by hand.
 
-**Departures.** The proof differs from the printed one at three places. The paths lie in a tree
+**Departures.** The proof differs from the printed one at four places. The paths lie in a tree
 matching from the start, through Proposition 7.5(1) (`exists_treeCovering_of_not_satisfiesHeight`),
 where the paper lifts a path of a matching into a tree covering. A closing has gain `0` by a
 potential (`Width/MonadicGains.lean`), where the paper splits its chosen edges into closed walks.
 And there is no common end: a component without a fixed vertex drops the last `n_0` letters of
 each word, `n_0` the least level on the component, with no proof that the words end alike; each
-link still holds, as the levels at its two ends are at least `n_0`.
+link still holds, as the levels at its two ends are at least `n_0`. Last, words and levels are
+read on all terms (`OneVarTerm.exists_decomposes`, `OneVarTerm.levelOf`), where the paper reads
+them on ground terms, and *Heights* starts from any family that solves the links
+(`AddressTree.solvedOn_monadicFamily`), where the paper starts from a ground unifier of a
+solvable matching; the kept values are ground anyway, and the others are rebuilt on a symbol.
 
-Uses, from the core: `Clause`, `Literal`, `Literal.arg`, `ProtectedFork.height`; `Term` with `pair`,
-`subst`, `subst_congr`, `subst_id`, `subst_pair`, `subst_var`, `symbol`, `var` and `vars`. From this
-package: `Width/AddressTrees.lean` (`AddressTree` with `addresses`, `down`, `label`, `Partners`,
-`up` and `WellFormed`), `Width/GradedDecision.lean` (`heightsAtMost_heightBound`),
-`Width/MarkedPaths.lean` (`AddressTree.SlotEdge`, `AddressTree.slotGraph` and `pick_ends`),
-`Width/MarkedTrees.lean` (`AddressTree.pairEdges`, `MarkingScheme`, `placeSide`; `SchemeEdge` with
-`dst`, `fwd`, `pick` and `src`), `Width/Matchings.lean` (`hgt`, `le_foldr_max`, `SatisfiesH`,
-`SatisfiesHeight` and `SatisfiesHeight.satisfiesH`), `Width/MonadicBounds.lean` (`fixedHeight`,
-`height_le_letterHeight`, `length_monadicProfilesOf`, `letterHeight`, `linkEdges_length`,
-`linkEdges_of_partnerKey`, `mem_monadicProfilesOf`, `mem_partnerKeysOf`, `monadicBoundOf`,
-`monadicBoundOf_eq`, `monadicDelta`, `monadicDeltaOf`, `monadicEtaOf`, `monadicH`, `monadicHOf`,
-`monadicNOf`, `monadicProfilesOf`, `pairValue_eq`, `partnerKeysOf` and `sum_edgeBound_linkEdges`),
-`Width/MonadicGains.lean` (`AddressTree.exists_pairEdges_monadic`,
-`AddressTree.natAbs_levelPot_sub_le`, `AddressTree.slotGraph_adj_dir` and `levelPot`),
-`Width/MonadicLevels.lean` (`OneVarTerm.baseOf`, `OneVarTerm.baseOf_subst_prod`,
-`OneVarTerm.height_le_levelOf`, `OneVarTerm.Letters`, `OneVarTerm.levelOf`,
-`OneVarTerm.levelOf_add_height_baseOf_le`, `OneVarTerm.levelOf_subst_prod`, `OneVarTerm.mem_wordOf`,
-`OneVarTerm.wordOf` and `OneVarTerm.wordOf_subst_prod`), `Width/MonadicLinks.lean`
-(`exists_freeEdge`, `exists_pairUnifier`, `freeEdge_allowed`, `freeEdge_eq_some`, `freeEdge_values`,
-`freeEdges`, `mem_freeEdges`, `mem_of_head?_eq_some`, `Monadic`, `monadicScheme`, `pairUnifier`,
-`sideValuation_eq_subst`, `sideValuation_sideVar`, `sideVar`, `sideVars`, `solves_of_sideVars` and
-`value_of_ground`), `Width/OneVariableLinks.lean` (`OneVarTerm.subst_ofTerm`),
-`Width/OneVariableTerms.lean` (`OneVarTerm` with `height`, `height_subst_prod_le`, `prod`,
-`prod_append`, `subst`, `subst_mul` and `termHeight_pair`), `Width/RouteFlows.lean` (`literalAt`),
-`Width/ShiftGradedClauses.lean` (`mem_of_literalAt`), `Width/StepCycleDecision.lean`
+Uses, from the core: `Clause`, `Literal`, `Literal.arg`, `ProtectedFork.height`; `Term` with
+`subst`, `subst_of_vars_eq_nil`, `subst_var`, `symbol`, `var` and `vars`. From this package:
+`Unification/CutHeights.lean` (`Unifiers.height_subst_le_add`), `Width/AddressTrees.lean`
+(`AddressTree` with `addresses`, `down`, `label`, `Partners`, `up` and `WellFormed`),
+`Width/GradedDecision.lean` (`heightsAtMost_heightBound`), `Width/MarkedPaths.lean`
+(`AddressTree.SlotEdge`, `AddressTree.slotGraph` and `pick_ends`), `Width/MarkedTrees.lean`
+(`AddressTree.pairEdges`, `MarkingScheme`, `placeSide`; `SchemeEdge` with `dst`, `fwd`, `pick` and
+`src`), `Width/Matchings.lean` (`hgt`, `le_foldr_max`, `SatisfiesH`, `SatisfiesHeight` and
+`SatisfiesHeight.satisfiesH`), `Width/MonadicBounds.lean` (`fixedHeight`, `height_le_letterHeight`,
+`length_monadicProfilesOf`, `letterHeight`, `linkEdges_length`, `linkEdges_of_partnerKey`,
+`mem_monadicProfilesOf`, `mem_partnerKeysOf`, `monadicBoundOf`, `monadicBoundOf_eq`, `monadicDelta`,
+`monadicDeltaOf`, `monadicEtaOf`, `monadicH`, `monadicHOf`, `monadicNOf`, `monadicProfilesOf`,
+`pairValue_eq`, `partnerKeysOf` and `sum_edgeBound_linkEdges`), `Width/MonadicGains.lean`
+(`AddressTree.exists_pairEdges_monadic`, `AddressTree.natAbs_levelPot_sub_le`,
+`AddressTree.slotGraph_adj_dir` and `levelPot`), `Width/MonadicLevels.lean` (`OneVarTerm.baseOf`,
+`OneVarTerm.baseOf_subst_prod`, `OneVarTerm.height_le_levelOf`, `OneVarTerm.Letters`,
+`OneVarTerm.levelOf`, `OneVarTerm.levelOf_add_height_baseOf_le`, `OneVarTerm.levelOf_subst_prod`,
+`OneVarTerm.mem_wordOf`, `OneVarTerm.wordOf` and `OneVarTerm.wordOf_subst_prod`),
+`Width/MonadicLinks.lean` (`exists_freeEdge`, `exists_pairUnifier`, `freeEdge_allowed`,
+`freeEdge_eq_some`, `freeEdge_values`, `freeEdges`, `mem_freeEdges`, `Monadic`, `monadicScheme`,
+`pairUnifier`, `sideValuation_eq_subst`, `sideValuation_sideVar`, `sideVar`, `sideVars`,
+`solves_of_sideVars` and `value_of_ground`), `Width/OneVariableLinks.lean`
+(`OneVarTerm.subst_ofTerm`), `Width/OneVariableTerms.lean` (`OneVarTerm` with `height`,
+`height_subst_prod_le`, `prod`, `prod_append`, `subst` and `subst_mul`), `Width/RouteFlows.lean`
+(`literalAt`), `Width/ShiftGradedClauses.lean` (`mem_of_literalAt`), `Width/StepCycleDecision.lean`
 (`maxPositionsOnROf_eq`), `Width/TreeCoverings.lean` (`exists_treeCovering_of_not_satisfiesHeight`)
 and `Width/TreeParts.lean` (`AddressTree.solvable_equationsAt`, `AddressTree.SolvedOn`,
 `AddressTree.SolvedOn.exists_familyWithin`, `AddressTree.SolvedOn.heights`,
@@ -130,25 +136,6 @@ theorem eq_of_reachable {γ : Sort x} {f : β → γ} (hf : ∀ v v', G.Adj v v'
   | cons ha _ ih => exact (hf _ _ ha).trans ih
 
 end Components
-
-/-- A term gains at most `B` in height under a substitution whose values at its variables have
-height at most `B`. -/
-theorem height_subst_le_of_vars {σ : Nat → Term Symbol} {B : Nat} :
-    ∀ {t : Term Symbol}, (∀ y ∈ t.vars, ProtectedFork.height (σ y) ≤ B) →
-      ProtectedFork.height (t.subst σ) ≤ ProtectedFork.height t + B
-  | .var y, h => Nat.le_trans (h y List.mem_cons_self) (Nat.le_add_left B _)
-  | .symbol _, _ => Nat.le_add_right _ _
-  | .pair a b, h => by
-    have ha := height_subst_le_of_vars (t := a) fun y hy => h y (List.mem_append_left _ hy)
-    have hb := height_subst_le_of_vars (t := b) fun y hy => h y (List.mem_append_right _ hy)
-    simp only [Term.subst_pair, termHeight_pair]
-    omega
-
-/-- A term without variables is fixed by every substitution. -/
-theorem subst_of_vars_eq_nil {t : Term Symbol} (h : t.vars = []) (σ : Nat → Term Symbol) :
-    t.subst σ = t :=
-  calc t.subst σ = t.subst Term.var := Term.subst_congr fun w hw => by simp [h] at hw
-    _ = t := Term.subst_id _
 
 /-- **Shortening after a word in front**: with the word `ws` in front of `w'`, the first
 `|ws| + n - m` letters are `ws` followed by the first `n - m` letters of `w'`, for `m ≤ n`. -/
@@ -299,11 +286,11 @@ theorem monadicFamily_solvesLink (hL : Letters L) (hP : Monadic P R L) (hp : T.P
   · have hfix : T.IsFixed P (placeSide t (x :: t) u) :=
       ⟨x, t, b, b', μ, u, hxt, hb, hb', hμ, hu, hg, rfl⟩
     rw [monadicFamily_of_kept (R := R) (L := L) ⟨_, hfix, SimpleGraph.Reachable.refl _⟩,
-      subst_of_vars_eq_nil hg]
+      Term.subst_of_vars_eq_nil hg]
     exact value_of_ground hμ hg (ρ := fun s => W (if s then x :: t else t)) hρ₀
   obtain ⟨e, hfe⟩ := exists_freeEdge (L := L) hc hμ hu h0 hg
   obtain ⟨-, hdst, hhead, -, -⟩ := freeEdge_eq_some hfe
-  have hw := mem_of_head?_eq_some hhead
+  have hw := List.mem_of_mem_head? hhead
   rcases hM u hu with hg' | ⟨hone, ws, hws, hprod⟩
   · exact absurd hg' hg
   have hsyn : ∀ σ : Nat → Term Symbol, (μ (sideVar u.1 u.2)).subst σ =
@@ -431,8 +418,8 @@ theorem solvedOn_monadicFamily [Fintype ι] [DecidableEq ι] {idx : List ι} (hi
   links hxt _ _ := monadicFamily_solvesLink hL hP hp z hW hxt
   heights := by
     intro a _ _ p b hb hR
-    have h₁ := height_subst_le_of_vars (σ := T.monadicFamily P R L z W a) (t := b.arg)
-      fun y _ => height_monadicFamily_le hidx z hL hP hH hT hp hW (a, y)
+    have h₁ := Unifiers.height_subst_le_add (σ := T.monadicFamily P R L z W a)
+      (fun y => height_monadicFamily_le hidx z hL hP hH hT hp hW (a, y)) b.arg
     have h₂ := heightsAtMost_heightBound (P := P) (R := R) hidx _ _ (mem_of_literalAt hb) hR
     unfold monadicBoundOf
     omega

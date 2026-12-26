@@ -330,6 +330,7 @@ section Factorisation
 
 variable [DecidableEq Symbol]
 
+-- Derived here rather than on the inductive, whose module (Width/OneVariableTerms.lean) is row 6's.
 deriving instance DecidableEq for OneVarTerm
 
 /-- **Left division**: the term `s` with `φ s = t`, when the subterm of `t` at the first place of

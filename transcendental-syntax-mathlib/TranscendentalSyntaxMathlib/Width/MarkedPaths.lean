@@ -35,7 +35,7 @@ Uses, from this package: `Width/AddressTrees.lean` (`AddressTree` with `addresse
 `AddressTree.surplusCount`, `chosenEdges`, `countAt`, `endOf`, `gainOf`, `gainOf_append`,
 `MarkingScheme`, `placeLink`, `placeSide`; `Marking` with `locals` and `record`; `SchemeEdge` with
 `bwd`, `dst`, `fwd`, `pick` and `src`). From Mathlib: `LE.le.trans`, `le_max_left`, `le_max_right`,
-`List.mem_toFinset`, `List.Nodup.filter`, `List.Perm.sum_eq`, `List.toFinset`,
+`List.flatMap_congr`, `List.mem_toFinset`, `List.Nodup.filter`, `List.Perm.sum_eq`, `List.toFinset`,
 `MulZeroClass.mul_zero`, `sub_self`; `Finset` with `card_le_one`, `card_sigma`, `mem_filter`,
 `mem_sigma`, `sum_add_distrib`, `sum_congr`, `sum_eq_zero`, `sum_ite_eq` and `sum_sub_distrib`;
 `SimpleGraph` with `Adj`, `Dart.toProd`, `fromRel`, `Reachable`, `Reachable.exists_isPath`, `Walk`,
@@ -201,14 +201,6 @@ section Blocks
 
 variable {β : Type x} {γ : Type y}
 
-/-- Blocks that agree on a list give the same blocks. -/
-theorem flatMap_eq_of_forall {f g : β → List γ} :
-    ∀ {l : List β}, (∀ b ∈ l, g b = f b) → l.flatMap g = l.flatMap f
-  | [], _ => rfl
-  | b :: l, h => by
-    rw [List.flatMap_cons, List.flatMap_cons, h b List.mem_cons_self,
-      flatMap_eq_of_forall fun b' hb' => h b' (List.mem_cons_of_mem b hb')]
-
 /-- **Changing one block**: over a list without repeats holding `a`, when `g` is `f` except at `a`,
 where it is `f a` and `extra`, up to order, the blocks of `g` are those of `f` and `extra`, up to
 order. -/
@@ -223,7 +215,7 @@ theorem flatMap_perm_of_one {f g : β → List γ} {a : β} {extra : List γ}
     have hl' := List.nodup_cons.mp hl
     by_cases hb : b = a
     · subst hb
-      rw [flatMap_eq_of_forall fun b' hb' =>
+      rw [List.flatMap_congr fun b' hb' =>
         hfg b' (List.mem_cons_of_mem _ hb') fun e => hl'.1 (e ▸ hb')]
       refine (hga.append_right _).trans ?_
       rw [List.append_assoc, List.append_assoc]
