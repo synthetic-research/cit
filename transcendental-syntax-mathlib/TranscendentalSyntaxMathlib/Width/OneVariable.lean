@@ -38,20 +38,41 @@ has at most one variable, which may occur several times, (H) is decidable.
 
 **Differences from the paper.** The bound `4h + (1 + |pos|) h²` is not the paper's
 `d_6(P) = m_6 + (n_6 + 2) h_6`. The paper sorts the links into free and fixed ones through a
-principal unifier, calls a value high when its size is more than `m_6`, and pumps a letter
-automaton with `n_6` states. Here two term lemmas, the comparison from the root
-(`OneVarTerm.eq_or_subst_eq`) and the shared values (`OneVarTerm.exists_subst_eq_of_ne`), replace
-the principal-unifier step and the second case of Lemma "Right factors"; heights above `3h`
+principal unifier, calls a value high when its size is more than `m_6`, and pumps a letter automaton
+with `n_6` states. Here two term lemmas of the Lean proof, the comparison from the root
+(`OneVarTerm.eq_or_subst_eq`) and equal values at one argument (`OneVarTerm.exists_subst_eq_of_ne`),
+replace the principal-unifier step and the second case of Lemma "Right factors"; heights above `3h`
 replace sizes above `m_6`; the factorisation of a term in `y` is chosen, not shown unique; and the
 words of the values are pumped directly, labelled by the positions on `R`. The paper's bound
 `d_6(P)`, its letter automaton and the cost of the decision are not formalised.
 
-Uses: `Width/OneVariablePumping.lean`, `Width/GradedDecision.lean` (`heightBound`,
-`argumentsOnR`), `Width/StepCycleDecision.lean` (`positionList`, `positionCountOf`,
-`positionCountOf_eq`), `Width/PureArgumentsDecision.lean` (`heightBound_eq_hgt`),
-`Width/TreeSummaries.lean` (`summaryCheck_iff`), `Width/ShiftGradedHypothesis.lean` (`IndexList`),
-`Unification/UnifierHeight.lean` (`Unifiers.absent_subst_symbol`), and from Mathlib
-`SimpleGraph.fromRel`, `SimpleGraph.Walk.bypass` and `SimpleGraph.Walk.IsPath.getVert_injOn`.
+Uses, from the core: `Clause`, `FiniteUnification.compose`, `FiniteUnification.Solves`,
+`FiniteUnification.Solves.compose`, `Literal.arg`, `Literal.symbol`, `ProtectedFork.height`, `slot`;
+`Interaction` with `argument_eq_some`, `equations`, `instances`, `links` and `solves_equations_iff`;
+`Occurrence` with `inst` and `pos`; `Term` with `symbol` and `vars`. From this package:
+`Unification/UnifierHeight.lean` (`Unifiers.absent_subst_symbol`), `Width/CycleRankOne.lean`
+(`positionCount`), `Width/GradedDecision.lean` (`argumentsOnR`, `heightBound`,
+`heightsAtMost_heightBound` and `mem_argumentsOnR`), `Width/Matchings.lean` (`HeightsAtMost`, `hgt`,
+`IsMatching`, `IsMatching.partners`, `SatisfiesH`, `SatisfiesHeight` and
+`SatisfiesHeight.satisfiesH`), `Width/OneVariableLinks.lean` (`argY`, `height_argY_le_of_literalAt`,
+`IsFree`, `IsLetter.height_le`, `link_subst_eq`, `OneVariable`, `OneVarTerm.factorsOf`,
+`OneVarTerm.height_le_of_not_hasVar`, `OneVarTerm.height_le_of_not_mul_eq`,
+`OneVarTerm.prod_factorsOf`, `PositionOn.height_argY_le`, `subst_rename_eq` and `varAt`),
+`Width/OneVariablePumping.lean` (`FreeLink`, `FreeLink.symm`, `FreeLinkAt`, `FreeLinkAt.words`,
+`rise_le` and `word_le_of_path_low`), `Width/OneVariableTerms.lean` (`OneVarTerm` with `HasVar`,
+`height_subst_le`, `height_subst_prod_le`, `mul`, `prod`, `prod_append`, `subst`,
+`subst_eq_of_not_hasVar` and `subst_mul`), `Width/OneVariableWords.lean` (`base`, `height_le_word`,
+`High`, `isLetter_of_mem_word`, `OneVarTerm.absent_subst` and `word`),
+`Width/PureArgumentsDecision.lean` (`heightBound_eq_hgt`), `Width/RouteFlows.lean`
+(`exists_of_literal_eq_some`, `literal_eq_literalAt` and `PositionOn`),
+`Width/ShiftGradedHypothesis.lean` (`IndexList` with `list` and `mem_list`),
+`Width/StepCycleDecision.lean` (`length_positionsOnRList`, `mem_positionsOnRList`,
+`positionCountOf`, `positionCountOf_eq` and `positionsOnRList`) and `Width/TreeSummaries.lean`
+(`summaryCheck` and `summaryCheck_iff`). From Mathlib: `Fintype`, `Nat.find`, `Nat.find_min'`,
+`Nat.find_spec`, `Set.mem_Iic`; `SimpleGraph` with `Adj.reachable`, `fromRel`, `fromRel_adj`,
+`Reachable`, `Reachable.refl`, `Reachable.symm`, `Reachable.trans`, `Walk.adj_getVert_succ`,
+`Walk.bypass`, `Walk.bypass_isPath`, `Walk.getVert`, `Walk.getVert_length`, `Walk.getVert_zero`,
+`Walk.IsPath.getVert_injOn` and `Walk.length`.
 -/
 
 namespace Contraction
@@ -340,23 +361,6 @@ section Theorem
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} [DecidablePred R] [DecidableEq ι]
 
 variable (P R) in
-/-- **The positions on `R`, listed with their indices** from the clauses of the indices in `idx`,
-each index once. -/
-def positionPairs (idx : List ι) : List (ι × Nat) :=
-  idx.dedup.flatMap fun j => (positionList P R j).map fun p => (j, p)
-
-/-- When `idx` lists every index, `positionPairs` lists every position on `R` with its index. -/
-theorem mem_positionPairs {idx : List ι} (hidx : ∀ j, j ∈ idx) {j : ι} {p : Nat}
-    (hp : PositionOn P R j p) : (j, p) ∈ positionPairs P R idx := by
-  simp only [positionPairs, List.mem_flatMap, List.mem_map, List.mem_dedup]
-  exact ⟨j, hidx j, p, mem_positionList.mpr hp, rfl⟩
-
-/-- `positionPairs` has `|pos|` entries, as `positionCountOf` computes it. -/
-theorem length_positionPairs (idx : List ι) :
-    (positionPairs P R idx).length = positionCountOf P R idx := by
-  simp only [positionPairs, positionCountOf, List.length_flatMap, List.length_map]
-
-variable (P R) in
 /-- **The bound of row 6**, computed from the clauses of the indices in `idx`:
 `4h + (1 + |pos|) h²` for `h` the largest height of an argument on `R` (`heightBound`) and `|pos|`
 the number of positions on `R` (`positionCountOf`). It is not the paper's `d_6(P)`. -/
@@ -375,15 +379,16 @@ variable"): when each argument on `R` has at most one variable, (H) holds exactl
 holds for `d = 4h + (1 + |pos|) h²` (`oneVariableBoundOf`), with `h` and `|pos|` computed from
 the clauses of the indices in `idx` (`oneVariableBoundOf_eq`). A ground solution of a matching,
 which (H) gives, is shortened (`shortUnifier`) into one within height `d` (`solves_shortUnifier`,
-`height_shortUnifier_le`). The bound is not the paper's `d_6(P)`. -/
+`height_shortUnifier_le`). Any symbol `z` serves, as the paper's nil; it need not be fresh. The
+bound is not the paper's `d_6(P)`. -/
 theorem oneVariable_satisfiesH_iff {idx : List ι} (hidx : ∀ j, j ∈ idx) (z : Symbol)
     (hP : OneVariable P R) :
     SatisfiesH P R ↔ SatisfiesHeight P R (oneVariableBoundOf P R idx) := by
   refine ⟨fun hS Γ hΓ => ?_, SatisfiesHeight.satisfiesH⟩
   obtain ⟨θ, hθ⟩ := hS Γ hΓ
   have hH := heightsAtMost_heightBound (P := P) (R := R) hidx
-  have hSp : ∀ j p, PositionOn P R j p → (j, p) ∈ positionPairs P R idx :=
-    fun j p hp => mem_positionPairs hidx hp
+  have hSp : ∀ j p, PositionOn P R j p → (j, p) ∈ positionsOnRList P R idx :=
+    fun j p hp => mem_positionsOnRList.mpr ⟨hidx j, hp⟩
   have hσ : Solves (Γ.equations P) (compose θ fun _ => .symbol z) := hθ.compose _
   refine ⟨shortUnifier P R Γ (heightBound P R idx) (compose θ fun _ => .symbol z) z,
     solves_shortUnifier hP hH hΓ hσ, fun x y => ?_, fun o a ha hR => ?_⟩
@@ -398,7 +403,7 @@ theorem oneVariable_satisfiesH_iff {idx : List ι} (hidx : ∀ j, j ∈ idx) (z 
       (compose θ fun _ => .symbol z) z (slot o.inst (varAt P j o.pos))) (argY P j o.pos)
     have h₂ := height_argY_le_of_literalAt hH ha' hR
     have h₃ := height_shortUnifier_le (z := z) hP hH hS hSp hΓ hσ (slot o.inst (varAt P j o.pos))
-    rw [length_positionPairs] at h₃
+    rw [length_positionsOnRList] at h₃
     show _ ≤ 4 * heightBound P R idx +
       (1 + positionCountOf P R idx) * heightBound P R idx * heightBound P R idx
     omega

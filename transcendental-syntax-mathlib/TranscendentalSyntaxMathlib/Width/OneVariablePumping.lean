@@ -9,11 +9,12 @@ for the programmes of row 6 of Table 5 of Theorem 7.12 (RES-082).
 
 * **Free links** (`FreeLinkAt`, `FreeLink`): a link of a matching between two occurrences on `R`
   whose arguments have variables, one argument read in `y` being the other with a term in `y` in
-  place of `y`. Under a solution, one value is then that term applied to the other
-  (`FreeLinkAt.value`); between high values, the words differ by the chosen factors of the term,
-  pushed or popped, and the bases agree (`FreeLinkAt.words`). Two free links at one variable meet
-  in one instance (`FreeLinkAt.junction`), at different positions unless the path turns back
-  (`FreeLinkAt.pos_ne`).
+  place of `y`. Its two ends are partners, with complementary literals (`FreeLinkAt.complementary`),
+  so the chosen factors of its term are letters. Under a solution, one value is then that term
+  applied to the other (`FreeLinkAt.value`); between high values, the words differ by the chosen
+  factors of the term, pushed or popped, and the bases agree (`FreeLinkAt.words`). Two free links at
+  one variable meet in one instance (`FreeLinkAt.junction`), at different positions unless the path
+  turns back (`FreeLinkAt.pos_ne`).
 * **A rising closed walk is impossible under (H)** (`not_satisfiesH_of_rising_cycle`): a closed
   walk of steps whose links are free, with the words pushed and popped along it going from the
   empty word to a word that is not empty, has a matching (`walkMatching`) with no solution, as
@@ -36,10 +37,22 @@ is the paper's cycle matching with `g = φ_1 … φ_n[g]`. Here the words of the
 directly, with the positions on `R` as labels and at most `h` letters per link, so a rise is at
 most `|S| h` letters, where the paper's is at most `n_6`.
 
-Uses: `Width/WalkMatchings.lean` (`Step`, `IsStep`, `IsClosedWalk`, `cycle_chain_iff`,
-`walkMatching`, `isMatching_walkMatching`, `IsMatching.partners_of_linked`),
-`Width/RouteFlows.lean` (`literal_eq_literalAt`), and from the core `slot_inj` and
-`Interaction.Linked.eq_of_linked`.
+Uses, from the core: `Clause`, `FiniteUnification.Solves`, `Literal.Complementary`,
+`Literal.symbol`, `slot`, `slot_inj`, `Term`; `Interaction` with `equations`, `instances`, `Linked`,
+`Linked.eq_of_linked`, `Linked.symm` and `links`; `Occurrence` with `inst` and `pos`. From this
+package: `Width/Matchings.lean` (`HeightsAtMost`, `IsMatching`, `IsMatching.disjoint` and
+`SatisfiesH`), `Width/OneVariableLinks.lean` (`argY`, `IsLetter`, `IsLetter.irreducible`,
+`link_subst_eq`, `OneVariable`, `OneVarTerm.factorsOf`, `OneVarTerm.irreducible_of_mem_factorsOf`,
+`OneVarTerm.length_factorsOf_le`, `OneVarTerm.prod_factorsOf`, `OneVarTerm.subst_eq_iff_of_mul_eq`,
+`PositionOn.height_argY_le`, `varAt`; `IsFree` with `hasVar` and `height_le`),
+`Width/OneVariableTerms.lean` (`OneVarTerm` with `HasVar`, `Irreducible.hasVar`,
+`Irreducible.ne_var`, `le_height_subst`, `subst` and `var`), `Width/OneVariableWords.lean` (`base`,
+`exists_pump`, `false_of_stack`, `High`, `isLetter_of_mem_word`, `StackStep`, `word`, `word_of_high`
+and `word_of_low`), `Width/RouteFlows.lean` (`literal_eq_literalAt`, `literalAt` and `PositionOn`)
+and `Width/WalkMatchings.lean` (`cycle_chain_iff`, `entryAt_eq`, `exitAt_eq`,
+`getElem?_walkMatching_instances`, `IsClosedWalk`, `IsMatching.partners_of_linked`,
+`isMatching_walkMatching`, `IsStep`, `mem_walkMatching_links`, `Step`, `walkLink` and
+`walkMatching`). From Mathlib: `Nat.find`, `Nat.find_min` and `Nat.find_spec`.
 -/
 
 namespace Contraction
@@ -105,6 +118,15 @@ theorem FreeLink.symm (hl : FreeLink P R Γ v w) : FreeLink P R Γ w v := by
   obtain ⟨o, o', j, j', hl⟩ := hl
   exact ⟨o', o, j', j, hl.symm⟩
 
+/-- **The two ends of a free link are partners**: their literals are complementary, as those of
+every link of a matching. -/
+theorem FreeLinkAt.complementary (hΓ : IsMatching P R Γ) (hl : FreeLinkAt P R Γ v w o o' j j') :
+    ∃ a b, literalAt P j o.pos = some a ∧ literalAt P j' o'.pos = some b ∧ a.Complementary b := by
+  obtain ⟨a, b, ha, hb, -, hc⟩ := hΓ.partners_of_linked hl.linked
+  rw [literal_eq_literalAt hl.inst] at ha
+  rw [literal_eq_literalAt hl.inst'] at hb
+  exact ⟨a, b, ha, hb, hc⟩
+
 /-- **The values at a free link** (row 6, *Links*): under a solution `σ` of a matching, one value
 at a free link is the other with a term in `y` in place of `y`, the term by which one argument
 extends the other. -/
@@ -135,12 +157,14 @@ theorem FreeLinkAt.words (hP : OneVariable P R) (hH : HeightsAtMost P R h)
       base P R h (σ v) = base P R h (σ w) := by
   rcases hl.value hP hΓ hσ with ⟨ψ, hψ, hf, he⟩ | ⟨ψ, hψ, hf, he⟩
   · have hF : ∀ φ ∈ factorsOf ψ, IsLetter P R φ := fun φ hφ =>
-      ⟨j', o'.pos, j, o.pos, ψ, hl.pos', hl.pos, hl.hasVar', hl.hasVar, hf, hφ⟩
+      ⟨j', o'.pos, j, o.pos, ψ, hl.pos', hl.pos, hl.symm.complementary hΓ, hl.hasVar', hl.hasVar,
+        hf, hφ⟩
     obtain ⟨h₁, h₂⟩ := word_of_high hH hψ hF hv he
     exact ⟨Or.inl ⟨ψ, hψ, Nat.le_trans (length_factorsOf_le ψ)
       (Nat.le_trans (hf.height_le hl.hasVar') (hl.pos.height_argY_le hH)), hf, h₁⟩, h₂.symm⟩
   · have hF : ∀ φ ∈ factorsOf ψ, IsLetter P R φ := fun φ hφ =>
-      ⟨j, o.pos, j', o'.pos, ψ, hl.pos, hl.pos', hl.hasVar, hl.hasVar', hf, hφ⟩
+      ⟨j, o.pos, j', o'.pos, ψ, hl.pos, hl.pos', hl.complementary hΓ, hl.hasVar, hl.hasVar', hf,
+        hφ⟩
     obtain ⟨h₁, h₂⟩ := word_of_high hH hψ hF hw he
     exact ⟨Or.inr ⟨ψ, hψ, Nat.le_trans (length_factorsOf_le ψ)
       (Nat.le_trans (hf.height_le hl.hasVar) (hl.pos'.height_argY_le hH)), hf, h₁⟩, h₂⟩
@@ -157,7 +181,8 @@ theorem FreeLinkAt.word_of_low (hP : OneVariable P R) (hH : HeightsAtMost P R h)
     rw [he]
     exact le_height_subst (σ v) hψ
   · have hF : ∀ φ ∈ factorsOf ψ, IsLetter P R φ := fun φ hφ =>
-      ⟨j, o.pos, j', o'.pos, ψ, hl.pos, hl.pos', hl.hasVar, hl.hasVar', hf, hφ⟩
+      ⟨j, o.pos, j', o'.pos, ψ, hl.pos, hl.pos', hl.complementary hΓ, hl.hasVar, hl.hasVar', hf,
+        hφ⟩
     obtain ⟨h₁, h₂⟩ := Matchings.word_of_low hH hψ hF hw he
     exact ⟨Nat.le_trans h₁ (Nat.le_trans (length_factorsOf_le ψ)
       (Nat.le_trans (hf.height_le hl.hasVar) (hl.pos'.height_argY_le hH))), h₂⟩

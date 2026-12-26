@@ -35,11 +35,17 @@ the stack argument is applied to the words of the values along a path of free li
 pushing or popping at most `h` letters, with the positions on `R` as labels; a rise is then at
 most `|pos| h` letters, where the paper's is at most `n_6`.
 
-Uses, from the core: `Term.Absent`. From Mathlib: `Nat.findGreatest`, `Nat.findGreatest_spec`,
-`Nat.findGreatest_le`, `Nat.le_findGreatest`, `Nat.findGreatest_is_greatest`,
-`Finset.exists_ne_map_eq_of_card_lt_of_maps_to`, `List.toFinset_card_le`. From this package:
-`Width/OneVariableTerms.lean` and `Width/OneVariableLinks.lean` (`IsLetter`, `factorsOf`,
-`prod_factorsOf`) and `Width/Matchings.lean` (`HeightsAtMost`).
+Uses, from the core: `Clause`, `ProtectedFork.height`, `Term` and `Term.Absent`. From this package:
+`Width/Matchings.lean` (`HeightsAtMost`), `Width/OneVariableLinks.lean` (`OneVarTerm.factorsOf`,
+`OneVarTerm.prod_factorsOf`; `IsLetter` with `height_le`, `height_subst_le` and `irreducible`) and
+`Width/OneVariableTerms.lean` (`OneVarTerm` with `HasVar`, `hasVar_prod`, `height_subst_prod_le`,
+`Irreducible.hasVar`, `Irreducible.ne_var`, `le_height_subst`, `length_le_height_prod`,
+`lt_height_subst`, `pair`, `prod`, `prod_append`, `prod_cons`, `prod_nil`, `subst`,
+`subst_injective`, `subst_mul`, `subst_var`, `symbol` and `var`). From Mathlib: `Finset.card`,
+`Finset.card_product`, `Finset.card_range`, `Finset.exists_ne_map_eq_of_card_lt_of_maps_to`,
+`Finset.mem_product`, `Finset.mem_range`, `Finset.range`, `List.mem_toFinset`, `List.toFinset`,
+`List.toFinset_card_le`, `Nat.findGreatest`, `Nat.findGreatest_is_greatest`, `Nat.findGreatest_le`,
+`Nat.findGreatest_spec` and `Nat.le_findGreatest`.
 -/
 
 namespace Contraction
@@ -167,8 +173,8 @@ section Words
 
 variable (P : ι → Clause Symbol) (R : Symbol → Prop) (h : Nat)
 
-/-- **A high value** (Paper IV, Appendix A.6, row 6, *Levels*): a ground term of height more than
-`3h`. -/
+/-- **A high value** (Paper IV, Appendix A.6, row 6, *Levels*): a term (in use, a ground value)
+of height more than `3h`. -/
 def High (g : Term Symbol) : Prop :=
   3 * h < ProtectedFork.height g
 

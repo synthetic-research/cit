@@ -17,12 +17,12 @@ of row 6 calls the irreducible factors of the terms of its free links *letters*.
   (`subst_injective`, `mul_injective`). Substitution adds at most the height of what is put in
   (`height_subst_le`), and a one-variable term other than `y` raises it by at least one
   (`lt_height_subst`).
-* **Comparison from the root** (`eq_or_subst_eq`): if `t[g/y] = t'[g'/y]`, then `t = t'`, or `g =
-  s[g'/y]` for a subterm `s ≠ y` of `t'`, or `g' = s[g/y]` for a subterm `s ≠ y` of `t`. The two
-  terms are compared from the root down to the first place where one of them is `y`.
-* **Shared values** (`exists_subst_eq_of_ne`, `height_le_of_subst_eq_subst`): if `t[a/y] =
-  t'[a/y]` with `t ≠ t'`, then `a` is a ground subterm of `t` or of `t'`, so its height is at most
-  theirs.
+* **Comparison from the root** (`eq_or_subst_eq`): if `t[g/y] = t'[g'/y]`, then `t = t'`, or
+  `g = s[g'/y]` for a subterm `s ≠ y` of `t'`, or `g' = s[g/y]` for a subterm `s ≠ y` of `t`. The
+  two terms are compared from the root down to the first place where one of them is `y`.
+* **Equal values at one argument** (`exists_subst_eq_of_ne`, `height_le_of_subst_eq_subst`), a
+  lemma of the Lean proof: if `t[a/y] = t'[a/y]` with `t ≠ t'`, then `a` is a ground subterm of `t`
+  or of `t'`, so its height is at most theirs.
 * **Common values of letters** (`height_subst_le_of_irreducible`): if `φ[g/y] = φ'[g'/y]` for two
   different irreducible terms of height at most `k`, the common value has height at most `3k`.
 * **Factors** (`exists_factors`, `length_le_height_prod`): every one-variable term is the product
@@ -30,14 +30,15 @@ of row 6 calls the irreducible factors of the terms of its free links *letters*.
   height of members.
 
 **Differences from the paper.** The paper bounds the common values of two different letters by
-showing that they have at most one, through principal unifiers: a common value with a variable
-would make one letter a left factor of the other, by the second case of Lemma "Right factors".
-Here the comparison from the root and the lemma on shared values replace that step: they bound
-the height of every common value directly, with no unifier and no use of Lemma "Right factors",
-whose second case stays by hand. The factors are not shown to be unique, which the proof of row 6
-does not need.
+showing that they have at most one, through principal unifiers: a common value with a variable would
+make one letter a left factor of the other, by the second case of Lemma "Right factors". Here the
+comparison from the root and the lemma on equal values at one argument, two lemmas of the Lean
+proof, replace that step: they bound the height of every common value directly, with no unifier and
+no use of Lemma "Right factors", whose second case stays by hand. The factors are not shown to be
+unique, which the proof of row 6 does not need.
 
-Uses, from the core: `Term`, `Term.subst` and `ProtectedFork.height`.
+Uses, from the core: `ProtectedFork.height`; `Term` with `pair`, `pair.injEq`, `symbol` and
+`symbol.injEq`.
 -/
 
 namespace Contraction
@@ -210,8 +211,7 @@ theorem termHeight_pair (a b : Term Symbol) :
     ProtectedFork.height (Term.pair a b) =
       1 + max (ProtectedFork.height a) (ProtectedFork.height b) := rfl
 
-/-- **Substitution adds at most the height of what is put in**: `hgt(t[g/y]) ≤ hgt(t) +
-hgt(g)`. -/
+/-- **Substitution adds at most the height of what is put in**: `hgt(t[g/y]) ≤ hgt(t) + hgt(g)`. -/
 theorem height_subst_le (g : Term Symbol) :
     ∀ t : OneVarTerm Symbol, ProtectedFork.height (t.subst g) ≤ t.height + ProtectedFork.height g
   | .var => by simp [height]
@@ -356,7 +356,7 @@ theorem subst_eq_of_not_hasVar : ∀ {t : OneVarTerm Symbol}, ¬ t.HasVar → �
     rw [subst_pair, subst_pair, subst_eq_of_not_hasVar (fun h' => h (Or.inl h')) g g',
       subst_eq_of_not_hasVar (fun h' => h (Or.inr h')) g g']
 
-/-! ## Comparison from the root and shared values -/
+/-! ## Comparison from the root and equal values at one argument -/
 
 /-- A subterm has at most the height of the term. -/
 theorem IsSub.height_le {s t : OneVarTerm Symbol} (h : IsSub s t) : s.height ≤ t.height := by
@@ -417,7 +417,8 @@ theorem eq_var_of_subst_eq {t : OneVarTerm Symbol} (ht : t.HasVar) {a : Term Sym
     rw [← h] at hl
     exact Nat.lt_irrefl _ hl
 
-/-- **Shared values** (Paper IV, Appendix A.6, row 6): if `t[a/y] = t'[a/y]` for two different
+/-- **Equal values at one argument**, a lemma of the Lean proof of row 6 that replaces the
+principal-unifier step of Paper IV, Appendix A.6, row 6: if `t[a/y] = t'[a/y]` for two different
 terms in `y`, then `a` is a ground subterm of `t` or of `t'`: `a = s[a/y]` for a subterm `s` of
 one of them without `y`. -/
 theorem exists_subst_eq_of_ne : ∀ (t t' : OneVarTerm Symbol) {a : Term Symbol},
@@ -451,8 +452,8 @@ theorem exists_subst_eq_of_ne : ∀ (t t' : OneVarTerm Symbol) {a : Term Symbol}
       · exact ⟨s, Or.inl (.left _ hs), hv, he⟩
       · exact ⟨s, Or.inr (.left _ hs), hv, he⟩
 
-/-- **Shared values have bounded height**: if `t[a/y] = t'[a/y]` with `t ≠ t'`, then `hgt(a)` is
-at most the larger height of `t` and `t'`. -/
+/-- **Equal values at one argument bound the argument**: if `t[a/y] = t'[a/y]` with `t ≠ t'`,
+then `hgt(a)` is at most the larger height of `t` and `t'`. -/
 theorem height_le_of_subst_eq_subst {t t' : OneVarTerm Symbol} {a : Term Symbol}
     (h : t.subst a = t'.subst a) (hne : t ≠ t') :
     ProtectedFork.height a ≤ max t.height t'.height := by

@@ -1,5 +1,7 @@
+import TranscendentalSyntaxMathlib.Width.CycleRankOne
 import TranscendentalSyntaxMathlib.Width.OneVariableTerms
 import TranscendentalSyntaxMathlib.Width.RouteFlows
+import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
 
 /-!
 # The links of row 6: free links, bounded links and letters
@@ -20,26 +22,35 @@ of the letters, for the programmes of row 6 of Table 5 of Theorem 7.12 (RES-082)
   most `3h`, for `h` a bound of the heights of the arguments on `R`; a variable linked to a ground
   argument gets a value of height at most `h`.
 * **Letters** (`factorsOf`, `IsLetter`): the irreducible factors of a chosen factorisation of each
-  free `φ`. A letter is irreducible, of height at most `h` (`IsLetter.irreducible`,
-  `IsLetter.height_le`), and a free `φ` has at most `h` letters, of product `φ`. Two different
-  letters have common values of height at most `3h` (`IsLetter.height_subst_le`).
+  free `φ` of a link between partners, two positions on `R` whose literals are complementary. A
+  letter is irreducible, of height at most `h` (`IsLetter.irreducible`, `IsLetter.height_le`), and a
+  free `φ` has at most `h` letters, of product `φ`. Two different letters have common values of
+  height at most `3h` (`IsLetter.height_subst_le`).
 * **The links of a matching** (`link_subst_eq`): a solution of a matching of `P` on `R` solves, at
   each link, the equation of the two arguments read in `y`, with the values of their variables.
 
-**Differences from the paper.** The paper classifies a link by a principal unifier of its
-equation: *free* when it binds one variable to a one-variable term in the other, *fixed* when it
-binds both to ground terms, which are then its only solution. Here a link is free when one
-argument is the product of the other by a term in `y`, and otherwise the comparison from the root
-and the lemma on shared values (`Width/OneVariableTerms.lean`) bound every solution by `3h`, with
-no unifier: the threshold of the low values is a height, `3h`, where the paper's `m_6` bounds
+**Differences from the paper.** The paper classifies a link by a principal unifier of its equation:
+*free* when it binds one variable to a one-variable term in the other, *fixed* when it binds both to
+ground terms, which are then its only solution. Here a link is free when one argument is the product
+of the other by a term in `y`, and otherwise two lemmas of the Lean proof, the comparison from the
+root and equal values at one argument (`Width/OneVariableTerms.lean`), bound every solution by `3h`,
+with no unifier: the threshold of the low values is a height, `3h`, where the paper's `m_6` bounds
 sizes through the common values of letters and the values of fixed links. The factorisation into
 letters is chosen, not shown to be unique.
 
-Uses, from the core: `Term.vars`, `Term.rename`, `Term.subst_rename`, `slot`, `Literal`,
-`Literal.Complementary`, `Interaction` with `literal`, `argument` and `links`,
-`Interaction.argument_eq_some` and `Interaction.solves_equations_iff`. From this package:
-`Width/OneVariableTerms.lean`, `Width/RouteFlows.lean` (`literalAt`, `argAt`, `PositionOn`,
-`literal_eq_literalAt`) and `Width/Matchings.lean` (`IsMatching`, `HeightsAtMost`).
+Uses, from the core: `Clause`, `FiniteUnification.Solves`, `Item.literal`, `ProtectedFork.height`,
+`slot`; `Interaction` with `argument_eq_some`, `equations`, `instances`, `links` and
+`solves_equations_iff`; `Literal` with `arg`, `Complementary` and `symbol`; `Occurrence` with `inst`
+and `pos`; `Term` with `pair`, `rename`, `subst`, `subst_pair`, `subst_rename`, `symbol`, `var` and
+`vars`. From this package: `Width/CycleRankOne.lean` (`argAt_of_literalAt`), `Width/Matchings.lean`
+(`HeightsAtMost`, `IsMatching` and `IsMatching.partners`), `Width/OneVariableTerms.lean`
+(`OneVarTerm` with `eq_or_subst_eq`, `exists_factors`, `HasVar`, `hasVar_mul_iff`, `height`,
+`height_le_of_subst_eq_subst`, `height_mul_le`, `height_subst_le`, `height_subst_le_of_irreducible`,
+`height_subst_of_not_hasVar`, `Irreducible`, `Irreducible.hasVar`, `Irreducible.ne_var`, `IsSub`,
+`IsSub.height_le`, `le_height_mul`, `le_height_subst`, `length_le_height_prod`, `mul`, `mul_var`,
+`pair`, `prod`, `subst`, `subst_injective`, `subst_mul`, `subst_pair`, `symbol`, `termHeight_pair`
+and `var`), `Width/RouteFlows.lean` (`argAt`, `literal_eq_literalAt`, `literalAt` and `PositionOn`)
+and `Width/ShiftGradedClauses.lean` (`mem_of_literalAt`).
 -/
 
 namespace Contraction
@@ -95,7 +106,6 @@ theorem hasVar_ofTerm_iff : ∀ t : Term Symbol, (ofTerm t).HasVar ↔ t.vars �
       by_cases ha : a.vars = []
       · exact Or.inr fun hb => h (by rw [ha, hb]; rfl)
       · exact Or.inl ha
-
 
 /-! ## Free and bounded links, in `y` -/
 
@@ -215,35 +225,16 @@ def IsFree (j : ι) (p : Nat) (j' : ι) (p' : Nat) (φ : OneVarTerm Symbol) : Pr
   argY P j' p' = (argY P j p).mul φ
 
 /-- **A letter** (Paper IV, Appendix A.6, row 6): a chosen factor of the term of a free link
-between two positions on `R` whose arguments have a variable. -/
+between partners, two positions on `R` whose literals are complementary and whose arguments have a
+variable. -/
 def IsLetter (φ : OneVarTerm Symbol) : Prop :=
-  ∃ j p j' p' ψ, PositionOn P R j p ∧ PositionOn P R j' p' ∧ (argY P j p).HasVar ∧
-    (argY P j' p').HasVar ∧ IsFree P j p j' p' ψ ∧ φ ∈ factorsOf ψ
+  ∃ j p j' p' ψ, PositionOn P R j p ∧ PositionOn P R j' p' ∧
+    (∃ a b, literalAt P j p = some a ∧ literalAt P j' p' = some b ∧ a.Complementary b) ∧
+    (argY P j p).HasVar ∧ (argY P j' p').HasVar ∧ IsFree P j p j' p' ψ ∧ φ ∈ factorsOf ψ
 
 end Programme
 
 variable {P : ι → Clause Symbol} {R : Symbol → Prop}
-
-/-- At a position that holds a literal, the argument is that of the literal. -/
-theorem argAt_eq_of_literalAt {j : ι} {p : Nat} {a : Literal Symbol}
-    (h : literalAt P j p = some a) : argAt P j p = a.arg := by
-  simp only [argAt, h, Option.map_some, Option.getD_some]
-
-/-- A literal that a clause has at a position is an item of the clause. -/
-theorem mem_clause_of_literalAt {j : ι} {p : Nat} {a : Literal Symbol}
-    (h : literalAt P j p = some a) : Item.literal a ∈ P j := by
-  unfold literalAt at h
-  cases hk : (P j)[p]? with
-  | none =>
-    rw [hk] at h
-    cases h
-  | some it =>
-    rw [hk] at h
-    cases it with
-    | term _ => cases h
-    | literal b =>
-      cases h
-      exact List.mem_of_getElem? hk
 
 /-- **Each variable of an argument on `R` is its variable `varAt`**, in row 6. -/
 theorem eq_varAt (hP : OneVariable P R) {j : ι} {p : Nat} {a : Literal Symbol}
@@ -252,9 +243,9 @@ theorem eq_varAt (hP : OneVariable P R) {j : ι} {p : Nat} {a : Literal Symbol}
   cases hv : a.arg.vars with
   | nil => rw [hv] at hx; cases hx
   | cons x₀ l =>
-    have h₀ : varAt P j p = x₀ := by simp [varAt, argAt_eq_of_literalAt ha, hv]
+    have h₀ : varAt P j p = x₀ := by simp [varAt, argAt_of_literalAt ha, hv]
     rw [h₀]
-    exact hP j a (mem_clause_of_literalAt ha) hR x hx x₀ (by rw [hv]; exact List.mem_cons_self)
+    exact hP j a (mem_of_literalAt ha) hR x hx x₀ (by rw [hv]; exact List.mem_cons_self)
 
 /-- **The argument of an occurrence under a substitution**, in row 6: the argument of the literal
 `a` at the position `p` of `j`, renamed for the instance `n`, is `argY[σ (slot n x)/y]` for its
@@ -262,15 +253,15 @@ variable `x = varAt P j p`. -/
 theorem subst_rename_eq (hP : OneVariable P R) {j : ι} {p : Nat} {a : Literal Symbol}
     (ha : literalAt P j p = some a) (hR : R a.symbol) (n : Nat) (σ : Nat → Term Symbol) :
     (a.arg.rename (slot n)).subst σ = (argY P j p).subst (σ (slot n (varAt P j p))) := by
-  rw [Term.subst_rename, argY, argAt_eq_of_literalAt ha]
+  rw [Term.subst_rename, argY, argAt_of_literalAt ha]
   exact subst_ofTerm (fun x => σ (slot n x)) (eq_varAt hP ha hR)
 
 /-- The argument on `R` at a position, read in `y`, has at most the height bound. -/
 theorem height_argY_le_of_literalAt {h : Nat} (hH : HeightsAtMost P R h) {j : ι} {p : Nat}
     {a : Literal Symbol} (ha : literalAt P j p = some a) (hR : R a.symbol) :
     (argY P j p).height ≤ h := by
-  rw [argY, height_ofTerm, argAt_eq_of_literalAt ha]
-  exact hH j a (mem_clause_of_literalAt ha) hR
+  rw [argY, height_ofTerm, argAt_of_literalAt ha]
+  exact hH j a (mem_of_literalAt ha) hR
 
 /-- The argument at a position on `R` has at most the height bound. -/
 theorem PositionOn.height_argY_le {h : Nat} (hH : HeightsAtMost P R h) {j : ι} {p : Nat}
@@ -282,7 +273,7 @@ theorem PositionOn.height_argY_le {h : Nat} (hH : HeightsAtMost P R h) {j : ι} 
 
 /-- A letter is irreducible. -/
 theorem IsLetter.irreducible {φ : OneVarTerm Symbol} (h : IsLetter P R φ) : φ.Irreducible := by
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, hφ⟩ := h
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hφ⟩ := h
   exact (irreducible_of_mem_factorsOf hφ).1
 
 /-- The term of a free link from an argument with `y` has at most the height of the second
@@ -302,7 +293,7 @@ theorem IsFree.hasVar {j j' : ι} {p p' : Nat} {ψ : OneVarTerm Symbol}
 /-- A letter has at most the height bound. -/
 theorem IsLetter.height_le {h : Nat} (hH : HeightsAtMost P R h) {φ : OneVarTerm Symbol}
     (hl : IsLetter P R φ) : φ.height ≤ h := by
-  obtain ⟨_, _, _, _, ψ, _, hp', hv, _, hf, hφ⟩ := hl
+  obtain ⟨_, _, _, _, ψ, _, hp', _, hv, _, hf, hφ⟩ := hl
   exact Nat.le_trans (irreducible_of_mem_factorsOf hφ).2
     (Nat.le_trans (hf.height_le hv) (hp'.height_argY_le hH))
 

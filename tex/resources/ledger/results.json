@@ -5097,27 +5097,27 @@
     {
      "name": "Contraction.Matchings.oneVariable_satisfiesH_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/OneVariable.lean",
-     "line": 379
+     "line": 384
     },
     {
      "name": "Contraction.Matchings.oneVariableBoundOf",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/OneVariable.lean",
-     "line": 363
+     "line": 367
     },
     {
      "name": "Contraction.Matchings.oneVariableBoundOf_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/OneVariable.lean",
-     "line": 369
+     "line": 373
     },
     {
      "name": "Contraction.Matchings.oneVariableDecisionOn_eq_some_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/OneVariable.lean",
-     "line": 512
+     "line": 517
     },
     {
      "name": "Contraction.Matchings.oneVariableDecisionOn_eq_none_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/OneVariable.lean",
-     "line": 505
+     "line": 510
     },
     {
      "name": "Contraction.Matchings.DisjointStepCycles.satisfiesH_iff",
@@ -5137,22 +5137,22 @@
     {
      "name": "Contraction.Matchings.disjointCyclesDecisionOn_eq_some_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 555
+     "line": 590
     },
     {
      "name": "Contraction.Matchings.disjointCyclesDecisionOn_eq_none_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 548
+     "line": 583
     },
     {
      "name": "Contraction.Matchings.cycleHeightOf_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 392
+     "line": 427
     },
     {
      "name": "Contraction.Matchings.disjointCyclesBoundOf_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 414
+     "line": 449
     },
     {
      "name": "Contraction.Matchings.oneSidedSharing_satisfiesH_iff",
@@ -5167,12 +5167,12 @@
     {
      "name": "Contraction.Matchings.oneSidedSharingDecisionOn_eq_some_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/OneSidedSharingDecision.lean",
-     "line": 319
+     "line": 280
     },
     {
      "name": "Contraction.Matchings.oneSidedSharingDecisionOn_eq_none_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/OneSidedSharingDecision.lean",
-     "line": 312
+     "line": 273
     },
     {
      "name": "Contraction.Matchings.ShallowProgramme.satisfiesH_iff_hgt",
