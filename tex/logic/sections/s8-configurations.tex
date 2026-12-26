@@ -183,7 +183,7 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
 \end{theorem}
 % status: Lean: for the paper's own interfaces, finite sets of symbols of the
 % infinite set Sym with a sign each, the theorem in one statement,
-% Contraction.AtOne.InterfaceCfg.compactClosed, at de88273b: the morphisms of
+% Contraction.AtOne.InterfaceCfg.compactClosed, at 57d4c6bb: the morphisms of
 % Definition 8.1, those of Prog with the same series,
 % Contraction.AtOne.InterfaceCfg.homEquivProg, and, read in Sym for interfaces
 % with no common symbol, its morphisms,
@@ -221,11 +221,11 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
 % Contraction.AtOne.InterfaceCfg.exponential_injective_of_ne_top, which needs
 % finite weights on one side only,
 % Contraction.AtOne.InterfaceCfg.exponential_injective_of_oneOutput and
-% Contraction.AtOne.InterfaceCfg.exponential_witness, at de88273b. Built
+% Contraction.AtOne.InterfaceCfg.exponential_witness, at 57d4c6bb. Built
 % through the functor to Cfg on interfaces as finite types of signed ports,
 % full, faithful and monoidal,
 % Contraction.AtOne.InterfaceCfg.toCalculusMonoidal, an equivalence,
-% Contraction.AtOne.InterfaceCfg.equivalence, at de88273b, from the facts that
+% Contraction.AtOne.InterfaceCfg.equivalence, at 57d4c6bb, from the facts that
 % the theorem there states in one statement,
 % Contraction.AtOne.CalculusCfg.compactClosed, at 27d6f71a. There Cfg is Prog
 % of the series at 1 under the product, which satisfy the rules of execution,
@@ -255,7 +255,7 @@ exponential of $\sigma_S$ (Appendix~\ref{copying:app-exp-formula}).
 % Contraction.AtOne.CalculusCfg.exponential_comp, so that the exponential is a
 % functor, Contraction.AtOne.CalculusCfg.exponentialFunctor, at 27d6f71a,
 % strict symmetric monoidal,
-% Contraction.AtOne.CalculusCfg.exponentialFunctorBraided, at de88273b
+% Contraction.AtOne.CalculusCfg.exponentialFunctorBraided, at 57d4c6bb
 
 The identity law is proved as in $\Prog$. A configuration
 with $k_{\sy a}$ literals on each symbol $\sy a$ of $S$ meets $W^m$ in a
@@ -801,7 +801,7 @@ Table~\ref{copying:table-foci} under multiplication.}
   \to B$.
 \end{enumerate}
 \end{proposition}
-% status: partly Lean: for slack types on interfaces; at 16e0b024, in one set of
+% status: partly Lean: for slack types on interfaces; at 56415da6, in one set of
 % symbols: of (1), that the type of a unit-free multiplicative formula with
 % distinct leaves, and of a sequent, is a slack type, over every model of the
 % rules (Contraction.UniformPoints.OneSetExecution):
@@ -816,11 +816,11 @@ Table~\ref{copying:table-foci} under multiplication.}
 % interfaces to points of their par,
 % Contraction.UniformPoints.add_mem_mapsOn_of_isMixScalar, and the tests of
 % their par to tests of their tensor,
-% Contraction.UniformPoints.add_mem_mapsOn_tests_of_isMixScalar, at 0a46dfd6, so
+% Contraction.UniformPoints.add_mem_mapsOn_tests_of_isMixScalar, at 56415da6, so
 % for the types of formulas it is a map from the tensor to the par,
 % Contraction.UniformPoints.SlackInterpretation.add_mem_points_par_of_tensor and
 % Contraction.UniformPoints.SlackInterpretation.add_mem_tests_tensor_of_par; at
-% e6aa2de4: (1) on interfaces, at every focus: the slack types over the paper's
+% 2f2307dd: (1) on interfaces, at every focus: the slack types over the paper's
 % own Cfg on its interfaces form a star-autonomous category in Barr's
 % formulation, Contraction.AtOne.InterfaceCfg.slackStarAutonomous, with the
 % slack tensor and unit, the unit of the slack par as the dualising object, the
@@ -841,7 +841,7 @@ Table~\ref{copying:table-foci} under multiplication.}
 % u tensor v with the unitor I -> I tensor I; the second sentence of (4); and
 % (3) on those objects and on interfaces with a common symbol, whose tensor the
 % paper takes on relabelled copies; also Lean, for Cfg on finite types of signed
-% ports, at e6aa2de4: its slack types form a star-autonomous category in the
+% ports, at 2f2307dd: its slack types form a star-autonomous category in the
 % same way, Contraction.AtOne.CalculusCfg.slackStarAutonomous, and for a formula
 % with distinct leaves, its slack type in one set of symbols above, in the model
 % of the series under the product, read in Sym along the placement of its
@@ -915,7 +915,7 @@ Fix a focus $\foc$, and \intv\ types $A = \ival{U}{U'}$ on $\Psi$ and $B
   W'$, $U \cdot V' \cdot W$ and $U' \cdot V \cdot W$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: at e6aa2de4, (6) on the paper's own interfaces but its
+% status: partly Lean: at 2f2307dd, (6) on the paper's own interfaces but its
 % last sentence, at every focus: the interval types over the paper's Cfg on its
 % interfaces, and the tight types, form star-autonomous categories in Barr's
 % formulation, Contraction.AtOne.InterfaceCfg.intervalStarAutonomous and
@@ -1119,11 +1119,11 @@ Fix a focus and a lift, in \slack\ types over $\Kar(\Cfg)$.
 \end{theorem}
 % status: partly Lean: for unit-free multiplicative linear logic in one set
 % of symbols, for the interpretations of Definition 8.17 with every atom on
-% one symbol, Contraction.AtOne.CfgSeries.slackInterpretation, at 16e0b024,
+% one symbol, Contraction.AtOne.CfgSeries.slackInterpretation, at 56415da6,
 % where the points of a nonempty sequent with distinct leaves are those of the
 % par of its formulas,
 % Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par, at
-% 0a46dfd6: (1) for a proof without cut of a sequent with distinct leaves,
+% 56415da6: (1) for a proof without cut of a sequent with distinct leaves,
 % with the linking pi, the series e^pi is a point in every interpretation, at
 % every focus, Contraction.AtOne.CfgSeries.prod_wire_mem_seqPoints, where e^pi
 % is the product of the identities of the pairs of pi,
@@ -1427,8 +1427,8 @@ linear logic.
 % TranscendentalSyntax.ProofNets.Sequent.par, whose points are those of the
 % sequent when its leaves are distinct,
 % Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par, at
-% 0a46dfd6, and for the interpretations of Definition 8.17 with every atom on
-% one symbol, Contraction.AtOne.CfgSeries.slackInterpretations, at 16e0b024:
+% 56415da6, and for the interpretations of Definition 8.17 with every atom on
+% one symbol, Contraction.AtOne.CfgSeries.slackInterpretations, at 56415da6:
 % in (1) and (2), at every focus, the empty one included, the series e^pi of
 % a proof net pi is a uniform point,
 % Contraction.AtOne.CfgSeries.prod_wire_mem_slackUniformPoints,
@@ -1442,7 +1442,7 @@ linear logic.
 % is the product of the identities of the pairs of pi,
 % Contraction.AtOne.CfgSeries.linkSeries_eq, and the exponential of the
 % series of pi, Contraction.AtOne.CfgSeries.prod_wire_eq_exp;
-% (4), at 4a0d601a, in one set of symbols, for these interpretations with the
+% (4), at 2b044828, in one set of symbols, for these interpretations with the
 % one atom alpha: at every focus that accepts no scalar but 0, the uniform
 % points of the sequent of (4) include e^pi + c[ ] for the linking pi of every
 % proof of it and every c,
@@ -1456,7 +1456,7 @@ linear logic.
 % Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_eq_zero,
 % and at the empty focus,
 % Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_empty;
-% the converse of (1), at 22202409, in one set of symbols, for these
+% the converse of (1), at 9c892f59, in one set of symbols, for these
 % interpretations, at every focus, the empty one included, read for
 % |- G, l_1, ..., l_n, G first, whose points are those of the paper's order,
 % Contraction.UniformPoints.SlackInterpretation.seqPoints_perm, with G a formula
