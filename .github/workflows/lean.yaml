@@ -35,6 +35,8 @@ jobs:
         run: lake env lean --run ../.github/scripts/CheckAxioms.lean
       - name: Test the listing of declarations on a small library built for the test
         run: python3 .github/scripts/test_list_declarations.py
+      - name: Test the import check on a small library built for the test
+        run: python3 .github/scripts/test_check_imports.py
       - name: Self-test the axiom audit on forbidden declarations planted in the library
         timeout-minutes: 10
         working-directory: transcendental-syntax
