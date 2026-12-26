@@ -53,12 +53,12 @@ pendant vertex, so no atom component is needed. The family of block tests is any
 its block tests with floors, to which the law is applied in the proof of item (2), are not yet in
 Lean.
 
-Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
-`Formula.DistinctLeaves`, `Switching`, `Switching.root`, `Switching.others`, `Switching.blocks`,
-`Switching.blocks_leaf`, `Switching.blocks_tensor`, `Switching.blocks_left`,
-`Switching.blocks_right`, `Switching.root_mem_blocks`, `Switching.WellFormed`,
-`Switching.wellFormed`, `Sequent.leaves`, `Sequent.leaves_cons`, `Sequent.leaves_nil`,
-`Sequent.leaves_append`, `Sequent.leaves_perm`, `Sequent.DistinctLeaves`,
+Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaf`,
+`Formula.leaves`, `Formula.DistinctLeaves`, `Switching`, `Switching.tensor`, `Switching.root`,
+`Switching.others`, `Switching.blocks`, `Switching.blocks_leaf`, `Switching.blocks_tensor`,
+`Switching.blocks_left`, `Switching.blocks_right`, `Switching.root_mem_blocks`,
+`Switching.WellFormed`, `Switching.wellFormed`, `Sequent.leaves`, `Sequent.leaves_cons`,
+`Sequent.leaves_nil`, `Sequent.leaves_append`, `Sequent.leaves_perm`, `Sequent.DistinctLeaves`,
 `Sequent.DistinctLeaves.perm`, `Sequent.distinctLeaves_cons`, `Sequent.distinctLeaves_append`,
 `Sequent.distinctLeaves_cons_cons_of_par`, `Sequent.distinctLeaves_of_tensor`,
 `Sequent.SwitchingBlocks`, `Sequent.switchingBlocks_append`, `Sequent.switchingBlocks_perm`,
@@ -68,8 +68,8 @@ Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.l
 `IsScalar`, `LiesOn`, `flipSigns`, `isScalar_zero`, `IsScalar.add`, `IsScalar.noLiteralOn`,
 `NoLiteralOn.mono`, `NoLiteralOn.add`, `LiesOn.mono`, `LiesOn.noLiteralOn`,
 `execute_add_of_noLiteralOn` (from `Execution.lean`); `linkSeries`, `linkSeries_union`,
-`linkSeries_singleton`, `liesOn_linkSeries` (from `Formulas.lean`); `distinctLeaves_singleton`
-(from `Soundness.lean`); `SlackInterpretation`, `SlackInterpretation.leafPoints`,
+`linkSeries_singleton`, `liesOn_linkSeries` (from `Formulas.lean`); `distinctLeaves_singleton` (from
+`Soundness.lean`); `SlackInterpretation`, `SlackInterpretation.leafPoints`,
 `SlackInterpretation.leafTests`, `SlackInterpretation.liesOn_leafPoints` (from `Slack.lean`);
 `SlackInterpretation.Snake`, `SlackInterpretation.leaves_pair` (from `SlackSoundness.lean`);
 `liesOn_of_mem_finsetSum`, `union_sdiff_union_of_disjoint`, `union_sdiff_of_subset_left`,
@@ -255,7 +255,6 @@ theorem execute_add_eq_of_exactLeafMeet {σ : Ser} (hmeet : T.ExactLeafMeet σ) 
         ← hbl]
     rw [hbs, show v + u' + x = (u' + x) + v by abel, ← execute_add_execute _ _ _ _ hvl, add_comm]
     exact hmeet l v hv _ (X.subset_leafTests l hy)
-
 
 /-! ### The composite law -/
 
