@@ -243,6 +243,22 @@ theorem disjoint_of_mem_support {G D : Conf} (hd : Disjoint (K.positions D) (K.p
   rw [K.positions_of_mem_support ((K.mem_pairs).1 hP) hD']
   exact disjoint_of_subset_left sdiff_subset hd
 
+/-- When `G` has no position on `B`, the positions of a pair on `B` of `D G`, for `D` on positions
+disjoint from those of `G`, lie in `D`. -/
+theorem mem_positions_left_of_edgeOn {B : Set Sym} {D G : Conf}
+    (hd : Disjoint (K.positions D) (K.positions G)) (hG : K.NoPositionOn B G) {P : Sym2 Pos}
+    (hP : P ∈ K.pairs (K.mul D G)) (hon : K.EdgeOn B (K.edge (K.mul D G) P)) {p : Pos}
+    (hp : p ∈ P) : p ∈ K.positions D := by
+  obtain ⟨f, hfB, hf⟩ := hon
+  have hpM := ((K.mem_pairs).1 hP).2.1 p hp
+  rw [K.positions_mul hd, mem_union] at hpM
+  rcases hpM with hpM | hpM
+  · exact hpM
+  · exfalso
+    apply hG p hpM
+    rw [← K.typ_mul_right hd hpM]
+    exact ⟨f, hfB, K.sym_eq_of_edgeSymbol_eq_some hf ((K.edge_mem_iff).2 ⟨p, hp, rfl⟩)⟩
+
 /-! ## Theorem 5.12(2) -/
 
 /-- **Theorem 5.12(2), first sufficiency** (Paper II at e8453b24, ALG-053): in a linear contraction
@@ -258,15 +274,7 @@ theorem expectation_mulRight_of_noPositionOn (h3 : K.Local) {R : Set Ty} {B : Se
     (S := fun D => Disjoint (K.positions D) (K.positions G)) (fun D hD => ⟨hD, ?_⟩)
     (fun D hD P hP D' hD' => K.disjoint_of_mem_support hD hP hD') hF
   intro P hP hw p hp
-  obtain ⟨f, hfB, hf⟩ := K.edgeSymbol_of_weight_ne_zero hw
-  have hpM := ((K.mem_pairs).1 hP).2.1 p hp
-  rw [K.positions_mul hD, mem_union] at hpM
-  rcases hpM with hpM | hpM
-  · exact hpM
-  · exfalso
-    apply hG p hpM
-    rw [← K.typ_mul_right hD hpM]
-    exact ⟨f, hfB, K.sym_eq_of_edgeSymbol_eq_some hf ((K.edge_mem_iff).2 ⟨p, hp, rfl⟩)⟩
+  exact K.mem_positions_left_of_edgeOn hD hG hP (K.edgeSymbol_of_weight_ne_zero hw) hp
 
 /-- **Theorem 5.12(2), second sufficiency** (Paper II at e8453b24, ALG-053): in a linear contraction
 system that satisfies (C1) and (C3), if `L` is in the full regime for `B` and `R`, then
