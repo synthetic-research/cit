@@ -1638,8 +1638,35 @@ linear logic.
 % lambda^{1 - chi} written (lambda^{-1})^{|pi| - t - 1}, with chi >= 1 by the
 % count of mix rules, as in the inclusion from nets; (vi) the reading of (S1) to
 % (S5): one set of symbols, every atom on one symbol, and sequents with distinct
-% leaves, through the par of the sequent (nonempty, the paper's own scope); by
-% hand only: the converse of (2), and the paper's J_b and its exact formula
+% leaves, through the par of the sequent (nonempty, the paper's own scope); at
+% 977bf1c1, the converse of (2) at two invertible scalars: over every model of
+% the rules, the types of the formulas and the points of a nonempty sequent do
+% not depend on the focus,
+% Contraction.UniformPoints.SlackInterpretation.seqPoints_cons_congr, so a type
+% slack at a focus is slack at every larger one,
+% Contraction.AtOne.CfgSeries.AtomType.mono, and a uniform point of a nonempty
+% sequent at a focus is one at every focus whose outcomes the first accepts,
+% Contraction.AtOne.CfgSeries.slackUniformPoints_mono; at every focus that
+% accepts lambda[ ] and mu[ ], 0 < lambda, mu < infinity, lambda different
+% from mu, a uniform point of a nonempty sequent with distinct leaves is, by
+% the converse of (3) at =lambda[ ] and at =mu[ ], (lambda^{-1})^{|pi| - t - 1}
+% e^pi and (mu^{-1})^{|pi'| - t - 1} e^{pi'} for mix nets pi and pi' of the par
+% of the sequent; |pi| = |pi'|, one pair per positive leaf, and the weights at
+% [ ], Contraction.AtOne.CfgMixNets.smul_prod_wire_apply_one, give
+% |pi| = t + 1, chi = 1, so pi is a proof net,
+% TranscendentalSyntax.ProofNets.IsMixNet.isProofNet_of_card_eq, and the point
+% is e^pi, Contraction.AtOne.CfgMixNets.exists_isProofNet_of_uniform_smul_ne;
+% with the inclusion from nets, (2) at these foci, both inclusions, for these
+% sequents,
+% Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_iff_isProofNet_of_smul_ne;
+% two differences from the paper: (a1) the paper reads pi' = pi off the
+% support, the Lean compares the weights at [ ], with |pi| = |pi'| from one
+% pair per positive leaf; (a2) chi = 1 gives a proof net through the count of
+% the mix rules of a proof of the mix net, by Fleury and Retor\'e's theorem, as
+% in the inclusion from nets; by hand only: the converse of (2) at a focus that
+% accepts lambda[ ] and another scalar but no mu[ ] with 0 < mu < infinity
+% other than lambda, the paper's ladder case, and the paper's J_b and its exact
+% formula
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
