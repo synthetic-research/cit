@@ -570,7 +570,7 @@ flowchart LR
   - the ground rule [a⁻(nil), a⁺(nil)] has width 0, and its cycles have cycle rank 1;
   - IV's scanner gives width 2^D from one class of accepted interactions, a path, of cycle rank 0 (IV Thm 3.3, RES-013; as a composite, IV Prop 3.8, RES-015).
 - **Width at three levels:** the flow, the series (a supremum over flows of nonzero weight), and the closed predicate. The rank at a focus is the width of the normal form (IV Thm 4.53, RES-041) [paper; Lean in part].
-- **Cycle rank 1 and heights:** given (H), uniform height holds exactly when the least heights of the connected matchings of cycle rank 1 are bounded (IV Prop 7.17, RES-120) [paper].
+- **Cycle rank 1 and heights:** given (H), uniform height holds exactly when the least heights of the connected matchings of cycle rank 1 are bounded (IV Prop 7.17(2), RES-120) [Lean: #842 `uniformHeight_iff_cycleRankOne`].
 
 **I12. The covering law and the zeta formula.**
 *Identity with Hall's count, and specialisation · proved · paper, hand (checked), Lean · cite Hall; derive the instances.*
