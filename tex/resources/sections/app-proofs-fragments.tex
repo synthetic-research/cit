@@ -582,7 +582,10 @@ equation $u \eqd u'$ has a unifier. Then no variable occurs in $u$ at an
 address $\pi$ and in $u'$ at an address $\pi\pi'$ with $\pi' \ne
 \frempty$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: the empty address pi, where u is a variable x: then
+% u' is x or x does not occur in u',
+% Contraction.Matchings.eq_var_or_absent_of_closes at main 82595e4f; by
+% hand: the other addresses, proof in the paper
 
 \begin{proof}
 Let $\theta$ be a unifier, and let the variable $x$ occur in $u$ at $\pi$
