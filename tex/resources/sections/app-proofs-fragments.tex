@@ -3566,8 +3566,9 @@ of its checks. When $k_{c_i} \ge 1$, the piece of both at $k$ is $\{c_i,
 e_i\}$, so $a_k(y_i) = a_k(y'_i) = \max(k_{c_i} - 1, k_{e_i})$; when
 $k_{c_i} = 0$, the pair slot $c_i$ is taken out, the piece of $y_i$ is
 $\{e_i\}$ and that of $y'_i$ is empty, so $a_k(y_i) = k_{e_i}$ and
-$a_k(y'_i) = 0$. As $P$ has a flow other than $S$, a check gives its output
-the level $1$ after that flow alone, so $L \ge 1$; and $k_{c_i} \le L$. So
+$a_k(y'_i) = 0$. As $p \ge 1$ and $f_1$ is a check-and-double flow, a
+check of $f_1$ gives its output the level $1$ after $f_1$ alone, so
+$L \ge 1$; and $k_{c_i} \le L$. So
 $a_k(u) = L$ for a variable $u$ of a pair slot of $f$ exactly when
 $k_{e_i} = L$ for a check of $f$, and Theorem~\ref{frag:thm-doubling}(2)
 gives the least $d$ stated. As $L \le 1 + q 2^{n-1}$,
@@ -3793,7 +3794,8 @@ E-links, gives it a way to accept.
 So whether $P$ violates $\Hd{r + c}$, that is, whether some level of at
 least $c + 1$ is reached, or one of at least $c$ at a checked slot, is
 decided in nondeterministic logarithmic space; for $c = 0$ the second
-always holds, as $P$ has a flow other than $S$ and that flow has a check.
+always holds, as $p \ge 1$ and the check-and-double flow $f_1$ has a
+check.
 By the theorem of Immerman and
 Szelepcs\'enyi \cite{AroraBarak2009}, nondeterministic logarithmic space is
 closed under complement, which gives (2).
