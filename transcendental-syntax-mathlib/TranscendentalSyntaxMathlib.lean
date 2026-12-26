@@ -141,7 +141,10 @@ import TranscendentalSyntaxMathlib.UniformPoints.Execution
 import TranscendentalSyntaxMathlib.UniformPoints.Formulas
 import TranscendentalSyntaxMathlib.UniformPoints.Polars
 import TranscendentalSyntaxMathlib.UniformPoints.Readings
+import TranscendentalSyntaxMathlib.UniformPoints.Sequents
 import TranscendentalSyntaxMathlib.UniformPoints.Shifts
+import TranscendentalSyntaxMathlib.UniformPoints.Slack
+import TranscendentalSyntaxMathlib.UniformPoints.SlackSoundness
 import TranscendentalSyntaxMathlib.UniformPoints.Soundness
 import TranscendentalSyntaxMathlib.UniformPoints.Traps
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Algebra
@@ -216,8 +219,10 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Injectivity
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ProductModel
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackInterpretations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.RealElements
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Relabelling
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Suprema
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Wires
