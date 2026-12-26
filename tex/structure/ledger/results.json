@@ -6600,17 +6600,17 @@
     {
      "name": "Contraction.acceptedRelative_iff_of_sameValues",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
-     "line": 314
+     "line": 318
     },
     {
      "name": "Contraction.residual_eq_of_sameValues",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
-     "line": 330
+     "line": 334
     },
     {
      "name": "Contraction.SameValues",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
-     "line": 284
+     "line": 288
     },
     {
      "name": "Contraction.RequiredRelative",
@@ -9159,22 +9159,22 @@
     {
      "name": "Contraction.mergeClass",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 514
+     "line": 516
     },
     {
      "name": "Contraction.tsum_groupoidWeight_mergeClass_preimage",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 546
+     "line": 548
     },
     {
      "name": "Contraction.tsum_groupoidWeight_mergeClass_degree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
-     "line": 568
+     "line": 570
     },
     {
      "name": "Contraction.tsum_groupoidWeight_reindexClass_preimage",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Merging.lean",
-     "line": 318
+     "line": 322
     }
    ],
    "proofs": [
@@ -9251,7 +9251,7 @@
     {
      "name": "Contraction.requireAll",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
-     "line": 368
+     "line": 372
     },
     {
      "name": "Programme.embed",
@@ -9261,17 +9261,17 @@
     {
      "name": "Contraction.accepted_union_embed_values_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
-     "line": 477
+     "line": 481
     },
     {
      "name": "Contraction.residual_union_embed_values",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
-     "line": 485
+     "line": 489
     },
     {
      "name": "Contraction.gradedWeightedExecution_union_embed_values",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
-     "line": 496
+     "line": 500
     }
    ],
    "proofs": [
