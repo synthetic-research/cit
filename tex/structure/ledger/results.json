@@ -1485,8 +1485,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s3-staging.tex",
-   "line": 947,
-   "end_line": 1001,
+   "line": 948,
+   "end_line": 1002,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1514,8 +1514,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s3-staging.tex",
-   "line": 1076,
-   "end_line": 1092,
+   "line": 1077,
+   "end_line": 1093,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1538,8 +1538,8 @@
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s3-staging.tex",
-   "line": 1136,
-   "end_line": 1165,
+   "line": 1137,
+   "end_line": 1166,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -1634,8 +1634,8 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s3-staging.tex",
-   "line": 1215,
-   "end_line": 1256,
+   "line": 1216,
+   "end_line": 1257,
    "section": "3.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
@@ -1760,8 +1760,8 @@
    "proofs": [
     {
      "file": "sections/s3-staging.tex",
-     "line": 1300,
-     "end_line": 1318
+     "line": 1301,
+     "end_line": 1319
     }
    ],
    "cites": [
@@ -6083,8 +6083,8 @@
   },
   {
    "file": "sections/s3-staging.tex",
-   "line": 915,
-   "end_line": 927,
+   "line": 916,
+   "end_line": 928,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
@@ -6107,7 +6107,7 @@
     }
    ],
    "fingerprint": "99a5dde2a6fd9ac4",
-   "statement": "\\emph{Executing part of a plain programme.} Let $P$ and $Q$ be plain\nprogrammes and $A \\subseteq B$ sets of symbols. Under the condition\n\\cond{private}, that no literal of $Q$ has its symbol in $A$, $Q$ is free\nof $A$, and the theorem gives $(P_A + Q)_B \\simeq (P + Q)_B$, with no\nhypothesis on $P$; with the groups of $P_A$ forgotten, it gives\n$\\Res(((P_A)^\\flat + Q)_B) = \\Res((P + Q)_B)$, and\nTheorem~\\ref{thm:forgetting} gives the same counts when\n$\\rigpub{A}{B}$ holds for $P$ (Definition~\\ref{def:rigidity}: every\nautomorphism of a class of $P$ on $A$ fixes the positions of its residual\nwhose labels are literals on $B \\setminus A$). By the separation part, the equivalence\nholds as soon as $Q$ is separated from $P$ on $A$, that is, when no\nliteral of $P$ on $A$ that has a partner in $P$ has one in $Q$: the\ncondition \\cond{separated} of Section~\\ref{sec:plain}."
+   "statement": "\\emph{Executing part of a plain programme.} Let $P$ and $Q$ be plain\nprogrammes and $A \\subseteq B$ sets of symbols. Under the condition\n\\cond{private}, that no literal of $Q$ has its symbol in $A$, $Q$ is free\nof $A$, and the theorem gives $(P_A + Q)_B \\simeq (P + Q)_B$, with no\nhypothesis on $P$; with the groups of $P_A$ forgotten, it gives\n$\\Res(((P_A)^\\flat + Q)_B) = \\Res((P + Q)_B)$, and\nTheorem~\\ref{thm:forgetting} gives the same counts when\n$\\rigpub{A}{B}$ holds for $P$ (Definition~\\ref{def:rigidity}: every\nautomorphism of a class of $P$ on $A$ fixes the positions of its residual\nwhose labels are literals on $B \\setminus A$). By the separation part,\nthe equivalence holds as soon as $Q$ is separated from $P$ on $A$, that\nis, when no literal of $P$ on $A$ that has a partner in $P$ has one in\n$Q$: the condition \\cond{separated} of Section~\\ref{sec:plain}."
   },
   {
    "file": "sections/s6-plain.tex",

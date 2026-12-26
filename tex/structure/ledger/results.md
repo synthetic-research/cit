@@ -50,10 +50,10 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-061](#str-061) | Theorem 3.9 | Two stages are one marked stage | Lean | 37 | [sections/s3-staging.tex:504](../sections/s3-staging.tex#L504) |
 | [STR-063](#str-063) | Definition 3.10 | Modules and contexts |  |  | [sections/s3-staging.tex:662](../sections/s3-staging.tex#L662) |
 | [STR-066](#str-066) | Theorem 3.11 | The staging theorem | partly Lean | 16 | [sections/s3-staging.tex:742](../sections/s3-staging.tex#L742) |
-| [STR-071](#str-071) | Example 3.12 | Executing twice |  |  | [sections/s3-staging.tex:947](../sections/s3-staging.tex#L947) |
-| [STR-073](#str-073) | Definition 3.13 | Contextual equivalence |  |  | [sections/s3-staging.tex:1076](../sections/s3-staging.tex#L1076) |
-| [STR-068](#str-068) | Corollary 3.14 | The laws | partly Lean | 11 | [sections/s3-staging.tex:1136](../sections/s3-staging.tex#L1136) |
-| [STR-076](#str-076) | Theorem 3.15 | Staging adds multiplicities | partly Lean | 23 | [sections/s3-staging.tex:1215](../sections/s3-staging.tex#L1215) |
+| [STR-071](#str-071) | Example 3.12 | Executing twice |  |  | [sections/s3-staging.tex:948](../sections/s3-staging.tex#L948) |
+| [STR-073](#str-073) | Definition 3.13 | Contextual equivalence |  |  | [sections/s3-staging.tex:1077](../sections/s3-staging.tex#L1077) |
+| [STR-068](#str-068) | Corollary 3.14 | The laws | partly Lean | 11 | [sections/s3-staging.tex:1137](../sections/s3-staging.tex#L1137) |
+| [STR-076](#str-076) | Theorem 3.15 | Staging adds multiplicities | partly Lean | 23 | [sections/s3-staging.tex:1216](../sections/s3-staging.tex#L1216) |
 | [STR-086](#str-086) | Definition 4.1 | Groupoids over a groupoid |  |  | [sections/s4-polynomial.tex:61](../sections/s4-polynomial.tex#L61) |
 | [STR-087](#str-087) | Definition 4.2 | Polynomials |  |  | [sections/s4-polynomial.tex:80](../sections/s4-polynomial.tex#L80) |
 | [STR-088](#str-088) | Definition 4.3 | Extension |  |  | [sections/s4-polynomial.tex:111](../sections/s4-polynomial.tex#L111) |
@@ -1250,7 +1250,7 @@ Consider the conditions
 
 <a id="str-071"></a>
 
-- Label `ex:executing-twice`; [sections/s3-staging.tex:947–1001](../sections/s3-staging.tex#L947); Section 3.4 (Programmes).
+- Label `ex:executing-twice`; [sections/s3-staging.tex:948–1002](../sections/s3-staging.tex#L948); Section 3.4 (Programmes).
 - Cites: [Example 1.4](#str-004), [Theorem 3.11](#str-066), [Corollary 3.14](#str-068), [Theorem 5.4](#str-108).
 - Fingerprint `5b45b1cb5857b1cd`.
 
@@ -1314,7 +1314,7 @@ not (Theorem~\ref{thm:forgetting}(3)).
 
 <a id="str-073"></a>
 
-- Label `def:ctx-equiv`; [sections/s3-staging.tex:1076–1092](../sections/s3-staging.tex#L1076); Section 3.4 (Programmes).
+- Label `def:ctx-equiv`; [sections/s3-staging.tex:1077–1093](../sections/s3-staging.tex#L1077); Section 3.4 (Programmes).
 - Fingerprint `bcff3b049ec210a7`.
 
 ```latex
@@ -1339,7 +1339,7 @@ Let $H$ be a set of symbols, and $X$ and $Y$ programmes.
 
 <a id="str-068"></a>
 
-- Label `cor:laws`; [sections/s3-staging.tex:1136–1165](../sections/s3-staging.tex#L1136); Section 3.4 (Programmes).
+- Label `cor:laws`; [sections/s3-staging.tex:1137–1166](../sections/s3-staging.tex#L1137); Section 3.4 (Programmes).
 - Proofs: [sections/app-proofs-staging.tex:1128–1171](../sections/app-proofs-staging.tex#L1128).
 - Status: partly Lean: for programmes whose requirements are presented, with the groups forgotten, on sets, and on counts under rigidity, of (L1), (5), (6) and the laws of sums stated before the corollary, Programme.union_comm, Programme.hide_hide_sameClauses, Programme.hide_or_sameClauses_hide_hide, Programme.hide_hide_sameCounts, Programme.compose_assoc_sameClauses, Programme.compose_assoc_sameCounts, Programme.hide_hide_self; for the contextual equivalences read on plain residuals, which forget the labels and are coarser than those of (6) and (8), Programme.ContextEquivE.union, Programme.ContextEquivE.hide_symbol, Programme.compose_assoc_contextEquivE; (4) for plain modules P and Q with no literal of P on H' and none of Q on H, for the pruned programmes, Programme.ofModule_union; at main 8438f77d; by hand: the equivalences of the corollary, with labels and groups kept, also for requirements that are not presented, proof in the paper
 - Lean: [`Programme.union_comm`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Objects.lean#L219), [`Programme.hide_hide_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L237), [`Programme.hide_or_sameClauses_hide_hide`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L245), [`Programme.hide_hide_sameCounts`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L324), [`Programme.compose_assoc_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L288), [`Programme.compose_assoc_sameCounts`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L333), [`Programme.hide_hide_self`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L486), [`Programme.ContextEquivE.union`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean#L154), [`Programme.ContextEquivE.hide_symbol`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Algebra.lean#L179), [`Programme.compose_assoc_contextEquivE`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L592), [`Programme.ofModule_union`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Union.lean#L632).
@@ -1382,8 +1382,8 @@ No rigidity and no finiteness is assumed.
 
 <a id="str-076"></a>
 
-- Label `thm:multiplicities`; [sections/s3-staging.tex:1215–1256](../sections/s3-staging.tex#L1215); Section 3.5 (Multiplicities).
-- Proofs: [sections/s3-staging.tex:1300–1318](../sections/s3-staging.tex#L1300).
+- Label `thm:multiplicities`; [sections/s3-staging.tex:1216–1257](../sections/s3-staging.tex#L1216); Section 3.5 (Multiplicities).
+- Proofs: [sections/s3-staging.tex:1301–1319](../sections/s3-staging.tex#L1301).
 - Status: partly Lean: (1) Contraction.ContractionSystem.expandMult, with Contraction.ContractionSystem.expandMult_obj and Contraction.ContractionSystem.expandMult_c_map_val_of_isFree; Contraction.ContractionSystem.expandMult_isEquivalence, Contraction.ContractionSystem.expandMult_keeps, Contraction.ContractionSystem.expandMult_naturality, Contraction.ContractionSystem.collapseMult, Contraction.ContractionSystem.collapseMult_comp_expandMult and Contraction.ContractionSystem.expandMult_comp_collapseMult; (2) Contraction.ContractionSystem.loneMult, with Contraction.ContractionSystem.loneMult_isEquivalence, Contraction.ContractionSystem.loneMult_naturality and Contraction.ContractionSystem.loneMult_keeps; the first part of (4), Contraction.ContractionSystem.symbolSelection_int_comm, Contraction.ContractionSystem.intIter_symbolSelection and Contraction.ContractionSystem.symbolSelection_no_execution; and R_k over itself, Contraction.ContractionSystem.configurationsOver, at main 0cf01c7e; (3), that the composites of the equivalences of (1) and (2) are isomorphic over R_k, Contraction.ContractionSystem.expandMult_assoc, Contraction.ContractionSystem.expandMult_unitLeft and Contraction.ContractionSystem.expandMult_unitRight, the three together Contraction.ContractionSystem.expandMult_coherence, at main 9da3e6ba; by hand: in (3), that these isomorphisms are the renamings of instances of Proposition prop:coherence and that with them the executions Int_{(m, R)}, the expansions and ι form a pseudo-action; the last part of (4), the equivalence with T(X); and the stellar form, proof in the paper. There (m, R) and (A, R) give no marks to the pairs of types that are not complementary; Expand and Collapse are those of Theorem thm:marked-stage, restricted to the executions, for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for (0, ∅), read through the equations of Lemma lem:selection-monoid(3) by the identity on families, matchings, marks, residuals and morphisms, Contraction.ContractionSystem.intRelabel, so Expand has the objects and morphisms of the expansion of Definition def:expand; in (3) the composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X) through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the same way; ≃ in (4) is an equivalence over R_k that keeps weights and degrees, each from a two-stage execution to Int_{(1_A + 1_B, R)}(X); n executions on A, for n ≥ 1, are Int_{(A, R)} applied n times, Contraction.ContractionSystem.intIter; and the readings of Theorem thm:marked-stage, Lemma staging:lem:lone and Proposition prop:coherence hold
 - Lean: [`Contraction.ContractionSystem.expandMult`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L584), [`Contraction.ContractionSystem.expandMult_obj`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L598), [`Contraction.ContractionSystem.expandMult_c_map_val_of_isFree`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L635), [`Contraction.ContractionSystem.expandMult_isEquivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L605), [`Contraction.ContractionSystem.expandMult_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L610), [`Contraction.ContractionSystem.expandMult_naturality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L627), [`Contraction.ContractionSystem.collapseMult`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L591), [`Contraction.ContractionSystem.collapseMult_comp_expandMult`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L614), [`Contraction.ContractionSystem.expandMult_comp_collapseMult`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L620), [`Contraction.ContractionSystem.loneMult`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L651), [`Contraction.ContractionSystem.loneMult_isEquivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L655), [`Contraction.ContractionSystem.loneMult_naturality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L666), [`Contraction.ContractionSystem.loneMult_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L661), [`Contraction.ContractionSystem.symbolSelection_int_comm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L677), [`Contraction.ContractionSystem.intIter_symbolSelection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L699), [`Contraction.ContractionSystem.symbolSelection_no_execution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L724), [`Contraction.ContractionSystem.configurationsOver`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L562), [`Contraction.ContractionSystem.expandMult_assoc`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean#L742), [`Contraction.ContractionSystem.expandMult_unitLeft`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean#L754), [`Contraction.ContractionSystem.expandMult_unitRight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean#L765), [`Contraction.ContractionSystem.expandMult_coherence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean#L775), [`Contraction.ContractionSystem.intRelabel`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L267), [`Contraction.ContractionSystem.intIter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L691).
 - Cites: [Proposition A.23](#str-069), [Lemma A.13](#str-052), [Theorem 3.9](#str-061), [Lemma A.16](#str-062), [Lemma A.14](#str-055).
@@ -3970,9 +3970,9 @@ is an equivalence, count the classes in each fibre; its rigidity criterion
 $A \cap B$ can be linked to $W$ (Example~\ref{ex:symmetry}).
 ```
 
-### sections/s3-staging.tex:915
+### sections/s3-staging.tex:916
 
-- [sections/s3-staging.tex:915–927](../sections/s3-staging.tex#L915); Section A (Proofs).
+- [sections/s3-staging.tex:916–928](../sections/s3-staging.tex#L916); Section A (Proofs).
 - Status: partly Lean: with the groups forgotten, under the condition private, Programme.hide_embed_sameClauses, Programme.hide_embed_sameCounts_of_rigidPub, Programme.hide_embed_bijective_withResolvent, at main 8438f77d; by hand: the equivalence with the groups kept, and the condition separated, proof in the paper
 - Lean: [`Programme.hide_embed_sameClauses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/PreExecution.lean#L66), [`Programme.hide_embed_sameCounts_of_rigidPub`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean#L425), [`Programme.hide_embed_bijective_withResolvent`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Fibres.lean#L437).
 - Fingerprint `99a5dde2a6fd9ac4`.
@@ -3987,10 +3987,10 @@ $\Res(((P_A)^\flat + Q)_B) = \Res((P + Q)_B)$, and
 Theorem~\ref{thm:forgetting} gives the same counts when
 $\rigpub{A}{B}$ holds for $P$ (Definition~\ref{def:rigidity}: every
 automorphism of a class of $P$ on $A$ fixes the positions of its residual
-whose labels are literals on $B \setminus A$). By the separation part, the equivalence
-holds as soon as $Q$ is separated from $P$ on $A$, that is, when no
-literal of $P$ on $A$ that has a partner in $P$ has one in $Q$: the
-condition \cond{separated} of Section~\ref{sec:plain}.
+whose labels are literals on $B \setminus A$). By the separation part,
+the equivalence holds as soon as $Q$ is separated from $P$ on $A$, that
+is, when no literal of $P$ on $A$ that has a partner in $P$ has one in
+$Q$: the condition \cond{separated} of Section~\ref{sec:plain}.
 ```
 
 ### sections/s6-plain.tex:356

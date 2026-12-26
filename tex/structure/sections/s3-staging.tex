@@ -847,8 +847,8 @@ tags each position with the programme it comes from, so that the first
 stage sees $X$ alone and leaves $W$ aside (Corollary~\ref{cor:sums});
 (P1) on $A \setminus B$ keeps $W$ from offering the direct execution a
 link or a required type on $A \setminus B$, and (P2) makes the
-requirements agree there. A link on $A \cap B$ between $W$ and an occurrence that
-$X$ requires gets no mark from the composite selection, since the first
+requirements agree there. A link on $A \cap B$ between $W$ and an occurrence
+that $X$ requires gets no mark from the composite selection, since the first
 stage had to form it and could not; such links are the ones of the
 separation part, and (S) excludes them. The proof is in
 Appendix~\ref{staging:app:programmes}.
@@ -895,7 +895,8 @@ and Theorem~\ref{thm:forgetting}(1) and~(2), which use only that expansion
 is an equivalence, count the classes in each fibre; its rigidity criterion
 (3) needs $W$ free of $A$, as beside a separated context a survivor on
 $A \cap B$ can be linked to $W$ (Example~\ref{ex:symmetry}).
-% status: partly Lean: for W free of A, Contraction.SymmetricClass.expansionEquiv,
+% status: partly Lean: for W free of A,
+% Contraction.SymmetricClass.expansionEquiv,
 % Contraction.SymmetricClass.expansionEquivOr,
 % Contraction.SymmetricClass.residual_expansionClass,
 % Contraction.SymmetricClass.residual_expansionEquivOr,
@@ -921,10 +922,10 @@ $\Res(((P_A)^\flat + Q)_B) = \Res((P + Q)_B)$, and
 Theorem~\ref{thm:forgetting} gives the same counts when
 $\rigpub{A}{B}$ holds for $P$ (Definition~\ref{def:rigidity}: every
 automorphism of a class of $P$ on $A$ fixes the positions of its residual
-whose labels are literals on $B \setminus A$). By the separation part, the equivalence
-holds as soon as $Q$ is separated from $P$ on $A$, that is, when no
-literal of $P$ on $A$ that has a partner in $P$ has one in $Q$: the
-condition \cond{separated} of Section~\ref{sec:plain}.
+whose labels are literals on $B \setminus A$). By the separation part,
+the equivalence holds as soon as $Q$ is separated from $P$ on $A$, that
+is, when no literal of $P$ on $A$ that has a partner in $P$ has one in
+$Q$: the condition \cond{separated} of Section~\ref{sec:plain}.
 % status: partly Lean: with the groups forgotten, under the condition
 % private, Programme.hide_embed_sameClauses,
 % Programme.hide_embed_sameCounts_of_rigidPub,
