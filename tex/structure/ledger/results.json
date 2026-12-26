@@ -1889,22 +1889,22 @@
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection_add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 150
+     "line": 152
     },
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 194
+     "line": 196
     },
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 209
+     "line": 211
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection_mul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 229
+     "line": 231
     }
    ],
    "proofs": [
@@ -2735,47 +2735,47 @@
     {
      "name": "Contraction.ContractionSystem.lone",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 455
+     "line": 457
     },
     {
      "name": "Contraction.ContractionSystem.Inert",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 385
+     "line": 387
     },
     {
      "name": "Contraction.ContractionSystem.loneExecution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 411
+     "line": 413
     },
     {
      "name": "Contraction.ContractionSystem.loneHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 427
+     "line": 429
     },
     {
      "name": "Contraction.ContractionSystem.lone_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 532
+     "line": 534
     },
     {
      "name": "Contraction.ContractionSystem.lone_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 461
+     "line": 463
     },
     {
      "name": "Contraction.ContractionSystem.lone_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 544
+     "line": 546
     },
     {
      "name": "Contraction.ContractionSystem.lone_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 466
+     "line": 468
     },
     {
      "name": "Contraction.ContractionSystem.inert_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 392
+     "line": 394
     }
    ],
    "proofs": [
@@ -3408,17 +3408,17 @@
     {
      "name": "Contraction.ContractionSystem.lone_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 532
+     "line": 534
     },
     {
      "name": "Contraction.ContractionSystem.lone_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 544
+     "line": 546
     },
     {
      "name": "Contraction.ContractionSystem.expandTo_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 365
+     "line": 367
     },
     {
      "name": "Contraction.ContractionSystem.loneTo_naturality",
@@ -3428,7 +3428,7 @@
     {
      "name": "Contraction.ContractionSystem.intRelabel",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 267
+     "line": 269
     }
    ],
    "proofs": [
@@ -3792,87 +3792,87 @@
     {
      "name": "Contraction.ContractionSystem.expandMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 584
+     "line": 586
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_obj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 598
+     "line": 600
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_c_map_val_of_isFree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 635
+     "line": 637
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 605
+     "line": 607
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 610
+     "line": 612
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 627
+     "line": 629
     },
     {
      "name": "Contraction.ContractionSystem.collapseMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 591
+     "line": 593
     },
     {
      "name": "Contraction.ContractionSystem.collapseMult_comp_expandMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 614
+     "line": 616
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_comp_collapseMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 620
+     "line": 622
     },
     {
      "name": "Contraction.ContractionSystem.loneMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 651
+     "line": 653
     },
     {
      "name": "Contraction.ContractionSystem.loneMult_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 655
+     "line": 657
     },
     {
      "name": "Contraction.ContractionSystem.loneMult_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 666
+     "line": 668
     },
     {
      "name": "Contraction.ContractionSystem.loneMult_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 661
+     "line": 663
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection_int_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 677
+     "line": 679
     },
     {
      "name": "Contraction.ContractionSystem.intIter_symbolSelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 699
+     "line": 701
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection_no_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 724
+     "line": 726
     },
     {
      "name": "Contraction.ContractionSystem.configurationsOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 562
+     "line": 564
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_assoc",
@@ -3982,7 +3982,7 @@
     {
      "name": "Contraction.ContractionSystem.intRelabel",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 267
+     "line": 269
     },
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection_mul_eq",
@@ -3992,7 +3992,7 @@
     {
      "name": "Contraction.ContractionSystem.intIter",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 691
+     "line": 693
     }
    ],
    "proofs": [
