@@ -467,10 +467,12 @@ partner $f^{\bar s}(x)$.
 % Contraction.isCompl_free_ideal, at main 5614c167; (3) on a labelled
 % configuration K in which every label that is a literal on B lies in R, that
 % is K kept by cp_{B,R^c}, Contraction.LabelledConfiguration.kept_compl_mk_iff,
+% Forget(cp_{B,R} K) = cp_B Forget(K),
 % Contraction.forgetLabelsAlg_labelledProjection_single, with cp_{B,R} the
-% projection of Lambda as in (1), and on Lambda when R contains every literal
-% on B, as completeness does, Contraction.forgetLabelsAlg_labelledProjection,
-% at main 2f22144c
+% projection of Lambda as in (1); in particular Forget o cp_B = cp_B o Forget
+% on Lambda, as Forget o cp_{B,R} = cp_B o Forget on Lambda for every R that
+% contains every literal on B, as completeness does,
+% Contraction.forgetLabelsAlg_labelledProjection, at main 2f22144c
 
 The occurrences of a product are those of its factors, with their labels,
 and an occurrence is required on $B \cup B'$ exactly when it is required

@@ -24,8 +24,10 @@ Paper II (Algebra) at main 67ceca11, Proposition 2.11(3) (ALG-012) and Corollary
   `forgetLabelsAlg_labelledProjection`: in particular `Forget ∘ cp_{B,R} = cp_B ∘ Forget` on `Λ`
   when `R` contains every literal on `B`, as completeness does.
 * `forgetLabelsAlg_labelledAlgEquiv_classProject`: the same on `Λ_L` when every literal on `B` in
-  `L` lies in `R`; and `forgetLabelsAlg_labelledAlgEquiv_locExp`: `Forget` intertwines the two
-  operators `e^{D_B}` (Proposition 3.18, ALG-024).
+  `L` lies in `R`, since the configurations with their labels in `L` are then kept by `cp_{B,Rᶜ}`
+  (`kept_compl_forget_of_typesIn`); `forgetLabelsAlg_labelledAlgEquiv_locExp`: `Forget`
+  intertwines the two operators `e^{D_B}` (Proposition 3.18, ALG-024); and
+  `locExp_classContraction_mem_typedAlgebra`: `e^{D_B}` keeps `Λ_L`.
 * **Corollary 4.3**, for `L` in which every literal on `B` lies in `R`:
   `forgetLabelsAlg_labelledAlgEquiv_algebraExpectation`, `Forget(E_{B,R}[x]) = E_B[Forget x]` on
   `Λ_L`, and `map_forgetLabelsAlg_coefficientwise_algebraExpectation`, the same for
@@ -46,7 +48,7 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 (`Algebra.lean`); `isLiteralOn_iff_head` (`Matching.lean`); `contraction`, `closureMap` and
 `locallyNilpotent_contraction` (`Operator.lean`); `expectationMap`, `expectation` and `hide`
 (`Expectation.lean`); `coeff_coeffwise` (`Series.lean`); `locExp_intertwine`
-(`ForgetPositions.lean`); `Label`, `Label.sym`, `Label.IsInstance.head_eq` and
+(`ForgetPositions.lean`); `Label`, `Label.sym`, `Label.head`, `Label.IsInstance.head_eq` and
 `PlacedLabelledConfiguration` (`PlacedLabelledConfiguration.lean`); `labelledSystem`,
 `labelledSystem_typesKept` and `labelledSystem_natural` (`LabelledContractionSystem.lean`);
 `LabelledExpression` with `RequiredOn`, `valueList`, `LabelledConfiguration` with `mk`, `ind`,
