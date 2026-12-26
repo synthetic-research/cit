@@ -62,7 +62,7 @@ values (`eq_valueRenaming_of_forall`), which are all that `Gr(s)(ν) := ρ_s⁻�
   substitution that fixes every other variable.
 * `PlacedLabelledList.valueVars`, `substOf` and `groundInstance`: the ground substitutions
   `ν ∈ Gr_U(L)`, read as substitutions through `substOn`, and the ground instances `L[ν]`
-  (Definition 6.6).
+  (Definition 6.6); `vars_groundInstance_item`: when `U ⊆ Herb`, the values of `L[ν]` are ground.
 * `PlacedLabelledList.Hom.valueRenaming`, `groundMap`, `item_groundInstance_toEquiv`, `groundHom`
   and `LabelledLists.groundSubsts`: the functor `Gr_U : Rcat → Set`, `Gr(s)(ν) := ρ_s⁻¹ ν`, and
   `s` as a morphism `L[ν] → L'[Gr(s)(ν)]`, since `e_r[ρ_s][ρ_s⁻¹ ν] = e_r[ν]`.
@@ -228,6 +228,20 @@ noncomputable def groundInstance (L : PlacedLabelledList Symbol Pos) (ν : L.val
   values := L.values.subst (L.substOf U ν)
   label := L.label
   isInstance p hp := (Item.isInstance_subst _ _).trans (L.isInstance p hp)
+
+variable {U} in
+/-- **The values of a ground instance are ground**: when `U ⊆ Herb`, the value of `L[ν]` at each
+position of `L` has no variable. -/
+theorem vars_groundInstance_item (hU : U ⊆ groundTerms Symbol) (L : PlacedLabelledList Symbol Pos)
+    (ν : L.valueVars → U) {q : Pos} (hq : q ∈ L.values.positions) :
+    ((L.groundInstance U ν).values.item q).vars = [] := by
+  refine List.eq_nil_iff_forall_not_mem.2 fun y hy => ?_
+  have hy' : y ∈ ((L.values.item q).subst (L.substOf U ν)).vars := hy
+  obtain ⟨z, hz, hyz⟩ := Item.mem_vars_subst.1 hy'
+  have hz' : z ∈ L.valueVars := mem_valueVars_of_mem hq hz
+  have hg : ((ν ⟨z, hz'⟩ : U) : Term Symbol).vars = [] := hU (ν ⟨z, hz'⟩).2
+  rw [L.substOf_of_mem U ν hz', hg] at hyz
+  exact List.not_mem_nil hyz
 
 variable {K K' K'' : PlacedLabelledList Symbol Pos}
 
@@ -514,18 +528,8 @@ theorem IsGroundSolution.image (f : F ⟶ F')
 /-- Under ground substitutions with values in ground terms, the ground values are ground. -/
 theorem groundValue_vars (hU : U ⊆ groundTerms Symbol) (F : IndexedFamily.{u', 0} I)
     (s : ∀ v, (X.groundSubsts U).obj (F.member v)) (o : X.toProgramme.toGroupoidOver.FamPos F) :
-    (X.groundValue U F s o).vars = [] := by
-  refine List.eq_nil_iff_forall_not_mem.2 fun y hy => ?_
-  have hy' : y ∈ (((X.list (F.member o.1)).values.item o.2).subst
-      (PlacedLabelledList.substOf U (X.list (F.member o.1)) (s o.1))).vars := hy
-  obtain ⟨z, hz, hyz⟩ := Item.mem_vars_subst.1 hy'
-  have hz' : z ∈ PlacedLabelledList.valueVars (X.list (F.member o.1)) :=
-    PlacedLabelledList.mem_valueVars_of_mem o.2.2 hz
-  have hg : ((s o.1 ⟨z, hz'⟩ : U) : Term Symbol).vars = [] := hU (s o.1 ⟨z, hz'⟩).2
-  have hθ : PlacedLabelledList.substOf U (X.list (F.member o.1)) (s o.1) z = s o.1 ⟨z, hz'⟩ :=
-    PlacedLabelledList.substOf_of_mem U _ _ hz'
-  rw [hθ, hg] at hyz
-  exact List.not_mem_nil hyz
+    (X.groundValue U F s o).vars = [] :=
+  PlacedLabelledList.vars_groundInstance_item hU _ (s o.1) o.2.2
 
 end Solutions
 

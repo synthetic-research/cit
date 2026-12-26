@@ -1,5 +1,4 @@
 import TranscendentalSyntaxMathlib.Algebra.FibredSeries
-import TranscendentalSyntaxMathlib.Algebra.GroupoidSums
 
 /-!
 # Full subgroupoids and their series
@@ -27,11 +26,10 @@ with no contraction system.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `ValuedGroupoid` with `FiniteInEachDegree`, `term`, `series`, `coeff_series`, `Keeps`,
-`classMap`, `classMap_isoClass`, `degree_classMap` and `natCard_hom_self_map`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`),
+`classMap`, `classMap_isoClass`, `classMap_injective`, `degree_classMap` and
+`natCard_hom_self_map` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and
 `ValuedGroupoid.algebraTerm`, `algebraTerm_out`, `algebraSeries` and `coeff_algebraSeries`
-(`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`), and `ValuedGroupoid.classMap_injective`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`). No core declaration is used.
+(`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`). No core declaration is used.
 -/
 
 namespace Contraction
@@ -64,11 +62,12 @@ theorem keeps_comap (X' : ValuedGroupoid k M Y') (G : Y ⥤ Y') : Keeps (X'.coma
 on the classes of each degree. -/
 theorem FiniteInEachDegree.of_fullyFaithful {X : ValuedGroupoid k M Y}
     {X' : ValuedGroupoid k M Y'} {G : Y ⥤ Y'} (hn : ∀ y, X'.degree (G.obj y) = X.degree y)
-    (hG : G.FullyFaithful) (hX' : X'.FiniteInEachDegree) : X.FiniteInEachDegree := fun d =>
-  Set.Finite.of_finite_image ((hX' d).subset (by
+    (hG : G.FullyFaithful) (hX' : X'.FiniteInEachDegree) : X.FiniteInEachDegree :=
+  haveI := hG.full
+  fun d => Set.Finite.of_finite_image ((hX' d).subset (by
     rintro _ ⟨κ, hκ, rfl⟩
     rw [Set.mem_ofPred_eq, degree_classMap hn]
-    exact hκ)) (classMap_injective hG).injOn
+    exact hκ)) (classMap_injective (G := G)).injOn
 
 section AlgebraSeries
 
@@ -94,7 +93,8 @@ theorem algebraSeries_eq_of_fullyFaithful_of_term {X : ValuedGroupoid k A Y}
   have hdeg := degree_classMap (X := X) (X' := X') (G := G) h.degree
   have hterm : ∀ κ : IsoClasses Y, X'.algebraTerm (classMap G κ).out = X.algebraTerm κ.out :=
     fun κ => by rw [classMap, X'.algebraTerm_out, algebraTerm_map h hG]
-  refine (finsum_mem_eq_of_bijOn (classMap G) ⟨?_, (classMap_injective hG).injOn, ?_⟩
+  have := hG.full
+  refine (finsum_mem_eq_of_bijOn (classMap G) ⟨?_, (classMap_injective (G := G)).injOn, ?_⟩
     fun κ _ => (hterm κ).symm).symm
   · rintro κ ⟨hκ, hκ0⟩
     refine ⟨?_, ?_⟩
