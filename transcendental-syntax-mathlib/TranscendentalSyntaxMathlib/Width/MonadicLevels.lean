@@ -1,3 +1,4 @@
+import TranscendentalSyntax.Interactions.Renaming
 import TranscendentalSyntaxMathlib.Width.OneVariableTerms
 
 /-!
@@ -14,9 +15,13 @@ of Theorem 7.12, part *Levels of ground terms*, for a list `L` of letters given 
   of `g`: two letters with a value in common are equal, and a one-variable term is injective.
 * **Levels add** (`wordOf_subst_prod`, `baseOf_subst_prod`, `levelOf_subst_prod`): the word of
   `w[g/y]`, for a word `w` of letters, is `w` followed by the word of `g`, with the base of `g`.
-* **Heights** (`height_le_levelOf`, `levelOf_le_height`): a term of level `n` and base `g₀` has
-  height at most `n h_Φ + hgt(g₀)`, for `h_Φ` a bound on the heights of the letters; and a term
-  of height `h'` has level at most `h'`.
+* **Heights** (`height_le_levelOf`, `levelOf_le_height`, `levelOf_add_height_baseOf_le`): a term
+  of level `n` and base `g₀` has height at most `n h_Φ + hgt(g₀)`, for `h_Φ` a bound on the
+  heights of the letters; and the level of a term and the height of its base add up to at most
+  its height.
+* **Letters on ground terms** (`LettersGround`, `letters_iff_ground`): the paper asks
+  `φ[g/y] ≠ φ'[g'/y]` for ground terms `g` and `g'` only; with a symbol at hand (the paper's
+  `nil`), this is the same as asking it for all terms.
 * **Factorisation over the letters** (`atVar`, `divLeft`, `wordIn`, `levelIn`): `wordIn` finds
   the word of letters whose product is a one-variable term, when there is one, by dividing on the
   left (`wordIn_eq_some`, `wordIn_prod`); the word is unique (`prod_injective`), and `levelIn` is
@@ -212,6 +217,24 @@ theorem levelOf_le_height (hL : Letters L) (g : Term Symbol) :
   have := key (wordOf L g) (baseOf L g) fun φ hφ => mem_wordOf hL hφ
   rwa [subst_wordOf hL] at this
 
+/-- **The level and the height of the base add up to at most the height**: each letter raises the
+height. -/
+theorem levelOf_add_height_baseOf_le (hL : Letters L) (g : Term Symbol) :
+    levelOf L g + ProtectedFork.height (baseOf L g) ≤ ProtectedFork.height g := by
+  have key : ∀ (w : List (OneVarTerm Symbol)) (g₀ : Term Symbol), (∀ φ ∈ w, φ ∈ L) →
+      w.length + ProtectedFork.height g₀ ≤ ProtectedFork.height ((prod w).subst g₀) := by
+    intro w g₀ hw
+    induction w with
+    | nil => simp
+    | cons φ w ih =>
+      have hφ := hw φ List.mem_cons_self
+      have h₁ := ih fun ψ hψ => hw ψ (List.mem_cons_of_mem φ hψ)
+      have h₂ := lt_height_subst ((prod w).subst g₀) (hL.hasVar φ hφ) (hL.ne_var φ hφ)
+      rw [List.length_cons, prod_cons, subst_mul]
+      omega
+  have := key (wordOf L g) (baseOf L g) fun φ hφ => mem_wordOf hL hφ
+  rwa [subst_wordOf hL] at this
+
 /-- **A word of letters is determined by its product.** -/
 theorem prod_injective (hL : Letters L) {w w' : List (OneVarTerm Symbol)}
     (hw : ∀ φ ∈ w, φ ∈ L) (hw' : ∀ φ ∈ w', φ ∈ L) (h : prod w = prod w') : w = w' := by
@@ -219,6 +242,51 @@ theorem prod_injective (hL : Letters L) {w w' : List (OneVarTerm Symbol)}
   have e' := wordOf_subst_prod hL hw' (.var 0)
   rw [h, e'] at e
   exact (List.append_cancel_right e).symm
+
+/-! ## Letters on ground terms -/
+
+/-- **Substituting into `t[g/y]` substitutes into `g`**: `t[g/y]σ = t[gσ/y]`, as `y` is the only
+variable of `t`. -/
+theorem subst_termSubst (σ : Nat → Term Symbol) (g : Term Symbol) :
+    ∀ φ : OneVarTerm Symbol, (φ.subst g).subst σ = φ.subst (g.subst σ)
+  | .var => rfl
+  | .symbol _ => rfl
+  | .pair a b => by
+    rw [subst_pair, subst_pair, Term.subst_pair, subst_termSubst σ g a, subst_termSubst σ g b]
+
+/-- **Letters, as printed** (Paper IV, Section 7, row 7 of Theorem 7.12): one-variable terms other
+than `y`, with `φ[g/y] ≠ φ'[g'/y]` for all letters `φ ≠ φ'` and ground terms `g` and `g'`. -/
+structure LettersGround (L : List (OneVarTerm Symbol)) : Prop where
+  /-- `y` occurs in each letter. -/
+  hasVar : ∀ φ ∈ L, φ.HasVar
+  /-- No letter is `y`. -/
+  ne_var : ∀ φ ∈ L, φ ≠ .var
+  /-- Two different letters have no common value on ground terms. -/
+  apart : ∀ φ ∈ L, ∀ φ' ∈ L, φ ≠ φ' → ∀ g g' : Term Symbol, g.vars = [] → g'.vars = [] →
+    φ.subst g ≠ φ'.subst g'
+
+/-- A term with a symbol at each place of a variable is ground. -/
+theorem vars_subst_symbol (z : Symbol) :
+    ∀ g : Term Symbol, (g.subst fun _ => .symbol z).vars = []
+  | .var _ => rfl
+  | .symbol _ => rfl
+  | .pair a b => by
+    simp only [Term.subst_pair, Term.vars, vars_subst_symbol z a, vars_subst_symbol z b,
+      List.append_nil]
+
+/-- **The condition on the letters may be read on all terms**: letters as printed, with ground
+terms `g` and `g'`, have no common value on any terms either. This needs a symbol `z`: the paper's
+`nil`, a symbol of `Sym` (Paper IV, Section 7, opening), is used exactly here. Putting `z` at every
+variable of two terms with a common value keeps the two values equal and makes the terms ground. -/
+theorem letters_iff_ground (z : Symbol) : Letters L ↔ LettersGround L := by
+  constructor
+  · intro h
+    exact ⟨h.hasVar, h.ne_var, fun φ hφ φ' hφ' hne g g' _ _ => h.apart φ hφ φ' hφ' hne g g'⟩
+  · intro h
+    refine ⟨h.hasVar, h.ne_var, fun φ hφ φ' hφ' hne g g' e => ?_⟩
+    have e' := congrArg (Term.subst fun _ => (.symbol z : Term Symbol)) e
+    rw [subst_termSubst, subst_termSubst] at e'
+    exact h.apart φ hφ φ' hφ' hne _ _ (vars_subst_symbol z g) (vars_subst_symbol z g') e'
 
 /-! ## Factorisation over the letters -/
 
