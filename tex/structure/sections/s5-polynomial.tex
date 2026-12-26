@@ -346,7 +346,7 @@ isomorphism. It commutes with the extensions of every map over $I$.
 % Contraction.GroupoidPolynomial.mapFunctor_comp_substExt; with weights
 % Contraction.GroupoidPolynomial.substMapOver,
 % Contraction.GroupoidPolynomial.substMapOver_keeps and
-% Contraction.GroupoidPolynomial.map_comp_substMapOver, at main 3d7ade71.
+% Contraction.GroupoidPolynomial.map_comp_substMapOver, at main 39a413b2.
 % There polynomials and maps over I are read as in Lemma 5.5; the shapes
 % (b', b, ψ) of F' ∘ F are the objects of Ext_{F'}(Sh), with Sh over J by
 % polout; the isomorphism of groupoids is a functor whose composites with
@@ -406,6 +406,19 @@ induce
 polynomial functors in one variable, without proof, that cartesian
 transformations correspond to such diagrams \cite[\S2.6]{Kock2012}. We
 need only that the induced maps are maps, natural in $X$.
+% status: partly Lean: the middle square is a pullback,
+% Contraction.GroupoidPolynomial.Pullback,
+% Contraction.GroupoidPolynomial.toPullback,
+% Contraction.GroupoidPolynomial.CartesianMorphism.bijective_toPullback_obj
+% and Contraction.GroupoidPolynomial.CartesianMorphism.fullyFaithfulToPullback,
+% at main 39a413b2; cited: that these are the cartesian morphisms of Gambino
+% and Kock, with the strong natural transformations they induce, and the
+% statement of Kock. There the pullback of α and polsh is the category of
+% the pairs (b', u) with α b' = polsh(u) and the pairs (β', μ) with
+% αβ' = polsh(μ), an equality of morphisms between equal objects; and that
+% the square is a pullback is read as: the functor u' ↦ (polsh'(u'), α̂(u'))
+% to it is bijective on objects and fully faithful, an isomorphism of
+% categories
 
 \begin{lemma}\label{lem:cartesian}
 Let $(\alpha, \hat\alpha, a^{\mathrm{out}}) \colon F' \to F$ be a
@@ -422,9 +435,10 @@ as maps over $J$, for every map $(G, a) \colon X \to Y$ over $I$.
 % Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso,
 % Contraction.GroupoidPolynomial.CartesianMorphism.mapFunctor_comp_induced and
 % Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso_app_mapFunctor;
-% with weights Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap
-% and Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap,
-% at main 3d7ade71.
+% with weights Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap,
+% Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap_keeps and
+% Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap,
+% at main 39a413b2.
 % There polynomials and maps over I are read as in Lemma 5.5; α̂ is given by
 % its maps of fibres Lf'_b → Lf_{α b}, natural in b and each a bijection,
 % so that polsh ∘ α̂ = α ∘ polsh' holds by definition, and every functor α̂

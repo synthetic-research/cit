@@ -4168,52 +4168,52 @@
     {
      "name": "Contraction.GroupoidPolynomial.Extension.instGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 204
+     "line": 212
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 258
+     "line": 266
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 290
+     "line": 298
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 302
+     "line": 310
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 352
+     "line": 360
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 365
+     "line": 373
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 344
+     "line": 352
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.eta",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 387
+     "line": 395
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.eta_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 396
+     "line": 404
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_eta",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 400
+     "line": 408
     },
     {
      "name": "Contraction.GroupoidPolynomial.restrict",
@@ -4223,27 +4223,27 @@
     {
      "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 469
+     "line": 477
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 472
+     "line": 480
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.sumInclusion",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 492
+     "line": 500
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.bijective_sumInclusion_obj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 498
+     "line": 506
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.fullyFaithfulSumInclusion",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 517
+     "line": 525
     },
     {
      "name": "Contraction.GroupoidPolynomial.ofCovering",
@@ -4311,57 +4311,57 @@
    "section": "5.1",
    "section_title": "Polynomials over groupoids",
    "status_class": "Lean",
-   "status": "Lean Contraction.GroupoidPolynomial.subst, Contraction.GroupoidPolynomial.substExt, Contraction.GroupoidPolynomial.substExtInv, Contraction.GroupoidPolynomial.substExt_comp_substExtInv, Contraction.GroupoidPolynomial.substExtInv_comp_substExt, Contraction.GroupoidPolynomial.substExt_comp_proj and Contraction.GroupoidPolynomial.mapFunctor_comp_substExt; with weights Contraction.GroupoidPolynomial.substMapOver, Contraction.GroupoidPolynomial.substMapOver_keeps and Contraction.GroupoidPolynomial.map_comp_substMapOver, at main 3d7ade71. There polynomials and maps over I are read as in Lemma 5.5; the shapes (b', b, ψ) of F' ∘ F are the objects of Ext_{F'}(Sh), with Sh over J by polout; the isomorphism of groupoids is a functor whose composites with its inverse are the identity functors; and lying over J' with the identity natural isomorphism, and commuting with the extensions of maps, are equalities of functors, every natural isomorphism over J' involved being the identity, and with weights equalities of maps over J'",
+   "status": "Lean Contraction.GroupoidPolynomial.subst, Contraction.GroupoidPolynomial.substExt, Contraction.GroupoidPolynomial.substExtInv, Contraction.GroupoidPolynomial.substExt_comp_substExtInv, Contraction.GroupoidPolynomial.substExtInv_comp_substExt, Contraction.GroupoidPolynomial.substExt_comp_proj and Contraction.GroupoidPolynomial.mapFunctor_comp_substExt; with weights Contraction.GroupoidPolynomial.substMapOver, Contraction.GroupoidPolynomial.substMapOver_keeps and Contraction.GroupoidPolynomial.map_comp_substMapOver, at main 39a413b2. There polynomials and maps over I are read as in Lemma 5.5; the shapes (b', b, ψ) of F' ∘ F are the objects of Ext_{F'}(Sh), with Sh over J by polout; the isomorphism of groupoids is a functor whose composites with its inverse are the identity functors; and lying over J' with the identity natural isomorphism, and commuting with the extensions of maps, are equalities of functors, every natural isomorphism over J' involved being the identity, and with weights equalities of maps over J'",
    "lean": [
     {
      "name": "Contraction.GroupoidPolynomial.subst",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 137
+     "line": 124
     },
     {
      "name": "Contraction.GroupoidPolynomial.substExt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 151
+     "line": 138
     },
     {
      "name": "Contraction.GroupoidPolynomial.substExtInv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 181
+     "line": 168
     },
     {
      "name": "Contraction.GroupoidPolynomial.substExt_comp_substExtInv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 193
+     "line": 180
     },
     {
      "name": "Contraction.GroupoidPolynomial.substExtInv_comp_substExt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 196
+     "line": 183
     },
     {
      "name": "Contraction.GroupoidPolynomial.substExt_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 199
+     "line": 186
     },
     {
      "name": "Contraction.GroupoidPolynomial.mapFunctor_comp_substExt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 207
+     "line": 194
     },
     {
      "name": "Contraction.GroupoidPolynomial.substMapOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 231
+     "line": 218
     },
     {
      "name": "Contraction.GroupoidPolynomial.substMapOver_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 244
+     "line": 231
     },
     {
      "name": "Contraction.GroupoidPolynomial.map_comp_substMapOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialSubstitution.lean",
-     "line": 275
+     "line": 262
     }
    ],
    "proofs": [
@@ -4416,57 +4416,62 @@
    "title": null,
    "label": "lem:cartesian",
    "file": "sections/s5-polynomial.tex",
-   "line": 410,
-   "end_line": 418,
+   "line": 423,
+   "end_line": 431,
    "section": "5.1",
    "section_title": "Polynomials over groupoids",
    "status_class": "Lean",
-   "status": "Lean Contraction.GroupoidPolynomial.CartesianMorphism, Contraction.GroupoidPolynomial.CartesianMorphism.ofFunctor, Contraction.GroupoidPolynomial.CartesianMorphism.induced, Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso, Contraction.GroupoidPolynomial.CartesianMorphism.mapFunctor_comp_induced and Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso_app_mapFunctor; with weights Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap and Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap, at main 3d7ade71. There polynomials and maps over I are read as in Lemma 5.5; α̂ is given by its maps of fibres Lf'_b → Lf_{α b}, natural in b and each a bijection, so that polsh ∘ α̂ = α ∘ polsh' holds by definition, and every functor α̂ with that equation is the functor of its maps of fibres (Contraction.GroupoidPolynomial.leafMap_fibreMap); polin ∘ α̂ = polin' is an equality of functors, as stated; the frame of α_X(b', x) at u is ω_{α̂⁻¹ u} after the identity polin(u) = polin'(α̂⁻¹ u) that this equality gives; and the equation is an equality of functors whose natural isomorphisms over J are both a^out at each object, and with weights an equality of maps over J",
+   "status": "Lean Contraction.GroupoidPolynomial.CartesianMorphism, Contraction.GroupoidPolynomial.CartesianMorphism.ofFunctor, Contraction.GroupoidPolynomial.CartesianMorphism.induced, Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso, Contraction.GroupoidPolynomial.CartesianMorphism.mapFunctor_comp_induced and Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso_app_mapFunctor; with weights Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap, Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap_keeps and Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap, at main 39a413b2. There polynomials and maps over I are read as in Lemma 5.5; α̂ is given by its maps of fibres Lf'_b → Lf_{α b}, natural in b and each a bijection, so that polsh ∘ α̂ = α ∘ polsh' holds by definition, and every functor α̂ with that equation is the functor of its maps of fibres (Contraction.GroupoidPolynomial.leafMap_fibreMap); polin ∘ α̂ = polin' is an equality of functors, as stated; the frame of α_X(b', x) at u is ω_{α̂⁻¹ u} after the identity polin(u) = polin'(α̂⁻¹ u) that this equality gives; and the equation is an equality of functors whose natural isomorphisms over J are both a^out at each object, and with weights an equality of maps over J",
    "lean": [
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 203
+     "line": 205
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.ofFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 229
+     "line": 231
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.induced",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 343
+     "line": 345
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 358
+     "line": 360
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.mapFunctor_comp_induced",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 366
+     "line": 368
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.inducedIso_app_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 381
+     "line": 383
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 393
+     "line": 395
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.CartesianMorphism.inducedMap_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
+     "line": 400
     },
     {
      "name": "Contraction.GroupoidPolynomial.CartesianMorphism.map_comp_inducedMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 410
+     "line": 412
     },
     {
      "name": "Contraction.GroupoidPolynomial.leafMap_fibreMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
-     "line": 130
+     "line": 132
     }
    ],
    "proofs": [
@@ -4494,8 +4499,8 @@
    "title": "The polynomial of execution",
    "label": "def:polynomial-execution",
    "file": "sections/s5-polynomial.tex",
-   "line": 476,
-   "end_line": 506,
+   "line": 490,
+   "end_line": 520,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "none",
@@ -4522,8 +4527,8 @@
    "title": "Execution is a polynomial functor",
    "label": "thm:representation",
    "file": "sections/s5-polynomial.tex",
-   "line": 522,
-   "end_line": 544,
+   "line": 536,
+   "end_line": 558,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "by hand",
@@ -4562,8 +4567,8 @@
    "title": "Executions as values",
    "label": "cor:executions",
    "file": "sections/s5-polynomial.tex",
-   "line": 568,
-   "end_line": 578,
+   "line": 582,
+   "end_line": 592,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "by hand",
@@ -4572,8 +4577,8 @@
    "proofs": [
     {
      "file": "sections/s5-polynomial.tex",
-     "line": 581,
-     "end_line": 587
+     "line": 595,
+     "end_line": 601
     }
    ],
    "cites": [
@@ -4598,8 +4603,8 @@
    "title": "Sums for a fixed requirement",
    "label": "prop:sums",
    "file": "sections/s5-polynomial.tex",
-   "line": 591,
-   "end_line": 601,
+   "line": 605,
+   "end_line": 615,
    "section": "5.2",
    "section_title": "The polynomial of execution",
    "status_class": "by hand",
@@ -4608,8 +4613,8 @@
    "proofs": [
     {
      "file": "sections/s5-polynomial.tex",
-     "line": 604,
-     "end_line": 611
+     "line": 618,
+     "end_line": 625
     }
    ],
    "cites": [
@@ -4632,8 +4637,8 @@
    "title": "The expansion morphism",
    "label": "def:expansion-morphism",
    "file": "sections/s5-polynomial.tex",
-   "line": 647,
-   "end_line": 669,
+   "line": 661,
+   "end_line": 683,
    "section": "5.3",
    "section_title": "Staging is substitution of polynomials",
    "status_class": "none",
@@ -4658,8 +4663,8 @@
    "title": "Staging is substitution of polynomials",
    "label": "thm:substitution",
    "file": "sections/s5-polynomial.tex",
-   "line": 683,
-   "end_line": 703,
+   "line": 697,
+   "end_line": 717,
    "section": "5.3",
    "section_title": "Staging is substitution of polynomials",
    "status_class": "by hand",
@@ -4668,8 +4673,8 @@
    "proofs": [
     {
      "file": "sections/s5-polynomial.tex",
-     "line": 706,
-     "end_line": 728
+     "line": 720,
+     "end_line": 742
     },
     {
      "file": "sections/app-proofs-polynomial.tex",
@@ -4702,8 +4707,8 @@
    "title": "Fibred cardinality",
    "label": "lem:fibred-cardinality",
    "file": "sections/s5-polynomial.tex",
-   "line": 798,
-   "end_line": 818,
+   "line": 812,
+   "end_line": 832,
    "section": "5.4",
    "section_title": "Fibred cardinality",
    "status_class": "by hand",
@@ -12754,6 +12759,39 @@
    ],
    "fingerprint": "518db11b480b64e0",
    "statement": "with the same objects and the same isomorphisms. For programmes whose\nclauses carry no groups, Lean checks these statements\n(Appendix~\\ref{app:mechanisation})."
+  },
+  {
+   "file": "sections/s5-polynomial.tex",
+   "line": 401,
+   "end_line": 408,
+   "section": "A",
+   "section_title": "Proofs",
+   "status_class": "partly Lean",
+   "status": "partly Lean: the middle square is a pullback, Contraction.GroupoidPolynomial.Pullback, Contraction.GroupoidPolynomial.toPullback, Contraction.GroupoidPolynomial.CartesianMorphism.bijective_toPullback_obj and Contraction.GroupoidPolynomial.CartesianMorphism.fullyFaithfulToPullback, at main 39a413b2; cited: that these are the cartesian morphisms of Gambino and Kock, with the strong natural transformations they induce, and the statement of Kock. There the pullback of α and polsh is the category of the pairs (b', u) with α b' = polsh(u) and the pairs (β', μ) with αβ' = polsh(μ), an equality of morphisms between equal objects; and that the square is a pullback is read as: the functor u' ↦ (polsh'(u'), α̂(u')) to it is bijective on objects and fully faithful, an isomorphism of categories",
+   "lean": [
+    {
+     "name": "Contraction.GroupoidPolynomial.Pullback",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
+     "line": 153
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.toPullback",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
+     "line": 191
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.CartesianMorphism.bijective_toPullback_obj",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
+     "line": 307
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.CartesianMorphism.fullyFaithfulToPullback",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean",
+     "line": 331
+    }
+   ],
+   "fingerprint": "85c33ee4eb8fe0c3",
+   "statement": "These are the cartesian morphisms of polynomials of Gambino and Kock, whose\nmiddle square is a pullback, with the outputs kept up to the natural\nisomorphism $a^{\\mathrm{out}}$, and the strong natural transformations they\ninduce\n\\cite[\\S2.1]{GambinoKock2013}; over groupoids, Kock states for\npolynomial functors in one variable, without proof, that cartesian\ntransformations correspond to such diagrams \\cite[\\S2.6]{Kock2012}. We\nneed only that the induced maps are maps, natural in $X$."
   },
   {
    "file": "sections/s7-plain.tex",
