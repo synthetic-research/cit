@@ -391,8 +391,8 @@
    "end_line": 446,
    "section": "2.4",
    "section_title": "Requirement and projections",
-   "status_class": "partly Lean",
-   "status": "partly Lean: (1) for every linear contraction system with infinitely many positions, so in stellar resolution, the system of Proposition prop:contraction-stellar(1), whose algebra is Lambda, Contraction.labelledAlgEquiv, with cp_{B,R} carried to the projection of Lambda, Contraction.labelledProjection_labelledAlgEquiv and Contraction.labelledProjection_single, at main 3564332f: cp_{B,R} is an algebra homomorphism, Contraction.LinearContractionSystem.classProject, idempotent, Contraction.LinearContractionSystem.classProject_classProject, with cp_{B,R} cp_{B',R} = cp_{B cup B',R}, Contraction.LinearContractionSystem.classProject_comp_classProject, at main 30e8bfc0, onto Img_{B,R}, the range of an algebra homomorphism and so a subalgebra, Contraction.LinearContractionSystem.range_classProject, and it maps Lambda_L into itself for every set of labels L, Contraction.LinearContractionSystem.classProject_mem_typedAlgebra, at main 76a91237; (2) the completeness projection of Alg, an algebra homomorphism, Contraction.closure, idempotent, Contraction.closure_idem, onto Free_B, Contraction.closure_mem_free and Contraction.closure_eq_self_iff, which is a subalgebra, Contraction.freeSubalgebra, with kernel Ideal_B, Contraction.closure_eq_zero_iff, an ideal, Contraction.freeIdeal, and cp_B cp_{B'} = cp_{B cup B'}, Contraction.closure_comp_closure, with Contraction.isCompl_free_ideal, at main 5614c167; by hand: (3), proof in the paper",
+   "status_class": "Lean",
+   "status": "Lean: (1) for every linear contraction system with infinitely many positions, so in stellar resolution, the system of Proposition prop:contraction-stellar(1), whose algebra is Lambda, Contraction.labelledAlgEquiv, with cp_{B,R} carried to the projection of Lambda, Contraction.labelledProjection_labelledAlgEquiv and Contraction.labelledProjection_single, at main 3564332f: cp_{B,R} is an algebra homomorphism, Contraction.LinearContractionSystem.classProject, idempotent, Contraction.LinearContractionSystem.classProject_classProject, with cp_{B,R} cp_{B',R} = cp_{B cup B',R}, Contraction.LinearContractionSystem.classProject_comp_classProject, at main 30e8bfc0, onto Img_{B,R}, the range of an algebra homomorphism and so a subalgebra, Contraction.LinearContractionSystem.range_classProject, and it maps Lambda_L into itself for every set of labels L, Contraction.LinearContractionSystem.classProject_mem_typedAlgebra, at main 76a91237; (2) the completeness projection of Alg, an algebra homomorphism, Contraction.closure, idempotent, Contraction.closure_idem, onto Free_B, Contraction.closure_mem_free and Contraction.closure_eq_self_iff, which is a subalgebra, Contraction.freeSubalgebra, with kernel Ideal_B, Contraction.closure_eq_zero_iff, an ideal, Contraction.freeIdeal, and cp_B cp_{B'} = cp_{B cup B'}, Contraction.closure_comp_closure, with Contraction.isCompl_free_ideal, at main 5614c167; (3) on a labelled configuration K in which every label that is a literal on B lies in R, that is K kept by cp_{B,R^c}, Contraction.LabelledConfiguration.kept_compl_mk_iff, Forget(cp_{B,R} K) = cp_B Forget(K), Contraction.forgetLabelsAlg_labelledProjection_single, with cp_{B,R} the projection of Lambda as in (1); in particular Forget o cp_B = cp_B o Forget on Lambda, as Forget o cp_{B,R} = cp_B o Forget on Lambda for every R that contains every literal on B, as completeness does, Contraction.forgetLabelsAlg_labelledProjection, at main 2f22144c",
    "lean": [
     {
      "name": "Contraction.labelledAlgEquiv",
@@ -478,6 +478,21 @@
      "name": "Contraction.isCompl_free_ideal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Algebra.lean",
      "line": 306
+    },
+    {
+     "name": "Contraction.LabelledConfiguration.kept_compl_mk_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
+     "line": 115
+    },
+    {
+     "name": "Contraction.forgetLabelsAlg_labelledProjection_single",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
+     "line": 158
+    },
+    {
+     "name": "Contraction.forgetLabelsAlg_labelledProjection",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
+     "line": 172
     }
    ],
    "proofs": [
@@ -2958,14 +2973,50 @@
    "end_line": 210,
    "section": "4.1",
    "section_title": "Expectation and execution",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean: in stellar resolution with infinitely many positions over a characteristic-zero field, read on its algebra Lambda, Contraction.labelledAlgEquiv, with Lambda_L its typed algebra, Contraction.map_labelledAlgEquiv_typedAlgebra, at main b93ba397, and E_{B,R} and the execution those of Lambda, Contraction.labelledExpectation_labelledAlgEquiv and Contraction.map_algebraExecution, at main 27cd76cd; for L in which every literal on B lies in R: Forget(E_{B,R}[F]) = E_B[Forget F] for F in Lambda_L[[z]], Contraction.map_forgetLabelsAlg_coefficientwise_algebraExpectation, and Forget(log E_{B,R}[e^S]) = (Forget S)_B for S in z Lambda_L[[z]], Contraction.map_forgetLabelsAlg_algebraExecution; in particular, for every S in z Alg[[z]], the execution of S on B under completeness is Forget of the execution on B of iota S relative to any R that contains every literal on B, as completeness does, Contraction.hide_eq_map_forgetLabelsAlg_algebraExecution; at main 2f22144c",
+   "lean": [
+    {
+     "name": "Contraction.labelledAlgEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean",
+     "line": 345
+    },
+    {
+     "name": "Contraction.map_labelledAlgEquiv_typedAlgebra",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PolynomialAlgebras.lean",
+     "line": 230
+    },
+    {
+     "name": "Contraction.labelledExpectation_labelledAlgEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
+     "line": 97
+    },
+    {
+     "name": "Contraction.map_algebraExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
+     "line": 135
+    },
+    {
+     "name": "Contraction.map_forgetLabelsAlg_coefficientwise_algebraExpectation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
+     "line": 280
+    },
+    {
+     "name": "Contraction.map_forgetLabelsAlg_algebraExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
+     "line": 301
+    },
+    {
+     "name": "Contraction.hide_eq_map_forgetLabelsAlg_algebraExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/CompletenessForgetsLabels.lean",
+     "line": 336
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 213,
-     "end_line": 220
+     "line": 228,
+     "end_line": 235
     }
    ],
    "cites": [
@@ -2993,8 +3044,8 @@
    "title": "The disc of an execution",
    "label": "prop:disc",
    "file": "sections/s4-execution.tex",
-   "line": 248,
-   "end_line": 267,
+   "line": 263,
+   "end_line": 282,
    "section": "4.1",
    "section_title": "Expectation and execution",
    "status_class": "by hand",
@@ -3003,8 +3054,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 270,
-     "end_line": 287
+     "line": 285,
+     "end_line": 302
     }
    ],
    "cites": [],
@@ -3026,8 +3077,8 @@
    "title": "A zero inside the disc",
    "label": "ex:zero-in-disc",
    "file": "sections/s4-execution.tex",
-   "line": 295,
-   "end_line": 322,
+   "line": 310,
+   "end_line": 337,
    "section": "4.1",
    "section_title": "Expectation and execution",
    "status_class": "none",
@@ -3052,8 +3103,8 @@
    "title": "Programmes",
    "label": "def:programme",
    "file": "sections/s4-execution.tex",
-   "line": 341,
-   "end_line": 367,
+   "line": 356,
+   "end_line": 382,
    "section": "4.2",
    "section_title": "Programmes and interactions",
    "status_class": "none",
@@ -3078,8 +3129,8 @@
    "title": "Interactions and execution, after~\\compI",
    "label": "def:interaction",
    "file": "sections/s4-execution.tex",
-   "line": 401,
-   "end_line": 443,
+   "line": 416,
+   "end_line": 458,
    "section": "4.2",
    "section_title": "Programmes and interactions",
    "status_class": "none",
@@ -3104,8 +3155,8 @@
    "title": "Valuation",
    "label": "lem:valuation",
    "file": "sections/s4-execution.tex",
-   "line": 541,
-   "end_line": 570,
+   "line": 556,
+   "end_line": 585,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "Lean",
@@ -3200,8 +3251,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 620,
-     "end_line": 633
+     "line": 635,
+     "end_line": 648
     },
     {
      "file": "sections/app-proofs-execution.tex",
@@ -3252,8 +3303,8 @@
    "title": "Correspondence",
    "label": "thm:correspondence",
    "file": "sections/s4-execution.tex",
-   "line": 659,
-   "end_line": 678,
+   "line": 674,
+   "end_line": 693,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "Lean",
@@ -3363,8 +3414,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 713,
-     "end_line": 724
+     "line": 728,
+     "end_line": 739
     }
    ],
    "cites": [
@@ -3399,8 +3450,8 @@
    "title": "Presentation invariance",
    "label": "cor:presentation",
    "file": "sections/s4-execution.tex",
-   "line": 734,
-   "end_line": 742,
+   "line": 749,
+   "end_line": 757,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -3430,8 +3481,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 757,
-     "end_line": 761
+     "line": 772,
+     "end_line": 776
     }
    ],
    "cites": [
@@ -3455,8 +3506,8 @@
    "title": "Kernels count",
    "label": "rem:kernels",
    "file": "sections/s4-execution.tex",
-   "line": 771,
-   "end_line": 781,
+   "line": 786,
+   "end_line": 796,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3481,8 +3532,8 @@
    "title": "Flattening",
    "label": "rem:flattening",
    "file": "sections/s4-execution.tex",
-   "line": 783,
-   "end_line": 793,
+   "line": 798,
+   "end_line": 808,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3505,8 +3556,8 @@
    "title": "Infinitely many clauses of one degree",
    "label": "rem:infinite",
    "file": "sections/s4-execution.tex",
-   "line": 795,
-   "end_line": 804,
+   "line": 810,
+   "end_line": 819,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3533,8 +3584,8 @@
    "title": "Absolute class sums and numbers",
    "label": "def:numbers",
    "file": "sections/s4-execution.tex",
-   "line": 810,
-   "end_line": 829,
+   "line": 825,
+   "end_line": 844,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3559,8 +3610,8 @@
    "title": "Absolute convergence",
    "label": "thm:absolute",
    "file": "sections/s4-execution.tex",
-   "line": 850,
-   "end_line": 870,
+   "line": 865,
+   "end_line": 885,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -3569,8 +3620,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 873,
-     "end_line": 899
+     "line": 888,
+     "end_line": 914
     }
    ],
    "cites": [
@@ -3594,8 +3645,8 @@
    "title": "Merging clauses",
    "label": "prop:merging-numbers",
    "file": "sections/s4-execution.tex",
-   "line": 914,
-   "end_line": 930,
+   "line": 929,
+   "end_line": 945,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -3604,8 +3655,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 933,
-     "end_line": 964
+     "line": 948,
+     "end_line": 979
     }
    ],
    "cites": [
@@ -3629,8 +3680,8 @@
    "title": "Numbers depend on the grouping",
    "label": "ex:grouping",
    "file": "sections/s4-execution.tex",
-   "line": 969,
-   "end_line": 1006,
+   "line": 984,
+   "end_line": 1021,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3660,8 +3711,8 @@
    "title": "Contraction flow",
    "label": "thm:flow",
    "file": "sections/s4-execution.tex",
-   "line": 1038,
-   "end_line": 1058,
+   "line": 1053,
+   "end_line": 1073,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -3738,8 +3789,8 @@
    "title": "One pair at a time",
    "label": "cor:recursion",
    "file": "sections/s4-execution.tex",
-   "line": 1117,
-   "end_line": 1126,
+   "line": 1132,
+   "end_line": 1141,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -3789,8 +3840,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1137,
-     "end_line": 1143
+     "line": 1152,
+     "end_line": 1158
     }
    ],
    "cites": [
@@ -3811,8 +3862,8 @@
    "title": "One required position at a time",
    "label": "prop:required-position",
    "file": "sections/s4-execution.tex",
-   "line": 1171,
-   "end_line": 1200,
+   "line": 1186,
+   "end_line": 1215,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -3821,8 +3872,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1203,
-     "end_line": 1225
+     "line": 1218,
+     "end_line": 1240
     }
    ],
    "cites": [
@@ -3847,8 +3898,8 @@
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 1243,
-   "end_line": 1269,
+   "line": 1258,
+   "end_line": 1284,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -3873,8 +3924,8 @@
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 1276,
-   "end_line": 1289,
+   "line": 1291,
+   "end_line": 1304,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -3883,8 +3934,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1293,
-     "end_line": 1307
+     "line": 1308,
+     "end_line": 1322
     }
    ],
    "cites": [
