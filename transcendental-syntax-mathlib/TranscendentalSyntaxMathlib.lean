@@ -360,6 +360,7 @@ import TranscendentalSyntaxMathlib.Width.GradedUnifiers
 import TranscendentalSyntaxMathlib.Width.GroundRoutes
 import TranscendentalSyntaxMathlib.Width.HeightDecision
 import TranscendentalSyntaxMathlib.Width.LargestResiduals
+import TranscendentalSyntaxMathlib.Width.LinearArguments
 import TranscendentalSyntaxMathlib.Width.MatchingComponents
 import TranscendentalSyntaxMathlib.Width.Matchings
 import TranscendentalSyntaxMathlib.Width.OneSymbolData
@@ -370,6 +371,8 @@ import TranscendentalSyntaxMathlib.Width.PolynomialResiduals
 import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
 import TranscendentalSyntaxMathlib.Width.ProgrammeWords
+import TranscendentalSyntaxMathlib.Width.PrunedUnifiers
+import TranscendentalSyntaxMathlib.Width.ReachedSites
 import TranscendentalSyntaxMathlib.Width.RecordLows
 import TranscendentalSyntaxMathlib.Width.Regions
 import TranscendentalSyntaxMathlib.Width.RegionsEveryRank

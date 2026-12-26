@@ -840,8 +840,11 @@ rounds, for each given $k$.
 % P, of whether P lies in row 1 and, if it does, whether it satisfies (H),
 % Contraction.Matchings.variablesOrGroundDecisionOn_eq_some_iff and
 % Contraction.Matchings.variablesOrGroundDecisionOn_eq_none_iff at main
-% 50b79a7f, both through row 14, in which row 1 lies; in row 3, (H)
-% exactly when H_d for d = 2h,
+% 50b79a7f, both through row 14, in which row 1 lies; in rows 2 and 4,
+% (H) exactly when H_{2|P|},
+% Contraction.Matchings.unarySymbols_satisfiesH_iff and
+% Contraction.Matchings.linearArguments_satisfiesH_iff at main 4f4186ee;
+% in row 3, (H) exactly when H_d for d = 2h,
 % Contraction.Matchings.FlatPartners.satisfiesH_iff_hgt at main dc027dca,
 % and a decision, from the clauses and a list of the indices of P, of
 % whether P lies in row 3 and, if it does, whether it satisfies (H), by
@@ -892,11 +895,12 @@ rounds, for each given $k$.
 % Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and
 % Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main
 % 25dba150; by hand: the costs of all the rows, with the printed decision
-% of row 3 by partitions, the other rows, the decisions of whether P lies
-% in rows 16 and 17, a search for the cut and the sinks, the computation
-% of m in rows 16 and 17, where the decision checks H_d at a larger
-% computed d, and the decisions of whether P lies in the other rows or is
-% stable after k rounds; computed,
+% of row 3 by partitions, the other rows, for each of rows 2 and 4, the
+% decision of whether P lies in it and, if it does, whether it satisfies
+% (H), the decisions of whether P lies in rows 16 and 17, a search for the
+% cut and the sinks, the computation of m in rows 16 and 17, where the
+% decision checks H_d at a larger computed d, and the decisions of whether
+% P lies in the other rows or is stable after k rounds; computed,
 % Appendix \ref{app:checks}:
 % check_flat_H.py, check_unary_H.py, check_multi_unary_H.py,
 % check_flat_branching_H.py, check_linear_address_H.py,
