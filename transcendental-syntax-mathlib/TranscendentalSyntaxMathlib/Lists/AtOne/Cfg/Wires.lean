@@ -11,19 +11,27 @@ takes each literal `a^±(t)` to `b^±(t)`, weights kept, infinite ones included.
 The facts hold for every gadget `[a^{-s}(y), h(y)]`, for a template `h` from terms to items
 without a literal on `a` that commutes with substitutions and keeps the variables; the wire
 `[a^{-s}(y), b^s(y)]` is the gadget of `t ↦ b^s(t)` (`CfgWires.wireConfiguration_eq_gadget`).
+The count of matchings is that of lone literals `a^{-s}(y)`, which `Cfg/LiteralTests.lean` uses
+as well: a gadget is a lone literal whose variable the item `h(y)` also carries.
 
-* **Complete matchings with gadgets are bijections** (`CfgWires.family`, `CfgWires.matching`,
-  `CfgWires.exists_eq_matching`). Let a list have the literals `a^s(t i)` on `a`, all of the sign
-  `s`, and other items without a literal on `a`, beside gadgets `[a^{-s}(y_j), h(y_j)]` with fresh
-  variables. A pair on `a` joins a literal of the list to the literal of a gadget, so a complete
-  matching on `a` is a bijection `β` between the literals and the gadgets
-  (`CfgWires.matching_injective`). Each is solvable: each equation binds the variable of its own
-  gadget (`CfgWires.principal_unifier`); and its contraction is the list with each `a^s(t i)`
-  turned into `h(t i)` (`CfgWires.residual_matching`). So the count is the number of bijections
-  (`CfgWires.expectCount_family`), `k!` for `k` gadgets and none for other numbers of gadgets.
+* **Complete matchings with lone literals are bijections** (`CfgWires.family`,
+  `CfgWires.matching`, `CfgWires.exists_eq_matching`). Let a list have the literals `a^s(t i)` on
+  `a`, all of the sign `s`, and other items without a literal on `a`, beside lone literals
+  `a^{-s}(y_j)` with fresh variables, which the other items may carry. A pair on `a` joins a
+  literal of the list to a lone literal, so a complete matching on `a` is a bijection `β` between
+  them (`CfgWires.matching_injective`). Each is solvable: each equation binds the variable of its
+  own lone literal (`CfgWires.principal_unifier`); and its contraction is the list of the other
+  items, with the variable `y_{β i}` turned into `t i` (`CfgWires.residual_matching`). So the
+  count is a sum over the bijections (`CfgWires.expectCount_family`), and `k!` times one
+  contraction for `k` lone literals when the contraction does not depend on the bijection
+  (`CfgWires.expectCount_family_of_forall`), none for other numbers of lone literals.
+* **Gadgets** (`CfgWires.ofFamily_gadgetFamily`, `CfgWires.ofFamily_subst_unifier_gadget`): beside
+  the gadgets `[a^{-s}(y_j), h(y_j)]`, the items `h(y_j)` are among the other items, and the
+  contraction along each bijection is the list with each `a^s(t i)` turned into `h(t i)`.
 * **One gadget** (`CfgSeries.expect_ofFamily_mul_exp_gadget`): `E_a[K · e^{[a^{-s}(y), h(y)]}]`
   is `K` with each `a^s(t)` turned into `h(t)`: the term with `k` gadgets is `k!/k!` times that
-  configuration, where the gadgets are the configuration `G^k` (`CfgWires.ofFamily_gadgets`).
+  configuration (`CfgSeries.expect_single_mul_exp_of_expectCount`), where the gadgets are the
+  configuration `G^k` (`CfgWires.ofFamily_gadgets`).
 * **One symbol** (`CfgSeries.expect_single_mul_exp_wire`): `E_a[K · e^{[a^{-s}(y), b^s(y)]}] = K`
   with `a` relabelled to `b`, when the literals of `K` on `a` have the sign `s`.
 * **Several symbols** (`CfgSeries.expect_single_mul_prod_exp_wire`): by (E1) and (E2), one symbol
@@ -96,55 +104,49 @@ universe u
 
 namespace CfgWires
 
-/-! ## Complete matchings with gadgets -/
+/-! ## Complete matchings with lone literals -/
 
 section Matchings
 
 variable {S : Type u} {κ μ ν : Type*}
 
 /-- The family of a list with its literals on `a` first, `a^s(t i)`, then its other items `g`,
-beside one gadget `[a^{-s}(y), h(y)]` for each `j`, with the variable `y = v j`. For the wire
-`[a^{-s}(y), b^s(y)]`, `h(y)` is the literal `b^s(y)`. -/
-def family (s : Sign) (a : S) (h : Term S → Item S) (t : κ → Term S) (g : μ → Item S)
-    (v : ν → ℕ) : (κ ⊕ μ) ⊕ (ν ⊕ ν) → Item S :=
-  Sum.elim (Sum.elim (fun i => .literal ⟨s, a, t i⟩) g)
-    (Sum.elim (fun j => .literal ⟨s.flip, a, .var (v j)⟩) fun j => h (.var (v j)))
+beside one lone literal `a^{-s}(y)` for each `j`, with the variable `y = v j`. The other items
+may carry the variables `v j`: beside the gadgets `[a^{-s}(y), h(y)]`, the items `h(y)` are
+among them (`CfgWires.ofFamily_gadgetFamily`). -/
+def family (s : Sign) (a : S) (t : κ → Term S) (g : μ → Item S) (v : ν → ℕ) :
+    (κ ⊕ μ) ⊕ ν → Item S :=
+  Sum.elim (Sum.elim (fun i => .literal ⟨s, a, t i⟩) g) fun j => .literal ⟨s.flip, a, .var (v j)⟩
 
-/-- The pair of the literal `i` on `a` and the literal on `a` of the gadget `j`, positive end
-first. -/
-def pair : Sign → κ → ν → ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))
-  | .pos, i, j => (Sum.inl (Sum.inl i), Sum.inr (Sum.inl j))
-  | .neg, i, j => (Sum.inr (Sum.inl j), Sum.inl (Sum.inl i))
+/-- The pair of the literal `i` on `a` and the lone literal `j`, positive end first. -/
+def pair : Sign → κ → ν → ((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν)
+  | .pos, i, j => (Sum.inl (Sum.inl i), Sum.inr j)
+  | .neg, i, j => (Sum.inr j, Sum.inl (Sum.inl i))
 
 theorem pair_inj {s : Sign} {i i' : κ} {j j' : ν} :
-    (pair s i j : ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))) = pair s i' j' ↔ i = i' ∧ j = j' := by
+    (pair s i j : ((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν)) = pair s i' j' ↔ i = i' ∧ j = j' := by
   cases s with
   | pos => simp [pair]
   | neg => simp [pair, and_comm]
 
-variable {s : Sign} {a : S} {h : Term S → Item S} {t : κ → Term S} {g : μ → Item S}
-  {v : ν → ℕ}
+variable {s : Sign} {a : S} {t : κ → Term S} {g : μ → Item S} {v : ν → ℕ}
 
-/-- **The pairs on `a`** join a literal of the list to a literal of a gadget. -/
-theorem isPair_family (hh : ∀ u, ¬IsLiteralOn {a} (h u)) (hg : ∀ p, ¬IsLiteralOn {a} (g p))
-    {P : ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))} :
-    IsPair {a} (family s a h t g v) P ↔ ∃ i j, pair s i j = P := by
+/-- **The pairs on `a`** join a literal of the list to a lone literal. -/
+theorem isPair_family (hg : ∀ p, ¬IsLiteralOn {a} (g p))
+    {P : ((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν)} :
+    IsPair {a} (family s a t g v) P ↔ ∃ i j, pair s i j = P := by
   have hg' : ∀ p s', Item.head (g p) ≠ some (s', a) := fun p s' h' =>
     hg p (isLiteralOn_iff_head.2 ⟨s', a, h', rfl⟩)
-  have hh' : ∀ u s', Item.head (h u) ≠ some (s', a) := fun u s' h' =>
-    hh u (isLiteralOn_iff_head.2 ⟨s', a, h', rfl⟩)
-  have key : ∀ (z : (κ ⊕ μ) ⊕ (ν ⊕ ν)) (s' : Sign),
-      Item.head (family s a h t g v z) = some (s', a) →
-        (∃ i, z = Sum.inl (Sum.inl i) ∧ s' = s) ∨ ∃ j, z = Sum.inr (Sum.inl j) ∧ s' = s.flip := by
+  have key : ∀ (z : (κ ⊕ μ) ⊕ ν) (s' : Sign),
+      Item.head (family s a t g v z) = some (s', a) →
+        (∃ i, z = Sum.inl (Sum.inl i) ∧ s' = s) ∨ ∃ j, z = Sum.inr j ∧ s' = s.flip := by
     intro z s' hz
-    rcases z with ((i | p) | (j | j))
+    rcases z with ((i | p) | j)
     · simp only [family, Sum.elim_inl, Item.head, Option.some.injEq, Prod.mk.injEq] at hz
       exact Or.inl ⟨i, rfl, hz.1.symm⟩
     · exact absurd hz (hg' p s')
-    · simp only [family, Sum.elim_inr, Sum.elim_inl, Item.head, Option.some.injEq,
-        Prod.mk.injEq] at hz
+    · simp only [family, Sum.elim_inr, Item.head, Option.some.injEq, Prod.mk.injEq] at hz
       exact Or.inr ⟨j, rfl, hz.1.symm⟩
-    · exact absurd hz (hh' (.var (v j)) s')
   obtain ⟨x, y⟩ := P
   constructor
   · rintro ⟨f, hf, h₁, h₂⟩
@@ -169,22 +171,22 @@ theorem isPair_family (hh : ∀ u, ¬IsLiteralOn {a} (h u)) (hg : ∀ p, ¬IsLit
       obtain ⟨rfl, rfl⟩ := h
       exact ⟨a, rfl, rfl, rfl⟩
 
-theorem eq_of_pair_left {A : Set S} {e : (κ ⊕ μ) ⊕ (ν ⊕ ν) → Item S}
-    {M : Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν)))} (hM : IsMatching A e M) {i : κ}
+theorem eq_of_pair_left {A : Set S} {e : (κ ⊕ μ) ⊕ ν → Item S}
+    {M : Finset (((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν))} (hM : IsMatching A e M) {i : κ}
     {j j' : ν} (h : pair s i j ∈ M) (h' : pair s i j' ∈ M) : j = j' := by
   cases s with
   | pos => exact (pair_inj.1 (hM.fst_inj _ h _ h' rfl)).2
   | neg => exact (pair_inj.1 (hM.snd_inj _ h _ h' rfl)).2
 
-theorem eq_of_pair_right {A : Set S} {e : (κ ⊕ μ) ⊕ (ν ⊕ ν) → Item S}
-    {M : Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν)))} (hM : IsMatching A e M) {i i' : κ}
+theorem eq_of_pair_right {A : Set S} {e : (κ ⊕ μ) ⊕ ν → Item S}
+    {M : Finset (((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν))} (hM : IsMatching A e M) {i i' : κ}
     {j : ν} (h : pair s i j ∈ M) (h' : pair s i' j ∈ M) : i = i' := by
   cases s with
   | pos => exact (pair_inj.1 (hM.snd_inj _ h _ h' rfl)).1
   | neg => exact (pair_inj.1 (hM.fst_inj _ h _ h' rfl)).1
 
-/-- The unifier of the matching of `β`: the variable `v j` of the gadget `j` gets the argument of
-the literal `β⁻¹ j`, and the other variables stay. -/
+/-- The unifier of the matching of `β`: the variable `v j` of the lone literal `j` gets the
+argument of the literal `β⁻¹ j`, and the other variables stay. -/
 noncomputable def unifier (t : κ → Term S) (v : ν → ℕ) (β : κ ≃ ν) : ℕ → Term S :=
   Function.extend v (fun j => t (β.symm j)) Term.var
 
@@ -192,25 +194,31 @@ theorem unifier_apply_of_not_mem (β : κ ≃ ν) {x : ℕ} (hx : x ∉ Set.rang
     unifier t v β x = .var x :=
   Function.extend_apply' _ _ _ fun ⟨j, hj⟩ => hx ⟨j, hj⟩
 
+/-- The unifier of `β` gives the variable of the lone literal `j` the argument of the literal
+`β⁻¹ j`. -/
+theorem unifier_apply (hv : Function.Injective v) (β : κ ≃ ν) (j : ν) :
+    unifier t v β (v j) = t (β.symm j) :=
+  hv.extend_apply _ _ j
+
 variable [Fintype κ]
 
-/-- The matching of a bijection `β` from the literals on `a` to the gadgets: the pairs
+/-- The matching of a bijection `β` from the literals on `a` to the lone literals: the pairs
 `(i, β i)`. -/
-def matching (s : Sign) (β : κ ≃ ν) : Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))) :=
+def matching (s : Sign) (β : κ ≃ ν) : Finset (((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν)) :=
   Finset.univ.map ⟨fun i => pair s i (β i), fun _ _ h => (pair_inj.1 h).1⟩
 
-theorem mem_matching {β : κ ≃ ν} {P : ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))} :
+theorem mem_matching {β : κ ≃ ν} {P : ((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν)} :
     P ∈ matching s β ↔ ∃ i, pair s i (β i) = P := by
   simp only [matching, Finset.mem_map, Finset.mem_univ, true_and]
   rfl
 
 theorem pair_mem_matching (β : κ ≃ ν) (i : κ) :
-    (pair s i (β i) : ((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν))) ∈ matching s β :=
+    (pair s i (β i) : ((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν)) ∈ matching s β :=
   mem_matching.2 ⟨i, rfl⟩
 
 theorem matching_injective :
     Function.Injective
-      (matching s : (κ ≃ ν) → Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν)))) := by
+      (matching s : (κ ≃ ν) → Finset (((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν))) := by
   intro β β' h
   ext i
   have hi := pair_mem_matching (μ := μ) (s := s) β i
@@ -219,11 +227,11 @@ theorem matching_injective :
   obtain ⟨rfl, hj⟩ := pair_inj.1 hi'
   exact hj.symm
 
-theorem isMatching_matching (hh : ∀ u, ¬IsLiteralOn {a} (h u)) (hg : ∀ p, ¬IsLiteralOn {a} (g p))
-    (β : κ ≃ ν) : IsMatching {a} (family s a h t g v) (matching s β) where
+theorem isMatching_matching (hg : ∀ p, ¬IsLiteralOn {a} (g p)) (β : κ ≃ ν) :
+    IsMatching {a} (family s a t g v) (matching s β) where
   isPair P hP := by
     obtain ⟨i, rfl⟩ := mem_matching.1 hP
-    exact (isPair_family hh hg).2 ⟨i, β i, rfl⟩
+    exact (isPair_family hg).2 ⟨i, β i, rfl⟩
   fst_inj P hP Q hQ h := by
     obtain ⟨i, rfl⟩ := mem_matching.1 hP
     obtain ⟨i', rfl⟩ := mem_matching.1 hQ
@@ -232,27 +240,27 @@ theorem isMatching_matching (hh : ∀ u, ¬IsLiteralOn {a} (h u)) (hg : ∀ p, �
       simp only [pair, Sum.inl.injEq] at h
       rw [h]
     | neg =>
-      simp only [pair, Sum.inr.injEq, Sum.inl.injEq] at h
+      simp only [pair, Sum.inr.injEq] at h
       rw [β.injective h]
   snd_inj P hP Q hQ h := by
     obtain ⟨i, rfl⟩ := mem_matching.1 hP
     obtain ⟨i', rfl⟩ := mem_matching.1 hQ
     cases s with
     | pos =>
-      simp only [pair, Sum.inr.injEq, Sum.inl.injEq] at h
+      simp only [pair, Sum.inr.injEq] at h
       rw [β.injective h]
     | neg =>
       simp only [pair, Sum.inl.injEq] at h
       rw [h]
 
-/-- **Each complete matching is solvable**: each equation binds the variable of its own gadget,
-which does not occur in the list. -/
+/-- **Each complete matching is solvable**: each equation binds the variable of its own lone
+literal, which does not occur in the literals of the list. -/
 theorem principal_unifier (hv : Function.Injective v)
     (ht : ∀ i, ∀ x ∈ (t i).vars, x ∉ Set.range v) (β : κ ≃ ν) :
-    Principal (equations (family s a h t g v) (matching s β)) (unifier t v β) := by
+    Principal (equations (family s a t g v) (matching s β)) (unifier t v β) := by
   have hfix : ∀ i, (t i).subst (unifier t v β) = t i := fun i =>
     Contraction.Term.subst_eq_self fun x hx => unifier_apply_of_not_mem β (ht i x hx)
-  have hwire : ∀ j, unifier t v β (v j) = t (β.symm j) := fun j => hv.extend_apply _ _ j
+  have hwire : ∀ j, unifier t v β (v j) = t (β.symm j) := unifier_apply hv β
   refine ⟨solves_equations_iff.2 fun P hP => ?_, fun ρ hρ => ⟨ρ, fun x => ?_⟩⟩
   · obtain ⟨i, rfl⟩ := mem_matching.1 hP
     cases s with
@@ -279,9 +287,8 @@ theorem principal_unifier (hv : Function.Injective v)
 
 variable [DecidableEq κ] [DecidableEq μ] [DecidableEq ν]
 
-theorem mem_support_matching {β : κ ≃ ν} {x : (κ ⊕ μ) ⊕ (ν ⊕ ν)} :
-    x ∈ support (matching s β) ↔
-      (∃ i, Sum.inl (Sum.inl i) = x) ∨ ∃ j, Sum.inr (Sum.inl j) = x := by
+theorem mem_support_matching {β : κ ≃ ν} {x : (κ ⊕ μ) ⊕ ν} :
+    x ∈ support (matching s β) ↔ (∃ i, Sum.inl (Sum.inl i) = x) ∨ ∃ j, Sum.inr j = x := by
   rw [mem_support]
   constructor
   · rintro ⟨P, hP, h⟩
@@ -305,24 +312,23 @@ theorem mem_support_matching {β : κ ≃ ν} {x : (κ ⊕ μ) ⊕ (ν ⊕ ν)} 
       | pos => exact Or.inr (by simp [pair])
       | neg => exact Or.inl (by simp [pair])
 
-theorem isClosed_matching (hh : ∀ u, ¬IsLiteralOn {a} (h u)) (hg : ∀ p, ¬IsLiteralOn {a} (g p))
-    (β : κ ≃ ν) : IsClosed {a} (family s a h t g v) (matching s β) := by
+theorem isClosed_matching (hg : ∀ p, ¬IsLiteralOn {a} (g p)) (β : κ ≃ ν) :
+    IsClosed {a} (family s a t g v) (matching s β) := by
   intro x hx
   rw [mem_support_matching]
-  rcases x with ((i | p) | (j | j))
+  rcases x with ((i | p) | j)
   · exact Or.inl ⟨i, rfl⟩
   · exact absurd hx (hg p)
   · exact Or.inr ⟨j, rfl⟩
-  · exact absurd hx (hh _)
 
 /-- **Complete matchings are bijections**: a complete matching on `a` is the matching of a
-bijection from the literals on `a` to the gadgets. -/
-theorem exists_eq_matching (hh : ∀ u, ¬IsLiteralOn {a} (h u)) (hg : ∀ p, ¬IsLiteralOn {a} (g p))
-    {M : Finset (((κ ⊕ μ) ⊕ (ν ⊕ ν)) × ((κ ⊕ μ) ⊕ (ν ⊕ ν)))}
-    (hM : IsMatching {a} (family s a h t g v) M) (hcl : IsClosed {a} (family s a h t g v) M) :
+bijection from the literals on `a` to the lone literals. -/
+theorem exists_eq_matching (hg : ∀ p, ¬IsLiteralOn {a} (g p))
+    {M : Finset (((κ ⊕ μ) ⊕ ν) × ((κ ⊕ μ) ⊕ ν))}
+    (hM : IsMatching {a} (family s a t g v) M) (hcl : IsClosed {a} (family s a t g v) M) :
     ∃ β : κ ≃ ν, matching s β = M := by
   have hP : ∀ P ∈ M, ∃ i j, pair s i j = P := fun P hPM =>
-    (isPair_family hh hg).1 (hM.isPair P hPM)
+    (isPair_family hg).1 (hM.isPair P hPM)
   have hK : ∀ i, ∃ j, pair s i j ∈ M := by
     intro i
     obtain ⟨P, hPM, h⟩ := mem_support.1 (hcl (Sum.inl (Sum.inl i)) (by
@@ -335,13 +341,13 @@ theorem exists_eq_matching (hh : ∀ u, ¬IsLiteralOn {a} (h u)) (hg : ∀ p, ¬
     rwa [hi] at hPM
   have hW : ∀ j, ∃ i, pair s i j ∈ M := by
     intro j
-    obtain ⟨P, hPM, h⟩ := mem_support.1 (hcl (Sum.inr (Sum.inl j)) (by
+    obtain ⟨P, hPM, h⟩ := mem_support.1 (hcl (Sum.inr j) (by
       simp [IsLiteralOn, family]))
     obtain ⟨i, j', rfl⟩ := hP P hPM
     refine ⟨i, ?_⟩
     have hj : j' = j := by
       cases s <;> rcases h with h | h <;>
-        simp only [pair, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq] at h <;> exact h
+        simp only [pair, Sum.inr.injEq, reduceCtorEq] at h <;> exact h
     rwa [hj] at hPM
   choose f hf using hK
   choose f' hf' using hW
@@ -357,49 +363,29 @@ theorem exists_eq_matching (hh : ∀ u, ¬IsLiteralOn {a} (h u)) (hg : ∀ p, ¬
     rw [eq_of_pair_left hM h (hf i)]
     exact pair_mem_matching _ i
 
-/-- The positions outside the matching of `β`: the second items of the gadgets, read back along
-`β`, and the other items of the list. -/
-def outside (β : κ ≃ ν) : κ ⊕ μ → (κ ⊕ μ) ⊕ (ν ⊕ ν)
-  | .inl i => Sum.inr (Sum.inr (β i))
-  | .inr p => Sum.inl (Sum.inr p)
-
-theorem outside_not_mem (β : κ ≃ ν) (y : κ ⊕ μ) : outside β y ∉ support (matching s β) := by
-  rw [mem_support_matching]
-  rcases y with i | p <;> simp [outside]
-
-/-- **The contraction along a complete matching** is the list with each literal `a^s(t i)`
-turned into `h(t i)`, for a template `h` that commutes with substitutions: for wires, the list
-with `a` relabelled to `b`. -/
+/-- **The contraction along a complete matching** is the list of the other items, with the
+variable of each lone literal `j` turned into the argument of the literal `β⁻¹ j`. -/
 theorem residual_matching [Fintype μ] [Fintype ν] (hv : Function.Injective v)
-    (ht : ∀ i, ∀ x ∈ (t i).vars, x ∉ Set.range v) (hgv : ∀ p, ∀ x ∈ (g p).vars, x ∉ Set.range v)
-    (hsub : ∀ u θ, (h u).subst θ = h (u.subst θ)) (β : κ ≃ ν) :
-    residual (family s a h t g v) (matching s β) =
-      Configuration.ofFamily (Sum.elim (fun i => h (t i)) g) := by
+    (ht : ∀ i, ∀ x ∈ (t i).vars, x ∉ Set.range v) (β : κ ≃ ν) :
+    residual (family s a t g v) (matching s β) =
+      Configuration.ofFamily fun p => (g p).subst (unifier t v β) := by
   rw [residual_eq (principal_unifier hv ht β)]
-  let φ : κ ⊕ μ → {x // x ∉ support (matching s β)} := fun y => ⟨outside β y, outside_not_mem β y⟩
+  let φ : μ → {x // x ∉ support (matching s β)} := fun p =>
+    ⟨Sum.inl (Sum.inr p), by rw [mem_support_matching]; simp⟩
   have hφ : Function.Bijective φ := by
     constructor
-    · intro y y' h
-      have h' : outside β y = outside β y' := congrArg Subtype.val h
-      rcases y with i | p <;> rcases y' with i' | p' <;>
-        simp only [outside, Sum.inr.injEq, Sum.inl.injEq, reduceCtorEq] at h'
-      · rw [β.injective h']
-      · rw [h']
+    · intro p p' h
+      have h' : (Sum.inl (Sum.inr p) : (κ ⊕ μ) ⊕ ν) = Sum.inl (Sum.inr p') :=
+        congrArg Subtype.val h
+      simpa using h'
     · rintro ⟨x, hx⟩
       rw [mem_support_matching] at hx
-      rcases x with ((i | p) | (j | j))
+      rcases x with ((i | p) | j)
       · exact absurd (Or.inl ⟨i, rfl⟩) hx
-      · exact ⟨Sum.inr p, rfl⟩
+      · exact ⟨p, rfl⟩
       · exact absurd (Or.inr ⟨j, rfl⟩) hx
-      · exact ⟨Sum.inl (β.symm j), Subtype.ext (by simp [φ, outside])⟩
   rw [← Configuration.ofFamily_comp_equiv (Equiv.ofBijective φ hφ)]
-  congr 1
-  funext y
-  rcases y with i | p
-  · show (h (.var (v (β i)))).subst (unifier t v β) = h (t i)
-    rw [hsub, Term.subst_var, unifier, hv.extend_apply, Equiv.symm_apply_apply]
-  · show (g p).subst (unifier t v β) = g p
-    exact Contraction.Item.subst_eq_self fun x hx => unifier_apply_of_not_mem β (hgv p x hx)
+  rfl
 
 /-- The number of bijections between two finite types. -/
 theorem card_equiv_eq (κ ν : Type*) [Fintype κ] [Fintype ν] [DecidableEq κ] [DecidableEq ν] :
@@ -410,34 +396,96 @@ theorem card_equiv_eq (κ ν : Type*) [Fintype κ] [Fintype ν] [DecidableEq κ]
   · exact Fintype.card_eq_zero_iff.2 ⟨fun e => h (Fintype.card_congr e)⟩
 
 omit [DecidableEq μ] in
-/-- **The count with gadgets**: the complete solvable matchings on `a` of a list beside gadgets
-are the bijections between its literals on `a` and the gadgets, each with the list with every
-`a^s(t i)` turned into `h(t i)` as contraction. -/
-theorem expectCount_family [Fintype μ] [Fintype ν] (hh : ∀ u, ¬IsLiteralOn {a} (h u))
-    (hg : ∀ p, ¬IsLiteralOn {a} (g p)) (hv : Function.Injective v)
-    (ht : ∀ i, ∀ x ∈ (t i).vars, x ∉ Set.range v) (hgv : ∀ p, ∀ x ∈ (g p).vars, x ∉ Set.range v)
-    (hsub : ∀ u θ, (h u).subst θ = h (u.subst θ)) :
-    expectCount {a} (Configuration.ofFamily (family s a h t g v)) =
-      Fintype.card (κ ≃ ν) •
-        Finsupp.single (Configuration.ofFamily (Sum.elim (fun i => h (t i)) g)) 1 := by
+/-- **The count with lone literals**: the complete solvable matchings on `a` of a list beside
+lone literals are the bijections `β` between its literals on `a` and the lone literals, each with
+the other items of the list as contraction, the variable of each lone literal `j` turned into the
+argument of `β⁻¹ j`. -/
+theorem expectCount_family [Fintype μ] [Fintype ν] (hg : ∀ p, ¬IsLiteralOn {a} (g p))
+    (hv : Function.Injective v) (ht : ∀ i, ∀ x ∈ (t i).vars, x ∉ Set.range v) :
+    expectCount {a} (Configuration.ofFamily (family s a t g v)) =
+      ∑ β : κ ≃ ν,
+        Finsupp.single (Configuration.ofFamily fun p => (g p).subst (unifier t v β)) 1 := by
   classical
   rw [expectCount_ofFamily]
-  have hset : ((solvableMatchings {a} (family s a h t g v)).filter fun M =>
-      IsClosed {a} (family s a h t g v) M) = Finset.univ.image (matching s) := by
+  have hset : ((solvableMatchings {a} (family s a t g v)).filter fun M =>
+      IsClosed {a} (family s a t g v) M) = Finset.univ.image (matching s) := by
     ext M
     simp only [Finset.mem_filter, mem_solvableMatchings, Finset.mem_image, Finset.mem_univ,
       true_and]
     constructor
     · rintro ⟨⟨hM, -⟩, hcl⟩
-      exact exists_eq_matching hh hg hM hcl
+      exact exists_eq_matching hg hM hcl
     · rintro ⟨β, rfl⟩
-      exact ⟨⟨isMatching_matching hh hg β, _, (principal_unifier hv ht β).1⟩,
-        isClosed_matching hh hg β⟩
-  rw [hset, Finset.sum_image fun β _ β' _ hββ' => matching_injective hββ',
-    Finset.sum_congr rfl fun β _ => by rw [residual_matching hv ht hgv hsub β],
+      exact ⟨⟨isMatching_matching hg β, _, (principal_unifier hv ht β).1⟩,
+        isClosed_matching hg β⟩
+  rw [hset, Finset.sum_image fun β _ β' _ hββ' => matching_injective hββ']
+  exact Finset.sum_congr rfl fun β _ => by rw [residual_matching hv ht β]
+
+omit [DecidableEq μ] in
+/-- **The count with one contraction**: when the contraction along each bijection is `R`, the
+count is the number of bijections times `R`: `k!` times `R` for `k` lone literals beside `k`
+literals on `a`, and none for other numbers (`CfgWires.card_equiv_eq`). -/
+theorem expectCount_family_of_forall [Fintype μ] [Fintype ν] (hg : ∀ p, ¬IsLiteralOn {a} (g p))
+    (hv : Function.Injective v) (ht : ∀ i, ∀ x ∈ (t i).vars, x ∉ Set.range v)
+    {R : Configuration S}
+    (hR : ∀ β : κ ≃ ν, Configuration.ofFamily (fun p => (g p).subst (unifier t v β)) = R) :
+    expectCount {a} (Configuration.ofFamily (family s a t g v)) =
+      Fintype.card (κ ≃ ν) • Finsupp.single R 1 := by
+  rw [expectCount_family hg hv ht, Finset.sum_congr rfl fun β _ => by rw [hR β],
     Finset.sum_const, Finset.card_univ]
 
 end Matchings
+
+/-! ## Gadgets as lone literals -/
+
+section GadgetFamilies
+
+variable {S : Type u} {κ μ ν : Type*} [Fintype κ] [Fintype μ] [Fintype ν]
+  {s : Sign} {a : S} {t : κ → Term S} {g : μ → Item S} {v : ν → ℕ}
+
+/-- **Gadgets as lone literals**: a list beside the gadgets `[a^{-s}(y_j), h(y_j)]` is the list
+with the items `h(y_j)` among its other items, beside the lone literals `a^{-s}(y_j)`. -/
+theorem ofFamily_gadgetFamily (h : Term S → Item S) :
+    Configuration.ofFamily (Sum.elim (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g)
+        (Sum.elim (fun j => Item.literal ⟨s.flip, a, .var (v j)⟩) fun j => h (.var (v j)))) =
+      Configuration.ofFamily (family s a t (Sum.elim g fun j => h (.var (v j))) v) := by
+  let e : (κ ⊕ μ) ⊕ (ν ⊕ ν) ≃ (κ ⊕ (μ ⊕ ν)) ⊕ ν :=
+    { toFun := fun x => match x with
+        | .inl (.inl i) => .inl (.inl i)
+        | .inl (.inr p) => .inl (.inr (.inl p))
+        | .inr (.inl j) => .inr j
+        | .inr (.inr j) => .inl (.inr (.inr j))
+      invFun := fun x => match x with
+        | .inl (.inl i) => .inl (.inl i)
+        | .inl (.inr (.inl p)) => .inl (.inr p)
+        | .inl (.inr (.inr j)) => .inr (.inr j)
+        | .inr j => .inr (.inl j)
+      left_inv := by rintro ((i | p) | (j | j)) <;> rfl
+      right_inv := by rintro ((i | p | j) | j) <;> rfl }
+  refine Eq.trans ?_ (Configuration.ofFamily_comp_equiv e _)
+  congr 1
+  funext x
+  rcases x with ((i | p) | (j | j)) <;> rfl
+
+/-- **The contraction beside gadgets**: along each bijection `β`, the items `h(y_j)` of the
+gadgets become `h(t i)` for `j = β i`, so the contraction is the list with each `a^s(t i)` turned
+into `h(t i)`, for a template `h` that commutes with substitutions. -/
+theorem ofFamily_subst_unifier_gadget (hv : Function.Injective v)
+    (hgv : ∀ p, ∀ x ∈ (g p).vars, x ∉ Set.range v) {h : Term S → Item S}
+    (hsub : ∀ u θ, (h u).subst θ = h (u.subst θ)) (β : κ ≃ ν) :
+    Configuration.ofFamily
+        (fun p => ((Sum.elim g fun j => h (.var (v j))) p).subst (unifier t v β)) =
+      Configuration.ofFamily (Sum.elim (fun i => h (t i)) g) := by
+  refine Eq.trans ?_ (Configuration.ofFamily_comp_equiv
+    ((Equiv.sumComm μ ν).trans (Equiv.sumCongr β.symm (Equiv.refl μ))) _)
+  congr 1
+  funext p
+  rcases p with q | j
+  · exact Contraction.Item.subst_eq_self fun x hx => unifier_apply_of_not_mem β (hgv q x hx)
+  · show (h (.var (v j))).subst (unifier t v β) = h (t (β.symm j))
+    rw [hsub, Term.subst_var, unifier_apply hv β]
+
+end GadgetFamilies
 
 /-! ## Powers of a gadget -/
 
@@ -557,11 +605,27 @@ theorem exists_literals_first {a : S} {s : Sign} (K : Configuration S)
   rw [h, ← Function.comp_assoc, Configuration.ofFamily_comp_equiv,
     Configuration.ofFamily_comp_equiv, Configuration.ofFamily_family]
 
+/-- **The exponential beside a configuration with `k!` matchings at the power `k`**: if, for each
+`n`, the configuration `K · L^n` has on `A` the count `k!` times `R` when `n = k` and none
+otherwise, then `E_A[K · e^L] = R`, weights kept, as `e^L = ∑_n L^n / n!`. -/
+theorem expect_single_mul_exp_of_expectCount {A : Set S} {K L R : Configuration S} {k : ℕ}
+    (h : ∀ n, expectCount A (K * L ^ n) =
+      (if k = n then k.factorial else 0) • Finsupp.single R 1) :
+    expect A (single K 1 * exp (single L 1)) = single R 1 := by
+  rw [exp_single, mul_tsum, expect_tsum]
+  simp only [mul_smul', single_mul_single, one_mul, expect_smul, expect_single, one_smul, h]
+  rw [tsum_eq_single k fun n hn => by
+      rw [ite_eq_right (Ne.symm hn), zero_smul, map_zero, smul_zero],
+    ite_eq_left rfl, map_nsmul, ofCount_single, ← Nat.cast_smul_eq_nsmul ℝ≥0∞, smul_smul,
+    Nat.cast_one, ENNReal.inv_mul_cancel (by exact_mod_cast k.factorial_ne_zero)
+      (ENNReal.natCast_ne_top _), one_smul]
+
 /-- **One gadget**: executing `a` on a configuration whose literals on `a` are `a^s(t i)`, beside
 the exponential of the gadget `[a^{-s}(y), h(y)]`, turns each `a^s(t i)` into `h(t i)`, weights
 kept, for a template `h` without literal on `a` that commutes with substitutions and keeps the
 variables: the term with `k` gadgets is `k!/k!` times the configuration with the literals turned,
-where the gadgets are the configuration `G^k` (`CfgWires.ofFamily_gadgets`). -/
+where the gadgets are the configuration `G^k` (`CfgWires.ofFamily_gadgets`), and their items
+`h(y)` are among the other items of the list (`CfgWires.ofFamily_gadgetFamily`). -/
 theorem expect_ofFamily_mul_exp_gadget {a : S} {h : Term S → Item S}
     (hh : ∀ u, ¬IsLiteralOn {a} (h u)) (hsub : ∀ u θ, (h u).subst θ = h (u.subst θ))
     (hvars : ∀ u, (h u).vars = u.vars) (s : Sign) {k p : ℕ} (t : Fin k → Term S)
@@ -573,48 +637,37 @@ theorem expect_ofFamily_mul_exp_gadget {a : S} {h : Term S → Item S}
   classical
   obtain ⟨V₁, hV₁⟩ := exists_bound fun i => (t i).vars
   obtain ⟨V₂, hV₂⟩ := exists_bound fun q => (g q).vars
-  have hcount : ∀ n, expectCount {a}
-      (Configuration.ofFamily (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g) *
-        CfgWires.gadgetConfiguration s a h ^ n) =
-      (if k = n then k.factorial else 0) •
-        Finsupp.single (Configuration.ofFamily (Sum.elim (fun i => h (t i)) g)) 1 := by
-    intro n
-    have hv : Function.Injective fun j : Fin n => V₁ + V₂ + (j : ℕ) := fun j j' hj =>
-      Fin.ext (by simpa using hj)
-    have hap : ∀ x, Configuration.FVarOf x (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g) →
-        ¬Configuration.FVarOf x (CfgWires.gadgets s a h (V₁ + V₂) n) := by
-      rintro x ⟨y, hy⟩ ⟨z, hz⟩
-      have hx : x < V₁ + V₂ := by
-        rcases y with i | q
-        · have := hV₁ i x hy
-          omega
-        · have := hV₂ q x hy
-          omega
-      rcases z with j | j <;>
-        simp only [CfgWires.gadgets, Sum.elim_inl, Sum.elim_inr, hvars] at hz <;>
-        simp [TranscendentalSyntax.Item.vars, Term.vars] at hz <;>
+  refine expect_single_mul_exp_of_expectCount (k := k) fun n => ?_
+  have hv : Function.Injective fun j : Fin n => V₁ + V₂ + (j : ℕ) := fun j j' hj =>
+    Fin.ext (by simpa using hj)
+  have hap : ∀ x, Configuration.FVarOf x (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g) →
+      ¬Configuration.FVarOf x (CfgWires.gadgets s a h (V₁ + V₂) n) := by
+    rintro x ⟨y, hy⟩ ⟨z, hz⟩
+    have hx : x < V₁ + V₂ := by
+      rcases y with i | q
+      · have := hV₁ i x hy
         omega
-    rw [← CfgWires.ofFamily_gadgets hsub hvars s a (V₁ + V₂) n,
-      ← Configuration.ofFamily_sum_elim hap]
-    rw [show Sum.elim (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g)
-        (CfgWires.gadgets s a h (V₁ + V₂) n) =
-        CfgWires.family s a h t g fun j : Fin n => V₁ + V₂ + (j : ℕ) from rfl]
-    rw [CfgWires.expectCount_family hh hg hv (fun i x hx hxr => by
-        obtain ⟨j, hj⟩ := hxr
-        have := hV₁ i x hx
-        simp only at hj
-        omega) (fun q x hx hxr => by
-        obtain ⟨j, hj⟩ := hxr
+      · have := hV₂ q x hy
+        omega
+    rcases z with j | j <;>
+      simp only [CfgWires.gadgets, Sum.elim_inl, Sum.elim_inr, hvars] at hz <;>
+      simp [TranscendentalSyntax.Item.vars, Term.vars] at hz <;>
+      omega
+  have hg' : ∀ p', ¬IsLiteralOn {a}
+      ((Sum.elim g fun j : Fin n => h (.var (V₁ + V₂ + (j : ℕ)))) p') := by
+    rintro (q | j)
+    exacts [hg q, hh _]
+  rw [← CfgWires.ofFamily_gadgets hsub hvars s a (V₁ + V₂) n,
+    ← Configuration.ofFamily_sum_elim hap, CfgWires.gadgets,
+    CfgWires.ofFamily_gadgetFamily (v := fun j : Fin n => V₁ + V₂ + (j : ℕ)) h,
+    CfgWires.expectCount_family_of_forall hg' hv (fun i x hx ⟨j, hj⟩ => by
+      have := hV₁ i x hx
+      simp only at hj
+      omega) fun β => CfgWires.ofFamily_subst_unifier_gadget hv (fun q x hx ⟨j, hj⟩ => by
         have := hV₂ q x hx
         simp only at hj
-        omega) hsub, CfgWires.card_equiv_eq, Fintype.card_fin, Fintype.card_fin]
-  rw [exp_single, mul_tsum, expect_tsum]
-  simp only [mul_smul', single_mul_single, one_mul, expect_smul, expect_single, one_smul, hcount]
-  rw [tsum_eq_single k fun n hn => by
-      rw [ite_eq_right (Ne.symm hn), zero_smul, map_zero, smul_zero],
-    ite_eq_left rfl, map_nsmul, ofCount_single, ← Nat.cast_smul_eq_nsmul ℝ≥0∞, smul_smul,
-    Nat.cast_one, ENNReal.inv_mul_cancel (by exact_mod_cast k.factorial_ne_zero)
-      (ENNReal.natCast_ne_top _), one_smul]
+        omega) hsub β,
+    CfgWires.card_equiv_eq, Fintype.card_fin, Fintype.card_fin]
 
 /-- **One symbol**: executing `a` on a configuration beside the exponential of the wire of the
 sign `s` from `a` to `b` relabels `a` to `b`, when the literals of the configuration on `a` have

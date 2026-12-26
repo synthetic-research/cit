@@ -133,8 +133,9 @@ section as follows.
 
 \paragraph{How the results are proved.} The status of each result is
 stated where it appears. Many results of Sections~\ref{sec:cost}
-to~\ref{sec:automaton} are proved in Lean, at commit 603d9447 of the main
-branch of the Lean library of this series. The folder \texttt{record}
+to~\ref{sec:automaton}, and some of Section~\ref{sec:fragments}, are
+proved in Lean, at commit 603d9447 of the main branch of the Lean library
+of this series or at the later commits that their statuses give. The folder \texttt{record}
 that accompanies the source of this paper lists the declarations, with
 what each states and where its scope differs from the statement of the
 paper, and Appendix~\ref{app:checks} sums them up in one table. The chief
@@ -146,7 +147,7 @@ $\Fset$ are proved by hand. The compact closure in
 Theorem~\ref{thm:caps}, the symbolic automaton, the rationality of the
 zeta function and the comparison with $1$ are proved by hand, and so are
 the order at a focus and the flow order of Section~\ref{sec:focus}.
-Sections~\ref{sec:deciding} to~\ref{sec:types} are proved by hand;
+Sections~\ref{sec:deciding} and~\ref{sec:types} are proved by hand;
 Section~\ref{sec:deciding} uses the truncation of
 Lemma~\ref{lem:truncation} and the pruning of Lemma~\ref{lem:pruning},
 which are partly in Lean. The computed checks of Appendix~\ref{app:checks}
