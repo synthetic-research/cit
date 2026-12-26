@@ -114,7 +114,32 @@ indeterminates.\label{def:goi-ground}
   \end{leftdisplay}
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: Lean: on the unlabelled algebra, through the algebra map from the
+% polynomial algebra on the ground expressions to Alg that sends X e to [e],
+% Contraction.groundAlgHom and Contraction.groundAlgHom_X, which is
+% injective, Contraction.groundAlgHom_injective, and which the paper does
+% not have: in (2), cp_A and D_A are compared through it with the evaluation
+% and the Laplacian on the polynomials; (1) Alg_gr is its range, a
+% subalgebra, Contraction.groundSubalgebra and
+% Contraction.toSubmodule_groundSubalgebra, isomorphic to the polynomial
+% algebra on the [e], Contraction.groundAlgEquiv, with [e_1, ..., e_n] =
+% [e_1] ... [e_n], Contraction.mk_eq_prod_of_ground, and with the
+% indeterminates phi_lambda, bar phi_lambda and [t],
+% Contraction.groundItemEquiv, the map being built directly where the paper
+% applies Proposition prop:polynomial; (2) cp_A and D_A map Alg_gr into
+% itself, Contraction.closure_mem_groundSubalgebra and
+% Contraction.contraction_mem_groundSubalgebra; cp_A is the evaluation,
+% Contraction.groundEval and Contraction.closure_groundAlgHom, checked on
+% each indeterminate as in the paper, Contraction.free_mk_singleton; D_A is
+% the Laplacian, a locally finite sum, Contraction.groundLaplacian,
+% Contraction.groundLaplacian_eq_laplacianOn and
+% Contraction.contraction_groundAlgHom, with the paper's solvable pairs and
+% residuals, Contraction.isPair_solvable_iff_of_ground and
+% Contraction.residual_ground_pair, but not its count of the a_lambda bar
+% a_lambda solvable pairs at each location: each solvable pair of a product
+% of indeterminates is matched with one term of the product rule,
+% Contraction.pderiv_prod_X, Contraction.laplacianOn_prod_X and
+% Contraction.contraction_groundAlgHom_prod, at main cc9e3be7
 
 \begin{proof}
 (1) The product of configurations concatenates lists renamed apart
@@ -162,7 +187,26 @@ complex Gaussian variables: $\int \phi_\lambda \overline{\phi_{\lambda'}}
 \, d\mathcal{N}_U = \delta_{\lambda\lambda'}$ and $\int \phi_\lambda
 \phi_{\lambda'} \, d\mathcal{N}_U = 0$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: on the unlabelled algebra, through the algebra map
+% Contraction.groundAlgHom of Proposition prop:goi-ground; the first
+% display, on Alg_gr, Contraction.expectationMap_groundAlgHom, and on
+% Alg_gr[[z]] coefficientwise, Contraction.expectation_map_groundAlgHom,
+% with E_A = cp_A e^{D_A} the expectation under completeness of Definition
+% def:execution, by that definition and Proposition prop:goi-ground(2), as
+% in the paper, the map carrying the exponential of the Laplacian to
+% e^{D_A}, Contraction.locExp_intertwine; the second display, over a
+% characteristic-zero field, Contraction.expectationMap_ground_moment,
+% computed from the first display location by location,
+% Contraction.locExp_groundLaplacian_eq,
+% Contraction.locExp_laplacianOn_mul_prod and
+% Contraction.groundEval_locExp_pairLaplacian, and not by the paper's count
+% of the matchings that Proposition prop:expectation sums over,
+% at main cc9e3be7; by hand, as classical analysis: the third display, the
+% Gaussian integral over C^U for k a subfield of C, proof in the paper by
+% linearity, Fubini's theorem and the moments of a standard complex Gaussian
+% variable computed before Proposition prop:goi-ground; it is Wick's theorem
+% as the paper cites it, Wick 1950, and in the form of Bauerschmidt, Brydges
+% and Slade 2019, Proposition 2.1.6
 
 \begin{proof}
 The first formula is Definition~\ref{def:execution} with
