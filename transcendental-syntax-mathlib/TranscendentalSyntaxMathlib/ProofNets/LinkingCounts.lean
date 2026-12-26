@@ -12,7 +12,7 @@ sequent; and the preamble of that proof: "a proof of a mix net uses `χ - 1` bin
   as many pairs as the set has positive leaves, as each pair has one positive end and each
   positive leaf is the end of one pair.
 * **`χ ≥ 1`** (`IsMixNet.tensors_lt_card`): a mix net of a formula has more pairs than the formula
-  has tensors, as a proof of it with `m` mix rules has `t + m + 1` axioms
+  has tensors, as a proof of it with `m` binary mix rules has `t + m + 1` axioms
   (`CountedProofLinking.card_eq`), and such a proof exists by Fleury and Retoré's theorem
   (`IsMixNet.exists_countedProofLinking`).
 
@@ -59,8 +59,8 @@ theorem IsLinking.card_filter_pos {X : Finset Sym} {L : Finset (Sym × Sym)}
 
 /-- **`χ ≥ 1` for a mix net** (Paper III at main 53df42cb, the proof of Theorem 8.29 (LOG-468):
 "a proof of a mix net uses `χ - 1` binary mixes"): a mix net of `F` has more pairs than `F` has
-tensors, by the count of the mix rules of a proof of it, which exists by the theorem of Fleury
-and Retoré. -/
+tensors, by the count of the binary mix rules of a proof of it, which exists by the theorem of
+Fleury and Retoré. -/
 theorem IsMixNet.tensors_lt_card [DecidableEq Sym] {F : Formula Sym} {L : Finset (Sym × Sym)}
     (h : IsMixNet atom s F L) : F.tensors < L.card := by
   obtain ⟨m, hm⟩ := h.exists_countedProofLinking

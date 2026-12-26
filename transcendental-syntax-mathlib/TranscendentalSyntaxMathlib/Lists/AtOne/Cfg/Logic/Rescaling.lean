@@ -44,9 +44,9 @@ symbols, for the interpretations of Definition 8.17 with every atom on one symbo
   (`UniformPoints.scaleExponent_eq_of_isLinking`), and `χ ≥ 1` by the count of mix rules
   (`IsMixNet.tensors_lt_card`).
 * **Theorem 8.29(3) at `=λ[ ]`** (`CfgMixNets.mem_slackUniformPoints_eq_smul_one_iff`): at the
-  paper's focus `=λ[ ]`, both inclusions: the uniform points of a sequent with distinct leaves are
-  exactly the series `(λ⁻¹)^{|π| - t - 1} e^π` for the mix nets `π` of the par of the sequent; the
-  other inclusion is `CfgSeries.smul_prod_wire_mem_slackUniformPoints`.
+  paper's focus `=λ[ ]`, both inclusions: the uniform points of a nonempty sequent with distinct
+  leaves are exactly the series `(λ⁻¹)^{|π| - t - 1} e^π` for the mix nets `π` of the par of the
+  sequent; the other inclusion is `CfgSeries.smul_prod_wire_mem_slackUniformPoints`.
 
 Six differences from the paper's proof: (i) the rescaling holds at every focus `q`, between `q`
 and the focus that accepts `Z` when `q` accepts `λ Z`, and the converse at every focus that
@@ -57,9 +57,9 @@ over every model of the rules; (iv) `c` is one plus the number of tensors minus 
 positive leaves, and a linking has one pair per positive leaf, in place of the paper's count of
 leaves, tensors and pars; (v) `λ^{1 - χ}` is written `(λ⁻¹)^{|π| - t - 1}`, with `χ ≥ 1` by the
 count of mix rules, as in the inclusion from nets; (vi) the reading of steps (S1) to (S5): one set
-of symbols, every atom on one symbol, and nonempty sequents with distinct leaves, through the par
-of the sequent. The empty sequent is not covered. The declarations of the converse are in the
-namespace `CfgMixNets` of the converse of Theorem 8.29(3).
+of symbols, every atom on one symbol, and sequents with distinct leaves, through the par of the
+sequent; nonempty sequents are the paper's own scope. The declarations of the converse are in
+the namespace `CfgMixNets` of the converse of Theorem 8.29(3).
 
 Package declarations used: `CfgSeries`, `CfgSeries.smul_apply`, `CfgSeries.one_apply_one`,
 `CfgSeries.smul_mul'`, `CfgSeries.mul_smul'`, `CfgSeries.pushforward_smul` (from
@@ -78,7 +78,7 @@ Package declarations used: `CfgSeries`, `CfgSeries.smul_apply`, `CfgSeries.one_a
 `UniformPoints/Slack.lean`); `UniformPoints.SlackInterpretation.seqPoints_eq_points_par` (from
 `UniformPoints/SlackSoundness.lean`); `Formula`, `Formula.tensors`, `Sequent.par`,
 `Sequent.DistinctLeaves`, `IsMixNet`, `IsMixNet.tensors_lt_card` (from `ProofNets/`). Core
-declarations used: `Sign`, `Sign.flip`.
+declarations used: `Sign`, `Sign.pos`, `Sign.neg`, `Sign.flip`.
 -/
 
 namespace Contraction.AtOne

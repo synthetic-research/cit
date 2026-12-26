@@ -22,11 +22,12 @@ in place of `λ[ ]`, and the sum of the model in place of the product.
   `α*`, the sum at a tensor and the sum minus one at a par. For distinct leaves it is one plus the
   number of tensors minus the number of positive leaves; a linking of the leaves has one pair per
   positive leaf (`IsLinking.card_filter_pos`), so `c = 1 - χ`.
-* **Invertible scalars** (`isScalar_zsmul`, `execute_vadd`, `liesOn_vadd_iff`, `vadd_add_vadd`,
-  `vadd_set_add_vadd_set`, `forall_mem_vadd_set_execute`, `mapsOn_vadd`): the multiples `n v`,
-  `n ∈ ℤ`, of an invertible scalar are scalars; adding one commutes with execution and keeps every
-  interface; so the maps between two interfaces move by `e` when the four sets that define them
-  move by amounts that match, `a + e = b` and `c + e = d`.
+* **Invertible scalars** (`isScalar_zsmul`, `execute_vadd`, `liesOn_vadd_iff`,
+  `forall_mem_vadd_set_execute`, `mapsOn_vadd`): the multiples `n v`, `n ∈ ℤ`, of an invertible
+  scalar are scalars; adding one commutes with execution and keeps every interface; so the maps
+  between two interfaces move by `e` when the four sets that define them move by amounts that
+  match, `a + e = b` and `c + e = d`. Sums of moved series, and of moved sets, are Mathlib's
+  `vadd_add_vadd`.
 * **Rescalings** (`SlackInterpretation.IsRescaling`,
   `SlackInterpretation.IsRescaling.points_tests_eq`,
   `SlackInterpretation.IsRescaling.seqPoints_eq`): `T` rescales `T'` by `v` when at each leaf `a`
@@ -37,11 +38,11 @@ in place of `λ[ ]`, and the sum of the model in place of the product.
   and a par being the paper's "the exponents [...] match"; and for a sequent `G, Γ` with distinct
   leaves, through the par of the sequent (`SlackInterpretation.seqPoints_eq_points_par`), the
   points move by `c v`, `c` the exponent of the par.
-* **Uniform points** (`slackUniformPoints_eq_vadd`): when every interpretation of each of two
-  classes rescales or is rescaled by one of the other, the uniform points of `G, Γ` with distinct
-  leaves in the first class are those in the second moved by `c v`. This is the paper's "So the
-  uniform points at `=λ[ ]` are `λ^{1 - χ}` times those at `=[ ]`", and it needs both directions
-  of the paper's map.
+* **Uniform points** (`slackUniformPoints_eq_vadd`): when, of two classes of interpretations, each
+  of the first class rescales one of the second, and each of the second is rescaled by one of the
+  first, the uniform points of `G, Γ` with distinct leaves in the first class are those in the
+  second moved by `c v`. This is the paper's "So the uniform points at `=λ[ ]` are `λ^{1 - χ}`
+  times those at `=[ ]`", and it needs both directions of the paper's map.
 
 The interpretations over `Kar(Cfg)` and the converse of Theorem 8.29(3) at `=λ[ ]` that use these
 are in `Lists/AtOne/Cfg/Logic/Rescaling.lean`.
@@ -145,23 +146,6 @@ theorem liesOn_vadd_iff {w : AddUnits Ser} (hw : IsScalar (w : Ser))
   · simp only [AddUnits.vadd_def, vadd_eq_add]
     exact (hw.liesOn t R).add h
 
-/-- The sum of two moved series is their sum moved by the sum of the units. -/
-theorem vadd_add_vadd (a b : AddUnits Ser) (x y : Ser) :
-    (a +ᵥ x) + (b +ᵥ y) = (a + b) +ᵥ (x + y) := by
-  simp only [AddUnits.vadd_def, vadd_eq_add, AddUnits.val_add]
-  abel
-
-/-- The sums of the members of two moved sets are the sums moved by the sum of the units. -/
-theorem vadd_set_add_vadd_set (a b : AddUnits Ser) (S S' : Set Ser) :
-    (a +ᵥ S) + (b +ᵥ S') = (a + b) +ᵥ (S + S') := by
-  ext z
-  simp only [Set.mem_add, Set.mem_vadd_set]
-  constructor
-  · rintro ⟨_, ⟨x, hx, rfl⟩, _, ⟨y, hy, rfl⟩, rfl⟩
-    exact ⟨x + y, ⟨x, hx, y, hy, rfl⟩, (vadd_add_vadd a b x y).symm⟩
-  · rintro ⟨_, ⟨x, hx, y, hy, rfl⟩, rfl⟩
-    exact ⟨_, ⟨x, hx, rfl⟩, _, ⟨y, hy, rfl⟩, vadd_add_vadd a b x y⟩
-
 /-- **The condition of a map, moved**: with `a + e = b` and `b` a scalar, the members of `U`
 moved by `a`, executed beside `z` moved by `e`, give members of `V` moved by `b` exactly when the
 members of `U` executed beside `z` give members of `V`. -/
@@ -230,7 +214,7 @@ theorem IsRescaling.points_tests_eq (h : T.IsRescaling T' v) : ∀ F : Formula S
     obtain ⟨hpH, htH⟩ := h.points_tests_eq H
     have hs := isScalar_zsmul h.isScalar h.isScalar_neg
     refine ⟨?_, ?_⟩
-    · rw [points_tensor, points_tensor, hpG, hpH, vadd_set_add_vadd_set, ← add_zsmul]
+    · rw [points_tensor, points_tensor, hpG, hpH, vadd_add_vadd, ← add_zsmul]
       rfl
     · rw [tests_tensor, tests_tensor, hpG, htH, hpH, htG]
       refine mapsOn_vadd (hs _) (hs _) (hs _) (by rw [← neg_zsmul]; exact hs _) ?_ ?_
@@ -257,7 +241,7 @@ theorem IsRescaling.points_tests_eq (h : T.IsRescaling T' v) : ∀ F : Formula S
         congr 1
         simp only [scaleExponent]
         ring
-    · rw [tests_par, tests_par, htG, htH, vadd_set_add_vadd_set, ← add_zsmul]
+    · rw [tests_par, tests_par, htG, htH, vadd_add_vadd, ← add_zsmul]
       congr 2
       simp only [scaleExponent]
       ring
