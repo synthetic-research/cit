@@ -3,8 +3,8 @@ import TranscendentalSyntaxMathlib.Width.MarkedClosings
 /-!
 # Marked grafts
 
-The tree `Γ'` of Lemma "Marked contexts" (Lemma 7.9) of Paper IV (Resources), Section 7.4: the
-tree with the subtree at `γ` replaced by the subtree at `γ'`, linked to the parent of `γ`.
+The tree `Γ'` of Lemma 7.10 "Marked contexts" (RES-080) of Paper IV (Resources), Section 7.5:
+the tree with the subtree at `γ` replaced by the subtree at `γ'`, linked to the parent of `γ`.
 
 * **The graft** (`AddressTree.graft`, `graftPre`, `graftPost`, `Marking.graft`): for an address `g`
   other than the root and a strict descendant `d`, the graft keeps the addresses that do not end
@@ -26,6 +26,19 @@ tree with the subtree at `γ` replaced by the subtree at `γ'`, linked to the pa
   are gone.
 * **Subtrees** (`image_graftPre_subtreeAt`): the addresses behind the subtree of the graft at an
   address are those of the subtree of the tree at the address behind it, outside the closing.
+
+Uses, from the core: `Clause`. From this package: `Width/AddressTrees.lean` (`AddressTree` with
+`addresses`, `down`, `label`, `Partners`, `up`, `WellFormed`, `WellFormed.apart`, `WellFormed.head`,
+`WellFormed.nodup`, `WellFormed.siblings` and `WellFormed.tail`), `Width/MarkedClosings.lean`
+(`AddressTree.closingAddresses`, `AddressTree.mem_closingAddresses`,
+`AddressTree.not_descendant_suffix`, `AddressTree.not_suffix_tail` and
+`AddressTree.suffix_descendant`), `Width/MarkedTrees.lean` (`AddressTree.IsRepeat`,
+`AddressTree.IsRepeat.key`, `AddressTree.mem_subtreeAt`, `AddressTree.subtreeAt`, `MarkingScheme`;
+`Marking` with `locals` and `record`), `Width/RouteFlows.lean` (`literalAt`) and
+`Width/TreeParts.lean` (`AddressTree.take_append_length`). From Mathlib: `Finset.card_erase_of_mem`,
+`Finset.card_image_of_injOn`, `Finset.card_le_card`, `Finset.erase`, `Finset.image`,
+`Finset.mem_erase`, `Finset.mem_image`, `Finset.mem_sdiff`, `List.mem_toFinset`,
+`List.Nodup.filter`, `List.Nodup.map_on`, `List.toFinset` and `List.toFinset_card_of_nodup`.
 -/
 
 namespace Contraction
@@ -48,12 +61,15 @@ def graftPre (g d a : List α) : List α :=
 def graftPost (g d b : List α) : List α := b.take (b.length - d.length) ++ g
 
 omit [DecidableEq α] in
+/-- The address in the graft of `s ++ d` is `s ++ g`. -/
 theorem graftPost_append (g d s : List α) : graftPost g d (s ++ d) = s ++ g := by
   rw [graftPost, AddressTree.take_append_length]
 
+/-- The address of the tree behind `s ++ g` is `s ++ d`. -/
 theorem graftPre_append (g d s : List α) : graftPre g d (s ++ g) = s ++ d := by
   simp only [graftPre, List.suffix_append, ↓reduceIte, AddressTree.take_append_length]
 
+/-- An address that does not end with `g` stands for itself. -/
 theorem graftPre_of_not {g d a : List α} (h : ¬ g <:+ a) : graftPre g d a = a := by
   simp only [graftPre, h, ↓reduceIte]
 
@@ -81,6 +97,8 @@ def graft (T : AddressTree ι α) (g d : List α) : AddressTree ι α where
 
 variable {T : AddressTree ι α}
 
+/-- **The addresses of the graft**: those of the tree that do not end with `g`, and `s ++ g`
+for each address `s ++ d` of the tree. -/
 theorem mem_graft {g d a : List α} :
     a ∈ (T.graft g d).addresses ↔
       (a ∈ T.addresses ∧ ¬ g <:+ a) ∨ ∃ s, s ++ d ∈ T.addresses ∧ a = s ++ g := by

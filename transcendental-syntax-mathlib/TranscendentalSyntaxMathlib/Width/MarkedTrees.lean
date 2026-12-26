@@ -4,8 +4,8 @@ import TranscendentalSyntaxMathlib.Width.AddressTrees
 /-!
 # Marked trees
 
-The definitions of Section 7.4 ("Marked contexts") of Paper IV (Resources), before Lemma "Marked
-contexts" (Lemma 7.9), on the address trees of `Width/AddressTrees.lean`, whose addresses list
+The definitions of Section 7.5 ("Marked contexts") of Paper IV (Resources), before Lemma 7.10
+"Marked contexts" (RES-080), on the address trees of `Width/AddressTrees.lean`, whose addresses list
 their steps with the last step first, so that the parent of `x :: t` is `t` and the subtree at `a`
 holds the addresses that end with `a`.
 
@@ -38,6 +38,11 @@ holds the addresses that end with `a`.
   key, link edges and chosen record edges (`IsRepeat.key`, `IsRepeat.pairEdges_eq`,
   `IsRepeat.recordAt_eq`), and their subtrees have the same numbers of sources and of sinks
   (`IsRepeat.surplusCount_eq`).
+
+Uses, from this package: `Width/AddressTrees.lean` (`AddressTree` with `addresses`, `down`, `label`
+and `up`). From Mathlib: `List.Nodup.filter`, `List.sum_toFinset`, `List.toFinset`,
+`List.toFinset_filter`; `Finset` with `card`, `filter`, `filter_filter`, `sum_add_distrib`,
+`sum_congr`, `sum_filter` and `sum_ite_eq'`.
 -/
 
 namespace Contraction
@@ -73,7 +78,7 @@ def chosenEdges {E : Type x} (es : List (SchemeEdge E)) (cs : List (Option Bool)
     List (E × E × Int) :=
   (es.zip cs).filterMap fun p => p.1.pick p.2
 
-/-- **A marking scheme** (Paper IV, Section 7.4): the local vertices and the local edges of each
+/-- **A marking scheme** (Paper IV, Section 7.5): the local vertices and the local edges of each
 index, and the link edges of each ordered pair of positions, given by the index and the place of
 `r` and of `r'`; a link edge joins two local vertices, each of the index of `r` (side `false`) or
 of `r'` (side `true`). -/
@@ -111,9 +116,11 @@ def countAt [DecidableEq E] (s : Bool) (l : List (E × E × Int)) (y : E) : Nat 
 /-- **The gain** of a list of directed edges: the sum of their gains. -/
 def gainOf (l : List (E × E × Int)) : Int := (l.map fun e => e.2.2).sum
 
+/-- The gain of two lists of edges is the sum of their gains. -/
 theorem gainOf_append (l l' : List (E × E × Int)) : gainOf (l ++ l') = gainOf l + gainOf l' := by
   simp [gainOf]
 
+/-- The gain of the lists of a family, joined, is the sum of their gains. -/
 theorem gainOf_flatMap {β : Type*} (l : List β) (f : β → List (E × E × Int)) :
     gainOf (l.flatMap f) = (l.map fun b => gainOf (f b)).sum := by
   induction l with
@@ -122,10 +129,13 @@ theorem gainOf_flatMap {β : Type*} (l : List β) (f : β → List (E × E × In
 
 variable [DecidableEq E]
 
+/-- The edges of two lists that leave, or enter, a vertex are those of each list. -/
 theorem countAt_append (s : Bool) (l l' : List (E × E × Int)) (y : E) :
     countAt s (l ++ l') y = countAt s l y + countAt s l' y := by
   simp [countAt]
 
+/-- The edges of the lists of a family, joined, that leave, or enter, a vertex are those of
+each list. -/
 theorem countAt_flatMap {β : Type*} (s : Bool) (l : List β) (f : β → List (E × E × Int))
     (y : E) : countAt s (l.flatMap f) y = (l.map fun b => countAt s (f b) y).sum := by
   simp only [countAt, List.countP_flatMap]
@@ -152,16 +162,19 @@ def placeLink (b a : List α) (e : (Bool × V) × (Bool × V) × Int) :
 def placeLocal (a : List α) (e : V × V × Int) : (List α × V) × (List α × V) × Int :=
   ((a, e.1), (a, e.2.1), e.2.2)
 
+/-- Placing link edges keeps their gain. -/
 theorem gainOf_map_placeLink (b a : List α) (l : List ((Bool × V) × (Bool × V) × Int)) :
     gainOf (l.map (placeLink b a)) = gainOf l := by
   simp [gainOf, placeLink, Function.comp_def]
 
+/-- Placing local edges keeps their gain. -/
 theorem gainOf_map_placeLocal (a : List α) (l : List (V × V × Int)) :
     gainOf (l.map (placeLocal a)) = gainOf l := by
   simp [gainOf, placeLocal, Function.comp_def]
 
 variable [DecidableEq α] [DecidableEq V]
 
+/-- The local edges placed at `a` meet only local vertices of `a`. -/
 theorem countAt_map_placeLocal (s : Bool) (a c : List α) (v : V) (l : List (V × V × Int)) :
     countAt s (l.map (placeLocal a)) (c, v) = if a = c then countAt s l v else 0 := by
   unfold countAt
@@ -322,6 +335,7 @@ theorem markedGain_eq (hT : T.addresses.Nodup) :
   refine Finset.sum_congr rfl fun a _ => ?_
   by_cases h : a = [] <;> simp [ownGain, h]
 
+/-- The subtree at `a` holds the addresses of the tree that end with `a`. -/
 theorem mem_subtreeAt {a b : List α} : b ∈ T.subtreeAt a ↔ b ∈ T.addresses ∧ a <:+ b := by
   simp [subtreeAt]
 

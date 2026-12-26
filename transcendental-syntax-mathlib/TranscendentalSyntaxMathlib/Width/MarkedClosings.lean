@@ -4,9 +4,9 @@ import TranscendentalSyntaxMathlib.Width.TreeParts
 /-!
 # Marked closings
 
-The closing `Γ°` of Lemma "Marked contexts" (Lemma 7.9) of Paper IV (Resources), Section 7.4, with
-its marking, and the half of part (2) of the lemma that concerns it, on the marked address trees
-of `Width/MarkedTrees.lean`.
+The closing `Γ°` of Lemma 7.10 "Marked contexts" (RES-080) of Paper IV (Resources), Section 7.5,
+with its marking, and the half of part (2) of the lemma that concerns it, on the marked address
+trees of `Width/MarkedTrees.lean`.
 
 * **The closing** (`closingAddresses`, `closingParent`, `closingEdges`): for a repeat, an address
   `g` and a strict descendant `x' :: (c₀ ++ g)` with one profile, the closing has the instances of
@@ -27,6 +27,21 @@ of `Width/MarkedTrees.lean`.
   as many chosen edges enter as leave.
 * **Gain** (`gainOf_closingEdges`): the gain of the closing is the sum of the gains of its
   addresses, `g` with its record.
+
+Uses, from this package: `Width/AddressTrees.lean` (`AddressTree` with `addresses`, `label`,
+`WellFormed` and `WellFormed.nodup`), `Width/MarkedTrees.lean` (`AddressTree.degree`,
+`AddressTree.degree_eq`, `AddressTree.IsRepeat`, `AddressTree.IsRepeat.recordAt_eq`,
+`AddressTree.IsRepeat.surplusCount_eq`, `AddressTree.localsAt`, `AddressTree.MarkingValid`,
+`AddressTree.MarkingValid.degree_le`, `AddressTree.mem_subtreeAt`, `AddressTree.ownGain`,
+`AddressTree.recordAt`, `AddressTree.subtreeAt`, `AddressTree.surplusAt`,
+`AddressTree.surplusCount`, `countAt`, `countAt_append`, `countAt_flatMap_placeLink`,
+`countAt_flatMap_placeLocal`, `gainOf`, `gainOf_append`, `gainOf_flatMap`, `gainOf_map_placeLink`,
+`gainOf_map_placeLocal`, `Marking`, `MarkingScheme`, `MarkingScheme.vertices`, `placeLink` and
+`placeLocal`) and `Width/TreeParts.lean` (`AddressTree.context` and `AddressTree.mem_context`). From
+Mathlib: `add_assoc`, `AddCommMonoid`, `Disjoint`, `List.mem_toFinset`, `List.Nodup.filter`,
+`List.sum_toFinset`, `List.toFinset`, `List.toFinset_filter`; `Finset` with `add_sum_erase`,
+`card_eq_zero`, `disjoint_left`, `erase`, `filter_filter`, `mem_erase`, `mem_filter`, `mem_union`,
+`notMem_empty`, `sum_add_distrib`, `sum_congr`, `sum_eq_zero_iff`, `sum_filter` and `sum_union`.
 -/
 
 namespace Contraction
@@ -81,6 +96,8 @@ end Closing
 variable {K : MarkingScheme ι V} {T : AddressTree ι α} {m : Marking α} {g c₀ : List α} {x' : α}
 
 omit [DecidableEq V] in
+/-- The addresses of the closing are those of the tree that end with `g` and not with
+`x' :: (c₀ ++ g)`. -/
 theorem mem_closingAddresses {a : List α} :
     a ∈ T.closingAddresses g c₀ x' ↔ a ∈ T.addresses ∧ g <:+ a ∧ ¬ x' :: (c₀ ++ g) <:+ a := by
   simp [closingAddresses]
