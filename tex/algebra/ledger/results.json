@@ -2814,7 +2814,7 @@
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "Lean",
-   "status": "Lean: for a linear contraction system that satisfies (C2) and (U), a contraction system of Paper I, with infinitely many positions, a selection sigma with marks in N, read in the field for E_sigma, and groupoids over R_k with finite hom-sets: the groupoids Fam(X), E_sigma(Y) and Int_sigma(X) over R_k, Contraction.LinearContractionSystem.GroupoidOver.familyGroupoid, Contraction.LinearContractionSystem.GroupoidOver.matchingGroupoid and Contraction.LinearContractionSystem.GroupoidOver.executionGroupoid, with finite hom-sets, Contraction.LinearContractionSystem.GroupoidOver.finite_hom_familyGroupoid, Contraction.LinearContractionSystem.GroupoidOver.finite_hom_matchings and Contraction.LinearContractionSystem.GroupoidOver.finite_hom_execution; (1), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.familyGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_familyGroupoid; (2), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.matchingGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_matchingGroupoid; (3), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.executionGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid; (5), over a characteristic-zero field, with the sum the series of Int_{bar sigma}(X) with the weights (prod_{lambda in N_Gamma} m(lambda)) w(Gamma), Contraction.Selection.truncMarks, Contraction.LinearContractionSystem.GroupoidOver.markedExecution and Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid_eq_markedExecution; at main b69897ed; and (4), with no finiteness asked, Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence, at main 67ceca11",
+   "status": "Lean: for a linear contraction system that satisfies (C2) and (U), a contraction system of Paper I, with infinitely many positions, a selection sigma with marks in N, read in the field for E_sigma, and groupoids over R_k with finite hom-sets: the groupoids Fam(X), E_sigma(Y) and Int_sigma(X) over R_k, Contraction.LinearContractionSystem.GroupoidOver.familyGroupoid, Contraction.LinearContractionSystem.GroupoidOver.matchingGroupoid and Contraction.LinearContractionSystem.GroupoidOver.executionGroupoid, with finite hom-sets, Contraction.LinearContractionSystem.GroupoidOver.finite_hom_familyGroupoid, Contraction.LinearContractionSystem.GroupoidOver.finite_hom_matchings and Contraction.LinearContractionSystem.GroupoidOver.finite_hom_execution; (1), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.familyGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_familyGroupoid; (2), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.matchingGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_matchingGroupoid; (3), Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.executionGroupoid and, over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid; (5), over a characteristic-zero field, with the sum the series of Int_{bar sigma}(X) with the weights (prod_{lambda in N_Gamma} m(lambda)) w(Gamma), Contraction.Selection.truncMarks, Contraction.LinearContractionSystem.GroupoidOver.markedExecution and Contraction.LinearContractionSystem.GroupoidOver.series_executionGroupoid_eq_markedExecution, a finite sum in each degree, Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.markedExecution; at main 18f0f198; and (4), with no finiteness asked, Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence, at main 67ceca11",
    "lean": [
     {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.familyGroupoid",
@@ -2892,6 +2892,11 @@
      "line": 1218
     },
     {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.FiniteInEachDegree.markedExecution",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectionGroupoids.lean",
+     "line": 1082
+    },
+    {
      "name": "Contraction.LinearContractionSystem.GroupoidOver.series_eq_of_equivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean",
      "line": 254
@@ -2900,8 +2905,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 618,
-     "end_line": 631
+     "line": 620,
+     "end_line": 633
     },
     {
      "file": "sections/app-proofs-execution.tex",
@@ -2952,8 +2957,8 @@
    "title": "Correspondence",
    "label": "thm:correspondence",
    "file": "sections/s4-execution.tex",
-   "line": 657,
-   "end_line": 676,
+   "line": 659,
+   "end_line": 678,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -3028,8 +3033,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 711,
-     "end_line": 722
+     "line": 713,
+     "end_line": 724
     }
    ],
    "cites": [
@@ -3064,8 +3069,8 @@
    "title": "Presentation invariance",
    "label": "cor:presentation",
    "file": "sections/s4-execution.tex",
-   "line": 732,
-   "end_line": 740,
+   "line": 734,
+   "end_line": 742,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "partly Lean",
@@ -3095,8 +3100,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 758,
-     "end_line": 762
+     "line": 760,
+     "end_line": 764
     }
    ],
    "cites": [
@@ -3120,8 +3125,8 @@
    "title": "Kernels count",
    "label": "rem:kernels",
    "file": "sections/s4-execution.tex",
-   "line": 772,
-   "end_line": 782,
+   "line": 774,
+   "end_line": 784,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3146,8 +3151,8 @@
    "title": "Flattening",
    "label": "rem:flattening",
    "file": "sections/s4-execution.tex",
-   "line": 784,
-   "end_line": 794,
+   "line": 786,
+   "end_line": 796,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3170,8 +3175,8 @@
    "title": "Infinitely many clauses of one degree",
    "label": "rem:infinite",
    "file": "sections/s4-execution.tex",
-   "line": 796,
-   "end_line": 805,
+   "line": 798,
+   "end_line": 807,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3198,8 +3203,8 @@
    "title": "Absolute class sums and numbers",
    "label": "def:numbers",
    "file": "sections/s4-execution.tex",
-   "line": 811,
-   "end_line": 830,
+   "line": 813,
+   "end_line": 832,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3224,8 +3229,8 @@
    "title": "Absolute convergence",
    "label": "thm:absolute",
    "file": "sections/s4-execution.tex",
-   "line": 851,
-   "end_line": 871,
+   "line": 853,
+   "end_line": 873,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -3234,8 +3239,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 874,
-     "end_line": 900
+     "line": 876,
+     "end_line": 902
     }
    ],
    "cites": [
@@ -3259,8 +3264,8 @@
    "title": "Merging clauses",
    "label": "prop:merging-numbers",
    "file": "sections/s4-execution.tex",
-   "line": 915,
-   "end_line": 931,
+   "line": 917,
+   "end_line": 933,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "by hand",
@@ -3269,8 +3274,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 934,
-     "end_line": 965
+     "line": 936,
+     "end_line": 967
     }
    ],
    "cites": [
@@ -3294,8 +3299,8 @@
    "title": "Numbers depend on the grouping",
    "label": "ex:grouping",
    "file": "sections/s4-execution.tex",
-   "line": 970,
-   "end_line": 1007,
+   "line": 972,
+   "end_line": 1009,
    "section": "4.3",
    "section_title": "Each coefficient counts interactions",
    "status_class": "none",
@@ -3325,8 +3330,8 @@
    "title": "Contraction flow",
    "label": "thm:flow",
    "file": "sections/s4-execution.tex",
-   "line": 1039,
-   "end_line": 1059,
+   "line": 1041,
+   "end_line": 1061,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -3403,8 +3408,8 @@
    "title": "One pair at a time",
    "label": "cor:recursion",
    "file": "sections/s4-execution.tex",
-   "line": 1118,
-   "end_line": 1127,
+   "line": 1120,
+   "end_line": 1129,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "Lean",
@@ -3454,8 +3459,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1138,
-     "end_line": 1144
+     "line": 1140,
+     "end_line": 1146
     }
    ],
    "cites": [
@@ -3476,8 +3481,8 @@
    "title": "One required position at a time",
    "label": "prop:required-position",
    "file": "sections/s4-execution.tex",
-   "line": 1172,
-   "end_line": 1201,
+   "line": 1174,
+   "end_line": 1203,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -3486,8 +3491,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1204,
-     "end_line": 1226
+     "line": 1206,
+     "end_line": 1228
     }
    ],
    "cites": [
@@ -3512,8 +3517,8 @@
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 1244,
-   "end_line": 1270,
+   "line": 1246,
+   "end_line": 1272,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -3538,8 +3543,8 @@
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 1277,
-   "end_line": 1290,
+   "line": 1279,
+   "end_line": 1292,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -3548,8 +3553,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1294,
-     "end_line": 1308
+     "line": 1296,
+     "end_line": 1310
     }
    ],
    "cites": [
