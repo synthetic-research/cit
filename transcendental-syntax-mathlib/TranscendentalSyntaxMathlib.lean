@@ -333,6 +333,7 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
 import TranscendentalSyntaxMathlib.Unification.CutHeights
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight
+import TranscendentalSyntaxMathlib.Width.AddressAutomaton
 import TranscendentalSyntaxMathlib.Width.AddressTrees
 import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.BranchingDepths
@@ -380,6 +381,7 @@ import TranscendentalSyntaxMathlib.Width.RouteHeightCheck
 import TranscendentalSyntaxMathlib.Width.RouteHeights
 import TranscendentalSyntaxMathlib.Width.RoutePowers
 import TranscendentalSyntaxMathlib.Width.RouteRelations
+import TranscendentalSyntaxMathlib.Width.RunMatchings
 import TranscendentalSyntaxMathlib.Width.ShallowArguments
 import TranscendentalSyntaxMathlib.Width.SharedValues
 import TranscendentalSyntaxMathlib.Width.ShiftGradedClauses
