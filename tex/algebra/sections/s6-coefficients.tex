@@ -388,8 +388,31 @@ values.
 % coefficients:finite-universe(1) on items (1) and (2),
 % Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset and
 % Contraction.LabelledProgramme.groundInteractions_classes_of_subset,
-% at main a74a3458; by hand: items (3) and (4) and the sentence on ground
-% labels, proof in the paper
+% at main a74a3458; item (3), and item (4) without its last sentence, with
+% infinitely many positions,
+% Contraction.LabelledProgramme.groundInteractions_residuals and
+% Contraction.LabelledProgramme.residualGrounding_discreteFibration, at main
+% 23aa8bc0, read with the principal unifier of E(Gamma) that Lean chooses,
+% Contraction.LabelledProgramme.unifier, as the paper reads res(Gamma) with a
+% chosen theta, and hid(Gamma) does not depend on that choice,
+% Contraction.LabelledProgramme.card_hiddenParameters_of_principal; "over
+% Rcat" is up to Contraction.LabelledProgramme.residualTransportIso, a natural
+% isomorphism whose components are the transports, not an equality;
+% departures, one line each:
+% epsilon is natural by ground instances, not by mu_h and prop:hidden(4);
+% a ground solution is kept by its components sigma_v, as in (1) and (2);
+% residuals are compared by their values at their positions;
+% (3) gives sigma = theta kappa on all the variables, so on Var_Gamma;
+% Contraction.IsDiscreteFibration is defined with the lifts of morphisms;
+% "then an isomorphism" is an isomorphism of categories;
+% the fibres are in bijection with the maps Fin hid(Gamma) -> Herb;
+% domain, one line each:
+% infinitely many positions, as for every residual;
+% weights in any field;
+% (3) holds for every solvable interaction, not only for those accepted;
+% "exactly" in (3) and in (4) needs a symbol, which makes Herb infinite;
+% by hand: the last sentence of item (4) and the sentence on ground labels,
+% proof in the paper
 
 The functor of~(1) is bijective on objects and on morphisms: an
 isomorphism of ground interactions over $X^\gr$ is an isomorphism over $X$
@@ -443,7 +466,24 @@ unifier of $E(\Gamma)$, with which we read $\res(\Gamma)$.
   positions from the lists.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: items (1) and (2) and the first half of (3), read with
+% the principal unifier of E(Gamma) that Lean chooses,
+% Contraction.LabelledProgramme.unifier, at main 23aa8bc0: (1)
+% Contraction.LabelledProgramme.parametersEquiv; (2), with infinitely many
+% positions, Contraction.LabelledProgramme.valueVars_residual_subset,
+% Contraction.LabelledProgramme.residualGroundSubst_surjective and
+% Contraction.LabelledProgramme.residualGroundSubstFibreEquiv; the first half
+% of (3), with infinitely many positions,
+% Contraction.LabelledProgramme.card_hiddenParameters_of_principal;
+% departures, one line each:
+% a ground solution is kept by its components sigma_v;
+% a map nu from Par(Gamma) is read as a substitution that fixes the rest;
+% with another theta, Par and Par_res are read from the values e[theta];
+% the fibres are in bijection with the maps Fin hid(Gamma) -> Herb;
+% domain, one line each:
+% infinitely many positions for (2) and (3), as for every residual;
+% "onto" in (2) needs a symbol, for Herb to be non-empty;
+% by hand: the second half of (3), and (4) and (5), proof in the paper
 
 So executing the grounding is grounding the execution with its hidden
 parameters made visible, and the map of~(2), which is $\varepsilon_\Gamma$
