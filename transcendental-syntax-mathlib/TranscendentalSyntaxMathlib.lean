@@ -251,6 +251,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.FreeLiteralTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.GroundLiteralTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensorProbes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LeafTensors
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.LinkingSeries
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ProductModel
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackInterpretations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackTypes
