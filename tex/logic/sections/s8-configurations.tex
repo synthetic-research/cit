@@ -1586,9 +1586,11 @@ sequent are the points that satisfy one closed predicate for each
 interpretation. The series $e^{\pi_{\mathrm{id}}}$ and
 $e^{\pi_{\mathrm{sw}}}$ are uniform by
 Theorem~\ref{cfg:thm-sound-closure}(1). The series of every proof of
-MELL of the sequent is a uniform point in \slack\ types
-(Theorem~\ref{cfg:thm-sound}(1)), hence one of the two by
-Theorem~\ref{cfg:thm-mll}(1), and their mean is neither. The five foci
+MELL of the sequent is a uniform point in \slack\ types at a focus that
+accepts $\emptyconf$ and $2\emptyconf$ (Theorem~\ref{cfg:thm-sound}(1)),
+so it is the series of a proof net (Theorem~\ref{cfg:thm-mll}(2)), of
+weight $0$ or $1$ at each wire, while the mean has the weight $\frac12$ at
+the wires of $\pi_{\mathrm{id}}$. The five foci
 are convex, by Table~\ref{copying:table-foci}: $\widetilde{\Fe}$ accepts
 one scalar; the other four are given by linear conditions on $\aug$, on
 the weight at $\emptyconf$, or on the multiple of $\emptyconf$.
