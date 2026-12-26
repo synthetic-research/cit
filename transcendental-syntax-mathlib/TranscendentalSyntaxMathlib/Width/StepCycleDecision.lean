@@ -27,9 +27,9 @@ satisfies (H), are decided from its clauses and a list of its indices.
 * **The steps and the cycles of the step graph, listed** (`isStepB`, `stepEdgeB`, `stepsOf`,
   `mem_stepsOf`, `cyclesOf`, `mem_cyclesOf`): a cycle is a list of different steps that is a closed
   walk (`isStepCycle_coe_iff`), so the cycles are found among the permutations of the sublists of
-  the list of steps; each appears as each of its rotations. Steps get decidable equality here
-  (`deriving instance DecidableEq for Step`), and the edges of the step graph and the closed walks
-  are decided (`decidableStepEdge`, `decidableIsClosedWalk`).
+  the list of steps; each appears as each of its rotations. The edges of the step graph and the
+  closed walks are decided (`decidableStepEdge`, `decidableIsClosedWalk`); steps derive decidable
+  equality where they are defined, in `Width/WalkMatchings.lean`.
 * **`D_P` and `d_10(P)`, computed** (`cycleHeightOf`, `cycleHeightOf_eq`, `disjointCyclesBoundOf`,
   `disjointCyclesBoundOf_eq`): the largest least height of the solvable matchings of the cycles,
   or `0`, and the `d` of Proposition 7.17(1) for `D := D_P`. They are `cycleHeight` and
@@ -60,9 +60,9 @@ Uses, from the core: `Interaction.unifier`, `Interaction.unifier_principal`,
 `mem_positionsOnR`, `sizeOnR`, `maxPositionsOnR`, `positionCount`, `instanceBound`, `keyBound`,
 `cycleRankBound`), `Width/TreeSummaries.lean` (`linkB`, `linkB_iff`, `summaryCheck`,
 `summaryCheck_iff`), `Width/ShiftGradedHypothesis.lean` (`positionOnB`, `positionOnB_iff`,
-`IndexList`), `Width/OneSymbolData.lean` (`argAt`), `Width/RouteFlows.lean` (`PositionOn`,
-`lt_length_of_literalAt`), `Width/Cells.lean` (`HasGroundUnifier`), `Width/Matchings.lean`
-(`SatisfiesH`, `SatisfiesHeight`, `le_foldr_max`, `foldr_max_le`),
+`IndexList`), `Width/RouteFlows.lean` (`argAt`, `PositionOn`, `lt_length_of_literalAt`),
+`Width/Cells.lean` (`HasGroundUnifier`), `Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`,
+`le_foldr_max`, `foldr_max_le`),
 `Unification/CutHeights.lean` (`Principal.height_subst_le`) and `Unification/UnifierHeight.lean`
 (`height_subst_symbol`, `absent_subst_symbol`).
 -/
@@ -277,10 +277,6 @@ theorem cycleRankBoundOf_eq (hidx : ∀ j, j ∈ idx) (D : Nat) :
 end Measures
 
 /-! ## The steps and the cycles of the step graph, listed -/
-
-/- Steps have decidable equality when indices do: the cycles are lists of different steps, and
-they are compared up to rotation. -/
-deriving instance DecidableEq for Step
 
 section Steps
 

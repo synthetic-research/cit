@@ -4604,7 +4604,7 @@
     {
      "name": "Contraction.Matchings.hasGroundUnifier_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/Cells.lean",
-     "line": 408
+     "line": 455
     }
    ],
    "proofs": [
@@ -5011,37 +5011,37 @@
     {
      "name": "Contraction.Matchings.DisjointStepCycles.satisfiesH_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycles.lean",
-     "line": 397
+     "line": 378
     },
     {
      "name": "Contraction.Matchings.disjointCyclesBound",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycles.lean",
-     "line": 389
+     "line": 370
     },
     {
      "name": "Contraction.Matchings.cycleHeight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycles.lean",
-     "line": 326
+     "line": 307
     },
     {
      "name": "Contraction.Matchings.disjointCyclesDecisionOn_eq_some_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 559
+     "line": 555
     },
     {
      "name": "Contraction.Matchings.disjointCyclesDecisionOn_eq_none_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 552
+     "line": 548
     },
     {
      "name": "Contraction.Matchings.cycleHeightOf_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 396
+     "line": 392
     },
     {
      "name": "Contraction.Matchings.disjointCyclesBoundOf_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StepCycleDecision.lean",
-     "line": 418
+     "line": 414
     },
     {
      "name": "Contraction.Matchings.graded_satisfiesH_iff_hgt",
@@ -5066,17 +5066,17 @@
     {
      "name": "Contraction.Matchings.satisfiesH_of_forall_not_hasPosition",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
-     "line": 456
+     "line": 457
     },
     {
      "name": "Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
-     "line": 463
+     "line": 464
     },
     {
      "name": "Contraction.Matchings.hDecisionOn_eq_some_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
-     "line": 595
+     "line": 596
     },
     {
      "name": "Contraction.Matchings.OneSymbol.slots_satisfiesH_iff",
@@ -5408,37 +5408,37 @@
     {
      "name": "Contraction.Matchings.cycleRankBound",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/CycleRankOne.lean",
-     "line": 115
+     "line": 113
     },
     {
      "name": "Contraction.Matchings.satisfiesHeight_of_cycleRankOne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/CycleRankOne.lean",
-     "line": 636
+     "line": 634
     },
     {
      "name": "Contraction.Matchings.uniformHeight_iff_cycleRankOne",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/CycleRankOne.lean",
-     "line": 647
+     "line": 645
     },
     {
      "name": "Contraction.Matchings.connected_cycleRank_one_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WalkMatchings.lean",
-     "line": 986
+     "line": 974
     },
     {
      "name": "Contraction.Matchings.HasGroundUnifier.walkMatching_replicate",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WalkMatchings.lean",
-     "line": 507
+     "line": 498
     },
     {
      "name": "Contraction.Matchings.satisfiesHeight_of_closedWalks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WalkMatchings.lean",
-     "line": 1001
+     "line": 989
     },
     {
      "name": "Contraction.Matchings.uniformHeight_iff_closedWalks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/WalkMatchings.lean",
-     "line": 1015
+     "line": 1003
     }
    ],
    "proofs": [
@@ -5528,12 +5528,12 @@
     {
      "name": "Contraction.Matchings.OneSymbol.satisfiesH_iff_routes",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RouteFlows.lean",
-     "line": 464
+     "line": 469
     },
     {
      "name": "Contraction.Matchings.OneSymbol.satisfiesH_iff_words",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RouteFlows.lean",
-     "line": 507
+     "line": 512
     }
    ],
    "proofs": [
@@ -5928,17 +5928,17 @@
     {
      "name": "Contraction.Matchings.hDecisionOn_eq_some_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
-     "line": 595
+     "line": 596
     },
     {
      "name": "Contraction.Matchings.satisfiesH_of_forall_not_hasPosition",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
-     "line": 456
+     "line": 457
     },
     {
      "name": "Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
-     "line": 463
+     "line": 464
     }
    ],
    "proofs": [
@@ -6235,12 +6235,12 @@
     {
      "name": "Contraction.Matchings.satisfiesH_of_forall_not_hasPosition",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
-     "line": 456
+     "line": 457
     },
     {
      "name": "Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/ShiftGradedHypothesis.lean",
-     "line": 463
+     "line": 464
     }
    ],
    "proofs": [

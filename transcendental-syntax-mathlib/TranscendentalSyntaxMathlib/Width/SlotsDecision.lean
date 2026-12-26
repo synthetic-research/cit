@@ -43,9 +43,9 @@ Uses, from this package: `Width/SlotHeights.lean` (`slots_word_heights_le`,
 `OneSymbol.satisfiesHeight_of_route_heights`), `Width/HeightDecision.lean` (`heightCheck`,
 `OneSymbol.heightCheck_iff`, `positionIndices`, `OneSymbol.mem_positionIndices`),
 `Width/RouteFlows.lean` (`OneSymbol`, `HasPosition`, `literalAt`), `Width/Matchings.lean`
-(`SatisfiesH`, `SatisfiesHeight`, `HeightsAtMost`, `hgt`, `hgt_le`), `Width/Potential.lean`
-(`Residuals.nodes_add_one_le_pow`) and `Unification/UnifierHeight.lean`
-(`Unifiers.nodes_eq_pairs`, `Unifiers.height_le_pairs`).
+(`SatisfiesH`, `SatisfiesHeight`, `HeightsAtMost`, `hgt`, `hgt_le`) and
+`Unification/UnifierHeight.lean` (`Unifiers.nodes_add_one_le_pow`, `Unifiers.nodes_eq_pairs`,
+`Unifiers.height_le_pairs`).
 -/
 
 namespace Contraction
@@ -110,8 +110,8 @@ theorem SlotsOn.le_of_mem_wordSizes [Fintype ι] {c : Cut} (hs : SlotsOn P R E c
   obtain ⟨h₁, h₂⟩ := slots_word_heights_le (J := HasPosition P R) hs
     (js₀ := (Finset.univ : Finset ι).toList) (fun i _ => Finset.mem_toList.mpr (Finset.mem_univ i))
     j js hj hjs u u' hf
-  have e₁ := Residuals.nodes_add_one_le_pow u
-  have e₂ := Residuals.nodes_add_one_le_pow u'
+  have e₁ := Unifiers.nodes_add_one_le_pow u
+  have e₂ := Unifiers.nodes_add_one_le_pow u'
   have p₁ : 2 ^ (height u + 1) ≤ 2 ^ (slotsBound c E (Finset.univ : Finset ι).toList + 1) :=
     Nat.pow_le_pow_right (by omega) (by omega)
   have p₂ : 2 ^ (height u' + 1) ≤ 2 ^ (slotsBound c E (Finset.univ : Finset ι).toList + 1) :=
