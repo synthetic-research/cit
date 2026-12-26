@@ -30,7 +30,8 @@ of two pure terms other than `y`, and a ground term `g` is a *tail* when `g = t[
   and `PureTerm.tailOf_subst` gives them for `s[g/y]` from those of `g`.
 
 The paper's polynomial-time search for the factors is not formalised: the factors and the tail are
-chosen, as the proof of row 5 needs only their existence and uniqueness.
+chosen, as the proof of row 5 (`Width/PureArguments.lean`) needs only their existence and
+uniqueness.
 
 Uses, from the core: `Term`, `Term.subst`, `Term.Absent`, `ResourceOverlay.nodes` and
 `ProtectedFork.height`.
@@ -81,8 +82,8 @@ def height : PureTerm → Nat
 
 @[simp] theorem var_mul (t : PureTerm) : PureTerm.var.mul t = t := rfl
 
-@[simp] theorem pair_mul (a b t : PureTerm) : (PureTerm.pair a b).mul t = .pair (a.mul t) (b.mul t) :=
-  rfl
+@[simp] theorem pair_mul (a b t : PureTerm) :
+    (PureTerm.pair a b).mul t = .pair (a.mul t) (b.mul t) := rfl
 
 @[simp] theorem mul_var : ∀ t : PureTerm, t.mul .var = t
   | .var => rfl
@@ -103,7 +104,8 @@ theorem mul_assoc (b c : PureTerm) : ∀ a : PureTerm, (a.mul b).mul c = a.mul (
 theorem subst_subst (ρ : Nat → Term Symbol) (g : Term Symbol) : ∀ t : PureTerm,
     Term.subst ρ (t.subst g) = t.subst (Term.subst ρ g)
   | .var => rfl
-  | .pair a b => by rw [subst_pair, subst_pair, Term.subst_pair, subst_subst ρ g a, subst_subst ρ g b]
+  | .pair a b => by
+    rw [subst_pair, subst_pair, Term.subst_pair, subst_subst ρ g a, subst_subst ρ g b]
 
 /-- **Heights add**: `hgt(t[g/y]) = hgt(t) + hgt(g)`, as every leaf of `t` is `y`. -/
 theorem height_subst (g : Term Symbol) : ∀ t : PureTerm,
