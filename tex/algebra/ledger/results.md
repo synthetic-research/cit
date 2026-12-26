@@ -39,52 +39,52 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-019](#alg-019) | Proposition 3.11 | Contraction is of order two | Lean | 6 | [sections/s3-contraction.tex:520](../sections/s3-contraction.tex#L520) |
 | [ALG-144](#alg-144) | Remark 3.12 | Order two without square zero | by hand |  | [sections/s3-contraction.tex:554](../sections/s3-contraction.tex#L554) |
 | [ALG-020](#alg-020) | Proposition 3.13 | Laws of contraction | Lean | 16 | [sections/s3-contraction.tex:575](../sections/s3-contraction.tex#L575) |
-| [ALG-021](#alg-021) | Proposition 3.14 | Matching identity | partly Lean | 12 | [sections/s3-contraction.tex:635](../sections/s3-contraction.tex#L635) |
-| [ALG-022](#alg-022) | Theorem 3.15 | Contraction correspondence | partly Lean | 9 | [sections/s3-contraction.tex:728](../sections/s3-contraction.tex#L728) |
-| [ALG-145](#alg-145) | Proposition 3.16 | Coherence does not give locality | by hand |  | [sections/s3-contraction.tex:876](../sections/s3-contraction.tex#L876) |
-| [ALG-023](#alg-023) | Proposition 3.17 | Stellar resolution | Lean | 9 | [sections/s3-contraction.tex:965](../sections/s3-contraction.tex#L965) |
-| [ALG-024](#alg-024) | Proposition 3.18 | Forgetting the labels | Lean | 7 | [sections/s3-contraction.tex:1006](../sections/s3-contraction.tex#L1006) |
-| [ALG-025](#alg-025) | Example 3.19 | Relational contraction |  |  | [sections/s3-contraction.tex:1067](../sections/s3-contraction.tex#L1067) |
-| [ALG-026](#alg-026) | Proposition 3.20 | Commutative unification fails staging | partly Lean | 2 | [sections/s3-contraction.tex:1182](../sections/s3-contraction.tex#L1182) |
-| [ALG-124](#alg-124) | Remark 3.21 | No staged contraction on lists under the two-unifier rule (H1--H3) | partly Lean | 4 | [sections/s3-contraction.tex:1233](../sections/s3-contraction.tex#L1233) |
-| [ALG-125](#alg-125) | Definition 3.22 | Witnessed contraction |  |  | [sections/s3-contraction.tex:1352](../sections/s3-contraction.tex#L1352) |
-| [ALG-126](#alg-126) | Proposition 3.23 | Witnessed contraction is staged | by hand |  | [sections/s3-contraction.tex:1408](../sections/s3-contraction.tex#L1408) |
-| [ALG-127](#alg-127) | Proposition 3.24 | Witnessed contraction averages orientations | by hand |  | [sections/s3-contraction.tex:1450](../sections/s3-contraction.tex#L1450) |
-| [ALG-131](#alg-131) | Remark 3.25 | Ranked lists and pairs | by hand |  | [sections/s3-contraction.tex:1493](../sections/s3-contraction.tex#L1493) |
-| [ALG-210](#alg-210) | Definition 3.26 | Factorisations |  |  | [sections/s3-contraction.tex:1552](../sections/s3-contraction.tex#L1552) |
-| [ALG-211](#alg-211) | Theorem 3.27 | Factorisation contraction is staged | by hand |  | [sections/s3-contraction.tex:1612](../sections/s3-contraction.tex#L1612) |
-| [ALG-212](#alg-212) | Proposition 3.28 | Weights | by hand |  | [sections/s3-contraction.tex:1633](../sections/s3-contraction.tex#L1633) |
-| [ALG-213](#alg-213) | Proposition 3.29 | The order alone | by hand |  | [sections/s3-contraction.tex:1676](../sections/s3-contraction.tex#L1676) |
-| [ALG-218](#alg-218) | Observation 3.30 | The order alone is not staged | other |  | [sections/s3-contraction.tex:1692](../sections/s3-contraction.tex#L1692) |
-| [ALG-221](#alg-221) | Proposition 3.31 | Iterated free extensions | by hand |  | [sections/s3-contraction.tex:1730](../sections/s3-contraction.tex#L1730) |
-| [ALG-223](#alg-223) | Proposition 3.32 | One atom | by hand |  | [sections/s3-contraction.tex:1758](../sections/s3-contraction.tex#L1758) |
-| [ALG-214](#alg-214) | Theorem 3.33 | Agreement | by hand |  | [sections/s3-contraction.tex:1790](../sections/s3-contraction.tex#L1790) |
-| [ALG-222](#alg-222) | Corollary 3.34 | Normal complete intersections | by hand |  | [sections/s3-contraction.tex:1813](../sections/s3-contraction.tex#L1813) |
-| [ALG-300](#alg-300) | Theorem 3.35 | Sums of two one-relation monoids over one element | by hand |  | [sections/s3-contraction.tex:1854](../sections/s3-contraction.tex#L1854) |
-| [ALG-219](#alg-219) | Corollary 3.36 | A complete intersection that is not normal | by hand |  | [sections/s3-contraction.tex:1924](../sections/s3-contraction.tex#L1924) |
-| [ALG-224](#alg-224) | Theorem 3.37 | Rank two | by hand |  | [sections/s3-contraction.tex:1957](../sections/s3-contraction.tex#L1957) |
-| [ALG-225](#alg-225) | Corollary 3.38 | Faces of rank two | by hand |  | [sections/s3-contraction.tex:1984](../sections/s3-contraction.tex#L1984) |
-| [ALG-304](#alg-304) | Corollary 3.39 | Few generators | by hand |  | [sections/s3-contraction.tex:2026](../sections/s3-contraction.tex#L2026) |
-| [ALG-306](#alg-306) | Proposition 3.40 | Independent minimal relations | by hand |  | [sections/s3-contraction.tex:2090](../sections/s3-contraction.tex#L2090) |
-| [ALG-191](#alg-191) | Definition 3.41 | Substitution rules |  |  | [sections/s3-contraction.tex:2188](../sections/s3-contraction.tex#L2188) |
-| [ALG-192](#alg-192) | Theorem 3.42 | The indicator rule | by hand |  | [sections/s3-contraction.tex:2239](../sections/s3-contraction.tex#L2239) |
-| [ALG-200](#alg-200) | Theorem 3.43 | Decomposable theories | by hand |  | [sections/s3-contraction.tex:2322](../sections/s3-contraction.tex#L2322) |
-| [ALG-193](#alg-193) | Theorem 3.44 | Lists modulo a permutation theory | by hand |  | [sections/s3-contraction.tex:2341](../sections/s3-contraction.tex#L2341) |
-| [ALG-201](#alg-201) | Proposition 3.45 | Idempotency and commutativity with a unit | by hand |  | [sections/s3-contraction.tex:2411](../sections/s3-contraction.tex#L2411) |
-| [ALG-204](#alg-204) | Theorem 3.46 | Idempotency and units | by hand |  | [sections/s3-contraction.tex:2468](../sections/s3-contraction.tex#L2468) |
-| [ALG-194](#alg-194) | Proposition 3.47 | Associativity | by hand |  | [sections/s3-contraction.tex:2505](../sections/s3-contraction.tex#L2505) |
-| [ALG-205](#alg-205) | Theorem 3.48 | Associativity, with weights that read the list | by hand |  | [sections/s3-contraction.tex:2590](../sections/s3-contraction.tex#L2590) |
-| [ALG-195](#alg-195) | Proposition 3.49 | Associativity and commutativity | by hand |  | [sections/s3-contraction.tex:2628](../sections/s3-contraction.tex#L2628) |
-| [ALG-215](#alg-215) | Remark 3.50 | No staged contraction on flat lists | by hand |  | [sections/s3-contraction.tex:2684](../sections/s3-contraction.tex#L2684) |
-| [ALG-216](#alg-216) | Proposition 3.51 | A unit, up to mutual instance | by hand |  | [sections/s3-contraction.tex:2766](../sections/s3-contraction.tex#L2766) |
-| [ALG-202](#alg-202) | Remark 3.52 | Variable summands | by hand |  | [sections/s3-contraction.tex:2842](../sections/s3-contraction.tex#L2842) |
-| [ALG-206](#alg-206) | Proposition 3.53 | Single and sum variables | by hand |  | [sections/s3-contraction.tex:2907](../sections/s3-contraction.tex#L2907) |
-| [ALG-196](#alg-196) | Corollary 3.54 | Property (F) and the kinds of unification | by hand |  | [sections/s3-contraction.tex:2968](../sections/s3-contraction.tex#L2968) |
-| [ALG-207](#alg-207) | Theorem 3.55 | Left distributivity | by hand |  | [sections/s3-contraction.tex:3012](../sections/s3-contraction.tex#L3012) |
-| [ALG-217](#alg-217) | Proposition 3.56 | Runs of the procedure | by hand |  | [sections/s3-contraction.tex:3070](../sections/s3-contraction.tex#L3070) |
-| [ALG-208](#alg-208) | Proposition 3.57 | Denominators | by hand |  | [sections/s3-contraction.tex:3107](../sections/s3-contraction.tex#L3107) |
-| [ALG-209](#alg-209) | Remark 3.58 | Undecidable unification, left commutativity | by hand |  | [sections/s3-contraction.tex:3145](../sections/s3-contraction.tex#L3145) |
-| [ALG-220](#alg-220) | Observation 3.59 | Further separating instances | other |  | [sections/s3-contraction.tex:3189](../sections/s3-contraction.tex#L3189) |
+| [ALG-021](#alg-021) | Proposition 3.14 | Matching identity | partly Lean | 21 | [sections/s3-contraction.tex:635](../sections/s3-contraction.tex#L635) |
+| [ALG-022](#alg-022) | Theorem 3.15 | Contraction correspondence | partly Lean | 19 | [sections/s3-contraction.tex:745](../sections/s3-contraction.tex#L745) |
+| [ALG-145](#alg-145) | Proposition 3.16 | Coherence does not give locality | by hand |  | [sections/s3-contraction.tex:915](../sections/s3-contraction.tex#L915) |
+| [ALG-023](#alg-023) | Proposition 3.17 | Stellar resolution | Lean | 9 | [sections/s3-contraction.tex:1004](../sections/s3-contraction.tex#L1004) |
+| [ALG-024](#alg-024) | Proposition 3.18 | Forgetting the labels | Lean | 7 | [sections/s3-contraction.tex:1045](../sections/s3-contraction.tex#L1045) |
+| [ALG-025](#alg-025) | Example 3.19 | Relational contraction |  |  | [sections/s3-contraction.tex:1106](../sections/s3-contraction.tex#L1106) |
+| [ALG-026](#alg-026) | Proposition 3.20 | Commutative unification fails staging | partly Lean | 2 | [sections/s3-contraction.tex:1221](../sections/s3-contraction.tex#L1221) |
+| [ALG-124](#alg-124) | Remark 3.21 | No staged contraction on lists under the two-unifier rule (H1--H3) | partly Lean | 4 | [sections/s3-contraction.tex:1272](../sections/s3-contraction.tex#L1272) |
+| [ALG-125](#alg-125) | Definition 3.22 | Witnessed contraction |  |  | [sections/s3-contraction.tex:1391](../sections/s3-contraction.tex#L1391) |
+| [ALG-126](#alg-126) | Proposition 3.23 | Witnessed contraction is staged | by hand |  | [sections/s3-contraction.tex:1447](../sections/s3-contraction.tex#L1447) |
+| [ALG-127](#alg-127) | Proposition 3.24 | Witnessed contraction averages orientations | by hand |  | [sections/s3-contraction.tex:1489](../sections/s3-contraction.tex#L1489) |
+| [ALG-131](#alg-131) | Remark 3.25 | Ranked lists and pairs | by hand |  | [sections/s3-contraction.tex:1532](../sections/s3-contraction.tex#L1532) |
+| [ALG-210](#alg-210) | Definition 3.26 | Factorisations |  |  | [sections/s3-contraction.tex:1591](../sections/s3-contraction.tex#L1591) |
+| [ALG-211](#alg-211) | Theorem 3.27 | Factorisation contraction is staged | by hand |  | [sections/s3-contraction.tex:1651](../sections/s3-contraction.tex#L1651) |
+| [ALG-212](#alg-212) | Proposition 3.28 | Weights | by hand |  | [sections/s3-contraction.tex:1672](../sections/s3-contraction.tex#L1672) |
+| [ALG-213](#alg-213) | Proposition 3.29 | The order alone | by hand |  | [sections/s3-contraction.tex:1715](../sections/s3-contraction.tex#L1715) |
+| [ALG-218](#alg-218) | Observation 3.30 | The order alone is not staged | other |  | [sections/s3-contraction.tex:1731](../sections/s3-contraction.tex#L1731) |
+| [ALG-221](#alg-221) | Proposition 3.31 | Iterated free extensions | by hand |  | [sections/s3-contraction.tex:1769](../sections/s3-contraction.tex#L1769) |
+| [ALG-223](#alg-223) | Proposition 3.32 | One atom | by hand |  | [sections/s3-contraction.tex:1797](../sections/s3-contraction.tex#L1797) |
+| [ALG-214](#alg-214) | Theorem 3.33 | Agreement | by hand |  | [sections/s3-contraction.tex:1829](../sections/s3-contraction.tex#L1829) |
+| [ALG-222](#alg-222) | Corollary 3.34 | Normal complete intersections | by hand |  | [sections/s3-contraction.tex:1852](../sections/s3-contraction.tex#L1852) |
+| [ALG-300](#alg-300) | Theorem 3.35 | Sums of two one-relation monoids over one element | by hand |  | [sections/s3-contraction.tex:1893](../sections/s3-contraction.tex#L1893) |
+| [ALG-219](#alg-219) | Corollary 3.36 | A complete intersection that is not normal | by hand |  | [sections/s3-contraction.tex:1963](../sections/s3-contraction.tex#L1963) |
+| [ALG-224](#alg-224) | Theorem 3.37 | Rank two | by hand |  | [sections/s3-contraction.tex:1996](../sections/s3-contraction.tex#L1996) |
+| [ALG-225](#alg-225) | Corollary 3.38 | Faces of rank two | by hand |  | [sections/s3-contraction.tex:2023](../sections/s3-contraction.tex#L2023) |
+| [ALG-304](#alg-304) | Corollary 3.39 | Few generators | by hand |  | [sections/s3-contraction.tex:2065](../sections/s3-contraction.tex#L2065) |
+| [ALG-306](#alg-306) | Proposition 3.40 | Independent minimal relations | by hand |  | [sections/s3-contraction.tex:2129](../sections/s3-contraction.tex#L2129) |
+| [ALG-191](#alg-191) | Definition 3.41 | Substitution rules |  |  | [sections/s3-contraction.tex:2227](../sections/s3-contraction.tex#L2227) |
+| [ALG-192](#alg-192) | Theorem 3.42 | The indicator rule | by hand |  | [sections/s3-contraction.tex:2278](../sections/s3-contraction.tex#L2278) |
+| [ALG-200](#alg-200) | Theorem 3.43 | Decomposable theories | by hand |  | [sections/s3-contraction.tex:2361](../sections/s3-contraction.tex#L2361) |
+| [ALG-193](#alg-193) | Theorem 3.44 | Lists modulo a permutation theory | by hand |  | [sections/s3-contraction.tex:2380](../sections/s3-contraction.tex#L2380) |
+| [ALG-201](#alg-201) | Proposition 3.45 | Idempotency and commutativity with a unit | by hand |  | [sections/s3-contraction.tex:2450](../sections/s3-contraction.tex#L2450) |
+| [ALG-204](#alg-204) | Theorem 3.46 | Idempotency and units | by hand |  | [sections/s3-contraction.tex:2507](../sections/s3-contraction.tex#L2507) |
+| [ALG-194](#alg-194) | Proposition 3.47 | Associativity | by hand |  | [sections/s3-contraction.tex:2544](../sections/s3-contraction.tex#L2544) |
+| [ALG-205](#alg-205) | Theorem 3.48 | Associativity, with weights that read the list | by hand |  | [sections/s3-contraction.tex:2629](../sections/s3-contraction.tex#L2629) |
+| [ALG-195](#alg-195) | Proposition 3.49 | Associativity and commutativity | by hand |  | [sections/s3-contraction.tex:2667](../sections/s3-contraction.tex#L2667) |
+| [ALG-215](#alg-215) | Remark 3.50 | No staged contraction on flat lists | by hand |  | [sections/s3-contraction.tex:2723](../sections/s3-contraction.tex#L2723) |
+| [ALG-216](#alg-216) | Proposition 3.51 | A unit, up to mutual instance | by hand |  | [sections/s3-contraction.tex:2805](../sections/s3-contraction.tex#L2805) |
+| [ALG-202](#alg-202) | Remark 3.52 | Variable summands | by hand |  | [sections/s3-contraction.tex:2881](../sections/s3-contraction.tex#L2881) |
+| [ALG-206](#alg-206) | Proposition 3.53 | Single and sum variables | by hand |  | [sections/s3-contraction.tex:2946](../sections/s3-contraction.tex#L2946) |
+| [ALG-196](#alg-196) | Corollary 3.54 | Property (F) and the kinds of unification | by hand |  | [sections/s3-contraction.tex:3007](../sections/s3-contraction.tex#L3007) |
+| [ALG-207](#alg-207) | Theorem 3.55 | Left distributivity | by hand |  | [sections/s3-contraction.tex:3051](../sections/s3-contraction.tex#L3051) |
+| [ALG-217](#alg-217) | Proposition 3.56 | Runs of the procedure | by hand |  | [sections/s3-contraction.tex:3109](../sections/s3-contraction.tex#L3109) |
+| [ALG-208](#alg-208) | Proposition 3.57 | Denominators | by hand |  | [sections/s3-contraction.tex:3146](../sections/s3-contraction.tex#L3146) |
+| [ALG-209](#alg-209) | Remark 3.58 | Undecidable unification, left commutativity | by hand |  | [sections/s3-contraction.tex:3184](../sections/s3-contraction.tex#L3184) |
+| [ALG-220](#alg-220) | Observation 3.59 | Further separating instances | other |  | [sections/s3-contraction.tex:3228](../sections/s3-contraction.tex#L3228) |
 | [ALG-027](#alg-027) | Definition 4.1 | Expectation and execution |  |  | [sections/s4-execution.tex:99](../sections/s4-execution.tex#L99) |
 | [ALG-028](#alg-028) | Proposition 4.2 | Expectation of a configuration | partly Lean | 5 | [sections/s4-execution.tex:148](../sections/s4-execution.tex#L148) |
 | [ALG-029](#alg-029) | Corollary 4.3 | Completeness forgets labels | by hand |  | [sections/s4-execution.tex:200](../sections/s4-execution.tex#L200) |
@@ -980,9 +980,9 @@ completeness projection, and~(3) for $G \in \series{\Free{B}}$.
 <a id="alg-021"></a>
 
 - Label `prop:matching`; [sections/s3-contraction.tex:635–651](../sections/s3-contraction.tex#L635); Section 3.3 (Contraction and fusion).
-- Proofs: [sections/s3-contraction.tex:676–685](../sections/s3-contraction.tex#L676).
-- Status: partly Lean: in every linear contraction system under (C1) and the standing axiom (C2), for marks in the field, the two displays in Lambda(K), with the averaged value Contraction.LinearContractionSystem.averagedValue, Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow and Contraction.LinearContractionSystem.locExp_classWeighted_single, and under (C4) Contraction.LinearContractionSystem.averagedValue_of_staged, at main 40bb0418; for D_B, the sums over the matchings on B, each with m(N) = 1, Contraction.LinearContractionSystem.markProd_indicator_smul, Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow and Contraction.LinearContractionSystem.locExp_classContraction_single, at main d06b6e19; in stellar resolution, the system of Proposition prop:contraction-stellar(1), whose algebra is Lambda, Contraction.labelledAlgEquiv, with infinitely many positions over a characteristic-zero field, every labelled configuration being given on positions, Contraction.PlacedLabelledConfiguration.exists_forget_eq, at main 3564332f, e^{D_B} K is the sum of K/M over the solvable matchings M on B, Contraction.locExp_labelledContraction_single, at main d06b6e19; the same in Alg, stellar resolution without labels, Contraction.contraction_pow_ofFamily and Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: marks in k[tau], proof in the paper; computed indirectly, through checks C1 to C3 and L1 of the checks appendix
-- Lean: [`Contraction.LinearContractionSystem.averagedValue`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean#L170), [`Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean#L438), [`Contraction.LinearContractionSystem.locExp_classWeighted_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean#L449), [`Contraction.LinearContractionSystem.averagedValue_of_staged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean#L472), [`Contraction.LinearContractionSystem.markProd_indicator_smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean#L76), [`Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean#L92), [`Contraction.LinearContractionSystem.locExp_classContraction_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean#L106), [`Contraction.labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L345), [`Contraction.PlacedLabelledConfiguration.exists_forget_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L138), [`Contraction.locExp_labelledContraction_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledMatchingIdentity.lean#L66), [`Contraction.contraction_pow_ofFamily`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L541), [`Contraction.locExp_contraction_ofFamily`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L575).
+- Proofs: [sections/s3-contraction.tex:693–702](../sections/s3-contraction.tex#L693).
+- Status: partly Lean: in every linear contraction system under (C1) and the standing axiom (C2), for marks in the field, the two displays in Lambda(K), with the averaged value Contraction.LinearContractionSystem.averagedValue, Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow and Contraction.LinearContractionSystem.locExp_classWeighted_single, and under (C4) Contraction.LinearContractionSystem.averagedValue_of_staged, at main 40bb0418; for marks in k[tau], read in its field of fractions k(tau), on the base change of the system to a field L that contains k, Contraction.LinearContractionSystem.baseChange, which keeps (C1) and (C2), Contraction.LinearContractionSystem.TypesKept.baseChange and Contraction.LinearContractionSystem.Natural.baseChange, and whose algebra is Lambda(K) with its coefficients read in L, Contraction.LinearContractionSystem.classAlgebraMap, with the same classes and averaged values, Contraction.LinearContractionSystem.toClassAlgebra_baseChange_single and Contraction.LinearContractionSystem.averagedValue_baseChange, the two displays for marks in L, Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow_baseChange and Contraction.LinearContractionSystem.locExp_classWeighted_single_baseChange, and for marks in k[tau], with L = k(tau), Contraction.LinearContractionSystem.locExp_classWeighted_single_polynomial, at main 4ce604ed; for D_B, the sums over the matchings on B, each with m(N) = 1, Contraction.LinearContractionSystem.markProd_indicator_smul, Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow and Contraction.LinearContractionSystem.locExp_classContraction_single, at main d06b6e19; in stellar resolution, the system of Proposition prop:contraction-stellar(1), whose algebra is Lambda, Contraction.labelledAlgEquiv, with infinitely many positions over a characteristic-zero field, every labelled configuration being given on positions, Contraction.PlacedLabelledConfiguration.exists_forget_eq, at main 3564332f, e^{D_B} K is the sum of K/M over the solvable matchings M on B, Contraction.locExp_labelledContraction_single, at main d06b6e19; the same in Alg, stellar resolution without labels, Contraction.contraction_pow_ofFamily and Contraction.locExp_contraction_ofFamily, at main 5614c167; by hand: for marks in k[tau], the displays in Lambda(K)[tau], from those read in k(tau): the coefficient map is injective and commutes with D_m; computed indirectly, through checks C1 to C3 and L1 of the checks appendix
+- Lean: [`Contraction.LinearContractionSystem.averagedValue`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean#L170), [`Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean#L438), [`Contraction.LinearContractionSystem.locExp_classWeighted_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean#L449), [`Contraction.LinearContractionSystem.averagedValue_of_staged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean#L472), [`Contraction.LinearContractionSystem.baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L63), [`Contraction.LinearContractionSystem.TypesKept.baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L77), [`Contraction.LinearContractionSystem.Natural.baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L81), [`Contraction.LinearContractionSystem.classAlgebraMap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L113), [`Contraction.LinearContractionSystem.toClassAlgebra_baseChange_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L148), [`Contraction.LinearContractionSystem.averagedValue_baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L198), [`Contraction.LinearContractionSystem.inv_factorial_smul_classWeighted_pow_baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L210), [`Contraction.LinearContractionSystem.locExp_classWeighted_single_baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L224), [`Contraction.LinearContractionSystem.locExp_classWeighted_single_polynomial`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L237), [`Contraction.LinearContractionSystem.markProd_indicator_smul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean#L76), [`Contraction.LinearContractionSystem.inv_factorial_smul_classContraction_pow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean#L92), [`Contraction.LinearContractionSystem.locExp_classContraction_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionLaws.lean#L106), [`Contraction.labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L345), [`Contraction.PlacedLabelledConfiguration.exists_forget_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L138), [`Contraction.locExp_labelledContraction_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledMatchingIdentity.lean#L66), [`Contraction.contraction_pow_ofFamily`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L541), [`Contraction.locExp_contraction_ofFamily`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Operator.lean#L575).
 - Cites: [Lemma 3.2](#alg-014).
 - Cited by: [Theorem 3.15](#alg-022), [Proposition 3.16](#alg-145), [Proposition 3.20](#alg-026), [Proposition 4.2](#alg-028), [Proposition 4.20](#alg-152).
 - Fingerprint `6e607af734ebeb0d`, proofs `93b3ca1ece1cbc10`.
@@ -1009,10 +1009,10 @@ and the same holds in $\Alg$.
 
 <a id="alg-022"></a>
 
-- Label `thm:contraction-correspondence`; [sections/s3-contraction.tex:728–751](../sections/s3-contraction.tex#L728); Section 3.4 (The correspondence and the axioms).
-- Proofs: [sections/s3-contraction.tex:772–855](../sections/s3-contraction.tex#L772).
-- Status: partly Lean: for marks in the field, on the class algebra with infinitely many positions over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp, over the connected interactions Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions with the weights, degrees and values of Contraction.LinearContractionSystem.GroupoidOver.connectedValued, finite in each degree, Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_pairsValued; for cp_{B,R} e^{D_B}, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation, with Contraction.LinearContractionSystem.GroupoidOver.isInteraction_selectionOn_iff and Contraction.LinearContractionSystem.GroupoidOver.connectedValued_selectionOn_weight; under (C4), Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged; under (C4) and (U), that val(Gamma) is 0 or the class of one configuration, the residual, Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary; at main 40bb0418; by hand: marks in k[tau], and, under (C4) and (U), that the classes with nonzero value are those of Paper I's execution Int_{bar sigma}(X), proof in the paper
-- Lean: [`Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L244), [`Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean#L101), [`Contraction.LinearContractionSystem.GroupoidOver.connectedValued`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean#L163), [`Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_pairsValued`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean#L147), [`Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L266), [`Contraction.LinearContractionSystem.GroupoidOver.isInteraction_selectionOn_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L212), [`Contraction.LinearContractionSystem.GroupoidOver.connectedValued_selectionOn_weight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L255), [`Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L283), [`Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L291).
+- Label `thm:contraction-correspondence`; [sections/s3-contraction.tex:745–768](../sections/s3-contraction.tex#L745); Section 3.4 (The correspondence and the axioms).
+- Proofs: [sections/s3-contraction.tex:811–894](../sections/s3-contraction.tex#L811).
+- Status: partly Lean: for marks in the field, on the class algebra with infinitely many positions over a characteristic-zero field, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp, over the connected interactions Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions with the weights, degrees and values of Contraction.LinearContractionSystem.GroupoidOver.connectedValued, finite in each degree, Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_pairsValued; for cp_{B,R} e^{D_B}, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation, with Contraction.LinearContractionSystem.GroupoidOver.isInteraction_selectionOn_iff and Contraction.LinearContractionSystem.GroupoidOver.connectedValued_selectionOn_weight; under (C4), Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged; under (C4) and (U), that val(Gamma) is 0 or the class of one configuration, the residual, Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary; at main 40bb0418; for marks in every characteristic-zero field L that contains k, with infinitely many positions, on the base change of the system, Contraction.LinearContractionSystem.baseChange, which keeps (C1) to (C3), Contraction.LinearContractionSystem.TypesKept.baseChange, Contraction.LinearContractionSystem.Natural.baseChange and Contraction.LinearContractionSystem.Local.baseChange, with X over its configurations and its weights read in L, Contraction.LinearContractionSystem.GroupoidOver.baseChange, whose series is mu(X) read in L, Contraction.LinearContractionSystem.GroupoidOver.series_baseChange, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_baseChange, over the connected interactions of X with the weights m(N) w(Gamma), Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_weight, and the values val(Gamma) of the system, Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_value, to which the statements under (C4) and under (C4) and (U) apply; for marks in k[tau], read in its field of fractions k(tau), a characteristic-zero field that contains k, with infinitely many positions, Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_polynomial, at main 4ce604ed; by hand: for marks in k[tau], the passage from Lambda(K_{k(tau)})[[z]] to the paper's Lambda(K)[tau][[z]]: the coefficient map along k[tau] -> k(tau) is injective and commutes with D_m, cp_q and products, and with exp and log applied coefficientwise; under (C4) and (U), that the classes with nonzero value are those of Paper I's execution Int_{bar sigma}(X), proof in the paper
+- Lean: [`Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L244), [`Contraction.LinearContractionSystem.GroupoidOver.ConnectedInteractions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean#L101), [`Contraction.LinearContractionSystem.GroupoidOver.connectedValued`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean#L163), [`Contraction.LinearContractionSystem.GroupoidOver.finiteInEachDegree_pairsValued`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean#L147), [`Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_algebraExpectation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L266), [`Contraction.LinearContractionSystem.GroupoidOver.isInteraction_selectionOn_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L212), [`Contraction.LinearContractionSystem.GroupoidOver.connectedValued_selectionOn_weight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L255), [`Contraction.LinearContractionSystem.GroupoidOver.famValue_of_staged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L283), [`Contraction.LinearContractionSystem.GroupoidOver.famValue_of_unitary`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionCorrespondence.lean#L291), [`Contraction.LinearContractionSystem.baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L63), [`Contraction.LinearContractionSystem.TypesKept.baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L77), [`Contraction.LinearContractionSystem.Natural.baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L81), [`Contraction.LinearContractionSystem.Local.baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChange.lean#L86), [`Contraction.LinearContractionSystem.GroupoidOver.baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean#L90), [`Contraction.LinearContractionSystem.GroupoidOver.series_baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean#L100), [`Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_baseChange`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean#L152), [`Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_weight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean#L126), [`Contraction.LinearContractionSystem.GroupoidOver.connectedValued_baseChange_value`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean#L136), [`Contraction.LinearContractionSystem.GroupoidOver.seriesLog_coefficientwise_seriesExp_polynomial`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/BaseChangeCorrespondence.lean#L170).
 - Cites: [Proposition 3.14](#alg-021), [Lemma 3.2](#alg-014).
 - Cited by: [Proposition 3.16](#alg-145), [Example 3.19](#alg-025), [Proposition 3.20](#alg-026), [Proposition 4.22](#alg-041), [Theorem 6.14](#alg-155), [Theorem 7.38](#alg-159).
 - Fingerprint `5b60ab16039048a3`, proofs `6da08813c505c34e`.
@@ -1045,7 +1045,7 @@ the residual.
 
 <a id="alg-145"></a>
 
-- Label `prop:coherence-not-locality`; [sections/s3-contraction.tex:876–913](../sections/s3-contraction.tex#L876); Section 3.4 (The correspondence and the axioms).
+- Label `prop:coherence-not-locality`; [sections/s3-contraction.tex:915–952](../sections/s3-contraction.tex#L915); Section 3.4 (The correspondence and the axioms).
 - Proofs: [sections/app-proofs-contraction.tex:240–301](../sections/app-proofs-contraction.tex#L240).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.6](#alg-143), [Theorem 3.15](#alg-022), [Proposition 3.14](#alg-021).
@@ -1093,7 +1093,7 @@ let
 
 <a id="alg-023"></a>
 
-- Label `prop:contraction-stellar`; [sections/s3-contraction.tex:965–984](../sections/s3-contraction.tex#L965); Section 3.5 (Instances).
+- Label `prop:contraction-stellar`; [sections/s3-contraction.tex:1004–1023](../sections/s3-contraction.tex#L1004); Section 3.5 (Instances).
 - Proofs: [sections/app-proofs-contraction.tex:349–362](../sections/app-proofs-contraction.tex#L349).
 - Status: Lean: (2), the system and its axioms with at least two positions, Contraction.listSystem_axioms, and cp_{B,Types} = cp_B, Contraction.forgetLinear_project_univ, at main d7d539f7, and its algebra with infinitely many positions, as an algebra isomorphism, Contraction.classAlgEquiv, at main 30e8bfc0; (1), the system, Contraction.labelledSystem, and its axioms with at least two positions, Contraction.labelledSystem_axioms, at main 3564332f, and its algebra with infinitely many positions, the labelled configuration algebra of Definition def:algebra, Contraction.labelledAlgEquiv, with D_B and cp_{B,R} on it given by Definition def:contraction, Contraction.labelledContraction and Contraction.labelledProjection, where cp_{B,R} is the requirement projection of Definition def:requirement, Contraction.labelledProjection_single, at main 3564332f
 - Lean: [`Contraction.listSystem_axioms`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ListContractionSystem.lean#L297), [`Contraction.forgetLinear_project_univ`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetPositions.lean#L351), [`Contraction.classAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/OrderTwo.lean#L84), [`Contraction.labelledSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean#L75), [`Contraction.labelledSystem_axioms`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledContractionSystem.lean#L315), [`Contraction.labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L345), [`Contraction.labelledContraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L385), [`Contraction.labelledProjection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L400), [`Contraction.labelledProjection_single`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L416).
@@ -1126,8 +1126,8 @@ let
 
 <a id="alg-024"></a>
 
-- Label `prop:forget`; [sections/s3-contraction.tex:1006–1013](../sections/s3-contraction.tex#L1006); Section 3.5 (Instances).
-- Proofs: [sections/s3-contraction.tex:1029–1035](../sections/s3-contraction.tex#L1029).
+- Label `prop:forget`; [sections/s3-contraction.tex:1045–1052](../sections/s3-contraction.tex#L1045); Section 3.5 (Instances).
+- Proofs: [sections/s3-contraction.tex:1068–1074](../sections/s3-contraction.tex#L1068).
 - Status: Lean: on the labelled configuration algebra of Definition def:algebra, with D_B on it from Proposition prop:contraction-stellar(1) and on the configuration algebra that of Proposition prop:contraction-stellar(2), the contraction operator of the list model by Contraction.classAlgEquiv_classContraction, at main 30e8bfc0, with infinitely many positions: Forget, Contraction.forgetLabelsAlg, commutes with D_B, Contraction.forgetLabelsAlg_labelledContraction, coefficientwise on the series, Contraction.coefficientwise_forgetLabelsAlg_labelledContraction, and the bracket, Contraction.forgetLabelsAlg_fusionBracket, at main 3564332f, from the same on the algebras of the two systems, Contraction.forgetLabels_classContraction, and on formal combinations, Contraction.mapDomain_values_contraction, at main 3564332f; computed, check L6 of the checks appendix (with freezing)
 - Lean: [`Contraction.classAlgEquiv_classContraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/OrderTwo.lean#L110), [`Contraction.forgetLabelsAlg`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledConfiguration.lean#L586), [`Contraction.forgetLabelsAlg_labelledContraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L430), [`Contraction.coefficientwise_forgetLabelsAlg_labelledContraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L441), [`Contraction.forgetLabelsAlg_fusionBracket`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L454), [`Contraction.forgetLabels_classContraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabels.lean#L359), [`Contraction.mapDomain_values_contraction`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabels.lean#L264).
 - Cites: [Lemma 2.6](#alg-007), [Proposition 2.8](#alg-009).
@@ -1147,7 +1147,7 @@ For every set of symbols $B$, and with no condition on any requirement,
 
 <a id="alg-025"></a>
 
-- Label `ex:contraction-relational`; [sections/s3-contraction.tex:1067–1124](../sections/s3-contraction.tex#L1067); Section 3.5 (Instances).
+- Label `ex:contraction-relational`; [sections/s3-contraction.tex:1106–1163](../sections/s3-contraction.tex#L1106); Section 3.5 (Instances).
 - Cites: [Theorem 3.15](#alg-022).
 - Fingerprint `e34d5d6b526d1e7d`.
 
@@ -1214,7 +1214,7 @@ logarithm of a determinant comes with counts, not with sets.
 
 <a id="alg-026"></a>
 
-- Label `prop:contraction-commutative`; [sections/s3-contraction.tex:1182–1201](../sections/s3-contraction.tex#L1182); Section 3.6 (Separating instances).
+- Label `prop:contraction-commutative`; [sections/s3-contraction.tex:1221–1240](../sections/s3-contraction.tex#L1221); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:364–411](../sections/app-proofs-contraction.tex#L364).
 - Status: partly Lean: under the specified contraction rules, Contraction.ListObstruction.contract_C₃_orders and Contraction.LinearContractionSystem.OnCommutativeLists.not_stagedAt_of_unifiers; the concrete system satisfying those rules and the series values are by hand.
 - Lean: [`Contraction.ListObstruction.contract_C₃_orders`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1078), [`Contraction.LinearContractionSystem.OnCommutativeLists.not_stagedAt_of_unifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1180).
@@ -1246,7 +1246,7 @@ $S_{\{\sy a, \sy b\}}$ are $2$, $1$ and $\frac32$.
 
 <a id="alg-124"></a>
 
-- Label `rem:contraction-lists`; [sections/s3-contraction.tex:1233–1286](../sections/s3-contraction.tex#L1233); Section 3.6 (Separating instances).
+- Label `rem:contraction-lists`; [sections/s3-contraction.tex:1272–1325](../sections/s3-contraction.tex#L1272); Section 3.6 (Separating instances).
 - Status: partly Lean: the H1--H3 conditional obstruction for a commutative binary symbol and at least seven positions, Contraction.LinearContractionSystem.OnCommutativeLists.not_staged; also for configuration-dependent weights, Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_decomposes. The concrete commutative contraction and mean satisfying H1--H3 are not proved in Lean; the conditional instances are Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_unifiers and Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_mean.
 - Lean: [`Contraction.LinearContractionSystem.OnCommutativeLists.not_staged`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1153), [`Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_decomposes`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1142), [`Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_unifiers`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1161), [`Contraction.LinearContractionSystem.OnCommutativeLists.not_staged_of_mean`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean#L1169).
 - Cited by: [Remark 3.25](#alg-131), [Definition 3.41](#alg-191), [Theorem 3.44](#alg-193).
@@ -1311,7 +1311,7 @@ $\alpha = \beta$, a contradiction.
 
 <a id="alg-125"></a>
 
-- Label `def:contraction-witnessed`; [sections/s3-contraction.tex:1352–1389](../sections/s3-contraction.tex#L1352); Section 3.6 (Separating instances).
+- Label `def:contraction-witnessed`; [sections/s3-contraction.tex:1391–1428](../sections/s3-contraction.tex#L1391); Section 3.6 (Separating instances).
 - Cited by: [Proposition 3.53](#alg-206).
 - Fingerprint `924dc65ec4f2f441`.
 
@@ -1358,7 +1358,7 @@ $0^0 := 1$.
 
 <a id="alg-126"></a>
 
-- Label `prop:contraction-witnessed`; [sections/s3-contraction.tex:1408–1416](../sections/s3-contraction.tex#L1408); Section 3.6 (Separating instances).
+- Label `prop:contraction-witnessed`; [sections/s3-contraction.tex:1447–1455](../sections/s3-contraction.tex#L1447); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:545–682](../sections/app-proofs-contraction.tex#L545).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.2](#alg-129), [Lemma A.1](#alg-128), [Lemma A.3](#alg-130).
@@ -1378,7 +1378,7 @@ other symbols and $\nu_f = 1$ for all.
 
 <a id="alg-127"></a>
 
-- Label `prop:contraction-averages`; [sections/s3-contraction.tex:1450–1475](../sections/s3-contraction.tex#L1450); Section 3.6 (Separating instances).
+- Label `prop:contraction-averages`; [sections/s3-contraction.tex:1489–1514](../sections/s3-contraction.tex#L1489); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:684–783](../sections/app-proofs-contraction.tex#L684).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#alg-023), [Proposition 3.23](#alg-126).
@@ -1416,7 +1416,7 @@ U \Avg(S_B) = (U \Avg S)_B \in \series{\Alg}.
 
 <a id="alg-131"></a>
 
-- Label `rem:contraction-ranked`; [sections/s3-contraction.tex:1493–1523](../sections/s3-contraction.tex#L1493); Section 3.6 (Separating instances).
+- Label `rem:contraction-ranked`; [sections/s3-contraction.tex:1532–1562](../sections/s3-contraction.tex#L1532); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Cites: [Proposition 3.24](#alg-127), [Proposition 3.20](#alg-026), [Remark 3.21](#alg-124).
 - Fingerprint `e8e20762ce80a8f6`.
@@ -1457,7 +1457,7 @@ contraction are statements about ranked lists.
 
 <a id="alg-210"></a>
 
-- Label `def:contraction-factorisations`; [sections/s3-contraction.tex:1552–1581](../sections/s3-contraction.tex#L1552); Section 3.6 (Separating instances).
+- Label `def:contraction-factorisations`; [sections/s3-contraction.tex:1591–1620](../sections/s3-contraction.tex#L1591); Section 3.6 (Separating instances).
 - Fingerprint `9defd5ae8e7e401b`.
 
 ```latex
@@ -1495,7 +1495,7 @@ restricted to the variables of $K'\theta_f$.
 
 <a id="alg-211"></a>
 
-- Label `thm:contraction-factorisations`; [sections/s3-contraction.tex:1612–1619](../sections/s3-contraction.tex#L1612); Section 3.6 (Separating instances).
+- Label `thm:contraction-factorisations`; [sections/s3-contraction.tex:1651–1658](../sections/s3-contraction.tex#L1651); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:794–900](../sections/app-proofs-contraction.tex#L794).
 - Status: by hand, proof in the paper
 - Fingerprint `0be19f17ac5524bc`, proofs `13a9f229b505f838`.
@@ -1512,7 +1512,7 @@ annotations lie in $\mathbb N^A$.
 
 <a id="alg-212"></a>
 
-- Label `prop:contraction-factorisation-weights`; [sections/s3-contraction.tex:1633–1648](../sections/s3-contraction.tex#L1633); Section 3.6 (Separating instances).
+- Label `prop:contraction-factorisation-weights`; [sections/s3-contraction.tex:1672–1687](../sections/s3-contraction.tex#L1672); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:902–974](../sections/app-proofs-contraction.tex#L902).
 - Status: by hand, proof in the paper
 - Cited by: [Proposition 3.29](#alg-213), [Theorem 3.33](#alg-214), [Lemma A.5](#alg-302).
@@ -1539,7 +1539,7 @@ permutations $\pi$ of $Z$ with $C\pi = C$ and $\pi L = L$.
 
 <a id="alg-213"></a>
 
-- Label `prop:contraction-order-only`; [sections/s3-contraction.tex:1676–1681](../sections/s3-contraction.tex#L1676); Section 3.6 (Separating instances).
+- Label `prop:contraction-order-only`; [sections/s3-contraction.tex:1715–1720](../sections/s3-contraction.tex#L1715); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:976–1017](../sections/app-proofs-contraction.tex#L976).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.28](#alg-212).
@@ -1556,7 +1556,7 @@ has $w(g^*) = -1$ and $w^{\le}(g^*) = 0$.
 
 <a id="alg-218"></a>
 
-- Label `obs:contraction-order-only`; [sections/s3-contraction.tex:1692–1700](../sections/s3-contraction.tex#L1692); Section 3.6 (Separating instances).
+- Label `obs:contraction-order-only`; [sections/s3-contraction.tex:1731–1739](../sections/s3-contraction.tex#L1731); Section 3.6 (Separating instances).
 - Status: computed, brute force against the definitions on this list; not among the checks of the checks appendix
 - Fingerprint `2d7dfec68195a953`.
 
@@ -1573,7 +1573,7 @@ on the annotated lists or on the lists that they carry.
 
 <a id="alg-221"></a>
 
-- Label `prop:contraction-iterated-free`; [sections/s3-contraction.tex:1730–1738](../sections/s3-contraction.tex#L1730); Section 3.6 (Separating instances).
+- Label `prop:contraction-iterated-free`; [sections/s3-contraction.tex:1769–1777](../sections/s3-contraction.tex#L1769); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:1296–1410](../sections/app-proofs-contraction.tex#L1296).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.33](#alg-214).
@@ -1593,7 +1593,7 @@ meets none of those of $\beta_j, \dots, \beta_c$.
 
 <a id="alg-223"></a>
 
-- Label `prop:contraction-one-atom`; [sections/s3-contraction.tex:1758–1776](../sections/s3-contraction.tex#L1758); Section 3.6 (Separating instances).
+- Label `prop:contraction-one-atom`; [sections/s3-contraction.tex:1797–1815](../sections/s3-contraction.tex#L1797); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:1019–1068](../sections/app-proofs-contraction.tex#L1019).
 - Status: by hand, proof in the paper
 - Fingerprint `1d23e232460da3a2`, proofs `0935eaa407a3dd12`.
@@ -1622,7 +1622,7 @@ at every annotation with one atom.
 
 <a id="alg-214"></a>
 
-- Label `thm:contraction-agreement`; [sections/s3-contraction.tex:1790–1810](../sections/s3-contraction.tex#L1790); Section 3.6 (Separating instances).
+- Label `thm:contraction-agreement`; [sections/s3-contraction.tex:1829–1849](../sections/s3-contraction.tex#L1829); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:1096–1294](../sections/app-proofs-contraction.tex#L1096).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.28](#alg-212).
@@ -1655,7 +1655,7 @@ $H_0$ are linearly dependent.
 
 <a id="alg-222"></a>
 
-- Label `cor:contraction-normal-ci`; [sections/s3-contraction.tex:1813–1819](../sections/s3-contraction.tex#L1813); Section 3.6 (Separating instances).
+- Label `cor:contraction-normal-ci`; [sections/s3-contraction.tex:1852–1858](../sections/s3-contraction.tex#L1852); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:1412–1508](../sections/app-proofs-contraction.tex#L1412).
 - Status: by hand, proof in the paper; cites Theorem 3.1 of Nakajima (1986)
 - Cites: [Theorem 3.33](#alg-214).
@@ -1673,7 +1673,7 @@ intersection, the case of flat lists, whose monoids are normal.
 
 <a id="alg-300"></a>
 
-- Label `thm:contraction-gluings`; [sections/s3-contraction.tex:1854–1886](../sections/s3-contraction.tex#L1854); Section 3.6 (Separating instances).
+- Label `thm:contraction-gluings`; [sections/s3-contraction.tex:1893–1925](../sections/s3-contraction.tex#L1893); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:1866–1920](../sections/app-proofs-contraction.tex#L1866).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.4](#alg-301), [Theorem 3.33](#alg-214), [Lemma A.6](#alg-303), [Lemma A.5](#alg-302).
@@ -1717,8 +1717,8 @@ $H'_j$ is a free extension of $H'_{j-1}$.
 
 <a id="alg-219"></a>
 
-- Label `cor:contraction-not-normal`; [sections/s3-contraction.tex:1924–1930](../sections/s3-contraction.tex#L1924); Section 3.6 (Separating instances).
-- Proofs: [sections/s3-contraction.tex:1933–1943](../sections/s3-contraction.tex#L1933).
+- Label `cor:contraction-not-normal`; [sections/s3-contraction.tex:1963–1969](../sections/s3-contraction.tex#L1963); Section 3.6 (Separating instances).
+- Proofs: [sections/s3-contraction.tex:1972–1982](../sections/s3-contraction.tex#L1972).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.35](#alg-300), [Theorem 3.33](#alg-214).
 - Fingerprint `9ec7bb2106eef578`, proofs `a38b850743b78033`.
@@ -1734,7 +1734,7 @@ $76 + 78 + 2 \cdot 72 = 298$, and $H$ is not an iterated free extension.
 
 <a id="alg-224"></a>
 
-- Label `thm:contraction-rank-two`; [sections/s3-contraction.tex:1957–1969](../sections/s3-contraction.tex#L1957); Section 3.6 (Separating instances).
+- Label `thm:contraction-rank-two`; [sections/s3-contraction.tex:1996–2008](../sections/s3-contraction.tex#L1996); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:2081–2189](../sections/app-proofs-contraction.tex#L2081).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.8](#alg-227), [Theorem 3.33](#alg-214), [Proposition 3.31](#alg-221), [Lemma A.7](#alg-226), [Corollary 3.34](#alg-222).
@@ -1759,7 +1759,7 @@ agree at the annotation $r_1 + r_2 + r_3$, with one atom.
 
 <a id="alg-225"></a>
 
-- Label `cor:contraction-rank-two-faces`; [sections/s3-contraction.tex:1984–1990](../sections/s3-contraction.tex#L1984); Section 3.6 (Separating instances).
+- Label `cor:contraction-rank-two-faces`; [sections/s3-contraction.tex:2023–2029](../sections/s3-contraction.tex#L2023); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:2191–2205](../sections/app-proofs-contraction.tex#L2191).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.37](#alg-224), [Theorem 3.33](#alg-214), [Corollary 3.34](#alg-222).
@@ -1777,7 +1777,7 @@ intersection contains at most three elements of $B$.
 
 <a id="alg-304"></a>
 
-- Label `cor:contraction-few-generators`; [sections/s3-contraction.tex:2026–2044](../sections/s3-contraction.tex#L2026); Section 3.6 (Separating instances).
+- Label `cor:contraction-few-generators`; [sections/s3-contraction.tex:2065–2083](../sections/s3-contraction.tex#L2065); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:2207–2483](../sections/app-proofs-contraction.tex#L2207).
 - Status: by hand, proof in the paper; cites Proposition 9 of Delorme (1976)
 - Cites: [Theorem 3.35](#alg-300), [Proposition 3.31](#alg-221), [Theorem 3.33](#alg-214), [Corollary 3.34](#alg-222), [Lemma A.8](#alg-227), [Lemma A.4](#alg-301).
@@ -1808,7 +1808,7 @@ Let $H$ be a finitely generated submonoid of $\mathbb N^V$.
 
 <a id="alg-306"></a>
 
-- Label `prop:contraction-independent-relations`; [sections/s3-contraction.tex:2090–2098](../sections/s3-contraction.tex#L2090); Section 3.6 (Separating instances).
+- Label `prop:contraction-independent-relations`; [sections/s3-contraction.tex:2129–2137](../sections/s3-contraction.tex#L2129); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:2527–2624](../sections/app-proofs-contraction.tex#L2527).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 3.39](#alg-304), [Proposition 3.31](#alg-221), [Theorem 3.33](#alg-214), [Lemma A.9](#alg-305).
@@ -1827,7 +1827,7 @@ annotation $72$.
 
 <a id="alg-191"></a>
 
-- Label `def:contraction-substitution`; [sections/s3-contraction.tex:2188–2229](../sections/s3-contraction.tex#L2188); Section 3.6 (Separating instances).
+- Label `def:contraction-substitution`; [sections/s3-contraction.tex:2227–2268](../sections/s3-contraction.tex#L2227); Section 3.6 (Separating instances).
 - Cites: [Lemma 3.2](#alg-014), [Remark 3.21](#alg-124).
 - Fingerprint `ba402e6ec29dcf2c`.
 
@@ -1878,7 +1878,7 @@ $R^V_{s,t}$.
 
 <a id="alg-192"></a>
 
-- Label `thm:contraction-indicator`; [sections/s3-contraction.tex:2239–2267](../sections/s3-contraction.tex#L2239); Section 3.6 (Separating instances).
+- Label `thm:contraction-indicator`; [sections/s3-contraction.tex:2278–2306](../sections/s3-contraction.tex#L2278); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:2756–2896](../sections/app-proofs-contraction.tex#L2756).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.12](#alg-199), [Lemma A.13](#alg-203), [Lemma A.10](#alg-197), [Lemma A.11](#alg-198), [Lemma 3.2](#alg-014).
@@ -1919,7 +1919,7 @@ $E$ satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}.
 
 <a id="alg-200"></a>
 
-- Label `thm:contraction-decomposable`; [sections/s3-contraction.tex:2322–2328](../sections/s3-contraction.tex#L2322); Section 3.6 (Separating instances).
+- Label `thm:contraction-decomposable`; [sections/s3-contraction.tex:2361–2367](../sections/s3-contraction.tex#L2361); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:2898–2940](../sections/app-proofs-contraction.tex#L2898).
 - Status: by hand, proof in the paper; computed for idempotency and for commutativity with a unit, check U1 of the checks appendix
 - Cited by: [Theorem 3.44](#alg-193), [Proposition 3.45](#alg-201), [Theorem 3.46](#alg-204), [Remark 3.52](#alg-202), [Theorem 3.55](#alg-207), [Proposition 3.57](#alg-208).
@@ -1937,7 +1937,7 @@ unifiers of $S$ on $V$. In particular, $E$ has property~\textup{(F)}.
 
 <a id="alg-193"></a>
 
-- Label `thm:contraction-permutation-lists`; [sections/s3-contraction.tex:2341–2360](../sections/s3-contraction.tex#L2341); Section 3.6 (Separating instances).
+- Label `thm:contraction-permutation-lists`; [sections/s3-contraction.tex:2380–2399](../sections/s3-contraction.tex#L2380); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:2942–3003](../sections/app-proofs-contraction.tex#L2942).
 - Status: by hand, proof in the paper
 - Cites: [Remark 3.21](#alg-124), [Theorem 3.43](#alg-200), [Theorem 3.42](#alg-192).
@@ -1968,7 +1968,7 @@ with $\theta_1$ and $\theta_2$ as in Remark~\ref{rem:contraction-lists}.
 
 <a id="alg-201"></a>
 
-- Label `prop:contraction-idempotent`; [sections/s3-contraction.tex:2411–2424](../sections/s3-contraction.tex#L2411); Section 3.6 (Separating instances).
+- Label `prop:contraction-idempotent`; [sections/s3-contraction.tex:2450–2463](../sections/s3-contraction.tex#L2450); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3005–3095](../sections/app-proofs-contraction.tex#L3005).
 - Status: by hand, proof in the paper; computed, check U1 of the checks appendix
 - Cites: [Lemma A.10](#alg-197), [Theorem 3.43](#alg-200), [Theorem 3.42](#alg-192).
@@ -1993,7 +1993,7 @@ $R^V_{s,t}$ gives a staged substitution rule, which satisfies
 
 <a id="alg-204"></a>
 
-- Label `thm:contraction-collapsing`; [sections/s3-contraction.tex:2468–2486](../sections/s3-contraction.tex#L2468); Section 3.6 (Separating instances).
+- Label `thm:contraction-collapsing`; [sections/s3-contraction.tex:2507–2525](../sections/s3-contraction.tex#L2507); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3097–3225](../sections/app-proofs-contraction.tex#L3097).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.42](#alg-192), [Lemma A.10](#alg-197), [Lemma A.12](#alg-199), [Lemma A.11](#alg-198), [Proposition 3.45](#alg-201), [Theorem 3.43](#alg-200).
@@ -2023,7 +2023,7 @@ on solved unifiers, and which satisfies \textup{(C1)}--\textup{(C4)} and
 
 <a id="alg-194"></a>
 
-- Label `prop:contraction-associative`; [sections/s3-contraction.tex:2505–2545](../sections/s3-contraction.tex#L2505); Section 3.6 (Separating instances).
+- Label `prop:contraction-associative`; [sections/s3-contraction.tex:2544–2584](../sections/s3-contraction.tex#L2544); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3227–3385](../sections/app-proofs-contraction.tex#L3227).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.42](#alg-192), [Lemma A.12](#alg-199), [Lemma A.10](#alg-197).
@@ -2076,7 +2076,7 @@ associativity are the nonempty words over variables and constants.
 
 <a id="alg-205"></a>
 
-- Label `thm:contraction-associative-list`; [sections/s3-contraction.tex:2590–2611](../sections/s3-contraction.tex#L2590); Section 3.6 (Separating instances).
+- Label `thm:contraction-associative-list`; [sections/s3-contraction.tex:2629–2650](../sections/s3-contraction.tex#L2629); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3387–3450](../sections/app-proofs-contraction.tex#L3387).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.47](#alg-194), [Lemma A.12](#alg-199).
@@ -2108,7 +2108,7 @@ every $n \ge m$.
 
 <a id="alg-195"></a>
 
-- Label `prop:contraction-ac`; [sections/s3-contraction.tex:2628–2639](../sections/s3-contraction.tex#L2628); Section 3.6 (Separating instances).
+- Label `prop:contraction-ac`; [sections/s3-contraction.tex:2667–2678](../sections/s3-contraction.tex#L2667); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3452–3546](../sections/app-proofs-contraction.tex#L3452).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 3.42](#alg-192).
@@ -2131,7 +2131,7 @@ contraction by unifiers satisfy \textup{(C3)}, \textup{(C4)},
 
 <a id="alg-215"></a>
 
-- Label `rem:contraction-ac-lists`; [sections/s3-contraction.tex:2684–2750](../sections/s3-contraction.tex#L2684); Section 3.6 (Separating instances).
+- Label `rem:contraction-ac-lists`; [sections/s3-contraction.tex:2723–2789](../sections/s3-contraction.tex#L2723); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Cited by: [Proposition 3.51](#alg-216), [Remark 3.52](#alg-202).
 - Fingerprint `42fc89040aed183e`.
@@ -2207,7 +2207,7 @@ a contradiction.
 
 <a id="alg-216"></a>
 
-- Label `prop:contraction-acu`; [sections/s3-contraction.tex:2766–2801](../sections/s3-contraction.tex#L2766); Section 3.6 (Separating instances).
+- Label `prop:contraction-acu`; [sections/s3-contraction.tex:2805–2840](../sections/s3-contraction.tex#L2805); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3548–3697](../sections/app-proofs-contraction.tex#L3548).
 - Status: by hand, proof in the paper
 - Cites: [Remark 3.50](#alg-215).
@@ -2253,7 +2253,7 @@ instance of the other.
 
 <a id="alg-202"></a>
 
-- Label `rem:contraction-summands`; [sections/s3-contraction.tex:2842–2867](../sections/s3-contraction.tex#L2842); Section 3.6 (Separating instances).
+- Label `rem:contraction-summands`; [sections/s3-contraction.tex:2881–2906](../sections/s3-contraction.tex#L2881); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Cites: [Proposition 3.47](#alg-194), [Remark 3.50](#alg-215), [Theorem 3.43](#alg-200), [Theorem 3.44](#alg-193), [Proposition 3.23](#alg-126), [Proposition 3.49](#alg-195).
 - Fingerprint `7424f10d160ce10e`.
@@ -2289,7 +2289,7 @@ unitary.
 
 <a id="alg-206"></a>
 
-- Label `prop:contraction-single-sum`; [sections/s3-contraction.tex:2907–2947](../sections/s3-contraction.tex#L2907); Section 3.6 (Separating instances).
+- Label `prop:contraction-single-sum`; [sections/s3-contraction.tex:2946–2986](../sections/s3-contraction.tex#L2946); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3723–3862](../sections/app-proofs-contraction.tex#L3723).
 - Status: by hand, proof in the paper
 - Cites: [Definition 3.22](#alg-125), [Proposition 3.23](#alg-126).
@@ -2340,7 +2340,7 @@ unitary.
 
 <a id="alg-196"></a>
 
-- Label `cor:contraction-property-f`; [sections/s3-contraction.tex:2968–2981](../sections/s3-contraction.tex#L2968); Section 3.6 (Separating instances).
+- Label `cor:contraction-property-f`; [sections/s3-contraction.tex:3007–3020](../sections/s3-contraction.tex#L3007); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3864–3886](../sections/app-proofs-contraction.tex#L3864).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 3.17](#alg-023), [Lemma A.10](#alg-197).
@@ -2364,7 +2364,7 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
 
 <a id="alg-207"></a>
 
-- Label `thm:contraction-distributive`; [sections/s3-contraction.tex:3012–3027](../sections/s3-contraction.tex#L3012); Section 3.6 (Separating instances).
+- Label `thm:contraction-distributive`; [sections/s3-contraction.tex:3051–3066](../sections/s3-contraction.tex#L3051); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:3888–4003](../sections/app-proofs-contraction.tex#L3888).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.10](#alg-197), [Theorem 3.43](#alg-200).
@@ -2391,7 +2391,7 @@ and no renaming of it is solved.
 
 <a id="alg-217"></a>
 
-- Label `prop:contraction-distributive-runs`; [sections/s3-contraction.tex:3070–3083](../sections/s3-contraction.tex#L3070); Section 3.6 (Separating instances).
+- Label `prop:contraction-distributive-runs`; [sections/s3-contraction.tex:3109–3122](../sections/s3-contraction.tex#L3109); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:4005–4036](../sections/app-proofs-contraction.tex#L4005).
 - Status: by hand, proof in the paper
 - Fingerprint `b97f5e6f3089eb99`, proofs `fea8123a14f0343b`.
@@ -2414,7 +2414,7 @@ Let the procedure run with or without the positional occurs check.
 
 <a id="alg-208"></a>
 
-- Label `prop:contraction-denominators`; [sections/s3-contraction.tex:3107–3131](../sections/s3-contraction.tex#L3107); Section 3.6 (Separating instances).
+- Label `prop:contraction-denominators`; [sections/s3-contraction.tex:3146–3170](../sections/s3-contraction.tex#L3146); Section 3.6 (Separating instances).
 - Proofs: [sections/app-proofs-contraction.tex:4038–4129](../sections/app-proofs-contraction.tex#L4038).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.10](#alg-197), [Theorem 3.43](#alg-200), [Lemma A.11](#alg-198).
@@ -2450,7 +2450,7 @@ indicator rule of an equation on $V$.
 
 <a id="alg-209"></a>
 
-- Label `rem:contraction-other-theories`; [sections/s3-contraction.tex:3145–3182](../sections/s3-contraction.tex#L3145); Section 3.6 (Separating instances).
+- Label `rem:contraction-other-theories`; [sections/s3-contraction.tex:3184–3221](../sections/s3-contraction.tex#L3184); Section 3.6 (Separating instances).
 - Status: by hand, proof in the remark
 - Fingerprint `1e29314245f8a831`.
 
@@ -2496,7 +2496,7 @@ the indicator count.
 
 <a id="alg-220"></a>
 
-- Label `obs:contraction-separating`; [sections/s3-contraction.tex:3189–3203](../sections/s3-contraction.tex#L3189); Section 3.6 (Separating instances).
+- Label `obs:contraction-separating`; [sections/s3-contraction.tex:3228–3242](../sections/s3-contraction.tex#L3228); Section 3.6 (Separating instances).
 - Status: computed, brute force against the operator on small configurations; not among the checks of the checks appendix; the failures of (C4) in (1) and of (C3) in (2) by hand, in the text
 - Cites: [Theorem 5.7](#alg-047).
 - Fingerprint `4918a7e9442e5f72`.
@@ -6659,9 +6659,9 @@ Let $m$ pass the test.
 
 Paragraphs that carry a status comment but are not numbered. They have no id; their place is the paragraph above the comment.
 
-### sections/s3-contraction.tex:1945
+### sections/s3-contraction.tex:1984
 
-- [sections/s3-contraction.tex:1945–1949](../sections/s3-contraction.tex#L1945); Section A (Proofs).
+- [sections/s3-contraction.tex:1984–1988](../sections/s3-contraction.tex#L1984); Section A (Proofs).
 - Status: computed against the definitions; not among the checks of the checks appendix
 - Fingerprint `2065391bdf261082`.
 
