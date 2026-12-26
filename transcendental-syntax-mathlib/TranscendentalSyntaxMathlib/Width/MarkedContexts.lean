@@ -37,10 +37,16 @@ all four parts, on the marked address trees of `Width/MarkedTrees.lean`, for a r
 
 The readings of the statement:
 
-* `Γ` is a well-formed address tree whose links join partners, a tree matching with a root
-  (`WellFormed.isTreeMatching`), marked by a valid `Marking` of a `MarkingScheme`; its records
-  choose only allowed directions, so that two records are equal exactly when they choose the same
-  link edges in the same directions, as the paper's profiles compare them.
+* `Γ` is a rooted tree matching given as a well-formed address tree whose links join partners.
+  That every rooted tree matching is so given stays by hand: root the tree, and give each other
+  instance, as its step, the position at which its link meets its parent. The converse, that such
+  a tree is a tree matching with a root, is `WellFormed.isTreeMatching`.
+* `Γ` is marked by a valid `Marking` of a `MarkingScheme`. Its records hold one choice for each
+  link edge, in an allowed direction when it chooses one (`MarkingValid.record_length`,
+  `MarkingValid.record_allowed`): this states the paper's condition that each chosen edge has an
+  allowed direction, every marking of the paper is so encoded, and two valid records are equal
+  exactly when they choose the same link edges in the same directions, as the paper's profiles
+  compare them.
 * The instances of `Γ°` are the addresses of the subtree of `γ` outside that of `γ'`
   (`closingAddresses`), read in the tree, with their chosen edges and the new link carrying the
   record of `γ` (`closingEdges`); its matching is the closing of `Width/TreeParts.lean`.
