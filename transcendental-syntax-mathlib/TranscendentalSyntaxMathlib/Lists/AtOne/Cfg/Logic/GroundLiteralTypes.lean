@@ -741,11 +741,12 @@ theorem NormalFamily.notMem_of_x_eq {G : Formula Sym} {Γ : List (Formula Sym)}
   hne (N.injOn_of_mem_blocks hd hf hK w hb hk' hk hxx)
 
 /-- **A product of wires, for one normal family** (the end of step (S2)): in a configuration of
-nonzero weight of a uniform point, each literal `k` shares its variable with exactly one other
-literal `P k`, of its atom and the other sign (`NormalFamily.exists_partner_unique`), and the
-configuration is the product of the wires `[a⁺(y), b⁻(y)]` (`CfgWires.wireConfiguration`) of its
-positive literals and their partners, by the products of families of pairs of
-`Cfg/GroundTests.lean` (`Configuration.ofFamily_eq_prod_pairs`, `CfgWires.mk_wire_var`). -/
+nonzero weight of a uniform point, each literal `k` shares its variable with another literal
+`P k`, of its atom and the other sign (the only one, by `NormalFamily.exists_partner_unique`),
+and the configuration is the product of the wires `[a⁺(y), b⁻(y)]`
+(`CfgWires.wireConfiguration`) of its positive literals and their partners, by the products of
+families of pairs of `Cfg/GroundTests.lean` (`Configuration.ofFamily_eq_prod_pairs`,
+`CfgWires.mk_wire_var`). -/
 theorem NormalFamily.exists_eq_prod_wires (hq : q 1) {G : Formula Sym}
     {Γ : List (Formula Sym)} (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈

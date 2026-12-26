@@ -15,10 +15,10 @@ linking and `K = ∏_{l ∈ π} w_l^{m_l}`."
   uniform point, the literals at one leaf `l`, in all configurations of nonzero weight, share
   their variables with literals at one leaf `π(l)`. For the block `b` of the leftmost switching
   that holds `l`, the partner of a literal at `l` lies at a leaf `q` outside `b`, by (S1)
-  (`NormalFamily.notMem_of_x_eq`); by the all-or-none choice of (S2) at `q`
-  (`exists_wiredLeaves`), every literal at `l`, in every configuration, shares its variable with
-  a literal at `q`, which is its partner, as each variable occurs in exactly two literals
-  (`NormalFamily.exists_partner_unique`).
+  (`NormalFamily.notMem_of_x_eq`); by the all-or-none choice of the one-leaf ground test
+  (`exists_wiredLeaves`) at `q`, every literal at `l`, in every configuration, shares its
+  variable with a literal at `q`, which is its partner, as each variable occurs in exactly two
+  literals (`NormalFamily.exists_partner_unique`).
 * **Linkings from involutions** (`isLinking_image_of_involution`): a map of the leaves that keeps
   atoms, flips signs and is its own inverse pairs each positive leaf `l` with its image, in a
   linking.
@@ -27,17 +27,18 @@ linking and `K = ∏_{l ∈ π} w_l^{m_l}`."
   configuration, by (S1) (`exists_mem_heads`), so `π` is such an involution, and it sends each
   leaf out of its block in every switching; the pairs `(l, π(l))` of the positive leaves `l` form
   a linking, no pair of which has both ends in one block of a switching.
-* **The product** (`eq_prod_partnerLinking`, `exists_linking`): every configuration of nonzero
-  weight is the product of the wires of its positive literals and their partners
+* **The product** (`eq_prod_partnerLinking`, `exists_linking_of_uniform`): every configuration
+  of nonzero weight is the product of the wires of its positive literals and their partners
   (`NormalFamily.exists_eq_prod_wires`), so a product of powers `w_l^{m_l}` of the wires of the
   pairs of `π`: the paper's step (S3).
 
 The paper reads `γ` as `P_2`, with the labels `κ(q)` of two constants; here one constant
-suffices, through the all-or-none choice of (S2) at one leaf (`GroundLiteralTypes.lean`). That
-choice holds for the literals of both signs, so the dual, the paper's `P_2'`, is the same
-statement. The leaf `π(l)` is chosen once, from one configuration in which a literal at `l` has a
-partner, and `NormalFamily.a_eq_partnerLeaf` shows that it serves every configuration. The
-declarations are in the namespace `CfgMixNets` of the converse of Theorem 8.29(3).
+suffices, through the all-or-none choice of the one-leaf ground test (`exists_wiredLeaves`, in
+`GroundLiteralTypes.lean`). That choice holds for the literals of both signs, so the dual, the
+paper's `P_2'`, is the same statement. The leaf `π(l)` is chosen once, from one configuration in
+which a literal at `l` has a partner, and `NormalFamily.a_eq_partnerLeaf` shows that it serves
+every configuration. The declarations are in the namespace `CfgMixNets` of the converse of
+Theorem 8.29(3).
 
 Package declarations used: `NormalFamily`, `NormalFamily.exists_partner_unique`,
 `NormalFamily.notMem_of_x_eq`, `NormalFamily.exists_eq_prod_wires`, `exists_normalFamily`,
@@ -67,9 +68,9 @@ variable {Sym : Type u}
 
 open Classical in
 /-- **The partner leaf** `π(l)` of a leaf `l` for the series `f` (the paper's step (S3)): the leaf
-of a literal that shares its variable with a literal at `l`, in a normal family of a configuration
-of nonzero weight of `f`, chosen once; `l` itself if there is none. For a uniform point, every
-literal that shares its variable with a literal at `l`, in every configuration, lies at `π(l)`
+of the partner of a literal at `l`, another literal with its variable, in a normal family of a
+configuration of nonzero weight of `f`, chosen once; `l` itself if there is none. For a uniform
+point, the partner of every literal at `l`, in every configuration, lies at `π(l)`
 (`NormalFamily.a_eq_partnerLeaf`). -/
 noncomputable def partnerLeaf (s : Sym → Sign) (X : Finset Sym) (f : CfgSeries Sym) (l : Sym) :
     Sym :=
@@ -81,11 +82,11 @@ variable [DecidableEq Sym] {Atom : Type w} {q : CfgSeries Sym → Prop} {s : Sym
 
 /-- **The partners of the literals at one leaf lie at one leaf** (the paper's step (S3), "all
 literals at `i` go to one leaf `π(i)`"): for literals `k` of `K` and `k'` of `K'` at one leaf, in
-two configurations of nonzero weight of a uniform point, the literals `j` and `j'` that share
-their variables lie at one leaf. For the block `b` of the leftmost switching that holds the leaf,
-`j` lies outside `b`, by (S1); by the all-or-none choice of (S2) at the leaf of `j`
-(`exists_wiredLeaves`), `k'` shares its variable with a literal there, which is `j'`, as each
-variable occurs in exactly two literals. -/
+two configurations of nonzero weight of a uniform point, their partners `j ≠ k` and `j' ≠ k'`,
+the other literals with their variables, lie at one leaf. For the block `b` of the leftmost
+switching that holds the leaf, `j` lies outside `b`, by (S1); by the all-or-none choice of the
+one-leaf ground test (`exists_wiredLeaves`) at the leaf of `j`, `k'` shares its variable with a
+literal there, which is `j'`, as each variable occurs in exactly two literals. -/
 theorem leaf_eq_of_x_eq (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈
@@ -116,9 +117,9 @@ theorem leaf_eq_of_x_eq (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     exact Set.mem_singleton_iff.1 hi
 
 /-- **Every partner lies at the partner leaf** (the paper's step (S3), "So all literals at `i` go
-to one leaf `π(i)`"): in every configuration of nonzero weight of a uniform point, a literal that
-shares its variable with a literal at `l` lies at `π(l)`, by `leaf_eq_of_x_eq` with the
-configuration from which `π(l)` was chosen. -/
+to one leaf `π(i)`"): in every configuration of nonzero weight of a uniform point, the partner
+`j ≠ k` of a literal `k` at `l`, another literal with its variable, lies at `π(l)`, by
+`leaf_eq_of_x_eq` with the configuration from which `π(l)` was chosen. -/
 theorem NormalFamily.a_eq_partnerLeaf (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈
@@ -302,7 +303,7 @@ focus that accepts `[ ]`, of a sequent with distinct leaves, there is a linking 
 no pair of which has both ends in one block of a switching, such that every configuration of
 nonzero weight is a product of powers of the wires of the pairs of `L`: the linking of the
 partner leaves. -/
-theorem exists_linking (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
+theorem exists_linking_of_uniform (hq : q 1) {G : Formula Sym} {Γ : List (Formula Sym)}
     (hd : Sequent.DistinctLeaves (G :: Γ)) {f : CfgSeries Sym}
     (hf : Additive.ofMul f ∈
       slackUniformPoints (CfgSeries.slackInterpretations q s o atom) (G :: Γ)) :
