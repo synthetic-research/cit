@@ -1,14 +1,16 @@
-import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
+import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Interfaces
 
 /-!
-# Kar(Cfg), the Karoubi envelope of Cfg, with its sums
+# Kar(Cfg), the Karoubi envelope of Cfg, with its duals and sums
 
 Paper III (Logic) at main 53df42cb, Section 8.2, the paragraph before Theorem 8.5 (LOG-129): "The
 Karoubi envelope `Kar(Cfg)` is built as in Section 7.1. Its unit is `(I, [ ])`, as `id_I = [ ]`,
 so a point of `(R, φ)` is a point `u` of `R` with `φ ∘ u = u`, and a test a test `x` with
-`x ∘ φ = x`. ... with `(R, φ) ⊗ (S, ψ) := (R ⊗ S, φ · ψ)` ... Its hom-sets are closed under the
-sums and multiples of Theorem 8.3 (2)."
+`x ∘ φ = x`. It is compact closed, with `(R, φ) ⊗ (S, ψ) := (R ⊗ S, φ · ψ)` and
+`(R, φ)* := (R*, φ)`, as `Kar(Prog)` is in Lemma 7.3 (1): the Karoubi envelope of a compact
+closed category is compact closed. Its hom-sets are closed under the sums and multiples of
+Theorem 8.3 (2)."
 
 * **The category** (`KarCfg`): Mathlib's `Karoubi` of Paper III's `Cfg` on its own interfaces
   (`InterfaceCfg`). For `Sym` infinite it is symmetric monoidal by the general construction of
@@ -16,6 +18,15 @@ sums and multiples of Theorem 8.3 (2)."
   tensor product `(R, φ) ⊗ (S, ψ) = (R ⊗ S, φ ⊗ ψ)` (`KarCfg.tensor_p`); read in `Sym` along
   any placement of the symbols, `φ ⊗ ψ` is the product `φ · ψ` of `φ` and `ψ` read along the
   placements that it gives their symbols (`InterfaceCfg.toSym_tensorHom`).
+* **Duals and the internal hom**: `Kar(Cfg)` is compact closed (`KarCfg.rigidCategory`, by the
+  general construction of `Algebra/KaroubiRigid.lean` from the duals of `Cfg`,
+  `InterfaceCfg.rigidCategory`): the left dual of `(R, φ)` lies on `R*` (`KarCfg.leftDual_X`),
+  with the left adjoint mate of `φ` for the duals of `Cfg` as its idempotent
+  (`KarCfg.leftDual_p`); the paper reads that idempotent as `φ` itself, a morphism `R* → R*`,
+  which is Lean for `Prog` (`InterfaceProg.transpose_eq_leftAdjointMate`,
+  `InterfaceProg.toSym_transpose`) but not yet for `Cfg`. So `Kar(Cfg)` is monoidal closed
+  (`KarCfg.monoidalClosed`), the internal hom from `(R, φ)` to `(S, ψ)` being the tensor product
+  of the left dual of `(R, φ)` and `(S, ψ)`, on `R* ⊗ S` (`KarCfg.ihom_obj`, `KarCfg.ihom_obj_X`).
 * **Its unit, scalars, points and tests**: the unit is `(I, id_I)` (`KarCfg.tensorUnit_p`), and
   `id_I = [ ]` (`InterfaceCfg.scalarEquiv_id`); the scalars of `Kar(Cfg)` are those of `Cfg`
   (`KarCfg.scalarEquiv`), the series without literals (`InterfaceCfg.scalarEquiv`), composed by the
@@ -32,7 +43,8 @@ sums and multiples of Theorem 8.3 (2)."
 
 Package declarations used: `Contraction.KaroubiMonoidal.monoidalCategory`,
 `Contraction.KaroubiMonoidal.symmetricCategory`, `Contraction.KaroubiMonoidal.scalarEquiv`
-(`Algebra/KaroubiMonoidal.lean`); `InterfaceCfg`,
+(`Algebra/KaroubiMonoidal.lean`); `Contraction.KaroubiMonoidal.rigidCategory`
+(`Algebra/KaroubiRigid.lean`); `InterfaceCfg`, `InterfaceCfg.dual`, `InterfaceCfg.rigidCategory`,
 `InterfaceCfg.sum`, `InterfaceCfg.smul`, `InterfaceCfg.zero`, `InterfaceCfg.comp_sum`,
 `InterfaceCfg.sum_comp`, `InterfaceCfg.comp_smul`, `InterfaceCfg.smul_comp`,
 `InterfaceCfg.comp_zero`, `InterfaceCfg.zero_comp`, `InterfaceCfg.tensorHom_sum`,
@@ -86,6 +98,40 @@ noncomputable def scalarEquiv :
 (`InterfaceCfg.scalarEquiv_comp`). -/
 theorem scalarEquiv_comp (s t : 𝟙_ (KarCfg Sym) ⟶ 𝟙_ (KarCfg Sym)) :
     scalarEquiv (s ≫ t) = scalarEquiv s ≫ scalarEquiv t :=
+  rfl
+
+/-- **`Kar(Cfg)` is compact closed** (Section 8.2, as `Kar(Prog)` is in Lemma 7.3 (1)), with the
+symmetry above: by the general construction from the duals of `Cfg` (`InterfaceCfg.rigidCategory`),
+every object `(R, φ)` has the dual `(R*, ᘁφ)` on the left and `(R*, φᘁ)` on the right, with
+the mates of `φ` for the duals of `Cfg`. -/
+noncomputable instance rigidCategory : RigidCategory (KarCfg Sym) :=
+  KaroubiMonoidal.rigidCategory
+
+/-- The left dual of `(R, φ)` lies on the dual interface `R*`. -/
+theorem leftDual_X (P : KarCfg Sym) : (ᘁP).X = P.X.dual :=
+  rfl
+
+/-- The idempotent of the left dual of `(R, φ)` is the left adjoint mate of `φ` for the duals
+of `Cfg`. -/
+theorem leftDual_p (P : KarCfg Sym) : (ᘁP).p = leftAdjointMate P.p :=
+  rfl
+
+/-- The right dual of `(R, φ)` lies on the dual interface `R*`. -/
+theorem rightDual_X (P : KarCfg Sym) : (Pᘁ).X = P.X.dual :=
+  rfl
+
+/-- **`Kar(Cfg)` is monoidal closed**, by its left duals: the internal hom from `(R, φ)` to
+`(S, ψ)` is `(R*, ᘁφ) ⊗ (S, ψ)` (`ihom_obj`), on `R* ⊗ S` (`ihom_obj_X`). -/
+noncomputable instance monoidalClosed : MonoidalClosed (KarCfg Sym) :=
+  monoidalClosedOfLeftRigidCategory _
+
+/-- The internal hom from `(R, φ)` to `(S, ψ)` is the tensor product of the left dual of `(R, φ)`
+and `(S, ψ)`. -/
+theorem ihom_obj (P Q : KarCfg Sym) : (ihom P).obj Q = (ᘁP) ⊗ Q :=
+  rfl
+
+/-- The internal hom from `(R, φ)` to `(S, ψ)` lies on `R* ⊗ S`. -/
+theorem ihom_obj_X (P Q : KarCfg Sym) : ((ihom P).obj Q).X = P.X.dual ⊗ Q.X :=
   rfl
 
 end Structure
