@@ -507,9 +507,9 @@ omit [DecidableEq α] in
 solves every link of a well-formed tree whose links join partners, two local vertices joined by a
 path of placed free edges have levels that differ by at most `η (1 + δ + ⋯ + δ^n)`, when the
 profiles of keys of partners lie in a set of at most `n`, and the largest gains of the free edges
-of a pair of partners add up to at most `η`. The path is a valid marking with one source and one
-sink; Lemma 7.10(4) gives a tree of at most `1 + δ + ⋯ + δ^n` addresses with its gain, closings
-having gain `0` under (H). -/
+of a pair of partners add up to at most `η`. The path is a valid marking with at most one source
+and at most one sink; Lemma 7.10(4) gives a tree of at most `1 + δ + ⋯ + δ^n` addresses with its
+gain, closings having gain `0` under (H). -/
 theorem natAbs_levelPot_sub_le [Fintype ι] (hL : Letters L) (hP : Monadic P R L)
     (hH : SatisfiesH P R) (hT : T.WellFormed) (hp : T.Partners P R)
     {W : List α → Nat → Term Symbol} (hW : ∀ x t, x :: t ∈ T.addresses → T.SolvesLink P W x t)
