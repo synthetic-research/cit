@@ -46,7 +46,7 @@ the proof; S1, S2 and S6 are those of
   (`AtOne.principal_mapSymbols`).
 
 Core declarations used: `Programme.values`, `Programme.labels`, `Programme.hide`,
-`Programme.Accepted`, `Programme.Complete`, `Programme.Required`,
+`Programme.Accepted`, `Programme.Required`,
 `Programme.literal_labels_of_values`, `Programme.literal_values_of_labels`, `ProgrammeExecution`,
 `ProgrammeExecution.mk`, `ProgrammeExecution.rep`, `ProgrammeExecution.mk_rep`,
 `ProgrammeExecution.rep_accepted`, `ProgrammeExecution.residual_values`, `Execution`,
@@ -59,10 +59,11 @@ Core declarations used: `Programme.values`, `Programme.labels`, `Programme.hide`
 `Interaction.Linked.right_mem_endpoints`, `Interaction.mem_unlinked`, `Interaction.reindex`,
 `Interaction.reindex_instances`, `Interaction.admissible_reindex_iff`,
 `Interaction.solvable_reindex_iff`, `Interaction.literal_reindex`, `Interaction.item_reindex`,
-`Interaction.unlinked_reindex`, `Interaction.equations_reindex`, `Interaction.resolvent`,
-`Interaction.resolventWith`, `Interaction.resolventWith_variant`, `Interaction.unifier_principal`,
-`Interaction.solvable_iff_unifier`, `Occurrence.relabel`, `Clause.subst`, `Clause.InstanceOf`,
-`Clause.Variant`, `Item.subst`, `Item.rename`, `Literal.Complementary`. Package declarations
+`Interaction.unlinked_reindex`, `Interaction.equations`, `Interaction.equations_reindex`,
+`Interaction.resolvent`, `Interaction.resolventWith`, `Interaction.resolventWith_variant`,
+`Interaction.unifier_principal`, `Interaction.solvable_iff_unifier`, `Occurrence.relabel`,
+`Clause.subst`, `Clause.InstanceOf`, `Clause.Variant`, `Clause.Variant.symm`,
+`Clause.Variant.trans`, `Item.subst`, `Item.rename`, `Literal.Complementary`. Package declarations
 used: `InstanceIso`, `InstanceIso.ext`, `InstanceIso.reindex`, `InstanceIso.toIso`,
 `InstanceIso.toIso_toFun_of_lt`, `InstanceIso.autCard`, `LinksAtInstances`,
 `linksAtInstances_of_admissible`, `isomorphic_iff_nonempty_instanceIso`, `interactionWeight`,
