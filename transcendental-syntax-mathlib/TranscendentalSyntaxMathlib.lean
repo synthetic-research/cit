@@ -373,6 +373,7 @@ import TranscendentalSyntaxMathlib.Width.HeightDecision
 import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.LinearArguments
 import TranscendentalSyntaxMathlib.Width.LinearArgumentsDecision
+import TranscendentalSyntaxMathlib.Width.MarkedChains
 import TranscendentalSyntaxMathlib.Width.MarkedClosings
 import TranscendentalSyntaxMathlib.Width.MarkedContexts
 import TranscendentalSyntaxMathlib.Width.MarkedGrafts
@@ -430,6 +431,7 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
 import TranscendentalSyntaxMathlib.Width.SlotForms
 import TranscendentalSyntaxMathlib.Width.SlotHeights
 import TranscendentalSyntaxMathlib.Width.SlotsDecision
+import TranscendentalSyntaxMathlib.Width.StackRounds
 import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.StepCycleDecision
 import TranscendentalSyntaxMathlib.Width.StepCycles
