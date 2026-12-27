@@ -17,7 +17,8 @@ the marked matchings (`GroupoidOver.Execution`, `SelectionGroupoids.lean`).
 * `Selection.supportMarks`: **the selection `σ̄`** of a selection `σ = (m, q)`, with one mark on
   each pair with a nonzero mark, and the required types `q`.
   * For marks in `ℕ` read in characteristic `0`, it is the selection `(min(m, 1), q)` of
-    Lemma 4.8(5) (`Selection.supportMarks_castMarks`).
+    Lemma 4.8(5) (`Selection.supportMarks_castMarks`); so `σ̄` of `σ̄`, read in characteristic
+    `0`, is `σ̄` (`Selection.supportMarks_castMarks_supportMarks`).
   * For `cp_{B,R} e^{D_B}`, it is the selection `(B, R)` with its marks in `ℕ`
     (`supportMarks_selectionOn`).
   * For marks read along a map that sends only `0` to `0`, such as `k[τ] → k(τ)`, it is that of
@@ -182,6 +183,15 @@ theorem supportMarks_castMarks (k : Type*) [AddMonoidWithOne k] [CharZero k]
       truncMarks_marks, h, Nat.zero_min]
   · rw [supportMarks_marks_of_ne_zero (show ((σ.marks e : ℕ) : k) ≠ 0 from
       Nat.cast_ne_zero.2 h.ne'), truncMarks_marks, min_eq_right h]
+
+/-- `σ̄` of `σ̄`, read in a ring of characteristic `0`, is `σ̄`: its marks are `0` and `1`. -/
+theorem supportMarks_castMarks_supportMarks (k : Type*) [AddMonoidWithOne k] [CharZero k]
+    {R : Type*} [Zero R] (σ : Selection R Ty) :
+    (castMarks k σ.supportMarks).supportMarks = σ.supportMarks := by
+  rw [supportMarks_castMarks]
+  refine Selection.ext (funext fun e => ?_) rfl
+  rw [truncMarks_marks]
+  exact min_eq_left (supportMarks_marks_le_one σ e)
 
 end Selection
 

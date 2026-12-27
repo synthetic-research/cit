@@ -49,18 +49,17 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `IsLiteralOn`, `Configuration.Free`, `ConfigurationAlgebra`, `closure` and `closure_single`
 (`Algebra.lean`); `isLiteralOn_iff_head` (`Matching.lean`); `contraction`, `closureMap` and
 `locallyNilpotent_contraction` (`Operator.lean`); `expectationMap`, `expectation` and `hide`
-(`Expectation.lean`); `coeff_coeffwise` (`Series.lean`); `locExp_intertwine`
-(`ForgetPositions.lean`); `Label`, `Label.sym`, `Label.head`, `Label.IsInstance.head_eq` and
-`PlacedLabelledConfiguration` (`PlacedLabelledConfiguration.lean`); `labelledSystem`,
-`labelledSystem_typesKept` and `labelledSystem_natural` (`LabelledContractionSystem.lean`);
-`LabelledExpression` with its fields, `RequiredOn` and `valueList`, `LabelledConfiguration` with
-`mk`, `ind`, `Kept` and `forget`, `LabelledConfigurationAlgebra`, `forgetLabelsAlg`,
-`forgetLabelsAlg_single`, `labelSelfAlg` and `forgetLabelsAlg_comp_labelSelfAlg`
-(`LabelledConfiguration.lean`); and `PlacedLabelledConfiguration.forget`, `kept_forget_iff`,
-`labelledAlgEquiv`, `labelledAlgEquiv_single`, `labelledContraction`,
-`labelledContraction_labelledAlgEquiv`, `labelledProjection`, `labelledProjection_labelledAlgEquiv`,
-`labelledProjection_single` and `forgetLabelsAlg_labelledContraction`
-(`ForgetLabelledPositions.lean`). From
+(`Expectation.lean`); `coeff_coeffwise` (`Series.lean`); `Label`, `Label.sym`, `Label.head`,
+`Label.IsInstance.head_eq` and `PlacedLabelledConfiguration` (`PlacedLabelledConfiguration.lean`);
+`labelledSystem`, `labelledSystem_typesKept` and `labelledSystem_natural`
+(`LabelledContractionSystem.lean`); `LabelledExpression` with its fields, `RequiredOn` and
+`valueList`, `LabelledConfiguration` with `mk`, `ind`, `Kept` and `forget`,
+`LabelledConfigurationAlgebra`, `forgetLabelsAlg`, `forgetLabelsAlg_single`, `labelSelfAlg` and
+`forgetLabelsAlg_comp_labelSelfAlg` (`LabelledConfiguration.lean`); and
+`PlacedLabelledConfiguration.forget`, `kept_forget_iff`, `labelledAlgEquiv`,
+`labelledAlgEquiv_single`, `labelledContraction`, `labelledContraction_labelledAlgEquiv`,
+`labelledProjection`, `labelledProjection_labelledAlgEquiv`, `labelledProjection_single` and
+`forgetLabelsAlg_labelledContraction` (`ForgetLabelledPositions.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `typesOn`, `Required` and `Kept`
 (`SelectedContractions.lean`); `TypesIn` and `typesIn_smul_iff` (`ExactConditions.lean`);
 `ClassAlgebra`, `classOf` and `classOf_rep` (`ClassAlgebra.lean`); `seriesIn`, `supportedAlgebra`,
@@ -73,11 +72,11 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `mem_seriesIn_typedAlgebra_univ` (`ConditionalExpectation.lean`); and `algebraExecution`,
 `constantCoeff_coefficientwise_seriesExp`, `seriesExp_mem_seriesIn`, `one_mem_typedAlgebra` and
 `mul_mem_typedAlgebra` (`SeriesLaws.lean`). From `TranscendentalSyntaxMathlib/Algebra/`:
-`seriesExp`, `seriesLog`, `map_seriesExp` and `map_seriesLog` (`PowerSeries.lean`); and `locExp`
-(`Exponential.lean`). The list gives the package declarations that the code writes; the module's
-terms also contain others, which are not listed: instances, fields and constructors that Lean
-fills in, and declarations in the statements of those listed or in the definitions that Lean
-unfolds. No core declaration is used.
+`seriesExp`, `seriesLog`, `map_seriesExp` and `map_seriesLog` (`PowerSeries.lean`); `locExp`
+(`Exponential.lean`); and `locExp_intertwine` (`ExponentialMaps.lean`). The list gives the package
+declarations that the code writes; the module's terms also contain others, which are not listed:
+instances, fields and constructors that Lean fills in, and declarations in the statements of those
+listed or in the definitions that Lean unfolds. No core declaration is used.
 -/
 
 namespace Contraction
