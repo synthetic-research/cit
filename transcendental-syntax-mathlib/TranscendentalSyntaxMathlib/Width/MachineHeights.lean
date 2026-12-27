@@ -12,13 +12,13 @@ Theorem 7.35 ("Doubling machines") of Paper IV (Resources) at main 53df42cb, Sec
 
 * **Ground values, backwards** (`MachineFlow.exists_ground_left`, `swap_ground_step`,
   `DoublingMachine.exists_valuePairs`): along a word, ground values are chosen from its end, by
-  Lemma "Levels" read on instances. At each step the right value has the term `Y_j^[k'_j]` at
-  each slot `j`, for `k' = T_f(k)`; the left value gives each variable `x` the value
-  `W_x^[a_k(x)]`, with `W_x` the term `Y_j` of the slot `j` of `t'` whose variable lies in the
-  piece of `x`, and the symbol `b` when there is none. Every slot then has height at most `B`
-  when every level is at most `B` and every variable `u` of a pair slot has `a_k(u) + 1 ≤ B`:
-  without halving slots, a variable of a pair slot lies in the piece of a double slot of `t'`,
-  whose level is `a_k + 1`, or in a piece that holds no slot of `t'`.
+  Lemma "Levels" read on instances. At each step the right value has the term `Y_j^[k'_j]` at each
+  slot `j`, for `k' = T_f(k)`, and the left value is `t[ρ]`, where `ρ` gives each variable `x` the
+  value `W_x^[a_k(x)]`, with `W_x` the term `Y_j` of the slot `j` of `t'` whose variable lies in the
+  piece of `x`, and the symbol `b` when there is none. Every slot then has height at most `B` when
+  every level is at most `B` and every variable `u` of a pair slot has `a_k(u) + 1 ≤ B`: without
+  halving slots, a variable of a pair slot lies in the piece of a double slot of `t'`, whose level
+  is `a_k + 1`, or in a piece that holds no slot of `t'`.
 * **Heights** (`DoublingMachine.satisfiesHeight_of_le`,
   `DoublingMachine.satisfiesHeight_of_bddAbove`,
   `DoublingMachine.satisfiesHeight_of_pieceLevel_ne`): so `P` satisfies `H_{r+B}`; with bounded
@@ -30,12 +30,13 @@ Theorem 7.35 ("Doubling machines") of Paper IV (Resources) at main 53df42cb, Sec
   (Proposition "Route flows"(1)), and it bounds the levels: the right argument of the flow of a
   word with a letter other than `S` is `u(T_w(0))`, up to renaming, at least `r + T_w(0)_s` high.
 
-Uses, from the core: `Term.Absent`; `GroundBasis.Instance`, `Variant`, `Instance.refl`;
-`ResourceInteraction.programme`; `ProtectedFork.height`. From this package:
-`Width/MachineFlows.lean` (`DoublingMachine`, `MachineFlow`, `Halving`, `SlotJoined`, `fullTerm`,
-`fullTerm_congr`, `dbls`, `bar_bar`, `bar_lt`, `swapHalves_fullTerm`, `two_pow_succ_eq`),
-`Width/SlotForms.lean` (`IsSwap`), `Width/MachineLevels.lean` (`pieceLevel`, `mem_pieceSlots`,
-`flowLevels`, `swapLevels`, `uTerm`, `wordLevels`, `levels`, `letterLevels_self`,
+Uses, from the core: `Term`, `Term.subst`, `Term.Absent`; `GroundBasis.Instance`, `Variant`,
+`Instance.refl`; `ResourceInteraction.programme`; `ProtectedFork.height`. From this package:
+`Width/MachineFlows.lean` (`DoublingMachine`, `DoublingMachine.NoHalving`, `MachineFlow`, `Halving`,
+`SlotJoined`, `SlotLinked`, `slotAt`, `pairBit`, `slotVar`, `fullTerm`, `fullTerm_congr`, `dbls`,
+`bar`, `bar_bar`, `bar_lt`, `swapHalves_fullTerm`, `two_pow_succ_eq`), `Width/SlotForms.lean`
+(`IsSwap`), `Width/MachineLevels.lean` (`KeptSlot`, `pieceLevel`, `mem_pieceSlots`, `flowLevels`,
+`swapLevels`, `uTerm`, `wordLevels`, `levels`, `largestLevel`, `letterLevels_self`,
 `letterLevels_of_ne`, `wordLevels_concat`, `wordLevels_swaps`, `SlotJoined.mono`,
 `MachineFlow.instance_left_pieces`, `MachineFlow.subst_right_pieces`, `instance_uTerm_iff`,
 `slots_of_eq`, `swap_step`, `pieceLevel_eq_of_slotJoined`), `Width/TokenGraph.lean`
@@ -43,11 +44,11 @@ Uses, from the core: `Term.Absent`; `GroundBasis.Instance`, `Variant`, `Instance
 `Width/MachineWords.lean` (`DoublingMachine.exists_flowOf`, `DoublingMachine.variant_of_flowOf`),
 `Width/SharedValues.lean` (`FlowOf`), `Width/ProgrammeWords.lean` (`pathOfWord`,
 `isRoute_of_realizes`), `Width/GroundRoutes.lean` (`valuePairs`, `ValueStep`, `GroundWithin`,
-`absent_subst_of_ground`), `Width/ClosingValues.lean`
-(`OneSymbol.satisfiesHeight_iff_routeValues`), `Width/RouteHeights.lean`
-(`OneSymbol.route_flows_cover_of_height`), `Width/RouteFlows.lean` (`oneSymbol_flowsOn`,
-`hasPosition_flowsOn`), `Width/Matchings.lean` (`SatisfiesHeight`, `UniformHeight`) and
-`Unification/CutHeights.lean` (`height_le_height_subst`). From Mathlib: `Finset.sup_le`,
+`absent_subst_of_ground`), `Width/ClosingValues.lean` (`OneSymbol.satisfiesHeight_iff_routeValues`),
+`Width/RouteHeights.lean` (`OneSymbol.route_flows_cover_of_height`), `Width/RouteFlows.lean`
+(`oneSymbol_flowsOn`, `hasPosition_flowsOn`), `Width/WordMatchings.lean` (`flowsOn`),
+`Width/Matchings.lean` (`SatisfiesHeight`, `UniformHeight`) and `Unification/CutHeights.lean`
+(`height_le_height_subst`). From Mathlib: `Finset.sup_le`, `Relation.EqvGen.equivalence`,
 `List.reverseRecOn`.
 -/
 
@@ -165,12 +166,11 @@ section Flow
 
 variable {r : Nat} {f : Term Symbol × Term Symbol}
 
-/-- **The backward step of a machine flow, on ground values within a height.** Let `f` be a
-machine flow without halving slots and `k` a vector whose entries are at most `B`, such that each
-variable `x` of a pair slot of `t` has `a_k(x) + 1 ≤ B`. For ground terms `Y_j` of height at most
-`B - T_f(k)_j`, some `ρ` makes `t'[ρ]` the term with `Y_j^[T_f(k)_j]` at each slot `j`, and
-`t[ρ]` the term with `X_s^[k_s]` at each slot `s`, for ground terms `X_s` of height at most
-`B - k_s`. -/
+/-- **The backward step of a machine flow, on ground values within a height.** Let `f` be a machine
+flow without halving slots and `k` a vector whose entries are at most `B`, such that each variable
+`x` of a pair slot of `t` has `a_k(x) + 1 ≤ B`. For ground terms `Y_j` of height at most
+`B - T_f(k)_j`, some `ρ` makes `t'[ρ]` the term with `Y_j^[T_f(k)_j]` at each slot `j`, and `t[ρ]`
+the term with `X_s^[k_s]` at each slot `s`, for ground terms `X_s` of height at most `B - k_s`. -/
 theorem MachineFlow.exists_ground_left (hf : MachineFlow r f)
     (hh : ∀ j, j < 2 ^ r → ¬ Halving r f j) (c : Symbol) {k : Nat → Nat} {B : Nat}
     (hk : ∀ s, s < 2 ^ r → k s ≤ B)
