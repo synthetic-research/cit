@@ -1,5 +1,7 @@
+import Mathlib.Combinatorics.SimpleGraph.Paths
 import Mathlib.Logic.Equiv.Fin.Rotate
 import TranscendentalSyntaxMathlib.ProofNets.FormulaSteps
+import TranscendentalSyntaxMathlib.ProofNets.Linkings
 import TranscendentalSyntaxMathlib.ProofNets.Switchings
 
 /-!
@@ -11,7 +13,8 @@ setting of Theorem 5.7, LOG-052), and the facts (i) to (iii) of the appendix pro
 (LOG-194) uses. If a linking is not a mix net, some switching has a cycle through distinct blocks
 `b_1, …, b_k`, along distinct pairs, the `i`th of which joins a leaf `o_i` of `b_i` to a leaf
 `ι_{i+1}` of `b_{i+1}`. The lowest common ancestor `n_i` of `ι_i` and `o_i` is a tensor. The
-proofs here use only the blocks; the pairs are recorded for the tests that run along the cycle.
+proofs of the facts (i) to (iii) use only the blocks; the pairs are recorded for the tests that
+run along the cycle, and the proof that cycle data exist uses them and the signs of their ends.
 
 * **Blocks against a subterm** (`Formula.Subterm.trans`, `Formula.Subterm.exists_restriction`): for
   a subterm `P` of `F`, with distinct leaves, and a switching `w` of `F`, there is a switching `v`
@@ -37,12 +40,25 @@ proofs here use only the blocks; the pairs are recorded for the tests that run a
   (`CycleData.eq_of_splits`), so the `n_i` are distinct; (iii) if `δ_i` straddles a premise of a
   node that does not split `i`, it straddles the node (`CycleData.straddles_union_left`,
   `CycleData.straddles_union_right`).
+* **Cycle data exist** (`Switching.blockGraph`, `Switching.Joined.nonempty_walk`,
+  `CycleData.exists_of_not_linksAcyclic`), Paper III (Logic) at main 53df42cb, Section 5.6, the
+  same paragraph: if a switching `w` is not acyclic for a linking `L` of a formula with distinct
+  leaves, some cycle data have the switching `w`. A pair `p` of `L` with its ends in blocks `b`
+  and `b'` that the other pairs join gives a walk from `b` to `b'` in the simple graph of the
+  blocks that the other pairs join, and so a path of distinct blocks (Mathlib's
+  `SimpleGraph.Walk.toPath`), which `p` closes; one block when `b = b'`. The pairs along the path
+  are distinct, as the blocks are disjoint, and `ι_i ≠ o_i`, as a leaf lies in one pair of `L`
+  and the two ends of a pair have opposite signs. The leaves of the cycle are distinct
+  (`CycleData.injective_sum_elim`).
 
-Package declarations used: `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`,
-`Formula.Subterm`, `Formula.Subterm.leaves_subset`, `Formula.Subterm.distinctLeaves` (from
-`FormulaSteps.lean`), `Switching`, `Switching.root`, `Switching.others`, `Switching.blocks`,
-`Switching.blocks_left`, `Switching.blocks_right`, `Switching.root_mem_blocks`,
-`Switching.mem_blocks_of_mem_others`, `Switching.wellFormed` (from `Switchings.lean`).
+Package declarations used: `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Formula.Subterm`,
+`Formula.Subterm.leaves_subset`, `Formula.Subterm.distinctLeaves` (from `FormulaSteps.lean`),
+`Switching`, `Switching.root`, `Switching.others`, `Switching.blocks`, `Switching.blocks_left`,
+`Switching.blocks_right`, `Switching.root_mem_blocks`, `Switching.mem_blocks_of_mem_others`,
+`Switching.wellFormed`, `Switching.WellFormed.disjoint`, `Switching.WellFormed.nonempty`,
+`Switching.WellFormed.subset` (from `Switchings.lean`); `IsLinking`, `IsLinking.existsUnique`,
+`IsLinking.sign_fst`, `IsLinking.sign_snd`, `Switching.PairJoins`, `Switching.Joined`,
+`Switching.LinksAcyclic` (from `Linkings.lean`). Core declarations used: `Sign`.
 -/
 
 namespace TranscendentalSyntax.ProofNets
@@ -474,6 +490,222 @@ theorem eq_of_splits (hF : F.DistinctLeaves) {A B : Formula Sym}
   have hAB : Disjoint A.leaves B.leaves := (h.distinctLeaves hF).2.2
   exact eq_of_straddles hF h.tensor_left (straddles_left_of_splits hAB hi)
     (straddles_left_of_splits hAB hj)
+
+end CycleData
+
+/-! ## Cycle data exist -/
+
+namespace Switching
+
+variable {F : Formula Sym}
+
+/-- **The block graph** of `w` and the pairs `M`: the simple graph on the blocks of `w` in which
+two distinct blocks are adjacent when a pair of `M` joins them. -/
+def blockGraph (w : Switching F) (M : Finset (Sym × Sym)) : SimpleGraph (Finset Sym) :=
+  SimpleGraph.fromRel fun b b' => b ∈ w.blocks ∧ b' ∈ w.blocks ∧ ∃ p ∈ M, PairJoins p b b'
+
+theorem blockGraph_adj {w : Switching F} {M : Finset (Sym × Sym)} {b b' : Finset Sym} :
+    (w.blockGraph M).Adj b b' ↔
+      b ≠ b' ∧ b ∈ w.blocks ∧ b' ∈ w.blocks ∧ ∃ p ∈ M, PairJoins p b b' := by
+  rw [blockGraph, SimpleGraph.fromRel_adj]
+  constructor
+  · rintro ⟨hne, ⟨hb, hb', p, hp, hj⟩ | ⟨hb', hb, p, hp, hj⟩⟩
+    · exact ⟨hne, hb, hb', p, hp, hj⟩
+    · exact ⟨hne, hb, hb', p, hp, hj.elim (fun h => Or.inr ⟨h.2, h.1⟩) fun h => Or.inl ⟨h.2, h.1⟩⟩
+  · rintro ⟨hne, hb, hb', p, hp, hj⟩
+    exact ⟨hne, Or.inl ⟨hb, hb', p, hp, hj⟩⟩
+
+/-- Blocks that the pairs join are joined by a walk in the block graph. -/
+theorem Joined.nonempty_walk {w : Switching F} {M : Finset (Sym × Sym)} {b b' : Finset Sym}
+    (h : w.Joined M b b') : Nonempty ((w.blockGraph M).Walk b b') := by
+  induction h with
+  | refl => exact ⟨SimpleGraph.Walk.nil⟩
+  | @tail c d _ hcd ih =>
+    obtain ⟨hc, hd, p, hp, hj⟩ := hcd
+    by_cases hne : c = d
+    · exact hne ▸ ih
+    · exact ⟨ih.some.concat (blockGraph_adj.2 ⟨hne, hc, hd, p, hp, hj⟩)⟩
+
+end Switching
+
+namespace CycleData
+
+variable {F : Formula Sym} {L : Finset (Sym × Sym)}
+
+/-- The leaves `ι_i` and `o_i` of the cycle are all distinct. -/
+theorem injective_sum_elim (hF : F.DistinctLeaves) (D : CycleData F L) :
+    Function.Injective (Sum.elim D.inLeaf D.outLeaf) := by
+  rintro (i | i) (j | j) h
+  · exact congrArg Sum.inl (inLeaf_injective hF h)
+  · exact absurd h (inLeaf_ne_outLeaf hF i j)
+  · exact absurd h.symm (inLeaf_ne_outLeaf hF j i)
+  · exact congrArg Sum.inr (outLeaf_injective hF h)
+
+/-- **A switching that is not acyclic has cycle data** (Paper III (Logic) at main 53df42cb,
+Section 5.6, the paragraph "Blocks and cycles"): if the ends of a pair `p` of a linking `L` of
+`F`, with distinct leaves, lie in blocks that the other pairs join at the switching `w`, a path
+of distinct blocks that the other pairs join, closed by `p`, runs through distinct blocks along
+distinct pairs. When both ends of `p` lie in one block, the cycle has that one block. -/
+theorem exists_of_not_linksAcyclic {Atom : Type*} {atom : Sym → Atom} {s : Sym → Sign}
+    (hF : F.DistinctLeaves) (hL : IsLinking atom s F.leaves L) {w : Switching F}
+    (h : ¬w.LinksAcyclic L) : ∃ D : CycleData F L, D.switching = w := by
+  classical
+  simp only [Switching.LinksAcyclic, not_forall, not_not] at h
+  obtain ⟨p, hpL, b, hb, b', hb', hpb, hpb', hj⟩ := h
+  have wf := w.wellFormed hF
+  -- a path of distinct blocks from `b` to `b'`
+  obtain ⟨W, hW⟩ := (Switching.Joined.nonempty_walk hj).some.toPath
+  set m := W.length with hm
+  set v : ℕ → Finset Sym := W.getVert with hv
+  have hv0 : v 0 = b := W.getVert_zero
+  have hvm : v m = b' := W.getVert_length
+  have hadj : ∀ j < m, (w.blockGraph (L.erase p)).Adj (v j) (v (j + 1)) := fun j hj =>
+    W.adj_getVert_succ hj
+  have hvmem : ∀ j, v j ∈ w.blocks := by
+    intro j
+    rcases Nat.eq_zero_or_pos j with rfl | hj0
+    · rw [hv0]; exact hb
+    · by_cases hjm : j ≤ m
+      · have := (Switching.blockGraph_adj.1 (hadj (j - 1) (by omega))).2.2.1
+        rwa [Nat.sub_add_cancel hj0] at this
+      · rw [show v j = b' from W.getVert_of_length_le (i := j) (by omega)]; exact hb'
+  have hinj : ∀ i j, i ≤ m → j ≤ m → v i = v j → i = j := fun i j hi hj hij =>
+    hW.getVert_injOn (Set.mem_Iic.2 hi) (Set.mem_Iic.2 hj) hij
+  have hdisj : ∀ i j, i ≤ m → j ≤ m → ∀ x, x ∈ v i → x ∈ v j → i = j := by
+    intro i j hi hj x hxi hxj
+    by_contra hij
+    exact Finset.disjoint_left.1 (wf.disjoint _ (hvmem i) _ (hvmem j)
+      fun h => hij (hinj i j hi hj h)) hxi hxj
+  have hq : ∀ j : Fin m, ∃ q ∈ L.erase p, Switching.PairJoins q (v j) (v (j + 1)) :=
+    fun j => (Switching.blockGraph_adj.1 (hadj j j.2)).2.2.2
+  choose q hqL hqJ using hq
+  have hqne : ∀ j, q j ≠ p := fun j => Finset.ne_of_mem_erase (hqL j)
+  have hqL' : ∀ j, q j ∈ L := fun j => Finset.mem_of_mem_erase (hqL j)
+  -- the cases of a pair along the path
+  have hcase : ∀ j (h : j < m), ((q ⟨j, h⟩).1 ∈ v j ∧ (q ⟨j, h⟩).2 ∈ v (j + 1)) ∨
+      ((q ⟨j, h⟩).1 ∉ v j ∧ (q ⟨j, h⟩).2 ∈ v j ∧ (q ⟨j, h⟩).1 ∈ v (j + 1)) := by
+    intro j h
+    rcases hqJ ⟨j, h⟩ with h1 | h2
+    · exact Or.inl h1
+    · refine Or.inr ⟨fun h1 => ?_, h2⟩
+      have := hdisj j (j + 1) (by omega) (by omega) _ h1 h2.2
+      omega
+  -- the pairs, and the ends at which the cycle leaves block `i` and enters the next one
+  obtain ⟨pr, hpr⟩ : ∃ pr : Fin (m + 1) → Sym × Sym,
+      ∀ i, pr i = if h : (i : ℕ) < m then q ⟨i, h⟩ else p := ⟨_, fun _ => rfl⟩
+  obtain ⟨out, hout⟩ : ∃ out : Fin (m + 1) → Sym, ∀ i, out i =
+      if h : (i : ℕ) < m then (if (q ⟨i, h⟩).1 ∈ v i then (q ⟨i, h⟩).1 else (q ⟨i, h⟩).2)
+      else p.2 := ⟨_, fun _ => rfl⟩
+  obtain ⟨nxt, hnxt⟩ : ∃ nxt : Fin (m + 1) → Sym, ∀ i, nxt i =
+      if h : (i : ℕ) < m then (if (q ⟨i, h⟩).1 ∈ v i then (q ⟨i, h⟩).2 else (q ⟨i, h⟩).1)
+      else p.1 := ⟨_, fun _ => rfl⟩
+  have hlast : ∀ i : Fin (m + 1), ¬(i : ℕ) < m → i = Fin.last m := fun i h =>
+    Fin.ext (by rw [Fin.val_last]; omega)
+  have hrot : ∀ i : Fin (m + 1), (i : ℕ) < m → ((finRotate (m + 1) i : Fin (m + 1)) : ℕ) = i + 1 :=
+    fun i h => coe_finRotate_of_ne_last fun he => by rw [he, Fin.val_last] at h; omega
+  have hrotm : ∀ i : Fin (m + 1), ¬(i : ℕ) < m → finRotate (m + 1) i = 0 := fun i h => by
+    rw [hlast i h, finRotate_last]
+  have hpr_mem : ∀ i, pr i ∈ L := fun i => by
+    rw [hpr]
+    split_ifs
+    exacts [hqL' _, hpL]
+  have hjoins : ∀ i, pr i = (out i, nxt i) ∨ pr i = (nxt i, out i) := by
+    intro i
+    rw [hpr, hout, hnxt]
+    split_ifs
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+    · exact Or.inr rfl
+  have hout_mem : ∀ i : Fin (m + 1), out i ∈ v i := by
+    intro i
+    rw [hout]
+    split_ifs with h h1
+    · exact h1
+    · rcases hcase i h with ⟨h1', -⟩ | ⟨-, h2, -⟩
+      exacts [absurd h1' h1, h2]
+    · rw [hlast i h, Fin.val_last, hvm]
+      exact hpb'
+  have hnxt_mem : ∀ i : Fin (m + 1), nxt i ∈ v (finRotate (m + 1) i) := by
+    intro i
+    rw [hnxt]
+    split_ifs with h h1
+    · rw [hrot i h]
+      rcases hcase i h with ⟨-, h2⟩ | ⟨h1', -, -⟩
+      exacts [h2, absurd h1 h1']
+    · rw [hrot i h]
+      rcases hcase i h with ⟨h1', -⟩ | ⟨-, -, h3⟩
+      exacts [absurd h1' h1, h3]
+    · rw [hrotm i h, Fin.val_zero, hv0]
+      exact hpb
+  have hpr_inj : Function.Injective pr := by
+    intro i j hij
+    rw [hpr, hpr] at hij
+    split_ifs at hij with hi hj hj
+    · refine Fin.ext ?_
+      have hc := hcase j hj
+      rw [← hij] at hc
+      rcases hcase i hi with ⟨h1, h2⟩ | ⟨-, h2, h3⟩ <;> rcases hc with ⟨h1', h2'⟩ | ⟨-, h2', h3'⟩
+      · exact hdisj i j (by omega) (by omega) _ h1 h1'
+      · have e1 := hdisj i (j + 1) (by omega) (by omega) _ h1 h3'
+        have e2 := hdisj (i + 1) j (by omega) (by omega) _ h2 h2'
+        omega
+      · have e1 := hdisj (i + 1) j (by omega) (by omega) _ h3 h1'
+        have e2 := hdisj i (j + 1) (by omega) (by omega) _ h2 h2'
+        omega
+      · exact hdisj i j (by omega) (by omega) _ h2 h2'
+    · exact absurd hij (hqne _)
+    · exact absurd hij.symm (hqne _)
+    · rw [hlast i hi, hlast j hj]
+  have hend_out : ∀ i, (pr i).1 = out i ∨ (pr i).2 = out i := fun i => by
+    rcases hjoins i with h | h <;> rw [h]
+    exacts [Or.inl rfl, Or.inr rfl]
+  have hend_nxt : ∀ i, (pr i).1 = nxt i ∨ (pr i).2 = nxt i := fun i => by
+    rcases hjoins i with h | h <;> rw [h]
+    exacts [Or.inr rfl, Or.inl rfl]
+  have hne : ∀ i : Fin (m + 1), nxt ((finRotate (m + 1)).symm i) ≠ out i := by
+    intro i hio
+    have hx : out i ∈ F.leaves := wf.subset _ (hvmem i) (hout_mem i)
+    have hpp : pr ((finRotate (m + 1)).symm i) = pr i := (hL.existsUnique _ hx).unique
+      ⟨hpr_mem _, hio ▸ hend_nxt _⟩ ⟨hpr_mem i, hend_out i⟩
+    have hii : (finRotate (m + 1)).symm i = i := hpr_inj hpp
+    have hfix : finRotate (m + 1) i = i := by
+      conv_lhs => rw [← hii]
+      exact Equiv.apply_symm_apply _ i
+    by_cases hm0 : m = 0
+    · have hi0 : ¬(i : ℕ) < m := by omega
+      rw [hii, hnxt, hout] at hio
+      simp only [hi0, ↓reduceDIte] at hio
+      have h1 := hL.sign_fst p hpL
+      rw [hio, hL.sign_snd p hpL] at h1
+      exact absurd h1 (by decide)
+    · by_cases h : (i : ℕ) < m
+      · have := congrArg Fin.val hfix
+        rw [hrot i h] at this
+        omega
+      · have := congrArg Fin.val hfix
+        rw [hrotm i h, Fin.val_zero, hlast i h, Fin.val_last] at this
+        omega
+  refine ⟨{
+    switching := w
+    length := m + 1
+    length_pos := Nat.succ_pos m
+    block := fun i => v i
+    inLeaf := fun i => nxt ((finRotate (m + 1)).symm i)
+    outLeaf := out
+    pair := pr
+    block_mem := fun i => hvmem i
+    block_injective := fun i j hij =>
+      Fin.ext (hinj i j (Nat.lt_succ_iff.1 i.2) (Nat.lt_succ_iff.1 j.2) hij)
+    inLeaf_mem := fun i => by
+      have := hnxt_mem ((finRotate (m + 1)).symm i)
+      rwa [Equiv.apply_symm_apply] at this
+    outLeaf_mem := hout_mem
+    inLeaf_ne_outLeaf' := hne
+    pair_mem := hpr_mem
+    pair_injective := hpr_inj
+    pair_joins := fun i => by
+      simp only [Equiv.symm_apply_apply]
+      exact hjoins i }, rfl⟩
 
 end CycleData
 

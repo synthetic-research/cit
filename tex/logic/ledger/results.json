@@ -4518,32 +4518,32 @@
     {
      "name": "ProofNets.CycleData.eq_of_straddles",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 355
+     "line": 371
     },
     {
      "name": "ProofNets.CycleData.not_splits_par",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 370
+     "line": 386
     },
     {
      "name": "ProofNets.CycleData.not_straddles_of_splits",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 448
+     "line": 464
     },
     {
      "name": "ProofNets.CycleData.eq_of_splits",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 471
+     "line": 487
     },
     {
      "name": "ProofNets.CycleData.straddles_union_left",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 420
+     "line": 436
     },
     {
      "name": "ProofNets.CycleData.straddles_union_right",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 433
+     "line": 449
     }
    ],
    "proofs": [
@@ -8353,32 +8353,32 @@
     {
      "name": "ProofNets.CycleData.eq_of_straddles",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 355
+     "line": 371
     },
     {
      "name": "ProofNets.CycleData.not_splits_par",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 370
+     "line": 386
     },
     {
      "name": "ProofNets.CycleData.not_straddles_of_splits",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 448
+     "line": 464
     },
     {
      "name": "ProofNets.CycleData.eq_of_splits",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 471
+     "line": 487
     },
     {
      "name": "ProofNets.CycleData.straddles_union_left",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 420
+     "line": 436
     },
     {
      "name": "ProofNets.CycleData.straddles_union_right",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ProofNets/Cycles.lean",
-     "line": 433
+     "line": 449
     },
     {
      "name": "ProofNets.CountedProofLinking.card_eq",
