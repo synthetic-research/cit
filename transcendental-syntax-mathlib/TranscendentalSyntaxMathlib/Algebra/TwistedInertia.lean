@@ -181,7 +181,6 @@ theorem natCard_twistedPair [Finite (K ⟶ K)] {x : Y} [Finite (x ⟶ x)] (y : A
     Nat.card (X.TwistedPair y x) =
       Nat.card (fixedBy (Aut K ⧸ X.framedImage x ψ) y) * Nat.card (x ⟶ x) := by
   classical
-  have : Finite (Aut x) := Finite.of_equiv _ (Aut.isoEquiv.trans (Groupoid.isoEquivHom x x)).symm
   have := Fintype.ofFinite (Aut K)
   set f := X.framingHom x ψ
   rw [Nat.card_congr (X.twistedPairEquiv y x ψ), Nat.card_sigma]
