@@ -61,7 +61,7 @@ Readings of the paper's statements:
 Core declarations used: `Programme`, `Programme.ext`, `Programme.union`, `Programme.Avoids`,
 `Programme.hide`, `Programme.values`, `ProgrammeExecution`, `LabelledClause`, `Clause`,
 `Item.literal`, `Item.rename`, `Interaction.links`, `Interaction.instances`,
-`Interaction.Admissible`, `Execution`, `Execution.rep`, `Execution.rep_accepted`,
+`Interaction.Admissible.nonempty`, `Execution`, `Execution.rep`, `Execution.rep_accepted`,
 `Execution.resolvent`, `Completion.all`. Package declarations used: `requireAll`,
 `gradedWeightedExecution`, `hiddenWeight`, `classDegree`, `interactionDegree`,
 `interactionWeight`, `groupoidWeight`, `InstanceIso.autCard`, `InstanceIso.autCard_pos`,

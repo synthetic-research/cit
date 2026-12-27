@@ -318,6 +318,8 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceScalars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Interfaces
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PatternWeights
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Patterns
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Ranks.Subcategories
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols

@@ -47,15 +47,17 @@ Readings of the paper's statements:
   over the classes sent to a pattern that no class reaches is `0`.
 
 Core declarations used: `Item.literal`, `Item.subst`, `LabelledItem.ext`,
+`LabelledItem.instantiate`, `LabelledClause.values`, `LabelledClause.labels`,
 `LabelledClause.instantiate`, `LabelledClause.InstanceOf`, `LabelledClause.Variant`,
-`Clause.subst`, `Clause.InstanceOf`, `Clause.Variant`, `Programme.union_values`,
-`Programme.union_labels`, `Programme.hide`, `ProgrammeExecution.rep_accepted`. Package
-declarations used: `requireAll`, `gradedWeightedExecution_requireAll_eq`,
-`gradedWeightedExecution_union_hide_or`, `gradedWeightedExecution_union_merge_of_variant`,
-`classDegree`, `interactionDegree`, `hiddenWeight`, `Configuration.mk`,
-`clauseVariant_out_mk`, `AtOne.closedEmbed_values`, and from `Patterns.lean`
+`Clause.subst`, `Clause.InstanceOf`, `Clause.Variant`, `Programme.union`,
+`Programme.values`, `Programme.labels`, `Programme.union_values`, `Programme.union_labels`,
+`Programme.Avoids`, `Programme.hide`, `ProgrammeExecution.rep_accepted`. Package
+declarations used: `requireAll`, `gradedWeightedExecution`,
+`gradedWeightedExecution_requireAll_eq`, `gradedWeightedExecution_union_hide_or`,
+`gradedWeightedExecution_union_merge_of_variant`, `classDegree`, `interactionDegree`,
+`hiddenWeight`, `Configuration.mk`, `clauseVariant_out_mk`, and from `Patterns.lean`
 `requireAll_eq_self`, `ListOfLiterals`, `LiteralValues`, `Pattern`, `Pattern.ext_iff`,
-`Pattern.clause`, `Pattern.listOfLiterals_clause`, `Pattern.programme`,
+`Pattern.degree`, `Pattern.clause`, `Pattern.listOfLiterals_clause`, `Pattern.programme`,
 `Pattern.values_programme`, `residualSeries`.
 -/
 
