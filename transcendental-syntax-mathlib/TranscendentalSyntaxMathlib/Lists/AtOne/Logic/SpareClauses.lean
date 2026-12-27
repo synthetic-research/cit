@@ -85,7 +85,9 @@ Core declarations used: `Interaction.capped_accepted`, `Interaction.exists_linke
 `Programme.execution`, `Programme.execution_apply`, `Programme.residual`, `Programme.classWeight`,
 `Programme.classWeight_mk`, `Series`, `Series.single`, `Series.execution`, `Series.clauseProgramme`,
 `Series.clauseProgramme_presents`, `Series.LiesOn`, `Configuration.out`, `Configuration.mk_out`,
-`Configuration.heads` (from `AtOne.Series`); `Programme.series_sumIndex` (from `AtOne.Staging`);
+`Configuration.heads`, `countAt`, `Configuration.literalCount`,
+`Configuration.literalCount_eq_countAt_out` (from `AtOne.Series`); `Programme.series_sumIndex` (from
+`AtOne.Staging`);
 `Programme.Presents.execution_eq` (from `AtOne.Presentation`); `Programme.series_of_unique` (from
 `AtOne.Cappings`); `groupoidWeight`, `interactionWeight` (from `Execution.Weighted.Weights`);
 `Series.relabel`, `Configuration.relabel_mk` (from `AtOne.Relabelling`); `Configuration`,
@@ -107,8 +109,8 @@ Core declarations used: `Interaction.capped_accepted`, `Interaction.exists_linke
 `recordShifts_record`, `shapeGenerators`, `heads_signedShape_subset`, `singleton_subset_signedOn`,
 `heads_literal_subset`, `liesOn_shapeGenerators`, `LeafKind`, `kindMain`, `kindAux` (from
 `RecordedBlockTests`); `markShape`, `leaf_generator_mark`, `leaf_polar_shape` (from `LeafFacts`);
-`signedShape` (from `ShapeTests`); `countAt`, `eq_of_countAt_le_one`, `Configuration.literalCount`,
-`Configuration.literalCount_eq_countAt_out`, `Switching.exists_mem_blocks` (from `LeafLinks`);
+`signedShape` (from `ShapeTests`); `eq_of_countAt_le_one`, `Switching.exists_mem_blocks` (from
+`LeafLinks`);
 `eq_literal_of_rename` (from `LeafPartition`); `countKind`, `countKind_of_pos`, `countKind_of_neg`,
 `kindAux_countKind_of_pos`, `CountPoint` (from `NegativeLeaves`).
 -/
