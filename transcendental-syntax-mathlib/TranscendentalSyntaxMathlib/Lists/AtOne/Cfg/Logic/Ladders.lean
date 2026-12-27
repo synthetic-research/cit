@@ -88,7 +88,7 @@ Package declarations used: `CfgLiterals.literalOf`, `CfgLiterals.mem_heads_liter
 `UniformPoints/Slack.lean`); `UniformPoints.execute_sum_add` (from
 `UniformPoints/SlackBlockTests.lean`); `UniformPoints.SlackInterpretation.ExactLeafMeet` (from
 `UniformPoints/LinkingComposites.lean`). Core declarations used: `Term`, `Term.symbol`, `Term.pair`,
-`Term.vars`, `Sign`, `Sign.flip`.
+`Term.vars`, `Sign`, `Sign.pos`, `Sign.neg`, `Sign.flip`.
 -/
 
 namespace Contraction.AtOne

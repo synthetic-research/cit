@@ -33,17 +33,18 @@ Package declarations used: `IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algeb
 `isMatching_singleton`, `equations`, `solves_equations_iff`, `Solvable`, `support`, `mem_support`,
 `IsClosed`, `residual_eq`, `Term.subst_eq_self` (from `Lists/ConfigurationAlgebra/Matching.lean`);
 `solvableMatchings`, `mem_solvableMatchings` (from `Lists/ConfigurationAlgebra/Operator.lean`);
-`Apart`, `Configuration.mk`, `Configuration.ind`, `Configuration.mk_mul_mk_of_apart`,
-`Configuration.ofFamily`, `Configuration.ofFamily_fin`, `Configuration.ofFamily_comp_equiv` (from
-`Lists/ConfigurationAlgebra/Configuration.lean`); `Configuration.Free` (from
-`Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration.heads`, `Configuration.heads_one` (from
-`Lists/AtOne/Series.lean`); `CfgSeries.single`, `CfgSeries.single_eq_smul`,
-`CfgSeries.single_one_one`, `CfgSeries.SupportedOn` (from `Lists/AtOne/Cfg/Product.lean`);
-`expectCount`, `expectCount_ofFamily`, `CfgSeries.ofCount_single`, `CfgSeries.expect`,
-`CfgSeries.expect_single`, `CfgSeries.expect_mul_of_supportedOn` (from
+`Apart`, `Configuration`, `Configuration.mk`, `Configuration.ind`,
+`Configuration.mk_mul_mk_of_apart`, `Configuration.ofFamily`, `Configuration.ofFamily_fin`,
+`Configuration.ofFamily_comp_equiv` (from `Lists/ConfigurationAlgebra/Configuration.lean`);
+`Configuration.Free` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration.heads`,
+`Configuration.heads_one` (from `Lists/AtOne/Series.lean`); `CfgSeries`, `CfgSeries.single`,
+`CfgSeries.single_eq_smul`, `CfgSeries.single_one_one`, `CfgSeries.SupportedOn` (from
+`Lists/AtOne/Cfg/Product.lean`); `expectCount`, `expectCount_ofFamily`, `CfgSeries.ofCount_single`,
+`CfgSeries.expect`, `CfgSeries.expect_single`, `CfgSeries.expect_mul_of_supportedOn` (from
 `Lists/AtOne/Cfg/Expectation.lean`); `CfgLiterals.literalOf` (from
 `Lists/AtOne/Cfg/LiteralTests.lean`). Core declarations used: `Item`, `Item.literal`, `Item.vars`,
-`Item.subst_var`, `Term`, `Term.var`, `Term.vars`, `Sign`, `Sign.flip`, `FiniteUnification.Solves`.
+`Item.subst_var`, `Term`, `Term.var`, `Term.vars`, `Sign`, `Sign.pos`, `Sign.neg`, `Sign.flip`,
+`FiniteUnification.Solves`.
 -/
 
 namespace Contraction.AtOne
