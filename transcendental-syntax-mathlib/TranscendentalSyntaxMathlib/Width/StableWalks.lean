@@ -1,4 +1,3 @@
-import TranscendentalSyntaxMathlib.Width.Cells
 import TranscendentalSyntaxMathlib.Width.StableValues
 import TranscendentalSyntaxMathlib.Width.StackRounds
 
@@ -45,16 +44,17 @@ package: `Width/AddressTrees.lean` (`AddressTree` with `addresses`, `down`,
 (`AddressTree.placeLink_heightStep`, `AddressTree.placeLocal_heightStep`,
 `AddressTree.treeValue_stable`, `HeightStep`, `stackValue` and `stackValue_keyOf`),
 `Width/StackRounds.lean` (`StackEdge` with `base` and `child`),
-`Width/TreeCoverings.lean` (`subtermAt_rename`) and `Width/TreeParts.lean`
+`Width/TreeCoverings.lean` (`rename_eq_pair`, `rename_eq_var` and
+`subtermAt_rename`) and `Width/TreeParts.lean`
 (`AddressTree.SolvesLink`). From Mathlib: `le_refl`, `le_top`, `List.sum_eq_zero`, `lt_irrefl`,
 `lt_of_le_of_lt`, `Relation.EqvGen`, `Relation.EqvGen.refl`, `Relation.EqvGen.rel`,
 `Relation.EqvGen.symm`, `Relation.EqvGen.trans`; `SimpleGraph` with `Adj`, `Adj.reachable`,
 `Dart.adj`, `Dart.toProd`, `fromRel`, `fromRel_adj`, `Reachable`, `Reachable.exists_isPath`,
 `Reachable.refl`, `Reachable.symm`, `Reachable.trans`, `top_adj`, `Walk`, `Walk.append`,
-`Walk.cons`, `Walk.darts`, `Walk.darts_append`, `Walk.darts_cons`, `Walk.end_mem_support`,
-`Walk.IsPath`, `Walk.IsPath.nil`, `Walk.isPath_def`, `Walk.map_cons`, `Walk.mapLe`, `Walk.nil`,
-`Walk.support`, `Walk.support_append`, `Walk.support_cons`, `Walk.support_mapLe_eq_support` and
-`Walk.support_nil`.
+`Walk.cons`, `Walk.darts`, `Walk.darts_append`, `Walk.darts_cons`, `Walk.darts_map`,
+`Walk.end_mem_support`, `Walk.IsPath`, `Walk.IsPath.nil`, `Walk.isPath_def`, `Walk.mapLe`,
+`Walk.nil`, `Walk.support`, `Walk.support_append`, `Walk.support_cons`,
+`Walk.support_mapLe_eq_support` and `Walk.support_nil`.
 -/
 
 namespace Contraction
@@ -71,12 +71,8 @@ variable {ι : Type u} {Symbol : Type v}
 /-- A walk read in a larger graph has the same pairs of ends of steps. -/
 theorem darts_mapLe_toProd {W : Type x} {G G' : SimpleGraph W} (h : G ≤ G') :
     ∀ {u v : W} (p : G.Walk u v),
-      (p.mapLe h).darts.map SimpleGraph.Dart.toProd = p.darts.map SimpleGraph.Dart.toProd
-  | _, _, .nil => rfl
-  | _, _, .cons _ p => by
-    simp only [SimpleGraph.Walk.mapLe, SimpleGraph.Walk.map_cons, SimpleGraph.Walk.darts_cons,
-      List.map_cons]
-    exact congrArg _ (darts_mapLe_toProd h p)
+      (p.mapLe h).darts.map SimpleGraph.Dart.toProd = p.darts.map SimpleGraph.Dart.toProd :=
+  fun _ => by rw [SimpleGraph.Walk.darts_map, List.map_map]; rfl
 
 namespace AddressTree
 
@@ -120,22 +116,6 @@ theorem stackVertexOf_eq {q : Place} {a : List α} (ha : a ∈ T.addresses)
   unfold stackVertexOf
   rw [hq, getD_index ha]
 
-/-- A renamed term is a variable only when the term is one. -/
-theorem eq_var_of_rename {f : Nat → Nat} {s₀ : Term Symbol} {w : Nat}
-    (h : Term.var w = s₀.rename f) : ∃ y, s₀ = .var y ∧ w = f y := by
-  cases s₀ with
-  | var y => exact ⟨y, rfl, by simpa [Term.rename] using h⟩
-  | symbol a => simp [Term.rename] at h
-  | pair a b => simp [Term.rename] at h
-
-/-- A renamed term is a pair only when the term is one. -/
-theorem eq_pair_of_rename {f : Nat → Nat} {s₀ l r : Term Symbol}
-    (h : Term.pair l r = s₀.rename f) : ∃ l₀ r₀, s₀ = .pair l₀ r₀ := by
-  cases s₀ with
-  | var y => simp [Term.rename] at h
-  | symbol a => simp [Term.rename] at h
-  | pair a b => exact ⟨a, b, rfl⟩
-
 /-! ## Edges of the `k`-graph -/
 
 /-- **An edge of the `k`-graph is a placed edge of gain `0`**, or joins two places of one node:
@@ -167,8 +147,8 @@ theorem stackEdge_placed (hT : T.WellFormed) {u v : Place × List Bool}
       · rfl
       · obtain ⟨a, ha, hia, -, s₀, hs₀, hsr⟩ := termAt_tree hT hpw
         obtain ⟨a', ha', hia', -, s₀', hs₀', hsr'⟩ := termAt_tree hT hqw
-        obtain ⟨y, rfl, rfl⟩ := eq_var_of_rename hsr
-        obtain ⟨y', rfl, hyy⟩ := eq_var_of_rename hsr'
+        obtain ⟨y, rfl, rfl⟩ := rename_eq_var.mp hsr.symm
+        obtain ⟨y', rfl, hyy⟩ := rename_eq_var.mp hsr'.symm
         obtain ⟨hidx, rfl⟩ := slot_inj.mp hyy
         have e := index_inj ha ha' hidx
         subst e
@@ -178,7 +158,7 @@ theorem stackEdge_placed (hT : T.WellFormed) {u v : Place × List Bool}
   | @child q l r b ω hq hω =>
     right
     obtain ⟨a, ha, hia, hpos, s₀, hs₀, hsr⟩ := termAt_tree hT hq
-    obtain ⟨l₀, r₀, rfl⟩ := eq_pair_of_rename hsr
+    obtain ⟨l₀, r₀, rfl, -, -⟩ := rename_eq_pair.mp hsr.symm
     dsimp only
     rw [stackVertexOf_eq ha hia, stackVertexOf_eq (q := q.child b) ha hia, keyOf_of_pair hs₀]
     have hmem : childEdge (argAt P (T.label a) q.occ.pos) q.occ.pos q.addr b ω ∈
@@ -303,7 +283,7 @@ theorem exists_stablePath (hT : T.WellFormed) (hp : T.Partners P R)
     obtain ⟨Q₀, hQ₀⟩ := (reachable_of_stackJoined hT (hrel q q' hqq)).exists_isPath
     obtain ⟨a, -, -, -, s₀, -, -, hv⟩ := treeValue_stable_stackVertexOf hT F hs
     obtain ⟨a', ha', hia', hpos', s₀', hs₀', hsr', hv'⟩ := treeValue_stable_stackVertexOf hT F hq'
-    obtain ⟨l₀, r₀, rfl⟩ := eq_pair_of_rename hsr'
+    obtain ⟨l₀, r₀, rfl, -, -⟩ := rename_eq_pair.mp hsr'.symm
     have hQ₀v := treeValue_stable_support hp hF Q₀
     have hvq' : treeValue_stable P T F (stackVertexOf P T q' []) = some (s₀.subst (F a)) := by
       rw [hQ₀v _ Q₀.end_mem_support, hv]

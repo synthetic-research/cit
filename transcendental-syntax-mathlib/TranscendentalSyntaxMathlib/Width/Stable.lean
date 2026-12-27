@@ -1,8 +1,5 @@
-import TranscendentalSyntaxMathlib.Width.MarkedContexts
 import TranscendentalSyntaxMathlib.Width.StableBounds
 import TranscendentalSyntaxMathlib.Width.StableWalks
-import TranscendentalSyntaxMathlib.Width.TreeCoverings
-import TranscendentalSyntaxMathlib.Width.TreeSummaries
 
 /-!
 # Row 8: stable after `k` rounds

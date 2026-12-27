@@ -29,7 +29,8 @@ Uses, from the core: `Clause`. From this package: `Unification/UnifierHeight.lea
 (`MarkingScheme.localEdges`), `Width/Matchings.lean` (`le_foldr_max`), `Width/MonadicBounds.lean`
 (`foldr_max_map_eq_sup`, `length_flatMap_profiles`, `length_recordsOfLength`, `mem_recordsOfLength`
 and `recordsOfLength`), `Width/MonadicGains.lean` (`PartnerKey`), `Width/RouteFlows.lean` (`argAt`),
-`Width/StableScheme.lean` (`stableScheme` and `sum_edgeBound_localEdges_stable`) and
+`Width/StableScheme.lean` (`stableScheme` and `sum_edgeBound_localEdges_stable`),
+`Width/StateListLength.lean` (`GradedFlows.length_flatMap_of_length_eq`) and
 `Width/StepCycleDecision.lean` (`length_positionsOnRList`, `maxPositionsOnROf`,
 `maxPositionsOnROf_eq`, `mem_positionsOnRList`, `nodup_positionList`, `positionCountOf`,
 `positionCountOf_eq`, `positionList`, `positionsOnRList` and `toFinset_positionList`). From Mathlib:
@@ -162,22 +163,13 @@ def stableProfilesOf (k : Nat) : List ((ι × Nat × ι × Nat) × List (Option 
       [((q.1, q.2, q'.1, q'.2), r, 0, 0), ((q.1, q.2, q'.1, q'.2), r, 0, 1),
         ((q.1, q.2, q'.1, q'.2), r, 1, 0), ((q.1, q.2, q'.1, q'.2), r, 1, 1)]
 
-omit [DecidableEq ι] in
-/-- A list of lists of one length `n` joins into a list of its length times `n`. -/
-theorem length_flatMap_const {β γ : Type*} (f : β → List γ) {n : Nat} :
-    ∀ {l : List β}, (∀ b ∈ l, (f b).length = n) → (l.flatMap f).length = l.length * n
-  | [], _ => by simp
-  | b :: l, h => by
-    rw [List.flatMap_cons, List.length_append, h b List.mem_cons_self,
-      length_flatMap_const f fun b' hb' => h b' (List.mem_cons_of_mem _ hb'), List.length_cons]
-    ring
-
 /-- **There are `n_8` profiles**, as `stableNOf` computes it. -/
 theorem length_stableProfilesOf (k : Nat) :
     (stableProfilesOf P R idx k).length = stableNOf P R idx k := by
   unfold stableProfilesOf stableNOf
-  rw [length_flatMap_const _ fun q _ => length_flatMap_const _ fun q' _ =>
-    (length_flatMap_profiles _ _).trans (by rw [length_recordsOfLength]),
+  rw [GradedFlows.length_flatMap_of_length_eq _ _ _ fun q _ =>
+    GradedFlows.length_flatMap_of_length_eq _ _ _ fun q' _ =>
+      (length_flatMap_profiles _ _).trans (by rw [length_recordsOfLength]),
     length_positionsOnRList]
   ring
 
