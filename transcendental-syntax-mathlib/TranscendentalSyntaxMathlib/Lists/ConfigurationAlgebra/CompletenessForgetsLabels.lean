@@ -26,8 +26,10 @@ Paper II (Algebra) at main 67ceca11, Proposition 2.11(3) (ALG-012) and Corollary
 * `forgetLabelsAlg_labelledAlgEquiv_classProject`: the same on `Λ_L` when every literal on `B` in
   `L` lies in `R`, since the configurations with their labels in `L` are then kept by `cp_{B,Rᶜ}`
   (`kept_compl_forget_of_typesIn`); `forgetLabelsAlg_labelledAlgEquiv_locExp`: `Forget`
-  intertwines the two operators `e^{D_B}` (Proposition 3.18, ALG-024); and
-  `locExp_classContraction_mem_typedAlgebra`: `e^{D_B}` keeps `Λ_L`.
+  intertwines the two operators `e^{D_B}` (Proposition 3.18, ALG-024); and `e^{D_B}` keeps `Λ_L`,
+  since stellar resolution keeps types and satisfies (C2)
+  (`LinearContractionSystem.locExp_classContraction_mem_typedAlgebra`,
+  `ConditionalExpectation.lean`).
 * **Corollary 4.3**, for `L` in which every literal on `B` lies in `R`:
   `forgetLabelsAlg_labelledAlgEquiv_algebraExpectation`, `Forget(E_{B,R}[x]) = E_B[Forget x]` on
   `Λ_L`, and `map_forgetLabelsAlg_coefficientwise_algebraExpectation`, the same for
@@ -47,31 +49,34 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `IsLiteralOn`, `Configuration.Free`, `ConfigurationAlgebra`, `closure` and `closure_single`
 (`Algebra.lean`); `isLiteralOn_iff_head` (`Matching.lean`); `contraction`, `closureMap` and
 `locallyNilpotent_contraction` (`Operator.lean`); `expectationMap`, `expectation` and `hide`
-(`Expectation.lean`); `coeff_coeffwise` (`Series.lean`); `locExp_intertwine`
-(`ForgetPositions.lean`); `Label`, `Label.sym`, `Label.head`, `Label.IsInstance.head_eq` and
-`PlacedLabelledConfiguration` (`PlacedLabelledConfiguration.lean`); `labelledSystem`,
-`labelledSystem_typesKept` and `labelledSystem_natural` (`LabelledContractionSystem.lean`);
-`LabelledExpression` with `RequiredOn`, `valueList`, `LabelledConfiguration` with `mk`, `ind`,
-`Kept` and `forget`, `LabelledConfigurationAlgebra`, `forgetLabelsAlg`, `forgetLabelsAlg_single`,
-`labelSelfAlg` and `forgetLabelsAlg_comp_labelSelfAlg` (`LabelledConfiguration.lean`); and
+(`Expectation.lean`); `coeff_coeffwise` (`Series.lean`); `Label`, `Label.sym`, `Label.head`,
+`Label.IsInstance.head_eq` and `PlacedLabelledConfiguration` (`PlacedLabelledConfiguration.lean`);
+`labelledSystem`, `labelledSystem_typesKept` and `labelledSystem_natural`
+(`LabelledContractionSystem.lean`); `LabelledExpression` with its fields, `RequiredOn` and
+`valueList`, `LabelledConfiguration` with `mk`, `ind`, `Kept` and `forget`,
+`LabelledConfigurationAlgebra`, `forgetLabelsAlg`, `forgetLabelsAlg_single`, `labelSelfAlg` and
+`forgetLabelsAlg_comp_labelSelfAlg` (`LabelledConfiguration.lean`); and
 `PlacedLabelledConfiguration.forget`, `kept_forget_iff`, `labelledAlgEquiv`,
 `labelledAlgEquiv_single`, `labelledContraction`, `labelledContraction_labelledAlgEquiv`,
 `labelledProjection`, `labelledProjection_labelledAlgEquiv`, `labelledProjection_single` and
 `forgetLabelsAlg_labelledContraction` (`ForgetLabelledPositions.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `typesOn`, `Required` and `Kept`
 (`SelectedContractions.lean`); `TypesIn` and `typesIn_smul_iff` (`ExactConditions.lean`);
-`ClassAlgebra`, `classOf` and `classOf_rep` (`ClassAlgebra.lean`); `seriesIn`,
-`supportedAlgebra`, `mem_supportedAlgebra`, `typedAlgebra`, `imageAlgebra`, `rep_classOf_iff`,
-`algebraExpectationAt_indicator` and `algebraExpectationAt_mem_typedAlgebra` (`ClassSeries.lean`);
-`classContraction` (`ContractionOrderTwo.lean`); `classProject`,
-`locallyNilpotent_classContraction` and `algebraExpectation_eq` (`ContractionFlow.lean`);
-`algebraExpectation` (`RequiredPositionSeries.lean`); `coefficientwise` and
-`coeff_coefficientwise` (`MultiplicityOperators.lean`); `classProject_eq_self` and
+`ClassAlgebra`, `classOf` and `classOf_rep` (`ClassAlgebra.lean`); `seriesIn`, `supportedAlgebra`,
+`typedAlgebra` and `rep_classOf_iff` (`ClassSeries.lean`); `classContraction`
+(`ContractionOrderTwo.lean`); `classProject`, `locallyNilpotent_classContraction` and
+`algebraExpectation_eq` (`ContractionFlow.lean`); `algebraExpectation`
+(`RequiredPositionSeries.lean`); `MultiplicityOperators.coefficientwise` and
+`MultiplicityOperators.coeff_coefficientwise` (`MultiplicityOperators.lean`);
+`locExp_classContraction_mem_typedAlgebra` and
 `mem_seriesIn_typedAlgebra_univ` (`ConditionalExpectation.lean`); and `algebraExecution`,
 `constantCoeff_coefficientwise_seriesExp`, `seriesExp_mem_seriesIn`, `one_mem_typedAlgebra` and
 `mul_mem_typedAlgebra` (`SeriesLaws.lean`). From `TranscendentalSyntaxMathlib/Algebra/`:
-`seriesExp`, `seriesLog`, `map_seriesExp` and `map_seriesLog` (`PowerSeries.lean`); and `locExp`
-(`Exponential.lean`). No core declaration is used.
+`seriesExp`, `seriesLog`, `map_seriesExp` and `map_seriesLog` (`PowerSeries.lean`); `locExp`
+(`Exponential.lean`); and `locExp_intertwine` (`ExponentialMaps.lean`). The list gives the package
+declarations that the code writes; the module's terms also contain others, which are not listed:
+instances, fields and constructors that Lean fills in, and declarations in the statements of those
+listed or in the definitions that Lean unfolds. No core declaration is used.
 -/
 
 namespace Contraction
@@ -240,23 +245,6 @@ theorem forgetLabelsAlg_labelledAlgEquiv_locExp (B : Set Symbol)
   simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, AlgEquiv.toLinearMap_apply]
   rw [← labelledContraction_labelledAlgEquiv, forgetLabelsAlg_labelledContraction]
 
-/-- `e^{D_B}` of stellar resolution keeps `Λ_L`: it is `E_{B,∅}`, and no position is required
-relative to the empty requirement set. -/
-theorem locExp_classContraction_mem_typedAlgebra (B : Set Symbol) {L : Set (Label Symbol)}
-    {y : (labelledSystem k Symbol Pos).ClassAlgebra}
-    (hy : y ∈ (labelledSystem k Symbol Pos).typedAlgebra L) :
-    locExp ((labelledSystem k Symbol Pos).classContraction B) y ∈
-      (labelledSystem k Symbol Pos).typedAlgebra L := by
-  have h := (labelledSystem k Symbol Pos).algebraExpectationAt_mem_typedAlgebra
-    labelledSystem_typesKept ∅ (B.indicator 1) B hy
-  rw [LinearContractionSystem.algebraExpectationAt_indicator,
-    (labelledSystem k Symbol Pos).algebraExpectation_eq labelledSystem_natural, mul_apply_eq_comp,
-    AlgHom.toLinearMap_apply, (labelledSystem k Symbol Pos).classProject_eq_self] at h
-  · exact h
-  · rw [LinearContractionSystem.imageAlgebra, LinearContractionSystem.mem_supportedAlgebra,
-      Finsupp.mem_supported]
-    exact fun _ _ _ _ hp => hp.1
-
 /-- **Corollary 4.3 on `Λ_L`** (Paper II at main 67ceca11, ALG-029): when every literal on `B` in
 `L` lies in `R`, `Forget(E_{B,R}[x]) = E_B[Forget x]` for `x ∈ Λ_L`, read on the algebra of stellar
 resolution. -/
@@ -270,7 +258,8 @@ theorem forgetLabelsAlg_labelledAlgEquiv_algebraExpectation {R L : Set (Label Sy
   rw [(labelledSystem k Symbol Pos).algebraExpectation_eq labelledSystem_natural,
     mul_apply_eq_comp, AlgHom.toLinearMap_apply,
     forgetLabelsAlg_labelledAlgEquiv_classProject hL
-      (locExp_classContraction_mem_typedAlgebra B hy),
+      ((labelledSystem k Symbol Pos).locExp_classContraction_mem_typedAlgebra
+        labelledSystem_typesKept labelledSystem_natural B hy),
     forgetLabelsAlg_labelledAlgEquiv_locExp, expectationMap, mul_apply_eq_comp]
   rfl
 

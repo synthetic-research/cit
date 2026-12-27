@@ -1893,7 +1893,7 @@ carries the mark of the pair it comes from.
 - Label `lem:stages`; [sections/s4-staging.tex:877–895](../sections/s4-staging.tex#L877); Section 4.3 (Three theorems).
 - Proofs: [sections/s4-staging.tex:902–927](../sections/s4-staging.tex#L902).
 - Status: by hand, proof in the paper; also Lean, the connectedness of (2) for a union of connected families with further pairs, each read as a link between the families of its two ends, Contraction.IndexedFamily.famConnected_unionPairs_union_iff, at main 868a9ec7
-- Lean: [`Contraction.IndexedFamily.famConnected_unionPairs_union_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean#L412).
+- Lean: [`Contraction.IndexedFamily.famConnected_unionPairs_union_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean#L442).
 - Cites: [Definition 4.15](#str-058), [Lemma 4.3](#str-046).
 - Cited by: [Theorem 4.18](#str-061).
 - Fingerprint `5f34b45a851b7ef0`, proofs `d0a531eb3ed8d56b`.

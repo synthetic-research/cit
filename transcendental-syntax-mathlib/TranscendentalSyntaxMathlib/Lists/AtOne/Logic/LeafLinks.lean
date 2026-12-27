@@ -10,9 +10,11 @@ link at each leaf, as each main clause has one literal at each leaf of its block
 of `u` at that leaf can be linked only to it." It holds when each leaf part has one literal, the
 kinds `single` and `polarSingle` of `RecordedBlockTests`.
 
-* **Literals at a symbol** (`literalAt`, `countAt`, `Configuration.literalCount`): the number of
-  literals at a symbol does not depend on the list of a configuration, and adds up under the
-  product (`Configuration.literalCount_mul`, `Configuration.literalCount_prod`).
+* **Positions of literals at a symbol** (`exists_getElem?_of_countAt_pos`,
+  `countAt_pos_of_getElem?`, `eq_of_countAt_le_one`): a list has a literal at a symbol at some
+  position exactly when its count there is positive, and two positions of literals at a symbol
+  agree when the count is at most one. The counts (`literalAt`, `countAt`,
+  `Configuration.literalCount`) are in `Lists/AtOne/Series.lean`.
 * **Every leaf lies in a block** (`Switching.exists_mem_blocks`), as the blocks of a switching
   cover the leaves.
 * **One link at each leaf, for any series** (`exists_leafLink`, `existsUnique_link`): in
@@ -34,10 +36,12 @@ Package declarations used: `countProgramme`, `countLabel`, `CountIndex`, `labell
 `Switching.blocks`, `Switching.biUnion_blocks`, `Switching.wellFormed`, `Formula.leaves`
 (from `Switchings`);
 `Formula.liesOn_of_mem_points` (from `BlockTests`); `signedOn`, `flipSigns`,
-`Configuration.heads_prod_subset` (from `InterfacePolars`); `Configuration.heads_mul` (from
-`AtOne.Series`);
-`Configuration`, `Variant`, `mulRep`, `Configuration.mk_mul_mk`, `Configuration.out`,
-`Configuration.heads`, `Series.single`, `Series.single_apply_ne_zero_iff`. Core declarations
+`Configuration.heads_prod_subset` (from `InterfacePolars`); `Configuration.heads_mk`,
+`literalAt`, `literalAt_eq_true`, `countAt`, `countAt_singleton`, `Configuration.literalCount`,
+`Configuration.literalCount_mk`, `Configuration.literalCount_eq_countAt_out`,
+`Configuration.literalCount_prod` (from `AtOne.Series`);
+`Configuration`, `Configuration.out`, `Configuration.heads`, `Series.single`,
+`Series.single_apply_ne_zero_iff`. Core declarations
 used: `Interaction.Accepted`, `Interaction.literal_eq_some`, `Interaction.item_eq_some`,
 `Interaction.mem_endpoints`, `Interaction.link_eq_of_mem`, `two_le_countP` (from
 `Execution/Gluing.lean`), `Sign.flip_ne`, `Sign.ne_iff_eq_flip`.
@@ -51,48 +55,7 @@ universe u
 
 variable {Sym : Type u} [DecidableEq Sym]
 
-/-! ## Literals at a symbol -/
-
-/-- Whether an item is a literal at the symbol `a`. -/
-def literalAt (a : Sym) : Item Sym → Bool
-  | .term _ => false
-  | .literal x => decide (x.symbol = a)
-
-@[simp] theorem literalAt_term (a : Sym) (t : Term Sym) : literalAt a (.term t) = false := rfl
-
-@[simp] theorem literalAt_literal (a : Sym) (x : Literal Sym) :
-    literalAt a (.literal x) = decide (x.symbol = a) := rfl
-
-theorem literalAt_rename (a : Sym) (f : ℕ → ℕ) (x : Item Sym) :
-    literalAt a (x.rename f) = literalAt a x := by
-  cases x <;> rfl
-
-theorem literalAt_eq_true {a : Sym} {x : Item Sym} :
-    literalAt a x = true ↔ ∃ y : Literal Sym, x = .literal y ∧ y.symbol = a := by
-  cases x with
-  | term t => simp
-  | literal y => simp
-
-/-- The number of literals at `a` of a list. -/
-def countAt (a : Sym) (L : Clause Sym) : ℕ :=
-  L.countP (literalAt a)
-
-theorem countAt_map_rename (a : Sym) (f : ℕ → ℕ) (L : Clause Sym) :
-    countAt a (L.map (Item.rename f)) = countAt a L := by
-  rw [countAt, countAt, List.countP_map]
-  congr 1
-  funext x
-  exact literalAt_rename a f x
-
-theorem countAt_of_variant {a : Sym} {L L' : Clause Sym} (h : Variant L L') :
-    countAt a L = countAt a L' := by
-  obtain ⟨σ, hσ⟩ := h
-  rw [← countAt_map_rename a σ L]
-  exact List.Perm.countP_eq _ hσ
-
-theorem countAt_singleton (a : Sym) (x : Literal Sym) :
-    countAt a [.literal x] = if x.symbol = a then 1 else 0 := by
-  by_cases h : x.symbol = a <;> simp [countAt, h]
+/-! ## Positions of literals at a symbol -/
 
 /-- A positive count gives a position of a literal at `a`. -/
 theorem exists_getElem?_of_countAt_pos {a : Sym} {L : Clause Sym} (h : 0 < countAt a L) :
@@ -117,35 +80,6 @@ theorem eq_of_countAt_le_one {a : Sym} {L : Clause Sym} (h : countAt a L ≤ 1) 
   omega
 
 namespace Configuration
-
-/-- **The number of literals at `a` of a configuration**: that of any of its lists. -/
-def literalCount (a : Sym) (E : Configuration Sym) : ℕ :=
-  Quotient.liftOn E (countAt a) fun _ _ h => countAt_of_variant h
-
-@[simp] theorem literalCount_mk (a : Sym) (L : Clause Sym) :
-    (mk L).literalCount a = countAt a L := rfl
-
-theorem literalCount_eq_countAt_out (a : Sym) (E : Configuration Sym) :
-    E.literalCount a = countAt a (out E) := by
-  conv_lhs => rw [← mk_out E]
-  rfl
-
-theorem literalCount_one (a : Sym) : (1 : Configuration Sym).literalCount a = 0 := rfl
-
-/-- **The literals at `a` of a product are those of its factors.** -/
-theorem literalCount_mul (a : Sym) (C D : Configuration Sym) :
-    (C * D).literalCount a = C.literalCount a + D.literalCount a := by
-  induction C using ind with | h L => ?_
-  induction D using ind with | h L' => ?_
-  rw [mk_mul_mk, literalCount_mk, literalCount_mk, literalCount_mk, mulRep, countAt,
-    List.countP_append, ← countAt, ← countAt, countAt_map_rename]
-
-theorem literalCount_prod {ι : Type*} (a : Sym) (b : Finset ι) (f : ι → Configuration Sym) :
-    (∏ i ∈ b, f i).literalCount a = ∑ i ∈ b, (f i).literalCount a := by
-  classical
-  induction b using Finset.induction_on with
-  | empty => rw [Finset.prod_empty, Finset.sum_empty, literalCount_one]
-  | insert j b hj ih => rw [Finset.prod_insert hj, Finset.sum_insert hj, literalCount_mul, ih]
 
 omit [DecidableEq Sym] in
 /-- The sign and symbol of a literal of the list of a configuration are among its heads. -/
