@@ -12,12 +12,12 @@ are labelled P1 to P3, as in the plan of the proof; T2 is that of
 * **Markers and the probe** (P1; `marker`, `marker_subst`, `marker_inj`, `capClause`,
   `mem_listHeads`, `ProbeIndex`, `probe`, `probe_avoids`, `markerItem`, `markerClause`): the
   marker `m_{f,s}(t)` is the term `(f, (ε, t))`, with the tag `ε` equal to `f` for `+` and to
-  `(f, f)` for `-` (reading R1). The cap of a sign `s` and a symbol `f` is
-  `[f^{s̄}(x), m_{f,s}(x)]`. The probe `W_K` of a list `K` has the cap of each sign and symbol of
-  a literal of `K`, the heads of `K` (`listHeads`), each labelled by itself; for `K` empty it has
-  no clause (reading R2). It is free of every `H` on which `K` has no literal. The labelled list
-  `M(K)` has, for each literal `f^s(t)` of `K`, the value `m_{f,s}(t)` with the label
-  `m_{f,s}(x)`.
+  `(f, f)` for `-`, where the paper's is `(f, (ε_s, (t, nil)))`, with nil in its tags (reading
+  R1). The cap of a sign `s` and a symbol `f` is `[f^{s̄}(x), m_{f,s}(x)]`. The probe `W_K` of a
+  list `K` has the cap of each sign and symbol of a literal of `K`, the heads of `K`
+  (`listHeads`), each labelled by itself; for `K` empty it has no clause (reading R2). It is free
+  of every `H` on which `K` has no literal. The labelled list `M(K)` has, for each literal
+  `f^s(t)` of `K`, the value `m_{f,s}(t)` with the label `m_{f,s}(x)`.
 * **Markers reflect variants** (P2; `markerClause_variant_iff`, `variant_of_configuration_eq`,
   `configuration_markerClause_eq_iff`): for lists of literals, `M(L)` and `M(K)` are variants that
   keep the labels exactly when `L` and `K` are variants, and so are their labelled
@@ -39,20 +39,27 @@ are labelled P1 to P3, as in the plan of the proof; T2 is that of
   `q.degree + |q.clause|`.
 
 Readings:
-* R1. The markers use the symbol `f` where the paper uses nil, `ε_+ := f` and `ε_- := (f, f)`,
-  as the symbols have no designated nil. A marker still determines `f`, `s` and `t`
-  (`marker_inj`), and its label depends only on `f` and `s`. No designated constant is needed:
-  the only symbols of `W_K` are those of `K`, so `W_K` is free of `H` whenever `K` is.
+* R1. By Paper I's notation for applications, its marker `m_{f,s}(t) = f(ε_s, t)` is the term
+  `(f, (ε_s, (t, nil)))`, with `ε_+ := nil` and `ε_- := (nil, nil)`. The marker here differs in
+  two ways: its tag has the symbol `f` in place of nil, `ε_+ := f` and `ε_- := (f, f)`, as the
+  symbols have no designated nil; and it has no terminating nil, `(f, (ε, t))`. No designated
+  constant is needed, since what the proofs use is that the marker is a plain term, that it
+  determines `f`, `s` and `t` (`marker_inj`), and that its tag is ground, so that a substitution
+  acts on `t` alone (`marker_subst`). Freedom from `H` never depended on the tag:
+  `Programme.Avoids` reads only the literals of the requirement, which in `W_K` are the
+  `f^{s̄}(x)` of the heads `(f, s)` of `K` (`probe_avoids`).
 * R2. There is one probe for each list. The list `[]` gives the probe with no clause, the paper's
   empty programme up to the type of its indices, so one statement covers the paper's two cases.
 
 Core declarations used: `Term.subst`, `Term.subst_var`, `Term.subst_rename`, `Term.rename`,
-`Item.subst`, `Item.subst_var`, `Clause.subst`, `Clause.InstanceOf`, `Clause.Variant`,
-`Sign.flip`, `Programme.embed`, `Programme.embed_values`, `Programme.embed_labels`,
-`Programme.requirement_embed`, `Programme.Avoids`, `Programme.union`, `Programme.values`,
-`Programme.labelledAt`, `Programme.residualWith`, `Programme.residual`,
-`Programme.residualWith_instantiate`, `Programme.literal_values_of_labels`,
-`Programme.Accepted`, `LabelledItem.self`, `LabelledItem.instantiate`,
+`Item.subst`, `Item.subst_var`, `Item.rename`, `Literal.subst`, `Clause.subst`, `Clause.InstanceOf`,
+`Clause.Variant`, `Sign.flip`, `Programme.clauses`, `Programme.labels`, `Programme.embed`,
+`Programme.embed_values`, `Programme.embed_labels`, `Programme.requirement_embed`,
+`Programme.Avoids`, `Programme.union`, `Programme.values`, `Programme.labelledAt`,
+`Programme.residualWith`, `Programme.residual`, `Programme.residualWith_instantiate`,
+`Programme.literal_values_of_labels`, `Programme.Accepted`, `Programme.Accepted.solvable`,
+`LabelledItem.ext`, `LabelledItem.self`, `LabelledItem.instantiate`,
+`LabelledItem.instantiate_value`, `LabelledItem.instantiate_label`,
 `LabelledItem.instantiate_instantiate`, `LabelledClause.instantiate`,
 `LabelledClause.instantiate_instantiate`, `LabelledClause.instantiate_var`,
 `LabelledClause.InstanceOf`, `LabelledClause.Variant`, `LabelledClause.Variant.of_perm`,
@@ -61,17 +68,20 @@ Core declarations used: `Term.subst`, `Term.subst_var`, `Term.subst_rename`, `Te
 `Interaction.endpoints`, `Interaction.mem_endpoints`, `Interaction.unlinked`,
 `Interaction.mem_unlinked`, `Interaction.unlinked_nodup`, `Interaction.mem_occurrences_iff`,
 `Interaction.unifier`, `Interaction.unifier_principal`, `Interaction.solvable_iff_unifier`,
-`Interaction.Reaches`, `slot`, `slot_inj`, `FiniteUnification.Principal`. Package declarations
-used: `Item.head`, `listHeads`, `ListOfLiterals`, `Label.mk_eq_mk`, `LabelledExpression.rename`,
-`LabelledItem.toExpression`, `LabelledClause.configuration`,
+`Interaction.Reaches`, `slot`, `slot_inj`, `FiniteUnification.Equation`,
+`FiniteUnification.Principal`. Package declarations used: `Item.head`, `Item.arg`, `listHeads`,
+`ListOfLiterals`, `Label.mk`, `Label.mk_eq_mk`, `LabelledExpression.ext`,
+`LabelledExpression.rename`, `LabelledItem.toExpression`, `LabelledClause.configuration`,
 `LabelledClause.configuration_eq_of_variant`, `LabelledConfiguration.mk_eq_mk`,
-`AtOne.Term.mapSymbols`, `interactionDegree`, `LinksAtInstances`, from `Patterns.lean` `Pattern`,
-`Pattern.clause`, `Pattern.degree`, `Pattern.listOfLiterals_clause`, from `PatternWeights.lean`
-`values_headEmbed`, from `PartnerColouring.lean` `Colour`, `mapLiteral`, `mapItem`,
-`mapLabelled`, `mapClause`, `mapLabelledClause`, `getElem?_mapClause`,
-`values_mapLabelledClause`, `insideHead`, `contextHead`, `IsLiteralAt`, `OuterPositions`,
-`ContextIndex`, `context`, from `PartnerColouringClasses.lean` `origClause`, from
+`AtOne.Term.mapSymbols`, `AtOne.Term.mapSymbols_var`, `interactionDegree`, `LinksAtInstances`, from
+`Patterns.lean` `Pattern`, `Pattern.clause`, `Pattern.degree`, `Pattern.listOfLiterals_clause`, from
+`PatternWeights.lean` `values_headEmbed`, from `PartnerColouring.lean` `Colour`, `mapLiteral`,
+`mapItem`, `mapLabelled`, `mapLabelled_value`, `mapLabelled_label`, `mapClause`,
+`getElem?_mapClause`, `values_mapLabelledClause`, `insideHead`, `contextHead`, `IsLiteralAt`,
+`OuterPositions`, `ContextIndex`, `context`, from `PartnerColouringClasses.lean` `origClause`, from
 `InnerColours.lean` `outerClause`, and from `TransformWeights.lean` `Pattern.outerProgramme`.
+Constructors, generated lemmas, and the fields of terms, literals, items, occurrences, interactions
+and labelled items and expressions are not listed.
 -/
 
 namespace Contraction
@@ -94,7 +104,8 @@ def markerTag (f : Symbol) : Sign → Term Symbol
   | .neg => .pair (.symbol f) (.symbol f)
 
 /-- **The marker** `m_{f,s}(t)` (P1; Paper I, the proof of Theorem 6.20): the term
-`(f, (tag, t))`, the paper's `f(ε_s, t)` with `f` in place of nil (reading R1). -/
+`(f, (tag, t))`. The paper's `f(ε_s, t)` is `(f, (ε_s, (t, nil)))`; here the tag has `f` in place
+of nil, and there is no terminating nil (reading R1). -/
 def marker (f : Symbol) (s : Sign) (t : Term Symbol) : Term Symbol :=
   .pair (.symbol f) (.pair (markerTag f s) t)
 
