@@ -20,16 +20,17 @@ step of the proof of Lemma~\ref{context:lem-closure}(1) at
 Lemma~\ref{staging:lem:lone} and Theorem~\ref{thm:multiplicities} at
 \texttt{0cf01c7e}, for Proposition~\ref{prop:coherence} and
 Theorem~\ref{thm:multiplicities}(3) at \texttt{9da3e6ba}, for the laws of
-their pseudo-actions at \texttt{f80273e1} and \texttt{ec3dfe3f}, for the
-rest of these pseudo-actions at \texttt{b3a5384b}, for
+their pseudo-actions at \texttt{98951a7e}, for the rest of these
+pseudo-actions at \texttt{beffe2d4}, for
 Lemma~\ref{lem:extension} at \texttt{47ff7be4}, for
 Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian} at \texttt{5a29b7ab},
-for Theorem~\ref{thm:representation} at \texttt{92ea1ca5}, for
-Theorem~\ref{thm:substitution} at \texttt{995d8dd2}, for
+for Theorem~\ref{thm:representation} at \texttt{9fe74891}, for
+Theorem~\ref{thm:substitution} at \texttt{95884f02}, for
 Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking} at
-\texttt{1a6b5fb8}, and for Lemmas~\ref{lem:transport},
+\texttt{55304f30}, for Lemmas~\ref{lem:transport},
 \ref{context:lem-required-labels} and~\ref{context:lem-merging} and
-Lemma~\ref{plain:values-decide}(4b) at \texttt{94b812d3}.
+Lemma~\ref{plain:values-decide}(4b) at \texttt{6afc9a01}, and for the
+``if'' of Theorem~\ref{thm:full-weights}(1) at \texttt{1ee71190}.
 Its core depends on Lean alone, and a second package on Mathlib and
 the core; its continuous integration treats every warning as an error and
 admits no axiom beyond Lean's three standard ones. Its general objects are
@@ -293,6 +294,12 @@ Lemma~\ref{lem:rerouting}; Theorem~\ref{thm:masking};
 Lemma~\ref{context:lem-required-labels} & package &
   as stated, with any sets of literals as requirements and admissibility
   read on the values; the residuals equal \\
+Theorem~\ref{thm:full-weights}(1), the ``if'' & package &
+  for programmes whose groups are trivial, with degrees at least~$1$, as in
+  the paper: $\hat u_Z = \hat u_V$ gives $X \simeq^{H,\cp}_\mu Y$, also at
+  labelled lists up to variants that keep the labels, through a coloured
+  form of the identity of Lemma~\ref{context:lem-sparse}; the ``only if'',
+  that plain contexts suffice, and~(2)--(4) are by hand \\
 \midrule
 Examples~\ref{ex:competition}, \ref{ex:eligibility}
   and~\ref{ex:symmetry}; Table~\ref{tab:mechanisms} &
