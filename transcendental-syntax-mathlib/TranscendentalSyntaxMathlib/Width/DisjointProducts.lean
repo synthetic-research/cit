@@ -24,13 +24,13 @@ terms, up to renaming (`left_candidate`). The same holds for the right argument
 renaming (`variant_pair_of_disjoint`).
 
 Uses, from the core: `ResourcePath.Path` with `first`, `last`, `equations`, `freshScopes`,
-`allRules`, `realizes` and `realizes_of_solves`; `ResourceOverlay.Disjoint`;
+`allRules` and `realizes`; `ResourceOverlay.Disjoint`;
 `ResourceClosure.principal_exists`; `FiniteUnification.Principal`, `principal_empty`;
 `GroundBasis.Instance`, `Variant`, `Instance.refl`, `Instance.trans`; `Term.subst_pair`,
-`Term.subst_id`, `Term.subst_congr_of_absent`, `Term.Absent`. From `Width/DisjointFlows.lean`:
-`appendPath` and its lemmas, `pathLength`, `realizes_appendPath`, `realizes_iff_instance`,
-`disjoint_absorbs_front`, `disjoint_absorbs_back`, `variant_of_principal`, `variant_symm`,
-`variant_trans`, `solves_front`, `solves_back`.
+`Term.pair.inj`, `Term.subst_id`, `Term.subst_congr_of_absent`, `Term.Absent`. From
+`Width/DisjointFlows.lean`: `appendPath` and its lemmas, `pathLength`, `realizes_appendPath`,
+`realizes_iff_instance`, `disjoint_absorbs_front`, `disjoint_absorbs_back`, `variant_of_principal`,
+`variant_symm`, `variant_trans`, `solves_front`, `solves_back`.
 -/
 
 namespace Contraction

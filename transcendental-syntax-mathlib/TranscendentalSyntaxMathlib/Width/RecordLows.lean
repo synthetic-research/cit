@@ -57,7 +57,7 @@ package: `Width/WordStates.lean` (`rightPairs`, `Full`, `rectangle_iff_full`,
 namespace Contraction
 namespace GradedFlows
 
-open TranscendentalSyntax ResourcePath GroundBasis ProtectedFork ResourceAlphabet
+open TranscendentalSyntax ResourcePath ProtectedFork ResourceAlphabet
 
 universe u v
 variable {Symbol : Type u} {ι : Type v}

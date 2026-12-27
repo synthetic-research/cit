@@ -139,13 +139,8 @@ theorem absent_kappa_iff {x : Nat} (ω : List (Bool × Nat)) (t : Term Symbol) :
   | nil => simp [kappa_nil]
   | cons p ω ih =>
     obtain ⟨b, y⟩ := p
-    cases b
-    · rw [kappa_cons_false]
-      simp only [Term.Absent, ih, List.map_cons, List.mem_cons, not_or, ne_eq, @eq_comm _ y x]
-      tauto
-    · rw [kappa_cons_true]
-      simp only [Term.Absent, ih, List.map_cons, List.mem_cons, not_or, ne_eq, @eq_comm _ y x]
-      tauto
+    cases b <;> simp only [kappa_cons_false, kappa_cons_true, Term.Absent, ih, List.map_cons,
+      List.mem_cons, not_or, ne_eq, @eq_comm _ y x] <;> tauto
 
 /-! ## Lemma 7.11(2): equations between contexts -/
 
@@ -200,22 +195,14 @@ theorem kappa_solvable_cons_iff {b : Bool} {y y' : Nat} {ω ω' : List (Bool × 
   constructor
   · rintro ⟨θ, hθ⟩
     refine ⟨θ, ?_⟩
-    cases b
-    · rw [kappa_cons_false, kappa_cons_false] at hθ
-      simp only [Term.subst_pair, Term.pair.injEq] at hθ
-      exact hθ.1
-    · rw [kappa_cons_true, kappa_cons_true] at hθ
-      simp only [Term.subst_pair, Term.pair.injEq] at hθ
-      exact hθ.2
+    cases b <;>
+      simp only [kappa_cons_false, kappa_cons_true, Term.subst_pair, Term.pair.injEq] at hθ
+    exacts [hθ.1, hθ.2]
   · rintro ⟨θ, hθ⟩
     refine ⟨Function.update θ y' (θ y), ?_⟩
-    cases b
-    · rw [kappa_cons_false, kappa_cons_false]
-      simp only [Term.subst_pair, Term.subst_var, subst_update_of_absent _ h₁,
-        subst_update_of_absent _ h₂, Function.update_self, Function.update_of_ne hyy, hθ]
-    · rw [kappa_cons_true, kappa_cons_true]
-      simp only [Term.subst_pair, Term.subst_var, subst_update_of_absent _ h₁,
-        subst_update_of_absent _ h₂, Function.update_self, Function.update_of_ne hyy, hθ]
+    cases b <;> simp only [kappa_cons_false, kappa_cons_true, Term.subst_pair, Term.subst_var,
+      subst_update_of_absent _ h₁, subst_update_of_absent _ h₂, Function.update_self,
+      Function.update_of_ne hyy, hθ]
 
 /-- **Two different first letters** (proof of Lemma 7.11(2)): two contexts whose addresses begin
 with different letters unify, by sending the variable of each first letter to the context on the
@@ -226,15 +213,11 @@ theorem kappa_solvable_of_letters_ne {b b' : Bool} {y y' : Nat} {ω ω' : List (
       (kappa ((b, y) :: ω) t).subst θ = (kappa ((b', y') :: ω') t').subst θ := by
   obtain ⟨-, hyy, h₁, h₂, h₃, h₄⟩ := h.cons
   refine ⟨Function.update (Function.update Term.var y (kappa ω' t')) y' (kappa ω t), ?_⟩
-  cases b <;> cases b'
-  · exact absurd rfl hb
-  · rw [kappa_cons_false, kappa_cons_true]
-    simp only [Term.subst_pair, Term.subst_var, subst_update₂_of_absent h₁ h₃,
-      subst_update₂_of_absent h₂ h₄, Function.update_self, Function.update_of_ne hyy]
-  · rw [kappa_cons_true, kappa_cons_false]
-    simp only [Term.subst_pair, Term.subst_var, subst_update₂_of_absent h₁ h₃,
-      subst_update₂_of_absent h₂ h₄, Function.update_self, Function.update_of_ne hyy]
-  · exact absurd rfl hb
+  cases b <;> cases b' <;> first
+    | exact absurd rfl hb
+    | simp only [kappa_cons_false, kappa_cons_true, Term.subst_pair, Term.subst_var,
+        subst_update₂_of_absent h₁ h₃, subst_update₂_of_absent h₂ h₄, Function.update_self,
+        Function.update_of_ne hyy]
 
 /-- **Lemma 7.11(2), addresses that part** ("Codings", RES-081): if neither of the addresses of
 `ω` and `ω'` is a prefix of the other, and the contexts are fresh, `κ_ω(t) ≐ κ_{ω'}(t')` is
