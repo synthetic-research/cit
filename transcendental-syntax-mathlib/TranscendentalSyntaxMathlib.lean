@@ -403,6 +403,7 @@ import TranscendentalSyntaxMathlib.Width.BalancedProducts
 import TranscendentalSyntaxMathlib.Width.BranchingDepths
 import TranscendentalSyntaxMathlib.Width.Cells
 import TranscendentalSyntaxMathlib.Width.CertificateEquivalence
+import TranscendentalSyntaxMathlib.Width.CheckAndDoubleFlows
 import TranscendentalSyntaxMathlib.Width.ClosedForms
 import TranscendentalSyntaxMathlib.Width.ClosingRotation
 import TranscendentalSyntaxMathlib.Width.ClosingValues
@@ -412,6 +413,7 @@ import TranscendentalSyntaxMathlib.Width.DisjointCertificate
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
 import TranscendentalSyntaxMathlib.Width.DisjointProducts
 import TranscendentalSyntaxMathlib.Width.DominantPositions
+import TranscendentalSyntaxMathlib.Width.DoubleSlots
 import TranscendentalSyntaxMathlib.Width.DoublingMachines
 import TranscendentalSyntaxMathlib.Width.FlatPartners
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
