@@ -51,14 +51,17 @@ run along the cycle, and the proof that cycle data exist uses them and the signs
   and the two ends of a pair have opposite signs. The leaves of the cycle are distinct
   (`CycleData.injective_sum_elim`).
 
-Package declarations used: `Formula`, `Formula.leaves`, `Formula.DistinctLeaves`, `Formula.Subterm`,
-`Formula.Subterm.leaves_subset`, `Formula.Subterm.distinctLeaves` (from `FormulaSteps.lean`),
-`Switching`, `Switching.root`, `Switching.others`, `Switching.blocks`, `Switching.blocks_left`,
-`Switching.blocks_right`, `Switching.root_mem_blocks`, `Switching.mem_blocks_of_mem_others`,
-`Switching.wellFormed`, `Switching.WellFormed.disjoint`, `Switching.WellFormed.nonempty`,
-`Switching.WellFormed.subset` (from `Switchings.lean`); `IsLinking`, `IsLinking.existsUnique`,
-`IsLinking.sign_fst`, `IsLinking.sign_snd`, `Switching.PairJoins`, `Switching.Joined`,
-`Switching.LinksAcyclic` (from `Linkings.lean`). Core declarations used: `Sign`.
+Package declarations used: `Formula.Subterm`, `Formula.Subterm.refl`, `Formula.Subterm.tensorLeft`,
+`Formula.Subterm.tensorRight`, `Formula.Subterm.parLeft`, `Formula.Subterm.parRight`,
+`Formula.Subterm.leaves_subset`, `Formula.Subterm.distinctLeaves` (from `FormulaSteps.lean`);
+`Formula`, `Formula.tensor`, `Formula.par`, `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`,
+`Switching.tensor`, `Switching.root`, `Switching.others`, `Switching.blocks`,
+`Switching.blocks_left`, `Switching.blocks_right`, `Switching.root_mem_blocks`,
+`Switching.mem_blocks_of_mem_others`, `Switching.wellFormed`, `Switching.WellFormed.disjoint`,
+`Switching.WellFormed.nonempty`, `Switching.WellFormed.subset` (from `Switchings.lean`);
+`IsLinking`, `IsLinking.existsUnique`, `IsLinking.sign_fst`, `IsLinking.sign_snd`,
+`Switching.PairJoins`, `Switching.Joined`, `Switching.LinksAcyclic` (from `Linkings.lean`). Core
+declarations used: `Sign`.
 -/
 
 namespace TranscendentalSyntax.ProofNets
@@ -504,6 +507,8 @@ two distinct blocks are adjacent when a pair of `M` joins them. -/
 def blockGraph (w : Switching F) (M : Finset (Sym × Sym)) : SimpleGraph (Finset Sym) :=
   SimpleGraph.fromRel fun b b' => b ∈ w.blocks ∧ b' ∈ w.blocks ∧ ∃ p ∈ M, PairJoins p b b'
 
+/-- Two blocks are adjacent in the block graph exactly when they are distinct blocks of `w` that
+a pair of `M` joins. -/
 theorem blockGraph_adj {w : Switching F} {M : Finset (Sym × Sym)} {b b' : Finset Sym} :
     (w.blockGraph M).Adj b b' ↔
       b ≠ b' ∧ b ∈ w.blocks ∧ b' ∈ w.blocks ∧ ∃ p ∈ M, PairJoins p b b' := by

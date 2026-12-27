@@ -16,9 +16,10 @@ the product. The leaf points of `Slack.lean` already carry the sign of their lea
 leaf they are the tests of the atom.
 
 The induction is proved once, for any family of block tests with two laws in place of the
-products of leaf tests, so that it serves Lemma BT, and is meant to serve Lemma J of step (S5)
-("As in Lemma BT", with the tests `J_b`) and the block tests `τ^b` with floors of the ladder in
-the proof of item (2) (not yet in Lean).
+products of leaf tests, so that it serves Lemma BT, and step (S5) through the star tests of
+`StarBlockTests.lean` (where the paper's Lemma J tests by `J_b`, "As in Lemma BT"), and is meant
+to serve the block tests `τ^b` with floors of the ladder in the proof of item (2) (not yet in
+Lean).
 As in the paper, and as in `Lists/AtOne/Logic/BlockTests.lean` for the tight types of Section 5,
 (B1) at `G ⊗ H` uses (B2) for `G` at its root block, and (B2) at `G ⅋ H` uses (B1) for the other
 side, so both are proved by one induction over formulas (`BlockTests.joint`). The paper's
@@ -168,11 +169,11 @@ namespace SlackInterpretation
 variable [DecidableEq Sym] {q : Ser → Prop} {s : Sym → Sign}
 
 /-- **Block tests** for an interpretation `T` (Paper III at main 67ceca11, the proof of Theorem
-8.29 (LOG-468): the products of leaf tests of Lemma BT; the family is meant to serve the tests
-`J_b` of Lemma J and the block tests `τ^b` with floors of the ladder as well, not yet in Lean): a
-set of tests at each finite set `B` of leaves, lying on `B` with the signs of tests. (F1) At one
-leaf they are tests of the leaf. (F2) The split law: for disjoint nonempty `B₁` and `B₂`, a test
-of `B₁ ∪ B₂`, composed on `B₁` with a sum of points of the leaves of `B₁`, is a test of `B₂`. -/
+8.29 (LOG-468): the products of leaf tests of Lemma BT, and the star tests of step (S5) in
+`StarBlockTests.lean`; the block tests `τ^b` with floors of the ladder are still to come): a set
+of tests at each finite set `B` of leaves, lying on `B` with the signs of tests. (F1) At one leaf
+they are tests of the leaf. (F2) The split law: for disjoint nonempty `B₁` and `B₂`, a test of
+`B₁ ∪ B₂`, composed on `B₁` with a sum of points of the leaves of `B₁`, is a test of `B₂`. -/
 structure BlockTests (T : SlackInterpretation q s) where
   /-- The tests at a set of leaves. -/
   tests : Finset Sym → Set Ser
