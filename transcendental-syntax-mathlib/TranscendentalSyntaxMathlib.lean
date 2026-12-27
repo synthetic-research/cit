@@ -1,9 +1,12 @@
+import TranscendentalSyntaxMathlib.Algebra.BurnsideCounts
 import TranscendentalSyntaxMathlib.Algebra.CategoriesOfElements
 import TranscendentalSyntaxMathlib.Algebra.ClassSeries
+import TranscendentalSyntaxMathlib.Algebra.CofreeComonoids
 import TranscendentalSyntaxMathlib.Algebra.Exponential
 import TranscendentalSyntaxMathlib.Algebra.ExponentialMaps
 import TranscendentalSyntaxMathlib.Algebra.FamilyComponents
 import TranscendentalSyntaxMathlib.Algebra.FibredSeries
+import TranscendentalSyntaxMathlib.Algebra.FreeExponential
 import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
 import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
@@ -187,6 +190,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ConfigurationHidde
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ContractionSquare
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Expectation
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.FiniteUniverse
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.FiniteUniverseCounts
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Flow
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetLabelledPositions
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetLabels
@@ -272,6 +276,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Staging
 import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeComonoids
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.GroundPairs
@@ -402,6 +407,7 @@ import TranscendentalSyntaxMathlib.Width.DisjointCertificate
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
 import TranscendentalSyntaxMathlib.Width.DisjointProducts
 import TranscendentalSyntaxMathlib.Width.DominantPositions
+import TranscendentalSyntaxMathlib.Width.DoublingMachines
 import TranscendentalSyntaxMathlib.Width.FlatPartners
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
@@ -417,6 +423,8 @@ import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.LinearArguments
 import TranscendentalSyntaxMathlib.Width.LinearArgumentsDecision
 import TranscendentalSyntaxMathlib.Width.MachineFlows
+import TranscendentalSyntaxMathlib.Width.MachineHeights
+import TranscendentalSyntaxMathlib.Width.MachineLeastHeights
 import TranscendentalSyntaxMathlib.Width.MachineLevels
 import TranscendentalSyntaxMathlib.Width.MachineWords
 import TranscendentalSyntaxMathlib.Width.MarkedChains
@@ -488,6 +496,8 @@ import TranscendentalSyntaxMathlib.Width.StackRounds
 import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.StepCycleDecision
 import TranscendentalSyntaxMathlib.Width.StepCycles
+import TranscendentalSyntaxMathlib.Width.TokenGraph
+import TranscendentalSyntaxMathlib.Width.TokenWalks
 import TranscendentalSyntaxMathlib.Width.TransferFolding
 import TranscendentalSyntaxMathlib.Width.TransferRuns
 import TranscendentalSyntaxMathlib.Width.Transfers
