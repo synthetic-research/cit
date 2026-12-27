@@ -1,9 +1,11 @@
 import TranscendentalSyntaxMathlib.Algebra.CategoriesOfElements
 import TranscendentalSyntaxMathlib.Algebra.ClassSeries
+import TranscendentalSyntaxMathlib.Algebra.CofreeComonoids
 import TranscendentalSyntaxMathlib.Algebra.Exponential
 import TranscendentalSyntaxMathlib.Algebra.ExponentialMaps
 import TranscendentalSyntaxMathlib.Algebra.FamilyComponents
 import TranscendentalSyntaxMathlib.Algebra.FibredSeries
+import TranscendentalSyntaxMathlib.Algebra.FreeExponential
 import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
 import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
@@ -272,6 +274,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Staging
 import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeComonoids
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.GroundPairs
