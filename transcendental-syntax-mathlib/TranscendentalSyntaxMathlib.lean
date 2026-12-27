@@ -353,6 +353,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Evaluations
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InnerColours
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceScalars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Interfaces
@@ -365,6 +366,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Ranks.Subcategories
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.TransformWeights
 import TranscendentalSyntaxMathlib.Lists.Observation.Focus
 import TranscendentalSyntaxMathlib.Lists.Observation.NormalForms
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerObservation
@@ -406,6 +408,7 @@ import TranscendentalSyntaxMathlib.Width.DisjointCertificate
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
 import TranscendentalSyntaxMathlib.Width.DisjointProducts
 import TranscendentalSyntaxMathlib.Width.DominantPositions
+import TranscendentalSyntaxMathlib.Width.DoublingMachines
 import TranscendentalSyntaxMathlib.Width.FlatPartners
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
@@ -421,6 +424,8 @@ import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.LinearArguments
 import TranscendentalSyntaxMathlib.Width.LinearArgumentsDecision
 import TranscendentalSyntaxMathlib.Width.MachineFlows
+import TranscendentalSyntaxMathlib.Width.MachineHeights
+import TranscendentalSyntaxMathlib.Width.MachineLeastHeights
 import TranscendentalSyntaxMathlib.Width.MachineLevels
 import TranscendentalSyntaxMathlib.Width.MachineWords
 import TranscendentalSyntaxMathlib.Width.MarkedChains
@@ -492,6 +497,8 @@ import TranscendentalSyntaxMathlib.Width.StackRounds
 import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.StepCycleDecision
 import TranscendentalSyntaxMathlib.Width.StepCycles
+import TranscendentalSyntaxMathlib.Width.TokenGraph
+import TranscendentalSyntaxMathlib.Width.TokenWalks
 import TranscendentalSyntaxMathlib.Width.TransferFolding
 import TranscendentalSyntaxMathlib.Width.TransferRuns
 import TranscendentalSyntaxMathlib.Width.Transfers

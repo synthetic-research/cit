@@ -565,7 +565,7 @@ other chosen edges.
 % Contraction.Matchings.AddressTree.markedContexts_three and (4)
 % Contraction.Matchings.AddressTree.markedContexts_four, on rooted tree
 % matchings given as marked address trees, with n a bound on the number of
-% profiles of the instances of Gamma, at main 455b594d; by hand: the
+% profiles of the instances of Gamma, at main 41c67e41; by hand: the
 % reading of rooted tree matchings as well-formed address trees whose links
 % join partners
 
@@ -881,13 +881,13 @@ rounds, for each given $k$.
 % computed from the clauses and a list of the indices of P, which is not
 % d_6(P), Contraction.Matchings.oneVariable_satisfiesH_iff, with
 % Contraction.Matchings.oneVariableBoundOf and
-% Contraction.Matchings.oneVariableBoundOf_eq, at main 5c13bf8e, and a
+% Contraction.Matchings.oneVariableBoundOf_eq, at main 37479113, and a
 % decision, from the clauses and a list of the indices of P, of whether P
 % lies in row 6 and, if it does, whether it satisfies (H), by the check of
 % H_d for that d of Proposition 7.5(2),
 % Contraction.Matchings.oneVariableDecisionOn_eq_some_iff and
 % Contraction.Matchings.oneVariableDecisionOn_eq_none_iff at main
-% 5c13bf8e; in row 7, given letters with the stated properties, a list L
+% 37479113; in row 7, given letters with the stated properties, a list L
 % of one-variable terms other than y, no two different ones of which
 % have a common value, over which the free terms of the core's unifier
 % of each pair of partners factor, (H) exactly when H_d for d = d_7(P)
@@ -902,7 +902,7 @@ rounds, for each given $k$.
 % it satisfies (H), by the check of H_d for that d of Proposition 7.5(2),
 % Contraction.Matchings.monadicDecisionOn_eq_some_iff and
 % Contraction.Matchings.monadicDecisionOn_eq_none_iff, all at main
-% 039f8cac; in row 8, for P stable after k rounds on R, (H) exactly when H_d for
+% 0a3521f7; in row 8, for P stable after k rounds on R, (H) exactly when H_d for
 % d = d_8(P, k) as printed, Contraction.Matchings.stable_satisfiesH_iff_printed,
 % and for that d computed from the clauses, k and a list of the indices of P,
 % Contraction.Matchings.stable_satisfiesH_iff, with
@@ -910,7 +910,7 @@ rounds, for each given $k$.
 % Contraction.Matchings.stableBoundOf_eq, and, for P stable after k rounds and a
 % list of its indices, a decision of whether P satisfies (H), by the check of
 % H_d for that d of Proposition 7.5(2),
-% Contraction.Matchings.stable_summaryCheck_iff, all at main a4fcfdc0, with four
+% Contraction.Matchings.stable_summaryCheck_iff, all at main ef05332b, with four
 % departures from the printed proof: a tree matching from the start, through
 % Proposition 7.5(1), no deletion of the closed parts of the walk, closings of
 % gain 0 by a potential, and three readings: values from any family that solves
@@ -924,7 +924,7 @@ rounds, for each given $k$.
 % index alone), which is not d_9(P) or d_12(P),
 % Contraction.Matchings.sameVariables_satisfiesH_iff and
 % Contraction.Matchings.dominantPositions_satisfiesH_iff, with
-% Contraction.Matchings.transferBoundOf, at main 9adbd57a, and a decision,
+% Contraction.Matchings.transferBoundOf, at main b6cb06f9, and a decision,
 % from the clauses and a list of the indices of P, of whether P lies in
 % row 9, or in row 12, by a search of the choices of dominant positions,
 % and, if it does, whether it satisfies (H), by the check of H_d for that
@@ -933,7 +933,7 @@ rounds, for each given $k$.
 % Contraction.Matchings.sameVariablesDecisionOn_eq_none_iff,
 % Contraction.Matchings.dominantPositionsDecisionOn_eq_some_iff and
 % Contraction.Matchings.dominantPositionsDecisionOn_eq_none_iff at main
-% 9adbd57a; in row 10, (H) exactly when H_d for d = d_10(P),
+% b6cb06f9; in row 10, (H) exactly when H_d for d = d_10(P),
 % Contraction.Matchings.DisjointStepCycles.satisfiesH_iff, with
 % Contraction.Matchings.disjointCyclesBound and
 % Contraction.Matchings.cycleHeight, at main 65762086, and a decision, from
@@ -1346,9 +1346,9 @@ some number of rounds.
 % status: Lean: under H_k, stability after k rounds and ≡_k = ∼ on every
 % matching, tree or not, Contraction.Matchings.stableAfter_of_satisfiesHeight,
 % and, under (H), UH exactly when stable after some number of rounds,
-% Contraction.Matchings.uniformHeight_iff_stableAfter, both at main 85c4e7a3,
+% Contraction.Matchings.uniformHeight_iff_stableAfter, both at main e8f695fd,
 % whose direction from stability is
-% Contraction.Matchings.uniformHeight_of_stableAfter at main a4fcfdc0, through
+% Contraction.Matchings.uniformHeight_of_stableAfter at main ef05332b, through
 % row 8 of Theorem 7.12, reading nodes as places, with one symbol for nil, which
 % the infinite set of symbols supplies
 
@@ -2427,7 +2427,7 @@ machine every negative position is a partner of every positive one
 % status: partly Lean: at depth 1 the swap is a machine flow,
 % Contraction.GradedFlows.machineFlow_swap, and every negative position is a
 % partner of every positive one,
-% Contraction.GradedFlows.DoublingMachine.partners, at main 61021200; the
+% Contraction.GradedFlows.DoublingMachine.partners, at main 58454a2a; the
 % swap alone, by hand
 
 For $k = (k_0, \dots, k_{n-1})$ in $\mathbb{N}^n$, let $u(k)$ be the term
@@ -2458,7 +2458,7 @@ $S$ is $u(T_w(0))$, up to renaming.
 % status: Lean: Contraction.GradedFlows.MachineFlow.levels, with u(k)
 % renamed apart as any variant of u(k) with no variable of t or t'; the
 % words, Contraction.GradedFlows.DoublingMachine.exists_flowOf and
-% Contraction.GradedFlows.DoublingMachine.variant_of_flowOf, at main 61021200
+% Contraction.GradedFlows.DoublingMachine.variant_of_flowOf, at main 58454a2a
 
 Under the unifier, a whole slot takes the term at its slot of $u(k)$, and a
 pair slot with $k_s \ge 1$ splits that term into its two halves
@@ -2488,6 +2488,12 @@ whose piece at $\Omega$, the set of the slots of $t$ joined to $s$ once
 the pair slots outside $\Omega$ are taken out, holds the variable of the
 double at the slot $j$ of $t'$; and $S$ gives an edge of weight $0$ to
 $(\Phi_S(\Omega), \bar s)$.
+% status: Lean: the slots of t with the variable of a slot of t' that is
+% not halving are whole slots, so f checks that they are equal,
+% Contraction.GradedFlows.MachineFlow.slot_eq_var, and the slots s with
+% T_w(0)_s >= 1 form the set Phi_w(empty),
+% Contraction.GradedFlows.DoublingMachine.tokens_wordLevels_zero, at main
+% 8b571d20
 
 \begin{theorem}[Doubling machines]\label{frag:thm-doubling}
 Let $P$ be a doubling machine of depth $r$ without halving slots.
@@ -2508,7 +2514,30 @@ Let $P$ be a doubling machine of depth $r$ without halving slots.
   satisfy $\Hd{r + 2}$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: (1), Contraction.GradedFlows.DoublingMachine.tfae,
+% with (c) read as a finite list of terms that holds the flow of every
+% word, up to renaming, at main d67131d7, through (a) implies (d),
+% Contraction.GradedFlows.DoublingMachine.bddAbove_levels_of_satisfiesH,
+% at main d67131d7, (b) implies (a),
+% Contraction.Matchings.SatisfiesHeight.satisfiesH, at main fce5ba31,
+% (d) iff (e),
+% Contraction.GradedFlows.DoublingMachine.bddAbove_levels_iff, at main
+% 8b571d20, (d) implies (b),
+% Contraction.GradedFlows.DoublingMachine.uniformHeight_of_bddAbove, (b)
+% implies (c), Contraction.GradedFlows.finiteWordFlows_of_uniformHeight,
+% and (c) implies (d),
+% Contraction.GradedFlows.DoublingMachine.bddAbove_levels_of_finiteWordFlows,
+% at main 89b0e6a1; in (2), the value of L,
+% Contraction.GradedFlows.DoublingMachine.largestLevel_eq_zero and
+% Contraction.GradedFlows.DoublingMachine.largestLevel_eq, and its bounds,
+% Contraction.GradedFlows.DoublingMachine.largestLevel_le, at main
+% 8b571d20, and H_d at d = r + L + 1, and at d = r + L in the second case,
+% Contraction.GradedFlows.DoublingMachine.satisfiesHeight_of_bddAbove and
+% Contraction.GradedFlows.DoublingMachine.satisfiesHeight_of_pieceLevel_ne,
+% at main 89b0e6a1, and that these are the least d,
+% Contraction.GradedFlows.DoublingMachine.isLeast_of_pieceLevel_eq and
+% Contraction.GradedFlows.DoublingMachine.isLeast_of_pieceLevel_ne, at main
+% ce062644; by hand: (3), proof in the paper
 
 The edges of $G(P)$ follow a token through a word: by
 Lemma~\ref{frag:lem-levels}, a move keeps its level, and a token that ends
