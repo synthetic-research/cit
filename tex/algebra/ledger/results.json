@@ -9749,32 +9749,32 @@
    "section": "A",
    "section_title": "Proofs",
    "status_class": "partly Lean",
-   "status": "partly Lean: the last sentence, with Burnside's lemma for the maps Y -> U: a map is fixed by g exactly when it is constant on the cycles of g, Contraction.mapsFixedByEquiv, so g fixes |U|^c(g) maps, Contraction.card_fixedBy_maps, and G has Pol_{G,Y}(|U|) orbits on them, Contraction.card_orbits_maps, with c(g), Contraction.cycleCount, and Pol_{G,Y}, Contraction.orbitPolynomial, at main 256642bb; equalities, one line each: the fixed maps are in bijection with the maps from the cycles of g; the number of orbits is Pol_{G,Y}(|U|) as a rational number; departures, one line each: a generalisation: U any finite type, not only a finite universe; by hand: the first sentence, over Herb: over a class, the ground classes with a given residual are infinitely many exactly when the class has a hidden parameter; the second sentence, which Example coefficients:ex-same-hid shows; and the sufficient condition for flatness, \"This holds, for instance, when ...\", proof in the paper",
+   "status": "partly Lean: the last sentence, with Burnside's lemma for the maps Y -> U: a map is fixed by g exactly when it is constant on the cycles of g, Contraction.mapsFixedByEquiv, so g fixes |U|^c(g) maps, Contraction.card_fixedBy_maps, and G has Pol_{G,Y}(|U|) orbits on them, Contraction.card_orbits_maps, with c(g), Contraction.cycleNumber, and Pol_{G,Y}, Contraction.orbitPolynomial, at main 909a59ad; equalities, one line each: the fixed maps are in bijection with the maps from the cycles of g; the number of orbits is Pol_{G,Y}(|U|) as a rational number; departures, one line each: a generalisation: U any finite type, not only a finite universe; by hand: the first sentence, over Herb: over a class, the ground classes with a given residual are infinitely many exactly when the class has a hidden parameter; the second sentence, which Example coefficients:ex-same-hid shows; and the sufficient condition for flatness, \"This holds, for instance, when ...\", proof in the paper",
    "lean": [
     {
      "name": "Contraction.mapsFixedByEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 121
+     "line": 125
     },
     {
      "name": "Contraction.card_fixedBy_maps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 132
+     "line": 136
     },
     {
      "name": "Contraction.card_orbits_maps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 161
+     "line": 165
     },
     {
-     "name": "Contraction.cycleCount",
+     "name": "Contraction.cycleNumber",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 61
+     "line": 65
     },
     {
      "name": "Contraction.orbitPolynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 145
+     "line": 149
     }
    ],
    "fingerprint": "47344fc7528da92c",
