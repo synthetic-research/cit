@@ -32,9 +32,8 @@ fields `obj` and `frame`, `GroupoidOver.character`, `GroupoidOver.classesOver`,
 `GroupoidOver.natCard_classesOver_eq` (`TranscendentalSyntaxMathlib/Algebra/Characters.lean`);
 `IsoClasses` and `isoClass` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`);
 `GroupoidOver` with its field `degree` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
-and `LabelledLists` with `instFiniteHom`
-(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean`). No core declaration
-is used.
+and `LabelledLists` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean`).
+No core declaration is used.
 -/
 
 namespace Contraction
