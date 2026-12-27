@@ -54,7 +54,7 @@ T5, as in the plan of the proof; E5 to E7 are those of
 
 Core declarations used: `Programme.values`, `Programme.requirement`, `Programme.union`,
 `Programme.hide`, `Programme.single`, `Programme.eq_of_isomorphic_single`,
-`ProgrammeExecution.rep`, `Execution`, `Execution.mk`, `Execution.mk_out`,
+`ProgrammeExecution`, `Execution`, `Execution.mk`, `Execution.mk_out`,
 `Execution.mk_eq_mk_iff`, `Execution.rep`, `Execution.rep_accepted`, `Execution.isomorphic_rep`,
 `Execution.resolvent`, `Interaction.Accepted`, `Interaction.Admissible.nonempty`,
 `Interaction.Isomorphic`, `Interaction.Isomorphic.refl`, `Interaction.Iso.links_bwd`,
