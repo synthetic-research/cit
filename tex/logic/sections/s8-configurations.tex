@@ -484,7 +484,18 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
   \mathrm{id}_R$ this is~(4).
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: the first sentence of (3). At 8fbdc223, for every braided
+% monoidal category in which idempotents split, in particular every symmetric
+% one: a retract of an object with a cofree commutative comonoid,
+% Contraction.CofreeCommComon, as in Section 7.5, has one,
+% Contraction.CofreeCommComon.nonempty_of_retract, by the construction of Step 8
+% of the proof, Contraction.CofreeCommComon.ofRetract, with the comonoid split
+% out by the idempotent q, Contraction.Comonoids.splitComonObj; and so in
+% Kar(Cfg), for Sym infinite,
+% Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. By hand: (1),
+% (2), (4), (5) and the second sentence of (3), which uses (1) and (2); the
+% closure of Kar(Cfg) that it also uses is Lean at main a5527dd5,
+% Contraction.AtOne.KarCfg.monoidalClosed.
 
 The proof of~(1) computes with copies (Appendix~\ref{copying:app-lafont}).
 The configurations of the term $n$ of $f^\sharp$ have exactly $n$
@@ -530,7 +541,38 @@ u^! := {!u} \circ m_I = u^\sharp = e^{\enc(R) \circ u},
 and $\der \circ u^! = u$, $\weak \circ u^! = \emptyconf$ and $\dup \circ
 u^! = u^! \otimes u^!$.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: all but m and what uses it. At 8fbdc223, for every
+% braided monoidal category, in particular every symmetric one, with cofree
+% commutative comonoids on the objects at hand, Contraction.CofreeCommComon: !f
+% := (f d)^sharp, Contraction.CofreeCommComon.map, is a morphism of comonoids,
+% Contraction.CofreeCommComon.isComonHom_map, so that w and Delta are natural,
+% with d !f = f d, Contraction.CofreeCommComon.map_der, and ! is a functor,
+% Contraction.CofreeCommComon.map_id and Contraction.CofreeCommComon.map_comp;
+% dig := id^sharp, Contraction.CofreeCommComon.dig, is a natural morphism of
+% comonoids, Contraction.CofreeCommComon.isComonHom_dig and
+% Contraction.CofreeCommComon.map_dig, with d dig = id, !d dig = id and dig dig
+% = !dig dig, Contraction.CofreeCommComon.dig_der,
+% Contraction.CofreeCommComon.dig_map_der and
+% Contraction.CofreeCommComon.dig_dig, so that (!, d, dig) is a comonad when
+% every object has a cofree commutative comonoid,
+% Contraction.CofreeCommComon.comonad; w is a morphism of coalgebras,
+% Contraction.CofreeCommComon.counit_mI, and a morphism of coalgebras (!Psi,
+% dig) -> (!Phi, dig) is a morphism of comonoids,
+% Contraction.CofreeCommComon.isComonHom_of_dig; m_I := id_I^sharp,
+% Contraction.CofreeCommComon.mI, is a morphism of comonoids,
+% Contraction.CofreeCommComon.isComonHom_mI, with d m_I = id_I,
+% Contraction.CofreeCommComon.mI_der; and the promotion u^! := u^sharp,
+% Contraction.CofreeCommComon.promotion, is !u m_I,
+% Contraction.CofreeCommComon.mI_map, with der u^! = u, weak u^! = [] and dup
+% u^! = u^! tensor u^!, Contraction.CofreeCommComon.promotion_der,
+% Contraction.CofreeCommComon.promotion_counit and
+% Contraction.CofreeCommComon.promotion_comul. At c6ae78a5, (I, m_I) is a
+% coalgebra, dig m_I = !m_I m_I, the half of the monoidality of dig that does
+% not use m, Contraction.CofreeCommComon.mI_dig. By hand:
+% m := (d tensor d)^sharp and the monoidal half of the linear exponential
+% comonad, with the coalgebra law of Delta and the half of the monoidality of
+% dig, w and Delta that uses m; and, in Kar(Cfg), the comonoids of Theorem
+% 8.7(5) and u^sharp = e^{enc(R) u}, which use Theorem 8.7.
 
 On the unit, the free exponential is a countable biproduct, and its
 points are the sequences of scalars.
