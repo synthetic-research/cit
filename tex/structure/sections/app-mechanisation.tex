@@ -22,7 +22,8 @@ at commit \texttt{b3a5384b} for the rest of these pseudo-actions, and
 at commit \texttt{47ff7be4} for Lemma~\ref{lem:extension}, and at commit
 \texttt{5a29b7ab} for Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian},
 and at commit \texttt{92ea1ca5} for Theorem~\ref{thm:representation} and
-Corollary~\ref{cor:executions},
+Corollary~\ref{cor:executions}, and at commit \texttt{995d8dd2} for
+Theorem~\ref{thm:substitution},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -38,7 +39,8 @@ with the products of finite families, selections, marked matchings,
 families and executions, expansion and collapse, multiplicities, and the
 coherence of expansions; and the polynomials over groupoids of
 Section~\ref{sec:polynomials}, with their extensions, their substitution,
-their cartesian morphisms and the polynomial of execution.
+their cartesian morphisms, the polynomial of execution and the expansion
+morphism.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -211,6 +213,22 @@ Theorem~\ref{thm:representation} and Corollary~\ref{cor:executions};
   functor that is full, faithful and essentially surjective; the stellar
   form, with the identifications of the corollary and $\Pol^{\cp}_A$, and
   the groupoids whose hom-sets are not all finite, are by hand \\
+Theorem~\ref{thm:substitution};
+  Definition~\ref{def:expansion-morphism} & package &
+  for every contraction system with \textup{(C1)}--\textup{(C4)}, with
+  $\Rk$ in place of $\Rc$, and every groupoid over $\Rk$: at
+  $(m, \selr)$, $(m', \selr)$ and $(m + m', \selr)$, and for every three
+  selections $\sigma$, $\sigma'$ and $\tau$ with
+  $\sigma \cdot \sigma' = \tau$, the expansion morphism, a cartesian
+  morphism whose expansion of shapes is an equivalence, and $\Theta_X$, an
+  equivalence over $\Rk$ that keeps weights and degrees, natural in maps
+  over $\Rk$, with the formula of~(2); read as for
+  Theorem~\ref{thm:representation}, with $\hat\varepsilon$ given by its
+  maps of fibres, the identity on the pairs $(v, u)$, the naturality and
+  the formula equalities of maps over $\Rk$, and an equivalence of
+  groupoids a functor that is full, faithful and essentially surjective;
+  the stellar form and the groupoids whose hom-sets are not all finite are
+  by hand \\
 \midrule
 Definition~\ref{def:readings}; Remark~\ref{rem:finite} & F8, F9, F13 &
   the comparisons of executions on sets and on counts; the covers of the

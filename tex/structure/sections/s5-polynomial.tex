@@ -769,7 +769,44 @@ So $\Pol_{m',\selr} \circ \Pol_{m,\selr} \simeq \Pol_{m+m',\selr}$, by a cartesi
 morphism whose functor on shapes is an equivalence, for every requirement
 $\selr$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for a requirement R and multiplicity functions m
+% and m', (1) and (2) at (m, R), (m', R) and (m + m', R), through
+% Contraction.ContractionSystem.multiplicitySelection_add,
+% Contraction.ContractionSystem.staging_is_substitution, with the
+% expansion of shapes Contraction.ContractionSystem.expandShapes, the
+% expansion morphism Contraction.ContractionSystem.expansionMorphism,
+% whose ε̂ is Contraction.ContractionSystem.expansionLeaves, and Θ_X,
+% Contraction.ContractionSystem.substExpand; and for every three
+% selections σ, σ' and τ with σ · σ' = τ,
+% Contraction.ContractionSystem.substitution_of_mul, which gathers
+% Contraction.ContractionSystem.expandShapes_isEquivalence,
+% Contraction.ContractionSystem.substExpand_isEquivalence,
+% Contraction.ContractionSystem.substExpand_keeps,
+% Contraction.ContractionSystem.substExpand_naturality and
+% Contraction.ContractionSystem.substExpand_comp_polyExtToInt; the closing
+% sentence is (1); at main 995d8dd2; by hand: the stellar form, through Lemma
+% staging:lem:stellar-reading, and the groupoids over R_c of Definition
+% def:over whose hom-sets are not all finite, proof in the paper; not
+% stated in Lean: the links of the explicit description of ε after
+% Definition def:expansion-morphism, with the marks m_f + c'(λ) of the
+% free outer links; its instances, labelled lists and action on morphisms
+% are Contraction.ContractionSystem.expansionLeaves and
+% Contraction.ContractionSystem.expansion_input_eq. There the theorem is
+% read in the form of the contraction systems, as Theorem
+% thm:representation is: for every contraction system with (C1)–(C4),
+% with R_k in place of R_c, (m, R) being
+% Contraction.ContractionSystem.multiplicitySelection, (m, R) giving no
+% marks to the pairs of types that are not complementary, Expand being
+% Contraction.ContractionSystem.expandMult, pairs and marks in place of
+% links and stage marks, and every groupoid X over R_k as Section
+% staging:sec:systems defines them, with finite hom-sets, weights and
+% degrees, so that Θ_X keeps weights and degrees for each of them; ε̂ is
+% given by its maps of fibres, the identity on the pairs (v, u), as
+% Definition def:cartesian is read for Lemma lem:cartesian; ε_{m,m'} is a
+% value of Contraction.GroupoidPolynomial.CartesianMorphism; the
+% naturality and the formula are equalities of maps over R_k, functor and
+% natural isomorphism; and ε and Θ_X are equivalences of groupoids,
+% functors that are full, faithful and essentially surjective
 
 \begin{proof}
 (1) $\Phi^{m'}_{\Sh_m}$ is an equivalence by
