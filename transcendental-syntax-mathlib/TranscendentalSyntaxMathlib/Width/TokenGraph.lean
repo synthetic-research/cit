@@ -31,10 +31,12 @@ and the value and the bounds of `L` in Theorem 7.35(2) are in `Width/TokenWalks.
   start at vertices and carry the words that they spell and their weights.
 
 Uses, from the core: `Term`, `Term.Absent`. From this package: `Width/MachineFlows.lean`
-(`MachineFlow`, `DoublingMachine`, `Halving`, `slotAt`, `pairBit`, `slotVar`, `bar`, `bar_bar`,
-`bar_lt`, `SlotJoined`, `SlotLinked`) and `Width/MachineLevels.lean` (`KeptSlot`, `InPiece`,
-`pieceSlots`, `pieceLevel`, `flowLevels`, `swapLevels`, `letterLevels`, `wordLevels`). From
-Mathlib: `Finset.sup`, `Finset.le_sup`, `Finset.exists_mem_eq_sup`, `Relation.EqvGen.mono`.
+(`MachineFlow`, `DoublingMachine`, `DoublingMachine.NoHalving`, `Halving`, `slotAt`, `pairBit`,
+`slotVar`, `bar`, `bar_bar`, `bar_lt`, `SlotJoined`, `SlotLinked`) and `Width/MachineLevels.lean`
+(`KeptSlot`, `InPiece`, `SlotJoined.mono`, `pieceSlots`, `mem_pieceSlots`, `pieceLevel`,
+`flowLevels`, `swapLevels`, `letterLevels`, `letterLevels_self`, `letterLevels_of_ne`,
+`wordLevels`). From Mathlib: `Finset.sup`, `Finset.le_sup`, `Finset.exists_mem_eq_sup`,
+`Relation.EqvGen.mono`.
 -/
 
 namespace Contraction

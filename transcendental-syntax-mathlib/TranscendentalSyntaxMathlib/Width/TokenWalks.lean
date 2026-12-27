@@ -32,8 +32,9 @@ Theorem 7.35 ("Doubling machines") of Paper IV (Resources) at main 53df42cb, Sec
 
 Uses, from the core: `Term`. From this package: `Width/MachineFlows.lean` (`DoublingMachine`,
 `DoublingMachine.NoHalving`, `bar`, `bar_bar`, `bar_lt`, `pairBit`, `slotAt`, `slotVar`),
-`Width/MachineLevels.lean` (`pieceSlots`, `pieceLevel`, `flowLevels`, `swapLevels`,
-`letterLevels`, `wordLevels`, `levels`, `largestLevel`, `wordLevels_concat`) and
+`Width/MachineLevels.lean` (`InPiece`, `mem_pieceSlots`, `pieceLevel`, `flowLevels`,
+`swapLevels`, `letterLevels`, `letterLevels_self`, `letterLevels_of_ne`, `wordLevels`, `levels`,
+`largestLevel`, `wordLevels_concat`) and
 `Width/TokenGraph.lean`. From Mathlib: `Finset.card_le_card`, `Finset.card_lt_card`,
 `Finset.card_pos`, `Finset.card_product`, `Finset.card_powerset`, `Nat.sSup_mem`, `le_csSup`,
 `csSup_le` and `List.reverseRecOn`.
