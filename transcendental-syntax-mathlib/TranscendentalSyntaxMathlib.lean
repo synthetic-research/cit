@@ -413,6 +413,10 @@ import TranscendentalSyntaxMathlib.Width.HeightDecision
 import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.LinearArguments
 import TranscendentalSyntaxMathlib.Width.LinearArgumentsDecision
+import TranscendentalSyntaxMathlib.Width.MarkedClosings
+import TranscendentalSyntaxMathlib.Width.MarkedContexts
+import TranscendentalSyntaxMathlib.Width.MarkedGrafts
+import TranscendentalSyntaxMathlib.Width.MarkedTrees
 import TranscendentalSyntaxMathlib.Width.MatchingComponents
 import TranscendentalSyntaxMathlib.Width.Matchings
 import TranscendentalSyntaxMathlib.Width.OneSidedSharing
