@@ -30,6 +30,8 @@ and configurations are those of Definition 2.2 (ALG-003). Positions are taken in
   (`PlacedLabelledList.toConfiguration_eq_iff`). The labelled configurations without positions,
   the classes of these under the permutations of `Pos`, are `LabelledConfiguration`
   (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledConfiguration.lean`).
+* `PlacedList.labelSelf`: a list on positions *labelled by itself* (Definition 2.2), each value its
+  own label, a labelled list on positions.
 * The permutations of `Pos` act by moving the values and the labels; the product puts the values
   side by side after renaming apart and keeps the labels (`mul_values`, `mul_label`), with unit
   the configuration on no position. With `positions_smul`, `label_smul`, `smul_eq_self`,
@@ -714,5 +716,19 @@ theorem exists_toConfiguration_eq (C : PlacedLabelledConfiguration Symbol Pos) :
         exact (hoff p hp).symm
 
 end PlacedLabelledList
+
+namespace PlacedList
+
+variable {Pos : Type v}
+
+/-- A list on positions *labelled by itself* (Paper II at main 0e8f3800, Definition 2.2,
+ALG-003): `[e_1, …, e_n]` labelled as `[e_1/e_1, …, e_n/e_n]`, each value its own label. Its
+labelled configuration is `L.labelSelf.toConfiguration`. The same for one expression is
+`LabelledExpression.self` (`LabelledConfiguration.lean`), and for one expression on one position
+`PlacedLabelledConfiguration.single` (`LabelledContractionSystem.lean`). -/
+def labelSelf (L : PlacedList Symbol Pos) : PlacedLabelledList Symbol Pos :=
+  ⟨L, L.item, fun p _ => Item.isInstance_refl (L.item p)⟩
+
+end PlacedList
 
 end Contraction
