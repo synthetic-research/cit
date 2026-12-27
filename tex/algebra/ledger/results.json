@@ -3466,7 +3466,7 @@
     {
      "name": "Contraction.LabelledProgramme.AcceptedOn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 233
+     "line": 237
     },
     {
      "name": "Contraction.LabelledProgramme.InteractionGroupoid",
@@ -3486,7 +3486,7 @@
     {
      "name": "Contraction.LabelledProgramme.residual",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 382
+     "line": 386
     },
     {
      "name": "Contraction.LabelledProgramme.finiteInEachDegree_interactions",
@@ -3531,12 +3531,12 @@
     {
      "name": "Contraction.LabelledProgramme.acceptedOn_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 530
+     "line": 534
     },
     {
      "name": "Contraction.LabelledProgramme.famResidual_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 510
+     "line": 514
     },
     {
      "name": "Contraction.LabelledProgramme.toAccepted",
@@ -4578,12 +4578,12 @@
     {
      "name": "Contraction.LinearContractionSystem.algebraMultiplicityExecution_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 424
+     "line": 425
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraMultiplicityExecution_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 433
+     "line": 434
     },
     {
      "name": "Contraction.labelledSystem_algebraMultiplicityExecution_comp",
@@ -4593,22 +4593,22 @@
     {
      "name": "Contraction.LinearContractionSystem.foldl_algebraExecution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 457
+     "line": 458
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 468
+     "line": 469
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 480
+     "line": 481
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraOperators",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 338
+     "line": 339
     },
     {
      "name": "Contraction.MultiplicityOperators.execution_zero",
@@ -4643,12 +4643,12 @@
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_algebraExecution_eq_classContraction",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 495
+     "line": 496
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraOperators_operator_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 355
+     "line": 356
     }
    ],
    "proofs": [
@@ -4924,27 +4924,27 @@
     {
      "name": "Contraction.LinearContractionSystem.multiplicitySelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 185
+     "line": 186
     },
     {
      "name": "Contraction.LinearContractionSystem.multiplicitySelection_marks",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 229
+     "line": 230
     },
     {
      "name": "Contraction.LinearContractionSystem.matchingFactor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 223
+     "line": 224
     },
     {
      "name": "Contraction.LinearContractionSystem.locExp_classWeighted_multiplicitySelection_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 282
+     "line": 283
     },
     {
      "name": "Contraction.LinearContractionSystem.algebraMultiplicityExpectation_single",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 298
+     "line": 299
     },
     {
      "name": "Contraction.labelledSystem_contract_eq_zero",
@@ -5038,7 +5038,7 @@
     {
      "name": "Contraction.LinearContractionSystem.multiplicitySelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 185
+     "line": 186
     },
     {
      "name": "Contraction.LinearContractionSystem.natMultiplicitySelection",
@@ -5642,7 +5642,7 @@
     {
      "name": "Contraction.LinearContractionSystem.algebraExecution_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingCounts.lean",
-     "line": 468
+     "line": 469
     },
     {
      "name": "Contraction.labelledSystem_algebraExecution_empty",
@@ -6618,7 +6618,7 @@
     {
      "name": "Contraction.LabelledProgramme.unifier",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 375
+     "line": 379
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_of_principal",
@@ -6680,7 +6680,7 @@
     {
      "name": "Contraction.LabelledProgramme.unifier",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 375
+     "line": 379
     },
     {
      "name": "Contraction.LabelledProgramme.parametersEquiv",
@@ -6919,7 +6919,7 @@
     {
      "name": "Contraction.LabelledProgramme.unifier",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean",
-     "line": 375
+     "line": 379
     },
     {
      "name": "Contraction.LabelledProgramme.parametersSubst_mem_iff",
