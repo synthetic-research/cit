@@ -6,6 +6,7 @@ import TranscendentalSyntaxMathlib.Algebra.FamilyComponents
 import TranscendentalSyntaxMathlib.Algebra.FibredSeries
 import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
+import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ControlTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.DegreeCharge
 import TranscendentalSyntaxMathlib.Algebra.Matrix.FirstVariation
@@ -275,6 +276,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.GroundPairs
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.GroundTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Injectivity
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Interfaces
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Karoubi
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralFree
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.LiteralTests
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.CycleTests
