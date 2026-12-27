@@ -15,10 +15,19 @@ Paper III at 964c2c6a, Definition 2.2 (LOG-002, programmes and interactions) and
   configurations. The core compares lists as *variants* instead (`Clause.Variant`: each is, up to
   order, an instance of the other). The two relations agree (`variant_iff_clauseVariant`), so a
   configuration is also a class of lists under the core's variants
-  (`mk_eq_mk_iff_clauseVariant`).
+  (`mk_eq_mk_iff_clauseVariant`). The bijection of the variables is the substitution that
+  carries one list onto the other, which is a renaming on the variables of the list
+  (`exists_perm_of_subst_perm`).
 * **Heads.** The signs and symbols of the literals of a configuration (`Configuration.heads`),
   which variants keep. A configuration has no literal on `R` when it is `R`-free, the package's
-  `Configuration.Free R` (Paper II's Definition "A-free").
+  `Configuration.Free R` (Paper II's Definition "A-free"). The heads of a product are those of
+  its factors, and those of a power lie among those of the configuration
+  (`Configuration.heads_mul`, `Configuration.heads_pow_subset`).
+* **Literals at a symbol** (`literalAt`, `countAt`, `Configuration.literalCount`): the number of
+  literals at a symbol of a configuration, that of any of its lists, which variants keep. It adds
+  up under the product (`Configuration.literalCount_mul`, `Configuration.literalCount_prod`,
+  `Configuration.literalCount_pow`), and a multiset has those of its items
+  (`Configuration.literalCount_ofMultiset`).
 * **Series at 1** (`Series`): a weight in `[0, ∞]` for each configuration, with the sum, the
   multiplication by numbers and the empty series `0` of functions, configuration by
   configuration (in `ℝ≥0∞`, `0 · ∞ = 0`). The *augmentation* (`Series.augmentation`) is the
@@ -48,9 +57,11 @@ Paper III at 964c2c6a, Definition 2.2 (LOG-002, programmes and interactions) and
   accepted interaction are its own (`Programme.residual_mk`, `Programme.classWeight_mk`).
 
 Core declarations used: `Execution`, `Execution.rep`, `Execution.resolvent`,
-`Execution.resolvent_mk_variant`, `Execution.isomorphic_rep`, `Clause.renamed_of_perm`. Package
-declarations used: `Configuration`, `Configuration.Free`, `Item.head`, `exists_perm_extend`,
-`groupoidWeight`, `groupoidWeight_eq_of_isomorphic`, `linksAtInstances_of_admissible`.
+`Execution.resolvent_mk_variant`, `Execution.isomorphic_rep`, `Clause.renamed_of_perm`,
+`Item.rename`. Package declarations used: `Configuration`, `Configuration.Free`, `Item.head`,
+`exists_perm_extend`, `groupoidWeight`, `groupoidWeight_eq_of_isomorphic`,
+`linksAtInstances_of_admissible`, `Variant`, `Configuration.ind`, `Configuration.mk_mul_mk`,
+`Configuration.mulRep`, `Configuration.ofMultiset`.
 -/
 
 namespace Contraction
@@ -66,15 +77,13 @@ section Configurations
 
 variable {Symbol : Type u}
 
-/-- The core's variants are variants: two lists that are, up to order, instances of each other
-differ by a bijection of the variables and a permutation. -/
-theorem variant_of_clauseVariant {L L' : Clause Symbol} (h : Clause.Variant L L') :
-    Variant L L' := by
+/-- **A substitution undone up to order is a renaming.** If `ρ` followed by `σ` carries a list
+onto a permutation of itself, then `ρ` agrees on the variables of the list with a bijection of
+the variables. -/
+theorem exists_perm_of_subst_perm {L : Clause Symbol} {ρ σ : ℕ → Term Symbol}
+    (hθ : (L.subst fun y => (ρ y).subst σ).Perm L) :
+    ∃ π : Equiv.Perm ℕ, ∀ x ∈ L.vars, ρ x = .var (π x) := by
   classical
-  obtain ⟨⟨ρ, hρ⟩, ⟨σ, hσ⟩⟩ := h
-  have hθ : (L.subst fun y => (ρ y).subst σ).Perm L := by
-    rw [← Clause.subst_subst]
-    exact (hρ.map (Item.subst σ)).trans hσ
   obtain ⟨hvar, hinj⟩ := Clause.renamed_of_perm hθ
   have hρvar : ∀ x ∈ L.vars, ∃ y, ρ x = .var y := by
     intro x hx
@@ -97,12 +106,21 @@ theorem variant_of_clauseVariant {L L' : Clause Symbol} (h : Clause.Variant L L'
   obtain ⟨π, hπ, -⟩ := exists_perm_extend (S := L.vars.toFinset)
     (V := L.vars.toFinset ∪ L.vars.toFinset.image g) (f := g) Finset.subset_union_left
     (fun x hx => Finset.mem_union_right _ (Finset.mem_image_of_mem g hx)) hginj
+  refine ⟨π, fun x hx => ?_⟩
+  rw [hπ x (List.mem_toFinset.2 hx), hg x hx]
+
+/-- The core's variants are variants: two lists that are, up to order, instances of each other
+differ by a bijection of the variables and a permutation. -/
+theorem variant_of_clauseVariant {L L' : Clause Symbol} (h : Clause.Variant L L') :
+    Variant L L' := by
+  obtain ⟨⟨ρ, hρ⟩, ⟨σ, hσ⟩⟩ := h
+  obtain ⟨π, hπ⟩ := exists_perm_of_subst_perm (L := L) (ρ := ρ) (σ := σ) (by
+    rw [← Clause.subst_subst]
+    exact (hρ.map (Item.subst σ)).trans hσ)
   refine ⟨π, ?_⟩
-  have hmap : L.map (Item.rename π) = L.subst ρ := by
-    refine List.map_congr_left fun x hx => ?_
-    refine Item.subst_congr fun y hy => ?_
-    have hyL : y ∈ L.vars := Clause.mem_vars.2 ⟨x, hx, hy⟩
-    rw [hπ y (List.mem_toFinset.2 hyL), hg y hyL]
+  have hmap : L.map (Item.rename π) = L.subst ρ :=
+    List.map_congr_left fun x hx => Item.subst_congr fun y hy =>
+      (hπ y (Clause.mem_vars.2 ⟨x, hx, hy⟩)).symm
   rw [hmap]
   exact hρ
 
@@ -196,7 +214,113 @@ theorem Configuration.heads_one : (1 : Configuration Symbol).heads = ∅ := by
   ext p
   simp [listHeads]
 
+/-- The heads of a power lie among those of the configuration. -/
+theorem Configuration.heads_pow_subset (K : Configuration Symbol) (n : ℕ) :
+    (K ^ n).heads ⊆ K.heads := by
+  induction n with
+  | zero =>
+    rw [pow_zero, Configuration.heads_one]
+    exact Set.empty_subset _
+  | succ n ih =>
+    rw [pow_succ, Configuration.heads_mul]
+    exact Set.union_subset ih subset_rfl
+
 end Configurations
+
+/-! ## Literals at a symbol -/
+
+section LiteralCounts
+
+variable {Symbol : Type u} [DecidableEq Symbol]
+
+/-- Whether an item is a literal at the symbol `a`. -/
+def literalAt (a : Symbol) : Item Symbol → Bool
+  | .term _ => false
+  | .literal x => decide (x.symbol = a)
+
+@[simp] theorem literalAt_term (a : Symbol) (t : Term Symbol) : literalAt a (.term t) = false := rfl
+
+@[simp] theorem literalAt_literal (a : Symbol) (x : Literal Symbol) :
+    literalAt a (.literal x) = decide (x.symbol = a) := rfl
+
+theorem literalAt_rename (a : Symbol) (f : ℕ → ℕ) (x : Item Symbol) :
+    literalAt a (x.rename f) = literalAt a x := by
+  cases x <;> rfl
+
+theorem literalAt_eq_true {a : Symbol} {x : Item Symbol} :
+    literalAt a x = true ↔ ∃ y : Literal Symbol, x = .literal y ∧ y.symbol = a := by
+  cases x with
+  | term t => simp
+  | literal y => simp
+
+/-- The number of literals at `a` of a list. -/
+def countAt (a : Symbol) (L : Clause Symbol) : ℕ :=
+  L.countP (literalAt a)
+
+theorem countAt_map_rename (a : Symbol) (f : ℕ → ℕ) (L : Clause Symbol) :
+    countAt a (L.map (Item.rename f)) = countAt a L := by
+  rw [countAt, countAt, List.countP_map]
+  congr 1
+  funext x
+  exact literalAt_rename a f x
+
+theorem countAt_of_variant {a : Symbol} {L L' : Clause Symbol} (h : Variant L L') :
+    countAt a L = countAt a L' := by
+  obtain ⟨σ, hσ⟩ := h
+  rw [← countAt_map_rename a σ L]
+  exact List.Perm.countP_eq _ hσ
+
+theorem countAt_singleton (a : Symbol) (x : Literal Symbol) :
+    countAt a [.literal x] = if x.symbol = a then 1 else 0 := by
+  by_cases h : x.symbol = a <;> simp [countAt, h]
+
+namespace Configuration
+
+/-- **The number of literals at `a` of a configuration**: that of any of its lists. -/
+def literalCount (a : Symbol) (E : Configuration Symbol) : ℕ :=
+  Quotient.liftOn E (countAt a) fun _ _ h => countAt_of_variant h
+
+@[simp] theorem literalCount_mk (a : Symbol) (L : Clause Symbol) :
+    (mk L).literalCount a = countAt a L := rfl
+
+theorem literalCount_eq_countAt_out (a : Symbol) (E : Configuration Symbol) :
+    E.literalCount a = countAt a (out E) := by
+  conv_lhs => rw [← mk_out E]
+  rfl
+
+theorem literalCount_one (a : Symbol) : (1 : Configuration Symbol).literalCount a = 0 := rfl
+
+/-- **The literals at `a` of a product are those of its factors.** -/
+theorem literalCount_mul (a : Symbol) (C D : Configuration Symbol) :
+    (C * D).literalCount a = C.literalCount a + D.literalCount a := by
+  induction C using ind with | h L => ?_
+  induction D using ind with | h L' => ?_
+  rw [mk_mul_mk, literalCount_mk, literalCount_mk, literalCount_mk, mulRep, countAt,
+    List.countP_append, ← countAt, ← countAt, countAt_map_rename]
+
+theorem literalCount_prod {ι : Type*} (a : Symbol) (b : Finset ι) (f : ι → Configuration Symbol) :
+    (∏ i ∈ b, f i).literalCount a = ∑ i ∈ b, (f i).literalCount a := by
+  classical
+  induction b using Finset.induction_on with
+  | empty => rw [Finset.prod_empty, Finset.sum_empty, literalCount_one]
+  | insert j b hj ih => rw [Finset.prod_insert hj, Finset.sum_insert hj, literalCount_mul, ih]
+
+/-- The literals at `a` of a power: `n` times those of the configuration. -/
+theorem literalCount_pow (a : Symbol) (K : Configuration Symbol) (n : ℕ) :
+    (K ^ n).literalCount a = n * K.literalCount a := by
+  induction n with
+  | zero => rw [pow_zero, literalCount_one, zero_mul]
+  | succ n ih => rw [pow_succ, literalCount_mul, ih, add_one_mul]
+
+/-- The literals at `a` of the configuration of a multiset: those of the multiset. -/
+theorem literalCount_ofMultiset (a : Symbol) (m : Multiset (Item Symbol)) :
+    (ofMultiset m).literalCount a = m.countP fun x => literalAt a x = true := by
+  refine Quotient.inductionOn m fun L => ?_
+  simp [countAt]
+
+end Configuration
+
+end LiteralCounts
 
 end Contraction
 

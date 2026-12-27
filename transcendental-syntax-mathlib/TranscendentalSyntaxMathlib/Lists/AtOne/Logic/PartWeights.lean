@@ -53,15 +53,15 @@ declarations used: `Slot`, `Slot.literal`, `Slot.getElem?_literal`, `Slot.sign_l
 `literalCount_kindMain_polarCount`, `CountPoint`, `countPoint_of_points`, `negativeLeaf_uniform`
 (from `NegativeLeaves`); `Parts`,
 `partWeight` (from `Choices`); `choices_freePoint` (from `UniformChoices`);
-`Configuration.leafSet`, `leafPartition_freePoint` (from `LeafPartition`); `countAt`,
-`countAt_pos_of_getElem?`, `Configuration.literalCount_eq_countAt_out`,
-`Switching.exists_mem_blocks` (from `LeafLinks`); `kindMain` (from
+`Configuration.leafSet`, `leafPartition_freePoint` (from `LeafPartition`);
+`countAt_pos_of_getElem?`, `Switching.exists_mem_blocks` (from `LeafLinks`); `kindMain` (from
 `RecordedBlockTests`); `signedShape` (from `ShapeTests`); `markShape` (from `LeafFacts`);
 `Switching.leftmost`, `Switching.wellFormed` (from `Switchings`); `shapeInterpretation`,
 `shapeInterpretation_mem` (from `UniformRecords`); `uniformPoints`, `tightInterpretations`
 (from `Interpretations`); `RecAccepts` (from `AtomTests`);
-`signedOn` (from `InterfacePolars`); `Series.LiesOn`, `Configuration.out`,
-`Configuration.mk_out` (from `AtOne.Series`); `Configuration.mk`, `Configuration.mk_eq_mk`,
+`signedOn` (from `InterfacePolars`); `Series.LiesOn`, `Configuration.out`, `Configuration.mk_out`,
+`countAt`, `Configuration.literalCount_eq_countAt_out` (from `AtOne.Series`); `Configuration.mk`,
+`Configuration.mk_eq_mk`,
 `Configuration.mk_mul_mk`, `Configuration.mulRep`, `Configuration.one_def`, `Variant`,
 `Item.rename_perm_symm` (from `ConfigurationAlgebra.Configuration`).
 -/
