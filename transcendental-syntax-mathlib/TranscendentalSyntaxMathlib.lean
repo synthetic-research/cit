@@ -366,6 +366,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Ranks.Subcategories
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Trace
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.TransformWeights
 import TranscendentalSyntaxMathlib.Lists.Observation.Focus
 import TranscendentalSyntaxMathlib.Lists.Observation.NormalForms
 import TranscendentalSyntaxMathlib.Lists.Observation.ScannerObservation
