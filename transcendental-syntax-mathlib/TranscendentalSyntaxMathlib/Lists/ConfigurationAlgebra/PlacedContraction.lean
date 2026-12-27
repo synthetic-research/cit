@@ -43,11 +43,12 @@ their variables (`PlacedList.itemVars` and `PlacedList.mem_itemVars`) and their 
 `principal_renameEquations` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`);
 `UsedIn`, `Tidy`, `exists_tidy_principal`, `exists_principal` and `exists_perm_of_principal`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean`). The core declarations used
-are `FiniteUnification.Solves`, `Principal`, `principal_empty`, `compose`, `transform`,
+are `FiniteUnification.Equation`, `Solves`, `Principal`, `principal_empty`, `compose`, `transform`,
 `renameEquations`, `solves_rename_iff`, `solves_congr_mem`, `principal_congr_mem`,
-`solves_append_iff`, `Principal.compose_append` and `Principal.solvable_append_iff`;
-`Item.subst`, `Item.subst_comp`, `Item.subst_congr`, `Item.mem_vars_subst` and `Item.subst_var`;
-and `Sign.flip_flip`.
+`solves_append_iff`, `Principal.compose_append` and `Principal.solvable_append_iff`; `Item`,
+`Item.rename`, `Item.subst`, `Item.subst_comp`, `Item.subst_congr`, `Item.vars` and
+`Item.mem_vars_subst`; `Term`, `Term.var`, `Term.subst` and `Term.vars`; and
+`Sign`, `Sign.flip` and `Sign.flip_flip`.
 -/
 
 namespace Contraction

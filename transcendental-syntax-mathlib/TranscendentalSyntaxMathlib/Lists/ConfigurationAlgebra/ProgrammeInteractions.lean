@@ -40,26 +40,30 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `transport`, `Variant.of_eqOn`, `itemVars` and `mem_itemVars`, and `PlacedConfiguration` with
 `mk`, `mk_eq_mk` and `mk_mul_mk_of_apart` (`PlacedConfiguration.lean`);
 `PlacedList.equations`, `solves_equations_iff`, `unifier`, `principal_unifier`, `contractWith`,
-`contractRep_of_principal` and `contractRep_of_not_solvable`, `PlacedConfiguration.contract_mk` and
-`principal_congr_solves` (`PlacedContraction.lean`); `Item.rename_congr` and
-`Item.mem_vars_rename` (`Configuration.lean`); `Label` with `mk`, `sym` and
-`Complementary.sym_eq`, `Item.isInstance_subst`, `Item.isInstance_rename`, `PlacedLabelledList`
-with `toConfiguration`, and `PlacedLabelledConfiguration` with `ext`, `mul_values`, `label_eq_off`,
+`contractRep_of_principal` and `contractRep_of_not_solvable`, `PlacedConfiguration.contract`,
+`contract_mk` and `principal_congr_solves` (`PlacedContraction.lean`); `Item.rename_congr` and
+`Item.mem_vars_rename` (`Configuration.lean`); `Label` with `mk`, `sym`, `Complementary` and
+`Complementary.sym_eq`, `Item.isInstance_subst`, `Item.isInstance_rename`, `Item.IsInstance.trans`,
+`PlacedLabelledList` with its fields and `toConfiguration`, and `PlacedLabelledConfiguration` with
+the field `values`, and `ext`, `mul_values`, `label_eq_off`, `contract`,
 `contract_of_values_eq_some`, `contract_of_values_eq_none` and `label_of_contract_eq_some`
 (`PlacedLabelledConfiguration.lean`); `labelledSystem`, `labelledSystem_contract` and
 `labelledSystem_mul` (`LabelledContractionSystem.lean`); `optionSingle_none` and
 `optionSingle_some` (`ListContractionSystem.lean`);
 `PlacedLabelledList.label_toConfiguration_of_mem` (`LabelledLists.lean`); and `LabelledProgramme`
-with `toProgramme` (`LabelledProgrammes.lean`). From
+with `toProgramme` and `toGroupoidOver` (`LabelledProgrammes.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `exists_perm_eqOn` (`ClassAlgebra.lean`);
 `pairSupport` and `mem_pairSupport` (`ContractionSystem.lean`); `edgeSymbol` and `EdgeOn`
 (`SelectedContractions.lean`); `selectionOn` (`SelectionLaw.lean`);
 `GroupoidOver.isInteraction_selectionOn_iff` (`ContractionCorrespondence.lean`);
 `GroupoidOver.FamPos`, `famTyp`, `positionsFunctor`, `placedPos`, `IsPlacement`, `placedList`,
-`placedConf`, `typ_placedConf`, `placement`, `isPlacement_placement` and `listProd_cons`
-(`PlacedFamilies.lean`); `GroupoidOver.IsInteraction` (`Interactions.lean`); and `residual_eq`,
-`GroupoidOver.famContract` and `GroupoidOver.famResidual` (`Executions.lean`). From
-`TranscendentalSyntaxMathlib/Algebra/`: `IndexedFamily` (`IndexedFamilies.lean`) and
+`placedConf`, `typ_placedConf`, `placement`, `isPlacement_placement`,
+`LinearContractionSystem.listProd` and `listProd_cons` (`PlacedFamilies.lean`);
+`GroupoidOver.IsInteraction` (`Interactions.lean`); `residual_eq`, `GroupoidOver.famContract` and
+`GroupoidOver.famResidual` (`Executions.lean`); and the field `Programme.toGroupoidOver`
+(`WeightedStaging.lean`). From
+`TranscendentalSyntaxMathlib/Algebra/`: `GroupoidOver.proj`, `weight` and `degree`
+(`GroupoidsOver.lean`); `IndexedFamily` with `Index` and `member` (`IndexedFamilies.lean`); and
 `IndexedFamily.FamConnected` (`FamilyComponents.lean`). The core declarations used are `Term`,
 `Term.var`, `Item` with `term`, `subst` and `rename`, and `FiniteUnification.Equation`, `Solves`
 and `Principal`.

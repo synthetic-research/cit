@@ -53,8 +53,8 @@ and `item`, and `transport`, `mem_transport_positions`, `transport_one`, `transp
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Configuration.lean`); and `Item.head`,
 `Item.head_rename`, `Item.arg`, `Item.arg_subst` and `Item.vars_eq_arg_vars`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`). The core declarations used
-are `Term`, `Term.subst`, `Term.vars`, `Term.list`, `Term.subst_list`, `Item`, `Item.subst`,
-`Item.rename`, `Item.vars` and `Sign`.
+are `Term`, `Term.var`, `Term.symbol`, `Term.pair`, `Term.list`, `Term.subst`, `Term.subst_list`,
+`Term.vars`, `Item`, `Item.term`, `Item.subst`, `Item.rename`, `Item.vars` and `Sign`.
 -/
 
 namespace Contraction

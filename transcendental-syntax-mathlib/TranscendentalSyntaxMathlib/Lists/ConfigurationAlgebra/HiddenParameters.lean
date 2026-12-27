@@ -135,8 +135,8 @@ and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`); `groundTerms`, `s
 `groundValue`, `groundValue_posMap`, `groundValue_vars`, `value_subst_solutionSubst`,
 `IsGroundSolution`, `isGroundSolution_iff`, `groundSolutions`, `groundFamily`,
 `groundInteractions` and `groundInteractionsInverse` (`Grounding.lean`);
-`PlacedLabelledList.Hom`, `Hom.toEquiv`, `Hom.exists_rename` and `Hom.ext`
-(`LabelledLists.lean`); `LabelledProgramme` with `toGroupoidOver` and `toProgramme`, and
+`PlacedLabelledList.Hom` with the constructor `mk`, `Hom.toEquiv`, `Hom.exists_rename` and
+`Hom.ext` (`LabelledLists.lean`); `LabelledProgramme` with `toGroupoidOver` and `toProgramme`, and
 `LabelledProgramme.FiniteInEachDegree` (`LabelledProgrammes.lean`);
 `Item.arg_subst` (`Matching.lean`); `PlacedList.positions`, `PlacedList.item` and
 `Item.mem_vars_subst_of_rename` (`PlacedConfiguration.lean`); `PlacedList.principal_unifier` and
