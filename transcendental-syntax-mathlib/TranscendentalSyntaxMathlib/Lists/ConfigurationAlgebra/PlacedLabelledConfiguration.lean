@@ -48,23 +48,26 @@ As for the list model, the product is defined on all labelled configurations, th
 labels of the first factor winning on a shared position, and contraction along every set of pairs:
 the laws hold without asking the labels of a pair to be complementary.
 
-The package declarations used are `pairSupport` and `mem_pairSupport`
+The package declarations used are `pairSupport`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the lists on positions
-and their configurations, `PlacedList`, `PlacedList.Variant`, `PlacedList.transport`,
-`PlacedList.mem_transport_positions`, `PlacedList.glue`, `PlacedConfiguration`, `mk`, `mk_eq_mk`,
-`ind`, `exists_apart`, `positions`, `positions_mk`, `smul_mk`, `positions_smul`, `smul_eq_self`,
-`mk_mul_mk_of_apart`, `positions_mul`, `smul_mul`, `mul_comm_of_disjoint`, `mul_assoc` and
-`one_mul` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
+and their configurations, `PlacedList` with the field `item`, `PlacedList.Variant`,
+`PlacedList.transport`, `PlacedList.mem_transport_positions`, `PlacedList.glue`, and
+`PlacedConfiguration` with `mk`, `mk_eq_mk`, `ind`, `exists_apart`, `positions`, `positions_mk`,
+`positions_smul`, `smul_eq_self`, `mk_mul_mk_of_apart`, `positions_mul`, `smul_mul`,
+`mul_comm_of_disjoint`, `mul_assoc` and `one_mul`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
 `PlacedConfiguration.contract`, `PlacedList.contractWith`, `PlacedList.eq_of_contractRep_eq_some`,
 `positions_of_contract_eq_some`, `contract_smul`, `contract_mul`, `contract_empty` and
 `contract_union`
-(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean`); `Item.head`
-and `Item.head_subst` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`);
-and `Item.rename_rename`, `Item.rename_id` and `Item.rename_perm_symm`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedContraction.lean`); `Item.head`,
+`Item.head_rename` and `Item.head_subst`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`); and
+`Item.rename_rename`, `Item.rename_id` and `Item.rename_perm_symm`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Configuration.lean`). The core
-declarations used are `Item`, `Literal`, `Literal.Complementary`, `Literal.Complementary.symm`,
-`Literal.Complementary.of_subst`, `Item.subst`, `Item.rename`, `Item.subst_comp`, `Item.subst_var`,
-`Term`, `Term.var` and `Sign`.
+declarations used are `Item`, `Item.literal`, `Item.term`, `Literal`, `Literal.subst`,
+`Literal.Complementary`, `Literal.Complementary.symm`, `Literal.Complementary.of_subst`,
+`Item.subst`, `Item.rename`, `Item.subst_comp`, `Item.subst_var`, `Term`, `Term.subst`, `Term.var`
+and `Sign`.
 -/
 
 namespace Contraction
