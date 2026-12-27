@@ -1469,7 +1469,7 @@ linear logic.
 % linkings of proofs do not depend on the order (exchange); and e^w is the only
 % uniform point of |- alpha*, alpha,
 % Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; and the converse
-% inclusions of (2) and (3), proof in the paper, in one set of symbols:
+% inclusions of (2) and (3), in one set of symbols, by the paper's proof:
 % Lemma BT, steps (S1) to (S5) and the rescaling give the converse of (3) for
 % nonempty sequents with distinct leaves, at =[ ] by (S5) and at every
 % =lambda[ ] by the rescaling, and with it the converse of (2), at the foci
@@ -1755,7 +1755,8 @@ linear logic.
 % inclusion from nets, (2), both inclusions, for these sequents,
 % Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_iff_isProofNet; the
 % hypotheses are the paper's: its scalars are the series without literals,
-% Contraction.AtOne.InterfaceCfg.scalarEquiv, and a focus is a predicate on
+% Contraction.AtOne.InterfaceCfg.scalarEquiv, the scalars of the model,
+% Contraction.AtOne.CfgSeries.isScalar_iff, and a focus is a predicate on
 % the scalars (s3-observation.tex 79), read on series and applied to scalars
 % only; the model is the paper's Cfg itself: its series have weights in
 % [0, infinity], Contraction.AtOne.CfgSeries, its execution on R is E_R,
@@ -1767,7 +1768,11 @@ linear logic.
 % Contraction.AtOne.InterfaceCfg.toSym_comp_execute, id_R = e^{w_R},
 % Contraction.AtOne.InterfaceCfg.toSym_id, and Z (x) Z' = Z . Z',
 % Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint, for every type
-% of symbols, so for the paper's infinite Sym; six differences from the
+% of symbols, so for the paper's infinite Sym; and the types of formulas with
+% distinct leaves in this model, read in Sym, are the slack types of
+% Definition 8.13 over Cfg, with the par defined directly in place of
+% (A* (x) B*)*, as in the status of Definition 8.13,
+% Contraction.AtOne.CalculusCfg.mem_formulaType_iff; six differences from the
 % paper's proof: (b1) one ladder argument covers every scalar s other than
 % lambda[ ], invertible or not, where the paper uses it for the s that are
 % not invertible; (b2) (B2) is applied at any block of any switching, here
@@ -1784,9 +1789,10 @@ linear logic.
 % (b5) the codes are numerals on the symbol o, the weight
 % s^{1 - #{l in b : P_l > T_l}} is written as s if no leaf has P > T and
 % [ ] otherwise, and tau_S is a family of block tests of Lemma BT, with the
-% split law from the one-leaf split; (b6) the readings of (vi) above; what
-% stays by hand is only the paper's J_b and its exact formula, in the proof
-% of (3), as in the differences of (S5)
+% split law from the one-leaf split; (b6) the readings of (vi) above; no item
+% of the theorem stays by hand: of the paper's proof, only J_b and its exact
+% formula, internal to the proof of (3), are not in Lean, as in the
+% differences of (S5)
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is

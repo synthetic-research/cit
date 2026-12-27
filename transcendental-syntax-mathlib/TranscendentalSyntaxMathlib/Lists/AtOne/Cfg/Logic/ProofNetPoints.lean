@@ -72,7 +72,10 @@ the execution of the model on `S` (`InterfaceCfg.toSym_comp_execute`); its ident
 `id_R = e^{w_R}` (`InterfaceCfg.toSym_id`); its tensor is the product, `Z ⊗ Z' = Z · Z'`
 (`InterfaceCfg.toSym_tensorHom_of_disjoint`); and its scalars are the series without literals
 (`InterfaceCfg.scalarEquiv`), the scalars of the model (`CfgSeries.isScalar_iff`). The Lean holds
-for every type `Sym` of symbols, so for the paper's infinite `Sym`.
+for every type `Sym` of symbols, so for the paper's infinite `Sym`. The types of formulas with
+distinct leaves in this model, read in `Sym`, are the slack types of Definition 8.13 over `Cfg`,
+with the par defined directly in place of `(A* ⊗ B*)*` (`CalculusCfg.mem_formulaType_iff`, in
+`SlackTypes.lean`).
 
 The readings are the paper's own scope, so none narrows the statement. One set of symbols:
 Section 2.1 recalls that "Paper I fixes a set `Sym` of symbols" (`s2-interfaces.tex` 74-76 at
