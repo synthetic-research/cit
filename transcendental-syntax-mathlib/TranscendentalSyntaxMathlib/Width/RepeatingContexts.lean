@@ -27,10 +27,13 @@ matchings `G_n` are made of, and their solutions, are in `Width/ContextChains.le
   of `n + 1` copies of `C`. So Proposition "Route flows"(2) (RES-130), on flows
   (`powers_cover`), gives one finite list that covers, up to renaming, the pairs `μ_n` of all
   numbers of copies (`exists_coversCopies`).
-* **Periodicity** (`period_le_of_coversCopies`): for a list `M` that covers them, the values at
-  the ends of two numbers of copies among `1, …, |M| + 1` are the same relation, by the pigeonhole
-  principle (`exists_eq_of_cover`); from there on the relations repeat (`copyValues_period`), and
-  so does the solvability of `G_n`, with `n₀ + p ≤ |M| + 1`.
+* **Periodicity**, the first part of the proof (`exists_copyValues_period`): for a list `M` that
+  covers them, the values at the ends of two numbers of copies among `1, …, |M| + 1` are the same
+  relation, by the pigeonhole principle (`exists_eq_of_cover`), and from there on the relations
+  repeat (`copyValues_period`).
+* **Solvability**, the second part (`period_le_of_coversCopies`): the solvability of `G_n`
+  depends on `n` only through the values at the ends of `n` copies, so it repeats too, with
+  `n₀ + p ≤ |M| + 1`.
 
 **Readings.**
 * `P` is any family of clauses, of any index type, over symbols of any type, with no weights:
@@ -526,18 +529,18 @@ theorem copyValues_period {c : Part ι} {n₀ p : Nat}
     rw [show n + 1 + p = n + p + 1 by omega, Part.copyValues_succ', Part.copyValues_succ']
     exact exists_congr fun w => and_congr_left' (ih x w)
 
-/-- **Proposition 7.18 "Repeating one context", first claim, with a bound** (RES-121): for a list
-`M` that covers the pairs `μ_n` up to renaming, there are `n₀ ≥ 1` and `p ≥ 1` with
-`n₀ + p ≤ |M| + 1` such that, for `n ≥ n₀`, `G_{n+p}` is solvable exactly when `G_n` is. -/
-theorem period_le_of_coversCopies {A C B : TranscendentalSyntax.Interaction ι}
-    {α β' : Option Occurrence} {τ β : Occurrence} (h : RepeatSetting P R A α C τ β B β')
-    (hc : (contextClosing C τ β).Solvable P) {M : List (Term Symbol)}
+/-- **Periodicity**, the first part of the proof of Proposition 7.18 (RES-121): for a list `M`
+that covers the pairs `μ_n` up to renaming, there are `n₀ ≥ 1` and `p ≥ 1` with
+`n₀ + p ≤ |M| + 1` such that, for `n ≥ n₀`, `n + p` copies of `C` have the values of `n` copies
+at their ends, that is, `μ_{n+p} = μ_n` up to renaming. -/
+theorem exists_copyValues_period {C : TranscendentalSyntax.Interaction ι} {τ β : Occurrence}
+    (hC : IsContext P R C τ β) (hc : (contextClosing C τ β).Solvable P) {M : List (Term Symbol)}
     (hM : CoversCopies P C τ β M) :
-    ∃ n₀ ≥ 1, ∃ p ≥ 1, n₀ + p ≤ M.length + 1 ∧ ∀ n ≥ n₀,
-      ((repeatMatching A α C τ β B β' (n + p)).Solvable P ↔
-        (repeatMatching A α C τ β B β' n).Solvable P) := by
-  obtain ⟨z, hz⟩ := exists_values_diag h.context hc
-  obtain ⟨u, u', hμ⟩ := exists_flow_values h.context (solvable_of_values hz)
+    ∃ n₀ ≥ 1, ∃ p ≥ 1, n₀ + p ≤ M.length + 1 ∧ ∀ n ≥ n₀, ∀ x y,
+      (Part.copyValues P ⟨C, some τ, some β⟩ (n + p) x y ↔
+        Part.copyValues P ⟨C, some τ, some β⟩ n x y) := by
+  obtain ⟨z, hz⟩ := exists_values_diag hC hc
+  obtain ⟨u, u', hμ⟩ := exists_flow_values hC (solvable_of_values hz)
   have hcov : ∀ n, ∃ G ∈ M, ∀ x y, Part.copyValues P ⟨C, some τ, some β⟩ (n + 1) x y ↔
       Instance (.pair x y) G := by
     intro n
@@ -556,9 +559,23 @@ theorem period_le_of_coversCopies {A C B : TranscendentalSyntax.Interaction ι}
     intro x y
     rw [show i + 1 + (j - i) = j + 1 by omega]
     exact (hr x y).symm
-  refine ⟨i + 1, by omega, j - i, by omega, by omega, fun n hn => ?_⟩
+  exact ⟨i + 1, by omega, j - i, by omega, by omega, fun n hn => copyValues_period hper n hn⟩
+
+/-- **Proposition 7.18 "Repeating one context", first claim, with a bound** (RES-121), by the
+second part of its proof, "Solvability": for a list `M` that covers the pairs `μ_n` up to
+renaming, there are `n₀ ≥ 1` and `p ≥ 1` with `n₀ + p ≤ |M| + 1` such that, for `n ≥ n₀`,
+`G_{n+p}` is solvable exactly when `G_n` is. -/
+theorem period_le_of_coversCopies {A C B : TranscendentalSyntax.Interaction ι}
+    {α β' : Option Occurrence} {τ β : Occurrence} (h : RepeatSetting P R A α C τ β B β')
+    (hc : (contextClosing C τ β).Solvable P) {M : List (Term Symbol)}
+    (hM : CoversCopies P C τ β M) :
+    ∃ n₀ ≥ 1, ∃ p ≥ 1, n₀ + p ≤ M.length + 1 ∧ ∀ n ≥ n₀,
+      ((repeatMatching A α C τ β B β' (n + p)).Solvable P ↔
+        (repeatMatching A α C τ β B β' n).Solvable P) := by
+  obtain ⟨n₀, hn₀, p, hp, hle, hper⟩ := exists_copyValues_period h.context hc hM
+  refine ⟨n₀, hn₀, p, hp, hle, fun n hn => ?_⟩
   rw [solvable_repeatMatching_iff h, solvable_repeatMatching_iff h]
-  simp only [copyValues_period hper n hn]
+  simp only [hper n hn]
 
 /-- **Proposition 7.18 "Repeating one context", first claim** (RES-121): in the setting of the
 proposition, with no tree required, for a context `C` whose closing is solvable, there are
