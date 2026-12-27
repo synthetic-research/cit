@@ -140,11 +140,12 @@ either sign and proves Lemma 7.10(1) and (2) for series, by the computation
 of the paper's proof; and `Lists/AtOne/Cfg/PackingMorphisms.lean` makes
 dec(R), symm(R) and pk_R morphisms of Prog, for the interfaces S without a
 and b, and proves (1), (2) and (3) for them. The status comment of Lemma
-7.10 names some of these at this commit. The same rows give the
-declarations for R empty at the commit `85168a86` of the branch that adds
-`Lists/AtOne/Cfg/PackingEmpty.lean`, which defines dec(R), symm(R) and pk_R
-for R empty, where the code is nil, and proves (1), (2) and (3) for them;
-the status comment of Lemma 7.10 names some of these at that commit.
+7.10 names some of these at this commit. The rows of Definition 7.9 and
+Lemma 7.10 give the declarations for R empty at the commit `85168a86` of
+the branch that adds `Lists/AtOne/Cfg/PackingEmpty.lean`, which defines
+dec(R), symm(R) and pk_R for R empty, where the code is nil, and proves
+(1), (2) and (3) for them; the status comment of Lemma 7.10 names some of
+these at that commit.
 
 Eleven rows are for Section 8: those of Definition 8.1, Lemma 8.2, Theorem
 8.3, Theorem 8.7, Corollary 8.8, Definition 8.13, Proposition 8.15, Lemma

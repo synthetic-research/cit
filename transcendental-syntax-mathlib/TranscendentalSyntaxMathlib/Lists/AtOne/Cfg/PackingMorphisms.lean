@@ -33,8 +33,8 @@ the symbol of the empty list, and in diagrammatic order `f ≫ g` is the paper's
   `Sym` is infinite there.
 
 Not here: Lemma 7.10 (4), which needs `Kc` closed under composition (Lemma 7.7 (1)); `R = {b}`,
-as `a ≠ b` here; the interfaces `R` with no symbol or with two or more symbols; and the interfaces
-`S` with `a` or `b`.
+as `a ≠ b` here; the interfaces `R` with two or more symbols; and the interfaces `S` with `a` or
+`b`. The interface `R` with no symbol is in `Lists/AtOne/Cfg/PackingEmpty.lean`.
 
 Package declarations used: `Logic.Prog.homSign`, `Logic.Prog.ports` (from
 `ExecutionRules/Category.lean`); `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`);
