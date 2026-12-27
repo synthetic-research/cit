@@ -15,7 +15,9 @@ Paper III at 964c2c6a, Definition 2.2 (LOG-002, programmes and interactions) and
   configurations. The core compares lists as *variants* instead (`Clause.Variant`: each is, up to
   order, an instance of the other). The two relations agree (`variant_iff_clauseVariant`), so a
   configuration is also a class of lists under the core's variants
-  (`mk_eq_mk_iff_clauseVariant`).
+  (`mk_eq_mk_iff_clauseVariant`). The bijection of the variables is the substitution that
+  carries one list onto the other, which is a renaming on the variables of the list
+  (`exists_perm_of_subst_perm`).
 * **Heads.** The signs and symbols of the literals of a configuration (`Configuration.heads`),
   which variants keep. A configuration has no literal on `R` when it is `R`-free, the package's
   `Configuration.Free R` (Paper II's Definition "A-free"). The heads of a product are those of
@@ -75,15 +77,13 @@ section Configurations
 
 variable {Symbol : Type u}
 
-/-- The core's variants are variants: two lists that are, up to order, instances of each other
-differ by a bijection of the variables and a permutation. -/
-theorem variant_of_clauseVariant {L L' : Clause Symbol} (h : Clause.Variant L L') :
-    Variant L L' := by
+/-- **A substitution undone up to order is a renaming.** If `ρ` followed by `σ` carries a list
+onto a permutation of itself, then `ρ` agrees on the variables of the list with a bijection of
+the variables. -/
+theorem exists_perm_of_subst_perm {L : Clause Symbol} {ρ σ : ℕ → Term Symbol}
+    (hθ : (L.subst fun y => (ρ y).subst σ).Perm L) :
+    ∃ π : Equiv.Perm ℕ, ∀ x ∈ L.vars, ρ x = .var (π x) := by
   classical
-  obtain ⟨⟨ρ, hρ⟩, ⟨σ, hσ⟩⟩ := h
-  have hθ : (L.subst fun y => (ρ y).subst σ).Perm L := by
-    rw [← Clause.subst_subst]
-    exact (hρ.map (Item.subst σ)).trans hσ
   obtain ⟨hvar, hinj⟩ := Clause.renamed_of_perm hθ
   have hρvar : ∀ x ∈ L.vars, ∃ y, ρ x = .var y := by
     intro x hx
@@ -106,12 +106,21 @@ theorem variant_of_clauseVariant {L L' : Clause Symbol} (h : Clause.Variant L L'
   obtain ⟨π, hπ, -⟩ := exists_perm_extend (S := L.vars.toFinset)
     (V := L.vars.toFinset ∪ L.vars.toFinset.image g) (f := g) Finset.subset_union_left
     (fun x hx => Finset.mem_union_right _ (Finset.mem_image_of_mem g hx)) hginj
+  refine ⟨π, fun x hx => ?_⟩
+  rw [hπ x (List.mem_toFinset.2 hx), hg x hx]
+
+/-- The core's variants are variants: two lists that are, up to order, instances of each other
+differ by a bijection of the variables and a permutation. -/
+theorem variant_of_clauseVariant {L L' : Clause Symbol} (h : Clause.Variant L L') :
+    Variant L L' := by
+  obtain ⟨⟨ρ, hρ⟩, ⟨σ, hσ⟩⟩ := h
+  obtain ⟨π, hπ⟩ := exists_perm_of_subst_perm (L := L) (ρ := ρ) (σ := σ) (by
+    rw [← Clause.subst_subst]
+    exact (hρ.map (Item.subst σ)).trans hσ)
   refine ⟨π, ?_⟩
-  have hmap : L.map (Item.rename π) = L.subst ρ := by
-    refine List.map_congr_left fun x hx => ?_
-    refine Item.subst_congr fun y hy => ?_
-    have hyL : y ∈ L.vars := Clause.mem_vars.2 ⟨x, hx, hy⟩
-    rw [hπ y (List.mem_toFinset.2 hyL), hg y hyL]
+  have hmap : L.map (Item.rename π) = L.subst ρ :=
+    List.map_congr_left fun x hx => Item.subst_congr fun y hy =>
+      (hπ y (Clause.mem_vars.2 ⟨x, hx, hy⟩)).symm
   rw [hmap]
   exact hρ
 

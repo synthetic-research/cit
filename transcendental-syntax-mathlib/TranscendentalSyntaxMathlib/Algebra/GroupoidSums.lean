@@ -14,8 +14,7 @@ series of a sum, in the abstract form of `Algebra/GroupoidSeries.lean`.
   are those of `Y` and those of `Y'`, with their inverses. `finite_hom_sum`: its hom-sets are
   finite when those of `Y` and `Y'` are. `fullyFaithfulSumInl`, `fullyFaithfulSumInr`: the two
   inclusions are fully faithful.
-* `isoClass_inl_ne_isoClass_inr`: a class of `Y` and a class of `Y'` stay apart in `Y ⊕ Y'`;
-  `ValuedGroupoid.classMap_injective`: a fully faithful functor is injective on the classes.
+* `isoClass_inl_ne_isoClass_inr`: a class of `Y` and a class of `Y'` stay apart in `Y ⊕ Y'`.
 * `ValuedGroupoid.setOf_degree_eq_union`: for a valued groupoid on `Y ⊕ Y'` that restricts along
   the two inclusions to `X` and `X'` (`Keeps`), its classes of degree `d` are those of `X` and those
   of `X'` of degree `d`. `ValuedGroupoid.series_eq_add_of_keeps`: its series is
@@ -31,7 +30,7 @@ other part.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `ValuedGroupoid` with `degree_out`, `term_out`, `series`, `coeff_series`, `FiniteInEachDegree`,
-`Keeps`, `classMap`, `classMap_isoClass` and `term_map`
+`Keeps`, `classMap`, `classMap_isoClass`, `classMap_injective` and `term_map`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and `GroupoidOver`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`). No core declaration is used.
 -/
@@ -94,15 +93,6 @@ namespace ValuedGroupoid
 
 variable {k M : Type*} {Y : Type u} [Groupoid.{v} Y] {Y' : Type u'} [Groupoid.{v'} Y']
 
-/-- A fully faithful functor is injective on the classes. -/
-theorem classMap_injective {G : Y ⥤ Y'} (hG : G.FullyFaithful) :
-    Function.Injective (classMap G) := by
-  intro κ κ' h
-  rw [classMap, classMap, isoClass_eq_iff] at h
-  obtain ⟨f⟩ := h
-  rw [← isoClass_out κ, ← isoClass_out κ', isoClass_eq_iff]
-  exact ⟨hG.preimage f⟩
-
 /-- The classes of `Y` and those of `Y'` stay apart in `Y ⊕ Y'`. -/
 theorem disjoint_image_classMap (s : Set (IsoClasses Y)) (t : Set (IsoClasses Y')) :
     Disjoint (classMap (Sum.inl_ Y Y') '' s) (classMap (Sum.inr_ Y Y') '' t) := by
@@ -156,10 +146,12 @@ theorem series_eq_add_of_keeps [Field k] [CommMonoid M] (h : Keeps X Z (Sum.inl_
     (h' : Keeps X' Z (Sum.inr_ Y Y')) (hX : X.FiniteInEachDegree)
     (hX' : X'.FiniteInEachDegree) : Z.series = X.series + X'.series := by
   refine PowerSeries.ext fun d => ?_
+  have := (fullyFaithfulSumInl Y Y').full
+  have := (fullyFaithfulSumInr Y Y').full
   rw [map_add, coeff_series, coeff_series, coeff_series, setOf_degree_eq_union h h' d,
     finsum_mem_union (disjoint_image_classMap _ _) ((hX d).image _) ((hX' d).image _),
-    finsum_mem_image (classMap_injective (fullyFaithfulSumInl Y Y')).injOn,
-    finsum_mem_image (classMap_injective (fullyFaithfulSumInr Y Y')).injOn]
+    finsum_mem_image (classMap_injective (G := Sum.inl_ Y Y')).injOn,
+    finsum_mem_image (classMap_injective (G := Sum.inr_ Y Y')).injOn]
   congr 1 <;> refine finsum_mem_congr rfl fun κ _ => ?_
   · rw [classMap, Z.term_out, term_map h (fullyFaithfulSumInl Y Y')]
   · rw [classMap, Z.term_out, term_map h' (fullyFaithfulSumInr Y Y')]
