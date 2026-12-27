@@ -36,8 +36,8 @@ the theorem assumes it of the routes whose flows are defined.
   right bound is the left bound for the flows with their arguments exchanged (`swapLetters`,
   `GradedLetters.swap`), whose routes are the routes read backwards (`wordPairs_swap_reverse`).
 
-Uses, from the core: `ResourcePath.Path`, `allRules`; `GroundBasis.Instance`;
-`ResourceAlphabet.Over`; `ProtectedFork.height`; `Term.subst_pair`. From Mathlib:
+Uses, from the core: `ResourcePath.Path`, `allRules`; `ResourceAlphabet.Over`;
+`ProtectedFork.height`. From Mathlib:
 `Finset.card_le_card_of_injOn`, `List.isChain_append`, `List.isChain_reverse`. From this
 package: `Width/WordStates.lean` (`rightPairs`, `Full`, `rectangle_iff_full`,
 `disjoint_iff_of_flowOf`, `rightPairs_relComp_congr`, `sharedPairs`, `rightPairs_eq_sharedPairs`,
@@ -50,8 +50,8 @@ package: `Width/WordStates.lean` (`rightPairs`, `Full`, `rectangle_iff_full`,
 `Width/ClosingRotation.lean` (`flowCloses_iff`), `Width/RouteRelations.lean` (`wordPairs`,
 `wordPairs_append`), `Width/ProgrammeWords.lean` (`Partners`, `pathOfWord`),
 `Width/DisjointFlows.lean` (`Rectangle`, `Rectangle.comp_left`, `Rectangle.comp_right`,
-`realizes_appendPath`) and `Width/SharedValues.lean` (`FlowOf`, `realizes_of_flowOf`,
-`exists_flowOf_of_realizes`).
+`realizes_appendPath`), `Width/DisjointProducts.lean` (`instance_pair_swap`) and
+`Width/SharedValues.lean` (`FlowOf`, `realizes_of_flowOf`, `exists_flowOf_of_realizes`).
 -/
 
 namespace Contraction
@@ -498,14 +498,6 @@ theorem wordPairs_swap_reverse (E : ι → Term Symbol × Term Symbol) :
 theorem partners_swap (E : ι → Term Symbol × Term Symbol) (i i' : ι) :
     Partners (swapLetters E) i i' ↔ Partners E i' i :=
   ⟨fun ⟨x, h₁, h₂⟩ => ⟨x, h₂, h₁⟩, fun ⟨x, h₁, h₂⟩ => ⟨x, h₂, h₁⟩⟩
-
-theorem instance_pair_swap (x y a b : Term Symbol) :
-    Instance (.pair x y) (.pair a b) ↔ Instance (.pair y x) (.pair b a) := by
-  constructor <;>
-  · rintro ⟨ρ, hρ⟩
-    rw [Term.subst_pair] at hρ
-    obtain ⟨h₁, h₂⟩ := Term.pair.inj hρ
-    exact ⟨ρ, by rw [Term.subst_pair, h₁, h₂]⟩
 
 /-- **The setting holds for the programme with the arguments exchanged**, with the opposite
 shifts and the same `h`, `c` and `S`. -/

@@ -99,6 +99,15 @@ theorem realizes_one_iff (a b x y : Term Symbol) :
     rw [Term.subst_pair] at h
     exact ⟨θ, (Term.pair.inj h).1, (Term.pair.inj h).2⟩
 
+/-- The instances of a pair of pairs, with the two sides of both pairs exchanged. -/
+theorem instance_pair_swap (x y a b : Term Symbol) :
+    Instance (.pair x y) (.pair a b) ↔ Instance (.pair y x) (.pair b a) := by
+  constructor <;>
+  · rintro ⟨ρ, hρ⟩
+    rw [Term.subst_pair] at hρ
+    obtain ⟨h₁, h₂⟩ := Term.pair.inj hρ
+    exact ⟨ρ, by rw [Term.subst_pair, h₁, h₂]⟩
+
 /-- A path of one flow has, up to renaming, that flow as its product. -/
 theorem variant_one {a b : Term Symbol} {μ : Nat → Term Symbol}
     (hμ : Principal (Path.one a b).equations μ) (t : Term Symbol) : Variant (t.subst μ) t := by

@@ -409,6 +409,8 @@ import TranscendentalSyntaxMathlib.Width.CheckAndDoubleFlows
 import TranscendentalSyntaxMathlib.Width.ClosedForms
 import TranscendentalSyntaxMathlib.Width.ClosingRotation
 import TranscendentalSyntaxMathlib.Width.ClosingValues
+import TranscendentalSyntaxMathlib.Width.CodingTiles
+import TranscendentalSyntaxMathlib.Width.Codings
 import TranscendentalSyntaxMathlib.Width.CycleRankOne
 import TranscendentalSyntaxMathlib.Width.DecisionExamples
 import TranscendentalSyntaxMathlib.Width.DisjointCertificate
