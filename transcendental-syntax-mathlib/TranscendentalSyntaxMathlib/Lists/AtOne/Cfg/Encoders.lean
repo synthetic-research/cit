@@ -102,7 +102,7 @@ section OneSymbol
 variable {Sym : Type u} (nil : Sym)
 
 /-- The clause with `n` literals of the encoder of `{a}` with the sign `s` (Paper III at main
-53df42cb, Section 8, before Theorem 8.7): `[a^∓(y₁), …, a^∓(yₙ), b⁺(c_n(y))]`, with the
+58454a2a, Section 8, before Theorem 8.7): `[a^∓(y₁), …, a^∓(yₙ), b⁺(c_n(y))]`, with the
 variables `y_j = v j`. -/
 def encFamily (b a : Sym) (s : Sign) {n : ℕ} (v : Fin n → ℕ) : Fin n ⊕ Unit → Item Sym :=
   Sum.elim (fun j => .literal ⟨s.flip, a, .var (v j)⟩)
@@ -377,7 +377,7 @@ theorem liesOn_adecSeries {b a : Sym} (s : Sign) :
     exact .inl ⟨Finset.mem_singleton_self b, rfl⟩
 
 /-- **The encoder** `enc(R) : R → {b}` of `R = {a}` with the sign `s` (Paper III at main
-53df42cb, Section 8, before Theorem 8.7). -/
+58454a2a, Section 8, before Theorem 8.7). -/
 noncomputable def encSingle (b a : Sym) (s : Sign) (hab : a ≠ b) :
     InterfaceCfg.of (Interface.single a s) ⟶ InterfaceCfg.of (InterfaceCfg.positive b) :=
   (InterfaceCfg.homEquiv _ _ (disjoint_single_positive hab)).symm
@@ -439,7 +439,7 @@ theorem liesOn_symmSeries {b b' : Sym} (h : b' ≠ b) :
     exact ⟨.inr ⟨b, Finset.mem_singleton_self b⟩, rfl, rfl⟩
 
 /-- **The symmetriser** `symm(R) : {b} → {b}` for `R` with one symbol (Paper III at main
-53df42cb, Definition 7.9, LOG-095), a morphism of `Cfg`; read with its codomain on any copy `b'`
+58454a2a, Definition 7.9, LOG-095), a morphism of `Cfg`; read with its codomain on any copy `b'`
 of `b`, it is `symmSeries nil b b'` (`toSym_symmSingle`). -/
 noncomputable def symmSingle [Nontrivial Sym] (b : Sym) :
     InterfaceCfg.of (InterfaceCfg.positive b) ⟶ InterfaceCfg.of (InterfaceCfg.positive b) :=
