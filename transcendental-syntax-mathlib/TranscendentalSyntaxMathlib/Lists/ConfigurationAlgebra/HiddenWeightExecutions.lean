@@ -20,7 +20,9 @@ read as `Λ` by `labelledAlgEquiv`, as in Theorem 4.9. For an interaction `Γ`,
 `hid(Γ) = hid(C_Γ, M_Γ)` is read on its family over `R_k`: the hidden count of the configuration
 of the placed family along the placed links (`GroupoidOver.famHiddenCount`).
 
-**Equality kinds.** The formula is an equality of power series over `Λ`.
+**Equality kinds.** The formula is an equality of power series over `Λ`; its form over `R_k`
+(`GroupoidOver.algebraExecution_hiddenWeightSystem`) is an equality of power series over
+`Λ(Confs_q) = Λ(𝕂)`.
 
 **Proof route.** The paper's: Theorem 3.15 applies to `Confs_q`, by (1)
 (`seriesLog_coefficientwise_algebraExpectation`). The connected interactions of the selection
@@ -46,8 +48,9 @@ unless `q = 0` or `q = 1`. For a programme over `Rcat`, the stellar reading of `
   `R_k`**, for a groupoid over `R_k` of stellar resolution with finite hom-sets, degrees at least
   `1` and finitely many classes in each degree.
 * `LabelledProgramme.hiddenInteractionGroupoidOver`: `Int_{B,R}(X)` over `Rcat` with the weights
-  `q^{hid(Γ)} w(Γ)`; `LabelledProgramme.map_algebraExecution_hiddenWeightSystem`:
-  **Theorem 6.14(2)**.
+  `q^{hid(Γ)} w(Γ)`, finite in each degree as in Theorem 4.9, since only the weights change
+  (`LabelledProgramme.finiteInEachDegree_hiddenInteractionGroupoidOver`);
+  `LabelledProgramme.map_algebraExecution_hiddenWeightSystem`: **Theorem 6.14(2)**.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `hiddenWeightSystem`, `hiddenWeightSystem_typesKept`, `hiddenWeightSystem_natural`,
@@ -58,11 +61,13 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 (`LabelledContractionSystem.lean`); `Label` (`PlacedLabelledConfiguration.lean`); `LabelledLists`
 (`LabelledLists.lean`); `LabelledConfigurationAlgebra` (`LabelledConfiguration.lean`);
 `labelledAlgEquiv` (`ForgetLabelledPositions.lean`); `LabelledProgramme` with `toProgramme`,
-`one_le_degree` and `FiniteInEachDegree`, and `GroupoidOver.overConfigurations`, `labelledSeries`
-and `labelledSeries_eq_map` (`LabelledProgrammes.lean`); `LabelledProgramme.famResidual_eq`
-(`ProgrammeInteractions.lean`); and `LabelledProgramme.InteractionGroupoid`, `solvable_of_mem`,
-`toAccepted`, `toAcceptedFullyFaithful`, `residualFunctor` and `interactionGroupoidOver`
-(`ProgrammeExecutions.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
+`one_le_degree` and `FiniteInEachDegree`, and `GroupoidOver.overConfigurations`,
+`labelledValued`, `labelledSeries` and `labelledSeries_eq_map` (`LabelledProgrammes.lean`);
+`LabelledProgramme.famResidual_eq` (`ProgrammeInteractions.lean`); and
+`LabelledProgramme.InteractionGroupoid`, `solvable_of_mem`, `toAccepted`,
+`toAcceptedFullyFaithful`, `residualFunctor`, `interactionGroupoidOver` and
+`finiteInEachDegree_interactions` (`ProgrammeExecutions.lean`). From
+`TranscendentalSyntaxMathlib/ContractionSystems/`:
 `LinearContractionSystem.Configurations` with the constructor `mk` and the field `conf`,
 `LinearContractionSystem.ConfigurationHom.mk`, `toEquiv` and `exists_perm`, and `GroupoidOver`
 with `toValued`, `series`, `FiniteInEachDegree` and
@@ -78,9 +83,9 @@ with `toValued`, `series`, `FiniteInEachDegree` and
 `image_placementPerm`, `Accepted`, `isFamMatching_accepted`, `pairs_eq_of_hom` and
 `residualFunctor` (`Executions.lean`). From
 `TranscendentalSyntaxMathlib/Algebra/`: `GroupoidOver` with the fields `proj`, `weight`, `degree`,
-`weight_eq_of_hom` and `degree_eq_of_hom` (`GroupoidsOver.lean`); the fields
-`ValuedGroupoid.weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`
-(`GroupoidSeries.lean`);
+`weight_eq_of_hom` and `degree_eq_of_hom` (`GroupoidsOver.lean`);
+`ValuedGroupoid.FiniteInEachDegree` and the fields `ValuedGroupoid.weight`, `degree`,
+`weight_eq_of_hom` and `degree_eq_of_hom` (`GroupoidSeries.lean`);
 `IndexedFamily` and `ValuedGroupoid.indexedFamilies` (`IndexedFamilies.lean`);
 `IndexedFamily.MarkedPairs` with the field `pairs`, and `PairProperty.val_eq_map_of_hom`
 (`FamilyComponents.lean`); and
@@ -102,7 +107,8 @@ variable {k : Type*} [Field k] {Symbol : Type u} {Pos : Type v} [DecidableEq Pos
 namespace LinearContractionSystem
 
 /-- The configurations of stellar resolution as those of `Confs_q`: the identity on labelled
-configurations and on transports. -/
+configurations and on transports, as `configurationsMap` is for the configurations of a base change
+`𝕂_L` (`BaseChangeCorrespondence.lean`). -/
 def Configurations.toHiddenWeight (q : k) : (labelledSystem k Symbol Pos).Configurations ⥤
     (hiddenWeightSystem k Symbol Pos q).Configurations where
   obj C := ⟨C.conf⟩
@@ -113,7 +119,9 @@ namespace GroupoidOver
 variable {Y : Type u'} [Groupoid.{v'} Y] (q : k) (X : (labelledSystem k Symbol Pos).GroupoidOver Y)
 
 /-- A groupoid over `R_k` of stellar resolution, read over `R_k` of `Confs_q`, with the same
-weights and degrees. Its series is the series `μ(X)` of `X`, by definition. -/
+weights and degrees, as `GroupoidOver.baseChange` reads a groupoid over `R_k` over the
+configurations of a base change `𝕂_L` (`BaseChangeCorrespondence.lean`). Its series is the series
+`μ(X)` of `X`, by definition. -/
 noncomputable def toHiddenWeight : (hiddenWeightSystem k Symbol Pos q).GroupoidOver Y where
   proj := X.proj ⋙ Configurations.toHiddenWeight q
   weight := X.weight
@@ -224,10 +232,18 @@ noncomputable def hiddenInteractionGroupoidOver :
     ((X.interactionGroupoidOver B R).weight_eq_of_hom g)
   degree_eq_of_hom := (X.interactionGroupoidOver B R).degree_eq_of_hom
 
+/-- `Int_{B,R}(X)` weighted by hidden parameters is finite in each degree, as `Int_{B,R}(X)` is in
+Theorem 4.9 (`finiteInEachDegree_interactions`): only the weights change. -/
+theorem finiteInEachDegree_hiddenInteractionGroupoidOver (hX : X.FiniteInEachDegree) :
+    (X.hiddenInteractionGroupoidOver q B R).labelledValued.FiniteInEachDegree :=
+  X.finiteInEachDegree_interactions B R hX
+
 /-- **Theorem 6.14(2)** (ALG-155), *Counting hidden parameters*: for a programme `X` with finite
 hom-sets, finite in each degree, a set of symbols `B` and every requirement set `R`,
 `log E^{(q)}_{B,R}[e^{μ(X)}] = ∑_{[Γ]} q^{hid(Γ)} w(Γ)/|Aut Γ| z^{n(Γ)} res(Γ)`, summed over the
-classes of `Int_{B,R}(X)`, with `Λ(Confs_q) = Λ(𝕂)` read as `Λ`. -/
+classes of `Int_{B,R}(X)`, with `Λ(Confs_q) = Λ(𝕂)` read as `Λ`. Weighted by hidden parameters,
+`Int_{B,R}(X)` is finite in each degree, as in Theorem 4.9, since only the weights change
+(`finiteInEachDegree_hiddenInteractionGroupoidOver`, from `finiteInEachDegree_interactions`). -/
 theorem map_algebraExecution_hiddenWeightSystem [CharZero k] [∀ x x' : I, Finite (x ⟶ x')]
     (hX : X.FiniteInEachDegree) :
     PowerSeries.map (labelledAlgEquiv k Symbol Pos :
