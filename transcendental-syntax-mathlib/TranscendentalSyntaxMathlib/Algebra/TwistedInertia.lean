@@ -10,7 +10,7 @@ Paper I (Structure) at main c21fa109, the appendix "Twisted inertia" of the proo
 Definition "Framed fibres and characters" (STR-125) and the cardinality of Section "Execution is a
 polynomial functor".
 
-* `natCard_inv_mul_mul_mem`: for a subgroup `H` of a finite group `G` and `y ∈ G`, the number of
+* `natCard_inv_mul_mul_mem`: for a subgroup `H` of a group `G` and `y ∈ G`, the number of
   the `a ∈ G` with `a⁻¹ y a ∈ H` is `|H|` times the number of the cosets of `H` that `y` fixes.
   `natCard_fiber_monoidHom`: a fibre of a homomorphism has `|ker|` elements, or none.
 * `GroupoidOver.TwistedPair y x`: the set `Θ_y(x)` of the pairs `(ψ, g)` of a frame
@@ -62,7 +62,7 @@ classes by the orbit-stabiliser theorem; here Lemma "Fibred cardinality" (STR-10
 `|Λ_{K,y}(X)|_n = ∑_x |Θ_y(x)|/|Aut x|` directly, the fibre over `x` being discrete with the
 classes `Θ_y(x)`.
 
-The package declarations used are `GroupoidOver.FramedPair` with its fields `obj` and
+The package declarations used are `GroupoidOver.FramedPair` with its fields `obj`, `frame` and
 `degree_obj`, `GroupoidOver.character`, `GroupoidOver.characterSeries`,
 `GroupoidOver.coeff_characterSeries`, `GroupoidOver.character_eq_finsum`,
 `GroupoidOver.character_eq_zero_of_isEmpty`, `GroupoidOver.classesOver`,
@@ -134,7 +134,7 @@ theorem range_framingHom (x : Y) (ψ : K ⟶ X.proj.obj x) :
   rw [framingHom, MonoidHom.range_comp]
   rfl
 
-/-- `ψ⁻¹ p(g) ψ = t` exactly when `t ψ = ψ p(g)`... in diagrammatic order `t ≫ ψ = ψ ≫ p(g)`. -/
+/-- `ψ⁻¹ p(g) ψ = t` exactly when `p(g) ψ = ψ t`, in diagrammatic order `t ≫ ψ = ψ ≫ p(g)`. -/
 theorem framingHom_eq_iff {x : Y} {ψ : K ⟶ X.proj.obj x} {g : Aut x} {t : Aut K} :
     X.framingHom x ψ g = t ↔ t.asIso.hom ≫ ψ = ψ ≫ X.proj.map g.asIso.hom := by
   constructor
