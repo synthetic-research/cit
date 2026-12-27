@@ -60,24 +60,27 @@ Readings of the paper's statements:
   `Z`, the same value included. `μ(Z^v) = μ(V^v)` is read as `u_Z = u_V`: the residual series is
   the weight series of `Z` with labels forgotten, the reason Theorem 6.20 gives.
 
-Core declarations used: `Programme`, `Programme.hide`, `Programme.values`, `Programme.Required`,
-`Programme.literal_labels_of_values`, `ProgrammeExecution`, `ProgrammeExecution.rep`,
-`ProgrammeExecution.rep_accepted`, `ProgrammeExecution.residual_values`, `Execution`,
-`Execution.rep_accepted`, `Execution.resolvent`, `Interaction.resolvent`,
-`Interaction.resolventWith`, `Interaction.mem_unlinked`, `Interaction.item_eq_some`,
-`Interaction.literal_eq_some`, `Interaction.Admissible`, `Item.literal`, `Item.rename`,
-`Item.subst`, `Literal`, `Literal.Complementary`, `Literal.Complementary.of_subst`. Package
-declarations used: `requireAll`, `groupoidWeight`, `configurationGradedWeightedExecution`,
+Core declarations used: `Programme`, `Programme.hide`, `Programme.values`, `Programme.union`,
+`Programme.Required`, `Programme.Accepted.complete`, `Programme.literal_labels_of_values`,
+`ProgrammeExecution`, `ProgrammeExecution.rep`, `ProgrammeExecution.rep_accepted`,
+`ProgrammeExecution.residual_values`, `Execution`, `Execution.rep_accepted`, `Execution.resolvent`,
+`Interaction.Accepted.admissible`, `Interaction.Admissible`, `Interaction.Admissible.complementary`,
+`Interaction.resolvent`, `Interaction.mem_unlinked`, `Interaction.item_eq_some`,
+`Interaction.literal_eq_some`, `Item.rename`, `Item.subst`, `Literal`, `Literal.subst`,
+`Literal.Complementary`, `Literal.Complementary.of_subst`. Package declarations used: `requireAll`,
+`groupoidWeight`, `classDegree`, `configurationGradedWeightedExecution`,
 `LabelledClause.configuration`, `Configuration.mk`, `Configuration.mk_eq_mk`,
-`Configuration.mk_out`, from `Patterns.lean` `LiteralValues`, `WeightsEquivCp`, `Pattern`,
-`Pattern.clause`, `Pattern.config`, `residualSeries`, `Pattern.Derivation`,
-`Pattern.Derivation.interaction`, `Pattern.Derivation.sources`,
+`Configuration.mk_out`, `Item.head`, `listHeads`, `listHeads_of_variant`,
+`AtOne.exists_unlinked_of_mem_resolvent`, from `Patterns.lean` `LiteralValues`, `WeightsEquivCp`,
+`Pattern`, `Pattern.clause`, `Pattern.config`, `Pattern.degree`, `residualSeries`,
+`Pattern.Derivation`, `Pattern.Derivation.interaction`, `Pattern.Derivation.sources`,
 `Pattern.Derivation.groupoidWeight_eq_coef_mul`, `Pattern.transform`, from
 `LabelledConfigurations.lean` `ConfigurationWeightsEquivCp`, `WeightsEquivCp.configuration`,
 `configurationGradedWeightedExecution_union_patterns`, from `TransformWeights.lean`
-`weightsEquivCp_of_transform_eq`, `configurationWeightsEquivCp_of_transform_eq`, from
-`Probes.lean` `probe`, `probe_avoids`, `markerClause`, and from `ProbeRealisation.lean`
-`configurationGradedWeightedExecution_probe`.
+`weightsEquivCp_of_transform_eq`, `configurationWeightsEquivCp_of_transform_eq`, from `Probes.lean`
+`probe`, `probe_avoids`, `markerClause`, `mem_listHeads`, and from `ProbeRealisation.lean`
+`configurationGradedWeightedExecution_probe`. Constructors, generated lemmas, and the fields of
+terms, literals, items, occurrences, interactions and labelled items and expressions are not listed.
 -/
 
 namespace Contraction
@@ -106,18 +109,17 @@ theorem not_mem_values_hide_requireAll (c : ProgrammeExecution (requireAll X) H)
   have hv : ((requireAll X).hide H).values c =
       (ProgrammeExecution.rep (requireAll X) H c).resolvent (requireAll X).values :=
     ProgrammeExecution.residual_values (requireAll X) H c
-  rw [hv, Interaction.resolvent, Interaction.resolventWith] at ha
-  obtain ⟨o, ho, hx⟩ := List.mem_filterMap.1 ha
-  obtain ⟨y, hy, hya⟩ := Option.map_eq_some_iff.1 hx
-  cases y with
-  | term t => simp [Item.rename, Item.subst] at hya
+  rw [hv] at ha
+  obtain ⟨o, ho, x, hx, hxa⟩ := AtOne.exists_unlinked_of_mem_resolvent ha
+  cases x with
+  | term t => simp [Item.head] at hxa
   | literal b =>
-    simp only [Item.rename, Item.subst, Item.literal.injEq] at hya
-    subst hya
+    simp only [Item.head, Option.some.injEq, Prod.mk.injEq] at hxa
+    have hb : H b.symbol := by rw [← hxa.2]; exact hH
     obtain ⟨b', σ, hb', rfl⟩ :=
-      Programme.literal_labels_of_values (Interaction.literal_eq_some.2 hy)
+      Programme.literal_labels_of_values (Interaction.literal_eq_some.2 hx)
     exact (Interaction.mem_unlinked.1 ho).2
-      ((ProgrammeExecution.rep_accepted (requireAll X) H c).complete o b' hb' ⟨hH, trivial⟩)
+      ((ProgrammeExecution.rep_accepted (requireAll X) H c).complete o b' hb' ⟨hb, trivial⟩)
 
 /-- A class of `X^cp` on `H` whose residual has values of the configuration of `q` exists when
 `u_Z(q) ≠ 0`. -/
@@ -164,28 +166,25 @@ theorem groupoidWeight_derivation_eq_zero_of_mem {p : Pattern Symbol} {a : Liter
     (ha : Item.literal a ∈ p.clause) (hH : H a.symbol) (d : p.Derivation) :
     groupoidWeight (residualSeries X wX nX H) d.interaction = 0 := by
   rw [Pattern.Derivation.groupoidWeight_eq_coef_mul]
-  obtain ⟨π, hπ⟩ :=
-    Configuration.mk_eq_mk.1 (d.2.2.2.trans (Configuration.mk_out p.config).symm)
-  obtain ⟨x, hx, hxa⟩ := List.mem_map.1 (hπ.symm.subset ha)
+  -- the head of `a` is a head of the plain residual, whose configuration is that of `p`
+  have hmem : (a.sign, a.symbol) ∈ listHeads (Execution.resolvent _ _ _ d.1) := by
+    rw [listHeads_of_variant
+      (Configuration.mk_eq_mk.1 (d.2.2.2.trans (Configuration.mk_out p.config).symm))]
+    exact mem_listHeads.2 ⟨a, ha, rfl⟩
+  obtain ⟨y, hy, hya⟩ : ∃ y ∈ Execution.resolvent _ _ _ d.1,
+      Item.head y = some (a.sign, a.symbol) := hmem
+  obtain ⟨o, -, x, hx, hyx⟩ := AtOne.exists_unlinked_of_mem_resolvent hy
+  rw [hya] at hyx
   cases x with
-  | term t => simp [Item.rename, Item.subst] at hxa
+  | term t => simp [Item.head] at hyx
   | literal b =>
-    simp only [Item.rename, Item.subst, Item.literal.injEq] at hxa
-    subst hxa
-    rw [Execution.resolvent, Interaction.resolvent, Interaction.resolventWith] at hx
-    obtain ⟨o, -, hx'⟩ := List.mem_filterMap.1 hx
-    obtain ⟨y, hy, hyb⟩ := Option.map_eq_some_iff.1 hx'
-    cases y with
-    | term t => simp [Item.rename, Item.subst] at hyb
-    | literal b' =>
-      simp only [Item.rename, Item.subst, Item.literal.injEq] at hyb
-      subst hyb
-      obtain ⟨q, hq, hqb⟩ := Interaction.item_eq_some.1 hy
-      have h0 : (d.sources.map (residualSeries X wX nX H)).prod = 0 :=
-        Multiset.prod_eq_zero (Multiset.mem_map.2 ⟨q, Multiset.mem_coe.2
-          (List.mem_of_getElem? hq),
-            residualSeries_eq_zero_of_mem X wX nX H (List.mem_of_getElem? hqb) hH⟩)
-      rw [h0, mul_zero]
+    simp only [Item.head, Option.some.injEq, Prod.mk.injEq] at hyx
+    obtain ⟨q, hq, hqb⟩ := Interaction.item_eq_some.1 hx
+    have h0 : (d.sources.map (residualSeries X wX nX H)).prod = 0 :=
+      Multiset.prod_eq_zero (Multiset.mem_map.2 ⟨q, Multiset.mem_coe.2 (List.mem_of_getElem? hq),
+        residualSeries_eq_zero_of_mem X wX nX H (List.mem_of_getElem? hqb)
+          (by rw [← hyx.2]; exact hH)⟩)
+    rw [h0, mul_zero]
 
 /-- **`û_Z(p) = 0` at a pattern with a literal on `H`** (F1; Paper I, the proof of Theorem 6.20,
 the converse): `u_Z(p) = 0`, and every derivation of `p` weighs `0`. This holds for every
