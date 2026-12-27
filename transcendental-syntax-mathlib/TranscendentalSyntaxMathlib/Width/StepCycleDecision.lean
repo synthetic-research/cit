@@ -23,7 +23,9 @@ satisfies (H), are decided from its clauses and a list of its indices.
   `positionCountOf`, `cycleRankBoundOf`, `cycleRankBoundOf_eq`): `|P|`, `δ`, `|pos|` and the `d`
   of Proposition 7.17(1) ("Cycle rank one", RES-120), computed from a list of the indices; they
   are `sizeOnR`, `maxPositionsOnR`, `positionCount` and `cycleRankBound` of
-  `Width/CycleRankOne.lean`.
+  `Width/CycleRankOne.lean`. The positions on `R`, each with its index, are listed once each by
+  `positionsOnRList` (`mem_positionsOnRList`, `nodup_positionsOnRList`), `|pos|` of them
+  (`length_positionsOnRList`).
 * **The steps and the cycles of the step graph, listed** (`isStepB`, `stepEdgeB`, `stepsOf`,
   `mem_stepsOf`, `cyclesOf`, `mem_cyclesOf`): a cycle is a list of different steps that is a closed
   walk (`isStepCycle_coe_iff`), so the cycles are found among the permutations of the sublists of
@@ -51,7 +53,8 @@ Uses, from the core: `Interaction.unifier`, `Interaction.unifier_principal`,
 `Interaction.literal_eq_some`; `FiniteUnification.compose`, `Solves.compose`; `Term.subst_comp`;
 `ProtectedFork.height`; `ResourceOverlay.nodes`; `slot`. From Mathlib: `Cycle` with
 `Cycle.chain_coe_cons` and `Cycle.mem_coe_iff`; `List.IsChain`; `List.sublists`,
-`List.permutations`, `List.subperm_of_subset`; `List.dedup`, `List.sum_toFinset`,
+`List.permutations`, `List.subperm_of_subset`; `List.dedup`, `List.mem_dedup`, `List.nodup_dedup`,
+`List.Nodup.map`, `List.nodup_flatMap`, `List.Nodup.pairwise_of_forall_ne`, `List.sum_toFinset`,
 `List.toFinset_card_of_nodup`; `Finset.sup`; `Fintype.ofList`. From this package:
 `Width/StepCycles.lean` (`IsStepCycle`, `isStepCycle_coe_iff`, `DisjointStepCycles`,
 `DisjointStepCycles.satisfiesH_iff`, `cycleHeight`, `cycleHeight_spec`, `cycleHeight_le`,
@@ -62,9 +65,8 @@ Uses, from the core: `Interaction.unifier`, `Interaction.unifier_principal`,
 `summaryCheck_iff`), `Width/ShiftGradedHypothesis.lean` (`positionOnB`, `positionOnB_iff`,
 `IndexList`), `Width/RouteFlows.lean` (`argAt`, `PositionOn`, `lt_length_of_literalAt`),
 `Width/Cells.lean` (`HasGroundUnifier`), `Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`,
-`le_foldr_max`, `foldr_max_le`),
-`Unification/CutHeights.lean` (`Principal.height_subst_le`) and `Unification/UnifierHeight.lean`
-(`height_subst_symbol`, `absent_subst_symbol`).
+`le_foldr_max`, `foldr_max_le`), `Unification/CutHeights.lean` (`Principal.height_subst_le`) and
+`Unification/UnifierHeight.lean` (`height_subst_symbol`, `absent_subst_symbol`).
 -/
 
 namespace Contraction
@@ -226,13 +228,46 @@ def maxPositionsOnROf : Nat :=
 def positionCountOf : Nat :=
   (idx.dedup.map fun j => (positionList P R j).length).sum
 
+/-- **The positions on `R`** of the indices in `idx`: the pairs of an index, taken once, and a
+position on `R` of its clause. -/
+def positionsOnRList : List (ι × Nat) :=
+  idx.dedup.flatMap fun j => (positionList P R j).map ((j, ·))
+
 /-- **The height of Proposition 7.17(1), computed** from the clauses of the indices in `idx` and
 from `D`: `e'_{|pos|+1}`. -/
 def cycleRankBoundOf (D : Nat) : Nat :=
   instanceBound (sizeOnROf P R idx) (maxPositionsOnROf P R idx)
     (keyBound (sizeOnROf P R idx) (maxPositionsOnROf P R idx) D (positionCountOf P R idx))
 
-variable {P R idx} [Fintype ι]
+variable {P R}
+
+/-- **The positions on `R` of the list** are those of the indices in it. -/
+theorem mem_positionsOnRList {idx : List ι} {q : ι × Nat} :
+    q ∈ positionsOnRList P R idx ↔ q.1 ∈ idx ∧ PositionOn P R q.1 q.2 := by
+  obtain ⟨j, p⟩ := q
+  simp only [positionsOnRList, List.mem_flatMap, List.mem_map, List.mem_dedup, mem_positionList,
+    Prod.mk.injEq]
+  constructor
+  · rintro ⟨j', hj', p', hp', rfl, rfl⟩
+    exact ⟨hj', hp'⟩
+  · rintro ⟨hj, hp⟩
+    exact ⟨j, hj, p, hp, rfl, rfl⟩
+
+/-- **Each position on `R` is listed once**, however often `idx` repeats its index. -/
+theorem nodup_positionsOnRList : (positionsOnRList P R idx).Nodup := by
+  refine List.nodup_flatMap.mpr ⟨fun j _ => (nodup_positionList j).map fun p p' h =>
+    (Prod.mk.inj h).2, (List.nodup_dedup idx).pairwise_of_forall_ne fun j _ j' _ hjj => ?_⟩
+  intro q hq hq'
+  obtain ⟨p, -, rfl⟩ := List.mem_map.mp hq
+  obtain ⟨p', -, h⟩ := List.mem_map.mp hq'
+  exact hjj (Prod.mk.inj h).1.symm
+
+/-- **`positionsOnRList` has `|pos|` entries**, as `positionCountOf` computes it. -/
+theorem length_positionsOnRList :
+    (positionsOnRList P R idx).length = positionCountOf P R idx := by
+  simp only [positionsOnRList, positionCountOf, List.length_flatMap, List.length_map]
+
+variable {idx} [Fintype ι]
 
 omit [DecidablePred R] in
 /-- A list of every index, without its repeats, is every index as a set. -/

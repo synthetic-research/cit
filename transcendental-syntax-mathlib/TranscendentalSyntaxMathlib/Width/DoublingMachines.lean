@@ -4,12 +4,12 @@ import TranscendentalSyntaxMathlib.Width.MachineHeights
 /-!
 # Theorem "Doubling machines"(1)
 
-Theorem 7.35 ("Doubling machines") of Paper IV (Resources) at main 53df42cb, Section 7.10
-("Slots and doubling"), for a doubling machine `P` without halving slots, on `{b}`: (a) ⟹ (d) of
-(1), and so the equivalence of (a) to (e), with (d) ⟺ (e) of `Width/TokenWalks.lean` and the
-other steps of `Width/MachineHeights.lean`; and, with the bounds of `L` in (2), (H) exactly when
-`H_d` for `d = r + n 2^n + 1`, the bound of row 19 of Table 5 of Theorem 7.12 ("Decidable
-fragments").
+Theorem 7.35 ("Doubling machines") of Paper IV (Resources) at main 53df42cb, Section 7.10 ("Slots
+and doubling"), for a doubling machine `P` without halving slots, on `{b}`: (a) ⟹ (d) of (1), and so
+the equivalence of (a) to (e), with (d) ⟺ (e) of `Width/TokenWalks.lean`, (b) ⟹ (a) of
+`Width/Matchings.lean` and the other steps of `Width/MachineHeights.lean`; and, with the bounds of
+`L` in (2), (H) exactly when `H_d` for `d = r + n 2^n + 1`, the bound of row 19 of Table 5 of
+Theorem 7.12 ("Decidable fragments").
 
 * **Powers of a closed walk** (`TokenWalk.powers`): `n + 1` copies of a closed walk of the token
   graph that spells `ρ = j :: js` form a closed walk that spells `ρ^(n+1) = j :: powerTail j js n`.
@@ -25,7 +25,7 @@ fragments").
 * **Theorem 7.35(1)** (`DoublingMachine.tfae`), and **(H) exactly when `H_{r+n 2^n+1}`**
   (`DoublingMachine.satisfiesH_iff_satisfiesHeight`).
 
-Uses, from the core: `ResourcePath.Path.realizes`; `GroundBasis.Instance`, `Instance.refl`,
+Uses, from the core: `Term`; `ResourcePath.Path.realizes`; `GroundBasis.Instance`, `Instance.refl`,
 `Instance.trans`, `Variant`; `ResourceInteraction.programme`; `ProtectedFork.height`. From this
 package: `Width/MachineFlows.lean` (`DoublingMachine`, `DoublingMachine.NoHalving`, `slotAt`,
 `fullTerm`, `dbls`, `slotAt_fullTerm`), `Width/MachineLevels.lean` (`uTerm`, `wordLevels`, `levels`,
