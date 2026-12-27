@@ -1422,7 +1422,7 @@ linear logic.
   net.
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: the inclusions from nets, in one set of symbols, for
+% status: Lean: the inclusions from nets, in one set of symbols, for
 % every formula, and so for every sequent, the par of its formulas,
 % TranscendentalSyntax.ProofNets.Sequent.par, whose points are those of the
 % sequent when its leaves are distinct,
@@ -1468,14 +1468,14 @@ linear logic.
 % Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff_isProofNet; the
 % linkings of proofs do not depend on the order (exchange); and e^w is the only
 % uniform point of |- alpha*, alpha,
-% Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; the rest, the
-% converse inclusions of (2) and (3), by hand, proof in the paper; of that
-% proof, Lemma BT, steps (S1) to (S5) and the rescaling, so the converse of (3)
-% for nonempty sequents with distinct leaves, at =[ ] by (S5) and at every
-% =lambda[ ] by the rescaling, and the converse of (2) at the foci that accept
-% two invertible scalars, and the composite law, the ladder, its block tests
-% with floors and the extraction of the ladder case, also in Lean, in one set
-% of symbols; at 9b08c8e6:
+% Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; and the converse
+% inclusions of (2) and (3), in one set of symbols, by the paper's proof:
+% Lemma BT, steps (S1) to (S5) and the rescaling give the converse of (3) for
+% nonempty sequents with distinct leaves, at =[ ] by (S5) and at every
+% =lambda[ ] by the rescaling, and with it the converse of (2), at the foci
+% that accept two invertible scalars and in the paper's ladder case, through
+% the composite law, the ladder, its block tests with floors and the
+% extraction; at 9b08c8e6:
 % Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one
 % induction,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
@@ -1593,8 +1593,9 @@ linear logic.
 % the components, with no Euler characteristic; (iii) the focus: any that
 % accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's
 % =[ ] included; the conclusion, a mix net, is the paper's; the paper's J_b and
-% its exact formula prod_C e^{-chi_C} sum_n (n!)^{-chi_C} stay by hand, as (S5)
-% in Lean uses only the lower bound on one cycle; at 80172b92, for
+% its exact formula prod_C e^{-chi_C} sum_n (n!)^{-chi_C}, internal to the
+% proof of (3), with no key of their own, are not in Lean: (S5) in Lean uses
+% the lower bound on one cycle in their place; at 80172b92, for
 % 0 < lambda < infinity, the rescaling to =lambda[ ]: over every model of the
 % rules, with the paper's exponent c, 0 at a positive leaf, 1 at a negative one,
 % the sum at a tensor and the sum minus 1 at a par,
@@ -1639,9 +1640,19 @@ linear logic.
 % (iv) c = 1 + t minus the number of positive leaves, with one pair per positive
 % leaf, in place of the paper's count of leaves, tensors and pars; (v)
 % lambda^{1 - chi} written (lambda^{-1})^{|pi| - t - 1}, with chi >= 1 by the
-% count of mix rules, as in the inclusion from nets; (vi) the reading of (S1) to
-% (S5): one set of symbols, every atom on one symbol, and sequents with distinct
-% leaves, through the par of the sequent (nonempty, the paper's own scope); at
+% count of mix rules, as in the inclusion from nets; (vi) the readings of (S1)
+% to (S5), each the paper's own scope, so that none narrows the statement: one
+% set of symbols, as Section 2.1 recalls that "Paper I fixes a set Sym of
+% symbols" (s2-interfaces.tex 74-76 at 53df42cb), infinite by Definition 2.7
+% (390-391), the Lean holding for every type of symbols; every atom on one
+% symbol, as "an interpretation assigns to each atom a type of this kind on
+% the interface {a}" (Definition 5.1, s5-proofs.tex 113-121), over Kar(Cfg)
+% "each atom on ({a}, e^{w_a})" (Definition 8.17, s8-configurations.tex
+% 974-982), the identity id_{a} = e^{w_a} of Cfg (Definition 8.1, 112-119);
+% and nonempty sequents with distinct leaves, through the par of the sequent,
+% as "a sequent, a nonempty list of formulas taken up to order, is the par of
+% its formulas" (s5-proofs.tex 42-43) and "its interface has a symbol a_i for
+% each leaf i" (54-55); at
 % 562981fe, the converse of (2) at two invertible scalars: a type slack at a
 % focus is slack at every larger one, Contraction.AtOne.CfgSeries.AtomType.mono,
 % and, over every model of the rules, the types of the formulas and the points
@@ -1689,9 +1700,10 @@ linear logic.
 % and a series sigma without literals on a, E_a[sigma [a^t(c)] [a^{-t}(c')]]
 % is sigma when c = c' and 0 otherwise,
 % Contraction.AtOne.CfgSeries.expect_mul_single_groundPair; the ladder, with
-% the codes c(P, T), ground and pairwise distinct, read as (i, j) at a
-% positive leaf and as (j + 1, i) at a negative one,
-% Contraction.AtOne.CfgMixNets.ladderCode, the leaf points p_P,
+% the codes c(P, T), read as (i, j) at a positive leaf and as (j + 1, i) at a
+% negative one, Contraction.AtOne.CfgMixNets.ladderCode, ground,
+% Contraction.AtOne.CfgMixNets.vars_ladderCode, and pairwise distinct,
+% Contraction.AtOne.CfgMixNets.ladderCode_inj, the leaf points p_P,
 % Contraction.AtOne.CfgMixNets.ladderPoint, and the leaf tests q_T,
 % Contraction.AtOne.CfgMixNets.ladderTest, which meet in s,
 % Contraction.AtOne.CfgMixNets.expect_ladderPoint_mul_ladderTest; every atom
@@ -1701,7 +1713,8 @@ linear logic.
 % Contraction.AtOne.CfgMixNets.exactLeafMeet_ladderInterpretation; and the
 % extraction, for products of leaf points over a block: for c without
 % literals, c times the product of the p_{k_l} equals the product of the
-% p_{j_l} only when c = [ ] and k = j, tested at a T above every k_l and j_l,
+% p_{j_l} only when c = [ ] and k = j, tested at a T with T >= k_l and
+% T >= j_l for every l in the block,
 % Contraction.AtOne.CfgMixNets.eq_one_of_mul_prod_ladderPoint_eq;
 % at dad22804, the block tests with floors of the ladder case: the floor of a
 % leaf l of a block b at a tuple P, T_l = max(K, max of P_{l'} over the other
@@ -1716,12 +1729,70 @@ linear logic.
 % the floor max(K, P_0), the exponents adding up,
 % Contraction.AtOne.CfgMixNets.expect_ladderPoint_mul_floorTest; so these are
 % block tests of the ladder interpretation, to which Lemma BT and the composite
-% law apply, Contraction.AtOne.CfgMixNets.ladderBlockTests;
-% by hand only: the converse of (2) at a focus that accepts lambda[ ] and
-% another scalar but no mu[ ] with 0 < mu < infinity other than lambda, of
-% whose proof, the paper's ladder case, only the step to chi = 1 is by hand
-% (that s is not invertible, and chi = 1 from the extraction), and the
-% paper's J_b and its exact formula
+% law apply, Contraction.AtOne.CfgMixNets.ladderBlockTests; at 92355ba1, the
+% converse of (2) in the paper's ladder case, and so (2): only [ ] divides
+% [ ], Contraction.Configuration.eq_one_of_mul_eq_one, so if a b = [ ] for
+% series a and b, then a and b are positive finite multiples of [ ],
+% Contraction.AtOne.CfgSeries.eq_smul_one_of_mul_eq_one; a member of the sum
+% of the leaf points of the ladder over a block (the model's sum is the
+% paper's product) is a product of leaf points p_{k_l},
+% Contraction.AtOne.CfgMixNets.exists_eq_prod_ladderPoint; for a series c
+% without literals and a mix net pi of the par of a sequent with distinct
+% leaves, |pi| = t + n + 1, if c^n e^pi is a point when every atom is typed by
+% the ladder of s, then c^n s^n = [ ]: at the root block b of the leftmost
+% switching, with the block tests with the floor 0 at the other blocks, (B2)
+% makes the composite a product of leaf points over b, the composite law makes
+% it c^n s^n times another, and the extraction gives c^n s^n = [ ],
+% Contraction.AtOne.CfgMixNets.pow_mul_pow_eq_one_of_mem_seqPoints; so, at
+% every focus that accepts lambda[ ], 0 < lambda < infinity, and another
+% scalar s, a uniform point of a nonempty sequent with distinct leaves is, by
+% the converse of (3) at =lambda[ ], (lambda^{-1})^n e^pi for a mix net pi of
+% the par of the sequent, n = chi - 1, and (lambda^{-1}[ ])^n s^n = [ ]; if
+% n >= 1, then s is invertible, so s = mu[ ] with 0 < mu < infinity, and
+% (mu/lambda)^n = 1 gives mu = lambda, which is excluded; so chi = 1, pi is a
+% proof net and the point is e^pi,
+% Contraction.AtOne.CfgMixNets.exists_isProofNet_of_uniform; with the
+% inclusion from nets, (2), both inclusions, for these sequents,
+% Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_iff_isProofNet; the
+% hypotheses are the paper's: its scalars are the series without literals,
+% Contraction.AtOne.InterfaceCfg.scalarEquiv, the scalars of the model,
+% Contraction.AtOne.CfgSeries.isScalar_iff, and a focus is a predicate on
+% the scalars (s3-observation.tex 79), read on series and applied to scalars
+% only; the model is the paper's Cfg itself: its series have weights in
+% [0, infinity], Contraction.AtOne.CfgSeries, its execution on R is E_R,
+% Contraction.AtOne.CfgSeries.execute_eq, and, read in Sym for interfaces with
+% no common symbol, as the paper relabels interfaces that share symbols, the
+% morphisms R -> S of Cfg are the series that lie on R* (x) S,
+% Contraction.AtOne.InterfaceCfg.homEquiv, Z' o Z = E_S[Z . Z'],
+% Contraction.AtOne.InterfaceCfg.toSym_comp, which is the execution on S,
+% Contraction.AtOne.InterfaceCfg.toSym_comp_execute, id_R = e^{w_R},
+% Contraction.AtOne.InterfaceCfg.toSym_id, and Z (x) Z' = Z . Z',
+% Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint, for every type
+% of symbols, so for the paper's infinite Sym; and the types of formulas with
+% distinct leaves in this model, read in Sym, are the slack types of
+% Definition 8.13 over Cfg, with the par defined directly in place of
+% (A* (x) B*)*, as in the status of Definition 8.13,
+% Contraction.AtOne.CalculusCfg.mem_formulaType_iff; six differences from the
+% paper's proof: (b1) one ladder argument covers every scalar s other than
+% lambda[ ], invertible or not, where the paper uses it for the s that are
+% not invertible; (b2) (B2) is applied at any block of any switching, here
+% the root block of the leftmost switching, not at an atom component, so the
+% paper's case without an atom component, its cut with e^rho and
+% Theorem 8.3(3) are not used; (b3) the composite s^{chi - 1} prod_{l in b}
+% p_{k_l} is computed by induction on a proof of the mix net with its
+% chi - 1 mix rules counted, which exists by Fleury and Retor\'e's theorem,
+% through the snake property and the split law of the floors, not by the
+% walk over the forest; (b4) lambda^{1 - chi} s^{chi - 1} = [ ] is read off
+% by testing with ground literals of the codes at a T with T >= k_l and
+% T >= j_l, and then chi >= 2 would make s invertible, so s = mu[ ] with
+% mu = lambda, which is excluded, with the lemma on a b = [ ] for all series;
+% (b5) the codes are numerals on the symbol o, the weight
+% s^{1 - #{l in b : P_l > T_l}} is written as s if no leaf has P > T and
+% [ ] otherwise, and tau_S is a family of block tests of Lemma BT, with the
+% split law from the one-leaf split; (b6) the readings of (vi) above; no item
+% of the theorem stays by hand: of the paper's proof, only J_b and its exact
+% formula, internal to the proof of (3), are not in Lean, as in the
+% differences of (S5)
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is

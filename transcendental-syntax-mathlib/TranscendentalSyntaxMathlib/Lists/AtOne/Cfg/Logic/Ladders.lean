@@ -55,11 +55,11 @@ literals that the focus accepts, the paper's scalar.
   `j = P_o`, and the weight at a `T ≥ j` gives `λ^{1 - χ} s^{χ - 1} = [ ]`", for products of leaf
   points over any finite set `b` of leaves: for a series `c` without literals,
   `c · ∏_{l ∈ b} p_{k_l} = ∏_{l ∈ b} p_{j_l}` gives `c = [ ]` and `k = j` on `b`. The test
-  `∏_{l ∈ b} [l^{-t_l}(c(j_l, T))]` at a `T` above every `k_l` and `j_l`, executed one leaf at a
-  time (`CfgSeries.expect_prod_mul`, from `UniformPoints.execute_sum_add` in the model;
-  `CfgMixNets.expect_prod_ladderPoint_mul_prod_single`), gives `c · ∏_{l ∈ b} [k_l = j_l]` on
-  the left and `[ ]` on the right. As the comparison is made for products of leaf points over a
-  block, it needs no atom component.
+  `∏_{l ∈ b} [l^{-t_l}(c(j_l, T))]` at a `T` with `T ≥ k_l` and `T ≥ j_l` for every `l ∈ b`,
+  executed one leaf at a time (`CfgSeries.expect_prod_mul`, from `UniformPoints.execute_sum_add`
+  in the model; `CfgMixNets.expect_prod_ladderPoint_mul_prod_single`), gives
+  `c · ∏_{l ∈ b} [k_l = j_l]` on the left and `[ ]` on the right. As the comparison is made for
+  products of leaf points over a block, it needs no atom component.
 
 Four general facts serve these: relabelling keeps sums and acts on single series and literals
 (`CfgSeries.relabel_tsum`, `CfgSeries.relabel_single`, `CfgLiterals.relabel_literalOf`), and a
@@ -392,7 +392,7 @@ theorem expect_prod_ladderPoint_mul_prod_single (o : Sym) (b : Finset Sym) (sg :
 `j = P_o`, and the weight at a `T ≥ j` gives `λ^{1 - χ} s^{χ - 1} = [ ]`"), for products of leaf
 points over a finite set `b` of leaves: for a series `c` without literals,
 `c · ∏_{l ∈ b} p_{k_l} = ∏_{l ∈ b} p_{j_l}` gives `c = [ ]` and `k = j` on `b`. The test is
-`∏_{l ∈ b} [l^{-t_l}(c(j_l, T))]` at a `T` above every `k_l` and `j_l`. -/
+`∏_{l ∈ b} [l^{-t_l}(c(j_l, T))]` at a `T` with `T ≥ k_l` and `T ≥ j_l` for every `l ∈ b`. -/
 theorem eq_one_of_mul_prod_ladderPoint_eq {o : Sym} {c : CfgSeries Sym}
     (hc : ∀ a t, ¬CfgSeries.HasLiteral c a t) {b : Finset Sym} {sg : Sym → Sign}
     {k j : Sym → ℤ}
