@@ -472,8 +472,11 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
 import TranscendentalSyntaxMathlib.Width.SlotForms
 import TranscendentalSyntaxMathlib.Width.SlotHeights
 import TranscendentalSyntaxMathlib.Width.SlotsDecision
+import TranscendentalSyntaxMathlib.Width.Stable
+import TranscendentalSyntaxMathlib.Width.StableBounds
 import TranscendentalSyntaxMathlib.Width.StableScheme
 import TranscendentalSyntaxMathlib.Width.StableValues
+import TranscendentalSyntaxMathlib.Width.StableWalks
 import TranscendentalSyntaxMathlib.Width.StackRounds
 import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.StepCycleDecision

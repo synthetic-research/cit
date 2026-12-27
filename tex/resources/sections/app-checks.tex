@@ -9,9 +9,9 @@ section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
 \texttt{record} lists the Lean declarations that the status lines name,
 at commit \texttt{603d9447} of the main branch of the Lean library of
-this series or at the later commit that the status line gives: $179$ of
+this series or at the later commit that the status line gives: $183$ of
 them with what each states in the terms of this paper and where its
-scope differs from the statement of the paper, and the $85$ others with
+scope differs from the statement of the paper, and the $87$ others with
 their places; it also describes each computed
 check, with its counts and the time of one run. The folder
 \texttt{checks} holds the $51$ scripts of the checks and their recorded
@@ -149,7 +149,11 @@ Lean & Computed & By hand\\
   row $7$, through the levels of the values along the free bindings and
   the gains of marked paths, and the decisions of row $7$ for given
   letters; rounds as stacks, from $\equiv_k$ to the $k$-graph,
-  Lemma~\ref{frag:lem-stack-rounds};
+  Lemma~\ref{frag:lem-stack-rounds}; (H) and $\Hd{d_8(P, k)}$ in row $8$
+  for a programme stable after $k$ rounds, through the strict edges of
+  the $k$-graph and the gains of marked chains, and the decision of (H)
+  in row $8$ under that hypothesis; under (H), $\UH$ from stability,
+  a direction of Proposition~\ref{frag:prop-rounds};
   (H) and $\Hd{4\size{P} - 1}$ in row $11$, whose runs have
   at most one internal switch, and the decisions of row $11$;
   (H) and $\Hd{d}$ in rows $9$ and $12$, for a $d$ computed from the
@@ -171,7 +175,7 @@ Lean & Computed & By hand\\
   sink-slot form at one cut and one set of sinks, and, in rows $16$
   and $17$, the finiteness of the flows of the words, (H) and
   $\Hd{2m - 1}$, and the decision of (H) at a given cut and set of
-  sinks ($94$).
+  sinks ($98$).
   & The decision procedures for (H) on the fragments, the codings of
   Post's correspondence problem, folding and rounds, the computed
   ring heights of two clauses, the levels and heights of
@@ -184,8 +188,10 @@ Lean & Computed & By hand\\
   that their status lines leave by hand: among them the costs of the
   rows, the printed bound $d_6(P)$ of row $6$ with its letter automaton,
   the letters of row $7$, how they are found and that they are unique,
-  the printed bounds $d_9(P)$ and $d_{12}(P)$ of rows $9$ and $12$, and
-  the other rows of Theorem~\ref{thm:fragments}.\\[4pt]
+  whether a programme is stable after $k$ rounds, and that stability
+  makes $\equiv_k$ the relation $\sim$ of every matching, not only of
+  every tree matching, the printed bounds $d_9(P)$ and $d_{12}(P)$ of
+  rows $9$ and $12$, and the other rows of Theorem~\ref{thm:fragments}.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:types}, \nameref{sec:types}}}\\*[2pt]
   None.
   & Feasible sets, cover numbers and $\mathrm{lb}(E)$ of the $35$ small

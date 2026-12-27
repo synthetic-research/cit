@@ -902,7 +902,21 @@ rounds, for each given $k$.
 % it satisfies (H), by the check of H_d for that d of Proposition 7.5(2),
 % Contraction.Matchings.monadicDecisionOn_eq_some_iff and
 % Contraction.Matchings.monadicDecisionOn_eq_none_iff, all at main
-% 039f8cac; in rows 9 and 12, (H) exactly when H_d for a d computed from
+% 039f8cac; in row 8, for P stable after k rounds on R, (H) exactly when H_d for
+% d = d_8(P, k) as printed, Contraction.Matchings.stable_satisfiesH_iff_printed,
+% and for that d computed from the clauses, k and a list of the indices of P,
+% Contraction.Matchings.stable_satisfiesH_iff, with
+% Contraction.Matchings.stableBoundOf and
+% Contraction.Matchings.stableBoundOf_eq, and, for P stable after k rounds and a
+% list of its indices, a decision of whether P satisfies (H), by the check of
+% H_d for that d of Proposition 7.5(2),
+% Contraction.Matchings.stable_summaryCheck_iff, all at main a4fcfdc0, with four
+% departures from the printed proof: a tree matching from the start, through
+% Proposition 7.5(1), no deletion of the closed parts of the walk, closings of
+% gain 0 by a potential, and three readings: values from any family that solves
+% the links, nodes as places with the places of one variable joined from the
+% start, and stacks as lists of steps with the last step first; in rows 9
+% and 12, (H) exactly when H_d for a d computed from
 % the clauses and a list of the indices of P, the largest height of an
 % argument on R plus the number of pairs of the equations between two
 % arguments on R of two classes of instances (an index with a position
@@ -984,8 +998,10 @@ rounds, for each given $k$.
 % other rows, the decisions of whether P lies
 % in rows 16 and 17, a search for the cut and the sinks, the computation
 % of m in rows 16 and 17, where the decision checks H_d at a larger
-% computed d, and the decisions of whether P lies in the other rows or is
-% stable after k rounds; computed,
+% computed d, the decisions of whether P lies in the other rows or is stable
+% after k rounds, and, for row 8, ≡_k = ∼ on every matching, from stability
+% alone (Appendix A.6, after the proof of Lemma A.33); the Lean proves and
+% uses it only on tree matchings; computed,
 % Appendix \ref{app:checks}:
 % check_flat_H.py, check_unary_H.py, check_multi_unary_H.py,
 % check_flat_branching_H.py, check_linear_address_H.py,
@@ -1327,7 +1343,11 @@ $\equiv_k$ is the relation $\sim$ of every matching. If $P$ satisfies
 \textup{(H)} on $R$, it satisfies $\UH$ exactly when it is stable after
 some number of rounds.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: under (H), the direction from stability to UH, through
+% row 8 of Theorem 7.12: if P satisfies (H) on R and is stable after k rounds,
+% it satisfies UH, Contraction.Matchings.uniformHeight_of_stableAfter at main
+% a4fcfdc0; by hand: that H_k gives stability after k rounds and ≡_k = ∼ on
+% every matching, and the direction from UH to stability
 
 If a matching has a ground unifier whose arguments have height at most
 $k$, two related nodes are joined by a chain of links and of moves between
