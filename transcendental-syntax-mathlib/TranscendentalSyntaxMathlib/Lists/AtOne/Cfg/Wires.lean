@@ -36,12 +36,20 @@ as well: a gadget is a lone literal whose variable the item `h(y)` also carries.
   with `a` relabelled to `b`, when the literals of `K` on `a` have the sign `s`.
 * **Several symbols** (`CfgSeries.expect_single_mul_prod_exp_wire`): by (E1) and (E2), one symbol
   at a time, where the paper takes all symbols at once.
+* **Literal counts** (`Configuration.literalCount_ofFamily_sum_elim`,
+  `Configuration.literalCount_wireConfiguration`): a family of `k` literals on `a` beside items
+  without a literal on `a` has `k` literals at `a`, and a wire one at each end, by the counts of
+  `Lists/AtOne/Series.lean`.
 
 Package declarations used: Paper II's `IsPair`, `IsMatching`, `IsClosed`, `support`,
 `mem_support`, `equations`, `solves_equations_iff`, `residual_eq`, `residualFamily`,
-`solvableMatchings`, `mem_solvableMatchings`, `Configuration.ofFamily_comp_equiv`,
-`Configuration.ofFamily_sum_elim`, `Configuration.mk_map_rename`; `Configuration.relabel`,
-`Configuration.heads_relabel`, `Configuration.relabel_relabel` (from `AtOne.Relabelling`).
+`solvableMatchings`, `mem_solvableMatchings`, `Configuration.ofFamily`,
+`Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`,
+`Configuration.mk_map_rename`; `Configuration.relabel`,
+`Configuration.heads_relabel`, `Configuration.relabel_relabel` (from `AtOne.Relabelling`);
+`IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration.literalCount`,
+`Configuration.literalCount_mk`, `Configuration.literalCount_ofMultiset`, `countAt`, `literalAt`,
+`literalAt_literal`, `literalAt_eq_true` (from `Lists/AtOne/Series.lean`).
 -/
 
 namespace Contraction
@@ -61,6 +69,26 @@ theorem Configuration.ofFamily_sum_elim_eq {ι κ : Type*} [Fintype ι] [Fintype
   rw [Configuration.ofFamily, ← Finset.univ_disjSum_univ, Finset.val_disjSum,
     Multiset.map_disjSum]
   rfl
+
+/-- The literals at `a` of a family of `k` literals on `a` beside items with no literal on `a`:
+`k`. -/
+theorem Configuration.literalCount_ofFamily_sum_elim [DecidableEq S] {a : S} (s : Sign) {k p : ℕ}
+    (t : Fin k → Term S) (g : Fin p → Item S) (hg : ∀ q, ¬IsLiteralOn {a} (g q)) :
+    (Configuration.ofFamily (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g)).literalCount a =
+      k := by
+  have h₁ : ∀ x ∈ Finset.univ.val.map fun i => Item.literal ⟨s, a, t i⟩,
+      literalAt a x = true := by
+    intro x hx
+    obtain ⟨i, -, rfl⟩ := Multiset.mem_map.1 hx
+    simp
+  have h₂ : ∀ x ∈ Finset.univ.val.map g, ¬literalAt a x = true := by
+    intro x hx h
+    obtain ⟨q, -, rfl⟩ := Multiset.mem_map.1 hx
+    obtain ⟨y, hy, hya⟩ := literalAt_eq_true.1 h
+    exact hg q (by rw [hy]; exact hya)
+  rw [Configuration.ofFamily_sum_elim_eq, Configuration.literalCount_ofMultiset,
+    Multiset.countP_add, Multiset.countP_eq_card.2 h₁, Multiset.countP_eq_zero.2 h₂, add_zero,
+    Multiset.card_map, Finset.card_val, Finset.card_univ, Fintype.card_fin]
 
 theorem Configuration.relabel_ofMultiset (ρ : S → S) (m : Multiset (Item S)) :
     (Configuration.ofMultiset m).relabel ρ = Configuration.ofMultiset (m.map (relabelItem ρ)) := by
@@ -510,6 +538,15 @@ theorem wireConfiguration_eq_gadget (s : Sign) (a b : S) :
 theorem heads_wireConfiguration {s : Sign} {a b : S} {p : Sign × S} :
     p ∈ (wireConfiguration s a b).heads ↔ p = (s.flip, a) ∨ p = (s, b) := by
   simp [wireConfiguration, listHeads, Item.head, eq_comm]
+
+/-- The literals at `c` of a wire: one for each end at `c`. -/
+theorem _root_.Contraction.Configuration.literalCount_wireConfiguration [DecidableEq S] (t : Sign)
+    (a b c : S) :
+    (wireConfiguration t a b).literalCount c =
+      (if a = c then 1 else 0) + if b = c then 1 else 0 := by
+  simp only [wireConfiguration, Configuration.literalCount_mk, countAt, List.countP_cons,
+    List.countP_nil, literalAt_literal, decide_eq_true_eq]
+  split_ifs <;> simp_all
 
 variable {h : Term S → Item S}
 

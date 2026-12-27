@@ -23,8 +23,12 @@ groupoid `R_k` of configurations, `S y` is the set of positions of the configura
   element.
 * `PairProperty S M`: a property of marked pairs kept by the morphisms of families;
   `PairProperty.Elements`: the groupoid of the families with marked pairs that have it, the
-  category of elements of `pairSets P`; `PairProperty.connected`: those whose pairs connect the
-  members (`FamConnected`, through the relation `Meets` of two members joined by a pair).
+  category of elements of `pairSets P`; `PairProperty.pairSetsInclusion`: when `P` implies `Q`,
+  the inclusion `pairSets P ⟶ pairSets Q`; `PairProperty.elementsMap`, Mathlib's
+  `NatTrans.mapElements` of the inclusion, and `PairProperty.elementsMapFullyFaithful`: the
+  groupoid of `P` among those of `Q`, full and faithful; `PairProperty.connected`: those whose
+  pairs connect the members (`FamConnected`, through the relation `Meets` of two members joined by
+  a pair).
 * `IndexedFamily.union G`: the union of finitely many families, indexed by the pairs `(j, v)`; the
   families and the type of their numbers have their indices in one universe `t`;
   `unionMarkedPairs`: the union of marked pairs, one set for each family, with the mark `0` on the
@@ -39,8 +43,12 @@ groupoid `R_k` of configurations, `S y` is the set of positions of the configura
   components of an element, numbered by `component` in `CompIndex`, `components`), so an
   equivalence.
 
-No package declaration is used besides `IndexedFamily` with its groupoid
-(`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`). No core declaration is used.
+The package declarations used are `IndexedFamily` with `mk`, its fields and its groupoid, and
+`IndexedFamily.Hom` with `mk`, its fields and `ext'`
+(`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`). The list gives the package
+declarations that the code writes; the module's terms also contain others, which are not listed:
+instances, fields and constructors that Lean fills in, and declarations in the statements of those
+listed or in the definitions that Lean unfolds. No core declaration is used.
 -/
 
 namespace Contraction
@@ -277,6 +285,28 @@ along. -/
 theorem val_eq_map_of_hom {P : PairProperty S M} {e e' : P.Elements} (f : e ⟶ e') :
     e'.val.1 = e.val.1.map f.hom :=
   (congrArg Subtype.val f.map_val).symm
+
+/-- When `P` implies `Q`, the marked pairs with `P` are among those with `Q`: the inclusion
+`pairSets P ⟶ pairSets Q`. -/
+noncomputable def pairSetsInclusion {P Q : PairProperty S M}
+    (h : ∀ F A, P.holds F A → Q.holds F A) : pairSets P ⟶ pairSets Q where
+  app F := ↾fun A => ⟨A.1, h F A.1 A.2⟩
+  naturality _ _ _ := rfl
+
+/-- **The groupoid of a property among those of a weaker one**: when `P` implies `Q`, an element
+of `P.Elements` is one of `Q.Elements`, with the same family and marked pairs, and a morphism is
+the same morphism of families; Mathlib's `NatTrans.mapElements` of the inclusion
+`pairSets P ⟶ pairSets Q`. -/
+noncomputable def elementsMap {P Q : PairProperty S M} (h : ∀ F A, P.holds F A → Q.holds F A) :
+    P.Elements ⥤ Q.Elements :=
+  NatTrans.mapElements (pairSetsInclusion h)
+
+/-- The reading of the groupoid of a property among those of a weaker one is full and faithful. -/
+noncomputable def elementsMapFullyFaithful {P Q : PairProperty S M}
+    (h : ∀ F A, P.holds F A → Q.holds F A) : (elementsMap h).FullyFaithful where
+  preimage g := ⟨g.hom, Subtype.ext ((pairSets_map_val _ _ _).trans (val_eq_map_of_hom g).symm)⟩
+  map_preimage _ := rfl
+  preimage_map _ := rfl
 
 end PairProperty
 

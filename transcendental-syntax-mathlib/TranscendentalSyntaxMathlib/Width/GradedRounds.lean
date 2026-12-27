@@ -27,8 +27,8 @@ This module proves part (1), in a stronger form:
 property of the links beyond their places, so every claim holds for every interaction of `P`, not
 only for its matchings, and stability holds on every interaction, not only on tree matchings. It
 uses neither Lemma 7.1 (RES-071) nor any unifier. And `≡_h = ∼` on every matching of a graded
-programme, with no hypothesis on unification: Proposition 7.14 (RES-084) gives `≡_k = ∼` on every
-matching from `H_k`.
+programme, with no hypothesis on unification: Proposition 7.16 (RES-084) gives `≡_k = ∼` on every
+matching from `H_k` (`stableAfter_of_satisfiesHeight`, `Width/StableRounds.lean`).
 
 Uses, from the core: `Interaction.literal_eq_some`, `Interaction.item_eq_some`, `slot`,
 `unslot`, `unslot_slot`, `Term.rename`; `ResourcePath.depthOK`; `ProtectedFork.height`. From this
@@ -231,8 +231,8 @@ theorem graded_round_iff_related (hP : GradedProgramme P R)
 
 /-- **`≡_k` is `∼` from the height on**: in every interaction of a graded programme whose
 arguments on `R` have height at most `H`, matching or not, `≡_k = ∼` for every `k ≥ H`. This is
-the conclusion of Proposition 7.14 (RES-084) of Paper IV at main 1bc4e5e9, "`≡_k` is the relation
-`∼` of every matching", without its hypothesis `H_k`. -/
+the conclusion of Proposition 7.16 (RES-084) of Paper IV, "`≡_k` is the relation `∼` of every
+matching", without its hypothesis `H_k`, under which it is `stableAfter_of_satisfiesHeight`. -/
 theorem graded_round_eq (hP : GradedProgramme P R) {H : Nat} (hH : HeightsAtMost P R H)
     (Γ : TranscendentalSyntax.Interaction ι) {k : Nat} (hk : H ≤ k) :
     Round P R Γ k = Related P R Γ :=
