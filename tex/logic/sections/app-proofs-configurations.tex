@@ -2563,14 +2563,17 @@ Theorem~\ref{copying:thm-lafont}(2) gives $s := \enc(R) \circ \varphi
 \colon B \to C_{\sy b} := (\{\sy b\}, \chi_1)$ and $p := \varphi \circ
 \adec(R) \colon C_{\sy b} \to B$ with $p \circ s = \mathrm{id}_B$, as each
 clause of $\enc(R)$ and of $\adec(R)$ has one literal on $\sy b$. Let
-$J^B_n := {!p} \circ J^{C_{\sy b}}_n \circ s^{\otimes n}$. As $\der$ and
+$J^B_n := {!p} \circ J^{C_{\sy b}}_n \circ s^{\otimes n}$; it is invariant
+under the symmetries, as $J^{C_{\sy b}}_n$ is and symmetries are natural.
+As $\der$ and
 $\dup$ are natural, so is $Q_n$: $Q^B_n \circ {!p} = p^{\otimes n} \circ
 Q^{C_{\sy b}}_n$ and $Q^{C_{\sy b}}_n \circ {!s} = s^{\otimes n} \circ
-Q^B_n$. So $Q^B_n \circ J^B_j = p^{\otimes n} \circ Q_n \circ J_j \circ
-s^{\otimes j}$, which is $\zs$ for $j \ne n$ and $p^{\otimes n} \circ P_n
-\circ s^{\otimes n} = P_n$ for $j = n$, and $\sum_n J^B_n \circ Q^B_n = {!p}
-\circ (\sum_n J_n \circ Q_n) \circ
-{!s} = {!(p \circ s)} = \mathrm{id}$. For $B = C_R$ this $J^B_n$ is the
+Q^B_n$. So $Q^B_n \circ J^B_j = p^{\otimes n} \circ Q^{C_{\sy b}}_n \circ
+J^{C_{\sy b}}_j \circ s^{\otimes j}$, which is $\zs$ for $j \ne n$ and
+$p^{\otimes n} \circ P_n \circ s^{\otimes n} = P_n$ for $j = n$, and
+$\sum_n J^B_n \circ Q^B_n = {!p} \circ (\sum_n J^{C_{\sy b}}_n \circ
+Q^{C_{\sy b}}_n) \circ {!s} = {!(p \circ s)} = \mathrm{id}$. For $B = C_R$
+this $J^B_n$ is the
 $\iota \circ J_n$ above,
 by the identities of both and the invariance of $J_n$: $J^B_n = \sum_j
 \iota \circ J_j \circ Q^B_j \circ J^B_n = \iota \circ J_n \circ P_n =
@@ -2586,8 +2589,9 @@ gives ${!f} \circ J^B_n = \sum_j J^C_j \circ Q^C_j \circ {!f} \circ J^B_n
 \subsubsection{Trees, and points that force wires}\label{cfg:app-trees}
 % ---------------------------------------------------------------------------
 
-\emph{The trees.} By induction on the depth, with countable sums
-distributing over composition and tensor
+\emph{The trees.} In this paragraph, at depth $j$, $J_k$ and $Q_k$ stand
+for $J^{B_{j - 1}}_k$ and $Q^{B_{j - 1}}_k$. By induction on the depth,
+with countable sums distributing over composition and tensor
 (Theorem~\ref{copying:thm-cfg}), $\sum_T J_T \circ Q_T = \sum_k J_k \circ
 (\bigotimes_{i \le k} \sum_{T_i} J_{T_i} \circ Q_{T_i}) \circ Q_k =
 \sum_k J_k \circ Q_k = \mathrm{id}$, and $Q_T \circ u_j =
@@ -2635,7 +2639,7 @@ solvable matchings, as each variable of the $u_i$ occurs once in a
 literal; the residual is $K'$ without its input literals, with $\sy
 t(c_{ij}, s)$ for the argument $s$ of the literal matched to $x_{ij}$.
 Among the residuals with exactly $\sum_i n_i$ terms headed by $\sy t$,
-which come from the $K'$ in which $\sy t$ does not occur, each gives back
+which come from the $K'$ with no expression headed by $\sy t$, each gives back
 its $K'$: replace each $\sy t(c_{ij}, s)$ by the literal of $\sy a$ with
 argument $s$ at the input $i$. So $\prod_i n_i! \, X(K)$ is the sum of the
 weights of $X \circ (u_1 \otimes \dots \otimes u_N)$ at the residuals that
@@ -2650,14 +2654,17 @@ bijections $\beta$.
 \subsubsection{Proof of Lemma~\ref{cfg:lem-tensor-proofs}}\label{cfg:app-tensor-proofs}
 % ---------------------------------------------------------------------------
 
-The conclusion is a tensor of
-atoms and the hypotheses are exponentials of an atom, so a cut-free proof
+In the calculus of Lemma~\ref{cfg:lem-unit-proofs}, which has exchange,
+the conclusion is a tensor of atoms and the hypotheses are exponentials
+of an atom, so a cut-free proof
 uses only axioms on $\alpha$, the right rule of the tensor, exchange, and
 dereliction, weakening and contraction on the left: no rule introduces a
 connective on the left other than ${!}$, and no rule promotes, as no
 right formula is an exponential. By induction on the proof, with the
-series of the rules of Theorem~\ref{cfg:thm-sound}: an axiom is a leaf; the
-right rule of the tensor joins the trees of its premises; a dereliction
+series of the rules of Lemma~\ref{cfg:lem-unit-proofs}(2): an axiom is a
+leaf; an exchange permutes the family of trees and composes $\sigma$
+with the block permutation; the right rule of the tensor joins the
+trees of its premises; a dereliction
 turns the tree $T$ of the hypothesis into $(T)$, as $Q_{(T)} = Q_T
 \circ \der$; a weakening adds $()$, as $Q_{()} = \weak$; and a
 contraction of hypotheses with the trees $(T_1, \dots, T_a)$ and $(T'_1,
@@ -2666,8 +2673,9 @@ contraction of hypotheses with the trees $(T_1, \dots, T_a)$ and $(T'_1,
 law. Conversely, every family of trees with a bijection $\sigma$ is the
 series of a proof: join $k$ axioms by the right rule of the tensor, in
 the order $\sigma$ gives, and, from the leaves to the roots, replace the
-hypotheses of the children of each node by one: derelict each and
-contract them, or weaken one in for a node without children.
+hypotheses of the children of each node by one, using exchanges:
+derelict each and contract them, or weaken one in for a node without
+children.
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{cfg:thm-count-depth}}\label{cfg:app-count-depth}
@@ -2682,7 +2690,7 @@ applies. For $d = 1$, the only trees with $m$ leaves are the lists of $m$
 leaves; so $h \circ J_m = h \circ J_m \circ P_m = P_m$, and $h = \sum_n h
 \circ J_n \circ Q_n = P_m \circ Q_m = Q_m$, as $Q_m$ is invariant under
 the symmetries. Conversely $Q_m$ is the series of a proof, hence uniform
-(Theorem~\ref{cfg:thm-sound}(1)), and so is every proof.
+(Lemma~\ref{cfg:lem-unit-proofs}(2)), and so is every proof.
 
 \emph{(2).} Let $\foc(c)$ with $c \ne \zs$, and let $g_0, \dots, g_m$ be
 pairwise distinct ground terms. Write $[\ell^r]$ for the configuration of
@@ -2701,7 +2709,7 @@ satisfied by the $c \cdot \nu^{(i)}$, is \slack. For a word $w \in \{0, \dots,
 m\}^m$, $x_w := c \cdot (\nu^{(w_1)} \otimes \dots \otimes \nu^{(w_m)})$ is a test
 of $A_{\mathrm{pr}}^{\otimes m}$, in any bracketing, by induction: a
 section at the point $\varpi^{\otimes k}$ of a factor multiplies by the
-$\nu^{(w_i)} \circ \varpi = \emptyconf$ (Proposition~\ref{cfg:prop-slack}(1)).
+$\nu^{(w_i)} \circ \varpi = \emptyconf$ (Definition~\ref{cfg:def-types}).
 
 \emph{Pieces.} In this paragraph, at depth $j$, $J_k$ and $Q_k$ stand for
 $J^{B_{j - 1}}_k$ and $Q^{B_{j - 1}}_k$. A labelled tree is a tree with a
@@ -2739,9 +2747,11 @@ leaves to the outputs; write $r_s$ for the number of wires at the output
 $s$. As $h$ is a map, $x_w \circ h$ is a test of
 $L^d(A_{\mathrm{pr}})$, with the total $x_w \circ \varpi^{\otimes m} = c \ne
 \zs$; as $\varpi_d = \sum_C z_C$ and weights are nonnegative, it reads exactly
-one shape $C(w)$. Now $\varpi_d = \sum_T J_T \circ \varpi^{\otimes |T|}$, and
-$J_T \circ \bigotimes_l \varpi^{(\kappa(l))}$ is a part of $z_C$ for the shape $C$
-of $(T, \kappa)$. A configuration $K$ of $h \circ J_T$ is \emph{read in
+one shape $C(w)$. Now $\varpi_d = \sum_T J_T \circ \varpi^{\otimes |T|}$,
+and, by induction on the depth, $z_C$ is the sum of the $J_T \circ
+\bigotimes_l \varpi^{(\kappa(l))}$ over the labelled trees $(T, \kappa)$
+of shape $C$, each counted once. A configuration $K$ of $h \circ J_T$ is
+\emph{read in
 $(T, \kappa)$ by $w$}, that is, gives $x_w \circ h \circ J_T \circ
 \bigotimes_l \varpi^{(\kappa(l))}$ a positive weight, exactly when $\kappa(l) =
 w_{\beta(l)}$ for every leaf with $n_l \ge 1$, and $\kappa(l) =
@@ -2767,7 +2777,8 @@ trees of this shape. Each of them is $T$ reordered, with $h \circ J_{T'} =
 h \circ J_T \circ \pi$; and $h \circ J_T \circ g = h \circ J_T$ for $g
 \in G$. So $B := o \, h \circ J_T$ satisfies $B \circ P_m = S \circ P_m =
 P_m$ and $B \circ g = B$. For $T' = T$, the isomorphisms above are
-elements of $G$: every configuration of $B$ with the output sizes $(r_s)$
+elements of $G$: for every family $(r_s)$, every configuration of $B$
+with the output sizes $(r_s)$
 is $K_g := \prod_l w_{l, \sigma g(l)}^{r_{\sigma g(l)}}$ for some $g \in
 G$. Both $B$ and $\sigma \circ P_G$ are invariant under $G$ and, at the
 output sizes $(r_s)$, supported on the orbit $\{K_g : g \in G\}$, so
@@ -2778,7 +2789,7 @@ $B \le o \, m! \, P_m$ has finite weights, $\beta' = \gamma'$. So $B =
 \sigma \circ P_G$, and $h = \sum_{T'} h \circ J_{T'} \circ Q_{T'} = o \, h
 \circ J_T \circ Q_T = \sigma \circ P_G \circ Q_T = \sigma \circ Q_T$, the
 series of a cut-free proof (Lemma~\ref{cfg:lem-tensor-proofs}). The
-converse is Theorem~\ref{cfg:thm-sound}(1). \qed
+converse is Lemma~\ref{cfg:lem-unit-proofs}(2). \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Proposition~\ref{cfg:prop-no-points}}\label{cfg:app-no-points}
