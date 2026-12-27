@@ -23,9 +23,10 @@ directions, and Proposition 7.16 (RES-084), "Rounds", of Section 7.
 edges keep the empty stack. For `k + 1`, the relation `StackRel k` on vertices relates two
 vertices at the empty stack when `≡_{k+1}` relates their places; a vertex `(x, c :: ω)`, whose
 stack has the last step `c`, is *attached* to a place `w` when some pair `z` joined in the `k`-graph
-from `(z, [])` to `(x, ω)` has its child `c` related to `w` by `≡_{k+1}`. Two vertices off the
-empty stack are related when they have one last step and are joined in the `k`-graph without it,
-or when they are attached to one place. Two attachments of one vertex give `≡_{k+1}`-related
+from `(z, [])` to `(x, ω)` has its child `c` related to `w` by `≡_{k+1}`. A vertex off the empty
+stack and a place at it are related when the vertex is attached to the place; two vertices off
+the empty stack are related when they have one last step and are joined in the `k`-graph without
+it, or when they are attached to one place. Two attachments of one vertex give `≡_{k+1}`-related
 places, by the induction hypothesis on the two pairs and their children `c`, so `StackRel k` is
 an equivalence; every edge of the `(k + 1)`-graph lies in it, as edges change stacks only at
 their first step, except the child edges at the empty stack, which attach the pair to its child.
@@ -61,8 +62,9 @@ Uses, from the core: `Clause`, `FiniteUnification.Solves`, `Literal.arg`, `Liter
 `Round`, `round_equivalence`, `round_related`, `round_succ`, `StableAfter`, `subtermAt`; `TermAt`
 with `child` and `unique`), `Width/Stable.lean` (`uniformHeight_of_stableAfter`) and
 `Width/StackRounds.lean` (`round_stackJoined`; `StackEdge` with `base` and `child`). From Mathlib:
-`Fintype`, `Relation.EqvGen`, `Relation.EqvGen.refl`, `Relation.EqvGen.rel`, `Relation.EqvGen.symm`
-and `Relation.EqvGen.trans`.
+`Equivalence.eqvGen_iff`, `Fintype`, `Relation.EqvGen`, `Relation.EqvGen.mono`,
+`Relation.EqvGen.refl`, `Relation.EqvGen.rel`, `Relation.EqvGen.symm` and
+`Relation.EqvGen.trans`.
 -/
 
 namespace Contraction
@@ -198,14 +200,7 @@ theorem round_of_stackJoined :
   | k + 1, p, q, h => by
     have ih := fun p q => @round_of_stackJoined k p q
     have he := stackRel_equivalence ih
-    have hE : ∀ u v, Relation.EqvGen (StackEdge P R Γ (k + 1)) u v → StackRel P R Γ k u v := by
-      intro u v h
-      induction h with
-      | rel _ _ h => exact stackRel_of_stackEdge h
-      | refl => exact he.refl _
-      | symm _ _ _ ih' => exact he.symm ih'
-      | trans _ _ _ _ _ ih₁ ih₂ => exact he.trans ih₁ ih₂
-    exact hE _ _ h
+    exact he.eqvGen_iff.mp (Relation.EqvGen.mono (fun _ _ => stackRel_of_stackEdge) _ _ h)
 
 /-- **Rounds as stacks** (Lemma A.33, RES-117, of Paper IV, Appendix A.6): two places are related
 by `≡_k` exactly when they are joined in the `k`-graph from the empty stack. -/
@@ -314,8 +309,9 @@ theorem round_iff_related_of_hasGroundUnifier {d : Nat} (h : HasGroundUnifier P 
     exact round_of_stackJoined d
       ((stackJoined_of_values hσ hh (round_stackJoined K hK)).2 ⟨t.subst σ, t, ht, rfl⟩)
 
-/-- **Proposition 7.16(1)** (RES-084, of Paper IV, Section 7): when `P` satisfies `H_k` on `R`,
-`≡_k` is the relation `∼` of every matching, and `P` is stable after `k` rounds. -/
+/-- **Proposition 7.16, its claim under `H_k`** (RES-084, of Paper IV, Section 7): when `P`
+satisfies `H_k` on `R`, `≡_k` is the relation `∼` of every matching, and `P` is stable after `k`
+rounds. -/
 theorem stableAfter_of_satisfiesHeight {k : Nat} (h : SatisfiesHeight P R k) :
     (∀ Γ : TranscendentalSyntax.Interaction ι, IsMatching P R Γ →
       ∀ p q, Round P R Γ k p q ↔ Related P R Γ p q) ∧ StableAfter P R k := by
@@ -325,9 +321,10 @@ theorem stableAfter_of_satisfiesHeight {k : Nat} (h : SatisfiesHeight P R k) :
   refine ⟨hM, fun Γ hΓ p q => ⟨fun h' => (hM Γ hΓ.1 p q).mpr (round_related _ h'),
     round_succ k⟩⟩
 
-/-- **Proposition 7.16(2)** (RES-084, of Paper IV, Section 7): for a finite set of indices, when
-`P` satisfies (H) on `R`, it satisfies `UH` exactly when it is stable after some number of
-rounds. The direction from stability goes through row 8; the symbol `z` plays the paper's `nil`.
+/-- **Proposition 7.16, its claim under (H)** (RES-084, of Paper IV, Section 7): for a finite set
+of indices, when `P` satisfies (H) on `R`, it satisfies `UH` exactly when it is stable after some
+number of rounds. The direction from stability goes through row 8; the symbol `z` plays the
+paper's `nil`.
 -/
 theorem uniformHeight_iff_stableAfter [Fintype ι] (z : Symbol) (hH : SatisfiesH P R) :
     UniformHeight P R ↔ ∃ k, StableAfter P R k :=

@@ -4145,7 +4145,7 @@ an inner partner set.
 - Label `frag:prop-rounds`; [sections/s7-fragments.tex:1320–1327](../sections/s7-fragments.tex#L1320); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:2354–2369](../sections/app-proofs-fragments.tex#L2354).
 - Status: Lean: under H_k, stability after k rounds and ≡_k = ∼ on every matching, tree or not, Contraction.Matchings.stableAfter_of_satisfiesHeight, and, under (H), UH exactly when stable after some number of rounds, Contraction.Matchings.uniformHeight_iff_stableAfter, both at main 85c4e7a3, whose direction from stability is Contraction.Matchings.uniformHeight_of_stableAfter at main a4fcfdc0, through row 8 of Theorem 7.12, reading nodes as places, with one symbol for nil, which the infinite set of symbols supplies
-- Lean: [`Contraction.Matchings.stableAfter_of_satisfiesHeight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean#L319), [`Contraction.Matchings.uniformHeight_iff_stableAfter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean#L332), [`Contraction.Matchings.uniformHeight_of_stableAfter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/Stable.lean#L192).
+- Lean: [`Contraction.Matchings.stableAfter_of_satisfiesHeight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean#L315), [`Contraction.Matchings.uniformHeight_iff_stableAfter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean#L329), [`Contraction.Matchings.uniformHeight_of_stableAfter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/Stable.lean#L192).
 - Cites: [Lemma A.33](#res-117).
 - Fingerprint `fd1c2055bbdc9a01`, proofs `4fcf357660b99c99`.
 
@@ -7352,7 +7352,7 @@ kind of $t$.
 - Label `frag:lem-stack-rounds`; [sections/app-proofs-fragments.tex:2021–2024](../sections/app-proofs-fragments.tex#L2021); Section A.6 (Proofs for Section~\ref{sec:fragments}).
 - Proofs: [sections/app-proofs-fragments.tex:2031–2047](../sections/app-proofs-fragments.tex#L2031).
 - Status: Lean: Contraction.Matchings.stackJoined_iff at main 85c4e7a3, with Contraction.Matchings.round_stackJoined at main c71ba673 for the direction from the k-th round to the k-graph, reading nodes as places, with the places of one variable of an instance joined from the start, and stacks as lists of steps with the last step first
-- Lean: [`Contraction.Matchings.stackJoined_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean#L212), [`Contraction.Matchings.round_stackJoined`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StackRounds.lean#L102).
+- Lean: [`Contraction.Matchings.stackJoined_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean#L207), [`Contraction.Matchings.round_stackJoined`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StackRounds.lean#L102).
 - Cited by: [Theorem 7.12](#res-082), [Proposition 7.16](#res-084).
 - Fingerprint `9fc4e2d5ecd8ce9a`, proofs `e87020539a1921b3`.
 

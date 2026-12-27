@@ -5608,12 +5608,12 @@
     {
      "name": "Contraction.Matchings.stableAfter_of_satisfiesHeight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean",
-     "line": 319
+     "line": 315
     },
     {
      "name": "Contraction.Matchings.uniformHeight_iff_stableAfter",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean",
-     "line": 332
+     "line": 329
     },
     {
      "name": "Contraction.Matchings.uniformHeight_of_stableAfter",
@@ -10270,7 +10270,7 @@
     {
      "name": "Contraction.Matchings.stackJoined_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean",
-     "line": 212
+     "line": 207
     },
     {
      "name": "Contraction.Matchings.round_stackJoined",
