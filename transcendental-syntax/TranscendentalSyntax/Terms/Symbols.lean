@@ -12,8 +12,9 @@ term (`replaceSymbol_subst`), and replacing a symbol by a variable leaves no occ
 These declarations keep the namespace `GroundBasis` of the module `symbols` comes from,
 `Ground/Basis.lean`, until the names of the library are revised. The others come from the package
 `transcendental-syntax-mathlib`, where `Width/WordStates.lean` had `replaceSymbol` and its two
-lemmas, and `Lists/ConfigurationAlgebra/FiniteUniverse.lean` had copies of `symbols` and
-`replaceSymbol`, as `Term.constants` and `Term.replaceConstant`, with `symbols_subst_var`.
+lemmas, and `Lists/ConfigurationAlgebra/FiniteUniverse.lean` had `symbols_subst_var`, as
+`Term.constants_subst_var`, and copies of `symbols`, `replaceSymbol` and `replaceSymbol_subst`, as
+`Term.constants`, `Term.replaceConstant` and `Term.replaceConstant_subst`.
 -/
 
 namespace TranscendentalSyntax
