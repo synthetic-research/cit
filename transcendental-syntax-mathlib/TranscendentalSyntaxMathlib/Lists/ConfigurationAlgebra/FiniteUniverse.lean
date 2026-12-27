@@ -219,15 +219,15 @@ constant.
 
 The paper takes the equations `E(Γ)` only from the links between dual values `f^s(t)` and
 `f^{s̄}(u)`, while Lean's `equations` take one from every link. So `Flat` quantifies over the
-interactions admissible on every symbol, whose links join complementary labels; this is the
-paper's notion. Among solvable interactions, these are exactly the ones whose links all join dual
-values; and for a solvable interaction in the paper's sense, `E(Γ)` is Lean's list of equations of
-the interaction with the same instances and only its links between dual values, which is then
-admissible on every symbol. Proof sketch: a value is an instance of its label, so complementary
-labels give dual values; on a solvable link the two arguments unify, so the two labels have a
-common instance and are complementary. Dual values can have labels that are not complementary: a
-link between `f^+(a)` and `f^-(b)`, for distinct constants `a` and `b`, each labelled by itself;
-but its equation `a ≐ b` has no unifier, so no solvable interaction has such a link. -/
+interactions admissible on every symbol, whose links join complementary labels; this is the paper's
+notion. Among solvable interactions, these are exactly the ones whose links all join dual values;
+and for a solvable interaction in the paper's sense, `E(Γ)` is Lean's list of equations of the
+interaction with the same instances and only its links between dual values, which is then admissible
+on every symbol. Proof sketch: a value is an instance of its label, so complementary labels give
+dual values; on a solvable link between dual values the two arguments unify, so the two labels, of
+one symbol and opposite signs, have a common instance and are complementary. Dual values can have
+labels that are not complementary, as `f^+(a)` and `f^-(b)` for distinct constants `a` and `b`, each
+labelled by itself; but `a ≐ b` has no unifier, so no solvable interaction links them. -/
 def Flat : Prop :=
   ∀ (F : IndexedFamily.{u', 0} I) (N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))),
     X.IsInteraction F N → X.Admissible Set.univ F N → X.Solvable F N → ∀ θ : ℕ → Term Symbol,
