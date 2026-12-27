@@ -6467,12 +6467,12 @@
    "section": "7.10",
    "section_title": "Slots and doubling",
    "status_class": "partly Lean",
-   "status": "partly Lean: in (1), (d) iff (e), Contraction.GradedFlows.DoublingMachine.bddAbove_levels_iff, at main 5cfefde7, and (d) implies (b), Contraction.GradedFlows.DoublingMachine.uniformHeight_of_bddAbove, (b) implies (c), Contraction.GradedFlows.finiteWordFlows_of_uniformHeight, with (c) read as a finite list of terms that holds the flow of every word, up to renaming, and (c) implies (d), Contraction.GradedFlows.DoublingMachine.bddAbove_levels_of_finiteWordFlows, at main 89b0e6a1; in (2), the value of L, Contraction.GradedFlows.DoublingMachine.largestLevel_eq_zero and Contraction.GradedFlows.DoublingMachine.largestLevel_eq, and its bounds, Contraction.GradedFlows.DoublingMachine.largestLevel_le, at main 5cfefde7, and H_d at d = r + L + 1, and at d = r + L in the second case, Contraction.GradedFlows.DoublingMachine.satisfiesHeight_of_bddAbove and Contraction.GradedFlows.DoublingMachine.satisfiesHeight_of_pieceLevel_ne, at main 89b0e6a1; the rest by hand, proof in the paper",
+   "status": "partly Lean: in (1), (d) iff (e), Contraction.GradedFlows.DoublingMachine.bddAbove_levels_iff, at main 8b571d20, and (d) implies (b), Contraction.GradedFlows.DoublingMachine.uniformHeight_of_bddAbove, (b) implies (c), Contraction.GradedFlows.finiteWordFlows_of_uniformHeight, with (c) read as a finite list of terms that holds the flow of every word, up to renaming, and (c) implies (d), Contraction.GradedFlows.DoublingMachine.bddAbove_levels_of_finiteWordFlows, at main 89b0e6a1; in (2), the value of L, Contraction.GradedFlows.DoublingMachine.largestLevel_eq_zero and Contraction.GradedFlows.DoublingMachine.largestLevel_eq, and its bounds, Contraction.GradedFlows.DoublingMachine.largestLevel_le, at main 8b571d20, and H_d at d = r + L + 1, and at d = r + L in the second case, Contraction.GradedFlows.DoublingMachine.satisfiesHeight_of_bddAbove and Contraction.GradedFlows.DoublingMachine.satisfiesHeight_of_pieceLevel_ne, at main 89b0e6a1; the rest by hand, proof in the paper",
    "lean": [
     {
      "name": "Contraction.GradedFlows.DoublingMachine.bddAbove_levels_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TokenWalks.lean",
-     "line": 396
+     "line": 397
     },
     {
      "name": "Contraction.GradedFlows.DoublingMachine.uniformHeight_of_bddAbove",
@@ -6492,17 +6492,17 @@
     {
      "name": "Contraction.GradedFlows.DoublingMachine.largestLevel_eq_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TokenWalks.lean",
-     "line": 429
+     "line": 430
     },
     {
      "name": "Contraction.GradedFlows.DoublingMachine.largestLevel_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TokenWalks.lean",
-     "line": 443
+     "line": 444
     },
     {
      "name": "Contraction.GradedFlows.DoublingMachine.largestLevel_le",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TokenWalks.lean",
-     "line": 477
+     "line": 478
     },
     {
      "name": "Contraction.GradedFlows.DoublingMachine.satisfiesHeight_of_bddAbove",
@@ -11086,17 +11086,17 @@
    "section": "A",
    "section_title": "Proofs",
    "status_class": "Lean",
-   "status": "Lean: the slots of t with the variable of a slot of t' that is not halving are whole slots, Contraction.GradedFlows.MachineFlow.slot_eq_var, and the slots s with T_w(0)_s >= 1 form the set Phi_w(empty), Contraction.GradedFlows.DoublingMachine.tokens_wordLevels_zero, at main 5cfefde7",
+   "status": "Lean: the slots of t with the variable of a slot of t' that is not halving are whole slots, so f checks that they are equal, Contraction.GradedFlows.MachineFlow.slot_eq_var, and the slots s with T_w(0)_s >= 1 form the set Phi_w(empty), Contraction.GradedFlows.DoublingMachine.tokens_wordLevels_zero, at main 8b571d20",
    "lean": [
     {
      "name": "Contraction.GradedFlows.MachineFlow.slot_eq_var",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TokenGraph.lean",
-     "line": 191
+     "line": 193
     },
     {
      "name": "Contraction.GradedFlows.DoublingMachine.tokens_wordLevels_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TokenGraph.lean",
-     "line": 449
+     "line": 451
     }
    ],
    "fingerprint": "0eeb5a23dfa28d79",
