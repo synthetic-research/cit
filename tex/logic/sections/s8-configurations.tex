@@ -484,17 +484,28 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
   \mathrm{id}_R$ this is~(4).
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: the first sentence of (3). At 8fbdc223, for every braided
-% monoidal category in which idempotents split, in particular every symmetric
-% one: a retract of an object with a cofree commutative comonoid,
+% status: partly Lean: the first sentence of (2) for the empty interface and the
+% interfaces with one symbol other than b, and the first sentence of (3). At
+% 199ca1b9, by Step 7 of the proof, with {b} the interface with the sign + and
+% lst() := nil for any symbol nil: for R = {a} with either sign, a != b and Sym
+% infinite, adec(R) enc(R) = id_R,
+% Contraction.AtOne.CfgCodes.encSingle_comp_adecSingle, and enc(R) adec(R) =
+% symm(R), Contraction.AtOne.CfgCodes.adecSingle_comp_encSingle; for R empty,
+% adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encEmpty_comp_adecEmpty,
+% and, for Sym with two symbols at least, enc(R) adec(R) = symm(R),
+% Contraction.AtOne.CfgCodes.adecEmpty_comp_encEmpty. At 4166745e, for every
+% braided monoidal category in which idempotents split, in particular every
+% symmetric one: a retract of an object with a cofree commutative comonoid,
 % Contraction.CofreeCommComon, as in Section 7.5, has one,
 % Contraction.CofreeCommComon.nonempty_of_retract, by the construction of Step 8
 % of the proof, Contraction.CofreeCommComon.ofRetract, with the comonoid split
 % out by the idempotent q, Contraction.Comonoids.splitComonObj; and so in
 % Kar(Cfg), for Sym infinite,
 % Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. By hand: (1),
-% (2), (4), (5) and the second sentence of (3), which uses (1) and (2); the
-% closure of Kar(Cfg) that it also uses is Lean at main a5527dd5,
+% (4), (5), the first sentence of (2) for two or more symbols and for R = {b}
+% with either sign, the second sentence of (2), which uses chi_1 and Kar(Cfg),
+% and the second sentence of (3), which uses (1) and (2); the closure of
+% Kar(Cfg) that it also uses is Lean at main a5527dd5,
 % Contraction.AtOne.KarCfg.monoidalClosed.
 
 The proof of~(1) computes with copies (Appendix~\ref{copying:app-lafont}).
@@ -541,7 +552,7 @@ u^! := {!u} \circ m_I = u^\sharp = e^{\enc(R) \circ u},
 and $\der \circ u^! = u$, $\weak \circ u^! = \emptyconf$ and $\dup \circ
 u^! = u^! \otimes u^!$.
 \end{corollary}
-% status: partly Lean: all but m and what uses it. At 8fbdc223, for every
+% status: partly Lean: all but m and what uses it. At 4166745e, for every
 % braided monoidal category, in particular every symmetric one, with cofree
 % commutative comonoids on the objects at hand, Contraction.CofreeCommComon: !f
 % := (f d)^sharp, Contraction.CofreeCommComon.map, is a morphism of comonoids,
@@ -566,7 +577,7 @@ u^! = u^! \otimes u^!$.
 % Contraction.CofreeCommComon.mI_map, with der u^! = u, weak u^! = [] and dup
 % u^! = u^! tensor u^!, Contraction.CofreeCommComon.promotion_der,
 % Contraction.CofreeCommComon.promotion_counit and
-% Contraction.CofreeCommComon.promotion_comul. At c6ae78a5, (I, m_I) is a
+% Contraction.CofreeCommComon.promotion_comul. At 4166745e, (I, m_I) is a
 % coalgebra, dig m_I = !m_I m_I, the half of the monoidality of dig that does
 % not use m, Contraction.CofreeCommComon.mI_dig. By hand:
 % m := (d tensor d)^sharp and the monoidal half of the linear exponential
@@ -1576,7 +1587,7 @@ linear logic.
 % Contraction.AtOne.CfgMixNets.NormalFamily.exists_eq_prod_wires, is a product
 % of powers of the wires of the linking,
 % Contraction.AtOne.CfgMixNets.eq_prod_partnerLinking; together,
-% Contraction.AtOne.CfgMixNets.exists_linking_of_uniform; at 0da2a373, (S4), for
+% Contraction.AtOne.CfgMixNets.exists_linking_of_uniform; at 4ccdce9a, (S4), for
 % the same uniform points, at every focus that accepts [ ], as (S3), the paper's
 % =[ ] included: every leaf tested, by [l^-(y)]^k at a positive leaf l and by
 % e^{[l^+(y)]} at a negative one, Contraction.AtOne.CfgMixNets.powerTest, the
@@ -1604,7 +1615,7 @@ linear logic.
 % has both ends in a block, which stays proved,
 % Contraction.AtOne.CfgMixNets.notMem_of_mem_partnerLinking; otherwise the
 % paper's (S4) computation is unchanged, and the conclusion, the weight prod
-% 1/m!, is the paper's; at 028402be, (S5), for the same uniform points, at
+% 1/m!, is the paper's; at 184f0fb1, (S5), for the same uniform points, at
 % every focus that accepts [ ] and accepts no outcome of weight infinity at
 % [ ], the paper's =[ ] among them,
 % Contraction.AtOne.CfgMixNets.eq_one_meets_focus_hypotheses: with every atom
@@ -1637,7 +1648,7 @@ linear logic.
 % =[ ] included; the conclusion, a mix net, is the paper's; the paper's J_b and
 % its exact formula prod_C e^{-chi_C} sum_n (n!)^{-chi_C}, internal to the
 % proof of (3), with no key of their own, are not in Lean: (S5) in Lean uses
-% the lower bound on one cycle in their place; at 80172b92, for
+% the lower bound on one cycle in their place; at b4aa8830, for
 % 0 < lambda < infinity, the rescaling to =lambda[ ]: over every model of the
 % rules, with the paper's exponent c, 0 at a positive leaf, 1 at a negative one,
 % the sum at a tensor and the sum minus 1 at a par,
@@ -1695,7 +1706,7 @@ linear logic.
 % as "a sequent, a nonempty list of formulas taken up to order, is the par of
 % its formulas" (s5-proofs.tex 42-43) and "its interface has a symbol a_i for
 % each leaf i" (54-55); at
-% 562981fe, the converse of (2) at two invertible scalars: a type slack at a
+% e86ddec0, the converse of (2) at two invertible scalars: a type slack at a
 % focus is slack at every larger one, Contraction.AtOne.CfgSeries.AtomType.mono,
 % and, over every model of the rules, the types of the formulas and the points
 % of a nonempty sequent do not depend on the focus,
@@ -1721,7 +1732,7 @@ linear logic.
 % proof net; the Lean takes it from the count in the preamble of the proof, a
 % proof of a mix net uses chi - 1 binary mixes, for a proof of the mix net,
 % which exists by Fleury and Retor\'e's theorem, as in the inclusion from mix
-% nets of (3); at 6e1d8f76, a step of the converse of (2) in the paper's ladder
+% nets of (3); at e21d1a85, a step of the converse of (2) in the paper's ladder
 % case, over every model of the rules, for interpretations with the snake
 % property: block tests from the split law at one leaf, the form of the paper's
 % floors, Contraction.UniformPoints.SlackInterpretation.BlockTests.ofErase; when
@@ -1737,7 +1748,7 @@ linear logic.
 % as in (a2), the paper's s^{chi - 1} p_{P_o}; with every block tested,
 % (m + 1) times s,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.execute_add_linkSeries_eq;
-% at cd5f90ed, steps of the converse of (2) in the paper's ladder case, for
+% at fa1d2cee, steps of the converse of (2) in the paper's ladder case, for
 % any series s without literals: the ground pair, for ground terms c and c'
 % and a series sigma without literals on a, E_a[sigma [a^t(c)] [a^{-t}(c')]]
 % is sigma when c = c' and 0 otherwise,
@@ -1758,7 +1769,7 @@ linear logic.
 % p_{j_l} only when c = [ ] and k = j, tested at a T with T >= k_l and
 % T >= j_l for every l in the block,
 % Contraction.AtOne.CfgMixNets.eq_one_of_mul_prod_ladderPoint_eq;
-% at dad22804, the block tests with floors of the ladder case: the floor of a
+% at 769b7862, the block tests with floors of the ladder case: the floor of a
 % leaf l of a block b at a tuple P, T_l = max(K, max of P_{l'} over the other
 % leaves l' of b), Contraction.AtOne.CfgMixNets.ladderFloor, at which at most
 % one leaf has P > T,
@@ -1771,7 +1782,7 @@ linear logic.
 % the floor max(K, P_0), the exponents adding up,
 % Contraction.AtOne.CfgMixNets.expect_ladderPoint_mul_floorTest; so these are
 % block tests of the ladder interpretation, to which Lemma BT and the composite
-% law apply, Contraction.AtOne.CfgMixNets.ladderBlockTests; at 92355ba1, the
+% law apply, Contraction.AtOne.CfgMixNets.ladderBlockTests; at 071d0bf5, the
 % converse of (2) in the paper's ladder case, and so (2): only [ ] divides
 % [ ], Contraction.Configuration.eq_one_of_mul_eq_one, so if a b = [ ] for
 % series a and b, then a and b are positive finite multiples of [ ],
@@ -2195,8 +2206,8 @@ Reordering the lists of $T$ at its nodes gives a tree $T'$ of the same
 reorderings with $T' = T$ form a group $G_T$. By
 Lemma~\ref{cfg:lem-merging}, $\sum_T J_T \circ Q_T = \mathrm{id}_{B_j}$,
 summed over the trees of depth $j$, and $Q_T \circ u_j = u^{\otimes
-|T|}$ (Appendix~\ref{cfg:app-trees}). The trees are the cut-free
-proofs.
+|T|}$ (Appendix~\ref{cfg:app-trees}). Trees with a bijection $\sigma$
+give the series of the cut-free proofs (Lemma~\ref{cfg:lem-tensor-proofs}).
 
 \begin{lemma}[Proofs with tensor conclusions]\label{cfg:lem-tensor-proofs}
 Let $j_1, \dots, j_n \ge 0$ and $k \ge 1$, and let $\alpha^{\otimes k}$
