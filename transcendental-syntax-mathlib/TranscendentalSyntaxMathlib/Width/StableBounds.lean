@@ -29,7 +29,7 @@ Uses, from the core: `Clause`. From this package: `Unification/UnifierHeight.lea
 (`MarkingScheme.localEdges`), `Width/Matchings.lean` (`le_foldr_max`), `Width/MonadicBounds.lean`
 (`foldr_max_map_eq_sup`, `length_flatMap_profiles`, `length_recordsOfLength`, `mem_recordsOfLength`
 and `recordsOfLength`), `Width/MonadicGains.lean` (`PartnerKey`), `Width/RouteFlows.lean` (`argAt`),
-`Width/StableScheme.lean` (`stableScheme` and `sum_edgeBound_localEdges`) and
+`Width/StableScheme.lean` (`stableScheme` and `sum_edgeBound_localEdges_stable`) and
 `Width/StepCycleDecision.lean` (`length_positionsOnRList`, `maxPositionsOnROf`,
 `maxPositionsOnROf_eq`, `mem_positionsOnRList`, `nodup_positionList`, `positionCountOf`,
 `positionCountOf_eq`, `positionList`, `positionsOnRList` and `toFinset_positionList`). From Mathlib:
@@ -146,7 +146,7 @@ omit [DecidableEq ι] in
 pair nodes of its arguments on `R`, at most `η_8`, computed, when `idx` lists every index. -/
 theorem sum_edgeBound_localEdges_le (hidx : ∀ j, j ∈ idx) (k : Nat) (j : ι) :
     (((stableScheme P R k).localEdges j).map edgeBound).sum ≤ stableEtaOf P R idx := by
-  rw [sum_edgeBound_localEdges, stableEtaOf]
+  rw [sum_edgeBound_localEdges_stable, stableEtaOf]
   exact Nat.mul_le_mul_left 2 (le_foldr_max (List.mem_map_of_mem (hidx j)))
 
 /-! ## Profiles -/

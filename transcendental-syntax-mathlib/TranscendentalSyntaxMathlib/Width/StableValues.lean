@@ -40,10 +40,10 @@ package: `Width/AddressAutomaton.lean` (`subtermAt_pair_append`), `Width/Address
 `Width/MonadicGains.lean` (`AddressTree.closing_solvesLink`, `AddressTree.closingParent_mem` and
 `AddressTree.closingValue`), `Width/Rounds.lean` (`Address`, `subtermAt` and
 `subtermAt_cons_eq_some`), `Width/RouteFlows.lean` (`argAt`, `literalAt` and `PositionOn`),
-`Width/StableScheme.lean` (`childEdge`, `keyOf`, `linkEdge`, `linkEdges_ends`, `localEdges_ends`,
-`mem_linkEdges`, `mem_localEdges`, `mem_pairAddresses`, `stableScheme`, `StackVertex` and
-`strictEdge`) and `Width/TreeParts.lean` (`AddressTree.closing` and
-`AddressTree.isMatching_closing`). From Mathlib: `le_antisymm` and `le_refl`.
+`Width/StableScheme.lean` (`childEdge`, `keyOf`, `linkEdge`, `linkEdges_ends_stable`,
+`localEdges_ends_stable`, `mem_linkEdges_stable`, `mem_localEdges_stable`, `mem_pairAddresses`,
+`stableScheme`, `StackVertex` and `strictEdge`) and `Width/TreeParts.lean` (`AddressTree.closing`
+and `AddressTree.isMatching_closing`). From Mathlib: `le_antisymm` and `List.sum_nonneg`.
 -/
 
 namespace Contraction
@@ -151,19 +151,10 @@ theorem HeightStep.le_heightPot {val : X → Option (Term Symbol)} {E : X × X �
   · simp only [heightPot, hs, hs', h1]
     omega
 
-/-- A step gains `0` or `1`. -/
+/-- A step has a nonnegative gain. -/
 theorem HeightStep.nonneg {val : X → Option (Term Symbol)} {E : X × X × Int}
     (h : HeightStep val E) : 0 ≤ E.2.2 := by
   rcases h with ⟨h0, -⟩ | ⟨h1, -⟩ <;> omega
-
-/-- Steps of nonnegative gains have a nonnegative gain. -/
-theorem gainOf_nonneg : ∀ {l : List (X × X × Int)}, (∀ E ∈ l, 0 ≤ E.2.2) → 0 ≤ gainOf l
-  | [], _ => le_refl _
-  | E :: l, h => by
-    have ih := gainOf_nonneg fun E' hE' => h E' (List.mem_cons_of_mem E hE')
-    have hE := h E List.mem_cons_self
-    simp only [gainOf, List.map_cons, List.sum_cons] at ih ⊢
-    omega
 
 /-- **Balanced steps have gain `0`**: steps that keep or lower values, and as many of which
 enter each end of one of them as leave it. -/
@@ -172,7 +163,9 @@ theorem gainOf_eq_zero_of_heightSteps [DecidableEq X] {val : X → Option (Term 
     (hb : ∀ E ∈ l, ∀ v, v = E.1 ∨ v = E.2.1 → countAt true l v = countAt false l v) :
     gainOf l = 0 :=
   le_antisymm (gainOf_le_zero_of_balanced (heightPot val) (fun E hE => (h E hE).le_heightPot) hb)
-    (gainOf_nonneg fun E hE => (h E hE).nonneg)
+    (List.sum_nonneg fun x hx => by
+      obtain ⟨E, hE, rfl⟩ := List.mem_map.mp hx
+      exact (h E hE).nonneg)
 
 end Steps
 
@@ -187,7 +180,7 @@ variable {P : ι → Clause Symbol} {R : Symbol → Prop} [DecidablePred R] {k :
 
 /-- **The values of the local vertices of a tree** under a family `F`: at each address, its
 substitution. -/
-def treeValue (P : ι → Clause Symbol) (T : AddressTree ι α) (F : List α → Nat → Term Symbol)
+def treeValue_stable (P : ι → Clause Symbol) (T : AddressTree ι α) (F : List α → Nat → Term Symbol)
     (u : List α × StackVertex) : Option (Term Symbol) :=
   stackValue P (T.label u.1) (F u.1) u.2
 
@@ -196,8 +189,8 @@ omit [DecidableEq α] in
 theorem placeLocal_heightStep (F : List α → Nat → Term Symbol) {a : List α}
     {e : SchemeEdge StackVertex} (he : e ∈ (stableScheme P R k).localEdges (T.label a))
     {d : Option Bool} {E : StackVertex × StackVertex × Int} (hE : e.pick d = some E) :
-    HeightStep (treeValue P T F) (placeLocal a E) := by
-  obtain ⟨p, β, b, -, hβ, rfl | ⟨ω, -, rfl⟩⟩ := mem_localEdges.mp he
+    HeightStep (treeValue_stable P T F) (placeLocal a E) := by
+  obtain ⟨p, β, b, -, hβ, rfl | ⟨ω, -, rfl⟩⟩ := mem_localEdges_stable.mp he
   · obtain ⟨l, r, hlr⟩ := mem_pairAddresses.mp hβ
     obtain ⟨s, s', hs, hs', hlt⟩ := strictEdge_values hlr (F a) b
     match d, hE with
@@ -230,21 +223,21 @@ theorem placeLink_heightStep (F : List α → Nat → Term Symbol) {par a : List
     (hW : b.arg.subst (F par) = b'.arg.subst (F a)) {e : SchemeEdge (Bool × StackVertex)}
     (he : e ∈ (stableScheme P R k).linkEdges j p j' p') {d : Option Bool}
     {E : (Bool × StackVertex) × (Bool × StackVertex) × Int} (hE : e.pick d = some E) :
-    HeightStep (treeValue P T F) (placeLink par a E) := by
-  obtain ⟨ω, -, rfl⟩ := mem_linkEdges.mp he
+    HeightStep (treeValue_stable P T F) (placeLink par a E) := by
+  obtain ⟨ω, -, rfl⟩ := mem_linkEdges_stable.mp he
   have hv := linkEdge_values hb hb' hW ω
   match d, hE with
   | some true, hE =>
     simp only [SchemeEdge.pick, linkEdge, Option.map_some, Option.some.injEq] at hE
     subst hE
     refine Or.inl ⟨rfl, ?_⟩
-    simp only [placeLink, placeSide, treeValue, Bool.false_eq_true, ↓reduceIte, hl, hl']
+    simp only [placeLink, placeSide, treeValue_stable, Bool.false_eq_true, ↓reduceIte, hl, hl']
     exact hv
   | some false, hE =>
     simp only [SchemeEdge.pick, linkEdge, Option.map_some, Option.some.injEq] at hE
     subst hE
     refine Or.inl ⟨rfl, ?_⟩
-    simp only [placeLink, placeSide, treeValue, Bool.false_eq_true, ↓reduceIte, hl, hl']
+    simp only [placeLink, placeSide, treeValue_stable, Bool.false_eq_true, ↓reduceIte, hl, hl']
     exact hv.symm
   | none, hE => simp [SchemeEdge.pick] at hE
 
@@ -254,11 +247,11 @@ variable {m : Marking α} {g c₀ : List α} {x' : α}
 
 /-- **The chosen edges of a closing keep or lower values**, under the family of the context given
 by a solution of the closing, and their ends are local vertices of addresses of the closing. -/
-theorem closingEdges_spec (hT : T.WellFormed) (hp : T.Partners P R)
+theorem closingEdges_spec_stable (hT : T.WellFormed) (hp : T.Partners P R)
     (h : T.IsRepeat (stableScheme P R k) m g c₀ x') {θ : Nat → Term Symbol}
     (hθ : Solves ((T.closing g c₀ x').equations P) θ) :
     ∀ E ∈ T.closingEdges (stableScheme P R k) m g c₀ x',
-      HeightStep (treeValue P T (T.closingValue g c₀ x' θ)) E ∧
+      HeightStep (treeValue_stable P T (T.closingValue g c₀ x' θ)) E ∧
       (E.1.1 ∈ T.closingAddresses g c₀ x' ∧
         E.1.2 ∈ (stableScheme P R k).vertices (T.label E.1.1)) ∧
       (E.2.1.1 ∈ T.closingAddresses g c₀ x' ∧
@@ -273,7 +266,7 @@ theorem closingEdges_spec (hT : T.WellFormed) (hp : T.Partners P R)
     have he := (List.of_mem_zip hed).1
     have hpick' : e.pick d = some E' := hpick
     obtain ⟨h₁, h₂⟩ := pick_ends hpick'
-    obtain ⟨hsrc, hdst⟩ := localEdges_ends he
+    obtain ⟨hsrc, hdst⟩ := localEdges_ends_stable he
     refine ⟨placeLocal_heightStep _ he hpick', ⟨ha, ?_⟩, ⟨ha, ?_⟩⟩
     · show E'.1 ∈ _
       rcases h₁ with h₁ | h₁ <;> rw [h₁] <;> assumption
@@ -293,7 +286,7 @@ theorem closingEdges_spec (hT : T.WellFormed) (hp : T.Partners P R)
     obtain ⟨hpar, hlab⟩ := closingParent_mem hT h ha
     have hpos : PositionOn P R (T.label t) (T.down (x :: t)) := ⟨b, hb, hR⟩
     have hpos' : PositionOn P R (T.label (x :: t)) (T.up (x :: t)) := ⟨b', hb', hc.2.1 ▸ hR⟩
-    obtain ⟨hs₁, hd₁, hsv, hdv⟩ := linkEdges_ends hpos hpos' he
+    obtain ⟨hs₁, hd₁, hsv, hdv⟩ := linkEdges_ends_stable hpos hpos' he
     have hend : ∀ u, u = e.src ∨ u = e.dst →
         (placeSide (closingParent g c₀ (x :: t)) (x :: t) u).1 ∈ T.closingAddresses g c₀ x' ∧
           (placeSide (closingParent g c₀ (x :: t)) (x :: t) u).2 ∈ (stableScheme P R k).vertices
@@ -320,7 +313,7 @@ theorem gainOf_closingEdges_stable (hH : SatisfiesH P R) (hT : T.WellFormed)
     gainOf (T.closingEdges (stableScheme P R k) m g c₀ x') = 0 := by
   obtain ⟨-, -, hk₃, hk₄, -⟩ := h.key
   obtain ⟨θ, hθ⟩ := hH _ (isMatching_closing hT hp h.1 h.2.1 h.2.2.1 ⟨hk₃, hk₄⟩)
-  have hs := closingEdges_spec hT hp h hθ
+  have hs := closingEdges_spec_stable hT hp h hθ
   refine gainOf_eq_zero_of_heightSteps (fun E hE => (hs E hE).1) fun E hE v hv => ?_
   have hv' : v.1 ∈ T.closingAddresses g c₀ x' ∧
       v.2 ∈ (stableScheme P R k).vertices (T.label v.1) := by
