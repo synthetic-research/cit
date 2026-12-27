@@ -95,8 +95,9 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `LabelledLists`, `PlacedLabelledList.Hom` with its fields, `PlacedLabelledList.Hom.id`,
 `Hom.comp` and `Hom.ext` (`LabelledLists.lean`); `GroupoidOver.listLabels`, `LabelledProgramme`
 with its fields and `LabelledProgramme.toProgramme` (`LabelledProgrammes.lean`); `Item.arg` and
-`Item.arg_subst` (`Matching.lean`); `PlacedList.positions`, `PlacedList.item` and
-`PlacedList.subst` (`PlacedConfiguration.lean`); `PlacedList.solves_equations_iff`
+`Item.arg_subst` (`Matching.lean`); `PlacedList.positions`, `PlacedList.item`, `PlacedList.subst`,
+`PlacedList.itemVars` and `PlacedList.mem_itemVars` (`PlacedConfiguration.lean`);
+`PlacedList.solves_equations_iff`
 (`PlacedContraction.lean`); `Item.isInstance_subst`, `Item.IsInstance.trans`, `Label` and
 `PlacedLabelledList` with its fields (`PlacedLabelledConfiguration.lean`);
 `LabelledProgramme.InteractionGroupoid` and `interactions` (`ProgrammeExecutions.lean`); and
@@ -197,13 +198,14 @@ namespace PlacedLabelledList
 
 variable {Symbol : Type u} {Pos : Type v}
 
-/-- The variables of the values of a labelled list. -/
+/-- The variables of the values of a labelled list: those of its list of values
+(`PlacedList.itemVars`). -/
 def valueVars (L : PlacedLabelledList Symbol Pos) : Finset ℕ :=
-  L.values.positions.biUnion fun p => (L.values.item p).vars.toFinset
+  L.values.itemVars
 
 theorem mem_valueVars {L : PlacedLabelledList Symbol Pos} {y : ℕ} :
-    y ∈ L.valueVars ↔ ∃ p ∈ L.values.positions, y ∈ (L.values.item p).vars := by
-  simp only [valueVars, Finset.mem_biUnion, List.mem_toFinset]
+    y ∈ L.valueVars ↔ ∃ p ∈ L.values.positions, y ∈ (L.values.item p).vars :=
+  PlacedList.mem_itemVars
 
 theorem mem_valueVars_of_mem {L : PlacedLabelledList Symbol Pos} {p : Pos}
     (hp : p ∈ L.values.positions) {y : ℕ} (hy : y ∈ (L.values.item p).vars) : y ∈ L.valueVars :=

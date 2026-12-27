@@ -41,8 +41,8 @@ equations. As `hid` does not depend on the unifier, those unifiers are chosen ti
 in them to terms in them, so the lemma's conclusions hold by construction.
 
 * `card_union_sdiff_sdiff`: the count of finite sets behind the identity.
-* `PlacedList.itemVars`, `mem_itemVars`, `mem_itemVars_subst`, `itemVars_congr`,
-  `itemVars_subst_of_rename` and `itemVars_transport`: the variables of a list, and `Par(C, N)`.
+* `PlacedList.mem_itemVars_subst`: `Par(C, N)` as the paper defines it, on the variables of a
+  list (`PlacedList.itemVars`, `PlacedConfiguration.lean`).
 * `PlacedList.hiddenCountWith`, `hiddenCountWith_eq_of_principal` and `hiddenCountWith_of_variant`:
   `hid(C, N)` read with a substitution, which does not depend on the principal unifier.
 * `PlacedList.hiddenCountWith_union`: the identity, on a list.
@@ -59,7 +59,8 @@ in them to terms in them, so the lemma's conclusions hold by construction.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `principal_renameEquations` (`Matching.lean`); `PlacedList` with the fields `positions` and `item`,
-and `subst`, `transport`, `glue` and `Variant`; `PlacedConfiguration` with `mk`, `ind`,
+and `subst`, `transport`, `glue`, `Variant`, `itemVars`, `mem_itemVars`, `itemVars_congr`,
+`itemVars_transport` and `itemVars_subst_of_rename`; `PlacedConfiguration` with `mk`, `ind`,
 `positions`, `smul_mk`, `exists_apart` and `mk_mul_mk_of_apart` (`PlacedConfiguration.lean`);
 `PlacedList.contractWith`, `equations`, `equations_congr`, `equations_empty`,
 `equations_of_rename`, `equations_subst`, `exists_of_usedIn`, `mem_equations_union`,
@@ -76,8 +77,8 @@ The core declarations used are `FiniteUnification.Principal`,
 `FiniteUnification.Solves`, `FiniteUnification.compose`, `FiniteUnification.principal_congr_mem`,
 `FiniteUnification.principal_empty`, `FiniteUnification.solves_congr_mem`,
 `FiniteUnification.solves_rename_iff`, `FiniteUnification.transform`, `Item.mem_vars_subst`,
-`Item.rename`, `Item.subst`, `Item.subst_comp`, `Item.subst_congr`, `Item.vars`, `Term`,
-`Term.mem_vars_subst`, `Term.rename`, `Term.subst_var`, `Term.var` and `Term.vars`.
+`Item.rename`, `Item.subst`, `Item.subst_comp`, `Item.subst_congr`, `Term`,
+`Term.mem_vars_subst`, `Term.subst_var`, `Term.var` and `Term.vars`.
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
 statements of those listed or in the definitions that Lean unfolds.
@@ -112,27 +113,15 @@ theorem card_union_sdiff_sdiff {α : Type*} [DecidableEq α] {A B P R : Finset �
   refine Finset.card_union_of_disjoint (Finset.disjoint_left.2 fun _ hy hy' => ?_)
   exact (Finset.mem_sdiff.1 hy).2 (hPB (Finset.mem_sdiff.1 hy').1)
 
-/-! ## The variables of a list on positions -/
+/-! ## `Par(C, N)` on a list -/
 
 namespace PlacedList
 
 variable {Pos : Type v}
 
-/-- The variables of the items of a list on positions. Read on the list of a configuration `C`
-after a principal unifier `θ` of the equations of `N`, they are `Par(C, N)` (`mem_itemVars_subst`);
-read on the list of its contraction along `N`, `Par_res(C, N)` (Section 6.2). The same set is
-`PlacedLabelledList.valueVars` (`Grounding.lean`) for the values of a labelled list, and
-`PlacedList.varsOn` (`CommutativeConfiguration.lean`) at the positions in a given set. -/
-def itemVars (L : PlacedList Symbol Pos) : Finset ℕ :=
-  L.positions.biUnion fun p => (L.item p).vars.toFinset
-
-/-- The variables of a list are those of its items. -/
-theorem mem_itemVars {L : PlacedList Symbol Pos} {y : ℕ} :
-    y ∈ L.itemVars ↔ ∃ p ∈ L.positions, y ∈ (L.item p).vars := by
-  simp only [itemVars, Finset.mem_biUnion, List.mem_toFinset]
-
 /-- **`Par(C, N)` as the paper defines it**: the variables of the items of `L` after a
-substitution `θ` are those of the terms `y[θ]` for the variables `y` of `L`. -/
+substitution `θ` are those of the terms `y[θ]` for the variables `y` of `L`. The
+variables of a list are `PlacedList.itemVars` (`PlacedConfiguration.lean`). -/
 theorem mem_itemVars_subst {L : PlacedList Symbol Pos} {θ : ℕ → Term Symbol} {y : ℕ} :
     y ∈ (L.subst θ).itemVars ↔ ∃ x ∈ L.itemVars, y ∈ (θ x).vars := by
   simp only [mem_itemVars, PlacedList.subst, TranscendentalSyntax.Item.mem_vars_subst]
@@ -141,58 +130,6 @@ theorem mem_itemVars_subst {L : PlacedList Symbol Pos} {θ : ℕ → Term Symbol
     exact ⟨x, ⟨p, hp, hx⟩, hy⟩
   · rintro ⟨x, ⟨p, hp, hx⟩, hy⟩
     exact ⟨p, hp, x, hx, hy⟩
-
-/-- Two lists with the same positions and the same items there have the same variables. -/
-theorem itemVars_congr {L L' : PlacedList Symbol Pos} (hpos : L.positions = L'.positions)
-    (h : ∀ p ∈ L.positions, L'.item p = L.item p) : L'.itemVars = L.itemVars := by
-  ext y
-  simp only [mem_itemVars, ← hpos]
-  constructor
-  · rintro ⟨p, hp, hy⟩
-    refine ⟨p, hp, ?_⟩
-    rw [← h p hp]
-    exact hy
-  · rintro ⟨p, hp, hy⟩
-    refine ⟨p, hp, ?_⟩
-    rw [h p hp]
-    exact hy
-
-/-- Two substitutions that agree, up to a renaming `σ`, on the variables of `L` give lists whose
-variables correspond under `σ`. The same for one expression is `Item.mem_vars_subst_of_rename`
-(`HiddenParameters.lean`), with `Term.mem_vars_rename`. -/
-theorem itemVars_subst_of_rename {L : PlacedList Symbol Pos} {θ θ' : ℕ → Term Symbol}
-    {σ : Equiv.Perm ℕ} (h : ∀ x ∈ L.itemVars, θ' x = (θ x).rename σ) :
-    (L.subst θ').itemVars = (L.subst θ).itemVars.map σ.toEmbedding := by
-  ext y
-  simp only [Finset.mem_map, Equiv.coe_toEmbedding, mem_itemVars_subst]
-  constructor
-  · rintro ⟨x, hx, hy⟩
-    rw [h x hx] at hy
-    simp only [TranscendentalSyntax.Term.rename, Term.mem_vars_subst, Term.vars,
-      List.mem_singleton] at hy
-    obtain ⟨w, hw, rfl⟩ := hy
-    exact ⟨w, ⟨x, hx, hw⟩, rfl⟩
-  · rintro ⟨w, ⟨x, hx, hw⟩, rfl⟩
-    refine ⟨x, hx, ?_⟩
-    rw [h x hx]
-    simp only [TranscendentalSyntax.Term.rename, Term.mem_vars_subst, Term.vars,
-      List.mem_singleton]
-    exact ⟨w, hw, rfl⟩
-
-/-- Transport keeps the variables of the items. -/
-theorem itemVars_transport (π : Equiv.Perm Pos) (L : PlacedList Symbol Pos) :
-    (L.transport π).itemVars = L.itemVars := by
-  ext y
-  simp only [mem_itemVars, PlacedList.transport, Finset.mem_map_equiv]
-  constructor
-  · rintro ⟨p, hp, hy⟩
-    exact ⟨_, hp, hy⟩
-  · rintro ⟨p, hp, hy⟩
-    refine ⟨π p, ?_, ?_⟩
-    · rw [Equiv.symm_apply_apply]
-      exact hp
-    · rw [Equiv.symm_apply_apply]
-      exact hy
 
 /-! ## `hid(C, N)` on a list, read with a substitution -/
 

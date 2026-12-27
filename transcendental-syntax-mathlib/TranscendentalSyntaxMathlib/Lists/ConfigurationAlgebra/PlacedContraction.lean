@@ -36,8 +36,9 @@ one set to be disjoint: (C1) and (C2) hold for every set of pairs, (C3) for ever
 the positions of the first factor, and (C4) for every two sets of pairs on disjoint positions.
 
 The package declarations used are `pairSupport` and `mem_pairSupport`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the lists on positions
-and their configurations (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the lists on positions,
+their variables (`PlacedList.itemVars` and `PlacedList.mem_itemVars`) and their configurations
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
 `Item.head_subst`, `Item.arg`, `Item.arg_subst`, `Item.vars_eq_arg_vars`, `Item.subst_eq_self` and
 `principal_renameEquations` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`);
 `UsedIn`, `Tidy`, `exists_tidy_principal`, `exists_principal` and `exists_perm_of_principal`
@@ -211,13 +212,12 @@ theorem variant_contractWith {L : PlacedList Symbol Pos} {N : Finset (Sym2 Pos)}
     (hθ' : Principal (L.equations N) θ') :
     Variant (L.contractWith N θ) (L.contractWith N θ') := by
   classical
-  obtain ⟨σ, hσ⟩ := exists_perm_of_principal hθ hθ'
-    (L.positions.biUnion fun p => (L.item p).vars.toFinset)
+  obtain ⟨σ, hσ⟩ := exists_perm_of_principal hθ hθ' L.itemVars
   refine ⟨rfl, σ, fun p hp => ?_⟩
   have hpL : p ∈ L.positions := (Finset.mem_sdiff.1 hp).1
   simp only [contractWith, TranscendentalSyntax.Item.rename, TranscendentalSyntax.Item.subst_comp]
   refine TranscendentalSyntax.Item.subst_congr fun x hx => ?_
-  rw [hσ x (Finset.mem_biUnion.2 ⟨p, hpL, List.mem_toFinset.2 hx⟩)]
+  rw [hσ x (mem_itemVars.2 ⟨p, hpL, hx⟩)]
   rfl
 
 open Classical in

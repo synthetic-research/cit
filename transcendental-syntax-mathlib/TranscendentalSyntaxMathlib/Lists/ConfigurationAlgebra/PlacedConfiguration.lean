@@ -12,6 +12,11 @@ variants fixing positions". Positions are taken in one fixed type `Pos`, as in
 * `PlacedList.Variant`: two lists on positions are *variants fixing positions* when they have the
   same positions and one renaming of the variables takes the item of one to the item of the other
   at every position.
+* `PlacedList.itemVars`: the variables of the items of a list (`mem_itemVars`), the same for
+  lists with the same items (`itemVars_congr`), kept by transport (`itemVars_transport`), and
+  renamed with the substitution (`itemVars_subst_of_rename`, from
+  `Item.mem_vars_subst_of_rename` and `Term.mem_vars_rename`, the variables after a
+  renaming).
 * `PlacedConfiguration`: a *configuration on positions*, a list on positions up to variants fixing
   positions. Its `positions`, and its type at a position (`typ`): the sign and the symbol of the
   literal there (`Item.head`), nothing for a term, and nothing off the positions.
@@ -32,7 +37,8 @@ The package declarations used are `exists_perm_extend`, `swapBlocks`, `swapBlock
 `Item.mem_vars_rename` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Configuration.lean`),
 and `Item.head` and `Item.head_rename`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`). The core declarations
-used are `Item`, `Item.rename`, `Item.vars`, `Term.var` and `Sign`.
+used are `Item`, `Item.mem_vars_subst`, `Item.rename`, `Item.subst`, `Item.term`, `Item.vars`,
+`Term`, `Term.mem_vars_subst`, `Term.rename`, `Term.var`, `Term.vars` and `Sign`.
 -/
 
 namespace Contraction
@@ -70,6 +76,31 @@ theorem exists_perm_glue {V W : Finset ℕ} (σ τ : Equiv.Perm ℕ) (hVW : Disj
     simp [f, hx]
   · rw [hμ y (Finset.mem_union_right _ hy)]
     simp [f, Finset.disjoint_right.1 hVW hy]
+
+/-! ## Variables after a renaming -/
+
+/-- The variables of a renamed term are the images of its variables. The core's
+`TranscendentalSyntax.Term.mem_vars_rename` states the same with `y = f x`, in
+`Staging/Locations.lean`, outside the imports that `Lists/ConfigurationAlgebra` may reach. -/
+theorem Term.mem_vars_rename {f : ℕ → ℕ} {t : Term Symbol} {y : ℕ} :
+    y ∈ (t.rename f).vars ↔ ∃ x ∈ t.vars, f x = y := by
+  simp only [TranscendentalSyntax.Term.rename, Term.mem_vars_subst, Term.vars,
+    List.mem_singleton]
+  exact ⟨fun ⟨x, hx, h⟩ => ⟨x, hx, h.symm⟩, fun ⟨x, hx, h⟩ => ⟨x, hx, h.symm⟩⟩
+
+/-- When `θ'` is `θ` followed by a renaming `σ` on the variables of an expression `e`, the
+variables of `e[θ']` are the images under `σ` of those of `e[θ]`. -/
+theorem Item.mem_vars_subst_of_rename {θ θ' : ℕ → Term Symbol} {σ : ℕ → ℕ} {e : Item Symbol}
+    (h : ∀ x ∈ e.vars, θ' x = (θ x).rename σ) {y : ℕ} :
+    y ∈ (e.subst θ').vars ↔ ∃ z ∈ (e.subst θ).vars, σ z = y := by
+  simp only [Item.mem_vars_subst]
+  constructor
+  · rintro ⟨x, hx, hy⟩
+    rw [h x hx, Term.mem_vars_rename] at hy
+    obtain ⟨z, hz, rfl⟩ := hy
+    exact ⟨z, ⟨x, hx, hz⟩, rfl⟩
+  · rintro ⟨z, ⟨x, hx, hz⟩, rfl⟩
+    exact ⟨x, hx, by rw [h x hx, Term.mem_vars_rename]; exact ⟨z, hz, rfl⟩⟩
 
 /-! ## Lists on positions -/
 
@@ -160,6 +191,69 @@ theorem transport_mul (π π' : Equiv.Perm Pos) (L : PlacedList Symbol Pos) :
     rfl
   · rfl
 
+/-! ### The variables of the items -/
+
+/-- The variables of the items of a list on positions. Read on the list of a configuration `C`
+after a principal unifier `θ` of the equations of `N`, they are `Par(C, N)`
+(`mem_itemVars_subst`, `ConfigurationHiddenParameters.lean`); read on the list of its
+contraction along `N`, `Par_res(C, N)` (Paper II, Section 6.2). The variables of the values of
+a labelled list (`PlacedLabelledList.valueVars`, `Grounding.lean`) and those at the positions
+in a given set (`PlacedList.varsOn`, `CommutativeConfiguration.lean`) are read through it. -/
+def itemVars (L : PlacedList Symbol Pos) : Finset ℕ :=
+  L.positions.biUnion fun p => (L.item p).vars.toFinset
+
+/-- The variables of a list are those of its items. -/
+theorem mem_itemVars {L : PlacedList Symbol Pos} {y : ℕ} :
+    y ∈ L.itemVars ↔ ∃ p ∈ L.positions, y ∈ (L.item p).vars := by
+  simp only [itemVars, Finset.mem_biUnion, List.mem_toFinset]
+
+/-- Two lists with the same positions and the same items there have the same variables. -/
+theorem itemVars_congr {L L' : PlacedList Symbol Pos} (hpos : L.positions = L'.positions)
+    (h : ∀ p ∈ L.positions, L'.item p = L.item p) : L'.itemVars = L.itemVars := by
+  ext y
+  simp only [mem_itemVars, ← hpos]
+  constructor
+  · rintro ⟨p, hp, hy⟩
+    refine ⟨p, hp, ?_⟩
+    rw [← h p hp]
+    exact hy
+  · rintro ⟨p, hp, hy⟩
+    refine ⟨p, hp, ?_⟩
+    rw [h p hp]
+    exact hy
+
+/-- Transport keeps the variables of the items. -/
+theorem itemVars_transport (π : Equiv.Perm Pos) (L : PlacedList Symbol Pos) :
+    (L.transport π).itemVars = L.itemVars := by
+  ext y
+  simp only [mem_itemVars, PlacedList.transport, Finset.mem_map_equiv]
+  constructor
+  · rintro ⟨p, hp, hy⟩
+    exact ⟨_, hp, hy⟩
+  · rintro ⟨p, hp, hy⟩
+    refine ⟨π p, ?_, ?_⟩
+    · rw [Equiv.symm_apply_apply]
+      exact hp
+    · rw [Equiv.symm_apply_apply]
+      exact hy
+
+/-- Two substitutions that agree, up to a renaming `σ`, on the variables of `L` give lists whose
+variables correspond under `σ`: `Item.mem_vars_subst_of_rename` at each position. -/
+theorem itemVars_subst_of_rename {L : PlacedList Symbol Pos} {θ θ' : ℕ → Term Symbol}
+    {σ : Equiv.Perm ℕ} (h : ∀ x ∈ L.itemVars, θ' x = (θ x).rename σ) :
+    (L.subst θ').itemVars = (L.subst θ).itemVars.map σ.toEmbedding := by
+  have key : ∀ p ∈ L.positions, ∀ {y : ℕ}, y ∈ ((L.item p).subst θ').vars ↔
+      ∃ z ∈ ((L.item p).subst θ).vars, σ z = y := fun p hp =>
+    Item.mem_vars_subst_of_rename fun x hx => h x (mem_itemVars.2 ⟨p, hp, hx⟩)
+  ext y
+  simp only [Finset.mem_map, Equiv.coe_toEmbedding, mem_itemVars, PlacedList.subst]
+  constructor
+  · rintro ⟨p, hp, hy⟩
+    obtain ⟨z, hz, rfl⟩ := (key p hp).1 hy
+    exact ⟨z, ⟨p, hp, hz⟩, rfl⟩
+  · rintro ⟨z, ⟨p, hp, hz⟩, rfl⟩
+    exact ⟨p, hp, (key p hp).2 ⟨z, hz, rfl⟩⟩
+
 /-! ### Variables and renaming apart -/
 
 /-- A strict upper bound for the variables of the items at the positions. -/
@@ -232,24 +326,16 @@ theorem Variant.glue {L₁ L₁' L₂ L₂' : PlacedList Symbol Pos} (h₁ : Var
   classical
   obtain ⟨hpos₁, σ, hσ⟩ := h₁
   obtain ⟨hpos₂, τ, hτ⟩ := h₂
-  let V : Finset ℕ := L₁.positions.biUnion fun p => (L₁.item p).vars.toFinset
-  let W : Finset ℕ := L₂.positions.biUnion fun p => (L₂.item p).vars.toFinset
-  have hV : ∀ x ∈ V, ∃ p ∈ L₁.positions, x ∈ (L₁.item p).vars := fun x hx => by
-    obtain ⟨p, hp, hx⟩ := Finset.mem_biUnion.1 hx
-    exact ⟨p, hp, List.mem_toFinset.1 hx⟩
-  have hW : ∀ y ∈ W, ∃ q ∈ L₂.positions, y ∈ (L₂.item q).vars := fun y hy => by
-    obtain ⟨q, hq, hy⟩ := Finset.mem_biUnion.1 hy
-    exact ⟨q, hq, List.mem_toFinset.1 hy⟩
-  have hVW : Disjoint V W := by
+  have hVW : Disjoint L₁.itemVars L₂.itemVars := by
     rw [Finset.disjoint_left]
     intro x hx hx'
-    obtain ⟨p, hp, hxp⟩ := hV x hx
-    obtain ⟨q, hq, hxq⟩ := hW x hx'
+    obtain ⟨p, hp, hxp⟩ := mem_itemVars.1 hx
+    obtain ⟨q, hq, hxq⟩ := mem_itemVars.1 hx'
     exact h p hp q hq x hxp hxq
   obtain ⟨μ, hμσ, hμτ⟩ := exists_perm_glue σ τ hVW (by
     intro x hx y hy hxy
-    obtain ⟨p, hp, hxp⟩ := hV x hx
-    obtain ⟨q, hq, hyq⟩ := hW y hy
+    obtain ⟨p, hp, hxp⟩ := mem_itemVars.1 hx
+    obtain ⟨q, hq, hyq⟩ := mem_itemVars.1 hy
     have hx' : σ x ∈ (L₁'.item p).vars := by
       rw [hσ p hp]
       exact Item.mem_vars_rename.2 ⟨x, hxp, rfl⟩
@@ -265,13 +351,13 @@ theorem Variant.glue {L₁ L₁' L₂ L₂' : PlacedList Symbol Pos} (h₁ : Var
     simp only [hp₁, hp₁', ↓reduceIte]
     rw [hσ p hp₁]
     exact Item.rename_congr fun x hx =>
-      (hμσ x (Finset.mem_biUnion.2 ⟨p, hp₁, List.mem_toFinset.2 hx⟩)).symm
+      (hμσ x (mem_itemVars.2 ⟨p, hp₁, hx⟩)).symm
   · have hp₁' : p ∉ L₁'.positions := hpos₁ ▸ hp₁
     have hp₂ : p ∈ L₂.positions := (Finset.mem_union.1 hp).resolve_left hp₁
     simp only [hp₁, hp₁', ↓reduceIte]
     rw [hτ p hp₂]
     exact Item.rename_congr fun x hx =>
-      (hμτ x (Finset.mem_biUnion.2 ⟨p, hp₂, List.mem_toFinset.2 hx⟩)).symm
+      (hμτ x (mem_itemVars.2 ⟨p, hp₂, hx⟩)).symm
 
 theorem Apart.glue_left {L L' L'' : PlacedList Symbol Pos} (h : Apart L L'') (h' : Apart L' L'') :
     Apart (L.glue L') L'' := by

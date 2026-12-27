@@ -54,14 +54,14 @@ itself, along its pair is `q` times one configuration, with the one hidden param
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `PlacedLabelledConfiguration.hiddenCount`, `hiddenCount_smul`, `hiddenCount_mul`,
 `hiddenCount_empty` and `hiddenCount_union`; `PlacedConfiguration.hiddenCount_mk_of_principal`;
-and `PlacedList.itemVars`, `mem_itemVars` and `hiddenCountWith`
-(`ConfigurationHiddenParameters.lean`); `labelledSystem`,
+and `PlacedList.hiddenCountWith` (`ConfigurationHiddenParameters.lean`); `labelledSystem`,
 `pairSupport_subset_of_labelledSystem_isMatching` and
 `disjoint_pairSupport_of_labelledSystem_isMatching` (`LabelledContractionSystem.lean`);
 `optionSingle`, `optionSingle_none`, `optionSingle_some`, `optionSingle_map`,
 `mem_support_optionSingle` and `contract_pair_isSome` (`ListContractionSystem.lean`); `Item.arg`,
 `Item.arg_subst` and `Item.vars_eq_arg_vars` (`Matching.lean`); `PlacedList` with the constructor
-`mk`, the fields `positions` and `item`, and `subst` (`PlacedConfiguration.lean`);
+`mk`, the fields `positions` and `item`, `subst`, `itemVars` and `mem_itemVars`
+(`PlacedConfiguration.lean`);
 `PlacedList.contractWith`, `equations` and `solves_equations_iff` (`PlacedContraction.lean`); and
 `Label`, `PlacedList.labelSelf`, `PlacedLabelledList.toConfiguration`, and
 `PlacedLabelledConfiguration` with the field `label`, and `contract`, `contract_smul`,

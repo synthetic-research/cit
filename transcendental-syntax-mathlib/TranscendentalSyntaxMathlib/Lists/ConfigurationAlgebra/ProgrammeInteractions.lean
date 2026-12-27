@@ -36,8 +36,9 @@ of their configurations, and `PlacedConfiguration.mk_rename_of_injective`, an in
 the variables keeps the configuration; and `IndexedFamily.instanceCode`, the code of an instance.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
-`PlacedList` with `glue`, `Apart`, `Apart.glue_right`, `transport` and `Variant.of_eqOn`, and
-`PlacedConfiguration` with `mk`, `mk_eq_mk` and `mk_mul_mk_of_apart` (`PlacedConfiguration.lean`);
+`PlacedList` with the fields `positions` and `item`, and `glue`, `Apart`, `Apart.glue_right`,
+`transport`, `Variant.of_eqOn`, `itemVars` and `mem_itemVars`, and `PlacedConfiguration` with
+`mk`, `mk_eq_mk` and `mk_mul_mk_of_apart` (`PlacedConfiguration.lean`);
 `PlacedList.equations`, `solves_equations_iff`, `unifier`, `principal_unifier`, `contractWith`,
 `contractRep_of_principal` and `contractRep_of_not_solvable`, `PlacedConfiguration.contract_mk` and
 `principal_congr_solves` (`PlacedContraction.lean`); `Item.rename_congr` and
@@ -51,8 +52,8 @@ with `toConfiguration`, and `PlacedLabelledConfiguration` with `ext`, `mul_value
 `PlacedLabelledList.label_toConfiguration_of_mem` (`LabelledLists.lean`); and `LabelledProgramme`
 with `toProgramme` (`LabelledProgrammes.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `exists_perm_eqOn` (`ClassAlgebra.lean`);
-`pairSupport` and `mem_pairSupport` (`ContractionSystem.lean`); `edgeSymbol`, `EdgeOn` and
-`selectionOn` (`SelectedContractions.lean`);
+`pairSupport` and `mem_pairSupport` (`ContractionSystem.lean`); `edgeSymbol` and `EdgeOn`
+(`SelectedContractions.lean`); `selectionOn` (`SelectionLaw.lean`);
 `GroupoidOver.isInteraction_selectionOn_iff` (`ContractionCorrespondence.lean`);
 `GroupoidOver.FamPos`, `famTyp`, `positionsFunctor`, `placedPos`, `IsPlacement`, `placedList`,
 `placedConf`, `typ_placedConf`, `placement`, `isPlacement_placement` and `listProd_cons`
@@ -60,8 +61,8 @@ with `toProgramme` (`LabelledProgrammes.lean`). From
 `GroupoidOver.famContract` and `GroupoidOver.famResidual` (`Executions.lean`). From
 `TranscendentalSyntaxMathlib/Algebra/`: `IndexedFamily` (`IndexedFamilies.lean`) and
 `IndexedFamily.FamConnected` (`FamilyComponents.lean`). The core declarations used are `Term`,
-`Item` with `subst`, `rename` and `vars`, and `FiniteUnification.Equation`, `Solves` and
-`Principal`.
+`Term.var`, `Item` with `term`, `subst` and `rename`, and `FiniteUnification.Equation`, `Solves`
+and `Principal`.
 -/
 
 namespace Contraction
@@ -135,11 +136,9 @@ omit [DecidableEq Pos] in
 theorem mk_rename_of_injective (L : PlacedList Symbol Pos) {f : ℕ → ℕ}
     (hf : Function.Injective f) : mk ⟨L.positions, fun p => (L.item p).rename f⟩ = mk L := by
   classical
-  obtain ⟨σ, hσ⟩ := exists_perm_eqOn (L.positions.biUnion fun p => (L.item p).vars.toFinset)
-    (f := f) fun _ _ _ _ h => hf h
+  obtain ⟨σ, hσ⟩ := exists_perm_eqOn L.itemVars (f := f) fun _ _ _ _ h => hf h
   refine Eq.symm (mk_eq_mk.2 ⟨rfl, σ, fun p hp => ?_⟩)
-  exact Item.rename_congr fun x hx =>
-    (hσ x (Finset.mem_biUnion.2 ⟨p, hp, List.mem_toFinset.2 hx⟩)).symm
+  exact Item.rename_congr fun x hx => (hσ x (PlacedList.mem_itemVars.2 ⟨p, hp, hx⟩)).symm
 
 end PlacedConfiguration
 

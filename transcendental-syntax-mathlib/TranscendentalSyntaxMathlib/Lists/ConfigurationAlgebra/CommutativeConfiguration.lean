@@ -45,9 +45,10 @@ the ranked lists. For a binary symbol, `Term.binary f nil t t'` is also the core
 `f(t, t')` (`RankedTerm.encode` in `TranscendentalSyntax/Sources/RankedTerms.lean`), which writes
 constants and unary applications differently.
 
-The package declarations used are `PlacedList`, `PlacedList.transport`,
-`PlacedList.mem_transport_positions`, `PlacedList.transport_one`, `PlacedList.transport_mul` and
-`PlacedList.subst` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
+The package declarations used are `PlacedList` with the constructor `mk`, the fields `positions`
+and `item`, and `transport`, `mem_transport_positions`, `transport_one`, `transport_mul`, `subst`,
+`itemVars`, `mem_itemVars` and `mk.injEq`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
 `Item.rename_id`, `Item.rename_rename`, `Item.rename_perm_symm` and `Item.mem_vars_rename`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Configuration.lean`); and `Item.head`,
 `Item.head_rename`, `Item.arg`, `Item.arg_subst` and `Item.vars_eq_arg_vars`
@@ -345,13 +346,14 @@ theorem Ranked.rest {ar : Symbol → ℕ} {nil : Symbol} {L : PlacedList Symbol 
     (h : L.Ranked ar nil) (p q : Pos) : (L.rest p q).Ranked ar nil :=
   fun r hr => h r (Finset.mem_sdiff.1 hr).1
 
-/-- The variables of the items at the positions of `L` that lie in `Q`. -/
+/-- The variables of the items at the positions of `L` that lie in `Q`: those of the list on
+these positions (`itemVars`). -/
 def varsOn (L : PlacedList Symbol Pos) (Q : Finset Pos) : Finset ℕ :=
-  (Q ∩ L.positions).biUnion fun p => (L.item p).vars.toFinset
+  itemVars ⟨Q ∩ L.positions, L.item⟩
 
 theorem mem_varsOn {L : PlacedList Symbol Pos} {Q : Finset Pos} {y : ℕ} :
     y ∈ L.varsOn Q ↔ ∃ p ∈ Q, p ∈ L.positions ∧ y ∈ (L.item p).vars := by
-  simp [varsOn, Finset.mem_biUnion, Finset.mem_inter, and_assoc]
+  simp [varsOn, mem_itemVars, Finset.mem_inter, and_assoc]
 
 /-- Variants modulo commutativity have as many variables at each set of positions. -/
 theorem CommVariant.card_varsOn {f nil : Symbol} {L L' : PlacedList Symbol Pos}
