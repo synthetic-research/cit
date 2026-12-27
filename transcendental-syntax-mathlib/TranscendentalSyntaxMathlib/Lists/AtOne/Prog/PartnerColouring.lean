@@ -63,15 +63,21 @@ Two points of the plan are proved here.
   colours is injective on accepted coloured interactions (`colour_decolour`). Coloured indices
   that no accepted interaction uses play no part.
 
-Core declarations used: `Programme.union`, `Programme.Avoids`, `Programme.Accepted`,
-`Programme.Complete`, `Programme.literal_labels_of_values`, `Interaction.reindex`,
-`Interaction.admissible_reindex_iff`, `Interaction.solvable_reindex_iff`,
-`Interaction.literal_reindex`, `Interaction.item_eq_bind`, `Interaction.Linked.eq_of_linked`,
-`Interaction.exists_linked_of_mem_endpoints`, `Literal.Complementary`. Package declarations used,
-from `TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols`: `AtOne.Term.mapSymbols`,
-`AtOne.Term.mapSymbols_subst`, `AtOne.Term.mapSymbols_rename`, `AtOne.Term.pull`,
-`AtOne.Term.pull_subst_mapSymbols`, `AtOne.Equation.mapSymbols`, `AtOne.solves_mapSymbols`,
-`AtOne.solves_pull`.
+Core declarations used: `Programme.union`, `Programme.values`, `Programme.labels`,
+`Programme.Avoids`, `Programme.Accepted`, `Programme.Complete`,
+`Programme.literal_labels_of_values`, `LabelledItem.ext`, `LabelledItem.instantiate`,
+`LabelledClause.values`, `LabelledClause.labels`, `Interaction.item`, `Interaction.literal`,
+`Interaction.argument`, `Interaction.equations`, `Interaction.occurrences`, `Interaction.unlinked`,
+`Interaction.endpoints`, `Interaction.Linked`, `Interaction.Admissible`, `Interaction.Solvable`,
+`Interaction.reindex`, `Interaction.reindex_instances`, `Interaction.admissible_reindex_iff`,
+`Interaction.solvable_reindex_iff`, `Interaction.literal_reindex`, `Interaction.item_eq_bind`,
+`Interaction.item_eq_some`, `Interaction.literal_eq_some`, `Interaction.Linked.eq_of_linked`,
+`Interaction.exists_linked_of_mem_endpoints`, `Item.subst`, `Item.rename`, `Item.literal?`,
+`Literal.subst`, `Literal.Complementary`, `Term.subst`, `Term.rename`, `Sign.flip`. Package
+declarations used, from `TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols`:
+`AtOne.Term.mapSymbols`, `AtOne.Term.mapSymbols_subst`, `AtOne.Term.mapSymbols_rename`,
+`AtOne.Term.pull`, `AtOne.Term.pull_subst_mapSymbols`, `AtOne.Equation.mapSymbols`,
+`AtOne.solves_mapSymbols`, `AtOne.solves_pull`.
 -/
 
 namespace Contraction.PartnerColouring
@@ -98,22 +104,26 @@ def mapItem (h : Sign → S → Sign × S') (ψ : S → S') : Item S → Item S'
   | .term t => .term (Term.mapSymbols ψ t)
   | .literal a => .literal (mapLiteral h ψ a)
 
+/-- Mapping a literal commutes with substitution, the substitution mapped along `ψ`. -/
 theorem mapLiteral_subst (h : Sign → S → Sign × S') (ψ : S → S') (ρ : ℕ → Term S)
     (a : Literal S) :
     mapLiteral h ψ (a.subst ρ) = (mapLiteral h ψ a).subst fun y => Term.mapSymbols ψ (ρ y) := by
   simp [mapLiteral, Literal.subst, Term.mapSymbols_subst]
 
+/-- Mapping an item commutes with substitution, the substitution mapped along `ψ`. -/
 theorem mapItem_subst (h : Sign → S → Sign × S') (ψ : S → S') (ρ : ℕ → Term S) (x : Item S) :
     mapItem h ψ (x.subst ρ) = (mapItem h ψ x).subst fun y => Term.mapSymbols ψ (ρ y) := by
   cases x with
   | term t => simp [mapItem, Item.subst, Term.mapSymbols_subst]
   | literal a => simp [mapItem, Item.subst, mapLiteral_subst]
 
+/-- Mapping an item commutes with renaming its variables. -/
 theorem mapItem_rename (h : Sign → S → Sign × S') (ψ : S → S') (g : ℕ → ℕ) (x : Item S) :
     mapItem h ψ (x.rename g) = (mapItem h ψ x).rename g := by
   rw [Item.rename, mapItem_subst, Item.rename]
   rfl
 
+/-- The literal of a mapped item is the mapped literal of the item. -/
 theorem literal?_mapItem (h : Sign → S → Sign × S') (ψ : S → S') (x : Item S) :
     (mapItem h ψ x).literal? = x.literal?.map (mapLiteral h ψ) := by
   cases x <;> rfl
@@ -133,12 +143,15 @@ def mapLabelled (h : Sign → S → Sign × S') (ψ : S → S') (l : LabelledIte
     obtain ⟨σ, hσ⟩ := l.isInstance
     exact ⟨fun y => Term.mapSymbols ψ (σ y), by rw [← mapItem_subst, hσ]⟩
 
+/-- The value of a mapped labelled item is the mapped value. -/
 @[simp] theorem mapLabelled_value (h : Sign → S → Sign × S') (ψ : S → S') (l : LabelledItem S) :
     (mapLabelled h ψ l).value = mapItem h ψ l.value := rfl
 
+/-- The label of a mapped labelled item is the mapped label. -/
 @[simp] theorem mapLabelled_label (h : Sign → S → Sign × S') (ψ : S → S') (l : LabelledItem S) :
     (mapLabelled h ψ l).label = mapItem h ψ l.label := rfl
 
+/-- Mapping a labelled item commutes with instantiation, the substitution mapped along `ψ`. -/
 theorem mapLabelled_instantiate (h : Sign → S → Sign × S') (ψ : S → S') (ρ : ℕ → Term S)
     (l : LabelledItem S) :
     mapLabelled h ψ (l.instantiate ρ) =
@@ -154,10 +167,12 @@ def mapLabelledClause (hd : ℕ → Sign → S → Sign × S') (ψ : S → S') (
     LabelledClause S' :=
   c.mapIdx fun k l => mapLabelled (hd k) ψ l
 
+/-- Position `k` of a mapped list holds the item at `k` mapped with the head map of `k`. -/
 theorem getElem?_mapClause (hd : ℕ → Sign → S → Sign × S') (ψ : S → S') (c : Clause S)
     (k : ℕ) : (mapClause hd ψ c)[k]? = c[k]?.map (mapItem (hd k) ψ) := by
   simp [mapClause]
 
+/-- The values of a mapped labelled list are the mapped values. -/
 theorem values_mapLabelledClause (hd : ℕ → Sign → S → Sign × S') (ψ : S → S')
     (c : LabelledClause S) :
     (mapLabelledClause hd ψ c).values = mapClause hd ψ c.values := by
@@ -165,6 +180,7 @@ theorem values_mapLabelledClause (hd : ℕ → Sign → S → Sign × S') (ψ : 
   intro k
   simp [mapLabelledClause, mapClause, LabelledClause.values, Option.map_map, Function.comp_def]
 
+/-- The labels of a mapped labelled list are the mapped labels. -/
 theorem labels_mapLabelledClause (hd : ℕ → Sign → S → Sign × S') (ψ : S → S')
     (c : LabelledClause S) :
     (mapLabelledClause hd ψ c).labels = mapClause hd ψ c.labels := by
@@ -181,6 +197,7 @@ section Families
 variable {S : Type u} {S' : Type v} {ι : Type w} {P : ι → Clause S} {P' : ι → Clause S'}
   {hd : ι → ℕ → Sign → S → Sign × S'} {ψ : S → S'}
 
+/-- Over the mapped family, the item at an occurrence is its item mapped at its position. -/
 theorem item_mapClause (hP : ∀ i, P' i = mapClause (hd i) ψ (P i)) (δ : Interaction ι)
     (o : Occurrence) :
     δ.item P' o =
@@ -190,6 +207,7 @@ theorem item_mapClause (hP : ∀ i, P' i = mapClause (hd i) ψ (P i)) (δ : Inte
   funext i
   rw [hP, getElem?_mapClause]
 
+/-- An occurrence holds a literal over the mapped family exactly when it does over the family. -/
 theorem literal_isSome_mapClause (hP : ∀ i, P' i = mapClause (hd i) ψ (P i))
     (δ : Interaction ι) (o : Occurrence) :
     (δ.literal P' o).isSome = (δ.literal P o).isSome := by
@@ -202,6 +220,7 @@ theorem literal_isSome_mapClause (hP : ∀ i, P' i = mapClause (hd i) ψ (P i))
     | none => rfl
     | some x => cases x <;> rfl
 
+/-- The argument at an occurrence over the mapped family is its argument mapped along `ψ`. -/
 theorem argument_mapClause (hP : ∀ i, P' i = mapClause (hd i) ψ (P i)) (δ : Interaction ι)
     (o : Occurrence) : δ.argument P' o = (δ.argument P o).map (Term.mapSymbols ψ) := by
   simp only [Interaction.argument, Interaction.literal, item_mapClause hP,
@@ -234,10 +253,12 @@ theorem solvable_mapClause_iff (hP : ∀ i, P' i = mapClause (hd i) ψ (P i))
   simp only [Interaction.Solvable, equations_mapClause hP]
   exact ⟨fun ⟨_, hρ⟩ => ⟨_, solves_pull hψ hρ⟩, fun ⟨_, hρ⟩ => ⟨_, solves_mapSymbols hρ ψ⟩⟩
 
+/-- Over the mapped family an interaction has the same occurrences. -/
 theorem occurrences_mapClause (hP : ∀ i, P' i = mapClause (hd i) ψ (P i))
     (δ : Interaction ι) : δ.occurrences P' = δ.occurrences P := by
   simp only [Interaction.occurrences, hP, mapClause, List.length_mapIdx]
 
+/-- Over the mapped family an interaction has the same unlinked occurrences. -/
 theorem unlinked_mapClause (hP : ∀ i, P' i = mapClause (hd i) ψ (P i)) (δ : Interaction ι) :
     δ.unlinked P' = δ.unlinked P := by
   simp only [Interaction.unlinked, occurrences_mapClause hP]
@@ -268,6 +289,7 @@ def decolour : Colour S → S
   | outer f _ => f
   | orig f => f
 
+/-- `orig` is injective. -/
 theorem orig_injective : Function.Injective (orig : S → Colour S) :=
   fun _ _ h => by cases h; rfl
 
@@ -296,6 +318,7 @@ def contextHead (b : Bool) (s : Sign) (f : S) : Sign × Colour S :=
 def sideHead (left b : Bool) : Sign → S → Sign × Colour S :=
   if left then contextHead b else insideHead b
 
+/-- No head of the context is inner. -/
 theorem not_isInner_contextHead (b : Bool) (s : Sign) (f : S) :
     ¬ (contextHead b s f).2.IsInner := by
   cases b <;> simp [contextHead, Colour.IsInner]
@@ -314,9 +337,11 @@ theorem exists_subst_mapSymbols_iff {S' : Type v} {ψ : S → S'} (hψ : Functio
     refine ⟨fun x => Term.mapSymbols ψ (ρ x), fun x => Term.mapSymbols ψ (τ x), ?_⟩
     rw [← Term.mapSymbols_subst, ← Term.mapSymbols_subst, he]
 
+/-- A sign is the flip of another exactly when the two differ. -/
 private theorem eq_flip_iff_ne {s s' : Sign} : s = s'.flip ↔ s ≠ s' := by
   cases s <;> cases s' <;> decide
 
+/-- The flip of a sign is another sign exactly when the two differ. -/
 private theorem flip_eq_iff_ne {s s' : Sign} : s.flip = s' ↔ s ≠ s' := by
   cases s <;> cases s' <;> decide
 
@@ -410,16 +435,19 @@ def headAt {X : Programme ι S} {W : Programme κ S} :
 
 variable {X : Programme ι S} {W : Programme κ S}
 
+/-- The labelled list of `W# + X#` at a coloured index: that of its index, coloured. -/
 theorem clauses_union (y : ContextIndex W ⊕ InsideIndex X) :
     ((context W).union (inside X)).clauses y =
       mapLabelledClause (headAt y) Colour.orig ((W.union X).clauses (decolourIndex y)) := by
   cases y <;> rfl
 
+/-- The values of `W# + X#` at a coloured index: those of its index, coloured. -/
 theorem values_union (y : ContextIndex W ⊕ InsideIndex X) :
     ((context W).union (inside X)).values y =
       mapClause (headAt y) Colour.orig ((W.union X).values (decolourIndex y)) :=
   by simp only [Programme.values, clauses_union, values_mapLabelledClause]
 
+/-- The labels of `W# + X#` at a coloured index: those of its index, coloured. -/
 theorem labels_union (y : ContextIndex W ⊕ InsideIndex X) :
     ((context W).union (inside X)).labels y =
       mapClause (headAt y) Colour.orig ((W.union X).labels (decolourIndex y)) :=
@@ -430,6 +458,7 @@ def outerOf : ContextIndex W ⊕ InsideIndex X → ℕ → Bool
   | .inl y => y.2.1
   | .inr y => y.2.1
 
+/-- An outer position of a coloured index holds a literal of the list of its index. -/
 theorem isLiteralAt_of_outerOf {y : ContextIndex W ⊕ InsideIndex X} {k : ℕ}
     (h : outerOf y k = true) : IsLiteralAt ((W.union X).values (decolourIndex y)) k := by
   cases y with
@@ -463,6 +492,7 @@ def leftAt {α β : Type v} (δ : Interaction (α ⊕ β)) (n : ℕ) : Bool :=
   | some (.inl _) => true
   | _ => false
 
+/-- Reindexing along a map of each side keeps the side of each instance. -/
 theorem leftAt_reindex {α β α' β' : Type v} (f : α → α') (g : β → β') (δ : Interaction (α ⊕ β))
     (n : ℕ) : leftAt (δ.reindex (Sum.map f g)) n = leftAt δ n := by
   simp only [leftAt, Interaction.reindex_instances, List.getElem?_map]
@@ -476,6 +506,7 @@ variable {S : Type u} {ι κ : Type v} {X : Programme ι S} {W : Programme κ S}
 def outerAt (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) (o : Occurrence) : Bool :=
   (δ.instances[o.inst]?.map fun y => outerOf y o.pos).getD false
 
+/-- The bit of an occurrence is the bit of its instance's index at its position. -/
 theorem outerAt_eq {δ : Interaction (ContextIndex W ⊕ InsideIndex X)} {o : Occurrence}
     {y : ContextIndex W ⊕ InsideIndex X} (hy : δ.instances[o.inst]? = some y) :
     outerAt δ o = outerOf y o.pos := by
@@ -487,9 +518,11 @@ kept. -/
 def decolour (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) : Interaction (κ ⊕ ι) :=
   δ.reindex decolourIndex
 
+/-- Decolouring keeps the links. -/
 @[simp] theorem decolour_links (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) :
     (decolour δ).links = δ.links := rfl
 
+/-- Decolouring keeps the side of each instance. -/
 theorem leftAt_decolour (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) (n : ℕ) :
     leftAt (decolour δ) n = leftAt δ n :=
   leftAt_reindex _ _ δ n
@@ -561,6 +594,7 @@ theorem solvable_union_iff {δ : Interaction (ContextIndex W ⊕ InsideIndex X)}
     (P := fun y => (W.union X).values (decolourIndex y)) (fun _ => rfl)]
   exact solvable_mapClause_iff values_union Colour.orig_injective δ
 
+/-- An occurrence has a literal label exactly when it has one in the decolouring. -/
 theorem literal_labels_isSome (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) (o : Occurrence) :
     (δ.literal ((context W).union (inside X)).labels o).isSome =
       ((decolour δ).literal (W.union X).labels o).isSome := by
@@ -616,6 +650,7 @@ on the other side. -/
 noncomputable def outerBit (ε : Interaction (κ ⊕ ι)) (c : Clause S) (n k : ℕ) : Bool :=
   decide (IsLiteralAt c k ∧ ∃ o, ε.Linked ⟨n, k⟩ o ∧ leftAt ε o.inst ≠ leftAt ε n)
 
+/-- A position whose bit is outer holds a literal. -/
 theorem isLiteralAt_of_outerBit {ε : Interaction (κ ⊕ ι)} {c : Clause S} {n k : ℕ}
     (h : outerBit ε c n k = true) : IsLiteralAt c k :=
   (of_decide_eq_true h).1
@@ -642,10 +677,12 @@ noncomputable def colour (ε : Interaction (κ ⊕ ι)) :
 
 variable {W X}
 
+/-- The coloured index of an instance decolours to its index. -/
 theorem decolourIndex_colourIndex (ε : Interaction (κ ⊕ ι)) (n : ℕ) (x : κ ⊕ ι) :
     decolourIndex (colourIndex W X ε n x) = x := by
   cases x <;> rfl
 
+/-- The bits of the coloured index of an instance are those read off the links. -/
 theorem outerOf_colourIndex (ε : Interaction (κ ⊕ ι)) (n : ℕ) (x : κ ⊕ ι) (k : ℕ) :
     outerOf (colourIndex W X ε n x) k = outerBit ε ((W.union X).values x) n k := by
   cases x <;> rfl
@@ -662,10 +699,12 @@ theorem decolour_colour (ε : Interaction (κ ⊕ ι)) : decolour (colour W X ε
   show Interaction.mk ((ε.instances.mapIdx (colourIndex W X ε)).map decolourIndex) ε.links = ε
   rw [h]
 
+/-- Colouring keeps the side of each instance. -/
 theorem leftAt_colour (ε : Interaction (κ ⊕ ι)) (n : ℕ) :
     leftAt (colour W X ε) n = leftAt ε n := by
   rw [← leftAt_decolour, decolour_colour]
 
+/-- In the colouring, the bit of an occurrence is the one read off the links. -/
 theorem outerAt_colour {ε : Interaction (κ ⊕ ι)} {o : Occurrence} {x : κ ⊕ ι}
     (hx : ε.instances[o.inst]? = some x) :
     outerAt (colour W X ε) o = outerBit ε ((W.union X).values x) o.inst o.pos := by
@@ -688,6 +727,7 @@ theorem outerBit_of_linked {ε : Interaction (κ ⊕ ι)} (hnd : ε.endpoints.No
   · intro hne
     exact ⟨hc, o', hl, Ne.symm hne⟩
 
+/-- An occurrence that holds a literal lies at an instance with a literal at its position. -/
 theorem exists_isLiteralAt {P : κ ⊕ ι → Clause S} {ε : Interaction (κ ⊕ ι)} {o : Occurrence}
     {a : Literal S} (h : ε.literal P o = some a) :
     ∃ x, ε.instances[o.inst]? = some x ∧ IsLiteralAt (P x) o.pos := by
