@@ -1889,22 +1889,22 @@
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection_add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 150
+     "line": 151
     },
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 194
+     "line": 195
     },
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 209
+     "line": 210
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection_mul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 229
+     "line": 230
     }
    ],
    "proofs": [
@@ -2735,47 +2735,47 @@
     {
      "name": "Contraction.ContractionSystem.lone",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 455
+     "line": 456
     },
     {
      "name": "Contraction.ContractionSystem.Inert",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 385
+     "line": 386
     },
     {
      "name": "Contraction.ContractionSystem.loneExecution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 411
+     "line": 412
     },
     {
      "name": "Contraction.ContractionSystem.loneHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 427
+     "line": 428
     },
     {
      "name": "Contraction.ContractionSystem.lone_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 532
+     "line": 533
     },
     {
      "name": "Contraction.ContractionSystem.lone_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 461
+     "line": 462
     },
     {
      "name": "Contraction.ContractionSystem.lone_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 544
+     "line": 545
     },
     {
      "name": "Contraction.ContractionSystem.lone_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 466
+     "line": 467
     },
     {
      "name": "Contraction.ContractionSystem.inert_one",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 392
+     "line": 393
     }
    ],
    "proofs": [
@@ -3148,102 +3148,187 @@
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: the two composites, Contraction.ContractionSystem.expandAssocLeft and Contraction.ContractionSystem.expandAssocRight, are isomorphic over R_k by the renaming, Contraction.ContractionSystem.expandAssocIso, with Contraction.ContractionSystem.expandAssocIso_renames, Contraction.ContractionSystem.expandAssoc_isoOverBy, Contraction.ContractionSystem.expandAssocLeft_pos and Contraction.ContractionSystem.expandAssocRight_pos; the composites of the units, Contraction.ContractionSystem.expandUnitLeft and Contraction.ContractionSystem.expandUnitRight, are isomorphic over R_k to the identity by the renamings, Contraction.ContractionSystem.expandUnitLeftIso and Contraction.ContractionSystem.expandUnitRightIso, with Contraction.ContractionSystem.expandUnitLeftIso_renames, Contraction.ContractionSystem.expandUnitRightIso_renames, Contraction.ContractionSystem.expandUnitLeft_isoOverBy, Contraction.ContractionSystem.expandUnitRight_isoOverBy, Contraction.ContractionSystem.expandUnitLeft_pos and Contraction.ContractionSystem.expandUnitRight_pos; the three together, Contraction.ContractionSystem.expand_coherence, at main 9da3e6ba; by hand: that the executions form a pseudo-action, whose coherence conditions are that any two composites of these isomorphisms between the same two functors, for four stages or with the units, are equal, and the statement for programmes, proof in the paper. There the second composite is read into Int_{(σ_1 σ_2) σ_3}(X), and the unit composites into Int_σ(X), through the equations of Lemma lem:selection-monoid(1) by the identity on families, matchings, marks, residuals and morphisms, Contraction.ContractionSystem.intRelabel; ι is that of Lemma staging:lem:lone for (0, ∅); and the readings of Theorem thm:marked-stage and Lemma staging:lem:lone hold",
+   "status": "partly Lean: the two composites, Contraction.ContractionSystem.expandAssocLeft and Contraction.ContractionSystem.expandAssocRight, are isomorphic over R_k by the renaming, Contraction.ContractionSystem.expandAssocIso, with Contraction.ContractionSystem.expandAssocIso_renames, Contraction.ContractionSystem.expandAssoc_isoOverBy, Contraction.ContractionSystem.expandAssocLeft_pos and Contraction.ContractionSystem.expandAssocRight_pos; the composites of the units, Contraction.ContractionSystem.expandUnitLeft and Contraction.ContractionSystem.expandUnitRight, are isomorphic over R_k to the identity by the renamings, Contraction.ContractionSystem.expandUnitLeftIso and Contraction.ContractionSystem.expandUnitRightIso, with Contraction.ContractionSystem.expandUnitLeftIso_renames, Contraction.ContractionSystem.expandUnitRightIso_renames, Contraction.ContractionSystem.expandUnitLeft_isoOverBy, Contraction.ContractionSystem.expandUnitRight_isoOverBy, Contraction.ContractionSystem.expandUnitLeft_pos and Contraction.ContractionSystem.expandUnitRight_pos; the three together, Contraction.ContractionSystem.expand_coherence, at main 9da3e6ba; the coherence conditions of the pseudo-action, that the two ways of re-bracketing four stages by α agree, (P), and the same for three stages with the unit in the middle, first or last, with λ and ρ, (T1)-(T3), for α, λ and ρ through equations of selections, Contraction.ContractionSystem.expandToAssocIso, Contraction.ContractionSystem.expandToUnitLeftIso and Contraction.ContractionSystem.expandToUnitRightIso, with Contraction.ContractionSystem.expandToAssocIso_renames, Contraction.ContractionSystem.expandToUnitLeftIso_renames, Contraction.ContractionSystem.expandToUnitRightIso_renames, Contraction.ContractionSystem.expandToAssocIso_isoOverBy, Contraction.ContractionSystem.expandToUnitLeftIso_isoOverBy and Contraction.ContractionSystem.expandToUnitRightIso_isoOverBy, Contraction.ContractionSystem.pentagonLaw, Contraction.ContractionSystem.middleUnitLaw, Contraction.ContractionSystem.leftUnitLaw and Contraction.ContractionSystem.rightUnitLaw, at main f80273e1, and for the monoid's own products of selections, bracketed to the left, Contraction.ContractionSystem.pentagonLaw_mul, Contraction.ContractionSystem.middleUnitLaw_mul, Contraction.ContractionSystem.leftUnitLaw_mul and Contraction.ContractionSystem.rightUnitLaw_mul, at main ec3dfe3f; by hand: the rest of the pseudo-action, that Int_σ keeps the identities and composites of isomorphisms of maps, that the expansions and ι are natural in isomorphisms of maps and that α, λ and ρ are natural in maps, and the statement for programmes, proof in the paper. There α, λ and ρ are the isomorphisms of the proposition; the second composite is read into Int_{(σ_1 σ_2) σ_3}(X), and the unit composites into Int_σ(X), through the equations of Lemma lem:selection-monoid(1) by the identity on families, matchings, marks, residuals and morphisms, Contraction.ContractionSystem.intRelabel; ι is that of Lemma staging:lem:lone for (0, ∅); the coherence conditions, that any two composites of these isomorphisms between the same two functors, for four stages or with the units, are equal, are read as the laws (P) and (T1)-(T3): four stages, and three stages one of which is the unit, at every object, with the products of the selections given by equations, and the equations of Int_σ on composites and identities of maps and those of the naturality of Expand and ι in maps read as identities, eqToHom; the equality of the other composites, with more stages or more units, stays by hand, as proved in the paper; and the readings of Theorem thm:marked-stage and Lemma staging:lem:lone hold",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.expandAssocLeft",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 193
+     "line": 192
     },
     {
      "name": "Contraction.ContractionSystem.expandAssocRight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 199
+     "line": 198
     },
     {
      "name": "Contraction.ContractionSystem.expandAssocIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 384
+     "line": 383
     },
     {
      "name": "Contraction.ContractionSystem.expandAssocIso_renames",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 393
+     "line": 392
     },
     {
      "name": "Contraction.ContractionSystem.expandAssoc_isoOverBy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 402
+     "line": 401
     },
     {
      "name": "Contraction.ContractionSystem.expandAssocLeft_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 205
+     "line": 204
     },
     {
      "name": "Contraction.ContractionSystem.expandAssocRight_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 212
+     "line": 211
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitLeft",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 423
+     "line": 422
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitRight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 427
+     "line": 426
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitLeftIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 613
+     "line": 612
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitRightIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 625
+     "line": 624
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitLeftIso_renames",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 635
+     "line": 634
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitRightIso_renames",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 642
+     "line": 641
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitLeft_isoOverBy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 648
+     "line": 647
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitRight_isoOverBy",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 654
+     "line": 653
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitLeft_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 431
+     "line": 430
     },
     {
      "name": "Contraction.ContractionSystem.expandUnitRight_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 436
+     "line": 435
     },
     {
      "name": "Contraction.ContractionSystem.expand_coherence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 686
+     "line": 685
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToAssocIso",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 142
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToUnitLeftIso",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 215
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToUnitRightIso",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 226
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToAssocIso_renames",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 152
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToUnitLeftIso_renames",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 236
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToUnitRightIso_renames",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 244
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToAssocIso_isoOverBy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 161
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToUnitLeftIso_isoOverBy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 251
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToUnitRightIso_isoOverBy",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 258
+    },
+    {
+     "name": "Contraction.ContractionSystem.pentagonLaw",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 434
+    },
+    {
+     "name": "Contraction.ContractionSystem.middleUnitLaw",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 453
+    },
+    {
+     "name": "Contraction.ContractionSystem.leftUnitLaw",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 464
+    },
+    {
+     "name": "Contraction.ContractionSystem.rightUnitLaw",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 476
+    },
+    {
+     "name": "Contraction.ContractionSystem.pentagonLaw_mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 487
+    },
+    {
+     "name": "Contraction.ContractionSystem.middleUnitLaw_mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 498
+    },
+    {
+     "name": "Contraction.ContractionSystem.leftUnitLaw_mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 505
+    },
+    {
+     "name": "Contraction.ContractionSystem.rightUnitLaw_mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 512
     },
     {
      "name": "Contraction.ContractionSystem.intRelabel",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 267
+     "line": 268
     }
    ],
    "proofs": [
@@ -3277,8 +3362,8 @@
    "title": "One execution, with the groups of its classes",
    "label": "cor:one-execution",
    "file": "sections/s4-staging.tex",
-   "line": 1731,
-   "end_line": 1749,
+   "line": 1762,
+   "end_line": 1780,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -3318,8 +3403,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1761,
-     "end_line": 1781
+     "line": 1792,
+     "end_line": 1812
     }
    ],
    "cites": [
@@ -3340,8 +3425,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s4-staging.tex",
-   "line": 1790,
-   "end_line": 1834,
+   "line": 1821,
+   "end_line": 1865,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -3370,8 +3455,8 @@
    "title": "Staging on sets",
    "label": "cor:sets",
    "file": "sections/s4-staging.tex",
-   "line": 1912,
-   "end_line": 1927,
+   "line": 1943,
+   "end_line": 1958,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -3416,8 +3501,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 1939,
-     "end_line": 1948
+     "line": 1970,
+     "end_line": 1979
     }
    ],
    "cites": [
@@ -3440,8 +3525,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s4-staging.tex",
-   "line": 1958,
-   "end_line": 1975,
+   "line": 1989,
+   "end_line": 2006,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "none",
@@ -3464,8 +3549,8 @@
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/s4-staging.tex",
-   "line": 1985,
-   "end_line": 1993,
+   "line": 2016,
+   "end_line": 2024,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "by hand",
@@ -3504,8 +3589,8 @@
    "title": "The algebra of execution",
    "label": "thm:algebra",
    "file": "sections/s4-staging.tex",
-   "line": 2030,
-   "end_line": 2054,
+   "line": 2061,
+   "end_line": 2085,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
    "status_class": "partly Lean",
@@ -3565,8 +3650,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2069,
-     "end_line": 2097
+     "line": 2100,
+     "end_line": 2128
     }
    ],
    "cites": [
@@ -3597,134 +3682,184 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s4-staging.tex",
-   "line": 2133,
-   "end_line": 2166,
+   "line": 2164,
+   "end_line": 2197,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1) Contraction.ContractionSystem.expandMult, with Contraction.ContractionSystem.expandMult_obj and Contraction.ContractionSystem.expandMult_c_map_val_of_isFree; Contraction.ContractionSystem.expandMult_isEquivalence, Contraction.ContractionSystem.expandMult_keeps, Contraction.ContractionSystem.expandMult_naturality, Contraction.ContractionSystem.collapseMult, Contraction.ContractionSystem.collapseMult_comp_expandMult and Contraction.ContractionSystem.expandMult_comp_collapseMult; (2) Contraction.ContractionSystem.loneMult, with Contraction.ContractionSystem.loneMult_isEquivalence, Contraction.ContractionSystem.loneMult_naturality and Contraction.ContractionSystem.loneMult_keeps; (4) Contraction.ContractionSystem.symbolSelection_int_comm, Contraction.ContractionSystem.intIter_symbolSelection and Contraction.ContractionSystem.symbolSelection_no_execution; and R_k over itself, Contraction.ContractionSystem.configurationsOver, at main 0cf01c7e; (3), that the composites of the equivalences of (1) and (2) are isomorphic over R_k, Contraction.ContractionSystem.expandMult_assoc, Contraction.ContractionSystem.expandMult_unitLeft and Contraction.ContractionSystem.expandMult_unitRight, the three together Contraction.ContractionSystem.expandMult_coherence, at main 9da3e6ba; by hand: in (3), that these isomorphisms are the renamings of instances of Proposition prop:coherence and that m ↦ Int_{(m, R)} is a pseudo-action, and the stellar form, proof in the paper. There (m, R) and (A, R) give no marks to the pairs of types that are not complementary; Expand and Collapse are those of Theorem thm:marked-stage for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for (0, ∅), read through the equations of Lemma lem:selection-monoid(3) by the identity on families, matchings, marks, residuals and morphisms, Contraction.ContractionSystem.intRelabel, so Expand has the objects and morphisms of the expansion of Definition def:expand; in (3) the composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X) through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the same way; ≃ in (4) is an equivalence over R_k that keeps weights and degrees, each from a two-stage execution to Int_{(1_A + 1_B, R)}(X); n executions on A, for n ≥ 1, are Int_{(A, R)} applied n times, Contraction.ContractionSystem.intIter; and the readings of Theorem thm:marked-stage, Lemma staging:lem:lone and Proposition prop:coherence hold",
+   "status": "partly Lean: (1) Contraction.ContractionSystem.expandMult, with Contraction.ContractionSystem.expandMult_obj and Contraction.ContractionSystem.expandMult_c_map_val_of_isFree; Contraction.ContractionSystem.expandMult_isEquivalence, Contraction.ContractionSystem.expandMult_keeps, Contraction.ContractionSystem.expandMult_naturality, Contraction.ContractionSystem.collapseMult, Contraction.ContractionSystem.collapseMult_comp_expandMult and Contraction.ContractionSystem.expandMult_comp_collapseMult; (2) Contraction.ContractionSystem.loneMult, with Contraction.ContractionSystem.loneMult_isEquivalence, Contraction.ContractionSystem.loneMult_naturality and Contraction.ContractionSystem.loneMult_keeps; (4) Contraction.ContractionSystem.symbolSelection_int_comm, Contraction.ContractionSystem.intIter_symbolSelection and Contraction.ContractionSystem.symbolSelection_no_execution; and R_k over itself, Contraction.ContractionSystem.configurationsOver, at main 0cf01c7e; (3), that the composites of the equivalences of (1) and (2) are isomorphic over R_k, Contraction.ContractionSystem.expandMult_assoc, Contraction.ContractionSystem.expandMult_unitLeft and Contraction.ContractionSystem.expandMult_unitRight, the three together Contraction.ContractionSystem.expandMult_coherence, at main 9da3e6ba; in (3), the coherence conditions of the pseudo-action, the laws (P) and (T1)-(T3) read as for Proposition prop:coherence, for the renamings of instances of that proposition, Contraction.ContractionSystem.expandMult_pentagonLaw, Contraction.ContractionSystem.expandMult_middleUnitLaw, Contraction.ContractionSystem.expandMult_leftUnitLaw and Contraction.ContractionSystem.expandMult_rightUnitLaw, with Contraction.ContractionSystem.expandToAssocIso_renames, Contraction.ContractionSystem.expandToUnitLeftIso_renames, Contraction.ContractionSystem.expandToUnitRightIso_renames, Contraction.ContractionSystem.expandTo_multiplicitySelection_add and Contraction.ContractionSystem.loneTo_multiplicitySelection_zero, at main f80273e1; by hand: in (3), the rest of the pseudo-action m ↦ Int_{(m, R)}, as in Proposition prop:coherence, and the stellar form, proof in the paper. There (m, R) and (A, R) give no marks to the pairs of types that are not complementary; Expand and Collapse are those of Theorem thm:marked-stage for (m, R) and (m', R), and ι_X is that of Lemma staging:lem:lone for (0, ∅), read through the equations of Lemma lem:selection-monoid(3) by the identity on families, matchings, marks, residuals and morphisms, Contraction.ContractionSystem.intRelabel, so Expand has the objects and morphisms of the expansion of Definition def:expand; in (3) the composites are read into Int_{((m + m') + m'', R)}(X) and Int_{(m, R)}(X) through m + (m' + m'') = (m + m') + m'', 0 + m = m and m + 0 = m in the same way, and in the laws of (3) the sums of multiplicities are bracketed to the left, through the equations of addition, Contraction.ContractionSystem.multiplicitySelection_mul_eq, with Expand and ι those of (1) and (2); ≃ in (4) is an equivalence over R_k that keeps weights and degrees, each from a two-stage execution to Int_{(1_A + 1_B, R)}(X); n executions on A, for n ≥ 1, are Int_{(A, R)} applied n times, Contraction.ContractionSystem.intIter; and the readings of Theorem thm:marked-stage, Lemma staging:lem:lone and Proposition prop:coherence hold",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.expandMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 584
+     "line": 585
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_obj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 598
+     "line": 599
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_c_map_val_of_isFree",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 635
+     "line": 636
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 605
+     "line": 606
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 610
+     "line": 611
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 627
+     "line": 628
     },
     {
      "name": "Contraction.ContractionSystem.collapseMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 591
+     "line": 592
     },
     {
      "name": "Contraction.ContractionSystem.collapseMult_comp_expandMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 614
+     "line": 615
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_comp_collapseMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 620
+     "line": 621
     },
     {
      "name": "Contraction.ContractionSystem.loneMult",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 651
+     "line": 652
     },
     {
      "name": "Contraction.ContractionSystem.loneMult_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 655
+     "line": 656
     },
     {
      "name": "Contraction.ContractionSystem.loneMult_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 666
+     "line": 667
     },
     {
      "name": "Contraction.ContractionSystem.loneMult_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 661
+     "line": 662
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection_int_comm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 677
+     "line": 678
     },
     {
      "name": "Contraction.ContractionSystem.intIter_symbolSelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 699
+     "line": 700
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection_no_execution",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 724
+     "line": 725
     },
     {
      "name": "Contraction.ContractionSystem.configurationsOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 562
+     "line": 563
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_assoc",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 742
+     "line": 741
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_unitLeft",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 754
+     "line": 753
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_unitRight",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 765
+     "line": 764
     },
     {
      "name": "Contraction.ContractionSystem.expandMult_coherence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Coherence.lean",
-     "line": 775
+     "line": 774
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandMult_pentagonLaw",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 544
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandMult_middleUnitLaw",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 558
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandMult_leftUnitLaw",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 566
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandMult_rightUnitLaw",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 574
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToAssocIso_renames",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 152
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToUnitLeftIso_renames",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 236
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandToUnitRightIso_renames",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 244
+    },
+    {
+     "name": "Contraction.ContractionSystem.expandTo_multiplicitySelection_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 531
+    },
+    {
+     "name": "Contraction.ContractionSystem.loneTo_multiplicitySelection_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 537
     },
     {
      "name": "Contraction.ContractionSystem.intRelabel",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 267
+     "line": 268
+    },
+    {
+     "name": "Contraction.ContractionSystem.multiplicitySelection_mul_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/CoherenceLaws.lean",
+     "line": 526
     },
     {
      "name": "Contraction.ContractionSystem.intIter",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
-     "line": 691
+     "line": 692
     }
    ],
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2209,
-     "end_line": 2220
+     "line": 2255,
+     "end_line": 2266
     }
    ],
    "cites": [
@@ -3757,8 +3892,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/s4-staging.tex",
-   "line": 2235,
-   "end_line": 2260,
+   "line": 2281,
+   "end_line": 2306,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3767,8 +3902,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2263,
-     "end_line": 2275
+     "line": 2309,
+     "end_line": 2321
     }
    ],
    "cites": [
@@ -3800,8 +3935,8 @@
    "title": "Counting stages",
    "label": "cor:counting-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2293,
-   "end_line": 2321,
+   "line": 2339,
+   "end_line": 2367,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3837,8 +3972,8 @@
    "title": "Two stages",
    "label": "cor:two-stages",
    "file": "sections/s4-staging.tex",
-   "line": 2334,
-   "end_line": 2353,
+   "line": 2380,
+   "end_line": 2399,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3847,8 +3982,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2356,
-     "end_line": 2364
+     "line": 2402,
+     "end_line": 2410
     }
    ],
    "cites": [
@@ -3872,8 +4007,8 @@
    "title": "Exactness",
    "label": "thm:exactness",
    "file": "sections/s4-staging.tex",
-   "line": 2370,
-   "end_line": 2384,
+   "line": 2416,
+   "end_line": 2430,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3882,8 +4017,8 @@
    "proofs": [
     {
      "file": "sections/s4-staging.tex",
-     "line": 2387,
-     "end_line": 2396
+     "line": 2433,
+     "end_line": 2442
     }
    ],
    "cites": [
@@ -3909,8 +4044,8 @@
    "title": "Unique factorisation",
    "label": "cor:factorisation",
    "file": "sections/s4-staging.tex",
-   "line": 2409,
-   "end_line": 2432,
+   "line": 2455,
+   "end_line": 2478,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3944,8 +4079,8 @@
    "title": "Idempotence",
    "label": "thm:idempotence",
    "file": "sections/s4-staging.tex",
-   "line": 2455,
-   "end_line": 2487,
+   "line": 2501,
+   "end_line": 2533,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "by hand",
@@ -3981,8 +4116,8 @@
    "title": "Where multiplicities matter",
    "label": "rem:multiplicity-scope",
    "file": "sections/s4-staging.tex",
-   "line": 2511,
-   "end_line": 2549,
+   "line": 2557,
+   "end_line": 2595,
    "section": "4.5",
    "section_title": "Multiplicities",
    "status_class": "none",
@@ -4015,8 +4150,8 @@
    "title": "Each property is needed",
    "label": "prop:staging-witnesses",
    "file": "sections/s4-staging.tex",
-   "line": 2627,
-   "end_line": 2728,
+   "line": 2673,
+   "end_line": 2774,
    "section": "4.6",
    "section_title": "What staging uses",
    "status_class": "by hand",

@@ -42,11 +42,10 @@ multiplicities: that the composites of the equivalences of (1) and (2) are isomo
 Lean reads the text as for Theorems 4.18 and 4.34. The index set `{1}` of a lone instance is
 `PUnit`. The products of selections are associative and unital up to equality, not
 definitionally, so the second composite and the units are read through those equations by
-`intRelabel`, the identity on families, matchings, marks, residuals and morphisms. By hand are
-the rest of the proposition: that the executions form a pseudo-action, whose coherence
-conditions say that any two composites of these isomorphisms between the same two maps, for four
-stages or with the units, are equal, and the form for programmes, through the maps of
-Theorem 4.24; and in Theorem 4.34(3) the renamings and the pseudo-action.
+`intRelabel`, the identity on families, matchings, marks, residuals and morphisms. The coherence
+conditions of the pseudo-action, the laws (P) and (T1)-(T3), are in `CoherenceLaws.lean`, with
+the renamings of Theorem 4.34(3); the rest of the pseudo-action, in the proposition and in
+Theorem 4.34(3), is by hand, as is the form for programmes, through the maps of Theorem 4.24.
 -/
 
 open CategoryTheory
