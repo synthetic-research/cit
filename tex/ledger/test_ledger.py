@@ -173,11 +173,13 @@ A lemma of the second package.
 
 # the section of a claim in prose is the last heading before it in document order,
 # also when the heading is in the file that inputs the claim's file, or in a file
-# input above the claim, and when the main file has a heading after its inputs
+# input above the claim, and when the main file has a heading after its inputs;
+# a claim at the very top of a file has the section of the heading above its input
 MAIN_R = r"""\documentclass{article}
 \newtheorem{theorem}{Theorem}[section]
 \begin{document}
 \section{Body}
+\input{top}
 \input{body}
 
 After the input, a claim in the main file.
@@ -189,6 +191,7 @@ After the input, a claim in the main file.
 A claim in the appendix of the main file.
 % status: by hand, proof in the paper
 
+\input{atop}
 \input{app}
 \end{document}
 """
@@ -196,6 +199,14 @@ A claim in the appendix of the main file.
 BODY_R = r"""\subsection{Part}
 
 A claim in a file of the body.
+% status: by hand, proof in the paper
+"""
+
+TOP_R = r"""A claim at the very top of a file of the body.
+% status: by hand, proof in the paper
+"""
+
+ATOP_R = r"""A claim at the very top of a file of the appendix.
 % status: by hand, proof in the paper
 """
 
@@ -375,15 +386,17 @@ def main():
 
             # the section of a claim in prose follows document order
             write('tex/r/main.tex', MAIN_R)
+            write('tex/r/top.tex', TOP_R)
             write('tex/r/body.tex', BODY_R)
+            write('tex/r/atop.tex', ATOP_R)
             write('tex/r/app.tex', APP_R)
             write('tex/r/ledger/keys.toml', 'prefix = "R"\n')
             code, out = run('build', 'tex/r')
             expect(code == 0, f'build with claims in prose in input files fails: {out}')
             data = json.load(open('tex/r/ledger/results.json', encoding='utf-8'))
             expect(sorted((c['file'], c['section']) for c in data['claims_in_prose']) ==
-                   [('app.tex', 'B'), ('body.tex', '1.1'), ('main.tex', '1.1'),
-                    ('main.tex', 'A')],
+                   [('app.tex', 'B'), ('atop.tex', 'A'), ('body.tex', '1.1'),
+                    ('main.tex', '1.1'), ('main.tex', 'A'), ('top.tex', '1')],
                    f'sections of claims in prose: {data["claims_in_prose"]}')
 
             # a result without a status comment fails
