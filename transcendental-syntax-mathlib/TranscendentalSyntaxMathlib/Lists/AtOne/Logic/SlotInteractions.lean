@@ -74,16 +74,16 @@ Core declarations used: `Interaction.ofRoles`, `Interaction.roleOcc`,
 `SlotHypotheses.u_clause_ne_zero`, `SlotHypotheses.mem_leafSet_clause`,
 `SlotHypotheses.matches_of_isSlotData`, `SlotHypotheses.groupoidWeight_eq`, `SlotData`,
 `SlotData.weight`, `tsum_slotData_weight`, `one_le_tsum_slotWeight_countPoint` (from `Slots`);
-`leafSet_eq_of_mem`, `Slot.block_eq` (from `PartWeights`); `countAt`, `countAt_pos_of_getElem?`,
+`leafSet_eq_of_mem`, `Slot.block_eq` (from `PartWeights`); `countAt_pos_of_getElem?`,
 `exists_getElem?_of_countAt_pos`, `eq_of_countAt_le_one`, `Configuration.head_mem_heads`,
-`Configuration.literalCount`, `Configuration.literalCount_eq_countAt_out`,
 `Switching.exists_mem_blocks`, `countProgramme_clause` (from `LeafLinks`);
 `Switching.nonempty_blocks` (from `UniformChoices`); `Switching.blocks`, `Switching.wellFormed`,
 `Formula.DistinctLeaves` (from `Switchings`); `recordsCount`, `CountIndex`, `countLabel`,
 `countProgramme` (from `RecordsCount`); `kindMain`, `kindAux`, `LeafKind` (from
 `RecordedBlockTests`); `labelCount`, `labelCount_rep`, `Series.single_apply_self` (from
-`LabelledClasses`); `Programme.classWeight`,
-`Programme.classWeight_mk`, `Series.LiesOn`, `Configuration.out` (from `AtOne.Series`);
+`LabelledClasses`); `Programme.classWeight`, `Programme.classWeight_mk`, `Series.LiesOn`,
+`Configuration.out`, `countAt`, `Configuration.literalCount`,
+`Configuration.literalCount_eq_countAt_out` (from `AtOne.Series`);
 `Configuration.leafSet` (from `LeafPartition`); `pointAndAux`, `mainClause` (from
 `UniformRecords`); `countKind`, `CountPoint` (from `NegativeLeaves`); `signedOn` (from
 `InterfacePolars`).

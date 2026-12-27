@@ -84,10 +84,10 @@ Package declarations used: `linkingSeries_uniform`, `linkingSeries_tight`, `pair
 `reaches_of_ends`, `LeafLink.ends_swap`, `LeafLink.not_reaches` (from `LeafPartition`);
 `LeafLink`, `LeafLink.eq_point`, `LeafLink.symbol_eq`, `literal_of_label_some`,
 `indexConfiguration`, `indexConfiguration_of_none`, `countProgramme_clause`,
-`eq_of_labelCount_le_one`, `Configuration.literalCount`, `Configuration.literalCount_prod`,
-`Configuration.head_mem_heads`, `Switching.exists_mem_blocks`, `LeafKind.IsSingle`,
-`pointAndAux_of_isSingle`, `mainClause_hypotheses`, `exists_leafLink_blockTests` (from
-`LeafLinks`); `literalCount_kindMain_of_ne` (from `LeafArguments`); `pointAndAux`, `mainClause`,
+`eq_of_labelCount_le_one`, `Configuration.head_mem_heads`, `Switching.exists_mem_blocks`,
+`LeafKind.IsSingle`, `pointAndAux_of_isSingle`, `mainClause_hypotheses`,
+`exists_leafLink_blockTests` (from `LeafLinks`); `literalCount_kindMain_of_ne` (from
+`LeafArguments`); `pointAndAux`, `mainClause`,
 `LeafKind.shapes`, `LeafKind.IsGenerated`, `shapeInterpretation`, `shapeInterpretation_mem`,
 `points_shapeInterpretation`, `exists_accepted_mainClause` (from `UniformRecords`); `LeafKind`,
 `LeafKind.Valid`, `LeafKind.valid_single_var`, `kindMain`, `kindAux`, `kindGenerators` (from
@@ -98,8 +98,9 @@ Package declarations used: `linkingSeries_uniform`, `linkingSeries_tight`, `pair
 `AtomTests`); `Interpretation`, `leafGenerators`, `tightInterpretations`, `uniformPoints` (from
 `Interpretations`); `Formula.points`, `Formula.liesOn_of_mem_points` (from `BlockTests`);
 `signedOn`, `flipSigns` (from `InterfacePolars`); `Series.single` (from `AtOne.Scalars`);
-`Series`, `Series.LiesOn`, `Configuration.mk_out`, `Configuration.heads`,
-`Configuration.heads_mk` (from `AtOne.Series`); `Configuration` (from
+`Series`, `Series.LiesOn`, `Configuration.mk_out`, `Configuration.heads`, `Configuration.heads_mk`,
+`Configuration.literalCount`, `Configuration.literalCount_prod` (from `AtOne.Series`);
+`Configuration` (from
 `ConfigurationAlgebra.Configuration`).
 -/
 

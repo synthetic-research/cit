@@ -78,11 +78,10 @@ Package declarations used: `countKind`, `countKind_of_pos`, `countKind_of_neg`, 
 `Configuration.out_mk_ground` (from `NegativeLeaves`); `pointAndAux`,
 `mainClause` (from `UniformRecords`); `recordsCount`, `CountIndex`, `countProgramme`,
 `countLabel` (from `RecordsCount`); `labelCount`, `Series.single_apply_self`,
-`Series.single_apply_of_ne` (from `LabelledClasses`); `countProgramme_clause`, `literalCount`,
-`Configuration.literalCount_mk`, `Configuration.literalCount_eq_countAt_out`,
-`Configuration.head_mem_heads`, `countAt`, `countAt_singleton`, `countAt_pos_of_getElem?`,
-`eq_of_countAt_le_one`, `exists_getElem?_of_countAt_pos`, `eq_of_labelCount_le_one`,
-`exists_index_of_labelCount_pos`, `Switching.exists_mem_blocks` (from `LeafLinks`);
+`Series.single_apply_of_ne` (from `LabelledClasses`); `countProgramme_clause`,
+`Configuration.head_mem_heads`, `countAt_pos_of_getElem?`, `eq_of_countAt_le_one`,
+`exists_getElem?_of_countAt_pos`, `eq_of_labelCount_le_one`, `exists_index_of_labelCount_pos`,
+`Switching.exists_mem_blocks` (from `LeafLinks`);
 `tsum_pi_prod`, `exists_literal_of_mem_leafSet`, `exists_literal_of_label_none` (from
 `Choices`); `Configuration.ArgumentAt.prod`, `Configuration.argumentAt_mk`,
 `Configuration.argumentAt_of_literalCount_eq_zero`, `literalCount_kindMain_of_ne` (from
@@ -90,7 +89,9 @@ Package declarations used: `countKind`, `countKind_of_pos`, `countKind_of_neg`, 
 `Configuration.leafSet`, `eq_literal_of_rename` (from `LeafPartition`);
 `signedOn`, `Configuration.heads_prod_subset` (from `InterfacePolars`);
 `Switching.nonempty_blocks` (from `UniformChoices`); `Series.single_apply_ne_zero_iff` (from
-`AtOne.Identity`); `Series.LiesOn`, `Programme.classWeight` (from `AtOne.Series`);
+`AtOne.Identity`); `Series.LiesOn`, `Programme.classWeight`, `literalCount`,
+`Configuration.literalCount_mk`, `Configuration.literalCount_eq_countAt_out`, `countAt`,
+`countAt_singleton` (from `AtOne.Series`);
 `interactionWeight`, `groupoidWeight` (from `Weights`); `InstanceIso.autCard_eq_one_of_isTree`
 (from `Automorphisms`); `Configuration.mk_mul_mk`, `Configuration.one_def`, `Variant` (from
 `ConfigurationAlgebra.Configuration`).
