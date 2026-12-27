@@ -10662,7 +10662,7 @@
    "section": "7.1",
    "section_title": "No finite products",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1). At 0c4ce46c, for every monoidal category C in place of Prog: its Karoubi envelope is monoidal, the tensor product of (R, phi) and (S, psi) being R tensor S with the idempotent phi tensor psi, Contraction.KaroubiMonoidal.tensor_X and Contraction.KaroubiMonoidal.tensor_p, the unit being I with id_I, Contraction.KaroubiMonoidal.tensorUnit_X' and Contraction.KaroubiMonoidal.tensorUnit_p', and the structure isomorphisms being those of C composed with tensor products of idempotents, Contraction.KaroubiMonoidal.monoidalCategory, Contraction.KaroubiMonoidal.associator_hom_f, Contraction.KaroubiMonoidal.leftUnitor_hom_f and Contraction.KaroubiMonoidal.rightUnitor_hom_f, and symmetric when C is, with the braiding of C composed with tensor products of idempotents, Contraction.KaroubiMonoidal.symmetricCategory and Contraction.KaroubiMonoidal.braiding_hom_f; its scalars are those of C, Contraction.KaroubiMonoidal.scalarEquiv, Contraction.KaroubiMonoidal.scalarEquiv_comp and Contraction.KaroubiMonoidal.scalarEquiv_id; on the full subcategory C its monoidal structure and braiding are those of C, the inclusion being monoidal and braided with identities as comparison maps, Contraction.KaroubiMonoidal.toKaroubiCoreMonoidal and Contraction.KaroubiMonoidal.toKaroubiBraided; and the morphisms from and to the unit are the points u of R with phi u = u and the tests x of R with x phi = x, as above, Contraction.KaroubiMonoidal.pointEquiv and Contraction.KaroubiMonoidal.testEquiv. At 47fe442d, when C is rigid, so is its Karoubi envelope, Contraction.KaroubiMonoidal.rigidCategory: the left dual of (R, phi) is the left dual of R with the left adjoint mate phi* of phi, Contraction.KaroubiMonoidal.leftDual_X and Contraction.KaroubiMonoidal.leftDual_p, its unit is (phi* tensor phi) after cup_R and its counit cap_R after (phi tensor phi*), Contraction.KaroubiMonoidal.coevaluation_leftDual_f_eq_tensorHom and Contraction.KaroubiMonoidal.evaluation_leftDual_f_eq_tensorHom, and on the full subcategory C the duals are those of C, Contraction.KaroubiMonoidal.toKaroubi_leftDual, Contraction.KaroubiMonoidal.coevaluation_toKaroubi_leftDual_f, Contraction.KaroubiMonoidal.evaluation_toKaroubi_leftDual_f, Contraction.KaroubiMonoidal.toKaroubi_rightDual, Contraction.KaroubiMonoidal.coevaluation_toKaroubi_rightDual_f and Contraction.KaroubiMonoidal.evaluation_toKaroubi_rightDual_f. So (1) holds, compact closure included, for the paper's own Prog on its interfaces in the infinite set Sym, Contraction.AtOne.InterfaceProg, which is symmetric and rigid, Contraction.AtOne.InterfaceProg.symmetricCategory and Contraction.AtOne.InterfaceProg.rigidCategory, in which id_I = 0, Contraction.AtOne.InterfaceProg.scalarEquiv_id, the left dual of R is R*, Contraction.AtOne.InterfaceProg.leftDual_eq, and the left adjoint mate of phi is its transpose, Contraction.AtOne.InterfaceProg.transpose_eq_leftAdjointMate, the series phi read with its sides exchanged, so a morphism R* -> R*, Contraction.AtOne.InterfaceProg.toSym_transpose, at main 53df42cb; and in which, read in Sym along any placement of the symbols, phi tensor psi is phi + psi, with phi and psi read along the placements that it gives their symbols, Contraction.AtOne.InterfaceProg.toSym_tensorHom, at 0c4ce46c. By hand: (2) and (3).",
+   "status": "partly Lean: (1). At d926c6b2, for every monoidal category C in place of Prog: its Karoubi envelope is monoidal, the tensor product of (R, phi) and (S, psi) being R tensor S with the idempotent phi tensor psi, Contraction.KaroubiMonoidal.tensor_X and Contraction.KaroubiMonoidal.tensor_p, the unit being I with id_I, Contraction.KaroubiMonoidal.tensorUnit_X' and Contraction.KaroubiMonoidal.tensorUnit_p', and the structure isomorphisms being those of C composed with tensor products of idempotents, Contraction.KaroubiMonoidal.monoidalCategory, Contraction.KaroubiMonoidal.associator_hom_f, Contraction.KaroubiMonoidal.leftUnitor_hom_f and Contraction.KaroubiMonoidal.rightUnitor_hom_f, and symmetric when C is, with the braiding of C composed with tensor products of idempotents, Contraction.KaroubiMonoidal.symmetricCategory and Contraction.KaroubiMonoidal.braiding_hom_f; its scalars are those of C, Contraction.KaroubiMonoidal.scalarEquiv, Contraction.KaroubiMonoidal.scalarEquiv_comp and Contraction.KaroubiMonoidal.scalarEquiv_id; on the full subcategory C its monoidal structure and braiding are those of C, the inclusion being monoidal and braided with identities as comparison maps, Contraction.KaroubiMonoidal.toKaroubiCoreMonoidal and Contraction.KaroubiMonoidal.toKaroubiBraided; and the morphisms from and to the unit are the points u of R with phi u = u and the tests x of R with x phi = x, as above, Contraction.KaroubiMonoidal.pointEquiv and Contraction.KaroubiMonoidal.testEquiv. At a5527dd5, when C is rigid, so is its Karoubi envelope, Contraction.KaroubiMonoidal.rigidCategory: the left dual of (R, phi) is the left dual of R with the left adjoint mate phi* of phi, Contraction.KaroubiMonoidal.leftDual_X and Contraction.KaroubiMonoidal.leftDual_p, its unit is (phi* tensor phi) after cup_R and its counit cap_R after (phi tensor phi*), Contraction.KaroubiMonoidal.coevaluation_leftDual_f_eq_tensorHom and Contraction.KaroubiMonoidal.evaluation_leftDual_f_eq_tensorHom, and on the full subcategory C the duals are those of C, Contraction.KaroubiMonoidal.toKaroubi_leftDual, Contraction.KaroubiMonoidal.coevaluation_toKaroubi_leftDual_f, Contraction.KaroubiMonoidal.evaluation_toKaroubi_leftDual_f, Contraction.KaroubiMonoidal.toKaroubi_rightDual, Contraction.KaroubiMonoidal.coevaluation_toKaroubi_rightDual_f and Contraction.KaroubiMonoidal.evaluation_toKaroubi_rightDual_f. So (1) holds, compact closure included, for the paper's own Prog on its interfaces in the infinite set Sym, Contraction.AtOne.InterfaceProg, which is symmetric and rigid, Contraction.AtOne.InterfaceProg.symmetricCategory and Contraction.AtOne.InterfaceProg.rigidCategory, in which id_I = 0, Contraction.AtOne.InterfaceProg.scalarEquiv_id, the left dual of R is R*, Contraction.AtOne.InterfaceProg.leftDual_eq, and the left adjoint mate of phi is its transpose, Contraction.AtOne.InterfaceProg.transpose_eq_leftAdjointMate, the series phi read with its sides exchanged, so a morphism R* -> R*, Contraction.AtOne.InterfaceProg.toSym_transpose, at main 53df42cb; and in which, read in Sym along any placement of the symbols, phi tensor psi is phi + psi, with phi and psi read along the placements that it gives their symbols, Contraction.AtOne.InterfaceProg.toSym_tensorHom, at d926c6b2. By hand: (2) and (3).",
    "lean": [
     {
      "name": "Contraction.KaroubiMonoidal.tensor_X",
@@ -14079,7 +14079,7 @@
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "partly Lean",
-   "status": "partly Lean: the first sentence of (2) for the empty interface and the interfaces with one symbol other than b, and the first sentence of (3). At 199ca1b9, by Step 7 of the proof, with {b} the interface with the sign + and lst() := nil for any symbol nil: for R = {a} with either sign, a != b and Sym infinite, adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encSingle_comp_adecSingle, and enc(R) adec(R) = symm(R), Contraction.AtOne.CfgCodes.adecSingle_comp_encSingle; for R empty, adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encEmpty_comp_adecEmpty, and, for Sym with two symbols at least, enc(R) adec(R) = symm(R), Contraction.AtOne.CfgCodes.adecEmpty_comp_encEmpty. At 8fbdc223, for every braided monoidal category in which idempotents split, in particular every symmetric one: a retract of an object with a cofree commutative comonoid, Contraction.CofreeCommComon, as in Section 7.5, has one, Contraction.CofreeCommComon.nonempty_of_retract, by the construction of Step 8 of the proof, Contraction.CofreeCommComon.ofRetract, with the comonoid split out by the idempotent q, Contraction.Comonoids.splitComonObj; and so in Kar(Cfg), for Sym infinite, Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. By hand: (1), (4), (5), the first sentence of (2) for two or more symbols and for R = {b} with either sign, the second sentence of (2), which uses chi_1 and Kar(Cfg), and the second sentence of (3), which uses (1) and (2); the closure of Kar(Cfg) that it also uses is Lean at main a5527dd5, Contraction.AtOne.KarCfg.monoidalClosed.",
+   "status": "partly Lean: the first sentence of (2) for the empty interface and the interfaces with one symbol other than b, and the first sentence of (3). At 199ca1b9, by Step 7 of the proof, with {b} the interface with the sign + and lst() := nil for any symbol nil: for R = {a} with either sign, a != b and Sym infinite, adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encSingle_comp_adecSingle, and enc(R) adec(R) = symm(R), Contraction.AtOne.CfgCodes.adecSingle_comp_encSingle; for R empty, adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encEmpty_comp_adecEmpty, and, for Sym with two symbols at least, enc(R) adec(R) = symm(R), Contraction.AtOne.CfgCodes.adecEmpty_comp_encEmpty. At 4166745e, for every braided monoidal category in which idempotents split, in particular every symmetric one: a retract of an object with a cofree commutative comonoid, Contraction.CofreeCommComon, as in Section 7.5, has one, Contraction.CofreeCommComon.nonempty_of_retract, by the construction of Step 8 of the proof, Contraction.CofreeCommComon.ofRetract, with the comonoid split out by the idempotent q, Contraction.Comonoids.splitComonObj; and so in Kar(Cfg), for Sym infinite, Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. By hand: (1), (4), (5), the first sentence of (2) for two or more symbols and for R = {b} with either sign, the second sentence of (2), which uses chi_1 and Kar(Cfg), and the second sentence of (3), which uses (1) and (2); the closure of Kar(Cfg) that it also uses is Lean at main a5527dd5, Contraction.AtOne.KarCfg.monoidalClosed.",
    "lean": [
     {
      "name": "Contraction.AtOne.CfgCodes.encSingle_comp_adecSingle",
@@ -14177,7 +14177,7 @@
    "section": "8.2",
    "section_title": "Biproducts and the free exponential",
    "status_class": "partly Lean",
-   "status": "partly Lean: all but m and what uses it. At 8fbdc223, for every braided monoidal category, in particular every symmetric one, with cofree commutative comonoids on the objects at hand, Contraction.CofreeCommComon: !f := (f d)^sharp, Contraction.CofreeCommComon.map, is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_map, so that w and Delta are natural, with d !f = f d, Contraction.CofreeCommComon.map_der, and ! is a functor, Contraction.CofreeCommComon.map_id and Contraction.CofreeCommComon.map_comp; dig := id^sharp, Contraction.CofreeCommComon.dig, is a natural morphism of comonoids, Contraction.CofreeCommComon.isComonHom_dig and Contraction.CofreeCommComon.map_dig, with d dig = id, !d dig = id and dig dig = !dig dig, Contraction.CofreeCommComon.dig_der, Contraction.CofreeCommComon.dig_map_der and Contraction.CofreeCommComon.dig_dig, so that (!, d, dig) is a comonad when every object has a cofree commutative comonoid, Contraction.CofreeCommComon.comonad; w is a morphism of coalgebras, Contraction.CofreeCommComon.counit_mI, and a morphism of coalgebras (!Psi, dig) -> (!Phi, dig) is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_of_dig; m_I := id_I^sharp, Contraction.CofreeCommComon.mI, is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_mI, with d m_I = id_I, Contraction.CofreeCommComon.mI_der; and the promotion u^! := u^sharp, Contraction.CofreeCommComon.promotion, is !u m_I, Contraction.CofreeCommComon.mI_map, with der u^! = u, weak u^! = [] and dup u^! = u^! tensor u^!, Contraction.CofreeCommComon.promotion_der, Contraction.CofreeCommComon.promotion_counit and Contraction.CofreeCommComon.promotion_comul. At c6ae78a5, (I, m_I) is a coalgebra, dig m_I = !m_I m_I, the half of the monoidality of dig that does not use m, Contraction.CofreeCommComon.mI_dig. By hand: m := (d tensor d)^sharp and the monoidal half of the linear exponential comonad, with the coalgebra law of Delta and the half of the monoidality of dig, w and Delta that uses m; and, in Kar(Cfg), the comonoids of Theorem 8.7(5) and u^sharp = e^{enc(R) u}, which use Theorem 8.7.",
+   "status": "partly Lean: all but m and what uses it. At 4166745e, for every braided monoidal category, in particular every symmetric one, with cofree commutative comonoids on the objects at hand, Contraction.CofreeCommComon: !f := (f d)^sharp, Contraction.CofreeCommComon.map, is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_map, so that w and Delta are natural, with d !f = f d, Contraction.CofreeCommComon.map_der, and ! is a functor, Contraction.CofreeCommComon.map_id and Contraction.CofreeCommComon.map_comp; dig := id^sharp, Contraction.CofreeCommComon.dig, is a natural morphism of comonoids, Contraction.CofreeCommComon.isComonHom_dig and Contraction.CofreeCommComon.map_dig, with d dig = id, !d dig = id and dig dig = !dig dig, Contraction.CofreeCommComon.dig_der, Contraction.CofreeCommComon.dig_map_der and Contraction.CofreeCommComon.dig_dig, so that (!, d, dig) is a comonad when every object has a cofree commutative comonoid, Contraction.CofreeCommComon.comonad; w is a morphism of coalgebras, Contraction.CofreeCommComon.counit_mI, and a morphism of coalgebras (!Psi, dig) -> (!Phi, dig) is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_of_dig; m_I := id_I^sharp, Contraction.CofreeCommComon.mI, is a morphism of comonoids, Contraction.CofreeCommComon.isComonHom_mI, with d m_I = id_I, Contraction.CofreeCommComon.mI_der; and the promotion u^! := u^sharp, Contraction.CofreeCommComon.promotion, is !u m_I, Contraction.CofreeCommComon.mI_map, with der u^! = u, weak u^! = [] and dup u^! = u^! tensor u^!, Contraction.CofreeCommComon.promotion_der, Contraction.CofreeCommComon.promotion_counit and Contraction.CofreeCommComon.promotion_comul. At 4166745e, (I, m_I) is a coalgebra, dig m_I = !m_I m_I, the half of the monoidality of dig that does not use m, Contraction.CofreeCommComon.mI_dig. By hand: m := (d tensor d)^sharp and the monoidal half of the linear exponential comonad, with the coalgebra law of Delta and the half of the monoidality of dig, w and Delta that uses m; and, in Kar(Cfg), the comonoids of Theorem 8.7(5) and u^sharp = e^{enc(R) u}, which use Theorem 8.7.",
    "lean": [
     {
      "name": "Contraction.CofreeCommComon",
@@ -14487,6 +14487,7 @@
     "cfg:def-lifts",
     "cfg:rem-mll-unit",
     "cfg:thm-crossed",
+    "cfg:thm-count-depth",
     "cfg:lem-term-points",
     "cfg:thm-gustave"
    ],
@@ -14658,7 +14659,6 @@
     "cfg:prop-imll-units",
     "cfg:rem-mll-unit",
     "cfg:thm-crossed",
-    "cfg:thm-count-depth",
     "cfg:prop-no-points",
     "cfg:rem-both-lifts",
     "cfg:lem-term-points"
@@ -15026,8 +15026,6 @@
     "cfg:prop-imll-units",
     "cfg:rem-mll-unit",
     "cfg:thm-crossed",
-    "cfg:lem-tensor-proofs",
-    "cfg:thm-count-depth",
     "cfg:prop-no-points",
     "cfg:lem-promotion-proofs",
     "cfg:thm-four-lifts",
@@ -15119,6 +15117,8 @@
     "cfg:prop-imll-units",
     "cfg:rem-mll-unit",
     "cfg:thm-crossed",
+    "cfg:lem-tensor-proofs",
+    "cfg:thm-count-depth",
     "cfg:prop-no-points",
     "cfg:thm-single-lifts",
     "cfg:lem-responses",
@@ -15354,7 +15354,7 @@
    "section": "8.5",
    "section_title": "Multiplicative linear logic",
    "status_class": "Lean",
-   "status": "Lean: the inclusions from nets, in one set of symbols, for every formula, and so for every sequent, the par of its formulas, TranscendentalSyntax.ProofNets.Sequent.par, whose points are those of the sequent when its leaves are distinct, Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par, at 56415da6, and for the interpretations of Definition 8.17 with every atom on one symbol, Contraction.AtOne.CfgSeries.slackInterpretations, at 56415da6: in (1) and (2), at every focus, the empty one included, the series e^pi of a proof net pi is a uniform point, Contraction.AtOne.CfgSeries.prod_wire_mem_slackUniformPoints, through sequentialization; in (3), at =lambda[ ], 0 < lambda < infinity, the series lambda^{1 - chi} e^pi of a mix net pi is a uniform point, Contraction.AtOne.CfgSeries.smul_prod_wire_mem_slackUniformPoints, through Fleury and Retor\\'e's theorem; read over every model of the rules (Contraction.UniformPoints.OneSetExecution): Contraction.UniformPoints.IsProofNet.linkSeries_mem_slackUniformPoints and Contraction.UniformPoints.IsMixNet.mixSeries_mem_slackUniformPoints; e^pi is the product of the identities of the pairs of pi, Contraction.AtOne.CfgSeries.linkSeries_eq, and the exponential of the series of pi, Contraction.AtOne.CfgSeries.prod_wire_eq_exp; (4), at 2b044828, in one set of symbols, for these interpretations with the one atom alpha: at every focus that accepts no scalar but 0, the uniform points of the sequent of (4) include e^pi + c[ ] for the linking pi of every proof of it and every c, Contraction.AtOne.CfgSeries.add_smul_one_mem_slackUniformPoints, so e^pi + [ ] for the proof net pi with the pairs 5-1, 2-3 and 6-4 of its leaves 1 to 6, Contraction.AtOne.CfgSeries.proofLinking_witnessNet, which is no multiple of e^pi' for any linking pi', Contraction.AtOne.CfgSeries.prod_wire_add_one_ne_smul; so (4) at every such focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul, so at =0, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_eq_zero, and at the empty focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_empty; the converse of (1), at 9c892f59, in one set of symbols, for these interpretations, at every focus, the empty one included, read for |- G, l_1, ..., l_n, G first, whose points are those of the paper's order, Contraction.UniformPoints.SlackInterpretation.seqPoints_perm, with G a formula without pars, so a tensor of its leaves m_1, ..., m_n, and all leaves distinct: a uniform point is the series e^pi of the linking pi of a proof without mix, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff, so of a proof net of the par of the sequent in this order, by Danos and Regnier's theorem, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff_isProofNet; the linkings of proofs do not depend on the order (exchange); and e^w is the only uniform point of |- alpha*, alpha, Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; and the converse inclusions of (2) and (3), in one set of symbols, by the paper's proof: Lemma BT, steps (S1) to (S5) and the rescaling give the converse of (3) for nonempty sequents with distinct leaves, at =[ ] by (S5) and at every =lambda[ ] by the rescaling, and with it the converse of (2), at the foci that accept two invertible scalars and in the paper's ladder case, through the composite law, the ladder, its block tests with floors and the extraction; at 9b08c8e6: Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one induction, Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3), Contraction.UniformPoints.SlackInterpretation.BlockTests.meet_sum, the leaf tests of the lemma, needed at the leaves of the formula only, which meet the points of their leaves in [ ], as every leaf test does at =[ ], Contraction.UniformPoints.SlackInterpretation.meet_leaf_eq_zero, being one such family, Contraction.UniformPoints.SlackInterpretation.leafBlockTests; (S1) at every focus that accepts [ ], for the points in the interpretation that reads every atom as P_f, which every uniform point is, Contraction.AtOne.CfgMixNets.mem_seqPoints_freeInterpretation: the tests of the leaves outside a block delete their literals, and the composite is the product of the points of the block, Contraction.AtOne.CfgMixNets.smul_pushforward_deleteOn_eq_prod; so the literals of a configuration at a block are lone, with distinct variables, Contraction.AtOne.CfgMixNets.exists_deleteOn_eq_prod_pow, it has no plain term, Contraction.AtOne.CfgMixNets.deleteOn_univ_eq_one, and each leaf has literals in some configuration, Contraction.AtOne.CfgMixNets.exists_mem_heads; at 3990c474, (S2), for the uniform points, at every focus that accepts [ ], with one atom read as a ground type on a closed term c, the series w_t e^{[o^t(u)]} for u in U on the side t and the free series on the other, Gr_+({c}) and Gr_-({c}) being P_0 and P_1, Contraction.AtOne.CfgMixNets.groundType: each configuration of nonzero weight has a normal family, of lone literals at leaves, Contraction.AtOne.CfgMixNets.exists_normalFamily; testing the leaves outside a block by ground and free literals, with the tests chosen at the leaves of the sequent only, (B2) chooses one argument at each leaf of the block, and in each configuration whose literals at the ground leaves have distinct variables a literal there shares its variable with one at the ground leaves exactly when that argument is c, Contraction.AtOne.CfgMixNets.exists_wired_iff; so a literal at a block that shares its variable with one at a leaf outside it is of the same atom with the other sign, (b) and (b'), Contraction.AtOne.CfgMixNets.atom_eq_and_sign_eq_of_wired, two literals of one sign share no variable, Contraction.AtOne.CfgMixNets.NormalFamily.eq_of_sign_eq, each literal at a block shares its variable with one of its atom and the other sign outside it, (a) and (a'), Contraction.AtOne.CfgMixNets.NormalFamily.exists_partner, each variable occurs in exactly two literals, Contraction.AtOne.CfgMixNets.NormalFamily.exists_partner_unique, at leaves in different blocks of every switching, Contraction.AtOne.CfgMixNets.NormalFamily.notMem_of_x_eq, and K is a product of wires, Contraction.AtOne.CfgMixNets.exists_eq_prod_wires; the ground tests are computed for distinct variables at the tested leaves only, so (b) and (b') come first, from one tested leaf, with Gr_t({c, y}), and (a) and (a') after; at 6071001c, (S3), for the same uniform points: the literals at one leaf l, in all configurations, share their variables with literals at one leaf pi(l), chosen from one configuration, by the all-or-none choice of the one-leaf ground test, Contraction.AtOne.CfgMixNets.exists_wiredLeaves, with one constant where the paper labels the leaves by two, Contraction.AtOne.CfgMixNets.NormalFamily.a_eq_partnerLeaf; pi is an involution of the leaves that keeps atoms, flips signs and sends each leaf out of its block in every switching, Contraction.AtOne.CfgMixNets.partnerLeaf_spec, so its pairs form a linking, Contraction.AtOne.CfgMixNets.isLinking_partnerLinking, and each configuration, the product of the wires of its positive literals and their partners, Contraction.AtOne.CfgMixNets.NormalFamily.exists_eq_prod_wires, is a product of powers of the wires of the linking, Contraction.AtOne.CfgMixNets.eq_prod_partnerLinking; together, Contraction.AtOne.CfgMixNets.exists_linking_of_uniform; at 0da2a373, (S4), for the same uniform points, at every focus that accepts [ ], as (S3), the paper's =[ ] included: every leaf tested, by [l^-(y)]^k at a positive leaf l and by e^{[l^+(y)]} at a negative one, Contraction.AtOne.CfgMixNets.powerTest, the composite is [ ] by (B3) of Lemma BT for the sequent, Contraction.UniformPoints.SlackInterpretation.execute_add_sum_eq_zero_of_mem_seqPoints, and only the product of the powers w^k of the wires of the linking contributes, the power test needing exactly k literals at its leaf and giving k! bijections, Contraction.AtOne.CfgMixNets.apply_prod_mul_prod_factorial; so f(prod w^m) = prod 1/m! for every m, Contraction.AtOne.CfgMixNets.apply_prod_partnerLinking, the weights of e^pi, Contraction.AtOne.CfgMixNets.prod_wire_apply, whose configurations of nonzero weight are exactly the products prod w^m, Contraction.AtOne.CfgMixNets.prod_wire_apply_ne_zero_iff, and f = e^pi, Contraction.AtOne.CfgMixNets.eq_prod_wire_of_uniform; so, with (S1) to (S3), a uniform point is e^pi for a linking pi of the leaves, Contraction.AtOne.CfgMixNets.exists_eq_prod_wire_of_uniform; two differences from the paper: the Lean reads every atom as the power type, Contraction.AtOne.CfgMixNets.powerType, in place of the paper's P_3, with the lone literal y in place of the constant c_0 and without the test e^{-1} e^{[a^-(c_0)]}, as the library has no lemma for matchings of ground literals against ground literals, and proves that this reading is one of the interpretations of Definition 8.17, Contraction.AtOne.CfgMixNets.powerInterpretation_mem; and it uses (B3) with every leaf tested in place of (B2) at a block, so it does not use that no link has both ends in a block, which stays proved, Contraction.AtOne.CfgMixNets.notMem_of_mem_partnerLinking; otherwise the paper's (S4) computation is unchanged, and the conclusion, the weight prod 1/m!, is the paper's; at 028402be, (S5), for the same uniform points, at every focus that accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's =[ ] among them, Contraction.AtOne.CfgMixNets.eq_one_meets_focus_hypotheses: with every atom read as P_f, one of the interpretations of Definition 8.17 at every focus that accepts [ ], Contraction.AtOne.CfgMixNets.freeInterpretation_mem, a switching of the par of the sequent that is not acyclic for the linking pi of (S4) has cycle data, a cycle through distinct blocks with distinct leaves, TranscendentalSyntax.ProofNets.CycleData.exists_of_not_linksAcyclic; the test with the star e w_{-t} w_{-t'} e^{[i^{-t}(y), o^{-t'}(y)]} on the two cycle leaves i and o, of signs t and t', of each block of the cycle, with the free tests of its other leaves, and the free tests at every other block, Contraction.AtOne.CfgMixNets.cycleBlockTest, is a sum of block tests, Contraction.UniformPoints.SlackInterpretation.starBlockTests, so by (B3) the point meets it in an accepted outcome; e^pi times the test is at least a positive multiple of the ring of the stars and the wires of the cycle, Contraction.AtOne.CfgMixNets.exists_smul_ringSeries_le, whose leaves executed give infinity [ ], Contraction.AtOne.CfgSeries.expect_ringSeries, so the outcome has the weight infinity at [ ], Contraction.AtOne.CfgSeries.expect_apply_one_eq_top, which the focus does not accept; so pi is acyclic at every switching, Contraction.AtOne.CfgMixNets.linksAcyclic_of_uniform, and a uniform point of a sequent with distinct leaves is e^pi for a mix net pi of the par of the sequent, Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform, at =[ ] Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_one; three differences from the paper: (i) the star on the two cycle leaves of each block of the cycle, with leaf tests elsewhere, instead of J_b on whole blocks; (ii) a lower bound on one cycle instead of the exact product over the components, with no Euler characteristic; (iii) the focus: any that accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's =[ ] included; the conclusion, a mix net, is the paper's; the paper's J_b and its exact formula prod_C e^{-chi_C} sum_n (n!)^{-chi_C}, internal to the proof of (3), with no key of their own, are not in Lean: (S5) in Lean uses the lower bound on one cycle in their place; at 80172b92, for 0 < lambda < infinity, the rescaling to =lambda[ ]: over every model of the rules, with the paper's exponent c, 0 at a positive leaf, 1 at a negative one, the sum at a tensor and the sum minus 1 at a par, Contraction.UniformPoints.scaleExponent, an interpretation whose points and tests at each leaf a are those of another moved by c(a) v and (1 - c(a)) v, for an invertible scalar v whose inverse is a scalar, Contraction.UniformPoints.SlackInterpretation.IsRescaling, has the points and tests of every formula F moved by c(F) v and (1 - c(F)) v, Contraction.UniformPoints.SlackInterpretation.IsRescaling.points_tests_eq, and when, of two classes of interpretations, each of the first class rescales one of the second, and each of the second is rescaled by one of the first, the uniform points of a nonempty sequent with distinct leaves in the two classes differ by c v, c the exponent of the par of the sequent, Contraction.UniformPoints.slackUniformPoints_eq_vadd; in one set of symbols, for these interpretations, with lambda[ ] as v, Contraction.AtOne.CfgSeries.smulUnit, and the paper's map, the tests divided by lambda, and its inverse, Contraction.AtOne.CfgSeries.AtomType.smulTests, the uniform points at every focus q are lambda^c times those at the focus that accepts Z when q accepts lambda Z, and so, at =lambda[ ], those at =[ ], Contraction.AtOne.CfgSeries.mem_slackUniformPoints_iff_smul and Contraction.AtOne.CfgSeries.mem_slackUniformPoints_eq_smul_one_iff_smul; c = 1 + t - |pi| for a linking pi of the leaves, t the number of tensors, as a linking has one pair per positive leaf, Contraction.UniformPoints.scaleExponent_eq_of_isLinking, and chi >= 1 for a mix net by the count of mix rules, TranscendentalSyntax.ProofNets.IsMixNet.tensors_lt_card; so, with (S5) at the rescaled focus, the converse of (3), one inclusion, at every focus that accepts lambda[ ] and accepts no outcome of weight infinity at [ ], and so at =lambda[ ]: a uniform point of a nonempty sequent with distinct leaves is lambda^{1 - chi} e^pi, written (lambda^{-1})^{|pi| - t - 1} e^pi, for a mix net pi of the par of the sequent, Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_smul and Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_smul_one; with the inclusion from nets, (3) at =lambda[ ] for these sequents, Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_eq_smul_one_iff; six differences from the paper: (i) the rescaling at every focus q, between q and the focus that accepts Z when q accepts lambda Z, and the converse at every focus that accepts lambda[ ] and accepts no outcome of weight infinity at [ ], the paper's =lambda[ ] included; (ii) the paper's map and its inverse, the tests multiplied by lambda, so that the uniform points at the two foci correspond; (iii) the rescaling of the types over every model of the rules; (iv) c = 1 + t minus the number of positive leaves, with one pair per positive leaf, in place of the paper's count of leaves, tensors and pars; (v) lambda^{1 - chi} written (lambda^{-1})^{|pi| - t - 1}, with chi >= 1 by the count of mix rules, as in the inclusion from nets; (vi) the readings of (S1) to (S5), each the paper's own scope, so that none narrows the statement: one set of symbols, as Section 2.1 recalls that \"Paper I fixes a set Sym of symbols\" (s2-interfaces.tex 74-76 at 53df42cb), infinite by Definition 2.7 (390-391), the Lean holding for every type of symbols; every atom on one symbol, as \"an interpretation assigns to each atom a type of this kind on the interface {a}\" (Definition 5.1, s5-proofs.tex 113-121), over Kar(Cfg) \"each atom on ({a}, e^{w_a})\" (Definition 8.17, s8-configurations.tex 974-982), the identity id_{a} = e^{w_a} of Cfg (Definition 8.1, 112-119); and nonempty sequents with distinct leaves, through the par of the sequent, as \"a sequent, a nonempty list of formulas taken up to order, is the par of its formulas\" (s5-proofs.tex 42-43) and \"its interface has a symbol a_i for each leaf i\" (54-55); at 562981fe, the converse of (2) at two invertible scalars: a type slack at a focus is slack at every larger one, Contraction.AtOne.CfgSeries.AtomType.mono, and, over every model of the rules, the types of the formulas and the points of a nonempty sequent do not depend on the focus, Contraction.UniformPoints.SlackInterpretation.seqPoints_cons_congr, so a uniform point of a nonempty sequent at a focus is one at every focus whose outcomes the first accepts, Contraction.AtOne.CfgSeries.slackUniformPoints_anti; at every focus that accepts lambda[ ] and mu[ ], 0 < lambda, mu < infinity, lambda different from mu, a uniform point of a nonempty sequent with distinct leaves is, by the converse of (3) at =lambda[ ] and at =mu[ ], (lambda^{-1})^{|pi| - t - 1} e^pi and (mu^{-1})^{|pi'| - t - 1} e^{pi'} for mix nets pi and pi' of the par of the sequent; |pi| = |pi'|, one pair per positive leaf, and the weights at [ ], Contraction.AtOne.CfgMixNets.smul_prod_wire_apply_one, give |pi| = t + 1, chi = 1, so pi is a proof net, TranscendentalSyntax.ProofNets.IsMixNet.isProofNet_of_card_eq, and the point is e^pi, Contraction.AtOne.CfgMixNets.exists_isProofNet_of_uniform_smul_ne; with the inclusion from nets, (2) at these foci, both inclusions, for these sequents, Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_iff_isProofNet_of_smul_ne; two differences from the paper: (a1) the paper reads pi' = pi off the support, the Lean compares the weights at [ ], with |pi| = |pi'| from one pair per positive leaf; (a2) the paper leaves implicit that chi = 1 makes pi a proof net; the Lean takes it from the count in the preamble of the proof, a proof of a mix net uses chi - 1 binary mixes, for a proof of the mix net, which exists by Fleury and Retor\\'e's theorem, as in the inclusion from mix nets of (3); at 6e1d8f76, a step of the converse of (2) in the paper's ladder case, over every model of the rules, for interpretations with the snake property: block tests from the split law at one leaf, the form of the paper's floors, Contraction.UniformPoints.SlackInterpretation.BlockTests.ofErase; when every point of a leaf meets every test of the leaf in one scalar s, Contraction.UniformPoints.SlackInterpretation.ExactLeafMeet, for a proof with linking pi and m counted mix rules of a sequent with distinct leaves, at every block b of every switching, the series of pi composed on the leaves outside b with a block test at each other block is m times s plus a sum of points of the leaves of b (the model's sum is the paper's product), by induction on the proof in place of the walk over the forest, Contraction.UniformPoints.SlackInterpretation.BlockTests.composite; at the block {o} of an atom component o, with m = chi - 1 for a proof of the mix net as in (a2), the paper's s^{chi - 1} p_{P_o}; with every block tested, (m + 1) times s, Contraction.UniformPoints.SlackInterpretation.BlockTests.execute_add_linkSeries_eq; at cd5f90ed, steps of the converse of (2) in the paper's ladder case, for any series s without literals: the ground pair, for ground terms c and c' and a series sigma without literals on a, E_a[sigma [a^t(c)] [a^{-t}(c')]] is sigma when c = c' and 0 otherwise, Contraction.AtOne.CfgSeries.expect_mul_single_groundPair; the ladder, with the codes c(P, T), read as (i, j) at a positive leaf and as (j + 1, i) at a negative one, Contraction.AtOne.CfgMixNets.ladderCode, ground, Contraction.AtOne.CfgMixNets.vars_ladderCode, and pairwise distinct, Contraction.AtOne.CfgMixNets.ladderCode_inj, the leaf points p_P, Contraction.AtOne.CfgMixNets.ladderPoint, and the leaf tests q_T, Contraction.AtOne.CfgMixNets.ladderTest, which meet in s, Contraction.AtOne.CfgMixNets.expect_ladderPoint_mul_ladderTest; every atom typed by the ladder gives an interpretation of Definition 8.17 at every focus that accepts s, Contraction.AtOne.CfgMixNets.ladderInterpretation_mem, with exact leaf meets in s, Contraction.AtOne.CfgMixNets.exactLeafMeet_ladderInterpretation; and the extraction, for products of leaf points over a block: for c without literals, c times the product of the p_{k_l} equals the product of the p_{j_l} only when c = [ ] and k = j, tested at a T with T >= k_l and T >= j_l for every l in the block, Contraction.AtOne.CfgMixNets.eq_one_of_mul_prod_ladderPoint_eq; at dad22804, the block tests with floors of the ladder case: the floor of a leaf l of a block b at a tuple P, T_l = max(K, max of P_{l'} over the other leaves l' of b), Contraction.AtOne.CfgMixNets.ladderFloor, at which at most one leaf has P > T, Contraction.AtOne.CfgMixNets.card_filter_ladderFloor_lt_le_one; the block test of b with the floor K, Contraction.AtOne.CfgMixNets.floorTest, with the paper's weight s^{1 - #{l in b : P_l > T_l}}, Contraction.AtOne.CfgMixNets.floorWeight_eq_pow, and the leaf test q_K at one leaf, Contraction.AtOne.CfgMixNets.floorTest_singleton; composing it at a leaf l with the leaf point p_{P_0} gives the block test of b without l with the floor max(K, P_0), the exponents adding up, Contraction.AtOne.CfgMixNets.expect_ladderPoint_mul_floorTest; so these are block tests of the ladder interpretation, to which Lemma BT and the composite law apply, Contraction.AtOne.CfgMixNets.ladderBlockTests; at 92355ba1, the converse of (2) in the paper's ladder case, and so (2): only [ ] divides [ ], Contraction.Configuration.eq_one_of_mul_eq_one, so if a b = [ ] for series a and b, then a and b are positive finite multiples of [ ], Contraction.AtOne.CfgSeries.eq_smul_one_of_mul_eq_one; a member of the sum of the leaf points of the ladder over a block (the model's sum is the paper's product) is a product of leaf points p_{k_l}, Contraction.AtOne.CfgMixNets.exists_eq_prod_ladderPoint; for a series c without literals and a mix net pi of the par of a sequent with distinct leaves, |pi| = t + n + 1, if c^n e^pi is a point when every atom is typed by the ladder of s, then c^n s^n = [ ]: at the root block b of the leftmost switching, with the block tests with the floor 0 at the other blocks, (B2) makes the composite a product of leaf points over b, the composite law makes it c^n s^n times another, and the extraction gives c^n s^n = [ ], Contraction.AtOne.CfgMixNets.pow_mul_pow_eq_one_of_mem_seqPoints; so, at every focus that accepts lambda[ ], 0 < lambda < infinity, and another scalar s, a uniform point of a nonempty sequent with distinct leaves is, by the converse of (3) at =lambda[ ], (lambda^{-1})^n e^pi for a mix net pi of the par of the sequent, n = chi - 1, and (lambda^{-1}[ ])^n s^n = [ ]; if n >= 1, then s is invertible, so s = mu[ ] with 0 < mu < infinity, and (mu/lambda)^n = 1 gives mu = lambda, which is excluded; so chi = 1, pi is a proof net and the point is e^pi, Contraction.AtOne.CfgMixNets.exists_isProofNet_of_uniform; with the inclusion from nets, (2), both inclusions, for these sequents, Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_iff_isProofNet; the hypotheses are the paper's: its scalars are the series without literals, Contraction.AtOne.InterfaceCfg.scalarEquiv, the scalars of the model, Contraction.AtOne.CfgSeries.isScalar_iff, and a focus is a predicate on the scalars (s3-observation.tex 79), read on series and applied to scalars only; the model is the paper's Cfg itself: its series have weights in [0, infinity], Contraction.AtOne.CfgSeries, its execution on R is E_R, Contraction.AtOne.CfgSeries.execute_eq, and, read in Sym for interfaces with no common symbol, as the paper relabels interfaces that share symbols, the morphisms R -> S of Cfg are the series that lie on R* (x) S, Contraction.AtOne.InterfaceCfg.homEquiv, Z' o Z = E_S[Z . Z'], Contraction.AtOne.InterfaceCfg.toSym_comp, which is the execution on S, Contraction.AtOne.InterfaceCfg.toSym_comp_execute, id_R = e^{w_R}, Contraction.AtOne.InterfaceCfg.toSym_id, and Z (x) Z' = Z . Z', Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint, for every type of symbols, so for the paper's infinite Sym; and the types of formulas with distinct leaves in this model, read in Sym, are the slack types of Definition 8.13 over Cfg, with the par defined directly in place of (A* (x) B*)*, as in the status of Definition 8.13, Contraction.AtOne.CalculusCfg.mem_formulaType_iff; six differences from the paper's proof: (b1) one ladder argument covers every scalar s other than lambda[ ], invertible or not, where the paper uses it for the s that are not invertible; (b2) (B2) is applied at any block of any switching, here the root block of the leftmost switching, not at an atom component, so the paper's case without an atom component, its cut with e^rho and Theorem 8.3(3) are not used; (b3) the composite s^{chi - 1} prod_{l in b} p_{k_l} is computed by induction on a proof of the mix net with its chi - 1 mix rules counted, which exists by Fleury and Retor\\'e's theorem, through the snake property and the split law of the floors, not by the walk over the forest; (b4) lambda^{1 - chi} s^{chi - 1} = [ ] is read off by testing with ground literals of the codes at a T with T >= k_l and T >= j_l, and then chi >= 2 would make s invertible, so s = mu[ ] with mu = lambda, which is excluded, with the lemma on a b = [ ] for all series; (b5) the codes are numerals on the symbol o, the weight s^{1 - #{l in b : P_l > T_l}} is written as s if no leaf has P > T and [ ] otherwise, and tau_S is a family of block tests of Lemma BT, with the split law from the one-leaf split; (b6) the readings of (vi) above; no item of the theorem stays by hand: of the paper's proof, only J_b and its exact formula, internal to the proof of (3), are not in Lean, as in the differences of (S5)",
+   "status": "Lean: the inclusions from nets, in one set of symbols, for every formula, and so for every sequent, the par of its formulas, TranscendentalSyntax.ProofNets.Sequent.par, whose points are those of the sequent when its leaves are distinct, Contraction.UniformPoints.SlackInterpretation.seqPoints_eq_points_par, at 56415da6, and for the interpretations of Definition 8.17 with every atom on one symbol, Contraction.AtOne.CfgSeries.slackInterpretations, at 56415da6: in (1) and (2), at every focus, the empty one included, the series e^pi of a proof net pi is a uniform point, Contraction.AtOne.CfgSeries.prod_wire_mem_slackUniformPoints, through sequentialization; in (3), at =lambda[ ], 0 < lambda < infinity, the series lambda^{1 - chi} e^pi of a mix net pi is a uniform point, Contraction.AtOne.CfgSeries.smul_prod_wire_mem_slackUniformPoints, through Fleury and Retor\\'e's theorem; read over every model of the rules (Contraction.UniformPoints.OneSetExecution): Contraction.UniformPoints.IsProofNet.linkSeries_mem_slackUniformPoints and Contraction.UniformPoints.IsMixNet.mixSeries_mem_slackUniformPoints; e^pi is the product of the identities of the pairs of pi, Contraction.AtOne.CfgSeries.linkSeries_eq, and the exponential of the series of pi, Contraction.AtOne.CfgSeries.prod_wire_eq_exp; (4), at 2b044828, in one set of symbols, for these interpretations with the one atom alpha: at every focus that accepts no scalar but 0, the uniform points of the sequent of (4) include e^pi + c[ ] for the linking pi of every proof of it and every c, Contraction.AtOne.CfgSeries.add_smul_one_mem_slackUniformPoints, so e^pi + [ ] for the proof net pi with the pairs 5-1, 2-3 and 6-4 of its leaves 1 to 6, Contraction.AtOne.CfgSeries.proofLinking_witnessNet, which is no multiple of e^pi' for any linking pi', Contraction.AtOne.CfgSeries.prod_wire_add_one_ne_smul; so (4) at every such focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul, so at =0, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_eq_zero, and at the empty focus, Contraction.AtOne.CfgSeries.exists_mem_slackUniformPoints_ne_smul_of_empty; the converse of (1), at 9c892f59, in one set of symbols, for these interpretations, at every focus, the empty one included, read for |- G, l_1, ..., l_n, G first, whose points are those of the paper's order, Contraction.UniformPoints.SlackInterpretation.seqPoints_perm, with G a formula without pars, so a tensor of its leaves m_1, ..., m_n, and all leaves distinct: a uniform point is the series e^pi of the linking pi of a proof without mix, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff, so of a proof net of the par of the sequent in this order, by Danos and Regnier's theorem, Contraction.AtOne.CfgLeafTensors.mem_slackUniformPoints_iff_isProofNet; the linkings of proofs do not depend on the order (exchange); and e^w is the only uniform point of |- alpha*, alpha, Contraction.AtOne.CfgLeafTensors.slackUniformPoints_axiom; and the converse inclusions of (2) and (3), in one set of symbols, by the paper's proof: Lemma BT, steps (S1) to (S5) and the rescaling give the converse of (3) for nonempty sequents with distinct leaves, at =[ ] by (S5) and at every =lambda[ ] by the rescaling, and with it the converse of (2), at the foci that accept two invertible scalars and in the paper's ladder case, through the composite law, the ladder, its block tests with floors and the extraction; at 9b08c8e6: Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one induction, Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3), Contraction.UniformPoints.SlackInterpretation.BlockTests.meet_sum, the leaf tests of the lemma, needed at the leaves of the formula only, which meet the points of their leaves in [ ], as every leaf test does at =[ ], Contraction.UniformPoints.SlackInterpretation.meet_leaf_eq_zero, being one such family, Contraction.UniformPoints.SlackInterpretation.leafBlockTests; (S1) at every focus that accepts [ ], for the points in the interpretation that reads every atom as P_f, which every uniform point is, Contraction.AtOne.CfgMixNets.mem_seqPoints_freeInterpretation: the tests of the leaves outside a block delete their literals, and the composite is the product of the points of the block, Contraction.AtOne.CfgMixNets.smul_pushforward_deleteOn_eq_prod; so the literals of a configuration at a block are lone, with distinct variables, Contraction.AtOne.CfgMixNets.exists_deleteOn_eq_prod_pow, it has no plain term, Contraction.AtOne.CfgMixNets.deleteOn_univ_eq_one, and each leaf has literals in some configuration, Contraction.AtOne.CfgMixNets.exists_mem_heads; at 3990c474, (S2), for the uniform points, at every focus that accepts [ ], with one atom read as a ground type on a closed term c, the series w_t e^{[o^t(u)]} for u in U on the side t and the free series on the other, Gr_+({c}) and Gr_-({c}) being P_0 and P_1, Contraction.AtOne.CfgMixNets.groundType: each configuration of nonzero weight has a normal family, of lone literals at leaves, Contraction.AtOne.CfgMixNets.exists_normalFamily; testing the leaves outside a block by ground and free literals, with the tests chosen at the leaves of the sequent only, (B2) chooses one argument at each leaf of the block, and in each configuration whose literals at the ground leaves have distinct variables a literal there shares its variable with one at the ground leaves exactly when that argument is c, Contraction.AtOne.CfgMixNets.exists_wired_iff; so a literal at a block that shares its variable with one at a leaf outside it is of the same atom with the other sign, (b) and (b'), Contraction.AtOne.CfgMixNets.atom_eq_and_sign_eq_of_wired, two literals of one sign share no variable, Contraction.AtOne.CfgMixNets.NormalFamily.eq_of_sign_eq, each literal at a block shares its variable with one of its atom and the other sign outside it, (a) and (a'), Contraction.AtOne.CfgMixNets.NormalFamily.exists_partner, each variable occurs in exactly two literals, Contraction.AtOne.CfgMixNets.NormalFamily.exists_partner_unique, at leaves in different blocks of every switching, Contraction.AtOne.CfgMixNets.NormalFamily.notMem_of_x_eq, and K is a product of wires, Contraction.AtOne.CfgMixNets.exists_eq_prod_wires; the ground tests are computed for distinct variables at the tested leaves only, so (b) and (b') come first, from one tested leaf, with Gr_t({c, y}), and (a) and (a') after; at 6071001c, (S3), for the same uniform points: the literals at one leaf l, in all configurations, share their variables with literals at one leaf pi(l), chosen from one configuration, by the all-or-none choice of the one-leaf ground test, Contraction.AtOne.CfgMixNets.exists_wiredLeaves, with one constant where the paper labels the leaves by two, Contraction.AtOne.CfgMixNets.NormalFamily.a_eq_partnerLeaf; pi is an involution of the leaves that keeps atoms, flips signs and sends each leaf out of its block in every switching, Contraction.AtOne.CfgMixNets.partnerLeaf_spec, so its pairs form a linking, Contraction.AtOne.CfgMixNets.isLinking_partnerLinking, and each configuration, the product of the wires of its positive literals and their partners, Contraction.AtOne.CfgMixNets.NormalFamily.exists_eq_prod_wires, is a product of powers of the wires of the linking, Contraction.AtOne.CfgMixNets.eq_prod_partnerLinking; together, Contraction.AtOne.CfgMixNets.exists_linking_of_uniform; at 4ccdce9a, (S4), for the same uniform points, at every focus that accepts [ ], as (S3), the paper's =[ ] included: every leaf tested, by [l^-(y)]^k at a positive leaf l and by e^{[l^+(y)]} at a negative one, Contraction.AtOne.CfgMixNets.powerTest, the composite is [ ] by (B3) of Lemma BT for the sequent, Contraction.UniformPoints.SlackInterpretation.execute_add_sum_eq_zero_of_mem_seqPoints, and only the product of the powers w^k of the wires of the linking contributes, the power test needing exactly k literals at its leaf and giving k! bijections, Contraction.AtOne.CfgMixNets.apply_prod_mul_prod_factorial; so f(prod w^m) = prod 1/m! for every m, Contraction.AtOne.CfgMixNets.apply_prod_partnerLinking, the weights of e^pi, Contraction.AtOne.CfgMixNets.prod_wire_apply, whose configurations of nonzero weight are exactly the products prod w^m, Contraction.AtOne.CfgMixNets.prod_wire_apply_ne_zero_iff, and f = e^pi, Contraction.AtOne.CfgMixNets.eq_prod_wire_of_uniform; so, with (S1) to (S3), a uniform point is e^pi for a linking pi of the leaves, Contraction.AtOne.CfgMixNets.exists_eq_prod_wire_of_uniform; two differences from the paper: the Lean reads every atom as the power type, Contraction.AtOne.CfgMixNets.powerType, in place of the paper's P_3, with the lone literal y in place of the constant c_0 and without the test e^{-1} e^{[a^-(c_0)]}, as the library has no lemma for matchings of ground literals against ground literals, and proves that this reading is one of the interpretations of Definition 8.17, Contraction.AtOne.CfgMixNets.powerInterpretation_mem; and it uses (B3) with every leaf tested in place of (B2) at a block, so it does not use that no link has both ends in a block, which stays proved, Contraction.AtOne.CfgMixNets.notMem_of_mem_partnerLinking; otherwise the paper's (S4) computation is unchanged, and the conclusion, the weight prod 1/m!, is the paper's; at 184f0fb1, (S5), for the same uniform points, at every focus that accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's =[ ] among them, Contraction.AtOne.CfgMixNets.eq_one_meets_focus_hypotheses: with every atom read as P_f, one of the interpretations of Definition 8.17 at every focus that accepts [ ], Contraction.AtOne.CfgMixNets.freeInterpretation_mem, a switching of the par of the sequent that is not acyclic for the linking pi of (S4) has cycle data, a cycle through distinct blocks with distinct leaves, TranscendentalSyntax.ProofNets.CycleData.exists_of_not_linksAcyclic; the test with the star e w_{-t} w_{-t'} e^{[i^{-t}(y), o^{-t'}(y)]} on the two cycle leaves i and o, of signs t and t', of each block of the cycle, with the free tests of its other leaves, and the free tests at every other block, Contraction.AtOne.CfgMixNets.cycleBlockTest, is a sum of block tests, Contraction.UniformPoints.SlackInterpretation.starBlockTests, so by (B3) the point meets it in an accepted outcome; e^pi times the test is at least a positive multiple of the ring of the stars and the wires of the cycle, Contraction.AtOne.CfgMixNets.exists_smul_ringSeries_le, whose leaves executed give infinity [ ], Contraction.AtOne.CfgSeries.expect_ringSeries, so the outcome has the weight infinity at [ ], Contraction.AtOne.CfgSeries.expect_apply_one_eq_top, which the focus does not accept; so pi is acyclic at every switching, Contraction.AtOne.CfgMixNets.linksAcyclic_of_uniform, and a uniform point of a sequent with distinct leaves is e^pi for a mix net pi of the par of the sequent, Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform, at =[ ] Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_one; three differences from the paper: (i) the star on the two cycle leaves of each block of the cycle, with leaf tests elsewhere, instead of J_b on whole blocks; (ii) a lower bound on one cycle instead of the exact product over the components, with no Euler characteristic; (iii) the focus: any that accepts [ ] and accepts no outcome of weight infinity at [ ], the paper's =[ ] included; the conclusion, a mix net, is the paper's; the paper's J_b and its exact formula prod_C e^{-chi_C} sum_n (n!)^{-chi_C}, internal to the proof of (3), with no key of their own, are not in Lean: (S5) in Lean uses the lower bound on one cycle in their place; at b4aa8830, for 0 < lambda < infinity, the rescaling to =lambda[ ]: over every model of the rules, with the paper's exponent c, 0 at a positive leaf, 1 at a negative one, the sum at a tensor and the sum minus 1 at a par, Contraction.UniformPoints.scaleExponent, an interpretation whose points and tests at each leaf a are those of another moved by c(a) v and (1 - c(a)) v, for an invertible scalar v whose inverse is a scalar, Contraction.UniformPoints.SlackInterpretation.IsRescaling, has the points and tests of every formula F moved by c(F) v and (1 - c(F)) v, Contraction.UniformPoints.SlackInterpretation.IsRescaling.points_tests_eq, and when, of two classes of interpretations, each of the first class rescales one of the second, and each of the second is rescaled by one of the first, the uniform points of a nonempty sequent with distinct leaves in the two classes differ by c v, c the exponent of the par of the sequent, Contraction.UniformPoints.slackUniformPoints_eq_vadd; in one set of symbols, for these interpretations, with lambda[ ] as v, Contraction.AtOne.CfgSeries.smulUnit, and the paper's map, the tests divided by lambda, and its inverse, Contraction.AtOne.CfgSeries.AtomType.smulTests, the uniform points at every focus q are lambda^c times those at the focus that accepts Z when q accepts lambda Z, and so, at =lambda[ ], those at =[ ], Contraction.AtOne.CfgSeries.mem_slackUniformPoints_iff_smul and Contraction.AtOne.CfgSeries.mem_slackUniformPoints_eq_smul_one_iff_smul; c = 1 + t - |pi| for a linking pi of the leaves, t the number of tensors, as a linking has one pair per positive leaf, Contraction.UniformPoints.scaleExponent_eq_of_isLinking, and chi >= 1 for a mix net by the count of mix rules, TranscendentalSyntax.ProofNets.IsMixNet.tensors_lt_card; so, with (S5) at the rescaled focus, the converse of (3), one inclusion, at every focus that accepts lambda[ ] and accepts no outcome of weight infinity at [ ], and so at =lambda[ ]: a uniform point of a nonempty sequent with distinct leaves is lambda^{1 - chi} e^pi, written (lambda^{-1})^{|pi| - t - 1} e^pi, for a mix net pi of the par of the sequent, Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_smul and Contraction.AtOne.CfgMixNets.exists_isMixNet_of_uniform_eq_smul_one; with the inclusion from nets, (3) at =lambda[ ] for these sequents, Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_eq_smul_one_iff; six differences from the paper: (i) the rescaling at every focus q, between q and the focus that accepts Z when q accepts lambda Z, and the converse at every focus that accepts lambda[ ] and accepts no outcome of weight infinity at [ ], the paper's =lambda[ ] included; (ii) the paper's map and its inverse, the tests multiplied by lambda, so that the uniform points at the two foci correspond; (iii) the rescaling of the types over every model of the rules; (iv) c = 1 + t minus the number of positive leaves, with one pair per positive leaf, in place of the paper's count of leaves, tensors and pars; (v) lambda^{1 - chi} written (lambda^{-1})^{|pi| - t - 1}, with chi >= 1 by the count of mix rules, as in the inclusion from nets; (vi) the readings of (S1) to (S5), each the paper's own scope, so that none narrows the statement: one set of symbols, as Section 2.1 recalls that \"Paper I fixes a set Sym of symbols\" (s2-interfaces.tex 74-76 at 53df42cb), infinite by Definition 2.7 (390-391), the Lean holding for every type of symbols; every atom on one symbol, as \"an interpretation assigns to each atom a type of this kind on the interface {a}\" (Definition 5.1, s5-proofs.tex 113-121), over Kar(Cfg) \"each atom on ({a}, e^{w_a})\" (Definition 8.17, s8-configurations.tex 974-982), the identity id_{a} = e^{w_a} of Cfg (Definition 8.1, 112-119); and nonempty sequents with distinct leaves, through the par of the sequent, as \"a sequent, a nonempty list of formulas taken up to order, is the par of its formulas\" (s5-proofs.tex 42-43) and \"its interface has a symbol a_i for each leaf i\" (54-55); at e86ddec0, the converse of (2) at two invertible scalars: a type slack at a focus is slack at every larger one, Contraction.AtOne.CfgSeries.AtomType.mono, and, over every model of the rules, the types of the formulas and the points of a nonempty sequent do not depend on the focus, Contraction.UniformPoints.SlackInterpretation.seqPoints_cons_congr, so a uniform point of a nonempty sequent at a focus is one at every focus whose outcomes the first accepts, Contraction.AtOne.CfgSeries.slackUniformPoints_anti; at every focus that accepts lambda[ ] and mu[ ], 0 < lambda, mu < infinity, lambda different from mu, a uniform point of a nonempty sequent with distinct leaves is, by the converse of (3) at =lambda[ ] and at =mu[ ], (lambda^{-1})^{|pi| - t - 1} e^pi and (mu^{-1})^{|pi'| - t - 1} e^{pi'} for mix nets pi and pi' of the par of the sequent; |pi| = |pi'|, one pair per positive leaf, and the weights at [ ], Contraction.AtOne.CfgMixNets.smul_prod_wire_apply_one, give |pi| = t + 1, chi = 1, so pi is a proof net, TranscendentalSyntax.ProofNets.IsMixNet.isProofNet_of_card_eq, and the point is e^pi, Contraction.AtOne.CfgMixNets.exists_isProofNet_of_uniform_smul_ne; with the inclusion from nets, (2) at these foci, both inclusions, for these sequents, Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_iff_isProofNet_of_smul_ne; two differences from the paper: (a1) the paper reads pi' = pi off the support, the Lean compares the weights at [ ], with |pi| = |pi'| from one pair per positive leaf; (a2) the paper leaves implicit that chi = 1 makes pi a proof net; the Lean takes it from the count in the preamble of the proof, a proof of a mix net uses chi - 1 binary mixes, for a proof of the mix net, which exists by Fleury and Retor\\'e's theorem, as in the inclusion from mix nets of (3); at e21d1a85, a step of the converse of (2) in the paper's ladder case, over every model of the rules, for interpretations with the snake property: block tests from the split law at one leaf, the form of the paper's floors, Contraction.UniformPoints.SlackInterpretation.BlockTests.ofErase; when every point of a leaf meets every test of the leaf in one scalar s, Contraction.UniformPoints.SlackInterpretation.ExactLeafMeet, for a proof with linking pi and m counted mix rules of a sequent with distinct leaves, at every block b of every switching, the series of pi composed on the leaves outside b with a block test at each other block is m times s plus a sum of points of the leaves of b (the model's sum is the paper's product), by induction on the proof in place of the walk over the forest, Contraction.UniformPoints.SlackInterpretation.BlockTests.composite; at the block {o} of an atom component o, with m = chi - 1 for a proof of the mix net as in (a2), the paper's s^{chi - 1} p_{P_o}; with every block tested, (m + 1) times s, Contraction.UniformPoints.SlackInterpretation.BlockTests.execute_add_linkSeries_eq; at fa1d2cee, steps of the converse of (2) in the paper's ladder case, for any series s without literals: the ground pair, for ground terms c and c' and a series sigma without literals on a, E_a[sigma [a^t(c)] [a^{-t}(c')]] is sigma when c = c' and 0 otherwise, Contraction.AtOne.CfgSeries.expect_mul_single_groundPair; the ladder, with the codes c(P, T), read as (i, j) at a positive leaf and as (j + 1, i) at a negative one, Contraction.AtOne.CfgMixNets.ladderCode, ground, Contraction.AtOne.CfgMixNets.vars_ladderCode, and pairwise distinct, Contraction.AtOne.CfgMixNets.ladderCode_inj, the leaf points p_P, Contraction.AtOne.CfgMixNets.ladderPoint, and the leaf tests q_T, Contraction.AtOne.CfgMixNets.ladderTest, which meet in s, Contraction.AtOne.CfgMixNets.expect_ladderPoint_mul_ladderTest; every atom typed by the ladder gives an interpretation of Definition 8.17 at every focus that accepts s, Contraction.AtOne.CfgMixNets.ladderInterpretation_mem, with exact leaf meets in s, Contraction.AtOne.CfgMixNets.exactLeafMeet_ladderInterpretation; and the extraction, for products of leaf points over a block: for c without literals, c times the product of the p_{k_l} equals the product of the p_{j_l} only when c = [ ] and k = j, tested at a T with T >= k_l and T >= j_l for every l in the block, Contraction.AtOne.CfgMixNets.eq_one_of_mul_prod_ladderPoint_eq; at 769b7862, the block tests with floors of the ladder case: the floor of a leaf l of a block b at a tuple P, T_l = max(K, max of P_{l'} over the other leaves l' of b), Contraction.AtOne.CfgMixNets.ladderFloor, at which at most one leaf has P > T, Contraction.AtOne.CfgMixNets.card_filter_ladderFloor_lt_le_one; the block test of b with the floor K, Contraction.AtOne.CfgMixNets.floorTest, with the paper's weight s^{1 - #{l in b : P_l > T_l}}, Contraction.AtOne.CfgMixNets.floorWeight_eq_pow, and the leaf test q_K at one leaf, Contraction.AtOne.CfgMixNets.floorTest_singleton; composing it at a leaf l with the leaf point p_{P_0} gives the block test of b without l with the floor max(K, P_0), the exponents adding up, Contraction.AtOne.CfgMixNets.expect_ladderPoint_mul_floorTest; so these are block tests of the ladder interpretation, to which Lemma BT and the composite law apply, Contraction.AtOne.CfgMixNets.ladderBlockTests; at 071d0bf5, the converse of (2) in the paper's ladder case, and so (2): only [ ] divides [ ], Contraction.Configuration.eq_one_of_mul_eq_one, so if a b = [ ] for series a and b, then a and b are positive finite multiples of [ ], Contraction.AtOne.CfgSeries.eq_smul_one_of_mul_eq_one; a member of the sum of the leaf points of the ladder over a block (the model's sum is the paper's product) is a product of leaf points p_{k_l}, Contraction.AtOne.CfgMixNets.exists_eq_prod_ladderPoint; for a series c without literals and a mix net pi of the par of a sequent with distinct leaves, |pi| = t + n + 1, if c^n e^pi is a point when every atom is typed by the ladder of s, then c^n s^n = [ ]: at the root block b of the leftmost switching, with the block tests with the floor 0 at the other blocks, (B2) makes the composite a product of leaf points over b, the composite law makes it c^n s^n times another, and the extraction gives c^n s^n = [ ], Contraction.AtOne.CfgMixNets.pow_mul_pow_eq_one_of_mem_seqPoints; so, at every focus that accepts lambda[ ], 0 < lambda < infinity, and another scalar s, a uniform point of a nonempty sequent with distinct leaves is, by the converse of (3) at =lambda[ ], (lambda^{-1})^n e^pi for a mix net pi of the par of the sequent, n = chi - 1, and (lambda^{-1}[ ])^n s^n = [ ]; if n >= 1, then s is invertible, so s = mu[ ] with 0 < mu < infinity, and (mu/lambda)^n = 1 gives mu = lambda, which is excluded; so chi = 1, pi is a proof net and the point is e^pi, Contraction.AtOne.CfgMixNets.exists_isProofNet_of_uniform; with the inclusion from nets, (2), both inclusions, for these sequents, Contraction.AtOne.CfgMixNets.mem_slackUniformPoints_iff_isProofNet; the hypotheses are the paper's: its scalars are the series without literals, Contraction.AtOne.InterfaceCfg.scalarEquiv, the scalars of the model, Contraction.AtOne.CfgSeries.isScalar_iff, and a focus is a predicate on the scalars (s3-observation.tex 79), read on series and applied to scalars only; the model is the paper's Cfg itself: its series have weights in [0, infinity], Contraction.AtOne.CfgSeries, its execution on R is E_R, Contraction.AtOne.CfgSeries.execute_eq, and, read in Sym for interfaces with no common symbol, as the paper relabels interfaces that share symbols, the morphisms R -> S of Cfg are the series that lie on R* (x) S, Contraction.AtOne.InterfaceCfg.homEquiv, Z' o Z = E_S[Z . Z'], Contraction.AtOne.InterfaceCfg.toSym_comp, which is the execution on S, Contraction.AtOne.InterfaceCfg.toSym_comp_execute, id_R = e^{w_R}, Contraction.AtOne.InterfaceCfg.toSym_id, and Z (x) Z' = Z . Z', Contraction.AtOne.InterfaceCfg.toSym_tensorHom_of_disjoint, for every type of symbols, so for the paper's infinite Sym; and the types of formulas with distinct leaves in this model, read in Sym, are the slack types of Definition 8.13 over Cfg, with the par defined directly in place of (A* (x) B*)*, as in the status of Definition 8.13, Contraction.AtOne.CalculusCfg.mem_formulaType_iff; six differences from the paper's proof: (b1) one ladder argument covers every scalar s other than lambda[ ], invertible or not, where the paper uses it for the s that are not invertible; (b2) (B2) is applied at any block of any switching, here the root block of the leftmost switching, not at an atom component, so the paper's case without an atom component, its cut with e^rho and Theorem 8.3(3) are not used; (b3) the composite s^{chi - 1} prod_{l in b} p_{k_l} is computed by induction on a proof of the mix net with its chi - 1 mix rules counted, which exists by Fleury and Retor\\'e's theorem, through the snake property and the split law of the floors, not by the walk over the forest; (b4) lambda^{1 - chi} s^{chi - 1} = [ ] is read off by testing with ground literals of the codes at a T with T >= k_l and T >= j_l, and then chi >= 2 would make s invertible, so s = mu[ ] with mu = lambda, which is excluded, with the lemma on a b = [ ] for all series; (b5) the codes are numerals on the symbol o, the weight s^{1 - #{l in b : P_l > T_l}} is written as s if no leaf has P > T and [ ] otherwise, and tau_S is a family of block tests of Lemma BT, with the split law from the one-leaf split; (b6) the readings of (vi) above; no item of the theorem stays by hand: of the paper's proof, only J_b and its exact formula, internal to the proof of (3), are not in Lean, as in the differences of (S5)",
    "lean": [
     {
      "name": "ProofNets.Sequent.par",
@@ -16193,7 +16193,7 @@
     {
      "file": "sections/app-proofs-configurations.tex",
      "line": 2541,
-     "end_line": 2583
+     "end_line": 2586
     }
    ],
    "cites": [
@@ -16217,7 +16217,7 @@
     "cfg:lem-reading"
    ],
    "fingerprint": "5edb2c4edbaf91f4",
-   "proof_fingerprint": "872438fa264e19c7",
+   "proof_fingerprint": "2e0069934c7ec399",
    "statement": "For every object $B$ of $\\Kar(\\Cfg)$ there are morphisms $J^B_n \\colon\nB^{\\otimes n} \\to {!B}$, $n \\ge 0$, invariant under the symmetries of\n$B^{\\otimes n}$, with\n\\begin{leftdisplay}\n&\\textstyle\\sum_{n \\ge 0} J^B_n \\circ Q^B_n = \\mathrm{id}_{!B}, \\qquad\n  Q^B_n \\circ J^B_n = P_n, \\qquad Q^B_n \\circ J^B_j = \\zs \\quad (n \\ne\n  j).\n\\end{leftdisplay}\nSo $u^! = \\sum_n J^B_n \\circ u^{\\otimes n}$ for every point $u$ of $B$,\nand ${!f} \\circ J^B_n = J^C_n \\circ f^{\\otimes n}$ for every morphism $f\n\\colon B \\to C$.",
    "checks": []
   },
@@ -16239,12 +16239,12 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2650,
-     "end_line": 2670
+     "line": 2654,
+     "end_line": 2678
     }
    ],
    "cites": [
-    "cfg:thm-sound"
+    "cfg:lem-unit-proofs"
    ],
    "cites_sections": [],
    "cited_by": [
@@ -16255,7 +16255,7 @@
     "cfg:lem-reading"
    ],
    "fingerprint": "ea02d6743e9ff066",
-   "proof_fingerprint": "5d4e084c5112639b",
+   "proof_fingerprint": "ae82554152cf4820",
    "statement": "Let $j_1, \\dots, j_n \\ge 0$ and $k \\ge 1$, and let $\\alpha^{\\otimes k}$\nbe a tensor of $k$ occurrences of $\\alpha$, in any bracketing. The series\nof the cut-free proofs of ${!^{j_1}\\alpha}, \\dots, {!^{j_n}\\alpha} \\vdash\n\\alpha^{\\otimes k}$ in intuitionistic MELL are exactly the morphisms\n$\\sigma \\circ (Q_{T_1} \\otimes \\dots \\otimes Q_{T_n})$, for trees $T_i$\nof depth $j_i$ with $k$ leaves in all and a bijection $\\sigma$ from their\nleaves to the atoms of the conclusion.",
    "checks": []
   },
@@ -16277,16 +16277,16 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2673,
-     "end_line": 2781
+     "line": 2681,
+     "end_line": 2792
     }
    ],
    "cites": [
     "cfg:lem-tensor-proofs",
     "cfg:prop-rigid",
     "cfg:lem-wires",
-    "cfg:thm-sound",
-    "cfg:prop-slack",
+    "cfg:lem-unit-proofs",
+    "cfg:def-types",
     "cfg:lem-merging",
     "cfg:rem-countable-biproduct"
    ],
@@ -16301,7 +16301,7 @@
     "cfg:lem-uniform-responses"
    ],
    "fingerprint": "609f62077aec502d",
-   "proof_fingerprint": "ff7cf5c2010fbfbf",
+   "proof_fingerprint": "b36c824ef7f5c9ba",
    "statement": "Consider \\slack\\ types over $\\Kar(\\Cfg)$, and $d, m \\ge 1$.\n\\begin{enumerate}\n\\item At every focus and for every lift, $Q_m$ is the only uniform point\n  of ${!\\alpha} \\vdash \\alpha^{\\otimes m}$, and the series of each of its\n  proofs.\n\\item At every focus that accepts a scalar other than $\\zs$, the uniform\n  points of ${!^d\\alpha} \\vdash \\alpha^{\\otimes m}$ for the count lift\n  are exactly the series $\\sigma \\circ Q_T$ of its cut-free proofs, for\n  the trees $T$ of depth $d$ with $m$ leaves and the bijections $\\sigma$\n  of Lemma~\\ref{cfg:lem-tensor-proofs}.\n\\end{enumerate}",
    "checks": []
   },
@@ -16351,8 +16351,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2784,
-     "end_line": 2822
+     "line": 2795,
+     "end_line": 2833
     }
    ],
    "cites": [
@@ -16390,8 +16390,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2852,
-     "end_line": 2886
+     "line": 2863,
+     "end_line": 2897
     }
    ],
    "cites": [
@@ -16428,8 +16428,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2889,
-     "end_line": 2966
+     "line": 2900,
+     "end_line": 2977
     }
    ],
    "cites": [
@@ -16471,8 +16471,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2969,
-     "end_line": 3011
+     "line": 2980,
+     "end_line": 3022
     }
    ],
    "cites": [
@@ -16510,8 +16510,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3014,
-     "end_line": 3087
+     "line": 3025,
+     "end_line": 3098
     }
    ],
    "cites": [
@@ -16549,8 +16549,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3090,
-     "end_line": 3218
+     "line": 3101,
+     "end_line": 3229
     }
    ],
    "cites": [
@@ -16585,8 +16585,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3221,
-     "end_line": 3269
+     "line": 3232,
+     "end_line": 3280
     }
    ],
    "cites": [
@@ -16661,8 +16661,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3272,
-     "end_line": 3320
+     "line": 3283,
+     "end_line": 3331
     }
    ],
    "cites": [
@@ -16698,8 +16698,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3434,
-     "end_line": 3689
+     "line": 3445,
+     "end_line": 3700
     }
    ],
    "cites": [
@@ -16761,8 +16761,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3692,
-     "end_line": 3718
+     "line": 3703,
+     "end_line": 3729
     }
    ],
    "cites": [
@@ -16799,8 +16799,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4099,
-     "end_line": 4170
+     "line": 4110,
+     "end_line": 4181
     }
    ],
    "cites": [
@@ -16844,8 +16844,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4173,
-     "end_line": 4252
+     "line": 4184,
+     "end_line": 4263
     }
    ],
    "cites": [
@@ -16890,8 +16890,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4341,
-     "end_line": 4454
+     "line": 4352,
+     "end_line": 4465
     }
    ],
    "cites": [
@@ -16931,8 +16931,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4457,
-     "end_line": 4501
+     "line": 4468,
+     "end_line": 4512
     }
    ],
    "cites": [
@@ -17009,8 +17009,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4504,
-     "end_line": 4524
+     "line": 4515,
+     "end_line": 4535
     }
    ],
    "cites": [
@@ -17083,8 +17083,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4527,
-     "end_line": 4559
+     "line": 4538,
+     "end_line": 4570
     }
    ],
    "cites": [
@@ -17124,8 +17124,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4562,
-     "end_line": 4599
+     "line": 4573,
+     "end_line": 4610
     }
    ],
    "cites": [],
@@ -17158,8 +17158,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4602,
-     "end_line": 4784
+     "line": 4613,
+     "end_line": 4795
     }
    ],
    "cites": [
@@ -17207,8 +17207,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4787,
-     "end_line": 4799
+     "line": 4798,
+     "end_line": 4810
     }
    ],
    "cites": [
@@ -17244,8 +17244,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4802,
-     "end_line": 4828
+     "line": 4813,
+     "end_line": 4839
     }
    ],
    "cites": [
@@ -17321,8 +17321,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4831,
-     "end_line": 4852
+     "line": 4842,
+     "end_line": 4863
     }
    ],
    "cites": [
@@ -17360,8 +17360,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4855,
-     "end_line": 4875
+     "line": 4866,
+     "end_line": 4886
     }
    ],
    "cites": [
@@ -17397,8 +17397,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4878,
-     "end_line": 4893
+     "line": 4889,
+     "end_line": 4904
     }
    ],
    "cites": [
@@ -17474,8 +17474,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4896,
-     "end_line": 4919
+     "line": 4907,
+     "end_line": 4930
     }
    ],
    "cites": [],
@@ -17507,8 +17507,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4922,
-     "end_line": 4966
+     "line": 4933,
+     "end_line": 4977
     }
    ],
    "cites": [
@@ -17546,8 +17546,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4969,
-     "end_line": 4996
+     "line": 4980,
+     "end_line": 5007
     }
    ],
    "cites": [
@@ -17586,8 +17586,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4999,
-     "end_line": 5022
+     "line": 5010,
+     "end_line": 5033
     }
    ],
    "cites": [
@@ -17681,8 +17681,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5025,
-     "end_line": 5133
+     "line": 5036,
+     "end_line": 5144
     }
    ],
    "cites": [
@@ -17751,8 +17751,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5136,
-     "end_line": 5187
+     "line": 5147,
+     "end_line": 5198
     }
    ],
    "cites": [
@@ -17786,8 +17786,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5190,
-     "end_line": 5263
+     "line": 5201,
+     "end_line": 5274
     }
    ],
    "cites": [
@@ -17848,8 +17848,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5266,
-     "end_line": 5312
+     "line": 5277,
+     "end_line": 5323
     }
    ],
    "cites": [
@@ -17885,8 +17885,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5315,
-     "end_line": 5337
+     "line": 5326,
+     "end_line": 5348
     }
    ],
    "cites": [],
@@ -17918,8 +17918,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5340,
-     "end_line": 5402
+     "line": 5351,
+     "end_line": 5413
     }
    ],
    "cites": [
@@ -17959,8 +17959,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5405,
-     "end_line": 5498
+     "line": 5416,
+     "end_line": 5509
     }
    ],
    "cites": [
@@ -18052,8 +18052,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5501,
-     "end_line": 5629
+     "line": 5512,
+     "end_line": 5640
     }
    ],
    "cites": [
@@ -18086,8 +18086,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5632,
-     "end_line": 5749
+     "line": 5643,
+     "end_line": 5760
     }
    ],
    "cites": [
@@ -18126,8 +18126,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5752,
-     "end_line": 5788
+     "line": 5763,
+     "end_line": 5799
     }
    ],
    "cites": [
@@ -18163,8 +18163,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 5791,
-     "end_line": 5916
+     "line": 5802,
+     "end_line": 5927
     }
    ],
    "cites": [
@@ -18586,8 +18586,8 @@
    "title": "Points force wires",
    "label": "cfg:lem-wires",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 2600,
-   "end_line": 2608,
+   "line": 2604,
+   "end_line": 2612,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18596,8 +18596,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 2611,
-     "end_line": 2647
+     "line": 2615,
+     "end_line": 2651
     }
    ],
    "cites": [],
@@ -18608,7 +18608,7 @@
     "cfg:lem-uniform-responses"
    ],
    "fingerprint": "7f41c2e417cd4516",
-   "proof_fingerprint": "ef52ebfe00510297",
+   "proof_fingerprint": "13840321db51e13d",
    "statement": "Let $d, m \\ge 0$, and let $g \\colon B_d \\to A^{\\otimes m}$ be a morphism\nof $\\Kar(\\Cfg)$ with $g \\circ u_d = u^{\\otimes m}$ for every series $u$\non $\\{\\sy a\\}$. Then $g \\circ J_T = \\zs$ for every tree $T$ of depth $d$\nwith $|T| \\ne m$, and $S := \\sum_{|T| = m} g \\circ J_T$ satisfies $S \\circ\nP_m = P_m$. So $g \\circ J_T \\le m! \\, P_m$: each configuration of $g \\circ\nJ_T$ is a product of wires, each joining a leaf of $T$ to the output\nthat one bijection assigns to it.",
    "checks": []
   },
@@ -18620,8 +18620,8 @@
    "title": "Forest templates",
    "label": "cfg:lem-forest-templates",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3363,
-   "end_line": 3387,
+   "line": 3374,
+   "end_line": 3398,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18630,8 +18630,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3390,
-     "end_line": 3431
+     "line": 3401,
+     "end_line": 3442
     }
    ],
    "cites": [],
@@ -18654,8 +18654,8 @@
    "title": "Readings",
    "label": "cfg:lem-reading",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3759,
-   "end_line": 3776,
+   "line": 3770,
+   "end_line": 3787,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18664,8 +18664,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3779,
-     "end_line": 3850
+     "line": 3790,
+     "end_line": 3861
     }
    ],
    "cites": [
@@ -18698,8 +18698,8 @@
    "title": "The forest lift gives a response function",
    "label": "cfg:lem-uniform-responses",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3852,
-   "end_line": 3862,
+   "line": 3863,
+   "end_line": 3873,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18708,8 +18708,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3865,
-     "end_line": 3918
+     "line": 3876,
+     "end_line": 3929
     }
    ],
    "cites": [
@@ -18735,8 +18735,8 @@
    "title": "Square roots",
    "label": "cfg:lem-square-roots",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3924,
-   "end_line": 3927,
+   "line": 3935,
+   "end_line": 3938,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18745,8 +18745,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3930,
-     "end_line": 3944
+     "line": 3941,
+     "end_line": 3955
     }
    ],
    "cites": [],
@@ -18765,8 +18765,8 @@
    "title": "Sizes of generated laws",
    "label": "cfg:lem-generated",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 3961,
-   "end_line": 3972,
+   "line": 3972,
+   "end_line": 3983,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18775,8 +18775,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 3975,
-     "end_line": 4018
+     "line": 3986,
+     "end_line": 4029
     }
    ],
    "cites": [],
@@ -18798,8 +18798,8 @@
    "title": "Chains",
    "label": "cfg:lem-chain",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4020,
-   "end_line": 4025,
+   "line": 4031,
+   "end_line": 4036,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18808,8 +18808,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4028,
-     "end_line": 4063
+     "line": 4039,
+     "end_line": 4074
     }
    ],
    "cites": [
@@ -18832,8 +18832,8 @@
    "title": "From chains to templates",
    "label": "cfg:lem-global",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4065,
-   "end_line": 4069,
+   "line": 4076,
+   "end_line": 4080,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18842,8 +18842,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4072,
-     "end_line": 4096
+     "line": 4083,
+     "end_line": 4107
     }
    ],
    "cites": [
@@ -18866,8 +18866,8 @@
    "title": "Compounds",
    "label": "cfg:lem-compounds",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4270,
-   "end_line": 4278,
+   "line": 4281,
+   "end_line": 4289,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18876,8 +18876,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4281,
-     "end_line": 4298
+     "line": 4292,
+     "end_line": 4309
     }
    ],
    "cites": [],
@@ -18898,8 +18898,8 @@
    "title": "Balanced blocks",
    "label": "cfg:lem-balanced-blocks",
    "file": "sections/app-proofs-configurations.tex",
-   "line": 4300,
-   "end_line": 4308,
+   "line": 4311,
+   "end_line": 4319,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:configurations}",
    "status_class": "by hand",
@@ -18908,8 +18908,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-configurations.tex",
-     "line": 4311,
-     "end_line": 4338
+     "line": 4322,
+     "end_line": 4349
     }
    ],
    "cites": [],
