@@ -5,9 +5,8 @@ import TranscendentalSyntaxMathlib.Width.PrunedUnifiers
 # The site graph
 
 The site graph of a matching, from Paper IV (Resources) at main 2318641a, Appendix A.6 ("Forced
-labels"), before Lemma A.29, "Forced labels" (RES-114), with the first step of its proof. Lemma
-A.29 itself is in `Width/ForcedLabels.lean`, and Lemma A.30, "Paths and runs" (RES-115), in
-`Width/SitePaths.lean`.
+labels"), before Lemma A.29, "Forced labels" (RES-114). Lemma A.29 itself is in
+`Width/ForcedLabels.lean`, and Lemma A.30, "Paths and runs" (RES-115), in `Width/SitePaths.lean`.
 
 * **Sites and labels** (`SiteLabel`, `labelOf`, `LabelledSite`): a site of `Γ` is an occurrence
   `(γ, r)` with an address `ω`. It is labelled when the argument `t_r^γ` has at `ω` a subterm that
@@ -18,14 +17,13 @@ A.29 itself is in `Width/ForcedLabels.lean`, and Lemma A.30, "Paths and runs" (R
   label is forced at a site when a path of moves joins a labelled site with that label to it. The
   moves go both ways (`SiteMove.symm`), and no sharing move leaves a labelled site
   (`LabelledSite.not_share`).
-* **Pairs above forced labels** (`ForcedAt.parent`): a label forced at a site forces `pair` at its
-  parent, the first step of the proof of Lemma A.29.
 
-**Positions.** The sites here lie at the positions whose literals have a symbol in `R`, as in
-`Width/PrunedUnifiers.lean`: a labelled site and the two places of a sharing move are on `R`. The
-paper's sites lie at every position. They are the sites for the predicate true, and a matching on
-`R` is a matching on it (`IsMatching.mono`); at an occurrence on `R`, the two notions agree
-(`TermAt.of_onR`).
+**Positions.** The sites lie at the positions on `R`, those whose literals have a symbol in `R`:
+Section 7 of the paper defines the positions, their arguments `t_r` and their partners there
+only, and `Width/PrunedUnifiers.lean` reads its sites in the same way. A labelled site and the two
+places of a sharing move are on `R`. A variant takes the sites at every position: they are the
+sites for the predicate true, and a matching on `R` is a matching on it (`IsMatching.mono`); at
+an occurrence on `R`, the two notions agree (`TermAt.of_onR`).
 
 **Addresses** are read from the place up to the root, as in `Width/Rounds.lean`: the child `b` of
 the site at `ω` is at `b :: ω`, and the paper's `ω₁ω`, `ω₁` first from the root, is `ω ++ ω₁`.
@@ -104,7 +102,7 @@ variable {P : ι → Clause Symbol} {R : Symbol → Prop} {Γ : TranscendentalSy
   {s s' : Occurrence × Address} {ℓ : SiteLabel Symbol}
 
 /-- A matching on `R` is a matching on every larger predicate, such as the predicate true, whose
-sites are the paper's sites at every position. -/
+sites lie at every position. -/
 theorem IsMatching.mono {R' : Symbol → Prop} (hR : ∀ a, R a → R' a) (hΓ : IsMatching P R Γ) :
     IsMatching P R' Γ where
   partners l hl := by
@@ -159,63 +157,6 @@ theorem LabelledSite.not_share {x : Nat} {t : Occurrence × Address} {ζ : Addre
   exact nomatch hl
 
 end Paths
-
-/-! ## Pairs above forced labels -/
-
-section Parents
-
-variable {P : ι → Clause Symbol} {R : Symbol → Prop} {Γ : TranscendentalSyntax.Interaction ι}
-
-/-- Above a subterm of an argument, at a nonempty distance, the argument has a pair. -/
-theorem TermAt.labelledSite_pair {o : Occurrence} {κ ω : Address} {u : Term Symbol}
-    (hκ : κ ≠ []) (h : TermAt P R Γ ⟨o, κ ++ ω⟩ u) : LabelledSite P R Γ (o, ω) .pair := by
-  obtain ⟨a, ha, hR, hu⟩ := h
-  change subtermAt (a.arg.rename (slot o.inst)) (κ ++ ω) = some u at hu
-  rw [subtermAt_append] at hu
-  obtain ⟨v, hv, hvu⟩ := Option.bind_eq_some_iff.mp hu
-  cases v with
-  | var y => exact absurd (eq_nil_of_subtermAt_eq_some rfl hvu) hκ
-  | symbol b => exact absurd (eq_nil_of_subtermAt_eq_some rfl hvu) hκ
-  | pair l r => exact ⟨_, ⟨a, ha, hR, hv⟩, rfl⟩
-
-/-- **A label forced at a site forces `pair` at its parent** (proof of Lemma A.29). At a labelled
-site the parent is a pair of the argument. The property passes along link moves, which keep the
-addresses, and along sharing moves: the parent of a site below a place of a variable is below the
-place, or is the pair just above it. -/
-theorem ForcedAt.parent {ℓ : SiteLabel Symbol} {o : Occurrence} {b : Bool} {ω : Address}
-    (h : ForcedAt P R Γ (o, b :: ω) ℓ) : ForcedAt P R Γ (o, ω) .pair := by
-  obtain ⟨s₀, h₀, hp⟩ := h
-  suffices key : ∀ s, Relation.ReflTransGen (SiteMove P R Γ) s₀ s → ∀ o' b' ω',
-      s = (o', b' :: ω') → ForcedAt P R Γ (o', ω') .pair from key _ hp o b ω rfl
-  intro s hs
-  induction hs with
-  | refl =>
-    rintro o' b' ω' rfl
-    obtain ⟨u, hu, -⟩ := h₀
-    exact (TermAt.labelledSite_pair (κ := [b']) (List.cons_ne_nil _ _) hu).forcedAt
-  | tail _ hm ih =>
-    intro o' b' ω' hs₂
-    cases hm with
-    | @link o₁ o₂ ω₁ hl =>
-      obtain ⟨rfl, rfl⟩ := Prod.mk.inj hs₂
-      exact (ih o₁ b' ω' rfl).of_move (.link hl)
-    | @share x t t' ζ ht ht' hne =>
-      obtain ⟨h₁, h₂⟩ := Prod.mk.inj hs₂
-      cases ζ with
-      | nil =>
-        rw [List.nil_append] at h₂
-        have hu : TermAt P R Γ ⟨o', [b'] ++ ω'⟩ (.var x) := by
-          rw [← h₁, List.singleton_append, ← h₂]
-          exact ht'
-        exact (TermAt.labelledSite_pair (List.cons_ne_nil _ _) hu).forcedAt
-      | cons c ζ' =>
-        rw [List.cons_append, List.cons.injEq] at h₂
-        obtain ⟨rfl, h₂⟩ := h₂
-        have hm' : SiteMove P R Γ (t.1, ζ' ++ t.2) (t'.1, ζ' ++ t'.2) := .share ζ' ht ht' hne
-        rw [h₁, h₂] at hm'
-        exact (ih t.1 c (ζ' ++ t.2) rfl).of_move hm'
-
-end Parents
 
 end Matchings
 end Contraction

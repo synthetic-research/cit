@@ -14,27 +14,29 @@ most `n + 1`. The site graph is in `Width/SiteGraphs.lean`.
   with its label. So a label forced at a site is the label of its value, and the site lies no
   deeper than the height of its argument under `θ`.
 * **If** (`exists_unifier_of_forced`, `exists_ground_unifier_of_forced`): the term of the forced
-  labels `t̄_{γ, r}` (`forcedTerm`) holds, at every address at which a label is forced, that
-  label, and `nil` below; a label forced at a site forces `pair` at its parent
-  (`ForcedAt.parent`), so these addresses form a tree. Each variable takes the subterm of `t̄` at
-  one of its places, the same at all of them (`forcedSubst_eq`). Then `t_r^γ[σ] = t̄_{γ, r}`
-  (`subst_forcedSubst`), and linked occurrences have one `t̄`, as link moves join their sites.
-* **Lemma A.29** (`solvable_iff_forced`), and as printed, with the sites at every position
-  (`solvable_iff_forced_everywhere`, `exists_ground_unifier_of_forced_everywhere`).
+  labels `t̄_{γ, r}` (`forcedTerm`) is built from the root down: a pair where `pair` is forced, the
+  symbol where a symbol is forced, and `nil` where no label is. Each variable takes the term of
+  the forced labels at one of its places, the same at all of them (`forcedSubst_eq`). Then
+  `t_r^γ[σ] = t̄_{γ, r}`, by induction on the argument (`subst_forcedSubst`), and linked
+  occurrences have one `t̄`, as link moves join their sites.
+* **Lemma A.29** (`solvable_iff_forced`, `exists_ground_unifier_of_forced`), with the sites on
+  `R`; and a variant with the sites at every position (`solvable_iff_forced_everywhere`,
+  `exists_ground_unifier_of_forced_everywhere`).
 
 **Readings.** The paper takes a ground unifier for the "only if"; any unifier will do here. The
 paper's `nil` is any term `e` here: `σ` is a unifier for every `e`, ground when `e` is ground, and
 within height `n + 1` when `e` has height `0`. A symbol `c` gives the paper's statement, and the
 variable `0` gives the "if" of the equivalence with no symbol at hand. The sites lie at the
-positions on `R`; the predicate true gives the paper's sites, at every position, and then the
-height bound covers every argument.
+positions on `R`, as in Section 7 of the paper. In the variant, the sites for the predicate true
+lie at every position, and the height bound covers every argument.
 
 **Addresses** are read from the place up to the root, as in `Width/Rounds.lean`.
 
 Uses, from the core: `Interaction` with `literal`, `argument`, `equations` and `occurrences`,
 `Interaction.argument_eq_some`, `Interaction.solves_equations_iff`,
-`Interaction.mem_occurrences_iff`, `Interaction.literal_eq_some`, `slot`, `Term.Absent`,
-`Term.rename`, `Term.subst`, `height`. From this package: `Width/SiteGraphs.lean` (`SiteLabel`,
+`Interaction.mem_occurrences_iff`, `Interaction.literal_eq_some`, `slot`, `Solves`,
+`Term.Absent`, `Term.rename`, `Term.subst`, `Term.subst_pair`, `Term.subst_symbol`,
+`Term.subst_var`, `height`. From this package: `Width/SiteGraphs.lean` (`SiteLabel`,
 `labelOf`, `labelOf_subst`, `LabelledSite`, `SiteMove`, `ForcedAt`, `SiteMove.symm`,
 `LabelledSite.forcedAt`, `ForcedAt.of_move`, `IsMatching.mono`), `Width/Rounds.lean` (`Address`,
 `subtermAt`, `child?`, `length_add_height_le`), `Width/AddressAutomaton.lean`
@@ -453,10 +455,10 @@ theorem solvable_iff_forced (hΓ : IsMatching P R Γ) :
   · rintro ⟨hU, n, hB⟩
     exact ⟨_, (exists_unifier_of_forced (n := n) hΓ (.var 0) hU hB).1⟩
 
-/-! ## Lemma A.29 as printed: the sites at every position -/
+/-! ## A variant: the sites at every position -/
 
-/-- **Lemma A.29 as printed, the equivalence** ("Forced labels", RES-114): with the paper's sites,
-at every position, the sites for the predicate true, of which a matching on `R` is a matching. -/
+/-- **Lemma A.29 with the sites at every position, the equivalence** (a variant of "Forced
+labels", RES-114): the sites for the predicate true, of which a matching on `R` is a matching. -/
 theorem solvable_iff_forced_everywhere (hΓ : IsMatching P R Γ) :
     (∃ θ, Solves (Γ.equations P) θ) ↔
       (∀ s ℓ ℓ', ForcedAt P (fun _ => True) Γ s ℓ →
@@ -464,8 +466,8 @@ theorem solvable_iff_forced_everywhere (hΓ : IsMatching P R Γ) :
         ∃ n, ∀ s ℓ, ForcedAt P (fun _ => True) Γ s ℓ → s.2.length ≤ n :=
   solvable_iff_forced (hΓ.mono fun _ _ => trivial)
 
-/-- **Lemma A.29 as printed, the bound** ("Forced labels", RES-114): with the paper's sites, at
-every position, the ground unifier bounds every argument, on `R` or not, by `n + 1`. -/
+/-- **Lemma A.29 with the sites at every position, the bound** (a variant of "Forced labels",
+RES-114): the ground unifier bounds every argument, on `R` or not, by `n + 1`. -/
 theorem exists_ground_unifier_of_forced_everywhere (c : Symbol) (hΓ : IsMatching P R Γ)
     (hU : ∀ s ℓ ℓ', ForcedAt P (fun _ => True) Γ s ℓ → ForcedAt P (fun _ => True) Γ s ℓ' → ℓ = ℓ')
     (hB : ∀ s ℓ, ForcedAt P (fun _ => True) Γ s ℓ → s.2.length ≤ n) :
