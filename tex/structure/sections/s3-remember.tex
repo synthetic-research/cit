@@ -432,7 +432,19 @@ requirement $\selr$:
   occurrences is a morphism $\res(\Gamma) \to \res(\Gamma')$ of $\Rc$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: for two programmes on the same indices, the
+% instances kept and at each index a renaming of its labelled list that
+% keeps the labels (Contraction.LabelledRenaming): (1)
+% Contraction.complementary_labels_movePositions_iff,
+% Contraction.connected_movePositions_iff,
+% Contraction.solvable_movePositions_iff,
+% Contraction.completeRelative_movePositions_iff; (2) read as residuals
+% that are variants, with a permutation of the unlinked occurrences,
+% Contraction.residualWith_movePositions_perm,
+% Contraction.residual_variant_movePositions, at main 94b812d3; by hand:
+% other bijections of the instances, morphisms that rename labels or
+% depend on the instance, and the map of occurrences itself as the
+% morphism of (2), proof in the paper
 
 The renamings of the instances combine into one renaming $\rho$ of the
 variables of $\Gamma$, which carries $E(\Gamma)$ onto $E(\Gamma')$; so the
