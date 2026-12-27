@@ -1,14 +1,12 @@
 import Mathlib.Algebra.Group.Action.Sigma
 import Mathlib.Algebra.Group.ConjFinite
 import Mathlib.Algebra.Group.Subgroup.Finite
+import Mathlib.CategoryTheory.Endomorphism
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.GroupTheory.GroupAction.FixedPoints
-import Mathlib.GroupTheory.Index
-import Mathlib.GroupTheory.GroupAction.ConjAct
 import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.GroupTheory.Index
 import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Algebra.Group.Pointwise.Set.Card
-import Mathlib.CategoryTheory.Endomorphism
 import Mathlib.Tactic.Group
 import TranscendentalSyntaxMathlib.Algebra.GroupoidSeries
 import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
@@ -16,7 +14,92 @@ import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 /-!
 # Framed fibres and characters
 
-Draft.
+Paper I (Structure), Section "Counts": Definition "Framed fibres and characters" (STR-125), with
+the claims of the paragraphs around it, the lemma on cosets (STR-126), and the count of classes
+displayed in Corollary "Factoring" (STR-128), for a groupoid `X` over any groupoid `B`.
+
+* `IsGassmannEquivalent H H'`: **Gassmann equivalence** in `G`, `|H ∩ C| = |H' ∩ C|` for every
+  conjugacy class `C` of `G`. `IsGassmannEquivalent.natCard_eq`: then `|H| = |H'|`, summing over
+  the classes (`natCard_eq_finsum_inter_carrier`). `isGassmannEquivalent_iff_natCard_fixedBy`:
+  `H` and `H'` are Gassmann equivalent exactly when every element of `G` fixes as many cosets of
+  `H` as of `H'`, that is when the permutation characters on the cosets agree.
+* `natCard_fixedBy_quotient_mul_natCard`: **fixed cosets**, `|Fix_y(G/H)| |H| = |C(y)| |H ∩ y^G|`,
+  with `C(y)` the centraliser and `y^G` the conjugacy class of `y`: a coset `gH` is fixed by `y`
+  exactly when `g⁻¹ y g ∈ H` (`mk_mem_fixedBy_quotient_iff`), and each element of `H ∩ y^G` is
+  `g⁻¹ y g` for `|C(y)|` elements `g` (`natCard_conj_eq`). With `y = 1` and with `H = G`:
+  `natCard_fixedBy_one_quotient_mul_natCard`, `natCard_centralizer_mul_natCard_conjugatesOf`, and
+  so `natCard_inter_conjugatesOf_mul`, `|H ∩ y^G| |Fix_1(G/H)| = |Fix_y(G/H)| |y^G|`.
+* `sigmaQuotientEquiv`, `sigmaQuotientEquiv_smul`: a `G`-set is the disjoint union of sets of
+  cosets `G/H i`, as `G`-sets, along an invariant map whose fibres are the orbits of points `b i`
+  with stabilisers `H i`. `fixedByEquiv` and `natCard_fixedBy_sigma` count the fixed points.
+* `GroupoidOver.FramedPair`, `FramedPair.Rel`, `GroupoidOver.FramedFibre` with the action of
+  `Aut(K)`, `GroupoidOver.character` and `GroupoidOver.characterSeries`: **Definition "Framed
+  fibres and characters"**: a frame of `x` by `K` is a morphism `ψ : K ⟶ p(x)` of `B`, `F_X(n, K)`
+  is the set of the classes of the pairs `(x, ψ)` with `x` of degree `n`, `y ∈ Aut(K)` sends the
+  class of `(x, ψ)` to that of `(x, ψ y⁻¹)`, and `χ_X(n, K; y)` is the number of fixed points.
+* The paragraph after the definition: `finite_framedFibre`, the framed fibre is finite;
+  `framedFibreCongr`, `framedFibreCongr_smul` and `character_autMulEquivOfIso`, a morphism
+  `k : K ≅ K'` of `B` gives a bijection `F_X(n, K) ≃ F_X(n, K')` that carries the action of `y` to
+  that of `k y k⁻¹`, so `χ_X(n, K'; k y k⁻¹) = χ_X(n, K; y)`; `character_conj` and
+  `character_eq_of_isConj`, so the character is a class function. `framedImage`, `stabilizer_mk`:
+  the framed image `ψ⁻¹ p(Aut x) ψ ≤ Aut(K)` is the stabiliser of the class of `(x, ψ)`;
+  `exists_framedImage_eq_map_conj`: it is determined up to conjugacy.
+* `classesOver`, `framedFibreEquiv`, `framedFibreEquiv_smul`, `character_eq_finsum` and
+  `character_eq_finsum_div`: **the lemma on cosets**, for every choice of a framed pair
+  `(x_κ, ψ_κ)` in each class `κ` of degree `n` over `K`: `F_X(n, K)` is the disjoint union over
+  `κ` of the sets of cosets `Aut(K)/H_κ` of the framed images `H_κ := ψ_κ⁻¹ p(Aut x_κ) ψ_κ`, on
+  which `Aut(K)` acts by multiplication on the left, and
+  `χ_X(n, K; y) = ∑_κ |C(y)| |H_κ ∩ y^{Aut K}| / |H_κ|`. `basePair` gives one choice.
+* `orbitsEquivClassesOver`, `finsum_character` and `natCard_classesOver_eq`: **the count of
+  classes**, displayed in Corollary "Factoring"(1): the number of classes of degree `n` over `K`
+  is `(1/|Aut(K)|) ∑_{y ∈ Aut(K)} χ_X(n, K; y)`, by Burnside's lemma, for every groupoid over `B`
+  with finitely many classes of degree `n`.
+* One class over `K`: `character_eq_natCard_fixedBy`, `character_mul_natCard`,
+  `character_one_mul_natCard` and `natCard_inter_conjugatesOf_mul_character_one`, the character
+  records and determines the numbers `|H ∩ y^{Aut K}|` for the framed image `H`;
+  `character_eq_iff_isGassmannEquivalent` and `character_eq_iff_isGassmannEquivalent_of_oneClass`:
+  two groupoids with one class each, over `K` and of one degree, have the same character exactly
+  when their framed images are Gassmann equivalent in `Aut(K)`.
+
+Conventions: composition in Lean is diagrammatic, so the paper's `p(h) ψ` is `ψ ≫ p.map h` and
+`ψ y⁻¹` is `y.asIso.inv ≫ ψ`. Mathlib's `Aut K` multiplies as the paper composes,
+`(y * y').asIso.hom = y'.asIso.hom ≫ y.asIso.hom`, so `Aut(K)` acts on the left. The set `y^G` of
+the conjugates of `y` is Mathlib's `conjugatesOf y`, the centraliser `C(y)` is
+`Subgroup.centralizer {y}`, and the conjugacy classes of `G` are `ConjClasses G`.
+
+Readings of the paper's statements:
+* Paper I's groupoid `R_c` of labelled lists (Definition "The groupoid R_c"; `LabelledLists` in
+  Lean) is read as any groupoid `B`, with finite hom-sets where a result says so: `R_c` has finite
+  hom-sets, and nothing here uses more of it.
+* "Finite in each degree" is read, for the degree `n` at hand, as finitely many classes of degree
+  `n` (`{κ : IsoClasses Y | X.degree κ.out = n}.Finite`), with the finite hom-sets of `B`. The
+  automorphism groups of `X` need not be finite: characters do not use them. The weights play no
+  part, and lie in any type `W`.
+* Characters are natural numbers. The series `χ_X(K; y)` has coefficients in `ℕ` and is summed
+  over `n ≥ 1`, as the paper writes. The formula of the lemma on cosets, with its division, is
+  read in `ℚ` (`character_eq_finsum_div`); `natCard_fixedBy_quotient_mul_natCard` states each term
+  multiplied out, in `ℕ`.
+* "A morphism `k : K → K'` of `R_c`" is an isomorphism `k : K ≅ K'`, since `R_c` is a groupoid, and
+  "a variant of `K`" is an object isomorphic to `K`.
+* "Every cyclic subgroup of `G` fixes as many cosets of `H` as of `H'`" is read as
+  `isGassmannEquivalent_iff_natCard_fixedBy`: a coset is fixed by the subgroup generated by `y`
+  exactly when it is fixed by `y`.
+* "One class over `K`, of framed image `H`" is read as at most one class of degree `n` over `K`
+  (`(X.classesOver n K).Subsingleton`), the class of a framed pair whose framed image is `H`. "Two
+  programmes with one class each, over `K` and of one degree, have the same character" is read in
+  `character_eq_iff_isGassmannEquivalent_of_oneClass` with every object isomorphic to the object of
+  one framed pair of degree `n` by `K`, and "the same character" as equal values at every degree,
+  every `L` and every `y ∈ Aut(L)`.
+
+Not proved here: the example of the kernels (the clause `∅` with the groups `ℤ/4` and `ℤ/2` acting
+trivially), which lives in Paper I's model; the isomorphism over `ℚ` of the permutation
+representations, which the paper cites from Sutherland and does not use; and the invariance and
+additivity of characters (STR-190).
+
+The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out` and
+`nonempty_hom_out` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and `GroupoidOver`
+with its fields (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`). No core declaration is
+used.
 -/
 
 namespace Contraction
@@ -131,6 +214,7 @@ theorem carrier_mk_eq_conjugatesOf (y : G) : (ConjClasses.mk y).carrier = conjug
   rw [ConjClasses.mem_carrier_iff_mk_eq, ConjClasses.mk_eq_mk_iff_isConj, isConj_comm]
   rfl
 
+/-- Gassmann equivalence, with the conjugacy classes written as `y^G`. -/
 theorem isGassmannEquivalent_iff {H H' : Subgroup G} :
     IsGassmannEquivalent H H' ↔ ∀ y : G,
       Nat.card ↥((H : Set G) ∩ conjugatesOf y) = Nat.card ↥((H' : Set G) ∩ conjugatesOf y) := by
@@ -139,11 +223,14 @@ theorem isGassmannEquivalent_iff {H H' : Subgroup G} :
   · obtain ⟨y, rfl⟩ := ConjClasses.mk_surjective C
     simpa only [carrier_mk_eq_conjugatesOf] using h y
 
+/-- Gassmann equivalence is reflexive. -/
 theorem IsGassmannEquivalent.refl (H : Subgroup G) : IsGassmannEquivalent H H := fun _ => rfl
 
+/-- Gassmann equivalence is symmetric. -/
 theorem IsGassmannEquivalent.symm {H H' : Subgroup G} (h : IsGassmannEquivalent H H') :
     IsGassmannEquivalent H' H := fun C => (h C).symm
 
+/-- Gassmann equivalence is transitive. -/
 theorem IsGassmannEquivalent.trans {H H' H'' : Subgroup G} (h : IsGassmannEquivalent H H')
     (h' : IsGassmannEquivalent H' H'') : IsGassmannEquivalent H H'' := fun C => (h C).trans (h' C)
 
@@ -210,6 +297,8 @@ def fixedBySigmaEquiv (β : I → Type*) [∀ i, MulAction G (β i)] (g : G) :
   left_inv := fun ⟨⟨_, _⟩, _⟩ => rfl
   right_inv := fun ⟨_, _, _⟩ => rfl
 
+/-- The number of elements of a finite disjoint union that `g` fixes is the sum over its summands.
+-/
 theorem natCard_fixedBy_sigma [Finite I] (β : I → Type*) [∀ i, MulAction G (β i)]
     [∀ i, Finite (β i)] (g : G) :
     Nat.card (fixedBy (Σ i, β i) g) = ∑ᶠ i, Nat.card (fixedBy (β i) g) := by
@@ -227,6 +316,7 @@ def sigmaOrbitEquiv (c : α → I) (b : I → α) (hc : ∀ (g : G) (a : α), c 
   right_inv := fun ⟨i, _, ha⟩ =>
     Sigma.subtype_ext (by obtain ⟨g, rfl⟩ := ha; exact (hc g (b i)).trans (hcb i)) rfl
 
+/-- `sigmaOrbitEquiv` is equivariant. -/
 theorem sigmaOrbitEquiv_smul (c : α → I) (b : I → α) (hc : ∀ (g : G) (a : α), c (g • a) = c a)
     (hcb : ∀ i, c (b i) = i) (hb : ∀ a, a ∈ orbit G (b (c a))) (g : G) (a : α) :
     sigmaOrbitEquiv c b hc hcb hb (g • a) = g • sigmaOrbitEquiv c b hc hcb hb a :=
@@ -238,6 +328,7 @@ noncomputable def orbitEquivQuotient (b : α) {H : Subgroup G} (h : stabilizer G
     orbit G b ≃ G ⧸ H :=
   (orbitEquivQuotientStabilizer G b).trans (Subgroup.quotientEquivOfEq h)
 
+/-- `orbitEquivQuotient` sends `g • b` to the coset `gH`. -/
 theorem orbitEquivQuotient_symm_mk (b : α) {H : Subgroup G} (h : stabilizer G b = H) (g : G) :
     ((orbitEquivQuotient b h).symm (g : G ⧸ H) : α) = g • b :=
   rfl
@@ -265,10 +356,13 @@ noncomputable def sigmaQuotientEquiv (c : α → I) (b : I → α) (H : I → Su
   (sigmaOrbitEquiv c b hc hcb hb).trans
     (Equiv.sigmaCongrRight fun i => orbitEquivQuotient (b i) (hH i))
 
+/-- `sigmaQuotientEquiv` is equivariant: it carries the action on `α` to multiplication on the left
+in each `G/H i`. -/
 theorem sigmaQuotientEquiv_smul (c : α → I) (b : I → α) (H : I → Subgroup G)
     (hc : ∀ (g : G) (a : α), c (g • a) = c a) (hcb : ∀ i, c (b i) = i)
     (hb : ∀ a, a ∈ orbit G (b (c a))) (hH : ∀ i, stabilizer G (b i) = H i) (g : G) (a : α) :
-    sigmaQuotientEquiv c b H hc hcb hb hH (g • a) = g • sigmaQuotientEquiv c b H hc hcb hb hH a := by
+    sigmaQuotientEquiv c b H hc hcb hb hH (g • a) =
+      g • sigmaQuotientEquiv c b H hc hcb hb hH a := by
   rw [sigmaQuotientEquiv, Equiv.trans_apply, Equiv.trans_apply, sigmaOrbitEquiv_smul]
   generalize sigmaOrbitEquiv c b hc hcb hb a = x
   obtain ⟨i, x⟩ := x
@@ -292,6 +386,7 @@ variable {B : Type u} [Groupoid.{v} B] {W : Type w} {Y : Type u'} [Groupoid.{v'}
 structure FramedPair (n : ℕ) (K : B) where
   /-- The object `x`. -/
   obj : Y
+  /-- The object has degree `n`. -/
   degree_obj : X.degree obj = n
   /-- The frame `ψ : K ⟶ p(x)`. -/
   frame : K ⟶ X.proj.obj obj
@@ -305,11 +400,14 @@ diagrammatic order `ψ' = ψ ≫ p(h)`. -/
 def Rel (a a' : X.FramedPair n K) : Prop :=
   ∃ h : a.obj ⟶ a'.obj, a'.frame = a.frame ≫ X.proj.map h
 
+/-- `Rel` is reflexive. -/
 theorem rel_refl (a : X.FramedPair n K) : Rel a a := ⟨𝟙 _, by simp⟩
 
+/-- `Rel` is symmetric. -/
 theorem Rel.symm {a a' : X.FramedPair n K} : Rel a a' → Rel a' a := fun ⟨h, e⟩ =>
   ⟨inv h, by simp [e]⟩
 
+/-- `Rel` is transitive. -/
 theorem Rel.trans {a a' a'' : X.FramedPair n K} : Rel a a' → Rel a' a'' → Rel a a'' :=
   fun ⟨h, e⟩ ⟨h', e'⟩ => ⟨h ≫ h', by simp [e', e]⟩
 
@@ -320,19 +418,21 @@ instance setoid : Setoid (X.FramedPair n K) := ⟨Rel, ⟨rel_refl, Rel.symm, Re
 instance : SMul (Aut K) (X.FramedPair n K) where
   smul y a := ⟨a.obj, a.degree_obj, y.asIso.inv ≫ a.frame⟩
 
-@[simp]
-theorem smul_obj (y : Aut K) (a : X.FramedPair n K) : (y • a).obj = a.obj :=
+/-- `y` keeps the object. -/
+@[simp] theorem smul_obj (y : Aut K) (a : X.FramedPair n K) : (y • a).obj = a.obj :=
   rfl
 
-@[simp]
-theorem smul_frame (y : Aut K) (a : X.FramedPair n K) :
+/-- `y` changes the frame `ψ` to `y⁻¹ ≫ ψ`. -/
+@[simp] theorem smul_frame (y : Aut K) (a : X.FramedPair n K) :
     (y • a).frame = y.asIso.inv ≫ a.frame :=
   rfl
 
+/-- `y • (x, ψ) = (x, y⁻¹ ≫ ψ)`. -/
 theorem smul_mk (y : Aut K) (x : Y) (hx : X.degree x = n) (ψ : K ⟶ X.proj.obj x) :
     y • (⟨x, hx, ψ⟩ : X.FramedPair n K) = ⟨x, hx, y.asIso.inv ≫ ψ⟩ :=
   rfl
 
+/-- `Aut(K)` acts on the framed pairs by `y • (x, ψ) = (x, y⁻¹ ≫ ψ)`. -/
 instance : MulAction (Aut K) (X.FramedPair n K) where
   one_smul := fun ⟨x, hx, ψ⟩ => by rw [smul_mk]; simp
   mul_smul y y' := fun ⟨x, hx, ψ⟩ => by simp only [smul_mk, Aut.mul_asIso, Iso.trans_inv,
@@ -357,11 +457,12 @@ variable {X} {n : ℕ} {K K' : B}
 def mk (a : X.FramedPair n K) : X.FramedFibre n K :=
   Quotient.mk _ a
 
+/-- Two framed pairs have one class exactly when they are related by `Rel`. -/
 theorem mk_eq_mk {a a' : X.FramedPair n K} : mk a = mk a' ↔ FramedPair.Rel a a' :=
   Quotient.eq (r := FramedPair.setoid)
 
-@[elab_as_elim]
-theorem ind {motive : X.FramedFibre n K → Prop} (h : ∀ a, motive (mk a))
+/-- Induction on the framed fibre: it suffices to prove a property for the classes of pairs. -/
+@[elab_as_elim] theorem ind {motive : X.FramedFibre n K → Prop} (h : ∀ a, motive (mk a))
     (f : X.FramedFibre n K) : motive f :=
   Quotient.ind h f
 
@@ -373,6 +474,7 @@ instance : MulAction (Aut K) (X.FramedFibre n K) where
   one_smul := Quotient.ind fun a => congrArg (Quotient.mk _) (one_smul _ a)
   mul_smul y y' := Quotient.ind fun a => congrArg (Quotient.mk _) (mul_smul y y' a)
 
+/-- `y` sends the class of `(x, ψ)` to the class of `y • (x, ψ) = (x, y⁻¹ ≫ ψ)`. -/
 theorem smul_mk (y : Aut K) (a : X.FramedPair n K) : y • mk a = mk (y • a) :=
   rfl
 
@@ -389,6 +491,7 @@ noncomputable def character (n : ℕ) (K : B) (y : Aut K) : ℕ :=
 noncomputable def characterSeries (K : B) (y : Aut K) : PowerSeries ℕ :=
   PowerSeries.mk fun n => if n = 0 then 0 else X.character n K y
 
+/-- The coefficients of `χ_X(K; y)`. -/
 theorem coeff_characterSeries (K : B) (y : Aut K) (n : ℕ) :
     PowerSeries.coeff n (X.characterSeries K y) = if n = 0 then 0 else X.character n K y := by
   rw [characterSeries, PowerSeries.coeff_mk]
@@ -426,6 +529,7 @@ def framedFibreCongr (k : K ≅ K') : X.FramedFibre n K ≃ X.FramedFibre n K' w
   left_inv := Quotient.ind fun ⟨_, _, _⟩ => congrArg (Quotient.mk _) (by simp [FramedPair.congr])
   right_inv := Quotient.ind fun ⟨_, _, _⟩ => congrArg (Quotient.mk _) (by simp [FramedPair.congr])
 
+/-- Transport along `k` sends the class of `(x, ψ)` to that of `(x, k⁻¹ ≫ ψ)`. -/
 theorem framedFibreCongr_mk (k : K ≅ K') (a : X.FramedPair n K) :
     X.framedFibreCongr k (FramedFibre.mk a) = FramedFibre.mk (a.congr k) :=
   rfl
@@ -460,11 +564,13 @@ theorem character_eq_of_isConj {y y' : Aut K} (h : IsConj y y') :
   obtain ⟨c, rfl⟩ := isConj_iff.1 h
   exact (X.character_conj c y).symm
 
+/-- `χ_X(K'; k y k⁻¹) = χ_X(K; y)`. -/
 theorem characterSeries_autMulEquivOfIso (k : K ≅ K') (y : Aut K) :
     X.characterSeries K' (Aut.autMulEquivOfIso k y) = X.characterSeries K y := by
   ext n
   simp only [coeff_characterSeries, character_autMulEquivOfIso]
 
+/-- `χ_X(K; y)` depends only on the conjugacy class of `y`. -/
 theorem characterSeries_eq_of_isConj {y y' : Aut K} (h : IsConj y y') :
     X.characterSeries K y = X.characterSeries K y' := by
   ext n
@@ -477,6 +583,7 @@ theorem characterSeries_eq_of_isConj {y y' : Aut K} (h : IsConj y y') :
 noncomputable def framedImage (x : Y) (ψ : K ⟶ X.proj.obj x) : Subgroup (Aut K) :=
   (X.proj.mapAut x).range.map (Aut.autMulEquivOfIso (asIso ψ).symm).toMonoidHom
 
+/-- `a ∈ ψ⁻¹ p(Aut x) ψ` exactly when `a ≫ ψ = ψ ≫ p(g)` for an automorphism `g` of `x`. -/
 theorem mem_framedImage_iff {x : Y} {ψ : K ⟶ X.proj.obj x} {a : Aut K} :
     a ∈ X.framedImage x ψ ↔ ∃ g : x ⟶ x, a.asIso.hom ≫ ψ = ψ ≫ X.proj.map g := by
   simp only [framedImage, Subgroup.mem_map, MonoidHom.mem_range]
@@ -503,11 +610,15 @@ by `K`, that is whose image under `p` is isomorphic to `K`. -/
 def classesOver (n : ℕ) (K : B) : Set (IsoClasses Y) :=
   {κ | X.degree κ.out = n ∧ Nonempty (K ⟶ X.proj.obj κ.out)}
 
+/-- The class of the object of a framed pair of degree `n` by `K` is a class of degree `n` over `K`.
+-/
 theorem FramedPair.isoClass_mem_classesOver (a : X.FramedPair n K) :
     isoClass a.obj ∈ X.classesOver n K := by
   obtain ⟨h⟩ := nonempty_hom_out a.obj
   exact ⟨(X.degree_eq_of_hom h).symm.trans a.degree_obj, ⟨a.frame ≫ X.proj.map (inv h)⟩⟩
 
+/-- There are finitely many classes of degree `n` over `K` when there are finitely many classes of
+degree `n`. -/
 theorem finite_classesOver (hn : {κ : IsoClasses Y | X.degree κ.out = n}.Finite) :
     (X.classesOver n K).Finite :=
   hn.subset fun _ hκ => hκ.1
@@ -518,10 +629,12 @@ def framedClass : X.FramedFibre n K → X.classesOver n K :=
     obtain ⟨h, _⟩ := hr
     exact Subtype.ext (isoClass_eq_iff.2 ⟨h⟩)
 
+/-- The class of the object of `(x, ψ)` is the class of `x`. -/
 theorem framedClass_mk (a : X.FramedPair n K) :
     X.framedClass (FramedFibre.mk a) = ⟨isoClass a.obj, a.isoClass_mem_classesOver⟩ :=
   rfl
 
+/-- `Aut(K)` keeps the class of the object. -/
 theorem framedClass_smul (y : Aut K) (f : X.FramedFibre n K) :
     X.framedClass (y • f) = X.framedClass f := by
   induction f using FramedFibre.ind with
@@ -544,61 +657,76 @@ theorem mem_orbit_iff {f f' : X.FramedFibre n K} :
 /-- **The framed image is determined up to conjugacy**: framed pairs of isomorphic objects have
 framed images conjugate in `Aut(K)`. -/
 theorem exists_framedImage_eq_map_conj (a a' : X.FramedPair n K)
-    (h : Nonempty (a.obj ⟶ a'.obj)) : ∃ c : Aut K,
-      X.framedImage a'.obj a'.frame = (X.framedImage a.obj a.frame).map (MulAut.conj c).toMonoidHom := by
+    (h : Nonempty (a.obj ⟶ a'.obj)) : ∃ c : Aut K, X.framedImage a'.obj a'.frame =
+      (X.framedImage a.obj a.frame).map (MulAut.conj c).toMonoidHom := by
   obtain ⟨c, hc⟩ := X.mem_orbit_iff.2 (Subtype.ext (isoClass_eq_iff.2 h).symm :
     X.framedClass (FramedFibre.mk a') = X.framedClass (FramedFibre.mk a))
   refine ⟨c, ?_⟩
   rw [← X.stabilizer_mk, ← X.stabilizer_mk, ← hc, stabilizer_smul_eq_stabilizer_map_conj]
 
-/-- The chosen framed pair `(x_κ, ψ_κ)` of a class `κ` over `K`: its chosen object, with a chosen
-frame. -/
+/-- A framed pair `(x_κ, ψ_κ)` of each class `κ` over `K`: its object `κ.out`, with a frame chosen
+by `Classical.choice`. The lemma on cosets holds for every choice; this one shows that there is
+one. -/
 noncomputable def basePair (κ : X.classesOver n K) : X.FramedPair n K :=
   ⟨κ.1.out, κ.2.1, κ.2.2.some⟩
 
-/-- The framed image `H_κ := ψ_κ⁻¹ p(Aut x_κ) ψ_κ` of the group of a class `κ` over `K`. -/
-noncomputable def classFramedImage (κ : X.classesOver n K) : Subgroup (Aut K) :=
-  X.framedImage (X.basePair κ).obj (X.basePair κ).frame
+/-- The object of `basePair κ` lies in `κ`. -/
+theorem isoClass_basePair (κ : X.classesOver n K) : isoClass (X.basePair κ).obj = κ.1 :=
+  isoClass_out κ.1
 
-theorem framedClass_basePair (κ : X.classesOver n K) :
-    X.framedClass (FramedFibre.mk (X.basePair κ)) = κ :=
-  Subtype.ext (isoClass_out κ.1)
+/-- A framed pair whose object lies in `κ` has the class `κ`. -/
+theorem framedClass_mk_of_isoClass {κ : X.classesOver n K} {a : X.FramedPair n K}
+    (h : isoClass a.obj = κ.1) : X.framedClass (FramedFibre.mk a) = κ :=
+  Subtype.ext h
 
-/-- **The lemma on cosets** (STR-126), the bijection: `F_X(n, K)` is the disjoint union, over the
-classes `κ` of degree `n` over `K`, of the sets of cosets `Aut(K)/H_κ`, on which `Aut(K)` acts by
-multiplication on the left (`framedFibreEquiv_smul`). -/
-noncomputable def framedFibreEquiv :
-    X.FramedFibre n K ≃ Σ κ : X.classesOver n K, Aut K ⧸ X.classFramedImage κ :=
-  sigmaQuotientEquiv X.framedClass (fun κ => FramedFibre.mk (X.basePair κ)) X.classFramedImage
-    X.framedClass_smul X.framedClass_basePair
-    (fun _ => X.mem_orbit_iff.2 (X.framedClass_basePair _).symm) fun _ => X.stabilizer_mk _
+/-- **The lemma on cosets** (STR-126), the bijection: for a choice of a framed pair
+`b κ = (x_κ, ψ_κ)` with `x_κ` in `κ`, for each class `κ` of degree `n` over `K`, `F_X(n, K)` is
+the disjoint union of the sets of cosets `Aut(K)/H_κ` of the framed images
+`H_κ := ψ_κ⁻¹ p(Aut x_κ) ψ_κ`, on which `Aut(K)` acts by multiplication on the left
+(`framedFibreEquiv_smul`). -/
+noncomputable def framedFibreEquiv (b : X.classesOver n K → X.FramedPair n K)
+    (hb : ∀ κ, isoClass (b κ).obj = κ.1) :
+    X.FramedFibre n K ≃ Σ κ : X.classesOver n K, Aut K ⧸ X.framedImage (b κ).obj (b κ).frame :=
+  sigmaQuotientEquiv X.framedClass (fun κ => FramedFibre.mk (b κ))
+    (fun κ => X.framedImage (b κ).obj (b κ).frame) X.framedClass_smul
+    (fun κ => X.framedClass_mk_of_isoClass (hb κ))
+    (fun _ => X.mem_orbit_iff.2 (X.framedClass_mk_of_isoClass (hb _)).symm)
+    fun _ => X.stabilizer_mk _
 
-theorem framedFibreEquiv_smul (y : Aut K) (f : X.FramedFibre n K) :
-    X.framedFibreEquiv (y • f) = y • X.framedFibreEquiv f :=
+/-- `framedFibreEquiv` carries the action of `Aut(K)` to multiplication on the left. -/
+theorem framedFibreEquiv_smul (b : X.classesOver n K → X.FramedPair n K)
+    (hb : ∀ κ, isoClass (b κ).obj = κ.1) (y : Aut K) (f : X.FramedFibre n K) :
+    X.framedFibreEquiv b hb (y • f) = y • X.framedFibreEquiv b hb f :=
   sigmaQuotientEquiv_smul _ _ _ _ _ _ _ y f
 
-/-- **The lemma on cosets** (STR-126), the count: `χ_X(n, K; y)` is the sum, over the classes `κ`
-of degree `n` over `K`, of the numbers of cosets of `H_κ` that `y` fixes. -/
+/-- **The lemma on cosets** (STR-126), the count: for a choice of a framed pair
+`b κ = (x_κ, ψ_κ)` in each class `κ` of degree `n` over `K`, `χ_X(n, K; y)` is the sum over `κ` of
+the numbers of cosets of the framed images `ψ_κ⁻¹ p(Aut x_κ) ψ_κ` that `y` fixes. -/
 theorem character_eq_finsum [∀ K K' : B, Finite (K ⟶ K')]
-    (hn : {κ : IsoClasses Y | X.degree κ.out = n}.Finite) (y : Aut K) :
-    X.character n K y =
-      ∑ᶠ κ : X.classesOver n K, Nat.card (fixedBy (Aut K ⧸ X.classFramedImage κ) y) := by
+    (hn : {κ : IsoClasses Y | X.degree κ.out = n}.Finite)
+    (b : X.classesOver n K → X.FramedPair n K) (hb : ∀ κ, isoClass (b κ).obj = κ.1)
+    (y : Aut K) : X.character n K y = ∑ᶠ κ : X.classesOver n K,
+      Nat.card (fixedBy (Aut K ⧸ X.framedImage (b κ).obj (b κ).frame) y) := by
   have := (X.finite_classesOver (K := K) hn).to_subtype
-  rw [character, Nat.card_congr (fixedByEquiv X.framedFibreEquiv id X.framedFibreEquiv_smul y)]
+  rw [character, Nat.card_congr (fixedByEquiv (X.framedFibreEquiv b hb) id
+    (X.framedFibreEquiv_smul b hb) y)]
   exact natCard_fixedBy_sigma _ y
 
-/-- **The lemma on cosets** (STR-126), the formula:
-`χ_X(n, K; y) = ∑_κ |C(y)| |H_κ ∩ y^{Aut K}| / |H_κ|`, with `C(y)` the centraliser and
-`y^{Aut K}` the conjugacy class of `y` in `Aut(K)`. -/
+/-- **The lemma on cosets** (STR-126), the formula: for a choice of a framed pair
+`b κ = (x_κ, ψ_κ)` in each class `κ` of degree `n` over `K`, with framed images
+`H_κ := ψ_κ⁻¹ p(Aut x_κ) ψ_κ`, `χ_X(n, K; y) = ∑_κ |C(y)| |H_κ ∩ y^{Aut K}| / |H_κ|`, with `C(y)`
+the centraliser and `y^{Aut K}` the conjugacy class of `y` in `Aut(K)`. -/
 theorem character_eq_finsum_div [∀ K K' : B, Finite (K ⟶ K')]
-    (hn : {κ : IsoClasses Y | X.degree κ.out = n}.Finite) (y : Aut K) :
-    (X.character n K y : ℚ) = ∑ᶠ κ : X.classesOver n K,
+    (hn : {κ : IsoClasses Y | X.degree κ.out = n}.Finite)
+    (b : X.classesOver n K → X.FramedPair n K) (hb : ∀ κ, isoClass (b κ).obj = κ.1)
+    (y : Aut K) : (X.character n K y : ℚ) = ∑ᶠ κ : X.classesOver n K,
       (Nat.card (Subgroup.centralizer {y}) *
-        Nat.card ↥((X.classFramedImage κ : Set (Aut K)) ∩ conjugatesOf y) : ℚ) /
-          Nat.card (X.classFramedImage κ) := by
+        Nat.card ↥((X.framedImage (b κ).obj (b κ).frame : Set (Aut K)) ∩ conjugatesOf y) : ℚ) /
+          Nat.card (X.framedImage (b κ).obj (b κ).frame) := by
   have := (X.finite_classesOver (K := K) hn).to_subtype
   have := Fintype.ofFinite (X.classesOver n K)
-  rw [X.character_eq_finsum hn, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, Nat.cast_sum]
+  rw [X.character_eq_finsum hn b hb, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype,
+    Nat.cast_sum]
   refine Finset.sum_congr rfl fun κ _ => ?_
   rw [eq_div_iff (by exact_mod_cast Nat.card_pos.ne'), ← Nat.cast_mul,
     natCard_fixedBy_quotient_mul_natCard, Nat.cast_mul]
@@ -610,7 +738,8 @@ noncomputable def orbitsEquivClassesOver :
     orbitRel.Quotient (Aut K) (X.FramedFibre n K) ≃ X.classesOver n K :=
   Equiv.ofBijective (Quotient.lift X.framedClass fun _ _ h => X.mem_orbit_iff.1 h)
     ⟨fun ω ω' => Quotient.inductionOn₂ ω ω' fun _ _ h => Quotient.sound (X.mem_orbit_iff.2 h),
-      fun κ => ⟨Quotient.mk _ (FramedFibre.mk (X.basePair κ)), X.framedClass_basePair κ⟩⟩
+      fun κ => ⟨Quotient.mk _ (FramedFibre.mk (X.basePair κ)),
+        X.framedClass_mk_of_isoClass (X.isoClass_basePair κ)⟩⟩
 
 /-- **Counts by Burnside's lemma** (Corollary "Factoring"(1), STR-128, the displayed count): the
 sum of `χ_X(n, K; y)` over `y ∈ Aut(K)` is `|Aut(K)|` times the number of classes of degree `n`
@@ -641,8 +770,8 @@ theorem natCard_classesOver_eq [∀ K K' : B, Finite (K ⟶ K')]
 
 /-! ### One class over `K` -/
 
-/-- **One class over `K`**: when `X` has at most one class of degree `n` over `K`, and so the
-class of a framed pair `(x, ψ)`, `χ_X(n, K; y)` is the number of cosets of the framed image
+/-- **One class over `K`**: when `X` has at most one class of degree `n` over `K`, which is then
+the class of a framed pair `(x, ψ)`, `χ_X(n, K; y)` is the number of cosets of the framed image
 `ψ⁻¹ p(Aut x) ψ` that `y` fixes. -/
 theorem character_eq_natCard_fixedBy (h : (X.classesOver n K).Subsingleton)
     (a : X.FramedPair n K) (y : Aut K) :
