@@ -24,7 +24,8 @@ the rounds of a programme that is stable after `k` rounds.
   on every matching, by lifting paths into a tree covering; the proof of row 8 needs it only on a
   tree matching, which it takes from Proposition 7.5(1).
 
-The converse of the lemma, from the `k`-graph to `≡_k`, is not proved here.
+The converse of the lemma, from the `k`-graph to `≡_k`, is `round_of_stackJoined` of
+`Width/StableRounds.lean`.
 
 Uses, from the core: `Clause`, `Interaction`, `Term` and `Term.pair`. From this package:
 `Width/Matchings.lean` (`IsTreeMatching`) and `Width/Rounds.lean` (`Base`, `Place`, `Place.child`,

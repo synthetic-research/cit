@@ -474,6 +474,7 @@ import TranscendentalSyntaxMathlib.Width.SlotHeights
 import TranscendentalSyntaxMathlib.Width.SlotsDecision
 import TranscendentalSyntaxMathlib.Width.Stable
 import TranscendentalSyntaxMathlib.Width.StableBounds
+import TranscendentalSyntaxMathlib.Width.StableRounds
 import TranscendentalSyntaxMathlib.Width.StableScheme
 import TranscendentalSyntaxMathlib.Width.StableValues
 import TranscendentalSyntaxMathlib.Width.StableWalks
