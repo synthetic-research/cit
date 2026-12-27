@@ -33,6 +33,8 @@ module proves these facts for any action of a group.
   `orbitPolynomial_eval_eq_pow_iff`: for `q ≥ 2`, with equality exactly when `G` fixes every
   element of `Y`. `le_orbitPolynomial_eval`: `q ≤ Pol_{G,Y}(q)` when `Y` is not empty;
   `orbitPolynomial_of_isEmpty`: `Pol_{G,Y} = 1` when `Y` is empty.
+* `orbitsEquivOfEquivariant`: an equivariant bijection carries the orbits on its domain to the
+  orbits on its codomain.
 * `orbitsProdEquiv`: **the orbits on a product, over the orbits of its second factor**: the orbits
   of `G` on `A × B` over the orbit of `b` are the orbits of the stabiliser of `b` on `A`, for a
   chosen `b` in each orbit of `G` on `B`. `card_orbits_prod` counts them, and
@@ -239,6 +241,24 @@ theorem orbitPolynomial_of_isEmpty [Finite G] [IsEmpty Y] : orbitPolynomial G Y 
   rw [← C_eq_natCast, ← C_mul, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr Fintype.card_ne_zero), C_1]
 
 end Polynomial
+
+section Equivariant
+
+variable {G : Type*} [Group G] {A B : Type*} [MulAction G A] [MulAction G B]
+
+/-- **An equivariant bijection carries orbits to orbits**: a bijection `e : A ≃ B` with
+`e (g • a) = g • e a` gives a bijection from the orbits of `G` on `A` to its orbits on `B`. -/
+def orbitsEquivOfEquivariant (e : A ≃ B) (he : ∀ (g : G) (a : A), e (g • a) = g • e a) :
+    orbitRel.Quotient G A ≃ orbitRel.Quotient G B :=
+  Quotient.congr e fun a a' => by
+    rw [orbitRel_apply, orbitRel_apply]
+    constructor
+    · rintro ⟨g, rfl⟩
+      exact ⟨g, (he g a').symm⟩
+    · rintro ⟨g, hg⟩
+      exact ⟨g, e.injective ((he g a').trans hg)⟩
+
+end Equivariant
 
 section Products
 
