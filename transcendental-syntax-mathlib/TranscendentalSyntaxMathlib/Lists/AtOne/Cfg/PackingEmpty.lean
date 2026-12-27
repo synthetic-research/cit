@@ -12,8 +12,9 @@ code is `c_()(t) = lst() = nil`. So `dec(∅) = [b⁻(nil)]`, `symm(∅) = [b⁻
 `f ≫ g` is the paper's `g ∘ f`.
 
 * **Series.** The packing `pk_∅(σ) = ∑_E σ(E) [E, b⁺(nil)]` (`CfgCodes.packEmptySeries`). Each
-  of (1) and (2) is a capping with one cap (Lemma 5.42, LOG-057), whose equation `t ≐ nil` does
-  not depend on the cap: `(pk_∅(σ) + [b⁻(nil)])_{b} = σ`
+  of (1) and (2) is a capping with one cap (Lemma 5.42, LOG-057), whose one equation `t ≐ nil`
+  is between the two literals on `b`, whatever the other items of the cap
+  (`CfgCodes.solvable_capping₁_congr`): `(pk_∅(σ) + [b⁻(nil)])_{b} = σ`
   (`CfgCodes.execution_packEmptySeries_add_decEmpty`) and
   `pk_∅((τ + [b⁻(nil)])_{b}) = (τ + [b⁻(nil), b'⁺(nil)])_{b}`
   (`CfgCodes.packEmptySeries_execution_decEmpty`). With `symm(∅) = pk_∅(dec(∅))`
