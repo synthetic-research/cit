@@ -9,7 +9,7 @@ section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
 \texttt{record} lists the Lean declarations that the status lines name,
 at commit \texttt{603d9447} of the main branch of the Lean library of
-this series or at the later commit that the status line gives: $207$ of
+this series or at the later commit that the status line gives: $218$ of
 them with what each states in the terms of this paper and where its
 scope differs from the statement of the paper, and the $87$ others with
 their places; it also describes each computed
@@ -134,7 +134,8 @@ Lean & Computed & By hand\\
   ground unifiers of a matching within a height, by its cells; fixed
   heights, through tree coverings and the summaries of tree matchings;
   the address automaton, the subterms that its runs denote, the paths
-  and cycles that realise them, and the pumping of its stacks; the
+  and cycles that realise them, and the pumping of its stacks;
+  folding, Lemma~\ref{frag:lem-folding}, without its running time; the
   closings and grafts of marked contexts, Lemma~\ref{frag:lem-marked};
   (H) and $\Hd{2\size{P}}$ in rows $2$ and $4$, through the sites that the
   automaton's runs reach and pruned unifiers, and the decisions of rows
@@ -183,7 +184,9 @@ Lean & Computed & By hand\\
   levels of machine flows and of words, Lemma~\ref{frag:lem-levels},
   the tokens of the levels, the equivalence of (a) to (e) in
   Theorem~\ref{frag:thm-doubling}(1), and its part (2), the value and
-  the bounds of $L$ and the least $d$ ($122$).
+  the bounds of $L$ and the least $d$;
+  Corollary~\ref{frag:cor-check-double}; (H) and $\Hd{d}$ in rows
+  $18$ and $19$ ($133$).
   & The decision procedures for (H) on the fragments, the codings of
   Post's correspondence problem, folding and rounds, the computed
   ring heights of two clauses, the levels and heights of
@@ -194,12 +197,15 @@ Lean & Computed & By hand\\
   with halving slots, among them a counter ($25$ scripts).
   & Every other theorem of the section, and the parts of those named here
   that their status lines leave by hand: among them the costs of the
-  rows, the printed bound $d_6(P)$ of row $6$ with its letter automaton,
+  rows, the running time of folding, the printed bound $d_6(P)$ of row
+  $6$ with its letter automaton,
   the letters of row $7$, how they are found and that they are unique,
   whether a programme is stable after $k$ rounds, and that stability
   makes $\equiv_k$ the relation $\sim$ of every matching, not only of
   every tree matching, the printed bounds $d_9(P)$ and $d_{12}(P)$ of
-  rows $9$ and $12$, and the other rows of Theorem~\ref{thm:fragments}.\\[4pt]
+  rows $9$ and $12$, the two lines below row $18$ in
+  Table~\ref{frag:tab-fragments}, and the other rows of
+  Theorem~\ref{thm:fragments}.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:types}, \nameref{sec:types}}}\\*[2pt]
   None.
   & Feasible sets, cover numbers and $\mathrm{lb}(E)$ of the $35$ small

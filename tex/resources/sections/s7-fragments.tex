@@ -445,7 +445,12 @@ accepts exactly when such a matching exists, and then the final blocks,
 one instance each, linked at the occurrences that the crossings join, form
 one. It runs in time polynomial in the length of the route.
 \end{lemma}
-% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_folding.py
+% status: partly Lean: without the running time,
+% Contraction.Matchings.AddressAutomaton.RealisesRoute.eq_of_folded,
+% Contraction.Matchings.AddressAutomaton.accepts_iff and
+% Contraction.Matchings.AddressAutomaton.Accepts.foldMatching_spec, at main
+% 2156fbdd; by hand: the running time; computed, Appendix \ref{app:checks}:
+% check_H_folding.py
 
 \begin{proof}
 Let $\Gamma$ realise the route and give the visits of each block one
@@ -987,7 +992,13 @@ rounds, for each given $k$.
 % 3bd5cf29, and, with no position on R, in particular for R empty,
 % Contraction.Matchings.satisfiesH_of_forall_not_hasPosition and
 % Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main
-% 25dba150; by hand: the costs of all the rows, with the printed decisions
+% 25dba150; in row 18, and for every doubling machine without halving
+% slots, (H) exactly when H_d for d = r + q 2^(n-1) + 2,
+% Contraction.GradedFlows.DoublingMachine.satisfiesH_iff_height_doubleSlots
+% at main 5a8261db, and in row 19, (H) exactly when H_d for d = r + n 2^n + 1,
+% Contraction.GradedFlows.DoublingMachine.satisfiesH_iff_satisfiesHeight at
+% main e0e5e4c7; by hand: the costs of all the rows, with the printed
+% decisions
 % of row 3 by partitions and of row 5 through the letter programme and
 % row 4, the printed bound d_6(P) of row 6 with its letter automaton, in
 % row 7 that its letters, the irreducible factors, have the stated
@@ -995,7 +1006,8 @@ rounds, for each given $k$.
 % that they are unique, that its condition does not depend on the
 % principal unifier chosen, and the sentence on pure terms, the
 % printed bounds d_9(P) of row 9 and d_12(P) of row 12, the
-% other rows, the decisions of whether P lies
+% two lines below row 18 in Table 5 and the other rows, the decisions of
+% whether P lies
 % in rows 16 and 17, a search for the cut and the sinks, the computation
 % of m in rows 16 and 17, where the decision checks H_d at a larger
 % computed d, the decisions of whether P lies in the other rows or is stable
@@ -2605,13 +2617,23 @@ flows $f_1, \dots, f_p$ are check-and-double flows, and let $q$ be the
 number of the slots at which
 one of these has a double. Then
 $P$ satisfies \textup{(H)} on $\{\sy b\}$ exactly when its levels are
-bounded. Then $L \le 1 + q 2^{n-1}$, and the least $d$ such that $P$
+bounded. When they are, $L \le 1 + q 2^{n-1}$, and the least $d$ such that $P$
 satisfies $\Hd{d}$ on $\{\sy b\}$ is $r + L + 1$ if some vector $T_w(0)$
 has the level $L$ at the checked slot of a check of a flow of $P$, and $r +
 L$ otherwise; so $P$ satisfies $\Hd{r + q 2^{n-1} + 2}$. In particular, $P$ satisfies \textup{(H)} on $\{\sy b\}$
 when its levels are at most $1$.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: Lean: with the y_i and y'_i of a check read as different: (H)
+% exactly when the levels are bounded,
+% Contraction.GradedFlows.CheckAndDouble.satisfiesH_iff_bddAbove,
+% L <= 1 + q 2^(n-1), Contraction.GradedFlows.CheckAndDouble.largestLevel_le,
+% the least d, Contraction.GradedFlows.CheckAndDouble.isLeast_of_checked and
+% Contraction.GradedFlows.CheckAndDouble.isLeast_of_not_checked,
+% H_d at d = r + q 2^(n-1) + 2,
+% Contraction.GradedFlows.CheckAndDouble.satisfiesHeight, and (H) when the
+% levels are at most 1,
+% Contraction.GradedFlows.CheckAndDouble.satisfiesH_of_le_one, at main
+% 5a8261db
 
 An edge of weight $1$ of $G(P)$ ends at a vertex $(\Omega', o_i)$ with $o_i
 \in \Omega'$, and under (e) a walk enters each such vertex through such an
