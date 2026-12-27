@@ -30,6 +30,17 @@ to types on interfaces, not to types on the other objects of `Kar(Cfg)`.
 * **The wire** of the model is `e^{[a⁺(y), b⁻(y)]}` (`CfgSeries.wire`), the exponential of Paper
   III's wire, as the identity of `Cfg` is `e^{w_R}` (`InterfaceCfg.toSym_id`). Its literals are
   `a⁺` and `b⁻` (`CfgSeries.hasLiteral_wire`).
+* **The model is Paper III's `Cfg` itself**, not another model of the rules. Its series are the
+  paper's, configurations with weights in `[0, ∞]` (`CfgSeries`, in
+  `Lists/AtOne/Cfg/Product.lean`). Read in `Sym`, for interfaces with pairwise no common symbol,
+  as the paper replaces all but one of the interfaces that share symbols by relabelled copies
+  (Definition 2.7), the morphisms `R → S` of `Cfg` are the series that lie on `R* ⊗ S`
+  (`InterfaceCfg.homEquiv`), its composite `Z' ∘ Z = E_S[Z · Z']` (`InterfaceCfg.toSym_comp`) is
+  the execution of the model on `S` (`InterfaceCfg.toSym_comp_execute`), its identity is
+  `id_R = e^{w_R}` (`InterfaceCfg.toSym_id`), its tensor is the product, `Z ⊗ Z' = Z · Z'`
+  (`InterfaceCfg.toSym_tensorHom_of_disjoint`), and its scalars are the series without literals
+  (`InterfaceCfg.scalarEquiv`), those of the model (`CfgSeries.isScalar_iff`). This holds for
+  every type `Sym` of symbols, so for the paper's infinite `Sym`.
 
 Package declarations used: `Configuration.heads`, `Configuration.heads_mul`,
 `Configuration.heads_one`, `Configuration.free_iff_heads` (from `Lists/AtOne/Series.lean`);
