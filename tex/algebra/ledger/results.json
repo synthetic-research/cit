@@ -6639,7 +6639,7 @@
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "partly Lean",
-   "status": "partly Lean: items (1) to (4), read with the principal unifiers that Lean chooses, Contraction.LabelledProgramme.unifier, theta of E(Gamma) and theta' of E(Gamma'), at main 23aa8bc0: (1) Contraction.LabelledProgramme.parametersEquiv; (2), with infinitely many positions, Contraction.LabelledProgramme.valueVars_residual_subset, Contraction.LabelledProgramme.residualGroundSubst_surjective and Contraction.LabelledProgramme.residualGroundSubstFibreEquiv; the first half of (3), with infinitely many positions, Contraction.LabelledProgramme.card_hiddenParameters_of_principal; at main d077824c: the second half of (3), with infinitely many positions, Contraction.LabelledProgramme.card_hiddenParameters_eq; (4), with infinitely many positions, Contraction.LabelledProgramme.parameterBijection_spec; equalities in (4), one line each: \"onto\", for Par_res and the hidden parameters, is one of finite sets; \"as maps\" is one of bijections, so of functions on Par(Gamma); the clause on res(h) is one of functions on Par_res(Gamma); departures, one line each: a ground solution is kept by its components sigma_v; a map nu from Par(Gamma) is read as a substitution that fixes the rest; with another theta, Par and Par_res are read from the values e[theta]; the fibres are in bijection with the maps Fin hid(Gamma) -> Herb; mu_h is read on terms as a renaming that fixes the rest; the images in (4) are taken under a chosen permutation extending mu_h; domain, one line each: infinitely many positions for (2), (3) and (4), as for every residual; \"onto\" in (2) needs a symbol, which Paper II's nil provides; by hand: (5), proof in the paper",
+   "status": "partly Lean: items (1) to (4), read with the principal unifiers that Lean chooses, Contraction.LabelledProgramme.unifier, theta of E(Gamma) and theta' of E(Gamma'), at main 23aa8bc0: (1) Contraction.LabelledProgramme.parametersEquiv; (2), with infinitely many positions, Contraction.LabelledProgramme.valueVars_residual_subset, Contraction.LabelledProgramme.residualGroundSubst_surjective and Contraction.LabelledProgramme.residualGroundSubstFibreEquiv; the first half of (3), with infinitely many positions, Contraction.LabelledProgramme.card_hiddenParameters_of_principal; at main 3542651d: the second half of (3), with infinitely many positions, Contraction.LabelledProgramme.card_hiddenParameters_eq; (4), with infinitely many positions, Contraction.LabelledProgramme.parameterBijection_spec; equalities in (4), one line each: \"onto\", for Par_res and the hidden parameters, is one of finite sets; \"as maps\" is one of bijections, so of functions on Par(Gamma); the clause on res(h) is one of functions on Par_res(Gamma); departures, one line each: a ground solution is kept by its components sigma_v; a map nu from Par(Gamma) is read as a substitution that fixes the rest; with another theta, Par and Par_res are read from the values e[theta]; the fibres are in bijection with the maps Fin hid(Gamma) -> Herb; mu_h is read on terms as a renaming that fixes the rest; the images in (4) are taken under a chosen permutation extending mu_h; domain, one line each: infinitely many positions for (2), (3) and (4), as for every residual; \"onto\" in (2) needs a symbol, which Paper II's nil provides; by hand: (5), proof in the paper",
    "lean": [
     {
      "name": "Contraction.LabelledProgramme.unifier",
@@ -6674,12 +6674,12 @@
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_eq",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 560
+     "line": 566
     },
     {
      "name": "Contraction.LabelledProgramme.parameterBijection_spec",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
-     "line": 570
+     "line": 576
     }
    ],
    "proofs": [
