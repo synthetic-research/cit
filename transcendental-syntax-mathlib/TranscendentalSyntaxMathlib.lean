@@ -492,6 +492,8 @@ import TranscendentalSyntaxMathlib.Width.StackRounds
 import TranscendentalSyntaxMathlib.Width.StateListLength
 import TranscendentalSyntaxMathlib.Width.StepCycleDecision
 import TranscendentalSyntaxMathlib.Width.StepCycles
+import TranscendentalSyntaxMathlib.Width.TokenGraph
+import TranscendentalSyntaxMathlib.Width.TokenWalks
 import TranscendentalSyntaxMathlib.Width.TransferFolding
 import TranscendentalSyntaxMathlib.Width.TransferRuns
 import TranscendentalSyntaxMathlib.Width.Transfers
