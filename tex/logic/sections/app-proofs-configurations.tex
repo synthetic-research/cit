@@ -1822,7 +1822,9 @@ vertex of the forest, the equations determine every $P$ from the
 $T$ of $o$ by a walk that never returns along a link, $P_o$ does not
 depend on $T_o$, and each link has one end with $P > T$. So the composite
 is $s^{\chi - 1} p_{P_o}$, and $\lambda^{1 - \chi} s^{\chi - 1} p_{P_o}$
-must be a point $p_j$: the codes give $j = P_o$, and the weight at a $T
+must be a point $p_j$ (if $s = \zs$ and $\chi \ge 2$ the composite is
+$\zs$, which is no $p_j$, as $p_j$ has the weight $\emptyconf$ at the
+codes $(j, T)$, $T \ge j$): the codes give $j = P_o$, and the weight at a $T
 \ge j$ gives $\lambda^{1 - \chi} s^{\chi - 1} = \emptyconf$, so $\chi =
 1$. If $\Gamma$ has no atom component, replace a leaf $l$ of a component
 $A$ by $l \tp g$, for a new atom $g$: ${\vdash} A^*, A', g^*$ has a proof
@@ -2153,9 +2155,10 @@ N$; a nullary mix and the rule of $\unitm$ prove ${\vdash} \unitm$, and
 the tensor rule gives ${\vdash} N \tp \unitm, N$; the rules of $\unitp$
 and of $\unitm$ prove ${\vdash} \unitp, \unitm$, and a last tensor rule
 gives the sequent. Erased, the sequent is ${\vdash} N, N$; by
-Lemma~\ref{cfg:lem-mix-units}, $\rho_{\mathrm{sw}}$ is a mix net of it,
-and it is no proof net, as each of its switching graphs has two more
-vertices than edges. By Theorem~\ref{cfg:thm-crossed}(3), as $\{1, \mu\}$
+Lemma~\ref{cfg:lem-mix-units}, $\rho_{\mathrm{sw}}$ and
+$\rho_{\mathrm{id}}$, the linkings of the proofs above, are mix nets of
+it, and neither is a proof net, as each switching graph of either has two
+more vertices than edges. By Theorem~\ref{cfg:thm-crossed}(3), as $\{1, \mu\}$
 has two elements, $e^{\rho_{\mathrm{sw}}}$ is a uniform point at
 $\foc_{1,\mu}$.
 
@@ -2350,7 +2353,7 @@ at the two foci, carries the interpretation of each formula built from
 atoms and $\unitp$ by $\tp$ and $\multimap$ at $\foc_F$ to its
 interpretation at $\foc_{\lambda F}$, and it keeps maps; so a series is a
 uniform point of such a sequent at $\foc_F$ exactly when it is one at
-$\foc_{\lambda F}$. With $\lambda = 1/t$, this is the last claim of~(2).
+$\foc_{\lambda F}$. With $\lambda = 1/t$, this is the first claim of~(2).
 
 \emph{Factorisations.} By logarithms, the claims of~(3) become claims on
 finite sets of real numbers under addition. For such a set $E$ with $0
@@ -2565,11 +2568,16 @@ $\dup$ are natural, so is $Q_n$: $Q^B_n \circ {!p} = p^{\otimes n} \circ
 Q^{C_{\sy b}}_n$ and $Q^{C_{\sy b}}_n \circ {!s} = s^{\otimes n} \circ
 Q^B_n$. So $Q^B_n \circ J^B_j = p^{\otimes n} \circ Q_n \circ J_j \circ
 s^{\otimes j}$, which is $\zs$ for $j \ne n$ and $p^{\otimes n} \circ P_n
-\circ s^{\otimes n} = P_n$ for $j = n$, and $\sum_n J^B_n \circ Q^B_n =
-{!p} \circ (\sum_n J_n \circ Q_n) \circ {!s} = {!(p \circ s)} =
-\mathrm{id}$. A point $u$ has $Q_n \circ u^! = (\der \circ u^!)^{\otimes
-n} = u^{\otimes n}$, as $u^!$ is a morphism of comonoids
-(Corollary~\ref{cfg:cor-free-exponential}), so $u^! = \sum_n J_n \circ
+\circ s^{\otimes n} = P_n$ for $j = n$, and $\sum_n J^B_n \circ Q^B_n = {!p}
+\circ (\sum_n J_n \circ Q_n) \circ
+{!s} = {!(p \circ s)} = \mathrm{id}$. For $B = C_R$ this $J^B_n$ is the
+$\iota \circ J_n$ above,
+by the identities of both and the invariance of $J_n$: $J^B_n = \sum_j
+\iota \circ J_j \circ Q^B_j \circ J^B_n = \iota \circ J_n \circ P_n =
+\iota \circ J_n$. A point $u$ of $B$ has $Q^B_n \circ u^! = (\der \circ
+u^!)^{\otimes n} =
+u^{\otimes n}$, as $u^!$ is a morphism of comonoids
+(Corollary~\ref{cfg:cor-free-exponential}), so $u^! = \sum_n J^B_n \circ
 u^{\otimes n}$. Finally $Q^C_j \circ {!f} = f^{\otimes j} \circ Q^B_j$
 gives ${!f} \circ J^B_n = \sum_j J^C_j \circ Q^C_j \circ {!f} \circ J^B_n
 = J^C_n \circ f^{\otimes n} \circ P_n = J^C_n \circ f^{\otimes n}$. \qed
@@ -2695,8 +2703,10 @@ of $A_{\mathrm{pr}}^{\otimes m}$, in any bracketing, by induction: a
 section at the point $\varpi^{\otimes k}$ of a factor multiplies by the
 $\nu^{(w_i)} \circ \varpi = \emptyconf$ (Proposition~\ref{cfg:prop-slack}(1)).
 
-\emph{Pieces.} A labelled tree is a tree with a label in $\{0, \dots,
-m\}$ on each leaf; its shape forgets the order of the lists. For the
+\emph{Pieces.} In this paragraph, at depth $j$, $J_k$ and $Q_k$ stand for
+$J^{B_{j - 1}}_k$ and $Q^{B_{j - 1}}_k$. A labelled tree is a tree with a
+label in $\{0, \dots, m\}$ on each leaf; its shape forgets the order of the
+lists. For the
 shape $C$ of a labelled tree of depth $j$, let $z_C := \varpi^{(i)}$ at depth $0$
 for a leaf with the label $i$, and $z_C := \sum J_k \circ (z_{C_1} \otimes
 \dots \otimes z_{C_k})$, summed over the distinct lists $(C_1, \dots,
@@ -2789,12 +2799,18 @@ would give $(2u)^! \otimes v^! = u^! \otimes (2v)^!$, which $\der \otimes
 \weak$ sends to $2u$ and to $u$, distinct for $u = [\sy a^+(\nil)]$. The types $(A, \false, \false)$ and
 their images have no point, which disposes of ${\vdash} \alpha$, ${\vdash}
 {!\alpha}$ and ${\vdash} {!!\alpha}$. The series of a proof would be a
-uniform point (Theorem~\ref{cfg:thm-sound}(1)). (2) $\dig = \mathrm{id}^\sharp$
+uniform point
+(Theorem~\ref{cfg:thm-sound}(1), and Lemma~\ref{cfg:lem-unit-proofs}(2)
+for $\alpha \vdash \unitp$, which has a unit). (2) $\dig = \mathrm{id}^\sharp$
 is the series of a proof. A uniform point $h$ has $h \circ u^! = u_2$, so
 for each tree $T$ of depth $2$, $g := Q_T \circ h$ has $g \circ u^! =
-u^{\otimes |T|}$ for every $u$; by Lemma~\ref{cfg:lem-wires}, as in the
-proof of Theorem~\ref{cfg:thm-count-depth}(1), which holds for $m = 0$
-as well, $g = Q_{|T|}$. The same holds for $\dig$, as $\dig \circ u^! =
+u^{\otimes |T|}$ for every $u$; by Lemma~\ref{cfg:lem-wires} with $d = 1$
+and $m = k := |T|$, as the
+trees of depth~$1$ are the lists of leaves, $g \circ J_n = \zs$ for $n
+\ne k$ and $g \circ J_k \circ P_k = P_k$; and $Q_k = Q_k \circ \sum_n
+J_n \circ Q_n = P_k \circ Q_k$ by Lemma~\ref{cfg:lem-merging}, so $g =
+\sum_n g \circ J_n \circ Q_n = g \circ J_k \circ P_k \circ Q_k = P_k
+\circ Q_k = Q_k$. The same holds for $\dig$, as $\dig \circ u^! =
 u_2$ by~(C4); so $h = \sum_T J_T \circ Q_T \circ h = \sum_T J_T \circ Q_T
 \circ \dig = \dig$. (3) For an accepted $s$, $s \cdot \weak$ is a test of
 ${!(A^*)}$, as $\weak$ is a map to the unit
@@ -2845,10 +2861,11 @@ dereliction on ${!^j\alpha}$, $j \ge 1$, occur. The premise has the
 series $\varphi := Q_{U_1} \otimes \dots \otimes Q_{U_k}$ for trees $U_i$
 of depth $j_i$ with one leaf in all (Lemma~\ref{cfg:lem-tensor-proofs}),
 and the promotion has the series $\varphi^\sharp$, the extension from the
-comonoid of the context (Theorem~\ref{cfg:thm-sound}). By~(C1), $Q_n
-\circ \varphi^\sharp = \varphi^{\otimes n} \circ \delta^{(n)}$, and
-$(Q_{U_i})^{\otimes n} \circ \dup^{(n)}$ is $Q$ of the tree whose
-children are $n$ copies of those of $U_i$, by coassociativity. So at
+comonoid of the context (Theorem~\ref{cfg:thm-sound}). By
+Lemma~\ref{cfg:lem-formula-trees}(3), $Q_n \circ \varphi^\sharp =
+\varphi^{\otimes n} \circ \delta^{(n)}$, and $(Q_{U_i})^{\otimes n}
+\circ \dup^{(n)}$ is $Q$ of the tree whose children are $n$ copies of
+those of $U_i$, by the first identity of the same part. So at
 degree $n$ the hypothesis $i$ is a node $v_i$ with $n$ copies of the
 children $C_{v_i}$ of $U_i$. The rules below act alike at every degree, as in the proof of
 Lemma~\ref{cfg:lem-tensor-proofs}: a dereliction turns the tree $T$ of a
@@ -2862,7 +2879,11 @@ $C_v$ not empty, of tree $(C_v)$ (Lemma~\ref{cfg:lem-tensor-proofs}),
 promote it, and rebuild $S$ from the nodes without children up to the
 root: at each node $v$, derelict the hypotheses built for its children in
 $S$ and contract them and the promoted hypothesis of $v$, if there is
-one; weaken one in if there is none. \qed
+one; weaken one in if there is none. At degree $n$ the promoted
+hypothesis of each node $v$ with $C_v$ not empty is a node with $n$
+copies of $C_v$, and the rules below the promotion act alike at every
+degree and build $S$ at degree $0$; so, as in the first half, the
+series of this proof is $\sum_n J_n \circ Q_{S[n \cdot C]}$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Theorem~\ref{cfg:thm-four-lifts}}\label{cfg:app-thm-four-lifts}
@@ -2884,7 +2905,8 @@ morphisms $\varphi, \psi$ out of a comonoid $D$, $\varphi \cdot \psi :=
 Subsection~\ref{cfg:counts}. By the count lift, $Q_m \circ h =
 \sigma_m \circ Q_{T_m}$ with $T_m = ((\bullet^{n_1}), \dots,
 (\bullet^{n_k}))$, $k = k_m$, $\sum_i n_i = m$, for every $m \ge 0$. For a
-family $r \colon D \to {!A}$, by~(C1),
+family $r \colon D \to {!A}$, by
+Lemma~\ref{cfg:lem-formula-trees}(3),
 \begin{leftdisplay}
 &\text{($\ast$)} \quad L_m \circ h \circ r^\sharp = (L_{n_1} \circ r)
   \cdots (L_{n_k} \circ r).
@@ -2897,7 +2919,9 @@ for reals $x, y$ only if $x = y$, and $c \cdot \sigma \in \mathbb{N} c$
 only if $\sigma \in \mathbb{N}\emptyconf$.
 
 \emph{Capped.} Let $a := \varpi^{(0)} \circ p_1$, with $p_1$ the projection on the
-grade $1$; it is admissible into $A_c$, and $a^\sharp \circ e_g = \sum_n
+grade $1$; it is admissible into $A_c$, and, by
+Lemmas~\ref{cfg:lem-merging} and~\ref{cfg:lem-formula-trees}(3),
+$a^\sharp \circ e_g = \sum_n
 J_n \circ (\varpi^{(0)})^{\otimes n}$ over the $n$ with $\min(2, n) = g$. Each test
 of ${!A_c}$ reads $a^\sharp$ in one grade, hence reads one of these three
 groups at most; so for every $\sigma \colon \{0, 1, 2\} \to \{0, 1, 2\}$
@@ -2948,7 +2972,8 @@ and $Q_{b, a - 1}$ in the common case. \qed
 For a test comonoid
 $\mathbf D$ with $H = \{\eta\}$ and an accepted $c$, $\mathbf D^{[c]}$ is
 a test comonoid:
-(T1) holds as $(s \cdot \omega) \circ \eta = s$; in (T2), the
+(T1) holds, as $(s \cdot \omega) \circ \eta = s$, and $\Sigma(c
+\cdot \omega)$ by (T1) of $\mathbf D$; in (T2), the
 sections of $z$ at $\eta$ and $z \circ \delta$ have the one total $z
 \circ (\eta \otimes \eta)$, which is accepted, and when it is $c$ the
 predicate of $\mathbf D$ holds of both sections, hence of $z \circ
@@ -2964,17 +2989,25 @@ of these. The proof of Theorem~\ref{cfg:thm-count-depth}(2), and that of the
 degree~$0$ in Appendix~\ref{cfg:app-four-lifts}, use only tests of the total $c$, and only that these
 read a family in one grade; so, with $c := c_{\mathbb{N}}$, they apply to
 $\mathbf D_{\mathbb{N}}^{[c_{\mathbb{N}}]}$, which gives the statement on
-${!^d\alpha} \vdash \alpha$ with Lemma~\ref{cfg:lem-tensor-proofs}, and
+${!^d\alpha} \vdash \alpha$ with Lemma~\ref{cfg:lem-tensor-proofs} and
+Theorem~\ref{cfg:thm-sound}(1), and
 the trees $T_m$ above, at every degree. For ${!!\alpha} \vdash
 {!\alpha}$, run the proof of Theorem~\ref{cfg:thm-four-lifts} with the
-probe $A_{c_X}$ for the rule $X$. A test $t$ of $L_M(A_{c_X})$ with $t
+probe $A_{c_X}$ for the rule $X$; the $P_{i,j}$ and $Q_{i,j}$ are
+uniform by Theorem~\ref{cfg:thm-sound}(1). A test $t$ of $L_M(A_{c_X})$ with $t
 \circ (\varpi^{(0)})^! = c_X$ passes every rule $Y \ne X$ at once, as its readings
 have the total $c_X \ne c_Y$, and passes the rule $X$ at $c_X$ exactly
 when it is a test of the comparison lift of $\mathbf D_X$; so the tests
 used above are tests of $L_M(A_{c_X})$, the families used are admissible
 for the rule $X$ into $L_M(A_{c_X})$, and $\tau \circ h \circ r^\sharp$,
-with the total $c_X$, satisfies the rule $X$. The tangent step uses only
-that $c_{\mathrm{tan}}$ is finite. The scalars listed in the text are
+with the total $c_X$, satisfies the rule $X$. The tangent step uses that
+$c_{\mathrm{tan}}$ is finite, and that for a finite scalar $c \ne
+\zs$, $c \cdot \sigma = jc$ forces $\sigma = j\emptyconf$: the
+weights at a configuration with fewest expressions in the support of
+$c$ give $\sigma$ the weight $j$ at $\emptyconf$; cancelling $jc$,
+which is finite, leaves $c \cdot \sigma' = \zs$ for the rest
+$\sigma'$ of $\sigma$, so $\sigma' = \zs$, as weights are
+nonnegative. The scalars listed in the text are
 accepted and pairwise distinct (Table~\ref{copying:table-foci}). \qed
 
 % ---------------------------------------------------------------------------
@@ -2993,17 +3026,22 @@ map. So only types with a point matter below.
 
 (1) The count lift has zero-copy tests: for a point $u$, the family $u
 \circ p_1$ is admissible and $(u \circ p_1)^\sharp \circ e_n = J_n \circ
-u^{\otimes n}$, so a test $t$ with $t \circ J_0 = c \ne \zs$ has $t \circ
+u^{\otimes n}$ (Lemmas~\ref{cfg:lem-merging}
+and~\ref{cfg:lem-formula-trees}(3)), so a test $t$ with $t \circ J_0
+= c \ne \zs$ has $t \circ
 J_n \circ u^{\otimes n} = \zs$ for $n \ge 1$. The same family shows it
 for the capped lift, with $(u \circ p_1)^\sharp \circ e_g = \sum J_n
 \circ u^{\otimes n}$ over the $n$ with $\min(2, n) = g$; and the least
 lift has fewer tests. Let $f := f_{j;k,l}$; then $f \circ u_2 = \sum_n J_n \circ
 u^{\otimes n} = u^!$, $\weak \circ f = w^j$, and $f$ agrees with
 $P_{k,l} = P_{k,0} \cdot w^l$ at every degree $n \ge 1$. Let $t$ be a test
-of ${!A}$, $c := t \circ J_0$ and $t' := t - c$. If $c = \zs$, $t \circ f =
+of ${!A}$, $c := t \circ J_0$ and $t' := t - c \cdot
+\weak$. If $c = \zs$, $t \circ f =
 t \circ P_{k,l}$, a test. Otherwise $t' \circ u^! = \zs$ for every point,
 so $c = t \circ u^!$ is accepted and $c \cdot \weak$ is a test, as
-weakening is sound (Theorem~\ref{cfg:thm-sound}(1)); and $t \circ f = c \cdot w^j + (t' \circ P_{k,0}) \cdot w^l = z \circ \dup$
+weakening is sound (Lemma~\ref{cfg:lem-unit-proofs}(2), for ${!\alpha}
+\vdash \unitp$, which has a unit); and $t \circ f = c \cdot w^j + (t'
+\circ P_{k,0}) \cdot w^l = z \circ \dup$
 for $z := c \cdot w^j \otimes \weak + w^l \otimes t' \circ P_{k,0}$. At a
 point $u_2$ on the first factor, the section of $z$ is $c \cdot \weak + t'
 \circ P_{k,0} = t \circ P_{k,0}$; on the second, $c \cdot w^j = (c \cdot
@@ -3032,8 +3070,16 @@ were the series of a proof, so would be $\der \circ {!f_\mu} \circ \dig =
 f_\mu$, which is no $\der^{(2)} \cdot w^k$.
 
 (3) Let $b := \frac12 (\weak + w^2) \colon {!!A} \to I$. For a family $R$
-admissible into ${!A}$ of the tangent lift, $c \cdot \weak$ is a test, so
-$\weak \circ R = (\emptyconf, j_0 \emptyconf)$ with $j_0 \in \mathbb{N}$,
+admissible into ${!A}$ of the tangent lift and an accepted finite
+scalar $c \ne \zs$, $c \cdot \weak$ is a test, so $\weak \circ R =
+(\emptyconf, \sigma)$ with $c \cdot \sigma = j_0 c$ for some $j_0
+\in \mathbb{N}$. As $c$ is finite and not $\zs$, $\sigma = j_0
+\emptyconf$: the weights at a configuration with fewest expressions
+in the support of $c$ give $\sigma$ the weight $j_0$ at
+$\emptyconf$; cancelling $j_0 c$, which is finite, leaves $c \cdot
+\sigma' = \zs$ for the rest $\sigma'$ of $\sigma$, so $\sigma' =
+\zs$, as weights are nonnegative. So $\weak \circ R = (\emptyconf,
+j_0 \emptyconf)$,
 and $b \circ R^\sharp = \frac12 ((\emptyconf, 0) + (\emptyconf, 2j_0
 \emptyconf)) = (\emptyconf, j_0 \emptyconf)$; so $s \cdot b$ is a test for
 every accepted $s$, and $b$ is a map to the unit. So $\frac12 (P_{0,0} +
@@ -3176,8 +3222,8 @@ ${!A_c}$ rejects $f_3$. \qed
 % ---------------------------------------------------------------------------
 
 (1) By induction on $X$, with countable sums distributing over
-composition and tensor (Theorem~\ref{copying:thm-cfg}), as for the trees
-of depth $j$ (Appendix~\ref{cfg:app-merging}). An atom and $\unitp$ have
+composition and tensor (Theorem~\ref{copying:thm-cfg}), as for the trees of
+depth $j$ (Appendix~\ref{cfg:app-trees}). An atom and $\unitp$ have
 one tree each, with $J_T = Q_T = \mathrm{id}$; at $X_1 \tp X_2$ the sum is
 the tensor of the sums for $X_1$ and $X_2$; at ${!X'}$, by
 Lemma~\ref{cfg:lem-merging},
@@ -3189,7 +3235,8 @@ Lemma~\ref{cfg:lem-merging},
 and a list of formulas is their tensor. Likewise $Q_\diamond \circ
 \emptyconf = \emptyconf$, and at a list $(\bigotimes_i Q_{T_i}) \circ Q_k
 \circ v^! = \bigotimes_i (Q_{T_i} \circ v)$ for the point $v := X'[u]$, as
-$Q_k \circ v^! = v^{\otimes k}$ (Appendix~\ref{cfg:app-merging}).
+$Q_k \circ v^! = P_k \circ v^{\otimes k} = v^{\otimes k}$
+(Lemma~\ref{cfg:lem-merging}; the symmetries fix $v^{\otimes k}$).
 Reorderings act as for the trees of depth $j$, as $J_k$ and $Q_k$ are
 invariant under the symmetries.
 
@@ -3788,7 +3835,8 @@ $X'$ of total $c$ reads in $y \circ r$ the law that it reads, by
 induction: $r$ is admissible. So $t \circ r^\sharp$ reads a law $\nu$ in
 $\mathcal G$, as its total is $t \circ \varpi_{X'}^! = c$ by~(C2)
 (Appendix~\ref{cfg:app-extensions}). By
-Lemma~\ref{cfg:lem-formula-trees}, $r^\sharp = \sum_k J_k \circ Q_k \circ
+Lemmas~\ref{cfg:lem-merging} and~\ref{cfg:lem-formula-trees}(3),
+$r^\sharp = \sum_k J_k \circ Q_k \circ
 r^\sharp = \sum_k J_k \circ r^{\otimes k} \circ \delta^{(k)}$, and
 $\delta^{(k)} \circ e_f = \sum e_{f_1} \otimes \dots \otimes e_{f_k}$ over
 the lists of forests with $f_1 + \dots + f_k = f$. As $r \circ e_{f'}$ is
@@ -4443,11 +4491,14 @@ accepted for every accepted $s$, that is, only if $(\sum_k \lambda_k)
 (3) The scalar $\emptyconf$ keeps every focus. So either
 $\operatorname{Stab}(\foc)$ accepts another scalar and~(1) applies, or
 $\operatorname{Stab}(\foc) = \eqto{\emptyconf}$ and~(2) applies, and
-then $\frac12 \der^{(2)} \cdot (\weak + w)$ is a uniform
-point of ${!!\alpha} \vdash \alpha$, while the series of the proofs of
-this sequent are the $\der^{(2)} \cdot w^k$
+then $\frac12 \der^{(2)} \cdot (\weak + w) = \frac12 (Q_{T_0} + Q_{T_1})$
+is a uniform point of ${!!\alpha} \vdash \alpha$, while the series of the
+proofs of this sequent are the $\der^{(2)} \cdot w^k = Q_{T_k}$, for the
+trees $T_k = ((\bullet), (), \dots, ())$ with $k$ empty lists
 (Theorems~\ref{cfg:thm-sound}(1) and~\ref{cfg:thm-count-depth}(2) at
-$\widetilde{\Fe}$). \qed
+$\widetilde{\Fe}$). It is none of them, as $Q_{T_k} \circ J_{T_j} \ne
+\zs$ exactly when $j = k$ (Lemma~\ref{cfg:lem-formula-trees}(2)), while
+$\frac12 (Q_{T_0} + Q_{T_1}) \circ J_{T_j} \ne \zs$ for $j = 0, 1$. \qed
 
 % ---------------------------------------------------------------------------
 \subsubsection{Proof of Lemma~\ref{cfg:lem-survive}}\label{cfg:app-survive}
@@ -4585,10 +4636,11 @@ That a Lafont category interprets proofs invariantly under the steps of
 cut elimination in which a cut enters a promotion only from a promotion
 is standard: Melli\`es derives it from the soundness of
 linear--non-linear adjunctions \cite[p.~163]{Mellies2009}, and Bierman
-states it for his linear categories, of which $\Kar(\Cfg)$ is one
+states that his linear categories, of which $\Kar(\Cfg)$ is one
 (Theorem~\ref{copying:thm-biproducts} and
-Corollary~\ref{cfg:cor-free-exponential}), and checks three of the
-equations \cite[Definition~35, p.~140; Theorem~24 and p.~150]{Bierman1994}.
+Corollary~\ref{cfg:cor-free-exponential}), model all the reduction rules
+of his term calculus as equations in context, and checks three of them
+\cite[Definition~35, p.~140; Theorem~24 and p.~150]{Bierman1994}.
 Neither prints all the steps, and the parameter rule is new, so we list
 them, each with the equation that makes it sound.
 
