@@ -23,18 +23,20 @@ If `((γ, r), ω)` is labelled too and is not `((γ₀, r₀), ω₀)`, then `Γ
 * **Down to a labelled site** (`ReachedFrom.exists_down`): a labelled site other than the start is
   reached at a state `↓`, as a state `↑` ascends from the start or from a place of a variable
   (`RealisedPath.up_cases`); descents then lead to its place.
-* **Lemma A.30** (`exists_realises_root_of_path`, `exists_realises_down_of_path`).
-* **The paper's site graph, at every position** (`path_on_of_path`): a path of the site graph for
+* **Lemma A.30** (`exists_realises_root_of_path`, `exists_realises_down_of_path`), with the sites
+  on `R`, as in Section 7 of the paper.
+* **A variant with the sites at every position** (`path_on_of_path`): a path of the site graph for
   the predicate true, from a labelled site to a site on `R`, is a path of the site graph on `R`. Two
   sharing moves in a row, through a position off `R`, make one sharing move, or none, as the places
-  of variables are leaves; a position off `R` has no link. Then Lemma A.30 holds for the paper's
-  site graph (`exists_realises_root_of_path_everywhere`, `exists_realises_down_of_path_everywhere`).
+  of variables are leaves; a position off `R` has no link. Then Lemma A.30 holds for this site
+  graph when the last site is on `R` (`exists_realises_root_of_path_everywhere`,
+  `exists_realises_down_of_path_everywhere`).
 
 **Reading.** The paper's proof takes a shortest path and reads its moves as transitions; here the
 sites reached from the start are closed under the moves, which gives the run without shortening
-the path. The automaton has states only at places on `R`, so the first sentence asks the last site
-to be on `R` when the path runs in the paper's site graph; in the second sentence the last site,
-labelled, is on `R`, as the last move is a link move.
+the path. The automaton has states only at places on `R`, so in the variant the first sentence
+asks the last site to be on `R`; in the second sentence the last site, labelled, is on `R`, as the
+last move is a link move.
 
 **Addresses** are read from the place up to the root, as in `Width/Rounds.lean`: the situation
 `((r, Λ, ·), ω)` has the stack `ω.reverse`, and `((r, ω, ↓), Λ)` the place `ω`.
@@ -45,13 +47,13 @@ this package: `Width/ReachedSites.lean` (`RealisedStep`, `RealisedPath`, `IsStar
 `RealisedPath.descend`, `exists_isStart_of_labelled`, `ReachedFrom.of_linked`,
 `ReachedFrom.of_varPlaceOn`, `eq_of_var_of_var`), `Width/SiteGraphs.lean` (`SiteLabel`,
 `LabelledSite`, `SiteMove`, `LabelledSite.not_share`, `TermAt.of_onR`),
-`Width/AddressAutomaton.lean` (`Situation`, `IsRun`, `Realises`, `PlaceOn`, `subtermAt_append`,
-`eq_nil_of_subtermAt_eq_some`), `Width/PrunedUnifiers.lean` (`VarPlaceOn`),
+`Width/AddressAutomaton.lean` (`Situation`, `Transition.crossing`, `IsRun`, `Realises`, `PlaceOn`,
+`subtermAt_append`, `eq_nil_of_subtermAt_eq_some`), `Width/PrunedUnifiers.lean` (`VarPlaceOn`),
 `Width/WalkMatchings.lean` (`IsMatching.partners_of_linked`), `Width/Rounds.lean` (`Address`,
-`subtermAt`), `Width/RouteFlows.lean` (`literalAt`, `PositionOn`, `literal_eq_literalAt`),
-`Width/CycleRankOne.lean` (`argAt`, `argAt_of_literalAt`), `Width/TreeCoverings.lean`
-(`subtermAt_rename`) and `Width/Matchings.lean` (`IsMatching`). From Mathlib:
-`Relation.ReflTransGen` with `cases_head` and `cases_tail`.
+`subtermAt`), `Width/RouteFlows.lean` (`literalAt`, `argAt`, `PositionOn`,
+`literal_eq_literalAt`), `Width/CycleRankOne.lean` (`argAt_of_literalAt`),
+`Width/TreeCoverings.lean` (`subtermAt_rename`) and `Width/Matchings.lean` (`IsMatching`). From
+Mathlib: `Relation.ReflTransGen` with `tail`, `cases_head` and `cases_tail`.
 -/
 
 namespace Contraction
@@ -263,17 +265,17 @@ theorem exists_realises_down_of_path (hΓ : IsMatching P R Γ) {o₀ o : Occurre
 
 end Reached
 
-/-! ## The paper's site graph, at every position -/
+/-! ## A variant: the sites at every position -/
 
 section Everywhere
 
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} {Γ : TranscendentalSyntax.Interaction ι}
 
-/-- **The paper's site graph, between sites on `R`** (proof of Lemma A.30): a path of the site
-graph for the predicate true, from a labelled site to a site on `R`, starts on `R` and is a path
-of the site graph on `R`. Along the path, a site off `R` follows a sharing move from a site on
-`R`, as it has no link; the sharing move after it starts at the same place of the same variable,
-as the places of variables are leaves, and the two make one sharing move, or none. -/
+/-- **The site graph at every position, between sites on `R`**: a path of the site graph for the
+predicate true, from a labelled site to a site on `R`, starts on `R` and is a path of the site
+graph on `R`. Along the path, a site off `R` follows a sharing move from a site on `R`, as it has
+no link; the sharing move after it starts at the same place of the same variable, as the places
+of variables are leaves, and the two make one sharing move, or none. -/
 theorem path_on_of_path (hΓ : IsMatching P R Γ) {s₀ s : Occurrence × Address}
     {ℓ : SiteLabel Symbol} (h₀ : LabelledSite P (fun _ => True) Γ s₀ ℓ)
     (hp : Relation.ReflTransGen (SiteMove P (fun _ => True) Γ) s₀ s)
@@ -347,9 +349,8 @@ theorem path_on_of_path (hΓ : IsMatching P R Γ) {s₀ s : Occurrence × Addres
         exact h₀R ⟨a, ha, hRa⟩
       | share ζ ht _ _ => exact h₀.not_share ht
 
-/-- **Lemma A.30, first sentence, in the paper's site graph** ("Paths and runs", RES-115): with
-sites at every position, for a path that ends at a site on `R`. The automaton has no state off
-`R`. -/
+/-- **Lemma A.30, first sentence, with the sites at every position** (a variant of "Paths and
+runs", RES-115): for a path that ends at a site on `R`, as the automaton has no state off `R`. -/
 theorem exists_realises_root_of_path_everywhere (hΓ : IsMatching P R Γ) {o₀ o : Occurrence}
     {ω₀ ω : Address} {ℓ : SiteLabel Symbol} (h₀ : LabelledSite P (fun _ => True) Γ (o₀, ω₀) ℓ)
     (hp : Relation.ReflTransGen (SiteMove P (fun _ => True) Γ) (o₀, ω₀) (o, ω))
@@ -360,9 +361,9 @@ theorem exists_realises_root_of_path_everywhere (hΓ : IsMatching P R Γ) {o₀ 
   let ⟨h₀', hp'⟩ := path_on_of_path hΓ h₀ hp hR
   exists_realises_root_of_path hΓ h₀' hp'
 
-/-- **Lemma A.30, second sentence, in the paper's site graph** ("Paths and runs", RES-115): with
-sites at every position. The last site, labelled and not the first, is on `R`: the last move ends
-at a labelled site, so it is not a sharing move, and links join sites on `R`. -/
+/-- **Lemma A.30, second sentence, with the sites at every position** (a variant of "Paths and
+runs", RES-115). The last site, labelled and not the first, is on `R`: the last move ends at a
+labelled site, so it is not a sharing move, and links join sites on `R`. -/
 theorem exists_realises_down_of_path_everywhere (hΓ : IsMatching P R Γ) {o₀ o : Occurrence}
     {ω₀ ω : Address} {ℓ ℓ' : SiteLabel Symbol} (h₀ : LabelledSite P (fun _ => True) Γ (o₀, ω₀) ℓ)
     (hp : Relation.ReflTransGen (SiteMove P (fun _ => True) Γ) (o₀, ω₀) (o, ω))
