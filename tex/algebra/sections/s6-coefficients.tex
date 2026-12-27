@@ -694,6 +694,22 @@ finite group $G$ acting on a finite set $Y$, let
 where $c(g)$ is the number of cycles of $g$ on $Y$; by Burnside's lemma it
 is the number of orbits of $G$ on the maps $Y \to U$, since a map is fixed
 by $g$ exactly when it is constant on the cycles of $g$.
+% status: partly Lean: the last sentence, with Burnside's lemma for the
+% maps Y -> U: a map is fixed by g exactly when it is constant on the
+% cycles of g, Contraction.mapsFixedByEquiv, so g fixes |U|^c(g) maps,
+% Contraction.card_fixedBy_maps, and G has Pol_{G,Y}(|U|) orbits on them,
+% Contraction.card_orbits_maps, with c(g), Contraction.cycleNumber, and
+% Pol_{G,Y}, Contraction.orbitPolynomial, at main 909a59ad;
+% equalities, one line each:
+% the fixed maps are in bijection with the maps from the cycles of g;
+% the number of orbits is Pol_{G,Y}(|U|) as a rational number;
+% departures, one line each:
+% a generalisation: U any finite type, not only a finite universe;
+% by hand: the first sentence, over Herb: over a class, the ground classes
+% with a given residual are infinitely many exactly when the class has a
+% hidden parameter; the second sentence, which
+% Example coefficients:ex-same-hid shows; and the sufficient condition for
+% flatness, "This holds, for instance, when ...", proof in the paper
 
 \begin{proposition}[Counts over a finite universe]%
 \label{coefficients:finite-universe}

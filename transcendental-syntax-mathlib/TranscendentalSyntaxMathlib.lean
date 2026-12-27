@@ -1,3 +1,4 @@
+import TranscendentalSyntaxMathlib.Algebra.BurnsideCounts
 import TranscendentalSyntaxMathlib.Algebra.CategoriesOfElements
 import TranscendentalSyntaxMathlib.Algebra.ClassSeries
 import TranscendentalSyntaxMathlib.Algebra.CofreeComonoids
