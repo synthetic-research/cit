@@ -10,11 +10,11 @@ step towards its soundness, the "if" of (1), through the identity of Lemma A.15 
 `X` be a programme whose values are a family `P`. Staging the coloured inside `X#` (`inside X`)
 at the inner colours gives one labelled list for each *piece*, a class of `X#` accepted on the
 inner colours. The proof of Lemma A.15 reads the *objects* of `X^*`: the interactions over `X`
-admissible on all symbols, connected and solvable, which are the classes of the core's
+admissible on all symbols, connected and solvable, whose classes are the elements of the core's
 `Execution P (fun _ => True) .all`. This module proves that the pieces are the objects, with
-their weights and degrees, and that the values of the residual of a piece are the resolvent of
-its object with every literal coloured outer. The items are labelled E1 to E7, as in the plan of
-the proof; S1, S2 and S6 are those of
+their weights and degrees, and that the values of the residual of a piece are a variant of the
+resolvent of its object, with every literal coloured outer. The items are labelled E1 to E7, as
+in the plan of the proof; S1, S2 and S6 are those of
 `TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PartnerColouring`.
 
 * **The colouring at unlinked positions** (E1; `unlinkedBit`, `colourUnlinked`,
