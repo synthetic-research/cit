@@ -12,10 +12,12 @@ after it, for programmes whose clauses carry no groups.
 * **Completion** (`requireAll_eq_self`, `union_requireAll`). `requireAll X` is Paper I's `X^cp`.
   A programme that requires every literal is its own completion, and `(X + W)^cp = X^cp + W`,
   written `W + X^cp`, with `W` first.
-* **Equivalence of weights under completeness** (`WeightsEquivCp`): `X ≃^{H,cp}_μ Y` when, for
-  every programme `W` free of `H` and any weights and degrees of `W`, `(X + W)^cp` and
-  `(Y + W)^cp` have the same graded weighted execution on all symbols, at every degree and
-  labelled clause.
+* **Equivalence of weights under completeness, at labelled lists** (`WeightsEquivCp`): a finer
+  form of `X ≃^{H,cp}_μ Y`, at labelled lists up to variants that keep the labels. For every
+  programme `W` free of `H` and any weights and degrees of `W`, `(X + W)^cp` and `(Y + W)^cp`
+  have the same graded weighted execution on all symbols, at every degree and labelled clause.
+  The relation itself, with the paper's coefficients, is `ConfigurationWeightsEquivCp`
+  (`LabelledConfigurations.lean`), which this one implies.
 * **Literals** (`ListOfLiterals`, `Configuration.OfLiterals`, `LiteralValues`). A list of
   literals, a configuration of literals, whose lists are lists of literals, and the hypothesis of
   Theorem 6.20 that the values of the residual programme `Z` are literals.
@@ -135,9 +137,10 @@ section Programmes
 
 variable [DecidableEq Symbol] {ι : Type u}
 
-/-- **Equivalence of weights under completeness** (Paper I, Section 6.3): `X ≃^{H,cp}_μ Y` when,
-for every programme `W` free of `H`, with any weights and degrees, `(X + W)^cp` and `(Y + W)^cp`
-have the same graded weighted execution on all symbols, at every degree and labelled clause. -/
+/-- **Equivalence of weights under completeness, at labelled lists** (Paper I, Section 6.3): a
+finer form of `X ≃^{H,cp}_μ Y`, at labelled lists up to variants that keep the labels. For every
+programme `W` free of `H`, with any weights and degrees, `(X + W)^cp` and `(Y + W)^cp` have the
+same graded weighted execution on all symbols, at every degree and labelled clause. -/
 def WeightsEquivCp {ι' : Type u} (X : Programme ι Symbol) (wX : ι → ℝ≥0∞) (nX : ι → ℕ)
     (Y : Programme ι' Symbol) (wY : ι' → ℝ≥0∞) (nY : ι' → ℕ) (H : Symbol → Prop) : Prop :=
   ∀ (κ : Type u) (W : Programme κ Symbol), W.Avoids H → ∀ (wW : κ → ℝ≥0∞) (nW : κ → ℕ)

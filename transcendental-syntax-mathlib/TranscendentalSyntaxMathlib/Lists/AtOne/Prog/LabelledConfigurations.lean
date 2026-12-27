@@ -30,8 +30,10 @@ no groups.
   (`configurationGradedWeightedExecution_union_patterns`): the first step of the proof of
   Theorem 6.20 with the paper's coefficients.
 * **Equivalence of weights under completeness at labelled configurations**
-  (`ConfigurationWeightsEquivCp`): the relation `X ≃^{H,cp}_μ Y` with the paper's coefficients,
-  which `WeightsEquivCp` implies (`WeightsEquivCp.configuration`).
+  (`ConfigurationWeightsEquivCp`): the relation `X ≃^{H,cp}_μ Y` of the paper, with its
+  coefficients and with contexts whose degrees are at least `1`, as Paper I's programmes have.
+  Its finer form at labelled lists, `WeightsEquivCp`, implies it
+  (`WeightsEquivCp.configuration`).
 
 Readings of the paper's statements:
 * The classes of `Rc` are Paper II's labelled configurations: lists of labelled expressions up to
@@ -41,15 +43,18 @@ Readings of the paper's statements:
 * The converse of `configurationGradedWeightedExecution_eq_of_forall` is not stated: the
   coefficients at labelled clauses up to variants that keep the labels are finer than the
   paper's.
+* The contexts of `ConfigurationWeightsEquivCp` have degrees at least `1`, as Paper I's
+  programmes do (Definition 3.4, STR-021). `WeightsEquivCp` and the weights through patterns take
+  contexts of any degree.
 
-Core declarations used: `LabelledItem`, `LabelledItem.value`, `LabelledItem.instantiate`,
-`LabelledClause`, `LabelledClause.values`, `LabelledClause.instantiate`,
-`LabelledClause.instantiate_instantiate`, `LabelledClause.values_instantiate`,
-`LabelledClause.Variant`, `LabelledClause.Variant.refl`, `LabelledClause.Variant.symm`,
-`LabelledClause.Variant.trans`, `Clause.mem_vars`, `Item.subst`, `Item.subst_congr`, `Term.subst`,
-`Programme`, `Programme.union`, `Programme.Avoids`, `ProgrammeExecution`,
-`ProgrammeExecution.residual`, `ProgrammeExecution.rep`. Package declarations used:
-`LabelledExpression`, `LabelledExpression.ext`, `LabelledExpression.rename`,
+Core declarations used: `LabelledItem`, `LabelledItem.value`, `LabelledItem.label`,
+`LabelledItem.isInstance`, `LabelledItem.instantiate`, `LabelledClause`, `LabelledClause.values`,
+`LabelledClause.instantiate`, `LabelledClause.instantiate_instantiate`,
+`LabelledClause.values_instantiate`, `LabelledClause.Variant`, `LabelledClause.Variant.refl`,
+`LabelledClause.Variant.symm`, `LabelledClause.Variant.trans`, `Clause.mem_vars`, `Item.rename`,
+`Item.subst`, `Item.subst_congr`, `Term.subst`, `Programme`, `Programme.union`, `Programme.Avoids`,
+`ProgrammeExecution`, `ProgrammeExecution.residual`, `ProgrammeExecution.rep`. Package declarations
+used: `LabelledExpression`, `LabelledExpression.ext`, `LabelledExpression.rename`,
 `LabelledConfiguration`, `LabelledConfiguration.mk`, `LabelledConfiguration.mk_eq_mk`, `Label`,
 `Label.mk`, `Label.isInstance_mk`, `exists_perm_of_subst_perm`, `gradedWeightedExecution`,
 `groupoidWeight`, `classDegree`, `requireAll`, `WeightsEquivCp`, `LiteralValues`, `Pattern`,
@@ -200,23 +205,25 @@ theorem configurationGradedWeightedExecution_union_patterns {W : Programme κ Sy
 
 /-- **Equivalence of weights under completeness, at labelled configurations** (Paper I,
 Section 6.3): `X ≃^{H,cp}_μ Y` with the paper's coefficients, when, for every programme `W` free
-of `H`, with any weights and degrees, `(X + W)^cp` and `(Y + W)^cp` have the same weights on all
-symbols at every degree and labelled configuration. -/
+of `H`, with any weights and with degrees at least `1`, as Paper I's programmes have,
+`(X + W)^cp` and `(Y + W)^cp` have the same weights on all symbols at every degree and labelled
+configuration. -/
 def ConfigurationWeightsEquivCp (X : Programme ι Symbol) (wX : ι → ℝ≥0∞) (nX : ι → ℕ)
     (Y : Programme ι' Symbol) (wY : ι' → ℝ≥0∞) (nY : ι' → ℕ) (H : Symbol → Prop) : Prop :=
-  ∀ (κ : Type u) (W : Programme κ Symbol), W.Avoids H → ∀ (wW : κ → ℝ≥0∞) (nW : κ → ℕ)
-    (n : ℕ) (K : LabelledConfiguration Symbol),
+  ∀ (κ : Type u) (W : Programme κ Symbol), W.Avoids H → ∀ (wW : κ → ℝ≥0∞) (nW : κ → ℕ),
+    (∀ k, 1 ≤ nW k) → ∀ (n : ℕ) (K : LabelledConfiguration Symbol),
     configurationGradedWeightedExecution (W.union (requireAll X)) (Sum.elim wW wX)
         (Sum.elim nW nX) (fun _ => True) n K =
       configurationGradedWeightedExecution (W.union (requireAll Y)) (Sum.elim wW wY)
         (Sum.elim nW nY) (fun _ => True) n K
 
 /-- **`WeightsEquivCp` gives the paper's relation**: agreement at every labelled clause up to
-variants that keep the labels implies agreement at every labelled configuration. -/
+variants that keep the labels, for contexts of any degree, implies agreement at every labelled
+configuration, for contexts whose degrees are at least `1`. -/
 theorem WeightsEquivCp.configuration {wX : ι → ℝ≥0∞} {Y : Programme ι' Symbol}
     {wY : ι' → ℝ≥0∞} {nY : ι' → ℕ} (h : WeightsEquivCp X wX nX Y wY nY H) :
     ConfigurationWeightsEquivCp X wX nX Y wY nY H :=
-  fun κ W hW wW nW n => configurationGradedWeightedExecution_eq_of_forall (h κ W hW wW nW n)
+  fun κ W hW wW nW _ n => configurationGradedWeightedExecution_eq_of_forall (h κ W hW wW nW n)
 
 end Patterns
 
