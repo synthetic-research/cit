@@ -6,11 +6,11 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Grounding
 Paper II (Algebra) at main 53df42cb, Section 6.2, *Grounding*: the parameters and the hidden
 parameters of an interaction, defined before Theorem 6.7; Proposition 6.8 (ALG-079), *Hidden
 parameters*, its items (1) and (2) and the first half of (3); and Theorem 6.7 (ALG-078),
-*Grounding*, its item (3) and its item (4) without the last sentence, for the paper's programmes
-(`LabelledProgramme`, `LabelledProgrammes.lean`), the groupoids `Int_{B,R}(X)` of
-`ProgrammeExecutions.lean` and the grounding of `Grounding.lean`. The last sentence of
-Theorem 6.7(4), its sentence on ground labels, the second half of Proposition 6.8(3) and its
-items (4) and (5) are not proved here.
+*Grounding*, its items (3) and (4), the last sentence of (4) in a stronger form, for the paper's
+programmes (`LabelledProgramme`, `LabelledProgrammes.lean`), the groupoids `Int_{B,R}(X)` of
+`ProgrammeExecutions.lean` and the grounding of `Grounding.lean`. The sentence of Theorem 6.7 on
+ground labels, the second half of Proposition 6.8(3) and its items (4) and (5) are not proved
+here.
 
 **How `θ` is read.** The paper reads `res(Γ)`, `Par(Γ)` and `Par_res(Γ)` with a chosen principal
 unifier `θ` of `E(Γ)`. Lean builds `res(Γ)` with the principal unifier that it chooses
@@ -28,9 +28,12 @@ values in `Herb` (`groundTerms`). Paper II fixes a designated symbol `nil` (Sect
 that `Herb` is infinite (Section 6.2). Lean's `Symbol` is any type, so the statements that need a
 ground term assume a symbol (`Nonempty Symbol`), which makes `Herb` infinite
 (`groundTerms_infinite`): that `ε_Γ` is onto (Proposition 6.8(2)), that every ground instance of
-`res(Γ)` is a residual `res(Γ^σ)` (the word "exactly" of Theorem 6.7(3)), and that `∫ε` is an
-equivalence only when no interaction has a hidden parameter. The statements on one interaction
-hold for every family with links `(F, N)` such that `X.Solvable F N`, as every object of
+`res(Γ)` is a residual `res(Γ^σ)` (the word "exactly" of Theorem 6.7(3)), that `∫ε` is an
+equivalence only when no interaction has a hidden parameter, and the last sentence of
+Theorem 6.7(4). That last sentence also asks, as the paper does, that `X` be finite in each degree
+and that some interaction have a hidden parameter, and that `X` have finite hom-sets, as the
+paper's programmes have by definition. The statements on one interaction hold for every family
+with links `(F, N)` such that `X.Solvable F N`, as every object of
 `Int_{B,R}(X)` is.
 
 **Equality kinds.** `res(Γ^σ)` has the positions and the labels of `res(Γ)` by definition
@@ -43,7 +46,9 @@ the identities of the positions with the identity renaming, and not an equality 
 Weights and degrees are kept by definition. "Then an isomorphism" is an isomorphism of
 categories, Mathlib's `Functor.IsIso` and `IsoCat`. The fibres of `∫ε` are Mathlib's
 `Functor.Fiber`, and `Herb^{hid(Γ)}` is read as the maps `Fin hid(Γ) → Herb`, through an
-enumeration of the hidden parameters (`Finset.equivFin`).
+enumeration of the hidden parameters (`Finset.equivFin`). In the last sentence of Theorem 6.7(4),
+a list represents the configuration of `res(Γ)[ν']` when it is isomorphic to `res(Γ)[ν']` in
+`Rcat`, whose isomorphisms are the variants, and the classes are those of `IsoClasses`.
 
 **Departures in proof and in form.**
 * The naturality of `ε` (`residualGroundSubst_map`): the paper's proof goes through `μ_h` and
@@ -68,6 +73,19 @@ enumeration of the hidden parameters (`Finset.equivFin`).
   induces on the groupoids of elements (`isDiscreteOpfibration_mapElements`), and its fibres come
   from those of that functor (`fibreMapElementsEquiv`, `fibreCompEquiv`); the paper's proof goes
   through Proposition 6.8(5) and `μ_h`, which are not used.
+* The last sentence of Theorem 6.7(4) is proved in a stronger form. The paper excludes an
+  equivalence over `Rcat` that keeps degrees; `not_full_of_hiddenParameter` excludes every full
+  functor from `Int_{B,R}(X^gr)` to `Int_{B,R}(X)^gr` that keeps degrees with an isomorphism of
+  lists in `Rcat` at each object, natural or not, and `groundings_not_equivalent` adds the
+  equivalences in either direction. Between groupoids a full functor reflects isomorphism, so it
+  is injective on classes; no bijection of classes is needed.
+* In its proof, the classes of `Int_{B,R}(X)^gr` over a class `Γ_1` are covered by the objects
+  `(Γ_1, ν_1)` with `ν_1 ∈ S_1` (`exists_isIsomorphic_elementsMk`), and `S_1` is finite
+  (`PlacedLabelledList.finite_groundInstance_hom`); the orbits of `Aut Γ_1` on `S_1` are not used.
+  On the side of `Int_{B,R}(X^gr)`, Proposition 6.8(5) is replaced by the fibre of `∫ε` over
+  `(Γ, ν')`, infinite by Proposition 6.8(2), and by the orbits of the finite group `Aut Γ` on the
+  ground solutions (`isIsomorphic_elementsMk_iff`), which meet each class in finitely many objects
+  of the fibre.
 
 * `Term.eqOn_vars_of_subst_eq`, `Item.eqOn_vars_of_subst_eq`, `Term.vars_eq_nil_of_subst`,
   `Term.subst_vars_eq_nil`, `Term.mem_vars_rename` and `Item.mem_vars_subst_of_rename`:
@@ -76,8 +94,9 @@ enumeration of the hidden parameters (`Finset.equivFin`).
 * `symbolTower`, `symbolTower_injective`, `symbolTower_mem` and `groundTerms_infinite`, with the
   instances `Infinite (groundTerms Symbol)` and `Nonempty (groundTerms Symbol)`: with a symbol,
   `Herb` is infinite.
-* `PlacedLabelledList.eq_of_groundInstance_item_eq`: a ground substitution of a labelled list is
-  determined by its instance.
+* `PlacedLabelledList.eq_of_groundInstance_item_eq` and `finite_groundInstance_hom`: a ground
+  substitution of a labelled list is determined by its instance, and only finitely many give an
+  instance isomorphic to a given list.
 * `occurrenceVars`, `parametersOf`, `residualParametersOf`, `parameters`, `valueVars_residual` and
   `hiddenParameters`, with `mem_parametersOf`, `mem_residualParametersOf`, `mem_parameters` and
   `mem_hiddenParameters`: `Var_Γ`, `Par(Γ)`, `Par_res(Γ)` and the hidden parameters.
@@ -104,23 +123,29 @@ enumeration of the hidden parameters (`Finset.equivFin`).
   `residualGrounding_isIso` and `residualGrounding_isEquivalence_iff`: `∫ε` is an equivalence
   exactly when no interaction has a hidden parameter, and then an isomorphism of categories.
 * `residualGrounding_discreteOpfibration`: **Theorem 6.7(4), without its last sentence**.
+* `finite_classes_interactionsGrounding`, `infinite_classes_groundInteractions`,
+  `not_full_of_hiddenParameter` and `groundings_not_equivalent`: **the last sentence of
+  Theorem 6.7(4)**, in a stronger form.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `Item.mem_vars_rename` and `Item.rename_id` (`Configuration.lean`); `Item.rename_of_vars_eq_nil`
 and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`); `groundTerms`, `substOn`,
 `substOn_of_mem`, `PlacedLabelledList.valueVars`, `mem_valueVars`, `mem_valueVars_of_mem`,
-`substOf`, `substOf_of_mem`, `groundInstance`, `groundMap` and `item_groundInstance_toEquiv`, and
+`substOf`, `substOf_of_mem`, `groundInstance`, `vars_groundInstance_item`, `groundMap` and
+`item_groundInstance_toEquiv`, and
 `LabelledProgramme.grounding`, `groundSubsts`, `solutionSubst`, `solutionSubst_pair`,
 `groundValue`, `groundValue_posMap`, `groundValue_vars`, `value_subst_solutionSubst`,
 `IsGroundSolution`, `isGroundSolution_iff`, `groundSolutions`, `groundFamily`,
 `groundInteractions` and `groundInteractionsInverse` (`Grounding.lean`);
-`PlacedLabelledList.Hom.mk`, `Hom.toEquiv` and `Hom.ext` (`LabelledLists.lean`);
-`LabelledProgramme` with `toGroupoidOver` and `toProgramme` (`LabelledProgrammes.lean`);
+`PlacedLabelledList.Hom`, `Hom.toEquiv`, `Hom.exists_rename` and `Hom.ext`
+(`LabelledLists.lean`); `LabelledProgramme` with `toGroupoidOver` and `toProgramme`, and
+`LabelledProgramme.FiniteInEachDegree` (`LabelledProgrammes.lean`);
 `Item.arg_subst` (`Matching.lean`); `PlacedList.positions` and `PlacedList.item`
 (`PlacedConfiguration.lean`); `PlacedList.principal_unifier` and `PlacedList.solves_equations_iff`
 (`PlacedContraction.lean`); `Label`, `PlacedLabelledList` with `values` and `label`, and
 `Item.Renaming.refl` (`PlacedLabelledConfiguration.lean`); `LabelledProgramme.InteractionGroupoid`,
-`interactions`, `residualFunctor`, `residualFunctor_map_apply` and `solvable_of_mem`
+`interactions`, `residualFunctor`, `residualFunctor_map_apply`, `solvable_of_mem`,
+`finite_hom_interactionGroupoid` and `finiteInEachDegree_interactions`
 (`ProgrammeExecutions.lean`); `IndexedFamily.instanceCode`, `LabelledProgramme.list`, `value`,
 `equations`, `Solvable`, `unifier`, `place`, `place_injective`, `residual`, `residual_item` and
 `mem_residual_positions` (`ProgrammeInteractions.lean`); and `exists_perm_of_principal`
@@ -128,10 +153,13 @@ and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`); `groundTerms`, `s
 (`ContractionSystem.lean`); `GroupoidOver.FamPos` and `posMap` (`PlacedFamilies.lean`); and the
 field `Programme.toGroupoidOver` (`WeightedStaging.lean`). From
 `TranscendentalSyntaxMathlib/Algebra/`: `IsDiscreteOpfibration`, `IsDiscreteOpfibration.comp`,
-`isDiscreteOpfibration_isoCat`, `isDiscreteOpfibration_mapElements`, `fibreCompEquiv` and
-`fibreMapElementsEquiv` (`CategoriesOfElements.lean`); `IndexedFamily.MarkedPairs.pairs`
-(`FamilyComponents.lean`); `GroupoidOver.proj`, `weight` and `degree`
-(`GroupoidsOver.lean`); and `IndexedFamily` with `Index` and `member` (`IndexedFamilies.lean`).
+`isDiscreteOpfibration_isoCat`, `isDiscreteOpfibration_mapElements`, `fibreCompEquiv`,
+`fibreMapElementsEquiv`, `autMulAction`, `isIsomorphic_elementsMk_iff` and
+`exists_isIsomorphic_elementsMk` (`CategoriesOfElements.lean`); `IndexedFamily.MarkedPairs.pairs`
+(`FamilyComponents.lean`); `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `nonempty_hom_out`,
+`ValuedGroupoid.classMap`, `classMap_isoClass` and `classMap_injective` (`GroupoidSeries.lean`);
+`GroupoidOver.proj`, `weight`, `degree` and `degree_eq_of_hom` (`GroupoidsOver.lean`); and
+`IndexedFamily` with `Index` and `member` (`IndexedFamilies.lean`).
 The core declarations used are `FiniteUnification.Principal`, `Item`, `Item.literal`,
 `Item.literal.inj`, `Item.mem_vars_subst`, `Item.rename`, `Item.subst`, `Item.subst_comp`,
 `Item.subst_congr`, `Item.term`, `Item.term.inj`, `Item.vars`, `Literal.arg`, `Literal.subst`,
@@ -286,6 +314,27 @@ theorem eq_of_groundInstance_item_eq {L : PlacedLabelledList Symbol Pos} {ν ν'
   have hw' := Item.eqOn_vars_of_subst_eq (h p hp) w hw
   rw [L.substOf_of_mem U ν w.2, L.substOf_of_mem U ν' w.2] at hw'
   exact Subtype.ext hw'
+
+/-- **Only finitely many ground substitutions `ν` of a labelled list `L` give an instance `L[ν]`
+with a morphism to a given list `K`**, an isomorphism of `Rcat` (the proof of Theorem 6.7(4), its
+last sentence: the set `S_1` of the `ν_1 ∈ Gr(res(Γ_1))` with `res(Γ_1)[ν_1]` representing `K` is
+finite). A morphism `L[ν] → K` is a bijection `e` of the positions under which the value of `K` at
+`e(q)` is a renaming of the value of `L[ν]` at `q`; a ground value is its own renaming
+(`vars_groundInstance_item`), so `L[ν]` has at each position `q` the value of `K` at `e(q)`, for
+one of the finitely many bijections `e`; and a ground substitution is determined by its instance
+(`eq_of_groundInstance_item_eq`). -/
+theorem finite_groundInstance_hom (L K : PlacedLabelledList Symbol Pos) :
+    {ν : L.valueVars → groundTerms Symbol | Nonempty (Hom (L.groundInstance _ ν) K)}.Finite := by
+  let Φ : (L.valueVars → groundTerms Symbol) → L.values.positions → Item Symbol :=
+    fun ν q => (L.groundInstance _ ν).values.item q
+  have hΦ : Function.Injective Φ := fun ν ν' h =>
+    eq_of_groundInstance_item_eq fun p hp => congrFun h ⟨p, hp⟩
+  refine ((Set.finite_range fun e : L.values.positions ≃ K.values.positions =>
+    fun q => K.values.item (e q)).preimage hΦ.injOn).subset ?_
+  rintro ν ⟨f⟩
+  obtain ⟨ρ, hρ⟩ := f.exists_rename
+  exact ⟨f.toEquiv, funext fun q =>
+    (hρ q).trans (Item.rename_of_vars_eq_nil (L.vars_groundInstance_item Set.Subset.rfl ν q.2) _)⟩
 
 end PlacedLabelledList
 
@@ -1029,6 +1078,173 @@ theorem residualGrounding_discreteOpfibration :
     fun _ => X.residualGrounding_isEquivalence_iff B R, X.residualGrounding_isIso B R⟩
 
 end Epsilon
+
+/-! ## No equivalence over `Rcat` (Theorem 6.7(4), its last sentence) -/
+
+section NoEquivalence
+
+attribute [local instance] autMulAction
+
+variable [Infinite Pos] {B : Set Symbol} {R : Set (Label Symbol)}
+
+variable (B R) in
+/-- **The classes of `Int_{B,R}(X)^gr` of one degree whose lists are isomorphic to a list `K` are
+finitely many**, when `X` is finite in each degree (the proof of Theorem 6.7(4), its last
+sentence; a morphism of `Rcat` is an isomorphism). The interactions of that degree have finitely
+many classes (`finiteInEachDegree_interactions`, Lemma 4.8(3)); an object `(Γ', ν)` whose
+interaction `Γ'` lies in the class of `Γ₁` is isomorphic to an object `(Γ₁, ν₁)`
+(`exists_isIsomorphic_elementsMk`); and the `ν₁` with `res(Γ₁)[ν₁] ≅ K` are finitely many
+(`PlacedLabelledList.finite_groundInstance_hom`). -/
+theorem finite_classes_interactionsGrounding (hX : X.FiniteInEachDegree) (d : ℕ)
+    (K : PlacedLabelledList Symbol Pos) :
+    (isoClass '' {y : ((X.interactions B R).groundSubsts (groundTerms Symbol)).Elements |
+      ((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.degree y = d ∧
+        Nonempty (((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.proj.obj y ⟶
+          K)}).Finite := by
+  refine ((X.finiteInEachDegree_interactions B R hX d).biUnion fun κ _ =>
+    ((PlacedLabelledList.finite_groundInstance_hom ((X.interactions B R).list κ.out) K).image
+      fun ν => isoClass (Functor.elementsMk _ κ.out ν))).subset ?_
+  rintro _ ⟨y, ⟨hy, ⟨f⟩⟩, rfl⟩
+  obtain ⟨g⟩ := nonempty_hom_out y.obj
+  obtain ⟨ν, ⟨e⟩⟩ := exists_isIsomorphic_elementsMk
+    ((X.interactions B R).groundSubsts (groundTerms Symbol)) y ⟨(asIso g).symm⟩
+  refine Set.mem_biUnion (x := isoClass y.obj) ?_ ⟨ν, ⟨?_⟩, isoClass_eq_iff.2 ⟨e.inv⟩⟩
+  · exact ((X.interactions B R).toGroupoidOver.degree_eq_of_hom g).symm.trans hy
+  · exact ((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.proj.map e.inv ≫ f
+
+/-- **Over an interaction `Γ` with a hidden parameter, `Int_{B,R}(X^gr)` has infinitely many
+classes of the degree of `Γ` whose residuals are isomorphic to a ground instance `res(Γ)[ν']`**,
+when there is a symbol and `X` has finite hom-sets (the proof of Theorem 6.7(4), its last
+sentence, through the fibre of `∫ε` in place of Proposition 6.8(5)). The ground solutions `σ` of
+`Γ` with `ε_Γ(σ) = ν'` are in bijection with the maps `Fin hid(Γ) → Herb`
+(`residualGroundSubstFibreEquiv`), so they are infinitely many; each `Γ^σ` has the degree of `Γ`
+and a residual isomorphic to `res(Γ)[ν']` (`degree_residualGrounding`, `residualTransportIso`);
+and `Γ^σ ≅ Γ^τ` only if `τ` lies in the orbit of `σ` under the group `Aut Γ`
+(`isIsomorphic_elementsMk_iff`), which is finite, so each class holds finitely many of them. -/
+theorem infinite_classes_groundInteractions [Nonempty Symbol] [∀ x x' : I, Finite (x ⟶ x')]
+    (Γ : X.InteractionGroupoid B R) (hΓ : (X.hiddenParameters Γ.obj Γ.val.1.pairs).Nonempty)
+    (ν' : ((X.interactions B R).groundSubsts (groundTerms Symbol)).obj Γ) :
+    (isoClass '' {b : (X.grounding (groundTerms Symbol)).InteractionGroupoid B R |
+      ((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.degree b =
+          (X.interactions B R).toGroupoidOver.degree Γ ∧
+        Nonempty (((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.proj.obj b ⟶
+          ((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.proj.obj
+            (Functor.elementsMk _ Γ ν'))}).Infinite := by
+  intro hfin
+  have hN := X.solvable_of_mem Γ
+  have : Nonempty (Fin (X.hiddenParameters Γ.obj Γ.val.1.pairs).card) :=
+    ⟨⟨0, Finset.card_pos.2 hΓ⟩⟩
+  have : Infinite {σ : (X.groundSolutions (groundTerms Symbol) B R).obj Γ //
+      X.residualGroundSubst hN σ = ν'} :=
+    Infinite.of_injective (X.residualGroundSubstFibreEquiv hN ν').symm
+      (X.residualGroundSubstFibreEquiv hN ν').symm.injective
+  have : Finite (Aut Γ) := by
+    have := X.finite_hom_interactionGroupoid B R Γ Γ
+    exact Finite.of_injective (fun α : Aut Γ => α.asIso.hom) fun α α' h => Aut.ext (Iso.ext h)
+  let β : {σ : (X.groundSolutions (groundTerms Symbol) B R).obj Γ //
+      X.residualGroundSubst hN σ = ν'} →
+      IsoClasses ((X.grounding (groundTerms Symbol)).InteractionGroupoid B R) := fun σ =>
+    isoClass ((X.groundInteractions (groundTerms Symbol) B R).obj (Functor.elementsMk _ Γ σ.1))
+  refine Set.infinite_univ (α := {σ : (X.groundSolutions (groundTerms Symbol) B R).obj Γ //
+      X.residualGroundSubst hN σ = ν'}) ((((hfin.subset
+    (Set.range_subset_iff.2 fun σ => ?_)).preimage' (f := β) fun κ hκ => ?_)).subset
+      fun σ _ => ⟨σ, rfl⟩)
+  · let b := (X.groundInteractions (groundTerms Symbol) B R).obj (Functor.elementsMk _ Γ σ.1)
+    have e : (X.residualGrounding B R).obj b = Functor.elementsMk _ Γ ν' :=
+      congrArg (Functor.elementsMk _ Γ) σ.2
+    exact ⟨b, ⟨(X.degree_residualGrounding b).symm, ⟨(X.residualTransportIso B R).inv.app b ≫
+      eqToHom (congrArg ((X.interactions B R).grounding
+        (groundTerms Symbol)).toGroupoidOver.proj.obj e)⟩⟩, rfl⟩
+  · obtain ⟨σ, rfl⟩ := hκ
+    refine ((Set.finite_range fun α : Aut Γ => α • σ.1).preimage
+      Subtype.val_injective.injOn).subset fun τ hτ => ?_
+    obtain ⟨m⟩ := isoClass_eq_iff.1 hτ
+    exact (isIsomorphic_elementsMk_iff (X.groundSolutions (groundTerms Symbol) B R)).1
+      ⟨(asIso ((X.groundInteractionsInverse (groundTerms Symbol) B R Set.Subset.rfl).map m)).symm⟩
+
+variable (B R) in
+/-- **No full functor from `Int_{B,R}(X^gr)` to `Int_{B,R}(X)^gr` keeps degrees and, up to
+isomorphism, lists** (Theorem 6.7(4), its last sentence, widened), when there is a symbol, `X` has
+finite hom-sets and is finite in each degree, and some interaction `Γ` has a hidden parameter.
+
+This is a widening of the paper's statement, which excludes an equivalence over `Rcat` that keeps
+degrees. It excludes every full functor `G`, in place of an equivalence, that keeps degrees with an
+isomorphism `p(G(b)) ≅ p(b)` in `Rcat` at each object `b`, in place of a natural one. Fullness is
+all that the argument needs. Between groupoids a full functor reflects isomorphism: the preimage
+of an isomorphism `G(b) ≅ G(b')` is a morphism `b ⟶ b'` of a groupoid, hence invertible. So `G` is
+injective on classes, and it would carry the infinitely many classes of `Int_{B,R}(X^gr)` of the
+degree of `Γ` with residuals isomorphic to `res(Γ)[ν']` (`infinite_classes_groundInteractions`)
+into the finitely many of `Int_{B,R}(X)^gr` with lists isomorphic to it
+(`finite_classes_interactionsGrounding`). -/
+theorem not_full_of_hiddenParameter [Nonempty Symbol] [∀ x x' : I, Finite (x ⟶ x')]
+    (hX : X.FiniteInEachDegree)
+    (hΓ : ∃ Γ : X.InteractionGroupoid B R, (X.hiddenParameters Γ.obj Γ.val.1.pairs).Nonempty)
+    (G : (X.grounding (groundTerms Symbol)).InteractionGroupoid B R ⥤
+      ((X.interactions B R).groundSubsts (groundTerms Symbol)).Elements)
+    (hdeg : ∀ b, ((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.degree
+        (G.obj b) = ((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.degree b)
+    (hP : ∀ b, Nonempty
+      (((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.proj.obj (G.obj b) ≅
+        ((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.proj.obj b)) :
+    ¬ G.Full := by
+  intro hF
+  obtain ⟨Γ, hΓ⟩ := hΓ
+  obtain ⟨c⟩ := ‹Nonempty Symbol›
+  let ν' : ((X.interactions B R).groundSubsts (groundTerms Symbol)).obj Γ :=
+    fun _ => ⟨symbolTower c 0, symbolTower_mem c 0⟩
+  refine X.infinite_classes_groundInteractions Γ hΓ ν' (Set.Finite.of_finite_image
+    ((X.finite_classes_interactionsGrounding B R hX ((X.interactions B R).toGroupoidOver.degree Γ)
+      (((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.proj.obj
+        (Functor.elementsMk _ Γ ν'))).subset ?_)
+    (ValuedGroupoid.classMap_injective (G := G)).injOn)
+  rintro _ ⟨_, ⟨b, ⟨hb, ⟨f⟩⟩, rfl⟩, rfl⟩
+  obtain ⟨e⟩ := hP b
+  exact ⟨G.obj b, ⟨(hdeg b).trans hb, ⟨e.hom ≫ f⟩⟩, (ValuedGroupoid.classMap_isoClass b).symm⟩
+
+variable (B R) in
+/-- **Theorem 6.7(4), its last sentence**, widened (with infinitely many positions, read with Lean's
+principal unifier): when there is a symbol, `X` has finite hom-sets and is finite in each degree,
+and some interaction of `Int_{B,R}(X)` has a hidden parameter, no full functor from
+`Int_{B,R}(X^gr)` to `Int_{B,R}(X)^gr` keeps degrees and has an isomorphism of lists in `Rcat` at
+each object, and no equivalence in either direction does that.
+
+This is a widening of the paper's statement in two ways: full functors in place of equivalences,
+and an isomorphism of lists at each object in place of an equivalence over `Rcat`. An equivalence
+over `Rcat` that keeps degrees, as in the paper, is excluded, whether "over `Rcat`" is read as an
+equality of the functors to `Rcat` or as a natural isomorphism, whose components are such
+isomorphisms. -/
+theorem groundings_not_equivalent [Nonempty Symbol] [∀ x x' : I, Finite (x ⟶ x')]
+    (hX : X.FiniteInEachDegree)
+    (hΓ : ∃ Γ : X.InteractionGroupoid B R, (X.hiddenParameters Γ.obj Γ.val.1.pairs).Nonempty) :
+    (∀ G : (X.grounding (groundTerms Symbol)).InteractionGroupoid B R ⥤
+        ((X.interactions B R).groundSubsts (groundTerms Symbol)).Elements,
+      (∀ b, ((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.degree (G.obj b) =
+        ((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.degree b) →
+      (∀ b, Nonempty
+        (((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.proj.obj (G.obj b) ≅
+          ((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.proj.obj b)) →
+      ¬ G.Full ∧ ¬ G.IsEquivalence) ∧
+    (∀ H : ((X.interactions B R).groundSubsts (groundTerms Symbol)).Elements ⥤
+        (X.grounding (groundTerms Symbol)).InteractionGroupoid B R,
+      (∀ y, ((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.degree (H.obj y) =
+        ((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.degree y) →
+      (∀ y, Nonempty
+        (((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.proj.obj (H.obj y) ≅
+          ((X.interactions B R).grounding (groundTerms Symbol)).toGroupoidOver.proj.obj y)) →
+      ¬ H.IsEquivalence) := by
+  refine ⟨fun G hdeg hP => ⟨X.not_full_of_hiddenParameter B R hX hΓ G hdeg hP,
+    fun hE => X.not_full_of_hiddenParameter B R hX hΓ G hdeg hP hE.full⟩,
+    fun H hdeg hP hE => ?_⟩
+  refine X.not_full_of_hiddenParameter B R hX hΓ H.inv (fun b => ?_) (fun b => ?_) inferInstance
+  · exact (hdeg _).symm.trans
+      (((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.degree_eq_of_hom
+        (H.objObjPreimageIso b).inv)
+  · obtain ⟨e⟩ := hP (H.inv.obj b)
+    exact ⟨e.symm ≪≫
+      ((X.grounding (groundTerms Symbol)).interactions B R).toGroupoidOver.proj.mapIso
+        (H.objObjPreimageIso b)⟩
+
+end NoEquivalence
 
 end LabelledProgramme
 
