@@ -164,6 +164,7 @@ import TranscendentalSyntaxMathlib.ProofNets.StageSteps
 import TranscendentalSyntaxMathlib.ProofNets.Switchings
 import TranscendentalSyntaxMathlib.UniformPoints.Execution
 import TranscendentalSyntaxMathlib.UniformPoints.Formulas
+import TranscendentalSyntaxMathlib.UniformPoints.LinkingComposites
 import TranscendentalSyntaxMathlib.UniformPoints.Polars
 import TranscendentalSyntaxMathlib.UniformPoints.Readings
 import TranscendentalSyntaxMathlib.UniformPoints.Sequents

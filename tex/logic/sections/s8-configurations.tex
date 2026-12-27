@@ -1473,7 +1473,8 @@ linear logic.
 % proof, Lemma BT, steps (S1) to (S5) and the rescaling, so the converse of (3)
 % for nonempty sequents with distinct leaves, at =[ ] by (S5) and at every
 % =lambda[ ] by the rescaling, and the converse of (2) at the foci that accept
-% two invertible scalars, also in Lean, in one set of symbols; at 9b08c8e6:
+% two invertible scalars, and the composite law of the ladder case, also in
+% Lean, in one set of symbols; at 9b08c8e6:
 % Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one
 % induction,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
@@ -1666,9 +1667,27 @@ linear logic.
 % proof net; the Lean takes it from the count in the preamble of the proof, a
 % proof of a mix net uses chi - 1 binary mixes, for a proof of the mix net,
 % which exists by Fleury and Retor\'e's theorem, as in the inclusion from mix
-% nets of (3); by hand only: the converse of (2) at a focus that accepts
-% lambda[ ] and another scalar but no mu[ ] with 0 < mu < infinity other than
-% lambda, the paper's ladder case, and the paper's J_b and its exact formula
+% nets of (3); at 6e1d8f76, a step of the converse of (2) in the paper's ladder
+% case, over every model of the rules, for interpretations with the snake
+% property: block tests from the split law at one leaf, the form of the paper's
+% floors, Contraction.UniformPoints.SlackInterpretation.BlockTests.ofErase; when
+% every point of a leaf meets every test of the leaf in one scalar s,
+% Contraction.UniformPoints.SlackInterpretation.ExactLeafMeet, for a proof with
+% linking pi and m counted mix rules of a sequent with distinct leaves, at every
+% block b of every switching, the series of pi composed on the leaves outside b
+% with a block test at each other block is m times s plus a sum of points of the
+% leaves of b (the model's sum is the paper's product), by induction on the
+% proof in place of the walk over the forest,
+% Contraction.UniformPoints.SlackInterpretation.BlockTests.composite; at the
+% block {o} of an atom component o, with m = chi - 1 for a proof of the mix net
+% as in (a2), the paper's s^{chi - 1} p_{P_o}; with every block tested,
+% (m + 1) times s,
+% Contraction.UniformPoints.SlackInterpretation.BlockTests.execute_add_linkSeries_eq;
+% by hand only: the converse of (2) at a focus that accepts lambda[ ] and
+% another scalar but no mu[ ] with 0 < mu < infinity other than lambda, the
+% paper's ladder case except its composite law (the ladder, its block tests
+% with floors, the extraction of chi = 1), and the paper's J_b and its exact
+% formula
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
