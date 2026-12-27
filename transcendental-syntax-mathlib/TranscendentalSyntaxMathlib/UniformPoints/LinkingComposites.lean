@@ -49,9 +49,9 @@ ladder's `q_j ∘ p_i = s`.
 One difference from the paper's proof: the composite is computed by induction on a proof of the
 mix net with its mix rules counted, which exists by Fleury and Retoré's theorem, at any block of
 any switching; it is not computed by the walk over the forest from an atom component that is a
-pendant vertex, so no atom component is needed. The family of block tests is any: the ladder and
-its block tests with floors, to which the law is applied in the proof of item (2), are not yet in
-Lean.
+pendant vertex, so no atom component is needed. The family of block tests is any. In the proof of
+item (2) the law is applied to the ladder, which `Lists/AtOne/Cfg/Logic/Ladders.lean` builds, and
+to its block tests with floors, which are not yet in Lean.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaf`,
 `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`, `Switching.tensor`, `Switching.root`,
