@@ -1,4 +1,6 @@
-import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PartnerColouringClasses
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PartnerColouring
+import TranscendentalSyntaxMathlib.Lists.AtOne.ProgrammeSums
+import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Degrees
 
 /-!
 # The pieces at the inner colours
