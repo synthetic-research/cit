@@ -4,16 +4,16 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.ProbeRealisation
 # Full abstraction for weights
 
 Paper I (Structure) at main 2318641a, Theorem 6.20 (STR-120), *Full abstraction for weights*,
-(1) for programmes whose groups are trivial: `X ≃^{H,cp}_μ Y` if and only if `û_Z = û_V`
-(`configurationWeightsEquivCp_iff_transform_eq`); the theorem's last sentence, that plain
-contexts suffice, in a stronger form (`configurationWeightsEquivCp_of_probes`); and
+(1) for programmes whose groups are trivial, the contexts `W` included: `X ≃^{H,cp}_μ Y` if and
+only if `û_Z = û_V` (`configurationWeightsEquivCp_iff_transform_eq`); the theorem's last sentence,
+that plain contexts suffice, in a stronger form (`configurationWeightsEquivCp_of_probes`); and
 Corollary 6.21 (STR-121), *One-sided values*, for the same programmes
 (`configurationWeightsEquivCp_iff_residualSeries_eq`). The "if" of (1) is
 `configurationWeightsEquivCp_of_transform_eq`; this module proves the "only if", with the
 realisation by probes. The items are labelled F1 to F6, as in the plan of the proof.
 
 * **Patterns with a literal on `H`** (F1; `transform_residualSeries_eq_zero`): `û_Z(p) = 0` when
-  the list of `p` has a literal on `H`, for every programme `X`. No value of `Z` has a literal on
+  the list of `p` has a literal on `H`, for every programme `X`. No value of `Z` is a literal on
   `H` (`not_mem_values_hide_requireAll`): such a literal sits at an unlinked occurrence, whose
   label is on `H` and required under completeness, so linked. So `u_Z(p) = 0`
   (`residualSeries_eq_zero_of_mem`), and a derivation of `p` has an instance of a pattern with a
@@ -37,11 +37,11 @@ realisation by probes. The items are labelled F1 to F6, as in the plan of the pr
   `û_Z = û_V`.
 * **One-sided values** (F6; `NoComplementaryValues`,
   `transform_residualSeries_of_noComplementaryValues`,
-  `configurationWeightsEquivCp_iff_residualSeries_eq`): when no two literals of the values of `Z`
-  are complementary, no derivation has a positive weight over `Pat_{u_Z}`
+  `configurationWeightsEquivCp_iff_residualSeries_eq`): when no two literal values of `Z` are
+  complementary, no derivation has a positive weight over `Pat_{u_Z}`
   (`groupoidWeight_derivation_eq_zero_of_noComplementaryValues`). A link of a derivation joins
   complementary literals of two of its instances, and if both patterns had positive weight,
-  these literals would be renamings of literals of values of `Z`
+  these literals would be renamings of literal values of `Z`
   (`exists_literal_of_residualSeries_ne_zero`), complementary too. So `û_Z = u_Z`, and
   Theorem 6.20(1) gives the corollary.
 
@@ -56,21 +56,20 @@ Readings of the paper's statements:
   F5 is stronger than the sentence, since it needs agreement only at the probes' coefficients
   `z^{n+k} M(K)`, not at every coefficient.
 * In Corollary 6.21, "no two of the values of `Z` complementary" is `NoComplementaryValues`: no
-  literal of a value of `Z` is complementary (`Literal.Complementary`) to a literal of a value of
-  `Z`, the same value included. `μ(Z^v) = μ(V^v)` is read as `u_Z = u_V`: the residual series is
-  the weight series of `Z` with labels forgotten, the reason Theorem 6.20 gives.
+  two literal values of `Z` are complementary (`Literal.Complementary`), two values of one list
+  included. `μ(Z^v) = μ(V^v)` is read as `u_Z = u_V`: the residual series is the weight series of
+  `Z` with labels forgotten, the reason Theorem 6.20 gives.
 
 Core declarations used: `Programme`, `Programme.hide`, `Programme.values`, `Programme.union`,
-`Programme.Required`, `Programme.Accepted.complete`, `Programme.literal_labels_of_values`,
-`ProgrammeExecution`, `ProgrammeExecution.rep`, `ProgrammeExecution.rep_accepted`,
-`ProgrammeExecution.residual_values`, `Execution`, `Execution.rep_accepted`, `Execution.resolvent`,
-`Interaction.Accepted.admissible`, `Interaction.Admissible`, `Interaction.Admissible.complementary`,
-`Interaction.resolvent`, `Interaction.mem_unlinked`, `Interaction.item_eq_some`,
-`Interaction.literal_eq_some`, `Item.rename`, `Item.subst`, `Literal`, `Literal.subst`,
-`Literal.Complementary`, `Literal.Complementary.of_subst`. Package declarations used: `requireAll`,
-`groupoidWeight`, `classDegree`, `configurationGradedWeightedExecution`,
-`LabelledClause.configuration`, `Configuration.mk`, `Configuration.mk_eq_mk`,
-`Configuration.mk_out`, `Item.head`, `listHeads`, `listHeads_of_variant`,
+`Programme.Accepted.complete`, `Programme.literal_labels_of_values`, `ProgrammeExecution`,
+`ProgrammeExecution.rep`, `ProgrammeExecution.rep_accepted`, `ProgrammeExecution.residual_values`,
+`Execution.rep_accepted`, `Execution.resolvent`, `Interaction.Accepted.admissible`,
+`Interaction.Admissible.complementary`, `Interaction.resolvent`, `Interaction.mem_unlinked`,
+`Interaction.item_eq_some`, `Interaction.literal_eq_some`, `Item.rename`, `Item.subst`, `Literal`,
+`Literal.subst`, `Literal.Complementary`, `Literal.Complementary.of_subst`, `Term`. Package
+declarations used: `requireAll`, `groupoidWeight`, `classDegree`,
+`configurationGradedWeightedExecution`, `LabelledClause.configuration`, `Configuration.mk`,
+`Configuration.mk_eq_mk`, `Configuration.mk_out`, `Item.head`, `listHeads`, `listHeads_of_variant`,
 `AtOne.exists_unlinked_of_mem_resolvent`, from `Patterns.lean` `LiteralValues`, `WeightsEquivCp`,
 `Pattern`, `Pattern.clause`, `Pattern.config`, `Pattern.degree`, `residualSeries`,
 `Pattern.Derivation`, `Pattern.Derivation.interaction`, `Pattern.Derivation.sources`,
@@ -99,9 +98,9 @@ section LiteralsOnH
 variable {ι : Type u} (X : Programme ι Symbol) (wX : ι → ℝ≥0∞) (nX : ι → ℕ)
   (H : Symbol → Prop)
 
-/-- **No value of `Z` has a literal on `H`** (Paper I, the proof of Theorem 6.20): a literal of a
-value of the hiding of `X^cp` on `H` sits at an unlinked occurrence of the representative, and
-its label, on `H` and required under completeness, would be linked. -/
+/-- **No value of `Z` is a literal on `H`** (Paper I, the proof of Theorem 6.20): a literal value
+of the hiding of `X^cp` on `H` sits at an unlinked occurrence of the representative, and its
+label, on `H` and required under completeness, would be linked. -/
 theorem not_mem_values_hide_requireAll (c : ProgrammeExecution (requireAll X) H)
     {a : Literal Symbol} (ha : Item.literal a ∈ ((requireAll X).hide H).values c) :
     ¬ H a.symbol := by
@@ -136,8 +135,8 @@ theorem exists_of_residualSeries_ne_zero {q : Pattern Symbol}
     ⟨fun c => hc c.1 c.2.2⟩
   exact tsum_empty
 
-/-- **The literals of a pattern of positive value** (Paper I, the proof of Theorem 6.20): when
-`u_Z(q) ≠ 0`, each literal of the list of `q` is a renaming of a literal of a value of `Z`. -/
+/-- **The literals of a pattern of positive weight** (Paper I, the proof of Theorem 6.20): when
+`u_Z(q) ≠ 0`, each literal of the list of `q` is a renaming of a literal value of `Z`. -/
 theorem exists_literal_of_residualSeries_ne_zero {q : Pattern Symbol}
     (h : residualSeries X wX nX H q ≠ 0) {a : Literal Symbol} (ha : Item.literal a ∈ q.clause) :
     ∃ c b, ∃ σ : ℕ → Term Symbol,
@@ -152,7 +151,7 @@ theorem exists_literal_of_residualSeries_ne_zero {q : Pattern Symbol}
     exact ⟨c, b, _, hx, hxa⟩
 
 /-- **`u_Z(p) = 0` at a pattern with a literal on `H`** (Paper I, the proof of Theorem 6.20): no
-value of `Z` has one. -/
+value of `Z` is a literal on `H`. -/
 theorem residualSeries_eq_zero_of_mem {p : Pattern Symbol} {a : Literal Symbol}
     (ha : Item.literal a ∈ p.clause) (hH : H a.symbol) : residualSeries X wX nX H p = 0 := by
   by_contra h
@@ -323,9 +322,8 @@ section OneSided
 
 variable {ι ι' : Type u}
 
-/-- **No two values complementary** (Paper I, Corollary 6.21): no literal of a value of `Z`, the
-hiding of `X^cp` on `H`, is complementary to a literal of a value of `Z`, the same value
-included. -/
+/-- **No two values complementary** (Paper I, Corollary 6.21): no two literal values of `Z`, the
+hiding of `X^cp` on `H`, are complementary, two values of one list included. -/
 def NoComplementaryValues (X : Programme ι Symbol) (H : Symbol → Prop) : Prop :=
   ∀ (c c' : ProgrammeExecution (requireAll X) H) (a b : Literal Symbol),
     Item.literal a ∈ ((requireAll X).hide H).values c →
@@ -337,7 +335,7 @@ variable {X : Programme ι Symbol} {Y : Programme ι' Symbol} {wX : ι → ℝ�
 /-- **No derivation weighs** over `Pat_{u_Z}` when no two values of `Z` are complementary
 (Paper I, the proof of Corollary 6.21): a link of a derivation joins complementary literals of
 two of its instances. If both patterns had positive weight, these literals would be renamings of
-literals of values of `Z`, which would be complementary. -/
+literal values of `Z`, which would be complementary. -/
 theorem groupoidWeight_derivation_eq_zero_of_noComplementaryValues
     (hc : NoComplementaryValues X H) {p : Pattern Symbol} (d : p.Derivation) :
     groupoidWeight (residualSeries X wX nX H) d.interaction = 0 := by
