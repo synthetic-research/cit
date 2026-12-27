@@ -17,8 +17,9 @@ and (3) of the theorem are not proved here.
 resolution's system `labelledSystem` (`LabelledContractionSystem.lean`), whose contraction `C ⋆ N`
 is one labelled configuration with coefficient `1`, or `0` (`optionSingle`), by multiplying the
 contraction by `q ^ hid(C, N)`, with `hid` read by `PlacedLabelledConfiguration.hiddenCount`.
-Lean's `q ^ 0 = 1` gives the paper's `0^0 := 1`. A list *labelled by itself* is
-`PlacedLabelledConfiguration.ofList`: the label at each of its positions is its item there.
+Lean's `q ^ 0 = 1` gives the paper's `0^0 := 1`. A list `L` *labelled by itself* is
+`L.labelSelf` (`PlacedList.labelSelf`), and its labelled configuration is
+`L.labelSelf.toConfiguration` (`PlacedLabelledList.toConfiguration`).
 
 **Equality kinds.** (C2)-(C4) are equalities of finite formal combinations of labelled
 configurations, `Finsupp`s, as in Definition 3.1 (`LinearContractionSystem`).
@@ -32,7 +33,6 @@ same axiom of stellar resolution. A contraction is `0` or `q^{hid}` times one co
 gives (U) for `q = 0` and `q = 1`. For other `q`, the contraction of `[a⁺(x), a⁻(y)]`, labelled by
 itself, along its pair is `q` times one configuration, with the one hidden parameter `y`.
 
-* `PlacedLabelledConfiguration.ofList` and `label_ofList`: a list labelled by itself.
 * `hiddenWeightSystem`, `hiddenWeightSystem_contract` and `hiddenWeightSystem_mul`: **`Confs_q`**.
 * `hiddenWeightSystem_typesKept`, `hiddenWeightSystem_natural`, `hiddenWeightSystem_local` and
   `hiddenWeightSystem_staged`: (C1)-(C4).
@@ -42,7 +42,7 @@ itself, along its pair is `q` times one configuration, with the one hidden param
   `principal_pairUnifier` and `hiddenCountWith_complementaryPair`: the example
   `[f^s(x₀), f^{s̄}(x₁)]` and its one hidden parameter.
 * `PlacedLabelledConfiguration.pairSupport_subset_complementaryPair`,
-  `hiddenCount_ofList_complementaryPair` and `contract_ofList_complementaryPair_isSome`, and
+  `hiddenCount_labelSelf_complementaryPair` and `contract_labelSelf_complementaryPair_isSome`, and
   `hiddenWeightSystem_isMatching_complementaryPair`: the example, labelled by itself.
 * `hiddenWeightSystem_unitary_iff`: **(U) exactly when `q = 0` or `q = 1`**.
 * `hiddenWeightSystem_axioms`: **the first sentence of Theorem 6.14(1)**.
@@ -57,13 +57,13 @@ and `PlacedList.itemVars`, `mem_itemVars` and `hiddenCountWith`
 `optionSingle`, `optionSingle_none`, `optionSingle_some`, `optionSingle_map`,
 `mem_support_optionSingle` and `contract_pair_isSome` (`ListContractionSystem.lean`); `Item.arg`,
 `Item.arg_subst` and `Item.vars_eq_arg_vars` (`Matching.lean`); `PlacedList` with the constructor
-`mk`, the fields `positions` and `item`, and `subst`, and `PlacedConfiguration.mk`
-(`PlacedConfiguration.lean`); `PlacedList.contractWith`, `equations` and `solves_equations_iff`
-(`PlacedContraction.lean`); and `Label` with `mk`, `off` and `isInstance_self`,
-`PlacedConfiguration.labelledBy_mk`, and `PlacedLabelledConfiguration` with the constructor `mk`,
-the field `label`, and `contract`, `contract_smul`, `contract_mul`, `contract_empty`,
-`contract_union`, `contract_of_values_eq_some`, `label_of_contract_eq_some` and
-`positions_of_contract_eq_some` (`PlacedLabelledConfiguration.lean`). From
+`mk`, the fields `positions` and `item`, and `subst` (`PlacedConfiguration.lean`);
+`PlacedList.contractWith`, `equations` and `solves_equations_iff` (`PlacedContraction.lean`); and
+`Label`, `PlacedList.labelSelf`, `PlacedLabelledList.toConfiguration`, and
+`PlacedLabelledConfiguration` with the field `label`, and `contract`, `contract_smul`,
+`contract_mul`, `contract_empty`, `contract_union`, `contract_of_values_eq_some`,
+`label_of_contract_eq_some` and `positions_of_contract_eq_some`
+(`PlacedLabelledConfiguration.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `LinearContractionSystem` with the fields
 `Compl`, `compl_symm`, `mul`, `contract` and `positions_contract`, and `IsMatching`, `TypesKept`,
 `Natural`, `Local`, `Staged` and `Unitary`; and `pairSupport` and `mem_pairSupport`
@@ -81,28 +81,6 @@ namespace Contraction
 open TranscendentalSyntax FiniteUnification
 
 universe u v
-
-/-! ## A list labelled by itself -/
-
-namespace PlacedLabelledConfiguration
-
-variable {Symbol : Type u} {Pos : Type v} [DecidableEq Pos]
-
-/-- A list on positions labelled by itself: the label at each of its positions is its item there,
-and `Label.off` elsewhere. -/
-noncomputable def ofList (L : PlacedList Symbol Pos) : PlacedLabelledConfiguration Symbol Pos :=
-  ⟨PlacedConfiguration.mk L, fun p => if p ∈ L.positions then Label.mk (L.item p) else Label.off,
-    fun _ hp => ite_eq_right hp,
-    PlacedConfiguration.labelledBy_mk.2 fun p hp => by
-      simp only [hp, ↓reduceIte]
-      exact Label.isInstance_self _⟩
-
-/-- The label of a list labelled by itself, at one of its positions, is its item there. -/
-theorem label_ofList {L : PlacedList Symbol Pos} {p : Pos} (hp : p ∈ L.positions) :
-    (ofList L).label p = Label.mk (L.item p) :=
-  ite_eq_left hp
-
-end PlacedLabelledConfiguration
 
 /-! ## The contraction system `Confs_q` -/
 
@@ -199,7 +177,6 @@ theorem hiddenWeightSystem_unitary_of (hq : q = 0 ∨ q = 1) :
 /-! ## The example of the paper's proof of (U) -/
 
 namespace PlacedList
-
 
 /-- The list `[f^s(x₀), f^{s̄}(x₁)]` on the positions `p` and `r`. -/
 def complementaryPair (p r : Pos) (s : Sign) (f : Symbol) : PlacedList Symbol Pos :=
@@ -309,15 +286,16 @@ theorem pairSupport_subset_complementaryPair :
   · exact Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
 
 /-- The example, labelled by itself, has one hidden parameter along its pair. -/
-theorem hiddenCount_ofList_complementaryPair (hpr : p ≠ r) :
-    (ofList (PlacedList.complementaryPair p r s f)).hiddenCount {s(p, r)} = 1 :=
+theorem hiddenCount_labelSelf_complementaryPair (hpr : p ≠ r) :
+    (PlacedList.complementaryPair p r s f).labelSelf.toConfiguration.hiddenCount {s(p, r)} = 1 :=
   (PlacedConfiguration.hiddenCount_mk_of_principal pairSupport_subset_complementaryPair
     (PlacedList.principal_pairUnifier hpr)).trans
       (PlacedList.hiddenCountWith_complementaryPair hpr)
 
 /-- The example, labelled by itself, contracts along its pair. -/
-theorem contract_ofList_complementaryPair_isSome (hpr : p ≠ r) :
-    ((ofList (PlacedList.complementaryPair p r s f)).contract {s(p, r)}).isSome := by
+theorem contract_labelSelf_complementaryPair_isSome (hpr : p ≠ r) :
+    ((PlacedList.complementaryPair p r s f).labelSelf.toConfiguration.contract
+      {s(p, r)}).isSome := by
   have h := contract_pair_isSome (L := PlacedList.complementaryPair p r s f) subset_rfl
     PlacedList.item_complementaryPair_left (PlacedList.item_complementaryPair_right hpr)
   obtain ⟨D, hD⟩ := Option.isSome_iff_exists.1 h
@@ -326,20 +304,19 @@ theorem contract_ofList_complementaryPair_isSome (hpr : p ≠ r) :
 
 end PlacedLabelledConfiguration
 
-open PlacedLabelledConfiguration in
 /-- The pair of the example is a matching of it, labelled by itself. -/
 theorem hiddenWeightSystem_isMatching_complementaryPair {p r : Pos} (hpr : p ≠ r) (s : Sign)
     (f : Symbol) :
     (hiddenWeightSystem k Symbol Pos q).IsMatching
-      (ofList (PlacedList.complementaryPair p r s f)) {s(p, r)} := by
+      (PlacedList.complementaryPair p r s f).labelSelf.toConfiguration {s(p, r)} := by
   have hp : p ∈ (PlacedList.complementaryPair p r s f).positions := Finset.mem_insert_self _ _
   have hr : r ∈ (PlacedList.complementaryPair p r s f).positions :=
     Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
   have hpr' : (hiddenWeightSystem k Symbol Pos q).Compl
-      ((ofList (PlacedList.complementaryPair p r s f)).label p)
-      ((ofList (PlacedList.complementaryPair p r s f)).label r) := by
-    rw [label_ofList hp, label_ofList hr, PlacedList.item_complementaryPair_left,
-      PlacedList.item_complementaryPair_right hpr]
+      ((PlacedList.complementaryPair p r s f).labelSelf.toConfiguration.label p)
+      ((PlacedList.complementaryPair p r s f).labelSelf.toConfiguration.label r) := by
+    simp only [PlacedLabelledList.toConfiguration, PlacedList.labelSelf, hp, hr, ↓reduceIte]
+    rw [PlacedList.item_complementaryPair_left, PlacedList.item_complementaryPair_right hpr]
     exact ⟨_, _, rfl, rfl, (Sign.flip_ne s).symm, rfl, Term.var, fun _ => .var 0, rfl⟩
   refine ⟨fun P hP => ?_, fun P hP Q hQ hPQ =>
     absurd ((Finset.mem_singleton.1 hP).trans (Finset.mem_singleton.1 hQ).symm) hPQ⟩
@@ -365,17 +342,17 @@ theorem hiddenWeightSystem_unitary_iff [Nontrivial Pos] [Nonempty Symbol] :
   obtain ⟨p, r, hpr⟩ := exists_pair_ne Pos
   obtain ⟨f⟩ := ‹Nonempty Symbol›
   obtain ⟨E, hE⟩ := Option.isSome_iff_exists.1
-    (PlacedLabelledConfiguration.contract_ofList_complementaryPair_isSome
+    (PlacedLabelledConfiguration.contract_labelSelf_complementaryPair_isSome
       (s := Sign.pos) (f := f) hpr)
   rcases hU (hiddenWeightSystem_isMatching_complementaryPair hpr Sign.pos f) with h | ⟨D, h⟩
   · rw [hiddenWeightSystem_contract,
-      PlacedLabelledConfiguration.hiddenCount_ofList_complementaryPair hpr, pow_one, hE,
+      PlacedLabelledConfiguration.hiddenCount_labelSelf_complementaryPair hpr, pow_one, hE,
       optionSingle_some, smul_eq_zero] at h
     rcases h with h | h
     · exact hq0 h
     · exact one_ne_zero (Finsupp.single_eq_zero.1 h)
   · rw [hiddenWeightSystem_contract,
-      PlacedLabelledConfiguration.hiddenCount_ofList_complementaryPair hpr, pow_one, hE,
+      PlacedLabelledConfiguration.hiddenCount_labelSelf_complementaryPair hpr, pow_one, hE,
       optionSingle_some, Finsupp.smul_single_one, Finsupp.single_eq_single_iff] at h
     rcases h with ⟨-, h⟩ | ⟨-, h⟩
     · exact hq1 h

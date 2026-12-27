@@ -187,7 +187,7 @@
     {
      "name": "Contraction.PlacedLabelledConfiguration.map_values_contract",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedLabelledConfiguration.lean",
-     "line": 528
+     "line": 530
     }
    ],
    "proofs": [
@@ -6926,12 +6926,12 @@
     {
      "name": "Contraction.hiddenWeightSystem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean",
-     "line": 114
+     "line": 92
     },
     {
      "name": "Contraction.hiddenWeightSystem_axioms",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean",
-     "line": 386
+     "line": 363
     },
     {
      "name": "Contraction.PlacedLabelledConfiguration.hiddenCount_union",
