@@ -33,18 +33,16 @@ Package declarations used: `Logic.Prog.Hom.series`, `Logic.Prog.ports` (from
 `SortedCfgSeries.unsort_eq_of_val_eq`, `SortedCfgSeries.val_eq_pushforward_unsort` (from
 `Lists/AtOne/Cfg/Interfaces.lean`); `CfgSeries`, `CfgSeries.ofSeries`, `CfgSeries.pushforward`,
 `CfgSeries.toSeries` (from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.relabel` (from
-`Lists/AtOne/Cfg/Relabelling.lean`); `SortedCfgSeries`, `SortedCfgSeries.executionRules`,
-`SortedCfgSeries.headMap`, `SortedCfgSeries.mapHeads`, `SortedCfgSeries.mapHeads_val`,
-`SortedCfgSeries.val`, `sortedCfgSubmonoid` (from `Lists/AtOne/Cfg/Rules.lean`); `CalculusProg`,
-`CalculusProg.homEquiv`, `CalculusProg.homHeads`, `Configuration.sort` (from
-`Lists/AtOne/Prog/Calculus.lean`); `Interface`, `Interface.symbols`, `Interface.toProg`,
-`InterfaceProg` (from `Lists/AtOne/Prog/Interfaces.lean`); `SortedSeries`,
-`SortedSeries.executionRules`, `sortedSubmonoid` (from `Lists/AtOne/Prog/Rules.lean`);
-`Series.pushforward`, `Series.pushforward_pushforward`, `Configuration.mapSymbols`,
-`Configuration.mapSymbols_mapSymbols`, `Configuration.relabel_eq_mapSymbols` (from
-`Lists/AtOne/Prog/Symbols.lean`); `Configuration.relabel` (from `Lists/AtOne/Relabelling.lean`);
-`Series`, `Series.LiesOn` (from `Lists/AtOne/Series.lean`); `Configuration` (from
-`Lists/ConfigurationAlgebra/Configuration.lean`).
+`Lists/AtOne/Cfg/Relabelling.lean`); `SortedCfgSeries`, `SortedCfgSeries.headMap`,
+`SortedCfgSeries.mapHeads`, `SortedCfgSeries.mapHeads_val`, `SortedCfgSeries.val`,
+`sortedCfgSubmonoid` (from `Lists/AtOne/Cfg/Rules.lean`); `CalculusProg`, `CalculusProg.homEquiv`,
+`CalculusProg.homHeads`, `Configuration.sort` (from `Lists/AtOne/Prog/Calculus.lean`); `Interface`,
+`Interface.symbols`, `Interface.toProg`, `InterfaceProg` (from `Lists/AtOne/Prog/Interfaces.lean`);
+`SortedSeries`, `sortedSubmonoid` (from `Lists/AtOne/Prog/Rules.lean`); `Series.pushforward`,
+`Series.pushforward_pushforward`, `Configuration.mapSymbols`, `Configuration.mapSymbols_mapSymbols`,
+`Configuration.relabel_eq_mapSymbols` (from `Lists/AtOne/Prog/Symbols.lean`);
+`Configuration.relabel` (from `Lists/AtOne/Relabelling.lean`); `Series`, `Series.LiesOn` (from
+`Lists/AtOne/Series.lean`); `Configuration` (from `Lists/ConfigurationAlgebra/Configuration.lean`).
 
 Core declarations used: `Sign`.
 -/

@@ -60,25 +60,25 @@ Package declarations used: `Logic.Prog.homSign`, `Logic.Prog.ports` (from
 `CfgSeries.single`, `CfgSeries.single_mul_single`, `CfgSeries.single_one_one`,
 `CfgSeries.smul_apply`, `CfgSeries.smul_mul'`, `CfgSeries.sum_apply`, `CfgSeries.toSeries`,
 `CfgSeries.tsum_mul` (from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.relabel` (from
-`Lists/AtOne/Cfg/Relabelling.lean`); `SortedCfgSeries`, `SortedCfgSeries.executionRules`,
-`sortedCfgSubmonoid` (from `Lists/AtOne/Cfg/Rules.lean`); `CfgWires.expectCount_family`,
-`CfgWires.family`, `CfgWires.gadgetConfiguration`, `CfgWires.gadgets`, `CfgWires.ofFamily_gadgets`,
-`CfgWires.unifier`, `CfgWires.unifier_apply`, `CfgWires.unifier_apply_of_not_mem`,
-`CfgWires.wireConfiguration`, `CfgWires.wireConfiguration_eq_gadget`,
-`Configuration.relabel_ofFamily` (from `Lists/AtOne/Cfg/Wires.lean`); `CalculusProg.homHeads` (from
-`Lists/AtOne/Prog/Calculus.lean`); `CalculusProg.wireSeries`, `Interface`,
-`Interface.disjoint_empty_left`, `Interface.disjoint_empty_right`, `Interface.dual`,
-`Interface.empty`, `Interface.place`, `Interface.range_subtype`, `Interface.sign`,
-`Interface.signed`, `Interface.symbols`, `Interface.toProg`, `InterfaceProg.disjoint_empty_empty`,
-`InterfaceProg.dual`, `InterfaceProg.empty` (from `Lists/AtOne/Prog/Interfaces.lean`);
-`SortedSeries` (from `Lists/AtOne/Prog/Rules.lean`); `Configuration.relabel`,
-`Configuration.relabel_mk` (from `Lists/AtOne/Relabelling.lean`); `Series`, `Series.LiesOn`,
-`Configuration.heads`, `Configuration.heads_mk`, `listHeads` (from `Lists/AtOne/Series.lean`);
-`IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration`,
-`Configuration.FVarOf`, `Configuration.mk`, `Configuration.ofFamily`,
-`Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`, `Configuration.ofMultiset`,
-`Configuration.ofMultiset_coe` (from `Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head`
-(from `Lists/ConfigurationAlgebra/Matching.lean`).
+`Lists/AtOne/Cfg/Relabelling.lean`); `SortedCfgSeries`, `sortedCfgSubmonoid` (from
+`Lists/AtOne/Cfg/Rules.lean`); `CfgWires.expectCount_family`, `CfgWires.family`,
+`CfgWires.gadgetConfiguration`, `CfgWires.gadgets`, `CfgWires.ofFamily_gadgets`, `CfgWires.unifier`,
+`CfgWires.unifier_apply`, `CfgWires.unifier_apply_of_not_mem`, `CfgWires.wireConfiguration`,
+`CfgWires.wireConfiguration_eq_gadget`, `Configuration.relabel_ofFamily` (from
+`Lists/AtOne/Cfg/Wires.lean`); `CalculusProg.homHeads` (from `Lists/AtOne/Prog/Calculus.lean`);
+`CalculusProg.wireSeries`, `Interface`, `Interface.disjoint_empty_left`,
+`Interface.disjoint_empty_right`, `Interface.dual`, `Interface.empty`, `Interface.place`,
+`Interface.range_subtype`, `Interface.sign`, `Interface.signed`, `Interface.symbols`,
+`Interface.toProg`, `InterfaceProg.disjoint_empty_empty`, `InterfaceProg.dual`,
+`InterfaceProg.empty` (from `Lists/AtOne/Prog/Interfaces.lean`); `SortedSeries` (from
+`Lists/AtOne/Prog/Rules.lean`); `Configuration.relabel`, `Configuration.relabel_mk` (from
+`Lists/AtOne/Relabelling.lean`); `Series`, `Series.LiesOn`, `Configuration.heads`,
+`Configuration.heads_mk`, `listHeads` (from `Lists/AtOne/Series.lean`); `IsLiteralOn` (from
+`Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration`, `Configuration.FVarOf`,
+`Configuration.mk`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
+`Configuration.ofFamily_sum_elim`, `Configuration.ofMultiset`, `Configuration.ofMultiset_coe` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head` (from
+`Lists/ConfigurationAlgebra/Matching.lean`).
 
 Core declarations used: `Clause`, `FiniteUnification.Equation`, `FiniteUnification.FactorsThrough`,
 `FiniteUnification.Principal`, `FiniteUnification.Solves`, `GroundSemantics.relabelClause`,
