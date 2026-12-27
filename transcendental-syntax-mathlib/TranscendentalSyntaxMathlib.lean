@@ -191,6 +191,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ContractionSquare
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Expectation
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.FiniteUniverse
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.FiniteUniverseCounts
+import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.FiniteUniverseDegrees
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Flow
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetLabelledPositions
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetLabels
@@ -276,7 +277,9 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Staging
 import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Codes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeComonoids
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Encoders
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.GroundPairs
@@ -302,6 +305,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.StarAutonomy
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.WireLinkings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ZeroFocus
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Placements
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.RealElements
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Recorders
