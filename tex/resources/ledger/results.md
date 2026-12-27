@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 271 numbered environments: 17 Corollary, 14 Definition, 18 Example, 2 Fact, 89 Lemma, 69 Proposition, 5 Remark, 57 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 17 Lean, 182 by hand, 1 cited, 34 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 18 Lean, 181 by hand, 1 cited, 34 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Proposition 5.7](#res-050), [Proposition 7.62](#res-150), [Lemma 8.2](#res-087), [Lemma 8.3](#res-088), [Proposition 8.5](#res-090), [Lemma 8.6](#res-302), [Theorem 8.18](#res-183), [Proposition 8.19](#res-184), [Proposition 8.20](#res-185), [Lemma 8.21](#res-186), [Theorem 8.22](#res-187), [Theorem 8.23](#res-196), [Corollary 8.24](#res-197), [Proposition 8.25](#res-198), [Proposition 8.26](#res-199), [Theorem 8.27](#res-260), [Proposition 8.28](#res-261), [Theorem 8.29](#res-207), [Lemma 8.30](#res-266), [Proposition 8.31](#res-200), [Proposition 8.32](#res-201), [Theorem 8.33](#res-188), [Proposition 8.35](#res-190).
 
@@ -154,45 +154,45 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-136](#res-136) | Proposition 7.31 | Ring heights of two clauses | by hand |  | [sections/s7-fragments.tex:2200](../sections/s7-fragments.tex#L2200) |
 | [RES-133](#res-133) | Example 7.32 | Heights above the programme | by hand |  | [sections/s7-fragments.tex:2260](../sections/s7-fragments.tex#L2260) |
 | [RES-144](#res-144) | Theorem 7.33 | Slots | partly Lean | 10 | [sections/s7-fragments.tex:2338](../sections/s7-fragments.tex#L2338) |
-| [RES-145](#res-145) | Lemma 7.34 | Levels | by hand |  | [sections/s7-fragments.tex:2445](../sections/s7-fragments.tex#L2445) |
-| [RES-146](#res-146) | Theorem 7.35 | Doubling machines | by hand |  | [sections/s7-fragments.tex:2484](../sections/s7-fragments.tex#L2484) |
-| [RES-147](#res-147) | Corollary 7.36 | Check-and-double flows | by hand |  | [sections/s7-fragments.tex:2565](../sections/s7-fragments.tex#L2565) |
-| [RES-151](#res-151) | Proposition 7.37 | `Pumping from $0$` | by hand |  | [sections/s7-fragments.tex:2612](../sections/s7-fragments.tex#L2612) |
-| [RES-152](#res-152) | Theorem 7.38 | Deciding (H) with checks | by hand |  | [sections/s7-fragments.tex:2637](../sections/s7-fragments.tex#L2637) |
-| [RES-148](#res-148) | Proposition 7.39 | The conveyor | by hand |  | [sections/s7-fragments.tex:2687](../sections/s7-fragments.tex#L2687) |
-| [RES-237](#res-237) | Proposition 7.40 | One check commuting with the swap | by hand |  | [sections/s7-fragments.tex:2728](../sections/s7-fragments.tex#L2728) |
-| [RES-238](#res-238) | Corollary 7.41 | Least uniform height of one check | by hand |  | [sections/s7-fragments.tex:2759](../sections/s7-fragments.tex#L2759) |
-| [RES-239](#res-239) | Corollary 7.42 | Twisted registers | by hand |  | [sections/s7-fragments.tex:2779](../sections/s7-fragments.tex#L2779) |
-| [RES-240](#res-240) | Corollary 7.43 | `Who reaches $m + 1$` | by hand |  | [sections/s7-fragments.tex:2796](../sections/s7-fragments.tex#L2796) |
-| [RES-242](#res-242) | Lemma 7.44 | Live set | by hand |  | [sections/s7-fragments.tex:2860](../sections/s7-fragments.tex#L2860) |
-| [RES-243](#res-243) | Theorem 7.45 | One check, decided | by hand |  | [sections/s7-fragments.tex:2886](../sections/s7-fragments.tex#L2886) |
-| [RES-244](#res-244) | Corollary 7.46 | Ready pairs | by hand |  | [sections/s7-fragments.tex:2921](../sections/s7-fragments.tex#L2921) |
-| [RES-245](#res-245) | Corollary 7.47 | Functional flows | by hand |  | [sections/s7-fragments.tex:2944](../sections/s7-fragments.tex#L2944) |
-| [RES-246](#res-246) | Example 7.48 | A dead lane | by hand |  | [sections/s7-fragments.tex:2980](../sections/s7-fragments.tex#L2980) |
-| [RES-249](#res-249) | Proposition 7.49 | Block systems through the check | by hand |  | [sections/s7-fragments.tex:3015](../sections/s7-fragments.tex#L3015) |
-| [RES-250](#res-250) | Proposition 7.50 | Ready pairs that form a partial injection | by hand |  | [sections/s7-fragments.tex:3038](../sections/s7-fragments.tex#L3038) |
-| [RES-255](#res-255) | Proposition 7.51 | Lineage starts | by hand |  | [sections/s7-fragments.tex:3073](../sections/s7-fragments.tex#L3073) |
-| [RES-251](#res-251) | Example 7.52 | Ready pairs that do not form a partial injection | by hand |  | [sections/s7-fragments.tex:3116](../sections/s7-fragments.tex#L3116) |
-| [RES-252](#res-252) | Lemma 7.53 | Prescribed live sets | by hand |  | [sections/s7-fragments.tex:3149](../sections/s7-fragments.tex#L3149) |
-| [RES-253](#res-253) | Example 7.54 | Levels that grow | by hand |  | [sections/s7-fragments.tex:3162](../sections/s7-fragments.tex#L3162) |
-| [RES-254](#res-254) | Example 7.55 | Outside both cases | by hand |  | [sections/s7-fragments.tex:3192](../sections/s7-fragments.tex#L3192) |
-| [RES-247](#res-247) | Proposition 7.56 | Relays of sums | by hand |  | [sections/s7-fragments.tex:3249](../sections/s7-fragments.tex#L3249) |
-| [RES-248](#res-248) | Example 7.57 | Relays do not decide sums | by hand |  | [sections/s7-fragments.tex:3260](../sections/s7-fragments.tex#L3260) |
-| [RES-153](#res-153) | Example 7.58 | Sums of check-and-double flows | by hand |  | [sections/s7-fragments.tex:3289](../sections/s7-fragments.tex#L3289) |
-| [RES-157](#res-157) | Example 7.59 | `A level $7$ at depth $2$` | by hand |  | [sections/s7-fragments.tex:3326](../sections/s7-fragments.tex#L3326) |
-| [RES-236](#res-236) | Example 7.60 | `A level $9$ at depth $2$` | by hand |  | [sections/s7-fragments.tex:3355](../sections/s7-fragments.tex#L3355) |
-| [RES-149](#res-149) | Example 7.61 | Halving | by hand |  | [sections/s7-fragments.tex:3395](../sections/s7-fragments.tex#L3395) |
-| [RES-150](#res-150) | Proposition 7.62 | Halving slots | by hand |  | [sections/s7-fragments.tex:3429](../sections/s7-fragments.tex#L3429) |
-| [RES-154](#res-154) | Lemma 7.63 | Gated laps | by hand |  | [sections/s7-fragments.tex:3497](../sections/s7-fragments.tex#L3497) |
-| [RES-158](#res-158) | Lemma 7.64 | Surplus | by hand |  | [sections/s7-fragments.tex:3539](../sections/s7-fragments.tex#L3539) |
-| [RES-159](#res-159) | Lemma 7.65 | Laps at fixed points | by hand |  | [sections/s7-fragments.tex:3559](../sections/s7-fragments.tex#L3559) |
-| [RES-230](#res-230) | Theorem 7.66 | Ring criterion | by hand |  | [sections/s7-fragments.tex:3591](../sections/s7-fragments.tex#L3591) |
-| [RES-231](#res-231) | Theorem 7.67 | Doubling machines with halving | by hand |  | [sections/s7-fragments.tex:3641](../sections/s7-fragments.tex#L3641) |
-| [RES-233](#res-233) | Theorem 7.68 | Levels under (H) | by hand |  | [sections/s7-fragments.tex:3692](../sections/s7-fragments.tex#L3692) |
-| [RES-234](#res-234) | Corollary 7.69 | Deciding (H) on doubling machines | by hand |  | [sections/s7-fragments.tex:3709](../sections/s7-fragments.tex#L3709) |
-| [RES-235](#res-235) | Theorem 7.70 | Doubling machines without negative cycles | by hand |  | [sections/s7-fragments.tex:3739](../sections/s7-fragments.tex#L3739) |
-| [RES-241](#res-241) | Example 7.71 | A pop at exponential level | by hand |  | [sections/s7-fragments.tex:3778](../sections/s7-fragments.tex#L3778) |
-| [RES-085](#res-085) | Theorem 7.72 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:3854](../sections/s7-fragments.tex#L3854) |
+| [RES-145](#res-145) | Lemma 7.34 | Levels | Lean | 3 | [sections/s7-fragments.tex:2450](../sections/s7-fragments.tex#L2450) |
+| [RES-146](#res-146) | Theorem 7.35 | Doubling machines | by hand |  | [sections/s7-fragments.tex:2492](../sections/s7-fragments.tex#L2492) |
+| [RES-147](#res-147) | Corollary 7.36 | Check-and-double flows | by hand |  | [sections/s7-fragments.tex:2573](../sections/s7-fragments.tex#L2573) |
+| [RES-151](#res-151) | Proposition 7.37 | `Pumping from $0$` | by hand |  | [sections/s7-fragments.tex:2620](../sections/s7-fragments.tex#L2620) |
+| [RES-152](#res-152) | Theorem 7.38 | Deciding (H) with checks | by hand |  | [sections/s7-fragments.tex:2645](../sections/s7-fragments.tex#L2645) |
+| [RES-148](#res-148) | Proposition 7.39 | The conveyor | by hand |  | [sections/s7-fragments.tex:2695](../sections/s7-fragments.tex#L2695) |
+| [RES-237](#res-237) | Proposition 7.40 | One check commuting with the swap | by hand |  | [sections/s7-fragments.tex:2736](../sections/s7-fragments.tex#L2736) |
+| [RES-238](#res-238) | Corollary 7.41 | Least uniform height of one check | by hand |  | [sections/s7-fragments.tex:2767](../sections/s7-fragments.tex#L2767) |
+| [RES-239](#res-239) | Corollary 7.42 | Twisted registers | by hand |  | [sections/s7-fragments.tex:2787](../sections/s7-fragments.tex#L2787) |
+| [RES-240](#res-240) | Corollary 7.43 | `Who reaches $m + 1$` | by hand |  | [sections/s7-fragments.tex:2804](../sections/s7-fragments.tex#L2804) |
+| [RES-242](#res-242) | Lemma 7.44 | Live set | by hand |  | [sections/s7-fragments.tex:2868](../sections/s7-fragments.tex#L2868) |
+| [RES-243](#res-243) | Theorem 7.45 | One check, decided | by hand |  | [sections/s7-fragments.tex:2894](../sections/s7-fragments.tex#L2894) |
+| [RES-244](#res-244) | Corollary 7.46 | Ready pairs | by hand |  | [sections/s7-fragments.tex:2929](../sections/s7-fragments.tex#L2929) |
+| [RES-245](#res-245) | Corollary 7.47 | Functional flows | by hand |  | [sections/s7-fragments.tex:2952](../sections/s7-fragments.tex#L2952) |
+| [RES-246](#res-246) | Example 7.48 | A dead lane | by hand |  | [sections/s7-fragments.tex:2988](../sections/s7-fragments.tex#L2988) |
+| [RES-249](#res-249) | Proposition 7.49 | Block systems through the check | by hand |  | [sections/s7-fragments.tex:3023](../sections/s7-fragments.tex#L3023) |
+| [RES-250](#res-250) | Proposition 7.50 | Ready pairs that form a partial injection | by hand |  | [sections/s7-fragments.tex:3046](../sections/s7-fragments.tex#L3046) |
+| [RES-255](#res-255) | Proposition 7.51 | Lineage starts | by hand |  | [sections/s7-fragments.tex:3081](../sections/s7-fragments.tex#L3081) |
+| [RES-251](#res-251) | Example 7.52 | Ready pairs that do not form a partial injection | by hand |  | [sections/s7-fragments.tex:3124](../sections/s7-fragments.tex#L3124) |
+| [RES-252](#res-252) | Lemma 7.53 | Prescribed live sets | by hand |  | [sections/s7-fragments.tex:3157](../sections/s7-fragments.tex#L3157) |
+| [RES-253](#res-253) | Example 7.54 | Levels that grow | by hand |  | [sections/s7-fragments.tex:3170](../sections/s7-fragments.tex#L3170) |
+| [RES-254](#res-254) | Example 7.55 | Outside both cases | by hand |  | [sections/s7-fragments.tex:3200](../sections/s7-fragments.tex#L3200) |
+| [RES-247](#res-247) | Proposition 7.56 | Relays of sums | by hand |  | [sections/s7-fragments.tex:3257](../sections/s7-fragments.tex#L3257) |
+| [RES-248](#res-248) | Example 7.57 | Relays do not decide sums | by hand |  | [sections/s7-fragments.tex:3268](../sections/s7-fragments.tex#L3268) |
+| [RES-153](#res-153) | Example 7.58 | Sums of check-and-double flows | by hand |  | [sections/s7-fragments.tex:3297](../sections/s7-fragments.tex#L3297) |
+| [RES-157](#res-157) | Example 7.59 | `A level $7$ at depth $2$` | by hand |  | [sections/s7-fragments.tex:3334](../sections/s7-fragments.tex#L3334) |
+| [RES-236](#res-236) | Example 7.60 | `A level $9$ at depth $2$` | by hand |  | [sections/s7-fragments.tex:3363](../sections/s7-fragments.tex#L3363) |
+| [RES-149](#res-149) | Example 7.61 | Halving | by hand |  | [sections/s7-fragments.tex:3403](../sections/s7-fragments.tex#L3403) |
+| [RES-150](#res-150) | Proposition 7.62 | Halving slots | by hand |  | [sections/s7-fragments.tex:3437](../sections/s7-fragments.tex#L3437) |
+| [RES-154](#res-154) | Lemma 7.63 | Gated laps | by hand |  | [sections/s7-fragments.tex:3505](../sections/s7-fragments.tex#L3505) |
+| [RES-158](#res-158) | Lemma 7.64 | Surplus | by hand |  | [sections/s7-fragments.tex:3547](../sections/s7-fragments.tex#L3547) |
+| [RES-159](#res-159) | Lemma 7.65 | Laps at fixed points | by hand |  | [sections/s7-fragments.tex:3567](../sections/s7-fragments.tex#L3567) |
+| [RES-230](#res-230) | Theorem 7.66 | Ring criterion | by hand |  | [sections/s7-fragments.tex:3599](../sections/s7-fragments.tex#L3599) |
+| [RES-231](#res-231) | Theorem 7.67 | Doubling machines with halving | by hand |  | [sections/s7-fragments.tex:3649](../sections/s7-fragments.tex#L3649) |
+| [RES-233](#res-233) | Theorem 7.68 | Levels under (H) | by hand |  | [sections/s7-fragments.tex:3700](../sections/s7-fragments.tex#L3700) |
+| [RES-234](#res-234) | Corollary 7.69 | Deciding (H) on doubling machines | by hand |  | [sections/s7-fragments.tex:3717](../sections/s7-fragments.tex#L3717) |
+| [RES-235](#res-235) | Theorem 7.70 | Doubling machines without negative cycles | by hand |  | [sections/s7-fragments.tex:3747](../sections/s7-fragments.tex#L3747) |
+| [RES-241](#res-241) | Example 7.71 | A pop at exponential level | by hand |  | [sections/s7-fragments.tex:3786](../sections/s7-fragments.tex#L3786) |
+| [RES-085](#res-085) | Theorem 7.72 | Limits of recognition | by hand |  | [sections/s7-fragments.tex:3862](../sections/s7-fragments.tex#L3862) |
 | [RES-086](#res-086) | Definition 8.1 | Test bases |  |  | [sections/s8-types.tex:58](../sections/s8-types.tex#L58) |
 | [RES-087](#res-087) | Lemma 8.2 |  | by hand |  | [sections/s8-types.tex:100](../sections/s8-types.tex#L100) |
 | [RES-088](#res-088) | Lemma 8.3 |  | by hand |  | [sections/s8-types.tex:135](../sections/s8-types.tex#L135) |
@@ -4654,9 +4654,10 @@ Let $\sy b$ be a symbol and $S$ the swap.
 
 <a id="res-145"></a>
 
-- Label `frag:lem-levels`; [sections/s7-fragments.tex:2445–2452](../sections/s7-fragments.tex#L2445); Section 7.10 (Slots and doubling).
+- Label `frag:lem-levels`; [sections/s7-fragments.tex:2450–2457](../sections/s7-fragments.tex#L2450); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:3251–3267](../sections/app-proofs-fragments.tex#L3251), [sections/app-proofs-fragments.tex:3269–3295](../sections/app-proofs-fragments.tex#L3269).
-- Status: by hand, proof in the paper
+- Status: Lean: Contraction.GradedFlows.MachineFlow.levels, with u(k) renamed apart as any variant of u(k) with no variable of t or t'; the words, Contraction.GradedFlows.DoublingMachine.exists_flowOf and Contraction.GradedFlows.DoublingMachine.variant_of_flowOf, at main 61021200
+- Lean: [`Contraction.GradedFlows.MachineFlow.levels`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineLevels.lean#L511), [`Contraction.GradedFlows.DoublingMachine.exists_flowOf`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineWords.lean#L162), [`Contraction.GradedFlows.DoublingMachine.variant_of_flowOf`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineWords.lean#L146).
 - Cites: [Lemma 2.6](#res-007).
 - Cited by: [Theorem 7.35](#res-146), [Example 7.57](#res-248), [Example 7.58](#res-153), [Example 7.59](#res-157), [Example 7.60](#res-236), [Lemma 7.63](#res-154), [Theorem 7.67](#res-231), [Example 7.71](#res-241), [Lemma A.35](#res-304).
 - Fingerprint `e5f8fe3ad5ece104`, proofs `a467ecd7fce043ef`.
@@ -4674,7 +4675,7 @@ $S$ is $u(T_w(0))$, up to renaming.
 
 <a id="res-146"></a>
 
-- Label `frag:thm-doubling`; [sections/s7-fragments.tex:2484–2502](../sections/s7-fragments.tex#L2484); Section 7.10 (Slots and doubling).
+- Label `frag:thm-doubling`; [sections/s7-fragments.tex:2492–2510](../sections/s7-fragments.tex#L2492); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:3297–3560](../sections/app-proofs-fragments.tex#L3297).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.34](#res-145), [Proposition 7.19](#res-130), [Proposition 7.24](#res-132), [Proposition 7.5](#res-075), [Proposition 7.17](#res-120), [Theorem 7.14](#res-140).
@@ -4705,7 +4706,7 @@ Let $P$ be a doubling machine of depth $r$ without halving slots.
 
 <a id="res-147"></a>
 
-- Label `frag:cor-check-double`; [sections/s7-fragments.tex:2565–2576](../sections/s7-fragments.tex#L2565); Section 7.10 (Slots and doubling).
+- Label `frag:cor-check-double`; [sections/s7-fragments.tex:2573–2584](../sections/s7-fragments.tex#L2573); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:3562–3589](../sections/app-proofs-fragments.tex#L3562).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.35](#res-146).
@@ -4729,7 +4730,7 @@ when its levels are at most $1$.
 
 <a id="res-151"></a>
 
-- Label `frag:prop-pumping-zero`; [sections/s7-fragments.tex:2612–2616](../sections/s7-fragments.tex#L2612); Section 7.10 (Slots and doubling).
+- Label `frag:prop-pumping-zero`; [sections/s7-fragments.tex:2620–2624](../sections/s7-fragments.tex#L2620); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:3591–3642](../sections/app-proofs-fragments.tex#L3591).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 7.36](#res-147), [Theorem 7.35](#res-146).
@@ -4745,7 +4746,7 @@ the words $y^i$, $i \ge 1$, are unbounded.
 
 <a id="res-152"></a>
 
-- Label `frag:thm-check-double-cost`; [sections/s7-fragments.tex:2637–2648](../sections/s7-fragments.tex#L2637); Section 7.10 (Slots and doubling).
+- Label `frag:thm-check-double-cost`; [sections/s7-fragments.tex:2645–2656](../sections/s7-fragments.tex#L2645); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:3644–3815](../sections/app-proofs-fragments.tex#L3644).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_check_double.py
 - Cites: [Corollary 7.36](#res-147), [Theorem 7.35](#res-146).
@@ -4768,7 +4769,7 @@ Let $P$ be as in Corollary~\ref{frag:cor-check-double}, of depth $r$.
 
 <a id="res-148"></a>
 
-- Label `frag:prop-conveyor`; [sections/s7-fragments.tex:2687–2692](../sections/s7-fragments.tex#L2687); Section 7.10 (Slots and doubling).
+- Label `frag:prop-conveyor`; [sections/s7-fragments.tex:2695–2700](../sections/s7-fragments.tex#L2695); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:3817–3846](../sections/app-proofs-fragments.tex#L3817).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 7.42](#res-239), [Proposition 7.40](#res-237).
@@ -4785,7 +4786,7 @@ height is $r + m + 2$.
 
 <a id="res-237"></a>
 
-- Label `frag:prop-one-check`; [sections/s7-fragments.tex:2728–2738](../sections/s7-fragments.tex#L2728); Section 7.10 (Slots and doubling).
+- Label `frag:prop-one-check`; [sections/s7-fragments.tex:2736–2746](../sections/s7-fragments.tex#L2736); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:3848–4016](../sections/app-proofs-fragments.tex#L3848).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Theorem 7.35](#res-146).
@@ -4808,7 +4809,7 @@ So $L \le 1 + m_O \le 1 + m$.
 
 <a id="res-238"></a>
 
-- Label `frag:cor-one-check-height`; [sections/s7-fragments.tex:2759–2763](../sections/s7-fragments.tex#L2759); Section 7.10 (Slots and doubling).
+- Label `frag:cor-one-check-height`; [sections/s7-fragments.tex:2767–2771](../sections/s7-fragments.tex#L2767); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4018–4036](../sections/app-proofs-fragments.tex#L4018).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Proposition 7.40](#res-237), [Corollary 7.36](#res-147), [Theorem 7.35](#res-146).
@@ -4825,7 +4826,7 @@ O$, and $r + 1$ if $c \notin O$.
 
 <a id="res-239"></a>
 
-- Label `frag:cor-twisted`; [sections/s7-fragments.tex:2779–2784](../sections/s7-fragments.tex#L2779); Section 7.10 (Slots and doubling).
+- Label `frag:cor-twisted`; [sections/s7-fragments.tex:2787–2792](../sections/s7-fragments.tex#L2787); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4038–4052](../sections/app-proofs-fragments.tex#L4038).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Proposition 7.40](#res-237), [Corollary 7.41](#res-238).
@@ -4843,7 +4844,7 @@ $t \ne m$ and $L = 1$ for $t = m$, and its least uniform height is $r + L
 
 <a id="res-240"></a>
 
-- Label `frag:cor-reaching-top`; [sections/s7-fragments.tex:2796–2801](../sections/s7-fragments.tex#L2796); Section 7.10 (Slots and doubling).
+- Label `frag:cor-reaching-top`; [sections/s7-fragments.tex:2804–2809](../sections/s7-fragments.tex#L2804); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4054–4078](../sections/app-proofs-fragments.tex#L4054).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Proposition 7.40](#res-237), [Corollary 7.42](#res-239).
@@ -4860,7 +4861,7 @@ names of its variables and the order of its checked pair.
 
 <a id="res-242"></a>
 
-- Label `frag:lem-live-set`; [sections/s7-fragments.tex:2860–2874](../sections/s7-fragments.tex#L2860); Section 7.10 (Slots and doubling).
+- Label `frag:lem-live-set`; [sections/s7-fragments.tex:2868–2882](../sections/s7-fragments.tex#L2868); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4080–4112](../sections/app-proofs-fragments.tex#L4080).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Proposition 7.40](#res-237).
@@ -4887,7 +4888,7 @@ check $(c, e, o)$ that drops no slot, and let $\Lambda$ be its live set.
 
 <a id="res-243"></a>
 
-- Label `frag:thm-one-check-decided`; [sections/s7-fragments.tex:2886–2899](../sections/s7-fragments.tex#L2886); Section 7.10 (Slots and doubling).
+- Label `frag:thm-one-check-decided`; [sections/s7-fragments.tex:2894–2907](../sections/s7-fragments.tex#L2894); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4175–4220](../sections/app-proofs-fragments.tex#L4175).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Lemma 7.44](#res-242), [Proposition 7.40](#res-237), [Theorem 7.35](#res-146), [Proposition 7.56](#res-247), [Lemma A.35](#res-304), [Corollary 7.36](#res-147).
@@ -4913,7 +4914,7 @@ Let $f$ be as in Lemma~\ref{frag:lem-live-set}.
 
 <a id="res-244"></a>
 
-- Label `frag:cor-one-check-pairs`; [sections/s7-fragments.tex:2921–2927](../sections/s7-fragments.tex#L2921); Section 7.10 (Slots and doubling).
+- Label `frag:cor-one-check-pairs`; [sections/s7-fragments.tex:2929–2935](../sections/s7-fragments.tex#L2929); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4222–4239](../sections/app-proofs-fragments.tex#L4222).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Lemma 7.44](#res-242), [Theorem 7.45](#res-243).
@@ -4932,7 +4933,7 @@ c)$.
 
 <a id="res-245"></a>
 
-- Label `frag:cor-functional`; [sections/s7-fragments.tex:2944–2963](../sections/s7-fragments.tex#L2944); Section 7.10 (Slots and doubling).
+- Label `frag:cor-functional`; [sections/s7-fragments.tex:2952–2971](../sections/s7-fragments.tex#L2952); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4241–4317](../sections/app-proofs-fragments.tex#L4241).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Lemma 7.44](#res-242), [Proposition 7.40](#res-237), [Corollary 7.46](#res-244), [Theorem 7.45](#res-243), [Lemma A.35](#res-304).
@@ -4964,7 +4965,7 @@ Proposition~\ref{frag:prop-one-check}; so (3) is that proposition.
 
 <a id="res-246"></a>
 
-- Label `frag:ex-dead-lane`; [sections/s7-fragments.tex:2980–2996](../sections/s7-fragments.tex#L2980); Section 7.10 (Slots and doubling).
+- Label `frag:ex-dead-lane`; [sections/s7-fragments.tex:2988–3004](../sections/s7-fragments.tex#L2988); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4319–4338](../sections/app-proofs-fragments.tex#L4319).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Corollary 7.47](#res-245).
@@ -4993,7 +4994,7 @@ live slots.
 
 <a id="res-249"></a>
 
-- Label `frag:prop-check-blocks`; [sections/s7-fragments.tex:3015–3024](../sections/s7-fragments.tex#L3015); Section 7.10 (Slots and doubling).
+- Label `frag:prop-check-blocks`; [sections/s7-fragments.tex:3023–3032](../sections/s7-fragments.tex#L3023); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4340–4359](../sections/app-proofs-fragments.tex#L4340).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
 - Cites: [Lemma 7.44](#res-242), [Theorem 7.45](#res-243), [Lemma A.35](#res-304), [Theorem 7.35](#res-146).
@@ -5015,7 +5016,7 @@ tokens lie in different lanes.
 
 <a id="res-250"></a>
 
-- Label `frag:prop-ready-injective`; [sections/s7-fragments.tex:3038–3049](../sections/s7-fragments.tex#L3038); Section 7.10 (Slots and doubling).
+- Label `frag:prop-ready-injective`; [sections/s7-fragments.tex:3046–3057](../sections/s7-fragments.tex#L3046); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4361–4429](../sections/app-proofs-fragments.tex#L4361).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
 - Cites: [Lemma 7.44](#res-242), [Corollary 7.46](#res-244), [Theorem 7.45](#res-243), [Lemma A.35](#res-304), [Theorem 7.35](#res-146).
@@ -5039,7 +5040,7 @@ and let $W$ be the graph of a partial injection $\delta$.
 
 <a id="res-255"></a>
 
-- Label `frag:prop-lineage-starts`; [sections/s7-fragments.tex:3073–3094](../sections/s7-fragments.tex#L3073); Section 7.10 (Slots and doubling).
+- Label `frag:prop-lineage-starts`; [sections/s7-fragments.tex:3081–3102](../sections/s7-fragments.tex#L3081); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4431–4509](../sections/app-proofs-fragments.tex#L4431).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
 - Cites: [Lemma 7.44](#res-242), [Theorem 7.45](#res-243), [Lemma A.35](#res-304), [Theorem 7.35](#res-146), [Proposition 7.50](#res-250), [Corollary 7.46](#res-244).
@@ -5072,7 +5073,7 @@ such that $f + S$ satisfies \textup{(H)} on $\{\sy b\}$.
 
 <a id="res-251"></a>
 
-- Label `frag:ex-pairs-not-injective`; [sections/s7-fragments.tex:3116–3140](../sections/s7-fragments.tex#L3116); Section 7.10 (Slots and doubling).
+- Label `frag:ex-pairs-not-injective`; [sections/s7-fragments.tex:3124–3148](../sections/s7-fragments.tex#L3124); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4511–4555](../sections/app-proofs-fragments.tex#L4511).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
 - Cites: [Corollary 7.46](#res-244), [Proposition 7.49](#res-249).
@@ -5109,7 +5110,7 @@ halves are blocks as in Proposition~\ref{frag:prop-check-blocks}, with $b =
 
 <a id="res-252"></a>
 
-- Label `frag:lem-prescribed-live-set`; [sections/s7-fragments.tex:3149–3159](../sections/s7-fragments.tex#L3149); Section 7.10 (Slots and doubling).
+- Label `frag:lem-prescribed-live-set`; [sections/s7-fragments.tex:3157–3167](../sections/s7-fragments.tex#L3157); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4557–4576](../sections/app-proofs-fragments.tex#L4557).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
 - Cited by: [Example 7.54](#res-253), [Example 7.55](#res-254).
@@ -5131,7 +5132,7 @@ reduced completion $\hat\pi_\Lambda$, with $o'_\Lambda =
 
 <a id="res-253"></a>
 
-- Label `frag:ex-levels-grow`; [sections/s7-fragments.tex:3162–3189](../sections/s7-fragments.tex#L3162); Section 7.10 (Slots and doubling).
+- Label `frag:ex-levels-grow`; [sections/s7-fragments.tex:3170–3197](../sections/s7-fragments.tex#L3170); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4578–4782](../sections/app-proofs-fragments.tex#L4578).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
 - Cites: [Lemma 7.53](#res-252), [Proposition 7.50](#res-250), [Theorem 7.35](#res-146), [Lemma A.35](#res-304).
@@ -5171,7 +5172,7 @@ constant, even when $W$ is the graph of a partial injection: in (1), $L =
 
 <a id="res-254"></a>
 
-- Label `frag:ex-outside-cases`; [sections/s7-fragments.tex:3192–3210](../sections/s7-fragments.tex#L3192); Section 7.10 (Slots and doubling).
+- Label `frag:ex-outside-cases`; [sections/s7-fragments.tex:3200–3218](../sections/s7-fragments.tex#L3200); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4784–4884](../sections/app-proofs-fragments.tex#L4784).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_pairs.py
 - Cites: [Lemma 7.53](#res-252), [Proposition 7.49](#res-249), [Corollary 7.47](#res-245), [Corollary 7.46](#res-244).
@@ -5202,7 +5203,7 @@ gives $L = 3$ (Appendix~\ref{app:checks}).
 
 <a id="res-247"></a>
 
-- Label `frag:prop-relay-sums`; [sections/s7-fragments.tex:3249–3252](../sections/s7-fragments.tex#L3249); Section 7.10 (Slots and doubling).
+- Label `frag:prop-relay-sums`; [sections/s7-fragments.tex:3257–3260](../sections/s7-fragments.tex#L3257); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4886–4911](../sections/app-proofs-fragments.tex#L4886).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Proposition 7.40](#res-237), [Theorem 7.35](#res-146).
@@ -5218,7 +5219,7 @@ Let $P$ be as above. If its relay graph has a cycle, then $P$ violates
 
 <a id="res-248"></a>
 
-- Label `frag:ex-relay-sums`; [sections/s7-fragments.tex:3260–3283](../sections/s7-fragments.tex#L3260); Section 7.10 (Slots and doubling).
+- Label `frag:ex-relay-sums`; [sections/s7-fragments.tex:3268–3291](../sections/s7-fragments.tex#L3268); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4913–4973](../sections/app-proofs-fragments.tex#L4913).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_one_check_census.py
 - Cites: [Theorem 7.45](#res-243), [Lemma 7.34](#res-145), [Corollary 7.36](#res-147).
@@ -5254,7 +5255,7 @@ order.
 
 <a id="res-153"></a>
 
-- Label `frag:ex-check-double-sums`; [sections/s7-fragments.tex:3289–3321](../sections/s7-fragments.tex#L3289); Section 7.10 (Slots and doubling).
+- Label `frag:ex-check-double-sums`; [sections/s7-fragments.tex:3297–3329](../sections/s7-fragments.tex#L3297); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:4975–5005](../sections/app-proofs-fragments.tex#L4975).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_check_double.py
 - Cites: [Lemma 7.34](#res-145), [Corollary 7.36](#res-147).
@@ -5299,7 +5300,7 @@ and $19$; Appendix~\ref{frag:app-doubling} gives their maps.
 
 <a id="res-157"></a>
 
-- Label `frag:ex-level-seven`; [sections/s7-fragments.tex:3326–3350](../sections/s7-fragments.tex#L3326); Section 7.10 (Slots and doubling).
+- Label `frag:ex-level-seven`; [sections/s7-fragments.tex:3334–3358](../sections/s7-fragments.tex#L3334); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5007–5030](../sections/app-proofs-fragments.tex#L5007).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_doubling_witness.py
 - Cites: [Theorem 7.35](#res-146), [Lemma 7.34](#res-145).
@@ -5336,7 +5337,7 @@ satisfies (H), by Theorem~\ref{frag:thm-doubling}(1).
 
 <a id="res-236"></a>
 
-- Label `frag:ex-level-nine`; [sections/s7-fragments.tex:3355–3390](../sections/s7-fragments.tex#L3355); Section 7.10 (Slots and doubling).
+- Label `frag:ex-level-nine`; [sections/s7-fragments.tex:3363–3398](../sections/s7-fragments.tex#L3363); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5032–5058](../sections/app-proofs-fragments.tex#L5032).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_doubling_witness.py
 - Cites: [Theorem 7.35](#res-146), [Lemma 7.34](#res-145).
@@ -5384,7 +5385,7 @@ $16$.
 
 <a id="res-149"></a>
 
-- Label `frag:ex-halving`; [sections/s7-fragments.tex:3395–3400](../sections/s7-fragments.tex#L3395); Section 7.10 (Slots and doubling).
+- Label `frag:ex-halving`; [sections/s7-fragments.tex:3403–3408](../sections/s7-fragments.tex#L3403); Section 7.10 (Slots and doubling).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma A.35](#res-304).
 - Fingerprint `ea72c9b17ab43ac8`.
@@ -5400,7 +5401,7 @@ loop asks for $u \eqd (u, w)$, so $g + S$ violates \textup{(H)}.
 
 <a id="res-150"></a>
 
-- Label `frag:prop-halving`; [sections/s7-fragments.tex:3429–3448](../sections/s7-fragments.tex#L3429); Section 7.10 (Slots and doubling).
+- Label `frag:prop-halving`; [sections/s7-fragments.tex:3437–3456](../sections/s7-fragments.tex#L3437); Section 7.10 (Slots and doubling).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 7.70](#res-235), [Lemma A.36](#res-155).
 - Fingerprint `c405d271c72e746d`.
@@ -5430,7 +5431,7 @@ Let $P$ be a doubling machine of depth $r$.
 
 <a id="res-154"></a>
 
-- Label `frag:lem-gated-laps`; [sections/s7-fragments.tex:3497–3513](../sections/s7-fragments.tex#L3497); Section 7.10 (Slots and doubling).
+- Label `frag:lem-gated-laps`; [sections/s7-fragments.tex:3505–3521](../sections/s7-fragments.tex#L3505); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5135–5191](../sections/app-proofs-fragments.tex#L5135).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.34](#res-145).
@@ -5459,7 +5460,7 @@ solution $\rho$.
 
 <a id="res-158"></a>
 
-- Label `frag:lem-surplus`; [sections/s7-fragments.tex:3539–3549](../sections/s7-fragments.tex#L3539); Section 7.10 (Slots and doubling).
+- Label `frag:lem-surplus`; [sections/s7-fragments.tex:3547–3557](../sections/s7-fragments.tex#L3547); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5193–5206](../sections/app-proofs-fragments.tex#L5193).
 - Status: by hand, proof in the paper
 - Cited by: [Lemma 7.65](#res-159), [Theorem 7.66](#res-230), [Theorem 7.70](#res-235).
@@ -5481,7 +5482,7 @@ Let $P$ be a doubling machine of depth $r$.
 
 <a id="res-159"></a>
 
-- Label `frag:lem-fixed-laps`; [sections/s7-fragments.tex:3559–3571](../sections/s7-fragments.tex#L3559); Section 7.10 (Slots and doubling).
+- Label `frag:lem-fixed-laps`; [sections/s7-fragments.tex:3567–3579](../sections/s7-fragments.tex#L3567); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5208–5258](../sections/app-proofs-fragments.tex#L5208).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.63](#res-154), [Lemma 7.64](#res-158).
@@ -5506,7 +5507,7 @@ let $k^0, \dots, k^\ell$ be the run of $z$ from $k$.
 
 <a id="res-230"></a>
 
-- Label `frag:thm-ring-criterion`; [sections/s7-fragments.tex:3591–3601](../sections/s7-fragments.tex#L3591); Section 7.10 (Slots and doubling).
+- Label `frag:thm-ring-criterion`; [sections/s7-fragments.tex:3599–3609](../sections/s7-fragments.tex#L3599); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5260–5352](../sections/app-proofs-fragments.tex#L5260).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.63](#res-154), [Lemma 7.64](#res-158).
@@ -5529,7 +5530,7 @@ when
 
 <a id="res-231"></a>
 
-- Label `frag:thm-halving-machines`; [sections/s7-fragments.tex:3641–3649](../sections/s7-fragments.tex#L3641); Section 7.10 (Slots and doubling).
+- Label `frag:thm-halving-machines`; [sections/s7-fragments.tex:3649–3657](../sections/s7-fragments.tex#L3649); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5529–5592](../sections/app-proofs-fragments.tex#L5529).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_doubling_witness.py
 - Cites: [Theorem 7.66](#res-230), [Lemma 7.34](#res-145), [Proposition 7.19](#res-130), [Lemma A.38](#res-232), [Lemma 7.65](#res-159), [Proposition 7.5](#res-075).
@@ -5550,7 +5551,7 @@ $\Hd{d}$ on $\{\sy b\}$ for $d := r + (L + 1)(n \lvert V\rvert + 2)$.
 
 <a id="res-233"></a>
 
-- Label `frag:thm-level-bound`; [sections/s7-fragments.tex:3692–3696](../sections/s7-fragments.tex#L3692); Section 7.10 (Slots and doubling).
+- Label `frag:thm-level-bound`; [sections/s7-fragments.tex:3700–3704](../sections/s7-fragments.tex#L3700); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5594–5606](../sections/app-proofs-fragments.tex#L5594).
 - Status: by hand, proof in the paper
 - Cites: [Lemma A.38](#res-232).
@@ -5567,7 +5568,7 @@ that satisfies \textup{(H)} on $\{\sy b\}$. Then $L \le L_r := 1 +
 
 <a id="res-234"></a>
 
-- Label `frag:cor-deciding-doubling`; [sections/s7-fragments.tex:3709–3722](../sections/s7-fragments.tex#L3709); Section 7.10 (Slots and doubling).
+- Label `frag:cor-deciding-doubling`; [sections/s7-fragments.tex:3717–3730](../sections/s7-fragments.tex#L3717); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5608–5630](../sections/app-proofs-fragments.tex#L5608).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 7.68](#res-233), [Theorem 7.67](#res-231).
@@ -5593,7 +5594,7 @@ and $L_r$ as in Theorem~\ref{frag:thm-level-bound}.
 
 <a id="res-235"></a>
 
-- Label `frag:thm-no-negative-cycle`; [sections/s7-fragments.tex:3739–3753](../sections/s7-fragments.tex#L3739); Section 7.10 (Slots and doubling).
+- Label `frag:thm-no-negative-cycle`; [sections/s7-fragments.tex:3747–3761](../sections/s7-fragments.tex#L3747); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5632–5690](../sections/app-proofs-fragments.tex#L5632).
 - Status: by hand, proof in the paper
 - Cites: [Proposition 7.62](#res-150), [Theorem 7.67](#res-231), [Lemma 7.64](#res-158), [Theorem 7.35](#res-146).
@@ -5620,7 +5621,7 @@ vertices of $\tilde G(P)$.
 
 <a id="res-241"></a>
 
-- Label `frag:ex-pop`; [sections/s7-fragments.tex:3778–3816](../sections/s7-fragments.tex#L3778); Section 7.10 (Slots and doubling).
+- Label `frag:ex-pop`; [sections/s7-fragments.tex:3786–3824](../sections/s7-fragments.tex#L3786); Section 7.10 (Slots and doubling).
 - Proofs: [sections/app-proofs-fragments.tex:5692–5763](../sections/app-proofs-fragments.tex#L5692).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_doubling_witness.py
 - Cites: [Lemma 7.34](#res-145), [Theorem 7.70](#res-235), [Lemma 7.63](#res-154), [Theorem 7.67](#res-231).
@@ -5670,7 +5671,7 @@ Let $P := Q_r + \mathit{pop}$. Then:
 
 <a id="res-085"></a>
 
-- Label `frag:thm-limits`; [sections/s7-fragments.tex:3854–3881](../sections/s7-fragments.tex#L3854); Section 7.11 (Limits).
+- Label `frag:thm-limits`; [sections/s7-fragments.tex:3862–3889](../sections/s7-fragments.tex#L3862); Section 7.11 (Limits).
 - Proofs: [sections/app-proofs-fragments.tex:5805–5840](../sections/app-proofs-fragments.tex#L5805), [sections/app-proofs-fragments.tex:5842–5861](../sections/app-proofs-fragments.tex#L5842), [sections/app-proofs-fragments.tex:5863–5901](../sections/app-proofs-fragments.tex#L5863), [sections/app-proofs-fragments.tex:5903–5931](../sections/app-proofs-fragments.tex#L5903).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_pcp.py, check_H_occurs_pcp.py, check_H_trace_languages.py, check_H_stabilization.py
 - Cites: [Lemma 7.11](#res-081), [Lemma 7.8](#res-078), [Proposition 7.4](#res-074).
@@ -8130,6 +8131,42 @@ $D(h, 2^h) \ge 4h - 2$ for every $h \ge 2$, while $D(1, v) = 1$. Whether
 $D(2, 8)$ is finite is open. Rows 13 and 14 bound the matchings of their
 programmes by $h$; the next example shows that no such bound holds for
 all of $\mathcal{C}(h, h + 1)$.
+```
+
+### sections/s7-fragments.tex:2401
+
+- [sections/s7-fragments.tex:2401–2426](../sections/s7-fragments.tex#L2401); Section A (Proofs).
+- Status: partly Lean: at depth 1 the swap is a machine flow, Contraction.GradedFlows.machineFlow_swap, and every negative position is a partner of every positive one, Contraction.GradedFlows.DoublingMachine.partners, at main 61021200; the swap alone, by hand
+- Lean: [`Contraction.GradedFlows.machineFlow_swap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineFlows.lean#L332), [`Contraction.GradedFlows.DoublingMachine.partners`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineWords.lean#L186).
+- Fingerprint `7180fb4a71487ec9`.
+
+```latex
+Fix now $r \ge 1$ and $n := 2^r$. A term is \emph{full to depth} $r$ when
+it is $F$-cut for the cut $F$ of the $n$ addresses of length $r$. We number
+its slots $0$ to $n - 1$ from left to right, so that $\bar s = s + n/2$
+modulo $n$, and the swap moves the term at the slot $s$ to the slot $\bar
+s$. Write $z^{[0]} := z$ and $z^{[i+1]} := (z^{[i]}, z^{[i]})$. A
+\emph{machine flow} of depth $r$ is a flow $f = [\sy b^-(t), \sy b^+(t')]$
+such that $t$ and $t'$ are full to depth $r$; each slot of $t$ is a
+variable, a \emph{whole} slot, or a pair of variables, a \emph{pair} slot;
+each slot of $t'$ is a variable $v$ or its double $(v, v)$; and, in the
+graph that joins each slot of $t$ to its variables, the variables of
+different slots of $t'$ lie in different components, a variable of $t'$
+that is not in $t$ forming a component of its own. A slot of $t'$ is
+\emph{halving} when it is a variable that occurs in a pair slot of $t$. A
+\emph{doubling machine} of depth $r$ is a programme $f_1 + \dots + f_p + S$
+on $\{\sy b\}$, with $p \ge 1$, of machine flows of depth $r$ and the swap.
+Its last index, that of $S$, is its \emph{swap index}, and $S$ names
+this index in its words; a flow or a letter \emph{other than $S$} is one
+of $f_1, \dots, f_p$, by its index. At depth $1$ the swap is itself a
+machine flow, and some $f_i$ may equal it.
+The swap alone is left out: its matchings only identify variables, so it
+satisfies $\Hd{1}$, and the least heights of
+Theorem~\ref{frag:thm-doubling}(2) and
+Corollary~\ref{frag:cor-check-double}, which are at least $r$, would not
+hold for it at a depth $r \ge 2$. In a doubling
+machine every negative position is a partner of every positive one
+(Appendix~\ref{frag:app-doubling}).
 ```
 
 ### sections/s8-types.tex:367

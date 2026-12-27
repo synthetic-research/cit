@@ -2424,6 +2424,11 @@ Corollary~\ref{frag:cor-check-double}, which are at least $r$, would not
 hold for it at a depth $r \ge 2$. In a doubling
 machine every negative position is a partner of every positive one
 (Appendix~\ref{frag:app-doubling}).
+% status: partly Lean: at depth 1 the swap is a machine flow,
+% Contraction.GradedFlows.machineFlow_swap, and every negative position is a
+% partner of every positive one,
+% Contraction.GradedFlows.DoublingMachine.partners, at main 61021200; the
+% swap alone, by hand
 
 For $k = (k_0, \dots, k_{n-1})$ in $\mathbb{N}^n$, let $u(k)$ be the term
 full to depth $r$ with $z_s^{[k_s]}$ at each slot $s$, for different
@@ -2450,7 +2455,10 @@ So the flows of all the words of a doubling machine are defined, and the
 right argument of the flow of a word $w$ that contains a letter other than
 $S$ is $u(T_w(0))$, up to renaming.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: Contraction.GradedFlows.MachineFlow.levels, with u(k)
+% renamed apart as any variant of u(k) with no variable of t or t'; the
+% words, Contraction.GradedFlows.DoublingMachine.exists_flowOf and
+% Contraction.GradedFlows.DoublingMachine.variant_of_flowOf, at main 61021200
 
 Under the unifier, a whole slot takes the term at its slot of $u(k)$, and a
 pair slot with $k_s \ge 1$ splits that term into its two halves
