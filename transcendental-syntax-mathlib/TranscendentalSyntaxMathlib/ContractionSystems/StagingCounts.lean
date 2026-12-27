@@ -59,8 +59,10 @@ system, on the class algebra `Λ(𝕂)` over a field of characteristic `0`, with
 The package declarations used are `Selection` and `IsFree`
 (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `locExp` and
 `locExp_apply_of_apply_eq_zero` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`);
-`seriesExp` and `seriesLog` (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`); `IsoClasses`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `ValuedGroupoid.algebraSeries`
+`seriesExp` and `seriesLog` (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`);
+`ValuedGroupoid.weight` and `constantCoeff_series`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `GroupoidOver.weight` and `degree`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `ValuedGroupoid.algebraSeries`
 (`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`); `IndexedFamily` with `member`
 (`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`); `IndexedFamily.MarkedPairs` with
 `pairs` (`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`); `TypesKept`, `Natural`,
@@ -89,13 +91,13 @@ with `expectation`, `operator`, `multiplicityExpectation`, `execution`, `executi
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`); `algebraExecution`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`); `classWeighted`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `projectTypes`,
-`projectTypes_single_of_outside`, `project_eq_projectTypes`, `selectionExpectation`,
-`classSelectionExpectation` and `algebraSelectionExpectation`
+`projectTypes_single_of_outside`, `project_eq_projectTypes`, `selectionExpectation` and
+`algebraSelectionExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean`); `matchings`, `mem_matchings`,
 `markProd`, `CompleteFor`, `locExp_classWeighted_single`, `averagedValue_of_staged`,
 `averagedContraction_single_of_staged` and `selectionExpectation_single`
 (`TranscendentalSyntaxMathlib/ContractionSystems/AveragedValues.lean`); `GroupoidOver` with
-`degree`, `weight`, `toValued`, `series`, `coeff_series` and `FiniteInEachDegree`
+`toValued`, `series` and `FiniteInEachDegree`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`);
 `GroupoidOver.FamPos`, `famTyp`, `IsFamMatching`, `famMarks` and `FamComplete`
 (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`);
@@ -588,16 +590,10 @@ theorem famLinkFactor_indicator_add (R : Set Ty) (A B : Set Sym) {F : IndexedFam
 /-! ## Corollary 5.12 -/
 
 omit [CharZero k] in
-/-- With degrees at least `1`, the series `μ(X)` has no constant term. -/
-theorem constantCoeff_series (hn : ∀ y, 1 ≤ X.degree y) : constantCoeff X.series = 0 := by
-  rw [← coeff_zero_eq_constantCoeff_apply, X.coeff_series]
-  have h : {κ : IsoClasses Y | X.degree κ.out = 0} = ∅ :=
-    Set.eq_empty_of_forall_notMem fun κ hκ => by
-      have := hn κ.out
-      rw [Set.mem_ofPred_eq] at hκ
-      omega
-  rw [h]
-  exact finsum_mem_empty
+/-- With degrees at least `1`, the series `μ(X)` has no constant term: that of its valued
+groupoid (`ValuedGroupoid.constantCoeff_series`). -/
+theorem constantCoeff_series (hn : ∀ y, 1 ≤ X.degree y) : constantCoeff X.series = 0 :=
+  X.toValued.constantCoeff_series hn
 
 section Correspondence
 
