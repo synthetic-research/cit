@@ -911,7 +911,16 @@ In a derivation system, let $u$ be locally finite.
   satisfies $\Phi(N(u)) = \Phi(u)$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean (1) Contraction.DerivationSystem.rerouting and (2)
+% Contraction.DerivationSystem.observable_normalForm, at main 1a6b5fb8. There
+% a derivation system is Contraction.DerivationSystem, with a type of
+% derivations of each pattern, the order not assumed well founded, and the
+% sources of d ∘_q e stated with q added to both sides, so that
+% Contraction.DerivationSystem.src_subst_eq gives src(d) - q + src(e); in
+% (2) the monomials are a family indexed by a type, as a set of monomials is
+% indexed by its elements, closed under substitution in the same reading
+% (Contraction.DerivationSystem.ClosedUnderSubstitution), and Φ is
+% Contraction.DerivationSystem.observable
 
 \begin{theorem}[Masking over derivation systems]\label{thm:masking}
 In a derivation system, let $u$ and $v$ be locally finite.
@@ -924,7 +933,17 @@ In a derivation system, let $u$ and $v$ be locally finite.
   $\dle$ and pointwise.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean Contraction.DerivationSystem.masking, which gathers (1)
+% Contraction.DerivationSystem.locallyFinite_normalForm,
+% Contraction.DerivationSystem.masked_normalForm_iff and
+% Contraction.DerivationSystem.transform_normalForm, (2)
+% Contraction.DerivationSystem.transform_eq_iff and (3)
+% Contraction.DerivationSystem.deletesValues_normalForm and
+% Contraction.DerivationSystem.isLeast_normalForm, at main 1a6b5fb8. There
+% derivation systems are read as in Lemma lem:rerouting; N(u) is
+% Contraction.DerivationSystem.normalForm, the transform
+% Contraction.DerivationSystem.transform, and w ≼ v
+% Contraction.DerivationSystem.DeletesValues
 
 The order $\pord$ need not be well founded, and in
 Section~\ref{sec:full-weights} it is not. It serves only to keep a pattern
