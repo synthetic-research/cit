@@ -1473,8 +1473,8 @@ linear logic.
 % proof, Lemma BT, steps (S1) to (S5) and the rescaling, so the converse of (3)
 % for nonempty sequents with distinct leaves, at =[ ] by (S5) and at every
 % =lambda[ ] by the rescaling, and the converse of (2) at the foci that accept
-% two invertible scalars, and the composite law of the ladder case, also in
-% Lean, in one set of symbols; at 9b08c8e6:
+% two invertible scalars, and the composite law, the ladder and the extraction
+% of the ladder case, also in Lean, in one set of symbols; at 9b08c8e6:
 % Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one
 % induction,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
@@ -1683,11 +1683,30 @@ linear logic.
 % as in (a2), the paper's s^{chi - 1} p_{P_o}; with every block tested,
 % (m + 1) times s,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.execute_add_linkSeries_eq;
+% at cd5f90ed, steps of the converse of (2) in the paper's ladder case, for
+% any series s without literals: the ground pair, for ground terms c and c'
+% and a series sigma without literals on a, E_a[sigma [a^t(c)] [a^{-t}(c')]]
+% is sigma when c = c' and 0 otherwise,
+% Contraction.AtOne.CfgSeries.expect_mul_single_groundPair; the ladder, with
+% the codes c(P, T), ground and pairwise distinct, read as (i, j) at a
+% positive leaf and as (j + 1, i) at a negative one,
+% Contraction.AtOne.CfgMixNets.ladderCode, the leaf points p_P,
+% Contraction.AtOne.CfgMixNets.ladderPoint, and the leaf tests q_T,
+% Contraction.AtOne.CfgMixNets.ladderTest, which meet in s,
+% Contraction.AtOne.CfgMixNets.expect_ladderPoint_mul_ladderTest; every atom
+% typed by the ladder gives an interpretation of Definition 8.17 at every focus
+% that accepts s, Contraction.AtOne.CfgMixNets.ladderInterpretation_mem, with
+% exact leaf meets in s,
+% Contraction.AtOne.CfgMixNets.exactLeafMeet_ladderInterpretation; and the
+% extraction, for products of leaf points over a block: for c without
+% literals, c times the product of the p_{k_l} equals the product of the
+% p_{j_l} only when c = [ ] and k = j, tested at a T above every k_l and j_l,
+% Contraction.AtOne.CfgMixNets.eq_one_of_mul_prod_ladderPoint_eq;
 % by hand only: the converse of (2) at a focus that accepts lambda[ ] and
 % another scalar but no mu[ ] with 0 < mu < infinity other than lambda, the
-% paper's ladder case except its composite law (the ladder, its block tests
-% with floors, the extraction of chi = 1), and the paper's J_b and its exact
-% formula
+% paper's ladder case except its composite law, its ladder and its extraction
+% (the block tests with floors, and chi = 1 from the extraction), and the
+% paper's J_b and its exact formula
 
 Items~(2) and~(3) are the counterparts of
 Theorem~\ref{thm:later}(3); (3) differs, as the binary mix rule is
