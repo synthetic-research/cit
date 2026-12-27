@@ -366,6 +366,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PartnerColouring
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PartnerColouringClasses
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PatternWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Patterns
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.ProbeRealisation
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Probes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Ranks.Subcategories
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Rules
