@@ -135,7 +135,11 @@ are the bijections $s$ with $s_* C = C'$. The \emph{configuration algebra}
 $\Lam(\Confs)$ of the system is the vector space over $\field$ with basis
 the isomorphism classes $[C]$ of $\Rk$, with the product $[C] \, [C'] :=
 [C C']$ and the unit $[\emptyconf]$; the class map extends linearly to
-$\field\Confs[S]$. The product is natural and associative, commutative and
+$\field\Confs[S]$, and it is injective
+on $\field\Confs[\emptyset]$, as the only bijection of $\emptyset$ is its
+identity, whose transport is the identity (\compI, Definition
+``Contraction systems''). The product is natural and associative,
+commutative and
 unital up to transport, so $\Lam(\Confs)$ is a commutative
 $\field$-algebra, and its series $\series{\Lam(\Confs)}$ are as in
 Definition~\ref{def:series}.
@@ -808,7 +812,7 @@ the residual.
 % Contraction.LinearContractionSystem.GroupoidOver.series_markedExecutionGroupoid_baseChange,
 % with bar sigma that of the marks when they are read along a map that sends
 % only 0 to 0, Contraction.Selection.supportMarks_comp, as k[tau] -> k(tau),
-% Contraction.Selection.supportMarks_fractionRing; at main 0c42b1a1;
+% Contraction.Selection.supportMarks_fractionRing; at main fdbd0ac1;
 % for marks in every characteristic-zero field L that
 % contains k, with infinitely many positions, on the base change of the
 % system, Contraction.LinearContractionSystem.baseChange,
