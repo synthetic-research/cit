@@ -20,13 +20,16 @@ chooses (`LabelledProgramme.unifier`): `θ` of `E(Γ)` and `θ'` of `E(Γ')`, as
 `Var_Γ`; the statements read it on `Var_Γ`, which it maps onto `Var_{Γ'}`, carrying the value at
 each occurrence `o` to the value at `h(o)` (`value_posMap`).
 
-**Hypotheses.** Weights lie in any field. The lemmas on one isomorphism are proved for every
-morphism of families `f : F → F'` that carries a set `N` of links onto `N'`,
+**Hypotheses.** Weights lie in any field. The paper states Proposition 6.8 for every solvable
+interaction and its isomorphisms. Here an isomorphism of solvable interactions is a morphism of
+families `f : F → F'` that carries a set `N` of links onto `N'`,
 `N' = N.image (Sym2.map (posMap f))`, with `X.Solvable F N`, as every isomorphism of `Int_{B,R}(X)`
-does (`pairs_eq_image`, `solvable_of_mem`); those that read `res(Γ)`, `Par_res(Γ)` or the hidden
-parameters assume infinitely many positions, as in `HiddenParameters.lean`. The two results, the
-second half of (3) and (4), are stated for the isomorphisms of `Int_{B,R}(X)`, where the functors
-`res` and `Sol` are defined.
+is (`pairs_eq_image`, `solvable_of_mem`); the lemmas that read `res(Γ)`, `Par_res(Γ)` or the hidden
+parameters assume infinitely many positions, as in `HiddenParameters.lean`. The second half of (3)
+(`card_hiddenParameters_eq_of_image`) and (4) but its clause on `res(h)` are proved for every such
+isomorphism. The clause on `res(h)` is proved for the isomorphisms of `Int_{B,R}(X)`, where the
+functor `res` is defined, and `card_hiddenParameters_eq` and `parameterBijection_spec` state the two
+results there.
 
 **Equality kinds.** "Onto" in (4), for `Par_res` and for the hidden parameters, is an equality of
 finite sets (`valueVars_residual_eq_map`, `hiddenParameters_eq_map`); "`μ_{h'h} = μ_{h'} μ_h` as
@@ -36,13 +39,16 @@ an equality of ground solutions, kept by their components.
 
 **Departures in form.**
 * `μ_h` is a bijection of the finite sets `Par(Γ)` and `Par(Γ')` (`parameterBijection`), read on
-  terms as the renaming that fixes every other variable (`renameOn`), as `HiddenParameters.lean`
-  reads a map `ν : Par(Γ) → Herb` as a substitution (`substOn`). It is the restriction to `Par(Γ)`
-  of the renaming `π` of the paper's proof, a permutation of all the variables, chosen
-  (`parameterRenaming`, `parameterBijection_apply`); the images of `Par_res(Γ)` and of the hidden
-  parameters are taken under `π`, which agrees with `μ_h` there.
+  terms as `μ_h` on `Par(Γ)`, extended by the identity (`renameOn`), as `HiddenParameters.lean`
+  reads a map `ν : Par(Γ) → Herb` as a substitution (`substOn`). This map of all the variables need
+  not be injective, but the statements apply it only to the variables of the terms `y[θ]`, which
+  lie in `Par(Γ)`. It is the restriction to `Par(Γ)` of the renaming `π` of the paper's proof, a
+  permutation of all the variables, chosen (`parameterRenaming`, `parameterBijection_apply`); the
+  images of `Par_res(Γ)` and of the hidden parameters are taken under `π`, which agrees with `μ_h`
+  there.
 
-* `renameOn` and `renameOn_of_mem`: a bijection of finite sets of variables, read as a renaming.
+* `renameOn` and `renameOn_of_mem`: a bijection of finite sets of variables, read on all the
+  variables, extended by the identity.
 * `variableMap`, `variableMap_pair`, `value_posMap`, `variableMap_mem`, `variableMap_injOn`,
   `exists_variableMap_eq`, `exists_perm_variableMap` and `variableMap_comp`: the renaming `ρ_h`.
 * `arg_value_posMap_subst`, `solves_equations_image_iff`, `solvable_image`, `principal_comp`,
@@ -56,17 +62,21 @@ an equality of ground solutions, kept by their components.
   `parameterBijection`.
 * `value_posMap_subst`, `parameterRenaming_comp`, `parameterBijection_comp`,
   `valuesMap_solutionOfParameters`, `valueVars_residual_eq_map` and `hiddenParameters_eq_map`: the
-  other clauses of Proposition 6.8(4), for morphisms of families.
+  other clauses of Proposition 6.8(4) but the one on `res(h)`, for every isomorphism of solvable
+  interactions.
+* `card_hiddenParameters_eq_of_image`: **Proposition 6.8(3), its second half**, for every
+  isomorphism of solvable interactions.
 * `pairs_eq_image`, `parameterRenaming_eq_valueRenaming` and `groundSolutions_map_parametersEquiv`:
   an isomorphism of `Int_{B,R}(X)` carries the links onto the links, and the clauses on `res(h)` and
   on `Sol(h)`.
-* `card_hiddenParameters_eq`: **Proposition 6.8(3), its second half**, for the isomorphisms of
+* `card_hiddenParameters_eq`: Proposition 6.8(3), its second half, for the isomorphisms of
   `Int_{B,R}(X)`.
-* `parameterBijection_spec`: **Proposition 6.8(4)**, for the isomorphisms of `Int_{B,R}(X)`.
+* `parameterBijection_spec`: **Proposition 6.8(4)**, with its clause on `res(h)`, for the
+  isomorphisms of `Int_{B,R}(X)`.
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `Item.rename_rename`, `Item.rename_congr`, `Item.mem_vars_rename` and `exists_perm_extend`
-(`Configuration.lean`); `groundTerms`, `substOn`, `substOn_of_mem`, `PlacedLabelledList.valueVars`,
+(`Configuration.lean`); `groundTerms`, `substOn_of_mem`, `PlacedLabelledList.valueVars`,
 `mem_valueVars_of_mem`, `Hom.valueRenaming`, `item_toEquiv`, `eq_valueRenaming_of_forall`,
 `valueRenaming_mem`, `valueRenaming_symm_mem`, `valueRenaming_comp` and
 `Term.eqOn_vars_of_rename_eq`, and `LabelledProgramme.groundSubsts` and `groundSolutions`
@@ -108,11 +118,13 @@ universe u v u' v'
 
 /-! ## Bijections of finite sets of variables, read as renamings -/
 
-/-- A bijection `μ : S → S'` of finite sets of variables, read as a renaming that fixes every other
-variable, as `substOn` reads a map `S → U` as a substitution. -/
+/-- A bijection `μ : S → S'` of finite sets of variables, read on all the variables: `μ` on `S`,
+extended by the identity. This map need not be injective, as a variable of `S'` outside `S` is
+fixed and may also be an image; the statements apply it only to variables of `S`. -/
 def renameOn {S S' : Finset ℕ} (μ : S ≃ S') : ℕ → ℕ :=
   fun y => if h : y ∈ S then μ ⟨y, h⟩ else y
 
+/-- `renameOn μ` is `μ` on `S`. -/
 theorem renameOn_of_mem {S S' : Finset ℕ} (μ : S ≃ S') {y : ℕ} (hy : y ∈ S) :
     renameOn μ y = μ ⟨y, hy⟩ :=
   dite_eq_left hy
@@ -141,6 +153,8 @@ noncomputable def variableMap (f : F ⟶ F') : ℕ → ℕ := fun n =>
         n.unpair.2)
   else n
 
+/-- `ρ_h` at the variable `y_v` of an instance `v`, for each variable `y` of the values of
+`p(x_v)`: `ρ_h(y_v) = (y[ρ_{p(g_v)}])_{φ(v)}`. -/
 theorem variableMap_pair (f : F ⟶ F') (v : F.Index) {y : ℕ}
     (hy : y ∈ PlacedLabelledList.valueVars (X.list (F.member v))) :
     X.variableMap f (Nat.pair (F.instanceCode v) y) =
@@ -172,12 +186,14 @@ theorem value_posMap (f : F ⟶ F') (o : X.toProgramme.toGroupoidOver.FamPos F) 
         exact Item.rename_congr fun y hy =>
           (X.variableMap_pair f o.1 (PlacedLabelledList.mem_valueVars_of_mem o.2.2 hy)).symm
 
+/-- `ρ_h` maps `Var_Γ` into `Var_{Γ'}`. -/
 theorem variableMap_mem (f : F ⟶ F') {y : ℕ} (hy : y ∈ X.occurrenceVars F) :
     X.variableMap f y ∈ X.occurrenceVars F' := by
   obtain ⟨v, z, hz, rfl⟩ := X.mem_occurrenceVars.1 hy
   rw [X.variableMap_pair f v hz]
   exact X.pair_mem_occurrenceVars (f.perm v) (PlacedLabelledList.Hom.valueRenaming_mem _ hz)
 
+/-- `ρ_h` is injective on `Var_Γ`. -/
 theorem variableMap_injOn (f : F ⟶ F') : Set.InjOn (X.variableMap f) (X.occurrenceVars F) := by
   intro y hy y' hy' h
   obtain ⟨v, z, hz, rfl⟩ := X.mem_occurrenceVars.1 hy
@@ -187,6 +203,8 @@ theorem variableMap_injOn (f : F ⟶ F') : Set.InjOn (X.variableMap f) (X.occurr
   obtain rfl := f.perm.injective (F'.instanceCode_injective h1)
   rw [(PlacedLabelledList.Hom.valueRenaming _).injective h2]
 
+/-- `ρ_h` maps `Var_Γ` onto `Var_{Γ'}`: every variable of `Var_{Γ'}` is the image of one of
+`Var_Γ`. -/
 theorem exists_variableMap_eq (f : F ⟶ F') {y' : ℕ} (hy' : y' ∈ X.occurrenceVars F') :
     ∃ y ∈ X.occurrenceVars F, X.variableMap f y = y' := by
   obtain ⟨v', z', hz', rfl⟩ := X.mem_occurrenceVars.1 hy'
@@ -206,7 +224,8 @@ theorem exists_perm_variableMap (f : F ⟶ F') :
     (X.variableMap_injOn f)
   exact ⟨σ, hσ⟩
 
-/-- `ρ_{h'h} = ρ_{h'} ρ_h` on `Var_Γ` (the proof that `Sol` is a functor). -/
+/-- `ρ_{h'h} = ρ_{h'} ρ_h` as maps on `Var_Γ`, with `ρ_h` applied first; the paper writes it
+`ρ_{h'h} = ρ_h ρ_{h'}`, in the order of substitutions (the proof that `Sol` is a functor). -/
 theorem variableMap_comp (f : F ⟶ F') (f' : F' ⟶ F'') {y : ℕ} (hy : y ∈ X.occurrenceVars F) :
     X.variableMap (f ≫ f') y = X.variableMap f' (X.variableMap f y) := by
   obtain ⟨v, z, hz, rfl⟩ := X.mem_occurrenceVars.1 hy
@@ -348,6 +367,8 @@ noncomputable def parameterRenaming (f : F ⟶ F')
   if h : ∃ π : Equiv.Perm ℕ, ∀ y ∈ X.occurrenceVars F,
       X.unifier F' N' (X.variableMap f y) = (X.unifier F N y).rename π then h.choose else 1
 
+/-- **The defining property of `π`**: `y[ρ_h][θ'] = y[θ][π]` for every `y ∈ Var_Γ`, for an
+isomorphism of a solvable interaction; the later proofs on `π` and `μ_h` start from it. -/
 theorem unifier_variableMap
     (hf : N' = N.image (Sym2.map (X.toProgramme.toGroupoidOver.posMap f)))
     (hN : X.Solvable F N) {y : ℕ} (hy : y ∈ X.occurrenceVars F) :
@@ -394,8 +415,8 @@ theorem parameterBijection_apply
 
 /-- **Proposition 6.8(4), its first statement**: for an isomorphism `h : Γ → Γ'` of a solvable
 interaction, there is exactly one bijection `μ_h : Par(Γ) → Par(Γ')` with
-`y[ρ_h][θ'] = y[θ][μ_h]` for every `y ∈ Var_Γ`, `μ_h` read on terms as the renaming that fixes
-every other variable (`renameOn`), and it is `parameterBijection`: a bijection `μ` has the property
+`y[ρ_h][θ'] = y[θ][μ_h]` for every `y ∈ Var_Γ`, `μ_h` read on terms as `μ_h` on `Par(Γ)`, extended
+by the identity (`renameOn`), and it is `parameterBijection`: a bijection `μ` has the property
 exactly when it is `parameterBijection`, since any such `μ` agrees with `π` on the variables of
 each `y[θ]`. -/
 theorem unifier_variableMap_iff
@@ -522,6 +543,15 @@ theorem hiddenParameters_eq_map
   simp only [hiddenParameters]
   rw [X.parameters_eq_map hf hN, X.valueVars_residual_eq_map hf hN, Finset.map_sdiff]
 
+/-- **Proposition 6.8(3), its second half**, for every isomorphism of solvable interactions:
+isomorphic interactions have the same number of hidden parameters, an equality of natural numbers
+(the paper's proof: "For isomorphic interactions, apply (4)"). -/
+theorem card_hiddenParameters_eq_of_image
+    (hf : N' = N.image (Sym2.map (X.toProgramme.toGroupoidOver.posMap f)))
+    (hN : X.Solvable F N) :
+    (X.hiddenParameters F' N').card = (X.hiddenParameters F N).card := by
+  rw [X.hiddenParameters_eq_map hf hN, Finset.card_map]
+
 end ParameterBijection
 
 /-! ## The isomorphisms of `Int_{B,R}(X)` -/
@@ -568,19 +598,20 @@ theorem groundSolutions_map_parametersEquiv (h : Γ ⟶ Γ')
         (ν ∘ (X.parameterBijection (X.pairs_eq_image h) (X.solvable_of_mem Γ)).symm) :=
   Subtype.ext (X.valuesMap_solutionOfParameters (X.pairs_eq_image h) (X.solvable_of_mem Γ) ν)
 
-/-- **Proposition 6.8(3), its second half**: isomorphic interactions have the same number of
-hidden parameters (the paper's proof: "For isomorphic interactions, apply (4)"). -/
+/-- Proposition 6.8(3), its second half, for an isomorphism of `Int_{B,R}(X)`
+(`card_hiddenParameters_eq_of_image` holds for every isomorphism of solvable interactions). -/
 theorem card_hiddenParameters_eq (h : Γ ⟶ Γ') :
     (X.hiddenParameters Γ'.obj Γ'.val.1.pairs).card =
-      (X.hiddenParameters Γ.obj Γ.val.1.pairs).card := by
-  rw [X.hiddenParameters_eq_map (X.pairs_eq_image h) (X.solvable_of_mem Γ), Finset.card_map]
+      (X.hiddenParameters Γ.obj Γ.val.1.pairs).card :=
+  X.card_hiddenParameters_eq_of_image (X.pairs_eq_image h) (X.solvable_of_mem Γ)
 
 /-- **Proposition 6.8(4)**, *isomorphisms permute the parameters*, for an isomorphism
 `h : Γ → Γ'` of `Int_{B,R}(X)`, read with Lean's unifiers `θ` and `θ'`: exactly one bijection
 `μ_h : Par(Γ) → Par(Γ')` has `y[ρ_h][θ'] = y[θ][μ_h]` on `Var_Γ`, `parameterBijection`, which is `π`
 on `Par(Γ)`; through `π`, it maps `Par_res(Γ)` onto `Par_res(Γ')`, where it is the renaming of
 `res(h)`, and the hidden parameters onto the hidden parameters; `μ_{h'h} = μ_{h'} μ_h`; and
-`Sol(h)(θν) = θ'(ν ∘ μ_h⁻¹)`. -/
+`Sol(h)(θν) = θ'(ν ∘ μ_h⁻¹)`. The clauses other than the one on `res(h)` hold for every isomorphism
+of solvable interactions, by the lemmas that the proof cites. -/
 theorem parameterBijection_spec (h : Γ ⟶ Γ') :
     (∀ μ : X.parameters Γ.obj Γ.val.1.pairs ≃ X.parameters Γ'.obj Γ'.val.1.pairs,
       (∀ y ∈ X.occurrenceVars Γ.obj, X.unifier Γ'.obj Γ'.val.1.pairs (X.variableMap h.hom y) =
