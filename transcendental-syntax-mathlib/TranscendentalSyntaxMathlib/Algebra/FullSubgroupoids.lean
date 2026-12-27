@@ -16,8 +16,10 @@ with no contraction system.
 * `ValuedGroupoid.algebraSeries_eq_of_fullyFaithful_of_term`: a fully faithful functor that keeps
   weights, degrees and values, and whose image meets every class with a nonzero term, keeps the
   series with values in an algebra.
-* `ValuedGroupoid.algebraSeries_eq_series`: a valued groupoid with the values `single v(y) 1` in
-  the algebra `k[M]` has, as a series with values in that algebra, the series of the values `v(y)`.
+* `ValuedGroupoid.algebraSeries_eq_series_of_smul`: a valued groupoid with the values
+  `c(y) • single v(y) 1` in the algebra `k[M]` has, as a series with values in that algebra, the
+  series of the values `v(y)` with the weights `c(y) w(y)`; `ValuedGroupoid.algebraSeries_eq_series`
+  is the case `c = 1`.
 * `FullSubgroupoid Y P`: the full subgroupoid of `Y` on the objects with a property `P`, Mathlib's
   `InducedCategory`, with finite hom-sets when `Y` has them. `ValuedGroupoid.restrict`: a valued
   groupoid restricted to it, finite in each degree when the groupoid is
@@ -25,7 +27,9 @@ with no contraction system.
   object of nonzero value (`ValuedGroupoid.algebraSeries_restrict`).
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
-`ValuedGroupoid` with `FiniteInEachDegree`, `term`, `series`, `coeff_series`, `Keeps`,
+`ValuedGroupoid` with the fields `weight`, `degree`, `value`, `weight_eq_of_hom`,
+`degree_eq_of_hom` and `value_eq_of_hom`, and `FiniteInEachDegree`, `term`, `series`,
+`coeff_series`, `Keeps` with the constructor `mk` and the fields `weight`, `degree` and `value`,
 `classMap`, `classMap_isoClass`, `classMap_injective`, `degree_classMap` and
 `natCard_hom_self_map` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and
 `ValuedGroupoid.algebraTerm`, `algebraTerm_out`, `algebraSeries` and `coeff_algebraSeries`
@@ -113,12 +117,12 @@ theorem algebraSeries_eq_of_fullyFaithful_of_term {X : ValuedGroupoid k A Y}
     · rw [Function.mem_support, ← hterm, hc]
       exact hκ'0
 
-/-- A valued groupoid with the values `single v(y) 1` in `k[M]` has, as a series with values in
-the algebra `k[M]`, the series of the values `v(y)`. -/
-theorem algebraSeries_eq_series [CommMonoid M] {X : ValuedGroupoid k M Y}
-    {X' : ValuedGroupoid k (MonoidAlgebra k M) Y} (hw : ∀ y, X'.weight y = X.weight y)
-    (hn : ∀ y, X'.degree y = X.degree y)
-    (hv : ∀ y, X'.value y = MonoidAlgebra.single (X.value y) 1) :
+/-- A valued groupoid with the values `c(y) • single v(y) 1` in `k[M]` has, as a series with values
+in the algebra `k[M]`, the series of the values `v(y)` with the weights `c(y) w(y)`. -/
+theorem algebraSeries_eq_series_of_smul [CommMonoid M] {X : ValuedGroupoid k M Y}
+    {X' : ValuedGroupoid k (MonoidAlgebra k M) Y} (c : Y → k)
+    (hw : ∀ y, X.weight y = c y * X'.weight y) (hn : ∀ y, X'.degree y = X.degree y)
+    (hv : ∀ y, X'.value y = c y • MonoidAlgebra.single (X.value y) 1) :
     X'.algebraSeries = X.series := by
   refine PowerSeries.ext fun d => ?_
   rw [coeff_algebraSeries, coeff_series]
@@ -126,7 +130,18 @@ theorem algebraSeries_eq_series [CommMonoid M] {X : ValuedGroupoid k M Y}
     Set.ext fun κ => by rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq, hn]
   rw [hs]
   exact finsum_mem_congr rfl fun κ _ => by
-    rw [algebraTerm, term, hv, hw, MonoidAlgebra.smul_single', mul_one]
+    rw [algebraTerm, term, hv, hw, smul_smul, MonoidAlgebra.smul_single', mul_one,
+      div_mul_eq_mul_div, mul_comm (X'.weight _)]
+
+/-- A valued groupoid with the values `single v(y) 1` in `k[M]` has, as a series with values in
+the algebra `k[M]`, the series of the values `v(y)`. -/
+theorem algebraSeries_eq_series [CommMonoid M] {X : ValuedGroupoid k M Y}
+    {X' : ValuedGroupoid k (MonoidAlgebra k M) Y} (hw : ∀ y, X'.weight y = X.weight y)
+    (hn : ∀ y, X'.degree y = X.degree y)
+    (hv : ∀ y, X'.value y = MonoidAlgebra.single (X.value y) 1) :
+    X'.algebraSeries = X.series :=
+  algebraSeries_eq_series_of_smul (fun _ => 1) (fun y => ((one_mul _).trans (hw y)).symm) hn
+    fun y => (hv y).trans (one_smul k _).symm
 
 end AlgebraSeries
 
