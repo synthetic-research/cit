@@ -6820,7 +6820,7 @@
     "coefficients:finite-universe"
    ],
    "fingerprint": "effcefd25d86af24",
-   "proof_fingerprint": "cb84267764e3ebd6",
+   "proof_fingerprint": "15eadd1111a272b1",
    "statement": "Let $X$ be a programme with weights that are nonnegative real numbers, and\n$B$ a set of symbols. Read series coefficientwise, with values that are\nnonnegative real numbers or $\\infty$, with $0 \\cdot \\infty = 0$,\n$\\lvert\\Herb\\rvert^0 = 1$ and $\\lvert\\Herb\\rvert^k = \\infty$ for $k \\geq 1$.\n\\begin{enumerate}\n\\item Coefficientwise,\n  \\begin{leftdisplay}\n  \\mu\\bigl((X^\\gr)_B\\bigr) = \\sum_{[\\Gamma]}\n    \\lvert\\Herb\\rvert^{\\hid(\\Gamma)} \\,\n    \\frac{w(\\Gamma)}{\\lvert\\Aut\\Gamma\\rvert} \\, z^{n(\\Gamma)} \\,\n    \\res(\\Gamma)^\\gr,\n  \\end{leftdisplay}\n  summed over the classes of $\\Int_B(X)$, where the term of the class of\n  $\\Gamma$ collects the classes of $\\Int_B(X^\\gr)$ over it. The term of the\n  class of $\\Gamma$ in $\\mu(X_B)^\\gr$ is the same without the factor\n  $\\lvert\\Herb\\rvert^{\\hid(\\Gamma)}$.\n\\item So, class by class, executing the grounding agrees with grounding\n  the execution exactly on the classes without hidden parameters, and on\n  those of weight $0$.\n\\item The pairs of the degree and the residual of the accepted\n  interactions over $X^\\gr$ on $B$ are exactly the pairs $(n(\\Gamma),\n  \\res(\\Gamma)[\\nu])$ for the accepted interactions $\\Gamma$ over $X$ on\n  $B$ and the ground substitutions $\\nu$ of $\\res(\\Gamma)$.\n\\end{enumerate}",
    "checks": []
   },
