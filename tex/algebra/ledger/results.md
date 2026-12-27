@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 212 numbered environments: 36 Corollary, 31 Definition, 20 Example, 1 Fact, 32 Lemma, 2 Observation, 45 Proposition, 13 Remark, 32 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 32 Lean, 101 by hand, 1 cited, 12 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 32 Lean, 100 by hand, 1 cited, 13 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.4](#alg-005).
 
@@ -149,23 +149,23 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-077](#alg-077) | Definition 6.6 | Grounding |  |  | [sections/s6-coefficients.tex:229](../sections/s6-coefficients.tex#L229) |
 | [ALG-078](#alg-078) | Theorem 6.7 | Grounding | partly Lean | 13 | [sections/s6-coefficients.tex:337](../sections/s6-coefficients.tex#L337) |
 | [ALG-079](#alg-079) | Proposition 6.8 | Hidden parameters | partly Lean | 14 | [sections/s6-coefficients.tex:440](../sections/s6-coefficients.tex#L440) |
-| [ALG-080](#alg-080) | Corollary 6.9 | Grounding and counts | by hand |  | [sections/s6-coefficients.tex:526](../sections/s6-coefficients.tex#L526) |
-| [ALG-081](#alg-081) | Example 6.10 | Ground labels |  |  | [sections/s6-coefficients.tex:591](../sections/s6-coefficients.tex#L591) |
-| [ALG-082](#alg-082) | Example 6.11 | What the residual programme forgets |  |  | [sections/s6-coefficients.tex:612](../sections/s6-coefficients.tex#L612) |
-| [ALG-083](#alg-083) | Proposition 6.12 | Counts over a finite universe | partly Lean | 3 | [sections/s6-coefficients.tex:683](../sections/s6-coefficients.tex#L683) |
-| [ALG-084](#alg-084) | Example 6.13 | Same residual, same hidden parameters |  |  | [sections/s6-coefficients.tex:747](../sections/s6-coefficients.tex#L747) |
-| [ALG-155](#alg-155) | Theorem 6.14 | Counting hidden parameters | partly Lean | 11 | [sections/s6-coefficients.tex:809](../sections/s6-coefficients.tex#L809) |
-| [ALG-085](#alg-085) | Remark 6.15 | Truncations |  |  | [sections/s6-coefficients.tex:885](../sections/s6-coefficients.tex#L885) |
-| [ALG-086](#alg-086) | Definition 6.16 | The cycle-index ring |  |  | [sections/s6-coefficients.tex:945](../sections/s6-coefficients.tex#L945) |
-| [ALG-087](#alg-087) | Definition 6.17 | Cycle index and character |  |  | [sections/s6-coefficients.tex:989](../sections/s6-coefficients.tex#L989) |
-| [ALG-088](#alg-088) | Proposition 6.18 | What the cycle index keeps | by hand |  | [sections/s6-coefficients.tex:1028](../sections/s6-coefficients.tex#L1028) |
-| [ALG-089](#alg-089) | Definition 6.19 | Twisted expectation |  |  | [sections/s6-coefficients.tex:1061](../sections/s6-coefficients.tex#L1061) |
-| [ALG-090](#alg-090) | Lemma 6.20 | Valuation with symmetries | by hand |  | [sections/s6-coefficients.tex:1088](../sections/s6-coefficients.tex#L1088) |
-| [ALG-091](#alg-091) | Corollary 6.21 | Cycle-index form of execution | by hand |  | [sections/s6-coefficients.tex:1124](../sections/s6-coefficients.tex#L1124) |
-| [ALG-092](#alg-092) | Proposition 6.22 | Cycle-index form of grounding | by hand |  | [sections/s6-coefficients.tex:1201](../sections/s6-coefficients.tex#L1201) |
-| [ALG-093](#alg-093) | Proposition 6.23 | Ground clauses | by hand |  | [sections/s6-coefficients.tex:1230](../sections/s6-coefficients.tex#L1230) |
-| [ALG-094](#alg-094) | Example 6.24 | `The $k$-cycles` |  |  | [sections/s6-coefficients.tex:1284](../sections/s6-coefficients.tex#L1284) |
-| [ALG-095](#alg-095) | Proposition 6.25 | Grounding after a stage | by hand |  | [sections/s6-coefficients.tex:1363](../sections/s6-coefficients.tex#L1363) |
+| [ALG-080](#alg-080) | Corollary 6.9 | Grounding and counts | partly Lean | 3 | [sections/s6-coefficients.tex:526](../sections/s6-coefficients.tex#L526) |
+| [ALG-081](#alg-081) | Example 6.10 | Ground labels |  |  | [sections/s6-coefficients.tex:606](../sections/s6-coefficients.tex#L606) |
+| [ALG-082](#alg-082) | Example 6.11 | What the residual programme forgets |  |  | [sections/s6-coefficients.tex:627](../sections/s6-coefficients.tex#L627) |
+| [ALG-083](#alg-083) | Proposition 6.12 | Counts over a finite universe | partly Lean | 18 | [sections/s6-coefficients.tex:698](../sections/s6-coefficients.tex#L698) |
+| [ALG-084](#alg-084) | Example 6.13 | Same residual, same hidden parameters |  |  | [sections/s6-coefficients.tex:808](../sections/s6-coefficients.tex#L808) |
+| [ALG-155](#alg-155) | Theorem 6.14 | Counting hidden parameters | partly Lean | 11 | [sections/s6-coefficients.tex:870](../sections/s6-coefficients.tex#L870) |
+| [ALG-085](#alg-085) | Remark 6.15 | Truncations |  |  | [sections/s6-coefficients.tex:946](../sections/s6-coefficients.tex#L946) |
+| [ALG-086](#alg-086) | Definition 6.16 | The cycle-index ring |  |  | [sections/s6-coefficients.tex:1006](../sections/s6-coefficients.tex#L1006) |
+| [ALG-087](#alg-087) | Definition 6.17 | Cycle index and character |  |  | [sections/s6-coefficients.tex:1050](../sections/s6-coefficients.tex#L1050) |
+| [ALG-088](#alg-088) | Proposition 6.18 | What the cycle index keeps | by hand |  | [sections/s6-coefficients.tex:1089](../sections/s6-coefficients.tex#L1089) |
+| [ALG-089](#alg-089) | Definition 6.19 | Twisted expectation |  |  | [sections/s6-coefficients.tex:1122](../sections/s6-coefficients.tex#L1122) |
+| [ALG-090](#alg-090) | Lemma 6.20 | Valuation with symmetries | by hand |  | [sections/s6-coefficients.tex:1149](../sections/s6-coefficients.tex#L1149) |
+| [ALG-091](#alg-091) | Corollary 6.21 | Cycle-index form of execution | by hand |  | [sections/s6-coefficients.tex:1185](../sections/s6-coefficients.tex#L1185) |
+| [ALG-092](#alg-092) | Proposition 6.22 | Cycle-index form of grounding | by hand |  | [sections/s6-coefficients.tex:1262](../sections/s6-coefficients.tex#L1262) |
+| [ALG-093](#alg-093) | Proposition 6.23 | Ground clauses | by hand |  | [sections/s6-coefficients.tex:1291](../sections/s6-coefficients.tex#L1291) |
+| [ALG-094](#alg-094) | Example 6.24 | `The $k$-cycles` |  |  | [sections/s6-coefficients.tex:1345](../sections/s6-coefficients.tex#L1345) |
+| [ALG-095](#alg-095) | Proposition 6.25 | Grounding after a stage | by hand |  | [sections/s6-coefficients.tex:1424](../sections/s6-coefficients.tex#L1424) |
 | [ALG-096](#alg-096) | Proposition 7.1 |  | Lean | 22 | [sections/s7-classical.tex:100](../sections/s7-classical.tex#L100) |
 | [ALG-097](#alg-097) | Theorem 7.2 | Wick | partly Lean | 9 | [sections/s7-classical.tex:163](../sections/s7-classical.tex#L163) |
 | [ALG-156](#alg-156) | Theorem 7.3 | Requirement by whole symbols | by hand |  | [sections/s7-classical.tex:269](../sections/s7-classical.tex#L269) |
@@ -4457,7 +4457,8 @@ unifier of $E(\Gamma)$, with which we read $\res(\Gamma)$.
 
 - Label `cor:grounding-counts`; [sections/s6-coefficients.tex:526–551](../sections/s6-coefficients.tex#L526); Section 6.2 (Grounding).
 - Proofs: [sections/app-proofs-coefficients.tex:393–425](../sections/app-proofs-coefficients.tex#L393).
-- Status: by hand, proof in the paper
+- Status: partly Lean: (3), with infinitely many positions, for every requirement set R, Contraction.LabelledProgramme.degree_residual_grounding, at main 754a5b5e, with n(Gamma) the degree of Gamma in the programme Contraction.LabelledProgramme.interactions, and each residual read on its positions, Contraction.PlacedLabelledList.onPositions; the paper's Int_B is R = Req(X), the requirement of X and of X^gr; equalities, one line each: (3) is an equality of sets of pairs (degree, residual); departures, one line each: a generalisation: (3) for every requirement set R, not only Req(X); a residual is read by its positions, with its value and label at each; domain, one line each: infinitely many positions, as for every residual; weights in any field, which (3) does not use; (3) needs a symbol, which Paper II's nil provides; by hand: (1) and (2), proof in the paper
+- Lean: [`Contraction.LabelledProgramme.degree_residual_grounding`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L655), [`Contraction.LabelledProgramme.interactions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L300), [`Contraction.PlacedLabelledList.onPositions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L189).
 - Cites: [Theorem 6.7](#alg-078), [Proposition 6.8](#alg-079), [Definition 6.6](#alg-077).
 - Cited by: [Example 6.11](#alg-082), [Proposition 6.12](#alg-083).
 - Fingerprint `effcefd25d86af24`, proofs `cb84267764e3ebd6`.
@@ -4493,7 +4494,7 @@ $\lvert\Herb\rvert^0 = 1$ and $\lvert\Herb\rvert^k = \infty$ for $k \geq 1$.
 
 <a id="alg-081"></a>
 
-- Label `ex:ground-labels`; [sections/s6-coefficients.tex:591–610](../sections/s6-coefficients.tex#L591); Section 6.2 (Grounding).
+- Label `ex:ground-labels`; [sections/s6-coefficients.tex:606–625](../sections/s6-coefficients.tex#L606); Section 6.2 (Grounding).
 - Cites: [Theorem 6.7](#alg-078).
 - Fingerprint `b1b4f2742dc4e30d`.
 
@@ -4522,7 +4523,7 @@ and ground labels instantiate the labels.
 
 <a id="alg-082"></a>
 
-- Label `ex:hidden`; [sections/s6-coefficients.tex:612–631](../sections/s6-coefficients.tex#L612); Section 6.2 (Grounding).
+- Label `ex:hidden`; [sections/s6-coefficients.tex:627–646](../sections/s6-coefficients.tex#L627); Section 6.2 (Grounding).
 - Cites: [Corollary 6.9](#alg-080).
 - Fingerprint `29d62449b563cdcf`.
 
@@ -4551,10 +4552,10 @@ Corollary~\ref{cor:grounding-counts} recovers the weights of the grounding.
 
 <a id="alg-083"></a>
 
-- Label `coefficients:finite-universe`; [sections/s6-coefficients.tex:683–725](../sections/s6-coefficients.tex#L683); Section 6.2 (Grounding).
+- Label `coefficients:finite-universe`; [sections/s6-coefficients.tex:698–740](../sections/s6-coefficients.tex#L698); Section 6.2 (Grounding).
 - Proofs: [sections/app-proofs-coefficients.tex:427–496](../sections/app-proofs-coefficients.tex#L427).
-- Status: partly Lean: the part of (1) on items (1) and (2) of Theorem thm:grounding, with infinitely many positions, for every set U of ground terms, without the hypotheses on X and U, Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset, Contraction.LabelledProgramme.groundInteractions_classes_of_subset and Contraction.LabelledProgramme.groundClassesEquiv, at main a74a3458; by hand: the rest of (1), and (2) and (3), proof in the paper; also computed (function-free programmes with groups, degree at most 4, q at most 4)
-- Lean: [`Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean#L737), [`Contraction.LabelledProgramme.groundInteractions_classes_of_subset`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean#L883), [`Contraction.LabelledProgramme.groundClassesEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean#L854).
+- Status: partly Lean: (1) in part, with infinitely many positions: items (1) and (2) of Theorem thm:grounding, for every set U of ground terms, without the hypotheses on X and U, Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset, Contraction.LabelledProgramme.groundInteractions_classes_of_subset and Contraction.LabelledProgramme.groundClassesEquiv, at main a74a3458; for X flat, Contraction.LabelledProgramme.Flat, read on the interactions admissible on every symbol, whose equations are the paper's E(Gamma), and U a finite universe, Contraction.LabelledProgramme.IsFiniteUniverse, without X finite in each degree, read with the principal unifier theta of E(Gamma) that Lean chooses, Contraction.LabelledProgramme.unifier, at main e01dd0de: the proof's step that theta nu maps Var_Gamma into U exactly when nu maps Par(Gamma) into U, for Gamma admissible on every symbol, as accepted ones are, Contraction.LabelledProgramme.parametersSubst_mem_iff, with the fresh-variable argument for a principal unifier, Contraction.Term.mem_constants_of_principal; items (1) and (2) of Proposition prop:hidden, Contraction.LabelledProgramme.parametersEquivOfFlat, Contraction.LabelledProgramme.residualGroundSubstOfFlat_surjective and Contraction.LabelledProgramme.residualGroundSubstOfFlatFibreEquiv, and the clause of its item (4) on Sol(h), Contraction.LabelledProgramme.groundSolutions_map_parametersEquivOfFlat; item (3) of Theorem thm:grounding, Contraction.LabelledProgramme.groundInteractions_residuals_of_flat; and item (3) of Corollary cor:grounding-counts, Contraction.LabelledProgramme.degree_residual_grounding_of_flat; the parts of Proposition prop:hidden that do not mention Herb are, with U, the statements already in Lean: Par_res(Gamma) in Par(Gamma), Contraction.LabelledProgramme.valueVars_residual_subset, and the first half of its item (3), Contraction.LabelledProgramme.card_hiddenParameters_of_principal, at main 23aa8bc0; the second half of its item (3), Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image, and the clauses of its item (4) on mu_h, all but the last part of Contraction.LabelledProgramme.parameterBijection_spec, at main 6b92fbec; equalities, one line each: item (3) of cor:grounding-counts is one of sets of pairs (degree, residual); the clause on Sol(h) is an equality of ground solutions; departures, one line each: a generalisation: item (3) of cor:grounding-counts for every R; a ground solution is kept by its components sigma_v; a map nu from Par(Gamma) is read as a substitution that fixes the rest; the fibres are in bijection with the maps Fin hid(Gamma) -> U; residuals are compared by their values and labels at their positions; item (3) of thm:grounding gives sigma = theta kappa on all the variables; domain, one line each: infinitely many positions, as for every residual; weights in any field, as in Theorem thm:grounding; by hand: the rest of (1): item (4) of Theorem thm:grounding, whose last two sentences hold with U when q >= 2, and its sentence on ground labels; item (5) of Proposition prop:hidden; item (1) of Corollary cor:grounding-counts, and its item (2), which holds with U when q >= 2; and (2) and (3), proof in the paper; also computed (function-free programmes with groups, degree at most 4, q at most 4)
+- Lean: [`Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean#L737), [`Contraction.LabelledProgramme.groundInteractions_classes_of_subset`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean#L883), [`Contraction.LabelledProgramme.groundClassesEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Grounding.lean#L854), [`Contraction.LabelledProgramme.Flat`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L231), [`Contraction.LabelledProgramme.IsFiniteUniverse`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L238), [`Contraction.LabelledProgramme.unifier`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeInteractions.lean#L376), [`Contraction.LabelledProgramme.parametersSubst_mem_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L289), [`Contraction.Term.mem_constants_of_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L163), [`Contraction.LabelledProgramme.parametersEquivOfFlat`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L376), [`Contraction.LabelledProgramme.residualGroundSubstOfFlat_surjective`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L444), [`Contraction.LabelledProgramme.residualGroundSubstOfFlatFibreEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L478), [`Contraction.LabelledProgramme.groundSolutions_map_parametersEquivOfFlat`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L590), [`Contraction.LabelledProgramme.groundInteractions_residuals_of_flat`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L523), [`Contraction.LabelledProgramme.degree_residual_grounding_of_flat`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L673), [`Contraction.LabelledProgramme.valueVars_residual_subset`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean#L423), [`Contraction.LabelledProgramme.card_hiddenParameters_of_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean#L436), [`Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean#L549), [`Contraction.LabelledProgramme.parameterBijection_spec`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean#L615).
 - Cites: [Theorem 6.7](#alg-078), [Proposition 6.8](#alg-079), [Corollary 6.9](#alg-080), [Lemma 4.8](#alg-032), [Definition 6.6](#alg-077).
 - Cited by: [Example 6.13](#alg-084), [Proposition 6.22](#alg-092), [Proposition 6.25](#alg-095).
 - Fingerprint `7fa5e1f2f4453b2d`, proofs `e0aa33dd2af34e0c`.
@@ -4606,7 +4607,7 @@ set.
 
 <a id="alg-084"></a>
 
-- Label `coefficients:ex-same-hid`; [sections/s6-coefficients.tex:747–773](../sections/s6-coefficients.tex#L747); Section 6.2 (Grounding).
+- Label `coefficients:ex-same-hid`; [sections/s6-coefficients.tex:808–834](../sections/s6-coefficients.tex#L808); Section 6.2 (Grounding).
 - Cites: [Proposition 6.12](#alg-083).
 - Cites sections: `sec:execution`.
 - Fingerprint `b805e5bf05629861`.
@@ -4642,7 +4643,7 @@ with the weight $2$ on each side.
 
 <a id="alg-155"></a>
 
-- Label `thm:hidden-weights`; [sections/s6-coefficients.tex:809–839](../sections/s6-coefficients.tex#L809); Section 6.2 (Grounding).
+- Label `thm:hidden-weights`; [sections/s6-coefficients.tex:870–900](../sections/s6-coefficients.tex#L870); Section 6.2 (Grounding).
 - Proofs: [sections/app-proofs-coefficients.tex:498–577](../sections/app-proofs-coefficients.tex#L498).
 - Status: partly Lean: (1): Confs_q, Contraction.hiddenWeightSystem, satisfies (C1)-(C4), and (U) exactly when q = 0 or q = 1, Contraction.hiddenWeightSystem_axioms, at main bdbf430b; the identity, Contraction.PlacedLabelledConfiguration.hiddenCount_union, at main 7876e615, with hid(C, N) read on any representing list with any principal unifier of the equations of N, Contraction.PlacedConfiguration.hiddenCount_mk_of_principal; (2), Contraction.LabelledProgramme.map_algebraExecution_hiddenWeightSystem, at main 43ee3ba6, with Int_{B,R}(X) weighted by q^hid(Gamma), Contraction.LabelledProgramme.hiddenInteractionGroupoidOver, finite in each degree, as in Theorem 4.9, since only the weights change, Contraction.LabelledProgramme.finiteInEachDegree_hiddenInteractionGroupoidOver, at main ae249d99, hid(Gamma) read on its family over R_k, Contraction.LinearContractionSystem.GroupoidOver.famHiddenCount, and X read over R_k, Contraction.LabelledProgramme.toProgramme, with Lambda(K) as Lambda, Contraction.labelledAlgEquiv, as in Theorem 4.9, from (2) over R_k, for groupoids over R_k of stellar resolution, Contraction.LinearContractionSystem.GroupoidOver.algebraExecution_hiddenWeightSystem; equalities, one line each: the identity is one of natural numbers; (C2)-(C4) are equalities of finite formal combinations; (2) is an equality of power series over Lambda; departures, one line each: hid(C, N) is defined for every set of pairs N, as 0 if C does not contract; weaker hypotheses: N, N' on disjoint positions, C contracts along N u N'; domain, one line each: two positions and a symbol, which the "only if" of (U) needs; (2) for programmes over Rcat with finite hom-sets, as in Theorem 4.9; (2) with infinitely many positions, over a field of characteristic zero; by hand: (3), proof in the paper
 - Lean: [`Contraction.hiddenWeightSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean#L96), [`Contraction.hiddenWeightSystem_axioms`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean#L372), [`Contraction.PlacedLabelledConfiguration.hiddenCount_union`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ConfigurationHiddenParameters.lean#L596), [`Contraction.PlacedConfiguration.hiddenCount_mk_of_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ConfigurationHiddenParameters.lean#L379), [`Contraction.LabelledProgramme.map_algebraExecution_hiddenWeightSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean#L247), [`Contraction.LabelledProgramme.hiddenInteractionGroupoidOver`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean#L221), [`Contraction.LabelledProgramme.finiteInEachDegree_hiddenInteractionGroupoidOver`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean#L237), [`Contraction.LinearContractionSystem.GroupoidOver.famHiddenCount`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean#L136), [`Contraction.LabelledProgramme.toProgramme`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean#L281), [`Contraction.labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L345), [`Contraction.LinearContractionSystem.GroupoidOver.algebraExecution_hiddenWeightSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean#L183).
@@ -4686,7 +4687,7 @@ Let $q \in \field$.
 
 <a id="alg-085"></a>
 
-- Label `coefficients:rem-truncations`; [sections/s6-coefficients.tex:885–908](../sections/s6-coefficients.tex#L885); Section 6.2 (Grounding).
+- Label `coefficients:rem-truncations`; [sections/s6-coefficients.tex:946–969](../sections/s6-coefficients.tex#L946); Section 6.2 (Grounding).
 - Cites: [Theorem 6.7](#alg-078).
 - Fingerprint `fc515a3b71ee1aa1`.
 
@@ -4719,7 +4720,7 @@ beside the residual $[\sy e^+(t)]$ decreases as the size of $t$ grows.
 
 <a id="alg-086"></a>
 
-- Label `def:twisted`; [sections/s6-coefficients.tex:945–974](../sections/s6-coefficients.tex#L945); Section 6.3 (The cycle-index form).
+- Label `def:twisted`; [sections/s6-coefficients.tex:1006–1035](../sections/s6-coefficients.tex#L1006); Section 6.3 (The cycle-index form).
 - Fingerprint `1ed80ef75d5b5a9c`.
 
 ```latex
@@ -4757,7 +4758,7 @@ with $\mob$ the M\"obius function.
 
 <a id="alg-087"></a>
 
-- Label `def:cycle-index`; [sections/s6-coefficients.tex:989–1015](../sections/s6-coefficients.tex#L989); Section 6.3 (The cycle-index form).
+- Label `def:cycle-index`; [sections/s6-coefficients.tex:1050–1076](../sections/s6-coefficients.tex#L1050); Section 6.3 (The cycle-index form).
 - Cited by: [Lemma 6.20](#alg-090).
 - Fingerprint `d97dce7a4cb0a786`.
 
@@ -4793,7 +4794,7 @@ $\chi_X(n, K; h)$ is the number of the elements that $h$ fixes.
 
 <a id="alg-088"></a>
 
-- Label `coefficients:keeps`; [sections/s6-coefficients.tex:1028–1045](../sections/s6-coefficients.tex#L1028); Section 6.3 (The cycle-index form).
+- Label `coefficients:keeps`; [sections/s6-coefficients.tex:1089–1106](../sections/s6-coefficients.tex#L1089); Section 6.3 (The cycle-index form).
 - Proofs: [sections/app-proofs-coefficients.tex:623–653](../sections/app-proofs-coefficients.tex#L623).
 - Status: by hand, proof in the paper
 - Fingerprint `52765b59f0dc1064`, proofs `0e9cf8bb43d33892`.
@@ -4821,7 +4822,7 @@ $\mathbb{Z}/2$, acting trivially, have the same cycle index $z \,
 
 <a id="alg-089"></a>
 
-- Label `def:twisted-expectation`; [sections/s6-coefficients.tex:1061–1073](../sections/s6-coefficients.tex#L1061); Section 6.3 (The cycle-index form).
+- Label `def:twisted-expectation`; [sections/s6-coefficients.tex:1122–1134](../sections/s6-coefficients.tex#L1122); Section 6.3 (The cycle-index form).
 - Cites: [Definition 2.3](#alg-004).
 - Cited by: [Lemma 6.20](#alg-090).
 - Fingerprint `11b312c8748dcd2f`.
@@ -4844,7 +4845,7 @@ $\Et_B$ under completeness.
 
 <a id="alg-090"></a>
 
-- Label `lem:twisted-valuation`; [sections/s6-coefficients.tex:1088–1106](../sections/s6-coefficients.tex#L1088); Section 6.3 (The cycle-index form).
+- Label `lem:twisted-valuation`; [sections/s6-coefficients.tex:1149–1167](../sections/s6-coefficients.tex#L1149); Section 6.3 (The cycle-index form).
 - Proofs: [sections/app-proofs-coefficients.tex:655–727](../sections/app-proofs-coefficients.tex#L655).
 - Status: by hand, proof in the paper
 - Cites: [Definition 6.17](#alg-087), [Definition 6.19](#alg-089), [Lemma 4.8](#alg-032), [Lemma A.14](#alg-119).
@@ -4874,8 +4875,8 @@ Let $B$ be a set of symbols and $R$ a requirement set.
 
 <a id="alg-091"></a>
 
-- Label `thm:cycle-index`; [sections/s6-coefficients.tex:1124–1132](../sections/s6-coefficients.tex#L1124); Section 6.3 (The cycle-index form).
-- Proofs: [sections/s6-coefficients.tex:1136–1152](../sections/s6-coefficients.tex#L1136).
+- Label `thm:cycle-index`; [sections/s6-coefficients.tex:1185–1193](../sections/s6-coefficients.tex#L1185); Section 6.3 (The cycle-index form).
+- Proofs: [sections/s6-coefficients.tex:1197–1213](../sections/s6-coefficients.tex#L1197).
 - Status: by hand, proof in the paper; computed on ground lists, check Z1 of Appendix app:checks
 - Cites: [Lemma 4.8](#alg-032), [Lemma 6.20](#alg-090), [Lemma A.14](#alg-119).
 - Cited by: [Proposition 6.23](#alg-093).
@@ -4895,7 +4896,7 @@ completeness $Z(X_B) = \Log \Et_B[\Exp Z(X)]$.
 
 <a id="alg-092"></a>
 
-- Label `coefficients:ground-cycle-index`; [sections/s6-coefficients.tex:1201–1213](../sections/s6-coefficients.tex#L1201); Section 6.3 (The cycle-index form).
+- Label `coefficients:ground-cycle-index`; [sections/s6-coefficients.tex:1262–1274](../sections/s6-coefficients.tex#L1262); Section 6.3 (The cycle-index form).
 - Proofs: [sections/app-proofs-coefficients.tex:743–773](../sections/app-proofs-coefficients.tex#L743).
 - Status: by hand, proof in the paper; also computed (function-free programmes, 304 cases)
 - Cites: [Proposition 6.8](#alg-079), [Proposition 6.12](#alg-083), [Definition 6.6](#alg-077).
@@ -4918,7 +4919,7 @@ of $\mu_h$ on the hidden parameters of $\Gamma$.
 
 <a id="alg-093"></a>
 
-- Label `prop:ground-cycle-index`; [sections/s6-coefficients.tex:1230–1249](../sections/s6-coefficients.tex#L1230); Section 6.3 (The cycle-index form).
+- Label `prop:ground-cycle-index`; [sections/s6-coefficients.tex:1291–1310](../sections/s6-coefficients.tex#L1291); Section 6.3 (The cycle-index form).
 - Proofs: [sections/app-proofs-coefficients.tex:775–798](../sections/app-proofs-coefficients.tex#L775).
 - Status: by hand, proof in the paper; computed, check Z1 of Appendix app:checks
 - Cites: [Corollary 6.21](#alg-091).
@@ -4949,7 +4950,7 @@ $\Log$.
 
 <a id="alg-094"></a>
 
-- Label `ex:cycle-index`; [sections/s6-coefficients.tex:1284–1311](../sections/s6-coefficients.tex#L1284); Section 6.3 (The cycle-index form).
+- Label `ex:cycle-index`; [sections/s6-coefficients.tex:1345–1372](../sections/s6-coefficients.tex#L1345); Section 6.3 (The cycle-index form).
 - Cites: [Remark 4.11](#alg-035), [Lemma 6.20](#alg-090).
 - Cites sections: `sec:execution`.
 - Fingerprint `06bba89c89eabeae`.
@@ -4987,7 +4988,7 @@ the group and does not count the class.
 
 <a id="alg-095"></a>
 
-- Label `coefficients:after-stage`; [sections/s6-coefficients.tex:1363–1390](../sections/s6-coefficients.tex#L1363); Section 6.4 (Why count up to unification).
+- Label `coefficients:after-stage`; [sections/s6-coefficients.tex:1424–1451](../sections/s6-coefficients.tex#L1424); Section 6.4 (Why count up to unification).
 - Proofs: [sections/app-proofs-coefficients.tex:802–857](../sections/app-proofs-coefficients.tex#L802).
 - Status: by hand, proof in the paper; also computed for (2) and for (3) with inert literals in place of the new positions (function-free programmes, 60 trials)
 - Cites: [Theorem 6.7](#alg-078), [Proposition 6.8](#alg-079), [Proposition 6.12](#alg-083).
@@ -6700,9 +6701,9 @@ $\mu((X + Y)_A) = \mu(X_A + Y)$ when $Y$ satisfies (P1) and (P2), in
 particular when $Y$ is free of $A$.
 ```
 
-### sections/s6-coefficients.tex:1183
+### sections/s6-coefficients.tex:1244
 
-- [sections/s6-coefficients.tex:1183–1182](../sections/s6-coefficients.tex#L1183); Section A (Proofs).
+- [sections/s6-coefficients.tex:1244–1243](../sections/s6-coefficients.tex#L1244); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `e3b0c44298fc1c14`.
 

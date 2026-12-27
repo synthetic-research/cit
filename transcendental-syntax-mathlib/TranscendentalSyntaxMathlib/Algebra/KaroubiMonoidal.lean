@@ -11,7 +11,8 @@ idempotent `φ` of `R`, and whose morphisms `(R, φ) → (S, ψ)` are the morphi
 monoidal, and braided or symmetric when `C` is. The paper builds `Kar(Prog)` this way in
 Section 7.1 and `Kar(Cfg)` in Section 8.2; its proof of Lemma 7.3 (1) argues for every compact
 closed category, its part on the tensor product, the structure isomorphisms and the scalars for
-every monoidal category, and so does this module, which has no model; the duals stay by hand.
+every monoidal category, and so does this module, which has no model; the duals are in
+`Algebra/KaroubiRigid.lean`.
 
 * **Morphisms from morphisms of `C`** (`KaroubiMonoidal.homMk`): a morphism `g : R → S` of `C`
   with `φ ≫ g = g ≫ ψ`, composed with `φ`, is a morphism `(R, φ) → (S, ψ)`. These compose as in
