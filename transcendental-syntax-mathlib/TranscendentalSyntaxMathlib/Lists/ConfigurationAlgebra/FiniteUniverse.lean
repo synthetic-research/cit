@@ -20,13 +20,16 @@ statements of `HiddenParameters.lean` and `ParameterPermutations.lean`.
 
 **Reading.** As in Theorem 6.7 and Proposition 6.8 (`HiddenParameters.lean`), positions lie in an
 infinite type, `res(Γ)` is read with Lean's principal unifier `θ` of `E(Γ)`
-(`LabelledProgramme.unifier`), a ground solution is kept by its components `σ_v`, and residuals
-are compared by their values at their positions. The constants of a value are the symbols `a` of
-the subterms `.symbol a` of its argument (`Term.constants`). An interaction over `X` is a family
-with a set of links (`LabelledProgramme.IsInteraction`), solvable when its equations have a
-solution. `Sol_U(Γ)` is the set of the ground solutions with values in `U`; read with values in
-`Herb`, they are the ground solutions in `Sol(Γ)` with values in `U` (`inclusionSubsts`,
-`isGroundSolution_inclusionSubsts_iff`), and `Sol_U(h)` is `Sol(h)` on them
+(`LabelledProgramme.unifier`), a ground solution is kept by its components `σ_v`, and residuals are
+compared by their values at their positions. The constants of a value are the symbols `a` of the
+subterms `.symbol a` of its argument (`Term.constants`). An interaction over `X` is a family with a
+set of links (`LabelledProgramme.IsInteraction`), solvable when its equations have a solution.
+Lean's equations take one equation from every link, the paper's `E(Γ)` only from the links between
+dual values; so flatness quantifies over the interactions admissible on every symbol
+(`LabelledProgramme.Admissible`), whose equations are the paper's, and this gives the paper's notion
+(`LabelledProgramme.Flat`). `Sol_U(Γ)` is the set of the ground solutions with values in `U`; read
+with values in `Herb`, they are the ground solutions in `Sol(Γ)` with values in `U`
+(`inclusionSubsts`, `isGroundSolution_inclusionSubsts_iff`), and `Sol_U(h)` is `Sol(h)` on them
 (`inclusionSubsts_groundSolutions_map`). Corollary 6.9(3) is proved for every requirement set `R`;
 the paper's `Int_B` is `Int_{B,R}` for `R = Req(X)`, which `X^gr` keeps. It compares the degree
 `n(Γ)` of each object of `Int_{B,R}`, and its residual read on its positions
@@ -50,7 +53,8 @@ Theorem 6.7(3) (`degree_residual_grounding_eq`).
 
 * `Term.constants`, `Term.replaceConstant` and `Term.replaceConstant_subst`: the constants of a
   term, and their replacement; `Term.mem_constants_of_principal`: the fresh-variable argument.
-* `LabelledProgramme.Flat` and `LabelledProgramme.IsFiniteUniverse`;
+* `LabelledProgramme.Flat` and `LabelledProgramme.IsFiniteUniverse`; `Admissible.mono` and
+  `admissible_univ`: an accepted interaction is admissible on every symbol;
   `IsFiniteUniverse.symbol_mem_of_unifier`: a constant that `θ` gives to a variable lies in `U`;
   `LabelledProgramme.parametersSubst_mem_iff`: **flatness**.
 * `LabelledProgramme.parametersEquivOfFlat`: **Proposition 6.8(1) with `U`**;
@@ -81,8 +85,8 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `values` and `label` (`PlacedLabelledConfiguration.lean`); `LabelledProgramme.InteractionGroupoid`,
 `interactions` and `solvable_of_mem` (`ProgrammeExecutions.lean`); and
 `IndexedFamily.instanceCode`, `LabelledProgramme.list`, `value`, `equations`, `Solvable`,
-`IsInteraction`, `unifier`, `place`, `residual`, `residual_item` and `mem_residual_positions`
-(`ProgrammeInteractions.lean`). From
+`IsInteraction`, `Admissible`, `unifier`, `place`, `residual`, `residual_item` and
+`mem_residual_positions` (`ProgrammeInteractions.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `pairSupport` (`ContractionSystem.lean`);
 `GroupoidOver.FamPos` (`PlacedFamilies.lean`); and the field `Programme.toGroupoidOver`
 (`WeightedStaging.lean`). From `TranscendentalSyntaxMathlib/Algebra/`:
@@ -110,7 +114,9 @@ section Constants
 
 variable {Symbol : Type u}
 
-/-- The constants of a term: the symbols `a` of its subterms `.symbol a`. -/
+/-- The constants of a term: the symbols `a` of its subterms `.symbol a`. The core's
+`TranscendentalSyntax.GroundBasis.symbols` (`Ground/Basis.lean`) is the same function; the imports
+of this folder do not reach the core's `Ground` folder. -/
 def Term.constants : Term Symbol → List Symbol
   | .var _ => []
   | .symbol a => [a]
@@ -125,14 +131,17 @@ theorem Term.constants_subst_var (f : ℕ → ℕ) :
     rw [Term.subst_pair, Term.constants, Term.constants, Term.constants_subst_var f t,
       Term.constants_subst_var f t']
 
-/-- The term with the constant `a` replaced by the term `r`. -/
+/-- The term with the constant `a` replaced by the term `r`. The package's
+`Contraction.GradedFlows.replaceSymbol` (`Width/WordStates.lean`) is the same function; the
+imports of this folder do not reach the folder `Width`. -/
 def Term.replaceConstant [DecidableEq Symbol] (a : Symbol) (r : Term Symbol) :
     Term Symbol → Term Symbol
   | .var x => .var x
   | .symbol b => if b = a then r else .symbol b
   | .pair t t' => .pair (Term.replaceConstant a r t) (Term.replaceConstant a r t')
 
-/-- Replacing a constant that a term avoids commutes with substituting into the term. -/
+/-- Replacing a constant that a term avoids commutes with substituting into the term: the
+statement of `Contraction.GradedFlows.replaceSymbol_subst`. -/
 theorem Term.replaceConstant_subst [DecidableEq Symbol] (a : Symbol) (r : Term Symbol)
     (ρ : ℕ → Term Symbol) :
     ∀ t : Term Symbol, a ∉ Term.constants t →
@@ -206,10 +215,22 @@ variable {k : Type*} [Field k] {Symbol : Type u} {Pos : Type v} [DecidableEq Pos
 
 /-- **A flat programme** (Paper II, Section 6.2, before Proposition 6.12): every principal unifier
 of the equations of a solvable interaction over `X` sends each variable to a variable or a
-constant. -/
+constant.
+
+The paper takes the equations `E(Γ)` only from the links between dual values `f^s(t)` and
+`f^{s̄}(u)`, while Lean's `equations` take one from every link. So `Flat` quantifies over the
+interactions admissible on every symbol, whose links join complementary labels; this is the paper's
+notion. Among solvable interactions, these are exactly the ones whose links all join dual values;
+and for a solvable interaction in the paper's sense, `E(Γ)` is Lean's list of equations of the
+interaction with the same instances and only its links between dual values, which is then admissible
+on every symbol. Proof sketch: a value is an instance of its label, so complementary labels give
+dual values; on a solvable link between dual values the two arguments unify, so the two labels, of
+one symbol and opposite signs, have a common instance and are complementary. Dual values can have
+labels that are not complementary, as `f^+(a)` and `f^-(b)` for distinct constants `a` and `b`, each
+labelled by itself; but `a ≐ b` has no unifier, so no solvable interaction links them. -/
 def Flat : Prop :=
   ∀ (F : IndexedFamily.{u', 0} I) (N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))),
-    X.IsInteraction F N → X.Solvable F N → ∀ θ : ℕ → Term Symbol,
+    X.IsInteraction F N → X.Admissible Set.univ F N → X.Solvable F N → ∀ θ : ℕ → Term Symbol,
       Principal (X.equations F N) θ → ∀ y, (∃ x, θ y = .var x) ∨ ∃ a, θ y = .symbol a
 
 /-- **A finite universe** for `X` (Paper II, Section 6.2, before Proposition 6.12): a finite
@@ -230,6 +251,11 @@ theorem IsFiniteUniverse.subset_groundTerms (hU : X.IsFiniteUniverse U) :
   rfl
 
 variable {F : IndexedFamily.{u', 0} I} {N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))}
+
+/-- Admissibility on a set of symbols gives admissibility on every larger set. -/
+theorem Admissible.mono {B B' : Set Symbol} (hB : B ⊆ B') (h : X.Admissible B F N) :
+    X.Admissible B' F N := fun P hP o ho o' ho' hoo' =>
+  ⟨(h P hP o ho o' ho' hoo').1, let ⟨f, hf, e⟩ := (h P hP o ho o' ho' hoo').2; ⟨f, hB hf, e⟩⟩
 
 /-- A constant of the equations `E(Γ)` lies in a finite universe: the equations join the arguments
 of values `e_o`, renamed copies of values of `X`, and renaming keeps constants. -/
@@ -254,18 +280,20 @@ theorem IsFiniteUniverse.symbol_mem_of_unifier (hU : X.IsFiniteUniverse U) (hN :
   exact hU.symbol_mem_of_mem_equations he ha
 
 /-- **Flatness** (Paper II, the proof of Proposition 6.12(1)): for a flat programme, a finite
-universe `U` and a solvable interaction `Γ`, the ground solution `θν` maps `Var_Γ` into `U` exactly
-when `ν` maps `Par(Γ)` into `U`. Here `θ` is the principal unifier `θ_Γ` of `E(Γ)` with which Lean
+universe `U` and a solvable interaction `Γ` admissible on every symbol, as every accepted one is
+(`admissible_univ`), the ground solution `θν` maps `Var_Γ` into `U` exactly when `ν` maps `Par(Γ)`
+into `U`. Here `θ` is the principal unifier `θ_Γ` of `E(Γ)` with which Lean
 reads `res(Γ)` (`LabelledProgramme.unifier`, principal by `PlacedList.principal_unifier`): flatness
 makes each `y[θ]` a variable, which is a parameter, or a constant, which lies in `U` by the
 fresh-variable argument. -/
 theorem parametersSubst_mem_iff (hX : X.Flat) (hU : X.IsFiniteUniverse U)
-    (hI : X.IsInteraction F N) (hN : X.Solvable F N) (ν : X.parameters F N → groundTerms Symbol) :
+    (hI : X.IsInteraction F N) (hA : X.Admissible Set.univ F N) (hN : X.Solvable F N)
+    (ν : X.parameters F N → groundTerms Symbol) :
     (∀ y ∈ X.occurrenceVars F, X.parametersSubst ν y ∈ U) ↔ ∀ w, (ν w : Term Symbol) ∈ U := by
   constructor
   · intro h w
     obtain ⟨y, hy, hw⟩ := X.mem_parameters.1 w.2
-    rcases hX F N hI hN (X.unifier F N) (PlacedList.principal_unifier hN) y with
+    rcases hX F N hI hA hN (X.unifier F N) (PlacedList.principal_unifier hN) y with
       ⟨x, hx⟩ | ⟨a, ha⟩
     · rw [hx, Term.vars, List.mem_singleton] at hw
       have hy' := h y hy
@@ -274,7 +302,7 @@ theorem parametersSubst_mem_iff (hX : X.Flat) (hU : X.IsFiniteUniverse U)
     · rw [ha, Term.vars] at hw
       exact absurd hw (List.not_mem_nil)
   · intro h y hy
-    rcases hX F N hI hN (X.unifier F N) (PlacedList.principal_unifier hN) y with
+    rcases hX F N hI hA hN (X.unifier F N) (PlacedList.principal_unifier hN) y with
       ⟨x, hx⟩ | ⟨a, ha⟩
     · have hx' : x ∈ X.parameters F N :=
         X.mem_parameters.2 ⟨y, hy, by rw [hx, Term.vars]; exact List.mem_singleton_self x⟩
@@ -323,15 +351,15 @@ end Inclusion
 section FiniteUniverse
 
 variable (hX : X.Flat) (hU : X.IsFiniteUniverse U) (hI : X.IsInteraction F N)
-  (hN : X.Solvable F N)
+  (hA : X.Admissible Set.univ F N) (hN : X.Solvable F N)
 
-include hX hU hI in
+include hX hU hI hA in
 /-- The ground solution `θν` of a map `ν : Par(Γ) → Herb` has its values in `U` exactly when `ν`
 has (flatness, `parametersSubst_mem_iff`). -/
 theorem parametersEquiv_mem_iff (ν : X.parameters F N → groundTerms Symbol) :
     (∀ v y, ((X.parametersEquiv hN ν).1 v y : Term Symbol) ∈ U) ↔
       ∀ w, (ν w : Term Symbol) ∈ U := by
-  rw [← parametersSubst_mem_iff hX hU hI hN ν]
+  rw [← parametersSubst_mem_iff hX hU hI hA hN ν]
   constructor
   · intro h y hy
     obtain ⟨v, y', hy', rfl⟩ := X.mem_occurrenceVars.1 hy
@@ -339,9 +367,10 @@ theorem parametersEquiv_mem_iff (ν : X.parameters F N → groundTerms Symbol) :
   · intro h v y
     exact h _ (X.pair_mem_occurrenceVars v y.2)
 
-include hX hU hI in
+include hX hU hI hA in
 /-- **Proposition 6.8(1) over a finite universe** (Proposition 6.12(1)): for a flat programme, a
-finite universe `U` and a solvable interaction `Γ`, `ν ↦ θν` is a bijection from the maps
+finite universe `U` and a solvable interaction `Γ` admissible on every symbol, `ν ↦ θν` is a
+bijection from the maps
 `Par(Γ) → U` onto the ground solutions `Sol_U(Γ)` with values in `U`. It is the bijection of
 `Herb` (`parametersEquiv`) on the maps with values in `U` (`parametersEquiv_mem_iff`). -/
 noncomputable def parametersEquivOfFlat :
@@ -357,7 +386,7 @@ noncomputable def parametersEquivOfFlat :
       {s : {s : ∀ v, (X.groundSubsts (groundTerms Symbol)).obj (F.member v) //
           X.IsGroundSolution (groundTerms Symbol) F N s} //
         ∀ v y, (s.1 v y : Term Symbol) ∈ U} :=
-    (X.parametersEquiv hN).subtypeEquiv fun ν => (parametersEquiv_mem_iff hX hU hI hN ν).symm
+    (X.parametersEquiv hN).subtypeEquiv fun ν => (parametersEquiv_mem_iff hX hU hI hA hN ν).symm
   let e₃ : {s : {s : ∀ v, (X.groundSubsts (groundTerms Symbol)).obj (F.member v) //
           X.IsGroundSolution (groundTerms Symbol) F N s} //
         ∀ v y, (s.1 v y : Term Symbol) ∈ U} ≃
@@ -372,7 +401,7 @@ noncomputable def parametersEquivOfFlat :
 /-- `θν`, for a map `ν : Par(Γ) → U`, read with values in `Herb`, is the ground solution of `ν`
 read with values in `Herb`. -/
 theorem inclusionSubsts_parametersEquivOfFlat (ν : X.parameters F N → U) :
-    X.inclusionSubsts U hU.subset_groundTerms (parametersEquivOfFlat hX hU hI hN ν).1 =
+    X.inclusionSubsts U hU.subset_groundTerms (parametersEquivOfFlat hX hU hI hA hN ν).1 =
       X.solutionOfParameters fun w => ⟨ν w, hU.subset_groundTerms (ν w).2⟩ :=
   rfl
 
@@ -381,50 +410,51 @@ values in `Herb`. -/
 theorem parametersEquivOfFlat_symm_coe
     (s : {s : ∀ v, (X.groundSubsts U).obj (F.member v) // X.IsGroundSolution U F N s})
     (w : X.parameters F N) :
-    ((parametersEquivOfFlat hX hU hI hN).symm s w : Term Symbol) =
+    ((parametersEquivOfFlat hX hU hI hA hN).symm s w : Term Symbol) =
       (X.parametersEquiv hN).symm ⟨X.inclusionSubsts U hU.subset_groundTerms s.1, s.2⟩ w :=
   rfl
 
 variable [Infinite Pos]
 
-include hX hU hI hN in
+include hX hU hI hA hN in
 /-- **The ground substitution `ε_Γ(σ)` of `res(Γ)`, over a finite universe** (Proposition 6.8(2)
 with `U`): the restriction to `Par_res(Γ)` of the map `ν : Par(Γ) → U` with `σ = θν`. -/
 noncomputable def residualGroundSubstOfFlat
     (s : {s : ∀ v, (X.groundSubsts U).obj (F.member v) // X.IsGroundSolution U F N s}) :
     (X.residual F N).valueVars → U :=
-  fun w => (parametersEquivOfFlat hX hU hI hN).symm s ⟨w, X.valueVars_residual_subset w.2⟩
+  fun w => (parametersEquivOfFlat hX hU hI hA hN).symm s ⟨w, X.valueVars_residual_subset w.2⟩
 
 /-- Read with values in `Herb`, `ε_Γ(σ)` over a finite universe is `ε_Γ(σ)` over `Herb`. -/
 theorem residualGroundSubstOfFlat_coe
     (s : {s : ∀ v, (X.groundSubsts U).obj (F.member v) // X.IsGroundSolution U F N s})
     (w : (X.residual F N).valueVars) :
-    (residualGroundSubstOfFlat hX hU hI hN s w : Term Symbol) =
+    (residualGroundSubstOfFlat hX hU hI hA hN s w : Term Symbol) =
       X.residualGroundSubst hN ⟨X.inclusionSubsts U hU.subset_groundTerms s.1, s.2⟩ w :=
   rfl
 
 /-- `ε_Γ(θν) = ν|Par_res(Γ)` over a finite universe. -/
 theorem residualGroundSubstOfFlat_parametersEquivOfFlat (ν : X.parameters F N → U)
     (w : (X.residual F N).valueVars) :
-    residualGroundSubstOfFlat hX hU hI hN (parametersEquivOfFlat hX hU hI hN ν) w =
+    residualGroundSubstOfFlat hX hU hI hA hN (parametersEquivOfFlat hX hU hI hA hN ν) w =
       ν ⟨w, X.valueVars_residual_subset w.2⟩ := by
   rw [residualGroundSubstOfFlat, Equiv.symm_apply_apply]
 
 /-- **Proposition 6.8(2) over a finite universe, its second clause**: `ε_Γ` is onto
 `Gr_U(res(Γ))`, since `U` is not empty. -/
 theorem residualGroundSubstOfFlat_surjective :
-    Function.Surjective (residualGroundSubstOfFlat hX hU hI hN) := by
+    Function.Surjective (residualGroundSubstOfFlat hX hU hI hA hN) := by
   intro ν'
   classical
   obtain ⟨u, hu⟩ := hU.nonempty
-  refine ⟨parametersEquivOfFlat hX hU hI hN fun w =>
+  refine ⟨parametersEquivOfFlat hX hU hI hA hN fun w =>
     if h : (w : ℕ) ∈ (X.residual F N).valueVars then ν' ⟨w, h⟩ else ⟨u, hu⟩, ?_⟩
   funext w
   rw [residualGroundSubstOfFlat_parametersEquivOfFlat]
   exact dite_eq_left w.2
 
 /-- The maps `Par(Γ) → U` that extend a ground substitution `ν'` of `res(Γ)` are the maps on the
-hidden parameters. -/
+hidden parameters: the construction of `extensionsEquiv` (`HiddenParameters.lean`), which has
+`Herb` in place of `U`. -/
 noncomputable def extensionsEquivOfFlat (ν' : (X.residual F N).valueVars → U) :
     {ν : X.parameters F N → U //
       ∀ w : (X.residual F N).valueVars, ν ⟨w, X.valueVars_residual_subset w.2⟩ = ν' w} ≃
@@ -446,9 +476,9 @@ noncomputable def extensionsEquivOfFlat (ν' : (X.residual F N).valueVars → U)
 with `ε_Γ(σ) = ν'` are in bijection with the maps from the hidden parameters to `U`, so with
 `U^{hid(Γ)}`. -/
 noncomputable def residualGroundSubstOfFlatFibreEquiv (ν' : (X.residual F N).valueVars → U) :
-    {s // residualGroundSubstOfFlat hX hU hI hN s = ν'} ≃
+    {s // residualGroundSubstOfFlat hX hU hI hA hN s = ν'} ≃
       (Fin (X.hiddenParameters F N).card → U) :=
-  ((parametersEquivOfFlat hX hU hI hN).symm.subtypeEquiv fun _ => funext_iff).trans
+  ((parametersEquivOfFlat hX hU hI hA hN).symm.subtypeEquiv fun _ => funext_iff).trans
     ((extensionsEquivOfFlat ν').trans
       (Equiv.arrowCongr (X.hiddenParameters F N).equivFin (Equiv.refl _)))
 
@@ -458,7 +488,7 @@ theorem residualGroundSubstOfFlat_item
     (s : {s : ∀ v, (X.groundSubsts U).obj (F.member v) // X.IsGroundSolution U F N s})
     {o : X.toProgramme.toGroupoidOver.FamPos F} (ho : o ∉ pairSupport N) :
     ((X.residual F N).groundInstance U
-        (residualGroundSubstOfFlat hX hU hI hN s)).values.item (X.place F o) =
+        (residualGroundSubstOfFlat hX hU hI hA hN s)).values.item (X.place F o) =
       X.groundValue U F s.1 o :=
   X.residualGroundSubst_item hN ⟨X.inclusionSubsts U hU.subset_groundTerms s.1, s.2⟩ ho
 
@@ -471,7 +501,8 @@ section Residuals
 variable [Infinite Pos]
 
 /-- The residual of `Γ^σ`, for `σ` with values in a set `U` of ground terms, has at the position of
-each occurrence `o` the ground value of `σ` at `o`. -/
+each occurrence `o` the ground value of `σ` at `o`. `groundResidual_item` (`HiddenParameters.lean`)
+is the case `U = Herb`, with the same proof. -/
 theorem groundResidual_item_of_subset (hU : U ⊆ groundTerms Symbol)
     (s : ∀ v, (X.groundSubsts U).obj (F.member v)) (o : X.toProgramme.toGroupoidOver.FamPos F) :
     ((X.grounding U).residual (X.groundFamily U F s) N).values.item (X.place F o) =
@@ -481,16 +512,16 @@ theorem groundResidual_item_of_subset (hU : U ⊆ groundTerms Symbol)
   rw [Item.rename_of_vars_eq_nil (X.groundValue_vars U hU F s o),
     Item.subst_of_vars_eq_nil (X.groundValue_vars U hU F s o)]
 
-/-- **Theorem 6.7(3) over a finite universe** (Proposition 6.12(1)), for a flat programme, a
-finite universe `U` and a solvable interaction `Γ`, read with Lean's principal unifier `θ` of
-`E(Γ)`. Every ground solution `σ ∈ Sol_U(Γ)` is `θκ` for a substitution `κ`, on all variables;
-`res(Γ^σ)` has the positions and the labels of `res(Γ)`, and at each position the value of
-`res(Γ)` there under `κ`, which is that of `res(Γ)[ε_Γ(σ)]`; and every ground instance
+/-- **Theorem 6.7(3) over a finite universe** (Proposition 6.12(1)), for a flat programme, a finite
+universe `U` and a solvable interaction `Γ` admissible on every symbol, read with Lean's principal
+unifier `θ` of `E(Γ)`. Every ground solution `σ ∈ Sol_U(Γ)` is `θκ` for a substitution `κ`, on all
+variables; `res(Γ^σ)` has the positions and the labels of `res(Γ)`, and at each position the value
+of `res(Γ)` there under `κ`, which is that of `res(Γ)[ε_Γ(σ)]`; and every ground instance
 `res(Γ)[ν']` with values in `U` is `res(Γ^σ)` for some `σ ∈ Sol_U(Γ)`. As over `Herb`
 (`groundInteractions_residuals`), the equalities of residuals compare the values at the
 positions. -/
 theorem groundInteractions_residuals_of_flat (hX : X.Flat) (hU : X.IsFiniteUniverse U)
-    (hI : X.IsInteraction F N) (hN : X.Solvable F N) :
+    (hI : X.IsInteraction F N) (hA : X.Admissible Set.univ F N) (hN : X.Solvable F N) :
     (∀ s : {s : ∀ v, (X.groundSubsts U).obj (F.member v) // X.IsGroundSolution U F N s},
       ∃ κ : ℕ → Term Symbol,
         (∀ x, X.solutionSubst U F s.1 x = (X.unifier F N x).subst κ) ∧
@@ -504,7 +535,7 @@ theorem groundInteractions_residuals_of_flat (hX : X.Flat) (hU : X.IsFiniteUnive
       ∀ q ∈ (X.residual F N).values.positions,
         ((X.grounding U).residual (X.groundFamily U F s.1) N).values.item q =
           ((X.residual F N).groundInstance U
-            (residualGroundSubstOfFlat hX hU hI hN s)).values.item q) ∧
+            (residualGroundSubstOfFlat hX hU hI hA hN s)).values.item q) ∧
     ∀ ν' : (X.residual F N).valueVars → U,
       ∃ s : {s : ∀ v, (X.groundSubsts U).obj (F.member v) // X.IsGroundSolution U F N s},
         ∀ q ∈ (X.residual F N).values.positions,
@@ -514,10 +545,10 @@ theorem groundInteractions_residuals_of_flat (hX : X.Flat) (hU : X.IsFiniteUnive
       ∀ q ∈ (X.residual F N).values.positions,
         ((X.grounding U).residual (X.groundFamily U F s.1) N).values.item q =
           ((X.residual F N).groundInstance U
-            (residualGroundSubstOfFlat hX hU hI hN s)).values.item q := fun s q hq => by
+            (residualGroundSubstOfFlat hX hU hI hA hN s)).values.item q := fun s q hq => by
     obtain ⟨o, ho, rfl⟩ := mem_residual_positions.1 hq
     rw [groundResidual_item_of_subset hU.subset_groundTerms,
-      residualGroundSubstOfFlat_item hX hU hI hN s ho]
+      residualGroundSubstOfFlat_item hX hU hI hA hN s ho]
   refine ⟨fun s => ?_, h2, fun ν' => ?_⟩
   · obtain ⟨κ, hκ⟩ := X.exists_solutionSubst_eq_subst hN
       ((isGroundSolution_inclusionSubsts_iff X U hU.subset_groundTerms s.1).2 s.2)
@@ -526,7 +557,7 @@ theorem groundInteractions_residuals_of_flat (hX : X.Flat) (hU : X.IsFiniteUnive
     rw [groundResidual_item_of_subset hU.subset_groundTerms, residual_item, Item.subst_comp,
       ← X.value_subst_solutionSubst U F s.1 o]
     exact Item.subst_congr fun x _ => hκ x
-  · obtain ⟨s, rfl⟩ := residualGroundSubstOfFlat_surjective hX hU hI hN ν'
+  · obtain ⟨s, rfl⟩ := residualGroundSubstOfFlat_surjective hX hU hI hA hN ν'
     exact ⟨s, h2 s⟩
 
 end Residuals
@@ -537,6 +568,11 @@ section Permutations
 
 variable [Infinite Pos] {B : Set Symbol} {R : Set (Label Symbol)}
   {Γ Γ' : X.InteractionGroupoid B R}
+
+/-- An accepted interaction is admissible on every symbol. -/
+theorem admissible_univ (Γ : X.InteractionGroupoid B R) :
+    X.Admissible Set.univ Γ.obj Γ.val.1.pairs :=
+  Γ.val.2.2.1.mono (Set.subset_univ B)
 
 /-- **The inclusion `Sol_U(Γ) → Sol(Γ)` is natural**: `Sol_U(h)` is `Sol(h)` on the ground
 solutions with values in `U`. -/
@@ -554,14 +590,14 @@ the naturality of the inclusion, it is the clause over `Herb`
 theorem groundSolutions_map_parametersEquivOfFlat (hX : X.Flat) (hU : X.IsFiniteUniverse U)
     (h : Γ ⟶ Γ') (ν : X.parameters Γ.obj Γ.val.1.pairs → U) :
     (X.groundSolutions U B R).map h
-        (parametersEquivOfFlat hX hU Γ.val.2.1 (X.solvable_of_mem Γ) ν) =
-      parametersEquivOfFlat hX hU Γ'.val.2.1 (X.solvable_of_mem Γ')
+        (parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ) (X.solvable_of_mem Γ) ν) =
+      parametersEquivOfFlat hX hU Γ'.val.2.1 (admissible_univ Γ') (X.solvable_of_mem Γ')
         (ν ∘ (X.parameterBijection (X.pairs_eq_image h) (X.solvable_of_mem Γ)).symm) := by
   refine Subtype.ext (X.inclusionSubsts_injective U hU.subset_groundTerms ?_)
   refine (inclusionSubsts_groundSolutions_map hU.subset_groundTerms h _).trans ?_
   have e : (⟨X.inclusionSubsts U hU.subset_groundTerms
-        (parametersEquivOfFlat hX hU Γ.val.2.1 (X.solvable_of_mem Γ) ν).1,
-        (parametersEquivOfFlat hX hU Γ.val.2.1 (X.solvable_of_mem Γ) ν).2⟩ :
+        (parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ) (X.solvable_of_mem Γ) ν).1,
+        (parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ) (X.solvable_of_mem Γ) ν).2⟩ :
         (X.groundSolutions (groundTerms Symbol) B R).obj Γ) =
       X.parametersEquiv (X.solvable_of_mem Γ)
         fun w => ⟨ν w, hU.subset_groundTerms (ν w).2⟩ :=
@@ -643,10 +679,12 @@ theorem degree_residual_grounding_of_flat (hX : X.Flat) (hU : X.IsFiniteUniverse
         p = ((X.interactions B R).toGroupoidOver.degree Γ,
           ((X.residual Γ.obj Γ.val.1.pairs).groundInstance U ν).onPositions)} :=
   X.degree_residual_grounding_eq B R hU.subset_groundTerms
-    (fun Γ σ => residualGroundSubstOfFlat hX hU Γ.val.2.1 (X.solvable_of_mem Γ) σ)
-    (fun Γ σ => (groundInteractions_residuals_of_flat hX hU Γ.val.2.1
+    (fun Γ σ => residualGroundSubstOfFlat hX hU Γ.val.2.1 (admissible_univ Γ)
+      (X.solvable_of_mem Γ) σ)
+    (fun Γ σ => (groundInteractions_residuals_of_flat hX hU Γ.val.2.1 (admissible_univ Γ)
       (X.solvable_of_mem Γ)).2.1 σ)
-    fun Γ => residualGroundSubstOfFlat_surjective hX hU Γ.val.2.1 (X.solvable_of_mem Γ)
+    fun Γ => residualGroundSubstOfFlat_surjective hX hU Γ.val.2.1 (admissible_univ Γ)
+      (X.solvable_of_mem Γ)
 
 end Corollary
 
