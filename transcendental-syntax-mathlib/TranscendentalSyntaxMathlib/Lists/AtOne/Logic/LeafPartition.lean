@@ -45,13 +45,13 @@ tree `Γ` at the link of each leaf `i`, keeps the part `Γ_i` with the block tes
   (e) of the proof uses it, and so for a uniform point of `F` for any class of interpretations that
   contains that interpretation, among them the tight interpretations.
 
-Package declarations used: `LeafLink`, `exists_leafLink`, `LeafLink.eq_point`,
-`LeafLink.symbol_eq`, `literal_of_label_none`, `literal_of_label_some`, `link_literals`,
-`countProgramme_clause`, `indexConfiguration`, `indexConfiguration_of_none`,
-`indexConfiguration_of_some`, `exists_index_of_labelCount_pos`, `eq_of_labelCount_le_one`,
-`Configuration.literalCount_eq_countAt_out`, `Configuration.head_mem_heads`,
-`exists_getElem?_of_countAt_pos`, `countAt_pos_of_getElem?`, `literalAt_eq_true`,
-`LeafKind.IsSingle`, `pointAndAux_of_isSingle`, `mainClause_hypotheses` (from `LeafLinks`);
+Package declarations used: `LeafLink`, `exists_leafLink`, `LeafLink.eq_point`, `LeafLink.symbol_eq`,
+`literal_of_label_none`, `literal_of_label_some`, `link_literals`, `countProgramme_clause`,
+`indexConfiguration`, `indexConfiguration_of_none`, `indexConfiguration_of_some`,
+`exists_index_of_labelCount_pos`, `eq_of_labelCount_le_one`, `Configuration.head_mem_heads`,
+`exists_getElem?_of_countAt_pos`, `countAt_pos_of_getElem?`, `LeafKind.IsSingle`,
+`pointAndAux_of_isSingle`, `mainClause_hypotheses` (from `LeafLinks`);
+`Configuration.literalCount_eq_countAt_out`, `literalAt_eq_true` (from `AtOne.Series`);
 `Switching.leftmost` (from `Switchings`); `recordsCount_blockTests`, `exists_accepted_mainClause`,
 `points_shapeInterpretation`, `shapeInterpretation`, `shapeInterpretation_mem` (from
 `UniformRecords`); `uniformPoints`, `tightInterpretations` (from `Interpretations`); `kindMain`,
