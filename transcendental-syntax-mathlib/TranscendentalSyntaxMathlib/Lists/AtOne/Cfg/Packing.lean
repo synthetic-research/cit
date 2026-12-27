@@ -32,11 +32,10 @@ size list is one number `n`, and `G_n` is the group of the permutations of `n` p
 
 `Lists/AtOne/Cfg/PackingMorphisms.lean` reads these as morphisms of `Prog`.
 
-Package declarations used: `Series.execution_add_caps`, `Series.execution_add_caps_of_presents`,
-`capLiteral`, `cappedClause`, `capping`, `flatMap_finRange_eq_flatten_ofFn`,
-`item_rename_subst_of_vars`, `mem_capping_equations`, `mem_heads_of_mem_out`,
-`mk_literalsOn_append_offList`, `mk_map_rename_of_injective`, `mk_resolvent_capping`,
-`not_mem_offList`, `offList` (from `Lists/AtOne/Cappings.lean`);
+Package declarations used: `Series.execution_add_caps_of_presents`, `capLiteral`, `cappedClause`,
+`capping`, `flatMap_finRange_eq_flatten_ofFn`, `item_rename_subst_of_vars`, `mem_capping_equations`,
+`mem_heads_of_mem_out`, `mk_literalsOn_append_offList`, `mk_map_rename_of_injective`,
+`mk_resolvent_capping`, `not_mem_offList`, `offList` (from `Lists/AtOne/Cappings.lean`);
 `CfgCodes.eq_of_subst_singleCode_eq`, `CfgCodes.principal_singleCode`, `CfgCodes.singleCode`,
 `CfgCodes.subst_singleCode` (from `Lists/AtOne/Cfg/Codes.lean`); `CfgCodes.symmSeries` (from
 `Lists/AtOne/Cfg/Encoders.lean`); `CfgSeries`, `CfgSeries.single`, `CfgSeries.smul_apply`,
@@ -48,9 +47,7 @@ Package declarations used: `Series.execution_add_caps`, `Series.execution_add_ca
 `Programme.series`, `Programme.weight`, `Series`, `Series.execution`, `Configuration.heads`,
 `Configuration.mk_out`, `Configuration.out` (from `Lists/AtOne/Series.lean`); `Configuration`,
 `Configuration.mk`, `Configuration.mk_eq_mk`, `Configuration.mk_map_rename`,
-`Configuration.mk_perm`, `Variant` (from `Lists/ConfigurationAlgebra/Configuration.lean`);
-`Solvable`, `equations` (from `Lists/ConfigurationAlgebra/Matching.lean`); `Interaction` (from
-`Lists/Families/Interaction.lean`).
+`Configuration.mk_perm`, `Variant` (from `Lists/ConfigurationAlgebra/Configuration.lean`).
 
 Core declarations used: `Clause`, `FiniteUnification.Equation`, `FiniteUnification.FactorsThrough`,
 `FiniteUnification.Principal`, `FiniteUnification.Solves`, `Interaction`, `Interaction.Solvable`,
@@ -242,7 +239,6 @@ theorem pack_mk (a b : Sym) (K : Clause Sym) :
   rw [pack, ← packList_map_rename nil a b σ, packList_perm nil a b hσ]
 
 end PackingLists
-
 
 /-! ## Cappings of lists with one literal on `A` -/
 
@@ -660,7 +656,6 @@ theorem execution_packSeries_add_decSeries [DecidableEq Sym] {a b : Sym} (s : Si
     exact hab hb
 
 end DecodePack
-
 
 /-! ## Packing lists with their literals on `a` at the end -/
 
