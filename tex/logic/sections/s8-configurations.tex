@@ -1474,7 +1474,7 @@ linear logic.
 % for nonempty sequents with distinct leaves, at =[ ] by (S5) and at every
 % =lambda[ ] by the rescaling, and the converse of (2) at the foci that accept
 % two invertible scalars, and the composite law, the ladder and the extraction
-% of the ladder case, also in Lean, in one set of symbols; at 49957060:
+% of the ladder case, also in Lean, in one set of symbols; at 9b08c8e6:
 % Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one
 % induction,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
@@ -1493,7 +1493,7 @@ linear logic.
 % Contraction.AtOne.CfgMixNets.exists_deleteOn_eq_prod_pow, it has no plain
 % term, Contraction.AtOne.CfgMixNets.deleteOn_univ_eq_one, and each leaf has
 % literals in some configuration,
-% Contraction.AtOne.CfgMixNets.exists_mem_heads; at 1aa4567e, (S2), for the
+% Contraction.AtOne.CfgMixNets.exists_mem_heads; at 3990c474, (S2), for the
 % uniform points, at every focus that accepts [ ], with one atom read as a
 % ground type on a closed term c, the series w_t e^{[o^t(u)]} for u in U on the
 % side t and the free series on the other, Gr_+({c}) and Gr_-({c}) being P_0 and
@@ -1519,7 +1519,7 @@ linear logic.
 % of wires, Contraction.AtOne.CfgMixNets.exists_eq_prod_wires; the ground tests
 % are computed for distinct variables at the tested leaves only, so (b) and (b')
 % come first, from one tested leaf, with Gr_t({c, y}), and (a) and (a') after;
-% at b9f64174, (S3), for the same uniform points: the literals at one leaf l, in
+% at 6071001c, (S3), for the same uniform points: the literals at one leaf l, in
 % all configurations, share their variables with literals at one leaf pi(l),
 % chosen from one configuration, by the all-or-none choice of the one-leaf
 % ground test, Contraction.AtOne.CfgMixNets.exists_wiredLeaves, with one
@@ -1989,8 +1989,15 @@ multiple of a map. By~(3), $e^{\rho_{\mathrm{sw}}}$ is a uniform point at
 every $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$, and at every
 focus $\foc_F$ with at most three elements, $\foc_{1,\mu}$ among them.
 Containing a geometric progression of four terms does not make it fail,
-as $\{1, 2, 3, 4, 8\}$ shows, and from six elements on it can fail at a
-set that is no progression; without such progressions it holds up to
+as $\{1, 2, 3, 4, 8\}$ shows, and from six elements on it can fail at a set
+that is no progression:
+for $k \ge 0$, $\{1, 2, 4, 8\} \cup \{3 \cdot 2^i : 0 \le i \le k + 1\}$,
+which contains $1$, $2$ and $3$, and so is no progression, as $2^b \ne
+3^a$ for integers $a, b \ne 0$, has $k + 6$ elements and the
+factorisation $(\{1, 2\}, \{1, 4\} \cup \{3 \cdot 2^i : 0 \le i \le
+k\})$, which is not tight, as $2 \in \pol(\{1, 2\})$ is not in the
+second set, so that it fails there by~(2); without such progressions it
+holds up to
 eight elements, and fails at some sets of nine, such as the one
 in~(3). At the other nonempty foci, among them those that accept
 infinitely many multiples of $\emptyconf$, $\zs$ or an infinite multiple
@@ -2009,7 +2016,8 @@ promotion is a sum over numbers of copies. Merging $n$ copies of $B$ and
 splitting them again are inverse up to the symmetries; we make this
 exact, and then show that one lift, the count lift of
 Example~\ref{cfg:ex-lifts}(1), characterises every sequent ${!^d\alpha}
-\vdash \alpha^{\otimes m}$ with $d, m \ge 1$.
+\vdash \alpha^{\otimes m}$ with
+$d, m \ge 1$ at every focus that accepts a scalar other than $\zs$.
 
 For an object $B$ of $\Kar(\Cfg)$ and $n \ge 0$, let $\dup^{(n)}$ be the
 $n$-fold comultiplication of ${!B}$, defined as $\delta^{(n)}$ before
@@ -2037,8 +2045,10 @@ and ${!f} \circ J^B_n = J^C_n \circ f^{\otimes n}$ for every morphism $f
 % status: by hand, proof in the paper
 
 For $B = (R, \chi_1)$, $J^B_n$ merges $n$ one-literal copies into one
-configuration and divides by $n!$
-(Appendix~\ref{cfg:app-merging}). Iterating gives trees. Let $A :=
+configuration and divides by $n!$, up to the isomorphism between ${!B}$
+and the cofree comonoid $(R, \emptyconf, e^{\Delta_R})$ of
+Theorem~\ref{copying:thm-lafont}(1) (Appendix~\ref{cfg:app-merging}).
+Iterating gives trees. Let $A :=
 (\{\sy a\}, e^{w_{\sy a}})$ be the object of an atom, $B_j := {!^j A}$,
 and, for a point $u$ of $A$, $u_0 := u$ and $u_j := (u_{j - 1})^!$. We
 write $J_n$ and $Q_n$ for $J^A_n$ and $Q^A_n$. A \emph{tree of depth}~$0$ is a leaf, and a tree of depth $j \ge 1$ is a
@@ -3924,7 +3934,7 @@ each kind, every focus & ${!!\alpha} \vdash \alpha$ & for every lift, a uniform 
 each kind, every focus & MELL & the series of every proof is a uniform point, for every lift (Theorems~\ref{cfg:thm-sound} and~\ref{cfg:thm-sound-closure})\\
 \slack; a focus with an invertible scalar and another & unit-free MLL & uniform points are the series of proof nets (Theorem~\ref{cfg:thm-mll}(2))\\
 \slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & unit-free MLL & uniform points are the series $\lambda^{1 - \chi} e^\pi$ of mix nets (Theorem~\ref{cfg:thm-mll}(3))\\
-\slack; $\foc_F$, $F$ finite, all factorisations tight; the empty focus & intuitionistic MLL with units & a uniform point that is no proof (Theorem~\ref{cfg:thm-crossed}, Proposition~\ref{cfg:prop-imll-units}(5))\\
+\slack; $\foc_F$, $F$ finite nonempty, all factorisations tight; the empty focus & intuitionistic MLL with units & a uniform point that is no proof (Theorem~\ref{cfg:thm-crossed} and Remark~\ref{cfg:rem-mll-unit}, Proposition~\ref{cfg:prop-imll-units}(5))\\
 \slack; a focus with a scalar other than $\zs$ & ${!^d\alpha} \vdash \alpha^{\otimes m}$, $d, m \ge 1$ & the count lift: uniform points are the series of proofs (Theorem~\ref{cfg:thm-count-depth}(2))\\
 \slack; $\eqto{\zs}$, empty focus & ${!!\alpha} \vdash \alpha$ & the count lift has a uniform point that is no proof (Remark~\ref{cfg:rem-count-sharp})\\
 \slack; $\eqto{\lambda\emptyconf}$, $0 < \lambda < \infty$ & ${!!\alpha} \vdash {!\alpha}$ & every lift has a uniform point that is no proof (Theorem~\ref{cfg:thm-single-lifts}(2))\\

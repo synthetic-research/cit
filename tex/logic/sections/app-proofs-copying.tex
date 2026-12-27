@@ -1959,6 +1959,7 @@ induction both marginals satisfy the least lift. \qed
 \colon {!\Psi_1} \otimes \dots \otimes {!\Psi_k} \to \Psi$ is a morphism
 $f^\sharp$ into ${!\Psi}$ with
 \begin{leftdisplay}
+&\text{(P0)}\quad (g \circ \sigma)^\sharp = g^\sharp \circ \sigma,\\
 &\text{(P1)}\quad \der \circ f^\sharp = f,\\
 &\text{(P2)}\quad \weak \circ f^\sharp = \weak^{\otimes k}, \qquad \dup
   \circ f^\sharp = (f^\sharp \otimes f^\sharp) \circ \delta,\\
@@ -1968,12 +1969,14 @@ $f^\sharp$ into ${!\Psi}$ with
 \end{leftdisplay}
 where $\weak^{\otimes k}$ and $\delta$ are the counit and the
 comultiplication of the tensor of the comonoids $({!\Psi_i}, \weak,
-\dup)$, and $g \colon {!\Phi_1} \otimes \dots \otimes {!\Phi_l} \otimes
-{!\Psi}^{\otimes n} \to \Phi$. Over $\Kar(\Cfg)$, $f^\sharp$ is the
+\dup)$, $g \colon {!\Phi_1} \otimes \dots \otimes {!\Phi_l} \otimes
+{!\Psi}^{\otimes n} \to \Phi$, and $\sigma$ is a symmetry that permutes
+the factors of the source of $g$. Over $\Kar(\Cfg)$, $f^\sharp$ is the
 morphism of comonoids with (P1) (Theorem~\ref{copying:thm-lafont}(5) and
-Corollary~\ref{cfg:cor-free-exponential}), and (P3) holds as both sides
-are morphisms of comonoids with the same dereliction
-(Appendix~\ref{cfg:app-cut}, case~(c)). Over $\Kar(\Prog)$, $f^\sharp =
+Corollary~\ref{cfg:cor-free-exponential}), and (P0) and (P3) hold as both
+sides are morphisms of comonoids with the same dereliction, $\sigma$ being
+an isomorphism of comonoids (Appendix~\ref{cfg:app-cut}, case~(c)). Over
+$\Kar(\Prog)$, $f^\sharp =
 \pk_S(f) = J(\tilde f)$, where $\tilde f \colon N\Psi_1 \times \dots
 \times N\Psi_k \to N\Psi$ is the morphism of $\Kar(\Kc)$ that corresponds
 to $f$ under $J \dashv N$ (Subsection~\ref{copying:mell}). Then (P1) holds
@@ -1986,14 +1989,17 @@ Appendix~\ref{copying:app-exponential}); this gives (P2). The bijection
 of the adjunction is natural in the source: $g \circ J(h)$ corresponds to
 $\tilde g \circ h$ for every morphism $h$ of $\Kar(\Kc)$. With $h :=
 \mathrm{id} \times \tilde f^{\times n}$, for which $J(h) = \mathrm{id}
-\otimes (f^\sharp)^{\otimes n}$, this is (P3). Below, the exponential
-enters only through (P1), (P2) and (P3).
+\otimes (f^\sharp)^{\otimes n}$, this is (P3); with $h := \tilde\sigma$,
+the symmetry of the product with $J(\tilde\sigma) = \sigma$, as $J$ is
+strict symmetric monoidal (Lemma~\ref{lem:cartesian}(2)), it is (P0).
+Below, the exponential enters only through (P0) to~(P3).
 
 \emph{Part~(2).} Over $\Kar(\Cfg)$ it is Lemma~\ref{cfg:lem-cut}. Its
 proof in Appendix~\ref{cfg:app-cut} uses the exponential only through
-(P3), in case~(c) for a promotion, where cofreeness gives uniqueness,
-through (P1), in~(d4), and through (P2), in~(d5) and~(d6); every other
-equation there holds in every symmetric monoidal closed category.
+(P0) and (P3), in case~(c) for a promotion, where cofreeness gives
+uniqueness, through (P1), in~(d4), and through (P2), in~(d5) and~(d6);
+every other equation there holds in every symmetric monoidal closed
+category.
 $\Kar(\Prog)$ is one, being compact closed (Lemma~\ref{lem:karoubi}(1)),
 with $A \multimap B$ on $\lb A \rb^* \otimes \lb B \rb$. The rule-by-rule
 reading there is the series of the translation into the one-sided
@@ -2037,8 +2043,10 @@ multiple cut $\mathrm{Cut}_n(\pi_1, \pi_2)$, of ${\vdash} \Gamma^n,
 own copy of $\pi_1$ \cite[p.~11]{Bierman1994}; over $\Kar(\Prog)$ every
 copy of a subproof, here and below, carries fresh packed symbols, and its
 series is that of the subproof with its packed symbols renamed. The
-multiple cut occurs only with $n = 1$ or $A = {!B}$, and every step below
-keeps this so. Read $\pi_1$ as
+multiple cut occurs only with $n = 1$ or $A = {!B}$, as a cut of the
+proof has $n = 1$, and each step below creates multiple cuts on $A$ with
+at most $n$ copies, except~(d6), where $A = {!B}$, and cuts of one copy
+on smaller formulas. Read $\pi_1$ as
 $f \colon \lb \Gamma^* \rb \to \lb A \rb$ and $\pi_2$ as $g \colon \lb A
 \rb^{\otimes n} \otimes \lb \Delta_1^* \rb \to \lb \Delta_2 \rb$, for a
 split of $\Delta$ into $\Delta_1$ and $\Delta_2$; the multiple cut reads
@@ -2088,11 +2096,13 @@ omitting a cut of no copy, by the interchange law, $\mu$ again moving out.
 If it is a promotion, of a proof $\pi'_2$ of ${\vdash} {?\Delta'},
 ({?B^*})^n, D$, then $A = {!B}$ by the orientation, and $\pi_1$ is the
 promotion of some $\pi'_1$ of ${\vdash} {?\Gamma'}, B$. With $g' \colon \lb
-{!\Delta'^*} \rb \otimes {!\lb B \rb}^{\otimes n} \to \lb D \rb$ and $f_1
-\colon \lb {!\Gamma'^*} \rb \to \lb B \rb$ the readings of $\pi'_2$ and
-$\pi'_1$, the multiple cut becomes the promotion of $\mathrm{Cut}_n(\pi_1,
-\pi'_2)$, of context ${?\Delta'}, {?\Gamma'}^n$, by (P3) for $g'$ and
-$f_1$; a box enters a box only through its principal door.
+{!\Delta'^*} \rb \otimes {!\lb B \rb}^{\otimes n} \to \lb D \rb$, the
+reading of $\pi'_2$ after a symmetry, and $f_1 \colon \lb {!\Gamma'^*}
+\rb \to \lb B \rb$ that of $\pi'_1$, the multiple cut becomes the
+promotion of $\mathrm{Cut}_n(\pi_1, \pi'_2)$, of context ${?\Delta'},
+{?\Gamma'}^n$, by (P3) for $g'$ and $f_1$, and by (P0) for that symmetry
+and the one that orders the context of the cut; a box enters a box only
+through its principal door.
 
 \emph{(d) Both rules introduce $A$.} By (a) and~(b), $A$ is not an atom.
 Except in (d6), when $n \ge 2$ the other $n - 1$ copies are first removed
