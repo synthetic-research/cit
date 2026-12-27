@@ -300,7 +300,7 @@ theorem orderAtMostTwo_classContraction (h2 : K.Natural) (h3 : K.Local) (B : Set
     congr 1
     exact sum_congr rfl fun r hr => K.fusionClass_mul h2 h3 (mem_filter.1 hr).1 y z
 
-/-- `D_B(1) = 0` (Proposition 3.11, ALG-019). -/
+/-- `D_B(1) = 0`, as the bracket is a derivation (Proposition 3.11, ALG-019). -/
 theorem classContraction_one (h2 : K.Natural) (h3 : K.Local) (B : Set Sym) :
     K.classContraction B 1 = 0 :=
   (K.orderAtMostTwo_classContraction h2 h3 B).map_one

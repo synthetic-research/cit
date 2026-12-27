@@ -86,8 +86,8 @@ theorem orderAtMostTwo_of_leibniz {D : A → A} (hD : ∀ x y, D (x * y) = D x *
 
 variable {D : A → A}
 
-/-- An operator of order at most two sends `1` to `0`: the condition `D(1) = 0` of Proposition 3.11
-follows from the bracket being a derivation. -/
+/-- An operator of order at most two sends `1` to `0`, as the paragraph before Proposition 3.11
+says: `D(1) = 0` follows from the bracket being a derivation. -/
 theorem OrderAtMostTwo.map_one (h : OrderAtMostTwo D) : D 1 = 0 := by
   have h1 := h 1 1 1
   simp only [fusionBracket, mul_one, one_mul] at h1
