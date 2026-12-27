@@ -156,17 +156,20 @@ instance hasRightDual (P : Karoubi C) [HasRightDual P.X] : HasRightDual P where
     (rightAdjointMate_comp_evaluation P.p)
 
 /-- The left dual `(ᘁR, ᘁφ)` of `(R, φ)`: `ᘁφ`, the left adjoint mate of `φ`, is an idempotent
-of `ᘁR`, as mates compose in the opposite order. It is Paper III's dual `(R*, φ)`, with `φ` read
-as a morphism `R* → R*`. -/
+of `ᘁR`, as mates compose in the opposite order. It is Paper III's dual `(R*, φ*)`, `φ*` the
+transpose. For `Prog`, `φ*` is `φ` read as a morphism `R* → R*`
+(`InterfaceProg.transpose_eq_leftAdjointMate`, `InterfaceProg.toSym_transpose`); for `Cfg` this
+is by hand. -/
 abbrev leftDualObj (P : Karoubi C) [HasLeftDual P.X] : Karoubi C where
   X := ᘁP.X
   p := leftAdjointMate P.p
   idem := by rw [← comp_leftAdjointMate, P.idem]
 
-/-- **`(ᘁR, ᘁφ)` is a left dual of `(R, φ)`** (Lemma 7.3 (1), the dual `(R, φ)* := (R*, φ)`): the
-left adjoint mate of `φ` slides along the unit and the counit of `ᘁR` and `R` (Mathlib's
-`coevaluation_comp_leftAdjointMate` and `leftAdjointMate_comp_evaluation`), as the paper's
-transpose `φ*` slides along `cup_R`. -/
+/-- **`(ᘁR, ᘁφ)` is a left dual of `(R, φ)`** (Lemma 7.3 (1), Paper III's dual `(R*, φ*)`, `φ*`
+the transpose; for `Prog`, `φ*` is `φ` read as a morphism `R* → R*`, and for `Cfg` this is by
+hand): the left adjoint mate of `φ` slides along the unit and the counit of `ᘁR` and `R`
+(Mathlib's `coevaluation_comp_leftAdjointMate` and `leftAdjointMate_comp_evaluation`), as the
+paper's transpose `φ*` slides along `cup_R`. -/
 instance hasLeftDual (P : Karoubi C) [HasLeftDual P.X] : HasLeftDual P where
   leftDual := leftDualObj P
   exact := exactPairing (leftDualObj P) P (coevaluation_comp_leftAdjointMate P.p)

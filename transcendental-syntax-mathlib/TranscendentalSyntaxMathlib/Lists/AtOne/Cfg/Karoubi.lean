@@ -2,13 +2,15 @@ import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Interfaces
 
 /-!
-# Kar(Cfg), the Karoubi envelope of Cfg, with its sums
+# Kar(Cfg), the Karoubi envelope of Cfg, with its duals and sums
 
 Paper III (Logic) at main 53df42cb, Section 8.2, the paragraph before Theorem 8.5 (LOG-129): "The
 Karoubi envelope `Kar(Cfg)` is built as in Section 7.1. Its unit is `(I, [ ])`, as `id_I = [ ]`,
 so a point of `(R, φ)` is a point `u` of `R` with `φ ∘ u = u`, and a test a test `x` with
-`x ∘ φ = x`. ... with `(R, φ) ⊗ (S, ψ) := (R ⊗ S, φ · ψ)` ... Its hom-sets are closed under the
-sums and multiples of Theorem 8.3 (2)."
+`x ∘ φ = x`. It is compact closed, with `(R, φ) ⊗ (S, ψ) := (R ⊗ S, φ · ψ)` and
+`(R, φ)* := (R*, φ)`, as `Kar(Prog)` is in Lemma 7.3 (1): the Karoubi envelope of a compact
+closed category is compact closed. Its hom-sets are closed under the sums and multiples of
+Theorem 8.3 (2)."
 
 * **The category** (`KarCfg`): Mathlib's `Karoubi` of Paper III's `Cfg` on its own interfaces
   (`InterfaceCfg`). For `Sym` infinite it is symmetric monoidal by the general construction of
