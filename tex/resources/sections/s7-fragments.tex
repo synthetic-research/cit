@@ -2371,7 +2371,12 @@ So the flows of all the words of a doubling machine are defined, and the
 right argument of the flow of a word $w$ that contains a letter other than
 $S$ is $u(T_w(0))$, up to renaming.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: Contraction.GradedFlows.MachineFlow.levels, with u(k)
+% renamed apart as any variant of u(k) with no variable of t or t'; the
+% words, Contraction.GradedFlows.DoublingMachine.exists_flowOf and
+% Contraction.GradedFlows.DoublingMachine.variant_of_flowOf; and the claims
+% before the lemma, Contraction.GradedFlows.machineFlow_swap and
+% Contraction.GradedFlows.DoublingMachine.partners, at main 107b26d2
 
 Under the unifier, a whole slot takes the term at its slot of $u(k)$, and a
 pair slot with $k_s \ge 1$ splits that term into its two halves
