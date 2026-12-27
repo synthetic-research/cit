@@ -1815,9 +1815,10 @@ of Baire, of the set cannot be dropped. Nor is $m_D$ bounded on one side
 near $0$, although it vanishes at every rational point.
 \end{example}
 % status: partly Lean: for every nonzero derivation D of the reals over Q,
-% with P as Contraction.Words.derivationNonpos, on which m_D <= 0: neither
-% P nor its complement in (0, 1) contains a measurable set of positive
-% measure, Contraction.Words.volume_eq_zero_of_subset_derivationNonpos and
+% with P as Contraction.Words.derivationNonpos, on which m_D <= 0,
+% Contraction.Words.measurement_nonpos_of_mem: neither P nor its
+% complement in (0, 1) contains a measurable set of positive measure,
+% Contraction.Words.volume_eq_zero_of_subset_derivationNonpos and
 % Contraction.Words.volume_eq_zero_of_subset_derivationPos; P has full outer
 % measure, Contraction.Words.volume_derivationNonpos; P is not meagre,
 % Contraction.Words.not_isMeagre_derivationNonpos; so some function that
@@ -2000,27 +2001,48 @@ bound of Corollary~\ref{prop:classical-signed}, whose second proof gives
 the conclusion directly.
 \end{remark}
 % status: partly Lean: for values in a real Banach space, with the test
-% read in norm, Contraction.Words.MergingKeepsIn, at main 5a3c791a: from
-% Theorem thm:classical-general, m passes the test exactly when m = m_A for
-% an additive A summable in norm, Contraction.Words.mergingKeepsIn_iff_additive,
-% at main a5e3e02f, and then A = A_m on (0, 1),
-% Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn, at main a5e3e02f;
-% the law of Theorem thm:classical-logarithmic,
-% Contraction.Words.MergingKeepsIn.logarithmic_law, at main 5a3c791a; for a
-% set of functionals that separates points, each of which takes m to some
-% -c log(1 - x), m(x) = -log(1 - x) v,
+% read in norm, Contraction.Words.MergingKeepsIn, at main 5a3c791a, and
+% summability in norm, Contraction.Words.AdmissibleIn, at main a5e3e02f;
+% (1) of Theorem thm:classical-general: the series of A_m, as
+% Contraction.Words.generatorIn, converges absolutely,
+% Contraction.Words.MergingKeepsIn.summable_generatorIn; A_m(a + b) =
+% A_m(a) + A_m(b) for positive a and b with a + b < 1,
+% Contraction.Words.MergingKeepsIn.generatorIn_add, so A_m extends to an
+% additive map, Contraction.Words.exists_additive_of_add, all at main
+% a5e3e02f, in at most one way, Contraction.Words.addMonoidHom_ext_Ioo, at
+% 088e0611; m = m_B, with m_B as Contraction.Words.ofGeneratorIn, for every
+% B summable in norm that agrees with A_m on (0, 1),
+% Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn, at main a5e3e02f;
+% (2) of it, its first sentence: m_A converges absolutely,
+% Contraction.Words.AdmissibleIn.summable_norm_pow, it passes the test,
+% Contraction.Words.AdmissibleIn.mergingKeepsIn, and A_{m_A} = A on
+% (0, 1), Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn, at main
+% a5e3e02f; m passes the test exactly when m = m_A for an additive A
+% summable in norm, Contraction.Words.mergingKeepsIn_iff_additive, at main
+% a5e3e02f, and such an A is the extension of A_m, by
+% Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn and
+% Contraction.Words.addMonoidHom_ext_Ioo, so the extension is summable;
+% the first sentence of Theorem thm:classical-logarithmic,
+% Contraction.Words.MergingKeepsIn.logarithmic_law, at main 5a3c791a;
+% Theorem thm:classical-regularity through functionals: for a set of
+% functionals that separates points, each of which takes m to some
+% -c log(1 - x), m(x) = -log(1 - x) v with v = m(1 - 1/e),
 % Contraction.Words.eq_smul_neg_log_of_separating, at main 5a3c791a, where
-% each such phi o m passes the test, Contraction.Words.MergingKeepsIn.comp,
-% at main 5a3c791a; a bound on the norm on a measurable set of positive
-% measure, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure, at
-% main 5a3c791a; under the power bound, by the second proof,
+% each phi o m passes the test, Contraction.Words.MergingKeepsIn.comp, at
+% main 5a3c791a; under a bound on the norm on a measurable set of positive
+% measure, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure, and
+% on a set with the property of Baire that is not meagre,
+% Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire, at main
+% 5a3c791a; under the power bound, by the second proof,
 % Contraction.Words.measurements_any_sign, at main 2bda7da9;
 % departures, one line each:
 % m is a function on the reals of which only the values on (0, 1) are used;
 % a measurable set is a null-measurable set of the Lebesgue measure;
-% by hand: the other parts of Theorems thm:classical-general and
-% thm:classical-logarithmic with values in the space; the step from a
-% one-sided bound on phi o m to its form, by Theorem thm:classical-regularity
+% the case of a set with the property of Baire goes beyond the remark;
+% by hand: in the space, the converse in (2) of Theorem
+% thm:classical-general, the linearity of its bijection and the second
+% sentence of Theorem thm:classical-logarithmic; the step from a one-sided
+% bound on each phi o m to its form, by Theorem thm:classical-regularity
 % for phi o m; that v is unique; proof in the remark
 
 \paragraph{Length.} Proposition~\ref{prop:goi-forced} and the theorems
