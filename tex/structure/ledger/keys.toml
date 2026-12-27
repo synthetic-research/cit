@@ -645,7 +645,7 @@ retired = "moved to the record (Structure: the record)"
 
 [STR-187]
 label = "context:lem-labels"
-retired = "merged into context:lem-required-labels (STR-278) and the remark after it"
+retired = "merged into context:lem-required-labels (STR-278) and the remark after it, whose conclusion is also plain:values-decide (STR-142), part (4b)"
 
 [STR-188]
 label = "context:lem-gluing"

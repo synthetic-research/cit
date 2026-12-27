@@ -81,10 +81,10 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-136](#str-136) | Definition 6.1 | Plain staging |  |  | [sections/s6-plain.tex:38](../sections/s6-plain.tex#L38) |
 | [STR-138](#str-138) | Definition 6.2 | Conditions on a staging |  |  | [sections/s6-plain.tex:127](../sections/s6-plain.tex#L127) |
 | [STR-142](#str-142) | Lemma 6.3 | What acceptance reads | partly Lean | 5 | [sections/s6-plain.tex:170](../sections/s6-plain.tex#L170) |
-| [STR-143](#str-143) | Theorem 6.4 | Plain staging under completeness | partly Lean | 13 | [sections/s6-plain.tex:289](../sections/s6-plain.tex#L289) |
-| [STR-159](#str-159) | Fact 6.5 | Structural maximality is maximality | Lean | 3 | [sections/s6-plain.tex:444](../sections/s6-plain.tex#L444) |
-| [STR-160](#str-160) | Theorem 6.6 | Structural maximality is not a functor | by hand |  | [sections/s6-plain.tex:490](../sections/s6-plain.tex#L490) |
-| [STR-163](#str-163) | Corollary 6.7 | Plain staging under structural maximality | Lean | 8 | [sections/s6-plain.tex:569](../sections/s6-plain.tex#L569) |
+| [STR-143](#str-143) | Theorem 6.4 | Plain staging under completeness | partly Lean | 13 | [sections/s6-plain.tex:290](../sections/s6-plain.tex#L290) |
+| [STR-159](#str-159) | Fact 6.5 | Structural maximality is maximality | Lean | 3 | [sections/s6-plain.tex:445](../sections/s6-plain.tex#L445) |
+| [STR-160](#str-160) | Theorem 6.6 | Structural maximality is not a functor | by hand |  | [sections/s6-plain.tex:491](../sections/s6-plain.tex#L491) |
+| [STR-163](#str-163) | Corollary 6.7 | Plain staging under structural maximality | Lean | 8 | [sections/s6-plain.tex:570](../sections/s6-plain.tex#L570) |
 | [STR-007](#str-007) | Lemma A.1 | Principal unifiers | by hand |  | [sections/app-proofs-calculus.tex:105](../sections/app-proofs-calculus.tex#L105) |
 | [STR-008](#str-008) | Fact A.2 | Staged unification | Lean | 3 | [sections/app-proofs-calculus.tex:146](../sections/app-proofs-calculus.tex#L146) |
 | [STR-010](#str-010) | Fact A.3 | Complementarity descends from instances | Lean | 1 | [sections/app-proofs-calculus.tex:176](../sections/app-proofs-calculus.tex#L176) |
@@ -1709,7 +1709,7 @@ of Lemma~\ref{lem:substitution}.
 
 - Label `thm:substitution`; [sections/s4-polynomial.tex:460–479](../sections/s4-polynomial.tex#L460); Section 4.3 (Staging is substitution of polynomials).
 - Proofs: [sections/app-proofs-polynomial.tex:383–460](../sections/app-proofs-polynomial.tex#L383).
-- Status: partly Lean: for a requirement R and multiplicity functions m and m', (1) and (2) at (m, R), (m', R) and (m + m', R), through Contraction.ContractionSystem.multiplicitySelection_add, Contraction.ContractionSystem.staging_is_substitution, with the expansion of shapes Contraction.ContractionSystem.expandShapes, the expansion morphism Contraction.ContractionSystem.expansionMorphism, whose ε̂ is Contraction.ContractionSystem.expansionLeaves, and Θ_X, Contraction.ContractionSystem.substExpand; and for every three selections σ, σ' and τ with σ · σ' = τ, Contraction.ContractionSystem.substitution_of_mul, which gathers Contraction.ContractionSystem.expandShapes_isEquivalence, Contraction.ContractionSystem.substExpand_isEquivalence, Contraction.ContractionSystem.substExpand_keeps, Contraction.ContractionSystem.substExpand_naturality and Contraction.ContractionSystem.substExpand_comp_polyExtToInt; the closing sentence is (1); at main 95884f02; by hand: the stellar form, through Lemma staging:lem:stellar-reading, and the groupoids over R_c of Definition def:over whose hom-sets are not all finite, proof in the paper; not stated in Lean: the links of the explicit description of ε after Definition def:expansion-morphism, with the marks m_f + c'(λ) of the free outer links; its instances, labelled lists and action on morphisms are Contraction.ContractionSystem.expansionLeaves and Contraction.ContractionSystem.expansion_input_eq. There the theorem is read in the form of the contraction systems, as Theorem thm:representation is: for every contraction system with (C1)–(C4), with R_k in place of R_c, (m, R) being Contraction.ContractionSystem.multiplicitySelection, (m, R) giving no marks to the pairs of types that are not complementary, Expand being Contraction.ContractionSystem.expandMult, pairs and marks in place of links and stage marks, and every groupoid X over R_k as Section staging:sec:systems defines them, with finite hom-sets, weights and degrees, so that Θ_X keeps weights and degrees for each of them; ε̂ is given by its maps of fibres, the identity on the pairs (v, u), as Definition def:cartesian is read for Lemma lem:cartesian; ε_{m,m'} is a value of Contraction.GroupoidPolynomial.CartesianMorphism; the naturality and the formula are equalities of maps over R_k, functor and natural isomorphism; and ε and Θ_X are equivalences of groupoids, functors that are full, faithful and essentially surjective
+- Status: partly Lean: for a requirement R and multiplicities m and m', (1) and (2) at (m, R), (m', R) and (m + m', R), through Contraction.ContractionSystem.multiplicitySelection_add, Contraction.ContractionSystem.staging_is_substitution, with the expansion of shapes Contraction.ContractionSystem.expandShapes, the expansion morphism Contraction.ContractionSystem.expansionMorphism, whose ε̂ is Contraction.ContractionSystem.expansionLeaves, and Θ_X, Contraction.ContractionSystem.substExpand; and for every three selections σ, σ' and τ with σ · σ' = τ, Contraction.ContractionSystem.substitution_of_mul, which gathers Contraction.ContractionSystem.expandShapes_isEquivalence, Contraction.ContractionSystem.substExpand_isEquivalence, Contraction.ContractionSystem.substExpand_keeps, Contraction.ContractionSystem.substExpand_naturality and Contraction.ContractionSystem.substExpand_comp_polyExtToInt; the closing sentence is (1); at main 95884f02; by hand: the stellar form, through Lemma staging:lem:stellar-reading, and the groupoids over R_c of Definition def:over whose hom-sets are not all finite, proof in the paper; not stated in Lean: the links of the explicit description of ε at the start of the proof in Appendix polynomial:app:substitution, with the marks m_f + c'(λ) of the free outer links; its instances, labelled lists and action on morphisms are Contraction.ContractionSystem.expansionLeaves and Contraction.ContractionSystem.expansion_input_eq. There the theorem is read in the form of the contraction systems, as Theorem thm:representation is: for every contraction system with (C1)–(C4), with R_k in place of R_c, (m, R) being Contraction.ContractionSystem.multiplicitySelection, (m, R) giving no marks to the pairs of types that are not complementary, Expand being Contraction.ContractionSystem.expandMult, pairs and marks in place of links and stage marks, and every groupoid X over R_k as Section staging:sec:systems defines them, with finite hom-sets, weights and degrees, so that Θ_X keeps weights and degrees for each of them; ε̂ is given by its maps of fibres, the identity on the pairs (v, u), as Definition def:cartesian is read for Lemma lem:cartesian; ε_{m,m'} is a value of Contraction.GroupoidPolynomial.CartesianMorphism; the naturality and the formula are equalities of maps over R_k, functor and natural isomorphism; and ε and Θ_X are equivalences of groupoids, functors that are full, faithful and essentially surjective
 - Lean: [`Contraction.ContractionSystem.multiplicitySelection_add`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L152), [`Contraction.ContractionSystem.staging_is_substitution`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L487), [`Contraction.ContractionSystem.expandShapes`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L237), [`Contraction.ContractionSystem.expansionMorphism`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L267), [`Contraction.ContractionSystem.expansionLeaves`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L243), [`Contraction.ContractionSystem.substExpand`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L288), [`Contraction.ContractionSystem.substitution_of_mul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L459), [`Contraction.ContractionSystem.expandShapes_isEquivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L279), [`Contraction.ContractionSystem.substExpand_isEquivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L390), [`Contraction.ContractionSystem.substExpand_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L293), [`Contraction.ContractionSystem.substExpand_naturality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L406), [`Contraction.ContractionSystem.substExpand_comp_polyExtToInt`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L368), [`Contraction.ContractionSystem.expansion_input_eq`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingSubstitution.lean#L251), [`Contraction.ContractionSystem.multiplicitySelection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L132), [`Contraction.ContractionSystem.expandMult`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L586), [`Contraction.GroupoidPolynomial.CartesianMorphism`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialMorphisms.lean#L205).
 - Cites: [Theorem 4.7](#str-095), [Theorem 3.15](#str-076), [Lemma A.27](#str-093), [Lemma A.26](#str-091), [Definition 4.5](#str-092), [Lemma A.25](#str-089).
 - Fingerprint `217dd0e8daa8d5ca`, proofs `6d0ebc5cdcd6b4a8`.
@@ -2314,7 +2314,7 @@ Let $A \subseteq B$, and fix a completion $\gamma$.
 
 - Label `plain:values-decide`; [sections/s6-plain.tex:170–210](../sections/s6-plain.tex#L170); Section 6.2 (Under completeness).
 - Proofs: [sections/app-proofs-plain.tex:14–57](../sections/app-proofs-plain.tex#L14).
-- Status: partly Lean: (4b) for programmes whose groups are trivial, with X^cp Contraction.requireAll X and Z^v the embedding Programme.embed of the values of Z, whose requirement the completion replaces: the same accepted interactions, Contraction.accepted_union_embed_values_iff; equal residuals, Contraction.residual_union_embed_values; the same weights and degrees, Contraction.gradedWeightedExecution_union_embed_values; the isomorphisms of interactions do not depend on the programme, at main 6afc9a01; by hand: (1)-(4), (4a), and (4b) for programmes with groups, proof in the paper
+- Status: partly Lean: (4b) for programmes whose groups are trivial, with X^cp Contraction.requireAll X and Z^v the embedding Programme.embed of the values of Z, whose requirement the completion replaces: the same accepted interactions, Contraction.accepted_union_embed_values_iff; equal residuals, Contraction.residual_union_embed_values; the same weights and degrees, Contraction.gradedWeightedExecution_union_embed_values; the isomorphisms of interactions do not depend on the programme, at main 6afc9a01; by hand: (1)-(3), the first part of (4), (4a), and (4b) for programmes with groups, proof in the paper
 - Lean: [`Contraction.requireAll`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean#L372), [`Programme.embed`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Programmes.lean#L845), [`Contraction.accepted_union_embed_values_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean#L481), [`Contraction.residual_union_embed_values`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean#L489), [`Contraction.gradedWeightedExecution_union_embed_values`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean#L500).
 - Cites: [Definition 2.6](#str-018), [Fact A.3](#str-010), [Definition 2.14](#str-026), [Proposition 2.18](#str-033), [Definition 2.20](#str-038).
 - Cited by: [Theorem 6.4](#str-143).
@@ -2366,7 +2366,7 @@ and $\selr$ a requirement.
 
 <a id="str-143"></a>
 
-- Label `thm:closure`; [sections/s6-plain.tex:289–323](../sections/s6-plain.tex#L289); Section 6.2 (Under completeness).
+- Label `thm:closure`; [sections/s6-plain.tex:290–324](../sections/s6-plain.tex#L290); Section 6.2 (Under completeness).
 - Proofs: [sections/app-proofs-plain.tex:68–201](../sections/app-proofs-plain.tex#L68).
 - Status: partly Lean: (1); (2) under private, and its inclusion; (3); at main 8438f77d: Staging.sameResolvents_twoStages_closed, Staging.sameResolvents_closed, Staging.exists_variant_direct_closed, Staging.sameCounts_closed, Staging.sameCounts_twoStages_closed, Staging.RigidSecondStage, Staging.expandClosed_surjective, Staging.exists_list_of_expandClosed_eq, Staging.finiteClasses_iff_closed, Staging.oneClass_iff_closed, Staging.isTree_of_finiteClasses_closed, Staging.bijective_of_finiteClasses_closed, Staging.sameCounts_closed_of_finiteClasses; by hand: (2) when no literal of P on A has a partner in Q, and (4), proof in the paper
 - Lean: [`Staging.sameResolvents_twoStages_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L326), [`Staging.sameResolvents_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L200), [`Staging.exists_variant_direct_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L190), [`Staging.sameCounts_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L194), [`Staging.sameCounts_twoStages_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L385), [`Staging.RigidSecondStage`](../../../transcendental-syntax/TranscendentalSyntax/Staging/StagingBySymbols.lean#L346), [`Staging.expandClosed_surjective`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Surjection.lean#L230), [`Staging.exists_list_of_expandClosed_eq`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Fibres.lean#L444), [`Staging.finiteClasses_iff_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L244), [`Staging.oneClass_iff_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L265), [`Staging.isTree_of_finiteClasses_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L183), [`Staging.bijective_of_finiteClasses_closed`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L252), [`Staging.sameCounts_closed_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L218).
@@ -2413,7 +2413,7 @@ No finiteness is assumed in~(1), (2) and~(4).
 
 <a id="str-159"></a>
 
-- Label `fact:maximality`; [sections/s6-plain.tex:444–449](../sections/s6-plain.tex#L444); Section 6.3 (Stellar resolution and structural maximality).
+- Label `fact:maximality`; [sections/s6-plain.tex:445–450](../sections/s6-plain.tex#L445); Section 6.3 (Stellar resolution and structural maximality).
 - Proofs: [sections/app-proofs-plain.tex:210–237](../sections/app-proofs-plain.tex#L210).
 - Status: Lean Interaction.complete_maximal_iff, ES2022.Diagram.saturated_iff_complete, ES2022.Diagram.saturated_iff_not_strictlyExtends, at main 8438f77d
 - Lean: [`Interaction.complete_maximal_iff`](../../../transcendental-syntax/TranscendentalSyntax/Execution/Maximality.lean#L275), [`ES2022.Diagram.saturated_iff_complete`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Correspondence.lean#L1010), [`ES2022.Diagram.saturated_iff_not_strictlyExtends`](../../../transcendental-syntax/TranscendentalSyntax/Sources/Correspondence.lean#L995).
@@ -2430,8 +2430,8 @@ admissible on $A$, extends $\delta$ strictly.
 
 <a id="str-160"></a>
 
-- Label `thm:not-functor`; [sections/s6-plain.tex:490–501](../sections/s6-plain.tex#L490); Section 6.3 (Stellar resolution and structural maximality).
-- Proofs: [sections/s6-plain.tex:504–514](../sections/s6-plain.tex#L504).
+- Label `thm:not-functor`; [sections/s6-plain.tex:491–502](../sections/s6-plain.tex#L491); Section 6.3 (Stellar resolution and structural maximality).
+- Proofs: [sections/s6-plain.tex:505–515](../sections/s6-plain.tex#L505).
 - Status: by hand, proof in the paper
 - Fingerprint `06979de35bd21f41`, proofs `2101fd2ee768f2ea`.
 
@@ -2452,8 +2452,8 @@ $Y \mapsto \Res(Y_A)$ is not monotone along $\Progsub$:
 
 <a id="str-163"></a>
 
-- Label `cor:surjection`; [sections/s6-plain.tex:569–582](../sections/s6-plain.tex#L569); Section 6.3 (Stellar resolution and structural maximality).
-- Proofs: [sections/s6-plain.tex:590–600](../sections/s6-plain.tex#L590).
+- Label `cor:surjection`; [sections/s6-plain.tex:570–583](../sections/s6-plain.tex#L570); Section 6.3 (Stellar resolution and structural maximality).
+- Proofs: [sections/s6-plain.tex:591–601](../sections/s6-plain.tex#L591).
 - Status: Lean Staging.sameResolvents_maximal, Staging.exists_surjective_with_maximal, Staging.exists_injective_with_maximal, Staging.exactlyWith_le_maximal, Staging.sameCounts_maximal, Staging.exists_bijective_with_maximal, Staging.sameCounts_maximal_of_finiteClasses, Staging.exists_bijective_with_maximal_of_finiteClasses, at main 8438f77d
 - Lean: [`Staging.sameResolvents_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L272), [`Staging.exists_surjective_with_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L283), [`Staging.exists_injective_with_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L310), [`Staging.exactlyWith_le_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Counting.lean#L325), [`Staging.sameCounts_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L333), [`Staging.exists_bijective_with_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L346), [`Staging.sameCounts_maximal_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L361), [`Staging.exists_bijective_with_maximal_of_finiteClasses`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L376).
 - Cites: [Theorem A.49](#str-162), [Proposition A.50](#str-166).
@@ -4003,9 +4003,9 @@ is, when no literal of $P$ on $A$ that has a partner in $P$ has one in
 $Q$: the condition \cond{separated} of Section~\ref{sec:plain}.
 ```
 
-### sections/s6-plain.tex:364
+### sections/s6-plain.tex:365
 
-- [sections/s6-plain.tex:364–378](../sections/s6-plain.tex#L364); Section A (Proofs).
+- [sections/s6-plain.tex:365–379](../sections/s6-plain.tex#L365); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `b656424c43beb282`.
 
@@ -4027,9 +4027,9 @@ Example~\ref{ex:competition}(1) the first stage has one class, with no
 unlinked occurrence, and the counts over $\emptyconf$ are $2$ and $4$.
 ```
 
-### sections/s6-plain.tex:402
+### sections/s6-plain.tex:403
 
-- [sections/s6-plain.tex:402–414](../sections/s6-plain.tex#L402); Section A (Proofs).
+- [sections/s6-plain.tex:403–415](../sections/s6-plain.tex#L403); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `c3966c2bdb8798b1`.
 
@@ -4049,9 +4049,9 @@ and Seiller, what does it compose, and what must a plain first stage
 satisfy?
 ```
 
-### sections/s6-plain.tex:602
+### sections/s6-plain.tex:603
 
-- [sections/s6-plain.tex:602–620](../sections/s6-plain.tex#L602); Section A (Proofs).
+- [sections/s6-plain.tex:603–621](../sections/s6-plain.tex#L603); Section A (Proofs).
 - Status: Lean Staging.finiteClasses_iff_maximal, Staging.bijective_of_finiteClasses_maximal, at main 8438f77d
 - Lean: [`Staging.finiteClasses_iff_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L391), [`Staging.bijective_of_finiteClasses_maximal`](../../../transcendental-syntax/TranscendentalSyntax/Staging/FiniteCase.lean#L401).
 - Fingerprint `886855be62a8749d`.
