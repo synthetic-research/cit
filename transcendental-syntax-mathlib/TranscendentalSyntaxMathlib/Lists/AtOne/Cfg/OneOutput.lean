@@ -693,8 +693,8 @@ end InterfaceProg
 
 /-- **Paper III's `Kc`** (Paper III at main c21fa109, Definition 7.6, LOG-092): the interfaces
 with the morphisms of `Prog` with one output, a wide subcategory of `Prog`; for `Sym` infinite,
-symmetric monoidal with the tensor product, unit, associativity, unit and symmetry isomorphisms of
-`Prog` (Lemma 7.7 (1), LOG-093). -/
+symmetric monoidal with the tensor product, the unit and the structure isomorphisms of `Prog`
+(associativity, units and symmetry) (Lemma 7.7 (1), LOG-093). -/
 abbrev OneOutputProg (Sym : Type u) : Type u :=
   WideSubcategory (InterfaceProg.oneOutputHoms (Sym := Sym))
 
