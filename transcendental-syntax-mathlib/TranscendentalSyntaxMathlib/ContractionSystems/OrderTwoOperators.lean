@@ -5,31 +5,31 @@ import TranscendentalSyntaxMathlib.ContractionSystems.MultiplicityOperators
 /-!
 # Operators of order at most two
 
-Paper II (Algebra) at main 1bc4e5e9: the algebra behind Proposition 3.7, *Contraction is of order
+Paper II (Algebra) at main c21fa109: the algebra behind Proposition 3.11, *Contraction is of order
 two* (ALG-019), behind the derivative of an exponential, the identity (lem:exp-derivative) in the
-proof of Theorem 4.12, *Contraction flow* (ALG-038), and behind Theorem 4.12(2), for any linear
+proof of Theorem 4.18, *Contraction flow* (ALG-038), and behind Theorem 4.18(2), for any linear
 operator on a commutative algebra. `ContractionOrderTwo.lean` applies it to the contraction
 operator of a linear contraction system.
 
 * `fusionBracket D x y`: the fusion bracket `{x, y} = D(x y) - D(x) y - x D(y)` of an operator `D`
-  (Definition 3.5, ALG-017), symmetric (`fusionBracket_comm`).
+  (Definition 3.9, ALG-017), symmetric (`fusionBracket_comm`).
 * `OrderAtMostTwo D`: the bracket is a derivation in its second argument; it is then one in each
   argument (`OrderAtMostTwo.fusionBracket_mul_left`), and `D(1) = 0` follows
-  (`OrderAtMostTwo.map_one`). The three-factor identity of Proposition 3.7(1) holds for all
+  (`OrderAtMostTwo.map_one`). The three-factor identity of Proposition 3.11(1) holds for all
   elements and characterises these operators (`orderAtMostTwo_iff_apply_mul_mul`). With
   `D(1) = 0` they are Grothendieck's differential operators of order at most two: the second
   commutators `[[D, a], b]` are multiplications (`orderAtMostTwo_iff_secondCommutator`).
 * `orderAtMostTwo_coefficientwise`: an operator of order at most two, applied coefficientwise, is
-  of order at most two on the series, the passage to series in Proposition 3.7(2).
+  of order at most two on the series, the passage to series in Proposition 3.11(2).
 * `OrderAtMostTwo.apply_pow_add_two`: `D(xⁿ⁺²) = (n + 2) xⁿ⁺¹ D(x) + C(n + 2, 2) xⁿ {x, x}`, the
   step of the proof of (lem:exp-derivative).
 * `OrderAtMostTwo.coefficientwise_seriesExp`: **the derivative of an exponential**,
   `D(e^F) = e^F (D(F) + ½ {F, F})` for a series `F` without constant term. With a derivation, whose
   bracket is `0`, it is the chain rule (`coefficientwise_seriesExp_of_leibniz`).
-* `OrderAtMostTwo.stationary_iff`: the stationary points of the Remark "Order two without square
-  zero", being placed in Paper II Section 3 (ALG-144): `D(F) + ½ {F, F} = 0` exactly when
+* `OrderAtMostTwo.stationary_iff`: the stationary points of Remark 3.12 (*Order two without
+  square zero*, ALG-144): `D(F) + ½ {F, F} = 0` exactly when
   `D(e^F) = 0`, since `e^F` is invertible.
-* `heatFlow T G`, `flow T S` and `OrderAtMostTwo.flow_equation`: **Theorem 4.12(2)** for an
+* `heatFlow T G`, `flow T S` and `OrderAtMostTwo.flow_equation`: **Theorem 4.18(2)** for an
   operator of order at most two, with a formal parameter `τ`: `Φ_τ(S) = log(e^{τ T} e^S)`, whose
   coefficients are series in `τ`, satisfies `∂Φ_τ(S)/∂τ = T Φ_τ(S) + ½ {Φ_τ(S), Φ_τ(S)}`. Local
   nilpotence of `T`, which makes the coefficients polynomials in `τ`, is not needed.
@@ -52,11 +52,11 @@ section Bracket
 
 variable {A : Type*} [CommRing A]
 
-/-- The fusion bracket of an operator `D` on a commutative ring (Definition 3.5, ALG-017):
+/-- The fusion bracket of an operator `D` on a commutative ring (Definition 3.9, ALG-017):
 `{x, y} = D(x y) - D(x) y - x D(y)`. -/
 def fusionBracket (D : A → A) (x y : A) : A := D (x * y) - D x * y - x * D y
 
-/-- The fusion bracket is symmetric (Proposition 3.7(2), ALG-019). -/
+/-- The fusion bracket is symmetric (Proposition 3.11(2), ALG-019). -/
 theorem fusionBracket_comm (D : A → A) (x y : A) : fusionBracket D x y = fusionBracket D y x := by
   rw [fusionBracket, fusionBracket, mul_comm x y]
   ring
@@ -86,7 +86,7 @@ theorem orderAtMostTwo_of_leibniz {D : A → A} (hD : ∀ x y, D (x * y) = D x *
 
 variable {D : A → A}
 
-/-- An operator of order at most two sends `1` to `0`: the condition `D(1) = 0` of Proposition 3.7
+/-- An operator of order at most two sends `1` to `0`: the condition `D(1) = 0` of Proposition 3.11
 follows from the bracket being a derivation. -/
 theorem OrderAtMostTwo.map_one (h : OrderAtMostTwo D) : D 1 = 0 := by
   have h1 := h 1 1 1
@@ -94,12 +94,12 @@ theorem OrderAtMostTwo.map_one (h : OrderAtMostTwo D) : D 1 = 0 := by
   linear_combination h1
 
 /-- The fusion bracket of an operator of order at most two is a derivation in its first argument
-(Proposition 3.7(2), ALG-019). -/
+(Proposition 3.11(2), ALG-019). -/
 theorem OrderAtMostTwo.fusionBracket_mul_left (h : OrderAtMostTwo D) (x y z : A) :
     fusionBracket D (x * y) z = fusionBracket D x z * y + x * fusionBracket D y z := by
   rw [fusionBracket_comm, h, fusionBracket_comm D z x, fusionBracket_comm D z y]
 
-/-- **The three-factor identity** (Proposition 3.7(1), ALG-019): `D(x y z)` is the sum of the three
+/-- **The three-factor identity** (Proposition 3.11(1), ALG-019): `D(x y z)` is the sum of the three
 terms with `D` on one factor and of the three brackets of two factors times the third. -/
 theorem OrderAtMostTwo.apply_mul_mul (h : OrderAtMostTwo D) (x y z : A) :
     D (x * y * z) = D x * y * z + x * D y * z + x * y * D z +
@@ -130,7 +130,7 @@ theorem secondCommutator_eq (D : A → A) (a b c : A) :
   ring
 
 /-- **Grothendieck's differential operators of order at most two** (the paragraph before
-Proposition 3.7): an operator is of order at most two exactly when it sends `1` to `0` and its
+Proposition 3.11): an operator is of order at most two exactly when it sends `1` to `0` and its
 second commutators `[[D, a], b]` are linear over the ring, that is, multiplications. -/
 theorem orderAtMostTwo_iff_secondCommutator :
     OrderAtMostTwo D ↔
@@ -275,7 +275,7 @@ theorem coeff_fusionBracket_coefficientwise_C_mul {T : Module.End k A} (h : Orde
   rw [coeff_fusionBracket_coefficientwise_C, coeff_fusionBracket_coefficientwise_C, h]
 
 /-- **An operator of order at most two, applied coefficientwise, is of order at most two on the
-series** (the passage to series in Proposition 3.7(2), ALG-019): both sides of the derivation
+series** (the passage to series in Proposition 3.11(2), ALG-019): both sides of the derivation
 rule are additive in the first argument, and a series is `X F' + C a`. -/
 theorem orderAtMostTwo_coefficientwise {T : Module.End k A} (h : OrderAtMostTwo T) :
     OrderAtMostTwo (coefficientwise T) := by
@@ -382,7 +382,7 @@ theorem algebraMap_factorial_add_two_mul_choose (d : ℕ) :
   field_simp
 
 /-- **The derivative of an exponential** (the identity (lem:exp-derivative) in the proof of
-Theorem 4.12, ALG-038): for an operator `T` of order at most two applied coefficientwise and a
+Theorem 4.18, ALG-038): for an operator `T` of order at most two applied coefficientwise and a
 series `F` without constant term, `T(e^F) = e^F (T(F) + ½ {F, F})`. In degree `n`,
 `T(Fᵈ⁺²) = (d + 2) Fᵈ⁺¹ T(F) + C(d + 2, 2) Fᵈ {F, F}` (`OrderAtMostTwo.apply_pow_add_two`),
 divided by `(d + 2)!`, gives the terms of `e^F T(F)` and of `½ e^F {F, F}`. -/
@@ -426,8 +426,8 @@ theorem coefficientwise_seriesExp_of_leibniz {δ : Module.End k A}
   rw [(orderAtMostTwo_of_leibniz hδ).coefficientwise_seriesExp hF,
     fusionBracket_eq_zero_of_leibniz hδ', smul_zero, add_zero]
 
-/-- **The stationary points** (the Remark "Order two without square zero", being placed in Paper II
-Section 3, ALG-144): for an operator of order at most two and a series `F` without constant term,
+/-- **The stationary points** (Remark 3.12, *Order two without square zero*, ALG-144): for an
+operator of order at most two and a series `F` without constant term,
 `T(F) + ½ {F, F} = 0` exactly when `T(e^F) = 0`, since `e^F` is invertible. -/
 theorem OrderAtMostTwo.stationary_iff {T : Module.End k A} (h : OrderAtMostTwo T)
     {F : PowerSeries A} (hF : constantCoeff F = 0) :
@@ -487,11 +487,11 @@ theorem constantCoeff_heatFlow {T : Module.End k A} (h1 : T 1 = 0) {G : PowerSer
     intro h
     omega
 
-/-- The flow `Φ_τ(S) = log(e^{τ T} e^S)` (Theorem 4.12, ALG-038), for a formal parameter `τ`. -/
+/-- The flow `Φ_τ(S) = log(e^{τ T} e^S)` (Theorem 4.18, ALG-038), for a formal parameter `τ`. -/
 noncomputable def flow (T : Module.End k A) (S : PowerSeries A) : PowerSeries (PowerSeries A) :=
   seriesLog (heatFlow T (seriesExp S))
 
-/-- **The flow equation** (Theorem 4.12(2), ALG-038), for an operator of order at most two: for a
+/-- **The flow equation** (Theorem 4.18(2), ALG-038), for an operator of order at most two: for a
 series `S` without constant term, `∂Φ_τ(S)/∂τ = T Φ_τ(S) + ½ {Φ_τ(S), Φ_τ(S)}`, with `T` applied
 to the coefficients in `τ`. Differentiate `e^{Φ_τ(S)} = e^{τ T} e^S`: the heat equation, the
 derivative of an exponential for `T` and the chain rule for `∂_τ` give

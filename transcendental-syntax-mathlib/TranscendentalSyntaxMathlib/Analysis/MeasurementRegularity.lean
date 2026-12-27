@@ -1,4 +1,6 @@
 import TranscendentalSyntaxMathlib.Analysis.LogarithmicLaw
+import TranscendentalSyntaxMathlib.Analysis.MeasurementClassification
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Basic
 import Mathlib.MeasureTheory.Measure.Hausdorff
@@ -10,18 +12,28 @@ import Mathlib.Topology.Baire.Lemmas
 /-!
 # Regularity of measurements that merging keeps
 
-Theorem R (regularity), being placed in Paper II Section 7: a measurement that merging keeps
-(`Words.MergingKeeps`, the test of Paper II (Algebra) at main 1bc4e5e9, Proposition 7.17
-(ALG-122)) is `-c log(1 - x)` on `(0, 1)` as soon as it is bounded above, or bounded below, on
+Paper II (Algebra) at main c21fa109, Theorem 7.25 (*Regularity*, ALG-182): a function `m` that
+passes the test (`Words.MergingKeeps`) is `-c log(1 - x)` on `(0, 1)` as soon as it is bounded
+above, or bounded below, on
 - a Lebesgue measurable set of positive measure in `(0, 1)`
   (`Words.MergingKeeps.eq_neg_log_of_le_of_measure`,
-  `Words.MergingKeeps.eq_neg_log_of_ge_of_measure`), or
+  `Words.MergingKeeps.eq_neg_log_of_ge_of_measure`), (2) ⇒ (1), or
 - a non-meagre set with the Baire property in `(0, 1)`
   (`Words.MergingKeeps.eq_neg_log_of_le_of_baire`,
-  `Words.MergingKeeps.eq_neg_log_of_ge_of_baire`).
+  `Words.MergingKeeps.eq_neg_log_of_ge_of_baire`), (3) ⇒ (1).
 
-The proof is the one sketched with Theorem R: by Theorem L, `Λ(s) = m(1 - e ^ (-s))` is
-additive on `(0, ∞)` (`Words.MergingKeeps.add_oneSubExpNeg`); the bound carries over to the
+With the converses, (1), (2) and (3) are equivalent (`Words.MergingKeeps.regularity_tfae`), and
+(1) gives (4): `m` restricted to `(0, 1)` is measurable for the Lebesgue measure
+(`Words.exists_nullMeasurable_restrict_of_eq_neg_log`). The converse (4) ⇒ (1) is proved here
+for a Borel measurable set and a Borel measurable restriction only
+(`Words.MergingKeeps.eq_neg_log_of_measurable_restrict`).
+
+Paper II, Theorem 7.24 (*The logarithmic law*, ALG-181), its second sentence: the law holds
+exactly when `m(x) = Λ(-log(1 - x))` on `(0, 1)` for exactly one additive `Λ : ℝ → ℝ`
+(`Words.logarithmic_law_iff`, `Words.MergingKeeps.existsUnique_logarithm`).
+
+The proof of Theorem 7.25 is the one sketched with it: by Theorem 7.24, `Λ(s) = m(1 - e ^ (-s))`
+is additive on `(0, ∞)` (`Words.MergingKeeps.add_oneSubExpNeg`); the bound carries over to the
 set `E' = φ(E)`, `φ(x) = -log(1 - x)`, which keeps measurability and positive measure (the
 inverse `t ↦ 1 - e ^ (-t)` does not increase distances on `[0, ∞)`,
 `Words.volume_le_volume_preimage_oneSubExpNeg`), and the Baire property and non-meagreness (it
@@ -31,11 +43,12 @@ is an open embedding); `E' + E'` is a neighbourhood of a point, by Steinhaus's t
 (`Words.exists_add_mem_nhds_of_baire`); and an additive function on `(0, ∞)` bounded above on an
 interval is linear (`Words.eq_mul_of_add_of_le`).
 
-Consequences, each a corollary of Theorem R:
-- Paper II (Algebra) at main 1bc4e5e9, Proposition 7.17 (ALG-122), with its power bound used
-  only as a bound above near `0` (`Words.MergingKeeps.measurements_any_sign_of_regularity`,
+Consequences, each a corollary of Theorem 7.25:
+- Paper II (Algebra) at main c21fa109, Corollary 7.26 (*Measurements of any sign*, ALG-122),
+  with its power bound used only as a bound above near `0`
+  (`Words.MergingKeeps.measurements_any_sign_of_regularity`,
   `Words.MergingKeeps.eq_neg_log_of_le_near_zero`);
-- Paper II (Algebra) at main 1bc4e5e9, Proposition 7.16 (ALG-111), *The determinant is forced*,
+- Paper II (Algebra) at main c21fa109, Proposition 7.19 (*The determinant is forced*, ALG-111),
   in the finite-valued case (`Words.determinant_forced_of_finite`);
 - a bound on an interval, continuity at one point, monotonicity on one interval, or
   measurability on one set of positive measure each suffices
@@ -43,11 +56,12 @@ Consequences, each a corollary of Theorem R:
   `Words.MergingKeeps.eq_neg_log_of_continuousAt`, `Words.MergingKeeps.eq_neg_log_of_monotoneOn`,
   `Words.MergingKeeps.eq_neg_log_of_measurable_restrict`).
 
-Uses `Words.MergingKeeps.logarithmic_law` of `LogarithmicLaw`, `Words.MergingKeeps` and
-`Words.weight_mem_Ioo` of `MeasurementWords`, and `Words.PrimitiveCycle` and `Words.weight` of
-`PrimitiveWords`; from Mathlib, Steinhaus's theorem
-`MeasureTheory.Measure.sub_mem_nhds_zero_of_addHaar_pos_ne_top`. No declaration of the core is
-used.
+Uses `Words.MergingKeeps.logarithmic_law` of `LogarithmicLaw`, `Words.additiveBelowOne_iff` and
+`Words.addMonoidHom_ext_Ioo` of `MeasurementClassification`, `Words.AdditiveBelowOne` of
+`MeasurementGenerator`, `Words.MergingKeeps` and `Words.weight_mem_Ioo` of `MeasurementWords`,
+and `Words.PrimitiveCycle` and `Words.weight` of `PrimitiveWords`; from Mathlib, Steinhaus's
+theorem `MeasureTheory.Measure.sub_mem_nhds_zero_of_addHaar_pos_ne_top`. No declaration of the
+core is used.
 -/
 namespace Contraction
 namespace Words
@@ -219,14 +233,70 @@ theorem lipschitzOnWith_oneSubExpNeg : LipschitzOnWith 1 oneSubExpNeg (Ici 0) :=
 
 variable {m : ℝ → ℝ}
 
-/-- Theorem L in the logarithmic coordinate: `Λ(s) = m(1 - e ^ (-s))` is additive on `(0, ∞)`. -/
+/-- Theorem 7.24 in the logarithmic coordinate: `Λ(s) = m(1 - e ^ (-s))` is additive on
+`(0, ∞)`. -/
 theorem MergingKeeps.add_oneSubExpNeg (hm : MergingKeeps m) {s t : ℝ} (hs : 0 < s) (ht : 0 < t) :
     m (oneSubExpNeg (s + t)) = m (oneSubExpNeg s) + m (oneSubExpNeg t) := by
   rw [oneSubExpNeg_add]
   exact hm.logarithmic_law (oneSubExpNeg_pos hs) (oneSubExpNeg_lt_one s) (oneSubExpNeg_pos ht)
     (oneSubExpNeg_lt_one t)
 
-/-- Theorem R on an interval of the logarithmic coordinate. -/
+/-- Paper II (Algebra) at main c21fa109, **Theorem 7.24** (*The logarithmic law*, ALG-181), the
+equivalence: `m(a + b - a b) = m(a) + m(b)` on `(0, 1)` exactly when `m(x) = Λ(-log(1 - x))` on
+`(0, 1)` for exactly one additive `Λ : ℝ → ℝ`. -/
+theorem logarithmic_law_iff :
+    (∀ a b, 0 < a → a < 1 → 0 < b → b < 1 → m (a + b - a * b) = m a + m b) ↔
+      ∃! Λ : ℝ →+ ℝ, ∀ x, 0 < x → x < 1 → m x = Λ (-Real.log (1 - x)) := by
+  constructor
+  · intro hlaw
+    have hadd : ∀ s t, 0 < s → 0 < t →
+        m (oneSubExpNeg (s + t)) = m (oneSubExpNeg s) + m (oneSubExpNeg t) := by
+      intro s t hs ht
+      rw [oneSubExpNeg_add]
+      exact hlaw _ _ (oneSubExpNeg_pos hs) (oneSubExpNeg_lt_one s) (oneSubExpNeg_pos ht)
+        (oneSubExpNeg_lt_one t)
+    obtain ⟨B, hB⟩ := additiveBelowOne_iff.mp
+      (show AdditiveBelowOne fun s => m (oneSubExpNeg s) from fun a b ha hb _ => hadd a b ha hb)
+    have hBpos : ∀ s, 0 < s → B s = m (oneSubExpNeg s) := by
+      intro s hs
+      obtain ⟨n, hn⟩ := exists_nat_gt s
+      have hn0' : (0 : ℝ) < n := hs.trans hn
+      have hn0 : 0 < n := by exact_mod_cast hn0'
+      have hsn : 0 < s / n := div_pos hs hn0'
+      have hsn1 : s / n < 1 := by
+        rw [div_lt_one hn0']
+        exact hn
+      have hmul := add_nat_mul (Λ := fun s => m (oneSubExpNeg s)) hadd hsn n hn0
+      have hs' : (n : ℝ) * (s / n) = s := by field_simp
+      simp only [hs'] at hmul
+      calc B s = B (n • (s / n)) := by rw [nsmul_eq_mul, hs']
+        _ = n * m (oneSubExpNeg (s / n)) := by rw [map_nsmul, nsmul_eq_mul, hB _ hsn hsn1]
+        _ = m (oneSubExpNeg s) := hmul.symm
+    have hlog : ∀ y, -Real.log (1 - oneSubExpNeg y) = y := fun y => by
+      unfold oneSubExpNeg
+      rw [sub_sub_cancel, Real.log_exp, neg_neg]
+    refine ⟨B, fun x hx0 hx1 => ?_, fun Λ hΛ => addMonoidHom_ext_Ioo fun y hy0 hy1 => ?_⟩
+    · have hpos : 0 < -Real.log (1 - x) := neg_pos.mpr (Real.log_neg (by linarith) (by linarith))
+      rw [hBpos _ hpos, oneSubExpNeg_neg_log hx1]
+    · have h := hΛ (oneSubExpNeg y) (oneSubExpNeg_pos hy0) (oneSubExpNeg_lt_one y)
+      rw [hlog] at h
+      rw [← h, hBpos y hy0]
+  · rintro ⟨Λ, hΛ, -⟩ a b ha0 ha1 hb0 hb1
+    have hab0 : 0 < a + b - a * b := by nlinarith
+    have hab1 : a + b - a * b < 1 := by nlinarith
+    rw [hΛ _ hab0 hab1, hΛ a ha0 ha1, hΛ b hb0 hb1, ← map_add]
+    congr 1
+    rw [show 1 - (a + b - a * b) = (1 - a) * (1 - b) by ring,
+      Real.log_mul (by linarith) (by linarith)]
+    ring
+
+/-- **Theorem 7.24**, its second sentence: for `m` that passes the test, `m(x) = Λ(-log(1 - x))`
+on `(0, 1)` for exactly one additive `Λ : ℝ → ℝ`. -/
+theorem MergingKeeps.existsUnique_logarithm (hm : MergingKeeps m) :
+    ∃! Λ : ℝ →+ ℝ, ∀ x, 0 < x → x < 1 → m x = Λ (-Real.log (1 - x)) :=
+  logarithmic_law_iff.mp fun _ _ ha0 ha1 hb0 hb1 => hm.logarithmic_law ha0 ha1 hb0 hb1
+
+/-- Theorem 7.25 on an interval of the logarithmic coordinate. -/
 theorem MergingKeeps.eq_neg_log_of_le_on_Ioo (hm : MergingKeeps m) {α β M : ℝ} (hα : 0 < α)
     (hαβ : α < β) (hM : ∀ t ∈ Ioo α β, m (oneSubExpNeg t) ≤ M) :
     ∀ x, 0 < x → x < 1 → m x = -m (oneSubExpNeg 1) * Real.log (1 - x) := by
@@ -241,7 +311,7 @@ theorem MergingKeeps.eq_neg_log_of_le_on_Ioo (hm : MergingKeeps m) {α β M : �
   rw [h]
   ring
 
-/-- Theorem R when the bound holds on a set of the logarithmic coordinate whose sum set is a
+/-- Theorem 7.25 when the bound holds on a set of the logarithmic coordinate whose sum set is a
 neighbourhood of a point. -/
 theorem MergingKeeps.eq_neg_log_of_le_of_add_mem_nhds (hm : MergingKeeps m) {E : Set ℝ}
     (hE : E ⊆ Ioi 0) {c : ℝ} (hc : E + E ∈ 𝓝 c) {M : ℝ} (hM : ∀ t ∈ E, m (oneSubExpNeg t) ≤ M) :
@@ -370,7 +440,7 @@ theorem exists_add_mem_nhds_of_baire {E : Set ℝ} (hE : BaireMeasurableSet E)
 
 end SumSets
 
-/-! ## Theorem R -/
+/-! ## Theorem 7.25 -/
 
 section Regularity
 
@@ -404,9 +474,9 @@ theorem volume_le_volume_preimage_oneSubExpNeg {E : Set ℝ} (hE : E ⊆ Ioo 0 1
   rw [image_oneSubExpNeg_preimage hE, hausdorffMeasure_real] at h
   simpa using h
 
-/-- **Theorem R** (regularity), measurable sets, being placed in Paper II Section 7: a
-measurement that merging keeps and that is bounded above on a measurable set of positive measure
-in `(0, 1)` is `-c log(1 - x)` on `(0, 1)`. -/
+/-- Paper II (Algebra) at main c21fa109, **Theorem 7.25** (*Regularity*, ALG-182), (2) ⇒ (1),
+bounded above: a function that passes the test and that is bounded above on a Lebesgue measurable
+set of positive measure in `(0, 1)` is `-c log(1 - x)` on `(0, 1)`. -/
 theorem MergingKeeps.eq_neg_log_of_le_of_measure (hm : MergingKeeps m) {E : Set ℝ}
     (hE : NullMeasurableSet E volume) (hE01 : E ⊆ Ioo 0 1) (hpos : 0 < volume E) {M : ℝ}
     (hM : ∀ x ∈ E, m x ≤ M) : ∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) := by
@@ -419,9 +489,9 @@ theorem MergingKeeps.eq_neg_log_of_le_of_measure (hm : MergingKeeps m) {E : Set 
   exact ⟨_, hm.eq_neg_log_of_le_of_add_mem_nhds (preimage_oneSubExpNeg_subset hE₀01) hc
     fun t ht => hM _ (hE₀E ht)⟩
 
-/-- **Theorem R** (regularity), sets with the Baire property, being placed in Paper II Section 7:
-a measurement that merging keeps and that is bounded above on a non-meagre set with the Baire
-property in `(0, 1)` is `-c log(1 - x)` on `(0, 1)`. -/
+/-- **Theorem 7.25**, (3) ⇒ (1), bounded above: a function that passes the test and that is
+bounded above on a non-meagre set with the Baire property in `(0, 1)` is `-c log(1 - x)` on
+`(0, 1)`. -/
 theorem MergingKeeps.eq_neg_log_of_le_of_baire (hm : MergingKeeps m) {E : Set ℝ}
     (hE : BaireMeasurableSet E) (hnm : ¬IsMeagre E) (hE01 : E ⊆ Ioo 0 1) {M : ℝ}
     (hM : ∀ x ∈ E, m x ≤ M) : ∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) := by
@@ -442,14 +512,14 @@ theorem eq_neg_log_of_neg {m : ℝ → ℝ}
   obtain ⟨c, hc⟩ := h
   exact ⟨-c, fun x hx0 hx1 => by linarith [hc x hx0 hx1]⟩
 
-/-- **Theorem R**, measurable sets, bounded below. -/
+/-- **Theorem 7.25**, (2) ⇒ (1), bounded below. -/
 theorem MergingKeeps.eq_neg_log_of_ge_of_measure (hm : MergingKeeps m) {E : Set ℝ}
     (hE : NullMeasurableSet E volume) (hE01 : E ⊆ Ioo 0 1) (hpos : 0 < volume E) {M : ℝ}
     (hM : ∀ x ∈ E, M ≤ m x) : ∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) :=
   eq_neg_log_of_neg (hm.neg.eq_neg_log_of_le_of_measure hE hE01 hpos (M := -M)
     fun x hx => neg_le_neg (hM x hx))
 
-/-- **Theorem R**, sets with the Baire property, bounded below. -/
+/-- **Theorem 7.25**, (3) ⇒ (1), bounded below. -/
 theorem MergingKeeps.eq_neg_log_of_ge_of_baire (hm : MergingKeeps m) {E : Set ℝ}
     (hE : BaireMeasurableSet E) (hnm : ¬IsMeagre E) (hE01 : E ⊆ Ioo 0 1) {M : ℝ}
     (hM : ∀ x ∈ E, M ≤ m x) : ∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) :=
@@ -467,7 +537,8 @@ theorem MergingKeeps.eq_neg_log_of_le_on_interval (hm : MergingKeeps m) {α β M
 
 end Regularity
 
-/-! ## Consequences: Propositions 7.17 and 7.16, and sufficient conditions -/
+/-! ## Consequences: Corollary 7.26 and Proposition 7.19, sufficient conditions, and the
+equivalence of Theorem 7.25 -/
 
 section Consequences
 
@@ -482,9 +553,9 @@ theorem MergingKeeps.eq_neg_log_of_le_near_zero (hm : MergingKeeps m) {x₀ M : 
   hm.eq_neg_log_of_le_on_interval (α := 0) (β := min x₀ 1) le_rfl (lt_min hx₀ one_pos)
     (min_le_right _ _) fun x hx => hM x hx.1 (lt_of_lt_of_le hx.2 (min_le_left _ _))
 
-/-- Paper II (Algebra) at main 1bc4e5e9, Proposition 7.17 (ALG-122), *Measurements of any
-sign*, as a corollary of Theorem R: the power bound `|m(x)| ≤ C x ^ α` near `0` is used only as
-a bound above near `0`. -/
+/-- Paper II (Algebra) at main c21fa109, Corollary 7.26 (*Measurements of any sign*, ALG-122), as
+a corollary of Theorem 7.25: the power bound `|m(x)| ≤ C x ^ α` near `0` is used only as a bound
+above near `0`. -/
 theorem MergingKeeps.measurements_any_sign_of_regularity (hm : MergingKeeps m) {C α x₀ : ℝ}
     (hα : 0 < α) (hx₀ : 0 < x₀) (hD : ∀ x, 0 < x → x ≤ x₀ → |m x| ≤ C * x ^ α) :
     ∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) := by
@@ -500,9 +571,9 @@ theorem MergingKeeps.measurements_any_sign_of_regularity (hm : MergingKeeps m) {
     _ ≤ |C| * 1 := by gcongr
     _ = |C| := mul_one _
 
-/-- Paper II (Algebra) at main 1bc4e5e9, Proposition 7.16 (ALG-111), *The determinant is
-forced*, the finite-valued case, as a corollary of Theorem R: a measurement
-`m : (0, 1) → [0, ∞)` that merging keeps is `-c log(1 - x)` with `c ≥ 0`. -/
+/-- Paper II (Algebra) at main c21fa109, Proposition 7.19 (*The determinant is forced*, ALG-111),
+the finite-valued case, as a corollary of Theorem 7.25: a measurement `m : (0, 1) → [0, ∞)` that
+merging keeps is `-c log(1 - x)` with `c ≥ 0`. -/
 theorem determinant_forced_of_finite (m : ℝ → ENNReal) (hfin : ∀ x, 0 < x → x < 1 → m x ≠ ⊤)
     (h : ∀ k : ℕ, 2 ≤ k → ∀ w : Fin k → ℝ, (∀ i, 0 < w i ∧ w i < 1) → ∑ i, w i < 1 →
       m (∑ i, w i) = ∑' c : PrimitiveCycle (Fin k), m (weight w c.1)) :
@@ -566,7 +637,8 @@ theorem MergingKeeps.eq_neg_log_of_monotoneOn (hm : MergingKeeps m) {α β : ℝ
       hγ.2 hβ fun x hx => ?_
     exact hanti hγ ⟨hγ.1.trans hx.1, hx.2⟩ hx.1.le
 
-/-- Measurability on one measurable set of positive measure suffices. -/
+/-- Measurability on one measurable set of positive measure suffices: Theorem 7.25, (4) ⇒ (1),
+for a Borel measurable set and a Borel measurable restriction. -/
 theorem MergingKeeps.eq_neg_log_of_measurable_restrict (hm : MergingKeeps m) {E : Set ℝ}
     (hE : MeasurableSet E) (hE01 : E ⊆ Ioo 0 1) (hpos : 0 < volume E)
     (hmeas : Measurable (E.domRestrict m)) :
@@ -594,6 +666,66 @@ theorem MergingKeeps.eq_neg_log_of_measurable_restrict (hm : MergingKeeps m) {E 
     exact hE01 y.2
   · rintro _ ⟨y, hy, rfl⟩
     exact hy
+
+theorem abs_neg_mul_log_le {c x : ℝ} (hx0 : 0 < x) (hx : x < 1 / 2) :
+    |-c * Real.log (1 - x)| ≤ |c| * Real.log 2 := by
+  have h1 : Real.log (1 - x) < 0 := Real.log_neg (by linarith) (by linarith)
+  have h2 : -Real.log 2 < Real.log (1 - x) := by
+    rw [← Real.log_inv]
+    exact Real.log_lt_log (by norm_num) (by norm_num; linarith)
+  rw [abs_mul, abs_neg, abs_of_neg h1]
+  exact mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg c)
+
+/-- Paper II (Algebra) at main c21fa109, **Theorem 7.25** (*Regularity*, ALG-182), the
+equivalence of (1), (2) and (3), for `m` that passes the test: (1) `m(x) = -c log(1 - x)` on
+`(0, 1)`; (2) `m` is bounded above, or bounded below, on a Lebesgue measurable set of positive
+measure in `(0, 1)`; (3) `m` is bounded above, or bounded below, on a non-meagre set with the
+Baire property in `(0, 1)`. -/
+theorem MergingKeeps.regularity_tfae (hm : MergingKeeps m) :
+    List.TFAE [∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x),
+      ∃ E : Set ℝ, NullMeasurableSet E volume ∧ E ⊆ Ioo 0 1 ∧ 0 < volume E ∧
+        ((∃ M, ∀ x ∈ E, m x ≤ M) ∨ ∃ M, ∀ x ∈ E, M ≤ m x),
+      ∃ E : Set ℝ, BaireMeasurableSet E ∧ ¬IsMeagre E ∧ E ⊆ Ioo 0 1 ∧
+        ((∃ M, ∀ x ∈ E, m x ≤ M) ∨ ∃ M, ∀ x ∈ E, M ≤ m x)] := by
+  have hbound : ∀ c : ℝ, (∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x)) →
+      ∀ x ∈ Ioo (0 : ℝ) (1 / 2), m x ≤ |c| * Real.log 2 := fun c hc x hx => by
+    rw [hc x hx.1 (by linarith [hx.2])]
+    exact (le_abs_self _).trans (abs_neg_mul_log_le hx.1 hx.2)
+  have hsub : Ioo (0 : ℝ) (1 / 2) ⊆ Ioo 0 1 := Ioo_subset_Ioo_right (by norm_num)
+  tfae_have 1 → 2 := by
+    rintro ⟨c, hc⟩
+    refine ⟨Ioo 0 (1 / 2), measurableSet_Ioo.nullMeasurableSet, hsub, ?_,
+      Or.inl ⟨_, hbound c hc⟩⟩
+    rw [Real.volume_Ioo]
+    exact ENNReal.ofReal_pos.mpr (by norm_num)
+  tfae_have 1 → 3 := by
+    rintro ⟨c, hc⟩
+    exact ⟨Ioo 0 (1 / 2), isOpen_Ioo.baireMeasurableSet,
+      not_isMeagre_of_isOpen isOpen_Ioo (nonempty_Ioo.mpr (by norm_num)), hsub,
+      Or.inl ⟨_, hbound c hc⟩⟩
+  tfae_have 2 → 1 := by
+    rintro ⟨E, hE, hE01, hpos, ⟨M, hM⟩ | ⟨M, hM⟩⟩
+    · exact hm.eq_neg_log_of_le_of_measure hE hE01 hpos hM
+    · exact hm.eq_neg_log_of_ge_of_measure hE hE01 hpos hM
+  tfae_have 3 → 1 := by
+    rintro ⟨E, hE, hnm, hE01, ⟨M, hM⟩ | ⟨M, hM⟩⟩
+    · exact hm.eq_neg_log_of_le_of_baire hE hnm hE01 hM
+    · exact hm.eq_neg_log_of_ge_of_baire hE hnm hE01 hM
+  tfae_finish
+
+/-- **Theorem 7.25**, (1) ⇒ (4): if `m(x) = -c log(1 - x)` on `(0, 1)`, then `m` restricted to a
+Lebesgue measurable set of positive measure, `(0, 1)`, is measurable for the Lebesgue measure. -/
+theorem exists_nullMeasurable_restrict_of_eq_neg_log {c : ℝ}
+    (h : ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x)) :
+    ∃ E : Set ℝ, NullMeasurableSet E volume ∧ E ⊆ Ioo 0 1 ∧ 0 < volume E ∧
+      NullMeasurable m (volume.restrict E) := by
+  refine ⟨Ioo 0 1, measurableSet_Ioo.nullMeasurableSet, subset_rfl, ?_, ?_⟩
+  · rw [Real.volume_Ioo]
+    exact ENNReal.ofReal_pos.mpr (by norm_num)
+  · have hg : Measurable fun x : ℝ => -c * Real.log (1 - x) := by fun_prop
+    have hEq : m =ᵐ[volume.restrict (Ioo 0 1)] fun x => -c * Real.log (1 - x) :=
+      ae_restrict_of_forall_mem measurableSet_Ioo fun x hx => h x hx.1 hx.2
+    exact (hg.aemeasurable.congr hEq.symm).nullMeasurable
 
 end Consequences
 

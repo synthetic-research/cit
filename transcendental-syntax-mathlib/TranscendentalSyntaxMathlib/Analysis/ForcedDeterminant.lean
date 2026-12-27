@@ -3,7 +3,7 @@ import TranscendentalSyntaxMathlib.Analysis.ForcedLogarithm
 /-!
 # The determinant is forced
 
-The forcing direction of Paper II (Algebra) at main 02a3ca34, Proposition 7.16 (ALG-111),
+The forcing direction of Paper II (Algebra) at main c21fa109, Proposition 7.19 (ALG-111),
 *The determinant is forced*: a measurement `m : (0, 1) → [0, ∞]` that merging of parallel edges
 keeps is `∞` on `(0, 1)` or `-c log(1 - x)` with `c ≥ 0` (`Words.determinant_forced`). A
 measurement is a function `ℝ → [0, ∞]` here, of which only the values on `(0, 1)` are used.
@@ -320,8 +320,8 @@ theorem forced_of_superadditive (m : ℝ → ℝ≥0∞)
   rw [hlog, smul_eq_mul]
   ring_nf
 
-/-- **The determinant is forced**, the forcing direction of Paper II (Algebra) at main 02a3ca34,
-Proposition 7.16 (ALG-111). Let `m : (0, 1) → [0, ∞]` keep the measurement when `k` parallel
+/-- **The determinant is forced**, the forcing direction of Paper II (Algebra) at main c21fa109,
+Proposition 7.19 (ALG-111). Let `m : (0, 1) → [0, ∞]` keep the measurement when `k` parallel
 edges of weights `w₁, …, w_k` in `(0, 1)` with a sum less than `1` are merged, for every
 `k ≥ 2`: `m(w₁ + ⋯ + w_k)` is the sum of `m` over the primitive words up to rotation, at their
 weights. Then `m = ∞` on `(0, 1)`, or `m(x) = -c log(1 - x)` there for some `c ≥ 0`. -/

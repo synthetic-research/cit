@@ -4,14 +4,13 @@ import Mathlib.Algebra.MvPolynomial.Degrees
 /-!
 # Polynomial generators
 
-Corollary "Polynomial generators", being placed in Paper II Section 7.4 (on Paper II (Algebra) at
-main 1bc4e5e9, Proposition 7.17 (ALG-122) and Remark 7.18 (ALG-123)): if, for all positive
-weights `w₁, …, w_k`, the ratio `A(w_u) / w_u` is a polynomial `Q` in the letter counts
-`α(u) ∈ ℕ^k` of the words `u` (`Words.PolynomialRatio`), then `A` satisfies (Adm)
-(`Words.PolynomialRatio.admissible`), and for an additive `A` merging keeps `m_A`
-(`Words.PolynomialRatio.mergingKeeps`). As `w_u = w^α(u)` and every `α ∈ ℕ^k` counts the
-letters of some word, this is the corollary's hypothesis on `A(w^α) / w^α`. The bound is
-`|Q(α)| ≤ K (1 + |α|)^r` with `r` the total degree (`Words.abs_eval_le`).
+Corollary 7.22 (*Polynomial generators*, ALG-183) of Paper II (Algebra) at main c21fa109: if,
+for all positive weights `w₁, …, w_k`, the ratio `A(w_u) / w_u` is a polynomial `Q` in the
+letter counts `α(u) ∈ ℕ^k` of the words `u` (`Words.PolynomialRatio`), then `A` is summable,
+condition (Adm) (`Words.PolynomialRatio.admissible`), and for an additive `A` the function `m_A`
+passes the test (`Words.PolynomialRatio.mergingKeeps`). As `w_u = w^α(u)` and every `α ∈ ℕ^k`
+counts the letters of some word, this is the corollary's hypothesis on `A(w^α) / w^α`. The
+bound is `|Q(α)| ≤ K (1 + |α|)^r` with `r` the total degree (`Words.abs_eval_le`).
 
 The ratio is a polynomial for the identity (`Words.polynomialRatio_id`), for sums and real
 multiples (`Words.PolynomialRatio.add`, `Words.PolynomialRatio.const_mul`), and after a
@@ -52,7 +51,7 @@ theorem sum_wordCounts {k : ℕ} (u : List (Fin k)) : ∑ j, wordCounts u j = u.
   have h := list_sum_map_eq_sum_wordCounts (fun _ => (1 : ℝ)) u
   simpa using h.symm
 
-/-- The hypothesis of Corollary "Polynomial generators": for all positive weights `w₁, …, w_k`,
+/-- The hypothesis of Corollary 7.22 (ALG-183): for all positive weights `w₁, …, w_k`,
 `A(w_u) = w_u Q(α(u))` for a polynomial `Q` in the letter counts `α(u)` of the words `u`. -/
 def PolynomialRatio (A : ℝ → ℝ) : Prop :=
   ∀ k : ℕ, ∀ w : Fin k → ℝ, (∀ i, 0 < w i) → ∃ Q : MvPolynomial (Fin k) ℝ,
@@ -80,8 +79,8 @@ theorem abs_eval_le {k : ℕ} (Q : MvPolynomial (Fin k) ℝ) (x : Fin k → ℝ)
         rw [Finset.prod_pow_eq_pow_sum, Finsupp.sum_fintype _ _ (fun _ => rfl)]
     _ ≤ (1 + ∑ i, |x i|) ^ Q.totalDegree := pow_le_pow_right₀ hB (le_totalDegree hm)
 
-/-- Corollary "Polynomial generators", being placed in Paper II Section 7.4: a polynomial ratio
-gives (Adm), as `|A(w_u)| / |u| ≤ K 2 ^ r w_u |u| ^ r` for nonempty words `u`. -/
+/-- Corollary 7.22 (ALG-183) of Paper II (Algebra) at main c21fa109: a polynomial ratio gives
+(Adm), as `|A(w_u)| / |u| ≤ K 2 ^ r w_u |u| ^ r` for nonempty words `u`. -/
 theorem PolynomialRatio.admissible {A : ℝ → ℝ} (hA : PolynomialRatio A) : Admissible A := by
   intro k _ w hw hS
   obtain ⟨Q, hQ⟩ := hA k w hw
@@ -112,8 +111,8 @@ theorem PolynomialRatio.admissible {A : ℝ → ℝ} (hA : PolynomialRatio A) : 
     _ = K * 2 ^ r * (wordWeight w u * (u.length : ℝ) ^ r) * 1 := by ring
     _ ≤ K * 2 ^ r * (wordWeight w u * (u.length : ℝ) ^ r) * u.length := by gcongr
 
-/-- Corollary "Polynomial generators", being placed in Paper II Section 7.4: for an additive
-`A` with a polynomial ratio, merging keeps `m_A`. -/
+/-- Corollary 7.22 (ALG-183) of Paper II (Algebra) at main c21fa109: for an additive `A` with a
+polynomial ratio, `m_A` passes the test. -/
 theorem PolynomialRatio.mergingKeeps (A : ℝ →+ ℝ) (hA : PolynomialRatio A) :
     MergingKeeps (ofGenerator A) :=
   mergingKeeps_iff_additive.mpr ⟨A, hA.admissible, fun _ _ _ => rfl⟩
@@ -155,8 +154,8 @@ theorem derivation_eval_wordCounts (D : Derivation ℚ ℝ ℝ) {k : ℕ} (Q : M
     simp [wordCounts]
   rw [hn, D.leibniz, D.map_natCast, smul_zero, zero_add, smul_eq_mul, mul_comm]
 
-/-- Corollary "Polynomial generators": a derivation keeps a polynomial ratio, raising its degree
-by at most `1`. -/
+/-- Corollary 7.22 (ALG-183), from its proof: a derivation keeps a polynomial ratio, raising its
+degree by at most `1`. -/
 theorem PolynomialRatio.derivation_comp (D : Derivation ℚ ℝ ℝ) {A : ℝ → ℝ}
     (hA : PolynomialRatio A) : PolynomialRatio fun x => D (A x) := fun k w hw => by
   obtain ⟨Q, hQ⟩ := hA k w hw
@@ -171,9 +170,9 @@ theorem PolynomialRatio.derivation_comp (D : Derivation ℚ ℝ ℝ) {A : ℝ �
 noncomputable def derivationComposite (Ds : List (Derivation ℚ ℝ ℝ)) : ℝ →+ ℝ :=
   Ds.foldr (fun D f => (D : ℝ →ₗ[ℚ] ℝ).toAddMonoidHom.comp f) (AddMonoidHom.id ℝ)
 
-/-- Corollary "Polynomial generators", being placed in Paper II Section 7.4: a composite of
-derivations has a polynomial ratio, so merging keeps its measurement; and so do real linear
-combinations with the identity, by `Words.PolynomialRatio.add` and
+/-- Corollary 7.22 (ALG-183) of Paper II (Algebra) at main c21fa109, its last sentence: a
+composite of derivations has a polynomial ratio, so its measurement passes the test; and so do
+real linear combinations with the identity, by `Words.PolynomialRatio.add` and
 `Words.PolynomialRatio.const_mul`. -/
 theorem polynomialRatio_derivationComposite (Ds : List (Derivation ℚ ℝ ℝ)) :
     PolynomialRatio (derivationComposite Ds) := by

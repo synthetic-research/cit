@@ -4,43 +4,43 @@ import TranscendentalSyntaxMathlib.ContractionSystems.RequiredPositionSeries
 /-!
 # Contraction is of order two
 
-Paper II (Algebra) at main 1bc4e5e9, in a linear contraction system (Definition 3.1, ALG-013) that
+Paper II (Algebra) at main c21fa109, in a linear contraction system (Definition 3.1, ALG-013) that
 satisfies (C3), with (C2), the standing assumption of Section 3, to work on classes:
 
 * `classContraction B`: the contraction operator `D_B` on the configuration algebra `Λ(𝕂)`
-  (Definition 3.3, ALG-015), with `D_B [C] = ∑_P [C/P]` under (C2)
+  (Definition 3.7, ALG-015), with `D_B [C] = ∑_P [C/P]` under (C2)
   (`classContraction_toClassAlgebra`).
 * `contraction_mul_single`: under (C3), the pairs on `B` of a product `C₁ C₂` lie in `C₁`, in
   `C₂`, or across (`pairsAcross`), and
   `D_B(C₁ C₂) = D_B(C₁) C₂ + C₁ D_B(C₂) + ∑_{P across} (C₁ C₂)/P`, on formal combinations of
   configurations; (C2) is not used.
-* `fusionBracket_classContraction_single`: **Proposition 3.6** (ALG-018), *Fusion is binary
+* `fusionBracket_classContraction_single`: **Proposition 3.10** (ALG-018), *Fusion is binary
   resolution*: `{[C₁], [C₂]}_B` is the sum of `[(C₁ C₂)/P]` over the pairs `P` on `B` of `C₁ C₂`
-  with one end in each factor, with the fusion bracket of Definition 3.5 (ALG-017). Read by the
+  with one end in each factor, with the fusion bracket of Definition 3.9 (ALG-017). Read by the
   end `r` in `C₁`, `{[C₁], x}_B = ∑_r ⟨C₁, x⟩_r` for every `x ∈ Λ(𝕂)`
-  (`fusionBracket_classContraction_single_eq_sum`), with the fusion bracket at a position of the
-  Proposition "One required position at a time", being placed in Paper II Section 4.
-* `orderAtMostTwo_classContraction`: **Proposition 3.7** (ALG-019), *Contraction is of order
+  (`fusionBracket_classContraction_single_eq_sum`), with the fusion bracket at a position of
+  Proposition 4.20 (*One required position at a time*, ALG-152).
+* `orderAtMostTwo_classContraction`: **Proposition 3.11** (ALG-019), *Contraction is of order
   two*: the bracket is a derivation in its second argument, so in each (part (2)), and
   `classContraction_mul_mul`: the three-factor identity (part (1)), for all elements of `Λ(𝕂)`.
   On the series: `orderAtMostTwo_coefficientwise_classContraction` and
   `coefficientwise_classContraction_mul_mul`. Symmetry is `fusionBracket_comm`, and
   `classContraction_one`: `D_B(1) = 0`.
 * `coefficientwise_classContraction_seriesExp`: **the derivative of an exponential**, the identity
-  (lem:exp-derivative) in the proof of Theorem 4.12 (ALG-038),
+  (lem:exp-derivative) in the proof of Theorem 4.18 (ALG-038),
   `D_B(e^F) = e^F (D_B F + ½ {F, F}_B)` for `F ∈ zΛ(𝕂)[[z]]`.
-* `classContraction_stationary_iff`: the stationary points of the Remark "Order two without square
-  zero", being placed in Paper II Section 3 (ALG-144).
-* `classContraction_flow_equation`: **Theorem 4.12(2)** (ALG-038), the flow equation, with the
+* `classContraction_stationary_iff`: the stationary points of Remark 3.12 (*Order two without
+  square zero*, ALG-144).
+* `classContraction_flow_equation`: **Theorem 4.18(2)** (ALG-038), the flow equation, with the
   coefficients of `Φ_τ(S)` in `Λ(𝕂)[[τ]]`.
 
 The statements on `Λ(𝕂)` use (C2), (C3) and infinitely many positions, which the product of
 `Λ(𝕂)` needs here, positions lying in one fixed type; the split of the pairs of a product uses
-(C3) alone. None uses (C1), (C4), (U) or (R). The paper's proof of Proposition 3.6 uses (C2) a
+(C3) alone. None uses (C1), (C4), (U) or (R). The paper's proof of Proposition 3.10 uses (C2) a
 second time, to move the pairs of `C₂` past `C₁` along the commutativity of the product; here the
 product of configurations on disjoint positions commutes on the nose (`mul_comm_of_disjoint`).
-The paragraph after Theorem 4.12 asserts its part (2) for every linear contraction system that
-satisfies (C3); `D_B` on `Λ(𝕂)`, as Definition 3.3 defines it, also needs (C2), the standing
+The paragraph after Theorem 4.18 asserts its part (2) for every linear contraction system that
+satisfies (C3); `D_B` on `Λ(𝕂)`, as Definition 3.7 defines it, also needs (C2), the standing
 assumption of Section 3.
 
 The package declarations used are `LinearContractionSystem` with its fields `contract`,
@@ -78,7 +78,7 @@ variable {k : Type*} [Field k] {Sym Ty Pos Conf : Type*} [DecidableEq Pos]
 
 /-! ## The contraction operator on the configuration algebra -/
 
-/-- The contraction operator `D_B` on the configuration algebra `Λ(𝕂)` (Definition 3.3, ALG-015):
+/-- The contraction operator `D_B` on the configuration algebra `Λ(𝕂)` (Definition 3.7, ALG-015):
 `D_B` of formal combinations of configurations, read in classes. Under (C2) it sends `[C]` to
 `∑_P [C/P]` (`classContraction_toClassAlgebra`). -/
 noncomputable def classContraction (B : Set Sym) : Module.End k K.ClassAlgebra :=
@@ -148,7 +148,7 @@ theorem across_iff {C₁ C₂ : Conf} (hd : Disjoint (K.positions C₁) (K.posit
       fun h => disjoint_left.1 hd hr (h r (Sym2.mem_mk_left r r''))⟩
 
 open Classical in
-/-- **The pairs of a product** (the proof of Proposition 3.6, ALG-018): under (C3), the pairs on
+/-- **The pairs of a product** (the proof of Proposition 3.10, ALG-018): under (C3), the pairs on
 `B` of `C₁ C₂` lie in `C₁`, in `C₂` or across, and
 `D_B(C₁ C₂) = D_B(C₁) C₂ + C₁ D_B(C₂) + ∑_{P across} (C₁ C₂)/P`, on formal combinations of
 configurations. -/
@@ -225,7 +225,7 @@ theorem sum_pairsAcross (B : Set Sym) {C₁ C₂ : Conf}
     refine ⟨⟨hr, f, hf, ?_⟩, hr'', hpair⟩
     rw [← K.typ_mul_left hd hr, ← K.edgeSymbol_edge hpair (Sym2.mem_mk_left r r''), hsym]
 
-/-! ## Proposition 3.6: fusion is binary resolution -/
+/-! ## Proposition 3.10: fusion is binary resolution -/
 
 variable [Infinite Pos]
 
@@ -240,7 +240,7 @@ theorem toClassAlgebra_mulRight_contraction (B : Set Sym) {D G : Conf}
   congr 1
   exact K.toClassAlgebra_mapDomain_mul fun D' hD' => K.disjoint_of_mem_support hd hP hD'
 
-/-- **Fusion is binary resolution** (Proposition 3.6, ALG-018): under (C2) and (C3), for
+/-- **Fusion is binary resolution** (Proposition 3.10, ALG-018): under (C2) and (C3), for
 configurations `C₁` and `C₂` on disjoint positions, `{[C₁], [C₂]}_B` is the sum of `[(C₁ C₂)/P]`
 over the pairs `P` on `B` of `C₁ C₂` with one end in each factor. -/
 theorem fusionBracket_classContraction_single (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
@@ -255,7 +255,7 @@ theorem fusionBracket_classContraction_single (h2 : K.Natural) (h3 : K.Local) (B
   ring
 
 open Classical in
-/-- Proposition 3.6 read by the end in the first factor: `{[C], x}_B = ∑_r ⟨C, x⟩_r` for every
+/-- Proposition 3.10 read by the end in the first factor: `{[C], x}_B = ∑_r ⟨C, x⟩_r` for every
 `x ∈ Λ(𝕂)`, over the positions `r` of `C` whose type is on `B`. -/
 theorem fusionBracket_classContraction_single_eq_sum (h2 : K.Natural) (h3 : K.Local)
     (B : Set Sym) (C : Conf) (x : K.ClassAlgebra) :
@@ -273,9 +273,9 @@ theorem fusionBracket_classContraction_single_eq_sum (h2 : K.Natural) (h3 : K.Lo
     refine sum_congr rfl fun r hr => ?_
     rw [← ha, K.fusionClass_single h2 (mem_filter.1 hr).1 hG]
 
-/-! ## Proposition 3.7: contraction is of order two -/
+/-! ## Proposition 3.11: contraction is of order two -/
 
-/-- **Contraction is of order two** (Proposition 3.7(2), ALG-019): under (C2) and (C3), the fusion
+/-- **Contraction is of order two** (Proposition 3.11(2), ALG-019): under (C2) and (C3), the fusion
 bracket of `D_B` on `Λ(𝕂)` is a derivation in its second argument, so in each, being symmetric
 (`fusionBracket_comm`, `OrderAtMostTwo.fusionBracket_mul_left`). On `[C]`, it is the sum of the
 derivations `⟨C, ·⟩_r` (`fusionBracket_classContraction_single_eq_sum`, `fusionClass_mul`). -/
@@ -300,12 +300,12 @@ theorem orderAtMostTwo_classContraction (h2 : K.Natural) (h3 : K.Local) (B : Set
     congr 1
     exact sum_congr rfl fun r hr => K.fusionClass_mul h2 h3 (mem_filter.1 hr).1 y z
 
-/-- `D_B(1) = 0` (Proposition 3.7, ALG-019). -/
+/-- `D_B(1) = 0` (Proposition 3.11, ALG-019). -/
 theorem classContraction_one (h2 : K.Natural) (h3 : K.Local) (B : Set Sym) :
     K.classContraction B 1 = 0 :=
   (K.orderAtMostTwo_classContraction h2 h3 B).map_one
 
-/-- **The three-factor identity** (Proposition 3.7(1), ALG-019), under (C2) and (C3), for all
+/-- **The three-factor identity** (Proposition 3.11(1), ALG-019), under (C2) and (C3), for all
 elements of `Λ(𝕂)`, classes of configurations among them. -/
 theorem classContraction_mul_mul (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
     (x y z : K.ClassAlgebra) :
@@ -316,13 +316,13 @@ theorem classContraction_mul_mul (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
         fusionBracket (K.classContraction B) y z * x :=
   (K.orderAtMostTwo_classContraction h2 h3 B).apply_mul_mul x y z
 
-/-- **Proposition 3.7(2) on the series** (ALG-019): `D_B` applied coefficientwise to
+/-- **Proposition 3.11(2) on the series** (ALG-019): `D_B` applied coefficientwise to
 `Λ(𝕂)[[z]]` is of order at most two. -/
 theorem orderAtMostTwo_coefficientwise_classContraction (h2 : K.Natural) (h3 : K.Local)
     (B : Set Sym) : OrderAtMostTwo (coefficientwise (K.classContraction B)) :=
   orderAtMostTwo_coefficientwise (K.orderAtMostTwo_classContraction h2 h3 B)
 
-/-- **Proposition 3.7(1) on the series** (ALG-019). -/
+/-- **Proposition 3.11(1) on the series** (ALG-019). -/
 theorem coefficientwise_classContraction_mul_mul (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
     (F G H : PowerSeries K.ClassAlgebra) :
     coefficientwise (K.classContraction B) (F * G * H) =
@@ -339,7 +339,7 @@ theorem coefficientwise_classContraction_mul_mul (h2 : K.Natural) (h3 : K.Local)
 variable [CharZero k]
 
 /-- **The derivative of an exponential** (the identity (lem:exp-derivative) in the proof of
-Theorem 4.12, ALG-038), under (C2) and (C3): `D_B(e^F) = e^F (D_B F + ½ {F, F}_B)` for
+Theorem 4.18, ALG-038), under (C2) and (C3): `D_B(e^F) = e^F (D_B F + ½ {F, F}_B)` for
 `F ∈ zΛ(𝕂)[[z]]`. -/
 theorem coefficientwise_classContraction_seriesExp (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
     {F : PowerSeries K.ClassAlgebra} (hF : constantCoeff F = 0) :
@@ -348,8 +348,8 @@ theorem coefficientwise_classContraction_seriesExp (h2 : K.Natural) (h3 : K.Loca
         (1 / 2 : ℚ) • fusionBracket (coefficientwise (K.classContraction B)) F F) :=
   (K.orderAtMostTwo_classContraction h2 h3 B).coefficientwise_seriesExp hF
 
-/-- **The stationary points** (the Remark "Order two without square zero", being placed in Paper II
-Section 3, ALG-144): under (C2) and (C3), for `F ∈ zΛ(𝕂)[[z]]`,
+/-- **The stationary points** (Remark 3.12, *Order two without square zero*, ALG-144): under (C2)
+and (C3), for `F ∈ zΛ(𝕂)[[z]]`,
 `D_B F + ½ {F, F}_B = 0` exactly when `D_B(e^F) = 0`. -/
 theorem classContraction_stationary_iff (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
     {F : PowerSeries K.ClassAlgebra} (hF : constantCoeff F = 0) :
@@ -358,7 +358,7 @@ theorem classContraction_stationary_iff (h2 : K.Natural) (h3 : K.Local) (B : Set
       coefficientwise (K.classContraction B) (seriesExp F) = 0 :=
   (K.orderAtMostTwo_classContraction h2 h3 B).stationary_iff hF
 
-/-- **The flow equation** (Theorem 4.12(2), ALG-038), under (C2) and (C3): for a formal parameter
+/-- **The flow equation** (Theorem 4.18(2), ALG-038), under (C2) and (C3): for a formal parameter
 `τ` and `S ∈ zΛ(𝕂)[[z]]`, `Φ_τ(S) = log(e^{τ D_B} e^S)`, with coefficients in `Λ(𝕂)[[τ]]`,
 satisfies `∂Φ_τ(S)/∂τ = D_B Φ_τ(S) + ½ {Φ_τ(S), Φ_τ(S)}_B`. -/
 theorem classContraction_flow_equation (h2 : K.Natural) (h3 : K.Local) (B : Set Sym)
