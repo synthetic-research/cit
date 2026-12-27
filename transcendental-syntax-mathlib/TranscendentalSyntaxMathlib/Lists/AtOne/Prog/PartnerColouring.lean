@@ -12,9 +12,10 @@ Colouring each literal by that side makes the interaction one over a coloured un
 in which the literals of `X` linked inside `X` carry the inner colours and the context `W#`
 requires none of them, so that staging at the inner colours applies to the coloured union. This
 module defines the coloured programmes and proves that colouring and decolouring are inverse
-bijections of the accepted interactions; a second module compares their classes, weights,
-degrees, residuals and graded weighted executions. The items are labelled as in the plan of the
-proof: M for the maps, S for the side conditions, K for what the colouring keeps.
+bijections of the accepted interactions;
+`TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PartnerColouringClasses` compares their classes,
+weights, degrees, residuals and graded weighted executions. The items are labelled as in the
+plan of the proof: M for the maps, S for the side conditions, K for what the colouring keeps.
 
 * **Heads that vary by position** (`mapLiteral`, `mapItem`, `mapLabelled`, `mapClause`,
   `mapLabelledClause`): a map of the heads of literals, sign and symbol, chosen position by
