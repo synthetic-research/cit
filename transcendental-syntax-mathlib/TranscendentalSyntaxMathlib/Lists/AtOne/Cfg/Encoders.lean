@@ -2,14 +2,14 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Codes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Placements
 
 /-!
-# The encoder, the averaged decoder and the symmetriser, for at most one symbol
+# The encoder, averaged decoder and symmetriser for no symbol or one symbol other than `b`
 
 Paper III (Logic) at main 58454a2a: the symmetriser of Definition 7.9 (LOG-095), the encoder
 `enc(R)` and the averaged decoder `adec(R)` of Section 8, before Theorem 8.7 (LOG-132), for the
-interfaces `R` with at most one symbol, and the first sentence of Theorem 8.7 (2) for them:
-`adec(R) ∘ enc(R) = id_R` and `enc(R) ∘ adec(R) = symm(R)`. Here `{b}` is the interface
-`InterfaceCfg.positive b`, with the sign `+`, and `nil` is the symbol of the empty list. In
-diagrammatic order, `f ≫ g` is the paper's `g ∘ f`.
+empty interface and the interfaces `R` with one symbol other than `b`, and the first sentence of
+Theorem 8.7 (2) for them: `adec(R) ∘ enc(R) = id_R` and `enc(R) ∘ adec(R) = symm(R)`. Here
+`{b}` is the interface `InterfaceCfg.positive b`, with the sign `+`, and `nil` is the symbol of
+the empty list. In diagrammatic order, `f ≫ g` is the paper's `g ∘ f`.
 
 * **`R = {a}` with the sign `s`** (`Interface.single a s`, `a ≠ b`). A size list is one number
   `n`, and `G_n` is the group of the permutations of `n` points. The encoder
@@ -31,7 +31,7 @@ diagrammatic order, `f ≫ g` is the paper's `g ∘ f`.
   `b⁺ ≐ b⁻`, `enc ≫ adec = 𝟙` (`CfgCodes.encEmpty_comp_adecEmpty`); with no middle symbol,
   `adec ≫ enc = symm` (`CfgCodes.adecEmpty_comp_encEmpty`), for `Sym` with two symbols.
 
-Not here: Theorem 8.7 (2) for interfaces with two or more symbols and for `R = {b}`, its second
+Not here: Theorem 8.7 (2) for two or more symbols and for `R = {b}` with either sign, its second
 sentence, which needs `χ_1` and Kar(Cfg), and the packing of Definition 7.9 and Lemma 7.10.
 
 Package declarations used: `Logic.Prog.homSign`, `Logic.Prog.ports` (from
