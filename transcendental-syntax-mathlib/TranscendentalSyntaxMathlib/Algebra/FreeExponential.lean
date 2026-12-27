@@ -20,8 +20,10 @@ This module has no model.
   `CofreeCommComon.map_dig`). With a cofree commutative comonoid on every object, `(!, d, dig)`
   is a comonad (`CofreeCommComon.comonad`, Mathlib's `Comonad`).
 * **Coalgebras**: `w` is a morphism of coalgebras, `m_I ∘ w = !w ∘ dig`
-  (`CofreeCommComon.counit_mI`); and a morphism of coalgebras `h : (!Ψ, dig) → (!Φ, dig)` is a
-  morphism of comonoids, as `h = !(d ∘ h) ∘ dig` (`CofreeCommComon.isComonHom_of_dig`).
+  (`CofreeCommComon.counit_mI`); `(I, m_I)` is a coalgebra, `dig ∘ m_I = !m_I ∘ m_I`, the half
+  of the monoidality of `dig` that does not use `m` (`CofreeCommComon.mI_dig`); and a morphism
+  of coalgebras `h : (!Ψ, dig) → (!Φ, dig)` is a morphism of comonoids, as
+  `h = !(d ∘ h) ∘ dig` (`CofreeCommComon.isComonHom_of_dig`).
 * **Promotion**: `m_I` is a morphism of comonoids from `(I, id_I, λ⁻¹)` with `d ∘ m_I = id_I`
   (`CofreeCommComon.mI`, `CofreeCommComon.mI_der`). The promotion of a point `u` is
   `u^! := u^♯` (`CofreeCommComon.promotion`), `u^! = !u ∘ m_I` (`CofreeCommComon.mI_map`), and
@@ -34,8 +36,8 @@ This module has no model.
   `dig ∘ u^! = (u^!)^!` and `m_I = []^!` (`CofreeCommComon.promotion_map`,
   `CofreeCommComon.promotion_dig`, `CofreeCommComon.mI_eq_promotion`).
 
-`m := (d ⊗ d)^♯` and the monoidal half of the linear exponential comonad are not here, nor are
-the comonoids of Theorem 8.7 (5) in `Kar(Cfg)` and `u^♯ = e^{enc(R) ∘ u}`.
+`m := (d ⊗ d)^♯` and the half of the linear exponential comonad that uses it are not here, nor
+are the comonoids of Theorem 8.7 (5) in `Kar(Cfg)` and `u^♯ = e^{enc(R) ∘ u}`.
 
 Package declarations used: `Contraction.CofreeCommComon`, `Contraction.CofreeCommComon.X`,
 `Contraction.CofreeCommComon.der`, `Contraction.CofreeCommComon.lift`,
@@ -234,6 +236,11 @@ of comonoids by (F2), and both give `w`". -/
 theorem counit_mI : ε[DY.X] ≫ DI.mI = DY.dig DDY ≫ DDY.map DI ε[DY.X] := by
   have := Comonoids.isComonHom_counit DY.X
   exact DI.hom_ext (by simp)
+
+/-- **`(I, m_I)` is a coalgebra** (Corollary 8.8), `dig ∘ m_I = !m_I ∘ m_I`, the half of the
+monoidality of `dig` that does not use `m`: "`dig ∘ m_I` and `!m_I ∘ m_I` both give `m_I`". -/
+theorem mI_dig (DDI : CofreeCommComon DI.X) : DI.mI ≫ DI.dig DDI = DI.mI ≫ DI.map DDI DI.mI :=
+  DDI.hom_ext (by simp)
 
 end Unit
 

@@ -15,9 +15,7 @@ for every braided monoidal category in which idempotents split
 
 Package declarations used: `Contraction.CofreeCommComon` and
 `Contraction.CofreeCommComon.nonempty_of_retract` (`Algebra/CofreeComonoids.lean`);
-`Contraction.AtOne.KarCfg` (`Lists/AtOne/Cfg/Karoubi.lean`), whose braiding instance search
-finds as `Contraction.KaroubiMonoidal.braidedCategory` (`Algebra/KaroubiMonoidal.lean`) over
-`Contraction.AtOne.InterfaceCfg.symmetricCategory` (`Lists/AtOne/Cfg/Interfaces.lean`).
+`Contraction.AtOne.KarCfg` (`Lists/AtOne/Cfg/Karoubi.lean`).
 -/
 
 namespace Contraction.AtOne

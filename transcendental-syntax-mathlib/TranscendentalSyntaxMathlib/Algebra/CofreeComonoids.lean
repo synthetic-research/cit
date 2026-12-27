@@ -5,7 +5,7 @@ import Mathlib.CategoryTheory.Retract
 /-!
 # Cofree commutative comonoids
 
-Paper III (Logic) at main 53df42cb, Section 8.3, for every braided monoidal category `C`, in
+Paper III (Logic) at main 53df42cb, Section 8.2, for every braided monoidal category `C`, in
 particular every symmetric one, with Mathlib's comonoids (`ComonObj`, `IsComonHom`) and
 commutative comonoids (`IsCommComonObj`). The paper states these facts in `Kar(Cfg)` or "in a
 symmetric monoidal category"; their proofs use only the universal property, and so does this
@@ -18,7 +18,7 @@ module, which has no model.
   `δ^{(n)} ∘ g = g^{⊗n} ∘ δ^{(n)}` (`Comonoids.comp_comulPow`), as the proof of Theorem 8.7 (1)
   uses, and the counit of a comonoid is a morphism of comonoids into `(I, id_I, λ⁻¹)`
   (`Comonoids.isComonHom_counit`, (F2) of the proof of Corollary 8.8).
-* **Cofree commutative comonoids** (`CofreeCommComon`), as Theorem 8.7 (1) states them: a
+* **Cofree commutative comonoids** (`CofreeCommComon`), as Section 7.5 defines them: a
   commutative comonoid `(!Y, w, Δ)` with `d : !Y → Y` such that for every commutative comonoid
   `(Φ, ω, δ)` and every `f : Φ → Y`, the only morphism of comonoids `g : Φ → !Y` with
   `d ∘ g = f` is `f^♯` (`CofreeCommComon.lift`, `CofreeCommComon.eq_lift`). So two morphisms of
@@ -216,10 +216,11 @@ end Comonoids
 
 variable [BraidedCategory C]
 
-/-- **A cofree commutative comonoid** on an object `Y` (Paper III, Theorem 8.7 (1)): a
-commutative comonoid `(!Y, w, Δ)` with a morphism `d : !Y → Y`, such that "for every commutative
-comonoid `(Φ, ω, δ)` and every morphism `f : Φ → Y`, the only morphism of comonoids
-`g : (Φ, ω, δ) → (!Y, w, Δ)` with `d ∘ g = f` is `f^♯`". -/
+/-- **A cofree commutative comonoid** on an object `Y` (Paper III, Section 7.5, as Theorem 8.7 (1)
+uses it): "A commutative comonoid `(Φ, ω, δ)` with a morphism `f : Φ → Ψ` is *cofree on `Ψ`*
+when, for every commutative comonoid `(Φ', ω', δ')` and every morphism `h : Φ' → Ψ`, exactly one
+morphism of comonoids `g : (Φ', ω', δ') → (Φ, ω, δ)` has `f ∘ g = h`"; here the comonoid is
+`(!Y, w, Δ)` with `d : !Y → Y`, and `g` is given as `h^♯` (`lift`). -/
 structure CofreeCommComon (Y : C) where
   /-- The object `!Y`. -/
   X : C
