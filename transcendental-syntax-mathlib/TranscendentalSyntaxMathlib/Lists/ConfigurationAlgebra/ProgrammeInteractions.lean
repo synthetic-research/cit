@@ -45,13 +45,13 @@ The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/Confi
 `Item.mem_vars_rename` (`Configuration.lean`); `Label` with `mk`, `sym`, `Complementary` and
 `Complementary.sym_eq`, `Item.isInstance_subst`, `Item.isInstance_rename`, `Item.IsInstance.trans`,
 `PlacedLabelledList` with its fields and `toConfiguration`, and `PlacedLabelledConfiguration` with
-the field `values`, and `ext`, `mul_values`, `label_eq_off`, `contract`,
+the fields `values` and `label_eq_off`, and `ext`, `mul_values`, `contract`,
 `contract_of_values_eq_some`, `contract_of_values_eq_none` and `label_of_contract_eq_some`
 (`PlacedLabelledConfiguration.lean`); `labelledSystem`, `labelledSystem_contract` and
 `labelledSystem_mul` (`LabelledContractionSystem.lean`); `optionSingle_none` and
 `optionSingle_some` (`ListContractionSystem.lean`);
 `PlacedLabelledList.label_toConfiguration_of_mem` (`LabelledLists.lean`); and `LabelledProgramme`
-with `toProgramme` and `toGroupoidOver` (`LabelledProgrammes.lean`). From
+with `toProgramme` and the field `toGroupoidOver` (`LabelledProgrammes.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `exists_perm_eqOn` (`ClassAlgebra.lean`);
 `pairSupport` and `mem_pairSupport` (`ContractionSystem.lean`); `edgeSymbol` and `EdgeOn`
 (`SelectedContractions.lean`); `selectionOn` (`SelectionLaw.lean`);
@@ -62,11 +62,11 @@ with `toProgramme` and `toGroupoidOver` (`LabelledProgrammes.lean`). From
 `GroupoidOver.IsInteraction` (`Interactions.lean`); `residual_eq`, `GroupoidOver.famContract` and
 `GroupoidOver.famResidual` (`Executions.lean`); and the field `Programme.toGroupoidOver`
 (`WeightedStaging.lean`). From
-`TranscendentalSyntaxMathlib/Algebra/`: `GroupoidOver.proj`, `weight` and `degree`
-(`GroupoidsOver.lean`); `IndexedFamily` with `Index` and `member` (`IndexedFamilies.lean`); and
-`IndexedFamily.FamConnected` (`FamilyComponents.lean`). The core declarations used are `Term`,
-`Term.var`, `Item` with `term`, `subst` and `rename`, and `FiniteUnification.Equation`, `Solves`
-and `Principal`.
+`TranscendentalSyntaxMathlib/Algebra/`: the fields `GroupoidOver.proj`, `weight` and `degree`
+(`GroupoidsOver.lean`); `IndexedFamily` with the fields `Index` and `member`
+(`IndexedFamilies.lean`); and `IndexedFamily.FamConnected` (`FamilyComponents.lean`). The core
+declarations used are `Term`, `Term.var`, `Item` with `term`, `subst` and `rename`, and
+`FiniteUnification.Equation`, `Solves` and `Principal`.
 -/
 
 namespace Contraction

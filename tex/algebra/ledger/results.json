@@ -6598,22 +6598,22 @@
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_residuals",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 753
+     "line": 754
     },
     {
      "name": "Contraction.LabelledProgramme.residualGrounding_discreteOpfibration",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 1028
+     "line": 1029
     },
     {
      "name": "Contraction.LabelledProgramme.not_full_of_hiddenParameter",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 1155
+     "line": 1156
     },
     {
      "name": "Contraction.LabelledProgramme.groundings_not_equivalent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 1192
+     "line": 1193
     },
     {
      "name": "Contraction.LabelledProgramme.unifier",
@@ -6623,12 +6623,12 @@
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_of_principal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 412
+     "line": 413
     },
     {
      "name": "Contraction.LabelledProgramme.residualTransportIso",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 894
+     "line": 895
     },
     {
      "name": "Contraction.IsDiscreteOpfibration",
@@ -6685,27 +6685,27 @@
     {
      "name": "Contraction.LabelledProgramme.parametersEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 558
+     "line": 559
     },
     {
      "name": "Contraction.LabelledProgramme.valueVars_residual_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 399
+     "line": 400
     },
     {
      "name": "Contraction.LabelledProgramme.residualGroundSubst_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 637
+     "line": 638
     },
     {
      "name": "Contraction.LabelledProgramme.residualGroundSubstFibreEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 672
+     "line": 673
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_of_principal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 412
+     "line": 413
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image",
@@ -6969,12 +6969,12 @@
     {
      "name": "Contraction.LabelledProgramme.valueVars_residual_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 399
+     "line": 400
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_of_principal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
-     "line": 412
+     "line": 413
     },
     {
      "name": "Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image",

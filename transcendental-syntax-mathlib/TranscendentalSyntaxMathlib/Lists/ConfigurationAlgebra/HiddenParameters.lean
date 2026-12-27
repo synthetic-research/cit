@@ -135,13 +135,13 @@ and `Item.subst_of_vars_eq_nil` (`GroundConfigurations.lean`); `groundTerms`, `s
 `groundValue`, `groundValue_posMap`, `groundValue_vars`, `value_subst_solutionSubst`,
 `IsGroundSolution`, `isGroundSolution_iff`, `groundSolutions`, `groundFamily`,
 `groundInteractions` and `groundInteractionsInverse` (`Grounding.lean`);
-`PlacedLabelledList.Hom` with the constructor `mk`, `Hom.toEquiv`, `Hom.exists_rename` and
-`Hom.ext` (`LabelledLists.lean`); `LabelledProgramme` with `toGroupoidOver` and `toProgramme`, and
+`PlacedLabelledList.Hom` with the fields `toEquiv` and `exists_rename`, and `Hom.ext`
+(`LabelledLists.lean`); `LabelledProgramme` with `toProgramme` and the field `toGroupoidOver`, and
 `LabelledProgramme.FiniteInEachDegree` (`LabelledProgrammes.lean`);
-`Item.arg_subst` (`Matching.lean`); `PlacedList.positions`, `PlacedList.item` and
+`Item.arg_subst` (`Matching.lean`); the fields `PlacedList.positions` and `PlacedList.item`, and
 `Item.mem_vars_subst_of_rename` (`PlacedConfiguration.lean`); `PlacedList.principal_unifier` and
 `PlacedList.solves_equations_iff` (`PlacedContraction.lean`); `Label`, `PlacedLabelledList` with
-`values` and `label`, and `Item.Renaming.refl` (`PlacedLabelledConfiguration.lean`);
+the fields `values` and `label`, and `Item.Renaming.refl` (`PlacedLabelledConfiguration.lean`);
 `LabelledProgramme.InteractionGroupoid`,
 `interactions`, `residualFunctor`, `residualFunctor_map_apply`, `solvable_of_mem`,
 `finite_hom_interactionGroupoid` and `finiteInEachDegree_interactions`
@@ -154,11 +154,12 @@ field `Programme.toGroupoidOver` (`WeightedStaging.lean`). From
 `TranscendentalSyntaxMathlib/Algebra/`: `IsDiscreteOpfibration`, `IsDiscreteOpfibration.comp`,
 `isDiscreteOpfibration_isoCat`, `isDiscreteOpfibration_mapElements`, `fibreCompEquiv`,
 `fibreMapElementsEquiv`, `autMulAction`, `isIsomorphic_elementsMk_iff` and
-`exists_isIsomorphic_elementsMk` (`CategoriesOfElements.lean`); `IndexedFamily.MarkedPairs.pairs`
-(`FamilyComponents.lean`); `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `nonempty_hom_out`,
-`ValuedGroupoid.classMap`, `classMap_isoClass` and `classMap_injective` (`GroupoidSeries.lean`);
-`GroupoidOver.proj`, `weight`, `degree` and `degree_eq_of_hom` (`GroupoidsOver.lean`); and
-`IndexedFamily` with `Index` and `member` (`IndexedFamilies.lean`).
+`exists_isIsomorphic_elementsMk` (`CategoriesOfElements.lean`); the field
+`IndexedFamily.MarkedPairs.pairs` (`FamilyComponents.lean`); `IsoClasses`, `isoClass`,
+`isoClass_eq_iff`, `nonempty_hom_out`, `ValuedGroupoid.classMap_isoClass` and `classMap_injective`
+(`GroupoidSeries.lean`); the fields `GroupoidOver.proj`, `weight`, `degree` and `degree_eq_of_hom`
+(`GroupoidsOver.lean`); and `IndexedFamily` with the fields `Index` and `member`
+(`IndexedFamilies.lean`).
 The core declarations used are `FiniteUnification.Principal`, `Item`, `Item.literal`,
 `Item.literal.inj`, `Item.mem_vars_subst`, `Item.rename`, `Item.subst`, `Item.subst_comp`,
 `Item.subst_congr`, `Item.term`, `Item.term.inj`, `Item.vars`, `Literal.arg`, `Literal.subst`,
