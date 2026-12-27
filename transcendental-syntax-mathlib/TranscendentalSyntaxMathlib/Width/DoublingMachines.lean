@@ -25,24 +25,25 @@ fragments").
 * **Theorem 7.35(1)** (`DoublingMachine.tfae`), and **(H) exactly when `H_{r+n 2^n+1}`**
   (`DoublingMachine.satisfiesH_iff_satisfiesHeight`).
 
-Uses, from the core: `GroundBasis.Instance`, `Instance.refl`, `Instance.trans`, `Variant`;
-`ResourceInteraction.programme`; `ProtectedFork.height`. From this package:
-`Width/MachineFlows.lean` (`DoublingMachine`, `DoublingMachine.NoHalving`, `fullTerm`,
-`slotAt_fullTerm`), `Width/MachineLevels.lean` (`uTerm`, `wordLevels`, `levels`, `largestLevel`,
-`instance_uTerm_iff`, `wordLevels_swaps`), `Width/MachineWords.lean` (`DoublingMachine.rightValues`,
-`DoublingMachine.exists_flowOf`, `DoublingMachine.satisfiesH_iff_words`), `Width/TokenGraph.lean`
-(`tokens`, `IsTokenVertex`, `IsTokenVertex.lt`, `TokenWalk`, `TokenWalk.vertex_left`,
-`TokenWalk.append`, `wordLevels_append`, `DoublingMachine.tokens_wordLevels_zero`),
-`Width/TokenWalks.lean` (`NoHeavyCycle`, `noHeavyCycle_iff`, `DoublingMachine.bddAbove_levels_iff`,
-`DoublingMachine.le_wordLevels_of_walk`, `DoublingMachine.largestLevel_le`),
-`Width/MachineHeights.lean` (`height_dbls`, `FiniteWordFlows`,
+Uses, from the core: `ResourcePath.Path.realizes`; `GroundBasis.Instance`, `Instance.refl`,
+`Instance.trans`, `Variant`; `ResourceInteraction.programme`; `ProtectedFork.height`. From this
+package: `Width/MachineFlows.lean` (`DoublingMachine`, `DoublingMachine.NoHalving`, `slotAt`,
+`fullTerm`, `dbls`, `slotAt_fullTerm`), `Width/MachineLevels.lean` (`uTerm`, `wordLevels`,
+`levels`, `instance_uTerm_iff`, `wordLevels_swaps`), `Width/MachineWords.lean`
+(`DoublingMachine.rightValues`, `DoublingMachine.exists_flowOf`,
+`DoublingMachine.satisfiesH_iff_words`), `Width/TokenGraph.lean` (`tokens`, `IsTokenVertex.lt`,
+`TokenWalk`, `TokenWalk.vertex_left`, `TokenWalk.append`, `wordLevels_append`,
+`DoublingMachine.tokens_wordLevels_zero`), `Width/TokenWalks.lean` (`NoHeavyCycle`,
+`noHeavyCycle_iff`, `DoublingMachine.bddAbove_levels_iff`, `DoublingMachine.le_wordLevels_of_walk`,
+`DoublingMachine.largestLevel_le`), `Width/MachineHeights.lean` (`height_dbls`, `FiniteWordFlows`,
 `DoublingMachine.uniformHeight_of_bddAbove`, `DoublingMachine.satisfiesHeight_of_bddAbove`,
 `finiteWordFlows_of_uniformHeight`, `DoublingMachine.bddAbove_levels_of_finiteWordFlows`),
 `Width/RoutePowers.lean` (`powerTail`, `powers_cover`), `Width/ProgrammeWords.lean`
 (`pathOfWord`, `pathOfWord_append`), `Width/DisjointFlows.lean` (`realizes_appendPath`),
-`Width/SharedValues.lean` (`FlowOf`) and `Width/Matchings.lean` (`SatisfiesH`, `UniformHeight`,
-`SatisfiesHeight`, `SatisfiesHeight.satisfiesH`, `SatisfiesHeight.mono`). From Mathlib:
-`List.TFAE`, `tfae_have`, `tfae_finish`, `Finset.notMem_empty`.
+`Width/SharedValues.lean` (`FlowOf`), `Width/WordMatchings.lean` (`flowsOn`) and
+`Width/Matchings.lean` (`SatisfiesH`, `UniformHeight`, `SatisfiesHeight`,
+`SatisfiesHeight.satisfiesH`, `SatisfiesHeight.mono`). From Mathlib: `List.TFAE`, `tfae_have`,
+`tfae_finish`, `Finset.notMem_empty`.
 -/
 
 namespace Contraction
