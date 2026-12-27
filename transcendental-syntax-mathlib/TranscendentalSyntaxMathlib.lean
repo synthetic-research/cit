@@ -5,6 +5,7 @@ import TranscendentalSyntaxMathlib.Algebra.FibredSeries
 import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
 import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
+import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ControlTrace
 import TranscendentalSyntaxMathlib.Algebra.Matrix.DegreeCharge
 import TranscendentalSyntaxMathlib.Algebra.Matrix.FirstVariation
