@@ -8,7 +8,7 @@ Lemma 7.34 ("Levels") of Paper IV (Resources) at main 53df42cb, Section 7.10 ("S
 doubling"), for one machine flow, with the definitions of the levels before it. The words of a
 doubling machine are in `Width/MachineWords.lean`.
 
-* **Pieces and levels** (`Kept`, `InPiece`, `pieceSlots`, `pieceLevel`, `flowLevels`,
+* **Pieces and levels** (`KeptSlot`, `InPiece`, `pieceSlots`, `pieceLevel`, `flowLevels`,
   `swapLevels`, `letterLevels`, `wordLevels`, `levels`, `largestLevel`, `uTerm`). For `k ∈ ℕ^n`,
   `u(k)` is the term full to depth `r` with `z_s^[k_s]` at each slot `s`, here with `z_s := s`.
   In a machine flow `[b⁻(t), b⁺(t')]`, the piece of a variable `v` at `k` is the set of the slots
@@ -21,10 +21,10 @@ doubling machine are in `Width/MachineWords.lean`.
   `t'[ρ]` of the instances of `f` whose left argument `t[ρ]` is an instance of `u(k)` are the
   instances of `u(T_f(k))`. One direction uses only the shapes of the slots: the variables of a
   piece take one value under `ρ`, `X_s^[k_s - pr_s]` at each slot `s` of the piece
-  (`MachineFlow.subst_eq_of_mem`, `MachineFlow.subst_eq_of_joined`). The other gives each variable
-  `x` the value `W_x^[a_k(x)]`, with `W` constant on the pieces and equal to the chosen value at
-  the slot of `t'` whose variable lies in the piece; as the variables of different slots of `t'`
-  lie in different components, that slot is unique.
+  (`MachineFlow.subst_eq_of_mem`, `MachineFlow.subst_eq_of_slotJoined`). The other gives each
+  variable `x` the value `W_x^[a_k(x)]`, with `W` constant on the pieces and equal to the chosen
+  value at the slot of `t'` whose variable lies in the piece; as the variables of different slots
+  of `t'` lie in different components, that slot is unique.
 * **Lemma "Levels"** (`MachineFlow.levels`): `u(k)` and `t`, renamed apart, unify, and for a
   principal unifier `θ`, `t'[θ]` is `u(T_f(k))`, up to renaming. For `a` apart from the flow and a
   principal unifier `θ` of `a ≐ t`, the instances of `t'[θ]` are the `t'[ρ]` with `t[ρ]` an
@@ -35,9 +35,10 @@ doubling machine are in `Width/MachineWords.lean`.
 Uses, from the core: `Term.subst_var`, `Term.subst_pair`, `Term.subst_comp`,
 `Term.subst_congr_of_absent`, `Term.Absent`; `FiniteUnification.Principal`, `Solves`;
 `ResourceClosure.principal_exists`; `GroundBasis.Instance`, `Variant`, `Instance.refl`. From this
-package: `Width/MachineFlows.lean` and `Width/DisjointProducts.lean` (`instance_iff_of_variant`).
-From Mathlib: `Finset.sup`, `Finset.le_sup`, `Finset.exists_mem_eq_sup`,
-`Relation.EqvGen.equivalence`, `Relation.EqvGen.mono`, `sSup` on `ℕ` and `List.reverseRecOn`.
+package: `Width/MachineFlows.lean`, `Width/SlotForms.lean` (`IsSwap`) and
+`Width/DisjointProducts.lean` (`instance_iff_of_variant`). From Mathlib: `Finset.sup`,
+`Finset.le_sup`, `Finset.exists_mem_eq_sup`, `Relation.EqvGen.equivalence`,
+`Relation.EqvGen.mono`, `sSup` on `ℕ` and `List.reverseRecOn`.
 -/
 
 namespace Contraction
@@ -51,14 +52,15 @@ variable {Symbol : Type u} {ι : Type v}
 /-! ## Pieces and levels -/
 
 /-- The slot `s` of `t` is **kept** at `k`: it is not a pair slot with `k_s = 0`. -/
-def Kept (r : Nat) (t : Term Symbol) (k : Nat → Nat) (s : Nat) : Prop :=
+def KeptSlot (r : Nat) (t : Term Symbol) (k : Nat → Nat) (s : Nat) : Prop :=
   pairBit (slotAt r t s) = 0 ∨ k s ≠ 0
 
 /-- **The slot `s` lies in the piece of the variable `v` at `k`**: the slot `s < 2^r` of `t` is
 joined to `v` in the graph that joins each slot of `t` to its variables, once the pair slots with
 `k_s = 0` are taken out of it. -/
 def InPiece (r : Nat) (t : Term Symbol) (k : Nat → Nat) (v s : Nat) : Prop :=
-  s < 2 ^ r ∧ Kept r t k s ∧ ∃ x, ¬ Term.Absent x (slotAt r t s) ∧ Joined r t (Kept r t k) x v
+  s < 2 ^ r ∧ KeptSlot r t k s ∧
+    ∃ x, ¬ Term.Absent x (slotAt r t s) ∧ SlotJoined r t (KeptSlot r t k) x v
 
 /-- **The piece of `v` at `k`**, as a finite set of slots. -/
 noncomputable def pieceSlots (r : Nat) (t : Term Symbol) (k : Nat → Nat) (v : Nat) :
@@ -224,7 +226,7 @@ theorem slots_of_eq {t : Term Symbol} (ht : IsFull r t) {ρ : Nat → Term Symbo
 `t[ρ]` is `X_s^[k_s]`. -/
 theorem MachineFlow.subst_eq_of_mem (hf : MachineFlow r f) {k : Nat → Nat}
     {ρ X : Nat → Term Symbol} (hX : ∀ s, s < 2 ^ r → (slotAt r f.1 s).subst ρ = dbls (k s) (X s))
-    {s x : Nat} (hs : s < 2 ^ r) (hk : Kept r f.1 k s) (hx : ¬ Term.Absent x (slotAt r f.1 s)) :
+    {s x : Nat} (hs : s < 2 ^ r) (hk : KeptSlot r f.1 k s) (hx : ¬ Term.Absent x (slotAt r f.1 s)) :
     ρ x = dbls (k s - pairBit (slotAt r f.1 s)) (X s) := by
   have e := hX s hs
   rcases hf.left s hs with ⟨y, hy⟩ | ⟨y, y', hy⟩
@@ -244,10 +246,10 @@ theorem MachineFlow.subst_eq_of_mem (hf : MachineFlow r f) {k : Nat → Nat}
       exact e₂
 
 /-- **The variables of a piece take one value.** -/
-theorem MachineFlow.subst_eq_of_joined (hf : MachineFlow r f) {k : Nat → Nat}
+theorem MachineFlow.subst_eq_of_slotJoined (hf : MachineFlow r f) {k : Nat → Nat}
     {ρ X : Nat → Term Symbol} (hX : ∀ s, s < 2 ^ r → (slotAt r f.1 s).subst ρ = dbls (k s) (X s))
-    {x x' : Nat} (h : Joined r f.1 (Kept r f.1 k) x x') : ρ x = ρ x' := by
-  unfold Joined at h
+    {x x' : Nat} (h : SlotJoined r f.1 (KeptSlot r f.1 k) x x') : ρ x = ρ x' := by
+  unfold SlotJoined at h
   induction h with
   | rel a b hab =>
     obtain ⟨s, hs, hk, ha, hb⟩ := hab
@@ -257,14 +259,14 @@ theorem MachineFlow.subst_eq_of_joined (hf : MachineFlow r f) {k : Nat → Nat}
   | trans _ _ _ _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
 /-- A component of the graph on a set of slots lies in one of the graph on a larger set. -/
-theorem Joined.mono {t : Term Symbol} {A B : Nat → Prop} (hAB : ∀ s, A s → B s) {x x' : Nat}
-    (h : Joined r t A x x') : Joined r t B x x' :=
+theorem SlotJoined.mono {t : Term Symbol} {A B : Nat → Prop} (hAB : ∀ s, A s → B s) {x x' : Nat}
+    (h : SlotJoined r t A x x') : SlotJoined r t B x x' :=
   Relation.EqvGen.mono (fun _ _ ⟨s, hs, hA, ha, hb⟩ => ⟨s, hs, hAB s hA, ha, hb⟩) _ _ h
 
-/-- Joined variables have the same piece, and so the same `a_k`. -/
-theorem pieceLevel_eq_of_joined {t : Term Symbol} {k : Nat → Nat} {v v' : Nat}
-    (h : Joined r t (Kept r t k) v v') : pieceLevel r t k v = pieceLevel r t k v' := by
-  have he := Relation.EqvGen.equivalence (Linked r t (Kept r t k))
+/-- Joined variables (`SlotJoined`) have the same piece, and so the same `a_k`. -/
+theorem pieceLevel_eq_of_slotJoined {t : Term Symbol} {k : Nat → Nat} {v v' : Nat}
+    (h : SlotJoined r t (KeptSlot r t k) v v') : pieceLevel r t k v = pieceLevel r t k v' := by
+  have he := Relation.EqvGen.equivalence (SlotLinked r t (KeptSlot r t k))
   have hs : pieceSlots r t k v = pieceSlots r t k v' := Finset.ext fun s => by
     rw [mem_pieceSlots, mem_pieceSlots]
     exact ⟨fun ⟨hs, hk, x, hx, hxv⟩ => ⟨hs, hk, x, hx, he.trans hxv h⟩,
@@ -295,7 +297,7 @@ theorem MachineFlow.instance_right_of_left (hf : MachineFlow r f) {k : Nat → N
           Finset.exists_mem_eq_sup _ hne fun s => k s - pairBit (slotAt r f.1 s)
         obtain ⟨hs, hk, x, hx, hxv⟩ := mem_pieceSlots.mp hsm
         refine ⟨X s, fun _ => ?_⟩
-        rw [hf.subst_slot_right ρ hj, ← hf.subst_eq_of_joined hX' hxv,
+        rw [hf.subst_slot_right ρ hj, ← hf.subst_eq_of_slotJoined hX' hxv,
           hf.subst_eq_of_mem hX' hs hk hx, ← dbls_add]
         unfold flowLevels pieceLevel
         rw [hsup]
@@ -315,9 +317,9 @@ theorem MachineFlow.instance_right_of_left (hf : MachineFlow r f) {k : Nat → N
 /-- Giving each variable `x` the value `W_x^[a_k(x)]`, with `W` constant on the pieces, makes
 `t[ρ]` an instance of `u(k)`. -/
 theorem MachineFlow.instance_left_pieces (hf : MachineFlow r f) (k : Nat → Nat)
-    {W : Nat → Term Symbol} (hW : ∀ x x', Joined r f.1 (Kept r f.1 k) x x' → W x = W x') :
+    {W : Nat → Term Symbol} (hW : ∀ x x', SlotJoined r f.1 (KeptSlot r f.1 k) x x' → W x = W x') :
     Instance (f.1.subst fun x => dbls (pieceLevel r f.1 k x) (W x)) (uTerm r k) := by
-  have heq := Relation.EqvGen.equivalence (Linked r f.1 (Kept r f.1 k))
+  have heq := Relation.EqvGen.equivalence (SlotLinked r f.1 (KeptSlot r f.1 k))
   have hX : ∀ s, ∃ Xs : Term Symbol, s < 2 ^ r →
       (slotAt r f.1 s).subst (fun x => dbls (pieceLevel r f.1 k x) (W x)) = dbls (k s) Xs := by
     intro s
@@ -335,19 +337,19 @@ theorem MachineFlow.instance_left_pieces (hf : MachineFlow r f) (k : Nat → Nat
         omega
       · by_cases hk : k s = 0
         · exact ⟨(slotAt r f.1 s).subst _, fun _ => by rw [hk]; rfl⟩
-        · have hkept : Kept r f.1 k s := Or.inr hk
+        · have hkept : KeptSlot r f.1 k s := Or.inr hk
           have hpb : pairBit (slotAt r f.1 s) = 1 := by simp [hy, pairBit]
           have hle : k s - pairBit (slotAt r f.1 s) ≤ pieceLevel r f.1 k y₀ :=
             Finset.le_sup (f := fun s => k s - pairBit (slotAt r f.1 s))
               (mem_pieceSlots.mpr ⟨hs, hkept, y₀, by rw [hy]; exact fun h => h.1 rfl,
                 heq.refl _⟩)
-          have hJ : Joined r f.1 (Kept r f.1 k) y₀ y₁ := Relation.EqvGen.rel _ _
+          have hJ : SlotJoined r f.1 (KeptSlot r f.1 k) y₀ y₁ := Relation.EqvGen.rel _ _
             ⟨s, hs, hkept, by rw [hy]; exact fun h => h.1 rfl, by rw [hy]; exact fun h => h.2 rfl⟩
           refine ⟨dbls (pieceLevel r f.1 k y₀ + 1 - k s) (W y₀), fun _ => ?_⟩
           rw [hy, ← dbls_add, show k s + (pieceLevel r f.1 k y₀ + 1 - k s) =
             pieceLevel r f.1 k y₀ + 1 by omega]
           simp only [Term.subst_pair, Term.subst_var]
-          rw [← pieceLevel_eq_of_joined hJ, ← hW _ _ hJ]
+          rw [← pieceLevel_eq_of_slotJoined hJ, ← hW _ _ hJ]
           rfl
     · exact ⟨.var 0, fun h => absurd h hs⟩
   choose X hX using hX
@@ -375,18 +377,20 @@ theorem MachineFlow.exists_left_of_right (hf : MachineFlow r f) (k : Nat → Nat
     ∃ ρ : Nat → Term Symbol, Instance (f.1.subst ρ) (uTerm r k) ∧ f.2.subst ρ = y := by
   classical
   obtain ⟨Y, rfl⟩ := instance_uTerm_iff.mp hy
-  have heq := Relation.EqvGen.equivalence (Linked r f.1 (Kept r f.1 k))
+  have heq := Relation.EqvGen.equivalence (SlotLinked r f.1 (KeptSlot r f.1 k))
   have huniq : ∀ {x j j'}, j < 2 ^ r → j' < 2 ^ r →
-      Joined r f.1 (Kept r f.1 k) x (slotVar (slotAt r f.2 j)) →
-      Joined r f.1 (Kept r f.1 k) x (slotVar (slotAt r f.2 j')) → j = j' := by
+      SlotJoined r f.1 (KeptSlot r f.1 k) x (slotVar (slotAt r f.2 j)) →
+      SlotJoined r f.1 (KeptSlot r f.1 k) x (slotVar (slotAt r f.2 j')) → j = j' := by
     intro x j j' hj hj' h h'
     by_contra hne
-    exact hf.apart j j' hj hj' hne (Joined.mono (fun _ _ => trivial) (heq.trans (heq.symm h) h'))
+    exact hf.apart j j' hj hj' hne
+      (SlotJoined.mono (fun _ _ => trivial) (heq.trans (heq.symm h) h'))
   obtain ⟨W, hW1, hW2⟩ : ∃ W : Nat → Term Symbol,
       (∀ j, j < 2 ^ r → W (slotVar (slotAt r f.2 j)) = Y j) ∧
-        ∀ x x', Joined r f.1 (Kept r f.1 k) x x' → W x = W x' := by
+        ∀ x x', SlotJoined r f.1 (KeptSlot r f.1 k) x x' → W x = W x' := by
     refine ⟨fun x => if h : ∃ j, j < 2 ^ r ∧
-        Joined r f.1 (Kept r f.1 k) x (slotVar (slotAt r f.2 j)) then Y h.choose else .var 0,
+        SlotJoined r f.1 (KeptSlot r f.1 k) x (slotVar (slotAt r f.2 j))
+        then Y h.choose else .var 0,
       fun j hj => ?_, fun x x' hxx' => ?_⟩
     · dsimp only
       split

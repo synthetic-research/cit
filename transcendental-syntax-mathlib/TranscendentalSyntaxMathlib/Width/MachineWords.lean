@@ -19,9 +19,12 @@ negative position is a partner of every positive one.
   `r` are partners (`MachineFlow.partners`), so in a doubling machine every negative position is a
   partner of every positive one; then (H) on `{b}` holds exactly when the flow of every word
   closes (Proposition "Route flows"(3)).
+* **Doubles and full trees** (`fullTree_eq_dbls`): for a variable `v`, `v^[n]` is the full tree
+  of height `n` of `Width/GradedFlows.lean` whose leaves are `v`.
 
 Uses, from the core: `ResourcePath.Path.realizes`; `GroundBasis.Instance`, `Variant`,
-`Instance.refl`; `ResourceInteraction.programme`. From this package: `Width/MachineLevels.lean`,
+`Instance.refl`; `ResourceInteraction.programme`. From this package: `Width/MachineFlows.lean`
+(`DoublingMachine`), `Width/MachineLevels.lean`, `Width/GradedFlows.lean` (`fullTree`),
 `Width/ProgrammeWords.lean` (`pathOfWord`, `pathOfWord_append`, `Partners`, `instance_right`),
 `Width/DisjointFlows.lean` (`realizes_appendPath`), `Width/SharedValues.lean` (`FlowOf`,
 `exists_flowOf_of_realizes`), `Width/ClosingRotation.lean` (`FlowCloses`),
@@ -210,6 +213,14 @@ theorem DoublingMachine.satisfiesH_iff_words (hP : DoublingMachine r E sw) (b : 
   Matchings.satisfiesH_flowsOn_iff_words (R := (· = b)) rfl hP.partners
 
 end Partners
+
+/-! ## Doubles and full trees -/
+
+/-- **`v^[n]` is the full tree of height `n` whose leaves are `v`** (`fullTree`, of
+`Width/GradedFlows.lean`). -/
+theorem fullTree_eq_dbls (v : Nat) : ∀ n : Nat, fullTree (Symbol := Symbol) v n = dbls n (.var v)
+  | 0 => rfl
+  | n + 1 => congrArg₂ Term.pair (fullTree_eq_dbls v n) (fullTree_eq_dbls v n)
 
 end GradedFlows
 end Contraction

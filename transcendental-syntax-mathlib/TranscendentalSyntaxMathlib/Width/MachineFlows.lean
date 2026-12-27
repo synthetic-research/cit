@@ -22,8 +22,8 @@ fragments").
   and `t'` full to depth `r`; each slot of `t` a variable, a whole slot, or a pair of variables, a
   pair slot (`IsLeftSlot`); each slot of `t'` a variable `v` or its double `(v, v)`
   (`IsRightSlot`); and, in the graph that joins each slot of `t` to its variables, the variables
-  of different slots of `t'` in different components (`Joined`), a variable of `t'` that is not in
-  `t` forming a component of its own.
+  of different slots of `t'` in different components (`SlotJoined`), a variable of `t'` that is
+  not in `t` forming a component of its own.
 * **Halving slots** (`Halving`): a slot of `t'` that is a variable that occurs in a pair slot of
   `t`.
 * **Doubling machines** (`DoublingMachine`, `DoublingMachine.NoHalving`): a programme
@@ -31,7 +31,7 @@ fragments").
   the flows `E` of the core's two-literal programme with the swap at the swap index `sw`. At depth
   `1` the swap is itself a machine flow (`machineFlow_swap`).
 
-Uses, from the core: `Term`, `Term.subst`, `Term.subst_pair`, `Term.Absent`. From this package:
+Uses, from the core: `Term`, `Term.subst`, `Term.Absent`. From this package:
 `Width/SlotForms.lean` (`Cut`, `Cut.IsCut`, `Cut.slots`, `IsSwap`). From Lean's library and
 Mathlib: `Relation.EqvGen`, `List.range_add`, `List.map_congr_left`, `Nat.two_pow_pos`.
 -/
@@ -266,13 +266,13 @@ def slotVar : Term Symbol → Nat
 
 /-- The variables `x` and `x'` **meet** at a slot `s < 2^r` of `t` that lies in the set `A` of
 slots: both occur in that slot. -/
-def Linked (r : Nat) (t : Term Symbol) (A : Nat → Prop) (x x' : Nat) : Prop :=
+def SlotLinked (r : Nat) (t : Term Symbol) (A : Nat → Prop) (x x' : Nat) : Prop :=
   ∃ s, s < 2 ^ r ∧ A s ∧ ¬ Term.Absent x (slotAt r t s) ∧ ¬ Term.Absent x' (slotAt r t s)
 
 /-- **Two variables lie in one component** of the graph that joins each slot of `t` in the set
 `A` of slots to its variables; a variable in no such slot forms a component of its own. -/
-def Joined (r : Nat) (t : Term Symbol) (A : Nat → Prop) : Nat → Nat → Prop :=
-  Relation.EqvGen (Linked r t A)
+def SlotJoined (r : Nat) (t : Term Symbol) (A : Nat → Prop) : Nat → Nat → Prop :=
+  Relation.EqvGen (SlotLinked r t A)
 
 /-- **A machine flow of depth `r`** (Paper IV (Resources) at main 53df42cb, Section 7.10): a flow
 `[b⁻(t), b⁺(t')]`, here the pair `(t, t')`, such that `t` and `t'` are full to depth `r`; each
@@ -291,7 +291,7 @@ structure MachineFlow (r : Nat) (f : Term Symbol × Term Symbol) : Prop where
   right : ∀ j, j < 2 ^ r → IsRightSlot (slotAt r f.2 j)
   /-- The variables of different slots of `t'` lie in different components. -/
   apart : ∀ j j', j < 2 ^ r → j' < 2 ^ r → j ≠ j' →
-    ¬ Joined r f.1 (fun _ => True) (slotVar (slotAt r f.2 j)) (slotVar (slotAt r f.2 j'))
+    ¬ SlotJoined r f.1 (fun _ => True) (slotVar (slotAt r f.2 j)) (slotVar (slotAt r f.2 j'))
 
 /-- **A halving slot** `j` of a flow at depth `r`: the slot `j` of `t'` is a variable that occurs
 in a pair slot of `t`. -/
@@ -318,8 +318,8 @@ def DoublingMachine.NoHalving (r : Nat) (E : ι → Term Symbol × Term Symbol) 
   ∀ i, i ≠ sw → ∀ j, j < 2 ^ r → ¬ Halving r (E i) j
 
 /-- Two variables that meet at a slot holding one variable are equal. -/
-theorem eq_of_linked_vars {r : Nat} {t : Term Symbol} {A : Nat → Prop}
-    (h : ∀ s, s < 2 ^ r → ∃ y, slotAt r t s = .var y) {x x' : Nat} (hl : Linked r t A x x') :
+theorem eq_of_slotLinked_vars {r : Nat} {t : Term Symbol} {A : Nat → Prop}
+    (h : ∀ s, s < 2 ^ r → ∃ y, slotAt r t s = .var y) {x x' : Nat} (hl : SlotLinked r t A x x') :
     x = x' := by
   obtain ⟨s, hs, -, hx, hx'⟩ := hl
   obtain ⟨y, hy⟩ := h s hs
@@ -340,13 +340,13 @@ theorem machineFlow_swap {e : Term Symbol × Term Symbol} (h : IsSwap e) : Machi
     rcases two s hs with rfl | rfl
     · exact Or.inl rfl
     · exact Or.inr rfl
-  have key : ∀ x x', Joined 1 (Term.pair (.var y) (.var y') : Term Symbol) (fun _ => True) x x' →
-      x = x' := by
+  have key : ∀ x x',
+      SlotJoined 1 (Term.pair (.var y) (.var y') : Term Symbol) (fun _ => True) x x' → x = x' := by
     intro x x' hJ
-    unfold Joined at hJ
+    unfold SlotJoined at hJ
     induction hJ with
     | rel _ _ hl =>
-      refine eq_of_linked_vars (fun s hs' => ?_) hl
+      refine eq_of_slotLinked_vars (fun s hs' => ?_) hl
       rcases hs _ _ s hs' with e | e <;> rw [e]
       · exact ⟨y, rfl⟩
       · exact ⟨y', rfl⟩
