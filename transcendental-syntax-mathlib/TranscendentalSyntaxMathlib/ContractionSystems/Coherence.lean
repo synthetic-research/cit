@@ -45,7 +45,8 @@ definitionally, so the second composite and the units are read through those equ
 `intRelabel`, the identity on families, matchings, marks, residuals and morphisms. The coherence
 conditions of the pseudo-action, the laws (P) and (T1)-(T3), are in `CoherenceLaws.lean`, with
 the renamings of Theorem 4.34(3); the rest of the pseudo-action, in the proposition and in
-Theorem 4.34(3), is by hand, as is the form for programmes, through the maps of Theorem 4.24.
+Theorem 4.34(3), is in `PseudoAction.lean`. The form for programmes, through the maps of
+Theorem 4.24, is by hand.
 -/
 
 open CategoryTheory

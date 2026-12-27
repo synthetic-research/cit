@@ -46,11 +46,11 @@ laws read these equations at each object as `eqToHom`, as the paper reads them a
 (P) and (T2) the naturality of `Expand` is whiskered by an expansion, `Expand(eqToHom _)`, and in
 (T3) that of `ι`. The products of selections are read through equations, as in
 `Coherence.lean`: each law takes the equations of its products as hypotheses, which for the
-monoid's own products, bracketed to the left, are those of associativity and of the unit. By hand
-remain the rest of the pseudo-action: that `Int_σ` keeps identities and composites of isomorphisms
-of maps, that the expansions and `ι` are natural in isomorphisms of maps, and that `α`, `λ` and
-`ρ` are natural in maps; the equality of the other composites, with more stages or more units;
-and the form of the proposition for programmes.
+monoid's own products, bracketed to the left, are those of associativity and of the unit. The rest
+of the pseudo-action, that `Int_σ` keeps identities and composites of isomorphisms of maps, that
+the expansions and `ι` are natural in isomorphisms of maps, and that `α`, `λ` and `ρ` are natural
+in maps, is in `PseudoAction.lean`; the equality of the other composites, with more stages or more
+units, and the form of the proposition for programmes are by hand.
 -/
 
 open CategoryTheory
