@@ -6,6 +6,7 @@ import TranscendentalSyntaxMathlib.Algebra.CofreeComonoids
 import TranscendentalSyntaxMathlib.Algebra.Exponential
 import TranscendentalSyntaxMathlib.Algebra.ExponentialMaps
 import TranscendentalSyntaxMathlib.Algebra.FamilyComponents
+import TranscendentalSyntaxMathlib.Algebra.FibredCardinality
 import TranscendentalSyntaxMathlib.Algebra.FibredSeries
 import TranscendentalSyntaxMathlib.Algebra.FreeExponential
 import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
