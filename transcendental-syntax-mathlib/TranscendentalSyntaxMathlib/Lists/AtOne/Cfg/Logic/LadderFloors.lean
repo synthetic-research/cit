@@ -10,8 +10,8 @@ all `l ∈ b`, and `0` elsewhere; there at most one leaf has `P > T`. As in Lemm
 `τ_S := ∏_b τ^b` is a test of each formula, and every point composed with `τ^{b'}` for `b' ≠ b`
 fixes the `P_l` of the leaves of `b`: at the root block of `G ⊗ H`, composing `τ^b` with fixed
 `P_l = k_l` on `b_G` gives the test of `b_H` with the floor `max(K_b, max_l k_l)`, and the
-exponents add up." Here in one set of symbols, for the ladder of `Ladders.lean`, with any series
-`σ` without literals in place of the paper's scalar `s`.
+exponents add up." Here in one set of symbols, for the ladder of `Ladders.lean`, with the paper's
+scalar `s`, any series `σ` without literals that the focus accepts.
 
 * **The floors** (`CfgMixNets.ladderFloor`, `CfgMixNets.le_ladderFloor_left`,
   `CfgMixNets.le_ladderFloor`): the floor of a leaf `l` of a block `B` at a tuple `P` is
