@@ -559,7 +559,15 @@ other chosen edges.
   most $1 + \delta + \dots + \delta^n$ instances.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: (1)
+% Contraction.Matchings.AddressTree.markedContexts_one, (2)
+% Contraction.Matchings.AddressTree.markedContexts_two, (3)
+% Contraction.Matchings.AddressTree.markedContexts_three and (4)
+% Contraction.Matchings.AddressTree.markedContexts_four, on rooted tree
+% matchings given as marked address trees, with n a bound on the number of
+% profiles of the instances of Gamma, at main 455b594d; by hand: the
+% reading of rooted tree matchings as well-formed address trees whose links
+% join partners
 
 \begin{figure}[ht]
 \centering
@@ -863,13 +871,69 @@ rounds, for each given $k$.
 % Contraction.Matchings.flatDecisionOn_eq_none_iff at main 75a17167; in
 % row 5, (H) exactly when H_d for d = h(2|pos|(2h+1)+1),
 % Contraction.Matchings.pureArguments_satisfiesH_iff_hgt at main
-% 7b11ce6b, through the letter programme, which lies in row 2, and a
+% 8e00a73a, through the letter programme, which lies in row 2, and a
 % decision, from the clauses and a list of the indices of P, of whether
 % P lies in row 5 and, if it does, whether it satisfies (H), by the
 % check of H_d for that d of Proposition 7.5(2),
 % Contraction.Matchings.pureArgumentsDecisionOn_eq_some_iff and
 % Contraction.Matchings.pureArgumentsDecisionOn_eq_none_iff at main
-% 7b11ce6b; in row 10, (H) exactly when H_d for d = d_10(P),
+% 8e00a73a; in row 6, (H) exactly when H_d for d = 4h + (1 + |pos|)h^2,
+% computed from the clauses and a list of the indices of P, which is not
+% d_6(P), Contraction.Matchings.oneVariable_satisfiesH_iff, with
+% Contraction.Matchings.oneVariableBoundOf and
+% Contraction.Matchings.oneVariableBoundOf_eq, at main 5c13bf8e, and a
+% decision, from the clauses and a list of the indices of P, of whether P
+% lies in row 6 and, if it does, whether it satisfies (H), by the check of
+% H_d for that d of Proposition 7.5(2),
+% Contraction.Matchings.oneVariableDecisionOn_eq_some_iff and
+% Contraction.Matchings.oneVariableDecisionOn_eq_none_iff at main
+% 5c13bf8e; in row 7, given letters with the stated properties, a list L
+% of one-variable terms other than y, no two different ones of which
+% have a common value, over which the free terms of the core's unifier
+% of each pair of partners factor, (H) exactly when H_d for d = d_7(P)
+% read on L, Contraction.Matchings.monadic_satisfiesH_iff_printed, and
+% for that d computed from the clauses, L and a list of the indices of P,
+% Contraction.Matchings.monadic_satisfiesH_iff, with
+% Contraction.Matchings.monadicBoundOf and
+% Contraction.Matchings.monadicBoundOf_eq, the core's unifier succeeding
+% exactly on partners, Contraction.Matchings.pairUnifier_isSome_iff, and
+% a decision, from the clauses, L and a list of the indices of P, of
+% whether L is such a list and P lies in row 7 for it and, if so, whether
+% it satisfies (H), by the check of H_d for that d of Proposition 7.5(2),
+% Contraction.Matchings.monadicDecisionOn_eq_some_iff and
+% Contraction.Matchings.monadicDecisionOn_eq_none_iff, all at main
+% 039f8cac; in row 8, for P stable after k rounds on R, (H) exactly when H_d for
+% d = d_8(P, k) as printed, Contraction.Matchings.stable_satisfiesH_iff_printed,
+% and for that d computed from the clauses, k and a list of the indices of P,
+% Contraction.Matchings.stable_satisfiesH_iff, with
+% Contraction.Matchings.stableBoundOf and
+% Contraction.Matchings.stableBoundOf_eq, and, for P stable after k rounds and a
+% list of its indices, a decision of whether P satisfies (H), by the check of
+% H_d for that d of Proposition 7.5(2),
+% Contraction.Matchings.stable_summaryCheck_iff, all at main a4fcfdc0, with four
+% departures from the printed proof: a tree matching from the start, through
+% Proposition 7.5(1), no deletion of the closed parts of the walk, closings of
+% gain 0 by a potential, and three readings: values from any family that solves
+% the links, nodes as places with the places of one variable joined from the
+% start, and stacks as lists of steps with the last step first; in rows 9
+% and 12, (H) exactly when H_d for a d computed from
+% the clauses and a list of the indices of P, the largest height of an
+% argument on R plus the number of pairs of the equations between two
+% arguments on R of two classes of instances (an index with a position
+% on R and a transfer of a finite list computed from the clauses, or an
+% index alone), which is not d_9(P) or d_12(P),
+% Contraction.Matchings.sameVariables_satisfiesH_iff and
+% Contraction.Matchings.dominantPositions_satisfiesH_iff, with
+% Contraction.Matchings.transferBoundOf, at main 9adbd57a, and a decision,
+% from the clauses and a list of the indices of P, of whether P lies in
+% row 9, or in row 12, by a search of the choices of dominant positions,
+% and, if it does, whether it satisfies (H), by the check of H_d for that
+% d of Proposition 7.5(2),
+% Contraction.Matchings.sameVariablesDecisionOn_eq_some_iff,
+% Contraction.Matchings.sameVariablesDecisionOn_eq_none_iff,
+% Contraction.Matchings.dominantPositionsDecisionOn_eq_some_iff and
+% Contraction.Matchings.dominantPositionsDecisionOn_eq_none_iff at main
+% 9adbd57a; in row 10, (H) exactly when H_d for d = d_10(P),
 % Contraction.Matchings.DisjointStepCycles.satisfiesH_iff, with
 % Contraction.Matchings.disjointCyclesBound and
 % Contraction.Matchings.cycleHeight, at main 65762086, and a decision, from
@@ -880,16 +944,16 @@ rounds, for each given $k$.
 % Contraction.Matchings.cycleHeightOf_eq and
 % Contraction.Matchings.disjointCyclesBoundOf_eq at main 863a6f22; in
 % row 11, (H) exactly when H_{4|P|-1},
-% Contraction.Matchings.oneSidedSharing_satisfiesH_iff at main c70eb19e, and,
+% Contraction.Matchings.oneSidedSharing_satisfiesH_iff at main fa1e87b8, and,
 % for P in row 11 and a list of its indices, a decision of whether P
 % satisfies (H),
-% Contraction.Matchings.oneSidedSharing_summaryCheck_iff at main c70eb19e,
+% Contraction.Matchings.oneSidedSharing_summaryCheck_iff at main fa1e87b8,
 % and a decision, from the clauses and a list of the indices of P, of
 % whether P lies in row 11, by a search of the markings of its positions
 % on R, and, if it does, whether it satisfies (H),
 % Contraction.Matchings.oneSidedSharingDecisionOn_eq_some_iff and
 % Contraction.Matchings.oneSidedSharingDecisionOn_eq_none_iff at main
-% 47980889; in
+% 6b624471; in
 % row 13, (H) exactly when H_h, through row 15, in which row 13 lies,
 % Contraction.Matchings.ShallowProgramme.satisfiesH_iff_hgt and
 % Contraction.Matchings.OneSymbol.shiftGradedOn_of_shallowArguments at
@@ -925,11 +989,19 @@ rounds, for each given $k$.
 % Contraction.Matchings.satisfiesHeight_of_forall_not_hasPosition at main
 % 25dba150; by hand: the costs of all the rows, with the printed decisions
 % of row 3 by partitions and of row 5 through the letter programme and
-% row 4, the other rows, the decisions of whether P lies
+% row 4, the printed bound d_6(P) of row 6 with its letter automaton, in
+% row 7 that its letters, the irreducible factors, have the stated
+% properties, how they are found, and so whether P lies in row 7, and
+% that they are unique, that its condition does not depend on the
+% principal unifier chosen, and the sentence on pure terms, the
+% printed bounds d_9(P) of row 9 and d_12(P) of row 12, the
+% other rows, the decisions of whether P lies
 % in rows 16 and 17, a search for the cut and the sinks, the computation
 % of m in rows 16 and 17, where the decision checks H_d at a larger
-% computed d, and the decisions of whether P lies in the other rows or is
-% stable after k rounds; computed,
+% computed d, the decisions of whether P lies in the other rows or is stable
+% after k rounds, and, for row 8, ≡_k = ∼ on every matching, from stability
+% alone (Appendix A.6, after the proof of Lemma A.33); the Lean proves and
+% uses it only on tree matchings; computed,
 % Appendix \ref{app:checks}:
 % check_flat_H.py, check_unary_H.py, check_multi_unary_H.py,
 % check_flat_branching_H.py, check_linear_address_H.py,
@@ -1271,7 +1343,14 @@ $\equiv_k$ is the relation $\sim$ of every matching. If $P$ satisfies
 \textup{(H)} on $R$, it satisfies $\UH$ exactly when it is stable after
 some number of rounds.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: Lean: under H_k, stability after k rounds and ≡_k = ∼ on every
+% matching, tree or not, Contraction.Matchings.stableAfter_of_satisfiesHeight,
+% and, under (H), UH exactly when stable after some number of rounds,
+% Contraction.Matchings.uniformHeight_iff_stableAfter, both at main 85c4e7a3,
+% whose direction from stability is
+% Contraction.Matchings.uniformHeight_of_stableAfter at main a4fcfdc0, through
+% row 8 of Theorem 7.12, reading nodes as places, with one symbol for nil, which
+% the infinite set of symbols supplies
 
 If a matching has a ground unifier whose arguments have height at most
 $k$, two related nodes are joined by a chain of links and of moves between
