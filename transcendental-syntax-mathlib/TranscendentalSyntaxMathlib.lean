@@ -421,6 +421,7 @@ import TranscendentalSyntaxMathlib.Width.LargestResiduals
 import TranscendentalSyntaxMathlib.Width.LinearArguments
 import TranscendentalSyntaxMathlib.Width.LinearArgumentsDecision
 import TranscendentalSyntaxMathlib.Width.MachineFlows
+import TranscendentalSyntaxMathlib.Width.MachineHeights
 import TranscendentalSyntaxMathlib.Width.MachineLevels
 import TranscendentalSyntaxMathlib.Width.MachineWords
 import TranscendentalSyntaxMathlib.Width.MarkedChains
