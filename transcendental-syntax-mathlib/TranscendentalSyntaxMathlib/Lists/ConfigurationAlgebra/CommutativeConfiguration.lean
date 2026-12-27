@@ -45,8 +45,8 @@ the ranked lists. For a binary symbol, `Term.binary f nil t t'` is also the core
 `f(t, t')` (`RankedTerm.encode` in `TranscendentalSyntax/Sources/RankedTerms.lean`), which writes
 constants and unary applications differently.
 
-The package declarations used are `PlacedList` with the constructor `mk`, the fields `positions`
-and `item`, and `transport`, `mem_transport_positions`, `transport_one`, `transport_mul`, `subst`,
+The package declarations used are `PlacedList` with the fields `positions` and `item`, and
+`transport`, `mem_transport_positions`, `transport_one`, `transport_mul`, `subst`,
 `itemVars`, `mem_itemVars` and `mk.injEq`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
 `Item.rename_id`, `Item.rename_rename`, `Item.rename_perm_symm` and `Item.mem_vars_rename`

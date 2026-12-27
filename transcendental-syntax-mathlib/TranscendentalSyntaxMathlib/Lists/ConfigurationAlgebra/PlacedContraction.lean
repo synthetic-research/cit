@@ -37,7 +37,11 @@ the positions of the first factor, and (C4) for every two sets of pairs on disjo
 
 The package declarations used are `pairSupport` and `mem_pairSupport`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the lists on positions,
-their variables (`PlacedList.itemVars` and `PlacedList.mem_itemVars`) and their configurations
+`PlacedList` with the fields `positions` and `item`, and `mk.injEq`, `subst`, `transport`, `glue`,
+`Apart`, `Variant`, `Variant.of_eqOn` and `Variant.symm`, their variables (`PlacedList.itemVars`
+and `PlacedList.mem_itemVars`), and their configurations, `PlacedConfiguration` with `mk`,
+`mk_eq_mk`, `ind`, `positions`, `typ`, `typ_mk_of_mem`, `smul_mk`, `exists_apart` and
+`mk_mul_mk_of_apart`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
 `Item.head_subst`, `Item.arg`, `Item.arg_subst`, `Item.vars_eq_arg_vars`, `Item.subst_eq_self` and
 `principal_renameEquations` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`);

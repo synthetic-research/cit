@@ -51,7 +51,7 @@ the laws hold without asking the labels of a pair to be complementary.
 The package declarations used are `pairSupport`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the lists on positions
 and their configurations, `PlacedList` with the field `item`, `PlacedList.Variant`,
-`PlacedList.transport`, `PlacedList.mem_transport_positions`, `PlacedList.glue`, and
+`PlacedList.mem_transport_positions`, `PlacedList.glue`, and
 `PlacedConfiguration` with `mk`, `mk_eq_mk`, `ind`, `exists_apart`, `positions`, `positions_mk`,
 `positions_smul`, `smul_eq_self`, `mk_mul_mk_of_apart`, `positions_mul`, `smul_mul`,
 `mul_comm_of_disjoint`, `mul_assoc` and `one_mul`
