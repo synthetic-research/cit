@@ -178,14 +178,16 @@ theorem requirement_reindex {X : Programme κ Symbol} {f : ι → κ} {a : Liter
     (X.reindex f).requirement a ↔ X.requirement a :=
   Iff.rfl
 
-private theorem labelledAt_reindex (X : Programme κ Symbol) (f : ι → κ) (δ : Interaction ι)
+/-- The labelled item at an occurrence of a reindexed interaction is the one at that occurrence
+over the reindexed programme. -/
+theorem labelledAt_reindex (X : Programme κ Symbol) (f : ι → κ) (δ : Interaction ι)
     (o : Occurrence) : X.labelledAt (δ.reindex f) o = (X.reindex f).labelledAt δ o := by
   unfold labelledAt
   rw [Interaction.getElem?_reindex]
   cases δ.instances[o.inst]? <;> rfl
 
 /-- The residual of a reindexed interaction is the residual over the reindexed programme. -/
-private theorem residual_reindex [DecidableEq Symbol] (X : Programme κ Symbol) (f : ι → κ)
+theorem residual_reindex [DecidableEq Symbol] (X : Programme κ Symbol) (f : ι → κ)
     (δ : Interaction ι) : X.residual (δ.reindex f) = (X.reindex f).residual δ := by
   unfold residual residualWith
   rw [Interaction.unifier_reindex (P := (X.reindex f).values) (Q := X.values) (fun _ => rfl) δ,
@@ -211,7 +213,7 @@ variable {ι κ : Type u} {X : Programme κ Symbol} {f : ι → κ} {g : κ → 
 
 /-- Along a map of indices, an interaction is accepted over the reindexed programme exactly when
 its reindexing is accepted over the programme, since reindexing keeps the requirement. -/
-private theorem accepted_reindex_iff {A : Symbol → Prop} {δ : Interaction ι} :
+theorem accepted_reindex_iff {A : Symbol → Prop} {δ : Interaction ι} :
     (X.reindex f).Accepted A δ ↔ X.Accepted A (δ.reindex f) := by
   have hlink : ∀ a, (X.reindex f).Required A a ↔ X.Required A a := fun _ => Iff.rfl
   have hadm := Interaction.admissible_reindex_iff (P := (X.reindex f).values) (Q := X.values)
@@ -238,7 +240,8 @@ def reindexClass (A : Symbol → Prop) :
     (fun δ δ' (h : Interaction.Isomorphic δ.1 δ'.1) =>
       Quotient.sound (show Interaction.Isomorphic _ _ from h.elim fun e => ⟨e.reindex f⟩))
 
-private theorem reindexClass_mk {A : Symbol → Prop}
+/-- The class map sends the class of an accepted interaction to the class of its reindexing. -/
+theorem reindexClass_mk {A : Symbol → Prop}
     (δ : Interaction ι) (h : (X.reindex f).Accepted A δ) :
     reindexClass A (ProgrammeExecution.mk _ A δ h) =
       ProgrammeExecution.mk X A (δ.reindex f) (accepted_reindex_iff.mp h) :=
