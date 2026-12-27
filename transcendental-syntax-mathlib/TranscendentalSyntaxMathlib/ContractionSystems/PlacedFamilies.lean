@@ -36,7 +36,8 @@ on the placement (`famValue_eq`) and is kept by morphisms (`famValue_image`).
 * `GroupoidOver.IsFamMatching`, `famMarks`, `FamComplete`: matchings of a family, the product
   `m(N)` of the marks of their pairs, and completeness for a set of types; each is read equally on
   a placed configuration (`isFamMatching_iff`, `famMarks_eq`, `famComplete_iff`) and is kept by
-  morphisms.
+  morphisms. `famMarks` is `famMarksOver` for marks in `k`, the product for marks in a commutative
+  monoid, such as `k[τ]`, which morphisms keep too (`famMarksOver_image`).
 * `GroupoidOver.famValue`: `val(F, N)`.
 
 The package declarations used are `pairSupport`, `mem_pairSupport`, `IsPairOf`, `IsMatchingOf`,
@@ -446,9 +447,17 @@ def IsFamMatching (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) : Prop 
   IsMatchingOf K.Compl Finset.univ (X.famTyp F) N
 
 variable (X) in
-/-- The product `m(N)` of the marks of the pairs of a set of pairs of positions of a family. -/
-def famMarks (m : Sym2 Ty → k) (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) : k :=
+/-- The product `m(N)` of the marks of the pairs of a set of pairs of positions of a family, for
+marks in a commutative monoid `M`, such as `k[τ]`. -/
+def famMarksOver {M : Type*} [CommMonoid M] (m : Sym2 Ty → M) (F : IndexedFamily Y)
+    (N : Finset (Sym2 (X.FamPos F))) : M :=
   ∏ P ∈ N, m (P.map (X.famTyp F))
+
+variable (X) in
+/-- The product `m(N)` of the marks of the pairs of a set of pairs of positions of a family, for
+marks in `k`. -/
+def famMarks (m : Sym2 Ty → k) (F : IndexedFamily Y) (N : Finset (Sym2 (X.FamPos F))) : k :=
+  X.famMarksOver m F N
 
 variable (X) in
 /-- A set of pairs of positions of a family is *complete* for a set of types `q` when every
@@ -478,15 +487,21 @@ theorem famMarks_eq (m : Sym2 Ty → k) {π : F.Index → Equiv.Perm Pos} (hπ :
   funext x
   exact (typ_placedConf hπ x).symm
 
-theorem famMarks_image (m : Sym2 Ty → k) (f : F ⟶ F') (N : Finset (Sym2 (X.FamPos F))) :
-    X.famMarks m F' (N.image (Sym2.map (X.posMap f))) = X.famMarks m F N := by
-  rw [famMarks, Finset.prod_image fun P _ Q _ h =>
+/-- Morphisms of families keep the product of the marks. -/
+theorem famMarksOver_image {M : Type*} [CommMonoid M] (m : Sym2 Ty → M) (f : F ⟶ F')
+    (N : Finset (Sym2 (X.FamPos F))) :
+    X.famMarksOver m F' (N.image (Sym2.map (X.posMap f))) = X.famMarksOver m F N := by
+  rw [famMarksOver, Finset.prod_image fun P _ Q _ h =>
     Sym2.map.injective (IndexedFamily.posMap_injective (S := X.positionsFunctor) f) h]
   refine Finset.prod_congr rfl fun P _ => ?_
   rw [Sym2.map_map]
   congr 2
   funext x
   exact X.famTyp_posMap f x
+
+theorem famMarks_image (m : Sym2 Ty → k) (f : F ⟶ F') (N : Finset (Sym2 (X.FamPos F))) :
+    X.famMarks m F' (N.image (Sym2.map (X.posMap f))) = X.famMarks m F N :=
+  famMarksOver_image (X := X) m f N
 
 theorem famComplete_iff (q : Set Ty) {π : F.Index → Equiv.Perm Pos} (hπ : X.IsPlacement F π)
     (N : Finset (Sym2 (X.FamPos F))) :
