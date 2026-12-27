@@ -1473,8 +1473,9 @@ linear logic.
 % proof, Lemma BT, steps (S1) to (S5) and the rescaling, so the converse of (3)
 % for nonempty sequents with distinct leaves, at =[ ] by (S5) and at every
 % =lambda[ ] by the rescaling, and the converse of (2) at the foci that accept
-% two invertible scalars, and the composite law, the ladder and the extraction
-% of the ladder case, also in Lean, in one set of symbols; at 9b08c8e6:
+% two invertible scalars, and the composite law, the ladder, its block tests
+% with floors and the extraction of the ladder case, also in Lean, in one set
+% of symbols; at 9b08c8e6:
 % Lemma BT for every family of block tests, at every focus, (B1) and (B2) by one
 % induction,
 % Contraction.UniformPoints.SlackInterpretation.BlockTests.joint, and (B3),
@@ -1702,10 +1703,24 @@ linear logic.
 % literals, c times the product of the p_{k_l} equals the product of the
 % p_{j_l} only when c = [ ] and k = j, tested at a T above every k_l and j_l,
 % Contraction.AtOne.CfgMixNets.eq_one_of_mul_prod_ladderPoint_eq;
+% at dad22804, the block tests with floors of the ladder case: the floor of a
+% leaf l of a block b at a tuple P, T_l = max(K, max of P_{l'} over the other
+% leaves l' of b), Contraction.AtOne.CfgMixNets.ladderFloor, at which at most
+% one leaf has P > T,
+% Contraction.AtOne.CfgMixNets.card_filter_ladderFloor_lt_le_one; the block
+% test of b with the floor K, Contraction.AtOne.CfgMixNets.floorTest, with the
+% paper's weight s^{1 - #{l in b : P_l > T_l}},
+% Contraction.AtOne.CfgMixNets.floorWeight_eq_pow, and the leaf test q_K at
+% one leaf, Contraction.AtOne.CfgMixNets.floorTest_singleton; composing it at a
+% leaf l with the leaf point p_{P_0} gives the block test of b without l with
+% the floor max(K, P_0), the exponents adding up,
+% Contraction.AtOne.CfgMixNets.expect_ladderPoint_mul_floorTest; so these are
+% block tests of the ladder interpretation, to which Lemma BT and the composite
+% law apply, Contraction.AtOne.CfgMixNets.ladderBlockTests;
 % by hand only: the converse of (2) at a focus that accepts lambda[ ] and
-% another scalar but no mu[ ] with 0 < mu < infinity other than lambda, the
-% paper's ladder case except its composite law, its ladder and its extraction
-% (the block tests with floors, and chi = 1 from the extraction), and the
+% another scalar but no mu[ ] with 0 < mu < infinity other than lambda, of
+% whose proof, the paper's ladder case, only the step to chi = 1 is by hand
+% (that s is not invertible, and chi = 1 from the extraction), and the
 % paper's J_b and its exact formula
 
 Items~(2) and~(3) are the counterparts of
