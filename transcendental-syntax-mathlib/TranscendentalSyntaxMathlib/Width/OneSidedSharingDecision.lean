@@ -8,9 +8,6 @@ The decisions in row 11 ("one-sided sharing") of Table 5 of Theorem 7.12 (RES-08
 (Resources), Section 7.7: from the clauses and a list of every index, whether a finite programme
 lies in row 11 and, when it does, whether it satisfies (H).
 
-* **The positions on `R`** (`positionsOnRList`, `mem_positionsOnRList`, `nodup_positionsOnRList`):
-  the pairs of an index of the list, taken once, and a position on `R` of its clause, from
-  `positionList`.
 * **The out variables** (`oneSidedOutVars`, `oneSidedOutVars_nodup_iff`): for a mark on each
   position, the list of the variables of the arguments of the out positions on `R` of an index has
   no repeats exactly when no variable has two places among them, as a one-sided marking asks.
@@ -32,19 +29,19 @@ arguments and the partners. The cost is not formalised: the search tries the `2^
 the `k` positions on `R`, each listed once.
 
 Uses, from the core: `Term.vars`, `Term.Absent`, `ResourceOverlay.Linear`, `Literal`,
-`Literal.Complementary`. From Lean: `List.find?`, `Std.Symm`. From Mathlib: `List.dedup`,
-`List.mem_dedup`, `List.nodup_dedup`, `List.sections`, `List.mem_sections`, `List.nodup_flatMap`,
-`List.Nodup.pairwise_of_forall_ne`, `List.Pairwise.forall`, `List.forall₂_same`,
-`List.forall₂_map_left_iff`, `List.forall₂_map_right_iff`. From this package:
-`Width/OneSidedSharing.lean` (`OneSidedMarking`, `OneSidedSharing`,
-`oneSidedSharing_summaryCheck_iff`), `Width/LinearArgumentsDecision.lean`
+`Literal.Complementary`. From Lean: `List.find?`, `Std.Symm`. From Mathlib: `List.sections`,
+`List.mem_sections`, `List.nodup_flatMap`, `List.Nodup.pairwise_of_forall_ne`,
+`List.Pairwise.forall`, `List.forall₂_same`, `List.forall₂_map_left_iff`,
+`List.forall₂_map_right_iff`. From this package: `Width/OneSidedSharing.lean` (`OneSidedMarking`,
+`OneSidedSharing`, `oneSidedSharing_summaryCheck_iff`), `Width/LinearArgumentsDecision.lean`
 (`absent_iff_not_mem_vars`, `linear_iff_nodup_vars`), `Width/LinearArguments.lean`
 (`not_absent_of_subtermAt`, `exists_subtermAt_var_of_not_absent`, `Linear.eq_of_subtermAt_var`,
 `linear_iff_eq_of_subtermAt_var`), `Width/TreeSummaries.lean` (`linkB`, `linkB_iff`,
 `summaryCheck`), `Width/Matchings.lean` (`complementary_iff_solvable`, `SatisfiesH`),
 `Width/RouteFlows.lean` (`literalAt`, `argAt`, `PositionOn`), `Width/Rounds.lean` (`Address`,
 `subtermAt`), `Width/StepCycleDecision.lean` (`positionList`, `mem_positionList`,
-`nodup_positionList`, `sizeOnROf`) and `Width/ShiftGradedHypothesis.lean` (`IndexList`).
+`nodup_positionList`, `positionsOnRList`, `mem_positionsOnRList`, `sizeOnROf`) and
+`Width/ShiftGradedHypothesis.lean` (`IndexList`).
 -/
 
 namespace Contraction
@@ -55,42 +52,6 @@ open TranscendentalSyntax
 universe u v
 
 variable {ι : Type u} {Symbol : Type v}
-
-/-! ## The positions on `R` -/
-
-section Positions
-
-variable (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R] [DecidableEq ι]
-
-/-- **The positions on `R`** of the indices in `idx`: the pairs of an index, taken once, and a
-position on `R` of its clause. -/
-def positionsOnRList (idx : List ι) : List (ι × Nat) :=
-  idx.dedup.flatMap fun j => (positionList P R j).map ((j, ·))
-
-variable {P R}
-
-/-- **The positions on `R` of the list** are those of the indices in it. -/
-theorem mem_positionsOnRList {idx : List ι} {q : ι × Nat} :
-    q ∈ positionsOnRList P R idx ↔ q.1 ∈ idx ∧ PositionOn P R q.1 q.2 := by
-  obtain ⟨j, p⟩ := q
-  simp only [positionsOnRList, List.mem_flatMap, List.mem_map, List.mem_dedup, mem_positionList,
-    Prod.mk.injEq]
-  constructor
-  · rintro ⟨j', hj', p', hp', rfl, rfl⟩
-    exact ⟨hj', hp'⟩
-  · rintro ⟨hj, hp⟩
-    exact ⟨j, hj, p, hp, rfl, rfl⟩
-
-/-- **Each position on `R` is listed once**, however often `idx` repeats its index. -/
-theorem nodup_positionsOnRList (idx : List ι) : (positionsOnRList P R idx).Nodup := by
-  refine List.nodup_flatMap.mpr ⟨fun j _ => (nodup_positionList j).map fun p p' h =>
-    (Prod.mk.inj h).2, (List.nodup_dedup idx).pairwise_of_forall_ne fun j _ j' _ hjj => ?_⟩
-  intro q hq hq'
-  obtain ⟨p, -, rfl⟩ := List.mem_map.mp hq
-  obtain ⟨p', -, h⟩ := List.mem_map.mp hq'
-  exact hjj (Prod.mk.inj h).1.symm
-
-end Positions
 
 /-! ## The out variables -/
 
