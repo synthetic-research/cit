@@ -484,7 +484,17 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
   \mathrm{id}_R$ this is~(4).
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: the first sentence of (2) for the interfaces with at
+% most one symbol. At 199ca1b9, by Step 7 of the proof, with {b} the interface
+% with the sign + and lst() := nil for any symbol nil: for R = {a} with either
+% sign, a != b and Sym infinite, adec(R) enc(R) = id_R,
+% Contraction.AtOne.CfgCodes.encSingle_comp_adecSingle, and enc(R) adec(R) =
+% symm(R), Contraction.AtOne.CfgCodes.adecSingle_comp_encSingle; for R empty,
+% adec(R) enc(R) = id_R, Contraction.AtOne.CfgCodes.encEmpty_comp_adecEmpty,
+% and, for Sym with two symbols at least, enc(R) adec(R) = symm(R),
+% Contraction.AtOne.CfgCodes.adecEmpty_comp_encEmpty. By hand: (1), (3), (4),
+% (5), the first sentence of (2) for the interfaces with two symbols or more,
+% and its second sentence, which uses chi_1 and Kar(Cfg).
 
 The proof of~(1) computes with copies (Appendix~\ref{copying:app-lafont}).
 The configurations of the term $n$ of $f^\sharp$ have exactly $n$
