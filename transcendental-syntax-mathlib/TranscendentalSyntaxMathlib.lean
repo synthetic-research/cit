@@ -412,6 +412,7 @@ import TranscendentalSyntaxMathlib.Width.DoublingMachines
 import TranscendentalSyntaxMathlib.Width.FlatPartners
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
+import TranscendentalSyntaxMathlib.Width.Folding
 import TranscendentalSyntaxMathlib.Width.GradedDecision
 import TranscendentalSyntaxMathlib.Width.GradedFiniteness
 import TranscendentalSyntaxMathlib.Width.GradedFlows
@@ -475,6 +476,7 @@ import TranscendentalSyntaxMathlib.Width.RouteHeights
 import TranscendentalSyntaxMathlib.Width.RoutePowers
 import TranscendentalSyntaxMathlib.Width.RouteRelations
 import TranscendentalSyntaxMathlib.Width.RunMatchings
+import TranscendentalSyntaxMathlib.Width.RunRoutes
 import TranscendentalSyntaxMathlib.Width.SameVariables
 import TranscendentalSyntaxMathlib.Width.ShallowArguments
 import TranscendentalSyntaxMathlib.Width.SharedValues
