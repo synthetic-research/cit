@@ -24,9 +24,9 @@ marked contexts".
 * **Path markings** (`SlotEdge`, `slotGraph`, `exists_pathMarking`, `exists_pathMarking_valid`):
   the graph of the link edges of a marked tree joins two local vertices of addresses when a link
   edge, placed on its link, joins them in an allowed direction. A path in it, each of whose steps
-  can be taken in its direction, gives a valid marking whose only source is the start of the path
-  and whose only sink is its end, and whose gain is the potential at the end minus that at the
-  start, when each placed edge gains the difference of a potential.
+  can be taken in its direction, gives a valid marking with at most one source and at most one
+  sink, whose gain is the potential at the end minus that at the start, when each placed edge
+  gains the difference of a potential.
 
 Uses, from this package: `Width/AddressTrees.lean` (`AddressTree` with `addresses`, `WellFormed` and
 `WellFormed.nodup`) and `Width/MarkedTrees.lean` (`AddressTree.degree`, `AddressTree.localsAt`,
@@ -469,9 +469,9 @@ variable {ι : Type u} {α : Type w} {V : Type x} [DecidableEq α] [DecidableEq 
 
 /-- **A path is a valid marking from its start to its end**: in a well-formed tree, for a path
 between two local vertices in the graph of the link edges, each of whose adjacencies can
-be taken in its direction, some marking is valid, has its start as its only source and its end as
-its only sink, has records of one choice for each link edge, and gains `pot` at the end minus `pot`
-at the start, when each placed link edge gains `pot` at its end minus `pot` at its start. -/
+be taken in its direction, some marking is valid, has at most one source and at most one sink, has
+records of one choice for each link edge, and gains `pot` at the end minus `pot` at the start,
+when each placed link edge gains `pot` at its end minus `pot` at its start. -/
 theorem exists_pathMarking_valid (hT : T.WellFormed)
     (hdir : ∀ v v', (T.slotGraph K).Adj v v' → ∃ a i d k, T.SlotEdge K a i d (v, v', k))
     (pot : List α × V → Int) (hpot : ∀ a i d E, T.SlotEdge K a i d E → E.2.2 = pot E.2.1 - pot E.1)
