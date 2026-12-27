@@ -15,7 +15,9 @@ for `A ⊆ B`, when `A ∪ B = B`.
   isomorphic representatives, so with residuals that are variants, the same degrees and the same
   groupoid weights. When `W` is free of `A`, no label of `Y♭ + W` is required on `A`, so an
   interaction over `Y♭ + W` is accepted on `B` exactly when it is accepted on `A ∪ B` (the core's
-  `Programme.accepted_or_iff`).
+  `Programme.accepted_or_iff`). The bijection is stated for two programmes on the same indices
+  as well; their graded weighted executions agree when the two give each accepted interaction
+  residuals that are variants (`gradedWeightedExecution_eq_of_accepted_of_variant`).
 * **The comparison** (`comparison`) is `Programme.expansionClass` on `A ∪ B` after this
   bijection, so each statement for `A ⊆ B` gives its statement for all `A` and `B`.
   Theorem 6.8(1): `q` is onto and keeps residuals up to variants (`comparison_surjective`,
@@ -54,70 +56,83 @@ universe u v
 
 section ChangeOfSelection
 
-variable {Symbol : Type v} [DecidableEq Symbol] {ι : Type u} {Y : Programme ι Symbol}
+variable {Symbol : Type v} [DecidableEq Symbol] {ι : Type u} {Y Y' : Programme ι Symbol}
   {C C' : Symbol → Prop}
 
-/-- **Two selections that accept the same interactions have the same classes.** -/
-def classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y.Accepted C' δ) :
-    ProgrammeExecution Y C ≃ ProgrammeExecution Y C' :=
+/-- **Two selections that accept the same interactions have the same classes**, over one
+programme or over two programmes on the same indices. -/
+def classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y'.Accepted C' δ) :
+    ProgrammeExecution Y C ≃ ProgrammeExecution Y' C' :=
   Quotient.congr (Equiv.subtypeEquivRight h) fun _ _ => Iff.rfl
 
 omit [DecidableEq Symbol] in
-theorem classEquivOfAccepted_mk (h : ∀ δ, Y.Accepted C δ ↔ Y.Accepted C' δ)
+/-- The class map sends the class of an interaction to its class over the other selection. -/
+theorem classEquivOfAccepted_mk (h : ∀ δ, Y.Accepted C δ ↔ Y'.Accepted C' δ)
     {δ : TranscendentalSyntax.Interaction ι} (hδ : Y.Accepted C δ) :
     classEquivOfAccepted h (ProgrammeExecution.mk Y C δ hδ) =
-      ProgrammeExecution.mk Y C' δ ((h δ).1 hδ) :=
+      ProgrammeExecution.mk Y' C' δ ((h δ).1 hδ) :=
   rfl
 
 omit [DecidableEq Symbol] in
 /-- The representatives of a class and of its image are isomorphic. -/
-theorem isomorphic_rep_classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y.Accepted C' δ)
+theorem isomorphic_rep_classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y'.Accepted C' δ)
     (c : ProgrammeExecution Y C) :
     TranscendentalSyntax.Interaction.Isomorphic (ProgrammeExecution.rep Y C c)
-      (ProgrammeExecution.rep Y C' (classEquivOfAccepted h c)) := by
+      (ProgrammeExecution.rep Y' C' (classEquivOfAccepted h c)) := by
   obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk Y C c
   exact (ProgrammeExecution.isomorphic_rep Y C δ hδ).symm.trans
-    (ProgrammeExecution.isomorphic_rep Y C' δ ((h δ).1 hδ))
+    (ProgrammeExecution.isomorphic_rep Y' C' δ ((h δ).1 hδ))
+
+/-- A class and its image have residuals that are variants, when the two programmes give each
+accepted interaction residuals that are variants. -/
+theorem residual_classEquivOfAccepted_of_variant (h : ∀ δ, Y.Accepted C δ ↔ Y'.Accepted C' δ)
+    (hr : ∀ δ, Y.Accepted C δ → LabelledClause.Variant (Y'.residual δ) (Y.residual δ))
+    (c : ProgrammeExecution Y C) :
+    LabelledClause.Variant (ProgrammeExecution.residual Y' C' (classEquivOfAccepted h c))
+      (ProgrammeExecution.residual Y C c) := by
+  obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk Y C c
+  exact (ProgrammeExecution.residual_mk Y' C' δ ((h δ).1 hδ)).symm.trans
+    ((hr δ hδ).trans (ProgrammeExecution.residual_mk Y C δ hδ))
 
 /-- A class and its image have residuals that are variants. -/
 theorem residual_classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y.Accepted C' δ)
     (c : ProgrammeExecution Y C) :
     LabelledClause.Variant (ProgrammeExecution.residual Y C' (classEquivOfAccepted h c))
-      (ProgrammeExecution.residual Y C c) := by
-  obtain ⟨δ, hδ, rfl⟩ := ProgrammeExecution.exists_mk Y C c
-  exact (ProgrammeExecution.residual_mk Y C' δ ((h δ).1 hδ)).symm.trans
-    (ProgrammeExecution.residual_mk Y C δ hδ)
+      (ProgrammeExecution.residual Y C c) :=
+  residual_classEquivOfAccepted_of_variant h (fun _ _ => LabelledClause.Variant.refl _) c
 
 omit [DecidableEq Symbol] in
 /-- A class and its image have the same degree. -/
-theorem classDegree_classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y.Accepted C' δ)
+theorem classDegree_classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y'.Accepted C' δ)
     (n : ι → ℕ) (c : ProgrammeExecution Y C) :
-    classDegree Y C' n (classEquivOfAccepted h c) = classDegree Y C n c :=
+    classDegree Y' C' n (classEquivOfAccepted h c) = classDegree Y C n c :=
   (isomorphic_rep_classEquivOfAccepted h c).elim fun e => interactionDegree_eq (InstanceIso.ofIso e)
 
 omit [DecidableEq Symbol] in
 /-- The representatives of a class and of its image have the same groupoid weight. -/
-theorem groupoidWeight_rep_classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y.Accepted C' δ)
+theorem groupoidWeight_rep_classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y'.Accepted C' δ)
     (w : ι → ℝ≥0∞) (c : ProgrammeExecution Y C) :
-    groupoidWeight w (ProgrammeExecution.rep Y C' (classEquivOfAccepted h c)) =
+    groupoidWeight w (ProgrammeExecution.rep Y' C' (classEquivOfAccepted h c)) =
       groupoidWeight w (ProgrammeExecution.rep Y C c) :=
   (isomorphic_rep_classEquivOfAccepted h c).elim fun e => groupoidWeight_eq (InstanceIso.ofIso e)
+
+/-- **The graded weighted executions of two programmes that accept the same interactions agree**,
+when the two programmes give each accepted interaction residuals that are variants. -/
+theorem gradedWeightedExecution_eq_of_accepted_of_variant
+    (h : ∀ δ, Y.Accepted C δ ↔ Y'.Accepted C' δ)
+    (hr : ∀ δ, Y.Accepted C δ → LabelledClause.Variant (Y'.residual δ) (Y.residual δ))
+    (w : ι → ℝ≥0∞) (deg : ι → ℕ) (n : ℕ) (R : LabelledClause Symbol) :
+    gradedWeightedExecution Y w deg C n R = gradedWeightedExecution Y' w deg C' n R :=
+  gradedWeightedExecution_eq_of_equiv (classEquivOfAccepted h)
+    (residual_classEquivOfAccepted_of_variant h hr) (classDegree_classEquivOfAccepted h deg)
+    (groupoidWeight_rep_classEquivOfAccepted h w) n R
 
 /-- **The graded weighted executions on two selections that accept the same interactions agree.** -/
 theorem gradedWeightedExecution_eq_of_accepted (h : ∀ δ, Y.Accepted C δ ↔ Y.Accepted C' δ)
     (w : ι → ℝ≥0∞) (deg : ι → ℕ) (n : ℕ) (R : LabelledClause Symbol) :
-    gradedWeightedExecution Y w deg C n R = gradedWeightedExecution Y w deg C' n R := by
-  unfold gradedWeightedExecution
-  have hc : ∀ c : ProgrammeExecution Y C,
-      (LabelledClause.Variant (ProgrammeExecution.residual Y C c) R ∧ classDegree Y C deg c = n) ↔
-        (LabelledClause.Variant (ProgrammeExecution.residual Y C' (classEquivOfAccepted h c)) R ∧
-          classDegree Y C' deg (classEquivOfAccepted h c) = n) := by
-    intro c
-    rw [classDegree_classEquivOfAccepted]
-    exact and_congr_left' ⟨(residual_classEquivOfAccepted h c).trans,
-      (residual_classEquivOfAccepted h c).symm.trans⟩
-  rw [← (Equiv.subtypeEquiv (classEquivOfAccepted h) hc).tsum_eq]
-  exact tsum_congr fun c => (groupoidWeight_rep_classEquivOfAccepted h w c.1).symm
+    gradedWeightedExecution Y w deg C n R = gradedWeightedExecution Y w deg C' n R :=
+  gradedWeightedExecution_eq_of_accepted_of_variant h
+    (fun _ _ => LabelledClause.Variant.refl _) w deg n R
 
 /-- **The weighted executions on two selections that accept the same interactions agree.** -/
 theorem weightedExecution_eq_of_accepted (h : ∀ δ, Y.Accepted C δ ↔ Y.Accepted C' δ)

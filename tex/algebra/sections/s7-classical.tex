@@ -216,8 +216,10 @@ The first formula is Definition~\ref{def:execution} with
 Proposition~\ref{prop:goi-ground}(2). By
 Proposition~\ref{prop:expectation}, $\E_A$ of the configuration on the left
 of the second is the sum of its contractions along the solvable matchings
-on $A$ that cover every occurrence of a literal on $A$. By the proof of
-Proposition~\ref{prop:goi-ground}, these join, at each $\lambda \in U$, the
+on $A$ that cover every occurrence of a literal on $A$. Their pairs join
+ground literals, and such a pair is solvable exactly when
+its two literals are at one location, as ground terms unify only when they
+are equal; so these matchings join, at each $\lambda \in U$, the
 $a_\lambda$ occurrences of $\lambda^+$ bijectively to the $\bar a_\lambda$
 occurrences of $\lambda^-$, and each leaves the residual $K$; there are
 $\prod_\lambda \delta_{a_\lambda \bar a_\lambda} a_\lambda!$ of them. For
@@ -511,7 +513,19 @@ geometry of interaction: it has the form of the solution of the feedback
 equation that Seiller computes for operator graphs
 \cite[Prop.~63]{Seiller2012IGM}. The proof sorts the accepted interactions
 into two kinds. A finite sequence is \emph{primitive} when it is not
-$\nu^d$, the concatenation of $d \ge 2$ copies of a sequence $\nu$.
+$\nu^d$, the
+concatenation of $d \ge 2$ copies of a sequence $\nu$. The integers $r$
+such that the rotation by $r$ fixes a sequence $c$ of length $k \ge 1$
+form a subgroup of $\mathbb{Z}$ that contains $k$: the multiples of its
+least positive element $q$, which divides $k$. So $c = \nu^{k/q}$, with
+$\nu$ the first $q$ terms of $c$, and $\nu$ is primitive, as a rotation by
+less than $q$ would otherwise fix $c$. If $c = \nu'^{d}$ with $\nu'$
+primitive, the rotation by the length of $\nu'$ fixes $c$, so $\nu'$ is a
+power of $\nu$, and $\nu' = \nu$. So every nonempty finite sequence is
+$\nu^d$ for exactly one primitive $\nu$ and one $d \ge 1$, and a primitive
+sequence of length $n$ has $n$ distinct rotations. Rotations commute, so a
+sequence and each of its rotations are fixed by the same rotations; in
+particular every rotation of a primitive sequence is primitive.
 
 \begin{lemma}\label{lem:goi-cycles-paths}
 An accepted interaction $\Gamma$ on $A$ of a series of edges is of one of
@@ -1262,9 +1276,9 @@ the weight $x/k$, for $k \ge \max(2, x/x_0)$. The hypothesis reads
 \begin{leftdisplay}
 m(x) = \sum_{n \ge 1} M_k(n) \, m\bigl((x/k)^n\bigr).
 \end{leftdisplay}
-Every word is $\nu^d$ for exactly one primitive word $\nu$, as in the
-proof of Lemma~\ref{lem:goi-cycles-paths}, and a primitive word of length
-$d$ has $d$ distinct rotations, so $k^n = \sum_{d \mid n} d \, M_k(d)$.
+Every word is $\nu^d$ for exactly one primitive word $\nu$, and a
+primitive word of length $d$ has $d$ distinct rotations
+(Section~\ref{sec:goi-det}), so $k^n = \sum_{d \mid n} d \, M_k(d)$.
 A proper divisor of $n$ is at most $n/2$, and $n$ has fewer than $n$ of
 them, so
 \begin{leftdisplay}
