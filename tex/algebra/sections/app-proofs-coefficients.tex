@@ -130,8 +130,9 @@ when $\mathsf{G}$ is 3-colourable.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:has-class}]
-Let $\Gamma$ be an accepted interaction over $X$ on $B$. As in the proof of
-Lemma~\ref{lem:two-clauses}, every occurrence of $\Gamma$ is required, so
+Let $\Gamma$ be an accepted interaction over $X$ on $B$. Every occurrence of
+an instance is on $B$, and under completeness every
+occurrence on $B$ is required, so
 $\Gamma$ links all its occurrences and its residual is $\emptyconf$. A link
 joins two literals of opposite signs, so it joins an occurrence of an
 instance of $L^+_{\mathsf{G}}$, whose literals are positive, to one of an
@@ -235,9 +236,9 @@ on the variables of each $y[\theta]$, at their places, so $\mu_h$ is
 unique. An unlinked occurrence $o$ with the value $e$ goes to the unlinked
 occurrence $h(o)$ with the value $e[\rho_h]$, and the residual values there
 are $e[\theta]$ and $e[\rho_h][\theta'] = e[\theta][\mu_h]$. So $\mu_h$ maps
-$\Par_{\res}(\Gamma)$ onto $\Par_{\res}(\Gamma')$, by the renaming of
-values that comes with the morphism $\res(h)$ (\compI, Proposition ``The
-residual functor''), and, being a bijection, the hidden parameters onto
+$\Par_{\res}(\Gamma)$ onto $\Par_{\res}(\Gamma')$, by the renaming of values
+that comes with the morphism $\res(h)$ (\compI,
+Lemma ``Transport''(2)), and, being a bijection, the hidden parameters onto
 the hidden parameters. From $y[\rho_h\rho_{h'}][\theta''] =
 y[\rho_h][\theta'][\mu_{h'}] = y[\theta][\mu_h][\mu_{h'}]$ and uniqueness,
 $\mu_{h'h} = \mu_{h'}\mu_h$ as maps. Finally, for $y' \in \Var_{\Gamma'}$
@@ -328,10 +329,9 @@ $(\Gamma, \sigma)$, and the morphisms $(\Gamma, \sigma) \to (\Gamma,
 \sigma'')$ are the automorphisms $h$ with $\Sol(h)(\sigma) = \sigma''$.
 This is the action groupoid of $\Aut\Gamma$ on $\Sol(\Gamma)$; apply~(1).
 
-(3) Extended by the identity, $\sigma$ is a unifier of $E(\Gamma)$, so
-$\sigma = \theta\nu$ on $\Var_\Gamma$ for a substitution $\nu$, which maps
-$\Par(\Gamma)$ into $\Herb$, as in the proof of
-Proposition~\ref{prop:hidden}(1). By Proposition~\ref{prop:hidden}(5),
+(3) By Proposition~\ref{prop:hidden}(1), $\sigma = \theta\nu$ on
+$\Var_\Gamma$ for a substitution $\nu$ that maps $\Par(\Gamma)$ into
+$\Herb$. By Proposition~\ref{prop:hidden}(5),
 with $\theta_\Gamma := \theta$, $\res(\Gamma^\sigma) = \res(\Gamma)[\nu]$,
 with the labels kept; and by Proposition~\ref{prop:hidden}(2) the
 restrictions of the maps $\Par(\Gamma) \to \Herb$ to
@@ -365,7 +365,11 @@ the configuration of $\res(\Gamma)[\nu']$ and $n := n(\Gamma)$. Over each
 of the finitely many classes $\Gamma_1$ of degree $n$, the classes of
 $\Int_{B,R}(X)^\gr$ whose lists represent $K$ are the orbits of the finite
 group $\Aut\Gamma_1$ on the finite set $S_1$ of the $\nu_1 \in
-\Gr(\res(\Gamma_1))$ with $\res(\Gamma_1)[\nu_1]$ representing $K$, and, by
+\Gr(\res(\Gamma_1))$ with $\res(\Gamma_1)[\nu_1]$ representing $K$
+($S_1$ is finite, as $\nu_1$ is determined by the ground instance
+$\res(\Gamma_1)[\nu_1]$ and $K$ has finitely many lists on the positions
+of $\res(\Gamma_1)$ with its labels, after
+Definition~\ref{def:grounding}), and, by
 Proposition~\ref{prop:hidden}(5), those of $\Int_{B,R}(X^\gr)$ whose
 residuals represent $K$ are its orbits on the extensions of the elements of
 $S_1$ to $\Par(\Gamma_1)$. For $\Gamma_1 = \Gamma$ these are infinitely
@@ -387,28 +391,30 @@ of~(4) holds as it stands.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:grounding-counts}]
-(1) Let $Y := X^+_{B,\Req(X)}$ (Proposition~\ref{prop:hidden}(5)), whose
-grounding is isomorphic to $\Int_B(X^\gr)$, keeping weights and degrees, by
-an isomorphism that deletes the new positions. The argument for
-$\mu(Y^\gr) = \mu(Y)^\gr$ after Definition~\ref{def:grounding}, \compI's
-Lemma ``Fibred cardinality'' for the functor $Y^\gr \to Y$, applies to
-the lists cut to their old positions, which every morphism carries onto
-old positions; the cut is made object by object, since a variant may
-exchange a new position with an old one whose label is a variable. So the
-classes of $Y^\gr$ over the class of $\Gamma$ contribute $w(\Gamma)
-z^{n(\Gamma)} / \lvert\Aut\Gamma\rvert$ times the sum of the
-configurations of the lists $\res(\Gamma)[\nu]$ over the maps
-$\nu \colon \Par(\Gamma) \to \Herb$. Each ground substitution of
-$\res(\Gamma)$ has $\lvert\Herb\rvert^{\hid(\Gamma)}$ extensions to
-$\Par(\Gamma)$, so this sum is
-$\lvert\Herb\rvert^{\hid(\Gamma)} \res(\Gamma)^\gr$. This gives the
-formula. The term of the class of $\Gamma$ in $\mu(X_B)$ is $w(\Gamma)
-z^{n(\Gamma)} \res(\Gamma) / \lvert\Aut\Gamma\rvert$
-(Theorem~\ref{thm:correspondence}), and its grounding replaces
-$\res(\Gamma)$ by $\res(\Gamma)^\gr$.
+(1)~Fix $\Gamma \in \Int_B(X)$, with $R := \Req(X)$, the requirement of
+$X^\gr$ too, and a principal unifier $\theta$ of $E(\Gamma)$. By
+Theorem~\ref{thm:grounding}(1) and~(2), each class of $\Int_B(X^\gr)$ lies
+over one class of $\Int_B(X)$, and those over the class of $\Gamma$ are
+the classes of the $\Gamma^\sigma$, one for each orbit of $\Aut\Gamma$ on
+$\Sol(\Gamma)$, with the weight $w(\Gamma)$, the degree $n(\Gamma)$, the
+group $\Stab(\sigma)$ and, $\res$ being a functor, one residual on each
+orbit. By orbit--stabiliser, regrouping nonnegative terms, they contribute
+$w(\Gamma) z^{n(\Gamma)} / \lvert\Aut\Gamma\rvert$ times $\sum_{\sigma \in
+\Sol(\Gamma)} \res(\Gamma^\sigma)$. By Theorem~\ref{thm:grounding}(3) and
+Proposition~\ref{prop:hidden}(1)--(2), $\res(\Gamma^\sigma) =
+\res(\Gamma)[\nu']$ for the image $\nu'$ of $\sigma$ under a map onto
+$\Gr(\res(\Gamma))$ with fibres in bijection with $\Herb^{\hid(\Gamma)}$;
+so the sum is $\lvert\Herb\rvert^{\hid(\Gamma)} \res(\Gamma)^\gr$. In
+$\mu(X_B)$, read coefficientwise, the class of $\Gamma$ has the term
+$w(\Gamma) z^{n(\Gamma)} \res(\Gamma) / \lvert\Aut\Gamma\rvert$ by
+definition, and grounding, term by term as the coefficients of
+$\res(\Gamma)^\gr$ are finite (after Definition~\ref{def:grounding}),
+makes it $\res(\Gamma)^\gr$.
 (2) If $\hid(\Gamma) = 0$ or $w(\Gamma) = 0$, the two terms are equal.
 Otherwise let $K$ be the configuration of a ground instance of
-$\res(\Gamma)$: its coefficient in $\res(\Gamma)^\gr$ is at least $1$, and
+$\res(\Gamma)$: its coefficient in $\res(\Gamma)^\gr$ is at least $1$, as
+$K$ is one of its terms, and finite (after
+Definition~\ref{def:grounding}); and
 the coefficient of $z^{n(\Gamma)} K$ in the term of the class is $\infty$
 in $\mu((X^\gr)_B)$, and finite in $\mu(X_B)^\gr$.
 (3) By Theorem~\ref{thm:grounding}(1), every accepted interaction over
@@ -433,11 +439,22 @@ equal; Proposition~\ref{prop:hidden}(1) and~(2) and
 Theorem~\ref{thm:grounding}(3) use that the extensions of $\nu$ stay in
 the set of values, which flatness gives, and that this set is not empty;
 and the rest is unchanged. In Theorem~\ref{thm:grounding}(4), when $q = 1$
-every fibre has one element, and the last two sentences fail. When $q \geq
+every fibre has one
+element, and the last two sentences fail as soon as some object has a
+hidden parameter. When $q \geq
 2$, a fibre over an object with a hidden parameter has at least two
-objects, which gives the first of them as above; for the second, the
-numbers of classes of degree $n(\Gamma)$ whose residuals represent $K$ are
-finite on both sides, and by~(2) the side of $\Int_{B,R}(X^{\gr,U})$
+objects, which gives the first of them as above; for the second, let
+$\Gamma$ be an object of $\Int_{B,R}(X)$ with
+$\hid(\Gamma) \geq 1$, and let $K$ be a ground instance
+$\res(\Gamma)[\nu']$, $\nu' \in \Gr_U(\res(\Gamma))$. Over each of the
+finitely many classes $\Gamma_1$ of degree $n(\Gamma)$
+(Lemma~\ref{lem:valuation}(3)), the classes whose lists or residuals are
+variants of $K$ are finitely many on both sides: in
+$\Int_{B,R}(X)^{\gr,U}$, the orbits of $\Aut\Gamma_1$ on
+$\Gr_K(\Gamma_1)$, which is finite (after
+Definition~\ref{def:grounding}), and in $\Int_{B,R}(X^{\gr,U})$, the
+$N_K(\Gamma_1)$ classes of~(2), whose proof uses of~(1) only what
+precedes this sentence. By~(2) the side of $\Int_{B,R}(X^{\gr,U})$
 exceeds the other in the contribution of $\Gamma$, and is at least as
 large in the others. In Corollary~\ref{cor:grounding-counts}(2) the factor
 is $q^{\hid(\Gamma)}$, which is $1$ exactly when $\hid(\Gamma) = 0$ if
@@ -735,8 +752,12 @@ acting by $\nu \mapsto \nu \circ \mu_h^{-1}$, with the stabilisers as
 automorphism groups (as shown after Definition~\ref{def:grounding}), and
 $k \in \Aut\Gamma$ transports the term $[\res(\Gamma)[\nu]; \res(h)]$ of $h
 \in \Stab(\nu)$ to that of $k h k^{-1} \in \Stab(\nu \circ \mu_k^{-1})$.
-By the orbit--stabiliser theorem, as in the proof of
-Lemma~\ref{lem:twisted-valuation}(2),
+So the sum $\Sigma(\nu)$ of these terms over $\Stab(\nu)$ is the same at
+every point of an orbit, which has
+$\lvert\Aut\Gamma\rvert/\lvert\Stab(\nu)\rvert$ points; hence
+$\sum_{[\nu]} \Sigma(\nu)/\lvert\Stab(\nu)\rvert = \sum_\nu
+\Sigma(\nu)/\lvert\Aut\Gamma\rvert$, and summing over the pairs
+$(\nu, h)$ with $h \in \Stab(\nu)$ in the other order gives
 \begin{leftdisplay}
 Z\bigl(\Int_{B,R}(X^{\gr,U})\bigr) = \sum_{[\Gamma]}
   \frac{z^{n(\Gamma)}}{\lvert\Aut\Gamma\rvert} \sum_{h \in \Aut\Gamma}
@@ -782,7 +803,9 @@ occurrence.
 Both $(X^\gr)_A$ and $(X_A)^\gr$ have the requirement $\Req(X)$. Through
 the isomorphism of Theorem~\ref{thm:grounding}(1), $\int\varepsilon$
 sends an object to one with the same list, and a morphism to one with the
-same bijection of positions (proof of Theorem~\ref{thm:grounding}(4)).
+same bijection of positions (Theorem~\ref{thm:grounding}(4):
+$\res(\Gamma^\sigma) = \res(\Gamma)[\varepsilon_\Gamma(\sigma)]$, and
+$\int\varepsilon$ lies over $\Rcat$).
 
 (1) Send an interaction over $(X^\gr)_A$ to the interaction over
 $(X_A)^\gr$ with the same instances and links and the images of its
