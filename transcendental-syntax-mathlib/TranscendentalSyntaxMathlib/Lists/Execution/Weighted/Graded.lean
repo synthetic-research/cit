@@ -15,7 +15,9 @@ degrees.
 * **The graded weighted execution** (`gradedWeightedExecution`): at a degree `n` and a labelled
   clause `R`, the sum of the groupoid weights `μ(δ_κ)` of the representatives of the classes of
   degree `n` whose residual is a variant of `R`, with degrees `deg : ι → ℕ` beside the programme.
-  Summed over the degrees it is the weighted execution (`tsum_gradedWeightedExecution`).
+  Summed over the degrees it is the weighted execution (`tsum_gradedWeightedExecution`). A
+  bijection of the classes of two programmes that keeps residuals up to variants, degrees and
+  groupoid weights keeps it (`gradedWeightedExecution_eq_of_equiv`).
 * **Fibres over a set of direct classes** (`tsum_groupoidWeight_preimage`): for every set `S` of
   classes of `X + W` on `B`, the classes of `Y' + W` on `B` that `q` sends into `S` weigh what `S`
   weighs, from the weight of each fibre (`tsum_groupoidWeight_fibre`). The library's
@@ -72,6 +74,35 @@ theorem tsum_gradedWeightedExecution (X : Programme ι Symbol) (w : ι → ℝ�
   rfl
 
 end Graded
+
+section Equiv
+
+variable {Symbol : Type v} [DecidableEq Symbol] {ι ι' : Type u}
+
+/-- **A bijection of classes keeps the graded weighted execution** when it keeps residuals up to
+variants, degrees and the groupoid weights of the representatives. -/
+theorem gradedWeightedExecution_eq_of_equiv {X : Programme ι Symbol} {X' : Programme ι' Symbol}
+    {A A' : Symbol → Prop} {w : ι → ℝ≥0∞} {w' : ι' → ℝ≥0∞} {deg : ι → ℕ} {deg' : ι' → ℕ}
+    (F : ProgrammeExecution X A ≃ ProgrammeExecution X' A')
+    (hres : ∀ c, LabelledClause.Variant (ProgrammeExecution.residual X' A' (F c))
+      (ProgrammeExecution.residual X A c))
+    (hdeg : ∀ c, classDegree X' A' deg' (F c) = classDegree X A deg c)
+    (hwt : ∀ c, groupoidWeight w' (ProgrammeExecution.rep X' A' (F c)) =
+      groupoidWeight w (ProgrammeExecution.rep X A c)) (n : ℕ) (R : LabelledClause Symbol) :
+    gradedWeightedExecution X w deg A n R = gradedWeightedExecution X' w' deg' A' n R := by
+  unfold gradedWeightedExecution
+  have hc : ∀ c : ProgrammeExecution X A,
+      (LabelledClause.Variant (ProgrammeExecution.residual X A c) R ∧
+        classDegree X A deg c = n) ↔
+      (LabelledClause.Variant (ProgrammeExecution.residual X' A' (F c)) R ∧
+        classDegree X' A' deg' (F c) = n) := by
+    intro c
+    rw [hdeg]
+    exact and_congr_left' ⟨(hres c).trans, (hres c).symm.trans⟩
+  rw [← (Equiv.subtypeEquiv F hc).tsum_eq]
+  exact tsum_congr fun c => (hwt c.1).symm
+
+end Equiv
 
 section Adequacy
 

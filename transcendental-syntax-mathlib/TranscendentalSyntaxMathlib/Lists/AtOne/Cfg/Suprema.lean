@@ -18,6 +18,12 @@ configurations to all series.
   product of weights. Each operation is monotone in the weights (`CfgSeries.mul_le_mul_of_le`,
   `CfgSeries.pow_le_pow_of_le`, `CfgSeries.exp_mono`, `CfgSeries.expect_mono`,
   `Series.execution_mono`).
+* **Lower bounds up to a positive weight** (`CfgSeries.smul_le_smul_of_le`,
+  `CfgSeries.one_le_exp`, `CfgSeries.exists_smul_mul_le_mul`, `CfgSeries.exists_smul_prod_le_prod`):
+  every exponential is at least `[ ]`, and if each factor of a finite product is at least a
+  positive multiple of a series, the product is at least a positive multiple of their product.
+  Step (S5) of the converse of Theorem 8.29(3) (`Cfg/Logic/CycleTests.lean`) bounds `e^π` times
+  its test below in this way, before execution.
 * **Restrictions to finite sets.** A series is the directed supremum of its restrictions to the
   finite sets of configurations (`Series.iSup_indicator_finset`), so the formula for these
   restrictions gives it for the series (`CfgSeries.expect_exp_of_indicator`).
@@ -25,10 +31,15 @@ configurations to all series.
 The series under the product carry the pointwise order of their weights
 (`CfgSeries.instCompleteLattice`), that of the series at 1.
 
-Package declarations used: `CfgSeries.mul_apply`, `CfgSeries.exp_apply`, `CfgSeries.expect_apply`,
-`Series.execution`, `Series.programme`, `Programme.execution`, `Programme.classWeight`,
-`groupoidWeight`, `interactionWeight`. Core declarations used: `Execution`, `Execution.rep`,
-`Execution.resolvent`.
+Package declarations used: `Configuration`, `Configuration.mk` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`); `InstanceIso.autCard` (from
+`Lists/Execution/Weighted/Automorphisms.lean`); `Configuration.out`, `Series`, `Series.execution`
+(from `Lists/AtOne/Series.lean`); `CfgSeries`, `CfgSeries.ext`, `CfgSeries.ofSeries`,
+`CfgSeries.ofSeries_apply`, `CfgSeries.mul_apply`, `CfgSeries.smul_apply`, `CfgSeries.zero_apply`,
+`CfgSeries.exp`, `CfgSeries.exp_apply`, `CfgSeries.exp_zero` (from `Lists/AtOne/Cfg/Product.lean`);
+`CfgSeries.expect`, `CfgSeries.expect_apply`, `expectCount` (from
+`Lists/AtOne/Cfg/Expectation.lean`). Core declarations used: `Completion.closed`, `Execution`,
+`Execution.rep`, `Execution.resolvent`, `Interaction.instances`.
 -/
 
 namespace Contraction.AtOne
@@ -101,29 +112,35 @@ variable {S : Type u}
 noncomputable instance instCompleteLattice : CompleteLattice (CfgSeries S) :=
   inferInstanceAs (CompleteLattice (Configuration S → ℝ≥0∞))
 
+/-- One series is below another when each of its weights is. -/
 theorem le_def {σ τ : CfgSeries S} : σ ≤ τ ↔ ∀ E, σ E ≤ τ E :=
   Iff.rfl
 
+/-- The weights of a supremum of series are the suprema of their weights. -/
 theorem iSup_apply {ι : Sort*} (σ : ι → CfgSeries S) (E : Configuration S) :
     (⨆ i, σ i) E = ⨆ i, σ i E :=
   _root_.iSup_apply
 
+/-- Reading series at 1 under the product keeps suprema. -/
 theorem ofSeries_iSup {ι : Sort*} (σ : ι → Series S) :
     ofSeries (⨆ i, σ i) = ⨆ i, ofSeries (σ i) := by
   ext E
   rw [ofSeries_apply, _root_.iSup_apply, iSup_apply]
   rfl
 
+/-- Reading series at 1 under the product keeps the order. -/
 theorem ofSeries_le_ofSeries {σ τ : Series S} (h : σ ≤ τ) : ofSeries σ ≤ ofSeries τ :=
   h
 
 /-! ### Monotonicity -/
 
+/-- The product of series is monotone in both factors. -/
 theorem mul_le_mul_of_le {σ σ' τ τ' : CfgSeries S} (hσ : σ ≤ σ') (hτ : τ ≤ τ') :
     σ * τ ≤ σ' * τ' := le_def.2 fun E => by
   rw [mul_apply, mul_apply]
   exact tsum_le_tsum fun p => mul_le_mul' (hσ _) (hτ _)
 
+/-- Each power of series is monotone. -/
 theorem pow_le_pow_of_le {σ τ : CfgSeries S} (h : σ ≤ τ) (n : ℕ) : σ ^ n ≤ τ ^ n := by
   induction n with
   | zero =>
@@ -132,14 +149,50 @@ theorem pow_le_pow_of_le {σ τ : CfgSeries S} (h : σ ≤ τ) (n : ℕ) : σ ^ 
     rw [pow_succ, pow_succ]
     exact mul_le_mul_of_le ih h
 
+/-- The exponential is monotone. -/
 theorem exp_mono {σ τ : CfgSeries S} (h : σ ≤ τ) : exp σ ≤ exp τ := le_def.2 fun E => by
   rw [exp_apply, exp_apply]
   exact tsum_le_tsum fun n => mul_le_mul' le_rfl (pow_le_pow_of_le h n E)
 
+/-- The expectation on a set of symbols is monotone. -/
 theorem expect_mono (A : Set S) {Z Z' : CfgSeries S} (h : Z ≤ Z') :
     expect A Z ≤ expect A Z' := le_def.2 fun D => by
   rw [expect_apply, expect_apply]
   exact tsum_le_tsum fun K => mul_le_mul' (h K) le_rfl
+
+/-- Multiplying by a weight keeps the order. -/
+theorem smul_le_smul_of_le (c : ℝ≥0∞) {σ τ : CfgSeries S} (h : σ ≤ τ) : c • σ ≤ c • τ :=
+  le_def.2 fun E => by
+    rw [smul_apply, smul_apply]
+    exact mul_le_mul' le_rfl (le_def.1 h E)
+
+/-- The exponential of a series is at least `[ ]`, the exponential of `0`. -/
+theorem one_le_exp (σ : CfgSeries S) : 1 ≤ exp σ := by
+  rw [← exp_zero]
+  exact exp_mono (le_def.2 fun E => by rw [zero_apply]; exact zero_le)
+
+/-- **Lower bounds up to a positive weight multiply**: if `Y` is at least a positive multiple of
+`X`, and `Y'` of `X'`, then `Y Y'` is at least a positive multiple of `X X'`. -/
+theorem exists_smul_mul_le_mul {X X' Y Y' : CfgSeries S}
+    (h : ∃ c : ℝ≥0∞, c ≠ 0 ∧ c • X ≤ Y) (h' : ∃ c : ℝ≥0∞, c ≠ 0 ∧ c • X' ≤ Y') :
+    ∃ c : ℝ≥0∞, c ≠ 0 ∧ c • (X * X') ≤ Y * Y' := by
+  obtain ⟨c, hc, hle⟩ := h
+  obtain ⟨c', hc', hle'⟩ := h'
+  refine ⟨c * c', mul_ne_zero hc hc', ?_⟩
+  rw [← smul_mul_smul_comm]
+  exact mul_le_mul_of_le hle hle'
+
+/-- **Lower bounds up to a positive weight multiply**, over a finite product. -/
+theorem exists_smul_prod_le_prod {ι : Type*} (s : Finset ι) {X Y : ι → CfgSeries S}
+    (h : ∀ i ∈ s, ∃ c : ℝ≥0∞, c ≠ 0 ∧ c • X i ≤ Y i) :
+    ∃ c : ℝ≥0∞, c ≠ 0 ∧ c • ∏ i ∈ s, X i ≤ ∏ i ∈ s, Y i := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨1, one_ne_zero, by rw [Finset.prod_empty, Finset.prod_empty, one_smul]⟩
+  | insert j s hj ih =>
+    rw [Finset.prod_insert hj, Finset.prod_insert hj]
+    exact exists_smul_mul_le_mul (h j (Finset.mem_insert_self j s))
+      (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
 /-! ### Directed suprema -/
 

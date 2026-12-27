@@ -785,9 +785,27 @@ links of $\Gamma$ on $A \cap B$.
 % Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid,
 % proved through Theorem thm:contraction-correspondence for the selection
 % sigma_R(m, |m|), Contraction.LinearContractionSystem.multiplicitySelection,
-% in place of Lemma lem:valuation(3) and (5); at main d52533a0, with
+% in place of Lemma lem:valuation(3) and (5); at main bfbdfa1c, with
 % finite_hom_interactionGroupoid at main 27a6d138 and multiplicitySelection
-% at main bcf651e8; computed, checks M1 to M4 of Appendix app:checks, for
+% at main bcf651e8; and by the paper's route, Lemma lem:valuation(3) and (5)
+% for sigma_R(m, |m|) with its marks in N,
+% Contraction.LinearContractionSystem.natMultiplicitySelection, read in the
+% field as sigma_R(m, |m|),
+% Contraction.LinearContractionSystem.castMarks_natMultiplicitySelection,
+% whose bar sigma is that of the selection (|m|, R),
+% Contraction.LinearContractionSystem.truncMarks_natMultiplicitySelection, so
+% that Int_{bar sigma}(X) is Int_{|m|,R}(X),
+% Contraction.LinearContractionSystem.GroupoidOver.natMultiplicityExecutionEquivAccepted,
+% along which the weight (prod_{lambda in N_Gamma} m(lambda)) w(Gamma) of (5)
+% is c_m(Gamma) w(Gamma), with the same degree and residual,
+% Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid_eq_markedExecution;
+% then (5) gives the sum as mu(Int_sigma(X)),
+% Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid_eq_executionGroupoid,
+% and (3) as log E_{m,R}[e^{mu(X)}],
+% Contraction.LinearContractionSystem.GroupoidOver.algebraMultiplicityExecution_eq_series_executionGroupoid;
+% the two together give the corollary by this route,
+% Contraction.LinearContractionSystem.GroupoidOver.series_multiplicityInteractionGroupoid_eq_algebraMultiplicityExecution;
+% at main f5d0eb4b; computed, checks M1 to M4 of Appendix app:checks, for
 % programmes with trivial groups
 
 \begin{proof}
