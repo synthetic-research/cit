@@ -353,6 +353,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Logic.Wires
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Calculus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Dimension
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Evaluations
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.FullAbstractionWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InnerColours
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceScalars
