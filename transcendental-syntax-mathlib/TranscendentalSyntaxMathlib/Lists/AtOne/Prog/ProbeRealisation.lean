@@ -31,7 +31,7 @@ T2 those of `TranscendentalSyntaxMathlib.Lists.AtOne.Prog.TransformWeights`.
   pattern, the only one, and each cap, by its link; so a capping has one automorphism, and with
   caps of weight `1` it weighs as its pattern.
 * **The realisation** (P6; `ownCaps`, `capsMatch_ownCaps`, `eq_of_capsMatch`,
-  `classDegree_mk_of_accepted`, `gradedWeightedExecution_probe`, `label_cases_residual`,
+  `gradedWeightedExecution_probe`, `label_cases_residual`,
   `configurationGradedWeightedExecution_probe`): by T2 at `W := W_K`, the coefficient is that of
   `W_K# + PatExt_û` at `M(K)` read over the colours, a sum over classes. The capping of `p` by its
   own caps counts, with the weight `û(p)`. No other class does: a class with no instance of a
@@ -48,37 +48,45 @@ Readings:
 * R4. The hypotheses are those of the paper: trivial groups, and caps of weight `1` and degree
   `1`. No finiteness is used.
 
-Core declarations used: `Interaction.Admissible`, `Interaction.Linked`, `Interaction.Reaches`,
+Core declarations used: `Interaction.Admissible`, `Interaction.Admissible.nonempty`,
+`Interaction.Admissible.complementary`, `Interaction.Admissible.disjoint`,
+`Interaction.Admissible.connected`, `Interaction.Linked`, `Interaction.Linked.symm`,
+`Interaction.Reaches`, `Interaction.literal`, `Interaction.endpoints`, `Interaction.unlinked`,
 `Interaction.item_eq_some`, `Interaction.literal_eq_some`, `Interaction.mem_endpoints`,
 `Interaction.mem_unlinked`, `Interaction.mem_occurrences_iff`, `Interaction.unlinked_nodup`,
-`Interaction.unifier`, `Programme.Accepted`, `Programme.residualWith`, `Programme.residual`,
+`Interaction.unifier`, `Programme.union`, `Programme.values`, `Programme.labels`,
+`Programme.Accepted`, `Programme.Accepted.admissible`, `Programme.Accepted.solvable`,
+`Programme.Accepted.complete`, `Programme.residualWith`, `Programme.residual`,
 `Programme.residual_variant`, `Programme.labelledAt`, `Programme.label_mem_of_mem_residualWith`,
 `Programme.union_labels`, `Programme.literal_labels_of_values`, `ProgrammeExecution`,
 `ProgrammeExecution.mk`, `ProgrammeExecution.rep`, `ProgrammeExecution.rep_accepted`,
-`ProgrammeExecution.mk_rep`, `ProgrammeExecution.mk_eq_mk`, `ProgrammeExecution.isomorphic_rep`,
-`ProgrammeExecution.residual`, `ProgrammeExecution.residual_mk`, `LabelledClause.Variant`,
-`LabelledClause.Variant.values`, `Clause.Variant.length_eq`. Package declarations used:
+`ProgrammeExecution.mk_rep`, `ProgrammeExecution.mk_eq_mk`, `ProgrammeExecution.residual`,
+`ProgrammeExecution.residual_mk`, `LabelledClause.values`, `LabelledClause.Variant`,
+`LabelledClause.Variant.symm`, `LabelledClause.Variant.trans`, `LabelledClause.Variant.values`,
+`Clause.Variant`, `Clause.Variant.length_eq`, `Sign.flip`. Package declarations used:
 `AtOne.exists_linked_of_adjacent`, `AtOne.exists_linked_of_mem_endpoints`,
-`AtOne.eq_of_linked_of_linked`, `AtOne.closedEmbed_labels`, `InstanceIso`, `InstanceIso.toIso`,
-`InstanceIso.autCard`, `InstanceIso.autCard_eq_one_iff`, `isomorphic_iff_nonempty_instanceIso`,
-`linksAtInstances_of_admissible`, `interactionWeight`, `interactionDegree`,
-`interactionDegree_eq`, `groupoidWeight`, `groupoidWeight_rep_mk`, `classDegree`,
-`gradedWeightedExecution`, `configurationGradedWeightedExecution`,
-`LabelledClause.configuration`, `LabelledClause.configuration_eq_of_variant`,
-`Configuration.mk`, `Configuration.mk_out`, `mk_eq_mk_of_clauseVariant`, `Item.head`, from
-`Patterns.lean` `Pattern`, `Pattern.ext`, `Pattern.degree`, `Pattern.config`,
-`Pattern.one_le_degree`, `Pattern.clause`, `Pattern.listOfLiterals_clause`, `Pattern.programme`,
-`Pattern.transform`, from `PartnerColouring.lean` `Colour`, `mapLiteral`, `mapItem`,
-`contextHead`, `insideHead`, `ContextIndex`, from `PartnerColouringClasses.lean` `origClause`,
-`variant_of_origClause`, from `TransformWeights.lean` `gradedWeightedExecution_union_transform`,
-and from `Probes.lean` `capClause`, `ProbeIndex`, `probe`, `labels_probe`, `markerClause`,
-`MarkerLabelled`, `markerClause_variant_iff`, `markerLabelled_of_mem_markerClause`,
-`variant_of_configuration_eq`, `eq_outerCap`, `colouredProbe`,
-`getElem?_clauses_colouredProbe_inl`, `getElem?_values_colouredProbe_inl`,
-`getElem?_values_colouredProbe_inr`, `probeCapping`, `CapsMatch`, `probeCapping_length`,
-`mem_probeCapping_links`, `instances_probeCapping_succ`, `instances_probeCapping_succ_of_le`,
-`accepted_probeCapping`, `residual_probeCapping_variant`, `interactionDegree_probeCapping`,
-`linksAtInstances_probeCapping`.
+`AtOne.eq_of_linked_of_linked`, `AtOne.closedEmbed_labels`, `AtOne.Term.mapSymbols`, `InstanceIso`,
+`InstanceIso.toIso`, `InstanceIso.toEquiv`, `InstanceIso.index_eq`, `InstanceIso.linked_iff`,
+`InstanceIso.autCard`, `InstanceIso.autCard_eq_one_iff`, `linksAtInstances_of_admissible`,
+`interactionWeight`, `interactionDegree`, `interactionDegree_eq`, `groupoidWeight`,
+`groupoidWeight_rep_mk`, `classDegree`, `classDegree_mk_of_accepted`, `gradedWeightedExecution`,
+`configurationGradedWeightedExecution`, `LabelledClause.configuration`,
+`LabelledClause.configuration_eq_of_variant`, `Configuration.mk`, `Configuration.mk_out`,
+`mk_eq_mk_of_clauseVariant`, `Item.head`, from `Patterns.lean` `Pattern`, `Pattern.ext`,
+`Pattern.degree`, `Pattern.config`, `Pattern.one_le_degree`, `Pattern.clause`,
+`Pattern.listOfLiterals_clause`, `Pattern.programme`, `Pattern.transform`, from
+`PartnerColouring.lean` `Colour`, `mapLiteral`, `mapItem`, `contextHead`, `insideHead`,
+`ContextIndex`, from `PartnerColouringClasses.lean` `origClause`, `variant_of_origClause`, from
+`TransformWeights.lean` `gradedWeightedExecution_union_transform`, and from `Probes.lean`
+`capClause`, `ProbeIndex`, `probe`, `labels_probe`, `markerClause`, `MarkerLabelled`,
+`markerClause_variant_iff`, `markerLabelled_of_mem_markerClause`, `variant_of_configuration_eq`,
+`eq_outerCap`, `colouredProbe`, `getElem?_clauses_colouredProbe_inl`,
+`getElem?_values_colouredProbe_inl`, `getElem?_values_colouredProbe_inr`, `probeCapping`,
+`CapsMatch`, `probeCapping_length`, `mem_probeCapping_links`, `instances_probeCapping_succ`,
+`instances_probeCapping_succ_of_le`, `accepted_probeCapping`, `residual_probeCapping_variant`,
+`interactionDegree_probeCapping`, `linksAtInstances_probeCapping`. Constructors, generated lemmas,
+and the fields of terms, literals, items, occurrences, interactions and labelled items and
+expressions are not listed.
 -/
 
 namespace Contraction
@@ -673,7 +681,7 @@ end Classes
 
 section Realisation
 
-/-- The heads of a pattern are those of literals. -/
+/-- Every position of the list of a pattern has a head, as the list is made of literals. -/
 theorem isSome_head_clause (p : Pattern Symbol) (j : Fin p.clause.length) :
     (Item.head p.clause[(j : ℕ)]).isSome := by
   obtain ⟨b, hb⟩ := p.listOfLiterals_clause _ (List.getElem_mem j.2)
@@ -702,15 +710,6 @@ theorem eq_of_capsMatch {p : Pattern Symbol} {κ κ' : Fin p.clause.length → P
   have hb' : p.clause[(j : ℕ)]? = some (.literal b) := by rw [List.getElem?_eq_getElem j.2, hb]
   exact Subtype.ext ((h j b hb').trans (h' j b hb').symm)
 
-/-- The degree of the class of an accepted interaction is its degree. -/
-theorem classDegree_mk_of_accepted {ι : Type u} {S : Type*} {X : Programme ι S}
-    {A : S → Prop} (n : ι → ℕ) {δ : Interaction ι} (h : X.Accepted A δ) :
-    classDegree X A n (ProgrammeExecution.mk X A δ h) = interactionDegree n δ := by
-  obtain ⟨f⟩ := (isomorphic_iff_nonempty_instanceIso (linksAtInstances_of_admissible h.admissible)
-    (linksAtInstances_of_admissible (ProgrammeExecution.rep_accepted X A _).admissible)).1
-    (ProgrammeExecution.isomorphic_rep X A δ h)
-  exact interactionDegree_eq f
-
 /-- **The realisation by probes** (P6; Paper I, the proof of Theorem 6.20): with caps of weight
 `1` and degree `1`, the coefficient of `(Pat_u + W_K)^cp_Sym` at `z^{n+k} M(K)`, for `K` the list
 of a pattern `p` of degree `n` with `k` literals, is `û(p)`. By T2 it is the coefficient of
@@ -731,7 +730,7 @@ theorem gradedWeightedExecution_probe [DecidableEq Symbol] (u : Pattern Symbol �
       classDegree _ _ (Sum.elim (fun _ => 1) Pattern.degree) c₀ = p.degree + p.clause.length :=
     ⟨(ProgrammeExecution.residual_mk _ _ _ hacc).symm.trans
         (residual_probeCapping_variant p _ (capsMatch_ownCaps p)),
-      (classDegree_mk_of_accepted _ hacc).trans
+      (classDegree_mk_of_accepted _ _ _ hacc).trans
         (interactionDegree_probeCapping p _ _ fun _ => rfl)⟩
   have huniq : ∀ c : ProgrammeExecution (colouredProbe p.clause) (fun _ => True),
       LabelledClause.Variant (ProgrammeExecution.residual _ _ c)
