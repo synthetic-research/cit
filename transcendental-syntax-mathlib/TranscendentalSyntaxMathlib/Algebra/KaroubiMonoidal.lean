@@ -2,7 +2,7 @@ import Mathlib.CategoryTheory.Idempotents.Karoubi
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 /-!
-# The Karoubi envelope of a symmetric monoidal category
+# The Karoubi envelope of a monoidal category
 
 Paper III (Logic) at main 53df42cb, Lemma 7.3 (1) (LOG-089), for every monoidal category `C`:
 the Karoubi envelope `Kar(C)`, whose objects are the pairs `(R, φ)` of an object `R` and an

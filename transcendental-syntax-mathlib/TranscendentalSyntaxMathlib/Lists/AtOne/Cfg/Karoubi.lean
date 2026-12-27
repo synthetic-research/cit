@@ -13,9 +13,9 @@ sums and multiples of Theorem 8.3 (2)."
 * **The category** (`KarCfg`): Mathlib's `Karoubi` of Paper III's `Cfg` on its own interfaces
   (`InterfaceCfg`). For `Sym` infinite it is symmetric monoidal by the general construction of
   `Algebra/KaroubiMonoidal.lean` (`Contraction.KaroubiMonoidal.symmetricCategory`), with the
-  tensor product `(R, φ) ⊗ (S, ψ) = (R ⊗ S, φ ⊗ ψ)` (`KarCfg.tensor_p`); read in `Sym`, for
-  interfaces with pairwise no common symbol, `φ ⊗ ψ` is the product `φ · ψ`
-  (`InterfaceCfg.toSym_tensorHom_of_disjoint`).
+  tensor product `(R, φ) ⊗ (S, ψ) = (R ⊗ S, φ ⊗ ψ)` (`KarCfg.tensor_p`); read in `Sym` along
+  any placement of the symbols, `φ ⊗ ψ` is the product `φ · ψ` of `φ` and `ψ` read along the
+  placements that it gives their symbols (`InterfaceCfg.toSym_tensorHom`).
 * **Its unit, scalars, points and tests**: the unit is `(I, id_I)` (`KarCfg.tensorUnit_p`), and
   `id_I = [ ]` (`InterfaceCfg.scalarEquiv_id`); the scalars of `Kar(Cfg)` are those of `Cfg`
   (`KarCfg.scalarEquiv`), the series without literals (`InterfaceCfg.scalarEquiv`), composed by the
@@ -25,9 +25,10 @@ sums and multiples of Theorem 8.3 (2)."
 * **Sums and multiples** (`KarCfg.sum`, `KarCfg.smul`, `KarCfg.zero`): a sum, also infinite, of
   morphisms `(R, φ) → (S, ψ)` is one, since composing with `φ` and `ψ` keeps sums
   (`InterfaceCfg.comp_sum`, `InterfaceCfg.sum_comp`), and so are multiples by numbers in
-  `[0, ∞]` and the zero series. Composition and the tensor product keep them in each argument
-  (`KarCfg.comp_sum`, `KarCfg.sum_comp`, `KarCfg.tensorHom_sum`, `KarCfg.sum_tensorHom`, and the
-  same for multiples and zero).
+  `[0, ∞]` and the zero series. Composition and the tensor product keep sums in each argument
+  (`KarCfg.comp_sum`, `KarCfg.sum_comp`, `KarCfg.tensorHom_sum`, `KarCfg.sum_tensorHom`), and
+  the same for multiples, and the zero series is a zero morphism (`KarCfg.comp_zero`,
+  `KarCfg.zero_comp`).
 
 Package declarations used: `Contraction.KaroubiMonoidal.monoidalCategory`,
 `Contraction.KaroubiMonoidal.symmetricCategory`, `Contraction.KaroubiMonoidal.scalarEquiv`
@@ -36,7 +37,8 @@ Package declarations used: `Contraction.KaroubiMonoidal.monoidalCategory`,
 `InterfaceCfg.sum_comp`, `InterfaceCfg.comp_smul`, `InterfaceCfg.smul_comp`,
 `InterfaceCfg.comp_zero`, `InterfaceCfg.zero_comp`, `InterfaceCfg.tensorHom_sum`,
 `InterfaceCfg.sum_tensorHom`, `InterfaceCfg.tensorHom_smul`, `InterfaceCfg.smul_tensorHom`,
-`InterfaceCfg.symmetricCategory` (`Lists/AtOne/Cfg/Interfaces.lean`).
+`InterfaceCfg.monoidalCategory`, `InterfaceCfg.symmetricCategory`
+(`Lists/AtOne/Cfg/Interfaces.lean`).
 -/
 
 universe u
