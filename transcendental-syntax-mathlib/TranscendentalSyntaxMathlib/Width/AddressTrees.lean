@@ -15,7 +15,8 @@ here by their addresses.
   each address; and, for each address other than the root, the positions of the link to its
   parent, `down` in the parent and `up` in the address itself. The interaction of an address tree
   (`AddressTree.toInteraction`) has an instance for each address, numbered by its place in the
-  list, and a link from each address other than the root to its parent.
+  list, and a link from each address other than the root to its parent, which is not the address
+  itself (`tail_ne_self`).
 * **Well-formed address trees** (`AddressTree.WellFormed`): the addresses are distinct, the root
   comes first, the parent of an address is an address, two children of one address are linked at
   two positions of it, and an address is linked to its children at positions other than the one of
@@ -380,6 +381,13 @@ theorem WellFormed.hasGroundUnifier_iff {P : ι → Clause Symbol} {R : Symbol �
       exact hF.heights ha hb hR
 
 end AddressTree
+
+/-- An address other than the root is not its parent. -/
+theorem tail_ne_self {α : Type w} {a : List α} (ha : a ≠ []) : a.tail ≠ a := by
+  obtain ⟨x, t, rfl⟩ := List.exists_cons_of_ne_nil ha
+  intro h
+  have := congrArg List.length h
+  simp at this
 
 end Matchings
 end Contraction
