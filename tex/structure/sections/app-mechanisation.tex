@@ -23,7 +23,8 @@ at commit \texttt{47ff7be4} for Lemma~\ref{lem:extension}, and at commit
 \texttt{5a29b7ab} for Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian},
 and at commit \texttt{92ea1ca5} for Theorem~\ref{thm:representation} and
 Corollary~\ref{cor:executions}, and at commit \texttt{995d8dd2} for
-Theorem~\ref{thm:substitution},
+Theorem~\ref{thm:substitution}, and at commit \texttt{1a6b5fb8} for
+Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -40,7 +41,8 @@ families and executions, expansion and collapse, multiplicities, and the
 coherence of expansions; and the polynomials over groupoids of
 Section~\ref{sec:polynomials}, with their extensions, their substitution,
 their cartesian morphisms, the polynomial of execution and the expansion
-morphism.
+morphism; and the derivation systems of Section~\ref{sec:masking}, with
+their normal forms.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -242,6 +244,12 @@ Theorem~\ref{thm:weights} & package &
   every $A$ and $B$; (1) for $Z = Y + W$, with $Y$ a skeletal presentation
   of $X_A$ and $W$ free of $A$ \\
 Lemma~\ref{lem:rigidity} & F40 & as stated \\
+Lemma~\ref{lem:rerouting}; Theorem~\ref{thm:masking};
+  Definition~\ref{context:def-derivations} & package &
+  as stated, for every derivation system, with a type of derivations of
+  each pattern, the order not assumed well founded, the sources of
+  $d \circ_q e$ stated with $q$ added to both sides, and the monomials of
+  Lemma~\ref{lem:rerouting}(2) a family indexed by a type \\
 \midrule
 Examples~\ref{ex:competition}, \ref{ex:eligibility}, \ref{ex:symmetry}
   and~\ref{ex:tripleA}; Proposition~\ref{prop:irredundance} &
