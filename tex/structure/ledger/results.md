@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 314 numbered environments: 33 Corollary, 59 Definition, 32 Example, 4 Fact, 62 Lemma, 56 Proposition, 4 Question, 18 Remark, 46 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 27 Lean, 153 by hand, 21 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 27 Lean, 151 by hand, 23 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Fact 2.6](#str-010), [Fact 3.17](#str-034), [Corollary 6.21](#str-121), [Corollary 6.22](#str-122), [Proposition 7.13](#str-146), [Theorem 7.22](#str-312), [Proposition 7.23](#str-313), [Theorem 8.5](#str-162), [Proposition 8.7](#str-164), [Proposition 8.13](#str-170).
 
@@ -109,12 +109,12 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [STR-092](#str-092) | Definition 5.8 | Cartesian morphisms |  |  | [sections/s5-polynomial.tex:370](../sections/s5-polynomial.tex#L370) |
 | [STR-093](#str-093) | Lemma 5.9 |  | Lean | 10 | [sections/s5-polynomial.tex:423](../sections/s5-polynomial.tex#L423) |
 | [STR-094](#str-094) | Definition 5.10 | The polynomial of execution |  |  | [sections/s5-polynomial.tex:490](../sections/s5-polynomial.tex#L490) |
-| [STR-095](#str-095) | Theorem 5.11 | Execution is a polynomial functor | by hand |  | [sections/s5-polynomial.tex:536](../sections/s5-polynomial.tex#L536) |
-| [STR-096](#str-096) | Corollary 5.12 | Executions as values | by hand |  | [sections/s5-polynomial.tex:582](../sections/s5-polynomial.tex#L582) |
-| [STR-097](#str-097) | Proposition 5.13 | Sums for a fixed requirement | by hand |  | [sections/s5-polynomial.tex:605](../sections/s5-polynomial.tex#L605) |
-| [STR-098](#str-098) | Definition 5.14 | The expansion morphism |  |  | [sections/s5-polynomial.tex:661](../sections/s5-polynomial.tex#L661) |
-| [STR-099](#str-099) | Theorem 5.15 | Staging is substitution of polynomials | by hand |  | [sections/s5-polynomial.tex:697](../sections/s5-polynomial.tex#L697) |
-| [STR-100](#str-100) | Lemma 5.16 | Fibred cardinality | by hand |  | [sections/s5-polynomial.tex:812](../sections/s5-polynomial.tex#L812) |
+| [STR-095](#str-095) | Theorem 5.11 | Execution is a polynomial functor | partly Lean | 19 | [sections/s5-polynomial.tex:536](../sections/s5-polynomial.tex#L536) |
+| [STR-096](#str-096) | Corollary 5.12 | Executions as values | partly Lean | 3 | [sections/s5-polynomial.tex:618](../sections/s5-polynomial.tex#L618) |
+| [STR-097](#str-097) | Proposition 5.13 | Sums for a fixed requirement | by hand |  | [sections/s5-polynomial.tex:659](../sections/s5-polynomial.tex#L659) |
+| [STR-098](#str-098) | Definition 5.14 | The expansion morphism |  |  | [sections/s5-polynomial.tex:715](../sections/s5-polynomial.tex#L715) |
+| [STR-099](#str-099) | Theorem 5.15 | Staging is substitution of polynomials | by hand |  | [sections/s5-polynomial.tex:751](../sections/s5-polynomial.tex#L751) |
+| [STR-100](#str-100) | Lemma 5.16 | Fibred cardinality | by hand |  | [sections/s5-polynomial.tex:866](../sections/s5-polynomial.tex#L866) |
 | [STR-101](#str-101) | Example 6.1 | `A cycle of $m$ instances` |  |  | [sections/s6-context.tex:21](../sections/s6-context.tex#L21) |
 | [STR-102](#str-102) | Definition 6.2 | Observations |  |  | [sections/s6-context.tex:92](../sections/s6-context.tex#L92) |
 | [STR-103](#str-103) | Example 6.3 | Two readings | partly Lean | 4 | [sections/s6-context.tex:168](../sections/s6-context.tex#L168) |
@@ -3274,7 +3274,8 @@ Let $m$ be a multiplicity function and $\selr$ a requirement.
 
 - Label `thm:representation`; [sections/s5-polynomial.tex:536–558](../sections/s5-polynomial.tex#L536); Section 5.2 (The polynomial of execution).
 - Proofs: [sections/app-proofs-polynomial.tex:119–166](../sections/app-proofs-polynomial.tex#L119).
-- Status: by hand, proof in the paper
+- Status: partly Lean: Contraction.ContractionSystem.polyExtToInt, with Contraction.ContractionSystem.polyExtToIntObj, Contraction.ContractionSystem.polyExtToIntHom, Contraction.ContractionSystem.polyExtToIntObj_c and Contraction.ContractionSystem.polyExtToInt_pos; Contraction.ContractionSystem.polyExtToIntFullyFaithful, Contraction.ContractionSystem.polyExtToInt_surjective, Contraction.ContractionSystem.polyExtToInt_isEquivalence and Contraction.ContractionSystem.polyExtToInt_keeps; Contraction.ContractionSystem.polyExtToInt_naturality; Contraction.ContractionSystem.eta_comp_polyExtToInt, Contraction.ContractionSystem.etaOver and Contraction.ContractionSystem.etaOver_comp_polyExtToInt; for the polynomial of execution of Definition def:polynomial-execution, Contraction.ContractionSystem.executionPolynomial, with Contraction.ContractionSystem.shapeLeaves, Contraction.ContractionSystem.shapeInput and its extension Contraction.ContractionSystem.polyExt, at main 92ea1ca5; by hand: the stellar form, through Lemma staging:lem:stellar-reading, and the groupoids over R_c of Definition def:over whose hom-sets are not all finite, proof in the paper. There the theorem is read in the form of the contraction systems, as Theorem thm:multiplicities is: for every contraction system with (C2), with R_k in place of R_c, every selection σ in place of (m, R), the selection (m, R) being Contraction.ContractionSystem.multiplicitySelection, (m, R) and (A, R) giving no marks to the pairs of types that are not complementary, pairs and marks in place of links and stage marks, and every groupoid X over R_k as Section staging:sec:systems defines them, with finite hom-sets, weights and degrees; the leaves are the category of elements of the functor that gives a shape its instances and an isomorphism (φ, g) its bijection φ, as Lemma lem:extension reads polynomials, and the lifts (φ, g)_v are its morphisms; the frames move the pairs of a shape with their marks, Contraction.ContractionSystem.Marked.transport; the naturality is an equality of maps over R_k; Φ ∘ η = Id is an equality of functors, and also of maps over R_k, η with the identity natural isomorphism; and an equivalence of groupoids is a functor that is full, faithful and essentially surjective
+- Lean: [`Contraction.ContractionSystem.polyExtToInt`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L330), [`Contraction.ContractionSystem.polyExtToIntObj`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L288), [`Contraction.ContractionSystem.polyExtToIntHom`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L312), [`Contraction.ContractionSystem.polyExtToIntObj_c`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L352), [`Contraction.ContractionSystem.polyExtToInt_pos`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L347), [`Contraction.ContractionSystem.polyExtToIntFullyFaithful`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L405), [`Contraction.ContractionSystem.polyExtToInt_surjective`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L456), [`Contraction.ContractionSystem.polyExtToInt_isEquivalence`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L460), [`Contraction.ContractionSystem.polyExtToInt_keeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L357), [`Contraction.ContractionSystem.polyExtToInt_naturality`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L491), [`Contraction.ContractionSystem.eta_comp_polyExtToInt`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L514), [`Contraction.ContractionSystem.etaOver`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L525), [`Contraction.ContractionSystem.etaOver_comp_polyExtToInt`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L532), [`Contraction.ContractionSystem.executionPolynomial`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L242), [`Contraction.ContractionSystem.shapeLeaves`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L225), [`Contraction.ContractionSystem.shapeInput`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L233), [`Contraction.ContractionSystem.polyExt`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L253), [`Contraction.ContractionSystem.multiplicitySelection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L132), [`Contraction.ContractionSystem.Marked.transport`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L139).
 - Cites: [Lemma 5.5](#str-089), [Lemma 3.13](#str-030).
 - Cited by: [Corollary 5.12](#str-096), [Proposition 5.13](#str-097), [Theorem 5.15](#str-099), [Corollary A.19](#str-191), [Lemma A.25](#str-280), [Lemma A.26](#str-283).
 - Fingerprint `48ac1cb4c76ebbc4`, proofs `3d1f69b5ca391eab`.
@@ -3307,9 +3308,10 @@ Lemma~\ref{lem:extension}(2).
 
 <a id="str-096"></a>
 
-- Label `cor:executions`; [sections/s5-polynomial.tex:582–592](../sections/s5-polynomial.tex#L582); Section 5.2 (The polynomial of execution).
-- Proofs: [sections/s5-polynomial.tex:595–601](../sections/s5-polynomial.tex#L595).
-- Status: by hand, proof in the paper
+- Label `cor:executions`; [sections/s5-polynomial.tex:618–628](../sections/s5-polynomial.tex#L618); Section 5.2 (The polynomial of execution).
+- Proofs: [sections/s5-polynomial.tex:649–655](../sections/s5-polynomial.tex#L649).
+- Status: partly Lean: for every requirement R and set of symbols A, Φ_X : P_{(A, R)}(X) → Int_{(A, R)}(X) is an equivalence over R_k that keeps weights and degrees, Contraction.ContractionSystem.polyExtToInt_symbolSelection, with P_{(1_A, R)} = P_{(A, R)} of Definition def:polynomial-execution(4), Contraction.ContractionSystem.executionPolynomial_indicator, at main 92ea1ca5; by hand: the stellar form, through Lemma staging:lem:stellar-reading, with X_A = Int_{(A, Req(X))}(X) and X^cp_A = Int_{(A, R_cp)}(X) for a programme X, and P^cp_A of Definition def:polynomial-execution(6), proof in the paper. There the corollary is read in the form of the contraction systems, as Theorem thm:representation is: for every contraction system with (C2), with R_k in place of R_c, (A, R) being Contraction.ContractionSystem.symbolSelection, (m, R) and (A, R) giving no marks to the pairs of types that are not complementary, pairs and marks in place of links and stage marks, and every groupoid X over R_k as Section staging:sec:systems defines them, with finite hom-sets, weights and degrees, as a programme has; and ≃ is Φ_X, a map over R_k whose functor is full, faithful and essentially surjective
+- Lean: [`Contraction.ContractionSystem.polyExtToInt_symbolSelection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L468), [`Contraction.ContractionSystem.executionPolynomial_indicator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean#L341), [`Contraction.ContractionSystem.symbolSelection`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean#L120).
 - Cites: [Definition 3.15](#str-032), [Theorem 5.11](#str-095).
 - Cited by: [Corollary 6.33](#str-128), [Corollary A.19](#str-191).
 - Fingerprint `fc93762c7cf8653a`, proofs `e33eb619769c0af1`.
@@ -3330,8 +3332,8 @@ Let $X$ be a programme and $A$ a set of symbols.
 
 <a id="str-097"></a>
 
-- Label `prop:sums`; [sections/s5-polynomial.tex:605–615](../sections/s5-polynomial.tex#L605); Section 5.2 (The polynomial of execution).
-- Proofs: [sections/s5-polynomial.tex:618–625](../sections/s5-polynomial.tex#L618).
+- Label `prop:sums`; [sections/s5-polynomial.tex:659–669](../sections/s5-polynomial.tex#L659); Section 5.2 (The polynomial of execution).
+- Proofs: [sections/s5-polynomial.tex:672–679](../sections/s5-polynomial.tex#L672).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 4.23](#str-065), [Lemma 4.5](#str-048), [Theorem 5.11](#str-095).
 - Fingerprint `e592740f311293ef`, proofs `681580756b77daa8`.
@@ -3352,7 +3354,7 @@ $\Pol_{A,\selr}(X + W) \simeq \Pol_{A,\selr}(X) + W$ over $\Rc$.
 
 <a id="str-098"></a>
 
-- Label `def:expansion-morphism`; [sections/s5-polynomial.tex:661–683](../sections/s5-polynomial.tex#L661); Section 5.3 (Staging is substitution of polynomials).
+- Label `def:expansion-morphism`; [sections/s5-polynomial.tex:715–737](../sections/s5-polynomial.tex#L715); Section 5.3 (Staging is substitution of polynomials).
 - Cites: [Lemma 5.7](#str-091).
 - Fingerprint `8e1194ac94611cf9`.
 
@@ -3384,8 +3386,8 @@ of Lemma~\ref{lem:substitution}.
 
 <a id="str-099"></a>
 
-- Label `thm:substitution`; [sections/s5-polynomial.tex:697–717](../sections/s5-polynomial.tex#L697); Section 5.3 (Staging is substitution of polynomials).
-- Proofs: [sections/s5-polynomial.tex:720–742](../sections/s5-polynomial.tex#L720), [sections/app-proofs-polynomial.tex:170–215](../sections/app-proofs-polynomial.tex#L170).
+- Label `thm:substitution`; [sections/s5-polynomial.tex:751–771](../sections/s5-polynomial.tex#L751); Section 5.3 (Staging is substitution of polynomials).
+- Proofs: [sections/s5-polynomial.tex:774–796](../sections/s5-polynomial.tex#L774), [sections/app-proofs-polynomial.tex:170–215](../sections/app-proofs-polynomial.tex#L170).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 5.11](#str-095), [Theorem 4.34](#str-076), [Lemma 5.9](#str-093), [Lemma 5.7](#str-091), [Lemma 5.5](#str-089), [Definition 5.8](#str-092).
 - Cites sections: `polynomial:app:substitution`.
@@ -3416,7 +3418,7 @@ $\selr$.
 
 <a id="str-100"></a>
 
-- Label `lem:fibred-cardinality`; [sections/s5-polynomial.tex:812–832](../sections/s5-polynomial.tex#L812); Section 5.4 (Fibred cardinality).
+- Label `lem:fibred-cardinality`; [sections/s5-polynomial.tex:866–886](../sections/s5-polynomial.tex#L866); Section 5.4 (Fibred cardinality).
 - Proofs: [sections/app-proofs-polynomial.tex:219–292](../sections/app-proofs-polynomial.tex#L219).
 - Status: by hand, proof in the paper
 - Cited by: [Theorem 6.32](#str-127), [Lemma A.11](#str-401).
