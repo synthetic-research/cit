@@ -1062,9 +1062,45 @@
    "end_line": 434,
    "section": "3.4",
    "section_title": "Execution is a programme",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for two programmes on the same indices, the instances kept and at each index a renaming of its labelled list that keeps the labels (Contraction.LabelledRenaming): (1) Contraction.complementary_labels_movePositions_iff, Contraction.connected_movePositions_iff, Contraction.solvable_movePositions_iff, Contraction.completeRelative_movePositions_iff; (2) read as residuals that are variants, with a permutation of the unlinked occurrences, Contraction.residualWith_movePositions_perm, Contraction.residual_variant_movePositions, at main 94b812d3; by hand: other bijections of the instances, morphisms that rename labels or depend on the instance, and the map of occurrences itself as the morphism of (2), proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.LabelledRenaming",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 86
+    },
+    {
+     "name": "Contraction.complementary_labels_movePositions_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 357
+    },
+    {
+     "name": "Contraction.connected_movePositions_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 369
+    },
+    {
+     "name": "Contraction.solvable_movePositions_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 397
+    },
+    {
+     "name": "Contraction.completeRelative_movePositions_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 377
+    },
+    {
+     "name": "Contraction.residualWith_movePositions_perm",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 262
+    },
+    {
+     "name": "Contraction.residual_variant_movePositions",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 311
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-remember.tex",
@@ -1104,8 +1140,8 @@
    "title": "The residual functor",
    "label": "prop:groupoid",
    "file": "sections/s3-remember.tex",
-   "line": 447,
-   "end_line": 464,
+   "line": 459,
+   "end_line": 476,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "partly Lean",
@@ -1148,8 +1184,8 @@
    "title": "Execution",
    "label": "def:execution",
    "file": "sections/s3-remember.tex",
-   "line": 477,
-   "end_line": 492,
+   "line": 489,
+   "end_line": 504,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1176,8 +1212,8 @@
    "title": null,
    "label": "prop:execution-programme",
    "file": "sections/s3-remember.tex",
-   "line": 494,
-   "end_line": 497,
+   "line": 506,
+   "end_line": 509,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1186,8 +1222,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 500,
-     "end_line": 506
+     "line": 512,
+     "end_line": 518
     }
    ],
    "cites": [
@@ -1221,8 +1257,8 @@
    "title": "Covers",
    "label": "fact:covers",
    "file": "sections/s3-remember.tex",
-   "line": 523,
-   "end_line": 529,
+   "line": 535,
+   "end_line": 541,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "Lean",
@@ -1275,8 +1311,8 @@
    "title": "Residuals never link",
    "label": "cor:exposed",
    "file": "sections/s3-remember.tex",
-   "line": 539,
-   "end_line": 549,
+   "line": 551,
+   "end_line": 561,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1285,8 +1321,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 552,
-     "end_line": 561
+     "line": 564,
+     "end_line": 573
     }
    ],
    "cites": [
@@ -1311,8 +1347,8 @@
    "title": "Equivalence over $\\Rc$",
    "label": "def:equivalence",
    "file": "sections/s3-remember.tex",
-   "line": 573,
-   "end_line": 578,
+   "line": 585,
+   "end_line": 590,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1339,8 +1375,8 @@
    "title": "Execution respects equivalence",
    "label": "lem:A2",
    "file": "sections/s3-remember.tex",
-   "line": 588,
-   "end_line": 594,
+   "line": 600,
+   "end_line": 606,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "by hand",
@@ -1392,8 +1428,8 @@
    "title": "Forgetting",
    "label": "def:forget",
    "file": "sections/s3-remember.tex",
-   "line": 611,
-   "end_line": 619,
+   "line": 623,
+   "end_line": 631,
    "section": "3.4",
    "section_title": "Execution is a programme",
    "status_class": "none",
@@ -1418,8 +1454,8 @@
    "title": "Equivalent obligations",
    "label": "prop:obligations-equivalent",
    "file": "sections/s3-remember.tex",
-   "line": 637,
-   "end_line": 656,
+   "line": 649,
+   "end_line": 668,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "by hand",
@@ -1428,8 +1464,8 @@
    "proofs": [
     {
      "file": "sections/s3-remember.tex",
-     "line": 659,
-     "end_line": 671
+     "line": 671,
+     "end_line": 683
     }
    ],
    "cites": [
@@ -1450,8 +1486,8 @@
    "title": "Pruning",
    "label": "def:pruning",
    "file": "sections/s3-remember.tex",
-   "line": 690,
-   "end_line": 698,
+   "line": 702,
+   "end_line": 710,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "none",
@@ -1476,8 +1512,8 @@
    "title": "Pruning",
    "label": "lem:pruning",
    "file": "sections/s3-remember.tex",
-   "line": 700,
-   "end_line": 708,
+   "line": 712,
+   "end_line": 720,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "by hand",
@@ -1517,8 +1553,8 @@
    "title": "Executing private symbols",
    "label": "prop:private-execution",
    "file": "sections/s3-remember.tex",
-   "line": 716,
-   "end_line": 730,
+   "line": 728,
+   "end_line": 742,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
@@ -1562,8 +1598,8 @@
    "title": "Labels and requirements at work",
    "label": "ex:labels-at-work",
    "file": "sections/s3-remember.tex",
-   "line": 747,
-   "end_line": 793,
+   "line": 759,
+   "end_line": 805,
    "section": "3.5",
    "section_title": "The requirement after execution",
    "status_class": "partly Lean",
@@ -3595,7 +3631,7 @@
     {
      "name": "Programme.ofModule_union",
      "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Union.lean",
-     "line": 632
+     "line": 635
     }
    ],
    "proofs": [
@@ -5458,12 +5494,12 @@
     {
      "name": "Contraction.comparison_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 167
+     "line": 182
     },
     {
      "name": "Contraction.residual_comparison",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 172
+     "line": 187
     },
     {
      "name": "Programme.hide_union_hide_sameClauses",
@@ -5473,47 +5509,47 @@
     {
      "name": "Contraction.comparison_eq_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 197
+     "line": 212
     },
     {
      "name": "Contraction.finite_fibre_comparison",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 187
+     "line": 202
     },
     {
      "name": "Contraction.comparison_injectiveAt_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 212
+     "line": 227
     },
     {
      "name": "Contraction.counts_eq_iff_or",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 279
+     "line": 294
     },
     {
      "name": "Contraction.mk_direct_lt_staged_or",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 306
+     "line": 321
     },
     {
      "name": "Contraction.countsByDegree_eq_iff_or",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 320
+     "line": 335
     },
     {
      "name": "Contraction.mk_direct_lt_staged_degree_or",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 352
+     "line": 367
     },
     {
      "name": "Contraction.rigidPub_iff_or",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 378
+     "line": 393
     },
     {
      "name": "Contraction.rigidPub_iff_embed_or",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 387
+     "line": 402
     },
     {
      "name": "Programme.rigidPub_of_isTree",
@@ -5640,12 +5676,12 @@
     {
      "name": "Contraction.gradedWeightedExecution_union_hide_or",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 398
+     "line": 413
     },
     {
      "name": "Contraction.weightedExecution_union_hide_or",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Selection.lean",
-     "line": 409
+     "line": 424
     },
     {
      "name": "Contraction.finsum_inv_autCard_symmetricClass",
@@ -5660,7 +5696,7 @@
     {
      "name": "Contraction.gradedWeightedExecution_union_hide",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Graded.lean",
-     "line": 117
+     "line": 148
     },
     {
      "name": "Contraction.weightedExecution_union_hide",
@@ -5681,8 +5717,8 @@
     },
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 765,
-     "end_line": 796
+     "line": 774,
+     "end_line": 805
     }
    ],
    "cites": [
@@ -5729,8 +5765,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 829,
-     "end_line": 851
+     "line": 838,
+     "end_line": 860
     }
    ],
    "cites": [
@@ -5787,8 +5823,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 855,
-     "end_line": 886
+     "line": 864,
+     "end_line": 895
     }
    ],
    "cites": [
@@ -5959,8 +5995,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 910,
-     "end_line": 931
+     "line": 919,
+     "end_line": 940
     }
    ],
    "cites": [],
@@ -6042,8 +6078,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 933,
-     "end_line": 1004
+     "line": 942,
+     "end_line": 1013
     }
    ],
    "cites": [
@@ -6101,8 +6137,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1141,
-     "end_line": 1219
+     "line": 1157,
+     "end_line": 1235
     }
    ],
    "cites": [
@@ -6247,8 +6283,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1267,
-     "end_line": 1366
+     "line": 1283,
+     "end_line": 1382
     }
    ],
    "cites": [
@@ -6307,8 +6343,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1482,
-     "end_line": 1508
+     "line": 1498,
+     "end_line": 1524
     }
    ],
    "cites": [
@@ -6341,8 +6377,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1514,
-     "end_line": 1690
+     "line": 1530,
+     "end_line": 1706
     }
    ],
    "cites": [
@@ -6380,8 +6416,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1692,
-     "end_line": 1739
+     "line": 1708,
+     "end_line": 1755
     }
    ],
    "cites": [
@@ -6443,8 +6479,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1743,
-     "end_line": 1760
+     "line": 1759,
+     "end_line": 1776
     }
    ],
    "cites": [
@@ -6485,8 +6521,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1851,
-     "end_line": 1975
+     "line": 1867,
+     "end_line": 1991
     }
    ],
    "cites": [
@@ -6522,8 +6558,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2476,
-     "end_line": 2512
+     "line": 2492,
+     "end_line": 2528
     }
    ],
    "cites": [
@@ -6568,8 +6604,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2516,
-     "end_line": 2583
+     "line": 2532,
+     "end_line": 2599
     }
    ],
    "cites": [
@@ -6603,8 +6639,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2587,
-     "end_line": 2620
+     "line": 2603,
+     "end_line": 2636
     }
    ],
    "cites": [
@@ -6672,8 +6708,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2624,
-     "end_line": 2713
+     "line": 2640,
+     "end_line": 2729
     }
    ],
    "cites": [
@@ -6709,8 +6745,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3065,
-     "end_line": 3164
+     "line": 3081,
+     "end_line": 3180
     }
    ],
    "cites": [
@@ -6757,8 +6793,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3196,
-     "end_line": 3324
+     "line": 3212,
+     "end_line": 3340
     }
    ],
    "cites": [
@@ -6798,8 +6834,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3326,
-     "end_line": 3345
+     "line": 3342,
+     "end_line": 3361
     }
    ],
    "cites": [
@@ -6830,8 +6866,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3347,
-     "end_line": 3410
+     "line": 3363,
+     "end_line": 3426
     }
    ],
    "cites": [
@@ -6868,8 +6904,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3412,
-     "end_line": 3500
+     "line": 3428,
+     "end_line": 3516
     }
    ],
    "cites": [
@@ -6927,8 +6963,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3846,
-     "end_line": 4057
+     "line": 3862,
+     "end_line": 4073
     }
    ],
    "cites": [
@@ -6994,8 +7030,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4059,
-     "end_line": 4279
+     "line": 4075,
+     "end_line": 4295
     }
    ],
    "cites": [
@@ -7050,8 +7086,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4513,
-     "end_line": 4758
+     "line": 4529,
+     "end_line": 4774
     }
    ],
    "cites": [
@@ -7113,14 +7149,45 @@
    "end_line": 2652,
    "section": "6.4",
    "section_title": "Counts",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean Contraction.acceptedRelative_iff_of_sameValues and Contraction.residual_eq_of_sameValues, at main 94b812d3. There the same instances, occurrences, links and values are Contraction.SameValues, the requirements are any sets of literals, an occurrence is required as in Contraction.RequiredRelative, and acceptance relative to a requirement is Contraction.AcceptedRelative, whose admissibility reads the values, which for solvable interactions is the paper's (Programme.admissible_labels_iff); acceptance needs no condition on labels, and the residuals are equal",
+   "lean": [
+    {
+     "name": "Contraction.acceptedRelative_iff_of_sameValues",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
+     "line": 318
+    },
+    {
+     "name": "Contraction.residual_eq_of_sameValues",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
+     "line": 334
+    },
+    {
+     "name": "Contraction.SameValues",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
+     "line": 288
+    },
+    {
+     "name": "Contraction.RequiredRelative",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
+     "line": 160
+    },
+    {
+     "name": "Contraction.AcceptedRelative",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
+     "line": 166
+    },
+    {
+     "name": "Programme.admissible_labels_iff",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Programmes.lean",
+     "line": 534
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s6-context.tex",
-     "line": 2655,
-     "end_line": 2668
+     "line": 2662,
+     "end_line": 2675
     }
    ],
    "cites": [
@@ -7145,8 +7212,8 @@
    "title": "Labels that do not follow values",
    "label": "context:ex-labels-values",
    "file": "sections/s6-context.tex",
-   "line": 2674,
-   "end_line": 2711,
+   "line": 2681,
+   "end_line": 2718,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "none",
@@ -7171,8 +7238,8 @@
    "title": "Narrow contexts",
    "label": "context:prop-narrow",
    "file": "sections/s6-context.tex",
-   "line": 2730,
-   "end_line": 2745,
+   "line": 2737,
+   "end_line": 2752,
    "section": "6.4",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -7181,8 +7248,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4760,
-     "end_line": 4836
+     "line": 4776,
+     "end_line": 4852
     }
    ],
    "cites": [
@@ -7205,8 +7272,8 @@
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s6-context.tex",
-   "line": 2766,
-   "end_line": 2773,
+   "line": 2773,
+   "end_line": 2780,
    "section": "6.5",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -7215,8 +7282,8 @@
    "proofs": [
     {
      "file": "sections/s6-context.tex",
-     "line": 2776,
-     "end_line": 2784
+     "line": 2783,
+     "end_line": 2791
     }
    ],
    "cites": [
@@ -9636,14 +9703,40 @@
    "end_line": 736,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for programmes whose groups are trivial, the union written W + Z, each s_j a renaming of the labelled list of j onto that of k(j) that keeps the labels (Contraction.LabelledRenaming), requirements of Z and Q that agree, and A' the interactions over W + Q accepted on B whose classes lie in a set S: Contraction.mergeClass, Contraction.tsum_groupoidWeight_mergeClass_preimage and, degree by degree, Contraction.tsum_groupoidWeight_mergeClass_degree, with the step on indices Contraction.tsum_groupoidWeight_reindexClass_preimage, at main 94b812d3; by hand: any bijections s_j, any set A' closed under isomorphism, and W with groups, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.LabelledRenaming",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 86
+    },
+    {
+     "name": "Contraction.mergeClass",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 567
+    },
+    {
+     "name": "Contraction.tsum_groupoidWeight_mergeClass_preimage",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 599
+    },
+    {
+     "name": "Contraction.tsum_groupoidWeight_mergeClass_degree",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Transport.lean",
+     "line": 621
+    },
+    {
+     "name": "Contraction.tsum_groupoidWeight_reindexClass_preimage",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/Merging.lean",
+     "line": 323
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 739,
-     "end_line": 761
+     "line": 748,
+     "end_line": 770
     }
    ],
    "cites": [
@@ -9669,8 +9762,8 @@
    "title": null,
    "label": "cor:weighted-laws",
    "file": "sections/app-proofs-context.tex",
-   "line": 800,
-   "end_line": 814,
+   "line": 809,
+   "end_line": 823,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9679,8 +9772,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 817,
-     "end_line": 825
+     "line": 826,
+     "end_line": 834
     }
    ],
    "cites": [
@@ -9703,18 +9796,44 @@
    "title": "Labels under completeness",
    "label": "context:lem-labels",
    "file": "sections/app-proofs-context.tex",
-   "line": 1011,
-   "end_line": 1016,
+   "line": 1020,
+   "end_line": 1025,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for programmes whose groups are trivial, with X^cp Contraction.requireAll X and U^v the embedding Programme.embed of the values of U, whose requirement the completion replaces: the same accepted interactions, Contraction.accepted_union_embed_values_iff; equal residuals, Contraction.residual_union_embed_values; the same weights and degrees, Contraction.gradedWeightedExecution_union_embed_values; the isomorphisms of interactions do not depend on the programme, at main 94b812d3; by hand: programmes with groups, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.requireAll",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
+     "line": 372
+    },
+    {
+     "name": "Programme.embed",
+     "path": "transcendental-syntax/TranscendentalSyntax/Execution/Labelled/Programmes.lean",
+     "line": 845
+    },
+    {
+     "name": "Contraction.accepted_union_embed_values_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
+     "line": 481
+    },
+    {
+     "name": "Contraction.residual_union_embed_values",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
+     "line": 489
+    },
+    {
+     "name": "Contraction.gradedWeightedExecution_union_embed_values",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Weighted/RequiredLabels.lean",
+     "line": 500
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1019,
-     "end_line": 1028
+     "line": 1035,
+     "end_line": 1044
     }
    ],
    "cites": [
@@ -9740,8 +9859,8 @@
    "title": "Gluing",
    "label": "context:lem-gluing",
    "file": "sections/app-proofs-context.tex",
-   "line": 1030,
-   "end_line": 1045,
+   "line": 1046,
+   "end_line": 1061,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9750,8 +9869,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1048,
-     "end_line": 1080
+     "line": 1064,
+     "end_line": 1096
     }
    ],
    "cites": [
@@ -9776,8 +9895,8 @@
    "title": "Sparse decomposition",
    "label": "context:lem-sparse",
    "file": "sections/app-proofs-context.tex",
-   "line": 1094,
-   "end_line": 1107,
+   "line": 1110,
+   "end_line": 1123,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9786,8 +9905,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1110,
-     "end_line": 1139
+     "line": 1126,
+     "end_line": 1155
     }
    ],
    "cites": [
@@ -9815,8 +9934,8 @@
    "title": "Forced positions",
    "label": "context:lem-forced",
    "file": "sections/app-proofs-context.tex",
-   "line": 1421,
-   "end_line": 1437,
+   "line": 1437,
+   "end_line": 1453,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9825,8 +9944,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1440,
-     "end_line": 1476
+     "line": 1456,
+     "end_line": 1492
     }
    ],
    "cites": [
@@ -9850,8 +9969,8 @@
    "title": null,
    "label": "lem:inertia",
    "file": "sections/app-proofs-context.tex",
-   "line": 1774,
-   "end_line": 1786,
+   "line": 1790,
+   "end_line": 1802,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9860,8 +9979,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1789,
-     "end_line": 1817
+     "line": 1805,
+     "end_line": 1833
     }
    ],
    "cites": [
@@ -9885,8 +10004,8 @@
    "title": null,
    "label": "lem:character-invariance",
    "file": "sections/app-proofs-context.tex",
-   "line": 1821,
-   "end_line": 1830,
+   "line": 1837,
+   "end_line": 1846,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9895,8 +10014,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1833,
-     "end_line": 1847
+     "line": 1849,
+     "end_line": 1863
     }
    ],
    "cites": [
@@ -9921,8 +10040,8 @@
    "title": "Characters of executions",
    "label": "cor:characters-executions",
    "file": "sections/app-proofs-context.tex",
-   "line": 1980,
-   "end_line": 1997,
+   "line": 1996,
+   "end_line": 2013,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9931,8 +10050,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2000,
-     "end_line": 2016
+     "line": 2016,
+     "end_line": 2032
     }
    ],
    "cites": [
@@ -9963,8 +10082,8 @@
    "title": "Linked positions",
    "label": "context:lem-linked",
    "file": "sections/app-proofs-context.tex",
-   "line": 2021,
-   "end_line": 2041,
+   "line": 2037,
+   "end_line": 2057,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -9973,8 +10092,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2044,
-     "end_line": 2069
+     "line": 2060,
+     "end_line": 2085
     }
    ],
    "cites": [
@@ -10001,8 +10120,8 @@
    "title": "Linked closures",
    "label": "context:lem-closure",
    "file": "sections/app-proofs-context.tex",
-   "line": 2101,
-   "end_line": 2123,
+   "line": 2117,
+   "end_line": 2139,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10011,8 +10130,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2126,
-     "end_line": 2183
+     "line": 2142,
+     "end_line": 2199
     }
    ],
    "cites": [
@@ -10037,8 +10156,8 @@
    "title": "Closed sets",
    "label": "context:lem-closed-sets",
    "file": "sections/app-proofs-context.tex",
-   "line": 2193,
-   "end_line": 2204,
+   "line": 2209,
+   "end_line": 2220,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10047,8 +10166,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2207,
-     "end_line": 2225
+     "line": 2223,
+     "end_line": 2241
     }
    ],
    "cites": [
@@ -10071,8 +10190,8 @@
    "title": "Averaging",
    "label": "context:lem-averaging",
    "file": "sections/app-proofs-context.tex",
-   "line": 2227,
-   "end_line": 2239,
+   "line": 2243,
+   "end_line": 2255,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10081,8 +10200,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2242,
-     "end_line": 2247
+     "line": 2258,
+     "end_line": 2263
     }
    ],
    "cites": [],
@@ -10103,8 +10222,8 @@
    "title": "Requirements are seen",
    "label": "context:lem-requirements-seen",
    "file": "sections/app-proofs-context.tex",
-   "line": 2249,
-   "end_line": 2254,
+   "line": 2265,
+   "end_line": 2270,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10113,8 +10232,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2257,
-     "end_line": 2267
+     "line": 2273,
+     "end_line": 2283
     }
    ],
    "cites": [],
@@ -10136,8 +10255,8 @@
    "title": "Shapes beside a context",
    "label": "context:lem-shapes",
    "file": "sections/app-proofs-context.tex",
-   "line": 2284,
-   "end_line": 2309,
+   "line": 2300,
+   "end_line": 2325,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10146,8 +10265,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2312,
-     "end_line": 2350
+     "line": 2328,
+     "end_line": 2366
     }
    ],
    "cites": [
@@ -10174,8 +10293,8 @@
    "title": "Block contexts",
    "label": "context:lem-block-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 2383,
-   "end_line": 2394,
+   "line": 2399,
+   "end_line": 2410,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10184,8 +10303,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2397,
-     "end_line": 2445
+     "line": 2413,
+     "end_line": 2461
     }
    ],
    "cites": [
@@ -10208,8 +10327,8 @@
    "title": "Contracted fibres",
    "label": "context:lem-contracted",
    "file": "sections/app-proofs-context.tex",
-   "line": 2775,
-   "end_line": 2799,
+   "line": 2791,
+   "end_line": 2815,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10218,8 +10337,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2802,
-     "end_line": 2858
+     "line": 2818,
+     "end_line": 2874
     }
    ],
    "cites": [],
@@ -10241,8 +10360,8 @@
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 2923,
-   "end_line": 2950,
+   "line": 2939,
+   "end_line": 2966,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10251,8 +10370,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 2953,
-     "end_line": 3063
+     "line": 2969,
+     "end_line": 3079
     }
    ],
    "cites": [
@@ -10280,8 +10399,8 @@
    "title": "Orbit lengths",
    "label": "context:lem-orbit-lengths",
    "file": "sections/app-proofs-context.tex",
-   "line": 3171,
-   "end_line": 3181,
+   "line": 3187,
+   "end_line": 3197,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10290,8 +10409,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3184,
-     "end_line": 3194
+     "line": 3200,
+     "end_line": 3210
     }
    ],
    "cites": [],
@@ -10314,8 +10433,8 @@
    "title": "Cover contexts",
    "label": "context:lem-cover-contexts",
    "file": "sections/app-proofs-context.tex",
-   "line": 3605,
-   "end_line": 3638,
+   "line": 3621,
+   "end_line": 3654,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10324,8 +10443,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3641,
-     "end_line": 3753
+     "line": 3657,
+     "end_line": 3769
     }
    ],
    "cites": [
@@ -10349,8 +10468,8 @@
    "title": "Unit sums",
    "label": "context:lem-unit-sums",
    "file": "sections/app-proofs-context.tex",
-   "line": 3755,
-   "end_line": 3796,
+   "line": 3771,
+   "end_line": 3812,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10359,8 +10478,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 3799,
-     "end_line": 3844
+     "line": 3815,
+     "end_line": 3860
     }
    ],
    "cites": [
@@ -10383,8 +10502,8 @@
    "title": null,
    "label": "rem:terms",
    "file": "sections/app-proofs-context.tex",
-   "line": 4841,
-   "end_line": 4859,
+   "line": 4857,
+   "end_line": 4875,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -10409,8 +10528,8 @@
    "title": "An invisible label",
    "label": "ex:invisible-label",
    "file": "sections/app-proofs-context.tex",
-   "line": 4862,
-   "end_line": 4893,
+   "line": 4878,
+   "end_line": 4909,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
@@ -10419,8 +10538,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 4895,
-     "end_line": 4925
+     "line": 4911,
+     "end_line": 4941
     }
    ],
    "cites": [
@@ -10446,8 +10565,8 @@
    "title": "Redistributed weights",
    "label": "ex:redistributed-weights",
    "file": "sections/app-proofs-context.tex",
-   "line": 4927,
-   "end_line": 4941,
+   "line": 4943,
+   "end_line": 4957,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "none",
