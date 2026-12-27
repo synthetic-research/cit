@@ -51,7 +51,7 @@ mix net with its mix rules counted, which exists by Fleury and Retoré's theorem
 any switching; it is not computed by the walk over the forest from an atom component that is a
 pendant vertex, so no atom component is needed. The family of block tests is any. In the proof of
 item (2) the law is applied to the ladder, which `Lists/AtOne/Cfg/Logic/Ladders.lean` builds, and
-to its block tests with floors, which are not yet in Lean.
+to its block tests with floors, which `Lists/AtOne/Cfg/Logic/LadderFloors.lean` builds.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaf`,
 `Formula.leaves`, `Formula.DistinctLeaves`, `Switching`, `Switching.tensor`, `Switching.root`,
