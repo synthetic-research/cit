@@ -703,7 +703,7 @@ theorem eq_of_capsMatch {p : Pattern Symbol} {κ κ' : Fin p.clause.length → P
   exact Subtype.ext ((h j b hb').trans (h' j b hb').symm)
 
 /-- The degree of the class of an accepted interaction is its degree. -/
-theorem classDegree_mk_of_accepted {ι : Type u} {S : Type*} [DecidableEq S] {X : Programme ι S}
+theorem classDegree_mk_of_accepted {ι : Type u} {S : Type*} {X : Programme ι S}
     {A : S → Prop} (n : ι → ℕ) {δ : Interaction ι} (h : X.Accepted A δ) :
     classDegree X A n (ProgrammeExecution.mk X A δ h) = interactionDegree n δ := by
   obtain ⟨f⟩ := (isomorphic_iff_nonempty_instanceIso (linksAtInstances_of_admissible h.admissible)
