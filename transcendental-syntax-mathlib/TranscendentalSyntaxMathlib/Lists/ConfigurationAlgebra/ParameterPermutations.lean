@@ -39,8 +39,8 @@ an equality of ground solutions, kept by their components.
   terms as the renaming that fixes every other variable (`renameOn`), as `HiddenParameters.lean`
   reads a map `ν : Par(Γ) → Herb` as a substitution (`substOn`). It is the restriction to `Par(Γ)`
   of the renaming `π` of the paper's proof, a permutation of all the variables, chosen
-  (`parameterRenaming`); the images of `Par_res(Γ)` and of the hidden parameters are taken under
-  `π`, which agrees with `μ_h` there.
+  (`parameterRenaming`, `parameterBijection_apply`); the images of `Par_res(Γ)` and of the hidden
+  parameters are taken under `π`, which agrees with `μ_h` there.
 
 * `renameOn` and `renameOn_of_mem`: a bijection of finite sets of variables, read as a renaming.
 * `variableMap`, `variableMap_pair`, `value_posMap`, `variableMap_mem`, `variableMap_injOn`,
@@ -49,8 +49,8 @@ an equality of ground solutions, kept by their components.
   `exists_unifier_variableMap` and `posMap_mem_pairSupport_iff`: `ρ_h` carries `E(Γ)` onto
   `E(Γ')`, and `ρ_h θ'` is a principal unifier of `E(Γ)`.
 * `solvable_of_hom`, `eq_image_comp`, `parameterRenaming`, `unifier_variableMap`,
-  `parameters_eq_map` and `parameterBijection`: the renaming `π` of the paper's proof and the
-  bijection `μ_h`.
+  `parameters_eq_map`, `parameterBijection` and `parameterBijection_apply`: the renaming `π` of the
+  paper's proof and the bijection `μ_h`, which is `π` on `Par(Γ)`.
 * `unifier_variableMap_iff`: **the first statement of Proposition 6.8(4)**: a bijection
   `μ : Par(Γ) → Par(Γ')` has `y[ρ_h][θ'] = y[θ][μ]` on `Var_Γ` exactly when it is
   `parameterBijection`.
@@ -385,6 +385,13 @@ noncomputable def parameterBijection
     rw [X.parameters_eq_map hf hN]
     exact (Finset.mem_map' _).symm
 
+/-- `μ_h` is `π` on `Par(Γ)`. -/
+theorem parameterBijection_apply
+    (hf : N' = N.image (Sym2.map (X.toProgramme.toGroupoidOver.posMap f)))
+    (hN : X.Solvable F N) (w : X.parameters F N) :
+    (X.parameterBijection hf hN w : ℕ) = X.parameterRenaming f N N' w :=
+  rfl
+
 /-- **Proposition 6.8(4), its first statement**: for an isomorphism `h : Γ → Γ'` of a solvable
 interaction, there is exactly one bijection `μ_h : Par(Γ) → Par(Γ')` with
 `y[ρ_h][θ'] = y[θ][μ_h]` for every `y ∈ Var_Γ`, `μ_h` read on terms as the renaming that fixes
@@ -570,14 +577,18 @@ theorem card_hiddenParameters_eq (h : Γ ⟶ Γ') :
 
 /-- **Proposition 6.8(4)**, *isomorphisms permute the parameters*, for an isomorphism
 `h : Γ → Γ'` of `Int_{B,R}(X)`, read with Lean's unifiers `θ` and `θ'`: exactly one bijection
-`μ_h : Par(Γ) → Par(Γ')` has `y[ρ_h][θ'] = y[θ][μ_h]` on `Var_Γ`, `parameterBijection`; through `π`,
-it maps `Par_res(Γ)` onto `Par_res(Γ')`, where it is the renaming of `res(h)`, and the hidden
-parameters onto the hidden parameters; `μ_{h'h} = μ_{h'} μ_h`; and `Sol(h)(θν) = θ'(ν ∘ μ_h⁻¹)`. -/
+`μ_h : Par(Γ) → Par(Γ')` has `y[ρ_h][θ'] = y[θ][μ_h]` on `Var_Γ`, `parameterBijection`, which is `π`
+on `Par(Γ)`; through `π`, it maps `Par_res(Γ)` onto `Par_res(Γ')`, where it is the renaming of
+`res(h)`, and the hidden parameters onto the hidden parameters; `μ_{h'h} = μ_{h'} μ_h`; and
+`Sol(h)(θν) = θ'(ν ∘ μ_h⁻¹)`. -/
 theorem parameterBijection_spec (h : Γ ⟶ Γ') :
     (∀ μ : X.parameters Γ.obj Γ.val.1.pairs ≃ X.parameters Γ'.obj Γ'.val.1.pairs,
       (∀ y ∈ X.occurrenceVars Γ.obj, X.unifier Γ'.obj Γ'.val.1.pairs (X.variableMap h.hom y) =
         (X.unifier Γ.obj Γ.val.1.pairs y).rename (renameOn μ)) ↔
         μ = X.parameterBijection (X.pairs_eq_image h) (X.solvable_of_mem Γ)) ∧
+    (∀ w : X.parameters Γ.obj Γ.val.1.pairs,
+      (X.parameterBijection (X.pairs_eq_image h) (X.solvable_of_mem Γ) w : ℕ) =
+        X.parameterRenaming h.hom Γ.val.1.pairs Γ'.val.1.pairs w) ∧
     (X.residual Γ'.obj Γ'.val.1.pairs).valueVars =
       (X.residual Γ.obj Γ.val.1.pairs).valueVars.map
         (X.parameterRenaming h.hom Γ.val.1.pairs Γ'.val.1.pairs).toEmbedding ∧
@@ -597,6 +608,7 @@ theorem parameterBijection_spec (h : Γ ⟶ Γ') :
         X.parametersEquiv (X.solvable_of_mem Γ')
           (ν ∘ (X.parameterBijection (X.pairs_eq_image h) (X.solvable_of_mem Γ)).symm) :=
   ⟨X.unifier_variableMap_iff (X.pairs_eq_image h) (X.solvable_of_mem Γ),
+    X.parameterBijection_apply (X.pairs_eq_image h) (X.solvable_of_mem Γ),
     X.valueVars_residual_eq_map (X.pairs_eq_image h) (X.solvable_of_mem Γ),
     fun _ hw => X.parameterRenaming_eq_valueRenaming h hw,
     X.hiddenParameters_eq_map (X.pairs_eq_image h) (X.solvable_of_mem Γ),
