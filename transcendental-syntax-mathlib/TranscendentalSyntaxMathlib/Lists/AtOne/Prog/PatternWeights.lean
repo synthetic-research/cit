@@ -31,34 +31,34 @@ labelled clause (`gradedWeightedExecution_union_patterns`).
 
 Readings of the paper's statements:
 * The coefficients and the programmes are read as in `Patterns.lean`: programmes whose groups are
-  trivial, `W` with any weights and degrees, its indices in the universe of the symbols, and
-  coefficients at labelled clauses up to variants that keep the labels. The degrees of `X` are
-  at least `1`, as Paper I's degrees are; no bound on the degrees of `W` is needed.
+  trivial, `W` with any weights and degrees, the indices of `X` and `W` in the universe of the
+  symbols, and coefficients at labelled clauses up to variants that keep the labels. The degrees
+  of `X` are at least `1`, as Paper I's degrees are; no bound on the degrees of `W` is needed.
 * The paper passes through `Z^v` (Lemma A.13) and merges the lists of `Z^v` into those of
   `Pat_{u_Z}` (Theorem 6.9(2)) along renamings of `Rc`, which rename each label on its own. The
-  merging proved here (Lemma A.11) moves links along renamings that keep the labels, and two lists
-  labelled by themselves have one only when their values agree up to order. Labelling every value
-  by its head instead, which every renaming keeps, replaces the paper's renaming of labels for
-  this step; under completeness on all symbols the labels of literal values play no part
-  (Lemma A.13, `gradedWeightedExecution_requireAll_eq`), so the relabelling keeps every
-  coefficient.
+  merging in Lean (Lemma A.11, `Transport.lean`) moves links along renamings that keep the
+  labels, and two lists labelled by themselves have one only when their values agree up to
+  order. Labelling every value by its head instead, which every renaming keeps, replaces the
+  paper's renaming of labels for this step; under completeness on all symbols the labels of
+  literal values play no part (Lemma A.13, `gradedWeightedExecution_requireAll_eq`), so the
+  relabelling keeps every coefficient.
 * Lemma 3.20, which the paper cites to present `X^cp_H` skeletally, is not needed: the hiding has
   one index for each class. The indices of weight `0` that `Pat_{u_Z}` adds need no step: the sum
   over the classes sent to a pattern that no class reaches is `0`.
 
-Core declarations used: `Item.literal`, `Item.subst`, `LabelledItem.ext`,
-`LabelledItem.instantiate`, `LabelledClause.values`, `LabelledClause.labels`,
-`LabelledClause.instantiate`, `LabelledClause.InstanceOf`, `LabelledClause.Variant`,
-`Clause.subst`, `Clause.InstanceOf`, `Clause.Variant`, `Programme.union`,
-`Programme.values`, `Programme.labels`, `Programme.union_values`, `Programme.union_labels`,
-`Programme.Avoids`, `Programme.hide`, `ProgrammeExecution.rep_accepted`. Package
-declarations used: `requireAll`, `gradedWeightedExecution`,
-`gradedWeightedExecution_requireAll_eq`, `gradedWeightedExecution_union_hide_or`,
-`gradedWeightedExecution_union_merge_of_variant`, `classDegree`, `interactionDegree`,
-`hiddenWeight`, `Configuration.mk`, `clauseVariant_out_mk`, and from `Patterns.lean`
-`requireAll_eq_self`, `ListOfLiterals`, `LiteralValues`, `Pattern`, `Pattern.ext_iff`,
-`Pattern.degree`, `Pattern.clause`, `Pattern.listOfLiterals_clause`, `Pattern.programme`,
-`Pattern.values_programme`, `residualSeries`.
+Core declarations used: `Item`, `Item.literal`, `Item.subst`, `Term`, `LabelledItem`,
+`LabelledItem.ext`, `LabelledItem.instantiate`, `LabelledClause`, `LabelledClause.values`,
+`LabelledClause.labels`, `LabelledClause.instantiate`, `LabelledClause.InstanceOf`,
+`LabelledClause.Variant`, `Clause`, `Clause.subst`, `Clause.InstanceOf`, `Clause.Variant`,
+`Programme`, `Programme.requirement`, `Programme.union`, `Programme.values`, `Programme.labels`,
+`Programme.union_values`, `Programme.union_labels`, `Programme.Avoids`, `Programme.hide`,
+`ProgrammeExecution`, `ProgrammeExecution.rep_accepted`, `Interaction.Admissible.nonempty`. Package
+declarations used: `requireAll`, `gradedWeightedExecution`, `gradedWeightedExecution_requireAll_eq`,
+`gradedWeightedExecution_union_hide_or`, `gradedWeightedExecution_union_merge_of_variant`,
+`classDegree`, `interactionDegree`, `hiddenWeight`, `Configuration.mk`, `clauseVariant_out_mk`, and
+from `Patterns.lean` `requireAll_eq_self`, `ListOfLiterals`, `LiteralValues`, `Pattern`,
+`Pattern.ext_iff`, `Pattern.degree`, `Pattern.clause`, `Pattern.listOfLiterals_clause`,
+`Pattern.programme`, `Pattern.values_programme`, `residualSeries`.
 -/
 
 namespace Contraction
