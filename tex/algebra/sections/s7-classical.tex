@@ -114,7 +114,33 @@ indeterminates.\label{def:goi-ground}
   \end{leftdisplay}
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: Lean: on the unlabelled algebra, through the identification of
+% (1), which the paper leaves implicit: the algebra map from the polynomial
+% algebra on the ground expressions to Alg that sends X e to [e],
+% Contraction.groundAlgHom and Contraction.groundAlgHom_X, which is
+% injective, Contraction.groundAlgHom_injective; in (2), cp_A and D_A are
+% compared through it with the evaluation and the Laplacian on the
+% polynomials; (1) Alg_gr is its range, a subalgebra,
+% Contraction.groundSubalgebra and Contraction.toSubmodule_groundSubalgebra,
+% isomorphic to the polynomial algebra on the [e],
+% Contraction.groundAlgEquiv, with [e_1, ..., e_n] = [e_1] ... [e_n],
+% Contraction.mk_eq_prod_of_ground, and with the indeterminates phi_lambda,
+% bar phi_lambda and [t], Contraction.groundItemEquiv and
+% Contraction.groundPolynomialEquiv, the map being built directly where the
+% paper applies Proposition prop:polynomial; (2) cp_A and D_A map Alg_gr
+% into itself, Contraction.closure_mem_groundSubalgebra and
+% Contraction.contraction_mem_groundSubalgebra; cp_A is the evaluation,
+% Contraction.groundEval and Contraction.closure_groundAlgHom, checked on
+% each indeterminate as in the paper, Contraction.free_mk_singleton; D_A is
+% the Laplacian, a locally finite sum, Contraction.groundLaplacian,
+% Contraction.groundLaplacian_eq_laplacianOn and
+% Contraction.contraction_groundAlgHom, with the paper's solvable pairs and
+% residuals, Contraction.isPair_solvable_iff_of_ground and
+% Contraction.residual_ground_pair, but not its count of the a_lambda bar
+% a_lambda solvable pairs at each location: each solvable pair of a product
+% of indeterminates is matched with one term of the product rule,
+% Contraction.pderiv_prod_X, Contraction.laplacianOn_prod_X and
+% Contraction.contraction_groundAlgHom_prod, at main debf36a7
 
 \begin{proof}
 (1) The product of configurations concatenates lists renamed apart
@@ -162,15 +188,38 @@ complex Gaussian variables: $\int \phi_\lambda \overline{\phi_{\lambda'}}
 \, d\mathcal{N}_U = \delta_{\lambda\lambda'}$ and $\int \phi_\lambda
 \phi_{\lambda'} \, d\mathcal{N}_U = 0$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: on the unlabelled algebra, through the identification
+% of Proposition prop:goi-ground(1), Contraction.groundAlgHom; the first
+% display, on Alg_gr, Contraction.expectationMap_groundAlgHom, and on
+% Alg_gr[[z]] coefficientwise,
+% Contraction.expectation_powerSeriesMap_groundAlgHom, with E_A = cp_A
+% e^{D_A} the expectation under completeness of Definition def:execution, by
+% that definition and Proposition prop:goi-ground(2), as in the paper, the
+% Laplacian being locally nilpotent,
+% Contraction.locallyNilpotent_groundLaplacian, and the map carrying its
+% exponential to e^{D_A}, Contraction.locExp_intertwine; the second display,
+% over a characteristic-zero field,
+% Contraction.expectationMap_ground_moment, computed from the first display
+% location by location, Contraction.locExp_groundLaplacian_eq,
+% Contraction.locExp_laplacianOn_mul_prod and
+% Contraction.groundEval_locExp_pairLaplacian, and not by the paper's count
+% of the matchings that Proposition prop:expectation sums over,
+% at main debf36a7; by hand, as classical analysis: the third display, the
+% Gaussian integral over C^U for k a subfield of C, proof in the paper by
+% linearity, Fubini's theorem and the moments of a standard complex Gaussian
+% variable computed before Proposition prop:goi-ground; it is Wick's theorem
+% as the paper cites it, Wick 1950, and in the form of Bauerschmidt, Brydges
+% and Slade 2019, Proposition 2.1.6
 
 \begin{proof}
 The first formula is Definition~\ref{def:execution} with
 Proposition~\ref{prop:goi-ground}(2). By
 Proposition~\ref{prop:expectation}, $\E_A$ of the configuration on the left
 of the second is the sum of its contractions along the solvable matchings
-on $A$ that cover every occurrence of a literal on $A$. By the proof of
-Proposition~\ref{prop:goi-ground}, these join, at each $\lambda \in U$, the
+on $A$ that cover every occurrence of a literal on $A$. Their pairs join
+ground literals, and such a pair is solvable exactly when
+its two literals are at one location, as ground terms unify only when they
+are equal; so these matchings join, at each $\lambda \in U$, the
 $a_\lambda$ occurrences of $\lambda^+$ bijectively to the $\bar a_\lambda$
 occurrences of $\lambda^-$, and each leaves the residual $K$; there are
 $\prod_\lambda \delta_{a_\lambda \bar a_\lambda} a_\lambda!$ of them. For
@@ -464,7 +513,19 @@ geometry of interaction: it has the form of the solution of the feedback
 equation that Seiller computes for operator graphs
 \cite[Prop.~63]{Seiller2012IGM}. The proof sorts the accepted interactions
 into two kinds. A finite sequence is \emph{primitive} when it is not
-$\nu^d$, the concatenation of $d \ge 2$ copies of a sequence $\nu$.
+$\nu^d$, the
+concatenation of $d \ge 2$ copies of a sequence $\nu$. The integers $r$
+such that the rotation by $r$ fixes a sequence $c$ of length $k \ge 1$
+form a subgroup of $\mathbb{Z}$ that contains $k$: the multiples of its
+least positive element $q$, which divides $k$. So $c = \nu^{k/q}$, with
+$\nu$ the first $q$ terms of $c$, and $\nu$ is primitive, as a rotation by
+less than $q$ would otherwise fix $c$. If $c = \nu'^{d}$ with $\nu'$
+primitive, the rotation by the length of $\nu'$ fixes $c$, so $\nu'$ is a
+power of $\nu$, and $\nu' = \nu$. So every nonempty finite sequence is
+$\nu^d$ for exactly one primitive $\nu$ and one $d \ge 1$, and a primitive
+sequence of length $n$ has $n$ distinct rotations. Rotations commute, so a
+sequence and each of its rotations are fixed by the same rotations; in
+particular every rotation of a primitive sequence is primitive.
 
 \begin{lemma}\label{lem:goi-cycles-paths}
 An accepted interaction $\Gamma$ on $A$ of a series of edges is of one of
@@ -1215,9 +1276,9 @@ the weight $x/k$, for $k \ge \max(2, x/x_0)$. The hypothesis reads
 \begin{leftdisplay}
 m(x) = \sum_{n \ge 1} M_k(n) \, m\bigl((x/k)^n\bigr).
 \end{leftdisplay}
-Every word is $\nu^d$ for exactly one primitive word $\nu$, as in the
-proof of Lemma~\ref{lem:goi-cycles-paths}, and a primitive word of length
-$d$ has $d$ distinct rotations, so $k^n = \sum_{d \mid n} d \, M_k(d)$.
+Every word is $\nu^d$ for exactly one primitive word $\nu$, and a
+primitive word of length $d$ has $d$ distinct rotations
+(Section~\ref{sec:goi-det}), so $k^n = \sum_{d \mid n} d \, M_k(d)$.
 A proper divisor of $n$ is at most $n/2$, and $n$ has fewer than $n$ of
 them, so
 \begin{leftdisplay}

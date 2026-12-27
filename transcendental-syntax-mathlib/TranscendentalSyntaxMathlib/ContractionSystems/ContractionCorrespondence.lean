@@ -54,8 +54,8 @@ The package declarations used are `seriesExp`, `seriesLog` and `seriesLog_series
 (`TranscendentalSyntaxMathlib/ContractionSystems/ConfigurationGroupoid.lean`),
 `GroupoidOver.FamPos`, `famTyp`, `placedPos`, `IsPlacement`, `placedConf`,
 `mem_positions_placedConf`, `classOf_placedConf`,
-`IsFamMatching`, `isFamMatching_iff`, `famMarks`, `famMarks_eq`, `FamComplete`, `famComplete_iff`,
-`placement`, `isPlacement_placement` and `famValue`
+`IsFamMatching`, `isFamMatching_iff`, `famMarks`, `famMarksOver`, `famMarks_eq`, `FamComplete`,
+`famComplete_iff`, `placement`, `isPlacement_placement` and `famValue`
 (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`),
 `GroupoidOver.IsInteraction`, `interactionProperty`, `ConnectedInteractions`, `pairsValued_weight`,
 `interactionsValued`, `connectedValued` and `one_le_connectedValued_degree`
@@ -221,7 +221,8 @@ theorem isInteraction_selectionOn_iff (B : Set Sym) (R : Set Ty) (F : IndexedFam
         exact ⟨fun _ => he, fun _ => one_ne_zero⟩
       · rw [Set.indicator_of_notMem (show e ∉ {e | K.EdgeOn B e} from he)]
         exact ⟨fun h => absurd rfl h, fun h => absurd h he⟩
-  rw [IsInteraction, famMarks, selectionOn_marks, selectionOn_required, Finset.prod_ne_zero_iff]
+  rw [IsInteraction, famMarks, famMarksOver, selectionOn_marks, selectionOn_required,
+    Finset.prod_ne_zero_iff]
   simp only [hm]
 
 /-- The interactions of the selection `(B, R)` have the marks `m(N) = 1`. -/

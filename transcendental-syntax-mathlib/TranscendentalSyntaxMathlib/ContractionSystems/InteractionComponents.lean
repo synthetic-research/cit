@@ -32,8 +32,8 @@ local property, and that module's union functor is an equivalence for it.
 
 The package declarations used are `listProd`, `PairwiseApart` and their lemmas,
 `GroupoidOver.positionsFunctor`, `FamPos`, `famTyp`, `placedPos`, `IsPlacement`, `placedConf`,
-`placedList`, `IsFamMatching`, `famMarks`, `FamComplete`, `famValue` and their lemmas, and
-`isPairOf_map_iff`, `disjoint_toFinset_map_iff` and `isMatchingOf_image_iff`
+`placedList`, `IsFamMatching`, `famMarks`, `famMarksOver`, `FamComplete`, `famValue` and their
+lemmas, and `isPairOf_map_iff`, `disjoint_toFinset_map_iff` and `isMatchingOf_image_iff`
 (`TranscendentalSyntaxMathlib/ContractionSystems/PlacedFamilies.lean`), `IsInteraction`,
 `interactionProperty`, `pairsValued`, `interactionsValued`, `connectedValued` and their lemmas
 (`TranscendentalSyntaxMathlib/ContractionSystems/Interactions.lean`), `averagedValue`,
@@ -169,7 +169,7 @@ theorem famComplete_of_unionPairs (q : Set Ty)
 theorem famMarks_unionPairs (m : Sym2 Ty → k) :
     X.famMarks m (union G) (unionPairs X.positionsFunctor G N) =
       ∏ j, X.famMarks m (G j) (N j) := by
-  rw [famMarks, IndexedFamily.unionPairs, Finset.prod_biUnion]
+  rw [famMarks, famMarksOver, IndexedFamily.unionPairs, Finset.prod_biUnion]
   · refine Finset.prod_congr rfl fun j _ => ?_
     rw [Finset.prod_image fun Q _ Q' _ h => Sym2.map.injective
       (IndexedFamily.blockPos_injective (S := X.positionsFunctor) (G := G) j) h]
