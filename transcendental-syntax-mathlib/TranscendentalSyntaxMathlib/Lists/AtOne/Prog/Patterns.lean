@@ -58,12 +58,12 @@ Readings of the paper's statements:
   resolvent, and "a variant of `K`" says that its configuration is `K`. The order of the
   patterns and the substitution of derivations are not stated here.
 
-Core declarations used: `Programme`, `Programme.ext`, `Programme.union`, `Programme.Avoids`,
-`Programme.hide`, `Programme.values`, `ProgrammeExecution`, `LabelledClause`, `Clause`,
-`Item.literal`, `Item.rename`, `Interaction.links`, `Interaction.instances`,
-`Interaction.Admissible.nonempty`, `Execution`, `Execution.rep`, `Execution.rep_accepted`,
-`Execution.resolvent`, `Completion.all`. Package declarations used: `requireAll`,
-`gradedWeightedExecution`, `hiddenWeight`, `classDegree`, `interactionDegree`,
+Core declarations used: `Programme`, `Programme.ext`, `Programme.requirement`, `Programme.union`,
+`Programme.Avoids`, `Programme.hide`, `Programme.values`, `ProgrammeExecution`, `LabelledClause`,
+`Clause`, `Item.literal`, `Item.rename`, `Interaction`, `Interaction.links`,
+`Interaction.instances`, `Interaction.Admissible.nonempty`, `Execution`, `Execution.rep`,
+`Execution.rep_accepted`, `Execution.resolvent`, `Completion.all`. Package declarations used:
+`requireAll`, `gradedWeightedExecution`, `hiddenWeight`, `classDegree`, `interactionDegree`,
 `interactionWeight`, `groupoidWeight`, `InstanceIso.autCard`, `InstanceIso.autCard_pos`,
 `Configuration`, `Configuration.mk`, `Configuration.out`, `Configuration.mk_out`, `Variant`,
 `Variant.symm`, `AtOne.closedEmbed`, `AtOne.closedEmbed_values`.
