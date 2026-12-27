@@ -109,7 +109,7 @@ noncomputable def wordLevels (r : Nat) (E : ι → Term Symbol × Term Symbol) (
   w.foldl (fun k i => letterLevels r E sw i k) k
 
 /-- **The levels** of a doubling machine: the entries of the vectors `T_w(0)`, for all the words
-`w`, the empty word included. -/
+`w`, the empty one included; this changes nothing, as the one-letter word `S` has `T_S(0) = 0`. -/
 def levels (r : Nat) (E : ι → Term Symbol × Term Symbol) (sw : ι) : Set Nat :=
   {ℓ | ∃ (w : List ι) (s : Nat), s < 2 ^ r ∧ wordLevels r E sw w (fun _ => 0) s = ℓ}
 
