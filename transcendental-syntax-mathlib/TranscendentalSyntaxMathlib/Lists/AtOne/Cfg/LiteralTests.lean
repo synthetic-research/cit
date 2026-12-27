@@ -25,14 +25,20 @@ infinite ones included.
   finite products and powers (`Configuration.deleteOn_mul`, `Configuration.deleteOn_one`,
   `Configuration.deleteOnHom`, `Configuration.deleteOn_prod`, `Configuration.deleteOn_pow`),
   composes (`Configuration.deleteOn_deleteOn`), removes exactly the heads on `A`
-  (`Configuration.mem_heads_deleteOn`), and takes a literal on `A` to `[ ]`
-  (`Configuration.deleteOn_literalOf_of_mem`).
-* **One symbol** (`CfgSeries.expect_ofFamily_mul_exp_literal`,
-  `CfgSeries.expect_single_mul_exp_literal`, `CfgSeries.expect_mul_exp_literal`): by the count
-  of `Cfg/Wires.lean` for lone literals (`CfgWires.expectCount_family_of_forall`), the complete
-  matchings with `n` lone literals are the bijections from the `k` literals on `a`, each solvable
-  and each with the contraction `K` without these literals; the term with `k` lone literals is
-  `k!/k!` times it (`CfgSeries.expect_single_mul_exp_of_expectCount`).
+  (`Configuration.mem_heads_deleteOn`), keeps the literals at a symbol outside `A`
+  (`Configuration.literalCount_deleteOn_of_notMem`), and takes a literal on `A`, and a wire with
+  both ends on `A`, to `[ ]` (`Configuration.deleteOn_literalOf_of_mem`,
+  `Configuration.deleteOn_wireConfiguration_of_mem`).
+* **One symbol** (`CfgSeries.expectCount_ofFamily_mul_pow_literal`,
+  `CfgSeries.expect_ofFamily_mul_exp_literal`, `CfgSeries.expect_single_mul_exp_literal`,
+  `CfgSeries.expect_mul_exp_literal`): by the count of `Cfg/Wires.lean` for lone literals
+  (`CfgWires.expectCount_family_of_forall`), the complete matchings with `n` lone literals are the
+  bijections from the `k` literals on `a`, each solvable and each with the contraction `K` without
+  these literals, `k!` of them when `n = k` and none otherwise; the term with `k` lone literals is
+  `k!/k!` times it (`CfgSeries.expect_single_mul_exp_of_expectCount`). **The power test**
+  (`CfgSeries.expect_single_mul_single_pow_literal`): beside the power `[a^{-s}(y)]^n` alone, a
+  configuration whose literals on `a` have the sign `s` gives `n!` times the configuration
+  without them when it has `n` literals on `a`, and `0` otherwise.
 * **Several symbols** (`CfgSeries.expect_single_mul_prod_exp_literal`,
   `CfgSeries.expect_mul_prod_exp_literal`): by (E1) and (E2), one symbol at a time, and for a
   series term by term: executing `A` beside the product of the exponentials of the lone literals
@@ -45,12 +51,19 @@ infinite ones included.
   of the exponentials of configurations `C a`, `a ∈ B`, are the products of powers of the `C a`,
   the lone literals at the symbols of `B` for instance, and a product of series has at least the
   product of the weights of the factors at the product of configurations.
+* **The weights of products of exponentials** (`CfgSeries.exp_single_apply_pow`,
+  `CfgSeries.prod_exp_single_apply_prod_pow`): when the products of powers of the `C i` are
+  distinct, `∏_{i ∈ B} e^{C i}` has at `∏_{i ∈ B} C i ^ m i` the weight `∏_{i ∈ B} 1/(m i)!`,
+  for every `m`, zero exponents included; one factorisation of the product has nonzero weight.
 
 Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.vars`, `Term.subst`,
 `Term.mem_vars_subst`, `Sign`, `Sign.flip`. Package declarations used: `Configuration.filterItems`,
 `Configuration.filterItems_mul`, `Configuration.filterItems_ofMultiset`,
 `Configuration.filterItems_filterItems`, `Configuration.filterItems_congr`,
-`Configuration.filterItems_of_forall` (from `Lists/ConfigurationAlgebra/ItemMaps.lean`);
+`Configuration.filterItems_of_forall`, `Configuration.filterItems_mk` (from
+`Lists/ConfigurationAlgebra/ItemMaps.lean`); `Configuration.one_def` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`); `Configuration.literalCount`,
+`Configuration.literalCount_mk`, `countAt` (from `Lists/AtOne/Series.lean`);
 `IsLiteralOn`, `isLiteralOn_rename`, `isLiteralOn_union`, `isLiteralOn_iff_head`, `Item.head`,
 `Item.subst_eq_self`, `Term.subst_eq_self`, `Configuration.mk`, `Configuration.ind`,
 `Configuration.ofMultiset_coe`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
@@ -60,16 +73,20 @@ Core declarations used: `Item`, `Item.rename`, `Item.subst`, `Item.vars`, `Term.
 `Lists/ConfigurationAlgebra/` and `Lists/AtOne/Series.lean`); `Configuration.ofFamily_sum_elim_eq`,
 `exists_bound`, `CfgWires.family`, `CfgWires.expectCount_family_of_forall`,
 `CfgWires.unifier_apply_of_not_mem`, `CfgWires.card_equiv_eq`, `CfgSeries.exists_literals_first`,
-`CfgSeries.expect_single_mul_exp_of_expectCount` (from `Lists/AtOne/Cfg/Wires.lean`);
+`CfgSeries.expect_single_mul_exp_of_expectCount`, `CfgWires.wireConfiguration`,
+`Configuration.literalCount_ofFamily_sum_elim` (from `Lists/AtOne/Cfg/Wires.lean`);
 `CfgSeries.pushforward`, `CfgSeries.pushforward_exp`, `CfgSeries.pushforward_single`,
 `CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`, `CfgSeries.tsum_single`,
 `CfgSeries.tsum_mul`, `CfgSeries.smul_mul'`, `CfgSeries.mul_apply`, `CfgSeries.single`,
-`CfgSeries.single_eq_smul`, `CfgSeries.single_one_one`, `CfgSeries.SupportedOn`,
-`CfgSeries.SupportedOn.prod`, `CfgSeries.SupportedOn.exp`, `CfgSeries.supportedOn_single` (from
-`Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect_expect`, `CfgSeries.expect_empty`,
-`CfgSeries.expect_tsum`, `CfgSeries.expect_smul`, `CfgSeries.expect_mul_of_supportedOn` (from
-`Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries.expScalar`, `CfgSeries.exp_single_one` (from
-`Lists/AtOne/Cfg/Injectivity.lean`).
+`CfgSeries.single_eq_smul`, `CfgSeries.single_one_one`, `CfgSeries.single_apply_self`,
+`CfgSeries.single_apply_of_ne`, `CfgSeries.smul_apply`, `CfgSeries.tsum_apply`,
+`CfgSeries.one_apply_one`, `CfgSeries.exp_single`, `CfgSeries.SupportedOn`,
+`CfgSeries.SupportedOn.prod`, `CfgSeries.SupportedOn.exp`, `CfgSeries.supportedOn_single`,
+`CfgSeries.single_mul_single` (from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.expect_expect`,
+`CfgSeries.expect_empty`, `CfgSeries.expect_tsum`, `CfgSeries.expect_smul`,
+`CfgSeries.expect_mul_of_supportedOn`, `CfgSeries.expect_single`, `CfgSeries.ofCount_single`
+(from `Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries.expScalar`, `CfgSeries.exp_single_one`,
+`CfgSeries.supportedOn_exp_single` (from `Lists/AtOne/Cfg/Injectivity.lean`).
 -/
 
 namespace Contraction.AtOne
@@ -285,6 +302,28 @@ theorem deleteOn_literalConfiguration_of_mem {A : Set S} {t : Sign} {a : S} (ha 
     (AtOne.CfgLiterals.literalConfiguration t a).deleteOn A = 1 :=
   deleteOn_literalOf_of_mem (.var 0) ha
 
+/-- Deleting the literals on `A` from a wire with both ends on `A` leaves `[ ]`. -/
+theorem deleteOn_wireConfiguration_of_mem {A : Set S} {t : Sign} {a b : S} (ha : a ∈ A)
+    (hb : b ∈ A) : (AtOne.CfgWires.wireConfiguration t a b).deleteOn A = 1 := by
+  classical
+  rw [AtOne.CfgWires.wireConfiguration, deleteOn, filterItems_mk, one_def]
+  congr 1
+  simp [IsLiteralOn, ha, hb]
+
+/-- Deleting the literals on `A` keeps those at a symbol outside `A`. -/
+theorem literalCount_deleteOn_of_notMem [DecidableEq S] {A : Set S} {a : S} (ha : a ∉ A)
+    (E : Configuration S) : (E.deleteOn A).literalCount a = E.literalCount a := by
+  classical
+  induction E using Configuration.ind with
+  | h L =>
+    rw [deleteOn, filterItems_mk, literalCount_mk, literalCount_mk, countAt, countAt,
+      List.countP_filter]
+    congr 1
+    funext x
+    cases x with
+    | term t => simp
+    | literal y => by_cases hy : y.symbol = a <;> simp [IsLiteralOn, hy, ha]
+
 end Contraction.Configuration
 
 namespace Contraction.AtOne
@@ -300,19 +339,19 @@ variable {S : Type u}
 
 /-! ## One symbol -/
 
-/-- **One symbol**: executing `a` on a configuration whose literals on `a` are `a^s(t i)`, beside
-the exponential of the lone literal `[a^{-s}(y)]`, deletes them, weights kept: the term with `k`
-lone literals is `k!/k!` times the configuration of the other items. -/
-theorem expect_ofFamily_mul_exp_literal {a : S} (s : Sign) {k p : ℕ} (t : Fin k → Term S)
-    (g : Fin p → Item S) (hg : ∀ q, ¬IsLiteralOn {a} (g q)) :
-    expect {a}
-        (single (Configuration.ofFamily (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g)) 1 *
-          exp (single (CfgLiterals.literalConfiguration s.flip a) 1)) =
-      single (Configuration.ofFamily g) 1 := by
+/-- **One symbol, at one power**: a configuration whose literals on `a` are `a^s(t i)`, `k` of
+them, beside the `n`-th power of the lone literal `[a^{-s}(y)]`, has on `a` the count `k!` times
+the configuration of its other items when `n = k`, and none otherwise: one contraction for each
+bijection of the literals (`CfgWires.expectCount_family_of_forall`). -/
+theorem expectCount_ofFamily_mul_pow_literal {a : S} (s : Sign) {k p : ℕ} (t : Fin k → Term S)
+    (g : Fin p → Item S) (hg : ∀ q, ¬IsLiteralOn {a} (g q)) (n : ℕ) :
+    expectCount {a}
+        (Configuration.ofFamily (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g) *
+          CfgLiterals.literalConfiguration s.flip a ^ n) =
+      (if k = n then k.factorial else 0) • Finsupp.single (Configuration.ofFamily g) 1 := by
   classical
   obtain ⟨V₁, hV₁⟩ := exists_bound fun i => (t i).vars
   obtain ⟨V₂, hV₂⟩ := exists_bound fun q => (g q).vars
-  refine expect_single_mul_exp_of_expectCount (k := k) fun n => ?_
   have hv : Function.Injective fun j : Fin n => V₁ + V₂ + (j : ℕ) := fun j j' hj =>
     Fin.ext (by simpa using hj)
   have hap : ∀ x, Configuration.FVarOf x (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g) →
@@ -343,6 +382,17 @@ theorem expect_ofFamily_mul_exp_literal {a : S} (s : Sign) {k p : ℕ} (t : Fin 
           CfgWires.unifier_apply_of_not_mem β (hgv q x hx)),
     CfgWires.card_equiv_eq, Fintype.card_fin, Fintype.card_fin]
 
+/-- **One symbol**: executing `a` on a configuration whose literals on `a` are `a^s(t i)`, beside
+the exponential of the lone literal `[a^{-s}(y)]`, deletes them, weights kept: the term with `k`
+lone literals is `k!/k!` times the configuration of the other items. -/
+theorem expect_ofFamily_mul_exp_literal {a : S} (s : Sign) {k p : ℕ} (t : Fin k → Term S)
+    (g : Fin p → Item S) (hg : ∀ q, ¬IsLiteralOn {a} (g q)) :
+    expect {a}
+        (single (Configuration.ofFamily (Sum.elim (fun i => Item.literal ⟨s, a, t i⟩) g)) 1 *
+          exp (single (CfgLiterals.literalConfiguration s.flip a) 1)) =
+      single (Configuration.ofFamily g) 1 :=
+  expect_single_mul_exp_of_expectCount (expectCount_ofFamily_mul_pow_literal s t g hg)
+
 /-- **One symbol, for a configuration**: executing `a` on a configuration beside the exponential
 of `[a^{-s}(y)]` deletes its literals on `a`, when they have the sign `s`. -/
 theorem expect_single_mul_exp_literal {a : S} (s : Sign) (K : Configuration S)
@@ -368,6 +418,26 @@ theorem expect_mul_exp_literal {a : S} (s : Sign) (σ : CfgSeries S)
   by_cases hK : σ K = 0
   · rw [hK, zero_smul, zero_smul]
   · rw [expect_single_mul_exp_literal s K (hσ K hK)]
+
+/-- **The power test**: executing `a` on a configuration whose literals on `a` have the sign `s`,
+beside the power `[a^{-s}(y)]^n`, gives `n!` times the configuration without its literals on
+`a` when it has `n` of them, one contraction for each bijection, and `0` otherwise. -/
+theorem expect_single_mul_single_pow_literal [DecidableEq S] {a : S} (s : Sign)
+    (K : Configuration S) (hK : ∀ s', (s', a) ∈ K.heads → s' = s) (n : ℕ) :
+    expect {a} (single K 1 * single (CfgLiterals.literalConfiguration s.flip a ^ n) 1) =
+      (if K.literalCount a = n then (n.factorial : ℝ≥0∞) else 0) •
+        single (K.deleteOn {a}) 1 := by
+  obtain ⟨k, p, t, g, hKe, hg⟩ := exists_literals_first K hK
+  rw [← hKe, single_mul_single, mul_one, expect_single, one_smul,
+    expectCount_ofFamily_mul_pow_literal s t g hg n, map_nsmul, ofCount_single, Nat.cast_one,
+    ← Nat.cast_smul_eq_nsmul ℝ≥0∞,
+    Configuration.deleteOn_ofFamily_sum_elim (e := fun i => Item.literal ⟨s, a, t i⟩)
+      (fun _ => Set.mem_singleton a) hg,
+    Configuration.literalCount_ofFamily_sum_elim s t g hg]
+  by_cases h : k = n
+  · subst h
+    simp
+  · simp [h]
 
 /-! ## Several symbols -/
 
@@ -510,6 +580,71 @@ theorem le_prod_apply_prod {ι : Type*} (B : Finset ι) (f : ι → CfgSeries S)
   | insert i B hi ih =>
     rw [Finset.prod_insert hi, Finset.prod_insert hi, Finset.prod_insert hi]
     exact (mul_le_mul' le_rfl ih).trans (le_mul_apply _ _ _ _)
+
+/-! ## The weights of products of exponentials -/
+
+/-- **The weight of a power in an exponential**: `e^C` has at `C^n` the weight `1/n!`, when the
+powers of `C` are distinct. -/
+theorem exp_single_apply_pow {C : Configuration S} (hC : ∀ n n' : ℕ, C ^ n = C ^ n' → n = n')
+    (n : ℕ) : exp (single C 1) (C ^ n) = (n.factorial : ℝ≥0∞)⁻¹ := by
+  rw [exp_single, tsum_apply, tsum_eq_single n fun n' hn' => by
+      rw [smul_apply, single_apply_of_ne (fun h => hn' (hC n n' h).symm) 1, mul_zero],
+    smul_apply, single_apply_self, mul_one]
+
+/-- **The weights of a product of exponentials**: when the products of powers of the
+configurations `C i`, `i ∈ B`, are distinct, `∏_{i ∈ B} e^{C i}` has at `∏_{i ∈ B} C i ^ m i` the
+weight `∏_{i ∈ B} 1/(m i)!`, for every `m`, zero exponents included. With
+`CfgSeries.supportedOn_prod_exp_single`, its configurations of nonzero weight are exactly these
+products. -/
+theorem prod_exp_single_apply_prod_pow {ι : Type*} (B : Finset ι)
+    (C : ι → Configuration S)
+    (hC : ∀ m m' : ι → ℕ, ∏ i ∈ B, C i ^ m i = ∏ i ∈ B, C i ^ m' i → ∀ i ∈ B, m i = m' i)
+    (m : ι → ℕ) :
+    (∏ i ∈ B, exp (single (C i) 1)) (∏ i ∈ B, C i ^ m i) =
+      ∏ i ∈ B, ((m i).factorial : ℝ≥0∞)⁻¹ := by
+  classical
+  have hsub : ∀ B' ⊆ B, ∀ n n' : ι → ℕ, ∏ i ∈ B', C i ^ n i = ∏ i ∈ B', C i ^ n' i →
+      ∀ i ∈ B', n i = n' i := by
+    intro B' hB' n n' h i hi
+    have hext : ∀ n : ι → ℕ,
+        ∏ j ∈ B, C j ^ (if j ∈ B' then n j else 0) = ∏ j ∈ B', C j ^ n j := fun n => by
+      rw [← Finset.prod_subset hB' fun j _ hj => by rw [ite_eq_right hj, pow_zero]]
+      exact Finset.prod_congr rfl fun j hj => by rw [ite_eq_left hj]
+    have h' := hC (fun j => if j ∈ B' then n j else 0) (fun j => if j ∈ B' then n' j else 0)
+      (by rw [hext, hext, h]) i (hB' hi)
+    simpa only [ite_eq_left hi] using h'
+  suffices H : ∀ B' ⊆ B, (∏ i ∈ B', exp (single (C i) 1)) (∏ i ∈ B', C i ^ m i) =
+      ∏ i ∈ B', ((m i).factorial : ℝ≥0∞)⁻¹ from H B subset_rfl
+  intro B' hB'
+  induction B' using Finset.induction_on with
+  | empty => rw [Finset.prod_empty, Finset.prod_empty, Finset.prod_empty, one_apply_one]
+  | insert i₀ B' hi₀ ih =>
+    have hi₀B : {i₀} ⊆ B := Finset.singleton_subset_iff.2 (hB' (Finset.mem_insert_self i₀ B'))
+    have hpow : ∀ n n' : ℕ, C i₀ ^ n = C i₀ ^ n' → n = n' := fun n n' h =>
+      hsub {i₀} hi₀B (fun _ => n) (fun _ => n') (by
+        rw [Finset.prod_singleton, Finset.prod_singleton]
+        exact h) i₀ (Finset.mem_singleton_self i₀)
+    rw [Finset.prod_insert hi₀, Finset.prod_insert hi₀, Finset.prod_insert hi₀, mul_apply,
+      tsum_eq_single ⟨(C i₀ ^ m i₀, ∏ i ∈ B', C i ^ m i), rfl⟩,
+      ih ((Finset.subset_insert i₀ B').trans hB'), exp_single_apply_pow hpow]
+    rintro ⟨⟨E₁, E₂⟩, hE⟩ hne
+    by_contra h0
+    obtain ⟨h₁, h₂⟩ := mul_ne_zero_iff.1 h0
+    obtain ⟨n, rfl⟩ := supportedOn_exp_single (C i₀) 1 E₁ h₁
+    obtain ⟨m', rfl⟩ := supportedOn_prod_exp_single C B' E₂ h₂
+    have hne' : ∀ j ∈ B', j ≠ i₀ := fun j hj h => hi₀ (h ▸ hj)
+    have key := hsub (insert i₀ B') hB' (Function.update m' i₀ n) m (by
+      rw [Finset.prod_insert hi₀, Finset.prod_insert hi₀, Function.update_self,
+        Finset.prod_congr rfl fun j hj => by rw [Function.update_of_ne (hne' j hj)]]
+      exact hE)
+    have h₁' : n = m i₀ := by
+      simpa only [Function.update_self] using key i₀ (Finset.mem_insert_self i₀ B')
+    have h₂' : ∏ i ∈ B', C i ^ m' i = ∏ i ∈ B', C i ^ m i := Finset.prod_congr rfl fun j hj => by
+      have h := key j (Finset.mem_insert_of_mem hj)
+      rw [Function.update_of_ne (hne' j hj)] at h
+      rw [h]
+    subst h₁'
+    exact hne (Subtype.ext (Prod.ext rfl h₂'))
 
 end CfgSeries
 

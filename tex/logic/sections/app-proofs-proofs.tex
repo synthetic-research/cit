@@ -5180,10 +5180,11 @@ For a ground term $s$, let
 call $d_i$ the \emph{partner} of $c_i$, and $c_i$ that of $d_i$, and let
 $A$ be the \tgt\ type whose points are the closure of $g$, $g'$ and the
 series $u_s$ for the terms $s$ among the $c_i$ and $d_i$. Let $x$ be a
-test of $A$. The scalar $x \circ u_s$ has a positive weight on $E_1$
-(Lemma~\ref{interfaces:lem-scalars}), so it is a multiple of $E_1$,
-by~(b); by Lemma~\ref{lem:stars} it is $h E_1 + \lfree(x)$ plus, for
-each $s$-visible clause $C$ of $x$, the weight $x(C)$ times the
+test of $A$. By Lemma~\ref{interfaces:lem-scalars}(3), the scalar $x \circ
+u_s$ is $h E_1$ plus $x \circ [\sy a^+(s), q_1]$; so it has a positive
+weight on $E_1$, and it is a multiple of $E_1$, by~(b). By
+Lemma~\ref{lem:stars}, $x \circ [\sy a^+(s), q_1]$ is $\lfree(x)$ plus,
+for each $s$-visible clause $C$ of $x$, the weight $x(C)$ times the
 configuration of the plain terms of $C$ with one $q_1$ for each literal of
 $C$. So $\lfree(x) = l E_1$ for a number $l \ge 0$, and the $s$-visible
 clauses of $x$ of positive weight have one literal and no plain term; let
@@ -6313,9 +6314,10 @@ at the leaf $i'$: the reading point is $y$ at the leaf $i$. These tests
 split by Step~3.
 
 \emph{Par}, from $\Gamma, G, H$ to $\Gamma, G \tm H$. At a formula of
-$\Gamma$, test $G \tm H$ by $\gamma_G + \gamma_H$, split as $\gamma'_G +
-(\gamma''_G + \gamma_H)$: the sum $(\gamma''_G + j E_0) +
-\gamma_H$ of tests of the premises is a test of $G \tm H$. The reading
+$\Gamma$, test $G \tm H$ by $\gamma_G + \gamma_H$, split
+as $\gamma'_G + (\gamma''_G + \gamma_H)$: for every $j' \in \Theta'$, the
+sum $(\gamma''_G + j' E_0) + \gamma_H$ of tests of the premises is a test
+of $G \tm H$. The reading
 point does not change. At $G \tm H$, take the register $(c + \gamma_H,
 \ell)$, with $\gamma_H$ from the reading at $G$: $r(p) + \gamma_H$ is a
 test of $G \tm H$, and by staging it meets the new reading point as
@@ -6358,9 +6360,10 @@ $\sigma_1$ and $\sigma_2$, to $\Gamma_1, \Gamma_2, G \tp H$, with $\lambda
   Step~4, executing on the leaves of $\Gamma_2$ and $H$ first gives
   $p_G(1) + \sigma_2 = \gamma_G + \sigma_2$, and the new reading point is
   the old one plus $\sigma_2$. The test $q$ has $\lfree(q) = \zs$, and it
-  splits as $\ell_2 \cdot \gamma'_G + (c_2 + \gamma''_G)$: the series $c_2
-  + \gamma''_G + j E_0$ meets $g + h$ in $r_2(p) \circ h$ for the
-  profile $p := \gamma''_G \circ g + j E_0$ with $k = 0$, which is
+  splits as $\ell_2 \cdot
+  \gamma'_G + (c_2 + \gamma''_G)$: for every $j' \in \Theta'$, the series
+  $c_2 + \gamma''_G + j' E_0$ meets $g + h$ in $r_2(p) \circ h$ for the
+  profile $p := \gamma''_G \circ g + j' E_0$ with $k = 0$, which is
   admissible, as $\gamma''_G \circ g \in L'$. At a formula of $\Gamma_2$
   the same holds, with the two premises exchanged.
 \end{itemize}
@@ -6442,16 +6445,30 @@ a^-(t_2), E_0] + [\sy a^-(t_3)]$ and $\ell := (\sy a^-(t_0))$, with one
 key $d$, $\ell_d := (\sy a^-(t_2))$ and the budget $N$; at a leaf
 $\alpha^*$ take $c := [\sy a^+(t_2)]$, $\ell := (\sy a^+(t_1))$, $\ell_d
 := (\sy a^+(t_3))$ and the budget $N$, whose series $r(p)$ are the
-generators of the key type with the budget $N$. By
-Lemma~\ref{lem:stars}, as each literal is capped by its own instance of a
-clause with one literal, the series $r(p)$ of a leaf $\alpha$ meets $[\sy
-a^+(t_0)]$ in $p_v$, as only its clauses without keys find partners. It
-meets the generator $[\sy a^+(t_2)] + p'^{\, \sy a^+(t_1), \sy a^+(t_3)}$
-in $\rho E_0 + p_d + p'(0, 1)$: the clause $[\sy a^+(t_2)]$ caps $\rho [\sy
-a^-(t_2), E_0]$ and the clauses of $r(p)$ with keys and without $\sy
-a^-(t_0)$, the lock $[\sy a^-(t_3)]$ caps the clauses of the generator
-with keys and without $\sy a^+(t_1)$, and the literals $\sy a^-(t_0)$ and
-$\sy a^+(t_1)$ find no partner. For $p$ and $p'$ admissible with the
+generators of the key type with the budget $N$. By Lemma~\ref{lem:stars}, as
+each literal is capped by its own instance
+of a clause with one literal, the series $r(p)$ of a leaf $\alpha$ meets
+$[\sy a^+(t_0)]$ in $p_v$, as only its clauses without keys find
+partners. It meets the generator $[\sy a^+(t_2)] + p'^{\, \sy a^+(t_1),
+\sy a^+(t_3)}$ in $\rho E_0 + p_d + p'(0, 1)$; here the caps $[\sy
+a^+(t_2)]$ and $[\sy a^-(t_3)]$ have opposite signs on $\sy a$, so
+Lemma~\ref{lem:stars} does not apply, and we count directly. As $t_0,
+\dots, t_3$ are distinct ground terms, in a solvable interaction each
+link joins the literal of an instance of one of these two caps to a
+literal with the same argument of an instance of a clause that is not a
+cap, and the literals $\sy a^-(t_0)$ and $\sy a^+(t_1)$ find no partner.
+A cap has one literal, so it has at most one link and is not complete on
+$\sy a$ alone; so an interaction accepted on $\sy a$ has exactly one
+instance of a clause $E$ other than a cap, with an instance of a cap
+linked at each literal of $E$, its only automorphism is the identity
+(Lemma~\ref{lem:free-action}), and its residual is $E$ without its
+literals. The caps at the literals of $E$ are fixed by their arguments,
+so each such $E$ gives one class: the clause $[\sy a^+(t_2)]$ caps $\rho
+[\sy a^-(t_2), E_0]$ and the clauses of $r(p)$ with keys and without
+$\sy a^-(t_0)$, the lock $[\sy a^-(t_3)]$ caps the clauses of the
+generator with keys and without $\sy a^+(t_1)$, and the clauses with
+$\sy a^-(t_0)$ or $\sy a^+(t_1)$ take no part. For $p$ and $p'$ admissible
+with the
 budget $N$ these scalars are accepted, the second as it is $(\rho + y)
 E_0$ for some $y \in Y_{2N}$, by~(Y3). So both are registers. The series $y := j_0 [\sy a^-(t_0), E_0]
 + [\sy a^-(t_1)]$ meets $[\sy a^+(t_0)]$ in $j_0 E_0$ and the second
@@ -7026,9 +7043,11 @@ accepts a scalar, so it lies in the third class unless it absorbs some $r
 shift set of case~(3) of Lemma~\ref{proofs:lem:shape}; a focus of case~(2)
 of the shape lemma accepts $t E_0$ for the numbers $t$ of the set $S'$ of
 Section~\ref{sec:every-formula}, which has no bound, so it is not bounded
-either. In the third class, (3) gives every unit-free formula. If $\foc$ absorbs $r \ne \zs$, then
-$w + r$ and $\pi + r$ are uniform points
-(Proposition~\ref{prop:absorbed-act}) that are not series of proof nets.
+either. In the third class, (3) gives every unit-free formula. If $\foc$
+absorbs $r \ne \zs$, then, as $w$ and $\pi$ are uniform points
+(Lemma~\ref{lem:nets-uniform}), so are $w + r$ and $\pi + r$
+(Proposition~\ref{prop:absorbed-act}), and they are not series of proof
+nets.
 \qed
 
 \paragraph{Proof of Corollary~\ref{proofs:cor:every-formula}.}

@@ -16,9 +16,10 @@ the product. The leaf points of `Slack.lean` already carry the sign of their lea
 leaf they are the tests of the atom.
 
 The induction is proved once, for any family of block tests with two laws in place of the
-products of leaf tests, so that it serves Lemma BT, and is meant to serve Lemma J of step (S5)
-("As in Lemma BT", with the tests `J_b`) and the block tests `τ^b` with floors of the ladder in
-the proof of item (2) (not yet in Lean).
+products of leaf tests, so that it serves Lemma BT, and step (S5) through the star tests of
+`StarBlockTests.lean` (where the paper's Lemma J tests by `J_b`, "As in Lemma BT"), and the block
+tests `τ^b` with floors of the ladder in the proof of item (2)
+(`Lists/AtOne/Cfg/Logic/LadderFloors.lean`).
 As in the paper, and as in `Lists/AtOne/Logic/BlockTests.lean` for the tight types of Section 5,
 (B1) at `G ⊗ H` uses (B2) for `G` at its root block, and (B2) at `G ⅋ H` uses (B1) for the other
 side, so both are proved by one induction over formulas (`BlockTests.joint`). The paper's
@@ -44,9 +45,10 @@ of the family does that work.
   executing the leaves of `B₁` one at a time (`execute_sum_add`). At the focus `= 0`, the paper's
   `=[ ]`, every leaf test meets the points of its leaf in `0` (`meet_leaf_eq_zero`).
 * **Sequents** (`BlockTests.execute_mem_sum_leafPoints_of_mem_seqPoints`,
-  `execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints`): a point of a sequent with distinct
-  leaves is a point of the par of its formulas (`seqPoints_eq_points_par`), whose switchings
-  have for blocks those of switchings of the formulas.
+  `execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints`,
+  `execute_add_sum_eq_zero_of_mem_seqPoints`): a point of a sequent with distinct leaves is a
+  point of the par of its formulas (`seqPoints_eq_points_par`), whose switchings have for blocks
+  those of switchings of the formulas; so (B2) and (B3) hold for sequents.
 
 Core declarations used: `Sign`. Package declarations used: `Formula`, `Formula.leaves`,
 `Formula.DistinctLeaves`, `Switching`, `Switching.root`, `Switching.others`, `Switching.blocks`,
@@ -167,11 +169,12 @@ namespace SlackInterpretation
 variable [DecidableEq Sym] {q : Ser → Prop} {s : Sym → Sign}
 
 /-- **Block tests** for an interpretation `T` (Paper III at main 67ceca11, the proof of Theorem
-8.29 (LOG-468): the products of leaf tests of Lemma BT; the family is meant to serve the tests
-`J_b` of Lemma J and the block tests `τ^b` with floors of the ladder as well, not yet in Lean): a
-set of tests at each finite set `B` of leaves, lying on `B` with the signs of tests. (F1) At one
-leaf they are tests of the leaf. (F2) The split law: for disjoint nonempty `B₁` and `B₂`, a test
-of `B₁ ∪ B₂`, composed on `B₁` with a sum of points of the leaves of `B₁`, is a test of `B₂`. -/
+8.29 (LOG-468): the products of leaf tests of Lemma BT, the star tests of step (S5) in
+`StarBlockTests.lean`, and the block tests `τ^b` with floors of the ladder in
+`Lists/AtOne/Cfg/Logic/LadderFloors.lean`): a set
+of tests at each finite set `B` of leaves, lying on `B` with the signs of tests. (F1) At one leaf
+they are tests of the leaf. (F2) The split law: for disjoint nonempty `B₁` and `B₂`, a test of
+`B₁ ∪ B₂`, composed on `B₁` with a sum of points of the leaves of `B₁`, is a test of `B₂`. -/
 structure BlockTests (T : SlackInterpretation q s) where
   /-- The tests at a set of leaves. -/
   tests : Finset Sym → Set Ser
@@ -552,7 +555,9 @@ theorem execute_sum_add_mem_sum_leafPoints {F : Formula Sym} {τ : Sym → Ser}
     ⟨hw.subset b' (Finset.mem_of_mem_erase hb'), rfl⟩
 
 /-- **Lemma BT, (B3)**: a point of a formula with distinct leaves meets the sum of the leaf tests
-in `0`: by (B2) at a block `b`, then the leaves of `b` one at a time. -/
+in `0`, when each leaf test meets every point of its leaf in `0`, as at `=[ ]`
+(`meet_leaf_eq_zero`); away from `=[ ]` this hypothesis is what makes (B3) hold. By (B2) at a
+block `b`, then the leaves of `b` one at a time. -/
 theorem execute_add_sum_eq_zero_of_leafTests {F : Formula Sym} {τ : Sym → Ser}
     (hτ : ∀ l ∈ F.leaves, τ l ∈ T.leafTests l)
     (h0 : ∀ l ∈ F.leaves, ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)
@@ -595,6 +600,21 @@ theorem execute_sum_add_mem_sum_leafPoints_of_mem_seqPoints {G : Formula Sym}
     (fun l hl => hτ l (by rwa [Sequent.leaves_par] at hl))
     (fun l hl => h0 l (by rwa [Sequent.leaves_par] at hl)) w
     ((Sequent.distinctLeaves_par G Γ).2 hd) hb hp
+  rwa [Sequent.leaves_par] at h'
+
+/-- **Lemma BT, (B3), for a sequent**: a point of a sequent with distinct leaves meets the sum of
+the leaf tests of all its leaves in `0`, when each leaf test meets every point of its leaf in
+`0`, as at `=[ ]`; by (B3) for the par of its formulas. -/
+theorem execute_add_sum_eq_zero_of_mem_seqPoints {G : Formula Sym} {Γ : List (Formula Sym)}
+    {τ : Sym → Ser} (hτ : ∀ l ∈ Sequent.leaves (G :: Γ), τ l ∈ T.leafTests l)
+    (h0 : ∀ l ∈ Sequent.leaves (G :: Γ), ∀ v ∈ T.leafPoints l, execute {l} (v + τ l) = 0)
+    (hd : Sequent.DistinctLeaves (G :: Γ)) {p : Ser} (hp : p ∈ T.seqPoints (G :: Γ)) :
+    execute ↑(Sequent.leaves (G :: Γ)) (p + ∑ l ∈ Sequent.leaves (G :: Γ), τ l) = 0 := by
+  rw [T.seqPoints_eq_points_par hd] at hp
+  have h' := execute_add_sum_eq_zero_of_leafTests (F := Sequent.par G Γ)
+    (fun l hl => hτ l (by rwa [Sequent.leaves_par] at hl))
+    (fun l hl => h0 l (by rwa [Sequent.leaves_par] at hl))
+    ((Sequent.distinctLeaves_par G Γ).2 hd) hp
   rwa [Sequent.leaves_par] at h'
 
 end SlackInterpretation

@@ -76,8 +76,7 @@ Package declarations used: `isPlain`, `countPlain`, `Configuration.plainCount`,
 `kindAux` (from `RecordedBlockTests`); `pointAndAux`, `mainClause`, `shapeInterpretation`,
 `shapeInterpretation_mem` (from `UniformRecords`); `recordsCount`, `CountIndex`,
 `countLabel`, `countProgramme` (from `RecordsCount`); `labelCount`, `Series.single_apply_self`,
-`Series.single_apply_of_ne` (from `LabelledClasses`); `Configuration.literalCount`,
-`Configuration.literalCount_eq_countAt_out`, `countAt`, `exists_getElem?_of_countAt_pos`,
+`Series.single_apply_of_ne` (from `LabelledClasses`); `exists_getElem?_of_countAt_pos`,
 `countProgramme_clause`, `Switching.exists_mem_blocks` (from `LeafLinks`);
 `Switching.nonempty_blocks` (from `UniformChoices`); `Configuration.leafSet`,
 `leafPartition_freePoint` (from `LeafPartition`); `partWeight` (from `Choices`); `pairWire`,
@@ -89,8 +88,9 @@ Package declarations used: `isPlain`, `countPlain`, `Configuration.plainCount`,
 `recordSeries_injective` (from `AtomTests`); `recordSeries`, `recordSeries_one` (from
 `Records`); `Series.literalFree` (from `AtOne.Scalars`); `Series`, `Series.LiesOn`,
 `Series.execution`, `Series.programme`, `Programme.residual`, `Programme.classWeight`,
-`Programme.classWeight_mk`, `Configuration.out`, `Configuration.mk_out`, `Configuration.heads`
-(from `AtOne.Series`); `groupoidWeight`, `interactionWeight` (from
+`Programme.classWeight_mk`, `Configuration.out`, `Configuration.mk_out`, `Configuration.heads`,
+`Configuration.literalCount`, `Configuration.literalCount_eq_countAt_out`, `countAt` (from
+`AtOne.Series`); `groupoidWeight`, `interactionWeight` (from
 `Execution.Weighted.Weights`); `ListFree`, `Configuration.Free`, `Configuration.free_mk` (from
 `ConfigurationAlgebra.Algebra`); `Configuration`, `Configuration.mk`, `Configuration.mk_perm`,
 `Configuration.mk_eq_mk` (from `ConfigurationAlgebra.Configuration`).
