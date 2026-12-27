@@ -138,10 +138,12 @@ programme up to the type of its indices (reading R2). -/
 def probe (K : Clause Symbol) : Programme (ProbeIndex K) Symbol :=
   Programme.embed fun q => capClause q.1
 
+/-- The values of the probe are its caps. -/
 theorem values_probe (K : Clause Symbol) (q : ProbeIndex K) :
     (probe K).values q = capClause q.1 :=
   congrFun (Programme.embed_values _) q
 
+/-- The labels of the probe are its caps. -/
 theorem labels_probe (K : Clause Symbol) (q : ProbeIndex K) :
     (probe K).labels q = capClause q.1 :=
   congrFun (Programme.embed_labels _) q
@@ -187,6 +189,7 @@ theorem ListOfLiterals.subst {L : Clause Symbol} (hL : ListOfLiterals L)
   obtain ⟨a, rfl⟩ := hL y hy
   exact ⟨_, rfl⟩
 
+/-- Instantiating the marker of a literal gives the marker of its instance. -/
 theorem markerItem_instantiate (ρ : ℕ → Term Symbol) (a : Literal Symbol) :
     (markerItem (.literal a)).instantiate ρ = markerItem (.literal (a.subst ρ)) :=
   LabelledItem.ext (by simp [markerItem, Item.subst]) rfl
@@ -209,6 +212,7 @@ def unmark : Item Symbol → Item Symbol
   | .term (.pair (.symbol f) (.pair g t)) => .literal ⟨tagSign g, f, t⟩
   | x => x
 
+/-- The literal read off the marker of a literal is the literal. -/
 theorem unmark_value_markerItem (a : Literal Symbol) :
     unmark (markerItem (.literal a)).value = .literal a := by
   obtain ⟨s, f, t⟩ := a
@@ -247,9 +251,11 @@ theorem markerClause_variant_iff {L K : Clause Symbol} (hL : ListOfLiterals L)
 def MarkerLabelled (l : LabelledItem Symbol) : Prop :=
   ∃ f s, l.label = .term (marker f s (.var 0))
 
+/-- The marker of a literal is labelled by the marker of its head. -/
 theorem markerLabelled_markerItem (a : Literal Symbol) : MarkerLabelled (markerItem (.literal a)) :=
   ⟨a.symbol, a.sign, rfl⟩
 
+/-- Every item of `M(L)`, for a list of literals `L`, is labelled by the marker of a head. -/
 theorem markerLabelled_of_mem_markerClause {L : Clause Symbol} (hL : ListOfLiterals L)
     {l : LabelledItem Symbol} (hl : l ∈ markerClause L) : MarkerLabelled l := by
   obtain ⟨x, hx, rfl⟩ := List.mem_map.1 hl
@@ -268,6 +274,7 @@ theorem label_eq_of_mk_eq {l l' : LabelledItem Symbol} (hl : MarkerLabelled l)
   obtain ⟨rfl, rfl, -⟩ := marker_inj hπ
   rfl
 
+/-- Renaming the value of a labelled item renames its labelled expression. -/
 theorem toExpression_instantiate (σ : Equiv.Perm ℕ) (l : LabelledItem Symbol) :
     LabelledItem.toExpression (l.instantiate fun y => .var (σ y)) =
       (LabelledItem.toExpression l).rename σ :=
@@ -450,31 +457,38 @@ def CapsMatch : Prop :=
   ∀ (j : Fin p.clause.length) (a : Literal Symbol), p.clause[(j : ℕ)]? = some (.literal a) →
     (κ j).1 = (a.sign, a.symbol)
 
+/-- A capping has one instance for its pattern and one for each position of its list. -/
 theorem probeCapping_length : (probeCapping p κ).instances.length = p.clause.length + 1 := by
   simp [probeCapping]
 
+/-- The links of a capping join each position `j` of the pattern to the cap at `j + 1`. -/
 theorem mem_probeCapping_links {l : Link} :
     l ∈ (probeCapping p κ).links ↔ ∃ j < p.clause.length, l = (⟨0, j⟩, ⟨j + 1, 0⟩) := by
   simp only [probeCapping, List.mem_map, List.mem_range]
   exact ⟨fun ⟨j, hj, h⟩ => ⟨j, hj, h.symm⟩, fun ⟨j, hj, h⟩ => ⟨j, hj, h.symm⟩⟩
 
+/-- The first instance of a capping is its pattern. -/
 theorem instances_probeCapping_zero : (probeCapping p κ).instances[0]? = some (.inr p) := rfl
 
+/-- The instance at `j + 1` of a capping is the outer cap of `κ j`. -/
 theorem instances_probeCapping_succ {j : ℕ} (hj : j < p.clause.length) :
     (probeCapping p κ).instances[j + 1]? = some (.inl (outerCap (κ ⟨j, hj⟩))) := by
   simp [probeCapping, hj]
 
+/-- A capping has no instance past its caps. -/
 theorem instances_probeCapping_succ_of_le {j : ℕ} (hj : p.clause.length ≤ j) :
     (probeCapping p κ).instances[j + 1]? = none := by
   simp only [probeCapping, List.getElem?_cons_succ, List.getElem?_ofFn]
   exact dite_eq_right_iff.2 fun h => absurd h (by omega)
 
+/-- The items of the pattern of a capping: its list, coloured outer. -/
 theorem item_probeCapping_zero (k : ℕ) :
     (probeCapping p κ).item (colouredProbe K).values ⟨0, k⟩ =
       p.clause[k]?.map (mapItem (insideHead true) Colour.orig) := by
   show ((probeCapping p κ).instances[0]?).bind (fun i => ((colouredProbe K).values i)[k]?) = _
   rw [instances_probeCapping_zero, Option.bind_some, getElem?_values_colouredProbe_inr]
 
+/-- The items of the cap at `j + 1` of a capping, coloured outer at its literal. -/
 theorem item_probeCapping_cap {j : ℕ} (hj : j < p.clause.length) (k : ℕ) :
     (probeCapping p κ).item (colouredProbe K).values ⟨j + 1, k⟩ =
       (capClause (κ ⟨j, hj⟩).1)[k]?.map (mapItem (contextHead (decide (k = 0))) Colour.orig) := by
@@ -483,12 +497,14 @@ theorem item_probeCapping_cap {j : ℕ} (hj : j < p.clause.length) (k : ℕ) :
   rw [instances_probeCapping_succ p κ hj, Option.bind_some, getElem?_values_colouredProbe_inl]
   rfl
 
+/-- A capping has no item past its caps. -/
 theorem item_probeCapping_succ_of_le {j : ℕ} (hj : p.clause.length ≤ j) (k : ℕ) :
     (probeCapping p κ).item (colouredProbe K).values ⟨j + 1, k⟩ = none := by
   show ((probeCapping p κ).instances[j + 1]?).bind
     (fun i => ((colouredProbe K).values i)[k]?) = none
   rw [instances_probeCapping_succ_of_le p κ hj, Option.bind_none]
 
+/-- The argument at a position of the pattern of a capping, coloured and renamed. -/
 theorem argument_probeCapping_zero {j : ℕ} (hj : j < p.clause.length) :
     (probeCapping p κ).argument (colouredProbe K).values ⟨0, j⟩ =
       some ((AtOne.Term.mapSymbols Colour.orig (Item.arg p.clause[j])).rename (slot 0)) := by
@@ -497,12 +513,15 @@ theorem argument_probeCapping_zero {j : ℕ} (hj : j < p.clause.length) :
     List.getElem?_eq_getElem hj, hb, Option.map_some, Option.bind_some]
   rfl
 
+/-- The argument of the literal of the cap at `j + 1`: its variable, renamed. -/
 theorem argument_probeCapping_succ {j : ℕ} (hj : j < p.clause.length) :
     (probeCapping p κ).argument (colouredProbe K).values ⟨j + 1, 0⟩ =
       some (.var (slot (j + 1) 0)) := by
   simp only [Interaction.argument, Interaction.literal, item_probeCapping_cap p κ hj]
   rfl
 
+/-- The equations of a capping: at each position `j`, the argument of the pattern there
+against the variable of the cap at `j + 1`. -/
 theorem mem_probeCapping_equations {e : Equation (Colour Symbol)} :
     e ∈ (probeCapping p κ).equations (colouredProbe K).values ↔
       ∃ j, ∃ hj : j < p.clause.length,
@@ -527,6 +546,7 @@ noncomputable def probeUnifier (x : ℕ) : Term (Colour Symbol) := by
       (AtOne.Term.mapSymbols Colour.orig (Item.arg p.clause[(h.choose : ℕ)])).rename (slot 0)
     else .var x
 
+/-- The substitution of a capping at the variable of the cap at `j + 1`. -/
 theorem probeUnifier_cap (j : Fin p.clause.length) :
     probeUnifier p (slot ((j : ℕ) + 1) 0) =
       (AtOne.Term.mapSymbols Colour.orig (Item.arg p.clause[(j : ℕ)])).rename (slot 0) := by
@@ -535,11 +555,13 @@ theorem probeUnifier_cap (j : Fin p.clause.length) :
   rw [probeUnifier, dite_eq_left h]
   simp only [hc]
 
+/-- The substitution of a capping fixes every other variable. -/
 theorem probeUnifier_of_forall_ne {x : ℕ}
     (hx : ∀ j : Fin p.clause.length, slot ((j : ℕ) + 1) 0 ≠ x) : probeUnifier p x = .var x := by
   have h : ¬ ∃ j : Fin p.clause.length, slot ((j : ℕ) + 1) 0 = x := fun ⟨j, hj⟩ => hx j hj
   rw [probeUnifier, dite_eq_right h]
 
+/-- The substitution of a capping fixes the variables of its pattern. -/
 theorem probeUnifier_slot_zero (y : ℕ) : probeUnifier p (slot 0 y) = .var (slot 0 y) :=
   probeUnifier_of_forall_ne p fun j hj => by have := (slot_inj.1 hj).1; omega
 
@@ -562,6 +584,8 @@ theorem principal_probeUnifier :
     · rw [probeUnifier_of_forall_ne p fun j hj => h ⟨j, hj⟩]
       simp
 
+/-- The linked occurrences of a capping: the positions of its pattern and the literals of
+its caps. -/
 theorem mem_probeCapping_endpoints {o : Occurrence} :
     o ∈ (probeCapping p κ).endpoints ↔
       (o.inst = 0 ∧ o.pos < p.clause.length) ∨
