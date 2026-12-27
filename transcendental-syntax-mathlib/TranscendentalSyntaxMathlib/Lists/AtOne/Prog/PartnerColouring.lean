@@ -58,7 +58,9 @@ plan of the proof: M for the maps, S for the side conditions, K for what the col
 Two points of the plan are proved here.
 * M5's colouring is total on the literal positions of an accepted interaction: completeness on
   all symbols, with every literal required, links every literal occurrence, so at each literal
-  position the bit reads the side of its partner (`outerBit_of_linked`, in `outerBit_decolour`).
+  position the bit reads the side of its partner (`outerBit_decolour`, through
+  `Interaction.exists_linked_of_mem_endpoints`). At the ends of each link, `outerBit_of_linked`
+  reads the bit, for `linksRead_colour`.
 * S6: the outer positions are chosen among the literal positions only, so a coloured index is
   its index with its bits at those positions (`eq_of_decolourIndex_eq`), and forgetting the
   colours is injective on accepted coloured interactions (`colour_decolour`). Coloured indices
