@@ -45,6 +45,13 @@ the marked matchings (`GroupoidOver.Execution`, `SelectionGroupoids.lean`).
   **the sum of Theorem 3.15 over the classes of `Int_σ̄(X)`**. `Int_σ̄(X)` lies over `R_k` by the
   residual functor (`GroupoidOver.markedExecutionGroupoid_config`), with the weights `m(N) w(Γ)`
   (`GroupoidOver.markedExecutionGroupoid_weight`), and its series is `log cp_q e^{D_m} e^{μ(X)}`.
+* `GroupoidOver.series_markedExecutionGroupoid_castMarks`: for marks in `ℕ` read in `k`, **the sum
+  of Theorem 3.15 is that of Lemma 4.8(5)**, with no finiteness asked. Its `σ̄` is
+  `(min(m, 1), q)` (`Selection.supportMarks_castMarks`); Paper I's execution of a selection is
+  that of an equal selection (`GroupoidOver.MarkedMatching.cast`, `GroupoidOver.executionCast`,
+  full and faithful by `GroupoidOver.executionCastFullyFaithful`, an equivalence
+  `GroupoidOver.executionCastEquiv`); and along it the weights `(∏_{λ ∈ N} m(λ)) w(Γ)`, the
+  degrees and the values agree.
 * For marks in a field `L` that contains `k`, on the base change `𝕂_L`:
   * a matching is solvable in `𝕂_L` exactly when it is in `𝕂` (`baseChange_contract_eq_zero_iff`);
   * so Paper I's execution of `X` read in `L` is `Int_τ(X)`
@@ -57,37 +64,41 @@ the marked matchings (`GroupoidOver.Execution`, `SelectionGroupoids.lean`).
   * the sum is over the classes of the execution of `X` read in `L`
     (`GroupoidOver.series_markedExecutionGroupoid_baseChange`).
 
-The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`:
-`Selection` with `Selection.ext` and `Selection.castMarks` (`Selections.lean`); `seriesExp` and
-`seriesLog` (`PowerSeries.lean`); `ValuedGroupoid` with `weight`, `degree` and `value`
-(`GroupoidSeries.lean`); `ValuedGroupoid.algebraTerm` (`FibredSeries.lean`); `FullSubgroupoid`,
-`FullSubgroupoid.incl`, `FullSubgroupoid.fullyFaithfulIncl`, `ValuedGroupoid.comap`,
-`ValuedGroupoid.keeps_comap`, `ValuedGroupoid.algebraSeries_eq_of_fullyFaithful_of_term` and
-`ValuedGroupoid.algebraSeries_eq_series` (`FullSubgroupoids.lean`); `IndexedFamily` and
-`ValuedGroupoid.indexedFamilies` (`IndexedFamilies.lean`); and `IndexedFamily.FamConnected`,
-`MarkedPairs`, `MarkedPairs.ext`, `MarkedPairs.map_id`, `PairProperty.pairSets_map_val` and
-`PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`). From
+The package declarations used are, from `TranscendentalSyntaxMathlib/Algebra/`: `Selection` with
+`mk`, its fields, `ext` and `castMarks` (`Selections.lean`); `seriesExp` and `seriesLog`
+(`PowerSeries.lean`); `GroupoidOver` with its fields (`GroupoidsOver.lean`); `ValuedGroupoid` with
+its fields, `Keeps.mk`, `series` and `series_eq_of_fullyFaithful` (`GroupoidSeries.lean`);
+`ValuedGroupoid.algebraTerm` (`FibredSeries.lean`); `FullSubgroupoid`, `FullSubgroupoid.incl`,
+`FullSubgroupoid.fullyFaithfulIncl`, `ValuedGroupoid.comap`, `ValuedGroupoid.keeps_comap`,
+`ValuedGroupoid.algebraSeries_eq_of_fullyFaithful_of_term` and
+`ValuedGroupoid.algebraSeries_eq_series` (`FullSubgroupoids.lean`); `IndexedFamily` with its
+fields, and `ValuedGroupoid.indexedFamilies` (`IndexedFamilies.lean`); and
+`IndexedFamily.FamConnected`, `MarkedPairs` with `mk`, its fields, `ext` and `map_id`,
+`PairProperty.pairSets_map_val` and `PairProperty.val_eq_map_of_hom` (`FamilyComponents.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `LinearContractionSystem` with `TypesKept`,
 `Natural`, `Local`, `Staged`, `Unitary` and `contract` (`ContractionSystem.lean`); `classOf`
 (`ClassAlgebra.lean`); `GroupoidOver` with `config`, `toValued`, `series` and `FiniteInEachDegree`
-(`ConfigurationGroupoid.lean`); `GroupoidOver.FamPos`, `IsFamMatching`, `FamComplete`,
-`famMarks`, `famMarks_image`, `famValue`, `posMap` and `positionsFunctor` (`PlacedFamilies.lean`);
-`EdgeOn` and `typesOn` (`SelectedContractions.lean`); `selectionOn`, `selectionOn_marks` and
+(`ConfigurationGroupoid.lean`); `GroupoidOver.FamPos`, `IsFamMatching`, `FamComplete`, `famMarks`,
+`famMarks_image`, `famValue`, `posMap` and `positionsFunctor` (`PlacedFamilies.lean`); `EdgeOn` and
+`typesOn` (`SelectedContractions.lean`); `selectionOn`, `selectionOn_marks` and
 `algebraSelectionExpectation` (`SelectionLaw.lean`);
 `GroupoidOver.seriesLog_coefficientwise_seriesExp` (`ContractionCorrespondence.lean`);
 `GroupoidOver.ConnectedInteractions` and `connectedValued` (`Interactions.lean`); `residual`,
 `GroupoidOver.famContract`, `Accepted`, `famValue_eq_single` and `famContract_ne_zero`
-(`Executions.lean`); `Selection.truncMarks`,
-`Selection.truncMarks_marks`, `GroupoidOver.MarkedMatching` with `map_pairs` and `valPairs`,
-`markedMatchings`, `markedMatchings_map`, `Matchings`, `posEdge`, `familyGroupoid`, `placedEquiv`,
-`famPairs`, `famPairs_injective`, `famPairs_image_placedEquiv`, `famPairs_image`,
-`isFamMatching_famPairs`, `famComplete_famPairs`, `famMarks_famPairs`, `famContract_famPairs`,
-`famResidual_famPairs`, `Execution` and `executionGroupoid` (`SelectionGroupoids.lean`);
-`coefficientwise` (`MultiplicityOperators.lean`); `baseChange`, `baseChange_contract`,
-`TypesKept.baseChange`, `Natural.baseChange`, `Local.baseChange`, `Staged.baseChange`,
-`Unitary.baseChange` and `classAlgebraRingHom` (`BaseChange.lean`); and `GroupoidOver.baseChange`
-and `GroupoidOver.series_baseChange` (`BaseChangeCorrespondence.lean`). No core declaration is
-used.
+(`Executions.lean`); `Selection.truncMarks`, `Selection.truncMarks_marks`,
+`GroupoidOver.MarkedMatching` with its fields, `ext`, `map_pairs` and `valPairs`, `markedMatchings`,
+`markedMatchings_map`, `Matchings`, `posEdge`, `familyGroupoid`, `placedEquiv`, `famPairs`,
+`famPairs_injective`, `famPairs_image_placedEquiv`, `famPairs_image`, `isFamMatching_famPairs`,
+`famComplete_famPairs`, `famMarks_famPairs`, `famContract_famPairs`, `famResidual_famPairs`,
+`Execution`, `executionGroupoid`, `markedExecution` and `markedExecution_weight`
+(`SelectionGroupoids.lean`); `MultiplicityOperators.coefficientwise`
+(`MultiplicityOperators.lean`); `baseChange`, `baseChange_contract`, `TypesKept.baseChange`,
+`Natural.baseChange`, `Local.baseChange`, `Staged.baseChange`, `Unitary.baseChange` and
+`classAlgebraRingHom` (`BaseChange.lean`); and `GroupoidOver.baseChange` and
+`GroupoidOver.series_baseChange` (`BaseChangeCorrespondence.lean`). The list gives the package
+declarations that the code writes; the module's terms also contain others, which are not listed:
+instances, fields and constructors that Lean fills in, and declarations in the statements of those
+listed or in the definitions that Lean unfolds. No core declaration is used.
 -/
 
 namespace Contraction
@@ -380,6 +391,64 @@ theorem markedExecutionGroupoid_config (h2 : K.Natural) (hU : K.Unitary) (σ : S
       K.residual (X.familyGroupoid.config a.1.obj) a.1.val.valPairs :=
   rfl
 
+/-! ### Equal selections -/
+
+variable {X} in
+/-- A marked matching of a selection `τ` is one of every selection equal to `τ`, with the same
+pairs and marks. -/
+def MarkedMatching.cast {τ τ' : Selection ℕ Ty} (h : τ = τ') {y : Y} (s : X.MarkedMatching τ y) :
+    X.MarkedMatching τ' y where
+  pairs := s.pairs
+  marks := s.marks
+  isPosMatching := s.isPosMatching
+  posComplete := by
+    subst h
+    exact s.posComplete
+  solvable := s.solvable
+  marks_mem := by
+    subst h
+    exact s.marks_mem
+  marks_eq_zero := s.marks_eq_zero
+
+/-- **`Int_τ(X)` is `Int_τ'(X)` when `τ = τ'`**, under (C2): the same families, marked matchings
+and morphisms. -/
+noncomputable def executionCast (h2 : K.Natural) {τ τ' : Selection ℕ Ty} (h : τ = τ') :
+    X.Execution h2 τ ⥤ X.Execution h2 τ' where
+  obj a := ⟨Functor.elementsMk _ a.1.obj (a.1.val.cast h), a.2⟩
+  map {a a'} g := InducedCategory.homMk ⟨g.hom.hom, by
+    have hp := congrArg (fun s : X.familyGroupoid.MarkedMatching τ a'.1.obj => s.pairs)
+      g.hom.map_val
+    have hm := congrArg (fun s : X.familyGroupoid.MarkedMatching τ a'.1.obj => s.marks)
+      g.hom.map_val
+    exact MarkedMatching.ext hp hm⟩
+  map_id _ := rfl
+  map_comp _ _ := rfl
+
+/-- The reading of `Int_τ(X)` as `Int_τ'(X)` is full and faithful. -/
+noncomputable def executionCastFullyFaithful (h2 : K.Natural) {τ τ' : Selection ℕ Ty}
+    (h : τ = τ') : (X.executionCast h2 h).FullyFaithful where
+  preimage {a a'} g := InducedCategory.homMk ⟨g.hom.hom, by
+    have hp := congrArg (fun s : X.familyGroupoid.MarkedMatching τ' a'.1.obj => s.pairs)
+      g.hom.map_val
+    have hm := congrArg (fun s : X.familyGroupoid.MarkedMatching τ' a'.1.obj => s.marks)
+      g.hom.map_val
+    exact MarkedMatching.ext hp hm⟩
+  map_preimage _ := rfl
+  preimage_map _ := rfl
+
+/-- Every element of `Int_τ'(X)` is read from one of `Int_τ(X)`, itself. -/
+instance executionCast_essSurj (h2 : K.Natural) {τ τ' : Selection ℕ Ty} (h : τ = τ') :
+    (X.executionCast h2 h).EssSurj where
+  mem_essImage b := ⟨(X.executionCast h2 h.symm).obj b, ⟨Iso.refl _⟩⟩
+
+/-- `Int_τ(X)` and `Int_τ'(X)` for `τ = τ'`, by an equivalence of groupoids. -/
+noncomputable def executionCastEquiv (h2 : K.Natural) {τ τ' : Selection ℕ Ty} (h : τ = τ') :
+    X.Execution h2 τ ≌ X.Execution h2 τ' := by
+  haveI := (X.executionCastFullyFaithful h2 h).full
+  haveI := (X.executionCastFullyFaithful h2 h).faithful
+  haveI : (X.executionCast h2 h).IsEquivalence := {}
+  exact (X.executionCast h2 h).asEquivalence
+
 variable [CharZero k]
 
 /-- Under (C1), (C4) and (U), a matching of a family has a nonzero value exactly when it is
@@ -435,6 +504,24 @@ theorem series_markedExecutionGroupoid (h1 : K.TypesKept) (h2 : K.Natural) (h3 :
       (X.executionToSolvable h2 σ ⋙ FullSubgroupoid.incl _ _))
     (fun _ => rfl) (fun _ => rfl)
     fun a => X.connectedValued_value_executionToSolvable h1 h2 h4 hU σ a).symm
+
+/-- **The sum of Theorem 3.15 for marks in `ℕ` is that of Lemma 4.8(5)**, under (C2) and (U): for
+a selection `σ` with marks in `ℕ`, read in `k`, `σ̄` is the selection `(min(m, 1), q)` of
+Lemma 4.8(5) (`Selection.supportMarks_castMarks`), and the two valued groupoids on `Int_σ̄(X)` have
+the same weights `(∏_{λ ∈ N} m(λ)) w(Γ)`, degrees and values, so the same series. No finiteness is
+asked. -/
+theorem series_markedExecutionGroupoid_castMarks (h2 : K.Natural) (hU : K.Unitary)
+    (σ : Selection ℕ Ty) :
+    (X.markedExecutionGroupoid h2 hU (Selection.castMarks k σ)).series =
+      (X.markedExecution h2 hU σ).series :=
+  (ValuedGroupoid.series_eq_of_fullyFaithful
+    (X := (X.markedExecutionGroupoid h2 hU (Selection.castMarks k σ)).toValued)
+    (X' := X.markedExecution h2 hU σ)
+    (G := X.executionCast h2 (Selection.supportMarks_castMarks k σ))
+    ⟨fun a => (X.markedExecution_weight h2 hU σ _).trans
+        (X.markedExecutionGroupoid_weight h2 hU _ a).symm,
+      fun _ => rfl, fun _ => rfl⟩
+    (X.executionCastFullyFaithful h2 _)).symm
 
 end GroupoidOver
 
