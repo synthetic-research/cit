@@ -27,8 +27,8 @@ field `L` that contains `k`, the configuration algebra `Λ(𝕂)` with its coeff
   `k(τ) = FractionRing (MvPolynomial ι k)`.
 
 The paper's displays for marks in `k[τ]` lie in `Λ(𝕂)[τ]`. Their passage from `Λ(𝕂_{k(τ)})`, by
-the coefficient map along `k[τ] → k(τ)`, which is injective and commutes with `D_m`, is not
-formalised.
+the coefficient map along `k[τ] → k(τ)`, which is injective and commutes with `D_m`, is in
+`ContractionSystems/PolynomialMarks.lean`.
 
 The package declarations used are `LinearContractionSystem` with its field `positions_contract`,
 and with `TypesKept`, `Natural`, `Local`, `Staged`, `Unitary`, `contractLinear`, `contractList` and
