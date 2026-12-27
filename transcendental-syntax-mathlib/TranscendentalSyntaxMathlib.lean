@@ -350,6 +350,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceDuals
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.InterfaceScalars
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Interfaces
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.LabelledConfigurations
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PartnerColouring
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PatternWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Patterns
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Ranks.Subcategories
