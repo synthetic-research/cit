@@ -837,7 +837,17 @@ Let $q \in \field$.
   $\gr_U(\log \E^{(q)}_{B,R}[e^S]) = \log \E_{B,R}[e^{\gr_U(S)}]$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: the identity in (1),
+% Contraction.PlacedLabelledConfiguration.hiddenCount_union, at main 7876e615,
+% with hid(C, N) read on any representing list with any principal unifier
+% of the equations of N,
+% Contraction.PlacedConfiguration.hiddenCount_mk_of_principal;
+% equalities, one line each:
+% the identity is one of natural numbers;
+% departures, one line each:
+% hid(C, N) is read as 0 when C does not contract along N;
+% weaker hypotheses: N, N' on disjoint positions, C contracts along N u N';
+% by hand: the rest of (1), and (2) and (3), proof in the paper
 
 The proof is in Appendix~\ref{app:proofs-coefficients}; parts~(1)
 and~(3) rest on \compI's Lemma ``Variables outside the equations'', by
