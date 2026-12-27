@@ -34,21 +34,30 @@ the two graded weighted executions agree. The items are labelled as in that modu
 * **The series** (K5; `gradedWeightedExecution_colour`): at every degree `n` and residual `R`, the
   graded weighted execution of `W# + X#` on all symbols at `R` read over the colours is that of
   `W + X` on all symbols at `R`. The weights and degrees of the indices are arbitrary, with no
-  bound on the degrees of either side (S7). The coefficients of `W# + X#` at residuals that are
-  not read over the colours are not computed here.
+  bound on the degrees of either side (S7). At a residual that is a variant of no `origClause R`,
+  the coefficient of `W# + X#` is `0`: by `residual_classEquiv`, the residual of every accepted
+  coloured class is a variant of one. PR 4b of the design adds that corollary.
 
-Core declarations used: `Programme.residual`, `Programme.residualWith`,
+Core declarations used: `Programme.union`, `Programme.values`, `Programme.Accepted`,
+`Programme.Complete`, `Programme.residual`, `Programme.residualWith`,
 `Programme.residualWith_instantiate`, `Programme.labelledAt`, `Programme.literal_labels_eq_some`,
-`ProgrammeExecution`, `Interaction.Isomorphic`, `Interaction.equations_reindex`,
-`Interaction.unlinked_reindex`, `Interaction.solvable_iff_unifier`,
-`Interaction.unifier_principal`, `Interaction.mem_unlinked`,
-`Interaction.Linked.right_mem_endpoints`, `LabelledClause.Variant`. Package declarations used:
-`InstanceIso`, `InstanceIso.autCard`, `InstanceIso.reindex`, `AtOne.inst_lt_of_linksAtInstances`,
-`isomorphic_iff_nonempty_instanceIso`, `linksAtInstances_of_admissible`, `interactionWeight`,
-`groupoidWeight`, `groupoidWeight_eq_of_isomorphic`, `interactionDegree`, `interactionDegree_eq`,
-`classDegree`, `gradedWeightedExecution`, and from
+`ProgrammeExecution`, `ProgrammeExecution.mk`, `ProgrammeExecution.rep`,
+`ProgrammeExecution.mk_rep`, `ProgrammeExecution.rep_accepted`, `ProgrammeExecution.isomorphic_rep`,
+`ProgrammeExecution.residual`, `ProgrammeExecution.residual_mk`, `LabelledItem.ext`,
+`LabelledItem.instantiate`, `LabelledClause.instantiate`, `LabelledClause.InstanceOf`,
+`LabelledClause.Variant`, `LabelledClause.Variant.symm`, `LabelledClause.Variant.trans`,
+`Interaction.Isomorphic`, `Interaction.literal`, `Interaction.equations`, `Interaction.unlinked`,
+`Interaction.reindex`, `Interaction.reindex_instances`, `Interaction.equations_reindex`,
+`Interaction.unlinked_reindex`, `Interaction.solvable_iff_unifier`, `Interaction.unifier_principal`,
+`Interaction.mem_unlinked`, `Interaction.Linked.right_mem_endpoints`. Package declarations used:
+`InstanceIso`, `InstanceIso.ext`, `InstanceIso.autCard`, `InstanceIso.reindex`, `LinksAtInstances`,
+`AtOne.inst_lt_of_linksAtInstances`, `isomorphic_iff_nonempty_instanceIso`,
+`linksAtInstances_of_admissible`, `interactionWeight`, `groupoidWeight`,
+`groupoidWeight_eq_of_isomorphic`, `interactionDegree`, `interactionDegree_eq`, `classDegree`,
+`gradedWeightedExecution`, `AtOne.length_instances_reindex`, and from
 `TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Symbols` `AtOne.principal_mapSymbols`,
-`AtOne.Equation.mapSymbols`, `AtOne.Term.mapSymbols_mapSymbols`, `AtOne.Term.mapSymbols_id`.
+`AtOne.Equation.mapSymbols`, `AtOne.Term.mapSymbols`, `AtOne.Term.mapSymbols_mapSymbols`,
+`AtOne.Term.mapSymbols_id`.
 -/
 
 namespace Contraction.PartnerColouring
@@ -65,6 +74,7 @@ section Isomorphisms
 
 open Classical
 
+/-- An isomorphism on the instances keeps the side of each instance. -/
 theorem leftAt_iso {α β : Type v} {ε ε' : Interaction (α ⊕ β)} (f : InstanceIso ε ε')
     (n : Fin ε.instances.length) : leftAt ε' (f.toEquiv n) = leftAt ε n := by
   have h := f.index_eq n
@@ -98,9 +108,10 @@ theorem outerBit_iso {ε ε' : Interaction (κ ⊕ ι)} (f : InstanceIso ε ε')
     rw [leftAt_iso f]
     exact hne
 
+/-- Decolouring keeps the number of instances. -/
 theorem length_decolour (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) :
     (decolour δ).instances.length = δ.instances.length :=
-  List.length_map _
+  length_instances_reindex _ δ
 
 /-- An isomorphism on the instances of the decolourings of two accepted coloured interactions
 keeps their coloured indices. -/
@@ -204,6 +215,7 @@ theorem mapLabelled_congr_of_term {h h' : Sign → S → Sign × S'} {ψ : S →
     rw [hl]
     rfl
 
+/-- An instance of a labelled list stays one when both are mapped item by item. -/
 theorem instanceOf_map {h : Sign → S → Sign × S'} {ψ : S → S'} {R R' : LabelledClause S}
     (hR : LabelledClause.InstanceOf R R') :
     LabelledClause.InstanceOf (R.map (mapLabelled h ψ)) (R'.map (mapLabelled h ψ)) := by
@@ -224,11 +236,13 @@ def origClause (R : LabelledClause S) : LabelledClause (Colour S) :=
 def decolourClause (R : LabelledClause (Colour S)) : LabelledClause S :=
   R.map (mapLabelled (fun s f => (s, f.decolour)) Colour.decolour)
 
+/-- A term read over the colours decolours to itself. -/
 theorem mapSymbols_decolour_orig (t : Term S) :
     Term.mapSymbols Colour.decolour (Term.mapSymbols Colour.orig t) = t := by
   rw [Term.mapSymbols_mapSymbols]
   exact Term.mapSymbols_id t
 
+/-- An item read over the colours decolours to itself. -/
 theorem mapItem_decolour_orig (x : Item S) :
     mapItem (fun s f => (s, Colour.decolour f)) Colour.decolour
       (mapItem (fun s f => (s, Colour.orig f)) Colour.orig x) = x := by
@@ -239,12 +253,14 @@ theorem mapItem_decolour_orig (x : Item S) :
     show Item.literal ⟨s, f, Term.mapSymbols Colour.decolour (Term.mapSymbols Colour.orig t)⟩ = _
     rw [mapSymbols_decolour_orig]
 
+/-- A labelled list read over the colours decolours to itself. -/
 theorem decolourClause_origClause (R : LabelledClause S) : decolourClause (origClause R) = R := by
   rw [decolourClause, origClause, List.map_map]
   conv_rhs => rw [← List.map_id R]
   exact List.map_congr_left fun l _ =>
     LabelledItem.ext (mapItem_decolour_orig l.value) (mapItem_decolour_orig l.label)
 
+/-- **Variants are kept along `orig`.** -/
 theorem variant_origClause {R R' : LabelledClause S} (h : LabelledClause.Variant R R') :
     LabelledClause.Variant (origClause R) (origClause R') :=
   ⟨instanceOf_map h.1, instanceOf_map h.2⟩
@@ -286,6 +302,7 @@ noncomputable def classEquiv (hX : ∀ a, X.requirement a) :
       ProgrammeExecution (W.union X) (fun _ => True) :=
   Quotient.congr (acceptedEquiv W X hX) fun δ δ' => (isomorphic_decolour_iff hX δ.2 δ'.2).symm
 
+/-- The class of an accepted coloured interaction goes to the class of its decolouring. -/
 theorem classEquiv_mk (hX : ∀ a, X.requirement a)
     (δ : Interaction (ContextIndex W ⊕ InsideIndex X))
     (h : ((context W).union (inside X)).Accepted (fun _ => True) δ) :
@@ -293,6 +310,7 @@ theorem classEquiv_mk (hX : ∀ a, X.requirement a)
       ProgrammeExecution.mk _ _ (decolour δ) ((accepted_union_iff hX).1 h).1 :=
   rfl
 
+/-- A class goes to the class of the decolouring of its representative. -/
 theorem classEquiv_eq (hX : ∀ a, X.requirement a)
     (c : ProgrammeExecution ((context W).union (inside X)) (fun _ => True)) :
     classEquiv W X hX c = ProgrammeExecution.mk _ _ (decolour (ProgrammeExecution.rep _ _ c))
@@ -300,6 +318,8 @@ theorem classEquiv_eq (hX : ∀ a, X.requirement a)
   (congrArg (classEquiv W X hX) (ProgrammeExecution.mk_rep _ _ c).symm).trans
     (classEquiv_mk hX _ _)
 
+/-- The decolouring of the representative of a class is isomorphic to the representative of
+its image. -/
 theorem isomorphic_rep_classEquiv (hX : ∀ a, X.requirement a)
     (c : ProgrammeExecution ((context W).union (inside X)) (fun _ => True)) :
     Interaction.Isomorphic (decolour (ProgrammeExecution.rep _ _ c))
@@ -307,18 +327,22 @@ theorem isomorphic_rep_classEquiv (hX : ∀ a, X.requirement a)
   rw [classEquiv_eq hX c]
   exact ProgrammeExecution.isomorphic_rep _ _ _ _
 
+/-- With each coloured index weighted as its index, decolouring keeps the interaction weight. -/
 theorem interactionWeight_decolour (w : κ ⊕ ι → ℝ≥0∞)
     (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) :
     interactionWeight (fun y => w (decolourIndex y)) δ = interactionWeight w (decolour δ) := by
   simp only [interactionWeight, decolour, Interaction.reindex_instances, List.map_map,
     Function.comp_def]
 
+/-- With each coloured index of the degree of its index, decolouring keeps the degree. -/
 theorem interactionDegree_decolour (deg : κ ⊕ ι → ℕ)
     (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) :
     interactionDegree (fun y => deg (decolourIndex y)) δ = interactionDegree deg (decolour δ) := by
   simp only [interactionDegree, decolour, Interaction.reindex_instances, List.map_map,
     Function.comp_def]
 
+/-- With each coloured index weighted as its index, decolouring keeps the groupoid weight of an
+accepted coloured interaction. -/
 theorem groupoidWeight_decolour (hX : ∀ a, X.requirement a) (w : κ ⊕ ι → ℝ≥0∞)
     {δ : Interaction (ContextIndex W ⊕ InsideIndex X)}
     (h : ((context W).union (inside X)).Accepted (fun _ => True) δ) :
@@ -337,6 +361,8 @@ theorem groupoidWeight_rep_classEquiv (hX : ∀ a, X.requirement a) (w : κ ⊕ 
     (linksAtInstances_of_admissible (ProgrammeExecution.rep_accepted _ _ _).admissible)
     (isomorphic_rep_classEquiv hX c)
 
+/-- The labelled item at an occurrence over `W# + X#` is the one over `W + X` in the
+decolouring, mapped with the heads of its side and bit. -/
 theorem labelledAt_union (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) (o : Occurrence) :
     ((context W).union (inside X)).labelledAt δ o =
       ((W.union X).labelledAt (decolour δ) o).map
@@ -351,6 +377,7 @@ theorem labelledAt_union (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) (
     simp only [mapLabelledClause, List.getElem?_mapIdx]
     cases y <;> rfl
 
+/-- Over `W# + X#` an interaction has the unlinked occurrences of its decolouring over `W + X`. -/
 theorem unlinked_union (δ : Interaction (ContextIndex W ⊕ InsideIndex X)) :
     δ.unlinked ((context W).union (inside X)).values =
       (decolour δ).unlinked (W.union X).values := by
