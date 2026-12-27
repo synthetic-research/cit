@@ -107,8 +107,10 @@ a list represents the configuration of `res(Γ)[ν']` when it is isomorphic to `
   `residualGroundSubst_surjective`, `extensionsEquiv` and `residualGroundSubstFibreEquiv`: the map
   `ε_Γ : θν ↦ ν|Par_res(Γ)`, **Proposition 6.8(2)**: onto, with fibres in bijection with
   `Herb^{hid(Γ)}`.
-* `groundResidual_item`, `groundResidual_item_eq_subst`, `groundResidual_item_eq_groundInstance`,
-  `exists_groundResidual` and `groundInteractions_residuals`: **Theorem 6.7(3)**.
+* `groundResidual_item_of_subset` (for ground solutions with values in any set of ground
+  terms), `groundResidual_item`, `groundResidual_item_eq_subst`,
+  `groundResidual_item_eq_groundInstance`, `exists_groundResidual` and
+  `groundInteractions_residuals`: **Theorem 6.7(3)**.
 * `bijective_residualGroundSubst`: with no hidden parameter, `ε_Γ` is a bijection.
 * `residualGroundSubst_map` and `residualGroundSubsts`: the natural transformation
   `ε : Sol ⇒ Gr ∘ res`.
@@ -645,12 +647,13 @@ theorem residualGroundSubst_surjective [Nonempty Symbol] (hN : X.Solvable F N) :
   rw [X.residualGroundSubst_parametersEquiv]
   exact dite_eq_left w.2
 
-/-- The maps `Par(Γ) → Herb` that extend a ground substitution `ν'` of `res(Γ)` are the maps on
-the hidden parameters. -/
-noncomputable def extensionsEquiv (ν' : (X.residual F N).valueVars → groundTerms Symbol) :
-    {ν : X.parameters F N → groundTerms Symbol //
+/-- The maps `Par(Γ) → A` that extend a map `ν'` on `Par_res(Γ)` are the maps on the hidden
+parameters, for any type `A`: with `A = Herb` here (`residualGroundSubstFibreEquiv`), and with a
+finite universe `A = U` in `FiniteUniverse.lean` (`residualGroundSubstOfFlatFibreEquiv`). -/
+noncomputable def extensionsEquiv {A : Type*} (ν' : (X.residual F N).valueVars → A) :
+    {ν : X.parameters F N → A //
       ∀ w : (X.residual F N).valueVars, ν ⟨w, X.valueVars_residual_subset w.2⟩ = ν' w} ≃
-      (X.hiddenParameters F N → groundTerms Symbol) := by
+      (X.hiddenParameters F N → A) := by
   classical
   exact
   { toFun := fun ν w => ν.1 ⟨w, (X.mem_hiddenParameters.1 w.2).1⟩
@@ -687,20 +690,26 @@ section Residuals
 variable [Infinite Pos] {F : IndexedFamily.{u', 0} I}
   {N : Finset (Sym2 (X.toProgramme.toGroupoidOver.FamPos F))}
 
+/-- The residual of `Γ^σ`, for `σ` with values in a set `U` of ground terms, has at the position of
+each occurrence `o` the ground value of `σ` at `o`: the value of `p(x_v)[σ_v]` there, ground, so
+kept by the renaming `y ↦ y_v` and by the unifier. -/
+theorem groundResidual_item_of_subset {U : Set (Term Symbol)} (hU : U ⊆ groundTerms Symbol)
+    (s : ∀ v, (X.groundSubsts U).obj (F.member v)) (o : X.toProgramme.toGroupoidOver.FamPos F) :
+    ((X.grounding U).residual (X.groundFamily U F s) N).values.item (X.place F o) =
+      X.groundValue U F s o := by
+  refine (residual_item (X := X.grounding U) (F := X.groundFamily U F s) (N := N) o).trans ?_
+  show ((X.groundValue U F s o).rename (Nat.pair (F.instanceCode o.1))).subst _ = _
+  rw [Item.rename_of_vars_eq_nil (X.groundValue_vars U hU F s o),
+    Item.subst_of_vars_eq_nil (X.groundValue_vars U hU F s o)]
+
 /-- The residual of `Γ^σ` has, at the position of each occurrence `o`, the ground value of `σ` at
-`o`: the value of `p(x_v)[σ_v]` there, ground, so kept by the renaming `y ↦ y_v` and by the
-unifier. -/
+`o`: `groundResidual_item_of_subset` with `U = Herb`. -/
 theorem groundResidual_item (s : ∀ v, (X.groundSubsts (groundTerms Symbol)).obj (F.member v))
     (o : X.toProgramme.toGroupoidOver.FamPos F) :
     ((X.grounding (groundTerms Symbol)).residual (X.groundFamily _ F s) N).values.item
         (X.place F o) =
-      X.groundValue (groundTerms Symbol) F s o := by
-  refine (residual_item (X := X.grounding (groundTerms Symbol)) (F := X.groundFamily _ F s)
-    (N := N) o).trans ?_
-  show ((X.groundValue (groundTerms Symbol) F s o).rename
-      (Nat.pair (F.instanceCode o.1))).subst _ = _
-  rw [Item.rename_of_vars_eq_nil (X.groundValue_vars _ Set.Subset.rfl F s o),
-    Item.subst_of_vars_eq_nil (X.groundValue_vars _ Set.Subset.rfl F s o)]
+      X.groundValue (groundTerms Symbol) F s o :=
+  X.groundResidual_item_of_subset Set.Subset.rfl s o
 
 /-- **`res(Γ^σ) = res(Γ)[κ]`, for `σ = θκ`** (Theorem 6.7(3), its first statement): at each
 position of `res(Γ)`, the value of `res(Γ^σ)` is the value of `res(Γ)` under `κ`. -/
