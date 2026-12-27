@@ -22,10 +22,14 @@ degrees, for programmes whose clauses carry no groups.
   presentation of `X_A` (the core's `X.hide A`), the class `c` has the weight and the degree of
   its representative `δ_c`, those of an object of `X_A` (Paper I, Definition 3.15). They differ
   from the weights `w(δ_c) / |Aut(δ_c)|` of the residual programme with the groups forgotten
-  (`hiddenWeight`), which Theorem 6.9 uses.
+  (`hiddenWeight`), which Theorem 6.9 uses. The class of an accepted interaction has its degree
+  (`classDegree_mk_of_accepted`), as its representative is isomorphic to it.
 
 Core declarations used: `Staging.expand`, `Staging.expand_instances`, `Staging.block`,
-`ProgrammeExecution.rep`. Package declarations used: `InstanceIso`, `interactionWeight`.
+`ProgrammeExecution.rep`, `ProgrammeExecution.mk`, `ProgrammeExecution.rep_accepted`,
+`ProgrammeExecution.isomorphic_rep`, `Programme.Accepted`, `Programme.Accepted.admissible`.
+Package declarations used: `InstanceIso`, `interactionWeight`, `linksAtInstances_of_admissible`,
+`isomorphic_iff_nonempty_instanceIso`.
 -/
 
 namespace Contraction
@@ -130,6 +134,18 @@ noncomputable def classWeight (w : ι → ℝ≥0∞) (c : ProgrammeExecution X 
 representative, `n(δ_c) = Σ_v n(x_v)`, the degree of the object `δ_c` of `X_A`. -/
 noncomputable def classDegree (n : ι → ℕ) (c : ProgrammeExecution X A) : ℕ :=
   interactionDegree n (ProgrammeExecution.rep X A c)
+
+omit [DecidableEq Symbol] in
+/-- **The degree of the class of an accepted interaction** is its degree: the representative of
+the class is isomorphic to the interaction, and isomorphic interactions have the same degree. For
+weights, the counterpart is `groupoidWeight_rep_mk`. -/
+theorem classDegree_mk_of_accepted (n : ι → ℕ) {δ : TranscendentalSyntax.Interaction ι}
+    (h : X.Accepted A δ) :
+    classDegree X A n (ProgrammeExecution.mk X A δ h) = interactionDegree n δ := by
+  obtain ⟨f⟩ := (isomorphic_iff_nonempty_instanceIso (linksAtInstances_of_admissible h.admissible)
+    (linksAtInstances_of_admissible (ProgrammeExecution.rep_accepted X A _).admissible)).1
+    (ProgrammeExecution.isomorphic_rep X A δ h)
+  exact interactionDegree_eq f
 
 end Classes
 
