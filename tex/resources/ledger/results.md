@@ -6,7 +6,7 @@ edit it by hand. Ids, check records and notes are kept in
 
 271 numbered environments: 17 Corollary, 14 Definition, 18 Example, 2 Fact, 89 Lemma, 69 Proposition, 5 Remark, 57 Theorem.
 
-Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 15 Lean, 182 by hand, 1 cited, 36 partly Lean.
+Status of the results (theorems, propositions, lemmas, corollaries, facts, laws, claims, conjectures): 17 Lean, 182 by hand, 1 cited, 34 partly Lean.
 
 Results whose proof is not marked as a proof environment or a `\paragraph{Proof of ...}`: [Proposition 5.7](#res-050), [Proposition 7.62](#res-150), [Lemma 8.2](#res-087), [Lemma 8.3](#res-088), [Proposition 8.5](#res-090), [Lemma 8.6](#res-302), [Theorem 8.18](#res-183), [Proposition 8.19](#res-184), [Proposition 8.20](#res-185), [Lemma 8.21](#res-186), [Theorem 8.22](#res-187), [Theorem 8.23](#res-196), [Corollary 8.24](#res-197), [Proposition 8.25](#res-198), [Proposition 8.26](#res-199), [Theorem 8.27](#res-260), [Proposition 8.28](#res-261), [Theorem 8.29](#res-207), [Lemma 8.30](#res-266), [Proposition 8.31](#res-200), [Proposition 8.32](#res-201), [Theorem 8.33](#res-188), [Proposition 8.35](#res-190).
 
@@ -136,7 +136,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-135](#res-135) | Proposition 7.13 | Graded clauses | Lean | 3 | [sections/s7-fragments.tex:1180](../sections/s7-fragments.tex#L1180) |
 | [RES-140](#res-140) | Theorem 7.14 | Deciding (H) on graded clauses | partly Lean | 1 | [sections/s7-fragments.tex:1217](../sections/s7-fragments.tex#L1217) |
 | [RES-083](#res-083) | Proposition 7.15 | Contraction | by hand |  | [sections/s7-fragments.tex:1285](../sections/s7-fragments.tex#L1285) |
-| [RES-084](#res-084) | Proposition 7.16 | Rounds | partly Lean | 1 | [sections/s7-fragments.tex:1320](../sections/s7-fragments.tex#L1320) |
+| [RES-084](#res-084) | Proposition 7.16 | Rounds | Lean | 3 | [sections/s7-fragments.tex:1320](../sections/s7-fragments.tex#L1320) |
 | [RES-120](#res-120) | Proposition 7.17 | Cycle rank one | partly Lean | 7 | [sections/s7-fragments.tex:1353](../sections/s7-fragments.tex#L1353) |
 | [RES-121](#res-121) | Proposition 7.18 | Repeating one context | by hand |  | [sections/s7-fragments.tex:1419](../sections/s7-fragments.tex#L1419) |
 | [RES-130](#res-130) | Proposition 7.19 | Route flows | partly Lean | 5 | [sections/s7-fragments.tex:1502](../sections/s7-fragments.tex#L1502) |
@@ -262,7 +262,7 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [RES-115](#res-115) | Lemma A.30 | Paths and runs | by hand |  | [sections/app-proofs-fragments.tex:275](../sections/app-proofs-fragments.tex#L275) |
 | [RES-134](#res-134) | Lemma A.31 | No nesting | partly Lean | 1 | [sections/app-proofs-fragments.tex:579](../sections/app-proofs-fragments.tex#L579) |
 | [RES-116](#res-116) | Lemma A.32 | Right factors | partly Lean | 2 | [sections/app-proofs-fragments.tex:1726](../sections/app-proofs-fragments.tex#L1726) |
-| [RES-117](#res-117) | Lemma A.33 | Rounds as stacks | partly Lean | 1 | [sections/app-proofs-fragments.tex:2021](../sections/app-proofs-fragments.tex#L2021) |
+| [RES-117](#res-117) | Lemma A.33 | Rounds as stacks | Lean | 2 | [sections/app-proofs-fragments.tex:2021](../sections/app-proofs-fragments.tex#L2021) |
 | [RES-303](#res-303) | Lemma A.34 | Heights along words | by hand |  | [sections/app-proofs-fragments.tex:2659](../sections/app-proofs-fragments.tex#L2659) |
 | [RES-304](#res-304) | Lemma A.35 | Lineage | by hand |  | [sections/app-proofs-fragments.tex:4114](../sections/app-proofs-fragments.tex#L4114) |
 | [RES-155](#res-155) | Lemma A.36 | Greedy records | by hand |  | [sections/app-proofs-fragments.tex:5375](../sections/app-proofs-fragments.tex#L5375) |
@@ -4144,8 +4144,8 @@ an inner partner set.
 
 - Label `frag:prop-rounds`; [sections/s7-fragments.tex:1320–1327](../sections/s7-fragments.tex#L1320); Section 7.8 (Reductions).
 - Proofs: [sections/app-proofs-fragments.tex:2354–2369](../sections/app-proofs-fragments.tex#L2354).
-- Status: partly Lean: under (H), the direction from stability to UH, through row 8 of Theorem 7.12: if P satisfies (H) on R and is stable after k rounds, it satisfies UH, Contraction.Matchings.uniformHeight_of_stableAfter at main a4fcfdc0; by hand: that H_k gives stability after k rounds and ≡_k = ∼ on every matching, and the direction from UH to stability
-- Lean: [`Contraction.Matchings.uniformHeight_of_stableAfter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/Stable.lean#L195).
+- Status: Lean: Contraction.Matchings.stableAfter_of_satisfiesHeight and Contraction.Matchings.uniformHeight_iff_stableAfter at main 85c4e7a3, whose direction from stability is Contraction.Matchings.uniformHeight_of_stableAfter at main a4fcfdc0, through row 8 of Theorem 7.12, reading nodes as places, with one symbol for nil, which the infinite set of symbols supplies
+- Lean: [`Contraction.Matchings.stableAfter_of_satisfiesHeight`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean#L319), [`Contraction.Matchings.uniformHeight_iff_stableAfter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean#L332), [`Contraction.Matchings.uniformHeight_of_stableAfter`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/Stable.lean#L195).
 - Cites: [Lemma A.33](#res-117).
 - Fingerprint `fd1c2055bbdc9a01`, proofs `4fcf357660b99c99`.
 
@@ -7351,8 +7351,8 @@ kind of $t$.
 
 - Label `frag:lem-stack-rounds`; [sections/app-proofs-fragments.tex:2021–2024](../sections/app-proofs-fragments.tex#L2021); Section A.6 (Proofs for Section~\ref{sec:fragments}).
 - Proofs: [sections/app-proofs-fragments.tex:2031–2047](../sections/app-proofs-fragments.tex#L2031).
-- Status: partly Lean: the direction from the k-th round to the k-graph, Contraction.Matchings.round_stackJoined at main c71ba673, reading nodes as places, with the places of one variable of an instance joined from the start, and stacks as lists of steps with the last step first; by hand: the converse
-- Lean: [`Contraction.Matchings.round_stackJoined`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StackRounds.lean#L101).
+- Status: Lean: Contraction.Matchings.stackJoined_iff at main 85c4e7a3, with Contraction.Matchings.round_stackJoined at main c71ba673 for the direction from the k-th round to the k-graph, reading nodes as places, with the places of one variable of an instance joined from the start, and stacks as lists of steps with the last step first
+- Lean: [`Contraction.Matchings.stackJoined_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StableRounds.lean#L212), [`Contraction.Matchings.round_stackJoined`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/StackRounds.lean#L102).
 - Cited by: [Theorem 7.12](#res-082), [Proposition 7.16](#res-084).
 - Fingerprint `9fc4e2d5ecd8ce9a`, proofs `e87020539a1921b3`.
 
