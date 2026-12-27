@@ -41,8 +41,9 @@ Core declarations used: `Programme.residual`, `Programme.residualWith`,
 `Programme.residualWith_instantiate`, `Programme.labelledAt`, `Programme.literal_labels_eq_some`,
 `ProgrammeExecution`, `Interaction.Isomorphic`, `Interaction.equations_reindex`,
 `Interaction.unlinked_reindex`, `Interaction.solvable_iff_unifier`,
-`Interaction.unifier_principal`, `Interaction.mem_unlinked`, `LabelledClause.Variant`. Package
-declarations used: `InstanceIso`, `InstanceIso.autCard`, `InstanceIso.reindex`,
+`Interaction.unifier_principal`, `Interaction.mem_unlinked`,
+`Interaction.Linked.right_mem_endpoints`, `LabelledClause.Variant`. Package declarations used:
+`InstanceIso`, `InstanceIso.autCard`, `InstanceIso.reindex`, `AtOne.inst_lt_of_linksAtInstances`,
 `isomorphic_iff_nonempty_instanceIso`, `linksAtInstances_of_admissible`, `interactionWeight`,
 `groupoidWeight`, `groupoidWeight_eq_of_isomorphic`, `interactionDegree`, `interactionDegree_eq`,
 `classDegree`, `gradedWeightedExecution`, and from
@@ -70,12 +71,6 @@ theorem leftAt_iso {α β : Type v} {ε ε' : Interaction (α ⊕ β)} (f : Inst
   simp only [Fin.getElem_fin] at h
   simp only [leftAt, List.getElem?_eq_getElem (f.toEquiv n).2, List.getElem?_eq_getElem n.2, h]
 
-theorem inst_lt_of_linked {α : Type v} {ε : Interaction α} (hε : LinksAtInstances ε)
-    {o o' : Occurrence} (h : ε.Linked o o') : o'.inst < ε.instances.length := by
-  rcases h with h | h
-  · exact (hε _ h).2
-  · exact (hε _ h).1
-
 variable {S : Type u} {ι κ : Type v} {X : Programme ι S} {W : Programme κ S}
 
 /-- The bits are kept by isomorphisms on the instances, when links join instances. -/
@@ -87,7 +82,8 @@ theorem outerBit_iso {ε ε' : Interaction (κ ⊕ ι)} (f : InstanceIso ε ε')
   rw [decide_eq_decide, leftAt_iso f n]
   refine and_congr_right fun _ => ⟨?_, ?_⟩
   · rintro ⟨o', hl, hne⟩
-    obtain ⟨m, hm⟩ : ∃ m, f.toEquiv m = ⟨o'.inst, inst_lt_of_linked hε' hl⟩ :=
+    obtain ⟨m, hm⟩ :
+        ∃ m, f.toEquiv m = ⟨o'.inst, inst_lt_of_linksAtInstances hε' hl.right_mem_endpoints⟩ :=
       ⟨_, f.toEquiv.apply_symm_apply _⟩
     refine ⟨⟨m, o'.pos⟩, (f.linked_iff n m k o'.pos).2 ?_, ?_⟩
     · rw [hm]
@@ -96,7 +92,7 @@ theorem outerBit_iso {ε ε' : Interaction (κ ⊕ ι)} (f : InstanceIso ε ε')
       rw [← leftAt_iso f m, hm]
       exact hne
   · rintro ⟨o', hl, hne⟩
-    have hm := inst_lt_of_linked hε hl
+    have hm := inst_lt_of_linksAtInstances hε hl.right_mem_endpoints
     refine ⟨⟨f.toEquiv ⟨o'.inst, hm⟩, o'.pos⟩, (f.linked_iff n ⟨o'.inst, hm⟩ k o'.pos).1 hl, ?_⟩
     show leftAt ε' (f.toEquiv ⟨o'.inst, hm⟩) ≠ leftAt ε n
     rw [leftAt_iso f]
