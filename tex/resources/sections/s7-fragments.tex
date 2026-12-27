@@ -2410,11 +2410,11 @@ the pair slots outside $\Omega$ are taken out, holds the variable of the
 double at the slot $j$ of $t'$; and $S$ gives an edge of weight $0$ to
 $(\Phi_S(\Omega), \bar s)$.
 % status: Lean: the slots of t with the variable of a slot of t' that is
-% not halving are whole slots,
+% not halving are whole slots, so f checks that they are equal,
 % Contraction.GradedFlows.MachineFlow.slot_eq_var, and the slots s with
 % T_w(0)_s >= 1 form the set Phi_w(empty),
 % Contraction.GradedFlows.DoublingMachine.tokens_wordLevels_zero, at main
-% 5cfefde7
+% 8b571d20
 
 \begin{theorem}[Doubling machines]\label{frag:thm-doubling}
 Let $P$ be a doubling machine of depth $r$ without halving slots.
@@ -2440,7 +2440,7 @@ Let $P$ be a doubling machine of depth $r$ without halving slots.
 % value of L, Contraction.GradedFlows.DoublingMachine.largestLevel_eq_zero
 % and Contraction.GradedFlows.DoublingMachine.largestLevel_eq, and its
 % bounds, Contraction.GradedFlows.DoublingMachine.largestLevel_le, at main
-% 5cfefde7; the rest by hand, proof in the paper
+% 8b571d20; the rest by hand, proof in the paper
 
 The edges of $G(P)$ follow a token through a word: by
 Lemma~\ref{frag:lem-levels}, a move keeps its level, and a token that ends
