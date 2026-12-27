@@ -734,7 +734,16 @@ degree, in $[0, \infty]$,
     \frac{w(\bar\Gamma)}{|\Aut(\bar\Gamma)|}.
 \end{leftdisplay}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: for programmes whose groups are trivial, the union
+% written W + Z, each s_j a renaming of the labelled list of j onto that of
+% k(j) that keeps the labels (Contraction.LabelledRenaming), requirements
+% of Z and Q that agree, and A' the interactions over W + Q accepted on B
+% whose classes lie in a set S: Contraction.mergeClass,
+% Contraction.tsum_groupoidWeight_mergeClass_preimage and, degree by
+% degree, Contraction.tsum_groupoidWeight_mergeClass_degree, with the step
+% on indices Contraction.tsum_groupoidWeight_reindexClass_preimage, at
+% main 94b812d3; by hand: any bijections s_j, any set A' closed under
+% isomorphism, and W with groups, proof in the paper
 
 \begin{proof}
 Isomorphisms keep the indices of the instances of $Z$ and of $Q$, since
@@ -1014,7 +1023,14 @@ Then $(U + W)^{\cp}_{\Sym}$ and $(U^{\mathrm{v}} + W)^{\cp}_{\Sym}$ have the
 same accepted interactions, with the same isomorphisms, residuals, weights
 and degrees.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: for programmes whose groups are trivial, with X^cp
+% Contraction.requireAll X and U^v the embedding Programme.embed of the
+% values of U, whose requirement the completion replaces: the same
+% accepted interactions, Contraction.accepted_union_embed_values_iff; equal
+% residuals, Contraction.residual_union_embed_values; the same weights and
+% degrees, Contraction.gradedWeightedExecution_union_embed_values; the
+% isomorphisms of interactions do not depend on the programme, at main
+% 94b812d3; by hand: programmes with groups, proof in the paper
 
 \begin{proof}
 The programmes $U$ and $U^{\mathrm{v}}$ have the same groupoid, weights and
