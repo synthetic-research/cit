@@ -17,7 +17,8 @@ completeness on the executed symbols, `𝕋_B ⊆ R`: every type on `B` is requi
   subalgebra, the range of an algebra homomorphism (`classProject_mem_imageAlgebra`,
   `classProject_eq_self`, `range_classProject`), and it maps every span of classes into itself,
   so `Λ_L` into itself for every set of types `L` (`classProject_mem_supportedAlgebra`,
-  `classProject_mem_typedAlgebra`).
+  `classProject_mem_typedAlgebra`). Under (C1) and (C2), `e^{D_B}` maps `Λ_L` into itself too
+  (`locExp_classContraction_mem_typedAlgebra`): it is `E_{B,∅}`.
 * Completeness on `B`: every set of types is in the full regime for `B`
   (`full_of_typesOn_subset`), and `Img_{B,R}` is spanned by the classes with no position on `B`
   (`imageAlgebra_eq_noPositionAlgebra`); the classes with no position on `B` are kept for every
@@ -35,25 +36,30 @@ completeness on the executed symbols, `𝕋_B ⊆ R`: every type on `B` is requi
 The labelled form, in stellar resolution, is
 `Lists/ConfigurationAlgebra/LabelledSemilatticeAction.lean`.
 
-The package declarations used are `LinearContractionSystem` with `TypesKept`, `Natural` and
-`Staged` (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `typesOn`
+The package declarations used are `LinearContractionSystem` with `TypesKept`, `Natural` and `Staged`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `typesOn`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`); `Full` and
 `Full.covering` (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `classOf`,
 `classOf_rep`, `rep`, `Classes` and `ClassAlgebra`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`);
-`algebraExpectation` (`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
-`classProject`, `classProject_single` and `kept_rep_classOf_iff`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `seriesIn`,
+(`TranscendentalSyntaxMathlib/ContractionSystems/ClassAlgebra.lean`); `algebraExpectation`
+(`TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean`);
+`algebraExpectation_eq`, `classProject`, `classProject_single` and `kept_rep_classOf_iff`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `classContraction`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`); `algebraExpectationAt`,
+`algebraExpectationAt_indicator`, `algebraExpectationAt_mem_typedAlgebra`, `seriesIn`,
 `supportedAlgebra`, `mem_supportedAlgebra`, `single_mem_supportedAlgebra`, `typedAlgebra` and
-`imageAlgebra`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`); `noPositionAlgebra`,
-`coefficientwise_algebraExpectation_mem_image` and
+`imageAlgebra` (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`);
+`noPositionAlgebra`, `coefficientwise_algebraExpectation_mem_image` and
 `coefficientwise_algebraExpectation_eq_self_of_covering`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ModuleLawSeries.lean`);
 `coefficientwise_algebraExpectation_tower`
-(`TranscendentalSyntaxMathlib/ContractionSystems/StagingLaws.lean`); and `coefficientwise`
-(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`). No core declaration
-is used.
+(`TranscendentalSyntaxMathlib/ContractionSystems/StagingLaws.lean`); and
+`MultiplicityOperators.coefficientwise`
+(`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`). From
+`TranscendentalSyntaxMathlib/Algebra/`: `locExp` (`Exponential.lean`). The list gives the package
+declarations that the code writes; the module's terms also contain others, which are not listed:
+instances, fields and constructors that Lean fills in, and declarations in the statements of those
+listed or in the definitions that Lean unfolds. No core declaration is used.
 -/
 
 namespace Contraction
@@ -128,6 +134,19 @@ into itself for every set of types `L`. No axiom is used. -/
 theorem classProject_mem_typedAlgebra (R : Set Ty) (B : Set Sym) {L : Set Ty} {x : K.ClassAlgebra}
     (hx : x ∈ K.typedAlgebra L) : K.classProject R B x ∈ K.typedAlgebra L :=
   K.classProject_mem_supportedAlgebra R B hx
+
+/-- Under (C1) and (C2), `e^{D_B}` maps `Λ_L` into itself for every set of types `L`: it is
+`E_{B,∅}`, which maps `Λ_L` into itself under (C1), since no position is required relative to the
+empty set of types. -/
+theorem locExp_classContraction_mem_typedAlgebra (h1 : K.TypesKept) (h2 : K.Natural)
+    (B : Set Sym) {L : Set Ty} {x : K.ClassAlgebra} (hx : x ∈ K.typedAlgebra L) :
+    locExp (K.classContraction B) x ∈ K.typedAlgebra L := by
+  have h := K.algebraExpectationAt_mem_typedAlgebra h1 ∅ (B.indicator 1) B hx
+  rw [algebraExpectationAt_indicator, K.algebraExpectation_eq h2, mul_apply_eq_comp,
+    AlgHom.toLinearMap_apply, K.classProject_eq_self] at h
+  · exact h
+  · rw [imageAlgebra, mem_supportedAlgebra, Finsupp.mem_supported]
+    exact fun _ _ _ _ hp => hp.1
 
 end Projection
 

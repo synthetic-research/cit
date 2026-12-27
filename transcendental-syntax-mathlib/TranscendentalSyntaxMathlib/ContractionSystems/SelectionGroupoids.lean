@@ -62,11 +62,11 @@ and `mem_pairSupport`, and `IsMatchingOf` (`ContractionSystem.lean`); `mem_posit
 `toClassAlgebra_single` (`ClassAlgebra.lean`); `Configurations`, `ConfigurationHom` and
 `GroupoidOver` with `config`, `toValued`, `FiniteInEachDegree`, `series`, `coeff_series` and
 `classOf_config_eq_of_hom` (`ConfigurationGroupoid.lean`); `GroupoidOver.FamPos`, `FamComplete`,
-`IsFamMatching`, `famMarks`, `famTyp`, `famValue`, `placedConf`, `placedPos`, `placement`,
-`isPlacement_placement`, `mem_positions_placedConf`, `typ_placedConf`, `classOf_placedConf`,
-`posMap` and `positionsFunctor`, with `permOf`, `permOf_apply`, `permOf_smul`, `typ_toEquiv` and
-`isMatchingOf_image_iff` (`PlacedFamilies.lean`); `CompleteFor`, `averagedContraction`,
-`averagedContraction_single_of_staged`, `markProd`, `mem_matchings` and
+`IsFamMatching`, `famMarks`, `famMarksOver`, `famTyp`, `famValue`, `placedConf`, `placedPos`,
+`placement`, `isPlacement_placement`, `mem_positions_placedConf`, `typ_placedConf`,
+`classOf_placedConf`, `posMap` and `positionsFunctor`, with `permOf`, `permOf_apply`, `permOf_smul`,
+`typ_toEquiv` and `isMatchingOf_image_iff` (`PlacedFamilies.lean`); `CompleteFor`,
+`averagedContraction`, `averagedContraction_single_of_staged`, `markProd`, `mem_matchings` and
 `selectionExpectation_single` (`AveragedValues.lean`); `edge` (`SelectedContractions.lean`);
 `selectionExpectation` and `algebraSelectionExpectation` (`SelectionLaw.lean`);
 `algebraSelectionExpectation_toClassAlgebra` and `GroupoidOver.seriesLog_coefficientwise_seriesExp`
@@ -890,7 +890,7 @@ theorem famComplete_famPairs (q : Set Ty)
 theorem famMarks_famPairs (m : Sym2 Ty → k)
     (N : Finset (Sym2 (X.familyGroupoid.positionsFunctor.obj F))) :
     X.famMarks m F (X.famPairs F N) = ∏ P ∈ N, m (X.familyGroupoid.posEdge F P) := by
-  rw [famMarks, famPairs,
+  rw [famMarks, famMarksOver, famPairs,
     Finset.prod_image fun P _ Q _ h => Sym2.map.injective (X.placedEquiv F).symm.injective h]
   refine Finset.prod_congr rfl fun P _ => congrArg m ?_
   rw [Sym2.map_map]
