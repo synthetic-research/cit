@@ -14,8 +14,9 @@ no groups. `TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Transport` move
 bijections of positions and assembles Lemma A.11 for unions `W + Z`.
 
 * **Products of sums** (`tsum_pi_fin_prod`) and **automorphisms under moved positions**
-  (`autCard_movePositions`, `isomorphic_movePositions`), moved here from
-  `Lists/AtOne/Presentation.lean`, which uses them for Paper III's rule (X1).
+  (`autCard_movePositions`), moved here from `Lists/AtOne/Presentation.lean`, which uses them for
+  Paper III's rule (X1), and **isomorphisms under moved positions** (`isomorphic_movePositions`),
+  new here.
 * **Colourings** (`tsum_range_colour`). Over an interaction `Γ` of `Y`, a colouring chooses an index
   over the index of each instance (the package's `QuantitativeZeta.Colouring`). Let a map send the
   colourings to classes, two colourings to one class exactly when they lie in one orbit of

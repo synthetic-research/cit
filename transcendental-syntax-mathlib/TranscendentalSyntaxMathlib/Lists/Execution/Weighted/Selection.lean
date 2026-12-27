@@ -66,6 +66,7 @@ def classEquivOfAccepted (h : ∀ δ, Y.Accepted C δ ↔ Y'.Accepted C' δ) :
   Quotient.congr (Equiv.subtypeEquivRight h) fun _ _ => Iff.rfl
 
 omit [DecidableEq Symbol] in
+/-- The class map sends the class of an interaction to its class over the other selection. -/
 theorem classEquivOfAccepted_mk (h : ∀ δ, Y.Accepted C δ ↔ Y'.Accepted C' δ)
     {δ : TranscendentalSyntax.Interaction ι} (hδ : Y.Accepted C δ) :
     classEquivOfAccepted h (ProgrammeExecution.mk Y C δ hδ) =

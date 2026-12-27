@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.Merging
+import TranscendentalSyntaxMathlib.Lists.Execution.Weighted.RequiredLabels
 import TranscendentalSyntax.Staging.Labelled.Adequacy
 
 /-!
@@ -14,15 +15,19 @@ classes of accepted interactions.
   items, and the values are renamed by a substitution injective on their variables, as in the
   core's `Clause.Variant.renaming`.
 * **Transport** (`accepted_movePositions_iff`, `residual_variant_movePositions`). Let `s i` rename
-  the clause of `X` at each index `i` into that of `X'`, with requirements that agree. Moving the
-  links of an interaction along the bijections of positions (the core's
-  `Interaction.movePositions`) keeps admissibility, connectedness and solvability, read on the
-  values (`admissible_movePositions_iff`, `solvable_movePositions_iff`, from the core's
-  `Interaction.admissible_movePositions` and `Interaction.solvable_of_movePositions`), and
-  completeness, as the labels are kept (`complete_movePositions_iff`), both ways. The residuals
-  are variants: the unlinked occurrences correspond, the values are renamed by one substitution
-  and the labels are kept (`residualWith_movePositions_perm`), and a principal unifier of one
-  side factors through one of the other.
+  the clause of `X` at each index `i` into that of `X'`. Moving the links of an interaction along
+  the bijections of positions (the core's `Interaction.movePositions`) keeps, each alone and both
+  ways, admissibility on `A` read on the labels (`complementary_labels_movePositions_iff`),
+  connectedness (`connected_movePositions_iff`, from the core's
+  `Interaction.reaches_movePositions_iff`), solvability (`solvable_movePositions_iff`, from the
+  core's `Interaction.solvable_of_movePositions`), and completeness on `A` relative to every
+  requirement `r` (`completeRelative_movePositions_iff`, with the package's `RequiredRelative`),
+  as the labels are kept. Read on the values, admissibility with connectedness is kept too
+  (`admissible_movePositions_iff`, from the core's `Interaction.admissible_movePositions`), and,
+  with requirements that agree, acceptance. The residuals of a solvable interaction and of the
+  moved one are variants: the unlinked occurrences correspond by a permutation, the values are
+  renamed by one substitution and the labels are kept (`residualWith_movePositions_perm`), and a
+  principal unifier of one side factors through one of the other.
 * **Classes** (`transportEquiv`). Moving the links is a bijection of the classes that keeps
   residuals up to variants, degrees and groupoid weights (`autCard_movePositions`), so the graded
   weighted executions agree (`gradedWeightedExecution_transport`).
@@ -40,10 +45,9 @@ classes of accepted interactions.
 Deviations from the paper's statements:
 * Lemma 3.13 allows a bijection of the instances and a morphism `s_v` of `Rc` at each instance,
   which may rename labels. Here the instances stay, and `s_v` depends only on the index of `v` and
-  keeps the labels. Completeness relative to a requirement `r` is completeness for the two
-  programmes given the requirement `r`, so the lemma's `r` is read as the requirements of the two
-  programmes, which agree. Item (2) is read as: the residuals are variants, with the positions of
-  the unlinked occurrences moved (`residualWith_movePositions_perm`).
+  keeps the labels. Item (2) is read as: the residuals are variants, with a permutation of the
+  unlinked occurrences (`residualWith_movePositions_perm`); that the moved positions are
+  themselves the morphism of `Rc` is not stated.
 * Lemma A.11 allows any bijections `s_j` of positions, any set `𝒜'` of interactions over `Q + W`
   closed under isomorphism, and a programme `W` with groups. Here the `s_j` are renamings that keep
   labels, `𝒜'` is the set of accepted interactions on `B` whose classes lie in `S`, and no
@@ -52,11 +56,13 @@ Deviations from the paper's statements:
 Core declarations used: `Clause.Renaming`, `Clause.renamed_of_perm`, `exists_positions_of_perm`,
 `Interaction.movePositions`, `Interaction.movePositions_movePositions`,
 `Interaction.Renamings.pos`, `Interaction.admissible_movePositions`,
+`Interaction.reaches_movePositions_iff`,
 `Interaction.solvable_of_movePositions`, `Interaction.equations_movePositions`,
 `Interaction.unlinked_movePositions_perm`, `Interaction.moveOccurrence_symm`,
 `Interaction.mem_endpoints_movePositions_iff`, `Interaction.instanceSubst_slot`,
-`Interaction.unifier_principal`, `Programme.residualWith_instantiate`, `Programme.reindexClass`,
-`Programme.residual_reindexClass`, `ProgrammeExecution.residual_mk`. Package declarations used:
+`Interaction.unifier_principal`, `Programme.residualWith`, `Programme.residualWith_instantiate`,
+`Programme.reindexClass`, `Programme.residual_reindexClass`, `ProgrammeExecution.residual_mk`.
+Package declarations used: `RequiredRelative`,
 `isomorphic_movePositions`, `autCard_movePositions`, `groupoidWeight_rep_mk`,
 `interactionDegree_eq`, `gradedWeightedExecution_eq_of_equiv`,
 `tsum_groupoidWeight_reindexClass_preimage`, `classDegree_reindexClass`,
@@ -300,14 +306,18 @@ theorem residual_instanceOf_movePositions [DecidableEq Symbol] {δ : Interaction
   funext v
   exact (hθ v).symm
 
-/-- **Transport, residuals** (Lemma 3.13(2)): the residuals of an interaction and of the moved
-interaction, both solvable, are variants. -/
+/-- **Transport, residuals** (Lemma 3.13(2)): the residuals of a solvable interaction and of the
+moved interaction are variants. -/
 theorem residual_variant_movePositions [DecidableEq Symbol] {δ : Interaction ι}
-    (hδ : δ.Solvable X.values)
-    (hδ' : (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).Solvable X'.values) :
+    (hδ : δ.Solvable X.values) :
     LabelledClause.Variant
       (X'.residual (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))))
       (X.residual δ) := by
+  have hδ' : (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).Solvable
+      X'.values := by
+    have h := hδ
+    rw [← movePositions_symm_valueRenamings s δ] at h
+    exact Interaction.solvable_of_movePositions (valueRenamings fun i => (s i).symm) h
   refine ⟨?_, residual_instanceOf_movePositions s hδ hδ'⟩
   have h := residual_instanceOf_movePositions (fun i => (s i).symm) hδ'
     (by rw [movePositions_symm_valueRenamings s]; exact hδ)
@@ -340,6 +350,47 @@ theorem admissible_movePositions_iff {A : Symbol → Prop} {δ : Interaction ι}
   refine ⟨fun h => ?_, Interaction.admissible_movePositions (valueRenamings s)⟩
   have h' := Interaction.admissible_movePositions (valueRenamings fun i => (s i).symm) h
   rwa [movePositions_symm_valueRenamings s] at h'
+
+/-- **Transport, admissibility on the labels** (Lemma 3.13(1)): each link of the moved
+interaction joins complementary labels with their symbol in `A` exactly when each link of the
+interaction does. This is the paper's admissibility, which reads labels, without connectedness. -/
+theorem complementary_labels_movePositions_iff {A : Symbol → Prop} {δ : Interaction ι} :
+    (∀ l ∈ (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).links, ∃ a b,
+      (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).literal X'.labels l.1 =
+          some a ∧
+        (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).literal X'.labels l.2 =
+          some b ∧ A a.symbol ∧ a.Complementary b) ↔
+      ∀ l ∈ δ.links, ∃ a b, δ.literal X.labels l.1 = some a ∧ δ.literal X.labels l.2 = some b ∧
+        A a.symbol ∧ a.Complementary b := by
+  simp only [Interaction.movePositions_links, List.forall_mem_map, literal_labels_movePositions s]
+
+/-- **Transport, connectedness** (Lemma 3.13(1)): the moved interaction is connected exactly when
+the interaction is. -/
+theorem connected_movePositions_iff {δ : Interaction ι} :
+    (∀ n < (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).instances.length,
+        (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).Reaches 0 n) ↔
+      ∀ n < δ.instances.length, δ.Reaches 0 n := by
+  simp only [Interaction.movePositions_instances, Interaction.reaches_movePositions_iff]
+
+/-- **Transport, completeness** (Lemma 3.13(1)): for every requirement `r`, the moved interaction
+is complete on `A` relative to `r` exactly when the interaction is, as the labels are kept. -/
+theorem completeRelative_movePositions_iff {r : Literal Symbol → Prop} {A : Symbol → Prop}
+    {δ : Interaction ι} :
+    (∀ o, RequiredRelative X' r A
+        (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))) o →
+      o ∈ (δ.movePositions (Interaction.Renamings.pos (valueRenamings s))).endpoints) ↔
+      ∀ o, RequiredRelative X r A δ o → o ∈ δ.endpoints := by
+  constructor
+  · rintro h o ⟨a, ha, hA, hr⟩
+    refine (Interaction.mem_endpoints_movePositions_iff (valueRenamings s) δ o).1
+      (h _ ⟨a, ?_, hA, hr⟩)
+    rw [literal_labels_movePositions s]
+    exact ha
+  · rintro h o' ⟨a, ha, hA, hr⟩
+    rw [← Interaction.moveOccurrence_symm (valueRenamings s) δ o'] at ha ⊢
+    rw [literal_labels_movePositions s] at ha
+    exact (Interaction.mem_endpoints_movePositions_iff (valueRenamings s) δ _).2
+      (h _ ⟨a, ha, hA, hr⟩)
 
 /-- **Transport, solvability** (Lemma 3.13(1)): the moved interaction is solvable exactly when the
 interaction is. -/
@@ -419,7 +470,7 @@ theorem residual_transportClass [DecidableEq Symbol]
   have h' := (accepted_movePositions_iff (s := s) hreq).2 h
   rw [transportClass_mk]
   exact (ProgrammeExecution.residual_mk X' A _ h').symm.trans
-    ((residual_variant_movePositions s h.solvable h'.solvable).trans
+    ((residual_variant_movePositions s h.solvable).trans
       (ProgrammeExecution.residual_mk X A δ h))
 
 /-- The class map keeps the groupoid weights of the representatives: the instances stay, and
