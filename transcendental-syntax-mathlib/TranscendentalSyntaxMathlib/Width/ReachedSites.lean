@@ -15,13 +15,16 @@ implies `H_{2|P|}` (`satisfiesHeight_of_noInternalSwitch`). Rows 2 and 4 themsel
   an instance of the index of its position; a transition that is not a crossing keeps the
   instance, and a crossing follows a link. A realised path starts at a labelled start
   (`IsStart`): a place on `R` that is not a variable, at a state `↑`, with the empty stack.
-* **Reached sites** (`siteAddr`, `ReachedSite`): a situation given the instance `γ`, at the
-  position `r`, stands for the site `((γ, r), ω)` whose address `ω` is made of its place and its
-  stack. A site is reached when a realised path from a labelled start leads to a situation that
-  stands for it.
-* **Closure** (`reachedSite_of_labelled`, `ReachedSite.of_linked`, `ReachedSite.of_varPlaceOn`):
-  the reached sites contain the labelled sites of the arguments on `R`, and pass along the
-  paper's link moves and sharing moves. So `exists_ground_unifier_of_closed` applies to them.
+* **Reached sites** (`siteAddr`, `ReachedFrom`, `ReachedSite`): a situation given the instance
+  `γ`, at the position `r`, stands for the site `((γ, r), ω)` whose address `ω` is made of its
+  place and its stack. A site is reached from a situation when a realised path from it leads to a
+  situation that stands for the site, and reached when it is reached from a labelled start.
+* **Closure** (`exists_isStart_of_labelled`, `reachedSite_of_labelled`, `ReachedFrom.of_linked`,
+  `ReachedFrom.of_varPlaceOn`, `ReachedSite.of_linked`, `ReachedSite.of_varPlaceOn`): the reached
+  sites contain the labelled sites of the arguments on `R`, and the sites reached from a start
+  pass along the paper's link moves and sharing moves. So `exists_ground_unifier_of_closed`
+  applies to the reached sites, and Lemma A.30 (`Width/SitePaths.lean`) to the sites reached from
+  one start.
 * **Depth** (`ReachedSite.exists_run`): a reached site of depth `k` gives a run of the automaton
   from the empty stack to a stack of `k` letters. Without internal switches, Lemma 7.7(3)
   (`IsRun.not_satisfiesH`) then bounds `k` under (H): `k < 2|P|`.
@@ -30,7 +33,8 @@ implies `H_{2|P|}` (`satisfiesHeight_of_noInternalSwitch`). Rows 2 and 4 themsel
 a path of the site graph joins to a labelled site. Lemma A.30, "Paths and runs", reads a shortest
 such path as a run, Lemma 7.7(3) bounds the depths of these sites, and Lemma A.29, "Forced
 labels", builds a ground unifier from the forced labels. Here the reached sites take the place of
-the forced sites, and `Width/PrunedUnifiers.lean` the place of Lemma A.29. Realised paths only go
+the forced sites, and `Width/PrunedUnifiers.lean` the place of Lemma A.29; the two lemmas
+themselves are in `Width/ForcedLabels.lean` and `Width/SitePaths.lean`. Realised paths only go
 forward, so the closure under the moves records where a situation comes from:
 * a situation at a state `↓` follows, through descents that keep its site, a crossing from the
   root, at a state `↑`, of the occurrence linked to its own (`RealisedPath.down_cases`). As links
@@ -131,6 +135,12 @@ given the instance of `o`, at the position of `o`, whose place and stack make up
 def ReachedSite (o : Occurrence) (ω : Address) : Prop :=
   ∃ c₀ j α d ξ, IsStart P R Γ c₀ ∧
     RealisedPath P R Γ c₀ (o.inst, ⟨⟨j, o.pos, α, d⟩, ξ⟩) ∧ ξ.reverse ++ α = ω
+
+/-- **A site `(o, ω)` reached from `c₀`**: a realised path from `c₀` leads to a situation, given
+the instance of `o`, at the position of `o`, whose place and stack make up the address `ω`. A
+reached site is one reached from a labelled start. -/
+def ReachedFrom (c₀ : Nat × Situation ι) (o : Occurrence) (ω : Address) : Prop :=
+  ∃ j α d ξ, RealisedPath P R Γ c₀ (o.inst, ⟨⟨j, o.pos, α, d⟩, ξ⟩) ∧ ξ.reverse ++ α = ω
 
 end Definitions
 
@@ -299,30 +309,39 @@ end Origins
 section Closure
 
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} {Γ : TranscendentalSyntax.Interaction ι}
+  {c₀ : Nat × Situation ι}
+
+/-- **The start at a labelled place**: a place of an argument on `R` whose subterm is not a
+variable is a labelled start, given its instance. -/
+theorem exists_isStart_of_labelled {o : Occurrence} {a : Literal Symbol} {ω : Address}
+    {u : Term Symbol} (ho : Γ.literal P o = some a) (hR : R a.symbol)
+    (hu : subtermAt (a.arg.rename (slot o.inst)) ω = some u) (hv : ∀ x, u ≠ .var x) :
+    ∃ j, IsStart P R Γ (o.inst, ⟨⟨j, o.pos, ω, .up⟩, []⟩) := by
+  obtain ⟨j, hj, hja⟩ := exists_of_literal_eq_some ho
+  rw [subtermAt_rename] at hu
+  obtain ⟨u₀, hu₀, rfl⟩ := Option.map_eq_some_iff.mp hu
+  have hv₀ : ∀ y, u₀ ≠ .var y := fun y h => hv (slot o.inst y) (by subst h; rfl)
+  refine ⟨j, hj, rfl, rfl, ⟨a, hja, hR⟩, u₀, ?_, hv₀⟩
+  show subtermAt (argAt P j o.pos) ω = some u₀
+  rw [argAt_of_literalAt hja]
+  exact hu₀
 
 /-- **Labelled sites are reached**: the start at a labelled place of an argument on `R` reaches its
 own site. -/
 theorem reachedSite_of_labelled {o : Occurrence} {a : Literal Symbol} {ω : Address}
     {u : Term Symbol} (ho : Γ.literal P o = some a) (hR : R a.symbol)
     (hu : subtermAt (a.arg.rename (slot o.inst)) ω = some u) (hv : ∀ x, u ≠ .var x) :
-    ReachedSite P R Γ o ω := by
-  obtain ⟨j, hj, hja⟩ := exists_of_literal_eq_some ho
-  rw [subtermAt_rename] at hu
-  obtain ⟨u₀, hu₀, rfl⟩ := Option.map_eq_some_iff.mp hu
-  have hv₀ : ∀ y, u₀ ≠ .var y := fun y h => hv (slot o.inst y) (by subst h; rfl)
-  have hs : IsStart P R Γ (o.inst, ⟨⟨j, o.pos, ω, .up⟩, []⟩) := by
-    refine ⟨hj, rfl, rfl, ⟨a, hja, hR⟩, u₀, ?_, hv₀⟩
-    show subtermAt (argAt P j o.pos) ω = some u₀
-    rw [argAt_of_literalAt hja]
-    exact hu₀
-  exact ⟨_, j, ω, .up, [], hs, Relation.ReflTransGen.refl, by simp⟩
+    ReachedSite P R Γ o ω :=
+  let ⟨j, hs⟩ := exists_isStart_of_labelled ho hR hu hv
+  ⟨_, j, ω, .up, [], hs, Relation.ReflTransGen.refl, by simp⟩
 
-/-- **Reached sites pass along links** (the paper's link moves): a link move from a site reached
-at a state `↑` is a crossing; from one reached at a state `↓`, it goes back to the root from which
-the site was entered, the link being unique. -/
-theorem ReachedSite.of_linked (hΓ : IsMatching P R Γ) {o o' : Occurrence} {ω : Address}
-    (h : ReachedSite P R Γ o ω) (hl : Γ.Linked o o') : ReachedSite P R Γ o' ω := by
-  obtain ⟨c₀, j, α, d, ξ, h₀, hr, rfl⟩ := h
+/-- **Sites reached from a start pass along links** (the paper's link moves): a link move from a
+site reached at a state `↑` is a crossing; from one reached at a state `↓`, it goes back to the
+root from which the site was entered, the link being unique. -/
+theorem ReachedFrom.of_linked (hΓ : IsMatching P R Γ) (h₀ : IsStart P R Γ c₀) {o o' : Occurrence}
+    {ω : Address} (h : ReachedFrom P R Γ c₀ o ω) (hl : Γ.Linked o o') :
+    ReachedFrom P R Γ c₀ o' ω := by
+  obtain ⟨j, α, d, ξ, hr, rfl⟩ := h
   obtain ⟨hj, hpl⟩ := RealisedPath.inv h₀ hr
   change Γ.instances[o.inst]? = some j at hj
   have hpl' : PlaceOn P R j o.pos α := hpl
@@ -343,20 +362,26 @@ theorem ReachedSite.of_linked (hΓ : IsMatching P R Γ) {o o' : Occurrence} {ω 
     have hstep : RealisedStep P R Γ (o.inst, ⟨⟨j, o.pos, [], .up⟩, α.reverse ++ ξ⟩)
         (o'.inst, ⟨⟨j', o'.pos, [], .down⟩, α.reverse ++ ξ⟩) :=
       ⟨.crossing ha' hb' hR hc, hj', fun hnc => (hnc ⟨rfl, rfl⟩).elim, fun _ => hl⟩
-    exact ⟨c₀, j', [], .down, α.reverse ++ ξ, h₀, Relation.ReflTransGen.tail hroot hstep,
-      by simp⟩
+    exact ⟨j', [], .down, α.reverse ++ ξ, Relation.ReflTransGen.tail hroot hstep, by simp⟩
   | down =>
     obtain ⟨o'', j'', hl'', hr''⟩ := RealisedPath.down_cases h₀ hr rfl
     have he : o' = o'' := Interaction.Linked.eq_of_linked hΓ.disjoint hl hl''.symm
     subst he
-    exact ⟨c₀, j'', [], .up, _, h₀, hr'', by simp [siteAddr]⟩
+    exact ⟨j'', [], .up, _, hr'', by simp [siteAddr]⟩
 
-/-- **Reached sites pass between two places of one variable** (the paper's sharing moves): from a
-site reached at a state `↓`, descend to the place of the variable and switch; from one reached at
-a state `↑`, switch from the place that the site was entered from. -/
-theorem ReachedSite.of_varPlaceOn {x : Nat} {s s' : Occurrence × Address} {ζ : Address}
-    (h : ReachedSite P R Γ s.1 (ζ ++ s.2)) (hs : VarPlaceOn P R Γ x s)
-    (hs' : VarPlaceOn P R Γ x s') : ReachedSite P R Γ s'.1 (ζ ++ s'.2) := by
+/-- **Reached sites pass along links** (the paper's link moves), from the same start. -/
+theorem ReachedSite.of_linked (hΓ : IsMatching P R Γ) {o o' : Occurrence} {ω : Address}
+    (h : ReachedSite P R Γ o ω) (hl : Γ.Linked o o') : ReachedSite P R Γ o' ω :=
+  let ⟨c₀, j, α, d, ξ, h₀, hr, hω⟩ := h
+  let ⟨j', α', d', ξ', hr', hω'⟩ := ReachedFrom.of_linked hΓ h₀ ⟨j, α, d, ξ, hr, hω⟩ hl
+  ⟨c₀, j', α', d', ξ', h₀, hr', hω'⟩
+
+/-- **Sites reached from a start pass between two places of one variable** (the paper's sharing
+moves): from a site reached at a state `↓`, descend to the place of the variable and switch; from
+one reached at a state `↑`, switch from the place that the site was entered from. -/
+theorem ReachedFrom.of_varPlaceOn (h₀ : IsStart P R Γ c₀) {x : Nat} {s s' : Occurrence × Address}
+    {ζ : Address} (h : ReachedFrom P R Γ c₀ s.1 (ζ ++ s.2)) (hs : VarPlaceOn P R Γ x s)
+    (hs' : VarPlaceOn P R Γ x s') : ReachedFrom P R Γ c₀ s'.1 (ζ ++ s'.2) := by
   obtain ⟨⟨γ, q⟩, ω⟩ := s
   obtain ⟨⟨γ', q'⟩, ω'⟩ := s'
   obtain ⟨a, ha, hR, hx⟩ := hs
@@ -391,8 +416,8 @@ theorem ReachedSite.of_varPlaceOn {x : Nat} {s s' : Occurrence × Address} {ζ :
   rw [← argAt_of_literalAt hja] at hy
   rw [← argAt_of_literalAt hja'] at hy'
   -- the reached situation
-  show ReachedSite P R Γ ⟨γ, q'⟩ (ζ ++ ω')
-  obtain ⟨c₀, jc, α, d, ξ, h₀, hr, hω⟩ := h
+  show ReachedFrom P R Γ c₀ ⟨γ, q'⟩ (ζ ++ ω')
+  obtain ⟨jc, α, d, ξ, hr, hω⟩ := h
   change RealisedPath P R Γ c₀ (γ, ⟨⟨jc, q, α, d⟩, ξ⟩) at hr
   change ξ.reverse ++ α = ζ ++ ω at hω
   obtain ⟨hjc, hpl⟩ := RealisedPath.inv h₀ hr
@@ -419,11 +444,11 @@ theorem ReachedSite.of_varPlaceOn {x : Nat} {s s' : Occurrence × Address} {ζ :
     · obtain ⟨h₁, h₂⟩ := Prod.mk.inj hne
       cases h₁
       cases h₂
-      exact ⟨c₀, j, α, .down, ξ, h₀, hr, hω⟩
+      exact ⟨j, α, .down, ξ, hr, hω⟩
     · have hstep : RealisedStep P R Γ (γ, ⟨⟨j, q, ω, .down⟩, ζ.reverse⟩)
           (γ, ⟨⟨j, q', ω', .up⟩, ζ.reverse⟩) :=
         ⟨.switch hp hp' hne hy hy', hj, fun _ => rfl, fun hc => nomatch hc.1⟩
-      exact ⟨c₀, j, ω', .up, ζ.reverse, h₀, Relation.ReflTransGen.tail hd hstep, by simp⟩
+      exact ⟨j, ω', .up, ζ.reverse, Relation.ReflTransGen.tail hd hstep, by simp⟩
   | up =>
     rcases RealisedPath.up_cases h₀ hr rfl with
       ⟨-, h₂, h₃, h₄⟩ | ⟨p'', ω₁, ω₂, ζ', y'', hr'', hy₁, hy₂, -, hsite⟩
@@ -450,12 +475,21 @@ theorem ReachedSite.of_varPlaceOn {x : Nat} {s s' : Occurrence × Address} {ζ :
       · obtain ⟨h₁, h₂⟩ := Prod.mk.inj hne
         cases h₁
         cases h₂
-        exact ⟨c₀, j, _, .down, ζ', h₀, hr'', by rw [hζ']⟩
+        exact ⟨j, _, .down, ζ', hr'', by rw [hζ']⟩
       · have hp'' : PositionOn P R j p'' := (RealisedPath.inv h₀ hr'').2.1
         have hstep : RealisedStep P R Γ (γ, ⟨⟨j, p'', ω₁, .down⟩, ζ'⟩)
             (γ, ⟨⟨j, q', ω', .up⟩, ζ'⟩) :=
           ⟨.switch hp'' hp' hne hy₁ hy', hj, fun _ => rfl, fun hc => nomatch hc.1⟩
-        exact ⟨c₀, j, ω', .up, ζ', h₀, Relation.ReflTransGen.tail hr'' hstep, by rw [hζ']⟩
+        exact ⟨j, ω', .up, ζ', Relation.ReflTransGen.tail hr'' hstep, by rw [hζ']⟩
+
+/-- **Reached sites pass between two places of one variable** (the paper's sharing moves), from
+the same start. -/
+theorem ReachedSite.of_varPlaceOn {x : Nat} {s s' : Occurrence × Address} {ζ : Address}
+    (h : ReachedSite P R Γ s.1 (ζ ++ s.2)) (hs : VarPlaceOn P R Γ x s)
+    (hs' : VarPlaceOn P R Γ x s') : ReachedSite P R Γ s'.1 (ζ ++ s'.2) :=
+  let ⟨c₀, j, α, d, ξ, h₀, hr, hω⟩ := h
+  let ⟨j', α', d', ξ', hr', hω'⟩ := ReachedFrom.of_varPlaceOn h₀ ⟨j, α, d, ξ, hr, hω⟩ hs hs'
+  ⟨c₀, j', α', d', ξ', h₀, hr', hω'⟩
 
 /-- **A reached site gives a run whose stack grows by its depth**: some run of the automaton goes
 from the empty stack to a stack whose length is the depth of the site. -/

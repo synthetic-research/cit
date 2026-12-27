@@ -412,6 +412,7 @@ import TranscendentalSyntaxMathlib.Width.DoublingMachines
 import TranscendentalSyntaxMathlib.Width.FlatPartners
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
+import TranscendentalSyntaxMathlib.Width.ForcedLabels
 import TranscendentalSyntaxMathlib.Width.GradedDecision
 import TranscendentalSyntaxMathlib.Width.GradedFiniteness
 import TranscendentalSyntaxMathlib.Width.GradedFlows
@@ -484,6 +485,8 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedFlows
 import TranscendentalSyntaxMathlib.Width.ShiftGradedHeights
 import TranscendentalSyntaxMathlib.Width.ShiftGradedHypothesis
 import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
+import TranscendentalSyntaxMathlib.Width.SiteGraphs
+import TranscendentalSyntaxMathlib.Width.SitePaths
 import TranscendentalSyntaxMathlib.Width.SlotForms
 import TranscendentalSyntaxMathlib.Width.SlotHeights
 import TranscendentalSyntaxMathlib.Width.SlotsDecision
