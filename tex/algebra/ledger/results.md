@@ -187,26 +187,26 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-111](#alg-111) | Proposition 7.19 | The determinant is forced | partly Lean | 5 | [sections/s7-classical.tex:1216](../sections/s7-classical.tex#L1216) |
 | [ALG-180](#alg-180) | Theorem 7.20 | The general solution | partly Lean | 17 | [sections/s7-classical.tex:1374](../sections/s7-classical.tex#L1374) |
 | [ALG-123](#alg-123) | Remark 7.21 | Derivations | Lean | 8 | [sections/s7-classical.tex:1441](../sections/s7-classical.tex#L1441) |
-| [ALG-183](#alg-183) | Corollary 7.22 | Polynomial generators | Lean | 9 | [sections/s7-classical.tex:1487](../sections/s7-classical.tex#L1487) |
-| [ALG-184](#alg-184) | Example 7.23 | A composite of derivations | partly Lean | 6 | [sections/s7-classical.tex:1576](../sections/s7-classical.tex#L1576) |
-| [ALG-181](#alg-181) | Theorem 7.24 | The logarithmic law | Lean | 4 | [sections/s7-classical.tex:1613](../sections/s7-classical.tex#L1613) |
-| [ALG-182](#alg-182) | Theorem 7.25 | Regularity | partly Lean | 8 | [sections/s7-classical.tex:1656](../sections/s7-classical.tex#L1656) |
-| [ALG-122](#alg-122) | Corollary 7.26 | Measurements of any sign | Lean | 5 | [sections/s7-classical.tex:1737](../sections/s7-classical.tex#L1737) |
-| [ALG-185](#alg-185) | Example 7.27 | Bounds on sets that are not measurable | partly Lean | 9 | [sections/s7-classical.tex:1799](../sections/s7-classical.tex#L1799) |
-| [ALG-186](#alg-186) | Proposition 7.28 | Algebraic points | Lean | 5 | [sections/s7-classical.tex:1840](../sections/s7-classical.tex#L1840) |
-| [ALG-320](#alg-320) | Theorem 7.29 | Countable merging forces the determinant | by hand |  | [sections/s7-classical.tex:1891](../sections/s7-classical.tex#L1891) |
-| [ALG-321](#alg-321) | Remark 7.30 | Continuum many families | by hand |  | [sections/s7-classical.tex:1933](../sections/s7-classical.tex#L1933) |
-| [ALG-187](#alg-187) | Remark 7.31 | Values in a Banach space | partly Lean | 19 | [sections/s7-classical.tex:1984](../sections/s7-classical.tex#L1984) |
-| [ALG-112](#alg-112) | Lemma 7.32 | Traces and circuits | by hand |  | [sections/s7-classical.tex:2081](../sections/s7-classical.tex#L2081) |
-| [ALG-113](#alg-113) | Proposition 7.33 | Spectral measurements | by hand |  | [sections/s7-classical.tex:2099](../sections/s7-classical.tex#L2099) |
-| [ALG-114](#alg-114) | Definition 7.34 | Loop-graded execution |  |  | [sections/s7-classical.tex:2200](../sections/s7-classical.tex#L2200) |
-| [ALG-115](#alg-115) | Proposition 7.35 | Loop expansion | by hand |  | [sections/s7-classical.tex:2232](../sections/s7-classical.tex#L2232) |
-| [ALG-116](#alg-116) | Lemma 7.36 |  | by hand |  | [sections/s7-classical.tex:2296](../sections/s7-classical.tex#L2296) |
-| [ALG-117](#alg-117) | Corollary 7.37 | The loop grading stages | by hand |  | [sections/s7-classical.tex:2317](../sections/s7-classical.tex#L2317) |
-| [ALG-159](#alg-159) | Theorem 7.38 | Faces | by hand |  | [sections/s7-classical.tex:2398](../sections/s7-classical.tex#L2398) |
-| [ALG-160](#alg-160) | Example 7.39 | Moments |  |  | [sections/s7-classical.tex:2452](../sections/s7-classical.tex#L2452) |
-| [ALG-161](#alg-161) | Proposition 7.40 | Tensor models | by hand |  | [sections/s7-classical.tex:2485](../sections/s7-classical.tex#L2485) |
-| [ALG-118](#alg-118) | Corollary 7.41 | Tree level and one loop | by hand |  | [sections/s7-classical.tex:2528](../sections/s7-classical.tex#L2528) |
+| [ALG-183](#alg-183) | Corollary 7.22 | Polynomial generators | Lean | 9 | [sections/s7-classical.tex:1489](../sections/s7-classical.tex#L1489) |
+| [ALG-184](#alg-184) | Example 7.23 | A composite of derivations | partly Lean | 6 | [sections/s7-classical.tex:1578](../sections/s7-classical.tex#L1578) |
+| [ALG-181](#alg-181) | Theorem 7.24 | The logarithmic law | Lean | 4 | [sections/s7-classical.tex:1615](../sections/s7-classical.tex#L1615) |
+| [ALG-182](#alg-182) | Theorem 7.25 | Regularity | partly Lean | 8 | [sections/s7-classical.tex:1658](../sections/s7-classical.tex#L1658) |
+| [ALG-122](#alg-122) | Corollary 7.26 | Measurements of any sign | Lean | 5 | [sections/s7-classical.tex:1739](../sections/s7-classical.tex#L1739) |
+| [ALG-185](#alg-185) | Example 7.27 | Bounds on sets that are not measurable | partly Lean | 9 | [sections/s7-classical.tex:1801](../sections/s7-classical.tex#L1801) |
+| [ALG-186](#alg-186) | Proposition 7.28 | Algebraic points | Lean | 5 | [sections/s7-classical.tex:1842](../sections/s7-classical.tex#L1842) |
+| [ALG-320](#alg-320) | Theorem 7.29 | Countable merging forces the determinant | by hand |  | [sections/s7-classical.tex:1893](../sections/s7-classical.tex#L1893) |
+| [ALG-321](#alg-321) | Remark 7.30 | Continuum many families | by hand |  | [sections/s7-classical.tex:1935](../sections/s7-classical.tex#L1935) |
+| [ALG-187](#alg-187) | Remark 7.31 | Values in a Banach space | partly Lean | 19 | [sections/s7-classical.tex:1986](../sections/s7-classical.tex#L1986) |
+| [ALG-112](#alg-112) | Lemma 7.32 | Traces and circuits | by hand |  | [sections/s7-classical.tex:2083](../sections/s7-classical.tex#L2083) |
+| [ALG-113](#alg-113) | Proposition 7.33 | Spectral measurements | by hand |  | [sections/s7-classical.tex:2101](../sections/s7-classical.tex#L2101) |
+| [ALG-114](#alg-114) | Definition 7.34 | Loop-graded execution |  |  | [sections/s7-classical.tex:2202](../sections/s7-classical.tex#L2202) |
+| [ALG-115](#alg-115) | Proposition 7.35 | Loop expansion | by hand |  | [sections/s7-classical.tex:2234](../sections/s7-classical.tex#L2234) |
+| [ALG-116](#alg-116) | Lemma 7.36 |  | by hand |  | [sections/s7-classical.tex:2298](../sections/s7-classical.tex#L2298) |
+| [ALG-117](#alg-117) | Corollary 7.37 | The loop grading stages | by hand |  | [sections/s7-classical.tex:2319](../sections/s7-classical.tex#L2319) |
+| [ALG-159](#alg-159) | Theorem 7.38 | Faces | by hand |  | [sections/s7-classical.tex:2400](../sections/s7-classical.tex#L2400) |
+| [ALG-160](#alg-160) | Example 7.39 | Moments |  |  | [sections/s7-classical.tex:2454](../sections/s7-classical.tex#L2454) |
+| [ALG-161](#alg-161) | Proposition 7.40 | Tensor models | by hand |  | [sections/s7-classical.tex:2487](../sections/s7-classical.tex#L2487) |
+| [ALG-118](#alg-118) | Corollary 7.41 | Tree level and one loop | by hand |  | [sections/s7-classical.tex:2530](../sections/s7-classical.tex#L2530) |
 | [ALG-128](#alg-128) | Lemma A.1 | Meets | by hand |  | [sections/app-proofs-contraction.tex:429](../sections/app-proofs-contraction.tex#L429) |
 | [ALG-129](#alg-129) | Lemma A.2 | Discreteness | by hand |  | [sections/app-proofs-contraction.tex:453](../sections/app-proofs-contraction.tex#L453) |
 | [ALG-130](#alg-130) | Lemma A.3 | Above a quotient | by hand |  | [sections/app-proofs-contraction.tex:469](../sections/app-proofs-contraction.tex#L469) |
@@ -5667,7 +5667,7 @@ $m \mapsto A_m$.
 <a id="alg-123"></a>
 
 - Label `rem:classical-derivation`; [sections/s7-classical.tex:1441–1466](../sections/s7-classical.tex#L1441); Section 7.4 (Which measurements merging keeps).
-- Status: Lean: for the derivations of the reals over Q of Mathlib, Q-linear maps with the product rule, which are the additive maps with it, and vanish on Q: nonzero derivations exist, one with D(pi) = 1, Contraction.Words.exists_derivation_pi and Contraction.Words.exists_derivation_ne_zero, at main a5e3e02f, through a transcendence basis that contains pi; a derivation is summable, Contraction.Words.admissible_derivation, at main a5e3e02f; m_D(x) = D(x)/(1 - x), Contraction.Words.hasSum_derivation_pow, and m_D passes the test, Contraction.Words.mergingKeeps_derivation, at main a5e3e02f; D vanishes at 1/2, Contraction.Words.derivation_half, at main 5a3c791a; for a nonzero D, m_D is not of the form -c log(1 - x), Contraction.Words.derivation_measurement_ne_log, at main a5e3e02f, so some function that passes the test is not, Contraction.Words.exists_mergingKeeps_ne_neg_log, at main a5e3e02f; equalities, one line each: m_D(x) = D(x)/(1 - x) at every x in (0, 1); departures, one line each: the derivative in t is taken on Q[T] and extended to the reals, which are formally etale over Q[T], in place of Q(T)
+- Status: Lean: for the derivations of the reals over Q of Mathlib, Q-linear maps with the product rule, which are the additive maps with it, and vanish on Q: nonzero derivations exist, one with D(pi) = 1, Contraction.Words.exists_derivation_pi and Contraction.Words.exists_derivation_ne_zero, at main a5e3e02f, through a transcendence basis that contains pi; a derivation is summable, Contraction.Words.admissible_derivation, at main a5e3e02f; m_D(x) = D(x)/(1 - x), Contraction.Words.hasSum_derivation_pow, and m_D passes the test, Contraction.Words.mergingKeeps_derivation, at main a5e3e02f; D vanishes at 1/2, Contraction.Words.derivation_half, at main 5a3c791a; for a nonzero D, m_D is not of the form -c log(1 - x), Contraction.Words.derivation_measurement_ne_log, at main a5e3e02f, so some function that passes the test is not, Contraction.Words.exists_mergingKeeps_ne_neg_log, at main a5e3e02f; equalities, one line each: m_D(x) = D(x)/(1 - x) at every x in (0, 1); departures, one line each: for a transcendence basis T of the reals over Q that contains pi, the derivative in t = pi is taken on Q[T], the polynomials in T, and extended to the reals, which are formally etale over Q[T], being algebraic over its fraction field Q(T) in characteristic 0, in place of the derivative on Q(T)
 - Lean: [`Contraction.Words.exists_derivation_pi`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean#L136), [`Contraction.Words.exists_derivation_ne_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean#L148), [`Contraction.Words.admissible_derivation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L78), [`Contraction.Words.hasSum_derivation_pow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L98), [`Contraction.Words.mergingKeeps_derivation`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L118), [`Contraction.Words.derivation_half`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean#L78), [`Contraction.Words.derivation_measurement_ne_log`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L124), [`Contraction.Words.exists_mergingKeeps_ne_neg_log`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L161).
 - Cites: [Theorem 7.20](#alg-180).
 - Cited by: [Example 7.23](#alg-184), [Example 7.27](#alg-185), [Remark 7.30](#alg-321).
@@ -5704,8 +5704,8 @@ example to an external review of an earlier version of this series.
 
 <a id="alg-183"></a>
 
-- Label `cor:classical-polynomial`; [sections/s7-classical.tex:1487–1494](../sections/s7-classical.tex#L1487); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1514–1533](../sections/s7-classical.tex#L1514).
+- Label `cor:classical-polynomial`; [sections/s7-classical.tex:1489–1496](../sections/s7-classical.tex#L1489); Section 7.4 (Which measurements merging keeps).
+- Proofs: [sections/s7-classical.tex:1516–1535](../sections/s7-classical.tex#L1516).
 - Status: Lean: with the hypothesis read on words, Contraction.Words.PolynomialRatio, at main a5e3e02f: over every family of positive weights, A(w_u) = w_u Q(alpha(u)) for a real polynomial Q in the letter counts alpha(u) of the words u; A is summable, Contraction.Words.PolynomialRatio.admissible, and m_A passes the test, Contraction.Words.PolynomialRatio.mergingKeeps; the last sentence: the identity, Contraction.Words.polynomialRatio_id, sums and real multiples, Contraction.Words.PolynomialRatio.add and Contraction.Words.PolynomialRatio.const_mul, a derivation after A, Contraction.Words.PolynomialRatio.derivation_comp, and so the composites, Contraction.Words.derivationComposite and Contraction.Words.polynomialRatio_derivationComposite; all at main a5e3e02f; departures, one line each: the hypothesis is on words, as w_u = w^alpha(u) and every alpha counts the letters of a word; summability does not need A to be additive; domain, one line each: derivations of the reals over Q, as in Remark rem:classical-derivation
 - Lean: [`Contraction.Words.PolynomialRatio`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean#L56), [`Contraction.Words.PolynomialRatio.admissible`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean#L84), [`Contraction.Words.PolynomialRatio.mergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean#L116), [`Contraction.Words.polynomialRatio_id`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean#L122), [`Contraction.Words.PolynomialRatio.add`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean#L124), [`Contraction.Words.PolynomialRatio.const_mul`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean#L133), [`Contraction.Words.PolynomialRatio.derivation_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean#L159), [`Contraction.Words.derivationComposite`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean#L170), [`Contraction.Words.polynomialRatio_derivationComposite`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean#L177).
 - Cites: [Theorem 7.20](#alg-180).
@@ -5725,7 +5725,7 @@ composites $D_1 \circ \dots \circ D_r$ of derivations.
 
 <a id="alg-184"></a>
 
-- Label `ex:classical-second-order`; [sections/s7-classical.tex:1576–1598](../sections/s7-classical.tex#L1576); Section 7.4 (Which measurements merging keeps).
+- Label `ex:classical-second-order`; [sections/s7-classical.tex:1578–1600](../sections/s7-classical.tex#L1578); Section 7.4 (Which measurements merging keeps).
 - Status: partly Lean: for every derivation D of the reals over Q, A = D o D is summable, Contraction.Words.admissible_derivation_comp, at main 5a3c791a, proved directly and not through Corollary cor:classical-polynomial; m_A is the displayed function, Contraction.Words.hasSum_derivation_comp_pow, with it as Contraction.Words.derivationMeasurement, and it passes the test, Contraction.Words.mergingKeeps_derivationMeasurement, at main 5a3c791a; for a nonzero D it is not of the form -c log(1 - x) + D'(x)/(1 - x), Contraction.Words.derivationMeasurement_ne, at main 5a3c791a; and such a D exists, Contraction.Words.exists_composite_ne, at main a5e3e02f; by hand: A is not 0, proof in the example
 - Lean: [`Contraction.Words.admissible_derivation_comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean#L126), [`Contraction.Words.hasSum_derivation_comp_pow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean#L167), [`Contraction.Words.derivationMeasurement`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean#L189), [`Contraction.Words.mergingKeeps_derivationMeasurement`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean#L197), [`Contraction.Words.derivationMeasurement_ne`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean#L209), [`Contraction.Words.exists_composite_ne`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L170).
 - Cites: [Corollary 7.22](#alg-183), [Remark 7.21](#alg-123).
@@ -5759,7 +5759,7 @@ not all the functions that pass the test.
 
 <a id="alg-181"></a>
 
-- Label `thm:classical-logarithmic`; [sections/s7-classical.tex:1613–1621](../sections/s7-classical.tex#L1613); Section 7.4 (Which measurements merging keeps).
+- Label `thm:classical-logarithmic`; [sections/s7-classical.tex:1615–1623](../sections/s7-classical.tex#L1615); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:418–480](../sections/app-proofs-classical.tex#L418).
 - Status: Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a: the law, Contraction.Words.MergingKeeps.logarithmic_law, at main 5a3c791a; the equivalence of the law with exactly one additive Lambda, for every m, Contraction.Words.logarithmic_law_iff, at 088e0611, and so Lambda, Contraction.Words.MergingKeeps.existsUnique_logarithm, at 088e0611; equalities, one line each: the law holds at all a and b in (0, 1); m(x) = Lambda(-log(1 - x)) at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used
 - Lean: [`Contraction.Words.MergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean#L102), [`Contraction.Words.MergingKeeps.logarithmic_law`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/LogarithmicLaw.lean#L329), [`Contraction.Words.logarithmic_law_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L247), [`Contraction.Words.MergingKeeps.existsUnique_logarithm`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L295).
@@ -5781,8 +5781,8 @@ $m(x) = \Lambda(-\log(1 - x))$ for $0 < x < 1$.
 
 <a id="alg-182"></a>
 
-- Label `thm:classical-regularity`; [sections/s7-classical.tex:1656–1667](../sections/s7-classical.tex#L1656); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1698–1732](../sections/s7-classical.tex#L1698).
+- Label `thm:classical-regularity`; [sections/s7-classical.tex:1658–1669](../sections/s7-classical.tex#L1658); Section 7.4 (Which measurements merging keeps).
+- Proofs: [sections/s7-classical.tex:1700–1734](../sections/s7-classical.tex#L1700).
 - Status: partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a: (1), (2) and (3) are equivalent, Contraction.Words.MergingKeeps.regularity_tfae, at 088e0611, with (2) => (1) and (3) => (1), Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_measure, Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_measure, Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_baire and Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_baire, at main 5a3c791a; (1) => (4), with the set (0, 1), Contraction.Words.exists_nullMeasurable_restrict_of_eq_neg_log, at 088e0611; equalities, one line each: (1) holds at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; the sets of (2), (3) and (4) lie in (0, 1), the domain of m; a Lebesgue measurable set is a null-measurable set of the Lebesgue measure; a measurable restriction to E is read as m null-measurable for the Lebesgue measure restricted to E; meagre sets and the property of Baire are those of the reals, which agree with those of (0, 1) on its subsets; by hand: (4) => (1), proof in the paper; for a Borel set and a Borel measurable restriction only, which is not the statement, it is Contraction.Words.MergingKeeps.eq_neg_log_of_measurable_restrict, at main 5a3c791a
 - Lean: [`Contraction.Words.MergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean#L102), [`Contraction.Words.MergingKeeps.regularity_tfae`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L684), [`Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_measure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L480), [`Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_measure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L516), [`Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_baire`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L495), [`Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_baire`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L523), [`Contraction.Words.exists_nullMeasurable_restrict_of_eq_neg_log`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L718), [`Contraction.Words.MergingKeeps.eq_neg_log_of_measurable_restrict`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L642).
 - Cites: [Theorem 7.24](#alg-181).
@@ -5806,8 +5806,8 @@ For a function $m$ that passes the test, the following are equivalent:
 
 <a id="alg-122"></a>
 
-- Label `prop:classical-signed`; [sections/s7-classical.tex:1737–1751](../sections/s7-classical.tex#L1737); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1766–1769](../sections/s7-classical.tex#L1766), [sections/app-proofs-classical.tex:490–583](../sections/app-proofs-classical.tex#L490).
+- Label `prop:classical-signed`; [sections/s7-classical.tex:1739–1753](../sections/s7-classical.tex#L1739); Section 7.4 (Which measurements merging keeps).
+- Proofs: [sections/s7-classical.tex:1768–1771](../sections/s7-classical.tex#L1768), [sections/app-proofs-classical.tex:490–583](../sections/app-proofs-classical.tex#L490).
 - Status: Lean: Contraction.Words.measurements_any_sign_real, at main 2bda7da9, by the second proof; with the test as Contraction.Words.MergingKeeps, by the first proof, Contraction.Words.MergingKeeps.measurements_any_sign_of_regularity, at main 5a3c791a; the second proof for values in a real Banach space, Contraction.Words.measurements_any_sign, at main 2bda7da9, and under its weaker hypotheses, Contraction.Words.eq_neg_log_smul_of_merging, at main 2bda7da9; equalities, one line each: m(x) = -c log(1 - x) at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; a generalisation: neither C >= 0 nor x_0 < 1 is assumed
 - Lean: [`Contraction.Words.measurements_any_sign_real`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean#L567), [`Contraction.Words.MergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean#L102), [`Contraction.Words.MergingKeeps.measurements_any_sign_of_regularity`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean#L559), [`Contraction.Words.measurements_any_sign`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean#L521), [`Contraction.Words.eq_neg_log_smul_of_merging`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean#L431).
 - Cites: [Proposition 7.19](#alg-111), [Theorem 7.25](#alg-182), [Corollary 7.15](#alg-107).
@@ -5835,7 +5835,7 @@ m(x) = -c \log(1 - x) \qquad (0 < x < 1).
 
 <a id="alg-185"></a>
 
-- Label `ex:classical-sharp`; [sections/s7-classical.tex:1799–1816](../sections/s7-classical.tex#L1799); Section 7.4 (Which measurements merging keeps).
+- Label `ex:classical-sharp`; [sections/s7-classical.tex:1801–1818](../sections/s7-classical.tex#L1801); Section 7.4 (Which measurements merging keeps).
 - Status: partly Lean: for every nonzero derivation D of the reals over Q, with P as Contraction.Words.derivationNonpos, on which m_D <= 0, Contraction.Words.measurement_nonpos_of_mem: neither P nor its complement in (0, 1) contains a measurable set of positive measure, Contraction.Words.volume_eq_zero_of_subset_derivationNonpos and Contraction.Words.volume_eq_zero_of_subset_derivationPos; P has full outer measure, Contraction.Words.volume_derivationNonpos; P is not meagre, Contraction.Words.not_isMeagre_derivationNonpos; so some function that passes the test is at most 0 on a set of full outer measure in (0, 1) that is not meagre, and is not a multiple of -log(1 - x), Contraction.Words.exists_mergingKeeps_le_of_not_measurable; and m_D is not bounded on one side near 0, Contraction.Words.derivation_measurement_not_le_near_zero and Contraction.Words.derivation_measurement_not_ge_near_zero; all at main a5e3e02f; departures, one line each: a measurable set is a null-measurable set of the Lebesgue measure; full outer measure is the value 1 of the Lebesgue outer measure; by hand: that m_D vanishes at every rational point, proof in the example
 - Lean: [`Contraction.Words.derivationNonpos`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L182), [`Contraction.Words.measurement_nonpos_of_mem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L188), [`Contraction.Words.volume_eq_zero_of_subset_derivationNonpos`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L232), [`Contraction.Words.volume_eq_zero_of_subset_derivationPos`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L241), [`Contraction.Words.volume_derivationNonpos`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L249), [`Contraction.Words.not_isMeagre_derivationNonpos`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L260), [`Contraction.Words.exists_mergingKeeps_le_of_not_measurable`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L310), [`Contraction.Words.derivation_measurement_not_le_near_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L143), [`Contraction.Words.derivation_measurement_not_ge_near_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean#L149).
 - Cites: [Theorem 7.25](#alg-182), [Remark 7.21](#alg-123).
@@ -5863,7 +5863,7 @@ near $0$, although it vanishes at every rational point.
 
 <a id="alg-186"></a>
 
-- Label `prop:classical-algebraic`; [sections/s7-classical.tex:1840–1844](../sections/s7-classical.tex#L1840); Section 7.4 (Which measurements merging keeps).
+- Label `prop:classical-algebraic`; [sections/s7-classical.tex:1842–1846](../sections/s7-classical.tex#L1842); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:585–634](../sections/app-proofs-classical.tex#L585).
 - Status: Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a, and the additive extension A of A_m, Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator, at 088e0611, with c := A(1), Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator, at 088e0611; with c written as m(1/2)/log 2, Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic, at main a5e3e02f; and A(x) = A(1) x at every real algebraic x for every summable additive A, Contraction.Words.Admissible.eq_mul_of_isAlgebraic, at main a5e3e02f; equalities, one line each: m(x) = -c log(1 - x) at every real algebraic x in (0, 1); c = m(1/2)/log 2 as real numbers; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used
 - Lean: [`Contraction.Words.MergingKeeps`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean#L102), [`Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L447), [`Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/AlgebraicPoints.lean#L314), [`Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/AlgebraicPoints.lean#L332), [`Contraction.Words.Admissible.eq_mul_of_isAlgebraic`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/AlgebraicPoints.lean#L292).
@@ -5880,8 +5880,8 @@ $c = m(\frac12)/\log 2$.
 
 <a id="alg-320"></a>
 
-- Label `thm:classical-countable`; [sections/s7-classical.tex:1891–1898](../sections/s7-classical.tex#L1891); Section 7.4 (Which measurements merging keeps).
-- Proofs: [sections/s7-classical.tex:1901–1917](../sections/s7-classical.tex#L1901).
+- Label `thm:classical-countable`; [sections/s7-classical.tex:1893–1900](../sections/s7-classical.tex#L1893); Section 7.4 (Which measurements merging keeps).
+- Proofs: [sections/s7-classical.tex:1903–1919](../sections/s7-classical.tex#L1903).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 7.15](#alg-107), [Proposition 7.19](#alg-111), [Theorem 7.20](#alg-180).
 - Cited by: [Remark 7.30](#alg-321).
@@ -5899,7 +5899,7 @@ m(x) = -c \log(1 - x) \qquad (0 < x < 1).
 
 <a id="alg-321"></a>
 
-- Label `rem:classical-continuum`; [sections/s7-classical.tex:1933–1981](../sections/s7-classical.tex#L1933); Section 7.4 (Which measurements merging keeps).
+- Label `rem:classical-continuum`; [sections/s7-classical.tex:1935–1983](../sections/s7-classical.tex#L1935); Section 7.4 (Which measurements merging keeps).
 - Status: by hand, proof in the remark
 - Cites: [Theorem 7.29](#alg-320), [Remark 7.21](#alg-123).
 - Fingerprint `d72ba37dfaf94524`.
@@ -5958,7 +5958,7 @@ $-c \log(1 - x)$ (Remark~\ref{rem:classical-derivation}).
 
 <a id="alg-187"></a>
 
-- Label `rem:classical-banach`; [sections/s7-classical.tex:1984–2002](../sections/s7-classical.tex#L1984); Section 7.4 (Which measurements merging keeps).
+- Label `rem:classical-banach`; [sections/s7-classical.tex:1986–2004](../sections/s7-classical.tex#L1986); Section 7.4 (Which measurements merging keeps).
 - Status: partly Lean: for values in a real Banach space, with the test read in norm, Contraction.Words.MergingKeepsIn, at main 5a3c791a, and summability in norm, Contraction.Words.AdmissibleIn, at main a5e3e02f; (1) of Theorem thm:classical-general: the series of A_m, as Contraction.Words.generatorIn, converges absolutely, Contraction.Words.MergingKeepsIn.summable_generatorIn; A_m(a + b) = A_m(a) + A_m(b) for positive a and b with a + b < 1, Contraction.Words.MergingKeepsIn.generatorIn_add, so A_m extends to an additive map, Contraction.Words.exists_additive_of_add, all at main a5e3e02f, in at most one way, Contraction.Words.addMonoidHom_ext_Ioo, at 088e0611; m = m_B, with m_B as Contraction.Words.ofGeneratorIn, for every B summable in norm that agrees with A_m on (0, 1), Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn, at main a5e3e02f; (2) of it, its first sentence: m_A converges absolutely, Contraction.Words.AdmissibleIn.summable_norm_pow, it passes the test, Contraction.Words.AdmissibleIn.mergingKeepsIn, and A_{m_A} = A on (0, 1), Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn, at main a5e3e02f; m passes the test exactly when m = m_A for an additive A summable in norm, Contraction.Words.mergingKeepsIn_iff_additive, at main a5e3e02f, and such an A is the extension of A_m, by Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn and Contraction.Words.addMonoidHom_ext_Ioo, so the extension is summable; the first sentence of Theorem thm:classical-logarithmic, Contraction.Words.MergingKeepsIn.logarithmic_law, at main 5a3c791a; Theorem thm:classical-regularity through functionals: for a set of functionals that separates points, each of which takes m to some -c log(1 - x), m(x) = -log(1 - x) v with v = m(1 - 1/e), Contraction.Words.eq_smul_neg_log_of_separating, at main 5a3c791a, where each phi o m passes the test, Contraction.Words.MergingKeepsIn.comp, at main 5a3c791a; under a bound on the norm on a measurable set of positive measure, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure, and on a set with the property of Baire that is not meagre, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire, at main 5a3c791a; under the power bound, by the second proof, Contraction.Words.measurements_any_sign, at main 2bda7da9; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; a measurable set is a null-measurable set of the Lebesgue measure; the case of a set with the property of Baire goes beyond the remark; by hand: in the space, the converse in (2) of Theorem thm:classical-general, the linearity of its bijection and the second sentence of Theorem thm:classical-logarithmic; the step from a one-sided bound on each phi o m to its form, by Theorem thm:classical-regularity for phi o m; that v is unique; proof in the remark
 - Lean: [`Contraction.Words.MergingKeepsIn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean#L42), [`Contraction.Words.AdmissibleIn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L84), [`Contraction.Words.generatorIn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L108), [`Contraction.Words.MergingKeepsIn.summable_generatorIn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L190), [`Contraction.Words.MergingKeepsIn.generatorIn_add`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L240), [`Contraction.Words.exists_additive_of_add`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L260), [`Contraction.Words.addMonoidHom_ext_Ioo`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean#L382), [`Contraction.Words.ofGeneratorIn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L99), [`Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L289), [`Contraction.Words.AdmissibleIn.summable_norm_pow`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L119), [`Contraction.Words.AdmissibleIn.mergingKeepsIn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L158), [`Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L332), [`Contraction.Words.mergingKeepsIn_iff_additive`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean#L309), [`Contraction.Words.MergingKeepsIn.logarithmic_law`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean#L94), [`Contraction.Words.eq_smul_neg_log_of_separating`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean#L57), [`Contraction.Words.MergingKeepsIn.comp`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean#L81), [`Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean#L104), [`Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean#L114), [`Contraction.Words.measurements_any_sign`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean#L521).
 - Cites: [Theorem 7.20](#alg-180), [Theorem 7.24](#alg-181), [Theorem 7.25](#alg-182), [Corollary 7.26](#alg-122).
@@ -5988,7 +5988,7 @@ the conclusion directly.
 
 <a id="alg-112"></a>
 
-- Label `lem:classical-trace`; [sections/s7-classical.tex:2081–2089](../sections/s7-classical.tex#L2081); Section 7.4 (Which measurements merging keeps).
+- Label `lem:classical-trace`; [sections/s7-classical.tex:2083–2091](../sections/s7-classical.tex#L2083); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:636–655](../sections/app-proofs-classical.tex#L636).
 - Status: by hand, proof in the paper
 - Cites sections: `sec:goi-det`.
@@ -6009,7 +6009,7 @@ $P := \omega_{\widehat F} \omega_{\widehat G}$ and $N \ge 1$,
 
 <a id="alg-113"></a>
 
-- Label `prop:classical-spectral`; [sections/s7-classical.tex:2099–2117](../sections/s7-classical.tex#L2099); Section 7.4 (Which measurements merging keeps).
+- Label `prop:classical-spectral`; [sections/s7-classical.tex:2101–2119](../sections/s7-classical.tex#L2101); Section 7.4 (Which measurements merging keeps).
 - Proofs: [sections/app-proofs-classical.tex:657–699](../sections/app-proofs-classical.tex#L657).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.32](#alg-112), [Lemma A.15](#alg-120).
@@ -6040,7 +6040,7 @@ Let $m$ be a length-graded measurement.
 
 <a id="alg-114"></a>
 
-- Label `def:loop-graded`; [sections/s7-classical.tex:2200–2217](../sections/s7-classical.tex#L2200); Section 7.5 (The loop expansion).
+- Label `def:loop-graded`; [sections/s7-classical.tex:2202–2219](../sections/s7-classical.tex#L2202); Section 7.5 (The loop expansion).
 - Cited by: [Proposition 7.35](#alg-115), [Corollary 7.37](#alg-117).
 - Fingerprint `03ad0ea0450a7199`.
 
@@ -6067,7 +6067,7 @@ multiplied by $\hbar^{b(\Gamma)}$.
 
 <a id="alg-115"></a>
 
-- Label `prop:loop-expansion`; [sections/s7-classical.tex:2232–2247](../sections/s7-classical.tex#L2232); Section 7.5 (The loop expansion).
+- Label `prop:loop-expansion`; [sections/s7-classical.tex:2234–2249](../sections/s7-classical.tex#L2234); Section 7.5 (The loop expansion).
 - Proofs: [sections/app-proofs-classical.tex:701–729](../sections/app-proofs-classical.tex#L701).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 4.9](#alg-033), [Proposition 2.11](#alg-012), [Proposition 4.22](#alg-041), [Definition 7.34](#alg-114).
@@ -6095,7 +6095,7 @@ tree.
 
 <a id="alg-116"></a>
 
-- Label `lem:rescaling`; [sections/s7-classical.tex:2296–2307](../sections/s7-classical.tex#L2296); Section 7.5 (The loop expansion).
+- Label `lem:rescaling`; [sections/s7-classical.tex:2298–2309](../sections/s7-classical.tex#L2298); Section 7.5 (The loop expansion).
 - Proofs: [sections/app-proofs-classical.tex:731–752](../sections/app-proofs-classical.tex#L731).
 - Status: by hand, proof in the paper
 - Cited by: [Corollary 7.37](#alg-117), [Corollary 7.41](#alg-118).
@@ -6118,7 +6118,7 @@ positive literals of $K$.
 
 <a id="alg-117"></a>
 
-- Label `cor:loop-staging`; [sections/s7-classical.tex:2317–2332](../sections/s7-classical.tex#L2317); Section 7.5 (The loop expansion).
+- Label `cor:loop-staging`; [sections/s7-classical.tex:2319–2334](../sections/s7-classical.tex#L2319); Section 7.5 (The loop expansion).
 - Proofs: [sections/app-proofs-classical.tex:754–798](../sections/app-proofs-classical.tex#L754).
 - Status: by hand, proof in the paper
 - Cites: [Corollary 5.16](#alg-055), [Corollary 5.17](#alg-056), [Corollary 5.18](#alg-057), [Definition 7.34](#alg-114), [Definition 5.23](#alg-062), [Lemma 7.36](#alg-116), [Definition 4.6](#alg-030), [Theorem 5.24](#alg-063), [Proposition 7.35](#alg-115), [Theorem 4.9](#alg-033).
@@ -6145,8 +6145,8 @@ positive literals of $K$.
 
 <a id="alg-159"></a>
 
-- Label `thm:faces`; [sections/s7-classical.tex:2398–2418](../sections/s7-classical.tex#L2398); Section 7.5 (The loop expansion).
-- Proofs: [sections/s7-classical.tex:2421–2445](../sections/s7-classical.tex#L2421).
+- Label `thm:faces`; [sections/s7-classical.tex:2400–2420](../sections/s7-classical.tex#L2400); Section 7.5 (The loop expansion).
+- Proofs: [sections/s7-classical.tex:2423–2447](../sections/s7-classical.tex#L2423).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.14](#alg-155), [Theorem 3.15](#alg-022), [Proposition 7.35](#alg-115), [Corollary 4.3](#alg-029).
 - Fingerprint `3fd5422cfd928417`, proofs `cfabf357096ade37`.
@@ -6177,7 +6177,7 @@ $V_k$'s, with weights in $\field$.
 
 <a id="alg-160"></a>
 
-- Label `ex:matrix-moments`; [sections/s7-classical.tex:2452–2480](../sections/s7-classical.tex#L2452); Section 7.5 (The loop expansion).
+- Label `ex:matrix-moments`; [sections/s7-classical.tex:2454–2482](../sections/s7-classical.tex#L2454); Section 7.5 (The loop expansion).
 - Cites: [Proposition 4.20](#alg-152), [Theorem 6.14](#alg-155), [Theorem 7.2](#alg-097).
 - Fingerprint `c436d8d2a1a65cd7`.
 
@@ -6215,8 +6215,8 @@ $\int \trace W^4 = 2N \int \trace W^3 + 2 \int \trace W \, \trace W^2$.
 
 <a id="alg-161"></a>
 
-- Label `prop:tensor-faces`; [sections/s7-classical.tex:2485–2508](../sections/s7-classical.tex#L2485); Section 7.5 (The loop expansion).
-- Proofs: [sections/s7-classical.tex:2511–2523](../sections/s7-classical.tex#L2511).
+- Label `prop:tensor-faces`; [sections/s7-classical.tex:2487–2510](../sections/s7-classical.tex#L2487); Section 7.5 (The loop expansion).
+- Proofs: [sections/s7-classical.tex:2513–2525](../sections/s7-classical.tex#L2513).
 - Status: by hand, proof in the paper
 - Cites: [Theorem 6.14](#alg-155).
 - Fingerprint `cd5ce0f49793dff9`, proofs `9a1d73de7ca24910`.
@@ -6250,8 +6250,8 @@ carries the factor $N^{\sum_{c<d} F_{cd}(\Gamma)}$
 
 <a id="alg-118"></a>
 
-- Label `cor:goi-loops`; [sections/s7-classical.tex:2528–2540](../sections/s7-classical.tex#L2528); Section 7.5 (The loop expansion).
-- Proofs: [sections/s7-classical.tex:2543–2551](../sections/s7-classical.tex#L2543).
+- Label `cor:goi-loops`; [sections/s7-classical.tex:2530–2542](../sections/s7-classical.tex#L2530); Section 7.5 (The loop expansion).
+- Proofs: [sections/s7-classical.tex:2545–2553](../sections/s7-classical.tex#L2545).
 - Status: by hand, proof in the paper
 - Cites: [Lemma 7.7](#alg-100), [Lemma 7.36](#alg-116), [Theorem 7.6](#alg-099), [Proposition 7.35](#alg-115).
 - Fingerprint `366770d2b6fae25c`, proofs `73a160444f481438`.
@@ -6741,9 +6741,9 @@ by $g$ exactly when it is constant on the cycles of $g$.
 
 ```
 
-### sections/s7-classical.tex:2354
+### sections/s7-classical.tex:2356
 
-- [sections/s7-classical.tex:2354–2372](../sections/s7-classical.tex#L2354); Section A (Proofs).
+- [sections/s7-classical.tex:2356–2374](../sections/s7-classical.tex#L2356); Section A (Proofs).
 - Status: by hand, the count in the paper
 - Fingerprint `f3764c821a30ef29`.
 
