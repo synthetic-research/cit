@@ -8,8 +8,9 @@ Paper III (Logic) at main c21fa109, Lemma 7.10 (4) (LOG-096): for `f ∈ Prog(S,
 `g ∈ Kc(Q, S)`, `pk_R(f ∘ g) = pk_R(f) ∘ g`, that is `packProg (g ≫ f) = g ≫ packProg f` in
 diagrammatic order. It is proved for `R = {a}` with either sign (`CfgCodes.packProg_comp`) and
 for `R` empty (`CfgCodes.packEmptyProg_comp`), with `{b}` the interface with the sign `+`, the
-interfaces `Q` and `S` without `a` and `b`, and `Sym` infinite, the cases of (1) to (3) in
-`Lists/AtOne/Cfg/PackingMorphisms.lean` and `Lists/AtOne/Cfg/PackingEmpty.lean`.
+interfaces `Q` and `S` without `a` and `b` (without `b` for `R` empty), and `Sym` infinite, the
+cases of (1) to (3) in `Lists/AtOne/Cfg/PackingMorphisms.lean` and
+`Lists/AtOne/Cfg/PackingEmpty.lean`.
 
 The paper's proof: "`pk_R(f) ∘ g` is in `Kc(Q, {b})` (Lemma 7.7(1)), fixed by `symm(R)`, and
 decoded by `dec(R)` to `f ∘ g`, by (3), (1) and associativity. By (3), it is `pk_R(f ∘ g)`."
