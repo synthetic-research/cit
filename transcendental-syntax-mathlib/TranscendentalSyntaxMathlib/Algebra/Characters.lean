@@ -98,8 +98,8 @@ additivity of characters (STR-190).
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out` and
 `nonempty_hom_out` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), and `GroupoidOver`
-with its fields (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`). No core declaration is
-used.
+with its fields `proj`, `degree` and `degree_eq_of_hom`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`). No core declaration is used.
 -/
 
 namespace Contraction
