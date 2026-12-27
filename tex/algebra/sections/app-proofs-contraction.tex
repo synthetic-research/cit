@@ -256,16 +256,18 @@ $\ctr{t}{(N \cup N')} = \zs$, and so is $\ctr{(\ctr{t}{N})}{N'}$: if
 $N' = \emptyset$, then $N \ne \emptyset$, $S' = S''$ and
 $\ctr{t}{N} = \zs$; if $N' \ne \emptyset$, then $S'$ has a position of
 type $\sy a^\pm$, so $\ctr{t}{N} = t|_{S'}$, and $\ctr{t|_{S'}}{N'} =
-\zs$. Otherwise $\ctr{t}{(N \cup N')} = t|_{S''}$, and $S'$ is not
-nonempty with only the type $\sy e$: if $S''$ has a position of type
+\zs$. Otherwise, if $N \cup N' = \emptyset$, both sides are $t$; if not,
+$\ctr{t}{(N \cup N')} = t|_{S''}$, and $S'$ is not nonempty with only the
+type $\sy e$: if $S''$ has a position of type
 $\sy a^\pm$, so has $S'$, and if $S''$ is empty, $S' = \bigcup N'$. So
 $\ctr{t}{N} = t|_{S'}$, and $\ctr{t|_{S'}}{N'} = t|_{S''}$. The failure of
 (C3) is the computation in the statement.
 
 (2) The construction is monoidal and keeps identities, and the morphisms
 of $\mathbf{G}^{\mathrm{ctd}}_{\Types}$ are disjoint unions of one-comma
-generators in $\mathbf{G}^{\mathrm{ctd}}_{\Types}$, so it suffices, as in the
-proof of Theorem~\ref{thm:feynman}(1), to compare $O(\psi) O(\phi)$ and
+generators in $\mathbf{G}^{\mathrm{ctd}}_{\Types}$, so it suffices, as a
+composite of disjoint unions is the disjoint union of
+the composites, to compare $O(\psi) O(\phi)$ and
 $O(\psi\phi)$ for a one-comma generator $\psi \colon Y \to *_{(S,t)}$ and
 $\phi = \bigsqcup_w \phi_w$, all in $\mathbf{G}^{\mathrm{ctd}}_{\Types}$.
 Both sides are a coefficient $0$ or $1$ times the one configuration with
@@ -274,9 +276,12 @@ $N_{\psi\phi} \ne \emptyset$ and the flags of $(\psi\phi)^F(S)$ are
 nonempty with only the type $\sy e$; the left side exactly when some
 $\phi_w$ has $N_{\phi_w} \ne \emptyset$ and $\phi_w^F(S_w)$ nonempty with
 only the type $\sy e$, or $N_\psi \ne \emptyset$ and $\psi^F(S)$ is so. If
-the right side is $\zs$ and $N_\psi = \emptyset$, the connected ghost graph
-of $\psi$ has no edge, so $Y$ has one vertex $w$, $\psi$ is a transport and
-$N_{\phi_w} = N_{\psi\phi} \ne \emptyset$: the left side is $\zs$.
+the right side is $\zs$ and $N_\psi = \emptyset$, the connected ghost
+graph of $\psi$ has no edge, so $Y$ has one vertex $w$, $\psi$ is a
+transport and $N_{\phi_w} = N_{\psi\phi} \ne \emptyset$: the left side is
+$\zs$. If the right side is $\zs$ and $N_\psi \ne \emptyset$, the left side
+is $\zs$, as $\phi^F$ carries $\psi^F(S)$ onto $(\psi\phi)^F(S)$ and keeps
+types.
 Conversely, if $N_\psi \ne \emptyset$ and $\psi^F(S)$ is nonempty with only
 the type $\sy e$, the right side is $\zs$. If some $\phi_w$ is as above,
 the vertex $w$ of $Y$ has only flags of type $\sy e$, which lie in no pair,
