@@ -779,19 +779,29 @@ set.
 % item (3) of Theorem thm:grounding,
 % Contraction.LabelledProgramme.groundInteractions_residuals_of_flat; and
 % item (3) of Corollary cor:grounding-counts,
-% Contraction.LabelledProgramme.degree_residual_grounding_of_flat; the parts
-% of Proposition prop:hidden that do not mention Herb are, with U, the
-% statements already in Lean: Par_res(Gamma) in Par(Gamma),
+% Contraction.LabelledProgramme.degree_residual_grounding_of_flat; also the
+% natural transformation of item (4) of Theorem thm:grounding,
+% Contraction.LabelledProgramme.residualGroundSubstsOfFlat, at main e7612fef;
+% the parts of Proposition prop:hidden that do not mention Herb are, with U,
+% the statements already in Lean: Par_res(Gamma) in Par(Gamma),
 % Contraction.LabelledProgramme.valueVars_residual_subset, and the first
 % half of its item (3),
-% Contraction.LabelledProgramme.card_hiddenParameters_of_principal, at main
-% 23aa8bc0; the second half of its item (3),
+% Contraction.LabelledProgramme.card_hiddenParameters_of_principal,
+% at main 23aa8bc0; the second half of its item (3),
 % Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image, and the
 % clauses of its item (4) on mu_h, all but the last part of
 % Contraction.LabelledProgramme.parameterBijection_spec, at main 6b92fbec;
+% (2), for X and U as in (1),
+% Contraction.LabelledProgramme.card_groundClasses_residual,
+% Contraction.LabelledProgramme.card_groundClasses_residual_eq_pow_iff and
+% Contraction.LabelledProgramme.card_groundClasses_residual_eq_card_iff, with
+% Gr_K(Gamma), Contraction.LabelledProgramme.residualVariants, and Stab(nu'),
+% for the chosen nu' in each orbit, acting on the hidden parameters through mu,
+% Contraction.LabelledProgramme.hiddenPerm, at main e7612fef;
 % equalities, one line each:
 % item (3) of cor:grounding-counts is one of sets of pairs (degree, residual);
 % the clause on Sol(h) is an equality of ground solutions;
+% the count of (2) is an equality of rational numbers;
 % departures, one line each:
 % a generalisation: item (3) of cor:grounding-counts for every R;
 % a ground solution is kept by its components sigma_v;
@@ -802,12 +812,13 @@ set.
 % domain, one line each:
 % infinitely many positions, as for every residual;
 % weights in any field, as in Theorem thm:grounding;
-% by hand: the rest of (1): item (4) of Theorem thm:grounding, whose last
-% two sentences hold with U when q >= 2, and its sentence on ground
-% labels; item (5) of Proposition prop:hidden; item (1) of Corollary
-% cor:grounding-counts, and its item (2), which holds with U when
-% q >= 2; and (2) and (3), proof in the paper; also computed (function-free
-% programmes with groups, degree at most 4, q at most 4)
+% (2) for programmes with finite hom-sets, as in Paper II;
+% by hand: the rest of (1): item (4) of Theorem thm:grounding after its
+% natural transformation, whose last two sentences hold with U when q >= 2,
+% and the theorem's sentence on ground labels; item (5) of Proposition
+% prop:hidden; item (1) of Corollary cor:grounding-counts, and its item (2),
+% which holds with U when q >= 2; and (3), proof in the paper; also computed
+% (function-free programmes with groups, degree at most 4, q at most 4)
 
 Flatness makes $\theta\nu$ send $\Var_\Gamma$ into $U$ exactly when $\nu$
 sends $\Par(\Gamma)$ into $U$, which is all that the proofs of

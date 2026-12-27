@@ -6854,7 +6854,7 @@
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1) in part, with infinitely many positions: items (1) and (2) of Theorem thm:grounding, for every set U of ground terms, without the hypotheses on X and U, Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset, Contraction.LabelledProgramme.groundInteractions_classes_of_subset and Contraction.LabelledProgramme.groundClassesEquiv, at main a74a3458; for X flat, Contraction.LabelledProgramme.Flat, read on the interactions admissible on every symbol, whose equations are the paper's E(Gamma), and U a finite universe, Contraction.LabelledProgramme.IsFiniteUniverse, without X finite in each degree, read with the principal unifier theta of E(Gamma) that Lean chooses, Contraction.LabelledProgramme.unifier, at main e01dd0de: the proof's step that theta nu maps Var_Gamma into U exactly when nu maps Par(Gamma) into U, for Gamma admissible on every symbol, as accepted ones are, Contraction.LabelledProgramme.parametersSubst_mem_iff, with the fresh-variable argument for a principal unifier, Contraction.Term.mem_constants_of_principal; items (1) and (2) of Proposition prop:hidden, Contraction.LabelledProgramme.parametersEquivOfFlat, Contraction.LabelledProgramme.residualGroundSubstOfFlat_surjective and Contraction.LabelledProgramme.residualGroundSubstOfFlatFibreEquiv, and the clause of its item (4) on Sol(h), Contraction.LabelledProgramme.groundSolutions_map_parametersEquivOfFlat; item (3) of Theorem thm:grounding, Contraction.LabelledProgramme.groundInteractions_residuals_of_flat; and item (3) of Corollary cor:grounding-counts, Contraction.LabelledProgramme.degree_residual_grounding_of_flat; the parts of Proposition prop:hidden that do not mention Herb are, with U, the statements already in Lean: Par_res(Gamma) in Par(Gamma), Contraction.LabelledProgramme.valueVars_residual_subset, and the first half of its item (3), Contraction.LabelledProgramme.card_hiddenParameters_of_principal, at main 23aa8bc0; the second half of its item (3), Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image, and the clauses of its item (4) on mu_h, all but the last part of Contraction.LabelledProgramme.parameterBijection_spec, at main 6b92fbec; equalities, one line each: item (3) of cor:grounding-counts is one of sets of pairs (degree, residual); the clause on Sol(h) is an equality of ground solutions; departures, one line each: a generalisation: item (3) of cor:grounding-counts for every R; a ground solution is kept by its components sigma_v; a map nu from Par(Gamma) is read as a substitution that fixes the rest; the fibres are in bijection with the maps Fin hid(Gamma) -> U; residuals are compared by their values and labels at their positions; item (3) of thm:grounding gives sigma = theta kappa on all the variables; domain, one line each: infinitely many positions, as for every residual; weights in any field, as in Theorem thm:grounding; by hand: the rest of (1): item (4) of Theorem thm:grounding, whose last two sentences hold with U when q >= 2, and its sentence on ground labels; item (5) of Proposition prop:hidden; item (1) of Corollary cor:grounding-counts, and its item (2), which holds with U when q >= 2; and (2) and (3), proof in the paper; also computed (function-free programmes with groups, degree at most 4, q at most 4)",
+   "status": "partly Lean: (1) in part, with infinitely many positions: items (1) and (2) of Theorem thm:grounding, for every set U of ground terms, without the hypotheses on X and U, Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset, Contraction.LabelledProgramme.groundInteractions_classes_of_subset and Contraction.LabelledProgramme.groundClassesEquiv, at main a74a3458; for X flat, Contraction.LabelledProgramme.Flat, read on the interactions admissible on every symbol, whose equations are the paper's E(Gamma), and U a finite universe, Contraction.LabelledProgramme.IsFiniteUniverse, without X finite in each degree, read with the principal unifier theta of E(Gamma) that Lean chooses, Contraction.LabelledProgramme.unifier, at main e01dd0de: the proof's step that theta nu maps Var_Gamma into U exactly when nu maps Par(Gamma) into U, for Gamma admissible on every symbol, as accepted ones are, Contraction.LabelledProgramme.parametersSubst_mem_iff, with the fresh-variable argument for a principal unifier, Contraction.Term.mem_constants_of_principal; items (1) and (2) of Proposition prop:hidden, Contraction.LabelledProgramme.parametersEquivOfFlat, Contraction.LabelledProgramme.residualGroundSubstOfFlat_surjective and Contraction.LabelledProgramme.residualGroundSubstOfFlatFibreEquiv, and the clause of its item (4) on Sol(h), Contraction.LabelledProgramme.groundSolutions_map_parametersEquivOfFlat; item (3) of Theorem thm:grounding, Contraction.LabelledProgramme.groundInteractions_residuals_of_flat; and item (3) of Corollary cor:grounding-counts, Contraction.LabelledProgramme.degree_residual_grounding_of_flat; also the natural transformation of item (4) of Theorem thm:grounding, Contraction.LabelledProgramme.residualGroundSubstsOfFlat, at main e7612fef; the parts of Proposition prop:hidden that do not mention Herb are, with U, the statements already in Lean: Par_res(Gamma) in Par(Gamma), Contraction.LabelledProgramme.valueVars_residual_subset, and the first half of its item (3), Contraction.LabelledProgramme.card_hiddenParameters_of_principal, at main 23aa8bc0; the second half of its item (3), Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image, and the clauses of its item (4) on mu_h, all but the last part of Contraction.LabelledProgramme.parameterBijection_spec, at main 6b92fbec; (2), for X and U as in (1), Contraction.LabelledProgramme.card_groundClasses_residual, Contraction.LabelledProgramme.card_groundClasses_residual_eq_pow_iff and Contraction.LabelledProgramme.card_groundClasses_residual_eq_card_iff, with Gr_K(Gamma), Contraction.LabelledProgramme.residualVariants, and Stab(nu'), for the chosen nu' in each orbit, acting on the hidden parameters through mu, Contraction.LabelledProgramme.hiddenPerm, at main e7612fef; equalities, one line each: item (3) of cor:grounding-counts is one of sets of pairs (degree, residual); the clause on Sol(h) is an equality of ground solutions; the count of (2) is an equality of rational numbers; departures, one line each: a generalisation: item (3) of cor:grounding-counts for every R; a ground solution is kept by its components sigma_v; a map nu from Par(Gamma) is read as a substitution that fixes the rest; the fibres are in bijection with the maps Fin hid(Gamma) -> U; residuals are compared by their values and labels at their positions; item (3) of thm:grounding gives sigma = theta kappa on all the variables; domain, one line each: infinitely many positions, as for every residual; weights in any field, as in Theorem thm:grounding; (2) for programmes with finite hom-sets, as in Paper II; by hand: the rest of (1): item (4) of Theorem thm:grounding after its natural transformation, whose last two sentences hold with U when q >= 2, and the theorem's sentence on ground labels; item (5) of Proposition prop:hidden; item (1) of Corollary cor:grounding-counts, and its item (2), which holds with U when q >= 2; and (3), proof in the paper; also computed (function-free programmes with groups, degree at most 4, q at most 4)",
    "lean": [
     {
      "name": "Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset",
@@ -6927,6 +6927,11 @@
      "line": 673
     },
     {
+     "name": "Contraction.LabelledProgramme.residualGroundSubstsOfFlat",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
+     "line": 183
+    },
+    {
      "name": "Contraction.LabelledProgramme.valueVars_residual_subset",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenParameters.lean",
      "line": 423
@@ -6945,6 +6950,31 @@
      "name": "Contraction.LabelledProgramme.parameterBijection_spec",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ParameterPermutations.lean",
      "line": 615
+    },
+    {
+     "name": "Contraction.LabelledProgramme.card_groundClasses_residual",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
+     "line": 419
+    },
+    {
+     "name": "Contraction.LabelledProgramme.card_groundClasses_residual_eq_pow_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
+     "line": 440
+    },
+    {
+     "name": "Contraction.LabelledProgramme.card_groundClasses_residual_eq_card_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
+     "line": 463
+    },
+    {
+     "name": "Contraction.LabelledProgramme.residualVariants",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
+     "line": 213
+    },
+    {
+     "name": "Contraction.LabelledProgramme.hiddenPerm",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverseCounts.lean",
+     "line": 133
     }
    ],
    "proofs": [
@@ -6979,8 +7009,8 @@
    "title": "Same residual, same hidden parameters",
    "label": "coefficients:ex-same-hid",
    "file": "sections/s6-coefficients.tex",
-   "line": 824,
-   "end_line": 850,
+   "line": 835,
+   "end_line": 861,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "none",
@@ -7007,8 +7037,8 @@
    "title": "Counting hidden parameters",
    "label": "thm:hidden-weights",
    "file": "sections/s6-coefficients.tex",
-   "line": 886,
-   "end_line": 916,
+   "line": 897,
+   "end_line": 927,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "partly Lean",
@@ -7100,8 +7130,8 @@
    "title": "Truncations",
    "label": "coefficients:rem-truncations",
    "file": "sections/s6-coefficients.tex",
-   "line": 962,
-   "end_line": 985,
+   "line": 973,
+   "end_line": 996,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "none",
@@ -7126,8 +7156,8 @@
    "title": "The cycle-index ring",
    "label": "def:twisted",
    "file": "sections/s6-coefficients.tex",
-   "line": 1022,
-   "end_line": 1051,
+   "line": 1033,
+   "end_line": 1062,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -7150,8 +7180,8 @@
    "title": "Cycle index and character",
    "label": "def:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1066,
-   "end_line": 1092,
+   "line": 1077,
+   "end_line": 1103,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -7176,8 +7206,8 @@
    "title": "What the cycle index keeps",
    "label": "coefficients:keeps",
    "file": "sections/s6-coefficients.tex",
-   "line": 1105,
-   "end_line": 1122,
+   "line": 1116,
+   "end_line": 1133,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7206,8 +7236,8 @@
    "title": "Twisted expectation",
    "label": "def:twisted-expectation",
    "file": "sections/s6-coefficients.tex",
-   "line": 1138,
-   "end_line": 1150,
+   "line": 1149,
+   "end_line": 1161,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -7234,8 +7264,8 @@
    "title": "Valuation with symmetries",
    "label": "lem:twisted-valuation",
    "file": "sections/s6-coefficients.tex",
-   "line": 1165,
-   "end_line": 1183,
+   "line": 1176,
+   "end_line": 1194,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7273,8 +7303,8 @@
    "title": "Cycle-index form of execution",
    "label": "thm:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1201,
-   "end_line": 1209,
+   "line": 1212,
+   "end_line": 1220,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7283,8 +7313,8 @@
    "proofs": [
     {
      "file": "sections/s6-coefficients.tex",
-     "line": 1213,
-     "end_line": 1229
+     "line": 1224,
+     "end_line": 1240
     }
    ],
    "cites": [
@@ -7309,8 +7339,8 @@
    "title": "Cycle-index form of grounding",
    "label": "coefficients:ground-cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1278,
-   "end_line": 1290,
+   "line": 1289,
+   "end_line": 1301,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7344,8 +7374,8 @@
    "title": "Ground clauses",
    "label": "prop:ground-cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1307,
-   "end_line": 1326,
+   "line": 1318,
+   "end_line": 1337,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7376,8 +7406,8 @@
    "title": "The $k$-cycles",
    "label": "ex:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1361,
-   "end_line": 1388,
+   "line": 1372,
+   "end_line": 1399,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -7405,8 +7435,8 @@
    "title": "Grounding after a stage",
    "label": "coefficients:after-stage",
    "file": "sections/s6-coefficients.tex",
-   "line": 1440,
-   "end_line": 1467,
+   "line": 1451,
+   "end_line": 1478,
    "section": "6.4",
    "section_title": "Why count up to unification",
    "status_class": "by hand",
@@ -9754,27 +9784,27 @@
     {
      "name": "Contraction.mapsFixedByEquiv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 125
+     "line": 127
     },
     {
      "name": "Contraction.card_fixedBy_maps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 136
+     "line": 138
     },
     {
      "name": "Contraction.card_orbits_maps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 165
+     "line": 167
     },
     {
      "name": "Contraction.cycleNumber",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 65
+     "line": 67
     },
     {
      "name": "Contraction.orbitPolynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/BurnsideCounts.lean",
-     "line": 149
+     "line": 151
     }
    ],
    "fingerprint": "47344fc7528da92c",
@@ -9782,8 +9812,8 @@
   },
   {
    "file": "sections/s6-coefficients.tex",
-   "line": 1260,
-   "end_line": 1259,
+   "line": 1271,
+   "end_line": 1270,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
