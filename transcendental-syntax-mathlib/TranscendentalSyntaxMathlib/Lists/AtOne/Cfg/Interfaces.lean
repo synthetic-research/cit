@@ -27,8 +27,9 @@ the calculus.
   interfaces, the unit `I := ∅` and the duals `R*` (`InterfaceCfg.symmetricCategory`,
   `InterfaceCfg.rigidCategory`), its structure carried over from `CalculusCfg` along wires, as for
   `InterfaceProg`; for `Sym` infinite it is equivalent to `CalculusCfg` by a monoidal functor
-  (`InterfaceCfg.equivalence`). Read in `Sym`, `Z ⊗ Z' = Z · Z'`
-  (`InterfaceCfg.toSym_tensorHom_of_disjoint`), and cup and cap are `e^{w_R}`
+  (`InterfaceCfg.equivalence`). Read in `Sym`, `Z ⊗ Z' = Z · Z'`, along any placement of the
+  symbols (`InterfaceCfg.toSym_tensorHom`) and for interfaces with pairwise no common symbol
+  along theirs (`InterfaceCfg.toSym_tensorHom_of_disjoint`), and cup and cap are `e^{w_R}`
   (`InterfaceCfg.toSym_cup`, `InterfaceCfg.toSym_cap`). Its structure maps are the exponentials
   of those of Paper III's `Prog` (`InterfaceCfg.exponential_structure`).
 * **Theorem 8.3 (2).** The hom-sets are closed under all sums, also infinite ones
@@ -622,6 +623,36 @@ theorem tensorObj_eq (R S : InterfaceCfg Sym) : R ⊗ S = Interface.tensor R S :
 
 theorem tensorUnit_eq : 𝟙_ (InterfaceCfg Sym) = empty :=
   rfl
+
+/-- **The tensor of morphisms is their product, along any placement** (Paper III at main
+53df42cb, Definition 8.1, LOG-125, `Z ⊗ Z' := Z · Z'`), for the tensor product of interfaces,
+read in `Sym` along any placement `i` of `R ⊗ S` and `R' ⊗ S'`: `f` and `g` are read along the
+placements that `i` gives their symbols through the relabellings of `R ⊗ S` and `R' ⊗ S'` onto
+the sums of their symbols (`Interface.tensorRelabelling`). The interfaces may share symbols, as
+`R` and `R'` do for a morphism `φ : R → R`. -/
+theorem toSym_tensorHom {R S R' S' : InterfaceCfg Sym}
+    (i : (R ⊗ S).symbols ⊕ (R' ⊗ S').symbols ↪ Sym) (f : R ⟶ R') (g : S ⟶ S') :
+    toSym i (f ⊗ₘ g) =
+      toSym ((Embedding.sumMap Embedding.inl Embedding.inl).trans
+          ((Embedding.sumMap (Interface.tensorRelabelling R S).toEquiv.symm.toEmbedding
+            (Interface.tensorRelabelling R' S').toEquiv.symm.toEmbedding).trans i)) f *
+        toSym ((Embedding.sumMap Embedding.inr Embedding.inr).trans
+          ((Embedding.sumMap (Interface.tensorRelabelling R S).toEquiv.symm.toEmbedding
+            (Interface.tensorRelabelling R' S').toEquiv.symm.toEmbedding).trans i)) g := by
+  have hfg : (f ⊗ₘ g).hom = (Prog.wires (Interface.tensorRelabellingCfg R S).symm.symm ≫
+      (f.hom ⊗ₘ g.hom) ≫ Prog.wires (Interface.tensorRelabellingCfg R' S').symm :
+        (Interface.tensor R S).toCfg ⟶ (Interface.tensor R' S').toCfg) :=
+    rfl
+  unfold toSym
+  refine (congrArg (CalculusCfg.toSym _) hfg).trans ?_
+  refine (CalculusCfg.toSym_wires_comp _ _ _).trans ?_
+  refine (CalculusCfg.toSym_comp_wires _ _ _).trans ?_
+  refine (CalculusCfg.toSym_tensorHom _ f.hom g.hom).trans ?_
+  congr 1
+  · refine CalculusCfg.toSym_congr (fun x => ?_) _
+    rcases x with a | a <;> rfl
+  · refine CalculusCfg.toSym_congr (fun x => ?_) _
+    rcases x with c | c <;> rfl
 
 /-- **The tensor of morphisms is their product** (Paper III at main 556a49f3, Definition 8.1,
 LOG-125, `Z ⊗ Z' := Z · Z'`), for the tensor product of interfaces, with `R`, `S`, `R'` and `S'`
