@@ -6926,12 +6926,12 @@
     {
      "name": "Contraction.hiddenWeightSystem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean",
-     "line": 92
+     "line": 96
     },
     {
      "name": "Contraction.hiddenWeightSystem_axioms",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean",
-     "line": 363
+     "line": 372
     },
     {
      "name": "Contraction.PlacedLabelledConfiguration.hiddenCount_union",

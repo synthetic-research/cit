@@ -723,7 +723,9 @@ variable {Pos : Type v}
 
 /-- A list on positions *labelled by itself* (Paper II at main 0e8f3800, Definition 2.2,
 ALG-003): `[e_1, …, e_n]` labelled as `[e_1/e_1, …, e_n/e_n]`, each value its own label. Its
-labelled configuration is `L.labelSelf.toConfiguration`. -/
+labelled configuration is `L.labelSelf.toConfiguration`. The same for one expression is
+`LabelledExpression.self` (`LabelledConfiguration.lean`), and for one expression on one position
+`PlacedLabelledConfiguration.single` (`LabelledContractionSystem.lean`). -/
 def labelSelf (L : PlacedList Symbol Pos) : PlacedLabelledList Symbol Pos :=
   ⟨L, L.item, fun p _ => Item.isInstance_refl (L.item p)⟩
 

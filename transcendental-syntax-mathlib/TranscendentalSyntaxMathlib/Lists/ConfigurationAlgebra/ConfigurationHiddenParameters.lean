@@ -381,7 +381,7 @@ theorem hiddenCount_mk_of_principal {L : PlacedList Symbol Pos} {N : Finset (Sym
     (hθ : Principal (L.equations N) θ) : (mk L).hiddenCount N = L.hiddenCountWith N θ :=
   PlacedList.hiddenCountRep_of_principal hN hθ
 
-/-- **A transport keeps `hid`** (the proof of Theorem 6.14(1), for (C1) and (C2)):
+/-- **A transport keeps `hid`** (the proof of Theorem 6.14(1), for (C2)):
 `hid(πC, πN) = hid(C, N)`. -/
 theorem hiddenCount_smul (π : Equiv.Perm Pos) (C : PlacedConfiguration Symbol Pos)
     (N : Finset (Sym2 Pos)) : (π • C).hiddenCount (N.image (Sym2.map π)) = C.hiddenCount N := by

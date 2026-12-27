@@ -27,9 +27,11 @@ configurations, `Finsupp`s, as in Definition 3.1 (`LinearContractionSystem`).
 **Domain.** The "only if" of (U) needs two positions in `Pos` and a symbol, for the example of the
 paper's proof. (C1)-(C4) and the "if" of (U) hold for every `Pos` and every set of symbols.
 
-**Proof route.** The paper's: a transport keeps `hid`, which gives (C1) and (C2); (C3) follows
-from `hid(C C', N) = hid(C, N)`, and (C4) from `hid(C, ∅) = 0` and the identity, each with the
-same axiom of stellar resolution. A contraction is `0` or `q^{hid}` times one configuration, which
+**Proof route.** The paper's, except for (C1): the configurations of `C ⋆_q N` are among those of
+`C ⋆ N`, which gives (C1) by (C1) of stellar resolution, where the paper's proof uses that a
+transport keeps `hid`; a transport keeps `hid`, which gives (C2); (C3) follows from
+`hid(C C', N) = hid(C, N)`, and (C4) from `hid(C, ∅) = 0` and the identity, each with the same
+axiom of stellar resolution. A contraction is `0` or `q^{hid}` times one configuration, which
 gives (U) for `q = 0` and `q = 1`. For other `q`, the contraction of `[a⁺(x), a⁻(y)]`, labelled by
 itself, along its pair is `q` times one configuration, with the one hidden parameter `y`.
 
@@ -38,11 +40,13 @@ itself, along its pair is `q` times one configuration, with the one hidden param
   `hiddenWeightSystem_staged`: (C1)-(C4).
 * `hiddenWeightSystem_unitary_of`: (U) for `q = 0` and `q = 1`.
 * `PlacedList.complementaryPair`, `item_complementaryPair_left`, `item_complementaryPair_right`,
-  `arg_complementaryPair_subst`, `solves_complementaryPair_iff`, `pairUnifier`,
-  `principal_pairUnifier` and `hiddenCountWith_complementaryPair`: the example
-  `[f^s(x₀), f^{s̄}(x₁)]` and its one hidden parameter.
-* `PlacedLabelledConfiguration.pairSupport_subset_complementaryPair`,
-  `hiddenCount_labelSelf_complementaryPair` and `contract_labelSelf_complementaryPair_isSome`, and
+  `pairSupport_subset_complementaryPair`, `arg_complementaryPair_subst`,
+  `solves_complementaryPair_iff`, `principal_complementaryPair` and
+  `hiddenCountWith_complementaryPair`: the example `[f^s(x₀), f^{s̄}(x₁)]`, the principal unifier
+  `x₀ ↦ x₁` of its pair, which is the core's `Term.single 0 (.var 1)`, and its one hidden
+  parameter.
+* `PlacedLabelledConfiguration.hiddenCount_labelSelf_complementaryPair` and
+  `contract_labelSelf_complementaryPair_isSome`, and
   `hiddenWeightSystem_isMatching_complementaryPair`: the example, labelled by itself.
 * `hiddenWeightSystem_unitary_iff`: **(U) exactly when `q = 0` or `q = 1`**.
 * `hiddenWeightSystem_axioms`: **the first sentence of Theorem 6.14(1)**.
@@ -65,12 +69,12 @@ and `PlacedList.itemVars`, `mem_itemVars` and `hiddenCountWith`
 `label_of_contract_eq_some` and `positions_of_contract_eq_some`
 (`PlacedLabelledConfiguration.lean`). From
 `TranscendentalSyntaxMathlib/ContractionSystems/`: `LinearContractionSystem` with the fields
-`Compl`, `compl_symm`, `mul`, `contract` and `positions_contract`, and `IsMatching`, `TypesKept`,
-`Natural`, `Local`, `Staged` and `Unitary`; and `pairSupport` and `mem_pairSupport`
-(`ContractionSystem.lean`).
+`Compl`, `compl_symm`, `mul`, `contract` and `positions_contract`, and `IsMatching`,
+`isMatching_singleton`, `TypesKept`, `Natural`, `Local`, `Staged` and `Unitary`; and `pairSupport`
+and `mem_pairSupport` (`ContractionSystem.lean`).
 The core declarations used are `FiniteUnification.Principal`, `FiniteUnification.Solves`,
 `Item.literal`, `Item.subst`, `Item.vars`, `Literal.mk`, `Sign`, `Sign.flip`, `Sign.flip_ne`,
-`Sign.pos`, `Term`, `Term.subst`, `Term.subst_var` and `Term.var`.
+`Sign.pos`, `Term`, `Term.single`, `Term.single_factorization`, `Term.subst` and `Term.var`.
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
 statements of those listed or in the definitions that Lean unfolds.
@@ -99,11 +103,14 @@ noncomputable def hiddenWeightSystem (q : k) :
 
 variable {k Symbol Pos} {q : k}
 
+/-- The contraction of `Confs_q`: `C ⋆_q N = q^{hid(C, N)} C ⋆ N`, where `C ⋆ N` is one labelled
+configuration with coefficient `1`, or `0`. -/
 theorem hiddenWeightSystem_contract (C : PlacedLabelledConfiguration Symbol Pos)
     (N : Finset (Sym2 Pos)) :
     (hiddenWeightSystem k Symbol Pos q).contract C N =
       q ^ C.hiddenCount N • optionSingle k (C.contract N) := rfl
 
+/-- The product of `Confs_q` is that of stellar resolution. -/
 theorem hiddenWeightSystem_mul (C C' : PlacedLabelledConfiguration Symbol Pos) :
     (hiddenWeightSystem k Symbol Pos q).mul C C' = C * C' := rfl
 
@@ -184,13 +191,24 @@ def complementaryPair (p r : Pos) (s : Sign) (f : Symbol) : PlacedList Symbol Po
 
 variable {p r : Pos} {s : Sign} {f : Symbol}
 
+/-- The item at `p` is `f^s(x₀)`. -/
 theorem item_complementaryPair_left :
     (complementaryPair p r s f).item p = .literal ⟨s, f, .var 0⟩ :=
   ite_eq_left rfl
 
+/-- The item at `r` is `f^{s̄}(x₁)`, when `p ≠ r`. -/
 theorem item_complementaryPair_right (hpr : p ≠ r) :
     (complementaryPair p r s f).item r = .literal ⟨s.flip, f, .var 1⟩ :=
   ite_eq_right hpr.symm
+
+/-- The pair `{p, r}` lies on the positions of the example. -/
+theorem pairSupport_subset_complementaryPair :
+    pairSupport {s(p, r)} ⊆ (complementaryPair p r s f).positions := fun a ha => by
+  obtain ⟨P, hP, ha⟩ := mem_pairSupport.1 ha
+  rw [Finset.mem_singleton.1 hP] at ha
+  rcases Sym2.mem_iff.1 ha with rfl | rfl
+  · exact Finset.mem_insert_self _ _
+  · exact Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
 
 /-- The arguments of the two items after a substitution `ρ` are `ρ x₀` and `ρ x₁`. -/
 theorem arg_complementaryPair_subst (hpr : p ≠ r) (ρ : ℕ → Term Symbol) {a : Pos}
@@ -222,45 +240,46 @@ theorem solves_complementaryPair_iff (hpr : p ≠ r) {ρ : ℕ → Term Symbol} 
       · exact hc.trans h.symm
     rw [key a ha, key b hb]
 
-/-- The substitution `x₀ ↦ x₁`, a principal unifier of `x₀ = x₁`. -/
-def pairUnifier : ℕ → Term Symbol := fun v => if v = 0 then .var 1 else .var v
-
-theorem principal_pairUnifier (hpr : p ≠ r) :
-    Principal ((complementaryPair p r s f).equations {s(p, r)}) pairUnifier := by
-  refine ⟨(solves_complementaryPair_iff hpr).2 rfl, fun ρ hρ => ⟨ρ, fun x => ?_⟩⟩
-  by_cases hx : x = 0
-  · subst hx
-    exact (solves_complementaryPair_iff hpr).1 hρ
-  · simp only [pairUnifier, hx, ↓reduceIte, Term.subst_var]
+/-- The substitution `x₀ ↦ x₁`, the core's `Term.single 0 (.var 1)`, is a principal unifier of the
+equation `x₀ = x₁` of the pair: every unifier factors through it (`Term.single_factorization`). -/
+theorem principal_complementaryPair (hpr : p ≠ r) :
+    Principal ((complementaryPair p r s f).equations {s(p, r)}) (Term.single 0 (.var 1)) :=
+  ⟨(solves_complementaryPair_iff hpr).2 rfl, fun ρ hρ =>
+    Term.single_factorization 0 (.var 1) ρ ((solves_complementaryPair_iff hpr).1 hρ)⟩
 
 /-- **The example has one hidden parameter**: `x₀` and `x₁` both become `x₁`, and no position is
 left after the contraction. -/
 theorem hiddenCountWith_complementaryPair (hpr : p ≠ r) :
-    (complementaryPair p r s f).hiddenCountWith {s(p, r)} pairUnifier = 1 := by
+    (complementaryPair p r s f).hiddenCountWith {s(p, r)} (Term.single 0 (.var 1)) = 1 := by
   have key : ∀ a ∈ (complementaryPair p r s f).positions,
-      (((complementaryPair p r s f).item a).subst pairUnifier).vars = [1] := fun a ha => by
+      (((complementaryPair p r s f).item a).subst (Term.single 0 (.var 1))).vars = [1] := by
+    intro a ha
     have ha' : a ∈ s(p, r) := by
       rcases Finset.mem_insert.1 ha with rfl | ha
       · exact Sym2.mem_mk_left _ _
       · rw [Finset.mem_singleton.1 ha]
         exact Sym2.mem_mk_right _ _
     rw [Item.vars_eq_arg_vars, Item.arg_subst]
-    rcases arg_complementaryPair_subst hpr pairUnifier ha' with h | h <;> rw [h] <;> rfl
-  have hP : ((complementaryPair p r s f).subst pairUnifier).itemVars = {1} := by
+    rcases arg_complementaryPair_subst hpr (Term.single 0 (.var 1)) ha' with h | h <;>
+      rw [h] <;> rfl
+  have hP : ((complementaryPair p r s f).subst (Term.single 0 (.var 1))).itemVars = {1} := by
     ext y
     rw [mem_itemVars, Finset.mem_singleton]
     constructor
     · rintro ⟨a, ha, hy⟩
-      rw [show ((complementaryPair p r s f).subst pairUnifier).item a =
-        ((complementaryPair p r s f).item a).subst pairUnifier from rfl, key a ha] at hy
+      rw [show ((complementaryPair p r s f).subst (Term.single 0 (.var 1))).item a =
+        ((complementaryPair p r s f).item a).subst (Term.single 0 (.var 1)) from rfl,
+        key a ha] at hy
       exact List.mem_singleton.1 hy
     · rintro rfl
       refine ⟨p, Finset.mem_insert_self p {r}, ?_⟩
-      rw [show ((complementaryPair p r s f).subst pairUnifier).item p =
-        ((complementaryPair p r s f).item p).subst pairUnifier from rfl,
+      rw [show ((complementaryPair p r s f).subst (Term.single 0 (.var 1))).item p =
+        ((complementaryPair p r s f).item p).subst (Term.single 0 (.var 1)) from rfl,
         key p (Finset.mem_insert_self p {r})]
       exact List.mem_singleton_self 1
-  have hR : ((complementaryPair p r s f).contractWith {s(p, r)} pairUnifier).itemVars = ∅ := by
+  have hR :
+      ((complementaryPair p r s f).contractWith {s(p, r)} (Term.single 0 (.var 1))).itemVars =
+        ∅ := by
     refine Finset.eq_empty_of_forall_notMem fun y hy => ?_
     obtain ⟨a, ha, -⟩ := mem_itemVars.1 hy
     obtain ⟨ha, haN⟩ := Finset.mem_sdiff.1 ha
@@ -277,19 +296,11 @@ namespace PlacedLabelledConfiguration
 
 variable {p r : Pos} {s : Sign} {f : Symbol}
 
-theorem pairSupport_subset_complementaryPair :
-    pairSupport {s(p, r)} ⊆ (PlacedList.complementaryPair p r s f).positions := fun a ha => by
-  obtain ⟨P, hP, ha⟩ := mem_pairSupport.1 ha
-  rw [Finset.mem_singleton.1 hP] at ha
-  rcases Sym2.mem_iff.1 ha with rfl | rfl
-  · exact Finset.mem_insert_self _ _
-  · exact Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
-
 /-- The example, labelled by itself, has one hidden parameter along its pair. -/
 theorem hiddenCount_labelSelf_complementaryPair (hpr : p ≠ r) :
     (PlacedList.complementaryPair p r s f).labelSelf.toConfiguration.hiddenCount {s(p, r)} = 1 :=
-  (PlacedConfiguration.hiddenCount_mk_of_principal pairSupport_subset_complementaryPair
-    (PlacedList.principal_pairUnifier hpr)).trans
+  (PlacedConfiguration.hiddenCount_mk_of_principal PlacedList.pairSupport_subset_complementaryPair
+    (PlacedList.principal_complementaryPair hpr)).trans
       (PlacedList.hiddenCountWith_complementaryPair hpr)
 
 /-- The example, labelled by itself, contracts along its pair. -/
@@ -318,10 +329,8 @@ theorem hiddenWeightSystem_isMatching_complementaryPair {p r : Pos} (hpr : p ≠
     simp only [PlacedLabelledList.toConfiguration, PlacedList.labelSelf, hp, hr, ↓reduceIte]
     rw [PlacedList.item_complementaryPair_left, PlacedList.item_complementaryPair_right hpr]
     exact ⟨_, _, rfl, rfl, (Sign.flip_ne s).symm, rfl, Term.var, fun _ => .var 0, rfl⟩
-  refine ⟨fun P hP => ?_, fun P hP Q hQ hPQ =>
-    absurd ((Finset.mem_singleton.1 hP).trans (Finset.mem_singleton.1 hQ).symm) hPQ⟩
-  rw [Finset.mem_singleton.1 hP]
-  refine ⟨Sym2.mk_isDiag_iff.not.2 hpr, fun a ha => ?_, fun a ha b hb hab => ?_⟩
+  refine (hiddenWeightSystem k Symbol Pos q).isMatching_singleton
+    ⟨Sym2.mk_isDiag_iff.not.2 hpr, fun a ha => ?_, fun a ha b hb hab => ?_⟩
   · rcases Sym2.mem_iff.1 ha with rfl | rfl
     · exact hp
     · exact hr
