@@ -44,12 +44,13 @@ and the counting that follows it.
 
 Package declarations used: `Series.LiesOn`, `Series.single`, `Series.single_apply_ne_zero_iff`,
 `Series.single_apply_self`, `signedOn`, `flipSigns`, `Configuration.leafSet`,
-`Configuration.literalCount_eq_countAt_out`, `Configuration.head_mem_heads`, `countAt`,
-`exists_getElem?_of_countAt_pos`, `countAt_pos_of_getElem?`, `eq_of_countAt_le_one`, `CountIndex`,
-`countProgramme`, `countLabel`, `labelCount`, `exists_index_of_labelCount_pos`,
-`eq_of_labelCount_le_one`, `labelCount_pos_of_getElem?`, `LeafLink`, `exists_leafLink`,
-`LeafLink.eq_point`, `literal_of_label_none`, `literal_of_label_some`, `link_literals` (from
-`LeafLinks` and `RecordsCount`); `Programme.classWeight`, `groupoidWeight`, `interactionWeight`,
+`Configuration.head_mem_heads`, `exists_getElem?_of_countAt_pos`, `countAt_pos_of_getElem?`,
+`eq_of_countAt_le_one`, `CountIndex`, `countProgramme`, `countLabel`, `labelCount`,
+`exists_index_of_labelCount_pos`, `eq_of_labelCount_le_one`, `labelCount_pos_of_getElem?`,
+`LeafLink`, `exists_leafLink`, `LeafLink.eq_point`, `literal_of_label_none`,
+`literal_of_label_some`, `link_literals` (from `LeafLinks` and `RecordsCount`);
+`Configuration.literalCount_eq_countAt_out`, `countAt` (from `AtOne.Series`);
+`Programme.classWeight`, `groupoidWeight`, `interactionWeight`,
 `InstanceIso`, `InstanceIso.autCard`, `InstanceIso.autCard_eq_one_iff`,
 `isomorphic_iff_nonempty_instanceIso`, `linksAtInstances_of_admissible` (from `Weights` and
 `Automorphisms`). Core declarations used: `Interaction.Accepted`, `Interaction.Iso`,
