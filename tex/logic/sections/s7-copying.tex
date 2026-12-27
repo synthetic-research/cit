@@ -189,10 +189,10 @@ with $x \circ \varphi = x$; we write $\Point(R, \varphi)$ and $\Test(R,
   $\mathrm{L}(\Psi)$ nor $\mathrm{G}(\Psi)$ is an \intv\ type, for any object $\Psi$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: at 0c4ce46c, (1) but the duals, for every monoidal
-% category C in place of Prog: its Karoubi envelope is monoidal, the tensor
-% product of (R, phi) and (S, psi) being R tensor S with the idempotent phi
-% tensor psi, Contraction.KaroubiMonoidal.tensor_X and
+% status: partly Lean: (1). At 0c4ce46c, for every monoidal category C in
+% place of Prog: its Karoubi envelope is monoidal, the tensor product of
+% (R, phi) and (S, psi) being R tensor S with the idempotent phi tensor psi,
+% Contraction.KaroubiMonoidal.tensor_X and
 % Contraction.KaroubiMonoidal.tensor_p, the unit being I with id_I,
 % Contraction.KaroubiMonoidal.tensorUnit_X' and
 % Contraction.KaroubiMonoidal.tensorUnit_p', and the structure isomorphisms
@@ -213,14 +213,35 @@ with $x \circ \varphi = x$; we write $\Point(R, \varphi)$ and $\Test(R,
 % Contraction.KaroubiMonoidal.toKaroubiBraided; and the morphisms from and to
 % the unit are the points u of R with phi u = u and the tests x of R with
 % x phi = x, as above, Contraction.KaroubiMonoidal.pointEquiv and
-% Contraction.KaroubiMonoidal.testEquiv. So it holds for the paper's own
-% Prog on its interfaces in the infinite set Sym,
-% Contraction.AtOne.InterfaceProg, in which id_I = 0,
-% Contraction.AtOne.InterfaceProg.scalarEquiv_id, at main 53df42cb, and in
+% Contraction.KaroubiMonoidal.testEquiv. At 47fe442d, when C is rigid, so is
+% its Karoubi envelope, Contraction.KaroubiMonoidal.rigidCategory: the left
+% dual of (R, phi) is the left dual of R with the left adjoint mate phi* of
+% phi, Contraction.KaroubiMonoidal.leftDual_X and
+% Contraction.KaroubiMonoidal.leftDual_p, its unit is (phi* tensor phi) after
+% cup_R and its counit cap_R after (phi tensor phi*),
+% Contraction.KaroubiMonoidal.coevaluation_leftDual_f_eq_tensorHom and
+% Contraction.KaroubiMonoidal.evaluation_leftDual_f_eq_tensorHom, and on the
+% full subcategory C the duals are those of C,
+% Contraction.KaroubiMonoidal.toKaroubi_leftDual,
+% Contraction.KaroubiMonoidal.coevaluation_toKaroubi_leftDual_f,
+% Contraction.KaroubiMonoidal.evaluation_toKaroubi_leftDual_f,
+% Contraction.KaroubiMonoidal.toKaroubi_rightDual,
+% Contraction.KaroubiMonoidal.coevaluation_toKaroubi_rightDual_f and
+% Contraction.KaroubiMonoidal.evaluation_toKaroubi_rightDual_f. So (1) holds,
+% compact closure included, for the paper's own Prog on its interfaces in
+% the infinite set Sym, Contraction.AtOne.InterfaceProg, which is symmetric
+% and rigid, Contraction.AtOne.InterfaceProg.symmetricCategory and
+% Contraction.AtOne.InterfaceProg.rigidCategory, in which id_I = 0,
+% Contraction.AtOne.InterfaceProg.scalarEquiv_id, the left dual of R is R*,
+% Contraction.AtOne.InterfaceProg.leftDual_eq, and the left adjoint mate of
+% phi is its transpose,
+% Contraction.AtOne.InterfaceProg.transpose_eq_leftAdjointMate, the series
+% phi read with its sides exchanged, so a morphism R* -> R*,
+% Contraction.AtOne.InterfaceProg.toSym_transpose, at main 53df42cb; and in
 % which, read in Sym along any placement of the symbols, phi tensor psi is
 % phi + psi, with phi and psi read along the placements that it gives their
 % symbols, Contraction.AtOne.InterfaceProg.toSym_tensorHom, at 0c4ce46c. By
-% hand: the duals and compact closure in (1), (2) and (3).
+% hand: (2) and (3).
 
 The Karoubi envelope of a compact closed category is compact closed:
 its structure maps, composed with idempotents, serve, and the transpose
