@@ -1,8 +1,5 @@
-import TranscendentalSyntaxMathlib.Width.MarkedContexts
 import TranscendentalSyntaxMathlib.Width.StableBounds
 import TranscendentalSyntaxMathlib.Width.StableWalks
-import TranscendentalSyntaxMathlib.Width.TreeCoverings
-import TranscendentalSyntaxMathlib.Width.TreeSummaries
 
 /-!
 # Row 8: stable after `k` rounds
@@ -65,8 +62,8 @@ Uses, from the core: `Clause`. From this package: `Width/AddressTrees.lean` (`Ad
 and `StableAfter`), `Width/StableBounds.lean` (`length_stableProfilesOf`, `mem_stableProfilesOf`,
 `stableBound`, `stableBoundOf`, `stableBoundOf_eq`, `stableEta`, `stableEtaOf`, `stableN`,
 `stableProfilesOf` and `sum_edgeBound_localEdges_le`), `Width/StableScheme.lean`
-(`length_linkEdges`, `placedEdge_gain`, `stableGain`, `stableScheme` and
-`sum_edgeBound_stableLinkEdges`), `Width/StableValues.lean`
+(`length_linkEdges_stable`, `placedEdge_gain`, `stableGain`, `stableScheme` and
+`sum_edgeBound_linkEdges_stable`), `Width/StableValues.lean`
 (`AddressTree.gainOf_closingEdges_stable`), `Width/StableWalks.lean`
 (`AddressTree.exists_stablePath`), `Width/StackRounds.lean` (`StableAfter.stackJoined`),
 `Width/StepCycleDecision.lean` (`maxPositionsOnROf_eq`), `Width/TreeCoverings.lean`
@@ -97,7 +94,7 @@ theorem natAbs_markedGain_stable_le {idx : List ι} (hidx : ∀ j, j ∈ idx)
     {k : Nat} (hT : T.addresses.Nodup) :
     (T.markedGain (stableScheme P R k) m).natAbs ≤ T.addresses.length * stableEtaOf P R idx := by
   refine natAbs_markedGain_le_of_own hT fun a _ => (natAbs_ownGain_le a).trans ?_
-  rw [pairEdges, sum_edgeBound_stableLinkEdges, Nat.add_zero]
+  rw [pairEdges, sum_edgeBound_linkEdges_stable, Nat.add_zero]
   exact sum_edgeBound_localEdges_le hidx k _
 
 end AddressTree
@@ -135,7 +132,7 @@ theorem stable_satisfiesH_iff [DecidableEq ι] {idx : List ι} (hidx : ∀ j, j 
       ((List.toFinset_card_le _).trans (length_stableProfilesOf k).le)
       (fun a ha ha₀ => AddressTree.profile_mem hp hlen hs
         (fun q r s₀ s₁ hq hr h₀ h₁ => List.mem_toFinset.mpr
-          (mem_stableProfilesOf hidx hq (hr.trans (length_linkEdges _ _ _ _)) h₀ h₁)) ha ha₀)
+          (mem_stableProfilesOf hidx hq (hr.trans (length_linkEdges_stable _ _ _ _)) h₀ h₁)) ha ha₀)
       (fun q hq g c₀ x' hr => by
         obtain ⟨hT', hp', hm'⟩ := AddressTree.cut_invariant hT hp hm hq
         exact AddressTree.gainOf_closingEdges_stable hH hT' hp' hm' hr)

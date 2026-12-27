@@ -20,9 +20,9 @@ some edges being allowed in one direction only.
   placed on its link (`SlotEdge`), chosen in an allowed direction.
 * **Walk markings** (`exists_walkMarking`, `exists_walkMarking_valid`): a path, in any graph on
   the local vertices of the addresses, each of whose steps is a placed edge taken in its
-  direction, gives a valid marking whose only source is the start of the path and whose only sink
-  is its end; its chosen edges are, up to order, one placed edge for each step of the path, so
-  that its gain is the sum of the gains of the steps (`gainOf_eq_sum_of_ends`).
+  direction, gives a valid marking with at most one source and at most one sink; its chosen edges
+  are, up to order, one placed edge for each step of the path, so that its gain is the sum of the
+  gains of the steps (`gainOf_eq_sum_of_ends`).
 * **Gains of addresses** (`natAbs_ownGain_le`, `natAbs_markedGain_le_of_own`): an address gains at
   most the sum of the largest gains of the local edges of its index and of the link edges of its
   link, and a marked tree at most its number of addresses times a bound on these.
@@ -60,13 +60,8 @@ variable {E : Type x}
 `pot` at its start, `l` gains at most as much as its edges with these differences as gains. -/
 theorem gainOf_le_gainOf_map (pot : E → Int) :
     ∀ {l : List (E × E × Int)}, (∀ e ∈ l, e.2.2 ≤ pot e.2.1 - pot e.1) →
-      gainOf l ≤ gainOf (l.map fun e => (e.1, e.2.1, pot e.2.1 - pot e.1))
-  | [], _ => le_refl _
-  | e :: l, h => by
-    have ih := gainOf_le_gainOf_map pot fun e' he' => h e' (List.mem_cons_of_mem e he')
-    have he := h e List.mem_cons_self
-    simp only [gainOf, List.map_cons, List.sum_cons] at ih ⊢
-    omega
+      gainOf l ≤ gainOf (l.map fun e => (e.1, e.2.1, pot e.2.1 - pot e.1)) :=
+  fun h => by simpa only [gainOf, List.map_map, Function.comp_def] using List.sum_le_sum h
 
 variable [DecidableEq E]
 
@@ -98,12 +93,8 @@ end Potential
 the gain of `l` is the sum of `g` over the pairs of ends. -/
 theorem gainOf_eq_sum_of_ends {E : Type x} (g : E → E → Int) :
     ∀ {l : List (E × E × Int)}, (∀ e ∈ l, e.2.2 = g e.1 e.2.1) →
-      gainOf l = ((l.map fun e => (e.1, e.2.1)).map fun q => g q.1 q.2).sum
-  | [], _ => rfl
-  | e :: l, h => by
-    have ih := gainOf_eq_sum_of_ends g fun e' he' => h e' (List.mem_cons_of_mem e he')
-    simp only [gainOf, List.map_cons, List.sum_cons] at ih ⊢
-    rw [ih, h e List.mem_cons_self]
+      gainOf l = ((l.map fun e => (e.1, e.2.1)).map fun q => g q.1 q.2).sum :=
+  fun h => by rw [gainOf, List.map_map, List.map_congr_left h]; rfl
 
 /-! ## One more local choice -/
 
@@ -197,9 +188,10 @@ theorem ends_of_pick_local {e : SchemeEdge V} {a : List α} {d : Bool} {v v' : L
 omit [DecidableEq α] [DecidableEq V] in
 /-- **A path gives a marking**: for a path in any graph on the local vertices, each of whose steps
 is a placed edge taken in its direction, a marking that chooses, for each step, a placed edge
-along it. Its records and its local choices have one choice for each edge; a choice that is made
-is in an allowed direction, along an edge whose placed ends lie on the path; and its chosen edges
-are, up to order, placed edges `l`, one for each step of the path. -/
+along it. Its records and its local choices have one choice for each edge; a choice made in a
+record is in an allowed direction; every choice that is made is along an edge whose placed ends
+lie on the path; and its chosen edges are, up to order, placed edges `l`, one for each step of
+the path. -/
 theorem exists_walkMarking (hT : T.addresses.Nodup) {G : SimpleGraph (List α × V)}
     {y₀ y₁ : List α × V} (p : G.Walk y₀ y₁) (hp : p.IsPath)
     (hdir : ∀ dd ∈ p.darts, ∃ k, T.PlacedEdge K (dd.fst, dd.snd, k)) :
@@ -334,9 +326,9 @@ theorem exists_walkMarking (hT : T.addresses.Nodup) {G : SimpleGraph (List α ×
 
 /-- **A path is a valid marking from its start to its end**: in a well-formed tree, for a path in
 any graph on the local vertices, each of whose steps is a placed edge taken in its direction, some
-marking is valid, has its start as its only source and its end as its only sink, has records of
-one choice for each link edge, and has as its chosen edges, up to order, placed edges `l`, one for
-each step of the path. -/
+marking is valid, has at most one source and at most one sink, has records of one choice for each
+link edge, and has as its chosen edges, up to order, placed edges `l`, one for each step of the
+path. -/
 theorem exists_walkMarking_valid (hT : T.WellFormed) {G : SimpleGraph (List α × V)}
     {y₀ y₁ : List α × V} (p : G.Walk y₀ y₁) (hp : p.IsPath)
     (hdir : ∀ dd ∈ p.darts, ∃ k, T.PlacedEdge K (dd.fst, dd.snd, k)) :
