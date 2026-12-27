@@ -9,9 +9,9 @@ section by section; the status line of each result, where it appears, is
 the authority. Two folders accompany the source of this paper. The folder
 \texttt{record} lists the Lean declarations that the status lines name,
 at commit \texttt{603d9447} of the main branch of the Lean library of
-this series or at the later commit that the status line gives: $180$ of
+this series or at the later commit that the status line gives: $202$ of
 them with what each states in the terms of this paper and where its
-scope differs from the statement of the paper, and the $76$ others with
+scope differs from the statement of the paper, and the $87$ others with
 their places; it also describes each computed
 check, with its counts and the time of one run. The folder
 \texttt{checks} holds the $51$ scripts of the checks and their recorded
@@ -134,15 +134,35 @@ Lean & Computed & By hand\\
   ground unifiers of a matching within a height, by its cells; fixed
   heights, through tree coverings and the summaries of tree matchings;
   the address automaton, the subterms that its runs denote, the paths
-  and cycles that realise them, and the pumping of its stacks; (H) and
-  $\Hd{2\size{P}}$ in rows $2$ and $4$, through the sites that the
+  and cycles that realise them, and the pumping of its stacks; the
+  closings and grafts of marked contexts, Lemma~\ref{frag:lem-marked};
+  (H) and $\Hd{2\size{P}}$ in rows $2$ and $4$, through the sites that the
   automaton's runs reach and pruned unifiers, and the decisions of rows
   $2$ and $4$; the factors of pure terms, with
   Lemma~\ref{frag:lem-right-factors} for pure terms, and the bound and
   the decisions of row $5$, through the letter programme, which lies in
   row $2$;
+  (H) and $\Hd{d}$ in row $6$, for a $d$ computed from the clauses, by
+  shortening the words of the values along the free links, and the
+  decisions of row $6$;
+  (H) and $\Hd{d_7(P)}$ in row $7$, given letters with the properties of
+  row $7$, through the levels of the values along the free bindings and
+  the gains of marked paths, and the decisions of row $7$ for given
+  letters; rounds as stacks, Lemma~\ref{frag:lem-stack-rounds}, in both
+  directions; (H) and $\Hd{d_8(P, k)}$ in row $8$
+  for a programme stable after $k$ rounds, through the strict edges of
+  the $k$-graph and the gains of marked chains, and the decision of (H)
+  in row $8$ under that hypothesis; Proposition~\ref{frag:prop-rounds}:
+  under $\Hd{k}$, stability after $k$ rounds and $\equiv_k = \sim$ on
+  every matching, through the values along the stacks, and, under (H),
+  $\UH$ exactly when the programme is stable after some number of
+  rounds;
   (H) and $\Hd{4\size{P} - 1}$ in row $11$, whose runs have
   at most one internal switch, and the decisions of row $11$;
+  (H) and $\Hd{d}$ in rows $9$ and $12$, for a $d$ computed from the
+  clauses, through the transfers along routes and the identification of
+  the instances of one index, position and transfer, and the decisions
+  of rows $9$ and $12$;
   the bound from the connected matchings of cycle rank~$1$, and from the
   matchings of closed walks of steps when each index has at most two
   positions on~$R$; (H) and $\Hd{d_{10}(P)}$ in row~$10$, and the
@@ -164,7 +184,7 @@ Lean & Computed & By hand\\
   the tokens of the levels, and (b) $\iff$ (c) $\iff$ (d) $\iff$ (e)
   of Theorem~\ref{frag:thm-doubling}(1), the value and the bounds of
   $L$ in its part (2), and the bounds $r + L + 1$ and, in its second
-  case, $r + L$ on the least $d$ ($95$).
+  case, $r + L$ on the least $d$ ($117$).
   & The decision procedures for (H) on the fragments, the codings of
   Post's correspondence problem, folding and rounds, the computed
   ring heights of two clauses, the levels and heights of
@@ -175,7 +195,12 @@ Lean & Computed & By hand\\
   with halving slots, among them a counter ($25$ scripts).
   & Every other theorem of the section, and the parts of those named here
   that their status lines leave by hand: among them the costs of the
-  rows, and the other rows of Theorem~\ref{thm:fragments}.\\[4pt]
+  rows, the printed bound $d_6(P)$ of row $6$ with its letter automaton,
+  the letters of row $7$, how they are found and that they are unique,
+  whether a programme is stable after $k$ rounds, and that stability
+  makes $\equiv_k$ the relation $\sim$ of every matching, not only of
+  every tree matching, the printed bounds $d_9(P)$ and $d_{12}(P)$ of
+  rows $9$ and $12$, and the other rows of Theorem~\ref{thm:fragments}.\\[4pt]
 \multicolumn{3}{@{}l}{\emph{Section~\ref{sec:types}, \nameref{sec:types}}}\\*[2pt]
   None.
   & Feasible sets, cover numbers and $\mathrm{lb}(E)$ of the $35$ small

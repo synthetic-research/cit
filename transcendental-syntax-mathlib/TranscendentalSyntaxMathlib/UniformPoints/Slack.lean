@@ -44,6 +44,11 @@ model in place of the product (in the model of the series at 1 under the product
   `SlackInterpretation.sum_mem_seqTests_map_leaf`): a point of a formula without pars with
   distinct leaves is a sum of points of its leaves, and a sum of tests of leaves is a test of the
   sequent of those leaves.
+* **The focus** (`SlackInterpretation.type_congr`, `SlackInterpretation.seqPoints_cons_congr`):
+  two interpretations, at any two foci, with the same points and tests at the leaves give every
+  formula the same type and every nonempty sequent the same points; only the points of the empty
+  sequent depend on the focus (Paper III at main 53df42cb, the proof of Theorem 8.29 (LOG-468),
+  item (2): "maps do not depend on the focus").
 * **Uniform points** (`slackUniformPoints`): the points of the type of a sequent in every
   interpretation of a given class.
 
@@ -438,6 +443,44 @@ theorem sum_mem_seqTests_map_leaf (f : Sym → Ser) :
     rw [List.map_cons, List.map_cons, List.sum_cons, seqTests_cons]
     exact Set.add_mem_add (h a (List.mem_cons.2 (Or.inl rfl)))
       (sum_mem_seqTests_map_leaf f fun b hb => h b (List.mem_cons.2 (Or.inr hb)))
+
+end SlackInterpretation
+
+/-! ## The focus -/
+
+namespace SlackInterpretation
+
+variable [DecidableEq Sym] {s : Sym → Sign} {q q' : Ser → Prop}
+
+/-- **The types of the formulas do not depend on the focus** (Paper III at main 53df42cb, the
+proof of Theorem 8.29 (LOG-468), item (2): "maps do not depend on the focus"): two
+interpretations, at any two foci, with the same points and tests at the leaves give every formula
+the same points and tests. -/
+theorem type_congr {T : SlackInterpretation q s} {T' : SlackInterpretation q' s}
+    (hp : T.leafPoints = T'.leafPoints) (ht : T.leafTests = T'.leafTests) :
+    ∀ F : Formula Sym, T.type F = T'.type F
+  | .leaf a => by simp only [type, hp, ht]
+  | .tensor G H => by simp only [type, type_congr hp ht G, type_congr hp ht H]
+  | .par G H => by simp only [type, type_congr hp ht G, type_congr hp ht H]
+
+/-- **The points of a nonempty sequent do not depend on the focus**: two interpretations, at any
+two foci, with the same points and tests at the leaves have the same points of every nonempty
+sequent, as only the points of the empty sequent are asked to be accepted by the focus. -/
+theorem seqPoints_cons_congr {T : SlackInterpretation q s} {T' : SlackInterpretation q' s}
+    (hp : T.leafPoints = T'.leafPoints) (ht : T.leafTests = T'.leafTests) (G : Formula Sym)
+    (Γ : List (Formula Sym)) : T.seqPoints (G :: Γ) = T'.seqPoints (G :: Γ) := by
+  have hpts : T.points = T'.points := funext fun F => congrArg Prod.fst (type_congr hp ht F)
+  have htst : T.seqTests = T'.seqTests := funext fun Δ => by
+    show seqTestsOf T.tests Δ = seqTestsOf T'.tests Δ
+    rw [show T.tests = T'.tests from funext fun F => congrArg Prod.snd (type_congr hp ht F)]
+  ext z
+  constructor
+  · rintro ⟨hl, -, hz⟩
+    rw [hpts, htst] at hz
+    exact ⟨hl, fun h => absurd h (List.cons_ne_nil G Γ), hz⟩
+  · rintro ⟨hl, -, hz⟩
+    rw [← hpts, ← htst] at hz
+    exact ⟨hl, fun h => absurd h (List.cons_ne_nil G Γ), hz⟩
 
 end SlackInterpretation
 

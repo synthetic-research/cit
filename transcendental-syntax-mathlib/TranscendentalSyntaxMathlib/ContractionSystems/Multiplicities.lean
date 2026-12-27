@@ -48,8 +48,10 @@ groupoid over `R_k`.
   none by (2) (`symbolSelection_no_execution`).
 
 Lean reads the text as for Theorem 4.18. Selections give marks to every pair of types, read only
-on the complementary pairs. The index set `{1}` of a lone instance is `PUnit`. Part (3) is in
-`Coherence.lean`, but for the renamings and the pseudo-action, by hand, as is the stellar form.
+on the complementary pairs. The index set `{1}` of a lone instance is `PUnit`. Part (3), read as
+the laws (P) and (T1)-(T3) and the rest of the pseudo-action, is in `Coherence.lean`,
+`CoherenceLaws.lean` and `PseudoAction.lean`. The equality of the other composites, with more
+stages or more units, is by hand, as is the stellar form.
 -/
 
 open CategoryTheory

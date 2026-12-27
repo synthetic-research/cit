@@ -30,6 +30,8 @@ configurations, whose monoid algebra is the configuration algebra `Λ(𝕂)`.
 * `term y`: `w(y)/|Aut y|` at the value `v(y)`, in the monoid algebra `k[M]`, with
   `|Aut y| = Nat.card (y ⟶ y)`. `series`: in degree `d`, the sum of the terms of the classes of
   degree `d`, a `finsum`, which is the paper's sum when the groupoid is finite in each degree.
+* `classMap G`: the map that a functor induces on the classes; it is injective when `G` is full
+  (`classMap_injective`), and bijective when `G` is an equivalence (`classMap_bijective`).
 * `series_eq_of_fullyFaithful` (Lemma 4.6(4), abstract form): a fully faithful, essentially
   surjective functor that keeps weights, degrees and values keeps the series;
   `finiteInEachDegree_iff`: one that keeps degrees keeps finiteness in each degree, both ways.
@@ -179,16 +181,21 @@ variable {X X' G}
 theorem classMap_isoClass (y : Y) : classMap G (isoClass y) = isoClass (G.obj y) :=
   isoClass_eq_iff.2 ⟨G.map (nonempty_hom_out y).some⟩
 
+/-- A full functor of groupoids is injective on the classes: the preimage of a morphism between the
+images is a morphism of a groupoid, hence an isomorphism. -/
+theorem classMap_injective [G.Full] : Function.Injective (classMap G) := by
+  intro κ κ' h
+  rw [classMap, classMap, isoClass_eq_iff] at h
+  obtain ⟨f⟩ := h
+  rw [← isoClass_out κ, ← isoClass_out κ', isoClass_eq_iff]
+  exact ⟨G.preimage f⟩
+
 /-- A fully faithful, essentially surjective functor is a bijection on the classes. -/
 theorem classMap_bijective (hG : G.FullyFaithful) [G.EssSurj] :
-    Function.Bijective (classMap G) := by
-  refine ⟨fun κ κ' h => ?_, fun κ' => ?_⟩
-  · rw [classMap, classMap, isoClass_eq_iff] at h
-    obtain ⟨f⟩ := h
-    rw [← isoClass_out κ, ← isoClass_out κ', isoClass_eq_iff]
-    exact ⟨hG.preimage f⟩
-  · exact ⟨isoClass (G.objPreimage κ'.out), (classMap_isoClass _).trans
-      ((isoClass_eq_iff.2 ⟨(G.objObjPreimageIso κ'.out).hom⟩).trans (isoClass_out κ'))⟩
+    Function.Bijective (classMap G) :=
+  haveI := hG.full
+  ⟨classMap_injective, fun κ' => ⟨isoClass (G.objPreimage κ'.out), (classMap_isoClass _).trans
+    ((isoClass_eq_iff.2 ⟨(G.objObjPreimageIso κ'.out).hom⟩).trans (isoClass_out κ'))⟩⟩
 
 theorem natCard_hom_self_map (hG : G.FullyFaithful) (y : Y) :
     Nat.card (G.obj y ⟶ G.obj y) = Nat.card (y ⟶ y) :=
