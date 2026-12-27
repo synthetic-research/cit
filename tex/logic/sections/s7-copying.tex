@@ -189,7 +189,31 @@ with $x \circ \varphi = x$; we write $\Point(R, \varphi)$ and $\Test(R,
   $\mathrm{L}(\Psi)$ nor $\mathrm{G}(\Psi)$ is an \intv\ type, for any object $\Psi$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: at f2035782, (1) but the duals, for every monoidal
+% category C in place of Prog: its Karoubi envelope is monoidal, the tensor
+% product of (R, phi) and (S, psi) being R tensor S with the idempotent phi
+% tensor psi, the unit being I with id_I, and the structure isomorphisms
+% being those of C composed with tensor products of idempotents,
+% Contraction.KaroubiMonoidal.monoidalCategory,
+% Contraction.KaroubiMonoidal.tensor_p and
+% Contraction.KaroubiMonoidal.tensorUnit_p', and symmetric when C is,
+% Contraction.KaroubiMonoidal.symmetricCategory; its scalars are those of C,
+% Contraction.KaroubiMonoidal.scalarEquiv,
+% Contraction.KaroubiMonoidal.scalarEquiv_comp and
+% Contraction.KaroubiMonoidal.scalarEquiv_id; on the full subcategory C its
+% monoidal structure and braiding are those of C, the inclusion being
+% monoidal and braided with identities as comparison maps,
+% Contraction.KaroubiMonoidal.toKaroubiCoreMonoidal and
+% Contraction.KaroubiMonoidal.toKaroubiBraided; and the morphisms from and to
+% the unit are the points u of R with phi u = u and the tests x of R with
+% x phi = x, as above, Contraction.KaroubiMonoidal.pointEquiv and
+% Contraction.KaroubiMonoidal.testEquiv. So it holds for the paper's own
+% Prog on its interfaces in the infinite set Sym,
+% Contraction.AtOne.InterfaceProg, in which, read in Sym, phi tensor psi is
+% phi + psi on interfaces with no common symbol,
+% Contraction.AtOne.InterfaceProg.toSym_tensorHom_of_disjoint, and id_I = 0,
+% Contraction.AtOne.InterfaceProg.scalarEquiv_id, at main 53df42cb. By hand:
+% the duals and compact closure in (1), (2) and (3).
 
 The Karoubi envelope of a compact closed category is compact closed:
 its structure maps, composed with idempotents, serve, and the transpose
