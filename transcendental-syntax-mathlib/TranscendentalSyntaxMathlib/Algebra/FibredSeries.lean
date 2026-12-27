@@ -13,7 +13,9 @@ correspondence*, its steps *Copies* and *Orbits*, in an abstract form.
   `constantCoeff_algebraSeries`: with degrees at least `1` it has no constant term;
   `seriesExp_algebraSeries`: so `e^{μ(X)} = μ(Fam(X))` holds in `A` too;
   `algebraSeries_eq_of_fullyFaithful`: a fully faithful, essentially surjective functor that keeps
-  weights, degrees and values keeps it.
+  weights, degrees and values keeps it; `map_algebraSeries_of_fullyFaithful`: one that keeps
+  degrees, with an injective ring homomorphism of the algebras that carries the term of each object
+  to that of its image, carries it to the series of the target.
 * `sum_classesOver`, `finsum_elements`, `FiniteInEachDegree.elements`,
   `coeff_algebraSeries_elements`: the fibred sum over a category of elements `∫S` of a functor `S`
   to finite sets. Summing `φ(e)/|Aut e|` over the classes of `∫S` over a class `[y]` is summing
@@ -23,8 +25,8 @@ correspondence*, its steps *Copies* and *Orbits*, in an abstract form.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `nonempty_hom_out`, `natCard_hom_out`, `natCard_iso_mul_natCard_aut`, and `ValuedGroupoid` with
-`weight_out`, `value_out`, `term`, `series`, `coeff_series`, `FiniteInEachDegree`, `Keeps`,
-`classMap`, `classMap_bijective`, `degree_classMap` and `natCard_hom_self_map`
+`weight_out`, `value_out`, `degree_out`, `term`, `series`, `coeff_series`, `FiniteInEachDegree`,
+`Keeps`, `classMap`, `classMap_bijective`, `degree_classMap` and `natCard_hom_self_map`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), `ValuedGroupoid.families`,
 `ValuedGroupoid.FiniteInEachDegree.families` and `ValuedGroupoid.seriesExp_series`
 (`TranscendentalSyntaxMathlib/Algebra/FamilySeries.lean`), and `seriesExp` and `map_seriesExp`
@@ -139,6 +141,35 @@ theorem algebraSeries_eq_of_fullyFaithful {Y' : Type u'} [Groupoid.{v'} Y']
     exact hκ'
   · rw [classMap, X'.algebraTerm_out, algebraTerm, algebraTerm, h.value, h.weight,
       natCard_hom_self_map hG]
+
+/-- A fully faithful, essentially surjective functor that keeps degrees, with an injective ring
+homomorphism of the algebras that carries the term of each object to that of its image, carries
+the series with values in an algebra to that of the target. -/
+theorem map_algebraSeries_of_fullyFaithful {k' A' : Type*} [Field k'] [CommRing A'] [Algebra k' A']
+    {Y' : Type u'} [Groupoid.{v'} Y'] (X' : ValuedGroupoid k' A' Y') (φ : A →+* A')
+    (hφ : Function.Injective φ) {G : Y ⥤ Y'} (hG : G.FullyFaithful) [G.EssSurj]
+    (hdeg : ∀ y, X'.degree (G.obj y) = X.degree y)
+    (hterm : ∀ y, φ (X.algebraTerm y) = X'.algebraTerm (G.obj y)) :
+    PowerSeries.map φ X.algebraSeries = X'.algebraSeries := by
+  have hsum : ∀ g : IsoClasses Y → A, φ (∑ᶠ κ, g κ) = ∑ᶠ κ, φ (g κ) := fun g =>
+    φ.toAddMonoidHom.map_finsum_of_injective hφ g
+  have hsum' : ∀ (p : Prop) (a : p → A), φ (∑ᶠ h, a h) = ∑ᶠ h, φ (a h) := fun _ a =>
+    φ.toAddMonoidHom.map_finsum_of_injective hφ a
+  have hcl : ∀ κ : IsoClasses Y, X'.degree (classMap G κ).out = X.degree κ.out := fun κ => by
+    rw [classMap, X'.degree_out, hdeg]
+  refine PowerSeries.ext fun d => ?_
+  rw [PowerSeries.coeff_map, coeff_algebraSeries, coeff_algebraSeries, hsum]
+  simp only [hsum']
+  refine finsum_mem_eq_of_bijOn (s := {κ : IsoClasses Y | X.degree κ.out = d})
+    (t := {κ' : IsoClasses Y' | X'.degree κ'.out = d}) (classMap G) ⟨fun κ hκ => ?_,
+      fun κ _ κ' _ h' => (classMap_bijective hG).1 h', fun κ' hκ' => ?_⟩ fun κ _ => ?_
+  · rw [Set.mem_ofPred_eq, hcl]
+    exact hκ
+  · obtain ⟨κ, rfl⟩ := (classMap_bijective hG).2 κ'
+    refine ⟨κ, ?_, rfl⟩
+    rw [Set.mem_ofPred_eq, ← hcl]
+    exact hκ'
+  · rw [classMap, X'.algebraTerm_out, hterm]
 
 end AlgebraSeries
 

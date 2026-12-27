@@ -235,7 +235,16 @@ $\Gamma^s \in \mathcal{A}'$. Then, degree by degree, in $[0, \infty]$,
     \frac{w(\bar\Gamma)}{|\Aut(\bar\Gamma)|}.
 \end{leftdisplay}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: for programmes whose groups are trivial, the union
+% written W + Z, each s_j a renaming of the labelled list of j onto that of
+% k(j) that keeps the labels (Contraction.LabelledRenaming), requirements
+% of Z and Q that agree, and A' the interactions over W + Q accepted on B
+% whose classes lie in a set S: Contraction.mergeClass,
+% Contraction.tsum_groupoidWeight_mergeClass_preimage and, degree by
+% degree, Contraction.tsum_groupoidWeight_mergeClass_degree, with the step
+% on indices Contraction.tsum_groupoidWeight_reindexClass_preimage, at
+% main 94b812d3; by hand: any bijections s_j, any set A' closed under
+% isomorphism, and W with groups, proof in the paper
 
 \begin{proof}
 Isomorphisms keep the indices of the instances of $Z$ and of $Q$ and, the
@@ -310,7 +319,11 @@ In a derivation system, let $u$ be locally finite. Every pattern masked in
 $u$ has a derivation $d$ with $w_u(d) = \infty$ none of whose sources is
 masked in $u$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.DerivationSystem.rerouting, at main 1a6b5fb8.
+% There a derivation system is Contraction.DerivationSystem, with a type of
+% derivations of each pattern, the order not assumed well founded, and the
+% sources of d ∘_q e stated with q added to both sides, so that
+% Contraction.DerivationSystem.src_subst_eq gives src(d) - q + src(e)
 
 \begin{proof}
 Let $d$ be a derivation of $p$ with $w_u(d) = \infty$. If a source $q$ of
@@ -425,7 +438,14 @@ so required. Then $\Gamma$ is accepted on $A$ relative to $\selr$ exactly
 when $\Gamma'$ is relative to $\selr'$, and then the two have the same
 residual, up to variants.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.acceptedRelative_iff_of_sameValues and
+% Contraction.residual_eq_of_sameValues, at main 94b812d3. There the same
+% instances, occurrences, links and values are Contraction.SameValues, the
+% requirements are any sets of literals, an occurrence is required as in
+% Contraction.RequiredRelative, and acceptance relative to a requirement is
+% Contraction.AcceptedRelative, whose admissibility reads the values, which
+% for solvable interactions is the paper's (Programme.admissible_labels_iff);
+% acceptance needs no condition on labels, and the residuals are equal
 
 \begin{proof}
 Connectedness, solvability and the equations read only the links and the

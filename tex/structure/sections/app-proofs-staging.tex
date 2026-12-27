@@ -1338,19 +1338,70 @@ monoid of sets of symbols under union at $X$.
 % Contraction.ContractionSystem.expandUnitRight_isoOverBy,
 % Contraction.ContractionSystem.expandUnitLeft_pos and
 % Contraction.ContractionSystem.expandUnitRight_pos; the three together,
-% Contraction.ContractionSystem.expand_coherence, at main 9da3e6ba; by
-% hand: that the executions form a pseudo-action, that is, that Int_σ
-% keeps the identities and composites of isomorphisms of maps, that the
-% expansions and ι are natural in isomorphisms of maps, that α, λ and ρ
-% are natural in maps,
-% and the laws (P) and (T1)-(T3); and the statement for programmes, proof
-% in the paper. There the second composite is read into
-% Int_{(σ_1 σ_2) σ_3}(X), and the unit composites into Int_σ(X), through
-% the equations of Lemma lem:selection-monoid(1) by the identity on
-% families, matchings, marks, residuals and morphisms,
+% Contraction.ContractionSystem.expand_coherence, at main 9da3e6ba; the
+% coherence conditions of the pseudo-action, that the two ways of
+% re-bracketing four stages by α agree, (P), and the same for three stages
+% with the unit in the middle, first or last, with λ and ρ, (T1)-(T3), for
+% α, λ and ρ through equations of selections,
+% Contraction.ContractionSystem.expandToAssocIso,
+% Contraction.ContractionSystem.expandToUnitLeftIso and
+% Contraction.ContractionSystem.expandToUnitRightIso, with
+% Contraction.ContractionSystem.expandToAssocIso_renames,
+% Contraction.ContractionSystem.expandToUnitLeftIso_renames,
+% Contraction.ContractionSystem.expandToUnitRightIso_renames,
+% Contraction.ContractionSystem.expandToAssocIso_isoOverBy,
+% Contraction.ContractionSystem.expandToUnitLeftIso_isoOverBy and
+% Contraction.ContractionSystem.expandToUnitRightIso_isoOverBy,
+% Contraction.ContractionSystem.pentagonLaw,
+% Contraction.ContractionSystem.middleUnitLaw,
+% Contraction.ContractionSystem.leftUnitLaw and
+% Contraction.ContractionSystem.rightUnitLaw, at main f80273e1, and for
+% the monoid's own products of selections, bracketed to the left,
+% Contraction.ContractionSystem.pentagonLaw_mul,
+% Contraction.ContractionSystem.middleUnitLaw_mul,
+% Contraction.ContractionSystem.leftUnitLaw_mul and
+% Contraction.ContractionSystem.rightUnitLaw_mul, at main ec3dfe3f; the
+% rest of the pseudo-action, that Int_σ keeps the identities and
+% composites of isomorphisms of maps,
+% Contraction.ContractionSystem.intMapIso_refl,
+% Contraction.ContractionSystem.intMapIso_trans and
+% Contraction.ContractionSystem.intMapIso_whisker, with
+% Contraction.MapOver.IsoOverBy.refl, Contraction.MapOver.IsoOverBy.trans,
+% Contraction.MapOver.whiskerIso and Contraction.MapOver.IsoOverBy.whisker,
+% that the expansions and ι are natural in isomorphisms of maps,
+% Contraction.ContractionSystem.expandTo_isoNatural and
+% Contraction.ContractionSystem.loneTo_isoNatural, and that α, λ and ρ are
+% natural in maps, Contraction.ContractionSystem.expandToAssocIso_natural,
+% Contraction.ContractionSystem.expandToUnitLeftIso_natural and
+% Contraction.ContractionSystem.expandToUnitRightIso_natural, at main
+% b3a5384b; the parts of the pseudo-action proved before, that Int_σ keeps
+% the identities and composites of maps, Lemma staging:lem:maps,
+% Contraction.ContractionSystem.intMap_id and
+% Contraction.ContractionSystem.intMap_comp, at main 67ceca11, and that
+% the expansions and ι are equivalences over R_k natural in maps, Theorem
+% thm:marked-stage and Lemma staging:lem:lone,
+% Contraction.ContractionSystem.expand_isEquivalence and
+% Contraction.ContractionSystem.expand_naturality, at main 868a9ec7, and
+% Contraction.ContractionSystem.lone_isEquivalence and
+% Contraction.ContractionSystem.lone_naturality, at main 0cf01c7e, read
+% through equations of selections by
+% Contraction.ContractionSystem.expandTo_naturality, at main 0cf01c7e, and
+% Contraction.ContractionSystem.loneTo_naturality, at main f80273e1; by
+% hand: the statement for programmes, proof in the paper.
+% There α, λ and ρ are the isomorphisms of the proposition; the second
+% composite is read into Int_{(σ_1 σ_2) σ_3}(X), and the unit composites
+% into Int_σ(X), through the equations of Lemma lem:selection-monoid(1) by
+% the identity on families, matchings, marks, residuals and morphisms,
 % Contraction.ContractionSystem.intRelabel; ι is that of Lemma
-% staging:lem:lone for (0, ∅); and the readings of Theorem
-% thm:marked-stage and Lemma staging:lem:lone hold
+% staging:lem:lone for (0, ∅); the laws (P) and (T1)-(T3), four stages,
+% and three stages one of which is the unit, are read at every object,
+% with the products of the selections given by equations, and the
+% equations of Int_σ on composites and identities of maps and those of the
+% naturality of Expand and ι in maps read as identities, eqToHom; the rest
+% of the pseudo-action is read in the same way, at every object, the
+% composites of isomorphisms of maps that Int_σ keeps being β' • β and
+% H ∘ β ∘ L, for maps L and H, with the components H(β_{L z}); and the
+% readings of Theorem thm:marked-stage and Lemma staging:lem:lone hold
 
 \begin{proof}
 Write an object of $\Int_{\sel_3}\Int_{\sel_2}\Int_{\sel_1}(X)$ as

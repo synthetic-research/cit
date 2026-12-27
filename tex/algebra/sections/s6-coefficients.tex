@@ -378,7 +378,52 @@ of $X$ and of $\Int_{B,R}(X)$, carry ground labels; in~(3),
 $\res(\Gamma^\sigma)$ is then $\res(\Gamma)[\nu]$, labelled by its
 values.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: items (1) and (2), with infinitely many positions,
+% Contraction.LabelledProgramme.groundInteractions_isomorphism and
+% Contraction.LabelledProgramme.groundInteractions_classes, with the
+% bijection of (2) from the orbits onto the classes,
+% Contraction.LabelledProgramme.groundClassesEquiv, at main a74a3458;
+% also, an extension, for ground substitutions with values in any set U of
+% ground terms, which gives the part of Proposition
+% coefficients:finite-universe(1) on items (1) and (2),
+% Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset and
+% Contraction.LabelledProgramme.groundInteractions_classes_of_subset,
+% at main a74a3458; item (3), and item (4) without its last sentence, with
+% infinitely many positions,
+% Contraction.LabelledProgramme.groundInteractions_residuals and
+% Contraction.LabelledProgramme.residualGrounding_discreteOpfibration,
+% at main d439970b; the last sentence of item (4), widened, with infinitely
+% many positions, Contraction.LabelledProgramme.not_full_of_hiddenParameter,
+% with the corollary for equivalences in either direction,
+% Contraction.LabelledProgramme.groundings_not_equivalent, at main 5848f398,
+% under the paper's hypotheses (X finite in each degree, some Gamma with
+% hid(Gamma) >= 1); (3) and (4) read with the principal unifier of E(Gamma)
+% that Lean chooses, Contraction.LabelledProgramme.unifier, as the paper reads
+% res(Gamma) with a chosen theta, and hid(Gamma) does not depend on that
+% choice, Contraction.LabelledProgramme.card_hiddenParameters_of_principal;
+% "over Rcat" is up to Contraction.LabelledProgramme.residualTransportIso, a
+% natural isomorphism whose components are the transports, not an equality;
+% widenings of the paper's last sentence, one line each:
+% a full functor, in place of an equivalence, from Int(X^gr) to Int(X)^gr;
+% an isomorphism in Rcat at each object, in place of a natural one;
+% departures, one line each:
+% epsilon is natural by ground instances, not by mu_h and prop:hidden(4);
+% a ground solution is kept by its components sigma_v, as in (1) and (2);
+% residuals are compared by their values at their positions;
+% (3) gives sigma = theta kappa on all the variables, so on Var_Gamma;
+% Contraction.IsDiscreteOpfibration has the paper's lifts, out of p(a);
+% lifts and fibres via the functor of elements of epsilon, not prop:hidden(5);
+% "then an isomorphism" is an isomorphism of categories;
+% the fibres are in bijection with the maps Fin hid(Gamma) -> Herb;
+% last sentence: classes over Gamma_1 bounded by |S_1|, not orbits on S_1;
+% last sentence: fibre of int epsilon, orbits of Aut Gamma, not prop:hidden(5);
+% domain, one line each:
+% infinitely many positions, as for every residual;
+% weights in any field;
+% (3) holds for every solvable interaction, not only for those accepted;
+% "exactly" in (3) and in (4) needs a symbol, which Paper II's nil provides;
+% the last sentence also needs a symbol, and finite hom-sets, as in Paper II;
+% by hand: the sentence on ground labels, proof in the paper
 
 The functor of~(1) is bijective on objects and on morphisms: an
 isomorphism of ground interactions over $X^\gr$ is an isomorphism over $X$
@@ -432,7 +477,43 @@ unifier of $E(\Gamma)$, with which we read $\res(\Gamma)$.
   positions from the lists.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: items (1) to (4), read with the principal unifiers
+% that Lean chooses, Contraction.LabelledProgramme.unifier, theta of E(Gamma)
+% and theta' of E(Gamma'), at main 23aa8bc0: (1)
+% Contraction.LabelledProgramme.parametersEquiv; (2), with infinitely many
+% positions, Contraction.LabelledProgramme.valueVars_residual_subset,
+% Contraction.LabelledProgramme.residualGroundSubst_surjective and
+% Contraction.LabelledProgramme.residualGroundSubstFibreEquiv; the first half
+% of (3), with infinitely many positions,
+% Contraction.LabelledProgramme.card_hiddenParameters_of_principal;
+% at main 6b92fbec, with infinitely many positions, for every isomorphism h
+% of solvable interactions, a morphism of families that carries the links
+% onto the links: the second half of (3),
+% Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image; (4) but
+% its clause on res(h),
+% Contraction.LabelledProgramme.unifier_variableMap_iff,
+% Contraction.LabelledProgramme.parameterBijection_apply,
+% Contraction.LabelledProgramme.valueVars_residual_eq_map,
+% Contraction.LabelledProgramme.hiddenParameters_eq_map,
+% Contraction.LabelledProgramme.parameterBijection_comp and
+% Contraction.LabelledProgramme.valuesMap_solutionOfParameters; for the
+% isomorphisms of Int_{B,R}(X), where res is defined, (4) with its clause on
+% res(h), Contraction.LabelledProgramme.parameterBijection_spec;
+% equalities in (4), one line each:
+% "onto", for Par_res and the hidden parameters, is one of finite sets;
+% "as maps" is one of bijections, so of functions on Par(Gamma);
+% the clause on res(h) is one of functions on Par_res(Gamma);
+% departures, one line each:
+% a ground solution is kept by its components sigma_v;
+% a map nu from Par(Gamma) is read as a substitution that fixes the rest;
+% with another theta, Par and Par_res are read from the values e[theta];
+% the fibres are in bijection with the maps Fin hid(Gamma) -> Herb;
+% mu_h is read on terms as mu_h on Par(Gamma), extended by the identity;
+% the images in (4) are taken under a chosen permutation extending mu_h;
+% domain, one line each:
+% infinitely many positions for (2), (3) and (4), as for every residual;
+% "onto" in (2) needs a symbol, which Paper II's nil provides;
+% by hand: (5), proof in the paper
 
 So executing the grounding is grounding the execution with its hidden
 parameters made visible, and the map of~(2), which is $\varepsilon_\Gamma$
@@ -468,7 +549,22 @@ $\lvert\Herb\rvert^0 = 1$ and $\lvert\Herb\rvert^k = \infty$ for $k \geq 1$.
   $B$ and the ground substitutions $\nu$ of $\res(\Gamma)$.
 \end{enumerate}
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: (3), with infinitely many positions, for every
+% requirement set R, Contraction.LabelledProgramme.degree_residual_grounding,
+% at main 754a5b5e, with n(Gamma) the degree of Gamma in the programme
+% Contraction.LabelledProgramme.interactions, and each residual read on its
+% positions, Contraction.PlacedLabelledList.onPositions; the paper's Int_B
+% is R = Req(X), the requirement of X and of X^gr;
+% equalities, one line each:
+% (3) is an equality of sets of pairs (degree, residual);
+% departures, one line each:
+% a generalisation: (3) for every requirement set R, not only Req(X);
+% a residual is read by its positions, with its value and label at each;
+% domain, one line each:
+% infinitely many positions, as for every residual;
+% weights in any field, which (3) does not use;
+% (3) needs a symbol, which Paper II's nil provides;
+% by hand: (1) and (2), proof in the paper
 
 Part~(1) is the argument for $\mu(Y^\gr) = \mu(Y)^\gr$ after
 Definition~\ref{def:grounding}, for the programme $Y = X^+_{B,\Req(X)}$ of
@@ -642,7 +738,59 @@ set.
   and degrees.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper; also computed (function-free
+% status: partly Lean: (1) in part, with infinitely many positions: items
+% (1) and (2) of Theorem thm:grounding, for every set U of ground terms,
+% without the hypotheses on X and U,
+% Contraction.LabelledProgramme.groundInteractions_isomorphism_of_subset,
+% Contraction.LabelledProgramme.groundInteractions_classes_of_subset and
+% Contraction.LabelledProgramme.groundClassesEquiv, at main a74a3458; for X
+% flat, Contraction.LabelledProgramme.Flat, read on the interactions
+% admissible on every symbol, whose equations are the paper's E(Gamma),
+% and U a finite universe,
+% Contraction.LabelledProgramme.IsFiniteUniverse, without X finite in each
+% degree, read with the principal unifier theta of E(Gamma) that Lean
+% chooses, Contraction.LabelledProgramme.unifier, at main e01dd0de: the proof's
+% step that theta nu maps Var_Gamma into U exactly when nu maps Par(Gamma)
+% into U, for Gamma admissible on every symbol, as accepted ones are,
+% Contraction.LabelledProgramme.parametersSubst_mem_iff, with the
+% fresh-variable argument for a principal unifier,
+% Contraction.Term.mem_constants_of_principal; items (1) and (2) of
+% Proposition prop:hidden, Contraction.LabelledProgramme.parametersEquivOfFlat,
+% Contraction.LabelledProgramme.residualGroundSubstOfFlat_surjective and
+% Contraction.LabelledProgramme.residualGroundSubstOfFlatFibreEquiv, and the
+% clause of its item (4) on Sol(h),
+% Contraction.LabelledProgramme.groundSolutions_map_parametersEquivOfFlat;
+% item (3) of Theorem thm:grounding,
+% Contraction.LabelledProgramme.groundInteractions_residuals_of_flat; and
+% item (3) of Corollary cor:grounding-counts,
+% Contraction.LabelledProgramme.degree_residual_grounding_of_flat; the parts
+% of Proposition prop:hidden that do not mention Herb are, with U, the
+% statements already in Lean: Par_res(Gamma) in Par(Gamma),
+% Contraction.LabelledProgramme.valueVars_residual_subset, and the first
+% half of its item (3),
+% Contraction.LabelledProgramme.card_hiddenParameters_of_principal, at main
+% 23aa8bc0; the second half of its item (3),
+% Contraction.LabelledProgramme.card_hiddenParameters_eq_of_image, and the
+% clauses of its item (4) on mu_h, all but the last part of
+% Contraction.LabelledProgramme.parameterBijection_spec, at main 6b92fbec;
+% equalities, one line each:
+% item (3) of cor:grounding-counts is one of sets of pairs (degree, residual);
+% the clause on Sol(h) is an equality of ground solutions;
+% departures, one line each:
+% a generalisation: item (3) of cor:grounding-counts for every R;
+% a ground solution is kept by its components sigma_v;
+% a map nu from Par(Gamma) is read as a substitution that fixes the rest;
+% the fibres are in bijection with the maps Fin hid(Gamma) -> U;
+% residuals are compared by their values and labels at their positions;
+% item (3) of thm:grounding gives sigma = theta kappa on all the variables;
+% domain, one line each:
+% infinitely many positions, as for every residual;
+% weights in any field, as in Theorem thm:grounding;
+% by hand: the rest of (1): item (4) of Theorem thm:grounding, whose last
+% two sentences hold with U when q >= 2, and its sentence on ground
+% labels; item (5) of Proposition prop:hidden; item (1) of Corollary
+% cor:grounding-counts, and its item (2), which holds with U when
+% q >= 2; and (2) and (3), proof in the paper; also computed (function-free
 % programmes with groups, degree at most 4, q at most 4)
 
 Flatness makes $\theta\nu$ send $\Var_\Gamma$ into $U$ exactly when $\nu$
@@ -750,7 +898,36 @@ Let $q \in \field$.
   $\gr_U(\log \E^{(q)}_{B,R}[e^S]) = \log \E_{B,R}[e^{\gr_U(S)}]$.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: (1): Confs_q, Contraction.hiddenWeightSystem,
+% satisfies (C1)-(C4), and (U) exactly when q = 0 or q = 1,
+% Contraction.hiddenWeightSystem_axioms, at main bdbf430b; the identity,
+% Contraction.PlacedLabelledConfiguration.hiddenCount_union, at main 7876e615,
+% with hid(C, N) read on any representing list with any principal unifier
+% of the equations of N,
+% Contraction.PlacedConfiguration.hiddenCount_mk_of_principal; (2),
+% Contraction.LabelledProgramme.map_algebraExecution_hiddenWeightSystem,
+% at main 43ee3ba6, with Int_{B,R}(X) weighted by q^hid(Gamma),
+% Contraction.LabelledProgramme.hiddenInteractionGroupoidOver, finite in
+% each degree, as in Theorem 4.9, since only the weights change,
+% Contraction.LabelledProgramme.finiteInEachDegree_hiddenInteractionGroupoidOver,
+% at main ae249d99, hid(Gamma) read on its family over R_k,
+% Contraction.LinearContractionSystem.GroupoidOver.famHiddenCount, and
+% X read over R_k, Contraction.LabelledProgramme.toProgramme, with
+% Lambda(K) as Lambda, Contraction.labelledAlgEquiv, as in Theorem 4.9,
+% from (2) over R_k, for groupoids over R_k of stellar resolution,
+% Contraction.LinearContractionSystem.GroupoidOver.algebraExecution_hiddenWeightSystem;
+% equalities, one line each:
+% the identity is one of natural numbers;
+% (C2)-(C4) are equalities of finite formal combinations;
+% (2) is an equality of power series over Lambda;
+% departures, one line each:
+% hid(C, N) is defined for every set of pairs N, as 0 if C does not contract;
+% weaker hypotheses: N, N' on disjoint positions, C contracts along N u N';
+% domain, one line each:
+% two positions and a symbol, which the "only if" of (U) needs;
+% (2) for programmes over Rcat with finite hom-sets, as in Theorem 4.9;
+% (2) with infinitely many positions, over a field of characteristic zero;
+% by hand: (3), proof in the paper
 
 The proof is in Appendix~\ref{app:proofs-coefficients}; parts~(1)
 and~(3) rest on \compI's Lemma ``Variables outside the equations'', by

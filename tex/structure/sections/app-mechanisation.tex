@@ -19,9 +19,17 @@ step of the proof of Lemma~\ref{context:lem-closure}(1) at
 \texttt{868a9ec7}, for Lemma~\ref{lem:selection-monoid}(3),
 Lemma~\ref{staging:lem:lone} and Theorem~\ref{thm:multiplicities} at
 \texttt{0cf01c7e}, for Proposition~\ref{prop:coherence} and
-Theorem~\ref{thm:multiplicities}(3) at \texttt{9da3e6ba}, for
-Lemma~\ref{lem:extension} at \texttt{47ff7be4}, and for
-Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian} at \texttt{5a29b7ab}.
+Theorem~\ref{thm:multiplicities}(3) at \texttt{9da3e6ba}, for the laws of
+their pseudo-actions at \texttt{f80273e1} and \texttt{ec3dfe3f}, for the
+rest of these pseudo-actions at \texttt{b3a5384b}, for
+Lemma~\ref{lem:extension} at \texttt{47ff7be4}, for
+Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian} at \texttt{5a29b7ab},
+for Theorem~\ref{thm:representation} at \texttt{92ea1ca5}, for
+Theorem~\ref{thm:substitution} at \texttt{995d8dd2}, for
+Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking} at
+\texttt{1a6b5fb8}, and for Lemmas~\ref{lem:transport},
+\ref{context:lem-required-labels} and~\ref{context:lem-merging} and
+Lemma~\ref{plain:values-decide}(4b) at \texttt{94b812d3}.
 Its core depends on Lean alone, and a second package on Mathlib and
 the core; its continuous integration treats every warning as an error and
 admits no axiom beyond Lean's three standard ones. Its general objects are
@@ -33,8 +41,12 @@ systems of Section~\ref{staging:sec:systems}, with the products of finite
 families, selections, marked matchings, families and executions,
 expansion and collapse, multiplicities, and the coherence of expansions;
 and the polynomials over groupoids of Section~\ref{sec:polynomials}, with
-their extensions, their substitution and their cartesian morphisms.
-Table~\ref{tab:computed} lists
+their extensions, their substitution, their cartesian morphisms, the
+polynomial of execution and the expansion morphism; and the derivation
+systems of Section~\ref{sec:masking}, with their normal forms; and, for the
+executions of programmes, the transport of interactions along renamings of
+their lists, the merging of indices, and the labels at required positions
+and under completeness. Table~\ref{tab:computed} lists
 the computed checks. The repository, at the tag \papertag{} of this paper,
 holds in the folder \texttt{tex/structure/record} the declaration list,
 which says what the declarations prove, item by item, names those that no
@@ -80,6 +92,11 @@ Definition~\ref{def:interaction} and the reading after it, for plain
   Example~\ref{ex:labels-at-work}(1) & F45, F34, F48 &
   the two executions of plain programmes agree; covers, for plain
   programmes; the example \\
+Lemma~\ref{lem:transport} & package &
+  for two programmes on the same indices, with the instances kept and at
+  each index a renaming of its list that keeps the labels; (2) read as
+  residuals that are variants, with a permutation of the unlinked
+  occurrences \\
 \midrule
 Lemma~\ref{staging:lem:products} & package &
   as stated; with the product formed along a list of the indices and closed
@@ -153,14 +170,21 @@ Proposition~\ref{prop:coherence};
   for every contraction system with \textup{(C1)}--\textup{(C4)} and every
   groupoid over $\Rk$, the isomorphisms over $\Rk$ of the proposition, by
   the renamings of instances with identity morphisms, and for the theorem
-  that the composites are isomorphic over $\Rk$; with the second composite
-  and the units read through the equations of
+  that the composites are isomorphic over $\Rk$; and the pseudo-actions,
+  for the selections and for the multiplicities: the laws (P) and
+  (T1)--(T3); and the rest,
+  that $\Int_\sel$ keeps the identities and composites of isomorphisms of
+  maps, that the expansions and $\iota$ are natural in isomorphisms of maps
+  and that the isomorphisms of the proposition are natural in maps; with
+  the second composite and the units read through the equations of
   Lemma~\ref{lem:selection-monoid}(1) and, for the theorem, through
   $m + (m' + m'') = (m + m') + m''$, $0 + m = m$ and $m + 0 = m$, by the
-  identity on executions, the index set $\{1\}$ a one-element type, the
-  positions outside a matching a subtype, and selections that give marks to
-  every pair of types; the pseudo-actions, the renamings in the theorem and
-  the statement for programmes are by hand \\
+  identity on executions, the conditions of the pseudo-actions read at
+  every object, with the products of selections given by equations and
+  the equations between maps as identities, the index set $\{1\}$ a
+  one-element type, the positions outside a matching a subtype, and
+  selections that give marks to every pair of types; the statement for
+  programmes is by hand \\
 Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial, every $A$ and $B$ and $W$ free of $A$,
   read on a skeletal presentation of $X_A$: expansion is an equivalence of
@@ -200,6 +224,39 @@ Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian};
   a functor bijective on objects and fully faithful, with
   $\alpha\beta' = \polsh(\mu)$ an equality of morphisms between equal
   objects \\
+Theorem~\ref{thm:representation};
+  Definition~\ref{def:polynomial-execution} & package &
+  for every contraction system with \textup{(C2)}, with $\Rk$ in place of
+  $\Rc$, every selection in place of $(m, \selr)$ and every groupoid over
+  $\Rk$: the polynomial of execution and its extensions, and $\Phi_X$, an
+  equivalence over $\Rk$, fully faithful and surjective on objects, with
+  the bijections of the theorem on residuals, that keeps weights and
+  degrees and is natural in maps over $\Rk$, with
+  $\Phi_{\Rk} \circ \eta = \mathrm{Id}$; for~(3), $\Phi_X$ at
+  $(A, \selr)$ for every requirement $\selr$; read as for
+  Lemma~\ref{lem:extension} and Theorem~\ref{thm:multiplicities}, with the
+  leaves the category of elements of the functor of leaves, the naturality
+  an equality of maps over $\Rk$, $\Phi_{\Rk} \circ \eta = \mathrm{Id}$ one
+  of functors and of maps over $\Rk$, and an equivalence of groupoids a
+  functor that is full, faithful and essentially surjective; the stellar
+  form, with the identifications of~(3) and $\Pol^{\cp}_A$, and
+  the groupoids whose hom-sets are not all finite, are by hand \\
+Theorem~\ref{thm:substitution};
+  Definition~\ref{def:expansion-morphism} & package &
+  for every contraction system with \textup{(C1)}--\textup{(C4)}, with
+  $\Rk$ in place of $\Rc$, and every groupoid over $\Rk$: at
+  $(m, \selr)$, $(m', \selr)$ and $(m + m', \selr)$, and for every three
+  selections $\sigma$, $\sigma'$ and $\tau$ with
+  $\sigma \cdot \sigma' = \tau$, the expansion morphism, a cartesian
+  morphism whose expansion of shapes is an equivalence, and $\Theta_X$, an
+  equivalence over $\Rk$ that keeps weights and degrees, natural in maps
+  over $\Rk$, with the formula of~(2); read as for
+  Theorem~\ref{thm:representation}, with $\hat\varepsilon$ given by its
+  maps of fibres, the identity on the pairs $(v, u)$, the naturality and
+  the formula equalities of maps over $\Rk$, and an equivalence of
+  groupoids a functor that is full, faithful and essentially surjective;
+  the stellar form and the groupoids whose hom-sets are not all finite are
+  by hand \\
 \midrule
 Definition~\ref{def:readings}; Example~\ref{ex:abstract-group} &
   F8, F9, F13 &
@@ -223,12 +280,28 @@ Lemma~\ref{lem:orbit-stabiliser} & package &
   second, over a fibre of the comparison, for $A \subseteq B$; the last
   sentence, for $W$ free of $A$, at each degree and summed over the
   degrees \\
+Lemma~\ref{context:lem-merging} & package &
+  for $W$ whose groups are trivial, each $s_j$ a renaming that keeps the
+  labels, requirements of $Z$ and $Q$ that agree, and $\mathcal{A}'$ the
+  interactions accepted on $B$ whose classes lie in a given set \\
 Lemma~\ref{lem:rigidity} & F40 & as stated \\
+Lemma~\ref{lem:rerouting}; Theorem~\ref{thm:masking};
+  Definition~\ref{context:def-derivations} & package &
+  as stated, for every derivation system, with a type of derivations of
+  each pattern, the order not assumed well founded, and the sources of
+  $d \circ_q e$ stated with $q$ added to both sides \\
+Lemma~\ref{context:lem-required-labels} & package &
+  as stated, with any sets of literals as requirements and admissibility
+  read on the values; the residuals equal \\
 \midrule
 Examples~\ref{ex:competition}, \ref{ex:eligibility}
   and~\ref{ex:symmetry}; Table~\ref{tab:mechanisms} &
   F10--F15, C1 &
   the witnesses of the mechanisms, under each completion \\
+Lemma~\ref{plain:values-decide}(4b) & package &
+  for programmes whose groups are trivial, with $Z^{\mathrm{v}}$ the
+  embedding of the values of $Z$, whose requirement the completion
+  replaces \\
 Theorem~\ref{thm:closure} & C2--C5 &
   (1); (2) under \cond{private}, and its inclusion; (3); and the
   witnesses that their hypotheses are needed \\

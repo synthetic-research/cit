@@ -63,10 +63,9 @@ Core declarations used: `Term.subst`, `Term.subst_var` (from `Terms.Term`); `Ter
 `Slots`); `tsum_slotWeight_countPoint` (from `SlotInteractions`); `Matches.congr`, `matchWeight`,
 `Configuration.symbol_mem_leafSet`, `leafSet_eq_of_mem`, `le_count_mainBlock`, `count_le_card_slot`,
 `card_slot_symbol_le_countKind`, `slotTarget_of_free`, `partWeights_countPoint`,
-`partWeights_uniform` (from `PartWeights`); `countAt`, `eq_of_countAt_le_one`,
-`exists_getElem?_of_countAt_pos`, `Configuration.literalCount`,
-`Configuration.literalCount_eq_countAt_out`, `Configuration.head_mem_heads`,
-`Switching.exists_mem_blocks` (from `LeafLinks`); `Formula.leaves`, `Switching.leftmost`,
+`partWeights_uniform` (from `PartWeights`); `eq_of_countAt_le_one`,
+`exists_getElem?_of_countAt_pos`, `Configuration.head_mem_heads`, `Switching.exists_mem_blocks`
+(from `LeafLinks`); `Formula.leaves`, `Switching.leftmost`,
 `Formula.DistinctLeaves`, `Switching.blocks`, `Switching.wellFormed` (from `Switchings`);
 `Configuration.leafSet`, `leafPartition_freePoint` (from `LeafPartition`); `countKind`,
 `CountPoint`, `countPoint_of_points`, `negativeLeaf_uniform` (from `NegativeLeaves`);
@@ -76,7 +75,8 @@ Core declarations used: `Term.subst`, `Term.subst_var` (from `Terms.Term`); `Ter
 `uniformPoints`, `tightInterpretations` (from `Interpretations`); `LeafKind` (from
 `RecordedBlockTests`); `RecAccepts` (from `AtomTests`); `signedOn` (from `InterfacePolars`);
 `AtOne.Term.Within` (from
-`Prog/Symbols`); `Series.LiesOn`, `Configuration.out` (from `AtOne.Series`).
+`Prog/Symbols`); `Series.LiesOn`, `Configuration.out`, `countAt`, `Configuration.literalCount`,
+`Configuration.literalCount_eq_countAt_out` (from `AtOne.Series`).
 -/
 
 namespace Contraction

@@ -35,9 +35,10 @@ every choice, and is the graph of an accepted interaction, which exists and is a
 Package declarations used: `Choice`, `choiceIndex`, `choiceIndex_injective`, `leafSet_choice`,
 `IsChoiceOf`, `AcceptedChoice`, `ChoiceHypotheses`, `exists_isChoiceOf`,
 `exists_literal_of_mem_leafSet`, `tsum_choiceWeight`, `tsum_classWeight_eq` (from `Choices`);
-`literalAt`, `literalAt_eq_true`, `countAt`, `countAt_pos_of_getElem?`, `eq_of_countAt_le_one`,
-`exists_leafLink`, `LeafLink.eq_point`, `literal_of_label_none`, `link_literals` (from
-`LeafLinks`); `literalSymbol`, `literalSymbol_eq_some`, `Configuration.FreshArguments`,
+`countAt_pos_of_getElem?`, `eq_of_countAt_le_one`, `exists_leafLink`, `LeafLink.eq_point`,
+`literal_of_label_none`, `link_literals` (from `LeafLinks`); `literalAt`, `literalAt_eq_true`,
+`countAt` (from `AtOne.Series`); `literalSymbol`, `literalSymbol_eq_some`,
+`Configuration.FreshArguments`,
 `FreshArguments.var`, `FreshArguments.freshLiterals` (from `LeafPartition`);
 `Configuration.literalCount_eq_countAt_out`, `Series.single_apply_ne_zero_iff`. Core
 declarations used: `Interaction.movePositions`, `Interaction.moveOccurrence`,
