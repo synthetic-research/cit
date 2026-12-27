@@ -26,7 +26,8 @@ copy of `S` with no symbol of `R`, which is `S` itself when they have no common 
 wires between `R ⊗ S` and the sum of the finite types of symbols, Prog of the calculus induces
 the monoidal structure (`monoidalCategory`), the symmetry (`symmetricCategory`) and the duals
 `R*` (`rigidCategory`); the functor to Prog of the calculus is monoidal and an equivalence
-(`toCalculusMonoidal`, `equivalence`). Read in `Sym`, `f ⊗ g = f + g`
+(`toCalculusMonoidal`, `equivalence`). Read in `Sym`, `f ⊗ g = f + g`, along any placement of
+the symbols (`toSym_tensorHom`) and for interfaces with pairwise no common symbol along theirs
 (`toSym_tensorHom_of_disjoint`), and cup and cap are the wires of `id_R` (`toSym_cup`,
 `toSym_cap`); `compactClosed` collects the statements of Theorem 2.8. Its left duals make it
 monoidal closed (`monoidalClosed`), with the internal hom `R* ⊗ S` (`ihom_obj`).
@@ -589,6 +590,36 @@ theorem tensorObj_eq (R S : InterfaceProg Sym) : R ⊗ S = Interface.tensor R S 
 
 theorem tensorUnit_eq : 𝟙_ (InterfaceProg Sym) = empty :=
   rfl
+
+/-- **The tensor of morphisms is their sum, along any placement** (Paper III at main 53df42cb,
+Theorem 2.8, LOG-008, `f ⊗ g := f + g`), for the tensor product of interfaces, read in `Sym`
+along any placement `i` of `R ⊗ S` and `R' ⊗ S'`: `f` and `g` are read along the placements
+that `i` gives their symbols through the relabellings of `R ⊗ S` and `R' ⊗ S'` onto the sums of
+their symbols (`Interface.tensorRelabelling`). The interfaces may share symbols, as `R` and `R'`
+do for a morphism `φ : R → R`. -/
+theorem toSym_tensorHom {R S R' S' : InterfaceProg Sym}
+    (i : (R ⊗ S).symbols ⊕ (R' ⊗ S').symbols ↪ Sym) (f : R ⟶ R') (g : S ⟶ S') :
+    toSym i (f ⊗ₘ g) =
+      toSym ((Embedding.sumMap Embedding.inl Embedding.inl).trans
+          ((Embedding.sumMap (Interface.tensorRelabelling R S).toEquiv.symm.toEmbedding
+            (Interface.tensorRelabelling R' S').toEquiv.symm.toEmbedding).trans i)) f +
+        toSym ((Embedding.sumMap Embedding.inr Embedding.inr).trans
+          ((Embedding.sumMap (Interface.tensorRelabelling R S).toEquiv.symm.toEmbedding
+            (Interface.tensorRelabelling R' S').toEquiv.symm.toEmbedding).trans i)) g := by
+  have hfg : (f ⊗ₘ g).hom = (Prog.wires (Interface.tensorRelabelling R S).symm.symm ≫
+      (f.hom ⊗ₘ g.hom) ≫ Prog.wires (Interface.tensorRelabelling R' S').symm :
+        (Interface.tensor R S).toProg ⟶ (Interface.tensor R' S').toProg) :=
+    rfl
+  unfold toSym
+  refine (congrArg (CalculusProg.toSym _) hfg).trans ?_
+  refine (CalculusProg.toSym_wires_comp _ _ _).trans ?_
+  refine (CalculusProg.toSym_comp_wires _ _ _).trans ?_
+  refine (CalculusProg.toSym_tensorHom _ f.hom g.hom).trans ?_
+  congr 1
+  · refine CalculusProg.toSym_congr (fun x => ?_) _
+    rcases x with a | a <;> rfl
+  · refine CalculusProg.toSym_congr (fun x => ?_) _
+    rcases x with c | c <;> rfl
 
 /-- **The tensor of morphisms is their sum** (Paper III at main 0e8f3800, Theorem 2.8, LOG-008,
 `f ⊗ g := f + g`), for the tensor product of interfaces, with `R`, `S`, `R'` and `S'` with
