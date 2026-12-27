@@ -39,10 +39,10 @@ Package declarations used: `ChoiceHypotheses`, `IsChoiceOf`, `IsChoiceOf.exists_
 `exists_choice_eq`, `Choice`, `choiceIndex` (from `Choices`); `acceptedChoice_blockTests`,
 `choiceHypotheses_blockTests`, `choices_freePoint`, `Switching.nonempty_blocks` (from
 `UniformChoices`); `exists_leafLink`, `LeafLink`, `LeafLink.eq_point`, `literal_of_label_none`,
-`literal_of_label_some`, `countAt`, `countAt_singleton`, `countAt_pos_of_getElem?`,
-`eq_of_countAt_le_one`, `literalAt`, `Configuration.literalCount_mk`,
-`Configuration.literalCount_eq_countAt_out`, `countProgramme_clause`, `pointAndAux_of_isSingle`,
-`LeafKind.IsSingle` (from `LeafLinks`); `Switching.leftmost` (from `Switchings`);
+`literal_of_label_some`, `countAt_pos_of_getElem?`, `eq_of_countAt_le_one`, `countProgramme_clause`,
+`pointAndAux_of_isSingle`, `LeafKind.IsSingle` (from `LeafLinks`); `countAt`, `countAt_singleton`,
+`literalAt`, `Configuration.literalCount_mk`, `Configuration.literalCount_eq_countAt_out` (from
+`AtOne.Series`); `Switching.leftmost` (from `Switchings`);
 `leafPartition_freePoint`, `eq_literal_of_rename`,
 `Configuration.leafSet` (from `LeafPartition`); `kindMain`, `kindGenerators`, `LeafKind`,
 `LeafKind.Valid`, `LeafKind.valid_single_var` (from `RecordedBlockTests`); `signedShape` (from
