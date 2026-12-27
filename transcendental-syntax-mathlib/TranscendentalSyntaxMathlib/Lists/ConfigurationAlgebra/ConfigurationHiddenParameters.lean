@@ -1,4 +1,3 @@
-import TranscendentalSyntax.Terms.Unification.PrincipalRenaming
 import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PlacedLabelledConfiguration
 
 /-!
@@ -12,11 +11,6 @@ of the equations of `N` that reads it; and the identity of Theorem 6.14(1),
 `hid(C, N ∪ N') = hid(C, N) + hid(C ⋆ N, N')`, with the three facts on transports, products and
 the empty set of pairs that the paper's proof of (C1)-(C4) for `Confs_q` uses. The contraction
 system `Confs_q`, its property (U), and items (2) and (3) of the theorem are not proved here.
-
-Also Paper I (Structure) at main 53df42cb, Appendix A, Lemma A.1 (STR-178), *Variables outside the
-equations*, its item (3) (`Principal.absent_of_unused`). Paper I's status names items (1) and (2)
-as the core's `FiniteUnification.Principal.var_of_unused` and
-`FiniteUnification.Principal.injective_unused`, and item (3) as by hand.
 
 **Reading.** The labelled configurations, their transports, products and contraction `C ⋆ N` are
 those of `PlacedLabelledConfiguration.lean`, whose values are the configurations on positions of
@@ -44,10 +38,8 @@ as any principal unifiers, and use Paper I's Lemma A.1: a principal unifier send
 outside its equations injectively to variables that occur in no image of a variable of the
 equations. As `hid` does not depend on the unifier, those unifiers are chosen tidy here (`Tidy`,
 `exists_tidy_principal`): a tidy unifier fixes the variables outside its equations and sends those
-in them to terms in them, so the lemma's conclusions hold by construction, and the proofs do not
-use `Principal.absent_of_unused`.
+in them to terms in them, so the lemma's conclusions hold by construction.
 
-* `Principal.absent_of_unused`: **Paper I, Lemma A.1(3)**.
 * `card_union_sdiff_sdiff`: the count of finite sets behind the identity.
 * `PlacedList.itemVars`, `mem_itemVars`, `mem_itemVars_subst`, `itemVars_congr`,
   `itemVars_subst_of_rename` and `itemVars_transport`: the variables of a list, and `Par(C, N)`.
@@ -76,19 +68,16 @@ and `subst`, `transport`, `glue` and `Variant`; `PlacedConfiguration` with `mk`,
 `solves_equations_transport` and `subst_eq_self_of_apart`; and `principal_congr_solves`
 (`PlacedContraction.lean`); `PlacedLabelledConfiguration` with the field `values`, and
 `positions`, `contract`, `map_values_contract` and `eq_residual_of_contract_eq_some`
-(`PlacedLabelledConfiguration.lean`); and `Tidy`, `UsedIn`, `absent_iff_not_mem_vars`,
-`exists_perm_of_principal`, `exists_tidy_principal` and `subst_var_of_subst_eq_self`
-(`Unifier.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`: `pairSupport` and
-`mem_pairSupport` (`ContractionSystem.lean`).
-The core declarations used are `FiniteUnification.Equation`, `FiniteUnification.Principal`,
+(`PlacedLabelledConfiguration.lean`); and `Tidy`, `UsedIn`, `exists_perm_of_principal` and
+`exists_tidy_principal` (`Unifier.lean`). From `TranscendentalSyntaxMathlib/ContractionSystems/`:
+`pairSupport` and `mem_pairSupport` (`ContractionSystem.lean`).
+The core declarations used are `FiniteUnification.Principal`,
 `FiniteUnification.Principal.compose_append`, `FiniteUnification.Principal.solvable_append_iff`,
-`FiniteUnification.Solves`, `FiniteUnification.Unused`, `FiniteUnification.compose`,
-`FiniteUnification.principal_congr_mem`, `FiniteUnification.principal_empty`,
-`FiniteUnification.solves_congr_mem`, `FiniteUnification.solves_rename_iff`,
-`FiniteUnification.transform`, `Item.mem_vars_subst`, `Item.rename`, `Item.subst`,
-`Item.subst_comp`, `Item.subst_congr`, `Item.vars`, `Term`, `Term.Absent`, `Term.mem_vars_subst`,
-`Term.pair`, `Term.rename`, `Term.subst`, `Term.subst_congr_of_absent`, `Term.subst_var`,
-`Term.var` and `Term.vars`.
+`FiniteUnification.Solves`, `FiniteUnification.compose`, `FiniteUnification.principal_congr_mem`,
+`FiniteUnification.principal_empty`, `FiniteUnification.solves_congr_mem`,
+`FiniteUnification.solves_rename_iff`, `FiniteUnification.transform`, `Item.mem_vars_subst`,
+`Item.rename`, `Item.subst`, `Item.subst_comp`, `Item.subst_congr`, `Item.vars`, `Term`,
+`Term.mem_vars_subst`, `Term.rename`, `Term.subst_var`, `Term.var` and `Term.vars`.
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
 statements of those listed or in the definitions that Lean unfolds.
@@ -102,46 +91,12 @@ universe u v
 
 variable {Symbol : Type u}
 
-/-! ## Variables outside the equations (Paper I, Lemma A.1) -/
-
-/-- **Paper I, Lemma A.1(3)** (STR-178), *Variables outside the equations*: for a principal
-unifier `θ` of `E`, a variable `y` that occurs in no equation of `E` and a variable `x` that occurs
-in one, the variable `w = y[θ]` (a variable by item (1)) does not occur in the term `x[θ]`. Items
-(1) and (2) are the core's
-`FiniteUnification.Principal.var_of_unused` and `FiniteUnification.Principal.injective_unused`.
-The proof is the paper's, with a pair in place of its large ground term: the substitution `τ`
-that sends `y` to the pair `(y[θ], y[θ])` and agrees with `θ` elsewhere unifies `E`, so `τ = θσ`;
-then `σ` fixes the variables of `x[θ] = x[τ] = x[θ][σ]`, and sends `y[θ]` to a pair. -/
-theorem Principal.absent_of_unused {E : List (Equation Symbol)} {θ : ℕ → Term Symbol}
-    (hθ : Principal E θ) {y x w : ℕ} (hy : Unused y E) (hx : ¬ Unused x E)
-    (hw : θ y = .var w) : Term.Absent w (θ x) := by
-  classical
-  let τ : ℕ → Term Symbol := fun v => if v = y then .pair (θ y) (θ y) else θ v
-  have hτθ : ∀ t : Term Symbol, Term.Absent y t → t.subst τ = t.subst θ := fun t ht =>
-    Term.subst_congr_of_absent fun v hv => by
-      have hvy : v ≠ y := fun h => hv (h ▸ ht)
-      simp only [τ, hvy, ↓reduceIte]
-  have hτ : Solves E τ := fun e he => by
-    rw [hτθ e.1 (hy e he).1, hτθ e.2 (hy e he).2]
-    exact hθ.1 e he
-  obtain ⟨σ, hσ⟩ := hθ.2 τ hτ
-  have hxy : x ≠ y := fun h => hx (h ▸ hy)
-  have hx' : (θ x).subst σ = θ x := by
-    have h := hσ x
-    simp only [τ, hxy, ↓reduceIte] at h
-    exact h.symm
-  rw [absent_iff_not_mem_vars]
-  intro hwx
-  have hσw : σ w = .var w := subst_var_of_subst_eq_self hx' w hwx
-  have h := hσ y
-  simp only [τ, ↓reduceIte, hw, Term.subst_var, hσw] at h
-  have hlen := congrArg (fun t : Term Symbol => t.vars.length) h
-  simp only [Term.vars, List.length_append, List.length_singleton] at hlen
-  omega
+/-! ## A count on finite sets -/
 
 /-- A count on finite sets: when `P ⊆ B` and `R ⊆ P`, the set `(P ∪ (A \ B)) \ R` is the disjoint
 union of `A \ B` and `P \ R`. -/
-theorem card_union_sdiff_sdiff {A B P R : Finset ℕ} (hPB : P ⊆ B) (hRP : R ⊆ P) :
+theorem card_union_sdiff_sdiff {α : Type*} [DecidableEq α] {A B P R : Finset α} (hPB : P ⊆ B)
+    (hRP : R ⊆ P) :
     ((P ∪ (A \ B)) \ R).card = (A \ B).card + (P \ R).card := by
   have h : (P ∪ (A \ B)) \ R = (A \ B) ∪ (P \ R) := by
     ext y
@@ -165,7 +120,9 @@ variable {Pos : Type v}
 
 /-- The variables of the items of a list on positions. Read on the list of a configuration `C`
 after a principal unifier `θ` of the equations of `N`, they are `Par(C, N)` (`mem_itemVars_subst`);
-read on the list of its contraction along `N`, `Par_res(C, N)` (Section 6.2). -/
+read on the list of its contraction along `N`, `Par_res(C, N)` (Section 6.2). The same set is
+`PlacedLabelledList.valueVars` (`Grounding.lean`) for the values of a labelled list, and
+`PlacedList.varsOn` (`CommutativeConfiguration.lean`) at the positions in a given set. -/
 def itemVars (L : PlacedList Symbol Pos) : Finset ℕ :=
   L.positions.biUnion fun p => (L.item p).vars.toFinset
 
@@ -201,7 +158,8 @@ theorem itemVars_congr {L L' : PlacedList Symbol Pos} (hpos : L.positions = L'.p
     exact hy
 
 /-- Two substitutions that agree, up to a renaming `σ`, on the variables of `L` give lists whose
-variables correspond under `σ`. -/
+variables correspond under `σ`. The same for one expression is `Item.mem_vars_subst_of_rename`
+(`HiddenParameters.lean`), with `Term.mem_vars_rename`. -/
 theorem itemVars_subst_of_rename {L : PlacedList Symbol Pos} {θ θ' : ℕ → Term Symbol}
     {σ : Equiv.Perm ℕ} (h : ∀ x ∈ L.itemVars, θ' x = (θ x).rename σ) :
     (L.subst θ').itemVars = (L.subst θ).itemVars.map σ.toEmbedding := by
