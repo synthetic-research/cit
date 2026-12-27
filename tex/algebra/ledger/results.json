@@ -6921,7 +6921,7 @@
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1): Confs_q, Contraction.hiddenWeightSystem, satisfies (C1)-(C4), and (U) exactly when q = 0 or q = 1, Contraction.hiddenWeightSystem_axioms, at main bdbf430b; the identity, Contraction.PlacedLabelledConfiguration.hiddenCount_union, at main 7876e615, with hid(C, N) read on any representing list with any principal unifier of the equations of N, Contraction.PlacedConfiguration.hiddenCount_mk_of_principal; equalities, one line each: the identity is one of natural numbers; (C2)-(C4) are equalities of finite formal combinations; departures, one line each: hid(C, N) is defined for every set of pairs N, as 0 if C does not contract; weaker hypotheses: N, N' on disjoint positions, C contracts along N u N'; domain, one line each: two positions and a symbol, which the \"only if\" of (U) needs; by hand: (2) and (3), proof in the paper",
+   "status": "partly Lean: (1): Confs_q, Contraction.hiddenWeightSystem, satisfies (C1)-(C4), and (U) exactly when q = 0 or q = 1, Contraction.hiddenWeightSystem_axioms, at main bdbf430b; the identity, Contraction.PlacedLabelledConfiguration.hiddenCount_union, at main 7876e615, with hid(C, N) read on any representing list with any principal unifier of the equations of N, Contraction.PlacedConfiguration.hiddenCount_mk_of_principal; (2), Contraction.LabelledProgramme.map_algebraExecution_hiddenWeightSystem, at main 43ee3ba6, with Int_{B,R}(X) weighted by q^hid(Gamma), Contraction.LabelledProgramme.hiddenInteractionGroupoidOver, hid(Gamma) read on its family over R_k, Contraction.LinearContractionSystem.GroupoidOver.famHiddenCount, and X read over R_k, Contraction.LabelledProgramme.toProgramme, with Lambda(K) as Lambda, Contraction.labelledAlgEquiv, as in Theorem 4.9, from (2) over R_k, for groupoids over R_k of stellar resolution, Contraction.LinearContractionSystem.GroupoidOver.algebraExecution_hiddenWeightSystem; equalities, one line each: the identity is one of natural numbers; (C2)-(C4) are equalities of finite formal combinations; (2) is an equality of power series over Lambda; departures, one line each: hid(C, N) is defined for every set of pairs N, as 0 if C does not contract; weaker hypotheses: N, N' on disjoint positions, C contracts along N u N'; domain, one line each: two positions and a symbol, which the \"only if\" of (U) needs; (2) for programmes over Rcat with finite hom-sets, as in Theorem 4.9; (2) with infinitely many positions, over a field of characteristic zero; by hand: (3), proof in the paper",
    "lean": [
     {
      "name": "Contraction.hiddenWeightSystem",
@@ -6942,6 +6942,36 @@
      "name": "Contraction.PlacedConfiguration.hiddenCount_mk_of_principal",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ConfigurationHiddenParameters.lean",
      "line": 379
+    },
+    {
+     "name": "Contraction.LabelledProgramme.map_algebraExecution_hiddenWeightSystem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean",
+     "line": 231
+    },
+    {
+     "name": "Contraction.LabelledProgramme.hiddenInteractionGroupoidOver",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean",
+     "line": 213
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.famHiddenCount",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean",
+     "line": 128
+    },
+    {
+     "name": "Contraction.LabelledProgramme.toProgramme",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean",
+     "line": 281
+    },
+    {
+     "name": "Contraction.labelledAlgEquiv",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean",
+     "line": 345
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.GroupoidOver.algebraExecution_hiddenWeightSystem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean",
+     "line": 175
     }
    ],
    "proofs": [
@@ -6974,8 +7004,8 @@
    "title": "Truncations",
    "label": "coefficients:rem-truncations",
    "file": "sections/s6-coefficients.tex",
-   "line": 871,
-   "end_line": 894,
+   "line": 883,
+   "end_line": 906,
    "section": "6.2",
    "section_title": "Grounding",
    "status_class": "none",
@@ -7000,8 +7030,8 @@
    "title": "The cycle-index ring",
    "label": "def:twisted",
    "file": "sections/s6-coefficients.tex",
-   "line": 931,
-   "end_line": 960,
+   "line": 943,
+   "end_line": 972,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -7024,8 +7054,8 @@
    "title": "Cycle index and character",
    "label": "def:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 975,
-   "end_line": 1001,
+   "line": 987,
+   "end_line": 1013,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -7050,8 +7080,8 @@
    "title": "What the cycle index keeps",
    "label": "coefficients:keeps",
    "file": "sections/s6-coefficients.tex",
-   "line": 1014,
-   "end_line": 1031,
+   "line": 1026,
+   "end_line": 1043,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7080,8 +7110,8 @@
    "title": "Twisted expectation",
    "label": "def:twisted-expectation",
    "file": "sections/s6-coefficients.tex",
-   "line": 1047,
-   "end_line": 1059,
+   "line": 1059,
+   "end_line": 1071,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -7108,8 +7138,8 @@
    "title": "Valuation with symmetries",
    "label": "lem:twisted-valuation",
    "file": "sections/s6-coefficients.tex",
-   "line": 1074,
-   "end_line": 1092,
+   "line": 1086,
+   "end_line": 1104,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7147,8 +7177,8 @@
    "title": "Cycle-index form of execution",
    "label": "thm:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1110,
-   "end_line": 1118,
+   "line": 1122,
+   "end_line": 1130,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7157,8 +7187,8 @@
    "proofs": [
     {
      "file": "sections/s6-coefficients.tex",
-     "line": 1122,
-     "end_line": 1138
+     "line": 1134,
+     "end_line": 1150
     }
    ],
    "cites": [
@@ -7183,8 +7213,8 @@
    "title": "Cycle-index form of grounding",
    "label": "coefficients:ground-cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1187,
-   "end_line": 1199,
+   "line": 1199,
+   "end_line": 1211,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7218,8 +7248,8 @@
    "title": "Ground clauses",
    "label": "prop:ground-cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1216,
-   "end_line": 1235,
+   "line": 1228,
+   "end_line": 1247,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
@@ -7250,8 +7280,8 @@
    "title": "The $k$-cycles",
    "label": "ex:cycle-index",
    "file": "sections/s6-coefficients.tex",
-   "line": 1270,
-   "end_line": 1297,
+   "line": 1282,
+   "end_line": 1309,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "none",
@@ -7279,8 +7309,8 @@
    "title": "Grounding after a stage",
    "label": "coefficients:after-stage",
    "file": "sections/s6-coefficients.tex",
-   "line": 1349,
-   "end_line": 1376,
+   "line": 1361,
+   "end_line": 1388,
    "section": "6.4",
    "section_title": "Why count up to unification",
    "status_class": "by hand",
@@ -9618,8 +9648,8 @@
   },
   {
    "file": "sections/s6-coefficients.tex",
-   "line": 1169,
-   "end_line": 1168,
+   "line": 1181,
+   "end_line": 1180,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",

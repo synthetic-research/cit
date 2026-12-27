@@ -154,18 +154,18 @@ Results whose proof is not marked as a proof environment or a `\paragraph{Proof 
 | [ALG-082](#alg-082) | Example 6.11 | What the residual programme forgets |  |  | [sections/s6-coefficients.tex:612](../sections/s6-coefficients.tex#L612) |
 | [ALG-083](#alg-083) | Proposition 6.12 | Counts over a finite universe | partly Lean | 3 | [sections/s6-coefficients.tex:683](../sections/s6-coefficients.tex#L683) |
 | [ALG-084](#alg-084) | Example 6.13 | Same residual, same hidden parameters |  |  | [sections/s6-coefficients.tex:747](../sections/s6-coefficients.tex#L747) |
-| [ALG-155](#alg-155) | Theorem 6.14 | Counting hidden parameters | partly Lean | 4 | [sections/s6-coefficients.tex:809](../sections/s6-coefficients.tex#L809) |
-| [ALG-085](#alg-085) | Remark 6.15 | Truncations |  |  | [sections/s6-coefficients.tex:871](../sections/s6-coefficients.tex#L871) |
-| [ALG-086](#alg-086) | Definition 6.16 | The cycle-index ring |  |  | [sections/s6-coefficients.tex:931](../sections/s6-coefficients.tex#L931) |
-| [ALG-087](#alg-087) | Definition 6.17 | Cycle index and character |  |  | [sections/s6-coefficients.tex:975](../sections/s6-coefficients.tex#L975) |
-| [ALG-088](#alg-088) | Proposition 6.18 | What the cycle index keeps | by hand |  | [sections/s6-coefficients.tex:1014](../sections/s6-coefficients.tex#L1014) |
-| [ALG-089](#alg-089) | Definition 6.19 | Twisted expectation |  |  | [sections/s6-coefficients.tex:1047](../sections/s6-coefficients.tex#L1047) |
-| [ALG-090](#alg-090) | Lemma 6.20 | Valuation with symmetries | by hand |  | [sections/s6-coefficients.tex:1074](../sections/s6-coefficients.tex#L1074) |
-| [ALG-091](#alg-091) | Corollary 6.21 | Cycle-index form of execution | by hand |  | [sections/s6-coefficients.tex:1110](../sections/s6-coefficients.tex#L1110) |
-| [ALG-092](#alg-092) | Proposition 6.22 | Cycle-index form of grounding | by hand |  | [sections/s6-coefficients.tex:1187](../sections/s6-coefficients.tex#L1187) |
-| [ALG-093](#alg-093) | Proposition 6.23 | Ground clauses | by hand |  | [sections/s6-coefficients.tex:1216](../sections/s6-coefficients.tex#L1216) |
-| [ALG-094](#alg-094) | Example 6.24 | `The $k$-cycles` |  |  | [sections/s6-coefficients.tex:1270](../sections/s6-coefficients.tex#L1270) |
-| [ALG-095](#alg-095) | Proposition 6.25 | Grounding after a stage | by hand |  | [sections/s6-coefficients.tex:1349](../sections/s6-coefficients.tex#L1349) |
+| [ALG-155](#alg-155) | Theorem 6.14 | Counting hidden parameters | partly Lean | 10 | [sections/s6-coefficients.tex:809](../sections/s6-coefficients.tex#L809) |
+| [ALG-085](#alg-085) | Remark 6.15 | Truncations |  |  | [sections/s6-coefficients.tex:883](../sections/s6-coefficients.tex#L883) |
+| [ALG-086](#alg-086) | Definition 6.16 | The cycle-index ring |  |  | [sections/s6-coefficients.tex:943](../sections/s6-coefficients.tex#L943) |
+| [ALG-087](#alg-087) | Definition 6.17 | Cycle index and character |  |  | [sections/s6-coefficients.tex:987](../sections/s6-coefficients.tex#L987) |
+| [ALG-088](#alg-088) | Proposition 6.18 | What the cycle index keeps | by hand |  | [sections/s6-coefficients.tex:1026](../sections/s6-coefficients.tex#L1026) |
+| [ALG-089](#alg-089) | Definition 6.19 | Twisted expectation |  |  | [sections/s6-coefficients.tex:1059](../sections/s6-coefficients.tex#L1059) |
+| [ALG-090](#alg-090) | Lemma 6.20 | Valuation with symmetries | by hand |  | [sections/s6-coefficients.tex:1086](../sections/s6-coefficients.tex#L1086) |
+| [ALG-091](#alg-091) | Corollary 6.21 | Cycle-index form of execution | by hand |  | [sections/s6-coefficients.tex:1122](../sections/s6-coefficients.tex#L1122) |
+| [ALG-092](#alg-092) | Proposition 6.22 | Cycle-index form of grounding | by hand |  | [sections/s6-coefficients.tex:1199](../sections/s6-coefficients.tex#L1199) |
+| [ALG-093](#alg-093) | Proposition 6.23 | Ground clauses | by hand |  | [sections/s6-coefficients.tex:1228](../sections/s6-coefficients.tex#L1228) |
+| [ALG-094](#alg-094) | Example 6.24 | `The $k$-cycles` |  |  | [sections/s6-coefficients.tex:1282](../sections/s6-coefficients.tex#L1282) |
+| [ALG-095](#alg-095) | Proposition 6.25 | Grounding after a stage | by hand |  | [sections/s6-coefficients.tex:1361](../sections/s6-coefficients.tex#L1361) |
 | [ALG-096](#alg-096) | Proposition 7.1 |  | Lean | 22 | [sections/s7-classical.tex:100](../sections/s7-classical.tex#L100) |
 | [ALG-097](#alg-097) | Theorem 7.2 | Wick | partly Lean | 9 | [sections/s7-classical.tex:163](../sections/s7-classical.tex#L163) |
 | [ALG-156](#alg-156) | Theorem 7.3 | Requirement by whole symbols | by hand |  | [sections/s7-classical.tex:267](../sections/s7-classical.tex#L267) |
@@ -4645,8 +4645,8 @@ with the weight $2$ on each side.
 
 - Label `thm:hidden-weights`; [sections/s6-coefficients.tex:809–839](../sections/s6-coefficients.tex#L809); Section 6.2 (Grounding).
 - Proofs: [sections/app-proofs-coefficients.tex:481–560](../sections/app-proofs-coefficients.tex#L481).
-- Status: partly Lean: (1): Confs_q, Contraction.hiddenWeightSystem, satisfies (C1)-(C4), and (U) exactly when q = 0 or q = 1, Contraction.hiddenWeightSystem_axioms, at main bdbf430b; the identity, Contraction.PlacedLabelledConfiguration.hiddenCount_union, at main 7876e615, with hid(C, N) read on any representing list with any principal unifier of the equations of N, Contraction.PlacedConfiguration.hiddenCount_mk_of_principal; equalities, one line each: the identity is one of natural numbers; (C2)-(C4) are equalities of finite formal combinations; departures, one line each: hid(C, N) is defined for every set of pairs N, as 0 if C does not contract; weaker hypotheses: N, N' on disjoint positions, C contracts along N u N'; domain, one line each: two positions and a symbol, which the "only if" of (U) needs; by hand: (2) and (3), proof in the paper
-- Lean: [`Contraction.hiddenWeightSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean#L96), [`Contraction.hiddenWeightSystem_axioms`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean#L372), [`Contraction.PlacedLabelledConfiguration.hiddenCount_union`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ConfigurationHiddenParameters.lean#L596), [`Contraction.PlacedConfiguration.hiddenCount_mk_of_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ConfigurationHiddenParameters.lean#L379).
+- Status: partly Lean: (1): Confs_q, Contraction.hiddenWeightSystem, satisfies (C1)-(C4), and (U) exactly when q = 0 or q = 1, Contraction.hiddenWeightSystem_axioms, at main bdbf430b; the identity, Contraction.PlacedLabelledConfiguration.hiddenCount_union, at main 7876e615, with hid(C, N) read on any representing list with any principal unifier of the equations of N, Contraction.PlacedConfiguration.hiddenCount_mk_of_principal; (2), Contraction.LabelledProgramme.map_algebraExecution_hiddenWeightSystem, at main 43ee3ba6, with Int_{B,R}(X) weighted by q^hid(Gamma), Contraction.LabelledProgramme.hiddenInteractionGroupoidOver, hid(Gamma) read on its family over R_k, Contraction.LinearContractionSystem.GroupoidOver.famHiddenCount, and X read over R_k, Contraction.LabelledProgramme.toProgramme, with Lambda(K) as Lambda, Contraction.labelledAlgEquiv, as in Theorem 4.9, from (2) over R_k, for groupoids over R_k of stellar resolution, Contraction.LinearContractionSystem.GroupoidOver.algebraExecution_hiddenWeightSystem; equalities, one line each: the identity is one of natural numbers; (C2)-(C4) are equalities of finite formal combinations; (2) is an equality of power series over Lambda; departures, one line each: hid(C, N) is defined for every set of pairs N, as 0 if C does not contract; weaker hypotheses: N, N' on disjoint positions, C contracts along N u N'; domain, one line each: two positions and a symbol, which the "only if" of (U) needs; (2) for programmes over Rcat with finite hom-sets, as in Theorem 4.9; (2) with infinitely many positions, over a field of characteristic zero; by hand: (3), proof in the paper
+- Lean: [`Contraction.hiddenWeightSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean#L96), [`Contraction.hiddenWeightSystem_axioms`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightSystem.lean#L372), [`Contraction.PlacedLabelledConfiguration.hiddenCount_union`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ConfigurationHiddenParameters.lean#L596), [`Contraction.PlacedConfiguration.hiddenCount_mk_of_principal`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ConfigurationHiddenParameters.lean#L379), [`Contraction.LabelledProgramme.map_algebraExecution_hiddenWeightSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean#L231), [`Contraction.LabelledProgramme.hiddenInteractionGroupoidOver`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean#L213), [`Contraction.LinearContractionSystem.GroupoidOver.famHiddenCount`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean#L128), [`Contraction.LabelledProgramme.toProgramme`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledProgrammes.lean#L281), [`Contraction.labelledAlgEquiv`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ForgetLabelledPositions.lean#L345), [`Contraction.LinearContractionSystem.GroupoidOver.algebraExecution_hiddenWeightSystem`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/HiddenWeightExecutions.lean#L175).
 - Cites: [Theorem 3.15](#alg-022), [Theorem 4.9](#alg-033).
 - Cited by: [Theorem 7.38](#alg-159), [Example 7.39](#alg-160), [Proposition 7.40](#alg-161).
 - Fingerprint `ee791c6bb10d3f1f`, proofs `8dd7735a4803fcf4`.
@@ -4687,7 +4687,7 @@ Let $q \in \field$.
 
 <a id="alg-085"></a>
 
-- Label `coefficients:rem-truncations`; [sections/s6-coefficients.tex:871–894](../sections/s6-coefficients.tex#L871); Section 6.2 (Grounding).
+- Label `coefficients:rem-truncations`; [sections/s6-coefficients.tex:883–906](../sections/s6-coefficients.tex#L883); Section 6.2 (Grounding).
 - Cites: [Theorem 6.7](#alg-078).
 - Fingerprint `fc515a3b71ee1aa1`.
 
@@ -4720,7 +4720,7 @@ beside the residual $[\sy e^+(t)]$ decreases as the size of $t$ grows.
 
 <a id="alg-086"></a>
 
-- Label `def:twisted`; [sections/s6-coefficients.tex:931–960](../sections/s6-coefficients.tex#L931); Section 6.3 (The cycle-index form).
+- Label `def:twisted`; [sections/s6-coefficients.tex:943–972](../sections/s6-coefficients.tex#L943); Section 6.3 (The cycle-index form).
 - Fingerprint `1ed80ef75d5b5a9c`.
 
 ```latex
@@ -4758,7 +4758,7 @@ with $\mob$ the M\"obius function.
 
 <a id="alg-087"></a>
 
-- Label `def:cycle-index`; [sections/s6-coefficients.tex:975–1001](../sections/s6-coefficients.tex#L975); Section 6.3 (The cycle-index form).
+- Label `def:cycle-index`; [sections/s6-coefficients.tex:987–1013](../sections/s6-coefficients.tex#L987); Section 6.3 (The cycle-index form).
 - Cited by: [Lemma 6.20](#alg-090).
 - Fingerprint `d97dce7a4cb0a786`.
 
@@ -4794,7 +4794,7 @@ $\chi_X(n, K; h)$ is the number of the elements that $h$ fixes.
 
 <a id="alg-088"></a>
 
-- Label `coefficients:keeps`; [sections/s6-coefficients.tex:1014–1031](../sections/s6-coefficients.tex#L1014); Section 6.3 (The cycle-index form).
+- Label `coefficients:keeps`; [sections/s6-coefficients.tex:1026–1043](../sections/s6-coefficients.tex#L1026); Section 6.3 (The cycle-index form).
 - Proofs: [sections/app-proofs-coefficients.tex:606–636](../sections/app-proofs-coefficients.tex#L606).
 - Status: by hand, proof in the paper
 - Fingerprint `52765b59f0dc1064`, proofs `0e9cf8bb43d33892`.
@@ -4822,7 +4822,7 @@ $\mathbb{Z}/2$, acting trivially, have the same cycle index $z \,
 
 <a id="alg-089"></a>
 
-- Label `def:twisted-expectation`; [sections/s6-coefficients.tex:1047–1059](../sections/s6-coefficients.tex#L1047); Section 6.3 (The cycle-index form).
+- Label `def:twisted-expectation`; [sections/s6-coefficients.tex:1059–1071](../sections/s6-coefficients.tex#L1059); Section 6.3 (The cycle-index form).
 - Cites: [Definition 2.3](#alg-004).
 - Cited by: [Lemma 6.20](#alg-090).
 - Fingerprint `11b312c8748dcd2f`.
@@ -4845,7 +4845,7 @@ $\Et_B$ under completeness.
 
 <a id="alg-090"></a>
 
-- Label `lem:twisted-valuation`; [sections/s6-coefficients.tex:1074–1092](../sections/s6-coefficients.tex#L1074); Section 6.3 (The cycle-index form).
+- Label `lem:twisted-valuation`; [sections/s6-coefficients.tex:1086–1104](../sections/s6-coefficients.tex#L1086); Section 6.3 (The cycle-index form).
 - Proofs: [sections/app-proofs-coefficients.tex:638–710](../sections/app-proofs-coefficients.tex#L638).
 - Status: by hand, proof in the paper
 - Cites: [Definition 6.17](#alg-087), [Definition 6.19](#alg-089), [Lemma 4.8](#alg-032), [Lemma A.14](#alg-119).
@@ -4875,8 +4875,8 @@ Let $B$ be a set of symbols and $R$ a requirement set.
 
 <a id="alg-091"></a>
 
-- Label `thm:cycle-index`; [sections/s6-coefficients.tex:1110–1118](../sections/s6-coefficients.tex#L1110); Section 6.3 (The cycle-index form).
-- Proofs: [sections/s6-coefficients.tex:1122–1138](../sections/s6-coefficients.tex#L1122).
+- Label `thm:cycle-index`; [sections/s6-coefficients.tex:1122–1130](../sections/s6-coefficients.tex#L1122); Section 6.3 (The cycle-index form).
+- Proofs: [sections/s6-coefficients.tex:1134–1150](../sections/s6-coefficients.tex#L1134).
 - Status: by hand, proof in the paper; computed on ground lists, check Z1 of Appendix app:checks
 - Cites: [Lemma 4.8](#alg-032), [Lemma 6.20](#alg-090), [Lemma A.14](#alg-119).
 - Cited by: [Proposition 6.23](#alg-093).
@@ -4896,7 +4896,7 @@ completeness $Z(X_B) = \Log \Et_B[\Exp Z(X)]$.
 
 <a id="alg-092"></a>
 
-- Label `coefficients:ground-cycle-index`; [sections/s6-coefficients.tex:1187–1199](../sections/s6-coefficients.tex#L1187); Section 6.3 (The cycle-index form).
+- Label `coefficients:ground-cycle-index`; [sections/s6-coefficients.tex:1199–1211](../sections/s6-coefficients.tex#L1199); Section 6.3 (The cycle-index form).
 - Proofs: [sections/app-proofs-coefficients.tex:726–752](../sections/app-proofs-coefficients.tex#L726).
 - Status: by hand, proof in the paper; also computed (function-free programmes, 304 cases)
 - Cites: [Proposition 6.8](#alg-079), [Proposition 6.12](#alg-083), [Definition 6.6](#alg-077), [Lemma 6.20](#alg-090).
@@ -4919,7 +4919,7 @@ of $\mu_h$ on the hidden parameters of $\Gamma$.
 
 <a id="alg-093"></a>
 
-- Label `prop:ground-cycle-index`; [sections/s6-coefficients.tex:1216–1235](../sections/s6-coefficients.tex#L1216); Section 6.3 (The cycle-index form).
+- Label `prop:ground-cycle-index`; [sections/s6-coefficients.tex:1228–1247](../sections/s6-coefficients.tex#L1228); Section 6.3 (The cycle-index form).
 - Proofs: [sections/app-proofs-coefficients.tex:754–777](../sections/app-proofs-coefficients.tex#L754).
 - Status: by hand, proof in the paper; computed, check Z1 of Appendix app:checks
 - Cites: [Corollary 6.21](#alg-091).
@@ -4950,7 +4950,7 @@ $\Log$.
 
 <a id="alg-094"></a>
 
-- Label `ex:cycle-index`; [sections/s6-coefficients.tex:1270–1297](../sections/s6-coefficients.tex#L1270); Section 6.3 (The cycle-index form).
+- Label `ex:cycle-index`; [sections/s6-coefficients.tex:1282–1309](../sections/s6-coefficients.tex#L1282); Section 6.3 (The cycle-index form).
 - Cites: [Remark 4.11](#alg-035), [Lemma 6.20](#alg-090).
 - Cites sections: `sec:execution`.
 - Fingerprint `06bba89c89eabeae`.
@@ -4988,7 +4988,7 @@ the group and does not count the class.
 
 <a id="alg-095"></a>
 
-- Label `coefficients:after-stage`; [sections/s6-coefficients.tex:1349–1376](../sections/s6-coefficients.tex#L1349); Section 6.4 (Why count up to unification).
+- Label `coefficients:after-stage`; [sections/s6-coefficients.tex:1361–1388](../sections/s6-coefficients.tex#L1361); Section 6.4 (Why count up to unification).
 - Proofs: [sections/app-proofs-coefficients.tex:781–834](../sections/app-proofs-coefficients.tex#L781).
 - Status: by hand, proof in the paper; also computed for (2) and for (3) with inert literals in place of the new positions (function-free programmes, 60 trials)
 - Cites: [Theorem 6.7](#alg-078), [Proposition 6.8](#alg-079), [Proposition 6.12](#alg-083).
@@ -6698,9 +6698,9 @@ $\mu((X + Y)_A) = \mu(X_A + Y)$ when $Y$ satisfies (P1) and (P2), in
 particular when $Y$ is free of $A$.
 ```
 
-### sections/s6-coefficients.tex:1169
+### sections/s6-coefficients.tex:1181
 
-- [sections/s6-coefficients.tex:1169–1168](../sections/s6-coefficients.tex#L1169); Section A (Proofs).
+- [sections/s6-coefficients.tex:1181–1180](../sections/s6-coefficients.tex#L1181); Section A (Proofs).
 - Status: by hand, proof in the paper
 - Fingerprint `e3b0c44298fc1c14`.
 
