@@ -1078,7 +1078,22 @@ when that series is locally finite, the series itself up to masking. Plain
 contexts suffice: the empty programme, and one plain programme $W_K$ for
 each nonempty configuration $K$ of literals not on $H$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: the first step of the proof, the weights through
+% patterns, for programmes whose groups are trivial, with X^cp
+% Contraction.requireAll X, Z its hiding on H, Pat_u
+% Contraction.Pattern.programme with the weights u and the degrees of the
+% patterns, u_Z Contraction.residualSeries, the values of Z literals
+% (Contraction.LiteralValues) and the degrees of X at least 1:
+% Contraction.gradedWeightedExecution_union_patterns, at main 5ca1349f.
+% There W free of H is Programme.Avoids, neither wider nor narrower, with
+% any weights and degrees, its indices in the universe of the symbols; the
+% relation of (1) is Contraction.WeightsEquivCp, whose coefficients are at
+% labelled lists up to variants that keep the labels, finer than the
+% paper's classes of Rc, and give the paper's by summing over the fibres,
+% by hand; the derivations are Contraction.Pattern.Derivation, with
+% nonempty sources and coefficients in (0, infinity), and the transform is
+% Contraction.Pattern.transform; by hand: the rest of the proof of (1),
+% (2), and programmes with groups, proof in the paper
 
 The proof (Appendix~\ref{context:app-full-weights}) has two halves. By
 staging, the labels, and Theorem~\ref{thm:weights}(2), the weights of

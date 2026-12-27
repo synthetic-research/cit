@@ -20,7 +20,8 @@ at commit \texttt{47ff7be4} for Lemma~\ref{lem:extension}, and at commit
 \texttt{39a413b2} for Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian},
 and at commit \texttt{94b812d3} for Lemmas~\ref{lem:transport},
 \ref{context:lem-required-labels}, \ref{context:lem-merging}
-and~\ref{context:lem-labels},
+and~\ref{context:lem-labels}, and at commit \texttt{5ca1349f} for the first
+step of the proof of Theorem~\ref{thm:full-weights},
 formalises the calculus of
 Sections~\ref{sec:calculus} and~\ref{sec:remember} and proves the results
 of Table~\ref{tab:lean}, as stated or in the reading that the table gives;
@@ -38,7 +39,9 @@ coherence of expansions; and the polynomials over groupoids of
 Section~\ref{sec:polynomials}, with their extensions, their substitution
 and their cartesian morphisms; and, for the executions of programmes, the
 transport of interactions along renamings of their lists, the merging of
-indices, and the labels at required positions and under completeness.
+indices, and the labels at required positions and under completeness;
+and the patterns of Section~\ref{sec:full-weights}, their derivations
+and the weights through patterns.
 Table~\ref{tab:computed} lists the computed
 checks. The repository, at the tag
 \papertag{} of this paper, holds in the folder
@@ -214,6 +217,11 @@ Lemma~\ref{context:lem-labels} & package &
   for programmes whose groups are trivial, with $U^{\mathrm{v}}$ the
   embedding of the values of $U$, whose requirement the completion
   replaces \\
+Theorem~\ref{thm:full-weights} & package &
+  the first step of the proof, the weights through patterns, for
+  programmes whose groups are trivial, $W$ free of $H$ with any weights
+  and degrees, and the coefficients at labelled lists up to variants
+  that keep the labels \\
 \midrule
 Examples~\ref{ex:competition}, \ref{ex:eligibility}, \ref{ex:symmetry}
   and~\ref{ex:tripleA}; Proposition~\ref{prop:irredundance} &
