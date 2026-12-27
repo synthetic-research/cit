@@ -406,6 +406,7 @@ import TranscendentalSyntaxMathlib.Width.DisjointCertificate
 import TranscendentalSyntaxMathlib.Width.DisjointFlows
 import TranscendentalSyntaxMathlib.Width.DisjointProducts
 import TranscendentalSyntaxMathlib.Width.DominantPositions
+import TranscendentalSyntaxMathlib.Width.DoublingMachines
 import TranscendentalSyntaxMathlib.Width.FlatPartners
 import TranscendentalSyntaxMathlib.Width.FlowAndRotation
 import TranscendentalSyntaxMathlib.Width.FlowAndRotationCount
