@@ -39,6 +39,55 @@ code is `c_()(t) = lst() = nil`. So `dec(∅) = [b⁻(nil)]`, `symm(∅) = [b⁻
 
 Not here: Lemma 7.10 (4), which needs `Kc` closed under composition (Lemma 7.7 (1)); the
 interfaces `R` with two or more symbols; and the interfaces `S` with `b`.
+
+Package declarations used: `Logic.Prog.homSign`, `Logic.Prog.ports` (from
+`ExecutionRules/Category.lean`); `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`);
+`Programme.series_of_unique`, `capLiteral`, `cappedClause`, `mem_heads_of_mem_out`,
+`mk_map_rename_of_injective`, `not_mem_offList`, `offList` (from `Lists/AtOne/Cappings.lean`);
+`CalculusCfg` (from `Lists/AtOne/Cfg/Category.lean`); `CfgCodes.mk_mul_mk_of_vars_eq_nil` (from
+`Lists/AtOne/Cfg/Codes.lean`); `CfgCodes.adecEmpty`, `CfgCodes.copyPlacement`, `CfgCodes.minusItem`,
+`CfgCodes.symmEmpty`, `CfgCodes.symmEmptyConfiguration`, `CfgCodes.toSym_adecEmpty`,
+`CfgCodes.toSym_symmEmpty` (from `Lists/AtOne/Cfg/Encoders.lean`); `Interface.toCfg`,
+`InterfaceCfg`, `InterfaceCfg.OneOutput`, `InterfaceCfg.homEquivProg`, `InterfaceCfg.of`,
+`InterfaceCfg.plusItem`, `InterfaceCfg.positive`, `InterfaceCfg.toSym`,
+`InterfaceCfg.toSym_homEquivProg`, `InterfaceProg.of` (from `Lists/AtOne/Cfg/Interfaces.lean`);
+`CfgCodes.capEquation`, `CfgCodes.capping₁`, `CfgCodes.exists_principal_of_solvable₁`,
+`CfgCodes.mk_resolvent_capping₁`, `CfgCodes.oneHub`, `CfgCodes.presents_oneHub`,
+`CfgCodes.solvable_capping₁_iff`, `CfgCodes.tsum_mul_fiber`, `CfgCodes.tsum_subtype_eq_ite`,
+`Programme.series_apply_eq_tsum`, `Series.execution_add_caps₁`, `Series.single_apply_eq_mul` (from
+`Lists/AtOne/Cfg/Packing.lean`); `CfgCodes.exists_perm_apply_apply`,
+`CfgCodes.length_literalsOn_out`, `CfgCodes.length_literalsOn_relabel`,
+`CfgCodes.literalsOn_cons_literal`, `CfgCodes.literalsOn_cons_of_not_mem`,
+`CfgCodes.literalsOn_eq_nil`, `CfgCodes.range_placeAt`, `Series.map_toSeries` (from
+`Lists/AtOne/Cfg/PackingMorphisms.lean`); `Interface.placeAt` (from
+`Lists/AtOne/Cfg/Placements.lean`); `CfgSeries`, `CfgSeries.pushforward`,
+`CfgSeries.pushforward_single`, `CfgSeries.single`, `CfgSeries.toSeries` (from
+`Lists/AtOne/Cfg/Product.lean`); `CfgSeries.relabel` (from `Lists/AtOne/Cfg/Relabelling.lean`);
+`SortedCfgSeries`, `sortedCfgSubmonoid` (from `Lists/AtOne/Cfg/Rules.lean`); `Series.map`,
+`Series.map_equiv`, `Series.single_apply_ne_zero_iff`, `literalsOn`, `signedLiteral` (from
+`Lists/AtOne/Identity.lean`); `CalculusProg`, `CalculusProg.homHeads`, `CalculusProg.toSym_liesOn`
+(from `Lists/AtOne/Prog/Calculus.lean`); `Interface`, `Interface.disjoint_empty_right`,
+`Interface.dual`, `Interface.empty`, `Interface.place`, `Interface.range_subtype`, `Interface.sign`,
+`Interface.signed`, `Interface.symbols`, `Interface.toProg`, `InterfaceProg`, `InterfaceProg.empty`,
+`InterfaceProg.homEquiv`, `InterfaceProg.toSym`, `InterfaceProg.toSym_comp` (from
+`Lists/AtOne/Prog/Interfaces.lean`); `InterfaceProg.hom_ext_at`, `InterfaceProg.toSym_comp_at`,
+`InterfaceProg.toSym_trans` (from `Lists/AtOne/Prog/Placements.lean`); `SortedSeries`,
+`sortedSubmonoid` (from `Lists/AtOne/Prog/Rules.lean`); `Series.relabel`, `Configuration.relabel`,
+`Configuration.relabel_mk`, `Configuration.relabel_relabel_symm` (from
+`Lists/AtOne/Relabelling.lean`); `Series.single` (from `Lists/AtOne/Scalars.lean`); `Programme`,
+`Programme.Presents`, `Programme.clause`, `Programme.series`, `Programme.weight`, `Series`,
+`Series.LiesOn`, `Series.execution`, `Configuration.heads`, `Configuration.heads_mk`,
+`Configuration.mk_out`, `Configuration.out`, `listHeads` (from `Lists/AtOne/Series.lean`);
+`Configuration`, `Configuration.mk`, `Configuration.mk_perm` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head` (from
+`Lists/ConfigurationAlgebra/Matching.lean`).
+
+Core declarations used: `Clause`, `FiniteUnification.Equation`, `FiniteUnification.FactorsThrough`,
+`FiniteUnification.Principal`, `FiniteUnification.Solves`, `GroundSemantics.relabelClause`,
+`Interaction.Solvable`, `Interaction.resolvent`, `Item`, `Item.literal`, `Item.rename`,
+`Item.subst`, `Item.subst_var`, `Item.term`, `Item.vars`, `Literal`, `Literal.arg`, `Literal.sign`,
+`Literal.symbol`, `Programme`, `Sign`, `Sign.neg`, `Sign.pos`, `Term`, `Term.subst`, `Term.symbol`,
+`Term.var`, `slot`, `slot_inj`.
 -/
 
 namespace Contraction.AtOne
