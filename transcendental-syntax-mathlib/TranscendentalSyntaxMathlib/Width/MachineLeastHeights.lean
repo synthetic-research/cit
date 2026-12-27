@@ -4,11 +4,12 @@ import TranscendentalSyntaxMathlib.Width.MachineHeights
 # The least height of doubling machines
 
 Theorem 7.35 ("Doubling machines") of Paper IV (Resources) at main 53df42cb, Section 7.10
-("Slots and doubling"), (2), the least `d`, for a doubling machine `P` without halving slots, on
-`{b}`, with `L` its largest level: the least `d` such that `P` satisfies `H_d` is `r + L + 1` if
-`a_{T_w(0)}(u) = L` for some word `w`, possibly empty, some flow `f` other than `S` and some
-variable `u` of a pair slot of `f`, and `r + L` otherwise. `Width/MachineHeights.lean` gives the
-upper bounds; this module gives the lower bounds, which hold for every doubling machine.
+("Slots and doubling"), (2), the least `d`, for a doubling machine `P` without halving slots and
+with bounded levels, on `{b}`, with `L` its largest level: the least `d` such that `P` satisfies
+`H_d` is `r + L + 1` if `a_{T_w(0)}(u) = L` for some word `w`, possibly empty, some flow `f` and
+some variable `u` of a pair slot of `f`, and `r + L` otherwise. The flows `f` are those other than
+`S`, as `S` has no pair slot. `Width/MachineHeights.lean` gives the upper bounds; this module gives
+the lower bounds, which hold for every doubling machine.
 
 * **Values along a word** (`realizes_of_valuePairs`, `valuePairs_last`,
   `valuePairs_append_singleton`): values along a word are realized by its path, the last of them
@@ -29,12 +30,12 @@ upper bounds; this module gives the lower bounds, which hold for every doubling 
   `Width/MachineHeights.lean`.
 
 Uses, from the core: `ResourcePath.Path.cons`, `Path.realizes`; `GroundBasis.Instance`,
-`Instance.trans`; `ResourceInteraction.programme`; `ProtectedFork.height`; `Term.Absent`,
-`Term.subst_pair`, `Term.subst_var`. From this package: `Width/MachineFlows.lean`
-(`DoublingMachine`, `DoublingMachine.NoHalving`, `MachineFlow.full_left`, `MachineFlow.left`,
-`slotAt`, `dbls`, `pairBit`), `Width/MachineLevels.lean` (`pieceLevel`, `mem_pieceSlots`, `uTerm`,
-`wordLevels`, `levels`, `largestLevel`, `instance_uTerm_iff`, `instance_uTerm_zero`,
-`wordLevels_swaps`, `slots_of_eq`, `MachineFlow.subst_eq_of_mem`,
+`Instance.trans`; `ResourceInteraction.programme`; `ProtectedFork.height`; `Term`, `Term.pair`,
+`Term.subst`, `Term.Absent`, `Term.subst_pair`, `Term.subst_var`. From this package:
+`Width/MachineFlows.lean` (`DoublingMachine`, `DoublingMachine.NoHalving`, `MachineFlow.full_left`,
+`MachineFlow.left`, `slotAt`, `dbls`, `pairBit`), `Width/MachineLevels.lean` (`pieceLevel`,
+`mem_pieceSlots`, `uTerm`, `wordLevels`, `levels`, `largestLevel`, `instance_uTerm_iff`,
+`instance_uTerm_zero`, `wordLevels_swaps`, `slots_of_eq`, `MachineFlow.subst_eq_of_mem`,
 `MachineFlow.subst_eq_of_slotJoined`), `Width/MachineWords.lean` (`DoublingMachine.rightValues`,
 `DoublingMachine.satisfiesH_iff_words`), `Width/TokenWalks.lean` (`zero_mem_levels`),
 `Width/MachineHeights.lean` (`height_dbls`, `le_height_fullTerm`, `le_height_uTerm`,
