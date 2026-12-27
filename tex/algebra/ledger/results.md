@@ -4461,7 +4461,7 @@ unifier of $E(\Gamma)$, with which we read $\res(\Gamma)$.
 - Lean: [`Contraction.LabelledProgramme.degree_residual_grounding`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L655), [`Contraction.LabelledProgramme.interactions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ProgrammeExecutions.lean#L300), [`Contraction.PlacedLabelledList.onPositions`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/FiniteUniverse.lean#L189).
 - Cites: [Theorem 6.7](#alg-078), [Proposition 6.8](#alg-079), [Definition 6.6](#alg-077).
 - Cited by: [Example 6.11](#alg-082), [Proposition 6.12](#alg-083).
-- Fingerprint `effcefd25d86af24`, proofs `cb84267764e3ebd6`.
+- Fingerprint `effcefd25d86af24`, proofs `15eadd1111a272b1`.
 
 ```latex
 Let $X$ be a programme with weights that are nonnegative real numbers, and
