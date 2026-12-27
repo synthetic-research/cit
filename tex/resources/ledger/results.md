@@ -8033,7 +8033,7 @@ Paragraphs that carry a status comment but are not numbered. They have no id; th
 
 ### sections/s7-fragments.tex:1602
 
-- [sections/s7-fragments.tex:1602–1611](../sections/s7-fragments.tex#L1602); Section A (Proofs).
+- [sections/s7-fragments.tex:1602–1611](../sections/s7-fragments.tex#L1602); Section 7.9 (Two positions per index).
 - Status: by hand, proof in the paper
 - Fingerprint `086f746258f87be9`.
 
@@ -8052,7 +8052,7 @@ one, or when exactly one of the two loops is missing.
 
 ### sections/s7-fragments.tex:1956
 
-- [sections/s7-fragments.tex:1956–1963](../sections/s7-fragments.tex#L1956); Section A (Proofs).
+- [sections/s7-fragments.tex:1956–1963](../sections/s7-fragments.tex#L1956); Section 7.9 (Two positions per index).
 - Status: by hand, proof in the paper
 - Fingerprint `4acf45349fda2540`.
 
@@ -8069,7 +8069,7 @@ for weighted depths, with heights and shifts measured in these weights.
 
 ### sections/s7-fragments.tex:2029
 
-- [sections/s7-fragments.tex:2029–2037](../sections/s7-fragments.tex#L2029); Section A (Proofs).
+- [sections/s7-fragments.tex:2029–2037](../sections/s7-fragments.tex#L2029); Section 7.9 (Two positions per index).
 - Status: by hand, proof in the paper
 - Fingerprint `d251fafc196f392d`.
 
@@ -8087,7 +8087,7 @@ place of $\nu$.
 
 ### sections/s7-fragments.tex:2110
 
-- [sections/s7-fragments.tex:2110–2131](../sections/s7-fragments.tex#L2110); Section A (Proofs).
+- [sections/s7-fragments.tex:2110–2131](../sections/s7-fragments.tex#L2110); Section 7.9 (Two positions per index).
 - Status: by hand, proof in the paper
 - Fingerprint `f24f4110d33d520e`.
 
@@ -8118,7 +8118,7 @@ most $\size{P}$, while $P_h$ has a least $d$ exponential in its size.
 
 ### sections/s7-fragments.tex:2249
 
-- [sections/s7-fragments.tex:2249–2257](../sections/s7-fragments.tex#L2249); Section A (Proofs).
+- [sections/s7-fragments.tex:2249–2257](../sections/s7-fragments.tex#L2249); Section 7.9 (Two positions per index).
 - Status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_ring_witnesses.py
 - Fingerprint `90d4415dc80ffa7a`.
 
@@ -8136,7 +8136,7 @@ all of $\mathcal{C}(h, h + 1)$.
 
 ### sections/s7-fragments.tex:2401
 
-- [sections/s7-fragments.tex:2401–2426](../sections/s7-fragments.tex#L2401); Section A (Proofs).
+- [sections/s7-fragments.tex:2401–2426](../sections/s7-fragments.tex#L2401); Section 7.10 (Slots and doubling).
 - Status: partly Lean: at depth 1 the swap is a machine flow, Contraction.GradedFlows.machineFlow_swap, and every negative position is a partner of every positive one, Contraction.GradedFlows.DoublingMachine.partners, at main 58454a2a; the swap alone, by hand
 - Lean: [`Contraction.GradedFlows.machineFlow_swap`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineFlows.lean#L332), [`Contraction.GradedFlows.DoublingMachine.partners`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/MachineWords.lean#L186).
 - Fingerprint `7180fb4a71487ec9`.
@@ -8172,7 +8172,7 @@ machine every negative position is a partner of every positive one
 
 ### sections/s7-fragments.tex:2472
 
-- [sections/s7-fragments.tex:2472–2490](../sections/s7-fragments.tex#L2472); Section A (Proofs).
+- [sections/s7-fragments.tex:2472–2490](../sections/s7-fragments.tex#L2472); Section 7.10 (Slots and doubling).
 - Status: Lean: the slots of t with the variable of a slot of t' that is not halving are whole slots, so f checks that they are equal, Contraction.GradedFlows.MachineFlow.slot_eq_var, and the slots s with T_w(0)_s >= 1 form the set Phi_w(empty), Contraction.GradedFlows.DoublingMachine.tokens_wordLevels_zero, at main acbe3b15
 - Lean: [`Contraction.GradedFlows.MachineFlow.slot_eq_var`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TokenGraph.lean#L193), [`Contraction.GradedFlows.DoublingMachine.tokens_wordLevels_zero`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/TokenGraph.lean#L451).
 - Fingerprint `0eeb5a23dfa28d79`.
@@ -8201,7 +8201,7 @@ $(\Phi_S(\Omega), \bar s)$.
 
 ### sections/s8-types.tex:367
 
-- [sections/s8-types.tex:367–366](../sections/s8-types.tex#L367); Section A (Proofs).
+- [sections/s8-types.tex:367–366](../sections/s8-types.tex#L367); Section 8.4 (Finite presentations under tensor).
 - Status: cited, [III] Corollary "Finite tests at F_[ ]"
 - Fingerprint `e3b0c44298fc1c14`.
 
@@ -8211,7 +8211,7 @@ $(\Phi_S(\Omega), \bar s)$.
 
 ### sections/s8-types.tex:1581
 
-- [sections/s8-types.tex:1581–1599](../sections/s8-types.tex#L1581); Section A (Proofs).
+- [sections/s8-types.tex:1581–1599](../sections/s8-types.tex#L1581); Section 8.7 (Test bases at the other foci).
 - Status: computed, Appendix \ref{app:checks}: exclusion.py, census.py; the lower bounds lb(E) and the construction by hand (Propositions types:prop-lower-bound and types:prop-small-relations), the exclusions by the program; the values for paths and cycles from these exclusions with Propositions types:prop-lower-bound(2) and types:prop-small-relations(2); the value for Y_7 also by hand (Proposition types:prop-assignment-numbers(1))
 - Fingerprint `feee990ca4871b36`.
 
@@ -8239,7 +8239,7 @@ as it is the hexagon or contains the path of six pairs.
 
 ### sections/s8-types.tex:1607
 
-- [sections/s8-types.tex:1607–1614](../sections/s8-types.tex#L1607); Section A (Proofs).
+- [sections/s8-types.tex:1607–1614](../sections/s8-types.tex#L1607); Section 8.7 (Test bases at the other foci).
 - Status: computed, Appendix \ref{app:checks}: assignments.py; the values for Y_7 and the cycles, and lb(E) for the relation of the Fano plane, by hand (Proposition types:prop-assignment-numbers and Remark types:rem-heawood)
 - Fingerprint `6b1ad83b4f82cfcb`.
 
