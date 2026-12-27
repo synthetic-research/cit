@@ -31,8 +31,8 @@ diagrammatic order, `f ≫ g` is the paper's `g ∘ f`.
   `b⁺ ≐ b⁻`, `enc ≫ adec = 𝟙` (`CfgCodes.encEmpty_comp_adecEmpty`); with no middle symbol,
   `adec ≫ enc = symm` (`CfgCodes.adecEmpty_comp_encEmpty`), for `Sym` with two symbols.
 
-Not here: Theorem 8.7 (2) for interfaces with two or more symbols, its second sentence, which
-needs `χ_1` and Kar(Cfg), and the packing of Definition 7.9 and Lemma 7.10.
+Not here: Theorem 8.7 (2) for interfaces with two or more symbols and for `R = {b}`, its second
+sentence, which needs `χ_1` and Kar(Cfg), and the packing of Definition 7.9 and Lemma 7.10.
 
 Package declarations used: `Logic.Prog.homSign`, `Logic.Prog.ports` (from
 `ExecutionRules/Category.lean`); `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`);
@@ -75,10 +75,10 @@ Package declarations used: `Logic.Prog.homSign`, `Logic.Prog.ports` (from
 `Configuration.relabel_mk` (from `Lists/AtOne/Relabelling.lean`); `Series`, `Series.LiesOn`,
 `Configuration.heads`, `Configuration.heads_mk`, `listHeads` (from `Lists/AtOne/Series.lean`);
 `IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration`,
-`Configuration.FVarOf`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
-`Configuration.ofFamily_sum_elim`, `Configuration.ofMultiset`, `Configuration.ofMultiset_coe` (from
-`Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head` (from
-`Lists/ConfigurationAlgebra/Matching.lean`).
+`Configuration.FVarOf`, `Configuration.mk`, `Configuration.ofFamily`,
+`Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`, `Configuration.ofMultiset`,
+`Configuration.ofMultiset_coe` (from `Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head`
+(from `Lists/ConfigurationAlgebra/Matching.lean`).
 
 Core declarations used: `Clause`, `FiniteUnification.Equation`, `FiniteUnification.FactorsThrough`,
 `FiniteUnification.Principal`, `FiniteUnification.Solves`, `GroundSemantics.relabelClause`,
@@ -486,6 +486,7 @@ theorem relabel_adecSeries (ρ : Sym → Sym) (b a : Sym) (s : Sign) :
   unfold adecSeries
   rw [relabel_tsum_smul_single]
   exact tsum_congr fun n => by rw [relabel_adecFamily]
+
 /-- **Theorem 8.7 (2), first half, for `R = {a}`** (Paper III at main 58454a2a, LOG-132):
 `adec(R) ∘ enc(R) = id_R`, that is `enc ≫ adec = 𝟙 R` in diagrammatic order. -/
 theorem encSingle_comp_adecSingle [Infinite Sym] (b a : Sym) (s : Sign) (hab : a ≠ b) :

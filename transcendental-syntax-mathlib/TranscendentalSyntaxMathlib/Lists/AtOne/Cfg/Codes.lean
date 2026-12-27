@@ -28,13 +28,13 @@ and their codes unify only when their size lists agree, as the remark after Defi
 Package declarations used: `CfgSeries.expect`, `CfgSeries.expect_single`, `CfgSeries.expect_smul`,
 `CfgSeries.expect_tsum`, `CfgSeries.ofCount`, `expectCount`, `expectCount_ofFamily` (from
 `Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries`, `CfgSeries.ext`, `CfgSeries.pushforward`,
-`CfgSeries.pushforward_add`, `CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`,
-`CfgSeries.pushforward_tsum`, `CfgSeries.single`, `CfgSeries.single_apply_of_ne`,
-`CfgSeries.smul_apply` (from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.relabel` (from
-`Lists/AtOne/Cfg/Relabelling.lean`); `CfgWires.unifier`, `CfgWires.unifier_apply`,
-`CfgWires.unifier_apply_of_not_mem`, `Configuration.ofFamily_sum_elim_eq` (from
-`Lists/AtOne/Cfg/Wires.lean`); `Configuration.relabel` (from `Lists/AtOne/Relabelling.lean`);
-`IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration`,
+`CfgSeries.pushforward_add`, `CfgSeries.pushforward_apply`, `CfgSeries.pushforward_single`,
+`CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`, `CfgSeries.single`,
+`CfgSeries.single_apply_of_ne`, `CfgSeries.smul_apply` (from `Lists/AtOne/Cfg/Product.lean`);
+`CfgSeries.relabel` (from `Lists/AtOne/Cfg/Relabelling.lean`); `CfgWires.unifier`,
+`CfgWires.unifier_apply`, `CfgWires.unifier_apply_of_not_mem`, `Configuration.ofFamily_sum_elim_eq`
+(from `Lists/AtOne/Cfg/Wires.lean`); `Configuration.relabel` (from `Lists/AtOne/Relabelling.lean`);
+`IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration`, `Configuration.mk`,
 `Configuration.mk_mul_mk_of_apart`, `Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`,
 `Configuration.ofFamily_rename`, `Configuration.ofMultiset`, `Configuration.ofMultiset_coe`,
 `Item.rename_congr`, `VarOf`, `exists_perm_extend` (from
