@@ -90,7 +90,7 @@ with `expectation`, `operator`, `multiplicityExpectation`, `execution`, `executi
 `algebraMultiplicityExpectation_indicator`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ClassSeries.lean`); `algebraExecution`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SeriesLaws.lean`); `classWeighted`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`); `projectTypes`,
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionFlow.lean`);
 `projectTypes_single_of_outside`, `project_eq_projectTypes`, `selectionExpectation` and
 `algebraSelectionExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/SelectionLaw.lean`); `matchings`, `mem_matchings`,

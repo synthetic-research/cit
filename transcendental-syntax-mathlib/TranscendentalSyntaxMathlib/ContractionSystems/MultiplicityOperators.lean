@@ -11,7 +11,14 @@ the operator facts that their proofs use (Paper II's appendix sections
 `composition:app-thm-multiplicities` and `composition:app-multiplicities`). The linear
 contraction systems of Definition 3.1 (ALG-013) that satisfy (C1) and (C4) satisfy these facts
 by Lemma 5.5 (ALG-046):
-`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean` derives them there (`multiplicityOperators`).
+`TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean` derives them there
+(`multiplicityOperators`).
+
+Paper II at main 2318641a states Definition 5.4 and Lemma 5.5 for selections, with marks on the
+complementary pairs. This module reads the case `(τ, B), R`, which the paper states as the
+selection `σ_R(τ, B)`: it requires `R ∩ 𝕋_B` and marks a forced complementary pair on `f` with
+`[f ∈ B]` and a free one with `τ_f`, so that
+`E_{(τ,B),R} = E_{σ_R(τ,B)} = cp_{B,R} e^{D_{(τ,B),R}}` with `D_{(τ,B),R} = D^forced_B + D^free_τ`.
 
 * `mul_locExp_mul_mul_locExp`: the core of the proof of Theorem 5.7. If an operator `X` acts as
   `D'` on the image of `p`, and `D'` commutes with `p` and with `D`, then
@@ -102,8 +109,9 @@ end Exponential
 /-! ## The operators of multiplicities -/
 
 /-- **The operators of multiplicities** (Paper II at main 2318641a, Definition 5.4 (ALG-045) and the
-facts of Lemma 5.5 (ALG-046) that the proof of Theorem 5.7 (ALG-047) uses), on a vector space `V`
-over `k`, for a fixed requirement set:
+facts of Lemma 5.5 (ALG-046) that the proof of Theorem 5.7 (ALG-047) uses, in the case
+`(τ, B), R`, which the paper states as the selection `σ_R(τ, B)`), on a vector space `V` over `k`,
+for a fixed requirement set `R`:
 
 * `forced B` is `D^forced_B`, which contracts the forced pairs on the symbols of `B`;
 * `free τ` is `D^free_τ`, which contracts each free pair with the parameter of its symbol; it is

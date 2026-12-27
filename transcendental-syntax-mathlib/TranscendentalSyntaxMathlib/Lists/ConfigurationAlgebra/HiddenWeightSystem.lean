@@ -59,8 +59,8 @@ and `PlacedList.hiddenCountWith` (`ConfigurationHiddenParameters.lean`); `labell
 `disjoint_pairSupport_of_labelledSystem_isMatching` (`LabelledContractionSystem.lean`);
 `optionSingle`, `optionSingle_none`, `optionSingle_some`, `optionSingle_map`,
 `mem_support_optionSingle` and `contract_pair_isSome` (`ListContractionSystem.lean`); `Item.arg`,
-`Item.arg_subst` and `Item.vars_eq_arg_vars` (`Matching.lean`); `PlacedList` with the constructor
-`mk`, the fields `positions` and `item`, `subst`, `itemVars` and `mem_itemVars`
+`Item.arg_subst` and `Item.vars_eq_arg_vars` (`Matching.lean`); `PlacedList` with the fields
+`positions` and `item`, and `subst`, `itemVars` and `mem_itemVars`
 (`PlacedConfiguration.lean`);
 `PlacedList.contractWith`, `equations` and `solves_equations_iff` (`PlacedContraction.lean`); and
 `Label`, `PlacedList.labelSelf`, `PlacedLabelledList.toConfiguration`, and
@@ -73,7 +73,7 @@ and `PlacedList.hiddenCountWith` (`ConfigurationHiddenParameters.lean`); `labell
 `isMatching_singleton`, `TypesKept`, `Natural`, `Local`, `Staged` and `Unitary`; and `pairSupport`
 and `mem_pairSupport` (`ContractionSystem.lean`).
 The core declarations used are `FiniteUnification.Principal`, `FiniteUnification.Solves`,
-`Item.literal`, `Item.subst`, `Item.vars`, `Literal.mk`, `Sign`, `Sign.flip`, `Sign.flip_ne`,
+`Item.literal`, `Item.subst`, `Item.vars`, `Sign`, `Sign.flip`, `Sign.flip_ne`,
 `Sign.pos`, `Term`, `Term.single`, `Term.single_factorization`, `Term.subst` and `Term.var`.
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
