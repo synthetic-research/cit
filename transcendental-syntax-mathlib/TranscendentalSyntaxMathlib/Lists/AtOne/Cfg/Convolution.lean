@@ -27,9 +27,9 @@ exponential `Σ_n x^n / n!` sends sums of commuting elements to products.
   exponential (`KarCfg.precomp_convExp`, `KarCfg.postcomp_convExp`); composing first or last with
   any morphism is an additive map (`KarCfg.precompAddHom`, `KarCfg.postcompAddHom`), and composing
   last also keeps the sums of families and the multiples (`KarCfg.postcompAddHom_convSum`,
-  `KarCfg.postcompAddHom_smul`). So is tensoring on either side with any morphism
-  (`KarCfg.tensorHomRight`, `KarCfg.tensorHomLeft`), at main 63647c06, for Lemma 8.34 (LOG-470)
-  (`Cfg/OneLiteralCopies.lean`).
+  `KarCfg.postcompAddHom_smul`). Tensoring on either side with any morphism is an additive map
+  too (`KarCfg.tensorHomRight`, `KarCfg.tensorHomLeft`), at main 63647c06, for Lemma 8.34
+  (LOG-470) (`Cfg/OneLiteralCopies.lean`).
 
 Package declarations used: `Convolution.postcomp`, `Convolution.precomp` (from
 `Algebra/Convolution.lean`); `CalculusCfg.sum` (from `Lists/AtOne/Cfg/Category.lean`);

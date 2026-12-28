@@ -5,26 +5,34 @@ import TranscendentalSyntaxMathlib.Algebra.Convolution
 # Symmetries of tensor powers
 
 Paper III (Logic) at main 63647c06, Lemma 8.34 (LOG-470), in every braided monoidal category:
-the symmetries of the tensor powers `X^{⊗n}` of `Algebra/CofreeComonoids.lean`
-(`X^{⊗0} = 𝟙`, `X^{⊗(n + 1)} = X^{⊗n} ⊗ X`), whose average is the paper's `P_n`.
+one composite of braidings `symmetry X n σ` of the tensor power `X^{⊗n}` of
+`Algebra/CofreeComonoids.lean` (`X^{⊗0} = 𝟙`, `X^{⊗(n + 1)} = X^{⊗n} ⊗ X`) for each
+`σ : Perm (Fin n)`; in a symmetric category their average is meant as the paper's `P_n` (see
+"Not proved here").
 
-* **Moving a factor to the end** (`Comonoids.moveToLast`): for `i : Fin (n + 1)`, the
-  symmetry of `X^{⊗n} ⊗ X` that moves factor `i` to the last place, past the later factors, by
-  braidings of the last two factors (`Comonoids.swapLast`).
-* **The symmetries** (`Comonoids.symmetry`): one for each `σ : Perm (Fin n)`, by recursion along
-  Mathlib's `Equiv.Perm.decomposeFin`, which takes `σ : Perm (Fin (n + 1))` to a pair `(i, τ)`
-  with `τ : Perm (Fin n)`: move factor `i` to the end, then apply the symmetry of `τ` to the
-  other factors (`Comonoids.symmetry_decomposeFin_symm`).
+* **Moving a factor to the end** (`Comonoids.moveToLast`): for `i : Fin (n + 1)`, the composite
+  of braidings of the last two factors (`Comonoids.swapLast`) that moves factor `i` of
+  `X^{⊗n} ⊗ X` to the last place, past the later factors.
+* **A permutation at its last place** (`Comonoids.decomposeLast`): `σ : Perm (Fin (n + 1))` has
+  the parts `(i, τ)`, with `i := σ⁻¹ (last n)` the place that `σ` sends to the last place, and
+  `τ := lastPart σ` the permutation of `Fin n` that `σ` induces on the other places,
+  `σ (i.succAbove k) = (τ k).castSucc` (`Comonoids.lastPart`, `Comonoids.castSucc_lastPart_apply`);
+  `Comonoids.ofLast` puts the parts back together.
+* **The symmetries** (`Comonoids.symmetry`): one for each `σ : Perm (Fin n)`, by recursion at the
+  last place: move factor `i` to the end, then apply the symmetry of `τ` to the other factors
+  (`Comonoids.symmetry_decomposeLast_symm`). The recursion is built so that `symmetry X n σ`
+  moves factor `k` to place `σ k`; the identity permutation gives the identity
+  (`Comonoids.symmetry_one`).
 * **Naturality** (`Comonoids.tensorHom_comp_moveToLast`, `Comonoids.tensorPowMap_comp_symmetry`):
   `f^{⊗n} ≫ σ = σ ≫ f^{⊗n}` for every morphism `f`.
 * **A commutative monoid absorbs them** (`Comonoids.moveToLast_comp_mulPow`,
   `Comonoids.symmetry_comp_mulPow`): `σ ≫ μ^{(n)} = μ^{(n)}`, with the iterated multiplication
   `μ^{(n)}` of `Algebra/Convolution.lean`.
 
-Not proved here: that `σ ↦ symmetry X n σ` runs once through the paper's symmetries, the images of
-the `n!` permutations under the action of the permutations on `X^{⊗n}`; a sum of the
-`symmetry X n σ` over `Perm (Fin n)` is the paper's sum over the symmetries only through that
-fact. The symmetry `symmetry X n σ` need not permute the factors by `σ`.
+Not proved here: that `σ ↦ symmetry X n σ` is the action of the permutations on `X^{⊗n}` in a
+symmetric category, each permutation once, with `symmetry X n σ` moving factor `k` to place `σ k`.
+A sum of the `symmetry X n σ` over `Perm (Fin n)` is the paper's sum over the symmetries, and
+their average the paper's `P_n`, only through that fact.
 
 Package declarations used: `Comonoids.tensorPow`, `Comonoids.tensorPowMap` (from
 `Algebra/CofreeComonoids.lean`); `Convolution.mulPow` (from `Algebra/Convolution.lean`).
@@ -45,7 +53,7 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
-/-- The symmetry of the last two factors of `X^{⊗(n + 2)}`. -/
+/-- The braiding of the last two factors of `X^{⊗(n + 2)}`. -/
 def swapLast (X : C) (n : ℕ) : (tensorPow X n ⊗ X) ⊗ X ⟶ (tensorPow X n ⊗ X) ⊗ X :=
   (α_ (tensorPow X n) X X).hom ≫ tensorPow X n ◁ (β_ X X).hom ≫ (α_ (tensorPow X n) X X).inv
 
@@ -91,12 +99,79 @@ theorem tensorHom_comp_moveToLast {X Y : C} (f : X ⟶ Y) :
       rw [tensorHom_comp_whiskerRight_assoc, tensorHom_comp_moveToLast f n j,
         ← whiskerRight_comp_tensorHom_assoc, tensorHom_comp_swapLast, Category.assoc]
 
-/-- **The symmetries of `X^{⊗n}`**, one for each `σ : Perm (Fin n)`, by recursion along
-`Equiv.Perm.decomposeFin`. -/
+/-- **The permutation that `σ` induces on the places other than `σ⁻¹ (last n)`**:
+`σ (i.succAbove k) = (lastPart σ k).castSucc` for `i := σ⁻¹ (last n)`. -/
+def lastPart {n : ℕ} (σ : Equiv.Perm (Fin (n + 1))) : Equiv.Perm (Fin n) :=
+  Equiv.removeNone
+    ((finSuccEquiv' (σ.symm (Fin.last n))).symm.trans (σ.trans (finSuccEquiv' (Fin.last n))))
+
+/-- `σ (i.succAbove k) = (lastPart σ k).castSucc`, for `i := σ⁻¹ (last n)`. -/
+theorem castSucc_lastPart_apply {n : ℕ} (σ : Equiv.Perm (Fin (n + 1))) (k : Fin n) :
+    (lastPart σ k).castSucc = σ ((σ.symm (Fin.last n)).succAbove k) := by
+  have h0 : ((finSuccEquiv' (σ.symm (Fin.last n))).symm.trans
+      (σ.trans (finSuccEquiv' (Fin.last n)))) none = none := by
+    rw [Equiv.trans_apply, Equiv.trans_apply, finSuccEquiv'_symm_none, Equiv.apply_symm_apply,
+      finSuccEquiv'_at]
+  have hs : ∃ m, ((finSuccEquiv' (σ.symm (Fin.last n))).symm.trans
+      (σ.trans (finSuccEquiv' (Fin.last n)))) (some k) = some m :=
+    Option.ne_none_iff_exists'.mp fun h =>
+      Option.some_ne_none k (Equiv.injective _ (h.trans h0.symm))
+  have e := congrArg (finSuccEquiv' (Fin.last n)).symm (Equiv.removeNone_some _ hs)
+  rw [finSuccEquiv'_symm_some, Fin.succAbove_last_apply] at e
+  rw [lastPart, e, Equiv.trans_apply, Equiv.trans_apply, finSuccEquiv'_symm_some,
+    Equiv.symm_apply_apply]
+
+/-- **The permutation with the parts `(i, τ)`**: it sends `i` to the last place, and
+`i.succAbove k` to `(τ k).castSucc`. -/
+def ofLast {n : ℕ} (i : Fin (n + 1)) (τ : Equiv.Perm (Fin n)) : Equiv.Perm (Fin (n + 1)) :=
+  (finSuccEquiv' i).trans ((Equiv.optionCongr τ).trans (finSuccEquiv' (Fin.last n)).symm)
+
+/-- `ofLast i τ` sends `i` to the last place. -/
+theorem ofLast_apply_self {n : ℕ} (i : Fin (n + 1)) (τ : Equiv.Perm (Fin n)) :
+    ofLast i τ i = Fin.last n := by
+  simp [ofLast]
+
+/-- `ofLast i τ` sends `i.succAbove k` to `(τ k).castSucc`. -/
+theorem ofLast_apply_succAbove {n : ℕ} (i : Fin (n + 1)) (τ : Equiv.Perm (Fin n)) (k : Fin n) :
+    ofLast i τ (i.succAbove k) = (τ k).castSucc := by
+  simp [ofLast]
+
+/-- **A permutation at its last place**: `σ : Perm (Fin (n + 1))` has the parts
+`(σ⁻¹ (last n), lastPart σ)`, the place that it sends to the last place and the permutation that
+it induces on the others; `ofLast` puts them back together. -/
+def decomposeLast (n : ℕ) : Equiv.Perm (Fin (n + 1)) ≃ Fin (n + 1) × Equiv.Perm (Fin n) where
+  toFun σ := (σ.symm (Fin.last n), lastPart σ)
+  invFun p := ofLast p.1 p.2
+  left_inv σ := by
+    show ofLast (σ.symm (Fin.last n)) (lastPart σ) = σ
+    ext x
+    rcases Fin.eq_self_or_eq_succAbove (σ.symm (Fin.last n)) x with rfl | ⟨k, rfl⟩
+    · rw [ofLast_apply_self, Equiv.apply_symm_apply]
+    · rw [ofLast_apply_succAbove, castSucc_lastPart_apply]
+  right_inv p := by
+    obtain ⟨i, τ⟩ := p
+    have hi : (ofLast i τ).symm (Fin.last n) = i := by
+      rw [Equiv.symm_apply_eq, ofLast_apply_self]
+    have hτ : lastPart (ofLast i τ) = τ := Equiv.ext fun k => Fin.castSucc_injective _ (by
+      rw [castSucc_lastPart_apply, hi, ofLast_apply_succAbove])
+    show ((ofLast i τ).symm (Fin.last n), lastPart (ofLast i τ)) = (i, τ)
+    rw [hi, hτ]
+
+/-- The identity has the parts `(last n, 1)`. -/
+theorem decomposeLast_one (n : ℕ) : decomposeLast n 1 = (Fin.last n, 1) := by
+  refine (Equiv.eq_symm_apply (decomposeLast n)).mp ?_
+  show 1 = ofLast (Fin.last n) 1
+  ext x
+  rcases Fin.eq_self_or_eq_succAbove (Fin.last n) x with rfl | ⟨k, rfl⟩
+  · rw [ofLast_apply_self, Equiv.Perm.one_apply]
+  · rw [ofLast_apply_succAbove, Equiv.Perm.one_apply, Equiv.Perm.one_apply,
+      Fin.succAbove_last_apply]
+
+/-- **The symmetries of `X^{⊗n}`**, one for each `σ : Perm (Fin n)`, by recursion at the last
+place: move the factor `σ⁻¹ (last n)` to the end, then permute the others by `lastPart σ`. -/
 def symmetry (X : C) : (n : ℕ) → Equiv.Perm (Fin n) → (tensorPow X n ⟶ tensorPow X n)
   | 0, _ => 𝟙 _
-  | n + 1, σ => moveToLast X n (Equiv.Perm.decomposeFin σ).1 ≫
-      symmetry X n (Equiv.Perm.decomposeFin σ).2 ▷ X
+  | n + 1, σ => moveToLast X n (decomposeLast n σ).1 ≫ symmetry X n (decomposeLast n σ).2 ▷ X
 
 /-- The symmetry of `X^{⊗0}` is the identity. -/
 theorem symmetry_zero (X : C) (σ : Equiv.Perm (Fin 0)) : symmetry X 0 σ = 𝟙 _ :=
@@ -104,15 +179,24 @@ theorem symmetry_zero (X : C) (σ : Equiv.Perm (Fin 0)) : symmetry X 0 σ = 𝟙
 
 /-- The symmetry of `σ` moves a factor to the end, then permutes the others. -/
 theorem symmetry_succ (X : C) (n : ℕ) (σ : Equiv.Perm (Fin (n + 1))) :
-    symmetry X (n + 1) σ = moveToLast X n (Equiv.Perm.decomposeFin σ).1 ≫
-      symmetry X n (Equiv.Perm.decomposeFin σ).2 ▷ X :=
+    symmetry X (n + 1) σ =
+      moveToLast X n (decomposeLast n σ).1 ≫ symmetry X n (decomposeLast n σ).2 ▷ X :=
   rfl
 
 /-- The symmetry of the permutation with parts `(i, τ)`. -/
-theorem symmetry_decomposeFin_symm (X : C) (n : ℕ) (i : Fin (n + 1)) (τ : Equiv.Perm (Fin n)) :
-    symmetry X (n + 1) (Equiv.Perm.decomposeFin.symm (i, τ)) =
+theorem symmetry_decomposeLast_symm (X : C) (n : ℕ) (i : Fin (n + 1)) (τ : Equiv.Perm (Fin n)) :
+    symmetry X (n + 1) ((decomposeLast n).symm (i, τ)) =
       moveToLast X n i ≫ symmetry X n τ ▷ X := by
   rw [symmetry_succ, Equiv.apply_symm_apply]
+
+/-- **The identity permutation gives the identity.** -/
+theorem symmetry_one (X : C) : ∀ n : ℕ, symmetry X n 1 = 𝟙 _
+  | 0 => rfl
+  | n + 1 => by
+    rw [symmetry_succ, decomposeLast_one]
+    show moveToLast X n (Fin.last n) ≫ symmetry X n 1 ▷ X = 𝟙 _
+    rw [symmetry_one X n, moveToLast_last, id_whiskerRight]
+    exact Category.comp_id _
 
 /-- **The symmetries are natural**: `f^{⊗n} ≫ σ = σ ≫ f^{⊗n}`. -/
 theorem tensorPowMap_comp_symmetry {X Y : C} (f : X ⟶ Y) :

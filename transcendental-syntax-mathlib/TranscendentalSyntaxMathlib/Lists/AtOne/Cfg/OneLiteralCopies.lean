@@ -36,16 +36,17 @@ Package declarations used: `Comonoids.comulPow`, `Comonoids.tensorPow`, `Comonoi
 `Convolution.comul_tensorHom_comul_mul`, `Convolution.comul_tensorHom_counit_one`,
 `Convolution.mulPow`, `Convolution.tensorHom_unitRight_mul`, `Convolution.unitLeft`,
 `Convolution.unitRight`, `Convolution.unitRight_tensorHom_unitLeft_mul` (from
-`Algebra/Convolution.lean`); `Comonoids.moveToLast`, `Comonoids.moveToLast_castSucc`,
-`Comonoids.moveToLast_last`, `Comonoids.symmetry`, `Comonoids.symmetry_decomposeFin_symm` (from
-`Algebra/TensorPowSymmetries.lean`); `KarCfg.chiOneEnd`, `KarCfg.chiOneEnd_comp_comul`,
-`KarCfg.chiOneEnd_comp_counit`, `KarCfg.mul_comp_chiOneEnd`, `KarCfg.ofInterface`,
-`KarCfg.one_comp_chiOneEnd` (from `Lists/AtOne/Cfg/CofreeOneLiteral.lean`); `KarCfg.postcompAddHom`,
-`KarCfg.postcompAddHom_hom`, `KarCfg.postcompAddHom_smul`, `KarCfg.precompAddHom`,
-`KarCfg.tensorHomLeft`, `KarCfg.tensorHomRight`, `KarCfg.tensorHom_zero`, `KarCfg.zero_hom`,
-`KarCfg.zero_tensorHom` (from `Lists/AtOne/Cfg/Convolution.lean`); `InterfaceCfg` (from
-`Lists/AtOne/Cfg/Interfaces.lean`); `KarCfg`, `KarCfg.comp_zero`, `KarCfg.zero`, `KarCfg.zero_comp`
-(from `Lists/AtOne/Cfg/Karoubi.lean`); `InterfaceCfg.chiOne_comp_chiOne` (from
+`Algebra/Convolution.lean`); `Comonoids.decomposeLast`, `Comonoids.moveToLast`,
+`Comonoids.moveToLast_castSucc`, `Comonoids.moveToLast_last`, `Comonoids.symmetry`,
+`Comonoids.symmetry_decomposeLast_symm` (from `Algebra/TensorPowSymmetries.lean`);
+`KarCfg.chiOneEnd`, `KarCfg.chiOneEnd_comp_comul`, `KarCfg.chiOneEnd_comp_counit`,
+`KarCfg.mul_comp_chiOneEnd`, `KarCfg.ofInterface`, `KarCfg.one_comp_chiOneEnd` (from
+`Lists/AtOne/Cfg/CofreeOneLiteral.lean`); `KarCfg.postcompAddHom`, `KarCfg.postcompAddHom_hom`,
+`KarCfg.postcompAddHom_smul`, `KarCfg.precompAddHom`, `KarCfg.tensorHomLeft`,
+`KarCfg.tensorHomRight`, `KarCfg.tensorHom_zero`, `KarCfg.zero_hom`, `KarCfg.zero_tensorHom` (from
+`Lists/AtOne/Cfg/Convolution.lean`); `InterfaceCfg` (from `Lists/AtOne/Cfg/Interfaces.lean`);
+`KarCfg`, `KarCfg.comp_zero`, `KarCfg.zero`, `KarCfg.zero_comp` (from
+`Lists/AtOne/Cfg/Karoubi.lean`); `InterfaceCfg.chiOne_comp_chiOne` (from
 `Lists/AtOne/Cfg/OneLiteral.lean`).
 
 No core declarations are used.
@@ -315,14 +316,14 @@ theorem mergeCopies_comp_splitCopies (n : ℕ) :
     exact Conv.ext (((congrArg₂ (· ≫ ·) (mergeCopies_zero R) (splitCopies_zero R)).trans
       (BimonObj.one_counit _)).trans (Category.comp_id _).symm)
   | succ n ih =>
-    rw [mergeCopies_succ_comp_splitCopies_succ, ← Equiv.sum_comp Equiv.Perm.decomposeFin.symm,
+    rw [mergeCopies_succ_comp_splitCopies_succ, ← Equiv.sum_comp (decomposeLast n).symm,
       Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun i _ => ?_
     change precompAddHom (moveToLast (ofInterface R) n i)
       (tensorHomRight (chiOneEnd R) ⟨mergeCopies R n ≫ splitCopies R n⟩) = _
     rw [ih, map_sum, map_sum]
     refine Finset.sum_congr rfl fun τ _ => Conv.ext ?_
-    rw [symmetry_decomposeFin_symm]
+    rw [symmetry_decomposeLast_symm]
     exact (congrArg (moveToLast (ofInterface R) n i ≫ ·)
       (whiskerRight_comp_tensorHom _ _ _).symm).trans (Category.assoc _ _ _).symm
 
