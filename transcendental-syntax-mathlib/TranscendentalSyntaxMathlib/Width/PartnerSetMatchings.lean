@@ -14,7 +14,7 @@ partner relation is split "into an *inner* partner set `I` and the *outer* rest"
   solvable.
 * **For a partner set, the pairs decide** (`isMatchingFor_iff`): as the pairs of a partner set are
   partners on `R`, a matching for it is an interaction whose links join its pairs and in which no
-  occurrence lies in two links, which is the paper's definition.
+  occurrence lies in two links, which the paper's definition reduces to for a partner set.
 * **Outer pairs** (`OuterPair`, `OuterPair.symm`): the pairs of positions whose literals are
   partners on `R` and which `I` does not hold, the outer rest; they are symmetric when `I` is.
 

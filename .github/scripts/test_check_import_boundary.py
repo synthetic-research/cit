@@ -303,7 +303,8 @@ class PackageTest(unittest.TestCase):
         # Width/ extends the core's Width/Chains/ and Width/Patterns/: it reaches those folders,
         # with what they reach in the core, the independent unification theory, and the core's
         # Staging/, for expanding the matchings of the programme of decorations; Staging/ adds
-        # no other core folder, as it reaches only Execution/.
+        # no other core folder: its only edge is to Execution/, through which it reaches
+        # Interactions/, Terms/Unification/ and Terms/, all of which Width/ reached already.
         self.assertEqual(package_reach("Unification"),
                          {"Unification", "core:Terms/Unification", "core:Terms"})
         self.assertEqual(package_reach("Width"),

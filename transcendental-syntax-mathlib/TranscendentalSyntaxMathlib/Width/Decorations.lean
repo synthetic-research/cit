@@ -70,10 +70,10 @@ and `inner`, `SatisfiesHFor`, `OuterPair`, `OuterPair.symm`), `Width/InnerCompon
 `Width/MatchingComponents.lean` (`IsMatching.inst_lt`), `Width/Matchings.lean` (`IsMatching` with
 the fields `partners` and `disjoint`, `Connected`, `SatisfiesH`) and `Width/RouteFlows.lean`
 (`literalAt`, `literal_eq_literalAt`). From Lean's library, besides the rules of equality and of
-the connectives: `Empty` and `Empty.elim`, `Sum.elim`, `Sum.inr`, `Subtype.val`, `Prod.mk.inj`,
-`Option.bind`, `Option.map`, `Option.getD`, `Option.bind_eq_some_iff`, `Option.bind_some`,
-`Option.map_eq_some_iff`, `Option.map_some`, `List.Nodup`, `List.mem_append`, `List.mem_map`,
-`List.mem_singleton`, `List.mem_singleton_self`, `List.mem_of_getElem?` and
+the connectives: `DecidableEq`, `id`, `Empty` and `Empty.elim`, `Sum.elim`, `Sum.inl`, `Sum.inr`,
+`Subtype.val`, `Prod.mk.inj`, `Option.bind`, `Option.map`, `Option.getD`, `Option.bind_eq_some_iff`,
+`Option.bind_some`, `Option.map_eq_some_iff`, `Option.map_some`, `List.Nodup`, `List.mem_append`,
+`List.mem_map`, `List.mem_singleton`, `List.mem_singleton_self`, `List.mem_of_getElem?` and
 `List.getElem?_eq_some_iff`.
 -/
 
