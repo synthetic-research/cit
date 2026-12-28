@@ -459,6 +459,8 @@ import TranscendentalSyntaxMathlib.Width.ClosingValues
 import TranscendentalSyntaxMathlib.Width.CodingTiles
 import TranscendentalSyntaxMathlib.Width.Codings
 import TranscendentalSyntaxMathlib.Width.ContextChains
+import TranscendentalSyntaxMathlib.Width.ContractionBound
+import TranscendentalSyntaxMathlib.Width.ContractionHeights
 import TranscendentalSyntaxMathlib.Width.CycleRankOne
 import TranscendentalSyntaxMathlib.Width.DecisionExamples
 import TranscendentalSyntaxMathlib.Width.Decorations
