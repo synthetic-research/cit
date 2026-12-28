@@ -32,9 +32,9 @@ solutions. The matchings `G_n` of the proposition, and its first claim, are in
 
 Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `item`, `literal`,
 `argument`, `equations`, `mem_endpoints`, `argument_eq_some`, `inst_lt_of_literal_eq_some` and
-`solves_equations_iff`; `Occurrence.relabel`, `Occurrence.relabel_inst`, `Occurrence.relabel_pos`,
-`Occurrence.mk.injEq`; `Link`; `Clause`; `slot`, `unslot`, `renameSlots`, `renameSlots_slot`;
-`Term.subst`, `Term.rename`, `Term.subst_var`, `Term.subst_comp`, `Term.subst_rename`;
+`solves_equations_iff`; `Occurrence` with `inst`, `relabel`, `relabel_inst`, `relabel_pos` and
+`mk.injEq`; `Link`; `Clause`; `slot`, `unslot`, `renameSlots`, `renameSlots_slot`; `Term` with
+`subst`, `rename`, `subst_var`, `subst_comp` and `subst_rename`;
 `FiniteUnification.Solves`. From Lean's library, besides the rules of equality and of the
 connectives: `Function.Injective`, `Function.comp_apply`, `Option.map`, `Option.map_map`,
 `Option.map_eq_some_iff`, `Option.mem_def`, `Option.some.inj`, `List.map`, `List.flatMap`,
@@ -174,9 +174,9 @@ theorem argument_join_shift (p q : Part ι) (o : Occurrence) :
 
 /-! ## Values at the ends -/
 
-/-- **The links and the ends of a part lie at its instances.** A matching whose given ends hold
-literals has this (`inRange_of_isMatching`). It keeps the links of the first part of a join off
-the instances of the second. -/
+/-- **The links and the ends of a part lie at its instances.** The parts of the setting of
+Proposition 7.18 have this (`RepeatSetting.inRange`, `Width/RepeatingContexts.lean`). It keeps the
+links of the first part of a join off the instances of the second. -/
 def InRange (p : Part ι) : Prop :=
   (∀ o ∈ p.body.endpoints, o.inst < p.body.instances.length) ∧
     (∀ e ∈ p.entry, e.inst < p.body.instances.length) ∧

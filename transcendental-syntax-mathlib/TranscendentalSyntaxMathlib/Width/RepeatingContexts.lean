@@ -24,7 +24,7 @@ matchings `G_n` are made of, and their solutions, are in `Width/ContextChains.le
   exactly the pairs of values of `C` at its two ends. It is the paper's `μ_1`.
 * **The values of copies are those of the powers of the flow** (`realizes_powerTail_iff`): the
   path of the word of `n + 1` letters `(u, u')` realizes exactly the pairs of values at the ends
-  of `n + 1` copies of `C`. So Proposition "Route flows"(2) (RES-130), on flows
+  of `n + 1` copies of `C`. So Proposition 7.19 "Route flows" (2) (RES-130), on flows
   (`powers_cover`), gives one finite list that covers, up to renaming, the pairs `μ_n` of all
   numbers of copies (`exists_coversCopies`).
 * **Periodicity**, the first part of the proof (`exists_copyValues_period`): for a list `M` that
@@ -64,9 +64,9 @@ matchings `G_n` are made of, and their solutions, are in `Width/ContextChains.le
 
 Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `literal`, `argument`,
 `equations`, `Solvable`, `mem_endpoints`, `argument_eq_some`, `inst_lt_of_literal_eq_some` and
-`solves_equations_iff`; `Occurrence.inst`, `Occurrence.relabel_inst`; `Literal.symbol`,
-`Literal.arg`, `Literal.Complementary`; `Clause`; `slot`; `Term.rename`, `Term.subst`,
-`Term.subst_pair`, `Term.subst_comp`, `Term.pair.inj`; `FiniteUnification.Solves`,
+`solves_equations_iff`; `Occurrence` with `inst`, `relabel` and `relabel_inst`; `Literal.symbol`,
+`Literal.arg`, `Literal.Complementary`; `Clause`; `slot`; `Term` with `rename`, `subst`,
+`subst_pair`, `subst_comp` and `pair.inj`; `FiniteUnification.Solves`,
 `Solves.compose`, `compose`, `FactorsThrough.subst_eq`; `ResourceClosure.principal_exists`;
 `GroundBasis.Instance`, `Instance.trans`, `Variant`; `ResourcePath.Path` with `one`, `cons` and
 `realizes`. From this package: `Width/ContextChains.lean` (`Part`, `Part.join`,
@@ -124,7 +124,8 @@ theorem IsMatching.endpoint_lt {Γ : TranscendentalSyntax.Interaction ι}
 
 /-- **A context** (Paper IV, Section 7.8, before Proposition 7.17), with no tree required: a
 matching `C` with two different free occurrences, its top `τ` and its bottom `β`, whose literals
-are partners on `R`. -/
+are partners on `R`. The contexts of tree matchings of the proof of Proposition 7.17, on address
+trees, are `AddressTree.context` of `Width/TreeParts.lean`. -/
 structure IsContext (P : ι → Clause Symbol) (R : Symbol → Prop)
     (C : TranscendentalSyntax.Interaction ι) (τ β : Occurrence) : Prop where
   /-- `C` is a matching. -/
@@ -371,7 +372,8 @@ theorem solvable_repeatMatching_iff {A C B : TranscendentalSyntax.Interaction ι
 
 /-! ## Periodicity -/
 
-/-- **The closing of a context**: `C` with the link from its bottom `β` to its top `τ`. -/
+/-- **The closing of a context**: `C` with the link from its bottom `β` to its top `τ`; on address
+trees, `AddressTree.closeWith` (`Width/TreeParts.lean`), which gives `AddressTree.closing`. -/
 def contextClosing (C : TranscendentalSyntax.Interaction ι) (τ β : Occurrence) :
     TranscendentalSyntax.Interaction ι :=
   { instances := C.instances
@@ -487,7 +489,8 @@ def CoversCopies (P : ι → Clause Symbol) (C : TranscendentalSyntax.Interactio
     Part.copyValues P ⟨C, some τ, some β⟩ (n + 1) x y) → ∃ G ∈ M, Variant (.pair a b) G
 
 /-- **The pairs `μ_n` are finitely many, up to renaming**, when the closing of the context is
-solvable: Proposition "Route flows"(2), on flows (`powers_cover`), for the word `μ_1`. -/
+solvable: Proposition 7.19 "Route flows" (2) (RES-130), on flows (`powers_cover`), for the word
+`μ_1`. -/
 theorem exists_coversCopies {C : TranscendentalSyntax.Interaction ι} {τ β : Occurrence}
     (hC : IsContext P R C τ β) (hc : (contextClosing C τ β).Solvable P) :
     ∃ M, CoversCopies P C τ β M := by
