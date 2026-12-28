@@ -37,7 +37,7 @@ and, in `LinearContractionSystem`, `Local`, `Natural`, `Realised`, `Staged` and 
 `EquationalTheories/Substitutions.lean`, `RankedSubst` with `andThen`, `mem_newVars`, `newVars`,
 `respectsArity` and `toFun`, and, in `EquationalTheory`, `Ground`, `GroundMatchingFinite`,
 `Renaming`, `RenamingClass`, `Sol` and `rep`; from `EquationalTheories/Elimination.lean`,
-`substEquations`, and, in `EquationalTheory`, `subst_rep_restrict`, and, in `RankedSubst`, `single`;
+`substEquations`, and, in `RankedSubst`, `single`;
 from `EquationalTheories/Counts.lean`, in `EquationalTheory`, `CountFaithful`, `Factorises`,
 `PropertyF` and `chiComb`; from `RankedLists.lean`, `RankedItem` with `arg` and `head`, `RankedList`
 with `Apart`, `Ranked`, `Ranked.glue`, `Ranked.sdiff`, `Ranked.subst`, `Ranked.transport`, `glue`,
@@ -59,7 +59,8 @@ and `extendId_of_notMem`; from `GroundMatching.lean`, in `EquationalTheory`, `So
 `indicatorComb_extend`, `indicatorComb_single`, `indicatorComb_sol`, `indicatorComb_univ`,
 `indicator_one_congr` and `mem_sol_substEquations_iff`; from `IndicatorSystem.lean`,
 `RankedConfiguration.indicatorContract`, `RankedList.indicatorContract`, `indicatorSystem`, and, in
-`EquationalTheory`, `exists_chiComb_solPairs` and `solPairs_eq_sol`, and, in `RankedConfiguration`,
+`EquationalTheory`, `exists_chiComb_solPairs`, `solPairs_eq_sol` and `solPairs_union`, and, in
+`RankedConfiguration`,
 `indicatorContract_mk`, `mk_out`, `positions_instClass` and `typ_instClass`, and, in `RankedList`,
 `equations`, `instClass_congr`, `instClass_extendClass`, `respectsArity_equations`,
 `unifies_equations_iff` and `vars_equations_subset`.
@@ -149,26 +150,6 @@ theorem unifiesPairs_union_iff {M : RankedList Symbol Pos} {N N' : Finset (Sym2 
     · exact h' P hP
 
 end RankedList
-
-namespace EquationalTheory
-
-variable [DecidableEq Pos]
-
-/-- The ground unifiers on `V ∪ W` of the pairs of a list with its variables in `V` are those whose
-restriction to `V` is one. -/
-theorem solPairs_union {M : RankedList Symbol Pos} {N : Finset (Sym2 Pos)}
-    (hN : pairSupport N ⊆ M.positions) {V W : Finset ℕ} (hV : M.vars ⊆ V) :
-    E.SolPairs (V ∪ W) M N =
-      {η | Finset.restrict₂ (π := fun _ => E.Ground) Finset.subset_union_left η ∈
-        E.SolPairs V M N} := by
-  have hvars := RankedList.vars_equations_subset hN
-  ext η
-  simp only [EquationalTheory.solPairs_eq_sol, Set.mem_ofPred_eq, EquationalTheory.Sol]
-  refine forall₂_congr fun e he => ?_
-  rw [EquationalTheory.subst_rep_restrict _ η ((hvars e he).1.trans hV),
-    EquationalTheory.subst_rep_restrict _ η ((hvars e he).2.trans hV)]
-
-end EquationalTheory
 
 /-! ## The axioms, on configurations -/
 

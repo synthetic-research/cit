@@ -19,9 +19,11 @@ finite set `V` of variables.
 * `indicatorComb_rename` and `indicatorComb_extend`: renaming the variables of `V` renames it, and
   extending `V` by variables `W` extends each class by the identity on `W`, Paper II's "independent
   of the rest" (`chi_renameVars`, `chi_extendId`).
+* `Rule.IsIndicatorRule.isSubstitutionRule`: so, under (A2) and count-faithfulness, an indicator
+  rule is a substitution rule, a step of the proof of Theorem 3.42(3).
 
 Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation`, `RespectsArity`,
-`respectsArity_subst`, `subst` and `subst_var`. From this package: from
+`respectsArity_subst`, `subst`, `subst_var` and `var`. From this package: from
 `EquationalTheories/Terms.lean`, in `RankedTerm`, `mem_vars_subst`, `subst_congr`, `subst_subst`,
 `subst_var_self`, `vars` and `vars_var`; from `EquationalTheories/Theories.lean`, `EquationalTheory`
 with `Eqv`, `Eqv.symm`, `Eqv.trans`, `Regular`, `eqv_subst` and `eqv_subst_of_vars`; from
@@ -30,12 +32,15 @@ with `Eqv`, `Eqv.symm`, `Eqv.trans`, `Regular`, `eqv_subst` and `eqv_subst_of_va
 `EquationalTheory`, `Ground`, `GroundMatchingFinite`, `Renaming`, `RenamingClass`, `Sol`, `Unifies`,
 `eqv_rep_rep_iff`, `rep` and `rep_of_mem`; from `EquationalTheories/Elimination.lean`,
 `substEquations`, and, in `EquationalTheory`, `chi_single_andThen_of`, `chi_single_andThen_of_not`,
-`mem_sol_append` and `rep_restrict`, and, in `RankedSubst`, `single`; from
+`mem_sol_append`, `rep_restrict`, `sol_eq_of_unifies_iff` and `subst_rep_restrict`, and, in
+`RankedSubst`, `single`; from
 `EquationalTheories/Counts.lean`, in `EquationalTheory`, `CountFaithful`, `Factorises`, `PropertyF`,
 `chi`, `chiComb`, `chiComb_apply`, `chiComb_mapDomain`, `chiComb_single`, `chi_andThen`, `chi_out`,
 `finite_factorisations` and `rep_eq_rep`; from `EquationalTheories/Decomposable.lean`, in
-`EquationalTheory`, `chi_id`; from `Rules.lean`, `shift`, `shift_notMem`, and, in
-`EquationalTheory`, `extendClass`, `mem_newVars_extendId` and `renameClass`, and, in `RankedSubst`,
+`EquationalTheory`, `chi_id`; from `Rules.lean`, `IsEquationOn` with `left`, `right`, `vars_left`
+and `vars_right`, `shift`, `shift_notMem`, and, in `EquationalTheory`, `Rule`,
+`Rule.IsIndicatorRule`, `Rule.IsSubstitutionRule`, `extendClass`, `mem_newVars_extendId` and
+`renameClass`, and, in `RankedSubst`,
 `extendId`, `extendId_of_mem`, `extendId_of_notMem`, `renameVars` and `renameVars_apply`.
 
 From Mathlib, the main notions only: `Set.indicator`, `Finsupp.mapDomain`, `Equiv.toEmbedding` and
@@ -492,6 +497,51 @@ theorem indicatorComb_extend (hE : E.Regular) (hc : E.CountFaithful k) {V W : Fi
   simp_rw [hchi]
   rw [← chiComb_apply, chiComb_indicatorComb h]
   exact indicator_one_congr Iff.rfl
+
+/-- Under (A2) and count-faithfulness, an indicator rule is a substitution rule (Paper II at main
+c21fa109, the proof of Theorem 3.42(3), ALG-192): each combination is `indicatorComb` on the
+ground unifiers of its equation, kept by equality modulo `E`, symmetry, renaming and extension. -/
+theorem Rule.IsIndicatorRule.isSubstitutionRule (hE : E.Regular) (hc : E.CountFaithful k)
+    {R : E.Rule k} (hR : R.IsIndicatorRule) : R.IsSubstitutionRule := by
+  have hRe : ∀ {V s t}, IsEquationOn ar V s t →
+      R V s t = E.indicatorComb k V (E.Sol V [(s, t)]) := fun h => eq_indicatorComb hc (hR h).2
+  have hu : ∀ {s t} {θ : ℕ → RankedTerm Symbol},
+      E.Unifies [(s, t)] θ ↔ E.Eqv (subst θ s) (subst θ t) := by simp [Unifies]
+  refine ⟨fun V s t h => (hR h).1, fun V s t s' t' h h' hs ht => ?_, fun σ V s t h => ?_,
+    fun V s t h => ?_, fun V W s t hVW h => ?_⟩
+  · rw [hRe h, hRe h', sol_eq_of_unifies_iff (S := [(s', t')]) (S' := [(s, t)]) fun θ => ?_]
+    have hs' := eqv_subst hs θ.respectsArity
+    have ht' := eqv_subst ht θ.respectsArity
+    rw [hu, hu]
+    exact ⟨fun h => (hs'.trans h).trans ht'.symm, fun h => (hs'.symm.trans h).trans ht'⟩
+  · have hv : ∀ {u : RankedTerm Symbol}, vars u ⊆ V →
+        vars (subst (fun x => .var (σ x)) u) ⊆ V.map σ.toEmbedding := fun hu' z hz => by
+      obtain ⟨y, hy, hz⟩ := mem_vars_subst.1 hz
+      rw [vars_var, Finset.mem_singleton] at hz
+      exact hz ▸ Finset.mem_map_of_mem σ.toEmbedding (hu' hy)
+    have hσ : ∀ x, RespectsArity ar (RankedTerm.var (Symbol := Symbol) (σ x)) := fun _ => trivial
+    rw [hRe ⟨respectsArity_subst ar hσ _ h.left, respectsArity_subst ar hσ _ h.right,
+      hv h.vars_left, hv h.vars_right⟩, hRe h, ← indicatorComb_rename hE hc σ ⟨_, (hR h).2⟩]
+    congr 1
+    ext η
+    have key : ∀ u, vars u ⊆ V → subst (E.rep η) (subst (fun x => .var (σ x)) u) =
+        subst (E.rep fun y : V => η ⟨σ y, Finset.mem_map_of_mem σ.toEmbedding y.2⟩) u :=
+      fun u hu' => by
+        rw [subst_subst]
+        exact subst_congr fun x hx => by rw [subst_var, rep_comp_perm σ η (hu' hx)]
+    show E.Unifies _ _ ↔ E.Unifies _ _
+    rw [hu, hu, key s h.vars_left, key t h.vars_right]
+  · rw [hRe h, hRe ⟨h.right, h.left, h.vars_right, h.vars_left⟩,
+      sol_eq_of_unifies_iff (S := [(t, s)]) (S' := [(s, t)]) fun θ => ?_]
+    rw [hu, hu]
+    exact ⟨Eqv.symm, Eqv.symm⟩
+  · have h' : IsEquationOn ar (V ∪ W) s t := ⟨h.left, h.right,
+      h.vars_left.trans Finset.subset_union_left, h.vars_right.trans Finset.subset_union_left⟩
+    rw [hRe h', hRe h, ← indicatorComb_extend hE hc hVW ⟨_, (hR h).2⟩]
+    congr 1
+    ext η
+    show E.Unifies _ _ ↔ E.Unifies _ _
+    rw [hu, hu, subst_rep_restrict _ η h.vars_left, subst_rep_restrict _ η h.vars_right]
 
 end EquationalTheory
 

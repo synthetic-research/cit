@@ -2533,7 +2533,7 @@
     {
      "name": "Contraction.indicatorSystem",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/IndicatorSystem.lean",
-     "line": 406
+     "line": 413
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_of_contractsByUnifiers",
@@ -2621,7 +2621,7 @@
     {
      "name": "Contraction.EquationalTheory.chi_out",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Counts.lean",
-     "line": 250
+     "line": 252
     },
     {
      "name": "Contraction.eqnTupleSize",
@@ -3000,22 +3000,22 @@
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; by hand: the last sentence of (2), on the free theory, as the library has no free theory with (A1)-(A4), no principal unifiers for RankedTerm, and builds the system of Proposition prop:contraction-stellar(2) on the core's Term; proof in the paper",
+   "status": "partly Lean: (1), under (A1), that the unifiers with a nonzero weight in the indicator rule are a finite complete set of unifiers, Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce, and, under (A1)-(A4), that the indicator rule is the sum over the set, Contraction.EquationalTheory.isIndicatorRule_eq_sum; departures, one line each: weaker hypotheses: (1) assumes only (A1), over any field; weaker hypotheses: in (2), property (F) assumes only (A2), over any field; weaker hypotheses: in (2), only ground unifiers need factor in one way; a reading: unifiers are renaming classes, instances read on representatives; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: the last sentence of (2), on the free theory, as the library has no free theory with (A1)-(A4), does not relate the core's principal solutions to unifiers modulo E, and builds the system of Proposition prop:contraction-stellar(2) on the core's Term; proof in the paper",
    "lean": [
     {
      "name": "Contraction.EquationalTheory.isCompleteSet_support",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean",
-     "line": 188
+     "line": 151
     },
     {
      "name": "Contraction.EquationalTheory.propertyF_of_factorsOnce",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean",
-     "line": 230
+     "line": 193
     },
     {
      "name": "Contraction.EquationalTheory.isIndicatorRule_eq_sum",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/CompleteSets.lean",
-     "line": 249
+     "line": 212
     }
    ],
    "proofs": [
@@ -3044,8 +3044,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 3219,
-   "end_line": 3234,
+   "line": 3220,
+   "end_line": 3235,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3077,8 +3077,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 3277,
-   "end_line": 3290,
+   "line": 3278,
+   "end_line": 3291,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3107,8 +3107,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3314,
-   "end_line": 3338,
+   "line": 3315,
+   "end_line": 3339,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3141,8 +3141,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3352,
-   "end_line": 3389,
+   "line": 3353,
+   "end_line": 3390,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3165,8 +3165,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3396,
-   "end_line": 3410,
+   "line": 3397,
+   "end_line": 3411,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -10288,12 +10288,12 @@
     {
      "name": "Contraction.EquationalTheory.countFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Counts.lean",
-     "line": 296
+     "line": 348
     },
     {
      "name": "Contraction.EquationalTheory.chi_out",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Counts.lean",
-     "line": 250
+     "line": 252
     }
    ],
    "proofs": [
@@ -10337,12 +10337,12 @@
     {
      "name": "Contraction.EquationalTheory.newVars_andThen",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Counts.lean",
-     "line": 394
+     "line": 413
     },
     {
      "name": "Contraction.EquationalTheory.chi_andThen",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Counts.lean",
-     "line": 408
+     "line": 427
     },
     {
      "name": "Contraction.EquationalTheory.Eqv.vars_eq",

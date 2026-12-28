@@ -14,7 +14,8 @@ contracts along every matching by the indicator rule.
   on a finite set `V` of variables that holds those of `M`.
 * `RankedList.indicatorContract_congr_vars` and `RankedList.indicatorContract_variant`: it does not
   depend on `V`, nor on the variant of `M`, by count-faithfulness: renaming and extending `V` rename
-  and extend `R` (`indicatorComb_rename`, `indicatorComb_extend`).
+  and extend `R` (`indicatorComb_rename`, `indicatorComb_extend`), as the ground unifiers on `V ∪ W`
+  are those whose restriction to `V` is one (`EquationalTheory.solPairs_union`).
 * `RankedConfiguration.indicatorContract`: so it is defined on configurations
   (`RankedConfiguration.indicatorContract_mk`), with the positions outside the pairs.
 * `indicatorSystem`: the system, with the types of Proposition 3.17(2) (ALG-023), the positions,
@@ -76,6 +77,7 @@ noncomputable def equations (M : RankedList Symbol Pos) (N : Finset (Sym2 Pos)) 
     List (Equation Symbol) :=
   N.toList.map M.pairEquation
 
+/-- The equations in the list are those of the pairs of `N`. -/
 theorem mem_equations {M : RankedList Symbol Pos} {N : Finset (Sym2 Pos)} {e : Equation Symbol} :
     e ∈ M.equations N ↔ ∃ P ∈ N, M.pairEquation P = e := by
   simp [equations]
@@ -148,6 +150,20 @@ theorem exists_chiComb_solPairs (hE : E.Regular) (h3 : E.GroundMatchingFinite)
       ((RankedList.vars_equations_subset hN) e he).2.trans hV⟩
   exact ⟨R, hR⟩
 
+/-- The ground unifiers on `V ∪ W` of the pairs of a list with its variables in `V` are those whose
+restriction to `V` is one. -/
+theorem solPairs_union {M : RankedList Symbol Pos} {N : Finset (Sym2 Pos)}
+    (hN : pairSupport N ⊆ M.positions) {V W : Finset ℕ} (hV : M.vars ⊆ V) :
+    E.SolPairs (V ∪ W) M N =
+      {η | Finset.restrict₂ (π := fun _ => E.Ground) Finset.subset_union_left η ∈
+        E.SolPairs V M N} := by
+  have hvars := RankedList.vars_equations_subset hN
+  ext η
+  simp only [EquationalTheory.solPairs_eq_sol, Set.mem_ofPred_eq, EquationalTheory.Sol]
+  refine forall₂_congr fun e he => ?_
+  rw [EquationalTheory.subst_rep_restrict _ η ((hvars e he).1.trans hV),
+    EquationalTheory.subst_rep_restrict _ η ((hvars e he).2.trans hV)]
+
 end EquationalTheory
 
 /-! ## Contraction of a ranked list -/
@@ -216,17 +232,8 @@ theorem indicatorContract_congr_vars (hE : E.Regular) (h3 : E.GroundMatchingFini
     rw [h1, h2]
     exact indicatorContract_eq_of_eq hU _ _ N
   intro V W hVW hV hV'
-  have hvars := RankedList.vars_equations_subset hN
-  have hset : E.SolPairs (V ∪ W) M N =
-      {η | Finset.restrict₂ (π := fun _ => E.Ground) Finset.subset_union_left η ∈
-        E.SolPairs V M N} := by
-    ext η
-    simp only [EquationalTheory.solPairs_eq_sol, Set.mem_ofPred_eq, EquationalTheory.Sol]
-    refine forall₂_congr fun e he => ?_
-    rw [EquationalTheory.subst_rep_restrict _ η ((hvars e he).1.trans hV),
-      EquationalTheory.subst_rep_restrict _ η ((hvars e he).2.trans hV)]
   unfold indicatorContract
-  rw [hset, EquationalTheory.indicatorComb_extend hE hc hVW
+  rw [EquationalTheory.solPairs_union hN hV, EquationalTheory.indicatorComb_extend hE hc hVW
     (EquationalTheory.exists_chiComb_solPairs hE h3 hF hM hV hN), ← Finsupp.mapDomain_comp]
   exact Finsupp.mapDomain_congr rfl fun c _ =>
     (instClass_extendClass (hM.sdiff _) hVW ((M.vars_sdiff_subset _).trans hV) _ c).symm

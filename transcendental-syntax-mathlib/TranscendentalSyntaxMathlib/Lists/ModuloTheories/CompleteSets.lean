@@ -8,7 +8,8 @@ ALG-196), its parts (1) and (2), for an equation `s ≐ t` with its variables in
 
 * `isCompleteSet_support`: (1), under (A1), the classes with a nonzero weight in `R^V_{s,t}`, for an
   indicator rule `R`, are a finite complete set of unifiers (`IsCompleteSet`): every unifier is an
-  instance of one (`exists_isInstance_of_isIndicatorRule`), by fresh constants as in Lemma A.10.
+  instance of one (`exists_isInstance_of_isIndicatorRule`), by fresh constants as in Lemma A.10
+  (`exists_freshConstants`, `isInstance_of_eqv_subst_constants`).
 * `propertyF_of_factorsOnce`: (2), under (A2), if every equation has a finite set of unifiers
   through which every ground unifier factors in exactly one way (`FactorsOnce`), `E` has property
   (F); `isIndicatorRule_eq_sum`: under (A1)-(A4), over a field of characteristic `0`, the
@@ -19,20 +20,19 @@ The last sentence of (2), on the free theory and Proposition 3.17(2), is not pro
 
 Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation`, `RespectsArity`,
 `app`, `respectsArity_subst` and `subst`. From this package: from `EquationalTheories/Terms.lean`,
-in `RankedTerm`, `finite_symbols`, `mem_vars_subst`, `replace`, `replace_app_of_eq_some`,
-`replace_subst`, `respectsArity_app_iff`, `respectsArity_replace`, `subst_congr`, `subst_subst`,
-`subst_var_self`, `symbols` and `vars`; from `EquationalTheories/Theories.lean`, `EquationalTheory`
-with `Eqv`, `Eqv.symm`, `Eqv.trans`, `Regular`, `axioms`, `eqv_replace`, `eqv_subst` and
-`eqv_subst_of_vars`; from `EquationalTheories/Substitutions.lean`, `RankedSubst` with `newVars`,
-`respectsArity` and `toFun`, and, in `EquationalTheory`, `FreshConstants`, `Ground`,
-`GroundMatchingFinite`, `IsInstance`, `RenamingClass`, `RenamingsOfEquivalent`, `Sol`, `Unifies`,
-`eqv_rep_iff`, `groundMk` and `rep`; from `EquationalTheories/Counts.lean`, in `EquationalTheory`,
-`Factorises`, `PropertyF`, `chi`, `chiComb`, `chiComb_apply`, `chiComb_single`, `chi_eq_zero`,
-`chi_out`, `countFaithful` and `exists_factorises_of_chi_ne_zero`; from `Rules.lean`, `IsEquationOn`
-with `vars_left` and `vars_right`, and, in `EquationalTheory`, `Rule` and `Rule.IsIndicatorRule`.
+in `RankedTerm`, `finite_symbols`, `mem_vars_subst`, `respectsArity_app_iff`, `subst_subst`,
+`symbols` and `vars`; from `EquationalTheories/Theories.lean`, `EquationalTheory` with `Eqv`,
+`Eqv.symm`, `Eqv.trans`, `Regular`, `eqv_subst` and `eqv_subst_of_vars`; from
+`EquationalTheories/Substitutions.lean`, `RankedSubst` with `newVars`, `respectsArity` and `toFun`,
+and, in `EquationalTheory`, `FreshConstants`, `Ground`, `GroundMatchingFinite`, `IsInstance`,
+`RenamingClass`, `RenamingsOfEquivalent`, `Sol`, `Unifies`, `eqv_rep_iff`, `groundMk` and `rep`;
+from `EquationalTheories/Counts.lean`, in `EquationalTheory`, `Factorises`, `PropertyF`, `chi`,
+`chiComb`, `chiComb_apply`, `chiComb_single`, `chi_eq_zero`, `chi_out`, `countFaithful`,
+`exists_factorises_of_chi_ne_zero`, `exists_freshConstants` and
+`isInstance_of_eqv_subst_constants`; from `Rules.lean`, `IsEquationOn` with `vars_left` and
+`vars_right`, and, in `EquationalTheory`, `Rule` and `Rule.IsIndicatorRule`.
 
-From Mathlib, the main notions only: `Set.Infinite.natEmbedding`, `Nat.card_eq_one_iff_unique` and
-`Set.indicator`.
+From Mathlib, the main notions only: `Nat.card_eq_one_iff_unique` and `Set.indicator`.
 -/
 
 namespace Contraction
@@ -87,7 +87,7 @@ theorem mem_sol_of_factorises {V : Finset ℕ} {S : List (Equation Symbol)}
 on `V`, an instance of a class with a nonzero weight in `R^V_{s,t}`, for an indicator rule `R`.
 Ground `θ'` with fresh constants: the ground substitution solves the equation, so a class of
 `R^V_{s,t}` counts it; replacing the constants by their variables in a factorisation through it
-shows that `θ'` is an instance of it, as in Lemma A.10. -/
+shows that `θ'` is an instance of it, as in Lemma A.10 (`isInstance_of_eqv_subst_constants`). -/
 theorem exists_isInstance_of_isIndicatorRule (h1 : E.FreshConstants) {I : E.Rule k}
     (hI : I.IsIndicatorRule) {V : Finset ℕ} {s t : RankedTerm Symbol}
     (h : IsEquationOn ar V s t) {θ' : RankedSubst ar} (hθ' : E.Unifies [(s, t)] θ') :
@@ -102,16 +102,10 @@ theorem exists_isInstance_of_isIndicatorRule (h1 : E.FreshConstants) {I : E.Rule
     (Set.Finite.biUnion (Finset.finite_toSet _) fun d _ =>
       Set.Finite.biUnion (Finset.finite_toSet _) fun x _ => finite_symbols _).union
     (Set.Finite.biUnion (Finset.finite_toSet _) fun x _ => finite_symbols _)
-  have hinf := Set.Infinite.sdiff h1 hFbfin
-  let emb := Set.Infinite.natEmbedding _ hinf
-  let kc : ℕ → Symbol := fun z => (emb z).1
-  have hk_inj : Function.Injective kc := fun a b h => emb.injective (Subtype.ext h)
-  have hkC : ∀ z, ar (kc z) = 0 ∧ ∀ e ∈ E.axioms, kc z ∉ symbols e.1 ∧ kc z ∉ symbols e.2 :=
-    fun z => (emb z).2.1
-  have hkFb : ∀ z, kc z ∉ Fb := fun z => (emb z).2.2
+  obtain ⟨kc, hk, hkC⟩ := exists_freshConstants h1 hFbfin
   -- `κ`: each variable `z` to the constant `kc z`, and `η := θ'κ`
   let κ : RankedSubst ar :=
-    ⟨fun z => .app (kc z) [], fun z => respectsArity_app_iff.2 ⟨(hkC z).1.symm, by simp⟩⟩
+    ⟨fun z => .app (kc z) [], fun z => respectsArity_app_iff.2 ⟨(hkC z).1.1.symm, by simp⟩⟩
   have hκg : ∀ z, vars (κ z) = ∅ := fun z => by
     ext w
     simp [κ]
@@ -144,43 +138,12 @@ theorem exists_isInstance_of_isIndicatorRule (h1 : E.FreshConstants) {I : E.Rule
     exact zero_ne_one hcount
   obtain ⟨γ, hγ⟩ := exists_factorises_of_chi_ne_zero hchi
   -- the constants `kc z` back to the variables `z`
-  let kinv : Symbol → Option ℕ := fun f =>
-    if h : ∃ z, kc z = f then some (Classical.choose h) else none
-  have hkinv : ∀ z, kinv (kc z) = some z := fun z => by
-    have h : ∃ z', kc z' = kc z := ⟨z, rfl⟩
-    have hk : kinv (kc z) = some (Classical.choose h) := dite_eq_left h
-    rw [hk, hk_inj (Classical.choose_spec h)]
-  have hkinv_none : ∀ f, (∀ z, kc z ≠ f) → kinv f = none := fun f hf =>
-    dite_eq_right fun ⟨z, hz⟩ => hf z hz
-  have hkax : ∀ e ∈ E.axioms, ∀ f, f ∈ symbols e.1 ∨ f ∈ symbols e.2 → kinv f = none := by
-    intro e he f hf
-    refine hkinv_none f fun z hz => ?_
-    subst hz
-    rcases hf with hf | hf
-    · exact ((hkC z).2 e he).1 hf
-    · exact ((hkC z).2 e he).2 hf
-  have hkR : ∀ x ∈ V, ∀ f ∈ symbols (Quot.out c x), kinv f = none := by
-    intro x hx f hf
-    refine hkinv_none f fun z hz => hkFb z ?_
-    rw [hz]
-    exact Set.mem_union_left _ (Set.mem_biUnion (Finset.mem_coe.2 hc)
-      (Set.mem_biUnion (Finset.mem_coe.2 hx) hf))
-  have hkθ' : ∀ x ∈ V, ∀ f ∈ symbols (θ' x), kinv f = none := by
-    intro x hx f hf
-    refine hkinv_none f fun z hz => hkFb z ?_
-    rw [hz]
-    exact Set.mem_union_right _ (Set.mem_biUnion (Finset.mem_coe.2 hx) hf)
-  refine ⟨c, hc, ⟨fun z => replace kinv (E.rep γ z),
-    fun z => respectsArity_replace kinv ((E.rep γ).respectsArity z)⟩, fun x hx => ?_⟩
-  have h1' : E.Eqv (subst (E.rep γ) (Quot.out c x)) (subst κ (θ' x)) :=
-    (hγ x hx).trans (hηrep x hx)
-  have h2 := eqv_replace hkax h1'
-  rw [replace_subst (hkR x hx), replace_subst (hkθ' x hx)] at h2
-  have h3 : subst (fun z => replace kinv (κ z)) (θ' x) = θ' x := by
-    conv_rhs => rw [← subst_var_self (θ' x)]
-    exact subst_congr fun z _ => replace_app_of_eq_some (hkinv z) []
-  rw [h3] at h2
-  exact h2.symm
+  exact ⟨c, hc, isInstance_of_eqv_subst_constants hk (fun z => (hkC z).1.2)
+    (fun x hx z hz => (hkC z).2 (Set.mem_union_left _ (Set.mem_biUnion (Finset.mem_coe.2 hc)
+      (Set.mem_biUnion (Finset.mem_coe.2 hx) hz))))
+    (fun x hx z hz => (hkC z).2 (Set.mem_union_right _
+      (Set.mem_biUnion (Finset.mem_coe.2 hx) hz)))
+    (E.rep γ) fun x hx => (hγ x hx).trans (hηrep x hx)⟩
 
 /-- **Corollary 3.54(1)** (Paper II at main c21fa109, ALG-196): under (A1), the classes with a
 nonzero weight in `R^V_{s,t}`, for an indicator rule `R`, are a finite complete set of unifiers
