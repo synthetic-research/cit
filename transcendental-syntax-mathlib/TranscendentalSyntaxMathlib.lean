@@ -462,6 +462,7 @@ import TranscendentalSyntaxMathlib.Width.OneVariableWords
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PathReversal
 import TranscendentalSyntaxMathlib.Width.PathValues
+import TranscendentalSyntaxMathlib.Width.PermutationCycles
 import TranscendentalSyntaxMathlib.Width.PolynomialResiduals
 import TranscendentalSyntaxMathlib.Width.Potential
 import TranscendentalSyntaxMathlib.Width.ProductsInStages
@@ -496,6 +497,7 @@ import TranscendentalSyntaxMathlib.Width.ShiftGradedHypothesis
 import TranscendentalSyntaxMathlib.Width.ShiftGradedPaths
 import TranscendentalSyntaxMathlib.Width.SlotForms
 import TranscendentalSyntaxMathlib.Width.SlotHeights
+import TranscendentalSyntaxMathlib.Width.SlotProducts
 import TranscendentalSyntaxMathlib.Width.SlotsDecision
 import TranscendentalSyntaxMathlib.Width.Stable
 import TranscendentalSyntaxMathlib.Width.StableBounds
@@ -516,6 +518,7 @@ import TranscendentalSyntaxMathlib.Width.TreeCoverings
 import TranscendentalSyntaxMathlib.Width.TreeGluing
 import TranscendentalSyntaxMathlib.Width.TreeParts
 import TranscendentalSyntaxMathlib.Width.TreeSummaries
+import TranscendentalSyntaxMathlib.Width.TwoClauses
 import TranscendentalSyntaxMathlib.Width.VariablesOrGround
 import TranscendentalSyntaxMathlib.Width.WalkMatchings
 import TranscendentalSyntaxMathlib.Width.WitnessFlows
