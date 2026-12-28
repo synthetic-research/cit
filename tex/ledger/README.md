@@ -77,7 +77,9 @@ that lead into it, so that the fingerprint changes with the display or the
 list. The paragraph starts after a blank line, a comment, the `\begin` of an
 environment around it, or the `\end` of a numbered environment, of a proof
 or of the document. Each line counts by its unmatched tags, with comments
-removed, so that an environment on one line belongs to the paragraph too.
+removed, so that an environment on one line belongs to the paragraph too;
+but the `\end` of a numbered environment, of a proof or of the document is
+looked for first, so that a proof on one line still ends the paragraph.
 The section of a claim in prose is that of the last heading before it in
 document order, following `\input`: the heading may be in the file that
 inputs the claim's file, or in a file input above the claim, so that a claim

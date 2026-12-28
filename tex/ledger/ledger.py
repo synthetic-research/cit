@@ -508,7 +508,10 @@ class Paper:
         an environment around it, or the end of a numbered environment, of a
         proof or of the document. Each line counts by its unmatched tags, with
         comments removed: an environment that begins and ends on one line is
-        stepped over, and an end after text leads back to its begin."""
+        stepped over, and an end after text leads back to its begin. The end of
+        a numbered environment, of a proof or of the document is looked for
+        first, before the tags cancel, so that a proof on one line still ends
+        the paragraph."""
         lines = self.raw[path]
         k = no - 1                      # 0-based index of the status line
         if k < 1 or not lines[k - 1].strip() or lines[k - 1].lstrip().startswith('%'):
@@ -518,22 +521,27 @@ class Paper:
             above = lines[start - 1]
             if not above.strip() or above.lstrip().startswith('%'):
                 break
-            # the line counts by its unmatched tags, with comments removed
+            tags = [(t.group(1), t.group(2).strip()) for t in
+                    re.finditer(r'\\(begin|end)\s*\{([^}]*)\}', strip_comments(above))]
+            # the end of a numbered environment, of a proof or of the document ends
+            # the paragraph, even when the environment begins on the same line
+            if any(tag == 'end' and (e in self.kinds or e in ('proof', 'document'))
+                   for tag, e in tags):
+                break
+            # otherwise the line counts by its unmatched tags, with comments removed
             opened, closed = [], []
-            for t in re.finditer(r'\\(begin|end)\s*\{([^}]*)\}', strip_comments(above)):
-                if t.group(1) == 'begin':
-                    opened.append(t.group(2).strip())
+            for tag, e in tags:
+                if tag == 'begin':
+                    opened.append(e)
                 elif opened:
                     opened.pop()
                 else:
-                    closed.append(t.group(2).strip())
+                    closed.append(e)
             if opened:
                 break
             if not closed:
                 start -= 1
                 continue
-            if any(e in self.kinds or e in ('proof', 'document') for e in closed):
-                break
             opening = self._opening_line(lines, start - 1)
             if opening is None:
                 break

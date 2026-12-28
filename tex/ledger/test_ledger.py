@@ -283,6 +283,23 @@ A lead-in for a display that ends the claim:
 \end{document}
 """
 
+# a proof on one line still ends the paragraph above a status comment: its begin
+# and end cancel on the line, but the end of a proof ends the paragraph first
+MAIN_F = r"""\documentclass{article}
+\newtheorem{theorem}{Theorem}[section]
+\begin{document}
+\section{Seven}
+
+\begin{theorem}\label{thm:f}
+A theorem.
+\end{theorem}
+% status: by hand, proof in the paper
+\begin{proof}A proof.\end{proof}
+After the one-line proof, a claim.
+% status: by hand, proof in the paper
+\end{document}
+"""
+
 LEAN = """namespace TranscendentalSyntax
 namespace Foo
 theorem bar : True := trivial
@@ -527,6 +544,25 @@ def main():
                 write('tex/e/main.tex', MAIN_E.replace(was, now))
                 code, out = run('check', 'tex/e')
                 expect(code == 1 and 'run build' in out, f'a change of {was} to {now} passes')
+
+            # a proof on one line ends the paragraph: a claim just after it holds only its
+            # own line, and a status comment just after it has no claim above it
+            write('tex/f/main.tex', MAIN_F)
+            write('tex/f/ledger/keys.toml', 'prefix = "F"\n')
+            code, out = run('build', 'tex/f')
+            expect(code == 0, f'build with a proof on one line fails: {out}')
+            data = json.load(open('tex/f/ledger/results.json', encoding='utf-8'))
+            claims = data['claims_in_prose']
+            expect([(c['line'], c['end_line']) for c in claims] == [(11, 11)],
+                   f'extent of a claim just after a proof on one line: {claims}')
+            expect(len(claims) == 1
+                   and claims[0]['statement'] == 'After the one-line proof, a claim.',
+                   f'a claim just after a proof on one line takes in the proof: {claims}')
+            write('tex/f/main.tex', MAIN_F.replace('After the one-line proof, a claim.\n', ''))
+            code, out = run('build', 'tex/f')
+            expect(code == 1 and 'main.tex:11: status comment just after the begin or the end '
+                   'of an environment, with no claim in prose above it' in out,
+                   f'a status comment just after a proof on one line passes: {out}')
 
             # a result without a status comment fails
             write('tex/p/main.tex', MAIN)
