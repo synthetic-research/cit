@@ -2672,14 +2672,18 @@ product of $E$ and $E'$, renamed apart.
 
 \begin{lemma}[Heights along words]\label{frag:lem-word-heights}
 Let $P$ be a one-symbol programme on $R$, and $d \ge 0$. Then $P$
-satisfies $\Hd{d}$ on $R$ exactly when the flow of every word is defined
-and its arguments have height at most $d$ once their variables are sent
-to $\nil$, and so has the term $B_1[\sigma]$ for every word $w_1 w_2$
-made of two words, with flows $[\sy b^-(A_1), \sy b^+(B_1)]$ and
+satisfies $\Hd{d}$ on $R$ exactly when the flow of every word that is a
+route is defined and its arguments have height at most $d$ once their
+variables are sent to $\nil$, and so has the term $B_1[\sigma]$ for every
+word $w_1 w_2$ made of two words, with flows $[\sy b^-(A_1), \sy b^+(B_1)]$ and
 $[\sy b^-(A_2), \sy b^+(B_2)]$ renamed apart, and a principal unifier
 $\sigma$ of $B_1 \eqd A_2$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: for words of indices with a position on R, "sent to nil"
+% read through Lean's height, and B_1[σ] for any two words whose flows have
+% ends that unify once renamed apart and every principal σ,
+% Contraction.Matchings.OneSymbol.satisfiesHeight_iff_heights_along_words at
+% main 2d3b8b5d
 
 \begin{proof}
 By Proposition~\ref{frag:prop-fixed-height}(1), $\Hd{d}$ asks only about
