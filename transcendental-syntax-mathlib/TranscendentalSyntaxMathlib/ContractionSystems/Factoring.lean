@@ -71,8 +71,9 @@ polynomial of execution, whose right side reads a groupoid only through its char
 finiteness is the first claim of that corollary (`charactersOfExecutions`). The counts follow by
 Lemma `lem:cosets` (STR-126) and Burnside's lemma (`GroupoidOver.natCard_classesOver_eq`), and the
 residuals are the configurations with a nonzero count. The proof of (2) as cardinals is that of
-`TranscendentalSyntaxMathlib/Algebra/ContextCardinals.lean`, the paper's inclusion and exclusion on
-finite numbers, carried to `Int_σ` through `Φ` by a bijection of the classes
+`TranscendentalSyntaxMathlib/Algebra/ContextCardinals.lean`, the paper's proof, with a strong
+induction on the finite sets `S` of classes of the context in place of its inclusion and exclusion
+formula, carried to `Int_σ` through `Φ` by a bijection of the classes
 (`GroupoidOver.classesOverEquiv`); that of the form in `ℕ∞` is the one of `ContextCounts.lean`,
 with no inclusion and exclusion (`GroupoidOver.encard_classesOver_of_isEquivalence`).
 
