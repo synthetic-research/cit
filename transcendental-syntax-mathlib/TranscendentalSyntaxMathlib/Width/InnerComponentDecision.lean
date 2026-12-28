@@ -20,10 +20,11 @@ the proposition.
   the step graph whose pairs all lie in `I` returns to itself along edges of `G_I`
   (`cycle_chain_and`, `transGen_of_cycle_chain`).
 * **The decision** (`boundedComponentsB`, `boundedComponents_iff_boundedComponentsB`,
-  `decideBoundedComponents`): the components are bounded exactly when no listed cycle has all its
-  pairs in `I`, computed from the clauses of `P`, a list `idx` of its indices and a decision of
-  `I`. This holds as long as `cyclesOf` lists every cycle of the step graph that visits no step
-  twice, since a cycle of `G_I` is a cycle of the whole step graph.
+  `decideBoundedComponents`): the components are bounded exactly when no cycle of the step graph
+  that visits no step twice, among those that `cyclesOf` lists, has all its pairs in `I`, computed
+  from the clauses of `P`, a list `idx` of its indices, a decision of `R`, decidable equality on
+  symbols and on indices, and a decision of `I`. This holds when `idx` lists every index, since
+  `cyclesOf` then lists every such cycle (`mem_cyclesOf`).
 
 Uses, from the core: `Clause`. From this package: `Width/InnerComponents.lean` (`PartnerSet`,
 `InnerStepEdge`, `HasInnerCycle`, `BoundedComponents`, `boundedComponents_iff`),
@@ -81,7 +82,7 @@ variable (I : ι × Nat → ι × Nat → Prop) [DecidableRel I]
 
 /-- **Whether the pairs of a list of steps lie in `I`, around**: the pair of each step and the
 next, the position at which the step is left and the one at which the next is entered, and the
-pair of the last step and the first. The empty list has none. -/
+pair of the last step and the first. It is `false` on the empty list (`innerCycleB_iff`). -/
 def innerCycleB : List (Step ι) → Bool
   | [] => false
   | a :: t => decide (List.IsChain (fun s s' : Step ι => I (s.index, s.exit) (s'.index, s'.entry))
@@ -108,8 +109,9 @@ variable [DecidableEq Symbol] (P : ι → Clause Symbol) (R : Symbol → Prop) [
 
 /-- **Whether the components are bounded, computed** (Proposition 7.15(1), first sentence, with
 its proof in Appendix A.6): no cycle of the step graph that `cyclesOf` lists has all its pairs in
-`I`. This is correct as long as `cyclesOf` lists every cycle of the step graph that visits no step
-twice (`mem_cyclesOf`), since a cycle of `G_I` is a cycle of the whole step graph. -/
+`I`. This is correct when `idx` lists every index of `P`: then `cyclesOf` lists every cycle of
+the step graph that visits no step twice (`mem_cyclesOf`), and a cycle of `G_I` is a cycle of the
+whole step graph (`boundedComponents_iff_boundedComponentsB`). -/
 def boundedComponentsB : Bool :=
   !(cyclesOf P R idx).any (innerCycleB I)
 

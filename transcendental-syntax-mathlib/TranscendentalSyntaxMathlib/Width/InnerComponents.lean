@@ -68,7 +68,7 @@ this package: `Width/StepCycles.lean` (`exists_cycle_through`), `Width/WalkMatch
 with `index`, `entry` and `exit`, `IsStep`, `StepEdge`, `walkMatching`, `exitAt`, `entryAt`,
 `exitAt_eq`, `entryAt_eq`, `mem_walkMatching_links`, `getElem?_walkMatching_instances`,
 `length_walkMatching_instances`, `isMatching_walkMatching`, `connected_walkMatching`,
-`cycle_chain_iff`, `length_flatten_replicate`, `getElem?_flatten_replicate`),
+`cycle_chain_iff`, `cycle_chain_flatten_replicate`, `length_flatten_replicate`),
 `Width/CycleRankOne.lean` (`positionsOnR`, `mem_positionsOnR`), `Width/RouteFlows.lean`
 (`literalAt`, `PositionOn`) and `Width/Matchings.lean` (`IsMatching` with the fields `partners`
 and `disjoint`). From Mathlib: `Cycle` with `Cycle.Chain` and `Cycle.Chain.imp`;
@@ -80,8 +80,8 @@ and `disjoint`). From Mathlib: `Cycle` with `Cycle.Chain` and `Cycle.Chain.imp`;
 `Finset.mem_range`, `Finset.card_range`, `Finset.card_lt_card`, `Finset.ssubset_iff_of_subset`,
 `Finset.card_filter_le`, `Finset.mem_biUnion`, `Finset.mem_univ`, `Finset.mem_image`,
 `Finset.mem_product`, `Finset.mem_singleton_self`, `Finset.mem_insert_self`,
-`Finset.mem_insert_of_mem`, `Finset.mem_coe` and `Finset.card_le_card_of_injOn`;
-`Dvd.intro_left`. From Lean's library, besides the rules of equality and of the connectives:
+`Finset.mem_insert_of_mem`, `Finset.mem_coe` and `Finset.card_le_card_of_injOn`. From Lean's
+library, besides the rules of equality and of the connectives:
 `List.filter` with `List.filter_eq_self`, `List.mem_filter` and `List.filter_sublist`;
 `List.Nodup` with `List.Nodup.sublist`; `List.map` with `List.map_cons`,
 `List.mem_map` and `List.length_map`; `List.length` with `List.length_cons` and
@@ -89,7 +89,7 @@ and `disjoint`). From Mathlib: `Cycle` with `Cycle.Chain` and `Cycle.Chain.imp`;
 `List.mem_cons`, `List.mem_singleton`, `List.mem_cons_self`, `List.mem_cons_of_mem`,
 `List.cons.injEq`, `List.cons_ne_nil` and `List.getElem?_eq_getElem`; `decide` with
 `of_decide_eq_true` and `decide_eq_true`; `Option.some.inj`; `Prod.ext`; `Nat.mod_lt`,
-`Nat.mod_mod_of_dvd`, `Nat.mod_add_mod`, `Nat.mul_pos`, `Nat.succ_pos`, `Nat.zero_le`,
+`Nat.mul_pos`, `Nat.succ_pos`, `Nat.zero_le`,
 `Nat.le_mul_of_pos_right`, `Nat.not_succ_le_self`, `Nat.le_of_succ_le_succ` and
 `Nat.not_succ_le_zero`.
 -/
@@ -228,23 +228,6 @@ end InnerParts
 section Unbounded
 
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} {I : ι × Nat → ι × Nat → Prop}
-
-/-- **Copies of a closed chain**: if the cycle of a nonempty list is a chain of `r`, so is the
-cycle of `k` copies of it. -/
-theorem cycle_chain_flatten_replicate {α : Type*} {r : α → α → Prop} {W : List α} (hW : W ≠ [])
-    (h : (W : Cycle α).Chain r) {k : Nat} (hk : 0 < k) :
-    ((List.replicate k W).flatten : Cycle α).Chain r := by
-  have hn : 0 < W.length := List.length_pos_iff.mpr hW
-  have hkn : 0 < k * W.length := Nat.mul_pos hk hn
-  have hne : (List.replicate k W).flatten ≠ [] := by
-    rw [← List.length_pos_iff, length_flatten_replicate]
-    exact hkn
-  refine (cycle_chain_iff hne).mpr fun i hi x y hx hy => ?_
-  rw [length_flatten_replicate] at hi hy
-  rw [getElem?_flatten_replicate W hi] at hx
-  rw [getElem?_flatten_replicate W (Nat.mod_lt _ hkn), Nat.mod_mod_of_dvd _ (Dvd.intro_left k rfl),
-    ← Nat.mod_add_mod] at hy
-  exact (cycle_chain_iff hW).mp h _ (Nat.mod_lt _ hn) x y hx hy
 
 /-- **A closed walk of `G_I` gives a component of its length** (Appendix A.6, proof of
 Proposition 7.15): for a nonempty list of steps around which `InnerStepEdge` holds, its matching
@@ -515,7 +498,8 @@ section Lists
 
 variable {α : Type*} [DecidableEq α]
 
-/-- **The lists of at most `n` members of `S`**. -/
+/-- **The lists of at most `n` members of `S`**, as a finite set; `listsUpTo`
+(`Width/DisjointCertificate.lean`) lists those of `1` to `n` members of a list. -/
 def listsWithin (S : Finset α) : Nat → Finset (List α)
   | 0 => {[]}
   | n + 1 => insert [] ((S ×ˢ listsWithin S n).image fun q => q.1 :: q.2)
