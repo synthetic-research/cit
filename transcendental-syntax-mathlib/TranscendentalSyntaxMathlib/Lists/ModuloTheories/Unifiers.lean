@@ -80,9 +80,15 @@ at main c21fa109, Definition 3.41, ALG-191): its configurations are those of
 its products of configurations with disjoint positions are theirs; and the heads `a^s` and
 `a^{s̄}` of two literals of one symbol with opposite signs are complementary. -/
 structure OnRankedLists : Prop where
+  /-- The positions of a configuration are those of its lists. -/
   positions_eq : ∀ C, K.positions C = C.positions
+  /-- The type at a position of a configuration is the head of the item there. -/
   typ_eq : ∀ C, ∀ p ∈ C.positions, K.typ C p = C.typ p
+  /-- The product of two configurations with disjoint positions is their lists side by side, after
+  renaming apart. -/
   mul_eq : ∀ C C', Disjoint C.positions C'.positions → K.mul C C' = C * C'
+  /-- The heads `a^s` and `a^{s̄}` of two literals of one symbol with opposite signs are
+  complementary. -/
   compl_heads : ∀ (s : Sign) (a : Symbol), K.Compl (some (s, a)) (some (s.flip, a))
 
 /-- `K` *contracts by unifiers* (Paper II at main c21fa109, Definition 3.41, ALG-191): it contracts

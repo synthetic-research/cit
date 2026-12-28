@@ -2732,7 +2732,7 @@ to $[L]$ if $g =_E g'$, and to $\zs$ otherwise.
 % equalities, one line each:
 % the contraction is an equality of finite combinations of configurations;
 % departures, one line each:
-% weaker hypotheses: the case g =_E g' holds for any arguments equal modulo E;
+% weaker hypotheses: the case g =_E g' holds for any arguments equal modulo E, by (C4), (H1) and (H2), without the contraction by unifiers;
 % weaker hypotheses: the other case uses the contraction by unifiers alone;
 % weaker hypotheses: the symbols need not be infinitely many, nor e fresh;
 % positions are infinitely many, a reading: lists take new positions, as Q;
@@ -2768,9 +2768,11 @@ configuration, linearly.
   $\kappa$, modulo $E$.
 \end{enumerate}
 \end{lemma}
-% status: partly Lean: (1), for a linear contraction system on ranked lists
-% modulo E that contracts by unifiers,
-% Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin, through
+% status: partly Lean: (1),
+% Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin, for a
+% linear contraction system on ranked lists modulo E,
+% Contraction.LinearContractionSystem.OnRankedLists, that contracts by
+% unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers, through
 % the deletion of a half-pin outside a matching,
 % Contraction.LinearContractionSystem.contract_sdiff_halfPin;
 % equalities, one line each:

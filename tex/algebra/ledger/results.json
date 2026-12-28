@@ -2498,8 +2498,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2807,
-     "end_line": 2947
+     "line": 2809,
+     "end_line": 2949
     }
    ],
    "cites": [
@@ -2561,8 +2561,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2949,
-     "end_line": 2991
+     "line": 2951,
+     "end_line": 2993
     }
    ],
    "cites": [],
@@ -2598,8 +2598,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2993,
-     "end_line": 3054
+     "line": 2995,
+     "end_line": 3056
     }
    ],
    "cites": [
@@ -2634,8 +2634,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3056,
-     "end_line": 3146
+     "line": 3058,
+     "end_line": 3148
     }
    ],
    "cites": [
@@ -2670,8 +2670,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3148,
-     "end_line": 3276
+     "line": 3150,
+     "end_line": 3278
     }
    ],
    "cites": [
@@ -2707,8 +2707,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3278,
-     "end_line": 3436
+     "line": 3280,
+     "end_line": 3438
     }
    ],
    "cites": [
@@ -2744,8 +2744,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3438,
-     "end_line": 3501
+     "line": 3440,
+     "end_line": 3503
     }
    ],
    "cites": [
@@ -2777,8 +2777,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3503,
-     "end_line": 3597
+     "line": 3505,
+     "end_line": 3599
     }
    ],
    "cites": [
@@ -2838,8 +2838,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3599,
-     "end_line": 3748
+     "line": 3601,
+     "end_line": 3750
     }
    ],
    "cites": [
@@ -2901,8 +2901,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3774,
-     "end_line": 3913
+     "line": 3776,
+     "end_line": 3915
     }
    ],
    "cites": [
@@ -2934,8 +2934,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3915,
-     "end_line": 3937
+     "line": 3917,
+     "end_line": 3939
     }
    ],
    "cites": [
@@ -2967,8 +2967,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3939,
-     "end_line": 4054
+     "line": 3941,
+     "end_line": 4056
     }
    ],
    "cites": [
@@ -3000,8 +3000,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 4056,
-     "end_line": 4087
+     "line": 4058,
+     "end_line": 4089
     }
    ],
    "cites": [],
@@ -3030,8 +3030,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 4089,
-     "end_line": 4180
+     "line": 4091,
+     "end_line": 4182
     }
    ],
    "cites": [
@@ -10295,7 +10295,7 @@
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "Lean",
-   "status": "Lean: Contraction.LinearContractionSystem.contract_pin, for a linear contraction system on ranked lists modulo E, Contraction.LinearContractionSystem.OnRankedLists, that contracts by unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers; the case g =_E g' is Contraction.LinearContractionSystem.contract_pin_of_eqv, the other Contraction.LinearContractionSystem.contract_pin_of_not_eqv; equalities, one line each: the contraction is an equality of finite combinations of configurations; departures, one line each: weaker hypotheses: the case g =_E g' holds for any arguments equal modulo E; weaker hypotheses: the other case uses the contraction by unifiers alone; weaker hypotheses: the symbols need not be infinitely many, nor e fresh; positions are infinitely many, a reading: lists take new positions, as Q; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E",
+   "status": "Lean: Contraction.LinearContractionSystem.contract_pin, for a linear contraction system on ranked lists modulo E, Contraction.LinearContractionSystem.OnRankedLists, that contracts by unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers; the case g =_E g' is Contraction.LinearContractionSystem.contract_pin_of_eqv, the other Contraction.LinearContractionSystem.contract_pin_of_not_eqv; equalities, one line each: the contraction is an equality of finite combinations of configurations; departures, one line each: weaker hypotheses: the case g =_E g' holds for any arguments equal modulo E, by (C4), (H1) and (H2), without the contraction by unifiers; weaker hypotheses: the other case uses the contraction by unifiers alone; weaker hypotheses: the symbols need not be infinitely many, nor e fresh; positions are infinitely many, a reading: lists take new positions, as Q; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E",
    "lean": [
     {
      "name": "Contraction.LinearContractionSystem.contract_pin",
@@ -10310,7 +10310,7 @@
     {
      "name": "Contraction.LinearContractionSystem.ContractsByUnifiers",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean",
-     "line": 92
+     "line": 98
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_pin_of_eqv",
@@ -10357,12 +10357,22 @@
    "section": "A.1",
    "section_title": "Proofs for Sections~\\ref{sec:configurations} and~\\ref{sec:contraction}",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1), for a linear contraction system on ranked lists modulo E that contracts by unifiers, Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin, through the deletion of a half-pin outside a matching, Contraction.LinearContractionSystem.contract_sdiff_halfPin; equalities, one line each: (1) is an equality of finite combinations of configurations; departures, one line each: weaker hypotheses: (1) uses (C3), (C4) and (H1); (H2) is not used; weaker hypotheses: in (1), any symbol f and any variable z; positions are infinitely many, a reading: lists take new positions; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: (2), proof in the paper",
+   "status": "partly Lean: (1), Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin, for a linear contraction system on ranked lists modulo E, Contraction.LinearContractionSystem.OnRankedLists, that contracts by unifiers, Contraction.LinearContractionSystem.ContractsByUnifiers, through the deletion of a half-pin outside a matching, Contraction.LinearContractionSystem.contract_sdiff_halfPin; equalities, one line each: (1) is an equality of finite combinations of configurations; departures, one line each: weaker hypotheses: (1) uses (C3), (C4) and (H1); (H2) is not used; weaker hypotheses: in (1), any symbol f and any variable z; positions are infinitely many, a reading: lists take new positions; ranked terms are the core's trees RankedTerm, arguments in a list; substitutions map all variables to ranked terms, read on V and modulo E; by hand: (2), proof in the paper",
    "lean": [
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
      "line": 518
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.OnRankedLists",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean",
+     "line": 82
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.ContractsByUnifiers",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Unifiers.lean",
+     "line": 98
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_sdiff_halfPin",
@@ -10373,8 +10383,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 2786,
-     "end_line": 2805
+     "line": 2788,
+     "end_line": 2807
     }
    ],
    "cites": [

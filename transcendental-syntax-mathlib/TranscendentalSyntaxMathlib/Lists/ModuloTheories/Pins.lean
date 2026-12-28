@@ -416,8 +416,8 @@ literal `f^-(w)` at a new position `r'`, and contract the product of `[L]` and `
 and the pair `F` on `r'` and `r`. Contracting `F` first gives the configuration of `L` without `r`,
 by (H1), and then its contraction along `N`. Contracting `N` first gives `([L]/N) [f^-(w)]`, by
 (C3); each of its configurations is `[L'θ] [f^-(w)]` for the list `L'` of `L` outside `N`, by the
-contraction by unifiers, and contracting `F` deletes the pair, by (H1), which gives `δ([L]/N)`. By
-(C4) the two orders agree. -/
+contraction by unifiers and (C4), and contracting `F` deletes the pair, by (H1), which gives
+`δ([L]/N)`. By (C4) the two orders agree. -/
 theorem contract_sdiff_halfPin [Infinite Pos] (hK : K.OnRankedLists) (hU : K.ContractsByUnifiers)
     (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked) {L : RankedList Symbol Pos}
     (hL : L.Ranked ar) {N : Finset (Sym2 Pos)} (hN : K.IsMatching (RankedConfiguration.mk L hL) N)
