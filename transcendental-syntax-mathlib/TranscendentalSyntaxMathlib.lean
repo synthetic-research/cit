@@ -9,6 +9,7 @@ import TranscendentalSyntaxMathlib.Algebra.FibredSeries
 import TranscendentalSyntaxMathlib.Algebra.FreeExponential
 import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
+import TranscendentalSyntaxMathlib.Algebra.KaroubiBimonoids
 import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
 import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
 import TranscendentalSyntaxMathlib.Algebra.Matrix.ControlTrace
@@ -128,6 +129,7 @@ import TranscendentalSyntaxMathlib.ExecutionRules.Monoidal
 import TranscendentalSyntaxMathlib.ExecutionRules.Rules
 import TranscendentalSyntaxMathlib.ExecutionRules.Scalars
 import TranscendentalSyntaxMathlib.ExecutionRules.Subcategories
+import TranscendentalSyntaxMathlib.ExecutionRules.WiresAlong
 import TranscendentalSyntaxMathlib.Types.Closing
 import TranscendentalSyntaxMathlib.Types.Currying
 import TranscendentalSyntaxMathlib.Types.Duals
@@ -277,6 +279,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Staging
 import TranscendentalSyntaxMathlib.Lists.AtOne.Support
 import TranscendentalSyntaxMathlib.Lists.AtOne.UnusedItems
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Bimonoids
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Codes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeComonoids
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Encoders
@@ -305,6 +308,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.StarAutonomy
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.WireLinkings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ZeroFocus
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneLiteral
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Placements
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.RealElements
@@ -314,7 +318,10 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Rules
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Splitting
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Suprema
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.TensorPlacements
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.WireFans
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Wires
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.WiresAlong
 import TranscendentalSyntaxMathlib.Lists.AtOne.Graded.ExponentialFormula
 import TranscendentalSyntaxMathlib.Lists.AtOne.Graded.InterfaceExponential
 import TranscendentalSyntaxMathlib.Lists.AtOne.Graded.Values
