@@ -21,6 +21,48 @@ polynomial `F` from `I` to `J`, a groupoid `X` over `I` and an automorphism `β`
   and essentially surjective (`Decoration.essSurj_toCycles`).
 * `cyclesSeries`: the series `∏_c χ_X(polin(u_c); hol_c(β))(z^{|c|})`.
 * `cardinality_decoration`: **the cardinality of the decorations of `β` is `cyclesSeries X β`**.
+* `Decoration.eqToHom_comp_xi`, `Decoration.xi_app_of_eq`: `ξ` and the condition on the morphisms
+  read along equalities of leaves.
+
+Readings of the paper's text:
+* The fibre over `(b, ψ, β)` of Step 3 has the families `(x_u, ω_u, ξ_u)_u` as objects and the
+  families `ζ` as morphisms; `Decoration` is that groupoid, over the shape `b` itself. Its
+  identification with the fibre is in `TranscendentalSyntaxMathlib/Algebra/CountsCompose.lean`.
+* The groupoids `𝔉_c` of the cycles are not formed separately: `Decoration.toCycles` goes from the
+  decorations to the product over the cycles `c` of the groupoids
+  `Λ_{polin(u_c), hol_c(β)}(X)`, by the paper's functor on each factor,
+  `(x_{u_i}, ω_{u_i}, ξ_{u_i})_i ↦ (x_{u_1}, ω_{u_1}, g)` and `ζ ↦ ζ_{u_1}`. The morphism over a
+  family `(h_c)_c` is given by the paper's formulas `ζ_{u_{i+1}} = ξ'_{u_i} ζ_{u_i} ξ_{u_i}^{-1}`,
+  and the preimage of an object by the paper's family, with `ξ_{u_i} = id` for `i < l`.
+* A cycle is a class of Mathlib's `Equiv.Perm.SameCycle` for `β_*`, as in
+  `TranscendentalSyntaxMathlib/Algebra/Holonomy.lean`; its first leaf `u_1` is the leaf `γ.out`
+  that Lean chooses, and `u_{i+1} = (β_*)^i u_1`, at the position `i` (`Cycles.index`).
+* The product of the groupoids is Mathlib's product groupoid over the finite type of the cycles,
+  with the degrees added; the degrees of the factor of a cycle `c` are those of
+  `Λ_{polin(u_c), hol_c(β)}(X)` multiplied by `|c|`, since the objects `x_{u_i}` of a decoration
+  are isomorphic (`Decoration.degree_obj_eq`).
+
+The package declarations used are `homPow`, `homPow_zero`, `homPow_succ`, `homPow_succ'`,
+`GroupoidPolynomial.leaves_map_homPow`, `GroupoidPolynomial.liftTo_homPow_succ`,
+`GroupoidPolynomial.cycleLength`, `GroupoidPolynomial.cycleLength_pos`,
+`GroupoidPolynomial.leaves_map_homPow_cycleLength`, `GroupoidPolynomial.holonomy`,
+`GroupoidPolynomial.holonomy_hom_eq`, `GroupoidPolynomial.Cycles`,
+`GroupoidPolynomial.Cycles.length` and `GroupoidPolynomial.Cycles.characterSeries`
+(`TranscendentalSyntaxMathlib/Algebra/Holonomy.lean`); `GroupoidPolynomial` with its fields
+`Shape`, `leaves` and `input`, `GroupoidPolynomial.leaf`, `GroupoidPolynomial.liftTo` and
+`GroupoidPolynomial.leavesEquiv` (`TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean`);
+`GroupoidOver.characterSeries` (`TranscendentalSyntaxMathlib/Algebra/Characters.lean`);
+`GroupoidOver.TwistedInertia` with its fields `obj`, `frame`, `aut` and `comm`,
+`GroupoidOver.TwistedInertia.Hom` with its fields `hom`, `frame_comp` and `aut_comp`,
+`GroupoidOver.TwistedInertia.hom_ext`, `GroupoidOver.TwistedInertia.degree`,
+`GroupoidOver.TwistedInertia.degree_eq_of_hom`, `GroupoidOver.TwistedInertia.finite_setOf_degree`
+and `GroupoidOver.twistedInertia` (`TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean`);
+`GroupoidOver` with its fields `proj`, `degree` and `degree_eq_of_hom`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `cardinality`
+(`TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean`); `cardinality_eq_of_fullyFaithful`,
+`cardinality_pi` and `cardinality_mul_degree`
+(`TranscendentalSyntaxMathlib/Algebra/CardinalityProducts.lean`); `IsoClasses` and `isoClass_out`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`). No core declaration is used.
 -/
 
 namespace Contraction
@@ -338,6 +380,22 @@ theorem app_eq {d d' : Decoration X β} (f : d ⟶ d') (n : ℕ) {s t : F.leaves
     (h : F.leaves.map (homPow β n) s = t) :
     f.app t = inv (d.path n s t h) ≫ f.app s ≫ d'.path n s t h := by
   rw [← path_app, IsIso.inv_hom_id_assoc]
+
+/-- `ξ` read along an equality of leaves. -/
+theorem eqToHom_comp_xi (d : Decoration X β) {s s' t : F.leaves.obj b} (hs : s = s')
+    (h : F.leaves.map β s' = t) :
+    eqToHom (congrArg d.obj hs) ≫ d.xi s' t h = d.xi s t (hs ▸ h) := by
+  subst hs
+  rw [eqToHom_refl, Category.id_comp]
+
+/-- `ζ_t ξ_s = ξ'_s ζ_s`, read along equalities of leaves. -/
+theorem xi_app_of_eq {d d' : Decoration X β} (f : d ⟶ d') {s s₁ t t₁ : F.leaves.obj b}
+    (hs : s = s₁) (h : F.leaves.map β s = t) (ht : t = t₁) (h₁ : F.leaves.map β s₁ = t₁) :
+    d.xi s t h ≫ eqToHom (congrArg d.obj ht) ≫ f.app t₁ =
+      (eqToHom (congrArg d.obj hs) ≫ f.app s₁) ≫ d'.xi s₁ t₁ h₁ := by
+  subst hs h ht
+  simp only [eqToHom_refl, Category.id_comp]
+  exact f.xi_app s _ rfl
 
 /-- Isomorphic objects at the leaves of a cycle: a decoration has one degree at the leaves of one
 cycle. -/
