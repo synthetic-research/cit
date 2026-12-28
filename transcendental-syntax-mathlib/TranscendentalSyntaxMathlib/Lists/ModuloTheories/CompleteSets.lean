@@ -1,0 +1,226 @@
+import TranscendentalSyntaxMathlib.Lists.ModuloTheories.Rules
+
+/-!
+# Property (F) and the kinds of unification
+
+Paper II (Algebra) at main c21fa109, Corollary 3.54 (*Property (F) and the kinds of unification*,
+ALG-196), its parts (1) and (2), for an equation `s ≐ t` with its variables in a finite set `V`.
+
+* `isCompleteSet_support`: (1), under (A1), the classes with a nonzero weight in `R^V_{s,t}`, for an
+  indicator rule `R`, are a finite complete set of unifiers (`IsCompleteSet`): every unifier is an
+  instance of one (`exists_isInstance_of_isIndicatorRule`), by fresh constants as in Lemma A.10
+  (`exists_freshConstants`, `isInstance_of_eqv_subst_constants`).
+* `propertyF_of_factorsOnce`: (2), under (A2), if every equation has a finite set of unifiers
+  through which every ground unifier factors in exactly one way (`FactorsOnce`), `E` has property
+  (F); `isIndicatorRule_eq_sum`: under (A1)-(A4), over a field of characteristic `0`, the
+  indicator rule is the sum over that set. Paper II asks every unifier to factor in exactly one
+  way; ground unifiers are enough.
+
+The last sentence of (2), on the free theory and Proposition 3.17(2), is not proved here.
+
+Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation`, `RespectsArity`,
+`app`, `respectsArity_subst` and `subst`. From this package: from `EquationalTheories/Terms.lean`,
+in `RankedTerm`, `finite_symbols`, `mem_vars_subst`, `respectsArity_app_iff`, `subst_subst`,
+`symbols` and `vars`; from `EquationalTheories/Theories.lean`, `EquationalTheory` with `Eqv`,
+`Eqv.symm`, `Eqv.trans`, `Regular`, `eqv_subst` and `eqv_subst_of_vars`; from
+`EquationalTheories/Substitutions.lean`, `RankedSubst` with `newVars`, `respectsArity` and `toFun`,
+and, in `EquationalTheory`, `FreshConstants`, `Ground`, `GroundMatchingFinite`, `IsInstance`,
+`RenamingClass`, `RenamingsOfEquivalent`, `Sol`, `Unifies`, `eqv_rep_iff`, `groundMk` and `rep`;
+from `EquationalTheories/Counts.lean`, in `EquationalTheory`, `Factorises`, `PropertyF`, `chi`,
+`chiComb`, `chiComb_apply`, `chiComb_single`, `chi_eq_zero`, `chi_out`, `countFaithful`,
+`exists_factorises_of_chi_ne_zero`, `exists_freshConstants` and
+`isInstance_of_eqv_subst_constants`; from `Rules.lean`, `IsEquationOn` with `vars_left` and
+`vars_right`, and, in `EquationalTheory`, `Rule` and `Rule.IsIndicatorRule`.
+
+From Mathlib, the main notions only: `Nat.card_eq_one_iff_unique` and `Set.indicator`.
+-/
+
+namespace Contraction
+
+open TranscendentalSyntax TranscendentalSyntax.RankedTerm
+open RankedSubst (newVars)
+
+universe u
+
+variable {Symbol : Type u} {ar : Symbol → ℕ} {E : EquationalTheory Symbol ar}
+  {k : Type*} [Field k]
+
+namespace EquationalTheory
+
+variable (E) in
+/-- `U` is a *complete set of unifiers* of `S` on `V`, up to renaming (Paper II at main c21fa109,
+Corollary 3.54, ALG-196): its members are classes of unifiers of `S`, and every unifier of `S` is,
+on `V`, an instance of the representative of one. -/
+def IsCompleteSet (V : Finset ℕ) (S : List (Equation Symbol)) (U : Set (E.RenamingClass V)) :
+    Prop :=
+  (∀ c ∈ U, ∃ θ : RankedSubst ar, Quot.mk _ θ = c ∧ E.Unifies S θ) ∧
+    ∀ θ' : RankedSubst ar, E.Unifies S θ' → ∃ c ∈ U, E.IsInstance V θ' (Quot.out c)
+
+variable (E) in
+/-- `U` is a set of unifiers of `S` on `V`, up to renaming, through which every ground unifier of
+`S` on `V` factors in exactly one way (Paper II at main c21fa109, Corollary 3.54(2), ALG-196):
+there is exactly one pair of a member of `U` and a factorisation through its representative. -/
+def FactorsOnce (V : Finset ℕ) (S : List (Equation Symbol)) (U : Finset (E.RenamingClass V)) :
+    Prop :=
+  (∀ c ∈ U, ∃ θ : RankedSubst ar, Quot.mk _ θ = c ∧ E.Unifies S θ) ∧
+    ∀ η ∈ E.Sol V S, ∃! p : (Σ c : U, newVars V (Quot.out c.1).toFun → E.Ground),
+      E.Factorises V (Quot.out p.1.1) η p.2
+
+/-- A ground substitution that factors through a unifier of `S` on `V` solves `S`, for `S` with
+its variables in `V`. -/
+theorem mem_sol_of_factorises {V : Finset ℕ} {S : List (Equation Symbol)}
+    (hS : ∀ e ∈ S, vars e.1 ⊆ V ∧ vars e.2 ⊆ V) {θ : RankedSubst ar} (hθ : E.Unifies S θ)
+    {η : V → E.Ground} {γ : newVars V θ → E.Ground} (hγ : E.Factorises V θ η γ) :
+    η ∈ E.Sol V S := by
+  have key : ∀ u : RankedTerm Symbol, vars u ⊆ V →
+      E.Eqv (subst (E.rep η) u) (subst (E.rep γ) (subst θ u)) := fun u hu => by
+    rw [subst_subst]
+    exact eqv_subst_of_vars u fun x hx => (hγ x (hu hx)).symm
+  intro e he
+  exact (key _ (hS e he).1).trans
+    ((eqv_subst (hθ e he) (E.rep γ).respectsArity).trans (key _ (hS e he).2).symm)
+
+/-! ## Corollary 3.54(1) -/
+
+/-- **The unifiers of an indicator rule are complete** (Paper II at main c21fa109, Corollary
+3.54(1), ALG-196): under (A1), every unifier of an equation `s ≐ t` with its variables in `V` is,
+on `V`, an instance of a class with a nonzero weight in `R^V_{s,t}`, for an indicator rule `R`.
+Ground `θ'` with fresh constants: the ground substitution solves the equation, so a class of
+`R^V_{s,t}` counts it; replacing the constants by their variables in a factorisation through it
+shows that `θ'` is an instance of it, as in Lemma A.10 (`isInstance_of_eqv_subst_constants`). -/
+theorem exists_isInstance_of_isIndicatorRule (h1 : E.FreshConstants) {I : E.Rule k}
+    (hI : I.IsIndicatorRule) {V : Finset ℕ} {s t : RankedTerm Symbol}
+    (h : IsEquationOn ar V s t) {θ' : RankedSubst ar} (hθ' : E.Unifies [(s, t)] θ') :
+    ∃ c ∈ (I V s t).support, E.IsInstance V θ' (Quot.out c) := by
+  classical
+  -- fresh constants, outside the axioms, the values of `θ'` and those of the classes of the rule
+  set Fb : Set Symbol :=
+    (⋃ d ∈ ((I V s t).support : Set (E.RenamingClass V)), ⋃ x ∈ (V : Set ℕ),
+      symbols (Quot.out d x)) ∪
+      ⋃ x ∈ (V : Set ℕ), symbols (θ' x) with hFb
+  have hFbfin : Fb.Finite :=
+    (Set.Finite.biUnion (Finset.finite_toSet _) fun d _ =>
+      Set.Finite.biUnion (Finset.finite_toSet _) fun x _ => finite_symbols _).union
+    (Set.Finite.biUnion (Finset.finite_toSet _) fun x _ => finite_symbols _)
+  obtain ⟨kc, hk, hkC⟩ := exists_freshConstants h1 hFbfin
+  -- `κ`: each variable `z` to the constant `kc z`, and `η := θ'κ`
+  let κ : RankedSubst ar :=
+    ⟨fun z => .app (kc z) [], fun z => respectsArity_app_iff.2 ⟨(hkC z).1.1.symm, by simp⟩⟩
+  have hκg : ∀ z, vars (κ z) = ∅ := fun z => by
+    ext w
+    simp [κ]
+  have hηt : ∀ x, RespectsArity ar (subst κ (θ' x)) :=
+    fun x => respectsArity_subst ar κ.respectsArity _ (θ'.respectsArity x)
+  have hηg : ∀ x, vars (subst κ (θ' x)) = ∅ := fun x => by
+    ext w
+    simp [mem_vars_subst, hκg]
+  let η : V → E.Ground := fun x => E.groundMk (subst κ (θ' x)) (hηt x) (hηg x)
+  have hηrep : ∀ x (hx : x ∈ V), E.Eqv (E.rep η x) (subst κ (θ' x)) :=
+    fun x hx => (eqv_rep_iff η hx (hηt x) (hηg x)).2 rfl
+  -- `η` solves the equation
+  have hηsol : η ∈ E.Sol V [(s, t)] := by
+    have key : ∀ u : RankedTerm Symbol, vars u ⊆ V →
+        E.Eqv (subst (E.rep η) u) (subst κ (subst θ' u)) := fun u hu => by
+      rw [subst_subst]
+      exact eqv_subst_of_vars u fun x hx => hηrep x (hu hx)
+    intro e he
+    rw [List.mem_singleton.1 he]
+    exact (key s h.vars_left).trans
+      ((eqv_subst (hθ' _ (List.mem_singleton_self _)) κ.respectsArity).trans
+        (key t h.vars_right).symm)
+  -- a class of the rule counts `η`
+  have hcount := (hI h).2 η
+  rw [Set.indicator_of_mem hηsol, Pi.one_apply, chiComb_apply] at hcount
+  obtain ⟨c, hc, hchi⟩ : ∃ c ∈ (I V s t).support, E.chi V (Quot.out c) η ≠ 0 := by
+    by_contra hall
+    push Not at hall
+    rw [Finset.sum_eq_zero fun c hc => by rw [hall c hc, Nat.cast_zero, mul_zero]] at hcount
+    exact zero_ne_one hcount
+  obtain ⟨γ, hγ⟩ := exists_factorises_of_chi_ne_zero hchi
+  -- the constants `kc z` back to the variables `z`
+  exact ⟨c, hc, isInstance_of_eqv_subst_constants hk (fun z => (hkC z).1.2)
+    (fun x hx z hz => (hkC z).2 (Set.mem_union_left _ (Set.mem_biUnion (Finset.mem_coe.2 hc)
+      (Set.mem_biUnion (Finset.mem_coe.2 hx) hz))))
+    (fun x hx z hz => (hkC z).2 (Set.mem_union_right _
+      (Set.mem_biUnion (Finset.mem_coe.2 hx) hz)))
+    (E.rep γ) fun x hx => (hγ x hx).trans (hηrep x hx)⟩
+
+/-- **Corollary 3.54(1)** (Paper II at main c21fa109, ALG-196): under (A1), the classes with a
+nonzero weight in `R^V_{s,t}`, for an indicator rule `R`, are a finite complete set of unifiers
+of `s ≐ t` on `V`. -/
+theorem isCompleteSet_support (h1 : E.FreshConstants) {I : E.Rule k} (hI : I.IsIndicatorRule)
+    {V : Finset ℕ} {s t : RankedTerm Symbol} (h : IsEquationOn ar V s t) :
+    E.IsCompleteSet V [(s, t)] ((I V s t).support : Set (E.RenamingClass V)) :=
+  ⟨(hI h).1, fun _ hθ' => exists_isInstance_of_isIndicatorRule h1 hI h hθ'⟩
+
+/-! ## Corollary 3.54(2) -/
+
+/-- Through a set of unifiers through which every ground unifier factors in exactly one way, the
+counts of the members add up to the indicator function (Paper II at main c21fa109, the proof of
+Corollary 3.54(2), ALG-196). (A2) reads the counts of a class on any of its members. -/
+theorem sum_chi_of_factorsOnce (hE : E.Regular) {V : Finset ℕ} {S : List (Equation Symbol)}
+    (hS : ∀ e ∈ S, vars e.1 ⊆ V ∧ vars e.2 ⊆ V) {U : Finset (E.RenamingClass V)}
+    (hU : E.FactorsOnce V S U) (η : V → E.Ground) :
+    ∑ c ∈ U, (E.chi V (Quot.out c) η : k) = (E.Sol V S).indicator 1 η := by
+  classical
+  by_cases hη : η ∈ E.Sol V S
+  · obtain ⟨⟨⟨c₀, hc₀⟩, γ₀⟩, h₀, huniq⟩ := hU.2 η hη
+    have hone : E.chi V (Quot.out c₀) η = 1 := by
+      refine Nat.card_eq_one_iff_unique.2 ⟨⟨fun γ γ' => Subtype.ext ?_⟩, ⟨⟨γ₀, h₀⟩⟩⟩
+      have hγ := huniq ⟨⟨c₀, hc₀⟩, γ.1⟩ γ.2
+      have hγ' := huniq ⟨⟨c₀, hc₀⟩, γ'.1⟩ γ'.2
+      exact (eq_of_heq (Sigma.mk.inj_iff.1 hγ).2).trans (eq_of_heq (Sigma.mk.inj_iff.1 hγ').2).symm
+    have hzero : ∀ c ∈ U, c ≠ c₀ → E.chi V (Quot.out c) η = 0 := fun c hc hne =>
+      chi_eq_zero fun γ hγ => hne (congrArg Subtype.val
+        (Sigma.mk.inj_iff.1 (huniq ⟨⟨c, hc⟩, γ⟩ hγ)).1)
+    rw [Finset.sum_eq_single c₀ (fun c hc hne => by rw [hzero c hc hne, Nat.cast_zero])
+      (fun h => absurd hc₀ h), hone, Nat.cast_one, Set.indicator_of_mem hη, Pi.one_apply]
+  · rw [Set.indicator_of_notMem hη]
+    refine Finset.sum_eq_zero fun c hc => ?_
+    obtain ⟨θ, rfl, hθ⟩ := hU.1 c hc
+    rw [chi_out hE, chi_eq_zero fun γ hγ => hη (mem_sol_of_factorises hS hθ hγ), Nat.cast_zero]
+
+/-- The count of the sum of the classes of a finite set is the sum of their counts. -/
+theorem chiComb_sum_single (V : Finset ℕ) (U : Finset (E.RenamingClass V)) (η : V → E.Ground) :
+    E.chiComb k V (∑ c ∈ U, Finsupp.single c 1) η = ∑ c ∈ U, (E.chi V (Quot.out c) η : k) := by
+  rw [map_sum, Finset.sum_apply]
+  exact Finset.sum_congr rfl fun c _ => by rw [chiComb_single, one_mul]
+
+/-- **Corollary 3.54(2), property (F)** (Paper II at main c21fa109, ALG-196): under (A2), if every
+equation `s ≐ t` with its variables in `V` has a finite set of unifiers on `V`, up to renaming,
+through which every ground unifier factors in exactly one way, `E` has property (F): the sum over
+that set has the count of the indicator function. -/
+theorem propertyF_of_factorsOnce (hE : E.Regular)
+    (hU : ∀ (s t : RankedTerm Symbol) (V : Finset ℕ), IsEquationOn ar V s t →
+      ∃ U : Finset (E.RenamingClass V), E.FactorsOnce V [(s, t)] U) : E.PropertyF k := by
+  classical
+  intro s t hs ht V hsV htV
+  have hS : ∀ e ∈ [(s, t)], vars e.1 ⊆ V ∧ vars e.2 ⊆ V := fun e he => by
+    rw [List.mem_singleton.1 he]
+    exact ⟨hsV, htV⟩
+  obtain ⟨U, hUo⟩ := hU s t V ⟨hs, ht, hsV, htV⟩
+  refine ⟨∑ c ∈ U, Finsupp.single c 1, fun c hc => ?_, fun η => ?_⟩
+  · obtain ⟨d, hd, hcd⟩ := Finset.mem_biUnion.1 (Finsupp.support_finsetSum hc)
+    rw [Finset.mem_singleton.1 (Finsupp.support_single_subset hcd)]
+    exact hUo.1 d hd
+  · rw [chiComb_sum_single, sum_chi_of_factorsOnce hE hS hUo]
+
+/-- **Corollary 3.54(2), the indicator rule** (Paper II at main c21fa109, ALG-196): under
+(A1)-(A4), over a field of characteristic `0`, if `s ≐ t` has a finite set `U` of unifiers on
+`V`, up to renaming, through which every ground unifier factors in exactly one way, then
+`R^V_{s,t} = Σ_{θ ∈ U} [θ]` for every indicator rule `R`, by count-faithfulness (Lemma A.10). -/
+theorem isIndicatorRule_eq_sum [CharZero k] (h1 : E.FreshConstants) (hE : E.Regular)
+    (h3 : E.GroundMatchingFinite) (h4 : E.RenamingsOfEquivalent) {I : E.Rule k}
+    (hI : I.IsIndicatorRule) {V : Finset ℕ} {s t : RankedTerm Symbol}
+    (h : IsEquationOn ar V s t) {U : Finset (E.RenamingClass V)}
+    (hU : E.FactorsOnce V [(s, t)] U) : I V s t = ∑ c ∈ U, Finsupp.single c 1 := by
+  have hS : ∀ e ∈ [(s, t)], vars e.1 ⊆ V ∧ vars e.2 ⊆ V := fun e he => by
+    rw [List.mem_singleton.1 he]
+    exact ⟨h.vars_left, h.vars_right⟩
+  refine sub_eq_zero.1 (countFaithful h1 h3 h4 k V _ fun η => ?_)
+  rw [map_sub, Pi.sub_apply, (hI h).2 η, chiComb_sum_single, sum_chi_of_factorsOnce hE hS hU,
+    sub_self]
+
+end EquationalTheory
+
+end Contraction

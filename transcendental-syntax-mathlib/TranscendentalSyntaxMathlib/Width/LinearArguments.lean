@@ -12,9 +12,11 @@ A.6 ("Linear arguments and one-sided sharing"). Both rows are conditions on the 
   `ResourceOverlay.Linear`. This is the paper's "no variable occurs in it twice" (Section 2): a
   term is linear exactly when each variable has at most one place in it
   (`linear_iff_eq_of_subtermAt_var`, with `Linear.eq_of_subtermAt_var` and
-  `exists_subtermAt_var_of_not_absent`). So the address automaton has no internal switch
-  (`LinearArguments.noInternalSwitch`), and (H) holds exactly when `H_{2|P|}` does
-  (`linearArguments_satisfiesH_iff`), by `satisfiesHeight_of_noInternalSwitch`.
+  `exists_subtermAt_var_of_not_absent`). A transition from a position with a linear argument is
+  no internal switch (`Transition.not_internalSwitch_of_linear`), so in row 4 the address automaton
+  has none (`LinearArguments.noInternalSwitch`), and (H) holds exactly when `H_{2|P|}` does
+  (`linearArguments_satisfiesH_iff`), by `satisfiesHeight_of_noInternalSwitch`. Linear arguments
+  are needed only at the positions with a partner on `R` (`Width/PartnerSetPumping.lean`).
 * **Row 2** (`UnaryChain`, `UnarySymbols`): every argument on `R` is ground or
   `a₁(a₂(⋯ aₙ(y)))`, for symbols `aᵢ` and `n ≥ 0`, where `a(t)` is the pair `(a, t)` (Paper IV,
   Section 2, "Terms"). Such an argument is linear (`UnaryChain.linear`,
@@ -27,9 +29,10 @@ decisions by pushdown reachability, are not formalised.
 
 Uses, from the core: `ResourceOverlay.Linear`, `ResourceOverlay.Disjoint`, `Term.Absent`, `Item`,
 `Literal`. From this package: `Width/ReachedSites.lean` (`satisfiesHeight_of_noInternalSwitch`),
-`Width/AddressAutomaton.lean` (`Transition`, `IsInternalSwitch`, `subtermAt_pair_append`,
-`eq_nil_of_subtermAt_eq_some`), `Width/Rounds.lean` (`subtermAt`, `subtermAt_cons_eq_some`),
-`Width/ShiftGradedClauses.lean` (`mem_of_literalAt`), `Width/CycleRankOne.lean`
+`Width/AddressAutomaton.lean` (`Situation` with `state`, `State` with `index` and `pos`,
+`Transition`, `IsInternalSwitch`, `subtermAt_pair_append`, `eq_nil_of_subtermAt_eq_some`),
+`Width/Rounds.lean` (`subtermAt`, `subtermAt_cons_eq_some`), `Width/RouteFlows.lean`
+(`literalAt`), `Width/ShiftGradedClauses.lean` (`mem_of_literalAt`), `Width/CycleRankOne.lean`
 (`argAt_of_literalAt`, `sizeOnR`) and `Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`,
 `SatisfiesHeight.satisfiesH`). From Mathlib: `List.eq_nil_or_concat'`, `List.append_cancel_right`.
 -/
@@ -187,12 +190,16 @@ theorem UnarySymbols.linearArguments {P : ι → Clause Symbol} {R : Symbol → 
     (h : UnarySymbols P R) : LinearArguments P R := fun i a ha hR =>
   (h i a ha hR).elim linear_of_forall_absent UnaryChain.linear
 
-/-- **No internal switch in row 4** (Appendix A.6, before the proof of row 4): an internal switch
-joins two places of one variable in one argument, which a linear argument does not have. -/
-theorem LinearArguments.noInternalSwitch {P : ι → Clause Symbol} {R : Symbol → Prop}
-    (hP : LinearArguments P R) :
-    ∀ x y, AddressAutomaton.Transition P R x y → ¬ AddressAutomaton.IsInternalSwitch x y := by
-  intro x y h hi
+/-- **A transition from a position with a linear argument is no internal switch**: an internal
+switch joins two places of one variable in the argument at its position, which a linear argument
+does not have. -/
+theorem AddressAutomaton.Transition.not_internalSwitch_of_linear {P : ι → Clause Symbol}
+    {R : Symbol → Prop} {x y : AddressAutomaton.Situation ι}
+    (h : AddressAutomaton.Transition P R x y)
+    (hlin : ∀ a, literalAt P x.state.index x.state.pos = some a → R a.symbol →
+      ResourceOverlay.Linear a.arg) :
+    ¬ AddressAutomaton.IsInternalSwitch x y := by
+  intro hi
   cases h with
   | descent => exact nomatch hi.2.1
   | ascent => exact nomatch hi.1
@@ -201,9 +208,15 @@ theorem LinearArguments.noInternalSwitch {P : ι → Clause Symbol} {R : Symbol 
     have hpp : p' = p := hi.2.2.2
     subst hpp
     obtain ⟨a, ha, hR⟩ := hp
-    have hlin := hP _ a (mem_of_literalAt ha) hR
     rw [argAt_of_literalAt ha] at hz hz'
-    exact hne (by rw [Linear.eq_of_subtermAt_var hlin hz hz'])
+    exact hne (by rw [Linear.eq_of_subtermAt_var (hlin a ha hR) hz hz'])
+
+/-- **No internal switch in row 4** (Appendix A.6, before the proof of row 4): an internal switch
+joins two places of one variable in one argument, which a linear argument does not have. -/
+theorem LinearArguments.noInternalSwitch {P : ι → Clause Symbol} {R : Symbol → Prop}
+    (hP : LinearArguments P R) :
+    ∀ x y, AddressAutomaton.Transition P R x y → ¬ AddressAutomaton.IsInternalSwitch x y :=
+  fun _ _ h => h.not_internalSwitch_of_linear fun a ha hR => hP _ a (mem_of_literalAt ha) hR
 
 /-- **Row 4 of Theorem 7.12** (RES-082; the proof of row 4 in Appendix A.6): a finite programme
 whose arguments on `R` are all linear satisfies (H) on `R` exactly when it satisfies `H_{2|P|}`.

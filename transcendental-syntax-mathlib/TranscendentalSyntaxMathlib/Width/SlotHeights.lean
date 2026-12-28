@@ -48,7 +48,8 @@ Uses, from the core: `ResourceClosure.principal_exists`, `ResourceAlphabet.finit
 `unslot_slot`, `Term.subst_rename`, `Term.subst_congr_of_absent`. From this package:
 `Unification/UnifierHeight.lean` (`Unifiers.height_le_systemPairs`, `Unifiers.systemPairs`,
 `Unifiers.Node`, `Unifiers.length_pairNodes_subst_var`), `Unification/CutHeights.lean`
-(`Unifiers.height_le_height_subst`), `Width/GradedFiniteness.lean` (`nodes_pair_le`),
+(`Unifiers.height_le_height_subst`, `Unifiers.height_value_le`,
+`Unifiers.height_subst_le_of`), `Width/GradedFiniteness.lean` (`nodes_pair_le`),
 `Width/RecordLows.lean` (`allRules_pathOfWord`), `Width/WordStates.lean`
 (`over_of_flowOf_rules`), `Width/ProgrammeWords.lean` (`pathOfWord`, `coversWords_iff`),
 `Width/DisjointCertificate.lean` (`CoversProducts`), `Width/SharedValues.lean` (`FlowOf`,
@@ -65,44 +66,6 @@ open TranscendentalSyntax ResourcePath ResourceClosure ResourceOverlay Protected
 
 universe u v
 variable {Symbol : Type u} {ι : Type v}
-
-/-! ## Heights under substitutions -/
-
-/-- The value of a variable of a term is no higher than the term under the substitution. -/
-theorem height_value_le {σ : Nat → Term Symbol} {y : Nat} :
-    ∀ {t : Term Symbol}, ¬ Term.Absent y t → height (σ y) ≤ height (t.subst σ)
-  | .var x, h => by
-      have hx : x = y := by
-        by_contra hne
-        exact h hne
-      subst hx
-      exact Nat.le_refl _
-  | .symbol _, h => absurd (show Term.Absent y (.symbol _) from trivial) h
-  | .pair a b, h => by
-      show height (σ y) ≤ 1 + max (height (a.subst σ)) (height (b.subst σ))
-      by_cases ha : Term.Absent y a
-      · have hb : ¬ Term.Absent y b := fun hb => h ⟨ha, hb⟩
-        exact (height_value_le hb).trans ((Nat.le_max_right _ _).trans (Nat.le_add_left _ _))
-      · exact (height_value_le ha).trans ((Nat.le_max_left _ _).trans (Nat.le_add_left _ _))
-
-/-- A term under a substitution whose values on its variables have height at most `B` has height
-at most its own height plus `B`. -/
-theorem height_subst_le_of {σ : Nat → Term Symbol} {B : Nat} :
-    ∀ {t : Term Symbol}, (∀ y, ¬ Term.Absent y t → height (σ y) ≤ B) →
-      height (t.subst σ) ≤ height t + B
-  | .var x, h => by
-      have := h x fun hx => hx rfl
-      show height (σ x) ≤ 0 + B
-      omega
-  | .symbol _, _ => Nat.zero_le _
-  | .pair a b, h => by
-      have ha := height_subst_le_of (σ := σ) (t := a) fun y hy => h y fun hab => hy hab.1
-      have hb := height_subst_le_of (σ := σ) (t := b) fun y hy => h y fun hab => hy hab.2
-      show 1 + max (height (a.subst σ)) (height (b.subst σ)) ≤ 1 + max (height a) (height b) + B
-      have hm : max (height (a.subst σ)) (height (b.subst σ)) ≤ max (height a) (height b) + B :=
-        Nat.max_le.mpr ⟨ha.trans (Nat.add_le_add_right (Nat.le_max_left _ _) _),
-          hb.trans (Nat.add_le_add_right (Nat.le_max_right _ _) _)⟩
-      omega
 
 /-! ## Low common instances -/
 
@@ -454,7 +417,7 @@ theorem SinkSlots.step {c : Cut} {u u' : Term Symbol} (hu : SinkSlots c u u')
     intro y
     by_cases h : ∃ w, Work w ∧ ¬ Term.Absent y w
     · obtain ⟨hw', hy'⟩ := Classical.choose_spec h
-      have h1 := height_value_le (σ := θ (Classical.choose h)) hy'
+      have h1 := Unifiers.height_value_le (σ := θ (Classical.choose h)) hy'
       rw [hθ _ hw'] at h1
       simp only [Θ, dite_eq_left h]
       exact h1.trans (hlowH _)
@@ -505,7 +468,8 @@ theorem SinkSlots.step {c : Cut} {u u' : Term Symbol} (hu : SinkSlots c u u')
         show height (if ¬ Term.Absent x' u then σ x' else Θ x') ≤ Hs + HM
         simp only [hxu', not_false_eq_true, ↓reduceIte]
         exact hσH x' hxu
-      · refine (height_subst_le_of fun y hy => ?_).trans (Nat.add_le_add_right (hs w hw) HM)
+      · refine (Unifiers.height_subst_le_of fun y hy => ?_).trans
+          (Nat.add_le_add_right (hs w hw) HM)
         by_cases hyu : Term.Absent y u
         · simp only [hyu, not_true_eq_false, ↓reduceIte]
           exact hΘH y
