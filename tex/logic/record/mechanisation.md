@@ -645,6 +645,24 @@ The objects over interfaces with at most one symbol are retracts of ({b}, χ_1)
 by `Contraction.AtOne.KarCfg.retractCode`. The status comment of Lemma 8.34
 says partly Lean.
 
+The status comment of the paragraph before Lemma 8.35, on the trees, names
+declarations at the commit `50b38ac5` of the branch that adds them to `main`.
+Lean takes any object P over at most one symbol in place of the object A of an
+atom, with B_j := !^j P from the cofree comonoids of
+`Contraction.AtOne.KarCfg.cofree` (`Contraction.AtOne.KarCfg.expPow`), and the
+trees of depth j as families indexed by Fin k (`Contraction.DepthTree`), whose
+object, P at each leaf, is A^{⊗|T|} in the bracketing of the tree
+(`Contraction.DepthTree.obj`). Σ_T J_T ∘ Q_T = id_{B_j} follows by induction
+on j, as in the paper's appendix: the sum over the families (T_1, ..., T_k) of
+the tensors of the J_{T_i} ∘ Q_{T_i} is the k-th tensor power of their sum
+(`Contraction.AtOne.KarCfg.sum_tensorPowMapFin`), and Σ_k J_k ∘ Q_k = id by
+Lemma 8.34 (`Contraction.AtOne.KarCfg.isMerging_expPowMerge`).
+Q_T ∘ u_j = u^{⊗|T|} follows from Q_k ∘ v^! = v^{⊗k} ∘ δ^{(k)}
+(`Contraction.CofreeCommComon.promotion_comp_splitPow`). The identities serve
+the proofs of Theorem 8.36, Proposition 8.38 and Lemma A.13, and Lemma 8.44
+extends them to the trees of a formula; none of these is proved in Lean. The
+reorderings of the trees and the groups G_T stay by hand.
+
 Seven rows also give declarations at the commit `a5799d73` that added them to
 `main`, and say so: those of Definition 2.5, Lemma 2.6,
 Definition 2.7, Theorem 2.8, Theorem 4.3, Proposition 4.10 and Theorem 4.11.
