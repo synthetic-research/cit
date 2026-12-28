@@ -2,6 +2,7 @@ import TranscendentalSyntaxMathlib.Algebra.BurnsideCounts
 import TranscendentalSyntaxMathlib.Algebra.CategoriesOfElements
 import TranscendentalSyntaxMathlib.Algebra.ClassSeries
 import TranscendentalSyntaxMathlib.Algebra.CofreeComonoids
+import TranscendentalSyntaxMathlib.Algebra.Convolution
 import TranscendentalSyntaxMathlib.Algebra.Exponential
 import TranscendentalSyntaxMathlib.Algebra.ExponentialMaps
 import TranscendentalSyntaxMathlib.Algebra.FamilyComponents
@@ -282,6 +283,8 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Bimonoids
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Category
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Codes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeComonoids
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.CofreeOneLiteral
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Convolution
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Encoders
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Evaluations
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Expectation
