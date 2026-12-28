@@ -205,6 +205,28 @@ copies have the signs of their wires, (F2) is
 the proof of (1), which stays by hand, so the status comment of Theorem 8.7
 does not change.
 
+The commit `8ef81afd` of the branch that adds `Lists/AtOne/Cfg/Bimonoids.lean`
+to `main` proves facts of the paragraph before Theorem 8.7, for every
+interface R, on series at 1 in one set of symbols, for Sym infinite. There
+`Lists/AtOne/Cfg/Bimonoids.lean` proves that (R, [ ], e^{Δ_R}) is a
+cocommutative comonoid of Cfg, `Contraction.AtOne.InterfaceCfg.comonObj` and
+`Contraction.AtOne.InterfaceCfg.isCommComonObj`, directly in Cfg and not
+through Lemma 7.7 and the exponential, and that μ_R^{(2)}, which merges the
+two copies, and the unit [ ] make R a commutative monoid,
+`Contraction.AtOne.InterfaceCfg.monObj` and
+`Contraction.AtOne.InterfaceCfg.isCommMonObj`, and with the comonoid a
+bimonoid, `Contraction.AtOne.InterfaceCfg.bimonObj`; and
+`Lists/AtOne/Cfg/OneLiteral.lean` proves that composing with χ_1, last or
+first, keeps the configurations with exactly one literal on R, relabelled,
+`Contraction.AtOne.InterfaceCfg.toSym_comp_chiOne` and
+`Contraction.AtOne.InterfaceCfg.toSym_chiOne_comp`, so that χ_1 is an
+idempotent, `Contraction.AtOne.InterfaceCfg.chiOne_comp_chiOne`, and defines
+the object (R, χ_1), `Contraction.AtOne.KarCfg.oneLiteral`. Not proved in Lean
+for every interface: what composing with the counit, with e^{Δ_R^{(n)}} last
+and with χ_n for n ≠ 1 does, and the description of the morphisms into
+(R, χ_1). These are steps toward Theorem 8.7(1), which stays by hand, so the
+status comment of Theorem 8.7 does not change.
+
 The rows of Definition 8.13, Proposition 8.15, Definition 8.17, Theorem 8.20
 and Theorem 8.29 give declarations at the commit `56415da6` that added them to
 `main`, and say so. There `UniformPoints/Slack.lean` reads the
