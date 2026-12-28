@@ -5,13 +5,17 @@ import Mathlib.RingTheory.Etale.Kaehler
 import Mathlib.RingTheory.Etale.Field
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.Module.LinearMap.Rat
 
 /-!
 # A nonzero derivation of the reals
 
 Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123): nonzero derivations
 of `ℝ` over `ℚ` exist. Here there is one with `D(π) = 1` (`Words.exists_derivation_pi`), so
-`D ≠ 0` (`Words.exists_derivation_ne_zero`).
+`D ≠ 0` (`Words.exists_derivation_ne_zero`). A derivation as the remark defines it, an additive map
+`A : ℝ → ℝ` with the product rule, is a Mathlib derivation over `ℚ` with the same values
+(`Words.derivationOfAdditive`, `Words.coe_derivationOfAdditive`), so it vanishes on `ℚ`
+(`Words.additive_ratCast_eq_zero`).
 
 The proof is the remark's: a transcendence basis `T` of `ℝ` over `ℚ` that contains `π`
 (`Words.exists_transcendenceBasis_pi`, by Lindemann's theorem), the partial derivative in `π` on
@@ -24,9 +28,10 @@ of `ℚ[T]`, and a derivation of `ℚ[T]` into `ℝ` extends in exactly one way
 
 From Mathlib: `Real.transcendental_pi` (Lindemann), `exists_isTranscendenceBasis_superset`,
 `IsTranscendenceBasis.isAlgebraic`, `Algebra.FormallyEtale.of_isLocalization`,
-`Algebra.FormallyEtale.of_isSeparable`, `Algebra.FormallyEtale.comp` and
-`KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`. No declaration of the core or of this
-package is used.
+`Algebra.FormallyEtale.of_isSeparable`, `Algebra.FormallyEtale.comp`,
+`KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale`, `AddMonoidHom.toRatLinearMap`,
+`Derivation.mk'` and `Derivation.map_algebraMap`. No declaration of the core or of this package is
+used.
 -/
 
 namespace Contraction
@@ -148,6 +153,28 @@ nonzero derivation over `ℚ`. -/
 theorem exists_derivation_ne_zero : ∃ D : Derivation ℚ ℝ ℝ, D ≠ 0 := by
   obtain ⟨D, hD⟩ := exists_derivation_pi
   exact ⟨D, fun h => by simp [h] at hD⟩
+
+/-- Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123): a derivation as
+the remark defines it, an additive map `A : ℝ → ℝ` with the product rule, is a derivation of `ℝ`
+over `ℚ` in Mathlib, a `ℚ`-linear map with the product rule, with the same values
+(`coe_derivationOfAdditive`). -/
+noncomputable def derivationOfAdditive (A : ℝ → ℝ) (hadd : ∀ x y, A (x + y) = A x + A y)
+    (hmul : ∀ x y, A (x * y) = x * A y + y * A x) : Derivation ℚ ℝ ℝ :=
+  Derivation.mk' (AddMonoidHom.mk' A hadd).toRatLinearMap fun x y => by
+    simp only [AddMonoidHom.coe_toRatLinearMap, AddMonoidHom.mk'_apply, smul_eq_mul]
+    exact hmul x y
+
+@[simp] theorem coe_derivationOfAdditive (A : ℝ → ℝ) (hadd : ∀ x y, A (x + y) = A x + A y)
+    (hmul : ∀ x y, A (x * y) = x * A y + y * A x) : ⇑(derivationOfAdditive A hadd hmul) = A :=
+  rfl
+
+/-- Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123): an additive map
+`A : ℝ → ℝ` with the product rule vanishes on `ℚ`. -/
+theorem additive_ratCast_eq_zero {A : ℝ → ℝ} (hadd : ∀ x y, A (x + y) = A x + A y)
+    (hmul : ∀ x y, A (x * y) = x * A y + y * A x) (q : ℚ) : A q = 0 := by
+  have h := (derivationOfAdditive A hadd hmul).map_algebraMap q
+  rw [coe_derivationOfAdditive, eq_ratCast] at h
+  exact h
 
 end Words
 end Contraction
