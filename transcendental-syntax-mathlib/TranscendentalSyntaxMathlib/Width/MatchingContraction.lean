@@ -47,8 +47,9 @@ not by the finitely many components that bounded size leaves; nothing here uses 
 Uses, from the core: `Clause`; `Link`; `Occurrence` with `inst`, `pos` and `relabel`;
 `Interaction` with `instances`, `links`, `endpoints`, `unlinked`, `reindex`, `Admissible` (with
 the fields `nonempty` and `complementary`) and `Solvable`, and `Interaction.mem_endpoints`,
-`Interaction.Admissible.inst_lt_of_mem_endpoints`, `Interaction.admissible_reindex_iff` and
-`Interaction.solvable_reindex_iff`; `Interaction.Iso.refl` and `Interaction.Iso.solvable_iff`; from
+`Interaction.Admissible.inst_lt_of_mem_endpoints`, `Interaction.admissible_reindex_iff`,
+`Interaction.solvable_reindex_iff` and `Interaction.reindex_of_leftInverse`;
+`Interaction.Iso.refl` and `Interaction.Iso.solvable_iff`; from
 `Staging/Staging.lean`, `Staging.direct` and `Staging.staged`; from `Staging/Expansion.lean`,
 `Staging.solvable_expand_iff`; from `Staging/Blocks.lean`, `Staging.IsInr`, `Staging.ByLinks.Inner`,
 `Staging.ByLinks.lead`, `Staging.ByLinks.unitIndex`, `Staging.ByLinks.toBlock`,
@@ -69,8 +70,8 @@ and `Staging.ByLinks.getElem?_blockOf_place`; from `Staging/Contraction.lean`,
 library, besides the rules of equality and of the connectives: `DecidableEq`, `id`, `Empty` and
 `Empty.elim`, `Sum.elim`, `Sum.inr`, `Sum.inr.inj`, `Subtype.val`, `Option.map`, `Classical.em`,
 `Classical.byContradiction`, `List.idxOf`, `List.idxOf_lt_length_of_mem`, `List.getElem_idxOf`,
-`List.getElem?_eq_getElem`, `List.getElem?_eq_some_iff`, `List.getElem?_map`, `List.length_map`,
-`List.length_pos_iff`, `List.map_map` and `List.map_id`.
+`List.getElem?_eq_getElem`, `List.getElem?_eq_some_iff`, `List.getElem?_map`, `List.length_map`
+and `List.length_pos_iff`.
 -/
 
 namespace Contraction
@@ -178,25 +179,14 @@ noncomputable def contractedShapes (hΓ : Γ.Admissible P R) :
     TranscendentalSyntax.Interaction (Shape P R I) :=
   (contraction I hΓ).contracted.reindex (Sum.elim Empty.elim id)
 
-/-- Reading an interaction over a programme with an empty rest back on the second stage and
-forth again returns it. -/
-theorem reindex_inr_elim {K : Type _} (X : TranscendentalSyntax.Interaction (Empty ⊕ K)) :
-    (X.reindex (Sum.elim Empty.elim id)).reindex (Sum.inr (α := Empty)) = X := by
-  have h : (Sum.inr ∘ Sum.elim Empty.elim id : Empty ⊕ K → Empty ⊕ K) = id := by
-    funext x
-    rcases x with e | k
-    · exact e.elim
-    · rfl
-  cases X with
-  | mk instances links =>
-    show (⟨(instances.map (Sum.elim Empty.elim id)).map Sum.inr, links⟩ :
-      TranscendentalSyntax.Interaction (Empty ⊕ K)) = ⟨instances, links⟩
-    rw [List.map_map, h, List.map_id]
-
-/-- The contraction is the interaction of shapes, read on the staged programme. -/
+/-- The contraction is the interaction of shapes, read on the staged programme: with an empty
+rest, the second stage is all of it. -/
 theorem reindex_contractedShapes (hΓ : Γ.Admissible P R) :
     (contractedShapes I hΓ).reindex (Sum.inr (α := Empty)) = (contraction I hΓ).contracted :=
-  reindex_inr_elim _
+  Interaction.reindex_of_leftInverse (fun x => by
+    rcases x with e | k
+    · exact e.elim
+    · rfl) _
 
 /-- **Where an end of a link that is not inner goes** (Section 7.8): to the instance of the
 contraction that holds the shape of its component, at the place of the decoration whose original
