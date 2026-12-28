@@ -27,7 +27,9 @@ implies `H_{2|P|}` (`satisfiesHeight_of_noInternalSwitch`). Rows 2 and 4 themsel
   one start.
 * **Depth** (`ReachedSite.exists_run`): a reached site of depth `k` gives a run of the automaton
   from the empty stack to a stack of `k` letters. Without internal switches, Lemma 7.7(3)
-  (`IsRun.not_satisfiesH`) then bounds `k` under (H): `k < 2|P|`.
+  (`IsRun.not_satisfiesH`) then bounds `k` under (H): `k < 2|P|`. The run starts at a state `↑`,
+  and `Γ` realises it with the instances of the path (`ReachedSite.exists_realisedRun`,
+  `RealisedPath.exists_realises`), as `Width/PartnerSetPumping.lean` uses.
 
 **The route.** The paper's proof of row 4 takes the sites at which a label is forced: those that
 a path of the site graph joins to a labelled site. Lemma A.30, "Paths and runs", reads a shortest
@@ -48,8 +50,8 @@ situation `((r, ω, ·), ω')` has the address `ω'.reverse ++ ω`, as for `deno
 
 Uses, from the core: `Interaction` with `instances`, `literal` and `Linked`,
 `Interaction.Linked.eq_of_linked`, `Literal.Complementary.symm`, `slot_injective`. From this
-package: `Width/AddressAutomaton.lean` (`Transition`, `IsRun`, `PlaceOn`, `State.AtPlace`,
-`IsCrossing`, `IsInternalSwitch`, `Transition.atPlace_right`, `subtermAt_append`,
+package: `Width/AddressAutomaton.lean` (`Transition`, `IsRun`, `Realises`, `PlaceOn`,
+`State.AtPlace`, `IsCrossing`, `IsInternalSwitch`, `Transition.atPlace_right`, `subtermAt_append`,
 `eq_nil_of_subtermAt_eq_some`), `Width/AddressPumping.lean` (`IsRun.not_satisfiesH`),
 `Width/PrunedUnifiers.lean` (`VarPlaceOn`, `exists_ground_unifier_of_closed`),
 `Width/Rounds.lean` (`subtermAt`, `subtermAt_cons_eq_some`), `Width/TreeCoverings.lean`
@@ -279,28 +281,59 @@ theorem RealisedPath.descend {γ : Nat} {j : ι} {p : Nat} {ξ : Address} {u : T
     have h' := RealisedPath.descend hγ hp κ hu' (Relation.ReflTransGen.tail h hstep)
     simpa [List.reverse_cons, List.append_assoc] using h'
 
-/-- **A realised path is a run**: forgetting the instances, a realised path from a start is a run
-of the automaton, with the same first and last situations. -/
-theorem RealisedPath.exists_run (h₀ : IsStart P R Γ c₀) {c : Nat × Situation ι}
-    (h : RealisedPath P R Γ c₀ c) : ∃ s n, IsRun P R s n ∧ s 0 = c₀.2 ∧ s n = c.2 := by
+/-- **A realised path is a realised run** (Section 7.3, after Definition 7.6): a realised path from
+a labelled start is a run that `Γ` realises, its first and last situations given the instances of
+the ends of the path. -/
+theorem RealisedPath.exists_realises (h₀ : IsStart P R Γ c₀) {c : Nat × Situation ι}
+    (h : RealisedPath P R Γ c₀ c) :
+    ∃ s n γ, IsRun P R s n ∧ Realises Γ s n γ ∧ s 0 = c₀.2 ∧ γ 0 = c₀.1 ∧ s n = c.2 ∧
+      γ n = c.1 := by
   induction h with
   | refl =>
-    obtain ⟨-, -, -, hp, u, hu, -⟩ := h₀
-    exact ⟨fun _ => c₀.2, 0, ⟨⟨hp, u, hu⟩, fun i hi => absurd hi (Nat.not_lt_zero i)⟩, rfl, rfl⟩
-  | @tail _ c _ hs ih =>
-    obtain ⟨s, n, hrun, h0, hn⟩ := ih
-    refine ⟨fun i => if i ≤ n then s i else c.2, n + 1, ⟨?_, fun i hi => ?_⟩, ?_, ?_⟩
-    · simpa using hrun.1
+    obtain ⟨hi, -, -, hp, u, hu, -⟩ := h₀
+    exact ⟨fun _ => c₀.2, 0, fun _ => c₀.1,
+      ⟨⟨hp, u, hu⟩, fun i hi => absurd hi (Nat.not_lt_zero i)⟩,
+      ⟨fun _ _ => hi, fun i hi => absurd hi (Nat.not_lt_zero i),
+        fun i hi => absurd hi (Nat.not_lt_zero i)⟩, rfl, rfl, rfl, rfl⟩
+  | @tail b c _ hs ih =>
+    obtain ⟨s, n, γ, hrun, hreal, h0, hγ0, hn, hγn⟩ := ih
+    obtain ⟨ht, hi, hv, hl⟩ := hs
+    refine ⟨fun i => if i ≤ n then s i else c.2, n + 1, fun i => if i ≤ n then γ i else c.1,
+      ⟨by simpa using hrun.1, fun i hi' => ?_⟩,
+      ⟨fun i hi' => ?_, fun i hi' hc => ?_, fun i hi' hc => ?_⟩, by simp [h0], by simp [hγ0],
+      by simp only [show ¬ (n + 1 ≤ n) by omega, ↓reduceIte],
+      by simp only [show ¬ (n + 1 ≤ n) by omega, ↓reduceIte]⟩
     · by_cases hin : i < n
       · simp only [show i ≤ n by omega, show i + 1 ≤ n by omega, ↓reduceIte]
         exact hrun.2 i hin
-      · have hi' : i = n := by omega
-        rw [hi']
+      · have hi'' : i = n := by omega
+        rw [hi'']
         simp only [le_refl, ↓reduceIte, show ¬ (n + 1 ≤ n) by omega]
         rw [hn]
-        exact hs.1
-    · simp [h0]
-    · simp only [show ¬ (n + 1 ≤ n) by omega, ↓reduceIte]
+        exact ht
+    · by_cases hin : i ≤ n
+      · simp only [hin, ↓reduceIte]
+        exact hreal.index i hin
+      · simp only [hin, ↓reduceIte]
+        exact hi
+    · by_cases hin : i < n
+      · simp only [show i ≤ n by omega, show i + 1 ≤ n by omega, ↓reduceIte] at hc ⊢
+        exact hreal.visit i hin hc
+      · have hi'' : i = n := by omega
+        rw [hi''] at hc ⊢
+        simp only [le_refl, ↓reduceIte, show ¬ (n + 1 ≤ n) by omega] at hc ⊢
+        rw [hn] at hc
+        rw [hγn]
+        exact hv hc
+    · by_cases hin : i < n
+      · simp only [show i ≤ n by omega, show i + 1 ≤ n by omega, ↓reduceIte] at hc ⊢
+        exact hreal.link i hin hc
+      · have hi'' : i = n := by omega
+        rw [hi''] at hc ⊢
+        simp only [le_refl, ↓reduceIte, show ¬ (n + 1 ≤ n) by omega] at hc ⊢
+        rw [hn] at hc
+        rw [hn, hγn]
+        exact hl hc
 
 end Origins
 
@@ -491,10 +524,13 @@ theorem ReachedSite.of_varPlaceOn {x : Nat} {s s' : Occurrence × Address} {ζ :
   let ⟨j', α', d', ξ', hr', hω'⟩ := ReachedFrom.of_varPlaceOn h₀ ⟨j, α, d, ξ, hr, hω⟩ hs hs'
   ⟨c₀, j', α', d', ξ', h₀, hr', hω'⟩
 
-/-- **A reached site gives a run whose stack grows by its depth**: some run of the automaton goes
-from the empty stack to a stack whose length is the depth of the site. -/
-theorem ReachedSite.exists_run {o : Occurrence} {ω : Address} (h : ReachedSite P R Γ o ω) :
-    ∃ s n, IsRun P R s n ∧ (s 0).stack = [] ∧ (s n).stack.length = ω.length := by
+/-- **A reached site gives a realised run whose stack grows by its depth**: some run of the
+automaton, realised by `Γ`, goes from a state `↑` with the empty stack to a stack whose length is
+the depth of the site. -/
+theorem ReachedSite.exists_realisedRun {o : Occurrence} {ω : Address}
+    (h : ReachedSite P R Γ o ω) :
+    ∃ s n γ, IsRun P R s n ∧ Realises Γ s n γ ∧ (s 0).state.dir = .up ∧ (s 0).stack = [] ∧
+      (s n).stack.length = ω.length := by
   obtain ⟨c₀, j, α, d, ξ, h₀, hr, rfl⟩ := h
   have hc : ∃ c, RealisedPath P R Γ c₀ c ∧ c.2.stack.length = (ξ.reverse ++ α).length := by
     cases d with
@@ -507,8 +543,16 @@ theorem ReachedSite.exists_run {o : Occurrence} {ω : Address} (h : ReachedSite 
       obtain ⟨_, _, -, hr'⟩ := RealisedPath.down_cases h₀ hr rfl
       exact ⟨_, hr', by simp [siteAddr]; omega⟩
   obtain ⟨c, hc, hlen⟩ := hc
-  obtain ⟨s, n, hs, h0, hn⟩ := RealisedPath.exists_run h₀ hc
-  exact ⟨s, n, hs, by rw [h0]; exact h₀.2.2.1, by rw [hn, hlen]⟩
+  obtain ⟨s, n, γ, hs, hreal, h0, -, hn, -⟩ := RealisedPath.exists_realises h₀ hc
+  exact ⟨s, n, γ, hs, hreal, by rw [h0]; exact h₀.2.1, by rw [h0]; exact h₀.2.2.1,
+    by rw [hn, hlen]⟩
+
+/-- **A reached site gives a run whose stack grows by its depth**: some run of the automaton goes
+from the empty stack to a stack whose length is the depth of the site. -/
+theorem ReachedSite.exists_run {o : Occurrence} {ω : Address} (h : ReachedSite P R Γ o ω) :
+    ∃ s n, IsRun P R s n ∧ (s 0).stack = [] ∧ (s n).stack.length = ω.length :=
+  let ⟨s, n, _, hs, _, _, h0, hn⟩ := h.exists_realisedRun
+  ⟨s, n, hs, h0, hn⟩
 
 end Closure
 

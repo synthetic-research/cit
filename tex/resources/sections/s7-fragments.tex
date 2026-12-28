@@ -485,7 +485,10 @@ the following runs:
   its first and last visits are required to share an instance.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: Lean: Contraction.Matchings.AddressAutomaton.not_satisfiesH_iff, with
+% the runs (A) and (B) as Contraction.Matchings.AddressAutomaton.IsRunA and
+% Contraction.Matchings.AddressAutomaton.IsRunB, for symbols of any type and
+% clauses without weights, at main 46692c3d
 
 A run (A) forces two different labels on one subterm, by
 Lemma~\ref{frag:lem-pumping}(1), and a run (B) forces a term to equal a
@@ -676,10 +679,21 @@ the fresh variables of the contexts.
   \cdots \omega'_n}(y'))$, for the variables $y, y'$ of the last
   instance, with the sign $-$.
 \item The link between the two occurrences of one instance of a tile is
-  not solvable. So every programme with a tile violates \textup{(H)}.
+  not solvable. So every programme with a tile on a symbol of $R$ violates
+  \textup{(H)}.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean: (1) Contraction.Matchings.kappa_append, with the fresh variables
+% carried by the letters; (2)
+% Contraction.Matchings.kappa_solvable_of_not_prefix,
+% Contraction.Matchings.kappa_solvable_iff_of_eq and
+% Contraction.Matchings.kappa_solvable_iff_of_append; (3)
+% Contraction.Matchings.wordCode_not_prefix; (4)
+% Contraction.Matchings.flowOf_tilesPlus and
+% Contraction.Matchings.flowOf_tilesMinus, with the equations of the links read
+% as the instances that the path realises; (5)
+% Contraction.Matchings.not_solvable_selfLink_of_tile and
+% Contraction.Matchings.not_satisfiesH_of_tile, at main 08447329
 
 Parts (1), (2) and (4) unfold the definitions: two contexts on fresh
 variables agree wherever their addresses part, and along a path of tiles
@@ -1330,11 +1344,21 @@ an inner partner set.
   whether $P$ satisfies \textup{(H)} on $R$ is decidable, and $P$
   satisfies it exactly when it satisfies $\Hd{d +
   2\size{P^{\mathrm{dec}}}}$, where $P^{\mathrm{dec}}$ is the finite
-  programme of the decorations of tree components with one or two exposed
-  occurrences.
+  programme of the joint decorations of one or two marked exposed
+  occurrences of any tree component.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper; computed, Appendix \ref{app:checks}: check_H_gadgets.py, check_H_marked.py
+% status: partly Lean: the first sentence of (1),
+% Contraction.Matchings.boundedComponents_iff and
+% Contraction.Matchings.decideBoundedComponents at main 9f734b6b; the second
+% sentence, with the programme of the decorations indexed by all shapes, each
+% decoration the whole resolvent of its shape, and the outer pairs read as the
+% decorated pairs, Contraction.Matchings.violatesH_or_satisfiesH_iff and
+% Contraction.Matchings.satisfiesH_iff_satisfiesHFor at main 63647c06, with the
+% decorated pairs a partner set, Contraction.Matchings.partnerSet_decoratedPairs
+% at main 3670baf1; by hand: that these decorations and pairs give the paper's,
+% the third sentence of (1), and (2); computed, Appendix \ref{app:checks}:
+% check_H_gadgets.py, check_H_marked.py
 
 Part (1) applies when the components are bounded, which a graph test on
 the positions decides; part (2) allows unbounded components, and keeps of
@@ -1457,7 +1481,11 @@ closing is solvable, and $A$, $B$ and $G_n$ as above. There are $n_0 \ge
 when $G_n$ is; and the least heights of the solvable $G_n$ are bounded.
 Such $n_0$ and $p$, and such a bound, are computed from $A$, $B$ and $C$.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean, for any matchings A, B and C: the first claim,
+% Contraction.Matchings.exists_period at main 6d6a51d2, and the first two claims
+% together, Contraction.Matchings.exists_period_and_height_bound at main
+% 42f48f36; by hand: the third claim, that n_0, p and the bound are computed
+% from A, B and C
 
 Giving every copy of $C$ the values of a ground unifier of the closing
 solves $C_1, \dots, C_n$ in a row, since each link between two copies asks
@@ -1656,7 +1684,17 @@ Let $P$, $Q$ and $k$ be as above.
   $Q$ are at least $N$ and at most $k(N + 1)^k$ in number.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: Lean: (1) Contraction.Matchings.OneSymbol.twoClauses_one and (2)
+% Contraction.Matchings.OneSymbol.satisfiesH_iff_twoClauses at main 8dd03ebb;
+% (3) Contraction.Matchings.OneSymbol.uniformHeight_iff_twoClauses and
+% Contraction.Matchings.OneSymbol.twoClauses_count, with the number of the
+% flows, up to renaming, read as the least length of a list that covers them,
+% which is the number of their classes under renaming,
+% Contraction.Matchings.wordFlowsNumber_iff_representatives, and the bound
+% k(N + 1)^k with neither (H) nor the partners,
+% Contraction.Matchings.coversWords_twoClauseFlows, at main c957342c; more
+% general: the indices may be listed with repetitions, and (2) needs no
+% finiteness
 
 Writing a principal product of flows as their juxtaposition, each
 defined flow of a word of $Q$ is, up to renaming, a product $(F_1 \times \cdots \times F_k)\,
@@ -1682,7 +1720,13 @@ negative position is a partner of every positive one: if $f + S$ satisfies
 to renaming. It suffices that this hold when $t$ and $t'$ are both
 nonlinear and neither of their sets of variables contains the other.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: the one-symbol form on {b}, with all partners,
+% Contraction.Matchings.one_flow_and_swap at main 188d6c1e, and the last
+% sentence, Contraction.Matchings.forall_coversWords_flowAndSwap_iff_nonlinear
+% and Contraction.Matchings.one_flow_and_swap_nonlinear at main 09a1f77d; by
+% hand: the equivalence with it, one way through Proposition 7.19(4) and (1) for
+% programmes that are not one-symbol, the other because a one-symbol programme
+% has at most two positions per index
 
 The flows that the last sentence leaves aside give programmes $f + S$ of
 row 11 or of row 12: when $t'$ is linear, all the positive arguments of $f
@@ -1747,9 +1791,12 @@ C_k$, on $\{\sy b\}$.
 % Contraction.GradedFlows.shared_values_closes and
 % Contraction.GradedFlows.shared_values_closes_one at main 7131d00d; (3)
 % Contraction.Matchings.shared_values_three and
-% Contraction.Matchings.shared_values_count at main 5078aa28; none of them
-% needs the bounds e_i, a, b < k; by hand: the reading of these tuples as
-% the k-tuples of the lemma, which end in u_k
+% Contraction.Matchings.shared_values_count at main 5078aa28, with the number
+% of the flows, up to renaming, read as the least length of a list that
+% covers them, which is the number of their classes under renaming,
+% Contraction.Matchings.wordFlowsNumber_iff_representatives at main
+% c957342c; none of them needs the bounds e_i, a, b < k; by hand: the
+% reading of these tuples as the k-tuples of the lemma, which end in u_k
 
 The proof (Appendix~\ref{frag:app-two-positions}) solves the equation of a
 link once, in general, by $\theta_e$, after which only the values of the
@@ -1791,8 +1838,9 @@ Let $A$ be a finite set of flows on one symbol $\sy b$.
 % Contraction.GradedFlows.disjoint_products_cover, for flows renamed apart
 % along a path and every principal unifier, at main b79434d1; (3)
 % Contraction.GradedFlows.disjoint_certificate at main 3ecec2f2; and an
-% equivalence with a weaker hypothesis than that of (3),
-% Contraction.GradedFlows.certificate_iff, at main 7131d00d
+% equivalence, Contraction.GradedFlows.certificate_iff, at main 7131d00d,
+% whose certificate also allows, up to renaming, a product over A of a path
+% with fewer than N flows outside B
 
 Part (1) holds as a principal unifier of the equation between two flows
 only renames the variables of an argument that lies outside it (\compI,
@@ -2600,9 +2648,11 @@ s) \ge 1 + \eta(\Omega, s)$.
 
 A \emph{check-and-double flow} of depth $r$ is a machine flow whose
 doubles are at one or more slots $o_i$ of $t'$, each with a pair
-slot $c_i$ of $t$ holding $(y_i, y'_i)$ or $(y'_i, y_i)$ and a whole slot
-$e_i$ of $t$ holding $y_i$, where $t'$ has $(y'_i, y'_i)$ at $o_i$, the slots $c_i$ and $e_i$ are all different, and $y_i$ and $y'_i$ occur
-nowhere else; every other slot of $t$ holds a variable with one place in
+slot $c_i$ of $t$ holding $(y_i, y'_i)$ or $(y'_i, y_i)$, for two different
+variables $y_i$ and $y'_i$, and a whole slot $e_i$ of $t$ holding $y_i$,
+where $t'$ has $(y'_i, y'_i)$ at $o_i$, the slots $c_i$ and $e_i$ are all
+different, and $y_i$ and $y'_i$ occur nowhere else; every other slot of
+$t$ holds a variable with one place in
 $t$, which occurs in $t'$ at most once, as a slot; and every other slot of
 $t'$ holds a variable that occurs nowhere else. The flow \emph{checks} $y_i$
 at $c_i$ against $e_i$, \emph{doubles} the other half into $o_i$, and moves
