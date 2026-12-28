@@ -3,9 +3,9 @@ import TranscendentalSyntaxMathlib.ContractionSystems.MergingSets
 /-!
 # Without staging, kept types do not make the contraction operators commute
 
-Paper II (Algebra) at main 1bc4e5e9, Theorem 4.12 (ALG-038), part (1), with Proposition 3.8(1)
-(ALG-020) and the paragraph after Theorem 4.12: part (1) uses that the operators `D_{{f}}`
-commute, "which rests on (C1) and (C4)". `TranscendentalSyntaxMathlib/ContractionSystems/MergingSets.lean`
+Paper II (Algebra) at main c21fa109, Theorem 4.18 (ALG-038), part (1), with Proposition 3.13(1)
+(ALG-020) and the paragraph after Theorem 4.18: part (1) uses that the `D_{{f}}` commute, which
+they do "under (C1) and (C4)". `TranscendentalSyntaxMathlib/ContractionSystems/MergingSets.lean`
 shows that (C1) cannot be dropped. This module shows that (C4) cannot be dropped either without a
 replacement such as the exchange of contractions along disjoint pairs (`PairContractionsCommute`,
 `TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean`).
@@ -267,7 +267,7 @@ theorem blockingSystem_not_staged [Infinite Pos] [CharZero k] (hab : a ≠ b) :
   blockingSystem_not_pairContractionsCommute hab
     ((blockingSystem k Sym Pos a b).pairContractionsCommute_of_staged h4)
 
-/-- Part (1) of Theorem 4.12 (ALG-038) fails in the blocking system: (C1) and (C2) without (C4)
+/-- Part (1) of Theorem 4.18 (ALG-038) fails in the blocking system: (C1) and (C2) without (C4)
 do not give it. -/
 theorem blockingSystem_not_paramFlow_paramFlow [Infinite Pos] [CharZero k] (hab : a ≠ b) :
     ¬ ∀ (τ τ' : Sym → k) (S : PowerSeries (blockingSystem k Sym Pos a b).ClassAlgebra),
