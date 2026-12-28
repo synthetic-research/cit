@@ -1364,7 +1364,7 @@
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
-   "status": "partly Lean: for programmes whose clauses carry no groups, for all A and B and W free of A: expansion is an equivalence of groupoids, Contraction.stagingEquivalence, with Contraction.expansionFunctor, Contraction.expansionFullyFaithful and Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is its quasi-inverse, Contraction.collapse, with Contraction.collapseIso, Contraction.stagingEquivalence_unitIso and Contraction.stagingEquivalence_counitIso; both keep weights and degrees, Contraction.interactionWeight_expansionFunctor, Contraction.interactionDegree_expansionFunctor, Contraction.interactionWeight_collapse, Contraction.interactionDegree_collapse; expansion keeps residuals up to variants, Contraction.residual_expansionFunctor, and is a bijection on classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4; for A in B, any W and requirements that are presented, the fully faithful half of the separation part, Contraction.SymmetricIso.acceptedExpansion_bijective and Contraction.SymmetricIso.residual_variant, at main 8438f77d; by hand: the equivalence over Rc on isomorphisms (Lean compares the residuals of objects), the composites isomorphic to the identities by renamings of instances alone (Lean reads X_A on a skeletal presentation, so collapse chooses an isomorphism onto the representative of each block), the consequences (X_A + W)_B equivalent to (X + W)_{A union B}, (X_A)_B equivalent to X_{A union B} and X_{empty} equivalent to X, the general case, with clauses with groups, contexts that are private on A minus B and separated on the intersection, the rest of the separation part, and exactness, proof in the paper",
+   "status": "partly Lean: for programmes whose clauses carry no groups, for all A and B and W free of A: expansion is an equivalence of groupoids, Contraction.stagingEquivalence, with Contraction.expansionFunctor, Contraction.expansionFullyFaithful and Contraction.SymmetricIso.acceptedExpansion_bijective_of_avoids; collapse is its quasi-inverse, Contraction.collapse, with Contraction.collapseIso, Contraction.stagingEquivalence_unitIso and Contraction.stagingEquivalence_counitIso; both keep weights and degrees, Contraction.interactionWeight_expansionFunctor, Contraction.interactionDegree_expansionFunctor, Contraction.interactionWeight_collapse, Contraction.interactionDegree_collapse; expansion keeps residuals up to variants, Contraction.residual_expansionFunctor, and is a bijection on classes, Contraction.SymmetricClass.expansionEquivOr; at main 07c0a0c4; for A in B, any W and requirements that are presented, the fully faithful half of the separation part, Contraction.SymmetricIso.acceptedExpansion_bijective and Contraction.SymmetricIso.residual_variant, at main 8438f77d; for every contraction system with (C1)-(C4), sets of symbols A and B, sets of types R_1, R_2 and L, and every groupoid X over R_k^L, of the exactness part: Theta, a map over R_k that keeps weights and degrees, Contraction.ContractionSystem.stagingTheta and Contraction.ContractionSystem.stagingTheta_keeps; (i), each conclusion under its own condition, Contraction.ContractionSystem.staging_of_coveringOn and Contraction.ContractionSystem.staging_of_conditionA, the identification read as in Proposition staging:prop:compare(1); and the first sentence of (ii) but its last clause, with every groupoid in the universes of R_k^L, Contraction.ContractionSystem.stagingTheta_isEquivalence_genericOver_iff, at main 9a2492b8; that last clause, under (R_L), Contraction.ContractionSystem.coveringOn_of_stagingTheta_isEquivalence and Contraction.ContractionSystem.stagingTheta_genericOver_tfae, at main e645ce71; by hand: the equivalence over Rc on isomorphisms (Lean compares the residuals of objects), the composites isomorphic to the identities by renamings of instances alone (Lean reads X_A on a skeletal presentation, so collapse chooses an isomorphism onto the representative of each block), the consequences (X_A + W)_B equivalent to (X + W)_{A union B}, (X_A)_B equivalent to X_{A union B} and X_{empty} equivalent to X, the general case, with clauses with groups, contexts that are private on A minus B and separated on the intersection, the rest of the separation part, and (ii) of the exactness part but its first sentence, proof in the paper",
    "lean": [
     {
      "name": "Contraction.stagingEquivalence",
@@ -1445,13 +1445,48 @@
      "name": "Contraction.SymmetricIso.residual_variant",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Adequacy.lean",
      "line": 282
+    },
+    {
+     "name": "Contraction.ContractionSystem.stagingTheta",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 256
+    },
+    {
+     "name": "Contraction.ContractionSystem.stagingTheta_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 265
+    },
+    {
+     "name": "Contraction.ContractionSystem.staging_of_coveringOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 394
+    },
+    {
+     "name": "Contraction.ContractionSystem.staging_of_conditionA",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 384
+    },
+    {
+     "name": "Contraction.ContractionSystem.stagingTheta_isEquivalence_genericOver_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/StagingTheorem.lean",
+     "line": 349
+    },
+    {
+     "name": "Contraction.ContractionSystem.coveringOn_of_stagingTheta_isEquivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Realisation.lean",
+     "line": 237
+    },
+    {
+     "name": "Contraction.ContractionSystem.stagingTheta_genericOver_tfae",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Realisation.lean",
+     "line": 246
     }
    ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 961,
-     "end_line": 1074
+     "line": 985,
+     "end_line": 1098
     }
    ],
    "cites": [
@@ -1485,8 +1520,8 @@
    "title": "Executing twice",
    "label": "ex:executing-twice",
    "file": "sections/s3-staging.tex",
-   "line": 948,
-   "end_line": 1002,
+   "line": 961,
+   "end_line": 1015,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1514,8 +1549,8 @@
    "title": "Contextual equivalence",
    "label": "def:ctx-equiv",
    "file": "sections/s3-staging.tex",
-   "line": 1077,
-   "end_line": 1093,
+   "line": 1090,
+   "end_line": 1106,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "none",
@@ -1538,8 +1573,8 @@
    "title": "The laws",
    "label": "cor:laws",
    "file": "sections/s3-staging.tex",
-   "line": 1137,
-   "end_line": 1166,
+   "line": 1150,
+   "end_line": 1179,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -1604,8 +1639,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1128,
-     "end_line": 1171
+     "line": 1152,
+     "end_line": 1195
     }
    ],
    "cites": [
@@ -1634,8 +1669,8 @@
    "title": "Staging adds multiplicities",
    "label": "thm:multiplicities",
    "file": "sections/s3-staging.tex",
-   "line": 1216,
-   "end_line": 1257,
+   "line": 1229,
+   "end_line": 1270,
    "section": "3.5",
    "section_title": "Multiplicities",
    "status_class": "partly Lean",
@@ -1850,8 +1885,8 @@
    "proofs": [
     {
      "file": "sections/s3-staging.tex",
-     "line": 1327,
-     "end_line": 1345
+     "line": 1340,
+     "end_line": 1358
     }
    ],
    "cites": [
@@ -3127,62 +3162,62 @@
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "partly Lean",
-   "status": "partly Lean: (1), (2) and the residuals and counts of (3), and the remark of (3) on faithful actions, in the form of the contraction systems: for every contraction system with (C2), with R_k in place of R_c, the groupoids over R_k in place of the programmes, Int_sigma in place of the executions and any selections in place of the pairs (A, R). (1): each stage is finite in each degree, and its character, residuals and counts are determined by chi_X, the W^(i) and the selections, with the count of (1) at each stage, Contraction.ContractionSystem.stages, Contraction.ContractionSystem.finite_stages, Contraction.ContractionSystem.characterSeries_stages_congr, Contraction.ContractionSystem.residuals_stages_congr, Contraction.ContractionSystem.natCard_classesOver_stages and Contraction.ContractionSystem.natCard_classesOver_stages_congr; (2), the counts as cardinals for every selection, the same for X + W and X' + W, Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in N with infinity Contraction.ContractionSystem.encard_classesOver_int_sum_congr, at main 143f8608. (3) for X = U + V and X' = U' + V, with U and U' the presentations of the index j_0 alone and V any groupoid over R_k: the residuals, for any groups, weights and degrees at j_0, Contraction.ContractionSystem.residuals_int_sum_oneIndex, from a stronger form for every map over R_k whose functor reaches every object up to isomorphism, Contraction.ContractionSystem.residuals_int_eq_of_essImage; the counts as cardinals when rho(G) and rho'(G') are Gassmann equivalent, Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr; and the remark, Contraction.GroupoidOver.natCard_eq_of_isGassmannEquivalent and Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff, at main c0bffab5; by hand: the stellar form, for R_c and Paper I's programmes, through Lemma staging:lem:stellar-reading; the completions, through Definition def:completion and Proposition prop:execution-programme, with the requirements of (1), that under completeness the character does not depend on Req(X), and in (2) the same selection for X + W and X' + W from Req(X) = Req(X'); in (3), the identification of X and X' with U + V and U' + V, through Lemma staging:lem:maps(4), until skeletal presentations are formalised, the weights, through Theorem thm:weights(2), and the contextual equivalences, proof in the paper",
+   "status": "partly Lean: (1), (2) and the residuals and counts of (3), and the remark of (3) on faithful actions, in the form of the contraction systems: for every contraction system with (C2), with R_k in place of R_c, the groupoids over R_k in place of the programmes, Int_sigma in place of the executions and any selections in place of the pairs (A, R). (1): each stage is finite in each degree, and its character, residuals and counts are determined by chi_X, the W^(i) and the selections, with the count of (1) at each stage, Contraction.ContractionSystem.stages, Contraction.ContractionSystem.finite_stages, Contraction.ContractionSystem.characterSeries_stages_congr, Contraction.ContractionSystem.residuals_stages_congr, Contraction.ContractionSystem.natCard_classesOver_stages and Contraction.ContractionSystem.natCard_classesOver_stages_congr; (2), the counts as cardinals for every selection, the same for X + W and X' + W, Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in N with infinity Contraction.ContractionSystem.encard_classesOver_int_sum_congr, at main 143f8608. (3) for X = U + V and X' = U' + V, with U and U' the presentations of the index j_0 alone and V any groupoid over R_k: the residuals, for any groups, weights and degrees at j_0, Contraction.ContractionSystem.residuals_int_sum_oneIndex, from a stronger form for every map over R_k whose functor reaches every object up to isomorphism, Contraction.ContractionSystem.residuals_int_eq_of_essImage; the counts as cardinals when rho(G) and rho'(G') are Gassmann equivalent, Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr; and the remark, Contraction.GroupoidOver.natCard_eq_of_isGassmannEquivalent and Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff, at main c0bffab5; and (3) for presentations P and P' with equivalences over R_k to X and to X' that keep weights and degrees, as a skeletal presentation gives, Contraction.GroupoidOver.skeletal, Contraction.GroupoidOver.skeletalMap and Contraction.GroupoidOver.isEquivalence_skeletalMap: the residuals, whatever the groups, weights and degrees of P and P', Contraction.ContractionSystem.residuals_int_sum_presentation, and the counts as cardinals when P and P' differ only at j_0, Contraction.ContractionSystem.mk_classesOver_int_sum_presentation_congr, at main c11c43bd; by hand: the stellar form, for R_c and Paper I's programmes, through Lemma staging:lem:stellar-reading; the completions, through Definition def:completion and Proposition prop:execution-programme, with the requirements of (1), that under completeness the character does not depend on Req(X), and in (2) the same selection for X + W and X' + W from Req(X) = Req(X'); in (3), the weights, through Theorem thm:weights(2), and the contextual equivalences, proof in the paper",
    "lean": [
     {
      "name": "Contraction.ContractionSystem.stages",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 167
+     "line": 168
     },
     {
      "name": "Contraction.ContractionSystem.finite_stages",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 178
+     "line": 179
     },
     {
      "name": "Contraction.ContractionSystem.characterSeries_stages_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 204
+     "line": 205
     },
     {
      "name": "Contraction.ContractionSystem.residuals_stages_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 246
+     "line": 247
     },
     {
      "name": "Contraction.ContractionSystem.natCard_classesOver_stages",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 192
+     "line": 193
     },
     {
      "name": "Contraction.ContractionSystem.natCard_classesOver_stages_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 225
+     "line": 226
     },
     {
      "name": "Contraction.ContractionSystem.mk_classesOver_int_sum_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 283
+     "line": 284
     },
     {
      "name": "Contraction.ContractionSystem.encard_classesOver_int_sum_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
-     "line": 306
+     "line": 307
     },
     {
      "name": "Contraction.ContractionSystem.residuals_int_sum_oneIndex",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
-     "line": 147
+     "line": 160
     },
     {
      "name": "Contraction.ContractionSystem.residuals_int_eq_of_essImage",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
-     "line": 130
+     "line": 142
     },
     {
      "name": "Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
-     "line": 171
+     "line": 184
     },
     {
      "name": "Contraction.GroupoidOver.natCard_eq_of_isGassmannEquivalent",
@@ -3192,7 +3227,32 @@
     {
      "name": "Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
-     "line": 202
+     "line": 215
+    },
+    {
+     "name": "Contraction.GroupoidOver.skeletal",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Presentations.lean",
+     "line": 280
+    },
+    {
+     "name": "Contraction.GroupoidOver.skeletalMap",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Presentations.lean",
+     "line": 289
+    },
+    {
+     "name": "Contraction.GroupoidOver.isEquivalence_skeletalMap",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/Presentations.lean",
+     "line": 318
+    },
+    {
+     "name": "Contraction.ContractionSystem.residuals_int_sum_presentation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
+     "line": 235
+    },
+    {
+     "name": "Contraction.ContractionSystem.mk_classesOver_int_sum_presentation_congr",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
+     "line": 259
     }
    ],
    "proofs": [
@@ -3232,8 +3292,8 @@
    "title": "Full abstraction for counts",
    "label": "thm:full-counts",
    "file": "sections/s5-context.tex",
-   "line": 1091,
-   "end_line": 1113,
+   "line": 1097,
+   "end_line": 1119,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -3275,8 +3335,8 @@
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s5-context.tex",
-   "line": 1168,
-   "end_line": 1175,
+   "line": 1174,
+   "end_line": 1181,
    "section": "5.6",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -3285,8 +3345,8 @@
    "proofs": [
     {
      "file": "sections/s5-context.tex",
-     "line": 1178,
-     "end_line": 1186
+     "line": 1184,
+     "end_line": 1192
     }
    ],
    "cites": [
@@ -4860,14 +4920,95 @@
    "end_line": 731,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for every contraction system with (C2) and every groupoid X over R_k^L: the first sentence of (1), read as a map over R_k that is the identity on families, matchings, marks, residuals and morphisms, bijective on objects and an equivalence, Contraction.ContractionSystem.intAgree, Contraction.ContractionSystem.intAgree_pos, Contraction.ContractionSystem.intAgree_keeps, Contraction.ContractionSystem.intAgree_bijective and Contraction.ContractionSystem.intAgree_isEquivalence; (2) but its last sentence, Contraction.ContractionSystem.forgetMarks, Contraction.ContractionSystem.forgetMarks_pos, Contraction.ContractionSystem.forgetMarks_keeps, Contraction.ContractionSystem.forgetMarks_naturality, Contraction.ContractionSystem.forgetMarks_faithful and Contraction.ContractionSystem.forgetMarks_surjective; and (3) but its last sentence, with an isomorphism read as a functor bijective on objects and fully faithful, Contraction.ContractionSystem.forgetMarks_tfae, Contraction.ContractionSystem.forgetMarks_isEquivalence_of_genericOver and Contraction.ContractionSystem.marksAtMostOne_of_simpleOn, at main 9a2492b8; the last sentence of (3), under (R_L), Contraction.ContractionSystem.simpleOn_of_marksAtMostOne_genericOver and Contraction.ContractionSystem.forgetMarks_genericOver_tfae, at main e645ce71; by hand: the second sentence of (1), on a set Pi of pairs with no mark, the last sentence of (2), on the groupoid of the pairs (Gamma, xi) and the sum over classes, and (4), proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.ContractionSystem.intAgree",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 237
+    },
+    {
+     "name": "Contraction.ContractionSystem.intAgree_pos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 251
+    },
+    {
+     "name": "Contraction.ContractionSystem.intAgree_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 256
+    },
+    {
+     "name": "Contraction.ContractionSystem.intAgree_bijective",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 261
+    },
+    {
+     "name": "Contraction.ContractionSystem.intAgree_isEquivalence",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 286
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetMarks",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 361
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetMarks_pos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 374
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetMarks_keeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 379
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetMarks_naturality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 394
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetMarks_faithful",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 383
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetMarks_surjective",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 389
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetMarks_tfae",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 548
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetMarks_isEquivalence_of_genericOver",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 633
+    },
+    {
+     "name": "Contraction.ContractionSystem.marksAtMostOne_of_simpleOn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean",
+     "line": 569
+    },
+    {
+     "name": "Contraction.ContractionSystem.simpleOn_of_marksAtMostOne_genericOver",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Realisation.lean",
+     "line": 186
+    },
+    {
+     "name": "Contraction.ContractionSystem.forgetMarks_genericOver_tfae",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Realisation.lean",
+     "line": 209
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 734,
-     "end_line": 826
+     "line": 758,
+     "end_line": 850
     }
    ],
    "cites": [
@@ -4892,8 +5033,8 @@
    "title": "Inert survivors",
    "label": "lem:inert",
    "file": "sections/app-proofs-staging.tex",
-   "line": 833,
-   "end_line": 861,
+   "line": 857,
+   "end_line": 885,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
@@ -4933,8 +5074,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 869,
-     "end_line": 900
+     "line": 893,
+     "end_line": 924
     }
    ],
    "cites": [
@@ -4962,8 +5103,8 @@
    "title": "Sums",
    "label": "cor:sums",
    "file": "sections/app-proofs-staging.tex",
-   "line": 902,
-   "end_line": 917,
+   "line": 926,
+   "end_line": 941,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -4972,8 +5113,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 920,
-     "end_line": 932
+     "line": 944,
+     "end_line": 956
     }
    ],
    "cites": [
@@ -4997,8 +5138,8 @@
    "title": "The same clauses",
    "label": "prop:same-clauses",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1076,
-   "end_line": 1084,
+   "line": 1100,
+   "end_line": 1108,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -5007,8 +5148,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1087,
-     "end_line": 1126
+     "line": 1111,
+     "end_line": 1150
     }
    ],
    "cites": [
@@ -5035,8 +5176,8 @@
    "title": "Coherence",
    "label": "prop:coherence",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1292,
-   "end_line": 1321,
+   "line": 1316,
+   "end_line": 1345,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "partly Lean",
@@ -5326,8 +5467,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1406,
-     "end_line": 1496
+     "line": 1430,
+     "end_line": 1520
     }
    ],
    "cites": [
@@ -5356,8 +5497,8 @@
    "title": "Forgetting stage marks",
    "label": "cor:forgetting-colours",
    "file": "sections/app-proofs-staging.tex",
-   "line": 1508,
-   "end_line": 1533,
+   "line": 1532,
+   "end_line": 1557,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:staging}",
    "status_class": "by hand",
@@ -5366,8 +5507,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-staging.tex",
-     "line": 1536,
-     "end_line": 1547
+     "line": 1560,
+     "end_line": 1571
     }
    ],
    "cites": [
@@ -7007,8 +7148,8 @@
   },
   {
    "file": "sections/s3-staging.tex",
-   "line": 894,
-   "end_line": 897,
+   "line": 878,
+   "end_line": 910,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -7065,13 +7206,13 @@
      "line": 206
     }
    ],
-   "fingerprint": "efd2e11c115fb6b5",
-   "statement": "and Theorem~\\ref{thm:forgetting}(1) and~(2), which use only that expansion\nis an equivalence, count the classes in each fibre; its rigidity criterion\n(3) needs $W$ free of $A$, as beside a separated context a survivor on\n$A \\cap B$ can be linked to $W$ (Example~\\ref{ex:symmetry})."
+   "fingerprint": "443d5d5c3ba2fa20",
+   "statement": "\\emph{One execution, with the groups of its classes.} The equivalence keeps\nwhole automorphism groups, kernels included: it induces a bijection of\nclasses\n\\begin{leftdisplay}\n\\pz \\Expand &\\colon \\pz \\Int_B(X_A + W) \\to \\pz \\Int_{A \\cup B}(X + W),\n\\end{leftdisplay}\nwhich keeps residuals up to variants, with\n$\\Aut(\\Gamma) \\cong \\Aut(\\Expand(\\Gamma))$ for each $\\Gamma$. Let $Y$ be a\nskeletal presentation of $X_A$; an instance of an interaction over $Y + W$\nthat carries an index of $Y$ is a \\emph{residual instance}. The\ninteractions over $Y + W$ accepted on $B$ form the full subgroupoid\n$\\Int_B(Y + W)$ of $\\Int_B(X_A + W)$, and it meets every class, since\nexecution respects equivalence (Lemma~\\ref{staging:lem:maps}(4)); so\nexpansion induces a bijection on the classes of $\\Int_B(Y + W)$ as well.\nWith the groups of $Y$ forgotten (Definition~\\ref{def:forget}), the\ninteractions over $Y^\\flat + W$ are those over $Y + W$, accepted under the\nsame conditions, and the isomorphisms over $Y^\\flat + W$ are those over\n$Y + W$ whose morphisms at the residual instances are identities. So each\nclass of $\\Int_B(Y^\\flat + W)$ lies in one class of $\\Int_B(Y + W)$, and\nthe classes of $\\Int_B(Y^\\flat + W)$ whose expansions are isomorphic to\n$\\Expand(\\Gamma)$ are those contained in the class of $\\Gamma$; there can be\nseveral (Example~\\ref{ex:executing-twice}). Sending the class of an\ninteraction over $Y^\\flat + W$ to the class of its expansion is therefore\nonto and keeps residuals up to variants: with the groups forgotten,\nstaging keeps the sets of residuals wherever expansion is an equivalence,\nin particular beside every $W$ of the theorem,\n\\begin{leftdisplay}\n\\Res\\bigl((Y^\\flat + W)_B\\bigr) &= \\Res\\bigl((X + W)_{A \\cup B}\\bigr),\n\\end{leftdisplay}\nand Theorem~\\ref{thm:forgetting}(1) and~(2), which use only that expansion\nis an equivalence, count the classes in each fibre; its rigidity criterion\n(3) needs $W$ free of $A$, as beside a separated context a survivor on\n$A \\cap B$ can be linked to $W$ (Example~\\ref{ex:symmetry})."
   },
   {
    "file": "sections/s3-staging.tex",
-   "line": 916,
-   "end_line": 928,
+   "line": 929,
+   "end_line": 941,
    "section": "3.4",
    "section_title": "Programmes",
    "status_class": "partly Lean",
@@ -7145,15 +7286,15 @@
   },
   {
    "file": "sections/app-proofs-calculus.tex",
-   "line": 529,
+   "line": 521,
    "end_line": 543,
    "section": "A.1",
    "section_title": "Proofs for Section~\\ref{sec:calculus}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "fingerprint": "5fae73058fc2ac3f",
-   "statement": "with $\\sy n$ a constant. On $\\sy a$ the first clause drops out, as $K$ does\nin Section~\\ref{sec:mechanisms}: the literals on $\\sy a$ of its instances\nmust be linked to each other, in pairs of an $\\sy a^+$ and an $\\sy a^-$,\nand there are twice as many $\\sy a^+$ as $\\sy a^-$. So $P_{\\sy a}$ has the\none labelled list $[\\sy c^-, \\sy n]$, and its requirement, presented by\nthe expressions of $P$, contains $\\sy c^-$, which $\\sy c^+$ requires; its\nliterals on $\\sy a$ may be pruned for $\\sy a$. Executing on $\\sy c$ then\ngives no class: the label $\\sy c^-$ is required, and no clause has a\nliteral $\\sy c^+$. This agrees with $P_{\\{\\sy a, \\sy c\\}}$, which has no\nclass: no accepted interaction has an instance of the first clause, as on\n$\\sy a$, and an instance of $[\\sy c^-, \\sy n]$ must be linked to the\n$\\sy c^+$ of one. Both keep the requirement of $P$,\nand with no label left, all its literals on $\\{\\sy a, \\sy c\\}$ may be\npruned. If the requirement of $P_{\\sy a}$ did not contain $\\sy c^-$,\nexecuting on $\\sy c$ would keep $[\\sy c^-, \\sy n]$."
+   "fingerprint": "b0d0168e7cf8b280",
+   "statement": "So the requirement grows with every sum, and an execution keeps it whole;\nbut after an execution on $f$, the literals on $f$ that no remaining label\nrequires may be pruned. The literals with the symbol $f$ act during the\nexecution on $f$, where they make occurrences on $f$ required, and never\nafterwards. For example, let\n\\begin{leftdisplay}\nP = [\\sy a^-, \\sy a^+, \\sy a^+, \\sy c^+] + [\\sy c^-, \\sy n],\n\\end{leftdisplay}\nwith $\\sy n$ a constant. On $\\sy a$ the first clause drops out, as $K$ does\nin Section~\\ref{sec:mechanisms}: the literals on $\\sy a$ of its instances\nmust be linked to each other, in pairs of an $\\sy a^+$ and an $\\sy a^-$,\nand there are twice as many $\\sy a^+$ as $\\sy a^-$. So $P_{\\sy a}$ has the\none labelled list $[\\sy c^-, \\sy n]$, and its requirement, presented by\nthe expressions of $P$, contains $\\sy c^-$, which $\\sy c^+$ requires; its\nliterals on $\\sy a$ may be pruned for $\\sy a$. Executing on $\\sy c$ then\ngives no class: the label $\\sy c^-$ is required, and no clause has a\nliteral $\\sy c^+$. This agrees with $P_{\\{\\sy a, \\sy c\\}}$, which has no\nclass: no accepted interaction has an instance of the first clause, as on\n$\\sy a$, and an instance of $[\\sy c^-, \\sy n]$ must be linked to the\n$\\sy c^+$ of one. Both keep the requirement of $P$,\nand with no label left, all its literals on $\\{\\sy a, \\sy c\\}$ may be\npruned. If the requirement of $P_{\\sy a}$ did not contain $\\sy c^-$,\nexecuting on $\\sy c$ would keep $[\\sy c^-, \\sy n]$."
   },
   {
    "file": "sections/app-proofs-plain.tex",

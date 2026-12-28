@@ -729,7 +729,31 @@ $\Rk^L$.
   type is complementary to itself.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: for every contraction system with (C2) and every
+% groupoid X over R_k^L: the first sentence of (1), read as a map over R_k
+% that is the identity on families, matchings, marks, residuals and morphisms,
+% bijective on objects and an equivalence,
+% Contraction.ContractionSystem.intAgree,
+% Contraction.ContractionSystem.intAgree_pos,
+% Contraction.ContractionSystem.intAgree_keeps,
+% Contraction.ContractionSystem.intAgree_bijective and
+% Contraction.ContractionSystem.intAgree_isEquivalence; (2) but its last
+% sentence, Contraction.ContractionSystem.forgetMarks,
+% Contraction.ContractionSystem.forgetMarks_pos,
+% Contraction.ContractionSystem.forgetMarks_keeps,
+% Contraction.ContractionSystem.forgetMarks_naturality,
+% Contraction.ContractionSystem.forgetMarks_faithful and
+% Contraction.ContractionSystem.forgetMarks_surjective; and (3) but its last
+% sentence, with an isomorphism read as a functor bijective on objects and
+% fully faithful, Contraction.ContractionSystem.forgetMarks_tfae,
+% Contraction.ContractionSystem.forgetMarks_isEquivalence_of_genericOver and
+% Contraction.ContractionSystem.marksAtMostOne_of_simpleOn, at main 9a2492b8;
+% the last sentence of (3), under (R_L),
+% Contraction.ContractionSystem.simpleOn_of_marksAtMostOne_genericOver and
+% Contraction.ContractionSystem.forgetMarks_genericOver_tfae, at main
+% e645ce71; by hand: the second sentence of (1), on a set Pi of pairs with no
+% mark, the last sentence of (2), on the groupoid of the pairs (Gamma, xi) and
+% the sum over classes, and (4), proof in the paper
 
 \begin{proof}
 (1) As $X$ lies over $\Rk^L$, the pairs of an object of either execution

@@ -4,8 +4,9 @@
 Which results of this paper has a machine checked? A Lean~4 library
 \cite{TSRepo}, at commit \texttt{8438f77d}, formalises the calculus of
 Section~\ref{sec:calculus} and proves the results of Table~\ref{tab:lean},
-as stated or in the reading that the table gives; the others are proved by
-hand. The declarations added since are cited at later commits: those for
+in whole or in the parts and the reading that the table gives; the other
+results, and the other parts of these, are proved by hand. The
+declarations added since are cited at later commits: those for
 Theorems~\ref{thm:staging}, \ref{thm:forgetting} and~\ref{thm:weights}
 and Lemma~\ref{lem:orbit-stabiliser} at \texttt{07c0a0c4}, for
 Lemma~\ref{lem:selection-monoid}(1) at \texttt{c5167492}, for
@@ -21,16 +22,30 @@ Lemma~\ref{staging:lem:lone} and Theorem~\ref{thm:multiplicities} at
 \texttt{0cf01c7e}, for Proposition~\ref{prop:coherence} and
 Theorem~\ref{thm:multiplicities}(3) at \texttt{9da3e6ba}, for the laws of
 their pseudo-actions at \texttt{98951a7e}, for the rest of these
-pseudo-actions at \texttt{beffe2d4}, for
+pseudo-actions at \texttt{beffe2d4}, for Lemma~\ref{lem:inert}(3) at
+\texttt{0e8f3800}, for Proposition~\ref{staging:prop:compare} and the
+exactness part of Theorem~\ref{thm:staging} at \texttt{9a2492b8}, with
+the converses that realisation gives at \texttt{e645ce71}, for
 Lemma~\ref{lem:extension} at \texttt{47ff7be4}, for
 Lemmas~\ref{lem:substitution} and~\ref{lem:cartesian} at \texttt{5a29b7ab},
 for Theorem~\ref{thm:representation} at \texttt{9fe74891}, for
 Theorem~\ref{thm:substitution} at \texttt{95884f02}, for
-Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking} at
+Lemmas~\ref{lem:fibred-cardinality}, \ref{lem:inertia}
+and~\ref{lem:character-invariance} at \texttt{f2f38184}, for
+Lemma~\ref{lem:cosets} at \texttt{96635271}, for
+Theorem~\ref{thm:counts-compose} at \texttt{e6feedd8} and
+\texttt{428daba6}, for Corollary~\ref{cor:characters-executions} at
+\texttt{7f7513c5}, for Corollary~\ref{cor:factoring}(1) and~(2) at
+\texttt{143f8608} and its~(3) at \texttt{c0bffab5} and \texttt{c11c43bd},
+for Lemma~\ref{lem:rerouting} and Theorem~\ref{thm:masking} at
 \texttt{55304f30}, for Lemmas~\ref{lem:transport},
 \ref{context:lem-required-labels} and~\ref{context:lem-merging} and
-Lemma~\ref{plain:values-decide}(4b) at \texttt{6afc9a01}, and for the
-``if'' of Theorem~\ref{thm:full-weights}(1) at \texttt{3db005e6}.
+Lemma~\ref{plain:values-decide}(4b) at \texttt{6afc9a01}, and for
+Theorem~\ref{thm:full-weights} at \texttt{3db005e6}, \texttt{9fc6d09b}
+and \texttt{d7aac83a} for the ``if'' of its~(1), through a coloured form
+of Lemma~\ref{context:lem-sparse}, and at \texttt{3a1da0e5},
+\texttt{c21fa109} and \texttt{e5cbbebc} for the rest of~(1), its last
+sentence and its~(3).
 Its core depends on Lean alone, and a second package on Mathlib and
 the core; its continuous integration treats every warning as an error and
 admits no axiom beyond Lean's three standard ones. Its general objects are
@@ -40,14 +55,18 @@ without weights or degrees; the second package adds the groups of the
 classes of one execution, weights and degrees, and the contraction
 systems of Section~\ref{staging:sec:systems}, with the products of finite
 families, selections, marked matchings, families and executions,
-expansion and collapse, multiplicities, and the coherence of expansions;
+expansion and collapse, multiplicities, the coherence of expansions, and
+the comparison of selections and realisation;
 and the polynomials over groupoids of Section~\ref{sec:polynomials}, with
 their extensions, their substitution, their cartesian morphisms, the
-polynomial of execution and the expansion morphism; and the derivation
+polynomial of execution and the expansion morphism, and the
+cardinalities, characters and counts of groupoids with degrees, with
+presentations; and the derivation
 systems of Section~\ref{sec:masking}, with their normal forms; and, for the
 executions of programmes, the transport of interactions along renamings of
-their lists, the merging of indices, and the labels at required positions
-and under completeness. Table~\ref{tab:computed} lists
+their lists, the merging of indices, the labels at required positions and
+under completeness, and the weights of modules through patterns and
+probes. Table~\ref{tab:computed} lists
 the computed checks. The repository, at the tag \papertag{} of this paper,
 holds in the folder \texttt{tex/structure/record} the declaration list,
 which says what the declarations prove, item by item, names those that no
@@ -78,21 +97,29 @@ Result & Items & What Lean proves \\
 \bottomrule
 \endfoot
 \bottomrule
-\caption{The results that the Lean library proves, with their items in the
-declaration list; ``package'' refers to its section on the second package.}
+\caption{The results that the Lean library proves, in whole or in part,
+with their items in the declaration list; ``package'' refers to its
+section on the second package, and ``list'' to its declarations cited
+outside the items.}
 \label{tab:lean}
 \endlastfoot
 Facts~\ref{fact:descent} and~\ref{fact:staged-unification} & F31, F33 &
   as stated, with lists of equations for sets \\
+Lemma~\ref{proofs-calculus:outside}(1) and~(2) & list &
+  as stated, with lists of equations for sets \\
 Definitions~\ref{def:completion}, \ref{def:execution}
-  and~\ref{def:forget}, for plain programmes & F7 &
+  and~\ref{def:forget}, and the plain residuals of
+  Proposition~\ref{prop:execution-programme}(3), for plain programmes &
+  F7 &
   execution, for every completion; the plain residual of a class does not
   depend on its representative or on the unifier \\
 Definition~\ref{def:interaction} and the reading after it, for plain
   programmes; Fact~\ref{fact:covers};
+  Proposition~\ref{prop:private-execution}, its labelled lists;
   Example~\ref{ex:labels-at-work}(1) & F45, F34, F48 &
   the two executions of plain programmes agree; covers, for plain
-  programmes; the example \\
+  programmes; the labelled lists of $P_H$; item~(1) of the example, for
+  the pruned form of $P_{\sy c}$, which is computed by hand \\
 Lemma~\ref{lem:transport} & package &
   for two programmes on the same indices, with the instances kept and at
   each index a renaming of its list that keeps the labels; (2) read as
@@ -186,17 +213,37 @@ Proposition~\ref{prop:coherence};
   one-element type, the positions outside a matching a subtype, and
   selections that give marks to every pair of types; the statement for
   programmes is by hand \\
+Proposition~\ref{staging:prop:compare}; Definition~\ref{def:realisation}
+  & package &
+  for every contraction system with \textup{(C2)} and every groupoid over
+  $\Rk^L$: the first sentence of~(1), with $\Int_\sel(X) =
+  \Int_{\sel'}(X)$ read as a map over $\Rk$ that is the identity on
+  families, matchings, marks, residuals and morphisms, bijective on objects
+  and an equivalence; (2) but its last sentence; and~(3), its last
+  sentence under \textup{(R$_L$)}, with an isomorphism of groupoids a
+  functor bijective on objects and fully faithful; the second sentence
+  of~(1), the last sentence of~(2) and~(4) are by hand \\
+Lemma~\ref{lem:inert}(3) & package &
+  for programmes whose clauses carry no groups, with every requirement \\
 Theorem~\ref{thm:staging} & package &
   for $X$ whose groups are trivial, every $A$ and $B$ and $W$ free of $A$,
   read on a skeletal presentation of $X_A$: expansion is an equivalence of
   groupoids from the accepted interactions of $(X_A + W)_B$ onto those of
   $(X + W)_{A \cup B}$, with collapse as its quasi-inverse; both keep
   weights and degrees; expansion keeps residuals up to variants and is a
-  bijection on classes; for $A \subseteq B$ and every $W$, the fully
-  faithful half of the separation part \\
-Corollary~\ref{cor:laws}, for trivial groups & F47, F49 &
-  with the groups of the classes forgotten: sums, congruence, executing
-  twice, associativity and idempotence \\
+  bijection on classes; for $A \subseteq B$, every $W$ and requirements
+  that are presented, the fully faithful half of the separation part;
+  and, in the exactness part, for every contraction system with
+  \textup{(C1)}--\textup{(C4)} and every groupoid over $\Rk^L$: $\Theta$,
+  which keeps weights and degrees, (i), and the first sentence of~(ii),
+  its last clause under \textup{(R$_L$)}, with every groupoid over $\Rk^L$
+  in the universes of $\Rk^L$; the rest of~(ii) is by hand \\
+Corollary~\ref{cor:laws}, with the groups forgotten & F47, F49 &
+  for requirements that are presented, on sets, and on counts under
+  rigidity: (L1), (5), (6) and the laws of sums before the corollary;
+  (6) and~(8) for the contextual equivalences read on plain residuals,
+  which forget the labels and are coarser; and~(4) for plain modules, for
+  the pruned programmes \\
 Section~\ref{staging:sec:programmes}, paragraph \emph{Executing part of a
   plain programme} & F50 & with the groups forgotten, under
   \cond{private}: the same plain residuals, and the same counts under
@@ -258,12 +305,20 @@ Theorem~\ref{thm:substitution};
   groupoids a functor that is full, faithful and essentially surjective;
   the stellar form and the groupoids whose hom-sets are not all finite are
   by hand \\
+Lemma~\ref{lem:fibred-cardinality} & package &
+  as stated, in its three forms, for every functor of groupoids that lifts
+  every morphism to every object over its source; with degrees in
+  $\mathbb{N}$ and weights in $[0, \infty]$, the identities read in each
+  degree, in $\mathbb{Q}$ for the cardinality and in $[0, \infty]$ for the
+  weighted forms, and the sum proved for every choice of one object in
+  each class \\
 \midrule
 Definition~\ref{def:readings}; Example~\ref{ex:abstract-group} &
-  F8, F9, F13 &
-  the comparisons of executions on sets and on counts; the covers of the
-  loop $[\sy b^+(x), \sy b^-(x)]$, pairwise not isomorphic, and their
-  automorphisms, the rotations \\
+  F8, F9 &
+  the comparisons of executions on sets and on counts; for the loop
+  $[\sy b^+(x), \sy b^-(x)]$ on~$\sy b$ in place of $[\sy c^+, \sy c^-]$
+  on~$\sy c$, the infinitely many classes, its covers, accepted and
+  pairwise not isomorphic, and the single plain residual \\
 Theorem~\ref{thm:forgetting} & F46, package &
   for trivial groups and every $A$ and $B$: (1); in (2), the fibres and
   the counts, for every reading of residuals that does not separate
@@ -285,7 +340,7 @@ Lemma~\ref{context:lem-merging} & package &
   for $W$ whose groups are trivial, each $s_j$ a renaming that keeps the
   labels, requirements of $Z$ and $Q$ that agree, and $\mathcal{A}'$ the
   interactions accepted on $B$ whose classes lie in a given set \\
-Lemma~\ref{lem:rigidity} & F40 & as stated \\
+Lemma~\ref{lem:rigidity} & F40 & for plain programmes \\
 Lemma~\ref{lem:rerouting}; Theorem~\ref{thm:masking};
   Definition~\ref{context:def-derivations} & package &
   as stated, for every derivation system, with a type of derivations of
@@ -294,17 +349,55 @@ Lemma~\ref{lem:rerouting}; Theorem~\ref{thm:masking};
 Lemma~\ref{context:lem-required-labels} & package &
   as stated, with any sets of literals as requirements and admissibility
   read on the values; the residuals equal \\
-Theorem~\ref{thm:full-weights}(1), the ``if'' & package &
-  for programmes whose groups are trivial, with degrees at least~$1$, as in
-  the paper: $\hat u_Z = \hat u_V$ gives $X \simeq^{H,\cp}_\mu Y$, also at
-  labelled lists up to variants that keep the labels, through a coloured
-  form of the identity of Lemma~\ref{context:lem-sparse}; the ``only if'',
-  that plain contexts suffice, and~(2)--(4) are by hand \\
+Theorem~\ref{thm:full-weights}(1), its last sentence and~(3) & package &
+  for programmes whose groups are trivial, with degrees at least~$1$ and
+  literal values, as in the paper: (1), also at labelled lists up to
+  variants that keep the labels, the ``if'' through a coloured form of the
+  identity of Lemma~\ref{context:lem-sparse} and the ``only if'' through
+  the probes $W_K$; the last sentence, that plain contexts suffice, with
+  agreement at the coefficients $z^{n+k} M(K)$ alone; (3), with
+  $u_Z = u_V$ in place of $\mu(Z^{\mathrm{v}}) = \mu(V^{\mathrm{v}})$;
+  that reading of~(3), (2), (4), the series up to masking and programmes
+  with groups are by hand \\
+Definition~\ref{def:character}; Lemmas~\ref{lem:cosets},
+  \ref{lem:inertia} and~\ref{lem:character-invariance} & package &
+  as stated, for every choice of the objects, frames and representatives,
+  with the identities read in $\mathbb{Q}$, those of series
+  coefficientwise: Lemma~\ref{lem:cosets} with finitely many classes of
+  degree~$n$, Lemma~\ref{lem:inertia} with degrees at least~$1$, finitely
+  many automorphisms of each object and finitely many classes of each
+  degree, and Lemma~\ref{lem:character-invariance} with an equivalence
+  that keeps degrees read as a map whose functor is an equivalence, its
+  ``in particular'' with weights in $[0, \infty]$ \\
+Theorem~\ref{thm:counts-compose} & package &
+  as stated, and over any groupoids $I$ and $J$ with finite hom-sets in
+  place of $\Rc$, finite in each degree read as finitely many
+  automorphisms of each object and finitely many classes of each degree,
+  with degrees at least~$1$: the identity coefficientwise in $\mathbb{Q}$,
+  the sum over $b$ for every choice of one shape in each class, and $u_c$
+  the leaf that Lean chooses in the cycle~$c$ \\
+Corollary~\ref{cor:characters-executions} & package &
+  for every contraction system with \textup{(C2)}, with $\Rk$ in place of
+  $\Rc$, any selection in place of $(A, \selr)$ and every groupoid over
+  $\Rk$ with degrees at least~$1$ and finitely many classes of each degree:
+  the execution is finite in each degree, with the character of the
+  formula; the stellar form and the last sentence are by hand \\
+Corollary~\ref{cor:factoring} & package &
+  in the same form, with the groupoids over $\Rk$ in place of the
+  programmes, $\Int_\sel$ in place of the executions and any selections in
+  place of the pairs $(A, \selr)$: (1); (2), with the counts as cardinals;
+  and the residuals and the counts of~(3), and its remark on faithful
+  actions, for presentations with equivalences over $\Rk$ that keep
+  weights and degrees, as a skeletal presentation gives, the residuals for
+  any groups, weights and degrees; the stellar form, the completions, the
+  weights of~(3) and the contextual equivalences are by hand \\
 \midrule
-Examples~\ref{ex:competition}, \ref{ex:eligibility}
+Examples~\ref{ex:competition}, \ref{ex:stranding}, \ref{ex:eligibility}
   and~\ref{ex:symmetry}; Table~\ref{tab:mechanisms} &
   F10--F15, C1 &
-  the witnesses of the mechanisms, under each completion \\
+  the witnesses of the mechanisms, under each completion; of
+  Example~\ref{ex:symmetry}, one direct class and two staged classes with
+  the plain residual $[\sy a, \sy d]$, under both completions \\
 Lemma~\ref{plain:values-decide}(4b) & package &
   for programmes whose groups are trivial, with $Z^{\mathrm{v}}$ the
   embedding of the values of $Z$, whose requirement the completion
