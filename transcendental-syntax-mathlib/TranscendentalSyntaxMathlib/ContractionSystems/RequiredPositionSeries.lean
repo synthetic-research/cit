@@ -4,8 +4,8 @@ import TranscendentalSyntaxMathlib.ContractionSystems.RequiredPosition
 /-!
 # One required position at a time, for a series
 
-The Proposition "One required position at a time", being placed in Paper II Section 4, part (2):
-in a linear contraction system (Paper II (Algebra) at main 1bc4e5e9, Definition 3.1, ALG-013) that
+Paper II (Algebra) at main c21fa109, Proposition 4.20 (*One required position at a time*,
+ALG-152), part (2): in a linear contraction system (Definition 3.1, ALG-013) that
 satisfies (C1), (C3) and (C4), with (C2) to work on classes, for a configuration `C` with a
 position `r` whose type lies in `R ∩ 𝕋_B` and every series `S ∈ zΛ(𝕂)[[z]]`,
 `cp_{B,R} e^{D_B} ([C] e^S) = ∑_{r'} cp_{B,R} e^{D_B} ([C/{r, r'}] e^S) +
@@ -14,7 +14,7 @@ summing over the positions `r'` of `C` such that `{r, r'}` is a pair, with the f
 `r`, `⟨C, [G]⟩_r = ∑_{r''} [(C G)/{r, r''}]` over the positions `r''` of `G` that form a pair with
 `r`, extended linearly and coefficientwise. Here `Λ(𝕂)` is the configuration algebra of the
 paragraph after Lemma 3.2 (ALG-014), and `cp_{B,R}` and `D_B` are the requirement projection and
-the contraction operator of Definition 3.3 (ALG-015).
+the contraction operator of Definition 3.7 (ALG-015).
 
 * `coefficientwise_seriesExp`: **the chain rule**. A derivation `δ` of a commutative `ℚ`-algebra,
   applied coefficientwise, sends `e^S` to `δ(S) e^S`, for a series `S` without constant term.
@@ -133,7 +133,7 @@ variable {k : Type*} [Field k] {Sym Ty Pos Conf : Type*} [DecidableEq Pos]
 /-! ## The expectation on the configuration algebra -/
 
 /-- `cp_{B,R} e^{D_B}` on the configuration algebra `Λ(𝕂)`: the expectation `E_{B,R}` on the
-classes, for the indicator of `B` (Definition 3.3, ALG-015, and Definition 5.4, ALG-045). -/
+classes, for the indicator of `B` (Definition 3.7, ALG-015, and Definition 5.4, ALG-045). -/
 noncomputable def algebraExpectation (R : Set Ty) (B : Set Sym) : Module.End k K.ClassAlgebra :=
   (MonoidAlgebra.coeffLinearEquiv k).symm.conj (K.classExpectation R (B.indicator 1) B)
 
@@ -177,8 +177,8 @@ theorem toClassAlgebra_mapDomain_mul {G : Conf} {w : Conf →₀ k}
 /-! ## The fusion bracket at a position -/
 
 /-- The fusion bracket at `r` of `C` with the classes, `⟨C, [G]⟩_r = ∑_{r''} [(C G)/{r, r''}]` for
-a representative `G` whose positions avoid those of `C` (`fusionAt`), extended linearly (the
-Proposition "One required position at a time", being placed in Paper II Section 4, part (2)). -/
+a representative `G` whose positions avoid those of `C` (`fusionAt`), extended linearly
+(Proposition 4.20(2)). -/
 noncomputable def fusionClass (C : Conf) (r : Pos) : Module.End k K.ClassAlgebra :=
   Finsupp.linearCombination k (fun x : K.Classes =>
       K.toClassAlgebra (K.fusionAt C (K.apart C (K.rep x)) r)) ∘ₗ
@@ -314,7 +314,7 @@ theorem fusionClass_mul (h2 : K.Natural) (h3 : K.Local) {C : Conf} {r : Pos}
 /-! ## One required position at a time -/
 
 open Classical in
-/-- **One required position at a time**, part (2) with any `x ∈ Λ(𝕂)` in place of `e^S`: in a
+/-- **Proposition 4.20** (*One required position at a time*), part (2), for every `x ∈ Λ(𝕂)`: in a
 linear contraction system that satisfies (C1), (C2), (C3) and (C4), for a configuration `C` with a
 position `r` required on `B` relative to `R`, and summing over the positions `r'` of `C` such that
 `{r, r'}` is a pair,
@@ -355,8 +355,8 @@ theorem algebraExpectation_single_mul [CharZero k] (h1 : K.TypesKept) (h2 : K.Na
       mulRight, Finsupp.lmapDomain_apply]
 
 open Classical in
-/-- **One required position at a time**, part (2), the Proposition being placed in Paper II
-Section 4: in a linear contraction system that satisfies (C1), (C3) and (C4), and (C2) to work on
+/-- **Proposition 4.20** (*One required position at a time*), part (2), with `x = e^S`: in a
+linear contraction system that satisfies (C1), (C3) and (C4), and (C2) to work on
 the configuration algebra `Λ(𝕂)`, for a configuration `C` with a position `r` whose type lies in
 `R ∩ 𝕋_B` and every series `S ∈ zΛ(𝕂)[[z]]`, summing over the positions `r'` of `C` such that
 `{r, r'}` is a pair,

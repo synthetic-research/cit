@@ -3,18 +3,18 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Operator
 /-!
 # Order two without square zero
 
-The Remark "Order two without square zero", being placed in Paper II Section 3, its first part,
-for the list model without labels: the contraction operator `D_B` of Paper II (Algebra) at main
-1bc4e5e9, Definition 3.3 (ALG-015), does not square to zero. The two matchings on `b` with two
+Paper II (Algebra) at main c21fa109, Remark 3.12 (*Order two without square zero*, ALG-144), its
+first part, for the list model without labels: the contraction operator `D_B` of Definition 3.7
+(ALG-015) does not square to zero. The two matchings on `b` with two
 pairs of `[b⁺(t), b⁻(t), b⁺(t), b⁻(t)]` cover every position, so by the matching identity,
-Proposition 3.9 (ALG-021), in Lean `contraction_pow_ofFamily`,
+Proposition 3.14 (ALG-021), in Lean `contraction_pow_ofFamily`,
 `D_b² [b⁺(t), b⁻(t), b⁺(t), b⁻(t)] = 2! · 2 [ ] = 4 [ ]`.
 
 * `contraction_sq_alternating`: `D_b² [b⁺(t), b⁻(t), b⁺(t), b⁻(t)] = 4 [ ]`, for every symbol `b`
   and every term `t`. The remark writes the literals without arguments; here they share the
   argument `t`.
 * `contraction_sq_ne_zero`: so `D_b² ≠ 0` when `2 ≠ 0` in the field, as in characteristic `0`,
-  where Paper II works. By Proposition 3.7 (ALG-019), `D_B` is a differential operator of order at
+  where Paper II works. By Proposition 3.11 (ALG-019), `D_B` is a differential operator of order at
   most two; one that does not square to zero is not the operator of a Batalin–Vilkovisky algebra.
 * `contraction_sq_eq_zero_of_two_eq_zero`: in characteristic `2`, on the contrary, `D_A² = 0` for
   every set of symbols `A`, as `D_A² = 2 ∑ C/M` over the solvable matchings with two pairs.
@@ -23,7 +23,7 @@ Proposition 3.9 (ALG-021), in Lean `contraction_pow_ofFamily`,
   cover every position is `[ ]`.
 
 The rest of the remark, on the stationary points of the contraction flow and the master equation,
-uses the fusion bracket (Definition 3.5, ALG-017). The bracket is formalised for any linear
+uses the fusion bracket (Definition 3.9, ALG-017). The bracket is formalised for any linear
 operator as `fusionBracket` (`TranscendentalSyntaxMathlib/ContractionSystems/OrderTwoOperators.lean`),
 where `OrderAtMostTwo.stationary_iff` gives the stationary points, `D F + ½ {F, F} = 0` exactly when
 `D(e^F) = 0`, for an operator of order at most two; `classContraction_stationary_iff`
@@ -158,7 +158,7 @@ theorem ofFamily_alternatingFamily :
 variable (k : Type*) [Field k]
 
 /-- The square of `D_b` on the family `b⁺(t), b⁻(t), b⁺(t), b⁻(t)`: by the matching identity,
-Paper II (Algebra) at main 1bc4e5e9, Proposition 3.9 (ALG-021), it is `2!` times the sum of the
+Paper II (Algebra) at main c21fa109, Proposition 3.14 (ALG-021), it is `2!` times the sum of the
 contractions along the two matchings with two pairs, each `[ ]`. -/
 theorem contraction_sq_alternatingFamily :
     (contraction k {b} ^ 2) (single (ofFamily (alternatingFamily b t)) 1) = single 1 4 := by
@@ -168,9 +168,9 @@ theorem contraction_sq_alternatingFamily :
     ← MonoidAlgebra.single_add, MonoidAlgebra.smul_single', Nat.factorial_two]
   norm_num
 
-/-- **Order two without square zero**, the Remark being placed in Paper II Section 3: on lists,
-`D_b² [b⁺(t), b⁻(t), b⁺(t), b⁻(t)] = 4 [ ]`, with `D_b` the contraction operator of Paper II
-(Algebra) at main 1bc4e5e9, Definition 3.3 (ALG-015). -/
+/-- **Order two without square zero**, Remark 3.12 of Paper II (Algebra) at main c21fa109
+(ALG-144): on lists, `D_b² [b⁺(t), b⁻(t), b⁺(t), b⁻(t)] = 4 [ ]`, with `D_b` the contraction
+operator of Definition 3.7 (ALG-015). -/
 theorem contraction_sq_alternating :
     (contraction k {b} ^ 2)
         (single (mk [.literal ⟨.pos, b, t⟩, .literal ⟨.neg, b, t⟩, .literal ⟨.pos, b, t⟩,
@@ -181,9 +181,9 @@ end Example
 
 variable (k : Type*) [Field k]
 
-/-- **Order two without square zero**, the Remark being placed in Paper II Section 3: on lists, the
-square of the contraction operator `D_b` of Paper II (Algebra) at main 1bc4e5e9, Definition 3.3
-(ALG-015), is not zero when `2 ≠ 0` in the field. -/
+/-- **Order two without square zero**, Remark 3.12 of Paper II (Algebra) at main c21fa109
+(ALG-144): on lists, the square of the contraction operator `D_b` of Definition 3.7 (ALG-015) is
+not zero when `2 ≠ 0` in the field. -/
 theorem contraction_sq_ne_zero (b : Symbol) (h : (2 : k) ≠ 0) : contraction k {b} ^ 2 ≠ 0 := by
   intro h0
   have := contraction_sq_alternatingFamily b (Term.var 0) k
