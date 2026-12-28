@@ -20,8 +20,8 @@ classes of each degree.
   `Int_σ(R_k)` has finite hom-sets, and at least one instance, since its instances are connected.
   For a family `(L_1, …, L_n)` of configurations, a shape whose instances carry, through a
   bijection with `{1, …, n}`, configurations with a morphism to the `L_i` has its pairs and marks
-  moved along these morphisms to the family `(L_i)_i` (`Marked.transport`, the contraction-system
-  form of Lemma "Transport"). There they are a set of pairs of finitely many positions and marks
+  moved along these morphisms to the family `(L_i)_i` (`Marked.transport`, where the paper
+  uses Lemma "Transport"). There they are a set of pairs of finitely many positions and marks
   bounded by those of `σ`, so finitely many; and two shapes with the same moved pairs and marks
   are isomorphic (`Marked.homOfTransport`). So these shapes lie in finitely many classes.
 * `leavesEquiv_executionPolynomial`, `input_map_liftTo_executionPolynomial`,
@@ -41,6 +41,8 @@ Readings of the paper's text, besides those of `ExecutionPolynomial.lean` in thi
 * `R_c` is read as `R_k` of a contraction system that satisfies (C2), and the selection `(A, R)`
   as any selection `σ`; at `σ = symbolSelection R A` the theorem is the corollary for
   `Int_{A,R}(X)`. The groupoids over `R_k` have finite hom-sets.
+* The configuration `K` of the corollary is named `L`, since `K` names the contraction system;
+  `K_{v_1}`, the labelled list of the instance `v_1`, is the configuration at `v_1`.
 * "With degrees, finite in each degree" is read as in Theorem "Counts compose": degrees at least
   `1` and finitely many classes of each degree, the finitely many automorphisms of each object
   coming with the finite hom-sets. "`Int_{A,R}(X)` is finite in each degree" is read the same way,
@@ -63,7 +65,9 @@ The proof is the paper's: local finiteness, the holonomy around a cycle, Theorem
 (`polyExtToInt_isEquivalence`, `polyExtToInt_keeps`) with Lemma `lem:character-invariance`(1)
 (STR-190, `GroupoidOver.characterSeries_eq_of_isEquivalence`), which carry the identity to
 `Int_σ(X)`. The classes of `P_σ(X)` of each degree go onto those of `Int_σ(X)`, since `Φ_X` is
-surjective on objects and keeps degrees (`polyExtToInt_surjective`).
+surjective on objects and keeps degrees (`polyExtToInt_surjective`). For local finiteness, where
+the paper forms, by Lemma "Transport", the shape with the instances `1, …, m` carrying the
+`L_i`, determined by its links, Lean counts the moved pairs and marks, as above.
 
 The package declarations used are `IndexedFamily` with its fields `Index` and `member`, and its
 morphisms with their fields `perm` and `map`
@@ -79,8 +83,9 @@ fields `Shape`, `leaves` and `input`, `GroupoidPolynomial.leaf`, `GroupoidPolyno
 `GroupoidPolynomial.inputPath`, `GroupoidPolynomial.holonomy`,
 `GroupoidPolynomial.holonomy_hom_eq_inputPath` and `GroupoidPolynomial.Cycles`
 (`TranscendentalSyntaxMathlib/Algebra/Holonomy.lean`); `GroupoidPolynomial.cyclesSeries`,
-`GroupoidPolynomial.Cycles.characterSeries_eq`, `GroupoidPolynomial.Cycles.length_eq` and
-`GroupoidPolynomial.expand_congr` (`TranscendentalSyntaxMathlib/Algebra/CycleDecorations.lean`);
+`GroupoidPolynomial.Cycles.characterSeries_eq` and `GroupoidPolynomial.Cycles.length_eq`
+(`TranscendentalSyntaxMathlib/Algebra/CycleDecorations.lean`); `expand_congr`
+(`TranscendentalSyntaxMathlib/Algebra/CardinalityProducts.lean`);
 `GroupoidPolynomial.countsCompose` (`TranscendentalSyntaxMathlib/Algebra/CountsCompose.lean`);
 `GroupoidOver.characterSeries_eq_of_isEquivalence`
 (`TranscendentalSyntaxMathlib/Algebra/CharacterInvariance.lean`); `GroupoidOver.characterSeries`
@@ -279,7 +284,7 @@ theorem cyclesSeries_executionPolynomial (β : b ⟶ b) :
   unfold GroupoidPolynomial.cyclesSeries
   refine finprod_congr fun γ => ?_
   rw [GroupoidPolynomial.Cycles.characterSeries_eq, holonomy_executionPolynomial]
-  exact GroupoidPolynomial.expand_congr (GroupoidPolynomial.Cycles.length_eq γ) _ _ _
+  exact expand_congr (GroupoidPolynomial.Cycles.length_eq γ) _ _ _
 
 end Holonomy
 
