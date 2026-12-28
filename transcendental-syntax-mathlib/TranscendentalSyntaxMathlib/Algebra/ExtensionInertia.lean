@@ -53,13 +53,15 @@ Readings of the paper's text:
 
 The package declarations used are `LiftsMorphisms`
 (`TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean`); `GroupoidOver.TwistedInertia`
-with `GroupoidOver.TwistedInertia.Hom`, `GroupoidOver.TwistedInertia.hom_ext`,
+with its fields `obj`, `frame`, `aut` and `comm`, `GroupoidOver.TwistedInertia.Hom` with its
+fields `hom`, `frame_comp` and `aut_comp`, `GroupoidOver.TwistedInertia.hom_ext`,
 `GroupoidOver.TwistedInertia.comp_hom`, `GroupoidOver.TwistedInertia.eqToHom_hom` and
 `GroupoidOver.TwistedInertia.mk_eq_mk`, and `GroupoidOver.framingHom` with
 `GroupoidOver.framingHom_eq_iff` (`TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean`);
 `GroupoidPolynomial.Extension.transport` and `GroupoidPolynomial.Extension.transportHom`
 (`TranscendentalSyntaxMathlib/Algebra/ExtensionShapes.lean`); `GroupoidPolynomial.Extension` with
-`GroupoidPolynomial.Extension.Hom` and `GroupoidPolynomial.Extension.over`
+its field `shape`, `GroupoidPolynomial.Extension.Hom` with its field `shape`, and
+`GroupoidPolynomial.Extension.over`
 (`TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean`); `GroupoidPolynomial`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean`); and `GroupoidOver` with its
 fields `proj`, `weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`

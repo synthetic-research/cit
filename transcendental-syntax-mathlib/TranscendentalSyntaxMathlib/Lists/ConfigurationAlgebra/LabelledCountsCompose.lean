@@ -35,7 +35,7 @@ The package declarations used are `GroupoidPolynomial.LocallyFinite`,
 `TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean`); `IsoClasses`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `GroupoidOver` with its fields
 `proj` and `degree` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); and
-`LabelledLists` with `LabelledLists.instFiniteHom`
+`LabelledLists`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledLists.lean`). No core
 declaration is used.
 -/
