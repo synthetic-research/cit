@@ -39,12 +39,10 @@ of `(R, id_R)` (`KarCfg.cofreeOneLiteral_lift_eq_sum`); for `Φ = (Q, id_Q)` it 
   (`KarCfg.eq_exponential_of_isComonHom`, `KarCfg.isComonHom_exponential`).
 
 Not proved here: that the iterated multiplication is, up to unitors and bracketing, the paper's
-`μ_R^{(n)}`, which Lean defines only for `n ≤ 2` (`Cfg/Bimonoids.lean`); and the description of
-the morphisms `h` with `h ≫ χ_1 = h` as those with exactly one literal on `R` in each
-configuration, so that the morphisms of comonoids are the exponentials of the morphisms of `Prog`
-with one output. Read along placements, `h ≫ χ_1` is the part of `h` with one literal on `R`
-(`InterfaceCfg.toSym_comp_chiOne`); the missing step goes from that reading to the
-configurations of `h`, both ways.
+`μ_R^{(n)}`, which Lean defines only for `n ≤ 2` (`Cfg/Bimonoids.lean`). The morphisms `h` with
+`h ≫ χ_1 = h` are those with exactly one literal on `R` in each configuration, so that the
+morphisms of comonoids are the exponentials of the morphisms of `Prog` with one output, in
+`Cfg/OneOutputExponentials.lean`.
 
 Package declarations used: `CofreeCommComon`, `CofreeCommComon.lift`, `Comonoids.comulPow`,
 `Comonoids.tensorPowMap` (from `Algebra/CofreeComonoids.lean`); `Convolution.commute`,
