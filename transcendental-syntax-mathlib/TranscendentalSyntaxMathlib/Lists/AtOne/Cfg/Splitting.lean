@@ -49,7 +49,7 @@ morphisms of Kar(Cfg) and the comonoid `(R, [ ], e^{Δ_R})` of (F3) are not read
 Package declarations used: `CfgSeries.expect`, `CfgSeries.expectHom`, `CfgSeries.expect_empty`,
 `CfgSeries.expect_expect`, `CfgSeries.expect_mul_of_supportedOn`, `CfgSeries.expect_single`,
 `CfgSeries.expect_smul`, `CfgSeries.expect_tsum`, `CfgSeries.expect_zero`,
-`CfgSeries.ofCount_single`, `expectCount`, `Configuration.heads_ofFamily` (from
+`CfgSeries.ofCount_single`, `Configuration.heads_ofFamily`, `expectCount` (from
 `Lists/AtOne/Cfg/Expectation.lean`); `CfgSeries`, `CfgSeries.SupportedOn`, `CfgSeries.exp`,
 `CfgSeries.exp_single`, `CfgSeries.exp_sum`, `CfgSeries.mul_smul'`, `CfgSeries.mul_tsum`,
 `CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`,
@@ -68,18 +68,19 @@ Package declarations used: `CfgSeries.expect`, `CfgSeries.expectHom`, `CfgSeries
 `Configuration.relabel_id`, `Configuration.relabel_mk`, `Configuration.relabel_mul`,
 `Configuration.relabel_of_free`, `Configuration.relabel_relabel` (from
 `Lists/AtOne/Relabelling.lean`); `Configuration.free_iff_heads`, `Configuration.heads`,
-`Configuration.heads_mul`, `Configuration.heads_one`, `Configuration.heads_pow_subset`,
-`Configuration.literalCount`, `Configuration.literalCount_mk`, `Configuration.literalCount_pow`,
-`countAt`, `literalAt`, `literalAt_literal` (from `Lists/AtOne/Series.lean`); `Configuration.Free`,
-`Configuration.free_one`, `IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algebra.lean`);
-`Configuration`, `Configuration.FVarOf`, `Configuration.ind`, `Configuration.mk_perm`,
-`Configuration.ofFamily`, `Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`,
+`Configuration.heads_mk`, `Configuration.heads_mul`, `Configuration.heads_one`,
+`Configuration.heads_pow_subset`, `Configuration.literalCount`, `Configuration.literalCount_mk`,
+`Configuration.literalCount_pow`, `countAt`, `literalAt`, `literalAt_literal` (from
+`Lists/AtOne/Series.lean`); `Configuration.Free`, `Configuration.free_one`, `IsLiteralOn` (from
+`Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration`, `Configuration.FVarOf`,
+`Configuration.ind`, `Configuration.mk_perm`, `Configuration.ofFamily`,
+`Configuration.ofFamily_comp_equiv`, `Configuration.ofFamily_sum_elim`,
 `Configuration.ofMultiset_coe` (from `Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head`,
 `Item.subst_eq_self`, `isLiteralOn_iff_head` (from `Lists/ConfigurationAlgebra/Matching.lean`).
 
 Core declarations used: `GroundSemantics.relabelItem`, `Item`, `Item.literal`, `Item.subst`,
-`Item.vars`, the field `Literal.symbol`, `Sign`, `Sign.flip`, `Sign.flip_flip`, `Term`,
-`Term.subst`, `Term.subst_var`, `Term.var`, `Term.vars`.
+`Item.vars`, the field `Literal.sign`, the field `Literal.symbol`, `Sign`, `Sign.flip`,
+`Sign.flip_flip`, `Term`, `Term.subst`, `Term.subst_var`, `Term.var`, `Term.vars`.
 
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
@@ -136,24 +137,33 @@ theorem Configuration.relabel_prod {ι : Type*} (ρ : S → S) (s : Finset ι)
   | insert i s hi ih =>
     rw [Finset.prod_insert hi, Finset.prod_insert hi, Configuration.relabel_mul, ih]
 
-/-- The literals at `y` of a relabelled configuration are those at `y`, along a map that sends
-exactly `y` to `y`. -/
-theorem Configuration.literalCount_relabel [DecidableEq S] {ρ : S → S} {y : S}
-    (hρ : ∀ x, ρ x = y ↔ x = y) (E : Configuration S) :
-    (E.relabel ρ).literalCount y = E.literalCount y := by
+/-- **The literals at `y` of a relabelled configuration are those at `x`**, when exactly `x`,
+among the symbols of the heads, goes to `y`. -/
+theorem Configuration.literalCount_relabel_of_heads [DecidableEq S] {ρ : S → S} {x y : S}
+    {E : Configuration S} (hρ : ∀ p ∈ E.heads, ρ p.2 = y ↔ p.2 = x) :
+    (E.relabel ρ).literalCount y = E.literalCount x := by
   induction E using Configuration.ind with
   | h L =>
     rw [Configuration.relabel_mk, Configuration.literalCount_mk, Configuration.literalCount_mk,
       countAt, countAt]
-    show (L.map (relabelItem ρ)).countP (literalAt y) = L.countP (literalAt y)
+    show (L.map (relabelItem ρ)).countP (literalAt y) = L.countP (literalAt x)
     rw [List.countP_map]
-    congr 1
-    funext x
-    cases x with
-    | term u => rfl
+    refine List.countP_congr fun z hz => ?_
+    cases z with
+    | term u => exact Iff.rfl
     | literal l =>
-      show literalAt y (.literal { l with symbol := ρ l.symbol }) = literalAt y (.literal l)
-      simp only [literalAt_literal, hρ]
+      have hl := hρ (l.sign, l.symbol) (by rw [Configuration.heads_mk]; exact ⟨_, hz, rfl⟩)
+      show literalAt y (.literal { l with symbol := ρ l.symbol }) = true ↔
+        literalAt x (.literal l) = true
+      simp only [literalAt_literal, decide_eq_true_eq]
+      exact hl
+
+/-- The literals at `y` of a relabelled configuration are those at `y`, along a map that sends
+exactly `y` to `y`: `Configuration.literalCount_relabel_of_heads` with `x = y`. -/
+theorem Configuration.literalCount_relabel [DecidableEq S] {ρ : S → S} {y : S}
+    (hρ : ∀ x, ρ x = y ↔ x = y) (E : Configuration S) :
+    (E.relabel ρ).literalCount y = E.literalCount y :=
+  Configuration.literalCount_relabel_of_heads fun p _ => hρ p.2
 
 end Contraction
 

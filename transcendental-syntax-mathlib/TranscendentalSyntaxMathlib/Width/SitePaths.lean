@@ -11,8 +11,9 @@ Lemma A.30, "Paths and runs" (RES-115), of Paper IV (Resources) at main 2318641a
 If `((γ, r), ω)` is labelled too and is not `((γ₀, r₀), ω₀)`, then `Γ` also realises a run from
 `((r₀, ω₀, ↑), Λ)` to `((r, ω, ↓), Λ)`. The site graph is in `Width/SiteGraphs.lean`.
 
-* **Realised runs** (`RealisedPath.exists_realises`): a realised path from a labelled start is a
-  run realised by `Γ` (`Realises`), with the instances of its first and last situations.
+* **Realised runs** (`RealisedPath.exists_realises`, in `Width/ReachedSites.lean`): a realised
+  path from a labelled start is a run realised by `Γ` (`Realises`), with the instances of its
+  first and last situations.
 * **Sites reached from the start** (`ReachedFrom.of_path`): the sites reached from the start at a
   labelled site pass along the moves of the site graph (`ReachedFrom.of_linked`,
   `ReachedFrom.of_varPlaceOn`, in `Width/ReachedSites.lean`), so every site that a path joins to
@@ -43,9 +44,10 @@ last move is a link move.
 
 Uses, from the core: `Interaction` with `instances` and `literal`, `slot`, `Term.rename`. From
 this package: `Width/ReachedSites.lean` (`RealisedStep`, `RealisedPath`, `IsStart`, `ReachedFrom`,
-`RealisedPath.inv`, `RealisedPath.down_cases`, `RealisedPath.up_cases`, `RealisedPath.ascend`,
-`RealisedPath.descend`, `exists_isStart_of_labelled`, `ReachedFrom.of_linked`,
-`ReachedFrom.of_varPlaceOn`, `eq_of_var_of_var`), `Width/SiteGraphs.lean` (`SiteLabel`,
+`RealisedPath.exists_realises`, `RealisedPath.inv`, `RealisedPath.down_cases`,
+`RealisedPath.up_cases`, `RealisedPath.ascend`, `RealisedPath.descend`,
+`exists_isStart_of_labelled`, `ReachedFrom.of_linked`, `ReachedFrom.of_varPlaceOn`,
+`eq_of_var_of_var`), `Width/SiteGraphs.lean` (`SiteLabel`,
 `LabelledSite`, `SiteMove`, `LabelledSite.not_share`, `TermAt.of_onR`),
 `Width/AddressAutomaton.lean` (`Situation`, `Transition.crossing`, `IsRun`, `Realises`, `PlaceOn`,
 `subtermAt_append`, `eq_nil_of_subtermAt_eq_some`), `Width/PrunedUnifiers.lean` (`VarPlaceOn`),
@@ -65,69 +67,6 @@ open TranscendentalSyntax
 universe u v
 
 variable {ι : Type u} {Symbol : Type v}
-
-/-! ## Realised runs -/
-
-section Runs
-
-variable {P : ι → Clause Symbol} {R : Symbol → Prop} {Γ : TranscendentalSyntax.Interaction ι}
-  {c₀ : Nat × Situation ι}
-
-/-- **A realised path is a realised run** (Section 7.3, after Definition 7.6): a realised path from
-a labelled start is a run that `Γ` realises, its first and last situations given the instances of
-the ends of the path. -/
-theorem RealisedPath.exists_realises (h₀ : IsStart P R Γ c₀) {c : Nat × Situation ι}
-    (h : RealisedPath P R Γ c₀ c) :
-    ∃ s n γ, IsRun P R s n ∧ Realises Γ s n γ ∧ s 0 = c₀.2 ∧ γ 0 = c₀.1 ∧ s n = c.2 ∧
-      γ n = c.1 := by
-  induction h with
-  | refl =>
-    obtain ⟨hi, -, -, hp, u, hu, -⟩ := h₀
-    exact ⟨fun _ => c₀.2, 0, fun _ => c₀.1,
-      ⟨⟨hp, u, hu⟩, fun i hi => absurd hi (Nat.not_lt_zero i)⟩,
-      ⟨fun _ _ => hi, fun i hi => absurd hi (Nat.not_lt_zero i),
-        fun i hi => absurd hi (Nat.not_lt_zero i)⟩, rfl, rfl, rfl, rfl⟩
-  | @tail b c _ hs ih =>
-    obtain ⟨s, n, γ, hrun, hreal, h0, hγ0, hn, hγn⟩ := ih
-    obtain ⟨ht, hi, hv, hl⟩ := hs
-    refine ⟨fun i => if i ≤ n then s i else c.2, n + 1, fun i => if i ≤ n then γ i else c.1,
-      ⟨by simpa using hrun.1, fun i hi' => ?_⟩,
-      ⟨fun i hi' => ?_, fun i hi' hc => ?_, fun i hi' hc => ?_⟩, by simp [h0], by simp [hγ0],
-      by simp only [show ¬ (n + 1 ≤ n) by omega, ↓reduceIte],
-      by simp only [show ¬ (n + 1 ≤ n) by omega, ↓reduceIte]⟩
-    · by_cases hin : i < n
-      · simp only [show i ≤ n by omega, show i + 1 ≤ n by omega, ↓reduceIte]
-        exact hrun.2 i hin
-      · have hi'' : i = n := by omega
-        rw [hi'']
-        simp only [le_refl, ↓reduceIte, show ¬ (n + 1 ≤ n) by omega]
-        rw [hn]
-        exact ht
-    · by_cases hin : i ≤ n
-      · simp only [hin, ↓reduceIte]
-        exact hreal.index i hin
-      · simp only [hin, ↓reduceIte]
-        exact hi
-    · by_cases hin : i < n
-      · simp only [show i ≤ n by omega, show i + 1 ≤ n by omega, ↓reduceIte] at hc ⊢
-        exact hreal.visit i hin hc
-      · have hi'' : i = n := by omega
-        rw [hi''] at hc ⊢
-        simp only [le_refl, ↓reduceIte, show ¬ (n + 1 ≤ n) by omega] at hc ⊢
-        rw [hn] at hc
-        rw [hγn]
-        exact hv hc
-    · by_cases hin : i < n
-      · simp only [show i ≤ n by omega, show i + 1 ≤ n by omega, ↓reduceIte] at hc ⊢
-        exact hreal.link i hin hc
-      · have hi'' : i = n := by omega
-        rw [hi''] at hc ⊢
-        simp only [le_refl, ↓reduceIte, show ¬ (n + 1 ≤ n) by omega] at hc ⊢
-        rw [hn] at hc
-        rw [hn, hγn]
-        exact hl hc
-
-end Runs
 
 /-! ## The sites reached from the start at a labelled site -/
 
