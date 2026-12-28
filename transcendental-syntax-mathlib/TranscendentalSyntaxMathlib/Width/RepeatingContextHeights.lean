@@ -22,7 +22,11 @@ renaming. Here no unifier of `G_n` is computed:
   interaction has a ground unifier within height `d` when each of its arguments has height at
   most `d` under some unifier, one for each argument. This is the fact "Least heights" of
   Appendix A.6, read argument by argument, through a principal unifier
-  (`Unifiers.Principal.height_subst_le`).
+  (`Unifiers.Principal.height_subst_le`). `Width/StepCycleDecision.lean` has the least height
+  (`leastHeight`) and the fact itself (`hasGroundUnifier_iff_leastHeight_le`), whose `←`
+  direction is the same construction; they are not used here, since they need decidable
+  equality of symbols and a decidable `R`. With those instances, `exists_height_bound` bounds
+  `leastHeight P R G_n`.
 * **Values with one argument within a height** (`Part.ValuesWithin`): values at the two ends of a
   part under a unifier under which the argument at one given occurrence has height at most `K`.
   Unifiers of the two parts of a join glue into one of the join that keeps the arguments of each
@@ -58,24 +62,26 @@ Readings.
 
 * **Fixed unifiers.** The paper's bound is the largest height of an argument under principal
   unifiers of finitely many sets of equations. The bound here is the largest under one fixed
-  unifier for each of finitely many cases, and it may be larger. The proposition asks for a bound
-  only.
+  unifier for each of finitely many cases, and it may be larger. The second claim asks for a bound
+  only; the third stays by hand.
 * **Grounding.** The paper's ground unifiers send the variables to `nil`, of height `0`. The
-  terms of the core have no constant: the ground unifiers here send the variables to the symbol
+  core has no designated symbol `nil`: the ground unifiers here send the variables to the symbol
   of the literal at `τ`, also of height `0` (`Unifiers.height_subst_symbol`), so no other symbol
   and no hypothesis is needed.
 * **Programmes and symbols.** As in `Width/RepeatingContexts.lean`, `P` is any family of clauses,
   of any index type, over symbols of any type, with no weights. This generalises "a finite
   programme over the infinite set of symbols of Paper III, whatever its weights".
 * **No trees.** `C`, `A` and `B` are any matchings, as in `Width/RepeatingContexts.lean`.
-* **All `n`.** The bound holds for every solvable `G_n`, also for `G_0`, made of `A` and `B` alone.
+* **All `n`.** The bound holds for every solvable `G_n`, also for `G_0`: `A` and `B` with the
+  link from `α` to `β'` when both are given, a matching only when those literals are partners;
+  the paper's `G_n` start at `n = 1`.
 * **Computing the bound.** That the bound is computed from `A`, `B` and `C` is not formalised:
   its existence is stated.
 
 Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `argument`, `equations`,
 `Solvable`, `occurrences`, `argument_eq_some`, `literal_eq_some` and `mem_occurrences_iff`;
 `Occurrence` with `inst`, `pos`, `relabel`, `eq_mk` and `relabel_inst`; `Clause`; `Term` with
-`subst`, `symbol`, `subst_comp` and `subst_rename`; `ProtectedFork.height`;
+`subst`, `var`, `symbol`, `subst_comp` and `subst_rename`; `ProtectedFork.height`;
 `FiniteUnification.Solves`, `Solves.compose`, `compose`; `ResourceClosure.principal_exists`.
 From this package: `Width/ContextChains.lean` (`Part`, `Part.join`, `Part.join_instances`,
 `Part.argument_join_of_lt`, `Part.argument_join_shift`, `Part.InRange`, `Part.EndValue`,
@@ -129,7 +135,10 @@ rank one", read argument by argument): a solvable interaction has a ground unifi
 `d` when each of its arguments has height at most `d` under some unifier of its equations, one
 for each argument. Under a principal unifier every term has height at most its height under any
 unifier (`Principal.height_subst_le`), and that unifier with its variables sent to the symbol `z`,
-in the place of the paper's `nil`, is ground, with the same heights (`height_subst_symbol`). -/
+in the place of the paper's `nil`, is ground, with the same heights (`height_subst_symbol`). With
+decidable equality of symbols and a decidable `R`, `hasGroundUnifier_iff_leastHeight_le`
+(`Width/StepCycleDecision.lean`) states the fact through the least height, by the same
+construction in its `←` direction. -/
 theorem hasGroundUnifier_of_forall (z : Symbol) {Γ : TranscendentalSyntax.Interaction ι}
     (hs : Γ.Solvable P) {d : Nat}
     (h : ∀ o s, Γ.argument P o = some s →
@@ -213,8 +222,8 @@ theorem exists_eq_relabel {o : Occurrence} {k : Nat} (h : k ≤ o.inst) :
     ∃ o' : Occurrence, o = o'.relabel (k + ·) :=
   ⟨⟨o.inst - k, o.pos⟩, Occurrence.eq_mk (by show o.inst = k + (o.inst - k); omega) rfl⟩
 
-/-- **Where an occurrence of a chain lies**: at an instance of its first part, or at one of the
-copy that follows the first `i` copies, for some `i < n`. -/
+/-- **Where an occurrence of a chain lies**: at an instance of its first part, or at an instance
+of the copy that follows the first `i` copies, for some `i < n`. -/
 theorem occurrence_chain {a c : Part ι} {n : Nat} {o : Occurrence}
     (ho : o.inst < (chain a c n).body.instances.length) :
     o.inst < a.body.instances.length ∨ ∃ i < n, ∃ o' : Occurrence,
@@ -331,7 +340,9 @@ whose closing is solvable, the least heights of the solvable `G_n` are bounded. 
 `HasGroundUnifier P R Γ H` is that of Lemma 7.1(2) ("Clashes and cycles", RES-071) at `d = H`, and
 the least `d` for which it holds is the least height of `Γ` (Section 7.1), so `H` bounds the least
 heights of all the solvable `G_n`. The ground unifiers send the variables to the symbol of the
-literal at `τ`, in the place of the paper's `nil`. -/
+literal at `τ`, in the place of the paper's `nil`. With decidable equality of symbols and a
+decidable `R`, `H` bounds `leastHeight P R G_n` (`hasGroundUnifier_iff_leastHeight_le`,
+`Width/StepCycleDecision.lean`). -/
 theorem exists_height_bound {A C B : TranscendentalSyntax.Interaction ι}
     {α β' : Option Occurrence} {τ β : Occurrence} (h : RepeatSetting P R A α C τ β B β')
     (hc : (contextClosing C τ β).Solvable P) :
