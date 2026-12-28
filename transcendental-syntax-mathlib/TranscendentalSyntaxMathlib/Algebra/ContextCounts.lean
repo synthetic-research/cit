@@ -13,7 +13,7 @@ by degree, for every groupoid `Z` over `I`, finite in each degree or not. Its pa
 here for one stage, beside a context finite in each degree; the stages are formed in
 `TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean`.
 
-* `full_sum`, `faithful_sum`: the sum of two full (faithful) functors is full (faithful).
+* `full_sum`: the sum of two full functors is full.
 * `GroupoidOver.comap`: a groupoid over `B` read along a functor; `GroupoidOver.restrict`: the
   full subgroupoid on the objects with a property `P`, with the functor, weights and degrees of
   the groupoid; for `P` the property of lying in a class of a set `S`, the `W|_S` of the proof of
@@ -24,11 +24,11 @@ here for one stage, beside a context finite in each degree; the stages are forme
   each degree.
 * `GroupoidOver.sumComapMap`, `GroupoidOver.sumComapMap_keeps`: the map `X + Z' → X + Z` over `B`
   of a functor `G`, for `Z'` the groupoid `Z` read along `G`, which keeps weights and degrees.
-* `GroupoidOver.classMap_mem_classesOver_iff`, `GroupoidOver.image_classMap_classesOver` and
-  `GroupoidOver.encard_classesOver_of_full`: a full map over `B` that keeps degrees carries the
-  classes of degree `n` over `K` one to one onto those whose objects lie in the essential image of
-  its functor; `GroupoidOver.encard_classesOver_of_isEquivalence`: an equivalence over `B` that
-  keeps degrees keeps their number, finite or not.
+* `GroupoidOver.classMap_mem_classesOver_iff` and `GroupoidOver.image_classMap_classesOver`: a map
+  over `B` that keeps degrees carries the classes of degree `n` over `K` onto those whose objects
+  lie in the essential image of its functor; `GroupoidOver.encard_classesOver_of_full`: one to one
+  when the map is full; `GroupoidOver.encard_classesOver_of_isEquivalence`: an equivalence over `B`
+  that keeps degrees keeps their number in `ℕ∞`.
 * `GroupoidOver.character_eq_of_characterSeries_eq`: with degrees at least `1`, the series
   `χ_X(K; y)` give the characters `χ_X(n, K; y)` at every `n`, `0` included.
 * `GroupoidPolynomial.Extension.mem_essImage_mapFunctor`: an object of an extension whose objects
@@ -45,27 +45,35 @@ here for one stage, beside a context finite in each degree; the stages are forme
   **characters compose**, the character of `Ext_F(X)` is determined by that of `X`;
   `characterSeries_over_sum_congr`, the same beside a context finite in each degree, and
   `natCard_classesOver_over_sum_congr`, the counts, finite.
+* `GroupoidPolynomial.meets_subset_congr`: for a finite set `S`, the classes of `Ext_F(X + Z)` and
+  of `Ext_F(X' + Z)` that meet only classes of `S` are finitely many, and as many.
 * `GroupoidPolynomial.encard_classesOver_over_sum_congr`: **Corollary "Factoring"(2)**, abstract
-  form: the counts of `Ext_F(X + Z)` and `Ext_F(X' + Z)`, as cardinals in `ℕ∞`.
+  form, with the counts in `ℕ∞`, which does not tell infinite counts apart; the counts as cardinals
+  are in `TranscendentalSyntaxMathlib/Algebra/ContextCardinals.lean`.
 
-Readings of the paper's text, none of which changes a statement:
+Readings of the paper's text, none of which changes a statement except the second, a departure
+that `ContextCardinals.lean` removes:
 * `χ_X = χ_{X'}` is the equality of the series `χ_X(K; y)` for every `K` and `y`, the family that
   the paper calls the character of `X`.
-* "The same counts, refined by degree" is read, for every degree `n` and every object `K` of `J`,
-  as the equality of the numbers of classes of degree `n` over `K`, in `ℕ∞` (Mathlib's
-  `Set.encard`): the context may be infinite in each degree, and the counts may then be infinite.
+* "The same counts, refined by degree" is read here, for every degree `n` and every object `K` of
+  `J`, as the equality of the numbers of classes of degree `n` over `K` in `ℕ∞` (Mathlib's
+  `Set.encard`). The context may be infinite in each degree, and the counts may then be infinite.
+  Paper I's counts are cardinals (Definition "Observations"(2)), and `ℕ∞` does not tell infinite
+  cardinals apart, so this form is weaker than the paper's exactly when the counts are infinite;
+  `ContextCardinals.lean` proves the counts equal as cardinals, by a bijection of the classes.
 * The groupoids over `I` have degrees at least `1`, as in Paper I, and finite hom-sets; the context
   is named `Z`, as `W` names the type of the weights.
 
-The proof of (2) differs from the paper's. The paper counts, for a finite set `S` of classes of
-the context, the classes that meet exactly the classes of `S` by inclusion and exclusion over the
-subsets of `S`, and sums over the finite sets `S`. Lean compares the counts through the finite
-sets only: the classes of `Ext_F(X + Z|_S)` are those of `Ext_F(X + Z)` that meet only classes of
-`S` (`encard_classesOver_meets_subset`), as many for `X` as for `X'` by part (1) for one stage,
-as `Z|_S` has finitely many classes (`natCard_classesOver_over_sum_congr`), and a number `m` is
+The proof of (2) in `ℕ∞` differs from the paper's. The paper counts, for a finite set `S` of
+classes of the context, the classes that meet exactly the classes of `S` by inclusion and
+exclusion over the subsets of `S`, and sums over the finite sets `S`. Lean compares the counts
+through the finite sets only: the classes of `Ext_F(X + Z|_S)` are those of `Ext_F(X + Z)` that
+meet only classes of `S` (`encard_classesOver_meets_subset`), as many for `X` as for `X'` by part
+(1) for one stage, as `Z|_S` has finitely many classes (`meets_subset_congr`), and a number `m` is
 at most the count of `Ext_F(X + Z)` exactly when it is at most that of `Ext_F(X + Z|_S)` for a
-finite `S`, since `m` classes meet finitely many classes of `Z`
-(`le_encard_classesOver_iff`). No subtraction is needed, and the counts may be infinite.
+finite `S`, since `m` classes meet finitely many classes of `Z` (`le_encard_classesOver_iff`). No
+subtraction is needed, but infinite counts are not told apart; for the cardinals,
+`ContextCardinals.lean` follows the paper's inclusion and exclusion, on finite numbers.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `nonempty_hom_out`, `ValuedGroupoid.classMap`, `ValuedGroupoid.classMap_isoClass` and
@@ -122,22 +130,6 @@ instance full_sum (F : A ⥤ A') (G : C ⥤ C') [F.Full] [G.Full] : (F.sum G).Fu
     · exact (hom_inr_inl_false _ _ f).elim
     · obtain ⟨g, hg⟩ := G.map_surjective (ULift.down f)
       exact ⟨ULift.up g, congrArg ULift.up hg⟩
-
-/-- The sum `F ⊕ G : A ⊕ C ⥤ A' ⊕ C'` of two faithful functors is faithful. -/
-instance faithful_sum (F : A ⥤ A') (G : C ⥤ C') [F.Faithful] [G.Faithful] :
-    (F.sum G).Faithful where
-  map_injective {a b} f g h := by
-    induction f with
-    | inl a b f =>
-      obtain ⟨g⟩ := g
-      have h' := congrArg ULift.down h
-      rw [Functor.sum_map_inl] at h'
-      exact congrArg ULift.up (F.map_injective h')
-    | inr a b f =>
-      obtain ⟨g⟩ := g
-      have h' := congrArg ULift.down h
-      rw [Functor.sum_map_inr] at h'
-      exact congrArg ULift.up (G.map_injective h')
 
 end SumFunctor
 
@@ -243,9 +235,8 @@ theorem classMap_mem_classesOver_iff (φ : MapOver X X')
     ⟨fun ⟨g⟩ => ⟨g ≫ X'.proj.map h ≫ (φ.iso.app κ.out).inv⟩,
       fun ⟨g⟩ => ⟨g ≫ (φ.iso.app κ.out).hom ≫ X'.proj.map (inv h)⟩⟩
 
-/-- **The classes over `K` along a full map**: a full map over `B` that keeps degrees carries the
-classes of degree `n` over `K` onto those whose objects lie in the essential image of its
-functor. -/
+/-- **The classes over `K` along a map**: a map over `B` that keeps degrees carries the classes of
+degree `n` over `K` onto those whose objects lie in the essential image of its functor. -/
 theorem image_classMap_classesOver (φ : MapOver X X')
     (hn : ∀ y, X'.degree (φ.functor.obj y) = X.degree y) (n : ℕ) (K : B) :
     ValuedGroupoid.classMap φ.functor '' X.classesOver n K =
@@ -484,7 +475,8 @@ theorem characterSeries_over_sum_congr (hF : F.LocallyFinite) [∀ x x' : Y, Fin
 
 /-- **The counts beside a context** finite in each degree: `Ext_F(X + Z)` and `Ext_F(X' + Z)` have
 as many classes of degree `n` over `K`, finitely many, when `X` and `X'` have the same
-character; their number is `(1/|Aut(K)|) ∑_{y ∈ Aut(K)} χ(n, K; y)`. -/
+character; the proof counts them by Burnside's lemma, `(1/|Aut(K)|) ∑_{y ∈ Aut(K)} χ(n, K; y)`.
+-/
 theorem natCard_classesOver_over_sum_congr (hF : F.LocallyFinite) [∀ x x' : Y, Finite (x ⟶ x')]
     [∀ x x' : Y', Finite (x ⟶ x')] [∀ q q' : Q, Finite (q ⟶ q')]
     (hX : ∀ n, {κ : IsoClasses Y | X.degree κ.out = n}.Finite) (h1 : ∀ x, 1 ≤ X.degree x)
@@ -515,11 +507,35 @@ theorem natCard_classesOver_over_sum_congr (hF : F.LocallyFinite) [∀ x x' : Y,
 
 /-! ## Counts beside any context -/
 
+/-- **The classes that meet only a finite set of classes of the context**: for a finite set `S`,
+`Ext_F(X + Z)` and `Ext_F(X' + Z)` have finitely many classes of degree `n` over `K` that meet only
+classes of `S`, and as many, by part (1) for one stage beside `Z|_S`. -/
+theorem meets_subset_congr (hF : F.LocallyFinite) [∀ x x' : Y, Finite (x ⟶ x')]
+    [∀ x x' : Y', Finite (x ⟶ x')] [∀ q q' : Q, Finite (q ⟶ q')]
+    (hX : ∀ n, {κ : IsoClasses Y | X.degree κ.out = n}.Finite) (h1 : ∀ x, 1 ≤ X.degree x)
+    (hX' : ∀ n, {κ : IsoClasses Y' | X'.degree κ.out = n}.Finite) (h1' : ∀ x, 1 ≤ X'.degree x)
+    (hZ1 : ∀ q, 1 ≤ Z.degree q) (h : X.characterSeries = X'.characterSeries) (n : ℕ) (K : J)
+    {S : Set (IsoClasses Q)} (hS : S.Finite) :
+    {κ | κ ∈ (Extension.over F (X.sum Z)).classesOver n K ∧ κ.out.meets ⊆ S}.Finite ∧
+      {κ | κ ∈ (Extension.over F (X'.sum Z)).classesOver n K ∧ κ.out.meets ⊆ S}.Finite ∧
+      {κ | κ ∈ (Extension.over F (X.sum Z)).classesOver n K ∧ κ.out.meets ⊆ S}.encard =
+        {κ | κ ∈ (Extension.over F (X'.sum Z)).classesOver n K ∧ κ.out.meets ⊆ S}.encard := by
+  rw [← Set.encard_lt_top_iff, ← Set.encard_lt_top_iff, ← encard_classesOver_meets_subset,
+    ← encard_classesOver_meets_subset]
+  have hR : ∀ d, {κ : IsoClasses (FullSubgroupoid Q fun q => isoClass q ∈ S) |
+      (Z.restrict fun q => isoClass q ∈ S).degree κ.out = d}.Finite := fun d =>
+    (GroupoidOver.finite_isoClasses_restrict hS).subset (Set.subset_univ _)
+  obtain ⟨hf, hf', hc⟩ := natCard_classesOver_over_sum_congr (Z := Z.restrict _) hF hX h1 hX'
+    h1' hR (fun q => hZ1 q.1) h n K
+  refine ⟨hf.encard_lt_top, hf'.encard_lt_top, ?_⟩
+  rw [← hf.cast_ncard_eq, ← hf'.cast_ncard_eq, ← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq, hc]
+
 /-- **Corollary "Factoring"(2)**, abstract form: for a locally finite polynomial `F` and two
 groupoids `X` and `X'` over `I` with degrees at least `1`, finitely many classes of each degree
 and the same character, `Ext_F(X + Z)` and `Ext_F(X' + Z)` have, in each degree `n` and over each
 `K`, the same number of classes, for every groupoid `Z` over `I` with degrees at least `1`, finite
-in each degree or not; the numbers are read in `ℕ∞`. -/
+in each degree or not; the numbers are read in `ℕ∞`, which does not tell infinite counts apart
+(for the cardinals, `nonempty_equiv_classesOver_over_sum` in `ContextCardinals.lean`). -/
 theorem encard_classesOver_over_sum_congr (hF : F.LocallyFinite) [∀ x x' : Y, Finite (x ⟶ x')]
     [∀ x x' : Y', Finite (x ⟶ x')] [∀ q q' : Q, Finite (q ⟶ q')]
     (hX : ∀ n, {κ : IsoClasses Y | X.degree κ.out = n}.Finite) (h1 : ∀ x, 1 ≤ X.degree x)
@@ -527,17 +543,8 @@ theorem encard_classesOver_over_sum_congr (hF : F.LocallyFinite) [∀ x x' : Y, 
     (hZ1 : ∀ q, 1 ≤ Z.degree q) (h : X.characterSeries = X'.characterSeries) (n : ℕ) (K : J) :
     ((Extension.over F (X.sum Z)).classesOver n K).encard =
       ((Extension.over F (X'.sum Z)).classesOver n K).encard := by
-  have key (S : Set (IsoClasses Q)) (hS : S.Finite) :
-      {κ | κ ∈ (Extension.over F (X.sum Z)).classesOver n K ∧ κ.out.meets ⊆ S}.encard =
-        {κ | κ ∈ (Extension.over F (X'.sum Z)).classesOver n K ∧ κ.out.meets ⊆ S}.encard := by
-    rw [← encard_classesOver_meets_subset, ← encard_classesOver_meets_subset]
-    have hR : ∀ d, {κ : IsoClasses (FullSubgroupoid Q fun q => isoClass q ∈ S) |
-        (Z.restrict fun q => isoClass q ∈ S).degree κ.out = d}.Finite := fun d =>
-      (GroupoidOver.finite_isoClasses_restrict hS).subset (Set.subset_univ _)
-    obtain ⟨hf, hf', hc⟩ := natCard_classesOver_over_sum_congr (Z := Z.restrict _) hF hX h1 hX'
-      h1' hR (fun q => hZ1 q.1) h n K
-    rw [← hf.cast_ncard_eq, ← hf'.cast_ncard_eq, ← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq,
-      hc]
+  have key (S : Set (IsoClasses Q)) (hS : S.Finite) :=
+    (meets_subset_congr hF hX h1 hX' h1' hZ1 h n K hS).2.2
   refine ENat.eq_of_forall_natCast_le_iff fun m => ?_
   rw [le_encard_classesOver_iff, le_encard_classesOver_iff]
   exact exists_congr fun S => and_congr_right fun hS => by rw [key S hS]
