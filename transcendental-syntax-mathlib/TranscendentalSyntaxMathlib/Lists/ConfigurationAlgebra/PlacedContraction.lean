@@ -36,17 +36,23 @@ one set to be disjoint: (C1) and (C2) hold for every set of pairs, (C3) for ever
 the positions of the first factor, and (C4) for every two sets of pairs on disjoint positions.
 
 The package declarations used are `pairSupport` and `mem_pairSupport`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the lists on positions
-and their configurations (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
+(`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); the lists on positions,
+`PlacedList` with the fields `positions` and `item`, and `mk.injEq`, `subst`, `transport`, `glue`,
+`Apart`, `Variant`, `Variant.of_eqOn` and `Variant.symm`, their variables (`PlacedList.itemVars`
+and `PlacedList.mem_itemVars`), and their configurations, `PlacedConfiguration` with `mk`,
+`mk_eq_mk`, `ind`, `positions`, `typ`, `typ_mk_of_mem`, `smul_mk`, `exists_apart` and
+`mk_mul_mk_of_apart`
+(`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/PlacedConfiguration.lean`);
 `Item.head_subst`, `Item.arg`, `Item.arg_subst`, `Item.vars_eq_arg_vars`, `Item.subst_eq_self` and
 `principal_renameEquations` (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Matching.lean`);
 `UsedIn`, `Tidy`, `exists_tidy_principal`, `exists_principal` and `exists_perm_of_principal`
 (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/Unifier.lean`). The core declarations used
-are `FiniteUnification.Solves`, `Principal`, `principal_empty`, `compose`, `transform`,
+are `FiniteUnification.Equation`, `Solves`, `Principal`, `principal_empty`, `compose`, `transform`,
 `renameEquations`, `solves_rename_iff`, `solves_congr_mem`, `principal_congr_mem`,
-`solves_append_iff`, `Principal.compose_append` and `Principal.solvable_append_iff`;
-`Item.subst`, `Item.subst_comp`, `Item.subst_congr`, `Item.mem_vars_subst` and `Item.subst_var`;
-and `Sign.flip_flip`.
+`solves_append_iff`, `Principal.compose_append` and `Principal.solvable_append_iff`; `Item`,
+`Item.rename`, `Item.subst`, `Item.subst_comp`, `Item.subst_congr`, `Item.vars` and
+`Item.mem_vars_subst`; `Term`, `Term.var`, `Term.subst` and `Term.vars`; and
+`Sign`, `Sign.flip` and `Sign.flip_flip`.
 -/
 
 namespace Contraction
@@ -211,13 +217,12 @@ theorem variant_contractWith {L : PlacedList Symbol Pos} {N : Finset (Sym2 Pos)}
     (hθ' : Principal (L.equations N) θ') :
     Variant (L.contractWith N θ) (L.contractWith N θ') := by
   classical
-  obtain ⟨σ, hσ⟩ := exists_perm_of_principal hθ hθ'
-    (L.positions.biUnion fun p => (L.item p).vars.toFinset)
+  obtain ⟨σ, hσ⟩ := exists_perm_of_principal hθ hθ' L.itemVars
   refine ⟨rfl, σ, fun p hp => ?_⟩
   have hpL : p ∈ L.positions := (Finset.mem_sdiff.1 hp).1
   simp only [contractWith, TranscendentalSyntax.Item.rename, TranscendentalSyntax.Item.subst_comp]
   refine TranscendentalSyntax.Item.subst_congr fun x hx => ?_
-  rw [hσ x (Finset.mem_biUnion.2 ⟨p, hpL, List.mem_toFinset.2 hx⟩)]
+  rw [hσ x (mem_itemVars.2 ⟨p, hpL, hx⟩)]
   rfl
 
 open Classical in

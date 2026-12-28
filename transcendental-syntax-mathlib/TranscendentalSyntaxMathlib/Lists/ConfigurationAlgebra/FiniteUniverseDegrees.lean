@@ -46,10 +46,9 @@ automorphism group `Stab(σ)` (`autGroundInteractionsMulEquiv`), so the orbit–
 each `Sol_U(Γ)` has one element, so the functor that forgets it is bijective on objects and, as
 `Sol_U(h)` maps the one element to the one element, on morphisms.
 
-* `LabelledProgramme.parametersMulAction`: the action of `Aut Γ` on `Par(Γ)` through `μ`;
-  `parametersEquivOfFlat_symm_smul`: `σ = θν ↦ ν` carries the action on `Sol_U(Γ)` to
-  `ν ↦ ν ∘ μ_α⁻¹`; `groundSolutionsOrbitsEquiv`: the orbits on `Sol_U(Γ)` are the orbits on the
-  maps `Par(Γ) → U`; `finite_groundSolutions` and `card_groundSolutions`: `Sol_U(Γ)` has
+* `LabelledProgramme.groundSolutionsOrbitsEquiv`: the orbits of `Aut Γ` on `Sol_U(Γ)` are its
+  orbits on the maps `Par(Γ) → U`, by `parametersEquivOfFlat_symm_smul`
+  (`FiniteUniverseCounts.lean`); `finite_groundSolutions` and `card_groundSolutions`: `Sol_U(Γ)` has
   `q^{|Par(Γ)|}` elements.
 * `degree_forgetGround` and `weight_forgetGround`: the interaction over `X` under an object of
   `Int_{B,R}(X^{gr,U})` has its degree and weight; `groundClassesDegreeEquiv`: the classes of
@@ -70,9 +69,9 @@ each `Sol_U(Γ)` has one element, so the functor that forgets it is bijective on
 
 The package declarations used are, from `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/`:
 `LabelledProgramme.Flat`, `IsFiniteUniverse` with its fields and
-`IsFiniteUniverse.subset_groundTerms`, `admissible_univ`, `parametersEquivOfFlat`,
-`groundSolutions_map_parametersEquivOfFlat` and `Term.constants` (`FiniteUniverse.lean`);
-`LabelledProgramme.finite_aut` and `parameterPerm` (`FiniteUniverseCounts.lean`);
+`IsFiniteUniverse.subset_groundTerms`, `admissible_univ` and `parametersEquivOfFlat`
+(`FiniteUniverse.lean`); `LabelledProgramme.finite_aut`, `parametersMulAction` and
+`parametersEquivOfFlat_symm_smul` (`FiniteUniverseCounts.lean`);
 `LabelledProgramme.grounding`, `groundSolutions`, `groundInteractions`, `groundInteractionsInverse`,
 `forgetGround`, `groundClassesEquiv`, `groundClassesEquiv_mk` and `autGroundInteractionsMulEquiv`,
 and `groundTerms` (`Grounding.lean`); `LabelledProgramme.parameters` (`HiddenParameters.lean`);
@@ -88,10 +87,11 @@ and `groundTerms` (`Grounding.lean`); `LabelledProgramme.parameters` (`HiddenPar
 `IndexedFamily.MarkedPairs.pairs` (`FamilyComponents.lean`); `IsoClasses`, `isoClass`,
 `isoClass_eq_iff`, `isoClass_out`, `nonempty_hom_out` and `natCard_hom_out` (`GroupoidSeries.lean`);
 and the fields `GroupoidOver.weight`, `GroupoidOver.degree`, `GroupoidOver.weight_eq_of_hom` and
-`GroupoidOver.degree_eq_of_hom` (`GroupoidsOver.lean`). The core declarations used are `Term` and
-`Term.symbol`. The lists give the declarations that the code writes; the module's terms also contain
-others, which are not listed: instances, fields and constructors that Lean fills in, and
-declarations in the statements of those listed or in the definitions that Lean unfolds.
+`GroupoidOver.degree_eq_of_hom` (`GroupoidsOver.lean`). The core declarations used are
+`GroundBasis.symbols`, `Term` and `Term.symbol`. The lists give the declarations that the code
+writes; the module's terms also contain others, which are not listed: instances, fields and
+constructors that Lean fills in, and declarations in the statements of those listed or in the
+definitions that Lean unfolds.
 -/
 
 namespace Contraction
@@ -111,34 +111,7 @@ section Orbits
 
 variable [Infinite Pos] {B : Set Symbol} {R : Set (Label Symbol)}
 
-/-- The action of `Aut Γ` on `Par(Γ)` through `μ` (`parameterPerm`), used as a local instance. -/
-noncomputable abbrev parametersMulAction (Γ : X.InteractionGroupoid B R) :
-    MulAction (Aut Γ) (X.parameters Γ.obj Γ.val.1.pairs) :=
-  MulAction.compHom _ (X.parameterPerm Γ)
-
 attribute [local instance] autMulAction arrowAction parametersMulAction
-
-/-- **`σ = θν ↦ ν` carries the action of `α` on `Sol_U(Γ)` to `ν ↦ ν ∘ μ_α⁻¹`** (Proposition
-6.8(4) with `U`): `Sol_U(α)(θν) = θ(ν ∘ μ_α⁻¹)` (`groundSolutions_map_parametersEquivOfFlat`). -/
-theorem parametersEquivOfFlat_symm_smul (hX : X.Flat) (hU : X.IsFiniteUniverse U)
-    (Γ : X.InteractionGroupoid B R) (α : Aut Γ) (σ : (X.groundSolutions U B R).obj Γ) :
-    (parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ) (X.solvable_of_mem Γ)).symm
-        (α • σ) =
-      α • (parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ)
-        (X.solvable_of_mem Γ)).symm σ := by
-  let pe := parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ) (X.solvable_of_mem Γ)
-  obtain ⟨ν, hν⟩ := pe.surjective σ
-  have e₁ : pe.symm (α • σ) = ν ∘ (X.parameterPerm Γ α).symm := by
-    have := congrArg pe.symm (groundSolutions_map_parametersEquivOfFlat hX hU α.asIso.hom ν)
-    rw [Equiv.symm_apply_apply, hν] at this
-    exact this
-  have e₂ : pe.symm σ = ν := by
-    rw [← hν, Equiv.symm_apply_apply]
-  have hinv : (X.parameterPerm Γ α).symm = X.parameterPerm Γ α⁻¹ := by
-    rw [map_inv, Equiv.Perm.inv_def]
-  refine e₁.trans ?_
-  rw [e₂, hinv]
-  rfl
 
 /-- **The orbits of `Aut Γ` on `Sol_U(Γ)` are its orbits on the maps `Par(Γ) → U`**, acted on by
 `ν ↦ ν ∘ μ_α⁻¹`: the bijection `σ = θν ↦ ν` of Proposition 6.8(1) with `U` is equivariant
@@ -451,7 +424,7 @@ section Singleton
 `c`. -/
 theorem isFiniteUniverse_singleton {c : Symbol}
     (hc : ∀ (x : I), ∀ r ∈ (X.list x).values.positions,
-      ∀ a ∈ Term.constants (Item.arg ((X.list x).values.item r)), a = c) :
+      ∀ a ∈ GroundBasis.symbols (Item.arg ((X.list x).values.item r)), a = c) :
     X.IsFiniteUniverse {Term.symbol c} where
   finite := Set.finite_singleton _
   nonempty := Set.singleton_nonempty _
@@ -464,7 +437,7 @@ variable [Infinite Pos] {B : Set Symbol} {R : Set (Label Symbol)}
 `Par(Γ) → {c}` (Proposition 6.8(1) with `U`). -/
 theorem subsingleton_groundSolutions_singleton (hX : X.Flat) {c : Symbol}
     (hc : ∀ (x : I), ∀ r ∈ (X.list x).values.positions,
-      ∀ a ∈ Term.constants (Item.arg ((X.list x).values.item r)), a = c)
+      ∀ a ∈ GroundBasis.symbols (Item.arg ((X.list x).values.item r)), a = c)
     (Γ : X.InteractionGroupoid B R) :
     Subsingleton ((X.groundSolutions {Term.symbol c} B R).obj Γ) :=
   (parametersEquivOfFlat hX (X.isFiniteUniverse_singleton hc) Γ.val.2.1 (admissible_univ Γ)
@@ -475,7 +448,7 @@ variable (B R) in
 element of `Sol_U(Γ)` (`subsingleton_groundSolutions_singleton`). -/
 noncomputable def groundSolutionSingleton (hX : X.Flat) {c : Symbol}
     (hc : ∀ (x : I), ∀ r ∈ (X.list x).values.positions,
-      ∀ a ∈ Term.constants (Item.arg ((X.list x).values.item r)), a = c)
+      ∀ a ∈ GroundBasis.symbols (Item.arg ((X.list x).values.item r)), a = c)
     (Γ : X.InteractionGroupoid B R) : (X.groundSolutions {Term.symbol c} B R).obj Γ :=
   parametersEquivOfFlat hX (X.isFiniteUniverse_singleton hc) Γ.val.2.1 (admissible_univ Γ)
     (X.solvable_of_mem Γ) fun _ => ⟨Term.symbol c, Set.mem_singleton _⟩
@@ -489,7 +462,7 @@ one element (`subsingleton_groundSolutions_singleton`, `groundSolutionSingleton`
 `Sol_U(Γ)` to the one element of `Sol_U(Γ')`. -/
 theorem forgetGround_bijective_singleton (hX : X.Flat) {c : Symbol}
     (hc : ∀ (x : I), ∀ r ∈ (X.list x).values.positions,
-      ∀ a ∈ Term.constants (Item.arg ((X.list x).values.item r)), a = c) :
+      ∀ a ∈ GroundBasis.symbols (Item.arg ((X.list x).values.item r)), a = c) :
     Function.Bijective (X.forgetGround {Term.symbol c} B R
         (X.isFiniteUniverse_singleton hc).subset_groundTerms).obj ∧
       (∀ b b' : (X.grounding {Term.symbol c}).InteractionGroupoid B R,
