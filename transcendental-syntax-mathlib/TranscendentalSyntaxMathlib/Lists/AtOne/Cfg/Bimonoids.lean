@@ -48,7 +48,7 @@ The five structures are instances only in the scope `InterfaceCfg.Bimonoid`
 (`open scoped InterfaceCfg.Bimonoid`), and the comonoid and the monoid are local instances in
 this module. Mathlib makes the unit a monoid, and a tensor `A ⊗ B` a monoid and a comonoid from
 the structures of `A` and `B`; on those objects the structures of this module would apply as
-well, and the two agree only up to an equality of morphisms that is not proved here. The scope
+well; the two are not equal by definition, and no equality between them is proved here. The scope
 keeps them out of the modules that do not ask for them.
 
 Package declarations used: `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`);

@@ -100,9 +100,8 @@ end Contraction
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax FiniteUnification GroundSemantics CategoryTheory MonoidalCategory
+open TranscendentalSyntax CategoryTheory
 open Contraction.Logic
-open Function (Embedding)
 
 universe u
 

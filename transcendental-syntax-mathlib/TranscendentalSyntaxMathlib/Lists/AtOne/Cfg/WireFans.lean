@@ -67,7 +67,7 @@ statements of those listed or in the definitions that Lean unfolds.
 -/
 namespace Contraction.AtOne
 
-open TranscendentalSyntax FiniteUnification GroundSemantics
+open TranscendentalSyntax
 
 universe u
 

@@ -216,9 +216,11 @@ two copies, and the unit [ ] make R a commutative monoid,
 `Contraction.AtOne.InterfaceCfg.monObj` and
 `Contraction.AtOne.InterfaceCfg.isCommMonObj`, and with the comonoid a
 bimonoid, `Contraction.AtOne.InterfaceCfg.bimonObj`;
-`Algebra/KaroubiBimonoids.lean` makes a comonoid, a cocommutative comonoid
-and a bimonoid M of a category C ones of Kar(C) at (M, id_M),
+`Algebra/KaroubiBimonoids.lean` makes a monoid, a comonoid, a commutative
+monoid, a cocommutative comonoid and a bimonoid M of a category C ones of
+Kar(C) at (M, id_M), `Contraction.KaroubiMonoidal.toKaroubi_monObj`,
 `Contraction.KaroubiMonoidal.toKaroubi_comonObj`,
+`Contraction.KaroubiMonoidal.toKaroubi_isCommMonObj`,
 `Contraction.KaroubiMonoidal.toKaroubi_isCommComonObj` and
 `Contraction.KaroubiMonoidal.toKaroubi_bimonObj`; and
 `Lists/AtOne/Cfg/OneLiteral.lean` proves that composing with χ_1, last or
