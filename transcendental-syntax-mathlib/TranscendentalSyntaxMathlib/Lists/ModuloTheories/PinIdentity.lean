@@ -3,10 +3,10 @@ import TranscendentalSyntaxMathlib.Lists.ModuloTheories.Pins
 /-!
 # The pin identity
 
-Paper II (Algebra) at main c21fa109, the proof of Theorem 3.42 (*The indicator rule*, ALG-192), as
-the checked proof of the Paper II pack writes it: one identity under (C3), (C4) and (H1), for a
-linear contraction system `K` with the types, configurations, transports and products of ranked
-lists modulo `E` (`LinearContractionSystem.OnRankedLists`). For a ranked list `C` with a matching
+Paper II (Algebra) at main c21fa109, the proof of Theorem 3.42 (*The indicator rule*, ALG-192) by
+one identity under (C3), (C4) and (H1), for a linear contraction system `K` with the types,
+configurations, transports and products of ranked lists modulo `E`
+(`LinearContractionSystem.OnRankedLists`). For a ranked list `C` with a matching
 `N`, a finite set `V` of variables and a ground substitution `η` on `V`, let `C⁺` be `C` followed
 by the half-pins `f^+(x)` at new positions `r x`, and pin each `x ∈ V` by `f^-(xη)` at a further
 new position `r' x`. Then
@@ -33,6 +33,10 @@ for the pairs `Q` of the pins and the half-pins (`contract_inst_eq_sum`).
 Paper II takes new symbols for the half-pins and the pins. Here new positions tell them apart: they
 all take one symbol `f`, any symbol, and places for them exist when there are infinitely many
 positions (`exists_pinPlaces`).
+
+Theorem 3.42(1) and (2) come from this identity at each ground substitution, with the half-pins of
+all the variables at once (`GroundMatching.lean`, `IndicatorRule.lean`). Paper II proves (1)
+instead by induction on the number of variables, one half-pin at a time, through Lemma A.13(2).
 
 Uses, from the core: from `Interactions/Sign.lean`, `Sign` with `pos`, `neg` and `flip`; from
 `Sources/RankedTerms.lean`, `RankedTerm` with `var`, `subst` with `subst_var`, and
@@ -122,15 +126,18 @@ noncomputable abbrev pins (f : Symbol) (r' : ℕ → Pos) (V : Finset ℕ)
     (g : ℕ → RankedTerm Symbol) : RankedList Symbol Pos :=
   literals .neg f r' V g
 
+/-- The positions of the literals are the places `r x`, for `x ∈ V`. -/
 @[simp] theorem positions_literals (s : Sign) (f : Symbol) (r : ℕ → Pos) (V : Finset ℕ)
     (g : ℕ → RankedTerm Symbol) : (literals s f r V g).positions = V.image r :=
   rfl
 
+/-- At the place `r x`, for injective places `r`, the literal is `f^s(g x)`. -/
 theorem item_literals {r : ℕ → Pos} (hr : Function.Injective r) (s : Sign) (f : Symbol)
     (V : Finset ℕ) (g : ℕ → RankedTerm Symbol) (x : ℕ) :
     (literals s f r V g).item (r x) = ⟨some (s, f), g x⟩ := by
   simp only [literals, Function.leftInverse_invFun hr x]
 
+/-- Literals whose arguments respect the arities make a ranked list. -/
 theorem ranked_literals (s : Sign) (f : Symbol) (r : ℕ → Pos) (V : Finset ℕ)
     {g : ℕ → RankedTerm Symbol} (hg : ∀ x, RespectsArity ar (g x)) :
     (literals s f r V g).Ranked ar :=

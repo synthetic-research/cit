@@ -9,13 +9,16 @@ contraction to the rule (*The indicator rule*, ALG-192), under (A2), for a linea
 system on ranked lists modulo `E` (`LinearContractionSystem.OnRankedLists`) with infinitely many
 positions that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2).
 
-* `indicator_of_contractsByUnifiers`: Theorem 3.42(2), for any ranked list `C` with a pair of
-  literals. The contraction of `C` followed by half-pins along the pair is `Σ_θ R(θ) [L⁺θ]`, for
-  the list `L⁺` of its other positions and a unique combination `R` of unifiers on `V` up to
-  renaming (`instClass_injective`); `χ_R` is the indicator function of the solutions; and, for
-  every rule `I` that the system contracts by, `R = I^V_{s,t}`: the last sentence of (2), where
-  Paper II takes a staged substitution rule. The pins count the factorisations
-  (`contract_mul_pins`, by Theorem 3.42(1)).
+* `indicator_of_contractsByUnifiers`: Theorem 3.42(2), for a ranked list `C` with a pair of
+  literals and, for each variable `x` of `V`, a position with the argument `x`, whatever its head,
+  such as Paper II's list `[a^+(s), a^-(t), b_1^+(x_1), …, b_n^+(x_n)]`. The contraction of `C`
+  along the pair is `Σ_θ R(θ) [Lθ]`, for the list `L` of its other positions and a unique
+  combination `R` of unifiers on `V` up to renaming (`instClass_injective`); `χ_R` is the
+  indicator function of the solutions; and, for every rule `I` that the system contracts by,
+  `R = I^V_{s,t}`: the last sentence of (2), where Paper II takes a staged substitution rule.
+* `indicator_glue_halfPins`: the same for `C` followed by half-pins `f^+(x)` at new positions,
+  where the pins count the factorisations (`contract_mul_pins`, by Theorem 3.42(1)); deleting
+  the half-pins again by Lemma A.13(1) (`contract_sdiff_halfPins`) gives the theorem.
 * `EquationalTheory.propertyF_of_contractsByUnifiers`: so `E` has property (F); in Theorem
   3.42(3), a contraction exists only when `E` has property (F), already under (A2) alone.
 * `OnRankedLists.Exact`: the types of Proposition 3.17(2) (ALG-023), the signed symbols `f^s`, with
@@ -44,10 +47,11 @@ with `Regular` and `eqv_subst_of_vars`, and `Eqv` with `Eqv.refl` and `Eqv.symm`
 `chiComb_apply`, `PropertyF`, `CountFaithful` and `countFaithful`; from `RankedLists.lean`,
 `RankedItem` with `head` and `arg`, and `RankedList` with `positions`, `item`, `vars` with
 `mem_vars`, `vars_subset`, `vars_glue_subset` and `vars_sdiff_subset`, `subst` with `arg_subst`,
-`sdiff`, `glue` with `item_glue_of_mem` and `item_glue_of_not_mem`, and `Ranked` with
+`sdiff` with `positions_sdiff`, `glue` with `positions_glue`, `item_glue_of_mem` and
+`item_glue_of_not_mem`, and `Ranked` with
 `Ranked.subst`, `Ranked.sdiff` and `Ranked.glue`; from `Configurations.lean`,
 `RankedConfiguration` with `ind`, `positions` with `positions_mk`, `typ_mk_of_mem`, `mk` with
-`mk_eq_mk`, `mk_eq_mk_of_eqv` and `mk_eq_mk_of_eqOn`, `inst`, and `instClass` with
+`mk_eq_mk`, `mk_eq_mk_of_eqv` and `mk_eq_mk_of_eqOn`, `inst`, `sdiff`, and `instClass` with
 `instClass_mk`; from `Unifiers.lean`, `EquationalTheory.UnifiesPairs`, and, in
 `LinearContractionSystem`, `OnRankedLists` with `OnRankedLists.positions_eq`,
 `OnRankedLists.typ_eq`, `OnRankedLists.isPair` and `OnRankedLists.isPair_inst`,
@@ -61,9 +65,9 @@ with `Regular` and `eqv_subst_of_vars`, and `Eqv` with `Eqv.refl` and `Eqv.symm`
 `vars_pins`, `RankedList.item_literals` and `RankedList.ranked_literals`, `pinPairs`, and, in
 `LinearContractionSystem`, `OnRankedLists.isMatching_pinPairs`,
 `notMem_pairSupport_of_isMatching`, `contract_sdiff_halfPins` and `contract_inst_eq_sum`; from
-`GroundMatching.lean`, `GroundedPairs`, `inst_glue_sdiff` and `positions_sdiff_pinPairs`,
+`GroundMatching.lean`, `GroundMatchingPairs`, `inst_glue_sdiff` and `positions_sdiff_pinPairs`,
 `EquationalTheory.groundMatchingFinite_of_contractsByUnifiers`, and, in `LinearContractionSystem`,
-`mul_inst_pins` and `contract_of_groundedPairs`.
+`mul_inst_pins` and `contract_of_groundMatchingPairs`.
 
 From Mathlib, the main notions only: `Infinite.natEmbedding`, `Quot.out`, `Nat.card_eq_finsetCard`,
 `Set.indicator`, `Finsupp.mapDomain_comapDomain` and `Finsupp.mapDomain_injective`.
@@ -80,13 +84,14 @@ variable {k : Type*} [Field k] {Symbol : Type u} {ar : Symbol → ℕ}
 
 /-! ## Half-pins record the substitution -/
 
-/-- **Half-pins record the substitution** (Paper II at main c21fa109, the proof of Theorem
-3.42(2), ALG-192): for a ranked list `Y` with its variables in `V` and the half-pins `f^+(x)` at
-`r x`, for `x ∈ V`, the configurations `[Yθ]` determine the substitutions `θ` on `V` up to
+/-- **The arguments record the substitution** (Paper II at main c21fa109, the proof of Theorem
+3.42(2), ALG-192): for a ranked list `Y` with its variables in `V` and, for each `x ∈ V`, a
+position `r x` with the argument `x`, whatever its head, such as the half-pin `f^+(x)` or Paper
+II's `b_i^+(x_i)`, the configurations `[Yθ]` determine the substitutions `θ` on `V` up to
 renaming. -/
 theorem instClass_injective {Y : RankedList Symbol Pos} (hY : Y.Ranked ar) {V : Finset ℕ}
-    (hYV : Y.vars ⊆ V) {f : Symbol} {r : ℕ → Pos}
-    (hhalf : ∀ x ∈ V, r x ∈ Y.positions ∧ Y.item (r x) = ⟨some (.pos, f), .var x⟩) :
+    (hYV : Y.vars ⊆ V) {r : ℕ → Pos}
+    (hplace : ∀ x ∈ V, r x ∈ Y.positions ∧ (Y.item (r x)).arg = .var x) :
     Function.Injective (instClass (E := E) Y hY hYV) := by
   intro c c' h
   obtain ⟨θ, rfl⟩ := Quot.exists_rep c
@@ -94,8 +99,8 @@ theorem instClass_injective {Y : RankedList Symbol Pos} (hY : Y.Ranked ar) {V : 
   rw [instClass_mk, instClass_mk] at h
   obtain ⟨-, σ, hσ⟩ := mk_eq_mk.1 h
   refine Quot.sound ⟨⇑σ, σ.injective.injOn, fun x hx => ?_⟩
-  have h' := (hσ (r x) (hhalf x hx).1).2
-  rw [RankedList.arg_subst, RankedList.arg_subst, (hhalf x hx).2, subst_var, subst_var] at h'
+  have h' := (hσ (r x) (hplace x hx).1).2
+  rw [RankedList.arg_subst, RankedList.arg_subst, (hplace x hx).2, subst_var, subst_var] at h'
   exact h'
 
 variable [DecidableEq Pos]
@@ -177,7 +182,7 @@ theorem contract_mul_pins [Infinite Pos] (hE : E.Regular) (hK : K.OnRankedLists)
   have hQ : K.IsMatching (RankedConfiguration.mk Z hZ) (pinPairs r r' V) :=
     hK.isMatching_pinPairs hr hr' hrr' (fun x hx => ⟨(hZhalf x hx).1, by rw [(hZhalf x hx).2]⟩)
       fun x hx => ⟨(hZpin x hx).1, by rw [(hZpin x hx).2]⟩
-  have hg : GroundedPairs Z (pinPairs r r' V) := by
+  have hg : GroundMatchingPairs Z (pinPairs r r' V) := by
     intro Q hQ'
     obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hQ'
     refine ⟨r x, r' x, .pos, f, Sym2.eq_swap, by rw [(hZhalf x hx).2],
@@ -211,7 +216,7 @@ theorem contract_mul_pins [Infinite Pos] (hE : E.Regular) (hK : K.OnRankedLists)
     obtain ⟨x, hx, hzx⟩ := RankedSubst.mem_newVars.1 hz
     exact ⟨_, Finset.mem_image_of_mem _ hx, r x, Sym2.mem_mk_right _ _, by
       rw [(harg x hx).1]; exact hzx⟩
-  obtain ⟨S, hS, hcon⟩ := contract_of_groundedPairs hE hK hU h3 h4 hH1 hH2 hZ hQ hg hvars hZV
+  obtain ⟨S, hS, hcon⟩ := contract_of_groundMatchingPairs hE hK hU h3 h4 hH1 hH2 hZ hQ hg hvars hZV
   -- the solutions of the pins are the factorisations of `η` through `θ`
   have hmem : ∀ γ, γ ∈ S ↔ E.Factorises V θ η γ := by
     intro γ
@@ -267,22 +272,22 @@ theorem contract_mul_pins [Infinite Pos] (hE : E.Regular) (hK : K.OnRankedLists)
 
 /-! ## Theorem 3.42(2) -/
 
-/-- **The coefficients count solutions** (Paper II at main c21fa109, Theorem 3.42(2), ALG-192):
-under (A2), for a linear contraction system on ranked lists modulo `E` with infinitely many
-positions that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2), take a ranked list
-`C` with a pair `{p, q}` of literals `a^s(s₀)` and `a^{s̄}(t₀)`, a finite set `V` of variables
-that holds those of `C`, and the list `C⁺` of `C` followed by half-pins `f^+(x)` at new positions
-`r x`, for `x ∈ V`. The contraction of `C⁺` along `{p, q}` is `Σ_θ R(θ) [L⁺θ]`, for the list `L⁺`
-of the other positions of `C⁺`, with a unique combination `R` of substitutions on `V` up to
-renaming, which are unifiers of `s₀ ≐ t₀`; `χ_R` is the indicator function of `Sol^V(s₀ ≐ t₀)`;
+/-- **The coefficients count solutions, with half-pins** (Paper II at main c21fa109, the proof of
+Theorem 3.42(2), ALG-192): under (A2), for a linear contraction system on ranked lists modulo `E`
+with infinitely many positions that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2),
+take a ranked list `C` with a pair `{p, q}` of literals `a^s(s₀)` and `a^{s̄}(t₀)`, a finite set `V`
+of variables that holds those of `C`, and the list `C⁺` of `C` followed by half-pins `f^+(x)` at new
+positions `r x`, for `x ∈ V`. The contraction of `C⁺` along `{p, q}` is `Σ_θ R(θ) [L⁺θ]`, for the
+list `L⁺` of the other positions of `C⁺`, with a unique combination `R` of substitutions on `V` up
+to renaming, which are unifiers of `s₀ ≐ t₀`; `χ_R` is the indicator function of `Sol^V(s₀ ≐ t₀)`;
 and a system that contracts by a rule `I` has `R = I^V_{s₀,t₀}`.
 
-The list of Theorem 3.42(2) is `C⁺` for `C = [a^+(s), a^-(t)]`, with positions in place of the
-symbols `b_i`. Pin each variable `x` to `xη`: the pin identity of `PinIdentity.lean` gives
-`[Cη]/{p, q}` as `Σ_θ R(θ)` times the contraction of `[L⁺θ]` with the pins, which is
-`χ_θ(η) [Lη]` (`contract_mul_pins`); and `[Cη]/{p, q}` is `[Lη]` or `0` as `η` solves the
-equation or not, by Lemma A.12. -/
-theorem indicator_of_contractsByUnifiers [Infinite Pos] (hE : E.Regular) (hK : K.OnRankedLists)
+Pin each variable `x` to `xη`: the pin identity of `PinIdentity.lean` gives `[Cη]/{p, q}` as
+`Σ_θ R(θ)` times the contraction of `[L⁺θ]` with the pins, which is `χ_θ(η) [Lη]`
+(`contract_mul_pins`); and `[Cη]/{p, q}` is `[Lη]` or `0` as `η` solves the equation or not, by
+Lemma A.12. Theorem 3.42(2) itself, on Paper II's list with its own literals `b_i^+(x_i)`, is
+`indicator_of_contractsByUnifiers`, which deletes these half-pins again. -/
+theorem indicator_glue_halfPins [Infinite Pos] (hE : E.Regular) (hK : K.OnRankedLists)
     (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
     (hH2 : K.DeletesRanked) {C : RankedList Symbol Pos} (hC : C.Ranked ar) {p q : Pos}
     (hp : p ∈ C.positions) (hq : q ∈ C.positions) (hpq : p ≠ q) {s : Sign} {a : Symbol}
@@ -314,7 +319,9 @@ theorem indicator_of_contractsByUnifiers [Infinite Pos] (hE : E.Regular) (hK : K
     · rw [Finset.mem_singleton.1 ho]
       exact hq
   have hinj : Function.Injective (instClass (E := E) _ hL hLV) :=
-    instClass_injective hL hLV (RankedList.halfPins_sdiff hr hrC hpqC)
+    instClass_injective hL hLV fun x hx => by
+      obtain ⟨h₁, h₂⟩ := RankedList.halfPins_sdiff hr hrC hpqC x hx
+      exact ⟨h₁, by rw [h₂]⟩
   have hip' : (C.glue (RankedList.halfPins f r V)).item p = C.item p :=
     RankedList.item_glue_of_mem hp
   have hiq' : (C.glue (RankedList.halfPins f r V)).item q = C.item q :=
@@ -424,6 +431,97 @@ theorem indicator_of_contractsByUnifiers [Infinite Pos] (hE : E.Regular) (hK : K
     rw [EquationalTheory.Rule.contractPair, hip', hiq'] at h
     exact Finsupp.mapDomain_injective hinj (h.symm.trans hR)
 
+/-- **The coefficients count solutions, on Paper II's list** (Paper II at main c21fa109, Theorem
+3.42(2), ALG-192): under (A2), for a linear contraction system on ranked lists modulo `E` with
+infinitely many positions that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2), take
+a ranked list `C` with a pair `{p, q}` of literals `a^s(s₀)` and `a^{s̄}(t₀)`, a finite set `V` of
+variables that holds those of `C`, and, for each `x ∈ V`, a position `u x` of `C` outside the pair
+with the argument `x`, whatever its head. The contraction of `C` along `{p, q}` is
+`Σ_θ R(θ) [Lθ]`, for the list `L` of the other positions of `C`, with a unique combination `R` of
+substitutions on `V` up to renaming, which are unifiers of `s₀ ≐ t₀`; `χ_R` is the indicator
+function of `Sol^V(s₀ ≐ t₀)`; and a system that contracts by a rule `I` has `R = I^V_{s₀,t₀}`.
+
+Paper II's list `[a^+(s), a^-(t), b_1^+(x_1), …, b_n^+(x_n)]` is such a list, with `u x_i` the
+position of `b_i^+(x_i)`; the symbols `b_i` need not be distinct. Add half-pins `f^+(x)` at new
+positions (`indicator_glue_halfPins`), and delete them again by Lemma A.13(1)
+(`contract_sdiff_halfPins`, without (H2)): each `[L⁺θ]` becomes `[Lθ]`, and the arguments `x` at
+the positions `u x` still tell the classes apart (`instClass_injective`). -/
+theorem indicator_of_contractsByUnifiers [Infinite Pos] (hE : E.Regular) (hK : K.OnRankedLists)
+    (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
+    (hH2 : K.DeletesRanked) {C : RankedList Symbol Pos} (hC : C.Ranked ar) {p q : Pos}
+    (hp : p ∈ C.positions) (hq : q ∈ C.positions) (hpq : p ≠ q) {s : Sign} {a : Symbol}
+    (hip : (C.item p).head = some (s, a)) (hiq : (C.item q).head = some (s.flip, a))
+    {V : Finset ℕ} (hV : C.vars ⊆ V) {u : ℕ → Pos}
+    (hu : ∀ x ∈ V, u x ∈ C.positions ∧ u x ≠ p ∧ u x ≠ q ∧ (C.item (u x)).arg = .var x) :
+    ∃ R : E.RenamingClass V →₀ k,
+      K.contract (RankedConfiguration.mk C hC) {s(p, q)} =
+          R.mapDomain (instClass _ (hC.sdiff {p, q}) ((C.vars_sdiff_subset _).trans hV)) ∧
+        (∀ R' : E.RenamingClass V →₀ k,
+          K.contract (RankedConfiguration.mk C hC) {s(p, q)} =
+            R'.mapDomain (instClass _ (hC.sdiff {p, q}) ((C.vars_sdiff_subset _).trans hV)) →
+              R' = R) ∧
+        (∀ c ∈ R.support, ∃ θ : RankedSubst ar, Quot.mk _ θ = c ∧
+          E.Unifies [((C.item p).arg, (C.item q).arg)] θ) ∧
+        (∀ η, E.chiComb k V R η = (E.Sol V [((C.item p).arg, (C.item q).arg)]).indicator 1 η) ∧
+        ∀ I : E.Rule k, K.ContractsByRule I → I V (C.item p).arg (C.item q).arg = R := by
+  classical
+  obtain ⟨r, hr, hrC⟩ := exists_injective_notMem C.positions
+  obtain ⟨R, hR, -, hRu, hRχ, hRI⟩ := indicator_glue_halfPins (k := k) hE hK hU h3 h4 hH1 hH2
+    hC hp hq hpq hip hiq hV a hr fun x _ => hrC x
+  have hH : (RankedList.halfPins a r V).Ranked ar :=
+    RankedList.ranked_literals _ a r V fun _ => trivial
+  have hC' := hC.glue_halfPins a r V
+  have hdC : Disjoint C.positions (RankedList.halfPins a r V).positions :=
+    Finset.disjoint_left.2 fun o ho ho' => by
+      obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 ho'
+      exact hrC x ho
+  have hN : K.IsMatching (RankedConfiguration.mk _ hC') {s(p, q)} :=
+    isMatching_singleton _ (hK.isPair (Finset.mem_union_left _ hp) (Finset.mem_union_left _ hq)
+      hpq (by rw [RankedList.item_glue_of_mem hp]; exact hip)
+      (by rw [RankedList.item_glue_of_mem hq]; exact hiq))
+  -- delete the half-pins again, by Lemma A.13(1)
+  have hdel := contract_sdiff_halfPins hK hU h3 h4 hH1 hC' hN (T := V.image r)
+    (fun o ho => Finset.mem_union_right _ ho)
+    (fun P hP o ho h => by
+      rw [Finset.mem_singleton.1 hP] at ho
+      obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 h
+      rcases Sym2.mem_iff.1 ho with h' | h'
+      · exact hrC x (by rw [h']; exact hp)
+      · exact hrC x (by rw [h']; exact hq))
+    (fun o ho => by
+      obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 ho
+      exact ⟨a, by rw [RankedList.item_glue_of_not_mem (hrC x), RankedList.item_literals hr]⟩)
+  have hpos : ∀ o, o ∈ ((C.glue (RankedList.halfPins a r V)).sdiff (V.image r)).positions ↔
+      o ∈ C.positions := fun o => by
+    simp only [RankedList.positions_sdiff, RankedList.positions_glue, Finset.mem_sdiff,
+      Finset.mem_union]
+    exact ⟨fun h => h.1.resolve_right h.2,
+      fun h => ⟨Or.inl h, fun h' => Finset.disjoint_left.1 hdC h h'⟩⟩
+  have hCT : (RankedConfiguration.mk ((C.glue (RankedList.halfPins a r V)).sdiff (V.image r))
+      (hC'.sdiff (V.image r)) : RankedConfiguration E Pos) = RankedConfiguration.mk C hC :=
+    mk_eq_mk_of_eqOn (Finset.ext hpos) fun o ho =>
+      (RankedList.item_glue_of_mem ((hpos o).1 ho)).symm
+  have hL₀ := hC.sdiff {p, q}
+  have hL₀V : (C.sdiff {p, q}).vars ⊆ V := (C.vars_sdiff_subset _).trans hV
+  -- deleting the half-pins turns `[L⁺θ]` into `[Lθ]`
+  have hcomp : (fun D : RankedConfiguration E Pos => D.sdiff (V.image r)) ∘
+      instClass _ (hC'.sdiff {p, q}) (RankedList.vars_glue_halfPins_subset hV a hr {p, q}) =
+        instClass _ hL₀ hL₀V := by
+    funext c
+    obtain ⟨θ, rfl⟩ := Quot.exists_rep c
+    exact inst_glue_sdiff hC hH hdC {p, q} θ
+  have hmain : K.contract (RankedConfiguration.mk C hC) {s(p, q)} =
+      R.mapDomain (instClass _ hL₀ hL₀V) := by
+    rw [← hCT, hdel, hR, ← Finsupp.mapDomain_comp, hcomp]
+  -- the arguments `x` at the positions `u x` tell the classes apart
+  have hinj : Function.Injective (instClass (E := E) _ hL₀ hL₀V) :=
+    instClass_injective hL₀ hL₀V (r := u) fun x hx =>
+      ⟨Finset.mem_sdiff.2 ⟨(hu x hx).1, by
+        rw [Finset.mem_insert, Finset.mem_singleton]
+        exact fun h => h.elim (hu x hx).2.1 (hu x hx).2.2.1⟩, (hu x hx).2.2.2⟩
+  exact ⟨R, hmain, fun R' hR' => Finsupp.mapDomain_injective hinj (hR'.symm.trans hmain), hRu,
+    hRχ, hRI⟩
+
 /-- **Property (F)** (Paper II at main c21fa109, Theorem 3.42(2), ALG-192): under (A2), a linear
 contraction system on ranked lists modulo `E` with infinitely many positions that contracts by
 unifiers and satisfies (C3), (C4), (H1) and (H2) gives `E` property (F): for an equation
@@ -460,7 +558,7 @@ theorem _root_.Contraction.EquationalTheory.propertyF_of_contractsByUnifiers [In
       · exact hsV hxo
       · exact htV hxo
     obtain ⟨r, hr, hrC⟩ := exists_injective_notMem C.positions
-    obtain ⟨R, -, -, hRu, hRχ, -⟩ := indicator_of_contractsByUnifiers (k := k) hE hK hU h3 h4 hH1
+    obtain ⟨R, -, -, hRu, hRχ, -⟩ := indicator_glue_halfPins (k := k) hE hK hU h3 h4 hH1
       hH2 hC hp hq h01 (s := .pos) (a := a) (congrArg RankedItem.head hip)
       (congrArg RankedItem.head hiq) hV a hr fun x _ => hrC x
     rw [hip, hiq] at hRu hRχ
@@ -538,7 +636,7 @@ theorem contractsByRule_of_isIndicatorRule [Infinite Pos] [CharZero k] (h1 : E.F
   rw [hK'.typ_eq _ _ (by rw [positions_mk]; exact hp), typ_mk_of_mem hp] at hsp
   rw [hK'.typ_eq _ _ (by rw [positions_mk]; exact hq), typ_mk_of_mem hq] at hsq
   obtain ⟨r, hr, hrM⟩ := exists_injective_notMem M.positions
-  obtain ⟨R, hR, -, -, hχ, -⟩ := indicator_of_contractsByUnifiers hE hK' hU h3 h4 hH1 hH2 hM hp hq
+  obtain ⟨R, hR, -, -, hχ, -⟩ := indicator_glue_halfPins hE hK' hU h3 h4 hH1 hH2 hM hp hq
     hpq hsp hsq hV a hr fun x _ => hrM x
   -- the coefficients are those of the indicator rule
   have hRI : R = I V (M.item p).arg (M.item q).arg := by

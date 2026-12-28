@@ -7,20 +7,24 @@ Paper II (Algebra) at main c21fa109, Theorem 3.42(1) (*The indicator rule*, ALG-
 for a linear contraction system on ranked lists modulo `E` (`LinearContractionSystem.OnRankedLists`)
 with infinitely many positions that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2).
 
-* `contract_of_groundedPairs`: Theorem 3.42(1). A ranked list `M` with a matching `N` of pairs of
-  literals `e^s(t)` and `e^{s̄}(g)` with ground arguments `g` (`GroundedPairs`), whose variables
-  all occur in arguments of the pairs, contracts along `N` to `Σ_ρ [Lρ]`, for the list `L` of its
-  other positions, over the ground substitutions `ρ` of its variables, with values modulo `E`, that
-  unify the pairs (`EquationalTheory.SolPairs`); they are finitely many, a finite set `S`.
+* `contract_of_groundMatchingPairs`: Theorem 3.42(1). A ranked list `M` with a matching `N` of
+  pairs of literals `e^s(t)` and `e^{s̄}(g)` with ground arguments `g` (`GroundMatchingPairs`),
+  whose variables all occur in arguments of the pairs, contracts along `N` to `Σ_ρ [Lρ]`, for the
+  list `L` of its other positions, over the ground substitutions `ρ` of its variables, with values
+  modulo `E`, that unify the pairs (`EquationalTheory.SolPairs`); they are finitely many, a finite
+  set `S`.
 * `EquationalTheory.groundMatchingFinite_of_contractsByUnifiers`: so `E` satisfies (A3).
 * `contract_mul_pins_of_ground`: pins against half-pins with ground arguments, by Lemma A.12 at
   each pair; `mul_inst_pins` and `positions_sdiff_pinPairs`: the product of `[Yθ]` and the pins,
   and its positions outside their pairs.
-* `inst_eq_inst_iff`: half-pins record a ground substitution, up to `=_E`.
+* `inst_eq_inst_iff`: the arguments `x` at given positions, such as those of half-pins, record a
+  ground substitution, up to `=_E`.
 
-The proof follows the checked proof of the Paper II pack: add the half-pins `f^+(x)` for the
-variables, compare the two sides of the pin identity (`PinIdentity.lean`) at each ground
-substitution, both given by Lemma A.12, and delete the half-pins by Lemma A.13(1). Readings: Paper
+The proof adds the half-pins `f^+(x)` for all the variables at once, compares the two sides of the
+pin identity (`PinIdentity.lean`) at each ground substitution, both given by Lemma A.12, and
+deletes the half-pins by Lemma A.13(1). Paper II's proof of (1) goes instead by induction on the
+number of variables, one half-pin at a time, through Lemma A.13(2), and uses characteristic `0` to
+rule out the solutions that the half-pin does not show; this proof uses neither. Readings: Paper
 II takes pairs `[e_i^+(t_i), e_i^-(g_i)]` and a list `L` whose variables occur in `t_1, …, t_n`;
 here a pair may take either sign first, and the condition on `L` reads: every variable of the list
 occurs in an argument of a literal of the pairs. Positions replace new symbols, as in
@@ -69,8 +73,8 @@ variable {k : Type*} [Field k] {Symbol : Type u} {ar : Symbol → ℕ}
 
 /-- The pairs of `N` are pairs of literals `a^s(t)` and `a^{s̄}(g)` of one symbol with opposite
 signs, the second with a ground argument: the pairs `[e_i^+(t_i), e_i^-(g_i)]` of Theorem 3.42(1),
-with either sign first. -/
-def GroundedPairs (M : RankedList Symbol Pos) (N : Finset (Sym2 Pos)) : Prop :=
+with either sign first. In `GroundPairs` both arguments are ground. -/
+def GroundMatchingPairs (M : RankedList Symbol Pos) (N : Finset (Sym2 Pos)) : Prop :=
   ∀ P ∈ N, ∃ (p q : Pos) (s : Sign) (a : Symbol), P = s(p, q) ∧
     (M.item p).head = some (s, a) ∧ (M.item q).head = some (s.flip, a) ∧
       RankedTerm.vars (M.item q).arg = ∅
@@ -96,19 +100,20 @@ theorem inst_eq_inst_of_eqv {L : RankedList Symbol Pos} (hL : L.Ranked ar)
   mk_eq_mk_of_eqv rfl fun _ ho => ⟨rfl, EquationalTheory.eqv_subst_of_vars _ fun z hz =>
     (h z (RankedList.vars_subset (L := L) ho hz)).symm⟩
 
-/-- **Half-pins record a substitution.** For a ranked list `Y` with its variables in `V` and the
-half-pins `f^+(x)` at `r x`, for `x ∈ V`, and a substitution `θ` ground on `V`, `[Yθ] = [Yθ']`
-exactly when `xθ' =_E xθ` for every `x ∈ V`. -/
+/-- **Arguments record a substitution.** For a ranked list `Y` with its variables in `V` and, for
+each `x ∈ V`, a position `r x` with the argument `x`, whatever its head, such as the half-pin
+`f^+(x)`, and a substitution `θ` ground on `V`, `[Yθ] = [Yθ']` exactly when `xθ' =_E xθ` for every
+`x ∈ V`. -/
 theorem inst_eq_inst_iff {Y : RankedList Symbol Pos} (hY : Y.Ranked ar) {V : Finset ℕ}
-    (hYV : Y.vars ⊆ V) {f : Symbol} {r : ℕ → Pos}
-    (hhalf : ∀ x ∈ V, r x ∈ Y.positions ∧ Y.item (r x) = ⟨some (.pos, f), .var x⟩)
+    (hYV : Y.vars ⊆ V) {r : ℕ → Pos}
+    (hplace : ∀ x ∈ V, r x ∈ Y.positions ∧ (Y.item (r x)).arg = .var x)
     {θ θ' : RankedSubst ar} (hθ : ∀ x ∈ V, RankedTerm.vars (θ x) = ∅) :
     (inst Y hY θ : RankedConfiguration E Pos) = inst Y hY θ' ↔
       ∀ x ∈ V, E.Eqv (θ' x) (θ x) := by
   refine ⟨fun h x hx => ?_, fun h => inst_eq_inst_of_eqv hY fun x hx => (h x (hYV hx)).symm⟩
   obtain ⟨-, σ, hσ⟩ := mk_eq_mk.1 h
-  have h' := (hσ (r x) (hhalf x hx).1).2
-  rw [RankedList.arg_subst, RankedList.arg_subst, (hhalf x hx).2, subst_var, subst_var,
+  have h' := (hσ (r x) (hplace x hx).1).2
+  rw [RankedList.arg_subst, RankedList.arg_subst, (hplace x hx).2, subst_var, subst_var,
     subst_of_vars_eq_empty (hθ x hx)] at h'
   exact h'
 
@@ -300,11 +305,11 @@ if `η` unifies the pairs and `0` otherwise: by the pin identity, `[Mη]/N` is t
 coefficients of `M⁺/N` times the contractions of the pins, and both sides are given by Lemma A.12.
 The half-pins record `η`, so the configurations `[L⁺η]` are distinct, and the coefficients count
 the unifiers. -/
-theorem contract_of_groundedPairs [Infinite Pos] (hE : E.Regular) (hK : K.OnRankedLists)
+theorem contract_of_groundMatchingPairs [Infinite Pos] (hE : E.Regular) (hK : K.OnRankedLists)
     (hU : K.ContractsByUnifiers) (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked)
     (hH2 : K.DeletesRanked) {M : RankedList Symbol Pos} (hM : M.Ranked ar)
     {N : Finset (Sym2 Pos)} (hN : K.IsMatching (RankedConfiguration.mk M hM) N)
-    (hg : GroundedPairs M N)
+    (hg : GroundMatchingPairs M N)
     (hvars : ∀ x ∈ M.vars, ∃ P ∈ N, ∃ o ∈ P, x ∈ RankedTerm.vars (M.item o).arg)
     {V : Finset ℕ} (hV : M.vars = V) :
     ∃ S : Finset (V → E.Ground), (S : Set (V → E.Ground)) = E.SolPairs V M N ∧
@@ -356,6 +361,8 @@ theorem contract_of_groundedPairs [Infinite Pos] (hE : E.Regular) (hK : K.OnRank
       hrN x⟩, by
         show (M.glue (RankedList.halfPins f r M.vars)).item (r x) = _
         rw [RankedList.item_glue_of_not_mem (hrM x), RankedList.item_literals hr]⟩
+  have hYarg : ∀ x ∈ M.vars, r x ∈ Y.positions ∧ (Y.item (r x)).arg = .var x :=
+    fun x hx => ⟨(hYhalf x hx).1, by rw [(hYhalf x hx).2]⟩
   have hYV : Y.vars ⊆ M.vars := fun x hx => by
     have h := RankedList.vars_glue_subset M _ (RankedList.vars_sdiff_subset _ _ hx)
     rw [RankedList.vars_halfPins hr] at h
@@ -420,7 +427,7 @@ theorem contract_of_groundedPairs [Infinite Pos] (hE : E.Regular) (hK : K.OnRank
       obtain ⟨θ, hθ, rfl⟩ := hsupp D hD
       rw [hPc, contract_mul_pins_of_ground hK hU h4 hH1 hH2 hY hr hrr.injective_right
         hrr.left_ne_right hYhalf hr'Y hθ η]
-      have hiff := inst_eq_inst_iff (E := E) hY hYV hYhalf (θ := θ) (θ' := E.rep η) hθ
+      have hiff := inst_eq_inst_iff (E := E) hY hYV hYarg (θ := θ) (θ' := E.rep η) hθ
       by_cases hc : ∀ x ∈ M.vars, E.Eqv (θ x) (E.rep η x)
       · rw [ite_eq_left hc, ite_eq_left (hiff.2 fun x hx => (hc x hx).symm)]
         congr 1
@@ -444,7 +451,7 @@ theorem contract_of_groundedPairs [Infinite Pos] (hE : E.Regular) (hK : K.OnRank
   have hinj : Function.Injective fun ρ : M.vars → E.Ground =>
       (inst Y hY (E.rep ρ) : RankedConfiguration E Pos) := by
     intro ρ ρ' h
-    have h' := (inst_eq_inst_iff hY hYV hYhalf fun x hx => EquationalTheory.vars_rep ρ hx).1 h
+    have h' := (inst_eq_inst_iff hY hYV hYarg fun x hx => EquationalTheory.vars_rep ρ hx).1 h
     funext x
     exact ((EquationalTheory.eqv_rep_rep_iff ρ' ρ x.2 x.2).1 (h' x x.2)).symm
   have hsuppρ : ∀ D ∈ Φ.support, ∃ ρ : M.vars → E.Ground, D = inst Y hY (E.rep ρ) := by
@@ -517,8 +524,8 @@ theorem contract_of_groundedPairs [Infinite Pos] (hE : E.Regular) (hK : K.OnRank
 /-- **Ground matching is finite** (Paper II at main c21fa109, Theorem 3.42(1), ALG-192, its last
 clause): under (A2), if a linear contraction system on ranked lists modulo `E` with infinitely many
 positions contracts by unifiers and satisfies (C3), (C4), (H1) and (H2), then `E` satisfies (A3).
-Apply `contract_of_groundedPairs` to the list of the pairs `[f^+(t_i), f^-(g_i)]`, for a symbol `f`
-at the head of a ground term. -/
+Apply `contract_of_groundMatchingPairs` to the list of the pairs `[f^+(t_i), f^-(g_i)]`, for a
+symbol `f` at the head of a ground term. -/
 theorem _root_.Contraction.EquationalTheory.groundMatchingFinite_of_contractsByUnifiers
     [Infinite Pos] (hE : E.Regular) (hK : K.OnRankedLists) (hU : K.ContractsByUnifiers)
     (h3 : K.Local) (h4 : K.Staged) (hH1 : K.EliminatesRanked) (hH2 : K.DeletesRanked) :
@@ -590,7 +597,7 @@ theorem _root_.Contraction.EquationalTheory.groundMatchingFinite_of_contractsByU
       (fun x hx => ⟨Finset.mem_union_left _ (hpA x (Finset.mem_range.1 hx)), by
         rw [hitemp x (hpA x (Finset.mem_range.1 hx))]⟩)
       fun x hx => ⟨Finset.mem_union_right _ (hqB x (Finset.mem_range.1 hx)), by rw [hitemq x]⟩
-  have hgr : GroundedPairs (A.glue B) (pinPairs p q (Finset.range n)) := by
+  have hgr : GroundMatchingPairs (A.glue B) (pinPairs p q (Finset.range n)) := by
     intro P hP
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hP
     have hi' := Finset.mem_range.1 hi
@@ -629,7 +636,7 @@ theorem _root_.Contraction.EquationalTheory.groundMatchingFinite_of_contractsByU
       rw [hitemp i (hpA i i.2)]
       show x ∈ RankedTerm.vars (t' i)
       rwa [ht'n i i.2]
-  obtain ⟨S, hS, -⟩ := contract_of_groundedPairs hE hK hU h3 h4 hH1 hH2 hM hN hgr hvars hV
+  obtain ⟨S, hS, -⟩ := contract_of_groundMatchingPairs hE hK hU h3 h4 hH1 hH2 hM hN hgr hvars hV
   have hmem : ∀ γ : {γ : (Finset.univ.biUnion fun i : Fin n => RankedTerm.vars (t i)) →
       E.Ground // ∀ i, E.Eqv (subst (E.rep γ) (t i)) (g i)}, γ.1 ∈ S := fun γ => by
     rw [← Finset.mem_coe, hS]
