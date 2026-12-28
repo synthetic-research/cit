@@ -6,11 +6,11 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.CommutativeConfigu
 /-!
 # No staged contraction on lists under the two-unifier rule (H1–H3)
 
-Paper II (Algebra) at main 1bc4e5e9, Remark 3.15 (ALG-124), *No staged contraction on lists*: a
-linear contraction system (Definition 3.1, ALG-013) with the types and the configurations of
-commutative contraction (Section 3.5) is not staged once it agrees with unification, up to weights
-on the two minimal unifiers, on three kinds of pair. This is the answer "Lists" to the question of
-Section 3.5, "Is commutativity to blame, or lists?".
+Paper II (Algebra) at main c21fa109, Remark 3.21 (ALG-124), *No staged contraction on lists under
+the two-unifier rule (H1–H3)*: a linear contraction system (Definition 3.1, ALG-013) with the types
+and the configurations of commutative contraction (Section 3.6) is not staged once it agrees with
+unification, up to weights on the two minimal unifiers, on three kinds of pair. This is the answer
+"Lists" to the question of Section 3.6, "Is commutativity to blame, or lists?".
 
 The three kinds of pair, for a ranked list `M`, a pair `{p, q}` of it and the list `L` of the other
 positions (`PlacedList.rest`), are:
@@ -34,14 +34,14 @@ The proof follows the remark, in the namespace `ListObstruction`:
   weights `1` and `0`, since `[r⁺(g(u, v))] ≠ [r⁺(g(u, u))]` (`mk_R_ne_mk_R'`).
 * `false_of_stagedAt`: so (C4) fails at `C₁` or at `C₂`.
 
-In the namespace `LinearContractionSystem.OnCommutativeLists`, **`not_staged`** is Remark 3.15:
+In the namespace `LinearContractionSystem.OnCommutativeLists`, **`not_staged`** is Remark 3.21:
 no such system is staged. `not_staged_of_decomposes` allows weights that depend on the
 configuration and the pair, and `not_staged_of_unifiers` and `not_staged_of_mean` are the two
 instances named in the remark: the weights `1, 1` of commutative contraction and `1/2, 1/2` of the
 mean over its unifiers. That commutative contraction and the mean over its unifiers satisfy
 (H1)–(H3) is the remark's claim and is not proved here.
 
-Proposition 3.14 (ALG-026), *Commutative unification fails staging*, is treated by the same means,
+Proposition 3.20 (ALG-026), *Commutative unification fails staging*, is treated by the same means,
 with a fourth kind of pair (`Identifies γ`: literals with the arguments `f(x, y)` and `f(v, v)`
 contract to `γ` times the one minimal unifier). On the proposition's configuration
 `C = [a⁺(f(x, y)), r⁺(g(x, y))] [a⁻(f(u, v)), b⁺(u), b⁻(v)]`, the pair on `a` and then the pair on
@@ -49,8 +49,8 @@ contract to `γ` times the one minimal unifier). On the proposition's configurat
 (`ListObstruction.contract_C₃_orders`). So (C4) at `C` forces `α + β = γ` and nothing more
 (`ListObstruction.add_eq_of_stagedAt_C₃`). Commutative unification, with `α = β = γ = 1`, fails it
 (`OnCommutativeLists.not_stagedAt_of_unifiers`). The mean over the unifiers, with `α = β = 1/2` and
-`γ = 1`, passes it, and Remark 3.15 is what rules it out. The global contraction `C/{P, Q}` and the
-series values of Proposition 3.14 are not proved here.
+`γ = 1`, passes it, and Remark 3.21 is what rules it out. The global contraction `C/{P, Q}` and the
+series values of Proposition 3.20 are not proved here.
 
 The proof is linear algebra in any linear contraction system (`contract_eq_of_stagedAt`,
 `weights_of_stagedAt'`, `eq_of_two_readings`), with (C4) at one configuration (`StagedAt`). It
@@ -113,7 +113,7 @@ theorem StagedAt.contract_union {C : Conf} (h : K.StagedAt C) {N N' : Finset (Sy
 
 /-! ## The linear algebra of the proof -/
 
-/-- **Staging decides a pair from two orders** (Remark 3.15, ALG-124, its first step): if `C₁`
+/-- **Staging decides a pair from two orders** (Remark 3.21, ALG-124, its first step): if `C₁`
 contracts along `P` to `C₀` and along `Q` to `D`, and `D` contracts along `P` to `R`, then (C4) at
 `C₁` makes `C₀` contract along `Q` to `R`. -/
 theorem contract_eq_of_stagedAt {C₁ C₀ D R : Conf} {P Q : Sym2 Pos} (hPQ : P ≠ Q)
@@ -128,7 +128,7 @@ theorem contract_eq_of_stagedAt {C₁ C₀ D R : Conf} {P Q : Sym2 Pos} (hPQ : P
   rw [hQ, contractLinear_single, hDP, Finset.union_comm] at h₂
   rw [← h₁, h₂]
 
-/-- **Staging decides the weights** (Remark 3.15, ALG-124, its second step): if `C₂` contracts
+/-- **Staging decides the weights** (Remark 3.21, ALG-124, its second step): if `C₂` contracts
 along `P₂` and then `P₃` to `C₀`, which contracts along `P₁` to `R`, and along `P₁` to
 `α T₁ + β T₂`, where `T₁` contracts along `P₂` and `P₃` to `R` and `T₂` to `R' ≠ R`, then (C4) at
 `C₂` forces `α = 1` and `β = 0`. -/
@@ -196,7 +196,7 @@ theorem eq_of_two_readings {k X : Type*} [Field k] {T₁ T₂ : X} {α β : k} (
     smul_eq_mul, mul_one, mul_zero, add_zero, zero_add] at h₁
   exact h₁
 
-/-! ## The normalisations of Remark 3.15 -/
+/-! ## The normalisations of Remark 3.21 -/
 
 section Normalisations
 
@@ -207,8 +207,8 @@ variable {k : Type*} [Field k] {Symbol : Type u} {Pos : Type v} [DecidableEq Pos
 
 namespace LinearContractionSystem
 
-/-- `K` has the types and the configurations of commutative contraction (Paper II at main 1bc4e5e9,
-Section 3.5, the setting of Remark 3.15, ALG-124), as far as the remark uses them. Its
+/-- `K` has the types and the configurations of commutative contraction (Paper II at main c21fa109,
+Section 3.6, the setting of Remark 3.21, ALG-124), as far as the remark uses them. Its
 configurations are those of `CommutativeConfiguration`, with their transports; the positions and
 the types of a configuration are those of its lists; and the heads `a^s` and `a^{s̄}` of two
 literals of one symbol with opposite signs are complementary. Its products are not constrained. -/
@@ -217,7 +217,7 @@ structure OnCommutativeLists : Prop where
   typ_eq : ∀ C, ∀ p ∈ C.positions, K.typ C p = C.typ p
   compl_heads : ∀ (s : Sign) (a : Symbol), K.Compl (some (s, a)) (some (s.flip, a))
 
-/-- **(H1)** of Remark 3.15 (Paper II at main 1bc4e5e9, ALG-124): the configuration of a ranked
+/-- **(H1)** of Remark 3.21 (Paper II at main c21fa109, ALG-124): the configuration of a ranked
 list contracts along a pair whose literals have the arguments `x` and `t`, a variable and a ranked
 term without `x`, to the configuration of the list of the other positions with `x` replaced by `t`.
 The list `[L{x ↦ t}]` is ranked whenever `M` is; the hypothesis `hL` asks nothing more. -/
@@ -231,7 +231,7 @@ def Eliminates : Prop :=
       Finsupp.single
         (CommutativeConfiguration.mk f ((M.rest p q).subst (Function.update Term.var x t)) hL) 1
 
-/-- **(H2)** of Remark 3.15 (Paper II at main 1bc4e5e9, ALG-124): the configuration of a ranked
+/-- **(H2)** of Remark 3.21 (Paper II at main c21fa109, ALG-124): the configuration of a ranked
 list contracts along a pair whose literals both have the argument `x`, a variable, to the
 configuration of the list of the other positions. -/
 def Deletes : Prop :=
@@ -242,7 +242,7 @@ def Deletes : Prop :=
     K.contract (.mk f M hM) {s(p, q)} =
       Finsupp.single (CommutativeConfiguration.mk f (M.rest p q) hL) 1
 
-/-- **(H3)** of Remark 3.15 (Paper II at main 1bc4e5e9, ALG-124), with weights that may read the
+/-- **(H3)** of Remark 3.21 (Paper II at main c21fa109, ALG-124), with weights that may read the
 configuration and the pair: the configuration `C` of a ranked list contracts along a pair `P` whose
 literals have the arguments `f(x, y)` and `f(u, v)`, with four distinct variables, to
 `w₁ C P [Lθ₁] + w₂ C P [Lθ₂]`, where `L` is the list of the other positions,
@@ -262,12 +262,12 @@ def Decomposes (w₁ w₂ : CommutativeConfiguration ar f nil Pos → Sym2 Pos �
       w₁ (.mk f M hM) s(p, q) • Finsupp.single (CommutativeConfiguration.mk f _ h₁) 1 +
         w₂ (.mk f M hM) s(p, q) • Finsupp.single (CommutativeConfiguration.mk f _ h₂) 1
 
-/-- **(H3)** of Remark 3.15 (Paper II at main 1bc4e5e9, ALG-124), as printed: constant weights `α`
+/-- **(H3)** of Remark 3.21 (Paper II at main c21fa109, ALG-124), as printed: constant weights `α`
 and `β`. -/
 def DecomposesWith (α β : k) : Prop :=
   K.Decomposes (fun _ _ => α) (fun _ _ => β)
 
-/-- A fourth kind of pair, for Proposition 3.14 (Paper II at main 1bc4e5e9, ALG-026): the
+/-- A fourth kind of pair, for Proposition 3.20 (Paper II at main c21fa109, ALG-026): the
 configuration of a ranked list contracts along a pair whose literals have the arguments `f(x, y)`
 and `f(v, v)`, with three distinct variables, to `γ [Lθ]`, where `L` is the list of the other
 positions and `θ = {x ↦ v, y ↦ v}` is the one minimal unifier. Commutative contraction has
@@ -481,14 +481,14 @@ def itemR : Item Symbol := .literal ⟨.pos, r, Term.binary g nil (.var 2) (.var
 /-- The item `r⁺(g(u, u))` of the other outcome. -/
 def itemR' : Item Symbol := .literal ⟨.pos, r, Term.binary g nil (.var 2) (.var 2)⟩
 
-/-- The items of `C₁ = [e⁺(x), e⁻(f(u, v)), a⁺(x), a⁻(x), r⁺(g(u, v))]` (Remark 3.15), at the
+/-- The items of `C₁ = [e⁺(x), e⁻(f(u, v)), a⁺(x), a⁻(x), r⁺(g(u, v))]` (Remark 3.21), at the
 indices `3, 4, 0, 1, 2`. -/
 def itemsC₁ : Fin 7 → Item Symbol :=
   ![.literal ⟨.pos, a, .var 0⟩, .literal ⟨.neg, a, .var 0⟩, itemR nil g r,
     .literal ⟨.pos, e, .var 0⟩, .literal ⟨.neg, e, Term.binary f nil (.var 2) (.var 3)⟩,
     .term (.var 0), .term (.var 0)]
 
-/-- The items of `C₀ = [a⁺(f(u, v)), a⁻(f(u, v)), r⁺(g(u, v))]` (Remark 3.15), at the indices
+/-- The items of `C₀ = [a⁺(f(u, v)), a⁻(f(u, v)), r⁺(g(u, v))]` (Remark 3.21), at the indices
 `0, 1, 2`. -/
 def itemsC₀ : Fin 7 → Item Symbol :=
   ![.literal ⟨.pos, a, Term.binary f nil (.var 2) (.var 3)⟩,
@@ -496,7 +496,7 @@ def itemsC₀ : Fin 7 → Item Symbol :=
     .term (.var 0), .term (.var 0), .term (.var 0)]
 
 /-- The items of `C₂ = [a⁺(f(x, y)), a⁻(f(u, v)), b⁺(x), b⁻(u), c⁺(y), c⁻(v), r⁺(g(u, v))]`
-(Remark 3.15), at the indices `0, 1, 3, 4, 5, 6, 2`. -/
+(Remark 3.21), at the indices `0, 1, 3, 4, 5, 6, 2`. -/
 def itemsC₂ : Fin 7 → Item Symbol :=
   ![.literal ⟨.pos, a, Term.binary f nil (.var 0) (.var 1)⟩,
     .literal ⟨.neg, a, Term.binary f nil (.var 2) (.var 3)⟩, itemR nil g r,
@@ -517,13 +517,13 @@ def itemsB : Fin 7 → Item Symbol :=
     .literal ⟨.neg, a, Term.binary f nil (.var 2) (.var 3)⟩, itemR nil g r, .term (.var 0),
     .term (.var 0), .literal ⟨.pos, c, .var 1⟩, .literal ⟨.neg, c, .var 3⟩]
 
-/-- The items of `T₁ = [b⁺(u), b⁻(u), c⁺(v), c⁻(v), r⁺(g(u, v))]` (Remark 3.15), at the indices
+/-- The items of `T₁ = [b⁺(u), b⁻(u), c⁺(v), c⁻(v), r⁺(g(u, v))]` (Remark 3.21), at the indices
 `3, 4, 5, 6, 2`. -/
 def itemsT₁ : Fin 7 → Item Symbol :=
   ![.term (.var 0), .term (.var 0), itemR nil g r, .literal ⟨.pos, b, .var 2⟩,
     .literal ⟨.neg, b, .var 2⟩, .literal ⟨.pos, c, .var 3⟩, .literal ⟨.neg, c, .var 3⟩]
 
-/-- The items of `T₂ = [b⁺(v), b⁻(u), c⁺(u), c⁻(v), r⁺(g(u, v))]` (Remark 3.15), at the indices
+/-- The items of `T₂ = [b⁺(v), b⁻(u), c⁺(u), c⁻(v), r⁺(g(u, v))]` (Remark 3.21), at the indices
 `3, 4, 5, 6, 2`. -/
 def itemsT₂ : Fin 7 → Item Symbol :=
   ![.term (.var 0), .term (.var 0), itemR nil g r, .literal ⟨.pos, b, .var 3⟩,
@@ -724,7 +724,7 @@ theorem isMatching_C₁ (hK : K.OnCommutativeLists) (hf : ar f = 2) (hg : ar g =
     (hK.isPair_ofEmbedding _ (by decide) (by decide) (by decide) rfl rfl)
     (disjoint_toFinset_embedding ι (by decide) (by decide) (by decide) (by decide))
 
-/-- **Staging at `C₁` decides the pair of `C₀`** (Paper II at main 1bc4e5e9, Remark 3.15,
+/-- **Staging at `C₁` decides the pair of `C₀`** (Paper II at main c21fa109, Remark 3.21,
 ALG-124): with (H1) and (H2), (C4) at
 `C₁ = [e⁺(x), e⁻(f(u, v)), a⁺(x), a⁻(x), r⁺(g(u, v))]` makes
 `C₀ = [a⁺(f(u, v)), a⁻(f(u, v)), r⁺(g(u, v))]` contract along its pair to the identity outcome
@@ -861,7 +861,7 @@ theorem mk_R_ne_mk_R' (hg : ar g = 2) :
 
 end Contractions
 
-/-! ## Remark 3.15 -/
+/-! ## Remark 3.21 -/
 
 section Remark
 
@@ -872,7 +872,7 @@ variable {k : Type*} [Field k] {Symbol : Type u} {Pos : Type v} [DecidableEq Pos
 
 open LinearContractionSystem
 
-/-- **`α = β`** (Paper II at main 1bc4e5e9, Remark 3.15, ALG-124): under (H3), the two weights at
+/-- **`α = β`** (Paper II at main c21fa109, Remark 3.21, ALG-124): under (H3), the two weights at
 the pair on `a` of `C₂ = [a⁺(f(x, y)), a⁻(f(u, v)), b⁺(x), b⁻(u), c⁺(y), c⁻(v), r⁺(g(u, v))]` are
 equal, since `C₂` is also the configuration of the list with `f(y, x)` in place of `f(x, y)`, for
 which (H3) exchanges the two unifiers, and `T₁ ≠ T₂`. This uses neither (H1), (H2) nor (C4). -/
@@ -884,7 +884,7 @@ theorem eq_of_decomposes (hf : ar f = 2) (hg : ar g = 2)
   rw [mk_C₂'_eq ι hf hg, contract_C₂_a ι h₃ hf hg] at h
   exact eq_of_two_readings (mk_T₁_ne_mk_T₂ ι hg) h
 
-/-- **Staging forces the weights `1` and `0`** (Paper II at main 1bc4e5e9, Remark 3.15, ALG-124):
+/-- **Staging forces the weights `1` and `0`** (Paper II at main c21fa109, Remark 3.21, ALG-124):
 under (H1), (H2) and (H3), (C4) at `C₁` and at `C₂` forces the weight `1` on `θ₁` and `0` on `θ₂` at
 the pair on `a` of `C₂`. In `C₂`, the pairs on `b` and on `c` give `C₀` and then
 `[r⁺(g(u, v))]`; the pair on `a` first gives `α T₁ + β T₂`, and then
@@ -909,7 +909,7 @@ theorem weights_of_stagedAt (hK : K.OnCommutativeLists) (hf : ar f = 2) (hg : ar
     (contract_T₁_b ι h₂ hg) (contract_T₁'_c ι h₂ hg) (contract_T₂_b ι h₁ hg)
     (contract_T₂'_c ι h₂ hg) (mk_R_ne_mk_R' ι hg)
 
-/-- **No staging at the two witnesses** (Paper II at main 1bc4e5e9, Remark 3.15, ALG-124), in its
+/-- **No staging at the two witnesses** (Paper II at main c21fa109, Remark 3.21, ALG-124), in its
 strongest form here: under (H1), (H2) and (H3) with weights that may depend on the configuration
 and the pair, (C4) fails at `C₁` or at `C₂`, for any symbols `a, b, c, e, r` and `g` with `g` of
 arity two. -/
@@ -926,13 +926,13 @@ theorem false_of_stagedAt (hK : K.OnCommutativeLists) (hf : ar f = 2) (hg : ar g
 
 end Remark
 
-/-! ## Proposition 3.14 -/
+/-! ## Proposition 3.20 -/
 
 section Proposition
 
 variable {Symbol : Type u} {Pos : Type v} (ι : Fin 7 ↪ Pos) (f nil g a b r : Symbol)
 
-/-- The items of Proposition 3.14's `C = [a⁺(f(x, y)), r⁺(g(x, y))] [a⁻(f(u, v)), b⁺(u), b⁻(v)]`,
+/-- The items of Proposition 3.20's `C = [a⁺(f(x, y)), r⁺(g(x, y))] [a⁻(f(u, v)), b⁺(u), b⁻(v)]`,
 at the indices `0, 2, 1, 3, 4`. -/
 def itemsC₃ : Fin 7 → Item Symbol :=
   ![.literal ⟨.pos, a, Term.binary f nil (.var 0) (.var 1)⟩,
@@ -957,7 +957,7 @@ def itemsV : Fin 7 → Item Symbol :=
 /-- The item `r⁺(g(v, v))` of the outcome. -/
 def itemRvv : Item Symbol := .literal ⟨.pos, r, Term.binary g nil (.var 3) (.var 3)⟩
 
-/-- Proposition 3.14's `C` on the positions `ι 0, …, ι 4`. -/
+/-- Proposition 3.20's `C` on the positions `ι 0, …, ι 4`. -/
 noncomputable def C₃ : PlacedList Symbol Pos :=
   PlacedList.ofEmbedding ι {0, 1, 2, 3, 4} (itemsC₃ f nil g a b r)
 
@@ -1070,7 +1070,7 @@ theorem contract_V_a {γ : k} (h₄ : K.Identifies γ) (hf : ar f = 2) (hg : ar 
   h₄.ofEmbedding _ _ (by decide) (by decide) (by decide) (by decide) rfl rfl (by decide)
     (by intro l hl; fin_cases hl; rfl)
 
-/-- **The two orders of Proposition 3.14** (Paper II at main 1bc4e5e9, ALG-026): under (H1),
+/-- **The two orders of Proposition 3.20** (Paper II at main c21fa109, ALG-026): under (H1),
 (H3) and the fourth kind of pair, the pair on `a` and then the pair on `b` give
 `(α + β) [r⁺(g(v, v))]`, and the other order gives `γ [r⁺(g(v, v))]`. With the weights
 `α = β = γ = 1` of commutative contraction these are the paper's `2 [r⁺(g(u, u))]` and
@@ -1094,9 +1094,9 @@ theorem contract_C₃_orders {w₁ w₂ : CommutativeConfiguration ar f nil Pos 
       contractLinear_single, contract_U₁_b ι h₁ hg, contract_U₂_b ι h₁ hg, add_smul]
   · rw [contract_C₃_b ι h₁ hf hg, contractLinear_single, contract_V_a ι h₄ hf hg]
 
-/-- **Staging at Proposition 3.14's configuration** (Paper II at main 1bc4e5e9, ALG-026): (C4) at
+/-- **Staging at Proposition 3.20's configuration** (Paper II at main c21fa109, ALG-026): (C4) at
 `C` forces `α + β = γ` only. Commutative contraction (`α = β = γ = 1`) fails it, as the proposition
-states, but the mean over the unifiers (`α = β = 1/2`, `γ = 1`) does not: Remark 3.15 is what rules
+states, but the mean over the unifiers (`α = β = 1/2`, `γ = 1`) does not: Remark 3.21 is what rules
 the mean out. -/
 theorem add_eq_of_stagedAt_C₃ (hK : K.OnCommutativeLists)
     {w₁ w₂ : CommutativeConfiguration ar f nil Pos → Sym2 Pos → k} {γ : k} (h₁ : K.Eliminates)
@@ -1136,7 +1136,7 @@ variable {k : Type*} [Field k] {Symbol : Type u} {Pos : Type v} [DecidableEq Pos
     (CommutativeConfiguration ar f nil Pos)}
 
 /-- **No staged contraction on lists, with weights read from the configuration** (Paper II at main
-1bc4e5e9, Remark 3.15, ALG-124): a linear contraction system on the ranked lists modulo a
+c21fa109, Remark 3.21, ALG-124): a linear contraction system on the ranked lists modulo a
 commutative binary symbol `f`, with seven positions, that satisfies (H1), (H2) and (H3) with
 weights that may depend on the configuration and the pair is not staged. -/
 theorem not_staged_of_decomposes (hK : K.OnCommutativeLists) (hf : ar f = 2) (ι : Fin 7 ↪ Pos)
@@ -1146,7 +1146,7 @@ theorem not_staged_of_decomposes (hK : K.OnCommutativeLists) (hf : ar f = 2) (ι
   ListObstruction.false_of_stagedAt (g := f) (a := f) (b := f) (c := f) (e := f) (r := f) ι hK hf
     hf h₁ h₂ h₃ (hs.stagedAt _) (hs.stagedAt _)
 
-/-- **No staged contraction on lists** (Paper II at main 1bc4e5e9, Remark 3.15, ALG-124): take a
+/-- **No staged contraction on lists** (Paper II at main c21fa109, Remark 3.21, ALG-124): take a
 linear contraction system with the types and configurations of commutative contraction, on
 positions with at least seven elements, and suppose that it satisfies (H1), (H2) and (H3) with
 constants `α` and `β`. Then (C4) fails. -/
@@ -1154,8 +1154,8 @@ theorem not_staged (hK : K.OnCommutativeLists) (hf : ar f = 2) (hPos : Nonempty 
     (h₁ : K.Eliminates) (h₂ : K.Deletes) {α β : k} (h₃ : K.DecomposesWith α β) : ¬ K.Staged :=
   hK.not_staged_of_decomposes hf hPos.some h₁ h₂ h₃
 
-/-- **The weights of commutative contraction** (Paper II at main 1bc4e5e9, Remark 3.15, ALG-124,
-and the conclusion "(C4) fails" of Proposition 3.14, ALG-026): a system that agrees with
+/-- **The weights of commutative contraction** (Paper II at main c21fa109, Remark 3.21, ALG-124,
+and the conclusion "(C4) fails" of Proposition 3.20, ALG-026): a system that agrees with
 commutative unification on (H1)–(H3), with `α = β = 1`, is not staged. That commutative
 contraction itself satisfies (H1)–(H3) is the remark's claim; it is not proved here. -/
 theorem not_staged_of_unifiers (hK : K.OnCommutativeLists) (hf : ar f = 2)
@@ -1163,7 +1163,7 @@ theorem not_staged_of_unifiers (hK : K.OnCommutativeLists) (hf : ar f = 2)
     (h₃ : K.DecomposesWith 1 1) : ¬ K.Staged :=
   hK.not_staged hf hPos h₁ h₂ h₃
 
-/-- **The mean over the unifiers** (Paper II at main 1bc4e5e9, Remark 3.15, ALG-124): a system that
+/-- **The mean over the unifiers** (Paper II at main c21fa109, Remark 3.21, ALG-124): a system that
 satisfies (H1)–(H3) with `α = β = 1/2` is not staged. That the mean over the unifiers of
 commutative contraction satisfies (H1)–(H3) is the remark's claim; it is not proved here. -/
 theorem not_staged_of_mean (hK : K.OnCommutativeLists) (hf : ar f = 2)
@@ -1171,10 +1171,10 @@ theorem not_staged_of_mean (hK : K.OnCommutativeLists) (hf : ar f = 2)
     (h₃ : K.DecomposesWith (1 / 2) (1 / 2)) : ¬ K.Staged :=
   hK.not_staged hf hPos h₁ h₂ h₃
 
-/-- **Commutative unification fails staging** (Paper II at main 1bc4e5e9, Proposition 3.14,
+/-- **Commutative unification fails staging** (Paper II at main c21fa109, Proposition 3.20,
 ALG-026, its first claim "(C4) fails"): a system with the types and configurations of commutative
 contraction that agrees with commutative unification on (H1), (H3) with `α = β = 1` and the
-fourth kind of pair with `γ = 1` is not staged at Proposition 3.14's configuration, for any symbols
+fourth kind of pair with `γ = 1` is not staged at Proposition 3.20's configuration, for any symbols
 `a, b, r` and `g` with `g` of arity two. That commutative contraction is such a system, and the
 proposition's other values, are not proved here. -/
 theorem not_stagedAt_of_unifiers (hK : K.OnCommutativeLists) (hf : ar f = 2) (ι : Fin 7 ↪ Pos)

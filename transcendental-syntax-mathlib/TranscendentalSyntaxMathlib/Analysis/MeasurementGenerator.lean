@@ -5,24 +5,27 @@ import Mathlib.Algebra.BigOperators.Field
 /-!
 # The generator of a measurement that merging keeps
 
-Theorem G (the general solution), additivity, being placed in Paper II Section 7: for a
-measurement `m` that merging keeps (`Words.MergingKeeps`, the test of Paper II (Algebra) at main
-1bc4e5e9, Proposition 7.17 (ALG-122)), the generator `A_m(y) = ∑_{d ≥ 1} μ(d) m(y ^ d) / d`
-(`Words.generator`) is additive on positive weights: `A_m(∑ w_j) = ∑ A_m(w_j)` for every family
-of at least two positive weights with a sum less than `1` (`Words.MergingKeeps.generator_sum`,
-`Words.MergingKeeps.generator_add`).
+The additivity in Paper II (Algebra) at main c21fa109, Theorem 7.20(1) (*The general solution*,
+ALG-180): for a measurement `m` that passes the test (`Words.MergingKeeps`), the generator
+`A_m(y) = ∑_{d ≥ 1} μ(d) m(y ^ d) / d` (`Words.generator`), whose series converges absolutely on
+`(0, 1)` (`Words.MergingKeeps.summable_generator_series`), is additive on positive weights:
+`A_m(∑ w_j) = ∑ A_m(w_j)` for every family of at least two positive weights with a sum less than
+`1` (`Words.MergingKeeps.generator_sum`, `Words.MergingKeeps.generator_add`). The generator reads
+`m` on `(0, 1)` only (`Words.generator_congr`).
 
-The steps are those of Theorem G:
+The steps are those of the proof of Theorem 7.20 in Appendix A.5:
 - Möbius inversion of absolutely convergent series, through the divisor pairs of each `N`, at
   most `N` in number (`Words.hasSum_moebius`, `Words.hasSum_moebius_sum_d`,
   `Words.hasSum_moebius_sum_n`);
-- Lemma 3, `m(y) = ∑_{n ≥ 1} A_m(y ^ n) / n` on `(0, 1)` (`Words.MergingKeeps.hasSum_generator`);
-- Lemma 3′ with weight `1`, `∑_u |A_m(w_u)| < ∞` over the words on any finite family of
-  positive weights with a sum less than `1` (`Words.MergingKeeps.summable_generator_words`): a
-  word of length `N` is the `d`-th power of at most `N` words;
+- Lemma A.19(1) (ALG-190), `m(y) = ∑_{n ≥ 1} A_m(y ^ n) / n` on `(0, 1)`
+  (`Words.MergingKeeps.hasSum_generator`);
+- Lemma A.19(2) with the weight `1` in place of `ρ' ^ M`, `∑_u |A_m(w_u)| < ∞` over the words on
+  any finite family of positive weights with a sum less than `1`
+  (`Words.MergingKeeps.summable_generator_words`): a word of length `N` is the `d`-th power of at
+  most `N` words;
 - the defect `Ψ(N) = A_m(S ^ N) - ∑_{|u| = N} A_m(w_u)` satisfies `∑_N Ψ(N) / N = 0`
-  (`Words.MergingKeeps.hasSum_defect`): both series are `m(S)`, by Lemma 3 and by the test
-  through Fact W;
+  (`Words.MergingKeeps.hasSum_defect`): both series are `m(S)`, by Lemma A.19(1) and by the test
+  through the regrouping of Appendix A.5;
 - applied to the family of the words of length `d`, `∑_n Ψ(n d) / n = 0` for every `d ≥ 1`,
   and Möbius inversion gives `Ψ(1) = 0`, that is, additivity.
 
@@ -30,11 +33,13 @@ Additivity below one (`Words.AdditiveBelowOne`) gives finite additivity with mul
 homogeneity for positive rationals (`Words.AdditiveBelowOne.finset_sum`,
 `Words.AdditiveBelowOne.nat_mul`, `Words.AdditiveBelowOne.div_mul`).
 
-Uses `Words.MergingKeeps`, `Words.MergingKeeps.summable_hasSum`,
-`Words.MergingKeeps.summable_length_mul`, `Words.MergingKeeps.summable_pow`, `Words.wordWeight`,
-`Words.hasSum_cycles_of_hasSum_words` and `Words.lt_one_of_sum_lt_one` of `MeasurementWords`,
-and `Words.power`, `Words.length_power`, `Words.take_power`, `Words.power_one`,
-`Words.exists_coe`, `Words.isPrimitiveCycle_coe` and `Words.PrimitiveCycle` of `PrimitiveWords`.
+Uses `Words.MergingKeeps`, `Words.MergingKeeps.cycleSummable`, `Words.MergingKeeps.summable_hasSum`,
+`Words.MergingKeeps.summable_pow`, `Words.CycleSummable`, `Words.CycleSummable.summable_length_mul`,
+`Words.wordWeight`, `Words.wordWeight_pos`, `Words.wordWeight_lt_one`, `Words.wordWeight_ofFn`,
+`Words.wordWeight_power`, `Words.weight_eq_wordWeight`, `Words.hasSum_cycles_of_hasSum_words` and
+`Words.lt_one_of_sum_lt_one` of `MeasurementWords`, and `Words.power`, `Words.length_power`,
+`Words.take_power`, `Words.power_one`, `Words.exists_coe`, `Words.isPrimitiveCycle_coe`,
+`Words.IsPrimitive.ne_nil`, `Words.weight` and `Words.PrimitiveCycle` of `PrimitiveWords`.
 No declaration of the core is used.
 -/
 namespace Contraction
@@ -162,9 +167,19 @@ theorem hasSum_moebius_sum_n {a : ℕ → ℝ} (ha : Summable fun N => |a N|) :
 
 /-! ## The generator -/
 
-/-- The **generator** of `m`, the record's `A_m(y) = ∑_{d ≥ 1} μ(d) m(y ^ d) / d`. The term of
-`d = 0` is `0`, as `μ(0) = 0`. -/
+/-- The **generator** of `m`, the `A_m(y) = ∑_{d ≥ 1} μ(d) m(y ^ d) / d` of Paper II (Algebra) at
+main c21fa109, Theorem 7.20(1) (ALG-180). The term of `d = 0` is `0`, as `μ(0) = 0`. -/
 noncomputable def generator (m : ℝ → ℝ) (y : ℝ) : ℝ := ∑' d : ℕ, (μ d : ℝ) * m (y ^ d) / d
+
+/-- On `(0, 1)`, the generator reads `m` on `(0, 1)` only. -/
+theorem generator_congr {m m' : ℝ → ℝ} (h : ∀ x, 0 < x → x < 1 → m x = m' x) {y : ℝ}
+    (hy0 : 0 < y) (hy1 : y < 1) : generator m y = generator m' y := by
+  unfold generator
+  congr 1
+  funext d
+  rcases Nat.eq_zero_or_pos d with rfl | hd
+  · simp
+  · rw [h _ (pow_pos hy0 d) (pow_lt_one₀ hy0.le hy1 hd.ne')]
 
 /-- `∑_N |m(y ^ N)| < ∞` for `0 < y < 1`. -/
 theorem MergingKeeps.summable_abs_pow {m : ℝ → ℝ} (hm : MergingKeeps m) {y : ℝ} (hy0 : 0 < y)
@@ -194,13 +209,18 @@ theorem MergingKeeps.summable_abs_pow_div {m : ℝ → ℝ} (hm : MergingKeeps m
   Summable.of_nonneg_of_le (fun d => by positivity) (fun d => div_nat_le_self (abs_nonneg _) d)
     (hm.summable_abs_pow hy0 hy1)
 
-/-- The series of the generator converges absolutely on `(0, 1)`, and
-`|A_m(y)| ≤ ∑_{d ≥ 1} |m(y ^ d)| / d`. -/
+/-- Paper II (Algebra) at main c21fa109, Theorem 7.20(1) (ALG-180) and Lemma A.19(1) (ALG-190),
+their first claim: the series of the generator converges absolutely on `(0, 1)`. -/
+theorem MergingKeeps.summable_generator_series {m : ℝ → ℝ} (hm : MergingKeeps m) {y : ℝ}
+    (hy0 : 0 < y) (hy1 : y < 1) : Summable fun d : ℕ => |(μ d : ℝ) * m (y ^ d) / d| :=
+  Summable.of_nonneg_of_le (fun _ => abs_nonneg _) (abs_moebius_term_le m y)
+    (hm.summable_abs_pow_div hy0 hy1)
+
+/-- `|A_m(y)| ≤ ∑_{d ≥ 1} |m(y ^ d)| / d` on `(0, 1)`. -/
 theorem MergingKeeps.abs_generator_le {m : ℝ → ℝ} (hm : MergingKeeps m) {y : ℝ} (hy0 : 0 < y)
     (hy1 : y < 1) : |generator m y| ≤ ∑' d : ℕ, |m (y ^ (d + 1))| / (d + 1) := by
   have hs := hm.summable_abs_pow_div hy0 hy1
-  have habs : Summable fun d : ℕ => |(μ d : ℝ) * m (y ^ d) / d| :=
-    Summable.of_nonneg_of_le (fun d => abs_nonneg _) (abs_moebius_term_le m y) hs
+  have habs := hm.summable_generator_series hy0 hy1
   calc |generator m y| ≤ ∑' d : ℕ, |(μ d : ℝ) * m (y ^ d) / d| := by
         rw [generator, ← Real.norm_eq_abs]
         exact norm_tsum_le_tsum_norm habs
@@ -209,8 +229,8 @@ theorem MergingKeeps.abs_generator_le {m : ℝ → ℝ} (hm : MergingKeeps m) {y
         rw [hs.tsum_eq_zero_add]
         simp
 
-/-- **Lemma 3** of the record, Möbius inversion: `m(y) = ∑_{n ≥ 1} A_m(y ^ n) / n` on
-`(0, 1)`. -/
+/-- **Lemma A.19(1)** of Paper II (Algebra) at main c21fa109 (ALG-190), Möbius inversion:
+`m(y) = ∑_{n ≥ 1} A_m(y ^ n) / n` on `(0, 1)`. -/
 theorem MergingKeeps.hasSum_generator {m : ℝ → ℝ} (hm : MergingKeeps m) {y : ℝ} (hy0 : 0 < y)
     (hy1 : y < 1) : HasSum (fun n : ℕ => generator m (y ^ n) / n) (m y) := by
   have h := hasSum_moebius_sum_d (a := fun N => m (y ^ N)) (hm.summable_abs_pow hy0 hy1)
@@ -240,8 +260,9 @@ theorem eq_of_power_eq_power_same {u v : List ι} {k : ℕ} (hk : 0 < k)
   rw [one_mul, power_one] at h1 h2
   rw [← h1, ← h2, h, hlen]
 
-/-- **Lemma 3′** of the record, with weight `1`, for the bound of the generator: for every family
-of positive weights with a sum less than `1`, `∑_{u ≠ []} ∑_{d ≥ 1} |g(w_u ^ d)| / d < ∞`. -/
+/-- **Lemma A.19(2)** of Paper II (Algebra) at main c21fa109 (ALG-190), with the weight `1` in
+place of `ρ' ^ M`, for the bound of the generator: for every family of positive weights with a sum
+less than `1`, `∑_{u ≠ []} ∑_{d ≥ 1} |g(w_u ^ d)| / d < ∞`. -/
 theorem CycleSummable.summable_tsum_words {g : ℝ → ℝ} (hg : CycleSummable g) [Fintype ι]
     [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
     Summable fun u : (({[]} : Set (List ι))ᶜ : Set (List ι)) =>
@@ -292,8 +313,8 @@ theorem CycleSummable.summable_tsum_words {g : ℝ → ℝ} (hg : CycleSummable 
   have hHu := ((summable_prod_of_nonneg hH0).mp hHs).2
   exact hHu
 
-/-- **Lemma 3′** of the record, with weight `1`: for every family of positive weights with a sum
-less than `1`, `∑_u |A_m(w_u)| < ∞`. -/
+/-- **Lemma A.19(2)**, with the weight `1` in place of `ρ' ^ M`: for every family of positive
+weights with a sum less than `1`, `∑_u |A_m(w_u)| < ∞`. -/
 theorem MergingKeeps.summable_generator_words {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
     [Nonempty ι] (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
     Summable fun u : List ι => |generator m (wordWeight w u)| := by
@@ -308,7 +329,7 @@ theorem MergingKeeps.summable_generator_words {m : ℝ → ℝ} (hm : MergingKee
   simp only [Function.comp_apply]
   exact_mod_cast hm.abs_generator_le hy0 hy1
 
-/-! ## The defect of the generator, and Theorem G(a) -/
+/-! ## The defect of the generator, and the additivity of Theorem 7.20(1) -/
 
 /-- The sum of `f` over the words of length `N` over a finite family, at their weights. -/
 def tupleSum (f : ℝ → ℝ) [Fintype ι] (w : ι → ℝ) (N : ℕ) : ℝ :=
@@ -353,8 +374,9 @@ theorem summable_tupleSum_abs (f : ℝ → ℝ) [Fintype ι] (w : ι → ℝ)
   rw [tsum_fintype]
   simp [wordWeight_ofFn]
 
-/-- The defect `Ψ(N) = A(S ^ N) - ∑_{|u| = N} A(w_u)` of the record satisfies
-`∑_N Ψ(N) / N = 0`: by the test, Lemma 3 and Fact W, both series equal `m(S)`. -/
+/-- The defect `Ψ(N) = A(S ^ N) - ∑_{|u| = N} A(w_u)` of the proof of Theorem 7.20 satisfies
+`∑_N Ψ(N) / N = 0`: by the test, Lemma A.19(1) and the regrouping of Appendix A.5, both series
+equal `m(S)`. -/
 theorem MergingKeeps.hasSum_defect {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
     (hι : 2 ≤ Fintype.card ι) (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
     HasSum (fun N : ℕ => (generator m ((∑ i, w i) ^ N) - tupleSum (generator m) w N) / N)
@@ -405,7 +427,8 @@ theorem MergingKeeps.hasSum_defect {m : ℝ → ℝ} (hm : MergingKeeps m) [Fint
     rw [sub_div]
   · rw [sub_self]
 
-/-- `∑_N |Ψ(N)| < ∞`, by Lemma 3′ for the family and for the one-letter family `(S)`. -/
+/-- `∑_N |Ψ(N)| < ∞`, by Lemma A.19(2) with the weight `1`, for the family and for the one-letter
+family `(S)`. -/
 theorem MergingKeeps.summable_defect {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι] [Nonempty ι]
     (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
     Summable fun N : ℕ => |generator m ((∑ i, w i) ^ N) - tupleSum (generator m) w N| := by
@@ -427,8 +450,8 @@ theorem MergingKeeps.summable_defect {m : ℝ → ℝ} (hm : MergingKeeps m) [Fi
         gcongr
         exact Finset.abs_sum_le_sum_abs _ _
 
-/-- **Theorem G(a)** of the record, additivity of the generator: for every family of at least
-two positive weights with a sum `S < 1`, `A_m(S) = ∑_j A_m(w_j)`. -/
+/-- The additivity in **Theorem 7.20(1)** of Paper II (Algebra) at main c21fa109 (ALG-180): for
+every family of at least two positive weights with a sum `S < 1`, `A_m(S) = ∑_j A_m(w_j)`. -/
 theorem MergingKeeps.generator_sum {m : ℝ → ℝ} (hm : MergingKeeps m) [Fintype ι]
     (hι : 2 ≤ Fintype.card ι) (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hS : ∑ i, w i < 1) :
     generator m (∑ i, w i) = ∑ i, generator m (w i) := by
@@ -472,7 +495,7 @@ theorem MergingKeeps.generator_sum {m : ℝ → ℝ} (hm : MergingKeeps m) [Fint
   simp only [hΨ, pow_one, tupleSum_one] at hΨ1
   linarith
 
-/-- **Theorem G(a)** of the record for two weights: `A_m(a + b) = A_m(a) + A_m(b)` for
+/-- The additivity in **Theorem 7.20(1)** for two weights: `A_m(a + b) = A_m(a) + A_m(b)` for
 `a, b > 0` with `a + b < 1`. -/
 theorem MergingKeeps.generator_add {m : ℝ → ℝ} (hm : MergingKeeps m) {a b : ℝ} (ha : 0 < a)
     (hb : 0 < b) (hab : a + b < 1) : generator m (a + b) = generator m a + generator m b := by
@@ -482,11 +505,12 @@ theorem MergingKeeps.generator_add {m : ℝ → ℝ} (hm : MergingKeeps m) {a b 
 
 /-! ## Additivity below one -/
 
-/-- Additivity on positive weights with a sum less than `1`, the additivity of Theorem G. -/
+/-- Additivity on positive weights with a sum less than `1`, the additivity of Theorem 7.20(1). -/
 def AdditiveBelowOne (A : ℝ → ℝ) : Prop :=
   ∀ a b : ℝ, 0 < a → 0 < b → a + b < 1 → A (a + b) = A a + A b
 
-/-- **Theorem G(a)**: the generator of a measurement that merging keeps is additive below one. -/
+/-- The additivity in **Theorem 7.20(1)**: the generator of a measurement that passes the test is
+additive below one. -/
 theorem MergingKeeps.additiveBelowOne {m : ℝ → ℝ} (hm : MergingKeeps m) :
     AdditiveBelowOne (generator m) :=
   fun _ _ ha hb hab => hm.generator_add ha hb hab

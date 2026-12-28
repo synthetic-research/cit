@@ -5,7 +5,7 @@ import TranscendentalSyntaxMathlib.ContractionSystems.RequiredPositionSeries
 /-!
 # Operators on the series of the configuration algebra
 
-Paper II (Algebra) at main 0e8f3800, Section 5, in a linear contraction system (Definition 3.1,
+Paper II (Algebra) at main c21fa109, Section 5, in a linear contraction system (Definition 3.1,
 ALG-013): the operators `E_{(τ,B),R}` and `E_{m,R}` of Definition 5.4 (ALG-045) act on the
 configuration algebra `Λ(𝕂)` (the paragraph after Lemma 3.2, ALG-014) and, coefficient by
 coefficient, on its series `Λ(𝕂)[[z]]`, where the statements of Section 5 are made. This file makes
@@ -19,7 +19,7 @@ the passage from `Λ(𝕂)` to the series once, for every statement of the secti
   into `W` maps `V[[z]]` into `W[[z]]`.
 * `typedAlgebra L` and `imageAlgebra R B`: `Λ_L`, the combinations of the classes of
   configurations with their types in `L`, and `Img_{B,R}`, those of the classes with no position
-  required on `B` (Definition 3.3, ALG-015). `conj_eq_iff`: an identity of operators on the
+  required on `B` (Definition 3.7, ALG-015). `conj_eq_iff`: an identity of operators on the
   formal combinations of classes, on the combinations of the classes in a set, is the same identity
   on `Λ(𝕂)`, on the elements supported there.
 * `algebraExpectationAt R τ B` and `algebraMultiplicityExpectation R m`: `E_{(τ,B),R}` and
@@ -149,7 +149,7 @@ noncomputable def typedAlgebra (L : Set Ty) : Submodule k K.ClassAlgebra :=
   K.supportedAlgebra {c | K.TypesIn L (K.rep c)}
 
 /-- `Img_{B,R}`: the combinations of the classes of configurations with no position required on
-`B` relative to `R`, the image of `cp_{B,R}` (Definition 3.3, ALG-015). -/
+`B` relative to `R`, the image of `cp_{B,R}` (Definition 3.7, ALG-015). -/
 noncomputable def imageAlgebra (R : Set Ty) (B : Set Sym) : Submodule k K.ClassAlgebra :=
   K.supportedAlgebra {c | K.Kept R B (K.rep c)}
 
@@ -318,7 +318,7 @@ theorem algebraMultiplicityExpectation_zero (h1 : K.TypesKept) (h2 : K.Natural) 
 
 variable [Infinite Pos]
 
-/-- **Theorem 5.7** (Paper II at main 0e8f3800, ALG-047), *Staging adds multiplicities*, on the
+/-- **Theorem 5.7** (Paper II at main c21fa109, ALG-047), *Staging adds multiplicities*, on the
 series `Λ(𝕂)[[z]]` of a linear contraction system that satisfies (C1), (C2) and (C4), with
 infinitely many positions: `E_{(τ',B'),R} E_{(τ,B),R} = E_{(τ + τ', B ∪ B'),R}`, the operators
 applied coefficientwise. -/
@@ -330,14 +330,14 @@ theorem coefficientwise_algebraExpectationAt_comp [CharZero k] (h1 : K.TypesKept
       coefficientwise (K.algebraExpectationAt R (τ + τ') (B ∪ B')) F := by
   rw [← coefficientwise_mul, K.algebraExpectationAt_mul_algebraExpectationAt h1 h2 h4]
 
-/-- **Theorem 5.7** (Paper II at main 0e8f3800, ALG-047) on the series `Λ(𝕂)[[z]]`:
+/-- **Theorem 5.7** (Paper II at main c21fa109, ALG-047) on the series `Λ(𝕂)[[z]]`:
 `E_{(0,∅),R}` is the identity. -/
 theorem coefficientwise_algebraExpectationAt_zero_empty (h1 : K.TypesKept) (h2 : K.Natural)
     (h4 : K.Staged) (R : Set Ty) (F : PowerSeries K.ClassAlgebra) :
     coefficientwise (K.algebraExpectationAt R 0 ∅) F = F := by
   rw [K.algebraExpectationAt_zero_empty h1 h2 h4, coefficientwise_one]
 
-/-- **Theorem 5.7, in particular** (Paper II at main 0e8f3800, ALG-047), on the series
+/-- **Theorem 5.7, in particular** (Paper II at main c21fa109, ALG-047), on the series
 `Λ(𝕂)[[z]]`: `E_{m',R} E_{m,R} = E_{m + m',R}` for all multiplicities `m` and `m'`. -/
 theorem coefficientwise_algebraMultiplicityExpectation_comp [CharZero k] (h1 : K.TypesKept)
     (h2 : K.Natural) (h4 : K.Staged) (R : Set Ty) (m m' : Sym → ℕ)
@@ -347,7 +347,7 @@ theorem coefficientwise_algebraMultiplicityExpectation_comp [CharZero k] (h1 : K
       coefficientwise (K.algebraMultiplicityExpectation R (m + m')) F := by
   rw [← coefficientwise_mul, K.algebraMultiplicityExpectation_mul h1 h2 h4]
 
-/-- **Theorem 5.7, in particular** (Paper II at main 0e8f3800, ALG-047), on the series
+/-- **Theorem 5.7, in particular** (Paper II at main c21fa109, ALG-047), on the series
 `Λ(𝕂)[[z]]`: `E_{0,R}` is the identity. -/
 theorem coefficientwise_algebraMultiplicityExpectation_zero (h1 : K.TypesKept) (h2 : K.Natural)
     (h4 : K.Staged) (R : Set Ty) (F : PowerSeries K.ClassAlgebra) :
