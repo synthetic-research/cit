@@ -70,10 +70,14 @@ any other kind that the preamble declares with `\newtheorem`):
 - `checks` and `notes`, from `keys.toml`.
 
 Paragraphs that carry a status comment without being numbered are listed
-apart, as claims in prose, with no id. Proofs that belong to no numbered
-environment, but whose title says what they prove (such as "Proof that the
-functor is faithful"), are listed as proofs of claims in prose, with their
-place and citations.
+apart, as claims in prose, with no id. The section of a claim in prose is
+that of the last heading before it in document order, following `\input`:
+the heading may be in the file that inputs the claim's file, or in a file
+input above the claim, so that a claim at the very top of a file has the
+section of the heading above the `\input` of that file. Proofs that belong
+to no numbered environment, but whose title says what they prove (such as
+"Proof that the functor is faithful"), are listed as proofs of claims in
+prose, with their place and citations.
 
 ## Status comments
 
