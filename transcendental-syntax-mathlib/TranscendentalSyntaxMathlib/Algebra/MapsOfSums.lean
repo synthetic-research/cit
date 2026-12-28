@@ -17,8 +17,8 @@ beside the context `V + W`.
   `GroupoidOver.Bundled.sumAssoc`, the same for bundled groupoids over `B`.
 
 The package declarations used are `GroupoidOver`, `MapOver` with its fields `functor` and `iso`,
-`MapOver.Keeps` with its fields `weight` and `degree`, `MapOver.id` and `GroupoidOver.Bundled`
-with its field `over` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
+`MapOver.Keeps` with its fields `weight` and `degree`, and `GroupoidOver.Bundled` with its field
+`over` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
 `GroupoidOver.sum` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`); and
 `GroupoidOver.Bundled.sum` (`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`). No core
 declaration is used.

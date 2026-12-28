@@ -16,7 +16,7 @@ proof of Corollary "The Gassmann obstruction" (STR-130) uses it: the presentatio
   (`GroupoidOver.oneIndexPair`), is `ρ(G)`.
 * `GroupoidOver.character_oneIndex_eq_iff`: **two presentations of one index over `L`, of one
   degree, have the same character exactly when `ρ(G)` and `ρ'(G')` are Gassmann equivalent in
-  `Aut(L)`**, the claim of the paragraph after Definition "Framed fibres and characters" for these
+  `Aut(L)`**, the claim on one class of the paragraph after Lemma `lem:cosets`, for these
   groupoids, through `character_eq_iff_isGassmannEquivalent_of_oneClass`;
   `GroupoidOver.characterSeries_oneIndex_eq`, the same character series.
 * `GroupoidOver.finite_setOf_degree_oneIndex`: it is finite in each degree.

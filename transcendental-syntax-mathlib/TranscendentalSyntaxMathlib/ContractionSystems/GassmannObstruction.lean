@@ -33,8 +33,8 @@ Readings of the paper's text, besides those of `Factoring.lean`, none of which c
 statement except the first, which is a departure until skeletal presentations are formalised:
 * "`X` and `X'` have skeletal presentations that differ only at one index `j_0`" is read as
   `X = U + V` and `X' = U' + V`, with `U` and `U'` the presentations of the index `j_0` alone
-  (`GroupoidOver.Bundled.oneIndex`) and `V` a groupoid over `R_k`, in place of the presentation of
-  the other indices: the decomposition `X = U + V`, `X' = U' + V` of the paper's proof of (2).
+  (`GroupoidOver.Bundled.oneIndex`) and `V` any groupoid over `R_k`, in place of the presentation
+  of the other indices: the decomposition `X = U + V`, `X' = U' + V` of the paper's proof of (2).
   That a skeletal presentation on the indices `{j_0} ∪ J'` is such a sum is not proved here.
 * `(X + W)_B` is read as `Int_σ((U + V) + W)` for a selection `σ`, the same for `X` and `X'`, as
   in `Factoring.lean`; the requirements, the same for `X` and `X'`, are not part of the groupoids.
@@ -57,12 +57,15 @@ of executions on all the symbols beside contexts free of `H`.
 
 Part (1) is proved in a stronger form than printed: the residuals of executions are the same
 along any map over `R_k` whose functor reaches every object up to isomorphism
-(`residuals_int_eq_of_essImage`), so that (1) holds for presentations that differ at several
-indices, in their groups, weights and degrees; the statement for one index follows by the maps
-from the presentation of `j_0` with the trivial group (`GroupoidOver.oneIndexMap`). The proof goes
-through the polynomial of execution: `Φ` is surjective on objects
-(`polyExtToInt_surjective`), and the extension of such a map reaches every object up to
-isomorphism (`GroupoidPolynomial.residuals_over_eq_of_essImage`). The paper's proof of (1) uses
+(`residuals_int_eq_of_essImage`). So (1) holds also for presentations with the same labelled
+lists that differ at several indices, as both receive such a map from the presentation with
+trivial groups; this consequence is by hand, as skeletal presentations are not formalised. The
+printed (1), which already allows any groups and weights at `j_0`, follows by the maps from the
+presentation of `j_0` with the trivial group (`GroupoidOver.oneIndexMap`); the degrees at `j_0` may
+differ too. The proof goes through the polynomial of execution: the extension of such a map along
+a polynomial reaches every object up to isomorphism, so that the extensions have the same
+residuals (`GroupoidPolynomial.residuals_over_eq_of_essImage`), and `Φ` is surjective on objects
+(`polyExtToInt_surjective`). The paper's proof of (1) uses
 Lemma `lem:orbit-stabiliser` instead: the interactions over `X + W` are those over the
 presentations with trivial groups. The proof of (2) is the paper's: the index `j_0` alone has the
 same character in `X` and in `X'` by Lemma `lem:cosets` with the frame `id_L`
