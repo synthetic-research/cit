@@ -216,6 +216,48 @@ A claim in a file of the appendix.
 % status: by hand, proof in the paper
 """
 
+# a claim in prose takes the list or the display that ends it, with the lines that
+# lead into it, as in Paper II (a paragraph with a list that holds a display) and
+# Paper IV (a lead-in and a display); the end of a proof ends the paragraph above
+MAIN_D = r"""\documentclass{article}
+\newtheorem{theorem}{Theorem}[section]
+\newenvironment{leftdisplay}{\[}{\]}
+\begin{document}
+\section{Five}
+
+\paragraph{Counts and weights.}\label{prop:counts}
+Let $\eta$ keep the identity classes. Then:
+\begin{enumerate}
+\item $\eta$ is an algebra homomorphism.
+\item For a programme $X$,
+  \begin{leftdisplay}
+  \eta Z(X) - \mu(X) = \sum_j c_j.
+  \end{leftdisplay}
+
+\item If moreover $X$ has weights $1$, the difference has
+  nonnegative coefficients.
+\end{enumerate}
+% status: by hand, proof in the paper
+So the cycle index carries the counts.
+
+When are finitely many tests enough? Take a sequent with $n$ atoms. So
+\begin{leftdisplay}
+t \le 3n + 9.
+\end{leftdisplay}
+% status: cited, [III] Corollary "Finite tests"
+This does not contradict the theorem.
+\begin{theorem}\label{thm:d}
+A theorem.
+\end{theorem}
+% status: by hand, proof in the paper
+\begin{proof}
+A proof.
+\end{proof}
+After the proof, a claim.
+% status: by hand, proof in the paper
+\end{document}
+"""
+
 LEAN = """namespace TranscendentalSyntax
 namespace Foo
 theorem bar : True := trivial
@@ -398,6 +440,47 @@ def main():
                    [('app.tex', 'B'), ('atop.tex', 'A'), ('body.tex', '1.1'),
                     ('main.tex', '1.1'), ('main.tex', 'A'), ('top.tex', '1')],
                    f'sections of claims in prose: {data["claims_in_prose"]}')
+
+            # a claim in prose takes the list or the display that ends it, with its
+            # lead-in, so that a change to the list or the display makes the
+            # generated files stale
+            write('tex/d/main.tex', MAIN_D)
+            write('tex/d/ledger/keys.toml', 'prefix = "D"\n')
+            code, out = run('build', 'tex/d')
+            expect(code == 0, f'build with lists and displays in claims fails: {out}')
+            data = json.load(open('tex/d/ledger/results.json', encoding='utf-8'))
+            claims = data['claims_in_prose']
+            expect([(c['line'], c['end_line']) for c in claims] == [(7, 18), (22, 25), (35, 35)],
+                   f'extent of claims in prose: {claims}')
+            expect(len(claims) == 3 and 'Then:' in claims[0]['statement']
+                   and 'nonnegative coefficients' in claims[0]['statement'],
+                   'a list with its lead-in')
+            expect(len(claims) == 3 and 'finitely many tests' in claims[1]['statement']
+                   and '3n + 9' in claims[1]['statement'], 'a display with its lead-in')
+            expect(len(claims) == 3 and claims[2]['statement'] == 'After the proof, a claim.',
+                   'the end of a proof ends the paragraph')
+            for was, now in (('nonnegative', 'nonpositive'), ('3n + 9', '3n + 8')):
+                write('tex/d/main.tex', MAIN_D.replace(was, now))
+                code, out = run('check', 'tex/d')
+                expect(code == 1 and 'run build' in out, f'a change of {was} to {now} passes')
+            write('tex/d/main.tex', MAIN_D)
+            code, out = run('check', 'tex/d')
+            expect(code == 0, f'check fails once the changes are undone: {out}')
+
+            # a status comment just after the end of a proof has no claim above it: the
+            # interval of its claim would end before it starts, and the build fails
+            write('tex/d/main.tex', MAIN_D.replace('After the proof, a claim.\n', ''))
+            code, out = run('build', 'tex/d')
+            expect(code == 1 and 'main.tex:35: status comment just after the begin or the end '
+                   'of an environment, with no claim in prose above it' in out,
+                   f'a status comment with a reversed interval passes: {out}')
+
+            # a claim in prose that holds only a label has an empty statement, and fails
+            write('tex/d/main.tex', MAIN_D.replace('After the proof, a claim.\n',
+                                                   '\\label{rem:empty}\n'))
+            code, out = run('build', 'tex/d')
+            expect(code == 1 and 'main.tex:36: status comment whose claim in prose is empty'
+                   in out, f'a claim with an empty statement passes: {out}')
 
             # a result without a status comment fails
             write('tex/p/main.tex', MAIN)

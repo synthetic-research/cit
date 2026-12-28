@@ -181,10 +181,14 @@ def label_macros(paths):
     return found
 
 
+def normalised(body, labels=LABEL_RE):
+    """A statement without its comments and labels, with single spaces."""
+    return ' '.join(labels.sub('', strip_comments(body)).split())
+
+
 def fingerprint(body, labels=LABEL_RE):
     """A hash of a statement that ignores comments, labels and spacing."""
-    text = labels.sub('', strip_comments(body))
-    return hashlib.sha256(' '.join(text.split()).encode()).hexdigest()[:16]
+    return hashlib.sha256(normalised(body, labels).encode()).hexdigest()[:16]
 
 
 def letters(n):
@@ -495,16 +499,34 @@ class Paper:
         return ' '.join(' '.join(parts).split()), taken
 
     def paragraph_before(self, path, no):
-        """The paragraph that ends just above the status comment at line no."""
+        """The paragraph that ends just above the status comment at line no.
+
+        An environment that ends inside the paragraph, such as a display or a
+        list, belongs to it whole, with the lines that lead into it: the scan
+        steps over the environment, from its end back to its begin, and goes on
+        above. The paragraph starts after a blank line, a comment, the begin of
+        an environment around it, or the end of a numbered environment, of a
+        proof or of the document."""
         lines = self.raw[path]
         k = no - 1                      # 0-based index of the status line
         if k < 1 or not lines[k - 1].strip() or lines[k - 1].lstrip().startswith('%'):
             return None
         start = k
-        while start > 0 and lines[start - 1].strip() \
-                and not lines[start - 1].lstrip().startswith('%') \
-                and not re.match(r'\s*\\(begin|end)\{', lines[start - 1]):
-            start -= 1
+        while start > 0:
+            above = lines[start - 1]
+            if not above.strip() or above.lstrip().startswith('%'):
+                break
+            m = re.match(r'\s*\\(begin|end)\s*\{([^}]*)\}', above)
+            if m is None:
+                start -= 1
+                continue
+            env = m.group(2).strip()
+            if m.group(1) == 'begin' or env in self.kinds or env in ('proof', 'document'):
+                break
+            opening = self._opening_line(lines, start - 1)
+            if opening is None:
+                break
+            start = opening
         status, taken = self._status_after(path, k)
         # the last heading before the claim in document order, which may be in
         # the file that inputs this one, or in a file input above the claim
@@ -518,6 +540,18 @@ class Paper:
                 'section': sec['number'] if sec else None,
                 'section_title': sec['title'] if sec else None,
                 'status': status, 'status_lines': taken, 'body': text}
+
+    def _opening_line(self, lines, j):
+        """The nearest line i at or above line j such that lines i to j begin as
+        many environments as they end, or more: the line that begins the
+        environment that ends on line j. None when there is none."""
+        depth = 0
+        for i in range(j, -1, -1):
+            for m in re.finditer(r'\\(begin|end)\s*\{', strip_comments(lines[i])):
+                depth += 1 if m.group(1) == 'end' else -1
+            if depth <= 0:
+                return i
+        return None
 
     def _label(self, label, path, line):
         st = self.state
@@ -726,6 +760,14 @@ def ledger(root, paper_dir, keys, lean):
         if claim is None:
             problems.append(f'{paper.rel(f)}:{no}: status comment that follows '
                             f'neither a numbered environment nor a paragraph')
+            continue
+        if claim['line'] > claim['end_line']:
+            problems.append(f'{paper.rel(f)}:{no}: status comment just after the begin or '
+                            f'the end of an environment, with no claim in prose above it')
+            continue
+        if not normalised(claim['body'], paper.label_re):
+            problems.append(f'{paper.rel(f)}:{no}: status comment whose claim in prose '
+                            f'is empty')
             continue
         for k in claim['status_lines']:
             taken.add((f, k))
