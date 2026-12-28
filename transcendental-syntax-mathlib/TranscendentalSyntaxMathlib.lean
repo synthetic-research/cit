@@ -1,4 +1,5 @@
 import TranscendentalSyntaxMathlib.Algebra.BurnsideCounts
+import TranscendentalSyntaxMathlib.Algebra.CardinalityProducts
 import TranscendentalSyntaxMathlib.Algebra.CategoriesOfElements
 import TranscendentalSyntaxMathlib.Algebra.CharacterInvariance
 import TranscendentalSyntaxMathlib.Algebra.Characters
