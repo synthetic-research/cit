@@ -10438,7 +10438,7 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_pin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 346
+     "line": 345
     },
     {
      "name": "Contraction.LinearContractionSystem.OnRankedLists",
@@ -10453,12 +10453,12 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_pin_of_eqv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 176
+     "line": 175
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_pin_of_not_eqv",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 155
+     "line": 154
     }
    ],
    "proofs": [
@@ -10510,27 +10510,27 @@
     {
      "name": "Contraction.LinearContractionSystem.contract_eq_mapDomain_halfPin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 530
+     "line": 548
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_sdiff_halfPin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 433
+     "line": 511
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_inst_eq_mapDomain_halfPin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 837
+     "line": 798
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_inst_sdiff_halfPin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 688
+     "line": 705
     },
     {
      "name": "Contraction.LinearContractionSystem.contract_mul_groundPin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/Pins.lean",
-     "line": 615
+     "line": 632
     }
    ],
    "proofs": [
