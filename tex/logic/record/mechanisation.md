@@ -220,8 +220,8 @@ dig ∘ m_I = !m_I ∘ m_I; at main `a5527dd5`, `Lists/AtOne/Cfg/Karoubi.lean`
 proves that Kar(Cfg) is closed. The status comments of Theorem 8.7 and
 Corollary 8.8 name the declarations of their rows at these commits.
 
-The row of Theorem 8.7 also gives declarations at the commit `9a701172` that
-adds `Lists/AtOne/Cfg/Splitting.lean` to `main`, and says so. There
+The row of Theorem 8.7 also gives declarations of
+`Lists/AtOne/Cfg/Splitting.lean`, which `main` gains at `9a701172`. There
 the module proves Steps 1 to 3 of the proof of Theorem 8.7 except (F3), on
 series at 1 in one set of symbols, for an interface with one symbol and its
 copies: the facts on the parts χ_n; splitting (F1), through the count of a
