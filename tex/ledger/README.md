@@ -75,9 +75,11 @@ just above its status comment. An environment that ends inside the
 paragraph, such as a display or a list, belongs to it whole, with the lines
 that lead into it, so that the fingerprint changes with the display or the
 list. The paragraph starts after a blank line, a comment, the `\begin` of an
-environment around it, or the `\end` of a numbered environment or of a
-proof. The section of a claim in prose is that of the last heading before it
-in document order, following `\input`: the heading may be in the file that
+environment around it, or the `\end` of a numbered environment, of a proof
+or of the document. Each line counts by its unmatched tags, with comments
+removed, so that an environment on one line belongs to the paragraph too.
+The section of a claim in prose is that of the last heading before it in
+document order, following `\input`: the heading may be in the file that
 inputs the claim's file, or in a file input above the claim, so that a claim
 at the very top of a file has the section of the heading above the `\input`
 of that file. Proofs that belong to no numbered environment, but whose title

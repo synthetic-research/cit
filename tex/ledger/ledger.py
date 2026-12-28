@@ -506,7 +506,9 @@ class Paper:
         steps over the environment, from its end back to its begin, and goes on
         above. The paragraph starts after a blank line, a comment, the begin of
         an environment around it, or the end of a numbered environment, of a
-        proof or of the document."""
+        proof or of the document. Each line counts by its unmatched tags, with
+        comments removed: an environment that begins and ends on one line is
+        stepped over, and an end after text leads back to its begin."""
         lines = self.raw[path]
         k = no - 1                      # 0-based index of the status line
         if k < 1 or not lines[k - 1].strip() or lines[k - 1].lstrip().startswith('%'):
@@ -516,12 +518,21 @@ class Paper:
             above = lines[start - 1]
             if not above.strip() or above.lstrip().startswith('%'):
                 break
-            m = re.match(r'\s*\\(begin|end)\s*\{([^}]*)\}', above)
-            if m is None:
+            # the line counts by its unmatched tags, with comments removed
+            opened, closed = [], []
+            for t in re.finditer(r'\\(begin|end)\s*\{([^}]*)\}', strip_comments(above)):
+                if t.group(1) == 'begin':
+                    opened.append(t.group(2).strip())
+                elif opened:
+                    opened.pop()
+                else:
+                    closed.append(t.group(2).strip())
+            if opened:
+                break
+            if not closed:
                 start -= 1
                 continue
-            env = m.group(2).strip()
-            if m.group(1) == 'begin' or env in self.kinds or env in ('proof', 'document'):
+            if any(e in self.kinds or e in ('proof', 'document') for e in closed):
                 break
             opening = self._opening_line(lines, start - 1)
             if opening is None:
