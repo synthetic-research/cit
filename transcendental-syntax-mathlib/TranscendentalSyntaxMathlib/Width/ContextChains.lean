@@ -22,8 +22,10 @@ solutions. The matchings `G_n` of the proposition, and its first claim, are in
 * **Values at the ends** (`Part.Values`): `x` and `z` are the values at the entry and at the exit
   of a part under one unifier of its equations. A join has the values `x` and `z` exactly when its
   parts have the values `x, y` and `y, z` for some `y` (`Part.values_join`): a unifier of the join
-  gives one to each part, and unifiers of the parts glue (`Part.glue`). Values are terms, and the
-  variables of each instance are its own (`slot`), so nothing needs renaming apart.
+  gives one to each part, and unifiers of the parts glue into one (`Part.glue`), which gives each
+  argument of each part its value under the unifier of that part (`Part.exists_unifier_join`).
+  Values are terms, and the variables of each instance are its own (`slot`), so nothing needs
+  renaming apart.
 * **Chains** (`Part.chain`, `Part.copyValues`): a part followed by `n` copies of another. Its
   values are those of the first part followed by `n` steps of those of the copied part
   (`Part.values_chain`).
@@ -341,9 +343,38 @@ theorem endValue_join_exit {p q : Part ι} {ρ : Nat → Term Symbol} {z : Term 
     rw [Term.subst_rename]
     exact h e he s₀ hs₀
 
+/-- **Unifiers of two parts glue into one of their join** (`glue`): when the value at the exit of
+`p` under `ρ₁` is that at the entry of `q` under `ρ₂`, the glued substitution solves the equations
+of the join, has the values of the parts at its ends, and gives each argument of each part its
+value under the unifier of that part. -/
+theorem exists_unifier_join {p q : Part ι} (hp : p.InRange) {ρ₁ ρ₂ : Nat → Term Symbol}
+    {x y z : Term Symbol} (h₁ : Solves (p.body.equations P) ρ₁)
+    (hx : EndValue P p.body p.entry ρ₁ x) (hy₁ : EndValue P p.body p.exit ρ₁ y)
+    (h₂ : Solves (q.body.equations P) ρ₂) (hy₂ : EndValue P q.body q.entry ρ₂ y)
+    (hz : EndValue P q.body q.exit ρ₂ z) :
+    ∃ σ, Solves ((p.join q).body.equations P) σ ∧
+      EndValue P (p.join q).body (p.join q).entry σ x ∧
+        EndValue P (p.join q).body (p.join q).exit σ z ∧
+          (∀ o s, p.body.argument P o = some s → s.subst σ = s.subst ρ₁) ∧
+            ∀ o s, q.body.argument P o = some s →
+              s.subst (fun v => σ (renameSlots (p.body.instances.length + ·) v)) =
+                s.subst ρ₂ := by
+  have e₁ : ∀ o s, p.body.argument P o = some s →
+      s.subst (glue p.body.instances.length ρ₁ ρ₂) = s.subst ρ₁ :=
+    fun _ _ hs => subst_glue_left hs ρ₁ ρ₂
+  have e₂ : ∀ o s, q.body.argument P o = some s →
+      s.subst (fun v => glue p.body.instances.length ρ₁ ρ₂
+        (renameSlots (p.body.instances.length + ·) v)) = s.subst ρ₂ :=
+    fun _ _ hs => subst_glue_right hs _ ρ₁ ρ₂
+  refine ⟨glue p.body.instances.length ρ₁ ρ₂, (solves_join_iff hp).mpr
+    ⟨(solves_congr e₁).mpr h₁, (solves_congr e₂).mpr h₂, fun e he f hf s t hs ht => ?_⟩,
+    (endValue_join_entry hp).mpr ((endValue_congr e₁).mpr hx),
+    endValue_join_exit.mpr ((endValue_congr e₂).mpr hz), e₁, e₂⟩
+  rw [e₁ _ _ hs, e₂ _ _ ht, hy₁ e he s hs, hy₂ f hf t ht]
+
 /-- **The values of a join**: `p.join q` has the values `x` and `z` exactly when `p` has the
 values `x` and `y`, and `q` the values `y` and `z`, for some `y`. A unifier of the join gives one
-to each part; unifiers of the parts glue (`glue`). -/
+to each part; unifiers of the parts glue into one (`exists_unifier_join`). -/
 theorem values_join {p q : Part ι} (hp : p.InRange) {x z : Term Symbol} :
     Values P (p.join q) x z ↔ ∃ y, Values P p x y ∧ Values P q y z := by
   constructor
@@ -353,18 +384,8 @@ theorem values_join {p q : Part ι} (hp : p.InRange) {x z : Term Symbol} :
     exact ⟨y, ⟨ρ, h₁, (endValue_join_entry hp).mp hx, hy₁⟩,
       ⟨_, h₂, hy₂, endValue_join_exit.mp hz⟩⟩
   · rintro ⟨y, ⟨ρ₁, h₁, hx, hy₁⟩, ρ₂, h₂, hy₂, hz⟩
-    have e₁ : ∀ o s, p.body.argument P o = some s →
-        s.subst (glue p.body.instances.length ρ₁ ρ₂) = s.subst ρ₁ :=
-      fun _ _ hs => subst_glue_left hs ρ₁ ρ₂
-    have e₂ : ∀ o s, q.body.argument P o = some s →
-        s.subst (fun v => glue p.body.instances.length ρ₁ ρ₂
-          (renameSlots (p.body.instances.length + ·) v)) = s.subst ρ₂ :=
-      fun _ _ hs => subst_glue_right hs _ ρ₁ ρ₂
-    refine ⟨glue p.body.instances.length ρ₁ ρ₂, (solves_join_iff hp).mpr
-      ⟨(solves_congr e₁).mpr h₁, (solves_congr e₂).mpr h₂, fun e he f hf s t hs ht => ?_⟩,
-      (endValue_join_entry hp).mpr ((endValue_congr e₁).mpr hx),
-      endValue_join_exit.mpr ((endValue_congr e₂).mpr hz)⟩
-    rw [e₁ _ _ hs, e₂ _ _ ht, hy₁ e he s hs, hy₂ f hf t ht]
+    obtain ⟨σ, hσ, hx', hz', -⟩ := exists_unifier_join hp h₁ hx hy₁ h₂ hy₂ hz
+    exact ⟨σ, hσ, hx', hz'⟩
 
 /-- **A join of parts whose links and ends lie at their instances** has its links and ends at its
 instances. -/

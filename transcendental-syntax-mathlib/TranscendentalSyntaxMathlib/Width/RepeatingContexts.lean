@@ -27,11 +27,11 @@ matchings `G_n` are made of, and their solutions, are in `Width/ContextChains.le
   of `n + 1` copies of `C`. So Proposition 7.19 "Route flows" (2) (RES-130), on flows
   (`powers_cover`), gives one finite list that covers, up to renaming, the pairs `μ_n` of all
   numbers of copies (`exists_coversCopies`).
-* **Periodicity**, the first part of the proof (`exists_copyValues_period`): for a list `M` that
+* **Periodicity**, as in the proof (`exists_copyValues_period`): for a list `M` that
   covers them, the values at the ends of two numbers of copies among `1, …, |M| + 1` are the same
   relation, by the pigeonhole principle (`exists_eq_of_cover`), and from there on the relations
   repeat (`copyValues_period`).
-* **Solvability**, the second part (`period_le_of_coversCopies`): the solvability of `G_n`
+* **Solvability**, as in the proof (`period_le_of_coversCopies`): the solvability of `G_n`
   depends on `n` only through the values at the ends of `n` copies, so it repeats too, with
   `n₀ + p ≤ |M| + 1`.
 
@@ -60,7 +60,8 @@ matchings `G_n` are made of, and their solutions, are in `Width/ContextChains.le
   pairs `μ_i` up to renaming plays its part (`CoversCopies`), and `powers_cover` gives one.
 * That `n₀`, `p` and the bound are computed from `A`, `B` and `C` is not formalised: the theorems
   state their existence, with `n₀ + p ≤ |M| + 1` for a list `M` that covers the pairs `μ_i`. The
-  second claim, on the least heights of the solvable `G_n`, is not formalised here.
+  second claim, on the least heights of the solvable `G_n`, is in
+  `Width/RepeatingContextHeights.lean`.
 
 Uses, from the core: `Interaction` with `instances`, `links`, `endpoints`, `literal`, `argument`,
 `equations`, `Solvable`, `mem_endpoints`, `argument_eq_some`, `inst_lt_of_literal_eq_some` and
@@ -125,7 +126,8 @@ theorem IsMatching.endpoint_lt {Γ : TranscendentalSyntax.Interaction ι}
 /-- **A context** (Paper IV, Section 7.8, before Proposition 7.17), with no tree required: a
 matching `C` with two different free occurrences, its top `τ` and its bottom `β`, whose literals
 are partners on `R`. The contexts of tree matchings of the proof of Proposition 7.17, on address
-trees, are `AddressTree.context` of `Width/TreeParts.lean`. -/
+trees, are `AddressTree.context` of `Width/TreeParts.lean`, contexts by
+`AddressTree.isContext_context` (`Width/RepeatingContextHeights.lean`). -/
 structure IsContext (P : ι → Clause Symbol) (R : Symbol → Prop)
     (C : TranscendentalSyntax.Interaction ι) (τ β : Occurrence) : Prop where
   /-- `C` is a matching. -/
@@ -532,8 +534,8 @@ theorem copyValues_period {c : Part ι} {n₀ p : Nat}
     rw [show n + 1 + p = n + p + 1 by omega, Part.copyValues_succ', Part.copyValues_succ']
     exact exists_congr fun w => and_congr_left' (ih x w)
 
-/-- **Periodicity**, the first part of the proof of Proposition 7.18 (RES-121): for a list `M`
-that covers the pairs `μ_n` up to renaming, there are `n₀ ≥ 1` and `p ≥ 1` with
+/-- **Periodicity**, the paragraph "Periodicity" of the proof of Proposition 7.18 (RES-121): for a
+list `M` that covers the pairs `μ_n` up to renaming, there are `n₀ ≥ 1` and `p ≥ 1` with
 `n₀ + p ≤ |M| + 1` such that, for `n ≥ n₀`, `n + p` copies of `C` have the values of `n` copies
 at their ends, that is, `μ_{n+p} = μ_n` up to renaming. -/
 theorem exists_copyValues_period {C : TranscendentalSyntax.Interaction ι} {τ β : Occurrence}
@@ -565,7 +567,7 @@ theorem exists_copyValues_period {C : TranscendentalSyntax.Interaction ι} {τ �
   exact ⟨i + 1, by omega, j - i, by omega, by omega, fun n hn => copyValues_period hper n hn⟩
 
 /-- **Proposition 7.18 "Repeating one context", first claim, with a bound** (RES-121), by the
-second part of its proof, "Solvability": for a list `M` that covers the pairs `μ_n` up to
+paragraph "Solvability" of its proof: for a list `M` that covers the pairs `μ_n` up to
 renaming, there are `n₀ ≥ 1` and `p ≥ 1` with `n₀ + p ≤ |M| + 1` such that, for `n ≥ n₀`,
 `G_{n+p}` is solvable exactly when `G_n` is. -/
 theorem period_le_of_coversCopies {A C B : TranscendentalSyntax.Interaction ι}

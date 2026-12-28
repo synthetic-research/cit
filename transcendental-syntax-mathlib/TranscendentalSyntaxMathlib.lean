@@ -527,6 +527,7 @@ import TranscendentalSyntaxMathlib.Width.RecordLows
 import TranscendentalSyntaxMathlib.Width.Regions
 import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
 import TranscendentalSyntaxMathlib.Width.RenamingApart
+import TranscendentalSyntaxMathlib.Width.RepeatingContextHeights
 import TranscendentalSyntaxMathlib.Width.RepeatingContexts
 import TranscendentalSyntaxMathlib.Width.ResidualCounts
 import TranscendentalSyntaxMathlib.Width.ResidualWitness
