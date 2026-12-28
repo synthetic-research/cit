@@ -56,17 +56,18 @@ system, on the class algebra `Λ(𝕂)` over a field of characteristic `0`, with
   (`GroupoidOver.famLinkFactor_indicator_add` and
   `GroupoidOver.connectedValued_indicator_add_weight`).
 
-The package declarations used are `Selection` and `IsFree`
+The package declarations used are `Selection` with the fields `marks` and `required`, and `IsFree`
 (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `locExp` and
 `locExp_apply_of_apply_eq_zero` (`TranscendentalSyntaxMathlib/Algebra/Exponential.lean`);
 `seriesExp` and `seriesLog` (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`);
-`ValuedGroupoid.weight` and `constantCoeff_series`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `GroupoidOver.weight` and `degree`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `ValuedGroupoid.algebraSeries`
-(`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`); `IndexedFamily` with `member`
-(`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`); `IndexedFamily.MarkedPairs` with
-`pairs` (`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`); `TypesKept`, `Natural`,
-`Local`, `Staged`, `contract`, `one` and `positions_one`
+`ValuedGroupoid.constantCoeff_series` and the field `ValuedGroupoid.weight`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); the fields `GroupoidOver.weight` and
+`degree` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `ValuedGroupoid.algebraSeries`
+(`TranscendentalSyntaxMathlib/Algebra/FibredSeries.lean`); `IndexedFamily` with the field `member`
+(`TranscendentalSyntaxMathlib/Algebra/IndexedFamilies.lean`); `IndexedFamily.PairProperty.connected`
+and the field `IndexedFamily.MarkedPairs.pairs`
+(`TranscendentalSyntaxMathlib/Algebra/FamilyComponents.lean`); `LinearContractionSystem` with
+the fields `contract`, `one` and `positions_one`, and `TypesKept`, `Natural`, `Local` and `Staged`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionSystem.lean`); `edgeSymbol`, `edge`,
 `EdgeOn`, `typesOn`, `weighted`, `weighted_add`, `weighted_pow_single_eq_zero`,
 `locallyNilpotent_weighted`, `forced`, `free`, `forcedWeight`, `freeWeight`,
@@ -79,8 +80,8 @@ The package declarations used are `Selection` and `IsFree`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean`);
 `classMultiplicityExpectation`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ExactConditions.lean`); `MultiplicityOperators`
-with `expectation`, `operator`, `multiplicityExpectation`, `execution`, `execution_zero`,
-`execution_execution`, `foldl_execution`, `execution_stages`, `execution_comm` and
+with its fields, `expectation`, `operator`, `multiplicityExpectation`, `execution`,
+`execution_zero`, `execution_execution`, `foldl_execution`, `execution_stages`, `execution_comm` and
 `execution_execution_indicator`, and `MultiplicityOperators.indicator`, `support_indicator`,
 `support_add_nat` and `coefficientwise`
 (`TranscendentalSyntaxMathlib/ContractionSystems/MultiplicityOperators.lean`);
