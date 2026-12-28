@@ -36,7 +36,8 @@ state is read on the relation of the word, with no unification:
   (`stateCover_stateList`). The least length of a cover is the number `ν` of the theorem.
 
 Uses, from the core: `ResourcePath.Path`, `realizes`, `allRules`, `Path.allRules_mono`;
-`GroundBasis.Instance`, `symbols`; `ResourceAlphabet.Over`, `enumerate`, `enumerate_complete`,
+`GroundBasis.Instance`, `symbols`, `replaceSymbol`, `replaceSymbol_subst`,
+`not_mem_symbols_replaceSymbol`; `ResourceAlphabet.Over`, `enumerate`, `enumerate_complete`,
 `code`, `code_bound`, `code_lookup`, `rename_inverse_on`, `symbols_rename`,
 `occurrences_length`, `holes_le_nodes`; `ResourceOverlay.Disjoint`, `occurrences`, `holes`;
 `ResourceInteraction.height_rename`; `ProtectedFork.height`; `Term.rename`, `Term.subst_rename`,
@@ -133,37 +134,6 @@ theorem disjoint_iff_of_flowOf {p : Path Symbol} {a b : Term Symbol} (hf : FlowO
 section Symbols
 
 variable [DecidableEq Symbol]
-
-/-- The term with every occurrence of the symbol `s` replaced by the term `t`. -/
-def replaceSymbol (s : Symbol) (t : Term Symbol) : Term Symbol → Term Symbol
-  | .var x => .var x
-  | .symbol a => if a = s then t else .symbol a
-  | .pair a b => .pair (replaceSymbol s t a) (replaceSymbol s t b)
-
-/-- Replacing a symbol that a term avoids commutes with substituting into the term. -/
-theorem replaceSymbol_subst (s : Symbol) (t : Term Symbol) (ρ : Nat → Term Symbol) :
-    ∀ r : Term Symbol, s ∉ symbols r →
-      replaceSymbol s t (r.subst ρ) = r.subst fun x => replaceSymbol s t (ρ x)
-  | .var _, _ => rfl
-  | .symbol a, h => by
-    have ha : a ≠ s := fun e => h (by simp [symbols, e])
-    simp [replaceSymbol, ha]
-  | .pair a b, h => by
-    simp only [symbols, List.mem_append, not_or] at h
-    simp only [Term.subst_pair, replaceSymbol]
-    rw [replaceSymbol_subst s t ρ a h.1, replaceSymbol_subst s t ρ b h.2]
-
-theorem not_mem_symbols_replaceSymbol (s : Symbol) (x : Nat) :
-    ∀ r : Term Symbol, s ∉ symbols (replaceSymbol s (.var x) r)
-  | .var _ => by simp [replaceSymbol, symbols]
-  | .symbol a => by
-    by_cases h : a = s
-    · simp [replaceSymbol, h, symbols]
-    · simp only [replaceSymbol, h, ite_false, symbols, List.mem_singleton]
-      exact fun e => h e.symm
-  | .pair a b => by
-    simp only [replaceSymbol, symbols, List.mem_append, not_or]
-    exact ⟨not_mem_symbols_replaceSymbol s x a, not_mem_symbols_replaceSymbol s x b⟩
 
 /-- A path whose flows avoid the symbol `s` realizes, with every pair, the pair with `s`
 replaced by any term. -/

@@ -41,7 +41,8 @@ solutions `σ` with `ε_Γ(σ) ∈ Gr_K(Γ)`. By Proposition 6.8(1), (2) and (4)
 product (`card_orbits_maps_prod` and its two cases, `BurnsideCounts.lean`) gives the count.
 
 * `LabelledProgramme.parameterPerm` and `hiddenPerm`: `α ↦ μ_α`, homomorphisms from `Aut Γ` to the
-  permutations of `Par(Γ)` and of the hidden parameters; `finite_aut`: `Aut Γ` is finite.
+  permutations of `Par(Γ)` and of the hidden parameters; `parametersMulAction` and
+  `hiddenParametersMulAction`: the actions of `Aut Γ` on them; `finite_aut`: `Aut Γ` is finite.
 * `residualGroundSubstOfFlat_map` and `residualGroundSubstsOfFlat`: **the natural transformation
   `ε : Sol_U ⇒ Gr_U ∘ res`**, the first clause of Theorem 6.7(4) with `U`;
   `residualGroundSubstsOfFlat_smul`: `ε_Γ` commutes with `Aut Γ`.
@@ -49,8 +50,9 @@ product (`card_orbits_maps_prod` and its two cases, `BurnsideCounts.lean`) gives
   residual of `Γ^σ` is a variant of `res(Γ)[ε_Γ(σ)]`; `residualVariantSolutions`: the `σ` with
   `ε_Γ(σ) ∈ Gr_K(Γ)`.
 * `parametersSplitEquiv`, `groundSolutionsSplitEquiv` and `residualVariantSolutionsEquiv`: ground
-  solutions as pairs; `groundSolutionsSplitEquiv_smul` and `residualVariantSolutionsEquiv_smul`: the
-  action on the pairs.
+  solutions as pairs; `parametersEquivOfFlat_symm_smul`: `σ = θν ↦ ν` carries the action on
+  `Sol_U(Γ)` to `ν ↦ ν ∘ μ_α⁻¹`; `groundSolutionsSplitEquiv_smul` and
+  `residualVariantSolutionsEquiv_smul`: the action on the pairs.
 * `groundClassResidual` and `groundClassesResidualEquiv`: the classes as orbits.
 * `card_groundClasses_residual`: **Proposition 6.12(2), the count**;
   `card_groundClasses_residual_eq_pow_iff` and `card_groundClasses_residual_eq_card_iff`: **its two
@@ -144,6 +146,11 @@ theorem hiddenPerm_apply (Γ : X.InteractionGroupoid B R) (α : Aut Γ)
     (X.hiddenPerm Γ α w : ℕ) =
       X.parameterRenaming α.asIso.hom.hom Γ.val.1.pairs Γ.val.1.pairs w :=
   rfl
+
+/-- The action of `Aut Γ` on `Par(Γ)` through `μ` (`parameterPerm`), used as a local instance. -/
+noncomputable abbrev parametersMulAction (Γ : X.InteractionGroupoid B R) :
+    MulAction (Aut Γ) (X.parameters Γ.obj Γ.val.1.pairs) :=
+  MulAction.compHom _ (X.parameterPerm Γ)
 
 /-- The action of `Aut Γ` on the hidden parameters through `μ`, used as a local instance. -/
 noncomputable abbrev hiddenParametersMulAction (Γ : X.InteractionGroupoid B R) :
@@ -290,36 +297,43 @@ theorem groundSolutionsSplitEquiv_snd (hX : X.Flat) (hU : X.IsFiniteUniverse U)
     (X.groundSolutionsSplitEquiv hX hU Γ σ).2 = (X.residualGroundSubstsOfFlat B R hX hU).app Γ σ :=
   rfl
 
-attribute [local instance] autMulAction arrowAction hiddenParametersMulAction
+attribute [local instance] autMulAction arrowAction parametersMulAction
+  hiddenParametersMulAction
 
-/-- **The bijection carries the action of `h` to `(a, ν') ↦ (a ∘ μ_h⁻¹, Gr_U(res(h))(ν'))`**
-(the proof of Proposition 6.12(2)): by `Sol_U(h)(θν) = θ(ν ∘ μ_h⁻¹)`
-(`groundSolutions_map_parametersEquivOfFlat`) on the first component, and by the naturality of `ε`
-on the second. -/
-theorem groundSolutionsSplitEquiv_smul (hX : X.Flat) (hU : X.IsFiniteUniverse U)
+/-- **`σ = θν ↦ ν` carries the action of `α` on `Sol_U(Γ)` to `ν ↦ ν ∘ μ_α⁻¹`** (Proposition
+6.8(4) with `U`): `Sol_U(α)(θν) = θ(ν ∘ μ_α⁻¹)` (`groundSolutions_map_parametersEquivOfFlat`). -/
+theorem parametersEquivOfFlat_symm_smul (hX : X.Flat) (hU : X.IsFiniteUniverse U)
     (Γ : X.InteractionGroupoid B R) (α : Aut Γ) (σ : (X.groundSolutions U B R).obj Γ) :
-    X.groundSolutionsSplitEquiv hX hU Γ (α • σ) = α • X.groundSolutionsSplitEquiv hX hU Γ σ := by
-  refine Prod.ext ?_ (X.residualGroundSubstsOfFlat_smul hX hU Γ α σ)
+    (parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ) (X.solvable_of_mem Γ)).symm
+        (α • σ) =
+      α • (parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ)
+        (X.solvable_of_mem Γ)).symm σ := by
   let pe := parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ) (X.solvable_of_mem Γ)
   obtain ⟨ν, hν⟩ := pe.surjective σ
   have e₁ : pe.symm (α • σ) = ν ∘ (X.parameterPerm Γ α).symm := by
     have := congrArg pe.symm (groundSolutions_map_parametersEquivOfFlat hX hU α.asIso.hom ν)
     rw [Equiv.symm_apply_apply, hν] at this
     exact this
-  have e₂ : X.groundSolutionsSplitEquiv hX hU Γ σ =
-      X.parametersSplitEquiv U Γ.obj Γ.val.1.pairs ν := by
-    rw [← hν]
-    exact congrArg (X.parametersSplitEquiv U Γ.obj Γ.val.1.pairs) (pe.symm_apply_apply ν)
-  have e₃ : X.groundSolutionsSplitEquiv hX hU Γ (α • σ) =
-      X.parametersSplitEquiv U Γ.obj Γ.val.1.pairs (ν ∘ (X.parameterPerm Γ α).symm) :=
-    congrArg (X.parametersSplitEquiv U Γ.obj Γ.val.1.pairs) e₁
+  have e₂ : pe.symm σ = ν := by
+    rw [← hν, Equiv.symm_apply_apply]
   have hinv : (X.parameterPerm Γ α).symm = X.parameterPerm Γ α⁻¹ := by
     rw [map_inv, Equiv.Perm.inv_def]
-  rw [e₂, e₃]
-  funext w
-  refine congrArg ν (Subtype.ext ?_)
-  rw [hinv]
+  refine e₁.trans ?_
+  rw [e₂, hinv]
   rfl
+
+/-- **The bijection carries the action of `h` to `(a, ν') ↦ (a ∘ μ_h⁻¹, Gr_U(res(h))(ν'))`**
+(the proof of Proposition 6.12(2)): by `parametersEquivOfFlat_symm_smul` on the first component,
+and by the naturality of `ε` on the second. -/
+theorem groundSolutionsSplitEquiv_smul (hX : X.Flat) (hU : X.IsFiniteUniverse U)
+    (Γ : X.InteractionGroupoid B R) (α : Aut Γ) (σ : (X.groundSolutions U B R).obj Γ) :
+    X.groundSolutionsSplitEquiv hX hU Γ (α • σ) = α • X.groundSolutionsSplitEquiv hX hU Γ σ := by
+  refine Prod.ext ?_ (X.residualGroundSubstsOfFlat_smul hX hU Γ α σ)
+  refine (congrArg (fun ν => (X.parametersSplitEquiv U Γ.obj Γ.val.1.pairs ν).1)
+    (X.parametersEquivOfFlat_symm_smul hX hU Γ α σ)).trans ?_
+  funext w
+  exact congrArg ((parametersEquivOfFlat hX hU Γ.val.2.1 (admissible_univ Γ)
+    (X.solvable_of_mem Γ)).symm σ) (Subtype.ext rfl)
 
 variable (U) in
 /-- **`Sol_U(Γ)` over `Gr_K(Γ)` as pairs**: the bijection of `groundSolutionsSplitEquiv`, restricted
