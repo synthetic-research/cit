@@ -35,7 +35,12 @@ statement except the first, which is a departure until skeletal presentations ar
   `X = U + V` and `X' = U' + V`, with `U` and `U'` the presentations of the index `j_0` alone
   (`GroupoidOver.Bundled.oneIndex`) and `V` any groupoid over `R_k`, in place of the presentation
   of the other indices: the decomposition `X = U + V`, `X' = U' + V` of the paper's proof of (2).
-  That a skeletal presentation on the indices `{j_0} ∪ J'` is such a sum is not proved here.
+  In Paper I, `X` and `X'` are programmes that have such presentations, so that `X` is equivalent
+  over `R_k`, keeping weights and degrees, to such a sum, and `X'` to the other; the paper's proof
+  identifies a programme with its skeletal presentation, through Lemma "Execution respects
+  equivalence" (STR-037). That identification is by hand until skeletal presentations are
+  formalised; the transport of residuals and counts along such an equivalence is in Lean
+  (`residuals_int_eq_of_essImage`, `intMap_isEquivalence`, `GroupoidOver.classesOverEquiv`).
 * `(X + W)_B` is read as `Int_σ((U + V) + W)` for a selection `σ`, the same for `X` and `X'`, as
   in `Factoring.lean`; the requirements, the same for `X` and `X'`, are not part of the groupoids.
 * The residuals of a groupoid over `R_k` are `GroupoidOver.residuals`, the configurations with a
@@ -47,7 +52,9 @@ statement except the first, which is a departure until skeletal presentations ar
 * The configuration `K` of the paper is named `L'` in (2), as `K` names the contraction system and
   `L` the list of the index `j_0`.
 
-By hand remain: (3) itself, the same weights, which needs Theorem "Weights"(2), by hand at main
+By hand remain: the identification of `X` and `X'` with the sums `U + V` and `U' + V`, through
+Lemma "Execution respects equivalence" (STR-037), until skeletal presentations are formalised;
+(3) itself, the same weights, which needs Theorem "Weights"(2), by hand at main
 c21fa109, so that only its remark is in Lean; the stellar form, through Lemma "The stellar
 reading", as for Corollary "Characters of executions"; "the same holds under completeness", for
 the requirements and the completions, as in Corollary "Factoring"; and the consequences for the
@@ -57,27 +64,30 @@ of executions on all the symbols beside contexts free of `H`.
 
 Part (1) is proved in a stronger form than printed: the residuals of executions are the same
 along any map over `R_k` whose functor reaches every object up to isomorphism
-(`residuals_int_eq_of_essImage`). So (1) holds also for presentations with the same labelled
-lists that differ at several indices, as both receive such a map from the presentation with
-trivial groups; this consequence is by hand, as skeletal presentations are not formalised. The
+(`residuals_int_eq_of_essImage`). So (1) holds also for skeletal presentations with the same
+labelled lists that differ at any number of indices at once, in their groups, weights and degrees,
+as both receive such a map from the presentation with trivial groups; this consequence is by hand
+until skeletal presentations are formalised. One index at a time, with finitely many indices and
+equal degrees, it already follows from the printed (1); what is new is any number of indices at
+once, any degrees, and any essentially surjective map. The
 printed (1), which already allows any groups and weights at `j_0`, follows by the maps from the
 presentation of `j_0` with the trivial group (`GroupoidOver.oneIndexMap`); the degrees at `j_0` may
 differ too. The proof goes through the polynomial of execution: the extension of such a map along
 a polynomial reaches every object up to isomorphism, so that the extensions have the same
 residuals (`GroupoidPolynomial.residuals_over_eq_of_essImage`), and `Φ` is surjective on objects
 (`polyExtToInt_surjective`). The paper's proof of (1) uses
-Lemma `lem:orbit-stabiliser` instead: the interactions over `X + W` are those over the
+Lemma `lem:orbit-stabiliser` (STR-185) instead: the interactions over `X + W` are those over the
 presentations with trivial groups. The proof of (2) is the paper's: the index `j_0` alone has the
-same character in `X` and in `X'` by Lemma `lem:cosets` with the frame `id_L`
+same character in `X` and in `X'` by Lemma `lem:cosets` (STR-126) with the frame `id_L`
 (`GroupoidOver.characterSeries_oneIndex_eq`), and Corollary "Factoring"(2), with the context
 `V + W` (`mk_classesOver_int_sum_congr`), gives the counts of `Int_σ(U + (V + W))`, carried to
 `Int_σ((U + V) + W)` along the associativity map by Lemma "Maps and equivalences"(3)
 (`intMap_isEquivalence`) and the bijection of the classes that an equivalence gives
 (`GroupoidOver.classesOverEquiv`).
 
-The package declarations used are `GroupoidOver.Bundled` with its field `over`, `MapOver` with
-its field `functor`, `MapOver.id` and `MapOver.Keeps` with its field `degree`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
+The package declarations used are `GroupoidOver` with its field `degree`, `GroupoidOver.Bundled`
+with its field `over`, `MapOver` with its field `functor`, `MapOver.id` and `MapOver.Keeps` with
+its field `degree` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
 `IsGassmannEquivalent` and `GroupoidOver.classesOver`
 (`TranscendentalSyntaxMathlib/Algebra/Characters.lean`); `GroupoidOver.Bundled.sum`
 (`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`); `GroupoidOver.classesOverEquiv`

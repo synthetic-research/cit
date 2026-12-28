@@ -24,7 +24,8 @@ two sets are equal.
 
 The package declarations used are `GroupoidOver` with its field `proj`, and `MapOver` with its
 fields `functor` and `iso` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`);
-`GroupoidPolynomial` and `GroupoidPolynomial.Extension.over` and `GroupoidPolynomial.Extension.map`
+`GroupoidPolynomial` (`TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean`);
+`GroupoidPolynomial.Extension.over` and `GroupoidPolynomial.Extension.map`
 (`TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean`); and
 `GroupoidPolynomial.Extension.mem_essImage_mapFunctor`
 (`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`). No core declaration is used.

@@ -16,8 +16,8 @@ proof of Corollary "The Gassmann obstruction" (STR-130) uses it: the presentatio
   (`GroupoidOver.oneIndexPair`), is `ρ(G)`.
 * `GroupoidOver.character_oneIndex_eq_iff`: **two presentations of one index over `L`, of one
   degree, have the same character exactly when `ρ(G)` and `ρ'(G')` are Gassmann equivalent in
-  `Aut(L)`**, the claim on one class of the paragraph after Lemma `lem:cosets`, for these
-  groupoids, through `character_eq_iff_isGassmannEquivalent_of_oneClass`;
+  `Aut(L)`**, the claim on one class of the paragraph after Lemma `lem:cosets` (STR-126), for
+  these groupoids, through `character_eq_iff_isGassmannEquivalent_of_oneClass`;
   `GroupoidOver.characterSeries_oneIndex_eq`, the same character series.
 * `GroupoidOver.finite_setOf_degree_oneIndex`: it is finite in each degree.
 * `GroupoidOver.oneIndexMap`: the map over `B` between presentations of one index over `L` of a
@@ -39,10 +39,10 @@ The package declarations used are `GroupoidOver` with its fields `proj`, `weight
 `over`, and `MapOver` with its fields `functor` and `iso`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `IsoClasses`, `isoClass` and
 `isoClass_out` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); and
-`IsGassmannEquivalent`, `IsGassmannEquivalent.natCard_eq`, `GroupoidOver.FramedPair`,
-`GroupoidOver.framedImage`, `GroupoidOver.mem_framedImage_iff`, `GroupoidOver.character`,
-`GroupoidOver.characterSeries`, `GroupoidOver.coeff_characterSeries`,
-`GroupoidOver.character_eq_iff_isGassmannEquivalent_of_oneClass` and the instance `instFiniteAut`
+`IsGassmannEquivalent`, `IsGassmannEquivalent.natCard_eq`, `GroupoidOver.FramedPair` with its
+fields `obj` and `frame`, `GroupoidOver.framedImage`, `GroupoidOver.mem_framedImage_iff`,
+`GroupoidOver.character`, `GroupoidOver.characterSeries`, `GroupoidOver.coeff_characterSeries`
+and `GroupoidOver.character_eq_iff_isGassmannEquivalent_of_oneClass`
 (`TranscendentalSyntaxMathlib/Algebra/Characters.lean`). No core declaration is used.
 -/
 
