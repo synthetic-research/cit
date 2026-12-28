@@ -28,12 +28,14 @@ and `L`, and every groupoid `X` over `R_k^L`.
   `Int_{(A ∪ B, Q'')}(X) = Int_{(A ∪ B, R₂)}(X)`, every mark of an expansion is `1`
   (`expand_c_eq_one`), and `Θ` is an equivalence onto `Int_{(A ∪ B, R₂)}(X)`
   (`stagingMap_isEquivalence`).
-* Each conclusion of (i) needs one condition only: the identification needs (a) alone
-  (`intAgree`); every mark of an expansion is `1`, and `Θ` is an equivalence onto
-  `Int_{(A ∪ B, Q'')}(X)`, under (b) alone (`expand_c_eq_one`,
+* Each conclusion of (i) needs one condition only: `staging_of_conditionA`, the identification
+  under (a) alone (`intAgree`); and `staging_of_coveringOn`, under (b) alone, every mark of an
+  expansion is `1`, and `Θ` is an equivalence onto `Int_{(A ∪ B, Q'')}(X)` (`expand_c_eq_one`,
   `stagingTheta_isEquivalence_of_coveringOn`).
 * `stagingTheta_isEquivalence_of_genericOver`: `Θ` is an equivalence at every groupoid over
-  `R_k^L` if it is one at the generic `R_k^L`, as for `U_σ` in Proposition 4.20(3).
+  `R_k^L` if it is one at the generic `R_k^L`, as for `U_σ` in Proposition 4.20(3);
+  `stagingTheta_isEquivalence_genericOver_iff`: exactly when, for the groupoids over `R_k^L` in
+  the universes of `R_k^L`.
 
 Readings of the paper's text, besides those of `ComparingSelections.lean` in this folder:
 * The selection `(A, R)` of a set of symbols `A` and a set of types `R` is
@@ -46,9 +48,12 @@ Readings of the paper's text, besides those of `ComparingSelections.lean` in thi
 * "Every mark of an expansion is `1`" is read for the expansions `Expand(Γ)` of the objects `Γ` of
   `Int_{(B, R₂)}(Int_{(A, R₁)}(X))`, at the links of `Expand(Γ)`.
 
-By hand remain (ii), which rests on Proposition 4.20(4), and the programme form of the theorem
-beyond programmes whose clauses carry no groups, which reads programmes as contraction systems
-through Lemma "The stellar reading" and Corollary "Sums".
+By hand remain (ii), which rests on Proposition 4.20(4); the programme form of the theorem beyond
+programmes whose clauses carry no groups, which reads programmes as contraction systems through
+Lemma "The stellar reading" and Corollary "Sums"; and, for programmes whose clauses carry no
+groups, the equivalence over `Rc` on isomorphisms (Lean compares the residuals of objects), the
+composites isomorphic to the identities by renamings of instances alone, and the consequences
+`(X_A)_B ≃ X_{A ∪ B}` and `X_∅ ≃ X`.
 
 The proof is the paper's: `σ` requires `Q''` and has the support `(A ∪ B, Q'')`, so `Θ` is a map
 over `R_k` that keeps weights and degrees, by Theorem 4.18 and Proposition 4.20(2); by (a),
@@ -74,8 +79,8 @@ of selections, `IsFree` and `Selection.freeMarks`
 `AgreeOn`, `SimpleOn`, `simpleOn_iff`, `OverTypes`, `intAgree`, `intAgree_pos`, `intAgree_keeps`,
 `intAgree_bijective`, `intAgree_isEquivalence`, `forgetMarks`, `forgetMarks_keeps`,
 `forgetMarks_isEquivalence`, `MarksAtMostOne`, `Execution.c_le_one_of_marksAtMostOne`,
-`marksAtMostOne_of_full`, `marksAtMostOne_of_simpleOn`, `genericOver` and
-`marksAtMostOne_of_genericOver`
+`marksAtMostOne_of_full`, `marksAtMostOne_of_simpleOn`, `genericOver`, `overTypes_genericOver`
+and `marksAtMostOne_of_genericOver`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ComparingSelections.lean`).
 No core declaration is used.
 -/
@@ -329,6 +334,16 @@ theorem stagingTheta_isEquivalence_of_genericOver (hX : OverTypes L X)
   exact K.stagingTheta_isEquivalence h1 h2 h3 h4
     (marksAtMostOne_of_genericOver h2 hX (marksAtMostOne_of_full h2 hF.full))
 
+/-- `Θ` is an equivalence at the generic groupoid `R_k^L` exactly when it is one at every groupoid
+over `R_k^L` in the universes of `R_k^L`, of which `R_k^L` is one
+(`stagingTheta_isEquivalence_of_genericOver`). -/
+theorem stagingTheta_isEquivalence_genericOver_iff :
+    (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B (genericOver K L)).functor.IsEquivalence ↔
+      ∀ X : GroupoidOver.{u, v, w, w', max (u + 1) v, u} K, OverTypes L X →
+        (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).functor.IsEquivalence :=
+  ⟨fun h _ hX => K.stagingTheta_isEquivalence_of_genericOver h1 h2 h3 h4 hX h,
+    fun h => h _ (overTypes_genericOver L)⟩
+
 /-- **Theorem 4.24(i)**, the map: `Θ`, read into `Int_{(A ∪ B, R₂)}(X)`, which under (a) is
 `Int_{(A ∪ B, Q'')}(X)` for `X` over `R_k^L` (Proposition 4.20(1)). -/
 noncomputable def stagingMap (hX : OverTypes L X) (ha : K.StagingConditionA L R₁ R₂ A B) :
@@ -354,12 +369,37 @@ theorem stagingMap_isEquivalence (hX : OverTypes L X) (ha : K.StagingConditionA 
   have := intAgree_isEquivalence h2 hX (K.agreeOn_stagedRequired_iff.2 ha)
   exact inferInstanceAs (Functor.IsEquivalence (_ ⋙ _))
 
+/-- **Theorem 4.24(i)**, its identification, under (a) alone: `Int_{(A ∪ B, Q'')}(X) =
+Int_{(A ∪ B, R₂)}(X)`, read as a map over `R_k` with the identity bijections on residuals that is
+bijective on objects, an equivalence, and keeps weights and degrees (Proposition 4.20(1)). -/
+theorem staging_of_conditionA (hX : OverTypes L X) (ha : K.StagingConditionA L R₁ R₂ A B) :
+    (∀ e r, (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).pos e r = r) ∧
+      Function.Bijective (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).functor.obj ∧
+      (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).functor.IsEquivalence ∧
+      (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).Keeps :=
+  ⟨intAgree_pos h2 hX _, intAgree_bijective h2 hX _, intAgree_isEquivalence h2 hX _,
+    intAgree_keeps h2 hX _⟩
+
+/-- **Theorem 4.24(i)**, its conclusions under (b) alone: every mark of an expansion is `1`, and
+`Θ` is an equivalence over `R_k` onto `Int_{(A ∪ B, Q'')}(X)` that keeps weights and degrees. -/
+theorem staging_of_coveringOn (hX : OverTypes L X) (hb : K.CoveringOn L (A ∩ B) R₁) :
+    (∀ (Γ : (int h2 (K.symbolSelection R₂ B) (int h2 (K.symbolSelection R₁ A) X)).Obj)
+      (t : Sym2 ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.y.Pos),
+      t ∈ ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.N →
+        ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.c t = 1) ∧
+    (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).functor.IsEquivalence ∧
+    (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).Keeps :=
+  ⟨fun Γ _ ht => K.expand_c_eq_one h1 h2 h3 h4 hX hb Γ ht,
+    K.stagingTheta_isEquivalence_of_coveringOn h1 h2 h3 h4 hX hb,
+    K.stagingTheta_keeps h1 h2 h3 h4 R₁ R₂ A B X⟩
+
 /-- **Theorem 4.24(i)** (Paper I, `thm:staging`, STR-066), the general form: for a contraction
 system with (C1)–(C4), sets of symbols `A` and `B`, sets of types `R₁`, `R₂` and `L`, and `X` over
 `R_k^L`, under (a) and (b): `Int_{(A ∪ B, Q'')}(X) = Int_{(A ∪ B, R₂)}(X)`, read as a map over
 `R_k` with the identity bijections on residuals that is bijective on objects, an equivalence, and
 keeps weights and degrees; every mark of an expansion is `1`; and `Θ` is an equivalence over `R_k`
-onto `Int_{(A ∪ B, R₂)}(X)` that keeps weights and degrees. -/
+onto `Int_{(A ∪ B, R₂)}(X)` that keeps weights and degrees. The identification needs (a) alone
+(`staging_of_conditionA`), and the marks need (b) alone (`staging_of_coveringOn`). -/
 theorem staging_of_conditionA_of_coveringOn (hX : OverTypes L X)
     (ha : K.StagingConditionA L R₁ R₂ A B) (hb : K.CoveringOn L (A ∩ B) R₁) :
     ((∀ e r, (intAgree h2 hX (K.agreeOn_stagedRequired_iff.2 ha)).pos e r = r) ∧
@@ -372,9 +412,7 @@ theorem staging_of_conditionA_of_coveringOn (hX : OverTypes L X)
         ((expand h1 h2 h3 h4).functor.obj Γ).toMarked.c t = 1) ∧
     (K.stagingMap h1 h2 h3 h4 hX ha).functor.IsEquivalence ∧
     (K.stagingMap h1 h2 h3 h4 hX ha).Keeps :=
-  ⟨⟨intAgree_pos h2 hX _, intAgree_bijective h2 hX _, intAgree_isEquivalence h2 hX _,
-      intAgree_keeps h2 hX _⟩,
-    fun Γ _ ht => K.expand_c_eq_one h1 h2 h3 h4 hX hb Γ ht,
+  ⟨K.staging_of_conditionA h2 hX ha, (K.staging_of_coveringOn h1 h2 h3 h4 hX hb).1,
     K.stagingMap_isEquivalence h1 h2 h3 h4 hX ha hb, K.stagingMap_keeps h1 h2 h3 h4 hX ha⟩
 
 end Theta
