@@ -857,7 +857,11 @@ $\Aut_{\Rc}(K)$ acts by multiplication on the left, and
 where $C(y)$ is the centraliser of $y$ in $\Aut_{\Rc}(K)$ and
 $y^{\Aut_{\Rc}(K)}$ its conjugacy class.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.LabelledLists.cosets, which gathers the
+% isomorphism, compatible with the actions of Aut(K), and the identity, at
+% main 96635271. There X needs only finitely many classes of degree n, the
+% identity is read in Q, and the lemma is proved for every choice of the
+% objects x_kappa and the frames psi_kappa
 
 \begin{proof}
 A pair $(x, \psi)$ with $x$ in the class $\kappa$ lies in the class of the
@@ -903,7 +907,15 @@ in each degree, and
 \end{leftdisplay}
 the sum running over one object $x$ in each class of degree $n$.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.LabelledLists.twistedInertia, which gathers the
+% finiteness of Lambda_{K,y}(X) in each degree and both identities, at main
+% f2f38184, with the groupoid Contraction.GroupoidOver.TwistedInertia and
+% the pairs Contraction.GroupoidOver.TwistedPair. There X is read with
+% degrees at least 1, finitely many automorphisms of each object and
+% finitely many classes of each degree, p(g) psi = psi y is read in Lean's
+% diagrammatic order, the identities are read in Q, that of series
+% coefficientwise, and the sum is proved for every choice of one object in
+% each class
 
 \begin{proof}
 Let $x = x_\kappa$, with the frame $\psi_\kappa$ and the framed image
@@ -939,7 +951,17 @@ degree.
 \item $\chi_{X + W} = \chi_X + \chi_W$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.LabelledLists.characterInvariance, which gathers
+% (1) and (2), at main f2f38184; the "in particular" is its (1) with
+% weights in [0, infinity], as the characters read neither weights nor
+% requirements. There an equivalence over Rc that keeps degrees is read as
+% a map over Rc, Contraction.MapOver, whose functor is an equivalence and
+% that keeps degrees, Definition def:equivalence also asking that it keep
+% weights and that the requirements be equal, which (1) does not use;
+% chi_X = chi_X' is read as the equality of the numbers chi_X(n, K; y) and
+% of the series chi_X(K; y); (1) holds with no finiteness, and (2) with
+% finitely many classes of degree n for the numbers and of each degree for
+% the series
 
 \begin{proof}
 (1) The map from $F_X(n, K)$ to $F_{X'}(n, K)$ that sends the class of
@@ -1107,7 +1129,19 @@ the instance $v_1$. For a programme $X$ finite in each degree, the
 character of $X_A$ is the case $\selr = \Req(X)$, and that of $X^{\cp}_A$
 the case $\selr = \selr_{\cp}$.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: in the form of the contraction systems, for every
+% contraction system with (C2), with R_k in place of R_c, any selection
+% sigma in place of (A, R) and every groupoid X over R_k with degrees at
+% least 1 and finitely many classes of each degree, Int_sigma(X) is finite
+% in each degree and its character is given by the formula:
+% Contraction.ContractionSystem.charactersOfExecutions, with the local
+% finiteness of the polynomial of execution
+% Contraction.ContractionSystem.locallyFinite_executionPolynomial, at main
+% 7f7513c5, the case (A, R) being
+% Contraction.ContractionSystem.symbolSelection; by hand: the stellar form,
+% for R_c and the executions of Paper I's programmes, through Lemma
+% staging:lem:stellar-reading, and the last sentence, on X_A and X^cp_A for
+% a programme X, through Theorem thm:representation(3), proof in the paper
 
 \begin{proof}
 The polynomial $\Pol_{A,\selr}$ is locally finite. A shape has finitely

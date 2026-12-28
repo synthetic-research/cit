@@ -1,5 +1,5 @@
 import TranscendentalSyntax.Terms.Unification.FiniteUnification
-import TranscendentalSyntax.Ground.Basis
+import TranscendentalSyntax.Terms.Symbols
 
 /-!
 # Principal solutions cannot invent constants

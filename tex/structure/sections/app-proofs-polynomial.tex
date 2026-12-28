@@ -482,7 +482,20 @@ weights of $\mathcal{A}$; and the weighted formula holds without the
 finiteness of classes, with its coefficients read in $[0, \infty]$, as
 long as every object of $\mathcal{A}$ has finitely many automorphisms.
 \end{lemma}
-% status: by hand, proof in the paper
+% status: Lean Contraction.fibredCardinality, the weighted form
+% Contraction.fibredCardinality_weighted and the weighted form without the
+% finiteness of classes Contraction.fibredCardinality_weighted_tsum, with
+% the finiteness of the fibres Contraction.finite_setOf_degree_fiber and
+% the finitely many nonzero terms
+% Contraction.finite_support_coeff_cardinality and
+% Contraction.finite_support_coeff_weightedCardinality, at main f2f38184.
+% There the lifting of morphisms is Contraction.LiftsMorphisms, the
+% cardinalities are Contraction.cardinality and
+% Contraction.weightedCardinality, degrees lie in N and weights in
+% [0, infinity], both equal on isomorphic objects, the identities are read
+% in each degree, in Q for the cardinality and in [0, infinity] for the
+% weighted ones, and the sum is proved for every choice of one object in
+% each class
 
 \begin{proof}
 Fix an object $c$ of $\mathcal{C}$, write $\mathcal{F} := \pi^{-1}(c)$,

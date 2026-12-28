@@ -2036,97 +2036,97 @@
     {
      "name": "Contraction.ContractionSystem.polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 330
+     "line": 310
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntObj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 288
+     "line": 268
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 312
+     "line": 292
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntObj_c",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 352
+     "line": 332
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 347
+     "line": 327
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntFullyFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 405
+     "line": 385
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 456
+     "line": 436
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 460
+     "line": 440
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 357
+     "line": 337
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 491
+     "line": 471
     },
     {
      "name": "Contraction.ContractionSystem.eta_comp_polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 514
+     "line": 494
     },
     {
      "name": "Contraction.ContractionSystem.etaOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 525
+     "line": 505
     },
     {
      "name": "Contraction.ContractionSystem.etaOver_comp_polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 532
+     "line": 512
     },
     {
      "name": "Contraction.ContractionSystem.executionPolynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 242
+     "line": 222
     },
     {
      "name": "Contraction.ContractionSystem.shapeLeaves",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 225
+     "line": 205
     },
     {
      "name": "Contraction.ContractionSystem.shapeInput",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 233
+     "line": 213
     },
     {
      "name": "Contraction.ContractionSystem.polyExt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 253
+     "line": 233
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_symbolSelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 468
+     "line": 448
     },
     {
      "name": "Contraction.ContractionSystem.executionPolynomial_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 341
+     "line": 321
     },
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection",
@@ -2141,7 +2141,7 @@
     {
      "name": "Contraction.ContractionSystem.Marked.transport",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 139
+     "line": 119
     }
    ],
    "proofs": [
@@ -2857,7 +2857,7 @@
    "section": "5.4",
    "section_title": "Full abstraction for weights",
    "status_class": "partly Lean",
-   "status": "partly Lean: the 'if' of (1), for programmes whose groups are trivial, with X^cp Contraction.requireAll X, Z its hiding on H, Pat_u Contraction.Pattern.programme with the weights u and the degrees of the patterns, u_Z Contraction.residualSeries, the values of Z and V literals (Contraction.LiteralValues) and the degrees of X and Y at least 1: Contraction.configurationWeightsEquivCp_of_transform_eq, and in the finer form Contraction.weightsEquivCp_of_transform_eq, at main 3db005e6, through the identity of Lemma context:lem-sparse in coloured form, Contraction.gradedWeightedExecution_union_transform, at main 3db005e6, and the first step of the proof, the weights through patterns, Contraction.gradedWeightedExecution_union_patterns, at main 9fc6d09b, and with the paper's coefficients Contraction.configurationGradedWeightedExecution_union_patterns, at main d7aac83a. There W free of H is Programme.Avoids, neither wider nor narrower, with any weights, with any degrees in the first step and with degrees at least 1, as in Paper I, in the relation of (1), the indices of X, Y and W in the universe of the symbols; the classes of Rc are Paper II's labelled configurations, Contraction.LabelledConfiguration, and that of a labelled list is Contraction.LabelledClause.configuration; the relation of (1) is Contraction.ConfigurationWeightsEquivCp, which its finer form Contraction.WeightsEquivCp, at labelled lists up to variants that keep the labels, implies (Contraction.WeightsEquivCp.configuration); the derivations are Contraction.Pattern.Derivation, with nonempty sources and coefficients in (0, infinity), and the transform is Contraction.Pattern.transform; by hand: the 'only if' of (1), that plain contexts suffice, (2)-(4), and programmes with groups, proof in the paper",
+   "status": "partly Lean: (1), the last sentence and (3), for programmes whose groups are trivial, with X^cp Contraction.requireAll X, Z its hiding on H, Pat_u Contraction.Pattern.programme with the weights u and the degrees of the patterns, u_Z Contraction.residualSeries, the values of Z and V literals (Contraction.LiteralValues) and the degrees of X and Y at least 1. The 'if' of (1): Contraction.configurationWeightsEquivCp_of_transform_eq, and in the finer form Contraction.weightsEquivCp_of_transform_eq, at main 3db005e6, through the identity of Lemma context:lem-sparse in coloured form, Contraction.gradedWeightedExecution_union_transform, at main 3db005e6, and the first step of the proof, the weights through patterns, Contraction.gradedWeightedExecution_union_patterns, at main 9fc6d09b, and with the paper's coefficients Contraction.configurationGradedWeightedExecution_union_patterns, at main d7aac83a. The 'only if' of (1), and (1) as an equivalence: Contraction.transform_eq_of_configurationWeightsEquivCp and Contraction.configurationWeightsEquivCp_iff_transform_eq, and in the finer form Contraction.weightsEquivCp_iff_transform_eq, at main e5cbbebc, through the realisation by the probes W_K, Contraction.probe, at main 3a1da0e5, Contraction.gradedWeightedExecution_probe and Contraction.configurationGradedWeightedExecution_probe, at main c21fa109. The last sentence, that plain contexts suffice, in a stronger form, with agreement at the coefficients z^(n+k) M(K) alone, Contraction.AgreeAtProbes: Contraction.configurationWeightsEquivCp_of_probes and Contraction.configurationWeightsEquivCp_iff_agreeAtProbes, at main e5cbbebc. (3), with u_Z = u_V in place of mu(Z^v) = mu(V^v), and no two values of Z complementary read as Contraction.NoComplementaryValues: Contraction.transform_residualSeries_of_noComplementaryValues and Contraction.configurationWeightsEquivCp_iff_residualSeries_eq, at main e5cbbebc. There W free of H is Programme.Avoids, neither wider nor narrower, with any weights, with any degrees in the first step and with degrees at least 1, as in Paper I, in the relation of (1), the indices of X, Y and W in the universe of the symbols; the classes of Rc are Paper II's labelled configurations, Contraction.LabelledConfiguration, and that of a labelled list is Contraction.LabelledClause.configuration; the relation of (1) is Contraction.ConfigurationWeightsEquivCp, which its finer form Contraction.WeightsEquivCp, at labelled lists up to variants that keep the labels, implies (Contraction.WeightsEquivCp.configuration); the derivations are Contraction.Pattern.Derivation, with nonempty sources and coefficients in (0, infinity), and the transform is Contraction.Pattern.transform; by hand: (2) and (4), with the series up to masking in the sentence after them, the reading of mu(Z^v) = mu(V^v) as u_Z = u_V in (3), and programmes with groups, proof in the paper",
    "lean": [
     {
      "name": "Contraction.requireAll",
@@ -2903,6 +2903,66 @@
      "name": "Contraction.configurationGradedWeightedExecution_union_patterns",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/LabelledConfigurations.lean",
      "line": 195
+    },
+    {
+     "name": "Contraction.transform_eq_of_configurationWeightsEquivCp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 262
+    },
+    {
+     "name": "Contraction.configurationWeightsEquivCp_iff_transform_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 288
+    },
+    {
+     "name": "Contraction.weightsEquivCp_iff_transform_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 300
+    },
+    {
+     "name": "Contraction.probe",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/Probes.lean",
+     "line": 149
+    },
+    {
+     "name": "Contraction.gradedWeightedExecution_probe",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/ProbeRealisation.lean",
+     "line": 720
+    },
+    {
+     "name": "Contraction.configurationGradedWeightedExecution_probe",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/ProbeRealisation.lean",
+     "line": 819
+    },
+    {
+     "name": "Contraction.AgreeAtProbes",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 209
+    },
+    {
+     "name": "Contraction.configurationWeightsEquivCp_of_probes",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 272
+    },
+    {
+     "name": "Contraction.configurationWeightsEquivCp_iff_agreeAtProbes",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 280
+    },
+    {
+     "name": "Contraction.NoComplementaryValues",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 327
+    },
+    {
+     "name": "Contraction.transform_residualSeries_of_noComplementaryValues",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 363
+    },
+    {
+     "name": "Contraction.configurationWeightsEquivCp_iff_residualSeries_eq",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/AtOne/Prog/FullAbstractionWeights.lean",
+     "line": 375
     },
     {
      "name": "Programme.Avoids",
@@ -2977,8 +3037,8 @@
    "title": "Framed fibres and characters",
    "label": "def:character",
    "file": "sections/s5-context.tex",
-   "line": 756,
-   "end_line": 773,
+   "line": 772,
+   "end_line": 789,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "none",
@@ -3004,18 +3064,39 @@
    "title": "Counts compose",
    "label": "thm:counts-compose",
    "file": "sections/s5-context.tex",
-   "line": 837,
-   "end_line": 851,
+   "line": 853,
+   "end_line": 867,
    "section": "5.5",
    "section_title": "Counts",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean Contraction.LabelledLists.countsCompose, which gathers both claims, at main e6feedd8, the first claim being also Contraction.LabelledLists.extension_finiteInEachDegree, at main 428daba6; over any groupoids I and J with finite hom-sets in place of Rc, Contraction.GroupoidPolynomial.countsCompose, at main e6feedd8. There locally finite is Contraction.GroupoidPolynomial.LocallyFinite, finite in each degree is read as finitely many automorphisms of each object and finitely many classes of each degree, with degrees at least 1; the identity is read coefficientwise in Q; the sum over b is proved for every choice of one shape in each class, the class counting when there is a morphism K -> polout(b); and u_c is the leaf that Lean chooses in the cycle c, the character at the holonomy not depending on that choice",
+   "lean": [
+    {
+     "name": "Contraction.LabelledLists.countsCompose",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledCountsCompose.lean",
+     "line": 87
+    },
+    {
+     "name": "Contraction.LabelledLists.extension_finiteInEachDegree",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledCountsCompose.lean",
+     "line": 67
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.countsCompose",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/CountsCompose.lean",
+     "line": 395
+    },
+    {
+     "name": "Contraction.GroupoidPolynomial.LocallyFinite",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/ExtensionShapes.lean",
+     "line": 241
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 963,
-     "end_line": 1059
+     "line": 985,
+     "end_line": 1081
     }
    ],
    "cites": [
@@ -3041,18 +3122,79 @@
    "title": "Factoring",
    "label": "cor:factoring",
    "file": "sections/s5-context.tex",
-   "line": 890,
-   "end_line": 926,
+   "line": 917,
+   "end_line": 953,
    "section": "5.5",
    "section_title": "Counts",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (1), (2) and the residuals and counts of (3), and the remark of (3) on faithful actions, in the form of the contraction systems: for every contraction system with (C2), with R_k in place of R_c, the groupoids over R_k in place of the programmes, Int_sigma in place of the executions and any selections in place of the pairs (A, R). (1): each stage is finite in each degree, and its character, residuals and counts are determined by chi_X, the W^(i) and the selections, with the count of (1) at each stage, Contraction.ContractionSystem.stages, Contraction.ContractionSystem.finite_stages, Contraction.ContractionSystem.characterSeries_stages_congr, Contraction.ContractionSystem.residuals_stages_congr, Contraction.ContractionSystem.natCard_classesOver_stages and Contraction.ContractionSystem.natCard_classesOver_stages_congr; (2), the counts as cardinals for every selection, the same for X + W and X' + W, Contraction.ContractionSystem.mk_classesOver_int_sum_congr, and in N with infinity Contraction.ContractionSystem.encard_classesOver_int_sum_congr, at main 143f8608. (3) for X = U + V and X' = U' + V, with U and U' the presentations of the index j_0 alone and V any groupoid over R_k: the residuals, in a stronger form, for every map over R_k whose functor reaches every object up to isomorphism, Contraction.ContractionSystem.residuals_int_sum_oneIndex; the counts as cardinals when rho(G) and rho'(G') are Gassmann equivalent, Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr; and the remark, Contraction.GroupoidOver.natCard_eq_of_isGassmannEquivalent and Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff, at main c0bffab5; by hand: the stellar form, for R_c and Paper I's programmes, through Lemma staging:lem:stellar-reading; the completions, through Definition def:completion and Proposition prop:execution-programme, with the requirements of (1), that under completeness the character does not depend on Req(X), and in (2) the same selection for X + W and X' + W from Req(X) = Req(X'); in (3), the identification of X and X' with U + V and U' + V, through Lemma staging:lem:maps(4), until skeletal presentations are formalised, the weights, through Theorem thm:weights(2), and the contextual equivalences, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.ContractionSystem.stages",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
+     "line": 167
+    },
+    {
+     "name": "Contraction.ContractionSystem.finite_stages",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
+     "line": 178
+    },
+    {
+     "name": "Contraction.ContractionSystem.characterSeries_stages_congr",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
+     "line": 204
+    },
+    {
+     "name": "Contraction.ContractionSystem.residuals_stages_congr",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
+     "line": 246
+    },
+    {
+     "name": "Contraction.ContractionSystem.natCard_classesOver_stages",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
+     "line": 192
+    },
+    {
+     "name": "Contraction.ContractionSystem.natCard_classesOver_stages_congr",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
+     "line": 225
+    },
+    {
+     "name": "Contraction.ContractionSystem.mk_classesOver_int_sum_congr",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
+     "line": 283
+    },
+    {
+     "name": "Contraction.ContractionSystem.encard_classesOver_int_sum_congr",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean",
+     "line": 306
+    },
+    {
+     "name": "Contraction.ContractionSystem.residuals_int_sum_oneIndex",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
+     "line": 147
+    },
+    {
+     "name": "Contraction.ContractionSystem.mk_classesOver_int_sum_oneIndex_congr",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
+     "line": 171
+    },
+    {
+     "name": "Contraction.GroupoidOver.natCard_eq_of_isGassmannEquivalent",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/OneIndexPresentations.lean",
+     "line": 208
+    },
+    {
+     "name": "Contraction.ContractionSystem.div_natCard_eq_div_natCard_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/GassmannObstruction.lean",
+     "line": 202
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1192,
-     "end_line": 1253
+     "line": 1226,
+     "end_line": 1287
     }
    ],
    "cites": [
@@ -3085,8 +3227,8 @@
    "title": "Full abstraction for counts",
    "label": "thm:full-counts",
    "file": "sections/s5-context.tex",
-   "line": 1028,
-   "end_line": 1050,
+   "line": 1090,
+   "end_line": 1112,
    "section": "5.5",
    "section_title": "Counts",
    "status_class": "by hand",
@@ -3095,8 +3237,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1729,
-     "end_line": 1823
+     "line": 1763,
+     "end_line": 1857
     }
    ],
    "cites": [
@@ -3128,8 +3270,8 @@
    "title": "Counts and weights together",
    "label": "cor:counts-weights",
    "file": "sections/s5-context.tex",
-   "line": 1105,
-   "end_line": 1112,
+   "line": 1167,
+   "end_line": 1174,
    "section": "5.6",
    "section_title": "Counts and weights together",
    "status_class": "by hand",
@@ -3138,8 +3280,8 @@
    "proofs": [
     {
      "file": "sections/s5-context.tex",
-     "line": 1115,
-     "end_line": 1123
+     "line": 1177,
+     "end_line": 1185
     }
    ],
    "cites": [
@@ -5256,52 +5398,52 @@
     {
      "name": "Contraction.GroupoidPolynomial.Extension.instGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 212
+     "line": 215
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 266
+     "line": 283
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 298
+     "line": 315
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 310
+     "line": 327
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 360
+     "line": 377
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 373
+     "line": 390
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 352
+     "line": 369
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.eta",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 395
+     "line": 412
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.eta_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 404
+     "line": 421
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_eta",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 408
+     "line": 425
     },
     {
      "name": "Contraction.GroupoidPolynomial.restrict",
@@ -5311,27 +5453,27 @@
     {
      "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 477
+     "line": 494
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 480
+     "line": 497
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.sumInclusion",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 500
+     "line": 517
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.bijective_sumInclusion_obj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 506
+     "line": 523
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.fullyFaithfulSumInclusion",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 525
+     "line": 542
     },
     {
      "name": "Contraction.GroupoidPolynomial.ofCovering",
@@ -5584,14 +5726,60 @@
    "end_line": 484,
    "section": "A.3",
    "section_title": "Proofs for Section~\\ref{sec:polynomial}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean Contraction.fibredCardinality, the weighted form Contraction.fibredCardinality_weighted and the weighted form without the finiteness of classes Contraction.fibredCardinality_weighted_tsum, with the finiteness of the fibres Contraction.finite_setOf_degree_fiber and the finitely many nonzero terms Contraction.finite_support_coeff_cardinality and Contraction.finite_support_coeff_weightedCardinality, at main f2f38184. There the lifting of morphisms is Contraction.LiftsMorphisms, the cardinalities are Contraction.cardinality and Contraction.weightedCardinality, degrees lie in N and weights in [0, infinity], both equal on isomorphic objects, the identities are read in each degree, in Q for the cardinality and in [0, infinity] for the weighted ones, and the sum is proved for every choice of one object in each class",
+   "lean": [
+    {
+     "name": "Contraction.fibredCardinality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean",
+     "line": 604
+    },
+    {
+     "name": "Contraction.fibredCardinality_weighted",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean",
+     "line": 640
+    },
+    {
+     "name": "Contraction.fibredCardinality_weighted_tsum",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean",
+     "line": 626
+    },
+    {
+     "name": "Contraction.finite_setOf_degree_fiber",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean",
+     "line": 536
+    },
+    {
+     "name": "Contraction.finite_support_coeff_cardinality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean",
+     "line": 501
+    },
+    {
+     "name": "Contraction.finite_support_coeff_weightedCardinality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean",
+     "line": 515
+    },
+    {
+     "name": "Contraction.LiftsMorphisms",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean",
+     "line": 179
+    },
+    {
+     "name": "Contraction.cardinality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean",
+     "line": 94
+    },
+    {
+     "name": "Contraction.weightedCardinality",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean",
+     "line": 123
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-polynomial.tex",
-     "line": 487,
-     "end_line": 561
+     "line": 500,
+     "end_line": 574
     }
    ],
    "cites": [],
@@ -6033,14 +6221,20 @@
    "end_line": 859,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean Contraction.LabelledLists.cosets, which gathers the isomorphism, compatible with the actions of Aut(K), and the identity, at main 96635271. There X needs only finitely many classes of degree n, the identity is read in Q, and the lemma is proved for every choice of the objects x_kappa and the frames psi_kappa",
+   "lean": [
+    {
+     "name": "Contraction.LabelledLists.cosets",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledCharacters.lean",
+     "line": 63
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 862,
-     "end_line": 879
+     "line": 866,
+     "end_line": 883
     }
    ],
    "cites": [
@@ -6066,18 +6260,34 @@
    "title": "Twisted inertia",
    "label": "lem:inertia",
    "file": "sections/app-proofs-context.tex",
-   "line": 893,
-   "end_line": 905,
+   "line": 897,
+   "end_line": 909,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean Contraction.LabelledLists.twistedInertia, which gathers the finiteness of Lambda_{K,y}(X) in each degree and both identities, at main f2f38184, with the groupoid Contraction.GroupoidOver.TwistedInertia and the pairs Contraction.GroupoidOver.TwistedPair. There X is read with degrees at least 1, finitely many automorphisms of each object and finitely many classes of each degree, p(g) psi = psi y is read in Lean's diagrammatic order, the identities are read in Q, that of series coefficientwise, and the sum is proved for every choice of one object in each class",
+   "lean": [
+    {
+     "name": "Contraction.LabelledLists.twistedInertia",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledInertia.lean",
+     "line": 51
+    },
+    {
+     "name": "Contraction.GroupoidOver.TwistedInertia",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean",
+     "line": 240
+    },
+    {
+     "name": "Contraction.GroupoidOver.TwistedPair",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean",
+     "line": 124
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 908,
-     "end_line": 930
+     "line": 920,
+     "end_line": 942
     }
    ],
    "cites": [
@@ -6101,18 +6311,29 @@
    "title": "Invariance and sums",
    "label": "lem:character-invariance",
    "file": "sections/app-proofs-context.tex",
-   "line": 932,
-   "end_line": 941,
+   "line": 944,
+   "end_line": 953,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "Lean",
+   "status": "Lean Contraction.LabelledLists.characterInvariance, which gathers (1) and (2), at main f2f38184; the \"in particular\" is its (1) with weights in [0, infinity], as the characters read neither weights nor requirements. There an equivalence over Rc that keeps degrees is read as a map over Rc, Contraction.MapOver, whose functor is an equivalence and that keeps degrees, Definition def:equivalence also asking that it keep weights and that the requirements be equal, which (1) does not use; chi_X = chi_X' is read as the equality of the numbers chi_X(n, K; y) and of the series chi_X(K; y); (1) holds with no finiteness, and (2) with finitely many classes of degree n for the numbers and of each degree for the series",
+   "lean": [
+    {
+     "name": "Contraction.LabelledLists.characterInvariance",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledCharacterInvariance.lean",
+     "line": 63
+    },
+    {
+     "name": "Contraction.MapOver",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean",
+     "line": 72
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 944,
-     "end_line": 958
+     "line": 966,
+     "end_line": 980
     }
    ],
    "cites": [
@@ -6137,18 +6358,34 @@
    "title": "Characters of executions",
    "label": "cor:characters-executions",
    "file": "sections/app-proofs-context.tex",
-   "line": 1092,
-   "end_line": 1109,
+   "line": 1114,
+   "end_line": 1131,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: in the form of the contraction systems, for every contraction system with (C2), with R_k in place of R_c, any selection sigma in place of (A, R) and every groupoid X over R_k with degrees at least 1 and finitely many classes of each degree, Int_sigma(X) is finite in each degree and its character is given by the formula: Contraction.ContractionSystem.charactersOfExecutions, with the local finiteness of the polynomial of execution Contraction.ContractionSystem.locallyFinite_executionPolynomial, at main 7f7513c5, the case (A, R) being Contraction.ContractionSystem.symbolSelection; by hand: the stellar form, for R_c and the executions of Paper I's programmes, through Lemma staging:lem:stellar-reading, and the last sentence, on X_A and X^cp_A for a programme X, through Theorem thm:representation(3), proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.ContractionSystem.charactersOfExecutions",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionCharacters.lean",
+     "line": 307
+    },
+    {
+     "name": "Contraction.ContractionSystem.locallyFinite_executionPolynomial",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionCharacters.lean",
+     "line": 223
+    },
+    {
+     "name": "Contraction.ContractionSystem.symbolSelection",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Multiplicities.lean",
+     "line": 120
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1112,
-     "end_line": 1128
+     "line": 1146,
+     "end_line": 1162
     }
    ],
    "cites": [
@@ -6176,8 +6413,8 @@
    "title": "Linked positions",
    "label": "context:lem-linked",
    "file": "sections/app-proofs-context.tex",
-   "line": 1133,
-   "end_line": 1153,
+   "line": 1167,
+   "end_line": 1187,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6186,8 +6423,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1156,
-     "end_line": 1181
+     "line": 1190,
+     "end_line": 1215
     }
    ],
    "cites": [
@@ -6212,8 +6449,8 @@
    "title": "Contracted fibres",
    "label": "context:lem-contracted",
    "file": "sections/app-proofs-context.tex",
-   "line": 1316,
-   "end_line": 1340,
+   "line": 1350,
+   "end_line": 1374,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6222,8 +6459,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1343,
-     "end_line": 1401
+     "line": 1377,
+     "end_line": 1435
     }
    ],
    "cites": [],
@@ -6244,8 +6481,8 @@
    "title": "Readings",
    "label": "context:lem-readings",
    "file": "sections/app-proofs-context.tex",
-   "line": 1465,
-   "end_line": 1492,
+   "line": 1499,
+   "end_line": 1526,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6254,8 +6491,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1495,
-     "end_line": 1604
+     "line": 1529,
+     "end_line": 1638
     }
    ],
    "cites": [
@@ -6280,8 +6517,8 @@
    "title": "Rotations",
    "label": "context:lem-rotations",
    "file": "sections/app-proofs-context.tex",
-   "line": 1609,
-   "end_line": 1618,
+   "line": 1643,
+   "end_line": 1652,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6290,8 +6527,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1621,
-     "end_line": 1636
+     "line": 1655,
+     "end_line": 1670
     }
    ],
    "cites": [],
@@ -6313,8 +6550,8 @@
    "title": "Wheels",
    "label": "thm:wheels",
    "file": "sections/app-proofs-context.tex",
-   "line": 1655,
-   "end_line": 1672,
+   "line": 1689,
+   "end_line": 1706,
    "section": "A.4",
    "section_title": "Proofs for Section~\\ref{sec:context}",
    "status_class": "by hand",
@@ -6323,8 +6560,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-context.tex",
-     "line": 1675,
-     "end_line": 1727
+     "line": 1709,
+     "end_line": 1761
     }
    ],
    "cites": [
@@ -6459,32 +6696,32 @@
     {
      "name": "Staging.admissible_blockOf",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Blocks.lean",
-     "line": 580
+     "line": 1011
     },
     {
      "name": "Staging.solvable_blockOf",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Blocks.lean",
-     "line": 647
+     "line": 1016
     },
     {
      "name": "Staging.complete_blockOf_maximal",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Blocks.lean",
-     "line": 693
+     "line": 1055
     },
     {
      "name": "Staging.Contraction.admissible",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Contraction.lean",
-     "line": 659
+     "line": 933
     },
     {
      "name": "Staging.Contraction.solvable",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Contraction.lean",
-     "line": 676
+     "line": 940
     },
     {
      "name": "Staging.Contraction.resolvent_variant",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Contraction.lean",
-     "line": 685
+     "line": 947
     },
     {
      "name": "Staging.Contraction.complete",
@@ -6494,7 +6731,7 @@
     {
      "name": "Staging.Contraction.iso",
      "path": "transcendental-syntax/TranscendentalSyntax/Staging/Contraction.lean",
-     "line": 409
+     "line": 883
     },
     {
      "name": "Staging.Contraction.nonempty",
@@ -6654,8 +6891,8 @@
    "file": "sections/s1-problem.tex",
    "line": 275,
    "end_line": 280,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "1.1",
+   "section_title": "Four losses",
    "status_class": "Lean",
    "status": "Lean Examples.Consumed.closed_sameResolvents, Examples.Consumed.closed_not_sameCounts, Examples.DropOut.closed_sameResolvents, Examples.DropOut.closed_sameCounts, Examples.Eligibility.direct_closed, Examples.Eligibility.staged_closed, at main 8438f77d",
    "lean": [
@@ -6697,8 +6934,8 @@
    "file": "sections/s1-problem.tex",
    "line": 286,
    "end_line": 290,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "1.1",
+   "section_title": "Four losses",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -6709,8 +6946,8 @@
    "file": "sections/s2-calculus.tex",
    "line": 549,
    "end_line": 556,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "2.5",
+   "section_title": "Interactions and execution",
    "status_class": "partly Lean",
    "status": "partly Lean: the agreement with the library's execution of plain programmes, Programme.embedding, Programme.embedding_union, Programme.accepted_embed, Programme.complete_embed, Programme.embedClass, Programme.embedClassInv, Programme.resolvent_embedClass, Programme.residual_embed_values, Programme.residual_embed_labels, at main 8438f77d; by hand: the reading, which restates the definitions",
    "lean": [
@@ -6767,8 +7004,8 @@
    "file": "sections/s3-staging.tex",
    "line": 894,
    "end_line": 897,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "3.4",
+   "section_title": "Programmes",
    "status_class": "partly Lean",
    "status": "partly Lean: for W free of A, Contraction.SymmetricClass.expansionEquiv, Contraction.SymmetricClass.expansionEquivOr, Contraction.SymmetricClass.residual_expansionClass, Contraction.SymmetricClass.residual_expansionEquivOr, Contraction.autMulEquiv, Contraction.expansionClass_eq_iff_toSymmetricClass_eq, at main 8438f77d, for programmes whose groups are trivial and whose requirements are presented, the groups and the forgotten groups for A in B; the sets of residuals for W free of A and requirements that are presented, for A in B and X with trivial groups, Programme.expansionClass_surjective, Programme.hiding_resolventsAgree, Programme.hiding_sameClauses, and for all A and B, Programme.hide_union_hide_sameClauses, at main 8438f77d; by hand: programmes with groups, programmes whose requirements are not presented, the groups and the forgotten groups for other A and B, contexts that are only private and separated, and the sets of residuals beside them, proof in the paper",
    "lean": [
@@ -6830,8 +7067,8 @@
    "file": "sections/s3-staging.tex",
    "line": 916,
    "end_line": 928,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "3.4",
+   "section_title": "Programmes",
    "status_class": "partly Lean",
    "status": "partly Lean: with the groups forgotten, under the condition private, Programme.hide_embed_sameClauses, Programme.hide_embed_sameCounts_of_rigidPub, Programme.hide_embed_bijective_withResolvent, at main 8438f77d; by hand: the equivalence with the groups kept, and the condition separated, proof in the paper",
    "lean": [
@@ -6858,8 +7095,8 @@
    "file": "sections/s6-plain.tex",
    "line": 365,
    "end_line": 379,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "6.2",
+   "section_title": "Under completeness",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -6870,8 +7107,8 @@
    "file": "sections/s6-plain.tex",
    "line": 403,
    "end_line": 415,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "6.3",
+   "section_title": "Stellar resolution and structural maximality",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
@@ -6882,8 +7119,8 @@
    "file": "sections/s6-plain.tex",
    "line": 603,
    "end_line": 621,
-   "section": "A",
-   "section_title": "Proofs",
+   "section": "6.3",
+   "section_title": "Stellar resolution and structural maximality",
    "status_class": "Lean",
    "status": "Lean Staging.finiteClasses_iff_maximal, Staging.bijective_of_finiteClasses_maximal, at main 8438f77d",
    "lean": [

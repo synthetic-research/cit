@@ -164,7 +164,7 @@ end Below
 section Closing
 
 /-- **The interaction of `T` with one more link `l`**: the closing of a context, when `l` joins its
-top and bottom occurrences. -/
+top and bottom occurrences; for any matching, `contextClosing` (`Width/RepeatingContexts.lean`). -/
 def closeWith (T : AddressTree ι α) (l : Link) : TranscendentalSyntax.Interaction ι :=
   ⟨T.toInteraction.instances, T.toInteraction.links ++ [l]⟩
 
@@ -612,7 +612,8 @@ section Contexts
 variable {P : ι → Clause Symbol} {R : Symbol → Prop}
 
 /-- **The context** between the address `g` and its descendant `x' :: (c₀ ++ g)`: the subtree at
-`g`, rooted at `g`, without the subtree at the descendant. -/
+`g`, rooted at `g`, without the subtree at the descendant. Contexts of any matchings, with no tree
+required, are `IsContext` (`Width/RepeatingContexts.lean`). -/
 def context (T : AddressTree ι α) (g c₀ : List α) (x' : α) : AddressTree ι α :=
   (T.below g).prune (x' :: c₀)
 

@@ -140,6 +140,23 @@ theorem getElem?_flatten_replicate (V : List α) {k i : Nat} (hi : i < k * V.len
     · rw [List.getElem?_append_left h, Nat.mod_eq_of_lt h]
     · rw [List.getElem?_append_right (by omega), ih (by omega), ← Nat.mod_eq_sub_mod (by omega)]
 
+/-- **Copies of a chain around**: if the cycle of a nonempty list is a chain of `r`, so is the
+cycle of `k` copies of it, for `k > 0`. -/
+theorem cycle_chain_flatten_replicate {r : α → α → Prop} {W : List α} (hW : W ≠ [])
+    (h : (W : Cycle α).Chain r) {k : Nat} (hk : 0 < k) :
+    ((List.replicate k W).flatten : Cycle α).Chain r := by
+  have hn : 0 < W.length := List.length_pos_iff.mpr hW
+  have hkn : 0 < k * W.length := Nat.mul_pos hk hn
+  have hne : (List.replicate k W).flatten ≠ [] := by
+    rw [← List.length_pos_iff, length_flatten_replicate]
+    exact hkn
+  refine (cycle_chain_iff hne).mpr fun i hi x y hx hy => ?_
+  rw [length_flatten_replicate] at hi hy
+  rw [getElem?_flatten_replicate W hi] at hx
+  rw [getElem?_flatten_replicate W (Nat.mod_lt _ hkn), Nat.mod_mod_of_dvd _ (Dvd.intro_left k rfl),
+    ← Nat.mod_add_mod] at hy
+  exact (cycle_chain_iff hW).mp h _ (Nat.mod_lt _ hn) x y hx hy
+
 /-- `k` copies of `k'` copies of `V` are `k * k'` copies of `V`. -/
 theorem flatten_replicate_flatten_replicate (V : List α) (k k' : Nat) :
     (List.replicate k (List.replicate k' V).flatten).flatten =
@@ -287,20 +304,12 @@ theorem IsClosedWalk.isStep (hW : IsClosedWalk P R W) {i : Nat} {s : Step ι}
   have hi := (List.getElem?_eq_some_iff.mp hs).1
   exact (hW.edge hi hs (List.getElem?_eq_getElem (Nat.mod_lt _ (by omega)))).1
 
-/-- **Copies of a closed walk** form a closed walk. -/
+/-- **Copies of a closed walk** form a closed walk (`cycle_chain_flatten_replicate`). -/
 theorem IsClosedWalk.replicate (hW : IsClosedWalk P R W) {k : Nat} (hk : 0 < k) :
     IsClosedWalk P R (List.replicate k W).flatten := by
-  have hn : 0 < W.length := List.length_pos_iff.mpr hW.1
-  have hkn : 0 < k * W.length := Nat.mul_pos hk hn
-  have hne : (List.replicate k W).flatten ≠ [] := by
-    rw [← List.length_pos_iff, length_flatten_replicate]
-    exact hkn
-  refine ⟨hne, (cycle_chain_iff hne).mpr fun i hi x y hx hy => ?_⟩
-  rw [length_flatten_replicate] at hi hy
-  rw [getElem?_flatten_replicate W hi] at hx
-  rw [getElem?_flatten_replicate W (Nat.mod_lt _ hkn), Nat.mod_mod_of_dvd _ (Dvd.intro_left k rfl),
-    ← Nat.mod_add_mod] at hy
-  exact hW.edge (Nat.mod_lt _ hn) hx hy
+  refine ⟨?_, cycle_chain_flatten_replicate hW.1 hW.2 hk⟩
+  rw [← List.length_pos_iff, length_flatten_replicate]
+  exact Nat.mul_pos hk (List.length_pos_iff.mpr hW.1)
 
 /-- **A closed walk of copies** is copies of a closed walk. -/
 theorem IsClosedWalk.of_replicate {V : List (Step ι)} {k : Nat} (hk : 0 < k)

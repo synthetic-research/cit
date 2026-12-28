@@ -3,10 +3,10 @@ import TranscendentalSyntaxMathlib.ContractionSystems.SelectedContractions
 /-!
 # Operators on classes of configurations
 
-Paper II (Algebra) at e8453b24: the configuration algebra `Λ(𝕂)` of a linear contraction system,
-as a vector space (the paragraph after Lemma 3.2, ALG-014), its operators `D_B`, `cp_{B,R}` and
-`E_{(τ,B),R}` (Definition 3.3, ALG-015, and Definition 5.4, ALG-045), well defined by naturality
-(C2), and Theorem 5.6, *Staging adds multiplicities* (ALG-047), on `Λ(𝕂)`.
+Paper II (Algebra) at main c21fa109: the configuration algebra `Λ(𝕂)` of a linear contraction
+system, as a vector space (the paragraph after Lemma 3.2, ALG-014), its operators `D_B`, `cp_{B,R}`
+and `E_{(τ,B),R}` (Definition 3.7, ALG-015, and Definition 5.4, ALG-045), well defined by naturality
+(C2), and Theorem 5.7, *Staging adds multiplicities* (ALG-047), on `Λ(𝕂)`.
 
 * `toOrbits`: the class map from formal combinations of elements of `X` to formal combinations of
   their orbits under a group `G`; `descend T`: the operator that an operator `T` induces on the
@@ -19,7 +19,7 @@ as a vector space (the paragraph after Lemma 3.2, ALG-014), its operators `D_B`,
   so does every `cp_{B,R}`, with no axiom.
 * `classOperators`: the operators of multiplicities on `Λ(𝕂)`, the formal combinations of the
   orbits of the configurations under the permutations of positions, under (C1), (C2) and (C4); and
-  `classExpectation_mul_classExpectation` (**Theorem 5.6** on `Λ(𝕂)`).
+  `classExpectation_mul_classExpectation` (**Theorem 5.7** on `Λ(𝕂)`).
 
 The package declarations used are `LinearContractionSystem` and, from
 `TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean`, `pairs`, `edge`, `weighted`, `project`, `forced`,
@@ -259,7 +259,7 @@ theorem edge_smul (π : Equiv.Perm Pos) (C : Conf) (P : Sym2 Pos) :
   exact K.typ_smul π C p
 
 /-- Under (C2), every `D_c` commutes with transport, so it is well defined on classes (the
-paragraph after Definition 3.3, ALG-015). -/
+paragraph after Definition 3.7, ALG-015). -/
 theorem weighted_equivariant (h2 : K.Natural) (c : Sym2 Ty → k) :
     Equivariant (Equiv.Perm Pos) (K.weighted c) := by
   intro π
@@ -287,7 +287,7 @@ theorem kept_smul_iff {R : Set Ty} {B : Set Sym} (π : Equiv.Perm Pos) (C : Conf
     exact hreq
 
 /-- Every `cp_{B,R}` commutes with transport, since transport keeps types (the paragraph after
-Definition 3.3, ALG-015). No axiom is used. -/
+Definition 3.7, ALG-015). No axiom is used. -/
 theorem project_equivariant (R : Set Ty) (B : Set Sym) :
     Equivariant (Equiv.Perm Pos) (K.project R B) := by
   intro π
@@ -299,7 +299,7 @@ theorem project_equivariant (R : Set Ty) (B : Set Sym) :
   · rw [K.project_single_of_not_kept (fun h' => h ((K.kept_smul_iff π C).1 h')),
       K.project_single_of_not_kept h, map_zero]
 
-/-- **The operators of multiplicities on the configuration algebra** (Paper II at e8453b24,
+/-- **The operators of multiplicities on the configuration algebra** (Paper II at main c21fa109,
 Definition 5.4, ALG-045): the operators `D^forced_B`, `D^free_τ` and `cp_{B,R}` on the formal
 combinations of the classes of configurations under transport, induced from the configurations by
 (C2), in a linear contraction system that satisfies (C1), (C2) and (C4). -/
@@ -320,7 +320,7 @@ theorem classExpectation_eq (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged) 
     K.classExpectation R τ B = (K.classOperators h1 h2 h4 R).expectation τ B :=
   ((K.multiplicityOperators h1 h4 R).descend_expectation _ _ _ τ B).symm
 
-/-- **Theorem 5.6** (Paper II at e8453b24, ALG-047), *Staging adds multiplicities*, on the
+/-- **Theorem 5.7** (Paper II at main c21fa109, ALG-047), *Staging adds multiplicities*, on the
 configuration algebra of a linear contraction system that satisfies (C1), (C2) and (C4):
 `E_{(τ',B'),R} E_{(τ,B),R} = E_{(τ + τ', B ∪ B'),R}`. No regime is assumed, and locality (C3) is not
 used. -/
@@ -332,7 +332,7 @@ theorem classExpectation_mul_classExpectation [CharZero k] (h1 : K.TypesKept) (h
     K.classExpectation_eq h1 h2 h4]
   exact (K.classOperators h1 h2 h4 R).expectation_mul_expectation τ τ' B B'
 
-/-- **Theorem 5.6** (ALG-047) on the configuration algebra: `E_{(0,∅),R}` is the identity. -/
+/-- **Theorem 5.7** (ALG-047) on the configuration algebra: `E_{(0,∅),R}` is the identity. -/
 theorem classExpectation_zero_empty (h1 : K.TypesKept) (h2 : K.Natural) (h4 : K.Staged)
     (R : Set Ty) : K.classExpectation R 0 ∅ = 1 := by
   rw [K.classExpectation_eq h1 h2 h4]

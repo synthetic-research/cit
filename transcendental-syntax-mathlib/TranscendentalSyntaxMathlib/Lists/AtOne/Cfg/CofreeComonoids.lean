@@ -15,6 +15,12 @@ for every braided monoidal category in which idempotents split
 
 Package declarations used: `Contraction.CofreeCommComon` and
 `Contraction.CofreeCommComon.nonempty_of_retract` (`Algebra/CofreeComonoids.lean`);
+`Contraction.AtOne.Interface` (`Lists/AtOne/Prog/Interfaces.lean`);
+`Contraction.AtOne.CfgSeries` (`Lists/AtOne/Cfg/Product.lean`);
+`Contraction.AtOne.sortedCfgSubmonoid` and `Contraction.AtOne.SortedCfgSeries`
+(`Lists/AtOne/Cfg/Rules.lean`); `Contraction.AtOne.CalculusCfg`
+(`Lists/AtOne/Cfg/Category.lean`); `Contraction.AtOne.Interface.toCfg` and
+`Contraction.AtOne.InterfaceCfg` (`Lists/AtOne/Cfg/Interfaces.lean`);
 `Contraction.AtOne.KarCfg` (`Lists/AtOne/Cfg/Karoubi.lean`).
 -/
 
