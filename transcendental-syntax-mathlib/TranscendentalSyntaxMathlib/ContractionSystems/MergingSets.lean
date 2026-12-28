@@ -5,10 +5,10 @@ import TranscendentalSyntaxMathlib.ContractionSystems.Witnesses
 /-!
 # Without kept types the contraction operators need not commute
 
-Paper II (Algebra) at main 1bc4e5e9, Theorem 4.12 (ALG-038), part (1), with Proposition 3.8(1)
-(ALG-020) and the paragraph after Theorem 4.12: part (1) uses that the operators `D_{{f}}`
-commute, "which rests on (C1) and (C4)". Part (1) holds for all parameter vectors exactly when the
-`D_{{f}}` commute pairwise (`paramFlow_paramFlow_iff`,
+Paper II (Algebra) at main c21fa109, Theorem 4.18 (ALG-038), part (1), with Proposition 3.13(1)
+(ALG-020) and the paragraph after Theorem 4.18: part (1) uses that the operators `D_{{f}}`
+commute, which they do "under (C1) and (C4)". Part (1) holds for all parameter vectors exactly
+when the `D_{{f}}` commute pairwise (`paramFlow_paramFlow_iff`,
 `TranscendentalSyntaxMathlib/ContractionSystems/FlowCommutation.lean`), and
 `TranscendentalSyntaxMathlib/ContractionSystems/SignedSets.lean` shows that (C4) is not needed for
 that. This module shows that (C1) cannot be dropped: (C2), (C4), (U) and (R) do not make the
@@ -29,7 +29,7 @@ that. This module shows that (C1) cannot be dropped: (C2), (C4), (U) and (R) do 
 * `mergingSystem_contraction_contraction`: on `[a⁺, a⁻, b⁺, b⁻]`, `D_{{a}} D_{{b}}` gives `[ ]`,
   and `D_{{b}} D_{{a}}` gives `0`, since contracting the `a`-pair first turns the `b`-pair into an
   `a`-pair. `mergingSystem_not_commute`: `D_{{a}}` and `D_{{b}}` do not commute on `Λ(𝕂)`.
-* `mergingSystem_not_paramFlow_paramFlow`: part (1) of Theorem 4.12,
+* `mergingSystem_not_paramFlow_paramFlow`: part (1) of Theorem 4.18,
   `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)`, fails for some parameter vectors `τ` and `τ'`.
 
 With one symbol the operators `D_{{f}}` always commute (`paramFlow_paramFlow_of_subsingleton`), so a
@@ -635,7 +635,7 @@ theorem exists_four_distinct (Pos : Type*) [Infinite Pos] :
     e.injective.ne (by decide), e.injective.ne (by decide), e.injective.ne (by decide),
     e.injective.ne (by decide)⟩
 
-/-- **Without (C1), part (1) of Theorem 4.12 (ALG-038) fails.** The merging system of two distinct
+/-- **Without (C1), part (1) of Theorem 4.18 (ALG-038) fails.** The merging system of two distinct
 symbols satisfies (C2), (C4) (it vanishes off matchings), (U) and (R), and the flows along two
 parameter vectors need not compose to the flow along their sum. -/
 theorem mergingSystem_not_paramFlow_paramFlow [Infinite Pos] [CharZero k] (hab : a ≠ b) :
@@ -670,7 +670,7 @@ section OneSymbol
 
 variable {k : Type*} [Field k] {Pos : Type*} [DecidableEq Pos]
 
-/-- **With one symbol, Theorem 4.12(1) holds without (C1)** (Paper II (Algebra) at main 1bc4e5e9,
+/-- **With one symbol, Theorem 4.18(1) holds without (C1)** (Paper II (Algebra) at main c21fa109,
 ALG-038): the bonded system, whose one symbol is that of `Unit`, satisfies (C2), (C3), (C4), (U)
 and (R) but not (C1) (`bondedSystem_axioms`), and in it `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)` for all
 parameter vectors `τ` and `τ'` with values in the field, with infinitely many positions and in

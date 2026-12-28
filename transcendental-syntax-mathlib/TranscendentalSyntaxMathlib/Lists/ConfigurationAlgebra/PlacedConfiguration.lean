@@ -3,7 +3,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.Matching
 /-!
 # Configurations on positions
 
-Paper II (Algebra) at main bf83d994, Proposition 3.11(2) (ALG-023): in the list model as a linear
+Paper II (Algebra) at main c21fa109, Proposition 3.17(2) (ALG-023): in the list model as a linear
 contraction system (Definition 3.1, ALG-013), "the configurations on `S` are the lists on `S` up to
 variants fixing positions". Positions are taken in one fixed type `Pos`, as in
 `LinearContractionSystem`.
@@ -300,7 +300,7 @@ end PlacedList
 /-! ## Configurations on positions -/
 
 variable (Symbol) in
-/-- A *configuration on positions in `Pos`* (Paper II, Proposition 3.11(2), ALG-023): a list on
+/-- A *configuration on positions in `Pos`* (Paper II, Proposition 3.17(2), ALG-023): a list on
 positions up to variants fixing positions. -/
 def PlacedConfiguration (Pos : Type v) : Type (max u v) :=
   Quotient (PlacedList.variantSetoid (Symbol := Symbol) (Pos := Pos))
@@ -389,7 +389,7 @@ theorem smul_eq_self {π : Equiv.Perm Pos} {C : PlacedConfiguration Symbol Pos}
 variable [DecidableEq Pos]
 
 /-- The type of a configuration at a position: the head of its item there, the sign and the symbol
-of a literal or `none` for a term (Paper II, Proposition 3.11(2)), and `none` off the
+of a literal or `none` for a term (Paper II, Proposition 3.17(2)), and `none` off the
 positions. -/
 def typ (C : PlacedConfiguration Symbol Pos) (p : Pos) : Option (Sign × Symbol) :=
   Quotient.liftOn C (fun L => if p ∈ L.positions then Item.head (L.item p) else none)

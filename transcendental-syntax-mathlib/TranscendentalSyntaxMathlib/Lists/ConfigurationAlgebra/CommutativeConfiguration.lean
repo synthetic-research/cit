@@ -6,8 +6,8 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PlacedConfiguratio
 /-!
 # Ranked lists modulo a commutative symbol
 
-Paper II (Algebra) at main 1bc4e5e9, Section 3.5 (*Separating instances*): the configurations of
-*commutative contraction*, defined before Proposition 3.14 (ALG-026), on which Remark 3.15
+Paper II (Algebra) at main c21fa109, Section 3.6 (*Separating instances*): the configurations of
+*commutative contraction*, defined before Proposition 3.20 (ALG-026), on which Remark 3.21
 (ALG-124) is stated. A ranked signature gives each symbol an arity, its ranked terms are written in
 the calculus of pairs, a binary symbol `f` is commutative, and the configurations on positions are
 the ranked lists on positions up to variants fixing positions, with terms taken modulo
@@ -38,7 +38,7 @@ commutativity.
   of a pair. `CommutativeConfiguration.mk_rest_subst_ofEmbedding` and `mk_rest_ofEmbedding`
   compute the configurations of the rest of such a list, with or without a substitution.
 
-Paper II's configurations of commutative contraction also have a product. Remark 3.15 does not use
+Paper II's configurations of commutative contraction also have a product. Remark 3.21 does not use
 it (`TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/NoStagedContraction.lean`), so it is not
 defined here. Commutativity is taken on all terms of the calculus of pairs and then restricted to
 the ranked lists. For a binary symbol, `Term.binary f nil t t'` is also the core's encoding of
@@ -68,7 +68,7 @@ variable {Symbol : Type u}
 
 namespace Term
 
-/-- The application `f(t, t')` of a binary symbol `f` (Paper II, Section 3.5): the tuple
+/-- The application `f(t, t')` of a binary symbol `f` (Paper II, Section 3.6): the tuple
 `(f, (t, (t', nil)))` of the calculus of pairs. -/
 def binary (f nil : Symbol) (t t' : Term Symbol) : Term Symbol :=
   .pair (.symbol f) (.pair t (.pair t' (.symbol nil)))
@@ -80,7 +80,7 @@ theorem mem_vars_binary {f nil : Symbol} {t t' : Term Symbol} {x : ℕ} :
     x ∈ (binary f nil t t').vars ↔ x ∈ t.vars ∨ x ∈ t'.vars := by
   simp [binary, Term.vars]
 
-/-- Two terms are *equal modulo the commutativity of `f`* (Paper II, Section 3.5, terms taken
+/-- Two terms are *equal modulo the commutativity of `f`* (Paper II, Section 3.6, terms taken
 modulo commutativity): the least congruence of the calculus of pairs that relates `f(t, t')` and
 `f(t', t)` for all terms `t` and `t'`. -/
 inductive EqModComm (f nil : Symbol) : Term Symbol → Term Symbol → Prop
@@ -120,7 +120,7 @@ theorem mem_vars_iff {s t : Term Symbol} (h : EqModComm f nil s t) {x : ℕ} :
 
 end EqModComm
 
-/-- The *ranked terms* over the arities `ar` (Paper II, Section 3.5): the variables, the constants
+/-- The *ranked terms* over the arities `ar` (Paper II, Section 3.6): the variables, the constants
 `c` with `ar c = 0`, and the applications of a symbol `g` with `ar g ≥ 1` to `ar g` ranked terms,
 which are the pair `(g, t₁)` when `ar g = 1` and the tuple `(g, (t₁, (…, (tₖ, nil))))` when
 `ar g = k ≥ 2`. -/
@@ -138,7 +138,7 @@ theorem ranked_binary {ar : Symbol → ℕ} {f nil : Symbol} (hf : ar f = 2) {t 
   Ranked.app (ar := ar) (nil := nil) (g := f) (ts := [t, t']) (by simp [hf]) (by simp)
     (by simp [ht, ht'])
 
-/-- Substituting ranked terms for variables keeps terms ranked (Paper II, Section 3.5). -/
+/-- Substituting ranked terms for variables keeps terms ranked (Paper II, Section 3.6). -/
 theorem Ranked.subst {ar : Symbol → ℕ} {nil : Symbol} {t : Term Symbol} (ht : Ranked ar nil t)
     {θ : ℕ → Term Symbol} (hθ : ∀ x, Ranked ar nil (θ x)) : Ranked ar nil (t.subst θ) := by
   induction ht with
@@ -209,7 +209,7 @@ namespace PlacedList
 variable {Pos : Type v}
 
 /-- Two lists on positions are *variants fixing positions modulo the commutativity of `f`* (Paper
-II, Section 3.5, the configurations of commutative contraction) when they have the same positions
+II, Section 3.6, the configurations of commutative contraction) when they have the same positions
 and one renaming of the variables takes the item of the first at each position to an item equal,
 modulo commutativity, to the item of the second there. -/
 def CommVariant (f nil : Symbol) (L L' : PlacedList Symbol Pos) : Prop :=
@@ -258,7 +258,7 @@ theorem transport {L L' : PlacedList Symbol Pos} (π : Equiv.Perm Pos)
 
 end CommVariant
 
-/-- A list on positions is *ranked* (Paper II, Section 3.5) when the item at each of its positions
+/-- A list on positions is *ranked* (Paper II, Section 3.6) when the item at each of its positions
 has a ranked argument: it is a ranked term, or a literal of a ranked term. -/
 def Ranked (ar : Symbol → ℕ) (nil : Symbol) (L : PlacedList Symbol Pos) : Prop :=
   ∀ p ∈ L.positions, Term.Ranked ar nil (Item.arg (L.item p))
@@ -331,7 +331,7 @@ end OfEmbedding
 variable [DecidableEq Pos]
 
 /-- The list `L` without the positions `p` and `q`: for a pair `{p, q}`, the list of the other
-positions (Paper II, Remark 3.15). -/
+positions (Paper II, Remark 3.21). -/
 def rest (L : PlacedList Symbol Pos) (p q : Pos) : PlacedList Symbol Pos :=
   ⟨L.positions \ {p, q}, L.item⟩
 
@@ -399,8 +399,8 @@ def rankedCommSetoid (ar : Symbol → ℕ) (f nil : Symbol) (Pos : Type v) :
   r L L' := L.1.CommVariant f nil L'.1
   iseqv := ⟨fun L => .refl L.1, .symm, .trans⟩
 
-/-- **The configurations of commutative contraction** (Paper II at main 1bc4e5e9, Section 3.5,
-before Proposition 3.14, ALG-026): the ranked lists on positions in `Pos` up to variants fixing
+/-- **The configurations of commutative contraction** (Paper II at main c21fa109, Section 3.6,
+before Proposition 3.20, ALG-026): the ranked lists on positions in `Pos` up to variants fixing
 positions, with terms taken modulo the commutativity of `f`. -/
 def CommutativeConfiguration (ar : Symbol → ℕ) (f nil : Symbol) (Pos : Type v) : Type (max u v) :=
   Quotient (rankedCommSetoid ar f nil Pos)
@@ -455,7 +455,7 @@ variable [DecidableEq Pos]
 
 /-- The type of a configuration at a position: the head of its item there, the sign and the symbol
 of a literal or `none` for a term, and `none` off the positions. These are the types of Paper II at
-main 1bc4e5e9, Proposition 3.11(2) (ALG-023), which commutative contraction takes in Section 3.5. -/
+main c21fa109, Proposition 3.17(2) (ALG-023), which commutative contraction takes in Section 3.6. -/
 def typ (C : CommutativeConfiguration ar f nil Pos) (p : Pos) : Option (Sign × Symbol) :=
   Quotient.liftOn C (fun L => if p ∈ L.1.positions then Item.head (L.1.item p) else none)
     fun L L' h => by

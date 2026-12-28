@@ -6,9 +6,9 @@ import TranscendentalSyntaxMathlib.ContractionSystems.MultiplicityOperators
 /-!
 # Contractions selected by labels
 
-Paper II (Algebra) at e8453b24, Sections 3.2 and 5: the contraction operator and the requirement
-projection of Definition 3.3 (ALG-015), the free and forced pairs and the operators of
-Definition 5.4 (ALG-045), Lemma 5.5, *Contractions selected by labels* (ALG-046), and Theorem 5.6,
+Paper II (Algebra) at main c21fa109, Sections 3.3 and 5: the contraction operator and the
+requirement projection of Definition 3.7 (ALG-015), the free and forced pairs and the operators of
+Definition 5.4 (ALG-045), Lemma 5.5, *Contractions selected by labels* (ALG-046), and Theorem 5.7,
 *Staging adds multiplicities* (ALG-047), in a linear contraction system (Definition 3.1, ALG-013).
 
 The operators act on the formal combinations `Conf →₀ k` of configurations, before configurations
@@ -17,19 +17,19 @@ are identified with their transports; `TranscendentalSyntaxMathlib/ContractionSy
 * `edge`, `edgeSymbol`: the edge of the contraction graph that a pair forms and its symbol
   (Definitions 5.2 and 5.4); whether an edge is free relative to a requirement set is
   `Contraction.IsFree` of `TranscendentalSyntaxMathlib/Algebra/Selections.lean`.
-* `weighted c`: the operator `D_c` that contracts each pair with the weight `c` of its edge; the
-  paper's `D_Φ` is `D_c` for the indicator of `Φ` (`selected`), its `D^forced_B` and `D^free_τ`
-  are `forced` and `free`, and its `D_B` is `contraction`, with `D_B = D^forced_B + D^free_{1_B}`
-  (`contraction_eq_forced_add_free`).
-* `project`: the requirement projection `cp_{B,R}`, which keeps the configurations with no position
-  required on `B` (`Kept`).
+* `weighted c`: the operator `D_c` that contracts each pair with the weight `c` of its edge, the
+  paper's `D_m` for the marks `m = c`; its `D_Φ` is `D_c` for the indicator of `Φ` (`selected`),
+  its `D^forced_B` and `D^free_τ` are `forced` and `free`, and its `D_B` is `contraction`, with
+  `D_B = D^forced_B + D^free_{1_B}` (`contraction_eq_forced_add_free`).
+* `project`: the requirement projection `cp_{B,R} = cp_{R ∩ 𝕋_B}`, which keeps the configurations
+  with no position required on `B` (`Kept`). `SelectionLaw.lean` has `cp_q` for any `q`.
 * `locallyNilpotent_weighted`: every `D_c` is locally nilpotent; this uses no axiom.
 * `weighted_comm` (**Lemma 5.5(1)**): under (C1) and (C4), `D_c D_{c'} = D_{c'} D_c`.
-* `project_weighted_comm` (**Lemma 5.5(2)**): under (C1), `cp_{B,R} D_c = D_c cp_{B,R}` when no edge
-  with a nonzero weight has an end required on `B`, in particular when every edge of `Φ` is free or
-  has its symbol outside `B`.
+* `project_weighted_comm` (**Lemma 5.5(2)**, for `q = R ∩ 𝕋_B`): under (C1),
+  `cp_{B,R} D_c = D_c cp_{B,R}` when no edge with a nonzero weight has an end required on `B`, in
+  particular when every edge of `Φ` is free or has its symbol outside `B`.
 * `multiplicityOperators`: under (C1) and (C4), the operators form a `MultiplicityOperators`, and
-  `expectation_mul_expectation` (**Theorem 5.6**) follows:
+  `expectation_mul_expectation` (**Theorem 5.7**) follows:
   `E_{(τ',B'),R} E_{(τ,B),R} = E_{(τ + τ', B ∪ B'),R}`.
 
 The package declarations used are `LinearContractionSystem` with `IsPair`, `IsMatching`,
@@ -155,8 +155,8 @@ theorem edge_of_mem_support (h1 : K.TypesKept) {C D : Conf} {P Q : Sym2 Pos}
 /-! ## The operators -/
 
 /-- The operator `D_c`: it sends a configuration `C` to the sum of `c(e) C/P` over the pairs `P` of
-`C`, where `e` is the edge of `P`. The paper's `D_Φ` is `D_c` for the indicator of a set of edges
-`Φ` (Definition 5.4(2), ALG-045). -/
+`C`, where `e` is the edge of `P`: the paper's `D_m` for `m = c` (Definition 3.7, ALG-015). Its
+`D_Φ` is `D_c` for the indicator of a set of edges `Φ` (Definition 5.4(2), ALG-045). -/
 noncomputable def weighted (c : Sym2 Ty → k) : (Conf →₀ k) →ₗ[k] (Conf →₀ k) :=
   Finsupp.linearCombination k fun C => ∑ P ∈ K.pairs C, c (K.edge C P) • K.contract C {P}
 
@@ -193,7 +193,7 @@ theorem weighted_congr {c c' : Sym2 Ty → k}
 noncomputable def selected (Φ : Set (Sym2 Ty)) : (Conf →₀ k) →ₗ[k] (Conf →₀ k) :=
   K.weighted (Φ.indicator 1)
 
-/-- The contraction operator `D_B` of Definition 3.3 (ALG-015): all pairs on `B`, each once. -/
+/-- The contraction operator `D_B` of Definition 3.7 (ALG-015): all pairs on `B`, each once. -/
 noncomputable def contraction (B : Set Sym) : (Conf →₀ k) →ₗ[k] (Conf →₀ k) :=
   K.selected {e | K.EdgeOn B e}
 
@@ -278,16 +278,16 @@ theorem contraction_eq_forced_add_free (R : Set Ty) (B : Set Sym) :
 /-! ## The requirement projection -/
 
 /-- A position of `C` is *required* on `B` relative to the requirement set `R` when its type lies
-in `R` and has its symbol in `B` (Definition 3.3, ALG-015; Section 5.1). -/
+in `R` and has its symbol in `B` (Definition 3.7, ALG-015; Section 5.1). -/
 def Required (R : Set Ty) (B : Set Sym) (C : Conf) (p : Pos) : Prop :=
   K.typ C p ∈ R ∧ K.typ C p ∈ K.typesOn B
 
-/-- `cp_{B,R}` keeps `C` when no position of `C` is required on `B` (Definition 3.3, ALG-015). -/
+/-- `cp_{B,R}` keeps `C` when no position of `C` is required on `B` (Definition 3.7, ALG-015). -/
 def Kept (R : Set Ty) (B : Set Sym) (C : Conf) : Prop :=
   ∀ p ∈ K.positions C, ¬ K.Required R B C p
 
 open Classical in
-/-- The requirement projection `cp_{B,R}` (Definition 3.3, ALG-015): it keeps the configurations
+/-- The requirement projection `cp_{B,R}` (Definition 3.7, ALG-015): it keeps the configurations
 with no position required on `B` and sends the others to `0`. -/
 noncomputable def project (R : Set Ty) (B : Set Sym) : (Conf →₀ k) →ₗ[k] (Conf →₀ k) :=
   Finsupp.linearCombination k fun C => if K.Kept R B C then Finsupp.single C 1 else 0
@@ -466,9 +466,9 @@ theorem weighted_weighted_single (h1 : K.TypesKept) (h4 : K.Staged) (c c' : Sym2
   refine sum_congr rfl fun Q _ => ?_
   split_ifs <;> simp
 
-/-- **Lemma 5.5(1)** (Paper II at e8453b24, ALG-046), with weights: in a linear contraction system
-that satisfies (C1) and (C4), `D_c D_{c'} = D_{c'} D_c` for all weights `c` and `c'` on the edges,
-in particular `D_Φ D_{Φ'} = D_{Φ'} D_Φ` for all sets of edges `Φ` and `Φ'`. -/
+/-- **Lemma 5.5(1)** (Paper II at main c21fa109, ALG-046): in a linear contraction system that
+satisfies (C1) and (C4), `D_c D_{c'} = D_{c'} D_c` for all weights, or marks, `c` and `c'` on the
+edges, in particular `D_Φ D_{Φ'} = D_{Φ'} D_Φ` for all sets of edges `Φ` and `Φ'`. -/
 theorem weighted_comm (h1 : K.TypesKept) (h4 : K.Staged) (c c' : Sym2 Ty → k) :
     Commute (K.weighted c) (K.weighted c') := by
   refine linearMap_ext_single fun C => ?_
@@ -506,10 +506,10 @@ theorem kept_of_mem_support (h1 : K.TypesKept) {R : Set Ty} {B : Set Sym} {C D :
   rw [Required, ← h1 (K.isMatching_singleton hP) D hD p hpD]
   exact hreq
 
-/-- **Lemma 5.5(2)** (Paper II at e8453b24, ALG-046), with weights: in a linear contraction system
-that satisfies (C1), `cp_{B,R} D_c = D_c cp_{B,R}` if no edge with a nonzero weight has an end
-required on `B`, an end in `R` whose symbol lies in `B`. For the indicator of a set of edges `Φ`,
-this holds when every edge of `Φ` is free or has its symbol outside `B`. -/
+/-- **Lemma 5.5(2)** (Paper II at main c21fa109, ALG-046) for `q = R ∩ 𝕋_B`: in a linear
+contraction system that satisfies (C1), `cp_{B,R} D_c = D_c cp_{B,R}` if no edge with a nonzero
+weight has an end required on `B`, an end in `R` whose symbol lies in `B`. For the indicator of a
+set of edges `Φ`, this holds when every edge of `Φ` is free or has its symbol outside `B`. -/
 theorem project_weighted_comm (h1 : K.TypesKept) {R : Set Ty} {B : Set Sym} {c : Sym2 Ty → k}
     (hc : ∀ e, c e ≠ 0 → ∀ a ∈ e, a ∈ R → a ∉ K.typesOn B) :
     Commute (K.project R B) (K.weighted c) := by
@@ -556,7 +556,7 @@ theorem freeWeight_ne_zero {R : Set Ty} {B : Set Sym} {τ : Sym → k} {e : Sym2
   · exact absurd rfl he
 
 /-- A forced pair on a symbol of `B` has an end required on `B`, so `D^forced_{B'}` vanishes on the
-image of `cp_{B,R}` for `B' ⊆ B` (step 1 of the proof of Theorem 5.6, ALG-047). -/
+image of `cp_{B,R}` for `B' ⊆ B` (step 1 of Theorem 5.7's proof at main e8453b24, ALG-047). -/
 theorem forced_mul_project {R : Set Ty} {B B' : Set Sym} (h : B' ⊆ B) :
     K.forced R B' * K.project R B = 0 := by
   refine linearMap_ext_single fun C => ?_
@@ -574,8 +574,8 @@ theorem forced_mul_project {R : Set Ty} {B B' : Set Sym} (h : B' ⊆ B) :
     rw [forcedWeight, Set.indicator_of_notMem hS, zero_smul]
   · rw [K.project_single_of_not_kept hC, map_zero]
 
-/-- **The operators of multiplicities** (Paper II at e8453b24, Definition 5.4, ALG-045) of a linear
-contraction system that satisfies (C1) and (C4), for the requirement set `R`, on the formal
+/-- **The operators of multiplicities** (Paper II at main c21fa109, Definition 5.4, ALG-045) of a
+linear contraction system that satisfies (C1) and (C4), for the requirement set `R`, on the formal
 combinations of configurations. Lemma 5.5 (ALG-046) gives the commutations. -/
 noncomputable def multiplicityOperators (h1 : K.TypesKept) (h4 : K.Staged) (R : Set Ty) :
     MultiplicityOperators k (Conf →₀ k) Sym (Sym → k) where
@@ -605,7 +605,7 @@ noncomputable def expectation (R : Set Ty) (τ : Sym → k) (B : Set Sym) :
     Module.End k (Conf →₀ k) :=
   K.project R B * locExp (K.forced R B + K.free R τ)
 
-/-- **Theorem 5.7** (Paper II at 0e8f3800, ALG-047), *Staging adds multiplicities*, in a linear
+/-- **Theorem 5.7** (Paper II at main c21fa109, ALG-047), *Staging adds multiplicities*, in a linear
 contraction system that satisfies (C1) and (C4), on the formal combinations of configurations:
 `E_{(τ',B'),R} E_{(τ,B),R} = E_{(τ + τ', B ∪ B'),R}`. No regime is assumed, and neither locality
 (C3) nor naturality (C2) is used; (C2) is needed only to pass to the classes of configurations. -/
@@ -614,7 +614,7 @@ theorem expectation_mul_expectation [CharZero k] (h1 : K.TypesKept) (h4 : K.Stag
     K.expectation R τ' B' * K.expectation R τ B = K.expectation R (τ + τ') (B ∪ B') :=
   (K.multiplicityOperators h1 h4 R).expectation_mul_expectation τ τ' B B'
 
-/-- **Theorem 5.7** (Paper II at 0e8f3800, ALG-047): `E_{(0,∅),R}` is the identity. -/
+/-- **Theorem 5.7** (Paper II at main c21fa109, ALG-047): `E_{(0,∅),R}` is the identity. -/
 theorem expectation_zero_empty (h1 : K.TypesKept) (h4 : K.Staged) (R : Set Ty) :
     K.expectation R 0 ∅ = 1 :=
   (K.multiplicityOperators h1 h4 R).expectation_zero_empty

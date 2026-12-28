@@ -11,8 +11,8 @@ import Mathlib.SetTheory.Cardinal.Finite
 /-!
 # The series of a groupoid with weights, degrees and values
 
-Paper II (Algebra) at main 1bc4e5e9, Section 4.3: the series of a groupoid over `R_k` (the
-paragraphs before Lemma 4.6), and Lemma 4.6(4) (ALG-032), *Equivalences*, in an abstract form. The
+Paper II (Algebra) at main c21fa109, Section 4.3: the series of a groupoid over `R_k` (the
+paragraphs before Lemma 4.8), and Lemma 4.8(4) (ALG-032), *Equivalences*, in an abstract form. The
 series is Baez and Dolan's cardinality of groupoids, graded by degree and weighted, as in Paper I
 (Structure) at main 1bc4e5e9, the paragraph before Lemma 5.16 (STR-100).
 
@@ -32,7 +32,7 @@ configurations, whose monoid algebra is the configuration algebra `Λ(𝕂)`.
   degree `d`, a `finsum`, which is the paper's sum when the groupoid is finite in each degree.
 * `classMap G`: the map that a functor induces on the classes; it is injective when `G` is full
   (`classMap_injective`), and bijective when `G` is an equivalence (`classMap_bijective`).
-* `series_eq_of_fullyFaithful` (Lemma 4.6(4), abstract form): a fully faithful, essentially
+* `series_eq_of_fullyFaithful` (Lemma 4.8(4), abstract form): a fully faithful, essentially
   surjective functor that keeps weights, degrees and values keeps the series;
   `finiteInEachDegree_iff`: one that keeps degrees keeps finiteness in each degree, both ways.
 * **Outside the paper's finite setting** two conventions of Mathlib decide the values, and the
@@ -47,7 +47,7 @@ configurations, whose monoid algebra is the configuration algebra `Λ(𝕂)`.
   for an element `e` over an object isomorphic to `y`, the number of `s` with `(y, s)` isomorphic to
   `e`, times `|Aut e|`, is `|Aut y|`. It is proved by double counting the morphisms from `e` to the
   elements over `y` (`elementsHomEquiv`), with no group action; summed over the classes it gives
-  the fibred cardinality behind Lemma 4.6(2) and (5), which are not formalised.
+  the fibred cardinality behind Lemma 4.8(2) and (5), in `FibredSeries.lean`.
 
 No package or core declaration is used.
 -/
@@ -230,7 +230,7 @@ theorem term_map (h : Keeps X X' G) (hG : G.FullyFaithful) (y : Y) :
     X'.term (G.obj y) = X.term y := by
   rw [term, term, h.value, h.weight, natCard_hom_self_map hG]
 
-/-- **Lemma 4.6(4)**, *Equivalences*, abstract form (Paper II (Algebra) at main 1bc4e5e9, ALG-032):
+/-- **Lemma 4.8(4)**, *Equivalences*, abstract form (Paper II (Algebra) at main c21fa109, ALG-032):
 a fully faithful, essentially surjective functor that keeps weights, degrees and values keeps the
 series. Neither groupoid needs to be finite in each degree; without that, the two series are read
 with Mathlib's conventions (a `finsum` over an infinite support is `0`, and `Nat.card` of an

@@ -4,7 +4,7 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.PlacedConfiguratio
 /-!
 # Contraction of configurations on positions
 
-Paper II (Algebra) at main bf83d994, Proposition 3.11(2) (ALG-023): in the list model as a linear
+Paper II (Algebra) at main c21fa109, Proposition 3.17(2) (ALG-023): in the list model as a linear
 contraction system (Definition 3.1, ALG-013), contraction is the list model's contraction along a
 matching, here for configurations on positions (`PlacedConfiguration`). The types are the heads
 of the items, and two types are complementary (`Complementary`) when they are literals of one
@@ -60,7 +60,7 @@ variable {Symbol : Type u} {Pos : Type v}
 /-! ## Complementary types -/
 
 /-- Two types of the list model are *complementary* when they are the heads of literals of one
-symbol with opposite signs, `f^s` and `f^{s̄}` (Paper II, Proposition 3.11(2)). The type of a term,
+symbol with opposite signs, `f^s` and `f^{s̄}` (Paper II, Proposition 3.17(2)). The type of a term,
 `none`, is complementary to no type. -/
 def Complementary (a b : Option (Sign × Symbol)) : Prop :=
   ∃ s f, a = some (s, f) ∧ b = some (s.flip, f)
@@ -294,7 +294,7 @@ namespace PlacedConfiguration
 
 variable [DecidableEq Pos]
 
-/-- **Contraction along a set of pairs** (Paper II, Proposition 3.11(2), ALG-023; the list model's
+/-- **Contraction along a set of pairs** (Paper II, Proposition 3.17(2), ALG-023; the list model's
 contraction along a matching): when the pairs lie in the positions of `C` and the equations
 between the arguments of their items have a unifier, the configuration of the items at the
 positions outside the pairs, with a principal unifier applied; otherwise nothing. -/
