@@ -1229,7 +1229,7 @@ $F$ and $G$ whose alternating 1-circuits have weights in $(0, 1)$ before
 and after merging.
 \end{proposition}
 % status: partly Lean: the forcing, with the hypothesis as stated,
-% Contraction.Words.determinant_forced_of_mergingUnchanged, at 1acce826,
+% Contraction.Words.determinant_forced_of_mergingUnchanged, at main c39cc1df,
 % for a function on the reals with values in [0, infinity] of which only
 % the values on (0, 1) are used; F and G are Contraction.Words.testF and
 % Contraction.Words.testG, graphs of Definition def:goi-seiller as
@@ -1237,16 +1237,16 @@ and after merging.
 % measurement is Contraction.Words.MergingUnchanged, with the merged graph
 % Contraction.Words.WeightedGraph.merged and the measurement
 % Contraction.Words.graphMeasurement over the alternating 1-circuits
-% Contraction.Words.Circuit, all at 1acce826; for any vertices v and v',
+% Contraction.Words.Circuit, all at main c39cc1df; for any vertices v and v',
 % as the paragraph before the proposition reads it, the alternating
 % 1-circuits of F and G are the primitive words up to rotation, with their
 % weights, Contraction.Words.circuitEquiv and
 % Contraction.Words.circuitWeight_circuitEquiv, and after merging the
 % measurement is m(w_1 + ... + w_k),
-% Contraction.Words.graphMeasurement_merged_parallel, at 1acce826; so the
+% Contraction.Words.graphMeasurement_merged_parallel, at main c39cc1df; so the
 % hypothesis is the identity of the proof, a sum over the circuits
 % Contraction.Words.PrimitiveCycle at their weights Contraction.Words.weight,
-% Contraction.Words.mergingUnchanged_iff, at 1acce826, which is the
+% Contraction.Words.mergingUnchanged_iff, at main c39cc1df, which is the
 % hypothesis of Contraction.Words.determinant_forced, at main 2bda7da9;
 % under the proof's hypotheses only, superadditivity and the identity on k
 % edges of equal weight for infinitely many k at each point,
@@ -1408,29 +1408,32 @@ $m \mapsto A_m$.
 % Contraction.Words.MergingKeeps, at main 5a3c791a, and A_m as
 % Contraction.Words.generator, at main 5a3c791a: (1), the series of A_m(y)
 % converges absolutely, Contraction.Words.MergingKeeps.summable_generator_series,
-% at 088e0611; A_m extends in exactly one way to an additive function on the
+% at main ef66e50c; A_m extends in exactly one way to an additive function on
+% the
 % reals, Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator,
-% at 088e0611; the extension is summable, with summability as
+% at main ef66e50c; the extension is summable, with summability as
 % Contraction.Words.Admissible, at main 5a3c791a,
-% Contraction.Words.MergingKeeps.admissible_of_eq_generator, at 088e0611; and
+% Contraction.Words.MergingKeeps.admissible_of_eq_generator, at main ef66e50c;
+% and
 % m = m_{A_m}, with m_A as Contraction.Words.ofGenerator, at main 5a3c791a,
-% Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator, at 088e0611;
+% Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator, at main
+% ef66e50c;
 % (2), its first sentence: m_A(x) converges absolutely,
 % Contraction.Words.Admissible.summable_pow, at main 5a3c791a, m_A passes
 % the test, Contraction.Words.Admissible.mergingKeeps_ofGenerator, and
 % A_{m_A} = A, Contraction.Words.Admissible.generator_ofGenerator, at
-% 088e0611; the converse in (2), that A is summable and A_{m_A} = A when
+% main ef66e50c; the converse in (2), that A is summable and A_{m_A} = A when
 % m_A(x) converges for every x in (0, 1) and m_A passes the test,
-% Contraction.Words.admissible_of_tendsto_of_mergingKeeps, at 843e7a4a;
+% Contraction.Words.admissible_of_tendsto_of_mergingKeeps, at main 1598ae50;
 % the last sentence: onto,
 % Contraction.Words.mergingKeeps_iff_additive, at main 5a3c791a; one to
 % one, Contraction.Words.Admissible.ext_of_ofGenerator; linear, on a vector
 % space, Contraction.Words.Admissible.add,
 % Contraction.Words.Admissible.const_smul, Contraction.Words.ofGenerator_add
-% and Contraction.Words.ofGenerator_const_smul; at 088e0611;
+% and Contraction.Words.ofGenerator_const_smul; at main ef66e50c;
 % passing the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826;
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df;
 % equalities, one line each:
 % m = m_{A_m} and A_{m_A} = A at every point of (0, 1);
 % the extension is the only additive map that agrees with A_m on (0, 1);
@@ -1508,7 +1511,7 @@ example to an external review of an earlier version of this series.
 % Contraction.Words.exists_mergingKeeps_ne_neg_log, at main a5e3e02f;
 % passing the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826;
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df;
 % equalities, one line each:
 % m_D(x) = D(x)/(1 - x) at every x in (0, 1);
 % departures, one line each:
@@ -1517,7 +1520,7 @@ example to an external review of an earlier version of this series.
 % with the product rule; an additive map with the product rule is one, with
 % the same values, Contraction.Words.derivationOfAdditive and
 % Contraction.Words.coe_derivationOfAdditive, and it vanishes on Q,
-% Contraction.Words.additive_ratCast_eq_zero, at 9323d656;
+% Contraction.Words.additive_ratCast_eq_zero, at main c39cc1df;
 % the derivative in t is taken on Q[T], the polynomials in T, and extended to
 % the reals, which are formally etale over Q[T], being algebraic over its
 % fraction field Q(T) in characteristic 0, in place of the derivative on Q(T)
@@ -1544,7 +1547,7 @@ composites $D_1 \circ \dots \circ D_r$ of derivations.
 % Contraction.Words.polynomialRatio_derivationComposite; all at main a5e3e02f;
 % passing the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826;
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df;
 % departures, one line each:
 % the graphs of the test have the vertices 0 and 1 of Fin 2;
 % the hypothesis is on words, as w_u = w^alpha(u) and every alpha counts the
@@ -1650,7 +1653,7 @@ not all the functions that pass the test.
 % D exists, Contraction.Words.exists_composite_ne, at main a5e3e02f;
 % passing the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826;
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df;
 % departures, one line each:
 % the graphs of the test have the vertices 0 and 1 of Fin 2;
 % by hand: A is not 0, proof in the example
@@ -1670,11 +1673,11 @@ $m(x) = \Lambda(-\log(1 - x))$ for $0 < x < 1$.
 % Contraction.Words.MergingKeeps, at main 5a3c791a: the law,
 % Contraction.Words.MergingKeeps.logarithmic_law, at main 5a3c791a; the
 % equivalence of the law with exactly one additive Lambda, for every m,
-% Contraction.Words.logarithmic_law_iff, at 088e0611, and so Lambda,
-% Contraction.Words.MergingKeeps.existsUnique_logarithm, at 088e0611;
+% Contraction.Words.logarithmic_law_iff, at main ef66e50c, and so Lambda,
+% Contraction.Words.MergingKeeps.existsUnique_logarithm, at main ef66e50c;
 % passing the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826;
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df;
 % equalities, one line each:
 % the law holds at all a and b in (0, 1);
 % m(x) = Lambda(-log(1 - x)) at every x in (0, 1);
@@ -1719,9 +1722,9 @@ For a function $m$ that passes the test, the following are equivalent:
 % status: Lean: for a function m that passes the test,
 % Contraction.Words.MergingKeeps, at main 5a3c791a: (1), (2), (3) and (4)
 % are equivalent, Contraction.Words.MergingKeeps.regularity_tfae, at
-% 1acce826; passing the test, Contraction.Words.PassesTest, is
+% main c39cc1df; passing the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826;
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df;
 % equalities, one line each:
 % (1) holds at every x in (0, 1);
 % departures, one line each:
@@ -1803,7 +1806,7 @@ m(x) = -c \log(1 - x) \qquad (0 < x < 1).
 % 2bda7da9;
 % the hypothesis, that m passes the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826, the
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df, the
 % hypothesis of both proofs;
 % equalities, one line each:
 % m(x) = -c log(1 - x) at every x in (0, 1);
@@ -1880,7 +1883,7 @@ near $0$, although it vanishes at every rational point.
 % a5e3e02f;
 % passing the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826;
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df;
 % departures, one line each:
 % the graphs of the test have the vertices 0 and 1 of Fin 2;
 % a measurable set is a null-measurable set of the Lebesgue measure;
@@ -1899,16 +1902,16 @@ $c = m(\frac12)/\log 2$.
 % Contraction.Words.MergingKeeps, at main 5a3c791a, and the additive
 % extension A of A_m,
 % Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator, at
-% 088e0611, with c := A(1),
+% main ef66e50c, with c := A(1),
 % Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator,
-% at 088e0611; with c written as m(1/2)/log 2,
+% at main ef66e50c; with c written as m(1/2)/log 2,
 % Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic, at main
 % a5e3e02f; and A(x) = A(1) x at every real algebraic x for every summable
 % additive A, Contraction.Words.Admissible.eq_mul_of_isAlgebraic, at main
 % a5e3e02f;
 % passing the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826;
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df;
 % equalities, one line each:
 % m(x) = -c log(1 - x) at every real algebraic x in (0, 1);
 % c = m(1/2)/log 2 as real numbers;
@@ -2067,7 +2070,7 @@ the conclusion directly.
 % Contraction.Words.MergingKeepsIn.generatorIn_add, so A_m extends to an
 % additive map, Contraction.Words.exists_additive_of_add, all at main
 % a5e3e02f, in at most one way, Contraction.Words.addMonoidHom_ext_Ioo, at
-% 088e0611; m = m_B, with m_B as Contraction.Words.ofGeneratorIn, for every
+% main ef66e50c; m = m_B, with m_B as Contraction.Words.ofGeneratorIn, for every
 % B summable in norm that agrees with A_m on (0, 1),
 % Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn, at main a5e3e02f;
 % (2) of it, its first sentence: m_A converges absolutely,
@@ -2090,7 +2093,7 @@ the conclusion directly.
 % one side on a measurable set of positive measure in (0, 1), which may
 % depend on phi, m(x) = -log(1 - x) v for exactly one v,
 % Contraction.Words.MergingKeepsIn.existsUnique_smul_neg_log_of_separating,
-% at 843e7a4a; under a bound on the norm on a measurable set of positive
+% at main 1598ae50; under a bound on the norm on a measurable set of positive
 % measure, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure, and
 % on a set with the property of Baire that is not meagre,
 % Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire, at main
@@ -2101,7 +2104,7 @@ the conclusion directly.
 % Contraction.Words.passesTestIn_iff_mergingKeepsIn, and for real values
 % passing the test, Contraction.Words.PassesTest, is
 % Contraction.Words.MergingKeeps, by
-% Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826;
+% Contraction.Words.passesTest_iff_mergingKeeps, at main c39cc1df;
 % departures, one line each:
 % m is a function on the reals of which only the values on (0, 1) are used;
 % the graphs of the test have the vertices 0 and 1 of Fin 2;
