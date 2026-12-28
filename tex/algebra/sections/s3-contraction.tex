@@ -571,7 +571,21 @@ modular operads, $d(-) + \frac12 [-, -] + \Delta(-) = 0$, with $d = 0$
 \cite[Table~3]{KaufmannWard2017}; there the bracket is odd, and here the
 fusion bracket is symmetric.
 \end{remark}
-% status: by hand, proof in the remark
+% status: partly Lean: the display, in the list model without labels, for
+% literals b^+(t) and b^-(t) that share any one argument t,
+% Contraction.contraction_sq_alternating, so that D_b^2 is not 0 when 2 is
+% not 0 in the field, Contraction.contraction_sq_ne_zero, at main 9c2e1279; the
+% stationary points, in every linear contraction system under (C3) and the
+% standing axiom (C2), for the series F of Lambda(K) without constant term,
+% Contraction.LinearContractionSystem.classContraction_stationary_iff, at
+% main 4b7d7916, and for every operator of order at most two,
+% Contraction.OrderAtMostTwo.stationary_iff, at main 4b7d7916;
+% equalities, one line each:
+% the display is an equality in the configuration algebra of lists;
+% departures, one line each:
+% the remark writes the literals without arguments; here they share one;
+% by hand: the comparison with the master equation of Kaufmann and Ward,
+% which is cited
 
 Contraction keeps types, commutes with itself, and leaves alone what has
 nothing on the contracted symbols; each law uses its own axioms.
@@ -1013,7 +1027,27 @@ let
   side has the coefficient $\frac12 - x$, and the right side $\frac12$.
 \end{enumerate}
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: (1), the system Confs_e on typed sets,
+% Contraction.annihilatingSystem, with (C1), (C2), (C4), (U) and (R) but
+% not (C3) when there are three distinct positions,
+% Contraction.annihilatingSystem_axioms, through the computation of the
+% statement, Contraction.annihilatingSystem_contract_mul_ne, and (C3)
+% exactly when there are no three distinct positions,
+% Contraction.annihilatingSystem_local_iff, at main 9c2e1279; (3), with
+% infinitely many positions over a field of characteristic zero, the
+% display, Contraction.annihilatingSystem_algebraExpectation_seriesExp, the
+% coefficient 1/2 - x of the logarithm in degree 2,
+% Contraction.annihilatingSystem_coeff_two_seriesLog, and so the logarithm
+% is not zx - log(1 - z), Contraction.annihilatingSystem_seriesLog_ne, at
+% main b0f4b11d;
+% equalities, one line each:
+% the display and the coefficient are equalities of series over Lambda(K);
+% departures, one line each:
+% (3) takes the series z[a^+, a^-] + z[e] as given, not as mu(X);
+% domain, one line each:
+% (1) with three distinct positions, which the failure of (C3) needs;
+% by hand: (2); that z[e] - log(1 - z) is the right side of Theorem
+% thm:contraction-correspondence for X; proof in the paper
 
 Functoriality over $\mathbf{G}^{\mathrm{ctd}}_{\Types}$ is the coherence of a
 modular operad, in the ungraded form of Kaufmann and Ward

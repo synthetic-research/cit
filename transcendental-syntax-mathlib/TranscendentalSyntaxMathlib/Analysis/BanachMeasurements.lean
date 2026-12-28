@@ -4,18 +4,21 @@ import Mathlib.Analysis.LocallyConvex.SeparatingDual
 /-!
 # Measurements with values in a real Banach space
 
-Theorems L and R for values in a real Banach space, being placed in Paper II Section 7. The
-merging test in norm (`Words.MergingKeepsIn`) is, for real values, the test of `Words.MergingKeeps`
+Theorems 7.24 and 7.25 of Paper II (Algebra) at main c21fa109 for values in a real Banach space,
+as Remark 7.31 (*Values in a Banach space*, ALG-187) states them. The test in norm
+(`Words.MergingKeepsIn`) is, for real values, the test of `Words.MergingKeeps`
 (`Words.mergingKeepsIn_iff`), and every continuous linear functional takes a solution to a
 solution (`Words.MergingKeepsIn.comp`).
 
-- Theorem L: `m(a + b - a b) = m(a) + m(b)` on `(0, 1)` (`Words.MergingKeepsIn.logarithmic_law`),
-  from Theorem L for each functional and the Hahn-Banach theorem.
-- Theorem R through a family of functionals that separates points: if each functional of the
-  family takes `m` to some `-c log(1 - x)`, then `m(x) = -log(1 - x) v` on `(0, 1)`, with
+- Theorem 7.24, its first sentence: `m(a + b - a b) = m(a) + m(b)` on `(0, 1)`
+  (`Words.MergingKeepsIn.logarithmic_law`), from Theorem 7.24 for each functional and the
+  Hahn-Banach theorem.
+- Theorem 7.25 through a family of functionals that separates points: if each functional of the
+  family takes `m` to some `-c log(1 - x)`, as Theorem 7.25 gives when the functional of `m` is
+  bounded on one side on a set of positive measure, then `m(x) = -log(1 - x) v` on `(0, 1)`, with
   `v = m(1 - e⁻¹)` (`Words.eq_smul_neg_log_of_separating`). So a solution bounded in norm on a
-  measurable set of positive measure, or on a non-meagre set with the Baire property, in `(0, 1)`
-  is `-log(1 - x) v` (`Words.MergingKeepsIn.eq_smul_neg_log_of_measure`,
+  null-measurable set of positive measure, or on a non-meagre set with the Baire property, in
+  `(0, 1)` is `-log(1 - x) v` (`Words.MergingKeepsIn.eq_smul_neg_log_of_measure`,
   `Words.MergingKeepsIn.eq_smul_neg_log_of_baire`).
 
 Uses `Words.MergingKeeps.logarithmic_law` of `LogarithmicLaw`,
@@ -47,9 +50,10 @@ theorem mergingKeepsIn_iff {m : ℝ → ℝ} : MergingKeepsIn m ↔ MergingKeeps
 
 variable {m : ℝ → E}
 
-/-- **Theorem R** through a family of functionals that separates points: if every functional of
-the family takes `m` to some `-c log(1 - x)` on `(0, 1)`, as Theorem R gives under a one-sided
-bound, then `m(x) = -log(1 - x) v` on `(0, 1)`, with `v = m(1 - e⁻¹)`. -/
+/-- **Theorem 7.25** through a family of functionals that separates points, as Remark 7.31
+(ALG-187) of Paper II (Algebra) at main c21fa109 reads it: if every functional of the family
+takes `m` to some `-c log(1 - x)` on `(0, 1)`, as Theorem 7.25 gives under a one-sided bound,
+then `m(x) = -log(1 - x) v` on `(0, 1)`, with `v = m(1 - e⁻¹)`. -/
 theorem eq_smul_neg_log_of_separating (F : Set (StrongDual ℝ E))
     (hF : ∀ v : E, (∀ φ ∈ F, φ v = 0) → v = 0)
     (h : ∀ φ ∈ F, ∃ c : ℝ, ∀ x, 0 < x → x < 1 → φ (m x) = -c * Real.log (1 - x)) {x : ℝ}
@@ -84,7 +88,8 @@ theorem MergingKeepsIn.comp (hm : MergingKeepsIn m) (φ : StrongDual ℝ E) :
   · show ∑' c : PrimitiveCycle (Fin k), φ (m (weight w c.1)) = φ (m (∑ i, w i))
     rw [← h2, φ.map_tsum h1.of_norm]
 
-/-- **Theorem L** (the logarithmic law) in a real Banach space:
+/-- **Theorem 7.24** (the logarithmic law), its first sentence, in a real Banach space, as
+Remark 7.31 reads it:
 `m(a + b - a b) = m(a) + m(b)` on `(0, 1)`. -/
 theorem MergingKeepsIn.logarithmic_law (hm : MergingKeepsIn m) {a b : ℝ} (ha0 : 0 < a)
     (ha1 : a < 1) (hb0 : 0 < b) (hb1 : b < 1) : m (a + b - a * b) = m a + m b := by
@@ -93,8 +98,9 @@ theorem MergingKeepsIn.logarithmic_law (hm : MergingKeepsIn m) {a b : ℝ} (ha0 
   rw [map_add]
   exact (hm.comp φ).logarithmic_law ha0 ha1 hb0 hb1
 
-/-- **Theorem R** in a real Banach space, on a measurable set: a solution bounded in norm on a
-null-measurable set of positive measure in `(0, 1)` is `-log(1 - x) v` on `(0, 1)`. -/
+/-- **Theorem 7.25** in a real Banach space, as Remark 7.31 reads it, on a measurable set: a
+solution bounded in norm on a null-measurable set of positive measure in `(0, 1)` is
+`-log(1 - x) v` on `(0, 1)`. -/
 theorem MergingKeepsIn.eq_smul_neg_log_of_measure (hm : MergingKeepsIn m) {S : Set ℝ}
     (hS : NullMeasurableSet S volume) (hS01 : S ⊆ Ioo 0 1) (hpos : 0 < volume S) {M : ℝ}
     (hM : ∀ x ∈ S, ‖m x‖ ≤ M) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
@@ -103,7 +109,7 @@ theorem MergingKeepsIn.eq_smul_neg_log_of_measure (hm : MergingKeepsIn m) {S : S
     (fun φ _ => (hm.comp φ).eq_neg_log_of_le_of_measure hS hS01 hpos
       fun y hy => dual_apply_le_of_norm_le φ (hM y hy)) hx0 hx1
 
-/-- **Theorem R** in a real Banach space, on a Baire set: a solution bounded in norm on a
+/-- **Theorem 7.25** in a real Banach space, on a Baire set: a solution bounded in norm on a
 non-meagre set with the Baire property in `(0, 1)` is `-log(1 - x) v` on `(0, 1)`. -/
 theorem MergingKeepsIn.eq_smul_neg_log_of_baire (hm : MergingKeepsIn m) {S : Set ℝ}
     (hS : BaireMeasurableSet S) (hnm : ¬IsMeagre S) (hS01 : S ⊆ Ioo 0 1) {M : ℝ}

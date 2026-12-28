@@ -890,9 +890,30 @@
    "end_line": 573,
    "section": "3.3",
    "section_title": "Contraction and fusion",
-   "status_class": "by hand",
-   "status": "by hand, proof in the remark",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: the display, in the list model without labels, for literals b^+(t) and b^-(t) that share any one argument t, Contraction.contraction_sq_alternating, so that D_b^2 is not 0 when 2 is not 0 in the field, Contraction.contraction_sq_ne_zero, at main 9c2e1279; the stationary points, in every linear contraction system under (C3) and the standing axiom (C2), for the series F of Lambda(K) without constant term, Contraction.LinearContractionSystem.classContraction_stationary_iff, at main 4b7d7916, and for every operator of order at most two, Contraction.OrderAtMostTwo.stationary_iff, at main 4b7d7916; equalities, one line each: the display is an equality in the configuration algebra of lists; departures, one line each: the remark writes the literals without arguments; here they share one; by hand: the comparison with the master equation of Kaufmann and Ward, which is cited",
+   "lean": [
+    {
+     "name": "Contraction.contraction_sq_alternating",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ContractionSquare.lean",
+     "line": 174
+    },
+    {
+     "name": "Contraction.contraction_sq_ne_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/ContractionSquare.lean",
+     "line": 187
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.classContraction_stationary_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ContractionOrderTwo.lean",
+     "line": 354
+    },
+    {
+     "name": "Contraction.OrderAtMostTwo.stationary_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/OrderTwoOperators.lean",
+     "line": 432
+    }
+   ],
    "proofs": [],
    "cites": [],
    "cites_sections": [
@@ -912,8 +933,8 @@
    "title": "Laws of contraction",
    "label": "prop:laws",
    "file": "sections/s3-contraction.tex",
-   "line": 579,
-   "end_line": 593,
+   "line": 593,
+   "end_line": 607,
    "section": "3.3",
    "section_title": "Contraction and fusion",
    "status_class": "Lean",
@@ -1025,8 +1046,8 @@
    "title": "Matching identity",
    "label": "prop:matching",
    "file": "sections/s3-contraction.tex",
-   "line": 639,
-   "end_line": 655,
+   "line": 653,
+   "end_line": 669,
    "section": "3.3",
    "section_title": "Contraction and fusion",
    "status_class": "Lean",
@@ -1176,8 +1197,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 709,
-     "end_line": 718
+     "line": 723,
+     "end_line": 732
     }
    ],
    "cites": [
@@ -1204,8 +1225,8 @@
    "title": "Contraction correspondence",
    "label": "thm:contraction-correspondence",
    "file": "sections/s3-contraction.tex",
-   "line": 761,
-   "end_line": 784,
+   "line": 775,
+   "end_line": 798,
    "section": "3.4",
    "section_title": "The correspondence and the axioms",
    "status_class": "Lean",
@@ -1425,8 +1446,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 874,
-     "end_line": 957
+     "line": 888,
+     "end_line": 971
     }
    ],
    "cites": [
@@ -1455,13 +1476,49 @@
    "title": "Coherence does not give locality",
    "label": "prop:coherence-not-locality",
    "file": "sections/s3-contraction.tex",
-   "line": 978,
-   "end_line": 1015,
+   "line": 992,
+   "end_line": 1029,
    "section": "3.4",
    "section_title": "The correspondence and the axioms",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: (1), the system Confs_e on typed sets, Contraction.annihilatingSystem, with (C1), (C2), (C4), (U) and (R) but not (C3) when there are three distinct positions, Contraction.annihilatingSystem_axioms, through the computation of the statement, Contraction.annihilatingSystem_contract_mul_ne, and (C3) exactly when there are no three distinct positions, Contraction.annihilatingSystem_local_iff, at main 9c2e1279; (3), with infinitely many positions over a field of characteristic zero, the display, Contraction.annihilatingSystem_algebraExpectation_seriesExp, the coefficient 1/2 - x of the logarithm in degree 2, Contraction.annihilatingSystem_coeff_two_seriesLog, and so the logarithm is not zx - log(1 - z), Contraction.annihilatingSystem_seriesLog_ne, at main b0f4b11d; equalities, one line each: the display and the coefficient are equalities of series over Lambda(K); departures, one line each: (3) takes the series z[a^+, a^-] + z[e] as given, not as mu(X); domain, one line each: (1) with three distinct positions, which the failure of (C3) needs; by hand: (2); that z[e] - log(1 - z) is the right side of Theorem thm:contraction-correspondence for X; proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.annihilatingSystem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Independence.lean",
+     "line": 122
+    },
+    {
+     "name": "Contraction.annihilatingSystem_axioms",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Independence.lean",
+     "line": 256
+    },
+    {
+     "name": "Contraction.annihilatingSystem_contract_mul_ne",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Independence.lean",
+     "line": 206
+    },
+    {
+     "name": "Contraction.annihilatingSystem_local_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/Independence.lean",
+     "line": 231
+    },
+    {
+     "name": "Contraction.annihilatingSystem_algebraExpectation_seriesExp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AnnihilatingCorrespondence.lean",
+     "line": 549
+    },
+    {
+     "name": "Contraction.annihilatingSystem_coeff_two_seriesLog",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AnnihilatingCorrespondence.lean",
+     "line": 591
+    },
+    {
+     "name": "Contraction.annihilatingSystem_seriesLog_ne",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/AnnihilatingCorrespondence.lean",
+     "line": 603
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
@@ -1489,8 +1546,8 @@
    "title": "Stellar resolution",
    "label": "prop:contraction-stellar",
    "file": "sections/s3-contraction.tex",
-   "line": 1067,
-   "end_line": 1086,
+   "line": 1101,
+   "end_line": 1120,
    "section": "3.5",
    "section_title": "Instances",
    "status_class": "Lean",
@@ -1572,8 +1629,8 @@
    "title": "Forgetting the labels",
    "label": "prop:forget",
    "file": "sections/s3-contraction.tex",
-   "line": 1108,
-   "end_line": 1115,
+   "line": 1142,
+   "end_line": 1149,
    "section": "3.5",
    "section_title": "Instances",
    "status_class": "Lean",
@@ -1618,8 +1675,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 1131,
-     "end_line": 1137
+     "line": 1165,
+     "end_line": 1171
     }
    ],
    "cites": [
@@ -1644,8 +1701,8 @@
    "title": "Relational contraction",
    "label": "ex:contraction-relational",
    "file": "sections/s3-contraction.tex",
-   "line": 1169,
-   "end_line": 1226,
+   "line": 1203,
+   "end_line": 1260,
    "section": "3.5",
    "section_title": "Instances",
    "status_class": "none",
@@ -1670,8 +1727,8 @@
    "title": "Commutative unification fails staging",
    "label": "prop:contraction-commutative",
    "file": "sections/s3-contraction.tex",
-   "line": 1284,
-   "end_line": 1303,
+   "line": 1318,
+   "end_line": 1337,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -1718,8 +1775,8 @@
    "title": "No staged contraction on lists under the two-unifier rule (H1--H3)",
    "label": "rem:contraction-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 1335,
-   "end_line": 1388,
+   "line": 1369,
+   "end_line": 1422,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -1767,8 +1824,8 @@
    "title": "Witnessed contraction",
    "label": "def:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 1454,
-   "end_line": 1491,
+   "line": 1488,
+   "end_line": 1525,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -1793,8 +1850,8 @@
    "title": "Witnessed contraction is staged",
    "label": "prop:contraction-witnessed",
    "file": "sections/s3-contraction.tex",
-   "line": 1510,
-   "end_line": 1518,
+   "line": 1544,
+   "end_line": 1552,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1831,8 +1888,8 @@
    "title": "Witnessed contraction averages orientations",
    "label": "prop:contraction-averages",
    "file": "sections/s3-contraction.tex",
-   "line": 1552,
-   "end_line": 1577,
+   "line": 1586,
+   "end_line": 1611,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1868,8 +1925,8 @@
    "title": "Ranked lists and pairs",
    "label": "rem:contraction-ranked",
    "file": "sections/s3-contraction.tex",
-   "line": 1595,
-   "end_line": 1625,
+   "line": 1629,
+   "end_line": 1659,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1896,8 +1953,8 @@
    "title": "Factorisations",
    "label": "def:contraction-factorisations",
    "file": "sections/s3-contraction.tex",
-   "line": 1654,
-   "end_line": 1683,
+   "line": 1688,
+   "end_line": 1717,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -1920,8 +1977,8 @@
    "title": "Factorisation contraction is staged",
    "label": "thm:contraction-factorisations",
    "file": "sections/s3-contraction.tex",
-   "line": 1714,
-   "end_line": 1721,
+   "line": 1748,
+   "end_line": 1755,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1950,8 +2007,8 @@
    "title": "Weights",
    "label": "prop:contraction-factorisation-weights",
    "file": "sections/s3-contraction.tex",
-   "line": 1735,
-   "end_line": 1750,
+   "line": 1769,
+   "end_line": 1784,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -1984,8 +2041,8 @@
    "title": "The order alone",
    "label": "prop:contraction-order-only",
    "file": "sections/s3-contraction.tex",
-   "line": 1778,
-   "end_line": 1783,
+   "line": 1812,
+   "end_line": 1817,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2016,8 +2073,8 @@
    "title": "The order alone is not staged",
    "label": "obs:contraction-order-only",
    "file": "sections/s3-contraction.tex",
-   "line": 1794,
-   "end_line": 1802,
+   "line": 1828,
+   "end_line": 1836,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -2040,8 +2097,8 @@
    "title": "Iterated free extensions",
    "label": "prop:contraction-iterated-free",
    "file": "sections/s3-contraction.tex",
-   "line": 1832,
-   "end_line": 1840,
+   "line": 1866,
+   "end_line": 1874,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2076,8 +2133,8 @@
    "title": "One atom",
    "label": "prop:contraction-one-atom",
    "file": "sections/s3-contraction.tex",
-   "line": 1860,
-   "end_line": 1878,
+   "line": 1894,
+   "end_line": 1912,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2106,8 +2163,8 @@
    "title": "Agreement",
    "label": "thm:contraction-agreement",
    "file": "sections/s3-contraction.tex",
-   "line": 1892,
-   "end_line": 1912,
+   "line": 1926,
+   "end_line": 1946,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2150,8 +2207,8 @@
    "title": "Normal complete intersections",
    "label": "cor:contraction-normal-ci",
    "file": "sections/s3-contraction.tex",
-   "line": 1915,
-   "end_line": 1921,
+   "line": 1949,
+   "end_line": 1955,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2187,8 +2244,8 @@
    "title": "Sums of two one-relation monoids over one element",
    "label": "thm:contraction-gluings",
    "file": "sections/s3-contraction.tex",
-   "line": 1956,
-   "end_line": 1988,
+   "line": 1990,
+   "end_line": 2022,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2225,8 +2282,8 @@
    "title": "A complete intersection that is not normal",
    "label": "cor:contraction-not-normal",
    "file": "sections/s3-contraction.tex",
-   "line": 2026,
-   "end_line": 2032,
+   "line": 2060,
+   "end_line": 2066,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2235,8 +2292,8 @@
    "proofs": [
     {
      "file": "sections/s3-contraction.tex",
-     "line": 2035,
-     "end_line": 2045
+     "line": 2069,
+     "end_line": 2079
     }
    ],
    "cites": [
@@ -2258,8 +2315,8 @@
    "title": "Rank two",
    "label": "thm:contraction-rank-two",
    "file": "sections/s3-contraction.tex",
-   "line": 2059,
-   "end_line": 2071,
+   "line": 2093,
+   "end_line": 2105,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2296,8 +2353,8 @@
    "title": "Faces of rank two",
    "label": "cor:contraction-rank-two-faces",
    "file": "sections/s3-contraction.tex",
-   "line": 2086,
-   "end_line": 2092,
+   "line": 2120,
+   "end_line": 2126,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2330,8 +2387,8 @@
    "title": "Few generators",
    "label": "cor:contraction-few-generators",
    "file": "sections/s3-contraction.tex",
-   "line": 2128,
-   "end_line": 2146,
+   "line": 2162,
+   "end_line": 2180,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2369,8 +2426,8 @@
    "title": "Independent minimal relations",
    "label": "prop:contraction-independent-relations",
    "file": "sections/s3-contraction.tex",
-   "line": 2192,
-   "end_line": 2200,
+   "line": 2226,
+   "end_line": 2234,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2404,8 +2461,8 @@
    "title": "Substitution rules",
    "label": "def:contraction-substitution",
    "file": "sections/s3-contraction.tex",
-   "line": 2290,
-   "end_line": 2331,
+   "line": 2324,
+   "end_line": 2365,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "none",
@@ -2431,8 +2488,8 @@
    "title": "The indicator rule",
    "label": "thm:contraction-indicator",
    "file": "sections/s3-contraction.tex",
-   "line": 2341,
-   "end_line": 2369,
+   "line": 2375,
+   "end_line": 2403,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2473,8 +2530,8 @@
    "title": "Decomposable theories",
    "label": "thm:contraction-decomposable",
    "file": "sections/s3-contraction.tex",
-   "line": 2424,
-   "end_line": 2430,
+   "line": 2458,
+   "end_line": 2464,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2510,8 +2567,8 @@
    "title": "Lists modulo a permutation theory",
    "label": "thm:contraction-permutation-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2443,
-   "end_line": 2462,
+   "line": 2477,
+   "end_line": 2496,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2546,8 +2603,8 @@
    "title": "Idempotency and commutativity with a unit",
    "label": "prop:contraction-idempotent",
    "file": "sections/s3-contraction.tex",
-   "line": 2513,
-   "end_line": 2526,
+   "line": 2547,
+   "end_line": 2560,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2582,8 +2639,8 @@
    "title": "Idempotency and units",
    "label": "thm:contraction-collapsing",
    "file": "sections/s3-contraction.tex",
-   "line": 2570,
-   "end_line": 2588,
+   "line": 2604,
+   "end_line": 2622,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2619,8 +2676,8 @@
    "title": "Associativity",
    "label": "prop:contraction-associative",
    "file": "sections/s3-contraction.tex",
-   "line": 2607,
-   "end_line": 2647,
+   "line": 2641,
+   "end_line": 2681,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2656,8 +2713,8 @@
    "title": "Associativity, with weights that read the list",
    "label": "thm:contraction-associative-list",
    "file": "sections/s3-contraction.tex",
-   "line": 2692,
-   "end_line": 2713,
+   "line": 2726,
+   "end_line": 2747,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2689,8 +2746,8 @@
    "title": "Associativity and commutativity",
    "label": "prop:contraction-ac",
    "file": "sections/s3-contraction.tex",
-   "line": 2730,
-   "end_line": 2741,
+   "line": 2764,
+   "end_line": 2775,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2723,8 +2780,8 @@
    "title": "No staged contraction on flat lists",
    "label": "rem:contraction-ac-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2786,
-   "end_line": 2852,
+   "line": 2820,
+   "end_line": 2886,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2750,8 +2807,8 @@
    "title": "A unit, up to mutual instance",
    "label": "prop:contraction-acu",
    "file": "sections/s3-contraction.tex",
-   "line": 2868,
-   "end_line": 2903,
+   "line": 2902,
+   "end_line": 2937,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2782,8 +2839,8 @@
    "title": "Variable summands",
    "label": "rem:contraction-summands",
    "file": "sections/s3-contraction.tex",
-   "line": 2944,
-   "end_line": 2969,
+   "line": 2978,
+   "end_line": 3003,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2813,8 +2870,8 @@
    "title": "Single and sum variables",
    "label": "prop:contraction-single-sum",
    "file": "sections/s3-contraction.tex",
-   "line": 3009,
-   "end_line": 3049,
+   "line": 3043,
+   "end_line": 3083,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2846,8 +2903,8 @@
    "title": "Property (F) and the kinds of unification",
    "label": "cor:contraction-property-f",
    "file": "sections/s3-contraction.tex",
-   "line": 3070,
-   "end_line": 3083,
+   "line": 3104,
+   "end_line": 3117,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2879,8 +2936,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 3114,
-   "end_line": 3129,
+   "line": 3148,
+   "end_line": 3163,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2912,8 +2969,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 3172,
-   "end_line": 3185,
+   "line": 3206,
+   "end_line": 3219,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2942,8 +2999,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3209,
-   "end_line": 3233,
+   "line": 3243,
+   "end_line": 3267,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2976,8 +3033,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3247,
-   "end_line": 3284,
+   "line": 3281,
+   "end_line": 3318,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3000,8 +3057,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3291,
-   "end_line": 3305,
+   "line": 3325,
+   "end_line": 3339,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -4012,14 +4069,55 @@
    "end_line": 1217,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: in every linear contraction system, for a position r of C required on B relative to R, Contraction.LinearContractionSystem.Required, at main c2973661, whose type lies in R and in T_B, summing over the pairs {r, r'} of C: (1) under (C1), (C2) and (C4), on the formal combinations of the classes of configurations, Contraction.LinearContractionSystem.classExpectation_indicator_single, at main 9c2e1279; (2) under (C1) to (C4), with infinitely many positions over a field of characteristic zero, for every x in Lambda(K), Contraction.LinearContractionSystem.algebraExpectation_single_mul, with cp_{B,R} e^{D_B} on Lambda(K) as Contraction.LinearContractionSystem.algebraExpectation and the fusion bracket at r as Contraction.LinearContractionSystem.fusionClass; it is a derivation, Contraction.LinearContractionSystem.fusionClass_mul; and the case x := e^S, coefficientwise, Contraction.LinearContractionSystem.algebraExpectation_mul_seriesExp, with the chain rule fus{C}{e^S}_r = fus{C}{S}_r e^S, Contraction.coefficientwise_seriesExp; at main b0f4b11d; equalities, one line each: (1) and (2) are equalities in Lambda(K), the case e^S coefficient by coefficient; departures, one line each: the pairs {r, r'} are on B, as complementary types share their symbol; by hand: the last sentence, on stellar resolution, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.LinearContractionSystem.Required",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean",
+     "line": 282
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.classExpectation_indicator_single",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/RequiredPosition.lean",
+     "line": 402
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.algebraExpectation_single_mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean",
+     "line": 322
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.algebraExpectation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean",
+     "line": 137
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.fusionClass",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean",
+     "line": 182
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.fusionClass_mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean",
+     "line": 280
+    },
+    {
+     "name": "Contraction.LinearContractionSystem.algebraExpectation_mul_seriesExp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean",
+     "line": 366
+    },
+    {
+     "name": "Contraction.coefficientwise_seriesExp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/RequiredPositionSeries.lean",
+     "line": 89
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1220,
-     "end_line": 1242
+     "line": 1241,
+     "end_line": 1263
     }
    ],
    "cites": [
@@ -4044,8 +4142,8 @@
    "title": "A cycle",
    "label": "ex:cycle",
    "file": "sections/s4-execution.tex",
-   "line": 1260,
-   "end_line": 1286,
+   "line": 1281,
+   "end_line": 1307,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "none",
@@ -4070,8 +4168,8 @@
    "title": "What the flow counts",
    "label": "prop:flow-interactions",
    "file": "sections/s4-execution.tex",
-   "line": 1293,
-   "end_line": 1306,
+   "line": 1314,
+   "end_line": 1327,
    "section": "4.4",
    "section_title": "The flow that adds one link at a time",
    "status_class": "by hand",
@@ -4080,8 +4178,8 @@
    "proofs": [
     {
      "file": "sections/s4-execution.tex",
-     "line": 1310,
-     "end_line": 1324
+     "line": 1331,
+     "end_line": 1345
     }
    ],
    "cites": [
@@ -8297,14 +8395,40 @@
    "end_line": 1230,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: the forcing, Contraction.Words.determinant_forced, at main 2bda7da9, for a function on the reals with values in [0, infinity] of which only the values on (0, 1) are used, with the hypothesis written as the identity of the proof, a sum over the circuits Contraction.Words.PrimitiveCycle at their weights Contraction.Words.weight, at main 2bda7da9; under the proof's hypotheses only, superadditivity and the identity on k edges of equal weight for infinitely many k at each point, Contraction.Words.forced_of_superadditive, at main 2bda7da9; the finite-valued case also as a corollary of Theorem thm:classical-regularity, Contraction.Words.determinant_forced_of_finite, at main 5a3c791a; equalities, one line each: m(x) = infinity, or m(x) = -c log(1 - x), at every x in (0, 1), in [0, infinity]; departures, one line each: the hypothesis is the identity on the circuits, as the proof reads merging; m is a function on the reals of which only the values on (0, 1) are used; by hand: that merging F and G reads as that identity, by Lemma lem:goi-cycles-paths, and the converse, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.Words.determinant_forced",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/ForcedDeterminant.lean",
+     "line": 328
+    },
+    {
+     "name": "Contraction.Words.PrimitiveCycle",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean",
+     "line": 741
+    },
+    {
+     "name": "Contraction.Words.weight",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PrimitiveWords.lean",
+     "line": 713
+    },
+    {
+     "name": "Contraction.Words.forced_of_superadditive",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/ForcedDeterminant.lean",
+     "line": 188
+    },
+    {
+     "name": "Contraction.Words.determinant_forced_of_finite",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 577
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1233,
-     "end_line": 1307
+     "line": 1249,
+     "end_line": 1323
     }
    ],
    "cites": [
@@ -8330,18 +8454,104 @@
    "title": "The general solution",
    "label": "thm:classical-general",
    "file": "sections/s7-classical.tex",
-   "line": 1358,
-   "end_line": 1376,
+   "line": 1374,
+   "end_line": 1392,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a, and A_m as Contraction.Words.generator, at main 5a3c791a: (1), the series of A_m(y) converges absolutely, Contraction.Words.MergingKeeps.summable_generator_series, at 088e0611; A_m extends in exactly one way to an additive function on the reals, Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator, at 088e0611; the extension is summable, with summability as Contraction.Words.Admissible, at main 5a3c791a, Contraction.Words.MergingKeeps.admissible_of_eq_generator, at 088e0611; and m = m_{A_m}, with m_A as Contraction.Words.ofGenerator, at main 5a3c791a, Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator, at 088e0611; (2), its first sentence: m_A(x) converges absolutely, Contraction.Words.Admissible.summable_pow, at main 5a3c791a, m_A passes the test, Contraction.Words.Admissible.mergingKeeps_ofGenerator, and A_{m_A} = A, Contraction.Words.Admissible.generator_ofGenerator, at 088e0611; the last sentence: onto, Contraction.Words.mergingKeeps_iff_additive, at main 5a3c791a; one to one, Contraction.Words.Admissible.ext_of_ofGenerator; linear, on a vector space, Contraction.Words.Admissible.add, Contraction.Words.Admissible.const_smul, Contraction.Words.ofGenerator_add and Contraction.Words.ofGenerator_const_smul; at 088e0611; equalities, one line each: m = m_{A_m} and A_{m_A} = A at every point of (0, 1); the extension is the only additive map that agrees with A_m on (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; A_m(y) sums mu(d) m(y^d)/d, the terms mu(d)/d m(y^d) of the paper; summability sums |A(w_u)|/|u| over all words, the empty word giving 0; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; the converse in (2), that A is summable when m_A converges on (0, 1) and passes the test, and A_{m_A} = A in that case, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.Words.MergingKeeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
+     "line": 102
+    },
+    {
+     "name": "Contraction.Words.generator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean",
+     "line": 172
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.summable_generator_series",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean",
+     "line": 214
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 447
+    },
+    {
+     "name": "Contraction.Words.Admissible",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 66
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.admissible_of_eq_generator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 455
+    },
+    {
+     "name": "Contraction.Words.ofGenerator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 72
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 462
+    },
+    {
+     "name": "Contraction.Words.Admissible.summable_pow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 91
+    },
+    {
+     "name": "Contraction.Words.Admissible.mergingKeeps_ofGenerator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 482
+    },
+    {
+     "name": "Contraction.Words.Admissible.generator_ofGenerator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 488
+    },
+    {
+     "name": "Contraction.Words.mergingKeeps_iff_additive",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 423
+    },
+    {
+     "name": "Contraction.Words.Admissible.ext_of_ofGenerator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 494
+    },
+    {
+     "name": "Contraction.Words.Admissible.add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 501
+    },
+    {
+     "name": "Contraction.Words.Admissible.const_smul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 510
+    },
+    {
+     "name": "Contraction.Words.ofGenerator_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 517
+    },
+    {
+     "name": "Contraction.Words.ofGenerator_const_smul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 526
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 313,
-     "end_line": 402
+     "line": 329,
+     "end_line": 418
     }
    ],
    "cites": [
@@ -8369,13 +8579,84 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1396,
-   "end_line": 1421,
+   "line": 1443,
+   "end_line": 1468,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the remark",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for the derivations of the reals over Q of Mathlib, Q-linear maps with the product rule: for every transcendence basis T of the reals over Q, which is algebraically independent, Contraction.Words.IsTranscendenceBasis.algebraicIndependent_coe, and every t in T, the derivative in t on Q[T], Contraction.Words.polynomialDerivation, which takes t to 1 and the rest of T to 0, Contraction.Words.polynomialDerivation_apply, extends to the reals, Contraction.Words.formallyEtale_adjoin, Contraction.Words.extendDerivation and Contraction.Words.extendDerivation_algebraMap, all at main a5e3e02f; so nonzero derivations exist, one with D(pi) = 1, Contraction.Words.exists_derivation_pi and Contraction.Words.exists_derivation_ne_zero, at main a5e3e02f, through a basis that contains pi; a derivation is summable, Contraction.Words.admissible_derivation, at main a5e3e02f; m_D(x) = D(x)/(1 - x), Contraction.Words.hasSum_derivation_pow, and m_D passes the test, Contraction.Words.mergingKeeps_derivation, at main a5e3e02f; D vanishes at 1/2, Contraction.Words.derivation_half, at main 5a3c791a; for a nonzero D, m_D is not of the form -c log(1 - x), Contraction.Words.derivation_measurement_ne_log, at main a5e3e02f, so some function that passes the test is not, Contraction.Words.exists_mergingKeeps_ne_neg_log, at main a5e3e02f; equalities, one line each: m_D(x) = D(x)/(1 - x) at every x in (0, 1); departures, one line each: a derivation is read as one of the reals over Q in Mathlib, a Q-linear map with the product rule, as an additive map with the product rule is Q-linear and vanishes on Q; the derivative in t is taken on Q[T], the polynomials in T, and extended to the reals, which are formally etale over Q[T], being algebraic over its fraction field Q(T) in characteristic 0, in place of the derivative on Q(T); by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths",
+   "lean": [
+    {
+     "name": "Contraction.Words.IsTranscendenceBasis.algebraicIndependent_coe",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 76
+    },
+    {
+     "name": "Contraction.Words.polynomialDerivation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 84
+    },
+    {
+     "name": "Contraction.Words.polynomialDerivation_apply",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 104
+    },
+    {
+     "name": "Contraction.Words.formallyEtale_adjoin",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 123
+    },
+    {
+     "name": "Contraction.Words.extendDerivation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 61
+    },
+    {
+     "name": "Contraction.Words.extendDerivation_algebraMap",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 66
+    },
+    {
+     "name": "Contraction.Words.exists_derivation_pi",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 136
+    },
+    {
+     "name": "Contraction.Words.exists_derivation_ne_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 148
+    },
+    {
+     "name": "Contraction.Words.admissible_derivation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 78
+    },
+    {
+     "name": "Contraction.Words.hasSum_derivation_pow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 98
+    },
+    {
+     "name": "Contraction.Words.mergingKeeps_derivation",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 118
+    },
+    {
+     "name": "Contraction.Words.derivation_half",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean",
+     "line": 78
+    },
+    {
+     "name": "Contraction.Words.derivation_measurement_ne_log",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 124
+    },
+    {
+     "name": "Contraction.Words.exists_mergingKeeps_ne_neg_log",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 161
+    }
+   ],
    "proofs": [],
    "cites": [
     "thm:classical-general"
@@ -8399,18 +8680,64 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1424,
-   "end_line": 1431,
+   "line": 1502,
+   "end_line": 1509,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: with the hypothesis read on words, Contraction.Words.PolynomialRatio, at main a5e3e02f: over every family of positive weights, A(w_u) = w_u Q(alpha(u)) for a real polynomial Q in the letter counts alpha(u) of the words u; A is summable, Contraction.Words.PolynomialRatio.admissible, and m_A passes the test, Contraction.Words.PolynomialRatio.mergingKeeps; the last sentence: the identity, Contraction.Words.polynomialRatio_id, sums and real multiples, Contraction.Words.PolynomialRatio.add and Contraction.Words.PolynomialRatio.const_mul, a derivation after A, Contraction.Words.PolynomialRatio.derivation_comp, and so the composites, Contraction.Words.derivationComposite and Contraction.Words.polynomialRatio_derivationComposite; all at main a5e3e02f; departures, one line each: the hypothesis is on words, as w_u = w^alpha(u) and every alpha counts the letters of a word; summability does not need A to be additive; domain, one line each: derivations of the reals over Q, as in Remark rem:classical-derivation; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths",
+   "lean": [
+    {
+     "name": "Contraction.Words.PolynomialRatio",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean",
+     "line": 56
+    },
+    {
+     "name": "Contraction.Words.PolynomialRatio.admissible",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean",
+     "line": 84
+    },
+    {
+     "name": "Contraction.Words.PolynomialRatio.mergingKeeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean",
+     "line": 116
+    },
+    {
+     "name": "Contraction.Words.polynomialRatio_id",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean",
+     "line": 122
+    },
+    {
+     "name": "Contraction.Words.PolynomialRatio.add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean",
+     "line": 124
+    },
+    {
+     "name": "Contraction.Words.PolynomialRatio.const_mul",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean",
+     "line": 133
+    },
+    {
+     "name": "Contraction.Words.PolynomialRatio.derivation_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean",
+     "line": 159
+    },
+    {
+     "name": "Contraction.Words.derivationComposite",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean",
+     "line": 170
+    },
+    {
+     "name": "Contraction.Words.polynomialRatio_derivationComposite",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/PolynomialGenerators.lean",
+     "line": 177
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1434,
-     "end_line": 1453
+     "line": 1531,
+     "end_line": 1550
     }
    ],
    "cites": [
@@ -8433,13 +8760,44 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1496,
-   "end_line": 1518,
+   "line": 1593,
+   "end_line": 1615,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "none",
-   "status": null,
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for every derivation D of the reals over Q, A = D o D is summable, Contraction.Words.admissible_derivation_comp, at main 5a3c791a, proved directly and not through Corollary cor:classical-polynomial; m_A is the displayed function, Contraction.Words.hasSum_derivation_comp_pow, with it as Contraction.Words.derivationMeasurement, and it passes the test, Contraction.Words.mergingKeeps_derivationMeasurement, at main 5a3c791a; for a nonzero D it is not of the form -c log(1 - x) + D'(x)/(1 - x), Contraction.Words.derivationMeasurement_ne, at main 5a3c791a; and such a D exists, Contraction.Words.exists_composite_ne, at main a5e3e02f; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; A is not 0, proof in the example",
+   "lean": [
+    {
+     "name": "Contraction.Words.admissible_derivation_comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean",
+     "line": 126
+    },
+    {
+     "name": "Contraction.Words.hasSum_derivation_comp_pow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean",
+     "line": 167
+    },
+    {
+     "name": "Contraction.Words.derivationMeasurement",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean",
+     "line": 189
+    },
+    {
+     "name": "Contraction.Words.mergingKeeps_derivationMeasurement",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean",
+     "line": 197
+    },
+    {
+     "name": "Contraction.Words.derivationMeasurement_ne",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementDerivations.lean",
+     "line": 209
+    },
+    {
+     "name": "Contraction.Words.exists_composite_ne",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 170
+    }
+   ],
    "proofs": [],
    "cites": [
     "cor:classical-polynomial",
@@ -8460,18 +8818,39 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1522,
-   "end_line": 1530,
+   "line": 1632,
+   "end_line": 1640,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a: the law, Contraction.Words.MergingKeeps.logarithmic_law, at main 5a3c791a; the equivalence of the law with exactly one additive Lambda, for every m, Contraction.Words.logarithmic_law_iff, at 088e0611, and so Lambda, Contraction.Words.MergingKeeps.existsUnique_logarithm, at 088e0611; equalities, one line each: the law holds at all a and b in (0, 1); m(x) = Lambda(-log(1 - x)) at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths",
+   "lean": [
+    {
+     "name": "Contraction.Words.MergingKeeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
+     "line": 102
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.logarithmic_law",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/LogarithmicLaw.lean",
+     "line": 329
+    },
+    {
+     "name": "Contraction.Words.logarithmic_law_iff",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 247
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.existsUnique_logarithm",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 295
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 404,
-     "end_line": 466
+     "line": 420,
+     "end_line": 482
     }
    ],
    "cites": [
@@ -8496,18 +8875,59 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1555,
-   "end_line": 1566,
+   "line": 1677,
+   "end_line": 1688,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a: (1), (2) and (3) are equivalent, Contraction.Words.MergingKeeps.regularity_tfae, at 088e0611, with (2) => (1) and (3) => (1), Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_measure, Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_measure, Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_baire and Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_baire, at main 5a3c791a; (1) => (4), with the set (0, 1), Contraction.Words.exists_nullMeasurable_restrict_of_eq_neg_log, at 088e0611; equalities, one line each: (1) holds at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; the sets of (2), (3) and (4) lie in (0, 1), the domain of m; a Lebesgue measurable set is a null-measurable set of the Lebesgue measure; a measurable restriction to E is read as m null-measurable for the Lebesgue measure restricted to E; meagre sets and the property of Baire are those of the reals, which agree with those of (0, 1) on its subsets; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; (4) => (1), proof in the paper; for a Borel set and a Borel measurable restriction only, which is not the statement, it is Contraction.Words.MergingKeeps.eq_neg_log_of_measurable_restrict, at main 5a3c791a",
+   "lean": [
+    {
+     "name": "Contraction.Words.MergingKeeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
+     "line": 102
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.regularity_tfae",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 686
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_measure",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 480
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_measure",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 516
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_baire",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 495
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_baire",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 523
+    },
+    {
+     "name": "Contraction.Words.exists_nullMeasurable_restrict_of_eq_neg_log",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 720
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_measurable_restrict",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 642
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1574,
-     "end_line": 1608
+     "line": 1721,
+     "end_line": 1755
     }
    ],
    "cites": [
@@ -8532,23 +8952,49 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1613,
-   "end_line": 1627,
+   "line": 1760,
+   "end_line": 1774,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: Contraction.Words.measurements_any_sign_real, at main 2bda7da9, by the second proof; with the test as Contraction.Words.MergingKeeps, by the first proof, Contraction.Words.MergingKeeps.measurements_any_sign_of_regularity, at main 5a3c791a; the second proof for values in a real Banach space, Contraction.Words.measurements_any_sign, at main 2bda7da9, and under its weaker hypotheses, Contraction.Words.eq_neg_log_smul_of_merging, at main 2bda7da9; equalities, one line each: m(x) = -c log(1 - x) at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; a generalisation: neither C >= 0 nor x_0 < 1 is assumed; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths",
+   "lean": [
+    {
+     "name": "Contraction.Words.measurements_any_sign_real",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean",
+     "line": 567
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
+     "line": 102
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.measurements_any_sign_of_regularity",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
+     "line": 559
+    },
+    {
+     "name": "Contraction.Words.measurements_any_sign",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean",
+     "line": 521
+    },
+    {
+     "name": "Contraction.Words.eq_neg_log_smul_of_merging",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean",
+     "line": 431
+    }
+   ],
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1630,
-     "end_line": 1633
+     "line": 1791,
+     "end_line": 1794
     },
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 476,
-     "end_line": 569
+     "line": 492,
+     "end_line": 585
     }
    ],
    "cites": [
@@ -8575,13 +9021,59 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1663,
-   "end_line": 1680,
+   "line": 1824,
+   "end_line": 1841,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "none",
-   "status": null,
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for every nonzero derivation D of the reals over Q, with P as Contraction.Words.derivationNonpos, on which m_D <= 0, Contraction.Words.measurement_nonpos_of_mem: neither P nor its complement in (0, 1) contains a measurable set of positive measure, Contraction.Words.volume_eq_zero_of_subset_derivationNonpos and Contraction.Words.volume_eq_zero_of_subset_derivationPos; P has full outer measure, Contraction.Words.volume_derivationNonpos; P is not meagre, Contraction.Words.not_isMeagre_derivationNonpos; so some function that passes the test is at most 0 on a set of full outer measure in (0, 1) that is not meagre, and is not a multiple of -log(1 - x), Contraction.Words.exists_mergingKeeps_le_of_not_measurable; and m_D is not bounded on one side near 0, Contraction.Words.derivation_measurement_not_le_near_zero and Contraction.Words.derivation_measurement_not_ge_near_zero; all at main a5e3e02f; departures, one line each: a measurable set is a null-measurable set of the Lebesgue measure; full outer measure is the value 1 of the Lebesgue outer measure; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; that m_D vanishes at every rational point, proof in the example",
+   "lean": [
+    {
+     "name": "Contraction.Words.derivationNonpos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 182
+    },
+    {
+     "name": "Contraction.Words.measurement_nonpos_of_mem",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 188
+    },
+    {
+     "name": "Contraction.Words.volume_eq_zero_of_subset_derivationNonpos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 232
+    },
+    {
+     "name": "Contraction.Words.volume_eq_zero_of_subset_derivationPos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 241
+    },
+    {
+     "name": "Contraction.Words.volume_derivationNonpos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 249
+    },
+    {
+     "name": "Contraction.Words.not_isMeagre_derivationNonpos",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 260
+    },
+    {
+     "name": "Contraction.Words.exists_mergingKeeps_le_of_not_measurable",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 310
+    },
+    {
+     "name": "Contraction.Words.derivation_measurement_not_le_near_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 143
+    },
+    {
+     "name": "Contraction.Words.derivation_measurement_not_ge_near_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/DerivationExamples.lean",
+     "line": 149
+    }
+   ],
    "proofs": [],
    "cites": [
     "thm:classical-regularity",
@@ -8602,18 +9094,44 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1685,
-   "end_line": 1689,
+   "line": 1867,
+   "end_line": 1871,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a, and the additive extension A of A_m, Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator, at 088e0611, with c := A(1), Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator, at 088e0611; with c written as m(1/2)/log 2, Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic, at main a5e3e02f; and A(x) = A(1) x at every real algebraic x for every summable additive A, Contraction.Words.Admissible.eq_mul_of_isAlgebraic, at main a5e3e02f; equalities, one line each: m(x) = -c log(1 - x) at every real algebraic x in (0, 1); c = m(1/2)/log 2 as real numbers; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths",
+   "lean": [
+    {
+     "name": "Contraction.Words.MergingKeeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
+     "line": 102
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 447
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/AlgebraicPoints.lean",
+     "line": 314
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/AlgebraicPoints.lean",
+     "line": 332
+    },
+    {
+     "name": "Contraction.Words.Admissible.eq_mul_of_isAlgebraic",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/AlgebraicPoints.lean",
+     "line": 292
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 571,
-     "end_line": 620
+     "line": 587,
+     "end_line": 636
     }
    ],
    "cites": [
@@ -8634,8 +9152,8 @@
    "title": "Countable merging forces the determinant",
    "label": "thm:classical-countable",
    "file": "sections/s7-classical.tex",
-   "line": 1721,
-   "end_line": 1728,
+   "line": 1920,
+   "end_line": 1927,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8644,8 +9162,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1731,
-     "end_line": 1747
+     "line": 1930,
+     "end_line": 1946
     }
    ],
    "cites": [
@@ -8670,8 +9188,8 @@
    "title": "Continuum many families",
    "label": "rem:classical-continuum",
    "file": "sections/s7-classical.tex",
-   "line": 1763,
-   "end_line": 1811,
+   "line": 1962,
+   "end_line": 2010,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8697,13 +9215,109 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 1814,
-   "end_line": 1832,
+   "line": 2013,
+   "end_line": 2031,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
-   "status_class": "by hand",
-   "status": "by hand, proof in the remark",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for values in a real Banach space, with the test read in norm, Contraction.Words.MergingKeepsIn, at main 5a3c791a, and summability in norm, Contraction.Words.AdmissibleIn, at main a5e3e02f; (1) of Theorem thm:classical-general: the series of A_m, as Contraction.Words.generatorIn, converges absolutely, Contraction.Words.MergingKeepsIn.summable_generatorIn; A_m(a + b) = A_m(a) + A_m(b) for positive a and b with a + b < 1, Contraction.Words.MergingKeepsIn.generatorIn_add, so A_m extends to an additive map, Contraction.Words.exists_additive_of_add, all at main a5e3e02f, in at most one way, Contraction.Words.addMonoidHom_ext_Ioo, at 088e0611; m = m_B, with m_B as Contraction.Words.ofGeneratorIn, for every B summable in norm that agrees with A_m on (0, 1), Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn, at main a5e3e02f; (2) of it, its first sentence: m_A converges absolutely, Contraction.Words.AdmissibleIn.summable_norm_pow, it passes the test, Contraction.Words.AdmissibleIn.mergingKeepsIn, and A_{m_A} = A on (0, 1), Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn, at main a5e3e02f; m passes the test exactly when m = m_A for an additive A summable in norm, Contraction.Words.mergingKeepsIn_iff_additive, at main a5e3e02f, and such an A is the extension of A_m, by Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn and Contraction.Words.addMonoidHom_ext_Ioo, so the extension is summable; the first sentence of Theorem thm:classical-logarithmic, Contraction.Words.MergingKeepsIn.logarithmic_law, at main 5a3c791a; Theorem thm:classical-regularity through functionals: for a set of functionals that separates points, each of which takes m to some -c log(1 - x), m(x) = -log(1 - x) v with v = m(1 - 1/e), Contraction.Words.eq_smul_neg_log_of_separating, at main 5a3c791a, where each phi o m passes the test, Contraction.Words.MergingKeepsIn.comp, at main 5a3c791a; under a bound on the norm on a measurable set of positive measure, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure, and on a set with the property of Baire that is not meagre, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire, at main 5a3c791a; under the power bound, by the second proof, Contraction.Words.measurements_any_sign, at main 2bda7da9; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; a measurable set is a null-measurable set of the Lebesgue measure; the case of a set with the property of Baire goes beyond the remark; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; in the space, the converse in (2) of Theorem thm:classical-general, the linearity of its bijection and the second sentence of Theorem thm:classical-logarithmic; the step from a one-sided bound on each phi o m to its form, by Theorem thm:classical-regularity for phi o m; that v is unique; proof in the remark",
+   "lean": [
+    {
+     "name": "Contraction.Words.MergingKeepsIn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
+     "line": 42
+    },
+    {
+     "name": "Contraction.Words.AdmissibleIn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 84
+    },
+    {
+     "name": "Contraction.Words.generatorIn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 108
+    },
+    {
+     "name": "Contraction.Words.MergingKeepsIn.summable_generatorIn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 190
+    },
+    {
+     "name": "Contraction.Words.MergingKeepsIn.generatorIn_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 240
+    },
+    {
+     "name": "Contraction.Words.exists_additive_of_add",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 260
+    },
+    {
+     "name": "Contraction.Words.addMonoidHom_ext_Ioo",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 382
+    },
+    {
+     "name": "Contraction.Words.ofGeneratorIn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 99
+    },
+    {
+     "name": "Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 289
+    },
+    {
+     "name": "Contraction.Words.AdmissibleIn.summable_norm_pow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 119
+    },
+    {
+     "name": "Contraction.Words.AdmissibleIn.mergingKeepsIn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 158
+    },
+    {
+     "name": "Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 332
+    },
+    {
+     "name": "Contraction.Words.mergingKeepsIn_iff_additive",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachGeneralSolution.lean",
+     "line": 309
+    },
+    {
+     "name": "Contraction.Words.MergingKeepsIn.logarithmic_law",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
+     "line": 94
+    },
+    {
+     "name": "Contraction.Words.eq_smul_neg_log_of_separating",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
+     "line": 57
+    },
+    {
+     "name": "Contraction.Words.MergingKeepsIn.comp",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
+     "line": 81
+    },
+    {
+     "name": "Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
+     "line": 104
+    },
+    {
+     "name": "Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
+     "line": 114
+    },
+    {
+     "name": "Contraction.Words.measurements_any_sign",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/SignedMeasurements.lean",
+     "line": 521
+    }
+   ],
    "proofs": [],
    "cites": [
     "thm:classical-general",
@@ -8726,8 +9340,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 1868,
-   "end_line": 1876,
+   "line": 2112,
+   "end_line": 2120,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8736,8 +9350,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 622,
-     "end_line": 641
+     "line": 638,
+     "end_line": 657
     }
    ],
    "cites": [],
@@ -8760,8 +9374,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 1886,
-   "end_line": 1904,
+   "line": 2130,
+   "end_line": 2148,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -8770,8 +9384,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 643,
-     "end_line": 685
+     "line": 659,
+     "end_line": 701
     }
    ],
    "cites": [
@@ -8795,8 +9409,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 1987,
-   "end_line": 2004,
+   "line": 2231,
+   "end_line": 2248,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -8822,8 +9436,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 2019,
-   "end_line": 2034,
+   "line": 2263,
+   "end_line": 2278,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8832,8 +9446,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 687,
-     "end_line": 715
+     "line": 703,
+     "end_line": 731
     }
    ],
    "cites": [
@@ -8861,8 +9475,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 2083,
-   "end_line": 2094,
+   "line": 2327,
+   "end_line": 2338,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8871,8 +9485,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 717,
-     "end_line": 738
+     "line": 733,
+     "end_line": 754
     }
    ],
    "cites": [],
@@ -8894,8 +9508,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 2104,
-   "end_line": 2119,
+   "line": 2348,
+   "end_line": 2363,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8904,8 +9518,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 740,
-     "end_line": 784
+     "line": 756,
+     "end_line": 800
     }
    ],
    "cites": [
@@ -8935,8 +9549,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 2185,
-   "end_line": 2205,
+   "line": 2429,
+   "end_line": 2449,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -8945,8 +9559,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2208,
-     "end_line": 2232
+     "line": 2452,
+     "end_line": 2476
     }
    ],
    "cites": [
@@ -8970,8 +9584,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2239,
-   "end_line": 2267,
+   "line": 2483,
+   "end_line": 2511,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -8998,8 +9612,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2272,
-   "end_line": 2295,
+   "line": 2516,
+   "end_line": 2539,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9008,8 +9622,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2298,
-     "end_line": 2310
+     "line": 2542,
+     "end_line": 2554
     }
    ],
    "cites": [
@@ -9030,8 +9644,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2315,
-   "end_line": 2327,
+   "line": 2559,
+   "end_line": 2571,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9040,8 +9654,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2330,
-     "end_line": 2338
+     "line": 2574,
+     "end_line": 2582
     }
    ],
    "cites": [
@@ -9683,14 +10297,40 @@
    "end_line": 284,
    "section": "A.5",
    "section_title": "Proofs for Section~\\ref{sec:classical}",
-   "status_class": "by hand",
-   "status": "by hand, proof in the paper",
-   "lean": [],
+   "status_class": "partly Lean",
+   "status": "partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a: (1), the series of A_m(y) converges absolutely, Contraction.Words.MergingKeeps.summable_generator_series, at 088e0611, and m(y) is the sum of A_m(y^n)/n, Contraction.Words.MergingKeeps.hasSum_generator, at main 5a3c791a, with absolute convergence, Contraction.Words.MergingKeeps.summable_abs_generator_pow, at 088e0611; (2) with the weight 1 in place of rho'^M, Contraction.Words.MergingKeeps.summable_generator_words, at main 5a3c791a, which is what the proofs of Theorems thm:classical-general and thm:classical-logarithmic use; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; (2) sums over all words, the empty word included, which adds one term; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; (2) with a weight rho'^M for some rho' > 1, proof in the paper",
+   "lean": [
+    {
+     "name": "Contraction.Words.MergingKeeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementWords.lean",
+     "line": 102
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.summable_generator_series",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean",
+     "line": 214
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.hasSum_generator",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean",
+     "line": 234
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.summable_abs_generator_pow",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 470
+    },
+    {
+     "name": "Contraction.Words.MergingKeeps.summable_generator_words",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementGenerator.lean",
+     "line": 318
+    }
+   ],
    "proofs": [
     {
      "file": "sections/app-proofs-classical.tex",
-     "line": 287,
-     "end_line": 311
+     "line": 303,
+     "end_line": 327
     }
    ],
    "cites": [
@@ -9710,8 +10350,8 @@
  "claims_in_prose": [
   {
    "file": "sections/s3-contraction.tex",
-   "line": 2047,
-   "end_line": 2051,
+   "line": 2081,
+   "end_line": 2085,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",
@@ -9900,8 +10540,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 2141,
-   "end_line": 2159,
+   "line": 2385,
+   "end_line": 2403,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",

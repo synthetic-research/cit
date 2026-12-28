@@ -9,10 +9,9 @@ import Mathlib.Algebra.MvPolynomial.PDeriv
 /-!
 # A nonzero derivation of the reals
 
-Paper II (Algebra) at main 1bc4e5e9, Remark 7.18 (ALG-123), *Derivations*, and Remark
-"Derivations", being placed in Paper II Section 7.4: nonzero derivations of `ℝ` over `ℚ` exist.
-Here there is one with `D(π) = 1` (`Words.exists_derivation_pi`), so `D ≠ 0`
-(`Words.exists_derivation_ne_zero`).
+Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123): nonzero derivations
+of `ℝ` over `ℚ` exist. Here there is one with `D(π) = 1` (`Words.exists_derivation_pi`), so
+`D ≠ 0` (`Words.exists_derivation_ne_zero`).
 
 The proof is the remark's: a transcendence basis `T` of `ℝ` over `ℚ` that contains `π`
 (`Words.exists_transcendenceBasis_pi`, by Lindemann's theorem), the partial derivative in `π` on
@@ -132,9 +131,8 @@ theorem formallyEtale_adjoin {t : Set ℝ} (ht : IsTranscendenceBasis ℚ ((↑)
   have : Algebra.FormallyEtale F ℝ := Algebra.FormallyEtale.of_isSeparable F ℝ
   exact Algebra.FormallyEtale.comp S F ℝ
 
-/-- Paper II (Algebra) at main 1bc4e5e9, Remark 7.18 (ALG-123), *Derivations*, and Remark
-"Derivations", being placed in Paper II Section 7.4: the reals have a derivation over `ℚ` with
-`D(π) = 1`. -/
+/-- Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123): the reals have a
+derivation over `ℚ` with `D(π) = 1`. -/
 theorem exists_derivation_pi : ∃ D : Derivation ℚ ℝ ℝ, D Real.pi = 1 := by
   obtain ⟨t, hπ, ht⟩ := exists_transcendenceBasis_pi
   have := formallyEtale_adjoin ht
@@ -145,7 +143,7 @@ theorem exists_derivation_pi : ∃ D : Derivation ℚ ℝ ℝ, D Real.pi = 1 := 
   rw [polynomialDerivation_apply hind ⟨Real.pi, hπ⟩ ⟨Real.pi, hπ⟩] at h
   simpa using h
 
-/-- Paper II (Algebra) at main 1bc4e5e9, Remark 7.18 (ALG-123), *Derivations*: the reals have a
+/-- Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123): the reals have a
 nonzero derivation over `ℚ`. -/
 theorem exists_derivation_ne_zero : ∃ D : Derivation ℚ ℝ ℝ, D ≠ 0 := by
   obtain ⟨D, hD⟩ := exists_derivation_pi

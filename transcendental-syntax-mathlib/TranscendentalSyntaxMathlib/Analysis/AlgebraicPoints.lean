@@ -8,11 +8,14 @@ import Mathlib.Algebra.Module.Rat
 /-!
 # Measurements at algebraic points
 
-Proposition "Algebraic points", being placed in Paper II Section 7.4 (on Paper II (Algebra) at
-main 1bc4e5e9, Proposition 7.17 (ALG-122) and Remark 7.18 (ALG-123)): a measurement `m` that
-merging keeps is `-c log(1 - x)` at every real algebraic `x ∈ (0, 1)`, with `c = m(1/2) / log 2`
-(`Words.MergingKeeps.eq_neg_log_of_isAlgebraic`). Its generator `A` is `A(1)` times the
-identity on the real algebraic numbers (`Words.Admissible.eq_mul_of_isAlgebraic`).
+Paper II (Algebra) at main c21fa109, Proposition 7.28 (*Algebraic points*, ALG-186): for `m`
+that passes the test, let `A` be the additive extension of `A_m` (Theorem 7.20(1), ALG-180) and
+`c = A(1)`; then `m(x) = -c log(1 - x)` at every real algebraic `x ∈ (0, 1)`, and
+`c = m(1/2) / log 2` (`Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator`; with `c`
+written as `m(1/2) / log 2`, `Words.MergingKeeps.eq_neg_log_of_isAlgebraic`). An additive `A`
+with (Adm) is `A(1)` times the identity on the real algebraic numbers
+(`Words.Admissible.eq_mul_of_isAlgebraic`), so `m_A(z) = -A(1) log(1 - z)` at every real
+algebraic `z ∈ (0, 1)` (`Words.Admissible.ofGenerator_eq_neg_log_of_isAlgebraic`).
 
 The proof differs from the paper's, which writes `A` on `ℚ(x)` as a combination of the
 embeddings of `ℚ(x)` into `ℂ` (Dedekind's independence of characters) and kills each coefficient
@@ -30,10 +33,12 @@ So only the growth of `A(z ^ n)` is used, not the merging test: an additive `A` 
 each `z`, is `A(1)` times the identity on the real algebraic numbers
 (`Words.additive_eq_mul_of_isAlgebraic`, `Words.additive_eq_mul_of_tendsto`).
 
-Uses `Words.Admissible`, `Words.Admissible.summable_pow`, `Words.ofGenerator` and
-`Words.mergingKeeps_iff_additive` of `MeasurementClassification`, `Words.MergingKeeps` of
-`MeasurementWords` and `Words.hasSum_pow_div_nat` of `ForcedLogarithm`. No declaration of the
-core is used.
+Uses `Words.Admissible`, `Words.Admissible.summable_pow`, `Words.ofGenerator`,
+`Words.MergingKeeps.existsUnique_additive_eq_generator`,
+`Words.MergingKeeps.admissible_of_eq_generator` and
+`Words.MergingKeeps.eq_ofGenerator_of_eq_generator` of `MeasurementClassification`,
+`Words.generator` of `MeasurementGenerator`, `Words.MergingKeeps` of `MeasurementWords` and
+`Words.hasSum_pow_div_nat` of `ForcedLogarithm`. No declaration of the core is used.
 -/
 
 namespace Contraction
@@ -120,7 +125,7 @@ theorem eq_zero_of_aeval_sequenceShift {r : ℝ} (hr : 0 ≤ r) (S : Multiset �
 theorem additive_ratCast_mul (A : ℝ →+ ℝ) (q : ℚ) (z : ℝ) : A ((q : ℝ) * z) = (q : ℝ) * A z := by
   simpa [smul_eq_mul] using map_ratCast_smul A ℝ ℝ q z
 
-/-- Proposition "Algebraic points", being placed in Paper II Section 7.4, in the form used by its
+/-- Paper II (Algebra) at main c21fa109, Proposition 7.28 (ALG-186), in the form used by its
 proof and with a weaker hypothesis: an additive `A` such that `A(z ^ n)` grows more slowly than
 `θ ^ n` for every `z ∈ (0, 1)` and every `θ > 1` is `A(1)` times the identity on the real
 algebraic numbers. -/
@@ -272,48 +277,63 @@ theorem isBigO_pow_of_tendsto {f : ℕ → ℝ} (hf : Tendsto (fun n => |f n| / 
       exact absurd (Nat.cast_eq_zero.mp h) hn
   exact (ho.trans (isLittleO_coe_const_pow_of_one_lt hθ)).isBigO
 
-/-- Proposition "Algebraic points", being placed in Paper II Section 7.4, for an additive `A`
-whose series `∑ A(z ^ n) / n` has terms that tend to `0` at each `z ∈ (0, 1)` (as when it
-converges, even conditionally): `A` is `A(1)` times the identity on the real algebraic
-numbers. -/
+/-- Proposition 7.28, for an additive `A` whose series `∑ A(z ^ n) / n` has terms that tend to
+`0` at each `z ∈ (0, 1)` (as when it converges, even conditionally): `A` is `A(1)` times the
+identity on the real algebraic numbers. -/
 theorem additive_eq_mul_of_tendsto (A : ℝ →+ ℝ)
     (hA : ∀ z, 0 < z → z < 1 → Tendsto (fun n : ℕ => A (z ^ n) / n) atTop (𝓝 0))
     {x : ℝ} (hx : IsAlgebraic ℚ x) : A x = A 1 * x := by
   refine additive_eq_mul_of_isAlgebraic A (fun z hz0 hz1 θ hθ => isBigO_pow_of_tendsto ?_ hθ) hx
   simpa [abs_div] using (hA z hz0 hz1).abs
 
-/-- Proposition "Algebraic points", being placed in Paper II Section 7.4: the generator of a
-measurement that merging keeps, an additive function with (Adm), is `A(1)` times the identity
-on the real algebraic numbers. -/
+/-- Proposition 7.28: an additive function with (Adm), such as the additive extension of the
+generator of a function that passes the test, is `A(1)` times the identity on the real algebraic
+numbers. -/
 theorem Admissible.eq_mul_of_isAlgebraic {A : ℝ →+ ℝ} (hadm : Admissible A) {x : ℝ}
     (hx : IsAlgebraic ℚ x) : A x = A 1 * x :=
   additive_eq_mul_of_isAlgebraic A (fun _ hz0 hz1 _ hθ =>
     isBigO_pow_of_tendsto (hadm.summable_pow hz0 hz1).tendsto_atTop_zero hθ) hx
 
-/-- Proposition "Algebraic points", being placed in Paper II Section 7.4: a measurement that
-merging keeps is `-c log(1 - x)` at every real algebraic `x ∈ (0, 1)`, with
-`c = m(1/2) / log 2`, which is `A(1)` for its generator `A`. -/
-theorem MergingKeeps.eq_neg_log_of_isAlgebraic {m : ℝ → ℝ} (hm : MergingKeeps m) {x : ℝ}
-    (hx : IsAlgebraic ℚ x) (hx0 : 0 < x) (hx1 : x < 1) :
-    m x = -(m (1 / 2) / Real.log 2) * Real.log (1 - x) := by
-  obtain ⟨A, hadm, hmA⟩ := mergingKeeps_iff_additive.mp hm
-  have key : ∀ z, IsAlgebraic ℚ z → 0 < z → z < 1 → m z = -A 1 * Real.log (1 - z) := by
-    intro z hz hz0 hz1
-    rw [hmA z hz0 hz1, ofGenerator]
-    have hterm : ∀ n : ℕ, A (z ^ n) / n = A 1 * (z ^ n / n) := fun n => by
-      rw [hadm.eq_mul_of_isAlgebraic (hz.pow n)]
-      ring
-    simp_rw [hterm]
-    rw [tsum_mul_left, (hasSum_pow_div_nat hz0.le hz1).tsum_eq]
+/-- The measurement of an additive `A` with (Adm) at a real algebraic `z ∈ (0, 1)`:
+`m_A(z) = -A(1) log(1 - z)`. -/
+theorem Admissible.ofGenerator_eq_neg_log_of_isAlgebraic {A : ℝ →+ ℝ} (hadm : Admissible A)
+    {z : ℝ} (hz : IsAlgebraic ℚ z) (hz0 : 0 < z) (hz1 : z < 1) :
+    ofGenerator A z = -A 1 * Real.log (1 - z) := by
+  rw [ofGenerator]
+  have hterm : ∀ n : ℕ, A (z ^ n) / n = A 1 * (z ^ n / n) := fun n => by
+    rw [hadm.eq_mul_of_isAlgebraic (hz.pow n)]
     ring
+  simp_rw [hterm]
+  rw [tsum_mul_left, (hasSum_pow_div_nat hz0.le hz1).tsum_eq]
+  ring
+
+/-- Paper II (Algebra) at main c21fa109, **Proposition 7.28** (*Algebraic points*, ALG-186), as
+stated: for `m` that passes the test, the additive extension `A` of `A_m` (Theorem 7.20(1)) and
+`c = A(1)`, `m(x) = -c log(1 - x)` at every real algebraic `x ∈ (0, 1)`, and
+`c = m(1/2) / log 2`. -/
+theorem MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator {m : ℝ → ℝ}
+    (hm : MergingKeeps m) {A : ℝ →+ ℝ} (hA : ∀ y, 0 < y → y < 1 → A y = generator m y) :
+    (∀ x, IsAlgebraic ℚ x → 0 < x → x < 1 → m x = -A 1 * Real.log (1 - x)) ∧
+      A 1 = m (1 / 2) / Real.log 2 := by
+  have key : ∀ z, IsAlgebraic ℚ z → 0 < z → z < 1 → m z = -A 1 * Real.log (1 - z) :=
+    fun z hz hz0 hz1 => (hm.eq_ofGenerator_of_eq_generator hA hz0 hz1).trans
+      ((hm.admissible_of_eq_generator hA).ofGenerator_eq_neg_log_of_isAlgebraic hz hz0 hz1)
+  refine ⟨key, ?_⟩
   have h12 := key (1 / 2) (by simpa using isAlgebraic_algebraMap (R := ℚ) (A := ℝ) (1 / 2 : ℚ))
     (by norm_num) (by norm_num)
   have hlog : Real.log (1 - 1 / 2) = -Real.log 2 := by
     rw [show (1 : ℝ) - 1 / 2 = 2⁻¹ by norm_num, Real.log_inv]
   have hlog2 : Real.log 2 ≠ 0 := (Real.log_pos one_lt_two).ne'
-  have hA1 : A 1 = m (1 / 2) / Real.log 2 := by
-    rw [h12, hlog]
-    field_simp
+  rw [h12, hlog]
+  field_simp
+
+/-- **Proposition 7.28**, with `c` written as `m(1/2) / log 2`: a function that passes the test
+is `-c log(1 - x)` at every real algebraic `x ∈ (0, 1)`, with `c = m(1/2) / log 2`. -/
+theorem MergingKeeps.eq_neg_log_of_isAlgebraic {m : ℝ → ℝ} (hm : MergingKeeps m) {x : ℝ}
+    (hx : IsAlgebraic ℚ x) (hx0 : 0 < x) (hx1 : x < 1) :
+    m x = -(m (1 / 2) / Real.log 2) * Real.log (1 - x) := by
+  obtain ⟨A, hA, -⟩ := hm.existsUnique_additive_eq_generator
+  obtain ⟨key, hA1⟩ := hm.eq_neg_log_of_isAlgebraic_of_eq_generator hA
   rw [key x hx hx0 hx1, hA1]
 
 end Words

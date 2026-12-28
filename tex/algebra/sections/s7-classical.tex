@@ -1228,7 +1228,23 @@ Conversely, merging changes neither of these measurements, for all graphs
 $F$ and $G$ whose alternating 1-circuits have weights in $(0, 1)$ before
 and after merging.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: the forcing, Contraction.Words.determinant_forced, at
+% main 2bda7da9, for a function on the reals with values in [0, infinity] of
+% which only the values on (0, 1) are used, with the hypothesis written as
+% the identity of the proof, a sum over the circuits
+% Contraction.Words.PrimitiveCycle at their weights Contraction.Words.weight,
+% at main 2bda7da9; under the proof's hypotheses only, superadditivity and
+% the identity on k edges of equal weight for infinitely many k at each
+% point, Contraction.Words.forced_of_superadditive, at main 2bda7da9; the
+% finite-valued case also as a corollary of Theorem thm:classical-regularity,
+% Contraction.Words.determinant_forced_of_finite, at main 5a3c791a;
+% equalities, one line each:
+% m(x) = infinity, or m(x) = -c log(1 - x), at every x in (0, 1), in [0, infinity];
+% departures, one line each:
+% the hypothesis is the identity on the circuits, as the proof reads merging;
+% m is a function on the reals of which only the values on (0, 1) are used;
+% by hand: that merging F and G reads as that identity, by
+% Lemma lem:goi-cycles-paths, and the converse, proof in the paper
 
 \begin{proof}
 Let the edges of $G$ be $1, \dots, k$, of weights $w_1, \dots, w_k$, and
@@ -1374,7 +1390,38 @@ So $A \mapsto m_A$ is a linear bijection from the summable additive
 functions onto the functions that pass the test, with the inverse
 $m \mapsto A_m$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for a function m that passes the test,
+% Contraction.Words.MergingKeeps, at main 5a3c791a, and A_m as
+% Contraction.Words.generator, at main 5a3c791a: (1), the series of A_m(y)
+% converges absolutely, Contraction.Words.MergingKeeps.summable_generator_series,
+% at 088e0611; A_m extends in exactly one way to an additive function on the
+% reals, Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator,
+% at 088e0611; the extension is summable, with summability as
+% Contraction.Words.Admissible, at main 5a3c791a,
+% Contraction.Words.MergingKeeps.admissible_of_eq_generator, at 088e0611; and
+% m = m_{A_m}, with m_A as Contraction.Words.ofGenerator, at main 5a3c791a,
+% Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator, at 088e0611;
+% (2), its first sentence: m_A(x) converges absolutely,
+% Contraction.Words.Admissible.summable_pow, at main 5a3c791a, m_A passes
+% the test, Contraction.Words.Admissible.mergingKeeps_ofGenerator, and
+% A_{m_A} = A, Contraction.Words.Admissible.generator_ofGenerator, at
+% 088e0611; the last sentence: onto,
+% Contraction.Words.mergingKeeps_iff_additive, at main 5a3c791a; one to
+% one, Contraction.Words.Admissible.ext_of_ofGenerator; linear, on a vector
+% space, Contraction.Words.Admissible.add,
+% Contraction.Words.Admissible.const_smul, Contraction.Words.ofGenerator_add
+% and Contraction.Words.ofGenerator_const_smul; at 088e0611;
+% equalities, one line each:
+% m = m_{A_m} and A_{m_A} = A at every point of (0, 1);
+% the extension is the only additive map that agrees with A_m on (0, 1);
+% departures, one line each:
+% m is a function on the reals of which only the values on (0, 1) are used;
+% A_m(y) sums mu(d) m(y^d)/d, the terms mu(d)/d m(y^d) of the paper;
+% summability sums |A(w_u)|/|u| over all words, the empty word giving 0;
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; the
+% converse in (2), that A is summable when m_A converges on (0, 1) and passes
+% the test, and A_{m_A} = A in that case, proof in the paper
 
 Summability is thus exactly what an additive function needs: one that is
 not summable gives no function that passes the test, even where its series
@@ -1419,7 +1466,38 @@ which vanishes at $\frac12$ only for $c = 0$: $m_D$ vanishes at $\frac12$,
 but not on all of $(0, 1)$, as $D$ is additive and not zero. We owe this
 example to an external review of an earlier version of this series.
 \end{remark}
-% status: by hand, proof in the remark
+% status: partly Lean: for the derivations of the reals over Q of Mathlib,
+% Q-linear maps with the product rule: for every transcendence basis T of the
+% reals over Q, which is algebraically independent,
+% Contraction.Words.IsTranscendenceBasis.algebraicIndependent_coe, and every
+% t in T, the derivative in t on Q[T], Contraction.Words.polynomialDerivation,
+% which takes t to 1 and the rest of T to 0,
+% Contraction.Words.polynomialDerivation_apply, extends to the reals,
+% Contraction.Words.formallyEtale_adjoin, Contraction.Words.extendDerivation
+% and Contraction.Words.extendDerivation_algebraMap, all at main a5e3e02f; so
+% nonzero derivations exist, one with D(pi) = 1,
+% Contraction.Words.exists_derivation_pi and
+% Contraction.Words.exists_derivation_ne_zero, at main a5e3e02f, through a
+% basis that contains pi; a derivation is summable,
+% Contraction.Words.admissible_derivation, at main a5e3e02f; m_D(x) =
+% D(x)/(1 - x), Contraction.Words.hasSum_derivation_pow, and m_D passes the
+% test, Contraction.Words.mergingKeeps_derivation, at main a5e3e02f; D
+% vanishes at 1/2, Contraction.Words.derivation_half, at main 5a3c791a; for
+% a nonzero D, m_D is not of the form -c log(1 - x),
+% Contraction.Words.derivation_measurement_ne_log, at main a5e3e02f, so some
+% function that passes the test is not,
+% Contraction.Words.exists_mergingKeeps_ne_neg_log, at main a5e3e02f;
+% equalities, one line each:
+% m_D(x) = D(x)/(1 - x) at every x in (0, 1);
+% departures, one line each:
+% a derivation is read as one of the reals over Q in Mathlib, a Q-linear map
+% with the product rule, as an additive map with the product rule is Q-linear
+% and vanishes on Q;
+% the derivative in t is taken on Q[T], the polynomials in T, and extended to
+% the reals, which are formally etale over Q[T], being algebraic over its
+% fraction field Q(T) in characteristic 0, in place of the derivative on Q(T);
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths
 
 \begin{corollary}[Polynomial generators]\label{cor:classical-polynomial}
 Let $A$ be additive, and suppose that for all positive weights
@@ -1429,7 +1507,26 @@ $\alpha \in \mathbb{N}^k$. Then $A$ is summable, and $m_A$ passes the test.
 This holds for every real linear combination of the identity and of
 composites $D_1 \circ \dots \circ D_r$ of derivations.
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: with the hypothesis read on words,
+% Contraction.Words.PolynomialRatio, at main a5e3e02f: over every family of
+% positive weights, A(w_u) = w_u Q(alpha(u)) for a real polynomial Q in the
+% letter counts alpha(u) of the words u; A is summable,
+% Contraction.Words.PolynomialRatio.admissible, and m_A passes the test,
+% Contraction.Words.PolynomialRatio.mergingKeeps; the last sentence: the
+% identity, Contraction.Words.polynomialRatio_id, sums and real multiples,
+% Contraction.Words.PolynomialRatio.add and
+% Contraction.Words.PolynomialRatio.const_mul, a derivation after A,
+% Contraction.Words.PolynomialRatio.derivation_comp, and so the composites,
+% Contraction.Words.derivationComposite and
+% Contraction.Words.polynomialRatio_derivationComposite; all at main a5e3e02f;
+% departures, one line each:
+% the hypothesis is on words, as w_u = w^alpha(u) and every alpha counts the
+% letters of a word;
+% summability does not need A to be additive;
+% domain, one line each:
+% derivations of the reals over Q, as in Remark rem:classical-derivation;
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths
 
 \begin{proof}
 Let the ratio have the degree $r$, so that $\lvert A(w^\alpha)\rvert \le
@@ -1516,6 +1613,19 @@ $D = 0$, a contradiction. So the multiples of $-\log(1 - x)$ and the
 functions of Remark~\ref{rem:classical-derivation}, with their sums, are
 not all the functions that pass the test.
 \end{example}
+% status: partly Lean: for every derivation D of the reals over Q, A = D o D
+% is summable, Contraction.Words.admissible_derivation_comp, at main
+% 5a3c791a, proved directly and not through Corollary
+% cor:classical-polynomial; m_A is the displayed function,
+% Contraction.Words.hasSum_derivation_comp_pow, with it as
+% Contraction.Words.derivationMeasurement, and it passes the test,
+% Contraction.Words.mergingKeeps_derivationMeasurement, at main 5a3c791a;
+% for a nonzero D it is not of the form -c log(1 - x) + D'(x)/(1 - x),
+% Contraction.Words.derivationMeasurement_ne, at main 5a3c791a; and such a
+% D exists, Contraction.Words.exists_composite_ne, at main a5e3e02f;
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; A is
+% not 0, proof in the example
 
 All of them share one law, which is the bridge to regularity.
 
@@ -1528,7 +1638,19 @@ Equivalently, there is exactly one additive
 $\Lambda \colon \mathbb{R} \to \mathbb{R}$ with
 $m(x) = \Lambda(-\log(1 - x))$ for $0 < x < 1$.
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for a function m that passes the test,
+% Contraction.Words.MergingKeeps, at main 5a3c791a: the law,
+% Contraction.Words.MergingKeeps.logarithmic_law, at main 5a3c791a; the
+% equivalence of the law with exactly one additive Lambda, for every m,
+% Contraction.Words.logarithmic_law_iff, at 088e0611, and so Lambda,
+% Contraction.Words.MergingKeeps.existsUnique_logarithm, at 088e0611;
+% equalities, one line each:
+% the law holds at all a and b in (0, 1);
+% m(x) = Lambda(-log(1 - x)) at every x in (0, 1);
+% departures, one line each:
+% m is a function on the reals of which only the values on (0, 1) are used;
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths
 
 The law says that $u \mapsto m(1 - u)$ turns products into sums, since
 $1 - (a + b - ab) = (1 - a)(1 - b)$, and $\Lambda(s) := m(1 - e^{-s})$
@@ -1564,7 +1686,32 @@ For a function $m$ that passes the test, the following are equivalent:
   measure is measurable.
 \end{enumerate}
 \end{theorem}
-% status: by hand, proof in the paper
+% status: partly Lean: for a function m that passes the test,
+% Contraction.Words.MergingKeeps, at main 5a3c791a: (1), (2) and (3) are
+% equivalent, Contraction.Words.MergingKeeps.regularity_tfae, at 088e0611,
+% with (2) => (1) and (3) => (1),
+% Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_measure,
+% Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_measure,
+% Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_baire and
+% Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_baire, at main
+% 5a3c791a; (1) => (4), with the set (0, 1),
+% Contraction.Words.exists_nullMeasurable_restrict_of_eq_neg_log, at 088e0611;
+% equalities, one line each:
+% (1) holds at every x in (0, 1);
+% departures, one line each:
+% m is a function on the reals of which only the values on (0, 1) are used;
+% the sets of (2), (3) and (4) lie in (0, 1), the domain of m;
+% a Lebesgue measurable set is a null-measurable set of the Lebesgue measure;
+% a measurable restriction to E is read as m null-measurable for the
+% Lebesgue measure restricted to E;
+% meagre sets and the property of Baire are those of the reals, which agree
+% with those of (0, 1) on its subsets;
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths;
+% (4) => (1), proof in the paper; for a Borel set and a Borel
+% measurable restriction only, which is not the statement, it is
+% Contraction.Words.MergingKeeps.eq_neg_log_of_measurable_restrict, at main
+% 5a3c791a
 
 So a function that passes the test is a multiple of $-\log(1 - x)$ as soon
 as it is measurable on a set of positive measure, which is~(4), or bounded
@@ -1625,7 +1772,21 @@ $c \in \mathbb{R}$ with
 m(x) = -c \log(1 - x) \qquad (0 < x < 1).
 \end{leftdisplay}
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: Contraction.Words.measurements_any_sign_real, at main
+% 2bda7da9, by the second proof; with the test as
+% Contraction.Words.MergingKeeps, by the first proof,
+% Contraction.Words.MergingKeeps.measurements_any_sign_of_regularity, at
+% main 5a3c791a; the second proof for values in a real Banach space,
+% Contraction.Words.measurements_any_sign, at main 2bda7da9, and under its
+% weaker hypotheses, Contraction.Words.eq_neg_log_smul_of_merging, at main
+% 2bda7da9;
+% equalities, one line each:
+% m(x) = -c log(1 - x) at every x in (0, 1);
+% departures, one line each:
+% m is a function on the reals of which only the values on (0, 1) are used;
+% a generalisation: neither C >= 0 nor x_0 < 1 is assumed;
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths
 
 \begin{proof}
 The bound makes $m$ bounded on $(0, x_0]$, a set of positive measure, so
@@ -1678,6 +1839,27 @@ Theorem~\ref{thm:classical-regularity}, the measurability, or the property
 of Baire, of the set cannot be dropped. Nor is $m_D$ bounded on one side
 near $0$, although it vanishes at every rational point.
 \end{example}
+% status: partly Lean: for every nonzero derivation D of the reals over Q,
+% with P as Contraction.Words.derivationNonpos, on which m_D <= 0,
+% Contraction.Words.measurement_nonpos_of_mem: neither P nor its
+% complement in (0, 1) contains a measurable set of positive measure,
+% Contraction.Words.volume_eq_zero_of_subset_derivationNonpos and
+% Contraction.Words.volume_eq_zero_of_subset_derivationPos; P has full outer
+% measure, Contraction.Words.volume_derivationNonpos; P is not meagre,
+% Contraction.Words.not_isMeagre_derivationNonpos; so some function that
+% passes the test is at most 0 on a set of full outer measure in (0, 1)
+% that is not meagre, and is not a multiple of -log(1 - x),
+% Contraction.Words.exists_mergingKeeps_le_of_not_measurable; and m_D is
+% not bounded on one side near 0,
+% Contraction.Words.derivation_measurement_not_le_near_zero and
+% Contraction.Words.derivation_measurement_not_ge_near_zero; all at main
+% a5e3e02f;
+% departures, one line each:
+% a measurable set is a null-measurable set of the Lebesgue measure;
+% full outer measure is the value 1 of the Lebesgue outer measure;
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; that
+% m_D vanishes at every rational point, proof in the example
 
 Where can the values of a function that passes the test be free? Only at
 transcendental points.
@@ -1687,7 +1869,24 @@ Let $m$ pass the test, and let $c := A_m(1)$. Then
 $m(x) = -c \log(1 - x)$ at every real algebraic number $x \in (0, 1)$, and
 $c = m(\frac12)/\log 2$.
 \end{proposition}
-% status: by hand, proof in the paper
+% status: partly Lean: for a function m that passes the test,
+% Contraction.Words.MergingKeeps, at main 5a3c791a, and the additive
+% extension A of A_m,
+% Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator, at
+% 088e0611, with c := A(1),
+% Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator,
+% at 088e0611; with c written as m(1/2)/log 2,
+% Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic, at main
+% a5e3e02f; and A(x) = A(1) x at every real algebraic x for every summable
+% additive A, Contraction.Words.Admissible.eq_mul_of_isAlgebraic, at main
+% a5e3e02f;
+% equalities, one line each:
+% m(x) = -c log(1 - x) at every real algebraic x in (0, 1);
+% c = m(1/2)/log 2 as real numbers;
+% departures, one line each:
+% m is a function on the reals of which only the values on (0, 1) are used;
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths
 
 On a real number field $K$, the additive function $A_m$ is linear over
 $\mathbb{Q}$, so it is a combination of the embeddings of $K$ into
@@ -1830,7 +2029,52 @@ measurable set of positive measure, and in particular under the power
 bound of Corollary~\ref{prop:classical-signed}, whose second proof gives
 the conclusion directly.
 \end{remark}
-% status: by hand, proof in the remark
+% status: partly Lean: for values in a real Banach space, with the test
+% read in norm, Contraction.Words.MergingKeepsIn, at main 5a3c791a, and
+% summability in norm, Contraction.Words.AdmissibleIn, at main a5e3e02f;
+% (1) of Theorem thm:classical-general: the series of A_m, as
+% Contraction.Words.generatorIn, converges absolutely,
+% Contraction.Words.MergingKeepsIn.summable_generatorIn; A_m(a + b) =
+% A_m(a) + A_m(b) for positive a and b with a + b < 1,
+% Contraction.Words.MergingKeepsIn.generatorIn_add, so A_m extends to an
+% additive map, Contraction.Words.exists_additive_of_add, all at main
+% a5e3e02f, in at most one way, Contraction.Words.addMonoidHom_ext_Ioo, at
+% 088e0611; m = m_B, with m_B as Contraction.Words.ofGeneratorIn, for every
+% B summable in norm that agrees with A_m on (0, 1),
+% Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn, at main a5e3e02f;
+% (2) of it, its first sentence: m_A converges absolutely,
+% Contraction.Words.AdmissibleIn.summable_norm_pow, it passes the test,
+% Contraction.Words.AdmissibleIn.mergingKeepsIn, and A_{m_A} = A on
+% (0, 1), Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn, at main
+% a5e3e02f; m passes the test exactly when m = m_A for an additive A
+% summable in norm, Contraction.Words.mergingKeepsIn_iff_additive, at main
+% a5e3e02f, and such an A is the extension of A_m, by
+% Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn and
+% Contraction.Words.addMonoidHom_ext_Ioo, so the extension is summable;
+% the first sentence of Theorem thm:classical-logarithmic,
+% Contraction.Words.MergingKeepsIn.logarithmic_law, at main 5a3c791a;
+% Theorem thm:classical-regularity through functionals: for a set of
+% functionals that separates points, each of which takes m to some
+% -c log(1 - x), m(x) = -log(1 - x) v with v = m(1 - 1/e),
+% Contraction.Words.eq_smul_neg_log_of_separating, at main 5a3c791a, where
+% each phi o m passes the test, Contraction.Words.MergingKeepsIn.comp, at
+% main 5a3c791a; under a bound on the norm on a measurable set of positive
+% measure, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure, and
+% on a set with the property of Baire that is not meagre,
+% Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire, at main
+% 5a3c791a; under the power bound, by the second proof,
+% Contraction.Words.measurements_any_sign, at main 2bda7da9;
+% departures, one line each:
+% m is a function on the reals of which only the values on (0, 1) are used;
+% a measurable set is a null-measurable set of the Lebesgue measure;
+% the case of a set with the property of Baire goes beyond the remark;
+% by hand: that passing the test is the identity on the circuits, as in the
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; in the
+% space, the converse in (2) of Theorem
+% thm:classical-general, the linearity of its bijection and the second
+% sentence of Theorem thm:classical-logarithmic; the step from a one-sided
+% bound on each phi o m to its form, by Theorem thm:classical-regularity
+% for phi o m; that v is unique; proof in the remark
 
 \paragraph{Length.} Proposition~\ref{prop:goi-forced} and the theorems
 after it concern measurements that read a circuit through its weight

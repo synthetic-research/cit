@@ -8,31 +8,31 @@ import TranscendentalSyntaxMathlib.Analysis.MeasurementRegularity
 The reals have a nonzero derivation over `ℚ` (`Words.exists_derivation_ne_zero`), so the
 examples that rest on one hold outright.
 
-- Paper II (Algebra) at main 1bc4e5e9, Remark 7.18 (ALG-123), *Derivations*, and Remark
-  "Derivations", being placed in Paper II Section 7.4: a derivation `D` satisfies (Adm)
-  (`Words.admissible_derivation`), its measurement is `m_D(x) = D(x) / (1 - x)`
-  (`Words.hasSum_derivation_pow`), merging keeps it (`Words.mergingKeeps_derivation`), and for
-  `D ≠ 0` it is not `-c log(1 - x)` (`Words.derivation_measurement_ne_log`), nor bounded on one
-  side near `0` (`Words.derivation_measurement_not_le_near_zero`,
-  `Words.derivation_measurement_not_ge_near_zero`). So merging keeps a function that is not a
+- Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123): a derivation `D`
+  is summable, condition (Adm) (`Words.admissible_derivation`), its measurement is
+  `m_D(x) = D(x) / (1 - x)` (`Words.hasSum_derivation_pow`), it passes the test
+  (`Words.mergingKeeps_derivation`), and for `D ≠ 0` it is not `-c log(1 - x)`
+  (`Words.derivation_measurement_ne_log`). So a function that passes the test need not be a
   multiple of `-log(1 - x)` (`Words.exists_mergingKeeps_ne_neg_log`).
-- Example "A composite of derivations", being placed in Paper II Section 7.4 (Example E of the
-  classification): the measurement of `D ∘ D` is neither `-c log(1 - x)` nor
-  `-c log(1 - x) + D'(x) / (1 - x)`, now for an actual `D` (`Words.exists_composite_ne`).
-- Example "Bounds on sets that are not measurable", being placed in Paper II Section 7.4: for
-  `D ≠ 0`, the set `P` where `D ≤ 0` in `(0, 1)` (`Words.derivationNonpos`), on which
-  `m_D ≤ 0`, and its complement in `(0, 1)`, on which `m_D > 0`, contain no measurable set of
-  positive measure (`Words.volume_eq_zero_of_subset_derivationNonpos`,
+- Example 7.23 (*A composite of derivations*, ALG-184): the measurement of `D ∘ D` is neither
+  `-c log(1 - x)` nor `-c log(1 - x) + D'(x) / (1 - x)`, now for an actual `D`
+  (`Words.exists_composite_ne`).
+- Example 7.27 (*Bounds on sets that are not measurable*, ALG-185): for `D ≠ 0`, the set `P`
+  where `D ≤ 0` in `(0, 1)` (`Words.derivationNonpos`), on which `m_D ≤ 0`, and its complement
+  in `(0, 1)`, on which `m_D > 0`, contain no measurable set of positive measure
+  (`Words.volume_eq_zero_of_subset_derivationNonpos`,
   `Words.volume_eq_zero_of_subset_derivationPos`), have full outer measure
   (`Words.volume_derivationNonpos`, `Words.volume_derivationPos`) and are not meagre
   (`Words.not_isMeagre_derivationNonpos`, `Words.not_isMeagre_derivationPos`); neither is
   measurable nor has the property of Baire (`Words.not_nullMeasurableSet_derivationNonpos`,
   `Words.not_baireMeasurableSet_derivationNonpos`, and the same for the complement). So in
-  Theorem "Regularity" the measurability, or the property of Baire, of the set cannot be dropped
-  (`Words.exists_mergingKeeps_le_of_not_measurable`).
+  Theorem 7.25 (ALG-182) the measurability, or the property of Baire, of the set cannot be
+  dropped (`Words.exists_mergingKeeps_le_of_not_measurable`). Nor is `m_D` bounded on one side
+  near `0` (`Words.derivation_measurement_not_le_near_zero`,
+  `Words.derivation_measurement_not_ge_near_zero`).
 
-The example states one half of this, for `P`; the complement has the same properties, by the
-same argument with the bound from below.
+The example states the full outer measure and the non-meagreness for `P` alone; the complement
+has them too, by the same argument with the bound from below.
 
 Uses `Words.exists_derivation_ne_zero` of `RealDerivation`; `Words.derivation_half`,
 `Words.derivation_wordWeight`, `Words.abs_list_sum_le`, `Words.summable_wordWeight_mul_length_pow`,
@@ -113,13 +113,13 @@ theorem hasSum_derivation_pow {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
 /-- The additive map underlying a derivation. -/
 def derivationAdditive : ℝ →+ ℝ := AddMonoidHom.mk' (fun y => D y) fun a b => map_add D a b
 
-/-- Paper II (Algebra) at main 1bc4e5e9, Remark 7.18 (ALG-123), *Derivations*, and Remark
-"Derivations", being placed in Paper II Section 7.4: merging keeps `m_D(x) = D(x) / (1 - x)`. -/
+/-- Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123): merging keeps
+`m_D(x) = D(x) / (1 - x)`. -/
 theorem mergingKeeps_derivation : MergingKeeps fun x => D x / (1 - x) :=
   mergingKeeps_iff_additive.mpr ⟨derivationAdditive D, admissible_derivation D,
     fun _ hx0 hx1 => (hasSum_derivation_pow D hx0 hx1).tsum_eq.symm⟩
 
-/-- Paper II (Algebra) at main 1bc4e5e9, Remark 7.18 (ALG-123), *Derivations*: for `D ≠ 0`,
+/-- Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123): for `D ≠ 0`,
 `m_D(x) = D(x) / (1 - x)` is not `-c log(1 - x)`. -/
 theorem derivation_measurement_ne_log {D : Derivation ℚ ℝ ℝ} (hD : D ≠ 0) :
     ¬∃ c : ℝ, ∀ x, 0 < x → x < 1 → D x / (1 - x) = -c * Real.log (1 - x) := by
@@ -138,12 +138,14 @@ theorem derivation_measurement_ne_log {D : Derivation ℚ ℝ ℝ} (hD : D ≠ 0
   · exact hx
   · exact absurd hx (by linarith)
 
-/-- Remark 7.18 (ALG-123): for `D ≠ 0`, `m_D` is not bounded above near `0`. -/
+/-- Example 7.27 (ALG-185), its last sentence: for `D ≠ 0`, `m_D` is not bounded above near
+`0`. -/
 theorem derivation_measurement_not_le_near_zero {D : Derivation ℚ ℝ ℝ} (hD : D ≠ 0) {x₀ M : ℝ}
     (hx₀ : 0 < x₀) : ¬∀ x, 0 < x → x < x₀ → D x / (1 - x) ≤ M := fun hM =>
   derivation_measurement_ne_log hD ((mergingKeeps_derivation D).eq_neg_log_of_le_near_zero hx₀ hM)
 
-/-- Remark 7.18 (ALG-123): for `D ≠ 0`, `m_D` is not bounded below near `0`. -/
+/-- Example 7.27 (ALG-185), its last sentence: for `D ≠ 0`, `m_D` is not bounded below near
+`0`. -/
 theorem derivation_measurement_not_ge_near_zero {D : Derivation ℚ ℝ ℝ} (hD : D ≠ 0) {x₀ M : ℝ}
     (hx₀ : 0 < x₀) : ¬∀ x, 0 < x → x < x₀ → M ≤ D x / (1 - x) := fun hM =>
   derivation_measurement_ne_log hD (eq_neg_log_of_neg
@@ -154,14 +156,15 @@ end Measurement
 
 /-! ## Unconditional examples -/
 
-/-- Paper II (Algebra) at main 1bc4e5e9, Remark 7.18 (ALG-123), *Derivations*, unconditionally:
+/-- Paper II (Algebra) at main c21fa109, Remark 7.21 (*Derivations*, ALG-123), unconditionally:
 merging keeps a function that is not a multiple of `-log(1 - x)`. -/
 theorem exists_mergingKeeps_ne_neg_log : ∃ m : ℝ → ℝ, MergingKeeps m ∧
     ¬∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x) := by
   obtain ⟨D, hD⟩ := exists_derivation_ne_zero
   exact ⟨_, mergingKeeps_derivation D, derivation_measurement_ne_log hD⟩
 
-/-- Example "A composite of derivations", being placed in Paper II Section 7.4, unconditionally:
+/-- Example 7.23 (*A composite of derivations*, ALG-184) of Paper II (Algebra) at main c21fa109,
+unconditionally:
 for some derivation `D`, merging keeps `D(x)² / (1 - x)² + D(D(x)) / (1 - x)`, which is not
 `-c log(1 - x) + D'(x) / (1 - x)` for any `c` and any derivation `D'`. -/
 theorem exists_composite_ne : ∃ D : Derivation ℚ ℝ ℝ, MergingKeeps (derivationMeasurement D) ∧
@@ -174,8 +177,8 @@ theorem exists_composite_ne : ∃ D : Derivation ℚ ℝ ℝ, MergingKeeps (deri
 
 section Sharpness
 
-/-- The set of Example "Bounds on sets that are not measurable": the points of `(0, 1)` where
-`D ≤ 0`, so where `m_D ≤ 0`. -/
+/-- The set `P` of Example 7.27 (ALG-185): the points of `(0, 1)` where `D ≤ 0`, so where
+`m_D ≤ 0`. -/
 def derivationNonpos (D : Derivation ℚ ℝ ℝ) : Set ℝ := {x | x ∈ Ioo 0 1 ∧ D x ≤ 0}
 
 variable {D : Derivation ℚ ℝ ℝ}
@@ -225,8 +228,7 @@ theorem baire_of_isMeagre {Q : Set ℝ} (hQ : IsMeagre Q) :
 variable (hD : D ≠ 0)
 include hD
 
-/-- Example "Bounds on sets that are not measurable": `P` contains no measurable set of positive
-measure. -/
+/-- Example 7.27 (ALG-185): `P` contains no measurable set of positive measure. -/
 theorem volume_eq_zero_of_subset_derivationNonpos {E : Set ℝ} (hE : NullMeasurableSet E volume)
     (hEP : E ⊆ derivationNonpos D) : volume E = 0 := by
   by_contra hne
@@ -234,8 +236,8 @@ theorem volume_eq_zero_of_subset_derivationNonpos {E : Set ℝ} (hE : NullMeasur
     hE (hEP.trans derivationNonpos_subset) (pos_iff_ne_zero.mpr hne) (M := 0)
     fun x hx => measurement_nonpos_of_mem (hEP hx))
 
-/-- Example "Bounds on sets that are not measurable": the complement of `P` in `(0, 1)` contains
-no measurable set of positive measure. -/
+/-- Example 7.27 (ALG-185): the complement of `P` in `(0, 1)` contains no measurable set of
+positive measure. -/
 theorem volume_eq_zero_of_subset_derivationPos {E : Set ℝ} (hE : NullMeasurableSet E volume)
     (hEP : E ⊆ Ioo 0 1 \ derivationNonpos D) : volume E = 0 := by
   by_contra hne
@@ -243,7 +245,7 @@ theorem volume_eq_zero_of_subset_derivationPos {E : Set ℝ} (hE : NullMeasurabl
     hE (hEP.trans sdiff_subset) (pos_iff_ne_zero.mpr hne) (M := 0)
     fun x hx => measurement_nonneg_of_mem_diff (hEP hx))
 
-/-- Example "Bounds on sets that are not measurable": `P` has full outer measure. -/
+/-- Example 7.27 (ALG-185): `P` has full outer measure. -/
 theorem volume_derivationNonpos : volume (derivationNonpos D) = 1 :=
   volume_eq_one_of_diff derivationNonpos_subset fun _ hE hEP =>
     volume_eq_zero_of_subset_derivationPos hD hE.nullMeasurableSet hEP
@@ -254,7 +256,7 @@ theorem volume_derivationPos : volume (Ioo 0 1 \ derivationNonpos D) = 1 :=
     volume_eq_zero_of_subset_derivationNonpos hD hE.nullMeasurableSet fun _ hx =>
       by_contra fun h => (hEP hx).2 ⟨(hEP hx).1, h⟩
 
-/-- Example "Bounds on sets that are not measurable": `P` is not meagre. -/
+/-- Example 7.27 (ALG-185): `P` is not meagre. -/
 theorem not_isMeagre_derivationNonpos : ¬IsMeagre (derivationNonpos D) := fun hP =>
   derivation_measurement_ne_log hD ((mergingKeeps_derivation D).eq_neg_log_of_ge_of_baire
     (baire_of_isMeagre hP).1 (baire_of_isMeagre hP).2 sdiff_subset (M := 0)
@@ -300,8 +302,9 @@ theorem not_baireMeasurableSet_derivationPos :
     fun _ hx => measurement_nonneg_of_mem_diff hx)
 
 omit hD in
-/-- Example "Bounds on sets that are not measurable", being placed in Paper II Section 7.4: in
-Theorem "Regularity", the measurability, or the property of Baire, of the set cannot be dropped.
+/-- Example 7.27 (*Bounds on sets that are not measurable*, ALG-185) of Paper II (Algebra) at
+main c21fa109: in Theorem 7.25, the measurability, or the property of Baire, of the set cannot
+be dropped.
 Merging keeps a function that is at most `0` on a set of full outer measure in `(0, 1)` that is
 not meagre, and that is not a multiple of `-log(1 - x)`. -/
 theorem exists_mergingKeeps_le_of_not_measurable : ∃ m : ℝ → ℝ, MergingKeeps m ∧
