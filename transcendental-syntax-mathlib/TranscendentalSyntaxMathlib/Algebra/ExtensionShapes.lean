@@ -17,7 +17,7 @@ polynomial `F` from `I` to `J` and every groupoid `X` over `I`.
 * `Extension.transport e β` and `Extension.transportHom e β`: for `e = (b, x)` and `β : b ⟶ b'`,
   the object `(b', x')` with `x'_{β_* s} := x_s` and `ω'_{β_* s} := ω_s polin(β_s)⁻¹`, and the
   morphism `(β, (id_{x_s})_s)` to it, which lies over `β`. So `toShape` lifts every morphism to
-  every object over its source (the instance `LiftsMorphisms (toShape F p)`), as the paper says
+  every object over its source (`Extension.liftsMorphisms_toShape`), as the paper says
   after Lemma "Fibred cardinality".
 * `Extension.replace e y h` and `Extension.replaceHom e y h`: for morphisms `h_s : x_s ⟶ y_s`, the
   object `(b, (y_s, ω_s p(h_s))_s)` and the morphism `(id_b, (h_s)_s)` to it.
@@ -138,7 +138,7 @@ def transportHom (e : F.Extension p) {b' : F.Shape} (β : e.shape ⟶ b') :
 /-- **`toShape` lifts every morphism to every object over its source** (Paper I, Section
 "Execution is a polynomial functor", after Lemma "Fibred cardinality"): `β : b ⟶ b'` lifts at
 `(b, x)` to `(β, (id_{x_s})_s)`. -/
-instance : LiftsMorphisms (toShape F p) where
+instance liftsMorphisms_toShape : LiftsMorphisms (toShape F p) where
   exists_lift e {_} β := by
     change e.shape ⟶ _ at β
     exact ⟨e.transport β, transportHom e β, Functor.IsHomLift.map (transportHom e β)⟩

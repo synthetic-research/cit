@@ -27,7 +27,8 @@ polynomial functor".
   and `TwistedInertia.degree`: **the twisted inertia groupoid** `Λ_{K,y}(X)`, whose objects are the
   triples `(x, ψ, g)` with `p(g) ψ = ψ y`, whose morphisms `(x, ψ, g) ⟶ (x', ψ', g')` are the
   morphisms `h : x ⟶ x'` with `p(h) ψ = ψ'` and `h g = g' h`, and which gives `(x, ψ, g)` the
-  degree of `x`.
+  degree of `x`. `TwistedInertia.comp_hom`, `TwistedInertia.eqToHom_hom` and
+  `TwistedInertia.mk_eq_mk`: its morphisms and objects through their components.
 * `TwistedInertia.forget`: the functor `(x, ψ, g) ↦ x`, which lifts morphisms and whose fibres
   are discrete; `fiberClassesEquiv x`: the classes of its fibre over `x` are the pairs `Θ_y(x)`.
   `instFiniteHom` and `finite_setOf_degree`: `Λ_{K,y}(X)` is finite in each degree.
@@ -279,6 +280,25 @@ noncomputable instance groupoid : Groupoid (X.TwistedInertia y) where
 @[ext] theorem hom_ext {a a' : X.TwistedInertia y} {f f' : a ⟶ a'} (h : f.hom = f'.hom) :
     f = f' :=
   Hom.ext h
+
+/-- The morphism of `Y` of a composite is the composite of their morphisms. -/
+@[simp] theorem comp_hom {a a' a'' : X.TwistedInertia y} (f : a ⟶ a') (g : a' ⟶ a'') :
+    (f ≫ g).hom = f.hom ≫ g.hom :=
+  rfl
+
+/-- The morphism of `Y` of an `eqToHom` is an `eqToHom`. -/
+@[simp] theorem eqToHom_hom {a a' : X.TwistedInertia y} (h : a = a') :
+    (eqToHom h).hom = eqToHom (congrArg obj h) := by
+  subst h
+  rfl
+
+/-- Two triples `(x, ψ, g)` and `(x, ψ', g')` over one object are equal when `ψ = ψ'` and
+`g = g'`. -/
+theorem mk_eq_mk {x : Y} {ψ ψ' : K ⟶ X.proj.obj x} {g g' : x ⟶ x} (hψ : ψ = ψ') (hg : g = g')
+    (h : y.asIso.hom ≫ ψ = ψ ≫ X.proj.map g) (h' : y.asIso.hom ≫ ψ' = ψ' ≫ X.proj.map g') :
+    (⟨x, ψ, g, h⟩ : X.TwistedInertia y) = ⟨x, ψ', g', h'⟩ := by
+  subst hψ hg
+  rfl
 
 /-- The degree of `(x, ψ, g)` is that of `x`. -/
 def degree (a : X.TwistedInertia y) : ℕ :=
