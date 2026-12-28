@@ -8659,47 +8659,47 @@
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
-   "status": "Lean: for the derivations of the reals over Q of Mathlib, Q-linear maps with the product rule: for every transcendence basis T of the reals over Q, which is algebraically independent, Contraction.Words.IsTranscendenceBasis.algebraicIndependent_coe, and every t in T, the derivative in t on Q[T], Contraction.Words.polynomialDerivation, which takes t to 1 and the rest of T to 0, Contraction.Words.polynomialDerivation_apply, extends to the reals, Contraction.Words.formallyEtale_adjoin, Contraction.Words.extendDerivation and Contraction.Words.extendDerivation_algebraMap, all at main a5e3e02f; so nonzero derivations exist, one with D(pi) = 1, Contraction.Words.exists_derivation_pi and Contraction.Words.exists_derivation_ne_zero, at main a5e3e02f, through a basis that contains pi; a derivation is summable, Contraction.Words.admissible_derivation, at main a5e3e02f; m_D(x) = D(x)/(1 - x), Contraction.Words.hasSum_derivation_pow, and m_D passes the test, Contraction.Words.mergingKeeps_derivation, at main a5e3e02f; D vanishes at 1/2, Contraction.Words.derivation_half, at main 5a3c791a; for a nonzero D, m_D is not of the form -c log(1 - x), Contraction.Words.derivation_measurement_ne_log, at main a5e3e02f, so some function that passes the test is not, Contraction.Words.exists_mergingKeeps_ne_neg_log, at main a5e3e02f; passing the test, Contraction.Words.PassesTest, is Contraction.Words.MergingKeeps, by Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826; equalities, one line each: m_D(x) = D(x)/(1 - x) at every x in (0, 1); departures, one line each: the graphs of the test have the vertices 0 and 1 of Fin 2; a derivation is read as one of the reals over Q in Mathlib, a Q-linear map with the product rule, as an additive map with the product rule is Q-linear and vanishes on Q; the derivative in t is taken on Q[T], the polynomials in T, and extended to the reals, which are formally etale over Q[T], being algebraic over its fraction field Q(T) in characteristic 0, in place of the derivative on Q(T)",
+   "status": "Lean: for the derivations of the reals over Q of Mathlib, Q-linear maps with the product rule: for every transcendence basis T of the reals over Q, which is algebraically independent, Contraction.Words.IsTranscendenceBasis.algebraicIndependent_coe, and every t in T, the derivative in t on Q[T], Contraction.Words.polynomialDerivation, which takes t to 1 and the rest of T to 0, Contraction.Words.polynomialDerivation_apply, extends to the reals, Contraction.Words.formallyEtale_adjoin, Contraction.Words.extendDerivation and Contraction.Words.extendDerivation_algebraMap, all at main a5e3e02f; so nonzero derivations exist, one with D(pi) = 1, Contraction.Words.exists_derivation_pi and Contraction.Words.exists_derivation_ne_zero, at main a5e3e02f, through a basis that contains pi; a derivation is summable, Contraction.Words.admissible_derivation, at main a5e3e02f; m_D(x) = D(x)/(1 - x), Contraction.Words.hasSum_derivation_pow, and m_D passes the test, Contraction.Words.mergingKeeps_derivation, at main a5e3e02f; D vanishes at 1/2, Contraction.Words.derivation_half, at main 5a3c791a; for a nonzero D, m_D is not of the form -c log(1 - x), Contraction.Words.derivation_measurement_ne_log, at main a5e3e02f, so some function that passes the test is not, Contraction.Words.exists_mergingKeeps_ne_neg_log, at main a5e3e02f; passing the test, Contraction.Words.PassesTest, is Contraction.Words.MergingKeeps, by Contraction.Words.passesTest_iff_mergingKeeps, at 1acce826; equalities, one line each: m_D(x) = D(x)/(1 - x) at every x in (0, 1); departures, one line each: the graphs of the test have the vertices 0 and 1 of Fin 2; a derivation is read as one of the reals over Q in Mathlib, a Q-linear map with the product rule; an additive map with the product rule is one, with the same values, Contraction.Words.derivationOfAdditive and Contraction.Words.coe_derivationOfAdditive, and it vanishes on Q, Contraction.Words.additive_ratCast_eq_zero, at 9323d656; the derivative in t is taken on Q[T], the polynomials in T, and extended to the reals, which are formally etale over Q[T], being algebraic over its fraction field Q(T) in characteristic 0, in place of the derivative on Q(T)",
    "lean": [
     {
      "name": "Contraction.Words.IsTranscendenceBasis.algebraicIndependent_coe",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 76
+     "line": 81
     },
     {
      "name": "Contraction.Words.polynomialDerivation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 84
+     "line": 89
     },
     {
      "name": "Contraction.Words.polynomialDerivation_apply",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 104
+     "line": 109
     },
     {
      "name": "Contraction.Words.formallyEtale_adjoin",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 123
+     "line": 128
     },
     {
      "name": "Contraction.Words.extendDerivation",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 61
+     "line": 66
     },
     {
      "name": "Contraction.Words.extendDerivation_algebraMap",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 66
+     "line": 71
     },
     {
      "name": "Contraction.Words.exists_derivation_pi",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 136
+     "line": 141
     },
     {
      "name": "Contraction.Words.exists_derivation_ne_zero",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
-     "line": 148
+     "line": 153
     },
     {
      "name": "Contraction.Words.admissible_derivation",
@@ -8745,6 +8745,21 @@
      "name": "Contraction.Words.passesTest_iff_mergingKeeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MergingTest.lean",
      "line": 117
+    },
+    {
+     "name": "Contraction.Words.derivationOfAdditive",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 161
+    },
+    {
+     "name": "Contraction.Words.coe_derivationOfAdditive",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 167
+    },
+    {
+     "name": "Contraction.Words.additive_ratCast_eq_zero",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/RealDerivation.lean",
+     "line": 173
     }
    ],
    "proofs": [],
@@ -8770,8 +8785,8 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1523,
-   "end_line": 1530,
+   "line": 1525,
+   "end_line": 1532,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -8841,8 +8856,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1554,
-     "end_line": 1573
+     "line": 1556,
+     "end_line": 1575
     }
    ],
    "cites": [
@@ -8865,8 +8880,8 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1616,
-   "end_line": 1638,
+   "line": 1618,
+   "end_line": 1640,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -8938,8 +8953,8 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1658,
-   "end_line": 1666,
+   "line": 1660,
+   "end_line": 1668,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9005,8 +9020,8 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1705,
-   "end_line": 1716,
+   "line": 1707,
+   "end_line": 1718,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9036,8 +9051,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1740,
-     "end_line": 1774
+     "line": 1742,
+     "end_line": 1776
     }
    ],
    "cites": [
@@ -9062,8 +9077,8 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1779,
-   "end_line": 1793,
+   "line": 1781,
+   "end_line": 1795,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9108,8 +9123,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1813,
-     "end_line": 1816
+     "line": 1815,
+     "end_line": 1818
     },
     {
      "file": "sections/app-proofs-classical.tex",
@@ -9141,8 +9156,8 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1846,
-   "end_line": 1863,
+   "line": 1848,
+   "end_line": 1865,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9229,8 +9244,8 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1891,
-   "end_line": 1895,
+   "line": 1893,
+   "end_line": 1897,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "Lean",
@@ -9297,8 +9312,8 @@
    "title": "Countable merging forces the determinant",
    "label": "thm:classical-countable",
    "file": "sections/s7-classical.tex",
-   "line": 1946,
-   "end_line": 1953,
+   "line": 1948,
+   "end_line": 1955,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9307,8 +9322,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1956,
-     "end_line": 1972
+     "line": 1958,
+     "end_line": 1974
     }
    ],
    "cites": [
@@ -9333,8 +9348,8 @@
    "title": "Continuum many families",
    "label": "rem:classical-continuum",
    "file": "sections/s7-classical.tex",
-   "line": 1988,
-   "end_line": 2036,
+   "line": 1990,
+   "end_line": 2038,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9360,8 +9375,8 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 2039,
-   "end_line": 2057,
+   "line": 2041,
+   "end_line": 2059,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9515,8 +9530,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 2146,
-   "end_line": 2154,
+   "line": 2148,
+   "end_line": 2156,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9549,8 +9564,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 2164,
-   "end_line": 2182,
+   "line": 2166,
+   "end_line": 2184,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9584,8 +9599,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 2265,
-   "end_line": 2282,
+   "line": 2267,
+   "end_line": 2284,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -9611,8 +9626,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 2297,
-   "end_line": 2312,
+   "line": 2299,
+   "end_line": 2314,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9650,8 +9665,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 2361,
-   "end_line": 2372,
+   "line": 2363,
+   "end_line": 2374,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9683,8 +9698,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 2382,
-   "end_line": 2397,
+   "line": 2384,
+   "end_line": 2399,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9724,8 +9739,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 2463,
-   "end_line": 2483,
+   "line": 2465,
+   "end_line": 2485,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9734,8 +9749,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2486,
-     "end_line": 2510
+     "line": 2488,
+     "end_line": 2512
     }
    ],
    "cites": [
@@ -9759,8 +9774,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2517,
-   "end_line": 2545,
+   "line": 2519,
+   "end_line": 2547,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -9787,8 +9802,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2550,
-   "end_line": 2573,
+   "line": 2552,
+   "end_line": 2575,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9797,8 +9812,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2576,
-     "end_line": 2588
+     "line": 2578,
+     "end_line": 2590
     }
    ],
    "cites": [
@@ -9819,8 +9834,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2593,
-   "end_line": 2605,
+   "line": 2595,
+   "end_line": 2607,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9829,8 +9844,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2608,
-     "end_line": 2616
+     "line": 2610,
+     "end_line": 2618
     }
    ],
    "cites": [
@@ -10725,8 +10740,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 2419,
-   "end_line": 2437,
+   "line": 2421,
+   "end_line": 2439,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",
