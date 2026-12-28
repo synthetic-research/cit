@@ -25,10 +25,10 @@ place of the set of symbols `B` and the requirement.
   degrees of `P` and `P'`, for every `W` over `R_k` and every selection `σ`.
 * `mk_classesOver_int_sum_presentation_congr`: **Corollary "The Gassmann obstruction"(2)**: for
   `X` and `X'` equivalent over `R_k`, keeping weights and degrees, to presentations `P` and `P'`
-  that differ only at the index `j_0`, with degrees at least `1`: when `ρ(G)` and `ρ'(G')` are
-  Gassmann equivalent in `Aut(L_{j_0})`, `Int_σ(X + W)` and `Int_σ(X' + W)` have the same counts,
-  refined by degree, as cardinals, for every `W` over `R_k` with degrees at least `1`, finite in
-  each degree or not, and every selection `σ`.
+  that differ only at the index `j_0`, with the same degree there and degrees at least `1`: when
+  `ρ(G)` and `ρ'(G')` are Gassmann equivalent in `Aut(L_{j_0})`, `Int_σ(X + W)` and
+  `Int_σ(X' + W)` have the same counts, refined by degree, as cardinals, for every `W` over `R_k`
+  with degrees at least `1`, finite in each degree or not, and every selection `σ`.
 * `residuals_int_sum_oneIndex` and `mk_classesOver_int_sum_oneIndex_congr`: (1) and (2) for the
   sums `X = U + V` and `X' = U' + V` of the paper's proof of (2), with `U` and `U'` the
   presentations of the index `j_0` alone (`GroupoidOver.Bundled.oneIndex`) and `V` any groupoid

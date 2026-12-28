@@ -24,12 +24,12 @@ presentation of one index `j_0` and that of the other indices.
   presentation with trivial groups maps to every presentation on the same labelled objects, by a
   functor that reaches every index.
 * `GroupoidOver.skeletal`, `GroupoidOver.skeletalMap`, `GroupoidOver.skeletalMap_keeps` and
-  `GroupoidOver.isEquivalence_skeletalMap`: **a groupoid over `B` is equivalent over `B` to each of
-  its skeletal presentations**: for a family `c` that chooses one object in each class, the
-  presentation with `L_j = p(c_j)` and `G_j = Aut(c_j)`, acting through `p`, with the weights and
-  degrees of the `c_j`, and the inclusion of the chosen objects, an equivalence that keeps weights
-  and degrees, with `a` the identity. Every groupoid has such a family, the representatives of its
-  classes (`bijective_isoClass_out`).
+  `GroupoidOver.isEquivalence_skeletalMap`: **a groupoid over `B` with finite hom-sets is
+  equivalent over `B` to each of its skeletal presentations**: for a family `c` that chooses one
+  object in each class, the presentation with `L_j = p(c_j)` and `G_j = Aut(c_j)`, acting through
+  `p`, with the weights and degrees of the `c_j`, and the inclusion of the chosen objects, an
+  equivalence that keeps weights and degrees, with `a` the identity. Every groupoid has such a
+  family, the representatives of its classes (`bijective_isoClass_out`).
 
 Readings of the paper's text, none of which changes a statement:
 * The requirement `selr` of a skeletal presentation is not part of a groupoid over `B`, as for the
