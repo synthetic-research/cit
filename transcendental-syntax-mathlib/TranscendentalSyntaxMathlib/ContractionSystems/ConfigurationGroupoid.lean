@@ -5,8 +5,8 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ClassAlgebra
 /-!
 # Groupoids over the groupoid of configurations
 
-Paper II (Algebra) at main 1bc4e5e9, Section 4.3: the groupoid `R_k` of the configurations of a
-contraction system, the groupoids over it and their series `μ(Y)` in `Λ(𝕂)[[z]]`, and Lemma 4.6
+Paper II (Algebra) at main c21fa109, Section 4.3: the groupoid `R_k` of the configurations of a
+contraction system, the groupoids over it and their series `μ(Y)` in `Λ(𝕂)[[z]]`, and Lemma 4.8
 (ALG-032), parts (1), *Copies*, and (4), *Equivalences*. `R_k`, the groupoids and the maps over it,
 and the equivalences that keep weights and degrees, are those of Paper I (Structure) at main
 1bc4e5e9: the paragraph "The groupoid of configurations" after Definition 4.4 (STR-047), and
@@ -24,11 +24,11 @@ Definition 5.2 (STR-086).
   `μ(Y) = ∑_{[y]} w(y)/|Aut y| z^{n(y)} C_y`, for `Pos` infinite, as the product of `Λ(𝕂)` needs.
 * The maps `(G, a)` over `R_k`, with `a : p ⇒ p' G`, and those that keep weights and degrees are
   `MapOver` and `MapOver.Keeps` of `Algebra/GroupoidsOver.lean`. `series_eq_of_equivalence`
-  (Lemma 4.6(4)): an equivalence over `R_k` that keeps weights and degrees keeps the series.
+  (Lemma 4.8(4)): an equivalence over `R_k` that keeps weights and degrees keeps the series.
   `series_eq_of_fullyFaithful` and `finiteInEachDegree_iff` ask less: a fully faithful,
   essentially surjective functor that keeps weights and degrees, with `C_y` isomorphic to
   `C'_{G y}` for each `y` and no naturality.
-* `FiniteInEachDegree.families` and `seriesExp_series` (Lemma 4.6(1)): if `X` has degrees at
+* `FiniteInEachDegree.families` and `seriesExp_series` (Lemma 4.8(1)): if `X` has degrees at
   least `1` and is finite in each degree, then `Fam(X)` is finite in each degree; if moreover `X`
   has finite hom-sets and the field has characteristic `0`, then `μ(Fam(X)) = e^{μ(X)}`, for `Pos`
   infinite. `Fam(X)` is the valued groupoid
@@ -227,7 +227,7 @@ theorem keeps_toValued (G : Y ⥤ Y') (hw : ∀ y, X'.weight (G.obj y) = X.weigh
     ValuedGroupoid.Keeps X.toValued X'.toValued G :=
   ⟨hw, hn, fun y => K.classOf_eq_classOf_iff.2 (K.nonempty_hom_iff.1 (hp y))⟩
 
-/-- Lemma 4.6(4) with its hypotheses weakened: a fully faithful, essentially surjective functor
+/-- Lemma 4.8(4) with its hypotheses weakened: a fully faithful, essentially surjective functor
 that keeps weights and degrees, with each `C_y` isomorphic in `R_k` to `C'_{G y}` (no naturality
 asked), keeps finiteness in each degree. -/
 theorem finiteInEachDegree_iff (G : Y ⥤ Y') (hG : G.FullyFaithful) [G.EssSurj]
@@ -237,7 +237,7 @@ theorem finiteInEachDegree_iff (G : Y ⥤ Y') (hG : G.FullyFaithful) [G.EssSurj]
 
 variable [Infinite Pos]
 
-/-- Lemma 4.6(4) with its hypotheses weakened: a fully faithful, essentially surjective functor
+/-- Lemma 4.8(4) with its hypotheses weakened: a fully faithful, essentially surjective functor
 that keeps weights and degrees, with each `C_y` isomorphic in `R_k` to `C'_{G y}` (no naturality
 asked), keeps the series. -/
 theorem series_eq_of_fullyFaithful (G : Y ⥤ Y') (hG : G.FullyFaithful) [G.EssSurj]
@@ -246,7 +246,7 @@ theorem series_eq_of_fullyFaithful (G : Y ⥤ Y') (hG : G.FullyFaithful) [G.EssS
     X'.series = X.series :=
   ValuedGroupoid.series_eq_of_fullyFaithful (keeps_toValued G hw hn hp) hG
 
-/-- **Lemma 4.6(4)**, *Equivalences* (Paper II (Algebra) at main 1bc4e5e9, ALG-032): two groupoids
+/-- **Lemma 4.8(4)**, *Equivalences* (Paper II (Algebra) at main c21fa109, ALG-032): two groupoids
 over `R_k` that are equivalent over `R_k` by an equivalence that keeps weights and degrees have the
 same series. Neither needs to be finite in each degree (`finiteInEachDegree_iff`); without that,
 the series are read with Mathlib's conventions (a `finsum` over an infinite support is `0`, and
@@ -264,7 +264,7 @@ namespace GroupoidOver
 
 variable {K} {Y : Type u} [Groupoid.{v} Y] (X : K.GroupoidOver Y)
 
-/-- **Lemma 4.6(1)**, *Copies*, finiteness (Paper II (Algebra) at main 1bc4e5e9, ALG-032): for a
+/-- **Lemma 4.8(1)**, *Copies*, finiteness (Paper II (Algebra) at main c21fa109, ALG-032): for a
 groupoid over `R_k` with degrees at least `1`, finite in each degree, the groupoid of its families
 is finite in each degree. -/
 theorem FiniteInEachDegree.families [Infinite Pos] (hn : ∀ y, 1 ≤ X.degree y)
@@ -272,7 +272,7 @@ theorem FiniteInEachDegree.families [Infinite Pos] (hn : ∀ y, 1 ≤ X.degree y
     X.toValued.families.FiniteInEachDegree :=
   ValuedGroupoid.FiniteInEachDegree.families X.toValued hn hX
 
-/-- **Lemma 4.6(1)**, *Copies* (Paper II (Algebra) at main 1bc4e5e9, ALG-032): for a groupoid `X`
+/-- **Lemma 4.8(1)**, *Copies* (Paper II (Algebra) at main c21fa109, ALG-032): for a groupoid `X`
 over `R_k` with finite hom-sets and degrees at least `1`, finite in each degree, over a field of
 characteristic `0`, `μ(Fam(X)) = e^{μ(X)}`. The families are those of `FiniteFamily`, indexed by
 `Fin m`, with the product of the classes `[C_{x_i}]` of their members as values, the class of
