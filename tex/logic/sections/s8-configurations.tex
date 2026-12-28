@@ -487,10 +487,12 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % status: partly Lean: (1) for every interface R, by another route:
 % convolution in the bimonoid (R, id_R), not the proof's Steps 4 to 6; the
 % first sentence of (2) for the empty interface and the interfaces with one
-% symbol other than b; and the first sentence of (3). At main f5f6ab99, for
-% every interface R and Sym infinite: (R, id_R), with the comonoid
-% (R, [ ], e^{Delta_R}) and chi_1 : (R, id_R) -> (R, chi_1), is a cofree
-% commutative comonoid on (R, chi_1) in Kar(Cfg),
+% symbol other than b; the first sentence of (3); and, on the objects over
+% interfaces with at most one symbol, the second sentence of (2) and the
+% cofree commutative comonoids of the second sentence of (3). At main
+% f5f6ab99, for every interface R and Sym infinite: (R, id_R),
+% with the comonoid (R, [ ], e^{Delta_R}) and chi_1 : (R, id_R) -> (R, chi_1),
+% is a cofree commutative comonoid on (R, chi_1) in Kar(Cfg),
 % Contraction.AtOne.KarCfg.cofreeOneLiteral; the cofree extension of f is the
 % sum over n of mu_R^{(n)} f^{tensor n} delta^{(n)} / n!, with f followed by
 % the inclusion of (R, chi_1) and mu_R^{(n)} the iterated multiplication of
@@ -524,13 +526,35 @@ decoder}, which is $\dec(R)$ with the weights $1/|G_n|$.
 % Step 8 of the proof, Contraction.CofreeCommComon.ofRetract, with the
 % comonoid split out by the idempotent q, Contraction.Comonoids.splitComonObj;
 % and so in Kar(Cfg), for Sym infinite,
-% Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. By hand: in
-% (1), that the iterated multiplication is, up to unitors and bracketing, the
-% paper's mu_R^{(n)}, which Lean defines only for n <= 2; (4), (5), the first
-% sentence of (2) for two or more symbols and for R = {b} with either sign,
-% the second sentence of (2), which uses chi_1 and Kar(Cfg), and the second
-% sentence of (3), which uses (1) and (2); the closure of Kar(Cfg) that it
-% also uses is Lean at main a5527dd5, Contraction.AtOne.KarCfg.monoidalClosed.
+% Contraction.AtOne.KarCfg.nonempty_cofreeCommComon_of_retract. At 797a6826,
+% by Steps 7 (c) and 8 of the proof, for Sym infinite: for R = {a} with either
+% sign and a != b, and for R empty, enc(R) and adec(R) are morphisms of
+% Kar(Cfg) between R and ({b}, chi_1), as each of their configurations has
+% exactly one literal on b, Contraction.AtOne.CfgCodes.encSingle_comp_chiOne,
+% Contraction.AtOne.CfgCodes.chiOne_comp_adecSingle,
+% Contraction.AtOne.CfgCodes.encEmpty_comp_chiOne and
+% Contraction.AtOne.CfgCodes.chiOne_comp_adecEmpty; so an object (R, phi) with
+% at most one symbol in R is a retract of ({b}, chi_1) for every symbol b not
+% in R, through phi and the codes,
+% Contraction.AtOne.KarCfg.retractOfAtMostOne, and it has a cofree commutative
+% comonoid, split out of the one on ({b}, chi_1) of (1) by Step 8 with the
+% canonical splitting in Kar(Cfg), Contraction.AtOne.KarCfg.cofree and
+% Contraction.CofreeCommComon.ofRetractKaroubi, for a symbol b not in R. At
+% 4937bb19, for Sym infinite: the wires of a relabelling of the symbols that
+% keeps the signs commute with chi_1,
+% Contraction.AtOne.InterfaceCfg.chiOne_comp_wiresIso_hom, so they give an
+% isomorphism ({b'}, chi_1) -> ({b}, chi_1) of Kar(Cfg) for any two symbols,
+% Contraction.AtOne.KarCfg.codeIso; so an object (R, phi) with at most one
+% symbol in R is a retract of ({b}, chi_1) for every symbol b,
+% Contraction.AtOne.KarCfg.retractCode. By hand: in (1), that the iterated
+% multiplication is, up to unitors and
+% bracketing, the paper's mu_R^{(n)}, which Lean defines only for n <= 2; (4)
+% and (5); the first sentence of (2) for two or more symbols and for R = {b}
+% with either sign; the second sentence of (2) for two or more symbols; the
+% second sentence of (3) for
+% two or more symbols, and that Kar(Cfg) is a Lafont category; the closure of
+% Kar(Cfg) that this also uses is Lean at main a5527dd5,
+% Contraction.AtOne.KarCfg.monoidalClosed.
 
 The proof of~(1) computes with copies (Appendix~\ref{copying:app-lafont}).
 The configurations of the term $n$ of $f^\sharp$ have exactly $n$
@@ -576,7 +600,8 @@ u^! := {!u} \circ m_I = u^\sharp = e^{\enc(R) \circ u},
 and $\der \circ u^! = u$, $\weak \circ u^! = \emptyconf$ and $\dup \circ
 u^! = u^! \otimes u^!$.
 \end{corollary}
-% status: partly Lean: all but m and what uses it. At 4166745e, for every
+% status: partly Lean: all but m and what uses it, and, in Kar(Cfg), on the
+% objects over interfaces with at most one symbol. At 4166745e, for every
 % braided monoidal category, in particular every symmetric one, with cofree
 % commutative comonoids on the objects at hand, Contraction.CofreeCommComon: !f
 % := (f d)^sharp, Contraction.CofreeCommComon.map, is a morphism of comonoids,
@@ -603,11 +628,18 @@ u^! = u^! \otimes u^!$.
 % Contraction.CofreeCommComon.promotion_counit and
 % Contraction.CofreeCommComon.promotion_comul. At 4166745e, (I, m_I) is a
 % coalgebra, dig m_I = !m_I m_I, the half of the monoidality of dig that does
-% not use m, Contraction.CofreeCommComon.mI_dig. By hand:
-% m := (d tensor d)^sharp and the monoidal half of the linear exponential
-% comonad, with the coalgebra law of Delta and the half of the monoidality of
-% dig, w and Delta that uses m; and, in Kar(Cfg), the comonoids of Theorem
-% 8.7(5) and u^sharp = e^{enc(R) u}, which use Theorem 8.7.
+% not use m, Contraction.CofreeCommComon.mI_dig. At 797a6826, in Kar(Cfg), for
+% Sym infinite, with the cofree commutative comonoids of Theorem 8.7(3) on the
+% objects over interfaces with at most one symbol,
+% Contraction.AtOne.KarCfg.cofree: these objects hold the unit,
+% Contraction.AtOne.KarCfg.atMostOneSymbol_unit, and are closed under !,
+% Contraction.AtOne.KarCfg.atMostOneSymbol_cofree, so the declarations above
+% apply on them, and (!, d, dig) is a comonad on their full subcategory,
+% Contraction.AtOne.KarCfg.expComonad. By hand: m := (d tensor d)^sharp and
+% the monoidal half of the linear exponential comonad, with the coalgebra law
+% of Delta and the half of the monoidality of dig, w and Delta that uses m;
+% and, in Kar(Cfg), the objects over two symbols or more, the comonoids of
+% Theorem 8.7(5) and u^sharp = e^{enc(R) u}, which use Theorem 8.7.
 
 On the unit, the free exponential is a countable biproduct, and its
 points are the sequences of scalars.
