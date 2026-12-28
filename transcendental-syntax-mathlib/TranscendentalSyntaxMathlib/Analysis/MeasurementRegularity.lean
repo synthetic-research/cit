@@ -52,7 +52,7 @@ Consequences, each a corollary of Theorem 7.25:
 - Paper II (Algebra) at main c21fa109, Proposition 7.19 (*The determinant is forced*, ALG-111),
   in the finite-valued case (`Words.determinant_forced_of_finite`);
 - a bound on an interval, continuity at one point, monotonicity on one interval, or
-  measurability on one set of positive measure each suffices
+  measurability on one Borel set of positive measure each suffices
   (`Words.MergingKeeps.eq_neg_log_of_le_on_interval`,
   `Words.MergingKeeps.eq_neg_log_of_continuousAt`, `Words.MergingKeeps.eq_neg_log_of_monotoneOn`,
   `Words.MergingKeeps.eq_neg_log_of_measurable_restrict`).
