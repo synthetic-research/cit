@@ -30,6 +30,8 @@ size list is one number `n`, and `G_n` is the group of the permutations of `n` p
   `+`, and none on `a`, `pk((τ + dec)_{b}) = (τ + symm)_{b}`, with the symmetriser onto a copy
   `b'` of `b` (`CfgCodes.packSeries_execution_decSeries`).
 
+`Lists/AtOne/Cfg/PackingMorphisms.lean` reads these as morphisms of `Prog`.
+
 Package declarations used: `Series.execution_add_caps_of_presents`, `capLiteral`, `cappedClause`,
 `capping`, `flatMap_finRange_eq_flatten_ofFn`, `item_rename_subst_of_vars`, `mem_capping_equations`,
 `mem_heads_of_mem_out`, `mk_literalsOn_append_offList`, `mk_map_rename_of_injective`,

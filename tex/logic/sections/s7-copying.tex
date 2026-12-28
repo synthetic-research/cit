@@ -484,7 +484,18 @@ S)$.
 \item $\pk_R(f \circ g) = \pk_R(f) \circ g$.
 \end{enumerate}
 \end{lemma}
-% status: by hand, proof in the paper
+% status: partly Lean: (1), (2) and (3) for R = {a} with either sign and
+% the interfaces S without a and b. At c85d1cac, as morphisms of Prog, with
+% {b} the interface with the sign +, a != b and lst() := nil for any symbol
+% nil: (1), Contraction.AtOne.CfgCodes.packProg_comp_decProg; (2),
+% Contraction.AtOne.CfgCodes.packProg_comp_eq_comp_symmProg; and (3),
+% Contraction.AtOne.CfgCodes.symmProg_comp_symmProg,
+% Contraction.AtOne.CfgCodes.symmProg_comp_decProg,
+% Contraction.AtOne.CfgCodes.packEquiv,
+% Contraction.AtOne.CfgCodes.packEquiv_apply and
+% Contraction.AtOne.CfgCodes.packEquiv_symm_apply. By hand: (4), which needs
+% Kc closed under composition, Lemma 7.7(1); and (1) to (3) for R empty, for
+% R = {b}, for R with two or more symbols, and for S with a or b.
 
 Parts~(1) and~(2) are computations. A clause of $\pk_R(f)$, or of $h$, has
 one literal on $\sy b$, and so has a clause of $\dec(R)$ or of $\symm(R)$;
