@@ -13,12 +13,12 @@ satisfies (H), are decided from its clauses and a list of its indices.
 * **Least heights** (`leastHeight`, `hasGroundUnifier_iff_leastHeight_le`,
   `leastHeight_eq_none_iff`, `decideHasGroundUnifier`): the least height of a solvable matching is
   the largest height of an argument on `R` under the principal unifier that the core's certified
-  unifier finds (`Interaction.unifier`). Every unifier is that one followed by a substitution,
-  which lowers no height (`Principal.height_subst_le`), and that one with its variables sent to `z`,
-  the paper's `nil`, is a ground unifier with the same heights (`height_subst_symbol`). This is the
-  fact "Least heights" of Appendix A.6 ("Cycle rank one"), which the proof of row 10 uses, proved
-  for the principal unifier of the certified unifier; the cells of Lemma 7.1 ("Clashes and
-  cycles", RES-071) are not used.
+  unifier finds (`Interaction.unifier`, `maxHeightOnR`). Every unifier is that one followed by a
+  substitution, which lowers no height (`Principal.height_subst_le`), and that one with its
+  variables sent to `z`, the paper's `nil`, is a ground unifier with the same heights
+  (`height_subst_symbol`). This is the fact "Least heights" of Appendix A.6 ("Cycle rank one"),
+  which the proof of row 10 uses, proved for the principal unifier of the certified unifier; the
+  cells of Lemma 7.1 ("Clashes and cycles", RES-071) are not used.
 * **The measures, from the clauses** (`positionList`, `sizeOnROf`, `maxPositionsOnROf`,
   `positionCountOf`, `cycleRankBoundOf`, `cycleRankBoundOf_eq`): `|P|`, `δ`, `|pos|` and the `d`
   of Proposition 7.17(1) ("Cycle rank one", RES-120), computed from a list of the indices; they
@@ -64,7 +64,8 @@ Uses, from the core: `Interaction.unifier`, `Interaction.unifier_principal`,
 `cycleRankBound`), `Width/TreeSummaries.lean` (`linkB`, `linkB_iff`, `summaryCheck`,
 `summaryCheck_iff`), `Width/ShiftGradedHypothesis.lean` (`positionOnB`, `positionOnB_iff`,
 `IndexList`), `Width/RouteFlows.lean` (`argAt`, `PositionOn`, `lt_length_of_literalAt`),
-`Width/Cells.lean` (`HasGroundUnifier`), `Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`,
+`Width/Cells.lean` (`HasGroundUnifier`, `heightOnRAt`, `maxHeightOnR`, `heightOnRAt_of_literal`),
+`Width/Matchings.lean` (`SatisfiesH`, `SatisfiesHeight`,
 `le_foldr_max`, `foldr_max_le`), `Unification/CutHeights.lean` (`Principal.height_subst_le`) and
 `Unification/UnifierHeight.lean` (`height_subst_symbol`, `absent_subst_symbol`).
 -/
@@ -84,18 +85,6 @@ section LeastHeights
 
 variable [DecidableEq Symbol] (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R]
 
-/-- The height under `μ` of the argument at the occurrence `o` of `Γ`, when `o` holds a literal
-whose symbol is in `R`, and `0` otherwise. -/
-def heightOnRAt (Γ : TranscendentalSyntax.Interaction ι) (μ : Nat → Term Symbol) (o : Occurrence) :
-    Nat :=
-  match Γ.literal P o with
-  | some a => if R a.symbol then height ((a.arg.rename (slot o.inst)).subst μ) else 0
-  | none => 0
-
-/-- The largest height under `μ` of an argument on `R` of an instance of `Γ`, linked or not. -/
-def maxHeightOnR (Γ : TranscendentalSyntax.Interaction ι) (μ : Nat → Term Symbol) : Nat :=
-  ((Γ.occurrences P).map (heightOnRAt P R Γ μ)).foldr max 0
-
 /-- **The least height of a matching** (Paper IV (Resources) at main 556a49f3, Section 7.1): the
 largest height of an argument on `R` under the principal unifier that the core's certified unifier
 finds, and `none` when the matching is not solvable. -/
@@ -103,13 +92,6 @@ def leastHeight (Γ : TranscendentalSyntax.Interaction ι) : Option Nat :=
   (Γ.unifier P).map (maxHeightOnR P R Γ)
 
 variable {P R}
-
-omit [DecidableEq Symbol] in
-/-- At an occurrence of a literal on `R`, `heightOnRAt` is the height of its argument under `μ`. -/
-theorem heightOnRAt_of_literal {Γ : TranscendentalSyntax.Interaction ι} {μ : Nat → Term Symbol}
-    {o : Occurrence} {a : Literal Symbol} (ha : Γ.literal P o = some a) (hR : R a.symbol) :
-    heightOnRAt P R Γ μ o = height ((a.arg.rename (slot o.inst)).subst μ) := by
-  simp [heightOnRAt, ha, hR]
 
 /-- **`leastHeight` is `none` exactly on the matchings that are not solvable.** -/
 theorem leastHeight_eq_none_iff {Γ : TranscendentalSyntax.Interaction ι} :
