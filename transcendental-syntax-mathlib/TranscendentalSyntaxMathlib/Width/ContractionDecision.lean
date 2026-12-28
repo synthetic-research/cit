@@ -29,6 +29,9 @@ Readings:
   P idx)`, a `Bool` that Lean evaluates from `P`, `R`, `c` and `idx`; the hypotheses are needed
   only for its correctness (`contraction_summaryCheck_iff`). Whether the components have bounded
   size is decided by `decideBoundedComponents` (`Width/InnerComponentDecision.lean`).
+* The decision goes through the check of `H_d` of Proposition 7.5(2) at the computed `d`, not
+  through the printed route ("row 4 for this partner set decides it"), which applies row 4 of
+  Theorem 7.12 to the matchings of the decorations for the outer pairs.
 * "The exposed arguments of the decorations are linear" is read, as in
   `Width/ContractionBound.lean`, at the places of the decorated pairs only (`hlin`). This is weaker
   than the paper's hypothesis, so the statement is stronger. Whether it holds is not decided here:
