@@ -32,12 +32,23 @@ In diagrammatic order, `f ≫ g` is the paper's `g ∘ f`.
   (`KarCfg.retractOfAtMostOne`): an object `(R, φ)` with at most one symbol in `R`
   (`KarCfg.AtMostOneSymbol`) is a retract of `({b}, χ_1)` for every symbol `b` not in `R`, with
   `lst() := nil` for any symbol `nil`: `(R, φ)` is a retract of `R` through `φ` both ways
-  (`KarCfg.decompRetract`), and `R` one of `({b}, χ_1)` through `enc(R)` and `adec(R)`, as
-  `adec(R) ∘ enc(R) = id_R` (`KarCfg.retractSingle`, `KarCfg.retractEmpty`).
+  (`KarCfg.decompRetract`), and `R`, which is `∅` or `{a}` with the sign of `a`
+  (`InterfaceCfg.eq_empty_of_symbols`, `InterfaceCfg.eq_single_of_symbols`), one of
+  `({b}, χ_1)` through `enc(R)` and `adec(R)`, as `adec(R) ∘ enc(R) = id_R`
+  (`KarCfg.retractSingle`, `KarCfg.retractEmpty`).
+* **The renaming isomorphisms** (`InterfaceCfg.wiresIso`, `KarCfg.oneLiteralIso`,
+  `KarCfg.codeIso`): the wires of a relabelling of the symbols that keeps the signs commute with
+  `χ_1` (`InterfaceCfg.chiOne_comp_wiresIso_hom`), as read in `Prog` both composites are the
+  wires (`CalculusCfg.homEquiv_comp_wires`, `CalculusCfg.homEquiv_wires_comp`,
+  `CalculusCfg.homEquiv_symm_id_comp_wires`); so `(χ_1 ≫ w, χ_1 ≫ w⁻¹)` is an isomorphism of
+  `Kar(Cfg)` (`KaroubiCofree.isoOfComm`), and `({b}, χ_1) ≅ ({b'}, χ_1)` for any two symbols
+  (`InterfaceCfg.positiveRelabelling`). Hence the second sentence of (2) on those objects for
+  every symbol `b` (`KarCfg.retractCode`), through the code symbol of `(R, φ)`.
 * **The second sentence of (3) on those objects** (`KarCfg.cofree`): a chosen cofree commutative
   comonoid on `(R, φ)`, split out of the one on `({b}, χ_1)` of (1) (`KarCfg.cofreeOneLiteral`)
   by Step 8, with the canonical splitting in `Kar(Cfg)` (`CofreeCommComon.ofRetractKaroubi`),
-  for a symbol `b` not in `R` (`KarCfg.codeSymbol`), also used as `nil`.
+  for a symbol `b` not in `R` (`KarCfg.codeSymbol`, `KarCfg.codeSymbol_notMem`), also used as
+  `nil`.
 * **Corollary 8.8 on those objects**: the unit lies over no symbol and `!(R, φ)` over `{b}`
   (`KarCfg.atMostOneSymbol_unit`, `KarCfg.atMostOneSymbol_cofree`), so the constructions and
   laws of `Algebra/FreeExponential.lean` apply on these objects with the comonoids of
@@ -52,8 +63,13 @@ Package declarations used: `CofreeCommComon`, `CofreeCommComon.X`, `CofreeCommCo
 `CofreeCommComon.dig_der`, `CofreeCommComon.dig_dig`, `CofreeCommComon.dig_map_der`,
 `CofreeCommComon.map`, `CofreeCommComon.map_comp`, `CofreeCommComon.map_der`,
 `CofreeCommComon.map_dig`, `CofreeCommComon.map_id` (from `Algebra/FreeExponential.lean`);
-`CofreeCommComon.ofRetractKaroubi` (from `Algebra/KaroubiCofree.lean`); `Logic.sumElimEmbedding`,
-`Logic.sumElimEmbedding_apply` (from `ExecutionRules/Rules.lean`); `CfgCodes.eq_of_single_ne_zero`,
+`CofreeCommComon.ofRetractKaroubi`, `KaroubiCofree.isoOfComm` (from `Algebra/KaroubiCofree.lean`);
+the field `Logic.Prog.Hom.series`, `Logic.Prog.Relabelling`, `Logic.Prog.comp_wires_series`,
+`Logic.Prog.hom_ext`, `Logic.Prog.wires`, `Logic.Prog.wires_comp_series` (from
+`ExecutionRules/Category.lean`); `Logic.Prog.wiresIso` (from `ExecutionRules/Monoidal.lean`);
+`Logic.sumElimEmbedding`, `Logic.sumElimEmbedding_apply` (from `ExecutionRules/Rules.lean`);
+`CalculusCfg.homEquiv`, `CalculusProg.relabellingToCfg`, `CalculusProg.toCfg` (from
+`Lists/AtOne/Cfg/Category.lean`); `CfgCodes.eq_of_single_ne_zero`,
 `CfgCodes.eq_of_smul_single_ne_zero` (from `Lists/AtOne/Cfg/Codes.lean`); `KarCfg.cofreeOneLiteral`,
 `KarCfg.ofInterface` (from `Lists/AtOne/Cfg/CofreeOneLiteral.lean`); `CfgCodes.adecEmpty`,
 `CfgCodes.adecFamily`, `CfgCodes.adecSingle`, `CfgCodes.disjoint_single_positive`,
@@ -67,11 +83,13 @@ Package declarations used: `CofreeCommComon`, `CofreeCommComon.X`, `CofreeCommCo
 `Lists/AtOne/Cfg/OneLiteral.lean`); `InterfaceCfg.comp_chiOne_eq_self_iff` (from
 `Lists/AtOne/Cfg/OneOutputExponentials.lean`); `Interface.single`, `Interface.sum_single_symbols`
 (from `Lists/AtOne/Cfg/Placements.lean`); `CfgSeries.exists_of_tsum_ne_zero` (from
-`Lists/AtOne/Cfg/Product.lean`); `InterfaceCfg.toSym_congr`, `InterfaceCfg.toSym_eq_relabel` (from
-`Lists/AtOne/Cfg/TensorPlacements.lean`); `Configuration.ofFamily_sum_elim_eq` (from
-`Lists/AtOne/Cfg/Wires.lean`); `Interface`, `Interface.disjoint_empty_left`,
-`Interface.disjoint_empty_right`, `Interface.exists_embedding_avoid`, `Interface.place`, the field
-`Interface.sign`, the field `Interface.symbols` (from `Lists/AtOne/Prog/Interfaces.lean`);
+`Lists/AtOne/Cfg/Product.lean`); `SortedCfgSeries.toSorted`, `SortedCfgSeries.toSorted_mapHeads`
+(from `Lists/AtOne/Cfg/Rules.lean`); `InterfaceCfg.toSym_congr`, `InterfaceCfg.toSym_eq_relabel`
+(from `Lists/AtOne/Cfg/TensorPlacements.lean`); `Configuration.ofFamily_sum_elim_eq` (from
+`Lists/AtOne/Cfg/Wires.lean`); `CalculusProg` (from `Lists/AtOne/Prog/Calculus.lean`); `Interface`,
+`Interface.disjoint_empty_left`, `Interface.disjoint_empty_right`,
+`Interface.exists_embedding_avoid`, `Interface.place`, the field `Interface.sign`, the field
+`Interface.symbols`, `Interface.toProg` (from `Lists/AtOne/Prog/Interfaces.lean`);
 `Configuration.literalCount`, `Configuration.literalCount_ofMultiset`, `countAt`,
 `countAt_singleton` (from `Lists/AtOne/Series.lean`); `Configuration.ofFamily` (from
 `Lists/ConfigurationAlgebra/Configuration.lean`).
@@ -90,9 +108,64 @@ open Contraction.Logic
 
 universe u
 
+namespace CalculusCfg
+
+variable {Γ : Type u} {R S Q : CalculusProg Γ}
+
+/-- **Wires last, read in `Prog`**: a morphism of `Cfg` followed by the wires of a relabelling is,
+read in `Prog`, the morphism read in `Prog` followed by the same wires, as both relabel. -/
+theorem homEquiv_comp_wires (f : R.toCfg ⟶ S.toCfg) (e : Prog.Relabelling S Q) :
+    homEquiv R Q (f ≫ Prog.wires (CalculusProg.relabellingToCfg e)) =
+      homEquiv R S f ≫ Prog.wires e := by
+  apply Prog.hom_ext
+  show SortedCfgSeries.toSorted (f ≫ Prog.wires (CalculusProg.relabellingToCfg e)).series = _
+  rw [Prog.comp_wires_series, Prog.comp_wires_series]
+  exact SortedCfgSeries.toSorted_mapHeads _ f.series
+
+/-- **Wires first, read in `Prog`**: the wires of a relabelling followed by a morphism of `Cfg`
+are, read in `Prog`, the same wires followed by the morphism read in `Prog`. -/
+theorem homEquiv_wires_comp (e : Prog.Relabelling R S) (f : S.toCfg ⟶ Q.toCfg) :
+    homEquiv R Q (Prog.wires (CalculusProg.relabellingToCfg e) ≫ f) =
+      Prog.wires e ≫ homEquiv S Q f := by
+  apply Prog.hom_ext
+  show SortedCfgSeries.toSorted (Prog.wires (CalculusProg.relabellingToCfg e) ≫ f).series = _
+  rw [Prog.wires_comp_series, Prog.wires_comp_series]
+  exact SortedCfgSeries.toSorted_mapHeads _ f.series
+
+/-- **The identity of `Prog`, read in `Cfg`, commutes with wires**: read in `Prog`, both
+composites are the wires of the relabelling. -/
+theorem homEquiv_symm_id_comp_wires (e : Prog.Relabelling R S) :
+    (homEquiv R R).symm (𝟙 R) ≫ Prog.wires (CalculusProg.relabellingToCfg e) =
+      Prog.wires (CalculusProg.relabellingToCfg e) ≫ (homEquiv S S).symm (𝟙 S) :=
+  (homEquiv R S).injective (by
+    rw [homEquiv_comp_wires, homEquiv_wires_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply,
+      Category.id_comp, Category.comp_id])
+
+end CalculusCfg
+
 namespace InterfaceCfg
 
 variable {Sym : Type u}
+
+/-- **The renaming isomorphism** of two interfaces along a relabelling of their symbols that keeps
+the signs: the wires of the relabelling, read in `Cfg`. -/
+noncomputable def wiresIso {R S : InterfaceCfg Sym}
+    (e : Prog.Relabelling (Interface.toProg R) (Interface.toProg S)) : R ≅ S :=
+  InducedCategory.isoMk (Prog.wiresIso (CalculusProg.relabellingToCfg e))
+
+/-- **`χ_1` commutes with the renaming isomorphisms**: `χ_1` is the identity of `Prog` read in
+`Cfg` (`CalculusCfg.homEquiv_symm_id_comp_wires`). -/
+theorem chiOne_comp_wiresIso_hom {R S : InterfaceCfg Sym}
+    (e : Prog.Relabelling (Interface.toProg R) (Interface.toProg S)) :
+    chiOne R ≫ (wiresIso e).hom = (wiresIso e).hom ≫ chiOne S :=
+  InducedCategory.hom_ext (CalculusCfg.homEquiv_symm_id_comp_wires e)
+
+/-- **The relabelling of `{b}` onto `{b'}`**, both with the sign `+`. -/
+def positiveRelabelling (b b' : Sym) :
+    Prog.Relabelling (Interface.toProg (positive b)) (Interface.toProg (positive b')) :=
+  ⟨⟨fun _ => ⟨b', Finset.mem_singleton_self b'⟩, fun _ => ⟨b, Finset.mem_singleton_self b⟩,
+    fun x => Subtype.ext (Finset.mem_singleton.1 x.2).symm,
+    fun x => Subtype.ext (Finset.mem_singleton.1 x.2).symm⟩, fun _ => rfl⟩
 
 /-- **`χ_1` first keeps a morphism with one literal on its domain** (Paper III, Section 8, the
 paragraph before Theorem 8.7): if each configuration of `g : R → Y`, read along a placement `i`,
@@ -125,11 +198,6 @@ theorem chiOne_comp_eq_self_of [DecidableEq Sym] [Infinite Sym] {R Y : Interface
     exact (m.injective.extend_apply c id a).symm
   · simp only [sumElimEmbedding_apply, Sum.elim_inr]
     exact (Function.extend_apply' (f := m) c id (k b) fun ⟨a, ha⟩ => hmk a b ha).symm
-
-/-- A sum over the one symbol of `{b}`, the interface with the sign `+`. -/
-theorem sum_positive_symbols {M : Type*} [AddCommMonoid M] (b : Sym)
-    (f : (InterfaceCfg.positive b).symbols → M) : ∑ x, f x = f ⟨b, Finset.mem_singleton_self b⟩ :=
-  Interface.sum_single_symbols b .pos f
 
 /-- An interface with no symbol is the empty interface. -/
 theorem eq_empty_of_symbols {R : InterfaceCfg Sym} (h : R.symbols = ∅) :
@@ -196,7 +264,7 @@ theorem encSingle_comp_chiOne [Infinite Sym] (b a : Sym) (s : Sign) (hab : a ≠
   rw [toSym_encSingle] at hK
   obtain ⟨n, hn⟩ := CfgSeries.exists_of_tsum_ne_zero hK
   rw [eq_of_single_ne_zero hn]
-  exact (InterfaceCfg.sum_positive_symbols b _).trans (literalCount_encFamily nil s hab _)
+  exact (Interface.sum_single_symbols b .pos _).trans (literalCount_encFamily nil s hab _)
 
 /-- **`adec(R) ∘ χ_1 = adec(R)`** for `R = {a}` and `a ≠ b` (Step 7 (c)): each configuration
 of `adec(R)` has exactly one literal on `b`. -/
@@ -208,7 +276,7 @@ theorem chiOne_comp_adecSingle [Infinite Sym] (b a : Sym) (s : Sign) (hab : a �
   rw [toSym_adecSingle] at hK
   obtain ⟨n, hn⟩ := CfgSeries.exists_of_tsum_ne_zero hK
   rw [eq_of_smul_single_ne_zero hn]
-  exact (InterfaceCfg.sum_positive_symbols b _).trans (literalCount_adecFamily nil s hab _)
+  exact (Interface.sum_single_symbols b .pos _).trans (literalCount_adecFamily nil s hab _)
 
 /-- **`χ_1 ∘ enc(∅) = enc(∅)`** (Step 7 (c)): `enc(∅) = [b⁺(nil)]` has one literal on `b`. -/
 theorem encEmpty_comp_chiOne [Infinite Sym] (b : Sym) :
@@ -219,7 +287,7 @@ theorem encEmpty_comp_chiOne [Infinite Sym] (b : Sym) :
     fun K hK => ?_
   rw [toSym_encEmpty] at hK
   rw [eq_of_single_ne_zero hK]
-  refine (InterfaceCfg.sum_positive_symbols b _).trans ?_
+  refine (Interface.sum_single_symbols b .pos _).trans ?_
   show countAt b [.literal _] = 1
   simp [countAt_singleton]
 
@@ -232,7 +300,7 @@ theorem chiOne_comp_adecEmpty [Infinite Sym] (b : Sym) :
     fun K hK => ?_
   rw [toSym_adecEmpty] at hK
   rw [eq_of_single_ne_zero hK]
-  refine (InterfaceCfg.sum_positive_symbols b _).trans ?_
+  refine (Interface.sum_single_symbols b .pos _).trans ?_
   show countAt b [.literal _] = 1
   simp [countAt_singleton]
 
@@ -326,6 +394,26 @@ noncomputable def codeSymbol (P : KarCfg Sym) : Sym :=
 /-- The code symbol of an object is not among its symbols. -/
 theorem codeSymbol_notMem (P : KarCfg Sym) : codeSymbol P ∉ P.X.symbols :=
   (Infinite.exists_notMem_finset P.X.symbols).choose_spec
+
+/-- **The renaming isomorphism of `(R, χ_1)`**: `(χ_1 ≫ w, χ_1 ≫ w⁻¹)` for the wires `w` of a
+relabelling of the symbols that keeps the signs (`InterfaceCfg.chiOne_comp_wiresIso_hom`). -/
+noncomputable def oneLiteralIso {R S : InterfaceCfg Sym}
+    (e : Prog.Relabelling (Interface.toProg R) (Interface.toProg S)) :
+    oneLiteral R ≅ oneLiteral S :=
+  KaroubiCofree.isoOfComm (InterfaceCfg.wiresIso e) (InterfaceCfg.chiOne_comp_wiresIso_hom e)
+
+/-- **`({b}, χ_1) ≅ ({b'}, χ_1)`**: the renaming isomorphism of the code objects. -/
+noncomputable def codeIso (b b' : Sym) : codeObj b ≅ codeObj b' :=
+  oneLiteralIso (InterfaceCfg.positiveRelabelling b b')
+
+/-- **Theorem 8.7 (2), second sentence, on the objects over at most one symbol, for every
+symbol `b`** (Step 7 (c)): an object `(R, φ)` with at most one symbol in `R` is a retract of
+`({b'}, χ_1)` for its code symbol `b'` (`KarCfg.retractOfAtMostOne`), so of `({b}, χ_1)` through
+the renaming isomorphism; `b` may be the symbol of `R`. -/
+noncomputable def retractCode (nil b : Sym) (P : KarCfg Sym) (hP : P.AtMostOneSymbol) :
+    Retract P (codeObj b) :=
+  (retractOfAtMostOne nil (codeSymbol P) P hP (codeSymbol_notMem P)).trans
+    (Retract.ofIso (codeIso (codeSymbol P) b))
 
 /-- **Theorem 8.7 (3), second sentence, on the objects over at most one symbol**: the cofree
 commutative comonoid on `(R, φ)`, split out of the one on `({b}, χ_1)`

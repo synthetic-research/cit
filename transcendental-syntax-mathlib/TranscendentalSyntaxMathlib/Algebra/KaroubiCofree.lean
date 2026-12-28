@@ -11,6 +11,9 @@ envelope of a braided monoidal category, where idempotents split canonically.
   `KaroubiCofree.splitProj`): an idempotent `e` of an object `P` of `Karoubi C` splits through
   `(P.X, e)`, with the morphism `e` both ways (`KaroubiCofree.splitIncl_splitProj`,
   `KaroubiCofree.splitProj_splitIncl`).
+* **Isomorphisms that commute with the idempotents** (`KaroubiCofree.isoOfComm`): an isomorphism
+  `w : P.X ≅ Q.X` with `P.p ≫ w = w ≫ Q.p` gives the isomorphism `P ≅ Q` of `Karoubi C` through
+  `P.p ≫ w` and `Q.p ≫ w⁻¹`.
 * **The chosen cofree comonoid on a retract** (`CofreeCommComon.ofRetractKaroubi`): Step 8 with
   that splitting of `q := (s ∘ r ∘ d)^♯`, so `!X = (D.X.X, q)` and `d_X = r ∘ d ∘ q`
   (`CofreeCommComon.ofRetractKaroubi_X`, `CofreeCommComon.ofRetractKaroubi_der_f`).
@@ -62,6 +65,20 @@ theorem splitIncl_splitProj : splitIncl e he ≫ splitProj e he = 𝟙 (splitObj
 /-- The projection followed by the inclusion is `e`. -/
 theorem splitProj_splitIncl : splitProj e he ≫ splitIncl e he = e :=
   Karoubi.hom_ext _ _ (show e.f ≫ e.f = e.f from congrArg Karoubi.Hom.f he)
+
+/-- **An isomorphism that commutes with the idempotents is one of `Karoubi C`**: for
+`w : P.X ≅ Q.X` with `P.p ≫ w = w ≫ Q.p`, the morphisms `P.p ≫ w` and `Q.p ≫ w⁻¹`. -/
+def isoOfComm {P Q : Karoubi C} (w : P.X ≅ Q.X) (h : P.p ≫ w.hom = w.hom ≫ Q.p) : P ≅ Q :=
+  have h' : Q.p ≫ w.inv = w.inv ≫ P.p := by
+    rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, h]
+  { hom := ⟨P.p ≫ w.hom, by rw [Category.assoc, ← h, Karoubi.idem_assoc, Karoubi.idem_assoc]⟩
+    inv := ⟨Q.p ≫ w.inv, by rw [Category.assoc, ← h', Karoubi.idem_assoc, Karoubi.idem_assoc]⟩
+    hom_inv_id := Karoubi.hom_ext _ _ (show (P.p ≫ w.hom) ≫ Q.p ≫ w.inv = P.p by
+      rw [← Category.assoc, Category.assoc P.p, ← h, ← Category.assoc, Karoubi.idem,
+        Category.assoc, w.hom_inv_id, Category.comp_id])
+    inv_hom_id := Karoubi.hom_ext _ _ (show (Q.p ≫ w.inv) ≫ P.p ≫ w.hom = Q.p by
+      rw [← Category.assoc, Category.assoc Q.p, ← h', ← Category.assoc, Karoubi.idem,
+        Category.assoc, w.inv_hom_id, Category.comp_id]) }
 
 end KaroubiCofree
 
