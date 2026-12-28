@@ -13480,7 +13480,7 @@
   },
   {
    "file": "sections/s4-staging.tex",
-   "line": 1302,
+   "line": 1283,
    "end_line": 1304,
    "section": "4.4",
    "section_title": "Corollaries for programmes",
@@ -13518,8 +13518,8 @@
      "line": 63
     }
    ],
-   "fingerprint": "518db11b480b64e0",
-   "statement": "with the same objects and the same isomorphisms. For programmes whose\nclauses carry no groups, Lean checks these statements\n(Appendix~\\ref{app:mechanisation})."
+   "fingerprint": "8820893c1c646f82",
+   "statement": "So survivors never link. Let $X$ and $W$ be programmes, with $W$ free of\n$A$. Every label of $X_A + W$ on $A$ is the label of a survivor on $A$ of\nan object of $X_A$: no label of $W$ is a literal on $A$, and the positions\nof the residual of an interaction are its unlinked occurrences. No two of\nthese labels are complementary: a label complementary to the label $\\ell$\nof a survivor has the symbol of $\\ell$, so it is again a label of $X_A$,\nhence of $X$ (Proposition~\\ref{prop:execution-programme}), which\nLemma~\\ref{lem:inert} excludes. As a link of an admissible interaction\njoins complementary labels, no interaction over $X_A + W$ that is\nadmissible on a set of symbols has a link on $A$. And none of these labels\nis required relative to $\\Req(X_A + W) = \\Req(X) \\cup \\Req(W)$: they are\nliterals on $A$, $\\Req(W)$ has none, and Lemma~\\ref{lem:inert} excludes\n$\\Req(X)$. Hence, for every set of symbols $B$, an interaction over\n$X_A + W$ is admissible on $A \\cup B$ exactly when it is admissible on $B$,\nit has the same required occurrences on both, and connectedness,\nsolvability and isomorphisms do not depend on the set of symbols:\n\\begin{leftdisplay}\n\\Int_B(X_A + W) &= \\Int_{A \\cup B}(X_A + W),\n\\end{leftdisplay}\nwith the same objects and the same isomorphisms. For programmes whose\nclauses carry no groups, Lean checks these statements\n(Appendix~\\ref{app:mechanisation})."
   },
   {
    "file": "sections/s5-polynomial.tex",
@@ -13604,15 +13604,15 @@
   },
   {
    "file": "sections/s7-plain.tex",
-   "line": 1411,
+   "line": 1364,
    "end_line": 1419,
    "section": "7.6",
    "section_title": "What must be remembered",
    "status_class": "open",
    "status": "open",
    "lean": [],
-   "fingerprint": "4f5cfc38f180278b",
-   "statement": "Each result shows that one kind of information is needed on some\nprogramme. None shows that the full representation, with privacy as a\ncondition and labels with a requirement, groups and multiplicities as kept\ninformation, is minimal: that is open (Section~\\ref{sec:conclusion}), and\nso are Question~\\ref{q:public-links}, on stubs and on links that are not\nlive, and the least number of links of a plain representation, which need\nnot grow with the number of instantiation-witnessed plain residuals\n(Proposition~\\ref{prop:how-many-links}). Section~\\ref{sec:sources} reads\nthe compositional statements of Eng and Seiller in this light."
+   "fingerprint": "dd0bce20720657c7",
+   "statement": "Plain staging loses three kinds of information: the partners in the rest,\nthe requirement, and the symmetries (Section~\\ref{sec:problem}). Kind by\nkind, which results show that each must be remembered?\n\\begin{description}\n\\item[Partners in the rest.] Lost by competition and stranding, they are\n  restored by privacy, a condition on how the programme is split\n  (Theorem~\\ref{thm:closure}(2) and Proposition~\\ref{prop:H}). Kept\n  information does not replace it: labels and the requirement do not undo\n  competition (the example after Proposition~\\ref{prop:H}), nor do stubs,\n  labels and requirement when a public link is executed in advance\n  (Theorem~\\ref{thm:C1star}), except on sets for a transparent link\n  (Theorem~\\ref{thm:transparent}), nor, under completeness, the plain\n  representation (Theorem~\\ref{thm:caps}).\n\\item[The requirement.] Under completeness nothing needs to be kept:\n  values decide (Lemma~\\ref{plain:values-decide}(4)), staging by symbols gives\n  the right plain residuals for every programme\n  (Theorem~\\ref{thm:closure}(1)), and the plain residuals of the execution\n  on the private symbols represent a module\n  (Theorem~\\ref{thm:plain-private}); \\compII's algebraic execution forgets\n  the labels for the same reason. Under structural maximality it must be\n  kept, as labels with a requirement, or plainly\n  through conditions, stubs and links: the conditions \\cond{keeps\n  partners} and \\cond{finds partners} are irredundant\n  (Proposition~\\ref{prop:irredundance}), sealing a public link loses\n  eligibility (Theorem~\\ref{thm:C0}), and a plain programme that\n  represents a module on sets needs a link in every class whose plain\n  residual is instantiation-witnessed, and a partner for every literal that\n  has a partner in the module (Proposition~\\ref{prop:LB}), the link being\n  private when the module's literals on each public symbol have one sign\n  (Theorem~\\ref{thm:private-links}).\n\\item[The symmetries.] They are needed for counts and weights under both\n  completions: \\cond{rigid} cannot be dropped from\n  Theorem~\\ref{thm:closure}(3), and the weights are forced\n  (Proposition~\\ref{prop:weights-forced}). Across one symmetric boundary, a\n  plain programme that keeps an odd count needs a cycle among its own\n  instances (Proposition~\\ref{prop:symmetric-boundary}), and one that keeps\n  a weight that is not an integer needs a cycle\n  (Proposition~\\ref{prop:weights-need-cycles}), under either completion,\n  where the residual programme with its groups needs none. For counts, the\n  characters of Section~\\ref{sec:context} can replace the groups, and they\n  compose; that the character with labels forgotten is exactly what\n  contexts see through counts is proved under completeness, on residual\n  programmes with literal values, finite in each degree\n  (Theorem~\\ref{thm:full-counts}); under structural maximality contexts\n  see instead the characters of the linked closures at the positions that they link, in the scopes of\n  Theorem~\\ref{context:thm-sm-counts}.\n\\end{description}\nEach result shows that one kind of information is needed on some\nprogramme. None shows that the full representation, with privacy as a\ncondition and labels with a requirement, groups and multiplicities as kept\ninformation, is minimal: that is open (Section~\\ref{sec:conclusion}), and\nso are Question~\\ref{q:public-links}, on stubs and on links that are not\nlive, and the least number of links of a plain representation, which need\nnot grow with the number of instantiation-witnessed plain residuals\n(Proposition~\\ref{prop:how-many-links}). Section~\\ref{sec:sources} reads\nthe compositional statements of Eng and Seiller in this light."
   },
   {
    "file": "sections/s8-sources.tex",
@@ -13639,7 +13639,7 @@
   },
   {
    "file": "sections/s8-sources.tex",
-   "line": 455,
+   "line": 443,
    "end_line": 456,
    "section": "8.3",
    "section_title": "Staging by parts under structural maximality",
@@ -13652,8 +13652,8 @@
      "line": 213
     }
    ],
-   "fingerprint": "582cb255c6237e7c",
-   "statement": "which, with \\cond{separated} and \\cond{in pieces}, gives\n$\\Res(\\Dir) = \\Res(\\St)$ \\cite[\\S8]{MaximalitySupplement}."
+   "fingerprint": "1e579cb671297596",
+   "statement": "The proof (Appendix~\\ref{app:proofs-sources}) derives \\cond{keeps\npartners} and \\cond{finds partners} from groundness, \\cond{separated} and\n\\cond{in pieces}. The corollary assumes neither locatedness, in the sense\nof the located linear programmes below, nor, on sets, finiteness. With\nvariables the two conditions do not suffice: the instantiation example\n(Example~\\ref{ex:eligibility}(3)) satisfies both. On sets, groundness can be\nreplaced by\n\\begin{description}\n\\item[\\cond{variables separated}] in no clause of $P$ does a variable occur\n  both in a literal complementary to a literal of $Q$ and in a literal\n  complementary to a literal of $P$,\n\\end{description}\nwhich, with \\cond{separated} and \\cond{in pieces}, gives\n$\\Res(\\Dir) = \\Res(\\St)$ \\cite[\\S8]{MaximalitySupplement}."
   },
   {
    "file": "sections/s8-sources.tex",
@@ -13757,15 +13757,15 @@
   },
   {
    "file": "sections/app-proofs-remember.tex",
-   "line": 210,
+   "line": 202,
    "end_line": 221,
    "section": "A.2",
    "section_title": "Proofs for Section~\\ref{sec:remember}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "fingerprint": "54c78a83dffe8ca0",
-   "statement": "with $\\sy n$ a constant. On $\\sy a$ the first clause drops out, as in\nLemma~\\ref{lem:stuck}, so $P_{\\sy a}$ has the one labelled list\n$[\\sy c^-, \\sy n]$, and its requirement, presented by the expressions of\n$P$, contains $\\sy c^-$, which $\\sy c^+$ requires; its literals on\n$\\sy a$ may be pruned for $\\sy a$. Executing on $\\sy c$ then gives no\nclass: the label $\\sy c^-$ is required, and no clause has a literal\n$\\sy c^+$. This agrees with $P_{\\{\\sy a, \\sy c\\}}$, which has no class\nbecause an interaction with $[\\sy c^-, \\sy n]$ must contain the stuck\nclause. Both keep the requirement of $P$, and with no label left, all its\nliterals on $\\{\\sy a, \\sy c\\}$ may be pruned. If the requirement of\n$P_{\\sy a}$ did not contain $\\sy c^-$, executing on $\\sy c$ would keep\n$[\\sy c^-, \\sy n]$."
+   "fingerprint": "d1968b6bb6d5cd67",
+   "statement": "So the requirement grows with every sum, and an execution keeps it whole;\nbut after an execution on $f$, the literals on $f$ that no remaining label\nrequires may be pruned (Lemma~\\ref{lem:pruning}). The literals with the\nsymbol $f$ act during the execution on $f$, where they make occurrences on\n$f$ required, and never afterwards. For example, let\n\\begin{leftdisplay}\nP = [\\sy a^-, \\sy a^+, \\sy a^+, \\sy c^+] + [\\sy c^-, \\sy n],\n\\end{leftdisplay}\nwith $\\sy n$ a constant. On $\\sy a$ the first clause drops out, as in\nLemma~\\ref{lem:stuck}, so $P_{\\sy a}$ has the one labelled list\n$[\\sy c^-, \\sy n]$, and its requirement, presented by the expressions of\n$P$, contains $\\sy c^-$, which $\\sy c^+$ requires; its literals on\n$\\sy a$ may be pruned for $\\sy a$. Executing on $\\sy c$ then gives no\nclass: the label $\\sy c^-$ is required, and no clause has a literal\n$\\sy c^+$. This agrees with $P_{\\{\\sy a, \\sy c\\}}$, which has no class\nbecause an interaction with $[\\sy c^-, \\sy n]$ must contain the stuck\nclause. Both keep the requirement of $P$, and with no label left, all its\nliterals on $\\{\\sy a, \\sy c\\}$ may be pruned. If the requirement of\n$P_{\\sy a}$ did not contain $\\sy c^-$, executing on $\\sy c$ would keep\n$[\\sy c^-, \\sy n]$."
   },
   {
    "file": "sections/app-proofs-plain.tex",
@@ -13781,15 +13781,15 @@
   },
   {
    "file": "sections/app-proofs-plain.tex",
-   "line": 1851,
+   "line": 1835,
    "end_line": 1859,
    "section": "A.6",
    "section_title": "Proofs for Section~\\ref{sec:plain}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "fingerprint": "26f931ae98640e6b",
-   "statement": "where $\\sy m(z_1, z_2)$ and $\\sy n(z_3, z_4)$ are terms, the union therefore\nhas, for odd $k$, the plain residual $[\\sy m(z_1, z_2), \\sy n(z_2, z_1)]$.\nOn the executed sides, $\\Lambda$ consists of the two literals with the\nsymbol $\\sy c$, every class of $P^\\lambda$ is a cycle and leaves an empty\nlist, and the literals of $T$, required through the stubs or the\nrequirement, can only be linked to each other, which gives $z_3 = z_1$ and\n$z_4 = z_2$ and the plain residual $[\\sy m(z_1, z_2), \\sy n(z_1, z_2)]$\nonly. The two are not variants, so the swap wire cannot be executed on\nsets, with stubs or with labels and requirement."
+   "fingerprint": "cbe5b9ecc86e7068",
+   "statement": "\\emph{The swap wire is separated.} Let\n\\begin{leftdisplay}\n&P := [\\sy c^-(x, y), \\sy b^+(y, x)] + [\\sy b^-(x', y'), \\sy c^+(x', y')],\n\\end{leftdisplay}\nwith $\\sy b$ private, $\\sy c$ public, and $\\lambda$ the link between $\\sy\nc^+(x', y')$ and $\\sy c^-(x, y)$; every literal of $P$ has a partner, so\nevery class of $P_{\\Sym}$ is a cycle with no unlinked occurrence. In the\ninteraction $[\\sy c^-(x, y), \\sy b^+(y, x)] \\lk{\\sy b} [\\sy b^-(x', y'), \\sy\nc^+(x', y')]$, the link gives $x' = y$ and $y' = x$, so a chain of $k$\ncopies of $P$ from a literal $\\sy c^+(z_1, z_2)$ to a literal $\\sy c^-(z_3,\nz_4)$ forces $(z_3, z_4)$ to be $(z_1, z_2)$ with its two arguments\nexchanged $k$ times. Against\n\\begin{leftdisplay}\n&T := [\\sy c^+(z_1, z_2), \\sy m(z_1, z_2)] + [\\sy c^-(z_3, z_4), \\sy n(z_3,\n  z_4)],\n\\end{leftdisplay}\nwhere $\\sy m(z_1, z_2)$ and $\\sy n(z_3, z_4)$ are terms, the union therefore\nhas, for odd $k$, the plain residual $[\\sy m(z_1, z_2), \\sy n(z_2, z_1)]$.\nOn the executed sides, $\\Lambda$ consists of the two literals with the\nsymbol $\\sy c$, every class of $P^\\lambda$ is a cycle and leaves an empty\nlist, and the literals of $T$, required through the stubs or the\nrequirement, can only be linked to each other, which gives $z_3 = z_1$ and\n$z_4 = z_2$ and the plain residual $[\\sy m(z_1, z_2), \\sy n(z_1, z_2)]$\nonly. The two are not variants, so the swap wire cannot be executed on\nsets, with stubs or with labels and requirement."
   },
   {
    "file": "sections/app-proofs-plain.tex",
@@ -13817,15 +13817,15 @@
   },
   {
    "file": "sections/app-proofs-sources.tex",
-   "line": 296,
+   "line": 290,
    "end_line": 312,
    "section": "A.7",
    "section_title": "Proofs for Section~\\ref{sec:sources}",
    "status_class": "by hand",
    "status": "by hand, proof in the paper Quoted: the restrictions (Wo pp. 5-6: stars of pairwise disjoint rays with the same variables, constellations of pairwise disjoint rays, diagrams that are trees, finitely many correct diagrams, non-empty residuals) and the normal form as the uncoloured residual stars (TS I p. 8). By hand: the executions and the census of the restrictions, with disjointness read over the whole programme.",
    "lean": [],
-   "fingerprint": "cdc73383599a67f8",
-   "statement": "where $\\sy n(y)$ is a term. Executing $\\{\\sy c, \\sy d\\}$ first and then\n$\\{\\sy e\\}$ on the plain residuals leaves $[\\sy e^-(y), \\sy n(y)]$, while\nexecuting $\\{\\sy c, \\sy d, \\sy e\\}$ at once gives no class. In the first\nstage, $\\sy c^+(x)$ and $\\sy d^+(x)$ are required, and linking both needs\n$x \\mapsto \\sy a$ and $x \\mapsto \\sy b$, while $[\\sy c^-(\\sy a)]$ and\n$[\\sy d^-(\\sy b)]$ have their only partners in the first clause; so the\none class is the lone instance of $[\\sy e^-(y), \\sy n(y)]$, whose literal\nhas no partner in what the first stage hands on. At once, $\\sy e^-(y)$ is\nrequired too, and its only partner lies in the first clause, which no\nclass contains. The programme meets Girard's restrictions\n\\cite[pp.~5--6]{Girard2024Wo}: no two of its expressions have a common\ninstance once renamed apart, the expressions of each clause have the same\nvariables, and its admissible solvable interactions are trees, finitely\nmany up to isomorphism, each with an unlinked occurrence. Staging adds the\nplain residual $[\\sy e^-(y), \\sy n(y)]$, which has a literal, so Girard's\nnormal forms, which keep only the uncoloured residual stars\n\\cite[p.~8]{Girard2017TS1}, discard it."
+   "fingerprint": "9d298fd8276d8ef4",
+   "statement": "\\paragraph{A drop-out under Girard's restrictions.}\nUnder structural maximality, let\n\\begin{leftdisplay}\nP := [\\sy c^+(x), \\sy d^+(x), \\sy e^+(x)] + [\\sy c^-(\\sy a)] +\n  [\\sy d^-(\\sy b)] + [\\sy e^-(y), \\sy n(y)],\n\\end{leftdisplay}\nwhere $\\sy n(y)$ is a term. Executing $\\{\\sy c, \\sy d\\}$ first and then\n$\\{\\sy e\\}$ on the plain residuals leaves $[\\sy e^-(y), \\sy n(y)]$, while\nexecuting $\\{\\sy c, \\sy d, \\sy e\\}$ at once gives no class. In the first\nstage, $\\sy c^+(x)$ and $\\sy d^+(x)$ are required, and linking both needs\n$x \\mapsto \\sy a$ and $x \\mapsto \\sy b$, while $[\\sy c^-(\\sy a)]$ and\n$[\\sy d^-(\\sy b)]$ have their only partners in the first clause; so the\none class is the lone instance of $[\\sy e^-(y), \\sy n(y)]$, whose literal\nhas no partner in what the first stage hands on. At once, $\\sy e^-(y)$ is\nrequired too, and its only partner lies in the first clause, which no\nclass contains. The programme meets Girard's restrictions\n\\cite[pp.~5--6]{Girard2024Wo}: no two of its expressions have a common\ninstance once renamed apart, the expressions of each clause have the same\nvariables, and its admissible solvable interactions are trees, finitely\nmany up to isomorphism, each with an unlinked occurrence. Staging adds the\nplain residual $[\\sy e^-(y), \\sy n(y)]$, which has a literal, so Girard's\nnormal forms, which keep only the uncoloured residual stars\n\\cite[p.~8]{Girard2017TS1}, discard it."
   }
  ],
  "proofs_in_prose": []
