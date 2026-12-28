@@ -77,7 +77,7 @@ theorem sumAssoc_keeps : (sumAssoc X X' V).Keeps where
   degree a := by rcases a with (a | a) | a <;> rfl
 
 /-- The associativity map is an equivalence. -/
-instance : (sumAssoc X X' V).functor.IsEquivalence :=
+instance isEquivalence_sumAssoc : (sumAssoc X X' V).functor.IsEquivalence :=
   inferInstanceAs (CategoryTheory.sum.associator Y Y' Z).IsEquivalence
 
 end MapOver
@@ -98,7 +98,8 @@ theorem Bundled.sumAssoc_keeps (X Y Z : Bundled.{u, v, u', v', w} B W) :
   MapOver.sumAssoc_keeps X.over Y.over Z.over
 
 /-- The associativity map of bundled groupoids is an equivalence. -/
-instance (X Y Z : Bundled.{u, v, u', v', w} B W) : (Bundled.sumAssoc X Y Z).functor.IsEquivalence :=
+instance Bundled.isEquivalence_sumAssoc (X Y Z : Bundled.{u, v, u', v', w} B W) :
+    (Bundled.sumAssoc X Y Z).functor.IsEquivalence :=
   inferInstanceAs (MapOver.sumAssoc X.over Y.over Z.over).functor.IsEquivalence
 
 end GroupoidOver

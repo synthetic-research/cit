@@ -51,9 +51,9 @@ By hand remain: (3) itself, the same weights, which needs Theorem "Weights"(2), 
 c21fa109, so that only its remark is in Lean; the stellar form, through Lemma "The stellar
 reading", as for Corollary "Characters of executions"; "the same holds under completeness", for
 the requirements and the completions, as in Corollary "Factoring"; and the consequences for the
-contextual equivalences, `X ⊑^H_s X'` for every `H`, `X ⊑^H_c X'` under the hypothesis of (2) and
-`X ≃^H_μ X'` under that of (3), which compare executions on all the symbols beside contexts free
-of `H`.
+contextual equivalences on sets, on counts and on weights, `X ≃^H_set X'` for every set of
+symbols `H`, `X ≃^H_# X'` under the hypothesis of (2) and `X ≃^H_μ X'` under that of (3), the case
+of executions on all the symbols beside contexts free of `H`.
 
 Part (1) is proved in a stronger form than printed: the residuals of executions are the same
 along any map over `R_k` whose functor reaches every object up to isomorphism

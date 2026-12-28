@@ -65,7 +65,7 @@ def star : OneIndex.{x} G := PUnit.unit
 
 /-- The groupoid with one object and the elements of `G` as automorphisms: `g ≫ h := h * g`, so
 that `g ↦ ρ(g)` is a functor for Mathlib's multiplication of automorphisms. -/
-instance : Groupoid.{x'} (OneIndex.{x} G) where
+instance instGroupoid : Groupoid.{x'} (OneIndex.{x} G) where
   Hom _ _ := G
   id _ := 1
   comp f g := g * f
@@ -77,10 +77,11 @@ instance : Groupoid.{x'} (OneIndex.{x} G) where
   comp_inv f := inv_mul_cancel f
 
 /-- The hom-sets are finite when `G` is. -/
-instance [Finite G] (a b : OneIndex.{x} G) : Finite (a ⟶ b) := inferInstanceAs (Finite G)
+instance instFiniteHom [Finite G] (a b : OneIndex.{x} G) : Finite (a ⟶ b) :=
+  inferInstanceAs (Finite G)
 
 /-- There is one object. -/
-instance : Unique (OneIndex.{x} G) := inferInstanceAs (Unique PUnit)
+instance instUnique : Unique (OneIndex.{x} G) := inferInstanceAs (Unique PUnit)
 
 variable {G} {B : Type u} [Groupoid.{v} B]
 
