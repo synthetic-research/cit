@@ -519,6 +519,7 @@ import TranscendentalSyntaxMathlib.Width.OneVariableTerms
 import TranscendentalSyntaxMathlib.Width.OneVariableWords
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PartnerSetMatchings
+import TranscendentalSyntaxMathlib.Width.PartnerSetPumping
 import TranscendentalSyntaxMathlib.Width.PathReversal
 import TranscendentalSyntaxMathlib.Width.PathValues
 import TranscendentalSyntaxMathlib.Width.PermutationCycles
