@@ -2669,27 +2669,27 @@
     {
      "name": "Contraction.EquationalTheory.permutationTheory_conditions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 572
+     "line": 573
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_freshConstants",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 446
+     "line": 447
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_regular",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 433
+     "line": 434
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_groundMatchingFinite",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 493
+     "line": 494
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_renamingsOfEquivalent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 521
+     "line": 522
     }
    ],
    "proofs": [
