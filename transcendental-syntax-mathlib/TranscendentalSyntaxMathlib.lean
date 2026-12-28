@@ -329,6 +329,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.StarAutonomy
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.WireLinkings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ZeroFocus
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Packing
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Placements
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Product
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.RealElements
@@ -391,6 +392,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PartnerColouring
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PartnerColouringClasses
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.PatternWeights
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Patterns
+import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Placements
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.ProbeRealisation
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Probes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Prog.Ranks.Subcategories
