@@ -5,6 +5,7 @@ import TranscendentalSyntaxMathlib.Algebra.CharacterInvariance
 import TranscendentalSyntaxMathlib.Algebra.Characters
 import TranscendentalSyntaxMathlib.Algebra.ClassSeries
 import TranscendentalSyntaxMathlib.Algebra.CofreeComonoids
+import TranscendentalSyntaxMathlib.Algebra.CofreeCopies
 import TranscendentalSyntaxMathlib.Algebra.ContextCardinals
 import TranscendentalSyntaxMathlib.Algebra.ContextCounts
 import TranscendentalSyntaxMathlib.Algebra.Convolution
@@ -346,6 +347,7 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.SlackTypes
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.StarAutonomy
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.WireLinkings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ZeroFocus
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.MergingCopies
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneLiteral
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneLiteralCopies
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutput

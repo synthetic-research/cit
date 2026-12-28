@@ -27,9 +27,9 @@ and splitting into `n` copies is `C_n := χ^{⊗n} ∘ δ^{(n)}` (`KarCfg.splitC
   (`KarCfg.mergeCopies_comp_splitCopies_eq_smul`), with the average `P_n` of the symmetries
   (`KarCfg.symmetryAverage`), defined for every object of Kar(Cfg).
 
-Not proved here: Lemma 8.34 itself, its `J^B_n` and `Q^B_n` and their identities, for
-`B = (R, χ_1)` or any other object; and that the symmetries of `Algebra/TensorPowSymmetries.lean`
-are the paper's, each once, so that `P_n` is the paper's `P_n`.
+Lemma 8.34 itself, with its `J^B_n` and `Q^B_n`, follows from these composites in
+`Cfg/MergingCopies.lean`. Not proved here: that the symmetries of
+`Algebra/TensorPowSymmetries.lean` are the paper's, each once, so that `P_n` is the paper's `P_n`.
 
 Package declarations used: `Comonoids.comulPow`, `Comonoids.tensorPow`, `Comonoids.tensorPowMap`
 (from `Algebra/CofreeComonoids.lean`); `Convolution.comul_counit_one_tensorHom`,
