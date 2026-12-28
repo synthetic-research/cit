@@ -2462,8 +2462,21 @@ of the set $\Sol^V(S)$ of the ground unifiers of $S$ on $V$ is $\chi_R$
 for a finite combination $R$, with integer coefficients, of solved
 unifiers of $S$ on $V$. In particular, $E$ has property~\textup{(F)}.
 \end{theorem}
-% status: by hand, proof in the paper; computed for idempotency and for
-% commutativity with a unit, check U1 of the checks appendix
+% status: Lean: Contraction.EquationalTheory.exists_solvedCombination, and
+% property (F) over every ring,
+% Contraction.EquationalTheory.propertyF_of_decomposable; as E is regular,
+% every member of a class has the counts of the member it is read on,
+% Contraction.EquationalTheory.chi_out; computed for idempotency and for
+% commutativity with a unit, check U1 of the checks appendix;
+% equalities, one line each:
+% the indicator function is chi_R as a function to the integers;
+% departures, one line each:
+% finite sets of equations, among them the sets F_j, are lists;
+% substitutions map all variables to ranked terms, read on V and modulo E;
+% the counts of a class are read on one chosen member;
+% a class is solved when one of its members is solved and unifies S;
+% departures from the printed proof: the second induction is on the multiset
+% of the sizes, in the Dershowitz-Manna order, and splits any equation
 
 The proof is an induction that removes a trivial equation, eliminates a
 variable, or splits a largest equation by inclusion--exclusion over the
