@@ -23,7 +23,7 @@ degrees by `l` replaces `z` by `z^l`.
 * `cardinality_pi`: **the cardinality of a finite product of groupoids, with degrees added, is the
   product of their cardinalities**, when each has finitely many classes of each degree.
 * `cardinality_mul_degree`: with the degrees multiplied by `l ≥ 1`, the cardinality is `|G|(z^l)`,
-  Mathlib's `PowerSeries.expand l`.
+  Mathlib's `PowerSeries.expand l`; `expand_congr`: `expand` at equal exponents.
 
 Readings of the paper's text:
 * "With degrees added": the product `∏ᵢ Gᵢ` is Mathlib's product groupoid `∀ i, G i`, whose
@@ -35,8 +35,8 @@ Readings of the paper's text:
 
 The package declarations used are `cardinality` and `coeff_cardinality`
 (`TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean`); `IsoClasses`, `isoClass`,
-`isoClass_eq_iff`, `isoClass_out`, `nonempty_hom_out`, `natCard_hom_out`,
-`natCard_hom_self_eq`, `ValuedGroupoid.classMap`, `ValuedGroupoid.classMap_bijective` and
+`isoClass_eq_iff`, `isoClass_out`, `nonempty_hom_out`, `natCard_hom_self_eq`,
+`ValuedGroupoid.classMap`, `ValuedGroupoid.classMap_bijective` and
 `ValuedGroupoid.natCard_hom_self_map` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`).
 No core declaration is used.
 -/
@@ -193,6 +193,12 @@ theorem cardinality_pi (n : ∀ i, G i → ℕ) (hn : ∀ i {a a' : G i}, (a ⟶
 end Pi
 
 /-! ### Scaled degrees -/
+
+/-- `expand` with equal exponents. -/
+theorem expand_congr {R : Type*} [CommRing R] {p q : ℕ} (e : p = q) (hp : p ≠ 0) (hq : q ≠ 0)
+    (f : PowerSeries R) : PowerSeries.expand p hp f = PowerSeries.expand q hq f := by
+  subst e
+  rfl
 
 /-- **Multiplying the degrees by `l` replaces `z` by `z^l`**: with the degrees `l n(a)`, `l ≥ 1`,
 the cardinality is `|G|(z^l)`, Mathlib's `PowerSeries.expand l`. -/
