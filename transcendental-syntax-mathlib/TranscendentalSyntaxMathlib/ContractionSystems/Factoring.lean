@@ -37,6 +37,8 @@ Readings of the paper's text, besides those of `ExecutionCharacters.lean` in thi
   `χ_X`, the `W^(i)` and the `σ_i`; and part (2) is proved for every selection `σ`, for `X + W` and
   `X' + W` alike.
 * The configuration `K` of the corollary is named `L`, since `K` names the contraction system.
+* The `W^(k)` and the `σ_k` are sequences indexed by `ℕ`, of which the stages use the terms from
+  `1` on, as the paper's `W^(1), W^(2), …`; the hypotheses are asked of these terms only.
 * "Finite in each degree" is read as in Corollary "Characters of executions": degrees at least `1`
   and finitely many classes of each degree, the hom-sets being finite. The context `W` of (2) has
   degrees at least `1`, as every programme of Paper I, and may have infinitely many classes of a
@@ -166,22 +168,24 @@ variable {X X' : GroupoidOver.{u, v, w, w', max (u + 1) v x, max u x'} K}
 are. -/
 theorem finite_stages (hX : ∀ n, {κ : IsoClasses X.Obj | X.over.degree κ.out = n}.Finite)
     (h1 : ∀ x, 1 ≤ X.over.degree x)
-    (hW : ∀ i n, {κ : IsoClasses (W i).Obj | (W i).over.degree κ.out = n}.Finite)
-    (hW1 : ∀ i x, 1 ≤ (W i).over.degree x) (k : ℕ) :
+    (hW : ∀ i n,
+      {κ : IsoClasses (W (i + 1)).Obj | (W (i + 1)).over.degree κ.out = n}.Finite)
+    (hW1 : ∀ i x, 1 ≤ (W (i + 1)).over.degree x) (k : ℕ) :
     (∀ n, {κ : IsoClasses (stages h2 σ X W k).Obj |
       (stages h2 σ X W k).over.degree κ.out = n}.Finite) ∧
     ∀ x, 1 ≤ (stages h2 σ X W k).over.degree x := by
   induction k with
   | zero => exact ⟨hX, h1⟩
-  | succ k ih => exact finite_int_sum h2 (σ (k + 1)) ih.1 ih.2 (hW (k + 1)) (hW1 (k + 1))
+  | succ k ih => exact finite_int_sum h2 (σ (k + 1)) ih.1 ih.2 (hW k) (hW1 k)
 
 /-- **The counts of a stage by Burnside's lemma**: the number of classes of `Y^(k)` of degree `n`
 over `L` is `(1/|Aut(L)|) ∑_{y ∈ Aut(L)} χ_{Y^(k)}(n, L; y)`. -/
 theorem natCard_classesOver_stages
     (hX : ∀ n, {κ : IsoClasses X.Obj | X.over.degree κ.out = n}.Finite)
     (h1 : ∀ x, 1 ≤ X.over.degree x)
-    (hW : ∀ i n, {κ : IsoClasses (W i).Obj | (W i).over.degree κ.out = n}.Finite)
-    (hW1 : ∀ i x, 1 ≤ (W i).over.degree x) (k n : ℕ) (L : K.Configurations) :
+    (hW : ∀ i n,
+      {κ : IsoClasses (W (i + 1)).Obj | (W (i + 1)).over.degree κ.out = n}.Finite)
+    (hW1 : ∀ i x, 1 ≤ (W (i + 1)).over.degree x) (k n : ℕ) (L : K.Configurations) :
     (Nat.card ((stages h2 σ X W k).over.classesOver n L) : ℚ) =
       (Nat.card (Aut L) : ℚ)⁻¹ * ∑ᶠ y : Aut L, ((stages h2 σ X W k).over.character n L y : ℚ) :=
   GroupoidOver.natCard_classesOver_eq _ ((finite_stages h2 σ hX h1 hW hW1 k).1 n)
@@ -193,8 +197,9 @@ theorem characterSeries_stages_congr
     (h1 : ∀ x, 1 ≤ X.over.degree x)
     (hX' : ∀ n, {κ : IsoClasses X'.Obj | X'.over.degree κ.out = n}.Finite)
     (h1' : ∀ x, 1 ≤ X'.over.degree x)
-    (hW : ∀ i n, {κ : IsoClasses (W i).Obj | (W i).over.degree κ.out = n}.Finite)
-    (hW1 : ∀ i x, 1 ≤ (W i).over.degree x)
+    (hW : ∀ i n,
+      {κ : IsoClasses (W (i + 1)).Obj | (W (i + 1)).over.degree κ.out = n}.Finite)
+    (hW1 : ∀ i x, 1 ≤ (W (i + 1)).over.degree x)
     (h : X.over.characterSeries = X'.over.characterSeries) (k : ℕ) :
     (stages h2 σ X W k).over.characterSeries = (stages h2 σ X' W k).over.characterSeries := by
   induction k with
@@ -202,7 +207,7 @@ theorem characterSeries_stages_congr
   | succ k ih =>
     obtain ⟨hY, hY1⟩ := finite_stages h2 σ hX h1 hW hW1 k
     obtain ⟨hY', hY1'⟩ := finite_stages h2 σ hX' h1' hW hW1 k
-    exact characterSeries_int_sum_congr h2 (σ (k + 1)) hY hY1 hY' hY1' (hW (k + 1)) (hW1 (k + 1))
+    exact characterSeries_int_sum_congr h2 (σ (k + 1)) hY hY1 hY' hY1' (hW k) (hW1 k)
       ih
 
 /-- **The counts of a stage are determined** by `χ_X`, the `W^(i)` and the `σ_i`: two groupoids
@@ -213,8 +218,9 @@ theorem natCard_classesOver_stages_congr
     (h1 : ∀ x, 1 ≤ X.over.degree x)
     (hX' : ∀ n, {κ : IsoClasses X'.Obj | X'.over.degree κ.out = n}.Finite)
     (h1' : ∀ x, 1 ≤ X'.over.degree x)
-    (hW : ∀ i n, {κ : IsoClasses (W i).Obj | (W i).over.degree κ.out = n}.Finite)
-    (hW1 : ∀ i x, 1 ≤ (W i).over.degree x)
+    (hW : ∀ i n,
+      {κ : IsoClasses (W (i + 1)).Obj | (W (i + 1)).over.degree κ.out = n}.Finite)
+    (hW1 : ∀ i x, 1 ≤ (W (i + 1)).over.degree x)
     (h : X.over.characterSeries = X'.over.characterSeries) (k n : ℕ) (L : K.Configurations) :
     Nat.card ((stages h2 σ X W k).over.classesOver n L) =
       Nat.card ((stages h2 σ X' W k).over.classesOver n L) := by
@@ -233,8 +239,9 @@ theorem residuals_stages_congr
     (h1 : ∀ x, 1 ≤ X.over.degree x)
     (hX' : ∀ n, {κ : IsoClasses X'.Obj | X'.over.degree κ.out = n}.Finite)
     (h1' : ∀ x, 1 ≤ X'.over.degree x)
-    (hW : ∀ i n, {κ : IsoClasses (W i).Obj | (W i).over.degree κ.out = n}.Finite)
-    (hW1 : ∀ i x, 1 ≤ (W i).over.degree x)
+    (hW : ∀ i n,
+      {κ : IsoClasses (W (i + 1)).Obj | (W (i + 1)).over.degree κ.out = n}.Finite)
+    (hW1 : ∀ i x, 1 ≤ (W (i + 1)).over.degree x)
     (h : X.over.characterSeries = X'.over.characterSeries) (k : ℕ) (L : K.Configurations) :
     (∃ y, Nonempty (L ⟶ (stages h2 σ X W k).over.proj.obj y)) ↔
       ∃ y', Nonempty (L ⟶ (stages h2 σ X' W k).over.proj.obj y') := by
