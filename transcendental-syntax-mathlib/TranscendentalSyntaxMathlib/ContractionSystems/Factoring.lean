@@ -1,4 +1,4 @@
-import TranscendentalSyntaxMathlib.Algebra.ContextCounts
+import TranscendentalSyntaxMathlib.Algebra.ContextCardinals
 import TranscendentalSyntaxMathlib.ContractionSystems.ExecutionCharacters
 
 /-!
@@ -22,10 +22,11 @@ selections `σ_k` in place of the pairs `(A_k, R_k)`.
   determined by `χ_X`, the `W^(i)` and the `σ_i`**: two groupoids `X` and `X'` with the same
   character have stages with the same characters, the same numbers of classes of each degree over
   each configuration, and the same residuals.
-* `encard_classesOver_int_sum_congr`: **Corollary "Factoring"(2)**: two groupoids `X` and `X'` over
+* `mk_classesOver_int_sum_congr`: **Corollary "Factoring"(2)**: two groupoids `X` and `X'` over
   `R_k`, finite in each degree with the same character, have executions `Int_σ(X + W)` and
-  `Int_σ(X' + W)` with the same counts, refined by degree, for every groupoid `W` over `R_k` with
-  degrees at least `1`, finite in each degree or not, and every selection `σ`.
+  `Int_σ(X' + W)` with the same counts, refined by degree, as cardinals, for every groupoid `W`
+  over `R_k` with degrees at least `1`, finite in each degree or not, and every selection `σ`;
+  `encard_classesOver_int_sum_congr`, the same in `ℕ∞`, which does not tell infinite counts apart.
 
 Readings of the paper's text, besides those of `ExecutionCharacters.lean` in this folder and of
 `TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`:
@@ -46,29 +47,34 @@ Readings of the paper's text, besides those of `ExecutionCharacters.lean` in thi
 * The residuals of a groupoid over `R_k` are the classes of the configurations `p(x)` of its
   objects; two groupoids have the same residuals when the same configurations `L` have a morphism
   to some `p(x)`.
-* "The same counts, refined by degree" is read in `ℕ∞`, as in `ContextCounts.lean`, in (2); in
-  (1) the counts are finite, and read in `ℕ`.
+* "The same counts, refined by degree" is read in (2) as the equality of the counts as cardinals,
+  as in Definition "Observations"(2), through a bijection of the classes of each degree over each
+  configuration (`mk_classesOver_int_sum_congr`); the form in `ℕ∞`
+  (`encard_classesOver_int_sum_congr`) is weaker exactly when the counts are infinite. In (1) the
+  counts are finite, and read in `ℕ`.
 * By hand remain: the stellar form, through Lemma "The stellar reading", as for Corollary
   "Characters of executions"; that `(Y^(k-1) + W^(k))^γ_{A_k}` is `Int_{A_k, R_k}` of
   `Y^(k-1) + W^(k)` and that its requirement is `R_k`, with `R_k := Req(Y^(k-1)) ∪ Req(W^(k))`
   under structural maximality and `R_k := R_cp` under completeness (Definition "The two
-  completions" and Proposition `prop:execution-programme`), so that the requirements of the
-  stages are determined by `Req(X)`, the `W^(i)` and `γ`, and under completeness the selections,
-  and so the characters, do not depend on `Req(X)`; and, in (2), that `Req(X) = Req(X')` under
-  structural maximality gives the same selection for `X + W` and `X' + W`.
+  completions" and Proposition `prop:execution-programme` (STR-033)), so that the requirements of
+  the stages are determined by `Req(X)`, the `W^(i)` and `γ`, and under completeness the
+  selections, and so the characters, do not depend on `Req(X)`; and, in (2), that
+  `Req(X) = Req(X')` under structural maximality gives the same selection for `X + W` and `X' + W`.
 
-The proof of (1) is the paper's: induction on `k`, with Lemma `lem:character-invariance`(2),
-characters add (`GroupoidOver.characterSeries_sum`, through `ContextCounts.lean`), and Corollary
-"Characters of executions" as its proof gives it: Theorem "Counts compose" for the polynomial of
-execution, whose right side reads a groupoid only through its character
+The proof of (1) is the paper's: induction on `k`, with Lemma `lem:character-invariance`(2)
+(STR-190), characters add (`GroupoidOver.characterSeries_sum`, through `ContextCounts.lean`), and
+Corollary "Characters of executions" as its proof gives it: Theorem "Counts compose" for the
+polynomial of execution, whose right side reads a groupoid only through its character
 (`GroupoidPolynomial.characterSeries_over_congr`, through `ContextCounts.lean`), carried to
 `Int_σ` by Theorem "Execution is a polynomial functor" and Lemma `lem:character-invariance`(1)
-(`polyExtToInt_isEquivalence`, `GroupoidOver.characterSeries_eq_of_isEquivalence`); finiteness is
-the first claim of that corollary (`charactersOfExecutions`). The counts follow by Lemma
-`lem:cosets` and Burnside's lemma (`GroupoidOver.natCard_classesOver_eq`), and the residuals are
-the configurations with a nonzero count. The proof of (2) is that of `ContextCounts.lean`, which
-differs from the paper's (no inclusion and exclusion), carried to `Int_σ` through `Φ`
-(`GroupoidOver.encard_classesOver_of_isEquivalence`).
+(STR-190) (`polyExtToInt_isEquivalence`, `GroupoidOver.characterSeries_eq_of_isEquivalence`);
+finiteness is the first claim of that corollary (`charactersOfExecutions`). The counts follow by
+Lemma `lem:cosets` (STR-126) and Burnside's lemma (`GroupoidOver.natCard_classesOver_eq`), and the
+residuals are the configurations with a nonzero count. The proof of (2) as cardinals is that of
+`TranscendentalSyntaxMathlib/Algebra/ContextCardinals.lean`, the paper's inclusion and exclusion on
+finite numbers, carried to `Int_σ` through `Φ` by a bijection of the classes
+(`GroupoidOver.classesOverEquiv`); that of the form in `ℕ∞` is the one of `ContextCounts.lean`,
+with no inclusion and exclusion (`GroupoidOver.encard_classesOver_of_isEquivalence`).
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_out` and
 `nonempty_hom_out` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `GroupoidOver`
@@ -83,7 +89,9 @@ with its fields `proj`, `degree` and `degree_eq_of_hom`, `GroupoidOver.Bundled` 
 `GroupoidOver.character_eq_of_characterSeries_eq`,
 `GroupoidPolynomial.characterSeries_over_sum_congr` and
 `GroupoidPolynomial.encard_classesOver_over_sum_congr`
-(`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`); `Selection`
+(`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`); `GroupoidOver.classesOverEquiv` and
+`GroupoidPolynomial.nonempty_equiv_classesOver_over_sum`
+(`TranscendentalSyntaxMathlib/Algebra/ContextCardinals.lean`); `Selection`
 (`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `ContractionSystem`,
 `ContractionSystem.Natural`, `ContractionSystem.GroupoidOver` and `Configurations`
 (`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`); `int`
@@ -265,11 +273,35 @@ end Stages
 
 /-! ## Corollary "Factoring"(2) -/
 
+/-- **Corollary "Factoring"(2)** in the form of the contraction systems, the counts as cardinals:
+two groupoids `X` and `X'` over `R_k` with degrees at least `1`, finitely many classes of each
+degree and the same character have executions `Int_σ(X + W)` and `Int_σ(X' + W)` with, in each
+degree `n` and over each configuration `L`, the same number of classes, as a cardinal, for every
+groupoid `W` over `R_k` with degrees at least `1`, finite in each degree or not, and every
+selection `σ`. -/
+theorem mk_classesOver_int_sum_congr (σ : Selection ℕ Ty)
+    {X X' W : GroupoidOver.{u, v, w, w', x, x'} K}
+    (hX : ∀ n, {κ : IsoClasses X.Obj | X.over.degree κ.out = n}.Finite)
+    (h1 : ∀ x, 1 ≤ X.over.degree x)
+    (hX' : ∀ n, {κ : IsoClasses X'.Obj | X'.over.degree κ.out = n}.Finite)
+    (h1' : ∀ x, 1 ≤ X'.over.degree x) (hW1 : ∀ x, 1 ≤ W.over.degree x)
+    (h : X.over.characterSeries = X'.over.characterSeries) (n : ℕ) (L : K.Configurations) :
+    Cardinal.mk ((int h2 σ (X.sum W)).over.classesOver n L) =
+      Cardinal.mk ((int h2 σ (X'.sum W)).over.classesOver n L) := by
+  have := polyExtToInt_isEquivalence (h2 := h2) (σ := σ) (X := X.sum W)
+  have := polyExtToInt_isEquivalence (h2 := h2) (σ := σ) (X := X'.sum W)
+  obtain ⟨e⟩ := GroupoidPolynomial.nonempty_equiv_classesOver_over_sum
+    (locallyFinite_executionPolynomial h2 σ) hX h1 hX' h1' hW1 h n L
+  exact Cardinal.mk_congr (((GroupoidOver.classesOverEquiv (polyExtToInt h2 σ (X.sum W))
+      polyExtToInt_keeps.degree n L).symm.trans e).trans
+    (GroupoidOver.classesOverEquiv (polyExtToInt h2 σ (X'.sum W)) polyExtToInt_keeps.degree n L))
+
 /-- **Corollary "Factoring"(2)** in the form of the contraction systems: two groupoids `X` and `X'`
 over `R_k` with degrees at least `1`, finitely many classes of each degree and the same character
 have executions `Int_σ(X + W)` and `Int_σ(X' + W)` with, in each degree `n` and over each
 configuration `L`, the same number of classes, in `ℕ∞`, for every groupoid `W` over `R_k` with
-degrees at least `1`, finite in each degree or not, and every selection `σ`. -/
+degrees at least `1`, finite in each degree or not, and every selection `σ`; `ℕ∞` does not tell
+infinite counts apart, as `mk_classesOver_int_sum_congr` does. -/
 theorem encard_classesOver_int_sum_congr (σ : Selection ℕ Ty)
     {X X' W : GroupoidOver.{u, v, w, w', x, x'} K}
     (hX : ∀ n, {κ : IsoClasses X.Obj | X.over.degree κ.out = n}.Finite)
