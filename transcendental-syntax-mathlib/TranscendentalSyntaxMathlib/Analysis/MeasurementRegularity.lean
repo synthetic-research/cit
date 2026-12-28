@@ -22,11 +22,11 @@ above, or bounded below, on
   (`Words.MergingKeeps.eq_neg_log_of_le_of_baire`,
   `Words.MergingKeeps.eq_neg_log_of_ge_of_baire`), (3) ⇒ (1).
 
-With the converses, (1), (2) and (3) are equivalent (`Words.MergingKeeps.regularity_tfae`), and
 (1) gives (4): `m` restricted to `(0, 1)` is measurable for the Lebesgue measure
 (`Words.exists_nullMeasurable_restrict_of_eq_neg_log`), and conversely (4) gives (1)
 (`Words.MergingKeeps.eq_neg_log_of_nullMeasurable_restrict`), for a Lebesgue measurable set and
-a restriction measurable for the Lebesgue measure, as in the theorem.
+a restriction measurable for the Lebesgue measure, as in the theorem. With the converses, (1),
+(2), (3) and (4) are equivalent (`Words.MergingKeeps.regularity_tfae`).
 
 Paper II, Theorem 7.24 (*The logarithmic law*, ALG-181), its second sentence: the law holds
 exactly when `m(x) = Λ(-log(1 - x))` on `(0, 1)` for exactly one additive `Λ : ℝ → ℝ`
@@ -649,43 +649,6 @@ theorem abs_neg_mul_log_le {c x : ℝ} (hx0 : 0 < x) (hx : x < 1 / 2) :
   rw [abs_mul, abs_neg, abs_of_neg h1]
   exact mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg c)
 
-/-- Paper II (Algebra) at main c21fa109, **Theorem 7.25** (*Regularity*, ALG-182), the
-equivalence of (1), (2) and (3), for `m` that passes the test: (1) `m(x) = -c log(1 - x)` on
-`(0, 1)`; (2) `m` is bounded above, or bounded below, on a Lebesgue measurable set of positive
-measure in `(0, 1)`; (3) `m` is bounded above, or bounded below, on a non-meagre set with the
-Baire property in `(0, 1)`. -/
-theorem MergingKeeps.regularity_tfae (hm : MergingKeeps m) :
-    List.TFAE [∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x),
-      ∃ E : Set ℝ, NullMeasurableSet E volume ∧ E ⊆ Ioo 0 1 ∧ 0 < volume E ∧
-        ((∃ M, ∀ x ∈ E, m x ≤ M) ∨ ∃ M, ∀ x ∈ E, M ≤ m x),
-      ∃ E : Set ℝ, BaireMeasurableSet E ∧ ¬IsMeagre E ∧ E ⊆ Ioo 0 1 ∧
-        ((∃ M, ∀ x ∈ E, m x ≤ M) ∨ ∃ M, ∀ x ∈ E, M ≤ m x)] := by
-  have hbound : ∀ c : ℝ, (∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x)) →
-      ∀ x ∈ Ioo (0 : ℝ) (1 / 2), m x ≤ |c| * Real.log 2 := fun c hc x hx => by
-    rw [hc x hx.1 (by linarith [hx.2])]
-    exact (le_abs_self _).trans (abs_neg_mul_log_le hx.1 hx.2)
-  have hsub : Ioo (0 : ℝ) (1 / 2) ⊆ Ioo 0 1 := Ioo_subset_Ioo_right (by norm_num)
-  tfae_have 1 → 2 := by
-    rintro ⟨c, hc⟩
-    refine ⟨Ioo 0 (1 / 2), measurableSet_Ioo.nullMeasurableSet, hsub, ?_,
-      Or.inl ⟨_, hbound c hc⟩⟩
-    rw [Real.volume_Ioo]
-    exact ENNReal.ofReal_pos.mpr (by norm_num)
-  tfae_have 1 → 3 := by
-    rintro ⟨c, hc⟩
-    exact ⟨Ioo 0 (1 / 2), isOpen_Ioo.baireMeasurableSet,
-      not_isMeagre_of_isOpen isOpen_Ioo (nonempty_Ioo.mpr (by norm_num)), hsub,
-      Or.inl ⟨_, hbound c hc⟩⟩
-  tfae_have 2 → 1 := by
-    rintro ⟨E, hE, hE01, hpos, ⟨M, hM⟩ | ⟨M, hM⟩⟩
-    · exact hm.eq_neg_log_of_le_of_measure hE hE01 hpos hM
-    · exact hm.eq_neg_log_of_ge_of_measure hE hE01 hpos hM
-  tfae_have 3 → 1 := by
-    rintro ⟨E, hE, hnm, hE01, ⟨M, hM⟩ | ⟨M, hM⟩⟩
-    · exact hm.eq_neg_log_of_le_of_baire hE hnm hE01 hM
-    · exact hm.eq_neg_log_of_ge_of_baire hE hnm hE01 hM
-  tfae_finish
-
 /-- **Theorem 7.25**, (1) ⇒ (4): if `m(x) = -c log(1 - x)` on `(0, 1)`, then `m` restricted to a
 Lebesgue measurable set of positive measure, `(0, 1)`, is measurable for the Lebesgue measure. -/
 theorem exists_nullMeasurable_restrict_of_eq_neg_log {c : ℝ}
@@ -728,6 +691,49 @@ theorem MergingKeeps.eq_neg_log_of_nullMeasurable_restrict (hm : MergingKeeps m)
     exact hpos.ne' this
   exact hm.eq_neg_log_of_le_of_measure (hF n) (fun x hx => hE01 hx.2) hn (M := n)
     fun x hx => hx.1
+
+/-- Paper II (Algebra) at main c21fa109, **Theorem 7.25** (*Regularity*, ALG-182), for `m` that
+passes the test, the equivalence of (1) `m(x) = -c log(1 - x)` on `(0, 1)`; (2) `m` is bounded
+above, or bounded below, on a Lebesgue measurable set of positive measure in `(0, 1)`; (3) `m` is
+bounded above, or bounded below, on a non-meagre set with the Baire property in `(0, 1)`; and (4)
+the restriction of `m` to a Lebesgue measurable set of positive measure in `(0, 1)` is measurable
+for the Lebesgue measure. -/
+theorem MergingKeeps.regularity_tfae (hm : MergingKeeps m) :
+    List.TFAE [∃ c : ℝ, ∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x),
+      ∃ E : Set ℝ, NullMeasurableSet E volume ∧ E ⊆ Ioo 0 1 ∧ 0 < volume E ∧
+        ((∃ M, ∀ x ∈ E, m x ≤ M) ∨ ∃ M, ∀ x ∈ E, M ≤ m x),
+      ∃ E : Set ℝ, BaireMeasurableSet E ∧ ¬IsMeagre E ∧ E ⊆ Ioo 0 1 ∧
+        ((∃ M, ∀ x ∈ E, m x ≤ M) ∨ ∃ M, ∀ x ∈ E, M ≤ m x),
+      ∃ E : Set ℝ, NullMeasurableSet E volume ∧ E ⊆ Ioo 0 1 ∧ 0 < volume E ∧
+        NullMeasurable m (volume.restrict E)] := by
+  have hbound : ∀ c : ℝ, (∀ x, 0 < x → x < 1 → m x = -c * Real.log (1 - x)) →
+      ∀ x ∈ Ioo (0 : ℝ) (1 / 2), m x ≤ |c| * Real.log 2 := fun c hc x hx => by
+    rw [hc x hx.1 (by linarith [hx.2])]
+    exact (le_abs_self _).trans (abs_neg_mul_log_le hx.1 hx.2)
+  have hsub : Ioo (0 : ℝ) (1 / 2) ⊆ Ioo 0 1 := Ioo_subset_Ioo_right (by norm_num)
+  tfae_have 1 → 2 := by
+    rintro ⟨c, hc⟩
+    refine ⟨Ioo 0 (1 / 2), measurableSet_Ioo.nullMeasurableSet, hsub, ?_,
+      Or.inl ⟨_, hbound c hc⟩⟩
+    rw [Real.volume_Ioo]
+    exact ENNReal.ofReal_pos.mpr (by norm_num)
+  tfae_have 1 → 3 := by
+    rintro ⟨c, hc⟩
+    exact ⟨Ioo 0 (1 / 2), isOpen_Ioo.baireMeasurableSet,
+      not_isMeagre_of_isOpen isOpen_Ioo (nonempty_Ioo.mpr (by norm_num)), hsub,
+      Or.inl ⟨_, hbound c hc⟩⟩
+  tfae_have 2 → 1 := by
+    rintro ⟨E, hE, hE01, hpos, ⟨M, hM⟩ | ⟨M, hM⟩⟩
+    · exact hm.eq_neg_log_of_le_of_measure hE hE01 hpos hM
+    · exact hm.eq_neg_log_of_ge_of_measure hE hE01 hpos hM
+  tfae_have 3 → 1 := by
+    rintro ⟨E, hE, hnm, hE01, ⟨M, hM⟩ | ⟨M, hM⟩⟩
+    · exact hm.eq_neg_log_of_le_of_baire hE hnm hE01 hM
+    · exact hm.eq_neg_log_of_ge_of_baire hE hnm hE01 hM
+  tfae_have 1 → 4 := fun ⟨_, hc⟩ => exists_nullMeasurable_restrict_of_eq_neg_log hc
+  tfae_have 4 → 1 := fun ⟨_, hE, hE01, hpos, hmeas⟩ =>
+    hm.eq_neg_log_of_nullMeasurable_restrict hE hE01 hpos hmeas
+  tfae_finish
 
 end Consequences
 
