@@ -83,7 +83,8 @@ and `disjoint`). From Mathlib: `Cycle` with `Cycle.Chain` and `Cycle.Chain.imp`;
 `Finset.card_filter_le`, `Finset.mem_biUnion`, `Finset.mem_univ`, `Finset.mem_image`,
 `Finset.mem_product`, `Finset.mem_singleton_self`, `Finset.mem_insert_self`,
 `Finset.mem_insert_of_mem`, `Finset.mem_coe`, `Finset.card_le_card_of_injOn`,
-`Finset.card_insert_le`, `Finset.card_image_le` and `Finset.card_product`. From Lean's
+`Finset.card_insert_le`, `Finset.card_image_le`, `Finset.card_product`, `Eq.le` and
+`LE.le.trans`. From Lean's
 library, besides the rules of equality and of the connectives:
 `List.filter` with `List.filter_eq_self`, `List.mem_filter` and `List.filter_sublist`;
 `List.Nodup` with `List.Nodup.sublist`; `List.map` with `List.map_cons`,

@@ -11,30 +11,31 @@ their decorations; here their number, their heights and the size of their decora
 by numbers computed from the clauses of the indices in a list `idx` that holds every index.
 
 * **Heights after the unifier of a shape** (`height_subst_pieceUnifier_le`,
-  `length_systemPairs_equations_le`, `shapeHeight_le`): under the principal unifier of a shape,
-  a term gains at most the number of pairs of the shape's equations
+  `length_systemPairs_equations_le`, `maxHeightOnR_shape_le`): under the principal unifier of a
+  shape, a term gains at most the number of pairs of the shape's equations
   (`Unifiers.Principal.height_subst_le_pairs`). The equations join the arguments at the ends of
   the links, at most `N M` of them for a bound `N` on the components and a bound `M` on the
-  lengths of the clauses (`length_endpoints_le`). So a shape has height at most `(N M + 1) H`
-  when every argument of `P` has at most `H` pairs.
+  lengths of the clauses (`length_endpoints_le`). So the arguments on `R` of a shape have height
+  at most `(N M + 1) H` after its unifier (`maxHeightOnR`, `Width/Cells.lean`) when every
+  argument of `P` has at most `H` pairs.
 * **The size of the decorations** (`length_occurrences_le`, `length_decorations_le`,
   `nodes_le_of_literalAt_decorations`, `sizeOnR_decorations_le`): a decoration has a place for
-  each unlinked occurrence of its shape, at most `N M` of them, and each of its arguments is an
-  argument of the shape after the shape's unifier, with fewer than `2^(B + 1)` nodes when the
-  heights of the shapes are at most `B`.
+  each unlinked occurrence of its shape, at most `N M` of them, and each of its arguments on `R`
+  is an argument on `R` of the shape after the shape's unifier, with fewer than `2^(B + 1)` nodes
+  when these heights are at most `B`.
 * **Computed** (`maxArgPairsOf`, `componentBoundOf`, `shapeCountOf`, `shapeHeightOf`,
   `decorationSizeOf`): for `M` the length of the longest clause (`maxPositions`) and `H` the
   largest number of pairs of an argument, without a cycle of `G_I` the components have at most
   `N = (M + 1)^(|idx| M M + 2)` instances (`card_innerComponent_le_componentBoundOf`), the shapes
   are at most `(|idx| + 1)^N ((N M)^2 + 1)^(N M)` (`card_shape_le_shapeCountOf`), their heights
-  at most `B = (N M + 1) H` (`shapeHeight_le_shapeHeightOf`), and the size on `R` of the
-  decorations at most the number of shapes times `N M 2^(B + 1)`
+  on `R` after their unifiers at most `B = (N M + 1) H` (`maxHeightOnR_shape_le_shapeHeightOf`),
+  and the size on `R` of the decorations at most the number of shapes times `N M 2^(B + 1)`
   (`sizeOnR_decorations_le_decorationSizeOf`).
 
 Readings:
 * The proof prints no bound. The bounds here are crude: they count lists of instances and links
-  (`exists_shapeLists`) and lists of places (`card_listsWithin_le`), and they take every argument
-  of `P` and every literal of a shape, not only those on `R`.
+  (`exists_shapeLists`) and lists of places (`card_listsWithin_le`), and `H` takes every argument
+  of `P`, not only those on `R`.
 * "Computed" is read as: defined from `P` and `idx` by recursion on lists and arithmetic, so that
   Lean evaluates them (`maxPositions`, `maxArgPairsOf`). The `d` of the sentence is not computed
   here.
@@ -42,32 +43,36 @@ Readings:
   components (`boundedComponents_iff`, `Width/InnerComponents.lean`) and decidable
   (`Width/InnerComponentDecision.lean`).
 
-Uses, from the core: `Interaction` with `literal`, `item`, `occurrences`, `unlinked`, `endpoints`,
-`links`, `equations`, `unifier`, `resolvent` and `itemWith`, `Interaction.item_eq_some`,
-`Interaction.literal_eq_some`, `Interaction.mem_equations`, `Interaction.argument_eq_some`,
-`Interaction.length_endpoints`, `Interaction.length_resolventWith`,
-`Interaction.unifier_principal`, `Occurrence` with `inst`, `Literal` with `arg`,
-`Item.literal?_literal`, `Item.subst`, `Item.rename`, `slot`, `Term.rename`, `Term.subst`,
+Uses, from the core: `Clause`, `Term`, `Interaction` with `literal`, `item`, `occurrences`,
+`unlinked`, `endpoints`, `links`, `equations`, `unifier`, `resolvent` and `itemWith`,
+`Interaction.item_eq_some`, `Interaction.literal_eq_some`, `Interaction.mem_equations`,
+`Interaction.argument_eq_some`, `Interaction.length_endpoints`, `Interaction.length_resolventWith`,
+`Interaction.unifier_principal`, `Occurrence` with `inst` and `pos`, `Literal` with `arg` and
+`symbol`, `Item` with `term` and `literal`, `Item.literal?_literal`, `Item.subst`, `Item.rename`,
+`slot`, `Term.rename`, `Term.subst`,
 `Term.subst_id`, `Term.subst_rename`, `ProtectedFork.height`, `ResourceOverlay.nodes`,
 `Staging.pieceUnifier`, `Staging.itemWith_of_literal`. From this package:
 `Width/ContractionBound.lean` (`length_le_of_boundedComponents`, `length_endpoints_le`,
-`card_shape_le`, `shapeHeight`, `height_le_shapeHeight`), `Width/TreeSummaries.lean`
+`card_shape_le`), `Width/Cells.lean` (`heightOnRAt`, `maxHeightOnR`, `heightOnRAt_of_literal`,
+`height_le_maxHeightOnR`), `Width/TreeSummaries.lean`
 (`maxPositions`, `length_le_maxPositions`), `Width/Decorations.lean` (`Shape`, `decorations`,
 `getElem?_decorations`), `Width/InnerComponents.lean` (`PartnerSet`, `HasInnerCycle`,
 `innerComponent`, `card_innerComponent_le`, `card_listsWithin_le`),
-`Width/WalkMatchings.lean` (`Step`, `IsStep`), `Width/CycleRankOne.lean` (`sizeOnR`,
-`positionsOnR`, `mem_positionsOnR`, `argAt_of_literalAt`), `Width/RouteFlows.lean` (`literalAt`,
-`argAt`, `PositionOn`, `lt_length_of_literalAt`, `literal_eq_literalAt`), `Width/Matchings.lean`
-(`IsMatching`, `le_foldr_max`, `foldr_max_le`), `Unification/UnifierHeight.lean`
-(`Unifiers.pairNodes`, `Unifiers.systemPairs`, `Unifiers.height_le_pairs`,
-`Unifiers.length_pairNodes_subst_var`, `Unifiers.nodes_add_one_le_pow`) and
-`Unification/CutHeights.lean` (`Unifiers.Principal.height_subst_le_pairs`,
-`Unifiers.length_systemPairs`). From Mathlib: `Fintype`, `Fintype.card`, `Finset.univ`,
-`Finset.card_univ`, `Finset.range`, `Finset.card_range`, `Finset.mem_range`, `Finset.image`,
-`Finset.mem_image`, `Finset.card_image_le`, `Finset.mem_product`, `Finset.card_product`,
-`Finset.card_le_card`, `Finset.sum_le_card_nsmul`, `List.sum_le_length_nsmul`, `List.toFinset`,
-`List.mem_toFinset`, `List.toFinset_card_le` and `smul_eq_mul`. From Lean's library, besides the
-rules of equality and of the connectives: `List.map`, `List.mem_map`, `List.range`,
+`Width/WalkMatchings.lean` (`Step` with the fields `index`, `entry` and `exit`, `IsStep`),
+`Width/CycleRankOne.lean` (`sizeOnR`, `positionsOnR`, `mem_positionsOnR`, `argAt_of_literalAt`),
+`Width/RouteFlows.lean` (`literalAt`, `argAt`, `PositionOn`, `lt_length_of_literalAt`,
+`literal_eq_literalAt`), `Width/Matchings.lean` (`IsMatching`, `le_foldr_max`, `foldr_max_le`),
+`Unification/UnifierHeight.lean` (`Unifiers.pairNodes`, `Unifiers.systemPairs`,
+`Unifiers.height_le_pairs`, `Unifiers.length_pairNodes_subst_var`,
+`Unifiers.nodes_add_one_le_pow`) and `Unification/CutHeights.lean`
+(`Unifiers.Principal.height_subst_le_pairs`, `Unifiers.length_systemPairs`). From Mathlib:
+`Fintype`, `Fintype.card`, `Finset`, `Finset.card`, `Finset.univ`, `Finset.card_univ`,
+`Finset.range`, `Finset.card_range`, `Finset.mem_range`, `Finset.image`, `Finset.mem_image`,
+`Finset.card_image_le`, `Finset.mem_product`, `Finset.card_product`, `Finset.card_le_card`,
+`Finset.sum_le_card_nsmul`, `List.sum_le_length_nsmul`, `List.toFinset`, `List.mem_toFinset`,
+`List.toFinset_card_le` and `smul_eq_mul`. From Lean's library, besides its types with their
+constructors and fields and the rules of equality and of the connectives: `List.length`,
+`List.map`, `List.mem_map`, `List.range`,
 `List.mem_range`, `List.length_map`, `List.length_range`, `List.length_flatMap`,
 `List.length_filter_le`, `List.length_filterMap_le`, `List.foldr`, `Option.bind_some`,
 `Option.getD_none`, `Nat.le_trans`, `Nat.le_of_eq`, `Nat.le_of_succ_le`, `Nat.lt_of_lt_of_le`,
@@ -142,29 +147,31 @@ theorem length_systemPairs_equations_le {N M H : Nat}
     _ = k.1.endpoints.length * H := by rw [h₃, Nat.mul_assoc, Nat.mul_left_comm]
     _ ≤ N * M * H := Nat.mul_le_mul_right _ (length_endpoints_le hN hM k)
 
-/-- **The height of a shape is at most `(N M + 1) H`**, for a bound `N` on the components, a bound
-`M` on the lengths of the clauses and a bound `H` on the pairs of an argument: an argument has
-height at most its number of pairs (`Unifiers.height_le_pairs`), and the shape's unifier adds at
-most the pairs of its equations. -/
-theorem shapeHeight_le [DecidableEq Symbol] {N M H : Nat}
+/-- **The heights on `R` of a shape are at most `(N M + 1) H`** after the shape's unifier, for a
+bound `N` on the components, a bound `M` on the lengths of the clauses and a bound `H` on the
+pairs of an argument: an argument has height at most its number of pairs
+(`Unifiers.height_le_pairs`), and the shape's unifier adds at most the pairs of its equations. -/
+theorem maxHeightOnR_shape_le [DecidableEq Symbol] [DecidablePred R] {N M H : Nat}
     (hN : ∀ Γ, IsMatching P R Γ → ∀ v, (innerComponent I Γ v).card ≤ N)
     (hM : ∀ j, (P j).length ≤ M)
     (hH : ∀ j p a, literalAt P j p = some a → (Unifiers.pairNodes a.arg).length ≤ H)
-    (k : Shape P R I) : shapeHeight k ≤ (N * M + 1) * H := by
-  unfold shapeHeight
+    (k : Shape P R I) :
+    maxHeightOnR P R k.1 (Staging.pieceUnifier P Subtype.val k) ≤ (N * M + 1) * H := by
+  unfold maxHeightOnR
   refine foldr_max_le fun x hx => ?_
   obtain ⟨o, -, rfl⟩ := List.mem_map.1 hx
   cases ho : k.1.literal P o with
-  | none => exact Nat.zero_le _
+  | none => simp [heightOnRAt, ho]
   | some a =>
-    have h₁ := height_subst_pieceUnifier_le k (a.arg.rename (slot o.inst))
-    have h₂ := Nat.le_trans (Unifiers.height_le_pairs (a.arg.rename (slot o.inst)))
-      (length_pairNodes_le_of_literal hH ho)
-    have h₃ := length_systemPairs_equations_le hN hM hH k
-    rw [Nat.add_one_mul]
-    show height ((a.arg.rename (slot o.inst)).subst (Staging.pieceUnifier P Subtype.val k)) ≤
-      N * M * H + H
-    omega
+    by_cases hR : R a.symbol
+    · rw [heightOnRAt_of_literal ho hR]
+      have h₁ := height_subst_pieceUnifier_le k (a.arg.rename (slot o.inst))
+      have h₂ := Nat.le_trans (Unifiers.height_le_pairs (a.arg.rename (slot o.inst)))
+        (length_pairNodes_le_of_literal hH ho)
+      have h₃ := length_systemPairs_equations_le hN hM hH k
+      rw [Nat.add_one_mul]
+      omega
+    · simp [heightOnRAt, ho, hR]
 
 /-! ## The size of the decorations -/
 
@@ -193,12 +200,14 @@ theorem length_decorations_le [DecidableEq Symbol] {N M : Nat}
   unfold Interaction.unlinked
   exact Nat.le_trans (List.length_filter_le _ _) (length_occurrences_le hN hM k)
 
-/-- **An argument of a decoration has fewer than `2^(h + 1)` nodes**, for `h` the height of its
-shape: it is an argument of the shape after the shape's unifier (`height_le_shapeHeight`), and a
-term of height `h` has fewer than `2^(h + 1)` nodes (`Unifiers.nodes_add_one_le_pow`). -/
-theorem nodes_le_of_literalAt_decorations [DecidableEq Symbol] (k : Shape P R I) {p : Nat}
-    {a' : Literal Symbol} (h : literalAt (decorations P R I) k p = some a') :
-    nodes a'.arg + 1 ≤ 2 ^ (shapeHeight k + 1) := by
+/-- **An argument on `R` of a decoration has fewer than `2^(h + 1)` nodes**, for `h` the largest
+height on `R` of its shape after the shape's unifier: it is an argument of the shape after that
+unifier (`height_le_maxHeightOnR`), and a term of height `h` has fewer than `2^(h + 1)` nodes
+(`Unifiers.nodes_add_one_le_pow`). -/
+theorem nodes_le_of_literalAt_decorations [DecidableEq Symbol] [DecidablePred R]
+    (k : Shape P R I) {p : Nat} {a' : Literal Symbol}
+    (h : literalAt (decorations P R I) k p = some a') (hR : R a'.symbol) :
+    nodes a'.arg + 1 ≤ 2 ^ (maxHeightOnR P R k.1 (Staging.pieceUnifier P Subtype.val k) + 1) := by
   unfold literalAt at h
   rw [getElem?_decorations] at h
   cases hu : (k.1.unlinked P)[p]? with
@@ -216,26 +225,28 @@ theorem nodes_le_of_literalAt_decorations [DecidableEq Symbol] (k : Shape P R I)
         cases h
         refine Nat.le_trans (Unifiers.nodes_add_one_le_pow _)
           (Nat.pow_le_pow_right (Nat.succ_pos 1) (Nat.add_le_add_right ?_ 1))
-        have h₁ := height_le_shapeHeight k ha
+        have h₁ := height_le_maxHeightOnR (μ := Staging.pieceUnifier P Subtype.val k) ha hR
         rw [Term.subst_rename] at h₁
         exact h₁
 
 /-- **The size on `R` of the programme of the decorations is at most `|shapes| N M 2^(B + 1)`**,
 for a bound `N` on the components, a bound `M` on the lengths of the clauses and a bound `B` on
-the heights of the shapes: each decoration has at most `N M` places, and each of its arguments
-fewer than `2^(B + 1)` nodes. -/
-theorem sizeOnR_decorations_le [DecidableEq Symbol] [Fintype (Shape P R I)] {N M B : Nat}
-    (hN : ∀ Γ, IsMatching P R Γ → ∀ v, (innerComponent I Γ v).card ≤ N)
-    (hM : ∀ j, (P j).length ≤ M) (hB : ∀ k : Shape P R I, shapeHeight k ≤ B) :
+the heights on `R` of the shapes after their unifiers: each decoration has at most `N M` places,
+and each of its arguments on `R` fewer than `2^(B + 1)` nodes. -/
+theorem sizeOnR_decorations_le [DecidableEq Symbol] [DecidablePred R] [Fintype (Shape P R I)]
+    {N M B : Nat} (hN : ∀ Γ, IsMatching P R Γ → ∀ v, (innerComponent I Γ v).card ≤ N)
+    (hM : ∀ j, (P j).length ≤ M)
+    (hB : ∀ k : Shape P R I, maxHeightOnR P R k.1 (Staging.pieceUnifier P Subtype.val k) ≤ B) :
     sizeOnR (decorations P R I) R ≤ Fintype.card (Shape P R I) * (N * M * 2 ^ (B + 1)) := by
   unfold sizeOnR
   refine Nat.le_trans (Finset.sum_le_card_nsmul Finset.univ _ (N * M * 2 ^ (B + 1))
     fun k _ => ?_) (by simp only [smul_eq_mul, Finset.card_univ, Nat.le_refl])
   refine Nat.le_trans (Finset.sum_le_card_nsmul _ _ (2 ^ (B + 1)) fun p hp => ?_) ?_
-  · obtain ⟨a', ha', -⟩ := mem_positionsOnR.1 hp
+  · obtain ⟨a', ha', hR⟩ := mem_positionsOnR.1 hp
     rw [argAt_of_literalAt ha']
-    have h₁ := nodes_le_of_literalAt_decorations k ha'
-    have h₂ : 2 ^ (shapeHeight k + 1) ≤ 2 ^ (B + 1) :=
+    have h₁ := nodes_le_of_literalAt_decorations k ha' hR
+    have h₂ : 2 ^ (maxHeightOnR P R k.1 (Staging.pieceUnifier P Subtype.val k) + 1) ≤
+        2 ^ (B + 1) :=
       Nat.pow_le_pow_right (Nat.succ_pos 1) (Nat.add_le_add_right (hB k) 1)
     exact Nat.le_trans (Nat.le_of_succ_le h₁) h₂
   · rw [smul_eq_mul]
@@ -322,25 +333,27 @@ theorem card_shape_le_shapeCountOf [Fintype ι] [Fintype (Shape P R I)] {idx : L
     (List.toFinset_card_le idx)
 
 variable (P) in
-/-- **The height of the shapes, bounded and computed**: `(N M + 1) H`, for `N` the bound on the
-components, `M` the length of the longest clause and `H` the largest number of pairs of an
+/-- **The heights on `R` of the shapes, bounded and computed**: `(N M + 1) H`, for `N` the bound
+on the components, `M` the length of the longest clause and `H` the largest number of pairs of an
 argument (`maxArgPairsOf`). -/
 def shapeHeightOf (idx : List ι) : Nat :=
   (componentBoundOf P idx * maxPositions P idx + 1) * maxArgPairsOf P idx
 
-/-- **Without a cycle of `G_I`, every shape has height at most `shapeHeightOf P idx`**, when `idx`
-holds every index (`shapeHeight_le`). -/
-theorem shapeHeight_le_shapeHeightOf [DecidableEq Symbol] {idx : List ι} (hidx : ∀ j, j ∈ idx)
-    (hI : PartnerSet P R I) (hc : ¬ HasInnerCycle P R I) (k : Shape P R I) :
-    shapeHeight k ≤ shapeHeightOf P idx :=
-  shapeHeight_le (fun _ hΓ v => card_innerComponent_le_componentBoundOf hidx hI hc hΓ v)
+/-- **Without a cycle of `G_I`, the arguments on `R` of every shape have height at most
+`shapeHeightOf P idx` after the shape's unifier**, when `idx` holds every index
+(`maxHeightOnR_shape_le`). -/
+theorem maxHeightOnR_shape_le_shapeHeightOf [DecidableEq Symbol] [DecidablePred R]
+    {idx : List ι} (hidx : ∀ j, j ∈ idx) (hI : PartnerSet P R I) (hc : ¬ HasInnerCycle P R I)
+    (k : Shape P R I) :
+    maxHeightOnR P R k.1 (Staging.pieceUnifier P Subtype.val k) ≤ shapeHeightOf P idx :=
+  maxHeightOnR_shape_le (fun _ hΓ v => card_innerComponent_le_componentBoundOf hidx hI hc hΓ v)
     (fun j => length_le_maxPositions (hidx j))
     (fun _ _ _ h => length_pairNodes_le_maxArgPairsOf hidx h) k
 
 variable (P) in
 /-- **The size on `R` of the decorations, bounded and computed**: the number of shapes times
 `N M 2^(B + 1)`, for `N` the bound on the components, `M` the length of the longest clause and
-`B` the bound on the heights of the shapes (`shapeHeightOf`). -/
+`B` the bound on the heights on `R` of the shapes (`shapeHeightOf`). -/
 def decorationSizeOf (idx : List ι) : Nat :=
   shapeCountOf P idx *
     (componentBoundOf P idx * maxPositions P idx * 2 ^ (shapeHeightOf P idx + 1))
@@ -349,10 +362,11 @@ def decorationSizeOf (idx : List ι) : Nat :=
 `decorationSizeOf P idx`**, when `idx` holds every index (`sizeOnR_decorations_le`). -/
 theorem sizeOnR_decorations_le_decorationSizeOf [DecidableEq Symbol] [Fintype ι]
     [Fintype (Shape P R I)] {idx : List ι} (hidx : ∀ j, j ∈ idx) (hI : PartnerSet P R I)
-    (hc : ¬ HasInnerCycle P R I) : sizeOnR (decorations P R I) R ≤ decorationSizeOf P idx :=
-  Nat.le_trans (sizeOnR_decorations_le
+    (hc : ¬ HasInnerCycle P R I) : sizeOnR (decorations P R I) R ≤ decorationSizeOf P idx := by
+  classical
+  exact Nat.le_trans (sizeOnR_decorations_le
       (fun _ hΓ v => card_innerComponent_le_componentBoundOf hidx hI hc hΓ v)
-      (fun j => length_le_maxPositions (hidx j)) (shapeHeight_le_shapeHeightOf hidx hI hc))
+      (fun j => length_le_maxPositions (hidx j)) (maxHeightOnR_shape_le_shapeHeightOf hidx hI hc))
     (Nat.mul_le_mul_right _ (card_shape_le_shapeCountOf hidx hI hc))
 
 end Matchings
