@@ -1,3 +1,5 @@
+import Mathlib.Basic.Finite.Prod
+import Mathlib.Basic.Finite.Sigma
 import Mathlib.CategoryTheory.Sums.Basic
 import Mathlib.Data.Fintype.BigOperators
 import TranscendentalSyntaxMathlib.Algebra.GroupoidPolynomials
@@ -15,7 +17,8 @@ groupoid `X` over `I`, given by its functor `p : X ⥤ I`.
   morphisms `(β, ξ)`, a morphism `β : b → b'` of shapes with morphisms `ξ_s : x_s → x'_t` for
   `t = β_* s` that satisfy condition (†), `p(ξ_s) ω_s = ω'_t polin(β_s)`. `Extension.instGroupoid`:
   they form a groupoid, composed by `(β'β, (ξ'_{β_* s} ξ_s)_s)`, with the identities
-  `(id_b, (id_{x_s})_s)` and the inverses `(β⁻¹, (ξ⁻¹_{β⁻¹_* t})_t)`. `Extension.proj`: the
+  `(id_b, (id_{x_s})_s)` and the inverses `(β⁻¹, (ξ⁻¹_{β⁻¹_* t})_t)`. `Extension.finite_hom`: its
+  hom-sets are finite when those of the shapes and of `X` are. `Extension.proj`: the
   projection `(b, x) ↦ polout(b)`, `(β, ξ) ↦ polout(β)`, which makes it a groupoid over `J`.
 * `Extension.mapFunctor F G a`: the extension `Ext_F(G, a)` of a map `(G, a)` over `I`,
   `(b, x) ↦ (b, (G x_s, a_{x_s} ω_s)_s)` and `(β, ξ) ↦ (β, (G ξ_s)_s)`, a map over `J` with the
@@ -258,6 +261,20 @@ theorem mk_eq_mk_of_frame {b : F.Shape} {x : F.leaves.obj b → Y}
     {ω ω' : ∀ s, F.input.obj (F.leaf b s) ⟶ p.obj (x s)} (h : ∀ s, ω s = ω' s) :
     (⟨b, x, ω⟩ : F.Extension p) = ⟨b, x, ω'⟩ := by
   rw [funext h]
+
+/-- The extension has finite hom-sets when the shapes and `Y` have. -/
+theorem finite_hom (hY : ∀ y y' : Y, Finite (y ⟶ y')) (hS : ∀ b b' : F.Shape, Finite (b ⟶ b'))
+    (e e' : F.Extension p) : Finite (e ⟶ e') := by
+  have := hS e.shape e'.shape
+  have := hY
+  exact Finite.of_injective (fun f : Hom e e' =>
+      (⟨f.shape, fun s => f.obj s _ rfl⟩ :
+        Σ β : e.shape ⟶ e'.shape, ∀ s, e.obj s ⟶ e'.obj (F.leaves.map β s)))
+    fun f g h => by
+      obtain ⟨β, ξ, c⟩ := f
+      obtain ⟨β', ξ', c'⟩ := g
+      obtain ⟨rfl, h'⟩ := Sigma.mk.inj_iff.1 h
+      exact Hom.ext rfl fun s => congrFun (eq_of_heq h') s
 
 variable (F p) in
 /-- **The projection** `Ext_F(X) → J`, `(b, x) ↦ polout(b)` and `(β, ξ) ↦ polout(β)`

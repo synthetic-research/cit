@@ -3,9 +3,9 @@ import TranscendentalSyntaxMathlib.ContractionSystems.TypedSets
 /-!
 # Coherence does not give locality
 
-The Proposition "Coherence does not give locality", being placed in Paper II Section 3, part (1):
-the system `C_e` satisfies the axioms (C1), (C2) and (C4) and the conditions (U) and (R) of
-Paper II (Algebra) at main 1bc4e5e9, Definition 3.1 (ALG-013), but not the axiom (C3).
+Paper II (Algebra) at main c21fa109, Proposition 3.16 (*Coherence does not give locality*,
+ALG-145), part (1): the system `C_e` satisfies the axioms (C1), (C2) and (C4) and the conditions
+(U) and (R) of Definition 3.1 (ALG-013), but not the axiom (C3).
 
 * `annihilatingSystem k Pos`: the system `C_e`, on the types `a⁺`, `a⁻` and `e`, with one
   configuration on each typed set and the union as product; it contracts a typed set along a
@@ -114,8 +114,8 @@ noncomputable def annihilatingWeight (C : TypedSet WitnessType Pos) (N : Finset 
   if Annihilates C N then 0 else 1
 
 variable (Pos) in
-/-- **The system `C_e`** of the Proposition "Coherence does not give locality", being placed in
-Paper II Section 3: the types `a⁺`, `a⁻` and `e`, one configuration on each typed set, the union
+/-- **The system `C_e`** of Proposition 3.16 (*Coherence does not give locality*): the types
+`a⁺`, `a⁻` and `e`, one configuration on each typed set, the union
 as product, and the contraction of `C` along a matching `N` equal to `0` when `N` is nonempty and
 the positions left outside `⋃N` are nonempty and all of type `e`, and otherwise to the typed set
 left. -/
@@ -200,8 +200,8 @@ theorem annihilatingSystem_contract_plusMinus_mul {p q r : Pos} (hpr : p ≠ r) 
     obtain rfl : x = r := hx.1.resolve_left hx.2
     simp [plusMinus, TypedSet.union, TypedSet.single, hpr.symm, hqr.symm]
 
-/-- The computation of **Coherence does not give locality** (1), being placed in Paper II
-Section 3: along the pair `N` of `[a⁺, a⁻]`, `([a⁺, a⁻] [e])/N = 0` while
+/-- The computation of **Proposition 3.16(1)**: along the pair `N` of `[a⁺, a⁻]`,
+`([a⁺, a⁻] [e])/N = 0` while
 `([a⁺, a⁻]/N) [e] = [e]`. -/
 theorem annihilatingSystem_contract_mul_ne {p q r : Pos} (hpr : p ≠ r) (hqr : q ≠ r) :
     (annihilatingSystem k Pos).contract
@@ -213,8 +213,8 @@ theorem annihilatingSystem_contract_mul_ne {p q r : Pos} (hpr : p ≠ r) (hqr : 
   rw [annihilatingSystem_contract_plusMinus, Finsupp.mapDomain_single, annihilatingSystem_mul,
     TypedSet.empty_union]
 
-/-- **Coherence does not give locality** (1), the failure of (C3), being placed in Paper II
-Section 3: with three distinct positions, `C_e` is not local. -/
+/-- **Proposition 3.16(1)**, the failure of (C3): with three distinct positions, `C_e` is not
+local. -/
 theorem annihilatingSystem_not_local {p q r : Pos} (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
     ¬ (annihilatingSystem k Pos).Local := by
   intro h
@@ -250,10 +250,9 @@ theorem annihilatingSystem_local_iff :
           · exact disjoint_left.1 hdisj (h' ▸ hy) hr
       rw [TypedSet.eq_empty_of_positions_eq_empty hC', TypedSet.union_empty]
 
-/-- **Coherence does not give locality** (1), being placed in Paper II Section 3: `C_e` satisfies
-the axioms (C1), (C2) and (C4) and the conditions (U) and (R) of Paper II (Algebra) at main
-1bc4e5e9, Definition 3.1 (ALG-013), but not the axiom (C3), when `Pos` has three distinct
-elements. -/
+/-- **Proposition 3.16(1)** (*Coherence does not give locality*): `C_e` satisfies the axioms
+(C1), (C2) and (C4) and the conditions (U) and (R) of Definition 3.1 (ALG-013), but not the
+axiom (C3), when `Pos` has three distinct elements. -/
 theorem annihilatingSystem_axioms {p q r : Pos} (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) :
     (annihilatingSystem k Pos).TypesKept ∧ (annihilatingSystem k Pos).Natural ∧
       (annihilatingSystem k Pos).Staged ∧ (annihilatingSystem k Pos).Unitary ∧

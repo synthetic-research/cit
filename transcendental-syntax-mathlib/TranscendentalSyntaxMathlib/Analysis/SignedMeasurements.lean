@@ -4,29 +4,31 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Measurements of any sign
 
-Paper II (Algebra), Proposition 7.17 (ALG-122), *Measurements of any sign*, at
-3944f494: a measurement `m` with values of any sign, with a power bound `|m(x)| ≤ C x ^ α` near
-`0`, that merging of parallel edges keeps with absolute convergence, is `-c log(1 - x)` on
-`(0, 1)` (`Words.measurements_any_sign_real`). As the paper remarks after the proof, the proof
-holds for values in a real Banach space, with the conclusion `m(x) = -log(1 - x) v`
-(`Words.measurements_any_sign`). The core theorem (`Words.eq_neg_log_smul_of_merging`) assumes
+Paper II (Algebra) at main c21fa109, Corollary 7.26 (*Measurements of any sign*, ALG-122), by its
+second proof, in Appendix A.5: a measurement `m` with values of any sign, with a power bound
+`|m(x)| ≤ C x ^ α` near `0`, that merging of parallel edges keeps with absolute convergence, is
+`-c log(1 - x)` on `(0, 1)` (`Words.measurements_any_sign_real`). As the paper remarks before
+that proof, the proof holds for values in a real Banach space, with the conclusion
+`m(x) = -log(1 - x) v` (`Words.measurements_any_sign`). The core theorem
+(`Words.eq_neg_log_smul_of_merging`) assumes
 less: the identity of two edges only near `0`, written as a sum over letter counts with the
 numbers `L(i, j)`; the identity of `k` edges of equal weight only for infinitely many `k` at
 each point, written as a sum over lengths with the numbers `M_k(n)`; and both with unconditional
 convergence only.
 
-The steps are the paper's, except the derivative at `0`:
+The steps are those of the second proof:
 - the defect `m(a + b) - m(a) - m(b)` is the sum over the words with both letters, at most
   `16 K (a b) ^ β` when `‖m(y)‖ ≤ K y ^ β` near `0` (`Words.norm_defect_le`); the bound
   `L(i, j) ≤ 2 ^ (i + j)` is enough here, in place of the paper's binomial bound;
 - the exponent rises by halving (`Words.exists_norm_le_rpow`), by a fixed step `α / 2`, which
   avoids the paper's case `2 β = 1`, until it passes `1 / 2`; then the linear bound
   `‖m(y)‖ ≤ K y` follows (`Words.exists_norm_le_mul`);
-- the derivative at `0`: the paper builds the limit `A(x)` of `2 ^ r m(2 ^ -r x)`, proves it
-  additive and then linear. Here instead the quotients `m(y) / y` satisfy a Cauchy estimate
+- the derivative at `0`: the quotients `m(y) / y` satisfy a Cauchy estimate
   (`Words.norm_quotient_sub_le`) from chains of equal steps and the defect bound, so they
   converge as `y → 0` (`Words.exists_tendsto_quotient`);
-- the logarithm, by Tannery's theorem, as in Proposition 7.16 (`Words.eq_neg_log_smul`).
+- the logarithm, by Tannery's theorem, as in the proof of Proposition 7.19 (ALG-111)
+  (`Words.eq_neg_log_smul`), in place of the second proof's bound through
+  `sup_{t ≤ y} |g(t)| / t`.
 
 Uses `Words.PrimitiveCycle`, `Words.weight`, `Words.weight_const`,
 `Words.weight_eq_letterCounts`, `Words.binaryCycleCount`, `Words.binaryCycleCount_left`,
@@ -420,11 +422,12 @@ theorem exists_tendsto_quotient [CompleteSpace E] (m : ℝ → E) {x₁ K K₂ :
     _ < ε := by linarith
 
 
-/-- **Measurements of any sign**, the core of Paper II (Algebra), Proposition 7.17 (ALG-122),
-at 3944f494, with values in a real Banach space and with weaker hypotheses: the
-identity of two edges is assumed only near `0`, the identity of `k` edges of equal weight only
-for infinitely many `k` at each point, and both only with unconditional convergence. With the
-power bound `‖m(y)‖ ≤ C y ^ α` near `0`, `m(x) = -log(1 - x) v` on `(0, 1)`. -/
+/-- **Measurements of any sign**, the core of the second proof of Paper II (Algebra) at main
+c21fa109, Corollary 7.26 (ALG-122), with values in a real Banach space and with weaker
+hypotheses: the identity of two edges is assumed only near `0`, the identity of `k` edges of
+equal weight only for infinitely many `k` at each point, and both only with unconditional
+convergence. With the power bound `‖m(y)‖ ≤ C y ^ α` near `0`, `m(x) = -log(1 - x) v` on
+`(0, 1)`. -/
 theorem eq_neg_log_smul_of_merging [CompleteSpace E] (m : ℝ → E) {C α x₀ : ℝ}
     (hα : 0 < α) (hx₀ : 0 < x₀)
     (hD : ∀ y, 0 < y → y ≤ x₀ → ‖m y‖ ≤ C * y ^ α)
@@ -508,8 +511,8 @@ theorem eq_neg_log_smul_of_merging [CompleteSpace E] (m : ℝ → E) {C α x₀ 
   exact ⟨v, fun x hx0 hx1 => eq_neg_log_smul m hx₁0 hlin hv hx0 hx1 (hk x hx0 hx1)⟩
 
 
-/-- **Measurements of any sign**, Paper II (Algebra), Proposition 7.17 (ALG-122), at
-3944f494, for values in a real Banach space, as the paper remarks after its proof. Let
+/-- **Measurements of any sign**, Paper II (Algebra) at main c21fa109, Corollary 7.26 (ALG-122),
+for values in a real Banach space, as the paper remarks before its second proof. Let
 `m : (0, 1) → E` satisfy `‖m(y)‖ ≤ C y ^ α` for `0 < y ≤ x₀`, and keep the measurement when `k`
 parallel edges of weights `w₁, …, w_k` in `(0, 1)` with a sum less than `1` are merged, for every
 `k ≥ 2`: the sum of `m` over the primitive words up to rotation, at their weights, converges
@@ -555,8 +558,8 @@ theorem measurements_any_sign [CompleteSpace E] (m : ℝ → E) {C α x₀ : ℝ
 
 end Banach
 
-/-- **Measurements of any sign**, Paper II (Algebra), Proposition 7.17 (ALG-122), at
-3944f494, as stated there. Let `m : (0, 1) → ℝ` satisfy `|m(x)| ≤ C x ^ α` for `0 < x ≤ x₀`.
+/-- **Measurements of any sign**, Paper II (Algebra) at main c21fa109, Corollary 7.26 (ALG-122),
+as stated there. Let `m : (0, 1) → ℝ` satisfy `|m(x)| ≤ C x ^ α` for `0 < x ≤ x₀`.
 Suppose that, for every `k ≥ 2` and all weights `w₁, …, w_k` in `(0, 1)` with a sum less than
 `1`, the sum of `m` over the primitive words up to rotation, at their weights, converges
 absolutely and equals `m(w₁ + ⋯ + w_k)`. Then `m(x) = -c log(1 - x)` on `(0, 1)` for some real
