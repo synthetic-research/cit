@@ -3,36 +3,36 @@ import TranscendentalSyntaxMathlib.ContractionSystems.OrderTwoOperators
 /-!
 # The flow at a value of the parameter, and the coefficients of the flow
 
-Paper II (Algebra) at main 1bc4e5e9: the algebra behind Theorem 4.12, *Contraction flow*
-(ALG-038), parts (1) and (3), and behind Corollary 4.13, *One pair at a time* (ALG-039), for any
+Paper II (Algebra) at main c21fa109: the algebra behind Theorem 4.18, *Contraction flow*
+(ALG-038), parts (1) and (3), and behind Corollary 4.19, *One pair at a time* (ALG-039), for any
 linear operator on a commutative algebra. `ContractionFlow.lean` applies it to the contraction
 operators of a linear contraction system.
 
 * `flowAt T S`: the flow at a value of the parameter, `Φ_T(S) = log(e^T e^S)` with `e^T` applied
   coefficientwise; for the operator `D_τ` of a parameter vector `τ` with values in the field it is
   the paper's `Φ_τ(S)`.
-* **Theorem 4.12(1)**: `flowAt_zero`, `Φ_0(S) = S`; `flowAt_flowAt`, `Φ_T(Φ_{T'}(S)) =
+* **Theorem 4.18(1)**: `flowAt_zero`, `Φ_0(S) = S`; `flowAt_flowAt`, `Φ_T(Φ_{T'}(S)) =
   Φ_{T + T'}(S)` for commuting locally nilpotent operators; `flowAt_smul_flowAt_smul`, the case
   of two multiples of one operator, which commute. Order two is not used.
-* `seriesLog_map_coefficientwise_locExp`: **Theorem 4.12(3)** for a ring homomorphism `φ`:
+* `seriesLog_map_coefficientwise_locExp`: **Theorem 4.18(3)** for a ring homomorphism `φ`:
   `log φ(e^T e^S) = φ Φ_T(S)`, since `φ` applied coefficientwise commutes with the logarithm;
   `coefficientwise_toLinearMap`: an algebra homomorphism applied coefficientwise is the ring
   homomorphism it induces on the series.
 * `paramCoeff j F`: the coefficient of `τʲ` of a series in `z` whose coefficients are series in a
   formal parameter `τ`; for the flow `Φ_τ(S)` of `OrderTwoOperators.lean` it is `Φ^(j)` of
-  Corollary 4.13. It is additive, and the coefficient of a product is a convolution
+  Corollary 4.19. It is additive, and the coefficient of a product is a convolution
   (`paramCoeff_mul`).
-* **Corollary 4.13**: `paramCoeff_zero_flow`, `Φ^(0) = S`; `OrderAtMostTwo.paramCoeff_succ_flow`,
+* **Corollary 4.19**: `paramCoeff_zero_flow`, `Φ^(0) = S`; `OrderAtMostTwo.paramCoeff_succ_flow`,
   the recursion `(j + 1) Φ^(j+1) = T Φ^(j) + ½ ∑_{i + i' = j} {Φ^(i), Φ^(i')}`, from the flow
   equation by comparing the coefficients of `τʲ`; for a locally nilpotent `T`,
   `finite_support_coeff_paramCoeff_flow`, only finitely many `Φ^(j)` are nonzero in each degree in
   `z`, and `flowAt_eq_finsum`, `Φ_T(S) = ∑_j Φ^(j)`.
 * `exists_polynomial_heatFlow` and `exists_polynomial_flow`: for a locally nilpotent `T`, the
-  coefficients of `e^{τ T} e^S` and of `Φ_τ(S)` are polynomials in `τ`, as Theorem 4.12(2)
-  states, and their values at `τ = 1` are `e^T e^S` and `Φ_T(S)`: the step "so it is a polynomial
-  in `τ`, and so is the coefficient of its logarithm; at `τ = 1` ..." of the proof of
-  Corollary 4.13. The logarithm commutes with the two ring homomorphisms from the polynomials,
-  into the series in `τ` and to the value at `1`.
+  coefficients of `e^{τ T} e^S` and of `Φ_τ(S)` are polynomials in `τ`, as Theorem 4.18(2)
+  states, and their values at `τ = 1` are `e^T e^S` and `Φ_T(S)`: the steps "a polynomial in
+  `τ`, as noted before the theorem" and "its value at `τ = 1` is that of `Φ_{1_B}(S)`" of the
+  proof of Corollary 4.19. The logarithm commutes with the two ring homomorphisms from the
+  polynomials, into the series in `τ` and to the value at `1`.
 * `LocallyNilpotent.smul`, `LocallyNilpotent.conj`, `linearEquiv_conj_mul`, `commute_conj`,
   `conj_pow_apply` and `locExp_conj`: multiples and conjugates of locally nilpotent operators, and
   the exponential of a conjugate.
@@ -111,7 +111,7 @@ section FlowAt
 
 variable {k : Type*} [Field k] {A : Type*} [CommRing A] [Module k A] [Algebra ℚ A]
 
-/-- **The flow at a value of the parameter** (Theorem 4.12, ALG-038): `Φ_T(S) = log(e^T e^S)`,
+/-- **The flow at a value of the parameter** (Theorem 4.18, ALG-038): `Φ_T(S) = log(e^T e^S)`,
 with `e^T` applied coefficientwise. For the operator `D_τ` of a parameter vector `τ` with values in
 the field it is the paper's `Φ_τ(S)`. -/
 noncomputable def flowAt (T : Module.End k A) (S : PowerSeries A) : PowerSeries A :=
@@ -136,12 +136,12 @@ theorem seriesExp_flowAt (hT : LocallyNilpotent T) (h1 : T 1 = 0) {S : PowerSeri
     seriesExp (flowAt T S) = coefficientwise (locExp T) (seriesExp S) :=
   seriesExp_seriesLog (constantCoeff_coefficientwise_locExp hT h1 (constantCoeff_seriesExp hS))
 
-/-- **Theorem 4.12(1)** (Paper II at main 1bc4e5e9, ALG-038), the first identity: `Φ_0(S) = S`. -/
+/-- **Theorem 4.18(1)** (Paper II at main c21fa109, ALG-038), the first identity: `Φ_0(S) = S`. -/
 theorem flowAt_zero {S : PowerSeries A} (hS : constantCoeff S = 0) :
     flowAt (0 : Module.End k A) S = S := by
   rw [flowAt, locExp_zero, coefficientwise_one, seriesLog_seriesExp hS]
 
-/-- **Theorem 4.12(1)** (Paper II at main 1bc4e5e9, ALG-038), the composition, for operators:
+/-- **Theorem 4.18(1)** (Paper II at main c21fa109, ALG-038), the composition, for operators:
 `Φ_T(Φ_{T'}(S)) = Φ_{T + T'}(S)` for commuting locally nilpotent operators `T` and `T'`, with
 `T'(1) = 0`, since `e^T e^{T'} = e^{T + T'}`. Order two is not used. -/
 theorem flowAt_flowAt [CharZero k] (hT : LocallyNilpotent T) (hT' : LocallyNilpotent T')
@@ -151,7 +151,7 @@ theorem flowAt_flowAt [CharZero k] (hT : LocallyNilpotent T) (hT' : LocallyNilpo
     ← locExp_add_of_commute hT hT' hc]
   rfl
 
-/-- **Theorem 4.12(1) along one operator** (Paper II at main 1bc4e5e9, ALG-038):
+/-- **Theorem 4.18(1) along one operator** (Paper II at main c21fa109, ALG-038):
 `Φ_{s T}(Φ_{t T}(S)) = Φ_{(s + t) T}(S)` for a locally nilpotent `T` with `T(1) = 0`, since `s T`
 and `t T` commute; no commutation is assumed. -/
 theorem flowAt_smul_flowAt_smul [CharZero k] (hT : LocallyNilpotent T) (h1 : T 1 = 0) (s t : k)
@@ -160,7 +160,7 @@ theorem flowAt_smul_flowAt_smul [CharZero k] (hT : LocallyNilpotent T) (h1 : T 1
   rw [flowAt_flowAt (hT.smul s) (hT.smul t) (by rw [LinearMap.smul_apply, h1, smul_zero])
     (((Commute.refl T).smul_left s).smul_right t) hS, add_smul]
 
-/-- **Theorem 4.12(3)** (Paper II at main 1bc4e5e9, ALG-038), for a ring homomorphism `φ`:
+/-- **Theorem 4.18(3)** (Paper II at main c21fa109, ALG-038), for a ring homomorphism `φ`:
 `log φ(e^T e^S) = φ Φ_T(S)`, with `φ` applied coefficientwise, which commutes with the
 logarithm. -/
 theorem seriesLog_map_coefficientwise_locExp {A' : Type*} [CommRing A'] [Algebra ℚ A']
@@ -192,8 +192,8 @@ section Coefficients
 variable {A : Type*} [CommRing A]
 
 /-- The coefficient of `τʲ` of a series in `z` whose coefficients are series in a formal parameter
-`τ`, read in each degree in `z`. For the flow `Φ_τ(S)` it is `Φ^(j)` of Corollary 4.13
-(Paper II at main 1bc4e5e9, ALG-039). -/
+`τ`, read in each degree in `z`. For the flow `Φ_τ(S)` it is `Φ^(j)` of Corollary 4.19
+(Paper II at main c21fa109, ALG-039). -/
 noncomputable def paramCoeff (j : ℕ) (F : PowerSeries (PowerSeries A)) : PowerSeries A :=
   PowerSeries.mk fun n => coeff j (coeff n F)
 
@@ -273,7 +273,7 @@ theorem paramCoeff_fusionBracket (T : Module.End k A) (j : ℕ) (F G : PowerSeri
 
 variable [Algebra ℚ A] {T : Module.End k A}
 
-/-- **Corollary 4.13** (Paper II at main 1bc4e5e9, ALG-039), the start: `Φ^(0) = S`, for an
+/-- **Corollary 4.19** (Paper II at main c21fa109, ALG-039), the start: `Φ^(0) = S`, for an
 operator `T` with `T(1) = 0`: at `τ = 0` the flow is `log e^S`. -/
 theorem paramCoeff_zero_flow (h1 : T 1 = 0) {S : PowerSeries A} (hS : constantCoeff S = 0) :
     paramCoeff 0 (flow T S) = S := by
@@ -285,10 +285,10 @@ theorem paramCoeff_zero_flow (h1 : T 1 = 0) {S : PowerSeries A} (hS : constantCo
     simp
   rw [paramCoeff_zero, flow, map_seriesLog _ hU, hG, seriesLog_seriesExp hS]
 
-/-- **Corollary 4.13** (Paper II at main 1bc4e5e9, ALG-039), the recursion, for an operator `T` of
+/-- **Corollary 4.19** (Paper II at main c21fa109, ALG-039), the recursion, for an operator `T` of
 order at most two: with `Φ_τ(S) = ∑_j τʲ Φ^(j)`,
 `(j + 1) Φ^(j+1) = T Φ^(j) + ½ ∑_{i + i' = j} {Φ^(i), Φ^(i')}`. It is the flow equation of
-Theorem 4.12(2) (`OrderAtMostTwo.flow_equation`), read at the coefficient of `τʲ`. -/
+Theorem 4.18(2) (`OrderAtMostTwo.flow_equation`), read at the coefficient of `τʲ`. -/
 theorem OrderAtMostTwo.paramCoeff_succ_flow (h : OrderAtMostTwo T) {S : PowerSeries A}
     (hS : constantCoeff S = 0) (j : ℕ) :
     (j + 1) • paramCoeff (j + 1) (flow T S) =
@@ -338,7 +338,7 @@ theorem exists_polynomial_heatFlow (hT : LocallyNilpotent T) (G : PowerSeries A)
 
 /-- For a locally nilpotent `T` with `T(1) = 0`, the coefficients of the flow `Φ_τ(S)` are
 polynomials in `τ`, and their values at `τ = 1` are the coefficients of `Φ_T(S) = log(e^T e^S)`
-(the proof of Corollary 4.13, ALG-039). The logarithm commutes with the inclusion of the
+(the proof of Corollary 4.19, ALG-039). The logarithm commutes with the inclusion of the
 polynomials into the series in `τ` and with the value at `1`, both ring homomorphisms. -/
 theorem exists_polynomial_flow (hT : LocallyNilpotent T) (h1 : T 1 = 0) {S : PowerSeries A}
     (hS : constantCoeff S = 0) :
@@ -359,7 +359,7 @@ theorem exists_polynomial_flow (hT : LocallyNilpotent T) (h1 : T 1 = 0) {S : Pow
   · rw [map_seriesLog _ hU, hU₂]
     rfl
 
-/-- **Corollary 4.13** (Paper II at main 1bc4e5e9, ALG-039), finiteness: for a locally nilpotent
+/-- **Corollary 4.19** (Paper II at main c21fa109, ALG-039), finiteness: for a locally nilpotent
 `T` with `T(1) = 0`, in each degree in `z` only finitely many `Φ^(j)` are nonzero. -/
 theorem finite_support_coeff_paramCoeff_flow (hT : LocallyNilpotent T) (h1 : T 1 = 0)
     {S : PowerSeries A} (hS : constantCoeff S = 0) (n : ℕ) :
@@ -370,7 +370,7 @@ theorem finite_support_coeff_paramCoeff_flow (hT : LocallyNilpotent T) (h1 : T 1
     Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coeff_coe] at hj
   exact Polynomial.mem_support_iff.2 hj
 
-/-- **Corollary 4.13** (Paper II at main 1bc4e5e9, ALG-039), the value at one: for a locally
+/-- **Corollary 4.19** (Paper II at main c21fa109, ALG-039), the value at one: for a locally
 nilpotent `T` with `T(1) = 0`, `Φ_T(S) = ∑_j Φ^(j)`, a finite sum in each degree in `z`
 (`finite_support_coeff_paramCoeff_flow`). -/
 theorem flowAt_eq_finsum (hT : LocallyNilpotent T) (h1 : T 1 = 0) {S : PowerSeries A}
