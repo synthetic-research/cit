@@ -31,8 +31,9 @@ flows of the words of `f + S` finitely many, up to renaming (`coversWords_flowAn
   variables (`mem_vars_rotationFlow_one`), so each condition on `f` is the condition on `f + S`.
 
 Readings: "linear" is the core's `ResourceOverlay.Linear`, in which no variable occurs twice, and
-the set of variables of `t` is the list `t.vars`, read with membership. The paragraph after the
-corollary also settles more flows by rows 13 to 15; those are not formalised here.
+the set of variables of `t` is the list `t.vars`, read with membership. The statements hold for
+every set `R` that contains `b`; the paper's is `{b}`. The paragraph after the corollary also
+settles more flows by rows 13 to 15; those are not formalised here.
 
 Uses, from the core: `Clause`; `Literal` with `Complementary`; `Term` with `vars` and `Absent`;
 `ResourceOverlay.Linear`; `ResourceInteraction.programme`. From this package:
@@ -47,8 +48,8 @@ Uses, from the core: `Clause`; `Literal` with `Complementary`; `Term` with `vars
 (`OneSymbol.uniformHeight_iff_words`) and `Width/FlowAndSwap.lean` (`flowAndSwap`,
 `rotationFlow_one`, `one_flow_and_swap`). From Mathlib: `Fintype`. From Lean's library, besides
 the rules of equality and of the connectives: `decide` with `of_decide_eq_false` and
-`Decidable.of_not_not`, `Option.some.inj`, `Option.some_ne_none`, `List.mem_append` and
-`List.mem_singleton`.
+`Decidable.of_not_not`, `true` and `false`, `Option.some` with `Option.some.inj` and
+`Option.some_ne_none`, `List.mem_append` and `List.mem_singleton`.
 -/
 
 namespace Contraction
@@ -61,7 +62,9 @@ universe u v
 variable {ι : Type u} {Symbol : Type v} {R : Symbol → Prop} {b : Symbol}
   {E : ι → Term Symbol × Term Symbol}
 
-/-- **The positions of a two-literal programme**: its positions on `R` are `0` and `1`. -/
+/-- **The positions of a two-literal programme**: its positions on `R` are `0` and `1`. This is the
+field `only` of `oneSymbol_flowsOn` (`Width/RouteFlows.lean`), with the same proof, in a form that
+does not ask that `R` hold `b`. -/
 theorem positionOn_flowsOn {i : ι} {k : Nat} (h : PositionOn (programme (flowsOn b E)) R i k) :
     k = 0 ∨ k = 1 := by
   obtain ⟨a, ha, -⟩ := h
