@@ -7,8 +7,8 @@ import TranscendentalSyntaxMathlib.Algebra.PowerSeries
 
 Paper II (Algebra) at main 2318641a, Section 5.2: Theorem 5.7, *Staging adds multiplicities*
 (ALG-047), and Corollary 5.8, *Execution is an action of multiplicities* (ALG-048), proved from
-the operator facts that the proof of the theorem used at main e8453b24; at 2318641a that proof
-goes through Theorem 5.6(1) (ALG-340), the selection law, instead. The linear contraction
+the operator facts of the proof of Theorem 5.6 at main 1bc4e5e9, its number there; at
+2318641a the proof goes through Theorem 5.6(1), the selection law (ALG-340). The linear contraction
 systems of Definition 3.1 (ALG-013) that satisfy (C1) and (C4) satisfy these facts by Lemma 5.5
 (ALG-046):
 `TranscendentalSyntaxMathlib/ContractionSystems/SelectedContractions.lean` derives them there
@@ -20,7 +20,7 @@ selection `σ_R(τ, B)`: it requires `R ∩ 𝕋_B` and marks a forced complemen
 `[f ∈ B]` and a free one with `τ_f`, so that
 `E_{(τ,B),R} = E_{σ_R(τ,B)} = cp_{B,R} e^{D_{(τ,B),R}}` with `D_{(τ,B),R} = D^forced_B + D^free_τ`.
 
-* `mul_locExp_mul_mul_locExp`: the core of the proof of Theorem 5.7 at main e8453b24. If an
+* `mul_locExp_mul_mul_locExp`: the core of the proof of Theorem 5.6 at main 1bc4e5e9. If an
   operator `X` acts as `D'` on the image of `p`, and `D'` commutes with `p` and with `D`, then
   `(p' e^X) (p e^D) = (p' p) e^{D' + D}`.
 * `MultiplicityOperators`: the forced part `D^forced_B`, the free part `D^free_τ` (additive in the
@@ -88,11 +88,11 @@ theorem locExp_mul_eq_of_mul_eq {X D p : Module.End k V} (hX : LocallyNilpotent 
   refine locExp_apply_congr hX hD fun n => ?_
   rw [← mul_apply_eq_comp, pow_mul_eq_of_mul_eq h hc n, mul_apply_eq_comp]
 
-/-- **The core of the proof of Theorem 5.7** (ALG-047), steps 3 and 4 of the proof printed at main
-e8453b24. Let `X` act as `D'` on the image of `p`, where `D'` commutes with `p` and with
-`D`. Then `(p' e^X) (p e^D) = (p' p) e^{D' + D}`: on the image of the first projection the
-second stage acts as `D'`, which moves past the first projection and adds to the first
-contraction operator. -/
+/-- **The core of the proof of Theorem 5.7** (ALG-047), steps 3 and 4 of the proof of Theorem 5.6
+at main 1bc4e5e9, *The second stage on V* and *Moving the projection*. Let `X` act as `D'` on
+the image of `p`, where `D'` commutes with `p` and with `D`. Then
+`(p' e^X) (p e^D) = (p' p) e^{D' + D}`: on the image of the first projection the second stage acts
+as `D'`, which moves past the first projection and adds to the first contraction operator. -/
 theorem mul_locExp_mul_mul_locExp [CharZero k] {X D D' p p' : Module.End k V}
     (hX : LocallyNilpotent X) (hD : LocallyNilpotent D) (hD' : LocallyNilpotent D')
     (hXp : X * p = D' * p) (hpD' : Commute D' p) (hDD' : Commute D' D) :
@@ -109,7 +109,7 @@ end Exponential
 /-! ## The operators of multiplicities -/
 
 /-- **The operators of multiplicities** (Paper II at main 2318641a, Definition 5.4 (ALG-045) and the
-facts of Lemma 5.5 (ALG-046) that the proof of Theorem 5.7 (ALG-047) at main e8453b24 uses, in
+facts of Lemma 5.5 (ALG-046) that the proof of Theorem 5.6 (ALG-047) at main 1bc4e5e9 uses, in
 the case `(τ, B), R`, which the paper states as the selection `σ_R(τ, B)`), on a vector space `V`
 over `k`, for a fixed requirement set `R`:
 
@@ -169,8 +169,8 @@ theorem expectation_zero_empty : O.expectation 0 ∅ = 1 := by
   rw [expectation, operator, O.forced_empty, map_zero, add_zero, locExp_zero, O.project_empty,
     one_mul]
 
-/-- **Theorem 5.7** (Paper II at main 2318641a, ALG-047), *Staging adds multiplicities*:
-`E_{(τ',B'),R} E_{(τ,B),R} = E_{(τ + τ', B ∪ B'),R}`, by the proof printed at main e8453b24: on
+/-- **Theorem 5.7** (Paper II at main 2318641a, ALG-047), *Staging adds multiplicities*, by the
+proof of Theorem 5.6 at main 1bc4e5e9: `E_{(τ',B'),R} E_{(τ,B),R} = E_{(τ + τ', B ∪ B'),R}`; on
 the image of `cp_{B,R}` the second stage acts as `D' = D^forced_{B' ∖ B} + D^free_{τ'}`, which
 commutes with `cp_{B,R}` and with `D_{(τ,B),R}`, and `D' + D_{(τ,B),R} = D_{(τ + τ', B ∪ B'),R}`. -/
 theorem expectation_mul_expectation [CharZero k] (τ τ' : M) (B B' : Set Sym) :
