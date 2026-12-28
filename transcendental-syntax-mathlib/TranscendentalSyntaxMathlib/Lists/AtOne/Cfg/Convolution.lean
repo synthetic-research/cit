@@ -25,7 +25,9 @@ exponential `Σ_n x^n / n!` sends sums of commuting elements to products.
   exponential (`KarCfg.map_convExp`).
 * **Composing** first with a morphism of comonoids, or last with a morphism of monoids, keeps the
   exponential (`KarCfg.precomp_convExp`, `KarCfg.postcomp_convExp`); composing first or last with
-  any morphism keeps sums and multiples (`KarCfg.precompAddHom`, `KarCfg.postcompAddHom`).
+  any morphism is an additive map (`KarCfg.precompAddHom`, `KarCfg.postcompAddHom`), and composing
+  last also keeps the sums of families and the multiples (`KarCfg.postcompAddHom_convSum`,
+  `KarCfg.postcompAddHom_smul`).
 
 Package declarations used: `Convolution.postcomp`, `Convolution.precomp` (from
 `Algebra/Convolution.lean`); `CalculusCfg.sum` (from `Lists/AtOne/Cfg/Category.lean`);
@@ -227,7 +229,7 @@ theorem smul_convSum {ι : Type*} (c : ℝ≥0∞) (f : ι → Conv M N) :
 theorem zero_eq_convSum : (0 : Conv M N) = convSum (PEmpty.elim : PEmpty.{1} → Conv M N) :=
   (convSum_of_isEmpty _).symm
 
-/-- **Composing first** with any morphism keeps sums and multiples. -/
+/-- **Composing first** with any morphism, as an additive map. -/
 noncomputable def precompAddHom {M' : KarCfg Sym} (u : M' ⟶ M) : Conv M N →+ Conv M' N where
   toFun f := ⟨u ≫ f.hom⟩
   map_zero' := Conv.ext (comp_zero u)
@@ -240,7 +242,7 @@ theorem precompAddHom_hom {M' : KarCfg Sym} (u : M' ⟶ M) (f : Conv M N) :
     (precompAddHom u f).hom = u ≫ f.hom :=
   rfl
 
-/-- **Composing last** with any morphism keeps sums and multiples. -/
+/-- **Composing last** with any morphism, as an additive map. -/
 noncomputable def postcompAddHom {N' : KarCfg Sym} (v : N ⟶ N') : Conv M N →+ Conv M N' where
   toFun f := ⟨f.hom ≫ v⟩
   map_zero' := Conv.ext (zero_comp v)
@@ -278,12 +280,12 @@ theorem convSum_mul {ι : Type*} (f : ι → Conv M N) (g : Conv M N) :
   simp only [Conv.mul_hom, convSum, sum_whiskerRight, sum_comp, comp_sum]
 
 /-- Multiples come out of a convolution product, on the left. -/
-theorem smul_mul (c : ℝ≥0∞) (f g : Conv M N) : c • f * g = c • (f * g) := by
+protected theorem smul_mul (c : ℝ≥0∞) (f g : Conv M N) : c • f * g = c • (f * g) := by
   ext
   simp only [Conv.mul_hom, smul_hom, smul_whiskerRight, smul_comp, comp_smul]
 
 /-- Multiples come out of a convolution product, on the right. -/
-theorem mul_smul (c : ℝ≥0∞) (f g : Conv M N) : f * c • g = c • (f * g) := by
+protected theorem mul_smul (c : ℝ≥0∞) (f g : Conv M N) : f * c • g = c • (f * g) := by
   ext
   simp only [Conv.mul_hom, smul_hom, whiskerLeft_smul, smul_comp, comp_smul]
 
@@ -311,7 +313,7 @@ noncomputable instance : Semiring (Conv M N) where
 
 /-- **The convolution algebra over `ℝ≥0∞`.** -/
 noncomputable instance : Algebra ℝ≥0∞ (Conv M N) :=
-  Algebra.ofModule smul_mul mul_smul
+  Algebra.ofModule KarCfg.smul_mul KarCfg.mul_smul
 
 /-- **The exponential of convolution**: `convExp x := Σ_n x^n / n!`. -/
 noncomputable def convExp (x : Conv M N) : Conv M N :=
