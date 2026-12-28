@@ -2694,17 +2694,17 @@
     {
      "name": "Contraction.EquationalTheory.permutationTheory_propertyF",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/PermutationUnification.lean",
-     "line": 182
+     "line": 183
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_solvedCombination",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/PermutationUnification.lean",
-     "line": 190
+     "line": 191
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_decomposable",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/PermutationUnification.lean",
-     "line": 115
+     "line": 116
     },
     {
      "name": "Contraction.LinearContractionSystem.OnRankedLists.Exact",
@@ -2714,32 +2714,32 @@
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_exists",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 211
+     "line": 225
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_contract_eq_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 229
+     "line": 243
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_contractsByRule",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 242
+     "line": 256
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_axioms",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 254
+     "line": 268
     },
     {
      "name": "Contraction.LinearContractionSystem.permutationLists_contract_commPair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 270
+     "line": 284
     },
     {
      "name": "Contraction.RankedConfiguration.indicatorContract_commPair",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/ModuloTheories/PermutationLists.lean",
-     "line": 157
+     "line": 171
     },
     {
      "name": "Contraction.eqnSize",

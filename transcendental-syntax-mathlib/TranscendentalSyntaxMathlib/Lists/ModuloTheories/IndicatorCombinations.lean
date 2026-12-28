@@ -29,8 +29,9 @@ variables.
 
 Uses, from the core: from `Sources/RankedTerms.lean`, `RankedTerm` with `Equation`, `RespectsArity`,
 `respectsArity_subst`, `subst`, `subst_var` and `var`. From this package: from
-`EquationalTheories/Terms.lean`, in `RankedTerm`, `mem_vars_subst`, `subst_congr`, `subst_subst`,
-`subst_var_self`, `vars` and `vars_var`; from `EquationalTheories/Theories.lean`, `EquationalTheory`
+`EquationalTheories/Terms.lean`, in `RankedTerm`, `mem_vars_subst`, `respectsArity_var`,
+`subst_congr`, `subst_subst`, `subst_var_self`, `vars` and `vars_var`; from
+`EquationalTheories/Theories.lean`, `EquationalTheory`
 with `Eqv`, `Eqv.symm`, `Eqv.trans`, `Regular`, `eqv_subst` and `eqv_subst_of_vars`; from
 `EquationalTheories/Substitutions.lean`, `RankedSubst` with `andThen`, `andThen_apply`, `coe_id`,
 `ext`, `id`, `mem_newVars`, `newVars`, `respectsArity` and `vars_subset_newVars`, and, in

@@ -42,12 +42,13 @@ of equations, so property (F) follows all the same.
 Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var`, `app` and `app.inj`,
 `Equation`, `subst` with `subst_app` and `subst_var`, and `RespectsArity` with
 `respectsArity_subst`. From this package: from `Terms.lean`, `RankedTerm.induction`,
-`respectsArity_app_iff`, `vars` with `vars_var` and `mem_vars_app`, and `size` with `size_app`;
-from `Theories.lean`, `Eqv.refl`; from `Substitutions.lean`, `RankedSubst` with `respectsArity`,
-and `Sol`; from `Counts.lean`, `PropertyF`; from `Decomposable.lean`, `eqnSize`, `Decomposable`,
-`SolvedCombination`, `propertyF_of_decomposable` and `exists_solvedCombination`; from
-`Permutations.lean`, `permutationTheory`, `permutationTheory_eqv_app_iff`, `eqv_of_permutedArgs`,
-`permutationTheory_eq_of_eqv_app`, `permutationTheory_size_eq` and `permutationTheory_regular`.
+`respectsArity_app_iff`, `vars` with `vars_var` and `mem_vars_app`, and `size` with `size_app`; from
+`Theories.lean`, `Eqv` and `Eqv.refl`; from `Substitutions.lean`, `RankedSubst` with
+`respectsArity`, and `Sol`; from `Counts.lean`, `PropertyF`; from `Decomposable.lean`, `eqnSize`,
+`Decomposable`, `SolvedCombination`, `propertyF_of_decomposable` and `exists_solvedCombination`;
+from `Permutations.lean`, `permutationTheory`, `permutationTheory_eqv_app_iff`,
+`eqv_of_permutedArgs`, `permutationTheory_eq_of_eqv_app`, `permutationTheory_size_eq` and
+`permutationTheory_regular`.
 
 From Mathlib, the main notions only: `Equiv.Perm`, `Subgroup`, `List.ofFn`, `List.le_sum_of_mem`
 and `Finset.toList`.

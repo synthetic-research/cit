@@ -37,21 +37,35 @@ the printed maps `{x ↦ u, y ↦ v}`, `{x ↦ v, y ↦ u}` and `{x ↦ u, y ↦
 
 (U) is not here.
 
-Uses, from the core: from `Interactions/Sign.lean`, `Sign`. From this package: from
-`ContractionSystems/ContractionSystem.lean`, `LinearContractionSystem` with `IsMatching`, `Local`,
-`Natural`, `Realised`, `Staged`, `TypesKept` and `contract`; from `Configurations.lean`,
-`RankedConfiguration`; from `Unifiers.lean`, in `LinearContractionSystem`,
-`ContractsByUnifiers`, `DeletesRanked` and `EliminatesRanked`; from `Rules.lean`, in
-`EquationalTheory`, `Rule` and `Rule.IsIndicatorRule`, and, in `LinearContractionSystem`,
-`ContractsByRule`; from `IndicatorRule.lean`, in `LinearContractionSystem`,
-`OnRankedLists.Exact` and `contractsByRule_of_isIndicatorRule`; from `IndicatorSystem.lean`, in
-`RankedConfiguration`, `indicatorContract`; from `IndicatorTheorem.lean`, in
-`LinearContractionSystem`, `exists_contractsByUnifiers_iff_propertyF`,
+Uses, from the core: from `Interactions/Sign.lean`, `Sign` with `flip`; from
+`Sources/RankedTerms.lean`, `RankedTerm` with `app`, `subst`, `subst_app`, `subst_var` and `var`.
+From this package: from `ContractionSystems/ContractionSystem.lean`, `pairSupport`, and
+`LinearContractionSystem` with `IsMatching`, `Local`, `Natural`, `Realised`, `Staged`, `TypesKept`,
+`contract` and `isMatching_singleton`; from `ContractionSystems/TypedSets.lean`,
+`pairSupport_singleton`; from `RankedLists.lean`, `RankedList` with `Ranked`, `Ranked.sdiff`,
+`item`, `positions`, `sdiff`, `vars`, `vars_sdiff_subset` and `vars_subset`; from
+`Configurations.lean`, `RankedConfiguration` with `inst`, `instClass` and `mk`; from
+`GroundMatching.lean`, in `EquationalTheory`, `SolPairs`; from `Unifiers.lean`, in
+`LinearContractionSystem`, `ContractsByUnifiers`, `DeletesRanked`, `EliminatesRanked` and
+`OnRankedLists.isPair`; from `Rules.lean`, in `EquationalTheory`, `Rule` and `Rule.IsIndicatorRule`,
+and, in `LinearContractionSystem`, `ContractsByRule`; from `IndicatorCombinations.lean`, in
+`EquationalTheory`, `indicatorComb_pair_or_swap`; from `IndicatorRule.lean`, in
+`LinearContractionSystem`, `OnRankedLists.Exact` with `toOnRankedLists`, and
+`contractsByRule_of_isIndicatorRule`; from `IndicatorSystem.lean`, in `RankedConfiguration`,
+`indicatorContract` and `indicatorContract_mk`, and, in `RankedList`, `instClass_congr`; from
+`IndicatorAxioms.lean`, in `RankedList`, `unifiesPairs_singleton_iff`; from `IndicatorTheorem.lean`,
+in `LinearContractionSystem`, `exists_contractsByUnifiers_iff_propertyF`,
 `contract_eq_indicatorContract`, `typesKept_of_contractsByUnifiers`,
 `natural_of_contractsByUnifiers` and `realised_of_contractsByUnifiers`; from
+`EquationalTheories/Terms.lean`, in `RankedTerm`, `mem_vars_app`, `respectsArity_app_iff` and
+`respectsArity_var`; from `EquationalTheories/Theories.lean`, in `EquationalTheory`, `Eqv`; from
+`EquationalTheories/Substitutions.lean`, `RankedSubst` with `andThen`, `andThen_apply` and
+`respectsArity`, and, in `EquationalTheory`, `rep`; from `EquationalTheories/Elimination.lean`, in
+`RankedSubst`, `single`, `single_apply_of_ne` and `single_apply_self`; from
+`EquationalTheories/Counts.lean`, in `EquationalTheory`, `countFaithful`; from
 `EquationalTheories/Permutations.lean`, in `EquationalTheory`, `permutationTheory` and
 `permutationTheory_conditions`; from `EquationalTheories/PermutationUnification.lean`, in
-`EquationalTheory`, `permutationTheory_propertyF`.
+`EquationalTheory`, `permutationTheory_propertyF` and `permutationTheory_eqv_comm_iff`.
 
 From Mathlib, the main notions only: `Equiv.Perm`, `Subgroup`, `Infinite` and `CharZero`.
 -/
