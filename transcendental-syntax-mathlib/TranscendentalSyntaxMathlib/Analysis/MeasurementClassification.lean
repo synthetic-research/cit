@@ -3,33 +3,61 @@ import TranscendentalSyntaxMathlib.Analysis.MeasurementGenerator
 /-!
 # The general solution of the merging test
 
-Theorem G (the general solution), being placed in Paper II Section 7: a function `m` passes the
-merging test of Paper II (Algebra) at main 1bc4e5e9, Proposition 7.17 (ALG-122)
-(`Words.MergingKeeps`) exactly when `m(x) = ∑_{n ≥ 1} A(x ^ n) / n` on `(0, 1)`
-(`Words.ofGenerator`) for an additive map `A : ℝ → ℝ` with (Adm) (`Words.Admissible`)
-(`Words.mergingKeeps_iff_additive`); `A` is then unique on `(0, 1)`,
-`A(y) = ∑_d μ(d) m(y ^ d) / d` (`Words.eq_generator_of_eq_ofGenerator_additive`).
+Paper II (Algebra) at main c21fa109, Theorem 7.20 (*The general solution*, ALG-180): a function
+`m` passes the test (`Words.MergingKeeps`) exactly when `m(x) = ∑_{n ≥ 1} A(x ^ n) / n` on
+`(0, 1)` (`Words.ofGenerator`, the paper's `m_A`) for an additive map `A : ℝ → ℝ` with (Adm)
+(`Words.Admissible`, the paper's summability) (`Words.mergingKeeps_iff_additive`); `A` is then
+`A(y) = ∑_d μ(d) m(y ^ d) / d` on `(0, 1)` (`Words.eq_generator_of_eq_ofGenerator_additive`).
 
+The theorem as stated:
+- (1): the series of `A_m(y)` converges absolutely on `(0, 1)`
+  (`Words.MergingKeeps.summable_generator_series` of `MeasurementGenerator`); `A_m` extends in
+  exactly one way to an additive map on `ℝ`
+  (`Words.MergingKeeps.existsUnique_additive_eq_generator`, as additive maps that agree on
+  `(0, 1)` are equal, `Words.addMonoidHom_ext_Ioo`), which is summable
+  (`Words.MergingKeeps.admissible_of_eq_generator`); and `m = m_{A_m}` on `(0, 1)`
+  (`Words.MergingKeeps.eq_ofGenerator_of_eq_generator`);
+- (2), its first sentence: for an additive `A` with (Adm), `m_A(x)` converges absolutely on
+  `(0, 1)` (`Words.Admissible.summable_pow`), `m_A` passes the test
+  (`Words.Admissible.mergingKeeps_ofGenerator`), and `A_{m_A} = A` on `(0, 1)`
+  (`Words.Admissible.generator_ofGenerator`). Conversely, if the partial sums of `m_A(x)` converge
+  on `(0, 1)` to a function that passes the test, then `A` has (Adm) and `A_{m_A} = A` on `(0, 1)`
+  (`Words.admissible_of_tendsto_of_mergingKeeps`): the terms at `ρ y` tend to `0`, which bounds
+  `A(y ^ N)` (`Words.AdditiveBelowOne.summable_abs_pow_of_tendsto`), and Möbius inversion
+  (`Words.generator_ofGenerator_of_summable`) gives `A_{m_A} = A`;
+- the last sentence: `A ↦ m_A` is linear on the additive maps with (Adm), which form a vector
+  space (`Words.ofGenerator_add`, `Words.ofGenerator_const_smul`, `Words.Admissible.add`,
+  `Words.Admissible.const_smul`), one to one (`Words.Admissible.ext_of_ofGenerator`), and onto the
+  functions that pass the test by (1), with the inverse `m ↦ A_m` by (1) and (2).
+
+With Lemma A.19(1) (ALG-190), the series `∑_n A_m(y ^ n) / n` converges absolutely on `(0, 1)`
+(`Words.MergingKeeps.summable_abs_generator_pow`).
+
+The proof:
 - The same with additivity below one in place of additivity (`Words.mergingKeeps_iff`,
   `Words.eq_generator_of_eq_ofGenerator`). The two agree: a function additive below one is the
   restriction to `(0, 1)` of the additive map `B(x) = n (A(1/2 + x / n) - A(1/2))`, `n > 4 |x|`
   (`Words.additiveBelowOne_iff`).
-- The forward direction is Theorem G(a) and Lemmas 3 and 3′ of `MeasurementGenerator`.
+- The forward direction is the additivity of Theorem 7.20(1) and Lemma A.19, with the weight `1`
+  in (2), of `MeasurementGenerator`.
 - The converse: by additivity `∑_{|u| = N} A(w_u) = A(S ^ N)`, so `m_A(S) = ∑_u A(w_u) / |u|`,
-  which Fact W regroups into `∑_c m_A(w_c)` over the primitive words up to rotation, with
-  absolute convergence from (Adm) (`Words.AdditiveBelowOne.mergingKeeps`).
-- Uniqueness: (Adm) for the one weight `ρ y`, with `ρ > 1` rational, gives
-  `∑_N |A(y ^ N)| < ∞` (`Words.AdditiveBelowOne.summable_abs_pow`), and Möbius inversion gives
-  the generator of `m_A` (`Words.AdditiveBelowOne.generator_ofGenerator`).
+  which the regrouping of Appendix A.5 turns into `∑_c m_A(w_c)` over the primitive words up to
+  rotation, with absolute convergence from (Adm) (`Words.AdditiveBelowOne.mergingKeeps`).
+- Uniqueness: under (Adm) the terms `A(x ^ N) / N` of `m_A(x)` tend to `0` on `(0, 1)`; at
+  `x = ρ y`, with `ρ > 1` rational and `ρ y < 1`, homogeneity then gives `|A(y ^ N)| ≤ N ρ⁻ᴺ`
+  for large `N`, so `∑_N |A(y ^ N)| < ∞` (`Words.AdditiveBelowOne.summable_abs_pow_of_tendsto`,
+  `Words.AdditiveBelowOne.summable_abs_pow`), and Möbius inversion gives the generator of `m_A`
+  (`Words.generator_ofGenerator_of_summable`, `Words.AdditiveBelowOne.generator_ofGenerator`).
 
-Uses `Words.generator`, `Words.AdditiveBelowOne`, `Words.AdditiveBelowOne.finset_sum`,
-`Words.AdditiveBelowOne.nat_mul`, `Words.AdditiveBelowOne.div_mul`,
-`Words.MergingKeeps.additiveBelowOne`, `Words.MergingKeeps.hasSum_generator`,
-`Words.MergingKeeps.summable_generator_words`, `Words.hasSum_moebius_sum_n`, `Words.tupleSum`,
-`Words.sum_prod_eq_pow` and `Words.div_nat_le_self` of `MeasurementGenerator`, and
-`Words.MergingKeeps`, `Words.wordWeight`, `Words.wordWeight_ofFn`, `Words.wordWeight_pos`,
-`Words.wordWeight_lt_one`, `Words.weight_mem_Ioo`, `Words.lt_one_of_sum_lt_one` and
-`Words.hasSum_cycles_of_hasSum_words` of `MeasurementWords`. No declaration of the core is used.
+Uses `Words.generator`, `Words.generator_congr`, `Words.AdditiveBelowOne`,
+`Words.AdditiveBelowOne.finset_sum`, `Words.AdditiveBelowOne.nat_mul`,
+`Words.AdditiveBelowOne.div_mul`, `Words.MergingKeeps.additiveBelowOne`,
+`Words.MergingKeeps.hasSum_generator`, `Words.MergingKeeps.summable_generator_words`,
+`Words.hasSum_moebius_sum_n`, `Words.tupleSum`, `Words.sum_prod_eq_pow` and `Words.div_nat_le_self`
+of `MeasurementGenerator`, and `Words.MergingKeeps`, `Words.wordWeight`, `Words.wordWeight_ofFn`,
+`Words.wordWeight_pos`, `Words.wordWeight_lt_one`, `Words.weight_mem_Ioo`,
+`Words.lt_one_of_sum_lt_one` and `Words.hasSum_cycles_of_hasSum_words` of `MeasurementWords`, and
+`Words.PrimitiveCycle` and `Words.weight` of `PrimitiveWords`. No declaration of the core is used.
 -/
 namespace Contraction
 namespace Words
@@ -37,9 +65,9 @@ namespace Words
 open Filter Topology ArithmeticFunction
 open scoped ArithmeticFunction.Moebius
 
-/-- Condition (Adm) of Theorem G: for every finite family of positive weights with a sum less
-than `1`, `∑_u |A(w_u)| / |u| < ∞` over the words `u`, that is,
-`∑_N (1 / N) ∑_{|u| = N} |A(w_u)| < ∞`. -/
+/-- Condition (Adm), the summability of Paper II (Algebra) at main c21fa109, the definition before
+Theorem 7.20 (ALG-180): for every finite family of positive weights with a sum less than `1`,
+`∑_u |A(w_u)| / |u| < ∞` over the words `u`, that is, `∑_N (1 / N) ∑_{|u| = N} |A(w_u)| < ∞`. -/
 def Admissible (A : ℝ → ℝ) : Prop :=
   ∀ k : ℕ, 0 < k → ∀ w : Fin k → ℝ, (∀ i, 0 < w i) → ∑ i, w i < 1 →
     Summable fun u : List (Fin k) => |A (wordWeight w u)| / u.length
@@ -104,7 +132,8 @@ theorem AdditiveBelowOne.tupleSum_eq (hA : AdditiveBelowOne A) {ι : Type*} [Fin
   rw [sum_prod_eq_pow]
   exact pow_lt_one₀ hS0.le hS hN.ne'
 
-/-- **Theorem G**, the converse: for `A` additive below one with (Adm), merging keeps `m_A`. -/
+/-- **Theorem 7.20(2)**, the test for `m_A`: for `A` additive below one with (Adm), `m_A` passes
+the test. -/
 theorem AdditiveBelowOne.mergingKeeps (hA : AdditiveBelowOne A) (hadm : Admissible A) :
     MergingKeeps (ofGenerator A) := by
   intro k hk w hw hS
@@ -156,10 +185,12 @@ theorem AdditiveBelowOne.mergingKeeps (hA : AdditiveBelowOne A) (hadm : Admissib
         funext n
         rw [abs_div, abs_of_pos (by positivity : (0 : ℝ) < n + 1)]
 
-/-- Under (Adm), `∑_N |A(y ^ N)| < ∞` on `(0, 1)`: (Adm) for the one weight `ρ y`, with `ρ > 1`
-rational, and homogeneity. -/
-theorem AdditiveBelowOne.summable_abs_pow (hA : AdditiveBelowOne A) (hadm : Admissible A)
-    {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) : Summable fun N : ℕ => |A (y ^ N)| := by
+/-- `∑_N |A(y ^ N)| < ∞` on `(0, 1)` once the terms `A(x ^ N) / N` tend to `0` at every
+`x ∈ (0, 1)`: at `x = ρ y`, with `ρ > 1` rational and `ρ y < 1`, the terms are bounded, and
+`A((ρ y) ^ N) = ρ ^ N A(y ^ N)` by homogeneity, so `|A(y ^ N)| ≤ N ρ⁻ᴺ` for large `N`. -/
+theorem AdditiveBelowOne.summable_abs_pow_of_tendsto (hA : AdditiveBelowOne A)
+    (h : ∀ x, 0 < x → x < 1 → Tendsto (fun N : ℕ => A (x ^ N) / N) atTop (𝓝 0)) {y : ℝ}
+    (hy0 : 0 < y) (hy1 : y < 1) : Summable fun N : ℕ => |A (y ^ N)| := by
   have h1y : 0 < 1 - y := by linarith
   obtain ⟨s, hs⟩ := exists_nat_gt (y / (1 - y))
   have hs' : (0 : ℝ) < s := (div_pos hy0 h1y).trans hs
@@ -174,14 +205,16 @@ theorem AdditiveBelowOne.summable_abs_pow (hA : AdditiveBelowOne A) (hadm : Admi
     rw [hρ, div_mul_eq_mul_div, div_lt_one hs']
     push_cast
     linarith
-  have h := hadm.summable_pow (x := ρ * y) (by positivity) hρy
-  have ht : Tendsto (fun N : ℕ => (N : ℝ) ^ 1 / ρ ^ N) atTop (𝓝 0) :=
-    tendsto_pow_const_div_const_pow_of_one_lt 1 hρ1
-  have hev : ∀ᶠ N : ℕ in atTop, (N : ℝ) ^ 1 / ρ ^ N ≤ 1 :=
-    ht.eventually (ge_mem_nhds one_pos)
-  refine Summable.of_norm_bounded_eventually h ?_
+  have hb : ∀ᶠ N : ℕ in atTop, |A ((ρ * y) ^ N) / N| ≤ 1 := by
+    have h0 := (h _ (by positivity) hρy).abs
+    rw [abs_zero] at h0
+    exact h0.eventually (ge_mem_nhds one_pos)
+  have hr : ‖ρ⁻¹‖ < 1 := by
+    rw [Real.norm_eq_abs, abs_inv, abs_of_pos (by linarith)]
+    exact inv_lt_one_of_one_lt₀ hρ1
+  refine Summable.of_norm_bounded_eventually (summable_pow_mul_geometric_of_norm_lt_one 1 hr) ?_
   rw [Nat.cofinite_eq_atTop]
-  filter_upwards [hev, eventually_gt_atTop 0] with N hN hN0
+  filter_upwards [hb, eventually_gt_atTop 0] with N hN hN0
   rw [Real.norm_eq_abs, abs_abs]
   have hρN : ρ ^ N = (((s + 1) ^ N : ℕ) : ℝ) / ((s ^ N : ℕ) : ℝ) := by
     rw [hρ]; push_cast; rw [div_pow]
@@ -192,16 +225,15 @@ theorem AdditiveBelowOne.summable_abs_pow (hA : AdditiveBelowOne A) (hadm : Admi
     rw [← hρN, ← mul_pow]
     exact pow_lt_one₀ (by positivity) hρy hN0.ne'
   have hρpos : 0 < ρ ^ N := by positivity
-  rw [hhom, abs_mul, abs_of_pos hρpos]
-  rw [pow_one, div_le_one hρpos] at hN
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN0
-  rw [le_div_iff₀ hN']
-  nlinarith [abs_nonneg (A (y ^ N))]
+  rw [hhom, abs_div, abs_mul, abs_of_pos hρpos, Nat.abs_cast, div_le_one hN'] at hN
+  rw [pow_one, inv_pow, ← div_eq_mul_inv, le_div_iff₀ hρpos]
+  linarith [mul_comm (ρ ^ N) |A (y ^ N)|]
 
-/-- **Theorem G**, uniqueness: under (Adm), the generator of `m_A` is `A` on `(0, 1)`. -/
-theorem AdditiveBelowOne.generator_ofGenerator (hA : AdditiveBelowOne A) (hadm : Admissible A)
-    {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) : generator (ofGenerator A) y = A y := by
-  have h := hasSum_moebius_sum_n (a := fun N => A (y ^ N)) (hA.summable_abs_pow hadm hy0 hy1)
+/-- `A_{m_A}(y) = A(y)` once `∑_N |A(y ^ N)| < ∞`, by Möbius inversion. -/
+theorem generator_ofGenerator_of_summable {y : ℝ} (hy : Summable fun N : ℕ => |A (y ^ N)|) :
+    generator (ofGenerator A) y = A y := by
+  have h := hasSum_moebius_sum_n (a := fun N => A (y ^ N)) hy
   simp only [pow_one] at h
   refine Eq.trans ?_ h.tsum_eq
   unfold generator
@@ -220,7 +252,20 @@ theorem AdditiveBelowOne.generator_ofGenerator (hA : AdditiveBelowOne A) (hadm :
   have hd' : (d : ℝ) ≠ 0 := by exact_mod_cast hd.ne'
   field_simp
 
-/-- **Theorem G** (the general solution), being placed in Paper II Section 7: merging keeps `m`
+/-- Under (Adm), `∑_N |A(y ^ N)| < ∞` on `(0, 1)`: the terms of the series of `m_A(x)`, which
+converges absolutely, tend to `0`. -/
+theorem AdditiveBelowOne.summable_abs_pow (hA : AdditiveBelowOne A) (hadm : Admissible A)
+    {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) : Summable fun N : ℕ => |A (y ^ N)| :=
+  hA.summable_abs_pow_of_tendsto (fun _ hx0 hx1 => squeeze_zero_norm
+    (fun N => le_of_eq (by rw [Real.norm_eq_abs, abs_div, Nat.abs_cast]))
+    (hadm.summable_pow hx0 hx1).tendsto_atTop_zero) hy0 hy1
+
+/-- **Theorem 7.20(2)**, `A_{m_A} = A`: under (Adm), the generator of `m_A` is `A` on `(0, 1)`. -/
+theorem AdditiveBelowOne.generator_ofGenerator (hA : AdditiveBelowOne A) (hadm : Admissible A)
+    {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) : generator (ofGenerator A) y = A y :=
+  generator_ofGenerator_of_summable (hA.summable_abs_pow hadm hy0 hy1)
+
+/-- **Theorem 7.20** (the general solution), with additivity below one: `m` passes the test
 exactly when `m(x) = ∑_{n ≥ 1} A(x ^ n) / n` on `(0, 1)` for some `A` additive below one with
 (Adm). -/
 theorem mergingKeeps_iff {m : ℝ → ℝ} :
@@ -237,18 +282,13 @@ theorem mergingKeeps_iff {m : ℝ → ℝ} :
   · rintro ⟨A, hA, hadm, h⟩
     exact (hA.mergingKeeps hadm).congr fun x hx0 hx1 => (h x hx0 hx1).symm
 
-/-- **Theorem G** (the general solution), uniqueness, being placed in Paper II Section 7: the
-generator is determined by the measurement, `A(y) = ∑_d μ(d) m(y ^ d) / d` on `(0, 1)`. -/
+/-- **Theorem 7.20**, with additivity below one, `A = A_m`: the generator is determined by the
+measurement, `A(y) = ∑_d μ(d) m(y ^ d) / d` on `(0, 1)`. -/
 theorem eq_generator_of_eq_ofGenerator {m : ℝ → ℝ} (hA : AdditiveBelowOne A)
     (hadm : Admissible A) (h : ∀ x, 0 < x → x < 1 → m x = ofGenerator A x) {y : ℝ}
     (hy0 : 0 < y) (hy1 : y < 1) : A y = generator m y := by
   rw [← hA.generator_ofGenerator hadm hy0 hy1]
-  unfold generator
-  congr 1
-  funext d
-  rcases Nat.eq_zero_or_pos d with rfl | hd
-  · simp
-  rw [h _ (pow_pos hy0 d) (pow_lt_one₀ hy0.le hy1 hd.ne')]
+  exact generator_congr (fun x hx0 hx1 => (h x hx0 hx1).symm) hy0 hy1
 
 /-! ## Additive maps on the reals -/
 
@@ -358,6 +398,27 @@ theorem additiveBelowOne_iff :
   · rintro ⟨B, hB⟩ a b ha hb hab
     rw [← hB _ (by linarith) hab, ← hB a ha (by linarith), ← hB b hb (by linarith), map_add]
 
+/-- Additive maps on the reals that agree on `(0, 1)` are equal: `x = n (x / n)` with
+`|x / n| < 1`, and an additive map is odd. -/
+theorem addMonoidHom_ext_Ioo {E : Type*} [AddCommGroup E] {A B : ℝ →+ E}
+    (h : ∀ y, 0 < y → y < 1 → A y = B y) : A = B := by
+  have key : ∀ y, |y| < 1 → A y = B y := by
+    intro y hy
+    rcases lt_trichotomy y 0 with hy0 | rfl | hy0
+    · have h' := h (-y) (by linarith) ((neg_le_abs y).trans_lt hy)
+      rwa [map_neg, map_neg, neg_inj] at h'
+    · simp
+    · exact h y hy0 ((le_abs_self y).trans_lt hy)
+  ext x
+  obtain ⟨n, hn⟩ := exists_nat_gt |x|
+  have hn0 : (0 : ℝ) < n := (abs_nonneg x).trans_lt hn
+  have hx : x = n • (x / n) := by
+    rw [nsmul_eq_mul]
+    field_simp
+  rw [hx, map_nsmul, map_nsmul, key]
+  rw [abs_div, Nat.abs_cast, div_lt_one hn0]
+  exact hn
+
 theorem Admissible.congr (hadm : Admissible A) {B : ℝ → ℝ}
     (h : ∀ y, 0 < y → y < 1 → B y = A y) : Admissible B := by
   intro k hk w hw hS
@@ -377,8 +438,8 @@ theorem ofGenerator_congr {B : ℝ → ℝ} (h : ∀ y, 0 < y → y < 1 → B y 
   · simp
   rw [h _ (pow_pos hx0 n) (pow_lt_one₀ hx0.le hx1 hn.ne')]
 
-/-- **Theorem G** (the general solution), as stated, being placed in Paper II Section 7: merging
-keeps `m` exactly when `m(x) = ∑_{n ≥ 1} A(x ^ n) / n` on `(0, 1)` for an additive map
+/-- **Theorem 7.20** (the general solution) of Paper II (Algebra) at main c21fa109 (ALG-180):
+`m` passes the test exactly when `m(x) = ∑_{n ≥ 1} A(x ^ n) / n` on `(0, 1)` for an additive map
 `A : ℝ → ℝ` with (Adm); and then `A(y) = ∑_d μ(d) m(y ^ d) / d` on `(0, 1)`. -/
 theorem mergingKeeps_iff_additive {m : ℝ → ℝ} :
     MergingKeeps m ↔ ∃ A : ℝ →+ ℝ, Admissible A ∧
@@ -395,6 +456,133 @@ theorem eq_generator_of_eq_ofGenerator_additive {m : ℝ → ℝ} (A : ℝ →+ 
     (h : ∀ x, 0 < x → x < 1 → m x = ofGenerator A x) {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
     A y = generator m y :=
   eq_generator_of_eq_ofGenerator (additiveBelowOne_iff.mpr ⟨A, fun _ _ _ => rfl⟩) hadm h hy0 hy1
+
+/-! ## Theorem 7.20 as stated -/
+
+section AsStated
+
+variable {m : ℝ → ℝ}
+
+/-- **Theorem 7.20(1)** of Paper II (Algebra) at main c21fa109 (ALG-180), the extension: for `m`
+that passes the test, `A_m` extends in exactly one way to an additive map on `ℝ`. -/
+theorem MergingKeeps.existsUnique_additive_eq_generator (hm : MergingKeeps m) :
+    ∃! A : ℝ →+ ℝ, ∀ y, 0 < y → y < 1 → A y = generator m y := by
+  obtain ⟨A, hadm, h⟩ := mergingKeeps_iff_additive.mp hm
+  refine ⟨A, fun y hy0 hy1 => eq_generator_of_eq_ofGenerator_additive A hadm h hy0 hy1,
+    fun B hB => addMonoidHom_ext_Ioo fun y hy0 hy1 => ?_⟩
+  rw [hB y hy0 hy1, eq_generator_of_eq_ofGenerator_additive A hadm h hy0 hy1]
+
+/-- **Theorem 7.20(1)**: the additive extension of `A_m` has (Adm). -/
+theorem MergingKeeps.admissible_of_eq_generator (hm : MergingKeeps m) {A : ℝ →+ ℝ}
+    (hA : ∀ y, 0 < y → y < 1 → A y = generator m y) : Admissible A := by
+  obtain ⟨B, hadm, h⟩ := mergingKeeps_iff_additive.mp hm
+  exact hadm.congr fun y hy0 hy1 => by
+    rw [hA y hy0 hy1, eq_generator_of_eq_ofGenerator_additive B hadm h hy0 hy1]
+
+/-- **Theorem 7.20(1)**: `m = m_{A_m}` on `(0, 1)`, for the additive extension of `A_m`. -/
+theorem MergingKeeps.eq_ofGenerator_of_eq_generator (hm : MergingKeeps m) {A : ℝ →+ ℝ}
+    (hA : ∀ y, 0 < y → y < 1 → A y = generator m y) {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    m x = ofGenerator A x := by
+  rw [ofGenerator_congr hA hx0 hx1]
+  exact (hm.hasSum_generator hx0 hx1).tsum_eq.symm
+
+/-- **Lemma A.19(1)** of Paper II (Algebra) at main c21fa109 (ALG-190), the absolute convergence:
+`∑_{n ≥ 1} |A_m(y ^ n) / n| < ∞` on `(0, 1)`. -/
+theorem MergingKeeps.summable_abs_generator_pow (hm : MergingKeeps m) {y : ℝ} (hy0 : 0 < y)
+    (hy1 : y < 1) : Summable fun n : ℕ => |generator m (y ^ n) / n| := by
+  obtain ⟨A, hA, -⟩ := hm.existsUnique_additive_eq_generator
+  refine ((hm.admissible_of_eq_generator hA).summable_pow hy0 hy1).congr fun n => ?_
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp
+  · rw [abs_div, Nat.abs_cast, hA _ (pow_pos hy0 n) (pow_lt_one₀ hy0.le hy1 hn.ne')]
+
+end AsStated
+
+/-- **Theorem 7.20(2)**, the first sentence, the test: for an additive `A` with (Adm), `m_A`
+passes the test. -/
+theorem Admissible.mergingKeeps_ofGenerator {A : ℝ →+ ℝ} (hadm : Admissible A) :
+    MergingKeeps (ofGenerator A) :=
+  mergingKeeps_iff_additive.mpr ⟨A, hadm, fun _ _ _ => rfl⟩
+
+/-- **Theorem 7.20(2)**, `A_{m_A} = A`: for an additive `A` with (Adm), the generator of `m_A` is
+`A` on `(0, 1)`. -/
+theorem Admissible.generator_ofGenerator {A : ℝ →+ ℝ} (hadm : Admissible A) {y : ℝ}
+    (hy0 : 0 < y) (hy1 : y < 1) : generator (ofGenerator A) y = A y :=
+  (additiveBelowOne_iff.mpr ⟨A, fun _ _ _ => rfl⟩).generator_ofGenerator hadm hy0 hy1
+
+/-- **Theorem 7.20**, the last sentence, one to one: additive maps with (Adm) whose measurements
+agree on `(0, 1)` are equal. -/
+theorem Admissible.ext_of_ofGenerator {A B : ℝ →+ ℝ} (hA : Admissible A) (hB : Admissible B)
+    (h : ∀ x, 0 < x → x < 1 → ofGenerator A x = ofGenerator B x) : A = B :=
+  addMonoidHom_ext_Ioo fun y hy0 hy1 => by
+    rw [← hA.generator_ofGenerator hy0 hy1, ← hB.generator_ofGenerator hy0 hy1,
+      generator_congr h hy0 hy1]
+
+/-- **Theorem 7.20**, the last sentence: (Adm) is kept by sums. -/
+theorem Admissible.add {A B : ℝ → ℝ} (hA : Admissible A) (hB : Admissible B) :
+    Admissible (A + B) := by
+  intro k hk w hw hS
+  refine Summable.of_nonneg_of_le (fun u => by positivity) (fun u => ?_)
+    ((hA k hk w hw hS).add (hB k hk w hw hS))
+  rw [Pi.add_apply, ← add_div]
+  exact div_le_div_of_nonneg_right (abs_add_le _ _) (Nat.cast_nonneg _)
+
+/-- **Theorem 7.20**, the last sentence: (Adm) is kept by real multiples. -/
+theorem Admissible.const_smul {A : ℝ → ℝ} (hA : Admissible A) (c : ℝ) :
+    Admissible (c • A) := by
+  intro k hk w hw hS
+  refine ((hA k hk w hw hS).mul_left |c|).congr fun u => ?_
+  rw [Pi.smul_apply, smul_eq_mul, abs_mul, mul_div_assoc]
+
+/-- **Theorem 7.20**, the last sentence, linearity: `m_{A + B} = m_A + m_B` under (Adm). -/
+theorem ofGenerator_add {A B : ℝ → ℝ} (hA : Admissible A) (hB : Admissible B) {x : ℝ}
+    (hx0 : 0 < x) (hx1 : x < 1) : ofGenerator (A + B) x = ofGenerator A x + ofGenerator B x := by
+  unfold ofGenerator
+  rw [← (hA.summable hx0 hx1).tsum_add (hB.summable hx0 hx1)]
+  congr 1
+  funext n
+  rw [Pi.add_apply, add_div]
+
+/-- **Theorem 7.20**, the last sentence, linearity: `m_{c A} = c m_A`. -/
+theorem ofGenerator_const_smul (c : ℝ) (A : ℝ → ℝ) (x : ℝ) :
+    ofGenerator (c • A) x = c * ofGenerator A x := by
+  unfold ofGenerator
+  rw [← tsum_mul_left]
+  congr 1
+  funext n
+  rw [Pi.smul_apply, smul_eq_mul, mul_div_assoc]
+
+/-! ## Theorem 7.20(2), the converse -/
+
+/-- **Theorem 7.20(2)**, the converse (Paper II (Algebra) at main c21fa109, ALG-180): let `A` be
+additive. If `m_A(x) = ∑_{n ≥ 1} A(x ^ n) / n` converges, to `m(x)`, for every `x ∈ (0, 1)`, and
+`m` passes the test, then `A` is summable, (Adm), and `A_m = A` on `(0, 1)`. The convergence is
+that of the partial sums; the terms then tend to `0`, which bounds them at `ρ y`. -/
+theorem admissible_of_tendsto_of_mergingKeeps {A : ℝ →+ ℝ} {m : ℝ → ℝ}
+    (hconv : ∀ x, 0 < x → x < 1 →
+      Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, A (x ^ n) / n) atTop (𝓝 (m x)))
+    (hm : MergingKeeps m) : Admissible A ∧ ∀ y, 0 < y → y < 1 → generator m y = A y := by
+  have hA : AdditiveBelowOne A := additiveBelowOne_iff.mpr ⟨A, fun _ _ _ => rfl⟩
+  have hterm : ∀ x, 0 < x → x < 1 → Tendsto (fun N : ℕ => A (x ^ N) / N) atTop (𝓝 0) := by
+    intro x hx0 hx1
+    have h1 := hconv x hx0 hx1
+    have h2 := (h1.comp (tendsto_add_atTop_nat 1)).sub h1
+    rw [sub_self] at h2
+    refine h2.congr fun N => ?_
+    simp [Finset.sum_range_succ]
+  have habs : ∀ y, 0 < y → y < 1 → Summable fun N : ℕ => |A (y ^ N)| := fun y hy0 hy1 =>
+    hA.summable_abs_pow_of_tendsto hterm hy0 hy1
+  have hmA : ∀ x, 0 < x → x < 1 → m x = ofGenerator A x := by
+    intro x hx0 hx1
+    have hs : Summable fun n : ℕ => A (x ^ n) / n :=
+      Summable.of_norm_bounded (habs x hx0 hx1) fun n => by
+        rw [Real.norm_eq_abs, abs_div, Nat.abs_cast]
+        exact div_nat_le_self (abs_nonneg _) n
+    exact tendsto_nhds_unique (hconv x hx0 hx1) hs.hasSum.tendsto_sum_nat
+  have hgen : ∀ y, 0 < y → y < 1 → generator m y = A y := fun y hy0 hy1 => by
+    rw [generator_congr hmA hy0 hy1]
+    exact generator_ofGenerator_of_summable (habs y hy0 hy1)
+  exact ⟨hm.admissible_of_eq_generator fun y hy0 hy1 => (hgen y hy0 hy1).symm, hgen⟩
 
 end Words
 end Contraction

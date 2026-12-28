@@ -18,21 +18,22 @@ import Mathlib.Tactic.Ring
 /-!
 # Primitive words up to rotation
 
-The combinatorics of the circuits of Paper II (Algebra) at main 02a3ca34, Section 7.4, *Which
+The combinatorics of the circuits of Paper II (Algebra) at main c21fa109, Section 7.4, *Which
 measurements merging keeps*:
-- primitive words, the definition before Lemma 7.5 (ALG-100): a word is primitive when it is not
-  `ν ^ d` for a word `ν` and some `d ≥ 2` (`Words.IsPrimitive`); for a nonempty word this says
-  that its rotations by `0, …, n - 1` are distinct (`Words.isPrimitive_iff_rotate`);
-- every nonempty word is `ν ^ d` for exactly one primitive word `ν`, as in the proof of
-  Lemma 7.5 (`Words.exists_primitive_root`, `Words.eq_of_power_eq_power`);
-- the numbers of the proof of Proposition 7.16 (ALG-111), *The determinant is forced*:
+- primitive words, the definition in Section 7.2 before Lemma 7.7 (ALG-100): a word is
+  primitive when it is not `ν ^ d` for a word `ν` and some `d ≥ 2` (`Words.IsPrimitive`); for a
+  nonempty word this says that its rotations by `0, …, n - 1` are distinct
+  (`Words.isPrimitive_iff_rotate`);
+- every nonempty word is `ν ^ d` for exactly one primitive word `ν`, as in the paragraph before
+  Lemma 7.7 (`Words.exists_primitive_root`, `Words.eq_of_power_eq_power`);
+- the numbers of the proof of Proposition 7.19 (ALG-111), *The determinant is forced*:
   `M_k(n)`, the primitive words of length `n` over `k` letters up to rotation
   (`Words.cycleCount`), with `k ^ n = ∑_{d ∣ n} d M_k(d)` and
   `k ^ n - n k ^ (n / 2) ≤ n M_k(n) ≤ k ^ n`; and `L(i, j)`, the primitive words with `i`
   letters `a` and `j` letters `b` up to rotation (`Words.binaryCycleCount`), with
   `(i + j) L(i, j) ≤ C(i + j, i)`, the binomial bound `C(n, i) ≤ n C(n - 2, i - 1)`, and the
-  values on words of one letter, used for the defect in Paper II (Algebra), Proposition 7.17
-  (ALG-122), at 3944f494.
+  values on words of one letter, used for the defect in the second proof of Corollary 7.26
+  (ALG-122), in Appendix A.5.
 
 As a check of the definition, Möbius inversion of `k ^ n = ∑_{d ∣ n} d M_k(d)` gives Moreau's
 formula `n M_k(n) = ∑_{d e = n} μ(d) k ^ e` (`Words.mul_cycleCount_eq_sum_moebius`), so
@@ -154,7 +155,7 @@ theorem eq_power_of_rotate_eq {g : ℕ} :
     rw [hw, hvpow, ← power_succ]
 
 /-- A word is primitive when it is not `ν ^ d` for a word `ν` and some `d ≥ 2`
-(Paper II, the definition before Lemma 7.5). The empty word is `[] ^ 2`. -/
+(Paper II, the definition before Lemma 7.7). The empty word is `[] ^ 2`. -/
 def IsPrimitive (w : List α) : Prop :=
   ∀ (ν : List α) (d : ℕ), 2 ≤ d → power ν d ≠ w
 

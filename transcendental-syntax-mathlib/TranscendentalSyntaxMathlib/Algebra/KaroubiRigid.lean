@@ -36,9 +36,6 @@ on either side, with Mathlib's adjoint mates as the transposes; it has no model.
   identities as idempotents and the unit and counit of `C` (`KaroubiMonoidal.toKaroubi_leftDual`,
   `KaroubiMonoidal.coevaluation_toKaroubi_leftDual_f`,
   `KaroubiMonoidal.evaluation_toKaroubi_leftDual_f`, and the same for right duals).
-
-Package declarations used: `Contraction.KaroubiMonoidal.monoidalCategory`
-(`Algebra/KaroubiMonoidal.lean`).
 -/
 
 namespace Contraction
