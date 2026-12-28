@@ -369,10 +369,14 @@ interfaces with these morphisms.
 % the morphism to it being the empty series,
 % Contraction.AtOne.OneOutputProg.eq_toUnitHom; the projections are the
 % wires of R and of S, Contraction.AtOne.OneOutputProg.fst_hom_hom and
-% Contraction.AtOne.OneOutputProg.snd_hom_hom; the pairing is f + g,
-% Contraction.AtOne.OneOutputProg.cartesianLift_eq; and the symmetry of Prog
-% is the cartesian one, Contraction.AtOne.OneOutputProg.braiding_hom_eq. And
-% (2): Kar(Kc) is cartesian,
+% Contraction.AtOne.OneOutputProg.snd_hom_hom; the pairing is f + g, placed on
+% the copies of R and of S, then the wires onto R tensor S,
+% Contraction.AtOne.OneOutputProg.cartesianLift_eq,
+% Contraction.AtOne.OneOutputProg.lift_hom,
+% Contraction.AtOne.InterfaceProg.pair_hom and
+% Contraction.Logic.Prog.pair_series; and the symmetry of Prog is the
+% cartesian one, Contraction.AtOne.OneOutputProg.braiding_hom_eq. And (2):
+% Kar(Kc) is cartesian,
 % Contraction.KaroubiCartesian.cartesianMonoidalCategory, with the products
 % (R tensor S, phi tensor psi), Contraction.KaroubiMonoidal.tensor_p, where
 % phi tensor psi is phi + psi read in Sym,
@@ -380,7 +384,7 @@ interfaces with these morphisms.
 % Contraction.AtOne.OneOutputProg.karoubi_tensorUnit_p, and the symmetry of
 % Kar(Prog) restricted,
 % Contraction.AtOne.OneOutputProg.karoubi_braiding_hom_eq; so J is strict
-% symmetric monoidal, with identities as structure maps,
+% symmetric monoidal, with identities as structure maps by definition,
 % Contraction.KaroubiCartesian.karoubiInclusionCoreMonoidal, sending the
 % symmetry to the symmetry,
 % Contraction.AtOne.OneOutputProg.karoubiInclusion_map_braiding.
