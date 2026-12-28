@@ -40,9 +40,14 @@ Readings.
 * **Counting by covering lists.** "The flows are `N` in number, up to renaming" is read as
   `WordFlowsNumber` (`Width/FlowAndRotationCount.lean`), as for Lemma 7.22 "Shared values"(3):
   `N` is the least length of a list that covers them, up to renaming. A covering list of that
-  length has one term for each class of flows under renaming (`WordFlowsNumber.representatives`).
-* **(H) in the count.** The upper bound needs neither (H) nor the partners. The lower bound needs
-  (H) only for the flows of the words of `P` to be defined (`hdef`).
+  length has one term for each class of flows under renaming (`WordFlowsNumber.representatives`),
+  and `N` is the least length exactly when some list of `N` flows of words, up to renaming, no two
+  of them renamings of each other, covers them (`wordFlowsNumber_iff_representatives`).
+* **(H) in the count.** The upper bound needs neither (H) nor the partners. The lower bound holds
+  whenever the words of `P` relate some pair (`hdef`), which (H) gives. That hypothesis contains
+  the partner condition, as a word of two letters that relates some pair is a route
+  (`isRoute_of_realizes`), its first letter a partner of its second; only the upper bound is free
+  of the partners.
 * **Routes.** The paper reads `UH` off the flows of the words because, under (H), the closed
   routes are the words and the words read backwards. Here `UH` is read off the flows of the
   routes (`OneSymbol.route_flows_cover_of_height`, `OneSymbol.uniformHeight_iff`), and a word
@@ -50,25 +55,27 @@ Readings.
 
 Uses, from the core: `Clause`; `Term` with `var` and `pair`; `ResourcePath.Path.realizes`;
 `GroundBasis.Instance` and `GroundBasis.Variant`. From this package: `Width/RouteFlows.lean`
-(`OneSymbol`, `HasPosition`, `OneSymbol.mem`, `OneSymbol.satisfiesH_iff_words`,
-`hasPosition_flowsOn`), `Width/RouteHeights.lean` (`OneSymbol.route_flows_cover_of_height`,
+(`OneSymbol` with the field `mem`, `HasPosition`, `hasPosition_flowsOn`),
+`Width/RouteHeights.lean` (`OneSymbol.route_flows_cover_of_height`,
 `OneSymbol.uniformHeight_iff`), `Width/Matchings.lean` (`SatisfiesH`, `UniformHeight`),
 `Width/ProgrammeWords.lean` (`pathOfWord`, `Partners`, `isRoute_of_realizes`, `CoversWords`),
 `Width/RouteRelations.lean` (`wordPairs`), `Width/SharedValues.lean` (`FlowOf`,
 `realizes_of_flowOf`, `exists_flowOf_of_realizes`), `Width/DisjointProducts.lean`
 (`instance_iff_of_variant`), `Width/DisjointFlows.lean` (`variant_trans`, `variant_symm`),
-`Width/ClosingRotation.lean` (`flowCloses_iff`), `Width/ShiftGradedPaths.lean` (`instance_left`),
+`Width/ShiftGradedPaths.lean` (`instance_left`),
 `Width/FlowAndRotationCount.lean` (`coversWords_of_relations`, `WordFlowsNumber`),
 `Width/SlotProducts.lean` (`slotTuple`, `slotTuple_injective`, `exists_slotTuple_of_instance`)
 and `Width/TwoClauses.lean` (`twoClauseFlows`, `twoClauses`, `productForm`, `wordPairs_cons`,
 `wordPairs_twoClauseFlows_iff`, `mem_productForm`, `exists_word_productForm`,
-`OneSymbol.twoClauses_one`, `OneSymbol.satisfiesH_iff_twoClauses`). From Mathlib: `Set.range`
-with `range_list_map`; `Finset.univ`, `Finset.toList` with `length_toList` and `mem_toList`,
-`Finset.mem_univ`, `Finset.card_univ`; `Fintype.card_prod`, `Fintype.card_fun`,
-`Fintype.card_option`, `Fintype.card_fin`; `Function.update` with `update_self` and
-`update_of_ne`; `Nat.find` with `find_spec` and `find_min'`; `sub_zero`, `sub_sub`, `le_of_eq`.
-From Lean's library, besides the rules of equality and of the connectives: `List.map` with
-`map_map`, `mem_map`, `mem_map_of_mem` and `length_map`; `List.get` with `mem_iff_get`;
+`OneSymbol.twoClauses_one`, `OneSymbol.satisfiesH_iff_twoClauses`,
+`OneSymbol.exists_wordPairs_self`). From Mathlib: `Set.range` with `range_list_map`;
+`Finset.univ`, `Finset.toList` with `length_toList` and `mem_toList`, `Finset.mem_univ`,
+`Finset.card_univ`; `Fintype.card_prod`, `Fintype.card_fun`, `Fintype.card_option`,
+`Fintype.card_fin`, `Fintype.card_le_of_injective`; `Function.Injective`; `Function.update` with
+`update_self` and `update_of_ne`; `Nat.find` with `find_spec` and `find_min'`; `sub_zero`,
+`sub_sub`, `le_of_eq`, `lt_or_gt_of_ne`. From Lean's library, besides the rules of equality and
+of the connectives: `List.map` with `map_map`, `mem_map`, `mem_map_of_mem` and `length_map`;
+`List.get` with `mem_iff_get` and `get_mem`;
 `List.getElem_of_mem`; `List.eraseIdx` with `mem_eraseIdx_iff_getElem` and
 `length_eraseIdx_of_lt`; `List.Pairwise` with `pairwise_iff_getElem`; `List.mem_cons_self`,
 `List.mem_cons_of_mem`, `List.cons_ne_nil`, `List.exists_cons_of_ne_nil`.
@@ -113,10 +120,10 @@ theorem coversWords_comp_iff {κ : Type w} {E : ι → Term Symbol × Term Symbo
     obtain ⟨l', -, rfl⟩ := List.mem_map.mp hj'
     exact (he _).mpr ⟨l', rfl⟩
 
-/-- **`UH` from the flows of the words** (Proposition 7.19 "Route flows" (1), RES-130): a
-one-symbol programme with finitely many indices that satisfies (H) on `R` has uniform height on
-`R` exactly when the flows of its words over its indices with positions are finitely many, up to
-renaming. -/
+/-- **`UH` from the flows of the words**, from Proposition 7.19 "Route flows" (1) (RES-130), as in
+the proof of Theorem 7.20(3), Appendix A.6: a one-symbol programme with finitely many indices
+that satisfies (H) on `R` has uniform height on `R` exactly when the flows of its words over its
+indices with positions are finitely many, up to renaming. -/
 theorem OneSymbol.uniformHeight_iff_words [Fintype ι] {P : ι → Clause Symbol} {R : Symbol → Prop}
     {b : Symbol} {E : ι → Term Symbol × Term Symbol} {negAt posAt : ι → Nat}
     (hP : OneSymbol P R b E negAt posAt) (hH : SatisfiesH P R) :
@@ -354,6 +361,39 @@ theorem WordFlowsNumber.representatives {κ : Type w} {E : κ → Term Symbol ×
     rw [List.length_eraseIdx_of_lt hk] at hle
     omega
 
+/-- **The count by representatives**: the flows of the words of `E` are `N` in number, up to
+renaming (`WordFlowsNumber`), exactly when some list of `N` terms, each a renaming of the flow of
+a word and no two of them renamings of each other, covers these flows, up to renaming. -/
+theorem wordFlowsNumber_iff_representatives {κ : Type w} {E : κ → Term Symbol × Term Symbol}
+    {N : Nat} :
+    WordFlowsNumber E N ↔ ∃ M : List (Term Symbol), M.length = N ∧ CoversWords E M ∧
+      (∀ G ∈ M, ∃ j js a a', FlowOf (pathOfWord E j js) a a' ∧ Variant (.pair a a') G) ∧
+        M.Pairwise fun G G' => ¬ Variant G G' := by
+  constructor
+  · intro hN
+    obtain ⟨M, hlen, hM⟩ := hN.1
+    exact ⟨M, hlen, hM, hN.representatives hM hlen⟩
+  · rintro ⟨M, rfl, hM, hrep, hpw⟩
+    refine ⟨⟨M, rfl, hM⟩, fun M' hM' => ?_⟩
+    have hcov : ∀ i : Fin M.length, ∃ k : Fin M'.length, Variant (M.get i) (M'.get k) := by
+      intro i
+      obtain ⟨j, js, a, a', hf, hv⟩ := hrep _ (List.get_mem M i)
+      obtain ⟨G', hG', hv'⟩ := hM' j js a a' hf
+      obtain ⟨k, rfl⟩ := List.mem_iff_get.mp hG'
+      exact ⟨k, variant_trans (variant_symm hv) hv'⟩
+    choose g hg using hcov
+    have hinj : Function.Injective g := by
+      intro i i' hii'
+      by_contra hne
+      have h' := hg i'
+      rw [← hii'] at h'
+      have hv := variant_trans (hg i) (variant_symm h')
+      rcases lt_or_gt_of_ne hne with hlt | hlt
+      · exact List.pairwise_iff_getElem.mp hpw i i' i.2 i'.2 hlt hv
+      · exact List.pairwise_iff_getElem.mp hpw i' i i'.2 i.2 hlt (variant_symm hv)
+    have hle := Fintype.card_le_of_injective g hinj
+    rwa [Fintype.card_fin, Fintype.card_fin] at hle
+
 /-! ## Theorem 7.20(3) -/
 
 /-- **Theorem 7.20 "Two clauses suffice" (3), the count** (RES-131) of Paper IV (Resources),
@@ -380,17 +420,17 @@ theorem wordFlowsNumber_twoClauseFlows (e : Fin (n + 1) → ι)
 variable {R : Symbol → Prop} {b : Symbol} {e : Fin (n + 1) → ι}
 
 /-- Under (H), every word of `P` over its indices with positions, read over the slots, relates
-some pair: its flow is defined and closes (Proposition 7.19 "Route flows" (3), RES-130). -/
+some pair: it relates some value to itself (`OneSymbol.exists_wordPairs_self`, by
+Proposition 7.19 "Route flows" (3), RES-130). -/
 theorem OneSymbol.exists_realizes_of_satisfiesH {P : ι → Clause Symbol} {negAt posAt : ι → Nat}
     (hP : OneSymbol P R b E negAt posAt)
     (hpart : ∀ i i', HasPosition P R i → HasPosition P R i' → Partners E i i')
     (he : ∀ i, HasPosition P R i ↔ ∃ l, e l = i) (hH : SatisfiesH P R) (l : Fin (n + 1))
     (ls : List (Fin (n + 1))) : ∃ x y, (pathOfWord (fun l => E (e l)) l ls).realizes x y := by
+  obtain ⟨z, hz⟩ := hP.exists_wordPairs_self hpart hH ((l :: ls).map e) fun i hi => by
+    obtain ⟨l', -, rfl⟩ := List.mem_map.mp hi
+    exact (he _).mpr ⟨l', rfl⟩
   rw [pathOfWord_comp]
-  obtain ⟨z, hz⟩ := (flowCloses_iff _).mp ((hP.satisfiesH_iff_words hpart).mp hH (e l)
-    (ls.map e) ((he _).mpr ⟨l, rfl⟩) fun j' hj' => by
-      obtain ⟨l', -, rfl⟩ := List.mem_map.mp hj'
-      exact (he _).mpr ⟨l', rfl⟩)
   exact ⟨z, z, hz⟩
 
 /-- **Theorem 7.20 "Two clauses suffice" (3)** (RES-131) of Paper IV (Resources), Section 7.9:
