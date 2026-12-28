@@ -43,7 +43,8 @@ Readings:
 * "The exposed arguments of the decorations are linear" is read for the places of the decorated
   pairs only (`hlin`), those that a matching for the decorated pairs can link.
 * "Decidable" and "computed" are not proved here: `contractionHeight` is defined, not computed,
-  and its two terms are bounded by numbers computed from `P` in `Width/ContractionCounts.lean`.
+  and its two terms are bounded by numbers computed from `P` in `Width/ContractionCounts.lean`;
+  they are in `Width/ContractionDecision.lean`.
 
 Uses, from the core: `Clause`, `Interaction` with `instances`, `links`, `literal`, `endpoints`
 and `Solvable`, `Interaction.item_eq_some`, `Interaction.literal_eq_some`,
