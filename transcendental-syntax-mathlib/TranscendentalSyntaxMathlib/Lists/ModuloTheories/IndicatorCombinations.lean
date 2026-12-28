@@ -5,8 +5,9 @@ import TranscendentalSyntaxMathlib.EquationalTheories.Decomposable
 # Indicator combinations
 
 Paper II (Algebra) at main c21fa109, the counts behind the indicator rule: property (F) of
-Definition 3.41 (ALG-191) and the proof of Theorem 3.42(3) (*The indicator rule*, ALG-192), on a
-finite set `V` of variables.
+Definition 3.41 (ALG-191), the proof of Theorem 3.42(3) (*The indicator rule*, ALG-192), and the
+display of Theorem 3.44 (*Lists modulo a permutation theory*, ALG-193), on a finite set `V` of
+variables.
 
 * `propertyFList`: under (A2) and (A3), property (F) for single equations gives it for finite lists
   of equations (`PropertyFList`): compose the combination of the first equation with, for each of
@@ -15,7 +16,11 @@ finite set `V` of variables.
   substitutions, when there is one, and `0` otherwise. Under count-faithfulness it is the only one
   (`eq_indicatorComb`). On the ground unifiers of a list it is a combination of unifiers
   (`indicatorComb_sol`); on all ground substitutions, the identity (`indicatorComb_univ`); for
-  `x ≐ t` with `x` not in `t`, `[{x ↦ t}]` (`indicatorComb_single`).
+  `x ≐ t` with `x` not in `t`, `[{x ↦ t}]` (`indicatorComb_single`); and for four distinct
+  variables, on the `η` that make `x, y` equal to `u, v` in order or crosswise,
+  `[θ₁] + [θ₂] - [θ₁₂]` (`indicatorComb_pair_or_swap`), by the counts of composites of single
+  substitutions (`chi_single_var_andThen`, `chi_single_var_single_var` and
+  `chi_single_var_three`).
 * `indicatorComb_rename` and `indicatorComb_extend`: renaming the variables of `V` renames it, and
   extending `V` by variables `W` extends each class by the identity on `W`, Paper II's "independent
   of the rest" (`chi_renameVars`, `chi_extendId`).
@@ -318,6 +323,103 @@ theorem indicatorComb_single (hE : E.Regular) (hc : E.CountFaithful k) {V : Fins
       Pi.one_apply]
   · rw [chi_single_andThen_of_not hx ht htV _ η fun h' => h h'.symm, Nat.cast_zero,
       Set.indicator_of_notMem (show η ∉ {η | E.Eqv (E.rep η x) (subst (E.rep η) t)} from h)]
+
+/-! ## Two pairs of variables, in order or crosswise -/
+
+open Classical in
+/-- The count of `{x ↦ a}` followed by `ρ`, for variables `x ≠ a` of `V`: the count of `ρ` on
+`V ∖ {x}` when `xη =_E aη`, and `0` otherwise (`chi_single_andThen_of`). -/
+theorem chi_single_var_andThen {V : Finset ℕ} {x a : ℕ} (hx : x ∈ V) (ha : a ∈ V) (hax : a ≠ x)
+    (ρ : RankedSubst ar) (η : V → E.Ground) :
+    E.chi V ((RankedSubst.single x (.var a) (respectsArity_var a)).andThen ρ) η =
+      if E.Eqv (E.rep η x) (E.rep η a) then
+        E.chi (V.erase x) ρ (Finset.restrict₂ (π := fun _ => E.Ground) (Finset.erase_subset x V) η)
+      else 0 := by
+  have hav : vars (.var a : RankedTerm Symbol) ⊆ V.erase x := by
+    rw [vars_var, Finset.singleton_subset_iff]
+    exact Finset.mem_erase.2 ⟨hax, ha⟩
+  split_ifs with h
+  · exact chi_single_andThen_of hx _ hav ρ η (by rw [subst_var]; exact h.symm)
+  · exact chi_single_andThen_of_not hx _ hav ρ η (by rw [subst_var]; exact fun h' => h h'.symm)
+
+open Classical in
+/-- The count of `{x ↦ a}` followed by `{y ↦ b}`, for variables of `V` with `y`, `a` and `b` other
+than `x`, and `b ≠ y`: the indicator function of `xη =_E aη` and `yη =_E bη`. -/
+theorem chi_single_var_single_var {V : Finset ℕ} {x y a b : ℕ} (hx : x ∈ V) (hy : y ∈ V)
+    (ha : a ∈ V) (hb : b ∈ V) (hyx : y ≠ x) (hax : a ≠ x) (hbx : b ≠ x) (hby : b ≠ y)
+    (η : V → E.Ground) :
+    E.chi V ((RankedSubst.single x (.var a) (respectsArity_var a)).andThen
+        (RankedSubst.single y (.var b) (respectsArity_var b))) η =
+      if E.Eqv (E.rep η x) (E.rep η a) ∧ E.Eqv (E.rep η y) (E.rep η b) then 1 else 0 := by
+  have hy' : y ∈ V.erase x := Finset.mem_erase.2 ⟨hyx, hy⟩
+  have hb' : b ∈ V.erase x := Finset.mem_erase.2 ⟨hbx, hb⟩
+  rw [← single_andThen_id (x := y) (respectsArity_var b), chi_single_var_andThen hx ha hax,
+    chi_single_var_andThen hy' hb' hby, chi_id, rep_restrict _ η hy', rep_restrict _ η hb']
+  by_cases h1 : E.Eqv (E.rep η x) (E.rep η a) <;> by_cases h2 : E.Eqv (E.rep η y) (E.rep η b) <;>
+    simp [h1, h2]
+
+open Classical in
+/-- The count of `{x ↦ u}` followed by `{y ↦ u}` and `{v ↦ u}`, for four distinct variables of
+`V`: the indicator function of `xη =_E uη`, `yη =_E uη` and `vη =_E uη`. -/
+theorem chi_single_var_three {V : Finset ℕ} {x y v u : ℕ} (hx : x ∈ V) (hy : y ∈ V) (hv : v ∈ V)
+    (hu : u ∈ V) (hyx : y ≠ x) (hvx : v ≠ x) (hvy : v ≠ y) (hux : u ≠ x) (huy : u ≠ y)
+    (huv : u ≠ v) (η : V → E.Ground) :
+    E.chi V ((RankedSubst.single x (.var u) (respectsArity_var u)).andThen
+        ((RankedSubst.single y (.var u) (respectsArity_var u)).andThen
+          (RankedSubst.single v (.var u) (respectsArity_var u)))) η =
+      if E.Eqv (E.rep η x) (E.rep η u) ∧ E.Eqv (E.rep η y) (E.rep η u) ∧
+          E.Eqv (E.rep η v) (E.rep η u) then 1 else 0 := by
+  have hy' : y ∈ V.erase x := Finset.mem_erase.2 ⟨hyx, hy⟩
+  have hv' : v ∈ V.erase x := Finset.mem_erase.2 ⟨hvx, hv⟩
+  have hu' : u ∈ V.erase x := Finset.mem_erase.2 ⟨hux, hu⟩
+  rw [chi_single_var_andThen hx hu hux, chi_single_var_single_var hy' hv' hu' hu' hvy huy huy huv,
+    rep_restrict _ η hy', rep_restrict _ η hv', rep_restrict _ η hu']
+  by_cases h1 : E.Eqv (E.rep η x) (E.rep η u) <;> simp [h1]
+
+/-- Inclusion–exclusion for two conditions: `[A ∨ B] = [A] + [B] - [A ∧ B]`. -/
+private theorem ite_or_eq_sub {R : Type*} [Ring R] (A B : Prop) [Decidable A] [Decidable B]
+    [Decidable (A ∧ B)] [Decidable (A ∨ B)] :
+    (if A ∨ B then (1 : R) else 0) =
+      (if A then 1 else 0) + (if B then 1 else 0) - (if A ∧ B then 1 else 0) := by
+  by_cases hA : A <;> by_cases hB : B <;> simp [hA, hB]
+
+/-- **Two pairs, in order or crosswise** (the count behind the display of Theorem 3.44): for four
+distinct variables `x`, `y`, `u` and `v` of `V`, `indicatorComb` on the `η` that make `x, y`
+equal to `u, v` in order or crosswise is `[θ₁] + [θ₂] - [θ₁₂]`, with `θ₁` the composite of
+`{x ↦ u}` and `{y ↦ v}`, `θ₂` that of `{x ↦ v}` and `{y ↦ u}`, and `θ₁₂` that of `{x ↦ u}`,
+`{y ↦ u}` and `{v ↦ u}`: by inclusion–exclusion, as the two conditions together say that the
+four variables are equal. -/
+theorem indicatorComb_pair_or_swap (hE : E.Regular) (hc : E.CountFaithful k) {V : Finset ℕ}
+    {x y u v : ℕ} (hx : x ∈ V) (hy : y ∈ V) (hu : u ∈ V) (hv : v ∈ V) (hxy : x ≠ y)
+    (hxu : x ≠ u) (hxv : x ≠ v) (hyu : y ≠ u) (hyv : y ≠ v) (huv : u ≠ v) :
+    E.indicatorComb k V {η | (E.Eqv (E.rep η x) (E.rep η u) ∧ E.Eqv (E.rep η y) (E.rep η v)) ∨
+        (E.Eqv (E.rep η x) (E.rep η v) ∧ E.Eqv (E.rep η y) (E.rep η u))} =
+      Finsupp.single (Quot.mk _ ((RankedSubst.single x (.var u) (respectsArity_var u)).andThen
+          (RankedSubst.single y (.var v) (respectsArity_var v)))) 1 +
+        Finsupp.single (Quot.mk _ ((RankedSubst.single x (.var v) (respectsArity_var v)).andThen
+          (RankedSubst.single y (.var u) (respectsArity_var u)))) 1 -
+        Finsupp.single (Quot.mk _ ((RankedSubst.single x (.var u) (respectsArity_var u)).andThen
+          ((RankedSubst.single y (.var u) (respectsArity_var u)).andThen
+            (RankedSubst.single v (.var u) (respectsArity_var u))))) 1 := by
+  refine (eq_indicatorComb hc fun η => ?_).symm
+  rw [map_sub, map_add, Pi.sub_apply, Pi.add_apply, chiComb_single, chiComb_single,
+    chiComb_single, chi_out hE, chi_out hE, chi_out hE,
+    chi_single_var_single_var hx hy hu hv hxy.symm hxu.symm hxv.symm hyv.symm,
+    chi_single_var_single_var hx hy hv hu hxy.symm hxv.symm hxu.symm hyu.symm,
+    chi_single_var_three hx hy hv hu hxy.symm hxv.symm hyv.symm hxu.symm hyu.symm huv]
+  have hC : (E.Eqv (E.rep η x) (E.rep η u) ∧ E.Eqv (E.rep η y) (E.rep η u) ∧
+      E.Eqv (E.rep η v) (E.rep η u)) ↔
+      ((E.Eqv (E.rep η x) (E.rep η u) ∧ E.Eqv (E.rep η y) (E.rep η v)) ∧
+        (E.Eqv (E.rep η x) (E.rep η v) ∧ E.Eqv (E.rep η y) (E.rep η u))) := by
+    constructor
+    · rintro ⟨h1, h2, h3⟩
+      exact ⟨⟨h1, h2.trans h3.symm⟩, ⟨h1.trans h3.symm, h2⟩⟩
+    · rintro ⟨⟨h1, _⟩, h3, h4⟩
+      exact ⟨h1, h4, h3.symm.trans h1⟩
+  classical
+  rw [if_congr hC rfl rfl, Set.indicator_apply]
+  simp only [one_mul, Nat.cast_ite, Nat.cast_one, Nat.cast_zero, Pi.one_apply]
+  exact (ite_or_eq_sub _ _).symm
 
 /-! ## Renaming the variables, and extending by the identity -/
 

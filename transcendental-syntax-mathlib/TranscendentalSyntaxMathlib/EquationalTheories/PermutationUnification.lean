@@ -28,6 +28,10 @@ Theorem 3.43 (*Decomposable theories*, ALG-200), so Theorem 3.43 gives it proper
   (`EquationalTheory.permutationTheory_solvedCombination`), by Theorem 3.43
   (`EquationalTheory.propertyF_of_decomposable` and `EquationalTheory.exists_solvedCombination`).
 
+For the display of the theorem: at a commutative symbol, one with two places whose group `G f`
+is all of `S_2`, two applications are equal exactly when their arguments are, in order or
+crosswise (`EquationalTheory.permutationTheory_eqv_comm_iff`).
+
 Readings. The sets `S_π` are lists of the equations at the places `Fin (ar f)`, and the
 permutations of `G f` are listed in any order.
 
@@ -189,6 +193,53 @@ theorem permutationTheory_solvedCombination {s t : RankedTerm Symbol} (hs : Resp
       (((permutationTheory G).Sol V [(s, t)]).indicator 1) :=
   exists_solvedCombination (permutationTheory_regular G) (permutationTheory_decomposable G) V
     [(s, t)] (by simp [hs, ht]) (by simp [hsV, htV])
+
+/-- Equality modulo a permutation theory at a commutative symbol, one with two places whose group
+`G f` is all of `S_2`: `f(s₁, s₂)` and `f(t₁, t₂)` are equal exactly when their arguments are, in
+order or crosswise (`permutationTheory_eqv_app_iff`). -/
+theorem permutationTheory_eqv_comm_iff {f : Symbol} (hf : ar f = 2) (hG : G f = ⊤)
+    {s₁ s₂ t₁ t₂ : RankedTerm Symbol} (hs : RespectsArity ar (.app f [s₁, s₂])) :
+    (permutationTheory G).Eqv (.app f [s₁, s₂]) (.app f [t₁, t₂]) ↔
+      ((permutationTheory G).Eqv s₁ t₁ ∧ (permutationTheory G).Eqv s₂ t₂) ∨
+        ((permutationTheory G).Eqv s₁ t₂ ∧ (permutationTheory G).Eqv s₂ t₁) := by
+  rw [permutationTheory_eqv_app_iff G hs]
+  have h0 : 0 < ar f := by omega
+  have h1 : 1 < ar f := by omega
+  have key : ∀ (j : ℕ) (hj : j < [t₁, t₂].length),
+      (j = 0 → [t₁, t₂][j] = t₁) ∧ (j = 1 → [t₁, t₂][j] = t₂) := by
+    intro j hj
+    exact ⟨by rintro rfl; rfl, by rintro rfl; rfl⟩
+  constructor
+  · rintro ⟨ts, hts, _, _, π, _, hπ⟩
+    obtain ⟨-, rfl⟩ := RankedTerm.app.inj hts
+    have e0 := hπ ⟨0, h0⟩
+    have e1 := hπ ⟨1, h1⟩
+    have hne : (π ⟨0, h0⟩ : ℕ) ≠ π ⟨1, h1⟩ := fun h => by
+      have := π.injective (Fin.ext h)
+      simp [Fin.ext_iff] at this
+    have hlt0 : (π ⟨0, h0⟩ : ℕ) < 2 := by have := (π ⟨0, h0⟩).isLt; omega
+    have hlt1 : (π ⟨1, h1⟩ : ℕ) < 2 := by have := (π ⟨1, h1⟩).isLt; omega
+    obtain h | h : (π ⟨0, h0⟩ : ℕ) = 0 ∨ (π ⟨0, h0⟩ : ℕ) = 1 := by omega
+    · have h' : (π ⟨1, h1⟩ : ℕ) = 1 := by omega
+      rw [(key _ _).1 h] at e0
+      rw [(key _ _).2 h'] at e1
+      exact Or.inl ⟨e0, e1⟩
+    · have h' : (π ⟨1, h1⟩ : ℕ) = 0 := by omega
+      rw [(key _ _).2 h] at e0
+      rw [(key _ _).1 h'] at e1
+      exact Or.inr ⟨e0, e1⟩
+  · rintro (⟨e1, e2⟩ | ⟨e1, e2⟩)
+    · refine ⟨[t₁, t₂], rfl, by simp [hf], by simp [hf], 1, Subgroup.one_mem _, fun i => ?_⟩
+      obtain ⟨i, hi⟩ := i
+      obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
+      · simpa using e1
+      · simpa using e2
+    · refine ⟨[t₁, t₂], rfl, by simp [hf], by simp [hf], Equiv.swap ⟨0, h0⟩ ⟨1, h1⟩,
+        hG ▸ Subgroup.mem_top _, fun i => ?_⟩
+      obtain ⟨i, hi⟩ := i
+      obtain rfl | rfl : i = 0 ∨ i = 1 := by omega
+      · simpa [Equiv.swap_apply_left] using e1
+      · simpa [Equiv.swap_apply_right] using e2
 
 end EquationalTheory
 
