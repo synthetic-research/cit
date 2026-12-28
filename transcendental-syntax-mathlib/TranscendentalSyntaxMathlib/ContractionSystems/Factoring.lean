@@ -49,36 +49,45 @@ Readings of the paper's text, besides those of `ExecutionCharacters.lean` in thi
 * By hand remain: the stellar form, through Lemma "The stellar reading", as for Corollary
   "Characters of executions"; that `(Y^(k-1) + W^(k))^γ_{A_k}` is `Int_{A_k, R_k}` of
   `Y^(k-1) + W^(k)` and that its requirement is `R_k`, with `R_k := Req(Y^(k-1)) ∪ Req(W^(k))`
-  under structural maximality and `R_k := R_cp` under completeness (Definition "Completion" and
-  Proposition "Execution is a programme"), so that the requirements of the stages are determined
-  by `Req(X)`, the `W^(i)` and `γ`, and under completeness do not depend on `Req(X)`; and, in (2),
-  that `Req(X) = Req(X')` under structural maximality gives the same selection for `X + W` and
-  `X' + W`.
+  under structural maximality and `R_k := R_cp` under completeness (Definition "The two
+  completions" and Proposition `prop:execution-programme`), so that the requirements of the
+  stages are determined by `Req(X)`, the `W^(i)` and `γ`, and under completeness the selections,
+  and so the characters, do not depend on `Req(X)`; and, in (2), that `Req(X) = Req(X')` under
+  structural maximality gives the same selection for `X + W` and `X' + W`.
 
-The proof is the paper's for (1): induction on `k`, with Corollary "Characters of executions"
-(`charactersOfExecutions`, for finiteness), the additivity of characters
-(`GroupoidOver.characterSeries_sum`), Lemma `lem:character-invariance`(2) in the form that
-characters compose (`GroupoidPolynomial.characterSeries_over_congr`, through Theorem "Counts
-compose") and Theorem "Execution is a polynomial functor" (`polyExtToInt_isEquivalence`); then
-Lemma `lem:cosets` and Burnside's lemma (`GroupoidOver.natCard_classesOver_eq`). For (2) it is
-that of `ContextCounts.lean`, with no inclusion and exclusion, carried to `Int_σ` through `Φ`.
+The proof of (1) is the paper's: induction on `k`, with Lemma `lem:character-invariance`(2),
+characters add (`GroupoidOver.characterSeries_sum`, through `ContextCounts.lean`), and Corollary
+"Characters of executions" as its proof gives it: Theorem "Counts compose" for the polynomial of
+execution, whose right side reads a groupoid only through its character
+(`GroupoidPolynomial.characterSeries_over_congr`, through `ContextCounts.lean`), carried to
+`Int_σ` by Theorem "Execution is a polynomial functor" and Lemma `lem:character-invariance`(1)
+(`polyExtToInt_isEquivalence`, `GroupoidOver.characterSeries_eq_of_isEquivalence`); finiteness is
+the first claim of that corollary (`charactersOfExecutions`). The counts follow by Lemma
+`lem:cosets` and Burnside's lemma (`GroupoidOver.natCard_classesOver_eq`), and the residuals are
+the configurations with a nonzero count. The proof of (2) is that of `ContextCounts.lean`, which
+differs from the paper's (no inclusion and exclusion), carried to `Int_σ` through `Φ`
+(`GroupoidOver.encard_classesOver_of_isEquivalence`).
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_out` and
-`nonempty_hom_out` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`),
-`GroupoidOver.classesOver`, `GroupoidOver.character`, `GroupoidOver.characterSeries`,
-`GroupoidOver.finite_classesOver` and `GroupoidOver.natCard_classesOver_eq`
-(`TranscendentalSyntaxMathlib/Algebra/Characters.lean`),
+`nonempty_hom_out` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`); `GroupoidOver`
+with its fields `proj`, `degree` and `degree_eq_of_hom`, `GroupoidOver.Bundled` with its fields
+`Obj` and `over`, and `MapOver.Keeps` with its field `degree`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `GroupoidOver.classesOver`,
+`GroupoidOver.finite_classesOver`, `GroupoidOver.character`, `GroupoidOver.characterSeries` and
+`GroupoidOver.natCard_classesOver_eq` (`TranscendentalSyntaxMathlib/Algebra/Characters.lean`);
 `GroupoidOver.characterSeries_eq_of_isEquivalence`
-(`TranscendentalSyntaxMathlib/Algebra/CharacterInvariance.lean`), `GroupoidOver.Bundled.sum`,
+(`TranscendentalSyntaxMathlib/Algebra/CharacterInvariance.lean`); `GroupoidOver.Bundled.sum`,
 `GroupoidOver.finite_setOf_degree_sum`, `GroupoidOver.encard_classesOver_of_isEquivalence`,
 `GroupoidOver.character_eq_of_characterSeries_eq`,
 `GroupoidPolynomial.characterSeries_over_sum_congr` and
 `GroupoidPolynomial.encard_classesOver_over_sum_congr`
-(`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`), `GroupoidOver`, `Selection` and
-`Natural` (`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`), `int`
-(`TranscendentalSyntaxMathlib/ContractionSystems/Families.lean`), `executionPolynomial`,
-`polyExtToInt`, `polyExtToInt_keeps` and `polyExtToInt_isEquivalence`
-(`TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean`), and
+(`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`); `Selection`
+(`TranscendentalSyntaxMathlib/Algebra/Selections.lean`); `ContractionSystem`,
+`ContractionSystem.Natural`, `ContractionSystem.GroupoidOver` and `Configurations`
+(`TranscendentalSyntaxMathlib/ContractionSystems/PartialSystems.lean`); `int`
+(`TranscendentalSyntaxMathlib/ContractionSystems/Families.lean`); `polyExtToInt`,
+`polyExtToInt_keeps` and `polyExtToInt_isEquivalence`
+(`TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean`); and
 `locallyFinite_executionPolynomial` and `charactersOfExecutions`
 (`TranscendentalSyntaxMathlib/ContractionSystems/ExecutionCharacters.lean`). No core declaration
 is used.

@@ -9,17 +9,23 @@ Paper I (Structure) at main c21fa109, Corollary "Factoring" (STR-128), for a loc
 polynomial `F` from a groupoid `I` to a groupoid `J`, both with finite hom-sets, in place of the
 execution of a programme. Its part (2) says that two groupoids `X` and `X'` over `I` with the
 same character have extensions `Ext_F(X + Z)` and `Ext_F(X' + Z)` with the same counts, refined
-by degree, for every groupoid `Z` over `I`, finite in each degree or not; part (1) is proved here
-for one stage.
+by degree, for every groupoid `Z` over `I`, finite in each degree or not. Its part (1) is proved
+here for one stage, beside a context finite in each degree; the stages are formed in
+`TranscendentalSyntaxMathlib/ContractionSystems/Factoring.lean`.
 
 * `full_sum`, `faithful_sum`: the sum of two full (faithful) functors is full (faithful).
 * `GroupoidOver.comap`: a groupoid over `B` read along a functor; `GroupoidOver.restrict`: the
-  full subgroupoid on the objects with a property, with the functor, weights and degrees of the
-  groupoid, the `W|_S` of the proof of the corollary for `P` the property of lying in a class of
-  `S`. `GroupoidOver.Bundled.sum`: the sum of two bundled groupoids over `B`.
+  full subgroupoid on the objects with a property `P`, with the functor, weights and degrees of
+  the groupoid; for `P` the property of lying in a class of a set `S`, the `W|_S` of the proof of
+  the corollary, here `Z|_S`, with finitely many classes when `S` is finite
+  (`GroupoidOver.finite_isoClasses_restrict`). `GroupoidOver.Bundled.sum`: the sum of two bundled
+  groupoids over `B`.
 * `GroupoidOver.finite_setOf_degree_sum`: a sum of groupoids finite in each degree is finite in
   each degree.
-* `GroupoidOver.image_classMap_classesOver`: a full map over `B` that keeps degrees carries the
+* `GroupoidOver.sumComapMap`, `GroupoidOver.sumComapMap_keeps`: the map `X + Z' → X + Z` over `B`
+  of a functor `G`, for `Z'` the groupoid `Z` read along `G`, which keeps weights and degrees.
+* `GroupoidOver.classMap_mem_classesOver_iff`, `GroupoidOver.image_classMap_classesOver` and
+  `GroupoidOver.encard_classesOver_of_full`: a full map over `B` that keeps degrees carries the
   classes of degree `n` over `K` one to one onto those whose objects lie in the essential image of
   its functor; `GroupoidOver.encard_classesOver_of_isEquivalence`: an equivalence over `B` that
   keeps degrees keeps their number, finite or not.
@@ -27,11 +33,18 @@ for one stage.
   `χ_X(K; y)` give the characters `χ_X(n, K; y)` at every `n`, `0` included.
 * `GroupoidPolynomial.Extension.mem_essImage_mapFunctor`: an object of an extension whose objects
   at the leaves lie in the essential image of a functor lies in that of its extension.
-* `GroupoidPolynomial.characterSeries_over_congr`: **characters compose**, the character of
-  `Ext_F(X)` is determined by that of `X`; `characterSeries_over_sum_congr`, the same beside a
-  context finite in each degree, and `natCard_classesOver_over_sum_congr`, the counts.
-* `GroupoidPolynomial.Extension.meets`: the classes of the context that an object of
-  `Ext_F(X + Z)` meets, finitely many and the same for isomorphic objects.
+* `GroupoidPolynomial.Extension.meets`, `finite_meets`, `meets_subset_of_hom` and
+  `meets_eq_of_hom`: the classes of the context that an object of `Ext_F(X + Z)` meets, finitely
+  many and the same for isomorphic objects.
+* `GroupoidPolynomial.restrictMap`, `essImage_map_restrictMap_iff` and
+  `encard_classesOver_meets_subset`: the classes of `Ext_F(X + Z|_S)` are, through the extension
+  of `X + Z|_S → X + Z`, those of `Ext_F(X + Z)` that meet only classes of `S`;
+  `le_encard_classesOver_iff`: a number is at most a count of `Ext_F(X + Z)` exactly when it is at
+  most the number of its classes that meet only the classes of some finite set.
+* `GroupoidPolynomial.cyclesSeries_congr` and `GroupoidPolynomial.characterSeries_over_congr`:
+  **characters compose**, the character of `Ext_F(X)` is determined by that of `X`;
+  `characterSeries_over_sum_congr`, the same beside a context finite in each degree, and
+  `natCard_classesOver_over_sum_congr`, the counts, finite.
 * `GroupoidPolynomial.encard_classesOver_over_sum_congr`: **Corollary "Factoring"(2)**, abstract
   form: the counts of `Ext_F(X + Z)` and `Ext_F(X' + Z)`, as cardinals in `ℕ∞`.
 
@@ -48,36 +61,40 @@ The proof of (2) differs from the paper's. The paper counts, for a finite set `S
 the context, the classes that meet exactly the classes of `S` by inclusion and exclusion over the
 subsets of `S`, and sums over the finite sets `S`. Lean compares the counts through the finite
 sets only: the classes of `Ext_F(X + Z|_S)` are those of `Ext_F(X + Z)` that meet only classes of
-`S` (`encard_classesOver_meets_subset`), as many for `X` as for `X'` by (1), and a number `m` is
+`S` (`encard_classesOver_meets_subset`), as many for `X` as for `X'` by part (1) for one stage,
+as `Z|_S` has finitely many classes (`natCard_classesOver_over_sum_congr`), and a number `m` is
 at most the count of `Ext_F(X + Z)` exactly when it is at most that of `Ext_F(X + Z|_S)` for a
 finite `S`, since `m` classes meet finitely many classes of `Z`
 (`le_encard_classesOver_iff`). No subtraction is needed, and the counts may be infinite.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `nonempty_hom_out`, `ValuedGroupoid.classMap`, `ValuedGroupoid.classMap_isoClass` and
-`ValuedGroupoid.classMap_injective`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), `GroupoidOver` with the fields
-`proj`, `weight`, `degree`, `weight_eq_of_hom` and `degree_eq_of_hom`, `GroupoidOver.Bundled` and
-`MapOver` with the fields `functor` and `iso`, and `MapOver.Keeps`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`), `finite_hom_sum` and
-`GroupoidOver.sum` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`),
-`FullSubgroupoid` and `FullSubgroupoid.incl` (`TranscendentalSyntaxMathlib/Algebra/
-FullSubgroupoids.lean`), `GroupoidOver.classesOver`, `GroupoidOver.character`,
-`GroupoidOver.characterSeries`, `GroupoidOver.coeff_characterSeries`,
-`GroupoidOver.character_eq_zero_of_isEmpty` and `GroupoidOver.natCard_classesOver_eq`
-(`TranscendentalSyntaxMathlib/Algebra/Characters.lean`), `GroupoidOver.characterSeries_sum`
-(`TranscendentalSyntaxMathlib/Algebra/CharacterInvariance.lean`), `GroupoidPolynomial`,
-`GroupoidPolynomial.eq_of_map_id`, `GroupoidPolynomial.input_map_liftTo_id_comp`,
-`GroupoidPolynomial.Extension`, `GroupoidPolynomial.Extension.Hom`,
-`GroupoidPolynomial.Extension.mapFunctor`, `GroupoidPolynomial.Extension.full_mapFunctor`,
-`GroupoidPolynomial.Extension.over`, `GroupoidPolynomial.Extension.map` and
-`GroupoidPolynomial.Extension.map_keeps`
-(`TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean`),
+`ValuedGroupoid.classMap_injective` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`);
+`GroupoidOver` with its fields `proj`, `weight`, `degree`, `weight_eq_of_hom` and
+`degree_eq_of_hom`, `GroupoidOver.Bundled` with its fields `Obj`, `finiteHom` and `over`,
+`MapOver` with its fields `functor` and `iso`, and `MapOver.Keeps` with its fields `weight` and
+`degree` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `finite_hom_sum` and
+`GroupoidOver.sum` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`); `FullSubgroupoid`
+and `FullSubgroupoid.incl` (`TranscendentalSyntaxMathlib/Algebra/FullSubgroupoids.lean`);
+`GroupoidOver.FramedPair` with its fields `obj` and `degree_obj`, `GroupoidOver.classesOver`,
+`GroupoidOver.finite_classesOver`, `GroupoidOver.character`, `GroupoidOver.characterSeries`,
+`GroupoidOver.coeff_characterSeries`, `GroupoidOver.character_eq_zero_of_isEmpty` and
+`GroupoidOver.natCard_classesOver_eq` (`TranscendentalSyntaxMathlib/Algebra/Characters.lean`);
+`GroupoidOver.characterSeries_sum`
+(`TranscendentalSyntaxMathlib/Algebra/CharacterInvariance.lean`); `GroupoidPolynomial` with its
+fields `Shape` and `leaves`, `GroupoidPolynomial.eq_of_map_id` and
+`GroupoidPolynomial.input_map_liftTo_id_comp`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean`); `GroupoidPolynomial.Extension`
+with its fields `shape`, `obj` and `frame`, its morphisms `GroupoidPolynomial.Extension.Hom` with
+their fields `shape`, `obj` and `frame_comp`, `GroupoidPolynomial.Extension.mapFunctor`,
+`GroupoidPolynomial.Extension.full_mapFunctor`, `GroupoidPolynomial.Extension.over`,
+`GroupoidPolynomial.Extension.map` and `GroupoidPolynomial.Extension.map_keeps`
+(`TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean`);
 `GroupoidPolynomial.LocallyFinite` and `GroupoidPolynomial.LocallyFinite.finiteInEachDegree`
-(`TranscendentalSyntaxMathlib/Algebra/ExtensionShapes.lean`),
-`GroupoidPolynomial.Cycles.characterSeries` and `GroupoidPolynomial.Cycles.characterSeries_mk`
-(`TranscendentalSyntaxMathlib/Algebra/Holonomy.lean`), `GroupoidPolynomial.cyclesSeries`
-(`TranscendentalSyntaxMathlib/Algebra/CycleDecorations.lean`) and
+(`TranscendentalSyntaxMathlib/Algebra/ExtensionShapes.lean`);
+`GroupoidPolynomial.Cycles.characterSeries_mk`
+(`TranscendentalSyntaxMathlib/Algebra/Holonomy.lean`); `GroupoidPolynomial.cyclesSeries`
+(`TranscendentalSyntaxMathlib/Algebra/CycleDecorations.lean`); and
 `GroupoidPolynomial.countsCompose` (`TranscendentalSyntaxMathlib/Algebra/CountsCompose.lean`). No
 core declaration is used.
 -/
