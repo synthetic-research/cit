@@ -30,8 +30,8 @@ positions that contracts by unifiers and satisfies (C3), (C4), (H1) and (H2).
 * `contract_eq_of_contractsByUnifiers`: two such systems have the same contraction along every
   matching, so the contraction is unique.
 
-The converse direction of Theorem 3.42(3), and (C1)-(C4) and (R) for the indicator rule, are not
-proved here.
+The converse direction of Theorem 3.42(3) is in `IndicatorTheorem.lean`, and (C1)-(C4) and (R)
+for the indicator rule are in `IndicatorAxioms.lean` and `IndicatorTheorem.lean`.
 
 Uses, from the core: from `Interactions/Sign.lean`, `Sign` with `pos`, `neg` and `flip`; from
 `Sources/RankedTerms.lean`, `RankedTerm.var`, `RankedTerm.app`, `subst` and `subst_var`. From this

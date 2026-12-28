@@ -2401,24 +2401,34 @@ $E$ satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}.
   \textup{(C1)}--\textup{(C4)} and \textup{(R)}.
 \end{enumerate}
 \end{theorem}
-% status: partly Lean: for a linear contraction system on ranked lists
-% modulo E, Contraction.LinearContractionSystem.OnRankedLists, that
-% contracts by unifiers and satisfies (C3), (C4), (H1) and (H2): (1),
+% status: Lean: for a linear contraction system on ranked lists modulo E,
+% Contraction.LinearContractionSystem.OnRankedLists, that contracts by
+% unifiers and satisfies (C3), (C4), (H1) and (H2): (1),
 % Contraction.LinearContractionSystem.contract_of_groundMatchingPairs,
 % and (A3),
 % Contraction.EquationalTheory.groundMatchingFinite_of_contractsByUnifiers;
 % (2), Contraction.LinearContractionSystem.indicator_of_contractsByUnifiers,
 % and (F), Contraction.EquationalTheory.propertyF_of_contractsByUnifiers;
-% in (3), under (A1), (A2) and (A4), with the types of Proposition
-% prop:contraction-stellar(2), the setting of the paper,
+% (3), with the types of Proposition prop:contraction-stellar(2), the
+% setting of the paper,
 % Contraction.LinearContractionSystem.OnRankedLists.Exact: that such a
-% contraction gives (F), by (2); that it is the indicator rule,
+% contraction exists exactly when E has property (F),
+% Contraction.LinearContractionSystem.exists_contractsByUnifiers_iff_propertyF,
+% the indicator system being one,
+% Contraction.indicatorSystem; that it is unique,
+% Contraction.LinearContractionSystem.contract_eq_of_contractsByUnifiers,
+% and is the indicator system's,
+% Contraction.LinearContractionSystem.contract_eq_indicatorContract; that it
+% is the indicator rule,
 % Contraction.LinearContractionSystem.contractsByRule_of_isIndicatorRule;
-% and that it is unique,
-% Contraction.LinearContractionSystem.contract_eq_of_contractsByUnifiers;
+% and that it satisfies (C1), (C2) and (R),
+% Contraction.LinearContractionSystem.typesKept_of_contractsByUnifiers,
+% Contraction.LinearContractionSystem.natural_of_contractsByUnifiers and
+% Contraction.LinearContractionSystem.realised_of_contractsByUnifiers;
 % equalities, one line each:
 % (1) and (2) are equalities of finite combinations of configurations;
 % in (2), chi_R is the indicator function as a function to the field;
+% in (3), uniqueness is equality of the contractions along every matching;
 % departures, one line each:
 % positions are infinitely many, a reading: new positions for new symbols;
 % weaker hypotheses: the symbols need not be infinitely many;
@@ -2430,11 +2440,9 @@ $E$ satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}.
 % weaker hypotheses: in (2), any heads in place of the distinct b_i^+;
 % a reading: R is a combination of renaming classes, unique by the b_i^+(x_i);
 % weaker hypotheses: in (2), R = R^V_{s,t} for any rule, staged or not;
-% weaker hypotheses: (3) does not assume (A3), which (1) gives;
+% weaker hypotheses: in (3), uniqueness, the rule, (C1), (C2), (R) omit (A3);
 % ranked terms are the core's trees RankedTerm, arguments in a list;
-% substitutions map all variables to ranked terms, read on V and modulo E;
-% by hand: in (3), that a contraction exists when E has property (F), and
-% that it satisfies (C1)-(C4) and (R); proof in the paper
+% substitutions map all variables to ranked terms, read on V and modulo E
 
 So locality decides: the coefficients of a contraction by unifiers may
 read the whole list, yet with (C3), (C4), (H1) and (H2) they count
@@ -3163,7 +3171,23 @@ Let $E$ satisfy \textup{(A1)}--\textup{(A4)}.
   lists, the contraction of Proposition~\ref{prop:contraction-stellar}(2).
 \end{enumerate}
 \end{corollary}
-% status: by hand, proof in the paper
+% status: partly Lean: (1), under (A1), that the unifiers with a nonzero
+% weight in the indicator rule are a finite complete set of unifiers,
+% Contraction.EquationalTheory.isCompleteSet_support; (2), under (A2), that
+% E has property (F), Contraction.EquationalTheory.propertyF_of_factorsOnce,
+% and, under (A1)-(A4), that the indicator rule is the sum over the set,
+% Contraction.EquationalTheory.isIndicatorRule_eq_sum;
+% departures, one line each:
+% weaker hypotheses: (1) assumes only (A1), over any field;
+% weaker hypotheses: in (2), property (F) assumes only (A2), over any field;
+% weaker hypotheses: in (2), only ground unifiers need factor in one way;
+% a reading: unifiers are renaming classes, instances read on representatives;
+% ranked terms are the core's trees RankedTerm, arguments in a list;
+% substitutions map all variables to ranked terms, read on V and modulo E;
+% by hand: the last sentence of (2), on the free theory, as the library has
+% no free theory with (A1)-(A4), does not relate the core's principal
+% solutions to unifiers modulo E, and builds the system of Proposition
+% prop:contraction-stellar(2) on the core's Term; proof in the paper
 
 So property~(F) lies between finite complete sets that factor every
 unifier in one way and finite complete sets, and the examples above
