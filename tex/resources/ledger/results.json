@@ -5697,7 +5697,7 @@
     {
      "name": "Contraction.Matchings.boundedComponents_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/InnerComponents.lean",
-     "line": 554
+     "line": 589
     },
     {
      "name": "Contraction.Matchings.decideBoundedComponents",
