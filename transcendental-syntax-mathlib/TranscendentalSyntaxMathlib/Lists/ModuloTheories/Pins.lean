@@ -53,11 +53,10 @@ and `subst_var_self`; from `EquationalTheories/Theories.lean`, `EquationalTheory
 `Ranked.glue`; from `Configurations.lean`, `RankedConfiguration` with `mk`, `mk_eq_mk`,
 `mk_eq_mk_of_eqv`, `mk_eq_mk_of_eqOn`, `mk_mul_mk_of_apart`, `positions` with `positions_mk`
 and `positions_inst`, `typ` with `typ_mk_of_mem` and `typ_inst`, `sdiff` with `sdiff_mk`, and
-`inst`; from `Unifiers.lean`, in
-`LinearContractionSystem`, `OnRankedLists` with `OnRankedLists.positions_eq`,
-`OnRankedLists.typ_eq`, `OnRankedLists.mul_eq`, `OnRankedLists.isPair` and
-`OnRankedLists.isPair_of_typ`, `ContractsByUnifiers`, `EliminatesRanked`, `DeletesRanked` and
-`exists_inst_of_mem_support`.
+`inst`; from `Unifiers.lean`, in `LinearContractionSystem`, `OnRankedLists` with
+`OnRankedLists.positions_eq`, `OnRankedLists.typ_eq`, `OnRankedLists.mul_eq`,
+`OnRankedLists.isPair` and `OnRankedLists.isPair_of_typ`, `ContractsByUnifiers`,
+`EliminatesRanked`, `DeletesRanked` and `exists_inst_of_mem_support`.
 
 From Mathlib, the main notions only: `Infinite.exists_notMem_finset`, `Finsupp.sum_single_index`,
 `Finsupp.sum_mapDomain_index`, `Finsupp.mapDomain` and `Finsupp.filter`.
@@ -421,6 +420,85 @@ theorem contract_mul_halfPin (hK : K.OnRankedLists) (hH1 : K.EliminatesRanked)
     rw [RankedList.item_glue_of_mem hoL, RankedSubst.subst_single_of_notMem _
       (fun h => hw (RankedList.vars_subset hoL h))]
 
+/-- The two orders of (C4) for a half-pin `f^+(·)` at a position `r` of `L` outside the pairs of
+a matching `N`, and the literal `f^-(t)` at a position `r'` outside `L`: contracting the product
+of `[L]` and `[f^-(t)]` along the pair `F` on `r'` and `r` and then along `N` equals contracting
+it along `N`, which gives `([L]/N) [f^-(t)]` by (C3), and then along `F`. The proofs of Lemma
+A.13(1) and (2) share it, with `t` the variable `0` and a ground term. -/
+private theorem contract_halfPin_pair_matching (hK : K.OnRankedLists) (h3 : K.Local)
+    (h4 : K.Staged) {L : RankedList Symbol Pos} (hL : L.Ranked ar) {N : Finset (Sym2 Pos)}
+    (hN : K.IsMatching (RankedConfiguration.mk L hL) N) {r : Pos} (hr : r ∈ L.positions)
+    (hrN : ∀ P ∈ N, r ∉ P) {f : Symbol} (hf : (L.item r).head = some (.pos, f))
+    {t : RankedTerm Symbol} (ht : RespectsArity ar t) {r' : Pos} (hr' : r' ∉ L.positions) :
+    ((K.contract (K.mul (RankedConfiguration.mk L hL)
+        (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), t⟩)
+          (RankedList.ranked_single r' ht))) {s(r', r)}).sum fun D c => c • K.contract D N) =
+      (K.contract (RankedConfiguration.mk L hL) N).sum fun D c =>
+        c • K.contract (K.mul D (RankedConfiguration.mk
+          (RankedList.single r' ⟨some (.neg, f), t⟩) (RankedList.ranked_single r' ht)))
+          {s(r', r)} := by
+  have hrr' : r' ≠ r := fun e => hr' (e ▸ hr)
+  have hF : (RankedList.single r' (⟨some (.neg, f), t⟩ : RankedItem Symbol)).Ranked ar :=
+    RankedList.ranked_single r' ht
+  have hdisj : Disjoint (K.positions (RankedConfiguration.mk L hL))
+      (K.positions
+        (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), t⟩) hF)) := by
+    rw [hK.positions_eq, hK.positions_eq, positions_mk, positions_mk, RankedList.positions_single]
+    exact Finset.disjoint_singleton_right.2 hr'
+  have hNL : ∀ P ∈ N, ∀ o ∈ P, o ∈ L.positions := fun P hP o ho => by
+    have h := (hN.1 P hP).2.1 o ho
+    rwa [hK.positions_eq, positions_mk] at h
+  -- `N` with the pair `F = {r', r}` is a matching of the product
+  have hNX : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), t⟩) hF)) N :=
+    hN.mono (by rw [K.positions_mul hdisj]; exact Finset.subset_union_left)
+      fun o ho => K.typ_mul_left hdisj ho
+  have hr'X : r' ∈ K.positions
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), t⟩) hF) := by
+    rw [hK.positions_eq, positions_mk, RankedList.positions_single]
+    exact Finset.mem_singleton_self r'
+  have hrX : r ∈ K.positions (RankedConfiguration.mk L hL) := by
+    rw [hK.positions_eq, positions_mk]
+    exact hr
+  have hFX : K.IsPair (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), t⟩) hF)) s(r', r) :=
+    hK.isPair_of_typ (s := .neg) (a := f)
+      (by rw [K.positions_mul hdisj]; exact Finset.mem_union_right _ hr'X)
+      (by rw [K.positions_mul hdisj]; exact Finset.mem_union_left _ hrX) hrr'
+      (by
+        rw [K.typ_mul_right hdisj hr'X, hK.typ_eq _ _ (Finset.mem_singleton_self r'),
+          typ_mk_of_mem (Finset.mem_singleton_self r')]
+        rfl)
+      (by rw [K.typ_mul_left hdisj hrX, hK.typ_eq _ _ hr, typ_mk_of_mem hr, hf]; rfl)
+  have hFN : s(r', r) ∉ N := fun h => hr' (hNL _ h r' (Sym2.mem_mk_left _ _))
+  have hmatch : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), t⟩) hF))
+      (insert s(r', r) N) :=
+    hNX.insert hFX fun Q hQ => by
+      rw [Finset.disjoint_left]
+      intro o ho ho'
+      have hoQ := Sym2.mem_toFinset.1 ho'
+      rcases Sym2.mem_iff.1 (Sym2.mem_toFinset.1 ho) with rfl | rfl
+      · exact hr' (hNL Q hQ _ hoQ)
+      · exact hrN Q hQ hoQ
+  have hm₁ : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), t⟩) hF))
+      ({s(r', r)} ∪ N) := by
+    rw [← Finset.insert_eq]
+    exact hmatch
+  have hm₂ : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), t⟩) hF))
+      (N ∪ {s(r', r)}) := by
+    rw [Finset.union_comm]
+    exact hm₁
+  have hFirst := h4.2 (Finset.disjoint_singleton_left.2 hFN) hm₁
+  have hLast := h4.2 (Finset.disjoint_singleton_right.2 hFN) hm₂
+  rw [Finset.union_comm] at hLast
+  rw [h3 hdisj hN, Finsupp.sum_mapDomain_index
+    (h := fun D c => c • K.contract D {s(r', r)}) (fun _ => zero_smul _ _)
+    (fun _ _ _ => add_smul _ _ _)] at hLast
+  rw [← hFirst, hLast]
+
 /-- **Deleting a half-pin after a matching** (Paper II at main c21fa109, the proof of Lemma A.13(1),
 ALG-203): for a ranked list `L` with a half-pin `f^+(u)` at a position `r` outside the pairs of a
 matching `N`, `[L without r]/N = δ([L]/N)`, for the deletion `δ` of `r`, extended linearly. Take a
@@ -438,74 +516,14 @@ theorem contract_sdiff_halfPin [Infinite Pos] (hK : K.OnRankedLists) (hU : K.Con
     K.contract (RankedConfiguration.mk (L.sdiff {r}) (hL.sdiff _)) N =
       Finsupp.mapDomain (fun D => D.sdiff {r}) (K.contract (RankedConfiguration.mk L hL) N) := by
   classical
-  -- a new position `r'` for the literal `f^-(0)`
+  -- a new position `r'` for the literal `f^-(0)`; contract `F = {r', r}` and `N` in both orders
   obtain ⟨r', hr'⟩ := Infinite.exists_notMem_finset L.positions
-  have hrr' : r' ≠ r := fun e => hr' (e ▸ hr)
-  have hF : (RankedList.single r' (⟨some (.neg, f), .var 0⟩ : RankedItem Symbol)).Ranked ar :=
-    RankedList.ranked_single r' trivial
-  have hdisj : Disjoint (K.positions (RankedConfiguration.mk L hL))
-      (K.positions
-        (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), .var 0⟩) hF)) := by
-    rw [hK.positions_eq, hK.positions_eq, positions_mk, positions_mk, RankedList.positions_single]
-    exact Finset.disjoint_singleton_right.2 hr'
-  have hNL : ∀ P ∈ N, ∀ o ∈ P, o ∈ L.positions := fun P hP o ho => by
-    have h := (hN.1 P hP).2.1 o ho
-    rwa [hK.positions_eq, positions_mk] at h
-  -- `N` with the pair `F = {r', r}` is a matching of the product
-  have hNX : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), .var 0⟩) hF)) N :=
-    hN.mono (by rw [K.positions_mul hdisj]; exact Finset.subset_union_left)
-      fun o ho => K.typ_mul_left hdisj ho
-  have hr'X : r' ∈ K.positions
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), .var 0⟩) hF) := by
-    rw [hK.positions_eq, positions_mk, RankedList.positions_single]
-    exact Finset.mem_singleton_self r'
-  have hrX : r ∈ K.positions (RankedConfiguration.mk L hL) := by
-    rw [hK.positions_eq, positions_mk]
-    exact hr
-  have hFX : K.IsPair (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), .var 0⟩) hF)) s(r', r) :=
-    hK.isPair_of_typ (s := .neg) (a := f)
-      (by rw [K.positions_mul hdisj]; exact Finset.mem_union_right _ hr'X)
-      (by rw [K.positions_mul hdisj]; exact Finset.mem_union_left _ hrX) hrr'
-      (by
-        rw [K.typ_mul_right hdisj hr'X, hK.typ_eq _ _ (Finset.mem_singleton_self r'),
-          typ_mk_of_mem (Finset.mem_singleton_self r')]
-        rfl)
-      (by rw [K.typ_mul_left hdisj hrX, hK.typ_eq _ _ hr, typ_mk_of_mem hr, hf]; rfl)
-  have hFN : s(r', r) ∉ N := fun h => hr' (hNL _ h r' (Sym2.mem_mk_left _ _))
-  have hmatch : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), .var 0⟩) hF))
-      (insert s(r', r) N) :=
-    hNX.insert hFX fun Q hQ => by
-      rw [Finset.disjoint_left]
-      intro o ho ho'
-      have hoQ := Sym2.mem_toFinset.1 ho'
-      rcases Sym2.mem_iff.1 (Sym2.mem_toFinset.1 ho) with rfl | rfl
-      · exact hr' (hNL Q hQ _ hoQ)
-      · exact hrN Q hQ hoQ
-  have hm₁ : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), .var 0⟩) hF))
-      ({s(r', r)} ∪ N) := by
-    rw [← Finset.insert_eq]
-    exact hmatch
-  have hm₂ : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), .var 0⟩) hF))
-      (N ∪ {s(r', r)}) := by
-    rw [Finset.union_comm]
-    exact hm₁
-  have hFirst := h4.2 (Finset.disjoint_singleton_left.2 hFN) hm₁
-  have hLast := h4.2 (Finset.disjoint_singleton_right.2 hFN) hm₂
-  rw [Finset.union_comm] at hLast
+  have key := contract_halfPin_pair_matching hK h3 h4 hL hN hr hrN hf (t := .var 0) trivial hr'
   -- `F` first
   rw [contract_mul_halfPin hK hH1 hL hr hr' hf 0,
     Finsupp.sum_single_index (h := fun D c => c • K.contract D N) (zero_smul _ _), one_smul]
-    at hFirst
-  -- `N` first, by (C3)
-  rw [h3 hdisj hN, Finsupp.sum_mapDomain_index
-    (h := fun D c => c • K.contract D {s(r', r)}) (fun _ => zero_smul _ _)
-    (fun _ _ _ => add_smul _ _ _)] at hLast
-  rw [← hFirst, hLast, Finsupp.mapDomain]
+    at key
+  rw [key, Finsupp.mapDomain]
   refine Finsupp.sum_congr fun D hD => ?_
   obtain ⟨θ, -, rfl⟩ := exists_inst_of_mem_support hK hU h4 hL hN hD
   have hrD : r ∈ ((L.sdiff (pairSupport N)).subst θ).positions :=
@@ -515,8 +533,8 @@ theorem contract_sdiff_halfPin [Infinite Pos] (hK : K.OnRankedLists) (hU : K.Con
   have hr'D : r' ∉ ((L.sdiff (pairSupport N)).subst θ).positions :=
     fun h => hr' (Finset.mem_sdiff.1 h).1
   have hD' : K.contract (K.mul (inst (L.sdiff (pairSupport N)) (hL.sdiff _) θ)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), .var 0⟩) hF))
-      {s(r', r)} =
+      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), .var 0⟩)
+        (RankedList.ranked_single r' trivial))) {s(r', r)} =
       Finsupp.single ((inst (L.sdiff (pairSupport N)) (hL.sdiff _) θ :
         RankedConfiguration E Pos).sdiff {r}) 1 :=
     contract_mul_halfPin hK hH1 _ hrD hr'D hf 0
@@ -595,13 +613,12 @@ end RankedConfiguration
 
 /-- The image under `g` of the part of a finite combination where `P` holds, as one sum over
 the combination. -/
-theorem mapDomain_filter_eq_sum {α β M : Type*} [AddCommMonoid M] (g : α → β) (P : α → Prop)
+private theorem mapDomain_filter_eq_sum {α β M : Type*} [AddCommMonoid M] (g : α → β) (P : α → Prop)
     [DecidablePred P] (c : α →₀ M) :
     Finsupp.mapDomain g (c.filter P) =
       c.sum fun a m => if P a then Finsupp.single (g a) m else 0 := by
   rw [Finsupp.filter_eq_sum, Finsupp.mapDomain_finsetSum, Finset.sum_filter]
   exact Finset.sum_congr rfl fun a _ => by simp only [Finsupp.mapDomain_single]
-
 
 namespace LinearContractionSystem
 
@@ -697,64 +714,12 @@ theorem contract_inst_sdiff_halfPin [Infinite Pos] (hK : K.OnRankedLists)
     K.contract (inst (L.sdiff {r}) (hL.sdiff _) (RankedSubst.single z κ hκ)) N =
       Finsupp.mapDomain (fun D => D.sdiff {r})
         ((K.contract (RankedConfiguration.mk L hL) N).filter fun D => D.ArgEqvAt r κ) := by
-  -- a new position `r'` for the literal `f^-(κ)`
+  -- a new position `r'` for the literal `f^-(κ)`; contract `F = {r', r}` and `N` in both orders
   obtain ⟨r', hr'⟩ := Infinite.exists_notMem_finset L.positions
   have hrr' : r' ≠ r := fun e => hr' (e ▸ hr)
   have hF : (RankedList.single r' (⟨some (.neg, f), κ⟩ : RankedItem Symbol)).Ranked ar :=
     RankedList.ranked_single r' hκ
-  have hdisj : Disjoint (K.positions (RankedConfiguration.mk L hL))
-      (K.positions (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF)) := by
-    rw [hK.positions_eq, hK.positions_eq, positions_mk, positions_mk, RankedList.positions_single]
-    exact Finset.disjoint_singleton_right.2 hr'
-  have hNL : ∀ P ∈ N, ∀ o ∈ P, o ∈ L.positions := fun P hP o ho => by
-    have h := (hN.1 P hP).2.1 o ho
-    rwa [hK.positions_eq, positions_mk] at h
-  -- `N` with the pair `F = {r', r}` is a matching of the product
-  have hNX : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF)) N :=
-    hN.mono (by rw [K.positions_mul hdisj]; exact Finset.subset_union_left)
-      fun o ho => K.typ_mul_left hdisj ho
-  have hr'X : r' ∈ K.positions
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF) := by
-    rw [hK.positions_eq, positions_mk, RankedList.positions_single]
-    exact Finset.mem_singleton_self r'
-  have hrX : r ∈ K.positions (RankedConfiguration.mk L hL) := by
-    rw [hK.positions_eq, positions_mk]
-    exact hr
-  have hFX : K.IsPair (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF)) s(r', r) :=
-    hK.isPair_of_typ (s := .neg) (a := f)
-      (by rw [K.positions_mul hdisj]; exact Finset.mem_union_right _ hr'X)
-      (by rw [K.positions_mul hdisj]; exact Finset.mem_union_left _ hrX) hrr'
-      (by
-        rw [K.typ_mul_right hdisj hr'X, hK.typ_eq _ _ (Finset.mem_singleton_self r'),
-          typ_mk_of_mem (Finset.mem_singleton_self r')]
-        rfl)
-      (by rw [K.typ_mul_left hdisj hrX, hK.typ_eq _ _ hr, typ_mk_of_mem hr, hf]; rfl)
-  have hFN : s(r', r) ∉ N := fun h => hr' (hNL _ h r' (Sym2.mem_mk_left _ _))
-  have hmatch : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF))
-      (insert s(r', r) N) :=
-    hNX.insert hFX fun Q hQ => by
-      rw [Finset.disjoint_left]
-      intro o ho ho'
-      have hoQ := Sym2.mem_toFinset.1 ho'
-      rcases Sym2.mem_iff.1 (Sym2.mem_toFinset.1 ho) with rfl | rfl
-      · exact hr' (hNL Q hQ _ hoQ)
-      · exact hrN Q hQ hoQ
-  have hm₁ : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF))
-      ({s(r', r)} ∪ N) := by
-    rw [← Finset.insert_eq]
-    exact hmatch
-  have hm₂ : K.IsMatching (K.mul (RankedConfiguration.mk L hL)
-      (RankedConfiguration.mk (RankedList.single r' ⟨some (.neg, f), κ⟩) hF))
-      (N ∪ {s(r', r)}) := by
-    rw [Finset.union_comm]
-    exact hm₁
-  have hFirst := h4.2 (Finset.disjoint_singleton_left.2 hFN) hm₁
-  have hLast := h4.2 (Finset.disjoint_singleton_right.2 hFN) hm₂
-  rw [Finset.union_comm] at hLast
+  have key := contract_halfPin_pair_matching hK h3 h4 hL hN hr hrN (by rw [hf]) hκ hr'
   -- `F` first, by (H1): the variable `z` takes the value `κ`, and `F` goes
   have hapart : L.Apart (RankedList.single r' ⟨some (.neg, f), κ⟩) := by
     rw [RankedList.Apart, RankedList.vars_single, hκg]
@@ -801,12 +766,8 @@ theorem contract_inst_sdiff_halfPin [Infinite Pos] (hK : K.OnRankedLists)
         ⟨((L.glue _).item o).head, subst (RankedSubst.single z κ hκ) ((L.glue _).item o).arg⟩
       rw [RankedList.item_glue_of_mem hoL]
   rw [hFz, Finsupp.sum_single_index (h := fun D c => c • K.contract D N) (zero_smul _ _),
-    one_smul] at hFirst
-  -- `N` first, by (C3)
-  rw [h3 hdisj hN, Finsupp.sum_mapDomain_index
-    (h := fun D c => c • K.contract D {s(r', r)}) (fun _ => zero_smul _ _)
-    (fun _ _ _ => add_smul _ _ _)] at hLast
-  rw [← hFirst, hLast, mapDomain_filter_eq_sum]
+    one_smul] at key
+  rw [key, mapDomain_filter_eq_sum]
   refine Finsupp.sum_congr fun D hD => ?_
   obtain ⟨θ, -, hDθ⟩ := exists_inst_of_mem_support hK hU h4 hL hN hD
   have hrD : r ∈ (L.sdiff (pairSupport N)).positions :=
