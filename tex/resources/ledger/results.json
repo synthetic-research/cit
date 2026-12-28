@@ -4834,22 +4834,22 @@
     {
      "name": "Contraction.Matchings.AddressAutomaton.IsRun.exists_pathMatching",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RunMatchings.lean",
-     "line": 517
+     "line": 520
     },
     {
      "name": "Contraction.Matchings.AddressAutomaton.IsRun.exists_closedWalk",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/RunMatchings.lean",
-     "line": 697
+     "line": 732
     },
     {
      "name": "Contraction.Matchings.AddressAutomaton.IsRun.exists_not_solvable",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/AddressPumping.lean",
-     "line": 245
+     "line": 253
     },
     {
      "name": "Contraction.Matchings.AddressAutomaton.IsRun.not_satisfiesH",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/AddressPumping.lean",
-     "line": 291
+     "line": 301
     }
    ],
    "proofs": [
@@ -5136,12 +5136,12 @@
     {
      "name": "Contraction.Matchings.unarySymbols_satisfiesH_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/LinearArguments.lean",
-     "line": 220
+     "line": 233
     },
     {
      "name": "Contraction.Matchings.linearArguments_satisfiesH_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/LinearArguments.lean",
-     "line": 211
+     "line": 224
     },
     {
      "name": "Contraction.Matchings.unarySymbolsDecisionOn_eq_some_iff",
@@ -10506,22 +10506,22 @@
     {
      "name": "Contraction.Matchings.AddressAutomaton.exists_realises_root_of_path",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SitePaths.lean",
-     "line": 236
+     "line": 175
     },
     {
      "name": "Contraction.Matchings.AddressAutomaton.exists_realises_down_of_path",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SitePaths.lean",
-     "line": 252
+     "line": 191
     },
     {
      "name": "Contraction.Matchings.AddressAutomaton.exists_realises_root_of_path_everywhere",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SitePaths.lean",
-     "line": 354
+     "line": 293
     },
     {
      "name": "Contraction.Matchings.AddressAutomaton.exists_realises_down_of_path_everywhere",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SitePaths.lean",
-     "line": 367
+     "line": 306
     }
    ],
    "proofs": [
