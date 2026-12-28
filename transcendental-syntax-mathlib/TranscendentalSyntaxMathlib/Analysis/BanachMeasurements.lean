@@ -27,7 +27,8 @@ solution (`Words.MergingKeepsIn.comp`).
 Uses `Words.MergingKeeps.logarithmic_law` of `LogarithmicLaw`,
 `Words.MergingKeeps.eq_neg_log_of_le_of_measure`, `Words.MergingKeeps.eq_neg_log_of_ge_of_measure`,
 `Words.MergingKeeps.eq_neg_log_of_le_of_baire`,
-`Words.oneSubExpNeg`, `Words.oneSubExpNeg_pos` and `Words.oneSubExpNeg_lt_one` of
+`Words.oneSubExpNeg`, `Words.oneSubExpNeg_pos`, `Words.oneSubExpNeg_lt_one` and
+`Words.log_one_sub_oneSubExpNeg` of
 `MeasurementRegularity`, `Words.MergingKeeps` of `MeasurementWords`, and `Words.PrimitiveCycle`
 and `Words.weight` of `PrimitiveWords`; from Mathlib, the Hahn-Banach theorem in the form
 `SeparatingDual.eq_iff_forall_dual_eq`. No declaration of the core is used.
@@ -65,10 +66,8 @@ theorem eq_smul_neg_log_of_separating (F : Set (StrongDual ℝ E))
   rw [← sub_eq_zero]
   refine hF _ fun φ hφ => ?_
   obtain ⟨c, hc⟩ := h φ hφ
-  have hlog : Real.log (1 - oneSubExpNeg 1) = -1 := by
-    rw [oneSubExpNeg, sub_sub_cancel, Real.log_exp]
   rw [map_sub, map_smul, smul_eq_mul, hc x hx0 hx1,
-    hc _ (oneSubExpNeg_pos one_pos) (oneSubExpNeg_lt_one 1), hlog]
+    hc _ (oneSubExpNeg_pos one_pos) (oneSubExpNeg_lt_one 1), log_one_sub_oneSubExpNeg]
   ring
 
 theorem dual_apply_le_of_norm_le (φ : StrongDual ℝ E) {v : E} {M : ℝ} (hv : ‖v‖ ≤ M) : φ v ≤ ‖φ‖ * M :=
@@ -140,10 +139,8 @@ theorem MergingKeepsIn.existsUnique_smul_neg_log_of_separating (hm : MergingKeep
     · exact (hm.comp φ).eq_neg_log_of_ge_of_measure hS hS01 hpos hM
   refine ⟨m (oneSubExpNeg 1), fun x hx0 hx1 => eq_smul_neg_log_of_separating F hF hc hx0 hx1,
     fun v hv => ?_⟩
-  have hlog : Real.log (1 - oneSubExpNeg 1) = -1 := by
-    rw [oneSubExpNeg, sub_sub_cancel, Real.log_exp]
   have h1 := hv _ (oneSubExpNeg_pos one_pos) (oneSubExpNeg_lt_one 1)
-  rw [hlog, neg_neg, one_smul] at h1
+  rw [log_one_sub_oneSubExpNeg, neg_neg, one_smul] at h1
   exact h1.symm
 
 end Words
