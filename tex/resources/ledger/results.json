@@ -5970,17 +5970,17 @@
     {
      "name": "Contraction.GradedFlows.shared_values_defined",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SharedValues.lean",
-     "line": 630
+     "line": 631
     },
     {
      "name": "Contraction.GradedFlows.shared_values_flow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SharedValues.lean",
-     "line": 653
+     "line": 654
     },
     {
      "name": "Contraction.GradedFlows.shared_values_injective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Width/SharedValues.lean",
-     "line": 670
+     "line": 671
     },
     {
      "name": "Contraction.GradedFlows.shared_values_closes",
