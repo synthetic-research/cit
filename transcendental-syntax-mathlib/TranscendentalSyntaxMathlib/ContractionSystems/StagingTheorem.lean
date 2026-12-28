@@ -32,7 +32,9 @@ and `L`, and every groupoid `X` over `R_k^L`.
   under (a) alone (`intAgree`); and `staging_of_coveringOn`, under (b) alone, every mark of an
   expansion is `1`, and `Θ` is an equivalence onto `Int_{(A ∪ B, Q'')}(X)` (`expand_c_eq_one`,
   `stagingTheta_isEquivalence_of_coveringOn`).
-* `stagingTheta_isEquivalence_of_genericOver`: `Θ` is an equivalence at every groupoid over
+* `marksAtMostOne_of_stagingTheta_isEquivalence`: when `Θ` is an equivalence at `X`, `σ` gives
+  every link of every object of `Int_{|σ|}(X)` at most one mark;
+  `stagingTheta_isEquivalence_of_genericOver`: `Θ` is an equivalence at every groupoid over
   `R_k^L` if it is one at the generic `R_k^L`, as for `U_σ` in Proposition 4.20(3);
   `stagingTheta_isEquivalence_genericOver_iff`: exactly when, for the groupoids over `R_k^L` in
   the universes of `R_k^L`.
@@ -305,34 +307,41 @@ theorem stagingTheta_isEquivalence_of_coveringOn (hX : OverTypes L X)
     marksAtMostOne_of_simpleOn hX (K.simpleOn_symbolSelection_mul_iff.2 hb)
   exact K.stagingTheta_isEquivalence h1 h2 h3 h4 hm
 
+/-- When `Θ` is an equivalence at `X`, `σ = (A, R₁) · (B, R₂)` gives at most one mark to every
+link of every object of `Int_{|σ|}(X)`: expansion and the identification `|σ| = (A ∪ B, Q'')` are
+equivalences, so forgetting marks is one, and Proposition 4.20(3) applies. -/
+theorem marksAtMostOne_of_stagingTheta_isEquivalence
+    (h : (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).functor.IsEquivalence) :
+    MarksAtMostOne (K.symbolSelection R₁ A * K.symbolSelection R₂ B) X := by
+  have := expand_isEquivalence h1 h2 h3 h4 (σ := K.symbolSelection R₁ A)
+    (σ' := K.symbolSelection R₂ B) (X := X)
+  have := intRelabel_isEquivalence h2 (K.support_symbolSelection_mul R₁ R₂ A B) (X := X)
+  have h₀ : (((expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A) (σ' := K.symbolSelection R₂ B)
+      (X := X)).functor ⋙
+      (forgetMarks h2 (σ := K.symbolSelection R₁ A * K.symbolSelection R₂ B) (X := X)).functor) ⋙
+      (intRelabel h2 (K.support_symbolSelection_mul R₁ R₂ A B) (X := X)).functor).IsEquivalence :=
+    h
+  have h₁ : ((expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A) (σ' := K.symbolSelection R₂ B)
+      (X := X)).functor ⋙
+      (forgetMarks h2 (σ := K.symbolSelection R₁ A * K.symbolSelection R₂ B)
+        (X := X)).functor).IsEquivalence :=
+    Functor.isEquivalence_of_comp_right _
+      (intRelabel h2 (K.support_symbolSelection_mul R₁ R₂ A B) (X := X)).functor
+  have hF : (forgetMarks h2 (σ := K.symbolSelection R₁ A * K.symbolSelection R₂ B)
+      (X := X)).functor.IsEquivalence :=
+    Functor.isEquivalence_of_comp_left (expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A)
+      (σ' := K.symbolSelection R₂ B) (X := X)).functor _
+  exact marksAtMostOne_of_full h2 hF.full
+
 /-- `Θ` is an equivalence at every groupoid over `R_k^L` if it is one at the generic groupoid
 `R_k^L`. Expansion and the identification `|σ| = (A ∪ B, Q'')` are equivalences, so `Θ` is one
 exactly when forgetting marks is, and Proposition 4.20(3) carries this from `R_k^L` to `X`. -/
 theorem stagingTheta_isEquivalence_of_genericOver (hX : OverTypes L X)
     (h : (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B (genericOver K L)).functor.IsEquivalence) :
-    (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).functor.IsEquivalence := by
-  have := expand_isEquivalence h1 h2 h3 h4 (σ := K.symbolSelection R₁ A)
-    (σ' := K.symbolSelection R₂ B) (X := genericOver K L)
-  have := intRelabel_isEquivalence h2 (K.support_symbolSelection_mul R₁ R₂ A B)
-    (X := genericOver K L)
-  have h₀ : (((expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A) (σ' := K.symbolSelection R₂ B)
-      (X := genericOver K L)).functor ⋙
-      (forgetMarks h2 (σ := K.symbolSelection R₁ A * K.symbolSelection R₂ B)
-        (X := genericOver K L)).functor) ⋙
-      (intRelabel h2 (K.support_symbolSelection_mul R₁ R₂ A B)
-        (X := genericOver K L)).functor).IsEquivalence := h
-  have h₁ : ((expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A) (σ' := K.symbolSelection R₂ B)
-      (X := genericOver K L)).functor ⋙
-      (forgetMarks h2 (σ := K.symbolSelection R₁ A * K.symbolSelection R₂ B)
-        (X := genericOver K L)).functor).IsEquivalence :=
-    Functor.isEquivalence_of_comp_right _
-      (intRelabel h2 (K.support_symbolSelection_mul R₁ R₂ A B) (X := genericOver K L)).functor
-  have hF : (forgetMarks h2 (σ := K.symbolSelection R₁ A * K.symbolSelection R₂ B)
-      (X := genericOver K L)).functor.IsEquivalence :=
-    Functor.isEquivalence_of_comp_left (expand h1 h2 h3 h4 (σ := K.symbolSelection R₁ A)
-      (σ' := K.symbolSelection R₂ B) (X := genericOver K L)).functor _
-  exact K.stagingTheta_isEquivalence h1 h2 h3 h4
-    (marksAtMostOne_of_genericOver h2 hX (marksAtMostOne_of_full h2 hF.full))
+    (K.stagingTheta h1 h2 h3 h4 R₁ R₂ A B X).functor.IsEquivalence :=
+  K.stagingTheta_isEquivalence h1 h2 h3 h4
+    (marksAtMostOne_of_genericOver h2 hX
+      (K.marksAtMostOne_of_stagingTheta_isEquivalence h1 h2 h3 h4 h))
 
 /-- `Θ` is an equivalence at the generic groupoid `R_k^L` exactly when it is one at every groupoid
 over `R_k^L` in the universes of `R_k^L`, of which `R_k^L` is one
