@@ -10,7 +10,9 @@ are in `Width/AddressAutomaton.lean` and `Width/RunMatchings.lean`.
 * **Lemma 7.7(3)** (`IsRun.exists_not_solvable`, `IsRun.not_satisfiesH`): if a run of a finite
   programme without internal switches has a situation whose stack is longer, by at least `2|P|`,
   than that of an earlier situation, then `P` violates (H) on `R`. The matching of some closed walk
-  of steps, whose graph is a cycle, is not solvable.
+  of steps, whose graph is a cycle, is not solvable; each of its links joins the two positions of a
+  crossing of the run (`LinksFollowCrossings`), which `Width/PartnerSetPumping.lean` uses for the
+  matchings for a partner set.
 
 **The proof** is the paper's.
 * Each transition makes the stack longer by at most one letter (`Transition.length_stack_le`), so
@@ -38,7 +40,8 @@ here does not need it: that no stack is shorter than `ℓ` is enough to drop the
 Uses, from the core: `Interaction.Solvable`, `Solves`, `slot`. From this package:
 `Width/AddressAutomaton.lean` (the automaton, `denote`, `Realises.denote_eq`, `states`,
 `mem_states`, `card_states_le`, `subtermAt_append`, `subtermAt_rename_subst`),
-`Width/RunMatchings.lean` (`IsRun.exists_closedWalk`), `Width/WalkMatchings.lean` (`IsClosedWalk`,
+`Width/RunMatchings.lean` (`IsRun.exists_closedWalk`, `LinksFollowCrossings`),
+`Width/WalkMatchings.lean` (`IsClosedWalk`,
 `walkMatching`), `Width/Matchings.lean` (`IsMatching`, `Connected`, `cycleRank`, `SatisfiesH`),
 `Width/Rounds.lean` (`length_add_height_le`) and `Width/CycleRankOne.lean` (`sizeOnR`). From
 Mathlib: `Nat.findGreatest` with `findGreatest_spec`, `findGreatest_le` and
@@ -205,13 +208,14 @@ variable {P : ι → Clause Symbol} {R : Symbol → Prop} {s : Nat → Situation
 /-- **Pumping on a segment**: let two situations `a < b` of a run without internal switches have
 one state, the stack `L` letters at `a` and more at `b`, and no stack with fewer than `L` letters
 in between. Then the matching of some closed walk of steps, whose graph is a cycle, is not
-solvable. -/
+solvable; each of its links follows a crossing of the run. -/
 theorem IsRun.not_solvable_of_segment (hs : IsRun P R s n) (hsw : NoInternalSwitch s n)
     {a b L : Nat} (hab : a < b) (hb : b ≤ n) (hst : (s b).state = (s a).state)
     (hL : ∀ k, a ≤ k → k ≤ b → L ≤ (s k).stack.length) (ha : (s a).stack.length = L)
     (hbL : L < (s b).stack.length) :
     ∃ W, IsClosedWalk P R W ∧ IsMatching P R (walkMatching W) ∧ Connected (walkMatching W) ∧
-      cycleRank (walkMatching W) = 1 ∧ ¬ (walkMatching W).Solvable P := by
+      cycleRank (walkMatching W) = 1 ∧ ¬ (walkMatching W).Solvable P ∧
+      LinksFollowCrossings (walkMatching W) s n := by
   -- the segment from `a` to `b`, without the bottom `L` letters of its stacks
   have hr : IsRun P R (fun k => dropBottom L (s (a + k))) (b - a) :=
     ⟨hs.atPlace a (by omega), fun k hk => (hs.2 (a + k) (by omega)).dropBottom
@@ -222,8 +226,12 @@ theorem IsRun.not_solvable_of_segment (hs : IsRun P R s n) (hsw : NoInternalSwit
     show (s (a + (b - a))).state = (s (a + 0)).state
     rw [Nat.add_sub_of_le hab.le, Nat.add_zero]
     exact hst
-  obtain ⟨W, γ, hW, hM, hC, h1, hΓ, hγ⟩ := hr.exists_closedWalk hsw' hc (by omega)
-  refine ⟨W, hW, hM, hC, h1, ?_⟩
+  obtain ⟨W, γ, hW, hM, hC, h1, hΓ, hγ, hlinks⟩ := hr.exists_closedWalk hsw' hc (by omega)
+  refine ⟨W, hW, hM, hC, h1, ?_, fun l hl => ?_⟩
+  swap
+  · -- a crossing of the segment is one of the run, `a` situations later
+    obtain ⟨c, hcn, hcross, h₁, h₂, h₃, h₄⟩ := hlinks l hl
+    exact ⟨a + c, by omega, hcross, h₁, h₂, h₃, h₄⟩
   rintro ⟨θ, hθ⟩
   -- the last situation denotes the subterm that the first one denotes
   have hd := Realises.denote_eq hr hΓ hθ (b - a) le_rfl
@@ -241,12 +249,13 @@ theorem IsRun.not_solvable_of_segment (hs : IsRun P R s n) (hsw : NoInternalSwit
 /-- **Lemma 7.7(3)** ("Address pumping", RES-077): in a run of a finite programme without internal
 switches, if the stack of situation `i'` is longer, by at least `2|P|`, than that of an earlier
 situation `i`, then the matching of some closed walk of steps, whose graph is a cycle, is not
-solvable. -/
+solvable. Each link of that matching follows a crossing of the run. -/
 theorem IsRun.exists_not_solvable [Fintype ι] (hs : IsRun P R s n) (hsw : NoInternalSwitch s n)
     {i i' : Nat} (hii : i ≤ i') (hi' : i' ≤ n)
     (hlen : (s i).stack.length + 2 * sizeOnR P R ≤ (s i').stack.length) :
     ∃ W, IsClosedWalk P R W ∧ IsMatching P R (walkMatching W) ∧ Connected (walkMatching W) ∧
-      cycleRank (walkMatching W) = 1 ∧ ¬ (walkMatching W).Solvable P := by
+      cycleRank (walkMatching W) = 1 ∧ ¬ (walkMatching W).Solvable P ∧
+      LinksFollowCrossings (walkMatching W) s n := by
   classical
   have hrange : ∀ m, m ≤ 2 * sizeOnR P R →
       (s i).stack.length ≤ (s i).stack.length + m ∧
@@ -270,7 +279,8 @@ theorem IsRun.exists_not_solvable [Fintype ι] (hs : IsRun P R s n) (hsw : NoInt
       (s (lastAt s i i' ((s i).stack.length + m))).state =
         (s (lastAt s i i' ((s i).stack.length + m'))).state →
       ∃ W, IsClosedWalk P R W ∧ IsMatching P R (walkMatching W) ∧ Connected (walkMatching W) ∧
-        cycleRank (walkMatching W) = 1 ∧ ¬ (walkMatching W).Solvable P := by
+        cycleRank (walkMatching W) = 1 ∧ ¬ (walkMatching W).Solvable P ∧
+        LinksFollowCrossings (walkMatching W) s n := by
     intro m m' hmm hm' hst
     have hm : m ≤ 2 * sizeOnR P R := by omega
     obtain ⟨-, -, ha⟩ := hs.lastAt_spec hii hi' (hrange m hm).1 (hrange m hm).2
@@ -292,7 +302,7 @@ theorem IsRun.not_satisfiesH [Fintype ι] (hs : IsRun P R s n) (hsw : NoInternal
     {i i' : Nat} (hii : i ≤ i') (hi' : i' ≤ n)
     (hlen : (s i).stack.length + 2 * sizeOnR P R ≤ (s i').stack.length) : ¬ SatisfiesH P R :=
   fun hH => by
-    obtain ⟨W, -, hM, -, -, hns⟩ := hs.exists_not_solvable hsw hii hi' hlen
+    obtain ⟨W, -, hM, -, -, hns, -⟩ := hs.exists_not_solvable hsw hii hi' hlen
     exact hns (hH _ hM)
 
 end Pumping

@@ -43,10 +43,12 @@ That this is decidable is in `Width/InnerComponentDecision.lean`.
   next by an edge of `G_I`. Without a cycle, the number of steps that a step reaches along these
   edges falls from each step to the next, so a trail has at most `|F| + 2` links, for any finite
   set `F` that holds every step.
-* **Without a cycle, the components are bounded** (`IsTrail.eq_of_map`,
+* **Without a cycle, the components are bounded** (`IsTrail.eq_of_map`, `card_innerComponent_le`,
   `boundedComponents_of_not_hasInnerCycle`). As the link at an occurrence is unique, a trail from
   `v` is fixed by the places at which it leaves its instances, so the component of `v` maps
   injectively into the lists of at most `|F| + 2` places of positions on `R` (`listsWithin`).
+  These lists, drawn from a set `S` of places, are at most `(|S| + 1)^(|F| + 2)`
+  (`card_listsWithin_le`).
 
 Readings:
 * The matchings are those of `P` on `R`, and the components those of their inner links. A
@@ -80,7 +82,9 @@ and `disjoint`). From Mathlib: `Cycle` with `Cycle.Chain` and `Cycle.Chain.imp`;
 `Finset.mem_range`, `Finset.card_range`, `Finset.card_lt_card`, `Finset.ssubset_iff_of_subset`,
 `Finset.card_filter_le`, `Finset.mem_biUnion`, `Finset.mem_univ`, `Finset.mem_image`,
 `Finset.mem_product`, `Finset.mem_singleton_self`, `Finset.mem_insert_self`,
-`Finset.mem_insert_of_mem`, `Finset.mem_coe` and `Finset.card_le_card_of_injOn`. From Lean's
+`Finset.mem_insert_of_mem`, `Finset.mem_coe`, `Finset.card_le_card_of_injOn`,
+`Finset.card_insert_le`, `Finset.card_image_le`, `Finset.card_product`, `Eq.le` and
+`LE.le.trans`. From Lean's
 library, besides the rules of equality and of the connectives:
 `List.filter` with `List.filter_eq_self`, `List.mem_filter` and `List.filter_sublist`;
 `List.Nodup` with `List.Nodup.sublist`; `List.map` with `List.map_cons`,
@@ -90,8 +94,9 @@ library, besides the rules of equality and of the connectives:
 `List.cons.injEq`, `List.cons_ne_nil` and `List.getElem?_eq_getElem`; `decide` with
 `of_decide_eq_true` and `decide_eq_true`; `Option.some.inj`; `Prod.ext`; `Nat.mod_lt`,
 `Nat.mul_pos`, `Nat.succ_pos`, `Nat.zero_le`,
-`Nat.le_mul_of_pos_right`, `Nat.not_succ_le_self`, `Nat.le_of_succ_le_succ` and
-`Nat.not_succ_le_zero`.
+`Nat.le_mul_of_pos_right`, `Nat.not_succ_le_self`, `Nat.le_of_succ_le_succ`,
+`Nat.not_succ_le_zero`, `Nat.one_le_pow`, `Nat.pow_succ`, `Nat.mul_add_one`, `Nat.add_le_add`,
+`Nat.mul_le_mul_left`, `Nat.mul_comm` and `Nat.le_trans`.
 -/
 
 namespace Contraction
@@ -481,14 +486,15 @@ theorem IsTrail.eq_of_map (hnd : Γ.endpoints.Nodup) : ∀ {v : Nat}
     subst hx
     rw [IsTrail.eq_of_map hnd h.tail h'.tail he.2]
 
-/-- The places at which a trail leaves its instances are places of positions on `R`. -/
-theorem IsTrail.mem_places [Fintype ι] (hI : PartnerSet P R I) {v : Nat}
-    {T : List (Occurrence × Occurrence)} (h : IsTrail I Γ v T) :
-    ∀ p ∈ T.map (fun x => x.1.pos), p ∈ Finset.univ.biUnion (positionsOnR P R) := by
+/-- The places at which a trail leaves its instances are places of positions on `R`, so they lie
+in any set `S` that holds those places. -/
+theorem IsTrail.mem_places (hI : PartnerSet P R I) {S : Finset Nat}
+    (hS : ∀ j p, PositionOn P R j p → p ∈ S) {v : Nat} {T : List (Occurrence × Occurrence)}
+    (h : IsTrail I Γ v T) : ∀ p ∈ T.map (fun x => x.1.pos), p ∈ S := by
   intro p hp
   obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hp
   obtain ⟨j, j', -, -, hj⟩ := exists_of_linked_innerPart hI (h.linked x hx)
-  exact Finset.mem_biUnion.mpr ⟨j, Finset.mem_univ j, mem_positionsOnR.mpr (hI.positionOn hj).1⟩
+  exact hS j _ (hI.positionOn hj).1
 
 end Trails
 
@@ -515,17 +521,54 @@ theorem mem_listsWithin {S : Finset α} :
         rfl⟩)
   | 0, _ :: _, hl, _ => absurd hl (Nat.not_succ_le_zero _)
 
+/-- **The lists of at most `n` members of `S` are at most `(|S| + 1)^n`.** -/
+theorem card_listsWithin_le (S : Finset α) : ∀ n, (listsWithin S n).card ≤ (S.card + 1) ^ n
+  | 0 => by simp [listsWithin]
+  | n + 1 => by
+    have ih := card_listsWithin_le S n
+    have h₁ : 1 ≤ (S.card + 1) ^ n := Nat.one_le_pow _ _ (Nat.succ_pos _)
+    have h₂ : ((S ×ˢ listsWithin S n).image fun q => q.1 :: q.2).card ≤
+        S.card * (listsWithin S n).card :=
+      Nat.le_trans Finset.card_image_le (Finset.card_product _ _).le
+    simp only [listsWithin]
+    calc _ ≤ ((S ×ˢ listsWithin S n).image fun q => q.1 :: q.2).card + 1 :=
+          Finset.card_insert_le _ _
+      _ ≤ S.card * (S.card + 1) ^ n + (S.card + 1) ^ n :=
+          Nat.add_le_add (Nat.le_trans h₂ (Nat.mul_le_mul_left _ ih)) h₁
+      _ = (S.card + 1) ^ (n + 1) := by
+          rw [Nat.pow_succ, Nat.mul_add_one, Nat.mul_comm S.card]
+
 end Lists
 
 section Bounded
 
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} {I : ι × Nat → ι × Nat → Prop}
 
+/-- **Without a cycle of `G_I`, a component has at most as many instances as there are lists of at
+most `|F| + 2` places** (Appendix A.6, proof of Proposition 7.15), for a finite set `F` that holds
+every step and a finite set `S` that holds the places of the positions on `R`. The component of
+`v` maps injectively, by the places at which the trails to its instances leave their instances
+(`exists_trail`, `IsTrail.eq_of_map`), into the lists of at most `|F| + 2` members of `S`
+(`IsTrail.length_le`, `IsTrail.mem_places`). -/
+theorem card_innerComponent_le (hI : PartnerSet P R I) (hc : ¬ HasInnerCycle P R I)
+    {F : Finset (Step ι)} (hF : ∀ s, IsStep P R s → s ∈ F) {S : Finset Nat}
+    (hS : ∀ j p, PositionOn P R j p → p ∈ S) {Γ : TranscendentalSyntax.Interaction ι}
+    (hΓ : IsMatching P R Γ) (v : Nat) :
+    (innerComponent I Γ v).card ≤ (listsWithin S (F.card + 2)).card := by
+  classical
+  have key : ∀ w ∈ innerComponent I Γ v, ∃ T, IsTrail I Γ v T ∧ trailEnd v T = w :=
+    fun w hw => exists_trail hΓ.disjoint (mem_innerComponent.mp hw).2
+  choose! g hg using key
+  refine Finset.card_le_card_of_injOn (fun w => (g w).map fun x => x.1.pos) (fun w hw => ?_)
+    (fun w hw w' hw' he => ?_)
+  · refine Finset.mem_coe.mpr (mem_listsWithin ?_ ((hg w hw).1.mem_places hI hS))
+    rw [List.length_map]
+    exact (hg w hw).1.length_le hI hc hF
+  · rw [← (hg w hw).2, ← (hg w' hw').2, IsTrail.eq_of_map hΓ.disjoint (hg w hw).1 (hg w' hw').1 he]
+
 /-- **Without a cycle of `G_I`, the components are bounded** (Appendix A.6, proof of
-Proposition 7.15): the component of `v` maps injectively, by the places at which the trails to its
-instances leave their instances (`exists_trail`, `IsTrail.eq_of_map`), into the lists of at most
-`|F| + 2` places of positions on `R` (`IsTrail.length_le`), for the finite set `F` of the pairs of
-positions on `R` of one index. -/
+Proposition 7.15): by `card_innerComponent_le`, for the finite set `F` of the pairs of positions on
+`R` of one index and the set of the places of the positions on `R`. -/
 theorem boundedComponents_of_not_hasInnerCycle [Fintype ι] (hI : PartnerSet P R I)
     (hc : ¬ HasInnerCycle P R I) : BoundedComponents P R I := by
   classical
@@ -535,17 +578,9 @@ theorem boundedComponents_of_not_hasInnerCycle [Fintype ι] (hI : PartnerSet P R
     Finset.mem_biUnion.mpr ⟨s.index, Finset.mem_univ _, Finset.mem_image.mpr
       ⟨(s.entry, s.exit), Finset.mem_product.mpr
         ⟨mem_positionsOnR.mpr hs.1, mem_positionsOnR.mpr hs.2.1⟩, rfl⟩⟩
-  refine ⟨(listsWithin (Finset.univ.biUnion (positionsOnR P R)) (F.card + 2)).card,
-    fun Γ hΓ v => ?_⟩
-  have key : ∀ w ∈ innerComponent I Γ v, ∃ T, IsTrail I Γ v T ∧ trailEnd v T = w :=
-    fun w hw => exists_trail hΓ.disjoint (mem_innerComponent.mp hw).2
-  choose! g hg using key
-  refine Finset.card_le_card_of_injOn (fun w => (g w).map fun x => x.1.pos) (fun w hw => ?_)
-    (fun w hw w' hw' he => ?_)
-  · refine Finset.mem_coe.mpr (mem_listsWithin ?_ ((hg w hw).1.mem_places hI))
-    rw [List.length_map]
-    exact (hg w hw).1.length_le hI hc hF
-  · rw [← (hg w hw).2, ← (hg w' hw').2, IsTrail.eq_of_map hΓ.disjoint (hg w hw).1 (hg w' hw').1 he]
+  have hS : ∀ j p, PositionOn P R j p → p ∈ Finset.univ.biUnion (positionsOnR P R) :=
+    fun j _ hp => Finset.mem_biUnion.mpr ⟨j, Finset.mem_univ j, mem_positionsOnR.mpr hp⟩
+  exact ⟨_, fun _ hΓ v => card_innerComponent_le hI hc hF hS hΓ v⟩
 
 /-- **Proposition 7.15(1) "Contraction", its first sentence, by its proof** (RES-083; Paper IV
 (Resources), Section 7.8, with the proof in Appendix A.6): for a finite programme `P`, a set of
