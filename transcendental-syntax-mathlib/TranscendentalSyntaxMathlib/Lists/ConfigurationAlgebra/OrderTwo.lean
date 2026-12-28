@@ -5,22 +5,22 @@ import TranscendentalSyntaxMathlib.Lists.ConfigurationAlgebra.ForgetPositions
 /-!
 # Contraction is of order two in the list model
 
-Paper II (Algebra) at main 1bc4e5e9, Proposition 3.7 (ALG-019), *Contraction is of order two*,
+Paper II (Algebra) at main c21fa109, Proposition 3.11 (ALG-019), *Contraction is of order two*,
 for the list model, through the list model as a linear contraction system (`listSystem`,
-Proposition 3.11(2), ALG-023).
+Proposition 3.17(2), ALG-023).
 
 * `classMulEquiv` and `classAlgEquiv`: with infinitely many positions, the classes of `listSystem`
   with their product are the configurations of the list model with theirs, so that its
   configuration algebra `Λ(𝕂)` (the paragraph after Lemma 3.2, ALG-014) is the configuration
   algebra of the list model, as algebras: the multiplicative form of `classEquiv` and
   `classLinearEquiv`, from `forget_mul`.
-* `classAlgEquiv_classContraction`: the isomorphism carries `D_B` on `Λ(𝕂)` (Definition 3.3,
+* `classAlgEquiv_classContraction`: the isomorphism carries `D_B` on `Λ(𝕂)` (Definition 3.7,
   ALG-015) to the contraction operator of the list model.
-* `orderAtMostTwo_contraction_of_listSystem`: **Proposition 3.7 for the list model**, its
+* `orderAtMostTwo_contraction_of_listSystem`: **Proposition 3.11 for the list model**, its
   contraction operator `D_B` is of order at most two, from (C2) and (C3) of `listSystem` through
   `orderAtMostTwo_classContraction`, with the positions in `ℕ`. Hence `D_B(1) = 0`
   (`contraction_one_of_listSystem`), and on the series the three-factor identity, part (1)
-  (`coefficientwise_contraction_mul_mul_of_listSystem`), and the fusion bracket of Definition 3.5
+  (`coefficientwise_contraction_mul_mul_of_listSystem`), and the fusion bracket of Definition 3.9
   (ALG-017) is a derivation in each argument, part (2)
   (`fusionBracket_coefficientwise_contraction_mul_left_of_listSystem` for the first argument;
   `orderAtMostTwo_coefficientwise` is the second); `OrderAtMostTwo.fusionDerivation` makes it a
@@ -129,7 +129,7 @@ section OrderTwo
 
 variable {k : Type*} [Field k] {Symbol : Type u}
 
-/-- **Proposition 3.7** (Paper II (Algebra) at main 1bc4e5e9, ALG-019) **for the list model**: its
+/-- **Proposition 3.11** (Paper II (Algebra) at main c21fa109, ALG-019) **for the list model**: its
 contraction operator `D_B` is of order at most two, from (C2) and (C3) of the list model as a
 linear contraction system, with the positions in `ℕ`. -/
 theorem orderAtMostTwo_contraction_of_listSystem (B : Set Symbol) :
@@ -143,7 +143,7 @@ theorem contraction_one_of_listSystem (B : Set Symbol) :
     contraction k (Symbol := Symbol) B 1 = 0 :=
   (orderAtMostTwo_contraction_of_listSystem B).map_one
 
-/-- **Proposition 3.7(1) for the list model** (Paper II (Algebra) at main 1bc4e5e9, ALG-019), on
+/-- **Proposition 3.11(1) for the list model** (Paper II (Algebra) at main c21fa109, ALG-019), on
 the series. -/
 theorem coefficientwise_contraction_mul_mul_of_listSystem (B : Set Symbol)
     (F G H : PowerSeries (ConfigurationAlgebra k Symbol)) :
@@ -157,7 +157,7 @@ theorem coefficientwise_contraction_mul_mul_of_listSystem (B : Set Symbol)
   (orderAtMostTwo_coefficientwise (orderAtMostTwo_contraction_of_listSystem B)).apply_mul_mul
     F G H
 
-/-- **Proposition 3.7(2) for the list model** (Paper II (Algebra) at main 1bc4e5e9, ALG-019), on
+/-- **Proposition 3.11(2) for the list model** (Paper II (Algebra) at main c21fa109, ALG-019), on
 the series: the fusion bracket is a derivation in its first argument; in its second it is one by
 `orderAtMostTwo_coefficientwise`. -/
 theorem fusionBracket_coefficientwise_contraction_mul_left_of_listSystem (B : Set Symbol)
