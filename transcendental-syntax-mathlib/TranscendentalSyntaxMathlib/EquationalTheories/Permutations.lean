@@ -369,7 +369,7 @@ theorem eq_var_or_const_of_size_eq_one {u : RankedTerm Symbol} (h : size u = 1) 
       omega
 
 /-- If `a ≤ b` on a list and the sums agree, then `a = b` on it. -/
-theorem eq_of_sum_map_le {α : Type*} {l : List α} {a b : α → ℕ} (h : ∀ x ∈ l, a x ≤ b x)
+private theorem eq_of_sum_map_le {α : Type*} {l : List α} {a b : α → ℕ} (h : ∀ x ∈ l, a x ≤ b x)
     (he : (l.map b).sum = (l.map a).sum) : ∀ x ∈ l, a x = b x := by
   induction l with
   | nil => simp
@@ -443,7 +443,7 @@ theorem permutationTheory_regular : (permutationTheory G).Regular := by
     exact ⟨_, ⟨π i, rfl⟩, hx⟩
 
 /-- (A1) for a permutation theory over a signature with infinitely many constants: no constant
-occurs in an axiom, since the only permutation of no places is the identity. -/
+occurs in an axiom, since the only permutation of no places is the identity, which has no axiom. -/
 theorem permutationTheory_freshConstants (hc : {c : Symbol | ar c = 0}.Infinite) :
     (permutationTheory G).FreshConstants := by
   refine Set.Infinite.mono (fun c hc0 => ⟨hc0, ?_⟩) hc
