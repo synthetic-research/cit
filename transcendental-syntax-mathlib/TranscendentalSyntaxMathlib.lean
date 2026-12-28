@@ -518,6 +518,7 @@ import TranscendentalSyntaxMathlib.Width.TreeCoverings
 import TranscendentalSyntaxMathlib.Width.TreeGluing
 import TranscendentalSyntaxMathlib.Width.TreeParts
 import TranscendentalSyntaxMathlib.Width.TreeSummaries
+import TranscendentalSyntaxMathlib.Width.TwoClauseCounts
 import TranscendentalSyntaxMathlib.Width.TwoClauses
 import TranscendentalSyntaxMathlib.Width.VariablesOrGround
 import TranscendentalSyntaxMathlib.Width.WalkMatchings
