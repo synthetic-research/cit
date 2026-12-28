@@ -73,7 +73,8 @@ meet only classes of `S` (`encard_classesOver_meets_subset`), as many for `X` as
 at most the count of `Ext_F(X + Z)` exactly when it is at most that of `Ext_F(X + Z|_S)` for a
 finite `S`, since `m` classes meet finitely many classes of `Z` (`le_encard_classesOver_iff`). No
 subtraction is needed, but infinite counts are not told apart; for the cardinals,
-`ContextCardinals.lean` follows the paper's inclusion and exclusion, on finite numbers.
+`ContextCardinals.lean` follows the paper's proof, with a strong induction on `S` in place of its
+inclusion and exclusion formula.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `nonempty_hom_out`, `ValuedGroupoid.classMap`, `ValuedGroupoid.classMap_isoClass` and

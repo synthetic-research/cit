@@ -10,8 +10,9 @@ both with finite hom-sets, in place of the execution of a programme: two groupoi
 over `I` with degrees at least `1`, finitely many classes of each degree and the same character
 have extensions `Ext_F(X + Z)` and `Ext_F(X' + Z)` whose classes of degree `n` over `K` are in
 bijection, for every groupoid `Z` over `I` with degrees at least `1`, finite in each degree or
-not. `TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean` proves the same counts in `ℕ∞`,
-which does not tell infinite cardinals apart.
+not. The groupoids `X`, `X'` and `Z` have finite hom-sets, as in the readings of
+`TranscendentalSyntaxMathlib/Algebra/ContextCounts.lean`; that module proves the same counts in
+`ℕ∞`, which does not tell infinite cardinals apart.
 
 * `finite_support_eq`, `natCard_support_subset_eq_sum` and
   `nonempty_equiv_of_natCard_support_subset`: **counting by supports**: two types with maps to
@@ -39,8 +40,8 @@ isomorphic objects (`GroupoidPolynomial.Extension.meets`,
 bijection of the classes, which gives the paper's sum over the finite sets `S` as an equality of
 cardinals.
 
-The package declarations used are `IsoClasses`, `ValuedGroupoid.classMap` and
-`ValuedGroupoid.classMap_injective` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`);
+The package declarations used are `IsoClasses` and `ValuedGroupoid.classMap_injective`
+(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`);
 `GroupoidOver` with its fields `proj` and `degree`, and `MapOver` with its field `functor`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`); `GroupoidOver.sum`
 (`TranscendentalSyntaxMathlib/Algebra/GroupoidSums.lean`); `GroupoidOver.classesOver` and
@@ -163,7 +164,8 @@ variable [∀ K K' : I, Finite (K ⟶ K')] [∀ K K' : J, Finite (K ⟶ K')]
 polynomial `F` and two groupoids `X` and `X'` over `I` with degrees at least `1`, finitely many
 classes of each degree and the same character, the classes of degree `n` over `K` of
 `Ext_F(X + Z)` and of `Ext_F(X' + Z)` are in bijection, for every groupoid `Z` over `I` with degrees
-at least `1`, finite in each degree or not. -/
+at least `1`, finite in each degree or not. `X`, `X'` and `Z` have finite hom-sets, as in the
+readings of `ContextCounts.lean`. -/
 theorem nonempty_equiv_classesOver_over_sum (hF : F.LocallyFinite)
     [∀ x x' : Y, Finite (x ⟶ x')] [∀ x x' : Y', Finite (x ⟶ x')] [∀ q q' : Q, Finite (q ⟶ q')]
     (hX : ∀ n, {κ : IsoClasses Y | X.degree κ.out = n}.Finite) (h1 : ∀ x, 1 ≤ X.degree x)
