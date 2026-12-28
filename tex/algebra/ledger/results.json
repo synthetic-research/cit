@@ -2664,32 +2664,32 @@
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
-   "status": "partly Lean: (A1)-(A4), for a permutation theory over a ranked signature with infinitely many constants, Contraction.EquationalTheory.permutationTheory_conditions, through (A1), Contraction.EquationalTheory.permutationTheory_freshConstants, (A2), Contraction.EquationalTheory.permutationTheory_regular, (A3), Contraction.EquationalTheory.permutationTheory_groundMatchingFinite, and (A4), Contraction.EquationalTheory.permutationTheory_renamingsOfEquivalent; property (F) over any ring, Contraction.EquationalTheory.permutationTheory_propertyF, with integer coefficients and unifiers whose new variables lie in V, Contraction.EquationalTheory.permutationTheory_solvedCombination, as the theory is decomposable, Contraction.EquationalTheory.permutationTheory_decomposable; over a field of characteristic 0 with infinitely many positions, a contraction by unifiers with (C3), (C4), (H1) and (H2), Contraction.LinearContractionSystem.permutationLists_exists, every such contraction is the indicator rule, Contraction.LinearContractionSystem.permutationLists_contract_eq_indicator, and it satisfies (C1), (C2) and (R), Contraction.LinearContractionSystem.permutationLists_axioms; departures, one line each: (A4) by sizes and sets of variables, with a count, not by multisets; a reading: the identity has no axiom, as the proof reads them for (A1); decomposable for the size Contraction.eqnSize, not the tuple size; by hand: (U) and the display",
+   "status": "partly Lean: (A1)-(A4), for a permutation theory over a ranked signature with infinitely many constants, Contraction.EquationalTheory.permutationTheory_conditions, through (A1), Contraction.EquationalTheory.permutationTheory_freshConstants, (A2), Contraction.EquationalTheory.permutationTheory_regular, (A3), Contraction.EquationalTheory.permutationTheory_groundMatchingFinite, and (A4), Contraction.EquationalTheory.permutationTheory_renamingsOfEquivalent; property (F) over any ring, Contraction.EquationalTheory.permutationTheory_propertyF, with integer coefficients and unifiers whose new variables lie in V, Contraction.EquationalTheory.permutationTheory_solvedCombination, as the theory is decomposable, Contraction.EquationalTheory.permutationTheory_decomposable; over a field of characteristic 0 with infinitely many positions, a contraction by unifiers with (C3), (C4), (H1) and (H2), Contraction.LinearContractionSystem.permutationLists_exists, every such contraction is the indicator rule, Contraction.LinearContractionSystem.permutationLists_contract_eq_indicator, and it satisfies (C1), (C2) and (R), Contraction.LinearContractionSystem.permutationLists_axioms; departures, one line each: (A4) by sizes and sets of variables, with a count, not by multisets; decomposable for the size Contraction.eqnSize, not the tuple size; by hand: (U) and the display",
    "lean": [
     {
      "name": "Contraction.EquationalTheory.permutationTheory_conditions",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 573
+     "line": 569
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_freshConstants",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 447
+     "line": 443
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_regular",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 434
+     "line": 430
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_groundMatchingFinite",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 494
+     "line": 490
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_renamingsOfEquivalent",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/EquationalTheories/Permutations.lean",
-     "line": 522
+     "line": 518
     },
     {
      "name": "Contraction.EquationalTheory.permutationTheory_propertyF",
@@ -2731,7 +2731,7 @@
     {
      "file": "sections/app-proofs-contraction.tex",
      "line": 3001,
-     "end_line": 3062
+     "end_line": 3063
     }
    ],
    "cites": [
@@ -2744,7 +2744,7 @@
     "rem:contraction-summands"
    ],
    "fingerprint": "82313b93113bf3ca",
-   "proof_fingerprint": "12fe23c82f430d95",
+   "proof_fingerprint": "e0e95c1716220bdb",
    "statement": "Fix a permutation theory over a ranked signature with infinitely many\nconstants. It satisfies \\textup{(A1)}--\\textup{(A4)}, and it has\nproperty~\\textup{(F)}, with combinations that have integer coefficients\nand unifiers on $V$ whose new variables lie in $V$. So ranked lists modulo\nthe theory have exactly one contraction by unifiers with \\textup{(C3)},\n\\textup{(C4)}, \\textup{(H1)} and \\textup{(H2)}, the indicator rule; it\nsatisfies\n\\textup{(C1)}--\\textup{(C4)} and \\textup{(R)}, and it satisfies\n\\textup{(U)} exactly when every group $G_f$ is trivial. For a commutative\n$\\sy f$ and four distinct variables, it contracts a pair with the\narguments $\\sy f(x, y)$ and $\\sy f(u, v)$, with the list $L$ of the other\npositions, to\n\\begin{leftdisplay}\n[L\\theta_1] + [L\\theta_2] - [L\\theta_{12}], \\qquad\n  \\theta_{12} := \\{x \\mapsto u, y \\mapsto u, v \\mapsto u\\},\n\\end{leftdisplay}\nwith $\\theta_1$ and $\\theta_2$ as in Remark~\\ref{rem:contraction-lists}.",
    "checks": []
   },
@@ -2756,8 +2756,8 @@
    "title": "Idempotency and commutativity with a unit",
    "label": "prop:contraction-idempotent",
    "file": "sections/s3-contraction.tex",
-   "line": 2627,
-   "end_line": 2640,
+   "line": 2626,
+   "end_line": 2639,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2766,8 +2766,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3064,
-     "end_line": 3154
+     "line": 3065,
+     "end_line": 3155
     }
    ],
    "cites": [
@@ -2792,8 +2792,8 @@
    "title": "Idempotency and units",
    "label": "thm:contraction-collapsing",
    "file": "sections/s3-contraction.tex",
-   "line": 2684,
-   "end_line": 2702,
+   "line": 2683,
+   "end_line": 2701,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -2853,8 +2853,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3156,
-     "end_line": 3284
+     "line": 3157,
+     "end_line": 3285
     }
    ],
    "cites": [
@@ -2880,8 +2880,8 @@
    "title": "Associativity",
    "label": "prop:contraction-associative",
    "file": "sections/s3-contraction.tex",
-   "line": 2747,
-   "end_line": 2787,
+   "line": 2746,
+   "end_line": 2786,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2890,8 +2890,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3286,
-     "end_line": 3444
+     "line": 3287,
+     "end_line": 3445
     }
    ],
    "cites": [
@@ -2917,8 +2917,8 @@
    "title": "Associativity, with weights that read the list",
    "label": "thm:contraction-associative-list",
    "file": "sections/s3-contraction.tex",
-   "line": 2832,
-   "end_line": 2853,
+   "line": 2831,
+   "end_line": 2852,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2927,8 +2927,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3446,
-     "end_line": 3509
+     "line": 3447,
+     "end_line": 3510
     }
    ],
    "cites": [
@@ -2950,8 +2950,8 @@
    "title": "Associativity and commutativity",
    "label": "prop:contraction-ac",
    "file": "sections/s3-contraction.tex",
-   "line": 2870,
-   "end_line": 2881,
+   "line": 2869,
+   "end_line": 2880,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -2960,8 +2960,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3511,
-     "end_line": 3605
+     "line": 3512,
+     "end_line": 3606
     }
    ],
    "cites": [
@@ -2984,8 +2984,8 @@
    "title": "No staged contraction on flat lists",
    "label": "rem:contraction-ac-lists",
    "file": "sections/s3-contraction.tex",
-   "line": 2926,
-   "end_line": 2992,
+   "line": 2925,
+   "end_line": 2991,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3011,8 +3011,8 @@
    "title": "A unit, up to mutual instance",
    "label": "prop:contraction-acu",
    "file": "sections/s3-contraction.tex",
-   "line": 3008,
-   "end_line": 3043,
+   "line": 3007,
+   "end_line": 3042,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3021,8 +3021,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3607,
-     "end_line": 3756
+     "line": 3608,
+     "end_line": 3757
     }
    ],
    "cites": [
@@ -3043,8 +3043,8 @@
    "title": "Variable summands",
    "label": "rem:contraction-summands",
    "file": "sections/s3-contraction.tex",
-   "line": 3084,
-   "end_line": 3109,
+   "line": 3083,
+   "end_line": 3108,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3074,8 +3074,8 @@
    "title": "Single and sum variables",
    "label": "prop:contraction-single-sum",
    "file": "sections/s3-contraction.tex",
-   "line": 3149,
-   "end_line": 3189,
+   "line": 3148,
+   "end_line": 3188,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3084,8 +3084,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3782,
-     "end_line": 3921
+     "line": 3783,
+     "end_line": 3922
     }
    ],
    "cites": [
@@ -3107,8 +3107,8 @@
    "title": "Property (F) and the kinds of unification",
    "label": "cor:contraction-property-f",
    "file": "sections/s3-contraction.tex",
-   "line": 3210,
-   "end_line": 3223,
+   "line": 3209,
+   "end_line": 3222,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "partly Lean",
@@ -3133,8 +3133,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3923,
-     "end_line": 3945
+     "line": 3924,
+     "end_line": 3946
     }
    ],
    "cites": [
@@ -3156,8 +3156,8 @@
    "title": "Left distributivity",
    "label": "thm:contraction-distributive",
    "file": "sections/s3-contraction.tex",
-   "line": 3270,
-   "end_line": 3285,
+   "line": 3269,
+   "end_line": 3284,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3166,8 +3166,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 3947,
-     "end_line": 4062
+     "line": 3948,
+     "end_line": 4063
     }
    ],
    "cites": [
@@ -3189,8 +3189,8 @@
    "title": "Runs of the procedure",
    "label": "prop:contraction-distributive-runs",
    "file": "sections/s3-contraction.tex",
-   "line": 3328,
-   "end_line": 3341,
+   "line": 3327,
+   "end_line": 3340,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3199,8 +3199,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 4064,
-     "end_line": 4095
+     "line": 4065,
+     "end_line": 4096
     }
    ],
    "cites": [],
@@ -3219,8 +3219,8 @@
    "title": "Denominators",
    "label": "prop:contraction-denominators",
    "file": "sections/s3-contraction.tex",
-   "line": 3365,
-   "end_line": 3389,
+   "line": 3364,
+   "end_line": 3388,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3229,8 +3229,8 @@
    "proofs": [
     {
      "file": "sections/app-proofs-contraction.tex",
-     "line": 4097,
-     "end_line": 4188
+     "line": 4098,
+     "end_line": 4189
     }
    ],
    "cites": [
@@ -3253,8 +3253,8 @@
    "title": "Undecidable unification, left commutativity",
    "label": "rem:contraction-other-theories",
    "file": "sections/s3-contraction.tex",
-   "line": 3403,
-   "end_line": 3440,
+   "line": 3402,
+   "end_line": 3439,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "by hand",
@@ -3277,8 +3277,8 @@
    "title": "Further separating instances",
    "label": "obs:contraction-separating",
    "file": "sections/s3-contraction.tex",
-   "line": 3447,
-   "end_line": 3461,
+   "line": 3446,
+   "end_line": 3460,
    "section": "3.6",
    "section_title": "Separating instances",
    "status_class": "other",

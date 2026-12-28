@@ -16,10 +16,10 @@ theory*: a ranked signature with a group `G_f` of permutations of the places `1,
 symbol `f`, whose terms are the ranked terms modulo the equations that permute the arguments of
 `f` by the elements of `G_f` (the second paragraph before Definition 3.22, ALG-125). As an
 equational theory, its axioms are `f(x_1, …, x_k) = f(x_{π(1)}, …, x_{π(k)})` for `π ∈ G_f`
-(the paragraphs before Definition 3.41, ALG-191). This module defines it, proves the
-description of its equality that the paper states with it, which the proof of Theorem 3.44
-(ALG-193) uses throughout, and proves the first claim of that theorem, that the theory
-satisfies (A1)–(A4):
+other than the identity (the paragraphs before Definition 3.41, ALG-191). This module defines
+it, proves the description of its equality that the paper states with it, which the proof of
+Theorem 3.44 (ALG-193) uses throughout, and proves the first claim of that theorem, that the
+theory satisfies (A1)–(A4):
 
 * the axiom of a permutation `π` of the places of `f` (`EquationalTheory.permutationAxiom`), and
   the permutation theory of the groups `G f`, subgroups of `Equiv.Perm (Fin (ar f))`
@@ -53,13 +53,9 @@ satisfies (A1)–(A4):
   (`EquationalTheory.permutationTheory_renamingsOfEquivalent`).
 
 Readings. The places `1, …, k` of a symbol are those of `Fin (ar f)`, and the variables
-`x_1, …, x_k` of an axiom are the variables `0, …, k - 1`. The axioms are those of the
-permutations other than the identity: the identity's, `f(x_1, …, x_k) = f(x_1, …, x_k)`, holds
-by reflexivity, so leaving it out changes no equality. It also keeps every constant out of the
-axioms, as the proof of Theorem 3.44 reads them for (A1) ("No constant occurs in an axiom,
-which gives (A1)"): with the identity's axiom, each constant `c` would occur in `c = c`, and
-(A1) would fail as stated. The description goes one level deep, with `=_E` on the arguments;
-unfolding it at each level gives the paper's.
+`x_1, …, x_k` of an axiom are the variables `0, …, k - 1`. The axioms are the paper's as
+printed, those of the permutations other than the identity. The description goes one level
+deep, with `=_E` on the arguments; unfolding it at each level gives the paper's.
 
 Departure from the printed proof, in (A4): the paper compares sizes and the multisets of the
 variables of the terms `xθ`; the Lean proof compares sizes and the sets of variables, with a
