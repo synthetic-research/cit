@@ -113,7 +113,7 @@ PACKAGE_FOLDERS = {
     "Lists/Cycles/Counters": ["Lists/Cycles", "Algebra/Matrix/Boundary", "core:Cycles/Counters"],
     "Lists/Translation": ["Lists/Execution/Weighted", "Lists/Families"],
     "Unification": ["core:Terms/Unification"],
-    "Width": ["core:Width/Chains", "core:Width/Patterns", "Unification"],
+    "Width": ["core:Width/Chains", "core:Width/Patterns", "core:Staging", "Unification"],
 }
 
 

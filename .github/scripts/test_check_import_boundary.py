@@ -301,13 +301,16 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(package_reach("ExecutionRules"),
                          {"ExecutionRules", "core:Interactions/Sign"})
         # Width/ extends the core's Width/Chains/ and Width/Patterns/: it reaches those folders,
-        # with what they reach in the core, and the independent unification theory.
+        # with what they reach in the core, the independent unification theory, and the core's
+        # Staging/, for expanding the matchings of the programme of decorations; Staging/ adds
+        # no other core folder, as it reaches only Execution/.
         self.assertEqual(package_reach("Unification"),
                          {"Unification", "core:Terms/Unification", "core:Terms"})
         self.assertEqual(package_reach("Width"),
                          {"Width", "Unification", "core:Width/Chains", "core:Width/Patterns",
                           "core:Width/BinaryClauses", "core:Ground", "core:Execution",
-                          "core:Interactions", "core:Terms/Unification", "core:Terms"})
+                          "core:Interactions", "core:Terms/Unification", "core:Terms",
+                          "core:Staging"})
         # The typed graphs and their based ops reach only the abstract contraction systems.
         self.assertEqual(package_reach("FeynmanCategories"),
                          {"FeynmanCategories", "ContractionSystems", "Algebra"})
