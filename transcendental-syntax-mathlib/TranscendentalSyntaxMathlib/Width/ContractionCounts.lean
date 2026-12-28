@@ -12,17 +12,17 @@ by numbers computed from the clauses of the indices in a list `idx` that holds e
 
 * **Heights after the unifier of a shape** (`height_subst_pieceUnifier_le`,
   `length_systemPairs_equations_le`, `maxHeightOnR_shape_le`): under the principal unifier of a
-  shape, a term gains at most the number of pairs of the shape's equations
+  shape, a term's height grows by at most the number of pairs of the shape's equations
   (`Unifiers.Principal.height_subst_le_pairs`). The equations join the arguments at the ends of
   the links, at most `N M` of them for a bound `N` on the components and a bound `M` on the
   lengths of the clauses (`length_endpoints_le`). So the arguments on `R` of a shape have height
   at most `(N M + 1) H` after its unifier (`maxHeightOnR`, `Width/Cells.lean`) when every
   argument of `P` has at most `H` pairs.
 * **The size of the decorations** (`length_occurrences_le`, `length_decorations_le`,
-  `nodes_le_of_literalAt_decorations`, `sizeOnR_decorations_le`): a decoration has a place for
-  each unlinked occurrence of its shape, at most `N M` of them, and each of its arguments on `R`
-  is an argument on `R` of the shape after the shape's unifier, with fewer than `2^(B + 1)` nodes
-  when these heights are at most `B`.
+  `nodes_add_one_le_of_literalAt_decorations`, `sizeOnR_decorations_le`): a decoration has a
+  place for each unlinked occurrence of its shape, at most `N M` of them, and each of its
+  arguments on `R` is an argument on `R` of the shape after the shape's unifier, with fewer than
+  `2^(B + 1)` nodes when these heights are at most `B`.
 * **Computed** (`maxArgPairsOf`, `componentBoundOf`, `shapeCountOf`, `shapeHeightOf`,
   `decorationSizeOf`): for `M` the length of the longest clause (`maxPositions`) and `H` the
   largest number of pairs of an argument, without a cycle of `G_I` the components have at most
@@ -106,9 +106,10 @@ theorem length_pairNodes_le_of_literal {H : Nat}
   exact Nat.le_trans (Nat.le_of_eq (Unifiers.length_pairNodes_subst_var (slot o.inst) a.arg))
     (hH i o.pos a ((literal_eq_literalAt hi).symm.trans ho))
 
-/-- **Heights after the unifier of a shape**: under the shape's principal unifier, a term gains at
-most the number of pairs of the shape's equations (`Unifiers.Principal.height_subst_le_pairs`);
-when the shape is not solvable, its unifier is the identity. -/
+/-- **Heights after the unifier of a shape**: under the shape's principal unifier, a term's height
+grows by at most the number of pairs of the shape's equations
+(`Unifiers.Principal.height_subst_le_pairs`); when the shape is not solvable, its unifier is the
+identity. -/
 theorem height_subst_pieceUnifier_le [DecidableEq Symbol] (k : Shape P R I) (t : Term Symbol) :
     height (t.subst (Staging.pieceUnifier P Subtype.val k)) ≤
       height t + (Unifiers.systemPairs (k.1.equations P)).length := by
@@ -206,7 +207,7 @@ theorem length_decorations_le [DecidableEq Symbol] {N M : Nat}
 height on `R` of its shape after the shape's unifier: it is an argument of the shape after that
 unifier (`height_le_maxHeightOnR`), and a term of height `h` has fewer than `2^(h + 1)` nodes
 (`Unifiers.nodes_add_one_le_pow`). -/
-theorem nodes_le_of_literalAt_decorations [DecidableEq Symbol] [DecidablePred R]
+theorem nodes_add_one_le_of_literalAt_decorations [DecidableEq Symbol] [DecidablePred R]
     (k : Shape P R I) {p : Nat} {a' : Literal Symbol}
     (h : literalAt (decorations P R I) k p = some a') (hR : R a'.symbol) :
     nodes a'.arg + 1 ≤ 2 ^ (maxHeightOnR P R k.1 (Staging.pieceUnifier P Subtype.val k) + 1) := by
@@ -246,7 +247,7 @@ theorem sizeOnR_decorations_le [DecidableEq Symbol] [DecidablePred R] [Fintype (
   refine Nat.le_trans (Finset.sum_le_card_nsmul _ _ (2 ^ (B + 1)) fun p hp => ?_) ?_
   · obtain ⟨a', ha', hR⟩ := mem_positionsOnR.1 hp
     rw [argAt_of_literalAt ha']
-    have h₁ := nodes_le_of_literalAt_decorations k ha' hR
+    have h₁ := nodes_add_one_le_of_literalAt_decorations k ha' hR
     have h₂ : 2 ^ (maxHeightOnR P R k.1 (Staging.pieceUnifier P Subtype.val k) + 1) ≤
         2 ^ (B + 1) :=
       Nat.pow_le_pow_right (Nat.succ_pos 1) (Nat.add_le_add_right (hB k) 1)
