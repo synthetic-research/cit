@@ -15,17 +15,15 @@ Theorem 8.7(1) (LOG-132), for every interface, on series at 1 in one set of symb
 * **The morphisms of comonoids** (`KarCfg.isComonHom_iff_exists_oneOutput`): the morphisms of
   comonoids from `(Q, id_Q)` to `(R, id_R)`, with the comonoids `(Q, [ ], e^{Δ_Q})` and
   `(R, [ ], e^{Δ_R})`, are the exponentials of the morphisms `Q → R` of `Prog` with one output.
-* **Counting** (`Configuration.literalCount_relabel_of_heads`,
-  `Configuration.sum_literalCount_eq_length_literalsOn`): the literals at `y` of a relabelled
-  configuration are those at `x` when, among the symbols of its heads, exactly `x` goes to `y`;
-  and the literals at the symbols of an injective family, summed, are the literals on its range.
+* **Counting** (`Configuration.sum_literalCount_eq_length_literalsOn`): the literals at the
+  symbols of an injective family, summed, are the literals on its range.
 
 The proof reads `h ≫ χ_1` along placements (`InterfaceCfg.toSym_comp_chiOne`), with `R` placed at
 `m` and at a disjoint placement `c`: it is the part of `h` with one literal at the symbols `m a`,
 relabelled from `m` to `c`. One way, a morphism with one literal there in each configuration is
 its own part; the other way, the configurations of `h = h ≫ χ_1`, read at `m`, are relabelled
 from those of `h` read at `c` with one literal at the symbols `c a`, and the counts move along the
-relabelling.
+relabelling (`Configuration.literalCount_relabel_of_heads`, in `Cfg/Splitting.lean`).
 
 Package declarations used: `Logic.sumElimEmbedding`, `Logic.sumElimEmbedding_apply` (from
 `ExecutionRules/Rules.lean`); `KarCfg.eq_exponential_of_isComonHom`,
@@ -34,23 +32,20 @@ Package declarations used: `Logic.sumElimEmbedding`, `Logic.sumElimEmbedding_app
 `Lists/AtOne/Cfg/Injectivity.lean`); `InterfaceCfg`, `InterfaceCfg.OneOutput`,
 `InterfaceCfg.exponential`, `InterfaceCfg.homEquivProg`, `InterfaceCfg.toSym`,
 `InterfaceCfg.toSym_injective`, `InterfaceProg.of` (from `Lists/AtOne/Cfg/Interfaces.lean`);
-`KarCfg` (from `Lists/AtOne/Cfg/Karoubi.lean`); `CfgSeries.literalCountPartOn`,
-`CfgSeries.literalCountPartOn_of_supportedOn`, `InterfaceCfg.chiOne`,
-`InterfaceCfg.chiOne_comp_chiOne`, `InterfaceCfg.toSym_comp_chiOne` (from
+`CfgSeries.literalCountPartOn`, `CfgSeries.literalCountPartOn_of_supportedOn`,
+`InterfaceCfg.chiOne`, `InterfaceCfg.chiOne_comp_chiOne`, `InterfaceCfg.toSym_comp_chiOne` (from
 `Lists/AtOne/Cfg/OneLiteral.lean`); `InterfaceCfg.homEquivAt` (from
 `Lists/AtOne/Cfg/Placements.lean`); `CfgSeries.exists_of_relabel_ne_zero` (from
-`Lists/AtOne/Cfg/Relabelling.lean`); `InterfaceCfg.toSym_congr`, `InterfaceCfg.toSym_eq_relabel`
-(from `Lists/AtOne/Cfg/TensorPlacements.lean`); `literalsOn` (from `Lists/AtOne/Identity.lean`);
+`Lists/AtOne/Cfg/Relabelling.lean`); `Configuration.literalCount_relabel_of_heads` (from
+`Lists/AtOne/Cfg/Splitting.lean`); `InterfaceCfg.toSym_congr`, `InterfaceCfg.toSym_eq_relabel` (from
+`Lists/AtOne/Cfg/TensorPlacements.lean`); `literalsOn` (from `Lists/AtOne/Identity.lean`);
 `Interface.exists_embedding_avoid`, the field `Interface.symbols` (from
-`Lists/AtOne/Prog/Interfaces.lean`); `Configuration.relabel`, `Configuration.relabel_mk` (from
-`Lists/AtOne/Relabelling.lean`); `Configuration.heads`, `Configuration.heads_mk`,
-`Configuration.literalCount`, `Configuration.literalCount_eq_countAt_out`,
-`Configuration.literalCount_mk`, `Configuration.out`, `countAt`, `literalAt`, `literalAt_literal`
-(from `Lists/AtOne/Series.lean`); `IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algebra.lean`);
-`Configuration`, `Configuration.ind` (from `Lists/ConfigurationAlgebra/Configuration.lean`).
+`Lists/AtOne/Prog/Interfaces.lean`); `Configuration.literalCount`,
+`Configuration.literalCount_eq_countAt_out`, `Configuration.out`, `countAt` (from
+`Lists/AtOne/Series.lean`); `IsLiteralOn` (from `Lists/ConfigurationAlgebra/Algebra.lean`);
+`Configuration` (from `Lists/ConfigurationAlgebra/Configuration.lean`).
 
-Core declarations used: `GroundSemantics.relabelItem`, `Item.literal`, `Item.term`, the field
-`Literal.sign`, the field `Literal.symbol`.
+Core declarations used: `Item.literal`, `Item.term`, the field `Literal.symbol`.
 
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
@@ -66,27 +61,6 @@ namespace Contraction
 universe u
 
 variable {S : Type u}
-
-/-- **The literals at `y` of a relabelled configuration are those at `x`**, when exactly `x`,
-among the symbols of the heads, goes to `y`. -/
-theorem Configuration.literalCount_relabel_of_heads [DecidableEq S] {ρ : S → S} {x y : S}
-    {E : Configuration S} (hρ : ∀ p ∈ E.heads, ρ p.2 = y ↔ p.2 = x) :
-    (E.relabel ρ).literalCount y = E.literalCount x := by
-  induction E using Configuration.ind with
-  | h L =>
-    rw [Configuration.relabel_mk, Configuration.literalCount_mk, Configuration.literalCount_mk,
-      countAt, countAt]
-    show (L.map (relabelItem ρ)).countP (literalAt y) = L.countP (literalAt x)
-    rw [List.countP_map]
-    refine List.countP_congr fun z hz => ?_
-    cases z with
-    | term u => exact Iff.rfl
-    | literal l =>
-      have hl := hρ (l.sign, l.symbol) (by rw [Configuration.heads_mk]; exact ⟨_, hz, rfl⟩)
-      show literalAt y (.literal { l with symbol := ρ l.symbol }) = true ↔
-        literalAt x (.literal l) = true
-      simp only [literalAt_literal, decide_eq_true_eq]
-      exact hl
 
 open Classical in
 /-- **The literals at the symbols of an injective family**, summed, are the literals on its range,
@@ -186,9 +160,10 @@ theorem comp_chiOne_eq_self_iff [DecidableEq Sym] [Infinite Sym] {Q R : Interfac
     · simp only [sumElimEmbedding_apply, Sum.elim_inr]
       exact (m.injective.extend_apply c id b).symm
 
-/-- **The morphisms into `(R, χ_1)` are those with one output** (Paper III, Theorem 8.7(1)): a
-morphism `h : Q → R` of `Cfg` satisfies `h ≫ χ_1 = h` exactly when, as a morphism of `Prog`, it
-has one output, read along any placement. -/
+/-- **The morphisms into `(R, χ_1)` are those with one output** (Paper III, Section 8, the
+paragraph before Theorem 8.7, read with Definition 7.6): a morphism `h : Q → R` of `Cfg`
+satisfies `h ≫ χ_1 = h` exactly when, as a morphism of `Prog`, it has one output, read along any
+placement. -/
 theorem comp_chiOne_eq_self_iff_oneOutput [Infinite Sym] {Q R : InterfaceCfg Sym}
     (i : Q.symbols ⊕ R.symbols ↪ Sym) (h : Q ⟶ R) :
     h ≫ chiOne R = h ↔ OneOutput i (homEquivProg Q R h) := by
@@ -202,13 +177,13 @@ end InterfaceCfg
 
 namespace KarCfg
 
-variable {Sym : Type u} [Infinite Sym]
+variable {Sym : Type u}
 
 /-- **The morphisms of comonoids between interfaces are the exponentials of the morphisms with
 one output** (Paper III, Theorem 8.7(1)): a morphism `g : (Q, id_Q) → (R, id_R)` is a morphism
 of comonoids, for `(Q, [ ], e^{Δ_Q})` and `(R, [ ], e^{Δ_R})`, exactly when it is `e^f` for a
 morphism `f : Q → R` of `Prog` with one output, read along any placement. -/
-theorem isComonHom_iff_exists_oneOutput {Q R : InterfaceCfg Sym}
+theorem isComonHom_iff_exists_oneOutput [Infinite Sym] {Q R : InterfaceCfg Sym}
     (i : Q.symbols ⊕ R.symbols ↪ Sym) (g : ofInterface Q ⟶ ofInterface R) :
     IsComonHom g ↔ ∃ f : InterfaceProg.of Q ⟶ InterfaceProg.of R,
       InterfaceCfg.OneOutput i f ∧ g.f = InterfaceCfg.exponential f := by
