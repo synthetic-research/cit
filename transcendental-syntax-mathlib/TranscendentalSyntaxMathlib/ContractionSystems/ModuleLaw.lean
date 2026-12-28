@@ -3,7 +3,7 @@ import TranscendentalSyntaxMathlib.ContractionSystems.ExactConditions
 /-!
 # The module law
 
-Paper II (Algebra) at e8453b24, Theorem 5.12(2), *Exact conditions, module law* (ALG-053), in a
+Paper II (Algebra) at main c21fa109, Theorem 5.14(2), *Exact conditions, module law* (ALG-053), in a
 linear contraction system (Definition 3.1, ALG-013), for products of configurations: the product
 of two configurations on disjoint positions is the product of the system, and that of a formal
 combination `F` with a configuration `G` is `mulRight G F`.
@@ -55,9 +55,9 @@ theorem mulRight_single (G D : Conf) (a : k) :
 def NoPositionOn (B : Set Sym) (C : Conf) : Prop :=
   ∀ p ∈ K.positions C, K.typ C p ∉ K.typesOn B
 
-/-- **Products are realised** (Theorem 5.12(2), ALG-053): every two complementary types are the
-types of two configurations on one position each, whose product contracts along its pair to a
-nonzero combination. -/
+/-- **Products are realised** (Theorem 5.14(2), ALG-053): every two complementary types, possibly
+equal, are the types of two configurations on one position each, whose product contracts along its
+pair to a nonzero combination. -/
 def ProductsRealised : Prop :=
   ∀ ⦃a b : Ty⦄, K.Compl a b → ∃ C C' p q, p ≠ q ∧ K.positions C = {p} ∧ K.positions C' = {q} ∧
     K.typ C p = a ∧ K.typ C' q = b ∧ K.contract (K.mul C C') {s(p, q)} ≠ 0
@@ -259,10 +259,10 @@ theorem mem_positions_left_of_edgeOn {B : Set Sym} {D G : Conf}
     rw [← K.typ_mul_right hd hpM]
     exact ⟨f, hfB, K.sym_eq_of_edgeSymbol_eq_some hf ((K.edge_mem_iff).2 ⟨p, hp, rfl⟩)⟩
 
-/-! ## Theorem 5.12(2) -/
+/-! ## Theorem 5.14(2) -/
 
-/-- **Theorem 5.12(2), first sufficiency** (Paper II at e8453b24, ALG-053): in a linear contraction
-system that satisfies (C3), `E_{B,R}[F G] = E_{B,R}[F] G` for every combination `F` of
+/-- **Theorem 5.14(2), first sufficiency** (Paper II at main c21fa109, ALG-053): in a linear
+contraction system that satisfies (C3), `E_{B,R}[F G] = E_{B,R}[F] G` for every combination `F` of
 configurations on positions disjoint from those of a configuration `G` with no position on `B`. No
 other axiom is used. -/
 theorem expectation_mulRight_of_noPositionOn (h3 : K.Local) {R : Set Ty} {B : Set Sym} {G : Conf}
@@ -276,8 +276,8 @@ theorem expectation_mulRight_of_noPositionOn (h3 : K.Local) {R : Set Ty} {B : Se
   intro P hP hw p hp
   exact K.mem_positions_left_of_edgeOn hD hG hP (K.edgeSymbol_of_weight_ne_zero hw) hp
 
-/-- **Theorem 5.12(2), second sufficiency** (Paper II at e8453b24, ALG-053): in a linear contraction
-system that satisfies (C1) and (C3), if `L` is in the full regime for `B` and `R`, then
+/-- **Theorem 5.14(2), second sufficiency** (Paper II at main c21fa109, ALG-053): in a linear
+contraction system that satisfies (C1) and (C3), if `L` is in the full regime for `B` and `R`, then
 `E_{B,R}[F G] = E_{B,R}[F] G` for every `F ∈ Λ_L` and every configuration `G ∈ Img_{B,R} ∩ Λ_L`,
 on disjoint positions. -/
 theorem expectation_mulRight_of_full (h1 : K.TypesKept) (h3 : K.Local) {L R : Set Ty}
@@ -385,8 +385,8 @@ theorem toOrbits_ne_smul_single {X : Conf →₀ k} (hX : X ≠ 0)
   rw [hcM] at hc0
   exact hM ((out_mk_iff (P := fun C => K.positions C = ∅) hinv M).1 hc0)
 
-/-- **Theorem 5.12(2), necessity** (Paper II at e8453b24, ALG-053): if products are realised, and
-`E_{B,R}[F G] = E_{B,R}[F] G` holds in classes for all configurations `F ∈ Λ_L` and
+/-- **Theorem 5.14(2), necessity** (Paper II at main c21fa109, ALG-053): if products are realised,
+and `E_{B,R}[F G] = E_{B,R}[F] G` holds in classes for all configurations `F ∈ Λ_L` and
 `G ∈ Img_{B,R} ∩ Λ_L` on disjoint positions, then `L` is in the full regime for `B` and `R`. No
 axiom is used. -/
 theorem full_of_toOrbits_expectation_mul (hprod : K.ProductsRealised) {L R : Set Ty}
@@ -443,8 +443,8 @@ theorem full_of_toOrbits_expectation_mul (hprod : K.ProductsRealised) {L R : Set
     (fun D hD => K.positions_eq_empty_of_two_positions hpq hM hcM hD)
     (by rw [hM]; exact (insert_nonempty p {q}).ne_empty) (β' - β) hX
 
-/-- **Theorem 5.12(2)** (Paper II at e8453b24, ALG-053), *the module law*, for configurations: in a
-linear contraction system that satisfies (C1) and (C3) and whose products are realised,
+/-- **Theorem 5.14(2)** (Paper II at main c21fa109, ALG-053), *the module law*, for configurations:
+in a linear contraction system that satisfies (C1) and (C3) and whose products are realised,
 `E_{B,R}[F G] = E_{B,R}[F] G` holds in classes for all configurations `F ∈ Λ_L` and
 `G ∈ Img_{B,R} ∩ Λ_L` on disjoint positions exactly when `L` is in the full regime for `B` and
 `R`. -/
