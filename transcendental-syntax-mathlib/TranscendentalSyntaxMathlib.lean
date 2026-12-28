@@ -22,6 +22,8 @@ import TranscendentalSyntaxMathlib.Algebra.GroupoidsOver
 import TranscendentalSyntaxMathlib.Algebra.Holonomy
 import TranscendentalSyntaxMathlib.Algebra.IndexedFamilies
 import TranscendentalSyntaxMathlib.Algebra.KaroubiBimonoids
+import TranscendentalSyntaxMathlib.Algebra.KaroubiCartesian
+import TranscendentalSyntaxMathlib.Algebra.KaroubiCofree
 import TranscendentalSyntaxMathlib.Algebra.KaroubiMonoidal
 import TranscendentalSyntaxMathlib.Algebra.KaroubiRigid
 import TranscendentalSyntaxMathlib.Algebra.MapsOfSums
@@ -144,11 +146,13 @@ import TranscendentalSyntaxMathlib.ContractionSystems.TwoStages
 import TranscendentalSyntaxMathlib.ContractionSystems.TypedSets
 import TranscendentalSyntaxMathlib.ContractionSystems.WeightedStaging
 import TranscendentalSyntaxMathlib.ContractionSystems.Witnesses
+import TranscendentalSyntaxMathlib.EquationalTheories.Permutations
 import TranscendentalSyntaxMathlib.FeynmanCategories.BasedOps
 import TranscendentalSyntaxMathlib.FeynmanCategories.TypedGraphs
 import TranscendentalSyntaxMathlib.ExecutionRules.Category
 import TranscendentalSyntaxMathlib.ExecutionRules.Duality
 import TranscendentalSyntaxMathlib.ExecutionRules.Monoidal
+import TranscendentalSyntaxMathlib.ExecutionRules.Pairing
 import TranscendentalSyntaxMathlib.ExecutionRules.Rules
 import TranscendentalSyntaxMathlib.ExecutionRules.Scalars
 import TranscendentalSyntaxMathlib.ExecutionRules.Subcategories
@@ -341,6 +345,8 @@ import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.WireLinkings
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Logic.ZeroFocus
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneLiteral
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutput
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutputCartesian
+import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.OneOutputExponentials
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.Packing
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingEmpty
 import TranscendentalSyntaxMathlib.Lists.AtOne.Cfg.PackingMorphisms
@@ -442,9 +448,8 @@ import TranscendentalSyntaxMathlib.Lists.Translation.Execution
 import TranscendentalSyntaxMathlib.Lists.Translation.Groupoids
 import TranscendentalSyntaxMathlib.Lists.Translation.Interactions
 import TranscendentalSyntaxMathlib.Lists.Translation.Occurrences
-import TranscendentalSyntaxMathlib.Lists.ModuloTheories.Pins
-import TranscendentalSyntaxMathlib.Lists.ModuloTheories.Rules
-import TranscendentalSyntaxMathlib.EquationalTheories.Decomposable
+import TranscendentalSyntaxMathlib.Lists.ModuloTheories.CompleteSets
+import TranscendentalSyntaxMathlib.Lists.ModuloTheories.IndicatorTheorem
 import TranscendentalSyntaxMathlib.Unification.CutHeights
 import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 import TranscendentalSyntaxMathlib.Width.AddressAutomaton
@@ -461,6 +466,10 @@ import TranscendentalSyntaxMathlib.Width.ClosingValues
 import TranscendentalSyntaxMathlib.Width.CodingTiles
 import TranscendentalSyntaxMathlib.Width.Codings
 import TranscendentalSyntaxMathlib.Width.ContextChains
+import TranscendentalSyntaxMathlib.Width.ContractionBound
+import TranscendentalSyntaxMathlib.Width.ContractionCounts
+import TranscendentalSyntaxMathlib.Width.ContractionDecision
+import TranscendentalSyntaxMathlib.Width.ContractionHeights
 import TranscendentalSyntaxMathlib.Width.CycleRankOne
 import TranscendentalSyntaxMathlib.Width.DecisionExamples
 import TranscendentalSyntaxMathlib.Width.Decorations
@@ -521,6 +530,7 @@ import TranscendentalSyntaxMathlib.Width.OneVariableTerms
 import TranscendentalSyntaxMathlib.Width.OneVariableWords
 import TranscendentalSyntaxMathlib.Width.OrderValues
 import TranscendentalSyntaxMathlib.Width.PartnerSetMatchings
+import TranscendentalSyntaxMathlib.Width.PartnerSetPumping
 import TranscendentalSyntaxMathlib.Width.PathReversal
 import TranscendentalSyntaxMathlib.Width.PathValues
 import TranscendentalSyntaxMathlib.Width.PermutationCycles
