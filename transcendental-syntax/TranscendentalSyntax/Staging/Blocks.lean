@@ -36,9 +36,10 @@ The units and blocks, and the facts about them, hold for any predicate `L` on li
 namespace `ByLinks`, a link is inner when it joins two instances of `Ψ` and satisfies `L`.
 The definitions named above are definitionally those of `ByLinks` at
 `L := OnSymbols Ψ' Ψ A δ`, the links whose first end holds a literal with a symbol of `A`,
-and their theorems, except `inner_of_link` and those on completeness, are the general ones
-at that predicate. A block along `L` is admissible on `A` when the links that satisfy `L`
-are on symbols of `A` (`ByLinks.admissible_blockOf`).
+and their theorems are the general ones at that predicate, except `literal_direct_eq_some`,
+`inner_of_link` and those on completeness, which keep their own proofs. A block along `L` is
+admissible on `A` when the links that satisfy `L` are on symbols of `A`
+(`ByLinks.admissible_blockOf`).
 -/
 
 namespace TranscendentalSyntax
@@ -540,8 +541,8 @@ theorem itemWith_blockOf {s m : Nat} (hs : IsInr δ s) (h : Same L δ s m)
   rw [renameSlots_slot, List.getD_eq_getElem?_getD, getElem?_unitOf_place hm h]
   rfl
 
-/-- In an admissible interaction, a path of inner links from an instance of a block stays
-in the block, and is a path of the block. -/
+/-- A path of inner links from an instance of a block stays in the block, and is a path of
+the block. -/
 theorem reaches_blockOf {s m₁ m₂ : Nat} (h : (innerPart L δ).Reaches m₁ m₂)
     (h₁ : Same L δ s m₁) :
     (blockOf L δ s).Reaches (place L δ s m₁) (place L δ s m₂) := by
@@ -946,8 +947,8 @@ theorem itemWith_blockOf {s m : Nat} (hs : IsInr δ s) (h : Same Ψ' Ψ A δ s m
       δ.itemWith (direct Ψ' Ψ) σ ⟨m, p⟩ :=
   ByLinks.itemWith_blockOf (L := OnSymbols Ψ' Ψ A δ) (δ := δ) hs h hm σ p
 
-/-- In an admissible interaction, a path of inner links from an instance of a block stays
-in the block, and is a path of the block. -/
+/-- A path of inner links from an instance of a block stays in the block, and is a path of
+the block. -/
 theorem reaches_blockOf {s m₁ m₂ : Nat} (h : (innerPart Ψ' Ψ A δ).Reaches m₁ m₂)
     (h₁ : Same Ψ' Ψ A δ s m₁) :
     (blockOf Ψ' Ψ A δ s).Reaches (place Ψ' Ψ A δ s m₁) (place Ψ' Ψ A δ s m₂) :=
