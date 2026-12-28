@@ -447,6 +447,7 @@ import TranscendentalSyntaxMathlib.Width.MarkedGrafts
 import TranscendentalSyntaxMathlib.Width.MarkedPaths
 import TranscendentalSyntaxMathlib.Width.MarkedTrees
 import TranscendentalSyntaxMathlib.Width.MatchingComponents
+import TranscendentalSyntaxMathlib.Width.MatchingContraction
 import TranscendentalSyntaxMathlib.Width.Matchings
 import TranscendentalSyntaxMathlib.Width.Monadic
 import TranscendentalSyntaxMathlib.Width.MonadicBounds

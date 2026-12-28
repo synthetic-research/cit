@@ -7,7 +7,7 @@ import TranscendentalSyntaxMathlib.Width.PartnerSetMatchings
 The second sentence of Proposition 7.15(1) "Contraction" (RES-083) of Paper IV (Resources),
 Section 7.8 ("Reductions"), by its proof (Appendix A.6, "Reductions"), in part: the programme of
 the decorations of the components, the direction from `P` to it, and the case in which `P`
-violates (H). The converse direction is not proved here.
+violates (H). The converse direction is in `Width/MatchingContraction.lean`.
 
 * **Shapes and decorations** (`Shape`, `decorations`, `origin`, `decoratedPairs`). A shape is a
   connected matching of `P` on `R` for the inner partner set `I`: the instances and inner links of
@@ -33,10 +33,10 @@ violates (H). The converse direction is not proved here.
 * **When `P` violates (H)** (`not_satisfiesH_of_shape`, `not_satisfiesH_of_pairing`): when a shape
   is not solvable, or two copies of shapes joined by one decorated pair (`pairing`) are not, for
   the decorations.
-* **The decorated pairs form a partner set** (`partnerSet_decoratedPairs`) when every such pairing
-  is solvable, the case that the previous item leaves: the literals of the decorations keep the
-  signs and symbols of the literals at their original positions, and a solution of the pairing
-  makes the two literals complementary.
+* **The decorated pairs form a partner set** (`partners_decoratedPairs`,
+  `partnerSet_decoratedPairs`) when every such pairing is solvable, the case that the previous item
+  leaves: the literals of the decorations keep the signs and symbols of the literals at their
+  original positions, and a solution of the pairing makes the two literals complementary.
 
 Readings:
 * **The decoration is the whole resolvent.** The paper's decoration keeps the exposed occurrences
@@ -300,10 +300,36 @@ theorem exists_literalAt_decorations {k : Shape P R I} {p : Nat} {r : ι × Nat}
     Option.map_some, Option.bind_some]
   rfl
 
+/-- **A decorated pair holds partners** (Section 7.8) when the pairing of two copies of shapes
+along it is solvable: its literals keep the signs and symbols of the literals at the original
+positions, which are partners on `R`, and a solution of the pairing gives their arguments a common
+instance once renamed apart. -/
+theorem partners_decoratedPairs {k k' : Shape P R I} {p p' : Nat}
+    (hJ : decoratedPairs P R I (k, p) (k', p'))
+    (hs : (pairing k k' p p').Solvable (decorations P R I)) :
+    ∃ a b, literalAt (decorations P R I) k p = some a ∧
+      literalAt (decorations P R I) k' p' = some b ∧ R a.symbol ∧ a.Complementary b := by
+  obtain ⟨ρ, hρ⟩ := hs
+  obtain ⟨r, r', hr, hr', ⟨a₀, b₀, ha₀, hb₀, hR, hc⟩, -⟩ := hJ
+  obtain ⟨a, ha, has, haf⟩ := exists_literalAt_decorations hr ha₀
+  obtain ⟨b, hb, hbs, hbf⟩ := exists_literalAt_decorations hr' hb₀
+  have h₀ : (pairing k k' p p').literal (decorations P R I) ⟨0, p⟩ = some a :=
+    (literal_eq_literalAt rfl).trans ha
+  have h₁ : (pairing k k' p p').literal (decorations P R I) ⟨1, p'⟩ = some b :=
+    (literal_eq_literalAt rfl).trans hb
+  have he := hρ _ (Interaction.mem_equations_of_mem_links (List.mem_singleton_self _)
+    (s := a.arg.rename (slot 0)) (t := b.arg.rename (slot 1))
+    (by simp [Interaction.argument, h₀]) (by simp [Interaction.argument, h₁]))
+  simp only [Term.subst_rename] at he
+  refine ⟨a, b, ha, hb, haf ▸ hR, ?_, ?_, _, _, he⟩
+  · rw [has, hbs]
+    exact hc.1
+  · rw [haf, hbf]
+    exact hc.2.1
+
 /-- **The decorated pairs form a partner set** (Section 7.8) when every pairing of two copies of
-shapes along a decorated pair is solvable: their literals keep the signs and symbols of the
-literals at the original positions, which are partners on `R`, and a solution of the pairing
-gives their arguments a common instance once renamed apart. -/
+shapes along a decorated pair is solvable: they hold partners (`partners_decoratedPairs`), and they
+are symmetric as the outer pairs are. -/
 theorem partnerSet_decoratedPairs (hI : PartnerSet P R I)
     (h : ∀ (k k' : Shape P R I) (p p' : Nat), decoratedPairs P R I (k, p) (k', p') →
       (pairing k k' p p').Solvable (decorations P R I)) :
@@ -313,23 +339,7 @@ theorem partnerSet_decoratedPairs (hI : PartnerSet P R I)
     exact ⟨r', r, hr', hr, ho.symm hI⟩
   partners := by
     rintro ⟨k, p⟩ ⟨k', p'⟩ hJ
-    obtain ⟨ρ, hρ⟩ := h k k' p p' hJ
-    obtain ⟨r, r', hr, hr', ⟨a₀, b₀, ha₀, hb₀, hR, hc⟩, -⟩ := hJ
-    obtain ⟨a, ha, has, haf⟩ := exists_literalAt_decorations hr ha₀
-    obtain ⟨b, hb, hbs, hbf⟩ := exists_literalAt_decorations hr' hb₀
-    have h₀ : (pairing k k' p p').literal (decorations P R I) ⟨0, p⟩ = some a :=
-      (literal_eq_literalAt rfl).trans ha
-    have h₁ : (pairing k k' p p').literal (decorations P R I) ⟨1, p'⟩ = some b :=
-      (literal_eq_literalAt rfl).trans hb
-    have he := hρ _ (Interaction.mem_equations_of_mem_links (List.mem_singleton_self _)
-      (s := a.arg.rename (slot 0)) (t := b.arg.rename (slot 1))
-      (by simp [Interaction.argument, h₀]) (by simp [Interaction.argument, h₁]))
-    simp only [Term.subst_rename] at he
-    refine ⟨a, b, ha, hb, haf ▸ hR, ?_, ?_, _, _, he⟩
-    · rw [has, hbs]
-      exact hc.1
-    · rw [haf, hbf]
-      exact hc.2.1
+    exact partners_decoratedPairs hJ (h k k' p p' hJ)
 
 end Matchings
 end Contraction
