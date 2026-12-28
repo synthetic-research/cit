@@ -2404,7 +2404,8 @@ $E$ satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}.
 % status: Lean: for a linear contraction system on ranked lists modulo E,
 % Contraction.LinearContractionSystem.OnRankedLists, that contracts by
 % unifiers and satisfies (C3), (C4), (H1) and (H2): (1),
-% Contraction.LinearContractionSystem.contract_of_groundedPairs, and (A3),
+% Contraction.LinearContractionSystem.contract_of_groundMatchingPairs,
+% and (A3),
 % Contraction.EquationalTheory.groundMatchingFinite_of_contractsByUnifiers;
 % (2), Contraction.LinearContractionSystem.indicator_of_contractsByUnifiers,
 % and (F), Contraction.EquationalTheory.propertyF_of_contractsByUnifiers;
@@ -2432,10 +2433,12 @@ $E$ satisfy \textup{(C3)}, \textup{(C4)}, \textup{(H1)} and \textup{(H2)}.
 % positions are infinitely many, a reading: new positions for new symbols;
 % weaker hypotheses: the symbols need not be infinitely many;
 % weaker hypotheses: (1) and (2) over any field, not only of characteristic 0;
+% weaker hypotheses: (1) and (2) need only OnRankedLists, not its Exact form;
 % weaker hypotheses: in (1), a pair may take either sign first;
 % a reading: in (1), all the variables of the list occur in t_1, ..., t_n;
-% weaker hypotheses: (2) for any ranked list with a pair of literals;
-% a reading: R is a combination of renaming classes, unique by the half-pins;
+% weaker hypotheses: (2) for any ranked list with the pair, b_i^+(x_i) and more;
+% weaker hypotheses: in (2), any heads in place of the distinct b_i^+;
+% a reading: R is a combination of renaming classes, unique by the b_i^+(x_i);
 % weaker hypotheses: in (2), R = R^V_{s,t} for any rule, staged or not;
 % weaker hypotheses: in (3), uniqueness, the rule, (C1), (C2), (R) omit (A3);
 % ranked terms are the core's trees RankedTerm, arguments in a list;
