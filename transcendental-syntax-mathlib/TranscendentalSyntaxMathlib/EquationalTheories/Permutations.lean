@@ -8,11 +8,11 @@ import Mathlib.Algebra.Group.Subgroup.Defs
 Paper II (Algebra) at main c21fa109, Section 3.6 (*Separating instances*), fixes a *permutation
 theory*: a ranked signature with a group `G_f` of permutations of the places `1, …, k_f` of each
 symbol `f`, whose terms are the ranked terms modulo the equations that permute the arguments of
-`f` by the elements of `G_f` (the paragraph before Definition 3.22, ALG-125). As an equational
-theory, its axioms are `f(x_1, …, x_k) = f(x_{π(1)}, …, x_{π(k)})` for `π ∈ G_f` (the paragraphs
-before Definition 3.41, ALG-191). This module defines it and proves the description of its
-equality that the paper states with it, which the proof of Theorem 3.44 (ALG-193) uses
-throughout:
+`f` by the elements of `G_f` (the second paragraph before Definition 3.22, ALG-125). As an
+equational theory, its axioms are `f(x_1, …, x_k) = f(x_{π(1)}, …, x_{π(k)})` for `π ∈ G_f`
+(the paragraphs before Definition 3.41, ALG-191). This module defines it and proves the
+description of its equality that the paper states with it, which the proof of Theorem 3.44
+(ALG-193) uses throughout:
 
 * the axiom of a permutation `π` of the places of `f` (`EquationalTheory.permutationAxiom`), and
   the permutation theory of the groups `G f`, subgroups of `Equiv.Perm (Fin (ar f))`
@@ -216,9 +216,9 @@ theorem permutedTerms_axiom : ∀ e ∈ (permutationTheory G).axioms, ∀ σ : �
     Equiv.apply_symm_apply]
   exact Eqv.refl _
 
-/-- **Equality modulo a permutation theory** (Paper II at main c21fa109, the paragraph before
-Definition 3.22, ALG-125): a ranked term `s` is equal to `t` exactly when the two are the same
-variable, or applications of the same symbol `f` whose arguments are equal in an order that
+/-- **Equality modulo a permutation theory** (Paper II at main c21fa109, the second paragraph
+before Definition 3.22, ALG-125): a ranked term `s` is equal to `t` exactly when the two are the
+same variable, or applications of the same symbol `f` whose arguments are equal in an order that
 `G f` allows. The description follows from the equations, and it is a congruence that contains
 them, so it contains `=_E`. -/
 theorem permutationTheory_eqv_iff {s t : RankedTerm Symbol} (hs : RespectsArity ar s) :
