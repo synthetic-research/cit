@@ -6731,7 +6731,7 @@
     "thm:fragments"
    ],
    "fingerprint": "7ac5b2e865046aaf",
-   "proof_fingerprint": "79e175c432cd1f98",
+   "proof_fingerprint": "d657b11f27af6117",
    "statement": "Let $\\sy b$ be a symbol and $S$ the swap.\n\\begin{enumerate}\n\\item Let $A$ be a finite set of flows on $\\sy b$, all in sink-slot form at\n  one cut $F$ and one set $\\Sigma$ of sinks. Then the products over $A$\n  are finitely many, up to renaming.\n\\item Let $P$ be a finite one-symbol programme on a set $R$ of symbols,\n  over the symbol $\\sy b$, in which the flow of each index with a position\n  on $R$ is in sink-slot form at one cut $F$ and one set $\\Sigma$ of\n  sinks, or is the swap; if some flow is the swap, let $F$ be symmetric and\n  $\\bar a \\in \\Sigma$ for each $a \\in \\Sigma$. Then the flows of the words of\n  $P$ are finitely many, up to renaming; and if $m$ is the largest size of\n  their arguments, $P$ satisfies \\textup{(H)} on $R$ exactly when it\n  satisfies $\\Hd{2m - 1}$ on $R$, and whether it does is decidable.\n\\item Let $f$ be a flow on $\\sy b$ between pairs such that, for some order\n  of its common variables, its two shared-value flows $K_0$ and $K_1$ are\n  defined and in sink-slot form at one cut and one set of sinks. If $f + S$\n  satisfies \\textup{(H)} on $\\{\\sy b\\}$, the flows of its words are\n  finitely many, up to renaming.\n\\end{enumerate}",
    "checks": []
   },
