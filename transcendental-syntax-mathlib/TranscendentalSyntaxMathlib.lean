@@ -458,6 +458,7 @@ import TranscendentalSyntaxMathlib.Width.ClosingRotation
 import TranscendentalSyntaxMathlib.Width.ClosingValues
 import TranscendentalSyntaxMathlib.Width.CodingTiles
 import TranscendentalSyntaxMathlib.Width.Codings
+import TranscendentalSyntaxMathlib.Width.ContextChains
 import TranscendentalSyntaxMathlib.Width.CycleRankOne
 import TranscendentalSyntaxMathlib.Width.DecisionExamples
 import TranscendentalSyntaxMathlib.Width.DisjointCertificate
@@ -526,6 +527,7 @@ import TranscendentalSyntaxMathlib.Width.RecordLows
 import TranscendentalSyntaxMathlib.Width.Regions
 import TranscendentalSyntaxMathlib.Width.RegionsEveryRank
 import TranscendentalSyntaxMathlib.Width.RenamingApart
+import TranscendentalSyntaxMathlib.Width.RepeatingContexts
 import TranscendentalSyntaxMathlib.Width.ResidualCounts
 import TranscendentalSyntaxMathlib.Width.ResidualWitness
 import TranscendentalSyntaxMathlib.Width.Rounds
