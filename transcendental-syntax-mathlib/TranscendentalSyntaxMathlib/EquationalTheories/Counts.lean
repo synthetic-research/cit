@@ -28,12 +28,14 @@ finite set `V` of variables:
 Lemma A.10 (ALG-197, *Cone counts are independent*) is `EquationalTheory.countFaithful`: a
 theory with (A1), (A3) and (A4) is count-faithful over every field of characteristic `0`. The
 proof is the paper's: a class whose representative is an instance of no other one
-(`exists_mem_forall_imp_of_trans`), and fresh constants for its new variables, replaced back by
-variables with `eqv_replace`. Lemma A.11 (ALG-198, *Composition*) is `newVars_andThen` and
-`chi_andThen`, under (A3). Neither uses (A2): the counts of a class are read on the
-representative `Quot.out`, and the new variables are those of the chosen values. Under (A2) the
-new variables do not depend on the values modulo `E` (`EquationalTheory.Eqv.vars_eq`) and every
-member of a class has the counts of its representative (`chi_out`).
+(`exists_mem_forall_imp_of_trans`), and fresh constants for its new variables
+(`exists_freshConstants`), replaced back by variables with `eqv_replace`
+(`isInstance_of_eqv_subst_constants`); Corollary 3.54(1) uses the same two lemmas. Lemma A.11
+(ALG-198, *Composition*) is `newVars_andThen` and `chi_andThen`, under (A3). Neither uses (A2):
+the counts of a class are read on the representative `Quot.out`, and the new variables are those
+of the chosen values. Under (A2) the new variables do not depend on the values modulo `E`
+(`EquationalTheory.Eqv.vars_eq`) and every member of a class has the counts of its representative
+(`chi_out`).
 
 Uses, from the core (`Sources/RankedTerms.lean`): `RankedTerm` with `var` and `app`, `subst`
 with `subst_var`, and `RespectsArity` with `respectsArity_subst`. From this package: from
@@ -288,6 +290,56 @@ theorem chiComb_intCast (K : Type*) [Ring K] (V : Finset ℕ) (R : E.RenamingCla
 
 /-! ## Lemma A.10 -/
 
+/-- Under (A1), constants outside a finite set `F` of symbols: an injective sequence of constants
+in no axiom and not in `F`. -/
+theorem exists_freshConstants (h1 : E.FreshConstants) {F : Set Symbol}
+    (hF : F.Finite) :
+    ∃ kc : ℕ → Symbol, Function.Injective kc ∧ ∀ z, (ar (kc z) = 0 ∧
+      ∀ e ∈ E.axioms, kc z ∉ symbols e.1 ∧ kc z ∉ symbols e.2) ∧ kc z ∉ F := by
+  let emb := Set.Infinite.natEmbedding _ (Set.Infinite.sdiff h1 hF)
+  exact ⟨fun z => (emb z).1, fun a b h => emb.injective (Subtype.ext h), fun z => (emb z).2⟩
+
+/-- Constants back to variables: if `ρ` sends `θ` to `θ'κ` modulo `E` on `V`, for `κ` sending each
+variable `z` to a constant `kc z`, the constants distinct and in no axiom and no value of `θ` or
+`θ'` on `V`, then `θ'` is an instance of `θ` on `V`: replace each `kc z` by `z` in `ρ`. -/
+theorem isInstance_of_eqv_subst_constants {kc : ℕ → Symbol} (hk : Function.Injective kc)
+    (hkE : ∀ z, ∀ e ∈ E.axioms, kc z ∉ symbols e.1 ∧ kc z ∉ symbols e.2) {V : Finset ℕ}
+    {θ θ' : RankedSubst ar} (hθ : ∀ x ∈ V, ∀ z, kc z ∉ symbols (θ x))
+    (hθ' : ∀ x ∈ V, ∀ z, kc z ∉ symbols (θ' x)) (ρ : RankedSubst ar)
+    (h : ∀ x ∈ V, E.Eqv (subst ρ (θ x)) (subst (fun z => .app (kc z) []) (θ' x))) :
+    E.IsInstance V θ' θ := by
+  classical
+  let kinv : Symbol → Option ℕ := fun f =>
+    if h : ∃ z, kc z = f then some (Classical.choose h) else none
+  have hkinv : ∀ z, kinv (kc z) = some z := fun z => by
+    have h : ∃ z', kc z' = kc z := ⟨z, rfl⟩
+    have hk' : kinv (kc z) = some (Classical.choose h) := dite_eq_left h
+    rw [hk', hk (Classical.choose_spec h)]
+  have hkinv_none : ∀ f, (∀ z, kc z ≠ f) → kinv f = none := fun f hf =>
+    dite_eq_right fun ⟨z, hz⟩ => hf z hz
+  have hkax : ∀ e ∈ E.axioms, ∀ f, f ∈ symbols e.1 ∨ f ∈ symbols e.2 → kinv f = none := by
+    intro e he f hf
+    refine hkinv_none f fun z hz => ?_
+    subst hz
+    rcases hf with hf | hf
+    · exact (hkE z e he).1 hf
+    · exact (hkE z e he).2 hf
+  have hkV : ∀ u : RankedSubst ar, (∀ x ∈ V, ∀ z, kc z ∉ symbols (u x)) →
+      ∀ x ∈ V, ∀ f ∈ symbols (u x), kinv f = none := by
+    intro u hu x hx f hf
+    refine hkinv_none f fun z hz => hu x hx z ?_
+    rw [hz]
+    exact hf
+  refine ⟨⟨fun z => replace kinv (ρ z), fun z => respectsArity_replace kinv (ρ.respectsArity z)⟩,
+    fun x hx => ?_⟩
+  have h2 := eqv_replace hkax (h x hx)
+  rw [replace_subst (hkV θ hθ x hx), replace_subst (hkV θ' hθ' x hx)] at h2
+  have h3 : subst (fun z => replace kinv (RankedTerm.app (kc z) [])) (θ' x) = θ' x := by
+    conv_rhs => rw [← subst_var_self (θ' x)]
+    exact subst_congr fun z _ => replace_app_of_eq_some (hkinv z) []
+  rw [h3] at h2
+  exact h2.symm
+
 /-- **Cone counts are independent** (Paper II (Algebra) at main c21fa109, Lemma A.10, ALG-197):
 under (A1), (A3) and (A4), a finite combination `R` of substitutions on `V`, up to renaming,
 with coefficients in a field of characteristic `0`, with `χ_R(η) = 0` for every ground
@@ -309,16 +361,13 @@ theorem countFaithful (h1 : E.FreshConstants) (h3 : E.GroundMatchingFinite)
   have hFbfin : Fb.Finite :=
     Set.Finite.biUnion (Finset.finite_toSet _) fun d _ =>
       Set.Finite.biUnion (Finset.finite_toSet _) fun x _ => finite_symbols _
-  have hinf := Set.Infinite.sdiff h1 hFbfin
-  let emb := Set.Infinite.natEmbedding _ hinf
-  let k : ℕ → Symbol := fun z => (emb z).1
-  have hk_inj : Function.Injective k := fun a b h => emb.injective (Subtype.ext h)
-  have hkC : ∀ z, ar (k z) = 0 ∧ ∀ e ∈ E.axioms, k z ∉ symbols e.1 ∧ k z ∉ symbols e.2 :=
-    fun z => (emb z).2.1
-  have hkFb : ∀ z, k z ∉ Fb := fun z => (emb z).2.2
+  obtain ⟨k, hk, hkC⟩ := exists_freshConstants h1 hFbfin
+  have hkR : ∀ d ∈ R.support, ∀ x ∈ V, ∀ z, k z ∉ symbols (Quot.out d x) :=
+    fun d hd x hx z hz => (hkC z).2
+      (Set.mem_biUnion (Finset.mem_coe.2 hd) (Set.mem_biUnion (Finset.mem_coe.2 hx) hz))
   -- `κ`: each variable `z` to the constant `k z`, and `η := θκ`
   let κ : RankedSubst ar :=
-    ⟨fun z => .app (k z) [], fun z => respectsArity_app_iff.2 ⟨(hkC z).1.symm, by simp⟩⟩
+    ⟨fun z => .app (k z) [], fun z => respectsArity_app_iff.2 ⟨(hkC z).1.1.symm, by simp⟩⟩
   have hκg : ∀ z, vars (κ z) = ∅ := fun z => by
     ext w
     simp [κ]
@@ -338,44 +387,14 @@ theorem countFaithful (h1 : E.FreshConstants) (h3 : E.GroundMatchingFinite)
         (eqv_rep_iff κ' (vars_subset_newVars hx hz) (κ.respectsArity z) (hκg z)).2 rfl
     exact h1.trans (hηrep x hx).symm
   have hpos : 0 < E.chi V θ η := chi_pos h3 κ' hκ'
-  -- `ζ`: the constants `k z` back to the variables `z`
-  let kinv : Symbol → Option ℕ := fun f =>
-    if h : ∃ z, k z = f then some (Classical.choose h) else none
-  have hkinv : ∀ z, kinv (k z) = some z := fun z => by
-    have h : ∃ z', k z' = k z := ⟨z, rfl⟩
-    have hk : kinv (k z) = some (Classical.choose h) := dite_eq_left h
-    rw [hk, hk_inj (Classical.choose_spec h)]
-  have hkinv_none : ∀ f, (∀ z, k z ≠ f) → kinv f = none := fun f hf =>
-    dite_eq_right fun ⟨z, hz⟩ => hf z hz
-  have hkax : ∀ e ∈ E.axioms, ∀ f, f ∈ symbols e.1 ∨ f ∈ symbols e.2 → kinv f = none := by
-    intro e he f hf
-    refine hkinv_none f fun z hz => ?_
-    subst hz
-    rcases hf with hf | hf
-    · exact ((hkC z).2 e he).1 hf
-    · exact ((hkC z).2 e he).2 hf
-  have hkR : ∀ d ∈ R.support, ∀ x ∈ V, ∀ f ∈ symbols (Quot.out d x), kinv f = none := by
-    intro d hd x hx f hf
-    refine hkinv_none f fun z hz => hkFb z ?_
-    rw [hz]
-    exact Set.mem_biUnion (Finset.mem_coe.2 hd) (Set.mem_biUnion (Finset.mem_coe.2 hx) hf)
-  -- the other classes do not count `η`
+  -- the other classes do not count `η`: `θ` would be an instance of theirs
   have hzero : ∀ d ∈ R.support, d ≠ c → E.chi V (Quot.out d) η = 0 := by
     intro d hd hdc
     by_contra hne'
     obtain ⟨γ, hγ⟩ := exists_factorises_of_chi_ne_zero hne'
-    have hinst : E.IsInstance V θ (Quot.out d) := by
-      refine ⟨⟨fun z => replace kinv (E.rep γ z),
-        fun z => respectsArity_replace kinv ((E.rep γ).respectsArity z)⟩, fun x hx => ?_⟩
-      have h1 : E.Eqv (subst (E.rep γ) (Quot.out d x)) (subst κ (θ x)) :=
-        (hγ x hx).trans (hηrep x hx)
-      have h2 := eqv_replace hkax h1
-      rw [replace_subst (hkR d hd x hx), replace_subst (hkR c hc x hx)] at h2
-      have h3 : subst (fun z => replace kinv (κ z)) (θ x) = θ x := by
-        conv_rhs => rw [← subst_var_self (θ x)]
-        exact subst_congr fun z _ => replace_app_of_eq_some (hkinv z) []
-      rw [h3] at h2
-      exact h2.symm
+    have hinst : E.IsInstance V θ (Quot.out d) :=
+      isInstance_of_eqv_subst_constants hk (fun z => (hkC z).1.2) (hkR d hd) (hkR c hc)
+        (E.rep γ) fun x hx => (hγ x hx).trans (hηrep x hx)
     have hren := h4 V _ _ ⟨hinst, hmin d hd hinst⟩
     apply hdc
     rw [← Quot.out_eq d, ← Quot.out_eq c]

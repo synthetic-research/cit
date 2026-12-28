@@ -9486,14 +9486,33 @@ maximality the first stage still gives $[\sy e^+(\sy a)]$; so the two
 sides are those of the example.
 ```
 
-### sections/s4-staging.tex:1302
+### sections/s4-staging.tex:1283
 
-- [sections/s4-staging.tex:1302–1304](../sections/s4-staging.tex#L1302); Section 4.4 (Corollaries for programmes).
+- [sections/s4-staging.tex:1283–1304](../sections/s4-staging.tex#L1283); Section 4.4 (Corollaries for programmes).
 - Status: partly Lean: for programmes whose clauses carry no groups, with every requirement, Programme.labelsNotRequired_hide, Programme.LabelsNotRequired.union, Programme.required_or_iff, Programme.admissible_or_iff, Programme.accepted_or_iff, Contraction.accepted_union_hide_or_iff, at main 0e8f3800; by hand: clauses with groups, in the paragraph above
 - Lean: [`Programme.labelsNotRequired_hide`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L105), [`Programme.LabelsNotRequired.union`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L115), [`Programme.required_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L130), [`Programme.admissible_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L141), [`Programme.accepted_or_iff`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Labelled/Coherence.lean#L161), [`Contraction.accepted_union_hide_or_iff`](../../../transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Lists/Execution/Symmetric/Selection.lean#L63).
-- Fingerprint `518db11b480b64e0`.
+- Fingerprint `8820893c1c646f82`.
 
 ```latex
+So survivors never link. Let $X$ and $W$ be programmes, with $W$ free of
+$A$. Every label of $X_A + W$ on $A$ is the label of a survivor on $A$ of
+an object of $X_A$: no label of $W$ is a literal on $A$, and the positions
+of the residual of an interaction are its unlinked occurrences. No two of
+these labels are complementary: a label complementary to the label $\ell$
+of a survivor has the symbol of $\ell$, so it is again a label of $X_A$,
+hence of $X$ (Proposition~\ref{prop:execution-programme}), which
+Lemma~\ref{lem:inert} excludes. As a link of an admissible interaction
+joins complementary labels, no interaction over $X_A + W$ that is
+admissible on a set of symbols has a link on $A$. And none of these labels
+is required relative to $\Req(X_A + W) = \Req(X) \cup \Req(W)$: they are
+literals on $A$, $\Req(W)$ has none, and Lemma~\ref{lem:inert} excludes
+$\Req(X)$. Hence, for every set of symbols $B$, an interaction over
+$X_A + W$ is admissible on $A \cup B$ exactly when it is admissible on $B$,
+it has the same required occurrences on both, and connectedness,
+solvability and isomorphisms do not depend on the set of symbols:
+\begin{leftdisplay}
+\Int_B(X_A + W) &= \Int_{A \cup B}(X_A + W),
+\end{leftdisplay}
 with the same objects and the same isomorphisms. For programmes whose
 clauses carry no groups, Lean checks these statements
 (Appendix~\ref{app:mechanisation}).
@@ -9623,13 +9642,60 @@ it requires, fixed by the literal of the list, and the value, fixed by the
 unifier, diverge, and a plain programme records only values.
 ```
 
-### sections/s7-plain.tex:1411
+### sections/s7-plain.tex:1364
 
-- [sections/s7-plain.tex:1411–1419](../sections/s7-plain.tex#L1411); Section 7.6 (What must be remembered).
+- [sections/s7-plain.tex:1364–1419](../sections/s7-plain.tex#L1364); Section 7.6 (What must be remembered).
 - Status: open
-- Fingerprint `4f5cfc38f180278b`.
+- Fingerprint `dd0bce20720657c7`.
 
 ```latex
+Plain staging loses three kinds of information: the partners in the rest,
+the requirement, and the symmetries (Section~\ref{sec:problem}). Kind by
+kind, which results show that each must be remembered?
+\begin{description}
+\item[Partners in the rest.] Lost by competition and stranding, they are
+  restored by privacy, a condition on how the programme is split
+  (Theorem~\ref{thm:closure}(2) and Proposition~\ref{prop:H}). Kept
+  information does not replace it: labels and the requirement do not undo
+  competition (the example after Proposition~\ref{prop:H}), nor do stubs,
+  labels and requirement when a public link is executed in advance
+  (Theorem~\ref{thm:C1star}), except on sets for a transparent link
+  (Theorem~\ref{thm:transparent}), nor, under completeness, the plain
+  representation (Theorem~\ref{thm:caps}).
+\item[The requirement.] Under completeness nothing needs to be kept:
+  values decide (Lemma~\ref{plain:values-decide}(4)), staging by symbols gives
+  the right plain residuals for every programme
+  (Theorem~\ref{thm:closure}(1)), and the plain residuals of the execution
+  on the private symbols represent a module
+  (Theorem~\ref{thm:plain-private}); \compII's algebraic execution forgets
+  the labels for the same reason. Under structural maximality it must be
+  kept, as labels with a requirement, or plainly
+  through conditions, stubs and links: the conditions \cond{keeps
+  partners} and \cond{finds partners} are irredundant
+  (Proposition~\ref{prop:irredundance}), sealing a public link loses
+  eligibility (Theorem~\ref{thm:C0}), and a plain programme that
+  represents a module on sets needs a link in every class whose plain
+  residual is instantiation-witnessed, and a partner for every literal that
+  has a partner in the module (Proposition~\ref{prop:LB}), the link being
+  private when the module's literals on each public symbol have one sign
+  (Theorem~\ref{thm:private-links}).
+\item[The symmetries.] They are needed for counts and weights under both
+  completions: \cond{rigid} cannot be dropped from
+  Theorem~\ref{thm:closure}(3), and the weights are forced
+  (Proposition~\ref{prop:weights-forced}). Across one symmetric boundary, a
+  plain programme that keeps an odd count needs a cycle among its own
+  instances (Proposition~\ref{prop:symmetric-boundary}), and one that keeps
+  a weight that is not an integer needs a cycle
+  (Proposition~\ref{prop:weights-need-cycles}), under either completion,
+  where the residual programme with its groups needs none. For counts, the
+  characters of Section~\ref{sec:context} can replace the groups, and they
+  compose; that the character with labels forgotten is exactly what
+  contexts see through counts is proved under completeness, on residual
+  programmes with literal values, finite in each degree
+  (Theorem~\ref{thm:full-counts}); under structural maximality contexts
+  see instead the characters of the linked closures at the positions that they link, in the scopes of
+  Theorem~\ref{context:thm-sm-counts}.
+\end{description}
 Each result shows that one kind of information is needed on some
 programme. None shows that the full representation, with privacy as a
 condition and labels with a requirement, groups and multiplicities as kept
@@ -9656,14 +9722,26 @@ expansion is a bijection. So witness symmetry needs infinitely many
 classes on both sides.
 ```
 
-### sections/s8-sources.tex:455
+### sections/s8-sources.tex:443
 
-- [sections/s8-sources.tex:455–456](../sections/s8-sources.tex#L455); Section 8.3 (Staging by parts under structural maximality).
+- [sections/s8-sources.tex:443–456](../sections/s8-sources.tex#L443); Section 8.3 (Staging by parts under structural maximality).
 - Status: Lean Staging.VariablesSeparated.sameResolvents, at main 8438f77d
 - Lean: [`Staging.VariablesSeparated.sameResolvents`](../../../transcendental-syntax/TranscendentalSyntax/Staging/Classification.lean#L213).
-- Fingerprint `582cb255c6237e7c`.
+- Fingerprint `1e579cb671297596`.
 
 ```latex
+The proof (Appendix~\ref{app:proofs-sources}) derives \cond{keeps
+partners} and \cond{finds partners} from groundness, \cond{separated} and
+\cond{in pieces}. The corollary assumes neither locatedness, in the sense
+of the located linear programmes below, nor, on sets, finiteness. With
+variables the two conditions do not suffice: the instantiation example
+(Example~\ref{ex:eligibility}(3)) satisfies both. On sets, groundness can be
+replaced by
+\begin{description}
+\item[\cond{variables separated}] in no clause of $P$ does a variable occur
+  both in a literal complementary to a literal of $Q$ and in a literal
+  complementary to a literal of $P$,
+\end{description}
 which, with \cond{separated} and \cond{in pieces}, gives
 $\Res(\Dir) = \Res(\St)$ \cite[\S8]{MaximalitySupplement}.
 ```
@@ -9716,13 +9794,21 @@ leaves unlinked, and the supplement gives a programme with no rest, $Q =
 \cite[\S1]{MaximalitySupplement}.
 ```
 
-### sections/app-proofs-remember.tex:210
+### sections/app-proofs-remember.tex:202
 
-- [sections/app-proofs-remember.tex:210–221](../sections/app-proofs-remember.tex#L210); Section A.2 (Proofs for Section~\ref{sec:remember}).
+- [sections/app-proofs-remember.tex:202–221](../sections/app-proofs-remember.tex#L202); Section A.2 (Proofs for Section~\ref{sec:remember}).
 - Status: by hand, proof in the paper
-- Fingerprint `54c78a83dffe8ca0`.
+- Fingerprint `d1968b6bb6d5cd67`.
 
 ```latex
+So the requirement grows with every sum, and an execution keeps it whole;
+but after an execution on $f$, the literals on $f$ that no remaining label
+requires may be pruned (Lemma~\ref{lem:pruning}). The literals with the
+symbol $f$ act during the execution on $f$, where they make occurrences on
+$f$ required, and never afterwards. For example, let
+\begin{leftdisplay}
+P = [\sy a^-, \sy a^+, \sy a^+, \sy c^+] + [\sy c^-, \sy n],
+\end{leftdisplay}
 with $\sy n$ a constant. On $\sy a$ the first clause drops out, as in
 Lemma~\ref{lem:stuck}, so $P_{\sy a}$ has the one labelled list
 $[\sy c^-, \sy n]$, and its requirement, presented by the expressions of
@@ -9762,13 +9848,29 @@ the contexts with trivial groups decide is open
 (Question~\ref{q:groups-plain}).
 ```
 
-### sections/app-proofs-plain.tex:1851
+### sections/app-proofs-plain.tex:1835
 
-- [sections/app-proofs-plain.tex:1851–1859](../sections/app-proofs-plain.tex#L1851); Section A.6 (Proofs for Section~\ref{sec:plain}).
+- [sections/app-proofs-plain.tex:1835–1859](../sections/app-proofs-plain.tex#L1835); Section A.6 (Proofs for Section~\ref{sec:plain}).
 - Status: by hand, proof in the paper
-- Fingerprint `26f931ae98640e6b`.
+- Fingerprint `cbe5b9ecc86e7068`.
 
 ```latex
+\emph{The swap wire is separated.} Let
+\begin{leftdisplay}
+&P := [\sy c^-(x, y), \sy b^+(y, x)] + [\sy b^-(x', y'), \sy c^+(x', y')],
+\end{leftdisplay}
+with $\sy b$ private, $\sy c$ public, and $\lambda$ the link between $\sy
+c^+(x', y')$ and $\sy c^-(x, y)$; every literal of $P$ has a partner, so
+every class of $P_{\Sym}$ is a cycle with no unlinked occurrence. In the
+interaction $[\sy c^-(x, y), \sy b^+(y, x)] \lk{\sy b} [\sy b^-(x', y'), \sy
+c^+(x', y')]$, the link gives $x' = y$ and $y' = x$, so a chain of $k$
+copies of $P$ from a literal $\sy c^+(z_1, z_2)$ to a literal $\sy c^-(z_3,
+z_4)$ forces $(z_3, z_4)$ to be $(z_1, z_2)$ with its two arguments
+exchanged $k$ times. Against
+\begin{leftdisplay}
+&T := [\sy c^+(z_1, z_2), \sy m(z_1, z_2)] + [\sy c^-(z_3, z_4), \sy n(z_3,
+  z_4)],
+\end{leftdisplay}
 where $\sy m(z_1, z_2)$ and $\sy n(z_3, z_4)$ are terms, the union therefore
 has, for odd $k$, the plain residual $[\sy m(z_1, z_2), \sy n(z_2, z_1)]$.
 On the executed sides, $\Lambda$ consists of the two literals with the
@@ -9816,13 +9918,19 @@ $\sy c^+$ has a partner, and no connected interaction extends them, since
 $\sy a^+$ has none.
 ```
 
-### sections/app-proofs-sources.tex:296
+### sections/app-proofs-sources.tex:290
 
-- [sections/app-proofs-sources.tex:296–312](../sections/app-proofs-sources.tex#L296); Section A.7 (Proofs for Section~\ref{sec:sources}).
+- [sections/app-proofs-sources.tex:290–312](../sections/app-proofs-sources.tex#L290); Section A.7 (Proofs for Section~\ref{sec:sources}).
 - Status: by hand, proof in the paper Quoted: the restrictions (Wo pp. 5-6: stars of pairwise disjoint rays with the same variables, constellations of pairwise disjoint rays, diagrams that are trees, finitely many correct diagrams, non-empty residuals) and the normal form as the uncoloured residual stars (TS I p. 8). By hand: the executions and the census of the restrictions, with disjointness read over the whole programme.
-- Fingerprint `cdc73383599a67f8`.
+- Fingerprint `9d298fd8276d8ef4`.
 
 ```latex
+\paragraph{A drop-out under Girard's restrictions.}
+Under structural maximality, let
+\begin{leftdisplay}
+P := [\sy c^+(x), \sy d^+(x), \sy e^+(x)] + [\sy c^-(\sy a)] +
+  [\sy d^-(\sy b)] + [\sy e^-(y), \sy n(y)],
+\end{leftdisplay}
 where $\sy n(y)$ is a term. Executing $\{\sy c, \sy d\}$ first and then
 $\{\sy e\}$ on the plain residuals leaves $[\sy e^-(y), \sy n(y)]$, while
 executing $\{\sy c, \sy d, \sy e\}$ at once gives no class. In the first

@@ -19,6 +19,10 @@ cell of each of its children.
   (`HasGroundUnifier.mono`); a solvable matching has one within some height
   (`exists_hasGroundUnifier_of_solvable`); isomorphic matchings have the same ones, up to the
   renaming of the variables of each instance (`HasGroundUnifier.of_iso`).
+* **The largest height on `R`** (`heightOnRAt`, `maxHeightOnR`, `height_le_maxHeightOnR`): the
+  largest height under a substitution of an argument on `R` of an instance, linked or not, which
+  bounds each of them. The least height of a matching (`Width/StepCycleDecision.lean`) and Lean's
+  bound of the contraction (`Width/ContractionBound.lean`) are read off it.
 * **Clashes and walks** (`Clash`, `WalkFrom`): a clash is a cell with two different symbols, or a
   symbol and a pair; `WalkFrom p n` says that a walk of `n` edges of the cell graph starts at the
   cell of `p`. Walks depend only on the cell (`WalkFrom.of_related`), shorten
@@ -37,13 +41,14 @@ cell of each of its children.
   that sends each variable to the value of its cell (`subst_cellSubst`).
 * **Lemma 7.1(2)** (`hasGroundUnifier_of_not_clash`, `hasGroundUnifier_iff`).
 
-Uses, from the core: `Interaction` with `literal`, `links`, `equations`, `Solvable`,
+Uses, from the core: `Clause`, `Interaction` with `literal`, `links`, `equations`, `Solvable`,
 `occurrences`, `Interaction.solves_equations_iff`, `Interaction.argument_eq_some`,
 `Interaction.mem_occurrences_iff`, `Interaction.literal_eq_some`,
 `Interaction.inst_lt_of_literal_eq_some`, `Interaction.Iso` with `Iso.solves_rename` and
-`Iso.literal_relabel`; `FiniteUnification.Solves`, `compose`, `Solves.compose`; `Term.Absent`,
-`Term.subst_pair`, `Term.subst_rename`; `ProtectedFork.height`; `slot`, `renameSlots`,
-`renameSlots_slot`, `Occurrence.relabel`, `Occurrence.relabel_inst`. From this package:
+`Iso.literal_relabel`; `FiniteUnification.Solves`, `compose`, `Solves.compose`; `Term` with
+`rename` and `subst`, `Term.Absent`, `Term.subst_pair`, `Term.subst_rename`; `Literal` with `arg`
+and `symbol`; `ProtectedFork.height`; `slot`, `renameSlots`, `renameSlots_slot`, `Occurrence`
+with `inst`, `Occurrence.relabel`, `Occurrence.relabel_inst`. From this package:
 `Width/Rounds.lean` (`Place`, `Place.child`, `TermAt`, `TermAt.unique`, `TermAt.child`,
 `IsPlace`, `OnR`, `SameNode`, `Base`, `Related`, `related_places`, `sameNode_related`,
 `IsMatching.base_link`, `subtermAt`, `subtermAt_cons_eq_some`), `Width/Matchings.lean`
@@ -110,6 +115,43 @@ theorem HasGroundUnifier.of_iso {Γ Γ' : TranscendentalSyntax.Interaction ι}
   simpa only [renameSlots_slot, Occurrence.relabel_inst] using h'
 
 end GroundUnifiers
+
+/-! ## The largest height on `R` -/
+
+section HeightsOnR
+
+variable (P : ι → Clause Symbol) (R : Symbol → Prop) [DecidablePred R]
+
+/-- The height under `μ` of the argument at the occurrence `o` of `Γ`, when `o` holds a literal
+whose symbol is in `R`, and `0` otherwise. -/
+def heightOnRAt (Γ : TranscendentalSyntax.Interaction ι) (μ : Nat → Term Symbol) (o : Occurrence) :
+    Nat :=
+  match Γ.literal P o with
+  | some a => if R a.symbol then height ((a.arg.rename (slot o.inst)).subst μ) else 0
+  | none => 0
+
+/-- The largest height under `μ` of an argument on `R` of an instance of `Γ`, linked or not. -/
+def maxHeightOnR (Γ : TranscendentalSyntax.Interaction ι) (μ : Nat → Term Symbol) : Nat :=
+  ((Γ.occurrences P).map (heightOnRAt P R Γ μ)).foldr max 0
+
+variable {P R}
+
+/-- At an occurrence of a literal on `R`, `heightOnRAt` is the height of its argument under `μ`. -/
+theorem heightOnRAt_of_literal {Γ : TranscendentalSyntax.Interaction ι} {μ : Nat → Term Symbol}
+    {o : Occurrence} {a : Literal Symbol} (ha : Γ.literal P o = some a) (hR : R a.symbol) :
+    heightOnRAt P R Γ μ o = height ((a.arg.rename (slot o.inst)).subst μ) := by
+  simp [heightOnRAt, ha, hR]
+
+/-- **Every argument on `R` of an instance of `Γ` has height under `μ` at most
+`maxHeightOnR`.** -/
+theorem height_le_maxHeightOnR {Γ : TranscendentalSyntax.Interaction ι} {μ : Nat → Term Symbol}
+    {o : Occurrence} {a : Literal Symbol} (ha : Γ.literal P o = some a) (hR : R a.symbol) :
+    height ((a.arg.rename (slot o.inst)).subst μ) ≤ maxHeightOnR P R Γ μ := by
+  rw [← heightOnRAt_of_literal ha hR]
+  exact le_foldr_max (List.mem_map.mpr
+    ⟨o, Interaction.mem_occurrences_iff.mpr ⟨_, Interaction.literal_eq_some.mp ha⟩, rfl⟩)
+
+end HeightsOnR
 
 section Cells
 
