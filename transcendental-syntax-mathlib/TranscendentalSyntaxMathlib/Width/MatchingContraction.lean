@@ -35,14 +35,15 @@ direction, by the contraction of Appendix A.6 ("Reductions"), and the sentence a
   (`Staging.solvable_expand_iff`), and so is the matching, which is isomorphic to the expansion of
   its contraction (`Staging.ByLinks.Contraction.iso`).
 * **The second sentence** (`satisfiesH_iff_satisfiesHFor`, `violatesH_or_satisfiesH_iff`): with
-  `Width/Decorations.lean`, either a shape or a pairing is not solvable and `P` violates (H), or
+  `Width/Decorations.lean`, when a shape or a pairing is not solvable, `P` violates (H); otherwise
   `P` satisfies (H) exactly when the decorations do, for the decorated pairs.
 
 Nothing here asks that `I` be a partner set: the paper takes an inner partner set, but these
 theorems hold for any relation on positions, as no step uses that `I` is symmetric or that its
-pairs are partners. The readings of `Width/Decorations.lean` hold here: the decoration of a
-component is its whole resolvent, and the programme of the decorations is indexed by all shapes,
-not by the finitely many components that bounded size leaves; nothing here uses boundedness.
+pairs are partners. The readings of `Width/Decorations.lean` hold here, and are argued there, not
+proved: the decoration of a component is its whole resolvent, and the programme of the decorations
+is indexed by all shapes, not by the finitely many components, up to isomorphism, that bounded
+size leaves. Nothing here uses boundedness.
 
 Uses, from the core: `Clause`; `Link`; `Occurrence` with `inst`, `pos` and `relabel`;
 `Interaction` with `instances`, `links`, `endpoints`, `unlinked`, `reindex`, `Admissible` (with
@@ -68,7 +69,7 @@ and `Staging.ByLinks.getElem?_blockOf_place`; from `Staging/Contraction.lean`,
 `Width/Matchings.lean` (the fields `partners` and `disjoint` of a matching, `Connected`,
 `SatisfiesH`, `admissible_iff`) and `Width/RouteFlows.lean` (`literal_eq_literalAt`). From Lean's
 library, besides the rules of equality and of the connectives: `DecidableEq`, `id`, `Empty` and
-`Empty.elim`, `Sum.elim`, `Sum.inr`, `Sum.inr.inj`, `Subtype.val`, `Option.map`, `Classical.em`,
+`Empty.elim`, `Sum.elim`, `Sum.inr`, `Sum.inr.inj`, `Subtype.val`, `Option.map`,
 `Classical.byContradiction`, `List.idxOf`, `List.idxOf_lt_length_of_mem`, `List.getElem_idxOf`,
 `List.getElem?_eq_getElem`, `List.getElem?_eq_some_iff`, `List.getElem?_map`, `List.length_map`
 and `List.length_pos_iff`.
@@ -115,8 +116,8 @@ theorem admissible_toDirect (hΓ : Γ.Admissible P R) :
 
 /-! ## Components as blocks -/
 
-/-- **The block of a component is a shape** (Section 7.8): along the inner links of a connected
-matching `Γ` for `I`, the block of an instance, its component with the inner links between its
+/-- **The block of a component is a shape** (Section 7.8): in a connected matching `Γ`, along its
+inner links for `I`, the block of an instance, its component with the inner links between its
 instances, is a connected matching for `I`. -/
 theorem isShape_blockOf (hΓ : Γ.Admissible P R) {s : Nat} (hs : s < Γ.instances.length) :
     IsMatchingFor P R I (Staging.ByLinks.blockOf (IsInnerLink I Γ) (toDirect Γ) s) ∧
@@ -311,24 +312,23 @@ theorem satisfiesH_iff_satisfiesHFor (hshape : ∀ k : Shape P R I, k.1.Solvable
   ⟨satisfiesHFor_decorations, satisfiesH_of_satisfiesHFor hshape hpair⟩
 
 variable (P R I) in
-/-- **The second sentence of Proposition 7.15(1)** (Section 7.8), for all shapes: either a shape,
-or two copies of shapes joined by a decorated pair, are not solvable, and `P` violates (H) on `R`;
-or `P` satisfies (H) on `R` exactly when the decorations do, for the decorated pairs. -/
+/-- **The second sentence of Proposition 7.15(1)** (Section 7.8), for all shapes: when a shape,
+or two copies of shapes joined by a decorated pair, are not solvable, `P` violates (H) on `R`;
+otherwise `P` satisfies (H) on `R` exactly when the decorations do, for the decorated pairs. -/
 theorem violatesH_or_satisfiesH_iff :
     (((∃ k : Shape P R I, ¬ k.1.Solvable P) ∨
         ∃ (k k' : Shape P R I) (p p' : Nat), decoratedPairs P R I (k, p) (k', p') ∧
-          ¬ (pairing k k' p p').Solvable (decorations P R I)) ∧ ¬ SatisfiesH P R) ∨
-      (SatisfiesH P R ↔ SatisfiesHFor (decorations P R I) R (decoratedPairs P R I)) := by
-  rcases Classical.em ((∃ k : Shape P R I, ¬ k.1.Solvable P) ∨
-      ∃ (k k' : Shape P R I) (p p' : Nat), decoratedPairs P R I (k, p) (k', p') ∧
-        ¬ (pairing k k' p p').Solvable (decorations P R I)) with h | h
-  · refine Or.inl ⟨h, ?_⟩
-    rcases h with ⟨k, hk⟩ | ⟨k, k', p, p', hJ, hs⟩
+          ¬ (pairing k k' p p').Solvable (decorations P R I)) → ¬ SatisfiesH P R) ∧
+      (¬ ((∃ k : Shape P R I, ¬ k.1.Solvable P) ∨
+        ∃ (k k' : Shape P R I) (p p' : Nat), decoratedPairs P R I (k, p) (k', p') ∧
+          ¬ (pairing k k' p p').Solvable (decorations P R I)) →
+        (SatisfiesH P R ↔ SatisfiesHFor (decorations P R I) R (decoratedPairs P R I))) := by
+  refine ⟨fun h => ?_, fun h => satisfiesH_iff_satisfiesHFor (fun k => ?_) fun k k' p p' hJ => ?_⟩
+  · rcases h with ⟨k, hk⟩ | ⟨k, k', p, p', hJ, hs⟩
     · exact not_satisfiesH_of_shape k hk
     · exact not_satisfiesH_of_pairing hJ hs
-  · refine Or.inr (satisfiesH_iff_satisfiesHFor (fun k => ?_) fun k k' p p' hJ => ?_)
-    · exact Classical.byContradiction fun hk => h (Or.inl ⟨k, hk⟩)
-    · exact Classical.byContradiction fun hs => h (Or.inr ⟨k, k', p, p', hJ, hs⟩)
+  · exact Classical.byContradiction fun hk => h (Or.inl ⟨k, hk⟩)
+  · exact Classical.byContradiction fun hs => h (Or.inr ⟨k, k', p, p', hJ, hs⟩)
 
 end Matchings
 end Contraction

@@ -51,8 +51,15 @@ Readings:
   them").
 * **All shapes.** The programme of the decorations is indexed by all shapes, not by the finitely
   many components, up to isomorphism, that bounded size leaves. Nothing here uses boundedness.
+  The two programmes give the same (H), in three steps, argued here, not proved: each shape is a
+  component, of itself, being connected with only inner links; each component of a matching is a
+  shape, its block (`isShape_blockOf`, `Width/MatchingContraction.lean`); and isomorphic shapes
+  have variant decorations (`Interaction.Iso.resolvent_variant`) whose places keep their original
+  positions, the unlinked occurrences of one being the images of those of the other
+  (`Interaction.Iso.unlinked_perm`). So one decoration for each component, up to isomorphism,
+  gives the same (H) for the decorated pairs.
 
-Uses, from the core: `Clause`; `Literal` with `sign`, `symbol`, `arg` and `subst`;
+Uses, from the core: `Clause`; `Literal` with `sign`, `symbol`, `arg`, `subst` and `Complementary`;
 `Item.literal`, `Item.rename` and `Item.subst`; `Term.var`, `Term.rename` and `Term.subst_rename`;
 `slot`; `Occurrence` with `inst` and `pos`; `Interaction` with `instances`, `links`, `endpoints`,
 `item`, `literal`, `argument`, `unlinked`, `itemWith`, `unifier`, `resolvent`, `reindex` and
