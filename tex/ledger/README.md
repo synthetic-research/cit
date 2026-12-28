@@ -70,14 +70,23 @@ any other kind that the preamble declares with `\newtheorem`):
 - `checks` and `notes`, from `keys.toml`.
 
 Paragraphs that carry a status comment without being numbered are listed
-apart, as claims in prose, with no id. The section of a claim in prose is
-that of the last heading before it in document order, following `\input`:
-the heading may be in the file that inputs the claim's file, or in a file
-input above the claim, so that a claim at the very top of a file has the
-section of the heading above the `\input` of that file. Proofs that belong
-to no numbered environment, but whose title says what they prove (such as
-"Proof that the functor is faithful"), are listed as proofs of claims in
-prose, with their place and citations.
+apart, as claims in prose, with no id. A claim in prose is the paragraph
+just above its status comment. An environment that ends inside the
+paragraph, such as a display or a list, belongs to it whole, with the lines
+that lead into it, so that the fingerprint changes with the display or the
+list. The paragraph starts after a blank line, a comment, the `\begin` of an
+environment around it, or the `\end` of a numbered environment, of a proof
+or of the document. Each line counts by its unmatched tags, with comments
+removed, so that an environment on one line belongs to the paragraph too;
+but the `\end` of a numbered environment, of a proof or of the document is
+looked for first, so that a proof on one line still ends the paragraph.
+The section of a claim in prose is that of the last heading before it in
+document order, following `\input`: the heading may be in the file that
+inputs the claim's file, or in a file input above the claim, so that a claim
+at the very top of a file has the section of the heading above the `\input`
+of that file. Proofs that belong to no numbered environment, but whose title
+says what they prove (such as "Proof that the functor is faithful"), are
+listed as proofs of claims in prose, with their place and citations.
 
 ## Status comments
 
@@ -140,6 +149,9 @@ notes = "Free text."
 - a numbered environment has no label, or a label is defined twice;
 - a result of the kinds above has no status comment;
 - a status comment follows neither a numbered environment nor a paragraph;
+- a status comment just after the `\begin` or the `\end` of an environment
+  has no claim in prose above it;
+- a claim in prose is empty: its paragraph holds only labels and comments;
 - a Lean name in a status comment or in `\lean{...}` is not declared;
 - a numbered environment cites a label that the paper does not define;
 - a proof follows no numbered environment in its file, and its title neither
