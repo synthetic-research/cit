@@ -8421,7 +8421,7 @@
     {
      "name": "Contraction.Words.determinant_forced_of_finite",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 577
+     "line": 578
     }
    ],
    "proofs": [
@@ -8459,7 +8459,7 @@
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a, and A_m as Contraction.Words.generator, at main 5a3c791a: (1), the series of A_m(y) converges absolutely, Contraction.Words.MergingKeeps.summable_generator_series, at 088e0611; A_m extends in exactly one way to an additive function on the reals, Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator, at 088e0611; the extension is summable, with summability as Contraction.Words.Admissible, at main 5a3c791a, Contraction.Words.MergingKeeps.admissible_of_eq_generator, at 088e0611; and m = m_{A_m}, with m_A as Contraction.Words.ofGenerator, at main 5a3c791a, Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator, at 088e0611; (2), its first sentence: m_A(x) converges absolutely, Contraction.Words.Admissible.summable_pow, at main 5a3c791a, m_A passes the test, Contraction.Words.Admissible.mergingKeeps_ofGenerator, and A_{m_A} = A, Contraction.Words.Admissible.generator_ofGenerator, at 088e0611; the last sentence: onto, Contraction.Words.mergingKeeps_iff_additive, at main 5a3c791a; one to one, Contraction.Words.Admissible.ext_of_ofGenerator; linear, on a vector space, Contraction.Words.Admissible.add, Contraction.Words.Admissible.const_smul, Contraction.Words.ofGenerator_add and Contraction.Words.ofGenerator_const_smul; at 088e0611; equalities, one line each: m = m_{A_m} and A_{m_A} = A at every point of (0, 1); the extension is the only additive map that agrees with A_m on (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; A_m(y) sums mu(d) m(y^d)/d, the terms mu(d)/d m(y^d) of the paper; summability sums |A(w_u)|/|u| over all words, the empty word giving 0; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; the converse in (2), that A is summable when m_A converges on (0, 1) and passes the test, and A_{m_A} = A in that case, proof in the paper",
+   "status": "partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a, and A_m as Contraction.Words.generator, at main 5a3c791a: (1), the series of A_m(y) converges absolutely, Contraction.Words.MergingKeeps.summable_generator_series, at 088e0611; A_m extends in exactly one way to an additive function on the reals, Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator, at 088e0611; the extension is summable, with summability as Contraction.Words.Admissible, at main 5a3c791a, Contraction.Words.MergingKeeps.admissible_of_eq_generator, at 088e0611; and m = m_{A_m}, with m_A as Contraction.Words.ofGenerator, at main 5a3c791a, Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator, at 088e0611; (2), its first sentence: m_A(x) converges absolutely, Contraction.Words.Admissible.summable_pow, at main 5a3c791a, m_A passes the test, Contraction.Words.Admissible.mergingKeeps_ofGenerator, and A_{m_A} = A, Contraction.Words.Admissible.generator_ofGenerator, at 088e0611; the converse in (2), that A is summable and A_{m_A} = A when m_A(x) converges for every x in (0, 1) and m_A passes the test, Contraction.Words.admissible_of_tendsto_of_mergingKeeps, at 843e7a4a; the last sentence: onto, Contraction.Words.mergingKeeps_iff_additive, at main 5a3c791a; one to one, Contraction.Words.Admissible.ext_of_ofGenerator; linear, on a vector space, Contraction.Words.Admissible.add, Contraction.Words.Admissible.const_smul, Contraction.Words.ofGenerator_add and Contraction.Words.ofGenerator_const_smul; at 088e0611; equalities, one line each: m = m_{A_m} and A_{m_A} = A at every point of (0, 1); the extension is the only additive map that agrees with A_m on (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; A_m(y) sums mu(d) m(y^d)/d, the terms mu(d)/d m(y^d) of the paper; summability sums |A(w_u)|/|u| over all words, the empty word giving 0; in the converse, m_A is a function m to which the partial sums of m_A(x) converge at every x in (0, 1); by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths",
    "lean": [
     {
      "name": "Contraction.Words.MergingKeeps",
@@ -8479,72 +8479,77 @@
     {
      "name": "Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 447
+     "line": 450
     },
     {
      "name": "Contraction.Words.Admissible",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 66
+     "line": 69
     },
     {
      "name": "Contraction.Words.MergingKeeps.admissible_of_eq_generator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 455
+     "line": 458
     },
     {
      "name": "Contraction.Words.ofGenerator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 72
+     "line": 75
     },
     {
      "name": "Contraction.Words.MergingKeeps.eq_ofGenerator_of_eq_generator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 462
+     "line": 465
     },
     {
      "name": "Contraction.Words.Admissible.summable_pow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 91
+     "line": 94
     },
     {
      "name": "Contraction.Words.Admissible.mergingKeeps_ofGenerator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 482
+     "line": 485
     },
     {
      "name": "Contraction.Words.Admissible.generator_ofGenerator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 488
+     "line": 491
+    },
+    {
+     "name": "Contraction.Words.admissible_of_tendsto_of_mergingKeeps",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
+     "line": 610
     },
     {
      "name": "Contraction.Words.mergingKeeps_iff_additive",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 423
+     "line": 426
     },
     {
      "name": "Contraction.Words.Admissible.ext_of_ofGenerator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 494
+     "line": 497
     },
     {
      "name": "Contraction.Words.Admissible.add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 501
+     "line": 504
     },
     {
      "name": "Contraction.Words.Admissible.const_smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 510
+     "line": 513
     },
     {
      "name": "Contraction.Words.ofGenerator_add",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 517
+     "line": 520
     },
     {
      "name": "Contraction.Words.ofGenerator_const_smul",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 526
+     "line": 529
     }
    ],
    "proofs": [
@@ -8579,8 +8584,8 @@
    "title": "Derivations",
    "label": "rem:classical-derivation",
    "file": "sections/s7-classical.tex",
-   "line": 1443,
-   "end_line": 1468,
+   "line": 1446,
+   "end_line": 1471,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -8680,8 +8685,8 @@
    "title": "Polynomial generators",
    "label": "cor:classical-polynomial",
    "file": "sections/s7-classical.tex",
-   "line": 1502,
-   "end_line": 1509,
+   "line": 1505,
+   "end_line": 1512,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -8736,8 +8741,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1531,
-     "end_line": 1550
+     "line": 1534,
+     "end_line": 1553
     }
    ],
    "cites": [
@@ -8760,8 +8765,8 @@
    "title": "A composite of derivations",
    "label": "ex:classical-second-order",
    "file": "sections/s7-classical.tex",
-   "line": 1593,
-   "end_line": 1615,
+   "line": 1596,
+   "end_line": 1618,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -8818,8 +8823,8 @@
    "title": "The logarithmic law",
    "label": "thm:classical-logarithmic",
    "file": "sections/s7-classical.tex",
-   "line": 1632,
-   "end_line": 1640,
+   "line": 1635,
+   "end_line": 1643,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -8838,12 +8843,12 @@
     {
      "name": "Contraction.Words.logarithmic_law_iff",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 247
+     "line": 248
     },
     {
      "name": "Contraction.Words.MergingKeeps.existsUnique_logarithm",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 295
+     "line": 296
     }
    ],
    "proofs": [
@@ -8875,12 +8880,12 @@
    "title": "Regularity",
    "label": "thm:classical-regularity",
    "file": "sections/s7-classical.tex",
-   "line": 1677,
-   "end_line": 1688,
+   "line": 1680,
+   "end_line": 1691,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
-   "status": "partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a: (1), (2) and (3) are equivalent, Contraction.Words.MergingKeeps.regularity_tfae, at 088e0611, with (2) => (1) and (3) => (1), Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_measure, Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_measure, Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_baire and Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_baire, at main 5a3c791a; (1) => (4), with the set (0, 1), Contraction.Words.exists_nullMeasurable_restrict_of_eq_neg_log, at 088e0611; equalities, one line each: (1) holds at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; the sets of (2), (3) and (4) lie in (0, 1), the domain of m; a Lebesgue measurable set is a null-measurable set of the Lebesgue measure; a measurable restriction to E is read as m null-measurable for the Lebesgue measure restricted to E; meagre sets and the property of Baire are those of the reals, which agree with those of (0, 1) on its subsets; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; (4) => (1), proof in the paper; for a Borel set and a Borel measurable restriction only, which is not the statement, it is Contraction.Words.MergingKeeps.eq_neg_log_of_measurable_restrict, at main 5a3c791a",
+   "status": "partly Lean: for a function m that passes the test, Contraction.Words.MergingKeeps, at main 5a3c791a: (1), (2) and (3) are equivalent, Contraction.Words.MergingKeeps.regularity_tfae, at 088e0611, with (2) => (1) and (3) => (1), Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_measure, Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_measure, Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_baire and Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_baire, at main 5a3c791a; (1) => (4), with the set (0, 1), Contraction.Words.exists_nullMeasurable_restrict_of_eq_neg_log, at 088e0611; (4) => (1), Contraction.Words.MergingKeeps.eq_neg_log_of_nullMeasurable_restrict, at 843e7a4a; equalities, one line each: (1) holds at every x in (0, 1); departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; the sets of (2), (3) and (4) lie in (0, 1), the domain of m; a Lebesgue measurable set is a null-measurable set of the Lebesgue measure; a measurable restriction to E is read as m null-measurable for the Lebesgue measure restricted to E; meagre sets and the property of Baire are those of the reals, which agree with those of (0, 1) on its subsets; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths",
    "lean": [
     {
      "name": "Contraction.Words.MergingKeeps",
@@ -8890,44 +8895,44 @@
     {
      "name": "Contraction.Words.MergingKeeps.regularity_tfae",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 686
+     "line": 687
     },
     {
      "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_measure",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 480
+     "line": 481
     },
     {
      "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_measure",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 516
+     "line": 517
     },
     {
      "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_le_of_baire",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 495
+     "line": 496
     },
     {
      "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_baire",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 523
+     "line": 524
     },
     {
      "name": "Contraction.Words.exists_nullMeasurable_restrict_of_eq_neg_log",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 720
+     "line": 721
     },
     {
-     "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_measurable_restrict",
+     "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_nullMeasurable_restrict",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 642
+     "line": 738
     }
    ],
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1721,
-     "end_line": 1755
+     "line": 1723,
+     "end_line": 1757
     }
    ],
    "cites": [
@@ -8952,8 +8957,8 @@
    "title": "Measurements of any sign",
    "label": "prop:classical-signed",
    "file": "sections/s7-classical.tex",
-   "line": 1760,
-   "end_line": 1774,
+   "line": 1762,
+   "end_line": 1776,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -8972,7 +8977,7 @@
     {
      "name": "Contraction.Words.MergingKeeps.measurements_any_sign_of_regularity",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementRegularity.lean",
-     "line": 559
+     "line": 560
     },
     {
      "name": "Contraction.Words.measurements_any_sign",
@@ -8988,8 +8993,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1791,
-     "end_line": 1794
+     "line": 1793,
+     "end_line": 1796
     },
     {
      "file": "sections/app-proofs-classical.tex",
@@ -9021,8 +9026,8 @@
    "title": "Bounds on sets that are not measurable",
    "label": "ex:classical-sharp",
    "file": "sections/s7-classical.tex",
-   "line": 1824,
-   "end_line": 1841,
+   "line": 1826,
+   "end_line": 1843,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9094,8 +9099,8 @@
    "title": "Algebraic points",
    "label": "prop:classical-algebraic",
    "file": "sections/s7-classical.tex",
-   "line": 1867,
-   "end_line": 1871,
+   "line": 1869,
+   "end_line": 1873,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
@@ -9109,7 +9114,7 @@
     {
      "name": "Contraction.Words.MergingKeeps.existsUnique_additive_eq_generator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 447
+     "line": 450
     },
     {
      "name": "Contraction.Words.MergingKeeps.eq_neg_log_of_isAlgebraic_of_eq_generator",
@@ -9152,8 +9157,8 @@
    "title": "Countable merging forces the determinant",
    "label": "thm:classical-countable",
    "file": "sections/s7-classical.tex",
-   "line": 1920,
-   "end_line": 1927,
+   "line": 1922,
+   "end_line": 1929,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9162,8 +9167,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 1930,
-     "end_line": 1946
+     "line": 1932,
+     "end_line": 1948
     }
    ],
    "cites": [
@@ -9188,8 +9193,8 @@
    "title": "Continuum many families",
    "label": "rem:classical-continuum",
    "file": "sections/s7-classical.tex",
-   "line": 1962,
-   "end_line": 2010,
+   "line": 1964,
+   "end_line": 2012,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9215,17 +9220,17 @@
    "title": "Values in a Banach space",
    "label": "rem:classical-banach",
    "file": "sections/s7-classical.tex",
-   "line": 2013,
-   "end_line": 2031,
+   "line": 2015,
+   "end_line": 2033,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "partly Lean",
-   "status": "partly Lean: for values in a real Banach space, with the test read in norm, Contraction.Words.MergingKeepsIn, at main 5a3c791a, and summability in norm, Contraction.Words.AdmissibleIn, at main a5e3e02f; (1) of Theorem thm:classical-general: the series of A_m, as Contraction.Words.generatorIn, converges absolutely, Contraction.Words.MergingKeepsIn.summable_generatorIn; A_m(a + b) = A_m(a) + A_m(b) for positive a and b with a + b < 1, Contraction.Words.MergingKeepsIn.generatorIn_add, so A_m extends to an additive map, Contraction.Words.exists_additive_of_add, all at main a5e3e02f, in at most one way, Contraction.Words.addMonoidHom_ext_Ioo, at 088e0611; m = m_B, with m_B as Contraction.Words.ofGeneratorIn, for every B summable in norm that agrees with A_m on (0, 1), Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn, at main a5e3e02f; (2) of it, its first sentence: m_A converges absolutely, Contraction.Words.AdmissibleIn.summable_norm_pow, it passes the test, Contraction.Words.AdmissibleIn.mergingKeepsIn, and A_{m_A} = A on (0, 1), Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn, at main a5e3e02f; m passes the test exactly when m = m_A for an additive A summable in norm, Contraction.Words.mergingKeepsIn_iff_additive, at main a5e3e02f, and such an A is the extension of A_m, by Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn and Contraction.Words.addMonoidHom_ext_Ioo, so the extension is summable; the first sentence of Theorem thm:classical-logarithmic, Contraction.Words.MergingKeepsIn.logarithmic_law, at main 5a3c791a; Theorem thm:classical-regularity through functionals: for a set of functionals that separates points, each of which takes m to some -c log(1 - x), m(x) = -log(1 - x) v with v = m(1 - 1/e), Contraction.Words.eq_smul_neg_log_of_separating, at main 5a3c791a, where each phi o m passes the test, Contraction.Words.MergingKeepsIn.comp, at main 5a3c791a; under a bound on the norm on a measurable set of positive measure, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure, and on a set with the property of Baire that is not meagre, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire, at main 5a3c791a; under the power bound, by the second proof, Contraction.Words.measurements_any_sign, at main 2bda7da9; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; a measurable set is a null-measurable set of the Lebesgue measure; the case of a set with the property of Baire goes beyond the remark; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; in the space, the converse in (2) of Theorem thm:classical-general, the linearity of its bijection and the second sentence of Theorem thm:classical-logarithmic; the step from a one-sided bound on each phi o m to its form, by Theorem thm:classical-regularity for phi o m; that v is unique; proof in the remark",
+   "status": "partly Lean: for values in a real Banach space, with the test read in norm, Contraction.Words.MergingKeepsIn, at main 5a3c791a, and summability in norm, Contraction.Words.AdmissibleIn, at main a5e3e02f; (1) of Theorem thm:classical-general: the series of A_m, as Contraction.Words.generatorIn, converges absolutely, Contraction.Words.MergingKeepsIn.summable_generatorIn; A_m(a + b) = A_m(a) + A_m(b) for positive a and b with a + b < 1, Contraction.Words.MergingKeepsIn.generatorIn_add, so A_m extends to an additive map, Contraction.Words.exists_additive_of_add, all at main a5e3e02f, in at most one way, Contraction.Words.addMonoidHom_ext_Ioo, at 088e0611; m = m_B, with m_B as Contraction.Words.ofGeneratorIn, for every B summable in norm that agrees with A_m on (0, 1), Contraction.Words.MergingKeepsIn.eq_ofGeneratorIn, at main a5e3e02f; (2) of it, its first sentence: m_A converges absolutely, Contraction.Words.AdmissibleIn.summable_norm_pow, it passes the test, Contraction.Words.AdmissibleIn.mergingKeepsIn, and A_{m_A} = A on (0, 1), Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn, at main a5e3e02f; m passes the test exactly when m = m_A for an additive A summable in norm, Contraction.Words.mergingKeepsIn_iff_additive, at main a5e3e02f, and such an A is the extension of A_m, by Contraction.Words.eq_generatorIn_of_eq_ofGeneratorIn and Contraction.Words.addMonoidHom_ext_Ioo, so the extension is summable; the first sentence of Theorem thm:classical-logarithmic, Contraction.Words.MergingKeepsIn.logarithmic_law, at main 5a3c791a; Theorem thm:classical-regularity through functionals: for a set of functionals that separates points, each of which takes m to some -c log(1 - x), m(x) = -log(1 - x) v with v = m(1 - 1/e), Contraction.Words.eq_smul_neg_log_of_separating, at main 5a3c791a, where each phi o m passes the test, Contraction.Words.MergingKeepsIn.comp, at main 5a3c791a; as the remark states it, when each phi o m is bounded on one side on a measurable set of positive measure in (0, 1), which may depend on phi, m(x) = -log(1 - x) v for exactly one v, Contraction.Words.MergingKeepsIn.existsUnique_smul_neg_log_of_separating, at 843e7a4a; under a bound on the norm on a measurable set of positive measure, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure, and on a set with the property of Baire that is not meagre, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire, at main 5a3c791a; under the power bound, by the second proof, Contraction.Words.measurements_any_sign, at main 2bda7da9; departures, one line each: m is a function on the reals of which only the values on (0, 1) are used; a measurable set is a null-measurable set of the Lebesgue measure; the sets lie in (0, 1), the domain of m; the case of a set with the property of Baire goes beyond the remark; by hand: that passing the test is the identity on the circuits, as in the proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; in the space, the converse in (2) of Theorem thm:classical-general, the linearity of its bijection and the second sentence of Theorem thm:classical-logarithmic, proof in the remark",
    "lean": [
     {
      "name": "Contraction.Words.MergingKeepsIn",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
-     "line": 42
+     "line": 46
     },
     {
      "name": "Contraction.Words.AdmissibleIn",
@@ -9255,7 +9260,7 @@
     {
      "name": "Contraction.Words.addMonoidHom_ext_Ioo",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 382
+     "line": 385
     },
     {
      "name": "Contraction.Words.ofGeneratorIn",
@@ -9290,27 +9295,32 @@
     {
      "name": "Contraction.Words.MergingKeepsIn.logarithmic_law",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
-     "line": 94
+     "line": 98
     },
     {
      "name": "Contraction.Words.eq_smul_neg_log_of_separating",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
-     "line": 57
+     "line": 61
     },
     {
      "name": "Contraction.Words.MergingKeepsIn.comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
-     "line": 81
+     "line": 85
+    },
+    {
+     "name": "Contraction.Words.MergingKeepsIn.existsUnique_smul_neg_log_of_separating",
+     "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
+     "line": 131
     },
     {
      "name": "Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
-     "line": 104
+     "line": 108
     },
     {
      "name": "Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/BanachMeasurements.lean",
-     "line": 114
+     "line": 118
     },
     {
      "name": "Contraction.Words.measurements_any_sign",
@@ -9340,8 +9350,8 @@
    "title": "Traces and circuits",
    "label": "lem:classical-trace",
    "file": "sections/s7-classical.tex",
-   "line": 2112,
-   "end_line": 2120,
+   "line": 2117,
+   "end_line": 2125,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9374,8 +9384,8 @@
    "title": "Spectral measurements",
    "label": "prop:classical-spectral",
    "file": "sections/s7-classical.tex",
-   "line": 2130,
-   "end_line": 2148,
+   "line": 2135,
+   "end_line": 2153,
    "section": "7.4",
    "section_title": "Which measurements merging keeps",
    "status_class": "by hand",
@@ -9409,8 +9419,8 @@
    "title": "Loop-graded execution",
    "label": "def:loop-graded",
    "file": "sections/s7-classical.tex",
-   "line": 2231,
-   "end_line": 2248,
+   "line": 2236,
+   "end_line": 2253,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -9436,8 +9446,8 @@
    "title": "Loop expansion",
    "label": "prop:loop-expansion",
    "file": "sections/s7-classical.tex",
-   "line": 2263,
-   "end_line": 2278,
+   "line": 2268,
+   "end_line": 2283,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9475,8 +9485,8 @@
    "title": null,
    "label": "lem:rescaling",
    "file": "sections/s7-classical.tex",
-   "line": 2327,
-   "end_line": 2338,
+   "line": 2332,
+   "end_line": 2343,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9508,8 +9518,8 @@
    "title": "The loop grading stages",
    "label": "cor:loop-staging",
    "file": "sections/s7-classical.tex",
-   "line": 2348,
-   "end_line": 2363,
+   "line": 2353,
+   "end_line": 2368,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9549,8 +9559,8 @@
    "title": "Faces",
    "label": "thm:faces",
    "file": "sections/s7-classical.tex",
-   "line": 2429,
-   "end_line": 2449,
+   "line": 2434,
+   "end_line": 2454,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9559,8 +9569,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2452,
-     "end_line": 2476
+     "line": 2457,
+     "end_line": 2481
     }
    ],
    "cites": [
@@ -9584,8 +9594,8 @@
    "title": "Moments",
    "label": "ex:matrix-moments",
    "file": "sections/s7-classical.tex",
-   "line": 2483,
-   "end_line": 2511,
+   "line": 2488,
+   "end_line": 2516,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "none",
@@ -9612,8 +9622,8 @@
    "title": "Tensor models",
    "label": "prop:tensor-faces",
    "file": "sections/s7-classical.tex",
-   "line": 2516,
-   "end_line": 2539,
+   "line": 2521,
+   "end_line": 2544,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9622,8 +9632,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2542,
-     "end_line": 2554
+     "line": 2547,
+     "end_line": 2559
     }
    ],
    "cites": [
@@ -9644,8 +9654,8 @@
    "title": "Tree level and one loop",
    "label": "cor:goi-loops",
    "file": "sections/s7-classical.tex",
-   "line": 2559,
-   "end_line": 2571,
+   "line": 2564,
+   "end_line": 2576,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
@@ -9654,8 +9664,8 @@
    "proofs": [
     {
      "file": "sections/s7-classical.tex",
-     "line": 2574,
-     "end_line": 2582
+     "line": 2579,
+     "end_line": 2587
     }
    ],
    "cites": [
@@ -10318,7 +10328,7 @@
     {
      "name": "Contraction.Words.MergingKeeps.summable_abs_generator_pow",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Analysis/MeasurementClassification.lean",
-     "line": 470
+     "line": 473
     },
     {
      "name": "Contraction.Words.MergingKeeps.summable_generator_words",
@@ -10540,8 +10550,8 @@
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 2385,
-   "end_line": 2403,
+   "line": 2390,
+   "end_line": 2408,
    "section": "A",
    "section_title": "Proofs",
    "status_class": "by hand",

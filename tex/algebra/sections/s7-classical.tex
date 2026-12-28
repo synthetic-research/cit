@@ -1405,7 +1405,10 @@ $m \mapsto A_m$.
 % Contraction.Words.Admissible.summable_pow, at main 5a3c791a, m_A passes
 % the test, Contraction.Words.Admissible.mergingKeeps_ofGenerator, and
 % A_{m_A} = A, Contraction.Words.Admissible.generator_ofGenerator, at
-% 088e0611; the last sentence: onto,
+% 088e0611; the converse in (2), that A is summable and A_{m_A} = A when
+% m_A(x) converges for every x in (0, 1) and m_A passes the test,
+% Contraction.Words.admissible_of_tendsto_of_mergingKeeps, at 843e7a4a;
+% the last sentence: onto,
 % Contraction.Words.mergingKeeps_iff_additive, at main 5a3c791a; one to
 % one, Contraction.Words.Admissible.ext_of_ofGenerator; linear, on a vector
 % space, Contraction.Words.Admissible.add,
@@ -1418,10 +1421,10 @@ $m \mapsto A_m$.
 % m is a function on the reals of which only the values on (0, 1) are used;
 % A_m(y) sums mu(d) m(y^d)/d, the terms mu(d)/d m(y^d) of the paper;
 % summability sums |A(w_u)|/|u| over all words, the empty word giving 0;
+% in the converse, m_A is a function m to which the partial sums of m_A(x)
+% converge at every x in (0, 1);
 % by hand: that passing the test is the identity on the circuits, as in the
-% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; the
-% converse in (2), that A is summable when m_A converges on (0, 1) and passes
-% the test, and A_{m_A} = A in that case, proof in the paper
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths
 
 Summability is thus exactly what an additive function needs: one that is
 not summable gives no function that passes the test, even where its series
@@ -1696,6 +1699,9 @@ For a function $m$ that passes the test, the following are equivalent:
 % Contraction.Words.MergingKeeps.eq_neg_log_of_ge_of_baire, at main
 % 5a3c791a; (1) => (4), with the set (0, 1),
 % Contraction.Words.exists_nullMeasurable_restrict_of_eq_neg_log, at 088e0611;
+% (4) => (1),
+% Contraction.Words.MergingKeeps.eq_neg_log_of_nullMeasurable_restrict, at
+% 843e7a4a;
 % equalities, one line each:
 % (1) holds at every x in (0, 1);
 % departures, one line each:
@@ -1707,11 +1713,7 @@ For a function $m$ that passes the test, the following are equivalent:
 % meagre sets and the property of Baire are those of the reals, which agree
 % with those of (0, 1) on its subsets;
 % by hand: that passing the test is the identity on the circuits, as in the
-% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths;
-% (4) => (1), proof in the paper; for a Borel set and a Borel
-% measurable restriction only, which is not the statement, it is
-% Contraction.Words.MergingKeeps.eq_neg_log_of_measurable_restrict, at main
-% 5a3c791a
+% proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths
 
 So a function that passes the test is a multiple of $-\log(1 - x)$ as soon
 as it is measurable on a set of positive measure, which is~(4), or bounded
@@ -2058,7 +2060,11 @@ the conclusion directly.
 % -c log(1 - x), m(x) = -log(1 - x) v with v = m(1 - 1/e),
 % Contraction.Words.eq_smul_neg_log_of_separating, at main 5a3c791a, where
 % each phi o m passes the test, Contraction.Words.MergingKeepsIn.comp, at
-% main 5a3c791a; under a bound on the norm on a measurable set of positive
+% main 5a3c791a; as the remark states it, when each phi o m is bounded on
+% one side on a measurable set of positive measure in (0, 1), which may
+% depend on phi, m(x) = -log(1 - x) v for exactly one v,
+% Contraction.Words.MergingKeepsIn.existsUnique_smul_neg_log_of_separating,
+% at 843e7a4a; under a bound on the norm on a measurable set of positive
 % measure, Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_measure, and
 % on a set with the property of Baire that is not meagre,
 % Contraction.Words.MergingKeepsIn.eq_smul_neg_log_of_baire, at main
@@ -2067,14 +2073,13 @@ the conclusion directly.
 % departures, one line each:
 % m is a function on the reals of which only the values on (0, 1) are used;
 % a measurable set is a null-measurable set of the Lebesgue measure;
+% the sets lie in (0, 1), the domain of m;
 % the case of a set with the property of Baire goes beyond the remark;
 % by hand: that passing the test is the identity on the circuits, as in the
 % proof of Proposition prop:goi-forced, by Lemma lem:goi-cycles-paths; in the
 % space, the converse in (2) of Theorem
 % thm:classical-general, the linearity of its bijection and the second
-% sentence of Theorem thm:classical-logarithmic; the step from a one-sided
-% bound on each phi o m to its form, by Theorem thm:classical-regularity
-% for phi o m; that v is unique; proof in the remark
+% sentence of Theorem thm:classical-logarithmic, proof in the remark
 
 \paragraph{Length.} Proposition~\ref{prop:goi-forced} and the theorems
 after it concern measurements that read a circuit through its weight
