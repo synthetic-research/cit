@@ -6,11 +6,11 @@ import TranscendentalSyntaxMathlib.Algebra.GroupoidSeries
 /-!
 # The groupoid of families and the series of copies
 
-Paper II (Algebra) at main 1bc4e5e9, Lemma 4.6(1) (ALG-032), *Copies*, for groupoids with weights,
+Paper II (Algebra) at main c21fa109, Lemma 4.8(1) (ALG-032), *Copies*, for groupoids with weights,
 degrees and values: `Fam(X)` is finite in each degree and `μ(Fam(X)) = e^{μ(X)}`, with the count
-of the automorphisms of a family in the paragraph after the lemma. The groupoid of families is
-that of Paper I (Structure) at main 1bc4e5e9, Definition 4.10(2) (STR-053), with the families
-indexed by `Fin m` instead of finite sets.
+of the automorphisms of a family that followed Lemma 4.6 at main 1bc4e5e9, where c21fa109 uses the
+fibres over finite sets. The groupoid of families is that of Paper I (Structure) at main 1bc4e5e9,
+Definition 4.10(2) (STR-053), with the families indexed by `Fin m` instead of finite sets.
 
 * `FiniteFamily Y`: a family `(x_0, …, x_{m-1})` of objects; a morphism `(φ, g)` is a bijection
   `φ` of the indices with morphisms `g_i : x_i → x'_{φ i}`; `FiniteFamily.groupoid`.
@@ -24,7 +24,7 @@ indexed by `Fin m` instead of finite sets.
 * `ValuedGroupoid.families`: `Fam(X)`, with weights multiplied, degrees added and values
   multiplied. `families_term`: the term of a family is `∏_κ c_κ^{m_κ}/m_κ!`, with `c_κ` the term
   of the class `κ`.
-* `FiniteInEachDegree.families` and `seriesExp_series` (Lemma 4.6(1)): if `X` has degrees at
+* `FiniteInEachDegree.families` and `seriesExp_series` (Lemma 4.8(1)): if `X` has degrees at
   least `1` and is finite in each degree, then `Fam(X)` is finite in each degree; if moreover `X`
   has finite hom-sets and the field has characteristic `0`, then `e^{μ(X)} = μ(Fam(X))`. The
   finiteness of `Fam(X)` needs that of `X`: a discrete groupoid with infinitely many objects of
@@ -218,7 +218,7 @@ instance (F F' : FiniteFamily Y) : Finite (F ⟶ F') :=
   Finite.of_equiv _ (homEquiv F F').symm
 
 open Classical in
-/-- **The automorphisms of a family** (the paragraph after Paper II's Lemma 4.6): a family with
+/-- **The automorphisms of a family** (after Paper II's Lemma 4.6 at main 1bc4e5e9): a family with
 `m_κ` members in each class `κ` has `∏_κ m_κ! |Aut x_κ|^{m_κ}` automorphisms, the order of
 `∏_κ Aut(x_κ) ≀ 𝔖_{m_κ}`. Here the second factor is the product over the members. -/
 theorem natCard_hom_self (F : FiniteFamily Y) :
@@ -385,7 +385,7 @@ theorem bijOn_classMultiplicities (hn : ∀ y, 1 ≤ X.degree y) (hX : X.FiniteI
     congr 1
     exact classMultiplicities_isoClass_ofClasses m
 
-/-- **Lemma 4.6(1), finiteness** (abstract form): with degrees at least `1`, if `X` is finite in
+/-- **Lemma 4.8(1), finiteness** (abstract form): with degrees at least `1`, if `X` is finite in
 each degree, so is `Fam(X)`. -/
 theorem FiniteInEachDegree.families (hn : ∀ y, 1 ≤ X.degree y) (hX : X.FiniteInEachDegree) :
     X.families.FiniteInEachDegree := fun d =>
@@ -405,7 +405,7 @@ theorem families_series (hn : ∀ y, 1 ≤ X.degree y) (hX : X.FiniteInEachDegre
     fun Φ _ => ?_
   rw [families_term, classMultiplicities]
 
-/-- **Lemma 4.6(1)** (Paper II (Algebra) at main 1bc4e5e9, ALG-032), *Copies*, for valued
+/-- **Lemma 4.8(1)** (Paper II (Algebra) at main c21fa109, ALG-032), *Copies*, for valued
 groupoids: for `X` with finite hom-sets and degrees at least `1`, finite in each degree, with
 weights in a field of characteristic `0` and values in a commutative monoid, `Fam(X)` is finite
 in each degree (`FiniteInEachDegree.families`) and `μ(Fam(X)) = e^{μ(X)}`. -/

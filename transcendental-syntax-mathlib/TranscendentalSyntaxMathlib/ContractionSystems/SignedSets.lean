@@ -4,9 +4,9 @@ import TranscendentalSyntaxMathlib.ContractionSystems.TypedSets
 /-!
 # Staging is not needed for the commutation of the contraction operators
 
-Paper II (Algebra) at main 1bc4e5e9, Proposition 3.8(1) (ALG-020), Lemma 5.5(1) (ALG-046) and
-Theorem 4.12(1) (ALG-038), with the paragraph after Theorem 4.12: part (1) uses that the operators
-`D_{{f}}` commute, "which rests on (C1) and (C4)". A system with several symbols that satisfies
+Paper II (Algebra) at main c21fa109, Proposition 3.13(1) (ALG-020), Lemma 5.5(1) (ALG-046) and
+Theorem 4.18(1) (ALG-038), with the paragraph after Theorem 4.18: part (1) uses that the operators
+`D_{{f}}` commute, as they do "under (C1) and (C4)". A system with several symbols that satisfies
 (C1), (C2), (C3), (U) and (R) but not (C4), in which the operators `D_c` commute for all weights
 and part (1) holds for all parameter vectors, shows that (C4) is not needed there. The one-pair
 system on typed sets (`onePairSystem`, `TranscendentalSyntaxMathlib/ContractionSystems/Witnesses.lean`)
@@ -25,12 +25,12 @@ has one symbol, so its operators commute for a trivial reason.
   (R) and exchange, `(C/P)/Q = (C/Q)/P` for disjoint pairs, but not (C4): `[f⁺, f⁻, f⁺, f⁻]`
   contracts to `0` along its two pairs at once and to `[ ]` one pair after the other.
 * `signedOnePairSystem_weighted_comm`: in it the operators `D_c` commute for all weights `c` and
-  `c'` on the edges; `signedOnePairSystem_paramFlow_paramFlow`: Theorem 4.12(1),
+  `c'` on the edges; `signedOnePairSystem_paramFlow_paramFlow`: Theorem 4.18(1),
   `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)`, holds for all parameter vectors `τ` and `τ'`, through
   `paramFlow_paramFlow_of_pairContractionsCommute`. With `Sym` of two elements this is a system
   with two symbols.
 
-The operators `D_c` see only contractions along one pair (Definition 3.3, ALG-015), and on one pair
+The operators `D_c` see only contractions along one pair (Definition 3.7, ALG-015), and on one pair
 this system agrees with the staged system of weight `1`; (C4) constrains the contractions along
 larger matchings, which the operators see only one pair after another.
 
@@ -341,7 +341,7 @@ theorem signedOnePairSystem_not_staged {p q p' q' : Pos} (h01 : p ≠ q) (h02 : 
   exact Finsupp.single_ne_zero.2 one_ne_zero this.symm
 
 /-- **(C4) is not needed for the commutation of the operators `D_c`** (Paper II (Algebra) at main
-1bc4e5e9, Proposition 3.8(1), ALG-020, and Lemma 5.5(1), ALG-046): in the one-pair system on signed
+c21fa109, Proposition 3.13(1), ALG-020, and Lemma 5.5(1), ALG-046): in the one-pair system on signed
 typed sets, which satisfies (C1), (C2), (C3), (U) and (R) but not (C4), the operators `D_c` commute
 for all weights `c` and `c'` on the edges, on formal combinations of configurations and on
 `Λ(𝕂)`. -/
@@ -351,7 +351,7 @@ theorem signedOnePairSystem_weighted_comm (c c' : Sym2 (SignedType Sym) → k) :
   LinearContractionSystem.weighted_comm_of_pairContractionsCommute _
     signedOnePairSystem_typesKept signedOnePairSystem_pairContractionsCommute c c'
 
-/-- **(C4) is not needed for Theorem 4.12(1)** (Paper II (Algebra) at main 1bc4e5e9, ALG-038): in
+/-- **(C4) is not needed for Theorem 4.18(1)** (Paper II (Algebra) at main c21fa109, ALG-038): in
 the one-pair system on signed typed sets, which satisfies (C1), (C2), (C3), (U) and (R) but not
 (C4), `Φ_τ(Φ_{τ'}(S)) = Φ_{τ+τ'}(S)` for all parameter vectors `τ` and `τ'` with values in the
 field. -/

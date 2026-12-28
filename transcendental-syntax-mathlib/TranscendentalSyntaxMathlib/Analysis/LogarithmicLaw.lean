@@ -3,30 +3,30 @@ import TranscendentalSyntaxMathlib.Analysis.MeasurementGenerator
 /-!
 # The logarithmic law of a measurement that merging keeps
 
-Theorem L (the logarithmic law), being placed in Paper II Section 7: every measurement that
-merging keeps (`Words.MergingKeeps`, the test of Paper II (Algebra) at main 1bc4e5e9,
-Proposition 7.17 (ALG-122)) satisfies `m(a + b - a b) = m(a) + m(b)` for `a, b ∈ (0, 1)`
-(`Words.MergingKeeps.logarithmic_law`); so `m(x) = Λ(-log(1 - x))` with `Λ` additive on
-`(0, ∞)`.
+The first sentence of Theorem 7.24 (*The logarithmic law*, ALG-181) of Paper II (Algebra) at
+main c21fa109: every function that passes the test (`Words.MergingKeeps`, the paragraph
+*Any sign* of Section 7.4) satisfies `m(a + b - a b) = m(a) + m(b)` for `a, b ∈ (0, 1)`
+(`Words.MergingKeeps.logarithmic_law`). Its second sentence, the additive `Λ` with
+`m(x) = Λ(-log(1 - x))`, is in `MeasurementRegularity` (`Words.logarithmic_law_iff`,
+`Words.MergingKeeps.existsUnique_logarithm`).
 
-The proof sketched with Theorem L splits the test for `(a, b (1 - a))` into blocks and passes to
-the limit through tests with more and more letters. The proof here goes through the generator
-`A` of Theorem G instead:
+The proof is that of Theorem 7.24 in Appendix A.5, through the additive function `A := A_m` of
+Theorem 7.20 (ALG-180), the generator:
 - `A` is additive with multiplicities and homogeneous for positive rationals
   (`Words.MergingKeeps.generator_finset_sum`, `Words.MergingKeeps.generator_nat_mul`,
   `Words.MergingKeeps.generator_div_mul`);
-- along a geometric sequence `A(z a ^ p)` decays geometrically, by Lemma 3′ for the two weights
-  `z / k` and `ρ a` with `ρ > 1` rational (`Words.MergingKeeps.exists_summable_geometric`); so
-  `A` is countably additive along geometric series
-  (`Words.MergingKeeps.hasSum_generator_geometric`), and
+- along a geometric sequence `A(z a ^ p)` decays geometrically, by Lemma A.19(2) (ALG-190), with
+  the weight `1` in place of `ρ' ^ M`, for the two weights `z / k` and `ρ a` with `ρ > 1`
+  rational (`Words.MergingKeeps.exists_summable_geometric`); so `A` is countably additive along
+  geometric series (`Words.MergingKeeps.hasSum_generator_geometric`), and
   `A(z (1 - a) ^ -(n + 1)) = ∑_p C(n + p, p) A(z a ^ p)`
   (`Words.MergingKeeps.hasSum_generator_binomial`);
 - with `c = b (1 - a)`, both sides of the law are the double series
-  `∑_{i, p} C(p + i, i) A(c ^ i a ^ p) / (p + i)`, absolutely convergent by Lemma 3′ for the
-  weights `a, c` and the count of words by letters (`Words.sum_fin_two_words`): grouped by
-  `p + i`, by the binomial theorem and Lemma 3, it is `m(a + c)`; grouped by `i`, by
-  `C(p + i, i) / (p + i) = C(i - 1 + p, p) / i` and the binomial series for
-  `b ^ i = c ^ i (1 - a) ^ -i`, it is `m(a) + m(b)`.
+  `∑_{i, p} C(p + i, i) A(c ^ i a ^ p) / (p + i)`, absolutely convergent by Lemma A.19(2), with
+  the weight `1`, for the weights `a, c` and the count of words by letters
+  (`Words.sum_fin_two_words`): grouped by `p + i`, by the binomial theorem and Lemma A.19(1), it
+  is `m(a + c)`; grouped by `i`, by `C(p + i, i) / (p + i) = C(i - 1 + p, p) / i` and the
+  binomial series for `b ^ i = c ^ i (1 - a) ^ -i`, it is `m(a) + m(b)`.
 
 Uses `Words.generator`, `Words.MergingKeeps.generator_add`, `Words.MergingKeeps.hasSum_generator`,
 `Words.MergingKeeps.summable_generator_words`, `Words.summable_tupleSum_abs` and
@@ -321,10 +321,11 @@ theorem sum_fin_two_words (f : ℝ → ℝ) (a c : ℝ) (n : ℕ) :
     (fun k => f (c ^ k * a ^ (n - k))), Finset.card_univ, Fintype.card_fin]
   simp [nsmul_eq_mul]
 
-/-! ## Theorem L -/
+/-! ## The logarithmic law -/
 
-/-- **Theorem L** (the logarithmic law), being placed in Paper II Section 7: every measurement
-that merging keeps satisfies `m(a + b - a b) = m(a) + m(b)` on `(0, 1)`. -/
+/-- **The logarithmic law**, Paper II (Algebra) at main c21fa109, Theorem 7.24 (ALG-181), its
+first sentence: every function that passes the test satisfies `m(a + b - a b) = m(a) + m(b)` on
+`(0, 1)`. -/
 theorem MergingKeeps.logarithmic_law (hm : MergingKeeps m) {a b : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
     (hb0 : 0 < b) (hb1 : b < 1) : m (a + b - a * b) = m a + m b := by
   set A := generator m with hA
@@ -347,7 +348,7 @@ theorem MergingKeeps.logarithmic_law (hm : MergingKeeps m) {a b : ℝ} (ha0 : 0 
     simp only [e, Finset.HasAntidiagonal.sigmaAntidiagonalEquivProd_apply]
     rw [Finset.sum_coe_sort (antidiagonal n) (fun x => g x.1 x.2),
       Finset.Nat.sum_antidiagonal_eq_sum_range_succ g n]
-  -- absolute convergence, by Lemma 3′ for the two letters
+  -- absolute convergence, by Lemma A.19(2) with the weight 1, for the two letters
   have hcount : Summable fun n : ℕ =>
       ∑ k ∈ range (n + 1), (n.choose k : ℝ) * |A (c ^ k * a ^ (n - k))| := by
     have hw0 : ∀ i, 0 < (![a, c] : Fin 2 → ℝ) i := by
