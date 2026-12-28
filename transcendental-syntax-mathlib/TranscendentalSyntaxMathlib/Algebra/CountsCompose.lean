@@ -4,7 +4,89 @@ import TranscendentalSyntaxMathlib.Algebra.ExtensionInertia
 /-!
 # Counts compose
 
-Paper I (Structure) at main c21fa109: Theorem "Counts compose" (STR-127).
+Paper I (Structure) at main c21fa109, Section "What a context can see", subsection "Counts":
+Theorem "Counts compose" (STR-127), with Steps 2 to 4 of its proof (the appendix "Counts compose"
+of the proofs for that section), for every locally finite polynomial `F` from `I` to `J`, both
+with finite hom-sets, and every groupoid `X` over `I` with degrees at least `1`, finitely many
+automorphisms of each object and finitely many classes of each degree.
+
+* `coeff_cardinality_fiber_eq_of_hom`: for a functor `π` that lifts every morphism to every object
+  over its source, **the fibres over isomorphic objects have the same cardinality**, in each
+  degree in which the source has finitely many classes.
+* `finsum_div_natCard_eq_finsum`: **a sum over the classes, fibre by fibre**: Lemma "Fibred
+  cardinality" for a function `f ≥ 0` in place of `z^{n(a)}`, with finitely many classes where
+  `f ≠ 0`, read in `ℚ`.
+* `GroupoidPolynomial.Decoration.toExt`, `extAut` and `extHom`: a decoration `(x_u, ω_u, ξ_u)_u`
+  of `β` as the object `(b, (x_u, ω_u)_u)` of `Ext_F(X)` with its automorphism `(β, ξ)`, and a
+  morphism `ζ` of decorations as `(id_b, ζ)`.
+* `GroupoidPolynomial.Decoration.toFiber`: **the decorations of `β` as the fibre of `π` over
+  `c = (b, ψ, β)`** (Step 3), a fully faithful (`Decoration.fullyFaithful_toFiber`) and
+  essentially surjective (`Decoration.essSurj_toFiber`) functor; so
+  `GroupoidPolynomial.cardinality_inertiaToShapes_fiber`: **the cardinality of that fibre is
+  `∏_c χ_X(polin(u_c); hol_c(β))(z^{|c|})`**.
+* `GroupoidPolynomial.countsCompose`: **Counts compose**, both claims of the theorem.
+
+Readings of the paper's text, besides those of `ExtensionShapes.lean`, `ExtensionInertia.lean`,
+`Holonomy.lean` and `CycleDecorations.lean` in this folder:
+* Paper I's polynomials from `ℛ` to `ℛ` are read as polynomials from any groupoid `I` to any
+  groupoid `J` with finite hom-sets; the theorem at `ℛ` is
+  `TranscendentalSyntaxMathlib/Lists/ConfigurationAlgebra/LabelledCountsCompose.lean`.
+* The identity of series is read coefficientwise, in each degree `d`, in `ℚ`: the characters, with
+  coefficients in `ℕ`, are mapped to `ℚ[[z]]`, where Mathlib's `PowerSeries.expand` is defined.
+* "`b` runs over one shape in each class of shapes with `polout(b) ∼ K`": the sum runs over the
+  classes `κ` of shapes, the class counting when there is a morphism `K ⟶ polout(B κ)`, for a
+  chosen shape `B κ` in each class; the identity holds for every choice of these shapes. The sum
+  is a `finsum` with finitely many nonzero terms in each degree, which is proved; the sums over
+  `β` and the products over the cycles are finite.
+* The leaf `u_c` at which the holonomy of a cycle `c` starts is the leaf `γ.out` that Lean chooses
+  in the cycle `γ`; the character at the holonomy does not depend on it
+  (`characterSeries_holonomy_of_sameCycle`).
+
+The proof differs from the paper's in Step 4, for the same statement. The paper shows that the
+cardinality of the fibre is constant on the orbits of `Aut(b)` through the cycles and holonomies
+of `αβα⁻¹`, and sums by the orbit-stabiliser theorem. Lean shows the constancy for every functor
+that lifts morphisms (`coeff_cardinality_fiber_eq_of_hom`), with no computation of cycles, and
+sums by `finsum_div_natCard_eq_finsum` for the functor `(b, ψ, β) ↦ b`, whose fibres are
+discrete, with the pairs `(ψ, β)` of `Θ_y(b)` as classes; the number `N(β)` is
+`natCard_frames`. The finiteness of the sum over the classes of shapes follows from that of
+`Λ_{K,y}(Ext_F(X))` in each degree.
+
+The package declarations used are `cardinality`, `coeff_cardinality_eq_finsum`,
+`coeff_cardinality_eq_zero`, `coeff_cardinality_nonneg`, `finite_setOf_degree_fiber`,
+`finite_setOf_exists_degree`, `LiftsMorphisms`, `natCard_hom_self_pos`,
+`ofReal_coeff_cardinality`, `ofReal_finsum_of_nonneg`, `overHom_fiberHom`,
+`tsum_div_natCard_eq_tsum` and `tsum_preimage_classMap`
+(`TranscendentalSyntaxMathlib/Algebra/FibredCardinality.lean`); `IsoClasses`, `isoClass`,
+`isoClass_eq_iff`, `isoClass_out`, `natCard_hom_self_eq`, `nonempty_hom_out` and
+`ValuedGroupoid.classMap` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`);
+`cardinality_eq_of_fullyFaithful` (`TranscendentalSyntaxMathlib/Algebra/CardinalityProducts.lean`);
+`GroupoidPolynomial.Decoration` with its fields `obj`, `frame`, `xi` and `frame_xi`, its morphisms
+with their fields `app` and `frame_app`, `Decoration.hom_ext`, `Decoration.comp_app`,
+`Decoration.degree`, `Decoration.xi_app_of_eq`, `GroupoidPolynomial.cyclesSeries` and
+`GroupoidPolynomial.cardinality_decoration`
+(`TranscendentalSyntaxMathlib/Algebra/CycleDecorations.lean`); `GroupoidPolynomial.Extension`
+with its morphisms and their fields `shape`, `obj` and `frame_comp`, `Extension.Hom.ext`,
+`Extension.Hom.congr_obj`, `Extension.Hom.comp_obj_congr`, `Extension.Hom.eqToHom_comp_obj` and
+`Extension.over` (`TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean`);
+`GroupoidPolynomial` with its fields `Shape`, `leaves`, `input` and `output`,
+`GroupoidPolynomial.eq_of_map_id`, `GroupoidPolynomial.input_map_liftTo_id_comp` and
+`GroupoidPolynomial.liftTo` (`TranscendentalSyntaxMathlib/Algebra/GroupoidPolynomials.lean`);
+`GroupoidPolynomial.LocallyFinite` with its field `finite_aut`,
+`GroupoidPolynomial.LocallyFinite.finiteInEachDegree` and
+`GroupoidPolynomial.input_map_liftTo_of_eq_id`
+(`TranscendentalSyntaxMathlib/Algebra/ExtensionShapes.lean`); `GroupoidPolynomial.shapesOver`,
+`GroupoidPolynomial.inertiaToShapes`, `GroupoidPolynomial.LiesOver` and
+`GroupoidPolynomial.natCard_frames` (`TranscendentalSyntaxMathlib/Algebra/ExtensionInertia.lean`);
+`GroupoidOver.TwistedInertia` with its fields `obj`, `frame`, `aut` and `comm`, its morphisms with
+their fields `hom` and `aut_comp`, `GroupoidOver.TwistedInertia.hom_ext`,
+`GroupoidOver.TwistedInertia.degree`, `GroupoidOver.TwistedInertia.degree_eq_of_hom`,
+`GroupoidOver.TwistedInertia.finite_setOf_degree`, `GroupoidOver.TwistedInertia.forget`,
+`GroupoidOver.TwistedInertia.fiberOfPair`, `GroupoidOver.TwistedInertia.fiberClassesEquiv`,
+`GroupoidOver.TwistedPair` and `GroupoidOver.twistedInertia`
+(`TranscendentalSyntaxMathlib/Algebra/TwistedInertia.lean`); `GroupoidOver.characterSeries`
+(`TranscendentalSyntaxMathlib/Algebra/Characters.lean`); and `GroupoidOver` with its fields `proj`
+and `degree` (`TranscendentalSyntaxMathlib/Algebra/GroupoidsOver.lean`). No core declaration is
+used.
 -/
 
 namespace Contraction
