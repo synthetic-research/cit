@@ -6,9 +6,9 @@ import TranscendentalSyntaxMathlib.Unification.UnifierHeight
 /-!
 # The powers of a closed route
 
-Proposition "Route flows"(2) (RES-130), being placed in Paper IV (Resources) Section 7.9 ("Two
-positions per index"): let `P` satisfy (H) on `R`, and let `ρ` be a closed route; then the flows
-of the routes `ρ^n := ρ ⋯ ρ`, of `n ≥ 1` copies of `ρ`, are finitely many, up to renaming.
+Proposition 7.19 "Route flows" (2) (RES-130) of Paper IV (Resources), Section 7.9 ("Two positions
+per index"): let `P` satisfy (H) on `R`, and let `ρ` be a closed route; then the flows of the
+routes `ρ^n := ρ ⋯ ρ`, of `n ≥ 1` copies of `ρ`, are finitely many, up to renaming.
 
 The placed proof gives every copy of `ρ` the values of a ground unifier of the matching of `ρ`,
 as in the proof of Proposition "Repeating one context", and so bounds the heights of the flow of
@@ -23,8 +23,8 @@ has `(z, z)` as an instance.
   instance, so it has at most the nodes of `(x, y)` and its symbols occur in `x` or `y`; the
   core's `finite_variants` gives one finite list that covers them all, up to renaming. Its
   arguments are no higher than `x` and `y` (`height_le_of_flowOf`).
-* **Proposition "Route flows"(2), on flows** (`powers_cover`): when the flow of a word `ρ` is
-  defined and closes, one finite list covers the flows of all its powers. Nothing else is
+* **Proposition 7.19 "Route flows" (2), on flows** (`powers_cover`): when the flow of a word
+  `ρ` is defined and closes, one finite list covers the flows of all its powers. Nothing else is
   assumed: not (H), and not that `ρ` is a route. The powers of a closed route are closed routes
   (`isClosedRoute_powerTail`).
 * **With a height** (`powers_height_le`): taking for `z` the common value of the two arguments of
@@ -142,11 +142,11 @@ theorem isClosedRoute_powerTail {E : ι → Term Symbol × Term Symbol} {j : ι}
     rw [hl]
     exact h.2
 
-/-! ## Proposition "Route flows"(2) -/
+/-! ## Proposition 7.19 "Route flows" (2) -/
 
-/-- **Proposition "Route flows"(2), on flows** (RES-130, being placed in Paper IV (Resources)
-Section 7.9, "Two positions per index"): when the flow of a word `ρ` is defined and closes, the
-flows of its powers `ρ^n`, `n ≥ 1`, are finitely many, up to renaming. -/
+/-- **Proposition 7.19 "Route flows" (2), on flows** (RES-130, Paper IV (Resources) Section 7.9,
+"Two positions per index"): when the flow of a word `ρ` is defined and closes, the flows of its
+powers `ρ^n`, `n ≥ 1`, are finitely many, up to renaming. -/
 theorem powers_cover (E : ι → Term Symbol × Term Symbol) (j : ι) (js : List ι)
     (h : FlowCloses (pathOfWord E j js)) :
     ∃ M : List (Term Symbol), ∀ n (a b : Term Symbol),
@@ -175,10 +175,10 @@ theorem exists_closing_value {u u' : Term Symbol} (hc : Closes u u') :
     exact h₁.trans h₂.symm
   exact ⟨θ, by rw [← h₁, FactorsThrough.subst_eq hθ u]⟩
 
-/-- **Proposition "Route flows"(2), with a height** (RES-130, being placed in Paper IV Section
-7.9): when the flow `[u, u']` of a word `ρ` closes, the flows of all its powers have arguments of
-height at most the number of pairs of `u` and `u'`, the height of the common value of `u` and
-`u'` under a principal unifier. -/
+/-- **Proposition 7.19 "Route flows" (2), with a height** (RES-130, Paper IV Section 7.9): when
+the flow `[u, u']` of a word `ρ` closes, the flows of all its powers have arguments of height at
+most the number of pairs of `u` and `u'`, the height of the common value of `u` and `u'` under a
+principal unifier. -/
 theorem powers_height_le (E : ι → Term Symbol × Term Symbol) (j : ι) (js : List ι)
     {u u' : Term Symbol} (hf : FlowOf (pathOfWord E j js) u u') (hc : Closes u u') :
     ∀ n (a b : Term Symbol), FlowOf (pathOfWord E j (powerTail j js n)) a b →
@@ -201,9 +201,9 @@ variable {ι : Type u} {Symbol : Type v}
 variable {P : ι → Clause Symbol} {R : Symbol → Prop} {b : Symbol}
   {E : ι → Term Symbol × Term Symbol} {negAt posAt : ι → Nat}
 
-/-- **Proposition "Route flows"(2)** (RES-130, being placed in Paper IV (Resources) Section 7.9,
-"Two positions per index"), for one-symbol programmes: let `P` satisfy (H) on `R`, and let `ρ` be
-a closed route; then the flows of the routes `ρ^n`, `n ≥ 1`, are finitely many, up to renaming.
+/-- **Proposition 7.19 "Route flows" (2)** (RES-130, Paper IV (Resources) Section 7.9, "Two
+positions per index"), for one-symbol programmes: let `P` satisfy (H) on `R`, and let `ρ` be a
+closed route; then the flows of the routes `ρ^n`, `n ≥ 1`, are finitely many, up to renaming.
 (H) is used only through the matching of `ρ`, which it makes solvable. -/
 theorem OneSymbol.route_powers_cover (hP : OneSymbol P R b E negAt posAt) (hH : SatisfiesH P R)
     {j : ι} {js : List ι} (hj : HasPosition P R j) (hjs : ∀ j' ∈ js, HasPosition P R j')
@@ -212,9 +212,9 @@ theorem OneSymbol.route_powers_cover (hP : OneSymbol P R b E negAt posAt) (hH : 
       FlowOf (pathOfWord E j (powerTail j js n)) a b → ∃ G ∈ M, Variant (.pair a b) G :=
   powers_cover E j js ((hP.satisfiesH_iff_routes.mp hH).2 j js hj hjs hr)
 
-/-- **Proposition "Route flows"(2), with a height**, for one-symbol programmes: under (H), the
-flow `[u, u']` of a closed route `ρ` closes, and the flows of all the routes `ρ^n` have arguments
-of height at most the number of pairs of `u` and `u'`. -/
+/-- **Proposition 7.19 "Route flows" (2), with a height**, for one-symbol programmes: under (H),
+the flow `[u, u']` of a closed route `ρ` closes, and the flows of all the routes `ρ^n` have
+arguments of height at most the number of pairs of `u` and `u'`. -/
 theorem OneSymbol.route_powers_height_le (hP : OneSymbol P R b E negAt posAt)
     (hH : SatisfiesH P R) {j : ι} {js : List ι} (hj : HasPosition P R j)
     (hjs : ∀ j' ∈ js, HasPosition P R j') (hr : IsClosedRoute E j js) {u u' : Term Symbol}

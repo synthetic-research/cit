@@ -500,7 +500,8 @@ theorem exists_tuple_values (l : List (Term Symbol)) :
   simp [tupleVars, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h₂]
 
 /-- The instances of the rotation `C_k = [(y_1, …, y_k), (y_2, …, y_k, y_1)]`: the pairs of a
-`k`-tuple and the tuple with its slots moved by one. -/
+`k`-tuple and the tuple with its slots moved by one. The rotation on tuples without `nil`, for
+Theorem 7.20 "Two clauses suffice", is `rotationFlow` (`Width/SlotProducts.lean`). -/
 theorem instance_rotation (nil : Symbol) (k : Nat) (x y : Term Symbol) :
     Instance (.pair x y) (.pair (tuple nil (tupleVars k)) (tuple nil ((tupleVars k).rotate 1))) ↔
       ∃ l : List (Term Symbol), l.length = k ∧ x = tuple nil l ∧ y = tuple nil (l.rotate 1) := by
