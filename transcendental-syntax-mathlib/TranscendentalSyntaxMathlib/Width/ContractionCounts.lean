@@ -40,7 +40,7 @@ Readings:
   of `P`, not only those on `R`.
 * "Computed" is read as: defined from `P` and `idx` by recursion on lists and arithmetic, so that
   Lean evaluates them (`maxPositions`, `maxArgPairsOf`). The `d` of the sentence is not computed
-  here.
+  here; it is computed in `Width/ContractionDecision.lean`.
 * The components are bounded through "no cycle of `G_I`", which is equivalent to bounded
   components (`boundedComponents_iff`, `Width/InnerComponents.lean`) and decidable
   (`Width/InnerComponentDecision.lean`).
