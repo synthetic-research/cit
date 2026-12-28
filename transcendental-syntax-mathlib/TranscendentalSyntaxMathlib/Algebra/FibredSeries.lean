@@ -25,9 +25,11 @@ correspondence*, its steps *Copies* and *Orbits*, in an abstract form.
 
 The package declarations used are `IsoClasses`, `isoClass`, `isoClass_eq_iff`, `isoClass_out`,
 `nonempty_hom_out`, `natCard_hom_out`, `natCard_iso_mul_natCard_aut`, and `ValuedGroupoid` with
-`weight_out`, `value_out`, `degree_out`, `term`, `series`, `coeff_series`, `FiniteInEachDegree`,
-`Keeps`, `classMap`, `classMap_bijective`, `degree_classMap` and `natCard_hom_self_map`
-(`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`), `ValuedGroupoid.families`,
+the fields `weight`, `degree`, `value`, `weight_eq_of_hom` and `value_eq_of_hom`, and `weight_out`,
+`value_out`, `degree_out`, `term`, `series`, `coeff_series`, `constantCoeff_series`,
+`FiniteInEachDegree`, `Keeps` with its fields, `classMap`, `classMap_bijective`, `degree_classMap`
+and `natCard_hom_self_map` (`TranscendentalSyntaxMathlib/Algebra/GroupoidSeries.lean`),
+`ValuedGroupoid.families`,
 `ValuedGroupoid.FiniteInEachDegree.families` and `ValuedGroupoid.seriesExp_series`
 (`TranscendentalSyntaxMathlib/Algebra/FamilySeries.lean`), and `seriesExp` and `map_seriesExp`
 (`TranscendentalSyntaxMathlib/Algebra/PowerSeries.lean`). No core declaration is used.
@@ -85,19 +87,6 @@ theorem algebraSeries_eq_map (hX : X.FiniteInEachDegree) :
     finsum_mem_eq_finite_toFinset_sum _ (hX d), finsum_mem_eq_finite_toFinset_sum _ (hX d),
     map_sum]
   exact Finset.sum_congr rfl fun κ _ => (X.evalHom_term κ.out).symm
-
-omit [Algebra k A] in
-/-- With degrees at least `1`, the series has no constant term. -/
-theorem constantCoeff_series (hn : ∀ y, 1 ≤ X.degree y) :
-    PowerSeries.constantCoeff X.series = 0 := by
-  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_series]
-  have h : {κ : IsoClasses Y | X.degree κ.out = 0} = ∅ :=
-    Set.eq_empty_of_forall_notMem fun κ hκ => by
-      have := hn κ.out
-      rw [Set.mem_ofPred_eq] at hκ
-      omega
-  rw [h]
-  exact finsum_mem_empty
 
 /-- With degrees at least `1`, the series with values in an algebra has no constant term. -/
 theorem constantCoeff_algebraSeries (hn : ∀ y, 1 ≤ X.degree y) :
