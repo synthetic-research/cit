@@ -4479,52 +4479,52 @@
     {
      "name": "Contraction.GroupoidPolynomial.Extension.instGroupoid",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 212
+     "line": 215
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 266
+     "line": 283
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 298
+     "line": 315
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 310
+     "line": 327
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_id",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 360
+     "line": 377
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.mapFunctor_comp",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 373
+     "line": 390
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 352
+     "line": 369
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.eta",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 395
+     "line": 412
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.eta_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 404
+     "line": 421
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.isEquivalence_eta",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 408
+     "line": 425
     },
     {
      "name": "Contraction.GroupoidPolynomial.restrict",
@@ -4534,27 +4534,27 @@
     {
      "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_proj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 477
+     "line": 494
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.inclusion_comp_mapFunctor",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 480
+     "line": 497
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.sumInclusion",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 500
+     "line": 517
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.bijective_sumInclusion_obj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 506
+     "line": 523
     },
     {
      "name": "Contraction.GroupoidPolynomial.Extension.fullyFaithfulSumInclusion",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/Algebra/PolynomialExtensions.lean",
-     "line": 525
+     "line": 542
     },
     {
      "name": "Contraction.GroupoidPolynomial.ofCovering",
@@ -4848,87 +4848,87 @@
     {
      "name": "Contraction.ContractionSystem.polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 330
+     "line": 310
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntObj",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 288
+     "line": 268
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntHom",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 312
+     "line": 292
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntObj_c",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 352
+     "line": 332
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_pos",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 347
+     "line": 327
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToIntFullyFaithful",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 405
+     "line": 385
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_surjective",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 456
+     "line": 436
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_isEquivalence",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 460
+     "line": 440
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_keeps",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 357
+     "line": 337
     },
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_naturality",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 491
+     "line": 471
     },
     {
      "name": "Contraction.ContractionSystem.eta_comp_polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 514
+     "line": 494
     },
     {
      "name": "Contraction.ContractionSystem.etaOver",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 525
+     "line": 505
     },
     {
      "name": "Contraction.ContractionSystem.etaOver_comp_polyExtToInt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 532
+     "line": 512
     },
     {
      "name": "Contraction.ContractionSystem.executionPolynomial",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 242
+     "line": 222
     },
     {
      "name": "Contraction.ContractionSystem.shapeLeaves",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 225
+     "line": 205
     },
     {
      "name": "Contraction.ContractionSystem.shapeInput",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 233
+     "line": 213
     },
     {
      "name": "Contraction.ContractionSystem.polyExt",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 253
+     "line": 233
     },
     {
      "name": "Contraction.ContractionSystem.multiplicitySelection",
@@ -4938,7 +4938,7 @@
     {
      "name": "Contraction.ContractionSystem.Marked.transport",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 139
+     "line": 119
     }
    ],
    "proofs": [
@@ -4984,12 +4984,12 @@
     {
      "name": "Contraction.ContractionSystem.polyExtToInt_symbolSelection",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 468
+     "line": 448
     },
     {
      "name": "Contraction.ContractionSystem.executionPolynomial_indicator",
      "path": "transcendental-syntax-mathlib/TranscendentalSyntaxMathlib/ContractionSystems/ExecutionPolynomial.lean",
-     "line": 341
+     "line": 321
     },
     {
      "name": "Contraction.ContractionSystem.symbolSelection",
