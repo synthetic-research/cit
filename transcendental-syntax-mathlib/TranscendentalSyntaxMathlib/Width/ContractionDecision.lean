@@ -33,10 +33,11 @@ Readings:
   through the printed route ("row 4 for this partner set decides it"), which applies row 4 of
   Theorem 7.12 to the matchings of the decorations for the outer pairs.
 * "The exposed arguments of the decorations are linear" is read, as in
-  `Width/ContractionBound.lean`, at the places of the decorated pairs only (`hlin`). This is weaker
-  than the paper's hypothesis, so the statement is stronger. Whether it holds is not decided here:
-  the decorations are indexed by the shapes, which `Width/ContractionCounts.lean` bounds in number
-  but does not list.
+  `Width/ContractionBound.lean`, at the places of the decorated pairs only (`hlin`). These places
+  are the exposed occurrences of Section 7.8 (every outer partner is a place of a one-instance
+  shape), so this is the paper's hypothesis, read on Lean's decorations; nothing is assumed at
+  their other places. Whether it holds is not decided here: the decorations are indexed by the
+  shapes, which `Width/ContractionCounts.lean` bounds in number but does not list.
 * The computed `d` is far larger than the proof's `2|P^dec| + h′`, as the bounds behind it are
   crude. The decision holds in principle, as the sentence asks; on examples, the check at this `d`
   is out of reach.
