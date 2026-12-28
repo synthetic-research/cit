@@ -10785,7 +10785,7 @@
   },
   {
    "file": "sections/s6-coefficients.tex",
-   "line": 694,
+   "line": 675,
    "end_line": 696,
    "section": "6.2",
    "section_title": "Grounding",
@@ -10818,32 +10818,32 @@
      "line": 151
     }
    ],
-   "fingerprint": "47344fc7528da92c",
-   "statement": "where $c(g)$ is the number of cycles of $g$ on $Y$; by Burnside's lemma it\nis the number of orbits of $G$ on the maps $Y \\to U$, since a map is fixed\nby $g$ exactly when it is constant on the cycles of $g$."
+   "fingerprint": "46479f4344bf4e17",
+   "statement": "Over $\\Herb$ the number $\\hid$ says enough about counts too: over a class,\nthe ground classes with a given residual are infinitely many exactly when\nthe class has a hidden parameter. Over a finite set of values it does not,\nand the action on the hidden parameters enters. Call $X$ \\emph{flat} when\nevery principal unifier of the equations of a solvable interaction over $X$\nsends each variable to a variable or a constant. This holds, for instance,\nwhen the argument of every literal among the values of $X$ is a variable, a\nconstant or a tuple of variables and constants, and the arguments of the\nliterals on one symbol are all tuples of one length, or all variables and\nconstants: the equation of a link then splits into equations between variables\nand constants, and solving these identifies variables with each other and with\nconstants. A \\emph{finite universe} for $X$ is a finite nonempty set $U$ of\n$q$ constants that contains the constants of its values. Grounding over $U$\nuses the ground substitutions with values in $U$: they give $\\Gr_U(L)$,\n$X^{\\gr,U}$, $K^{\\gr,U}$ and the ground solutions $\\Sol_U(\\Gamma)$. For a\nfinite group $G$ acting on a finite set $Y$, let\n\\begin{leftdisplay}\n\\Pol_{G, Y}(q) := \\frac{1}{\\lvert G \\rvert} \\sum_{g \\in G} q^{c(g)},\n\\end{leftdisplay}\nwhere $c(g)$ is the number of cycles of $g$ on $Y$; by Burnside's lemma it\nis the number of orbits of $G$ on the maps $Y \\to U$, since a map is fixed\nby $g$ exactly when it is constant on the cycles of $g$."
   },
   {
    "file": "sections/s6-coefficients.tex",
-   "line": 1287,
+   "line": 1267,
    "end_line": 1286,
    "section": "6.3",
    "section_title": "The cycle-index form",
    "status_class": "by hand",
    "status": "by hand, proof in the paper",
    "lean": [],
-   "fingerprint": "e3b0c44298fc1c14",
-   "statement": ""
+   "fingerprint": "22ebf10d688c5473",
+   "statement": "\\paragraph{Counts and weights.}\nLet $\\eta \\colon \\series{\\Zring} \\to \\series{\\Lam}$ be the linear map that\nkeeps the identity classes: $\\eta[L; 1] := K$, the labelled configuration\nof $L$, and $\\eta[L; h] := 0$ for $h \\neq 1$. Then:\n\\begin{enumerate}\n\\item $\\eta$ is an algebra homomorphism, $\\eta \\iota_1 = \\mathrm{id}$, and\n  $\\eta \\psi_k [L; h] = 0$ for $k \\geq 2$ unless $L$ is empty. For $h \\neq\n  1$, $\\eta \\Et_{B,R}[L; h]$ is the sum of the labelled configurations of\n  the $\\ctr{L}{M}$ over the matchings $M$ of\n  Definition~\\ref{def:twisted-expectation} with $h_M = 1$.\n\\item For a programme $X$ finite in each degree, with a skeletal\n  presentation,\n  \\begin{leftdisplay}\n  \\eta Z(X) - \\mu(X) = \\sum_j \\frac{\\lvert \\ker p_j \\rvert - w_j}{\\lvert\n    G_j \\rvert} \\, z^{n_j} K_j.\n  \\end{leftdisplay}\n\\item If moreover $X$ has weights $1$, then $\\eta Z(X_B) - \\mu(X_B)$ has\n  nonnegative coefficients, and it vanishes exactly when every class of\n  $\\Int_B(X)$ acts faithfully on its residual.\n\\end{enumerate}"
   },
   {
    "file": "sections/s7-classical.tex",
-   "line": 2421,
+   "line": 2411,
    "end_line": 2439,
    "section": "7.5",
    "section_title": "The loop expansion",
    "status_class": "by hand",
    "status": "by hand, the count in the paper",
    "lean": [],
-   "fingerprint": "f3764c821a30ef29",
-   "statement": "The proof of Proposition~\\ref{prop:loop-expansion} is this count for\ninteractions, up to the factor $\\hbar$ in front of the logarithm: dividing\nby $\\hbar$ gives each instance the factor $\\hbar^{-1}$, each link carries\n$\\hbar$, and an instance whose weight carries $\\hbar^g$ counts as a vertex\nof genus $g$; with weights in $\\field$ every vertex has genus $0$, and the\npower is the cycle rank. Corollary~\\ref{cor:loop-staging}(2) has the\nbookkeeping of their morphisms of labelled graphs, which give each vertex\nthe genus of its inverse image \\cite[(2.13)]{GetzlerKapranov1998}: the\nprogramme $X^\\hbar_A$ gives each interaction $\\delta$ the factor\n$\\hbar^{b(\\delta)}$, and cycle ranks add up as genera do. The expansion of\n\\compI\\ (its Definition ``Expansion and collapse'') replaces each instance\n$v$ of an interaction $\\Delta$ over $X_A + Y$ whose object is an\ninteraction $\\delta_v$ of $X_A$ by a copy of $\\delta_v$, so the link graph\nof $\\Delta$ is that of the expansion $\\Expand(\\Delta)$ with each of these\ncopies replaced by one vertex, and\n$b(\\Expand(\\Delta)) = b(\\Delta) + \\sum_v b(\\delta_v)$, over these\ninstances $v$, since links and instances add up. What unification adds is\nsolvability, which is not a product over the links (\\compI, Remark ``Pair\nby pair''), and the staging of the grading through it."
+   "fingerprint": "5a4bf55ecbf92a28",
+   "statement": "\\paragraph{Genus.}\nGetzler and Kapranov keep the same parameter, in their (2.9) and in the\nproof of their Theorem~8.13 \\cite{GetzlerKapranov1998}. There a vertex of\ngenus $g$ carries $\\hbar^{g-1}$, each edge introduced by the exponential\nof their operator $\\Delta$ carries $\\hbar$, and after their logarithm a\nconnected graph $G$ carries the power $\\hbar^{g(G) - 1}$, where\n\\begin{leftdisplay}\ng(G) = \\sum_v g(v) + b_1(G) = \\sum_v \\bigl(g(v) - 1\\bigr)\n  + \\lvert\\operatorname{Edge}(G)\\rvert + 1.\n\\end{leftdisplay}\nThe proof of Proposition~\\ref{prop:loop-expansion} is this count for\ninteractions, up to the factor $\\hbar$ in front of the logarithm: dividing\nby $\\hbar$ gives each instance the factor $\\hbar^{-1}$, each link carries\n$\\hbar$, and an instance whose weight carries $\\hbar^g$ counts as a vertex\nof genus $g$; with weights in $\\field$ every vertex has genus $0$, and the\npower is the cycle rank. Corollary~\\ref{cor:loop-staging}(2) has the\nbookkeeping of their morphisms of labelled graphs, which give each vertex\nthe genus of its inverse image \\cite[(2.13)]{GetzlerKapranov1998}: the\nprogramme $X^\\hbar_A$ gives each interaction $\\delta$ the factor\n$\\hbar^{b(\\delta)}$, and cycle ranks add up as genera do. The expansion of\n\\compI\\ (its Definition ``Expansion and collapse'') replaces each instance\n$v$ of an interaction $\\Delta$ over $X_A + Y$ whose object is an\ninteraction $\\delta_v$ of $X_A$ by a copy of $\\delta_v$, so the link graph\nof $\\Delta$ is that of the expansion $\\Expand(\\Delta)$ with each of these\ncopies replaced by one vertex, and\n$b(\\Expand(\\Delta)) = b(\\Delta) + \\sum_v b(\\delta_v)$, over these\ninstances $v$, since links and instances add up. What unification adds is\nsolvability, which is not a product over the links (\\compI, Remark ``Pair\nby pair''), and the staging of the grading through it."
   }
  ],
  "proofs_in_prose": [
