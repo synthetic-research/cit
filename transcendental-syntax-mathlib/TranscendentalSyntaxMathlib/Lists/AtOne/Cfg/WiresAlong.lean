@@ -30,11 +30,11 @@ Package declarations used: the field `Logic.Prog.Hom.series`, `Logic.Prog.homSig
 `Logic.ExecutionRules.relabel_signedWire`, `Logic.ExecutionRules.wire`, `Logic.signedWire`,
 `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`); `Logic.Prog.cowiresAlong`,
 `Logic.Prog.wiresAlong` (from `ExecutionRules/WiresAlong.lean`); `InterfaceCfg`,
-`InterfaceCfg.empty`, `InterfaceCfg.exponential`, `InterfaceCfg.exponential_id`,
-`InterfaceCfg.toSym`, `InterfaceCfg.toSym_exponential`, `InterfaceProg.of` (from
-`Lists/AtOne/Cfg/Interfaces.lean`); `InterfaceCfg.homEquivAt`, `InterfaceCfg.toSym_comp_at` (from
-`Lists/AtOne/Cfg/Placements.lean`); `CfgSeries`, `CfgSeries.exp`, `CfgSeries.ofSeries`,
-`CfgSeries.ofSeries_add`, `CfgSeries.single` (from `Lists/AtOne/Cfg/Product.lean`);
+`InterfaceCfg.exponential`, `InterfaceCfg.exponential_id`, `InterfaceCfg.toSym`,
+`InterfaceCfg.toSym_exponential`, `InterfaceProg.of` (from `Lists/AtOne/Cfg/Interfaces.lean`);
+`InterfaceCfg.homEquivAt`, `InterfaceCfg.toSym_comp_at` (from `Lists/AtOne/Cfg/Placements.lean`);
+`CfgSeries.exp`, `CfgSeries.ofSeries`, `CfgSeries.ofSeries_add`, `CfgSeries.single` (from
+`Lists/AtOne/Cfg/Product.lean`);
 `CfgSeries.relabel` (from `Lists/AtOne/Cfg/Relabelling.lean`); `CfgWires.wireConfiguration_flip`
 (from `Lists/AtOne/Cfg/Splitting.lean`); `CfgSeries.expect_mul_exp_sum_wire` (from
 `Lists/AtOne/Cfg/WireFans.lean`); `CfgWires.wireConfiguration` (from `Lists/AtOne/Cfg/Wires.lean`);
@@ -53,9 +53,7 @@ statements of those listed or in the definitions that Lean unfolds.
 
 namespace Contraction.AtOne
 
-open TranscendentalSyntax CategoryTheory MonoidalCategory Contraction.Logic
-open Function (Embedding)
-open scoped ENNReal
+open TranscendentalSyntax CategoryTheory Contraction.Logic
 
 universe u
 

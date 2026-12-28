@@ -10,15 +10,13 @@ Paper III (Logic) at main c21fa109, Section 8.2, the paragraph before Theorem 8.
 that composing with `χ_n` keeps the configurations with exactly `n` literals on `R`, so that `χ_1`
 is an idempotent. This module proves this for `n = 1` and every interface `R`, and defines the
 object `(R, χ_1)` of Kar(Cfg) of Theorem 8.7(1); `Cfg/Splitting.lean` proves it on series for every
-`n` and an interface with one symbol. The paper's description of the morphisms into `(R, χ_1)`, as
-those with exactly one literal on `R` in each configuration, is not proved here.
+`n` and an interface with one symbol. Not proved here: the paper's description of the morphisms
+into `(R, χ_1)`, as those with exactly one literal on `R` in each configuration; (F3) of the proof
+of Theorem 8.7; and `μ_R^{(n)}` and `e^{Δ_R^{(n)}}` for `n ≥ 3`, which are not defined as
+morphisms (`Cfg/Bimonoids.lean`).
 
-* **One sign at each symbol** (`expectCount_of_oneSignOn`): when the literals of a configuration
-  have one sign at each symbol of `A`, its count on `A` is the configuration, once, when it has no
-  literal on `A`, and nothing otherwise; this extends `expectCount_of_oneSign` of
-  `Cfg/LiteralFree.lean`, which asks for one sign at every symbol. With
-  `Configuration.literalCount_eq_zero_iff`, a configuration has no literal at `x` exactly when none
-  of its heads has the symbol `x`.
+* **No literal at a symbol** (`Configuration.literalCount_eq_zero_iff`): a configuration has no
+  literal at `x` exactly when none of its heads has the symbol `x`.
 * **The part with `n` literals** (`CfgSeries.literalCountPartOn`): the configurations of a series
   with exactly `n` literals at the symbols `m a` together; a series supported there is its part
   (`CfgSeries.literalCountPartOn_of_supportedOn`).
@@ -36,18 +34,18 @@ those with exactly one literal on `R` in each configuration, is not proved here.
 
 Package declarations used: `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`);
 `CfgSeries.expect`, `CfgSeries.expect_expect`, `CfgSeries.expect_single`, `CfgSeries.expect_smul`,
-`CfgSeries.expect_tsum`, `CfgSeries.expect_zero`, `CfgSeries.ofCount_single`,
-`Configuration.heads_ofFamily`, `expectCount` (from `Lists/AtOne/Cfg/Expectation.lean`);
-`InterfaceCfg`, `InterfaceCfg.homEquivProg`, `InterfaceCfg.toSym`, `InterfaceCfg.toSym_injective`,
-`InterfaceProg.of` (from `Lists/AtOne/Cfg/Interfaces.lean`); `KarCfg` (from
-`Lists/AtOne/Cfg/Karoubi.lean`); `expectCount_of_free` (from `Lists/AtOne/Cfg/LiteralFree.lean`);
-`InterfaceCfg.toSym_comp_at` (from `Lists/AtOne/Cfg/Placements.lean`); `CfgSeries`,
-`CfgSeries.SupportedOn`, `CfgSeries.ext`, `CfgSeries.ofSeries`, `CfgSeries.pushforward_single`,
-`CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`, `CfgSeries.single`,
-`CfgSeries.smul_mul'`, `CfgSeries.supportedOn_single`, `CfgSeries.tsum_mul`, `CfgSeries.tsum_single`
-(from `Lists/AtOne/Cfg/Product.lean`); `CfgSeries.relabel` (from
-`Lists/AtOne/Cfg/Relabelling.lean`); `CfgSeries.expect_single_mul_single_pow_wire`,
-`CfgSeries.expect_sum`, `CfgWires.wireConfiguration_flip` (from `Lists/AtOne/Cfg/Splitting.lean`);
+`CfgSeries.expect_tsum`, `CfgSeries.expect_zero`, `CfgSeries.ofCount_single` (from
+`Lists/AtOne/Cfg/Expectation.lean`); `InterfaceCfg`, `InterfaceCfg.homEquivProg`,
+`InterfaceCfg.toSym`, `InterfaceCfg.toSym_injective`, `InterfaceProg.of` (from
+`Lists/AtOne/Cfg/Interfaces.lean`); `KarCfg` (from `Lists/AtOne/Cfg/Karoubi.lean`);
+`expectCount_of_oneSignOn` (from `Lists/AtOne/Cfg/LiteralFree.lean`); `InterfaceCfg.toSym_comp_at`
+(from `Lists/AtOne/Cfg/Placements.lean`); `CfgSeries`, `CfgSeries.SupportedOn`, `CfgSeries.ext`,
+`CfgSeries.ofSeries`, `CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`,
+`CfgSeries.pushforward_tsum`, `CfgSeries.single`, `CfgSeries.smul_mul'`,
+`CfgSeries.supportedOn_single`, `CfgSeries.tsum_mul`, `CfgSeries.tsum_single` (from
+`Lists/AtOne/Cfg/Product.lean`); `CfgSeries.relabel` (from `Lists/AtOne/Cfg/Relabelling.lean`);
+`CfgSeries.expect_single_mul_single_pow_wire`, `CfgSeries.expect_sum`,
+`CfgWires.wireConfiguration_flip` (from `Lists/AtOne/Cfg/Splitting.lean`);
 `InterfaceCfg.extend_apply_of_ne`, `InterfaceCfg.extend_apply_placement`,
 `InterfaceCfg.placementCopy`, `InterfaceCfg.placementCopy_ne` (from
 `Lists/AtOne/Cfg/TensorPlacements.lean`); `CfgSeries.SupportedOn.finsetSum`,
@@ -61,12 +59,10 @@ Package declarations used: `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.
 `Configuration.heads_relabel`, `Configuration.relabel`, `Configuration.relabel_congr` (from
 `Lists/AtOne/Relabelling.lean`); `Configuration.free_iff_heads`, `Configuration.heads`,
 `Configuration.heads_mk`, `Configuration.literalCount`, `Configuration.literalCount_mk`, `countAt`,
-`literalAt_eq_true` (from `Lists/AtOne/Series.lean`); `Configuration.Free`,
-`Configuration.free_ofFamily` (from `Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration`,
-`Configuration.ind` (from `Lists/ConfigurationAlgebra/Configuration.lean`); `IsMatching.isPair`,
-`Item.head`, `mem_support` (from `Lists/ConfigurationAlgebra/Matching.lean`);
-`Configuration.family`, `Configuration.ofFamily_family`, `Configuration.size`,
-`mem_solvableMatchings` (from `Lists/ConfigurationAlgebra/Operator.lean`).
+`literalAt_eq_true` (from `Lists/AtOne/Series.lean`); `Configuration.Free` (from
+`Lists/ConfigurationAlgebra/Algebra.lean`); `Configuration`, `Configuration.ind` (from
+`Lists/ConfigurationAlgebra/Configuration.lean`); `Item.head` (from
+`Lists/ConfigurationAlgebra/Matching.lean`).
 
 Core declarations used: `Item.literal`, `Item.term`, the field `Literal.sign`, `Sign`, `Sign.flip`.
 
@@ -107,37 +103,10 @@ namespace Contraction.AtOne
 open TranscendentalSyntax FiniteUnification GroundSemantics CategoryTheory MonoidalCategory
 open Contraction.Logic
 open Function (Embedding)
-open scoped ENNReal
 
 universe u
 
 variable {S : Type u}
-
-open Classical in
-/-- **No complementary literals on `A`**: when the literals of a configuration have one sign at
-each symbol of `A`, no matching on `A` has a pair, so the count on `A` is the configuration, once,
-when it has no literal on `A`, and nothing otherwise. -/
-theorem expectCount_of_oneSignOn {A : Set S} {C : Configuration S}
-    (h : ∀ f ∈ A, ∀ s s', (s, f) ∈ C.heads → (s', f) ∈ C.heads → s = s') :
-    expectCount A C = if C.Free A then Finsupp.single C 1 else 0 := by
-  classical
-  split_ifs with hC
-  · exact expectCount_of_free hC
-  · rw [expectCount]
-    refine Finset.sum_eq_zero fun M hM => absurd ?_ hC
-    obtain ⟨hM, hcl⟩ := Finset.mem_filter.1 hM
-    have hheads : ∀ {i : Fin C.size} {p : Sign × S}, Item.head (C.family i) = some p →
-        p ∈ C.heads := fun {i} {p} hi => by
-      rw [← Configuration.ofFamily_family C, Configuration.heads_ofFamily]
-      exact ⟨i, hi⟩
-    have hM0 : M = ∅ := Finset.eq_empty_of_forall_notMem fun P hP => by
-      obtain ⟨f, hf, h₁, h₂⟩ := (mem_solvableMatchings.1 hM).1.isPair P hP
-      exact absurd (h f hf _ _ (hheads h₁) (hheads h₂)) (by decide)
-    rw [← Configuration.ofFamily_family C, Configuration.free_ofFamily]
-    intro i hi
-    obtain ⟨P, hP, -⟩ := mem_support.1 (hcl i hi)
-    rw [hM0] at hP
-    simp at hP
 
 namespace CfgSeries
 
@@ -304,7 +273,8 @@ theorem toSym_chiOne (R : InterfaceCfg Sym) (iR iS : R.symbols ↪ Sym)
       (CfgSeries.ofSeries_sum_wireSeries _ _ _ _)
 
 /-- **Composing with `χ_1` last keeps the part with one literal on `R`**: read along placements,
-`f ≫ χ_1` is the part of `f` whose configurations have exactly one literal on `R`. -/
+`f ≫ χ_1` is the part of `f` whose configurations have exactly one literal on `R`, read with `R`
+at `m`, relabelled from `m` to the placement `c` of `R`. -/
 theorem toSym_comp_chiOne [DecidableEq Sym] {X R : InterfaceCfg Sym} (j : X.symbols ↪ Sym)
     (m c : R.symbols ↪ Sym) (hjm : ∀ a b, j a ≠ m b) (hjc : ∀ a b, j a ≠ c b)
     (hmc : ∀ a b, m a ≠ c b) (f : X ⟶ R) :
@@ -318,7 +288,8 @@ theorem toSym_comp_chiOne [DecidableEq Sym] {X R : InterfaceCfg Sym} (j : X.symb
       exact this
 
 /-- **Composing with `χ_1` first keeps the part with one literal on `R`**: read along placements,
-`χ_1 ≫ g` is the part of `g` whose configurations have exactly one literal on `R`. -/
+`χ_1 ≫ g` is the part of `g` whose configurations have exactly one literal on `R`, read with `R`
+at `m`, relabelled from `m` to the placement `c` of `R`. -/
 theorem toSym_chiOne_comp [DecidableEq Sym] {R Y : InterfaceCfg Sym} (c m : R.symbols ↪ Sym)
     (k : Y.symbols ↪ Sym) (hcm : ∀ a b, c a ≠ m b) (hck : ∀ a b, c a ≠ k b)
     (hmk : ∀ a b, m a ≠ k b) (g : R ⟶ Y) :

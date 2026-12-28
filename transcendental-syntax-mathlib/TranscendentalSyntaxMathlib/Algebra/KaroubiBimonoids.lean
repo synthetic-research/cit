@@ -11,22 +11,22 @@ interface (`Cfg/Bimonoids.lean`) in Kar(Cfg), where Theorem 8.7(1) (LOG-132) tak
 comonoids.
 
 * **Monoids and comonoids** (`KaroubiMonoidal.toKaroubi_monObj`,
-  `KaroubiMonoidal.toKaroubi_comonObj`), with their structure maps those of `M`
-  (`KaroubiMonoidal.toKaroubi_one_f`, `KaroubiMonoidal.toKaroubi_mul_f`,
-  `KaroubiMonoidal.toKaroubi_counit_f`, `KaroubiMonoidal.toKaroubi_comul_f`). Mathlib's
-  `Functor.monObjObj` and `Functor.obj.instComonObj` transport monoids and comonoids along monoidal
-  functors such as the inclusion (`KaroubiMonoidal.toKaroubiCoreMonoidal`), with the structure maps
-  composed with those of the functor; the instances here are direct, so that their components are
-  the structure maps of `M` by definition.
+  `KaroubiMonoidal.toKaroubi_comonObj`), whose structure maps have the structure maps of `M` as
+  components, by definition (`KaroubiMonoidal.toKaroubi_one_f`, `KaroubiMonoidal.toKaroubi_mul_f`,
+  `KaroubiMonoidal.toKaroubi_counit_f`, `KaroubiMonoidal.toKaroubi_comul_f`, each `rfl`).
+  Mathlib's `Functor.monObjObj` and `Functor.obj.instComonObj` transport monoids and comonoids
+  along monoidal functors, with the structure maps composed with those of the functor, but as a
+  scoped and a local instance, and the monoidal structure of the inclusion is a definition here
+  (`KaroubiMonoidal.toKaroubiCoreMonoidal`), not an instance; so the instances here are direct.
 * **In a braided category** (`KaroubiMonoidal.toKaroubi_isCommMonObj`,
   `KaroubiMonoidal.toKaroubi_isCommComonObj`, `KaroubiMonoidal.toKaroubi_bimonObj`): commutative
-  monoids, cocommutative comonoids and bimonoids, through the middle swap of the envelope
-  (`KaroubiMonoidal.tensorμ_toKaroubi_f`). Mathlib transports commutative monoids along lax braided
-  functors (`Functor.isCommMonObj_obj`), but neither cocommutative comonoids nor bimonoids.
+  monoids, cocommutative comonoids and bimonoids, the bimonoid laws through the middle swap of the
+  envelope (`KaroubiMonoidal.tensorμ_toKaroubi_f`). Mathlib transports commutative monoids along
+  lax braided functors (the instance `Functor.isCommMonObj_obj`) and bundled bimonoids along
+  braided functors (`Functor.mapMon`, then `Functor.mapComon`, from `Bimon C` to `Bimon D`), but
+  has no instance `IsCommComonObj (F.obj M)` or `BimonObj (F.obj M)`.
 
-Package declarations used: `KaroubiMonoidal.homMk` (from `Algebra/KaroubiMonoidal.lean`).
-
-No core declarations are used.
+No core or package declarations are used.
 
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
@@ -50,8 +50,8 @@ variable [MonoidalCategory C]
 /-- **A monoid of `C` is a monoid of the envelope**: `(M, id_M)` with the unit and the
 multiplication of `M`. -/
 instance toKaroubi_monObj (M : C) [MonObj M] : MonObj ((toKaroubi C).obj M) where
-  one := homMk _ _ (MonObj.one (X := M)) (by simp)
-  mul := homMk _ _ (MonObj.mul (X := M)) (by simp)
+  one := ⟨MonObj.one (X := M), by simp⟩
+  mul := ⟨MonObj.mul (X := M), by simp⟩
   one_mul := by ext; simp
   mul_one := by ext; simp
   mul_assoc := by ext; simp
@@ -59,8 +59,8 @@ instance toKaroubi_monObj (M : C) [MonObj M] : MonObj ((toKaroubi C).obj M) wher
 /-- **A comonoid of `C` is a comonoid of the envelope**: `(M, id_M)` with the counit and the
 comultiplication of `M`. -/
 instance toKaroubi_comonObj (M : C) [ComonObj M] : ComonObj ((toKaroubi C).obj M) where
-  counit := homMk _ _ (ComonObj.counit (X := M)) (by simp)
-  comul := homMk _ _ (ComonObj.comul (X := M)) (by simp)
+  counit := ⟨ComonObj.counit (X := M), by simp⟩
+  comul := ⟨ComonObj.comul (X := M), by simp⟩
   counit_comul := by ext; simp
   comul_counit := by ext; simp
   comul_assoc := by ext; simp
@@ -69,26 +69,25 @@ instance toKaroubi_comonObj (M : C) [ComonObj M] : ComonObj ((toKaroubi C).obj M
 @[simp]
 theorem toKaroubi_one_f (M : C) [MonObj M] :
     (MonObj.one (X := (toKaroubi C).obj M)).f = MonObj.one (X := M) :=
-  Category.id_comp _
+  rfl
 
 /-- The multiplication of `(M, id_M)` is that of `M`. -/
 @[simp]
 theorem toKaroubi_mul_f (M : C) [MonObj M] :
-    (MonObj.mul (X := (toKaroubi C).obj M)).f = MonObj.mul (X := M) := by
-  rw [show (MonObj.mul (X := (toKaroubi C).obj M)).f = (𝟙 M ⊗ₘ 𝟙 M) ≫ MonObj.mul from rfl,
-    id_tensorHom_id, Category.id_comp]
+    (MonObj.mul (X := (toKaroubi C).obj M)).f = MonObj.mul (X := M) :=
+  rfl
 
 /-- The counit of `(M, id_M)` is that of `M`. -/
 @[simp]
 theorem toKaroubi_counit_f (M : C) [ComonObj M] :
     (ComonObj.counit (X := (toKaroubi C).obj M)).f = ComonObj.counit (X := M) :=
-  Category.id_comp _
+  rfl
 
 /-- The comultiplication of `(M, id_M)` is that of `M`. -/
 @[simp]
 theorem toKaroubi_comul_f (M : C) [ComonObj M] :
     (ComonObj.comul (X := (toKaroubi C).obj M)).f = ComonObj.comul (X := M) :=
-  Category.id_comp _
+  rfl
 
 end Monoidal
 

@@ -19,7 +19,7 @@ Package declarations used: `Logic.Prog`, `Logic.Prog.Hom`, `Logic.Prog.homSign_i
 `ExecutionRules/Category.lean`); `Logic.ExecutionRules`, `Logic.ExecutionRules.LiesOn.sum`,
 `Logic.ExecutionRules.wire`, `Logic.signedWire` (from `ExecutionRules/Rules.lean`).
 
-Core declarations used: `Sign`.
+No core declarations are used.
 
 The lists give the declarations that the code writes; the module's terms also contain others, which
 are not listed: instances, fields and constructors that Lean fills in, and declarations in the
@@ -28,7 +28,6 @@ statements of those listed or in the definitions that Lean unfolds.
 
 namespace Contraction.Logic
 
-open TranscendentalSyntax (Sign)
 open CategoryTheory ExecutionRules
 
 universe u v

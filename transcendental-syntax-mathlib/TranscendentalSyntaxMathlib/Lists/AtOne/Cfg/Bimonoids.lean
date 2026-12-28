@@ -16,12 +16,12 @@ monoid, and that the two structures make `R` a bimonoid, which the route of Theo
 convolution uses. Everything holds for every interface, for `Sym` infinite.
 
 * **The structure maps** (`InterfaceCfg.expDiagonal`, `InterfaceCfg.emptyTest`,
-  `InterfaceCfg.merge`, `InterfaceCfg.emptyPoint`): `e^{Δ_R}`, the counit `[ ] = e^{zs}`, `μ_R` and
-  the unit `[ ]`, the wires along or against the map `InterfaceCfg.fold` of `R ⊗ R` onto `R` that is
-  the identity on each copy, or against the empty map. Read along placements they are exponentials
-  of wires (`InterfaceCfg.toSym_expDiagonal`, `InterfaceCfg.toSym_merge`,
-  `InterfaceCfg.toSym_emptyTest`, `InterfaceCfg.toSym_emptyPoint`), and composing with `e^{Δ_R}`
-  first or with `μ_R` last relabels (`InterfaceCfg.toSym_expDiagonal_comp`,
+  `InterfaceCfg.merge`, `InterfaceCfg.emptyPoint`): `e^{Δ_R}` and `μ_R`, the wires against and along
+  the map `InterfaceCfg.fold` of `R ⊗ R` onto `R` that is the identity on each copy, and the counit
+  `[ ] = e^{zs}` and the unit `[ ]`, the wires against and along the empty map. Read along
+  placements they are exponentials of wires (`InterfaceCfg.toSym_expDiagonal`,
+  `InterfaceCfg.toSym_merge`, `InterfaceCfg.toSym_emptyTest`, `InterfaceCfg.toSym_emptyPoint`), and
+  composing with `e^{Δ_R}` first or with `μ_R` last relabels (`InterfaceCfg.toSym_expDiagonal_comp`,
   `InterfaceCfg.toSym_comp_merge`).
 * **The comonoid** (`InterfaceCfg.comonObj`, `InterfaceCfg.isCommComonObj`): the counit laws
   (`InterfaceCfg.expDiagonal_whiskerRight_emptyTest`,
@@ -38,6 +38,18 @@ convolution uses. Everything holds for every interface, for `Sym` infinite.
   from each of the two copies of each symbol to each of its two copies, by the bipartite law on many
   symbols; and the laws of the unit and the counit (`InterfaceCfg.emptyPoint_expDiagonal`,
   `InterfaceCfg.merge_emptyTest`, `InterfaceCfg.emptyPoint_emptyTest`).
+
+Not proved here: (F3) of the proof of Theorem 8.7, that the iterated comultiplications of
+`(R, [ ], e^{Δ_R})` are the `e^{Δ_R^{(n)}}`; `μ_R^{(n)}` and `e^{Δ_R^{(n)}}` for `n ≥ 3`, which are
+not defined as morphisms; and composing with `μ_R^{(n)}` last, proved only for `n = 2`
+(`InterfaceCfg.toSym_comp_merge`).
+
+The five structures are instances only in the scope `InterfaceCfg.Bimonoid`
+(`open scoped InterfaceCfg.Bimonoid`), and the comonoid and the monoid are local instances in
+this module. Mathlib makes the unit a monoid, and a tensor `A ⊗ B` a monoid and a comonoid from
+the structures of `A` and `B`; on those objects the structures of this module would apply as
+well, and the two agree only up to an equality of morphisms that is not proved here. The scope
+keeps them out of the modules that do not ask for them.
 
 Package declarations used: `Logic.sumElimEmbedding` (from `ExecutionRules/Rules.lean`);
 `InterfaceCfg`, `InterfaceCfg.toSym`, `InterfaceCfg.toSym_injective` (from
@@ -78,7 +90,6 @@ namespace Contraction.AtOne
 
 open TranscendentalSyntax CategoryTheory MonoidalCategory Contraction.Logic
 open Function (Embedding)
-open scoped ENNReal
 
 universe u
 
@@ -369,7 +380,6 @@ theorem emptyPoint_expDiagonal (R : InterfaceCfg Sym) :
     refine CfgSeries.expect_exp_sum_wire_of_sources _ _ _ (fun _ => Set.mem_range_self _)
       (fun x ⟨a, ha⟩ => tensorPlacement_ne (placementCopy_ne E (by decide))
         (placementCopy_ne E (by decide)) x a ha.symm) (fun x x' h => ?_)
-      (fun x x' h => by rw [(tensorPlacement _ _ _).injective h])
     rw [← sign_fold, ← sign_fold, (placementCopy E 0).injective h]
   · rw [toSym_wiresAt_comp _ (wiresAt_leftUnitor_hom unitPlacement
         (by disjoint_placements)).inv, toSym_tensorHom_at, toSym_emptyPoint, toSym_emptyPoint,
@@ -391,15 +401,14 @@ theorem merge_emptyTest (R : InterfaceCfg Sym) :
     refine CfgSeries.expect_exp_sum_wire_of_sources _ _ _ (fun _ => Set.mem_range_self _)
       (fun x ⟨a, ha⟩ => tensorPlacement_ne (placementCopy_ne E (by decide))
         (placementCopy_ne E (by decide)) x a ha.symm) (fun x x' h => ?_)
-      (fun x x' h => by rw [(tensorPlacement _ _ _).injective h])
     rw [← sign_fold, ← sign_fold, (placementCopy E 0).injective h]
   · rw [toSym_comp_of_wiresAt _ (wiresAt_leftUnitor_hom unitPlacement
         (by disjoint_placements)), toSym_tensorHom_at, toSym_emptyTest, toSym_emptyTest,
       one_mul] <;>
       disjoint_placements
 
-/-- The tensor of two morphisms that read as one wire into each placed symbol of their
-codomains reads so too. -/
+/-- The tensor of two morphisms that read as the exponential of one wire into each placed symbol
+of their codomains reads so too. -/
 theorem toSym_tensorHom_eq_exp {R S R' S' : InterfaceCfg Sym} {iR : R.symbols ↪ Sym}
     {iS : S.symbols ↪ Sym} {iR' : R'.symbols ↪ Sym} {iS' : S'.symbols ↪ Sym}
     (hRS : ∀ a b, iR a ≠ iS b) (hRS' : ∀ a b, iR' a ≠ iS' b)
@@ -510,37 +519,48 @@ theorem merge_expDiagonal (R : InterfaceCfg Sym) :
       (placementCopy E 7) (placementCopy E 8) (by disjoint_placements) (by disjoint_placements)
       (by disjoint_placements) (by disjoint_placements) (by disjoint_placements)
       (by disjoint_placements)),
-    toSym_tensorHom_at, toSym_merge, toSym_merge] <;> disjoint_placements
+    toSym_tensorHom_at, toSym_merge, toSym_merge] <;> try disjoint_placements
   simp (disch := disjoint_placements) only [CfgSeries.exp_add, CfgSeries.relabel_mul,
     CfgSeries.relabel_exp_sum_wire, extend_apply_placement, extend_apply_of_ne, id_eq]
 
-/-- **`(R, [ ], e^{Δ_R})` is a comonoid of `Cfg`** (Paper III, Section 8). -/
-noncomputable instance comonObj (R : InterfaceCfg Sym) : ComonObj R where
+/-- **`(R, [ ], e^{Δ_R})` is a comonoid of `Cfg`** (Paper III, Section 8); an instance in the
+scope `InterfaceCfg.Bimonoid`. -/
+@[instance_reducible]
+noncomputable def comonObj (R : InterfaceCfg Sym) : ComonObj R where
   counit := emptyTest R
   comul := expDiagonal R
   counit_comul := expDiagonal_whiskerRight_emptyTest R
   comul_counit := expDiagonal_whiskerLeft_emptyTest R
   comul_assoc := expDiagonal_whiskerLeft_expDiagonal R
 
-/-- The comonoid `(R, [ ], e^{Δ_R})` is cocommutative. -/
-instance isCommComonObj (R : InterfaceCfg Sym) : IsCommComonObj R :=
+attribute [local instance] comonObj
+
+/-- The comonoid `(R, [ ], e^{Δ_R})` is cocommutative; an instance in the scope
+`InterfaceCfg.Bimonoid`. -/
+theorem isCommComonObj (R : InterfaceCfg Sym) : IsCommComonObj R :=
   ⟨expDiagonal_braiding R⟩
 
-/-- **`(R, [ ], μ_R)` is a monoid of `Cfg`**, with the merging of two copies `μ_R`. -/
-noncomputable instance monObj (R : InterfaceCfg Sym) : MonObj R where
+/-- **`(R, [ ], μ_R)` is a monoid of `Cfg`**, with the merging of two copies `μ_R`; an instance
+in the scope `InterfaceCfg.Bimonoid`. -/
+@[instance_reducible]
+noncomputable def monObj (R : InterfaceCfg Sym) : MonObj R where
   one := emptyPoint R
   mul := merge R
   one_mul := emptyPoint_whiskerRight_merge R
   mul_one := whiskerLeft_emptyPoint_merge R
   mul_assoc := merge_whiskerRight_merge R
 
-/-- The monoid `(R, [ ], μ_R)` is commutative. -/
-instance isCommMonObj (R : InterfaceCfg Sym) : IsCommMonObj R :=
+attribute [local instance] monObj
+
+/-- The monoid `(R, [ ], μ_R)` is commutative; an instance in the scope
+`InterfaceCfg.Bimonoid`. -/
+theorem isCommMonObj (R : InterfaceCfg Sym) : IsCommMonObj R :=
   ⟨braiding_merge R⟩
 
 /-- **`R` is a bimonoid of `Cfg`**: the monoid `(R, [ ], μ_R)` and the comonoid
-`(R, [ ], e^{Δ_R})`. -/
-noncomputable instance bimonObj (R : InterfaceCfg Sym) : BimonObj R where
+`(R, [ ], e^{Δ_R})`; an instance in the scope `InterfaceCfg.Bimonoid`. -/
+@[instance_reducible]
+noncomputable def bimonObj (R : InterfaceCfg Sym) : BimonObj R where
   toMonObj := monObj R
   toComonObj := comonObj R
   mul_comul := merge_expDiagonal R
@@ -551,5 +571,14 @@ noncomputable instance bimonObj (R : InterfaceCfg Sym) : BimonObj R where
 end Tensor
 
 end InterfaceCfg
+
+/-! ### The scope of the bimonoid of an interface -/
+
+namespace InterfaceCfg.Bimonoid
+
+attribute [scoped instance] InterfaceCfg.comonObj InterfaceCfg.isCommComonObj
+  InterfaceCfg.monObj InterfaceCfg.isCommMonObj InterfaceCfg.bimonObj
+
+end InterfaceCfg.Bimonoid
 
 end Contraction.AtOne

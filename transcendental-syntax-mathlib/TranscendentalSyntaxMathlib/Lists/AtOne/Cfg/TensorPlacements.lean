@@ -65,7 +65,6 @@ namespace Contraction.AtOne
 
 open TranscendentalSyntax CategoryTheory MonoidalCategory Contraction.Logic
 open Function (Embedding)
-open scoped ENNReal
 
 universe u
 
@@ -101,8 +100,8 @@ theorem toSym_eq_relabel {R S : InterfaceCfg Sym} {i i₀ : R.symbols ⊕ S.symb
 
 /-- A morphism read along two placements that agree. -/
 theorem toSym_congr {R S : InterfaceCfg Sym} {i j : R.symbols ⊕ S.symbols ↪ Sym}
-    (h : ∀ x, i x = j x) (f : R ⟶ S) : toSym i f = toSym j f := by
-  rw [show i = j from DFunLike.ext _ _ h]
+    (h : ∀ x, i x = j x) (f : R ⟶ S) : toSym i f = toSym j f :=
+  CalculusCfg.toSym_congr (R := Interface.toCfg R) (S := Interface.toCfg S) h f.hom
 
 /-! ### Wires that move placements -/
 
@@ -434,15 +433,16 @@ theorem ne_unitPlacement {P : InterfaceCfg Sym} (j : P.symbols ↪ Sym) :
   absurd x.2 (Finset.notMem_empty _)
 
 /-- Proves that two placements built from copies `(Embedding.sectR k _).trans E`,
-`tensorPlacement` and `unitPlacement` have no common image. -/
-scoped macro "disjoint_placements" : tactic => `(tactic| repeat' first
-  | exact unitPlacement_ne _
-  | exact ne_unitPlacement _
-  | apply tensorPlacement_ne
-  | apply ne_tensorPlacement
-  | exact placementCopy_ne _ (by decide)
-  | assumption
-  | exact ne_symm_placements (by assumption))
+`tensorPlacement` and `unitPlacement` have no common image; fails when a goal stays open. -/
+scoped macro "disjoint_placements" : tactic => `(tactic| focus
+  ((repeat' first
+    | exact unitPlacement_ne _
+    | exact ne_unitPlacement _
+    | apply tensorPlacement_ne
+    | apply ne_tensorPlacement
+    | exact placementCopy_ne _ (by decide)
+    | assumption
+    | exact ne_symm_placements (by assumption)); done))
 
 /-- The sign of a symbol of `R ⊗ S` is that of the symbol of `R` or of `S` it comes from. -/
 theorem sign_tensor (R S : InterfaceCfg Sym) (x : (R ⊗ S).symbols) :

@@ -18,14 +18,16 @@ them.
   when the literals on `a t` have the sign of its wire.
 * **Fans** (`CfgSeries.expect_single_prod_wire_mul_exp_sum_wire`): executing `c` on a product of
   wires into `c`, beside the exponential of the wires out of `c`, gives the product of the sums of
-  the wires through `c`, by (F1); products of wires with distinct variables are the configurations
-  of their families (`CfgWires.wireFamily`, `CfgWires.ofFamily_wireFamily`).
+  the wires through `c`, by (F1) of the proof of Theorem 8.7; products of wires with distinct
+  variables are the configurations of their families (`CfgWires.wireFamily`,
+  `CfgWires.ofFamily_wireFamily`).
 * **The bipartite law** (`CfgSeries.expect_exp_sum_wire_mul_exp_sum_wire`): executing `c` on the
   exponential of the wires into `c`, beside the exponential of the wires out of `c`, gives the
   exponential of the wires through `c`; and for many symbols at once
   (`CfgSeries.expect_exp_sum_sum_wire_mul_exp_sum_sum_wire`).
 * **Wires with no partner** (`CfgSeries.expect_exp_sum_wire_of_sources`): executing `A` on the
-  exponential of wires out of `A`, with one sign at each symbol, gives `[ ]`, and `E_A[ ] = [ ]`
+  exponential of wires out of `A`, with one sign at each symbol of `A`, gives `[ ]`, and
+  `E_A[ ] = [ ]`
   (`CfgSeries.expect_one`).
 * **No literal on `A`**: a wire with no end in `A`, and the exponential of a series with no literal
   on `A`, have no literal on `A` (`CfgSeries.free_wireConfiguration`,
@@ -34,16 +36,16 @@ them.
 Package declarations used: `CfgSeries.expect`, `CfgSeries.expect_empty`, `CfgSeries.expect_expect`,
 `CfgSeries.expect_mul_of_supportedOn`, `CfgSeries.expect_single`, `CfgSeries.expect_smul`,
 `CfgSeries.expect_tsum`, `CfgSeries.ofCount_single` (from `Lists/AtOne/Cfg/Expectation.lean`);
-`expectCount_of_free`, `expectCount_of_oneSign` (from `Lists/AtOne/Cfg/LiteralFree.lean`);
+`expectCount_of_free`, `expectCount_of_oneSignOn` (from `Lists/AtOne/Cfg/LiteralFree.lean`);
 `CfgSeries`, `CfgSeries.SupportedOn`, `CfgSeries.SupportedOn.add`, `CfgSeries.SupportedOn.exp`,
 `CfgSeries.SupportedOn.mul`, `CfgSeries.exp`, `CfgSeries.exp_add`, `CfgSeries.exp_sum`,
 `CfgSeries.exp_zero`, `CfgSeries.ext`, `CfgSeries.pushforward_add`, `CfgSeries.pushforward_apply`,
-`CfgSeries.pushforward_pow`, `CfgSeries.pushforward_single`, `CfgSeries.pushforward_smul`,
-`CfgSeries.pushforward_tsum`, `CfgSeries.single`, `CfgSeries.single_one_one`, `CfgSeries.smul_mul'`,
-`CfgSeries.supportedOn_one`, `CfgSeries.supportedOn_single`, `CfgSeries.supportedOn_zero`,
-`CfgSeries.tsum_mul`, `CfgSeries.tsum_single` (from `Lists/AtOne/Cfg/Product.lean`);
-`CfgSeries.prod_single_one` (from `Lists/AtOne/Cfg/Recorders.lean`); `CfgSeries.relabel`,
-`CfgSeries.relabel_of_supportedOn_free` (from `Lists/AtOne/Cfg/Relabelling.lean`);
+`CfgSeries.pushforward_exp`, `CfgSeries.pushforward_one`, `CfgSeries.pushforward_single`,
+`CfgSeries.pushforward_smul`, `CfgSeries.pushforward_tsum`, `CfgSeries.single`,
+`CfgSeries.single_one_one`, `CfgSeries.smul_mul'`, `CfgSeries.supportedOn_single`,
+`CfgSeries.supportedOn_zero`, `CfgSeries.tsum_mul`, `CfgSeries.tsum_single` (from
+`Lists/AtOne/Cfg/Product.lean`); `CfgSeries.prod_single_one` (from
+`Lists/AtOne/Cfg/Recorders.lean`); `CfgSeries.relabel` (from `Lists/AtOne/Cfg/Relabelling.lean`);
 `CfgSeries.expect_ofFamily_mul_exp_sum_wire`, `CfgSeries.expect_sum`,
 `CfgWires.mem_heads_prod_wireConfiguration`, `CfgWires.relabel_wireConfiguration`,
 `CfgWires.wireConfiguration_flip`, `Configuration.relabel_one` (from
@@ -66,7 +68,6 @@ statements of those listed or in the definitions that Lean unfolds.
 namespace Contraction.AtOne
 
 open TranscendentalSyntax FiniteUnification GroundSemantics
-open scoped ENNReal
 
 universe u
 
@@ -128,12 +129,8 @@ namespace CfgSeries
 variable {S : Type u}
 
 /-- Relabelling keeps exponentials. -/
-theorem relabel_exp (ρ : S → S) (σ : CfgSeries S) : relabel ρ (exp σ) = exp (relabel ρ σ) := by
-  unfold relabel exp
-  rw [pushforward_tsum]
-  refine tsum_congr fun n => ?_
-  rw [pushforward_smul, pushforward_pow (Configuration.relabel_mul ρ)
-    (Configuration.relabel_one ρ)]
+theorem relabel_exp (ρ : S → S) (σ : CfgSeries S) : relabel ρ (exp σ) = exp (relabel ρ σ) :=
+  pushforward_exp (Configuration.relabel_mul ρ) (Configuration.relabel_one ρ) σ
 
 /-- Relabelling keeps finite sums. -/
 theorem relabel_finsetSum {ι : Type*} (ρ : S → S) (s : Finset ι) (f : ι → CfgSeries S) :
@@ -185,7 +182,7 @@ theorem expect_mul_exp_sum_wire {T : Type*} [Fintype T] (a b : T → S) (sg : T 
 /-- **A fan of wires into `c`, beside the wires out of `c`**: executing `c` on the product of
 the wires from `y l` to `c`, beside the exponential of the wires from `c` to the copies `b j`,
 is the product over `l` of the sums over `j` of the wires from `y l` to `b j`: each literal on `c`
-goes to every copy, by (F1). -/
+goes to every copy, by (F1) of the proof of Theorem 8.7. -/
 theorem expect_single_prod_wire_mul_exp_sum_wire {ι : Type*} [Fintype ι] {c : S} {n : ℕ}
     (s : Sign) (y : Fin n → S) (b : ι → S) (hy : ∀ l, y l ≠ c) (hb : ∀ j, b j ≠ c) :
     expect {c} (single (∏ l, CfgWires.wireConfiguration s (y l) c) 1 *
@@ -241,11 +238,11 @@ theorem expect_one (A : Set S) : expect A (1 : CfgSeries S) = 1 := by
     ofCount_single, Nat.cast_one, one_smul]
 
 /-- **Wires out of `A` with no partner**: executing `A` on the exponential of wires, each with its
-source in `A` and its target outside, gives `[ ]`, when the wires give each symbol one sign: no
-literal on `A` can be cut. -/
+source in `A` and its target outside, gives `[ ]`, when the wires give each symbol of `A` one
+sign: no literal on `A` can be cut. -/
 theorem expect_exp_sum_wire_of_sources {T : Type*} [Fintype T] (sg : T → Sign) (a b : T → S)
     {A : Set S} (ha : ∀ t, a t ∈ A) (hb : ∀ t, b t ∉ A)
-    (hsa : ∀ t t', a t = a t' → sg t = sg t') (hsb : ∀ t t', b t = b t' → sg t = sg t') :
+    (hsa : ∀ t t', a t = a t' → sg t = sg t') :
     expect A (exp (∑ t, single (CfgWires.wireConfiguration (sg t) (a t) (b t)) 1)) = 1 := by
   classical
   have hterm : ∀ N, expect A
@@ -254,18 +251,19 @@ theorem expect_exp_sum_wire_of_sources {T : Type*} [Fintype T] (sg : T → Sign)
     rw [← Fin.prod_const, Fintype.prod_sum, expect_sum]
     refine Finset.sum_eq_zero fun w _ => ?_
     rw [prod_single_one, expect_single, one_smul]
-    have hone : ∀ p ∈ (∏ l, CfgWires.wireConfiguration (sg (w l)) (a (w l)) (b (w l))).heads,
-        ∀ p' ∈ (∏ l, CfgWires.wireConfiguration (sg (w l)) (a (w l)) (b (w l))).heads,
-          p.2 = p'.2 → p.1 = p'.1 := by
-      intro p hp p' hp' hpp'
+    have hone : ∀ f ∈ A, ∀ s s',
+        (s, f) ∈ (∏ l, CfgWires.wireConfiguration (sg (w l)) (a (w l)) (b (w l))).heads →
+        (s', f) ∈ (∏ l, CfgWires.wireConfiguration (sg (w l)) (a (w l)) (b (w l))).heads →
+          s = s' := by
+      intro f hf s s' hp hp'
       obtain ⟨l, -, h | h⟩ := CfgWires.mem_heads_prod_wireConfiguration hp <;>
         obtain ⟨l', -, h' | h'⟩ := CfgWires.mem_heads_prod_wireConfiguration hp' <;>
-        subst h h' <;> simp only at hpp' ⊢
-      · rw [hsa _ _ hpp']
-      · exact absurd (hpp' ▸ ha (w l)) (hb (w l'))
-      · exact absurd (hpp' ▸ ha (w l')) (hb (w l))
-      · exact hsb _ _ hpp'
-    rw [expectCount_of_oneSign hone]
+        simp only [Prod.mk.injEq] at h h'
+      · rw [h.1, h'.1, hsa _ _ (h.2.symm.trans h'.2)]
+      · exact absurd (h'.2 ▸ hf) (hb (w l'))
+      · exact absurd (h.2 ▸ hf) (hb (w l))
+      · exact absurd (h.2 ▸ hf) (hb (w l))
+    rw [expectCount_of_oneSignOn hone]
     split_ifs with hfree
     · rw [Fin.prod_univ_succ, Configuration.free_mul] at hfree
       exact absurd (ha (w 0)) (hfree.1 _ (List.mem_cons_self ..))
@@ -285,7 +283,7 @@ theorem relabel_exp_sum_wire {T : Type*} [Fintype T] (ρ : S → S) (sg : T → 
 
 /-- Relabelling keeps `[ ]`. -/
 theorem relabel_one (ρ : S → S) : relabel ρ (1 : CfgSeries S) = 1 :=
-  relabel_of_supportedOn_free (supportedOn_one (Configuration.free_one _)) ρ
+  pushforward_one (Configuration.relabel_one ρ)
 
 /-- A finite sum of series supported on a property is supported on it. -/
 theorem SupportedOn.finsetSum {P : Configuration S → Prop} {ι : Type*} (s : Finset ι)
@@ -301,7 +299,7 @@ theorem free_wireConfiguration {A : Set S} {s : Sign} {a b : S} (ha : a ∉ A) (
     rcases CfgWires.heads_wireConfiguration.1 hp with rfl | rfl
     exacts [ha, hb]
 
-/-- The exponential of wires with no end in `A` has no literal on `A`. -/
+/-- The exponential of any `σ` with no literal on `A` has no literal on `A`. -/
 theorem supportedOn_free_exp {A : Set S} {σ : CfgSeries S}
     (hσ : σ.SupportedOn (Configuration.Free A)) :
     (exp σ).SupportedOn (Configuration.Free A) :=
